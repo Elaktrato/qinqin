@@ -2,16 +2,13 @@
 // threshold, so the figures are the Words panel's), the server's counted candidates, and — for course texts — only
 // the units of the workspace's course whose reading lesson is open and not done (docs/contracts/readnext/README.md).
 import type { Session } from '#lib/context/session.svelte.ts';
+import { loadKnownIndex } from '#lib/studycore/knownHistory.ts';
 import type { Workspace } from '#lib/api/types.ts';
-import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
 import { workspaceCourse } from '#lib/features/courses/courseData.ts';
 import { courseState } from '#lib/features/courses/progress.ts';
 import type { CourseState } from '#lib/studycore/courseProgress.ts';
-import { contextForData } from '#lib/studycore/currentContext.ts';
-import { loadStudyHistory } from '#lib/studycore/data.ts';
 import type { StudyHistory } from '#lib/studycore/types.ts';
-import { familiarity, knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
-import { activeWeights } from '#lib/studycore/readModel.ts';
+import { familiarity, type KnownIndex } from '#lib/studycore/known.ts';
 import { parseDisplay } from '../displaySettings';
 import { ApiError } from '#lib/api/client.ts';
 import { importFromSource, listBooks } from '#lib/api/library.ts';
@@ -68,14 +65,7 @@ export interface LearnerMemo {
 }
 
 async function readLearner(session: Session, ws: Workspace): Promise<Learner> {
-	const history = await loadStudyHistory(session.study, ws.id);
-	const schedules = scheduleIndex(
-		history.cards,
-		history.reviews,
-		activeWeights(history),
-		contextForData(session.zone, history, ws.id).clock
-	);
-	const index = knownIndex(history.cards, (id) => schedules.get(id) ?? null, history.known);
+	const { index, history } = await loadKnownIndex(session, ws.id);
 	return { known: knownIds(index, parseDisplay(ws.settings, null).smartThreshold), history };
 }
 

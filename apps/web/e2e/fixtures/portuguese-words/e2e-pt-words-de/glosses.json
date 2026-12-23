@@ -1,0 +1,22 @@
+{
+	"entries": [
+		{ "word": "casa", "key": "casa|noun", "senses": [["Haus"], ["Zuhause"]] },
+		{ "word": "cão", "key": "cão|noun", "senses": [["Hund"]] },
+		{ "word": "alemão", "key": "alemão|adjective", "senses": [["deutsch"]] },
+		{ "word": "bom", "key": "bom|adjective", "senses": [["gut"]] },
+		{ "word": "feliz", "key": "feliz|adjective", "senses": [["glücklich"]] },
+		{ "word": "ônibus", "key": "ônibus|noun", "senses": [["(Brasilien) Bus"]] },
+		{ "word": "autocarro", "key": "autocarro|noun", "senses": [["(Portugal) Bus"]] },
+		{ "word": "económico", "key": "económico|adjective", "senses": [["wirtschaftlich"], ["sparsam"]] },
+		{ "word": "ação", "key": "ação|noun", "senses": [["Handlung"], ["Aktie"]] },
+		{
+			"word": "rapariga",
+			"key": "rapariga|noun",
+			"senses": [["(Portugal) Mädchen"], ["(Brasilien, abwertend) Prostituierte"]]
+		},
+		{ "word": "falar", "key": "falar|verb", "senses": [["sprechen", "reden"]] },
+		{ "word": "estudante", "key": "estudante|noun", "senses": [["Student", "Studentin"]] },
+		{ "word": "avó", "key": "avó|noun", "senses": [["Großmutter"]] },
+		{ "word": "avô", "key": "avô|noun", "senses": [["Großvater"]] }
+	]
+}

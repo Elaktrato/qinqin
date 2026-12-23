@@ -33,24 +33,41 @@ export interface SharedNoteInput {
 	anonymous: boolean;
 }
 
+/** GET /api/entries/{id}/shared-notes: the notes people shared on a dictionary entry. */
 export async function loadSharedNotes(entryId: number): Promise<SharedNote[]> {
-	return (await api<{ notes?: SharedNote[] }>(`/api/entries/${entryId}/shared-notes`)).notes ?? [];
+	return (
+		(
+			await api<{ notes?: SharedNote[] }, 'GET /api/entries/{id}/shared-notes'>(
+				`/api/entries/${entryId}/shared-notes`
+			)
+		).notes ?? []
+	);
 }
 
+/** POST /api/entries/{id}/shared-notes: shares a note on an entry. */
 export function publishSharedNote(entryId: number, input: SharedNoteInput): Promise<SharedNote> {
-	return api<SharedNote>(`/api/entries/${entryId}/shared-notes`, { method: 'POST', body: input });
+	return api<SharedNote, 'POST /api/entries/{id}/shared-notes'>(`/api/entries/${entryId}/shared-notes`, {
+		method: 'POST',
+		body: input
+	});
 }
 
+/** PUT /api/shared-notes/{id}: edits the person's shared note. */
 export function editSharedNote(id: number, input: SharedNoteInput): Promise<SharedNote> {
-	return api<SharedNote>(`/api/shared-notes/${id}`, { method: 'PUT', body: input });
+	return api<SharedNote, 'PUT /api/shared-notes/{id}'>(`/api/shared-notes/${id}`, { method: 'PUT', body: input });
 }
 
+/** DELETE /api/shared-notes/{id}: withdraws the person's shared note. */
 export function withdrawSharedNote(id: number): Promise<void> {
-	return api<void>(`/api/shared-notes/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/shared-notes/{id}'>(`/api/shared-notes/${id}`, { method: 'DELETE' });
 }
 
+/** PUT /api/shared-notes/{id}/vote: votes for a shared note or takes the vote back; returns the new count. */
 export function voteSharedNote(id: number, voted: boolean): Promise<{ votes: number; voted: boolean }> {
-	return api<{ votes: number; voted: boolean }>(`/api/shared-notes/${id}/vote`, { method: 'PUT', body: { voted } });
+	return api<{ votes: number; voted: boolean }, 'PUT /api/shared-notes/{id}/vote'>(`/api/shared-notes/${id}/vote`, {
+		method: 'PUT',
+		body: { voted }
+	});
 }
 
 /** A note on one of the caller's words (#364 part 2), with the word as their card writes it. */

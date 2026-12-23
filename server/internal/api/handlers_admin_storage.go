@@ -16,6 +16,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/backup"
+	"qinqin/internal/periodic"
 	"qinqin/internal/storage"
 )
 
@@ -88,7 +89,11 @@ func (s *adminAPI) startStorageScan(force bool) {
 	st.running, st.started, st.progress = true, s.now(), &storage.Progress{}
 	p := st.progress
 	s.goBackground(func() {
-		r, err := storage.Scan(s.bg, storage.Deps{DB: s.db, DataDir: s.dataDir, Now: s.now}, p)
+		var r *storage.Report
+		err := periodic.Call("storage: scan", log.Printf, func() (err error) {
+			r, err = storage.Scan(s.bg, storage.Deps{DB: s.db, DataDir: s.dataDir, Now: s.now}, p)
+			return err
+		})
 		st.mu.Lock()
 		st.running = false
 		if err != nil {

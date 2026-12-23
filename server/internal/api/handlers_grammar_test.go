@@ -5,9 +5,12 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"strconv"
 	"strings"
 	"testing"
 
+	"qinqin/internal/dbtest"
+	"qinqin/internal/dict"
 	"qinqin/internal/grammar"
 	"qinqin/internal/pack"
 )
@@ -111,5 +114,62 @@ func TestGrammarRoutes(t *testing.T) {
 		if json.Unmarshal(body, &e) != nil || e["error"] != "not_found" {
 			t.Errorf("GET %s body = %s, want {\"error\":\"not_found\"}", path, body)
 		}
+	}
+}
+
+// A lesson's key words link both ways: the lesson answers the entries of its
+// words, and the entry answer lists the lesson.
+func TestGrammarKeyWordLinks(t *testing.T) {
+	ts, sqlDB := newServer(t)
+	ctx := context.Background()
+	dp, err := pack.LoadPack(dbtest.DictPack(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := dict.ImportLexicon(ctx, sqlDB, &dp); err != nil {
+		t.Fatal(err)
+	}
+	gp, err := pack.LoadPack(dbtest.WritePack(t, map[string]string{
+		"id": "g", "name": "g", "version": "1", "type": "grammar", "language": "zh", "license": "CC0-1.0",
+		"attribution": "qinqin tests", "format": "json",
+	}, map[string]string{"lessons.json": `{"levels": [{"id": "l1", "name": "L1", "schemeLevels": []}],
+		"lessons": [{"id": "xuexi", "level": "l1", "title": "学习", "summary": "s", "pattern": [], "body": ["b"],
+		"examples": [{"id": "x1", "text": "我学习。", "reading": "", "translation": "I study.", "focus": "学习", "distractors": []}],
+		"words": ["没有这个词", "学习"]}]}`}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := grammar.Import(ctx, sqlDB, gp); err != nil {
+		t.Fatal(err)
+	}
+	resp := getEntry(t, ts.URL, "/api/grammar/g/xuexi")
+	body, _ := io.ReadAll(resp.Body)
+	resp.Body.Close()
+	var view struct {
+		Lesson struct {
+			Words []string `json:"words"`
+		} `json:"lesson"`
+		WordEntries []struct {
+			Word    string `json:"word"`
+			EntryID int64  `json:"entryId"`
+		} `json:"wordEntries"`
+	}
+	if resp.StatusCode != http.StatusOK || json.Unmarshal(body, &view) != nil {
+		t.Fatalf("GET lesson = %d %s", resp.StatusCode, body)
+	}
+	if len(view.Lesson.Words) != 2 || len(view.WordEntries) != 1 || view.WordEntries[0].Word != "学习" || view.WordEntries[0].EntryID == 0 {
+		t.Fatalf("lesson words = %v, entries %+v; want 学习 linked, the unknown word left out", view.Lesson.Words, view.WordEntries)
+	}
+	resp = getEntry(t, ts.URL, "/api/entries/"+strconv.FormatInt(view.WordEntries[0].EntryID, 10))
+	body, _ = io.ReadAll(resp.Body)
+	resp.Body.Close()
+	var entry struct {
+		Grammar []grammar.WordLesson `json:"grammar"`
+	}
+	if resp.StatusCode != http.StatusOK || json.Unmarshal(body, &entry) != nil {
+		t.Fatalf("GET entry = %d %s", resp.StatusCode, body)
+	}
+	if len(entry.Grammar) != 1 || entry.Grammar[0] != (grammar.WordLesson{Point: "g:xuexi", Pack: "g", Lesson: "xuexi", Title: "学习", Level: "l1", GlossLanguage: "en"}) {
+		t.Errorf("entry grammar = %+v", entry.Grammar)
 	}
 }

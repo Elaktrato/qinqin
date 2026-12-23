@@ -1,0 +1,40 @@
+{
+	"unit": "word",
+	"levels": [
+		{
+			"name": "≈ A1",
+			"entries": [
+				{"form":"que","reading":""},
+				{"form":"não","reading":""},
+				{"form":"comboio","reading":""},
+				{"form":"autocarro","reading":""},
+				{"form":"casa","reading":""}
+			]
+		},
+		{
+			"name": "≈ A2",
+			"entries": [
+				{"form":"ótimo","reading":""},
+				{"form":"fazer","reading":""},
+				{"form":"pato","reading":""}
+			]
+		},
+		{
+			"name": "≈ B1",
+			"entries": [
+				{"form":"para","reading":""},
+				{"form":"deixar","reading":""},
+				{"form":"ação","reading":""},
+				{"form":"chamar","reading":""}
+			]
+		},
+		{
+			"name": "≈ B2",
+			"entries": [
+				{"form":"parar","reading":""},
+				{"form":"dar","reading":""},
+				{"form":"colher","reading":""}
+			]
+		}
+	]
+}

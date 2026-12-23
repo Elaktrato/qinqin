@@ -50,7 +50,7 @@ func TestSearchEndpoint(t *testing.T) {
 	suru := lexID(t, sqlDB, "ja", "word", "j:1157170")
 
 	search := func(query string) (int, []searchHitBody) {
-		resp := doJSON(t, http.MethodGet, ts.URL, "/api/search?"+query, "", nil)
+		resp := doJSON(t, http.MethodGet, ts.URL, "/api/search?"+query, readerToken(t, ts.URL), nil)
 		if resp.StatusCode != http.StatusOK {
 			return resp.StatusCode, nil
 		}
@@ -130,7 +130,7 @@ func TestSearchEndpoint(t *testing.T) {
 	}
 
 	// An empty result is [], not null.
-	resp := doJSON(t, http.MethodGet, ts.URL, "/api/search?q=zzzz&lang=zh", "", nil)
+	resp := doJSON(t, http.MethodGet, ts.URL, "/api/search?q=zzzz&lang=zh", readerToken(t, ts.URL), nil)
 	var raw json.RawMessage
 	decodeJSON(t, resp, &raw)
 	if string(raw) != "[]" {
@@ -166,7 +166,7 @@ func TestSearchHitGlosses(t *testing.T) {
 		t.Fatalf("uninstall: %v", err)
 	}
 
-	resp := doJSON(t, http.MethodGet, ts.URL, "/api/search?q=hao&lang=zh", "", nil)
+	resp := doJSON(t, http.MethodGet, ts.URL, "/api/search?q=hao&lang=zh", readerToken(t, ts.URL), nil)
 	var hits []searchHitBody
 	decodeJSON(t, resp, &hits)
 	if len(hits) != 1 || len(hits[0].Glosses) != 3 {
@@ -183,7 +183,7 @@ func TestSearchHitGlosses(t *testing.T) {
 
 	// The word's only dictionary is uninstalled: the hit keeps an empty
 	// array, never null.
-	resp = doJSON(t, http.MethodGet, ts.URL, "/api/search?q=huai&lang=zh", "", nil)
+	resp = doJSON(t, http.MethodGet, ts.URL, "/api/search?q=huai&lang=zh", readerToken(t, ts.URL), nil)
 	var raw []map[string]json.RawMessage
 	decodeJSON(t, resp, &raw)
 	if len(raw) != 1 || string(raw[0]["glosses"]) != "[]" {
@@ -208,7 +208,7 @@ func TestSearchHitLevels(t *testing.T) {
 		}
 	}
 
-	resp := doJSON(t, http.MethodGet, ts.URL, "/api/search?q=hao&lang=zh", "", nil)
+	resp := doJSON(t, http.MethodGet, ts.URL, "/api/search?q=hao&lang=zh", readerToken(t, ts.URL), nil)
 	var hits []searchHitBody
 	decodeJSON(t, resp, &hits)
 	if len(hits) != 1 || len(hits[0].Levels) != 2 {
@@ -218,7 +218,7 @@ func TestSearchHitLevels(t *testing.T) {
 		t.Errorf("hao levels = %+v, want the lowest (3) then N5, never 5", l)
 	}
 
-	resp = doJSON(t, http.MethodGet, ts.URL, "/api/search?q=xing&lang=zh", "", nil)
+	resp = doJSON(t, http.MethodGet, ts.URL, "/api/search?q=xing&lang=zh", readerToken(t, ts.URL), nil)
 	var raw []map[string]json.RawMessage
 	decodeJSON(t, resp, &raw)
 	if len(raw) != 1 || string(raw[0]["levels"]) != "[]" {
@@ -252,7 +252,7 @@ func TestSearchQueriesBounded(t *testing.T) {
 	t.Cleanup(ts.Close)
 
 	search := func(limit int) []searchHitBody {
-		resp := doJSON(t, http.MethodGet, ts.URL, fmt.Sprintf("/api/search?q=horse&lang=zh&limit=%d", limit), "", nil)
+		resp := doJSON(t, http.MethodGet, ts.URL, fmt.Sprintf("/api/search?q=horse&lang=zh&limit=%d", limit), readerToken(t, ts.URL), nil)
 		var hits []searchHitBody
 		decodeJSON(t, resp, &hits)
 		return hits

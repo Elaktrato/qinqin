@@ -5,6 +5,7 @@
 import { api, ApiError } from '#lib/api/client.ts';
 import { getEntry } from '#lib/api/entries.ts';
 import { entryPicture, type EntryPicture } from '#lib/api/images.ts';
+import { Loader } from '#lib/context/loader.ts';
 import { OfflinePictures } from '#lib/packages/offlinePictures.ts';
 import { PackageStore, platformCaches } from '#lib/packages/store.ts';
 
@@ -23,30 +24,30 @@ export function deviceOfflinePictures(): OfflinePictures {
 		},
 		entry: (id) => getEntry(id),
 		reported: async () =>
-			(await api<{ reports: { entryId: number; packId: string; concept: string }[] }>('/api/images/reports'))
-				.reports
+			(
+				await api<
+					{ reports: { entryId: number; packId: string; concept: string }[] },
+					'GET /api/images/reports'
+				>('/api/images/reports')
+			).reports
 	});
 }
 
-/** A per-session cache (record 0009): entry id -> picture, or null when the entry has none. */
-export class PictureCache {
-	readonly loaded = new Map<number, EntryPicture | null>();
-	readonly inFlight = new Map<number, Promise<EntryPicture | null>>();
+/**
+ * A per-session cache (record 0009): entry id -> picture, or null when the entry has none. peek answers undefined for
+ * an entry not asked yet.
+ */
+export class PictureCache extends Loader<number, EntryPicture | null> {
 	/** The kept images packages (offline answers). */
 	readonly offline: OfflinePictures;
 
 	constructor(offline: OfflinePictures = deviceOfflinePictures()) {
+		super();
 		this.offline = offline;
 	}
 
-	/** The remembered answer: a picture, null (none), or undefined (not asked yet). */
-	peek(entryId: number): EntryPicture | null | undefined {
-		return this.loaded.get(entryId);
-	}
-
-	clear(): void {
-		this.loaded.clear();
-		this.inFlight.clear();
+	override clear(): void {
+		super.clear();
 		this.offline.reset();
 	}
 }
@@ -88,25 +89,8 @@ export function pictureFor(
 	entryId: number,
 	fetcher: (id: number) => Promise<EntryPicture | null> = (id) => onlineOrKept(id, cache.offline)
 ): Promise<EntryPicture | null> {
-	const known = cache.loaded.get(entryId);
-	if (known !== undefined) return Promise.resolve(known);
-	const pending = cache.inFlight.get(entryId);
-	if (pending !== undefined) return pending;
-	const promise = fetcher(entryId).then(
-		(picture) => {
-			if (cache.inFlight.get(entryId) === promise) {
-				cache.inFlight.delete(entryId);
-				cache.loaded.set(entryId, picture);
-			}
-			return picture;
-		},
-		() => {
-			if (cache.inFlight.get(entryId) === promise) cache.inFlight.delete(entryId);
-			return null;
-		}
-	);
-	cache.inFlight.set(entryId, promise);
-	return promise;
+	// An error answers null and is not kept, so the entry is asked again later.
+	return cache.load(entryId, () => fetcher(entryId)).catch(() => null);
 }
 
 /**
@@ -118,10 +102,10 @@ export async function reportPicture(
 	entryId: number,
 	picture: Pick<EntryPicture, 'packId' | 'concept'>,
 	reason: PictureReportReason,
-	send: (body: unknown) => Promise<unknown> = (body) => api('/api/images/reports', { method: 'POST', body })
+	send: (body: unknown) => Promise<unknown> = (body) =>
+		api<void, 'POST /api/images/reports'>('/api/images/reports', { method: 'POST', body })
 ): Promise<void> {
 	await send({ entryId, packId: picture.packId, concept: picture.concept, reason });
 	cache.offline.noteReported(entryId, picture.packId, picture.concept);
-	cache.loaded.delete(entryId);
-	cache.inFlight.delete(entryId);
+	cache.forget(entryId);
 }

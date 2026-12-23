@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -11,6 +10,7 @@ import (
 
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
+	"qinqin/internal/periodic"
 )
 
 // Staged pack uploads: an uploaded zip is extracted and validated into
@@ -206,23 +206,12 @@ func WithStageSweeper(ctx context.Context, interval time.Duration) Option {
 	return func(s *server) { s.sweepCtx, s.sweepEvery = ctx, interval }
 }
 
-// runStageSweeper is the janitor goroutine; a panic in it is logged, not fatal.
+// runStageSweeper is the janitor goroutine; a panic in a pass is logged and
+// the next pass runs on schedule.
 func (s *server) runStageSweeper() {
-	defer func() {
-		if r := recover(); r != nil {
-			log.Printf("pack stage sweeper stopped: %v", r)
-		}
-	}()
-	t := time.NewTicker(s.sweepEvery)
-	defer t.Stop()
 	packsDir := filepath.Join(s.dataDir, "packs")
-	for {
-		select {
-		case <-s.sweepCtx.Done():
-			return
-		case <-t.C:
-			s.sweepStages(packsDir)
-			s.sweepRestore()
-		}
-	}
+	periodic.Job{Name: "pack stage sweeper", Every: s.sweepEvery, Delay: true, Pass: func(context.Context) {
+		s.sweepStages(packsDir)
+		s.sweepRestore()
+	}}.Run(s.sweepCtx)
 }

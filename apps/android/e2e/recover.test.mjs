@@ -1,7 +1,16 @@
 // The emulator driver's recovery from an unplanned activity relaunch (the flake of #35/#37): counting "App destroyed"
 // lines of the shell's logcat, and retrying a step once after the page's DevTools target died with a relaunch.
 import { describe, expect, it, vi } from 'vitest';
-import { RelaunchCounter, SHELL_RETRY, looksDead, pickTarget, withRecovery } from './recover.mjs';
+import {
+	AppGone,
+	RelaunchCounter,
+	SHELL_RETRY,
+	goneWatch,
+	looksDead,
+	pickTarget,
+	restartIfKilled,
+	withRecovery
+} from './recover.mjs';
 
 describe('RelaunchCounter', () => {
 	it("with SHELL_RETRY counts the shell's first-page retries and nothing else", () => {
@@ -12,7 +21,7 @@ describe('RelaunchCounter', () => {
 				'12-09 09:37:15.490 D/Capacitor( 4675): App destroyed',
 				'12-09 09:37:15.491 I/qinqin-shell( 4675): something else',
 				'12-09 09:37:15.492 I/other( 4675): offline retry (error -1)',
-				'12-09 09:37:16.000 I/qinqin-shell(12345): offline retry (error -6)',
+				'12-09 09:37:16.000 I/qinqin-shell(12345): offline retry (error -6, net::ERR_SOCKET_NOT_CONNECTED)',
 				''
 			].join('\n')
 		);
@@ -284,5 +293,111 @@ describe('pickTarget', () => {
 		).toBe('http://localhost:8085/');
 		expect(pickTarget([t('about:blank')], ['https://localhost/'])).toBeNull();
 		expect(pickTarget(undefined, ['https://localhost/'])).toBeNull();
+	});
+});
+
+// #767: after the first-run screen's Open the emulator image killed the app (a Google Play services restart: "depends
+// on provider ...FontsProvider in dying proc"); the driver waited 90 s for a page of a process that was gone, then ran
+// the whole step again on the server page the restarted app showed ("Cannot set properties of null").
+describe('goneWatch', () => {
+	const none = { ran: true, pid: null };
+	const alive = { ran: true, pid: '4242' };
+	const hiccup = { ran: false, pid: null };
+
+	it('answers true once pidof found no process three times in a row', () => {
+		const gone = goneWatch();
+		expect(gone(none)).toBe(false);
+		expect(gone(none)).toBe(false);
+		expect(gone(none)).toBe(true);
+	});
+
+	it('a running process starts the count again', () => {
+		const gone = goneWatch();
+		gone(none);
+		gone(none);
+		expect(gone(alive)).toBe(false);
+		expect(gone(none)).toBe(false);
+		expect(gone(none)).toBe(false);
+		expect(gone(none)).toBe(true);
+	});
+
+	it('an adb hiccup is no reading: it neither counts nor starts the count again', () => {
+		const gone = goneWatch();
+		gone(none);
+		expect(gone(hiccup)).toBe(false);
+		gone(none);
+		expect(gone(hiccup)).toBe(false);
+		expect(gone(none)).toBe(true);
+		const other = goneWatch();
+		for (let i = 0; i < 10; i++) expect(other(hiccup)).toBe(false);
+	});
+});
+
+describe('restartIfKilled', () => {
+	it('answers the page and restarts nothing when the app lives', async () => {
+		const restart = vi.fn();
+		expect(await restartIfKilled(async () => 'page', { restart })).toEqual({ value: 'page', restarted: false });
+		expect(restart).not.toHaveBeenCalled();
+	});
+
+	it('starts a killed app once and attaches to the page it opens', async () => {
+		const order = [];
+		let calls = 0;
+		const r = await restartIfKilled(
+			async () => {
+				order.push(`attach${++calls}`);
+				if (calls === 1) throw new AppGone('the app process is gone');
+				return 'server page';
+			},
+			{ restart: async () => order.push('restart') }
+		);
+		expect(r).toEqual({ value: 'server page', restarted: true });
+		expect(order).toEqual(['attach1', 'restart', 'attach2']);
+	});
+
+	it('a failure after the restart is final: withRecovery does not run the step again', async () => {
+		const counter = new RelaunchCounter();
+		const step = vi.fn(async () => {
+			// The planned recreate of Open counts as a relaunch too.
+			counter.feed('x D/Capacitor( 1): App destroyed\n');
+			let calls = 0;
+			return restartIfKilled(
+				async () => {
+					if (++calls === 1) throw new AppGone('the app process is gone');
+					throw new Error('timeout (90000 ms) waiting for a WebView page');
+				},
+				{ restart: async () => {} }
+			);
+		});
+		const recover = vi.fn(async () => {});
+		await expect(withRecovery(step, { counter, recover })).rejects.toThrow(/timeout/);
+		expect(step).toHaveBeenCalledTimes(1);
+		expect(recover).not.toHaveBeenCalled();
+	});
+
+	it('a second kill is not met with a second start', async () => {
+		const restart = vi.fn(async () => {});
+		await expect(
+			restartIfKilled(
+				async () => {
+					throw new AppGone('gone');
+				},
+				{ restart }
+			)
+		).rejects.toThrow(/gone/);
+		expect(restart).toHaveBeenCalledTimes(1);
+	});
+
+	it('any other failure is thrown as it is, without a start', async () => {
+		const restart = vi.fn();
+		await expect(
+			restartIfKilled(
+				async () => {
+					throw new Error('timeout (90000 ms) waiting for a WebView page');
+				},
+				{ restart }
+			)
+		).rejects.toThrow(/timeout/);
+		expect(restart).not.toHaveBeenCalled();
 	});
 });

@@ -8,9 +8,12 @@ import (
 )
 
 // languageNames maps the codes the app uses to English names for prompts.
+// Portuguese is the European variety the app teaches (Portuguese plan §1, #752):
+// stories, translation reviews, journal corrections and transcriptions follow
+// Portugal's usage and spelling, not Brazil's.
 var languageNames = map[string]string{
-	"en": "English", "de": "German", "fr": "French", "es": "Spanish", "it": "Italian",
-	"pt": "Portuguese", "nl": "Dutch", "ru": "Russian", "ja": "Japanese", "ko": "Korean",
+	"en": "English", "de": "German", "fr": "French", "es": "Spanish", "hr": "Croatian", "it": "Italian",
+	"pt": "European Portuguese", "nl": "Dutch", "ru": "Russian", "ja": "Japanese", "ko": "Korean",
 	"zh": "Chinese", "zh-Hans": "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)",
 }
 
@@ -101,7 +104,7 @@ func transcribeUserMessage(r TranscribeRequest) string {
 
 // systemPrompt returns the system prompt of a task ("review", "suggest",
 // "transcribe", "converse", "examples", "translate", "followup", "translation-review",
-// "translation-prompts", "comprehension" or "comprehension-judge"). The base constants are byte-identical for every adapter; the
+// "translation-prompts", "comprehension", "comprehension-judge", "coach", "mnemonic" or "story"). The base constants are byte-identical for every adapter; the
 // modes without a schema parameter append the schema as a constant suffix.
 func systemPrompt(task string, mode Structured) string {
 	base, schema := "", ""
@@ -128,6 +131,12 @@ func systemPrompt(task string, mode Structured) string {
 		base, schema = comprehensionSystemPrompt, comprehensionSchema
 	case "comprehension-judge":
 		base, schema = judgeSystemPrompt, judgeSchema
+	case "coach":
+		base, schema = coachSystemPrompt, coachSchema
+	case "mnemonic":
+		base, schema = mnemonicSystemPrompt, mnemonicSchema
+	case "story":
+		base, schema = storySystemPrompt, storySchema
 	default:
 		panic("ai: unknown task " + task)
 	}
@@ -159,6 +168,12 @@ func taskSchema(task string) string {
 		return comprehensionSchema
 	case "comprehension-judge":
 		return judgeSchema
+	case "coach":
+		return coachSchema
+	case "mnemonic":
+		return mnemonicSchema
+	case "story":
+		return storySchema
 	}
 	return transcribeSchema
 }

@@ -14,8 +14,13 @@ user's point of view, is on [Import formats](Import-formats).
 | Book (epub) | Library → Upload | 20 MiB | an epub (a zip) | 5 minutes |
 | Your own text | Library → Import | 20 MiB | text (UTF-8, UTF-16, Shift_JIS, EUC-JP, GB18030, Big5), subtitles (srt, vtt, ass), an epub; a web page through the network guard | 5 minutes |
 | Profile picture | Account → Profile picture | 5 MiB | JPEG, PNG or WebP | 2 minutes |
+| Server logo | Server admin → Branding | 5 MiB | JPEG, PNG or WebP | 2 minutes |
 | Journal photo | Journal → Photo | 10 MiB | JPEG, PNG or WebP | 2 minutes |
 | Personal backup | Account → Restore | 128 MiB | a qinqin backup zip | 30 minutes |
+| Anki cards | Flashcards → Decks → Bring cards from Anki | 128 MiB | an Anki package (a zip) or an Anki text export | 30 minutes |
+| Photo lookup | Search → Look up from a photo | 10 MiB | JPEG, PNG or WebP (read and dropped, never stored) | 2 minutes |
+| Speaking take | Check if it was understood (#430) | about 470 KiB | a WAV recording (sent on to the speech recogniser, never stored) | 2 minutes |
+| Theme file | Theme editor → Import a theme file (.json) | 256 KiB | text | 2 minutes |
 
 - **Sizes are checked while the file arrives.** An upload over its limit is stopped at the limit; it is never read
   to the end first. The answer is 413 (`too_large`, `photo_too_large` or `backup_too_large`).
@@ -49,6 +54,7 @@ same checks before a single file in it is read. A zip is refused when it has
 | Yomitan dictionary | 50,000 | 256 MiB | 2 GiB |
 | Epub | 2,000 | 50 MiB | 200 MiB |
 | Backup | 10,000 | 64 MiB | 2 GiB |
+| Anki package | 100,000 | 512 MiB | 4 GiB |
 
 The error names the rule, for example `invalid pack: archive refused (ratio): a member is compressed more than 200:1:
 "data/bank.json"`. A legitimate pack that trips a rule (an unusually repetitive file) can be unzipped on the server
@@ -60,6 +66,9 @@ The proxy must allow request bodies of at least 130 MB ([Reverse proxy](Admin-pr
 that buffers the whole upload before passing it on (nginx does by default) applies its own timeouts to the slow part;
 the server's deadlines then only cover the fast hand-over from the proxy.
 
-## Not limited here
+## Storage quotas
 
-Storage quotas per user are not part of this; see [Your data](Your-data) for what is stored.
+Books and texts, journal photos and profile pictures also count against a person's storage quota, when you set one
+([Storage › Quotas](Admin-storage#quotas)): an upload that would go over it is refused with 413 `quota_exceeded`.
+Quotas are off until you set one. Packs, dictionaries, backups and the server logo are never limited by a quota. What
+a person stores: [Your data](Your-data).

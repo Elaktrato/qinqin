@@ -53,6 +53,7 @@ var Reference = []Var{
 	{"QINQIN_UPDATE_AGENT_DIR", TableServer, "/data/updates", "config"},
 	{"QINQIN_TRUSTED_PROXIES", TableServer, "private", "config"},
 	{"QINQIN_EXTENSION_ORIGINS", TableServer, "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "config"},
+	{"QINQIN_APP_ORIGINS", TableServer, "http://*.localhost", "config"},
 	{"QINQIN_SMTP_ALLOW_PRIVATE", TableServer, "", "config"},
 	{"QINQIN_OIDC_ALLOW_PRIVATE", TableServer, "", "config"},
 	{"QINQIN_IMPORT_ALLOW_PRIVATE", TableServer, "", "config"},
@@ -73,9 +74,15 @@ var Reference = []Var{
 	{"QINQIN_METRICS_TOKEN", TableServer, "", "config"},
 	{"QINQIN_METRICS_TOKEN_FILE", TableServer, "", "config"},
 	{"QINQIN_AUTO_SEED", TableServer, "on", "config"},
+	{"QINQIN_SEED_LANGUAGES", TableServer, "", "config"},
+	{"QINQIN_SEED_MEANINGS", TableServer, "", "config"},
 
 	{"QINQIN_DATA", TableImage, "./data", "cmd"},
 	{"QINQIN_PACKS", TableImage, "plugins/data", "cmd"},
+	{"QINQIN_DATA_LANGUAGES", TableImage, "", "config"},
+	{"QINQIN_DATA_MEANINGS", TableImage, "", "config"},
+	{"QINQIN_RUN_AS", TableImage, "", "cmd"},
+	{"QINQIN_HELPER_AS", TableImage, "", "cmd"},
 
 	{"QINQIN_PASSWORD", TableCommand, "", "cmd"},
 	{"QINQIN_BACKUP_PASSPHRASE", TableCommand, "", "cmd"},

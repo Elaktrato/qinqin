@@ -18,6 +18,7 @@ type adminAPI struct {
 	packRoots []string        // the seed roots the health checks read (WithPackRoots)
 	doctorSet doctor.Settings // the configuration the health checks read (WithDoctorSettings)
 	apply     applyState      // the deployment provider, the image and the reseed (#153, #155)
+	firstSeed firstSeedState  // the first start's language choice (Setup, WithFirstSeeder)
 	offsite   *offsite.Runner // off-site backups and restore tests (#233); set by newServer
 }
 
@@ -29,6 +30,17 @@ func (s *adminAPI) routes() []route {
 		{"GET /api/maintenance", s.handleGetMaintenance, accPublic, nil, noTok, ownServer},
 		{"GET /api/admin/maintenance", s.handleGetAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
 		{"PUT /api/admin/maintenance", s.handlePutAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
+		// Branding and legal pages (#339, docs/contracts/branding/): what
+		// the sign-in page and every client read before anyone signs in, and
+		// the administrator's settings.
+		{"GET /api/branding", s.handleGetBranding, accPublic, nil, noTok, ownServer},
+		{"GET /api/branding/logo", s.handleGetBrandingLogo, accPublic, nil, noTok, ownServer},
+		{"GET /api/legal/{kind}", s.handleGetLegalPage, accPublic, nil, noTok, ownServer},
+		{"GET /api/admin/branding", s.handleGetAdminBranding, accAdmin, nil, noTok, ownAdmin},
+		{"PATCH /api/admin/branding", s.handlePatchAdminBranding, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/branding/logo", s.handleUploadBrandingLogo, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/branding/logo", s.handleRemoveBrandingLogo, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/legal/{kind}", s.handlePutLegalPage, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/update", s.handleGetUpdate, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/update/settings", s.handlePatchUpdateSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/check", s.handleCheckUpdate, accAdmin, nil, noTok, ownAdmin},
@@ -39,6 +51,14 @@ func (s *adminAPI) routes() []route {
 		{"POST /api/admin/update/apply", s.handleApplyUpdate, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/provider/test", s.handleTestUpdateProvider, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/seed", s.handleRunSeed, accAdminSignedIn, nil, noTok, ownAdmin},
+		// The first start's languages (Setup): what the bundled packs
+		// offer, and the first administrator's pick.
+		{"GET /api/admin/setup/languages", s.handleGetFirstSeed, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/setup/languages", s.handleStartFirstSeed, accAdminSignedIn, nil, noTok, ownAdmin},
+		// Later, one language at a time (Server admin → Packs).
+		{"GET /api/admin/language-packs", s.handleGetLanguagePacks, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/language-packs/{code}", s.handleInstallLanguagePacks, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/language-packs/{code}", s.handleRemoveLanguagePacks, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/settings/auth", s.handleGetAuthSettings, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/settings/auth", s.handlePatchAuthSettings, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/settings/smtp", s.handleGetSMTP, accAdmin, nil, noTok, ownAdmin},
@@ -87,6 +107,14 @@ func (s *adminAPI) routes() []route {
 		{"GET /api/admin/users/{id}/deletion-preview", s.handleAdminDeletionPreview, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/users/{id}", s.handleAdminDeleteUser, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/audit", s.handleAdminAudit, accAdmin, nil, noTok, ownAdmin},
+		// Problem reports (docs/contracts/problem-reports/): the inbox, its Markdown export and the reader keys.
+		{"GET /api/admin/problem-reports", s.handleAdminProblemReports, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/problem-reports/export", s.handleAdminExportProblemReports, accAdmin, nil, noTok, ownAdmin},
+		{"PATCH /api/admin/problem-reports/{id}", s.handleAdminPatchProblemReport, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/problem-reports/{id}", s.handleAdminDeleteProblemReport, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/problem-reports/keys", s.handleAdminProblemReportKeys, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/problem-reports/keys", s.handleAdminCreateProblemReportKey, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/problem-reports/keys/{id}", s.handleAdminRevokeProblemReportKey, accAdmin, nil, noTok, ownAdmin},
 		// Storage overview (#310, docs/contracts/storage/): sizes and counts
 		// only, never a file's content or name; admin (anonymous 401,
 		// signed-in non-admin 403), no access tokens.
@@ -95,6 +123,15 @@ func (s *adminAPI) routes() []route {
 		{"GET /api/admin/storage/users", s.handleAdminStorageUsers, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/storage/users/{id}/ai-audio", s.handleAdminClearAIAudio, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/storage/backups/prune", s.handleAdminPruneBackups, accAdminSignedIn, nil, noTok, ownAdmin},
+		// Admin-provided AI with monthly budgets (#342, docs/contracts/ai-server/).
+		{"GET /api/admin/ai/server", s.handleGetServerAI, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/ai/server", s.handlePutServerAI, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/ai/server", s.handleDeleteServerAI, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"GET /api/admin/ai/budgets", s.handleAdminAIBudgets, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/ai/budgets/server", s.handleAdminPutAIBudget("server"), accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/ai/budgets/total", s.handleAdminPutAIBudget("total"), accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/ai/budgets/groups/{id}", s.handleAdminPutAIBudget("group"), accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/ai/budgets/users/{id}", s.handleAdminPutAIBudget("user"), accAdminSignedIn, nil, noTok, ownAdmin},
 		// Storage quotas, the file browser and orphaned files (#317, docs/contracts/storage/quotas.json).
 		{"GET /api/admin/storage/quotas", s.handleAdminStorageQuotas, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"PUT /api/admin/storage/quotas/server", s.handleAdminPutStorageQuota("server"), accAdminSignedIn, nil, noTok, ownAdmin},
@@ -119,7 +156,7 @@ func (s *adminAPI) routes() []route {
 		// The ticket routes are unauthenticated by design: the single-use
 		// ticket in the path is the credential, and anything but a live
 		// ticket is a 404 (a browser navigation cannot send a bearer token).
-		{"POST /api/account/export", s.handleExportStart, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/export", s.handleExportStart, accSession, []string{restrictionTerms}, noTok, ownSelf},
 		{"GET /api/account/export/{ticket}", s.handleExportDownload, accPublic, nil, noTok, ownTicket},
 		{"POST /api/account/restore", s.handleRestoreUpload, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/restore/safety-export", s.handleSafetyExportTicket, accUser, nil, noTok, ownSelf},

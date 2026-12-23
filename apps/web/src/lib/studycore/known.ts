@@ -57,6 +57,7 @@ export function familiarity(entryId: number, index: KnownIndex, threshold: numbe
 	return index.carded.has(entryId) ? 'learning' : 'new';
 }
 
+/** Whether the learner knows the entry: marked known, or a vocab card at the threshold or above. */
 export function isKnownEntry(entryId: number, index: KnownIndex, threshold: number = MASTERY_THRESHOLD): boolean {
 	return familiarity(entryId, index, threshold) === 'known';
 }

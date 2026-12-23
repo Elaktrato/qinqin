@@ -1,0 +1,10 @@
+{
+  "id": "ru-forms",
+  "name": "Russian word forms (test fixture)",
+  "version": "fixture",
+  "type": "lemma-forms",
+  "language": "ru",
+  "license": "CC0 1.0",
+  "attribution": "qinqin test fixtures",
+  "format": "forms-tsv"
+}

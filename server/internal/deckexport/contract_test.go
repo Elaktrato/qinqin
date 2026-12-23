@@ -133,7 +133,7 @@ func TestContractCSVRows(t *testing.T) {
 				for i, s := range e.Senses {
 					le.Senses = append(le.Senses, lexicon.Sense{DictionaryID: s.Dictionary, Ord: i, Glosses: s.Glosses})
 				}
-				book.Entries[e.ID] = Exportable(le, dicts, nil, e.OwnReadings)
+				book.Entries[e.ID] = Exportable(le, dicts, nil, e.OwnReadings, "en")
 			}
 			for _, s := range c.Sentences {
 				sn := Sentence{ID: s.ID, EntryID: s.EntryID, Text: s.Text, Translation: s.Translation, Credit: s.Credit}

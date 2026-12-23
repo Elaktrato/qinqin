@@ -21,8 +21,16 @@ describe('dictionary search.json', () => {
 		expect(url.pathname + url.search).toBe('/api/search?q=hao&lang=zh');
 	});
 
+	it('a hit found only by a rude meaning decodes with its mark (#789)', async () => {
+		const answer = fx.searchMeaning.answer as SearchHit[];
+		answerWith(answer);
+		const hits = await search('zh', 'come');
+		expect(hits).toEqual(answer);
+		expect(hits.map((h) => h.mark)).toEqual([undefined, 'vulg']);
+	});
+
 	it('every member of a hit is declared or named unread', () => {
-		for (const hit of fx.search.answer) {
+		for (const hit of [...fx.search.answer, ...fx.searchMeaning.answer]) {
 			expect(keys(hit)).toEqual(
 				members<SearchHit>(
 					{
@@ -34,6 +42,7 @@ describe('dictionary search.json', () => {
 						attrs: true,
 						radicalId: true,
 						source: true,
+						mark: 'mark' in hit,
 						glosses: true,
 						levels: true
 					},
@@ -43,7 +52,7 @@ describe('dictionary search.json', () => {
 			for (const r of hit.readings)
 				expect(keys(r)).toEqual(members<Reading>({ type: true, value: true, plain: true, ord: true }));
 			for (const g of hit.glosses)
-				expect(keys(g)).toEqual(members<SearchGloss>({ dictionaryId: true, gloss: true }));
+				expect(keys(g)).toEqual(members<SearchGloss>({ dictionaryId: true, gloss: true, glossLanguage: true }));
 			for (const l of hit.levels) expect(keys(l)).toEqual(members<SearchLevel>({ scheme: true, level: true }));
 		}
 	});

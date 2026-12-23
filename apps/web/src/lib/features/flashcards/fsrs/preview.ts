@@ -1,6 +1,7 @@
 // What a weight change would do to the schedule, computed before it is
 // applied, and the gate that decides whether it may be applied.
 
+import { soonerSchedule } from '#lib/studycore/sooner.ts';
 import { t } from '#lib/i18n/index.ts';
 import type { HeldOut } from './optimize';
 import { isValidReview, scheduleFor, sortedReviews } from '#lib/studycore/scheduler.ts';
@@ -31,6 +32,10 @@ function median(values: number[]): number {
 	return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
+/**
+ * What changing the weights from `from` to `to` would do to the schedule at `now`, and whether the change may be
+ * applied.
+ */
 export function previewChange(o: {
 	cards: readonly StudyCard[];
 	reviews: readonly ReviewEvent[];
@@ -54,8 +59,9 @@ export function previewChange(o: {
 	for (const card of o.cards) {
 		const history = byCard.get(card.id);
 		if (history === undefined) continue;
-		const a = scheduleFor(card.id, history, o.now, o.from, o.ctx.clock);
-		const b = scheduleFor(card.id, history, o.now, o.to, o.ctx.clock);
+		// A card brought forward by a sentence dictation is due at its ask under either set (study/sooner.json).
+		const a = soonerSchedule(card, scheduleFor(card.id, history, o.now, o.from, o.ctx.clock), history);
+		const b = soonerSchedule(card, scheduleFor(card.id, history, o.now, o.to, o.ctx.clock), history);
 		if (a === null || b === null) continue;
 		const last = Date.parse(sortedReviews(history)[history.length - 1].ts);
 		[a, b].forEach((s, side) => {

@@ -538,7 +538,7 @@ func TestSpeakUnavailable(t *testing.T) {
 	wantErr(t, err, http.StatusNotFound, "speech_unavailable")
 
 	f = newFixture(t, Limits{})
-	if err := SetEnabled(ctx, f.db, false); err != nil {
+	if _, err := SetEnabled(ctx, f.db, false, 0); err != nil {
 		t.Fatal(err)
 	}
 	_, err = f.svc.Speak(ctx, 1, zhReq("学校", "xuéxiào"))

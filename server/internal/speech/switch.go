@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 
+	"qinqin/internal/auth"
 	"qinqin/internal/dbx"
 )
 
@@ -27,12 +28,33 @@ func Enabled(ctx context.Context, q dbx.Querier) (bool, error) {
 	return v != "off", nil
 }
 
-// SetEnabled sets the switch.
-func SetEnabled(ctx context.Context, ex dbx.Execer, on bool) error {
+// SetEnabled sets the switch for administrator actorID and reports
+// whether it changed. A change is audited settings_changed (field "speech",
+// enabled) in the same transaction (#583); setting the value it already
+// has writes nothing.
+func SetEnabled(ctx context.Context, db *sql.DB, on bool, actorID int64) (bool, error) {
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
+		return false, err
+	}
+	defer tx.Rollback()
+	was, err := Enabled(ctx, tx)
+	if err != nil {
+		return false, err
+	}
+	if was == on {
+		return false, nil
+	}
 	v := "off"
 	if on {
 		v = "on"
 	}
-	_, err := ex.ExecContext(ctx, `INSERT INTO server_meta (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value`, enabledKey, v)
-	return err
+	if _, err := tx.ExecContext(ctx, `INSERT INTO server_meta (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value`, enabledKey, v); err != nil {
+		return false, err
+	}
+	if err := auth.Audit(ctx, tx, auth.AuditEvent{Action: "settings_changed", ActorID: actorID,
+		Detail: map[string]any{"field": "speech", "enabled": on}}); err != nil {
+		return false, err
+	}
+	return true, tx.Commit()
 }

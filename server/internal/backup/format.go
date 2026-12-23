@@ -7,6 +7,8 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+
+	"qinqin/internal/branding"
 )
 
 // Format identity. FormatVersion is the only compatibility key: a reader
@@ -191,6 +193,10 @@ type Account struct {
 	// archives.
 	Profile       *AccountProfile       `json:"profile,omitempty"`
 	Notifications []AccountNotification `json:"notifications,omitempty"`
+	// TermsAccepted (#339) lists the versions of this server's terms of use
+	// the user accepted and when, newest first, for information only: a
+	// restore never reads it. Absent when there is none and in older archives.
+	TermsAccepted []branding.Acceptance `json:"termsAccepted,omitempty"`
 }
 
 // AccountProfile is account.json's profile: the fields and the audience

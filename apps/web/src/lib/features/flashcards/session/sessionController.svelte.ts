@@ -63,6 +63,8 @@ import * as sessionEntries from './sessionEntries.ts';
 import * as sessionGrading from './sessionGrading.ts';
 import * as sessionCardMenu from './sessionCardMenu.ts';
 import * as sessionKeys from './sessionKeys.ts';
+import * as sessionRescue from './sessionRescue.ts';
+import type { RescueChange } from '#lib/features/flashcards/rescue/rescue.ts';
 import { hasWordAudio, hearsFirst, type Resolved } from './sessionResolve.ts';
 import type { LevelRequest } from './sessionLoad.ts';
 import { GRADES, STUDY_SCOPES } from './sessionKeys.ts';
@@ -87,6 +89,7 @@ export interface StudySessionOptions {
 
 type StudyDayRule = ReturnType<Session['zone']['day']>;
 
+/** The study session's state (#101); one per session page, built during its init so its effects run in order. */
 export class StudySessionController {
 	readonly #session: Session;
 	readonly #shortcuts: ShortcutStore;
@@ -172,6 +175,14 @@ export class StudySessionController {
 	leechPolicy = $state.raw<LeechPolicy>(DEFAULT_LEECH_POLICY);
 	leechNote = $state('');
 	newLeeches = $state(0);
+	// Leech rescue (sessionRescue.ts): the card the leech line is about (null: none, or offline), whether its sheet is
+	// open, a write running and its failure.
+	leechCardId = $state<string | null>(null);
+	rescueOpen = $state(false);
+	rescueBusy = $state(false);
+	rescueError = $state('');
+	/** The cards rescued in this session: a changed grade never brings them back into its queue. */
+	rescued = $state.raw<ReadonlySet<string>>(new Set());
 	entries = $state.raw<Record<number, Entry>>({});
 	// The known words at the session's start: a Read the sentence card (#184) lists the others.
 	sessionKnown = $state.raw<KnownIndex>(EMPTY_KNOWN_INDEX);
@@ -187,6 +198,8 @@ export class StudySessionController {
 	// after a failure, when the workspace switched them off, and offline.
 	sessionNotes = $state.raw<Map<number, string>>(new Map());
 	grading = $state(false);
+	/** Reveal and grade keys pressed while a grade saved, for the next cards in order (sessionKeys.ts). */
+	heldKeys = $state.raw<KeyboardEvent[]>([]);
 	// The names of the workspace's decks (deck · level on the kind label).
 	deckNames = $state.raw<Map<string, string>>(new Map());
 	// A level session's level, as "JLPT kanji N5".
@@ -269,6 +282,10 @@ export class StudySessionController {
 
 	readonly audioSettings = $derived.by(() => readAudioSettings(this.#session.workspaces.current?.settings));
 	readonly dictationSettings = $derived.by(() => readDictationSettings(this.#session.workspaces.current?.settings));
+	/** The person's dictionary order (dictionaryPrefs: their own, else the interface language's first). */
+	readonly dictionaryOrder = $derived.by(
+		() => this.#session.dictionaries.prefs(this.#session.workspaces.current).order
+	);
 	readonly currentAudio = $derived.by(() => sessionResolve.currentAudioOf(this, this.#deps));
 	#listenedFor: string | null = null;
 	#autoplayedFor: string | null = null;
@@ -324,7 +341,7 @@ export class StudySessionController {
 
 	/**
 	 * canSuspend: the card on screen is a stored card (a virtual item has no
-	 * row to mark until its first grade) and nothing else is running (#302).
+	 * row to mark until its first grade) and nothing else is running (#302), a leech rescue's write included.
 	 * Offline too (#455): the change waits in the outbox.
 	 */
 	readonly canSuspend = $derived.by(
@@ -332,6 +349,7 @@ export class StudySessionController {
 			this.viewing === null &&
 			!this.complete &&
 			!this.grading &&
+			!this.rescueBusy &&
 			this.resolved !== null &&
 			this.resolved.item.virtual !== true
 	);
@@ -475,6 +493,12 @@ export class StudySessionController {
 			);
 		});
 
+		// Keys pressed while the last grade saved (sessionKeys.ts) go to the next card once it is on screen.
+		$effect(() => {
+			if (this.heldKeys.length === 0 || this.grading || this.resolved === null) return;
+			untrack(() => this.releaseHeldKeys());
+		});
+
 		// Prepare the next card while this one shows (#486): load its entry and resolve it, so grading moves straight on.
 		// Not for a showing of the same card or word: its resolution may change with this one's grade.
 		$effect(() => {
@@ -533,7 +557,7 @@ export class StudySessionController {
 	};
 
 	levelEntriesRequest = (language: string | null): Promise<LevelRequest> =>
-		sessionLoad.levelEntriesRequest(this, language);
+		sessionLoad.levelEntriesRequest(this, this.#deps, language);
 
 	loadSessionNotes = (workspaceId: number, seq: number): Promise<void> =>
 		sessionLoad.loadSessionNotes(this, this.#deps, workspaceId, seq);
@@ -694,6 +718,8 @@ export class StudySessionController {
 	undoLeech = (at: number, workspaceId: number): Promise<void> =>
 		sessionGrading.undoLeech(this, this.#deps, at, workspaceId);
 
+	rescueLeech = (change: RescueChange): Promise<void> => sessionRescue.rescueLeech(this, this.#deps, change);
+
 	suspendCurrent = (): Promise<void> => sessionCardMenu.suspendCurrent(this, this.#deps);
 
 	unsuspendStep = (): Promise<void> => sessionCardMenu.unsuspendStep(this, this.#deps);
@@ -730,4 +756,6 @@ export class StudySessionController {
 		sessionGrading.submitGrade(this, this.#deps, value, source);
 
 	onKeydown = (event: KeyboardEvent): void => sessionKeys.onKeydown(this, this.#deps, event);
+
+	releaseHeldKeys = (): void => sessionKeys.releaseHeldKeys(this, this.#deps);
 }

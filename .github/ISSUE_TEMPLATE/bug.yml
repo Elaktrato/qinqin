@@ -1,0 +1,65 @@
+name: Bug report
+description: Something in qinqin does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. A security problem goes to private reporting instead (SECURITY.md), never here.
+        Look through the [Troubleshooting](https://github.com/Elaktrato/qinqin/wiki/Troubleshooting) page first.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Settings › Admin › Updates, or `GET /api/version` on your server.
+      placeholder: "0.14.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Web app in a browser
+        - Installed web app (PWA)
+        - Android app
+        - Browser add-on
+        - Server or Docker setup
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device or system
+      placeholder: "Firefox 140 on Windows 11, Pixel 8 with Android 16, Docker on Debian 13"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Screenshots help. Leave out personal data, passwords and API keys.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log or browser console
+      description: Optional. Paste the lines around the error; they are shown as code.
+      render: text

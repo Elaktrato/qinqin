@@ -23,12 +23,14 @@ updates:
       prefix: "build(deps)"
 
   # The web app (its lockfile also builds the browser add-on, which has no dependencies of its own), the Android
-  # shell's npm side (Capacitor) and the font pack tools (build-time only).
+  # shell's npm side (Capacitor), the font pack tools (build-time only) and web-ext, which signs the Firefox add-on in
+  # addon-sign.yml (#754).
   - package-ecosystem: "npm"
     directories:
       - "/apps/web"
       - "/apps/android"
       - "/scripts/fonts"
+      - "/scripts/addon-sign"
     target-branch: "develop"
     schedule:
       interval: "weekly"
@@ -45,9 +47,14 @@ updates:
     # ^5 || ^6, so everything stays on TypeScript 6. Re-checked 2026-12-11: svelte-check 4.7.9 is still
     # the newest and still peers on ^5 || ^6, and SvelteKit 3.5.2 peers on ^6.0.0 || ^7.1.0 (7.0.2, the
     # newest TypeScript, is outside it). Lift this once both support it.
+    # jsdom 31.3 moved the Blob internals that Vitest 5.1.2 reads in URL.createObjectURL ("Vitest cannot read the
+    # bytes of a jsdom Blob"), which breaks every recording test of the web app (PR 810). The web app stays on
+    # jsdom 31.2.0 until a Vitest release reads 31.3; lift this then.
     ignore:
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "jsdom"
+        versions: ["31.3.x"]
     open-pull-requests-limit: 5
     commit-message:
       prefix: "build(deps)"

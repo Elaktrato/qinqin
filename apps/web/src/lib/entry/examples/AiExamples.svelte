@@ -43,6 +43,8 @@
 	let available = $state<boolean | null>(null);
 	// #319: the caller's groups do not allow AI (the status says so).
 	let denied = $state(false);
+	// #342: the server's AI budget for the month is used up.
+	let budgetOut = $state(false);
 	let names = $state<ReadonlyMap<string, string>>(new Map());
 	let level = $state<ExampleLevel>('beginner');
 	let levelPicked = $state(false);
@@ -86,6 +88,7 @@
 			(s) => {
 				available = s.available;
 				denied = s.reason === 'permission_denied';
+				budgetOut = s.reason === 'budget_exhausted';
 			},
 			() => (available = false)
 		);
@@ -173,6 +176,11 @@
 		{#if drafts.length === 0}<p class="intro">{t('entry.examples.intro')}</p>{/if}
 		{#if available === false && denied}
 			<p class="hint">{t('groups.permissions.off.aiOwnKey')}</p>
+		{:else if available === false && budgetOut}
+			<p class="hint">
+				{t('settings.ai.banner.budgetExhausted')}
+				<a href="/settings?tab=ai">{t('entry.examples.settingsLink')}</a>
+			</p>
 		{:else if available === false}
 			<p class="hint">
 				{t('entry.examples.noKey')} <a href="/settings?tab=ai">{t('entry.examples.settingsLink')}</a>

@@ -101,26 +101,39 @@ export interface StorageUsersPage {
 	users: StorageUser[];
 }
 
+/** GET /api/admin/storage: the last storage scan and disk figures. */
 export function getStorage(): Promise<StorageAnswer> {
-	return api('/api/admin/storage');
+	return api<StorageAnswer, 'GET /api/admin/storage'>('/api/admin/storage');
 }
 
+/** POST /api/admin/storage/refresh: starts a new storage scan. */
 export function refreshStorage(): Promise<{ scan: StorageScan }> {
-	return api('/api/admin/storage/refresh', { method: 'POST' });
+	return api<{ scan: StorageScan }, 'POST /api/admin/storage/refresh'>('/api/admin/storage/refresh', {
+		method: 'POST'
+	});
 }
 
+/** GET /api/admin/storage/users: a page of per-account storage use. */
 export function getStorageUsers(offset: number, limit: number): Promise<StorageUsersPage> {
-	return api(`/api/admin/storage/users?offset=${offset}&limit=${limit}`);
+	return api<StorageUsersPage, 'GET /api/admin/storage/users'>(
+		`/api/admin/storage/users?offset=${offset}&limit=${limit}`
+	);
 }
 
 /** The administrator re-authenticates (#367, admin-reauth.json). */
 export function clearUserAIAudio(userId: number, reauth: Reauth): Promise<{ clips: number; bytes: number }> {
-	return api(`/api/admin/storage/users/${userId}/ai-audio`, { method: 'DELETE', body: { ...reauth } });
+	return api<{ clips: number; bytes: number }, 'DELETE /api/admin/storage/users/{id}/ai-audio'>(
+		`/api/admin/storage/users/${userId}/ai-audio`,
+		{ method: 'DELETE', body: { ...reauth } }
+	);
 }
 
 /** The administrator re-authenticates (#367). */
 export function pruneSafetyExports(reauth: Reauth): Promise<{ files: number; bytes: number }> {
-	return api('/api/admin/storage/backups/prune', { method: 'POST', body: { ...reauth } });
+	return api<{ files: number; bytes: number }, 'POST /api/admin/storage/backups/prune'>(
+		'/api/admin/storage/backups/prune',
+		{ method: 'POST', body: { ...reauth } }
+	);
 }
 
 // ---- quotas, the file browser and orphaned files (#317, docs/contracts/storage/quotas.json) ----
@@ -187,31 +200,53 @@ export interface OrphansAnswer {
 	bytes: number;
 }
 
+/** GET /api/admin/storage/quotas: the storage quotas. */
 export function getQuotas(): Promise<QuotasAnswer> {
-	return api('/api/admin/storage/quotas');
+	return api<QuotasAnswer, 'GET /api/admin/storage/quotas'>('/api/admin/storage/quotas');
 }
 
 /** Replaces a quota; all limits null removes it. */
 export function putQuota(scope: QuotaScope, id: number, limits: QuotaLimits): Promise<{ limits: QuotaLimits }> {
-	const path = scope === 'server' ? 'server' : `${scope === 'group' ? 'groups' : 'users'}/${id}`;
-	return api(`/api/admin/storage/quotas/${path}`, { method: 'PUT', body: { limits } });
+	type Out = { limits: QuotaLimits };
+	switch (scope) {
+		case 'server':
+			return api<Out, 'PUT /api/admin/storage/quotas/server'>('/api/admin/storage/quotas/server', {
+				method: 'PUT',
+				body: { limits }
+			});
+		case 'group':
+			return api<Out, 'PUT /api/admin/storage/quotas/groups/{id}'>(`/api/admin/storage/quotas/groups/${id}`, {
+				method: 'PUT',
+				body: { limits }
+			});
+		case 'user':
+			return api<Out, 'PUT /api/admin/storage/quotas/users/{id}'>(`/api/admin/storage/quotas/users/${id}`, {
+				method: 'PUT',
+				body: { limits }
+			});
+	}
 }
 
+/** GET /api/admin/storage/files: a page of stored files, filtered by category and account. */
 export function getStorageFiles(q: StorageFilesQuery): Promise<StorageFilesPage> {
 	const p = new URLSearchParams({ offset: String(q.offset), limit: String(q.limit) });
 	if (q.category) p.set('category', q.category);
 	if (q.user) p.set('user', String(q.user));
 	if (q.sort) p.set('sort', q.sort);
-	return api(`/api/admin/storage/files?${p}`);
+	return api<StorageFilesPage, 'GET /api/admin/storage/files'>(`/api/admin/storage/files?${p}`);
 }
 
+/** GET /api/admin/storage/orphans: stored files no row refers to any more. */
 export function getOrphans(): Promise<OrphansAnswer> {
-	return api('/api/admin/storage/orphans');
+	return api<OrphansAnswer, 'GET /api/admin/storage/orphans'>('/api/admin/storage/orphans');
 }
 
 /** The administrator re-authenticates (#367). */
 export function removeOrphans(reauth: Reauth): Promise<{ files: number; bytes: number }> {
-	return api('/api/admin/storage/orphans/remove', { method: 'POST', body: { ...reauth } });
+	return api<{ files: number; bytes: number }, 'POST /api/admin/storage/orphans/remove'>(
+		'/api/admin/storage/orphans/remove',
+		{ method: 'POST', body: { ...reauth } }
+	);
 }
 
 /** GET /api/account/storage: the caller's own files and the limits that apply (0: none). */
@@ -230,6 +265,7 @@ export interface MyStorage {
 	full: { key: QuotaKey; usedBytes: number; limitBytes: number }[];
 }
 
+/** GET /api/account/storage: the signed-in person's own storage use. */
 export function getMyStorage(): Promise<MyStorage> {
-	return api('/api/account/storage');
+	return api<MyStorage, 'GET /api/account/storage'>('/api/account/storage');
 }

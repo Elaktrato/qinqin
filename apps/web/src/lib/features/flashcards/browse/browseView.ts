@@ -5,7 +5,7 @@
 
 import { formatDay, formatNumber, formatRelative } from '#lib/i18n/format.ts';
 import { t } from '#lib/i18n/index.ts';
-import { daysBetweenDates } from '#lib/time/studyDay.ts';
+import { addDays, daysBetweenDates } from '#lib/time/studyDay.ts';
 import { GENERAL_DECK_ID, type StudyCardKind } from '#lib/studycore/types.ts';
 import type { BulkChange } from '../commands/bulk';
 import type { BrowseRow } from './browseRows';
@@ -13,6 +13,7 @@ import type { DecksSnapshot } from '../decks/decksData.svelte';
 import { flashcardsHref } from '../route';
 import { writeQuery, type BrowseQuery, type BrowseState, type QueryEnv, type SortKey } from './query';
 
+/** The card browser's label of a card state. */
 export function stateLabel(state: BrowseState): string {
 	switch (state) {
 		case 'new':
@@ -30,6 +31,7 @@ export function stateLabel(state: BrowseState): string {
 	}
 }
 
+/** The label of a card kind. */
 export function kindLabel(kind: StudyCardKind): string {
 	switch (kind) {
 		case 'vocab':
@@ -55,6 +57,7 @@ export function kindLabel(kind: StudyCardKind): string {
 	}
 }
 
+/** The card browser's column header for a sort key. */
 export function columnLabel(key: SortKey): string {
 	switch (key) {
 		case 'added':
@@ -132,6 +135,10 @@ export function doneText(change: BulkChange, count: number, deckName: string): s
 			return t('flashcards.browse.done.untagged', { count, tag: change.tag.trim() });
 		case 'delete':
 			return t('flashcards.browse.done.deleted', { count });
+		case 'rest':
+			return t('flashcards.rescue.done.rested', { count, day: formatDay(addDays(change.until, 1)) });
+		case 'restart':
+			return t('flashcards.rescue.done.restarted', { count });
 	}
 }
 
@@ -152,6 +159,7 @@ export function gradeLabel(grade: number): string {
 /** The dialogs of the bulk bar (and saving a filter). */
 export type DialogKind = 'move' | 'tag' | 'untag' | 'reset' | 'delete' | 'save';
 
+/** The title of a bulk dialog for `count` cards. */
 export function dialogTitle(kind: DialogKind, count: number): string {
 	switch (kind) {
 		case 'move':
@@ -169,6 +177,7 @@ export function dialogTitle(kind: DialogKind, count: number): string {
 	}
 }
 
+/** The confirm button's label of a bulk dialog. */
 export function dialogConfirm(kind: DialogKind, count: number): string {
 	switch (kind) {
 		case 'move':

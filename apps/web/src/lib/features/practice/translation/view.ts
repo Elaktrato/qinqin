@@ -22,6 +22,7 @@ export function tatoebaCredit(c: PromptCredit): SentenceCredit {
 
 export const SOURCES: readonly PromptSource[] = ['tatoeba', 'course', 'ai'];
 
+/** The label of where a translation prompt came from (Tatoeba, a course, or the AI). */
 export function sourceLabel(source: PromptSource): string {
 	if (source === 'tatoeba') return t('practice.translation.source.tatoeba');
 	if (source === 'course') return t('practice.translation.source.course');

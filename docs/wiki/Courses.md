@@ -1,14 +1,15 @@
 # Courses
 
 **Courses** (`/courses`) is a guided path through a language: sections that follow the levels (≈ HSK 1–4 for
-Chinese, ≈ JLPT N5–N3 for Japanese, plus a start section), units with a theme, and small lessons of a few minutes
+Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, ≈ A1–B2 for German, plus a start section), units with a theme, and small lessons of a few minutes
 each. The course of your workspace's language is the one the server has installed; a server with more than one
 course for a language lets you pick it at the top of the page (remembered on this device). A server without a course
 for your language says so.
 
 ## The bundled courses
 
-qinqin ships two courses, installed with the other bundled packs (`zh-course`, `ja-course`):
+qinqin ships five courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -21,10 +22,34 @@ qinqin ships two courses, installed with the other bundled packs (`zh-course`, `
   whether to keep showing romaji), the first kanji with on and kun readings and stroke order, days, dates and time,
   counters and first sentences (42 kanji); then ≈ N5 (14 units),
   ≈ N4 (20) and ≈ N3 (36). The words come from the estimated JLPT word list.
+- **Russian (≈ A1–B1):** a start section "Before the words": the Cyrillic letters in five groups (familiar letters,
+  false friends, new shapes, new sounds, я ё ю and the signs ь ъ), each with practice in the Cyrillic trainer
+  (Scripts), then hard and soft consonants, stress and unstressed vowels, reading rules and first phrases; then ≈ A1
+  (9 units), ≈ A2 (16) and ≈ B1 (15). The words come from `ru-levels` (OpenRussian's levels, not the official ТРКИ
+  levels) once your server has it; the course leaves out about twenty ≈ B1 words of war and literature. Titles,
+  explanations and translations are in English and in German (your interface language), and a German interface opens
+  the German grammar lessons (`ru-grammar-de`) when they are installed. Examples and texts carry stress marks over the
+  stressed vowel; ordinary Russian text does not.
+- **German (≈ A1–B2), for Croatian speakers:** a start section "Before the words" (Prije riječi): the alphabet and
+  spelling, long and short vowels, ä ö ü, ei ie eu au, consonants (the two kinds of ch, r, ng, final devoicing),
+  stress, words that differ in Austria, Switzerland and the north, du and Sie with first phrases, numbers and the
+  clock, with listening checks such as schon or schön; then ≈ A1 (13 units), ≈ A2 (15), ≈ B1 (13) and ≈ B2 (11),
+  with every Croatian-explained grammar lesson (`de-grammar-hr`). The words come from `de-levels` (estimated levels,
+  not the official Goethe levels). Titles, explanations and translations are in Croatian (and in English for an
+  English interface).
+- **European Portuguese (≈ A1–B1):** the Portuguese of Portugal. A start section "Sounds and spelling": stress and the
+  written accents, the weak vowels, open and closed vowels, nasal vowels and the special consonants (the
+  pronunciation lessons of the Portuguese grammar, each sound written in IPA), then first phrases (greetings, *tu*
+  and *o senhor / a senhora*, please and thank you) and numbers to 20; then ≈ A1 (11 units), ≈ A2 (16) and ≈ B1 (15).
+  The words come from `pt-levels` (estimated levels, not the official Camões levels) once your server has it; the
+  course leaves out about 100 words (word forms, names, Brazilian-only and genre words of a frequency band).
+  Titles, explanations and translations are in English and in German, and a German interface opens the German grammar
+  lessons (`pt-grammar-de`) when they are installed. Every unit of ≈ A1–B1 has a reading text, set in Portugal.
 
-Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2 and
-≈ N5–N4 each end with a short reading text written for the course, with a translation; it uses the words you have met
-in the course so far and at most a few new ones, which the reading shows with their reading and meaning. The higher
+Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
+≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese) each end with a short reading text written for the course, with a translation; it uses the words you have met
+in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
+have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
 were reviewed by agents acting as native-speaker teachers, not yet by a person. With **Traditional** chosen (Settings →
 Reading aids → Chinese characters), the Chinese course shows its characters, words and texts in traditional
@@ -48,8 +73,8 @@ A lesson opens full screen, without the bottom bar: a thin progress line at the 
 button at the bottom. The ✕ (or the back button on Android) leaves the lesson; a lesson you leave starts again next
 time.
 
-- **New words:** each word with its reading (unless you hide that romanisation, Settings → Workspaces), its meaning and
-  the device voice, then a short check: what each word means, and which word means what. A wrong answer is asked once
+- **New words:** each word with its reading (unless you hide that romanisation, Settings → Reading aids), its meaning and
+  the device voice (a single character also shows its [origin and historical forms](Searching-and-entries#entries) where the server has them), then a short check: what each word means, and which word means what. A wrong answer is asked once
   more at the end.
 - **Script:** the unit's hanzi or kanji, and a link to the [Scripts trainer](Scripts-trainer) for kana.
 - **Grammar:** a [grammar lesson](Grammar-lessons) and its fill-the-gap exercises; it counts as a grammar run too.
@@ -63,7 +88,7 @@ time.
   language (with their reading and a button to hear them), then quick checks; some end with a set-up choice
   (simplified or traditional; pinyin, bopomofo or both; in Japanese, romaji or kana only), saved at once and changeable in Settings → Reading aids. With
   bopomofo or pinyin only, the start section shows only that notation's unit. A check that plays a sound is left out
-  without a voice, and the lesson's last page says how many were left out, with a link to Settings → Sound.
+  without a voice, and the lesson's last page says how many were left out, with a link to Settings → Sound and speaking.
 - **Taiwan's Mandarin:** with traditional characters or bopomofo alone, the course teaches Taiwan's readings (星期 is
   xīngqí, ㄒㄧㄥ ㄑㄧˊ) where they differ from the mainland's, and its voice is a Taiwan one (zh-TW) when your device
   has it. The server's natural voice keeps its own accent but is given the Taiwan reading of a word or line that has one. Bopomofo is always shown in Taiwan's reading. A word in a lesson shows its pinyin and its bopomofo, each as
@@ -110,8 +135,8 @@ know well) are asked only when nothing else is left. A wrong answer shows the ri
 
 If you already know some of the language, **Already know some? Find your place** on the roadmap (shown until you
 have finished a unit of a level) takes the section exams one after another, starting at the first level. Each exam
-stops as soon as its result is clear. After a pass you take the next level's exam, or choose **Start here** to begin
-at the next level; the first exam you do not pass is where you start. Not passing the very first one starts you at
+stops as soon as its result is clear. After a pass you take the next level's exam (**Next: the … exam**), or choose **Start at … instead** to
+begin at the next level; the first exam you do not pass is where you start. Not passing the very first one starts you at
 the beginning of the course, nothing skipped. Everything you pass is skipped as above.
 
 ## Home and starting out
@@ -119,14 +144,18 @@ the beginning of the course, nothing skipped. Everything you pass is skipped as 
 - **Continue course** on the home page (first in the default home layout) shows where you are in your course and the
   next lesson one tap away (**Start** at the beginning, **Continue** afterwards, the unit test when its lessons are
   done), with how many units are done and words met. A workspace whose language has no course shows nothing there.
-- A new workspace whose language has a course asks **How would you like to start?** on the home page:
-  - **I'm new to <language>:** **Start the course** at its first lesson, and **Also add the Starter words** (the
-    picture words of [Starter mode](Settings-tour), which the course does not include) with Starter mode on.
-  - **I know some already:** **Find your place** (below), or **Tell us which levels you know** (the level
-    declaration in Settings → Study → What you already know).
+- A new workspace whose language has a course asks **How would you like to start?** on the home page, with one
+  choice and one **Start**:
+  - **Follow the course**: its first lesson.
+  - **Start with the most useful words**: the Starter words (the picture words of [Starter mode](Settings-tour),
+    which the course does not include) added to your decks, with Starter mode on (offered where the language has
+    them).
+  - **Find my level first**: [Find your place](#find-your-place).
+  - **I know some already**: mark a level as known, in Settings → Study → What you already know.
 
   The card replaces the separate Starter and placement offers for such a language and goes away once you have a
-  card, a known word or a finished lesson, or when you choose **Not now** (on this device).
+  card, a known word or a finished lesson, or when you choose **Not now** (on this device; in the home page's edit
+  mode its × does the same, and the list of hidden widgets brings it back).
 - **Course work counts**: a finished lesson (except a grammar lesson, which counts as a grammar lesson), a unit test
   and a section exam are each a point on the [heatmap](Stats-and-heatmap) (once a day each), 20 XP, and a day for your
   streak; "Course lessons" is a [daily goal](Daily-goals) and a row of the [weekly summary](Weekly-summary).

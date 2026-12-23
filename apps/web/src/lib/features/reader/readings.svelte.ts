@@ -13,6 +13,8 @@ import type { ReaderDisplay } from './displaySettings';
 import { paragraphString, type Run } from './paragraphText';
 import { annotateParagraph, type Piece } from './smartReadings';
 import { wordRanges, type WordRange } from './wordRanges';
+import { hasInWordReadings } from '#lib/languages/profiles.ts';
+import { wordCountsSupported } from './wordsPanel';
 
 /** What needs the matches: generated readings, and word states or coverage. */
 export interface ReadingsWant {
@@ -35,12 +37,23 @@ export interface ReadingsInput {
 	want?: ReadingsWant;
 }
 
-const LANGUAGES = new Set(['zh', 'ja']);
+/** The languages whose generated readings go over the word (pinyin, kana). */
+const RUBY_LANGUAGES = new Set(['zh', 'ja']);
 
-function wantOf(display: ReaderDisplay, want?: ReadingsWant): ReadingsWant {
-	return want ?? { readings: display.readings !== 'never', words: display.highlightWords };
+/**
+ * wantOf: what the language may have of what is asked: readings in Chinese and Japanese (over the word) and in a
+ * language whose reading is written in the word (Russian stress, #719); word states and coverage in a language whose
+ * whole words the Reader reads (the profile's `wordCounts`: zh, ja, de, ru, #728).
+ */
+function wantOf(display: ReaderDisplay, want: ReadingsWant | undefined, lang: string): ReadingsWant {
+	const asked = want ?? { readings: display.readings !== 'never', words: display.highlightWords };
+	return {
+		readings: asked.readings && (RUBY_LANGUAGES.has(lang) || hasInWordReadings(lang)),
+		words: asked.words && wordCountsSupported(lang)
+	};
 }
 
+/** The open chapter's dictionary matches, loaded only when readings, word highlighting or the Words panel need them. */
 export class ReadingsController {
 	pieces = $state.raw<ReadonlyMap<number, Piece[]>>(new Map());
 	/** New and learning words per paragraph; empty unless highlighting is on. */
@@ -78,7 +91,8 @@ export class ReadingsController {
 	#words(p: number): WordRange[] | null {
 		const input = this.#input;
 		const matches = this.#matches.get(p);
-		if (!input || !matches || !input.display.highlightWords) return null;
+		if (!input || !matches || !input.display.highlightWords || !wantOf(input.display, input.want, input.lang).words)
+			return null;
 		return wordRanges(matches, input.index, input.display.smartThreshold, input.lang);
 	}
 
@@ -97,7 +111,7 @@ export class ReadingsController {
 	/** The matches and progress, for the Words panel only (no copies for readings alone). */
 	#publish(): void {
 		this.key = this.#key;
-		const words = this.#input ? wantOf(this.#input.display, this.#input.want).words : false;
+		const words = this.#input ? wantOf(this.#input.display, this.#input.want, this.#input.lang).words : false;
 		this.matches = words ? new Map(this.#matches) : new Map();
 		this.progress = { done: this.#matches.size, total: this.#total };
 	}
@@ -125,9 +139,9 @@ export class ReadingsController {
 	}
 
 	async run(input: ReadingsInput): Promise<void> {
-		const want = wantOf(input.display, input.want);
+		const want = wantOf(input.display, input.want, input.lang);
 		this.#input = input;
-		if ((!want.readings && !want.words) || !LANGUAGES.has(input.lang)) {
+		if (!want.readings && !want.words) {
 			this.stop();
 			return;
 		}
@@ -164,7 +178,7 @@ export class ReadingsController {
 	/** A new setting or known index: re-apply the rules to the loaded matches. */
 	update(display: ReaderDisplay, index: KnownIndex, want?: ReadingsWant): void {
 		if (!this.#input) return;
-		const w = wantOf(display, want);
+		const w = wantOf(display, want, this.#input.lang);
 		if (!w.readings && !w.words) {
 			this.stop();
 			return;

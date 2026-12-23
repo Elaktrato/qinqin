@@ -19,6 +19,10 @@ type credentials struct {
 	DeviceName string  `json:"deviceName"` // login only; a client's own label for the session
 	Email      *string `json:"email"`      // register only
 	Invite     string  `json:"invite"`     // register only: the token from an invite link
+	// AcceptTerms is the version of the terms of use the person accepted on
+	// the sign-up form (register only, #339): required, and the current one,
+	// while the server requires acceptance; 0 otherwise.
+	AcceptTerms int `json:"acceptTerms"`
 	// Website is a honeypot (register only, #321): the form hides it from
 	// people, so a filled one is a bot. It answers like a queued sign-up and
 	// stores nothing.
@@ -68,58 +72,21 @@ func (s *authAPI) handleRegister(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "bad_request", "Username and password are required.")
 		return
 	}
-	set, err := auth.LoadSettings(r.Context(), s.db)
-	if err != nil {
-		internal(err)
-		return
-	}
-	users, err := auth.CountUsers(r.Context(), s.db)
-	if err != nil {
-		internal(err)
-		return
-	}
 	// Who may register decides before any policy or taken check, so an
 	// outsider learns nothing about usernames or emails.
-	useInvite := false
+	adm, err := auth.Admit(r.Context(), s.db, isAdmin, req.Invite)
 	switch {
-	case isAdmin:
-	case users == 0:
-		// No administrator yet: closed whatever the stored mode (#211).
+	case errors.Is(err, auth.ErrRegistrationClosed):
 		writeError(w, http.StatusForbidden, "registration_closed", registrationClosedMessage)
 		return
-	case req.Invite != "":
-		if set.Registration == "closed" {
-			writeError(w, http.StatusForbidden, "registration_closed", registrationClosedMessage)
-			return
-		}
-		useInvite = true
-	case set.Registration == "closed":
-		writeError(w, http.StatusForbidden, "registration_closed", registrationClosedMessage)
-		return
-	case set.Registration == "invite":
+	case errors.Is(err, auth.ErrInviteInvalid):
 		writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 		return
+	case err != nil:
+		internal(err)
+		return
 	}
-	queue := !isAdmin && set.Registration == "approval"
-	if queue && useInvite {
-		q, err := auth.InviteQueues(r.Context(), s.db, req.Invite)
-		if errors.Is(err, auth.ErrInviteInvalid) {
-			writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
-			return
-		} else if err != nil {
-			internal(err)
-			return
-		}
-		queue = q
-	} else if useInvite {
-		if _, err := auth.CheckInvite(r.Context(), s.db, req.Invite); errors.Is(err, auth.ErrInviteInvalid) {
-			writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
-			return
-		} else if err != nil {
-			internal(err)
-			return
-		}
-	}
+	set, useInvite, queue := adm.Settings, adm.UseInvite, adm.Queue
 	if err := auth.CheckNewUsername(r.Context(), s.db, req.Username); err != nil {
 		switch {
 		case errors.Is(err, auth.ErrInvalidUsername):
@@ -135,6 +102,17 @@ func (s *authAPI) handleRegister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	nu := auth.NewUser{Username: req.Username, EmailVerified: isAdmin}
+	// The terms of use (#339): someone signing up accepts the current
+	// version on the form. An administrator creating an account accepts
+	// nothing for the person, who is asked at the first sign-in. A bot that
+	// filled the honeypot of a queued sign-up is answered as queued anyway.
+	if !isAdmin && (!queue || req.Website == "") {
+		version, ok := s.signUpTerms(w, r, req.AcceptTerms)
+		if !ok {
+			return
+		}
+		nu.TermsVersion = version
+	}
 	// Whether an address is in use is never told to someone registering
 	// (#325): their address is stored unverified, and only the account that
 	// proves it owns it. An administrator's address counts as verified, and
@@ -413,7 +391,7 @@ func (s *authAPI) handleMe(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	s.hideEmailWhenOff(r, &p.User)
 	// me is the user object plus what the session may do: "restriction" is
-	// "", "password_change" or "mfa_enrollment".
+	// "", "password_change", "mfa_enrollment" or "terms_acceptance".
 	st, err := auth.LoadMFAState(r.Context(), s.db, p.User.ID)
 	if err != nil {
 		writeInternal(w, r, err)
@@ -471,12 +449,18 @@ func (s *authAPI) handleMe(w http.ResponseWriter, r *http.Request) {
 const (
 	restrictionPasswordChange = "password_change"
 	restrictionMFAEnrollment  = "mfa_enrollment"
+	// restrictionTerms: the server requires the current terms of use and
+	// the account has not accepted them yet (#339).
+	restrictionTerms = "terms_acceptance"
 )
 
 // restrictionError maps a restriction to its 403 code and sentence.
 func restrictionError(restriction string) (code, message string) {
 	if restriction == restrictionPasswordChange {
 		return "password_change_required", "You must choose a new password before you continue."
+	}
+	if restriction == restrictionTerms {
+		return "terms_acceptance_required", "You must accept the terms of use before you continue."
 	}
 	return "mfa_enrollment_required", "You must set up two-factor authentication before you continue."
 }

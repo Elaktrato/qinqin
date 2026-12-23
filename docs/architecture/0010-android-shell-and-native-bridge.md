@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #35, #36, #37, #148, #283, #459, #468. A merge from one of these issues that changes what this record names updates the record.
+Touched by: #35, #36, #37, #148, #283, #456, #459, #468, #594, #731. A merge from one of these issues that changes what this record names updates the record.
 
 ## Context
 
@@ -17,15 +17,16 @@ UI in native code.
 ## Decision
 
 - **The shell is a Capacitor project, `apps/android`.** It bundles one small page, the first-run "Server
-  address" screen (`apps/android/src/firstrun/`), and loads **the web app from the user's own server**, never a
-  copy in the APK. The server's API is reached with relative paths from its own origin: no CORS, and the web
-  app's version is always the server's. Native code is added only where a WebView falls short, through
-  Capacitor plugins.
+  address" screen (`apps/android/src/firstrun/`), and loads **the web app from the user's own server**: the
+  server's API is reached with relative paths from its own origin, no CORS, and the web app's version is the
+  server's. The one exception is a plain-http server on the local network, which gets the copy of the web app
+  built into the APK (#456, below). Native code is added only where a WebView falls short, through Capacitor
+  plugins.
 - **Loading from a runtime address.** Capacitor's `server.url` is a build-time value, so MainActivity
   (`apps/android/android/app/src/main/java/qinqin/shell/MainActivity.java`) builds Capacitor's configuration on every start:
   with a saved server, the server URL is that origin; without one (first run, after Change server, or when the
-  saved server failed to load) it is the bundled screen at `https://localhost`, which gets the failure kind in
-  its query. The address is kept in private SharedPreferences (`ServerStore.java`) and changed only through
+  saved server failed to load) it is the bundled screen at `http://localhost/first-run/index.html` (Capacitor's
+  local server, scheme http, `ShellConfig.java`), which gets the failure kind in its query. The address is kept in private SharedPreferences (`ServerStore.java`) and changed only through
   the shell's own plugin `QinqinShell` (`ShellPlugin.java`), which restarts the activity.
 - **The bridge is for one origin.** Capacitor injects its bridge with a document-start script and a message
   listener limited to the allowed origin rules, which here are the server's origin and the bundled screen's;
@@ -40,11 +41,33 @@ UI in native code.
   Retry and Change server. When a service worker can serve the app offline, the navigation does not fail, so the
   web app's own offline start (#35) is untouched. The first page of a launch is retried once after a second, whatever
   the error (`LoadFailure.java`), with the WebView hidden meanwhile: on an offline cold start the worker sometimes
-  misses the first navigation (Chromium then reports net::ERR_EMPTY_RESPONSE), and the second try is served by it.
+  misses the first navigation (Chromium then reports net::ERR_EMPTY_RESPONSE or net::ERR_SOCKET_NOT_CONNECTED: it asked
+  the network, not the worker), and the second try is served by it. The emulator driver judges a cold start on the
+  page that retry brings, not on the hidden error page before it (#771, `e2e/firstPage.mjs`).
   A saved origin that answers with something that is not qinqin
   (an HTTP error for the first page, or on an online start a native `GET /api/version` re-check, `ServerCheck.java`,
   that is not `"app": "qinqin"`) gets the same screen (`error=notQinqin`); a failure to reach it at all never does.
   A launcher shortcut "Change server" (long-press the icon) forgets the address from outside the web app.
+- **Plain-http servers get the web app from the APK (#456, `docs/contracts/app-origin/`).** A plain-http origin is
+  no secure context, so the server's own web app there gets no service worker and no offline start. For a saved
+  server that is http on a private, non-loopback host (`BundleMode.eligible`), the shell runs the web app built
+  into the APK (`apps/android/scripts/build-first-run.mjs` copies the web app's build into `www/` with a meta CSP from
+  `apps/web/scripts/android-bundle.mjs`, and writes `www/bundle.json` with the contract it was built against) at
+  a name of its own under localhost (`http://s<hash>.localhost`, `BundleMode.hostFor`), a secure context, so each
+  server's session, data and outbox stay apart as they did in the server's own origin. That page reaches the server
+  cross-origin (`lib/api/origin.ts`, told the
+  server by `QinqinShell.bundledServer`) with a bearer session token and no cookie; the server allows the app
+  origin by CORS (`QINQIN_APP_ORIGINS`, default `http://*.localhost`). https servers and loopback servers keep the
+  server's web app. The native `/api/version` re-check sends that bundled origin as `Origin` and stores whether the
+  server allows it and its contract (`ServerCheck.java`, `ServerStore.checked`); a server that refuses the origin
+  or is older than the bundle's contract gets its own web app again. The two web apps keep their data in different
+  origins, so the mode changes only once the web app of the current mode reported an empty outbox and no file kept only
+  on the phone (Reader photos and PDFs, second subtitles, video line clips, kept recordings: never uploaded)
+  (`QinqinShell.reportOutbox`, `lib/native/handover.ts`) after a check said OK, or on a server's very first start on an install that never ran a server before #456 (`ServerStore.noteInstall`)
+  (`BundleMode.decide`); into the bundled web app on the activity's next start (never under a page in use), out of
+  it (the server refuses the origin or is too old) at once, since that page cannot send its outbox anyway. That state is kept per server (`ServerStore.java`, its keys under `bundle|<origin>|`),
+  so saving another server and coming back finds it again. The bundled
+  page is not the first-run screen: it cannot call setServer or retry.
 - **`apps/web/src/lib/native` is the web app's only door to the shell.** Every function does nothing in a
   normal browser (it checks `window.Capacitor.isNativePlatform()`), and nothing else in the web app mentions
   the shell or the global. It imports **no `@capacitor/*` package**: the same build runs in browsers, and the
@@ -80,7 +103,8 @@ UI in native code.
   never refuses a shell, and the shell never refuses a server. The web app raises the level when it starts to
   rely on a shell behaviour an older shell lacks.
 - **Offline and storage stay in the WebView (#35, measured in an emulator, `docs/superpowers/specs/2026-11-23-android-shell-design.md`).**
-  The service worker registers over `http://localhost` or https and the app starts offline from its cache; the
+  The service worker registers over `http://localhost` or https (and, for a plain-http server, in the bundled web app
+  at its name under localhost, its script URL naming the API origin) and the app starts offline from its cache; the
   quota is about 60 % of the disk and the web app stores 5 to 20 MB, so there is no native file storage. The session
   token stays in `localStorage` (no Keystore plugin). The manifest declares the network-state permission so the page's
   online and offline events fire. The emulator job (`.github/workflows/android-emulator.yml`) is the only place
@@ -106,8 +130,8 @@ UI in native code.
   wave in Say it, #519; `speech.ts`),
   `QinqinFiles` (Storage Access Framework save, chunked: `files.ts`), `QinqinShare` (share sheet, and the queue of
   what arrives from outside: shared text, "Look up in qinqin" from the text selection menu through an activity alias,
-  a tapped notification's route: `share.ts`, `incoming.ts`), `QinqinNotifications` (permission, schedule and cancel
-  with AlarmManager inexact alarms and NotificationCompat, a boot receiver that arms stored ones again:
+  a tapped notification's route: `share.ts`, `incoming.ts`), `QinqinNotifications` (permission, schedule, replace the
+  whole planned set touching only what changed (#594), and cancel with AlarmManager inexact alarms and NotificationCompat, a boot receiver that arms stored ones again:
   `notifications.ts`), and `QinqinShell.keepAwake` and `.vibrate` (`awake.ts`, `haptics.ts`). The camera and the
   photo picker need no plugin: Capacitor's WebView file chooser serves `input[type=file]`, and the manifest does
   **not** declare the camera permission, so the system camera app takes the picture. Things that come in from outside are
@@ -128,6 +152,24 @@ UI in native code.
   screen, never a path, because `MainActivity.java` is exported. Look up and Add a word open Search with `?start=lookup`
   or `?start=add`; Search focuses its field and asks `QinqinShell.showKeyboard` to raise the keyboard
   (`lib/search/start`). `QinqinShell.widgetState` and `.pinWidget` serve the emulator suite.
+- **The app's own update (#731, plan `docs/superpowers/plans/2026-12-20-731-android-self-update.md`).** A plugin
+  `QinqinUpdate` in a source folder of its own (`apps/android/android/app/src/updater/`: the Java, and a manifest with
+  the permission REQUEST_INSTALL_PACKAGES and the not-exported install receiver) that Gradle adds to every build type only while the
+  updater is on; `-PqinqinUpdater=off` (a store build) leaves the code, the permission and the receiver out, and
+  MainActivity registers the plugin by its class name only when it exists. The page (`lib/native/appUpdate.ts`, door;
+  `lib/pwa/appUpdate.svelte.ts`, the app context's state) asks it to check on start, on coming back to the front and on
+  going online, shows one notice (`lib/banners`) and the About line (`lib/pwa/AppUpdateSection.svelte`); the shell
+  decides the rest (`Updater.java`): only a build signed with the pinned release certificate is active, at most one
+  `GET https://api.github.com/repos/Elaktrato/qinqin/releases/latest` a day with a fixed user agent and nothing else,
+  the answer read with limits (`Json.java`, `Release.java`), downloads only from the project's release-download
+  address and GitHub's release-asset hosts (`Feed.java`, `Fetch.java`: redirects checked by hand, at most three),
+  the size and SHA-256 of the `.sha256` file, the package, version and signing certificates of the APK
+  (`ApkRules.java`, `Signers.java`) before a PackageInstaller session (`Installer.java`), the file deleted once the
+  session has it. Versions compare as the server's release check (`SemVer.java`, its tests read
+  `docs/contracts/version/update-check.json`). The emulator's test build alone takes `-PqinqinUpdateTestFeed` (a fake
+  GitHub of the `update` suite). A server's page may call the plugin: it can ask for a check (still once a day), turn
+  the switch, or start an update, which installs nothing but the release GitHub names, checked, after Android's own
+  prompt.
 - **Browsers keep what they have.** Without the shell, speech is the page's `speechSynthesis`, saving is an anchor
   download, sharing is `navigator.share` or the clipboard, the screen stays on through the Screen Wake Lock API, the
   grading buzz is `navigator.vibrate` on a touch device, and notifications are unsupported.
@@ -168,8 +210,9 @@ UI in native code.
 
 - A web app release reaches every phone with no app release; an old shell with a new server is told so.
 - A native piece is a new plugin plus one function in `lib/native`; the rest of the web app stays unaware.
-- The service worker (offline) needs a secure context, so a server on plain http gets no offline start in the app
-  either.
+- The service worker (offline) needs a secure context, so a plain-http server gets the bundled web app, whose
+  version is the APK's: an app update is needed for its web changes, and a server older than the bundle's contract
+  falls back to its own web app (no offline start).
 - The package id is a placeholder (`apps/android/identity.json`) the owner must confirm before the first release.
 - The server needs no change; a Content-Security-Policy added later does not block the bridge (it is injected by
   the WebView, not by the page) but must allow what the web app itself needs.
@@ -190,7 +233,7 @@ Not allowed:
 
 - Importing `@capacitor/*` anywhere in `apps/web`, or reading `window.Capacitor` outside `lib/native`.
 - A screen in native code other than the first-run screen.
-- Serving the web app from the APK, or giving the bridge to another origin (Capacitor's allowNavigation setting, extra allowed origin rules).
+- Serving the web app from the APK to an https or loopback server, or giving the bridge to another origin (Capacitor's allowNavigation setting, extra allowed origin rules).
 - Behaviour that changes in a browser because of the shell code.
 
 ## Enforcement
@@ -204,7 +247,8 @@ Not allowed:
   `docs/contracts/version/bridge-compat.json`), `main.dom.test.ts` and `style.test.ts` (the house-theme colours
   against `apps/web/src/lib/theme/fallback.ts`) cover the first-run screen;
   `apps/android/android/app/src/test/java/qinqin/shell/ServerStoreTest.java` covers the address guard and the cleartext
-  rule, `ServerCheckTest.java` the not-qinqin classification, `LoadFailureTest.java` the retry-or-error rule for a
+  rule, `ServerCheckTest.java` the not-qinqin classification, `BundleModeTest.java` the bundled-mode rule and its outbox
+  handover, `apps/android/src/bundle.test.ts` the bundled index.html and its CSP, `LoadFailureTest.java` the retry-or-error rule for a
   failed load. The build workflow runs the first-run screen's tests; the
   emulator job runs the Java tests.
 - Review: that no allowNavigation or a second server URL is added in MainActivity, and that a new overlay is
@@ -215,8 +259,17 @@ Not allowed:
 - **The emulator job is the only place the shell runs** (it needs KVM; there is no Playwright for the shell). The driver
   (`apps/android/e2e/`) uses adb and the WebView's DevTools socket and is split into suites: `shell` (offline and native
   features), `core` (sign in, study with Back, reader lookup, bottom bar, back button), `pages` (every route in Day
-  and Night with layout invariants), IME, touch and performance suites. The workflow runs them as two matrix jobs, `core` and
-  `extended`, and by hand with a `suites` list.
+  and Night with layout invariants), IME, touch and performance suites, one module each under `e2e/suites/`
+  (`drive.mjs` only wires them). The workflow runs them as two matrix jobs, `core` and `extended`, and by hand with a
+  `suites` list.
+- **Waits, not pauses (#594, as record 0007 for the browser suite):** a step waits for a condition with a deadline
+  (`e2e/waits.mjs`): an element, a new document, a DevTools answer, an adb state (a process gone, Google Play
+  services restarted), the outbox's IndexedDB records. A pause stays only where nothing can be observed (a negative
+  check's observation window, BACK before the page has wired its handler, a composition held open on purpose, Chromium's localStorage commit
+  window before a deliberate force-stop, for a write the driver cannot find on disk; a token it wrote is waited for
+  in the WebView's LevelDB files instead), with a comment that says why. Before a deliberate force-stop the driver also
+  sends the app home and waits for another activity to resume, so that `MainActivity.onPause` has written the session
+  cookie.
 - **Real input, not synthetic events, where the shell matters:** clicks and keys go through the DevTools `Input`
   domain (trusted events); the system back button is `adb shell input keyevent KEYCODE_BACK`; strokes and taps on the
   pads and the reader are `adb shell input swipe/tap/motionevent`, mapped from CSS pixels to screen pixels by a
@@ -227,9 +280,7 @@ Not allowed:
   from desktop browsers. A new Enter handler uses it; the jsdom tests of each handler simulate a composition.
 - **Performance numbers** are a regression baseline of a software-rendered x86 emulator, not phone numbers; they are
   recorded in `perf.json` of the job summary and in the design doc, and never gate a run.
-- **Known gaps, plainly:** the typing-card IME check does not run on the emulator (the seeded card is served in the
-  Recognise mode, so no typing field appears; the step records that and passes); its Enter guard is covered by the
-  jsdom tests and the manual checklist. The page crawl's "bottom bar covers the end of the page" and "header text
+- **Known gaps, plainly:** the page crawl's "bottom bar covers the end of the page" and "header text
   clipped" heuristics are listed in the summary, not failing. Real keyboards (Gboard Pinyin, Japanese, handwriting)
   and a physical phone stay manual.
 - The emulator can lose the app when Google Play services restart on the Google APIs image: the driver waits for it
@@ -237,8 +288,6 @@ Not allowed:
 
 ## Open questions
 
-- Unsent reviews are in localStorage, which Chromium commits a few seconds late: a process kill right after a grade
-  loses it (measured, #35). Moving the outbox to IndexedDB belongs to the study data layer.
 - Whether plain http for 100.64.0.0/10 (Tailscale and carrier-grade NAT) should count as private. It does not
   today (the secure default); the owner decides.
 - Which Android package id the app ships under (`identity.json` is a placeholder) and the app name; the owner also creates the release keystore (kept locally) before the first release (see the plan of #148).

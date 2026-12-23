@@ -44,7 +44,8 @@ test('a member shares a streak with the group; another member sees it and applau
 		reachedDay: day
 	});
 
-	// The mate switches streaks on and shares with the group on the group page; the preview shows the streak.
+	// The mate, a plain member, goes from the still quiet group's page to Your sharing (the way there must not wait for
+	// shared items), switches streaks on and shares with the group; the preview shows the streak.
 	const ctx = await browser.newContext({
 		viewport: PHONE,
 		hasTouch: true,
@@ -52,8 +53,15 @@ test('a member shares a streak with the group; another member sees it and applau
 		storageState: await sessionState(baseURL!, username, password)
 	});
 	const matePage = await ctx.newPage();
-	await matePage.goto(`/groups/${group.id}/feed`);
-	await matePage.getByRole('tab', { name: msg('groups.feed.mine.title') }).click();
+	await matePage.goto(`/groups/${group.id}`);
+	await matePage
+		.getByRole('region', { name: msg('groups.feed.title') })
+		.getByRole('link', { name: msg('groups.feed.mine.title') })
+		.click();
+	await expect(matePage.getByRole('tab', { name: msg('groups.feed.mine.title') })).toHaveAttribute(
+		'aria-selected',
+		'true'
+	);
 	await matePage.getByRole('checkbox', { name: msg('groups.feed.kind.streak'), exact: true }).check();
 	const line = msg('groups.feed.item.streak', { name: username, n: 7 });
 	await expect(
@@ -67,7 +75,7 @@ test('a member shares a streak with the group; another member sees it and applau
 
 	// The learner sees it and applauds once.
 	await page.goto(`/groups/${group.id}`);
-	await expect(page.getByRole('region', { name: msg('groups.feed.latest') }).getByText(line)).toBeVisible();
+	await expect(page.getByRole('region', { name: msg('groups.feed.title') }).getByText(line)).toBeVisible();
 	await page.getByRole('button', { name: msg('groups.feed.clapNamed', { name: username, count: 0 }) }).click();
 	await expect(
 		page.getByRole('button', { name: msg('groups.feed.clapNamed', { name: username, count: 1 }) })

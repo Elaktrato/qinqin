@@ -442,6 +442,12 @@ func TestFetchProgressThroughTheStates(t *testing.T) {
 	if st := fetchStages(t, s); len(st) != 0 {
 		t.Errorf("stages left: %v", st)
 	}
+	// The install is audited for the administrator who started the fetch (#583).
+	var actor, detail string
+	if err := s.db.QueryRow(`SELECT actor_name, detail FROM auth_audit WHERE action = 'pack_installed'`).Scan(&actor, &detail); err != nil ||
+		actor != "gate-admin" || detail != `{"kind":"speech","packId":"kokoro-zh"}` {
+		t.Errorf("pack_installed = %q %s %v, want gate-admin and the speech pack", actor, detail, err)
+	}
 	_, b = call(t, h, http.MethodGet, "/api/admin/packs/available", a.admin, "")
 	var list struct {
 		Packs []availableBody `json:"packs"`
@@ -621,6 +627,30 @@ func TestSpeechAdmin(t *testing.T) {
 	}
 	if status, _ := call(t, h, http.MethodPut, "/api/admin/speech", a.admin, `{"enabled":true}`); status != http.StatusOK {
 		t.Errorf("switching on = %d", status)
+	}
+	// Each switch is audited as a settings change (#583): the contract's PUT cases, then the switch back on.
+	rows, err := s.db.Query(`SELECT actor_name, detail FROM auth_audit WHERE action = 'settings_changed' ORDER BY id`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var audited []string
+	for rows.Next() {
+		var actor, detail string
+		if err := rows.Scan(&actor, &detail); err != nil {
+			t.Fatal(err)
+		}
+		audited = append(audited, actor+" "+detail)
+	}
+	rows.Close()
+	if n := len(audited); n < 2 || audited[n-1] != `gate-admin {"enabled":true,"field":"speech"}` || audited[n-2] != `gate-admin {"enabled":false,"field":"speech"}` {
+		t.Errorf("speech audit rows = %v, want the switch off and on by gate-admin", audited)
+	}
+	// Switching on what is on changes nothing and writes no row.
+	call(t, h, http.MethodPut, "/api/admin/speech", a.admin, `{"enabled":true}`)
+	var after int
+	s.db.QueryRow(`SELECT COUNT(*) FROM auth_audit WHERE action = 'settings_changed'`).Scan(&after)
+	if after != len(audited) {
+		t.Errorf("an unchanged switch wrote a row: %d rows, want %d", after, len(audited))
 	}
 	if status, _ := call(t, h, http.MethodDelete, "/api/admin/speech/cache", a.admin, ""); status != http.StatusNoContent || cache.cleared != 1 {
 		t.Errorf("DELETE cache = %d, cleared %d times", status, cache.cleared)

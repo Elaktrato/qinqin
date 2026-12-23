@@ -231,6 +231,8 @@ func (g *Gemini) run(ctx context.Context, task string, cr Credentials, first []a
 	return model, total, calls, nil
 }
 
+// Review asks Gemini for corrections of r.Text and an overall verdict, with
+// one repair call when the reply does not decode.
 func (g *Gemini) Review(ctx context.Context, cr Credentials, r ReviewRequest) (ReviewReply, error) {
 	var out reviewWire
 	msgR := reviewUserMessage(r, newNonce())
@@ -245,6 +247,7 @@ func (g *Gemini) Review(ctx context.Context, cr Credentials, r ReviewRequest) (R
 	return rep, nil
 }
 
+// Suggest asks Gemini for topic ideas, with one repair call.
 func (g *Gemini) Suggest(ctx context.Context, cr Credentials, r SuggestRequest) (SuggestReply, error) {
 	var out suggestWire
 	msgS := suggestUserMessage(r, newNonce())
@@ -252,6 +255,8 @@ func (g *Gemini) Suggest(ctx context.Context, cr Credentials, r SuggestRequest) 
 	return SuggestReply{Items: out.Items, Model: model, Usage: usage, Calls: calls}, err
 }
 
+// Transcribe sends one photo inline to Gemini; any MediaType but image/jpeg
+// is ErrBadRequest.
 func (g *Gemini) Transcribe(ctx context.Context, cr Credentials, r TranscribeRequest) (TranscribeReply, error) {
 	if r.MediaType != "image/jpeg" {
 		return TranscribeReply{}, ErrBadRequest

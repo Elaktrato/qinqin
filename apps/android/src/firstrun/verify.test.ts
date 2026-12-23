@@ -1,6 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bridgeCompatibility, classifyFailure, SHELL_BRIDGE, verifyServer, type HttpFn } from './verify';
+import type { ApiAnswers } from '../../../web/src/lib/api/generated/apiTypes';
+import type { AnswerFits, Holds } from '../../../web/src/lib/api/generated/shape';
+import { bridgeCompatibility, classifyFailure, SHELL_BRIDGE, verifyServer, type Bridge, type HttpFn } from './verify';
+
+// #458: what parseAnswer reads of GET /api/version is in the Go answer, as server/tools/apitypes generates it; a Go
+// change that drops or renames a member fails the shell's type check (checked at compile time).
+export const versionAnswerFits: Holds<AnswerFits<{ app: string; bridge: Bridge }, ApiAnswers['GET /api/version']>> =
+	true;
 
 const fixture = JSON.parse(
 	readFileSync(new URL('../../../../docs/contracts/version/bridge-compat.json', import.meta.url), 'utf8')
@@ -34,9 +41,10 @@ const ok =
 	async (url) => ({ status: 200, url, data: { ...answer, ...over } });
 
 describe('verifyServer', () => {
-	it('accepts a qinqin answer and reports its version', async () => {
+	it('accepts the signed-out answer, which names no version (contract 210)', async () => {
+		expect(answer).not.toHaveProperty('version');
 		const r = await verifyServer('https://q.example.org', ok());
-		expect(r).toEqual({ ok: true, version: '0.6.0', compat: { status: 'ok', missing: [] }, bridge: answer.bridge });
+		expect(r).toEqual({ ok: true, compat: { status: 'ok', missing: [] }, bridge: answer.bridge });
 	});
 
 	it('asks GET /api/version of the origin', async () => {
@@ -71,16 +79,12 @@ describe('verifyServer', () => {
 		});
 	});
 
-	it('refuses a body that is not the answer (an HTML page, a 404, a missing version)', async () => {
+	it('refuses a body that is not the answer (an HTML page, a 404, a missing bridge)', async () => {
 		const shell = { level: 1, features: [] };
 		const html: HttpFn = async (url) => ({ status: 200, url, data: '<html></html>' });
 		const nf: HttpFn = async (url) => ({ status: 404, url, data: 'not found' });
 		expect(await verifyServer('https://q.example.org', html, shell)).toEqual({ ok: false, kind: 'notQinqin' });
 		expect(await verifyServer('https://q.example.org', nf, shell)).toEqual({ ok: false, kind: 'notQinqin' });
-		expect(await verifyServer('https://q.example.org', ok({ version: 3 }), shell)).toEqual({
-			ok: false,
-			kind: 'notQinqin'
-		});
 		expect(await verifyServer('https://q.example.org', ok({ bridge: null }), shell)).toEqual({
 			ok: false,
 			kind: 'notQinqin'

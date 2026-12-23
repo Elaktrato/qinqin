@@ -28,7 +28,7 @@
  "limits": {"idPattern": "^[0-9A-Za-z_-]{1,64}$", "titleCodePoints": 200, "textCodePoints": 50000, "guidanceCodePoints": 2000},
  "settings": {
   "defaults": {"guidance": "", "explanationLanguage": "en"},
-  "explanationLanguages": ["en", "de", "fr", "es", "it", "pt", "nl", "ru", "ja", "zh-Hans", "zh-Hant", "ko"],
+  "explanationLanguages": ["en", "de", "fr", "es", "hr", "it", "pt", "nl", "ru", "ja", "zh-Hans", "zh-Hant", "ko"],
   "puts": [
    {"name": "German explanations", "body": {"guidance": "Be strict about particles.", "explanationLanguage": "de"}, "ok": true},
    {"name": "an unknown language", "body": {"guidance": "", "explanationLanguage": "klingon"}, "ok": false},
@@ -37,6 +37,16 @@
   "reads": [
    {"name": "a stored language that is no longer listed reads as en", "stored": {"guidance": "g", "explanationLanguage": "xx"}, "expect": {"guidance": "g", "explanationLanguage": "en"}},
    {"name": "anything but an object reads as the defaults", "stored": 42, "expect": {"guidance": "", "explanationLanguage": "en"}}
+  ],
+  "defaultLanguageNote": "GET with nothing stored: the defaults, but explanationLanguage is the interface language (the workspace's own interfaceLanguage setting, else the account's, else Accept-Language, negotiated against interfaceLanguages) when explanationLanguages lists it, else en.",
+  "interfaceLanguages": ["de", "en", "es", "hr", "ja", "zh-Hans"],
+  "defaultLanguages": [
+   {"name": "no setting anywhere: the browser's language", "workspace": "", "account": "", "acceptLanguage": "de-DE,de;q=0.9,en;q=0.8", "expect": "de"},
+   {"name": "the account's language wins over the browser", "workspace": "", "account": "ja", "acceptLanguage": "de-DE", "expect": "ja"},
+   {"name": "the workspace's own language wins over the account's", "workspace": "de", "account": "ja", "acceptLanguage": "", "expect": "de"},
+   {"name": "a regional setting negotiates to its interface language", "workspace": "", "account": "de-AT", "acceptLanguage": "", "expect": "de"},
+   {"name": "a language the interface lacks is en, even where explanations have it", "workspace": "", "account": "fr", "acceptLanguage": "fr-FR", "expect": "en"},
+   {"name": "nothing known is en", "workspace": "", "account": "", "acceptLanguage": "", "expect": "en"}
   ]
  }
 }

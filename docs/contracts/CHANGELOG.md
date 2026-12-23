@@ -5,6 +5,883 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## A word before an entry that only points at another (contract 261)
+
+- **`GET /api/search` and the lookup** (`lemma/README.md`, "Variant yields"; `lemma/pt-forms.json` gains *acabo*):
+  in a language with a live form index, a written form whose own entries are only variant pointers ("(Brazil)
+  nonstandard form of acabado") lists the word the index makes it a form of (*acabar*) first. Search adds such
+  words to the answer with the new `source` value `"form"` (`dictionary/README.md`); the answer's shape is otherwise
+  unchanged, and a device search keeps its order (it has no form index).
+
+## Reader keys re-authenticate; import limits (contract 260)
+
+- **`POST /api/admin/problem-reports/keys` re-authenticates the administrator** (`auth/admin-reauth.json`): the body
+  carries the proof beside `{name}`, as every re-authenticated route. **Sign everyone else out now** deletes every reader
+  key, and a key is deleted once its maker is no longer an active administrator (`problem-reports/README.md`).
+- **Every import takes the per-user import slot**: `POST /api/library/upload` and `POST /api/library/import` of any
+  kind (not only `url`) answer 429 `import_busy` while another import of the user runs (`auth/errors.json`). A book, web page,
+  feed or text over the parser limits (`library/README.md`) is refused as too large or invalid; the answers' shapes are unchanged.
+
+## Set phrases count as reached in a course text (contract 259)
+
+- **The reading lesson** (`courses/README.md`, `text`): a course word of several words (a set phrase, Portuguese *bom
+  dia*, *faz favor*) that the learner has reached counts as reached where it stands whole in the unit's text: every
+  word the segmenter finds in it gets no reading. `pt-course`'s greeting and café texts now use *Bom dia*, *por
+  favor* and *tosta mista*. The answers are unchanged.
+## Russian search reads the spelling from before 1918 (contract 259)
+
+- **`GET /api/search` in Russian** (`offline/search.json`, new member `preReform`): when no tier before it found a
+  word, a last written tier finds the forms written as a spelling of today of the query read as one printed before
+  the 1918 reform (`lang.PreReformSearchSpellings`: `хлѣбъ` finds хлеб, `разсказъ` рассказ, `онѣ` они), before the
+  reading and gloss tiers. The answer's shape is unchanged; a device search ports the tier (`offline/pre1918.ts`).
+## Feed articles carried whole in words (contract 259)
+
+- **`library/feeds.json` gains `fullTextWordsMin` (80)**: an item's own text is whole, and `full` true, from
+  `fullTextMin` Han and kana or from `fullTextWordsMin` words of other letters (German, Russian, Portuguese). Words
+  count only in `content:encoded` or Atom `content`, not in a description standing in for it, and a text that ends
+  cut off (an ellipsis, a "Read more" link) is never whole, in any language; a new case pins these. `POST /api/library/feeds/import` reads such an item from the feed instead of its
+  page. The answer's shape is unchanged; a client keeps showing **Full text** from `full`.
+## European Portuguese course (contract 258)
+
+- **A bundled `pt-course`** (#749): the course list (`GET /api/courses`) can now hold a Portuguese course, with a start
+  section whose units open `pt-grammar`'s sounds lessons and level sections filled from `pt-levels`. The course format
+  and the answers are unchanged; a client shows it as any other course.
+## Typed answers read pt-frequency (contract 257)
+
+- **`GET /api/lemma-forms/others` reads `pt-frequency`** (#812, `cards/typed-answers.json`): the pack now counts a form
+  written without the accents of a more frequent form for that form's word (numero for número, not numerar), so it is
+  a decontaminated pack (`api.OthersFrequencyPacks`). A form of another word among its 5,000 most frequent is now in
+  `others`, unless the teachers' verdict on the pair (`server/internal/lemmaforms/reviewed-pt.tsv`, pairs ranked 2,000
+  to 8,000) makes it a slip; a verdict can also make a pair ranked beyond 5,000 block. The answer's shape is unchanged;
+  a client keeps reading `others` as before.
+## Portuguese Starter mode: the noun with its article (contract 257)
+
+- **Starter stages for Portuguese** (`starter/stages.json`, #748): the profile `pt` with Russian's thresholds `[0, 2, 4]`
+  and stages (the picture and the word, then the word with the picture as a hint, then the normal card). Its reading
+  is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o and a by gender, os and as for
+  a plural-only noun; a noun of common gender or with no gender, and every other word, stay bare); IPA is never on a
+  front. `starterProfile` gives `pt` for a Portuguese workspace, so the Starter offer, the Settings section and the
+  Starter deck `d-starter-pt` appear there. Three Portuguese histories.
+- `GET /api/starter-sets` lists the new set `starter-pt` (151 words named by `pt-words` key); its answers are unchanged.
+## German separable verbs: the clause in a lookup (contract 257)
+
+- **`separableParticles`** (`languages/profiles.json`): the particles a separable verb of the language leaves at the
+  end of a main clause; German's list, empty for every other language.
+- **`GET /api/lookup`** in word mode for such a language: the client sends the clause around the word (at most 200 code
+  points, `LOOKUP_CLAUSE`; a longer clause sends the word), and the server's text limit is 200 code points (was 64).
+  When the clause ends in a particle, the answer starts with the verb written with it, reason `separable verb`
+  (`lemma/README.md`, "Separable verbs").
+## Older Russian spellings in the Reader (contract 257)
+
+- **`languages/profiles.json`: `ru` `folding` gains `pre1918`**: a Russian word no entry matches whole is looked up by
+  today's spellings of a word printed before the 1918 reform (`lemma/README.md`, "Older Russian spellings": хлѣбъ is
+  хлеб, новаго нового, разсказъ рассказ); its results span the word as written and their `reasons` start with `older
+  spelling`.
+
+## Portuguese in the Reader, translation exercises and stories (contract 256)
+
+- **`languages/profiles.json`: `pt` `wordCounts` and `translation` are true** (#752): the Reader reads Portuguese whole
+  words through the form index (`pt-forms`) and the clitic rules (`pt-lemma`): word counts, word states, the Words tab,
+  the Library and the upload language; the translation exercises are offered.
+- **Lookups of older Portuguese spellings** (`lemma/README.md`, "Older Portuguese spellings"): a word no entry matches
+  whole is looked up by the spellings it stands for in a text from before the reforms (ph, th, rh, y, doubled
+  consonants, the silent c and p of 1990, accents by the search key); its results span the word as written and their
+  `reasons` start with `older spelling` (or `other accents` when only the word's own accents differ).
+- **Reflexive senses first**: a verb read with the pronoun se joined to it (chama-se) lists, per dictionary, the senses
+  labelled reflexive or pronominal first.
+- The AI prompts name Portuguese "European Portuguese"; the suggested feeds may be Portuguese (RTP Notícias).
+
+## Portuguese grammar drills: noun gender, plurals and verb forms (contract 255)
+
+- **Two drills** (`drills/drills.json` registry, `events/activity.json` rules, Go `drills.IDs`, web `DRILL_IDS`;
+  `notebook/notebook.json` group `grammar`; #746): `plurals` (a Portuguese noun's plural, item `<entryId>`) and
+  `verb-forms` (a Portuguese verb's form for a tense and person, item `<entryId>:<tense>:<person>`, tense `present`,
+  `preterite` or `imperfect`, person `1s`, `2s`, `3s`, `1p` or `3p`); mode `choose`, grade 3 or 1 with the extra member
+  `given` (the form picked).
+- **`grammarDrills` of Portuguese** (`languages/profiles.json`): `genders`, `plurals` and `verb-forms`. The `genders`
+  drill asks a Portuguese noun by its article; `given` is the gender picked, `m` or `f`.
+
+## One language at a time on the Packs page (contract 254)
+
+- **`GET /api/admin/language-packs`, `POST` and `DELETE /api/admin/language-packs/{code}`** (admin;
+  `auth/permissions.json`): each study language the bundled packs offer with its packs with English meanings
+  (`packs`, `installed`, `bytes`), its dictionaries in other meaning languages (`meanings`), and every user's
+  `workspaces` and live `cards` in it (numbers only); `running` is the job under way (`{language, kind, done, total}`,
+  kind `install` or `remove`, or `setup` with no language while the first-start seed runs; progress in packs; null:
+  none), `failed` the language whose last install failed. The POST `{meanings}` installs, in the background, the
+  language's bundled packs that are not installed in their bundled version (202; `404 not_found` for a language not
+  offered, `400` for a meaning language it does not offer, `409 seed_running` while a job, the first-start seed or the
+  update's reseed runs; audited `packs_seeded` with the `language`). The DELETE re-authenticates
+  (`auth/admin-reauth.json`) and uninstalls the installed bundled packs of that language alone (`404` when none is,
+  `409 seed_running` as above; each audited `pack_uninstalled`); learners' workspaces, cards and progress stay. Both
+  record the server's language choice from what is installed (an install leaves a stored or default "every pack" as
+  it is), which a plain `qinqin seed` follows unless `QINQIN_SEED_LANGUAGES` is set.
+
+## Portuguese theme decks (contract 253)
+
+- **A second bundled deck pack, `pt-decks`** (#750): eight European Portuguese theme decks in the `decks-json` format
+  of `deck-packs/`, each word a `pt-words` entry key (`<word>|<part of speech>[|n]`) with its `form` and no `reading`
+  (the IPA comes from the dictionary). No change to the routes or the format; a client shows them as it shows
+  `ru-decks`.
+
+## Russian in the Reader, translation exercises and stories (contract 252)
+
+- **`languages/profiles.json`: `ru` `wordCounts` and `translation` are true** (#728): the Reader reads Russian whole
+  words through the form index (`ru-forms`): word counts, word states, the Words tab, the Library and the upload
+  language; the translation exercises are offered. A client loads word states and coverage in every language whose
+  profile has `wordCounts` (German's Words tab too), not only Chinese and Japanese.
+- **`reader/coverage.json`** gains a Russian case: a combining mark after a word character continues its unmatched
+  run (кни́ги is one), and the Words list shows no reading written in the word (it spells the form, not the lemma).
+- **`translation/translation.json`** gains a Russian `translations` case: in a language whose reading is written in
+  the word the server drops the model's stress marks from translations and corrections (`journal/README.md`,
+  "Annotation"; a correction that only adds them is `noChange`), and the client draws stress from the dictionaries.
+- **`story/story.json`**: a `uses` case may name its `language`; Russian compares text, words and forms without stress
+  marks and with ё as е, and a story's paragraphs and title lose the model's stress marks.
+- The script checks of AI output know Cyrillic (ru, uk, be, bg, mk): a correction, model translation, conversation
+  partner reply or AI example sentence without a Cyrillic letter (a translation or reply: with fewer than half its
+  letters Cyrillic) is refused as in the wrong script.
+
+## Grammar explanation language per workspace (contract 251)
+
+- **Grammar packs name their explanation language and the pack they translate** (`packages/` manifest, #766):
+  `glossLanguage` (now also for `grammar` packs; `en` when absent) and `translationOf` (grammar only: the pack whose
+  lessons this one explains under the same ids). `GET /api/grammar` and a lesson's `pack` carry `glossLanguage` always
+  and `translationOf` when set (migration 145 adds both columns to `grammar_packs`).
+- **One pack per group, one point per lesson** (`grammar/explanation.json`, new): a workspace sees, of a pack and its
+  translations, the one in its explanation language, and a run of a translation's lesson is recorded under the
+  source's point (`ru-grammar:<lessonId>`), so switching keeps the progress and the reviews.
+- **A new workspace-settings key `grammarLanguage`** (`settings/workspace-settings.json`): the chosen explanation
+  language; without it the meaning language, else the interface language.
+- **The entry answer's `grammar` links carry `glossLanguage`, and `point` is the source's** (`dictionary/entry.json`,
+  `grammar/README.md` "Key words"); a client links one lesson per point.
+
+## Explicit words per gloss language and per dictionary (contract 250)
+
+- **`senses/display.json` version 3** (#799): `explicitWords` is an object by gloss language (`en`, `de`), each with
+  `always` and `topic` lists; a gloss is read by its sense's `glossLanguage` list (absent: `en`; another language has
+  none), and the `topic` words only for a sense without the tag `labelled`. Cases and `glossMarks` may name a sense's
+  `glossLanguage`.
+- **The sense tag `labelled`**: a dictionary pack's manifest may say `rudeLabels: true`; the importer tags its senses
+  `labelled`. A client shows the tag nowhere as a chip.
+- **`labelWords.vulg`** starts with `vulg` (vulgar, vulgär and HanDeDict's "(vulg)"); `vulgaris` and `vulgare` stay no
+  labels.
+
+## The Portuguese word page and cards: gender, IPA on cards (contract 249)
+
+- **Portuguese nouns take their gender from `grammar`** (`languages/profiles.json`: `pt` `genderAid` `grammar`, #745):
+  gender colours and the gender's name on the word page and cards, as Russian's (`inflection/grammar.json`).
+- **The `genders` drill follows `grammarDrills`, no longer `genderAid`** (`languages/profiles.json`): Russian's list
+  becomes `genders`, `aspect-pairs`, `case-endings`; Portuguese has a gender aid but no gender drill yet (its o/a drill
+  is P9's), so the Russian three-gender drill is not offered for it.
+- **A new profile member `ipa`** (`languages/profiles.json`, true for Portuguese only): the language's IPA readings
+  follow the workspace's Show IPA on cards setting; German's IPA stays a plain reading.
+- **A new workspace-settings key `ipaCards`** (`settings/ipa-cards.json`, `settings/workspace-settings.json`): `back`
+  (the default: IPA with a card's answer only) or `never`. On a card's front an IPA reading of such a language is never
+  shown and never a hint (`cards/hints.json` gains two `entries` cases, which may name their `language`).
+
+## Russian grammar drills: noun gender, aspect pairs and case endings (contract 248)
+
+- **Three drills** (`drills/drills.json` registry, `events/activity.json` rules, Go `drills.IDs`, web `DRILL_IDS`;
+  `notebook/notebook.json` group `grammar`; #722): `genders` (a Russian noun's gender, item `<entryId>`), `aspect-pairs`
+  (a listed verb's aspect partner, item `<entryId>`) and `case-endings` (a noun's singular form in a sentence frame,
+  item `<entryId>:<case>`, the five cases after the nominative); mode `choose`, grade 3 or 1 with the extra member
+  `given` (the gender `m`, `f` or `n`, or the form picked).
+- **The profile member `grammarDrills`** (`languages/profiles.json`): the grammar drills that read a language's own
+  drill data, `aspect-pairs` and `case-endings`; Russian has both, every other profile none. The `genders` drill
+  follows `genderAid` `grammar`.
+
+## The Russian course: stressed texts, words left out, grammar in German (contract 247)
+
+- **Stressed texts and examples** (`courses/pack.json`, `courses/fill.json`, `courses/README.md` "The pack", #725): a
+  unit text may carry `titleReading` and `reading`, its title and body with stress marks (U+0301), in a language that
+  writes its stress in the word (Russian) only; stripping the marks gives the title and body back exactly. There, an
+  example's `reading` (and a sentence to build's) is its text with stress marks. The fill serves them with the text; a
+  client draws the marks over the text and shows no reading line or ruby for them.
+- **Words left out of the fill** (`skip`): written forms of level-list words that are no candidates (≈ B1 of
+  `ru-levels` is a frequency band); not unplaced, not counted.
+- **Grammar in another explanation language** (`grammarLanguages`: pack id → language → pack id): a grammar lesson of
+  such a pack carries `in` (`{language: {point, available}}`), the same lesson in each language's pack; a client shows
+  the one of its interface language when it is installed, else the lesson as named.
+
+## Theme decks: deck packs under Ready-made decks (contract 246)
+
+- **A new pack type `decks`** (format `decks-json`; `packages/pack-types.json` gains the row, after `lemma-forms`;
+  new `deck-packs/README.md` with `pack.json` and `resolution.json`; #726): ready-made decks of one language, each with
+  an id, titles and an optional note per interface language and its words by entry key, written form and reading.
+  Not a levels pack: its words get no level badge, join no character map and may be in several decks.
+- **Routes**: `GET /api/deck-packs[?language=]` (public: the packs with their credits and their decks' ids, titles,
+  notes and sizes) and `GET /api/deck-packs/{id}` (signed in: every deck's words, resolved by key, then by form and
+  reading, unknown and repeated words left out; each word the entry base fields plus `gloss`).
+- **A learner's copy** (`decks/system-deck-ids.json` gains cases of `kind` `theme`): `d-thm-<slug(packId)>-<fnv1a32(packId
+  NUL deckId)>`, named "<title> · <pack name>", with the level source variant `{type: "level", packId, level: <the deck's
+  English title>}`; the sync rows are unchanged.
+
+## Russian word page and cards: gender from the grammar attr, six case colours (contract 245)
+
+- **Gender aid from the grammar attr** (`languages/profiles.json`, `languages/README.md`, #721): `genderAid` gains
+  `grammar`, Russian's: a noun's gender is the `gender` of its entry's `grammar` attr (`inflection/grammar.json`), not
+  an article reading; a common-gender or plural-only noun, or another part of speech, has none. Before, Russian had no
+  gender aid. The `articles` drill and the reverse card's article stay German's (`article`).
+- **Gender colours for Russian** (`aids/README.md`, "Gender colours"): a Russian noun's masculine, feminine and neuter
+  take der's, die's and das's colour and underline, named "masculine", "feminine", "neuter" (no article), on the
+  word page's headword and the line under it, and on a card's word and its short mark.
+- **Case colours for six cases** (`aids/README.md`, "Case colours"): the instrumental (from Dark2 blue-violet
+  `#7570b3`) and the prepositional (from tab10 brown `#8c564b`) have colours, so a Russian table's six case rows are coloured;
+  the short-form row has none.
+
+## Russian Starter mode: stages, keyed set words and German review glosses (contract 244)
+
+- **Starter stages for Russian** (`starter/stages.json`, #724): the profile `ru` with thresholds `[0, 2, 4]` and final
+  stage 3: the stressed word (the entry's `stress` reading) with the picture on the front, then with the picture as a
+  hint, then the normal card; no romanisation stage. `starterProfile` gives `ru` for a Russian workspace, so the
+  Starter offer, the Settings section and the Starter deck `d-starter-ru` appear there. Five Russian histories.
+- **Set words name their entry key** (`starter/set.json`): a word may carry `key` (the dictionary's entry key, a
+  ru-words key such as `ко́шка|noun`), resolved first, then the form and reading; and `glossDe`, a German review gloss
+  beside the English `gloss` (neither is shown or stored). A key or gloss over 100 bytes, or one key twice, is refused.
+  The answers of `GET /api/starter-sets` and `GET /api/starter-sets/{id}` are unchanged; `starter-ru` is a new set.
+
+## Portuguese word forms and clitics (contract 243)
+
+- **Portuguese form index** (`lemma/README.md`, "Portuguese grammemes", #741): the pack `pt-forms` (type `lemma-forms`)
+  with the project's grammemes (`pret`, `imperf`, `plupf`, `cond`, `subj`, `neg`, `PINF`, `GER`, `PCP`, `dimin`, `augm`,
+  `CNTR`) and their labels; `CNTR` marks a contraction's part (do: de, o), which a lookup lists after the word's own
+  entries. New fixture `lemma/pt-forms.json`.
+- **Portuguese clitics** (`lemma/README.md`, "Portuguese clitics"): the bundled rule table `pt-lemma`
+  (`plugins/data/pt-lemma/rules.json`); a rule's candidate of the whole word is also looked up through the form index
+  (chama-se → chama → chamar), and the pronouns the rules' reasons name become part entries after the verb, in the
+  order they stand in the word. Ranking key **parts last** after matched length, parts in their probes' order; a part
+  alone is no result.
+- **Profiles** (`languages/profiles.json`): a new member `clitics` (pronoun → part of speech of its entry; Portuguese
+  only, `{}` elsewhere). A language whose profile reads no compounds probes only the whole word ("Alphabetic
+  languages").
+- **Typed answers** (`cards/typed-answers.json`): the form index joins `others` through the new route
+  `GET /api/lemma-forms/others` (`{others, known}`: every other form of the answer's own word; forms of words among the
+  5,000 most frequent of a decontaminated frequency pack, none yet; whether the answer written as one word is a form);
+  the optional accents fôrma and dêmos work as -ámos, also before a hyphen (sentámo-nos); a new slip `hyphen` (the
+  answer with hyphens and spaces ignored: cor de rosa for cor-de-rosa); spellings with the hyphens the 1990 agreement
+  dropped are older spellings (`languages/diacritics.json` `currentSpellings`: fim-de-semana, hei-de, auto-estrada,
+  contra-regra, pára-quedas).
+
+## The IPA face (contract 242)
+
+- **Font packs** (`fonts/README.md`, "The IPA face"; fixtures `faces-valid.json`, `faces-invalid.json`): a new face `ipa`
+  that takes only the script `Latn` (`bad-script` with any other); `GET /api/fonts` lists it after `hand`. A server
+  installs its bundled IPA pack (`noto-sans-ipa`) on its own, like the reading faces.
+- **IPA readings** (readings of type `ipa`, any language) are set in the installed `ipa`/`Latn` face, whatever the
+  Latin reading font; the web tags them `<language>-fonipa` (`pt-PT-fonipa`, `de-fonipa`), and so does an example's
+  IPA reading line in a grammar lesson (a transcription between slashes or brackets).
+
+## Learning Cyrillic: the Italic mode (contract 241)
+
+- **`script` events** (`events/payloads.json`, #711): the mode `forms` (a Cyrillic letter in italics, answered with
+  its upright form), item `cyrillic:italic:<letter>`; Read also answers hard/soft syllables, item
+  `cyrillic:syllable:<syllable>`. A client that does not know a mode ignores the event, as before.
+
+## Rude meanings: German labels, slurs, slang in place, search ranks them last (contract 240)
+
+- **Sense display rule** (`senses/display.json` version 2, `senses/README.md` "Marks", #789): a new mark `slur`,
+  the strongest (`slur`, `vulg`, `derog`). Labels are read from the notes at a gloss's start or end only, by word, in
+  English and German (new member `labelWords`: slur, vulg and derog words, words that are no labels, qualifiers,
+  negations, diminutives, euphemisms): "(vulgär)", "(obscene)", "(ethnic slur)", "(abwertend)" now fold; "(sometimes
+  derog.)", "(non-derogatory)", "(pejorative, diminutive)" and a note in the middle of a gloss do not. A label decides
+  over the explicit words ("obscene" left them); a euphemism keeps them off. New member `glossMarks`: the label audit,
+  one gloss and the mark it gives per line.
+- **Slang is a normal meaning** (owner, 2026-12-21): a gloss noted "(slang)" stays in its unit, in place, unfolded;
+  a JMdict `sl`, `net-sl` or `m-sl` sense stays in place too, its unit marked `sl` (a chip), never folded, and it may
+  be a list's one gloss. Before, both were sensitive, folded and last. `sl` is no longer a sensitive mark. German
+  "derb" and "salopp" are register labels like it.
+- **The fold names what it hides**: a card's "Show n more meanings" and the popup's "Show more senses" add the
+  strongest mark of the folded units ("· vulgar").
+- **Search from a meaning** (`dictionary/search.json` version 2, new member `searchMeaning`; `offline/search.json`
+  version 2): `GET /api/search` and the device's search rank the gloss hits found only by rude meanings after the
+  others, with a new hit member `mark` (`slur`, `vulg` or `derog`) and, as `glosses`, the rude glosses that matched. A
+  case hit in `offline/search.json` may be `[entryId, source, mark]`.
+
+## Russian stress as the reading: in the Reader, the popup, the word page and cards (contract 239)
+
+- **Stress of running text** (new `segment/stress.json`, `segment/README.md` "Stress", #719): `POST /api/segment` and
+  `GET /api/segment/at` with readings give a Russian match the reading `{type: "stress", value}`, the match's own
+  surface with its stress marks, when every entry of the match that gives a stressed spelling agrees (an inflected
+  form's from the form index's fifth column, the word itself from its stress reading); none when they differ (ру́ки /
+  руки́, за́мок / замо́к), when none does, or when the one spelling has no mark. Before, a Russian match read its
+  lemma's stress.
+- **Stressed forms in a lookup** (`lemma/forms.json` lookups gain `stressed`): `GET /api/lookup` gives an inflected
+  match `stressed: [{text, reason}]`, its stressed spellings in the case of the matched text, each with the reason of
+  its forms; absent when the index gives none.
+- **Writing marks into a text** (`languages/stress.json` gains `apply`): a stressed spelling's marks written into the
+  text as written (case kept, ё and е apart).
+- **Reader readings default** (`reader/display-settings.json`, cases with `language`): a workspace whose language
+  writes its reading in the word (Russian) defaults to `always`; any other still `never`.
+- **Hints** (`cards/hints.json` entries): a reading written in the word (stress) is never a reading or romanisation
+  hint.
+- **Sentence dictation** (`dictation/check.json`, Russian cases): the stress marks a learner types are ignored, and е
+  is heard for ё.
+
+## Portuguese Top decks: words of a variety not taught stay out (contract 238)
+
+- **Starter decks** (`frequency/starter-variety.json`, new; `frequency/README.md`, "Variety"; #737): the Top 500/1000/2000
+  decks skip a word whose entry attr `variety` is `BR` (Brazilian only) or `pre1990` (a spelling from before the 1990
+  agreement), as an unresolved row; frequency ranks and the new-card order are unchanged.
+
+## Portuguese words: tables, grammar and variety attrs (contract 237)
+
+- **Inflection tables for Portuguese** (`inflection/tables.json` version 3, #736): the tenses `preterite`,
+  `imperfect`, `pluperfect`, `conditional`, `present-subjunctive`, `imperfect-subjunctive`, `future-subjunctive` and
+  `personal-infinitive` beside `present` and `future`; the imperative's persons `3s` and `1p` and `3p`; the members
+  `negative-imperative` (persons, forms as the source writes them: `não fales`) and `gerund` (a list); a Portuguese tense
+  may have fewer than six persons (chover: `3s`, `3p`). The web reader
+  gives every conjugation the members `negativeImperative` and `gerund` (empty for German and Russian).
+- **Grammar for Portuguese** (`inflection/grammar.json` version 2): the members `uniform` (an adjective with one form
+  for both genders), `plural`, `feminine`, `femininePlural` and `parts` (a contraction's: do is de + o); gender
+  `common` is also a Portuguese noun of both genders (o/a estudante). The reader gives every grammar the new members
+  (false or empty for Russian).
+- **Entry attrs `variety` and `spelling`** (`inflection/README.md`): `PT`, `BR` or `pre1990`, and the pt-PT headword of
+  another spelling (`econômico` → `económico`); the typed-answer check (contract 233) reads `variety`.
+- **New packs** `pt-words` (language-only), `enwiktionary-pt-en`, `dewiktionary-pt-de` (`glosses-json`, one pair each),
+  keyed `<word>|<part of speech>` (`|2` for a second homograph); `docs/sources.md`, "Portuguese (European)".
+
+## Cyrillic faces (contract 235)
+
+- **Font packs** (`fonts/README.md`, fixtures `faces-valid.json`, `faces-invalid.json`): the script `Cyrl` for the faces
+  `sans` and `serif`, and a new face `hand` (Cyrillic handwriting) that takes only `Cyrl`; `kai` and the Latin reading
+  faces refuse it (`bad-script`). `GET /api/fonts` lists `hand` after `dyslexic` and `Cyrl` after `Latn`. A server
+  installs its bundled Cyrillic packs on its own, like the Latin reading faces.
+- **Russian study text** (`fonts/README.md`, "Cyrillic faces"): set in the Cyrillic sans, whatever the hanzi and Latin
+  font choices; the reader's `serif` and `kai` take the Cyrillic serif (`reader/display-settings.json`
+  `fontStacks.langs` adds `ru`).
+
+## Russian word forms: form index packs and lemmas of inflected words (contract 234)
+
+- **Form index packs** (`lemma/README.md`, "Form index packs", #716): a new pack type `lemma-forms` (format `forms-tsv`:
+  `forms.tsv` or `forms.tsv.gz`, one line per form with its lemma, part of speech, grammemes and an optional stressed
+  form), its limits, and how a lookup reads it. New fixture `lemma/forms.json` (limits, keys, form labels, files a
+  reader accepts or refuses, and lookups through an index). `packages/pack-types.json` gains the type (no data package).
+- **Russian lookups and segmentation**: `GET /api/lookup`, `GET /api/segment/at` and `POST /api/segment` serve a
+  language with a live form index pack (before: only one with a code pack or a rule table). An inflected word's result
+  is its lemma's entry, with one reason naming the matched forms ("instrumental plural", "past feminine singular");
+  an ambiguous form gives one result per lemma.
+
+## Portuguese: the profile, folding in search and typed answers (contract 233)
+
+- **The `pt` profile** (`languages/profiles.json`, #735): Latin script, no readings, spaces, the plain card kinds,
+  `folding: ["diacritics", "ao1990"]`; `pt-PT` and `pt-BR` resolve to it (a `pt-br` code got the fallback before).
+- **New profile member** `compounds` in every profile: whether an unmatched word of an alphabet is read as a compound
+  of dictionary words (`lookup.Parts`); true everywhere but Portuguese, so every other language behaves as before.
+- **Portuguese folding** (new `languages/diacritics.json`): `strip`, `formFold` (a form's search key), `currentSpellings`
+  (the current spellings of a spelling from before the 1990 agreement).
+- **Portuguese search** (`offline/search.json`, new `pt` cases): `GET /api/search` and the device's search find a form
+  by its key (`cafe` finds café, `acao` ação, `caf` begins café) and, only when the query finds no word, a spelling from
+  before 1990 as today's (`acção` finds ação; `pacto` stays pacto). The server stores each form's key (`forms.fold`,
+  migration 141); the device indexes it with the form's text.
+- **Typed answers** (`cards/typed-answers.json`, new `pt` cases, members `others` and `slip`): a slip of the marks or an
+  older spelling is right with a correction unless it makes another word of the dictionary (`avo` is wrong for avó).
+- **Study text** `lang` of Portuguese is `pt-PT`; the device voice prefers a voice of Portugal.
+- **Project Gutenberg** lists Portuguese works for a Portuguese workspace (`GET /api/library/sources` languages).
+
+## Russian words and one-pair meaning packs (contract 230)
+
+- **Inflection tables for Russian** (`inflection/tables.json`, #710): declension columns `masculine`, `feminine`,
+  `neuter` beside `singular` and `plural`; the cases `instrumental` and `prepositional` and an adjective's `short` row;
+  the tense `future`; the past's rows `masculine`, `feminine`, `neuter`, `plural`. New fixture `inflection/grammar.json`:
+  the entry attr `grammar` (part of speech, gender, animacy, indeclinable, singular or plural only, aspect, partners).
+- **Senses without meanings** (`senses/README.md`): a language-only dictionary (`ru-words`) gives its words a sense
+  with no glosses; a client shows no row for it, and "No meaning in <language> yet" when no sense of the entry has
+  glosses.
+- **Pack formats** (`docs/wiki/Data-pack-format.md`): a `json` dictionary line may give `key` and `pos`; a
+  `glosses-json` line may give `key` and `senses` (several ordinary senses), and such a pack may state a
+  `glossLanguage`.
+## Russian: stress as a reading, folding in search and typed answers (contract 229)
+
+- **The `ru` profile** (`languages/profiles.json`, #709): `readings: ["stress"]`, the stressed form written in the word
+  with U+0301 (not over it: `hasReadings` and the Reader's Display tab stay with the readings drawn over the text).
+- **New profile members** in every profile: `folding` (`umlauts`, `stress`, `yo`), `genderAid` (`article` or empty),
+  `wordCounts` and `translation`. The German checks of the web app (typed answers, search spellings, gender colours,
+  the articles drill, the article on a reverse card, word counts, the Reader's upload language, translation
+  exercises) read them; German behaves as before.
+- **Stress marks** (new `languages/stress.json`): `mark` (a source's apostrophe as U+0301; no mark on ё or a word of
+  one vowel; two marks kept), `strip`, `fold` (no marks, ё as е).
+- **Russian search** (`offline/search.json`, new `ru` cases): `GET /api/search` and the device's search ignore stress
+  marks and take е and ё as each other (`еще` finds ещё, `молоко́` finds молоко); a reading's plain form and the plain
+  query are folded the same way.
+- **Typed answers** (new `cards/typed-answers.json`): in Russian a typed answer needs no stress marks, е is right for
+  ё and ё for е, and no Latin transliteration is an answer; the card shows the answer as written.
+- **Project Gutenberg** lists Russian works for a Russian workspace (`GET /api/library/sources` languages).
+
+## German inflection tables and case colours (contract 228)
+
+- **Inflection tables** (new `inflection/`, fixture `tables.json`): a dictionary entry's attrs `declension`,
+  `conjugation` and `comparison`, each a JSON object; a `json` pack's `dictionary.json` entry may carry `attrs`
+  (string values, at most 16 KiB).
+- **The visual aid `caseColors`** (`aids/visual-aids.json`, #429): on by default, off in "no aids"; each row of a
+  declension table in its case's colour.
+
+## der, die or das and gender colours (contract 227)
+
+- **The drill `articles`** (`drills/drills.json` registry, `events/activity.json` rule, `notebook/notebook.json`
+  group `grammar`): German der/die/das, one item per noun (`<entryId>`), mode `choose`, grade 3 or 1 with the extra
+  member `given`.
+- **The visual aid `genderColors`** (`aids/visual-aids.json`, #429): on by default, off in "no aids"; a German noun
+  with one article in its `article` reading is drawn in its gender's colour.
+
+## German search, typed answers and Practice (contract 226)
+
+- **A `de` profile** (`languages/profiles.json`): German (any region) is a Latin-script language with spaces between
+  words and the plain card kinds; with a profile of its own it gets sentence dictation (`drills/`), and translation
+  exercises (`translation/`) are offered for it as for Chinese and Japanese.
+- **Written spellings in search** (`offline/search.json` `spellings`, new German cases): in a language with a profile
+  of its own that is not Han (de, es, ko, ru), `GET /api/search` and the device's search also find the query's other written spellings (lower case,
+  capitalised; in German ae oe ue ss for ä ö ü ß and ß for ss) after the form as typed, and the written forms the
+  query begins (from 2 code points, by rank then the shortest form) after the exact readings.
+- **German typed answers** (`cards/README.md`, "Typed answers in German"; new cases in `cards/dictation.json` and
+  `dictation/check.json`): ae oe ue ss match ä ö ü ß on reverse, cloze and dictation cards and in sentence
+  dictation, and a reverse card of a noun takes it with its right article.
+
+## German in the reader and the add-on (contract 225)
+
+- **Alphabetic words are looked up whole** (`lemma/README.md`, "Alphabetic languages"): in any language but `zh` and
+  `ja`, `/api/lookup`, `/api/segment/at` and `/api/segment` read a Latin, Greek or Cyrillic word whole (as written,
+  lower case or capitalised, deinflected) or as a compound's parts, never by a prefix. `/api/lookup` and
+  `/api/segment/at` answer for the word around `offset`, so a client sends the whole word (`LOOKUP_WORD` = 48 code
+  points) with the offset in it.
+- **Word characters** (`reader/coverage.json`): in any language but `zh` and `ja` every letter is a word character,
+  for tokens, unmatched runs and highlighting; a new German case.
+- **Imports** (`library/import.json` `language`): a text with letters and no Han or kana is the workspace's when the
+  workspace's language is neither Chinese nor Japanese (cases with `workspace`). `POST /api/library/upload` takes an
+  epub in any language that is the workspace's. Project Gutenberg lists German works (`gutenberg` languages
+  `zh, ja, de`).
+
+## The server's languages at the first start (contract 224)
+
+- **`GET` and `POST /api/admin/setup/languages`** (admin; `auth/permissions.json`): the state of the first-start seed
+  (`waiting` for the first administrator's languages, also after a failed seed; `running` with `progress` in packs while an install from Setup runs; `done`; `off`, also when `QINQIN_SEED_LANGUAGES` decides), the study
+  languages and the meaning languages besides English the bundled packs offer with their size, and the pick
+  `{languages, meanings}` (202; `409 seed_running`, `409 nothing_to_seed` when the server does not wait). Audited
+  `packs_seeded`. A fresh server without `QINQIN_SEED_LANGUAGES` installs nothing until then.
+- **Health check `seed.missing`** has the code `waiting` (warning; `health/report.json`).
+
+## Croatian (contract 223)
+
+- **`hr` is an explanation language** (`journal/entries.json` `explanationLanguages`, server
+  `journal.ExplanationLanguages`): the journal, translation practice and the comprehension check accept
+  `explanationLanguage: "hr"`, and with nothing stored a Croatian interface defaults to it. The interface catalogues
+  now include `hr` (`interfaceLanguages`, `i18n/README.md`).
+
+## The dictionary needs a session (contract 222)
+
+- **Thirteen dictionary reads are no longer public** (`auth/permissions.json`, `access: user`): `GET /api/entries/{id}`,
+  `/api/entries/{id}/chars`, `/api/search`, `/api/segment/at`, `/api/lookup`, `/api/languages`, `/api/characters`,
+  `/api/components`, `/api/grammar/{pack}/{lesson}`, `/api/schemes/{id}/entries`, `/api/schemes/{id}/characters`,
+  `/api/starter-sets` and `/api/stroke-shapes` answer 401 signed out and the restriction's 403 to a restricted session.
+  Access tokens keep the scopes they had. The pack and credit lists, `/api/grammar`, `/api/schemes`, `/api/themes`,
+  `/hanzi/{file}` and `/fonts/{file}` stay public for the sign-in, legal and Sources pages.
+- **`GET /api/entries/{id}?view=shared`**: the entry without the caller's own patch (it was the signed-out answer), the
+  baseline the entry editor builds its patch against.
+- **`addon/cors.json`**: the three cases that showed a token route answering 200 without credentials use
+  `GET /api/dictionaries` (still public) instead of `GET /api/languages`.
+
+## Community achievements (contract 221)
+
+- **Five new milestone families** `friends-made`, `claps-received`, `deck-importers`, `challenges-joined`,
+  `challenges-completed` (`milestones/catalogue.json`, `source: social`, `requires: social`), in a new full-list area
+  `community` (`milestones/README.md` "Community"). Ids are appended; nothing is renamed.
+- **New route** `GET /api/milestones/community` (`{days}`: learner days per family, never instants), gated by `social` (`group-permissions/keys.json`).
+- **New fixture `milestones/community.json`**: the families' caps, the answer and the reached cases.
+
+## Leech rescue (contract 220)
+
+- **`study/bury.json`, "Buried cards"**: `extra.buried` may carry `until`, the last learner day of the bury
+  (inclusive, later than `day`): a leech rescue's rest buries a card from `day` through `until`. An `until` that is no
+  day or not later than `day` is ignored; merged duplicates keep the bury that ends latest; the forecast puts a rested
+  card's due on the day after `until` at the earliest and leaves it out of `overdue` (`stats/forecast.json`, new
+  case). A writer keeps the stored bury's other members; an older client drops `until` when it rewrites the card.
+- **`study/README.md`, "Leech rescue"**: what a leech can get instead of more reviews (a memory hook, its characters
+  as cards, a rest, a fresh start) and what each writes. Web `lib/features/flashcards/rescue/`.
+- **New route `POST /api/entries/{id}/mnemonic {explanationLanguage?}`**: the caller's AI provider writes a memory
+  hook for the entry (its word, reading and meanings, read by the server), `{provider, model, text}` (AI task
+  `mnemonic`); nothing stored but the usage row.
+## Weekly group board (contract 219)
+
+- **New routes** `GET /api/groups/{id}/board?week=current|last` (`{on, week, others, people}`) and
+  `PUT /api/groups/{id}/board/me` `{on}` (`group-board/README.md`): members of a group who opt in see each other's
+  week (days active, reviews, study minutes) ranked per measure; only someone on the board sees the people on it.
+  Both are gated by `social` (`group-permissions/keys.json`).
+- **New fixture `group-board/api.json`**: the answers, the week ranges and the ranking cases.
+
+## The activity heatmap has no type filter (contract 218)
+
+- **Changed: the `activity-view` row** (`settings/README.md`, `settings/core-rows.json`) is `{version: 1, scope}`.
+  The `hidden` list of activity types is gone: a client counts every type on the heatmap, ignores a `hidden`
+  member an older client wrote, and no longer writes one. Web `lib/activity/viewPrefs.ts`.
+- The catalogue keys `stats.activity.types`, `stats.activity.chip`, `stats.activity.allHidden` and
+  `stats.activity.dayHidden` are retired (`i18n/retired-keys.json`).
+
+## Search ranks the tones a pinyin query gives (contract 217)
+
+- **Changed: `GET /api/search`** for Chinese. A pinyin query that gives tones (digits `hao4`, `wo3men5`, `wo3men0`
+  with 0 as the neutral tone like 5, or marks `hào`) ranks the readings that have them first within the exact and
+  within the prefix readings: exact with the tones, the other exact readings, prefixes with the tones, the other
+  prefixes, then bopomofo and glosses as before (every exact reading stays before the prefixes, so a toned syllable's
+  other tones stay in the first hits). A syllable the query gives no tone takes any (`wo3men`); a toned syllable is
+  whole in a prefix match (`ma3` finds mǎ shàng, not mǎi). A query without tones ranks as before.
+- **Changed: `offline/search.json`.** New zh cases (`hao4`, `hào`, `zhong1guo`, `zhong4`, `nv3er`, `wo3men5`,
+  `wo3men0`, `na3`, `na`, `nǎr`, `nu:3`) over four new fixture entries (我们, 拿, 哪 and 哪儿 with CC-CEDICT's
+  `na3 r5`), appended after the ja entries so their ids stay; `device-size.json` and `longest-match.json` follow the
+  larger lexicon. The device's search (`offline/search.ts`) ranks the same with the web port in
+  `search/pinyinQuery.ts` (`readQueryTones`, `readingTones`, `matchTones` for the server's `pinyin.ReadQueryTones`,
+  `ReadingTones`, `MatchTones`). The query is never split into syllables: its letters are laid over the reading's
+  syllables, so `sāngè` matches sān gè on both sides. A reading is read piece by piece (between spaces and
+  apostrophes), each piece one syllable, optionally with an erhua r; a reading with syllables written together
+  (`kěnéng`) is not tone-ranked on either side and stays in the plain tiers.
+
+## The full achievement list (contract 216)
+
+- **`milestones/README.md`, "The full list"**: Progress → Milestones lists every milestone of the enabled families,
+  reached or not, with progress toward the next tier, grouped by area; a row opens a sheet with every tier. Derived,
+  nothing stored. New `milestones/board.json`.
+- **15 new milestone families** appended to the catalogue (`milestones/catalogue.json`), all from the event log:
+  `grammar-lessons`, `drill-answers`, `card-kinds`, `listening-reviews`, `speaking-reviews`, `dictation-reviews`,
+  `writing-reviews`, `texts-read`, `reading-days`, `perfect-weeks`, `weekend-warrior`, `day-reviews`, `early-bird`,
+  `night-owl`, `comeback`. New `milestones/achievements.json`; `reached.json` keeps the families before them. The
+  `grammar` and `practice` switches now gate milestone families. An existing learner gets one catch-up card on
+  Home for the new families' backfill (the summary card rule).
+
+## A word's sentences rotate on one word salad card; grammar key words (contract 215)
+
+- **Changed: sentence order.** `GET /api/entries/{id}` lists the caller's own sentences first, newest first, then pack
+  sentences (before: pack sentences first). The cards that take a sentence from the front of the list (word salad, cloze) and
+  the study eligibility read the same order.
+- **New fixture `cards/word-salad.json`.** A word salad card shows `candidates[n mod len]` of the word's first 8
+  non-blank sentences (n its recorded reviews); a re-show keeps its sentence; only the word's first sentence card
+  rotates, a later one keeps its own sentence (`cards/README.md`, "Word salad"). Before, a card kept the sentence it
+  was made with.
+- **Changed: `reader/saved-sentences.json` `plan`.** Saving a sentence for Build the sentence makes no card
+  (`card: null`, an existing sentence is `already`); the sentence joins the word's rotation. Reading cards
+  (`read`) are unchanged.
+- **New lesson member `words`** (grammar packs, optional): a lesson's key words. **Changed:** the entry answer carries
+  `grammar` (`dictionary/entry.json`, `edit.json`), the lesson answer `wordEntries`, and
+  `POST /api/study/eligibility` answers no `sentence` or `cloze` for a key word of a grammar point the caller has
+  learned (`grammar/README.md`, "Key words").
+
+## Problem reports (contract 214)
+
+- **New fixture `problem-reports/reports.json`** and README: a person's report (kind, summary, details and, with
+  their consent, scrubbed diagnostics), its statuses, the administrators' inbox and the reader keys.
+- **New routes** `POST /api/problem-reports`, `GET /api/problem-reports` (a full session);
+  `GET /api/admin/problem-reports`, `GET /api/admin/problem-reports/export` (Markdown),
+  `PATCH|DELETE /api/admin/problem-reports/{id}`, `GET|POST /api/admin/problem-reports/keys`,
+  `DELETE /api/admin/problem-reports/keys/{id}` (admin); `GET /api/problem-reports/reader`,
+  `PATCH /api/problem-reports/reader/{id}` (a reader key, `Authorization: Bearer qq_prk_…`).
+- **New error codes** `problem_report_limit` (409) and `reader_key_invalid` (401).
+- **Dashboard**: `queues.newProblemReports`, the count of reports with status `new`.
+- **Audit**: new actions `problem_report_updated`, `problem_report_deleted`, `problem_report_key_created`,
+  `problem_report_key_revoked`; new detail keys `problemReportId`, `keyId`.
+
+## Hidden Practice drills and the AI switch (contract 213)
+
+- **New workspace-settings key `practiceDrills`** (`settings/README.md`; `drills/README.md`, "The Practice area";
+  fixture `drills/switches.json`): drill id → boolean; `false` hides the drill in that workspace's Practice list and
+  weakest round, anything else or a drill not named shows. Written by merge patch (`false` hides, `null` shows).
+  Setup's new study-goals step writes it (with the account's feature switches and the General deck's card types), and
+  Settings → Features → Practice drills switches one drill at a time. Web `lib/features/practice/drillSwitches.ts`.
+- **New feature switch `ai`** (`features/README.md`, fixture `features/switches.json` `switchOnly`): `GET
+  /api/features` lists it after `stats` and `PUT /api/features/ai` stores it (a workspace may override it under
+  `features` like any other). It is no page: off, the client hides every AI-powered control and the translation
+  drill. Setup step 4 shows it under the goals; Settings → Features and group defaults list it last.
+
+## Automatic subtitles for audio and video files (contract 217)
+
+- **New route `POST /api/hearing/subtitles`** (multipart `file`, a 16 kHz mono WAV of 0.3 to 30 s, at most 961,024
+  bytes; `workspace`): one piece of an audio or video file on the learner's device, written down by the provider
+  `GET /api/hearing` names, `{text, provider, providerName, model, source}` (`no-store`, nothing kept). Gated by
+  `uploadTexts` (`group-permissions/keys.json`), since the lines become a video text through the import. AI calls of
+  kind `subtitles`, on their own lane: 450 an hour, one in flight.
+- **`hearing/hearing.json` `subtitles`**: the piece limits and the hourly number; `hearing/README.md` "Automatic
+  subtitles" has the rules (how the web app cuts the sound and times the lines). New intake rule `subtitlePiece`
+  (`uploads/intake.json`).
+- **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
+  `recording_too_short` name the new route too (`recording_too_long` at 30 s or 961,024 bytes there).
+
+## Hear-the-tone drills (contract 211)
+
+- **New drills `hear-tones` and `hear-pitch`** (`drills/drills.json` `registry`, `events/activity.json` `rules`, Go
+  `drills.IDs`, web `DRILL_IDS`): a word is played with no text and the learner marks what they heard. `hear-tones`
+  (Chinese) has the tone-pair drill's items, the pair of citation tones (`3-4`, `tones/pairs.json`), and its mode
+  `hear`; `hear-pitch` (Japanese) has the pitch kind as its item (`heiban`, `atamadaka`, `nakadaka`, `odaka`,
+  `pitch/patterns.json`), and its mode `hear`. Every answer counts as activity of the feature `practice`, as every
+  drill's. In the mistake notebook (`notebook/notebook.json` `drillGroups`) `hear-tones` is in `tones`, `hear-pitch` in
+  `words`.
+- **Changed: `POST /api/entries/bases`** takes `"pitch"` in `with`: every row then carries `pitch`, the pitch of the
+  kana readings the row shows (the dictionary corrections and the caller's own edit applied) in the shape of `GET /api/entries/{id}/pitch`'s `pitch` (`[]` for none;
+  `dictionary/entry-bases.json` `withPitch`).
+## The version only for signed-in users (contract 210)
+
+- **`GET /api/version` without a full session drops `version`**: a signed-out answer is `{app, contract, bridge}`; a
+  full session still gets `version`, `commit` and `buildDate` (`version/version.json`). A client that checks a server
+  address reads `app` and `bridge` only (the Android first-run screen now says "Found a qinqin server" without a
+  version).
+
+## A story from the due words (contract 209)
+
+- **New route `POST /api/reader/story {workspaceId, level, words, topic?, explanationLanguage?}`**: the caller's AI
+  provider (AI task `story`) writes a short graded story around the words in the workspace's language; it is kept
+  as a book of source `story` and answered as `201 {book, used, missed, provider, model}`. Gated by `uploadTexts`
+  (`group-permissions/keys.json`).
+- **New fixture `story/story.json`**: the limits, the words a client picks (reviewed cards, soonest due first, one
+  entry a written form, at most 12) and which words a story uses.
+
+## Talk out loud with the AI partner (contract 208)
+
+- **New route `POST /api/hearing/transcribe`** (`hearing/README.md`): multipart `file` (a 16 kHz mono WAV of 0.3 to
+  60 s) and `workspace`; answers `{text, provider, providerName, model, source}`. The same provider, lane and refusals
+  as `POST /api/hearing`, with nothing compared.
+- **Changed: `hearing/hearing.json` limits** gain `maxSpokenMillis` (60000), `maxSpokenBytes` (1921024) and
+  `maxSpokenRunes` (1000).
+- **Changed: `uploads/intake.json`** gains the rule `transcribe`.
+- **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
+  `recording_too_short` name the new route too (`recording_too_long` at 60 s or 1,921,024 bytes there).
+
+## Sentence dictation (contract 197)
+
+- **New route `GET /api/dictation/sentences?workspace=`**: the caller's saved sentences of the workspace's language,
+  one per text, newest first (`dictation/README.md`).
+- **New drill `sentence-dictation`** in the registry (`drills/drills.json`, `events/activity.json`): item the
+  sentence's id, mode `type`; the check in `dictation/check.json`.
+- **New card member `extra.sooner = {at}`** (`study/sooner.json`): a card brought forward by a missed word is due at
+  `at` until its next review. Every client that plans sessions or counts due cards reads it.
+
+## Writing cards answered by typing (contract 195)
+
+- **New fixture `cards/writing-typed.json`** (`cards/README.md` "Typed writing"): a writing card may be answered by
+  typing the word with a keyboard or an input method instead of drawing it; how the typed text is checked and marked,
+  the suggested grade and `meta`.
+- **New workspace-settings key `writing`** `{answer: "draw" | "type"}` (`settings/README.md`,
+  `settings/workspace-settings.json`): how writing cards are answered; anything but `"type"` is draw. No server change.
+
+## News and feeds in the reader (contract 194)
+
+- **New routes** `GET /api/library/feeds/suggested?language=` (the suggested feeds, easiest first),
+  `POST /api/library/feeds/read` `{url, refresh}` (an RSS or Atom feed, or the one a page announces, read through the
+  network guard and kept in memory per user for 30 minutes) and `POST /api/library/feeds/import`
+  `{workspaceId, url, key}` (one item as a book of source `feed`, source id the item's key). Both POST routes are
+  gated by `uploadTexts` (`group-permissions/keys.json`).
+- **New fixture `library/feeds.json`**: the parse rule (RSS 0.9x, 1.0, 2.0 and Atom; links, dates, summaries, item
+  keys, the full-text threshold), the limits, the levels and the workspace-settings key `readerFeeds`
+  (`settings/workspace-settings.json`).
+- **New error code `feed_unreadable`** (422); `url_blocked` and `fetch_failed` also answer the feed routes.
+
+## The weekly coach (contract 193)
+
+- **`weekly/README.md`, "The coach"**: the current week ends with next week's points, derived and never stored: the
+  study plan's new words a day (or study days to aim for), the leeches, the mistake notebook and the week's journal
+  mistakes by category. Web `lib/weekly/coach.ts`.
+- **New route `POST /api/weekly/coach {language, facts, explanationLanguage?}`**: the caller's AI provider writes the
+  points up as a short note, `{provider, model, text}` (AI task `coach`); nothing stored but the usage row.
+
+## Progress: recall by card type and known words over time (contract 192)
+
+- **`stats/README.md`, "The overview"**: two new parts, both derived and never stored. Recall by card type is the
+  overall 30-day recall split by the card's kind (same scope, window, eligible reviews and floor of 10). Known words
+  over time is the known predicate's count at the end of each of the last 12 weeks (schedules replayed from the
+  reviews before each point, a mark from its row's `createdAt`), its last point now. Web `recallByKind`
+  (`decks/deckStats.ts`) and `lib/stats/knownOverTime.ts`. Nothing stored changes.
+
+## Dictionaries in the learner's own language (contract 191)
+
+- **New manifest field `glossLanguage`** (dictionary packs only, optional, a language code like `language`; `en`
+  when absent): the language a dictionary's meanings are written in. A `jmdict` pack keeps the glosses of that
+  language (`de`, `en`, `es`, `fr`, `hu`, `nl`, `ru`, `sl`, `sv`; another is refused) and skips the entries without
+  one; it adds its senses to the entries the English JMdict makes and leaves their forms, readings and ranking alone
+  (alone, without another dictionary's senses on an entry, it owns the entry like the English pack).
+- **Changed: `GET /api/dictionaries`** and the install answer carry `glossLanguage` on every dictionary.
+- **Changed: `offline/catalogue.json`.** Every dictionary row carries `glossLanguage` (in `dictionaryKeys`).
+- **Changed: `packages/schemas.json`.** The lexicon package's `dictionaries` table has a `gloss_language` column
+  (format 2, below).
+- A client shows the dictionaries whose gloss language is the interface language first when the person has not
+  ordered them, and names each dictionary's meaning language.
+- **Changed: the one gloss a server answer picks** (the `gloss` of `GET /api/frequency-packs/{id}/top`,
+  `GET /api/starter-sets/{id}` and the measure-word drill's nouns, a character's `gloss` on `GET /api/entries/{id}`,
+  a character's `m` on `GET /api/characters`) comes from the dictionaries glossed in the caller's interface language
+  first (the account's setting, else `Accept-Language`, negotiated as a mail's language), then English, then the
+  rest (the one-gloss rule, a short sense first, runs within the first of those tiers that has an unmarked gloss,
+  so an English short sense does not beat a Spanish reader's Spanish sense and a tier of only vulgar or slang
+  glosses does not beat a clean English one; a marked gloss only when no tier has a clean one); before, from the
+  lowest dictionary id. For the answers kept for every caller (characters, frequency top) a language no live server
+  dictionary is glossed in counts as English (a personal or group dictionary does not count; a local server
+  dictionary counts for the frequency top, which only signed-in callers get, not for characters), so such a
+  reader gets the English answer and ETag. `GET /api/characters`' ETag names that normalised language. The
+  frequency top of a server pack is built from the server dictionaries alone (local ones included), never from the
+  caller's personal or group dictionaries; that of a personal or group pack from its own scope's dictionaries (the
+  owner's, the group's) and the server's, with the caller's interface language as is; a starter set, built per
+  request, takes the caller's interface language as is.
+- **Changed: `glosses` of `GET /api/search`** (and of the compounds and homophones answers): one per dictionary in
+  that order, no longer at most three.
+- **Changed: `glosses` of `POST /api/entries/bases`** (`"with": ["glosses"]`, the card browser) follow the same
+  order (the caller's gloss language, then English, then the rest) and the answer varies on it; before, the senses in
+  dictionary id order. **Changed: a card export's meaning** (`export/README.md`) takes its glosses from the
+  dictionaries of the first of those tiers that has one (the language read when `POST /api/export/cards` issues the
+  ticket); before, from every dictionary in dictionary id order.
+- **New request header `X-Qinqin-Interface-Language`** (`i18n/README.md`): the web app sends its resolved interface
+  language (a workspace's own included) on its own-origin API requests, never cross-origin (the Android app, the
+  add-on). The server's gloss preference above takes it first (negotiated against the interface languages; an
+  unknown value is ignored), then the account's setting, then `Accept-Language`. Those answers (search, the
+  compounds, homophones and measure-word words answers included) vary on it (`Vary:
+  X-Qinqin-Interface-Language, Accept-Language`); the service worker keeps a saved `GET /api/entries/{id}` under
+  its language, one copy per entry: while the language's own is missing, a copy saved before under the plain key or
+  under another language answers, and saving the language's own deletes them (`pwa/README.md`).
+- A client without the installed dictionaries' list (still loading, or the browser add-on, which does not read
+  `GET /api/dictionaries`) ranks the senses of an entry or a lookup by each sense's own `glossLanguage` when the
+  person has not ordered their dictionaries. An offline dictionary kept before this version gets the catalogue row's
+  `glossLanguage` at the next check, without a download.
+- **Changed: every sense names its gloss language.** `glossLanguage` on each row of `senses` and `senseGroups` of
+  `GET`/`PUT /api/entries/{id}`, on each sense of `GET /api/lookup`, and on each of the `glosses` of
+  `GET /api/search` and the homophones and compounds answers (`dictionary/*.json`); a client sets a gloss's `lang`
+  from it.
+- **Changed: which formats take `glossLanguage`.** Only `jmdict`, `cedict` and `json` take one other than `en`;
+  `kanjidic2` and `unihan` refuse it. A Yomitan dictionary's gloss language is its `index.json` `targetLanguage`
+  (normalised; `en` when absent or not a language code). A non-English `jmdict` pack whose file has no gloss in
+  that language at all (`JMdict_e`) is refused (`ErrInvalidPack`: use the full multilingual `JMdict.gz`). In such a
+  pack a sense without `<pos>` takes the part of speech of the kept sense before it, else the union of the entry's,
+  and the first kept sense takes the `uk` tag of the entry's first sense (display form, "usually kana").
+- **Changed: `packages/schemas.json`.** The `lexicon` package is format 2 (its `dictionaries` table has
+  `gloss_language`); a format 1 lexicon package is rebuilt at the next reconcile.
+
+## #312 — historical character forms (contract 190)
+
+- **New folder `glyph-forms/`** (`README.md`, `forms.json`, `answer.json`): the pack type `glyph-forms` (format
+  `glyph-forms-svg`, registry `glyph_form_packs`, no language, uploadable, no data package;
+  `packages/pack-types.json`): drawings of a character in oracle bone, bronze, seal and clerical script, each with its
+  author, licence (public domain, CC0, CC BY or CC BY-SA 2.0-4.0) and Wikimedia Commons file page.
+- **New routes:** `GET /api/entries/{id}/glyph-forms` (signed in, no tokens): `{"forms": [...]}`, oldest script
+  first, `[]` when there are none; `GET /api/glyph-form-packs` (public): the installed packs' credits. A client shows
+  each drawing's author, licence and file page with it.
+
+## #430 — was a recording understood (contract 189)
+
+- **New folder `hearing/`** (`README.md`, `hearing.json`): `GET`/`POST /api/hearing`, the provider that transcribes a
+  take, the 16 kHz WAV it takes and its limits, the hearing lane (120 an hour, kind `hear`) and the comparison with
+  the target, unit by unit, with sound-level hints. The target's reading may be up to 800 code points and is used only
+  when it fits the text.
+- **Changed: `uploads/intake.json`.** A new rule `hearing` (WAV only); WAV is now a sniffed type of its own (`wav`,
+  was `binary`).
+- **Changed: AI providers.** A provider spec may carry `hearing` (its transcription models); a custom endpoint takes
+  `hearingModel` on create and PATCH. New error codes `no_hearing`, `no_hearing_server`, `recording_too_long`, `recording_too_short`,
+  `unsupported_audio`. The journal's hourly count leaves out `hear` calls as it leaves out `speak` calls.
+
+## The journal explains in the interface language by default (contract 188)
+
+- **`GET /api/journal/settings`** (`journal/`): with no settings stored for the workspace, `explanationLanguage` is now
+  the interface language (the workspace's `interfaceLanguage` setting, else the account's, else `Accept-Language`,
+  negotiated against the new fixture list `interfaceLanguages`) when the journal lists it, else `en` (fixture
+  `settings.defaultLanguages`). The AI calls that use the journal settings (reviews, ideas, conversations, follow-ups,
+  translation practice) follow it. Stored settings are unchanged. A client needs no change: it shows what it reads.
+
+## #343 — sign in with GitHub, Discord and X (contract 187)
+
+- **`auth/oidc.json`: providers have a `kind`.** `oidc` (OpenID Connect, as before) or a built-in OAuth 2.0 adapter:
+  `github`, `discord` or `x`. The admin routes answer `kind` on every provider; `POST /api/admin/oidc/providers` takes
+  it (default `oidc`) and a PUT cannot change it (422 `invalid_provider`, field `kind`). GitHub needs a client secret
+  (field `clientSecret`). An adapter has a fixed issuer (send it or leave `issuer` out), needs no discovery and has
+  no groups claim or group rules (422 `invalid_provider`, field `kind`). New case `admin_create_github`. The sign-in
+  flow and its answers are unchanged: a client needs no change to sign in with an adapter.
+
+## Comprehension in the explanation language (contract 186)
+
+- **`POST /api/reader/comprehension`** and **`/judge`** (`comprehension/`): an optional `explanationLanguage` (one of
+  the journal's `explanationLanguages`, `journal/entries.json`; missing or `""` is `en`, an unlisted one 400) names the
+  language of the questions' `translation` and of the verdict's `explanation`. The web sends the workspace's journal
+  explanation language, so a German or Japanese learner who chose it there no longer reads English. A server before
+  186 rejects the unknown member (400 `bad_request`), so the web leaves it out for English.
+
+## #456 — the Android app's bundled web app (contract 185)
+
+- **New: `app-origin/`.** On a plain-http server the Android app runs the web app built into the APK at
+  `http://s<hash>.localhost` (one name per server) and calls the server cross-origin. `QINQIN_APP_ORIGINS` (default `http://*.localhost`, `none`
+  turns it off) gets CORS answers on every `/api/`, `/fonts/` and `/hanzi/` route, without credentials
+  (`origins.json`, `cors.json`). Such a client signs in with a bearer session token (it sends no `X-Qinqin-Csrf`, so
+  the sign-in answers `token`, `auth/session-cookie.json`) and never moves it to the cookie. A browser and the
+  server's own web app are unchanged.
+
+## #342 — admin-provided AI with monthly budgets (contract 184)
+
+- **New folder `ai-server/`** (`README.md`, `budget.json`, `api.json`): the server's own AI key, whose key a request
+  uses, and monthly budgets per person (server default, groups, an override) and for the server in total.
+- **New permission key `aiServerKey`** (`group-permissions/keys.json`, `api.json`), the first one **off** by default.
+  The AI call routes are no longer gated as whole routes by `aiOwnKey`: every AI call checks `aiOwnKey` for the
+  person's own key and `aiServerKey` for the server's (`keys.json` parts). A person with neither still gets 403
+  `permission_denied` with `permission: "aiOwnKey"`. Saving, testing and choosing one's own key stay gated by
+  `aiOwnKey` as before.
+- **`GET /api/ai/status`** (and the journal and photo-reading capabilities) gain `source` (`own`, `server` or `""`),
+  and, whenever the person may use the server's key and it can be used (also beside `source: "own"`, for AI
+  voices), `server` and `budget`; while the source is the server `active` describes the server's provider and model,
+  and `reason` can be `budget_exhausted`. A client reads a missing `source` as own-key behaviour (a server before 184).
+- **New error `budget_exhausted`** (429, `auth/errors.json`) with `scope`, `key` and `resetsAt`, plus `used` and
+  `limit` for scope `person` (scope `total` leaves out the administrator's numbers).
+- **New routes** `GET|PUT|DELETE /api/admin/ai/server` (PUT and DELETE re-authenticate: `auth/admin-reauth.json`),
+  `GET /api/admin/ai/budgets`, `PUT /api/admin/ai/budgets/{server,total}`, `/groups/{id}` and `/users/{id}`.
+- **Activity log:** `settings_changed` with `field: "aiServerKey"` (`to` saved or removed, `provider`) and the new
+  action `ai_budget_changed` (`scope`, `groupId` or the target, `calls`, `tokens`); the detail vocabulary gains
+  `calls`.
+
+## #339 — branding and legal pages (contract 183)
+
+- **New folder `branding/`** (`branding.json`): `GET /api/branding`, `GET /api/branding/logo`,
+  `GET /api/legal/{kind}` (public); `GET/PATCH /api/admin/branding`, `POST/DELETE /api/admin/branding/logo`,
+  `PUT /api/admin/legal/{kind}` (admin); `POST /api/account/terms`. Clients draw a legal page with the Markdown subset
+  of `branding.json` "markdown", never as HTML.
+- **New restriction `terms_acceptance`** (403 `terms_acceptance_required`, home `/account/terms`), after
+  `password_change` and `mfa_enrollment`; the session may only sign out, read `/api/auth/me`, move to the cookie
+  (`POST /api/auth/session/cookie`), accept the terms, export its data
+  (`POST /api/account/export`) and delete the account (`GET /api/account/deletion-preview`, `DELETE /api/account`,
+  `POST /api/account/passkeys/confirm/{begin,finish}`, `POST /api/account/confirm/code`).
+- **`POST /api/auth/register`** takes `acceptTerms` (the current terms version); 422 `terms_not_accepted` when the
+  server requires its terms and it is missing or old. New error codes `invalid_branding`, `terms_missing`,
+  `terms_changed`, `terms_not_required`.
+- **Activity log:** `branding_changed` (`field`, `enabled`) and `legal_page_changed` (`kind`, `count`,
+  `termsVersion`); the detail vocabulary gains `termsVersion`.
+- **Backup:** `account.json` gains `termsAccepted` (`[{version, acceptedAt}]`, left out when empty).
+
+## #379 — provider sign-ups in the approval queue, group claims (contract 182)
+
+- **`POST /api/auth/oidc/complete`** (`auth/oidc.json`): in the approval registration mode, a sign-up through a
+  provider that allows sign-ups waits for an administrator like a password one: 403 `account_pending` (then and at
+  every later sign-in while it waits), behind the sign-up throttles and the queue cap. A server admin's invite makes
+  the account at once, a group admin's queues it. `provider_account_exists` is told in the approval mode as in the
+  open mode. A client shows `account_pending` as it does for a password sign-in.
+- **`GET /api/admin/registrations`** (`auth/registrations.json`): each request gains `provider` (`{id, name}` or
+  null), `providerGroups` (`[{id, name}]`, pre-selected on approval) and `providerAdmin`. Approving a provider sign-up
+  makes an account without a password linked to the provider account (409 `oidc_subject_taken` when another account
+  linked it meanwhile, 409 `oidc_provider_disabled` while the provider is turned off); it never gives the admin
+  role. A client reads missing members as null, `[]` and false.
+- **`/api/admin/oidc/providers`** (`auth/oidc.json`): a provider gains `groupsClaim` and `groupRules`
+  (`[{value, group: {id, name} | null, admin}]`); POST and PUT take `groupsClaim` and `groupRules`
+  (`[{value, groupId} | {value, admin: true}]`, a PUT replaces them all). Only an exact value a rule names grants
+  anything, applied when an account is made through the provider. 422 `invalid_provider` with field `groupsClaim` or
+  `groupRules`. A changed claim or rules need re-authentication (`auth/admin-reauth.json` oidcProvider).
+- **Activity log:** a sign-up through a provider that maps to groups or the admin role logs `group_member_added`
+  (`groupId`, `provider`) and `admin_granted` (`provider`), with the new account as actor and target.
+
+## #583 — audit gaps (contract 181)
+
+- **Activity log:** new actions `pack_installed` (`kind`, `packId`: an uploaded, staged or fetched pack, for the
+  administrator who confirmed it), `language_added` (`language`), `ai_endpoint_created` and `ai_endpoint_changed`
+  (`provider`: the endpoint's server-made id; a change also `field`, the members it changed, comma-separated),
+  `group_book_removed` (the book's owner as the target, `groupId`, `bookId`), `group_dictionary_added` and
+  `group_dictionary_removed` (`groupId`, `packId`); switching natural voices is `settings_changed` with
+  `field: "speech"` and `enabled`. The detail vocabulary gains `bookId`. A client shows an action it does not know by
+  its name, as before.
+## #579 — off-site backups paused by a restore (contract 180)
+
+- **`GET /api/admin/offsite-backup`** (`offsite-backup/`): `status.pausedByRestore` is true on a server restored from
+  a server backup that had off-site settings: the backup's copy of the database turns the schedule off, and a manual
+  run prunes nothing while it is true, so the copy does not prune the old server's target. Saving the settings clears it. A client reads a missing
+  member as `false` (a server before 180).
+
+## #578 — the public URL check reads `QINQIN_PUBLIC_URL` (contract 180)
+
+- **`GET /api/admin/health`** (`health/`): `settings.publicUrl` checks `QINQIN_PUBLIC_URL`, else the public URL of the
+  email settings. Its `missing` finding, and a `mismatch` with the variable, answer `fix.docs`
+  `Admin-environment-variables` instead of `fix.settings` `email`.
+
 ## Japanese beginner course — a romaji set-up choice (contract 179)
 
 - **`courses/pack.json`**: a Japanese course may ask the set-up `choice: "reading"` (romaji shown or kana only: the

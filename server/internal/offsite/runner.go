@@ -105,6 +105,17 @@ func (r *Runner) Begin(ctx context.Context, kind, trigger string, by int64) (*Jo
 		r.running = false
 		r.mu.Unlock()
 	}
+	// A panic before the job is handed out frees the runner again (and the
+	// server backup slot, once taken), then goes on to the caller's
+	// recovery (#596).
+	release := func() {}
+	defer func() {
+		if p := recover(); p != nil {
+			release()
+			unlock()
+			panic(p)
+		}
+	}()
 	ready, err := r.Store.Prepare(ctx, r.Net)
 	if err != nil {
 		unlock()
@@ -123,7 +134,6 @@ func (r *Runner) Begin(ctx context.Context, kind, trigger string, by int64) (*Jo
 		}
 		return nil, err
 	}
-	release := func() {}
 	if kind == KindBackup && r.Exclusive != nil {
 		rel, ok := r.Exclusive()
 		if !ok {
@@ -190,6 +200,11 @@ func (j *Job) Backup(ctx context.Context) (err error) {
 	var object string
 	var size int64
 	defer func() {
+		if p := recover(); p != nil {
+			// Recorded as a failure, then passed on to the caller's recovery (#596).
+			j.finish(fail(CodeBackup, fmt.Errorf("panic: %v", p)), object, size)
+			panic(p)
+		}
 		if err != nil && ctx.Err() != nil {
 			err = fail(CodeInterrupted, err)
 		}
@@ -262,6 +277,16 @@ func (j *Job) Backup(ctx context.Context) (err error) {
 		return err
 	}
 	object = name
+	// A server restored from a backup may share the target with the server
+	// it was copied from (#579): a manual run then prunes nothing until an
+	// admin has saved the settings; nor when that cannot be read.
+	if paused, err := r.Store.PausedByRestore(ctx); err != nil {
+		r.logf("off-site backup: old backups kept: %v", err)
+		return nil
+	} else if paused {
+		r.logf("off-site backup: old backups kept: this server was restored from a backup and its off-site settings were not saved since")
+		return nil
+	}
 	for _, old := range PruneList(append(names, name), rd.Settings.Keep) {
 		if err := rd.Target.Delete(ctx, old); err != nil {
 			// The backup is stored: a failed removal is retried by the next run.
@@ -281,6 +306,11 @@ func (j *Job) RestoreTest(ctx context.Context, passphrase string) (err error) {
 	var object string
 	var downloaded int64
 	defer func() {
+		if p := recover(); p != nil {
+			// Recorded as a failure, then passed on to the caller's recovery (#596).
+			j.finish(fail(CodeBackup, fmt.Errorf("panic: %v", p)), object, downloaded)
+			panic(p)
+		}
 		if err != nil && ctx.Err() != nil {
 			err = fail(CodeInterrupted, err)
 		}

@@ -8,7 +8,9 @@ import (
 	"github.com/anthropics/anthropic-sdk-go/v2/option"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/aibudget"
 	"qinqin/internal/config"
+	"qinqin/internal/periodic"
 )
 
 // newAIService builds the AI service from the configuration (QINQIN_SECRET,
@@ -72,6 +74,7 @@ func newAIService(sqlDB *sql.DB, cfg config.AI, sec config.Secrets, logf func(st
 		return svc
 	}
 	svc.Keys = &ai.KeyStore{DB: sqlDB, Current: sec.Current, AADFor: reg.AADFor}
+	svc.ServerKey = &ai.ServerKeyStore{DB: sqlDB, Current: sec.Current, AADFor: reg.ServerAADFor}
 	if sec.PreviousInvalid {
 		logf("AI: QINQIN_SECRET_PREVIOUS is not 32 bytes of base64; ignored")
 		return svc
@@ -84,11 +87,18 @@ func newAIService(sqlDB *sql.DB, cfg config.AI, sec config.Secrets, logf func(st
 		} else {
 			logf("rotated %d AI keys to the new QINQIN_SECRET", n)
 		}
+		svc.ServerKey.Previous = sec.Previous
+		if n, err := svc.ServerKey.Rotate(context.Background()); err != nil {
+			logf("AI: rotating the server's AI key to the new QINQIN_SECRET failed: %v", err)
+		} else if n > 0 {
+			logf("rotated the server's AI key to the new QINQIN_SECRET")
+		}
 	}
 	return svc
 }
 
-// aiJanitor prunes AI call rows older than 7 days at start and then every
+// aiJanitor prunes AI call rows older than 7 days, and the spending of the
+// server's key older than aibudget.KeepMonths, at start and then every
 // interval, until ctx ends.
 func aiJanitor(ctx context.Context, svc *ai.Service, every time.Duration, logf func(string, ...any)) {
 	if svc == nil || svc.Limiter == nil {
@@ -98,16 +108,10 @@ func aiJanitor(ctx context.Context, svc *ai.Service, every time.Duration, logf f
 		if err := svc.Limiter.Prune(ctx, 7*24*time.Hour); err != nil && ctx.Err() == nil {
 			logf("AI janitor: %v", err)
 		}
-	}
-	sweep()
-	t := time.NewTicker(every)
-	defer t.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-t.C:
-			sweep()
+		// #342: the months of spending of the server's key past the kept ones.
+		if err := aibudget.Prune(ctx, svc.Limiter.DB, time.Now()); err != nil && ctx.Err() == nil {
+			logf("AI janitor: %v", err)
 		}
 	}
+	periodic.Job{Name: "AI janitor", Every: every, Logf: logf, Pass: func(context.Context) { sweep() }}.Run(ctx)
 }

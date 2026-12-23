@@ -50,44 +50,76 @@ export interface ProviderProof extends OwnProof {
 	providerConfirmation?: string;
 }
 
+/**
+ * POST /api/auth/oidc/{slug}/start (no auth): starts a sign-in with an identity provider; returns where to send the
+ * browser.
+ */
 export function startProviderSignIn(
 	slug: string,
 	opts: { invite?: string; return?: 'web' | 'app' } = {}
 ): Promise<OidcStart> {
-	return api(`/api/auth/oidc/${encodeURIComponent(slug)}/start`, { method: 'POST', body: opts, auth: false });
+	return api<OidcStart, 'POST /api/auth/oidc/{slug}/start'>(`/api/auth/oidc/${encodeURIComponent(slug)}/start`, {
+		method: 'POST',
+		body: opts,
+		auth: false
+	});
 }
 
 /** Completes a flow; the bearer is sent when signed in (a link or confirmation needs the session that began it). */
 export function completeProvider(handoff: string, binding: string, signedIn: boolean): Promise<OidcComplete> {
-	return api('/api/auth/oidc/complete', { method: 'POST', body: { handoff, binding }, auth: signedIn });
+	return api<OidcComplete, 'POST /api/auth/oidc/complete'>('/api/auth/oidc/complete', {
+		method: 'POST',
+		body: { handoff, binding },
+		auth: signedIn
+	});
 }
 
+/** GET /api/account/oidc: the identity-provider accounts linked to the person's account. */
 export function listLinkedAccounts(): Promise<LinkedAccounts> {
-	return api('/api/account/oidc');
+	return api<LinkedAccounts, 'GET /api/account/oidc'>('/api/account/oidc');
 }
 
+/** POST /api/account/oidc/{slug}/link: starts linking an identity-provider account; re-authenticated. */
 export function startLink(slug: string, proof: ProviderProof): Promise<OidcStart> {
-	return api(`/api/account/oidc/${encodeURIComponent(slug)}/link`, { method: 'POST', body: proof });
+	return api<OidcStart, 'POST /api/account/oidc/{slug}/link'>(`/api/account/oidc/${encodeURIComponent(slug)}/link`, {
+		method: 'POST',
+		body: proof
+	});
 }
 
+/** POST /api/account/oidc/{slug}/confirm: starts a re-authentication through the identity provider. */
 export function startProviderConfirm(slug: string): Promise<OidcStart> {
-	return api(`/api/account/oidc/${encodeURIComponent(slug)}/confirm`, { method: 'POST', body: {} });
+	return api<OidcStart, 'POST /api/account/oidc/{slug}/confirm'>(
+		`/api/account/oidc/${encodeURIComponent(slug)}/confirm`,
+		{ method: 'POST', body: {} }
+	);
 }
 
+/** DELETE /api/account/oidc/links/{id}: unlinks an identity-provider account; re-authenticated. */
 export function unlinkAccount(id: number, proof: ProviderProof): Promise<void> {
-	return api(`/api/account/oidc/links/${id}`, { method: 'DELETE', body: proof });
+	return api<void, 'DELETE /api/account/oidc/links/{id}'>(`/api/account/oidc/links/${id}`, {
+		method: 'DELETE',
+		body: proof
+	});
 }
 
 /** The first password of an account made through a provider, confirmed with the provider or a passkey (+ code). */
 export function setFirstPassword(newPassword: string, proof: ProviderProof): Promise<{ status: 'ok' }> {
-	return api('/api/account/password', { method: 'POST', body: { newPassword, signOutOthers: false, ...proof } });
+	return api<{ status: 'ok' }, 'POST /api/account/password'>('/api/account/password', {
+		method: 'POST',
+		body: { newPassword, signOutOthers: false, ...proof }
+	});
 }
 
 // ── Admin ───────────────────────────────────────────────────────────────
 
+/** What a provider speaks (#343): OpenID Connect, or a built-in OAuth 2.0 adapter. */
+export type ProviderKind = 'oidc' | 'github' | 'discord' | 'x';
+
 export interface AdminProvider {
 	id: number;
 	slug: string;
+	kind: ProviderKind;
 	name: string;
 	issuer: string;
 	clientId: string;
@@ -96,10 +128,27 @@ export interface AdminProvider {
 	enabled: boolean;
 	allowSignup: boolean;
 	trustMfa: boolean;
+	/** The ID token claim read for groupRules (#379); '' reads none. Missing before contract 182. */
+	groupsClaim?: string;
+	groupRules?: OidcGroupRule[];
 	createdAt: string;
 	updatedAt: string;
 	links: number;
 	onlyMethod: number;
+}
+
+/** A stored group rule (#379): an exact claim value and the group, or the admin role (group null), it gives. */
+export interface OidcGroupRule {
+	value: string;
+	group: { id: number; name: string } | null;
+	admin: boolean;
+}
+
+/** A group rule as sent: a group id, or admin true. */
+export interface OidcGroupRuleInput {
+	value: string;
+	groupId?: number;
+	admin?: boolean;
 }
 
 export interface AdminProviders {
@@ -112,6 +161,8 @@ export interface AdminProviders {
 
 export interface ProviderInput {
 	slug?: string;
+	/** POST only; never changes. */
+	kind?: ProviderKind;
 	name?: string;
 	issuer?: string;
 	clientId?: string;
@@ -121,23 +172,39 @@ export interface ProviderInput {
 	enabled?: boolean;
 	allowSignup?: boolean;
 	trustMfa?: boolean;
+	groupsClaim?: string;
+	/** Present: replaces every rule. */
+	groupRules?: OidcGroupRuleInput[];
 	currentPassword?: string;
 	code?: string;
 	passkeyConfirmation?: string;
 }
 
+/** GET /api/admin/oidc/providers: the configured identity providers. */
 export function adminListProviders(): Promise<AdminProviders> {
-	return api('/api/admin/oidc/providers');
+	return api<AdminProviders, 'GET /api/admin/oidc/providers'>('/api/admin/oidc/providers');
 }
 
+/** POST /api/admin/oidc/providers: adds an identity provider; returns the full list. */
 export function adminCreateProvider(input: ProviderInput): Promise<AdminProviders> {
-	return api('/api/admin/oidc/providers', { method: 'POST', body: input });
+	return api<AdminProviders, 'POST /api/admin/oidc/providers'>('/api/admin/oidc/providers', {
+		method: 'POST',
+		body: input
+	});
 }
 
+/** PUT /api/admin/oidc/providers/{id}: replaces an identity provider's settings; returns the full list. */
 export function adminUpdateProvider(id: number, input: ProviderInput): Promise<AdminProviders> {
-	return api(`/api/admin/oidc/providers/${id}`, { method: 'PUT', body: input });
+	return api<AdminProviders, 'PUT /api/admin/oidc/providers/{id}'>(`/api/admin/oidc/providers/${id}`, {
+		method: 'PUT',
+		body: input
+	});
 }
 
+/** DELETE /api/admin/oidc/providers/{id}: removes an identity provider; re-authenticated. */
 export function adminDeleteProvider(id: number, reauth: Reauth): Promise<void> {
-	return api(`/api/admin/oidc/providers/${id}`, { method: 'DELETE', body: reauth });
+	return api<void, 'DELETE /api/admin/oidc/providers/{id}'>(`/api/admin/oidc/providers/${id}`, {
+		method: 'DELETE',
+		body: reauth
+	});
 }

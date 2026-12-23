@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/dictionary/schemes.json';
-import { SchemeCache } from '#lib/context/caches.ts';
+import { SchemeCache, SchemeListCache } from '#lib/context/caches.ts';
 import { answerWith, keys, members, requestOf, type Wire } from '#lib/testing/contract.ts';
 import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from './schemes';
 import type { EntryBase, Level, Scheme } from './types';
@@ -24,7 +24,7 @@ describe('dictionary schemes.json', () => {
 	it('getSchemes() returns the schemes unchanged; every member is declared or named unread', async () => {
 		const answer: Scheme[] = fx.schemes.answer;
 		const fetchMock = answerWith(answer);
-		expect(await getSchemes()).toEqual(answer);
+		expect(await getSchemes(new SchemeListCache())).toEqual(answer);
 		expect(requestOf(fetchMock).url.pathname).toBe('/api/schemes');
 		for (const s of fx.schemes.answer) {
 			expect(keys(s)).toEqual(

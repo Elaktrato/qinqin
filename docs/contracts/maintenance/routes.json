@@ -46,7 +46,15 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "DELETE /api/admin/ai/server",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/admin/announcements/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/branding/logo",
 			"class": "write"
 		},
 		{
@@ -63,6 +71,10 @@
 		},
 		{
 			"pattern": "DELETE /api/admin/invites/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/language-packs/{code}",
 			"class": "write"
 		},
 		{
@@ -83,6 +95,14 @@
 		},
 		{
 			"pattern": "DELETE /api/admin/packs/{type}/{packId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/problem-reports/keys/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/problem-reports/{id}",
 			"class": "write"
 		},
 		{
@@ -326,6 +346,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/ai/budgets",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/ai/server",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/announcements",
 			"class": "read"
 		},
@@ -335,6 +363,10 @@
 		},
 		{
 			"pattern": "GET /api/admin/backup/{ticket}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/branding",
 			"class": "read"
 		},
 		{
@@ -386,6 +418,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/language-packs",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/languages/usage",
 			"class": "read"
 		},
@@ -422,6 +458,18 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/problem-reports",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/problem-reports/export",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/problem-reports/keys",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/registrations",
 			"class": "read"
 		},
@@ -435,6 +483,10 @@
 		},
 		{
 			"pattern": "GET /api/admin/settings/smtp",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/setup/languages",
 			"class": "read"
 		},
 		{
@@ -554,6 +606,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/branding",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/branding/logo",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/challenges",
 			"class": "read"
 		},
@@ -586,6 +646,18 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/deck-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/deck-packs/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/dictation/sentences",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/dictionaries",
 			"class": "read"
 		},
@@ -611,6 +683,10 @@
 		},
 		{
 			"pattern": "GET /api/entries/{id}/examples",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/glyph-forms",
 			"class": "read"
 		},
 		{
@@ -666,6 +742,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/glyph-form-packs",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/grammar",
 			"class": "read"
 		},
@@ -699,6 +779,10 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/assignments/progress",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/board",
 			"class": "read"
 		},
 		{
@@ -739,6 +823,10 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/reports",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/hearing",
 			"class": "read"
 		},
 		{
@@ -822,6 +910,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/legal/{kind}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/lemma-forms/others",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/lemma-packs",
 			"class": "read"
 		},
@@ -854,6 +950,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/library/feeds/suggested",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/library/graded",
 			"class": "read"
 		},
@@ -883,6 +983,10 @@
 		},
 		{
 			"pattern": "GET /api/me/time-zone",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/milestones/community",
 			"class": "read"
 		},
 		{
@@ -927,6 +1031,14 @@
 		},
 		{
 			"pattern": "GET /api/pitch-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/problem-reports",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/problem-reports/reader",
 			"class": "read"
 		},
 		{
@@ -1114,7 +1226,15 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PATCH /api/admin/branding",
+			"class": "write"
+		},
+		{
 			"pattern": "PATCH /api/admin/groups/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/admin/problem-reports/{id}",
 			"class": "write"
 		},
 		{
@@ -1143,6 +1263,10 @@
 		},
 		{
 			"pattern": "PATCH /api/groups/{id}/assignments/{assignmentId}",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/problem-reports/reader/{id}",
 			"class": "write"
 		},
 		{
@@ -1242,6 +1366,10 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "POST /api/account/terms",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/account/tokens",
 			"class": "write"
 		},
@@ -1252,6 +1380,10 @@
 		{
 			"pattern": "POST /api/admin/backup",
 			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/branding/logo",
+			"class": "write"
 		},
 		{
 			"pattern": "POST /api/admin/corrections/{id}/decision",
@@ -1283,6 +1415,10 @@
 		},
 		{
 			"pattern": "POST /api/admin/invites",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/language-packs/{code}",
 			"class": "write"
 		},
 		{
@@ -1318,6 +1454,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/admin/problem-reports/keys",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/admin/registrations/{id}/approve",
 			"class": "write"
 		},
@@ -1331,6 +1471,10 @@
 		},
 		{
 			"pattern": "POST /api/admin/settings/smtp/test",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/setup/languages",
 			"class": "write"
 		},
 		{
@@ -1530,6 +1674,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/entries/{id}/mnemonic",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/entries/{id}/sentences",
 			"class": "write"
 		},
@@ -1622,6 +1770,18 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/hearing",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/hearing/subtitles",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/hearing/transcribe",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/images/reports",
 			"class": "write"
 		},
@@ -1690,6 +1850,14 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/library/feeds/import",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/library/feeds/read",
+			"class": "read"
+		},
+		{
 			"pattern": "POST /api/library/import",
 			"class": "write"
 		},
@@ -1714,6 +1882,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/problem-reports",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/push/subscriptions",
 			"class": "write"
 		},
@@ -1723,6 +1895,10 @@
 		},
 		{
 			"pattern": "POST /api/reader/comprehension/judge",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/reader/story",
 			"class": "write"
 		},
 		{
@@ -1798,6 +1974,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/weekly/coach",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/workspaces",
 			"class": "write"
 		},
@@ -1807,6 +1987,26 @@
 		},
 		{
 			"pattern": "PUT /api/activity/sharing",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/groups/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/server",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/total",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/users/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/server",
 			"class": "write"
 		},
 		{
@@ -1827,6 +2027,10 @@
 		},
 		{
 			"pattern": "PUT /api/admin/inactivity",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/legal/{kind}",
 			"class": "write"
 		},
 		{
@@ -1915,6 +2119,10 @@
 		},
 		{
 			"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/board/me",
 			"class": "write"
 		},
 		{

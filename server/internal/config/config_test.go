@@ -98,7 +98,8 @@ func TestLoadStartupChecks(t *testing.T) {
 		want string
 	}{
 		{map[string]string{"QINQIN_TRUSTED_PROXIES": "nonsense", "QINQIN_EXTENSION_ORIGINS": "nonsense"}, "QINQIN_TRUSTED_PROXIES: "},
-		{map[string]string{"QINQIN_EXTENSION_ORIGINS": "nonsense", "QINQIN_PUBLIC_URL": "nonsense"}, "QINQIN_EXTENSION_ORIGINS: "},
+		{map[string]string{"QINQIN_EXTENSION_ORIGINS": "nonsense", "QINQIN_APP_ORIGINS": "nonsense"}, "QINQIN_EXTENSION_ORIGINS: "},
+		{map[string]string{"QINQIN_APP_ORIGINS": "nonsense", "QINQIN_PUBLIC_URL": "nonsense"}, "QINQIN_APP_ORIGINS: "},
 		{map[string]string{"QINQIN_PUBLIC_URL": "https://x.example/path", "QINQIN_MAINTENANCE": "maybe"}, "QINQIN_PUBLIC_URL: use an address such as https://qinqin.example.org (no path, query or login)"},
 		{map[string]string{"QINQIN_MAINTENANCE": "maybe", "QINQIN_METRICS_ADDR": ":1"}, "QINQIN_MAINTENANCE: want on or off"},
 		{map[string]string{"QINQIN_MAINTENANCE": "on", "QINQIN_MAINTENANCE_MESSAGE": strings.Repeat("a", 501)}, "QINQIN_MAINTENANCE_MESSAGE: "},

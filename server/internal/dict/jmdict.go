@@ -81,6 +81,33 @@ type jmdictGloss struct {
 	Text string `xml:",chardata"`
 }
 
+// jmdictLangs maps the gloss languages a JMdict pack may state (ISO 639-1,
+// the manifest's glossLanguage) to the ISO 639-2/B code JMdict writes in a
+// <gloss xml:lang>. English glosses carry no xml:lang at all.
+var jmdictLangs = map[string]string{
+	"en": "eng", "de": "ger", "es": "spa", "fr": "fre", "ru": "rus",
+	"nl": "dut", "hu": "hun", "sv": "swe", "sl": "slv",
+}
+
+// jmdictGlossCode returns the JMdict xml:lang code of glossLanguage, or an
+// error naming the languages JMdict carries.
+func jmdictGlossCode(glossLanguage string) (string, error) {
+	code, ok := jmdictLangs[glossLanguage]
+	if !ok {
+		return "", fmt.Errorf("jmdict: glossLanguage %q is not a language JMdict carries (want one of de, en, es, fr, hu, nl, ru, sl, sv)", glossLanguage)
+	}
+	return code, nil
+}
+
+// glossIn reports whether g is a non-blank gloss in the JMdict language
+// code; an English gloss may also carry no xml:lang.
+func (g jmdictGloss) glossIn(code string) bool {
+	if strings.TrimSpace(g.Text) == "" {
+		return false
+	}
+	return g.Lang == code || (code == "eng" && g.Lang == "")
+}
+
 // ParseJMdict parses a JMdict file from r: one raw entry per word — its
 // first kanji form the written form and the rest variant forms, every
 // kana reading typed "kana", and the English glosses of its senses in
@@ -154,7 +181,7 @@ func ParseJMdict(r io.Reader) ([]RawEntry, error) {
 		var glosses []string
 		for _, s := range x.Senses {
 			for _, g := range s.Glosses {
-				if (g.Lang == "" || g.Lang == "eng") && strings.TrimSpace(g.Text) != "" {
+				if g.glossIn("eng") {
 					glosses = append(glosses, strings.TrimSpace(g.Text))
 				}
 			}

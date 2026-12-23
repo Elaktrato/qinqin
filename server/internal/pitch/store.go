@@ -205,6 +205,12 @@ type stored struct {
 // its morae and the accents of the first pack (of w's language, by pack id)
 // that has one. Readings without a match are left out.
 func Lookup(ctx context.Context, sqlDB *sql.DB, w Word) ([]Reading, error) {
+	return LookupIn(ctx, sqlDB, w, nil)
+}
+
+// LookupIn is Lookup with the installed packs already listed (List), so a
+// caller that looks up many words lists them once; nil lists them here.
+func LookupIn(ctx context.Context, sqlDB *sql.DB, w Word, all []PackInfo) ([]Reading, error) {
 	out := []Reading{}
 	var keys []any
 	for _, r := range w.Readings {
@@ -216,9 +222,11 @@ func Lookup(ctx context.Context, sqlDB *sql.DB, w Word) ([]Reading, error) {
 		return out, nil
 	}
 	language, _, _ := strings.Cut(strings.ToLower(w.Language), "-")
-	all, err := List(ctx, sqlDB)
-	if err != nil {
-		return nil, err
+	if all == nil {
+		var err error
+		if all, err = List(ctx, sqlDB); err != nil {
+			return nil, err
+		}
 	}
 	var packs []PackInfo
 	for _, p := range all {

@@ -10,9 +10,11 @@ import (
 	"sync"
 	"time"
 
+	"qinqin/internal/branding"
 	"qinqin/internal/i18n"
 	"qinqin/internal/metrics"
 	"qinqin/internal/netguard"
+	"qinqin/internal/periodic"
 	"qinqin/internal/secretbox"
 )
 
@@ -22,6 +24,10 @@ type Service struct {
 	Store  *Store
 	Secret secretbox.SecretState // state of QINQIN_SECRET, for the admin form
 	Policy netguard.GuardPolicy
+	// Address is QINQIN_PUBLIC_URL, normalised (#578): when set it wins over
+	// the public URL of the email settings for every link a mail or a push
+	// reminder carries, as it does for passkeys.
+	Address string
 
 	Logf          func(string, ...any) // default log.Printf
 	GlobalPerHour int                  // default 200
@@ -33,6 +39,32 @@ type Service struct {
 	RootCAs  *x509.CertPool
 	Resolver *net.Resolver
 	Timeout  time.Duration
+}
+
+// site is how the mails name the server: the name an administrator gave it
+// (#339, internal/branding), else the host of its public URL. A name that
+// cannot be read is logged and the host stands in.
+func (s *Service) site(ctx context.Context, cfg *Config) string {
+	if s.Store != nil && s.Store.DB != nil {
+		name, err := branding.Name(ctx, s.Store.DB)
+		if err != nil {
+			log.Printf("mail: the server's name: %v", err)
+		} else if name != "" {
+			return name
+		}
+	}
+	return cfg.Site()
+}
+
+// withAddress is cfg with Address as its public URL when Address is set
+// (#578): the links and the site name of every mail come from it.
+func (s *Service) withAddress(cfg *Config) *Config {
+	if s.Address == "" || cfg == nil {
+		return cfg
+	}
+	c := *cfg
+	c.PublicURL = s.Address
+	return &c
 }
 
 // Configured reports whether mail can be sent. Safe on a nil Service.
@@ -221,7 +253,11 @@ func (s *Service) Run(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case j := <-q.ch:
-			s.deliver(ctx, j)
+			// A mail whose build or send panics is logged and dropped;
+			// the worker goes on with the next one (#596).
+			if !periodic.Recover("mail: deliver kind="+string(j.Kind), s.logf, func() { s.deliver(ctx, j) }) {
+				metrics.MailDelivered("failed")
+			}
 		}
 	}
 }
@@ -238,6 +274,7 @@ func (s *Service) deliver(ctx context.Context, j Job) {
 		metrics.MailDelivered("failed")
 		return
 	}
+	cfg = s.withAddress(cfg)
 	data := j.Data
 	if j.Build != nil {
 		var ok bool
@@ -245,7 +282,7 @@ func (s *Service) deliver(ctx context.Context, j Job) {
 			return
 		}
 	}
-	data.Site = cfg.Site()
+	data.Site = s.site(ctx, cfg)
 	if data.Minutes == 0 {
 		data.Minutes = 10
 	}

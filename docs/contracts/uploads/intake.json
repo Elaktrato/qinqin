@@ -152,6 +152,30 @@
    "quota": "avatars"
   },
   {
+   "name": "logo",
+   "route": "POST /api/admin/branding/logo",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 5242880,
+   "types": [
+    "jpeg",
+    "png",
+    "webp"
+   ],
+   "fields": [],
+   "storage": "memory",
+   "totalSeconds": 120,
+   "tooLarge": {
+    "status": 413,
+    "code": "photo_too_large"
+   },
+   "badType": {
+    "status": 415,
+    "code": "unsupported_image"
+   },
+   "quota": ""
+  },
+  {
    "name": "photo",
    "route": "POST /api/journal/photos",
    "field": "file",
@@ -275,6 +299,80 @@
     "code": "unsupported_image"
    },
    "quota": ""
+  },
+  {
+   "name": "hearing",
+   "route": "POST /api/hearing",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 481024,
+   "types": [
+    "wav"
+   ],
+   "fields": [
+    "workspace",
+    "text",
+    "reading"
+   ],
+   "storage": "memory",
+   "totalSeconds": 120,
+   "tooLarge": {
+    "status": 413,
+    "code": "recording_too_long"
+   },
+   "badType": {
+    "status": 415,
+    "code": "unsupported_audio"
+   },
+   "quota": ""
+  },
+  {
+   "name": "transcribe",
+   "route": "POST /api/hearing/transcribe",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 1921024,
+   "types": [
+    "wav"
+   ],
+   "fields": [
+    "workspace"
+   ],
+   "storage": "memory",
+   "totalSeconds": 300,
+   "tooLarge": {
+    "status": 413,
+    "code": "recording_too_long"
+   },
+   "badType": {
+    "status": 415,
+    "code": "unsupported_audio"
+   },
+   "quota": ""
+  },
+  {
+   "name": "subtitlePiece",
+   "route": "POST /api/hearing/subtitles",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 961024,
+   "types": [
+    "wav"
+   ],
+   "fields": [
+    "workspace"
+   ],
+   "storage": "memory",
+   "totalSeconds": 300,
+   "tooLarge": {
+    "status": 413,
+    "code": "recording_too_long"
+   },
+   "badType": {
+    "status": 415,
+    "code": "unsupported_audio"
+   },
+   "quota": ""
   }
  ],
  "archives": {
@@ -358,7 +456,7 @@
   },
   {
    "head": "52494646100000005741564566",
-   "type": "binary"
+   "type": "wav"
   },
   {
    "head": "255044462d312e37",

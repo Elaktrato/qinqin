@@ -55,7 +55,9 @@ type sentenceRow struct {
 
 // ImportPack installs the sentences pack: every sentence links to the
 // lexicon word entry its group names — resolved in the pack's language
-// through lexicon.Store.BestWordReading when the group gives a reading
+// through lexicon.Store.KeyedWord when the group gives an entry key that a
+// live word has (#720), else through lexicon.Store.BestWordReading when
+// the group gives a reading
 // (#373: the word with both the form and the reading first), else
 // lexicon.Store.BestWord: by written form, a form shared by
 // several words linking to the BEST-ranked one alone, and for a word no
@@ -98,12 +100,20 @@ func ImportPack(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error
 		written = map[[3]string]bool{} // entry, text, translation: a sentence's identity
 	)
 	for _, g := range groups {
-		// A group with a reading resolves by form and reading (#373: 下 もと
-		// is not the best-ranked 下 した), else by form alone.
+		// A group with an entry key resolves by it (#720: the noun and the
+		// verb стать share form and stress), a group with a reading by form
+		// and reading (#373: 下 もと is not the best-ranked 下 した), else
+		// by form alone; an unknown key falls back to the next.
 		var e *lexicon.Entry
-		if g.Reading != "" {
+		err = lexicon.ErrNotFound
+		if g.Key != "" {
+			e, err = store.KeyedWord(ctx, m.Language, g.Key)
+		}
+		switch {
+		case !errors.Is(err, lexicon.ErrNotFound):
+		case g.Reading != "":
 			e, err = store.BestWordReading(ctx, m.Language, g.Word, g.Reading)
-		} else {
+		default:
 			e, err = store.BestWord(ctx, m.Language, g.Word)
 		}
 		if errors.Is(err, lexicon.ErrNotFound) {
@@ -207,18 +217,20 @@ func scanSentence(row interface{ Scan(...any) error }) (model.Sentence, error) {
 }
 
 // ForEntry returns the entry's active sentences that viewerID may see:
-// pack-provided ones first (carrying their source pack), then the
-// viewer's own (carrying their owner), each group in insertion order; a
+// the viewer's own first, newest first (carrying their owner), then the
+// pack-provided ones (carrying their source pack) in insertion order; a
 // Tatoeba sentence two packs give the entry is listed once (onceEach).
-// Pack examples are the curated ones, so a re-import never pushes them
-// behind notes the user wrote earlier. Other users' sentences are
+// The learner's own sentences lead, newest first, because the cards that
+// show a sentence take it from the front of this list (word salad and
+// cloze rotate through its first eight, docs/contracts/cards/README.md),
+// so a sentence the learner adds is practised, even past eight. Other users' sentences are
 // private; viewerID 0 (an anonymous caller) sees pack sentences only.
 func ForEntry(ctx context.Context, sqlDB *sql.DB, entryID, viewerID int64) ([]model.Sentence, error) {
 	rows, err := sqlDB.QueryContext(ctx, `
 		SELECT `+sentenceColumns+`
 		FROM sentences
 		WHERE entry_id = ? AND deleted_at IS NULL AND (user_id IS NULL OR user_id = ?)
-		ORDER BY user_id IS NOT NULL, id`, entryID, viewerID)
+		ORDER BY user_id IS NULL, CASE WHEN user_id IS NULL THEN id ELSE -id END`, entryID, viewerID)
 	if err != nil {
 		return nil, fmt.Errorf("sentences of entry %d: %w", entryID, err)
 	}
@@ -281,8 +293,8 @@ func onceEach(n int, key func(i int) (id int64, owned, ok bool)) []int {
 }
 
 // TextsForEntries returns the texts of the active sentences viewerID may see
-// for each of the entries, in ForEntry's order (pack sentences first, then
-// the viewer's own, each by id, a sentence two packs give once); entries
+// for each of the entries, in ForEntry's order (the viewer's own first,
+// newest first, then pack sentences by id, a sentence two packs give once); entries
 // without any are absent. One query
 // per 500 ids.
 func TextsForEntries(ctx context.Context, sqlDB *sql.DB, entryIDs []int64, viewerID int64) (map[int64][]string, error) {
@@ -300,7 +312,7 @@ func TextsForEntries(ctx context.Context, sqlDB *sql.DB, entryIDs []int64, viewe
 		rows, err := sqlDB.QueryContext(ctx, `
 			SELECT entry_id, hanzi, user_id IS NULL, credit_id, credit_owner <> '' FROM sentences
 			WHERE deleted_at IS NULL AND (user_id IS NULL OR user_id = ?) AND entry_id IN (`+strings.Join(marks, ",")+`)
-			ORDER BY entry_id, user_id IS NOT NULL, id`, args...)
+			ORDER BY entry_id, user_id IS NULL, CASE WHEN user_id IS NULL THEN id ELSE -id END`, args...)
 		if err != nil {
 			return nil, fmt.Errorf("sentence texts: %w", err)
 		}
@@ -452,10 +464,12 @@ type packCredit struct {
 }
 
 // packEntry is one word group of sentences.json: the word its
-// sentences exemplify, optionally its reading (#373), and those sentences.
+// sentences exemplify, optionally its reading (#373) and its entry key
+// (#720), and those sentences.
 type packEntry struct {
 	Word      string         `json:"word"`
 	Reading   string         `json:"reading"`
+	Key       string         `json:"key"`
 	Sentences []packSentence `json:"sentences"`
 }
 
@@ -500,6 +514,7 @@ func readPack(dir string) ([]packEntry, error) {
 			return nil, fmt.Errorf("%w: %s of %s: entry %d needs a word", pack.ErrInvalidPack, sentencesFile, dir, i)
 		}
 		p.Entries[i].Reading = strings.TrimSpace(g.Reading)
+		p.Entries[i].Key = strings.TrimSpace(g.Key)
 		if len(g.Sentences) == 0 {
 			return nil, fmt.Errorf("%w: %s of %s: entry %d (%s) lists no sentences", pack.ErrInvalidPack, sentencesFile, dir, i, g.Word)
 		}

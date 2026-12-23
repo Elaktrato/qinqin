@@ -4,6 +4,7 @@
 	// place in the course (#224) or declare the levels I know (#74). It took the place of the separate course-start,
 	// Starter and placement offers; their "Not now" keys still count. Quiet on any failure: the offer is a nicety.
 	// Home's edit mode (#493) lists it through `section`: its × is "Not now", and its hidden list brings it back.
+	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { getSchemes } from '#lib/api/schemes.ts';
 	import { starterSets } from '#lib/api/starter.ts';
@@ -26,6 +27,7 @@
 	import { clearStartDismissed, dismissStart, isCourseStartDismissed, startWays, type StartWay } from './startOffer';
 	import type { StartOfferSection } from './startOfferSection.svelte.ts';
 	import StarterAdd from './StarterAdd.svelte';
+	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 
 	let {
 		section = null
@@ -42,6 +44,27 @@
 	let course = $state.raw<{ start: string; placement: string | null } | null>(null);
 	let choice = $state<string>('');
 	let seq = 0;
+	// The workspace the offer shown is for. While the offer is decided again for the same workspace, it stays as it
+	// is; a switch while Home is shown shows what was decided for the new workspace earlier in the session (held), so Home does not
+	// flicker (the offer going and coming back) on every change or workspace switch.
+	// Starts at the workspace open when Home mounts: Home opening decides afresh (nothing held shows, since the person
+	// may have studied elsewhere since); only a switch while Home is shown puts up the held decision.
+	let shownFor: number | null = untrack(() => session.workspaces.current?.id ?? null);
+
+	interface Decided {
+		ways: StartWay[];
+		offered: StartWay[];
+		course: { start: string; placement: string | null } | null;
+	}
+
+	/** show puts up what was decided for workspace `ws` and holds it for the session. */
+	function show(ws: number, decided: Decided): void {
+		ways = decided.ways;
+		offered = decided.offered;
+		course = decided.course;
+		shownFor = ws;
+		holdValue(session, 'start-offer', ws, decided);
+	}
 	// Bumped when this workspace's study data or event log changes (a write, a background refresh): the offer is
 	// decided again, so levels marked known or a first card take it away (#225).
 	let changes = $state(0);
@@ -92,9 +115,23 @@
 		const starterMode = starterOn;
 		void changes;
 		const mine = ++seq;
-		ways = [];
-		offered = [];
-		if (ws === undefined || ws === null || !ready) return;
+		if (ws === undefined || ws === null || !ready) {
+			ways = [];
+			offered = [];
+			shownFor = null;
+			return;
+		}
+		if (shownFor !== ws.id) {
+			const id = ws.id;
+			shownFor = id;
+			untrack(() => {
+				const held = heldValue<Decided>(session, 'start-offer', id);
+				ways = held?.ways ?? [];
+				offered = held?.offered ?? [];
+				course = held?.course ?? null;
+				if (!ways.includes(choice as StartWay)) choice = ways[0] ?? '';
+			});
+		}
 		void (async () => {
 			const code = ws.language.toLowerCase().split('-')[0];
 			const [history, found, sets, schemes] = await Promise.all([
@@ -103,9 +140,13 @@
 					? quiet(shownWorkspaceCourse(session, { id: ws.id, language: ws.language }), null)
 					: Promise.resolve(null),
 				quiet(starterSets(), []),
-				quiet(getSchemes(), [])
+				quiet(getSchemes(session.caches.schemeList), [])
 			]);
-			if (mine !== seq || history === null) return;
+			if (mine !== seq) return;
+			if (history === null) {
+				show(ws.id, { ways: [], offered: [], course: null });
+				return;
+			}
 			let start: { start: string; placement: string | null } | null = null;
 			if (found !== null) {
 				const first = placementFirst(found.sections);
@@ -133,13 +174,15 @@
 				placementDismissed: isDismissed(storage(), ws.id)
 			};
 			const next = startWays(facts);
-			course = start;
-			ways = next;
-			offered = startWays({
-				...facts,
-				courseDismissed: false,
-				starterDismissed: false,
-				placementDismissed: false
+			show(ws.id, {
+				ways: next,
+				offered: startWays({
+					...facts,
+					courseDismissed: false,
+					starterDismissed: false,
+					placementDismissed: false
+				}),
+				course: start
 			});
 			if (!next.includes(choice as StartWay)) choice = next[0] ?? '';
 		})();
@@ -162,8 +205,9 @@
 	// "Not now", and × in Home's edit mode (#493): the same keys, so either one hides it and the other agrees.
 	function later(): void {
 		const ws = workspace;
-		if (ws) dismissStart(storage(), ws.id, course !== null);
-		ways = [];
+		if (!ws) return;
+		dismissStart(storage(), ws.id, course !== null);
+		show(ws.id, { ways: [], offered, course });
 	}
 
 	// Back from the edit mode's hidden list (#493): every "Not now" of this workspace goes.
@@ -171,14 +215,18 @@
 		const ws = workspace;
 		if (!ws || offered.length === 0) return;
 		clearStartDismissed(storage(), ws.id);
-		ways = offered;
+		show(ws.id, { ways: offered, offered, course });
 		if (!offered.includes(choice as StartWay)) choice = offered[0] ?? '';
 	}
 
 	// Starter words added: nothing is offered any more (the workspace is no longer fresh).
 	function added(): void {
-		ways = [];
-		offered = [];
+		const ws = workspace;
+		if (ws) show(ws.id, { ways: [], offered: [], course: null });
+		else {
+			ways = [];
+			offered = [];
+		}
 	}
 
 	$effect(() => {

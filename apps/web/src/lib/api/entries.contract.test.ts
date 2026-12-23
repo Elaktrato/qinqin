@@ -71,7 +71,8 @@ function checkEntry(e: Entry, pri: boolean) {
 				senseGroups: true,
 				characters: true,
 				pictureTargets: true,
-				corrections: false
+				corrections: false,
+				grammar: true
 			},
 			BASE_UNREAD
 		)
@@ -87,7 +88,8 @@ function checkEntry(e: Entry, pri: boolean) {
 				packId: true,
 				license: true,
 				attribution: true,
-				gloss: true
+				gloss: true,
+				glossLanguage: true
 			})
 		);
 	}
@@ -103,6 +105,7 @@ function checkEntry(e: Entry, pri: boolean) {
 				tags: true,
 				glosses: true,
 				xrefs: true,
+				glossLanguage: true,
 				rich: false,
 				scope: false,
 				corrected: false,

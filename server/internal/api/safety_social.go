@@ -50,6 +50,8 @@ var socialRoutes = map[string]string{
 	"GET /api/notifications": "list: each item's actor (blockedPeers, CanInteract)",
 	// Group challenges (#334): the participants a viewer sees.
 	"GET /api/challenges/{id}": "list: each participant (reachOf, their social permission, active in the group)",
+	// The weekly group board: the people on it a viewer sees.
+	"GET /api/groups/{id}/board": "list: each person on the board (reachOf, their social permission, active in the group)",
 	// Journal sharing (#59): every one also checks the other person's shareJournal permission (journalReach).
 	"PUT /api/journal/entries/{id}/share":       "each person in people (a friend in reach); a group's members get notices only in reach",
 	"GET /api/journal/shared":                   "list: each share's owner (journalReach)",
@@ -106,6 +108,8 @@ var notSocial = map[string]string{
 	"PUT /api/challenges/{id}/me":      "the caller's own target; reaches nobody",
 	"DELETE /api/challenges/{id}/me":   "leaving a challenge ends contact, also across a block",
 	"POST /api/challenges/{id}/seen":   "the caller's own notice; reaches nobody",
+	// The weekly group board.
+	"PUT /api/groups/{id}/board/me": "the caller's own place on the board; reaches nobody",
 	// Journal sharing (#59).
 	"GET /api/journal/entries/{id}/share":                  "the caller's own entry's audience; reaches nobody",
 	"DELETE /api/journal/entries/{id}/share":               "ending a share ends contact, also across a block",

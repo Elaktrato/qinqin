@@ -11,6 +11,7 @@ vi.mock('#lib/api/oidc.ts', () => ({
 	startProviderConfirm: vi.fn()
 }));
 import PackManager from './PackManager.svelte';
+import { getSchemes } from '#lib/api/schemes.ts';
 
 let ctx = testContext();
 function show(): ReturnType<typeof render> {
@@ -79,7 +80,7 @@ function catalogue(building: boolean, withError = false) {
 				revision: 3,
 				contentHash: `sha256:${'a'.repeat(64)}`,
 				sha256: 'b'.repeat(64),
-				bytes: 24117248,
+				bytes: 23_000_000,
 				url: '/api/packages/lexicon.zh/3',
 				state: 'ready',
 				builtAt: '2026-11-16T10:00:00Z',
@@ -132,7 +133,7 @@ describe('Settings > Data: package state per pack', () => {
 	it('shows each pack its package (revision, size in MB, state) and that packages are being built', async () => {
 		show();
 		const item = (await screen.findByText('CC-CEDICT', { selector: '.label' })).closest('li')!;
-		await waitFor(() => expect(within(item).getByText(/lexicon\.zh: revision 3, 23\.0 MB, ready/)).toBeTruthy());
+		await waitFor(() => expect(within(item).getByText(/lexicon\.zh: revision 3, 23 MB, ready/)).toBeTruthy());
 		const sentences = screen.getByText('Demo sentences', { selector: '.label' }).closest('li')!;
 		expect(within(sentences).getByText(/sentences\.zh-demo: being built/)).toBeTruthy();
 		// the building notice is a status (#106)
@@ -182,7 +183,9 @@ describe('Settings > Data in the lighter look (#106)', () => {
 		}) as never);
 		show();
 		await screen.findByText('Hanzi Writer stroke data', { selector: '.label' });
-		const labels = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent?.trim());
+		const labels = [...document.querySelectorAll('h2[id^="packs-"]')]
+			.filter((h) => h.id !== 'packs-available' && h.id !== 'packs-upload')
+			.map((h) => h.textContent?.trim());
 		expect(labels).toEqual(['Dictionaries', 'Sentences', 'Stroke data', 'Themes']);
 		const stroke = screen.getByRole('heading', { name: 'Stroke data' }).closest('section')!;
 		expect(within(stroke).getByText('Hanzi Writer stroke data', { selector: '.label' })).toBeTruthy();
@@ -218,6 +221,38 @@ describe('Settings > Data in the lighter look (#106)', () => {
 			expect(call).toBeDefined();
 			expect(JSON.parse(String(call?.[1]?.body))).toEqual({ currentPassword: 'own-pw' });
 		});
+	});
+
+	it('an uninstall makes the session read the scheme list again (#593)', async () => {
+		show();
+		const schemeReads = () =>
+			vi
+				.mocked(fetch)
+				.mock.calls.filter(([u]) => new URL(String(u), 'http://localhost').pathname === '/api/schemes').length;
+		await getSchemes(ctx.session.caches.schemeList);
+		await getSchemes(ctx.session.caches.schemeList);
+		expect(schemeReads()).toBe(1);
+
+		await fireEvent.click(await screen.findByRole('button', { name: /Uninstall CC-CEDICT/ }));
+		await confirmWithPassword('Uninstall CC-CEDICT?', 'Uninstall');
+		await screen.findByText('Uninstalled CC-CEDICT.');
+
+		await getSchemes(ctx.session.caches.schemeList);
+		expect(schemeReads()).toBe(2);
+	});
+
+	it('an uninstall makes the session read the installed dictionaries again (their meaning languages)', async () => {
+		show();
+		const dictionaryReads = () =>
+			vi
+				.mocked(fetch)
+				.mock.calls.filter(([u]) => new URL(String(u), 'http://localhost').pathname === '/api/dictionaries')
+				.length;
+		const before = dictionaryReads();
+		await fireEvent.click(await screen.findByRole('button', { name: /Uninstall CC-CEDICT/ }));
+		await confirmWithPassword('Uninstall CC-CEDICT?', 'Uninstall');
+		await screen.findByText('Uninstalled CC-CEDICT.');
+		await waitFor(() => expect(dictionaryReads()).toBeGreaterThan(before));
 	});
 });
 

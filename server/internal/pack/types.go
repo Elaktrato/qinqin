@@ -33,6 +33,12 @@ const (
 	// character, how its shape came about (docs/contracts/origins/). It
 	// builds no data package: the server serves an entry's origin.
 	TypeOrigins = "origins"
+	// TypeGlyphForms is a historical character forms pack (#312): drawings
+	// of Han characters in oracle bone, bronze, seal and clerical script,
+	// each with its own credit and licence (docs/contracts/glyph-forms/).
+	// It states no language and builds no data package: the server serves
+	// an entry's forms.
+	TypeGlyphForms = "glyph-forms"
 	// TypePitch is a pitch-accent pack (#182): accents per term and
 	// reading (docs/contracts/pitch/). Its data package is pitch.<packId>.
 	TypePitch = "pitch"
@@ -47,6 +53,18 @@ const (
 	// data package, and the server fetches it from a pinned recipe; it is
 	// never uploaded.
 	TypeSpeech = "speech"
+	// TypeLemmaForms is a form index pack (#716): every inflected form of a
+	// language with its lemma, part of speech and grammemes
+	// (docs/contracts/lemma/README.md, "Form index packs"), for languages
+	// whose words suffix rules cannot lemmatise (Russian). It builds no data
+	// package: the server reads its rows per lookup.
+	TypeLemmaForms = "lemma-forms"
+	// TypeDecks is a deck pack (#726): ready-made word lists of one language
+	// (decks.json, docs/contracts/deck-packs/), shown under Ready-made decks.
+	// Unlike a levels pack its words get no level badge and may sit in
+	// several decks. It builds no data package: the server resolves a deck's
+	// words when it is asked for.
+	TypeDecks = "decks"
 )
 
 // LexiconPackage is the data package type built from the dictionaries: one
@@ -132,6 +150,9 @@ var All = []Descriptor{
 	{Type: TypeOrigins, Registry: "origin_packs", Languages: One, Uploadable: true, Format: FormatOriginsJSONL},
 	{Type: TypePitch, Registry: "pitch_packs", Languages: One, Uploadable: true, Package: "pitch", Format: FormatPitchTSV},
 	{Type: TypeSpeech, Registry: "speech_packs", Languages: One, Uploadable: false, Format: FormatKokoroONNX},
+	{Type: TypeGlyphForms, Registry: "glyph_form_packs", Languages: None, Uploadable: true, Format: FormatGlyphFormsSVG},
+	{Type: TypeLemmaForms, Registry: "lemma_form_packs", Languages: One, Uploadable: true, Format: FormatFormsTSV},
+	{Type: TypeDecks, Registry: "deck_packs", Languages: One, Uploadable: true, Format: FormatDecksJSON},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

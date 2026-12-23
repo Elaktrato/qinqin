@@ -21,6 +21,7 @@ function decode(part: string): string | null {
 	}
 }
 
+/** Reads the courses view from the URL part after /courses; anything unknown or undecodable is the roadmap. */
 export function parseCourseRoute(rest: string): CourseRoute {
 	const raw = rest.split('/').filter((s) => s !== '');
 	const parts = raw.map(decode);
@@ -39,6 +40,7 @@ export function parseCourseRoute(rest: string): CourseRoute {
 
 const enc = encodeURIComponent;
 
+/** The URL of a courses view. */
 export function courseHref(route: CourseRoute): string {
 	switch (route.view) {
 		case 'roadmap':

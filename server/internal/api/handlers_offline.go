@@ -87,7 +87,10 @@ func offlineRevisionAndChunk(r *http.Request) (revision, chunk int, ok bool) {
 	return revision, chunk, err1 == nil && err2 == nil
 }
 
-// handleOfflineDictionaryChunk serves GET /api/offline/dictionaries/{id}/{revision}/{chunk}.
+// handleOfflineDictionaryChunk serves GET /api/offline/dictionaries/{id}/{revision}/{chunk}: one
+// gzip chunk of a dictionary the caller may see, for offline lookups (#455): the stored bytes,
+// checked by the client against the catalogue's SHA-256; 404 for an unknown or another user's
+// dictionary, revision or chunk.
 func (s *dictAPI) handleOfflineDictionaryChunk(w http.ResponseWriter, r *http.Request) {
 	raw := r.PathValue("id")
 	revision, chunk, ok := offlineRevisionAndChunk(r)
@@ -114,7 +117,9 @@ func (s *dictAPI) handleOfflineDictionaryChunk(w http.ResponseWriter, r *http.Re
 	s.serveOfflineChunk(w, r, f, info, err)
 }
 
-// handleOfflineStrokesChunk serves GET /api/offline/strokes/{lang}/{revision}/{chunk}.
+// handleOfflineStrokesChunk serves GET /api/offline/strokes/{lang}/{revision}/{chunk}: one gzip
+// chunk of a language's stroke-order files for offline use (#455), as the catalogue lists it; 404
+// for an unknown language, revision or chunk.
 func (s *dictAPI) handleOfflineStrokesChunk(w http.ResponseWriter, r *http.Request) {
 	revision, chunk, ok := offlineRevisionAndChunk(r)
 	if !ok || !offlinedict.ValidLanguage(r.PathValue("lang")) {

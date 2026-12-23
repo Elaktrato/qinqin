@@ -17,6 +17,8 @@ export interface OfflineDictionaryRow {
 	name: string;
 	version: string;
 	language: string;
+	/** The language its meanings are written in (the pack's glossLanguage; en when it states none). */
+	glossLanguage: string;
 	scope: OfflineScope;
 	/** Only on a group dictionary. */
 	groupId?: number;
@@ -152,6 +154,9 @@ export function parseOfflineCatalogue(raw: unknown): OfflineCatalogue {
 		if (!isObj(d) || !isPos(d.id) || !isStr(d.packId) || !isStr(d.name) || !isStr(d.version) || !isStr(d.language))
 			fail(where);
 		if (!isStr(d.scope) || !SCOPES.includes(d.scope)) fail(`${where}: scope`);
+		// Every row carries glossLanguage (contract 191); one from an older server reads as English.
+		if (d.glossLanguage !== undefined && (!isStr(d.glossLanguage) || d.glossLanguage === ''))
+			fail(`${where}: glossLanguage`);
 		if (!isNat(d.entries) || !isStr(d.license) || !isStr(d.attribution) || !isStr(d.notice)) fail(where);
 		const row: OfflineDictionaryRow = {
 			id: d.id,
@@ -159,6 +164,7 @@ export function parseOfflineCatalogue(raw: unknown): OfflineCatalogue {
 			name: d.name,
 			version: d.version,
 			language: d.language,
+			glossLanguage: isStr(d.glossLanguage) ? d.glossLanguage : 'en',
 			scope: d.scope as OfflineScope,
 			...parseFile(d, where),
 			entries: d.entries,

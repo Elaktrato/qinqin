@@ -6,6 +6,7 @@ export interface Position {
 	paragraph: number;
 }
 
+/** A reading position as stored on the server: `chapter:paragraph`. */
 export function formatPosition(chapter: number, paragraph: number): string {
 	return `${chapter}:${paragraph}`;
 }

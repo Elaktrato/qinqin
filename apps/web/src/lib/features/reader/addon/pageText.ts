@@ -19,7 +19,8 @@ export function cutSentence(runs: readonly Run[], runIndex: number, utf16: numbe
 	if (run === undefined || utf16 < 0 || utf16 >= run.text.length) return null;
 	const paragraph = paragraphString([...runs]);
 	const at = offsetFromRun([...runs], runIndex, utf16);
-	if (!hoverable(sliceCodePoints(paragraph, at, at + 1))) return null;
+	// The page does not know the workspace's language: every letter may look up, and the frame checks its language.
+	if (!hoverable(sliceCodePoints(paragraph, at, at + 1), '*')) return null;
 	const span = sentenceSpan(paragraph, at, at + 1);
 	if (at < span.start || at >= span.end) return null;
 	return { sentence: sliceCodePoints(paragraph, span.start, span.end), offset: at - span.start, start: span.start };

@@ -15,6 +15,7 @@ import { serialize } from 'node:v8';
 
 import { STORES, type EntryRecord } from '#lib/offline/db.ts';
 
+/** The estimated bytes of an IndexedDB key, the way Chromium stores it. */
 export function keyBytes(k: unknown): number {
 	if (typeof k === 'number') return 9;
 	if (typeof k === 'string') return 1 + 2 * k.length;

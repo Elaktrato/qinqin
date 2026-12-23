@@ -39,6 +39,8 @@ characters). Owned copies get a deterministic id:
 - level deck: `d-lvl-<slug(packId)>-<fnv1a32(packId + "\0" + levelName)>`. (The plugin decks `d-plg-…` went with the code plugins, #199.)
 - starter deck (frequency, #75): `d-frq-<slug(packId)>-<fnv1a32(packId + "\0" + "top-" + size)>`; see
   [`../frequency/`](../frequency/README.md).
+- theme deck (a deck pack's deck, #726): `d-thm-<slug(packId)>-<fnv1a32(packId + "\0" + deckId)>`; see
+  [`../deck-packs/`](../deck-packs/README.md). Cases of `kind` `theme` give `deck` (the deck id) instead of `level`.
 - Starter set deck (#214): `d-starter-<ja|zh>`, a plain deck (no `source`); see [`../starter/`](../starter/README.md).
 
 ## Add to my decks (`add-to-deck.json`)
@@ -80,8 +82,11 @@ overlay applied. 401 without a session, 400 `ids must be 1 to 500 entry ids` (a 
 it reads, ids of the wrong type included, is the malformed 400 of every route), 413 over the body cap.
 
 Optional `"with": ["glosses", "levels"]` (#305, the card browser) adds members to every row: `glosses` (up to 8
-distinct glosses of the entry's senses, in sense order) and `levels` (`[{"scheme", "level"}]`, the lowest level of
-each scheme the entry is in, the entry page's badge rule). Unknown names in `with` are ignored, so a newer client can
+distinct glosses of the entry's senses, in sense order, the dictionaries glossed in the caller's gloss language first,
+then English, then the rest: `senses/README.md` "Server lists"; the answer then varies on the language) and `levels` (`[{"scheme", "level"}]`, the lowest level of
+each scheme the entry is in, the entry page's badge rule). `"pitch"` (contract 211, the hear-the-pitch drill) adds `pitch`: the pitch of the entry's kana readings (the kana
+readings the row shows: the dictionary corrections and the caller's own edit applied), in the shape of the `pitch` list `GET /api/entries/{id}/pitch` answers (`pitch/README.md`; `[]` for none, and for every entry of a language
+without a pitch pack). Unknown names in `with` are ignored, so a newer client can
 ask an older server; without `with` the rows are as before.
 
 ## Notes for implementers

@@ -1,11 +1,16 @@
 {
 	"sources.audio.aiVoice": "On the Sources page under Audio: how AI voices (#301) are made and that they are never redistributed.",
 	"sources.core.pdfjs": "Sources page, under pdf.js: what it does in the app and the licences of the parts the app ships. Keep the licence names in English.",
+	"sources.credit.grammarDrills": "Sources page, under Practice: the notice of the Russian grammar drills' own data (aspect pairs, sentence frames), credited to the project; reviewed by AI agents acting as native Russian teachers, not yet by a human.",
+	"sources.credit.ptGrammarDrills": "Sources page, under Practice: the notice of the Portuguese grammar drills' own data (articles, person cues, skip lists), credited to the project; reviewed by AI agents acting as native European Portuguese teachers, not yet by a human.",
 	"sources.dictionaries.hint": "<code> wraps a command; keep it untranslated.",
+	"sources.error.glyphForms": "Error on the Sources page when the list of historical-forms packs fails to load (#312).",
 	"sources.error.origins": "Sources page: the list of character origin packs failed to load.",
 	"sources.error.pitch": "Sources page: the list of pitch-accent packs failed to load.",
 	"sources.error.speech": "Error line in the Sources page's Natural voice section when GET /api/speech fails. Same pattern as the other sources.error.* lines.",
 	"sources.fonts.readingNotice": "Sources page, under the Fonts table, when a Latin reading font pack (#234: Atkinson Hyperlegible, OpenDyslexic) is installed: unlike the hanzi and kanji packs it is not modified or renamed.",
+	"sources.glyphForms.notice": "Explains where the historical character drawings come from (Wikimedia Commons is a name, keep it).",
+	"sources.glyphForms.title": "Heading of the Sources page section for the historical character drawings (#312).",
 	"sources.licenseText": "A link to a licence file; {name} is a licence id (MIT, Apache-2.0) or a product name (Leptonica).",
 	"sources.noteOn": "Screen-reader text after the \"Note\" link of a table row; {name} is a pack name.",
 	"sources.origins.notice": "Sources page: what the character origin packs are and how they are credited.",
@@ -23,5 +28,6 @@
 	"sources.speech.lede": "First paragraph of the Sources page's Natural voice section: where the voice is made (on the server, from packs an admin installs), that the browser only plays audio, and that the packs are downloaded by the server from pinned files, never bundled.",
 	"sources.speech.none": "Shown in the Natural voice section instead of the pack table when the server offers no natural voice (no pack, no engine, or switched off by the admin).",
 	"sources.speech.signedOut": "Shown in the Natural voice section instead of the pack table to a signed-out visitor: the list of speech packs needs a session.",
-	"sources.speech.title": "Heading of the Sources page section that credits the natural voice (the speech the qinqin server makes itself with the Kokoro models). Same term as settings.audio.natural.title and admin.speech.title."
+	"sources.speech.title": "Heading of the Sources page section that credits the natural voice (the speech the qinqin server makes itself with the Kokoro models). Same term as settings.audio.natural.title and admin.speech.title.",
+	"sources.table": "Added after a section heading to name the scrolling table region for screen readers (\"Installed dictionaries table\")."
 }

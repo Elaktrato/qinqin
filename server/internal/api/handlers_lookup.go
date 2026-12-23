@@ -51,6 +51,9 @@ type lookupSense struct {
 	Tags           []string `json:"tags"`
 	Glosses        []string `json:"glosses"`
 	Xrefs          []string `json:"xrefs"`
+	// GlossLanguage is the language of the glosses: the dictionary's
+	// gloss language (en when it states none).
+	GlossLanguage string `json:"glossLanguage"`
 	// Rich: a Yomitan sense's structured content and tag notes
 	// (docs/contracts/yomitan/); absent for every other sense.
 	Rich json.RawMessage `json:"rich,omitempty"`
@@ -89,6 +92,15 @@ type lookupResult struct {
 	Pri         int               `json:"pri"`
 	// Levels: the entry's lowest level per installed levels scheme.
 	Levels []lookupLevel `json:"levels"`
+	// Stressed (#719): an inflected match's stressed spellings from the form
+	// index, each with the reason of its forms; absent when it gives none.
+	Stressed []lookupStressed `json:"stressed,omitempty"`
+}
+
+// lookupStressed is one stressed spelling of the matched text (lemma/README.md, "Form index packs").
+type lookupStressed struct {
+	Text   string `json:"text"`
+	Reason string `json:"reason"`
 }
 
 // lookupAnswer is GET /api/lookup's answer.
@@ -124,6 +136,9 @@ func toLookupResult(r lookup.Result, labels senseLabels) lookupResult {
 		Pri:         r.Pri,
 		Levels:      make([]lookupLevel, 0, len(r.Levels)),
 	}
+	for _, f := range r.Stressed {
+		out.Stressed = append(out.Stressed, lookupStressed{Text: f.Text, Reason: f.Reason})
+	}
 	for _, l := range r.Levels {
 		out.Levels = append(out.Levels, lookupLevel{Scheme: l.SchemeName, Level: l.LevelName})
 	}
@@ -140,7 +155,7 @@ func toLookupResult(r lookup.Result, labels senseLabels) lookupResult {
 		out.Senses = append(out.Senses, lookupSense{
 			DictionaryID: s.DictionaryID, DictionaryName: s.DictionaryName,
 			POS: nonNil(s.POS), Tags: nonNil(s.Tags), Glosses: nonNil(s.Glosses), Xrefs: nonNil(s.Xrefs),
-			Rich: richOf(s.Rich), Scope: labels.scopes[s.DictionaryID], Corrected: labels.corrected[r.EntryID][i],
+			GlossLanguage: senseGlossLanguage(lexicon.Sense{GlossLanguage: s.GlossLanguage}), Rich: richOf(s.Rich), Scope: labels.scopes[s.DictionaryID], Corrected: labels.corrected[r.EntryID][i],
 		})
 	}
 	return out
@@ -148,10 +163,15 @@ func toLookupResult(r lookup.Result, labels senseLabels) lookupResult {
 
 // handleLookup serves GET /api/lookup?lang=&text=&offset=&kind= with the
 // ranked dictionary entries for the text at the code-point offset, as
-// {"results": [...]}. The route is public. lang, text and an integer
+// {"results": [...]}, for a signed-in caller. lang, text and an integer
 // offset are required and kind (word or character, repeatable) is
 // optional, otherwise 400; text over maxLookupRunes is 413. An offset
-// outside the text is not an error: it finds nothing.
+// outside the text is not an error: it finds nothing. At a Latin, Greek or
+// Cyrillic letter outside Chinese and Japanese the whole word around the
+// offset is read (the part of a compound holding it; lemma/README.md,
+// "Alphabetic languages"); in a language with separable verbs (German) the
+// text is the clause around the word, and a clause ending in a particle
+// also finds the verb written with it ("Separable verbs").
 func (s *dictAPI) handleLookup(w http.ResponseWriter, r *http.Request) {
 	if !s.allowLookup(w, r) {
 		return

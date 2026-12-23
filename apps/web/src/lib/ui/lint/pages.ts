@@ -100,7 +100,8 @@ export const PAGES: PageEntry[] = [
 			'dictionary',
 			'dictionary-add',
 			'admin',
-			'about'
+			'about',
+			'report'
 		]
 	},
 	{
@@ -497,5 +498,17 @@ export const PAGES: PageEntry[] = [
 		files: ['routes/sources/+page.svelte', 'lib/sources/sections.ts'],
 		owner: '#106',
 		views: ['sources']
+	},
+	{
+		route: '/account/terms',
+		files: ['routes/account/terms/+page.svelte', 'lib/branding/TermsAcceptScreen.svelte'],
+		owner: 'none',
+		views: ['terms acceptance']
+	},
+	{
+		route: '/legal/[kind]',
+		files: ['routes/legal/[kind]/+page.svelte', 'lib/branding/LegalPageView.svelte'],
+		owner: 'none',
+		views: ['legal page']
 	}
 ];

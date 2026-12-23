@@ -6,6 +6,7 @@
 // forecast.json). `forecastDays` is the rule on given schedules (pure);
 // `reviewForecast` adds the card filters and the replay a due count uses.
 
+import { soonerSchedule } from '#lib/studycore/sooner.ts';
 import { allowedReal, vocabEntryIds } from '#lib/features/flashcards/session/cardFlow.ts';
 import { buriedNow } from '#lib/features/flashcards/session/siblings.ts';
 import { skipKindsByEntry } from '#lib/features/flashcards/session/sessionQueue.ts';
@@ -40,6 +41,8 @@ export interface ForecastCard {
 	deckIds: readonly string[];
 	createdAt: string;
 	suspended?: Suspension;
+	/** The last learner day of a leech rescue's rest (bury `until`): the card is due the day after at the earliest. */
+	restUntil?: string;
 	schedule: Pick<Schedule, 'due' | 'state' | 'stability'> | null;
 }
 
@@ -149,11 +152,15 @@ export function forecastDays(input: ForecastInput): Forecast {
 		}
 		// An unreadable due is due now, as the session's isDueNow reads it.
 		let date = day.dayOf(instantOf(card.schedule.due));
+		// A card resting today (a leech rescue's rest) is not studied before the day after its last day, so it is not
+		// overdue now either.
+		const resting = card.restUntil !== undefined && card.restUntil >= today;
 		if (date < today) {
-			overdue += 1;
+			if (!resting) overdue += 1;
 			date = today;
 		}
 		if (date === today && input.buried?.has(card.id) === true) date = addDays(today, 1);
+		if (resting && date <= card.restUntil!) date = addDays(card.restUntil!, 1);
 		while (date <= last && isVacationDay(vacation, date)) date = addDays(date, 1);
 		const at = index.get(date);
 		if (at === undefined) continue;
@@ -230,9 +237,13 @@ export function reviewForecast(input: ReviewForecastInput): Forecast {
 			if (list === undefined) history.set(review.payload.cardId, [review]);
 			else list.push(review);
 		}
+		const byId = new Map(cards.map((card) => [card.id, card]));
 		scheduleOf = (id) => {
 			const list = history.get(id);
-			return list === undefined ? null : scheduleFor(id, list, now, w, ctx.clock);
+			if (list === undefined) return null;
+			const card = byId.get(id);
+			const replayed = scheduleFor(id, list, now, w, ctx.clock);
+			return card === undefined ? replayed : soonerSchedule(card, replayed, list);
 		};
 	}
 
@@ -245,6 +256,7 @@ export function reviewForecast(input: ReviewForecastInput): Forecast {
 			deckIds: card.deckIds,
 			createdAt: card.createdAt,
 			...(card.suspended === undefined ? {} : { suspended: card.suspended }),
+			...(card.buried?.until === undefined ? {} : { restUntil: card.buried.until }),
 			schedule: lookup(card.id)
 		})),
 		now: now.getTime(),

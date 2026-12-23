@@ -6,7 +6,8 @@
 import type { Entry } from '#lib/api/types.ts';
 import { t } from '#lib/i18n/index.ts';
 import { partitionSenses } from '#lib/workspace/dictionaryVisibility.ts';
-import { displaySenses, type SenseLike, type SenseMark, type SenseUnit } from './senseDisplay';
+import { strongerRude, type RudeMark } from './glossLabels';
+import { displaySenses, rudeMark, type SenseLike, type SenseMark, type SenseUnit } from './senseDisplay';
 
 /** One sense of an entry with the dictionary that gives it (the answer's SenseGroup). */
 export interface EntrySense {
@@ -20,6 +21,8 @@ export interface EntrySense {
 	xrefs: string[];
 	/** A Yomitan sense's structured content, tag notes and kanji info (richGloss.ts); absent otherwise. */
 	rich?: unknown;
+	/** The language of the glosses (the dictionary's gloss language); absent in an answer saved before contract 191. */
+	glossLanguage?: string;
 	/** A group or personal dictionary's sense (#318); absent for a server dictionary. */
 	scope?: DictionaryScope;
 	/** An approved dictionary correction changed or added this sense (#333); absent otherwise. */
@@ -52,8 +55,22 @@ export function entrySenses(entry: Pick<Entry, 'senses' | 'senseGroups'>): Entry
 		pos: [],
 		tags: [],
 		glosses: [s.gloss],
-		xrefs: []
+		xrefs: [],
+		...(s.glossLanguage ? { glossLanguage: s.glossLanguage } : {})
 	}));
+}
+
+/**
+ * senseGlossLanguage: the language of a sense's glosses, its `lang`: the answer's own `glossLanguage`; for an answer
+ * without it (one saved before contract 191, an offline record that predates it: `''`), the dictionary's meaning
+ * language from `known` (the installed list); undefined when neither knows (the glosses then carry no `lang`).
+ */
+export function senseGlossLanguage(
+	sense: { dictionaryId: number; glossLanguage?: string },
+	known?: (dictionaryId: number) => string | undefined
+): string | undefined {
+	const own = sense.glossLanguage?.trim();
+	return own ? own : known?.(sense.dictionaryId);
 }
 
 /** A display unit with the sense it comes from; firstOfSense: the sense's first unit (it carries the xrefs). */
@@ -108,9 +125,11 @@ export function dictionaryGroups<T extends EntrySense>(units: readonly UnitOf<T>
 	return [...byId.values()].sort((a, b) => a.first - b.first).map((e) => e.group);
 }
 
-/** markLabel: the chip of a sensitive unit ("vulgar", "derogatory", "slang"). */
+/** markLabel: the chip of a marked unit ("slur", "vulgar", "derogatory"; "slang" on a slang sense in place). */
 export function markLabel(mark: SenseMark): string {
 	switch (mark) {
+		case 'slur':
+			return t('entry.senses.mark.slur');
 		case 'vulg':
 			return t('entry.senses.mark.vulg');
 		case 'derog':
@@ -118,6 +137,16 @@ export function markLabel(mark: SenseMark): string {
 		case 'sl':
 			return t('entry.senses.mark.sl');
 	}
+}
+
+/**
+ * foldedMark: the strongest rude mark of the folded meanings among `units` (#789: the fold says what it hides, "Show 1
+ * more meaning · vulgar"); null when none of them is folded and rude.
+ */
+export function foldedMark(units: readonly { folded: boolean; mark: SenseMark | null }[]): RudeMark | null {
+	let out: RudeMark | null = null;
+	for (const u of units) if (u.folded && rudeMark(u.mark)) out = strongerRude(out, u.mark);
+	return out;
 }
 
 /** MARK_TAGS: JMdict tags a mark chip already says; their raw chips are left out. */

@@ -73,48 +73,81 @@ export interface AnnouncementInput {
 	email?: boolean;
 }
 
+/** GET /api/announcements: the announcements shown to the signed-in person; none when the answer has no list. */
 export async function myAnnouncements(): Promise<AnnouncementItem[]> {
-	const out = await api<{ announcements: AnnouncementItem[] }>('/api/announcements');
+	const out = await api<{ announcements: AnnouncementItem[] }, 'GET /api/announcements'>('/api/announcements');
 	return Array.isArray(out?.announcements) ? out.announcements : [];
 }
 
+/** GET /api/announcements/public: the announcements shown before sign-in. */
 export async function publicAnnouncements(): Promise<PublicAnnouncement[]> {
-	const out = await api<{ announcements: PublicAnnouncement[] }>('/api/announcements/public');
+	const out = await api<{ announcements: PublicAnnouncement[] }, 'GET /api/announcements/public'>(
+		'/api/announcements/public'
+	);
 	return Array.isArray(out?.announcements) ? out.announcements : [];
 }
 
+/** POST /api/announcements/{id}/dismiss: hides an announcement for the person. */
 export function dismissAnnouncement(id: number): Promise<void> {
-	return api(`/api/announcements/${id}/dismiss`, { method: 'POST' });
+	return api<void, 'POST /api/announcements/{id}/dismiss'>(`/api/announcements/${id}/dismiss`, { method: 'POST' });
 }
 
 /** Where an editor manages announcements: the server administrator's routes, or one group's. */
 export type AnnouncementScope = { kind: 'server' } | { kind: 'group'; groupId: number };
 
-const base = (s: AnnouncementScope) =>
-	s.kind === 'server' ? '/api/admin/announcements' : `/api/groups/${s.groupId}/announcements`;
-
+/**
+ * The announcements an administrator (GET /api/admin/announcements) or a group admin (GET
+ * /api/groups/{id}/announcements) manages, and whether mail is set up.
+ */
 export async function managedAnnouncements(
 	scope: AnnouncementScope
 ): Promise<{ announcements: Announcement[]; mail: boolean }> {
-	const out = await api<{ announcements: Announcement[]; mail?: boolean }>(base(scope));
+	type Out = { announcements: Announcement[]; mail?: boolean };
+	const out =
+		scope.kind === 'server'
+			? await api<Out, 'GET /api/admin/announcements'>('/api/admin/announcements')
+			: await api<Out, 'GET /api/groups/{id}/announcements'>(`/api/groups/${scope.groupId}/announcements`);
 	return { announcements: Array.isArray(out?.announcements) ? out.announcements : [], mail: out?.mail === true };
 }
 
+/** POST /api/admin/announcements or /api/groups/{id}/announcements, by scope: creates an announcement. */
 export function createAnnouncement(
 	scope: AnnouncementScope,
 	input: AnnouncementInput
 ): Promise<{ announcement: Announcement }> {
-	return api(base(scope), { method: 'POST', body: input });
+	type Out = { announcement: Announcement };
+	return scope.kind === 'server'
+		? api<Out, 'POST /api/admin/announcements'>('/api/admin/announcements', { method: 'POST', body: input })
+		: api<Out, 'POST /api/groups/{id}/announcements'>(`/api/groups/${scope.groupId}/announcements`, {
+				method: 'POST',
+				body: input
+			});
 }
 
+/** PATCH an announcement on the server or group route, by scope; returns it as stored. */
 export function updateAnnouncement(
 	scope: AnnouncementScope,
 	id: number,
 	input: Partial<AnnouncementInput>
 ): Promise<{ announcement: Announcement }> {
-	return api(`${base(scope)}/${id}`, { method: 'PATCH', body: input });
+	type Out = { announcement: Announcement };
+	return scope.kind === 'server'
+		? api<Out, 'PATCH /api/admin/announcements/{id}'>(`/api/admin/announcements/${id}`, {
+				method: 'PATCH',
+				body: input
+			})
+		: api<Out, 'PATCH /api/groups/{id}/announcements/{announcementId}'>(
+				`/api/groups/${scope.groupId}/announcements/${id}`,
+				{ method: 'PATCH', body: input }
+			);
 }
 
+/** DELETE an announcement on the server or group route, by scope. */
 export function deleteAnnouncement(scope: AnnouncementScope, id: number): Promise<void> {
-	return api(`${base(scope)}/${id}`, { method: 'DELETE' });
+	return scope.kind === 'server'
+		? api<void, 'DELETE /api/admin/announcements/{id}'>(`/api/admin/announcements/${id}`, { method: 'DELETE' })
+		: api<void, 'DELETE /api/groups/{id}/announcements/{announcementId}'>(
+				`/api/groups/${scope.groupId}/announcements/${id}`,
+				{ method: 'DELETE' }
+			);
 }

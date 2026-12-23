@@ -10,12 +10,13 @@ vi.mock('#lib/api/client.ts', async (importOriginal) => ({
 import { api } from '#lib/api/client.ts';
 import { FeatureSwitches } from './switches.svelte';
 import type { SavedCopies } from '#lib/pwa/savedCopies.ts';
-import { coreFeatures, featureEnabled } from './index';
+import { SWITCH_ONLY_FEATURES, coreFeatures, featureEnabled } from './index';
 
 const fixture = JSON.parse(
 	readFileSync(resolve(__dirname, '../../../../../docs/contracts/features/switches.json'), 'utf8')
 ) as {
 	features: string[];
+	switchOnly: string[];
 	list: unknown[];
 	reads: { name: string; list: unknown; enabled: Record<string, boolean> }[];
 };
@@ -32,8 +33,11 @@ beforeEach(() => {
 });
 
 describe('docs/contracts/features/switches.json', () => {
-	it('names the core features in the navigation order', () => {
-		expect(coreFeatures.map((f) => f.id)).toEqual(fixture.features);
+	it('names the core features in the navigation order, then the switches that are no page', () => {
+		expect(coreFeatures.map((f) => f.id)).toEqual(
+			fixture.features.filter((id) => !fixture.switchOnly.includes(id))
+		);
+		expect(SWITCH_ONLY_FEATURES).toEqual(fixture.switchOnly);
 	});
 
 	it.each(fixture.reads)('$name', async ({ list, enabled }) => {

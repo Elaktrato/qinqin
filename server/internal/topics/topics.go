@@ -1,7 +1,7 @@
 // Package topics holds the fixed topic list and the topic labels of words (#220): which themes (food, family,
 // travel …) a word belongs to, so a course can fill its units by theme (#221). The labels are written for this
-// project and released under CC BY-SA 4.0 (LICENSING.md: they draw on OpenMoji's groups and are keyed to CC-CEDICT
-// and JMdict, all CC BY-SA 4.0): suggested by an agent, reviewed by agents acting as
+// project and released under CC BY-SA 4.0 (LICENSING.md: they draw on OpenMoji's groups and are keyed to CC-CEDICT,
+// JMdict, OpenRussian and English Wiktionary, all CC BY-SA 4.0): suggested by an agent, reviewed by agents acting as
 // native-language teachers, or taken from the group of the word's OpenMoji picture; the owner reviews them later
 // (`humanReviewed`). The files are built by scripts/build-topic-labels.mjs and embedded here.
 //
@@ -82,7 +82,8 @@ type Reviewer struct {
 
 // Label gives a word, or one sense of it, its topics, best first.
 type Label struct {
-	// Key is the dictionary entry key (zh: the simplified form; ja: `j:<ent_seq>`).
+	// Key is the dictionary entry key (zh: the simplified form; ja: `j:<ent_seq>`; ru: the ru-words key
+	// `<stressed form>|<part of speech>`).
 	Key string `json:"key"`
 	// Form and Reading are the word as a level list writes it; Reading is optional.
 	Form    string `json:"form"`
@@ -239,9 +240,10 @@ func (f *File) TopicsFor(form, reading string) []string {
 	return out
 }
 
-// TopicsForKey returns the topics of a dictionary entry by its key (zh: the simplified form; ja: `j:<ent_seq>`): every
-// label row of the key, the word row first, then the sense rows in sense order; each topic once. The course fill rule
-// (#221) reads the labels this way, since it starts from entries, not from a list's forms. Nil when no row matches.
+// TopicsForKey returns the topics of a dictionary entry by its key (zh: the simplified form; ja: `j:<ent_seq>`; ru:
+// `<stressed form>|<part of speech>`; pt: `<headword>|<part of speech>`, `|<n>` for a numbered homograph): every label row of the key, the word row first, then the sense rows in sense
+// order; each topic once. The course fill rule (#221) reads the labels this way, since it starts from entries, not
+// from a list's forms. Nil when no row matches.
 func (f *File) TopicsForKey(key string) []string {
 	var rows []Label
 	for _, l := range f.Labels {

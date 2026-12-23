@@ -35,6 +35,7 @@ type ArchiveError struct {
 	Detail string
 }
 
+// Error names the reason, the detail and the member, when there is one.
 func (e *ArchiveError) Error() string {
 	if e.Name != "" {
 		return fmt.Sprintf("archive refused (%s): %s: %q", e.Reason, e.Detail, e.Name)

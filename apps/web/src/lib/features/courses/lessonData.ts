@@ -7,7 +7,7 @@
 
 import type { CourseWord } from '#lib/api/courses.ts';
 import type { CourseCache } from '#lib/context/caches.ts';
-import { DICTIONARY_ORDER_KEY, LOOKUP_HIDDEN_KEY } from '#lib/workspace/dictionaryPrefs.ts';
+import { LOOKUP_HIDDEN_KEY } from '#lib/workspace/dictionaryPrefs.ts';
 import { HIDDEN_DICTIONARIES_KEY } from '#lib/workspace/dictionaryVisibility.ts';
 import { ApiError } from '#lib/api/client.ts';
 import { getEntry } from '#lib/api/entries.ts';
@@ -16,9 +16,8 @@ import type { Entry, SearchHit } from '#lib/api/types.ts';
 import { buildExercises, clozeParts } from '#lib/features/grammar/exercises.ts';
 import { loadDisplayLesson, type DisplayLesson } from '#lib/features/grammar/lessonData.ts';
 import { splitPoint } from '#lib/studycore/grammarRuns.ts';
-import { knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
-import { activeWeights } from '#lib/studycore/readModel.ts';
-import { isValidReview, scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import type { KnownIndex } from '#lib/studycore/known.ts';
+import { historyKnownIndex } from '#lib/studycore/knownHistory.ts';
 import type { StudyClock } from '#lib/studycore/studyClock.ts';
 import type { StudyHistory } from '#lib/studycore/types.ts';
 import { shortGloss, type WordInfo } from './flow';
@@ -43,19 +42,18 @@ const gone = (err: unknown) => err instanceof ApiError && err.status === 404;
 
 /**
  * courseGlosses: the glosses a workspace's lessons read this session (CourseCache.glosses), for loadWordInfo's `held`.
- * Each workspace has its own; they are dropped when the workspace's dictionary settings (order, hidden, lookup hidden)
- * differ from those they were read under, whichever device changed them.
+ * Each workspace has its own; they are dropped when the dictionary order they are read in (`order`, the effective
+ * one: the stored order, else the default that puts the interface language's dictionaries first, which changes when
+ * the installed dictionaries arrive) or the workspace's hidden settings (hidden, lookup hidden) differ from those
+ * they were read under, whichever device changed them.
  */
 export function courseGlosses(
 	cache: Pick<CourseCache, 'glosses'>,
-	workspace: { id: number; settings?: Record<string, unknown> }
+	workspace: { id: number; settings?: Record<string, unknown> },
+	order: readonly number[]
 ): Map<number, string | null> {
 	const s = workspace.settings ?? {};
-	const stamp = JSON.stringify([
-		s[DICTIONARY_ORDER_KEY] ?? null,
-		s[HIDDEN_DICTIONARIES_KEY] ?? null,
-		s[LOOKUP_HIDDEN_KEY] ?? null
-	]);
+	const stamp = JSON.stringify([order, s[HIDDEN_DICTIONARIES_KEY] ?? null, s[LOOKUP_HIDDEN_KEY] ?? null]);
 	let held = cache.glosses.get(workspace.id);
 	if (held === undefined || held.stamp !== stamp) {
 		held = { stamp, byEntry: new Map() };
@@ -72,7 +70,8 @@ export async function loadWordInfo(
 	words: readonly CourseWord[],
 	fetchEntry: (id: number) => Promise<Entry> = getEntry,
 	report?: LoadReport,
-	held?: Map<number, string | null>
+	held?: Map<number, string | null>,
+	order: readonly number[] = []
 ): Promise<Map<string, WordInfo>> {
 	const unique = [...new Map(words.map((w) => [w.key, w])).values()];
 	const glosses = new Map<number, string | null>();
@@ -83,7 +82,7 @@ export async function loadWordInfo(
 	}
 	await each(missing, async (id) => {
 		try {
-			const gloss = shortGloss((await fetchEntry(id)).senses ?? []);
+			const gloss = shortGloss((await fetchEntry(id)).senses ?? [], order);
 			glosses.set(id, gloss);
 			held?.set(id, gloss);
 		} catch (err) {
@@ -112,7 +111,8 @@ export async function loadWordInfo(
 export async function loadCharacterInfo(
 	language: string,
 	chars: readonly string[],
-	searchFn: (lang: string, q: string, opts: { kind: string }) => Promise<SearchHit[]> = search
+	searchFn: (lang: string, q: string, opts: { kind: string }) => Promise<SearchHit[]> = search,
+	order: readonly number[] = []
 ): Promise<Map<string, WordInfo>> {
 	const out = new Map<string, WordInfo>();
 	await each(chars, async (char) => {
@@ -126,7 +126,7 @@ export async function loadCharacterInfo(
 				form: char,
 				reading: hit.readings[0]?.value ?? '',
 				entryId: hit.id,
-				gloss: shortGloss(hit.glosses ?? [])
+				gloss: shortGloss(hit.glosses ?? [], order)
 			});
 		} catch {
 			// Offline or not found: the character is shown without help.
@@ -183,20 +183,5 @@ export function courseKnownIndex(
 	history: Pick<StudyHistory, 'cards' | 'reviews' | 'known' | 'fsrs'>,
 	clock: StudyClock
 ): KnownIndex {
-	const byCard = new Map<string, StudyHistory['reviews']>();
-	for (const review of history.reviews) {
-		if (!isValidReview(review)) continue;
-		const list = byCard.get(review.payload.cardId);
-		if (list === undefined) byCard.set(review.payload.cardId, [review]);
-		else list.push(review);
-	}
-	const w = activeWeights(history);
-	const schedules = new Map<string, Schedule>();
-	for (const card of history.cards) {
-		const reviews = byCard.get(card.id);
-		if (reviews === undefined) continue;
-		const s = scheduleFor(card.id, reviews, new Date(0), w, clock);
-		if (s !== null) schedules.set(card.id, s);
-	}
-	return knownIndex(history.cards, (id) => schedules.get(id) ?? null, history.known ?? []);
+	return historyKnownIndex(history, clock);
 }

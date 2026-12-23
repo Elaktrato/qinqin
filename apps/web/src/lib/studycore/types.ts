@@ -208,6 +208,16 @@ export interface StudyCard {
 	 * lapses. Never shown; stored as the row's `extra.leech` (leech.ts).
 	 */
 	leech?: LeechMark;
+	/**
+	 * Set when a word of the card was missed in a sentence dictation: the card is due at `at` at the latest, until
+	 * it is reviewed at or after `at`. Stored as the row's `extra.sooner` (sooner.ts).
+	 */
+	sooner?: CardSooner;
+}
+
+/** A card asked to come up sooner (sentence dictation): due at `at` at the latest until its next review. */
+export interface CardSooner {
+	at: string;
 }
 
 /** The leech rule's mark on a card (#66): it acted at `lapses` lapses, at `at`. */
@@ -227,9 +237,13 @@ export interface Suspension {
 	reason: string;
 }
 
-/** A bury until tomorrow (#359): the learner day the card is buried for, YYYY-MM-DD. */
+/**
+ * A bury (#359): the learner day the card is buried from, YYYY-MM-DD, and with a leech rescue's rest the last day it
+ * stays buried (inclusive; absent: `day` alone, "Not today").
+ */
 export interface Bury {
 	day: string;
+	until?: string;
 }
 
 /** The parsed `limits:*` rows of one workspace. */
@@ -260,6 +274,8 @@ export interface StudyData {
 	known?: number[];
 	/** The live marks a declaration wrote (#74), by entry; absent without any. */
 	knownDeclared?: { entryId: number; createdAt: string; batch: KnownBatch }[];
+	/** When each live mark was made (its row's `createdAt`), by entry; marks without one are left out; absent without any. */
+	knownSince?: { entryId: number; createdAt: string }[];
 	/** Seen milestones (live `milestone:` rows) by id, absent without any. */
 	seenMilestones?: ReadonlyMap<string, SeenMilestone>;
 	/** Tombstoned `milestone:` rows by id: their newest stamp (a re-dismiss is stamped after it). */

@@ -1,0 +1,23 @@
+{
+	"inbox.empty.text": "Ovdje se prikazuju zahtjevi za prijateljstvo, poticaji, odgovori i novosti iz tvojih grupa.",
+	"inbox.empty.title": "Ništa novo",
+	"inbox.group.earlier": "Ranije",
+	"inbox.group.today": "Danas",
+	"inbox.group.week": "Ovaj tjedan",
+	"inbox.item.announcement": "Obavijest: {title}",
+	"inbox.item.challengeHalfway": "{group}: „{challenge}“ je na pola puta",
+	"inbox.item.challengeLastDay": "{group}: zadnji dan izazova „{challenge}“",
+	"inbox.item.challengeStart": "{group}: „{challenge}“ počinje danas",
+	"inbox.item.cheer": "{name} te bodri",
+	"inbox.item.correctionAccepted": "Prihvaćen je tvoj ispravak natuknice {word}",
+	"inbox.item.deckComment": "{count, plural, one {{name} komentira „{deck}“} few {{name} i drugi: # komentara na „{deck}“} other {{name} i drugi: # komentara na „{deck}“}}",
+	"inbox.item.deckReply": "{name} odgovara na tvoj komentar uz „{deck}“",
+	"inbox.item.friendRequest": "{name} ti šalje zahtjev za prijateljstvo",
+	"inbox.item.journalComment": "{count, plural, one {{name} komentira tvoj podijeljeni zapis u dnevniku} few {# nova komentara na tvoj podijeljeni zapis u dnevniku} other {# novih komentara na tvoj podijeljeni zapis u dnevniku}}",
+	"inbox.item.journalCorrection": "{count, plural, one {{name} predlaže ispravak u tvom zapisu u dnevniku} few {{name} predlaže # ispravka u tvom zapisu u dnevniku} other {{name} predlaže # ispravaka u tvom zapisu u dnevniku}}",
+	"inbox.item.studyTogether": "{name} predlaže zajedničko učenje",
+	"inbox.item.upvote": "{count, plural, one {# osoba glasa za tvoju mnemotehniku za {word}} few {# osobe glasaju za tvoju mnemotehniku za {word}} other {# osoba glasa za tvoju mnemotehniku za {word}}}",
+	"inbox.markAll": "Označi sve kao pročitano",
+	"inbox.settings": "Odaberi o čemu dobivaš obavijesti",
+	"inbox.unread": "Nepročitano"
+}

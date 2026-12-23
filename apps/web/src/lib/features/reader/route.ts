@@ -4,11 +4,17 @@ export type ReaderRoute =
 	| { view: 'library' }
 	| { view: 'sources' }
 	| { view: 'import' }
+	| { view: 'feeds' }
+	| { view: 'story' }
 	| { view: 'book'; id: number; chapter: number }
 	| { view: 'video'; id: number | null };
 
 export const LIBRARY_HREF = '/reader';
 export const SOURCES_HREF = '/reader/sources';
+/** News and feeds: suggested feeds, the learner's own and a feed's articles. */
+export const FEEDS_HREF = '/reader/feeds';
+/** A story written around the learner's due words (docs/contracts/story/). */
+export const STORY_HREF = '/reader/story';
 /** The Import page (#362): your own text and the free libraries. */
 export const IMPORT_HREF = '/reader/import';
 
@@ -20,6 +26,7 @@ export function sourceTabHref(id: string): string {
 /** The video page (#470): a new video with its subtitles; with an id, the video text to watch again. */
 export const VIDEO_HREF = '/reader/video';
 
+/** The URL of a video in the reader. */
 export function videoHref(id: number): string {
 	return `${VIDEO_HREF}/${id}`;
 }
@@ -29,6 +36,7 @@ export function videoLineHref(id: number, chapter: number, paragraph: number): s
 	return `${videoHref(id)}?at=${chapter}:${paragraph}`;
 }
 
+/** The URL of a book's chapter in the reader (chapter 0 by default). */
 export function bookHref(id: number, chapter = 0): string {
 	return `${LIBRARY_HREF}/book/${id}/${chapter}`;
 }
@@ -53,6 +61,8 @@ export function parseRoute(rest: string): ReaderRoute {
 	if (parts.length === 0) return library;
 	if (parts[0] === 'sources' && parts.length === 1) return { view: 'sources' };
 	if (parts[0] === 'import' && parts.length === 1) return { view: 'import' };
+	if (parts[0] === 'feeds' && parts.length === 1) return { view: 'feeds' };
+	if (parts[0] === 'story' && parts.length === 1) return { view: 'story' };
 	if (parts[0] === 'video' && parts.length === 1) return { view: 'video', id: null };
 	if (parts[0] === 'video' && parts.length === 2) {
 		const id = parseIndex(parts[1]);

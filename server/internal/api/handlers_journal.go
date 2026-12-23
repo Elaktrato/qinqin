@@ -12,7 +12,7 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/journal"
-	"qinqin/internal/permissions"
+	"qinqin/internal/mail"
 	"qinqin/internal/workspaces"
 )
 
@@ -44,7 +44,7 @@ func (s *server) journalTarget(w http.ResponseWriter, r *http.Request, userID, w
 		writeInternal(w, r, err)
 		return aiTarget{}, false
 	}
-	settings, err := journal.GetSettings(r.Context(), s.db, userID, workspaceID)
+	settings, err := journal.GetSettingsFor(r.Context(), s.db, userID, workspaceID, r.Header.Get("Accept-Language"), mail.Languages())
 	if err != nil {
 		writeInternal(w, r, err)
 		return aiTarget{}, false
@@ -58,15 +58,18 @@ type aiRun struct {
 	Spec  ai.ProviderSpec
 }
 
-// runAI performs one provider call for the user with the provider the user
-// selected: the hourly limit and the one-in-flight lock are taken, the active
-// provider and its key are resolved (a user can only ever reach their own
-// selection and their own keys), and the call runs detached from the client
-// (a proxy cutting the request must not lose a paid answer) with a 170 s
-// timeout. Every provider call the action made is recorded, repairs included.
+// runAI performs one provider call for the user with the key aiSource
+// chose: their own (a user can only ever reach their own selection and
+// their own keys) or the server's (#342, after the budget check). The
+// hourly limit and the one-in-flight lock are taken, and the call runs
+// detached from the client (a proxy cutting the request must not lose a
+// paid answer) with a 170 s timeout. Every provider call the action made is
+// recorded, repairs included.
 func (s *server) runAI(r *http.Request, userID int64, kind string, call func(ctx context.Context, p ai.Provider, spec ai.ProviderSpec, c ai.Credentials) (ai.CallResult, error)) (aiRun, error) {
-	// #319: every AI call needs aiOwnKey, whichever route asks.
-	if err := s.permissionError(r.Context(), userID, permissions.AIOwnKey); err != nil {
+	// #319 and #342: aiOwnKey for the person's own key, aiServerKey for the
+	// server's, whichever route asks.
+	source, err := s.aiSource(r.Context(), userID)
+	if err != nil {
 		return aiRun{}, err
 	}
 	if err := s.aiUsable(); err != nil {
@@ -82,7 +85,7 @@ func (s *server) runAI(r *http.Request, userID int64, kind string, call func(ctx
 		defer s.test.aiSlotHook(kind, "releasing")
 	}
 	// Only a call that may run decrypts the key and stamps last_used_at.
-	provider, spec, creds, err := s.ai.For(r.Context(), userID)
+	provider, spec, creds, err := s.resolveAI(r.Context(), userID, source)
 	if err != nil {
 		return aiRun{}, err
 	}
@@ -92,7 +95,7 @@ func (s *server) runAI(r *http.Request, userID int64, kind string, call func(ctx
 	if errors.Is(err, errNoProviderCall) {
 		return aiRun{Creds: creds, Spec: spec}, err // nothing was sent: nothing to record or log
 	}
-	s.recordAICalls(ctx, userID, kind, spec.ID, creds.Model, res, err)
+	s.recordAICalls(ctx, userID, kind, spec.ID, creds.Model, source, res, err)
 	run := aiRun{Creds: creds, Spec: spec}
 	if err != nil {
 		// Never err.Error(): provider errors can carry request details.
@@ -102,9 +105,15 @@ func (s *server) runAI(r *http.Request, userID int64, kind string, call func(ctx
 	return run, nil
 }
 
-// recordAICalls writes one ai_calls row per provider call the action made.
-// An adapter that reports no Calls made one call.
-func (s *server) recordAICalls(ctx context.Context, userID int64, kind, provider, model string, res ai.CallResult, callErr error) {
+// recordAICalls writes one ai_calls row per provider call the action made,
+// and adds them to the person's month when they went with the server's
+// key. An adapter that reports no Calls made one call.
+func (s *server) recordAICalls(ctx context.Context, userID int64, kind, provider, model string, source ai.Source, res ai.CallResult, callErr error) {
+	// The call's own context may have ended with its deadline: a call that
+	// was sent (and may be billed) is still counted, on the hour and on the
+	// server key's budget.
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), recordTimeout)
+	defer cancel()
 	if res.Model != "" {
 		model = res.Model
 	}
@@ -118,9 +127,15 @@ func (s *server) recordAICalls(ctx context.Context, userID int64, kind, provider
 			log.Printf("ai: record %s call: %v", c.Kind, rerr)
 		}
 	}
+	if source == ai.SourceServer {
+		s.recordServerSpend(ctx, userID, calls)
+	}
 }
 
-// handleJournalReview serves POST /api/journal/review.
+// handleJournalReview serves POST /api/journal/review {workspaceId, entryId}: one AI call with the
+// caller's key (or the server's) reviews a journal entry; the corrections are matched to the text
+// and stored, and the review answered. 404 for an unknown entry, the journal's AI errors and limits
+// otherwise.
 func (s *studyAPI) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var req struct {
@@ -195,7 +210,9 @@ func (s *studyAPI) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, rev)
 }
 
-// handleJournalSuggestions serves POST /api/journal/suggestions.
+// handleJournalSuggestions serves POST /api/journal/suggestions {workspaceId}: one AI call with the
+// caller's key (or the server's) suggests writing topics for the workspace's language and level;
+// they replace the stored suggestions and are answered. The journal's AI errors and limits apply.
 func (s *studyAPI) handleJournalSuggestions(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var req struct {
@@ -239,7 +256,9 @@ func (s *studyAPI) handleJournalSuggestions(w http.ResponseWriter, r *http.Reque
 	writeJSON(w, http.StatusOK, doc)
 }
 
-// handleJournalCapabilities serves GET /api/journal/capabilities?workspace=.
+// handleJournalCapabilities serves GET /api/journal/capabilities?workspace=: what the journal can
+// do for the caller in that workspace: their AI status and whether text recognition from photos
+// (OCR) is available.
 func (s *studyAPI) handleJournalCapabilities(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, err := strconv.ParseInt(r.URL.Query().Get("workspace"), 10, 64)

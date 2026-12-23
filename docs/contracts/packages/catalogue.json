@@ -109,7 +109,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -386,7 +386,7 @@
       "languages": [
        "ja"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 1,
       "contentHash": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
       "sha256": "8888888888888888888888888888888888888888888888888888888888888888",
@@ -417,7 +417,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -581,7 +581,7 @@
       "languages": [
        "ja"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 0,
       "contentHash": "",
       "sha256": "",
@@ -767,7 +767,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -901,7 +901,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -967,7 +967,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "bytes": 24117248,
@@ -1020,7 +1020,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1075,7 +1075,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1227,7 +1227,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1282,7 +1282,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 0,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1337,7 +1337,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1392,7 +1392,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1447,7 +1447,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 1,
       "contentHash": "",
       "sha256": "",
@@ -1493,7 +1493,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1548,7 +1548,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1658,7 +1658,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1768,7 +1768,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -1823,7 +1823,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "abc",
@@ -1931,7 +1931,7 @@
       "id": "lexicon.zh",
       "type": "lexicon",
       "languages": [],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -2033,7 +2033,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -2127,7 +2127,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -2214,7 +2214,7 @@
       "languages": [
        "zh"
       ],
-      "formatVersion": 1,
+      "formatVersion": 2,
       "revision": 3,
       "contentHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",

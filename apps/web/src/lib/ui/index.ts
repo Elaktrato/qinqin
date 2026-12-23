@@ -59,6 +59,7 @@ export { default as RingMeter } from './RingMeter.svelte';
 export { default as ResultHead } from './ResultHead.svelte';
 export { default as RippleMark } from './RippleMark.svelte';
 export { default as Row } from './Row.svelte';
+export { default as ScreenKeyboard } from './ScreenKeyboard.svelte';
 export { default as SearchField } from './SearchField.svelte';
 export { default as Section } from './Section.svelte';
 export { default as SectionHeading } from './SectionHeading.svelte';

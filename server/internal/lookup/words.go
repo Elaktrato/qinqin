@@ -1,0 +1,300 @@
+package lookup
+
+import (
+	"context"
+	"slices"
+	"strings"
+	"unicode"
+
+	"qinqin/internal/lang"
+	"qinqin/internal/lemma"
+)
+
+// Word mode (docs/contracts/lemma/README.md, "Alphabetic languages"): text in
+// an alphabet (Latin, Greek, Cyrillic) outside Chinese and Japanese is read a
+// whole word at a time, the word being the letters between spaces and
+// punctuation. A word matches an entry only as a whole — its written form, the
+// form with other capitals (Der → der, HAUS → Haus) or a deinflection of either
+// — never by a prefix (Kinder in Kindergarten). A word no entry matches whole is
+// read as a compound when parts of at least MinPartRunes code points cover it
+// (Hundehütte → Hunde | hütte, Hund and Hütte), unless the language's profile
+// reads no compounds (Portuguese, #735). Han, kana and Hangul text keeps the
+// prefix rules.
+const (
+	// MaxWordRunes is the longest word, in code points, word mode reads: a
+	// longer run of letters is cut there. The web client sends and caches
+	// exactly the word (LOOKUP_WORD in apps/web/src/lib/api/lookup.ts).
+	MaxWordRunes = 48
+	// MinPartRunes is the shortest compound part.
+	MinPartRunes = 3
+	// MaxCoverRunes is the longest word read as a compound: a longer one
+	// that matches no entry whole stays unmatched.
+	MaxCoverRunes = 32
+)
+
+// alphabetic reports whether r is a letter of an alphabet that writes spaces
+// between inflected words: Latin, Greek or Cyrillic.
+func alphabetic(r rune) bool {
+	return unicode.IsLetter(r) && unicode.In(r, unicode.Latin, unicode.Greek, unicode.Cyrillic)
+}
+
+// wordRune reports whether r is part of a word in word mode: a letter or a
+// combining mark (a decomposed umlaut).
+func wordRune(r rune) bool {
+	return unicode.IsLetter(r) || unicode.Is(unicode.Mn, r)
+}
+
+// joiner reports whether r joins two letters into one word (E-Mail).
+func joiner(r rune) bool {
+	return r == '-' || r == '\u2011'
+}
+
+// WordMode reports whether a lookup at offset of runes reads whole words:
+// the language is not Chinese or Japanese and the code point there is an
+// alphabetic letter.
+func WordMode(language string, runes []rune, offset int) bool {
+	if offset < 0 || offset >= len(runes) || !alphabetic(runes[offset]) {
+		return false
+	}
+	primary, _, _ := strings.Cut(strings.ToLower(language), "-")
+	return primary != "zh" && primary != "ja"
+}
+
+// inWord reports whether runes[i] belongs to the word: a word rune, or a
+// joiner between two word runes.
+func inWord(runes []rune, i int) bool {
+	if i < 0 || i >= len(runes) {
+		return false
+	}
+	if wordRune(runes[i]) {
+		return true
+	}
+	return joiner(runes[i]) && i > 0 && i+1 < len(runes) && wordRune(runes[i-1]) && wordRune(runes[i+1])
+}
+
+// WordSpan is the word around offset, [start, end) in code points: the run
+// of word runes holding it, at most MaxWordRunes long (a longer run is cut
+// at the offset's side). start == end when offset is not in a word.
+func WordSpan(runes []rune, offset int) (int, int) {
+	if !inWord(runes, offset) {
+		return offset, offset
+	}
+	start, end := offset, offset+1
+	for start > 0 && inWord(runes, start-1) && end-start < MaxWordRunes {
+		start--
+	}
+	for inWord(runes, end) && end-start < MaxWordRunes {
+		end++
+	}
+	return start, end
+}
+
+// caseVariants are the spellings a word-mode prefix is looked up by, as
+// written first: the text, then in lower case, then capitalised (a noun in
+// the middle of a compound, a word in a capitalised heading).
+func caseVariants(s string) []string {
+	out := []string{s}
+	lower := strings.ToLower(s)
+	if lower != s {
+		out = append(out, lower)
+	}
+	r := []rune(lower)
+	if len(r) > 0 {
+		r[0] = unicode.ToTitle(r[0])
+		if title := string(r); !slices.Contains(out, title) {
+			out = append(out, title)
+		}
+	}
+	return out
+}
+
+// buildWordProbes lists the probes of a word-mode window (the word from the
+// offset to its end): every prefix of at least MinPartRunes code points and
+// the whole window, longest first, each in its case variants, each variant
+// followed by its deinflections. Bounds as buildProbes; the longest prefixes
+// come first so MaxProbes drops the short ones. With wholeOnly (a language
+// whose profile reads no compounds, Portuguese: only a whole match counts,
+// Parts) only the whole window is probed, so no work goes to prefixes.
+func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly bool) ([]probe, int) {
+	var probes []probe
+	work := 0
+	deinflectMax := min(MaxWindowWork, max(0, limit))
+	extra := 0
+	add := func(p probe) bool {
+		if len(probes) >= MaxProbes {
+			return false
+		}
+		if p.reasons != nil || p.folded {
+			extra++
+		}
+		probes = append(probes, p)
+		return true
+	}
+	for n := len(window); n >= 1; n-- {
+		if n < MinPartRunes && n != len(window) || joiner(window[n-1]) || wholeOnly && n != len(window) {
+			continue
+		}
+		for i, v := range caseVariants(string(window[:n])) {
+			if !add(probe{term: v, form: v, length: n, folded: i > 0}) {
+				return probes, work + ProbeCost*extra
+			}
+			if rules == nil || work >= deinflectMax {
+				continue
+			}
+			// A rule table writes the hyphen as "-": a non-breaking hyphen (U+2011) joins a word the same way.
+			cs, spent := rules.DeinflectBudget(strings.ReplaceAll(v, "\u2011", "-"), min(lemma.MaxWork, deinflectMax-work))
+			work += spent
+			for _, d := range cs {
+				if !add(probe{term: d.Form, form: d.Form, length: n, reasons: d.Reasons, class: d.Class, folded: i > 0}) {
+					return probes, work + ProbeCost*extra
+				}
+			}
+		}
+	}
+	return probes, work + ProbeCost*extra
+}
+
+// Part is one dictionary word of a word-mode word: the whole word, or one
+// part of a compound. Start and End are code-point offsets of the text;
+// Results are the entries matching exactly that text, best first.
+type Part struct {
+	Start, End int
+	Results    []Result
+}
+
+// Parts reads the word [start, end) of runes as dictionary words: the whole
+// word when an entry matches it whole, else the fewest parts of at least
+// MinPartRunes code points that each match (on a tie, the longer first part),
+// joiners between them left out, when the language's profile reads compounds.
+// Nil when neither: the word stays unmatched.
+// Results carry offsets of runes.
+func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int, kinds []string) ([]Part, error) {
+	if start >= end {
+		return nil, nil
+	}
+	word := string(runes[start:end])
+	n := end - start
+	at := make([][]Result, n)
+	var err error
+	if at[0], err = s.LookupIn(ctx, l, word, 0, kinds); err != nil {
+		return nil, err
+	}
+	if whole := ofLength(at[0], n); len(whole) > 0 {
+		return []Part{{Start: start, End: end, Results: shifted(whole, start)}}, nil
+	}
+	// A word of a text written before the spelling reforms (Portuguese,
+	// #752: pharmacia, theatro, elle, acção) by the spelling it stands for.
+	if older, err := s.olderParts(ctx, l, runes, start, end, kinds); older != nil || err != nil {
+		return older, err
+	}
+	// A language whose profile reads no compounds (Portuguese, #735) keeps
+	// an unmatched word unmatched.
+	if n > MaxCoverRunes || !lang.ProfileOf(l.Code).Compounds {
+		return nil, nil
+	}
+	for i := 1; i < n; i++ {
+		if !wordRune(runes[start+i]) || !wordRune(runes[start+i-1]) && !joiner(runes[start+i-1]) {
+			continue
+		}
+		if at[i], err = s.LookupIn(ctx, l, word, i, kinds); err != nil {
+			return nil, err
+		}
+	}
+	// fewest[i]: the fewest parts covering the word from i, -1 when none
+	// does; next[i]: the length of the first of them (0: a joiner skipped).
+	fewest, next := make([]int, n+1), make([]int, n+1)
+	for i := n - 1; i >= 0; i-- {
+		fewest[i] = -1
+		if joiner(runes[start+i]) {
+			fewest[i], next[i] = fewest[i+1], 0
+			continue
+		}
+		for _, length := range lengths(at[i]) {
+			if length < MinPartRunes || i+length > n || fewest[i+length] < 0 {
+				continue
+			}
+			if c := fewest[i+length] + 1; fewest[i] < 0 || c < fewest[i] {
+				fewest[i], next[i] = c, length
+			}
+		}
+	}
+	if fewest[0] < 2 {
+		return nil, nil
+	}
+	var parts []Part
+	for i := 0; i < n; {
+		if next[i] == 0 {
+			i++
+			continue
+		}
+		parts = append(parts, Part{Start: start + i, End: start + i + next[i], Results: shifted(ofLength(at[i], next[i]), start)})
+		i += next[i]
+	}
+	return parts, nil
+}
+
+// lookupWord is Lookup in word mode: the results of the word part holding
+// offset, with offsets of text.
+func (s Service) lookupWord(ctx context.Context, l Lang, runes []rune, offset int, kinds []string) ([]Result, error) {
+	start, end := WordSpan(runes, offset)
+	parts, err := s.Parts(ctx, l, runes, start, end, kinds)
+	if err != nil {
+		return nil, err
+	}
+	for _, p := range parts {
+		if offset >= p.Start && offset < p.End {
+			if len(parts) > 1 {
+				return p.Results, nil
+			}
+			return s.withSeparable(ctx, l, runes, start, end, p.Results, kinds)
+		}
+	}
+	return []Result{}, nil
+}
+
+// withSeparable puts the separable verbs the word's clause makes of it
+// (separable.go) before the word's own results.
+func (s Service) withSeparable(ctx context.Context, l Lang, runes []rune, start, end int, results []Result, kinds []string) ([]Result, error) {
+	sep, err := s.separableResults(ctx, l, runes, start, end, results, kinds)
+	if err != nil || len(sep) == 0 {
+		return results, err
+	}
+	for _, r := range results {
+		if !slices.ContainsFunc(sep, func(x Result) bool { return x.EntryID == r.EntryID }) {
+			sep = append(sep, r)
+		}
+	}
+	return sep, nil
+}
+
+// lengths are the distinct matched lengths of results, longest first.
+func lengths(results []Result) []int {
+	var out []int
+	for _, r := range results {
+		if n := r.End - r.Start; !slices.Contains(out, n) {
+			out = append(out, n)
+		}
+	}
+	slices.SortFunc(out, func(a, b int) int { return b - a })
+	return out
+}
+
+// ofLength keeps the results that matched n code points, in order.
+func ofLength(results []Result, n int) []Result {
+	var out []Result
+	for _, r := range results {
+		if r.End-r.Start == n {
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
+// shifted moves results by by code points.
+func shifted(results []Result, by int) []Result {
+	for i := range results {
+		results[i].Start += by
+		results[i].End += by
+	}
+	return results
+}

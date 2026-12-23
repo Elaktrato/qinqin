@@ -2,7 +2,7 @@
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import { onDestroy } from 'svelte';
 	import { planParagraph, type PlanSeg } from './chapterPlan';
-	import { DEFAULT_DISPLAY, fontStack, type ReaderDisplay } from './displaySettings';
+	import { DEFAULT_DISPLAY, fontStack, readerFaces, type ReaderDisplay } from './displaySettings';
 	import type { Highlight } from './highlights';
 	import { highlightMark } from './highlightUi';
 	import type { Run } from './paragraphText';
@@ -26,7 +26,9 @@
 	// without whitespace between them so no stray spaces enter CJK text.
 	// Word states (#68) only add a class (w-new / w-learning, w-end on a
 	// word's last piece) to existing <span data-o> / <ruby> pieces, so the
-	// offsets stay the same; their styles are global (app.css). Vertical text
+	// offsets stay the same; their styles are global (app.css). A Russian
+	// stress mark (#719) is a <span data-o class="stress-mark"> piece of one
+	// vowel whose mark is generated (app.css): never in the copied text. Vertical text
 	// (#150) only adds a class: writing-mode on the container, and 縦中横 digits
 	// as their own <span data-o class="tcy"> piece (or a cut <mark>).
 	let {
@@ -99,7 +101,7 @@
 	const stack = $derived(fontStack(display.font, lang, app.fonts.installed));
 	// A concrete reader font needs its pack face registered (#97); default is the app's.
 	$effect(() => {
-		app.fonts.need('reader', display.font === 'default' ? [] : [display.font]);
+		app.fonts.need('reader', readerFaces(display.font, lang));
 		return () => app.fonts.need('reader', []);
 	});
 
@@ -180,6 +182,8 @@
 			class:w-learning={s.word === 'learning'}
 			class:w-end={s.wordEnd}
 			class:tcy={s.upright}
+			class:stress-mark={s.stress}
+			class:concealed={s.stress && s.concealed}
 		>
 			{s.text}
 		</span>{/if}{/snippet}
@@ -201,7 +205,7 @@
 		{@const upright = uprightOf(runs)}
 		<!-- One <p> per paragraph whatever its content: the position observers watch these elements. -->
 		<p data-p={p} class:bookmarked={marked.has(p)}>
-			{#if drawn.length > 0 || ranges.length > 0 || upright.length > 0 || list.some((x) => x.source === 'dict')}{#each planOf(runs, drawn, list, ranges, upright) as g (g.run)}{#if g.ruby}<ruby
+			{#if drawn.length > 0 || ranges.length > 0 || upright.length > 0 || list.some((x) => x.source !== 'book')}{#each planOf(runs, drawn, list, ranges, upright) as g (g.run)}{#if g.ruby}<ruby
 							data-r={g.run}
 						>
 							{#each g.segs as s (s.startInRun)}{@render piece(s)}{/each}<rt

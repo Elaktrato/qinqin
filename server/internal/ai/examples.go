@@ -114,6 +114,9 @@ func (w examplesWire) reply(model string, usage Usage, calls []CallUsage) Exampl
 	return rep
 }
 
+// Examples asks Claude for example sentences around r's word (4000 tokens,
+// low effort); a reply that does not decode is ErrBadReply. The caller checks
+// that each sentence holds the word.
 func (c *Claude) Examples(ctx context.Context, cr Credentials, r ExamplesRequest) (ExamplesReply, error) {
 	text, model, usage, err := c.call(ctx, "examples", cr, examplesSystemPrompt, examplesSchema, 4000, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(examplesUserMessage(r, newNonce()))})
@@ -127,6 +130,8 @@ func (c *Claude) Examples(ctx context.Context, cr Credentials, r ExamplesRequest
 	return out.reply(model, usage, nil), nil
 }
 
+// Examples asks an OpenAI-compatible provider for example sentences, with
+// one repair call; on an error the reply still carries the usage for the log.
 func (o *OpenAICompat) Examples(ctx context.Context, cr Credentials, r ExamplesRequest) (ExamplesReply, error) {
 	var out examplesWire
 	msg := examplesUserMessage(r, newNonce())
@@ -137,6 +142,8 @@ func (o *OpenAICompat) Examples(ctx context.Context, cr Credentials, r ExamplesR
 	return out.reply(model, usage, calls), nil
 }
 
+// Examples asks Gemini for example sentences, with one repair call; on an
+// error the reply still carries the usage for the log.
 func (g *Gemini) Examples(ctx context.Context, cr Credentials, r ExamplesRequest) (ExamplesReply, error) {
 	var out examplesWire
 	msg := examplesUserMessage(r, newNonce())

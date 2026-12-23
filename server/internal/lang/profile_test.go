@@ -1,6 +1,7 @@
 package lang_test
 
 import (
+	"bytes"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -27,6 +28,22 @@ func TestProfilesFixture(t *testing.T) {
 	if err := json.Unmarshal(raw, &fx); err != nil {
 		t.Fatal(err)
 	}
+	// Every member of a fixture profile is a field of the table (#709: the
+	// new members are not silently dropped).
+	var strict struct {
+		Profiles []json.RawMessage `json:"profiles"`
+	}
+	if err := json.Unmarshal(raw, &strict); err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range strict.Profiles {
+		dec := json.NewDecoder(bytes.NewReader(p))
+		dec.DisallowUnknownFields()
+		var one Profile
+		if err := dec.Decode(&one); err != nil {
+			t.Errorf("fixture profile %s: %v", p, err)
+		}
+	}
 	if !reflect.DeepEqual(Profiles, fx.Profiles) {
 		t.Errorf("Profiles = %+v\nfixture %+v", Profiles, fx.Profiles)
 	}
@@ -48,5 +65,41 @@ func TestProfilesFixture(t *testing.T) {
 		if got := ProfileOf(code).WritingSystems; !reflect.DeepEqual(got, want) {
 			t.Errorf("WritingSystems of %q = %v, want %v", code, got, want)
 		}
+	}
+}
+
+// The Russian profile (#709): stress is its reading, typed answers and
+// search fold stress marks and ё, and its nouns' gender comes from the
+// grammar attr (#721); German keeps its umlaut spelling, its article gender
+// aid and its whole-word reading.
+func TestRussianAndGermanProfiles(t *testing.T) {
+	ru, de := ProfileOf("ru-RU"), ProfileOf("de")
+	if !reflect.DeepEqual(ru.Readings, []string{"stress"}) || !ru.Folds(FoldStress) || !ru.Folds(FoldYo) || ru.Folds(FoldUmlauts) {
+		t.Errorf("ru %+v", ru)
+	}
+	if ru.GenderAid != GenderGrammar {
+		t.Errorf("ru gender aid = %q, want %q", ru.GenderAid, GenderGrammar)
+	}
+	if !ru.WordCounts || !ru.Translation {
+		t.Errorf("ru reads whole words through ru-forms and has translation exercises (#728): %+v", ru)
+	}
+	if !de.Folds(FoldUmlauts) || de.Folds(FoldYo) || de.GenderAid != GenderArticle || !de.WordCounts || !de.Translation {
+		t.Errorf("de %+v", de)
+	}
+}
+
+// The Portuguese word page and cards (#745): a noun's gender comes from the
+// grammar attr pt-words writes, and its IPA readings follow the workspace's
+// Show IPA on cards setting; German keeps its IPA as a reading hint.
+func TestPortugueseWordPageProfile(t *testing.T) {
+	pt, de := ProfileOf("pt-PT"), ProfileOf("de")
+	if pt.GenderAid != GenderGrammar {
+		t.Errorf("pt gender aid = %q, want %q", pt.GenderAid, GenderGrammar)
+	}
+	if !pt.WordCounts || !pt.Translation {
+		t.Errorf("pt reads whole words through pt-forms and pt-lemma and has translation exercises (#752): %+v", pt)
+	}
+	if !pt.IPA || de.IPA || ProfileOf("ru").IPA {
+		t.Errorf("ipa: pt %v, de %v", pt.IPA, de.IPA)
 	}
 }

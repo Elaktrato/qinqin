@@ -137,58 +137,91 @@ export function decodeSharedEntry(raw: unknown): SharedEntry {
 	};
 }
 
-const share = (ws: number, entryId: string) =>
-	`/api/journal/entries/${encodeURIComponent(entryId)}/share?workspace=${ws}`;
-
+/** GET /api/journal/entries/{id}/share: who a journal entry is shared with; null when it is not shared. */
 export async function getEntryShare(ws: number, entryId: string): Promise<EntryShare | null> {
-	return (await api<{ share: EntryShare | null }>(share(ws, entryId)))?.share ?? null;
+	const out = await api<{ share: EntryShare | null }, 'GET /api/journal/entries/{id}/share'>(
+		`/api/journal/entries/${encodeURIComponent(entryId)}/share?workspace=${ws}`
+	);
+	return out?.share ?? null;
 }
 
+/** PUT /api/journal/entries/{id}/share: shares a journal entry with the given people and groups. */
 export async function putEntryShare(
 	ws: number,
 	entryId: string,
 	people: number[],
 	groups: number[]
 ): Promise<EntryShare | null> {
-	return (
-		(await api<{ share: EntryShare | null }>(share(ws, entryId), { method: 'PUT', body: { people, groups } }))
-			?.share ?? null
+	const out = await api<{ share: EntryShare | null }, 'PUT /api/journal/entries/{id}/share'>(
+		`/api/journal/entries/${encodeURIComponent(entryId)}/share?workspace=${ws}`,
+		{ method: 'PUT', body: { people, groups } }
+	);
+	return out?.share ?? null;
+}
+
+/** DELETE /api/journal/entries/{id}/share: stops sharing a journal entry. */
+export function stopSharing(ws: number, entryId: string): Promise<void> {
+	return api<void, 'DELETE /api/journal/entries/{id}/share'>(
+		`/api/journal/entries/${encodeURIComponent(entryId)}/share?workspace=${ws}`,
+		{ method: 'DELETE' }
 	);
 }
 
-export function stopSharing(ws: number, entryId: string): Promise<void> {
-	return api(share(ws, entryId), { method: 'DELETE' });
-}
-
+/** GET /api/journal/shared: the entries shared with the person and the ones they share. */
 export async function sharedJournal(): Promise<{ withMe: ListedShare[]; mine: ListedShare[] }> {
-	const out = await api<{ withMe?: unknown; mine?: unknown }>('/api/journal/shared');
+	const out = await api<{ withMe: ListedShare[]; mine: ListedShare[] }, 'GET /api/journal/shared'>(
+		'/api/journal/shared'
+	);
 	return { withMe: arr<ListedShare>(out?.withMe), mine: arr<ListedShare>(out?.mine) };
 }
 
+/** GET /api/journal/shared/{id}: a shared entry with its comments, decoded. */
 export async function sharedEntry(id: number): Promise<SharedEntry> {
 	return decodeSharedEntry(await api<unknown>(`/api/journal/shared/${id}`));
 }
 
+/** POST /api/journal/shared/{id}/comments: comments on a shared entry, or replies to a comment. */
 export function addComment(id: number, text: string, replyTo?: number): Promise<ShareComment> {
-	return api(`/api/journal/shared/${id}/comments`, { method: 'POST', body: replyTo ? { text, replyTo } : { text } });
+	return api<ShareComment, 'POST /api/journal/shared/{id}/comments'>(`/api/journal/shared/${id}/comments`, {
+		method: 'POST',
+		body: replyTo ? { text, replyTo } : { text }
+	});
 }
 
+/** POST /api/journal/shared/{id}/corrections: suggests a correction on a shared entry. */
 export function addCorrection(id: number, input: CorrectionInput): Promise<ShareComment> {
-	return api(`/api/journal/shared/${id}/corrections`, { method: 'POST', body: input });
+	return api<ShareComment, 'POST /api/journal/shared/{id}/corrections'>(`/api/journal/shared/${id}/corrections`, {
+		method: 'POST',
+		body: input
+	});
 }
 
+/** PUT /api/journal/shared/{id}/corrections/{commentId}: the author accepts or rejects a suggested correction. */
 export function decideCorrection(id: number, commentId: number, status: CorrectionStatus): Promise<ShareComment> {
-	return api(`/api/journal/shared/${id}/corrections/${commentId}`, { method: 'PUT', body: { status } });
+	return api<ShareComment, 'PUT /api/journal/shared/{id}/corrections/{commentId}'>(
+		`/api/journal/shared/${id}/corrections/${commentId}`,
+		{ method: 'PUT', body: { status } }
+	);
 }
 
+/** DELETE /api/journal/shared/{id}/comments/{commentId}: deletes a comment. */
 export function deleteComment(id: number, commentId: number): Promise<void> {
-	return api(`/api/journal/shared/${id}/comments/${commentId}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/journal/shared/{id}/comments/{commentId}'>(
+		`/api/journal/shared/${id}/comments/${commentId}`,
+		{ method: 'DELETE' }
+	);
 }
 
+/** GET /api/journal/shared/notices: unseen notices about shared entries (new comments, corrections). */
 export async function shareNotices(): Promise<ShareNotice[]> {
-	return arr<ShareNotice>((await api<{ notices: unknown }>('/api/journal/shared/notices'))?.notices);
+	const out = await api<{ notices: ShareNotice[] }, 'GET /api/journal/shared/notices'>('/api/journal/shared/notices');
+	return arr<ShareNotice>(out?.notices);
 }
 
+/** POST /api/journal/shared/notices/seen: marks the given notices seen, or all of them when no ids are given. */
 export function seeShareNotices(ids?: number[]): Promise<void> {
-	return api('/api/journal/shared/notices/seen', { method: 'POST', body: ids ? { ids } : {} });
+	return api<void, 'POST /api/journal/shared/notices/seen'>('/api/journal/shared/notices/seen', {
+		method: 'POST',
+		body: ids ? { ids } : {}
+	});
 }

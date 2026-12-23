@@ -20,6 +20,8 @@ export interface PlanSeg extends RunPiece {
 	wordEnd?: boolean;
 	/** Vertical text: one or two digits set upright (縦中横, #150). */
 	upright?: boolean;
+	/** A Russian stress mark over this piece, one vowel (#719); `concealed` as for a reading. */
+	stress?: boolean;
 }
 
 export interface PlanRun {
@@ -32,6 +34,10 @@ export interface PlanRun {
 
 const cpLength = (text: string) => Array.from(text).length;
 
+/**
+ * Cuts a paragraph's runs at highlight and reading edges into the pieces ChapterText renders; a reading is kept only
+ * over a piece that is exactly its word.
+ */
 export function planParagraph(
 	runs: Run[],
 	drawn: Highlight[],
@@ -50,16 +56,21 @@ export function planParagraph(
 	const clearOfHighlights = (p: { start: number; end: number }) =>
 		drawn.every((h) => h.end <= p.start || h.start >= p.end);
 	const dict = pieces.filter((p) => p.source === 'dict' && p.rt !== undefined && inOneRun(p) && clearOfHighlights(p));
+	// Stress marks (#719) are one vowel each, likewise clear of every highlight.
+	const stress = pieces.filter((p) => p.source === 'stress' && inOneRun(p) && clearOfHighlights(p));
 	// Word states are drawn only clear of every highlight (the highlight wins).
 	const marked = words.filter(clearOfHighlights).sort((a, b) => a.start - b.start);
 	// Upright digits (vertical text) are a piece of their own when inside one run.
 	const tcy = upright.filter(inOneRun);
-	const cuts = [...new Set([...dict, ...marked, ...tcy].flatMap((p) => [p.start, p.end]))].sort((a, b) => a - b);
+	const cuts = [...new Set([...dict, ...stress, ...marked, ...tcy].flatMap((p) => [p.start, p.end]))].sort(
+		(a, b) => a - b
+	);
 	const tcyAt = new Set(tcy.map((r) => `${r.start}:${r.end}`));
 	const shown = showBookRuby ? runs : runs.map((run) => ({ text: run.text }));
 	const segs = splitRunsByHighlights(shown, drawn, cuts);
 
 	const byRange = new Map(dict.map((p) => [`${p.start}:${p.end}`, p]));
+	const stressAt = new Map(stress.map((p) => [`${p.start}:${p.end}`, p]));
 	let pos = 0;
 	let wi = 0; // the first word that may still hold a later piece (words are sorted, never overlap)
 	const withRt: PlanSeg[] = segs.map((seg) => {
@@ -70,6 +81,11 @@ export function planParagraph(
 			? { ...seg, noteMark: false, rt: piece.rt, concealed: piece.concealed }
 			: { ...seg, noteMark: false };
 		if (!piece && tcyAt.has(`${start}:${pos}`)) out.upright = true;
+		const mark = !piece && seg.highlight === null ? stressAt.get(`${start}:${pos}`) : undefined;
+		if (mark) {
+			out.stress = true;
+			out.concealed = mark.concealed;
+		}
 		if (marked.length > 0 && seg.highlight === null && pos > start) {
 			while (wi < marked.length && marked[wi].end <= start) wi++;
 			const w = marked[wi];

@@ -1,0 +1,431 @@
+package main
+
+import (
+	"compress/gzip"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"unicode"
+
+	"qinqin/internal/lang"
+	"qinqin/internal/lemmaforms"
+)
+
+// How a sentence's words are filed (Russian #720, European Portuguese #744;
+// the examples are Russian): each word is looked up
+// in the ru-forms index by its folded form (lemmaforms.Key: lower case,
+// stress marks stripped, ё as е) and filed under the ru-words entry of its
+// lemma, by the entry key. Only a word that leads to one entry is filed:
+//
+//   - rows whose form keeps the word's ё (or е) as written win over the
+//     folded ones (всё is the neuter of весь and the word всё, все only the
+//     plural of весь);
+//   - of several lemmas, the one written as the word itself wins (мой is the
+//     pronoun, not the imperative of мыть; три the number); several still
+//     (стали: сталь and стать) is ambiguous and not filed;
+//   - a lemma with no ru-words entry of its part of speech (an OpenCorpora
+//     lemma) is not filed, nor one with several (за́мок and замо́к, which
+//     unstressed text cannot tell apart);
+//   - a name (Том) is not filed under the common word it spells (том).
+//
+// A wrong example teaches a wrong word; a missing one costs nothing (the
+// plan's ruling 8.5 for stress marks, applied to filing).
+
+// entryWord is one words pack entry a sentence can be filed under.
+type entryWord struct {
+	key, written, stressed, pos string
+	variety                     string // pt-words' attr variety: PT, BR, pre1990 or ""
+	spelling                    string // pt-words' attr spelling: today's spelling of a variety BR or pre1990 entry
+}
+
+// wordIndex is the words packs' entries by written form and part of speech.
+type wordIndex struct {
+	byLemma   map[string][]entryWord // written + "\t" + pos
+	headwords map[string][]formRow   // lower-cased written form → its entries as form rows (lemma, pos)
+	nominal   map[string]nominal     // written + "\t" + pos → a noun's or adjective's gender and number (Portuguese)
+	packs     []string               // "<id> <version>" of each words pack
+	language  string
+}
+
+// loadWords reads the dictionary.json of each words pack (ru-words, and
+// ru-words-wiktionary when built; pt-words).
+func loadWords(dirs []string, l *filedLang) (*wordIndex, error) {
+	language := l.code
+	w := &wordIndex{byLemma: map[string][]entryWord{}, headwords: map[string][]formRow{}, nominal: map[string]nominal{}, language: language}
+	for _, dir := range dirs {
+		var m struct {
+			ID, Version, Language, Type string
+		}
+		if err := readJSON(filepath.Join(dir, "manifest.json"), &m); err != nil {
+			return nil, err
+		}
+		if m.Language != language || m.Type != "dictionary" {
+			return nil, fmt.Errorf("%s: not a dictionary pack of language %s", dir, language)
+		}
+		var f struct {
+			Entries []struct {
+				Written  string   `json:"written"`
+				Key      string   `json:"key"`
+				Kind     string   `json:"kind"`
+				POS      []string `json:"pos"`
+				Readings []struct {
+					Type  string `json:"type"`
+					Value string `json:"value"`
+				} `json:"readings"`
+				Attrs struct {
+					Variety  string `json:"variety"`
+					Grammar  string `json:"grammar"`
+					Spelling string `json:"spelling"`
+				} `json:"attrs"`
+			} `json:"entries"`
+		}
+		if err := readJSON(filepath.Join(dir, "dictionary.json"), &f); err != nil {
+			return nil, err
+		}
+		for _, e := range f.Entries {
+			if e.Kind != "word" || e.Key == "" || e.Written == "" || len(e.POS) == 0 {
+				continue
+			}
+			rw := entryWord{key: e.Key, written: e.Written, pos: e.POS[0], variety: e.Attrs.Variety, spelling: e.Attrs.Spelling}
+			if l.stress {
+				rw.stressed = e.Written
+				for _, r := range e.Readings {
+					if r.Type == "stress" && r.Value != "" {
+						rw.stressed = r.Value
+						break
+					}
+				}
+			}
+			k := rw.written + "\t" + rw.pos
+			if n, ok := readNominal(e.Attrs.Grammar); ok {
+				if o, seen := w.nominal[k]; seen && o != n {
+					n = nominal{uniform: true} // entries that differ: either gender
+				}
+				w.nominal[k] = n
+			}
+			if !slices.ContainsFunc(w.byLemma[k], func(o entryWord) bool { return o.key == rw.key }) {
+				w.byLemma[k] = append(w.byLemma[k], rw)
+			}
+			hk := lemmaforms.Key(language, rw.written)
+			if hr := (formRow{form: rw.written, lemma: rw.written, pos: rw.pos}); !slices.Contains(w.headwords[hk], hr) {
+				w.headwords[hk] = append(w.headwords[hk], hr)
+			}
+		}
+		w.packs = append(w.packs, m.ID+" "+m.Version)
+	}
+	return w, nil
+}
+
+func readJSON(file string, v any) error {
+	b, err := os.ReadFile(file)
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(b, v); err != nil {
+		return fmt.Errorf("%s: %w", file, err)
+	}
+	return nil
+}
+
+// formRow is what the filing needs of a forms.tsv line: its form, lemma,
+// part of speech and grammemes (GER marks a Portuguese gerund).
+type formRow struct{ form, lemma, pos, tags string }
+
+// formIndex is the part of the form index the sentences need: the rows of
+// every folded form that occurs in them.
+type formIndex struct {
+	byKey map[string][]formRow
+	packs []string // "<id> <version>"
+	rows  int      // rows read
+}
+
+// loadForms scans each form index pack (forms.tsv.gz or forms.tsv) and
+// keeps the rows whose folded form is in need (the whole index has
+// millions of rows; the sentences use a small part).
+func loadForms(dirs []string, language string, need map[string]bool) (*formIndex, error) {
+	f := &formIndex{byKey: map[string][]formRow{}}
+	for _, dir := range dirs {
+		var m struct{ ID, Version, Language, Type string }
+		if err := readJSON(filepath.Join(dir, "manifest.json"), &m); err != nil {
+			return nil, err
+		}
+		if m.Language != language || m.Type != lemmaforms.Type {
+			return nil, fmt.Errorf("%s: not a %s pack of language %s", dir, lemmaforms.Type, language)
+		}
+		r, err := openForms(dir)
+		if err != nil {
+			return nil, err
+		}
+		_, err = lemmaforms.Scan(language, r, func(row lemmaforms.Row) error {
+			f.rows++
+			k := lemmaforms.Key(language, row.Form)
+			if need[k] {
+				fr := formRow{form: row.Form, lemma: row.Lemma, pos: row.POS, tags: strings.Join(row.Tags, ",")}
+				if !slices.Contains(f.byKey[k], fr) {
+					f.byKey[k] = append(f.byKey[k], fr)
+				}
+			}
+			return nil
+		})
+		r.Close()
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", dir, err)
+		}
+		f.packs = append(f.packs, m.ID+" "+m.Version)
+	}
+	return f, nil
+}
+
+func openForms(dir string) (io.ReadCloser, error) {
+	if fh, err := os.Open(filepath.Join(dir, lemmaforms.FileGz)); err == nil {
+		gz, err := gzip.NewReader(fh)
+		if err != nil {
+			fh.Close()
+			return nil, fmt.Errorf("%s/%s: %w", dir, lemmaforms.FileGz, err)
+		}
+		return multiCloser{gz, func() { fh.Close() }}, nil
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return nil, err
+	}
+	return os.Open(filepath.Join(dir, lemmaforms.File))
+}
+
+// wordToken is one word of a sentence.
+type wordToken struct {
+	text    string // as written
+	key     string // lemmaforms.Key
+	initial bool   // the sentence's first word
+	capital bool   // written with a capital
+	letters bool   // letters of the language's script (and inner hyphens, stress marks) only
+	// start: the first word, or a word with a capital after . ! ? … : or
+	// an opening quotation mark (a quotation mark or dash may stand
+	// between); pause: a punctuation mark stands between the word and the
+	// one before it.
+	start, pause bool
+	// verbForms are, for a word with a hyphen, the verb forms the clitic
+	// rules lead it to (chama-se: chama; dar-lhe-ei: darei), set by the
+	// build of a language with clitic rules.
+	verbForms []string
+}
+
+// splitWords splits a sentence into its words: runs of letters and
+// combining marks, with a hyphen between two letters kept inside
+// (по-русски, кто-нибудь).
+func splitWords(text string, l *filedLang) []wordToken {
+	rs := []rune(text)
+	isWord := func(c rune) bool { return unicode.IsLetter(c) || unicode.Is(unicode.Mn, c) }
+	var out []wordToken
+	boundary, pause := false, false
+	for i := 0; i < len(rs); {
+		if !isWord(rs[i]) {
+			switch rs[i] {
+			case '.', '!', '?', '…', ':', '"', '«', '“', '„':
+				boundary, pause = true, true
+			case ',', ';', '(', ')', '»', '”', '—', '–':
+				pause = true
+			}
+			i++
+			continue
+		}
+		j := i
+		for j < len(rs) && (isWord(rs[j]) || (rs[j] == '-' || rs[j] == '\u2011') && j+1 < len(rs) && isWord(rs[j+1]) && j > i) {
+			j++
+		}
+		w := string(rs[i:j])
+		t := wordToken{text: w, key: lemmaforms.Key(l.code, w), initial: len(out) == 0, capital: unicode.IsUpper(rs[i]), letters: true, pause: pause}
+		t.start = t.initial || boundary && t.capital
+		boundary, pause = false, false
+		for _, c := range w {
+			if unicode.IsLetter(c) && !l.letter(c) {
+				t.letters = false
+			}
+		}
+		out = append(out, t)
+		i = j
+	}
+	return out
+}
+
+// nameCounts counts, for each folded word, how often it is written with a
+// capital inside a sentence (never the first word), to tell names (Том,
+// Мэри) from common words.
+type nameCounts struct {
+	capital, all map[string]int
+}
+
+func newNameCounts() *nameCounts {
+	return &nameCounts{capital: map[string]int{}, all: map[string]int{}}
+}
+
+func (n *nameCounts) add(tokens []wordToken) {
+	for _, t := range tokens {
+		if t.initial {
+			continue
+		}
+		n.all[t.key]++
+		if t.capital {
+			n.capital[t.key]++
+		}
+	}
+}
+
+// isName reports a word that is a name. Inside a sentence a capital says
+// it (Russian writes only names with one there); the first word of a
+// sentence is a name when, inside sentences, its form is written with a
+// capital at least share of the time, seen there at least minCount times
+// (Том читает: Том is Tom wherever else it occurs).
+func (n *nameCounts) isName(t wordToken, share float64, minCount int) bool {
+	if !t.initial {
+		return t.capital
+	}
+	all := n.all[t.key]
+	return all >= minCount && float64(n.capital[t.key]) >= share*float64(all)
+}
+
+// linkKind is what the filing found for one word of a sentence.
+type linkKind int
+
+const (
+	linkFiled     linkKind = iota // one entry
+	linkName                      // a name: known, not filed
+	linkUnknown                   // not in the index
+	linkAmbiguous                 // several lemmas
+	linkNoWord                    // the lemma has no ru-words entry
+	linkHomograph                 // the lemma has several ru-words entries of its part of speech
+	linkSkipWord                  // the lemma is one of the rules' skipWords
+	linkHeld                      // the lemma is one of the rules' heldWords: filed for the review only
+)
+
+// wordLinker files words: the form index, the words and the names.
+type wordLinker struct {
+	forms *formIndex
+	words *wordIndex
+	names *nameCounts
+	rules *FiledRules
+	skip  map[string]bool
+	// headwords: a word spelled like a headword is a form of it (pt-forms
+	// holds no row for the lemma itself).
+	headwords bool
+	// context tells a verb form from another word spelled the same
+	// (Portuguese; context.go); held are the rules' heldWords.
+	context *contextLinker
+	held    map[string]bool
+}
+
+// linkRows are the form rows a word may be, after the name and exact-form
+// rules; how is linkName or linkUnknown when there are none to file by.
+// A word the index does not know is tried as a headword (when the language
+// asks) and then through its clitic verb forms (verbForms: verbs only).
+func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
+	if !t.letters {
+		return nil, linkUnknown
+	}
+	rows := l.forms.byKey[t.key]
+	if l.headwords {
+		rows = append(slices.Clone(rows), l.words.headwords[t.key]...)
+	}
+	if len(rows) == 0 && len(t.verbForms) > 0 {
+		for _, f := range t.verbForms {
+			k := lemmaforms.Key(l.words.language, f)
+			for _, r := range append(slices.Clone(l.forms.byKey[k]), l.words.headwords[k]...) {
+				if r.pos == "verb" && !slices.Contains(rows, r) {
+					rows = append(rows, r)
+				}
+			}
+		}
+	}
+	proper := func(r formRow) bool { return unicode.IsUpper([]rune(r.lemma)[0]) }
+	if l.names.isName(t, l.rules.NameShare, l.rules.NameMinCount) {
+		// A name is filed only under a proper noun of the dictionary
+		// (Москве under Москва), never under the common word it spells.
+		if rows = slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return !proper(r) }); len(rows) == 0 {
+			return nil, linkName
+		}
+	} else if common := slices.DeleteFunc(slices.Clone(rows), proper); !t.capital && len(common) > 0 {
+		rows = common // вера written small is the word, not the name Вера
+	}
+	if len(rows) == 0 {
+		return nil, linkUnknown
+	}
+	written := strings.ToLower(lang.StripStress(t.text))
+	if exact := slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return strings.ToLower(r.form) != written }); len(exact) > 0 {
+		rows = exact
+	}
+	return rows, linkFiled
+}
+
+// link files toks[i]: the entry it is filed under (when linkFiled or
+// linkHeld) and what was found; for an ambiguous word, its lemmas.
+func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []string) {
+	t := toks[i]
+	rows, how := l.linkRows(t)
+	if how != linkFiled {
+		return entryWord{}, how, nil
+	}
+	written := strings.ToLower(lang.StripStress(t.text))
+	type pair struct{ lemma, pos string }
+	pairsOf := func(rows []formRow) []pair {
+		var pairs []pair
+		for _, r := range rows {
+			if p := (pair{r.lemma, r.pos}); !slices.Contains(pairs, p) {
+				pairs = append(pairs, p)
+			}
+		}
+		return pairs
+	}
+	pairs := pairsOf(rows)
+	ambiguous := func() (entryWord, linkKind, []string) {
+		var lemmas []string
+		for _, p := range pairs {
+			lemmas = append(lemmas, p.lemma+" ("+p.pos+")")
+		}
+		return entryWord{}, linkAmbiguous, lemmas
+	}
+	verb := func(p pair) bool { return p.pos == "verb" }
+	if l.context != nil && slices.ContainsFunc(pairs, verb) && slices.ContainsFunc(pairs, func(p pair) bool { return !verb(p) }) {
+		// A verb form spelled like another word is told by the word
+		// before it, or not filed (context.go).
+		// Two readings that both fit (o seguro: the noun and the
+		// adjective) are not filed either.
+		if pairs = pairsOf(l.context.decide(toks, i, rows)); len(pairs) != 1 {
+			return ambiguous()
+		}
+	}
+	if pref, ok := l.rules.PreferLemmas[written]; ok && len(pairs) > 1 {
+		if chosen := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return p.lemma != pref }); len(chosen) > 0 {
+			pairs = chosen
+		}
+	}
+	if len(pairs) > 1 {
+		if same := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return strings.ToLower(p.lemma) != written }); len(same) > 0 {
+			pairs = same
+		}
+	}
+	if len(pairs) > 1 {
+		return ambiguous()
+	}
+	p := pairs[0]
+	if l.skip[p.lemma] {
+		return entryWord{}, linkSkipWord, nil
+	}
+	switch ws := l.words.byLemma[p.lemma+"\t"+p.pos]; len(ws) {
+	case 0:
+		return entryWord{}, linkNoWord, []string{p.lemma + " (" + p.pos + ")"}
+	case 1:
+		if l.held[p.lemma] {
+			return ws[0], linkHeld, nil
+		}
+		return ws[0], linkFiled, nil
+	default:
+		var keys []string
+		for _, w := range ws {
+			keys = append(keys, w.key)
+		}
+		return entryWord{}, linkHomograph, keys
+	}
+}

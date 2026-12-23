@@ -1,7 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "rule": "dictionary/search",
- "note": "GET /api/search?q=&lang=&kind=&scheme=&level=&limit= (public, #419): the ranked hits, each an entry's base fields (EntryBase, entry.json), source (\"written\", \"gloss\" or the type of the matching reading) and, never null, glosses (the first gloss of each dictionary in the display order of senses/, at most three) and levels (the entry's lowest level per installed scheme, scheme order). The seed: CC-CEDICT and Unihan for 好, a levels pack with 好 at level 1; q=hao&lang=zh. Go: server/internal/api/contract_dictionary_test.go compares a live answer's shape with answer; web: apps/web/src/lib/api/search.contract.test.ts decodes it through search().",
+ "note": "GET /api/search?q=&lang=&kind=&scheme=&level=&limit= (public, #419): the ranked hits, each an entry's base fields (EntryBase, entry.json), source (\"written\", \"gloss\" or the type of the matching reading) and, never null, glosses (the first gloss of each dictionary in the display order of senses/, those glossed in the caller's interface language first, then English: {dictionaryId, gloss, glossLanguage}, glossLanguage the dictionary's gloss language) and levels (the entry's lowest level per installed scheme, scheme order). The seed: CC-CEDICT and Unihan for 好, a levels pack with 好 at level 1; q=hao&lang=zh. Go: server/internal/api/contract_dictionary_test.go compares a live answer's shape with answer; web: apps/web/src/lib/api/search.contract.test.ts decodes it through search().",
+ "noteMeaning": "#789: a gloss hit found only by rude meanings (vulgar, obscene, derogatory, offensive, a slur: the sense display rule's sensitive marks, senses/README.md) ranks after every other gloss hit, whatever its rank, and carries mark (\"slur\", \"vulg\" or \"derog\", the strongest of the glosses that matched); its glosses are the rude glosses that matched (the first of each dictionary, in the same order), so the row shows the meaning it was found by. Every other hit has no mark member and its glosses as before. Slang is a normal meaning. The seed: a CC-CEDICT test dictionary with 高潮 (listed first, so it ranks first by id) whose only sense with \"to come\" is \"(vulgar) to come (have an orgasm)\", and 来 \"to come\"; q=come&lang=zh. Go compares the shape and each hit's written, source, mark and glosses' text.",
  "search": {
   "route": "GET /api/search?q=hao&lang=zh",
   "answer": [
@@ -10,8 +11,28 @@
     "attrs": {"gb": "1", "hkgrade": "1", "strokes": "6", "tghz": "1"}, "radicalId": 9,
     "updatedAt": "2026-12-07T10:00:00Z", "deletedAt": null,
     "source": "pinyin",
-    "glosses": [{"dictionaryId": 2, "gloss": "good"}, {"dictionaryId": 3, "gloss": "good, excellent, fine; well"}],
+    "glosses": [{"dictionaryId": 2, "gloss": "good", "glossLanguage": "en"}, {"dictionaryId": 3, "gloss": "good, excellent, fine; well", "glossLanguage": "en"}],
     "levels": [{"scheme": "Example scheme", "level": "1"}]}
+  ]
+ },
+ "searchMeaning": {
+  "route": "GET /api/search?q=come&lang=zh",
+  "answer": [
+   {"id": 2, "language": "zh", "kind": "character", "written": "来",
+    "readings": [{"type": "pinyin", "value": "lái", "plain": "lai", "ord": 0}, {"type": "bopomofo", "value": "ㄌㄞˊ", "plain": "ㄌㄞˊ", "ord": 1}],
+    "attrs": {}, "radicalId": null,
+    "updatedAt": "2026-12-21T10:00:00Z", "deletedAt": null,
+    "source": "gloss",
+    "glosses": [{"dictionaryId": 1, "gloss": "to come", "glossLanguage": "en"}],
+    "levels": []},
+   {"id": 1, "language": "zh", "kind": "word", "written": "高潮",
+    "readings": [{"type": "pinyin", "value": "gāo cháo", "plain": "gaochao", "ord": 0}, {"type": "bopomofo", "value": "ㄍㄠ ㄔㄠˊ", "plain": "ㄍㄠ ㄔㄠˊ", "ord": 1}],
+    "attrs": {}, "radicalId": null,
+    "updatedAt": "2026-12-21T10:00:00Z", "deletedAt": null,
+    "source": "gloss",
+    "mark": "vulg",
+    "glosses": [{"dictionaryId": 1, "gloss": "(vulgar) to come (have an orgasm)", "glossLanguage": "en"}],
+    "levels": []}
   ]
  }
 }

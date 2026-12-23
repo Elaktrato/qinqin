@@ -42,12 +42,12 @@ type Reading struct {
 
 // Sense is one meaning of an entry as one dictionary gives it. Rich is
 // the JSON of a Yomitan sense's structured content and tag notes
-// (docs/contracts/yomitan/), "" for none.
+// (docs/contracts/yomitan/), "" for none; GlossLanguage its dictionary's ("": en).
 type Sense struct {
 	ID, DictionaryID          int64
 	Ord                       int
 	POS, Tags, Glosses, Xrefs []string
-	Rich                      string
+	Rich, GlossLanguage       string
 }
 
 // Entry is one dictionary headword, identified by (Language, Kind, Key).
@@ -94,15 +94,18 @@ type Store struct {
 func (s Store) Put(ctx context.Context, e *Entry, dictionaryID int64) (int64, error) {
 	tx, err := s.DB.BeginTx(ctx, nil)
 	if err != nil {
-		return 0, fmt.Errorf("put entry %s/%s/%s: %w", e.Language, e.Kind, e.Key, err)
+		return 0, fmt.Errorf("put entry %s/%s (key of %d bytes): %w", e.Language, e.Kind, len(e.Key), err)
 	}
 	defer tx.Rollback()
 	id, err := s.PutTx(ctx, tx, e, dictionaryID)
 	if err != nil {
 		return 0, err
 	}
+	if err := IndexGlosses(ctx, tx); err != nil {
+		return 0, err
+	}
 	if err := tx.Commit(); err != nil {
-		return 0, fmt.Errorf("put entry %s/%s/%s: %w", e.Language, e.Kind, e.Key, err)
+		return 0, fmt.Errorf("put entry %s/%s (key of %d bytes): %w", e.Language, e.Kind, len(e.Key), err)
 	}
 	return id, nil
 }
@@ -113,7 +116,7 @@ func (s Store) Put(ctx context.Context, e *Entry, dictionaryID int64) (int64, er
 func (s Store) PutTx(ctx context.Context, tx *sql.Tx, e *Entry, dictionaryID int64) (int64, error) {
 	id, err := s.put(ctx, tx, e, dictionaryID)
 	if err != nil {
-		return 0, fmt.Errorf("put entry %s/%s/%s: %w", e.Language, e.Kind, e.Key, err)
+		return 0, fmt.Errorf("put entry %s/%s (key of %d bytes): %w", e.Language, e.Kind, len(e.Key), err)
 	}
 	e.ID = id
 	return id, nil
@@ -173,9 +176,9 @@ func (s Store) put(ctx context.Context, tx *sql.Tx, e *Entry, dictionaryID int64
 	}{
 		{
 			name:   "forms",
-			load:   `SELECT text, ord, flags, pri FROM forms WHERE entry_id = ? AND deleted_at IS NULL ORDER BY ord, id`,
+			load:   `SELECT text, ord, flags, pri, fold FROM forms WHERE entry_id = ? AND deleted_at IS NULL ORDER BY ord, id`,
 			retire: `UPDATE forms SET deleted_at = ?, updated_at = ? WHERE entry_id = ? AND deleted_at IS NULL`,
-			insert: `INSERT INTO forms (entry_id, text, ord, flags, pri, updated_at) VALUES (?, ?, ?, ?, ?, ?)`,
+			insert: `INSERT INTO forms (entry_id, text, ord, flags, pri, fold, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
 			rows:   forms,
 		},
 		{
@@ -521,94 +524,6 @@ func (s Store) KanaOnlyWordID(ctx context.Context, language, kana string) (int64
 	return id, nil
 }
 
-// Link links fromID to toID with typ (LinkVariant or LinkRadical). A
-// variant link is stored in both directions so reads are symmetric.
-// Linking an existing pair again writes nothing; a soft-deleted link
-// revives.
-func (s Store) Link(ctx context.Context, fromID, toID int64, typ string) error {
-	if typ != LinkVariant && typ != LinkRadical {
-		return fmt.Errorf("link %d->%d: unknown link type %q", fromID, toID, typ)
-	}
-	tx, err := s.DB.BeginTx(ctx, nil)
-	if err != nil {
-		return fmt.Errorf("link %d->%d (%s): %w", fromID, toID, typ, err)
-	}
-	defer tx.Rollback()
-	if err := s.LinkTx(ctx, tx, fromID, toID, typ); err != nil {
-		return err
-	}
-	if err := tx.Commit(); err != nil {
-		return fmt.Errorf("link %d->%d (%s): %w", fromID, toID, typ, err)
-	}
-	return nil
-}
-
-// LinkTx is Link inside the caller's transaction: it neither begins,
-// commits nor rolls back, so a bulk import can link entries it wrote in
-// the same transaction, all-or-nothing.
-func (s Store) LinkTx(ctx context.Context, tx *sql.Tx, fromID, toID int64, typ string) error {
-	if typ != LinkVariant && typ != LinkRadical {
-		return fmt.Errorf("link %d->%d: unknown link type %q", fromID, toID, typ)
-	}
-	// Only a variant link is meaningless on one entry; a radical link of a
-	// character to itself is real data (the radical 一 is its own radical).
-	if fromID == toID && typ == LinkVariant {
-		return fmt.Errorf("link %d->%d (%s): an entry cannot be its own variant", fromID, toID, typ)
-	}
-	// Existence means a row in entries, soft-deleted or not: linking to a
-	// tombstoned entry is allowed (the link revives with it).
-	// The foreign keys are declarative only (see db.migrateThrough), so
-	// check here that both ends exist: no dangling link is representable
-	// through the store.
-	want := 2
-	if fromID == toID {
-		want = 1
-	}
-	var found int
-	if err := tx.QueryRowContext(ctx,
-		`SELECT COUNT(*) FROM entries WHERE id IN (?, ?)`, fromID, toID).Scan(&found); err != nil {
-		return fmt.Errorf("link %d->%d (%s): %w", fromID, toID, typ, err)
-	}
-	if found != want {
-		return fmt.Errorf("link %d->%d (%s): an entry does not exist", fromID, toID, typ)
-	}
-	stamp := now()
-	pairs := [][2]int64{{fromID, toID}}
-	if typ == LinkVariant {
-		pairs = append(pairs, [2]int64{toID, fromID})
-	}
-	for _, p := range pairs {
-		if _, err := tx.ExecContext(ctx, `
-			INSERT INTO entry_links (from_id, to_id, type, updated_at)
-			VALUES (?, ?, ?, ?)
-			ON CONFLICT (from_id, to_id, type) DO UPDATE SET
-				deleted_at = NULL,
-				updated_at = excluded.updated_at
-			WHERE entry_links.deleted_at IS NOT NULL`,
-			p[0], p[1], typ, stamp); err != nil {
-			return fmt.Errorf("link %d->%d (%s): %w", p[0], p[1], typ, err)
-		}
-	}
-	return nil
-}
-
-// Variants returns the active entries linked to id as variants, fully
-// loaded, ordered by entry id. It returns a non-nil (possibly empty) slice.
-func (s Store) Variants(ctx context.Context, id int64) ([]Entry, error) {
-	ids, err := queryIDs(ctx, s.DB, `
-		SELECT to_id FROM entry_links
-		WHERE from_id = ? AND type = 'variant' AND deleted_at IS NULL
-		ORDER BY to_id`, id)
-	if err != nil {
-		return nil, fmt.Errorf("variants of %d: %w", id, err)
-	}
-	return s.GetMany(ctx, ids)
-}
-
-// childChunk is how many values one IN (...) list binds, well under
-// SQLite's bound-variable limit.
-const childChunk = 500
-
 // matchBy runs query (whose %s is the IN list, bound first, followed by
 // the extra args) over keys in chunks; each row is a (key, entry id)
 // pair. It loads the matched entries and groups them by key in row order.
@@ -778,7 +693,7 @@ func (s Store) loadChunk(ctx context.Context, ids []any, byID map[int64]*Entry) 
 	}
 
 	rows, err = s.DB.QueryContext(ctx, `
-		SELECT s.entry_id, s.id, s.dictionary_id, s.ord, s.pos, s.tags, s.glosses, s.xrefs, s.rich
+		SELECT s.entry_id, s.id, s.dictionary_id, s.ord, s.pos, s.tags, s.glosses, s.xrefs, s.rich, d.gloss_language
 		FROM senses s
 		JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL`+pack.LocalCondition(ctx, "d")+`
 		WHERE s.entry_id IN (`+in+`) AND s.deleted_at IS NULL
@@ -792,7 +707,7 @@ func (s Store) loadChunk(ctx context.Context, ids []any, byID map[int64]*Entry) 
 			sn                        Sense
 			pos, tags, glosses, xrefs string
 		)
-		if err := rows.Scan(&entryID, &sn.ID, &sn.DictionaryID, &sn.Ord, &pos, &tags, &glosses, &xrefs, &sn.Rich); err != nil {
+		if err := rows.Scan(&entryID, &sn.ID, &sn.DictionaryID, &sn.Ord, &pos, &tags, &glosses, &xrefs, &sn.Rich, &sn.GlossLanguage); err != nil {
 			return err
 		}
 		for _, l := range []struct {
@@ -873,8 +788,8 @@ func loadRows(ctx context.Context, tx *sql.Tx, query string, args ...any) ([][]s
 }
 
 // encodeChildren renders e's forms, readings and senses as the text
-// column values Put writes and compares, ord being the slice position.
-// Column order matches the load and insert statements in put.
+// column values Put writes and compares, ord being the slice position (a
+// form's last: its search key, lang.FormFold). Column order matches put.
 func encodeChildren(e *Entry) (forms, readings, senses [][]string, err error) {
 	forms, readings, senses = [][]string{}, [][]string{}, [][]string{}
 	for i, f := range e.Forms {
@@ -882,7 +797,7 @@ func encodeChildren(e *Entry) (forms, readings, senses [][]string, err error) {
 		if err != nil {
 			return nil, nil, nil, err
 		}
-		forms = append(forms, []string{f.Text, strconv.Itoa(i), flags, strconv.Itoa(f.Pri)})
+		forms = append(forms, []string{f.Text, strconv.Itoa(i), flags, strconv.Itoa(f.Pri), lang.FormFold(e.Language, f.Text)})
 	}
 	for i, r := range e.Readings {
 		flags, err := encodeList(r.Flags)
@@ -917,7 +832,7 @@ func encodeList(l []string) (string, error) {
 // decodeList parses JSON text into a non-nil string slice.
 func decodeList(raw string, dst *[]string) error {
 	if err := json.Unmarshal([]byte(raw), dst); err != nil {
-		return fmt.Errorf("decode %q: %w", raw, err)
+		return fmt.Errorf("decode a %d-byte list: %w", len(raw), err)
 	}
 	if *dst == nil {
 		*dst = []string{}

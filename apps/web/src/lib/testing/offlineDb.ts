@@ -13,8 +13,11 @@ export interface FixtureDictionary {
 	name?: string;
 	scope?: DictionaryRecord['scope'];
 	userId?: number | null;
+	/** The meaning language the record names; absent: a record kept before it was named. */
+	glossLanguage?: string;
 }
 
+/** The device database record of a fixture dictionary, active at revision 1. */
 export function dictionaryRecord(d: FixtureDictionary): DictionaryRecord {
 	const scope = d.scope ?? 'server';
 	return {
@@ -30,6 +33,7 @@ export function dictionaryRecord(d: FixtureDictionary): DictionaryRecord {
 		license: 'CC0-1.0',
 		attribution: 'tests',
 		notice: '',
+		...(d.glossLanguage === undefined ? {} : { glossLanguage: d.glossLanguage }),
 		active: {
 			revision: 1,
 			contentHash: 'sha256:x',
@@ -55,7 +59,7 @@ export async function offlineDbWith(
 	for (const d of dictionaries) {
 		await writeLines(
 			await db.db(),
-			{ kind: 'dictionary', id: d.id, rev: 1 },
+			{ kind: 'dictionary', id: d.id, rev: 1, language: d.language },
 			decodeChunk(d.lines.map((l) => `${l}\n`).join('')),
 			0
 		);

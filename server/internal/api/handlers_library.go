@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"qinqin/internal/intake"
+	"qinqin/internal/lang"
 	"qinqin/internal/library"
 	"qinqin/internal/library/epub"
 )
@@ -64,15 +65,15 @@ func parseWorkspaceID(raw string) (int64, bool) {
 	return id, err == nil && id > 0
 }
 
-// epubLanguage maps a language tag to a supported language code.
+// epubLanguage maps a language tag to its primary subtag (zh of zh-CN,
+// de of de_AT); "" for an empty or malformed tag.
 func epubLanguage(tag string) string {
-	tag = strings.ToLower(strings.TrimSpace(tag))
-	for _, code := range []string{"zh", "ja"} {
-		if tag == code || strings.HasPrefix(tag, code+"-") || strings.HasPrefix(tag, code+"_") {
-			return code
-		}
+	code, ok := lang.ValidCode(tag)
+	if !ok {
+		return ""
 	}
-	return ""
+	primary, _, _ := strings.Cut(code, "-")
+	return primary
 }
 
 // handleUploadBook serves POST /api/library/upload: the multipart
@@ -80,8 +81,9 @@ func epubLanguage(tag string) string {
 // library of the caller's workspace named by the "workspace" field
 // (required; 404 when it is not the caller's). The book's language is
 // the epub's dc:language, or the "language" form field only when the
-// epub declares none; it must be zh or ja and the workspace's (422
-// otherwise).
+// epub declares none; it must be the workspace's (422 otherwise). The
+// parse takes the user's one import slot (429 import_busy while another
+// import runs).
 func (s *studyAPI) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	up, err := intake.Receive(w, r, intake.Epub, "")
@@ -104,6 +106,14 @@ func (s *studyAPI) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	data := up.Data
+	// The parse takes the user's one import slot (shared with the text,
+	// feed and source imports), so one user parses one book at a time.
+	release, ok := s.imports.acquire(u.ID, 1)
+	if !ok {
+		writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
+		return
+	}
+	defer release()
 
 	meta, chapters, err := epub.Parse(bytes.NewReader(data), int64(len(data)))
 	if err != nil {
@@ -133,9 +143,9 @@ func (s *studyAPI) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 		language = epubLanguage(formField(up, r, "language"))
 	}
 	if language == "" {
-		msg := "language must be zh or ja"
+		msg := "language must be a language code"
 		if declared {
-			msg = "the epub's language must be zh or ja"
+			msg = "the epub's language must be a language code"
 		}
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", msg+".")
 		return
@@ -193,7 +203,8 @@ func (s *studyAPI) handleListBooks(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, books)
 }
 
-// handleGetBook serves GET /api/library/books/{id}.
+// handleGetBook serves GET /api/library/books/{id}: one of the caller's books (title, author,
+// source and licence, chapter count, reading position); 404 for another user's or an unknown book.
 func (s *studyAPI) handleGetBook(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := bookID(w, r)
@@ -208,7 +219,8 @@ func (s *studyAPI) handleGetBook(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, book)
 }
 
-// handleGetChapter serves GET /api/library/books/{id}/chapters/{n}.
+// handleGetChapter serves GET /api/library/books/{id}/chapters/{n}: chapter n (zero-based) of one
+// of the caller's books; 404 for an unknown book or an n out of range.
 func (s *studyAPI) handleGetChapter(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := bookID(w, r)
@@ -250,7 +262,9 @@ func (s *studyAPI) handleSetBookPosition(w http.ResponseWriter, r *http.Request)
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleDeleteBook serves DELETE /api/library/books/{id}.
+// handleDeleteBook serves DELETE /api/library/books/{id}: deletes one of the caller's books with
+// its chapters, bookmarks and highlights; the copies group members got of a shared book go with it
+// (#322). 204, 404 for another user's or an unknown book.
 func (s *studyAPI) handleDeleteBook(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := bookID(w, r)

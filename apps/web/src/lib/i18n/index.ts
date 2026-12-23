@@ -8,7 +8,7 @@
 //   modules are evaluated. Call it in a function, a `$derived`, or markup.
 // - Numbers and dates in `{name}` arguments are pre-formatted with `#lib/i18n/format.ts` helpers; a plural's `#` is
 //   formatted for you.
-import en from './messages/en';
+import type en from './messages/en';
 import { formatMessage, formatParts, type Part } from './message';
 import { DEFAULT_FORMAT_LOCALE, DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, formatLocale, negotiate } from './negotiate';
 
@@ -16,24 +16,33 @@ export type MessageKey = keyof typeof en;
 export type MessageArgs = Readonly<Record<string, string | number>>;
 export type { Part } from './message';
 
-const english: Readonly<Record<string, string>> = en;
-
 /** Development and tests: missing arguments and unknown keys throw, fallbacks warn. Production: never throws. */
 const strict: boolean = import.meta.env.DEV || import.meta.env.MODE === 'test';
 
-let language = DEFAULT_LANGUAGE;
-let messages: Readonly<Record<string, string>> = english;
-let fmtLocale = DEFAULT_FORMAT_LOCALE;
-const warned = new Set<string>();
+type Catalogue = Readonly<Record<string, string>>;
 
 /**
- * Lazily loaded non-English catalogues, one chunk per language: `messages/<lang>/index.ts` merges that language's
- * key-area files (#477). `en` is in the main bundle.
+ * The catalogues, one lazily loaded chunk per language (#477, #592): `messages/<lang>/index.ts` merges that language's
+ * key-area files. In a build each also says how many English keys it lacks (`missing`, scripts/catalogue.mjs): English
+ * is loaded for a language only when it lacks some, as the per-key fallback; a German, Spanish, Croatian, Japanese or Chinese first load does not
+ * download it otherwise.
  */
-const loaders = import.meta.glob<{ default: Readonly<Record<string, string>> }>([
-	'./messages/*/index.ts',
-	'!./messages/en/index.ts'
-]);
+const loaders = import.meta.glob<{ default: Catalogue; missing?: number }>('./messages/*/index.ts');
+
+/**
+ * Outside a production build (the dev server, tests) English is there from the start, so a test may call `t` without
+ * loading a catalogue. A build drops this import (`import.meta.env.PROD` is a constant there; the add-on build marks the
+ * catalogues free of side effects for it). tests/repo/bundleSize.test.ts checks the web build.
+ */
+const eagerEnglish = import.meta.glob<Catalogue>('./messages/en/index.ts', { eager: true, import: 'default' });
+
+/** The English catalogue: the per-key fallback, and the catalogue of `en` (empty until it is loaded in a build). */
+let english: Catalogue = import.meta.env.PROD ? {} : (Object.values(eagerEnglish)[0] ?? {});
+
+let language = DEFAULT_LANGUAGE;
+let messages: Catalogue = english;
+let fmtLocale = DEFAULT_FORMAT_LOCALE;
+const warned = new Set<string>();
 
 function lookup(key: string): string {
 	const own = messages[key];
@@ -100,16 +109,36 @@ export function catalogueLanguage(lang: string): string {
 }
 
 /**
+ * Whether a language's catalogue needs English loaded as its fallback: when it lacks keys (`missing`, written by the
+ * build) and English is not loaded yet. `missing` is undefined where no build plugin counted it (the dev server, the
+ * tests): then English is loaded to be safe.
+ */
+export function needsEnglish(missing: number | undefined, englishLoaded: boolean): boolean {
+	return missing !== 0 && !englishLoaded;
+}
+
+/**
  * Installs the catalogue of a resolved interface language before the app mounts (root `+layout.ts`). A language
- * without a catalogue resolves to en; en needs no request.
+ * without a catalogue resolves to en. English comes along only as the fallback of a language that lacks keys.
  */
 export async function loadCatalogue(lang: string, device: readonly string[] = deviceLanguages()): Promise<void> {
 	const chosen = catalogueLanguage(lang);
-	let next: Readonly<Record<string, string>> = english;
-	if (chosen !== DEFAULT_LANGUAGE) next = (await loaders[`./messages/${chosen}/index.ts`]()).default;
+	const loaded = await loaders[`./messages/${chosen}/index.ts`]();
+	const next = loaded.default;
+	if (chosen === DEFAULT_LANGUAGE) english = next;
+	else if (needsEnglish(loaded.missing, Object.keys(english).length > 0))
+		english = (await loaders[`./messages/${DEFAULT_LANGUAGE}/index.ts`]()).default;
 	language = chosen;
 	messages = next;
 	fmtLocale = formatLocale(chosen, device);
+}
+
+/**
+ * The languages whose catalogues this page loaded: the active one, and English when it came along as the fallback. The
+ * service worker precaches only these (lib/pwa/sw/shellLanguages.ts).
+ */
+export function loadedCatalogueLanguages(): string[] {
+	return language !== DEFAULT_LANGUAGE && Object.keys(english).length > 0 ? [language, DEFAULT_LANGUAGE] : [language];
 }
 
 /** Tests and the pseudo-locale harness: installs a catalogue directly. */

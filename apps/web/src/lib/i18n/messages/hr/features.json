@@ -1,0 +1,22 @@
+{
+	"features.ai.switchedOff": "AI značajke su isključene",
+	"features.ai.title": "AI značajke",
+	"features.courses.switchedOff": "Tečajevi su isključeni",
+	"features.courses.title": "Tečajevi",
+	"features.flashcards.switchedOff": "Kartice su isključene",
+	"features.flashcards.title": "Špilovi",
+	"features.grammar.switchedOff": "Gramatika je isključena",
+	"features.grammar.title": "Gramatika",
+	"features.journal.switchedOff": "Dnevnik je isključen",
+	"features.journal.title": "Dnevnik",
+	"features.practice.switchedOff": "Vježbanje je isključeno",
+	"features.practice.title": "Vježbanje",
+	"features.reader.switchedOff": "Čitač je isključen",
+	"features.reader.title": "Čitač",
+	"features.scripts.switchedOff": "Vježbanje pisama je isključeno",
+	"features.scripts.title": "Pisma",
+	"features.stats.switchedOff": "Statistika je isključena",
+	"features.stats.title": "Statistika",
+	"features.switchedOff.loadFailed": "Nije moguće učitati tvoje postavke. Ponovno učitaj stranicu da pokušaš opet.",
+	"features.switchedOff.text": "Ovo je isključeno samo za tebe. Ponovno ga uključi u „<link>Postavke → Značajke</link>“."
+}

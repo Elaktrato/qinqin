@@ -3,6 +3,7 @@ package lookup
 import (
 	"context"
 
+	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
 )
 
@@ -38,3 +39,29 @@ func LoadNames(ctx context.Context, s Service, ids []int64) (map[int64]string, e
 	names := map[int64]string{}
 	return names, s.loadNames(ctx, names, ids)
 }
+
+// WordProbe is a word-mode probe as a test sees it.
+type WordProbe struct {
+	Term    string
+	Length  int
+	Reasons []string
+	Part    bool
+	Folded  bool
+}
+
+// WordProbes builds the word-mode probes of window in language with rules
+// (whole only when the profile reads no compounds), adds the clitic
+// pronouns (cliticProbes, no index) and reports them with the Deinflect work.
+func WordProbes(language string, rules *lemma.Table, window string) ([]WordProbe, int) {
+	l := Lang{Code: language, Rules: rules}
+	ps, work := buildWordProbes(l.Rules, []rune(window), MaxWindowWork+MaxCompoundWork, !lang.ProfileOf(language).Compounds)
+	ps = cliticProbes(l, []rune(window), ps, nil)
+	out := make([]WordProbe, len(ps))
+	for i, p := range ps {
+		out[i] = WordProbe{Term: p.term, Length: p.length, Reasons: p.reasons, Part: p.part, Folded: p.folded}
+	}
+	return out, work
+}
+
+// SetOlderLeft sets how many more distinct words c lets olderParts read.
+func SetOlderLeft(c *Cache, n int) { c.olderLeft = n }

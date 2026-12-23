@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { formatBytes } from '#lib/i18n/format.ts';
 import {
 	ADMIN_GROUPS,
 	ADMIN_SECTIONS,
@@ -9,7 +10,6 @@ import {
 	adminUserHref,
 	parseAdminSection
 } from './sections';
-import { formatSize } from './storageView';
 
 describe('admin sections (#367)', () => {
 	it('opens the home without a section, and for an unknown one', () => {
@@ -54,7 +54,15 @@ describe('admin sections (#367)', () => {
 			'updates',
 			'health'
 		]);
-		expect(ADMIN_GROUPS[2].tiles).toEqual(['defaults', 'storage', 'reports', 'announcements', 'inactivity']);
+		expect(ADMIN_GROUPS[2].tiles).toEqual([
+			'defaults',
+			'storage',
+			'reports',
+			'problems',
+			'announcements',
+			'inactivity',
+			'branding'
+		]);
 	});
 
 	it('gives tiles their badges from the server totals only', () => {
@@ -62,6 +70,7 @@ describe('admin sections (#367)', () => {
 			people: 14,
 			waitingSignUps: 2,
 			openReports: 0,
+			newProblems: 3,
 			healthToCheck: 1,
 			storageBytes: 2048
 		});
@@ -70,8 +79,10 @@ describe('admin sections (#367)', () => {
 		expect(tile('signups').badge).toBe('2');
 		expect(tile('signups').badgeLabel).toMatch(/2/);
 		expect(tile('reports').badge).toBeUndefined();
+		expect(tile('problems').badge).toBe('3');
+		expect(tile('problems').badgeLabel).toBe('3 new problem reports');
 		expect(tile('health').badge).toBe('1');
-		expect(tile('storage').badge).toBe(formatSize(2048));
+		expect(tile('storage').badge).toBe(formatBytes(2048));
 		expect(tile('packs').href).toBe('/settings?tab=admin&section=packs');
 		expect(tile('languages').href).toBe('/settings?tab=admin&section=languages');
 		expect(tile('ai').href).toBe('/settings?tab=admin&section=ai');

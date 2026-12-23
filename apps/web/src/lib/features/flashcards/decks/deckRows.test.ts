@@ -4,7 +4,7 @@ import type { EntryBase } from '#lib/api/types.ts';
 import type { Schedule } from '#lib/studycore/scheduler.ts';
 import type { StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 import { PAGE_SIZE, deckRows, filterRows, rowDue, visibleCount, wordSuspended, type RowQuery } from './deckRows';
-import type { ScheduleIndex } from './deckStats';
+import type { ScheduleIndex } from '#lib/studycore/scheduler.ts';
 import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-03-10T12:00:00.000Z');

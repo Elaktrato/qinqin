@@ -50,6 +50,9 @@ Round order (fixed): `workspaces`, `features`, `rows`, `cards`, `decks`, `deckSe
 - `more` is false exactly when no row of the round remains (the server looks ahead), so only a round
   without rows ends on an empty page. Then `next` is null and `cursor` is set: `until − 30 s`, so a row
   stamped before a slow commit comes next round (rows of the last 30 s may arrive twice: upsert by key).
+  A write that can run longer than that (an Anki import, a restore; `server/internal/writehold`, #806) holds its
+  start while it runs: a round that begins meanwhile sets its cursor 30 s before the start of the caller's oldest
+  such write instead, so those rows come next round too (and more rows arrive twice). The wire does not change.
 - A row rewritten during a round gets a stamp `>= until`: it is not shipped twice in one round and comes in
   the next one. A client that reads only from-scratch rounds and drops the cursor (the web study read) can
   therefore miss a row edited while its multi-page round runs, if the row's old stamp sorted onto a page not
@@ -179,6 +182,10 @@ the wrong scope (`keyed/families.json`), is refused alone (`dataRefused`); a typ
 travel as typed collections only (`study/README.md`). Keyed rows and typed rows are last-write-wins on the edit
 time (`docs/contracts/study/README.md`); a typed row equal to the stored one
 counts `dataAccepted` without a write.
+
+The push applies in one transaction (#587): an error while applying it (a 409 `study_row_unreadable`, or a 500)
+applies nothing, so a client that sends the same push again never finds half of it applied. Clients need no change:
+they already keep a push queued until it succeeds.
 
 ### Version-checked push (`push-versions.json`, contract 159, #455)
 

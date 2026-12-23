@@ -1,7 +1,8 @@
 # Reader display (issues #78, #68)
 
 Rules every client implements identically. Fixtures: `{"version":1,"rule":"reader/<name>",...}`.
-Reader only: entry pages, flashcards and study cards always show readings.
+Reader only: entry pages, flashcards and study cards always show readings (Russian: the word with its stress marks,
+"Stress" below).
 
 ## Settings (`display-settings.json`)
 
@@ -14,13 +15,16 @@ updates are fine):
 ```
 
 Parsing is per field; an invalid or missing field takes its default: `bookRuby` boolean (default: the
-client's old local furigana pref, else true), `readings` `never|always|smart` (default `never`),
+client's old local furigana pref, else true), `readings` `never|always|smart` (default `never`; `always` in a
+language whose reading is written in the word, Russian stress: plan ruling 8.4, #719; a case's optional `language`),
 `smartThreshold` a number rounded and clamped to 10..100 (default 80), `rubyScale` snapped to the nearest
 of 0.45, 0.55, 0.65, 0.75 (default 0.55), `font` `default|sans|serif|kai` (default `default`), `highlightWords` boolean (default `false`), `saveSentences` boolean (default `false`, the automatic mode of
 "Saved sentences" below). A client
 writing the object keeps every key it does not know. `default` means the app-wide hanzi font (the `appearance` row's
 `hanziFont`, docs/contracts/themes/README.md); `sans`, `serif` and `kai` override it in the reader. Each face is an
-installed font pack's (docs/contracts/fonts/README.md, "Choosing a face") or else the platform's system fonts.
+installed font pack's (docs/contracts/fonts/README.md, "Choosing a face") or else the platform's system fonts. In a
+Russian book (#713) `default` is the Cyrillic sans of Russian study text, `sans` the same, and `serif` and `kai` the
+Cyrillic serif (docs/contracts/fonts/README.md, "Cyrillic faces"); the fixture's `fontStacks.langs` holds `ru`.
 
 ## Generated readings
 
@@ -96,8 +100,8 @@ highlight no state is drawn. The text and its offsets are unchanged.
 ## Coverage (`coverage.json`)
 
 - **Token**: a match whose surface holds at least one word character: Han, `々`, `〆` (zh); also hiragana
-  and katakana, but not the lone `ー` (ja). Punctuation, digits (ASCII or full width), Latin and symbols
-  never form tokens; Han numerals do.
+  and katakana, but not the lone `ー` (ja); in any other language (German) a letter of any script. Punctuation,
+  digits (ASCII or full width) and symbols never form tokens, nor does Latin in zh and ja; Han numerals do.
 - A **function word** (`function: true`, `segment/README.md`) is not a token, and its characters are covered, so
   not unmatched either.
 - **Type**: the first candidate's entry id (inflected forms share their lemma's entry).
@@ -120,7 +124,7 @@ card of the word. A word is studied when the workspace has a live `vocab` card o
 - **Normalised text** (`normalize`, `whitespace`): every run of the listed whitespace characters becomes one space and
   the ends are trimmed; nothing else is folded (punctuation, width, case). Clients post the normalised text.
 - **The same sentence** (`same`): the first sentence of the entry the learner sees (`GET /api/entries/{id}`:
-  pack sentences, then their own, AI examples included) whose normalised text is equal. The server applies the same
+  their own, AI examples included, then pack sentences) whose normalised text is equal. The server applies the same
   rule: `POST /api/entries/{id}/sentences` answers **200 with the existing sentence** when there is one, else stores
   the text (201).
 - **The plan** (`plan`), from the entry's sentences and the workspace's cards: `none` (a character, no sentence, or
@@ -140,8 +144,9 @@ card of the word. A word is studied when the workspace has a live `vocab` card o
   action).
 - **Removal** (`remove`): `DELETE /api/entries/{id}/sentences/{sentenceId}` deletes any own sentence (a tombstone);
   `?reason=` is for AI examples only (400 on another own sentence); pack sentences and other users' are 404. A
-  client then tombstones the `sentence` cards of that sentence (every row with that `cardKey`) in each workspace of
-  the entry's language; their reviews stay in the log. A removed sentence is not remembered: meeting it again saves it
+  client then tombstones the `read` cards of that sentence and the `sentence` cards pinned to it (every row with that
+  `cardKey`) in each workspace of the entry's language; their reviews stay in the log. The word's first `sentence`
+  card rotates (`cards/README.md`, "Word salad") and stays: the sentence just leaves its rotation. A removed sentence is not remembered: meeting it again saves it
   again.
 
 ## Real-app check (#68, 2026-11-16, API only)

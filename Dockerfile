@@ -5,7 +5,7 @@
 
 # Web: the SvelteKit SPA. adapter-static emits build/index.html plus hashed
 # assets; the Go builder embeds that directory into the binary.
-FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS web
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web
 WORKDIR /src/apps/web
 COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci
@@ -18,11 +18,14 @@ COPY scripts/prepare-strokes-pack.mjs /src/scripts/
 COPY apps/web/static/ARPHICPL.TXT ./static/ARPHICPL.TXT
 RUN node /src/scripts/prepare-strokes-pack.mjs --out /out/strokes/hanzi-writer-strokes
 COPY apps/web/ ./
-RUN npm run build
+# The commit names the build (build-id.js): the context has no .git, so without it the app reports `nogit` as its
+# version (problem reports, the service worker's cache name).
+ARG COMMIT=
+RUN QINQIN_COMMIT="${COMMIT}" npm run build
 
 # Builder: Go >= 1.27.5 is required (server/go.mod). Pure Go, no CGO,
 # so the binary is static.
-FROM golang:1.27-alpine3.25@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS build
+FROM golang:1.27-alpine3.25@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
@@ -51,11 +54,32 @@ RUN GOBIN=/tmp/tools go install "github.com/google/go-licenses/v2@${GO_LICENSES_
     && mkdir -p /out/licenses/std && cp "$(go env GOROOT)/LICENSE" /out/licenses/std/LICENSE \
     && rm -rf /tmp/tools
 
+# Data: the remote packs (#421), the large bundled packs that are not in git (the dictionaries, the example sentences,
+# the Jiten frequency list, the pitch accents and the KanjiVG parts). plugins/data/remote-packs.tsv pins each as a zip
+# on a `data-*` release by size and SHA-256; server/tools/datapacks downloads them, refuses any zip that differs from
+# its pin and unpacks them into /out/packs, which the runtime stage puts beside the committed packs, so the image still
+# seeds offline. The tool imports nothing outside Go's standard library and qinqin's internal/seedchoice (itself
+# standard library only), so no module is downloaded. About 43 MB.
+# --build-arg DATA_LANGUAGES=zh,ja (study languages) and DATA_MEANINGS=de (meaning languages besides English) download
+# only those languages' packs, and the image then installs exactly those at its first start (QINQIN_DATA_LANGUAGES
+# and QINQIN_DATA_MEANINGS below), without asking the first administrator. Empty (the default): every pack, and the
+# first administrator picks the languages in Setup.
+FROM golang:1.27-alpine3.25@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS data
+ARG DATA_LANGUAGES=
+ARG DATA_MEANINGS=
+WORKDIR /src/server
+COPY server/go.mod server/go.sum ./
+COPY server/tools/datapacks ./tools/datapacks
+COPY server/internal/seedchoice ./internal/seedchoice
+COPY plugins/data/remote-packs.tsv /src/plugins/data/remote-packs.tsv
+RUN go run ./tools/datapacks fetch --root /src --packs /out/packs --languages "$DATA_LANGUAGES" --meanings "$DATA_MEANINGS" \
+    && rm -rf /out/packs/.fetched
+
 # Audio: the Kanji alive example-word pack (CC BY 4.0, about 69 MB), fetched
 # and built here rather than committed (see docs/sources.md, "Audio").
 # --build-arg WITH_AUDIO=0 skips the download; /out then stays empty, so the
 # runtime stage always has an /opt/qinqin/audio root for `qinqin seed`.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS audio
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS audio
 ARG WITH_AUDIO=1
 # Optional overrides of the pins in scripts/fetch-audio-kanjialive.sh (empty =
 # the script's own value); a new upstream snapshot needs them, or a mirror.
@@ -78,7 +102,7 @@ RUN mkdir -p /out && if [ "$WITH_AUDIO" = "1" ]; then sh /src/scripts/fetch-audi
 # are kept. They are shipped as separate packs next to the binary, never compiled
 # into it or into the web build (docs/sources.md, "Pictures"). --build-arg
 # WITH_IMAGES=0 skips the download; /out then stays empty.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS images
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS images
 ARG WITH_IMAGES=1
 RUN apk add --no-cache unzip nodejs ca-certificates
 COPY scripts/images-lib.mjs scripts/images-io.mjs scripts/prepare-images-pack.mjs /src/scripts/
@@ -93,7 +117,7 @@ RUN mkdir -p /out && if [ "$WITH_IMAGES" = "1" ]; then \
 # is shipped as a separate data pack next to the binary, never compiled into it or into
 # the web build (docs/sources.md, "Stroke-order data"). --build-arg WITH_KANJIVG=0 skips
 # the download; /out then stays empty.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS kanjivg
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS kanjivg
 ARG WITH_KANJIVG=1
 RUN apk add --no-cache bash git nodejs ca-certificates
 COPY scripts/fetch-kanjivg-strokes.sh scripts/prepare-kanjivg-strokes.mjs /src/scripts/
@@ -104,7 +128,7 @@ RUN mkdir -p /out && if [ "$WITH_KANJIVG" = "1" ]; then bash /src/scripts/fetch-
 # fetches it (3.0 MB, Apache-2.0) from tessdata at the tag Alpine builds its
 # other models from, pinned by commit and SHA-256 (scripts/fetch-tessdata-vert.sh).
 # It follows WITH_OCR: with WITH_OCR=0 nothing is downloaded and /out stays empty.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS tessdata
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS tessdata
 ARG WITH_OCR=1
 RUN apk add --no-cache curl ca-certificates
 COPY scripts/fetch-tessdata-vert.sh /src/scripts/
@@ -120,7 +144,7 @@ RUN mkdir -p /out && if [ "$WITH_OCR" = "1" ]; then sh /src/scripts/fetch-tessda
 # speech-engine/licences/alpine, utf8_range's MIT text among them; abseil-cpp's is the Apache-2.0 text; the notices of
 # the code protobuf bundles also come from Alpine's own `protoc --notices`). --build-arg WITH_SPEECH=0 skips the build; /out then
 # stays empty.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS speech
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS speech
 ARG WITH_SPEECH=1
 WORKDIR /src/speech-engine
 COPY speech-engine/ ./
@@ -138,7 +162,7 @@ RUN mkdir -p /out && if [ "$WITH_SPEECH" = "1" ]; then \
     fi
 
 # Runtime: alpine, not scratch — the compose healthcheck needs busybox wget.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 # The runtime takes the Alpine security fixes released since the pinned base digest was built (#327); the
 # digest itself moves through Dependabot.
 RUN apk upgrade --no-cache
@@ -162,7 +186,8 @@ RUN --mount=type=bind,from=tessdata,source=/out,target=/tmp/tessdata-vert \
       && [ -n "$dir" ] && [ -d "$dir" ] \
       && cp /tmp/tessdata-vert/jpn_vert.traineddata "$dir/" \
       && mkdir -p /usr/share/licenses/tessdata-jpn_vert && cp /tmp/tessdata-vert/LICENSE /usr/share/licenses/tessdata-jpn_vert/ \
-      && tesseract --list-langs 2>&1 | grep -qx jpn_vert; \
+      && tesseract --list-langs 2>&1 | grep -qx jpn_vert \
+      && chmod 0711 "$(command -v tesseract)"; \
     fi
 # The speech engine for the natural voice (Kokoro speech packs): Alpine's onnxruntime (MIT; with abseil-cpp,
 # Apache-2.0, protobuf and re2, BSD-3-Clause; libgcc, libstdc++ and icu come with Tesseract already) and the
@@ -175,22 +200,26 @@ ARG WITH_SPEECH=1
 RUN --mount=type=bind,from=speech,source=/out,target=/tmp/speech \
     if [ "$WITH_SPEECH" = "1" ]; then \
       apk add --no-cache onnxruntime \
-      && install -D -m 0755 /tmp/speech/qinqin-speech /usr/libexec/qinqin/qinqin-speech \
+      && install -D -m 0711 /tmp/speech/qinqin-speech /usr/libexec/qinqin/qinqin-speech \
       && mkdir -p /usr/share/licenses/qinqin-speech && cp -R /tmp/speech/licenses/. /usr/share/licenses/qinqin-speech/ \
       && /usr/libexec/qinqin/qinqin-speech --version | grep -q '"ortVersion":"1\.30\.'; \
     fi
 COPY --from=build /out/qinqin /usr/local/bin/qinqin
 COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
-# The bundled seed packs (CC-CEDICT, Unihan, JMdict, KANJIDIC2, the Jiten
+# The bundled seed packs, the committed ones from plugins/data and the remote packs from the data stage (#421)
+# (CC-CEDICT, Unihan, JMdict, KANJIDIC2, the Jiten
 # frequency list, the HSK 3.0 character and word level lists, the
 # approximate JLPT kanji level list, the KanjiVG component index
 # (kanjivg-components, CC BY-SA 3.0, about 190 KB), the UniDic pitch accents
 # (unidic-pitch, BSD 3-clause, about 1.4 MB), the Chinese and
-# Japanese grammar packs zh-grammar and ja-grammar, the Chinese and Japanese courses zh-course and ja-course,
-# the Latin reading fonts atkinson-hyperlegible and opendyslexic (about 540 KB; serve installs them when absent),
+# Japanese grammar packs zh-grammar and ja-grammar, the German grammar in Croatian de-grammar-hr, the Russian grammar ru-grammar (English) and ru-grammar-de (German), the European Portuguese grammar pt-grammar (English) and pt-grammar-de (German), the Chinese, Japanese and Russian courses zh-course, ja-course and ru-course,
+# the Latin reading fonts atkinson-hyperlegible and opendyslexic (about 540 KB), the Cyrillic fonts pt-sans,
+# pt-serif and marck-script (about 740 KB, #713) and the IPA font noto-sans-ipa (about 230 KB, #739; serve installs
+# all six when absent),
 # and the demo pack es-demo), so a fresh stack installs them
-# offline: the first `serve` seeds everything but the demo
-# (QINQIN_AUTO_SEED=0 turns that off); the demo, and a refresh after an image update, come from
+# offline: the first administrator picks the languages in Setup and the server installs their packs, the demo left
+# out (QINQIN_SEED_LANGUAGES decides without asking; QINQIN_AUTO_SEED=0 turns that off); the demo, and a refresh after
+# an image update, come from
 #   docker compose exec qinqin qinqin seed
 # The samples in plugins/samples (dictionaries and level packs) are not
 # shipped. Packs on the
@@ -199,6 +228,8 @@ COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
 # how the optional JLPT vocabulary pack (not bundled, licence chain
 # unverified) is installed.
 COPY plugins/data /opt/qinqin/packs
+# The remote packs (#421), downloaded and checked in the data stage, into the same root.
+COPY --from=data /out/packs /opt/qinqin/packs
 # The Kanji alive audio pack, when built with WITH_AUDIO=1 (the default); an
 # empty directory otherwise.
 COPY --from=audio /out /opt/qinqin/audio
@@ -213,10 +244,32 @@ COPY --from=images /out /opt/qinqin/images
 # The Japanese stroke-order pack (CC BY-SA 3.0, about 7 MB), when built with WITH_KANJIVG=1
 # (the default); its own root, after the Hanzi Writer pack.
 COPY --from=kanjivg /out /opt/qinqin/kanjivg
+# The server's user (#574). The container starts as root only so that the binary can hand the data directory (and
+# a local backup directory and the host agent's shared directory) to this user where root still owns them, an install
+# from before #574; then every command drops to it for good before it does anything else
+# (server/cmd/qinqin/runas.go). A container started as another user (`user:`) is left as it is; an empty
+# QINQIN_RUN_AS keeps root (rootless Docker and Podman want that: their root is the host user). /data belongs to the user already, so a new volume starts out right.
+# The helpers' user: before the drop, `serve` starts a launcher as this user, which runs Tesseract and the speech
+# engine for the server (server/cmd/qinqin/helper.go), so a photo or a text that exploits one lands where /data and the
+# server's process are out of reach; the speech engine gets its pack's files as descriptors the server opened. The
+# tesseract and qinqin-speech binaries are 0711 (above): a process running a binary its user cannot read is not
+# dumpable, so one run cannot attach to another. An empty QINQIN_HELPER_AS runs the helpers as the server's user.
+RUN addgroup -S -g 10001 qinqin \
+    && adduser -S -D -H -u 10001 -G qinqin -h /data -s /sbin/nologin qinqin \
+    && addgroup -S -g 10002 qinqin-helper \
+    && adduser -S -D -H -u 10002 -G qinqin-helper -h / -s /sbin/nologin qinqin-helper \
+    && mkdir -p /data && chown 10001:10001 /data && chmod 0700 /data
+ENV QINQIN_RUN_AS=10001:10001 QINQIN_HELPER_AS=10002:10002
 # Forwarded client addresses are not believed unless set (#424): the same default
 # as docker-compose.yml, also for `docker run` and other orchestrators.
 ENV QINQIN_TRUSTED_PROXIES=none
 ENV QINQIN_DATA=/data QINQIN_PACKS=/opt/qinqin/packs,/opt/qinqin/audio,/opt/qinqin/strokes,/opt/qinqin/images,/opt/qinqin/kanjivg
+# The languages the image was built with (DATA_LANGUAGES, DATA_MEANINGS above; empty: every language, and the first
+# administrator picks them in Setup). They stand in for QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS while those are
+# empty (the compose file passes them empty when unset).
+ARG DATA_LANGUAGES=
+ARG DATA_MEANINGS=
+ENV QINQIN_DATA_LANGUAGES=$DATA_LANGUAGES QINQIN_DATA_MEANINGS=$DATA_MEANINGS
 VOLUME /data
 EXPOSE 8080
 ENTRYPOINT ["qinqin"]

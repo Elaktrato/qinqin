@@ -11,7 +11,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `bad_credentials` | 401 | Wrong username or password at sign-in (anonymous step, not a lost session). |
 | `forbidden` | 403 | The route needs an administrator, or (on a group's group-admin routes, #313) a group admin of that group; a plain member of the group gets it, anyone outside the group gets not_found. |
 | `registration_closed` | 403 | Registration is closed: only an administrator creates accounts (the instance already has users and the mode is closed). |
-| `account_pending` | 403 | Sign-in with the right password of a sign-up that waits for an administrator's approval (#321, registrations.json): no session. Only after the right password; a wrong one is bad_credentials. |
+| `account_pending` | 403 | Sign-in with the right password of a sign-up that waits for an administrator's approval (#321, registrations.json): no session. Only after the right password; a wrong one is bad_credentials. Also POST /api/auth/oidc/complete for a provider account whose sign-up waits (#379, oidc.json), the first time and after. |
 | `queue_full` | 503 | Registration in the approval mode: 200 sign-ups already wait for approval (#321). Try again later. |
 | `invalid_message` | 422 | An administrator's message in a registration decision is longer than 500 characters or has control characters other than line breaks and tabs (#321). |
 | `invite_invalid` | 403 | The invite link is unknown, expired, used up or revoked (one code and one body for all four, so a guesser learns nothing). |
@@ -62,6 +62,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `invalid_provider` | 422 | A sign-in provider's settings are not valid; field names the slug, name, issuer (https without query or fragment; it cannot change), clientId or scopes. |
 | `provider_slug_taken` | 409 | Another sign-in provider already uses this short name. |
 | `provider_discovery_failed` | 422 | Saving an enabled provider: its issuer could not be discovered over HTTPS with the same issuer, an HTTPS token endpoint and keys, and S256 PKCE when it lists methods; reason is a word (issuer_mismatch, insecure, blocked, timeout, document, no_pkce, failed). Save it disabled to keep the settings. |
+| `oidc_provider_disabled` | 409 | Approving a sign-up through a sign-in provider that is turned off now (#379, registrations.json): the account could not sign in. Turn the provider on again, or deny the sign-up. |
 | `provider_has_links` | 409 | A sign-in provider with linked accounts cannot be deleted (links counts them); disable it instead. |
 | `confirmation_invalid` | 403 | The passkeyConfirmation or providerConfirmation (#337) of a sensitive action is unknown, expired (5 minutes), already used, or from another session or user. Confirm again. |
 | `email_login_unavailable` | 409 | Sign-in by emailed code is switched off (or the server has no mail): use the password. |
@@ -73,6 +74,8 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |
 | `group_locked` | 409 | A member tried to leave a locked group (#313); a group admin unlocks it or removes them. |
 | `invalid_inactivity_policy` | 422 | The inactive account policy (#341) breaks a rule; the body carries rule: warn_range, disable_range, delete_range, no_action, order or groups (docs/contracts/inactivity/policy.json). |
+| `reader_key_invalid` | 401 | The problem reports' reader routes got no reader key, or one the server does not hold (revoked, mistyped, or its maker is no longer an active administrator). Never a session's error: the web app does not call these routes (docs/contracts/problem-reports/). |
+| `problem_report_limit` | 409 | A person has 20 problem reports waiting as new, the server keeps 5,000 reports, or it holds 5 reader keys (docs/contracts/problem-reports/). |
 | `announcement_limit` | 409 | Announcements (#320): the server keeps 200 announcements and each group 50; delete old ones first. |
 | `last_group_admin` | 409 | The group's last group admin tried to leave (#313); the server admin names another group admin first. |
 | `permission_denied` | 403 | The caller's groups do not allow this (#319, group-permissions/keys.json): a group denies the permission, or no group allows it and the server default is off. The body carries permission (the key). Answered before the body is read on a wholly gated route; anonymous callers still get unauthorized. |
@@ -86,6 +89,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `account_disabled` | 403 | Right password, but an administrator disabled the account. |
 | `password_change_required` | 403 | The session must choose a new password before anything else; the token stays valid. |
 | `mfa_enrollment_required` | 403 | The session must enrol a second factor before anything else; the token stays valid. |
+| `terms_acceptance_required` | 403 | The server requires its terms of use and the account has not accepted the current version (#339, branding/): only GET /api/auth/me, POST /api/account/terms, the session cookie and sign-out work until it does; the token stays valid. |
 | `wrong_password` | 403 | The re-entered current password is wrong. 403, never 401, so the client keeps its token. |
 | `current_password_required` | 403 | The current password was not sent but this session must give it (everything except the session born from the temporary-password login). Refused before any attempt is counted; show the field. |
 | `export_running` | 409 | An export of the user's data is already streaming (backup contract), or one of the user's card exports (export contract, #141). Try again when it has finished. |
@@ -153,6 +157,8 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `key_undecryptable` | 409 | AI routes: the stored key was sealed with another QINQIN_SECRET and cannot be read; enter it again. |
 | `in_flight` | 409 | AI routes: another AI request of this user is still running. |
 | `no_speech` | 409 | POST /api/ai/speech: the chosen provider has no speech output (#301). Use the device voice or choose OpenAI or Google Gemini. |
+| `no_hearing` | 409 | GET and POST /api/hearing, POST /api/hearing/transcribe and /api/hearing/subtitles: none of the providers the person may use can transcribe speech (#430): no OpenAI or Google Gemini key, and no custom endpoint with a transcription model. The page offers the on-device feedback only. |
+| `no_hearing_server` | 409 | GET and POST /api/hearing, POST /api/hearing/transcribe and /api/hearing/subtitles: as no_hearing, for a person whose groups do not allow their own AI keys (#430): the server's provider cannot transcribe speech, so the page points to the administrator. |
 | `no_vision` | 409 | POST /api/journal/photos/{id}/transcribe: the active model cannot read photos; the message names model and provider. Offer offline reading. |
 | `unknown_provider` | 404 | AI routes: no provider with that id. |
 | `invalid_model` | 422 | The model id is empty or not letters, digits and . _ : / @ - (at most 200 characters). |
@@ -168,10 +174,13 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `bad_reply` | 422 | The AI answer could not be parsed. |
 | `too_long` | 413 | Journal review: the text is longer than 5,000 characters. Conversation partner and follow-up questions: the message or question is over its limit. Comprehension questions: the passage is over 6,000 code points, or the answer judged over 300. |
 | `empty` | 422 | Journal review or ideas: there is no text to work with. Conversation partner and follow-up questions: the message or question is blank. Comprehension questions: the passage, or the answer judged, is blank. |
-| `photo_too_large` | 413 | POST /api/journal/photos: the photo is larger than 10 MB. POST /api/account/avatar: the picture is larger than 5 MB. |
-| `unsupported_image` | 415 | POST /api/journal/photos and POST /api/account/avatar: not a JPEG, PNG or WebP image (judged by the content; SVG and GIF are not). |
-| `animated_image` | 415 | POST /api/account/avatar: an animated picture (APNG or animated WebP); only still pictures can be a profile picture. |
-| `image_too_large` | 422 | POST /api/journal/photos and POST /api/recognize: the picture has more than 25 megapixels or more than 100 MiB decoded (a 16-bit picture of more than 12.5 megapixels). POST /api/account/avatar: more than 25 megapixels, more than 8192 pixels a side or more than 100 MiB decoded (a 16-bit picture of more than 12.5 megapixels). |
+| `photo_too_large` | 413 | POST /api/journal/photos: the photo is larger than 10 MB. POST /api/account/avatar and POST /api/admin/branding/logo: the picture is larger than 5 MB. |
+| `unsupported_image` | 415 | POST /api/journal/photos, POST /api/account/avatar and POST /api/admin/branding/logo: not a JPEG, PNG or WebP image (judged by the content; SVG and GIF are not). |
+| `unsupported_audio` | 415 | POST /api/hearing, /api/hearing/transcribe and /api/hearing/subtitles: not a 16 kHz mono 16-bit PCM WAV (judged by the content, #430). |
+| `recording_too_long` | 413 | POST /api/hearing: the recording is longer than 15 seconds or larger than 481,024 bytes; POST /api/hearing/transcribe: longer than 60 seconds or larger than 1,921,024 bytes; POST /api/hearing/subtitles: longer than 30 seconds or larger than 961,024 bytes (#430). |
+| `recording_too_short` | 422 | POST /api/hearing, /api/hearing/transcribe and /api/hearing/subtitles: the recording is shorter than 0.3 seconds (#430). |
+| `animated_image` | 415 | POST /api/account/avatar and POST /api/admin/branding/logo: an animated picture (APNG or animated WebP); only still pictures can be a profile picture or a logo. |
+| `image_too_large` | 422 | POST /api/journal/photos and POST /api/recognize: the picture has more than 25 megapixels or more than 100 MiB decoded (a 16-bit picture of more than 12.5 megapixels). POST /api/account/avatar and POST /api/admin/branding/logo: more than 25 megapixels, more than 8192 pixels a side or more than 100 MiB decoded (a 16-bit picture of more than 12.5 megapixels). |
 | `conversation_full` | 409 | Journal conversation partner: the conversation holds the maximum of 50 messages; save it or start a new one. |
 | `wrong_language` | 422 | Journal conversation partner: the AI's reply was not (mostly) in the workspace language; nothing was stored, send again. |
 | `examples_full` | 409 | AI example sentences: the word has the maximum of 10 kept AI examples; delete one first. |
@@ -182,6 +191,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `annotation_not_found` | 404 | Journal follow-up questions: the correction is not in the entry's review or the conversation. |
 | `conversation_limit` | 409 | Journal conversation partner: 20 conversations are open in the workspace already; save or discard one first. |
 | `too_many_photos` | 409 | Journal photos: 10 photo drafts are open already; finish or discard one first. |
+| `budget_exhausted` | 429 | AI routes with the server's key (#342, ai-server/README.md): the person's monthly AI budget, or the server's monthly total, is used up; the answer adds scope (person or total), key (calls or tokens), used and limit (person only) and resetsAt (the start of the next month, UTC), and Retry-After counts the seconds to it. Never retry automatically. |
 | `quota_exceeded` | 413 | Uploads (#317): the upload does not fit the user's storage quota; the answer adds category, usedBytes and limitBytes (storage/quotas.json). Also a stage error code: a personal restore's books do not fit the books quota. |
 | `ocr_unavailable` | 409 | Journal photos: offline reading (OCR) is not installed on this server. |
 | `ocr_language_missing` | 409 | Journal photos: offline reading has no model for the entry's language; the message names it. |
@@ -211,7 +221,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `speech_busy` | 503 | POST /api/speech: the speech queue is full or the request waited too long; Retry-After: 5. The client uses its next voice and skips the natural voice until then. |
 | `speech_failed` | 502 | POST /api/speech: the speech engine failed (a crash, a timeout, or silence or invalid output twice). The client uses its next voice. |
 | `speech_clip_gone` | 404 | GET /api/speech/clips/{key}.wav: the clip was evicted from the cache. Ask for it again with POST /api/speech (once). |
-| `import_busy` | 429 | A library import from a source, or a text import fetching a web page (POST /api/library/import kind url), is already running for this user; wait for it to finish. |
+| `import_busy` | 429 | Another library import of this user is already running (a source import, a text import of any kind (POST /api/library/import), a feed read or import, or an epub upload (POST /api/library/upload)); wait for it to finish. |
 | `theme_invalid` | 400 | Your themes (#311): the theme, or the imported theme file, breaks the theme-file rules (docs/contracts/themes/README.md, Validation) or its id does not start with own-; the body adds code and path of the first problem (a file that is not JSON text answers without them). |
 | `theme_contrast` | 422 | Your themes (#311): a text check of the theme is below 4.5:1, so it is not saved; the body adds checks (every review check) and blocking (the failing text checks). |
 | `theme_limit` | 409 | Your themes (#311): the account already keeps 32 themes; delete one first. |
@@ -221,8 +231,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `import_unsupported` | 415 | POST /api/library/import: not a text, epub or subtitle file (a binary file), or the web page has a content type the import does not read (library/import.json). |
 | `import_encoding` | 422 | POST /api/library/import: the text file is in no encoding the server recognises (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5); save it as UTF-8. |
 | `import_empty` | 422 | POST /api/library/import: the text, subtitles or page hold no Chinese or Japanese text (no Han, no kana). |
-| `url_blocked` | 422 | POST /api/library/import kind url: the address is not an absolute http(s) URL without login, or it (or a redirect) points at an address the network guard refuses: link-local, metadata, unspecified or multicast always, private ones unless QINQIN_IMPORT_ALLOW_PRIVATE is set. |
-| `fetch_failed` | 502 | POST /api/library/import kind url: the page could not be fetched (no answer, more than 20 seconds, more than 5 redirects, or a status other than 2xx). The message never carries the address. |
+| `url_blocked` | 422 | POST /api/library/import kind url, POST /api/library/feeds/read and /import: the address is not an absolute http(s) URL without login, or it (or a redirect) points at an address the network guard refuses: link-local, metadata, unspecified or multicast always, private ones unless QINQIN_IMPORT_ALLOW_PRIVATE is set. |
+| `fetch_failed` | 502 | POST /api/library/import kind url, POST /api/library/feeds/read and /import: the page or feed could not be fetched (no answer, more than 20 seconds, more than 5 redirects, or a status other than 2xx). The message never carries the address. |
+| `feed_unreadable` | 422 | POST /api/library/feeds/read and /import: the address is neither an RSS or Atom feed nor a web page that announces one (library/feeds.json). |
 | `book_exists` | 409 | The book is already in this workspace's library. |
 | `bookmark_limit` | 409 | The book already has the maximum number of bookmarks (200). |
 | `highlight_limit` | 409 | The book already has the maximum number of highlights (2000). |
@@ -245,4 +256,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `key_required` | 409 | PUT /api/admin/offsite-backup: scheduled backups cannot be turned on before a backup passphrase is set. |
 | `passphrase_invalid` | 422 | Off-site backups: a new passphrase is not 12 to 1024 characters, or a restore test was sent without one. |
 | `offsite_not_ready` | 409 | POST /api/admin/offsite-backup/run or /restore-test: the setup is incomplete; reason is the run error code (not_configured, no_key, secret_unavailable, local_dir_unavailable). offsite-backup/. |
+| `invalid_branding` | 422 | Branding and legal pages (#339, branding/): a name over 60 characters or with a control character, an accent colour that is not #rrggbb, a legal page text empty or over 50,000 characters, more than 8 languages, a language twice or not a language tag, or newVersion on a page other than the terms. |
+| `terms_missing` | 409 | PATCH /api/admin/branding: acceptance of the terms cannot be required before terms of use are written; PUT /api/admin/legal/terms: the terms cannot be removed while acceptance is required (#339). |
+| `terms_changed` | 409 | POST /api/account/terms: the version accepted is not the current one; the terms changed while they were shown. Load them again (#339). |
+| `terms_not_required` | 409 | POST /api/account/terms: the server asks no acceptance of terms of use (#339). |
+| `terms_not_accepted` | 422 | POST /api/auth/register: the server requires its terms of use and acceptTerms is not the current version (#339): show the terms again and ask once more. |
 | `upload_timeout` | 408 | Every upload route (#324, docs/contracts/uploads/): the upload sent nothing for 60 s, or took longer than its route's total (2, 5 or 30 minutes). Try again on a faster connection; nothing was stored. |

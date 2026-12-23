@@ -22,25 +22,51 @@ Milestones mark how far you have come in one workspace: "1,000 reviews", "a 7-da
 | Course characters | 100, 250, 500, 1,000 | the characters of the course units you have done |
 | Course words | 50, 100, 250, 500, 1,000, 1,500, 2,000, 3,000 | words you met in course lessons, plus the words of units you skipped (as the roadmap counts them) |
 | Course complete | one per course | every unit of the course done |
+| Grammar lessons | 1, 10, 25, 50, 100, 250 | different grammar lessons you finished |
+| Drill answers | 50, 250, 1,000, 2,500, 5,000, 10,000 | answers in the drills and in practice sessions |
+| Card types | 2, 4, 6, 8 | different kinds of flashcard you have reviewed (word, listening, dictation, speaking, writing and more) |
+| Listening, Speaking, Dictation, Writing | 25, 100, 500, 1,000, 5,000 each | reviews of that kind of card (Writing: Chinese and Japanese only) |
+| Texts read | 1, 5, 10, 25, 50, 100 | different texts and books you read in the Reader |
+| Reading days | 7, 30, 100, 365 | days on which you read in the Reader |
+| Perfect weeks | 1, 4, 12, 26, 52 | Monday to Sunday weeks with an active day (as for Days active) on every day; vacation days are skipped |
+| Weekend warrior | 4, 12, 26, 52 | weekends with both Saturday and Sunday active |
+| Big day | 100, 300, 500, 1,000 | the most reviews you did on one day |
+| Early bird | 1, 10, 30 | days on which you studied between 5 and 7 in the morning |
+| Night owl | 1, 10, 30 | days on which you studied between 11 at night and 3 in the morning |
+| Comeback | once | studying again after a week or more away (vacation days do not count as away) |
+| Friends | 1, 3, 5, 10, 25 | people you are [friends](Friends) with on this server |
+| Claps received | 1, 10, 50, 100, 250, 500 | 👏 others gave the milestones and decks you share in a [group's feed](Group-activity-feed) |
+| Decks others use | 1, 5, 10, 25, 50, 100 | different people who imported a deck you shared |
+| Challenges joined | 1, 5, 10, 25 | [group challenges](Group-challenges) you are taking part in |
+| Challenges completed | 1, 3, 5, 10, 25, 50 | challenges that ended with your target met (reached on the challenge's last day) |
 
-Each milestone is reached on the day you first got there, in your own time zone. It is **ever reached**: if a word later lapses and you drop back to 499 mature words, "500 mature words" stays. Milestones belong to one workspace: your Chinese and your Japanese workspace each have their own.
+Each milestone is reached on the day you first got there, in your own time zone. It is **ever reached**: if a word later lapses and you drop back to 499 mature words, "500 mature words" stays. Milestones belong to one workspace: your Chinese and your Japanese workspace each have their own. The **Community** milestones (Friends to Challenges completed) are the exception: they count what you do with other people on this server, so every workspace shows the same ones. They are there only when your account may use the social features, and only in the full list (below), as they are read from the server; offline their rows wait. They count what exists now, so a step can drop (a friendship ended, a challenge left, a clap taken back) and be reached again. They never appear on the milestone card.
 
-Milestones follow your feature switches (Settings → Features): with flashcards switched off there are no review, word, character, streak or level milestones; with the Reader off no reading milestones; with the Journal plugin off no journal milestones; with Courses off no course milestones. **Days active** is always there. Switching a feature back on can bring a card with what you reached meanwhile.
+Milestones follow your feature switches (Settings → Features): with flashcards switched off there are no review, word, character, streak, level, card type, listening, speaking, dictation, writing or Big day milestones; with the Reader off no reading, texts read or reading days milestones; with the Journal plugin off no journal milestones; with Courses off no course milestones; with Grammar off no grammar lesson milestones; with Practice off no drill answer milestones. **Days active**, the weeks, weekends, times of day and Comeback are always there. Switching a feature back on can bring a card with what you reached meanwhile.
 
 ## The card
 
-When you reach a milestone, a card appears at the top of the home page and of **Stats → Week**:
+When you reach a milestone, a card appears at the top of the home page and of your week (Progress → Overview → **Time this week**, `/stats/week`):
 
 - "Milestone reached" names up to three new milestones from the last seven days, each with its date.
-- "You have reached 14 milestones" appears instead when there are more, or older ones — for example the first time you open qinqin after this feature arrived, or after a long time offline. It names the three newest and links to the full list (**See all milestones**).
+- "You have reached 14 milestones" appears instead when there are more, or older ones: for example the first time you open qinqin after this feature arrived, or after a long time offline. It names the three newest and links to the full list (**See all milestones**, Progress → Milestones).
 
 **Dismiss** (or following the link) marks every milestone on the card as seen, also the ones it did not name; the card then goes away for good. Nothing else marks a milestone: scrolling past or opening the tab does not.
 
-The home page counts reviews, words studied, streak, days active, reading, journal entries and the course milestones of your workspace's course. Mature words, characters learned and complete levels need more work to count, so they first appear on **Stats → Week**.
+The home page counts every milestone that comes from your history alone (reviews, words studied, streak, days active, reading, journal entries, the grammar, drill, card-type, text, week, weekend and badge milestones) and the course milestones of your workspace's course. Mature words, characters learned and complete levels need more work to count, so they first appear on **Stats → Week**.
 
-## The list
+## The full list
 
-**Stats → Week** has a **Milestones** section (`/stats/week#milestones`; with Stats switched off the home card has no **See all milestones** link): every milestone you have reached, newest first, the title as a plain row and the date you reached it as muted text. Ones you have not seen yet say **New**. The week's summary also has a **Milestone this week** line with the milestones of the week shown; it follows the **Previous week** and **Next week** arrows.
+**Progress → Milestones** (`/stats/milestones`) shows every milestone you can earn in the workspace, reached or not, grouped into Study, Words and characters, Skills, Reading and writing, Badges, Community, Levels and Course. Each row says how many of its steps you have reached ("4 of 9"), with a bar toward the next step and what is left ("Next: 500 reviews, 188 to go"). Open a row to see how it is earned and every step: the date you reached it, or how far along you are ("312 of 500"). Under it, **Reached** lists what you have reached, newest first.
+
+## The week's list
+
+**Milestones** is a page of Progress (`/stats/milestones`), reached from the overview (the line beside the month, "Goal met on 22 of 27 days · milestones"), from the home card's **See all milestones** and from your week. With Stats switched off the home card has no **See all milestones** link. The page says how many you have reached, then:
+
+- **Next up**: up to three milestones you are closest to, each with a bar and what is left ("120 to go", "3 days to go", "2 h to go"). Only reviews, words studied, days active, reading, journal entries and the current streak are offered here, and only once you have some of them.
+- **Reached**: every milestone you have reached, newest first, with the date you reached it. Ones you have not seen yet say **New**.
+
+Your week's page (`/stats/week`) lists the milestones of the week shown under **Reached this week**; it follows the **Previous week** and **Next week** arrows. The old address `/stats/week#milestones` opens the Milestones page.
 
 ## Offline, other devices and your data
 

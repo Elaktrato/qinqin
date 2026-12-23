@@ -17,6 +17,10 @@ import { repairSetup, setupDeckIds, setupKinds } from './setup';
 import { createSetupData } from './setupData.svelte';
 import { planSetup } from './setupPlan';
 
+/**
+ * The saved study setup planned for today (#358), so every Study count follows one rule; create it during a
+ * component's init, it runs effects while `active`.
+ */
 export function createSetupPlanner(session: Session, app: AppContext, opts: { active: () => boolean }) {
 	const data = createSetupData(session, { fresh: false });
 
@@ -83,14 +87,20 @@ export function createSetupPlanner(session: Session, app: AppContext, opts: { ac
 	const kinds = $derived<StudyCardKind[]>(setup === null ? [] : setupKinds(setup, enabled, language));
 	const scheme = $derived(setup === null ? null : (data.schemes.find((s) => s.id === setup.schemeId) ?? null));
 
-	// A level setup counts the level's entries.
+	// A level setup counts the level's entries. The effect reads only the scheme and level (primitives), so a switch
+	// in the sheet (a new setup object) does not read the level again: that emptied the entries for a moment and every
+	// card type showed until they came back (the flicker on each toggle).
+	const levelSchemeId = $derived(
+		setup?.mode === 'levels' && scheme !== null && scheme.levels.some((l) => l.name === setup.levelName)
+			? scheme.id
+			: null
+	);
+	const levelName = $derived(levelSchemeId === null ? null : (setup?.levelName ?? null));
 	$effect(() => {
-		const level =
-			setup?.mode === 'levels' && scheme !== null && scheme.levels.some((l) => l.name === setup.levelName)
-				? setup.levelName
-				: null;
-		if (level === null || scheme === null) data.clearLevel();
-		else void data.loadLevel(scheme.id, level);
+		const id = levelSchemeId;
+		const level = levelName;
+		if (id === null || level === null) data.clearLevel();
+		else void data.loadLevel(id, level);
 	});
 
 	const plan = $derived(

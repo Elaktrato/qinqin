@@ -140,18 +140,18 @@ func TestCorrectionServerScope(t *testing.T) {
 	if l := e.corrections(e.cat, "/api/corrections/mine", 200); len(l) != 0 {
 		t.Errorf("cat's list %+v", l)
 	}
-	if en := e.entryAs("", entry); en.SenseGroups[1].Glosses[0] != "wrong sense" {
+	if en := e.entryAs(readerToken(e.t, e.url), entry); en.SenseGroups[1].Glosses[0] != "wrong sense" {
 		t.Errorf("a pending suggestion applied: %+v", en)
 	}
 	e.want("POST", "/api/admin/corrections/"+itoa(c.ID)+"/decision", e.root, map[string]any{"action": "approve",
 		"patch": map[string]any{"sense": map[string]any{"dictionaryId": dict, "ord": 1, "glosses": []string{"edited sense"}}}, "note": "thanks"}, 200)
-	// Everyone, also an anonymous caller, gets the corrected sense, labelled.
-	en := e.entryAs("", entry)
+	// Everyone, also a reader in none of the groups, gets the corrected sense, labelled.
+	en := e.entryAs(readerToken(e.t, e.url), entry)
 	if en.SenseGroups[1].Glosses[0] != "edited sense" || en.SenseGroups[1].Corrected != "server" || len(en.Corrections) != 1 || en.Corrections[0].Group != nil {
 		t.Errorf("anonymous entry %+v", en)
 	}
 	// The lookup popup applies it too.
-	look := e.want("GET", "/api/lookup?lang=ja&text=%E7%8C%AB&offset=0", "", nil, 200)
+	look := e.want("GET", "/api/lookup?lang=ja&text=%E7%8C%AB&offset=0", readerToken(e.t, e.url), nil, 200)
 	if !strings.Contains(look, "edited sense") || strings.Contains(look, "wrong sense") {
 		t.Errorf("lookup %s", look)
 	}
@@ -169,7 +169,7 @@ func TestCorrectionServerScope(t *testing.T) {
 	}
 	// Reverting brings the pack value back.
 	e.want("POST", "/api/admin/corrections/"+itoa(c.ID)+"/decision", e.root, map[string]any{"action": "revert"}, 200)
-	if en := e.entryAs("", entry); en.SenseGroups[1].Glosses[0] != "wrong sense" || len(en.Corrections) != 0 {
+	if en := e.entryAs(readerToken(e.t, e.url), entry); en.SenseGroups[1].Glosses[0] != "wrong sense" || len(en.Corrections) != 0 {
 		t.Errorf("after revert %+v", en)
 	}
 	e.want("POST", "/api/admin/corrections/"+itoa(c.ID)+"/decision", e.root, map[string]any{"action": "reject"}, 409)

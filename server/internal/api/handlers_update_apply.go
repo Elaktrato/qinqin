@@ -11,6 +11,7 @@ import (
 	"qinqin/internal/auth"
 	"qinqin/internal/model"
 	"qinqin/internal/offsite"
+	"qinqin/internal/periodic"
 	"qinqin/internal/randx"
 	"qinqin/internal/update"
 )
@@ -211,7 +212,9 @@ func firstNonEmpty(a, b string) string {
 // non-admin 403 (access admin-signed-in, like the storage routes, whose
 // check they share), never an access token.
 
-// handleGetUpdateApply serves GET /api/admin/update/apply.
+// handleGetUpdateApply serves GET /api/admin/update/apply: the state of applying a server update
+// from the admin screen: the update provider, the installed and target versions, what blocks it,
+// the backup taken first, the running and past attempts (never cached).
 func (s *adminAPI) handleGetUpdateApply(w http.ResponseWriter, r *http.Request) {
 	v, err := s.applyAnswer(r)
 	if err != nil {
@@ -445,7 +448,9 @@ func (s *adminAPI) sendToProvider(w http.ResponseWriter, r *http.Request, admin 
 		defer release()
 		ctx, cancel := context.WithTimeout(parent, update.TriggerLimit)
 		defer cancel()
-		err := s.apply.provider.Trigger(ctx, treq)
+		// A panicking provider is a refused trigger, so the attempt is not
+		// recorded as sent (#596).
+		err := periodic.Call("update: trigger", log.Printf, func() error { return s.apply.provider.Trigger(ctx, treq) })
 		defer func() { done <- err }() // after the record, so the answer and the log agree
 		if parent.Err() != nil {
 			return // shutting down: most likely the update itself
@@ -606,7 +611,15 @@ func (s *adminAPI) handleRunSeed(w http.ResponseWriter, r *http.Request) {
 	}
 	actor := admin.ID
 	s.goBackground(func() {
-		n, err := s.apply.reseeder.Run(parent)
+		var n int
+		err := periodic.Call("update: seed", log.Printf, func() (err error) {
+			// One import at a time with the pack routes and the per-language
+			// installs and removals (a removal never races the reseed's list).
+			s.dictArea.packMu.Lock()
+			defer s.dictArea.packMu.Unlock()
+			n, err = s.apply.reseeder.Run(parent)
+			return err
+		})
 		if err != nil {
 			log.Printf("update: seed after the update: %v", err)
 		}

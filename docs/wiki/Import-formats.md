@@ -8,13 +8,13 @@ shares are on [Upload limits](Admin-upload-limits).
 
 | What | Formats | Limits | Where | Details |
 |---|---|---|---|---|
-| Your own text | **Paste**, a **file** or a **web address**: plain text (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5), subtitles (`.srt`, `.vtt`, `.ass`), an epub, or a web page (HTML) | 20 MiB per paste, file or page; must hold Chinese or Japanese text in the workspace language; one web fetch at a time per person | Reader → **Add your own text** (tabs Paste, File, Web address); `POST /api/library/import` | below |
-| A video's subtitles | `.srt`, `.vtt`, `.ass`/`.ssa` with a video on your device; **the video is never uploaded**, only its file name and length | as your own text (20 MiB) | Reader → Add text → **Watch a video with subtitles** (`/reader/video`); `POST /api/library/import` with `videoName` and `videoMs` | [Video with subtitles](Video) |
+| Your own text | **Paste**, a **file** or a **web address**: plain text (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5), subtitles (`.srt`, `.vtt`, `.ass`), an epub, or a web page (HTML) | 20 MiB per paste, file or page; at most 2,000 chapters and 500,000 paragraphs; a web page at most 200,000 tags, 64 attributes on one element and 4 MiB in one tag or text run; must hold Chinese or Japanese text in the workspace language; one import at a time per person | Reader → **Add your own text** (tabs Paste, File, Web address); `POST /api/library/import` | below |
+| A video's subtitles | `.srt`, `.vtt`, `.ass`/`.ssa` with a video or audio file on your device (or written automatically from its sound); **the file is never uploaded**, only its file name and length | as your own text (20 MiB) | Reader → Add text → **Watch a video or listen to audio with subtitles** (`/reader/video`); `POST /api/library/import` with `videoName` and `videoMs` | [Video with subtitles](Video) |
 | A video's second subtitle | `.srt`, `.vtt`, `.ass`/`.ssa` in any language (a translation), for a video text | 20 MiB; read by the server and **not stored** there: its lines are kept on your device | the video page's **Study tools → Add a second subtitle**; `POST /api/library/import` with `lines=1` | [Video with subtitles](Video#study-tools) |
-| An epub book | `.epub` (a zip) | 20 MiB; the zip at most 2,000 files, 50 MiB per file, 200 MiB unpacked | Reader → **Add an epub**; `POST /api/library/upload` | [Reader](Reader#importing-books) |
-| A PDF | `.pdf`, with a text layer or scanned (pictures of text) | 20 MiB, 2,000 pages, read on your device within 2 minutes; scanned pages are read one by one with text recognition, each a read of your hourly limit; only the pages' text goes to the server and counts towards your storage | Reader → **Add your own text** → File; `POST /api/library/import` (kind `pdf`) | [Reader](Reader#a-pdf) |
-| Aozora Bunko and Project Gutenberg | public-domain works, fetched by the server | one work per request, from an allow-list of hosts; not behind a mandatory outbound proxy | Reader → **Browse graded readers and public-domain texts** (`/reader/sources`); `POST /api/library/sources/{source}/import` | [Reader](Reader#importing-books) |
-| Graded readers | short texts written for qinqin (≈ HSK 1–4, ≈ N5–N3), built into the server | none | the same page, tab **Graded readers** | [Reader](Reader#importing-books) |
+| An epub book | `.epub` (a zip) | 20 MiB; the zip at most 2,000 files, 50 MiB per file, 200 MiB unpacked; one tag or text run at most 4 MiB; one import at a time per person | Reader → **Add text** → **Your own text** → File (previewed like any import); `POST /api/library/import` (`POST /api/library/upload` still takes an epub directly) | [Reader](Reader#importing-books) |
+| A PDF | `.pdf`, with a text layer or scanned (pictures of text) | 20 MiB, 2,000 pages, read on your device within 2 minutes; scanned pages are read one by one with text recognition, each a read of your hourly limit; only the pages' text goes to the server and counts towards your storage | Reader → **Add text** → **Your own text** → File; `POST /api/library/import` (kind `pdf`) | [Reader](Reader#a-pdf) |
+| Aozora Bunko and Project Gutenberg | public-domain works, fetched by the server | one work per request, from an allow-list of hosts; not behind a mandatory outbound proxy | Reader → **Libraries** (`/reader/sources`), or **Add text** → **Free libraries**; `POST /api/library/sources/{source}/import` | [Reader](Reader#importing-books) |
+| Graded readers | short texts written for qinqin (≈ HSK 1–4, ≈ N5–N3), built into the server | none | the same page's graded readers, also the Reader's **Graded** tile | [Reader](Reader#importing-books) |
 
 **A PDF** (`docs/contracts/library/pdf.json`): the File tab takes a `.pdf` too, but the PDF never goes to the server.
 The device reads it with pdf.js in a worker (no PDF script or form runs, no font is fetched, at most 20 MiB and 2,000
@@ -32,16 +32,17 @@ text); a picture or other binary content is refused. A PDF chosen there is read 
 tags, ASS override blocks and ASS drawings are dropped). A subtitle file sent from the video page is a *video text*
 (source `video`), linked to the video's file name and length; the video itself never reaches the server. A web page is fetched by the server through its
 network guard (no login, at most 20 seconds and 5 redirects; private addresses only when the administrator allows
-them with `QINQIN_IMPORT_ALLOW_PRIVATE`, see [Environment variables](Admin-environment-variables)). Uploading your
+them with `QINQIN_IMPORT_ALLOW_PRIVATE`, see [Environment variables](Admin-environment-variables)); an article from a
+[news feed](Reader#news-and-feeds) is read the same way. Uploading your
 own books and texts needs the group permission **Upload books and texts**; the built-in sources stay available
-without it ([Users and registration](Admin-users-and-registration)).
+without it ([Accounts and registration](Admin-users-and-registration)).
 
 ## Dictionaries
 
 | What | Formats | Limits | Where | Details |
 |---|---|---|---|---|
-| A dictionary for everyone (administrators) | CC-CEDICT (`cedict`), Unihan (`unihan`), JMdict (`jmdict`), KANJIDIC2 (`kanjidic2`), qinqin's own `json`, short meanings (`glosses-json`), and a Yomitan term and kanji dictionary (`yomitan`: the zip as downloaded, no manifest needed) | upload 128 MiB (a pack zip at most 2,000 files and 512 MiB unpacked; a Yomitan zip at most 50,000 files, 256 MiB per bank, 2 GiB in all); larger ones with `qinqin seed` | Settings → Data → **Pack zip**, licence review, **Install**; `POST /api/admin/packs`; `qinqin seed --packs <dir>` | [Data packs on the server](Admin-data-packs#installing-a-pack-from-the-web), [Data pack format](Data-pack-format#types-formats-and-data-files), [A Yomitan dictionary](Data-pack-format#a-yomitan-dictionary-local) |
-| A dictionary for yourself or for a group | a Yomitan zip only | upload 128 MiB, at most 256 MiB unpacked, counted towards your storage; needs the group permission **Add own dictionaries** (for a group: its group admins) | Settings → Data → **My dictionaries**; the group page; `POST /api/account/dictionaries`, `POST /api/groups/{id}/dictionaries` | [For everyone, for a group or just for yourself](Data-pack-format#for-everyone-for-a-group-or-just-for-yourself-318) |
+| A dictionary for everyone (administrators) | CC-CEDICT (`cedict`), Unihan (`unihan`), JMdict (`jmdict`), KANJIDIC2 (`kanjidic2`), qinqin's own `json`, short meanings (`glosses-json`), and a Yomitan term and kanji dictionary (`yomitan`: the zip as downloaded, no manifest needed) | upload 128 MiB (a pack zip at most 2,000 files and 512 MiB unpacked; a Yomitan zip at most 50,000 files, 256 MiB per bank, 2 GiB in all); larger ones with `qinqin seed` | Server admin → Packs → **Upload a pack** (**Pack zip**), licence review, **Install**; `POST /api/admin/packs`; `qinqin seed --packs <dir>` | [Data packs on the server](Admin-data-packs#installing-a-pack-from-the-web), [Data pack format](Data-pack-format#types-formats-and-data-files), [A Yomitan dictionary](Data-pack-format#a-yomitan-dictionary-local) |
+| A dictionary for yourself or for a group | a Yomitan zip only | upload 128 MiB, at most 256 MiB unpacked, counted towards your storage; needs the group permission **Add own dictionaries** (for a group: its group admins) | Settings → Dictionaries and packs → **Add a dictionary**; a group's **Manage** → **Group dictionaries**; `POST /api/account/dictionaries`, `POST /api/groups/{id}/dictionaries` | [For everyone, for a group or just for yourself](Data-pack-format#for-everyone-for-a-group-or-just-for-yourself-318) |
 
 A Yomitan dictionary that holds only frequency or pitch rows is a frequency pack (below), not a dictionary.
 
@@ -77,12 +78,12 @@ Cards also go out to Anki and spreadsheets: **Export…** in the card browser, a
 
 | What | Formats | Limits | Where | Details |
 |---|---|---|---|---|
-| A theme file | the `.json` of **Download theme file** (colours only, `#rrggbb`) | 256 KiB; opens as a draft, nothing is stored until you save (up to 32 themes) | Settings → Appearance → **Make your own theme** (`/settings/themes`); `POST /api/themes/own/import` | [Your own themes](Appearance-and-themes#your-own-themes) |
-| A theme pack for everyone (administrators) | the zip of **Download as a theme pack** | as any data pack | Settings → Data | [Data packs on the server](Admin-data-packs) |
+| A theme file | the `.json` of **Download theme file** (colours only, `#rrggbb`) | 256 KiB; opens as a draft, nothing is stored until you save (up to 32 themes) | Settings → Appearance and layout → **Make your own theme** (`/settings/themes`); `POST /api/themes/own/import` | [Your own themes](Appearance-and-themes#your-own-themes) |
+| A theme pack for everyone (administrators) | the zip of **Download as a theme pack** | as any data pack | Server admin → Packs | [Data packs on the server](Admin-data-packs) |
 
 ## Pictures
 
 | What | Formats | Limits | Where | Details |
 |---|---|---|---|---|
-| A photo of a page, read into a journal entry | JPEG, PNG or WebP | 10 MiB, 25 megapixels; stripped of metadata, kept only while the draft is open | Journal → **Upload photo**; `POST /api/journal/photos` | [Photo to entry](Journal-and-AI#photo-to-entry) |
-| Your profile picture | JPEG, PNG or WebP | 5 MiB, 25 megapixels; stored again as a fresh JPEG | Account → **Profile picture** | [Upload limits](Admin-upload-limits) |
+| A photo of a page, read into a journal entry | JPEG, PNG or WebP | 10 MiB, 25 megapixels; stripped of metadata, kept only while the draft is open | Journal → **From a photo of a page**; `POST /api/journal/photos` | [Photo to entry](Journal-and-AI#photo-to-entry) |
+| Your profile picture | JPEG, PNG or WebP | 5 MiB, 25 megapixels; stored again as a fresh JPEG | Settings → Account → **Name and profile** → **Profile picture** | [Upload limits](Admin-upload-limits) |

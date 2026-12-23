@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createWorkerRegistration, type RegistrationEnv } from './register.svelte';
+import { createWorkerRegistration, workerScript, type RegistrationEnv } from './register.svelte';
 
 class FakeWorker extends EventTarget {
 	state = 'installing';
@@ -53,6 +53,18 @@ describe('registration', () => {
 		const c = new FakeContainer();
 		await createWorkerRegistration(env(c)).register();
 		expect(c.register).toHaveBeenCalledWith('/service-worker.js', { scope: '/', updateViaCache: 'none' });
+	});
+
+	it('records the catalogue languages before it registers, so a first install reads them', async () => {
+		const c = new FakeContainer();
+		const order: string[] = [];
+		c.register.mockImplementation(async () => {
+			order.push('register');
+			return c.registration;
+		});
+		const recordLanguages = vi.fn(async () => void order.push('record'));
+		await createWorkerRegistration({ ...env(c), recordLanguages }).register();
+		expect(order).toEqual(['record', 'register']);
 	});
 
 	it('a first install (no controller) shows no banner', async () => {
@@ -142,5 +154,17 @@ describe('registration', () => {
 		const r = createWorkerRegistration(env(c));
 		await expect(r.register()).resolves.toBeUndefined();
 		expect(r.updateAvailable).toBe(false);
+	});
+});
+
+describe('workerScript (#456)', () => {
+	it('is the plain script for a page served by its server', () => {
+		expect(workerScript('')).toBe('/service-worker.js');
+	});
+
+	it('names the server of a bundled web app', () => {
+		expect(workerScript('http://192.168.1.20:8080')).toBe(
+			'/service-worker.js?api=http%3A%2F%2F192.168.1.20%3A8080'
+		);
 	});
 });

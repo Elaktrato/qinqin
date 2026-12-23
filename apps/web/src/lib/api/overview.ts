@@ -103,16 +103,19 @@ export function overviewSearch(q: OverviewQuery): string {
 	return s === '' ? '' : `?${s}`;
 }
 
+/** GET /api/admin/user-overview: a filtered, sorted page of the accounts' activity overview. */
 export function getUserOverview(q: OverviewQuery): Promise<OverviewUsersPage> {
-	return api(`/api/admin/user-overview${overviewSearch(q)}`);
+	return api<OverviewUsersPage, 'GET /api/admin/user-overview'>(`/api/admin/user-overview${overviewSearch(q)}`);
 }
 
+/** GET /api/admin/user-overview/{id}: one account's overview in detail. */
 export function getUserOverviewDetail(id: number): Promise<OverviewDetail> {
-	return api(`/api/admin/user-overview/${id}`);
+	return api<OverviewDetail, 'GET /api/admin/user-overview/{id}'>(`/api/admin/user-overview/${id}`);
 }
 
+/** GET /api/groups/{id}/overview: a page of a group's members' overview; the admin-only filters are dropped. */
 export function getGroupOverview(groupId: number, q: OverviewQuery): Promise<OverviewMembersPage> {
-	return api(
+	return api<OverviewMembersPage, 'GET /api/groups/{id}/overview'>(
 		`/api/groups/${groupId}/overview${overviewSearch({ ...q, group: undefined, noTwoStep: undefined, q: undefined })}`
 	);
 }

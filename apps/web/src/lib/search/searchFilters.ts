@@ -13,6 +13,7 @@ export const KINDS = ['character', 'word'] as const;
 /** The URL's kinds: the server's two, and `notes` (the My notes tab, #361), never sent to the server. */
 const URL_KINDS: readonly string[] = [...KINDS, 'notes'];
 
+/** The search filters in the URL; an unknown kind is dropped, and a level only counts with a scheme. */
 export function filtersFromParams(params: Pick<URLSearchParams, 'get'>): SearchFilters {
 	const rawKind = params.get('kind') ?? '';
 	const kind = URL_KINDS.includes(rawKind) ? rawKind : '';
@@ -22,27 +23,33 @@ export function filtersFromParams(params: Pick<URLSearchParams, 'get'>): SearchF
 	return { kind, scheme, level };
 }
 
+/** No search filters. */
 export function clearFilters(): SearchFilters {
 	return { kind: '', scheme: '', level: '' };
 }
 
+/** Whether any search filter is set. */
 export function hasFilters(f: SearchFilters): boolean {
 	return f.kind !== '' || f.scheme !== '' || f.level !== '';
 }
 
+/** The filters with the kind toggled. */
 export function setKind(f: SearchFilters, kind: string): SearchFilters {
 	return { ...f, kind: f.kind === kind ? '' : kind };
 }
 
+/** The filters with the scheme toggled; the level is cleared either way. */
 export function setScheme(f: SearchFilters, scheme: string): SearchFilters {
 	if (f.scheme === scheme) return { ...f, scheme: '', level: '' };
 	return { ...f, scheme, level: '' };
 }
 
+/** The filters with the level toggled. */
 export function setLevel(f: SearchFilters, level: string): SearchFilters {
 	return { ...f, level: f.level === level ? '' : level };
 }
 
+/** The search page URL for a query, filters, open entry and tone. */
 export function searchHref(q: string, f: SearchFilters, entryId?: number | null, tone?: number | null): string {
 	const params = new URLSearchParams();
 	if (q) params.set('q', q);

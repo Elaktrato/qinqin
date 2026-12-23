@@ -1,4 +1,4 @@
-// Setup's four steps on screen (#368): each Continue writes what the starter flow writes, through the injected
+// Setup's five steps on screen (#368): each Continue writes what the starter flow writes, through the injected
 // writers, and moves the address on.
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -13,6 +13,10 @@ vi.mock('#lib/api/languages.ts', () => ({
 	])
 }));
 
+vi.mock('#lib/api/adminSetup.ts', () => ({ getServerLanguages: vi.fn(), installServerLanguages: vi.fn() }));
+vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage: vi.fn() }));
+
+import { getServerLanguages } from '#lib/api/adminSetup.ts';
 import { setUrl } from '#lib/testing/appState.svelte.ts';
 import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import type { Workspace } from '#lib/api/types.ts';
@@ -42,6 +46,9 @@ beforeEach(() => {
 		saveGoal: vi.fn(async () => undefined),
 		remind: vi.fn(async () => undefined),
 		saveFeature: vi.fn(async () => undefined),
+		saveCardTypes: vi.fn(async () => undefined),
+		setDrills: vi.fn(async () => undefined),
+		saveAppearance: vi.fn(async () => undefined),
 		today: vi.fn(() => '2026-12-05'),
 		languageOf: vi.fn((id: number) => ctx.session.workspaces.list.find((w) => w.id === id)?.language ?? null)
 	};
@@ -53,12 +60,47 @@ afterEach(() => {
 
 const show = () => render(SetupScreen, { props: { deps }, context: ctx.context });
 
+describe('Setup on a fresh server', () => {
+	const offer = {
+		languages: [{ code: 'zh', packs: 2, bytes: 1000 }],
+		meanings: [],
+		progress: null,
+		failed: false
+	};
+
+	it('asks its administrator for the server languages first', async () => {
+		vi.mocked(getServerLanguages).mockResolvedValue({ ...offer, state: 'waiting' });
+		ctx = testContext({ user: { admin: true } });
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [], current: null }));
+		setUrl('/setup');
+		show();
+		expect(await screen.findByRole('heading', { name: 'Languages on this server' })).toBeTruthy();
+	});
+
+	it('goes straight to the steps once the server has its languages', async () => {
+		vi.mocked(getServerLanguages).mockResolvedValue({ ...offer, state: 'done' });
+		ctx = testContext({ user: { admin: true } });
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [], current: null }));
+		setUrl('/setup');
+		show();
+		expect(await screen.findByRole('heading', { name: 'What are you learning?' })).toBeTruthy();
+		expect(screen.queryByRole('heading', { name: 'Languages on this server' })).toBeNull();
+	});
+
+	it('never asks a learner', async () => {
+		setUrl('/setup');
+		show();
+		expect(await screen.findByRole('heading', { name: 'What are you learning?' })).toBeTruthy();
+		expect(getServerLanguages).not.toHaveBeenCalled();
+	});
+});
+
 describe('Setup', () => {
 	it('step 1: one workspace per chosen language, then step 2 with the workspaces in the address', async () => {
 		setUrl('/setup');
 		show();
 		expect(screen.getByRole('heading', { level: 1, name: 'What are you learning?' })).toBeTruthy();
-		expect(screen.getByRole('progressbar', { name: 'Setup' }).getAttribute('aria-valuetext')).toBe('Step 1 of 4');
+		expect(screen.getByRole('progressbar', { name: 'Setup' }).getAttribute('aria-valuetext')).toBe('Step 1 of 5');
 		const go = screen.getByRole('button', { name: 'Continue' }) as HTMLButtonElement;
 		expect(go.disabled).toBe(true);
 		await fireEvent.click(await screen.findByRole('checkbox', { name: 'Chinese' }));
@@ -101,6 +143,83 @@ describe('Setup', () => {
 		expect(deps.setKnown).toHaveBeenCalledTimes(1);
 	});
 
+	describe('step 2: the language of the meanings', () => {
+		// JMdict (English) and a Japanese–Spanish dictionary; the interface is English.
+		beforeEach(() => {
+			ctx.session.dictionaries.set([
+				{ id: 1, language: 'ja', glossLanguage: 'en' },
+				{ id: 2, language: 'ja', glossLanguage: 'es' }
+			]);
+			deps.setDictionaryOrder = vi.fn(async () => undefined);
+		});
+		const meanings = () =>
+			screen.queryByRole('radiogroup', { name: 'The language of the meanings of Japanese words' });
+
+		it('default kept: asked, nothing written (the order keeps following the interface language)', async () => {
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(13, 'ja')], current: ws(13, 'ja') }));
+			setUrl('/setup?step=2&ws=13');
+			show();
+			await waitFor(() => expect(meanings()).toBeTruthy());
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=3&ws=13'));
+			expect(deps.setDictionaryOrder).not.toHaveBeenCalled();
+		});
+
+		it('another language chosen: its dictionaries first, the others after them', async () => {
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(13, 'ja')], current: ws(13, 'ja') }));
+			setUrl('/setup?step=2&ws=13');
+			show();
+			await waitFor(() => expect(meanings()).toBeTruthy());
+			await fireEvent.click(within(meanings()!).getByRole('radio', { name: /Spanish/ }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(deps.setDictionaryOrder).toHaveBeenCalledWith(13, [2, 1]));
+		});
+
+		it('after going back (the same mount), a workspace whose order Setup wrote is asked again, the choice kept in its state', async () => {
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(13, 'ja')], current: ws(13, 'ja') }));
+			// The write lands in the workspace's settings, as the real one does.
+			deps.setDictionaryOrder = vi.fn(async (id: number, order: number[]) => {
+				const stored = { ...ws(id, 'ja'), settings: { dictionaryOrder: order } } as Workspace;
+				updateWorkspaces(ctx.session.workspaces, () => ({ list: [stored], current: stored }));
+			});
+			setUrl('/setup?step=2&ws=13');
+			show();
+			await waitFor(() => expect(meanings()).toBeTruthy());
+			await fireEvent.click(within(meanings()!).getByRole('radio', { name: /Spanish/ }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(deps.setDictionaryOrder).toHaveBeenCalledWith(13, [2, 1]));
+			setUrl('/setup?step=3&ws=13');
+			await screen.findByRole('radio', { name: 'Serious · 40 min' });
+			// The stored order changes meanwhile (English first): the screen shows the choice it keeps, not the store's.
+			const english = { ...ws(13, 'ja'), settings: { dictionaryOrder: [1, 2] } } as Workspace;
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [english], current: english }));
+			// Back.
+			setUrl('/setup?step=2&ws=13');
+			await waitFor(() => expect(meanings()).toBeTruthy());
+			expect(
+				within(meanings()!)
+					.getByRole('radio', { name: /Spanish/ })
+					.getAttribute('aria-checked')
+			).toBe('true');
+			// English again: the workspace goes back to the order it had (none of its own).
+			await fireEvent.click(within(meanings()!).getByRole('radio', { name: /English/ }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(deps.setDictionaryOrder).toHaveBeenLastCalledWith(13, []));
+		});
+
+		it('a workspace that has a dictionary order is not asked, and its order is not touched', async () => {
+			const ordered = { ...ws(13, 'ja'), settings: { dictionaryOrder: [1, 2] } } as Workspace;
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [ordered], current: ordered }));
+			setUrl('/setup?step=2&ws=13');
+			show();
+			await screen.findByRole('radiogroup', { name: 'Where you start in Japanese' });
+			expect(meanings()).toBeNull();
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=3&ws=13'));
+			expect(deps.setDictionaryOrder).not.toHaveBeenCalled();
+		});
+	});
+
 	it('step 3: the daily goal for each new workspace; no reminder outside the Android app', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
 		setUrl('/setup?step=3&ws=12');
@@ -115,14 +234,132 @@ describe('Setup', () => {
 		expect(deps.remind).not.toHaveBeenCalled();
 	});
 
-	it('step 4: a feature switched off is written off; Start studying ends on Home (or the placement test)', async () => {
+	it('step 4: the default goals (Words, Reading) turn on only their modes; the rest is written off', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
-		setUrl('/setup?step=4&ws=12&check=12');
+		setUrl('/setup?step=4&ws=12');
 		show();
+		expect(screen.getByRole('heading', { level: 1, name: 'How do you want to study?' })).toBeTruthy();
+		expect((screen.getByRole('checkbox', { name: /^Learn words/ }) as HTMLInputElement).checked).toBe(true);
+		expect((screen.getByRole('checkbox', { name: /^Read real texts/ }) as HTMLInputElement).checked).toBe(true);
+		expect((screen.getByRole('checkbox', { name: /^Listen and speak/ }) as HTMLInputElement).checked).toBe(false);
+		// Every mode is behind "Choose each one".
+		expect(screen.queryByRole('switch', { name: /^Reader/ })).toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		// No row means on: only what goes off is written, and Practice stays on (a drill is on).
+		expect(deps.saveFeature.mock.calls).toContainEqual(['journal', false]);
+		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('reader');
+		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('practice');
+		// AI starts on and is shown without "Choose each one"; left on, nothing is written for it.
+		expect(screen.getByRole('switch', { name: /^Use AI features/ }).getAttribute('aria-checked')).toBe('true');
+		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('ai');
+		expect(deps.saveCardTypes).toHaveBeenCalledWith(12, ['reverse', 'cloze']);
+		expect(deps.setDrills).toHaveBeenCalledWith(12, {
+			'tone-pairs': false,
+			'measure-words': true,
+			'look-alikes': false,
+			translation: true,
+			'sentence-dictation': false,
+			'hear-tones': false
+		});
+	});
+
+	it('step 4: "Use AI features" switched off writes the AI switch off', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=4&ws=12');
+		show();
+		const ai = screen.getByRole('switch', { name: /^Use AI features/ });
+		expect(ai.getAttribute('aria-checked')).toBe('true');
+		await fireEvent.click(ai);
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		expect(deps.saveFeature.mock.calls).toContainEqual(['ai', false]);
+	});
+
+	it('step 4: an area the account switched before keeps its switch', async () => {
+		ctx.session.features.set({
+			list: [
+				{ id: 'journal', enabled: true, updatedAt: '2026-12-01T00:00:00Z' },
+				{ id: 'practice', enabled: false, updatedAt: '2026-12-01T00:00:00Z' }
+			],
+			status: 'ready'
+		});
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=4&ws=12');
+		show();
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('journal');
+		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('practice');
+	});
+
+	it('step 4 again after going back: the switches it wrote follow the new goals', async () => {
+		vi.mocked(deps.saveFeature).mockImplementation(async (id: string, enabled: boolean) => {
+			// The store reloads the list after a save: the row now carries a time.
+			const list = [
+				...ctx.session.features.account.filter((s) => s.id !== id),
+				{ id, enabled, updatedAt: 'now' }
+			];
+			ctx.session.features.set({ list, status: 'ready' });
+		});
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=4&ws=12');
+		show();
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		expect(deps.saveFeature.mock.calls).toContainEqual(['journal', false]);
+		setUrl('/setup?step=4&ws=12');
+		await fireEvent.click(await screen.findByRole('checkbox', { name: /^Write/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(deps.saveFeature.mock.calls).toContainEqual(['journal', true]));
+	});
+
+	it('step 4: another goal and a mode switched by hand', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=4&ws=12');
+		show();
+		await fireEvent.click(screen.getByRole('checkbox', { name: /^Listen and speak/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Choose each one' }));
+		const reader = screen.getByRole('switch', { name: /^Reader/ });
+		expect(reader.getAttribute('aria-checked')).toBe('true');
+		await fireEvent.click(reader);
 		expect(screen.queryByRole('switch', { name: /^Decks/ })).toBeNull();
-		await fireEvent.click(screen.getByRole('switch', { name: /^Journal/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		expect(deps.saveFeature.mock.calls).toContainEqual(['reader', false]);
+		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('journal');
+		expect(deps.saveCardTypes).toHaveBeenCalledWith(12, ['reverse', 'cloze', 'listening', 'dictation', 'speaking']);
+		expect(deps.setDrills).toHaveBeenCalledWith(12, expect.objectContaining({ 'tone-pairs': true }));
+	});
+
+	it('step 5: the look is saved; Start studying ends on Home (or the placement test)', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=5&ws=12&check=12');
+		show();
+		expect(screen.getByRole('heading', { level: 1, name: 'Pick a look' })).toBeTruthy();
+		await fireEvent.click(screen.getByRole('radio', { name: 'Dark' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/settings?tab=known#known'));
-		expect(deps.saveFeature.mock.calls).toEqual([['journal', false]]);
+		expect(deps.saveAppearance).toHaveBeenCalledWith({ mode: 'dark' });
+	});
+
+	it('step 5 left as it is writes nothing (the saved mode, themes and accents stay)', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=5&ws=12');
+		show();
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
+		expect(deps.saveAppearance).not.toHaveBeenCalled();
+	});
+
+	it('step 5 without the changeTheme permission writes no look', async () => {
+		ctx.session.permissions.set({ changeTheme: { allowed: false } } as never);
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=5&ws=12');
+		show();
+		expect(screen.queryByRole('radio', { name: 'Dark' })).toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
+		expect(deps.saveAppearance).not.toHaveBeenCalled();
 	});
 });

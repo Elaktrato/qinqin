@@ -18,6 +18,7 @@ export type QuizEffect = { snap: number[] } | { miss: true; glow?: number } | { 
 
 const MISSES_FOR_HINT = 3;
 
+/** A fresh stroke quiz over `total` strokes. */
 export function startQuiz(total: number): QuizState {
 	return {
 		total,
@@ -32,6 +33,7 @@ export function startQuiz(total: number): QuizState {
 	};
 }
 
+/** The quiz after a stroke's match result, and what the canvas should do (snap, glow a hint, or nothing). */
 export function applyResult(state: QuizState, result: MatchResult): { state: QuizState; effect: QuizEffect } {
 	if (state.complete || result.kind === 'ignored') return { state, effect: { none: true } };
 	if (result.kind === 'match') {
@@ -62,14 +64,17 @@ export function applyResult(state: QuizState, result: MatchResult): { state: Qui
 	return { state: { ...state, mistakes, mistakesOnStroke }, effect: { miss: true } };
 }
 
+/** The quiz after the learner asked for a hint, and the stroke to glow. */
 export function requestHint(state: QuizState): { state: QuizState; glow: number } {
 	return { state: { ...state, manualHints: state.manualHints + 1 }, glow: state.next };
 }
 
+/** A character's result for the study event. */
 export function outcomeOf(char: string, state: QuizState, revealed: boolean): CharOutcome {
 	return { char, mistakes: state.mistakes, strokes: state.total, revealed };
 }
 
+/** How many hints were given, asked for and automatic. */
 export function hintsOf(state: QuizState): number {
 	return state.manualHints + state.autoHints;
 }

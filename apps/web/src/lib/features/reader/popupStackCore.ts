@@ -45,10 +45,12 @@ export function openFrame(
 	return { frames: [...kept, opened], id: nextId, nextId: nextId + 1 };
 }
 
+/** The popup stack without its top frame. */
 export function closeTop(frames: PopupFrame[]): PopupFrame[] {
 	return frames.length ? frames.slice(0, -1) : frames;
 }
 
+/** An empty popup stack. */
 export function closeAll(): PopupFrame[] {
 	return [];
 }

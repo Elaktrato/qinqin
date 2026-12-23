@@ -58,6 +58,13 @@ entries or after `4 × size` rows. Fixture: a toy Japanese lexicon (`forms`, opt
 and toy packs; `expected` lists entry keys with the rank of the row that took them. Sizes other than 500,
 1000, 2000 appear only in this fixture.
 
+**Variety** (`starter-variety.json`, #737): a row whose resolved entry carries the attr `variety` with the value `BR`
+(a Brazilian-only word or spelling) or `pre1990` (a spelling from before the 1990 agreement) is skipped like an
+unresolved row, within the same `4 × size` rows; `PT`, any other value and no attr are taught. The attr is generic (any
+language's dictionary may mark a word so; today the Portuguese `pt-words`). The rank of such a word in
+`POST /api/entries/frequency-ranks` and the new-card order are unchanged. Fixture: a toy Portuguese lexicon with
+`variety`, a toy pack and `expected` entry keys with ranks (Go: `freq/variety_test.go`).
+
 Each starter word is served with `written` = its **display form** with the row's term as list form (next
 section), and the add snapshots exactly that as the card's `written`: a kana row shows its kana when it is a
 reading of the entry. Fixture: `expected[].written`; toy `uk` = `entries.uk` and a first sense tagged `uk`
@@ -116,10 +123,13 @@ mastery map, writing companion planning) show the old snapshot until the card is
   without data in the ranking pack, of another language or unknown are omitted; `pack: null` and `[]`
   without a pack. 401, 400 `bad_request` (ids not 1 to 500 entry ids, or no language), 413 `too_large`.
 - `GET /api/frequency-packs/{id}/top?size=500|1000|2000`, signed in -> `{packId, name, size, entries:
-  [EntryBase & {rank, gloss}]}` (`gloss`: the first gloss of the entry's first sense, `""` without one; a
+  [EntryBase & {rank, gloss}]}` (`gloss`: the entry's gloss by the server-list rule of `senses/README.md`, so in the
+  caller's gloss language first, `""` without one; a
   list shows it next to a display form that occurs more than once, e.g. なる 成る / 生る) in deck order; 404 unknown or uninstalled pack, 400 other sizes.
 
-Both answers are shared data (no per-user overlay); the service worker does not cache them.
+The ranks answer is shared data (no per-user overlay). The Top answer is shared per pack scope and gloss language:
+a server pack's deck is built from the server dictionaries, a personal or group pack's in its own scope, and it
+answers with `Vary` on the gloss-language inputs. The service worker caches neither.
 
 The answers of the three routes, as a live server gives them: `api.json` (#419; Go:
 `server/internal/api/contract_dictionary_test.go`; web: `apps/web/src/lib/api/frequency.contract.test.ts`).

@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"qinqin/internal/mail"
+	"qinqin/internal/periodic"
 	"qinqin/internal/secretbox"
 	"qinqin/internal/studyday"
 	"qinqin/internal/webpush"
@@ -90,14 +91,7 @@ func (s *Scheduler) Run(ctx context.Context) {
 	if every <= 0 {
 		every = DefaultEvery
 	}
-	for {
-		s.Tick(ctx)
-		select {
-		case <-ctx.Done():
-			return
-		case <-time.After(every):
-		}
-	}
+	periodic.Job{Name: "reminders", Every: every, Logf: s.logf, Pass: s.Tick}.Run(ctx)
 }
 
 type candidate struct {

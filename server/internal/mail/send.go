@@ -47,6 +47,7 @@ type SendError struct {
 	Code     int
 }
 
+// Error is "smtp <category>", with the SMTP reply code when there was one.
 func (e *SendError) Error() string {
 	if e.Code != 0 {
 		return "smtp " + e.Category + " " + strconv.Itoa(e.Code)

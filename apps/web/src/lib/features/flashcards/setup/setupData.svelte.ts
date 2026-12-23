@@ -33,6 +33,10 @@ function describeScheduling(data: StudyHistory): string {
 		: t('study.setup.schedImported', { day });
 }
 
+/**
+ * One workspace's study data, its language's level schemes and one level's entries, for the study modal and
+ * /study/advanced; `fresh` reads the log fresh instead of the shared cache.
+ */
 export function createSetupData(session: Session, opts: { fresh: boolean }) {
 	let status = $state<SetupDataStatus>('loading');
 	let error = $state('');
@@ -75,7 +79,7 @@ export function createSetupData(session: Session, opts: { fresh: boolean }) {
 
 	async function loadSchemes(mine: number, lang: string | null): Promise<void> {
 		try {
-			const list = await getSchemes();
+			const list = await getSchemes(session.caches.schemeList);
 			if (mine !== seq) return;
 			schemes = (Array.isArray(list) ? list : []).filter((scheme) => scheme.language === lang);
 		} catch (err) {

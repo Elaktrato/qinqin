@@ -30,7 +30,10 @@ of the speech sidecar in the `speech-engine` workflow; a new dependency with ano
 Tools that only check the code run beside it and are not dependencies: golangci-lint (GPL-3.0, `make lint-go`) is
 fetched at a pinned version with `go run`, never vendored, linked, shipped or listed in `server/go.mod`. The npm lint
 and format tools (Prettier, ESLint and their plugins) are development dependencies in the lockfiles, checked like the
-rest (all MIT).
+rest (all MIT). Mozilla's web-ext (MPL-2.0, with addons-linter), which has the Firefox add-on signed when a release is
+published (`.github/workflows/addon-sign.yml`, #754), is a development dependency of its own lockfile
+(`scripts/addon-sign/`); it runs only in that job and nothing of it goes into the add-on. Its Windows-only `winreg`
+is pinned to 1.2.5 there, whose licence is declared (BSD-2-Clause); 0.0.12 said only "BSD".
 
 The speech sidecar (`speech-engine/`, the natural voice) is MIT; its crates are listed with their licences and licence
 texts in `speech-engine/THIRD-PARTY.md`, generated from `Cargo.lock` by `scripts/speech-third-party.mjs` (the workflow
@@ -74,7 +77,7 @@ are kept in the built files.
 
 Content written by the qinqin project is under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-That covers the grammar packs (`zh-grammar`, `ja-grammar`), the Japanese lemmatizer rule table (`ja-lemma`)
+That covers the German course (`de-course`), the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
 and the qinqin colour themes (`qinqin`, `qinqin-extras`), in the packs under `plugins/data/` and in the copies
 embedded in the server (`server/internal/lemma/tables/ja.json`, `server/internal/themes/builtin/qinqin*`). Each pack carries the full legal code in its `LICENSE` file; the lemma table
 has a `NOTICE` next to it.
@@ -91,14 +94,14 @@ and say if you changed it. The same credit line is used on the Sources page.
 ### The script charts and the Starter word lists: CC BY 4.0
 
 The data of the writing-system trainer (kana, Hangul and Cyrillic charts, their example words and keyboard key hints:
-`apps/web/src/lib/features/scripts/data/`) and the Starter word lists (`server/internal/starter/sets/starter-zh.json`
-and `starter-ja.json`, #214) are written by the project and are under CC BY 4.0 like the rest of its written content.
+`apps/web/src/lib/features/scripts/data/`) and the Starter word lists (`server/internal/starter/sets/starter-zh.json`,
+`starter-ja.json`, `starter-ru.json` and `starter-pt.json`, #214, #724, #748) are written by the project and are under CC BY 4.0 like the rest of its written content.
 Issue #204 asked for CC0 for the charts and an earlier version of this file made them an exception; the owner decided on
 2026-11-26 that there is **no exception**: credit "qinqin contributors, CC BY 4.0". The files carry
 `"license": "CC-BY-4.0"`; a `NOTICE` next to each (the copies in the web build and in the server binary) names the
 licence and points at the legal code in `plugins/data/ja-lemma/LICENSE`, as the lemma table does.
 The Starter lists copy no third-party text; the dictionary entries and pictures they point at keep their own
-licences. They were reviewed by agents acting as native-speaker teachers (#275, `server/internal/starter/sets/REVIEW.md`),
+licences. They were reviewed by agents acting as native-speaker teachers (#275, #724, #748, `server/internal/starter/sets/REVIEW.md`),
 not yet by a person. `scripts/check-sources.mjs` (rule i) checks the licence field, the credit and the notices.
 
 ### The counters table and the measure-word corrections: CC BY 4.0
@@ -121,15 +124,34 @@ CC BY-SA 3.0 and stays its own pack), Unihan or a dictionary. The stroke data th
 the installed strokes packs and keeps its own licence. Reviewed by agents acting as teachers, not yet by a person
 (`REVIEW.md` beside them).
 
+### The Russian grammar drills' data: CC BY 4.0
+
+The data of the Russian grammar drills (`apps/web/src/lib/features/practice/grammarData/ru.json`, #722: the aspect
+pairs, the sentence frames of the case drill, the other form of the preposition before the gap and the words the drills
+leave out) is chosen and written by the project and is under CC BY 4.0, with a `NOTICE` beside it and the credit in the
+file (rule i). It copies no meaning, stress, gender or table of OpenRussian or any other dictionary: the drills read
+those at run time from the installed packs, which keep their own licence (CC BY-SA 4.0). Reviewed by agents acting as
+native Russian teachers, not yet by a person (`REVIEW.md` beside it).
+
+### The Portuguese grammar drills' data: CC BY 4.0
+
+The data of the European Portuguese grammar drills (`apps/web/src/lib/features/practice/grammarData/pt.json`, #746: the
+articles, the tenses and person cues of the verb drill and the words the drills leave out) is chosen and written by the
+project and is under CC BY 4.0, with the `NOTICE` beside it and the credit in the file (rule i). It copies no meaning,
+gender, plural or table of Wiktionary or any other dictionary: the drills read those at run time from the installed
+packs, which keep their own licence (CC BY-SA 4.0). Reviewed by agents acting as native European Portuguese teachers,
+not yet by a person (`REVIEW-pt.md` beside it).
+
 ### The topic labels: CC BY-SA 4.0
 
-The topic labels of words (`server/internal/topics/labels/zh.json` and `ja.json`, #220) are written for the project
+The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json` and `pt.json` (#747)) are written for the project
 (the topics were suggested by an agent and reviewed by agents acting as native-language teachers, or taken from the
 group of the word's OpenMoji picture through the project's own group → topic table) and are shared under
 **CC BY-SA 4.0**, not the project's CC BY 4.0 (orchestrator ruling, 2026-11-28, under the owner's "licensing first"
-rule): they are adapted in part from OpenMoji's emoji groups and are keyed to CC-CEDICT and JMdict words whose senses
-the agents read, all CC BY-SA 4.0. Each file's `attribution` credits qinqin contributors, CC-CEDICT or JMdict and
-OpenMoji; the group table `scripts/topics/openmoji-groups.tsv`, the group → topic table and the review batches in
+rule): they are adapted in part from OpenMoji's emoji groups and are keyed to CC-CEDICT, JMdict, OpenRussian, German
+Wiktionary and English Wiktionary words, all CC BY-SA 4.0 (the Portuguese words were chosen with FrequencyWords' list,
+CC BY-SA 4.0). Each file's `attribution` credits qinqin contributors, CC-CEDICT, JMdict, OpenRussian, German Wiktionary
+or English Wiktionary (with FrequencyWords), and OpenMoji; the group table `scripts/topics/openmoji-groups.tsv`, the group → topic table and the review batches in
 `scripts/topics/` are under the same licence (`scripts/topics/NOTICE.md`). The owner may loosen this later. The topic
 list itself (`docs/contracts/topics/topics.json`, ids and scopes) is the project's and stays CC BY 4.0.
 
@@ -141,6 +163,30 @@ Kanji alive, OpenMoji, OpenJLPT and more) stay under their own licences, which d
 CC BY-SA, which asks for share-alike). They are listed, with links and pinned versions, in
 [`docs/sources.md`](docs/sources.md) and on the app's Sources page, and each pack carries its licence text
 and an `ATTRIBUTION.md` in `plugins/data/<pack>/`.
+
+CC BY-SA 3.0 and 4.0 are both accepted for bundled data (owner, 2026-12-20); a 3.0 source needs no separate
+decision. A pack keeps its source's version and says which in `LICENSE`, `ATTRIBUTION.md` and its manifest notice.
+
+The large packs built from upstream data (CC-CEDICT, Unihan, JMdict and its German and Spanish adaptations,
+KANJIDIC2, HanDeDict, the Jiten frequency list, the Tatoeba and OpenJLPT sentences, OpenJLPT's short meanings, the
+pitch accents, the KanjiVG components and the historical character forms, #421) are not in git: each is a zip on a
+`data-*` release of qinqin, pinned by size and SHA-256 in `plugins/data/remote-packs.tsv`, and carries its
+`manifest.json`, `LICENSE` and `ATTRIBUTION.md` inside the zip, as the packs in git do. `make data` and the image build download them; their licences are the ones
+below and in `docs/sources.md`, unchanged by where they are stored.
+
+### The bundled font packs: SIL OFL 1.1
+
+The reading fonts in `plugins/data` (Atkinson Hyperlegible and OpenDyslexic for Latin text, #234; PT Sans, PT Serif
+and Marck Script for Cyrillic text, #713) are under the SIL Open Font License 1.1, whose text each pack carries as
+`LICENSE` (the upstream `OFL.txt` byte for byte). They are not modified versions: the Latin packs hold their authors'
+WOFF2 files byte for byte, the Cyrillic packs their authors' TTF files compressed to WOFF2 with nothing else changed
+(OFL-FAQ 2.2), so they keep their names, Reserved Font Names included. The copyright notices and pinned commits are in
+`docs/sources.md` ("Reading fonts (Latin)", "Cyrillic fonts").
+
+The IPA font pack `noto-sans-ipa` (#739) is the one modified version among them: Noto Sans (SIL OFL 1.1, "Copyright
+2022 The Noto Project Authors", no Reserved Font Name) subset to the code points of IPA transcriptions, its width axis
+fixed, and renamed `qinqin IPA`, as the OFL asks of a modified version; the pack carries the upstream `OFL.txt` byte
+for byte as `LICENSE` and says what was changed in `ATTRIBUTION.md` and its notice (`docs/sources.md`, "IPA font").
 
 ### The JLPT level packs (`jlpt-kanji`, `jlpt-words`): CC BY-SA 4.0, crediting Waller and OpenJLPT
 
@@ -166,6 +212,16 @@ Neither carries kanjiapi.dev's list or its MIT notice any more.
 
 They are levels packs served on their own, so no CC BY pack embeds them (a course pack refers to them by pack id).
 See `docs/sources.md`, "Jonathan Waller's JLPT lists" and the two packs.
+
+### The Kanji Kentei levels (`kanken-kanji`): CC BY-SA 4.0, crediting the `kanji` crate
+
+`plugins/data/kanken-kanji` (`scripts/prepare-kanken-levels.mjs`) takes its levels from the Rust crate kanji 2.0.0
+(https://crates.io/crates/kanji/2.0.0, © Colin Woodbury, MIT; the crate ships only the SPDX tag, so `LICENSE-kanji-crate`
+is the standard MIT text with the author from its `Cargo.toml`) and orders each
+level by KANJIDIC2 frequency (CC BY-SA 4.0, EDRDG; `LICENSE`), so the pack is shared under **CC BY-SA 4.0**. The
+level lists alone stay available under MIT from the crate. The crate names no source for its 準1級 and 1級 lists,
+which the Foundation publishes only in its paid 漢検要覧; bundling them is the project owner's decision. The Japan Kanji Aptitude Testing Foundation does not
+endorse the list; see `docs/sources.md`.
 
 ### OpenJLPT's grammar points (`ja-grammar-openjlpt`): CC BY-SA 4.0
 
@@ -197,6 +253,97 @@ are shared under **CC BY-SA 4.0** (ShareAlike from OpenJLPT, its legal code as `
 
 See `docs/sources.md`, "OpenJLPT word sentences and short meanings".
 
+### Dictionaries with German or Spanish meanings (`jmdict-de`, `jmdict-es`, `handedict`)
+
+The gloss packs give a dictionary's meanings in a language other than English (`server/tools/glosspacks`, built by the
+`gloss-packs` workflow, remote packs):
+
+- `jmdict-de` and `jmdict-es` are adaptations of the EDRDG's multilingual JMdict that keep only the German or Spanish
+  meanings. They stay under JMdict's **CC BY-SA 4.0** (EDRDG), with its legal code as `LICENSE` and an
+  `ATTRIBUTION.md` that says what was left out.
+- `handedict` is HanDeDict, a Chinese–German dictionary in the CC-CEDICT format (https://handedict.zydeo.net/), under
+  **CC BY-SA 3.0**, as the header of the pinned export states. The tool reads the licence from that header at every
+  build and refuses anything but a Creative Commons BY-SA licence; it only normalises white space and leaves out
+  lines the importer would reject. The pack stays under CC BY-SA 3.0, with `LICENSE` naming and linking the licence
+  and `ATTRIBUTION.md` crediting HanDeDict. The owner accepted it for HanDeDict on 2026-12-18,
+  before CC BY-SA 3.0 was accepted in general (2026-12-20, above).
+
+Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
+APK. See `docs/sources.md`, "Dictionaries in other meaning languages (gloss packs)".
+
+### Russian data (planned, #705): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
+
+Nothing Russian is bundled yet; the packs are planned in `docs/superpowers/plans/2026-12-20-russian-plan.md` and
+recorded, with every source, in `docs/sources.md`, "Russian". Their licences, as read on 2026-12-20 where the source is
+reachable and to be read again at every pin:
+
+| Packs | Licence | From |
+|---|---|---|
+| `ru-words`, `openrussian-en`, `openrussian-de` | CC BY-SA 4.0 | OpenRussian's dictionary data (`LICENSE` of `github.com/Badestrand/russian-dictionary`) |
+| `ru-forms` | CC BY-SA 4.0 | OpenRussian, and OpenCorpora's dictionary as `pymorphy3-dicts-ru` compiled it (CC BY-SA 3.0, adapted under 4.0 as its section 4(b) allows; credited with its own licence) |
+| `ru-words-wiktionary`, `enwiktionary-ru-en`, `dewiktionary-ru-de` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
+| `ru-frequency`, `ru-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018); OpenRussian's levels (not official ТРКИ levels), with the placements of a teacher review (agents, not yet a person) |
+| OpenRussian levels (not official ТРКИ levels): `words-levels.csv`, a release asset of `data-2026-12-21` (pinned in `server/tools/russianpacks/levels-pin.json`; licence and README in `server/tools/russianpacks/openrussian-levels/`) | CC BY-SA 4.0 | OpenRussian's database (`openrussian_public`, table `words`: id, forms, rank, level), exported 2026-12-21; openrussian.org states CC BY-SA, the version is from `github.com/Badestrand/russian-dictionary` (its `README.md` and the folder's `README.md`); the input of `ru-levels` |
+| `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
+| `ru-grammar`, `ru-grammar-de`, `ru-course`, `ru-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers, not yet by a person; `ru-decks` is a choice of `ru-words` entries by key, its false friends also reviewed by agents acting as native German and English speakers) |
+| `commons-audio-ru` | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release |
+
+Every dictionary pack holds one language pair (ru→en or ru→de); the shared data (stress, grammar tags, tables, forms,
+frequency, levels) is in language-only packs with no meanings (`plugins/data/README.md`, "Russian packs"). The BY-SA
+packs, like every other, are served by the running server and never compiled into the binary, the web build or the
+APK.
+
+The first three are built (#710) by `server/tools/russianpacks` in the `russian-packs` workflow from the export pinned
+at commit 50e210c (every file's SHA-256 checked); each ships the CC BY-SA 4.0 legal code as `LICENSE` and an
+`ATTRIBUTION.md` crediting OpenRussian.org and naming the commit. They are remote packs once their zips are pinned.
+
+The two sentence packs (#720) are built by `server/tools/tatoeba russian` in the same workflow from Tatoeba's files of
+the day, and only when Tatoeba's downloads page, read then, states CC BY 2.0 FR. They keep Tatoeba's licence: each
+sentence carries its owner and Tatoeba id, `credits.tsv` lists every sentence with its licence (CC0 1.0 where Tatoeba
+says so), `LICENSE` gives the CC BY 2.0 FR URI (as its section 4a allows) and the CC0 1.0 legal code, and the filing
+under words is credited to `ru-forms` (CC BY-SA 4.0). One pack per translation language (`ru-sentences-tatoeba-de` states
+`"glossLanguage": "de"`).
+
+### Portuguese data (#732): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
+
+European Portuguese packs are planned in `docs/superpowers/plans/2026-12-20-portuguese-plan.md` and recorded, with every
+source, in `docs/sources.md`, "Portuguese (European)". Their licences, as read on 2026-12-20 where the source is
+reachable and to be read again at every pin:
+
+| Packs | Licence | From |
+|---|---|---|
+| `pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de`, `pt-forms` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
+| `pt-frequency`, `pt-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018; README: "CC-by-sa-4.0 for content", read 2026-12-20), grouped by `pt-words`; the levels are a project estimate from the frequency list |
+| `pt-sentences-tatoeba-en`, `pt-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
+| `pt-lemma`, `pt-grammar`, `pt-grammar-de`, `pt-course`, `pt-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers, not yet by a person) |
+| `commons-audio-pt` | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release |
+
+Every dictionary pack holds one language pair (pt→en or pt→de); the shared data (headword, gender, IPA, tables, variety
+labels, forms, frequency, levels) is in language-only packs with no meanings. The first three are built (#736) by
+`server/tools/portuguesepacks` in the `portuguese-packs` workflow from kaikki.org's extracts (each file's URL, size and
+SHA-256 in the packs' `ATTRIBUTION.md`); each ships the CC BY-SA 4.0 legal code as `LICENSE` and credits the
+Wiktionaries' contributors and kaikki.org. Like every BY-SA pack they are served by the running server and never
+compiled into the binary, the web build or the APK. They are remote packs once their zips are pinned. `pt-frequency` (#737)
+and `pt-levels` (#743, estimated levels from `pt-frequency` and the teachers' placements) are built by
+`server/tools/ptfrequency` and become remote packs once the maintainer pins them.
+
+The two sentence packs (#744) are built by `server/tools/tatoeba portuguese` in the same workflow, as the Russian ones:
+from Tatoeba's files of the day, only when Tatoeba's downloads page, read then, states CC BY 2.0 FR, with each sentence's
+owner, Tatoeba id and licence (`credits.tsv`), the CC BY 2.0 FR URI and the CC0 1.0 legal code in `LICENSE`, and the
+filing under words credited to `pt-forms` (CC BY-SA 4.0). A variety filter keeps European and neutral Portuguese only;
+it chooses sentences and never edits them.
+
+### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
+
+The oracle bone, bronze, seal and clerical script drawings (#312) come from the Ancient Chinese characters project on
+Wikimedia Commons. Every drawing keeps **its own licence**, read from its own Commons file page when the snapshot is
+taken (`server/tools/glyphforms`): only public domain, CC0, CC BY 2.0–4.0 and CC BY-SA 2.0–4.0 are kept, NC, ND,
+GFDL-only and unknown licences are left out. A drawing is never relicensed; each is shown with its author, its licence
+and a link to its file page, and `forms.tsv` in the pack records the credit of every drawing. The drawings were
+cleaned (editor metadata removed, a black drawing recoloured to the theme's text colour), which the pack's
+`ATTRIBUTION.md` states. The pack is a remote pack served by the running server, never compiled into the binary or
+the web build. See `docs/sources.md`, "Historical character forms".
+
 ### Pictures (OpenMoji and Mulberry Symbols)
 
 The bundled word pictures are [OpenMoji](https://openmoji.org) 17.0.0 (CC BY-SA 4.0) and
@@ -224,18 +371,22 @@ server makes from them is cached on that server only, holds no text and no accou
 code that runs them is credited above (the speech front ends, the sidecar's crates, Alpine's ONNX Runtime). See
 `docs/sources.md`, "Speech packs (natural voice)".
 
-### Pitch accents (UniDic): BSD 3-clause
+### Pitch accents (UniDic: BSD 3-clause; Wiktionary: CC BY-SA 4.0)
 
 The Japanese pitch-accent pack (`unidic-pitch`, #182) is extracted from UniDic 2.1.2 (© The UniDic Consortium), which
 is offered under the GPL, the LGPL or the BSD licence; the pack uses the BSD 3-clause licence and carries its text and
 copyright notice. Like the other data it stays a data pack served by the running server. Kanjium's CC BY-SA 4.0 accent
-list names no source for its accents and is not bundled (local-only). See `docs/sources.md`, "Pitch accent".
+list names no source for its accents and is not bundled (local-only). The second pitch pack (`wiktionary-pitch`)
+holds the accents of the readings UniDic lacks, taken from English Wiktionary's pronunciation sections (Wiktionary
+contributors, CC BY-SA 4.0); the pack is derived from them and stays under CC BY-SA 4.0, with its licence text and an
+`ATTRIBUTION.md`. See `docs/sources.md`, "Pitch accent".
 
 ### Stroke-order data (KanjiVG): CC BY-SA 3.0, accepted
 
 The Japanese stroke-order data (`kanjivg-strokes`, #62) and the component index (`kanjivg-components`) are derived from
-[KanjiVG](https://kanjivg.tagaini.net) (© Ulrich Apel, CC BY-SA **3.0**). 3.0 is below the project's usual floor of
-CC BY-SA 4.0; the owner accepted it for KanjiVG on 2026-11-26 (KanjiVG offers no other licence and the data has no substitute with a clear licence).
+[KanjiVG](https://kanjivg.tagaini.net) (© Ulrich Apel, CC BY-SA **3.0**). The owner accepted it for KanjiVG on
+2026-11-26 (KanjiVG offers no other licence and the data has no substitute with a clear licence), before CC BY-SA 3.0
+was accepted in general (2026-12-20, above).
 Both packs are adaptations of KanjiVG and stay under CC BY-SA 3.0 (the stroke pack says it changed the drawings: the
 centre lines were widened into outlines in the stroke-data format). Like every BY-SA pack (OpenMoji, Mulberry,
 KanjiVG) each stays its own data pack, served by the running server: never compiled into the Go binary

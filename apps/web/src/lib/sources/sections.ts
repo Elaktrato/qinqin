@@ -5,7 +5,7 @@
 import type { SentencePack } from '#lib/api/packs.ts';
 import type { ThemePack } from '#lib/api/themes.ts';
 import type { ComponentPack, LemmaPack, StrokePack } from '#lib/api/types.ts';
-import type { OriginPack } from '#lib/api/origins.ts';
+import type { GlyphFormPack, OriginPack } from '#lib/api/origins.ts';
 import type { PitchPack } from '#lib/api/pitch.ts';
 import type { FontList } from '#lib/api/fonts.ts';
 import type { SpeechStatus } from '#lib/api/speech.ts';
@@ -111,6 +111,25 @@ export function originsSection(list: OriginPack[], error: string): { show: boole
 			id: i,
 			name: p.name,
 			language: p.language,
+			version: p.version,
+			license: p.license,
+			attribution: p.attribution,
+			notice: p.notice
+		}))
+	);
+	return { show: error !== '' || list.length > 0, table };
+}
+
+/**
+ * glyphFormsSection is the Sources page's "Historical character forms" block (#312): the table of GET
+ * /api/glyph-form-packs with each pack's notice. It shows only while a pack is installed, or on a load error.
+ */
+export function glyphFormsSection(list: GlyphFormPack[], error: string): { show: boolean; table: PackTable } {
+	const table = packTable(
+		'glyph-forms',
+		list.map((p, i) => ({
+			id: i,
+			name: p.name,
 			version: p.version,
 			license: p.license,
 			attribution: p.attribution,
@@ -234,20 +253,30 @@ export function themesSection(
  * and a line naming the face each hanzi or kanji pack modifies (the slices
  * are renamed modified versions under the OFL). A Latin reading font pack
  * (#234, script Latn) is its authors' files unmodified: no such line, and
- * `latinPacks` adds the page's note about them. Shown while a pack is
+ * `latinPacks` adds the page's note about them. A Cyrillic pack (#713) has no
+ * such line either (its own notice says what it is) and counts as Russian. The IPA pack (#739, script Latn) is a
+ * modified version, so it has the line, and no language. Shown while a pack is
  * installed, or on a load error.
  */
 export function fontsSection(
 	list: FontList,
 	error: string
 ): { show: boolean; table: PackTable; licenseHref: Record<number, string>; modified: string[]; latinPacks: boolean } {
-	const latin = (packId: string) => {
-		const scripts = list.faces.filter((f) => f.packId === packId).map((f) => f.script);
-		return scripts.length > 0 && scripts.every((s) => s === 'Latn');
+	const scriptsOf = (packId: string) => list.faces.filter((f) => f.packId === packId).map((f) => f.script);
+	const only = (packId: string, script: string) => {
+		const scripts = scriptsOf(packId);
+		return scripts.length > 0 && scripts.every((s) => s === script);
 	};
+	// The IPA face (#739) is Latin too, but a modified version (subset, renamed) of no one language.
+	const latin = (packId: string) =>
+		only(packId, 'Latn') && list.faces.every((f) => f.packId !== packId || f.face !== 'ipa');
+	// The Cyrillic packs (#713) are their authors' files too (compressed to WOFF2, nothing else changed).
+	const cyrillic = (packId: string) => only(packId, 'Cyrl');
 	const language = (packId: string) => {
-		const scripts = list.faces.filter((f) => f.packId === packId).map((f) => f.script);
-		if (scripts.length === 0 || latin(packId)) return '';
+		const scripts = scriptsOf(packId);
+		if (scripts.length === 0 || only(packId, 'Latn')) return '';
+		if (cyrillic(packId)) return 'ru';
+		if (scripts.includes('Cyrl')) return '';
 		return scripts.every((s) => s === 'Jpan') ? 'ja' : scripts.every((s) => s !== 'Jpan') ? 'zh' : '';
 	};
 	const table = packTable(
@@ -268,7 +297,7 @@ export function fontsSection(
 		const href = licenseUrl(p.license);
 		if (href) licenseHref[i] = href;
 		const originals = [...new Set(list.faces.filter((f) => f.packId === p.packId).map((f) => f.original))];
-		if (originals.length > 0 && !latin(p.packId))
+		if (originals.length > 0 && !latin(p.packId) && !cyrillic(p.packId))
 			modified.push(t('sources.fonts.modified', { name: p.name, original: originals.join(', ') }));
 	});
 	const latinPacks = list.packs.some((p) => latin(p.packId));

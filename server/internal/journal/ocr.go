@@ -4,14 +4,14 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"os"
-	"os/exec"
+
 	"regexp"
 	"slices"
 	"strings"
 	"time"
 	"unicode"
 
+	"qinqin/internal/helperproc"
 	"qinqin/internal/lang"
 )
 
@@ -22,6 +22,8 @@ type OCR interface {
 	Recognize(ctx context.Context, jpeg []byte, langs string) (string, error)
 }
 
+// Offline OCR errors: no Tesseract binary, no model for the language, or
+// no free recognition slot within the wait.
 var (
 	ErrOCRUnavailable     = errors.New("journal: offline OCR is not available")
 	ErrOCRLanguageMissing = errors.New("journal: offline OCR has no model for that language")
@@ -85,8 +87,8 @@ const (
 var modelName = regexp.MustCompile(`^[A-Za-z0-9_]+$`)
 
 // Tesseract runs the tesseract binary. There is no shell: the arguments are
-// fixed, only the temp file path and the model list (checked against the
-// installed models) vary. At most two processes run at once.
+// fixed, only the model list (checked against the installed models)
+// varies; the photo goes in on stdin. At most two processes run at once.
 type Tesseract struct {
 	path    string
 	langs   map[string]bool
@@ -106,14 +108,13 @@ func DetectTesseract(ctx context.Context, path, tessdata string) *Tesseract {
 	t := &Tesseract{langs: map[string]bool{}, sem: make(chan struct{}, ocrConcurrency), timeout: ocrTimeout, wait: ocrQueueWait, tessdata: tessdata}
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, path, "--list-langs")
-	cmd.Env = tesseractEnv(tessdata)
-	cmd.WaitDelay = 2 * time.Second
-	out, err := cmd.CombinedOutput()
+	var out capBuffer
+	err := helperproc.Run(ctx, helperproc.Cmd{Tool: "tesseract", Path: path, Args: []string{"--list-langs"},
+		Env: tesseractEnv(tessdata), Stdout: &out, Stderr: &out, WaitDelay: 2 * time.Second})
 	if err != nil {
 		return t
 	}
-	for _, line := range strings.Split(string(out), "\n") {
+	for _, line := range strings.Split(out.String(), "\n") {
 		line = strings.TrimSpace(line)
 		if modelName.MatchString(line) && !strings.HasPrefix(line, "List") {
 			t.langs[line] = true
@@ -138,8 +139,11 @@ func (t *Tesseract) Languages() []string {
 	return l
 }
 
+// Available reports whether a Tesseract binary was found; a nil t has none.
 func (t *Tesseract) Available() bool { return t != nil && t.path != "" }
 
+// HasLanguages reports whether every "+"-separated model in langs is
+// installed; false when OCR is unavailable or langs is empty.
 func (t *Tesseract) HasLanguages(langs string) bool {
 	if !t.Available() || langs == "" {
 		return false
@@ -164,10 +168,12 @@ func tesseractEnv(tessdata string) []string {
 
 type capBuffer struct {
 	bytes.Buffer
+	overflow bool
 }
 
 func (b *capBuffer) Write(p []byte) (int, error) {
 	if b.Len()+len(p) > ocrMaxOutput {
+		b.overflow = true
 		return 0, errors.New("journal: OCR output too large")
 	}
 	return b.Buffer.Write(p)
@@ -191,30 +197,21 @@ func (t *Tesseract) Recognize(ctx context.Context, jpeg []byte, langs string) (s
 	case <-ctx.Done():
 		return "", ctx.Err()
 	}
-	f, err := os.CreateTemp(os.TempDir(), "qinqin-ocr-*.jpg")
-	if err != nil {
-		return "", err
-	}
-	defer os.Remove(f.Name())
-	if _, err := f.Write(jpeg); err != nil {
-		f.Close()
-		return "", err
-	}
-	if err := f.Close(); err != nil {
-		return "", err
-	}
 	ctx, cancel := context.WithTimeout(ctx, t.timeout)
 	defer cancel()
 	var out capBuffer
-	cmd := exec.CommandContext(ctx, t.path, f.Name(), "stdout", "-l", langs, "--psm", "3")
-	cmd.Env = tesseractEnv(t.tessdata)
-	cmd.Stdout = &out
-	cmd.WaitDelay = 2 * time.Second
-	if err := cmd.Run(); err != nil {
+	// The photo goes in on stdin: a helper running as another user (#574)
+	// could not read a file of the server's.
+	err := helperproc.Run(ctx, helperproc.Cmd{Tool: "tesseract", Path: t.path, Args: []string{"stdin", "stdout", "-l", langs, "--psm", "3"},
+		Env: tesseractEnv(t.tessdata), Stdin: bytes.NewReader(jpeg), Stdout: &out, WaitDelay: 2 * time.Second})
+	if err != nil {
 		if ctx.Err() != nil {
 			return "", ctx.Err()
 		}
 		return "", errors.New("journal: tesseract failed")
+	}
+	if out.overflow {
+		return "", errors.New("journal: OCR output too large")
 	}
 	return joinCJKSpaces(strings.TrimSpace(out.String())), nil
 }

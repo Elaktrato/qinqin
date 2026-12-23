@@ -14,6 +14,7 @@ import {
 	practiseRound,
 	rowOf,
 	tabRows,
+	withoutAiDrills,
 	type NotebookContext
 } from './view';
 
@@ -230,5 +231,13 @@ describe('the notebook view', () => {
 			drillItems: new Map([['tone-pairs', new Map(many.map((_, i) => [String(i), { key: String(i) }]))]])
 		};
 		expect(practiseRound(many, all)).toHaveLength(20);
+	});
+});
+
+describe('withoutAiDrills', () => {
+	it("leaves out the AI drills' items only while the AI switch is off", () => {
+		const translation = item('drill.translation:7', 'words', { source: 'drill', drill: 'translation', item: '7' });
+		expect(withoutAiDrills([cardItem, drillItem, translation], false)).toEqual([cardItem, drillItem]);
+		expect(withoutAiDrills([cardItem, translation], true)).toEqual([cardItem, translation]);
 	});
 });

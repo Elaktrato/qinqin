@@ -24,39 +24,22 @@ function decode(body: Partial<ComponentsResponse> | null): ComponentIndex {
 
 /**
  * fetchComponents loads GET /api/components for a language's primary
- * subtag (`zh-TW` asks for `zh`). Public, no credentials sent.
+ * subtag (`zh-TW` asks for `zh`), with the session.
  */
 export function fetchComponents(cache: ComponentsCache, code: string): Promise<ComponentIndex> {
 	const language = code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-	const cached = cache.loaded.get(language);
-	if (cached !== undefined) return Promise.resolve(cached);
-	const pending = cache.inFlight.get(language);
-	if (pending !== undefined) return pending;
 	const params = new URLSearchParams({ language });
-	const promise = api<Partial<ComponentsResponse> | null>(`/api/components?${params}`, { auth: false }).then(
-		(body) => {
-			const index = decode(body);
-			if (cache.inFlight.get(language) === promise) {
-				cache.inFlight.delete(language);
-				cache.loaded.set(language, index);
-			}
-			return index;
-		},
-		(error: unknown) => {
-			if (cache.inFlight.get(language) === promise) cache.inFlight.delete(language);
-			throw error;
-		}
+	return cache.load(language, () =>
+		api<Partial<ComponentsResponse> | null>(`/api/components?${params}`).then(decode)
 	);
-	cache.inFlight.set(language, promise);
-	return promise;
 }
 
 /** getLemmaPacks lists the installed lemmatizer rule-table packs (public). */
 export function getLemmaPacks(): Promise<LemmaPack[]> {
-	return api<LemmaPack[]>('/api/lemma-packs', { auth: false });
+	return api<LemmaPack[], 'GET /api/lemma-packs'>('/api/lemma-packs', { auth: false });
 }
 
 /** getComponentPacks lists the installed components packs (public). */
 export function getComponentPacks(): Promise<ComponentPack[]> {
-	return api<ComponentPack[]>('/api/component-packs', { auth: false });
+	return api<ComponentPack[], 'GET /api/component-packs'>('/api/component-packs', { auth: false });
 }

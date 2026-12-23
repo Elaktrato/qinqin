@@ -4,6 +4,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { confirmLabel } from '#lib/workspace/workspaceDelete.ts';
 	import InlineChoice from '#lib/ui/InlineChoice.svelte';
+	import DrillSettings from './DrillSettings.svelte';
 	import {
 		featureSwitches,
 		saveFeatureSwitch,
@@ -111,6 +112,7 @@
 	{#if error}
 		<p class="error" role="alert">{error}</p>
 	{/if}
+	<DrillSettings />
 {/if}
 
 <style>

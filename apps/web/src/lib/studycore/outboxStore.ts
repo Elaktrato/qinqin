@@ -72,6 +72,7 @@ function isQueuedRow(value: unknown): value is QueuedRow {
 	);
 }
 
+/** Whether a stored value is a well-formed outbox item (an event or a row write with its owner and queue time). */
 export function isOutboxItem(value: unknown): value is OutboxItem {
 	if (typeof value !== 'object' || value === null) return false;
 	const item = value as Record<string, unknown>;
@@ -323,6 +324,106 @@ class IdbStore implements OutboxStore {
 	}
 }
 
+/** The outbox's storage: IndexedDB when the browser has it, localStorage otherwise. */
 export function createOutboxStore(deps: OutboxStoreDeps): OutboxStore {
 	return deps.indexedDB === null ? new LocalStore(deps.local) : new IdbStore(deps.indexedDB, deps.local);
+}
+
+// What else waits in this origin's localStorage to be sent (#456): offline script answers
+// (features/scripts/pending.ts, one list per workspace) and a study setup change not saved yet
+// (features/flashcards/setup/setupStore.svelte.ts, `pending` in its cache). outboxStore.test.ts writes both through
+// their own modules, so a change of their keys fails it.
+const SCRIPTS_PENDING_PREFIX = 'qinqin.scripts.pending.';
+const SETUP_CACHE_PREFIX = 'qinqin.study.setup.';
+
+/** storageOf: the storage `local` gives, or null when asking for it throws (blocked storage). */
+function storageOf(local: () => Storage | null): Storage | null {
+	try {
+		return local();
+	} catch {
+		return null;
+	}
+}
+
+/** pendingElsewhere counts the script answers and unsaved setup changes waiting in `local`. */
+export function pendingElsewhere(local: Storage | null): number {
+	if (local === null) return 0;
+	let n = 0;
+	try {
+		for (let i = 0; i < local.length; i++) {
+			const k = local.key(i);
+			if (k === null) continue;
+			const scripts = k.startsWith(SCRIPTS_PENDING_PREFIX);
+			if (!scripts && !k.startsWith(SETUP_CACHE_PREFIX)) continue;
+			let value: unknown = null;
+			try {
+				value = JSON.parse(local.getItem(k) ?? 'null');
+			} catch {
+				continue;
+			}
+			if (scripts) n += Array.isArray(value) ? value.length : 0;
+			else if (typeof value === 'object' && value !== null && (value as { pending?: unknown }).pending) n += 1;
+		}
+	} catch {
+		// Unreadable storage holds nothing we could send either.
+	}
+	return n;
+}
+
+/**
+ * deviceOutboxSize: how many items wait in this origin's outbox, for every user (not only the signed-in one), and
+ * what else waits to be sent (pendingElsewhere). The
+ * Android app moves a plain-http server between its own web app and the one built into the APK, whose data live in
+ * different origins, only while this is 0 (#456, lib/native/handover.ts). It only reads: no migration, and the
+ * database connection is closed again. An item in both the database and the localStorage array counts twice, which
+ * errs on the side of waiting.
+ */
+export async function deviceOutboxSize(deps: OutboxStoreDeps): Promise<number> {
+	const local = new LocalStore(deps.local).items().length + pendingElsewhere(storageOf(deps.local));
+	if (deps.indexedDB === null) return local;
+	// A database that cannot be read rejects when nothing else waits: an unknown count must not pass for 0 (the caller
+	// keeps the last one). When something else waits, that is a safe lower bound: any count above 0 holds the switch.
+	try {
+		const db = await open(deps.indexedDB);
+		try {
+			return local + (await request(db.transaction(OUTBOX_STORE).objectStore(OUTBOX_STORE).count()));
+		} finally {
+			db.close();
+		}
+	} catch (err) {
+		if (local > 0) return local;
+		throw err;
+	}
+}
+
+/**
+ * reportingStore: `store`, telling `report` how many items it holds (plus pendingElsewhere) after every load, put and
+ * remove, so the
+ * Android shell's count (#456) never lags behind a review written to the outbox, even one still being sent.
+ */
+export function reportingStore(
+	store: OutboxStore,
+	local: () => Storage | null,
+	report: (count: number) => void
+): OutboxStore {
+	// A store that wanted IndexedDB but fell back to localStorage cannot see what an earlier session left in the
+	// database: it tells only a count above 0 (a safe lower bound), never 0, and otherwise the shell keeps its last one.
+	const wanted = store.kind;
+	const tell = () => {
+		const n = store.items().length + pendingElsewhere(storageOf(local));
+		if (store.kind === wanted || n > 0) report(n);
+	};
+	return {
+		get kind() {
+			return store.kind;
+		},
+		items: () => store.items(),
+		load: () => store.load().finally(tell),
+		put: (item) => {
+			const done = store.put(item);
+			tell();
+			return done.finally(tell);
+		},
+		remove: (ids) => store.remove(ids).finally(tell)
+	};
 }

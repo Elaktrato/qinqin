@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { serverOrigin } from '#lib/api/origin.ts';
 	// Server admin → Sign-up → Invite codes (#321; AdminSignup board, #367): the invite links as rows (note, group,
 	// state, uses, until) with Stop as text, then "New invite link" with its form. A new link is shown once.
 	//
@@ -61,7 +62,7 @@
 		error = '';
 		try {
 			const out = await createInvite(invitePayload(Number(maxUses), Number(expiry), note));
-			created = inviteLink(location.origin, out.path);
+			created = inviteLink(serverOrigin(), out.path);
 			copied = false;
 			note = '';
 			await load();

@@ -39,11 +39,14 @@ export default defineConfig({
 	},
 	projects: [
 		{ name: 'chromium' },
-		// Every screen at 360 px in each translated interface language (#144, #145): the phone-width spec again with
+		// Every screen at 360 px in each translated interface language (#144, #145, #146, Spanish, Croatian): the phone-width spec again with
 		// a browser that asks for that language, which the app negotiates (no stored setting in a fresh account). The
 		// group permissions spec too (#446): its "Saved." status and controls, read through msg(), in each language.
 		{ name: 'chromium-de', use: { locale: 'de-DE' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
 		{ name: 'chromium-ja', use: { locale: 'ja-JP' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
+		{ name: 'chromium-es', use: { locale: 'es-ES' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
+		{ name: 'chromium-hr', use: { locale: 'hr-HR' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
+		{ name: 'chromium-zh', use: { locale: 'zh-CN' }, testMatch: /(phone-width|group-permissions)\.spec\.ts$/ },
 		// Screenshot baselines per theme (#402): e2e/screenshots/, compared with e2e/screenshots/baselines/<theme>/
 		// <screen>.<width>.png (no platform suffix: the suite runs on Linux only). Updated on purpose with
 		// `npm run e2e:baselines` (docs/wiki/Development.md, "Screenshot baselines").
@@ -54,7 +57,10 @@ export default defineConfig({
 			// bypassCSP: the capture stylesheet and the stopped animations are inline styles Playwright adds, which the
 			// app's policy refuses; the policy itself is checked by the other projects (csp.spec.ts and every spec's fixture).
 			use: { reducedMotion: 'reduce', serviceWorkers: 'block', bypassCSP: true },
+			// A project's expect replaces the suite's whole expect block: the 10 s timeout is restated, or the shots'
+			// steps (a scanned PDF read by the server, say) fall back to Playwright's 5 s.
 			expect: {
+				timeout: 10_000,
 				toHaveScreenshot: {
 					animations: 'disabled',
 					caret: 'hide',

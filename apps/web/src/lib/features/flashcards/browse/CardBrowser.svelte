@@ -10,7 +10,6 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { api } from '#lib/api/client.ts';
-	import { errorText } from '#lib/api/apiErrors.ts';
 	import { loadEntryBases } from '#lib/api/entryBases.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -18,24 +17,24 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { onContextStale } from '#lib/studycore/currentContext.ts';
 	import { CARD_KINDS } from '#lib/studycore/types.ts';
-	import { normalizeTag } from '#lib/studycore/tags.ts';
-	import { keyedData } from '#lib/sync/keyed.ts';
-	import { Button, Dialog, Field, PageHead, Select, Sheet } from '#lib/ui/index.ts';
+	import { Button, Field, PageHead, Sheet } from '#lib/ui/index.ts';
 	import { bulkCards, bulkRestore, type BulkChange } from '../commands/bulk';
 	import { catchUpLeeches } from '../commands/leeches';
-	import { PartialCardsError } from '../commands/cards';
-	import { UNDO_MS } from '../decks/cardActions';
 	import { createDecksData } from '../decks/decksData.svelte';
 	import { flashcardsHref } from '../route';
 	import { buriedNow } from '../session/siblings';
 	import BrowseList from './BrowseList.svelte';
+	import BulkDialog from './BulkDialog.svelte';
 	import CardPanel from './CardPanel.svelte';
 	import ExportDialog from './ExportDialog.svelte';
 	import FilterPanel from './FilterPanel.svelte';
-	import { buildRows, cardFacts, rowBaseOf, type BrowseRow, type RowBase } from './browseRows';
+	import { BrowseBases } from './browseBases.svelte';
+	import { buildRows, cardFacts, type BrowseRow } from './browseRows';
+	import { BulkDialogState } from './bulkDialog.svelte';
+	import { BulkRun } from './bulkRun.svelte';
 	import { cardHistory } from './cardHistory';
 	import { cramSelection } from './cram';
-	import { searchTextAfter } from './searchText';
+	import { SearchBox } from './searchBox.svelte';
 	import { saveConfig } from '../session/session';
 	import { here } from '#lib/routing/here.ts';
 	import {
@@ -43,10 +42,7 @@
 		chosenTagsOf,
 		dayEnvOf,
 		deckChoices,
-		dialogConfirm,
-		dialogTitle,
 		distinctTags,
-		doneText,
 		queryEnv,
 		type DialogKind
 	} from './browseView';
@@ -61,15 +57,8 @@
 		type BrowseQuery,
 		type SortKey
 	} from './query';
-	import {
-		CARD_FILTERS_KEY,
-		newFilterId,
-		parseSavedFilters,
-		savedFiltersData,
-		withSavedFilter,
-		withoutSavedFilter,
-		type SavedFilter
-	} from './savedFilters';
+	import { newFilterId, withSavedFilter, withoutSavedFilter, type SavedFilter } from './savedFilters';
+	import { SavedFiltersStore } from './savedFiltersStore.svelte';
 
 	const session = useSession();
 	const app = useApp();
@@ -116,34 +105,17 @@
 	let filtersOpen = $state(false);
 
 	// ---- entry bases: readings, glosses, levels ---------------------------------------------------
-	let bases = $state.raw<Map<number, RowBase>>(new Map());
-	let basesFailed = $state(false);
-	let basesSeq = 0;
+	const basesLoad = new BrowseBases((ids) => loadEntryBases(session.caches.entryBases, ids));
+	const bases = $derived(basesLoad.bases);
 	const entryIds = $derived.by(() => {
 		if (data === null) return [] as number[];
 		return [...new Set(data.cards.map((card) => card.entryId))];
 	});
-	const BASES_STEP = 2000;
-	async function loadBases(ids: number[]): Promise<void> {
-		const mine = ++basesSeq;
-		basesFailed = false;
-		try {
-			for (let i = 0; i < ids.length; i += BASES_STEP) {
-				const got = await loadEntryBases(session.caches.entryBases, ids.slice(i, i + BASES_STEP));
-				if (mine !== basesSeq) return;
-				const next = new Map(untrack(() => bases));
-				for (const [id, base] of got) next.set(id, rowBaseOf(base));
-				bases = next;
-			}
-		} catch {
-			if (mine === basesSeq) basesFailed = true;
-		}
-	}
 	$effect(() => {
 		const ids = entryIds;
-		untrack(() => void loadBases(ids));
+		untrack(() => void basesLoad.load(ids));
 	});
-	const basesMissing = $derived(entryIds.filter((id) => !bases.has(id)).length);
+	const basesMissing = $derived(basesLoad.missing(entryIds));
 
 	// ---- rows and the query -----------------------------------------------------------------------
 	const facts = $derived(data === null ? new Map() : cardFacts(data.reviews));
@@ -171,30 +143,19 @@
 	const tags = $derived(distinctTags(data?.cards ?? []));
 
 	function setQuery(next: BrowseQuery): void {
-		sentQ = next.q;
+		search.sent(next.q);
 		void goto(browseHref(next, openId), { replace: true, reset: false });
 	}
 
 	// The search field: the address follows after a short pause.
-	let text = $state(untrack(() => parseQuery(page.url.searchParams).q));
-	// The text this page last wrote to the address: anything else came from Back, Forward or a saved filter.
-	let sentQ = untrack(() => parseQuery(page.url.searchParams).q);
-	let searchTimer: ReturnType<typeof setTimeout> | undefined;
-	function onSearch(value: string): void {
-		text = value;
-		clearTimeout(searchTimer);
-		searchTimer = setTimeout(() => setQuery({ ...query, q: value }), 200);
-	}
+	const search = new SearchBox(
+		session.deps.timers,
+		untrack(() => parseQuery(page.url.searchParams).q),
+		(q) => setQuery({ ...query, q })
+	);
 	$effect(() => {
 		const urlQ = query.q;
-		untrack(() => {
-			const next = searchTextAfter(urlQ, sentQ, text);
-			if (next !== text) {
-				clearTimeout(searchTimer);
-				text = next;
-			}
-			sentQ = urlQ;
-		});
+		untrack(() => search.follow(urlQ));
 	});
 
 	function sortBy(key: SortKey): void {
@@ -237,79 +198,21 @@
 	const chosenTags = $derived(chosenTagsOf(filtered, chosen));
 
 	// ---- bulk actions and the undo ----------------------------------------------------------------
-	let busy = $state(false);
-	let progress = $state<{ done: number; total: number } | null>(null);
-	let error = $state('');
-	let undo = $state<{
-		ws: number;
-		rows: import('#lib/studycore/types.ts').StudyCard[];
-		revive: boolean;
-		text: string;
-	} | null>(null);
-	let undoTimer: ReturnType<typeof setTimeout> | undefined;
-	let undoPaused = false;
-
-	function armUndo(): void {
-		clearTimeout(undoTimer);
-		if (!undoPaused) undoTimer = setTimeout(() => (undo = null), UNDO_MS);
-	}
-
-	async function run(change: BulkChange, ids: readonly string[]): Promise<void> {
-		const ws = data?.workspaceId ?? null;
-		if (ws === null || ids.length === 0 || busy) return;
-		busy = true;
-		error = '';
-		undo = null;
-		clearTimeout(undoTimer);
-		const asked = new Set(ids);
-		const target = change.type === 'move' ? deckName(change.deckId) : '';
-		try {
-			const before = await bulkCards(session.study, ws, ids, change, {
-				onProgress: (done, total) => (progress = { done, total })
-			});
-			const count = before.filter((row) => asked.has(row.id)).length || before.length;
-			if (before.length > 0) {
-				undo = { ws, rows: before, revive: change.type === 'delete', text: doneText(change, count, target) };
-				armUndo();
-			}
-			if (change.type === 'delete') selection.drop(asked);
-		} catch (err) {
-			error = errorText(err, t('flashcards.browse.failed'));
-			if (err instanceof PartialCardsError && err.rows.length > 0) {
-				undo = {
-					ws,
-					rows: err.rows,
-					revive: change.type === 'delete',
-					text: doneText(change, err.rows.length, target)
-				};
-				armUndo();
-			}
-		} finally {
-			busy = false;
-			progress = null;
-			await store.load(ws, true);
-		}
-	}
-
-	async function undoLast(): Promise<void> {
-		const slot = undo;
-		if (slot === null || busy) return;
-		undo = null;
-		clearTimeout(undoTimer);
-		busy = true;
-		try {
-			await bulkRestore(session.study, slot.ws, slot.rows, {
-				revive: slot.revive,
-				onProgress: (done, total) => (progress = { done, total })
-			});
-		} catch (err) {
-			error = errorText(err, t('study.store.undoFailed'));
-		} finally {
-			busy = false;
-			progress = null;
-			await store.load(slot.ws, true);
-		}
-	}
+	const bulk = new BulkRun({
+		timers: session.deps.timers,
+		bulk: (ws, ids, change, opts) => bulkCards(session.study, ws, ids, change, opts),
+		restore: (ws, rows, opts) => bulkRestore(session.study, ws, rows, opts),
+		reload: (ws) => store.load(ws, true),
+		current: () => workspaceId,
+		deckName: (id) => deckName(id),
+		onDeleted: (ids) => selection.drop(ids)
+	});
+	$effect(() => {
+		const ws = workspaceId;
+		untrack(() => bulk.follow(ws));
+	});
+	const run = (change: BulkChange, ids: readonly string[]): Promise<void> =>
+		bulk.run(data?.workspaceId ?? null, change, ids);
 
 	/** Cram these cards (#303): a practice session over exactly the selection; Done comes back here. */
 	function cram(): void {
@@ -331,124 +234,61 @@
 	}
 
 	// The dialogs of the bulk bar.
-	let dialog = $state<DialogKind | null>(null);
-	let dialogOpen = $state(false);
-	let moveTarget = $state('');
-	let tagInput = $state('');
-	let tagError = $state('');
-	let saveName = $state('');
-	let saveError = $state('');
-
-	function openDialog(kind: NonNullable<typeof dialog>): void {
-		dialog = kind;
-		tagError = '';
-		saveError = '';
-		if (kind === 'tag' || kind === 'untag') tagInput = '';
-		if (kind === 'move') moveTarget = '';
-		if (kind === 'save') saveName = currentSaved?.name ?? '';
-		dialogOpen = true;
-	}
-
-	function closeDialog(): void {
-		dialogOpen = false;
-		dialog = null;
-	}
+	const dialog = new BulkDialogState();
+	const openDialog = (kind: DialogKind): void => dialog.show(kind, currentSaved?.name ?? null);
 
 	function confirmDialog(): void {
 		const ids = [...chosen];
-		switch (dialog) {
-			case 'move':
-				if (moveTarget === '') return;
-				closeDialog();
-				void run({ type: 'move', deckId: moveTarget }, ids);
-				return;
-			case 'tag':
-			case 'untag':
-				if (normalizeTag(tagInput) === null) {
-					tagError = t('flashcards.browse.tag.invalid');
-					return;
-				}
-				{
-					const change: BulkChange =
-						dialog === 'tag' ? { type: 'tag', tag: tagInput } : { type: 'untag', tag: tagInput };
-					closeDialog();
-					void run(change, ids);
-				}
-				return;
-			case 'reset':
-				closeDialog();
-				void run({ type: 'reset' }, ids);
-				return;
-			case 'delete':
-				closeDialog();
-				void run({ type: 'delete' }, ids);
-				return;
-			case 'save':
-				void saveFilter();
-				return;
-		}
+		const action = dialog.confirm();
+		if (action === 'save') void saveFilter();
+		else if (action !== null) void run(action, ids);
 	}
 
 	// ---- saved filters ----------------------------------------------------------------------------
-	let saved = $state.raw<SavedFilter[]>([]);
-	$effect(() => {
-		const ws = workspaceId;
-		saved = [];
-		if (ws === null) return;
-		keyedData(ws, api)
-			.find(CARD_FILTERS_KEY)
-			.then((value) => {
-				if (ws === untrack(() => workspaceId)) saved = parseSavedFilters(value);
-			})
-			.catch(() => undefined);
-	});
+	const saved = new SavedFiltersStore(api, () => workspaceId);
+	$effect(() => saved.load(workspaceId));
 	const canonical = $derived(writeQuery(query));
-	const currentSaved = $derived(saved.find((f) => f.query === canonical) ?? null);
+	const currentSaved = $derived(saved.list.find((f) => f.query === canonical) ?? null);
 	const selectedSaved = $derived(selectedChoice(currentSaved, canonical));
 	// The saved filters to choose from in the filters: the built-in leeches first.
-	const savedChoices = $derived(savedFilterChoices(saved));
+	const savedChoices = $derived(savedFilterChoices(saved.list));
 
 	function applySaved(id: string): void {
-		const next = choiceQuery(id, saved);
+		const next = choiceQuery(id, saved.list);
 		if (next === null) return;
 		setQuery(next);
-		text = next.q;
+		search.set(next.q);
 	}
 
 	async function storeSaved(next: SavedFilter[]): Promise<boolean> {
-		const ws = workspaceId;
-		if (ws === null) return false;
-		try {
-			await keyedData(ws, api).put(CARD_FILTERS_KEY, savedFiltersData(next));
-			saved = next;
-			return true;
-		} catch (err) {
-			saveError = errorText(err, t('flashcards.browse.saved.failed'));
-			error = saveError;
-			return false;
+		const result = await saved.store(workspaceId, next);
+		if (typeof result === 'object') {
+			dialog.saveError = result.error;
+			bulk.error = result.error;
 		}
+		return result === 'stored';
 	}
 
 	async function saveFilter(): Promise<void> {
-		const next = withSavedFilter(saved, saveName, canonical, newFilterId);
+		const next = withSavedFilter(saved.list, dialog.saveName, canonical, newFilterId);
 		if (next === 'empty') {
-			saveError = t('flashcards.browse.saved.empty');
+			dialog.saveError = t('flashcards.browse.saved.empty');
 			return;
 		}
 		if (next === 'full') {
-			saveError = t('flashcards.browse.saved.full');
+			dialog.saveError = t('flashcards.browse.saved.full');
 			return;
 		}
-		if (await storeSaved(next)) closeDialog();
+		if (await storeSaved(next)) dialog.close();
 	}
 
 	function deleteSaved(): void {
-		if (currentSaved !== null) void storeSaved(withoutSavedFilter(saved, currentSaved.id));
+		if (currentSaved !== null) void storeSaved(withoutSavedFilter(saved.list, currentSaved.id));
 	}
 
 	onDestroy(() => {
-		clearTimeout(searchTimer);
-		clearTimeout(undoTimer);
+		search.dispose();
+		bulk.dispose();
 	});
 
 	const dayEnv = $derived(dayEnvOf(env));
@@ -480,8 +320,8 @@
 					<Field
 						label={t('flashcards.browse.search')}
 						type="search"
-						value={text}
-						oninput={(e) => onSearch(e.currentTarget.value)}
+						value={search.text}
+						oninput={(e) => search.input(e.currentTarget.value)}
 						placeholder={t('flashcards.browse.searchPlaceholder')}
 					/>
 				</div>
@@ -550,7 +390,7 @@
 			<p class="count" aria-live="polite">
 				{t('flashcards.browse.count', { count: rows.length, shown: n(filtered.length) })}
 			</p>
-			{#if basesFailed}
+			{#if basesLoad.failed}
 				<p class="hint">{t('flashcards.browse.basesFailed')}</p>
 			{:else if basesMissing > 0}
 				<p class="hint" role="status">{t('flashcards.browse.basesLoading', { count: basesMissing })}</p>
@@ -572,7 +412,7 @@
 				{:else if !wide}
 					<Button onclick={() => (selection.selecting = true)}>{t('flashcards.browse.select')}</Button>
 				{/if}
-				<Button disabled={busy || exportRows.length === 0} onclick={openExport} data-export-open>
+				<Button disabled={bulk.busy || exportRows.length === 0} onclick={openExport} data-export-open>
 					{t('flashcards.browse.export.open')}
 				</Button>
 			</div>
@@ -582,37 +422,37 @@
 
 			{#if chosen.length > 0}
 				<div class="bar actions" role="group" aria-label={t('flashcards.browse.actions')}>
-					<Button disabled={busy} onclick={() => openDialog('move')}>
+					<Button disabled={bulk.busy} onclick={() => openDialog('move')}>
 						{t('flashcards.browse.bulk.move')}
 					</Button>
-					<Button disabled={busy} onclick={() => void run({ type: 'suspend' }, [...chosen])}>
+					<Button disabled={bulk.busy} onclick={() => void run({ type: 'suspend' }, [...chosen])}>
 						{t('entry.cards.suspend')}
 					</Button>
-					<Button disabled={busy} onclick={() => void run({ type: 'unsuspend' }, [...chosen])}>
+					<Button disabled={bulk.busy} onclick={() => void run({ type: 'unsuspend' }, [...chosen])}>
 						{t('entry.cards.unsuspend')}
 					</Button>
-					<Button disabled={busy} onclick={() => openDialog('reset')}>
+					<Button disabled={bulk.busy} onclick={() => openDialog('reset')}>
 						{t('flashcards.browse.bulk.reset')}
 					</Button>
-					<Button disabled={busy} onclick={() => openDialog('tag')}>
+					<Button disabled={bulk.busy} onclick={() => openDialog('tag')}>
 						{t('flashcards.browse.bulk.addTag')}
 					</Button>
-					<Button disabled={busy || chosenTags.length === 0} onclick={() => openDialog('untag')}>
+					<Button disabled={bulk.busy || chosenTags.length === 0} onclick={() => openDialog('untag')}>
 						{t('flashcards.browse.bulk.removeTag')}
 					</Button>
-					<Button disabled={busy} onclick={cram}>{t('flashcards.browse.bulk.cram')}</Button>
-					<Button tone="danger" disabled={busy} onclick={() => openDialog('delete')}>
+					<Button disabled={bulk.busy} onclick={cram}>{t('flashcards.browse.bulk.cram')}</Button>
+					<Button tone="danger" disabled={bulk.busy} onclick={() => openDialog('delete')}>
 						{t('flashcards.browse.bulk.delete')}
 					</Button>
 				</div>
 			{/if}
-			{#if progress !== null}
+			{#if bulk.progress !== null}
 				<p role="status" class="hint">
-					{t('flashcards.browse.working', { done: n(progress.done), total: n(progress.total) })}
+					{t('flashcards.browse.working', { done: n(bulk.progress.done), total: n(bulk.progress.total) })}
 				</p>
 			{/if}
-			{#if error}
-				<p class="error" role="alert">{error}</p>
+			{#if bulk.error}
+				<p class="error" role="alert">{bulk.error}</p>
 			{/if}
 			{#if exportStarted}
 				<p class="hint" role="status">{t('flashcards.browse.export.started')}</p>
@@ -650,13 +490,15 @@
 					{roman}
 					{dayEnv}
 					{deckName}
-					{busy}
+					busy={bulk.busy}
 					cardState={rowState(openRow, env)}
 					onsuspend={() => void run({ type: 'suspend' }, [openRow.card.id])}
 					onunsuspend={() => void run({ type: 'unsuspend' }, [openRow.card.id])}
 					onreset={() => void run({ type: 'reset' }, [openRow.card.id])}
 					ontag={(tag) => void run({ type: 'tag', tag }, [openRow.card.id])}
 					onuntag={(tag) => void run({ type: 'untag', tag }, [openRow.card.id])}
+					workspaceId={data.workspaceId}
+					onrescue={(change) => void run(change, [openRow.card.id])}
 				/>
 			</Sheet>
 		{/if}
@@ -671,96 +513,21 @@
 			/>
 		{/if}
 
-		{#if dialog !== null}
-			<Dialog bind:open={dialogOpen} title={dialogTitle(dialog, chosen.length)} onclose={closeDialog}>
-				<form
-					id="browse-dialog"
-					onsubmit={(e) => {
-						e.preventDefault();
-						confirmDialog();
-					}}
-				>
-					{#if dialog === 'move'}
-						<Select
-							label={t('flashcards.browse.move.deck')}
-							bind:value={moveTarget}
-							options={[
-								{ value: '', label: t('flashcards.deck.chooseDeck') },
-								...deckList.map((d) => ({ value: d.id, label: d.name }))
-							]}
-						/>
-					{:else if dialog === 'tag'}
-						<Field
-							label={t('flashcards.browse.tag.label')}
-							bind:value={tagInput}
-							hint={t('flashcards.browse.tag.hint')}
-							error={tagError}
-							autocomplete="off"
-						/>
-					{:else if dialog === 'untag'}
-						<Select
-							label={t('flashcards.browse.tag.label')}
-							bind:value={tagInput}
-							error={tagError}
-							options={[
-								{ value: '', label: t('flashcards.browse.tag.choose') },
-								...chosenTags.map((tag) => ({ value: tag, label: tag }))
-							]}
-						/>
-					{:else if dialog === 'reset'}
-						<p>{t('flashcards.browse.reset.text', { count: chosen.length })}</p>
-					{:else if dialog === 'delete'}
-						<p>{t('flashcards.browse.delete.text', { count: chosen.length })}</p>
-					{:else if dialog === 'save'}
-						<Field
-							label={t('flashcards.browse.saved.name')}
-							bind:value={saveName}
-							error={saveError}
-							autocomplete="off"
-							maxlength={60}
-						/>
-					{/if}
-				</form>
-				{#snippet actions()}
-					<Button onclick={closeDialog}>{t('common.action.cancel')}</Button>
-					<Button
-						variant="primary"
-						tone={dialog === 'delete' ? 'danger' : 'default'}
-						type="submit"
-						form="browse-dialog"
-						disabled={(dialog === 'move' && moveTarget === '') || (dialog === 'untag' && tagInput === '')}
-					>
-						{dialogConfirm(dialog ?? 'save', chosen.length)}
-					</Button>
-				{/snippet}
-			</Dialog>
-		{/if}
+		<BulkDialog {dialog} count={chosen.length} decks={deckList} {chosenTags} onconfirm={confirmDialog} />
 	{/if}
 
 	<div class="toast-region" role="status" aria-live="polite">
-		{#if undo}
+		{#if bulk.undo}
 			<div
 				class="toast"
 				role="presentation"
-				onpointerenter={() => {
-					undoPaused = true;
-					clearTimeout(undoTimer);
-				}}
-				onpointerleave={() => {
-					undoPaused = false;
-					armUndo();
-				}}
-				onfocusin={() => {
-					undoPaused = true;
-					clearTimeout(undoTimer);
-				}}
-				onfocusout={() => {
-					undoPaused = false;
-					armUndo();
-				}}
+				onpointerenter={() => bulk.pause()}
+				onpointerleave={() => bulk.resume()}
+				onfocusin={() => bulk.pause()}
+				onfocusout={() => bulk.resume()}
 			>
-				<span>{undo.text}</span>
-				<Button disabled={busy} onclick={() => void undoLast()}>{t('common.action.undo')}</Button>
+				<span>{bulk.undo.text}</span>
+				<Button disabled={bulk.busy} onclick={() => void bulk.undoLast()}>{t('common.action.undo')}</Button>
 			</div>
 		{/if}
 	</div>

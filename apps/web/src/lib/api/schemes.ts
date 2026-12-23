@@ -1,15 +1,33 @@
 import { api } from './client';
 import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
 import type { EntryBase, Scheme } from './types';
-import type { SchemeCache } from '../context/caches';
+import type { SchemeCache, SchemeListCache, SessionCaches } from '../context/caches';
 
 /**
  * getSchemes queries GET /api/schemes: every installed level scheme with
  * its ordered levels. The list is public and workspace-independent, so a
- * page filters it by the current workspace's language.
+ * page filters it by the current workspace's language. It changes only when
+ * an administrator installs or removes a pack, so the session keeps it
+ * (forgetSchemes drops it then); concurrent callers share one request and
+ * errors are not cached. Callers share the answer: never change it.
  */
-export function getSchemes(): Promise<Scheme[]> {
-	return api<Scheme[]>('/api/schemes');
+export function getSchemes(cache: SchemeListCache): Promise<Scheme[]> {
+	return cache.load('all', () => api<Scheme[], 'GET /api/schemes'>('/api/schemes'));
+}
+
+/**
+ * forgetSchemes drops the session's scheme list and the schemes' level
+ * characters, level items and tone-pair words, after a pack was installed or removed: the
+ * next read asks the server again, so a new pack's levels show without a
+ * reload.
+ */
+export function forgetSchemes(
+	caches: Pick<SessionCaches, 'schemeList' | 'schemes' | 'levelItems' | 'tonePairWords'>
+): void {
+	caches.schemeList.clear();
+	caches.schemes.clear();
+	caches.levelItems.clear();
+	caches.tonePairWords.clear();
 }
 
 /**
@@ -22,7 +40,9 @@ export function getSchemeEntries(schemeId: number, level?: string): Promise<Entr
 	const params = new URLSearchParams();
 	if (level !== undefined) params.set('level', level);
 	const query = params.toString();
-	return api<EntryBase[]>(`/api/schemes/${schemeId}/entries${query ? `?${query}` : ''}`);
+	return api<EntryBase[], 'GET /api/schemes/{id}/entries'>(
+		`/api/schemes/${schemeId}/entries${query ? `?${query}` : ''}`
+	);
 }
 
 /** The body of GET /api/schemes/{id}/characters, as served. */
@@ -64,24 +84,7 @@ function toLevels(body: SchemeCharactersBody | null): SchemeLevelMembers[] {
  * (HTTP errors arrive as ApiError).
  */
 export function fetchSchemeCharacters(cache: SchemeCache, schemeId: number): Promise<SchemeLevelMembers[]> {
-	const cached = cache.loadedSchemes.get(schemeId);
-	if (cached !== undefined) return Promise.resolve(cached);
-	const inFlight = cache.pendingSchemes.get(schemeId);
-	if (inFlight !== undefined) return inFlight;
-	const promise = api<SchemeCharactersBody | null>(`/api/schemes/${schemeId}/characters`).then(
-		(body) => {
-			const levels = toLevels(body);
-			if (cache.pendingSchemes.get(schemeId) === promise) {
-				cache.pendingSchemes.delete(schemeId);
-				cache.loadedSchemes.set(schemeId, levels);
-			}
-			return levels;
-		},
-		(error: unknown) => {
-			if (cache.pendingSchemes.get(schemeId) === promise) cache.pendingSchemes.delete(schemeId);
-			throw error;
-		}
+	return cache.load(schemeId, () =>
+		api<SchemeCharactersBody | null>(`/api/schemes/${schemeId}/characters`).then(toLevels)
 	);
-	cache.pendingSchemes.set(schemeId, promise);
-	return promise;
 }

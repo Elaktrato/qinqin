@@ -45,6 +45,7 @@ export function starterDecks(packs: readonly FrequencyPack[], language: string):
 		);
 }
 
+/** A starter deck's title with its size. */
 export function starterTitle(deck: StarterDeck): string {
 	return t('flashcards.starter.top', { size: deck.size });
 }
@@ -55,7 +56,7 @@ export function starterDeckName(deck: StarterDeck): string {
 }
 
 /** The attribution line every starter deck shows. */
-export function starterCredit(deck: StarterDeck): string {
+export function starterCredit(deck: Pick<StarterDeck, 'packName' | 'license'>): string {
 	return t('flashcards.starter.credit', { pack: deck.packName, licence: deck.license });
 }
 
@@ -72,16 +73,19 @@ export function starterTarget(deck: StarterDeck): {
 	};
 }
 
-/** The add items of a starter deck, in deck (rank) order. */
-export function starterAddItems(entries: readonly StarterEntry[]): AddItem[] {
+/** A word of a ready-made deck the server computes (a starter deck's, a theme deck's). */
+type ListWord = Pick<StarterEntry, 'id' | 'written' | 'gloss'>;
+
+/** The add items of a starter or theme deck, in deck order. */
+export function starterAddItems<T extends ListWord>(entries: readonly T[]): AddItem[] {
 	return entries.map((entry) => ({ entryId: entry.id, written: entry.written }));
 }
 
 /** starterView: the deck's words without the known ones, and the line saying how many were skipped. */
-export function starterView(
-	entries: readonly StarterEntry[],
+export function starterView<T extends ListWord>(
+	entries: readonly T[],
 	known: ReadonlySet<number>
-): { shown: StarterEntry[]; known: number; knownLine: string | null } {
+): { shown: T[]; known: number; knownLine: string | null } {
 	const shown = entries.filter((entry) => !known.has(entry.id));
 	const skipped = entries.length - shown.length;
 	return {
@@ -124,7 +128,7 @@ export function loadStarterEntries(cache: StarterCache, packNumId: number, size:
  * more than once in the list (なる 成る "to become" / 生る "to bear fruit"), so
  * the list can tell them apart; words without a gloss are left out.
  */
-export function duplicateGlosses(entries: readonly StarterEntry[]): Map<number, string> {
+export function duplicateGlosses<T extends ListWord>(entries: readonly T[]): Map<number, string> {
 	const count = new Map<string, number>();
 	for (const e of entries) count.set(e.written, (count.get(e.written) ?? 0) + 1);
 	const out = new Map<number, string>();

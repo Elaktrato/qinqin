@@ -4,6 +4,7 @@
 // newer notice replaces an older one. Owned by the session (record 0009): a
 // notice may name the user's data, so it ends with the session.
 
+/** The shell's one short notice; a newer one replaces it. */
 export class Notices {
 	#text = $state<string | null>(null);
 

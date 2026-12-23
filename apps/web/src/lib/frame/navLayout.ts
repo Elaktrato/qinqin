@@ -43,6 +43,7 @@ function validVersion(value: unknown): value is number {
 	return typeof value === 'number' && Number.isInteger(value) && value >= 1;
 }
 
+/** Whether a value is a phone navigation mode. */
 export function isPhoneMode(value: unknown): value is PhoneMode {
 	return typeof value === 'string' && (PHONE_MODES as readonly string[]).includes(value);
 }
@@ -52,6 +53,7 @@ function cleanIds(list: readonly unknown[]): string[] {
 	return [...new Set(list.filter((id): id is string => typeof id === 'string' && id !== ''))];
 }
 
+/** The phone navigation used when none is stored: the bottom bar with the default sections. */
 export function defaultNavLayout(): NavLayout {
 	return { phone: 'bar', bar: [...DEFAULT_BAR] };
 }

@@ -54,6 +54,15 @@ func richJSON(v any) (string, error) {
 	return string(b), nil
 }
 
+// yomitanGlossLanguage is the gloss language of a Yomitan dictionary: its
+// index.json targetLanguage, normalized (es, pt-br), else en.
+func yomitanGlossLanguage(ix yomitan.Index) string {
+	if code, ok := lang.ValidCode(ix.TargetLanguage); ok {
+		return code
+	}
+	return pack.DefaultGlossLanguage
+}
+
 // importYomitan installs a dictionary of format yomitan
 // (docs/contracts/yomitan/README.md): one transaction for the registry row
 // (local, with the file's content hash), every term and kanji sense,
@@ -108,7 +117,7 @@ func importYomitan(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 	defer tx.Rollback()
 	dictID, changed, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "dictionaries", PackID: m.ID, Stamp: pack.Now(),
 		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: m.Language},
-			pack.Column{Name: "local", Value: 1}, pack.Column{Name: "content_hash", Value: hash})})
+			pack.Column{Name: "gloss_language", Value: yomitanGlossLanguage(ix)}, pack.Column{Name: "local", Value: 1}, pack.Column{Name: "content_hash", Value: hash})})
 	if err != nil {
 		return Result{}, fmt.Errorf("register dictionary %s: %w", m.ID, err)
 	}
@@ -221,6 +230,9 @@ func importYomitan(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 		return Result{}, fmt.Errorf("import dictionary %s: %w", m.ID, err)
 	}
 	result.Entries = len(entries)
+	if err := lexicon.IndexGlosses(ctx, tx.Tx); err != nil {
+		return Result{}, fmt.Errorf("import dictionary %s: %w", m.ID, err)
+	}
 
 	fm := m
 	fm.Type, fm.Format = pack.TypeFrequency, pack.FormatYomitanFreq

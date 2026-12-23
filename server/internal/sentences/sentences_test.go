@@ -560,7 +560,7 @@ func TestResultCountsDistinctSentences(t *testing.T) {
 	}
 }
 
-func TestForEntryListsPackSentencesBeforeUserOnes(t *testing.T) {
+func TestForEntryListsUserSentencesBeforePackOnes(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
 	nihao, _ := seedWords(t, sqlDB)
@@ -574,12 +574,19 @@ func TestForEntryListsPackSentencesBeforeUserOnes(t *testing.T) {
 	if _, err := sentences.ImportPack(ctx, sqlDB, buildPack(t, "late", dupPack)); err != nil {
 		t.Fatal(err)
 	}
-	list, err := sentences.ForEntry(ctx, sqlDB, nihao, uid)
-	if err != nil || len(list) != 3 {
-		t.Fatalf("ForEntry = %d, %v; want 3", len(list), err)
+	if _, err := sentences.AddUser(ctx, sqlDB, uid, nihao, model.Sentence{Hanzi: "newer"}); err != nil {
+		t.Fatal(err)
 	}
-	if list[0].SourcePack == "" || list[1].SourcePack == "" || list[2].UserID == nil {
-		t.Errorf("order = %+v, want both pack sentences first, then the user's own", list)
+	list, err := sentences.ForEntry(ctx, sqlDB, nihao, uid)
+	if err != nil || len(list) != 4 {
+		t.Fatalf("ForEntry = %d, %v; want 4", len(list), err)
+	}
+	if list[0].Hanzi != "newer" || list[1].Hanzi != "mine" || list[2].SourcePack == "" || list[3].SourcePack == "" {
+		t.Errorf("order = %+v, want the user's own first, newest first, then both pack sentences", list)
+	}
+	texts, err := sentences.TextsForEntries(ctx, sqlDB, []int64{nihao}, uid)
+	if err != nil || len(texts[nihao]) != 4 || texts[nihao][0] != "newer" || texts[nihao][1] != "mine" {
+		t.Errorf("TextsForEntries = %v, %v; want ForEntry's order", texts[nihao], err)
 	}
 }
 

@@ -7,20 +7,16 @@
 // deck on the page, the due counts included.
 
 import { t } from '#lib/i18n/index.ts';
-import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import { CARD_KINDS, GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import { cardScore, MASTERY_THRESHOLD } from '#lib/studycore/mastery.ts';
 import { isSuspended } from '#lib/studycore/suspend.ts';
 import { dueCounts } from '../session/dueCounts';
-import { isValidReview, scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import { isValidReview, type ScheduleIndex } from '#lib/studycore/scheduler.ts';
 import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
 import type { Deck, ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 import { emptyCounts, type WordStateCounts } from '#lib/stats/wordStates.ts';
 import { wordStage } from '#lib/stages/stages.ts';
 import type { StudyContext } from '#lib/studycore/studyContext.ts';
-import type { StudyClock } from '#lib/studycore/studyClock.ts';
-
-/** Reviewed card ids only; a missing id means "never reviewed". */
-export type ScheduleIndex = Map<string, Schedule | null>;
 
 /** Fewer eligible reviews than this show no retention figure. */
 export const RETENTION_MIN_REVIEWS = 10;
@@ -31,8 +27,6 @@ export const STATS_WINDOW_DAYS = 30;
 const HOUR_MS = 3_600_000;
 // A learner's day is at most 25 hours long; burying only reads today's reviews.
 const RECENT_MS = 48 * HOUR_MS;
-
-type ScheduleFn = typeof scheduleFor;
 
 export interface DeckNumbers {
 	words: number;
@@ -66,36 +60,6 @@ export interface DeckNumbersInput {
 	/** The learner's day, study clock and vacation state (one object, see decksData). */
 	ctx: StudyContext;
 	addDays: (day: string, n: number) => string;
-}
-
-/**
- * scheduleIndex replays every reviewed card once. `schedule` is injectable
- * so a test can count the replays.
- */
-export function scheduleIndex(
-	cards: readonly StudyCard[],
-	reviews: readonly ReviewEvent[],
-	w: readonly number[],
-	clock: StudyClock,
-	schedule: ScheduleFn = scheduleFor
-): ScheduleIndex {
-	const byCard = new Map<string, ReviewEvent[]>();
-	for (const review of reviews) {
-		if (!isValidReview(review)) continue;
-		const list = byCard.get(review.payload.cardId);
-		if (list === undefined) byCard.set(review.payload.cardId, [review]);
-		else list.push(review);
-	}
-	const index: ScheduleIndex = new Map();
-	// The replay depends only on the history; `now` is a stable placeholder.
-	const asOf = new Date(0);
-	for (const card of cards) {
-		const history = byCard.get(card.id);
-		if (history === undefined) continue;
-		const result = schedule(card.id, history, asOf, w, clock);
-		if (result !== null) index.set(card.id, result);
-	}
-	return index;
 }
 
 interface Fact {
@@ -203,6 +167,53 @@ export function deckNumbers(input: DeckNumbersInput): DeckNumbers {
 		retention: eligible >= RETENTION_MIN_REVIEWS ? kept / eligible : null,
 		retentionBase: eligible
 	};
+}
+
+/** Recall of one card type over the window (Progress → Overview, "Recall by card type"). */
+export interface KindRecall {
+	kind: StudyCardKind;
+	/** Share (0-1) of the eligible reviews graded Hard or better; null below RETENTION_MIN_REVIEWS. */
+	share: number | null;
+	/** How many eligible reviews the share is computed from. */
+	base: number;
+}
+
+/**
+ * recallByKind: the overall recall of `deckNumbers({deckId: null})` split by the card's kind. The same scope (live
+ * cards in an existing deck), window (the 30 learner days ending today) and eligible reviews (not a card's first
+ * review, not of a suspended card); a kind with no eligible review is left out. In CARD_KINDS order.
+ */
+export function recallByKind(
+	input: Pick<DeckNumbersInput, 'cards' | 'decks' | 'reviews' | 'now' | 'ctx' | 'addDays'>
+): KindRecall[] {
+	const { cards, decks, reviews, now, ctx, addDays } = input;
+	const day = ctx.day;
+	const existing = new Set([GENERAL_DECK_ID, ...decks.map((d) => d.id)]);
+	const kindOf = new Map<string, StudyCardKind>();
+	for (const card of cards) {
+		if (isSuspended(card) || !card.deckIds.some((id) => existing.has(id))) continue;
+		kindOf.set(card.id, card.kind);
+	}
+	const today = day.today(now.getTime());
+	const from = addDays(today, -(STATS_WINDOW_DAYS - 1));
+	const cutoff = now.getTime() - 33 * 24 * HOUR_MS;
+	const counts = new Map<StudyCardKind, { eligible: number; kept: number }>();
+	for (const fact of factsOf(reviews)) {
+		if (fact.ms < cutoff || fact.first) continue;
+		const kind = kindOf.get(fact.cardId);
+		if (kind === undefined) continue;
+		const d = day.dayOf(fact.ms);
+		if (d < from || d > today) continue;
+		const n = counts.get(kind) ?? { eligible: 0, kept: 0 };
+		n.eligible += 1;
+		if (fact.grade >= 2) n.kept += 1;
+		counts.set(kind, n);
+	}
+	return CARD_KINDS.flatMap((kind) => {
+		const n = counts.get(kind);
+		if (n === undefined) return [];
+		return [{ kind, share: n.eligible >= RETENTION_MIN_REVIEWS ? n.kept / n.eligible : null, base: n.eligible }];
+	});
 }
 
 /** The bar's parts in percent of the words: mastered, studied but not mastered, the rest. */

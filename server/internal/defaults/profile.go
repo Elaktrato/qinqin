@@ -105,6 +105,7 @@ type ProfileError struct {
 	Detail string
 }
 
+// Error names the code, and the detail when there is one.
 func (e *ProfileError) Error() string {
 	if e.Detail == "" {
 		return "defaults: invalid profile: " + e.Code

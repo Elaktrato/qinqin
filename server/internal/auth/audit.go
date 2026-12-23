@@ -67,6 +67,23 @@ var auditKeys = map[string]bool{
 	// pack's maker; its type goes in "kind") and a language code. The AI
 	// endpoint removal uses "provider" (the endpoint's server-made id).
 	"packId": true, "language": true,
+	// Group books (#583): the shared book's row id (never its title); the
+	// group goes in "groupId".
+	"bookId": true,
+	// AI budgets (#342): the monthly limit of calls a change set ("tokens"
+	// is its token limit; a key left out is not set). The server's key
+	// uses "field" and "to", and "provider" (a provider id).
+	"calls": true,
+	// Branding and legal pages (#339): the published version of the terms
+	// (a legal page's kind goes in "kind", its language count in "count").
+	"termsVersion": true,
+	// Problem reports: the report's id (its new status goes in "to"; never the person's text, the note or the
+	// issue address) and a reader key's id (never its name or the key).
+	"problemReportId": true, "keyId": true,
+	// The first start's languages (Setup): the meaning languages besides
+	// English, as codes ("language" holds the study languages, "count" the
+	// packs installed).
+	"meanings": true,
 	// Sign-in providers (#337) use "provider" (the provider's slug, chosen by
 	// an administrator) and "field"; never a subject, an email or a token.
 }

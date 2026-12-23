@@ -54,6 +54,21 @@ public class ReminderSpecTest {
     }
 
     @Test
+    public void theCapNeverSplitsAnEmoji() {
+        String grin = "\uD83D\uDE00";
+        // The 100th char would be the first half of the emoji: the cut falls before it.
+        ReminderSpec a = ReminderSpec.of(1, "t".repeat(99) + grin + "x", "b".repeat(499) + grin, 5L, "c", "n", null);
+        assertEquals("t".repeat(99), a.title);
+        assertEquals("b".repeat(499), a.body);
+        // An emoji that ends exactly at the cap is kept whole.
+        assertEquals("t".repeat(98) + grin, ReminderSpec.cap("t".repeat(98) + grin + "x", 100));
+        // So the stored copy equals the wanted one, and a replan finds nothing changed.
+        ReminderSpec b = ReminderSpec.decode(a.encode());
+        assertEquals(a.encode(), b.encode());
+        assertEquals(a.title, b.title);
+    }
+
+    @Test
     public void rearmKeepsOnlyTheFutureOnes() {
         ReminderSpec past = ReminderSpec.of(1, "t", "b", 1000L, "c", "n", null);
         ReminderSpec future = ReminderSpec.of(2, "t", "b", 9000L, "c", "n", null);

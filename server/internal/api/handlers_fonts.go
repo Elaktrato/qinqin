@@ -126,6 +126,7 @@ func (s *dictAPI) handleFontFile(w http.ResponseWriter, r *http.Request) {
 	h := w.Header()
 	setFileHeaders(h, "font/woff2")
 	h.Set("Cache-Control", "public, max-age=31536000, immutable")
+	varyOrigin(h)
 	h.Set("ETag", `"`+m[1]+`"`)
 	serveContent(w, r, time.Time{}, f)
 }

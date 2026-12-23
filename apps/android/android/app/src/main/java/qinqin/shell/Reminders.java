@@ -1,6 +1,7 @@
 package qinqin.shell;
 
 import android.app.AlarmManager;
+import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -8,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.service.notification.StatusBarNotification;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import java.util.ArrayList;
@@ -60,16 +62,84 @@ final class Reminders {
     }
 
     static synchronized void remove(Context c, int id) {
-        List<ReminderSpec> list = new ArrayList<>();
-        for (ReminderSpec s : all(c)) if (s.id != id) list.add(s);
-        save(c, list);
+        forget(c, id, null);
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         am.cancel(alarmIntent(c, id));
+    }
+
+    /**
+     * Drops `id` from the stored set, under the lock that replaceAll and put take, so neither can lose a write to it.
+     * With `only` given, only while the stored one is still that reminder (a replan may have replaced it meanwhile).
+     */
+    private static synchronized void forget(Context c, int id, ReminderSpec only) {
+        List<ReminderSpec> list = new ArrayList<>();
+        boolean changed = false;
+        for (ReminderSpec s : all(c)) {
+            if (s.id == id && (only == null || s.encode().equals(only.encode()))) changed = true;
+            else list.add(s);
+        }
+        if (changed || only == null) save(c, list);
     }
 
     static synchronized void removeAll(Context c) {
         for (ReminderSpec s : all(c)) remove(c, s.id);
         save(c, new ArrayList<>());
+    }
+
+    /**
+     * Replaces the stored reminders by `wanted` (one replan of the web app, #594) and touches only what changed:
+     * removed ones lose their alarm, new and changed ones are armed, unchanged ones keep theirs. An unchanged one whose
+     * alarm is gone (the app was force-stopped) is armed again. The stored set is written only when it changes. A
+     * notification already shown is dismissed unless the plan still has its id (record 0011: nothing rather than old
+     * counts); a shown one has fired and the plan has only future slots, so every replan in practice dismisses them
+     * all. When the shown ones cannot be read, all are dismissed.
+     *
+     * The class lock is held across the binder calls (AlarmManager, NotificationManager, PendingIntent lookups) on
+     * purpose: post and forget must not see the stored set half replaced. That is acceptable because a plan holds a
+     * few slots (a week of them at most), so the whole call takes tens of milliseconds.
+     */
+    static synchronized ReminderDiff replaceAll(Context c, List<ReminderSpec> wanted) {
+        Set<Integer> shown = shown(c);
+        ReminderDiff d = ReminderDiff.of(all(c), wanted, shown == null ? new HashSet<>() : shown);
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        for (int id : d.removed) am.cancel(alarmIntent(c, id));
+        for (ReminderSpec s : d.armed) {
+            ensureChannel(c, s.channelId, s.channelName);
+            arm(c, s);
+        }
+        for (ReminderSpec s : d.kept) if (!isArmed(c, s.id)) arm(c, s);
+        if (d.changesStore()) save(c, d.next);
+        try {
+            NotificationManagerCompat nm = NotificationManagerCompat.from(c);
+            if (shown == null) nm.cancelAll();
+            else for (int id : d.dismissed) nm.cancel(id);
+        } catch (RuntimeException ignored) {
+            // the service is unavailable: nothing can be dismissed now, the next replan tries again
+        }
+        return d;
+    }
+
+    /**
+     * The ids of the notifications in the shade; null when they cannot be read. Only reminders post notifications in
+     * this app (untagged, by their id).
+     */
+    private static Set<Integer> shown(Context c) {
+        try {
+            NotificationManager nm = c.getSystemService(NotificationManager.class);
+            Set<Integer> out = new HashSet<>();
+            for (StatusBarNotification n : nm.getActiveNotifications()) {
+                if (n.getTag() == null) out.add(n.getId());
+            }
+            return out;
+        } catch (RuntimeException unavailable) {
+            return null;
+        }
+    }
+
+    /** Whether the alarm of a reminder still exists (a force stop removes the app's alarms and their intents). */
+    private static boolean isArmed(Context c, int id) {
+        Intent i = new Intent(c, ReminderReceiver.class).putExtra(EXTRA_ID, id);
+        return PendingIntent.getBroadcast(c, id, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_NO_CREATE) != null;
     }
 
     /** Every scheduled reminder and every notification already shown (the server changed: they belong to the old account). */
@@ -108,7 +178,12 @@ final class Reminders {
         }
     }
 
-    /** Posts the notification of a stored reminder (ReminderReceiver) and forgets it. */
+    /**
+     * Posts the notification of a stored reminder (ReminderReceiver) and forgets it. ReminderReceiver read `spec`
+     * before this call; a replan may have replaced or dropped it since. So the check, the notify and the forget happen
+     * under the class lock that replaceAll takes: when the stored copy is gone or differs, nothing is shown (its old
+     * text would be an old count).
+     */
     static void post(Context c, ReminderSpec spec) {
         ensureChannel(c, spec.channelId, spec.channelName);
         Intent open = new Intent(c, NotificationTapActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -121,13 +196,16 @@ final class Reminders {
             .setStyle(new NotificationCompat.BigTextStyle().bigText(spec.body))
             .setContentIntent(tap)
             .setAutoCancel(true);
-        try {
-            NotificationManagerCompat.from(c).notify(spec.id, b.build());
-        } catch (SecurityException denied) {
-            // POST_NOTIFICATIONS revoked since it was scheduled: nothing to show.
+        Notification n = b.build();
+        synchronized (Reminders.class) {
+            ReminderSpec stored = get(c, spec.id);
+            if (stored == null || !stored.encode().equals(spec.encode())) return;
+            try {
+                NotificationManagerCompat.from(c).notify(spec.id, n);
+            } catch (SecurityException denied) {
+                // POST_NOTIFICATIONS revoked since it was scheduled: nothing to show.
+            }
+            forget(c, spec.id, spec);
         }
-        List<ReminderSpec> rest = new ArrayList<>();
-        for (ReminderSpec s : all(c)) if (s.id != spec.id) rest.add(s);
-        save(c, rest);
     }
 }

@@ -1,0 +1,67 @@
+{
+	"version": 1,
+	"rule": "settings/ipa-cards",
+	"note": "Show IPA on cards (#745, Portuguese plan P8). The workspace-settings key `ipaCards`: \"back\" (the default: a card shows the word's IPA readings with the answer only) or \"never\" (no IPA on cards; the word page and the lookup popup keep it). It applies to a language whose profile has `ipa` (languages/profiles.json: Portuguese); a language without it keeps its IPA as a plain reading. On the front an IPA reading is never shown and never a hint (cards/hints.json), whatever the mode. Web: apps/web/src/lib/languages/ipaCards.ts, decoded by ipaCards.test.ts.",
+	"key": "ipaCards",
+	"modes": ["back", "never"],
+	"default": "back",
+	"parse": [
+		{ "name": "no member: back", "settings": {}, "expect": "back" },
+		{ "name": "null settings", "settings": null, "expect": "back" },
+		{ "name": "never", "settings": { "ipaCards": "never" }, "expect": "never" },
+		{ "name": "back", "settings": { "ipaCards": "back" }, "expect": "back" },
+		{ "name": "an unknown mode is the default", "settings": { "ipaCards": "front" }, "expect": "back" },
+		{ "name": "case matters", "settings": { "ipaCards": "NEVER" }, "expect": "back" },
+		{ "name": "a member that is not a string is the default", "settings": { "ipaCards": false }, "expect": "back" }
+	],
+	"readings": [
+		{
+			"name": "Portuguese, back of the card: the IPA shows",
+			"language": "pt",
+			"side": "back",
+			"settings": {},
+			"readings": ["ipa"],
+			"expect": ["ipa"]
+		},
+		{
+			"name": "Portuguese, front of the card: no IPA, not even as a hint",
+			"language": "pt",
+			"side": "front",
+			"settings": {},
+			"readings": ["ipa"],
+			"expect": []
+		},
+		{
+			"name": "Portuguese, never: no IPA with the answer either",
+			"language": "pt-PT",
+			"side": "back",
+			"settings": { "ipaCards": "never" },
+			"readings": ["ipa", "ipa"],
+			"expect": []
+		},
+		{
+			"name": "Portuguese: another reading type is not IPA and stays",
+			"language": "pt",
+			"side": "front",
+			"settings": { "ipaCards": "never" },
+			"readings": ["ipa", "article"],
+			"expect": ["article"]
+		},
+		{
+			"name": "German: its IPA is a plain reading, on both sides, whatever is stored",
+			"language": "de",
+			"side": "front",
+			"settings": { "ipaCards": "never" },
+			"readings": ["ipa", "article"],
+			"expect": ["ipa", "article"]
+		},
+		{
+			"name": "the type is matched trimmed and case-blind",
+			"language": "pt",
+			"side": "back",
+			"settings": { "ipaCards": "never" },
+			"readings": [" IPA "],
+			"expect": []
+		}
+	]
+}

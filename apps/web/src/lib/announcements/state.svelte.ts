@@ -11,6 +11,10 @@ export interface AnnouncementsDeps {
 	document: VisibilitySource | null;
 }
 
+/**
+ * The person's announcements (#320): loaded at the start and when the tab comes back; dismissing hides at once and
+ * tells the server.
+ */
 export class Announcements {
 	readonly #deps: AnnouncementsDeps;
 	#list = $state<AnnouncementItem[]>([]);
@@ -56,7 +60,9 @@ export class Announcements {
 
 	async load(): Promise<void> {
 		try {
-			const list = await this.#deps.api<{ announcements: AnnouncementItem[] }>('/api/announcements');
+			const list = await this.#deps.api<{ announcements: AnnouncementItem[] }, 'GET /api/announcements'>(
+				'/api/announcements'
+			);
 			if (!this.#deps.alive()) return;
 			this.#list = Array.isArray(list?.announcements) ? list.announcements : [];
 			this.#failed = false;
@@ -78,7 +84,9 @@ export class Announcements {
 			(this.#list = this.#list.map((a) => (a.id === id ? { ...a, dismissed } : a)));
 		set(true);
 		try {
-			await this.#deps.api(`/api/announcements/${id}/dismiss`, { method: 'POST' });
+			await this.#deps.api<void, 'POST /api/announcements/{id}/dismiss'>(`/api/announcements/${id}/dismiss`, {
+				method: 'POST'
+			});
 		} catch (err) {
 			if (this.#deps.alive()) set(false);
 			throw err;

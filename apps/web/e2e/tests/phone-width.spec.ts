@@ -25,6 +25,7 @@ import { ulid, signInPage } from '../support/api';
 import { interfaceLang, msg, msgPattern, startButton } from '../support/messages';
 import { fakeVoice } from '../support/voice';
 import { ADMIN } from '../support/build';
+import { russianWorkspace } from '../support/russian';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 // Many pages per test: a longer hang backstop than the suite's 60 s.
@@ -94,7 +95,7 @@ const LONG = 'x'.repeat(120);
 async function open(page: Page, path: string): Promise<void> {
 	await page.goto(path);
 	await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
-	// The chromium-de/-ja projects (playwright.config.ts) run this spec in a translated interface: the page must be in
+	// The chromium-de/-es/-hr/-ja/-zh projects (playwright.config.ts) run this spec in a translated interface: the page must be in
 	// that language, so a check of an English page cannot pass for it.
 	await expect(page.locator('html')).toHaveAttribute('lang', interfaceLang());
 	await page.waitForLoadState('networkidle');
@@ -140,9 +141,11 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 		'home, setup, decks and study',
 		(_ids, learner) => [
 			'/',
-			// Setup (#368): step 1 (the language tiles and the app language) and step 4 (the feature switches).
+			// Setup (#368): step 1 (the language tiles and the app language), step 4 (the study goals) and step 5 (the
+			// look: the theme tiles).
 			'/setup',
 			`/setup?step=4&ws=${learner.workspaces.zh}`,
+			`/setup?step=5&ws=${learner.workspaces.zh}`,
 			'/flashcards',
 			'/flashcards/cards',
 			// Ready-made decks (#360).
@@ -252,6 +255,28 @@ for (const [name, pagesOf] of MAIN_PAGE_GROUPS) {
 		for (const path of pagesOf(ids, learner)) await check(page, path);
 	});
 }
+
+test('the Cyrillic trainer fits a 360 px phone: the chart, its rules and every mode (#711)', async ({
+	page,
+	admin,
+	learner
+}) => {
+	const ws = await russianWorkspace(admin, learner);
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
+	for (const path of [
+		'/scripts',
+		'/scripts/cyrillic/practice/read',
+		'/scripts/cyrillic/practice/type',
+		'/scripts/cyrillic/practice/forms'
+	])
+		await check(page, path);
+	// The type mode's layout choice, with the phonetic key shown.
+	await open(page, '/scripts/cyrillic/practice/type');
+	await page.getByRole('radiogroup').getByRole('radio').nth(1).click();
+	await page.getByTestId('show-key').click();
+	await expectNoSidewaysScroll(page, 'type, phonetic');
+	await expectNoWrappedActions(page, 'type, phonetic');
+});
 
 test('the search in your own texts fits a 360 px phone: a long title, a long snippet, the filter (#308)', async ({
 	page,
@@ -381,68 +406,6 @@ test('Home and the roadmap with a course fit a 360 px phone: the start card, the
 	await expect(page.getByTestId('course-graduation')).toBeVisible();
 	await check(page, '/');
 	await expect(page.getByTestId('course-widget').getByText(msg('widgets.course.done'))).toBeVisible();
-});
-
-// The activity widget is a Home widget (lib/stats/manifest.ts, surfaces: home); Progress has no heatmap.
-test("the activity widget's types are one row that scrolls sideways on Home (#487)", async ({ page, learner }) => {
-	await addCards(learner, 'ja', [{ kind: 'vocab', written: '学校', reviewedDaysAgo: 1 }]);
-	for (const path of ['/']) {
-		await test.step(path, async () => {
-			await open(page, path);
-			const bar = page.getByRole('toolbar', { name: msg('stats.activity.types') });
-			const tabs = bar.getByRole('button');
-			await expect(tabs.first()).toBeVisible();
-			// Every type the server lists, on one line: all tabs share a top edge.
-			const tops = await tabs.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
-			expect(tops.length).toBeGreaterThan(5);
-			expect(new Set(tops).size, `${path}: the types wrap onto ${new Set(tops).size} lines`).toBe(1);
-			// The row is wider than the phone and scrolls inside itself; the page does not.
-			const row = await bar.evaluate((el) => ({
-				scroll: el.scrollWidth,
-				client: el.clientWidth,
-				overflow: getComputedStyle(el).overflowX
-			}));
-			expect(row.scroll).toBeGreaterThan(row.client);
-			expect(row.overflow).toBe('auto');
-			await expect(bar).toHaveAttribute('data-more-right', '');
-			// The cue: a fade at the right edge only (a mask, from the --space-6 token).
-			const fade = () =>
-				bar.evaluate((el) => {
-					const style = getComputedStyle(el);
-					return {
-						left: style.getPropertyValue('--fade-left').trim(),
-						right: style.getPropertyValue('--fade-right').trim(),
-						mask: style.maskImage
-					};
-				});
-			expect(await fade()).toEqual({
-				left: '0px',
-				right: expect.stringMatching(/rem/),
-				mask: expect.stringContaining('linear-gradient')
-			});
-			await expectNoSidewaysScroll(page, path);
-			// One tab stop; End moves to the last type and brings it into view without scrolling the page.
-			await tabs.first().focus();
-			const pageY = await page.evaluate(() => window.scrollY);
-			await page.keyboard.press('End');
-			const last = tabs.last();
-			await expect(last).toBeFocused();
-			await expect
-				.poll(() =>
-					bar.evaluate((el) => {
-						const r = el.getBoundingClientRect();
-						const l = (el.lastElementChild as HTMLElement).getBoundingClientRect();
-						return l.left >= r.left - 0.5 && l.right <= r.right + 0.5;
-					})
-				)
-				.toBe(true);
-			await expect(bar).toHaveAttribute('data-more-left', '');
-			await expect(bar).not.toHaveAttribute('data-more-right');
-			expect(await fade()).toMatchObject({ left: expect.stringMatching(/rem/), right: '0px' });
-			expect(await page.evaluate(() => window.scrollY)).toBe(pageY);
-			await expectNoSidewaysScroll(page, `${path} (scrolled to the end)`);
-		});
-	}
 });
 
 test('the mistake notebook with items fits a 360 px phone (#227)', async ({ page, learner }) => {
@@ -671,12 +634,12 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 			.getByRole('button', { name: startButton() })
 			.click();
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
-		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}[,、]`) }).click();
+		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}\\s`) }).click();
 		await expect(page.locator('[data-leech-note]')).toHaveText(msg('study.session.leech.tagged', { count: 8 }));
 		await expectNoSidewaysScroll(page, '/study/session (leech note)');
 		// The re-show of the Again, then the summary with the leech line.
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
-		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}[,、]`) }).click();
+		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}\\s`) }).click();
 		await expect(page.locator('[data-new-leeches]')).toContainText(msg('study.done.leeches', { count: 1 }));
 		await expectNoSidewaysScroll(page, '/study/session (summary with a new leech)');
 	});

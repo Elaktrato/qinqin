@@ -1,17 +1,19 @@
 // Helpers of the emulator job (#35): adb, a dependency-free Chrome DevTools Protocol client over Node's global
 // WebSocket, and a step recorder that prints a machine-readable summary. No Playwright, no `ws`.
+import { jsLiteral } from './jsLiteral.mjs';
 import { execFileSync, spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { RelaunchCounter, SHELL_RETRY, pickTarget, withRecovery } from './recover.mjs';
-import { PAGE_STATE, diagnose } from './diagnose.mjs';
+import { AppGone, RelaunchCounter, SHELL_RETRY, goneWatch, pickTarget, withRecovery } from './recover.mjs';
+import { PAGE_STATE, diagnose, killReasons, relevantLogcat } from './diagnose.mjs';
+import { parsePidof, pidofCommand, sleep, waitFor } from './waits.mjs';
 
 export const PKG = process.env.E2E_PACKAGE || 'io.github.elaktrato.qinqin';
 export const OUT = process.env.E2E_OUT || join(process.cwd(), 'e2e-out');
 mkdirSync(OUT, { recursive: true });
 const ADB = process.env.ADB || 'adb';
 
-export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+export { sleep, waitFor };
 
 /** adb: runs `adb <args>`; returns trimmed stdout. A failing command throws unless `soft`. */
 export function adb(args, { soft = false, timeout = 120_000 } = {}) {
@@ -27,23 +29,6 @@ export function adb(args, { soft = false, timeout = 120_000 } = {}) {
 		throw new Error(`adb ${args.join(' ')}: ${(err.stderr || err.message || '').toString().trim()}`, {
 			cause: err
 		});
-	}
-}
-
-export async function waitFor(what, fn, { timeout = 30_000, interval = 500 } = {}) {
-	const until = Date.now() + timeout;
-	let last;
-	for (;;) {
-		try {
-			const v = await fn();
-			if (v) return v;
-			last = undefined;
-		} catch (err) {
-			last = err;
-		}
-		if (Date.now() > until)
-			throw new Error(`timeout (${timeout} ms) waiting for ${what}${last ? `: ${last.message}` : ''}`);
-		await sleep(interval);
 	}
 }
 
@@ -87,13 +72,17 @@ export function screenshot(name) {
 	}
 }
 
+/** The pid of Google Play services' persistent process ("" or an adb error when it is not running). */
+export const gmsPid = () =>
+	adb(['shell', 'pidof', 'com.google.android.gms.persistent'], { soft: true }).split(/\s+/)[0];
+
 /**
  * gmsSettled: waits until Google Play services (the google_apis image) stopped restarting: its persistent process
  * keeps one pid for `quietMs`. A restart of it kills apps bound to its fonts provider, ours included, so the driver
  * starts only after it has settled (or after `max` ms, whichever comes first).
  */
 export async function gmsSettled({ quietMs = 20_000, max = 120_000 } = {}) {
-	const pidOf = () => adb(['shell', 'pidof', 'com.google.android.gms.persistent'], { soft: true }).split(/\s+/)[0];
+	const pidOf = gmsPid;
 	const t0 = Date.now();
 	let pid = pidOf();
 	let since = Date.now();
@@ -109,6 +98,9 @@ export async function gmsSettled({ quietMs = 20_000, max = 120_000 } = {}) {
 	}
 	return { settled: Date.now() - since >= quietMs, waitedMs: Date.now() - t0, restarts, pid };
 }
+
+/** pidofProbe: `{ ran, pid }` of a process on the device (waits.mjs parsePidof): tells "no process" from an adb error. */
+export const pidofProbe = (name) => parsePidof(adb(['shell', pidofCommand(name)], { soft: true }));
 
 export function appPid() {
 	const out = adb(['shell', 'pidof', PKG], { soft: true });
@@ -154,6 +146,8 @@ export class Cdp {
 		this.prefix = '';
 		/** The relaunch count when this page was attached: a relaunch after it means the page is gone (#352). */
 		this.attachedAt = relaunches.count;
+		/** The shell's first-page retries when this page was attached: a later one belongs to a relaunch after it (#771). */
+		this.retriesAt = shellRetries.count;
 		liveCdps.add(this);
 		ws.addEventListener('message', (ev) => {
 			const msg = JSON.parse(ev.data);
@@ -210,14 +204,22 @@ export class Cdp {
 	}
 }
 
-/** connectPage: attaches to the app's WebView page whose URL starts with `prefix` (adb forward + /json + WebSocket). */
-export async function connectPage(prefix, { timeout = 60_000 } = {}) {
+/**
+ * connectPage: attaches to the app's WebView page whose URL starts with `prefix` (adb forward + /json + WebSocket).
+ * With `alive: true` the app's process must stay: once pidof finds none three times in a row (recover.mjs goneWatch)
+ * it throws AppGone with the logcat lines that say how the process went, instead of waiting out `timeout` (#767).
+ */
+export async function connectPage(prefix, { timeout = 60_000, alive = false } = {}) {
 	// One prefix, or several in order of preference (pickTarget): the first that has a page is attached.
 	const prefixes = Array.isArray(prefix) ? prefix : [prefix];
-	return waitFor(
+	const gone = alive ? goneWatch() : () => false;
+	const GONE = Symbol('gone');
+	const found = await waitFor(
 		`a WebView page at ${prefixes.join(' or ')}`,
 		async () => {
-			const pid = appPid();
+			const probe = pidofProbe(PKG);
+			if (gone(probe)) return GONE;
+			const pid = probe.pid;
 			if (!pid) return null;
 			adb(['forward', 'tcp:9222', `localabstract:webview_devtools_remote_${pid}`]);
 			const res = await fetch('http://127.0.0.1:9222/json');
@@ -234,7 +236,7 @@ export async function connectPage(prefix, { timeout = 60_000 } = {}) {
 				await cdp.send('Runtime.evaluate', { expression: '1+1', returnByValue: true }, 8_000);
 			} catch (err) {
 				console.log(
-					`target ${pages[0].url} did not answer (${err.message}); targets: ${JSON.stringify(pages.map((p) => p.url))}`
+					`target ${pages[0].url} did not answer (${err.message}); targets: ${jsLiteral(pages.map((p) => p.url))}`
 				);
 				cdp.close();
 				return null;
@@ -244,7 +246,20 @@ export async function connectPage(prefix, { timeout = 60_000 } = {}) {
 		},
 		{ timeout, interval: 1000 }
 	);
+	if (found === GONE) {
+		const reasons = appKills();
+		throw Object.assign(
+			new AppGone(
+				`the app's process is gone while waiting for a page at ${prefixes.join(' or ')}${reasons.length ? `: ${reasons.join(' | ')}` : ' (no reason in logcat)'}`
+			),
+			{ reasons }
+		);
+	}
+	return found;
 }
+
+/** appKills: the logcat lines that tell how the app's process went away (diagnose.mjs killReasons). */
+export const appKills = () => killReasons(adb(['logcat', '-d', '-v', 'time'], { soft: true, timeout: 60_000 }), PKG);
 
 /**
  * pageState: what the page is doing (diagnose.mjs PAGE_STATE) plus the DevTools page targets on `origin`, and a
@@ -283,7 +298,7 @@ export async function waitForPage(cdp, origin, what, fn, opts, record = () => {}
 	} catch (err) {
 		const state = await pageState(cdp, origin);
 		record(state);
-		throw new Error(`${err.message}; page: ${state.reading}; ${JSON.stringify({ ...state, reading: undefined })}`, {
+		throw new Error(`${err.message}; page: ${state.reading}; ${jsLiteral({ ...state, reading: undefined })}`, {
 			cause: err
 		});
 	}
@@ -355,9 +370,7 @@ export class Recorder {
 /** Prints the log lines that matter when something fails (the whole log goes to e2e-out/logcat.txt). */
 export function logcatTail(lines = 120) {
 	const all = adb(['logcat', '-d', '-v', 'time'], { soft: true, timeout: 60_000 });
-	const keep = all
-		.split('\n')
-		.filter((l) => /chromium|Capacitor|qinqin|WebView|ServiceWorker|AndroidRuntime|FATAL/i.test(l));
+	const keep = relevantLogcat(all);
 	console.log(`--- logcat (last ${lines} relevant lines of ${keep.length})\n${keep.slice(-lines).join('\n')}`);
 	return all;
 }

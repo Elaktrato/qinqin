@@ -9,11 +9,9 @@ import (
 	"log"
 	"net/http"
 	"net/url"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
-	"unicode"
 
 	"github.com/coreos/go-oidc/v3/oidc"
 	"golang.org/x/oauth2"
@@ -76,6 +74,7 @@ type oidcEntry struct {
 	// handoff
 	subject, email, username string
 	emailVerified            bool
+	groups                   []string // the provider's groups claim (#379), a sign-in's only
 	// confirmed
 	twoFactor bool
 	expires   time.Time
@@ -233,11 +232,17 @@ func (s *authAPI) enabledProvider(w http.ResponseWriter, r *http.Request) (auth.
 // beginFlow discovers the provider and answers the authorization URL and
 // the binding secret.
 func (s *authAPI) beginFlow(w http.ResponseWriter, r *http.Request, p auth.OIDCProvider, e oidcEntry) {
-	rt, err := s.discover(r.Context(), p)
-	if err != nil {
-		log.Printf("oidc: discovery of provider %q failed: %s", p.Slug, discoveryKind(err))
-		writeError(w, http.StatusBadGateway, "provider_unavailable", "The sign-in provider could not be reached. Try again later or ask an administrator.")
-		return
+	var cfg *oauth2.Config
+	if isOAuthKind(p) {
+		cfg = s.adapterConfig(p, "")
+	} else {
+		rt, err := s.discover(r.Context(), p)
+		if err != nil {
+			log.Printf("oidc: discovery of provider %q failed: %s", p.Slug, discoveryKind(err))
+			writeError(w, http.StatusBadGateway, "provider_unavailable", "The sign-in provider could not be reached. Try again later or ask an administrator.")
+			return
+		}
+		cfg = s.oauthConfig(p, rt, "")
 	}
 	state := auth.NewOpaqueToken()
 	binding := auth.NewOpaqueToken()
@@ -254,12 +259,18 @@ func (s *authAPI) beginFlow(w http.ResponseWriter, r *http.Request, p auth.OIDCP
 		writeInternal(w, r, err)
 		return
 	}
-	opts := []oauth2.AuthCodeOption{oauth2.S256ChallengeOption(e.verifier), oidc.Nonce(e.nonce)}
-	if e.purpose == oidcConfirm {
+	opts := []oauth2.AuthCodeOption{oauth2.S256ChallengeOption(e.verifier)}
+	switch {
+	case isOAuthKind(p) && e.purpose == oidcConfirm:
+		opts = append(opts, adapterConfirmParams(p.Kind)...)
+	case isOAuthKind(p):
+	case e.purpose == oidcConfirm:
 		// A confirmation is a fresh sign-in at the provider.
-		opts = append(opts, oauth2.SetAuthURLParam("prompt", "login"), oauth2.SetAuthURLParam("max_age", "0"))
+		opts = append(opts, oidc.Nonce(e.nonce), oauth2.SetAuthURLParam("prompt", "login"), oauth2.SetAuthURLParam("max_age", "0"))
+	default:
+		opts = append(opts, oidc.Nonce(e.nonce))
 	}
-	authURL := s.oauthConfig(p, rt, "").AuthCodeURL(state, opts...)
+	authURL := cfg.AuthCodeURL(state, opts...)
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusOK, map[string]any{"url": authURL, "binding": binding,
 		"expiresAt": s.now().Add(oidcFlowTTL).UTC().Format(time.RFC3339)})
@@ -471,6 +482,9 @@ func (s *authAPI) redirectFragment(w http.ResponseWriter, to string) {
 // party, the nonce, and for a confirmation a fresh auth_time. It returns
 // the handoff, or a failure kind for the log (never a token or a claim).
 func (s *authAPI) finishCode(ctx context.Context, prov auth.OIDCProvider, flow oidcEntry, code string) (oidcEntry, string) {
+	if isOAuthKind(prov) {
+		return s.finishAdapter(ctx, prov, flow, code)
+	}
 	rt, err := s.discover(ctx, prov)
 	if err != nil {
 		return oidcEntry{}, "discovery"
@@ -526,6 +540,13 @@ func (s *authAPI) finishCode(ctx context.Context, prov auth.OIDCProvider, flow o
 	h.email = strings.TrimSpace(c.Email)
 	h.emailVerified = c.verified()
 	h.username = c.PreferredUsername
+	if flow.purpose == oidcLogin && prov.GroupsClaim != "" {
+		var raw map[string]any
+		if err := idt.Claims(&raw); err != nil {
+			return oidcEntry{}, "claims"
+		}
+		h.groups = auth.OIDCClaimValues(raw[prov.GroupsClaim])
+	}
 	return h, ""
 }
 
@@ -622,8 +643,10 @@ func (s *authAPI) completeConfirm(w http.ResponseWriter, r *http.Request, p *aut
 		return
 	}
 	token := auth.NewOpaqueToken()
+	// An adapter's confirmation never stands for the second step: nothing
+	// made the person sign in again there (#343).
 	if err := s.oidcFlows.put(s.now(), token, oidcEntry{kind: oidcKindConfirmed, userID: p.User.ID, sessionID: p.SessionID,
-		providerID: prov.ID, twoFactor: prov.TrustMFA}, oidcConfirmTTL); errors.Is(err, errOIDCStoreFull) {
+		providerID: prov.ID, twoFactor: prov.TrustMFA && !isOAuthKind(prov)}, oidcConfirmTTL); errors.Is(err, errOIDCStoreFull) {
 		writeBusy(w)
 		return
 	} else if err != nil {
@@ -730,162 +753,4 @@ func (s *authAPI) oidcSession(w http.ResponseWriter, r *http.Request, prov auth.
 		}
 	}
 	s.respondSignIn(w, r, u, plan, token, device, factorProvider)
-}
-
-// newAccountHold is the hook of #321's approval queue: whether a new
-// account from source ("register", "oidc") waits for an administrator.
-// It never holds: oidcSignUp makes accounts only in the open and invite
-// modes, so #321's approval mode refuses a provider sign-up with
-// oidc_not_linked and makes nothing (plan Ruling: a queued request would
-// need the provider's subject stored for the link at approval, a new
-// column and an approval path for links; refusing is the smaller safe
-// change). Wiring it later: submit through auth.SubmitRegistration here.
-func (s *authAPI) newAccountHold(ctx context.Context, source string) (bool, error) {
-	return false, nil
-}
-
-// oidcSignUp creates an account for an unlinked provider subject when the
-// instance and the provider allow new accounts.
-func (s *authAPI) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.OIDCProvider, h oidcEntry, device string) {
-	notLinked := func() {
-		writeError(w, http.StatusForbidden, "oidc_not_linked", "No qinqin account is linked to this provider account. Sign in another way and link it under Settings, Account.")
-	}
-	set, err := auth.LoadSettings(r.Context(), s.db)
-	if err != nil {
-		writeInternal(w, r, err)
-		return
-	}
-	users, err := auth.CountUsers(r.Context(), s.db)
-	if err != nil {
-		writeInternal(w, r, err)
-		return
-	}
-	switch {
-	case users == 0, !prov.AllowSignup, set.Registration == "closed":
-		notLinked()
-		return
-	case set.Registration == "invite" && h.invite == "":
-		notLinked()
-		return
-	case set.Registration != "invite" && set.Registration != "open":
-		notLinked()
-		return
-	}
-	// The verified-email case (plan Ruling): told, never linked. Only where a
-	// new account could be made (#330 accounts review): elsewhere the answer
-	// is the same oidc_not_linked as for any unlinked provider account, so a
-	// provider that marks unproven addresses verified cannot probe them.
-	if h.emailVerified && h.email != "" {
-		if _, norm, err := auth.ApplyEmailPolicy("optional", &h.email); err == nil && norm != nil {
-			taken, err := auth.EmailTaken(r.Context(), s.db, *norm, 0)
-			if err != nil {
-				writeInternal(w, r, err)
-				return
-			}
-			if taken {
-				writeError(w, http.StatusConflict, "provider_account_exists", "An account with this email address already exists. Sign in to it and link this provider under Settings, Account.")
-				return
-			}
-		}
-	}
-	// No new account during maintenance (#340): it would be a write.
-	if refused, err := s.signInRefused(r.Context(), model.User{}); err != nil {
-		writeInternal(w, r, err)
-		return
-	} else if refused {
-		s.writeSignInMaintenance(w, r)
-		return
-	}
-	if held, err := s.newAccountHold(r.Context(), "oidc"); err != nil {
-		writeInternal(w, r, err)
-		return
-	} else if held {
-		notLinked()
-		return
-	}
-	nu := auth.NewUser{}
-	if set.EmailPolicy != "off" && h.email != "" {
-		if disp, norm, err := auth.ApplyEmailPolicy(set.EmailPolicy, &h.email); err == nil {
-			nu.Email, nu.EmailNorm = disp, norm
-		}
-	}
-	if set.EmailPolicy == "required" && nu.Email == nil {
-		writeError(w, http.StatusUnprocessableEntity, "email_required", "An email address is required, and the provider did not send a usable one.")
-		return
-	}
-	var email *string
-	if h.email != "" {
-		email = &h.email
-	}
-	invite := ""
-	if set.Registration == "invite" || h.invite != "" {
-		invite = h.invite
-	}
-	var u model.User
-	for i, name := range oidcUsernames(h.username, h.email) {
-		if i >= 20 {
-			break
-		}
-		if err := auth.CheckNewUsername(r.Context(), s.db, name); err != nil {
-			continue
-		}
-		nu.Username = name
-		u, err = auth.CreateOIDCUser(r.Context(), s.db, invite, nu, prov.ID, h.subject, email)
-		if errors.Is(err, auth.ErrUsernameTaken) {
-			continue
-		}
-		break
-	}
-	switch {
-	case errors.Is(err, auth.ErrInviteInvalid):
-		writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
-		return
-	case errors.Is(err, auth.ErrOIDCSubjectTaken):
-		writeError(w, http.StatusConflict, "oidc_subject_taken", "This provider account is already linked to another qinqin account.")
-		return
-	case err != nil:
-		writeInternal(w, r, err)
-		return
-	case u.ID == 0:
-		writeInternal(w, r, errors.New("oidc: the sign-in resolved no account"))
-		return
-	}
-	// The administrator's defaults for new accounts (#314).
-	s.applyNewAccountDefaults(r.Context(), u.ID)
-	s.oidcSession(w, r, prov, u, device)
-}
-
-// oidcUsernames proposes usernames for a new provider account: the
-// preferred username, else the email's local part, else "user", cleaned to
-// the username alphabet, then numbered variants.
-func oidcUsernames(preferred, email string) []string {
-	clean := func(s string) string {
-		var b strings.Builder
-		for _, r := range strings.TrimSpace(s) {
-			switch {
-			case r < 0x80 && (unicode.IsLetter(r) || unicode.IsDigit(r)), r == '.', r == '_', r == '-':
-				b.WriteRune(unicode.ToLower(r))
-			case unicode.IsLetter(r) || unicode.IsDigit(r):
-				b.WriteRune(r)
-			}
-		}
-		out := []rune(strings.Trim(b.String(), ".-_"))
-		if len(out) > 24 {
-			out = out[:24]
-		}
-		return string(out)
-	}
-	base := clean(preferred)
-	if len([]rune(base)) < 3 {
-		local, _, _ := strings.Cut(email, "@")
-		base = clean(local)
-	}
-	if len([]rune(base)) < 3 {
-		base = "user"
-	}
-	out := []string{base}
-	for i := 2; i <= 20; i++ {
-		out = append(out, base+strconv.Itoa(i))
-	}
-	return out
 }

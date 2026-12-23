@@ -1,0 +1,11 @@
+{
+  "id": "pt-forms",
+  "name": "Portuguese word forms",
+  "version": "kaikki-sample",
+  "type": "lemma-forms",
+  "language": "pt",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "European Portuguese word forms with their dictionary form, part of speech and grammemes: the index that leads a conjugated verb, a plural or a feminine to its word (fui: ser and ir) and a contraction to its parts (do: de + o). The forms come from the conjugation and declension tables of [English Wiktionary](https://en.wiktionary.org) (and, for words it lacks, [German Wiktionary](https://de.wiktionary.org)) via [kaikki.org](https://kaikki.org), as the pt-words pack holds them, and from English Wiktionary's pages of inflected forms and diminutives, shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). qinqin wrote the grammemes, added the feminine and plural of each past participle and the parts of each contraction automatically; it holds no meanings.",
+  "format": "forms-tsv"
+}

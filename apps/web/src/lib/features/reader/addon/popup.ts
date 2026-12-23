@@ -49,6 +49,7 @@ export function popupView(settings: AddonSettings, check: CheckResult | null): P
 /** The line under the switch: hold the trigger key, plain hover, or lookups are off. */
 export type Hint = { kind: 'hold'; trigger: Exclude<TriggerKey, 'none'> } | { kind: 'plain' } | { kind: 'off' };
 
+/** What the toolbar panel's hint says: off, hover to look up, or hold the trigger key. */
 export function hintOf(trigger: TriggerKey, enabled: boolean): Hint {
 	if (!enabled) return { kind: 'off' };
 	return trigger === 'none' ? { kind: 'plain' } : { kind: 'hold', trigger };

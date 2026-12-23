@@ -17,17 +17,31 @@ export interface WordRange {
 
 const ZH_WORD = /[\p{Script=Han}々〆]/u;
 const JA_WORD = /[\p{Script=Han}々〆\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const ANY_WORD = /\p{L}/u;
 
-/** isWordChar: Han (and 々 〆); for ja also hiragana and katakana (ー is neither). */
+/** wordPattern: the word characters of a language (docs/contracts/reader/coverage.json). */
+function wordPattern(lang: string): RegExp {
+	const primary = lang.split(/[-_]/)[0].toLowerCase();
+	return primary === 'ja' ? JA_WORD : primary === 'zh' ? ZH_WORD : ANY_WORD;
+}
+
+/**
+ * isWordChar: Han (and 々 〆); for ja also hiragana and katakana (ー is neither); for any language but zh and ja
+ * (German, Spanish) every letter.
+ */
 export function isWordChar(char: string, lang: string): boolean {
-	return (lang === 'ja' ? JA_WORD : ZH_WORD).test(char);
+	return wordPattern(lang).test(char);
 }
 
 /** isWordToken: the surface holds at least one word character. */
 export function isWordToken(surface: string, lang: string): boolean {
-	return (lang === 'ja' ? JA_WORD : ZH_WORD).test(surface);
+	return wordPattern(lang).test(surface);
 }
 
+/**
+ * The new and learning words of a paragraph as code-point ranges; known words, function words and matches without a
+ * word character give none.
+ */
 export function wordRanges(
 	matches: readonly SegmentMatch[],
 	index: KnownIndex,

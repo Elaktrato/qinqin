@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import routes from './routes.fixture.json';
 import permissions from '../../../../../../docs/contracts/auth/permissions.json';
-import { CACHEABLE_PULL_COLLECTIONS, classify, normalizeUrl, type ReqLike } from './classify';
+import { INTERFACE_LANGUAGE_HEADER } from '#lib/api/client.ts';
+import {
+	CACHEABLE_PULL_COLLECTIONS,
+	LANGUAGE_HEADER,
+	apiCacheKey,
+	classify,
+	normalizeUrl,
+	withoutLanguageKey,
+	type ReqLike
+} from './classify';
 import { STUDY_COLLECTIONS } from '#lib/studycore/rows.ts';
 
 const ORIGIN = 'https://qinqin.example';
@@ -24,6 +33,26 @@ describe('normalizeUrl', () => {
 			normalizeUrl(`${ORIGIN}/api/events?since=1970-01-01T00:00:00Z&workspace=2`)
 		);
 		expect(normalizeUrl(`${ORIGIN}/api/x`)).toBe('/api/x');
+	});
+});
+
+describe('apiCacheKey', () => {
+	it('keeps an entry per interface language; other reads by their URL alone', () => {
+		expect(apiCacheKey(`${ORIGIN}/api/entries/7`, 'es')).toBe('/api/entries/7?_interfaceLanguage=es');
+		expect(apiCacheKey(`${ORIGIN}/api/entries/7`, 'en')).not.toBe(apiCacheKey(`${ORIGIN}/api/entries/7`, 'es'));
+		expect(apiCacheKey('/api/entries/7', null)).toBe('/api/entries/7');
+		expect(apiCacheKey(`${ORIGIN}/api/workspaces`, 'es')).toBe('/api/workspaces');
+		expect(apiCacheKey(`${ORIGIN}/api/events?workspace=2&limit=5`, 'es')).toBe('/api/events?limit=5&workspace=2');
+	});
+
+	it('withoutLanguageKey gives the key back without its language', () => {
+		expect(withoutLanguageKey(`${ORIGIN}/api/entries/7?_interfaceLanguage=es`)).toBe('/api/entries/7');
+		expect(withoutLanguageKey('/api/entries/7?b=2&_interfaceLanguage=ja&a=1')).toBe('/api/entries/7?a=1&b=2');
+		expect(withoutLanguageKey('/api/entries/7')).toBe('/api/entries/7');
+	});
+
+	it('reads the header the client sends', () => {
+		expect(LANGUAGE_HEADER).toBe(INTERFACE_LANGUAGE_HEADER);
 	});
 });
 
@@ -93,6 +122,7 @@ describe('classify: spec table', () => {
 			'/api/workspaces',
 			'/api/features',
 			'/api/languages',
+			'/api/dictionaries',
 			'/api/me/time-zone',
 			'/api/rows?workspace=3&prefix=note%3A',
 			'/api/rows/vacation%3A01ABC',
@@ -280,6 +310,7 @@ describe('classify: the server route table', () => {
 		'GET /api/workspaces',
 		'GET /api/features',
 		'GET /api/languages',
+		'GET /api/dictionaries',
 		'GET /api/me/time-zone',
 		'GET /api/sync/pull',
 		'GET /api/rows',
@@ -345,5 +376,35 @@ describe('classify: the server route table', () => {
 				expect(CACHEABLE.has(route.pattern), route.pattern).toBe(false);
 			}
 		}
+	});
+});
+
+describe('classify: the server of a bundled web app (#456)', () => {
+	const SERVER = 'http://192.168.1.20:8080';
+	const bundled = { origin: 'http://localhost', apiOrigin: SERVER, shellUrls: ctx.shellUrls };
+	const kind = (url: string, init?: Parameters<typeof req>[1]) => classify(req(url, init), bundled);
+
+	it('keeps its API reads, stroke and font files as the own origin would', () => {
+		expect(kind(`${SERVER}/api/auth/me`)).toBe('api');
+		expect(kind(`${SERVER}/hanzi/U4E00.json`)).toBe('hanzi');
+		expect(kind(`${SERVER}/fonts/${'a'.repeat(64)}.woff2`)).toBe('font');
+	});
+
+	it('never a navigation, a page or a file of the server: the app is the own origin', () => {
+		expect(kind(`${SERVER}/study`, { mode: 'navigate' })).toBe('bypass');
+		expect(kind(`${SERVER}/`)).toBe('bypass');
+		expect(kind(`${SERVER}/manifest.webmanifest`)).toBe('bypass');
+		expect(kind(`${SERVER}/_app/immutable/entry/start.abc.js`)).toBe('bypass');
+	});
+
+	it('the rules of the API still hold: no credential, a write or an unlisted read is not kept', () => {
+		expect(kind(`${SERVER}/api/auth/me`, { auth: false })).toBe('bypass');
+		expect(kind(`${SERVER}/api/auth/me`, { method: 'POST' })).toBe('bypass');
+		expect(kind(`${SERVER}/api/admin/users`)).toBe('bypass');
+	});
+
+	it('another origin is never the server', () => {
+		expect(kind('http://192.168.1.21:8080/api/auth/me')).toBe('bypass');
+		expect(classify(req(`${SERVER}/api/auth/me`), { ...bundled, apiOrigin: null })).toBe('bypass');
 	});
 });

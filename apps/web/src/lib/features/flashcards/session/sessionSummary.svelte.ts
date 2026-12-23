@@ -4,12 +4,13 @@
 import { t } from '#lib/i18n/index.ts';
 import { formatNumber } from '#lib/i18n/format.ts';
 import { LESSON_RUN_XP, dailyStreak, levelProgress, xpByKind, xpFromReviews } from '#lib/studycore/exp.ts';
-import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 import { shortGloss } from '#lib/features/courses/flow.ts';
 import { gradeSplit, minutesOf, nextDue, troubleCards, type TroubleRow } from './doneSummary';
 import { longInterval } from './intervalText';
 import type { StudySessionController } from './sessionController.svelte';
 
+/** The study session's done board (#359), derived from the controller only. */
 export class SessionSummary {
 	readonly #s: StudySessionController;
 
@@ -84,7 +85,7 @@ export class SessionSummary {
 					cardId: row.cardId,
 					word: entry.written,
 					lang: entry.language,
-					gloss: shortGloss(entry.senses) ?? '',
+					gloss: shortGloss(entry.senses, this.#s.dictionaryOrder) ?? '',
 					grade: grades.join(', '),
 					href: `/entry/${entry.id}`
 				}

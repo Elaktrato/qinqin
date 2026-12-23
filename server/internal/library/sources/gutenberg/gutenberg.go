@@ -132,7 +132,7 @@ func normalize(s string) string {
 func languageOf(field string) string {
 	for _, code := range strings.Split(field, ";") {
 		switch code = strings.ToLower(strings.TrimSpace(code)); code {
-		case "zh", "ja":
+		case "zh", "ja", "de", "ru", "pt":
 			return code
 		}
 	}
@@ -331,11 +331,11 @@ func (w *work) result() sources.Result {
 	return sources.Result{SourceID: w.id, Title: w.title, Author: w.author, Language: w.language}
 }
 
-// Browse returns an assortment of the Chinese or Japanese works (see
-// sources.Browser), seeded by the source id and seed; "" means both. Any
-// other language is an empty list.
+// Browse returns an assortment of the Chinese, Japanese, German, Russian or Portuguese
+// works (see sources.Browser), seeded by the source id and seed; "" means
+// all of them. Any other language is an empty list.
 func (a *adapter) Browse(ctx context.Context, language, seed string, limit int) ([]sources.Result, error) {
-	if language != "" && language != "zh" && language != "ja" {
+	if language != "" && language != "zh" && language != "ja" && language != "de" && language != "ru" && language != "pt" {
 		return []sources.Result{}, nil
 	}
 	cat, err := a.catalog(ctx)
@@ -358,7 +358,7 @@ func (a *adapter) Browse(ctx context.Context, language, seed string, limit int) 
 	return out, nil
 }
 
-// work returns the catalog's Chinese or Japanese text sourceID, or
+// work returns the catalog's Chinese, Japanese, German, Russian or Portuguese text sourceID, or
 // ErrNotFound; it downloads nothing but the (cached) catalog.
 func (a *adapter) work(ctx context.Context, sourceID string) (*work, error) {
 	if !idPattern.MatchString(sourceID) {
@@ -370,7 +370,7 @@ func (a *adapter) work(ctx context.Context, sourceID string) (*work, error) {
 	}
 	w := cat.byID[sourceID]
 	if w == nil {
-		return nil, fmt.Errorf("gutenberg: #%s is not a Chinese or Japanese text: %w", sourceID, sources.ErrNotFound)
+		return nil, fmt.Errorf("gutenberg: #%s is not a Chinese, Japanese, German, Russian or Portuguese text: %w", sourceID, sources.ErrNotFound)
 	}
 	return w, nil
 }

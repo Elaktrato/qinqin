@@ -63,7 +63,9 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		expect((screen.getByRole('button', { name: 'Play your recording' }) as HTMLButtonElement).disabled).toBe(true);
 		expect(screen.getByTestId('speak-advice').textContent).toBe('Listen, say it, then grade yourself.');
 		expect(
-			screen.getByText('Your recording stays on this device and is gone when you leave the card.')
+			screen.getByText(
+				'Your recording stays on this device unless you check whether it was understood, and is gone when you leave the card.'
+			)
 		).not.toBeNull();
 		// The microphone is made (and asked) only on the first Record.
 		expect(mics).toHaveLength(0);
@@ -248,7 +250,9 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 			{ kept: true, earlier: { blob: new Blob(['old']), at: '2026-11-03T10:00:00Z' } }
 		);
 		expect(
-			screen.getByText('Your recordings are kept on this device only. Delete them in Settings.')
+			screen.getByText(
+				'Your recordings are kept on this device only, unless you check whether one was understood. Delete them in Settings.'
+			)
 		).not.toBeNull();
 		const earlier = screen.getByTestId('speak-earlier');
 		expect(earlier.textContent).toMatch(/^\s*Play your first try \(.*2026.*\)\s*$/);
@@ -284,7 +288,11 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 
 	it('as free practice says the take is gone when it closes', () => {
 		setup({ samples: word(level(0.3)), sampleRate: RATE }, { practice: true, model: 'none' });
-		expect(screen.getByText('Your recording stays on this device and is gone when you close this.')).not.toBeNull();
+		expect(
+			screen.getByText(
+				'Your recording stays on this device unless you check whether it was understood, and is gone when you close this.'
+			)
+		).not.toBeNull();
 		// No grade outside a card: the advice does not ask for one.
 		expect(screen.getByTestId('speak-advice').textContent).toBe('Listen, then say it.');
 		expect(screen.getByTestId('speak-no-model').textContent).toBe(

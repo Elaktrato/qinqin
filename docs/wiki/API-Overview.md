@@ -9,9 +9,10 @@ This page is for people writing a client or a script (the web app is the referen
 
 ## Conventions
 
-- JSON over HTTP, base path `/api`. A health check is `GET /healthz`. `GET /api/version` is public and says which qinqin this is (`app`, `version`, `contract`, `bridge`; [Updates and the release check](Admin-updates)).
+- JSON over HTTP, base path `/api`. Browsers reach it from the server's own origin only: CORS answers go to the browser add-on (`QINQIN_EXTENSION_ORIGINS`, token routes) and the Android app's built-in web app (`QINQIN_APP_ORIGINS`, without credentials, so it sends a session token) ([Environment variables](Admin-environment-variables)). A health check is `GET /healthz`. `GET /api/version` is public and says that this is qinqin (`app`, `contract`, `bridge`); only a signed-in caller also gets the `version`, `commit` and `buildDate` ([Updates and the release check](Admin-updates)).
 - Errors are JSON `{"error": code, "message": "English sentence"}`. Branch on `error`, never on `message`: the `message` stays English for developers and logs, and clients show text translated by code from their catalogue ([API errors](API-Errors)). Every error of every route has this shape, unknown API paths (404 `not_found`) and wrong methods (405 `method_not_allowed`) included.
 - Offsets in text routes count Unicode code points, not bytes.
+- Where an answer picks one gloss of a word (a search hit's glosses, a character's meaning, a frequency or starter deck's gloss, an entry's characters), it prefers the dictionaries glossed in the caller's interface language, then English. That language is the `X-Qinqin-Interface-Language` request header when it names an interface language (the web app sends its resolved one, which may be a workspace's own), else the account's setting, else `Accept-Language` (`docs/contracts/i18n/README.md`).
 - Most routes are scoped by the signed-in user; workspace-scoped routes take a `workspace` id and answer 404 for a foreign one. Another user's object or workspace always answers 404, exactly like an id that does not exist, never 403. The [API routes](API-Routes) page lists every route's access, token rule and owner (the permission table, `docs/contracts/auth/permissions.json`); a test walks every route with a second user whose objects are real.
 
 ## Authentication
@@ -19,7 +20,7 @@ This page is for people writing a client or a script (the web app is the referen
 Send `Authorization: Bearer <token>`. (The web app instead signs in with an `HttpOnly` session cookie and sends the
 session's key in `X-Qinqin-Csrf`; that mode is for the web app only. Contract `auth/session-cookie.json`.)
 
-1. `GET /api/auth/options` (public, never cached) tells the client what the sign-in page may offer: registration mode, email policy, whether password reset and emailed-code sign-in exist, and the minimum password length.
+1. `GET /api/auth/options` (public, never cached) tells the client what the sign-in page may offer: registration mode, email policy, whether password reset and emailed-code sign-in exist, the password policy (with its minimum length), whether authenticator apps, required two-step sign-in and passkeys are on, and the sign-in services to offer (`providers`).
 2. `POST /api/auth/login` with `{username, password, deviceName?}` answers `{"status": "ok" | "password_change_required", "token", "user"}`. Both statuses carry a usable token. The token is 64 hex characters, shown once; store it in secure storage and never log it. `deviceName` (max 64 characters) names the session in the session list.
 3. If two-step sign-in applies, login answers `mfa_required` instead and the client completes the second step (contract `auth/mfa-login.json`).
 4. `POST /api/auth/logout` ends exactly that session (204).
@@ -37,7 +38,7 @@ A script uses a personal access token instead of a session: `qq_pat_` plus 64 he
 
 ### Restricted sessions
 
-`GET /api/auth/me` returns the user plus `restriction`: empty (full), `password_change` (an administrator set a temporary password), or `mfa_enrollment` (two-step sign-in is required and not set up). A restricted session may only call routes of access class "Any session" ([API routes](API-Routes)); everything else answers 403 `password_change_required` or `mfa_enrollment_required`, and the token stays valid.
+`GET /api/auth/me` returns the user plus `restriction`: empty (full), `password_change` (an administrator set a temporary password), `mfa_enrollment` (two-step sign-in is required and not set up), or `terms_acceptance` (the server requires its current terms of use, #339). A restricted session may only call routes of access class "Any session" that allow its restriction ([API routes](API-Routes)); everything else answers 403 `password_change_required`, `mfa_enrollment_required` or `terms_acceptance_required`, and the token stays valid. A session held at the terms may also download its data and delete its account.
 
 ### Throttling
 
@@ -62,7 +63,7 @@ Both are additive: an older client can ignore them. The fields are public like t
 
 ## Data packages
 
-Dictionary and other shared data is not in the pull. The server builds a versioned, checksummed **data package** per language lexicon and per installed pack (levels, sentences, frequency, components, audio, grammar, stroke data, lemmatizer rules, pictures), each a zip holding a read-only SQLite database, a `NOTICE.md` and the packs' licence files. `GET /api/packages` is the catalogue (the caller's workspace languages by default, `?languages=zh,ja` or `all`; `ETag`), `GET /api/packages/{id}/{revision}` the file, resumable with `Range` (`Cache-Control: private, no-cache` with a strong `ETag`: a cached copy revalidates, 304 when unchanged); at most 2 downloads per user run at a time (429 `download_busy`, retry after `Retry-After`). A client verifies a file before use and replaces it on a new revision; it never merges package rows into its own data. Rules and fixtures: `docs/contracts/packages/`. Theme and font packs build no data package: `GET /api/themes` lists the themes, `GET /api/fonts` the installed font faces, whose WOFF2 slices a client fetches from `GET /fonts/<sha256>.woff2` as it needs them (`docs/contracts/fonts/`).
+Dictionary and other shared data is not in the pull. The server builds a versioned, checksummed **data package** per language lexicon and per installed pack (levels, sentences, frequency, components, audio, grammar, stroke data, lemmatizer rules, pictures, pitch accents), each a zip holding a read-only SQLite database, a `NOTICE.md` and the packs' licence files. `GET /api/packages` is the catalogue (the caller's workspace languages by default, `?languages=zh,ja` or `all`; `ETag`), `GET /api/packages/{id}/{revision}` the file, resumable with `Range` (`Cache-Control: private, no-cache` with a strong `ETag`: a cached copy revalidates, 304 when unchanged); at most 2 downloads per user run at a time (429 `download_busy`, retry after `Retry-After`). A client verifies a file before use and replaces it on a new revision; it never merges package rows into its own data. Rules and fixtures: `docs/contracts/packages/`. Theme and font packs build no data package: `GET /api/themes` lists the themes, `GET /api/fonts` the installed font faces, whose WOFF2 slices a client fetches from `GET /fonts/<sha256>.woff2` as it needs them (`docs/contracts/fonts/`).
 
 ## Contracts for client implementers
 

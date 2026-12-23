@@ -64,7 +64,8 @@ write wins. Body (at most 16 KiB):
 
 `dueNow`: cards due now (the study queue's count, `lib/features/flashcards/session/dueCounts.ts`, daily limits not applied). `dueBuckets`:
 cards that come due later, grouped by the **start of the UTC hour** (`at`, whole hours) within the next 14 days, at most
-400 buckets. `goal.status`: the day status of the learner's today (`goals/`: `open`, `met`, `vacation`, `none`;
+400 buckets; a card resting (a leech rescue's rest, `study/bury.json` `until`) counts from the start of the day after
+its rest at the earliest. `goal.status`: the day status of the learner's today (`goals/`: `open`, `met`, `vacation`, `none`;
 `set` is true when a goal is in effect). `streak`: the goal streak (`current`, `todayMet`; 0 / false with no goal).
 `vacation`: the learner days of the next 60 days covered by vacation for this workspace (at most 120 dates).
 Rules: counts integers 0..1,000,000; `asOf` RFC 3339, not more than 5 minutes in the future (else it is stored as the

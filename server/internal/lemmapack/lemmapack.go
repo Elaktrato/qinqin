@@ -25,6 +25,7 @@ import (
 	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
 	"qinqin/internal/pack"
+	"qinqin/internal/periodic"
 )
 
 // DataFile is the data file of a lemma-rules pack.
@@ -250,29 +251,22 @@ func fingerprint(ctx context.Context, q dbx.Querier) (string, error) {
 // reloaded already and cost nothing more. onReload, when set, runs after
 // each reload it made (tests).
 func Watch(ctx context.Context, q dbx.Querier, every time.Duration, onReload func()) {
-	tick := time.NewTicker(every)
-	defer tick.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-tick.C:
-		}
+	periodic.Job{Name: "lemmapack: watch", Every: every, Delay: true, Pass: func(ctx context.Context) {
 		fp, err := fingerprint(ctx, q)
 		reloadMu.Lock()
 		same := fp == loaded
 		reloadMu.Unlock()
 		if err != nil || same {
-			continue
+			return
 		}
 		if err := Reload(ctx, q); err != nil {
 			log.Printf("lemmapack: watch: %v", err)
-			continue
+			return
 		}
 		if onReload != nil {
 			onReload()
 		}
-	}
+	}}.Run(ctx)
 }
 
 // Pack is one live lemma-rules pack with its credits.

@@ -12,6 +12,8 @@
 
 	let {
 		summaries,
+		language = '',
+		allHidden = false,
 		weakestCount,
 		states,
 		now
@@ -22,6 +24,10 @@
 			items: readonly DrillItem[];
 			answers: readonly DrillAnswer[];
 		}[];
+		/** The workspace language: a drill's description may name its choices in it (o or a). */
+		language?: string;
+		/** Every drill of the language is hidden in this workspace (`practiceDrills`). */
+		allHidden?: boolean;
 		weakestCount: number;
 		states: DrillStates;
 		now: number;
@@ -36,7 +42,9 @@
 </script>
 
 <PageHead title={t('practice.title')} back="/study" />
-{#if summaries.length === 0}
+{#if summaries.length === 0 && allHidden}
+	<StateNote kind="empty" title={t('practice.allHiddenTitle')} text={t('practice.allHidden')} />
+{:else if summaries.length === 0}
 	<StateNote kind="empty" title={t('practice.noneTitle')} text={t('practice.none')} />
 {:else}
 	<div class="weakest">
@@ -61,7 +69,7 @@
 						label={drill.title}
 						sub={summary.total === 0 && drill.href === undefined
 							? t('practice.drill.noItems')
-							: drill.description}
+							: (drill.describe?.(language) ?? drill.description)}
 						value={count?.text}
 						tone={count?.tone}
 					>

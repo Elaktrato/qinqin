@@ -15,6 +15,10 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * Local notifications, groundwork for the reminders (#137-#139): permission (Android 13's POST_NOTIFICATIONS),
@@ -69,15 +73,26 @@ public class NotificationsPlugin extends Plugin {
         call.resolve(answer());
     }
 
+    /** A notification as the web app sends it (`{id, title, body?, at, channel: {id, name}, route?}`), or null. */
+    private static ReminderSpec specOf(JSONObject o) {
+        JSONObject channel = o.optJSONObject("channel");
+        if (channel == null) channel = new JSONObject();
+        Long id = ReminderSpec.asLong(o.opt("id"));
+        Long at = ReminderSpec.asLong(o.opt("at"));
+        if (id == null || at == null) return null;
+        return ReminderSpec.of(id, str(o, "title"), str(o, "body"), at, str(channel, "id"), str(channel, "name"), str(o, "route"));
+    }
+
+    /** A string field, or null when it is absent or not a string (as PluginCall.getString answers). */
+    private static String str(JSONObject o, String key) {
+        Object v = o.opt(key);
+        return v instanceof String ? (String) v : null;
+    }
+
     /** `{id, title, body?, at, channel: {id, name}, route?}`; `at` is epoch milliseconds in the future. */
     @PluginMethod
     public void schedule(PluginCall call) {
-        JSObject channel = call.getObject("channel", new JSObject());
-        Long id = ReminderSpec.asLong(call.getData().opt("id"));
-        Long at = ReminderSpec.asLong(call.getData().opt("at"));
-        ReminderSpec spec = (id == null || at == null) ? null : ReminderSpec.of(
-            id, call.getString("title"), call.getString("body"), at,
-            channel.getString("id"), channel.getString("name"), call.getString("route"));
+        ReminderSpec spec = specOf(call.getData());
         if (spec == null) {
             call.reject("not a valid notification");
             return;
@@ -89,6 +104,36 @@ public class NotificationsPlugin extends Plugin {
         Reminders.ensureChannel(getContext(), spec.channelId, spec.channelName);
         Reminders.put(getContext(), spec);
         call.resolve();
+    }
+
+    /**
+     * `{items}` -> `{armed, removed, kept, dismissed}` (#594): the whole planned set in one call. The stored reminders
+     * become the valid future ones of `items` (an invalid or past entry is skipped, as schedule() refuses it); only the
+     * alarms that changed are cancelled or armed. A notification already shown is dismissed unless `items` still has
+     * its id; a shown one has fired and `items` holds only future slots, so in practice every one goes. Rejects when
+     * `items` is not a list.
+     */
+    @PluginMethod
+    public void replaceAll(PluginCall call) {
+        JSONArray items = call.getData().optJSONArray("items");
+        if (items == null) {
+            call.reject("not a list");
+            return;
+        }
+        long now = System.currentTimeMillis();
+        List<ReminderSpec> wanted = new ArrayList<>();
+        for (int i = 0; i < items.length(); i++) {
+            JSONObject o = items.optJSONObject(i);
+            ReminderSpec spec = o == null ? null : specOf(o);
+            if (spec != null && spec.at > now) wanted.add(spec);
+        }
+        ReminderDiff d = Reminders.replaceAll(getContext(), wanted);
+        JSObject r = new JSObject();
+        r.put("armed", d.armed.size());
+        r.put("removed", d.removed.size());
+        r.put("kept", d.kept.size());
+        r.put("dismissed", d.dismissed.size());
+        call.resolve(r);
     }
 
     @PluginMethod

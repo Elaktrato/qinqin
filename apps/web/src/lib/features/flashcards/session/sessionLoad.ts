@@ -5,7 +5,7 @@ import { UserError } from '#lib/api/userError.ts';
 import { t } from '#lib/i18n/index.ts';
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { EntryBase } from '#lib/api/types.ts';
-import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 import {
 	deckSessionPlan,
 	fromCard,
@@ -76,14 +76,18 @@ export function sessionConfigPresent(): boolean {
 }
 
 /** levelEntriesRequest loads the configured level, or nothing in decks mode. */
-export async function levelEntriesRequest(c: StudySessionController, language: string | null): Promise<LevelRequest> {
+export async function levelEntriesRequest(
+	c: StudySessionController,
+	d: SessionDeps,
+	language: string | null
+): Promise<LevelRequest> {
 	const config = c.config;
 	if (config.mode !== 'levels') return { entries: [], unit: 'word' };
 	if (config.schemeId === null || config.levelName === null) {
 		return Promise.reject(new UserError('study.session.levelUnset'));
 	}
 
-	const schemes = await getSchemes();
+	const schemes = await getSchemes(d.session.caches.schemeList);
 	const scheme = schemes.find((candidate) => candidate.id === config.schemeId && candidate.language === language);
 	if (scheme !== undefined && config.levelName !== null) {
 		c.sessionLevel = t('study.session.levelName', { scheme: scheme.name, level: config.levelName });
@@ -103,6 +107,10 @@ export async function levelEntriesRequest(c: StudySessionController, language: s
 	};
 }
 
+/**
+ * Loads the learner's notes for the session when notes show on answer; a failure shows none, and an older load's
+ * answer is dropped.
+ */
 export async function loadSessionNotes(
 	c: StudySessionController,
 	d: SessionDeps,
@@ -161,7 +169,7 @@ export async function newCardOrder(
 		},
 		{
 			packs: getFrequencyPacks,
-			schemes: getSchemes,
+			schemes: () => getSchemes(session.caches.schemeList),
 			ranks: (language, ids) => loadRanks(session.caches.ranks, language, ids),
 			levelKeys: (scheme) => loadLevelKeys(session.caches.levelItems, scheme)
 		}
@@ -318,6 +326,11 @@ export async function load(
 	c.menuOpen = false;
 	c.buryNote = '';
 	c.leechNote = '';
+	c.leechCardId = null;
+	c.rescueOpen = false;
+	c.rescueBusy = false;
+	c.rescueError = '';
+	c.rescued = new Set();
 	c.newLeeches = 0;
 	c.leechPolicy = DEFAULT_LEECH_POLICY;
 	c.orderNote = '';

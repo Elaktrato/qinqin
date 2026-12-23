@@ -9,6 +9,7 @@ export type FlashcardsRoute =
 	| { view: 'word'; deckId: string; entryId: number }
 	| { view: 'system-level'; packId: string; level: string }
 	| { view: 'system-frequency'; packId: string; size: 500 | 1000 | 2000 }
+	| { view: 'system-theme'; packId: string; deckId: string }
 	| { view: 'shared' }
 	| { view: 'shared-deck'; id: number }
 	| { view: 'anki' }
@@ -46,6 +47,9 @@ export function parseFlashcardsRoute(rest: string): FlashcardsRoute {
 	if (parts.length === 4 && parts[0] === 'system' && parts[1] === 'level') {
 		return { view: 'system-level', packId: parts[2], level: parts[3] };
 	}
+	if (parts.length === 4 && parts[0] === 'system' && parts[1] === 'theme') {
+		return { view: 'system-theme', packId: parts[2], deckId: parts[3] };
+	}
 	if (parts.length === 4 && parts[0] === 'system' && parts[1] === 'frequency') {
 		const size = STARTER_SIZES[parts[3]];
 		if (size !== undefined) return { view: 'system-frequency', packId: parts[2], size };
@@ -68,6 +72,7 @@ export function parseDecodedFlashcardsRoute(rest: string): FlashcardsRoute {
 
 const enc = encodeURIComponent;
 
+/** The URL of a flashcards view. */
 export function flashcardsHref(route: FlashcardsRoute): string {
 	switch (route.view) {
 		case 'list':
@@ -84,6 +89,8 @@ export function flashcardsHref(route: FlashcardsRoute): string {
 			return `/flashcards/system/level/${enc(route.packId)}/${enc(route.level)}`;
 		case 'system-frequency':
 			return `/flashcards/system/frequency/${enc(route.packId)}/${route.size}`;
+		case 'system-theme':
+			return `/flashcards/system/theme/${enc(route.packId)}/${enc(route.deckId)}`;
 		case 'shared':
 			return '/flashcards/shared';
 		case 'shared-deck':
@@ -103,6 +110,7 @@ const VIEW_TITLES: Record<FlashcardsRoute['view'], MessageKey> = {
 	word: 'flashcards.title.word',
 	'system-level': 'flashcards.title.levelDeck',
 	'system-frequency': 'flashcards.title.starterDeck',
+	'system-theme': 'flashcards.title.themeDeck',
 	shared: 'flashcards.title.shared',
 	'shared-deck': 'flashcards.title.sharedDeck',
 	anki: 'flashcards.title.anki',

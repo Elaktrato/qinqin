@@ -146,6 +146,33 @@
    "package": null,
    "requiresLexicon": false,
    "optionalPackage": false
+  },
+  {
+   "type": "glyph-forms",
+   "registry": "glyph_form_packs",
+   "languages": "none",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
+  },
+  {
+   "type": "lemma-forms",
+   "registry": "lemma_form_packs",
+   "languages": "one",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
+  },
+  {
+   "type": "decks",
+   "registry": "deck_packs",
+   "languages": "one",
+   "uploadable": true,
+   "package": null,
+   "requiresLexicon": false,
+   "optionalPackage": false
   }
  ]
 }

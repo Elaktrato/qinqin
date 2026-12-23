@@ -28,12 +28,6 @@ func LocalKey(packID, expression, reading string) string {
 	return LocalKeyPrefix + packID + ":" + expression + "|" + reading
 }
 
-// MatchWordTx finds the live word entry of language a headword attaches
-// to: one with a form equal to written and a reading whose plain value is
-// plain (plain "": the language has no readings, a form alone matches);
-// with kanaOnly, a reading alone matches when the entry has no form. Of
-// several, an entry not made by dictionary packID first, then the highest
-// pri, then the lowest id. ok is false when none matches.
 // apart keeps scoped headwords apart (#318), over the entries alias e with
 // the parameters own (the importing pack's y: pattern) and packID: a group
 // or personal dictionary attaches only to shared headwords and its own, and
@@ -41,6 +35,12 @@ func LocalKey(packID, expression, reading string) string {
 const apart = ` AND (e.ext_key NOT LIKE 'y:%' OR e.ext_key LIKE ?
 	OR (substr(?, 1, 1) <> '~' AND e.ext_key NOT LIKE 'y:~%'))`
 
+// MatchWordTx finds the live word entry of language a headword attaches
+// to: one with a form equal to written and a reading whose plain value is
+// plain (plain "": the language has no readings, a form alone matches);
+// with kanaOnly, a reading alone matches when the entry has no form. Of
+// several, an entry not made by dictionary packID first, then the highest
+// pri, then the lowest id. ok is false when none matches.
 func (s Store) MatchWordTx(ctx context.Context, tx *sql.Tx, language, written, plain, packID string, kanaOnly bool) (id int64, key string, ok bool, err error) {
 	own := LocalKeyPrefix + packID + ":%"
 	var q string

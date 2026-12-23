@@ -30,6 +30,26 @@ const result = {
 
 afterEach(cleanup);
 
+describe('EntryCard folded senses (#789)', () => {
+	it('"Show more senses" names the strongest mark it hides', () => {
+		const rude = {
+			...result,
+			senses: [
+				sense(1, 'to finish, to end'),
+				sense(1, '(vulgar, slang) to come, to cum'),
+				sense(1, '(derogatory, ethnic slur) Russian (person)')
+			]
+		} as unknown as LookupResult;
+		render(EntryCard, { result: rude, lang: 'ru', textLang: 'ru' });
+		expect(screen.getByRole('button', { name: 'Show 2 more senses · slur' })).toBeTruthy();
+	});
+
+	it('names nothing when only plain senses are behind it', () => {
+		render(EntryCard, { result, lang: 'zh', textLang: 'zh' });
+		expect(screen.getByRole('button', { name: 'Show 1 more sense' })).toBeTruthy();
+	});
+});
+
 describe('EntryCard hidden dictionaries', () => {
 	it('hides senses of hidden dictionaries until revealed by button', async () => {
 		render(EntryCard, { result, lang: 'zh', textLang: 'zh', hidden: new Set([2]) });
@@ -162,12 +182,12 @@ describe('EntryCard folds slang and vulgar senses', () => {
 		]
 	} as unknown as LookupResult;
 
-	it('shows the everyday senses first and the slang one behind the button', async () => {
+	it('shows the everyday senses first and the vulgar one behind the button, which names it (#789)', async () => {
 		const { container } = render(EntryCard, { result: ji, lang: 'zh', textLang: 'zh' });
 		const items = () =>
 			[...container.querySelectorAll('ol.senses > li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
 		expect(items()).toEqual(['fowl; chicken', 'variant of 雞|鸡[ji1]']);
-		await fireEvent.click(screen.getByRole('button', { name: 'Show 1 more sense' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Show 1 more sense · vulgar' }));
 		expect(items()).toEqual(['fowl; chicken', 'variant of 雞|鸡[ji1]', 'vulgar (slang) prostitute']);
 	});
 });
@@ -210,5 +230,71 @@ describe('EntryCard rich glosses and nested lookups', () => {
 		const { container } = render(EntryCard, { result: mono, lang: 'ja', textLang: 'ja' });
 		const regions = [...container.querySelectorAll('[data-scan]')];
 		expect(regions.some((r) => r.textContent?.includes('appearance'))).toBe(false);
+	});
+});
+
+describe('EntryCard of a word without a meaning (#710)', () => {
+	it('says that the word has no meaning yet', () => {
+		const word = {
+			...result,
+			term: 'замок',
+			reading: 'замо́к',
+			senses: [
+				{ dictionaryId: 7, dictionaryName: 'Russian words', pos: ['noun'], tags: [], glosses: [], xrefs: [] }
+			]
+		} as unknown as LookupResult;
+		const { container } = render(EntryCard, { result: word, lang: 'ru', textLang: 'ru' });
+		expect(screen.getByText('No meaning in English yet.')).toBeTruthy();
+		expect(container.querySelector('ol.senses')).toBeNull();
+	});
+});
+
+describe('EntryCard of a Russian word (#719)', () => {
+	const A = '\u0301';
+	const ru = (patch: Partial<LookupResult>) =>
+		({
+			...result,
+			term: 'книга',
+			reading: `кни${A}га`,
+			readings: [{ type: 'stress', value: `кни${A}га`, plain: 'книга', flags: [] }],
+			matched: 'книгами',
+			reasons: ['instrumental plural'],
+			stressed: [{ text: `кни${A}гами`, reason: 'instrumental plural' }],
+			senses: [sense(1, 'book')],
+			...patch
+		}) as LookupResult;
+
+	it('draws the stress over the headword and the inflected form; the text stays as written', () => {
+		const { container } = render(EntryCard, { result: ru({}), lang: 'ru', textLang: 'ru' });
+		const term = container.querySelector('.term');
+		expect(term?.textContent?.trim()).toBe('книга');
+		expect(term?.querySelector('.stress-mark')?.textContent).toBe('и');
+		const inflected = container.querySelector('.inflected');
+		expect(inflected?.textContent?.replace(/\s+/g, ' ').trim()).toBe('книгами instrumental plural');
+		expect(inflected?.querySelector('.stress-mark')?.textContent).toBe('и');
+		expect(container.textContent).not.toContain(A);
+		// The form is named once: not again as a tag.
+		expect(screen.getAllByText(/instrumental plural/)).toHaveLength(1);
+	});
+
+	it('lists the stressed spellings of an ambiguous headword and draws none in it', () => {
+		const { container } = render(EntryCard, {
+			result: ru({
+				term: 'замок',
+				matched: 'замок',
+				reasons: [],
+				stressed: undefined,
+				readings: [
+					{ type: 'stress', value: `за${A}мок`, plain: 'замок', flags: [] },
+					{ type: 'stress', value: `замо${A}к`, plain: 'замок', flags: [] }
+				]
+			}),
+			lang: 'ru',
+			textLang: 'ru'
+		});
+		expect(container.querySelector('.term .stress-mark')).toBeNull();
+		const line = container.querySelector('.reading');
+		expect(line?.textContent?.replace(/\s+/g, ' ').trim()).toBe('замок · замок');
+		expect([...(line?.querySelectorAll('.stress-mark') ?? [])].map((m) => m.textContent)).toEqual(['а', 'о']);
 	});
 });

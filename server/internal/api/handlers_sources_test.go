@@ -127,7 +127,7 @@ func TestSourcesList(t *testing.T) {
 	decodeJSON(t, resp, &out)
 	if len(out) != 3 || out[0].ID != "fake" || out[0].Name != "fake" || out[0].Languages == nil ||
 		out[1].ID != "aozora" || out[1].Name != "Aozora Bunko" || strings.Join(out[1].Languages, ",") != "ja" ||
-		out[2].ID != "gutenberg" || out[2].Name != "Project Gutenberg" || strings.Join(out[2].Languages, ",") != "zh,ja" {
+		out[2].ID != "gutenberg" || out[2].Name != "Project Gutenberg" || strings.Join(out[2].Languages, ",") != "zh,ja,de,ru,pt" {
 		t.Errorf("sources = %+v", out)
 	}
 }
@@ -407,22 +407,29 @@ func TestSourcesImportWorkspace(t *testing.T) {
 func TestSourcesImportDuplicateRaceMapsTo409(t *testing.T) {
 	// The pre-check passes for both requests when they overlap; the
 	// store's unique constraint decides and the loser is a 409 too.
+	// The same book appears in the workspace while this fetch runs (an
+	// upload would wait for the user's import slot, so it is stored
+	// directly).
 	fake := &fakeSource{id: "fake"}
 	var once sync.Once
-	var ts *httptest.Server
-	var alice string
-	var zh int64
+	var store library.Store
+	var aliceID, zh int64
 	fake.fetchHook = func(ctx context.Context, id string) (sources.Imported, error) {
-		once.Do(func() { // the same book appears in the workspace while this fetch runs
-			uploadBook(t, ts.URL, alice, tinyEpub(t, "zh"), "", zh)
+		once.Do(func() {
+			if _, err := store.Create(ctx, library.Book{UserID: aliceID, WorkspaceID: zh, Language: "zh", Title: "T", Source: "upload",
+				SourceID: sha256Hex(tinyEpub(t, "zh"))}, []library.Chapter{{Title: "c", Paragraphs: []library.Paragraph{{{Text: "x"}}}}}); err != nil {
+				t.Error(err)
+			}
 		})
 		return sources.Imported{
 			Meta:     library.Book{Language: "zh", Title: "T", Source: "upload", SourceID: sha256Hex(tinyEpub(t, "zh"))},
 			Chapters: []library.Chapter{{Title: "c", Paragraphs: []library.Paragraph{{{Text: "x"}}}}},
 		}, nil
 	}
-	ts, _, _ = newSourcesServer(t, fake)
-	alice = registerUser(t, ts.URL, "alice", "")
+	ts, sqlDB, dataDir := newSourcesServer(t, fake)
+	store = library.Store{DB: sqlDB, Dir: filepath.Join(dataDir, "books")}
+	alice := registerUser(t, ts.URL, "alice", "")
+	aliceID = userID(t, sqlDB, "alice")
 	zh = newWorkspace(t, ts.URL, alice, "zh", "")
 	resp := doJSON(t, http.MethodPost, ts.URL, "/api/library/sources/fake/import", alice, importBody("1", zh))
 	if resp.StatusCode != http.StatusConflict {

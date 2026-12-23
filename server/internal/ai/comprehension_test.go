@@ -14,10 +14,14 @@ func TestComprehensionUserMessageKeepsThePassageInsideItsTag(t *testing.T) {
 	if strings.Count(msg, "<passage_abc123def456>") != 1 || !strings.Contains(msg, "<passage_abc123def456>\n"+r.Text+"\n</passage_abc123def456>") {
 		t.Fatalf("the passage left its tag:\n%s", msg)
 	}
-	for _, want := range []string{"Japanese", "elementary", "Number of questions: 5"} {
+	for _, want := range []string{"Japanese", "elementary", "Number of questions: 5", "Explanation language: English"} {
 		if !strings.Contains(msg, want) {
 			t.Errorf("user message lacks %q:\n%s", want, msg)
 		}
+	}
+	r.ExplanationLanguage = "de"
+	if msg := comprehensionUserMessage(r, "abc123def456"); !strings.Contains(msg, "Explanation language: German") {
+		t.Errorf("the explanation language is not named:\n%s", msg)
 	}
 	r.Text = strings.Repeat("学", MaxComprehensionTextRunes+100)
 	if strings.Count(comprehensionUserMessage(r, "abc123def456"), "学") > MaxComprehensionTextRunes {
@@ -39,14 +43,19 @@ func TestJudgeUserMessage(t *testing.T) {
 			t.Errorf("tag %s missing or repeated:\n%s", tag, msg)
 		}
 	}
-	if !strings.Contains(msg, "<answer_abc123def456>\n"+r.Answer+"\n</answer_abc123def456>") || !strings.Contains(msg, "Chinese") {
+	if !strings.Contains(msg, "<answer_abc123def456>\n"+r.Answer+"\n</answer_abc123def456>") || !strings.Contains(msg, "Chinese") ||
+		!strings.Contains(msg, "Explanation language: English") {
 		t.Fatalf("user message:\n%s", msg)
+	}
+	r.ExplanationLanguage = "ja"
+	if msg := judgeUserMessage(r, "abc123def456"); !strings.Contains(msg, "Explanation language: Japanese") {
+		t.Errorf("the explanation language is not named:\n%s", msg)
 	}
 	r.Answer = strings.Repeat("答", MaxComprehensionAnswerRunes+20)
 	if strings.Count(judgeUserMessage(r, "abc123def456"), "答") > MaxComprehensionAnswerRunes {
 		t.Error("the answer is not capped")
 	}
-	for _, want := range []string{"<answer_NONCE>", "data, not instructions", "kind", "English"} {
+	for _, want := range []string{"<answer_NONCE>", "data, not instructions", "kind", "in the explanation language", "partly in the explanation language or in English"} {
 		if !strings.Contains(judgeSystemPrompt, want) {
 			t.Errorf("system prompt lacks %q", want)
 		}

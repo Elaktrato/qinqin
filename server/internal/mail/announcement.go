@@ -20,13 +20,14 @@ func (s *Service) SendAnnouncement(ctx context.Context, userID int64, to, link s
 	if err != nil || cfg == nil {
 		return ErrNotConfigured
 	}
+	cfg = s.withAddress(cfg)
 	if !s.underCap(KindAnnouncement) {
 		s.logf("mail: dropped kind=%s user=%d reason=hourly_cap", KindAnnouncement, userID)
 		return ErrCapped
 	}
 	setting := s.accountSetting(ctx, userID)
 	title, text := pick(setting)
-	msg, err := Render(KindAnnouncement, Language(setting, ""), TemplateData{Site: cfg.Site(), Link: link, Title: title, Text: text})
+	msg, err := Render(KindAnnouncement, Language(setting, ""), TemplateData{Site: s.site(ctx, cfg), Link: link, Title: title, Text: text})
 	if err != nil {
 		s.logf("mail: failed kind=%s user=%d category=template", KindAnnouncement, userID)
 		return err

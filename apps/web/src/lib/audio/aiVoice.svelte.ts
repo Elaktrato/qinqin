@@ -6,7 +6,14 @@ import { ApiError } from '../api/client';
 import { fetchSpeech, type SpeechRequest } from '../api/ai';
 import type { ClipCache } from '../context/caches';
 import { clipObjectUrl, readyClipUrl } from './source';
-import { AI_VOICE_COOLDOWN_MS, AI_VOICE_MAX_TEXT, aiVoiceOn, readAiVoice, type AiVoiceSettings } from './aiVoice';
+import {
+	AI_VOICE_BUDGET_COOLDOWN_MS,
+	AI_VOICE_COOLDOWN_MS,
+	AI_VOICE_MAX_TEXT,
+	aiVoiceOn,
+	readAiVoice,
+	type AiVoiceSettings
+} from './aiVoice';
 
 /** What the player and the read-aloud source need of an AI voice. */
 export interface AiSpeech {
@@ -23,6 +30,8 @@ export interface AiSpeech {
 export interface AiVoiceDeps {
 	/** The current workspace's settings. */
 	settings: () => Record<string, unknown> | null | undefined;
+	/** The learner's AI switch (lib/features AI_ID): false keeps the AI voice silent whatever the settings say. */
+	allowed?: () => boolean;
 	clips: ClipCache;
 	online?: () => boolean;
 	now?: () => number;
@@ -36,6 +45,10 @@ function slotName(s: AiVoiceSettings, text: string, lang: string): string {
 	return `ai-voice:${s.provider}|${s.model}|${s.voice}|${lang}|${text}`;
 }
 
+/**
+ * The session's AI voice (#301): fetches and keeps clips, and cools down after a failure so plays fall back to the
+ * device voice.
+ */
 export class AiVoice implements AiSpeech {
 	#deps: AiVoiceDeps;
 	#coolUntil = $state(0);
@@ -57,9 +70,9 @@ export class AiVoice implements AiSpeech {
 		return readAiVoice(this.#deps.settings());
 	}
 
-	/** Switched on with a provider chosen. */
+	/** Switched on with a provider chosen, and the AI switch on. */
 	get on(): boolean {
-		return aiVoiceOn(this.settings);
+		return (this.#deps.allowed?.() ?? true) && aiVoiceOn(this.settings);
 	}
 
 	get speed(): number {
@@ -99,9 +112,12 @@ export class AiVoice implements AiSpeech {
 
 	failed(err: unknown, device = false): void {
 		const wasCooling = this.cooling;
+		// A used-up AI budget (#342) asks to wait until next month: cool down for a while only, so a budget the
+		// administrator raises is used again without a reload.
+		const budget = err instanceof ApiError && err.code === 'budget_exhausted';
 		const retry =
 			err instanceof ApiError && err.status === 429 && err.retryAfterSeconds !== undefined
-				? err.retryAfterSeconds * 1000
+				? Math.min(err.retryAfterSeconds * 1000, budget ? AI_VOICE_BUDGET_COOLDOWN_MS : Infinity)
 				: 0;
 		this.#coolUntil = this.#now() + Math.max(retry, AI_VOICE_COOLDOWN_MS);
 		if (!wasCooling) this.#deps.notify?.(device);

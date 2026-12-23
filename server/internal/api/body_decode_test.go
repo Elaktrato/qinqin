@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"context"
 	"encoding/json"
 	"go/ast"
 	"go/parser"
@@ -12,6 +13,8 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+
+	"qinqin/internal/problemreports"
 )
 
 // One request-body decoder (#411): every route that reads a JSON body reads
@@ -47,6 +50,7 @@ const (
 var bodyCases = []bodyCase{
 	// Account (bob's own objects).
 	{pattern: "DELETE /api/account", body: `{"password":"wrong-password-1","confirm":"bob","code":"000000"}`},
+	{pattern: "POST /api/account/terms", body: `{"version":1}`},
 	{pattern: "DELETE /api/account/mfa/totp", body: `{"password":"wrong-password-1","code":"000000"}`},
 	{pattern: "DELETE /api/account/oidc/links/{id}", path: "/api/account/oidc/links/{link}", body: `{"password":"wrong-password-1"}`},
 	{pattern: "DELETE /api/account/passkeys/{id}", path: "/api/account/passkeys/{pk}", body: `{"password":"wrong-password-1"}`},
@@ -140,6 +144,8 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/admin/groups/{id}/permissions", path: "/api/admin/groups/{grpA}/permissions", as: "admin", body: `{"values":{}}`},
 	{pattern: "PUT /api/admin/inactivity", as: "admin", body: `{"enabled":false,"warnMonths":12,"disableMonths":13,"deleteMonths":24,` + reauthBody + `}`},
 	{pattern: "PUT /api/admin/maintenance", as: "admin", body: `{"active":false}`},
+	{pattern: "PATCH /api/admin/branding", as: "admin", body: `{"name":"x"}`},
+	{pattern: "PUT /api/admin/legal/{kind}", path: "/api/admin/legal/imprint", as: "admin", body: `{"translations":[]}`, big: 4<<20 + 1},
 	{pattern: "PUT /api/admin/offsite-backup", as: "admin", body: `{"enabled":false,` + reauthBody + `}`},
 	{pattern: "PUT /api/admin/oidc/providers/{id}", path: "/api/admin/oidc/providers/1", as: "admin", body: `{"name":"x",` + reauthBody + `}`},
 	{pattern: "PUT /api/admin/permissions", as: "admin", body: `{"defaults":{}}`},
@@ -147,6 +153,12 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/admin/shared-decks/settings", as: "admin", body: `{"requireApproval":false}`},
 	{pattern: "PUT /api/admin/storage/quotas/groups/{id}", path: "/api/admin/storage/quotas/groups/{grpA}", as: "admin", body: `{"limits":{}}`},
 	{pattern: "PUT /api/admin/storage/quotas/server", as: "admin", body: `{"limits":{}}`},
+	{pattern: "PUT /api/admin/ai/budgets/server", as: "admin", body: `{"limits":{}}`},
+	{pattern: "PUT /api/admin/ai/budgets/total", as: "admin", body: `{"limits":{}}`},
+	{pattern: "PUT /api/admin/ai/budgets/groups/{id}", path: "/api/admin/ai/budgets/groups/{grpA}", as: "admin", body: `{"limits":{}}`},
+	{pattern: "PUT /api/admin/ai/budgets/users/{id}", path: "/api/admin/ai/budgets/users/{bobID}", as: "admin", body: `{"limits":{}}`},
+	{pattern: "PUT /api/admin/ai/server", as: "admin", body: `{"provider":"anthropic","key":"","model":"",` + reauthBody + `}`},
+	{pattern: "DELETE /api/admin/ai/server", as: "admin", body: `{` + reauthBody + `}`},
 	{pattern: "PUT /api/admin/storage/quotas/users/{id}", path: "/api/admin/storage/quotas/users/{bobID}", as: "admin", body: `{"limits":{}}`},
 	{pattern: "PUT /api/admin/users/{id}/inactivity-exempt", path: "/api/admin/users/{bobID}/inactivity-exempt", as: "admin", body: `{"exempt":false}`},
 	{pattern: "PATCH /api/ai/custom-providers/{id}", path: "/api/ai/custom-providers/none", as: "admin", body: `{"defaultModel":"m"}`,
@@ -170,6 +182,7 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/groups/{id}/activity/reaction", path: "/api/groups/{grpB}/activity/reaction", body: `{"userId":{aliceID},"item":"none","reacted":true}`},
 	{pattern: "PUT /api/groups/{id}/assignments/{assignmentId}/done", path: "/api/groups/{grpB}/assignments/{asgB}/done", body: `{"done":true}`},
 	{pattern: "PUT /api/groups/{id}/challenge-settings", path: "/api/groups/{grpB}/challenge-settings", body: `{"membersCreate":false}`},
+	{pattern: "PUT /api/groups/{id}/board/me", path: "/api/groups/{grpB}/board/me", body: `{"on":false}`},
 	{pattern: "PUT /api/groups/{id}/defaults", path: "/api/groups/{grpB}/defaults", body: `{"profile":{"version":1}}`},
 	{pattern: "PUT /api/groups/{id}/permissions", path: "/api/groups/{grpB}/permissions", body: `{"narrowed":{}}`},
 	{pattern: "POST /api/challenges/{id}/seen", path: "/api/challenges/{chB}/seen", body: `{"notice":"none"}`},
@@ -210,6 +223,7 @@ var bodyCases = []bodyCase{
 	{pattern: "POST /api/entries/bases", body: `{"ids":[{entry}],"with":["glosses"]}`},
 	{pattern: "POST /api/entries/frequency-ranks", body: `{"language":"zh","ids":[{entry}]}`},
 	{pattern: "POST /api/entries/{id}/examples", path: "/api/entries/{entry}/examples?workspace={wsB}", body: `{"level":"none","requestId":""}`},
+	{pattern: "POST /api/entries/{id}/mnemonic", path: "/api/entries/{entry}/mnemonic", body: `{"explanationLanguage":"xx"}`},
 	{pattern: "POST /api/entries/{id}/sentences", path: "/api/entries/{entry}/sentences", body: `{"hanzi":"","source":{"bookId":0,"chapter":0,"paragraph":0,"start":0,"end":0}}`},
 	{pattern: "PUT /api/entries/{id}", path: "/api/entries/{entry}", body: `{"written":"","readings":[{"type":"pinyin","value":"xue2 xi2"}]}`,
 		lenient: true},
@@ -223,6 +237,10 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/features/{id}", path: "/api/features/none", body: `{"enabled":true}`},
 	{pattern: "PUT /api/me/interface-language", body: `{"language":"!"}`},
 	{pattern: "PUT /api/me/time-zone", body: `{"zone":"Nowhere/Nothing","ifUnset":true}`},
+	{pattern: "POST /api/problem-reports", body: `{"kind":"bug","summary":"x","details":"","diagnostics":null}`, big: 32<<10 + 1},
+	{pattern: "PATCH /api/admin/problem-reports/{id}", path: "/api/admin/problem-reports/999999", as: "admin", body: `{"status":"seen"}`, big: 16<<10 + 1},
+	{pattern: "PATCH /api/problem-reports/reader/{id}", path: "/api/problem-reports/reader/999999", as: "reader", body: `{"status":"seen"}`, big: 16<<10 + 1},
+	{pattern: "POST /api/admin/problem-reports/keys", as: "admin", body: `{"name":""}`, big: 4<<10 + 1},
 	{pattern: "POST /api/client-errors", body: `{"route":"/","name":"Error","message":"","version":"1","client":"web"}`, big: 2<<10 + 1},
 	{pattern: "PUT /api/reminders/facts", body: `{"workspace":{wsB},"dueNow":0}`},
 	{pattern: "POST /api/push/subscriptions", body: `{"endpoint":"","keys":{"p256dh":"","auth":""},"label":""}`},
@@ -233,6 +251,8 @@ var bodyCases = []bodyCase{
 	// AI and speech.
 	{pattern: "POST /api/reader/comprehension", body: `{"language":"","level":"","text":""}`},
 	{pattern: "POST /api/reader/comprehension/judge", body: `{"language":"","text":"","question":"","expected":"","quote":"","answer":""}`},
+	{pattern: "POST /api/weekly/coach", body: `{"language":"","facts":[]}`},
+	{pattern: "POST /api/reader/story", body: `{"workspaceId":0,"level":"","words":[]}`},
 	{pattern: "POST /api/ai/speech", body: `{"text":"","lang":"zh","provider":"none"}`},
 	{pattern: "PUT /api/ai/active", body: `{"provider":"none"}`},
 	{pattern: "PUT /api/ai/keys/{provider}", path: "/api/ai/keys/none", body: `{"key":"","model":""}`},
@@ -242,6 +262,13 @@ var bodyCases = []bodyCase{
 	// id has no recipe, so nothing is fetched.
 	{pattern: "POST /api/admin/packs/available/{id}", path: "/api/admin/packs/available/none", as: "admin", body: `{"license":""}`, big: 4<<10 + 1},
 	{pattern: "PUT /api/admin/speech", as: "admin", body: `{"enabled":true}`, big: 4<<10 + 1},
+	// The first start's languages (Setup); the test server has no first
+	// seeder, so nothing is installed.
+	{pattern: "POST /api/admin/setup/languages", as: "admin", body: `{"languages":["zh"],"meanings":[]}`, big: 4<<10 + 1},
+	// One language later (Packs); the test server has no LanguagePacks, so
+	// every language is unknown.
+	{pattern: "POST /api/admin/language-packs/{code}", path: "/api/admin/language-packs/zh", as: "admin", body: `{"meanings":[]}`, big: 4<<10 + 1},
+	{pattern: "DELETE /api/admin/language-packs/{code}", path: "/api/admin/language-packs/zh", as: "admin", body: `{` + reauthBody + `}`},
 
 	// Journal and translation (bob's workspace).
 	{pattern: "POST /api/journal/conversations", path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"none"}`},
@@ -265,6 +292,8 @@ var bodyCases = []bodyCase{
 	{pattern: "POST /api/library/books/{id}/bookmarks", path: "/api/library/books/{book}/bookmarks", body: `{"position":"","label":""}`},
 	{pattern: "POST /api/library/books/{id}/highlights", path: "/api/library/books/{book}/highlights", body: `{"chapter":0,"paragraph":0,"start":0,"end":0,"text":"","color":"none"}`},
 	{pattern: "POST /api/library/read-next", body: `{"workspace":{wsB},"known":[]}`, big: 2<<20 + 1},
+	{pattern: "POST /api/library/feeds/read", body: `{"url":"","refresh":false}`, big: 8<<10 + 1},
+	{pattern: "POST /api/library/feeds/import", body: `{"workspaceId":{wsB},"url":"","key":""}`, big: 8<<10 + 1},
 	{pattern: "POST /api/library/sources/{source}/import", path: "/api/library/sources/stub/import", body: `{"sourceId":"","workspaceId":{wsB}}`},
 	{pattern: "PUT /api/library/books/{id}/bookmarks/{bid}", path: "/api/library/books/{book}/bookmarks/999999", body: `{"label":""}`},
 	{pattern: "PUT /api/library/books/{id}/highlights/{hid}", path: "/api/library/books/{book}/highlights/999999", body: `{"color":"none"}`},
@@ -405,6 +434,16 @@ func TestEveryRouteDecodesItsBodyAlike(t *testing.T) {
 	}
 	replacer := strings.NewReplacer(pairs...)
 	tokens := map[string]string{"": w.bob, "bob": w.bob, "alice": w.alice, "admin": w.admin, "anon": ""}
+	// The problem reports' reader routes take a reader key (docs/contracts/problem-reports/), made by an administrator.
+	var rootID int64
+	if err := w.db.QueryRow(`SELECT id FROM users WHERE username = 'root'`).Scan(&rootID); err != nil {
+		t.Fatal(err)
+	}
+	readerKey, _, err := (&problemreports.Store{DB: w.db}).CreateKey(context.Background(), rootID, "body cases")
+	if err != nil {
+		t.Fatal(err)
+	}
+	tokens["reader"] = readerKey
 
 	mailEnv := newMailEnv(t, mailOpts{configure: true})
 	if r := doJSON(t, http.MethodPatch, mailEnv.ts.URL, "/api/admin/settings/auth", mailEnv.owner,

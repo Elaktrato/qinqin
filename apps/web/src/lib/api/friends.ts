@@ -112,56 +112,82 @@ export function decodeFriends(raw: unknown): FriendsView {
 	};
 }
 
+/** GET /api/friends: friends, requests and sharing, decoded. */
 export async function loadFriends(): Promise<FriendsView> {
 	return decodeFriends(await api<unknown>('/api/friends'));
 }
 
+/** PUT /api/friends/sharing: saves what the person shares with friends. */
 export async function saveSharing(s: Sharing): Promise<Sharing> {
-	const out = await api<{ sharing: Sharing }>('/api/friends/sharing', { method: 'PUT', body: s });
+	const out = await api<{ sharing: Sharing }, 'PUT /api/friends/sharing'>('/api/friends/sharing', {
+		method: 'PUT',
+		body: s
+	});
 	return out.sharing;
 }
 
+/** GET /api/friends/candidates: people the person could add as a friend. */
 export async function loadCandidates(): Promise<Candidate[]> {
-	return arr<Candidate>((await api<{ candidates: unknown }>('/api/friends/candidates'))?.candidates);
+	const out = await api<{ candidates: Candidate[] }, 'GET /api/friends/candidates'>('/api/friends/candidates');
+	return arr<Candidate>(out?.candidates);
 }
 
 /** askFriend answers alike whether or not anyone was reached: the server never says whether an account exists. */
 export async function askFriend(to: { name: string } | { userId: number }): Promise<void> {
-	await api('/api/friend-requests', { method: 'POST', body: to });
+	await api<void, 'POST /api/friend-requests'>('/api/friend-requests', { method: 'POST', body: to });
 }
 
+/** POST /api/friend-requests/{id}/accept: accepts a friend request. */
 export function acceptRequest(id: number): Promise<void> {
-	return api(`/api/friend-requests/${id}/accept`, { method: 'POST' });
+	return api<void, 'POST /api/friend-requests/{id}/accept'>(`/api/friend-requests/${id}/accept`, { method: 'POST' });
 }
 
+/** DELETE /api/friend-requests/{id}: declines a received request or withdraws a sent one. */
 export function deleteRequest(id: number): Promise<void> {
-	return api(`/api/friend-requests/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/friend-requests/{id}'>(`/api/friend-requests/${id}`, { method: 'DELETE' });
 }
 
+/** DELETE /api/friends/{userId}: ends a friendship. */
 export function removeFriend(userId: number): Promise<void> {
-	return api(`/api/friends/${userId}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/friends/{userId}'>(`/api/friends/${userId}`, { method: 'DELETE' });
 }
 
+/** PUT /api/friends/{userId}/mute: mutes or unmutes a friend. */
 export function muteFriend(userId: number, muted: boolean): Promise<void> {
-	return api(`/api/friends/${userId}/mute`, { method: 'PUT', body: { muted } });
+	return api<void, 'PUT /api/friends/{userId}/mute'>(`/api/friends/${userId}/mute`, {
+		method: 'PUT',
+		body: { muted }
+	});
 }
 
+/** POST /api/friends/{userId}/nudges: sends a friend a nudge. */
 export function nudgeFriend(userId: number, kind: NudgeKind): Promise<void> {
-	return api(`/api/friends/${userId}/nudges`, { method: 'POST', body: { kind } });
+	return api<void, 'POST /api/friends/{userId}/nudges'>(`/api/friends/${userId}/nudges`, {
+		method: 'POST',
+		body: { kind }
+	});
 }
 
+/** GET /api/friends/nudges: the nudges the person received. */
 export async function myNudges(): Promise<Nudge[]> {
-	return arr<Nudge>((await api<{ nudges: unknown }>('/api/friends/nudges'))?.nudges);
+	const out = await api<{ nudges: Nudge[] }, 'GET /api/friends/nudges'>('/api/friends/nudges');
+	return arr<Nudge>(out?.nudges);
 }
 
+/** POST /api/friends/nudges/{id}/seen: marks a nudge as seen. */
 export function seeNudge(id: number): Promise<void> {
-	return api(`/api/friends/nudges/${id}/seen`, { method: 'POST' });
+	return api<void, 'POST /api/friends/nudges/{id}/seen'>(`/api/friends/nudges/${id}/seen`, { method: 'POST' });
 }
 
+/** PUT /api/friends/{userId}/goal: proposes (or accepts) a weekly shared goal with a friend, in minutes. */
 export function setPairGoal(userId: number, minutes: number): Promise<void> {
-	return api(`/api/friends/${userId}/goal`, { method: 'PUT', body: { minutes } });
+	return api<void, 'PUT /api/friends/{userId}/goal'>(`/api/friends/${userId}/goal`, {
+		method: 'PUT',
+		body: { minutes }
+	});
 }
 
+/** DELETE /api/friends/{userId}/goal: ends the shared goal with a friend. */
 export function endPairGoal(userId: number): Promise<void> {
-	return api(`/api/friends/${userId}/goal`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/friends/{userId}/goal'>(`/api/friends/${userId}/goal`, { method: 'DELETE' });
 }

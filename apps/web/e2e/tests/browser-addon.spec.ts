@@ -4,18 +4,16 @@
 // sentence. Only the hovered sentence reaches the server. Firefox and a real site are a local check
 // (docs/wiki/Browser-Add-on.md).
 
-import { chromium, type BrowserContext, type Frame, type Page, type Request } from '@playwright/test';
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import type { BrowserContext, Frame, Page, Request } from '@playwright/test';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { repoRoot } from '../support/build';
+import { ADDON_ID, RELEASES_LATEST, buildAddon, launchAddon, setLocal, startCheckDone } from '../support/addon';
+import { axeFindings, axeFrameFindings, type AxeFinding } from '../support/axe';
 import { expect, test, type Learner } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { centreOf } from '../support/pointer';
 
-// The id Chromium derives from the public key in apps/extension/manifest.json (and the server's default origin).
-const ADDON_ID = 'keaehilnhkohflebpfgbkgehngcoecpg';
 const SITE = 'http://addon-site.test/';
 const PAGE = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>site</title></head>
 <body style="font-size: 24px; padding: 40px">
@@ -31,12 +29,7 @@ test.describe.configure({ timeout: 180_000 });
 
 test.beforeAll(() => {
 	work = mkdtempSync(join(tmpdir(), 'qinqin-addon-'));
-	execFileSync(process.execPath, [join(repoRoot, 'scripts', 'build-extension.mjs'), '--out', join(work, 'dist')], {
-		stdio: 'pipe'
-	});
-	unpacked = join(work, 'dist', 'chromium');
-	const manifest = JSON.parse(readFileSync(join(unpacked, 'manifest.json'), 'utf8'));
-	expect(manifest.manifest_version).toBe(3);
+	unpacked = buildAddon(work);
 });
 
 test.afterAll(() => {
@@ -44,14 +37,7 @@ test.afterAll(() => {
 });
 
 async function launch(profile = mkdtempSync(join(work, 'profile-'))): Promise<BrowserContext> {
-	return chromium.launchPersistentContext(profile, {
-		channel: 'chromium',
-		headless: true,
-		locale: 'en-US',
-		viewport: { width: 1200, height: 800 },
-		args: [`--disable-extensions-except=${unpacked}`, `--load-extension=${unpacked}`],
-		...(process.env.QINQIN_E2E_CHROMIUM ? { executablePath: process.env.QINQIN_E2E_CHROMIUM } : {})
-	});
+	return launchAddon(unpacked, profile);
 }
 
 async function makeToken(learner: Learner): Promise<string> {
@@ -161,10 +147,23 @@ test('Shift+hover on any page opens the reader popup, and Add to deck keeps the 
 
 		// What reached the server: no other sentence of the page, no page address; every request carried the token.
 		const toServer = sent.filter((r) => r.url().startsWith(server.url));
+		// The add-on's own update check (#754) may ask GitHub for the newest release, with nothing of the page.
+		const github = sent.filter((r) => r.url() === RELEASES_LATEST);
 		const elsewhere = sent
 			.map((r) => r.url())
-			.filter((u) => !u.startsWith(server.url) && !u.startsWith(`chrome-extension://${ADDON_ID}/`));
+			.filter(
+				(u) =>
+					!u.startsWith(server.url) &&
+					!u.startsWith(`chrome-extension://${ADDON_ID}/`) &&
+					u !== RELEASES_LATEST
+			);
 		expect(elsewhere).toEqual([]);
+		for (const r of github) {
+			expect(r.method()).toBe('GET');
+			expect(await r.headerValue('authorization')).toBeNull();
+			expect(await r.headerValue('cookie')).toBeNull();
+			expect((await r.headerValue('referer')) ?? '').toBe('');
+		}
 		for (const r of toServer) {
 			const payload = `${decodeURIComponent(r.url())} ${r.postData() ?? ''}`;
 			expect(payload).not.toContain('私は学校');
@@ -361,6 +360,121 @@ test('the toolbar panel: not set up, then its switch stops lookups on open pages
 		await tab.waitForURL((u) => u.pathname === '/search');
 		expect(new URL(tab.url()).searchParams.get('q')).toBe('水');
 		expect(tab.url().startsWith(server.url)).toBe(true);
+	} finally {
+		await ctx.close();
+	}
+});
+
+test('the add-on’s pages pass the accessibility audit (axe, as axe.spec.ts audits the app)', async ({
+	server,
+	learner
+}) => {
+	const token = await makeToken(learner);
+	const ctx = await launch();
+	const found: AxeFinding[] = [];
+	try {
+		const panel = await ctx.newPage();
+		await panel.goto(`chrome-extension://${ADDON_ID}/popup.html`);
+		await expect(panel.getByRole('heading', { name: 'Not set up yet' })).toBeVisible();
+		found.push(...(await axeFindings(panel, 'toolbar panel, not set up')));
+
+		const options = await ctx.newPage();
+		await options.goto(`chrome-extension://${ADDON_ID}/options.html`);
+		await expect(options.getByLabel('Server address')).toBeVisible();
+		found.push(...(await axeFindings(options, 'options page, empty')));
+		await options.close();
+		const connected = await signIn(ctx, server.url, token);
+		found.push(...(await axeFindings(connected, 'options page, connected')));
+
+		await panel.reload();
+		await expect(panel.getByRole('switch', { name: 'Look up words' })).toBeChecked();
+		found.push(...(await axeFindings(panel, 'toolbar panel, set up')));
+
+		const page = await openSite(ctx);
+		await page.keyboard.down('Shift');
+		await hover(page, '#b', '水');
+		const frame = await addonFrame(page);
+		await expect(frame.getByRole('dialog', { name: /水/ })).toContainText('water');
+		await page.keyboard.up('Shift');
+		// The lookup frame on its own: the test page around it is not the add-on's.
+		found.push(...(await axeFrameFindings(frame, 'lookup popup')));
+	} finally {
+		await ctx.close();
+	}
+	expect(found, 'axe violations').toEqual([]);
+});
+
+test('the update notice: a day after its last check a page wakes the background, which asks GitHub once (#754)', async () => {
+	// A first start turns the check off, so the second start's own check sends nothing and this test decides when the
+	// next one runs. GitHub's answer is routed (no test reaches GitHub, support/addon.ts): a newer release than any
+	// build's version, with a link the add-on must not use.
+	const profile = mkdtempSync(join(work, 'profile-'));
+	let ctx = await launch(profile);
+	const first = await ctx.newPage();
+	await first.goto(`chrome-extension://${ADDON_ID}/options.html`);
+	await startCheckDone(first);
+	await setLocal(first, { updateCheck: false });
+	await ctx.close();
+	ctx = await launch(profile);
+	const asked: string[] = [];
+	try {
+		await ctx.route(RELEASES_LATEST, async (route) => {
+			asked.push(route.request().url());
+			await route.fulfill({
+				status: 200,
+				contentType: 'application/json',
+				headers: { 'access-control-allow-origin': '*' },
+				body: JSON.stringify({
+					tag_name: 'v99.0.0',
+					draft: false,
+					prerelease: false,
+					html_url: 'https://evil.example/'
+				})
+			});
+		});
+		// The release page opens in a tab; it is not fetched from GitHub either.
+		await ctx.route('https://github.com/**', (route) =>
+			route.fulfill({ contentType: 'text/html', body: '<!doctype html>' })
+		);
+		const options = await ctx.newPage();
+		await options.goto(`chrome-extension://${ADDON_ID}/options.html`);
+		const updates = options.getByRole('region', { name: 'Updates' });
+		const toggle = updates.getByRole('switch', { name: 'Check for add-on updates' });
+		await expect(toggle).not.toBeChecked();
+		// Off, a page sends nothing.
+		await openSite(ctx);
+		// On again, with the last check a day old.
+		await setLocal(options, { updateStatus: { checkedAt: 0, latest: null } });
+		await toggle.click();
+		await expect(toggle).toBeChecked();
+		expect(asked).toEqual([]);
+
+		// A page asks the background for its settings: the check runs, once, however many pages open.
+		await openSite(ctx);
+		await openSite(ctx);
+		await expect(options.getByRole('region', { name: 'Version 99.0.0 is available.' })).toBeVisible();
+		expect(asked).toEqual([RELEASES_LATEST]);
+
+		const panel = await ctx.newPage();
+		await panel.goto(`chrome-extension://${ADDON_ID}/popup.html`);
+		const notice = panel.getByRole('region', { name: 'Version 99.0.0 is available.' });
+		await expect(notice).toBeVisible();
+		const found = await axeFindings(panel, 'toolbar panel, update notice');
+		found.push(...(await axeFindings(options, 'options page, update notice')));
+		expect(found, 'axe violations').toEqual([]);
+
+		// The release page is built from the tag, never the answer's link.
+		const opened = ctx.waitForEvent('page');
+		await notice.getByRole('button', { name: 'Release page' }).click();
+		const tab = await opened;
+		await expect.poll(() => tab.url()).toBe('https://github.com/Elaktrato/qinqin/releases/tag/v99.0.0');
+		await tab.close();
+
+		// Later hides it on both pages until a newer version.
+		await notice.getByRole('button', { name: 'Later' }).click();
+		await expect(notice).toBeHidden();
+		await expect(options.getByText('Version 99.0.0 is available.')).toBeHidden();
+		expect(asked).toHaveLength(1);
 	} finally {
 		await ctx.close();
 	}

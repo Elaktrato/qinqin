@@ -40,38 +40,73 @@ export interface StudentProgress {
 	doneCount: number;
 }
 
-const base = (groupId: number) => `/api/groups/${groupId}/assignments`;
-
+/** GET /api/groups/{id}/assignments: a class's assignments. */
 export async function groupAssignments(groupId: number): Promise<Assignment[]> {
-	return (await api<{ assignments: Assignment[] }>(base(groupId))).assignments ?? [];
+	return (
+		(
+			await api<{ assignments: Assignment[] }, 'GET /api/groups/{id}/assignments'>(
+				`/api/groups/${groupId}/assignments`
+			)
+		).assignments ?? []
+	);
 }
 
+/** POST /api/groups/{id}/assignments: creates an assignment. */
 export async function createAssignment(groupId: number, input: AssignmentInput): Promise<Assignment> {
-	return (await api<{ assignment: Assignment }>(base(groupId), { method: 'POST', body: input })).assignment;
+	return (
+		await api<{ assignment: Assignment }, 'POST /api/groups/{id}/assignments'>(
+			`/api/groups/${groupId}/assignments`,
+			{
+				method: 'POST',
+				body: input
+			}
+		)
+	).assignment;
 }
 
+/** PATCH /api/groups/{id}/assignments/{assignmentId}: changes an assignment's note or due date (null clears it). */
 export async function editAssignment(
 	groupId: number,
 	id: number,
 	patch: { note?: string; dueDate?: string | null }
 ): Promise<Assignment> {
-	return (await api<{ assignment: Assignment }>(`${base(groupId)}/${id}`, { method: 'PATCH', body: patch }))
-		.assignment;
+	return (
+		await api<{ assignment: Assignment }, 'PATCH /api/groups/{id}/assignments/{assignmentId}'>(
+			`/api/groups/${groupId}/assignments/${id}`,
+			{ method: 'PATCH', body: patch }
+		)
+	).assignment;
 }
 
+/** DELETE /api/groups/{id}/assignments/{assignmentId}: deletes an assignment. */
 export function deleteAssignment(groupId: number, id: number): Promise<void> {
-	return api<void>(`${base(groupId)}/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/groups/{id}/assignments/{assignmentId}'>(`/api/groups/${groupId}/assignments/${id}`, {
+		method: 'DELETE'
+	});
 }
 
+/** PUT /api/groups/{id}/assignments/{assignmentId}/done: marks an assignment done or not done for the person. */
 export async function markAssignment(groupId: number, id: number, done: boolean): Promise<Assignment> {
-	return (await api<{ assignment: Assignment }>(`${base(groupId)}/${id}/done`, { method: 'PUT', body: { done } }))
-		.assignment;
+	return (
+		await api<{ assignment: Assignment }, 'PUT /api/groups/{id}/assignments/{assignmentId}/done'>(
+			`/api/groups/${groupId}/assignments/${id}/done`,
+			{ method: 'PUT', body: { done } }
+		)
+	).assignment;
 }
 
+/** GET /api/groups/{id}/assignments/progress: each student's progress on the class's assignments. */
 export async function assignmentProgress(groupId: number): Promise<StudentProgress[]> {
-	return (await api<{ students: StudentProgress[] }>(`${base(groupId)}/progress`)).students ?? [];
+	return (
+		(
+			await api<{ students: StudentProgress[] }, 'GET /api/groups/{id}/assignments/progress'>(
+				`/api/groups/${groupId}/assignments/progress`
+			)
+		).students ?? []
+	);
 }
 
+/** GET /api/assignments: the person's assignments across their classes. */
 export async function myAssignments(): Promise<Assignment[]> {
-	return (await api<{ assignments: Assignment[] }>('/api/assignments')).assignments ?? [];
+	return (await api<{ assignments: Assignment[] }, 'GET /api/assignments'>('/api/assignments')).assignments ?? [];
 }

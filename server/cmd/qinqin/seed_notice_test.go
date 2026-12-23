@@ -22,12 +22,21 @@ func TestCommittedPackNotices(t *testing.T) {
 		"jiten-frequency": {"[Jiten](https://jiten.moe/frequency-dictionaries)", "CC BY-SA 4.0", "ranks unmodified"},
 		"joyo-grades":     {"KANJIDIC2", "Jinmeiyō"},
 		"tgh-chars":       {"国发〔2013〕23号", "kTGH"},
+		"kanken-kanji":    {"[kanji 2.0.0](https://crates.io/crates/kanji/2.0.0)", "MIT", "unverified", "KANJIDIC2", "not endorsed"},
 		"jlpt-kanji":      {"approximate", "[Jonathan Waller's JLPT Resources](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/) (CC BY)", "[OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0)", "KANJIDIC2"},
 		"jlpt-words":      {"[Jiten](https://jiten.moe/frequency-dictionaries)", "JMdict", "(https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "CC BY-SA 4.0"},
 		"hsk-words":       {"HSK 词汇大纲", "[Legal Notice](https://www.chinesetest.cn/legal-notice)"},
 		"hsk-chars":       {"HSK 汉字大纲", "[Legal Notice](https://www.chinesetest.cn/legal-notice)"},
 		"zh-grammar":      {"CC BY 4.0", "grammar outline", "not been reviewed by a native speaker"},
 		"ja-grammar":      {"CC BY 4.0", "no grammar list", "not been reviewed by a native speaker"},
+		"de-levels":       {"not the official Goethe-Institut levels", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
+		"de-grammar-hr":   {"CC BY 4.0", "AI model", "not been reviewed by a native speaker", "estimates"},
+		"ru-grammar":      {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "ТРКИ"},
+		"ru-grammar-de":   {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "native German speakers", "not yet by a person", "estimates", "ru-grammar"},
+		"ru-decks":        {"CC BY 4.0", "OpenRussian", "agents acting as native-speaker teachers", "native German and English speakers", "not yet by a person"},
+		"pt-grammar":      {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "Portugal", "Brazilian", "Camões"},
+		"pt-grammar-de":   {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "native German speakers", "not yet by a person", "estimates", "Portugal", "pt-grammar"},
+		"pt-decks":        {"CC BY 4.0", "Wiktionary", "agents acting as native-speaker teachers", "native German and English speakers", "not yet by a person"},
 		"ja-sentences-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC BY-SA 4.0",
 			"0d1d341", "Tatoeba id"},
 		"ja-glosses-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[tanos.co.uk](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "CC BY-SA 4.0",
@@ -36,23 +45,68 @@ func TestCommittedPackNotices(t *testing.T) {
 			"not official levels"},
 		"zh-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
 		"ja-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
+		"ru-course":          {"CC BY 4.0", "no level-list words", "ru-levels", "not the official ТРКИ", "agents acting as native-speaker teachers", "not yet by a person"},
+		"de-course":          {"CC BY 4.0", "no level-list words", "de-levels", "not the official Goethe", "agents acting as Croatian-speaking teachers", "not yet by a person"},
+		"pt-course":          {"CC BY 4.0", "no level-list words", "pt-levels", "not the official Camões", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ja-lemma":           {"CC BY 4.0", "built into the server", "data package"},
+		"de-lemma":           {"CC BY 4.0", "Irregular forms"},
+		"pt-lemma":           {"CC BY 4.0", "pt-forms", "agents acting as native-speaker teachers", "not yet by a person"},
 		"kanjivg-components": {"[KanjiVG](https://kanjivg.tagaini.net)", "CC BY-SA 3.0", "d95a976", "same licence"},
 		"unidic-pitch":       {"[UniDic](https://clrd.ninjal.ac.jp/unidic/)", "BSD 3-clause", "2.1.2", "Tokyo accent"},
 		// The Latin reading fonts (#234): the authors' files unmodified, the RFN kept.
 		"atkinson-hyperlegible": {"SIL Open Font License 1.1", "unmodified", "github.com/googlefonts/atkinson-hyperlegible"},
 		"opendyslexic":          {"SIL Open Font License 1.1", "unmodified", "github.com/antijingoist/opendyslexic"},
+		// The Cyrillic faces (#713): the authors' TTF compressed to WOFF2, nothing else changed.
+		"pt-sans":      {"SIL Open Font License 1.1", "compressed to WOFF2", "no renaming", "ofl/ptsans"},
+		"pt-serif":     {"SIL Open Font License 1.1", "compressed to WOFF2", "no renaming", "ofl/ptserif"},
+		"marck-script": {"SIL Open Font License 1.1", "compressed to WOFF2", "no renaming", "ofl/marckscript"},
+		// The IPA face (#739): Noto Sans subset and renamed, a modified version.
+		"noto-sans-ipa": {"SIL Open Font License 1.1", "modified version", "qinqin IPA", "ofl/notosans", "IPA readings"},
 		// Generated by server/tools/tatoeba; absent until the owner runs it.
 		"zh-sentences-tatoeba": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC0 1.0", "credits.tsv", "CC-CEDICT", "may contain errors"},
 		"ja-sentences-tatoeba": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC0 1.0", "credits.tsv", "JMdict", "may contain errors"},
 		// Generated by server/tools/wiktionary; absent until the owner pins the extract and runs it (#202).
 		"han-origins-wiktionary": {"[Wiktionary](https://en.wiktionary.org)", "CC BY-SA 4.0", "[kaikki.org](https://kaikki.org/dictionary/)",
 			"[wiktextract](https://github.com/tatuylonen/wiktextract)", "page history", "same licence", "may contain errors"},
+		// Built by server/tools/glyphforms from Wikimedia Commons (#312): each drawing keeps its own licence and credit.
+		"glyph-forms": {"[Ancient Chinese characters project](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project)",
+			"its own licence", "credit", "history", "recoloured"},
 		// Generated by scripts/fetch-wiktionary-pitch.sh from the pinned Wikimedia dump; absent until then (#451).
 		"wiktionary-pitch": {"[Wiktionary](https://en.wiktionary.org)", "Wiktionary contributors", "CC BY-SA 4.0", "(https://dumps.wikimedia.org/enwiktionary/)",
 			"page history", "same licence", "Tokyo accent", "UniDic", "may contain errors"},
+		// Built by server/tools/glosspacks: JMdict with only one language's meanings, so the notice says what changed.
+		"jmdict-es": {"[EDRDG](https://www.edrdg.org/)", "only the Spanish meanings are kept"},
+		"jmdict-de": {"[EDRDG](https://www.edrdg.org/)", "only the German meanings are kept"},
+		// Built by server/tools/germanpacks (German for Croatian speakers).
+		"dewiktionary-hr":         {"[German Wiktionary](https://de.wiktionary.org)", "CC BY-SA 4.0", "may contain errors"},
+		"de-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
+		"de-sentences-tatoeba-hr": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
+		"de-hr-ai":                {"AI model", "nobody has checked them", "CC BY-SA 4.0"},
+		"enwiktionary-de-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/German/)", "CC BY-SA 4.0", "may contain errors"},
+		// Built by server/tools/russianpacks (#705): OpenRussian's export, Wiktionary via kaikki.org, FrequencyWords, Tatoeba.
+		"ru-words":                {"[OpenRussian](https://en.openrussian.org)", "CC BY-SA 4.0", "may contain errors"},
+		"ru-words-wiktionary":     {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "may contain errors"},
+		"openrussian-en":          {"[OpenRussian](https://en.openrussian.org)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
+		"openrussian-de":          {"[OpenRussian](https://en.openrussian.org)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
+		"enwiktionary-ru-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "labelled"},
+		"dewiktionary-ru-de":      {"[German Wiktionary](https://de.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "labelled"},
+		"ru-forms":                {"[OpenRussian](https://en.openrussian.org)", "CC BY-SA 4.0"},
+		"ru-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
+		"ru-levels":               {"not the official ТРКИ", "[OpenRussian](https://openrussian.org)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
+		"ru-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv"},
+		"ru-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv"},
+		// Built by server/tools/portuguesepacks (#732): Wiktionary via kaikki.org, FrequencyWords, Tatoeba.
+		"pt-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0"},
+		"enwiktionary-pt-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "Brazilian"},
+		"dewiktionary-pt-de":      {"[German Wiktionary](https://de.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "Brazilian"},
+		"pt-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0"},
+		"pt-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
+		"pt-levels":               {"not the official Camões", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
+		"pt-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
+		"pt-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
 	}
-	noNotice := []string{"cedict", "es-demo", "jmdict", "kanjidic2", "unihan"}
+	// handedict, like cedict, is a whole dictionary in the same format (its LICENSE and ATTRIBUTION.md credit it).
+	noNotice := []string{"cedict", "es-demo", "handedict", "jmdict", "kanjidic2", "unihan"}
 
 	packs, err := findPacksIn(committedPacks)
 	if err != nil {

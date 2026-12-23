@@ -47,7 +47,9 @@ describe('dictionary lookup.json', () => {
 					frequencies: true,
 					senses: true,
 					pri: true,
-					levels: true
+					levels: true,
+					// stressed: an inflected Russian match with stress in its form index only (#719; lemma/forms.json).
+					stressed: false
 				})
 			);
 			for (const f of r.forms) expect(keys(f)).toEqual(members<Form>({ text: true, flags: true }));
@@ -68,6 +70,7 @@ describe('dictionary lookup.json', () => {
 						tags: true,
 						glosses: true,
 						xrefs: true,
+						glossLanguage: true,
 						rich: false,
 						scope: false,
 						corrected: false

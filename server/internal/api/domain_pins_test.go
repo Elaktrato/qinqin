@@ -143,7 +143,7 @@ func pinWorkspacesAndLanguages(t *testing.T) []string {
 	p.do("bob defaults", "GET", "/api/workspaces", bob, "")
 	p.do("admin defaults", "GET", "/api/workspaces", admin, "")
 	p.do("anonymous", "GET", "/api/workspaces", "", "")
-	p.do("languages", "GET", "/api/languages", "", "")
+	p.do("languages", "GET", "/api/languages", bob, "")
 
 	p.section("create")
 	p.do("malformed", "POST", "/api/workspaces", bob, `not json`)
@@ -224,7 +224,7 @@ func pinWorkspacesAndLanguages(t *testing.T) []string {
 	p.do("again", "POST", "/api/admin/languages", admin, `{"code":"fr"}`)
 	p.do("usage as user", "GET", "/api/admin/languages/usage", bob, "")
 	p.do("usage", "GET", "/api/admin/languages/usage", admin, "")
-	p.do("languages", "GET", "/api/languages", "", "")
+	p.do("languages", "GET", "/api/languages", bob, "")
 	mustExec(t, sqlDB,
 		`INSERT INTO languages (code, name, updated_at) VALUES ('de', 'de', 't')`,
 		`INSERT INTO schemes (id, pack_id, name, unit, version, language, license, attribution, updated_at) VALUES (51, 's1', 'n', 'word', '1', 'de', 'l', 'a', 't'), (52, 's2', 'n', 'word', '1', 'de', 'l', 'a', 't')`,
@@ -246,7 +246,7 @@ func pinWorkspacesAndLanguages(t *testing.T) []string {
 	p.do("delete again", "DELETE", "/api/admin/languages/fr", admin, proofJSON("admin"))
 	p.do("delete odd stored code", "DELETE", "/api/admin/languages/Odd_Code", admin, proofJSON("admin"))
 	p.do("usage", "GET", "/api/admin/languages/usage", admin, "")
-	p.do("languages", "GET", "/api/languages", "", "")
+	p.do("languages", "GET", "/api/languages", bob, "")
 	return p.lines
 }
 
@@ -290,15 +290,15 @@ func pinDictionaries(t *testing.T) []string {
 	if err := sqlDB.QueryRow(`SELECT e.id FROM entries e JOIN senses s ON s.entry_id = e.id ORDER BY e.id LIMIT 1`).Scan(&entryID); err != nil {
 		t.Fatal(err)
 	}
-	p.do("entry", "GET", "/api/entries/"+strconv.FormatInt(entryID, 10), "", "")
-	p.do("languages", "GET", "/api/languages", "", "")
+	p.do("entry", "GET", "/api/entries/"+strconv.FormatInt(entryID, 10), bob, "")
+	p.do("languages", "GET", "/api/languages", bob, "")
 	p.do("uninstall not a number", "DELETE", "/api/admin/dictionaries/NaN", admin, proofJSON("admin"))
 	p.do("uninstall unknown", "DELETE", "/api/admin/dictionaries/999", admin, proofJSON("admin"))
 	p.do("uninstall as user", "DELETE", "/api/admin/dictionaries/1", bob, "")
 	p.do("uninstall", "DELETE", "/api/admin/dictionaries/1", admin, proofJSON("admin"))
 	p.do("uninstall again", "DELETE", "/api/admin/dictionaries/1", admin, proofJSON("admin"))
 	p.do("list", "GET", "/api/dictionaries", "", "")
-	p.do("entry after", "GET", "/api/entries/"+strconv.FormatInt(entryID, 10), "", "")
+	p.do("entry after", "GET", "/api/entries/"+strconv.FormatInt(entryID, 10), bob, "")
 	return p.lines
 }
 

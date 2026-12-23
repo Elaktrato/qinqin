@@ -4,6 +4,8 @@
 	// word. Every play before the answer beyond the first one and the free replays counts as a hint. The answer
 	// marks the typed characters against the closest written form. Without any sound the card says so and offers Skip
 	// (the listening card's rule); there is then nothing to transcribe, so no field.
+	import StressedText from '#lib/components/StressedText.svelte';
+	import CardGrammar from './CardGrammar.svelte';
 	import { onMount } from 'svelte';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import PlayButton from '#lib/components/PlayButton.svelte';
@@ -12,16 +14,22 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import AnswerKeyboard from '#lib/components/AnswerKeyboard.svelte';
+	import { useScreenKeyboard } from '#lib/languages/useScreenKeyboard.svelte.ts';
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useIpaCards } from '#lib/languages/useIpaCards.ts';
+	import SlipNote from './SlipNote.svelte';
 	import type { Entry } from '#lib/api/types.ts';
 	import { creditLine } from '#lib/audio/button.ts';
 	import { joinSentences } from '#lib/stats/forecast.ts';
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces, cardDictionaries } from './cardView';
+	import { cardSlipForms, cardSlipSearch, slipOthers } from './slips';
 	import { existingApp } from '#lib/context/context.ts';
 	import { buildReverseFront } from './reverse';
 	import CardGlosses from './CardGlosses.svelte';
@@ -95,11 +103,19 @@
 	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
 	const prefs = $derived(
-		cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null)
+		cardDictionaries(
+			cardSession?.workspaces.list ?? [],
+			workspaceId,
+			cardSession?.workspaces.current ?? null,
+			cardSession?.dictionaries.view
+		)
 	);
 	const front = $derived(buildReverseFront(entry, pinned, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, pinned, prefs).back);
-	const hasReadings = $derived(roman.shown(faces.readings).length > 0);
+	// Show IPA on cards (#745): a Portuguese word's IPA shows with the answer unless the workspace says never.
+	const ipa = useIpaCards();
+	const answerReadings = $derived(ipa.on(faces.readings, entry.language, 'back'));
+	const hasReadings = $derived(roman.shown(answerReadings).length > 0);
 	const credit = $derived(audio && sound === 'clip' ? creditLine(audio.clips) : '');
 	const mainRate = $derived(settings.slow ? DICTATION_SLOW : 1);
 	const otherRate = $derived(settings.slow ? 1 : DICTATION_SLOW);
@@ -119,6 +135,8 @@
 		typed += char;
 	}
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
+	// The on-screen keyboard (#712): offered where the language has one, shown while the workspace keeps it on.
+	const keyboard = useScreenKeyboard(() => language);
 	/** Plays before the answer, the automatic first one included (dictation.json `replays`). */
 	let plays = $state(0);
 	let check = $state<DictationCheck | null>(null);
@@ -128,8 +146,15 @@
 	// parser refuses =0 branches).
 	const counting = $derived(left === 0);
 	const marksRight = $derived(check === null ? 0 : check.answerMarks.filter((m) => m.mark === 'ok').length);
+	// Portuguese (#735): the dictionary's words a slip of the marks or an older spelling would hit (slips.ts).
+	let others = $state<ReadonlySet<string>>(new Set());
+	const slipSearch = cardSlipSearch();
+	const slipForms = cardSlipForms();
 
 	onMount(() => {
+		void slipOthers(entry.language, entry.written, entry.id, slipSearch, slipForms).then(
+			(found) => (others = found)
+		);
 		if (sound !== 'none') field?.focus();
 		// A card that leaves while its field has focus leaves no timer or resize listener behind.
 		return () => releaseView?.();
@@ -153,7 +178,7 @@
 	/** Finishes the card with what was typed; the runner's Space/Enter calls it too. */
 	export function finish(): void {
 		if (revealed) return;
-		const result = checkDictation({ language, entry, typed, pinned });
+		const result = checkDictation({ language, entry, typed, pinned, others });
 		check = result.verdict === 'empty' ? null : result;
 		// A hint asked for with the Hint control is added by the session (hints.ts); replays beyond the free ones are this card's.
 		onDone(dictationResult(result.grade, replayHints(plays, settings.freeReplays)));
@@ -255,7 +280,7 @@
 		{#if front.glosses.length > 0}
 			<ol class="glosses fp-sub" aria-label={t('flashcards.card.meaning')}>
 				{#each front.glosses as gloss, i (i)}
-					<li>{gloss}</li>
+					<li lang={front.lang}>{gloss}</li>
 				{/each}
 			</ol>
 		{/if}
@@ -264,6 +289,15 @@
 		<HintShown {entry} />
 	{/if}
 </FacePrompt>
+
+{#snippet keyboardToggle()}
+	<IconButton
+		label={t('common.keyboard.show')}
+		icon="keyboard"
+		pressed={keyboard.on}
+		onclick={() => keyboard.toggle(field)}
+	/>
+{/snippet}
 
 <FaceWork>
 	{#if sound !== 'none'}
@@ -282,8 +316,13 @@
 				disabled={revealed}
 				onkeydown={onFieldKeydown}
 				onfocus={keepInView}
+				inputmode={keyboard.inputMode}
+				end={keyboard.offered && !revealed ? keyboardToggle : undefined}
 			/>
 		</div>
+		{#if keyboard.on && !revealed}
+			<AnswerKeyboard {keyboard} target={field} />
+		{/if}
 		{#if !revealed && canWrite}
 			<div class="write">
 				<Button aria-pressed={writing} onclick={toggleWriting} data-testid="dictation-write">
@@ -317,7 +356,7 @@
 						? t('flashcards.card.correct')
 						: check.verdict === 'reading'
 							? t('flashcards.dictation.reading')
-							: t('flashcards.card.notQuite')}
+							: t('flashcards.card.notQuite')}<SlipNote slip={check.slip} />
 				</span>
 			</p>
 			{#if check.verdict !== 'right'}
@@ -336,13 +375,18 @@
 				</p>
 			{/if}
 		{/if}
-		<p class="fa-word" lang={studyLang(entry.language)}>{faces.written}</p>
+		<p class="fa-word" lang={studyLang(entry.language)}>
+			<StressedText text={faces.written} stressed={faces.stressed} /><CardGrammar
+				language={entry.language}
+				attrs={entry.attrs}
+			/>
+		</p>
 		<AnswerAids {entry} />
 		{#if hasReadings || (audio && sound !== 'none')}
 			<div class="fa-readings">
 				{#if hasReadings}
 					<ReadingTable
-						readings={faces.readings}
+						readings={answerReadings}
 						language={entry.language}
 						label={t('flashcards.card.readings')}
 					/>

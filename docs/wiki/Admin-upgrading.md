@@ -4,9 +4,9 @@
 
 1. **Back up first** ([Backup, recovery and the command line](Admin-backup-and-recovery)). Read the release notes of the new version on the repository's Releases page; Server admin → Updates shows them and tells you when a newer release exists ([Updates and the release check](Admin-updates)).
 2. Change the tag in `QINQIN_IMAGE` (or pull `latest`) and redeploy; in Portainer enable *Pull latest image*. With a deployment provider set up, Server admin → Updates does this step for you ([Applying an update](Admin-updates#applying-an-update)).
-3. Read the container log of the first start. It tells you when a `qinqin seed` is due; Server admin → Updates lists those packs and has **Run seed**.
+3. Read the container log of the first start. It tells you when a `qinqin seed` is due; Server admin → Updates lists those packs and has **Run seed**. **Run seed** refreshes the packs you already have; a bundled pack that is new in a release is installed only by `qinqin seed` (Server admin → Health check names it).
 
-Database migrations are embedded in the binary and run automatically at start (`server/internal/db`). They are one-way. **Downgrading is not supported**: that includes running an older image on an upgraded database. Going back needs the backup you took before the upgrade.
+Database migrations are embedded in the binary and run automatically at start (`server/internal/db`). They are one-way. **Downgrading is not supported**: that includes running an older image on an upgraded database. Going back needs the backup you took before the upgrade. From v0.14.0 on, a server refuses to start (and `qinqin seed` to run) on a database a newer version migrated, with the log line `the database was migrated by a newer qinqin: it has N migration(s) this binary does not know (up to <version>)`: restore the pre-upgrade backup, or run the newer image again. v0.13.0 and older do not check this and would start on it, so after going back to one of them, restore the backup before you start it.
 
 ## Log lines after an upgrade
 
@@ -21,6 +21,30 @@ Database migrations are embedded in the binary and run automatically at start (`
 In the Portainer console the seed is `qinqin seed`; with plain compose `docker compose exec qinqin qinqin seed`.
 
 ## Notes per release
+
+### After v0.13.0 (the next release)
+
+The release notes of the next release are collected in
+[`docs/releases/NEXT.md`](https://github.com/Elaktrato/qinqin/blob/develop/docs/releases/NEXT.md) until it is cut.
+The steps that touch your host:
+
+- **The server no longer runs as root** (#574): it runs as uid 10001 in the container. The first start gives `/data`
+  (and `QINQIN_BACKUP_LOCAL_DIR` and the host agent's directory) to that user and logs what it changed; nothing to do
+  for a named volume. A bind-mounted data directory your own account owns needs a `chown -R` of what the old server
+  wrote in it before the first start; files you mount for the server (a `QINQIN_*_FILE` secret) must be readable by
+  uid 10001; a `cap_drop` must keep `CHOWN`, `SETUID` and `SETGID`; under rootless Docker or Podman set
+  `QINQIN_RUN_AS=` (empty). Details: [The server's user](Admin-hardening#the-container-and-the-host).
+- **A restored server backup needs a `chown`** at the end of its restore, because a backup stores no owner
+  ([Restoring a server backup](Admin-backup-and-recovery#restoring-a-server-backup-offline)). The same holds after you
+  ran an older image on the data to go back: stop it and `chown -R` before you start the new one again.
+- **The host update agent** checks image signatures when cosign is installed: copy the new `qinqin-update.sh` to
+  `/usr/local/sbin/` ([The signature check](Admin-updates#the-host-agent)).
+- **The first start builds two database indexes** once (#588, #589); on a large server it takes a few seconds.
+- **Servers upgraded from v0.12.x or earlier** lack the pitch pack `wiktionary-pitch` (and get the new `glyph-forms`)
+  only after `qinqin seed` runs once (`docker compose exec qinqin qinqin seed`).
+- **A restored server backup turns scheduled off-site backups off** in its copy (#579): turn the schedule on again in
+  Server admin → Backups when the restored server replaces the old one
+  ([Off-site backups stay off after a restore](Admin-backup-and-recovery#restoring-a-server-backup-offline)).
 
 ### To v0.6.0
 

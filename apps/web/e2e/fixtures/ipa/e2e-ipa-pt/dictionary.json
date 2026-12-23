@@ -1,0 +1,18 @@
+{
+	"entries": [
+		{
+			"written": "coração",
+			"kind": "word",
+			"readings": [{ "type": "ipa", "value": "[kuɾɐˈsɐ̃w̃]" }],
+			"glosses": ["heart"]
+		},
+		{
+			"written": "telemóvel",
+			"kind": "word",
+			"readings": [{ "type": "ipa", "value": "[ˌtɛlɨˈmɔvɛɫ]" }],
+			"glosses": ["mobile phone"]
+		},
+		{ "written": "olho", "kind": "word", "readings": [{ "type": "ipa", "value": "[ˈoʎu]" }], "glosses": ["eye"] },
+		{ "written": "carro", "kind": "word", "readings": [{ "type": "ipa", "value": "[ˈkaʁu]" }], "glosses": ["car"] }
+	]
+}

@@ -7,11 +7,22 @@ import type { FirstRunKey } from '../../../web/src/lib/native/firstRunKeys';
 export type Messages = Record<string, Record<string, string>>;
 type Args = Readonly<Record<string, string | number>>;
 
-/** chooseLanguage: the first device language (by primary subtag) that has messages, else English. */
+/**
+ * zhScript: the catalogue tag of a Chinese device language, as the web's negotiation reads it
+ * (docs/contracts/i18n/README.md): an explicit script wins, else TW, HK and MO are `zh-Hant`, every other `zh-Hans`.
+ */
+function zhScript(parts: readonly string[]): string {
+	if (parts.includes('hant')) return 'zh-Hant';
+	if (parts.includes('hans')) return 'zh-Hans';
+	return parts.some((p) => p === 'tw' || p === 'hk' || p === 'mo') ? 'zh-Hant' : 'zh-Hans';
+}
+
+/** chooseLanguage: the first device language (by primary subtag; Chinese by script) that has messages, else English. */
 export function chooseLanguage(device: readonly string[], available: readonly string[]): string {
 	for (const tag of device) {
-		const primary = tag.toLowerCase().split(/[-_]/)[0];
-		if (available.includes(primary)) return primary;
+		const parts = tag.toLowerCase().split(/[-_]/);
+		const candidate = parts[0] === 'zh' ? zhScript(parts) : parts[0];
+		if (available.includes(candidate)) return candidate;
 	}
 	return 'en';
 }

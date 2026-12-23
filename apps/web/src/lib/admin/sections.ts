@@ -3,9 +3,8 @@
 // The home shows server totals only: the badges are counts, never a person.
 
 import { t } from '#lib/i18n/index.ts';
-import { formatNumber } from '#lib/i18n/format.ts';
+import { formatNumber, formatBytes } from '#lib/i18n/format.ts';
 import type { IconName } from '#lib/ui/index.ts';
-import { formatSize } from './storageView';
 
 /** Every page of the admin area; `home` is the grid, `user` one account (`&id=`), `user-new` a new account. */
 export const ADMIN_SECTIONS = [
@@ -28,8 +27,10 @@ export const ADMIN_SECTIONS = [
 	'defaults',
 	'storage',
 	'reports',
+	'problems',
 	'announcements',
 	'inactivity',
+	'branding',
 	'packs',
 	'languages',
 	'ai',
@@ -64,8 +65,10 @@ const LABEL_KEYS = {
 	defaults: 'admin.section.defaults',
 	storage: 'admin.section.storage',
 	reports: 'admin.section.reports',
+	problems: 'admin.section.problems',
 	announcements: 'admin.section.announcements',
 	inactivity: 'admin.section.inactivity',
+	branding: 'admin.section.branding',
 	packs: 'admin.home.tile.packs',
 	languages: 'admin.home.tile.languages',
 	ai: 'admin.home.tile.ai',
@@ -86,6 +89,7 @@ export function parseAdminSection(value: string | null): AdminSection {
 	return (ADMIN_SECTIONS as readonly string[]).includes(value) ? (value as AdminSection) : 'home';
 }
 
+/** The URL of the server admin home. */
 export function adminHomeHref(): string {
 	return '/settings?tab=admin';
 }
@@ -120,7 +124,7 @@ export const ADMIN_GROUPS: readonly AdminGroup[] = [
 		id: 'server',
 		tiles: ['security', 'signin', 'packs', 'languages', 'ai', 'speech', 'email', 'backup', 'updates', 'health']
 	},
-	{ id: 'content', tiles: ['defaults', 'storage', 'reports', 'announcements', 'inactivity'] }
+	{ id: 'content', tiles: ['defaults', 'storage', 'reports', 'problems', 'announcements', 'inactivity', 'branding'] }
 ];
 
 const GROUP_KEYS = {
@@ -148,8 +152,10 @@ const ICONS: Readonly<Record<AdminTileId, IconName>> = {
 	defaults: 'sliders',
 	storage: 'database',
 	reports: 'flag',
+	problems: 'alert',
 	announcements: 'announce',
-	inactivity: 'user-off'
+	inactivity: 'user-off',
+	branding: 'palette'
 };
 
 /** The server's totals the home shows (DashboardAnswer, docs/contracts/dashboard/): counts only. */
@@ -157,6 +163,8 @@ export interface AdminTotals {
 	people: number;
 	waitingSignUps: number;
 	openReports: number;
+	/** Problem reports nobody has opened yet. */
+	newProblems: number;
 	/** Health checks with a warning or a problem. */
 	healthToCheck: number;
 	/** Null before the first storage report. */
@@ -185,6 +193,7 @@ function badgeOf(id: AdminTileId, totals: AdminTotals): Pick<AdminTile, 'badge' 
 			| 'admin.home.badge.people'
 			| 'admin.home.badge.waiting'
 			| 'admin.home.badge.reports'
+			| 'admin.home.badge.problems'
 			| 'admin.home.badge.health'
 	) => (n > 0 ? { badge: formatNumber(n), badgeLabel: t(key, { count: n }) } : {});
 	switch (id) {
@@ -194,14 +203,16 @@ function badgeOf(id: AdminTileId, totals: AdminTotals): Pick<AdminTile, 'badge' 
 			return count(totals.waitingSignUps, 'admin.home.badge.waiting');
 		case 'reports':
 			return count(totals.openReports, 'admin.home.badge.reports');
+		case 'problems':
+			return count(totals.newProblems, 'admin.home.badge.problems');
 		case 'health':
 			return count(totals.healthToCheck, 'admin.home.badge.health');
 		case 'storage':
 			return totals.storageBytes === null
 				? {}
 				: {
-						badge: formatSize(totals.storageBytes),
-						badgeLabel: t('admin.home.badge.storage', { size: formatSize(totals.storageBytes) })
+						badge: formatBytes(totals.storageBytes),
+						badgeLabel: t('admin.home.badge.storage', { size: formatBytes(totals.storageBytes) })
 					};
 		default:
 			return {};

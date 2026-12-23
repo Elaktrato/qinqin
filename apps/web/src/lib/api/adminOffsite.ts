@@ -60,6 +60,8 @@ export interface OffsiteAnswer {
 		lastFailure: OffsiteRun | null;
 		lastRestoreTest: OffsiteRun | null;
 		nextRunAt: string | null;
+		/** A restore turned the schedule off (#579); absent before contract 180. */
+		pausedByRestore?: boolean;
 	};
 	runs: OffsiteRun[];
 }
@@ -130,30 +132,44 @@ export function parseOffsite(raw: unknown): OffsiteAnswer | null {
 	if (runs.some((r) => r === null)) return null;
 	const recs = [st.running, st.lastSuccess, st.lastFailure, st.lastRestoreTest].map(optRun);
 	if (recs.some((r) => r === undefined) || !(st.nextRunAt === null || str(st.nextRunAt))) return null;
+	if (!(st.pausedByRestore === undefined || typeof st.pausedByRestore === 'boolean')) return null;
 	return raw as unknown as OffsiteAnswer;
 }
 
+/** GET /api/admin/offsite-backup: the off-site backup settings and recent runs. */
 export function getOffsite(): Promise<OffsiteAnswer> {
-	return api('/api/admin/offsite-backup');
+	return api<OffsiteAnswer, 'GET /api/admin/offsite-backup'>('/api/admin/offsite-backup');
 }
 
+/** PUT /api/admin/offsite-backup: saves the off-site backup settings. */
 export function putOffsite(body: OffsitePut): Promise<OffsiteAnswer> {
-	return api('/api/admin/offsite-backup', { method: 'PUT', body });
+	return api<OffsiteAnswer, 'PUT /api/admin/offsite-backup'>('/api/admin/offsite-backup', { method: 'PUT', body });
 }
 
+/** POST /api/admin/offsite-backup/key: sets a new encryption passphrase; the administrator re-authenticates. */
 export function newOffsiteKey(body: {
 	passphrase: string;
 	currentPassword?: string;
 	code?: string;
 	passkeyConfirmation?: string;
 }): Promise<OffsiteAnswer> {
-	return api('/api/admin/offsite-backup/key', { method: 'POST', body });
+	return api<OffsiteAnswer, 'POST /api/admin/offsite-backup/key'>('/api/admin/offsite-backup/key', {
+		method: 'POST',
+		body
+	});
 }
 
+/** POST /api/admin/offsite-backup/run: starts a backup run now; returns its id. */
 export function runOffsite(): Promise<{ run: number }> {
-	return api('/api/admin/offsite-backup/run', { method: 'POST' });
+	return api<{ run: number }, 'POST /api/admin/offsite-backup/run'>('/api/admin/offsite-backup/run', {
+		method: 'POST'
+	});
 }
 
+/** POST /api/admin/offsite-backup/restore-test: starts a test restore with the passphrase; returns the run id. */
 export function testOffsiteRestore(passphrase: string): Promise<{ run: number }> {
-	return api('/api/admin/offsite-backup/restore-test', { method: 'POST', body: { passphrase } });
+	return api<{ run: number }, 'POST /api/admin/offsite-backup/restore-test'>(
+		'/api/admin/offsite-backup/restore-test',
+		{ method: 'POST', body: { passphrase } }
+	);
 }

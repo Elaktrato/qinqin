@@ -291,6 +291,7 @@ func TestDeleteGroupTakesMembersAndInvites(t *testing.T) {
 	if err := w.s.Delete(ctx, w.root, gid); err != nil {
 		t.Fatal(err)
 	}
+	noGroupRefs(t, w.db, gid)
 	// A waiting sign-up from the group's invite stays, without the group (#321).
 	var waiting, withGroup int
 	w.db.QueryRow(`SELECT COUNT(*), COUNT(group_id) FROM registration_requests`).Scan(&waiting, &withGroup)

@@ -105,3 +105,191 @@ ja	j:1407810	1	1F90F	#274 review: 多少 -> pinching hand
 ja	j:1443000	2	1F4A1	#274 review: 電気 -> light bulb
 ja	j:1570120	1	1F90F	#274 review: 稍 -> pinching hand
 ja	j:1594930	1	1F90F	#274 review: 少々 -> pinching hand
+ru	дом|noun	0	1F3E0	#724 Starter: house
+ru	ко́шка|noun	0	1F408	#724 Starter: cat
+ru	вода́|noun	0	1F4A7	#724 Starter: water
+ru	соба́ка|noun	0	1F415	#724 Starter: dog
+ru	такси́|noun	0	1F695	#724 Starter: taxi
+ru	нос|noun	0	1F443	#724 Starter: nose
+ru	метро́|noun	0	24C2	#724 Starter: metro
+ru	сок|noun	0	1F9C3	#724 Starter: juice
+ru	кино́|noun	0	1F3A6	#724 Starter: cinema
+ru	банк|noun	0	1F3E6	#724 Starter: bank
+ru	рот|noun	0	1F444	#724 Starter: mouth
+ru	хлеб|noun	0	1F35E	#724 Starter: bread
+ru	сыр|noun	0	1F9C0	#724 Starter: cheese
+ru	я́блоко|noun	0	1F34E	#724 Starter: apple
+ru	ры́ба|noun	0	1F41F	#724 Starter: fish
+ru	яйцо́|noun	0	1F95A	#724 Starter: egg
+ru	ку́рица|noun	0	1F414	#724 Starter: chicken
+ru	мя́со|noun	0	1F969	#724 Starter: meat
+ru	рис|noun	0	1F35A	#724 Starter: rice
+ru	дверь|noun	0	1F6AA	#724 Starter: door
+ru	окно́|noun	0	1FA9F	#724 Starter: window
+ru	крова́ть|noun	0	1F6CF	#724 Starter: bed
+ru	туале́т|noun	0	1F6BD	#724 Starter: toilet
+ru	глаз|noun	0	1F441	#724 Starter: eye
+ru	рука́|noun	0	270B	#724 Starter: hand
+ru	нога́|noun	0	1F9B5	#724 Starter: leg
+ru	мужчи́на|noun	0	1F468	#724 Starter: man
+ru	пла́тье|noun	0	1F457	#724 Starter: dress
+ru	носо́к|noun	0	1F9E6	#724 Starter: sock
+ru	боти́нок|noun	0	1F97E	#724 Starter: boot
+ru	авто́бус|noun	0	1F68C	#724 Starter: bus
+ru	остано́вка|noun	0	1F68F	#724 Starter: bus stop
+ru	трамва́й|noun	0	1F68A	#724 Starter: tram
+ru	маши́на|noun	0	1F697	#724 Starter: car
+ru	же́нщина|noun	0	1F469	#724 Starter: woman
+ru	больни́ца|noun	0	1F3E5	#724 Starter: hospital
+ru	со́лнце|noun	0	2600	#724 Starter: sun
+ru	снег|noun	0	2744	#724 Starter: snow
+ru	цвето́к|noun	0	1F33C	#724 Starter: flower
+ru	спать|verb	0	1F634	#724 Starter: to sleep
+ru	шко́ла|noun	0	1F3EB	#724 Starter: school
+ru	учи́тель|noun	0	1F9D1-200D-1F3EB	#724 Starter: teacher
+ru	кни́га|noun	0	1F4D6	#724 Starter: book
+ru	ру́чка|noun	0	1F58A	#724 Starter: pen
+ru	карто́шка|noun	0	1F954	#724 Starter: potatoes
+ru	помидо́р|noun	0	1F345	#724 Starter: tomato
+ru	сала́т|noun	0	1F957	#724 Starter: salad
+ru	ма́сло|noun	0	1F9C8	#724 Starter: butter
+ru	соль|noun	0	1F9C2	#724 Starter: salt
+ru	моро́женое|noun	0	1F368	#724 Starter: ice cream
+ru	ло́жка|noun	0	1F944	#724 Starter: spoon
+ru	тетра́дь|noun	0	1F4D3	#724 Starter: exercise book
+ru	ребёнок|noun	0	1F9D2	#724 Starter: child
+ru	го́род|noun	0	1F3D9	#724 Starter: city
+ru	дива́н|noun	0	1F6CB	#724 Starter: sofa
+ru	ва́нная|noun	0	1F6C1	#724 Starter: bathroom
+ru	телефо́н|noun	0	1F4F1	#724 Starter: telephone
+ru	су́мка|noun	0	1F45C	#724 Starter: bag
+ru	ключ|noun	0	1F511	#724 Starter: key
+ru	биле́т|noun	0	1F3AB	#724 Starter: ticket
+ru	по́езд|noun	0	1F684	#724 Starter: train
+ru	гости́ница|noun	0	1F3E8	#724 Starter: hotel
+ru	самолёт|noun	0	2708	#724 Starter: plane
+ru	телеви́зор|noun	0	1F4FA	#724 Starter: television
+ru	велосипе́д|noun	0	1F6B2	#724 Starter: bicycle
+ru	у́хо|noun	0	1F442	#724 Starter: ear
+ru	лицо́|noun	0	1F642	#724 Starter: face
+ru	писа́ть|verb	0	270D	#724 Starter: to write
+ru	пальто́|noun	0	1F9E5	#724 Starter: coat
+ru	шарф|noun	0	1F9E3	#724 Starter: scarf
+ru	стул|noun	0	1FA91	#724 Starter: chair
+ru	теа́тр|noun	0	1F3AD	#724 Starter: theatre
+ru	дождь|noun	0	1F327	#724 Starter: rain
+ru	вокза́л|noun	0	1F689	#724 Starter: railway station
+ru	музе́й|noun	0	1F3DB	#724 Starter: museum
+ru	ма́льчик|noun	0	1F466	#724 Starter: boy
+ru	звони́ть|verb	0	1F4DE	#724 Starter: to phone
+ru	му́зыка|noun	0	1F3B5	#724 Starter: music
+ru	пода́рок|noun	0	1F381	#724 Starter: gift
+ru	компью́тер|noun	0	1F4BB	#724 Starter: computer
+ru	газе́та|noun	0	1F4F0	#724 Starter: newspaper
+ru	письмо́|noun	0	2709	#724 Starter: letter
+ru	каранда́ш|noun	0	270F	#724 Starter: pencil
+ru	по́чта|noun	0	1F3E4	#724 Starter: post office
+ru	де́вочка|noun	0	1F467	#724 Starter: little girl
+ru	пра́здник|noun	0	1F389	#724 Starter: celebration
+ru	семья́|noun	0	1F46A	#724 Starter: family
+ru	студе́нт|noun	0	1F9D1-200D-1F393	#724 Starter: university student
+pt	sol|noun	0	2600	#748 Starter: sun
+pt	gato|noun	0	1F408	#748 Starter: cat
+pt	pão|noun	0	1F35E	#748 Starter: bread
+pt	água|noun	0	1F4A7	#748 Starter: water
+pt	casa|noun	0	1F3E0	#748 Starter: house
+pt	mão|noun	0	270B	#748 Starter: hand
+pt	mar|noun	0	1F30A	#748 Starter: sea
+pt	cão|noun	0	1F415	#748 Starter: dog
+pt	pé|noun	0	1F9B6	#748 Starter: foot
+pt	bola|noun	0	26BD	#748 Starter: ball
+pt	maçã|noun	0	1F34E	#748 Starter: apple
+pt	porta|noun	0	1F6AA	#748 Starter: door
+pt	carro|noun	0	1F697	#748 Starter: car
+pt	flor|noun	0	1F33C	#748 Starter: flower
+pt	olho|noun	0	1F441	#748 Starter: eye
+pt	livro|noun	0	1F4D6	#748 Starter: book
+pt	peixe|noun	0	1F41F	#748 Starter: fish
+pt	avião|noun	0	2708	#748 Starter: plane
+pt	colher|noun	0	1F944	#748 Starter: spoon
+pt	cama|noun	0	1F6CF	#748 Starter: bed
+pt	boca|noun	0	1F444	#748 Starter: mouth
+pt	arroz|noun	0	1F35A	#748 Starter: rice
+pt	homem|noun	0	1F468	#748 Starter: man
+pt	chuva|noun	0	1F327	#748 Starter: rain
+pt	barco|noun	0	26F5	#748 Starter: boat
+pt	chave|noun	0	1F511	#748 Starter: key
+pt	ovo|noun	0	1F95A	#748 Starter: egg
+pt	dormir|verb	0	1F634	#748 Starter: to sleep
+pt	escola|noun	0	1F3EB	#748 Starter: school
+pt	vaca|noun	0	1F404	#748 Starter: cow
+pt	chapéu|noun	0	1F452	#748 Starter: hat
+pt	estrela|noun	0	2B50	#748 Starter: star
+pt	banana|noun	0	1F34C	#748 Starter: banana
+pt	nariz|noun	0	1F443	#748 Starter: nose
+pt	carta|noun	0	2709	#748 Starter: letter
+pt	cadeira|noun	0	1FA91	#748 Starter: chair
+pt	comboio|noun	0	1F684	#748 Starter: train
+pt	mulher|noun	0	1F469	#748 Starter: woman
+pt	neve|noun	0	2744	#748 Starter: snow
+pt	dente|noun	0	1F9B7	#748 Starter: tooth
+pt	coelho|noun	0	1F407	#748 Starter: rabbit
+pt	janela|noun	0	1FA9F	#748 Starter: window
+pt	sapato|noun	0	1F45E	#748 Starter: shoe
+pt	queijo|noun	0	1F9C0	#748 Starter: cheese
+pt	bicicleta|noun	0	1F6B2	#748 Starter: bicycle
+pt	orelha|noun	0	1F442	#748 Starter: ear
+pt	árvore|noun	0	1F333	#748 Starter: tree
+pt	porco|noun	0	1F416	#748 Starter: pig
+pt	hotel|noun	0	1F3E8	#748 Starter: hotel
+pt	caneta|noun	0	1F58A	#748 Starter: pen
+pt	uva|noun	0	1F347	#748 Starter: grape
+pt	lua|noun	0	1F319	#748 Starter: moon
+pt	criança|noun	0	1F9D2	#748 Starter: child
+pt	vestido|noun	0	1F457	#748 Starter: dress
+pt	autocarro|noun	0	1F68C	#748 Starter: bus
+pt	gelado|noun	0	1F368	#748 Starter: ice cream
+pt	telemóvel|noun	0	1F4F1	#748 Starter: mobile phone
+pt	cavalo|noun	0	1F40E	#748 Starter: horse
+pt	meia|noun|2	0	1F9E6	#748 Starter: sock
+pt	praia|noun	0	1F3D6	#748 Starter: beach
+pt	música|noun	0	1F3B5	#748 Starter: music
+pt	perna|noun	0	1F9B5	#748 Starter: leg
+pt	morango|noun	0	1F353	#748 Starter: strawberry
+pt	relógio|noun	0	231A	#748 Starter: watch
+pt	montanha|noun	0	26F0	#748 Starter: mountain
+pt	bolo|noun	0	1F382	#748 Starter: cake
+pt	igreja|noun	0	26EA	#748 Starter: church
+pt	pássaro|noun	0	1F426	#748 Starter: bird
+pt	escrever|verb	0	270D	#748 Starter: to write
+pt	cidade|noun	0	1F3D9	#748 Starter: city
+pt	rapaz|noun	0	1F466	#748 Starter: boy
+pt	metro|noun|2	0	24C2	#748 Starter: metro
+pt	galinha|noun	0	1F414	#748 Starter: hen
+pt	cinema|noun	0	1F3A6	#748 Starter: cinema
+pt	mala|noun	0	1F9F3	#748 Starter: suitcase
+pt	televisão|noun	0	1F4FA	#748 Starter: television
+pt	carne|noun	0	1F969	#748 Starter: meat
+pt	rato|noun	0	1F401	#748 Starter: mouse
+pt	família|noun	0	1F46A	#748 Starter: family
+pt	batata|noun	0	1F954	#748 Starter: potato
+pt	prenda|noun	0	1F381	#748 Starter: present
+pt	bilhete|noun	0	1F3AB	#748 Starter: ticket
+pt	sofá|noun	0	1F6CB	#748 Starter: sofa
+pt	hospital|noun	0	1F3E5	#748 Starter: hospital
+pt	cenoura|noun	0	1F955	#748 Starter: carrot
+pt	elétrico|noun	0	1F68A	#748 Starter: tram
+pt	manteiga|noun	0	1F9C8	#748 Starter: butter
+pt	computador|noun	0	1F4BB	#748 Starter: computer
+pt	professor|noun	0	1F9D1-200D-1F3EB	#748 Starter: teacher
+pt	óculos|noun	0	1F453	#748 Starter: glasses
+pt	sumo|noun|2	0	1F9C3	#748 Starter: juice
+pt	mota|noun	0	1F3CD	#748 Starter: motorbike
+pt	chocolate|noun	0	1F36B	#748 Starter: chocolate
+pt	banco|noun	0	1F3E6	#748 Starter: bank
+pt	faca|noun	0	1F52A	#748 Starter: knife
+pt	guitarra|noun	0	1F3B8	#748 Starter: guitar
+pt	sanita|noun	0	1F6BD	#748 Starter: toilet
+pt	bebé|noun	0	1F476	#748 Starter: baby
+pt	guarda-chuva|noun	0	2602	#748 Starter: umbrella
+pt	comer|verb	0	1F37D	#748 Starter: to eat

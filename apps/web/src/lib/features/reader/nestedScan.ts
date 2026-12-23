@@ -36,6 +36,10 @@ function sameSpot(a: ScanRequest, b: ScanRequest): boolean {
 	return a.parentId === b.parentId && a.text === b.text && a.offset === b.offset;
 }
 
+/**
+ * The DOM-free popup-on-a-popup lookup while Shift is held: debounces, looks up, and opens the result as a child
+ * popup.
+ */
 export class NestedScan {
 	#deps: NestedScanDeps;
 	#timer: ReturnType<typeof setTimeout> | undefined;
@@ -51,7 +55,10 @@ export class NestedScan {
 	/** The pointer moved inside a popup, over `req` or over no scan region (null). */
 	move(req: ScanRequest | null): void {
 		if (!this.#deps.isShift()) return this.#cancelPending();
-		if (req && (!this.canScan(req.parentId) || !hoverable(sliceCodePoints(req.text, req.offset, req.offset + 1)))) {
+		if (
+			req &&
+			(!this.canScan(req.parentId) || !hoverable(sliceCodePoints(req.text, req.offset, req.offset + 1), req.lang))
+		) {
 			req = null;
 		}
 		if (!req) {

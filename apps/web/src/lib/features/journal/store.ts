@@ -50,6 +50,7 @@ export async function listEntries(workspaceId: number): Promise<JournalEntry[]> 
 	return entries.sort((a, b) => b.date.localeCompare(a.date) || b.updatedAt.localeCompare(a.updatedAt));
 }
 
+/** A journal entry; null when the server has none with that id (404) or the answer is malformed. Other errors throw. */
 export async function getEntry(workspaceId: number, id: string): Promise<JournalEntry | null> {
 	try {
 		const entry = parseEntry(await api<unknown>(entryPath(workspaceId, id)));
@@ -102,18 +103,25 @@ export function newEntry(source: 'typed' | 'photo', day: StudyDay, today: Date =
 /** Deletes the entry with its review; a missing entry is fine. */
 export async function deleteEntry(workspaceId: number, id: string): Promise<void> {
 	try {
-		await api(entryPath(workspaceId, id), { method: 'DELETE' });
+		await api<void, 'DELETE /api/journal/entries/{id}'>(
+			`/api/journal/entries/${encodeURIComponent(id)}${q(workspaceId)}`,
+			{
+				method: 'DELETE'
+			}
+		);
 	} catch (err) {
 		if (err instanceof ApiError && err.status === 404 && err.code === 'not_found') return;
 		throw err;
 	}
 }
 
+/** GET /api/journal/entries/{id}/review: the entry's stored review; null when it has none. */
 export async function getReview(workspaceId: number, entryId: string): Promise<Review | null> {
 	const answer = await api<unknown>(`/api/journal/entries/${encodeURIComponent(entryId)}/review${q(workspaceId)}`);
 	return parseReview(isRecord(answer) ? answer.review : null);
 }
 
+/** GET /api/journal/suggestions: the stored topic ideas; null when there are none. */
 export async function getSuggestions(workspaceId: number): Promise<Suggestions | null> {
 	const answer = await api<unknown>(`/api/journal/suggestions${q(workspaceId)}`);
 	const v = isRecord(answer) ? answer.suggestions : null;
@@ -132,12 +140,14 @@ export function parseSettings(v: unknown): JournalSettings {
 	};
 }
 
+/** GET /api/journal/settings: the workspace's journal settings, decoded. */
 export async function getJournalSettings(workspaceId: number): Promise<JournalSettings> {
 	return parseSettings(await api<unknown>(`/api/journal/settings${q(workspaceId)}`));
 }
 
+/** PUT /api/journal/settings: saves the workspace's journal settings. */
 export async function saveJournalSettings(workspaceId: number, s: JournalSettings): Promise<void> {
-	await api(`/api/journal/settings${q(workspaceId)}`, { method: 'PUT', body: s });
+	await api<void, 'PUT /api/journal/settings'>(`/api/journal/settings${q(workspaceId)}`, { method: 'PUT', body: s });
 }
 
 /** Records the once-per-day `journal` study event for an entry; rejects on failure. */

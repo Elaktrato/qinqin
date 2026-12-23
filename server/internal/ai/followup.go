@@ -127,6 +127,9 @@ func (w followupWire) reply(model string, usage Usage, calls []CallUsage) Follow
 	return FollowUpReply{Answer: w.Answer, OriginalOK: w.OriginalOK, Model: model, Usage: usage, Calls: calls}
 }
 
+// FollowUp asks Claude to answer the learner's question on a correction or
+// the whole review (3000 tokens, low effort); a reply that does not decode is
+// ErrBadReply.
 func (c *Claude) FollowUp(ctx context.Context, cr Credentials, r FollowUpRequest) (FollowUpReply, error) {
 	text, model, usage, err := c.call(ctx, "followup", cr, followupSystemPrompt, followupSchema, 3000, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(followupUserMessage(r, newNonce()))})
@@ -140,6 +143,9 @@ func (c *Claude) FollowUp(ctx context.Context, cr Credentials, r FollowUpRequest
 	return out.reply(model, usage, nil), nil
 }
 
+// FollowUp asks an OpenAI-compatible provider to answer the learner's
+// question, with one repair call; on an error the reply still carries the
+// usage for the log.
 func (o *OpenAICompat) FollowUp(ctx context.Context, cr Credentials, r FollowUpRequest) (FollowUpReply, error) {
 	var out followupWire
 	msg := followupUserMessage(r, newNonce())
@@ -150,6 +156,8 @@ func (o *OpenAICompat) FollowUp(ctx context.Context, cr Credentials, r FollowUpR
 	return out.reply(model, usage, calls), nil
 }
 
+// FollowUp asks Gemini to answer the learner's question, with one repair
+// call; on an error the reply still carries the usage for the log.
 func (g *Gemini) FollowUp(ctx context.Context, cr Credentials, r FollowUpRequest) (FollowUpReply, error) {
 	var out followupWire
 	msg := followupUserMessage(r, newNonce())

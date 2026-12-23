@@ -5,6 +5,8 @@
 // popups. It tells the page which span is shown (the page highlights it), where the popups are (the iframe takes
 // pointer events only over them) and when the pointer left them or the stack closed.
 
+import { hoverable } from '../lookup';
+import { sliceCodePoints } from '../paragraphText';
 import { HoverLookup, type HoverShown } from '../hoverLookup';
 import type { LookupFn } from '../lookupCache';
 import type { PopupHost } from '../popupHost';
@@ -25,9 +27,15 @@ export interface FrameHostDeps {
 const sameRects = (a: readonly Rect[], b: readonly Rect[]): boolean =>
 	a.length === b.length && a.every((r, i) => r.x === b[i].x && r.y === b[i].y && r.w === b[i].w && r.h === b[i].h);
 
+/**
+ * The add-on frame's popup host (#58): runs the reader's hover rules and popup stack over the page's hovered
+ * sentence.
+ */
 export class FrameHost implements PopupHost {
 	readonly stack = new PopupStack();
 	info = $state<StackInfo | null>(null);
+	/** The page pointed at text at least once (#595): the frame then starts reading what its popups need. */
+	pointed = $state(false);
 	readonly popups: PopupPointer;
 
 	#deps: FrameHostDeps;
@@ -61,6 +69,14 @@ export class FrameHost implements PopupHost {
 	receive(message: FrameMessage): void {
 		switch (message.type) {
 			case 'point':
+				this.pointed = true;
+				// The page sends any letter; Latin text is no word in a Chinese or Japanese workspace.
+				if (
+					!hoverable(sliceCodePoints(message.sentence, message.offset, message.offset + 1), this.#deps.lang())
+				) {
+					this.#hover.noWord();
+					return;
+				}
 				if (message.sentence !== this.#sentence) {
 					this.#sentence = message.sentence;
 					this.#p++;

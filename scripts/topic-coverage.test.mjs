@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { LANGS, build, inputs, root } from './build-topic-labels.mjs';
+import { LANGS, batchFiles, build, inputs, root } from './build-topic-labels.mjs';
 import { report } from './topic-coverage.mjs';
 
 test('the labels files are what the committed batches and pictures build', () => {
@@ -15,6 +15,17 @@ test('the labels files are what the committed batches and pictures build', () =>
 	}
 });
 
+test('a Portuguese picture row adds no label: Portuguese labels come only from the reviewed batches (ruling P13.3)', () => {
+	const map = readFileSync(join(root, 'scripts/images/openmoji/map.tsv'), 'utf8');
+	assert.match(map, /\npt\t/, 'the picture map has Portuguese rows');
+	assert.equal(inputs().picture('pt').size, 0);
+	const file = JSON.parse(readFileSync(join(root, 'server/internal/topics/labels/pt.json'), 'utf8'));
+	assert.deepEqual(
+		file.labels.filter((l) => l.basis === 'picture').map((l) => l.key),
+		[]
+	);
+});
+
 test('HSK 1-4: at least 90 % of each level has a topic', () => {
 	for (const r of report('zh')) assert.ok(r.share >= 0.9, `${r.level}: ${r.labelled}/${r.words}`);
 });
@@ -23,4 +34,63 @@ test('≈ N5-N3: at least 85 % of each level has a topic, once jlpt-words is bun
 	const rows = report('ja');
 	if (!rows) return t.skip('plugins/data/jlpt-words is not on this branch');
 	for (const r of rows) assert.ok(r.share >= 0.85, `${r.level}: ${r.labelled}/${r.words}`);
+});
+
+test('Russian: every word of the batches (A1-B1 and the words with a picture) has a label, keyed to its ru-words entry (#723)', () => {
+	const file = JSON.parse(readFileSync(join(root, 'server/internal/topics/labels/ru.json'), 'utf8'));
+	const keys = new Set(file.labels.map((l) => l.key));
+	const items = batchFiles('ru').flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).items);
+	assert.ok(items.length > 1000, `${items.length} words`);
+	const missing = items.filter((it) => !keys.has(it.key)).map((it) => it.form);
+	assert.deepEqual(missing, [], 'run the agent stages again for these words (scripts/topic-agents.mjs run ru …)');
+	for (const l of file.labels) {
+		assert.match(
+			l.key,
+			/^[^|]+\|(noun|verb|adjective|other)$/,
+			`${l.form}: a ru-words key is <stressed form>|<part of speech>`
+		);
+		assert.ok(l.reading, `${l.form}: a Russian label carries its stressed form`);
+		assert.equal(l.sense, undefined, `${l.form}: Russian labels are whole words`);
+	}
+});
+
+test('Portuguese: every word of the batches has a label keyed to a pt-words entry of its form, and every ≈ A1 and ≈ A2 placement has one (#747)', () => {
+	const file = JSON.parse(readFileSync(join(root, 'server/internal/topics/labels/pt.json'), 'utf8'));
+	const keys = new Set(file.labels.map((l) => l.key));
+	const batches = batchFiles('pt').map((f) => JSON.parse(readFileSync(f, 'utf8')));
+	const items = batches.flatMap((b) => b.items);
+	assert.ok(items.length > 2000, `${items.length} words`);
+	// round 2 took these words out of every unit (both teachers: no topic at A1-B1 in Portugal)
+	const none = new Set(
+		batches.flatMap((b) => (b.round2 ?? []).filter((x) => !x.t?.length).map((x) => `${b.batch}/${x.i}`))
+	);
+	const noTopic = batches.flatMap((b) => b.items.filter((it) => none.has(`${b.batch}/${it.i}`)).map((it) => it.form));
+	assert.deepEqual(
+		noTopic,
+		['trem'],
+		'scripts/topics/pt/REVIEW.md, "Round 2", lists the words round 2 left without a topic'
+	);
+	const missing = items.filter((it) => !keys.has(it.key) && !noTopic.includes(it.form)).map((it) => it.form);
+	assert.deepEqual(missing, [], 'run the agent stages again for these words (scripts/topic-agents.mjs run pt …)');
+	for (const l of file.labels) {
+		assert.ok(l.key.startsWith(`${l.form}|`), `${l.form}: a pt-words key is <headword>|<part of speech>`);
+		assert.equal(l.reading, undefined, `${l.form}: pt-levels names no reading`);
+		assert.equal(l.sense, undefined, `${l.form}: Portuguese labels are whole words`);
+	}
+	// the teachers' placements are in git (pt-levels itself is not): ≈ A1 and ≈ A2 are exactly these words
+	const placed = readFileSync(join(root, 'server/tools/ptfrequency/levels-placements.tsv'), 'utf8')
+		.split('\n')
+		.map((l) => l.split('\t'))
+		.filter((r) => r[1] === 'A1' || r[1] === 'A2')
+		.map((r) => r[0]);
+	assert.ok(placed.length > 1200, `${placed.length} placements`);
+	const forms = new Set(file.labels.map((l) => l.form));
+	// pt-words has no entry for these placements (pt-levels' report, "no word of pt-words"), so pt-levels and the
+	// batches lack them; when a build has them, plan pt adds them and they leave this list
+	const noEntry = ['em frente', 'grelhado', 'calções', 'melhor', 'pior', 'vários'];
+	assert.deepEqual(
+		placed.filter((w) => !forms.has(w)),
+		noEntry,
+		'every ≈ A1 and ≈ A2 word pt-words has needs a label'
+	);
 });

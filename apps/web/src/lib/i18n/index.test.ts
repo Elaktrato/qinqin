@@ -8,6 +8,8 @@ import {
 	installCatalogue,
 	labelRecord,
 	loadCatalogue,
+	loadedCatalogueLanguages,
+	needsEnglish,
 	resetCatalogue,
 	t,
 	tParts,
@@ -65,7 +67,7 @@ describe('t', () => {
 });
 
 describe('loadCatalogue', () => {
-	it('en needs no request and sets the format locale from the device languages', async () => {
+	it('en installs the English catalogue and sets the format locale from the device languages', async () => {
 		await loadCatalogue('en', ['en-GB', 'de']);
 		expect(getLanguage()).toBe('en');
 		expect(getFormatLocale()).toBe('en-GB');
@@ -78,8 +80,26 @@ describe('loadCatalogue', () => {
 		expect(getFormatLocale()).toBe('en-GB');
 	});
 
+	it('names the loaded catalogues for the service worker: the language, and English when it is loaded too', async () => {
+		await loadCatalogue('en', ['en-GB']);
+		expect(loadedCatalogueLanguages()).toEqual(['en']);
+		// Outside a build English is always there (the eager import), so German comes with it.
+		await loadCatalogue('de', ['de-DE']);
+		expect(loadedCatalogueLanguages()).toEqual(['de', 'en']);
+	});
+
 	it('the default before any catalogue is loaded formats like en-GB', () => {
 		expect(getFormatLocale()).toBe('en-GB');
+	});
+});
+
+describe('needsEnglish', () => {
+	it('loads English only for a catalogue that lacks keys, or whose count is unknown, and only once', () => {
+		expect(needsEnglish(0, false)).toBe(false);
+		expect(needsEnglish(3, false)).toBe(true);
+		expect(needsEnglish(undefined, false)).toBe(true);
+		expect(needsEnglish(3, true)).toBe(false);
+		expect(needsEnglish(undefined, true)).toBe(false);
 	});
 });
 

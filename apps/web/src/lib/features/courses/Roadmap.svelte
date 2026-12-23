@@ -113,15 +113,17 @@
 		const units = course.sections.flatMap((s) => s.units);
 		const at = units.findIndex((u) => u.id === current.unit);
 		if (at < 0) return;
-		const glosses = courseGlosses(
-			session.caches.courses,
-			session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : { id: view.workspaceId }
-		);
+		const ws = session.workspaces.current?.id === view.workspaceId ? session.workspaces.current : null;
+		// The effective dictionary order (read here, so the prefetch runs again once the installed dictionaries
+		// arrive and change it).
+		const order = session.dictionaries.prefs(ws).order;
+		const glosses = courseGlosses(session.caches.courses, ws ?? { id: view.workspaceId }, order);
 		void loadWordInfo(
 			units.slice(at, at + 2).flatMap((u) => u.words),
 			undefined,
 			undefined,
-			glosses
+			glosses,
+			order
 		);
 	});
 
@@ -229,7 +231,7 @@
 						<li
 							class="step"
 							class:big={item.state === 'current'}
-							style:left="{layout.points[i].x}px"
+							style:left="{(layout.points[i].x / STREAM_WIDTH) * 100}%"
 							style:top="{layout.points[i].y}px"
 						>
 							<StreamStep

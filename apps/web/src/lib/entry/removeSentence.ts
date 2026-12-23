@@ -1,17 +1,20 @@
 // Removing an own sentence of an entry (#279, docs/contracts/reader/README.md
-// "Saved sentences"): the sentence is deleted on the server, then the
-// sentence (Word Salad) and read (Read the sentence, #184) cards made from it
-// are tombstoned in every workspace given (those of the entry's language).
-// Reviews stay in the log.
+// "Saved sentences"): the sentence is deleted on the server, then the cards
+// made for that one sentence are tombstoned in every workspace given (those of
+// the entry's language): its read cards (Read the sentence, #184) and the
+// sentence (Word Salad) cards pinned to it. The word's first sentence card
+// rotates through the word's sentences (saladRotates): its `sentenceId` only
+// records the sentence it first showed, so it stays and the sentence just
+// leaves its rotation. Reviews stay in the log.
 
+import { saladRotates } from '#lib/features/flashcards/session/cardFlow.ts';
 import type { StudyCard } from '#lib/studycore/types.ts';
 
-/** The ids of the word's sentence and read cards on that sentence. */
+/** The ids of the word's read cards and pinned sentence cards on that sentence. */
 export function sentenceCardIds(cards: readonly StudyCard[], entryId: number, sentenceId: number): string[] {
 	return cards
-		.filter(
-			(c) => (c.kind === 'sentence' || c.kind === 'read') && c.entryId === entryId && c.sentenceId === sentenceId
-		)
+		.filter((c) => c.entryId === entryId && c.sentenceId === sentenceId)
+		.filter((c) => c.kind === 'read' || (c.kind === 'sentence' && !saladRotates(c, cards)))
 		.map((c) => c.id);
 }
 
@@ -28,8 +31,8 @@ export interface RemoveDeps {
 /**
  * removeOwnSentence deletes the sentence (a failure throws and changes
  * nothing), then its cards. `cardsLeft` is true when a workspace's cards
- * could not be read or removed: such a card stays and shows the word's
- * first sentence.
+ * could not be read or removed: such a card stays and shows another of the
+ * word's sentences.
  */
 export async function removeOwnSentence(
 	deps: RemoveDeps,

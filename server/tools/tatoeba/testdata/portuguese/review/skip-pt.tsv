@@ -1,0 +1,9 @@
+# Skip list written by scripts/pt-sentence-review.mjs apply from the teacher review of the fixture sample (round 0, REVIEW-pt.md).
+9500030	*	*	the Portuguese sentence: Unidiomatic word order; 'a good deed' is 'uma boa ação' in Portuguese
+9500020	*	*	the Portuguese sentence: Brazilian progressive with gerund; Portugal says 'está a comer pão'
+9500001	*	en	the English translation: 'Eu leio' is 'I read'; 'I'm reading' is 'estou a ler', so the translation teaches the wrong tense use
+9500025	*	*	the Portuguese sentence: Brazilian-style gerund for an ongoing action; Portugal says 'Estamos em casa a comer pão'
+9500029	*	en	the English translation: 'Falo' is the simple present ('I talk/speak to her'); 'I'm talking to her' is 'Estou a falar com ela' in Portugal
+9500037	*	*	the Portuguese sentence: Unidiomatic for the taste of food; Portugal says 'Sabe bem' or 'O sabor é bom', and 'gosto' alone is ambiguous
+9500012	*	*	the Portuguese sentence: Correct but very formal, literary mesoclisis that A1-B1 learners should not copy; everyday Portuguese is 'Vou dar-lhe o livro'
+9500026	*	de	the German translation: Wrong register: 'Diga-me' is formal ('Sagen Sie mir die Wahrheit'), while 'Sag mir' corresponds to 'Diz-me'

@@ -9,6 +9,8 @@
 	// into a file in the Android app; the row then names the voice. The page's speech synthesis cannot be captured, and
 	// a clip of NaN or silence is not drawn: the take's wave alone, with a note. The waves live in memory with the take
 	// and go with the panel; the natural voice is made on the learner's own server from the text, never the take.
+	// Online, a take may also be sent, on a press, to a speech recogniser to see whether it was understood (#430,
+	// HearingCheck: stages 3 and 4); the page names the recogniser first.
 	import { onDestroy, untrack } from 'svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -22,6 +24,9 @@
 		type TakeOutcome
 	} from '#lib/features/flashcards/cards/speaking.ts';
 	import SlideCompare from './SlideCompare.svelte';
+	import HearingCheck from './HearingCheck.svelte';
+	import { aiOn } from '#lib/features/index.ts';
+	import { hearingReading, MAX_TEXT_RUNES, type HearingCapabilities, checkTake } from './hearing';
 	import { createSlidePlayer, type SlidePlayer } from './slidePlayer';
 	import type { Waveform } from './waveform';
 	import { compareContours } from './compare';
@@ -73,6 +78,8 @@
 		decode?: (blob: Blob) => Promise<{ samples: Float32Array; sampleRate: number }>;
 		playTake?: (url: string) => void;
 		slidePlayer?: SlidePlayer;
+		hearingCapabilities?: (workspaceId: number) => Promise<HearingCapabilities>;
+		hearingCheck?: typeof checkTake;
 	}
 
 	let {
@@ -92,7 +99,9 @@
 		analyser,
 		decode = decodeTake,
 		playTake,
-		slidePlayer
+		slidePlayer,
+		hearingCapabilities,
+		hearingCheck
 	}: Props = $props();
 
 	const uid = $props.id();
@@ -101,6 +110,15 @@
 	let mic: Microphone | null = null;
 	let micState = $state<MicrophoneState>({ kind: 'idle' });
 	let takeUrl = $state<string | null>(null);
+	// The last take's samples, for the check whether it was understood (raw: never proxied).
+	let lastTake = $state.raw<{ samples: Float32Array; sampleRate: number } | null>(null);
+	const workspaceId = $derived(app?.session?.workspaces.current?.id ?? null);
+	const online = $derived(app?.offline.online ?? false);
+	// A sentence longer than a check takes is not offered: its cut text would not match the whole take.
+	// The hearing check is the AI's: not offered while the learner's AI switch is off (Settings → Features).
+	const checkable = $derived(
+		Array.from(written.trim()).length <= MAX_TEXT_RUNES && aiOn(app?.session?.features.list ?? [])
+	);
 	let outcome = $state<TakeOutcome | null>(null);
 	let busy = $state(false);
 	let earlierUrl: string | null = null;
@@ -281,6 +299,7 @@
 			slide = null;
 			modelMissing = null;
 			onTake?.(take.blob);
+			lastTake = { samples: take.samples, sampleRate: take.sampleRate };
 			await judge(take.samples, take.sampleRate, take.blob);
 			return;
 		}
@@ -397,6 +416,17 @@
 	{/if}
 	{#if advice}
 		<p class="advice" data-testid="speak-advice" aria-live="polite">{adviceText(advice)}</p>
+	{/if}
+	{#if lastTake && workspaceId !== null && online && checkable}
+		<HearingCheck
+			{workspaceId}
+			{language}
+			take={lastTake}
+			disabled={busy || recording}
+			target={{ text: written, reading: hearingReading(language, readings) }}
+			capabilities={hearingCapabilities}
+			check={hearingCheck}
+		/>
 	{/if}
 	{#if earlier}
 		<button type="button" class="link" onclick={playEarlier} data-testid="speak-earlier">

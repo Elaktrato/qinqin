@@ -14,6 +14,7 @@ import { parseSuspension, suspendedExtra, SUSPENDED_MEMBER } from './suspend';
 import { BURIED_MEMBER, buriedExtra, parseBury } from './bury';
 import { parseTags, tagsExtra, TAGS_MEMBER } from './tags';
 import { parseReset, resetExtra, RESET_MEMBER } from './reset';
+import { parseSooner, soonerExtra, SOONER_MEMBER } from './sooner';
 import { leechMarkExtra, parseLeechMark, LEECH_MARK_MEMBER } from './leech';
 import {
 	CARD_KINDS,
@@ -481,6 +482,9 @@ export function cardOf(r: CardBody): StudyCard {
 	// And the leech mark (#66).
 	const leech = parseLeechMark(r.extra[LEECH_MARK_MEMBER]);
 	if (leech !== null) card.leech = leech;
+	// And the ask to come up sooner (sentence dictation).
+	const sooner = parseSooner(r.extra[SOONER_MEMBER]);
+	if (sooner !== null) card.sooner = sooner;
 	// Key order as the legacy rows had it (tests compare objects).
 	return orderCard(card);
 }
@@ -502,7 +506,8 @@ function orderCard(card: StudyCard): StudyCard {
 		buried,
 		tags,
 		reset,
-		leech
+		leech,
+		sooner
 	} = card;
 	return {
 		id,
@@ -520,7 +525,8 @@ function orderCard(card: StudyCard): StudyCard {
 		...(buried === undefined ? {} : { buried }),
 		...(tags === undefined ? {} : { tags }),
 		...(reset === undefined ? {} : { reset }),
-		...(leech === undefined ? {} : { leech })
+		...(leech === undefined ? {} : { leech }),
+		...(sooner === undefined ? {} : { sooner })
 	};
 }
 
@@ -545,23 +551,27 @@ export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 		createdAt: c.createdAt,
 		extra: {}
 	};
-	const kept = leechMarkExtra(
-		resetExtra(
-			tagsExtra(
-				buriedExtra(
-					suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended),
-					c.buried
+	const kept = soonerExtra(
+		leechMarkExtra(
+			resetExtra(
+				tagsExtra(
+					buriedExtra(
+						suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended),
+						c.buried
+					),
+					c.tags
 				),
-				c.tags
+				c.reset
 			),
-			c.reset
+			c.leech
 		),
-		c.leech
+		c.sooner
 	);
 	body.extra = withoutShadowed('cards', { ...body, extra: kept });
 	return body;
 }
 
+/** The deck a stored deck row holds. */
 export function deckOf(r: DeckBody): Deck {
 	return {
 		id: r.id,
@@ -571,6 +581,7 @@ export function deckOf(r: DeckBody): Deck {
 	};
 }
 
+/** The deck row to write for a deck, keeping the unknown members in `extra`. */
 export function deckRow(d: Deck, extra: Extra = {}): DeckBody {
 	const body: DeckBody = { id: d.id, name: d.name, createdAt: d.createdAt, source: d.source ?? null, extra: {} };
 	body.extra = withoutShadowed('decks', { ...body, extra });
@@ -590,6 +601,7 @@ export function settingsOf(r: DeckSettingsBody): DeckSettings {
 	};
 }
 
+/** The deck settings row to write; card kinds this version does not know are kept. */
 export function settingsRow(s: DeckSettings): DeckSettingsBody {
 	const body: DeckSettingsBody = {
 		deckId: s.deckId,
@@ -609,6 +621,7 @@ export function limitsOf(r: LimitsBody): Partial<LimitPair> {
 	return out;
 }
 
+/** The daily limits row to write for a deck (null: the workspace); a limit left out of `pair` is stored as unset. */
 export function limitsRow(deckId: string | null, pair: Partial<LimitPair>, extra: Extra = {}): LimitsBody {
 	const body: LimitsBody = {
 		deckId,
@@ -631,6 +644,7 @@ export function setOf(r: FsrsSetBody): ParamSet | null {
 	return set;
 }
 
+/** The FSRS parameter set row to write. */
 export function setRow(s: ParamSet, extra: Extra = {}): FsrsSetBody {
 	const body: FsrsSetBody = {
 		id: s.id,
@@ -646,10 +660,12 @@ export function setRow(s: ParamSet, extra: Extra = {}): FsrsSetBody {
 	return body;
 }
 
+/** The active parameter set and when it changed, from its row. */
 export function activeOf(r: FsrsActiveBody): { setId: string | null; changedAt: string | null } {
 	return { setId: r.setId, changedAt: r.changedAt };
 }
 
+/** The active parameter set row to write. */
 export function activeRow(setId: string | null, changedAt: string | null, extra: Extra = {}): FsrsActiveBody {
 	const body: FsrsActiveBody = { setId, changedAt, extra: {} };
 	body.extra = withoutShadowed('fsrsActive', { ...body, extra });

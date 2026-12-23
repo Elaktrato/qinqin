@@ -65,6 +65,10 @@ function settle(entry: Pending | undefined, ok: boolean): void {
 	entry.removeWaiters = [];
 }
 
+/**
+ * The open book's highlights with optimistic changes; edits to one highlight are sent one at a time and never
+ * dropped.
+ */
 export class HighlightList {
 	items = $state<Highlight[]>([]);
 	bookId = $state<number | null>(null);

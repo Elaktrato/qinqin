@@ -1,0 +1,169 @@
+# Fixes of the variety and spelling links Wiktionary's labels get wrong or leave out (Portuguese plan §4), read by
+# `portuguesepacks build`; the extracts are never edited. One line per word and part of speech (a part of speech the
+# build does not write fails the build): variety PT (Portugal only), BR (Brazil only), pre1990 (a spelling from before
+# the 1990 agreement) or - (none); spelling: the pt-PT headword this word is another spelling of (its meanings then
+# move to the headword when it has none), or empty for a headword. Words the extract lacks are skipped and counted.
+# Reviewed by agents acting as native European Portuguese teachers (REVIEW.md), not yet by a person.
+# Never listed here: fato ("suit" is a word of Portugal; a line cannot address one homograph, and the builder keys the
+# Brazilian spelling of facto as fato|noun|2); bilião/bilhão, trilião/trilhão (different numbers: PT 10^12, BR 10^9);
+# cor-de-rosa (keeps its hyphen after AO1990); form variants that are different words (registo/registro, equipa/equipe,
+# planear/planejar, desporto/esporte, câmara/câmera, golo/gol, sumo/suco). metrô/metro waits for homograph keys.
+# A spelling target resolves to the headword with the line's part of speech; an unknown part of speech fails the build.
+word	pos	variety	spelling	reason
+setor	noun	-		pt-PT headword: AO1990 Base IV 1c admits "sector e setor"; Portugal's official usage writes setor (c silent); replaces the P1 line (P2 review)
+sector	noun	pre1990	setor	Portugal's spelling before it applied AO1990; still common in older texts (P2 review)
+contato	noun	BR	contacto	Brazilian spelling without the c Portugal pronounces and keeps
+caráter	noun	-		pt-PT headword: AO1990 Base IV 1c admits "caracteres e carateres"; c silent in Lisbon (P2 review; the VOP entry is for the owner to check, its site does not answer the cloud)
+carácter	noun	pre1990	caráter	Portugal's spelling before it applied AO1990 (P2 review)
+tênis	noun	BR	ténis	double spelling: Portugal writes ténis, Brazil tênis (P1 teacher review)
+bebê	noun	BR	bebé	double spelling: Portugal writes bebé, Brazil bebê (P1 teacher review)
+econômico	adjective	BR	económico	double spelling: Portugal writes económico, Brazil econômico (P1 teacher review)
+conosco	adverb	BR	connosco	Brazil conosco, Portugal connosco (A1)
+dezesseis	numeral	BR	dezasseis	Brazilian form of the numeral (A1)
+dezessete	numeral	BR	dezassete	Brazilian form of the numeral (A1)
+dezenove	numeral	BR	dezanove	Brazilian form of the numeral (A1)
+quatorze	numeral	BR	catorze	Portugal writes catorze; quatorze is admitted but mainly Brazilian (A1)
+úmido	adjective	BR	húmido	Brazil drops the h Portugal keeps
+umidade	noun	BR	humidade	Brazil drops the h Portugal keeps
+contatar	verb	BR	contactar	Brazil drops the c Portugal pronounces and keeps
+seção	noun	BR	secção	Brazil drops the c Portugal pronounces and keeps
+recepção	noun	BR	receção	Brazil keeps the p Portugal dropped in AO1990 (also Portugal's former spelling)
+recepcionista	noun	BR	rececionista	as recepção
+decepção	noun	BR	deceção	as recepção; means disappointment
+decepcionar	verb	BR	dececionar	as recepção
+concepção	noun	BR	conceção	as recepção
+percepção	noun	BR	perceção	as recepção
+aspecto	noun	BR	aspeto	Brazil keeps the c Portugal dropped in AO1990 (also Portugal's former spelling)
+perspectiva	noun	BR	perspetiva	as aspecto
+espectador	noun	BR	espetador	as aspecto
+respectivo	adjective	BR	respetivo	as aspecto
+excepcional	adjective	BR	excecional	as aspecto
+infecção	noun	BR	infeção	as aspecto
+detectar	verb	BR	detetar	as aspecto
+acadêmico	adjective	BR	académico	double accentuation (AO1990): Brazil ê/ô, Portugal é/ó
+anônimo	adjective	BR	anónimo	double accentuation (AO1990)
+antônimo	noun	BR	antónimo	double accentuation (AO1990)
+autônomo	adjective	BR	autónomo	double accentuation (AO1990)
+bônus	noun	BR	bónus	double accentuation (AO1990)
+cerimônia	noun	BR	cerimónia	double accentuation (AO1990)
+cômico	adjective	BR	cómico	double accentuation (AO1990)
+cômodo	adjective	BR	cómodo	double accentuation (AO1990); adjective only (Brazilian noun "room" not joined)
+crônica	noun	BR	crónica	double accentuation (AO1990)
+eletrônico	adjective	BR	eletrónico	double accentuation (AO1990)
+fenômeno	noun	BR	fenómeno	double accentuation (AO1990)
+gêmeo	noun	BR	gémeo	double accentuation (AO1990)
+gêmeo	adjective	BR	gémeo	double accentuation (AO1990)
+gênero	noun	BR	género	double accentuation (AO1990)
+gênio	noun	BR	génio	double accentuation (AO1990)
+higiênico	adjective	BR	higiénico	double accentuation (AO1990)
+insônia	noun	BR	insónia	double accentuation (AO1990)
+irônico	adjective	BR	irónico	double accentuation (AO1990)
+oxigênio	noun	BR	oxigénio	double accentuation (AO1990)
+patrimônio	noun	BR	património	double accentuation (AO1990)
+polêmica	noun	BR	polémica	double accentuation (AO1990)
+prêmio	noun	BR	prémio	double accentuation (AO1990)
+quilômetro	noun	BR	quilómetro	double accentuation (AO1990)
+sinônimo	noun	BR	sinónimo	double accentuation (AO1990)
+telefônico	adjective	BR	telefónico	double accentuation (AO1990)
+bidê	noun	BR	bidé	double accentuation (AO1990), final syllable
+clichê	noun	BR		headword of its own: Wiktionary's cliché only points back to it, so a link would lose the meanings (second real build)
+comitê	noun	BR	comité	double accentuation (AO1990), final syllable
+purê	noun	BR	puré	double accentuation (AO1990), final syllable
+pôster	noun	BR	póster	double accentuation (AO1990)
+vôlei	noun	BR	vólei	double accentuation (AO1990)
+pênalti	noun	BR	penálti	same word, Brazilian stress and spelling
+actor	noun	pre1990	ator	silent c dropped (AO1990)
+actriz	noun	pre1990	atriz	silent c dropped (AO1990)
+actual	adjective	pre1990	atual	silent c dropped (AO1990)
+actualmente	adverb	pre1990	atualmente	silent c dropped (AO1990)
+actividade	noun	pre1990	atividade	silent c dropped (AO1990)
+arquitecto	noun	pre1990	arquiteto	silent c dropped (AO1990)
+colecção	noun	pre1990	coleção	silent c dropped (AO1990)
+correcção	noun	pre1990	correção	silent c dropped (AO1990)
+correcto	adjective	pre1990	correto	silent c dropped (AO1990)
+direcção	noun	pre1990	direção	silent c dropped (AO1990)
+director	noun	pre1990	diretor	silent c dropped (AO1990)
+eléctrico	noun	pre1990	elétrico	silent c dropped (AO1990); the Lisbon tram
+eléctrico	adjective	pre1990	elétrico	silent c dropped (AO1990)
+electrónico	adjective	pre1990	eletrónico	silent c dropped (AO1990)
+espectáculo	noun	pre1990	espetáculo	silent c dropped (AO1990)
+exacto	adjective	pre1990	exato	silent c dropped (AO1990)
+factura	noun	pre1990	fatura	silent c dropped (AO1990)
+lectivo	adjective	pre1990	letivo	silent c dropped (AO1990)
+objecto	noun	pre1990	objeto	silent c dropped (AO1990)
+objectivo	noun	pre1990	objetivo	silent c dropped (AO1990)
+objectivo	adjective	pre1990	objetivo	silent c dropped (AO1990)
+projecto	noun	pre1990	projeto	silent c dropped (AO1990)
+selecção	noun	pre1990	seleção	silent c dropped (AO1990)
+excepção	noun	pre1990	exceção	silent p dropped (AO1990)
+adoptar	verb	pre1990	adotar	silent p dropped (AO1990)
+baptizado	noun	pre1990	batizado	silent p dropped (AO1990)
+pêra	noun	pre1990	pera	accent dropped (AO1990)
+pêlo	noun	pre1990	pelo	accent dropped (AO1990); target is the noun "hair", not the contraction
+pólo	noun	pre1990	polo	accent dropped (AO1990)
+fim-de-semana	noun	pre1990	fim de semana	hyphen dropped (AO1990)
+dia-a-dia	noun	pre1990	dia a dia	hyphen dropped (AO1990)
+auto-estrada	noun	pre1990	autoestrada	hyphen dropped (AO1990)
+idéia	noun	pre1990	ideia	Brazilian accent on ei dropped (AO1990)
+assembléia	noun	pre1990	assembleia	Brazilian accent on ei dropped (AO1990)
+jóia	noun	pre1990	joia	accent on oi dropped (AO1990)
+heróico	adjective	pre1990	heroico	accent on oi dropped (AO1990)
+vôo	noun	pre1990	voo	circumflex on oo dropped (AO1990)
+enjôo	noun	pre1990	enjoo	circumflex on oo dropped (AO1990; P3 teacher review)
+bóia	noun	pre1990	boia	accent on oi dropped (AO1990; P3 teacher review)
+cinqüenta	numeral	pre1990	cinquenta	Brazilian diaeresis dropped (AO1990)
+freqüente	adjective	pre1990	frequente	Brazilian diaeresis dropped (AO1990)
+tranqüilo	adjective	pre1990	tranquilo	Brazilian diaeresis dropped (AO1990)
+pêras	noun	pre1990	peras	Portugal's spelling before AO1990 (differential accent); Wiktionary calls it a misspelling (round 1 on the real build, D6)
+coadopção	noun	pre1990	coadoção	Portugal's spelling before AO1990 (silent p); Wiktionary calls it a misspelling (round 1 on the real build, D6)
+# The teachers' read of the second real build (2026-12-22, REVIEW.md "P2/P4: the second real build"): words common to
+# both countries, spellings and Brazilian words of the review sample, the spelling links and the fill groups.
+bastante	adjective	-		adjective common to Portugal and Brazil (bastantes pessoas, tempo bastante)
+combinado	interjection	-		confirming an agreement is everyday pt-PT
+mate	noun	-		plant and drink are called mate in Portugal too
+hein	interjection	-		tag-question interjection common in Portugal
+jacaré	noun	-		the animal is called jacaré in Portugal too
+opa	noun	-		processional cape is common pt-PT
+curry	noun	-		used in Portugal beside caril
+Belize	name	-		same name in Portugal
+sutil	adjective	BR	subtil	Brazilian spelling of subtil
+pelúcia	noun	-		the fabric is common pt-PT; only the toy sense is chiefly Brazilian
+hovercraft	noun	-		same word in Portugal
+Madri	name	BR	Madrid	Brazilian spelling of Madrid
+cismado	adjective	-		used in Portugal too (ficar cismado)
+empata-foda	noun	-		vulgar term current in Portugal too; labels stay
+traje de banho	noun	-		formal term in Portugal too
+média	noun	-		pt-PT word (average; os média = mass media); Brazil writes mídia
+xixi	noun	-	chichi	used in both countries; alternative form of chichi
+espectro	noun	-	espetro	AO1990 double spelling, current in Portugal
+característica	noun	-	caraterística	AO1990 double spelling, both current in Portugal
+anime	noun	-	animé	used in Portugal too; alternative form of animé
+optimismo	noun	pre1990	otimismo	pre-1990 Portuguese spelling; Brazil writes otimismo
+conectar	verb	-	conetar	AO1990 double spelling, both current in Portugal
+cacto	noun	-	cato	AO1990 double spelling (cacto e cato)
+portfólio	noun	-		common in Portugal too; keeps its own meanings
+característico	adjective	-	caraterístico	AO1990 double spelling, both current in Portugal
+séptico	adjective	-	sético	current pt-PT spelling (p pronounced); alternative form of sético
+ticket	noun	-	tíquete	loan used in both countries; alternative form of tíquete
+toner	noun	-	tóner	usual form in Portugal and Brazil; alternative form of tóner
+Bahia	name	-		the state's name is spelled Bahia in Portugal and Brazil
+nos	pronoun	-		headword: object pronoun us, not only a form of os
+friolento	adjective	-	friorento	alternative form of friorento
+síndrome	noun	-		common to Portugal and Brazil
+Davi	name	BR		Brazilian form; pt-PT David
+esporte de contato	noun	BR		Brazilian form; pt-PT desporto de contacto
+eu te amo	phrase	BR		Brazilian clitic order; pt-PT amo-te
+gol contra	noun	BR		Brazilian term; pt-PT autogolo
+pasta de dente	noun	BR		Brazilian form; pt-PT pasta de dentes
+cabeçudo	noun	-		tadpole sense is Portuguese; not Brazil-only
+sem-vergonha	adjective	-		common in pt-PT too
+pagar boquete	verb	BR		Brazilian phrase
+papel higiênico	noun	BR	papel higiénico	Brazilian spelling
+porta-malas	noun	BR		Brazilian word; pt-PT bagageira
+cuzão	noun	BR		Brazilian vulgar word
+café da manhã	noun	BR		Brazilian word; pt-PT pequeno-almoço
+pedágio	noun	BR		Brazilian word; pt-PT portagem
+meio-fio	noun	BR		Brazilian word; pt-PT lancil
+ônibus	noun	BR		Brazilian word and spelling
+scanner	noun	-		#835: in Portugal scanner is the normal word, with its own meaning
+scâner	noun	BR	scanner	#835: the Brazilian adapted spelling of scanner

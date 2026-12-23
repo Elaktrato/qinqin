@@ -1,0 +1,11 @@
+{
+	"id": "e2e-pt-words-en",
+	"name": "Portuguese end-to-end test meanings (English)",
+	"version": "1",
+	"type": "dictionary",
+	"language": "pt",
+	"glossLanguage": "en",
+	"license": "CC0-1.0",
+	"attribution": "Qinqin project — hand-written test data",
+	"format": "glosses-json"
+}

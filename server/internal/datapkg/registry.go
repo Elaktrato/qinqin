@@ -535,26 +535,6 @@ func (r Registry) buildOrFail(ctx context.Context, id string, specs []Spec, fail
 	return r.place(ctx, row, spec, built, cand, now, stamp)
 }
 
-// buildHook runs before every package build (tests count builds and inject
-// failures); a non-nil error fails the build.
-var buildHook func(id string) error
-
-func (r Registry) buildFile(ctx context.Context, spec Spec, revision int, now time.Time) (Built, error) {
-	if buildHook != nil {
-		if err := buildHook(spec.ID); err != nil {
-			return Built{}, err
-		}
-	}
-	instance, err := InstanceID(ctx, r.DB)
-	if err != nil {
-		return Built{}, err
-	}
-	if err := os.MkdirAll(r.Dir, 0o755); err != nil {
-		return Built{}, err
-	}
-	return Build(ctx, r.DB, spec, BuildMeta{InstanceID: instance, Revision: revision, Now: now, AudioDir: r.AudioDir}, r.Dir)
-}
-
 // place commits a built file as revision rev (commit); a failure is the
 // build's recorded failure (a ready row keeps serving its revision, and the
 // error makes the next reconcile retry).

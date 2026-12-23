@@ -688,6 +688,19 @@ describe('card commands', () => {
 				expect(await buryCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42'], null)).toEqual([held]);
 				expect(writtenRows()[0].body).toEqual(vocab);
 			});
+
+			it('a rest is kept by "Not today" and by taking it back', async () => {
+				const rested = { ...vocab, buried: { day: '2026-12-04', until: '2026-12-10' } };
+				const plainDupe = { ...dupe };
+				serve([rested, plainDupe]);
+				await buryCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42'], '2026-12-05');
+				expect(writtenRows().map((entry) => entry.key)).toEqual(['card:01DUPE']);
+				serve([rested, { ...plainDupe, buried: { day: '2026-12-05' } }]);
+				expect(
+					(await buryCards(ctx.session.study, WORKSPACE_ID, ['c-vocab-42'], null)).map((row) => row.id)
+				).toEqual(['01DUPE']);
+				expect(writtenRows().every((entry) => entry.key === 'card:01DUPE')).toBe(true);
+			});
 		});
 
 		describe('suspending (#302)', () => {

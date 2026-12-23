@@ -15,6 +15,11 @@ export interface ReqLike {
 
 export interface ClassifyCtx {
 	origin: string;
+	/**
+	 * The server origin of a web app bundled in the Android app (#456), whose API, stroke and font files the worker
+	 * keeps as it keeps its own origin's (under its own origin's keys); null or absent: none.
+	 */
+	apiOrigin?: string | null;
 	/** Pathnames of the precached build files (`$service-worker` build + files). */
 	shellUrls: ReadonlySet<string>;
 }
@@ -27,6 +32,38 @@ export function normalizeUrl(url: string): string {
 	);
 	if (pairs.length === 0) return parsed.pathname;
 	return `${parsed.pathname}?${new URLSearchParams(pairs).toString()}`;
+}
+
+/**
+ * The cached reads whose body depends on the interface language the request names (X-Qinqin-Interface-Language,
+ * lib/api/client.ts): an entry's characters carry meanings in that language first. Their saved copy is kept under
+ * the language it was asked in, one copy per read: a language's own copy answers it, and another language's copy only
+ * while its own is missing (strategies.ts).
+ */
+const LANGUAGE_KEYED = /^\/api\/entries\/[0-9]+$/;
+/** The request header naming the interface language (lib/api/client.ts INTERFACE_LANGUAGE_HEADER). */
+export const LANGUAGE_HEADER = 'x-qinqin-interface-language';
+/** The query key apiCacheKey adds; no route takes it (a leading underscore). */
+export const LANGUAGE_KEY_PARAM = '_interfaceLanguage';
+
+/**
+ * apiCacheKey: the cache key of an API request (normalizeUrl), with the interface language it was asked in for the
+ * reads that depend on it (LANGUAGE_KEYED; `language` null or empty: none sent).
+ */
+export function apiCacheKey(url: string, language: string | null): string {
+	const parsed = new URL(url, 'https://x.invalid');
+	if (language && LANGUAGE_KEYED.test(parsed.pathname)) {
+		parsed.searchParams.set(LANGUAGE_KEY_PARAM, language);
+		return normalizeUrl(parsed.href);
+	}
+	return normalizeUrl(url);
+}
+
+/** withoutLanguageKey: the cache key `url` (apiCacheKey) without the interface language it was kept under. */
+export function withoutLanguageKey(url: string): string {
+	const parsed = new URL(url, 'https://x.invalid');
+	parsed.searchParams.delete(LANGUAGE_KEY_PARAM);
+	return normalizeUrl(parsed.href);
 }
 
 /**
@@ -49,6 +86,9 @@ const API_PATTERNS: RegExp[] = [
 	/^\/api\/workspaces$/,
 	/^\/api\/features$/,
 	/^\/api\/languages$/,
+	// The installed dictionaries and their meaning languages: offline, glosses keep their `lang` and the default
+	// dictionary order (the interface language's first) holds.
+	/^\/api\/dictionaries$/,
 	/^\/api\/me\/time-zone$/,
 	/^\/api\/rows$/,
 	new RegExp(`^/api/rows/${SEGMENT}$`),
@@ -140,6 +180,7 @@ const HANZI = /^\/hanzi\/U[0-9A-F]+\.json$/;
 /** A font pack slice: named by the sha256 of its bytes, public (docs/contracts/fonts). */
 const FONT = /^\/fonts\/[0-9a-f]{64}\.woff2$/;
 
+/** What the service worker may do with a request; anything not named, and every non-GET, is `bypass`. */
 export function classify(req: ReqLike, ctx: ClassifyCtx): Kind {
 	if (req.method !== 'GET') return 'bypass';
 	let url: URL;
@@ -148,7 +189,8 @@ export function classify(req: ReqLike, ctx: ClassifyCtx): Kind {
 	} catch {
 		return 'bypass';
 	}
-	if (url.origin !== ctx.origin) return 'bypass';
+	const fromServer = ctx.apiOrigin != null && url.origin === ctx.apiOrigin;
+	if (url.origin !== ctx.origin && !fromServer) return 'bypass';
 	const { pathname } = url;
 
 	if (pathname.startsWith('/api/') || pathname === '/api') {
@@ -156,9 +198,11 @@ export function classify(req: ReqLike, ctx: ClassifyCtx): Kind {
 		if (req.mode === 'navigate' || requestCredential(req.headers) === null) return 'bypass';
 		return apiAllowed(url) ? 'api' : 'bypass';
 	}
-	if (req.mode === 'navigate') return 'navigate';
+	if (req.mode === 'navigate') return fromServer ? 'bypass' : 'navigate';
 	if (HANZI.test(pathname)) return 'hanzi';
 	if (FONT.test(pathname)) return 'font';
+	// The bundled web app's pages and files are its own origin's; nothing else of the server is kept.
+	if (fromServer) return 'bypass';
 	if (
 		ctx.shellUrls.has(pathname) ||
 		pathname === '/' ||

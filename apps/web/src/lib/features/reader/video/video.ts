@@ -132,6 +132,7 @@ export function lengthMatches(saved: number, chosen: number): boolean {
 /** What stops Start watching: no video, a video the browser cannot play, no subtitles, or subtitles over 20 MB. */
 export type VideoProblem = '' | 'needVideo' | 'unplayable' | 'needSubtitles' | 'tooLarge';
 
+/** What stops a video import: no video, an unplayable one, no subtitles, or subtitles too large; '' when it can go. */
 export function videoProblem(pick: {
 	video: File | null;
 	length: number | null;
@@ -151,10 +152,11 @@ function vttTime(ms: number): string {
 }
 
 /**
- * vttOf: the lines as a WebVTT file, for the video's captions track (the browser's own captions, off until chosen).
+ * vttOf: the lines as a WebVTT file, for the video's captions track (the browser's own captions, off until chosen)
+ * and for the automatic subtitles' import (autoLines.ts cues).
  * The text is escaped (& < >), so a cue can carry no markup and no "-->"; a line break becomes a space.
  */
-export function vttOf(lines: readonly VideoLine[]): string {
+export function vttOf(lines: readonly Pick<VideoLine, 'start' | 'end' | 'text'>[]): string {
 	const escape = (s: string): string =>
 		s
 			.replace(/&/g, '&amp;')

@@ -20,7 +20,10 @@ export type PackType =
 	| 'course'
 	| 'origins'
 	| 'pitch'
-	| 'speech';
+	| 'speech'
+	| 'glyph-forms'
+	| 'lemma-forms'
+	| 'decks';
 
 /** One theme of a staged theme pack with its measured contrast (docs/contracts/themes/README.md, Contrast). */
 export interface StagedTheme {
@@ -78,7 +81,7 @@ export interface StagedStatus {
 	pack?: InstalledPack;
 	summary?: string;
 	error?: string;
-	/** Set on a done import whose files could not be moved into place. */
+	/** Set on a done import that needs a look: its files could not be moved into place, or its audit row could not be written (both joined by "; "). */
 	warning?: string;
 }
 
@@ -94,7 +97,7 @@ export interface SentencePack {
 
 /** listPacks queries GET /api/admin/packs: every installed pack (admin only). */
 export function listPacks(): Promise<InstalledPack[]> {
-	return api<InstalledPack[]>('/api/admin/packs');
+	return api<InstalledPack[], 'GET /api/admin/packs'>('/api/admin/packs');
 }
 
 /** stagePack uploads a pack zip; the server validates it and answers with the manifest it parsed. */
@@ -119,11 +122,18 @@ export function stagePack(
 
 /** installStaged starts the background import; it resolves when the server accepts (202). */
 export async function installStaged(token: string, license: string): Promise<void> {
-	await api(`/api/admin/packs/staged/${encodeURIComponent(token)}`, { method: 'POST', body: { license } });
+	await api<void, 'POST /api/admin/packs/staged/{token}'>(`/api/admin/packs/staged/${encodeURIComponent(token)}`, {
+		method: 'POST',
+		body: { license }
+	});
 }
 
+/** GET /api/admin/packs/staged/{token}: the state of a staged (uploaded, not yet imported) pack. */
 export function stagedStatus(token: string, signal?: AbortSignal): Promise<StagedStatus> {
-	return api<StagedStatus>(`/api/admin/packs/staged/${encodeURIComponent(token)}`, { signal });
+	return api<StagedStatus, 'GET /api/admin/packs/staged/{token}'>(
+		`/api/admin/packs/staged/${encodeURIComponent(token)}`,
+		{ signal }
+	);
 }
 
 function abortError(): DOMException {
@@ -152,19 +162,25 @@ export async function waitForImport(
 	}
 }
 
+/** DELETE /api/admin/packs/staged/{token}: throws a staged pack away. */
 export async function discardStaged(token: string): Promise<void> {
-	await api(`/api/admin/packs/staged/${encodeURIComponent(token)}`, { method: 'DELETE' });
+	await api<void, 'DELETE /api/admin/packs/staged/{token}'>(`/api/admin/packs/staged/${encodeURIComponent(token)}`, {
+		method: 'DELETE'
+	});
 }
 
 /** uninstallPack removes an installed pack; the administrator re-authenticates (#367, admin-reauth.json). */
 export async function uninstallPack(type: PackType, packId: string, reauth: Reauth): Promise<void> {
-	await api(`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`, {
-		method: 'DELETE',
-		body: { ...reauth }
-	});
+	await api<void, 'DELETE /api/admin/packs/{type}/{packId}'>(
+		`/api/admin/packs/${encodeURIComponent(type)}/${encodeURIComponent(packId)}`,
+		{
+			method: 'DELETE',
+			body: { ...reauth }
+		}
+	);
 }
 
 /** listSentencePacks queries the public GET /api/sentence-packs for the Sources page. */
 export function listSentencePacks(): Promise<SentencePack[]> {
-	return api<SentencePack[]>('/api/sentence-packs', { auth: false });
+	return api<SentencePack[], 'GET /api/sentence-packs'>('/api/sentence-packs', { auth: false });
 }

@@ -175,15 +175,30 @@ var typeChanges = map[string][]change{
 		{"language", both(setManifest("language", "pt"), replaceIn("course.json", `"language":"es"`, `"language":"pt"`)), registryColumn(pack.TypeCourse, "language"), "pt", false},
 		{"the course", replaceIn("course.json", `"en":"Hello"`, `"en":"Hi"`), registryColumn(pack.TypeCourse, "course_json"), `"en":"Hi"`, true},
 	},
+	pack.TypeDecks: {
+		{"language", both(setManifest("language", "pt"), replaceIn("decks.json", `"language":"es"`, `"language":"pt"`)), registryColumn(pack.TypeDecks, "language"), "pt", false},
+		{"a deck", replaceIn("decks.json", `"en":"Greetings"`, `"en":"Hello"`), registryColumn(pack.TypeDecks, "decks_json"), `"en":"Hello"`, true},
+	},
 	pack.TypePitch: {
 		{"language", setManifest("language", "pt"), registryColumn(pack.TypePitch, "language"), "pt", false},
 		{"an accent", replaceIn("pitch.tsv", "橋\tはし\t2", "橋\tはし\t0"),
 			`SELECT group_concat(term || ':' || accents, '|') FROM pitch_accents WHERE pack_id = ?`, "橋:0", true},
 	},
+	pack.TypeLemmaForms: {
+		{"language", setManifest("language", "pt"), registryColumn(pack.TypeLemmaForms, "language"), "pt", false},
+		{"a form", replaceIn("forms.tsv", "casas\tcasa", "casitas\tcasa"),
+			`SELECT group_concat(f.key, '|') FROM lemma_forms f JOIN lemma_form_lemmas l ON l.id = f.lemma_id WHERE l.pack_id = ?`, "casitas", true},
+	},
 	pack.TypeOrigins: {
 		{"language", setManifest("language", "pt"), registryColumn(pack.TypeOrigins, "language"), "pt", false},
 		{"a record", replaceIn("origins.jsonl", "– the sun.", "of the sun."),
 			`SELECT group_concat(record, '|') FROM origins WHERE pack_id = ?`, "of the sun.", true},
+	},
+	pack.TypeGlyphForms: {
+		{"an author", replaceIn("forms.tsv", "\tEx\t", "\tEy\t"),
+			`SELECT group_concat(author, '|') FROM glyph_forms WHERE pack_id = ?`, "Ey", true},
+		{"a drawing", replaceIn("forms/99ac-seal.svg", "M0 0L5 5", "M0 0L6 6"),
+			`SELECT group_concat(svg, '|') FROM glyph_form_svgs WHERE pack_id = ?`, "L6 6", true},
 	},
 	pack.TypeTheme: {
 		{"a colour", replaceIn("themes.json", `"panel":"#1e1e2e"`, `"panel":"#1f1f2f"`),

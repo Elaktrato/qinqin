@@ -1,6 +1,6 @@
 # Data and licences
 
-qinqin bundles dictionaries and level lists so a fresh install seeds offline: by itself on the first start ([auto-seed](Admin-deploying#the-auto-seed-on-the-first-start)), or with `qinqin seed`. Every sense, frequency rank and level badge keeps its source, licence and attribution. Two places are the licence reference, and this page only summarises them:
+qinqin bundles dictionaries and level lists so a fresh install seeds offline: on the first start for the languages `QINQIN_SEED_LANGUAGES` names, else once the first administrator picks them in Setup ([auto-seed](Admin-deploying#the-auto-seed-on-the-first-start)), or with `qinqin seed`. Every sense, frequency rank and level badge keeps its source, licence and attribution. Two places are the licence reference, and this page only summarises them:
 
 - the app's **Sources** page (`/sources`, open to everyone, signed in or not), built from what the server has actually installed;
 - [`docs/sources.md`](https://github.com/Elaktrato/qinqin/blob/develop/docs/sources.md) in the repository: attributions, upstream links, pinned versions and the redistribution decision for every source.
@@ -17,7 +17,9 @@ The short overview is [`LICENSING.md`](https://github.com/Elaktrato/qinqin/blob/
 
 ## Bundled packs
 
-The image ships these under `/opt/qinqin/packs` (source: `plugins/data/`):
+The image ships these under `/opt/qinqin/packs` (source: `plugins/data/`; the dictionaries, the frequency list, the
+pitch accents, the KanjiVG parts, the short meanings, the historical character forms and the sentence packs are [remote packs](#remote-packs-release-assets),
+which the image downloads and checks when it is built):
 
 | Pack | Provides | Licence |
 |---|---|---|
@@ -25,6 +27,9 @@ The image ships these under `/opt/qinqin/packs` (source: `plugins/data/`):
 | [Unihan](https://www.unicode.org/reports/tr38/) (`unihan`) | Radical-stroke counts, variant mappings, character definitions | Unicode License v3 |
 | [JMdict](https://www.edrdg.org/) (`jmdict`) | Japanese–English words and meanings | CC BY-SA 4.0 (EDRDG) |
 | [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (`kanjidic2`) | Kanji readings, meanings, stroke counts, radicals | CC BY-SA 4.0 (EDRDG) |
+| [JMdict, Spanish meanings](https://www.edrdg.org/) (`jmdict-es`) | Japanese–Spanish words and meanings, adapted from the multilingual JMdict (only the Spanish glosses kept), see [Dictionaries in other meaning languages](#dictionaries-in-other-meaning-languages) | CC BY-SA 4.0 (EDRDG) |
+| [JMdict, German meanings](https://www.edrdg.org/) (`jmdict-de`) | Japanese–German words and meanings, adapted from the multilingual JMdict (only the German glosses kept) | CC BY-SA 4.0 (EDRDG) |
+| [HanDeDict](https://handedict.zydeo.net/) (`handedict`) | Chinese–German words and meanings (CC-CEDICT format) | CC BY-SA 3.0 (read from the file header) |
 | [Jiten frequency list](https://jiten.moe/frequency-dictionaries) (`jiten-frequency`) | Japanese word frequency ranks (converted to CSV, ranks unmodified) | CC BY-SA 4.0 (Jitensoft) |
 | [KanjiVG](https://kanjivg.tagaini.net) (`kanjivg-components`) | The parts each kanji is drawn from (6,312 kanji), derived from KanjiVG r20260714, for the radical and part lookup | CC BY-SA 3.0 (© Ulrich Apel); the derived index under the same licence |
 | [UniDic](https://clrd.ninjal.ac.jp/unidic/) (`unidic-pitch`) | Japanese pitch accents (the downstep of 213,356 written forms and readings), the accent types of UniDic 2.1.2 | BSD 3-clause (© The UniDic Consortium) |
@@ -32,6 +37,7 @@ The image ships these under `/opt/qinqin/packs` (source: `plugins/data/`):
 | HSK 3.0 characters (`hsk-chars`) | The official characters to recognise (认读字) per level, HSK 1–6 and 7–9 (3,088 characters) | No reuse licence granted; see "The HSK lists" |
 | HSK 3.0 words (`hsk-words`) | The official word list, HSK 1–6 and 7–9 (11,000 rows, 10,959 entries; edition 2025-11, effective 2026-07) | No reuse licence granted; see "The HSK lists" |
 | Jōyō grades (`joyo-grades`) | The 2,136 jōyō kanji by school grade (Grade 1–6, Secondary), derived from KANJIDIC2 | CC BY-SA 4.0 (EDRDG) |
+| Kanji Kentei (`kanken-kanji`) | The 12 Kanji Kentei (漢検) levels, 10級 to 1級 (5,831 kanji; 準1級 and 1級 unverified), from the Rust crate `kanji` 2.0.0, ordered by KANJIDIC2 frequency | CC BY-SA 4.0 (EDRDG); the level lists MIT (© Colin Woodbury) |
 | 通用规范汉字表 (`tgh-chars`) | The 2013 standard characters list in three levels (3,500 / 3,000 / 1,605), derived from Unihan's `kTGH` | Unicode License v3 |
 | JLPT words (`jlpt-words`) | Approximate JLPT vocabulary levels ≈ N5 to ≈ N1 (9,989 words): Jonathan Waller's levels (tanos.co.uk, via OpenJLPT) for the words on his lists, a reviewed core list of N5/N4 textbook words, and qinqin's estimate for the rest | CC BY-SA 4.0 (Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0) |
 | JLPT kanji (`jlpt-kanji`) | Approximate N5–N1 kanji levels: Jonathan Waller's lists (tanos.co.uk, via OpenJLPT), the kanji he omits at the level of his easiest word written with them when that is N3 or harder (頃, 謎 …), the rest placed from KANJIDIC2 (one reviewed correction: 暑 N4) | CC BY-SA 4.0 (OpenJLPT, EDRDG; Waller's levels CC BY, credit tanos.co.uk) |
@@ -39,12 +45,23 @@ The image ships these under `/opt/qinqin/packs` (source: `plugins/data/`):
 | Spanish–English demo dictionary (`es-demo`) | A hand-written sample | CC0 1.0 |
 | Chinese grammar (HSK-aligned) (`zh-grammar`) | Grammar lessons ≈ HSK 1 to 7–9, written for qinqin; the HSK 3.0 syllabus grammar outline is used as a topic index only, no syllabus text is reproduced | CC BY 4.0 (the lessons) |
 | Japanese grammar (≈ JLPT levels) (`ja-grammar`) | Grammar lessons ≈ N5 to N1, written for qinqin; the choice and order of points are qinqin's own | CC BY 4.0 |
+| Njemačka gramatika na hrvatskom (≈ A1–B2) (`de-grammar-hr`) | German grammar lessons ≈ A1 to B2 explained in Croatian, written for qinqin by an AI model; not reviewed by a native speaker | CC BY 4.0 |
+| Russian grammar (≈ A1–B1) (`ru-grammar`) | Russian grammar lessons ≈ A1 to B1 explained in English, with stress marks, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
+| Russische Grammatik auf Deutsch (≈ A1–B1) (`ru-grammar-de`) | The same Russian grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
+| Russian theme decks (`ru-decks`) | Eight ready-made Russian decks (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers), chosen for qinqin from OpenRussian's words; their stress and meanings come from the installed dictionary packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
+| European Portuguese grammar (≈ A1–B1) (`pt-grammar`) | Grammar lessons for the Portuguese of Portugal ≈ A1 to B1 explained in English, with IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
+| Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
+| European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
+| Japanese grammar points (OpenJLPT) (`ja-grammar-openjlpt`) | OpenJLPT's grammar points: patterns, meanings, formation, notes and example sentences | CC BY-SA 4.0 (OpenJLPT contributors) |
+| Chinese course (≈ HSK 1–4) (`zh-course`), Japanese course (≈ JLPT N5–N3) (`ja-course`) | The [courses](Courses): units, themes and reading texts written for qinqin | CC BY 4.0 |
+| Historical character forms (`glyph-forms`) | Oracle bone, bronze, seal and clerical script drawings from Wikimedia Commons (see "Historical character forms" below) | Each drawing its own: public domain, CC0, CC BY or CC BY-SA 2.0–4.0, credited per drawing |
+| Atkinson Hyperlegible (`atkinson-hyperlegible`), OpenDyslexic (`opendyslexic`) | The reading fonts for Latin text ([Appearance and themes](Appearance-and-themes)) | SIL Open Font License 1.1 |
 
 UniDic's licence lets you use the accent data under the BSD 3-clause licence. NINJAL's download page also asks anyone who uses its dictionaries **for profit** to contact its Corpus Development Centre first; this is a request on their page, not a licence term. If you run a qinqin server commercially, read [UniDic's page](https://clrd.ninjal.ac.jp/unidic/) and contact them; if you only run it for yourself, a family, a class or a club, nothing more is needed.
 
-The dictionary files are redistributed **unmodified**; the Jiten list is a conversion of the published file with unmodified ranks; the level lists are converted from pinned upstream files by `scripts/prepare-level-packs.mjs` and `scripts/prepare-standard-levels.mjs` and, for HSK, from the official syllabus by `scripts/prepare-hsk-syllabus.mjs`.
+The dictionary files are redistributed **unmodified** (except the gloss packs `jmdict-es`, `jmdict-de` and `handedict`, adapted as described below); the Jiten list is a conversion of the published file with unmodified ranks; the level lists are converted from pinned upstream files by `scripts/prepare-level-packs.mjs`, `scripts/prepare-standard-levels.mjs` and `scripts/prepare-kanken-levels.mjs` and, for HSK, from the official syllabus by `scripts/prepare-hsk-syllabus.mjs`.
 
-**Generated by a tool, then committed (issue #133):** the example sentences on entry pages and in "Fill the gap" and "Build the sentence" cards. `server/tools/tatoeba` makes them from a pinned [Tatoeba](https://tatoeba.org) export; the packs of the 2026-11-21 export are committed (see "Example sentences (Tatoeba)" below) and ship and seed like the packs above.
+**Generated by a tool, then published as remote packs (issue #133):** the example sentences on entry pages and in "Fill the gap" and "Build the sentence" cards. `server/tools/tatoeba` makes them from a pinned [Tatoeba](https://tatoeba.org) export; the packs of the 2026-11-21 export are remote packs (see "Example sentences (Tatoeba)" below) and ship and seed like the packs above.
 
 | Pack | Provides | Licence |
 |---|---|---|
@@ -59,11 +76,66 @@ The dictionary files are redistributed **unmodified**; the Jiten list is a conve
 - **Kanji alive example-word audio** (`kanjialive-audio`): 10,156 Japanese clips, CC BY 4.0, fetched and checksum-checked at build time ([AI providers and offline OCR](Admin-AI-and-OCR#audio-in-the-image)).
 
 - **Pictures for words** (`images-openmoji`, `images-mulberry`): [OpenMoji](https://openmoji.org) 17.0.0 black-outline emoji ("All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0") and [Mulberry Symbols](https://mulberrysymbols.org) 3.6.1 by Steve Lee (CC BY-SA 4.0), each its own pack with its own licence and credits; the word mappings use the Unicode CLDR emoji annotations (Unicode License v3) and English glosses. Built by `scripts/prepare-images-pack.mjs` from pinned releases; served by the server, never compiled into the binary or bundled in the web build, because share-alike reaches the pictures and their recoloured copies but not the MIT code (`docs/sources.md`, "Pictures").
-- **Starter words** (`server/internal/starter/sets/`): about 150 common, picturable words per language (146 Chinese, 145 Japanese, #275), chosen for this project and released under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0"; the dictionary data and pictures they point at keep their own licences). Reviewed by agents acting as native-speaker teachers, not yet by a person (the files say `humanReviewed: false`; notes in `REVIEW.md` beside them); credited on the Sources page.
+- **Starter words** (`server/internal/starter/sets/`): about 150 common, picturable words per language (146 Chinese, 145 Japanese, #275; 150 Russian, #724, each naming its `ru-words` entry by key, with an English and a German review gloss; 151 European Portuguese, #748, named by `pt-words` key the same way), chosen for this project and released under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0"; the dictionary data and pictures they point at keep their own licences). Reviewed by agents acting as native-speaker teachers, not yet by a person (the files say `humanReviewed: false`; notes in `REVIEW.md` beside them); credited on the Sources page.
 - **Graded readers** (`server/internal/library/sources/graded/texts/`, #231): 35 short texts (five a level, ≈ HSK 1–4 and ≈ N5–N3) embedded in the server and offered in the Reader's Sources page; written for this project under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0") and reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md` beside them). Format and level rule: `docs/contracts/graded/README.md`; sources: `docs/sources.md` "Graded readers".
-- **Topic labels** (`server/internal/topics/labels/`, #220): the themes of words (food, family, travel …) that courses fill their units by; written for this project and shared under CC BY-SA 4.0 (adapted in part from OpenMoji's groups, keyed to CC-CEDICT and JMdict words). Suggested by an agent and reviewed by agents acting as native-speaker teachers (not yet by a person), or taken from the group of the word's OpenMoji picture. Format: `docs/contracts/topics/README.md`; sources: `docs/sources.md` "Topic labels".
+- **Topic labels** (`server/internal/topics/labels/`, #220): the themes of words (food, family, travel …) that courses fill their units by; written for this project and shared under CC BY-SA 4.0 (adapted in part from OpenMoji's groups, keyed to CC-CEDICT, JMdict, OpenRussian and English Wiktionary words; Chinese, Japanese, Russian and European Portuguese). Suggested by an agent and reviewed by agents acting as native-speaker teachers (not yet by a person), or taken from the group of the word's OpenMoji picture. Format: `docs/contracts/topics/README.md`; sources: `docs/sources.md` "Topic labels".
 
 **Credited on the Sources page as part of the app:** the stroke player `hanzi-writer`, the FSRS library `ts-fsrs`, the Reader's script converter `opencc-js` (MIT code with Apache-2.0 dictionary data; both licence texts ship as `/OPENCC-JS-LICENSE.TXT` and `/OPENCC-APACHE-2.0.TXT`), the interface font Figtree (SIL Open Font License 1.1, shipped unmodified with its licence text `/FIGTREE-OFL.TXT`, never loaded from another host), and the icon set. The Reader's PDF reading (#469) is **pdf.js** (Apache-2.0, `/PDFJS-LICENSE.TXT`) with the Adobe CMaps for Chinese and Japanese text (BSD-3-Clause, `/PDFJS-CMAPS-LICENSE.TXT`) and the JavaScript builds of its JBIG2 decoder from PDFium (BSD-3-Clause, `/PDFIUM-JBIG2-LICENSE.TXT`) and of OpenJPEG (BSD-2-Clause, `/OPENJPEG-LICENSE.TXT`, `/PDFJS-OPENJPEG-LICENSE.TXT`), all copied verbatim from the `pdfjs-dist` package; its WebAssembly builds, standard fonts (Foxit, Liberation), ICC profile and QuickJS are not shipped. pdf.js is loaded only when a PDF is opened, from its own folder of the build. Every data package a client downloads carries the licence texts of its packs ([Data packs on the server](Admin-data-packs#licence-texts-in-packages)).
+
+## Remote packs (release assets)
+
+The large packs built from upstream data (the dictionaries, the example sentences, the Jiten frequency list, the
+pitch accents, the short meanings, the KanjiVG parts and the historical character forms) are not in git (#421): each is a zip on a `data-*` release of qinqin, one zip a
+pack, so the repository does not grow with every data refresh or new language. Each zip holds the pack folder with
+its `manifest.json`, its `LICENSE` and its `ATTRIBUTION.md`, so the licence travels with the data.
+`plugins/data/remote-packs.tsv` pins every zip by its URL, size and SHA-256, and `make data` (that is,
+`go run ./tools/datapacks fetch` from `server/`) downloads the missing or outdated ones into `plugins/data`, where
+they are gitignored, and refuses any zip that does not match its pin. `make install`, `make test` and `make lint` run
+it; a second run finds everything in place and downloads nothing. `qinqin seed` warns when a pinned pack is missing.
+
+**The image** downloads and checks the same zips in its `data` stage, so a server that pulls it holds every pack and
+seeds offline, as before.
+
+Each line of the list also names the pack's study language (several comma-separated; `-` for a pack of no language,
+such as the historical character forms) and the language of its meanings (`-` for English). `pack` writes both from
+the manifest and `check` compares them. `go run ./tools/datapacks fetch --languages zh,ja --meanings de` downloads
+only the packs of those study languages (English meanings, the packs of no language, and the dictionaries in the
+meaning languages named); without `--languages` it downloads every pack.
+
+### Choosing the languages of an image
+
+`docker build --build-arg DATA_LANGUAGES=zh,ja --build-arg DATA_MEANINGS=de .` downloads only those languages'
+remote packs in the `data` stage and sets `QINQIN_DATA_LANGUAGES` and `QINQIN_DATA_MEANINGS` in the image to the same
+(they stand in for `QINQIN_SEED_LANGUAGES` and `QINQIN_SEED_MEANINGS` while those are empty),
+so its first start installs exactly them without asking ([Deploying](Admin-deploying#the-auto-seed-on-the-first-start)).
+The committed packs (level lists, grammar, courses) stay in the image for every language and take little room. Without
+the arguments (the published image) the image holds every pack, and the first administrator picks the languages in
+Setup.
+
+**Without internet:** download the zips the list names on another machine and run
+`go run ./tools/datapacks fetch --from <folder>` from `server/`. A server can also install one zip as it is with
+**Upload a pack** in Server admin → Packs (the upload takes a zip with one pack folder inside).
+
+### Refreshing a remote pack
+
+1. Rebuild the pack into `plugins/data/<id>` with its tool (for example `go run ./tools/tatoeba build`).
+2. From `server/`, with the Go that `server/go.mod` names (`GOTOOLCHAIN=go1.27.5` if yours is newer: the pins rely on
+   that Go's compression), run `go run ./tools/datapacks pack --release data-YYYY-MM-DD <id>`. It writes
+   `dist/data/<id>.zip` at the repository root (the same files always give the same bytes) and pins it in
+   `remote-packs.tsv` under that release.
+3. Upload the zip from the repository root: `gh release create data-YYYY-MM-DD --prerelease --latest=false
+   --title "qinqin data data-YYYY-MM-DD" --notes "Data packs for qinqin (#421)" dist/data/<id>.zip` (or `gh release
+   upload` to a release that exists), then commit the list. A pinned zip is never replaced: a rebuilt pack goes under
+   a new tag (`data-YYYY-MM-DD.2` on the same day). When the list changes on `develop` or `main`, the `data-release`
+   workflow checks every published zip against its pin and fails on a pin nobody uploaded. Without upload rights, push
+   a throwaway branch that holds both the new list and the pack folder (added with `git add -f`) and start the workflow
+   by hand on that branch (GitHub offers that once the workflow is on `main`, the default branch), before the pull request with the new list merges (its CI downloads the pinned zip): it
+   rebuilds the missing zips there, checks them against their pins and uploads them. Delete that branch afterwards; it
+   never merges.
+
+`make data` replaces only a pack folder it unpacked itself and nobody changed since. A folder it did not unpack, a
+local build pinned with `pack`, or a fetched pack changed afterwards is kept or refused with a message; `--force`
+replaces it.
 
 ## The HSK lists
 
@@ -76,6 +148,366 @@ The HSK packs include only the word list and the list of characters to recognise
 The JLPT has published no official kanji or vocabulary list since 2010, so the levels are approximate and labelled that way. Both JLPT packs follow [Jonathan Waller's JLPT Resources](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/), the community lists most learning tools use, which his site licenses under Creative Commons BY (credit his site; a link would be nice), read from [OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0, a cleaned-up copy linked to JMdict). The packs credit both and are CC BY-SA 4.0.
 
 The bundled **JLPT words (approximate)** are labelled "≈ N5" … "≈ N1". About 7,100 words keep Waller's level; 43 reviewed overrides come first (counters such as 枚 and 回 at ≈ N5, 自信 at ≈ N3). About 630 basic textbook words (days of the week, food, places in town, family, basic verbs and adjectives; written for qinqin under CC BY 4.0 and reviewed by teacher agents) have their ≈ N5 or ≈ N4 level set directly, even where Waller lists them elsewhere. The about 2,300 other words are qinqin's estimate: a level mainly from how often the word is used (the Jiten frequency rank, with the cuts fitted to agree with Waller's levels), one or two levels easier when JMdict marks it as a basic, common word, and at most one level harder for hard kanji; nothing estimated is easier than ≈ N4 except pronouns and conjunctions. Slang, rude and derogatory words, violence and fantasy vocabulary (あいつ, 殺す, 魔法) and about 650 words the reviewing teacher agents found too advanced for beginners are ≈ N3 or harder; grammar pieces, particles, counted amounts (十人), archaic words, noise and about 140 reviewed junk entries are left out. The words and readings are JMdict's. About 10,000 words in all; a word can be a level off. It badges words, offers level sessions and level decks, and groups the character map like any level list. The method and its checks: `docs/sources.md`; the generators read OpenJLPT from a clone kept outside the repository.
+
+## Dictionaries in other meaning languages
+
+Every bundled dictionary gives its meanings in English. A dictionary pack may state another **gloss language** (the manifest's `glossLanguage`, [Data pack format](Data-pack-format)): a Japanese–German or Japanese–Spanish JMdict (the full JMdict file carries German, Spanish and other glosses under the same EDRDG licence) or HanDeDict (Chinese–German, CC-CEDICT format, CC BY-SA 3.0). The app then shows it first to people whose interface language it is.
+
+`server/tools/glosspacks` builds three such packs, each with its `LICENSE`, `ATTRIBUTION.md` and `REPORT.md` (the counts):
+
+- `jmdict-es` and `jmdict-de` from the EDRDG's multilingual `JMdict.gz` (CC BY-SA 4.0): each entry with a Spanish (German) gloss, with only those glosses and the senses that keep one, everything else of the entry unchanged except what the importer would otherwise lose with the removed senses (the entry's parts of speech written out on a kept sense with none stated before it, and the `uk` tag kept on a gloss-less sense), so the pack imports exactly as the full file does; versioned by the JMdict creation date. Being an adaptation, the manifest notice and `ATTRIBUTION.md` say what was changed.
+- `handedict` from HanDeDict (CC-CEDICT format): normalised to what the cedict importer reads, the lines it would reject left out and counted. The licence is read from the file's header, and the build fails unless it is a Creative Commons BY-SA licence (CC BY-SA 3.0 in the current export); the version is the header's date, else the download date.
+
+They are pinned to the `data-2026-12-17` release. **Building them** (maintainers): run the `gloss-packs` workflow by hand (Actions → gloss-packs → Run workflow) or label a pull request `gloss-packs`; the EDRDG's server and HanDeDict's site are not reachable from every sandbox. It downloads `JMdict.gz` and the HanDeDict file named on its download page, shows that page's text (the licence) and each pack's `REPORT.md` and `ATTRIBUTION.md` in its summary, uploads the pack folders as the artifact `gloss-packs` and their zips as `gloss-packs-release`, and prints the `remote-packs.tsv` lines that pin the zips to a `data-<run date>` release. When HanDeDict fails (its page changed, or its header names another licence) the JMdict packs are still built and the summary says so. Read the summary, upload the zips and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack). Locally, from `server/`:
+
+```sh
+go run ./tools/glosspacks jmdict --src JMdict.gz --lang es --out ../plugins/data/jmdict-es
+go run ./tools/glosspacks handedict --src handedict.u8.gz --version YYYY-MM-DD --out ../plugins/data/handedict
+```
+
+## German for Croatian speakers
+
+German is a study language with Croatian or English meanings, built from open data plus AI-written Croatian meanings where the open data has none. `server/tools/germanpacks` writes five dictionary-side packs, the bundled level pack `de-levels` and the bundled rule table `de-lemma`:
+
+- `dewiktionary-hr`: every German word German Wiktionary lists a Croatian translation for (kaikki.org's extract of the German edition, CC BY-SA 4.0), one sense per translated meaning (a slang or rude one with a Croatian note: žargon, nepristojno, vulgarno, pogrdno), with the article and plural of nouns as a reading (`das Haus, die Häuser`) and the IPA. Irregular forms (ging, gegangen, Häuser, besser) that the rule table does not lead back to their word get a short Croatian entry of their own ("preterit glagola „gehen“ – ići").
+- `enwiktionary-de-en`: German words with English meanings from English Wiktionary (kaikki.org's extract of German entries, CC BY-SA 4.0): Wiktionary's qualifiers kept in front ("(colloquial, mildly vulgar) great"), the article and plural of nouns and the IPA, as in `dewiktionary-hr`. A word's parts of speech are ordered by weight (articles first, then an entry with more meanings, or a form of a word with more; participles after the word's own meanings: bekannt "known" before "past participle of bekennen"); obsolete, archaic, dialectal, dated, rare and nonstandard meanings go last. A form's own line names its word and that word's meaning ("first/third-person singular preterite of gehen – to go, to walk"), except for pronouns, whose line says it already ("dative of ich: me, to me"). `server/tools/germanpacks/english-first.tsv` moves a reviewed meaning first for frequent words whose extract order misleads (ja "yes", bitte "please", wie "how"); the build fails if a listed word or meaning is gone, so a new extract shows what to review again.
+- `de-frequency`: Hermit Dave's FrequencyWords list for German (OpenSubtitles 2018, CC BY-SA 4.0), each form's count added to the words it is a form of, so starter decks and lookups have an order. The list writes every word in lower case, so a word that is also a capitalised noun (abendessen, klasse, ansage) shares its count with the noun by how Wiktionary's example sentences write it inside a sentence (Abendessen gets most, das Es nothing).
+- `de-sentences-tatoeba-hr`: Tatoeba's German sentences with a Croatian translation (CC BY 2.0 FR), at most five per word, shortest first, each with its owners.
+- `de-hr-ai`: Croatian meanings for the most frequent words that have no Croatian translation on Wiktionary, written by an AI model from Wiktionary's German definitions. Its notice says they are AI-written and unchecked; it carries Wiktionary's licence. The AI's answers are committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, and the workflow builds the pack from them.
+- `de-levels` (committed): estimated A1–B2 word levels ("not the official Goethe-Institut levels"), 5,017 words placed by agents acting as native-speaker teachers of German, each level in `de-frequency` order; CC BY-SA 4.0. A German workspace gets the level decks ≈ A1 to ≈ B2 under Ready-made decks. Rebuild it after changing `server/tools/germanpacks/levels-placements.tsv` (with the remote packs from `make data`; remove `../plugins/data/de-levels` first): `go run ./tools/germanpacks levels --frequency ../plugins/data/de-frequency --dict ../plugins/data/dewiktionary-hr --dict ../plugins/data/de-hr-ai --version YYYY-MM-DD --out ../plugins/data`.
+- `de-lemma` (committed): suffix rules for regular German inflection (Kindern, machte, sammelst), CC BY 4.0.
+
+**Building them** (maintainers): label a pull request `german-packs` (or run the `german-packs` workflow by hand once it is on the default branch). It downloads the extract named on `https://kaikki.org/dewiktionary/Deutsch/`, English Wiktionary's German extract (`https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz`), the FrequencyWords list and Tatoeba's per-language exports, records each file's URL, size and SHA-256 in its summary with the build report, builds `de-hr-ai` from the committed answers, uploads the packs as `german-packs`, `gaps.tsv` as `german-packs-gaps` and the zips as `german-packs-release`, and prints the `remote-packs.tsv` lines that pin them. To add AI meanings for new gaps (after a new extract), give the AI the lines of `gaps.tsv` that `ai-glosses.jsonl.gz` has no answer for, add its answers to that file (sorted by word), and check the result locally, from `server/`:
+
+```sh
+go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses tools/germanpacks/ai-glosses.jsonl.gz --version YYYY-MM-DD --out /tmp/de-hr-ai
+```
+
+`ai-glosses.jsonl.gz` holds one `{"word": "machen", "senses": [["raditi", "činiti"], ["praviti"]]}` per line, the senses in the order of the German meanings `gaps.tsv` lists. A meaning Wiktionary marks as colloquial, slang, humorous, vulgar or derogatory comes with its Croatian register note in square brackets (`5) [žargon, pogrdno] uncool`); the answer then writes the note after the Croatian word (`bezveze (žargon, pogrdno)`). A word with an answer stays in `gaps.tsv` even when a new frequency list ranks it past the first 20,000 (`build --answered`, which the workflow passes), so a new build never drops an AI meaning it had.
+
+## Russian
+
+Russian is a study language with English or German meanings (#705). Every dictionary pack covers one language pair, and
+what every pair shares lives in a language-only pack that no meaning pack repeats. `server/tools/russianpacks` builds,
+from OpenRussian's published export (`github.com/Badestrand/russian-dictionary` at the commit `server/tools/russianpacks/pin.json`
+names, CC BY-SA 4.0):
+
+- `ru-words` (language-only, no meanings): every word with its stressed form as its reading (`молоко́`, U+0301 after
+  the stressed vowel; ё never marked), its part of speech and grammar (gender, animacy, aspect and partner, singular
+  or plural only, indeclinable) and its declension, conjugation and comparison tables
+  ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)).
+- `openrussian-en` and `openrussian-de`: the export's English and German meanings, one pack per language pair
+  (`glosses-json` with `senses`), keyed to the `ru-words` entries. Install `ru-words` first (`qinqin seed` orders them).
+- `ru-frequency` (language-only, #715): Hermit Dave's FrequencyWords list for Russian (OpenSubtitles 2018, CC BY-SA
+  4.0, at the commit `server/tools/russianpacks/frequency-pin.json` names), each listed form's count added to the
+  `ru-words` and `ru-words-wiktionary` words it is a form of (their headwords and table forms). It gives a Russian workspace the Top
+  500/1000/2000 starter decks. A form of several words counts for the established ones (by the counts of the forms
+  that are theirs alone), and a form written with е for ё counts for its ё word only when that is its one known ё
+  spelling. `frequency-stoplist.tsv` keeps names, мат and words that only borrowed another word's count out, and
+  `homograph-order.tsv` says which word of one written form a deck card shows (стать the verb, not the noun); both
+  come from the teacher review in `REVIEW.md`.
+- `ru-levels` (language-only, `levels`, #718): **OpenRussian levels (not official ТРКИ levels)**, OpenRussian's own
+  A1–C2 word levels from its database, exported by the owner and kept as the asset `words-levels.csv` of the
+  `data-2026-12-21` pre-release (its URL, size and SHA-256 in `server/tools/russianpacks/levels-pin.json`). Each level
+  word is a `ru-words` word, matched by its stressed form. It gives a Russian workspace the A1–C2 level decks under
+  Ready-made decks, and a course can fill from it. `levels-overrides.tsv` holds the teacher review's placements (basic
+  words such as быть, кни́га, молоко́ moved down, rare ones up), from `REVIEW.md`.
+- `ru-decks` (project, `decks`, #726; committed in `plugins/data/ru-decks`, CC BY 4.0): eight theme decks under
+  Ready-made decks (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false
+  friends for German and for English speakers), each word a `ru-words` key. `go run ./tools/russianpacks decks` writes
+  its `decks.json` from the reviewed `theme-decks.json`, and the `russian-packs` workflow checks every key against the
+  `ru-words` it builds. The meanings these words show were corrected in `gloss-overrides.tsv` (`REVIEW.md` of the pack).
+  Unlike `ru-levels`, the decks give words no level badge.
+- `ru-forms` (language-only, `lemma-forms`, #716): the form index the Reader, lookups, the add-on and segmentation read
+  to lead an inflected word to its lemma (книгами → книга, пошла → пойти, лучше → хороший; стали → сталь and стать):
+  every form of the `ru-words` and `ru-words-wiktionary` tables, and OpenCorpora's dictionary (CC BY-SA 3.0, as the PyPI package `pymorphy3-dicts-ru` compiled it, since opencorpora.org no longer serves it: its finite
+  verb forms, participles and gerunds filed under the infinitive, its short forms and comparatives under the
+  adjective) when the package's README reads CC BY-SA 3.0 for the data. The pack is CC BY-SA 4.0 and carries both legal
+  codes (`docs/sources.md`, "Russian", ruling R0.2). Without it Russian is not looked up at all.
+
+The meaning corrections of the teacher review (#778) are in `server/tools/russianpacks/gloss-overrides.tsv`: lines that
+remove, replace, add or label a gloss or a sense (a vulgar, slang or derogatory meaning is labelled and never first), or move a sense first, per pack and word. The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv` its part-of-speech corrections in `pos-overrides.tsv` and its aspect partners in `aspect-overrides.tsv` beside it, with the review in
+`REVIEW.md` beside it; the export's text is never edited by hand.
+
+Given kaikki.org's extracts of English and German Wiktionary (CC BY-SA 4.0), the same build fills in what the export
+lacks (#717):
+
+- the stress of the export's words that have none, where Wiktionary's lemmas of that spelling give one stress (English
+  first; left unmarked when the two Wiktionaries disagree); every word filled in is listed in `stress-filled.tsv`, and
+  `ru-words` then credits Wiktionary;
+- `ru-words-wiktionary` (language-only): the Wiktionary words `ru-words` lacks, homographs included (атла́с next to
+  а́тлас), with their stress, grammar and tables (no names, no inflected forms);
+- `enwiktionary-ru-en` and `dewiktionary-ru-de`: Wiktionary's meanings for the words with none in that language in the
+  export, one pack per language pair, never repeating a meaning the export gives;
+- `gaps.tsv`: the frequent words (the first 2,000 of each export file) still without a meaning in a language, and
+  the lines the next teacher review reads.
+
+A teacher reads the first build's whole `stress-filled.tsv` before its packs are pinned, and later builds' changed
+lines (`server/tools/russianpacks/REVIEW.md`, round 4).
+
+The example sentences come from Tatoeba (#720), one pack per translation language: `ru-sentences-tatoeba-en` (English
+translations) and `ru-sentences-tatoeba-de` (German, `"glossLanguage": "de"`, so it comes only with German meanings).
+`server/tools/tatoeba russian` keeps Tatoeba's Russian sentences of 4 to 200 characters with a translation in the pack's
+language, with the filter of the Chinese and Japanese packs (`server/tools/tatoeba/rules.json`: no orphans, flagged,
+negatively reviewed, vulgar or offensive sentences, no near duplicates) and only sentences whose every word the form
+index knows. It files each sentence under the `ru-words` entries its words are forms of (through `ru-forms`, by the
+entry key), at most five a word, shortest first; a word that could be a form of several words (стали), of homographs
+(замок) or a name (Том) is not filed. The sentences the teacher review left out are in
+`server/tools/tatoeba/skip-ru.tsv` (`REVIEW-ru.md` beside it). The packs keep Tatoeba's CC BY 2.0 FR and show each
+sentence's owner.
+
+**Building them** (maintainers): label a pull request `russian-packs` (or run the `russian-packs` workflow by hand
+once it is on the default branch). It clones the export at the pinned commit (the build checks every file's SHA-256
+against the pin and the licence text), downloads the two Wiktionary extracts (it reads both Wiktionaries' licence pages
+and stops unless they name CC BY-SA) and the FrequencyWords list at its pinned commit (checked against its size and
+SHA-256) and OpenRussian's levels export (the pinned release asset; without it `ru-levels` is left out with a
+warning), builds the six packs, downloads OpenCorpora's dictionary (the `pymorphy3-dicts-ru` archive pinned in
+`server/tools/russianpacks/opencorpora-pin.json`, checked against its size and SHA-256) and the CC BY-SA 3.0 legal code
+and builds `ru-forms` (the dictionary's size, SHA-256 and revision and the licence statement go into the summary, the
+report and the pack's `ATTRIBUTION.md`), `ru-frequency` and `ru-levels`, then downloads Tatoeba's Russian, English and German
+sentences, their links and the export's tags, user languages and reviews with Tatoeba's downloads page and terms of use
+(it stops unless the downloads page states CC BY 2.0 FR) and builds the two sentence packs. It writes the build reports,
+the extracts' URLs and SHA-256 and the `remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`,
+`ru-words-wiktionary`, `ru-forms`, `ru-frequency`, `ru-levels`, `openrussian-en`, `enwiktionary-ru-en` and `ru-sentences-tatoeba-en`,
+`de` for `openrussian-de`, `dewiktionary-ru-de` and `ru-sentences-tatoeba-de`) into its summary, and uploads the pack
+folders as `russian-packs`, the report with `gaps.tsv`, `stress-filled.tsv`, `report-ru.txt`, `review-ru.tsv` and the
+licence texts as `russian-packs-report`, and the zips as `russian-packs-release`. Before the sentence packs are pinned,
+the teacher review reads `review-ru.tsv` (also in the job log) and its removals go into `skip-ru.tsv`; the next run then
+builds the packs to pin (`server/tools/tatoeba/REVIEW-ru.md`). Upload the zips to the
+`data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack). Locally,
+from `server/` (with a clone at the pinned commit):
+
+```sh
+go run ./tools/russianpacks build --openrussian <clone> --version openrussian@50e210c --out /tmp/ru-packs \
+  --enwiktionary kaikki.org-dictionary-Russian.jsonl --dewiktionary kaikki.org-dictionary-Russisch.jsonl
+go run ./tools/russianpacks forms --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --version openrussian@50e210c --out /tmp/ru-packs \
+  --opencorpora pymorphy3-dicts-ru-2.4.417150.4580142.tar.gz --by-sa-3 by-sa-3.0-legalcode.txt
+go run ./tools/russianpacks frequency --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --list ru_full.txt --version FrequencyWords@525f9b5 --out /tmp/ru-packs
+curl -fLO https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-21/words-levels.csv
+go run ./tools/russianpacks levels --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --openrussian-words words-levels.csv --version openrussian-levels@2026-12-21 --out /tmp/ru-packs
+```
+
+and the sentence packs, from the files the workflow downloads:
+
+```sh
+go run ./tools/tatoeba russian --sentences rus_sentences_detailed.tsv.bz2 --sentences eng_sentences_detailed.tsv.bz2 \
+  --sentences deu_sentences_detailed.tsv.bz2 --cc0 rus_sentences_CC0.tsv.bz2 --links rus-eng_links.tsv.bz2 \
+  --links rus-deu_links.tsv.bz2 --tags tags.csv --user-languages user_languages.csv --reviews users_sentences.csv \
+  --forms /tmp/ru-packs/ru-forms --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --licence-page downloads.html --export-date <download day> --version tatoeba@<download day> \
+  --out /tmp/ru-packs --reports /tmp/ru-report
+```
+
+Without `--enwiktionary` and `--dewiktionary` it builds the three OpenRussian packs alone (then `forms` takes
+`ru-words` only); without the `--opencorpora` flags `forms` writes the word packs' forms alone. Read
+`REPORT-forms.md` before pinning: the OpenCorpora section quotes the licence statement it read and says when
+OpenCorpora was left out.
+
+**What comes with the server.** The Russian content written or chosen for qinqin is committed and installed with the
+other bundled packs, each reviewed by agents acting as native Russian teachers (not yet by a person, `humanReviewed`
+false, notes in the `REVIEW.md` beside it): the course `ru-course` ([Courses](Courses), CC BY 4.0), the grammar
+lessons `ru-grammar` and `ru-grammar-de` and the theme decks `ru-decks` (the table above), the 150 Starter words
+(`server/internal/starter/sets/starter-ru.json`), the drills' pairs and frames (`docs/sources.md`, "Practice: the
+Russian grammar drills") and the Cyrillic trainer's letters, words and reading rules
+(`apps/web/src/lib/features/scripts/data/cyrillic.json`, CC BY 4.0, [Scripts](Scripts-trainer#data-and-licence)).
+Russian text is set in three committed font packs under the SIL Open Font License 1.1, the authors' files compressed
+to WOFF2 with nothing else changed: PT Sans (`pt-sans`, study text), PT Serif (`pt-serif`, the Reader's Serif and the
+trainer's italics) and Marck Script (`marck-script`, the trainer's handwritten letters) (`docs/sources.md`, "Cyrillic
+fonts"). The words all of these use come from the remote packs above.
+
+**Publishing.** The remote Russian packs (`ru-words`, `ru-words-wiktionary`, `ru-forms`, `ru-frequency`, `ru-levels`,
+the four meaning packs and the two sentence packs) reach a server only once their zips are uploaded to a `data-*`
+pre-release and their lines are committed to `plugins/data/remote-packs.tsv`; until then `make data` and the image
+fetch none of them, and an administrator who wants Russian builds them with the workflow or the commands above and
+installs them (an upload in Server admin → Packs, or `qinqin seed --packs <folder>`).
+
+## Portuguese
+
+European Portuguese (Portugal) is a study language with English or German meanings (#732), with the same rules as
+Russian: one language pair per dictionary pack, the shared data in a language-only pack. `server/tools/portuguesepacks`
+builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0):
+
+- `pt-words` (language-only, no meanings): every word with its European (AO1990) headword, the IPA of Portugal as its
+  reading (type `ipa`), its part of speech and grammar (gender, plural and feminine forms) and its conjugation tables
+  ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)), and
+  the attrs `variety` (`PT` Portugal only, `BR` Brazil only, `pre1990` a spelling from before the 1990 agreement) and
+  `spelling` (the pt-PT headword of a Brazilian or older spelling: *econômico* and *acção* lead to *económico* and
+  *ação*).
+- `enwiktionary-pt-en` and `dewiktionary-pt-de`: the English and German meanings, one pack per language pair
+  (`glosses-json` with `senses`), keyed to the `pt-words` entries; Portugal's and common senses first, Brazil-only ones
+  last with their label. Install `pt-words` first.
+- `pt-forms` (language-only, type `lemma-forms`, #741): the form index that leads a conjugated verb, a plural, a
+  feminine, a diminutive to its word (*fui*: *ir* and *ser*; *minha*: *meu*) and a contraction to its parts (*do*: *de*,
+  *o*), from pt-words' tables and English Wiktionary's pages of inflected forms; a rare verb's forms that are a common
+  word of another part of speech (*aquela* of *aquelar*, judged by the FrequencyWords list pt-frequency is built from)
+  and the tables of obsolete forms of another word (*far*) are left out
+  ([lemma contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/lemma/README.md), "Portuguese
+  grammemes").
+
+With `pt-forms` and the bundled clitic rules (`pt-lemma`, CC BY 4.0, written for qinqin and installed with the server),
+the Reader, lookups, the browser add-on and segmentation lead a verb with its pronouns joined by hyphens to the verb
+and name the pronoun (*chama-se*: *chamar* and *se*; *dar-lhe-ei*: *dar* and *lhe*).
+
+The teacher review's fixes of variety labels and spelling links are in
+`server/tools/portuguesepacks/variety-overrides.tsv`, and of meanings (a label, a meaning added, moved or removed) in
+`gloss-overrides.tsv`, of the IPA of Portugal where Wiktionary's is not Portugal's in `ipa-overrides.tsv` (*camião*,
+*amanhã*, *equipa*, *dezassete*), and of a noun's gender and plural where Wiktionary's head gives others in
+`grammar-overrides.tsv` (*wok*, *cookie*, *cover*), with the review in `REVIEW.md` beside them; the extracts are never edited by hand. A
+noun's gender is the one its head gives for Portugal (*mapa* is masculine: Wiktionary's "m or (obsolete) f"). A sense that
+English Wiktionary splits into sub-senses keeps its own meaning before them (*médico* "doctor, physician", then
+"consulting room").
+
+German Wiktionary has far fewer Portuguese entries than English Wiktionary, so a word with no meaning in a pair takes
+the German (English) words whose translation table lists it (#742): *Frühstück* → Portugiesisch: *pequeno-almoço*
+gives *pequeno-almoço* "(Portugal) Frühstück". Only a word with no meaning of its own is filled, only the one entry of
+the same written form and part of speech; of two homographs, the one whose English meanings name an English word of
+the German table's sense (*U-Bahn*: subway gives *metro* "subway", not *metro* "metre"), else none. The same English
+words move a German Wiktionary page joined to the wrong homograph (*meia* "die Socke" to *meia* "sock"). Labels in front describe the Portuguese word (the
+table's Brazil/Portugal qualifier, and vulgär, abwertend, beleidigend or diskriminierend from the word's meanings in
+the other language); brackets behind describe the German word ("Bank (Geldinstitut)", "(österreichisch)"), and a German
+word with other senses needs one, unless the line names the first sense of a word with one entry: that one is always
+the bare word (*Tisch* for *mesa*, *Zug* for *comboio*). At most five
+per word, rude ones last. The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P4"); the
+check words of `fill-checks.tsv` (false friends such as *constipação*, *propina*) must get their meaning of Portugal
+first. The meaning packs' `ATTRIBUTION.md` count them as "from the German word's translations", and the build's
+`filled.tsv` lists every filled word and, by reason, what was held back, dropped or should be read.
+
+**Building them** (maintainers): label a pull request `portuguese-packs` (or run the `portuguese-packs` workflow by
+hand once it is on the default branch). It downloads both extracts named on `https://kaikki.org/dictionary/Portuguese/`
+and `https://kaikki.org/dewiktionary/Portugiesisch/`, and for the fill-in the extracts of German Wiktionary's German
+entries (`https://kaikki.org/dewiktionary/Deutsch/`) and English Wiktionary's English entries
+(`https://kaikki.org/dictionary/English/`, gigabytes) and the pinned FrequencyWords list (below; `pt-forms` reads it
+to leave out rare verbs' forms that are another word's), records each file's URL, size and SHA-256 and kaikki.org's text
+about the data in its summary (and stops when that text names no CC BY-SA licence), builds the four packs (and,
+from them, `pt-frequency` and `pt-levels`, below), writes the
+build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words`, `enwiktionary-pt-en` and
+`pt-forms`, `de` for `dewiktionary-pt-de`; the sentence packs below) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
+teachers' `review-sample.tsv`, `filled.tsv`, `REPORT-coverage.md` (how many of the 5,000 most frequent European Portuguese
+words have a meaning in each pair, before and after the fill-in) and `gaps.tsv` (those that have none) as
+`portuguese-packs-report` (the review sample, `filled.tsv` and `gaps.tsv` are also printed into the job log, gzipped and
+base64-encoded, between marker lines) and the zips as `portuguese-packs-release`. Upload the zips to
+the `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack).
+Locally, from `server/`:
+
+```sh
+go run ./tools/portuguesepacks build --enwikt kaikki.org-dictionary-Portuguese.jsonl.gz --dewikt kaikki.org-dictionary-Portugiesisch.jsonl.gz --version kaikki-YYYY-MM-DD --out /tmp/pt-packs \
+  --dewikt-de kaikki.org-dictionary-Deutsch.jsonl.gz --enwikt-en kaikki.org-dictionary-English.jsonl.gz \
+  --frequency-list /tmp/pt_full.txt   # the pinned FrequencyWords list (below); optional
+# after ptfrequency has written /tmp/pt-packs/pt-frequency:
+go run ./tools/portuguesepacks coverage --packs /tmp/pt-packs --filled /tmp/pt-packs/filled.tsv
+```
+
+`server/tools/ptfrequency` (#737) builds one more, from FrequencyWords:
+
+- `pt-frequency` (language-only, CC BY-SA 4.0): the frequency ranks of the `pt-words` words, from Hermit Dave's
+  FrequencyWords list for Portuguese (OpenSubtitles 2018, European; the commit, size and SHA-256 are in
+  `server/tools/ptfrequency/pin.json`). Each listed form's count goes to every word it is a form of; a spelling from
+  before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb the bundled
+  clitic rules (`pt-lemma`) read in it, and with `--forms` every form of the `pt-forms` index counts too (#741). An entry
+  that is only a form of another word (#743: *vamos*, *pais*, *é* the letter, a verb form with no table, an inflected
+  contraction such as *daquelas*, a verb written with a clitic such as *amo-te*; with `--glosses` the English meanings of
+  `enwiktionary-pt-en` say which) takes no count of its own: its form counts for that word. A form written without the
+  accents of a more frequent listed form counts for that form's word when its own words have no evidence of their own
+  (#812: subtitles write *numero* and *historia* for *número* and *história*, so they count for those, not for the rare
+  *numerar*; *pratica* stays *praticar*'s). With this decontaminated count the typed-answer check reads the pack
+  (`api.OthersFrequencyPacks`): a form of another word among its 5,000 most frequent marks a typed answer wrong, as
+  the teachers' list of the pairs ranked 2,000 to 8,000 (`server/internal/lemmaforms/reviewed-pt.tsv`) allows. It gives a
+  Portuguese workspace its Top 500/1000/2000 decks, which never take a word `pt-words` marks as Brazilian (`variety`
+  `BR`) or as a pre-1990 spelling (`pre1990`). The stoplist (names, subtitle noise, the strongest obscenities), the
+  spellings the automatic rule misses and the Brazilian-only words the dictionary may not mark yet are in
+  `server/tools/ptfrequency/` (`stoplist.tsv`, `spellings.tsv`, `brazilian.tsv`), with the teacher review in
+  `REVIEW.md` beside them; the list itself is never edited.
+
+**Building it** (maintainers), after `pt-words` is built (the `portuguese-packs` workflow, P2 #736): download the list
+at the pinned commit and run, from `server/`:
+
+```sh
+curl -sLo /tmp/pt_full.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt/pt_full.txt
+go run ./tools/ptfrequency --words <packs>/pt-words --forms <packs>/pt-forms --glosses <packs>/enwiktionary-pt-en --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
+```
+
+The build refuses a list whose size or SHA-256 differs from the pin. Check `REPORT-frequency.md` (its "Top 500 as the
+decks take it", the Brazilian words not marked in `pt-words`, the stoplist lines that matched nothing), copy
+`/tmp/pt-freq/pt-frequency` to `plugins/data/pt-frequency` and publish it as in
+[Refreshing a remote pack](#refreshing-a-remote-pack) (`datapacks pack` pins it with language `pt` and gloss `-`).
+
+`server/tools/ptfrequency levels` (#743) builds `pt-levels` from `pt-frequency`:
+
+- `pt-levels` (language-only, CC BY-SA 4.0): **estimated** A1–B2 word levels of European Portuguese, "not the official
+  Camões / CAPLE levels", as four level decks "≈ A1" to "≈ B2" under Ready-made decks. A1 and A2 are the words agents
+  acting as native European Portuguese teachers placed by hand, theme by theme (`server/tools/ptfrequency/
+  levels-placements.tsv`, review in `REVIEW.md`); B1 and B2 add the most frequent remaining words of `pt-frequency` up
+  to 1,300 and 2,000 words. Brazilian words and spellings from before 1990 never get a level, and with `--glosses` the
+  fill passes over rude words (every entry's first meaning vulgar, offensive or a slur): only a placement line gives
+  one a level.
+
+The `portuguese-packs` workflow builds both after `pt-words` (the list downloaded at the pinned commit, the reports in
+`portuguese-packs-report`, the zips in `portuguese-packs-release`). Locally, after the command above:
+
+```sh
+go run ./tools/ptfrequency levels --words <packs>/pt-words --glosses <packs>/enwiktionary-pt-en --frequency /tmp/pt-freq/pt-frequency --version <version> --out /tmp/pt-levels
+```
+
+Check `REPORT-levels.md` (the placements refused or naming no word, the first B1 and B2 words by frequency) before
+pinning.
+
+- `pt-decks` (project, `decks`, #750; committed in `plugins/data/pt-decks`, CC BY 4.0): eight theme decks under
+  Ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and
+  Brazil, forms of address, false friends for English and for German speakers), each word a `pt-words` key. `go run
+  ./tools/portuguesepacks decks` writes its `decks.json` from the reviewed `theme-decks.json` and stops on a missing key
+  or on a Brazilian word outside the Portugal and Brazil deck's second slot; the `portuguese-packs` workflow checks every
+  key against the `pt-words` it builds. The meanings these words show were corrected in `gloss-overrides.tsv`
+  (`REVIEW.md` of the pack). Like `ru-decks`, the decks give words no level badge.
+
+The example sentences come from Tatoeba (#744), one pack per translation language, as the Russian ones:
+`pt-sentences-tatoeba-en` and `pt-sentences-tatoeba-de` (`"glossLanguage": "de"`). `server/tools/tatoeba portuguese`
+files each sentence under the `pt-words` entries its words are forms of (through `pt-forms`, a headword, or the clitic
+rules of `pt-lemma` for *chama-se*), at most five a word: first those without a usage less common in Portugal (*você*,
+*em um*), then the shortest. A verb form spelled like another word (*como*,
+*gosto*, *casa*) is filed only when the word before it tells which it is (*a casa*, *ele casa*). Tatoeba has one code
+for both varieties and is mostly Brazilian, so a **variety filter** drops a sentence tagged Brazilian Portuguese or
+showing a marker: a Brazilian word, a spelling from before 1990 or a word without its accent (a name is none), the
+progressive with a gerund (*estou falando*), an object pronoun before the verb at the start (*Me diga*, *Eu te amo*,
+*As coisas se acalmaram*), or a phrase on the teachers' list. Words with a
+Brazilian meaning (*fato*, *propina*) get no example until the teachers have read their sentences. The rules are in
+`server/tools/tatoeba/rules.json` ("portuguese"), the teachers' review in `REVIEW-pt.md` beside it, and the sentences
+the review left out in `skip-pt.tsv`.
+
+The `portuguese-packs` workflow builds them after `pt-forms`: it downloads Tatoeba's Portuguese, English and German
+sentences, their links and the export's tags, user languages and reviews with Tatoeba's downloads page (it stops unless
+the page states CC BY 2.0 FR), and puts `report-pt.txt` into its summary and `review-pt.tsv`, `variety-pt.tsv` and
+`check-pt.tsv` into the report artifact and, gzipped and base64-encoded, into the job log. Their pins have language
+`pt` and gloss `-` (English) or `de`. Before the first pin the teachers read `review-pt.tsv` and `check-pt.tsv`
+(`REVIEW-pt.md` says how); the next run then builds the packs to pin. Locally, from `server/`, with the files the
+workflow downloads:
+
+```sh
+go run ./tools/tatoeba portuguese --sentences por_sentences_detailed.tsv.bz2 --sentences eng_sentences_detailed.tsv.bz2 \
+  --sentences deu_sentences_detailed.tsv.bz2 --cc0 por_sentences_CC0.tsv.bz2 --links por-eng_links.tsv.bz2 \
+  --links por-deu_links.tsv.bz2 --tags tags.csv --user-languages user_languages.csv --reviews users_sentences.csv \
+  --forms /tmp/pt-packs/pt-forms --words /tmp/pt-packs/pt-words \
+  --licence-page downloads.html --export-date <download day> --version tatoeba@<download day> \
+  --out /tmp/pt-packs --reports /tmp/pt-report
+```
+
+**What comes with the server.** The Portuguese content written or chosen for qinqin is committed and installed with
+the other bundled packs, each reviewed by agents acting as native European Portuguese teachers (not yet by a person,
+`humanReviewed` false, notes in the `REVIEW.md` beside it): the course `pt-course` ([Courses](Courses), CC BY 4.0),
+the grammar lessons with the sounds-and-spelling lessons the course's start section opens, `pt-grammar` and
+`pt-grammar-de` ([Grammar lessons](Grammar-lessons)), the theme decks `pt-decks` (above), the clitic rules `pt-lemma`
+and the drills' articles and person cues (`docs/sources.md`, "Practice: the Portuguese grammar drills"). IPA is set in
+the committed IPA face `noto-sans-ipa` (Noto Sans, SIL Open Font License 1.1, `docs/sources.md`, "IPA font"). The
+words all of these use come from the remote packs above.
+
+**Publishing.** The remote Portuguese packs (`pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de`, `pt-forms`,
+`pt-frequency`, `pt-levels` and the two sentence packs) reach a server only once their zips are uploaded to a `data-*`
+pre-release and their lines are committed to `plugins/data/remote-packs.tsv`; until then `make data` and the image
+fetch none of them, and an administrator who wants Portuguese builds them with the workflow or the commands above and
+installs them (an upload in Server admin → Packs, or `qinqin seed --packs <folder>`). The course fills its units' words
+from `pt-levels`: before it is installed, its units have their grammar lessons and reading texts but no word lessons.
 
 ## Local-only packs
 
@@ -97,7 +529,7 @@ The test photos of signs (the photo lookup's end-to-end fixtures, #467, and the 
 
 ## Example sentences (Tatoeba)
 
-Tatoeba states that sentence text is CC BY 2.0 FR and that some sentences are also CC0 1.0. The tool keeps only sentences the export lists under those licences (and their English translations under the same test), drops orphaned, flagged, negatively reviewed, unsuitable, duplicate, too short or too long sentences, prefers sentences by native speakers and keeps at most a few per word; every threshold is in `server/tools/tatoeba/rules.json`. Readings are generated, never guessed: pinyin from CC-CEDICT, left out of a sentence when one of its words has several readings (a short list of defaults settles particles such as 了 and 的); kana from JMdict only where every word has one certain reading. The Sources page shows each pack's notice ("filtered by a program, readings generated, may contain errors"); each sentence in a pack's `sentences.json` carries its own credit (its Tatoeba id and owner as Tatoeba lists it, and the id and owner of its translation), each pack's `credits.tsv` lists the same for every sentence with its licence, and the manifest attribution links the published copy of that file. The app shows a small "Tatoeba · owner" credit under every Tatoeba sentence, linked to the sentence's page on Tatoeba (`https://tatoeba.org/en/sentences/show/<id>`), with the translation's owner; the credits travel on the sentences, also in the sentences data package (format 2), so they work offline. Tatoeba's audio is not used. [Translation exercises](Practice-and-drills#translation-chinese-and-japanese) (#307) show a sentence's English translation as the sentence to translate, with the same credit (the translation's owner, and after the answer the sentence's), and keep the credit with the exercise.
+Tatoeba states that sentence text is CC BY 2.0 FR and that some sentences are also CC0 1.0. The tool keeps only sentences the export lists under those licences (and their English translations under the same test), drops orphaned, flagged, negatively reviewed, unsuitable, duplicate, too short or too long sentences, prefers sentences by native speakers and keeps at most a few per word; every threshold is in `server/tools/tatoeba/rules.json`. Readings are generated, never guessed: pinyin from CC-CEDICT, left out of a sentence when one of its words has several readings (a short list of defaults settles particles such as 了 and 的); kana from JMdict only where every word has one certain reading. The Sources page shows each pack's notice ("filtered by a program, readings generated, may contain errors"); each sentence in a pack's `sentences.json` carries its own credit (its Tatoeba id and owner as Tatoeba lists it, and the id and owner of its translation), each pack's `credits.tsv` lists the same for every sentence with its licence, and the manifest attribution links the published copy of that file. The app shows a small "Tatoeba · owner" credit under every Tatoeba sentence, linked to the sentence's page on Tatoeba (`https://tatoeba.org/en/sentences/show/<id>`), with the translation's owner; the credits travel on the sentences, also in the sentences data package (format 2), so they work offline. Tatoeba's audio is not used. [Translation exercises](Practice-and-drills#translation-chinese-japanese-german-russian-and-portuguese) (#307) show a sentence's English translation as the sentence to translate, with the same credit (the translation's owner, and after the answer the sentence's), and keep the credit with the exercise.
 
 **Producing the packs** (maintainers, from `server/`, with access to downloads.tatoeba.org): re-read Tatoeba's downloads page and terms of use and replace the placeholder `licence.statement` in `server/tools/tatoeba/pin.json` with what they say (confirming that every row of `sentences_detailed` is CC BY 2.0 FR; `pin` and `build` refuse the placeholder), then
 
@@ -106,7 +538,7 @@ go run ./tools/tatoeba pin --licence-checked <YYYY-MM-DD>   # downloads into plu
 go run ./tools/tatoeba build                                 # writes plugins/data/{zh,ja}-sentences-tatoeba and a report
 ```
 
-Review `plugins/upstream/tatoeba/sample-*.tsv` and `report-*.txt` (match rate, readings share, pack sizes), tune `rules.json`, rebuild, run `node scripts/check-sources.mjs` and commit `pin.json`, `rules.json` and both packs. The same pinned export, rules and dictionaries always give the same files; keep the downloaded archives, because Tatoeba replaces its export every week. A build without a pin is refused, and so is a pack file above 24 MiB unless `--allow-size` is given (recorded in `ATTRIBUTION.md`). Once `pin.json` is pinned, `node scripts/check-sources.mjs` requires both packs at the pinned export date. Details: `docs/sources.md`, "Example sentences (Tatoeba)".
+Review `plugins/upstream/tatoeba/sample-*.tsv` and `report-*.txt` (match rate, readings share, pack sizes), tune `rules.json`, rebuild, run `node scripts/check-sources.mjs`, commit `pin.json` and `rules.json`, and publish both packs as in [Refreshing a remote pack](#refreshing-a-remote-pack). The same pinned export, rules and dictionaries always give the same files; keep the downloaded archives, because Tatoeba replaces its export every week. A build without a pin is refused, and so is a pack file above 24 MiB unless `--allow-size` is given (recorded in `ATTRIBUTION.md`). Once `pin.json` is pinned, `node scripts/check-sources.mjs` requires both packs at the pinned export date. Details: `docs/sources.md`, "Example sentences (Tatoeba)".
 
 ## Character origins (Wiktionary)
 
@@ -119,13 +551,25 @@ go run ./tools/wiktionary pin --licence-checked <YYYY-MM-DD> --extract Chinese -
 go run ./tools/wiktionary origins    # writes plugins/data/han-origins-wiktionary and plugins/upstream/wiktionary/han-origins-wiktionary.report.md
 ```
 
-Read the report (records by kind, entries without a recognised glyph origin and their templates, repeated characters), check a sample of `origins.jsonl` against the Wiktionary pages, run `node scripts/check-sources.mjs`, and commit `pin.json` and the pack. The same pinned extract always gives the same files; keep the downloaded extract, because kaikki.org replaces it regularly. Once `pin.json` pins the Chinese extract, `check-sources` and the Go tests require the pack at the extract date.
+Read the report (records by kind, entries without a recognised glyph origin and their templates, repeated characters), check a sample of `origins.jsonl` against the Wiktionary pages, run `node scripts/check-sources.mjs`, commit `pin.json`, and publish the pack as a remote pack ([Refreshing a remote pack](#refreshing-a-remote-pack)). The same pinned extract always gives the same files; keep the downloaded extract, because kaikki.org replaces it regularly. Once `pin.json` pins the Chinese extract, `check-sources` and the Go tests require the pack at the extract date.
 
 **Any language:** `go run ./tools/wiktionary dictionary --extract <name> --id <pack-id> --name <title>` converts another pinned extract (add it to `pin.json` with its kaikki.org name, language code and URL, then `pin --extract <name>`) into a dictionary pack in the `json` format under `plugins/upstream/wiktionary/packs/`, which `qinqin seed --packs` or an upload installs. Nothing of it is bundled in v0.10.0 (#201).
 
+## Historical character forms (Wikimedia Commons)
+
+The oracle bone, bronze, seal and clerical script drawings under a character's origin (#312) come from Wikimedia Commons' [Ancient Chinese characters project](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project). The licence of each Commons file is its own, so it is read from the file's own page when a snapshot is taken: only public domain, CC0, CC BY and CC BY-SA 2.0-4.0 files are kept, each with its author, licence and file page in `forms.tsv`, and the app shows that credit with the drawing. The pack `glyph-forms` is a remote pack, versioned by the snapshot date; its `ATTRIBUTION.md` counts the drawings by licence and lists what was left out and why, and `REPORT.md` gives the coverage of HSK 1-4 and JLPT N5-N3. Format and route: `docs/contracts/glyph-forms/`. Details: `docs/sources.md`, "Historical character forms".
+
+**Taking a new snapshot** (maintainers): run the `glyph-forms` workflow by hand (Actions → glyph-forms → Run workflow) or label a pull request `glyph-forms`, or locally from `server/` with the remote packs fetched (`make data`, for Unihan's variants) and Commons reachable:
+
+```sh
+go run ./tools/glyphforms                 # writes plugins/data/glyph-forms (about 75 minutes: at most one request per 0.2 s, and Commons answers about one drawing a second)
+```
+
+The workflow uploads the pack folder as the artifact `glyph-forms` and its release zip as `glyph-forms-release`, and shows `REPORT.md`, `ATTRIBUTION.md` and the `remote-packs.tsv` line that pins the zip (to a `data-<run date>` release) in its summary. Read both, look at a sample of drawings, replace the `glyph-forms` line of `plugins/data/remote-packs.tsv` with the new one, and upload that run's `glyph-forms.zip` to the release, as in [Refreshing a remote pack](#refreshing-a-remote-pack). Commons changes, so only the zip of the same run matches its pin. The run pins to `data-<run date>`: when that release already serves a `glyph-forms.zip`, run it on another day or pin by hand to a new tag (`datapacks pack --release`).
+
 ## Pitch accents from Wiktionary
 
-A second Japanese pitch-accent pack, `wiktionary-pitch` (#451), takes the Tokyo accent that Wiktionary's Japanese entries state (the `acc=` number of the `ja-pron` template) and nothing else of Wiktionary. It reads the templates from [Wikimedia's dump](https://dumps.wikimedia.org/enwiktionary/) of English Wiktionary (the `pages-articles` file). Wiktionary's text is CC BY-SA 4.0 (and GFDL); the pack is CC BY-SA 4.0 with the legal code as `LICENSE`, credits "Wiktionary contributors" with the dump date and URL, and is shared under the same licence (ShareAlike). The pack is **committed**: built from the Wikimedia dump of 2026-12-01 (pinned in `scripts/wiktionary-pitch.pin.json`, SHA-256 `beceef25e518abf8f5df86368da2523cc10d060e545c7fb9efdd7878769b9921`). It holds 47,515 rows from 54,280 Tokyo accents in 65,427 `ja-pron` templates on 178,702 Japanese pages; 723 compound or phrase accents and 132 accents of other places were left out, nothing else.
+A second Japanese pitch-accent pack, `wiktionary-pitch` (#451), takes the Tokyo accent that Wiktionary's Japanese entries state (the `acc=` number of the `ja-pron` template) and nothing else of Wiktionary. It reads the templates from [Wikimedia's dump](https://dumps.wikimedia.org/enwiktionary/) of English Wiktionary (the `pages-articles` file). Wiktionary's text is CC BY-SA 4.0 (and GFDL); the pack is CC BY-SA 4.0 with the legal code as `LICENSE`, credits "Wiktionary contributors" with the dump date and URL, and is shared under the same licence (ShareAlike). The pack is **a remote pack** (#421): built from the Wikimedia dump of 2026-12-01 (pinned in `scripts/wiktionary-pitch.pin.json`, SHA-256 `beceef25e518abf8f5df86368da2523cc10d060e545c7fb9efdd7878769b9921`). It holds 47,515 rows from 54,280 Tokyo accents in 65,427 `ja-pron` templates on 178,702 Japanese pages; 723 compound or phrase accents and 132 accents of other places were left out, nothing else.
 
 **Which accent you see.** With both packs installed, each reading takes the accents of the first pack by id that has it, whole: `unidic-pitch` before `wiktionary-pitch`. UniDic's accent is shown wherever UniDic has the reading, also when Wiktionary gives another; Wiktionary fills the readings UniDic lacks (many loanwords and compounds). Under the pitch line the entry page and cards credit each pack a word's readings came from. To prefer Wiktionary, uninstall `unidic-pitch` (Admin → Packs).
 
@@ -136,7 +580,7 @@ scripts/fetch-wiktionary-pitch.sh --pin <YYYYMMDD> --licence-checked <YYYY-MM-DD
 scripts/fetch-wiktionary-pitch.sh    # writes plugins/data/wiktionary-pitch and prints the counts
 ```
 
-The pin step never replaces a pinned dump without `--repin`. Check the counts (accents taken, dropped by reason) and a few words against Wiktionary, run `node scripts/check-sources.mjs`, and commit the pin and the pack; `qinqin seed` then installs it like `unidic-pitch`. Keep the downloaded dump (in `plugins/upstream/wiktionary/`), because Wikimedia keeps only the recent dumps. `check-sources` and the Go tests require the pack at the pinned dump date.
+The pin step never replaces a pinned dump without `--repin`. Check the counts (accents taken, dropped by reason) and a few words against Wiktionary, run `node scripts/check-sources.mjs`, commit the pin, and publish the pack as in [Refreshing a remote pack](#refreshing-a-remote-pack); `qinqin seed` then installs it like `unidic-pitch`. Keep the downloaded dump (in `plugins/upstream/wiktionary/`), because Wikimedia keeps only the recent dumps. `check-sources` and the Go tests require the pack at the pinned dump date.
 
 ## The natural voice (Kokoro speech packs)
 
@@ -176,7 +620,7 @@ The Sources page is public because the CTI Legal Notice asks that the source be 
 - **Core**: material built into the app itself, shared by several features, is listed once in `apps/web/src/lib/sources/coreCredits.ts`. A licence text that ships with the app goes into `apps/web/static/` and is named in the credit's `licenseTexts`.
 - **Natural voice** (`/sources#sources-speech`): the speech packs the server speaks with (from `GET /api/speech`, for a signed-in visitor) and the models, front ends and engine behind them, listed in `speechCredits` in `apps/web/src/lib/sources/coreCredits.ts`. A test keeps that list and the "Speech packs" section of `docs/sources.md` naming the same credits.
 
-**Adding a credit:** for a pack, set `license` and `attribution` (and a `notice` if one line is not enough) in its `manifest.json` and add a row to `docs/sources.md`; for a feature, add an entry to its definition's `sources`; for the app itself, add it to `coreCredits.ts`. `node scripts/check-sources.mjs` keeps packs and docs honest (every pack has a non-empty `license` and `attribution`, every bundled pack is named in `docs/sources.md`, every pack the docs name exists, every `notice` is valid); CI runs it with the scripts' tests (`node --test scripts/*.test.mjs`).
+**Adding a credit:** for a pack, set `license` and `attribution` (and a `notice` if one line is not enough) in its `manifest.json` and add a row to `docs/sources.md`; for a feature, add an entry to its definition's `sources`; for the app itself, add it to `coreCredits.ts`. `node scripts/check-sources.mjs` keeps packs and docs honest (every pack has a non-empty `license` and `attribution`, every bundled pack is named in `docs/sources.md`, every pack the docs name exists, every `notice` is valid, and each Russian and Portuguese pack keeps one language pair or no meanings at all, as `RUSSIAN_PACKS` and `PORTUGUESE_PACKS` declare it); CI runs it with the scripts' tests (`node --test scripts/*.test.mjs`).
 
 ## Related
 

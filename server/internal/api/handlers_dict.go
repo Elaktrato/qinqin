@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"log"
@@ -34,6 +35,9 @@ type dictionaryBody struct {
 	Notice      string `json:"notice"`
 	PackID      string `json:"packId"`
 	Language    string `json:"language"`
+	// GlossLanguage: the language the dictionary's meanings are written
+	// in (en unless its manifest says otherwise).
+	GlossLanguage string `json:"glossLanguage"`
 	// Local: the server's own copy of a user's Yomitan file (#299); the
 	// Sources page says so.
 	Local bool `json:"local"`
@@ -46,7 +50,7 @@ type dictionaryBody struct {
 
 func toDictionaryBody(d dict.Installed) dictionaryBody {
 	return dictionaryBody{ID: d.ID, Name: d.Name, Version: d.Version, License: d.License, Attribution: d.Attribution,
-		Notice: d.Notice, PackID: d.PackID, Language: d.Language, Local: d.Local, Scope: d.Scope, GroupID: d.GroupID,
+		Notice: d.Notice, PackID: d.PackID, Language: d.Language, GlossLanguage: d.GlossLanguage, Local: d.Local, Scope: d.Scope, GroupID: d.GroupID,
 		GroupName: d.GroupName}
 }
 
@@ -73,6 +77,7 @@ func (s *dictAPI) handleListDictionaries(w http.ResponseWriter, r *http.Request)
 // installed pack's files. Packs of other types (levels, sentences)
 // become installable through their own importers in later tasks.
 func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
 	packsDir := filepath.Join(s.dataDir, "packs")
 	if err := os.MkdirAll(packsDir, 0o755); err != nil {
 		writeInternal(w, r, err)
@@ -143,6 +148,14 @@ func (s *dictAPI) handleInstallDictionary(w http.ResponseWriter, r *http.Request
 	}
 	// pack.Dir is the stage itself or the one folder inside it; the
 	// deferred cleanup removes what is left of the stage.
+
+	// Audited like the uninstall (#583), once the import committed and its
+	// files are in place; a dropped request no longer stops it, and a failed
+	// row is a 500 although the dictionary is installed.
+	if err := s.auditInstall(context.WithoutCancel(r.Context()), u.ID, pack.TypeDictionary, packs.RegistryID(pk.Manifest)); err != nil {
+		writeInternal(w, r, err)
+		return
+	}
 
 	d, err := dict.ByPack(r.Context(), s.db, pk.Manifest.ID)
 	if err != nil {

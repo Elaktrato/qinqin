@@ -5,6 +5,7 @@
 import { API_ERROR_KEYS } from '#lib/api/apiErrors.ts';
 import { ApiError, apiErrorBody, isWorkspaceGoneResponse } from '#lib/api/client.ts';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatDate } from '#lib/i18n/format.ts';
 
 export interface AiErrorView {
 	text: string;
@@ -52,6 +53,10 @@ function codeText(code: string, retry: number | undefined): string | null {
 	return Object.hasOwn(API_ERROR_KEYS, code) ? t(API_ERROR_KEYS[code]) : null;
 }
 
+/**
+ * What the page shows for an AI or journal error: catalogue text, a settings link, the offline engine as a way out,
+ * a retry time, or a poll for an answer a proxy cut off (never while transcribing).
+ */
 export function aiErrorView(err: unknown, context: 'review' | 'ideas' | 'transcribe'): AiErrorView {
 	const pollable = context !== 'transcribe';
 	const base = { settingsLink: false, offlineInstead: false, poll: false };
@@ -67,6 +72,7 @@ export function aiErrorView(err: unknown, context: 'review' | 'ideas' | 'transcr
 	const body = apiErrorBody(err);
 	if (!body && err.status === 404) return { ...base, text: notFoundText(err, context) };
 	if (!body) return { ...base, text: generic() };
+	if (body.error === 'budget_exhausted') return { ...base, text: budgetText(err.body ?? {}), settingsLink: true };
 	const text = codeText(body.error, err.retryAfterSeconds);
 	if (text === null) return { ...base, text: generic() };
 
@@ -77,6 +83,14 @@ export function aiErrorView(err: unknown, context: 'review' | 'ideas' | 'transcr
 		offlineInstead: context === 'transcribe',
 		...(err.retryAfterSeconds !== undefined ? { retryAfterSeconds: err.retryAfterSeconds } : {})
 	};
+}
+
+/** The server's AI budget is used up (#342): the person's or everyone's; it starts again next month. The Retry-After
+ * of a budget refusal is days long, so no wait is shown or polled. */
+function budgetText(body: Readonly<Record<string, unknown>>): string {
+	const date = typeof body.resetsAt === 'string' ? formatDate(body.resetsAt, { timeZone: 'UTC' }) : '';
+	if (date === '') return t('apiError.budgetExhausted');
+	return body.scope === 'total' ? t('journal.ai.budgetTotal', { date }) : t('journal.ai.budgetPerson', { date });
 }
 
 function notFoundText(err: ApiError, context: 'review' | 'ideas' | 'transcribe'): string {

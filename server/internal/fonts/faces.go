@@ -28,14 +28,41 @@ const (
 
 // Faces, scripts and styles, in the order GET /api/fonts lists them.
 var (
-	FaceOrder   = []string{"sans", "serif", "kai", "legible", "dyslexic"}
-	ScriptOrder = []string{"Hans", "Hant", "Jpan", "Latn"}
+	FaceOrder   = []string{"sans", "serif", "kai", "legible", "dyslexic", "hand", "ipa"}
+	ScriptOrder = []string{"Hans", "Hant", "Jpan", "Latn", "Cyrl"}
 	StyleOrder  = []string{"normal", "italic"}
 )
 
 // IsLatinFace reports a Latin reading face (#234): legible and dyslexic
 // take only the script Latn, which no CJK face takes.
 func IsLatinFace(face string) bool { return face == "legible" || face == "dyslexic" }
+
+// ScriptFits reports whether face takes script (README, faces.json): the
+// Latin reading faces and ipa (the face of IPA readings, #739) only Latn;
+// sans and serif a CJK script or Cyrl (#713); kai only a CJK script; hand
+// (the Cyrillic handwriting face of the script trainer) only Cyrl.
+func ScriptFits(face, script string) bool {
+	cjk := script == "Hans" || script == "Hant" || script == "Jpan"
+	switch face {
+	case "legible", "dyslexic", "ipa":
+		return script == "Latn"
+	case "sans", "serif":
+		return cjk || script == "Cyrl"
+	case "kai":
+		return cjk
+	case "hand":
+		return script == "Cyrl"
+	}
+	return false
+}
+
+// IsBundledReadingFace reports a face of a small pack that a server installs
+// from its bundled packs on its own: a Latin reading face, a Cyrillic face or
+// the IPA face (#739, one subset slice). CJK faces are large subset packs an
+// administrator installs.
+func IsBundledReadingFace(f Face) bool {
+	return IsLatinFace(f.Face) || f.Script == "Cyrl" || f.Face == "ipa"
+}
 
 // Slice is one WOFF2 file of a face: its pack path, its sha256 (the hex of
 // the file name) and the code points it carries as a CSS unicode-range.
@@ -68,6 +95,7 @@ func (f Face) Key() string { return f.Face + "/" + f.Script + " " + f.Weight + "
 // JSON path of the value it is about (faces-invalid.json).
 type FileError struct{ Code, Path string }
 
+// Error is the code and the JSON path.
 func (e *FileError) Error() string { return e.Code + " at " + e.Path }
 
 func fail(code, path string) error { return &FileError{Code: code, Path: path} }
@@ -131,7 +159,7 @@ func parseFace(raw json.RawMessage, path string, earlier []Face, files map[strin
 	if f.Face, ok = jsonString(m["face"]); !ok || !oneOf(f.Face, FaceOrder) {
 		return Face{}, fail("bad-face", path+".face")
 	}
-	if f.Script, ok = jsonString(m["script"]); !ok || !oneOf(f.Script, ScriptOrder) || IsLatinFace(f.Face) != (f.Script == "Latn") {
+	if f.Script, ok = jsonString(m["script"]); !ok || !oneOf(f.Script, ScriptOrder) || !ScriptFits(f.Face, f.Script) {
 		return Face{}, fail("bad-script", path+".script")
 	}
 	if f.Original, ok = jsonString(m["original"]); !ok || !validName(f.Original) {
@@ -234,7 +262,7 @@ func ParseUnicodeRange(s string) ([]Span, bool) {
 				return nil, false
 			}
 		}
-		if hi > unicode.MaxRune {
+		if lo > unicode.MaxRune || hi > unicode.MaxRune {
 			return nil, false
 		}
 		out = append(out, Span{rune(lo), rune(hi)})

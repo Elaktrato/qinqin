@@ -4,7 +4,7 @@
 //   node scripts/build-topic-labels.mjs [--check]
 //       the labels files server/internal/topics/labels/<lang>.json from the
 //       committed inputs (no network, no agent): the batches in
-//       scripts/topics/<lang>/batch-NN.json, the picture mapping
+//       scripts/topics/<lang>/batch-NN.json (zh, ja, ru, de, pt), the picture mapping
 //       scripts/images/openmoji/map.tsv, the concept groups
 //       scripts/topics/openmoji-groups.tsv and the group -> topic table
 //       scripts/topics/openmoji-topics.tsv. --check fails when a committed
@@ -19,10 +19,19 @@ import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { formatTsv, parseTsv, MAP_HEADER } from './images-lib.mjs';
-import { GROUPS_HEADER, GROUP_TOPICS_HEADER, buildLabels, formatLabels, groupRows, groupTopics, pictureTopics, topicIds } from './topics-lib.mjs';
+import {
+	GROUPS_HEADER,
+	GROUP_TOPICS_HEADER,
+	buildLabels,
+	formatLabels,
+	groupRows,
+	groupTopics,
+	pictureTopics,
+	topicIds
+} from './topics-lib.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const LANGS = ['zh', 'ja'];
+export const LANGS = ['zh', 'ja', 'ru', 'de', 'pt'];
 const OUT = (lang) => join(root, 'server/internal/topics/labels', `${lang}.json`);
 
 /** Everything the build and the agent step read, from the committed files. */
@@ -33,7 +42,8 @@ export function inputs() {
 	const map = parseTsv(readFileSync(join(root, 'scripts/images/openmoji/map.tsv'), 'utf8'), MAP_HEADER);
 	const reviewers = JSON.parse(readFileSync(join(root, 'scripts/topics/reviewers.json'), 'utf8'));
 	const topicOf = groupTopics(table, ids);
-	const picture = (lang) => pictureTopics(map, lang, groups, topicOf);
+	// Portuguese labels come only from the reviewed batches (ruling P13.3); 852's picture rows are for cards.
+	const picture = (lang) => (lang === 'pt' ? new Map() : pictureTopics(map, lang, groups, topicOf));
 	return { ids, picture, reviewers };
 }
 
@@ -49,7 +59,9 @@ export function batchFiles(lang) {
 export function build(lang, { ids, picture, reviewers }) {
 	const batches = batchFiles(lang).map((f) => JSON.parse(readFileSync(f, 'utf8')));
 	const meta = reviewers[lang];
-	return formatLabels(buildLabels(lang, batches, picture(lang), ids, { attribution: meta.attribution, reviewers: meta.reviewers }));
+	return formatLabels(
+		buildLabels(lang, batches, picture(lang), ids, { attribution: meta.attribution, reviewers: meta.reviewers })
+	);
 }
 
 function main() {

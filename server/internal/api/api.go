@@ -22,10 +22,13 @@ import (
 	"qinqin/internal/groups"
 	"qinqin/internal/inactivity"
 	"qinqin/internal/journal"
+	"qinqin/internal/library/feeds"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
 	"qinqin/internal/pack"
+	"qinqin/internal/periodic"
+	"qinqin/internal/reqmemo"
 	"qinqin/internal/secheaders"
 	"qinqin/internal/secretbox"
 	"qinqin/internal/update"
@@ -37,7 +40,9 @@ type server struct {
 	// cspReports logs the browsers' CSP violation reports (#326).
 	cspReports *secheaders.Reports
 	// clientErrors counts each account's client error reports (#490); clientErrorLog writes their lines.
-	clientErrors   hourlyUse
+	clientErrors hourlyUse
+	// problemReports counts each account's problem reports (docs/contracts/problem-reports/).
+	problemReports hourlyUse
 	clientErrorLog func(format string, args ...any)
 	// publicURL is QINQIN_PUBLIC_URL (normalised; "" when unset): the
 	// passkeys' relying party before the mail settings' address (#156).
@@ -69,6 +74,7 @@ type server struct {
 	untrustedOnce sync.Once       // logs the first ignored one from a private peer while none is trusted
 	trusted       []netip.Prefix  // proxies whose X-Forwarded-For is believed; nil: DefaultTrustedProxies
 	extOrigins    map[string]bool // add-on origins CORS allows (cors.go); nil: DefaultExtensionOrigins
+	appOrigins    map[string]bool // the Android app's bundled web app origins (appcors.go); nil: DefaultAppOrigins
 
 	authPolicy  *AuthPolicy       // nil: DefaultAuthPolicy
 	limits      *authLimits       // sign-in throttling state, built by New
@@ -120,9 +126,11 @@ type testHooks struct {
 	// avatarHook runs in POST /api/account/avatar between the decode and
 	// the store.
 	avatarHook func()
-	clock      func() time.Time                                          // nil: time.Now
-	importDone chan string                                               // receives a stage token when its import job ends
-	importPack func(context.Context, *sql.DB, pack.Pack) (string, error) // nil: packs.Import
+	clock      func() time.Time // nil: time.Now
+	importDone chan string      // receives a stage token when its import job ends
+	// firstSeedDone runs when a first-start seed started from Setup ends.
+	firstSeedDone func()
+	importPack    func(context.Context, *sql.DB, pack.Pack) (string, error) // nil: packs.Import
 	// streamEvents writes the legacy GET /api/events array; nil: events.StreamSince.
 	streamEvents func(ctx context.Context, w io.Writer, db *sql.DB, user int64, since time.Time, ws *int64) error
 	stageDone    chan int64 // receives a user id when a restore stage finishes validating or restoring
@@ -163,7 +171,7 @@ func (j *Jobs) start(fn func()) bool {
 	j.wg.Add(1)
 	go func() {
 		defer j.wg.Done()
-		fn()
+		periodic.Recover("background job", log.Printf, fn)
 	}()
 	return true
 }
@@ -189,7 +197,7 @@ func WithInactivity(every time.Duration) Option {
 // there is one; a closed group (shutdown) refuses it (false).
 func (s *server) goBackground(fn func()) bool {
 	if s.bgGroup == nil {
-		go fn()
+		go func() { periodic.Recover("background job", log.Printf, fn) }()
 		return true
 	}
 	if !s.bgGroup.start(fn) {
@@ -284,6 +292,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	s.adminArea = &adminAPI{server: s}
 	s.socialArea = &socialAPI{server: s}
 	s.studyArea = &studyAPI{server: s}
+	s.studyArea.feeds = feeds.NewCache(s.now)
 	s.dictArea = &dictAPI{server: s}
 	s.fetchArea = &adminFetchAPI{server: s}
 	s.speechArea = &speechAPI{server: s}
@@ -350,7 +359,15 @@ func (s *server) handler() http.Handler {
 		mux.HandleFunc(rt.pattern, s.tokenGate(rt))
 		rules[rt.pattern] = rt.token
 	}
-	return recoverPanics(s.cookieGate(s.cors(mux, rules, codedUnmatched(mux))))
+	return recoverPanics(withRequestMemo(s.cookieGate(s.cors(mux, rules, codedUnmatched(mux)))))
+}
+
+// withRequestMemo gives every request its own reqmemo: data a request reads
+// over and over (the permission defaults) is read once per request (#586).
+func withRequestMemo(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		next.ServeHTTP(w, r.WithContext(reqmemo.With(r.Context())))
+	})
 }
 
 // withRevokeHook lets every credential revocation a request causes also drop
@@ -478,9 +495,15 @@ func (s *server) coreRoutes() []route {
 		// #490: the web app's report of an uncaught error in the browser (docs/contracts/client-errors/): one
 		// log line, rate-limited per account.
 		{"POST /api/client-errors", s.handleClientError, accUser, nil, noTok, ownSelf},
+		// Problem reports (docs/contracts/problem-reports/): a person's report and their own list; a reader key's
+		// list and marks (access public: the handler checks the key, like the unsubscribe token).
+		{"POST /api/problem-reports", s.handleSubmitProblemReport, accUser, nil, noTok, ownSelf},
+		{"GET /api/problem-reports", s.handleOwnProblemReports, accUser, nil, noTok, ownSelf},
+		{"GET /api/problem-reports/reader", s.handleReaderProblemReports, accPublic, nil, noTok, ownTicket},
+		{"PATCH /api/problem-reports/reader/{id}", s.handleReaderPatchProblemReport, accPublic, nil, noTok, ownTicket},
 		// #377: a bearer session of the web app moves to the HttpOnly cookie
 		// (docs/contracts/auth/session-cookie.json).
-		{"POST /api/auth/session/cookie", s.handleSessionCookie, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
+		{"POST /api/auth/session/cookie", s.handleSessionCookie, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment, restrictionTerms}, noTok, ownSelf},
 	}
 }
 
@@ -505,7 +528,7 @@ const (
 	maxSegmentBody    = 256 << 10 // POST /api/segment body bytes
 	maxSegmentRunes   = 5000      // POST /api/segment text code points
 	maxSegmentAtRunes = 64        // GET /api/segment/at text code points (the client sends <= 16)
-	maxLookupRunes    = 64        // GET /api/lookup text code points
+	maxLookupRunes    = 200       // GET /api/lookup text code points (a German word's clause, lookupWindow.ts)
 )
 
 // readBodyErr reads the whole request body, at most limit bytes, and
@@ -514,6 +537,8 @@ func readBodyErr(w http.ResponseWriter, r *http.Request, limit int64) ([]byte, e
 	return io.ReadAll(http.MaxBytesReader(w, r.Body, limit))
 }
 
+// handleHealthz serves GET /healthz: the liveness check for load balancers and container health
+// checks; always 200 with the text ok, no session needed.
 func handleHealthz(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write([]byte("ok"))
 }

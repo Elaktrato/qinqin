@@ -1,7 +1,9 @@
-// Page-level helpers of the emulator driver (#37): finding elements by what a person sees, real input through the
+// Page-level helpers of the emulator driver (#37): the finders of finders.mjs, real input through the
 // DevTools Input domain (mouse, keys, IME composition) and through Android itself (adb touch), the touch calibration
 // that maps CSS pixels to screen pixels, and a collector for uncaught errors. No Playwright.
 import { adb, dismissAnr, sleep, waitFor } from './lib.mjs';
+import { FRAMES } from './waits.mjs';
+import { find } from './finders.mjs';
 import {
 	SAMPLE,
 	SETTLE_INTERVAL,
@@ -12,43 +14,9 @@ import {
 	readyToClick
 } from './settle.mjs';
 
-const J = (s) => JSON.stringify(s);
-
-/**
- * The visible bottom bar (#356): the five places Study, Read, Dictionary, Progress, Community, or four and More when
- * the person pinned more. The desktop top bar's places are another `nav` named Main, hidden on a phone.
- */
-export const NAV = "[...document.querySelectorAll('nav[aria-label=Main]')].find((n) => n.getClientRects().length > 0)";
-
-/** The bottom bar's link named `label` (a place, or a pinned section). */
-export const barLink = (label) => find.named(label, 'nav[aria-label=Main] a');
-
-/** The logo in the top bar: it goes Home (Home is not in the bar since #356). */
-export const LOGO =
-	'[...document.querySelectorAll(\'header a[href="/"], [role=banner] a[href="/"]\')].find((x) => x.getClientRects().length > 0)';
-
-/** The workspace sheet's row for `label` (the flag in the top bar opens it on a phone, #356). */
-export const workspaceRow = (label) => find.named(label, '[role=dialog] button, dialog[open] button');
+export { LOGO, NAV, barLink, find, workspaceRow } from './finders.mjs';
 
 export const bodyText = (cdp) => cdp.eval('document.body ? document.body.innerText : ""');
-
-/** JS expressions (strings) that evaluate to an element or null; the visible one whose name starts with `label`. */
-export const find = {
-	/** A button, link or role=button/link/menuitem/tab by accessible name (aria-label, else text), prefix match. */
-	named: (
-		label,
-		scope = 'button, a, [role=button], [role=link], [role=menuitem], [role=menuitemradio], [role=tab], summary'
-	) =>
-		`[...document.querySelectorAll(${J(scope)})].find((x) => ((x.getAttribute('aria-label') || x.textContent || '').trim().startsWith(${J(label)})) && !x.disabled && x.getAttribute('aria-disabled') !== 'true' && x.getClientRects().length > 0)`,
-	/** The first visible match of a CSS selector. */
-	css: (sel) => `[...document.querySelectorAll(${J(sel)})].find((x) => x.getClientRects().length > 0)`,
-	/** An input/textarea by its accessible name (label text or aria-label), prefix match. */
-	field: (label) =>
-		`[...document.querySelectorAll('input, textarea')].find((x) => x.getClientRects().length > 0 && ((x.getAttribute('aria-label') || [...(x.labels || [])].map((l) => l.textContent).join(' ') || x.placeholder || '').trim().startsWith(${J(label)})))`,
-	/** An element carrying a dialog role whose name or text starts with `label`. */
-	dialog: (label) =>
-		`[...document.querySelectorAll('[role=dialog], dialog[open]')].find((x) => x.getClientRects().length > 0 && ((x.getAttribute('aria-label') || '') + ' ' + x.textContent).includes(${J(label)}))`
-};
 
 /**
  * A real mouse click (trusted events through the DevTools Input domain) at the element's centre, once the page holds
@@ -216,7 +184,8 @@ export async function calibrate(cdp) {
 			d.addEventListener('pointerdown', (e) => { window.__cal = { x: e.clientX, y: e.clientY, dpr: devicePixelRatio }; }, true);
 			document.body.appendChild(d);
 		})()`);
-		await sleep(500);
+		// The overlay must be painted before the tap reaches the screen.
+		await cdp.eval(FRAMES);
 		adb(['shell', 'input', 'tap', '300', '900']);
 		c = await waitFor('the calibration tap', () => cdp.eval('window.__cal'), {
 			timeout: 5_000,

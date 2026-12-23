@@ -74,6 +74,11 @@ export interface DictionaryRecord {
 	license: string;
 	attribution: string;
 	notice: string;
+	/**
+	 * The language its meanings are written in (the catalogue row's glossLanguage); absent on a record kept before
+	 * contract 191, whose glosses then carry no `lang`.
+	 */
+	glossLanguage?: string;
 	/** The revision readers use; null until the first install completes. */
 	active: InstalledRevision | null;
 	/** A download in progress (or interrupted: it resumes at chunksDone). */

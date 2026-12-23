@@ -48,13 +48,13 @@ export interface DashboardAnswer {
 		updateCheckErrors: number;
 		loginFailures: number;
 	};
-	queues: { openReports: number; waitingSignUps: number };
+	queues: { openReports: number; waitingSignUps: number; newProblemReports: number };
 	adminActions: { action: string; count: number }[];
 }
 
 /** GET /api/admin/dashboard?days=. */
 export function getDashboard(days: DashboardDays): Promise<DashboardAnswer> {
-	return api(`/api/admin/dashboard?days=${days}`);
+	return api<DashboardAnswer, 'GET /api/admin/dashboard'>(`/api/admin/dashboard?days=${days}`);
 }
 
 /** A group's dashboard (#382, docs/contracts/dashboard/group.json): totals over its active members, for its admins. */
@@ -70,5 +70,5 @@ export interface GroupDashboardAnswer {
 
 /** GET /api/groups/{id}/dashboard?days=. */
 export function getGroupDashboard(groupId: number, days: DashboardDays): Promise<GroupDashboardAnswer> {
-	return api(`/api/groups/${groupId}/dashboard?days=${days}`);
+	return api<GroupDashboardAnswer, 'GET /api/groups/{id}/dashboard'>(`/api/groups/${groupId}/dashboard?days=${days}`);
 }

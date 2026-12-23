@@ -63,6 +63,7 @@ answers 400 `bad_request` for a missing or malformed `language`.
 {"format": 1, "instanceId": "<ULID>",
  "dictionaries": [ /* by language, then id */ {
    "id": 3, "packId": "cedict", "name": "CC-CEDICT", "version": "2026-11-11", "language": "zh",
+   "glossLanguage": "en",                   // the language of its meanings (manifest glossLanguage, default en)
    "scope": "server",                       // server | group | personal
    // "groupId": 7, "groupName": "Class 2b"  only on a group dictionary
    "state": "ready", "formatVersion": 1, "revision": 2, "contentHash": "sha256:<64 hex>",
@@ -179,10 +180,26 @@ is verified and written; the old rows are deleted after the switch. A dictionary
 ## Device search
 
 A client searches its kept dictionaries when the server cannot be reached (`apps/web/src/lib/offline/search.ts`), with
-the server's tiers (`server/internal/lexicon/search.go`): the exact written form; the exact plain reading of the query
-normalised by the language pack (`SearchPlain`, ported in `searchPlain.ts`); a plain-reading prefix (bopomofo
-excluded); a bopomofo prefix of the query as typed, lower case; the glosses. Within a tier usually-kana entries with a
-priority come first, then priority, then entry id; an entry appears once, at its best tier. The gloss tier matches
+the server's tiers (`server/internal/lexicon/search.go`): the exact written form; in an alphabetic language (a
+profile of its own that is not Han: de, es, ko, ru) its other spellings (`lang.WrittenSpellings`, ported in `spellings.ts`: lower case,
+capitalised, and in German ae oe ue ss as ä ö ü ß and ß as ss, so `haus` finds Haus and `Strasse` Straße; in Russian
+without stress marks and with each е also as ё and ё as е, so `еще` finds ещё, #709); in Portuguese the forms whose
+key is the query's (lower case without accents, tilde or cedilla: `lang.FormFold`, ported in
+`languages/diacritics.ts`; `cafe` finds café, `acao` ação; the device indexes each form's key with its text, the
+server in `forms.fold`), then, only when no tier so far found a word, the forms whose key is a current spelling's of
+the query read as one from before the 1990 agreement (`lang.CurrentSpellings`: `acção` finds ação, `pacto` never
+pato; #735, `languages/diacritics.json`); in Russian, only when no tier so far found a word, the forms written as a
+spelling of today of the query read as one printed before the 1918 reform (`lang.PreReformSearchSpellings`, ported in
+`pre1918.ts`: the Reader's `lang.OlderSpellings` of the query without stress marks, as typed and in lower case, then
+their written spellings in turns; `хлѣбъ` finds хлеб, `разсказъ` рассказ; the fixture's `preReform`); the exact
+plain reading of the query normalised by the language pack (`SearchPlain`, ported in `searchPlain.ts`; the generic
+pack folds Russian stress marks and ё in the query and in a reading's plain form, `languages/stress.json`); in an
+alphabetic language the written forms the query begins (`lang.WrittenPrefixes`, from 2 code points, and in Portuguese
+the forms whose key the query's begins; by rank, then the shortest form); a plain-reading prefix (bopomofo excluded), each of the two led, for a Chinese query that gives tones, by the readings that have them (`matchTones` in
+`search/pinyinQuery.ts`, the port of `pinyin.MatchTones`); a bopomofo prefix of the query as typed, lower case; the
+glosses, where the words found only by vulgar or derogatory meanings come after the others, marked and showing the
+meaning they were found by (#789, `senses/README.md` "Search from a meaning"; a case's hit is then
+`[entryId, source, mark]`). Within a tier usually-kana entries with a priority come first, then priority, then entry id; an entry appears once, at its best tier. The gloss tier matches
 **whole-word prefixes** (owner ruling 4): the query must start a word of a gloss (`book` finds "bookstore",
 `ookstore` and `ink` find nothing), where the server matches any substring; the screen says offline results can
 differ. Scheme and level filters need the server and are not answered offline. The entry page is built from the same

@@ -57,7 +57,9 @@ studies, reverse and cloze cards only where a deck of the scope switches them on
 1. **Suspended cards** (`study/suspend.json`) are left out: never due, never new.
 2. A reviewed card counts on the learner day of its due instant, `dayOf(due)` by the zone history (`study-day/`).
    A day before today is **today** (the card is also counted in `overdue`); an unparseable due is due now. A card
-   **buried** today (a sibling answered today, `cards/burying.json`) whose day is today counts on tomorrow.
+   **buried** today (a sibling answered today, `cards/burying.json`) whose day is today counts on tomorrow. A card
+   **resting** (a leech rescue's rest: `study/bury.json` `until`, the case's `restUntil`) through today or later
+   counts on the day after its last day at the earliest and is not counted in `overdue`.
 3. **Vacation**: a date of the workspace's vacation runs as known today (`scheduler/` "Vacation days"; an
    open-ended period ends today) holds nothing; a card whose day falls on one moves to the next date that is not.
    Due instants come from the study clock and so never fall inside a run; only cards overdue from before a run, and
@@ -73,7 +75,7 @@ studies, reverse and cloze cards only where a deck of the scope switches them on
    beyond the schedule: a review on a forecast day does not add its next review.
 
 Fixture cases: `{name, note, now, zone, days, decks, limits, newDone, vacation, buried, cards, expect}`. `cards`
-give `{id, deckIds, createdAt, suspended?, schedule}` with `schedule` `{due, state, stability}` or null (never
+give `{id, deckIds, createdAt, suspended?, restUntil?, schedule}` with `schedule` `{due, state, stability}` or null (never
 reviewed), so the rule does not depend on FSRS parameters; `decks` are the existing decks besides `general`; `limits`
 the limit rows (`scheduler/limits-rows.json`: an absent field falls back, null is unlimited); `vacation` the merged
 runs. `expect` is `{overdue, vacation, days}`: `vacation` the vacation dates inside the horizon, `days` only the
@@ -95,12 +97,12 @@ workspaces are never counted in any of the four numbers or the series.
 ## When flashcards are off
 
 The summary numbers and the reviews line read flashcards data, so with the feature switched off Progress →
-Overview leaves the reviews line out (no reviews can be made; historical counts are not shown) and the Forecast view
+Overview leaves the reviews line, recall by card type and known words over time out (no reviews can be made; historical counts are not shown) and the Forecast view
 is not offered; the donut, the time of reading this week and the month stay.
 
 ## The overview (#363)
 
-Progress → Overview (the v0.11.0 redesign) shows four parts; the widget grid of v0.10.0 and its default arrangement
+Progress → Overview (the v0.11.0 redesign) shows these parts; the widget grid of v0.10.0 and its default arrangement
 (`statsOrder`) are retired: the widgets stay on Home, chosen in the widget editor.
 
 - **The donut** counts the character map's set (`settings/mastery-map.json`: the grading, its study levels, the
@@ -110,6 +112,19 @@ Progress → Overview (the v0.11.0 redesign) shows four parts; the widget grid o
   and recall of "The four summary numbers" (studied this month is not shown: the time is in the next two parts).
 - **Reviews** is the 30-day series of "Reviews per day" as a line; its **average** is the series' sum over all 30
   days (days without reviews count), rounded.
+- **Recall by card type** (with flashcards on) is the overall recall of "The four summary numbers" split by the
+  card's kind: the same scope (live cards in an existing deck), window (the 30 learner days ending today) and eligible
+  reviews (not a card's first review, not of a suspended card; graded Hard or better is kept). A kind is listed in
+  `CARD_KINDS` order when it has at least one eligible review; its share is null below `RETENTION_MIN_REVIEWS` (10),
+  and the count it is computed from is shown either way. Web: `recallByKind` (`decks/deckStats.ts`).
+- **Known words over time** (with flashcards on) is one point a week for the last 12 weeks, this week included,
+  oldest first: the size of the known predicate's set ("Words known") at the end of the week. A past week ends at the
+  start of the next Monday's learner day; this week's point is now, so it equals "Words known". At a point, a live
+  vocab card's schedule is the one replayed from its valid reviews before the point (`scheduleAt` of its timeline,
+  `docs/contracts/weekly/`), so a word counts from the review that made it known and stops counting when a lapse
+  drops it below the threshold; a live mark counts from its row's `createdAt` (a mark without a readable one counts
+  at every point; every live mark counts now). Deleted cards and removed marks are not counted at any point. The
+  heading says the gain from the start of the oldest week (its Monday's learner day) to now (never below 0). Web: `lib/stats/knownOverTime.ts`.
 - **Time this week** is the study time of the learner days from this week's Monday through today, by area: flashcards
   (`studySeconds`, `goals/` amounts) and reading (the `read` activity cells' seconds, this workspace). The other
   areas count items, not time, and are not in it. An area with no time is left out.

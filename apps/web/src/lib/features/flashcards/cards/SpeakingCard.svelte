@@ -3,6 +3,8 @@
 	// word, records it on the device and compares (SpeakPanel). The card is done when a take ends, or with "Grade
 	// without recording" (no microphone never blocks it); then the grade row shows and the meaning sits below the
 	// panel. Self-graded: the advice is never a grade. Recordings stay on the device (cards/README.md "Speaking").
+	import StressedText from '#lib/components/StressedText.svelte';
+	import CardGrammar from './CardGrammar.svelte';
 	import SpeakPanel from '#lib/speaking/SpeakPanel.svelte';
 	import type { PitchAccentPattern } from '#lib/speaking/japanese.ts';
 	import type { Microphone, MicrophoneState } from '#lib/speaking/microphone.ts';
@@ -73,7 +75,12 @@
 	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
 	const prefs = $derived(
-		cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null)
+		cardDictionaries(
+			cardSession?.workspaces.list ?? [],
+			workspaceId,
+			cardSession?.workspaces.current ?? null,
+			cardSession?.dictionaries.view
+		)
 	);
 	const faces = $derived(buildVocabFaces(entry, null, entry.language, item.card?.reading, prefs).back);
 
@@ -91,7 +98,12 @@
 
 <FacePrompt>
 	<section class="front" aria-label={t('flashcards.speaking.front')} data-testid="speaking-front">
-		<p class="fp-word" lang={studyLang(entry.language)}>{faces.written}</p>
+		<p class="fp-word" lang={studyLang(entry.language)}>
+			<StressedText text={faces.written} stressed={faces.stressed} /><CardGrammar
+				language={entry.language}
+				attrs={entry.attrs}
+			/>
+		</p>
 		<HintShown {entry} />
 		<SpeakPanel
 			written={entry.written}

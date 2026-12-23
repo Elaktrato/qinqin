@@ -41,7 +41,7 @@ replay) is applied when playing, so one clip serves every speed.
 
 | Route | Answer |
 |---|---|
-| `POST /api/ai/speech` `{text, lang, provider, model?, voice?}` | 200 with the audio (`audio/mpeg` or `audio/wav`), `X-Qinqin-Speech: hit` (from the cache: no provider call, nothing counted) or `miss` (made now with the caller's key for `provider`, then stored). |
+| `POST /api/ai/speech` `{text, lang, provider, model?, voice?}` | 200 with the audio (`audio/mpeg` or `audio/wav`), `X-Qinqin-Speech: hit` (from the cache: no provider call, nothing counted) or `miss` (made now with the caller's key for `provider`, or with the server's key and the provider's default speech model when that serves the caller ([ai-server/README.md](../ai-server/README.md), counted toward their monthly budget), then stored). |
 | `GET /api/ai/speech` | `{bytes, clips, capBytes}`: the caller's cache. |
 | `DELETE /api/ai/speech` | 204: the caller's cache is empty. |
 

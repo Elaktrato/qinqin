@@ -19,7 +19,7 @@ function event<A extends unknown[], R = void>() {
 
 export type FakeExt = ReturnType<typeof fakeExt>;
 
-export function fakeExt(id = 'keaehilnhkohflebpfgbkgehngcoecpg') {
+export function fakeExt(id = 'keaehilnhkohflebpfgbkgehngcoecpg', manifest: object = { version: '0.14.0' }) {
 	const changed = event<[Record<string, unknown>, string]>();
 	const area = (name: string) => {
 		const data: Record<string, unknown> = {};
@@ -40,6 +40,7 @@ export function fakeExt(id = 'keaehilnhkohflebpfgbkgehngcoecpg') {
 	const sent: unknown[] = [];
 	const tabMessages: { tab: number; message: unknown }[] = [];
 	const icons: unknown[] = [];
+	const badges: string[] = [];
 	const opened: string[] = [];
 	let answer: (message: unknown) => Promise<unknown> = async () => undefined;
 	const api = {
@@ -47,6 +48,7 @@ export function fakeExt(id = 'keaehilnhkohflebpfgbkgehngcoecpg') {
 		runtime: {
 			id,
 			getURL: (path: string) => `chrome-extension://${id}/${path}`,
+			getManifest: () => manifest,
 			sendMessage: (message: unknown) => {
 				sent.push(message);
 				return answer(message);
@@ -61,13 +63,18 @@ export function fakeExt(id = 'keaehilnhkohflebpfgbkgehngcoecpg') {
 			sendMessage: async (tab: number, message: unknown) => void tabMessages.push({ tab, message }),
 			create: async (props: { url: string }) => void opened.push(props.url)
 		},
-		action: { setIcon: async (details: unknown) => void icons.push(details) }
+		action: {
+			setIcon: async (details: unknown) => void icons.push(details),
+			setBadgeText: async (details: { text: string }) => void badges.push(details.text),
+			setBadgeBackgroundColor: async () => undefined
+		}
 	} satisfies Ext;
 	return {
 		api,
 		sent,
 		tabMessages,
 		icons,
+		badges,
 		opened,
 		/** answerWith sets what the background answers a `runtime.sendMessage`. */
 		answerWith(fn: (message: unknown) => Promise<unknown>) {

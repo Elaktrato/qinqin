@@ -4,6 +4,7 @@ import { ApiError } from '#lib/api/client.ts';
 import { NaturalVoice } from '#lib/audio/naturalVoice.svelte.ts';
 import { ClipCache } from '#lib/context/caches.ts';
 import type { Api } from '#lib/context/deps.ts';
+import { resetSpeechCache } from '#lib/native/speech.ts';
 import AudioSettings from './AudioSettings.svelte';
 
 // Settings → Workspaces → Audio → Natural voice (from the server) (docs/contracts/speech/, plan task D2): shown only
@@ -161,5 +162,81 @@ describe('AudioSettings: the natural voice', () => {
 		expect(await screen.findByText("You're offline, so your device's voice speaks for now.")).toBeTruthy();
 		expect((screen.getByRole('button', { name: 'Play a sample' }) as HTMLButtonElement).disabled).toBe(true);
 		expect(api).not.toHaveBeenCalled();
+	});
+});
+
+describe('AudioSettings: the device voice in the Android app (#594)', () => {
+	const win = window as unknown as { Capacitor?: unknown };
+	afterEach(() => {
+		delete win.Capacitor;
+		resetSpeechCache();
+	});
+
+	it('asks for the voices again when the learner comes back from the voice settings', async () => {
+		let installed = false;
+		const isAvailable = vi.fn(async ({ lang }: { lang: string }) => ({ available: lang === 'zh' || installed }));
+		const openVoiceSettings = vi.fn(async () => undefined);
+		win.Capacitor = { isNativePlatform: () => true, Plugins: { QinqinSpeech: { isAvailable, openVoiceSettings } } };
+		setup();
+		expect(await screen.findByText(/No Japanese voice is installed/)).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'Open voice settings' }));
+		expect(openVoiceSettings).toHaveBeenCalledTimes(1);
+		installed = true;
+		// The page is visible again: back from the settings.
+		document.dispatchEvent(new Event('visibilitychange'));
+		await waitFor(() => expect(screen.queryByText(/No Japanese voice is installed/)).toBeNull());
+		expect(isAvailable).toHaveBeenCalledTimes(4);
+	});
+});
+
+describe('AudioSettings: a Portuguese workspace with only a Brazilian voice (#735, Portuguese plan ruling 8.9)', () => {
+	const win = window as unknown as { Capacitor?: unknown; speechSynthesis?: unknown };
+	const HINT = /No European Portuguese voice on this device/;
+	const voices = (...langs: string[]) => {
+		win.speechSynthesis = {
+			getVoices: () => langs.map((lang) => ({ lang })),
+			addEventListener: () => undefined,
+			removeEventListener: () => undefined
+		};
+	};
+	afterEach(() => {
+		delete win.Capacitor;
+		delete win.speechSynthesis;
+		resetSpeechCache();
+	});
+
+	it('says so in a browser whose only Portuguese voice is Brazilian', async () => {
+		voices('en-GB', 'pt-BR');
+		setup({ language: 'pt' });
+		expect(await screen.findByText(HINT)).toBeTruthy();
+	});
+
+	it('says nothing when a European Portuguese voice is there, or in another language', async () => {
+		voices('pt-BR', 'pt-PT');
+		setup({ language: 'pt' });
+		await screen.findByRole('checkbox', { name: /device voice/i });
+		expect(screen.queryByText(HINT)).toBeNull();
+		cleanup();
+		voices('pt-BR');
+		setup({ language: 'zh' });
+		await screen.findByRole('checkbox', { name: /device voice/i });
+		expect(screen.queryByText(HINT)).toBeNull();
+	});
+
+	it('says when the Android app has no Portuguese voice at all: the device voice stays silent', async () => {
+		const isAvailable = vi.fn(async ({ lang }: { lang: string }) => ({ available: lang !== 'pt' }));
+		win.Capacitor = { isNativePlatform: () => true, Plugins: { QinqinSpeech: { isAvailable } } };
+		setup({ language: 'pt' });
+		expect(await screen.findByText(/No Portuguese voice is installed/)).toBeTruthy();
+		expect(screen.queryByText(HINT)).toBeNull();
+	});
+
+	it('says so in the Android app when the engine answers with a Brazilian voice', async () => {
+		const isAvailable = vi.fn(async ({ lang }: { lang: string }) =>
+			lang === 'pt' ? { available: true, tag: 'pt-BR' } : { available: true }
+		);
+		win.Capacitor = { isNativePlatform: () => true, Plugins: { QinqinSpeech: { isAvailable } } };
+		setup({ language: 'pt' });
+		expect(await screen.findByText(HINT)).toBeTruthy();
 	});
 });

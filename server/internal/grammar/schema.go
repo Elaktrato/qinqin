@@ -72,6 +72,13 @@ type Lesson struct {
 	// ids for the Grammar page's topic filter and for matching a point
 	// (PointTags). Clients label the ids they know.
 	Tags []string `json:"tags,omitempty"`
+	// Words (optional) are the dictionary words the lesson is about, as
+	// written ("把", "は"): the key words of the grammar point. The entry
+	// page of such a word links the lesson, the lesson links the word, and
+	// once the point is learned the word makes no word salad or cloze card
+	// of its own (the grammar review drills it; docs/contracts/grammar/,
+	// "Key words"). A word no installed dictionary has links nothing.
+	Words []string `json:"words,omitempty"`
 }
 
 // Data is the decoded lessons.json.
@@ -99,6 +106,8 @@ const (
 	maxLessonID     = 128
 	maxTags         = 10
 	maxTag          = 40
+	maxWords        = 12
+	maxWord         = 20
 )
 
 // tagPattern is a topic tag: lowercase words joined by hyphens.
@@ -284,6 +293,22 @@ func (l Lesson) validate(p string, levelIDs, lessonIDs, exampleIDs map[string]bo
 			return fmt.Errorf("%s.tags[%d]: %q is listed twice", p, i, tag)
 		}
 		seenTag[tag] = true
+	}
+	if len(l.Words) > maxWords {
+		return fmt.Errorf("%s.words: %d words, at most %d", p, len(l.Words), maxWords)
+	}
+	seenWord := map[string]bool{}
+	for i, w := range l.Words {
+		q := fmt.Sprintf("%s.words[%d]", p, i)
+		switch {
+		case strings.TrimSpace(w) == "" || strings.TrimSpace(w) != w:
+			return fmt.Errorf("%s: %q is not a word (not empty, no surrounding space)", q, w)
+		case runes(w) > maxWord:
+			return fmt.Errorf("%s: %d characters, at most %d", q, runes(w), maxWord)
+		case seenWord[w]:
+			return fmt.Errorf("%s: %q is listed twice", q, w)
+		}
+		seenWord[w] = true
 	}
 	if n := len(l.Examples); n < 1 || n > maxExamples {
 		return fmt.Errorf("%s.examples: %d examples, want 1 to %d", p, n, maxExamples)

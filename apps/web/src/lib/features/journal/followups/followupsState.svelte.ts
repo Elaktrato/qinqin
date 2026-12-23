@@ -36,6 +36,10 @@ export interface ThreadError {
 	settingsLink: boolean;
 }
 
+/**
+ * The follow-up threads of one review or conversation for the component's lifetime: drafts, open threads, busy and
+ * error state.
+ */
 export class FollowupsState {
 	doc = $state<Followups>(emptyFollowups('entry', ''));
 	status = $state<'loading' | 'ready' | 'error'>('loading');

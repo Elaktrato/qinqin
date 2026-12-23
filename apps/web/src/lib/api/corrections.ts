@@ -77,34 +77,54 @@ function base(scope: CorrectionScope): string {
 	return scope.kind === 'server' ? '/api/admin/corrections' : `/api/groups/${scope.groupId}/corrections`;
 }
 
+/** POST /api/entries/{id}/corrections: suggests a correction to a dictionary entry. */
 export function suggestCorrection(entryId: number, input: CorrectionInput): Promise<Correction> {
-	return api<Correction>(`/api/entries/${entryId}/corrections`, {
+	return api<Correction, 'POST /api/entries/{id}/corrections'>(`/api/entries/${entryId}/corrections`, {
 		method: 'POST',
 		body: input
 	});
 }
 
+/** GET /api/corrections/mine: the corrections the person suggested. */
 export async function myCorrections(): Promise<Correction[]> {
-	return (await api<{ corrections?: Correction[] }>('/api/corrections/mine')).corrections ?? [];
+	return (
+		(await api<{ corrections?: Correction[] }, 'GET /api/corrections/mine'>('/api/corrections/mine')).corrections ??
+		[]
+	);
 }
 
+/** DELETE /api/corrections/{id}: withdraws the person's own suggestion. */
 export function withdrawCorrection(id: number): Promise<void> {
-	return api<void>(`/api/corrections/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/corrections/{id}'>(`/api/corrections/${id}`, { method: 'DELETE' });
 }
 
+/** The corrections to review with the given status: server-wide (admin) or in a group. */
 export async function correctionQueue(scope: CorrectionScope, status: QueueStatus): Promise<Correction[]> {
-	return (await api<{ corrections?: Correction[] }>(`${base(scope)}?status=${status}`)).corrections ?? [];
+	type Out = { corrections?: Correction[] };
+	const out =
+		scope.kind === 'server'
+			? await api<Out, 'GET /api/admin/corrections'>(`/api/admin/corrections?status=${status}`)
+			: await api<Out, 'GET /api/groups/{id}/corrections'>(
+					`/api/groups/${scope.groupId}/corrections?status=${status}`
+				);
+	return out.corrections ?? [];
 }
 
+/** POST a decision on a correction on the admin or group route, by scope; returns it as decided. */
 export function decideCorrection(
 	scope: CorrectionScope,
 	id: number,
 	decision: { action: DecisionAction; patch?: CorrectionPatch; note: string }
 ): Promise<Correction> {
-	return api<Correction>(`${base(scope)}/${id}/decision`, {
-		method: 'POST',
-		body: decision
-	});
+	return scope.kind === 'server'
+		? api<Correction, 'POST /api/admin/corrections/{id}/decision'>(`/api/admin/corrections/${id}/decision`, {
+				method: 'POST',
+				body: decision
+			})
+		: api<Correction, 'POST /api/groups/{id}/corrections/{correctionId}/decision'>(
+				`/api/groups/${scope.groupId}/corrections/${id}/decision`,
+				{ method: 'POST', body: decision }
+			);
 }
 
 /** The scope's approved corrections as the export file's JSON. */

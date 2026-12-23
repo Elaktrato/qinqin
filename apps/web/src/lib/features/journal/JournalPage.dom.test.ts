@@ -15,7 +15,8 @@ vi.mock('./api', () => ({
 vi.mock('./store', () => ({
 	listEntries: vi.fn(),
 	getReview: vi.fn(async () => null),
-	getSuggestions: vi.fn(async () => null)
+	getSuggestions: vi.fn(async () => null),
+	getJournalSettings: vi.fn(async () => ({ guidance: '', explanationLanguage: 'de' }))
 }));
 vi.mock('./photoDraftStore', () => ({ loadDraft: vi.fn(() => null), clearDraft: vi.fn() }));
 

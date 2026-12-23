@@ -27,11 +27,13 @@ const hasLetters = (s: string): boolean => letterCount(s) >= 2;
 
 /** Capital first letter, a space, two or more words with letters. */
 /** SVG path data (`M12 22 L88 22`): commands and numbers only. */
+/** A route of the server's route table (`GET /api/lookup`), as api() calls name it (#458). */
+const isRoutePattern = (t: string): boolean => /^(GET|POST|PUT|PATCH|DELETE) \/\S*$/.test(t);
 const isPathData = (t: string): boolean => /^[MLHVCSQTAZ][\d\s.,MLHVCSQTAZmlhvcsqtaz-]*$/.test(t) && /\d/.test(t);
 
 function isSentence(s: string): boolean {
 	const t = s.trim();
-	if (!/^\p{Lu}/u.test(t) || !/\s/.test(t) || isPathData(t)) return false;
+	if (!/^\p{Lu}/u.test(t) || !/\s/.test(t) || isPathData(t) || isRoutePattern(t)) return false;
 	return t.split(/\s+/).filter((w) => /\p{L}/u.test(w)).length >= 2;
 }
 
@@ -46,8 +48,8 @@ function lineAt(src: string, index: number): number {
 /** The markup of a .svelte file: `<script>`, `<style>` and HTML comments blanked, positions kept. */
 export function markupOnly(src: string): string {
 	return src
-		.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, blank)
-		.replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, blank)
+		.replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, blank)
+		.replace(/<style\b[^>]*>[\s\S]*?<\/style\b[^>]*>/gi, blank)
 		.replace(/<!--[\s\S]*?-->/g, blank);
 }
 
@@ -55,7 +57,7 @@ export function markupOnly(src: string): string {
 export function scriptOnly(src: string): string {
 	let out = '';
 	let last = 0;
-	for (const m of src.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script>/g)) {
+	for (const m of src.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script\b[^>]*>/gi)) {
 		const start = (m.index ?? 0) + m[1].length;
 		out += blank(src.slice(last, start)) + m[2];
 		last = start + m[2].length;
@@ -243,16 +245,20 @@ export function tsFindings(src: string, svelte: boolean): Finding[] {
 
 const strip = ({ line, text }: Hit): Finding => ({ line, text });
 
+// One pass, so a decoded '&' never starts another reference ("&amp;lt;" is "&lt;", not "<").
+const NAMED: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"' };
+
 function decodeText(s: string): string {
 	return s
-		.replace(/&nbsp;/g, ' ')
-		.replace(/&amp;/g, '&')
-		.replace(/&lt;/g, '<')
-		.replace(/&gt;/g, '>')
-		.replace(/&quot;/g, '"')
-		.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-		.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-		.replace(/&\w+;/g, ' ')
+		.replace(/&(?:#(\d+)|#x([0-9a-f]+)|(\w+));/gi, (_, dec?: string, hex?: string, name?: string) =>
+			dec
+				? String.fromCodePoint(Number(dec))
+				: hex
+					? String.fromCodePoint(parseInt(hex, 16))
+					: Object.hasOwn(NAMED, name!)
+						? NAMED[name!]
+						: ' '
+		)
 		.replace(/\s+/g, ' ')
 		.trim();
 }

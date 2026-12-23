@@ -15,7 +15,7 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 }));
 vi.mock('#lib/activity/viewPrefs.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/activity/viewPrefs.ts')>()),
-	loadActivityView: vi.fn(() => Promise.resolve({ scope: 'workspace', hidden: [] })),
+	loadActivityView: vi.fn(() => Promise.resolve({ scope: 'workspace' })),
 	saveActivityView: vi.fn(() => Promise.resolve())
 }));
 
@@ -236,7 +236,7 @@ describe('ActivityHeatmap garden and flower stages', () => {
 	});
 
 	it('in the all-workspaces scope no stage text appears', async () => {
-		vi.mocked(loadActivityView).mockResolvedValueOnce({ scope: 'all', hidden: [] });
+		vi.mocked(loadActivityView).mockResolvedValueOnce({ scope: 'all' });
 		withGoal();
 		render(ActivityHeatmap, { context: ctx.context });
 		const list = await screen.findByRole('list', { name: 'Daily activity' });
@@ -297,7 +297,7 @@ describe('ActivityHeatmap controls', () => {
 		expect(screen.getByText('This workspace')).toBeTruthy();
 		expect(screen.getByText('All workspaces')).toBeTruthy();
 		await fireEvent.click(scope);
-		await waitFor(() => expect(saveActivityView).toHaveBeenCalledWith({ scope: 'all', hidden: [] }));
+		await waitFor(() => expect(saveActivityView).toHaveBeenCalledWith({ scope: 'all' }));
 		await waitFor(() => expect(scope.checked).toBe(true));
 	});
 
@@ -310,27 +310,23 @@ describe('ActivityHeatmap controls', () => {
 		expect(scope.disabled).toBe(true);
 	});
 
-	it('keeps the activity types as pressed toggle tabs', async () => {
+	it('counts every activity type, with no type filter', async () => {
 		const today = studyDay([]).today();
 		ctx.session.workspaces.set({ list: [WS], current: WS });
 		vi.mocked(fetchActivity).mockResolvedValue({
 			from: today,
 			to: today,
 			timeZone: 'UTC',
-			sources: [REVIEWS],
-			cells: [{ day: today, workspace: 3, type: 'review', points: 2, raw: 2 }]
+			sources: [REVIEWS, { type: 'read', feature: 'reader', unit: 'seconds' }],
+			cells: [
+				{ day: today, workspace: 3, type: 'review', points: 2, raw: 2 },
+				{ day: today, workspace: 3, type: 'read', points: 3, raw: 900 }
+			]
 		});
 		render(ActivityHeatmap, { context: ctx.context });
-		const tab = await screen.findByRole('button', { name: 'Flashcard reviews, 2 points' });
-		expect(tab.getAttribute('aria-pressed')).toBe('true');
-		// The library's toggle tabs (#487): one row that scrolls sideways, one tab stop.
-		const bar = screen.getByRole('toolbar', { name: 'Activity types' });
-		expect(bar.contains(tab)).toBe(true);
-		expect(bar.classList.contains('scroll')).toBe(true);
-		expect(tab.getAttribute('tabindex')).toBe('0');
-		await fireEvent.click(tab);
-		await waitFor(() => expect(saveActivityView).toHaveBeenCalledWith({ scope: 'workspace', hidden: ['review'] }));
-		await waitFor(() => expect(tab.getAttribute('aria-pressed')).toBe('false'));
+		await screen.findByText('5 points in the last 52 weeks');
+		expect(screen.queryByRole('toolbar')).toBeNull();
+		expect(screen.queryByRole('button', { name: /Flashcard reviews/ })).toBeNull();
 	});
 });
 

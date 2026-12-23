@@ -43,6 +43,7 @@ type ContrastError struct {
 	Blocking []Check // the failing text checks
 }
 
+// Error counts the blocking checks.
 func (e *ContrastError) Error() string {
 	return fmt.Sprintf("themes: %d text checks below %.1f:1", len(e.Blocking), MinText)
 }

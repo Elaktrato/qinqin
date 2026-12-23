@@ -1,6 +1,8 @@
 package api
 
 import (
+	"context"
+	"database/sql"
 	"errors"
 	"net/http"
 	"strings"
@@ -12,7 +14,8 @@ import (
 const maxLanguageBody = 4 << 10 // POST /api/admin/languages: one code
 
 // handleRegisterLanguage serves POST /api/admin/languages {code}: an
-// admin adds a data-only language on purpose (lang.AddData). Code-pack
+// admin adds a data-only language on purpose (lang.AddDataThen, audited
+// language_added in the same transaction, #583). Code-pack
 // languages are 409, an existing row 200, a new row 201 (name = code).
 func (s *adminAPI) handleRegisterLanguage(w http.ResponseWriter, r *http.Request) {
 	var req struct {
@@ -21,7 +24,12 @@ func (s *adminAPI) handleRegisterLanguage(w http.ResponseWriter, r *http.Request
 	if !decodeBody(w, r, &req, maxLanguageBody, true) {
 		return
 	}
-	li, created, err := lang.AddData(r.Context(), s.db, req.Code)
+	// A new language is audited with its row, in one transaction (#583); an
+	// existing one changed nothing.
+	li, created, err := lang.AddDataThen(context.WithoutCancel(r.Context()), s.db, req.Code, func(ctx context.Context, tx *sql.Tx, code string) error {
+		return auth.Audit(ctx, tx, auth.AuditEvent{Action: "language_added", ActorID: userOf(r).ID,
+			Detail: map[string]any{"language": auditPackID(code)}})
+	})
 	var builtIn *lang.BuiltInError
 	switch {
 	case errors.Is(err, lang.ErrInvalidCode):

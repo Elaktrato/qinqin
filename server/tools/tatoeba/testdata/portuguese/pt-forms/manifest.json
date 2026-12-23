@@ -1,0 +1,10 @@
+{
+  "id": "pt-forms",
+  "name": "Portuguese word forms (test fixture)",
+  "version": "fixture",
+  "type": "lemma-forms",
+  "language": "pt",
+  "license": "CC0 1.0",
+  "attribution": "qinqin test fixtures",
+  "format": "forms-tsv"
+}

@@ -14,7 +14,7 @@ import (
 	"unicode"
 
 	"qinqin/internal/ai"
-	"qinqin/internal/permissions"
+	"qinqin/internal/aibudget"
 )
 
 const maxAIKeyBody = 4 << 10
@@ -30,6 +30,9 @@ var (
 	errInvalidModel = &apiError{"invalid_model", "That model id is not valid. Use letters, digits and . _ : / @ -, up to 200 characters."}
 	errInvalidKey   = &apiError{"invalid_key", "That does not look like an API key."}
 	errForbidden    = &apiError{"forbidden", "Only an admin can do that."}
+	// errNoServerHearing is no_hearing for a person who may not add keys
+	// (#430): only the administrator can make a check possible.
+	errNoServerHearing = &apiError{"no_hearing_server", "The server's AI provider cannot transcribe speech. Ask your administrator for a provider or an endpoint that can."}
 )
 
 // errNoVision is the 409 for reading a photo with a model that cannot see it.
@@ -70,6 +73,7 @@ var aiMessages = map[string]string{
 	"unknown_provider":  "That provider does not exist.",
 	"provider_disabled": "This provider is turned off by the server.",
 	"no_speech":         "This provider has no AI voices. Choose OpenAI or Google Gemini.",
+	"no_hearing":        "None of your AI providers can transcribe speech. Add an OpenAI or Google Gemini key, or ask your administrator for a transcription endpoint.",
 	"endpoint_blocked":  "That address is not allowed.",
 	"forbidden":         "Only an admin can do that.",
 	"invalid_endpoint":  "That endpoint is not valid.",
@@ -82,11 +86,17 @@ func writeAIError(w http.ResponseWriter, r *http.Request, err error) {
 	var rl *ai.RateLimitedError
 	var busy *ai.BusyError
 	var pd *errPermissionDenied
+	var ex *aibudget.ExhaustedError
 	code, msg := "", ""
 	switch {
 	case errors.As(err, &pd):
 		writePermissionDenied(w, pd.key) // #319
 		return
+	case errors.As(err, &ex):
+		writeBudgetExhausted(w, ex) // #342
+		return
+	case errors.Is(err, ai.ErrNoServerKey):
+		code = "no_key" // the server's key went away between the status and the call
 	case errors.As(err, &ae):
 		code, msg = ae.code, ae.msg
 	case errors.Is(err, ai.ErrNoKey):
@@ -102,7 +112,7 @@ func writeAIError(w http.ResponseWriter, r *http.Request, err error) {
 	}
 	status := http.StatusUnprocessableEntity
 	switch code {
-	case "no_key", "ai_disabled", "key_undecryptable", "in_flight", "no_selection", "no_vision", "no_speech", "provider_disabled":
+	case "no_key", "ai_disabled", "key_undecryptable", "in_flight", "no_selection", "no_vision", "no_speech", "no_hearing", "no_hearing_server", "provider_disabled":
 		status = http.StatusConflict
 	case "unknown_provider":
 		status = http.StatusNotFound
@@ -135,6 +145,24 @@ func writeAIError(w http.ResponseWriter, r *http.Request, err error) {
 	writeError(w, status, code, msg)
 }
 
+// writeBudgetExhausted answers 429 budget_exhausted (#342): the person's
+// monthly budget of the server's key, or the server's total, is used up
+// until resetsAt (Retry-After counts the seconds to it).
+func writeBudgetExhausted(w http.ResponseWriter, ex *aibudget.ExhaustedError) {
+	w.Header().Set("Retry-After", strconv.Itoa(secondsCeil(ex.ResetsAt.Sub(ex.At))))
+	msg := "You have used your AI budget for this month. It starts again next month."
+	if ex.Scope == aibudget.ScopeTotal {
+		msg = "This server's AI budget for the month is used up. It starts again next month."
+	}
+	extra := map[string]any{"scope": ex.Scope, "key": ex.Key, "resetsAt": ex.ResetsAt.UTC().Format(time.RFC3339)}
+	// The total's numbers are the administrator's: a person learns only
+	// that it is used up.
+	if ex.Scope != aibudget.ScopeTotal {
+		extra["used"], extra["limit"] = ex.Used, ex.Limit
+	}
+	writeError(w, http.StatusTooManyRequests, "budget_exhausted", msg, extra)
+}
+
 func secondsCeil(d time.Duration) int { return max(1, int(math.Ceil(d.Seconds()))) }
 
 // aiUsable reports why the AI cannot store or use keys, as an error, or nil.
@@ -153,7 +181,9 @@ func (s *server) aiUsable() error {
 	return nil
 }
 
-// handleAIStatus serves GET /api/ai/status.
+// handleAIStatus serves GET /api/ai/status: the caller's AI state: their stored keys, the active
+// provider and its models, this month's usage, whether AI is available (and the reason when not),
+// and its source, their own key or the server's with the budget left (#342).
 func (s *studyAPI) handleAIStatus(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	st, err := s.aiStatus(r.Context(), u.ID)
@@ -164,24 +194,6 @@ func (s *studyAPI) handleAIStatus(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, st)
 }
 
-// aiStatus is the caller's AI status. #319: without aiOwnKey nothing AI is
-// available, whatever is stored (reason permission_denied), so every page
-// that reads the status hides its AI controls.
-func (s *server) aiStatus(ctx context.Context, userID int64) (ai.Status, error) {
-	st, err := s.ai.Status(ctx, userID)
-	if err != nil {
-		return st, err
-	}
-	d, err := permissions.AllowedUser(ctx, s.db, userID, permissions.AIOwnKey)
-	if err != nil {
-		return st, err
-	}
-	if !d.Allowed {
-		st.Available, st.Reason = false, "permission_denied"
-	}
-	return st, nil
-}
-
 // providerOut is a provider as the API lists it. Built-in base URLs are never
 // shown; a custom endpoint shows its host to everyone and its full URL to
 // admins.
@@ -190,7 +202,11 @@ type providerOut struct {
 	Host string `json:"host,omitempty"`
 }
 
-// handleAIProviders serves GET /api/ai/providers.
+// handleAIProviders serves GET /api/ai/providers: the AI providers the caller can pick, built-in
+// and the server's custom endpoints ({providers}; a custom endpoint shows its host, its full base
+// URL only to administrators, a built-in never), canManageCustom (an administrator on a server that
+// allows custom endpoints) and privateAllowed (whether custom endpoints may point at private
+// addresses).
 func (s *studyAPI) handleAIProviders(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	out := struct {
@@ -368,7 +384,8 @@ func (s *studyAPI) handleTestAIKey(w http.ResponseWriter, r *http.Request) {
 	s.writeAIStatus(w, r, u.ID)
 }
 
-// handleSetActiveAI serves PUT /api/ai/active.
+// handleSetActiveAI serves PUT /api/ai/active {provider}: the caller picks which of their AI
+// providers with a stored key the AI features use.
 func (s *studyAPI) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var req struct {

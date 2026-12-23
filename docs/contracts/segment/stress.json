@@ -1,0 +1,289 @@
+{
+ "version": 1,
+ "rule": "segment/stress",
+ "note": "Stress as Russian's reading in running text (#719; README.md, \"Stress\"; plan rulings 8.4, 8.5). A dictionary (written form, entry key when two words share it, parts of speech of its one sense, its stress reading, one gloss) and a lemma-forms pack (index, forms.tsv) of language ru are live; POST /api/segment with readings must give exactly these tokens: surface, code-point start and end, and reading (type stress, the value given) or none (null). A match's reading is the surface with its stress marks when every entry of the match that gives a stressed spelling agrees: an inflected form's from the index rows that spell it (its fifth column), the word itself from its entry's stress reading (languages/stress.json, apply); none when none does, when they differ, or when the one spelling has no mark (a word of one vowel, ё). marks: the code-point indices of the text the web Reader draws a stress mark over (each marked vowel of a token's reading, at the token's start). Go: server/internal/segment/stress_contract_test.go; web: apps/web/src/lib/features/reader/stressMarks.contract.test.ts.",
+ "lexicon": [
+  {
+   "written": "она",
+   "pos": [
+    "other"
+   ],
+   "stress": "она́",
+   "gloss": "she"
+  },
+  {
+   "written": "пойти",
+   "pos": [
+    "verb"
+   ],
+   "stress": "пойти́",
+   "gloss": "to go"
+  },
+  {
+   "written": "с",
+   "pos": [
+    "other"
+   ],
+   "stress": "с",
+   "gloss": "with"
+  },
+  {
+   "written": "ребёнок",
+   "pos": [
+    "noun"
+   ],
+   "stress": "ребёнок",
+   "gloss": "child"
+  },
+  {
+   "written": "за",
+   "pos": [
+    "other"
+   ],
+   "stress": "за",
+   "gloss": "for"
+  },
+  {
+   "written": "книга",
+   "pos": [
+    "noun"
+   ],
+   "stress": "кни́га",
+   "gloss": "book"
+  },
+  {
+   "written": "день",
+   "pos": [
+    "noun"
+   ],
+   "stress": "день",
+   "gloss": "day"
+  },
+  {
+   "written": "сталь",
+   "pos": [
+    "noun"
+   ],
+   "stress": "сталь",
+   "gloss": "steel"
+  },
+  {
+   "written": "стать",
+   "key": "стать|verb",
+   "pos": [
+    "verb"
+   ],
+   "stress": "стать",
+   "gloss": "to become"
+  },
+  {
+   "written": "хороший",
+   "pos": [
+    "adjective"
+   ],
+   "stress": "хоро́ший",
+   "gloss": "good"
+  },
+  {
+   "written": "рука",
+   "pos": [
+    "noun"
+   ],
+   "stress": "рука́",
+   "gloss": "hand"
+  },
+  {
+   "written": "и",
+   "pos": [
+    "other"
+   ],
+   "stress": "и",
+   "gloss": "and"
+  },
+  {
+   "written": "замок",
+   "key": "за́мок|noun",
+   "pos": [
+    "noun"
+   ],
+   "stress": "за́мок",
+   "gloss": "castle"
+  },
+  {
+   "written": "замок",
+   "key": "замо́к|noun",
+   "pos": [
+    "noun"
+   ],
+   "stress": "замо́к",
+   "gloss": "lock"
+  },
+  {
+   "written": "ещё",
+   "pos": [
+    "other"
+   ],
+   "stress": "ещё",
+   "gloss": "still"
+  },
+  {
+   "written": "молоко",
+   "pos": [
+    "noun"
+   ],
+   "stress": "молоко́",
+   "gloss": "milk"
+  }
+ ],
+ "index": "пошла\tпойти\tverb\tVERB,past,femn,sing\tпошла́\nдетьми\tребёнок\tnoun\tNOUN,plur,ablt\tдетьми́\nкнигами\tкнига\tnoun\tNOUN,plur,ablt\tкни́гами\nдни\tдень\tnoun\tNOUN,plur,nomn\nстали\tсталь\tnoun\tNOUN,sing,gent\nстали\tстать\tverb\tVERB,past,plur\tста́ли\nлучше\tхороший\tadjective\tCOMP\tлу́чше\nруки\tрука\tnoun\tNOUN,sing,gent\tруки́\nруки\tрука\tnoun\tNOUN,plur,nomn\tру́ки\nдетей\tребёнок\tnoun\tNOUN,plur,gent\nещё\tещё\tother\tADVB\n",
+ "cases": [
+  {
+   "name": "each word takes its stressed spelling: the word itself from its entry, an inflected form from the index; a word of one vowel has none",
+   "text": "Она пошла с детьми за книгами.",
+   "tokens": [
+    {
+     "surface": "Она",
+     "start": 0,
+     "end": 3,
+     "reading": "Она́"
+    },
+    {
+     "surface": "пошла",
+     "start": 4,
+     "end": 9,
+     "reading": "пошла́"
+    },
+    {
+     "surface": "с",
+     "start": 10,
+     "end": 11,
+     "reading": null
+    },
+    {
+     "surface": "детьми",
+     "start": 12,
+     "end": 18,
+     "reading": "детьми́"
+    },
+    {
+     "surface": "за",
+     "start": 19,
+     "end": 21,
+     "reading": null
+    },
+    {
+     "surface": "книгами",
+     "start": 22,
+     "end": 29,
+     "reading": "кни́гами"
+    }
+   ],
+   "marks": [
+    2,
+    8,
+    17,
+    24
+   ]
+  },
+  {
+   "name": "a form the index gives no stress for gets none; lemmas that agree give their one stress",
+   "text": "Дни стали лучше.",
+   "tokens": [
+    {
+     "surface": "Дни",
+     "start": 0,
+     "end": 3,
+     "reading": null
+    },
+    {
+     "surface": "стали",
+     "start": 4,
+     "end": 9,
+     "reading": "ста́ли"
+    },
+    {
+     "surface": "лучше",
+     "start": 10,
+     "end": 15,
+     "reading": "лу́чше"
+    }
+   ],
+   "marks": [
+    6,
+    11
+   ]
+  },
+  {
+   "name": "an ambiguous word gets no mark: two stresses of one lemma's forms, two words of one spelling",
+   "text": "Руки и замок.",
+   "tokens": [
+    {
+     "surface": "Руки",
+     "start": 0,
+     "end": 4,
+     "reading": null
+    },
+    {
+     "surface": "и",
+     "start": 5,
+     "end": 6,
+     "reading": null
+    },
+    {
+     "surface": "замок",
+     "start": 7,
+     "end": 12,
+     "reading": null
+    }
+   ],
+   "marks": []
+  },
+  {
+   "name": "ё carries no mark; е written for ё takes none from ещё",
+   "text": "Ещё молоко, еще молоко.",
+   "tokens": [
+    {
+     "surface": "Ещё",
+     "start": 0,
+     "end": 3,
+     "reading": null
+    },
+    {
+     "surface": "молоко",
+     "start": 4,
+     "end": 10,
+     "reading": "молоко́"
+    },
+    {
+     "surface": "еще",
+     "start": 12,
+     "end": 15,
+     "reading": null
+    },
+    {
+     "surface": "молоко",
+     "start": 16,
+     "end": 22,
+     "reading": "молоко́"
+    }
+   ],
+   "marks": [
+    9,
+    21
+   ]
+  },
+  {
+   "name": "an inflected form the index has without stress gets none, though its lemma has one",
+   "text": "детей",
+   "tokens": [
+    {
+     "surface": "детей",
+     "start": 0,
+     "end": 5,
+     "reading": null
+    }
+   ],
+   "marks": []
+  }
+ ]
+}

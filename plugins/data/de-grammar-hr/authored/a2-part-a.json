@@ -1,0 +1,1955 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "The dative: dem, der, einem, den ...-n (plural)",
+      "lesson": {
+        "id": "a2-dative-articles",
+        "level": "a2",
+        "title": "Dativ: dem, der, einem, den ...-n",
+        "summary": "Dativ odgovara na pitanje wem? (komu?). Član se mijenja: muški i srednji rod dem/einem, ženski rod der/einer, množina den, a imenica u množini dobiva -n.",
+        "pattern": [
+          "m/s: dem / einem / meinem · ž: der / einer / meiner",
+          "množina: den + imenica + -n (den Kindern, den Freunden)"
+        ],
+        "body": [
+          "Dativ je padež neizravnog objekta: osoba kojoj nešto dajemo, pomažemo ili pokazujemo. Pitanje je wem? (komu?), a dativ dolazi i nakon nekih glagola i prijedloga koje ćeš upoznati u sljedećim lekcijama. Hrvatski također ima dativ (pomažem djetetu, dajem majci), pa ti je ideja poznata. Razlika je u tome što u njemačkom padež najčešće vidiš na članu, a ne na nastavku imenice.",
+          "Oblici člana: muški i srednji rod imaju dem i einem (der Mann postaje dem Mann, das Kind postaje dem Kind), ženski rod ima der i einer (die Frau postaje der Frau). Isti nastavci vrijede za kein i posvojne zamjenice: keinem, meinem, deinem, unserem, odnosno keiner, meiner, ihrer. U množini je član den, a imenica dobiva nastavak -n: die Kinder postaje den Kindern, die Freunde postaje den Freunden. Ako množina već završava na -n ili na -s, ništa se ne dodaje: den Frauen, den Autos.",
+          "Tipična pogreška hrvatskog govornika: ženski član der u dativu izgleda kao muški nominativ, pa se lako pomisli da je riječ o muškom rodu. Zapamti: der Frau nije muški rod, nego ženski rod u dativu. Druga česta pogreška je zaboraviti -n u množini (den Kinder umjesto den Kindern).",
+          "U kontrastnom primjeru Ich frage den Lehrer stoji akuzativ, jer glagol fragen traži akuzativ (koga pitam?). Usporedi den Lehrer (akuzativ, muški rod jednine) i den Gästen (dativ množine): oba počinju s den, ali u dativu množine imenica dobiva -n, a u jednini muškog roda dativ glasi dem."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-articles-1",
+            "text": "Ich helfe dem Kind.",
+            "translation": "Pomažem djetetu.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "das",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-2",
+            "text": "Wir fahren mit der Straßenbahn.",
+            "translation": "Vozimo se tramvajem.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-3",
+            "text": "Das Fahrrad gehört einem Freund von mir.",
+            "translation": "Bicikl pripada jednom mom prijatelju.",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein",
+              "eine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-4",
+            "text": "Ana zeigt den Kindern die Stadt.",
+            "translation": "Ana djeci pokazuje grad.",
+            "focus": "Kindern",
+            "distractors": [
+              "Kinder",
+              "Kind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-articles-5",
+            "text": "Ich spreche mit einer Kollegin.",
+            "translation": "Razgovaram s jednom kolegicom.",
+            "focus": "einer",
+            "distractors": [
+              "eine",
+              "einem",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-6",
+            "text": "Das Essen schmeckt den Gästen.",
+            "translation": "Gostima se sviđa hrana.",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "den Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-7",
+            "text": "Ich frage den Lehrer.",
+            "translation": "Pitam učitelja.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Verbs with a dative object (helfen, gefallen, gehören, danken, schmecken)",
+      "lesson": {
+        "id": "a2-dative-verbs",
+        "level": "a2",
+        "title": "Glagoli s dativom: helfen, gefallen, gehören, danken, schmecken",
+        "summary": "Neki glagoli traže objekt u dativu, a ne u akuzativu: Ich helfe dir, Das gefällt mir, Die Tasche gehört ihm. Većina se poklapa s hrvatskim (pomoći komu, sviđati se komu).",
+        "pattern": [
+          "jemandem helfen / danken / gratulieren / antworten",
+          "etwas gefällt / gehört / schmeckt + jemandem (mir, dir, ihm ...)"
+        ],
+        "body": [
+          "Većina glagola u njemačkom ima objekt u akuzativu. Mala, ali vrlo česta skupina glagola traži dativ: helfen (pomoći), danken (zahvaliti), gratulieren (čestitati), antworten (odgovoriti), gefallen (sviđati se), gehören (pripadati) i schmecken (biti ukusan). Te glagole uči zajedno s padežom: jemandem helfen, jemandem danken.",
+          "Dobra vijest za hrvatskog govornika: većina se poklapa s hrvatskim. Pomažem komu, zahvaljujem komu, čestitam komu, odgovaram komu, sviđa mi se, pripada mu. Kod gefallen i schmecken pazi na strukturu: ono što se sviđa je subjekt, a osoba stoji u dativu, kao u hrvatskom. Der Film gefällt mir znači Film mi se sviđa, pa se glagol slaže s filmom (gefällt), a ne s osobom. Das Essen schmeckt mir znači Hrana mi je ukusna. U množini: Die Schuhe gefallen mir.",
+          "Zamjenice u dativu su mir, dir, ihm, ihr, ihm, uns, euch, ihnen i uljudno Ihnen. Tipična pogreška je staviti akuzativ (Ich helfe dich) ili nominativ (Gefällt du der Film?). Pitaj se komu: ako u hrvatskom ide komu, kod ovih glagola ide dativ.",
+          "U kontrastnom primjeru Ich rufe dich morgen an glagol anrufen traži akuzativ (zovem tebe, koga?). Usporedi: Ich helfe dir (dativ) i Ich rufe dich an (akuzativ). Isto vrijedi za besuchen, fragen i sehen, koji traže akuzativ."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-verbs-1",
+            "text": "Ich helfe meiner Mutter.",
+            "translation": "Pomažem majci.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-2",
+            "text": "Der Film gefällt mir.",
+            "translation": "Sviđa mi se film.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-3",
+            "text": "Gehört die Tasche dir?",
+            "translation": "Je li ta torba tvoja?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-4",
+            "text": "Wir danken Ihnen für die Hilfe.",
+            "translation": "Zahvaljujemo Vam na pomoći.",
+            "focus": "Ihnen",
+            "distractors": [
+              "Sie",
+              "Ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "Je li ti juha ukusna?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-6",
+            "text": "Ich gratuliere dir zum Geburtstag.",
+            "translation": "Čestitam ti rođendan.",
+            "focus": "gratuliere dir",
+            "distractors": [
+              "gratuliere dich",
+              "gratuliert dich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-7",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "Nazvat ću te sutra.",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "du"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "helfen",
+          "gefallen",
+          "gehören",
+          "danken",
+          "schmecken",
+          "gratulieren",
+          "antworten"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Verbs with dative and accusative (geben, schenken, zeigen) and object order",
+      "lesson": {
+        "id": "a2-dative-accusative",
+        "level": "a2",
+        "title": "Dativ i akuzativ zajedno: geben, schenken, zeigen i red objekata",
+        "summary": "Glagoli geben, schenken, zeigen, bringen i erklären imaju dva objekta: osobu u dativu i stvar u akuzativu. Dvije imenice: dativ pa akuzativ. Zamjenica u akuzativu ide ispred dativa.",
+        "pattern": [
+          "Ich gebe + Dativ (dem Mann) + Akkusativ (das Buch)",
+          "Ich gebe + es / ihn / sie + Dativ (dir, dem Mann)"
+        ],
+        "body": [
+          "Glagoli kao geben (dati), schenken (pokloniti), zeigen (pokazati), bringen (donijeti), erklären (objasniti) i schicken (poslati) imaju dva objekta, kao i u hrvatskom: komu dajem (dativ, osoba) i što dajem (akuzativ, stvar). Ich schenke meiner Schwester ein Buch znači Sestri poklanjam knjigu.",
+          "Za razliku od hrvatskog, gdje je red riječi slobodan, njemački ima pravila za red objekata. Kad su oba objekta imenice, obično prvo ide dativ, a zatim akuzativ: Ich gebe dem Kind den Ball. Kad je jedan objekt zamjenica, zamjenica ide ispred imenice: Kannst du mir das Foto zeigen? Kad su oba objekta zamjenice, akuzativ ide ispred dativa: Ich gebe es dir, Ich zeige ihn dir. Pitanje za osobu je wem? (komu?), za stvar was? (što?).",
+          "U kontrastnom primjeru Ich gebe es meinem Bruder stvar je zamjenica es (akuzativ), pa dolazi ispred dativa meinem Bruder. Usporedi: Ich gebe meinem Bruder das Geld (dvije imenice, dativ prvi) i Ich gebe es meinem Bruder (zamjenica u akuzativu prva). Tipična pogreška je zamjenicu staviti iza dativa, kao kad su oba objekta imenice: Ich gebe meinem Bruder es, što je pogrešno."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-accusative-1",
+            "text": "Ich schenke meiner Schwester ein Buch.",
+            "translation": "Sestri poklanjam knjigu.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-2",
+            "text": "Ich gebe es meinem Bruder.",
+            "translation": "Dajem to bratu.",
+            "focus": "es",
+            "distractors": [
+              "ihm",
+              "er"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-3",
+            "text": "Kannst du mir das Foto zeigen?",
+            "translation": "Možeš li mi pokazati fotografiju?",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-4",
+            "text": "Wem gibst du die Blumen?",
+            "translation": "Komu daješ cvijeće?",
+            "focus": "Wem",
+            "distractors": [
+              "Wen",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-5",
+            "text": "Petra zeigt den Gästen ihre Wohnung.",
+            "translation": "Petra gostima pokazuje svoj stan.",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-6",
+            "text": "Der Kellner bringt uns die Rechnung.",
+            "translation": "Konobar nam donosi račun.",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "geben",
+          "schenken",
+          "zeigen",
+          "bringen",
+          "erklären",
+          "wem"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Prepositions with the accusative (für, ohne, durch, gegen, um)",
+      "lesson": {
+        "id": "a2-accusative-prepositions",
+        "level": "a2",
+        "title": "Prijedlozi s akuzativom: für, ohne, durch, gegen, um",
+        "summary": "Nakon prijedloga für (za), ohne (bez), durch (kroz), gegen (protiv, u) i um (oko, u + sat) uvijek stoji akuzativ: für meinen Vater, ohne den Hund.",
+        "pattern": [
+          "für / ohne / durch / gegen / um + Akkusativ",
+          "für den / einen / meinen Vater · für die Mutter · für das Kind"
+        ],
+        "body": [
+          "Pet čestih prijedloga uvijek traži akuzativ: für (za), ohne (bez), durch (kroz), gegen (protiv; udariti u nešto) i um (oko; um acht Uhr u osam sati). Lako ih zapamtiš kao skupinu, na primjer kroz riječ FUDGO: für, um, durch, gegen, ohne. U akuzativu se vidljivo mijenja samo muški rod: der Vater postaje den Vater, ein Freund postaje einen Freund, mein Bruder postaje meinen Bruder. Ženski rod, srednji rod i množina ostaju isti kao u nominativu: für die Mutter, für das Kind, für die Kinder.",
+          "Pazi na ohne: u hrvatskom bez traži genitiv (bez šećera, bez psa), a u njemačkom ohne traži akuzativ: ohne den Hund, ohne meinen Mann. Uz ohne se često ne stavlja član: Kaffee ohne Zucker. Prijedlog um znači i oko nečega u prostoru: Die Kinder laufen um das Haus. Gegen znači protiv, ali i udariti u nešto: gegen einen Baum fahren (udariti autom u stablo).",
+          "U kontrastnom primjeru stoji mit, koji traži dativ: mit ihrem Bruder. Usporedi suprotne prijedloge mit i ohne: mit meinem Freund (dativ), ohne meinen Freund (akuzativ). Značenje im je suprotno, a traže i različite padeže, pa ih nauči odvojeno."
+        ],
+        "examples": [
+          {
+            "id": "a2-accusative-prepositions-1",
+            "text": "Das Geschenk ist für meinen Vater.",
+            "translation": "Poklon je za mog oca.",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-2",
+            "text": "Wir gehen ohne den Hund spazieren.",
+            "translation": "Idemo u šetnju bez psa.",
+            "focus": "den Hund",
+            "distractors": [
+              "dem Hund",
+              "der Hund"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-accusative-prepositions-3",
+            "text": "Wir fahren durch den Tunnel.",
+            "translation": "Vozimo se kroz tunel.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-4",
+            "text": "Der Bus ist gegen einen Baum gefahren.",
+            "translation": "Autobus je udario u stablo.",
+            "focus": "einen",
+            "distractors": [
+              "einem",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-5",
+            "text": "Die Kinder laufen um das Haus.",
+            "translation": "Djeca trče oko kuće.",
+            "focus": "das",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-6",
+            "text": "Ana geht mit ihrem Bruder ins Kino.",
+            "translation": "Ana ide s bratom u kino.",
+            "focus": "ihrem",
+            "distractors": [
+              "ihren",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "für",
+          "ohne",
+          "durch",
+          "gegen",
+          "um"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Prepositions with the dative (mit, bei, von, zu, aus, nach, seit, gegenüber)",
+      "lesson": {
+        "id": "a2-dative-prepositions",
+        "level": "a2",
+        "title": "Prijedlozi s dativom: mit, bei, von, zu, aus, nach, seit, gegenüber",
+        "summary": "Nakon prijedloga aus, bei, mit, nach, seit, von, zu i gegenüber uvijek stoji dativ, i onda kad se govori o kretanju: zum Arzt, aus der Schweiz, mit dem Bus.",
+        "pattern": [
+          "aus / bei / mit / nach / seit / von / zu / gegenüber + Dativ",
+          "zu dem = zum · zu der = zur · bei dem = beim · von dem = vom"
+        ],
+        "body": [
+          "Osam čestih prijedloga uvijek traži dativ: aus (iz), bei (kod), mit (s, sa), nach (nakon; u + grad ili zemlja), seit (od, otkad), von (od), zu (k, do) i gegenüber (nasuprot). Dativ ostaje i kad se govori o kretanju: Ich gehe zum Arzt (idem liječniku), Ich komme aus der Schweiz. To je važno jer hrvatski kod kretanja često koristi akuzativ (idem u školu), a njemački kod ovih prijedloga ne mijenja padež.",
+          "Neki se prijedlozi spajaju s članom: zu dem postaje zum, zu der postaje zur, bei dem postaje beim, von dem postaje vom. Ich gehe zum Arzt, Sie fährt zur Arbeit. Seit izražava vrijeme koje je počelo u prošlosti i još traje, pa uz njega ide prezent: Seit einem Jahr lerne ich Deutsch (Već godinu dana učim njemački). Gegenüber može stajati i iza imenice, a uz zamjenicu uvijek stoji iza nje: mir gegenüber.",
+          "Tipična pogreška hrvatskog govornika: hrvatski ovdje koristi instrumental (vozim se tramvajem, idem s prijateljima), pa se lako zaboravi da u njemačkom član uz mit mora biti u dativu: mit der Straßenbahn, mit dem Bus, mit meinen Freunden. U kontrastnom primjeru stoji ohne, prijedlog s akuzativom: ohne meinen Freund. Usporedi mit meinem Freund (dativ) i ohne meinen Freund (akuzativ)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-prepositions-1",
+            "text": "Marko kommt aus der Schweiz.",
+            "translation": "Marko je iz Švicarske.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-2",
+            "text": "Ich wohne bei meinen Eltern.",
+            "translation": "Živim kod roditelja.",
+            "focus": "meinen Eltern",
+            "distractors": [
+              "meine Eltern",
+              "meiner Eltern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-3",
+            "text": "Nach dem Unterricht gehen wir nach Hause.",
+            "translation": "Nakon nastave idemo kući.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-4",
+            "text": "Seit einem Jahr lerne ich Deutsch.",
+            "translation": "Već godinu dana učim njemački.",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-5",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "Danas idem liječniku.",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "zu den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-6",
+            "text": "Die Apotheke ist gegenüber dem Bahnhof.",
+            "translation": "Ljekarna je nasuprot kolodvoru.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-7",
+            "text": "Ich komme ohne meinen Freund.",
+            "translation": "Dolazim bez dečka.",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aus",
+          "bei",
+          "mit",
+          "nach",
+          "seit",
+          "von",
+          "zu",
+          "gegenüber"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Two-way prepositions: wo? + dative, wohin? + accusative (in, an, auf, unter, über, vor, hinter, neben, zwischen)",
+      "lesson": {
+        "id": "a2-two-way-prepositions",
+        "level": "a2",
+        "title": "Prijedlozi s dativom ili akuzativom: wo? i wohin?",
+        "summary": "Devet prijedloga (in, an, auf, unter, über, vor, hinter, neben, zwischen) traži dativ kad se pita wo? (gdje?), a akuzativ kad se pita wohin? (kamo?). Slično kao u hrvatskom: u školi i u školu.",
+        "pattern": [
+          "wo? → Präposition + Dativ: auf dem Tisch, im Garten",
+          "wohin? → Präposition + Akkusativ: auf den Tisch, ins Kino"
+        ],
+        "body": [
+          "Prijedlozi in, an, auf, unter, über, vor, hinter, neben i zwischen nazivaju se prijedlozi s dva padeža (Wechselpräpositionen). Kad nešto miruje na nekom mjestu i pitaš wo? (gdje?), dolazi dativ: Das Buch liegt auf dem Tisch. Kad se nešto kreće prema nekom mjestu i pitaš wohin? (kamo?), dolazi akuzativ: Ich lege das Buch auf den Tisch.",
+          "Ovo hrvatskom govorniku nije strano: i hrvatski razlikuje u školi (lokativ, gdje?) i u školu (akuzativ, kamo?), na stolu i na stol. Kod in, an i auf njemački dativ odgovara hrvatskom lokativu, a akuzativ akuzativu. Kod ostalih prijedloga hrvatski koristi i druge padeže (pod stolom, iza kuće, između nas), ali u njemačkom pravilo ostaje isto: wo? traži dativ, wohin? akuzativ (unter dem Tisch, unter den Tisch). Spajanja s članom: in dem postaje im, in das postaje ins, an dem postaje am, an das postaje ans. Zato je Wir gehen ins Kino (kamo?), ali Wir sind im Kino (gdje?).",
+          "U kontrastnom primjeru Wir fahren morgen zur Oma stoji prijedlog zu, koji uvijek traži dativ, iako se radi o kretanju (kamo?). Pravilo wo i wohin vrijedi samo za devet prijedloga ove lekcije. Prijedlozi zu, nach i aus ostaju uz dativ, a für, durch i um uz akuzativ, bez obzira na pitanje."
+        ],
+        "examples": [
+          {
+            "id": "a2-two-way-prepositions-1",
+            "text": "Das Buch liegt auf dem Tisch.",
+            "translation": "Knjiga je na stolu.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-2",
+            "text": "Ich lege das Buch auf den Tisch.",
+            "translation": "Stavljam knjigu na stol.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-3",
+            "text": "Wir gehen heute Abend ins Kino.",
+            "translation": "Večeras idemo u kino.",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-two-way-prepositions-4",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "Djeca se igraju u vrtu.",
+            "focus": "im",
+            "distractors": [
+              "ins",
+              "in den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-5",
+            "text": "Hängst du das Bild an die Wand?",
+            "translation": "Hoćeš li objesiti sliku na zid?",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-6",
+            "text": "Die Katze schläft unter dem Bett.",
+            "translation": "Mačka spava ispod kreveta.",
+            "focus": "dem",
+            "distractors": [
+              "das",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-7",
+            "text": "Wir fahren morgen zur Oma.",
+            "translation": "Sutra idemo baki.",
+            "focus": "zur",
+            "distractors": [
+              "zum",
+              "zu die"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "in",
+          "an",
+          "auf",
+          "unter",
+          "über",
+          "vor",
+          "hinter",
+          "neben",
+          "zwischen",
+          "wo",
+          "wohin"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Position verbs: stellen/stehen, legen/liegen, setzen/sitzen, hängen",
+      "lesson": {
+        "id": "a2-stellen-stehen",
+        "level": "a2",
+        "title": "Glagoli položaja: stellen i stehen, legen i liegen, setzen i sitzen, hängen",
+        "summary": "Parovi glagola razlikuju radnju (stellen, legen, setzen + akuzativ, wohin?) i stanje (stehen, liegen, sitzen + dativ, wo?). Hängen služi za oboje.",
+        "pattern": [
+          "stellen / legen / setzen / hängen + wohin? + Akkusativ",
+          "stehen / liegen / sitzen / hängen + wo? + Dativ"
+        ],
+        "body": [
+          "Njemački razlikuje kako nešto stoji: uspravno (stehen), položeno (liegen), sjedeći (sitzen) ili obješeno (hängen). Hrvatski često kaže samo staviti i biti, a njemački bira glagol prema položaju. Boca u hladnjaku stoji (steht), mobitel na stolu leži (liegt), slika na zidu visi (hängt).",
+          "Svaki položaj ima dva glagola. Glagol radnje kaže da netko nešto premješta: stellen (staviti uspravno), legen (položiti), setzen (posjesti), hängen (objesiti). Uz njih ide pitanje wohin? i akuzativ: Ich stelle die Flasche in den Kühlschrank. Glagol stanja kaže gdje nešto već jest: stehen, liegen, sitzen, hängen. Uz njih ide pitanje wo? i dativ: Die Flasche steht im Kühlschrank. Glagoli radnje su pravilni (stellte, gestellt), a glagoli stanja nepravilni (stand, gestanden). Za osobe se koristi sich setzen: Ana setzt sich auf den Stuhl, a zatim Ana sitzt auf dem Stuhl.",
+          "Tipična pogreška je pomiješati par: Ich liege das Handy auf den Tisch umjesto Ich lege das Handy auf den Tisch. Pomaže pravilo: glagoli radnje (legen, setzen, stellen) imaju objekt u akuzativu i uz prijedlog traže akuzativ (wohin?), a glagoli stanja (liegen, sitzen, stehen) nemaju objekt i uz prijedlog traže dativ (wo?). Uz to, liegen i sitzen imaju i, a legen i setzen e.",
+          "U kontrastnom primjeru Ich hänge die Lampe über den Tisch glagol hängen u prezentu ima isti oblik za radnju i za stanje. Razliku tada vidiš po objektu i po padežu: über den Tisch (akuzativ, kamo vješam?) i an der Wand (dativ, gdje visi?). U perfektu se razlikuju: ich habe gehängt (radnja) i es hat gehangen (stanje)."
+        ],
+        "examples": [
+          {
+            "id": "a2-stellen-stehen-1",
+            "text": "Ich stelle die Flasche in den Kühlschrank.",
+            "translation": "Stavljam bocu u hladnjak.",
+            "focus": "stelle",
+            "distractors": [
+              "stehe",
+              "steht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-2",
+            "text": "Die Flasche steht im Kühlschrank.",
+            "translation": "Boca je u hladnjaku.",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "stehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-3",
+            "text": "Leg das Handy bitte auf den Tisch!",
+            "translation": "Stavi mobitel na stol, molim te!",
+            "focus": "Leg",
+            "distractors": [
+              "Lieg",
+              "Liegt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-stellen-stehen-4",
+            "text": "Das Handy liegt auf dem Sofa.",
+            "translation": "Mobitel je na kauču.",
+            "focus": "liegt",
+            "distractors": [
+              "legt",
+              "liegen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-5",
+            "text": "Ana setzt sich auf den Stuhl.",
+            "translation": "Ana sjeda na stolicu.",
+            "focus": "setzt",
+            "distractors": [
+              "sitzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-6",
+            "text": "Luka sitzt am Fenster.",
+            "translation": "Luka sjedi kraj prozora.",
+            "focus": "sitzt",
+            "distractors": [
+              "setzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-7",
+            "text": "Das Bild hängt an der Wand.",
+            "translation": "Slika visi na zidu.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-8",
+            "text": "Ich hänge die Lampe über den Tisch.",
+            "translation": "Vješam svjetiljku iznad stola.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stellen",
+          "stehen",
+          "legen",
+          "liegen",
+          "setzen",
+          "sitzen",
+          "hängen"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Reflexive verbs with the accusative (sich freuen, sich waschen, sich interessieren)",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "Povratni glagoli: ich freue mich, du interessierst dich",
+        "summary": "Povratni glagoli imaju povratnu zamjenicu koja se mijenja po osobi: mich, dich, sich, uns, euch, sich. Hrvatski ima samo se, a njemački mijenja zamjenicu.",
+        "pattern": [
+          "ich freue mich · du freust dich · er/sie/es freut sich",
+          "wir freuen uns · ihr freut euch · sie/Sie freuen sich"
+        ],
+        "body": [
+          "Povratni glagol (reflexives Verb) ima zamjenicu koja se odnosi na subjekt: sich freuen (veseliti se), sich waschen (prati se), sich interessieren für (zanimati se za), sich treffen (naći se), sich beeilen (požuriti se), sich setzen (sjesti). U rječniku stoji sich, ali u rečenici se zamjenica mijenja po osobi: mich, dich, sich, uns, euch, sich. Hrvatski za sve osobe ima isti se (veselim se, veseliš se), pa je tipična pogreška hrvatskog govornika staviti sich uz svaku osobu: Ich freue sich. Sich ide samo uz treće lice (er, sie, es, sie u množini, ali i imenice kao Marko ili die Kinder) te uz uljudno Sie.",
+          "U glavnoj rečenici povratna zamjenica stoji odmah iza glagola: Ich freue mich auf das Wochenende. U pitanju i nakon inverzije stoji iza subjekta-zamjenice: Interessierst du dich für Fußball? Morgen treffen wir uns. Mnogi povratni glagoli imaju stalan prijedlog: sich freuen auf (radovati se nečemu što dolazi), sich interessieren für, sich erinnern an. Uči ih zajedno s prijedlogom.",
+          "U kontrastnom primjeru Die Kinder lachen über den Witz glagol lachen nije povratni, iako je hrvatski smijati se povratan. Takvih parova ima više: smijati se je lachen, bojati se je Angst haben, vratiti se je zurückkommen, igrati se je spielen. Obrnuto, neki glagoli su povratni samo u njemačkom: sich verspäten (zakasniti), sich bedanken (zahvaliti). Zato uz svaki glagol nauči ima li sich."
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Ich freue mich auf das Wochenende.",
+            "translation": "Veselim se vikendu.",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "Interessierst du dich für Fußball?",
+            "translation": "Zanima li te nogomet?",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Wir treffen uns um acht Uhr.",
+            "translation": "Nalazimo se u osam sati.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Marko wäscht sich jeden Morgen.",
+            "translation": "Marko se pere svako jutro.",
+            "focus": "sich",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Ihr müsst euch beeilen!",
+            "translation": "Morate požuriti!",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "Setz dich bitte!",
+            "translation": "Sjedni, molim te!",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Die Kinder lachen über den Witz.",
+            "translation": "Djeca se smiju šali.",
+            "focus": "lachen",
+            "distractors": [
+              "lachen sich",
+              "lacht",
+              "lachst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "freuen",
+          "waschen",
+          "interessieren",
+          "treffen",
+          "beeilen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Reflexive pronouns in the dative (Ich wasche mir die Hände.)",
+      "lesson": {
+        "id": "a2-reflexive-dative",
+        "level": "a2",
+        "title": "Povratna zamjenica u dativu: Ich wasche mir die Hände",
+        "summary": "Kad povratni glagol ima još jedan objekt u akuzativu, povratna zamjenica prelazi u dativ: ich wasche mich, ali ich wasche mir die Hände. Razlika je samo kod ich (mir) i du (dir).",
+        "pattern": [
+          "ich wasche mich → ich wasche mir die Hände",
+          "Dativ: mir, dir, sich, uns, euch, sich"
+        ],
+        "body": [
+          "Kad perem sebe, zamjenica je u akuzativu: Ich wasche mich. Kad perem dio tijela ili nešto radim za sebe, objekt u akuzativu je taj dio tijela ili ta stvar (die Hände, eine Jacke), a zamjenica prelazi u dativ: Ich wasche mir die Hände, Ich kaufe mir eine Jacke. Uz ove glagole ne mogu stajati dva objekta u akuzativu, pa sebe tada postaje dativ (sebi).",
+          "Povratne zamjenice u dativu su mir, dir, sich, uns, euch, sich. Od akuzativa se razlikuju samo kod ich (mich i mir) i du (dich i dir). Kod er, sie, es, wir, ihr, sie i Sie oblik je isti, pa tamo ne moraš paziti. Česti izrazi: sich die Zähne putzen, sich die Haare kämmen, sich etwas kaufen, sich etwas wünschen, sich etwas ansehen.",
+          "Hrvatski ovdje pomaže: kupujem si jaknu, želim si bicikl. Gdje hrvatski može reći si (sebi), njemački ima dativ. Pazi na dijelove tijela: hrvatski kaže perem ruke ili perem svoje ruke, a njemački uz dijelove tijela obično ne koristi posvojnu zamjenicu nego dativ i određeni član: Ich wasche mir die Hände. Ich wasche meine Hände nije pogrešno, ali je manje uobičajeno.",
+          "U kontrastnom primjeru Ich wasche mich jeden Abend nema drugog objekta, pa je povratna zamjenica u akuzativu (mich). Usporedi: Ich wasche mich (perem se) i Ich wasche mir die Hände (perem ruke)."
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-dative-1",
+            "text": "Ich wasche mir die Hände.",
+            "translation": "Perem ruke.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "meine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-2",
+            "text": "Putzt du dir die Zähne?",
+            "translation": "Pereš li zube?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-3",
+            "text": "Ich kaufe mir eine neue Jacke.",
+            "translation": "Kupujem si novu jaknu.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-4",
+            "text": "Kämm dir die Haare!",
+            "translation": "Počešljaj se!",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-5",
+            "text": "Ana wünscht sich ein Fahrrad.",
+            "translation": "Ana si želi bicikl.",
+            "focus": "sich",
+            "distractors": [
+              "sie",
+              "er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-6",
+            "text": "Wir sehen uns den Film an.",
+            "translation": "Gledamo film.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-7",
+            "text": "Ich wasche mich jeden Abend.",
+            "translation": "Perem se svaku večer.",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sich",
+          "waschen",
+          "putzen",
+          "kaufen",
+          "wünschen",
+          "ansehen"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Subordinate clauses with weil: the verb goes to the end",
+      "lesson": {
+        "id": "a2-weil",
+        "level": "a2",
+        "title": "Zavisna rečenica s weil: glagol ide na kraj",
+        "summary": "Weil (jer, zato što) uvodi zavisnu rečenicu u kojoj konjugirani glagol stoji na kraju: Ich bleibe zu Hause, weil ich krank bin.",
+        "pattern": [
+          "Hauptsatz, weil + Subjekt + ... + Verb (na kraju).",
+          "Weil + ... + Verb, Verb + Subjekt + ..."
+        ],
+        "body": [
+          "Veznik weil znači jer ili zato što i uvodi razlog. Nakon weil dolazi zavisna rečenica (Nebensatz), a u njoj konjugirani glagol ide na sam kraj: Ich bleibe zu Hause, weil ich krank bin. Zavisna rečenica uvijek se odvaja zarezom, pa kad weil dolazi iza glavne rečenice, ispred njega stoji zarez. Ako u zavisnoj rečenici ima više glagola, na kraju stoji konjugirani glagol, a ispred njega infinitiv ili particip: weil ich arbeiten muss, weil sie schlecht geschlafen hat. Razdvojni glagol se u zavisnoj rečenici ne razdvaja: weil er morgen anruft.",
+          "Zavisna rečenica može stajati i na početku. Tada cijela zavisna rečenica zauzima prvo mjesto, pa glagol glavne rečenice dolazi odmah iza zareza, a subjekt iza njega: Weil es regnet, nehmen wir den Bus. Tipična pogreška hrvatskog govornika je zadržati red riječi iz hrvatskog (jer sam bolestan) i reći weil ich bin krank. U govoru to ponekad čuješ, ali u standardnom jeziku i na ispitu je pogrešno.",
+          "U kontrastnom primjeru stoji denn, koji također znači jer, ali je veznik glavne rečenice. Nakon denn red riječi ostaje normalan, glagol je na drugom mjestu: Ich bleibe zu Hause, denn ich bin krank. Usporedi: weil ich krank bin (glagol na kraju) i denn ich bin krank (glagol drugi). Rečenica s denn ne može stajati na početku."
+        ],
+        "examples": [
+          {
+            "id": "a2-weil-1",
+            "text": "Ich bleibe zu Hause, weil ich krank bin.",
+            "translation": "Ostajem kod kuće jer sam bolesna.",
+            "focus": "weil",
+            "distractors": [
+              "denn",
+              "aber",
+              "und"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-2",
+            "text": "Marko lernt Deutsch, weil er in Wien arbeitet.",
+            "translation": "Marko uči njemački jer radi u Beču.",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-3",
+            "text": "Weil es regnet, nehmen wir den Bus.",
+            "translation": "Budući da pada kiša, idemo autobusom.",
+            "focus": "Weil",
+            "distractors": [
+              "Denn",
+              "Aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-4",
+            "text": "Ich komme nicht, weil ich arbeiten muss.",
+            "translation": "Ne dolazim jer moram raditi.",
+            "focus": "muss",
+            "distractors": [
+              "müssen",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-5",
+            "text": "Lena ist müde, weil sie schlecht geschlafen hat.",
+            "translation": "Lena je umorna jer je loše spavala.",
+            "focus": "hat",
+            "distractors": [
+              "ist",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "Ostajem kod kuće jer sam bolestan.",
+            "focus": "denn",
+            "distractors": [
+              "dass",
+              "ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "weil",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Subordinate clauses with dass",
+      "lesson": {
+        "id": "a2-dass",
+        "level": "a2",
+        "title": "Zavisna rečenica s dass",
+        "summary": "Dass (da) uvodi zavisnu rečenicu nakon glagola mišljenja i govorenja (glauben, wissen, sagen, hoffen). Konjugirani glagol ide na kraj: Ich weiß, dass du recht hast.",
+        "pattern": [
+          "glauben / wissen / sagen / hoffen, dass + ... + Verb (na kraju).",
+          "Es ist schön / wichtig, dass + ... + Verb."
+        ],
+        "body": [
+          "Veznik dass odgovara hrvatskom da u rečenicama kao Mislim da dolazi. Dolazi nakon glagola kao glauben (vjerovati, misliti), denken (misliti), wissen (znati), sagen (reći), hoffen (nadati se), finden (smatrati) i nakon izraza kao Es ist schön, dass ... ili Es ist wichtig, dass ... Kao kod weil, ispred dass stoji zarez, a konjugirani glagol ide na kraj: Ich glaube, dass Luka heute kommt.",
+          "Pazi: hrvatski da ima više uloga, pa ne odgovara uvijek veznik dass. Da kao odgovor je ja. Kod möchten i wollen, kad je subjekt u obje rečenice isti, njemački, kao i hrvatski (Želim doći), ne koristi dass nego infinitiv: Ich möchte kommen, a ne Ich möchte, dass ich komme. Kad su subjekti različiti, ide dass: Ich möchte, dass du kommst (Želim da dođeš). Tipična pogreška je zadržati hrvatski red riječi: dass du hast recht. Glagol ide na kraj: dass du recht hast.",
+          "U kontrastnom primjeru Ich weiß das nicht stoji das s jednim s, koje je zamjenica (to) ili član, a ne veznik. Dass s dva s je samo veznik i iza njega uvijek dolazi cijela zavisna rečenica. Provjera: ako možeš reći dieses ili welches, piše se das. Usporedi Ich weiß das (to znam) i Ich weiß, dass er kommt (znam da dolazi)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dass-1",
+            "text": "Ich glaube, dass Luka heute kommt.",
+            "translation": "Mislim da Luka danas dolazi.",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dass-2",
+            "text": "Ich weiß, dass du recht hast.",
+            "translation": "Znam da si u pravu.",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-3",
+            "text": "Es ist schön, dass ihr da seid.",
+            "translation": "Lijepo je što ste tu.",
+            "focus": "seid",
+            "distractors": [
+              "seit",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-4",
+            "text": "Petra sagt, dass sie keine Zeit hat.",
+            "translation": "Petra kaže da nema vremena.",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-5",
+            "text": "Wir hoffen, dass das Wetter gut wird.",
+            "translation": "Nadamo se da će vrijeme biti lijepo.",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-6",
+            "text": "Ich weiß das nicht.",
+            "translation": "To ne znam.",
+            "focus": "das",
+            "distractors": [
+              "dass",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dass",
+          "glauben",
+          "wissen",
+          "hoffen",
+          "sagen"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "wenn for conditions and repeated events",
+      "lesson": {
+        "id": "a2-wenn",
+        "level": "a2",
+        "title": "Wenn: uvjet i radnje koje se ponavljaju",
+        "summary": "Wenn znači ako (uvjet) ili kad, kad god (radnja koja se ponavlja). Uvodi zavisnu rečenicu, pa glagol ide na kraj: Wenn ich Zeit habe, rufe ich dich an.",
+        "pattern": [
+          "Wenn + ... + Verb, Verb + Subjekt + ...",
+          "Hauptsatz, wenn + ... + Verb."
+        ],
+        "body": [
+          "Wenn ima dva glavna značenja. Prvo je uvjet, hrvatski ako: Wenn ich Zeit habe, rufe ich dich an (Ako budem imala vremena, nazvat ću te). Drugo je radnja koja se ponavlja ili uvijek vrijedi, hrvatski kad ili kad god: Immer wenn ich müde bin, trinke ich Kaffee. Uz wenn se u njemačkom za budućnost obično koristi prezent, a hrvatski često koristi futur II (budem imao, budem imala): wenn ich Zeit habe znači ako budem imao ili imala vremena.",
+          "Wenn uvodi zavisnu rečenicu, pa konjugirani glagol ide na kraj: wenn du Fragen hast. Kad rečenica s wenn stoji na početku, glavna rečenica počinje glagolom: Wenn es regnet, bleiben wir zu Hause. Tipična pogreška je reći wir bleiben iza zareza, jer hrvatski ondje ima normalan red (ostajemo kod kuće). U njemačkom cijela zavisna rečenica zauzima prvo mjesto, pa glagol mora doći odmah iza nje. Za jedan događaj u prošlosti ne koristi se wenn nego als, što ćeš učiti na razini B1.",
+          "U kontrastnom primjeru Wann beginnt der Kurs? stoji upitna riječ wann (kada?), kojom se pita za vrijeme. Hrvatski kad pokriva oba značenja, a njemački ih razlikuje: wann je pitanje (i u neizravnom pitanju: Ich weiß nicht, wann er kommt), a wenn je veznik uvjeta ili ponavljanja."
+        ],
+        "examples": [
+          {
+            "id": "a2-wenn-1",
+            "text": "Wenn ich Zeit habe, rufe ich dich an.",
+            "translation": "Ako budem imala vremena, nazvat ću te.",
+            "focus": "Wenn",
+            "distractors": [
+              "Wann",
+              "Als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-2",
+            "text": "Wenn es regnet, bleiben wir zu Hause.",
+            "translation": "Kad pada kiša, ostajemo kod kuće.",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleibt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-3",
+            "text": "Du kannst mich anrufen, wenn du Fragen hast.",
+            "translation": "Možeš me nazvati ako imaš pitanja.",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-4",
+            "text": "Immer wenn ich müde bin, trinke ich Kaffee.",
+            "translation": "Kad god sam umoran, pijem kavu.",
+            "focus": "wenn",
+            "distractors": [
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-5",
+            "text": "Wenn das Wetter schön ist, gehen wir schwimmen.",
+            "translation": "Ako bude lijepo vrijeme, idemo plivati.",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "Kada počinje tečaj?",
+            "focus": "Wann",
+            "distractors": [
+              "Wenn",
+              "Als"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wenn",
+          "wann"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Indirect questions with ob and question words (Weißt du, ob/wo ...)",
+      "lesson": {
+        "id": "a2-indirect-questions",
+        "level": "a2",
+        "title": "Neizravna pitanja s ob i upitnim riječima",
+        "summary": "Neizravno pitanje uvodi upitna riječ (wo, wann, warum, wie viel) ili ob (li) za pitanja da ili ne. Glagol ide na kraj: Weißt du, wo Marko wohnt?",
+        "pattern": [
+          "Weißt du / Ich weiß nicht, + W-Wort + ... + Verb (na kraju).",
+          "Weißt du, ob + ... + Verb (na kraju)?"
+        ],
+        "body": [
+          "Neizravno pitanje je pitanje umetnuto u drugu rečenicu, često da bi pitanje bilo uljudnije: Kannst du mir sagen, wann der Zug kommt? ili nakon Ich weiß nicht, Ich frage mich. Ako izravno pitanje ima upitnu riječ (wo, wann, warum, wie, wie viel, wer, was), ista riječ uvodi neizravno pitanje. Ako je izravno pitanje pitanje da ili ne (Ist der Supermarkt offen?), neizravno pitanje uvodi ob, što odgovara hrvatskom li (je li, ima li): Weißt du, ob der Supermarkt heute offen ist?",
+          "Neizravno pitanje je zavisna rečenica, pa konjugirani glagol ide na kraj, a ispred upitne riječi ili ob stoji zarez: Ich weiß nicht, wo Marko wohnt. Razdvojni glagol ostaje spojen: warum sie nicht anruft. Znak na kraju ovisi o glavnoj rečenici: iza Weißt du ... stoji upitnik, a iza Ich weiß nicht ... točka.",
+          "Tipične pogreške hrvatskog govornika: zadržati red riječi izravnog pitanja (Ich weiß nicht, wo wohnt Marko) i staviti wenn umjesto ob (po uzoru na engleski if ili hrvatski ako). Za pitanje da ili ne u neizravnom pitanju uvijek ide ob. U kontrastnom primjeru Wo wohnt Marko? je izravno pitanje: glagol stoji iza upitne riječi, na drugom mjestu. Usporedi Wo wohnt Marko? i Ich weiß nicht, wo Marko wohnt."
+        ],
+        "examples": [
+          {
+            "id": "a2-indirect-questions-1",
+            "text": "Weißt du, ob der Supermarkt heute offen ist?",
+            "translation": "Znaš li je li supermarket danas otvoren?",
+            "focus": "ob",
+            "distractors": [
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-indirect-questions-2",
+            "text": "Ich weiß nicht, wo Marko wohnt.",
+            "translation": "Ne znam gdje Marko živi.",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-3",
+            "text": "Kannst du mir sagen, wann der Zug kommt?",
+            "translation": "Možeš li mi reći kada dolazi vlak?",
+            "focus": "kommt",
+            "distractors": [
+              "kommen",
+              "kommst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-4",
+            "text": "Ich frage mich, warum sie nicht anruft.",
+            "translation": "Pitam se zašto ne zove.",
+            "focus": "anruft",
+            "distractors": [
+              "ruft an",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-5",
+            "text": "Wissen Sie, wie viel das kostet?",
+            "translation": "Znate li koliko to košta?",
+            "focus": "kostet",
+            "distractors": [
+              "kosten",
+              "kostest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-6",
+            "text": "Wo wohnt Marko?",
+            "translation": "Gdje živi Marko?",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ob",
+          "wo",
+          "wann",
+          "warum",
+          "wie",
+          "wissen"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Comparative and superlative (schneller, am schnellsten; gut, besser, am besten)",
+      "lesson": {
+        "id": "a2-comparative",
+        "level": "a2",
+        "title": "Komparativ i superlativ: schneller, am schnellsten",
+        "summary": "Komparativ se gradi nastavkom -er (schneller), superlativ s am ... -sten (am schnellsten). Kratki pridjevi često dobivaju preglas (alt, älter), a neki su nepravilni (gut, besser, am besten).",
+        "pattern": [
+          "schnell → schneller → am schnellsten",
+          "alt → älter → am ältesten · gut → besser → am besten · viel → mehr → am meisten"
+        ],
+        "body": [
+          "Komparativ dobiješ tako da pridjevu dodaš -er: schnell, schneller (brži), billig, billiger (jeftiniji). Superlativ bez imenice (iza glagola) ima oblik am ... -sten: am schnellsten (najbrže), am billigsten. Ako pridjev završava na -t, -d, -s, -z ili -ß, umeće se e: alt, am ältesten, heiß, am heißesten. Iznimka je groß, am größten. Mnogi kratki pridjevi dobivaju preglas: alt, älter, lang, länger, groß, größer, jung, jünger, warm, wärmer.",
+          "Nepravilne oblike nauči napamet: gut, besser, am besten (dobar, bolji, najbolji), viel, mehr, am meisten, gern, lieber, am liebsten, hoch, höher, am höchsten. Gern i lieber služe za ono što radiš rado: Ich trinke lieber Tee als Kaffee (radije pijem čaj nego kavu). Uz komparativ ide als za usporedbu, o čemu govori sljedeća lekcija.",
+          "U kontrastnom primjeru Ich habe mehr Zeit als du stoji mehr, komparativ od viel, koji služi samo za količinu (više vremena, više novca). Tipična pogreška je napraviti komparativ pridjeva s mehr, po uzoru na engleski more: mehr schnell. U njemačkom se i dugi pridjevi grade nastavkom: interessanter, komplizierter. Hrvatski komparativ ima nastavke (brži, stariji), pa je princip isti."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparative-1",
+            "text": "Der Zug ist schneller als der Bus.",
+            "translation": "Vlak je brži od autobusa.",
+            "focus": "schneller",
+            "distractors": [
+              "schnell",
+              "am schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-2",
+            "text": "Im Sommer sind die Tage länger.",
+            "translation": "Ljeti su dani dulji.",
+            "focus": "länger",
+            "distractors": [
+              "langer",
+              "länge"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-3",
+            "text": "Meine Schwester ist älter als ich.",
+            "translation": "Moja sestra je starija od mene.",
+            "focus": "älter",
+            "distractors": [
+              "alter",
+              "älteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-4",
+            "text": "Mein Bruder läuft am schnellsten.",
+            "translation": "Moj brat trči najbrže.",
+            "focus": "am schnellsten",
+            "distractors": [
+              "am schnellste",
+              "schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-5",
+            "text": "Ich trinke lieber Tee als Kaffee.",
+            "translation": "Radije pijem čaj nego kavu.",
+            "focus": "lieber",
+            "distractors": [
+              "gerner",
+              "mehr gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-6",
+            "text": "Das Essen hier ist besser als zu Hause.",
+            "translation": "Hrana je ovdje bolja nego kod kuće.",
+            "focus": "besser",
+            "distractors": [
+              "guter",
+              "am besten",
+              "güter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-7",
+            "text": "Ich habe mehr Zeit als du.",
+            "translation": "Imam više vremena od tebe.",
+            "focus": "mehr",
+            "distractors": [
+              "viel",
+              "vieler"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gut",
+          "besser",
+          "viel",
+          "mehr",
+          "gern",
+          "lieber"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Comparisons with als and so ... wie",
+      "lesson": {
+        "id": "a2-als-wie",
+        "level": "a2",
+        "title": "Usporedba: als i so ... wie",
+        "summary": "Nakon komparativa ide als (od, nego): größer als ich. Za jednakost se koristi so ... wie (jednako ... kao): so alt wie Ivana. Nicht so ... wie izražava manju mjeru.",
+        "pattern": [
+          "Komparativ + als: größer als, besser als",
+          "(nicht) so / genauso + Adjektiv + wie"
+        ],
+        "body": [
+          "Kad su dvije stvari različite, uz komparativ dolazi als: Mein Bruder ist größer als ich (Brat mi je viši od mene). Hrvatski ovdje ima od s genitivom ili nego, a njemački uvijek als, nakon kojeg dolazi isti padež kao u prvom dijelu, najčešće nominativ: größer als ich, a ne als mich. Kad su dvije stvari jednake, koristi se so ... wie (jednako ... kao, kao): Ana ist so alt wie Ivana. Genauso ... wie naglašava potpunu jednakost: genauso gut wie.",
+          "Nicht so ... wie znači da nešto tu osobinu ima u manjoj mjeri: Der Kaffee ist nicht so gut wie gestern (Kava nije tako dobra kao jučer). Pazi na redoslijed: so stoji ispred pridjeva, a wie iza njega. U opuštenom govoru ponekad čuješ größer wie, ali u standardnom njemačkom nakon komparativa ide samo als.",
+          "Kontrastni primjer Ana ist so alt wie Ivana pokazuje usporedbu jednakosti. Pravilo za pamćenje: komparativ (-er) traži als, a osnovni oblik pridjeva uz so ili genauso traži wie. Usporedi älter als Ivana (starija od Ivane) i so alt wie Ivana (jednako stara kao Ivana)."
+        ],
+        "examples": [
+          {
+            "id": "a2-als-wie-1",
+            "text": "Mein Bruder ist größer als ich.",
+            "translation": "Brat mi je viši od mene.",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-2",
+            "text": "Ana ist so alt wie Ivana.",
+            "translation": "Ana je jednako stara kao Ivana.",
+            "focus": "wie",
+            "distractors": [
+              "als",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-3",
+            "text": "Der Kaffee ist nicht so gut wie gestern.",
+            "translation": "Kava nije tako dobra kao jučer.",
+            "focus": "so",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-4",
+            "text": "Heute ist es kälter als gestern.",
+            "translation": "Danas je hladnije nego jučer.",
+            "focus": "kälter",
+            "distractors": [
+              "kalt",
+              "kälteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-als-wie-5",
+            "text": "Die Prüfung war leichter als der Test.",
+            "translation": "Ispit je bio lakši od testa.",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-6",
+            "text": "Luka spricht genauso gut Deutsch wie Petra.",
+            "translation": "Luka govori njemački jednako dobro kao Petra.",
+            "focus": "genauso",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "als",
+          "wie",
+          "so",
+          "genauso"
+        ]
+      }
+    }
+  ]
+}

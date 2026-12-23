@@ -88,6 +88,9 @@ interface SheetRef {
 	focusField(which: 'password' | 'code'): Promise<void>;
 }
 
+/**
+ * The admin confirm sheet (#367): confirms a destructive action, with re-authentication when the server asks for it.
+ */
 export class AdminConfirm {
 	open = $state(false);
 	action = $state<AdminAction | null>(null);

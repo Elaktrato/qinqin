@@ -1,12 +1,15 @@
 <script lang="ts">
 	// "Check my understanding" at the end of a chapter (#235, docs/contracts/comprehension/): up to five questions
-	// about the chapter, written by the learner's own AI provider at their level, in the text's language with English
-	// on tap. A choice question is graded on the device, a short answer by the AI with a short, kind explanation and
-	// the passage that answers it. Only the chapter's text is sent; nothing is stored.
+	// about the chapter, written by the learner's own AI provider at their level, in the text's language with a
+	// translation on tap, in the journal's explanation language of the workspace (English until the learner picks one).
+	// A choice question is graded on the device, a short answer by the AI with a short, kind explanation (in that
+	// language too) and the passage that answers it. Only the chapter's text is sent; nothing is stored.
 	//
-	// API: <ComprehensionCheck language text />
+	// API: <ComprehensionCheck language text textLang workspaceId />
 	import { tick } from 'svelte';
 	import { getAiStatus } from '#lib/api/ai.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		askQuestions,
@@ -15,27 +18,37 @@
 		type ComprehensionVerdict
 	} from '#lib/api/comprehension.ts';
 	import { EXAMPLE_LEVELS, type ExampleLevel } from '#lib/api/examples.ts';
+	import { getJournalSettings } from '#lib/features/journal/store.ts';
 	import { levelLabel } from '#lib/entry/examples/examples.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { glossLang } from '#lib/i18n/lang.ts';
 	import { Button, Field, Select } from '#lib/ui/index.ts';
 	import { MAX_ANSWER, choiceRight, scoreOf } from './comprehension';
 
-	let { language, text, textLang }: { language: string; text: string; textLang: string } = $props();
+	let {
+		language,
+		text,
+		textLang,
+		workspaceId
+	}: { language: string; text: string; textLang: string; workspaceId: number | null } = $props();
 
 	/** Whether the learner can use their AI key here: the section shows only then (nothing happens without a key). */
+	const session = useSession();
 	let available = $state(false);
+	// The learner's AI switch (Settings → Features): off, the check is not offered at all.
+	const ai = $derived(aiOn(session.features.list));
 	let level = $state<ExampleLevel>('beginner');
+	/** The explanation language the questions were asked in: their translations and the verdicts are written in it. */
+	let explanationLang = $state('en');
 	let set = $state<ComprehensionSet | null>(null);
 	let busy = $state(false);
 	let error = $state('');
-	/** Per question: the option picked (choice), the answer written and the verdict (short), English shown. */
+	/** Per question: the option picked (choice), the answer written and the verdict (short), translation shown. */
 	let picked = $state<(number | null)[]>([]);
 	let written = $state<string[]>([]);
 	let verdicts = $state<(ComprehensionVerdict | null)[]>([]);
 	let judging = $state<boolean[]>([]);
 	let judgeErrors = $state<string[]>([]);
-	let english = $state<boolean[]>([]);
+	let shown = $state<boolean[]>([]);
 	/** Where focus goes when the view swaps (the focused button goes away): the questions, the Ask button. */
 	let questionsList = $state<HTMLElement>();
 	let askButton = $state<HTMLElement>();
@@ -61,18 +74,28 @@
 		);
 	});
 
+	/** The workspace's journal explanation language, read when the learner asks (English without one or on failure). */
+	async function explanationLanguageNow(): Promise<string> {
+		if (workspaceId === null) return 'en';
+		return getJournalSettings(workspaceId).then(
+			(s) => s.explanationLanguage,
+			() => 'en'
+		);
+	}
+
 	async function ask(): Promise<void> {
 		busy = true;
 		error = '';
 		try {
-			const s = await askQuestions(language, level, text);
+			explanationLang = await explanationLanguageNow();
+			const s = await askQuestions(language, level, text, explanationLang);
 			const n = s.questions.length;
 			picked = Array(n).fill(null);
 			written = Array(n).fill('');
 			verdicts = Array(n).fill(null);
 			judging = Array(n).fill(false);
 			judgeErrors = Array(n).fill('');
-			english = Array(n).fill(false);
+			shown = Array(n).fill(false);
 			set = s;
 			await tick();
 			questionsList?.focus();
@@ -88,7 +111,7 @@
 		judging[i] = true;
 		judgeErrors[i] = '';
 		try {
-			verdicts[i] = await judgeAnswer(language, text, set.questions[i], written[i]);
+			verdicts[i] = await judgeAnswer(language, text, set.questions[i], written[i], explanationLang);
 			await tick();
 			section?.querySelector<HTMLElement>(`#comprehension-status-${i}`)?.focus(); // the Check button is gone
 		} catch (err) {
@@ -105,7 +128,7 @@
 	}
 </script>
 
-{#if available}<section class="comprehension" aria-labelledby="comprehension-title" bind:this={section}>
+{#if available && ai}<section class="comprehension" aria-labelledby="comprehension-title" bind:this={section}>
 		<h3 id="comprehension-title">{t('reader.comprehension.title')}</h3>
 		{#if set === null}
 			<p class="hint">{t('reader.comprehension.intro')}</p>
@@ -131,14 +154,14 @@
 							<button
 								type="button"
 								class="link"
-								aria-expanded={english[i]}
-								onclick={() => (english[i] = !english[i])}
+								aria-expanded={shown[i]}
+								onclick={() => (shown[i] = !shown[i])}
 							>
-								{english[i]
-									? t('reader.comprehension.hideEnglish')
-									: t('reader.comprehension.showEnglish')}
+								{shown[i]
+									? t('reader.comprehension.hideTranslation')
+									: t('reader.comprehension.showTranslation')}
 							</button>
-							{#if english[i]}<p class="translation" lang={glossLang(undefined)}>{q.translation}</p>{/if}
+							{#if shown[i]}<p class="translation" lang={explanationLang}>{q.translation}</p>{/if}
 						{/if}
 						{#if q.kind === 'choice'}
 							<div class="options" role="group" aria-label={t('reader.comprehension.options')}>
@@ -188,7 +211,7 @@
 									{verdicts[i]?.correct
 										? t('reader.comprehension.right')
 										: t('reader.comprehension.notQuite')}
-									<span lang={glossLang(undefined)}>{verdicts[i]?.explanation}</span>
+									<span lang={explanationLang}>{verdicts[i]?.explanation}</span>
 								{/if}
 							</p>
 							{#if verdicts[i]?.quote}<blockquote lang={textLang}>{verdicts[i]?.quote}</blockquote>{/if}

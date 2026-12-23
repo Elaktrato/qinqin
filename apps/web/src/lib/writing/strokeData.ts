@@ -4,6 +4,7 @@
  * the URL is computed rather than shipped as a map. It is not in the web bundle.
  */
 import type { StrokeCache } from '#lib/context/caches.ts';
+import { apiUrl } from '#lib/api/origin.ts';
 
 /**
  * usableLang is the language code the route accepts (two or three lower-case letters), else null: a profile
@@ -38,6 +39,10 @@ export type StrokeResult =
 // One promise per character and language; ok and missing results are cached so a known
 // character is not refetched on every render. Transient errors are not.
 
+/**
+ * A character's stroke data, one request per character and language; found and missing results are cached, transient
+ * errors are not.
+ */
 export function fetchStrokeData(
 	cache: StrokeCache,
 	ch: string,
@@ -50,7 +55,7 @@ export function fetchStrokeData(
 	const pending = (async (): Promise<StrokeResult> => {
 		let response: Response;
 		try {
-			response = await fetchFn(strokeUrl(ch, lang));
+			response = await fetchFn(apiUrl(strokeUrl(ch, lang)));
 		} catch {
 			return { kind: 'error', unreachable: true };
 		}
@@ -69,6 +74,7 @@ export function fetchStrokeData(
 	return pending;
 }
 
+/** A character's stroke data; null when it is missing or could not be fetched. */
 export async function loadStrokeData(
 	cache: StrokeCache,
 	ch: string,

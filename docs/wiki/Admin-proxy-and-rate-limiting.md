@@ -64,7 +64,7 @@ location / {
 - **The service worker** is served from `/` with scope `/` and `Cache-Control: no-cache`; do not cache it. It needs https (or `localhost`).
 - **Uploads** (backups, photos, packs) use the limits above; the WebView sends them like a browser.
 - **No WebSocket** is used.
-- **Plain http on a home network** works for the app (with a warning on its first screen) but there is no service worker, so no offline start.
+- **Plain http on a home network** works for the app (with a warning on its first screen). There the app runs the web app built into it, which keeps its files and the learner's cards offline, and calls your server's API from an address of its own under `http://*.localhost` with a session token instead of the cookie (#456). The server answers those calls with CORS as long as `QINQIN_APP_ORIGINS` allows them (the default does; `none` turns it off, and the app then falls back to the server's own web app, online only). See [Plain-http servers: the built-in web app](Android#plain-http-servers-the-built-in-web-app).
 
 ## Security headers
 
@@ -84,7 +84,7 @@ Let them pass unchanged and do not add a second copy of any of them:
   proxy forwards (behind a TLS proxy qinqin itself sees plain HTTP). Without it, or with an `http://` address, no
   HSTS is sent, so a plain-HTTP home server keeps working. It covers this host only (no `includeSubDomains`); once a
   browser has seen it, that browser uses HTTPS for the host for a year.
-- **CORS** stays closed except for the browser add-on's origins ([Browser add-on](Browser-Add-on)).
+- **CORS** stays closed except for the browser add-on's origins (`QINQIN_EXTENSION_ORIGINS`, [Browser add-on](Browser-Add-on)) and the Android app's built-in web app on plain-http servers (`QINQIN_APP_ORIGINS`, without credentials; [Environment variables](Admin-environment-variables)).
 
 ## Trusted proxies and client addresses
 
@@ -136,12 +136,14 @@ All in memory unless noted, per user unless noted.
 | Restore uploads | 5 an hour |
 | Server backup | 1 a minute, one at a time |
 | Personal access tokens | 120 requests at once, then one every half second, shared by all of a user's tokens; creating tokens 10, then one every 6 minutes |
-| AI provider calls | 30 per rolling hour across all providers, one in flight (stored in the database) |
+| AI provider calls | 30 per rolling hour across all providers, one in flight (stored in the database); AI voice clips 200 an hour and transcriptions (**Check if it was understood**, #430) 120 an hour, each its own count; calls with the server's AI key also count against its monthly budgets ([AI provided by the server](Admin-AI-and-OCR#ai-provided-by-the-server)) |
+| Natural voice | 120 new clips and 1,200 requests an hour, one request in flight, at most 16 waiting for 15 s each ([the natural voice](Admin-data-packs#server-admin--natural-voice)) |
 | Journal photos | 30 uploads an hour, 10 pending; offline reads 60 an hour |
 | Client error reports (`POST /api/client-errors`, #490) | 20 an hour per account (429 `rate_limited` with `Retry-After`); the app sends at most 5 a page load |
+| Problem reports (`POST /api/problem-reports`) | 5 an hour per account (429 `rate_limited` with `Retry-After`); 20 waiting as new per person. Wrong reader keys spend the sign-in budget of the client address |
 | Data package downloads | 2 at a time (429 `download_busy`, `Retry-After: 5`) |
 | Staged pack uploads (admin) | 3 at a time for the server |
-| Dictionary lookups and tap segmentation (`GET /api/lookup`, `GET /api/segment/at`, public) | 300 at once per client address, then 20 a second (429 `rate_limited` with `Retry-After`) |
+| Dictionary lookups and tap segmentation (`GET /api/lookup`, `GET /api/segment/at`, per address even when signed in) | 300 at once per client address, then 20 a second (429 `rate_limited` with `Retry-After`) |
 | Text segmentation (`POST /api/segment`) | 6 at a time per user (429 `rate_limited`, `Retry-After: 1`); each request also has a fixed work budget, after which the rest of the text is matched without deinflection |
 
 Request body limits per route are on [API reference](API-Reference#request-body-limits).

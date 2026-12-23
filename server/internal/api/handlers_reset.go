@@ -66,7 +66,9 @@ func (s *authAPI) handleAdminResetLink(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// handleResetCheck serves POST /api/auth/reset/check {token}.
+// handleResetCheck serves POST /api/auth/reset/check {token}: whether a password reset link is
+// still valid, answering the account's username and when the link expires; throttled like the other
+// reset routes.
 func (s *authAPI) handleResetCheck(w http.ResponseWriter, r *http.Request) {
 	if !s.resetThrottle(w, r) {
 		return
@@ -153,7 +155,7 @@ func (s *authAPI) handleReset(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		token := ""
-		if !plan.challenge() && plan.kind != "changed" {
+		if !plan.challenge() && plan.kind != auth.PlanChanged {
 			if token, err = s.newSession(r.Context(), u, auth.LoginOptions{Device: device, Level: plan.sessionPlan().Level}); err != nil {
 				writeInternal(w, r, err)
 				return

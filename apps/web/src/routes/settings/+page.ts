@@ -34,6 +34,7 @@ const screens = {
 			import('#lib/settings/HintSettings.svelte'),
 			import('#lib/settings/FeedbackSettings.svelte'),
 			import('#lib/settings/DictationSettings.svelte'),
+			import('#lib/settings/WritingSettings.svelte'),
 			import('#lib/settings/ConjugationSettings.svelte'),
 			import('#lib/starter/StarterSettings.svelte')
 		]),
@@ -41,6 +42,7 @@ const screens = {
 		Promise.all([
 			import('#lib/settings/ScriptSettings.svelte'),
 			import('#lib/settings/RomanisationSettings.svelte'),
+			import('#lib/settings/IpaCardsSettings.svelte'),
 			import('#lib/settings/ToneSettings.svelte')
 		]),
 	aids: () => import('#lib/settings/VisualAidsSettings.svelte'),
@@ -61,7 +63,8 @@ const screens = {
 	dictionary: () => import('#lib/settings/DictionaryDetail.svelte'),
 	'dictionary-add': () => import('#lib/settings/DictionaryAdd.svelte'),
 	admin: () => import('#lib/settings/AdminSettings.svelte'),
-	about: () => import('#lib/settings/SettingsAbout.svelte')
+	about: () => import('#lib/settings/SettingsAbout.svelte'),
+	report: () => import('#lib/problems/ReportProblem.svelte')
 } satisfies Record<SettingsScreen, () => Promise<unknown>>;
 
 type Screens = typeof screens;

@@ -9,6 +9,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/mail"
+	"qinqin/internal/periodic"
 )
 
 // Sender sends the policy's mails; *mail.Service is one.
@@ -65,9 +66,7 @@ func (r *Runner) Run(ctx context.Context) {
 	if every <= 0 {
 		every = DefaultEvery
 	}
-	t := time.NewTicker(every)
-	defer t.Stop()
-	for {
+	periodic.Job{Name: "inactivity: run", Every: every, Logf: r.logf, Pass: func(ctx context.Context) {
 		res, err := r.Tick(ctx)
 		switch {
 		case err != nil && ctx.Err() == nil:
@@ -75,12 +74,7 @@ func (r *Runner) Run(ctx context.Context) {
 		case res != Result{}:
 			r.logf("inactivity: warned %d, notified %d, disabled %d, deleted %d, cleared %d", res.Warned, res.Notified, res.Disabled, res.Deleted, res.Cleared)
 		}
-		select {
-		case <-ctx.Done():
-			return
-		case <-t.C:
-		}
-	}
+	}}.Run(ctx)
 }
 
 var errNotDue = errors.New("inactivity: no longer due")

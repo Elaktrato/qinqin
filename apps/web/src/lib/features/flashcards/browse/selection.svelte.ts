@@ -1,6 +1,7 @@
 // The card browser's selection (#305): select mode, the chosen card ids and the anchor of a range (shift-click).
 import type { BrowseRow } from './browseRows';
 
+/** Which card browser rows are selected, with range selection from an anchor. */
 export class BrowseSelection {
 	/** Select mode: rows show their checkboxes (a long press on a phone turns it on). */
 	selecting = $state(false);

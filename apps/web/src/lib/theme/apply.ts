@@ -125,6 +125,7 @@ function deviceStorage(): Storage | null {
 	}
 }
 
+/** Keeps the last painted tokens on the device so the next start paints them at once; a storage failure is ignored. */
 export function saveLastTokens(last: LastTokens, storage: Storage | null = deviceStorage()): void {
 	try {
 		storage?.setItem(LAST_TOKENS_KEY, JSON.stringify(last));
@@ -168,6 +169,7 @@ export function loadLastTokens(storage: Storage | null = deviceStorage()): LastT
 	return o as unknown as LastTokens;
 }
 
+/** Whether the device prefers a dark colour scheme; false when it cannot be read. */
 export function prefersDarkScheme(): boolean {
 	try {
 		return typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;

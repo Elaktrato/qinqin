@@ -19,13 +19,15 @@ import {
 	clearToken,
 	getLegacyToken,
 	getToken,
-	setSessionKey
+	setSessionKey,
+	setToken
 } from '#lib/api/client.ts';
+import { isBundled } from '#lib/api/origin.ts';
 import type { AppDeps } from '#lib/context/deps.ts';
 import type { SessionEndReason } from '#lib/context/session.svelte.ts';
 
 /** Why a session may not use the whole app yet; null for a full session. */
-export type Restriction = 'password_change' | 'mfa_enrollment';
+export type Restriction = 'password_change' | 'mfa_enrollment' | 'terms_acceptance';
 
 /** What registering led to: an account (signed in), or a sign-up waiting for approval (#321). */
 export type RegisterResult = { kind: 'created'; user: User } | { kind: 'pending' };
@@ -72,6 +74,7 @@ export type AuthListener = (state: AuthState, reason: SessionEndReason | undefin
 
 const SIGNED_OUT: AuthState = { token: null, user: null };
 
+/** The tab's auth state (record 0009): the session key and its user. */
 export class Auth {
 	readonly #deps: AuthDeps;
 	readonly #listener: AuthListener;
@@ -162,7 +165,8 @@ export class Auth {
 	 */
 	async restore(): Promise<boolean> {
 		const saved = this.#deps.saved;
-		if (saved == null || getLegacyToken() !== null) return false;
+		// A legacy token is about to move to the cookie; the bundled web app's bearer (#456) is its session.
+		if (saved == null || (getLegacyToken() !== null && !isBundled())) return false;
 		const stored = getToken();
 		if (!stored || this.#state.user !== null) return false;
 		const me = await saved.read<User>('/api/auth/me');
@@ -178,7 +182,8 @@ export class Auth {
 	 */
 	async loadMe(known?: string): Promise<User | null> {
 		// A bearer token of an earlier version moves to the cookie first (#377).
-		if (known === undefined && getLegacyToken() !== null) await this.#moveToCookie();
+		// The bundled web app (#456) keeps its bearer: no cookie reaches its server cross-origin.
+		if (known === undefined && getLegacyToken() !== null && !isBundled()) await this.#moveToCookie();
 		// A session the caller just received wins over storage, which may be blocked.
 		const stored = known ?? getToken();
 		if (!stored) {
@@ -196,7 +201,7 @@ export class Auth {
 		// another user (record 0009).
 		if (known === undefined && this.#state.user === null) this.set({ token: stored, user: null });
 
-		const me = await this.#deps.api<User>('/api/auth/me');
+		const me = await this.#deps.api<User, 'GET /api/auth/me'>('/api/auth/me');
 		this.set({ token: stored, user: me });
 		this.#followAccountLanguage(me);
 		// Offline copies of any other credential (another user on this device, an
@@ -218,7 +223,10 @@ export class Auth {
 	 */
 	async signIn(username: string, password: string): Promise<SignInResult> {
 		return this.#settle(
-			await this.#deps.api<LoginBody>('/api/auth/login', { method: 'POST', body: { username, password } })
+			await this.#deps.api<LoginBody, 'POST /api/auth/login'>('/api/auth/login', {
+				method: 'POST',
+				body: { username, password }
+			})
 		);
 	}
 
@@ -249,11 +257,12 @@ export class Auth {
 
 	/**
 	 * #signInWithKey stores the session the server just issued (a cookie sign-in: the cookie is set, the page keeps
-	 * the session key, #377) and loads its user. A session without a user is no session: when `me` fails it is
+	 * the session key, #377; `bearer`: the bundled web app's token, #456) and loads its user. A session without a user is no session: when `me` fails it is
 	 * forgotten (a 401 already did) so the page can show the error.
 	 */
-	async #signInWithKey(token: string): Promise<User> {
-		setSessionKey(token);
+	async #signInWithKey(token: string, bearer = false): Promise<User> {
+		if (bearer) setToken(token);
+		else setSessionKey(token);
 		try {
 			const me = await this.loadMe(token);
 			if (!me) throw new Error('login did not return a user');
@@ -275,16 +284,21 @@ export class Auth {
 	async register(
 		username: string,
 		password: string,
-		extra: { email?: string; invite?: string; website?: string } = {}
+		extra: { email?: string; invite?: string; website?: string; acceptTerms?: number } = {}
 	): Promise<RegisterResult> {
-		const body: Record<string, string> = { username, password };
+		const body: Record<string, string | number> = { username, password };
 		if (extra.email) body.email = extra.email;
 		if (extra.invite) body.invite = extra.invite;
 		if (extra.website) body.website = extra.website;
-		const created = await this.#deps.api<User | { status?: unknown }>('/api/auth/register', {
-			method: 'POST',
-			body
-		});
+		// The version of the terms of use accepted on the form (#339).
+		if (extra.acceptTerms) body.acceptTerms = extra.acceptTerms;
+		const created = await this.#deps.api<User | { status?: unknown }, 'POST /api/auth/register'>(
+			'/api/auth/register',
+			{
+				method: 'POST',
+				body
+			}
+		);
 		if (created && (created as { status?: unknown }).status === 'pending') return { kind: 'pending' };
 		await this.login(username, password);
 		return { kind: 'created', user: created as User };
@@ -303,7 +317,9 @@ export class Auth {
 		// Best effort, and sent before the token is cleared (the request carries it).
 		const token = getToken();
 		if (token !== null) {
-			this.#deps.api('/api/auth/logout', { method: 'POST', body: {} }).catch(() => undefined);
+			this.#deps
+				.api<void, 'POST /api/auth/logout'>('/api/auth/logout', { method: 'POST', body: {} })
+				.catch(() => undefined);
 		}
 		// Named before the token is cleared: the partition is marked as signed out (#424).
 		const partition = token === null ? null : ownPartition(token).catch(() => '');
@@ -319,6 +335,12 @@ export class Auth {
 		// A status this client does not know must not store a session.
 		if (step.kind === 'mfa') return { kind: 'mfa', mfa: step.mfa };
 		if (!hasSession(step)) throw new UserError('auth.error.stepUnsupported');
+		// The bundled web app (#456) signs in with a bearer token: its requests are cross-site and carry no session
+		// key, so the server answers the token (docs/contracts/app-origin/).
+		if (isBundled()) {
+			if (!response.token) throw new UserError('auth.error.stepUnsupported');
+			return { kind: 'session', user: await this.#signInWithKey(response.token, true), step };
+		}
 		// The web app signs in in cookie mode only (#377): it never stores a bearer token a sign-in answers.
 		if (!response.session) throw new UserError('auth.error.stepUnsupported');
 		return { kind: 'session', user: await this.#signInWithKey(response.session), step };
@@ -334,10 +356,13 @@ export class Auth {
 		const move = async () => {
 			if (getLegacyToken() === null) return;
 			try {
-				const out = await this.#deps.api<{ session?: unknown }>('/api/auth/session/cookie', {
-					method: 'POST',
-					body: {}
-				});
+				const out = await this.#deps.api<{ session?: unknown }, 'POST /api/auth/session/cookie'>(
+					'/api/auth/session/cookie',
+					{
+						method: 'POST',
+						body: {}
+					}
+				);
 				if (typeof out?.session === 'string' && out.session !== '') setSessionKey(out.session);
 			} catch (err) {
 				if (!(err instanceof ApiError) || err.status !== 401)

@@ -21,6 +21,7 @@ import (
 	"qinqin/internal/datapkg"
 	"qinqin/internal/inactivity"
 	"qinqin/internal/journal"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
@@ -28,6 +29,7 @@ import (
 	"qinqin/internal/notify"
 	"qinqin/internal/offsite"
 	"qinqin/internal/packs"
+	"qinqin/internal/periodic"
 	"qinqin/internal/permissions"
 	"qinqin/internal/reminders"
 	"qinqin/internal/speech"
@@ -69,12 +71,14 @@ type instance struct {
 	apiJobs     api.Jobs // the API's background jobs (stage sweeper, staged imports, restores)
 }
 
-// runJanitor runs fn as one of the janitors.
+// runJanitor runs fn as one of the janitors. A panic that escapes fn (the
+// periodic jobs already recover each pass) stops that janitor with a log
+// line, not the server.
 func (in *instance) runJanitor(fn func()) {
 	in.janitors.Add(1)
 	go func() {
 		defer in.janitors.Done()
-		fn()
+		periodic.Recover("janitor", log.Printf, fn)
 	}()
 }
 
@@ -103,14 +107,14 @@ func (in *instance) firstStart(ctx context.Context) error {
 func (in *instance) startServices(ctx context.Context) {
 	cfg, sqlDB, bg, sec := in.cfg, in.db, in.bg, in.cfg.Secrets
 	in.ai = newAIService(sqlDB, cfg.AI, sec, log.Printf)
-	in.mail = newMailService(sqlDB, sec, cfg.SMTPAllowPrivate, log.Printf)
+	in.mail = newMailService(sqlDB, sec, cfg.SMTPAllowPrivate, cfg.PublicURL, log.Printf)
 	aiSvc, mailSvc := in.ai, in.mail
 	in.runJanitor(func() { aiJanitor(bg, aiSvc, 15*time.Minute, log.Printf) })
 	rotateSecrets(ctx, sqlDB, sec, mailSvc, log.Printf)
 	in.mailDone = make(chan struct{})
 	go func() {
-		mailSvc.Run(bg)
-		close(in.mailDone)
+		defer close(in.mailDone)
+		periodic.Recover("mail queue", log.Printf, func() { mailSvc.Run(bg) })
 	}()
 	in.runJanitor(func() { auth.RunJanitor(bg, sqlDB, time.Hour, log.Printf) })
 	// Study reminders by email and web push (#138, #139): one pass every few
@@ -145,6 +149,8 @@ func (in *instance) startServices(ctx context.Context) {
 	// Rule tables changed by another process (`qinqin seed` while serving)
 	// take effect within half a minute (#176).
 	in.runJanitor(func() { lemmapack.Watch(bg, sqlDB, lemmaWatchEvery, nil) })
+	// So do form index packs (#716): the languages with one are served.
+	in.runJanitor(func() { lemmaforms.Watch(bg, sqlDB, lemmaWatchEvery) })
 	// Files of users that no longer exist (a deletion whose file removal failed).
 	if n, err := auth.SweepOrphanUserDirs(ctx, sqlDB, in.data); err != nil {
 		log.Printf("startup sweep of orphan user directories: %v", err)
@@ -225,7 +231,7 @@ func (in *instance) installBundled(ctx context.Context) {
 	// the server starts anyway (the next start retries; `qinqin seed` works).
 	// A signal aborts it: each pack is one transaction and the done marker is
 	// set only after the whole seed, so the next start seeds again.
-	if err := autoSeed(ctx, sqlDB, data, in.roots, in.cfg.AutoSeed, log.Printf); err != nil {
+	if err := autoSeed(ctx, sqlDB, data, in.roots, autoSeedConfig{On: in.cfg.AutoSeed, Choice: in.cfg.SeedChoice, Chosen: in.cfg.SeedChosen}, log.Printf); err != nil {
 		log.Printf("%v", err)
 	}
 
@@ -338,6 +344,8 @@ func (in *instance) stopWorkers() {
 // them.
 func (in *instance) apiOptions() []api.Option {
 	cfg := in.cfg
+	// One seeder serves Setup's first-start choice and Packs → Languages.
+	seeder := &firstSeeder{db: in.db, dataDir: in.data, roots: in.roots, on: cfg.AutoSeed, chosen: cfg.SeedChosen, onChange: in.pkgs.PackChanged, rebuild: in.pkgs.KickReconcile}
 	opts := []api.Option{
 		api.WithAI(in.ai),
 		api.WithMail(in.mail),
@@ -352,6 +360,7 @@ func (in *instance) apiOptions() []api.Option {
 		api.WithBackgroundGroup(&in.apiJobs),
 		api.WithTrustedProxies(cfg.TrustedProxies),
 		api.WithExtensionOrigins(cfg.ExtensionOrigins),
+		api.WithAppOrigins(cfg.AppOrigins),
 		api.WithPublicURL(cfg.PublicURL),
 		api.WithCommonPasswords(cfg.CommonPasswords),
 		api.WithPackages(in.pkgs),
@@ -359,7 +368,9 @@ func (in *instance) apiOptions() []api.Option {
 		api.WithBuild(in.build),
 		api.WithUpdateChecker(update.NewChecker(update.Config{Token: cfg.Update.Token})),
 		api.WithUpdateProvider(update.NewProvider(in.updates), update.ParseImage(cfg.Update.Image)),
-		api.WithReseeder(&bundledReseeder{db: in.db, dataDir: in.data, roots: in.roots, onChange: in.pkgs.PackChanged}),
+		api.WithReseeder(&bundledReseeder{db: in.db, dataDir: in.data, roots: in.roots, onChange: in.pkgs.PackChanged, rebuild: in.pkgs.KickReconcile}),
+		api.WithFirstSeeder(seeder),
+		api.WithLanguagePacks(seeder),
 		api.WithOffsite(in.offsite),
 		api.WithMaintenance(cfg.Maintenance),
 		api.WithDoctorSettings(cfg.Doctor),

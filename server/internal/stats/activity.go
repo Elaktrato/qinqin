@@ -8,6 +8,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -62,9 +63,30 @@ func Activity(ctx context.Context, sqlDB *sql.DB, userID int64, windows []studyd
 		return nil, fmt.Errorf("stats: encode windows: %w", err)
 	}
 	fromS, toS := first.UTC().Format(tsLayout), last.UTC().Format(tsLayout)
+	// The plain count rules (every drill, scripts) share one statement
+	// (#589): one index range per type and window, as before, but one
+	// round trip instead of one per rule.
+	var counted []string
+	for _, r := range rules {
+		if r.Kind() == KindCount && r.Type != reviewType && r.Type != practiceType {
+			counted = append(counted, r.Type)
+		}
+	}
+	if len(counted) > 1 {
+		got, err := countCells(ctx, sqlDB, userID, counted, workspace, string(encoded))
+		if err != nil {
+			return nil, err
+		}
+		cells = append(cells, got...)
+	} else {
+		counted = nil
+	}
 	// The replaced reviews and practice answers, read once for both rules.
 	voided := ""
 	for _, r := range rules {
+		if slices.Contains(counted, r.Type) {
+			continue
+		}
 		query := ruleQuery(r, workspace != nil)
 		args := ruleArgs(r, userID, r.Type, fromS, toS, workspace, string(encoded))
 		if r.Type == reviewType || r.Type == practiceType {
@@ -135,6 +157,46 @@ func Activity(ctx context.Context, sqlDB *sql.DB, userID int64, windows []studyd
 const window = `FROM json_each(?10) AS w CROSS JOIN study_events INDEXED BY idx_study_events_user_type_ts
 	WHERE study_events.user_id = ?1 AND study_events.type = ?2
 	AND ts >= w.value->>'lo' AND ts < w.value->>'hi'`
+
+// countCells scores several plain count rules in one statement: the
+// window query of a count rule with the type taken from ?2 as a JSON
+// array, grouped by type too. Each type is still its own index range per
+// window (the CROSS JOIN keeps json_each outside study_events).
+func countCells(ctx context.Context, sqlDB *sql.DB, userID int64, types []string, workspace *int64, windows string) ([]Cell, error) {
+	encoded, err := json.Marshal(types)
+	if err != nil {
+		return nil, fmt.Errorf("stats: encode types: %w", err)
+	}
+	where := strings.Replace(window, `FROM json_each(?10) AS w CROSS JOIN`, `FROM json_each(?10) AS w CROSS JOIN json_each(?2) AS t CROSS JOIN`, 1)
+	where = strings.Replace(where, `study_events.type = ?2`, `study_events.type = t.value`, 1)
+	if workspace != nil {
+		where += ` AND workspace_id = ?5`
+	}
+	query := `SELECT ty, d, ws, COUNT(*) FROM (
+		SELECT t.value AS ty, w.value->>'d' AS d, workspace_id AS ws ` + where + `
+	) GROUP BY ty, d, ws`
+	args := ruleArgs(Rule{}, userID, string(encoded), "", "", workspace, windows)
+	rows, err := sqlDB.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("stats: activity of %d count rules: %w", len(types), err)
+	}
+	defer rows.Close()
+	var cells []Cell
+	for rows.Next() {
+		var c Cell
+		if err := rows.Scan(&c.Type, &c.Day, &c.Workspace, &c.Points); err != nil {
+			return nil, fmt.Errorf("stats: scan count rules: %w", err)
+		}
+		c.Raw = float64(c.Points)
+		if c.Points > 0 {
+			cells = append(cells, c)
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("stats: activity of %d count rules: %w", len(types), err)
+	}
+	return cells, nil
+}
 
 // ruleQuery returns the SQL that scores one rule, grouped by learner day
 // and workspace, selecting day, workspace, points, raw.

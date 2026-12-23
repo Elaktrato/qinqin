@@ -64,6 +64,21 @@ export function scrubMessage(raw: string): string {
 	return Array.from(s).slice(0, MAX_MESSAGE).join('').trim();
 }
 
+/** isClientErrorReport: whether every field of a report is in its form (the server's Valid). */
+export function isClientErrorReport(r: Record<string, unknown>): boolean {
+	return (
+		typeof r.route === 'string' &&
+		ROUTE_ID.test(r.route) &&
+		typeof r.name === 'string' &&
+		ERROR_NAME.test(r.name) &&
+		typeof r.message === 'string' &&
+		Array.from(r.message).length <= MAX_MESSAGE &&
+		typeof r.version === 'string' &&
+		VERSION.test(r.version) &&
+		(r.client === 'web' || r.client === 'android')
+	);
+}
+
 function errorParts(error: unknown): { name: string; message: string } {
 	if (error instanceof Error) return { name: error.name, message: error.message };
 	if (typeof error === 'object' && error !== null) {
@@ -97,15 +112,21 @@ export interface ReporterDeps {
 	send: (report: ClientErrorReport) => Promise<unknown>;
 	version: string;
 	client: () => 'web' | 'android';
+	/** Keeps every error caught, sent or not, for a problem report (lib/errors/recent.ts). */
+	remember?: (report: ClientErrorReport) => void;
 }
 
-/** createReporter: report(error, routeId) sends one report, or nothing (signed out, a repeat, over the page's cap). */
+/**
+ * createReporter: report(error, routeId) remembers the error and sends one report, or nothing (signed out, a repeat,
+ * over the page's cap).
+ */
 export function createReporter(deps: ReporterDeps): (error: unknown, routeId: string | null | undefined) => boolean {
 	const seen = new Set<string>();
 	return (error, routeId) => {
 		try {
-			if (!deps.signedIn() || seen.size >= MAX_PER_PAGE) return false;
 			const report = buildReport(error, routeId, deps.version, deps.client());
+			deps.remember?.(report);
+			if (!deps.signedIn() || seen.size >= MAX_PER_PAGE) return false;
 			const key = `${report.route} ${report.name} ${report.message}`;
 			if (seen.has(key)) return false;
 			seen.add(key);
@@ -121,12 +142,19 @@ export function createReporter(deps: ReporterDeps): (error: unknown, routeId: st
 /** The app's reporter: the session of this tab, POST /api/client-errors. */
 export function appReporter(
 	version: string,
-	client: () => 'web' | 'android'
+	client: () => 'web' | 'android',
+	remember?: (report: ClientErrorReport) => void
 ): (error: unknown, routeId: string | null | undefined) => boolean {
 	return createReporter({
 		signedIn: () => getToken() !== null,
-		send: (report) => api('/api/client-errors', { method: 'POST', body: report, keepalive: true }),
+		send: (report) =>
+			api<void, 'POST /api/client-errors'>('/api/client-errors', {
+				method: 'POST',
+				body: report,
+				keepalive: true
+			}),
 		version,
-		client
+		client,
+		remember
 	});
 }

@@ -20,6 +20,8 @@ async function capture(page: Page, t: Theme, name: string, width: Width): Promis
 	await expect(page.locator('html')).toHaveAttribute('data-scheme', t.scheme);
 	await page.waitForLoadState('networkidle');
 	await page.evaluate(() => document.fonts.ready.then(() => undefined));
+	// The pointer rests where the last click was; a hover there would make the shot depend on the page's layout.
+	await page.mouse.move(0, 0);
 	await expect(page).toHaveScreenshot([t.id, `video-${name}.${width}.png`]);
 }
 

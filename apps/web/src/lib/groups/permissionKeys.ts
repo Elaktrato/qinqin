@@ -7,6 +7,7 @@ import type { MessageKey } from '#lib/i18n/index.ts';
 export const PERMISSION_KEYS: readonly PermissionKey[] = [
 	'uploadTexts',
 	'aiOwnKey',
+	'aiServerKey',
 	'changeLanguage',
 	'changeTheme',
 	'importDictionaries',
@@ -23,6 +24,10 @@ export const PERMISSION_KEYS: readonly PermissionKey[] = [
 export const PERMISSION_TEXT: Record<PermissionKey, { label: MessageKey; hint: MessageKey }> = {
 	uploadTexts: { label: 'groups.permissions.key.uploadTexts.label', hint: 'groups.permissions.key.uploadTexts.hint' },
 	aiOwnKey: { label: 'groups.permissions.key.aiOwnKey.label', hint: 'groups.permissions.key.aiOwnKey.hint' },
+	aiServerKey: {
+		label: 'groups.permissions.key.aiServerKey.label',
+		hint: 'groups.permissions.key.aiServerKey.hint'
+	},
 	changeLanguage: {
 		label: 'groups.permissions.key.changeLanguage.label',
 		hint: 'groups.permissions.key.changeLanguage.hint'

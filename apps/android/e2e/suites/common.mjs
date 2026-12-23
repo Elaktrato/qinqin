@@ -1,10 +1,15 @@
 // Shared by the suites of the emulator driver (#37): seed data through the API and a generated strokes pack.
+import { jsLiteral } from '../jsLiteral.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { randomBytes } from 'node:crypto';
 import { epub } from '../../../web/e2e/support/epub.ts';
-import { sleep, waitFor } from '../lib.mjs';
+import { waitFor } from '../lib.mjs';
+import { pulled } from '../server.mjs';
+import { find } from '../finders.mjs';
+import { MARK_DOCUMENT } from '../waits.mjs';
+import { writeLocalStorage } from '../app.mjs';
 
 /**
  * The packs the touch suite needs: a strokes pack of two characters with two straight strokes each (hanzi-writer format: 1024 box, y up, baseline
@@ -104,7 +109,7 @@ export async function appSessionToken(host, username, password) {
 	});
 	const body = await res.json();
 	if (body.status !== 'ok' || !body.token)
-		throw new Error(`app login ${username}: ${JSON.stringify({ ...body, token: undefined })}`);
+		throw new Error(`app login ${username}: ${jsLiteral({ ...body, token: undefined })}`);
 	return body.token;
 }
 
@@ -117,7 +122,7 @@ export async function apiLogin(ctx, user) {
 	});
 	const body = await res.json();
 	if (body.status !== 'ok' || !body.token)
-		throw new Error(`login ${user.username}: ${JSON.stringify({ ...body, token: undefined })}`);
+		throw new Error(`login ${user.username}: ${jsLiteral({ ...body, token: undefined })}`);
 	user.token = body.token;
 	user.api = ctx.api(body.token);
 	user.ws = Object.fromEntries((await user.api('/api/workspaces')).map((w) => [w.language, w.id]));
@@ -181,14 +186,13 @@ export async function addCards(user, language, specs, cardTypes = null) {
 			]
 		: [];
 	await user.api('/api/sync/push', { cards: rows, deckSettings, events });
-	const until = Date.now() + 8000;
-	for (;;) {
-		const page = await user.api(`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${ws}`);
-		const shipped = new Set(page.collections.cards.map((c) => c.id));
-		if (rows.every((r) => shipped.has(r.id))) return rows.map((r) => r.id);
-		if (Date.now() > until) throw new Error('pushed cards never appeared in a pull round');
-		await sleep(150);
-	}
+	await pulled(
+		user.api,
+		ws,
+		rows.map((r) => r.id),
+		{ timeout: 8000 }
+	);
+	return rows.map((r) => r.id);
 }
 
 /** The review events of a workspace (all pages). */
@@ -274,18 +278,25 @@ export async function resilient(ctx, label, fn, { attempts = 2 } = {}) {
 export async function useLearner(ctx, user) {
 	if (!user.token) await apiLogin(ctx, user);
 	if (ctx.signedAs === user.username) return user;
-	await ctx.cdp.eval(`(async () => {
+	const token = await appSessionToken(ctx.HOST, user.username, user.password);
+	// The wait below reads only the new document (the old one may still show Home for a moment).
+	await ctx.cdp.eval(MARK_DOCUMENT);
+	await writeLocalStorage(
+		ctx,
+		() =>
+			ctx.cdp.eval(`(async () => {
 		localStorage.clear();
 		for (const d of (await indexedDB.databases?.()) || []) indexedDB.deleteDatabase(d.name);
-		localStorage.setItem('qinqin.token', ${JSON.stringify(await appSessionToken(ctx.HOST, user.username, user.password))});
+		localStorage.setItem('qinqin.token', ${jsLiteral(token)});
 		location.assign('/');
-	})()`);
-	await sleep(1500);
+	})()`),
+		token
+	);
 	await waitFor(
 		'Home after the switch',
 		async () =>
 			await ctx.cdp.eval(
-				`[...document.querySelectorAll('nav[aria-label=Main], header')].some((n) => n.getClientRects().length > 0) && location.pathname === '/'`
+				`!window.__e2eOldDocument && [...document.querySelectorAll('nav[aria-label=Main], header')].some((n) => n.getClientRects().length > 0) && location.pathname === '/'`
 			),
 		{ timeout: 40_000, interval: 500 }
 	);
@@ -293,20 +304,28 @@ export async function useLearner(ctx, user) {
 	return user;
 }
 
-/** The mode radio of Settings, Appearance: the real theme switch. mode: 'light' | 'dark'. */
+/**
+ * The Mode choice of Settings, Appearance: the real theme switch. mode: 'light' | 'dark'. Since #366 the choice is
+ * the library's InlineChoice (a radiogroup named Mode of `button[role=radio]` Light, Dark, System), no longer
+ * `input[name=appearance-mode]` radios.
+ */
 export async function setMode(ctx, mode, click) {
+	const option = find.radio('Mode', mode === 'dark' ? 'Dark' : 'Light');
 	await ctx.cdp.eval("location.assign('/settings?tab=appearance')");
-	await waitFor(
-		'the appearance tab',
-		() => ctx.cdp.eval(`!!document.querySelector('input[name=appearance-mode][value=${mode}]')`),
-		{ timeout: 30_000 }
-	);
-	await click(ctx.cdp, `document.querySelector('input[name=appearance-mode][value=${mode}]').closest('label')`);
+	await waitFor('the appearance tab', () => ctx.cdp.eval(`!!(${option})`), { timeout: 30_000 });
+	if ((await ctx.cdp.eval(`(${option}).getAttribute('aria-checked')`)) !== 'true') {
+		await click(ctx.cdp, option);
+		await waitFor(
+			`the ${mode} mode chosen`,
+			async () => (await ctx.cdp.eval(`(${option}).getAttribute('aria-checked')`)) === 'true',
+			{ timeout: 10_000, interval: 200 }
+		);
+	}
 	await waitFor(
 		`the ${mode} scheme`,
 		() =>
 			ctx.cdp.eval(
-				`document.documentElement.dataset.scheme === ${JSON.stringify(mode === 'dark' ? 'dark' : 'light')}`
+				`document.documentElement.dataset.scheme === ${jsLiteral(mode === 'dark' ? 'dark' : 'light')}`
 			),
 		{ timeout: 15_000, interval: 300 }
 	);

@@ -13,7 +13,8 @@ and the web), `api.json` (the answers).
 | key | what it gates |
 |---|---|
 | `uploadTexts` | uploading books and importing one's own texts (file, paste, subtitles, URL): `POST /api/library/upload`, `POST /api/library/import`. Imports from the curated sources and the graded library are not gated. |
-| `aiOwnKey` | the AI features with one's own key: saving, testing and choosing a key, AI voices, example sentences, sentence translation, journal review, suggestions, conversations, follow-up questions, AI prompts and the translation review. Also every call to the AI provider from any route (the photo transcription's AI engine included). Deleting a stored key and reading the AI status stay allowed; the status (and the journal capabilities) then say `available: false`, `reason: "permission_denied"`, so every page that reads it hides its AI controls. |
+| `aiOwnKey` | the AI features with one's own key: saving, testing and choosing a key (whole routes), and every call to the AI provider with one's own key from any route (AI voices, example sentences, sentence translation, journal review, suggestions, conversations, follow-up questions, AI prompts, the translation review, photo reading with the AI engine, comprehension questions). Denied, those calls go with the server's key when `aiServerKey` allows it (#342), else answer 403. Deleting a stored key and reading the AI status stay allowed; the status (and the journal capabilities) then say `available: false`, `reason: "permission_denied"` unless the server's key stands in, so every page that reads it hides its AI controls. |
+| `aiServerKey` | AI with the key the administrator stored for the server (#342, `ai-server/README.md`), for a person with no key of their own selected (or whose `aiOwnKey` is denied), within their monthly budget. **Off by default** (the only such key): the administrator pays, so they allow it per group or turn its default on. |
 | `changeLanguage` | changing one's interface language: `PUT /api/me/interface-language`, and a workspace's `interfaceLanguage` changed through `PUT /api/workspaces/{id}` (other settings still save). |
 | `changeTheme` | changing one's theme: the **theme choice** of the user-global keyed row `appearance` (`themes/README.md`: `mode` and each slot's `theme` and `accent`, compared after the appearance parse rules). `PUT /api/rows/appearance` that changes it answers 403; `DELETE` is refused; in `POST /api/sync/push` such a row (or a deletion) is refused alone and counted in `dataRefused`, the rest of the push applies. Making or importing your own themes (#311: `PUT /api/themes/own/{id}`, `POST /api/themes/own/import`) is gated too; listing, exporting and deleting them stay free. The reading and accessibility settings in the same row (sizes, spacing, fonts, contrast, the reading ruler) stay free. |
 | `importDictionaries` | importing personal dictionaries (#318, `yomitan/README.md` "Scopes"): `POST /api/account/dictionaries`. Listing and deleting one's own stay free; group dictionaries are a group admin's (not gated). |
@@ -47,7 +48,8 @@ Denying `changeLanguage` or `changeTheme` keeps the person's current choice; fix
 - A user's **active** groups combine (pending invitations never count): **any group that denies wins** (the
   server administrator's deny or a group admin's narrowing); otherwise **any group that allows grants**; otherwise
   the **server default** decides. A user in no group gets the server default.
-- Server defaults are server settings, all allowed out of the box (the behaviour before #319).
+- Server defaults are server settings, all allowed out of the box (the behaviour before #319), except `aiServerKey`
+  (#342), which is off until an administrator allows it.
 - **Server administrators are always granted.**
 - Each decision has a reason: `default`, `group` (a group allows), `denied` (a group denies), `serverAdmin`.
 

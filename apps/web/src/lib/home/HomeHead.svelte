@@ -11,7 +11,7 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { createSetupPlanner } from '#lib/features/flashcards/setup/setupPlanner.svelte.ts';
-	import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+	import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDay, formatNumber } from '#lib/i18n/format.ts';
@@ -22,7 +22,7 @@
 	import { levelProgress, xpFromReviews } from '#lib/studycore/exp.ts';
 	import { grammarPointStates } from '#lib/studycore/grammarReview.ts';
 	import { activeWeights } from '#lib/studycore/readModel.ts';
-	import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
+	import { WidgetLoad, heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 	import {
 		IconTile,
 		LotusMark,
@@ -150,7 +150,24 @@
 
 	// Study all: what Start plans today (the study sheet's own rule), and the quick icons of the members that are on.
 	const planner = createSetupPlanner(session, app, { active: () => workspaceId !== null });
-	const cardsToday = $derived(planner.cardsToday);
+	// The count on Study all: the plan's, or while it is worked out again (a workspace switch, a refresh) the last count
+	// of this workspace, so the badge does not drop out and come back.
+	// A level setup plans nothing (0) until its level's words have loaded: that 0 is not a count yet.
+	const planned = $derived(
+		planner.setup?.mode === 'levels' && (!planner.data.schemesLoaded || planner.data.levelLoading)
+			? null
+			: planner.cardsToday
+	);
+	const cardsToday = $derived.by(() => {
+		if (planned !== null || workspaceId === null) return planned;
+		const ws = workspaceId;
+		return untrack(() => heldValue<number>(session, 'study-all-count', ws)) ?? null;
+	});
+	$effect(() => {
+		const ws = workspaceId;
+		const count = planned;
+		if (ws !== null && count !== null) holdValue(session, 'study-all-count', ws, count);
+	});
 	const sections = $derived(frameSections(session.features, session.workspaces.current?.language ?? null));
 	const quick = $derived(
 		membersOf(STUDY_ID, sections).filter((m) => ['courses', 'practice', 'flashcards'].includes(m.id))
@@ -409,6 +426,9 @@
 		grid-template-columns: repeat(7, minmax(0, 1fr));
 		gap: var(--space-2);
 		justify-items: center;
+		/* The full row up to 26rem, centred. Without the width the auto margins size the grid to its content, and the
+		   days' min(…, 100 %) widths give it none in some engines: the strip shrank to a column of dots. */
+		width: 100%;
 		max-width: 26rem;
 		margin: 0 auto;
 	}

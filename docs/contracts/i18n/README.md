@@ -24,6 +24,22 @@ and built-in manifest text (below).
   stored setting if set, else the triggering request's `Accept-Language` (by q-value), negotiated against the
   languages with a mail catalogue; `en` when nothing matches. The Go formatter (`server/internal/i18n`) decodes the
   same fixtures as the web.
+- The web app sends its resolved interface language (the workspace's own, else the account's, else the browser's:
+  `getLanguage()`) as `X-Qinqin-Interface-Language` on every request to its own origin's API
+  (`apps/web/src/lib/api/client.ts`); never on a cross-origin request (the Android app's bundled web app, the browser
+  add-on), whose CORS allows none of it. Where the server picks one gloss of a word (a character list's meaning,
+  `GET /api/characters`; a frequency or starter deck's gloss, `GET /api/frequency-packs/{id}/top` and
+  `GET /api/starter-sets/{id}`; the glosses of search hits, compounds and homophones, `GET /api/search`,
+  `GET /api/entries/{id}/compounds` and `GET /api/entries/{id}/homophones`; a measure-word drill noun's gloss,
+  `POST /api/drills/measure-words/words`; an entry's characters, `GET` and `PUT /api/entries/{id}`; the card browser's
+  glosses, `POST /api/entries/bases` with `"with": ["glosses"]`) it prefers the dictionaries
+  glossed in that language: the header negotiated against the interface languages (an unknown or malformed value is
+  ignored), else the account's stored setting, else `Accept-Language`, else `en`
+  (`server/internal/api/gloss_preference.go`). Those answers carry `Vary: X-Qinqin-Interface-Language,
+  Accept-Language`, and the service worker keeps a saved `/api/entries/{id}` per language
+  (`apps/web/src/lib/pwa/sw/classify.ts` `apiCacheKey`; it never caches a `POST`, so `/api/entries/bases` needs no
+  key). A card export (`POST /api/export/cards`) keeps the preference with its download ticket, as the download is a
+  plain navigation without the header.
 - A key missing from a non-English catalogue falls back to `en` per key (a half-translated language stays
   usable). Every non-`en` key must exist in `en` with the same argument names, the same tags and the same
   plural-ness; its plural has exactly the categories `Intl.PluralRules(lang)` (CLDR) lists for the language.
@@ -37,7 +53,7 @@ at most 120 characters. The first segment is one of this closed list:
 `app`, `nav`, `common`, `auth`, `account`, `search`, `entry`, `study`, `flashcards`, `reader`, `journal`,
 `grammar`, `stats`, `weekly`, `goals`, `notes`, `lookups`, `settings`, `admin`, `sources`, `packs`, `pwa`,
 `widgets`, `activity`, `apiError`, `format`, `features`, `milestones`, `scripts`, `topics`, `practice`, `courses`,
-`groups`, `announcements`, `safety`, `friends`, `journalShare`, `challenges`, `profile`, `inbox`, `community`, `banners`
+`groups`, `announcements`, `safety`, `friends`, `journalShare`, `challenges`, `profile`, `inbox`, `community`, `banners`, `problems`
 <!-- areas:end -->
 
 - A key is **stable and never reused**. Changing a message's meaning means a new key; a removed key is appended
@@ -99,7 +115,7 @@ q-value (server). For each candidate in order: an exact match ignoring case in t
 `zh` candidate without a script the script is inserted (`zh-TW`, `zh-HK`, `zh-MO` → `zh-Hant`, every other `zh`
 → `zh-Hans`); then trailing subtags are dropped one at a time. First hit wins, spelled as the supported list
 spells it; no hit → `en`. The supported list is the catalogues that exist: on the web every
-`messages/<tag>/index.ts` (`catalogueLanguages`), `en` first; today `["en", "de", "ja"]`.
+`messages/<tag>/index.ts` (`catalogueLanguages`), `en` first; today `["en", "de", "es", "hr", "ja", "zh-Hans"]`.
 
 Formatting locale (web and Android; `negotiate.json` `formatLocale`): dates and numbers use the interface
 language plus the region of the first device language with the same primary subtag (`en` + `en-GB` → `en-GB`),
@@ -158,7 +174,7 @@ Copied from the design (`docs/superpowers/specs/2026-11-16-v040p-i18n-design.md`
 
 - Ruling: in-house formatter on `Intl.PluralRules`/`NumberFormat`/`DateTimeFormat`, no i18n dependency — the needed syntax is small, a library's richer syntax would be the part Android cannot share, and nothing new ships under a third-party licence — cost if wrong: we maintain ~300 lines (parser, formatter, negotiation, converter) and their fixtures; switching to a library later means converting syntax.
 - Ruling: no Sources-page credit is added because no i18n code ships; `thirdPartyLicenses.test.ts` stays unchanged and the Sources page gains no row — cost if wrong: none (if a library is adopted later, its credit and licence test are added then).
-- Ruling: one catalogue per language, not per feature — a language loads as one chunk, never as many requests; sorted keys keep merge conflicts local. Superseded on disk by #477 (2026-12-12): at 8,000 keys and 550–660 kB a file, every feature branch touched the same three files and no agent could open one, so each language is stored as one file per key area (`messages/<lang>/<area>.json`, keys still fully qualified so a search finds them) and merged back into one catalogue: `messages/<lang>/index.ts` at run time, one object in the build (`apps/web/scripts/catalogue.mjs`), so English stays in the main bundle, every other language stays one lazy chunk, and the built chunks are byte for byte what the single files gave — cost if wrong: a new key area needs its file imported in `messages/en/index.ts` (the catalogue test says so).
+- Ruling: one catalogue per language, not per feature — a language loads as one chunk, never as many requests; sorted keys keep merge conflicts local. Superseded on disk by #477 (2026-12-12): at 8,000 keys and 550–660 kB a file, every feature branch touched the same three files and no agent could open one, so each language is stored as one file per key area (`messages/<lang>/<area>.json`, keys still fully qualified so a search finds them) and merged back into one catalogue: `messages/<lang>/index.ts` at run time, one object in the build (`apps/web/scripts/catalogue.mjs`), so English stays in the main bundle, every other language stays one lazy chunk, and the built chunks are byte for byte what the single files gave. Since #592 English is a lazy chunk too, loaded for a language only as its fallback when that language lacks keys (the build appends the count as `export const missing`, so the chunks are no longer byte for byte the single files) — cost if wrong: a new key area needs its file imported in `messages/en/index.ts` (the catalogue test says so).
 - Ruling: the web catalogue is the source of truth for every client key; Android converts the English catalogue (and later languages) with the documented converter and adds Android-only keys under `android.*` in its own file — cost if wrong: Android-only strings live elsewhere; acceptable, they have no web meaning.
 - Ruling: segments are camelCase without `_` so the Android name `segments.join('_')` (`settings_account_interfaceLanguage_label`, a valid resource name) is collision-free and reversible — cost if wrong: none found; a key that needs a digit-leading segment cannot exist.
 - Ruling: a key is **stable and never reused**: changing a message's meaning means a new key; a removed key is appended to `docs/contracts/i18n/retired-keys.json` and a test fails if a catalogue key is retired — so a stale Android or translation file can never show a wrong sentence — cost if wrong: a slowly growing retired list.

@@ -1,5 +1,5 @@
 // The topic-label generator's pure parts (#220): the topic list, the OpenMoji
-// group -> topic table, the word lists the agents label (HSK 1-4, ≈ N5-N3),
+// group -> topic table, the word lists the agents label (HSK 1-4, ≈ N5-N3, Russian A1-B1),
 // the agents' answers, the review decision, the labels file and the coverage
 // report. No I/O here, so scripts/topics-lib.test.mjs can test it on small
 // fixtures; scripts/build-topic-labels.mjs and scripts/topic-coverage.mjs add
@@ -172,6 +172,149 @@ export function jaTargets(levels, jmdict, picture, levelNames) {
 	return out;
 }
 
+/**
+ * Whether a language's labels may have sense rows. Russian (#723) and Portuguese (#747) labels are whole words: their
+ * senses come from the meaning pack (openrussian-en or openrussian-de; enwiktionary-pt-en or dewiktionary-pt-de), so a
+ * sense number would name another meaning in an English and a German workspace. German labels are whole words too: its
+ * meanings come from two packs (dewiktionary-hr, de-hr-ai) that number their senses differently.
+ */
+export function senseRows(language) {
+	return language !== 'ru' && language !== 'de' && language !== 'pt';
+}
+
+const stressOf = (w) => w.readings?.find((r) => r.type === 'stress')?.value ?? w.written;
+const numbered = (senses) => cut((senses ?? []).map((glosses, i) => ({ n: i + 1, glosses })));
+
+/**
+ * The Russian words to label (#723): the rows of the levels named (≈ A1-B1 of ru-levels), then the rows of the other
+ * levels whose word has a picture, in list order. A row is the first ru-words entry of its written form, as the server
+ * resolves a level row (ruling R5b.2), and each entry is one target: a rare homograph's row (пи́сать) is the same card
+ * as the common word's. Rows naming no word are left out. `glosses` is {en, de}: ru-words key -> senses (lists of
+ * glosses), the OpenRussian meanings the agents read.
+ */
+export function ruTargets(levels, words, glosses, picture, levelNames) {
+	const first = new Map();
+	for (const w of words) if (!first.has(w.written)) first.set(w.written, w);
+	const out = [];
+	const seen = new Set();
+	const add = (e) => {
+		const w = first.get(e.form);
+		if (!w || seen.has(w.key)) return;
+		seen.add(w.key);
+		out.push({
+			key: w.key,
+			form: w.written,
+			reading: stressOf(w),
+			pos: (w.pos ?? []).join(', '),
+			senses: numbered(glosses.en.get(w.key)),
+			de: numbered(glosses.de.get(w.key)),
+			picture: pictureHint(picture.get(w.key))
+		});
+	};
+	for (const level of levels.levels) if (levelNames.includes(level.name)) for (const e of entriesOf(level)) add(e);
+	for (const level of levels.levels) {
+		if (levelNames.includes(level.name)) continue;
+		for (const e of entriesOf(level)) if (pictureHint(picture.get(first.get(e.form)?.key)).length) add(e);
+	}
+	return out;
+}
+
+/**
+ * Portuguese (#747), from a built pt-words and English Wiktionary's meanings (enwiktionary-pt-en: key -> senses): written
+ * form -> {key, pos, senses} of the form's first entry, the entry the server resolves a level row to (no priorities, so
+ * the first in dictionary order).
+ */
+export function ptWordInfo(words, glosses) {
+	const out = new Map();
+	for (const w of words) {
+		if (out.has(w.written)) continue;
+		out.set(w.written, { key: w.key, pos: w.key.split('|')[1] ?? '', senses: glosses.get(w.key) ?? [] });
+	}
+	return out;
+}
+
+/**
+ * The Portuguese words to label (#747): the forms of the levels named (≈ A1-≈ B1 of pt-levels), then the forms of the
+ * other levels whose word has a picture, in list order, once each. `info` (ptWordInfo) gives each form's
+ * key; a form it lacks is left out. `picture`: form -> the picture matcher's rows ({sense, topics}).
+ */
+export function ptTargets(levels, info, picture, levelNames) {
+	const out = [];
+	const seen = new Set();
+	const add = (e) => {
+		const w = info.get(e.form);
+		if (!w || seen.has(e.form)) return;
+		seen.add(e.form);
+		out.push({ key: w.key, form: e.form, pos: w.pos, senses: numbered(w.senses), picture: pictureHint(picture.get(e.form)) });
+	};
+	for (const level of levels.levels) if (levelNames.includes(level.name)) for (const e of entriesOf(level)) add(e);
+	for (const level of levels.levels) {
+		if (levelNames.includes(level.name)) continue;
+		for (const e of entriesOf(level)) if (pictureHint(picture.get(e.form)).length) add(e);
+	}
+	return out;
+}
+
+/**
+ * Batch items keyed from one pt-words build -> the keys of another (ptWordInfo): each item takes the key of the
+ * entry its form resolves to. Returns the items, the keys that changed and the forms no entry has (left as they are).
+ */
+export function ptRekey(items, info) {
+	const changed = [];
+	const missing = [];
+	const out = items.map((it) => {
+		const w = info.get(it.form);
+		if (!w) {
+			missing.push(it.form);
+			return it;
+		}
+		if (w.key === it.key) return it;
+		changed.push({ form: it.form, from: it.key, to: w.key });
+		return { ...it, key: w.key };
+	});
+	return { items: out, changed, missing };
+}
+
+/**
+ * A batch without the words a new build no longer lists (`keep`: the forms the build's targets name), each stage's
+ * answers about them dropped too. Returns the batch and the keys it dropped.
+ */
+export function ptPrune(batch, keep) {
+	const kept = new Set(batch.items.filter((it) => keep.has(it.form)).map((it) => it.i));
+	const out = { ...batch, items: batch.items.filter((it) => kept.has(it.i)) };
+	for (const stage of ['suggest', 'a', 'b', 'c', 'd', 'round2']) if (Array.isArray(batch[stage])) out[stage] = batch[stage].filter((x) => kept.has(x.i));
+	return { batch: out, dropped: batch.items.filter((it) => !kept.has(it.i)).map((it) => it.key) };
+}
+
+/**
+ * An agent stage run by hand (topic-agents.mjs run … --answers <dir>), where `claude -p` cannot be called: batch N's
+ * prompt is written to <dir>/prompts/<stage>/<NNN>.md and its answer read from <dir>/answers/<stage>/<NNN>.out. `have`
+ * names the files in <dir>/answers/<stage>/. Returns batch N's answer files in the order they were asked (<NNN>.out,
+ * <NNN>-2.out, …) and the prompt and answer paths of the next question (a retry for the words still unanswered).
+ */
+export function exchangeFiles(dir, stage, batch, have) {
+	if (!['suggest', 'a', 'b', 'c', 'd'].includes(stage)) throw new Error(`stage: suggest, a, b, c or d, not ${JSON.stringify(stage)}`);
+	const nnn = String(batch).padStart(3, '0');
+	const nth = (name) => {
+		const m = new RegExp(`^${nnn}(?:-(\\d+))?\\.out$`).exec(name);
+		return m ? Number(m[1] ?? 1) : 0;
+	};
+	const answers = have
+		.filter(nth)
+		.sort((x, y) => nth(x) - nth(y))
+		.map((f) => `${dir}/answers/${stage}/${f}`);
+	const name = answers.length ? `${nnn}-${answers.length + 1}` : nnn;
+	return { answers, prompt: `${dir}/prompts/${stage}/${name}.md`, answer: `${dir}/answers/${stage}/${name}.out` };
+}
+
+/** CLDR annotations of pt (Brazil's names) with those of pt-PT over them, emoji by emoji and field by field. */
+export function overlayAnnotations(pt, ptPT) {
+	const out = {};
+	for (const [e, a] of Object.entries(pt)) out[e] = { ...a };
+	for (const [e, a] of Object.entries(ptPT)) out[e] = { ...(out[e] ?? {}), ...a };
+	return out;
+}
+
 // ---- agent answers
 
 /** One JSON object per line; code fences, prose and broken lines are skipped. */
@@ -199,7 +342,7 @@ const cleanTopics = (list, ids) => {
  * Agent answers -> item number -> {ok: true} (a confirmation) or {t, s?, n?}: the topics of the word, of the senses
  * that differ, and the agent's note. Unknown topic ids are dropped; an answer left without a topic is no answer.
  */
-export function readAnswers(lines, ids) {
+export function readAnswers(lines, ids, { senses = true } = {}) {
 	const out = new Map();
 	for (const a of lines) {
 		if (!Number.isInteger(a.i)) continue;
@@ -211,7 +354,7 @@ export function readAnswers(lines, ids) {
 		if (!t.length) continue;
 		const answer = { t };
 		const s = {};
-		for (const [k, v] of Object.entries(a.s ?? {})) {
+		for (const [k, v] of Object.entries(senses ? (a.s ?? {}) : {})) {
 			const topics = cleanTopics(v, ids);
 			if (/^[1-9]\d?$/.test(k) && topics.length) s[k] = topics;
 		}
@@ -259,17 +402,33 @@ export function buildLabels(language, batches, picture, ids, meta) {
 	const labels = [];
 	const covered = new Set();
 	for (const batch of [...batches].sort((x, y) => x.batch - y.batch)) {
-		const suggest = readAnswers(batch.suggest ?? [], ids);
-		const a = readAnswers(batch.a ?? [], ids);
-		const b = readAnswers(batch.b ?? [], ids);
-		const c = readAnswers(batch.c ?? [], ids);
+		const opt = { senses: senseRows(language) };
+		const suggest = readAnswers(batch.suggest ?? [], ids, opt);
+		const a = readAnswers(batch.a ?? [], ids, opt);
+		const b = readAnswers(batch.b ?? [], ids, opt);
+		const c = readAnswers(batch.c ?? [], ids, opt);
 		const senseCheck = new Map((batch.d ?? []).filter((x) => Number.isInteger(x.i) && Array.isArray(x.keep)).map((x) => [x.i, x.keep.map(Number)]));
+		const round2 = new Map((batch.round2 ?? []).filter((x) => Number.isInteger(x.i)).map((x) => [x.i, x]));
 		const r = batch.reviewers;
 		for (const item of batch.items) {
 			const s = suggest.get(item.i);
 			if (!s || s.ok) continue;
 			const d = decide(s, { a: a.get(item.i), b: b.get(item.i), c: c.get(item.i) });
 			const by = [r.a, r.b, ...(c.has(item.i) && d.review === 'adjudicated' ? [r.c] : [])];
+			// round 2 (the whole result read again): a point both teachers named, or one the adjudicator decided,
+			// replaces the label; no topics leaves the word out
+			const second = round2.get(item.i);
+			if (second) {
+				const named = second.by ?? [];
+				const both = named.includes(r.a) && named.includes(r.b);
+				if (!both && !named.includes(r.c)) throw new Error(`batch ${batch.batch}, word ${item.i}: a round 2 change needs both teachers or the adjudicator`);
+				const t = cleanTopics(second.t ?? [], ids);
+				if (t.length !== (second.t ?? []).length) throw new Error(`batch ${batch.batch}, word ${item.i}: round 2 names a topic the list lacks`);
+				if (!t.length) continue;
+				Object.assign(d, { t, confidence: both ? CONFIDENCE.changed : CONFIDENCE.adjudicated, review: both ? 'changed' : 'adjudicated', note: `round 2: ${second.n ?? ''}`.trim().slice(0, MAX_NOTE) });
+				delete d.s;
+				if (!both && !by.includes(r.c)) by.push(r.c);
+			}
 			// the sense check: a teacher keeps only the sense rows a learner of these levels needs
 			const check = senseCheck.get(item.i);
 			if (check && d.s) {
@@ -334,11 +493,24 @@ export function topicsFor(file, { form, reading }) {
 	return out;
 }
 
-/** Per level: how many listed words have a topic, the share, and the forms without one. */
-export function coverage(levels, file) {
+/** The topics of a dictionary entry by its key, as the course fill reads them: the word row first, then sense rows. */
+export function topicsForKey(file, key) {
+	const rows = file.labels.filter((l) => l.key === key).sort((x, y) => (x.sense ?? 0) - (y.sense ?? 0));
+	const out = [];
+	for (const r of rows) for (const t of r.topics) if (!out.includes(t)) out.push(t);
+	return out;
+}
+
+/**
+ * Per level: how many listed words have a topic, the share, and the forms without one. With `keyOf` (a listed word ->
+ * the key of the entry it resolves to), a word counts through its entry's labels (Russian, where a homograph's row
+ * resolves to the common word's entry).
+ */
+export function coverage(levels, file, keyOf) {
+	const has = (e) => (keyOf ? topicsForKey(file, keyOf(e)) : topicsFor(file, e)).length > 0;
 	return levels.levels.map((level) => {
 		const entries = entriesOf(level);
-		const missing = entries.filter((e) => topicsFor(file, e).length === 0).map((e) => e.form);
+		const missing = entries.filter((e) => !has(e)).map((e) => e.form);
 		const words = entries.length;
 		const labelled = words - missing.length;
 		return { level: level.name, words, labelled, share: words ? labelled / words : 0, missing };

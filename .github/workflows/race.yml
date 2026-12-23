@@ -29,6 +29,8 @@ jobs:
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
+      # As in build.yml's go job: the remote packs (#421) for the tests that read the real data.
+      - uses: ./.github/actions/data-packs
       # As in build.yml's go job: the offline OCR tests run for real (#152), with the Chinese and Japanese models of
       # the photo lookup's sign fixtures (#467).
       - name: Install Tesseract

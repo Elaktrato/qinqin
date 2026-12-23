@@ -19,6 +19,8 @@ export const OFFLINE_API_PATHS: readonly string[] = [
 	'/api/workspaces',
 	'/api/features',
 	'/api/languages',
+	// The installed dictionaries' meaning languages (the default dictionary order, a gloss's `lang`).
+	'/api/dictionaries',
 	'/api/me/time-zone',
 	// The learner's reported pictures (#274): the kept images packages pass them over offline.
 	'/api/images/reports'
@@ -76,6 +78,7 @@ export function planOffline(
 	return { entryIds, chars: [...chars] };
 }
 
+/** The localStorage key of a workspace's offline preparation receipt. */
 export function receiptKey(userId: number, workspaceId: number): string {
 	return `qinqin.pwa.prepared.${userId}.${workspaceId}`;
 }
@@ -192,6 +195,10 @@ async function pool<T>(items: readonly T[], task: (item: T) => Promise<unknown>)
 	if (failure !== null) throw failure;
 }
 
+/**
+ * Fetches what a session started today needs offline, through the pages' own helpers; skipped when it cannot run
+ * now.
+ */
 export async function prepareOffline(
 	workspaceId: number,
 	d: PrepareDeps

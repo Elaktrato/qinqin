@@ -1,0 +1,10 @@
+# The sample build's gloss overrides (#799): one en line, one de line, one that finds no gloss; a meaning removed
+# and added first, one added last, one added to a word with none.
+lang	key	gloss	new	reason
+en	dar|verb	(transitive with em) to hit; to strike	(transitive with em) to hit, to strike — test line	test
+de	ir|verb	gehen	gehen (test)	test
+en	cão|noun	cat	dog (test)	test: finds no gloss
+en	mesa|noun	meal, food	-	test: a meaning moved, removed here
+en	mesa|noun	+	meal, food	test: and added first
+de	saia|noun	+last	Schürze (test)	test: added last
+de	Como|name	+	Como (test)	test: a word with no German meaning gets one

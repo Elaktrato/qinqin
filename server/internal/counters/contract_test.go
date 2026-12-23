@@ -185,7 +185,7 @@ func TestMeasuresContract(t *testing.T) {
 		for i, s := range c.Senses {
 			senses[i] = lexicon.Sense{Ord: i, Tags: s.Tags, Glosses: s.Glosses}
 		}
-		ms, gloss, fallback, ok := counters.ChineseNoun(c.Written, senses)
+		ms, gloss, fallback, ok := counters.ChineseNoun(c.Written, senses, "en")
 		if ok != c.OK {
 			t.Errorf("%s: ok = %v, want %v", c.Name, ok, c.OK)
 			continue
@@ -209,7 +209,7 @@ func TestMeasuresContract(t *testing.T) {
 		if got := asFixture(ms); !slices.Equal(got, c.Measures) {
 			t.Errorf("%s: measures = %+v, want %+v", c.Name, got, c.Measures)
 		}
-		if got := counters.ShownGloss(senses); got != c.Gloss {
+		if got := counters.ShownGloss(senses, "en"); got != c.Gloss {
 			t.Errorf("%s: gloss = %q, want %q", c.Name, got, c.Gloss)
 		}
 		if got := counters.HasFallback(c.Written, ms); got != c.Fallback {

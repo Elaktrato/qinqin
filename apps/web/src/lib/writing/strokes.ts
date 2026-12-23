@@ -22,6 +22,7 @@ function isPoint(p: unknown): p is [number, number] {
 	);
 }
 
+/** Reads a character's stroke data (outlines and medians); null when it is malformed. */
 export function parseStrokeData(char: string, json: unknown): CharStrokes | null {
 	if (typeof json !== 'object' || json === null) return null;
 	const { strokes, medians } = json as { strokes?: unknown; medians?: unknown };

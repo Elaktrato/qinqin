@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {"written": "один", "key": "оди́н|other", "kind": "word", "pos": ["other"], "readings": [{"type": "stress", "value": "оди́н"}], "glosses": ["one"]},
+    {"written": "два", "key": "два|other", "kind": "word", "pos": ["other"], "readings": [{"type": "stress", "value": "два"}], "glosses": ["two"]},
+    {"written": "три", "key": "три|other", "kind": "word", "pos": ["other"], "readings": [{"type": "stress", "value": "три"}], "glosses": ["three"]},
+    {"written": "магазин", "key": "магази́н|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "магази́н"}], "glosses": ["shop; store"]},
+    {"written": "фамилия", "key": "фами́лия|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "фами́лия"}], "glosses": ["surname; last name"]},
+    {"written": "артист", "key": "арти́ст|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "арти́ст"}], "glosses": ["performer (stage, screen, music, circus)"]}
+  ]
+}

@@ -42,6 +42,10 @@ const (
 	ScopeWrite = "write"
 )
 
+// Access token errors: ErrTokenLimit when the user already holds MaxTokens
+// live tokens, ErrTokenRequest for an invalid request (see
+// TokenRequestError), ErrTokenNotFound for a token that is not the user's,
+// ErrWorkspaceNotFound for a workspace that is not theirs.
 var (
 	ErrTokenLimit        = errors.New("access token limit reached")
 	ErrTokenRequest      = errors.New("invalid access token request")
@@ -53,7 +57,10 @@ var (
 // is wrong in a sentence the API passes on.
 type TokenRequestError struct{ Field, Message string }
 
+// Error names the field, not its value.
 func (e *TokenRequestError) Error() string { return "invalid access token request: " + e.Field }
+
+// Unwrap makes errors.Is(err, ErrTokenRequest) hold.
 func (e *TokenRequestError) Unwrap() error { return ErrTokenRequest }
 
 // TokenRequest is what a user asks for. WorkspaceID nil: all workspaces.
@@ -337,12 +344,13 @@ func AuthenticateToken(ctx context.Context, sqlDB *sql.DB, raw string) (*Princip
 	err := sqlDB.QueryRowContext(ctx, `
 		SELECT users.id, users.username, users.admin, users.email, users.email_verified_at,
 		       users.must_change_password, users.created_at,
-		       access_tokens.id, access_tokens.scope, access_tokens.workspace_id, access_tokens.last_used_at
+		       access_tokens.id, access_tokens.scope, access_tokens.workspace_id, access_tokens.last_used_at,
+		       `+termsPendingSQL+`
 		FROM access_tokens JOIN users ON users.id = access_tokens.user_id
 		WHERE access_tokens.token_hash = ? AND users.disabled_at IS NULL AND access_tokens.expires_at > ?`,
 		hashToken(raw), stamp).Scan(
 		&p.User.ID, &p.User.Username, &admin, &email, &verified, &must, &p.User.CreatedAt,
-		&p.TokenID, &p.TokenScope, &ws, &last)
+		&p.TokenID, &p.TokenScope, &ws, &last, &p.TermsPending)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}

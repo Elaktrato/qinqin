@@ -1,0 +1,2889 @@
+{
+ "version": 1,
+ "language": "ru",
+ "title": {
+  "en": "Russian from the alphabet to ≈ B1",
+  "de": "Russisch vom Alphabet bis ≈ B1"
+ },
+ "levels": {
+  "scheme": "ru-levels"
+ },
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 30,
+   "passPercent": 75
+  }
+ },
+ "sections": [
+  {
+   "id": "ru-start",
+   "level": null,
+   "title": {
+    "en": "Before the words",
+    "de": "Vor den Wörtern"
+   },
+   "units": [
+    {
+     "id": "ru-start-welcome",
+     "title": {
+      "en": "Welcome to Russian",
+      "de": "Willkommen im Russischen"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "alphabet",
+       "title": {
+        "en": "The Cyrillic alphabet",
+        "de": "Das kyrillische Alphabet"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Russian is written in the Cyrillic alphabet: 33 letters, each with a capital and a small form. Some look and sound as in English, some look familiar but stand for another sound, and some are new.\n\nRussian spelling is close to the sound: once you know the letters, a few rules and where a word's stress falls, you can read it aloud. This section teaches the letters in five groups, each with practice in the Cyrillic trainer.",
+          "de": "Russisch wird mit dem kyrillischen Alphabet geschrieben: 33 Buchstaben, jeder als Groß- und als Kleinbuchstabe. Manche sehen aus wie im Deutschen und klingen auch so, manche sehen vertraut aus, stehen aber für einen anderen Laut, und manche sind neu.\n\nDie russische Schreibung folgt weitgehend der Aussprache: Wer die Buchstaben und einige Regeln kennt und weiß, wo ein Wort betont wird, kann es richtig vorlesen. In diesem Abschnitt lernst du die Buchstaben in fünf Gruppen; zu jeder Gruppe gehört eine Übung im Kyrillisch-Trainer."
+         },
+         "examples": [
+          {
+           "text": "Россия",
+           "reading": "Росси́я",
+           "translation": {
+            "en": "Russia",
+            "de": "Russland"
+           }
+          },
+          {
+           "text": "русский язык",
+           "reading": "ру́сский язы́к",
+           "translation": {
+            "en": "the Russian language",
+            "de": "die russische Sprache"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "In Russian, one syllable of a word is said louder and longer: the stressed one. Ordinary Russian text does not show it, but this course marks it with a stress mark over the vowel: молоко́ (milk). The stress mark is a learning aid, not part of the spelling: you never type it. Stress also changes the sound: an unstressed о sounds like а, so молоко́ is said малако́. The unit on stress explains this.\n\nThe letter ё is always stressed, so it needs no mark: ёлка (Christmas tree). In most ordinary texts ё is printed as е; this course always writes ё.",
+          "de": "Im Russischen wird in einem Wort eine Silbe lauter und länger gesprochen: die betonte. In gewöhnlichen russischen Texten ist sie nicht gekennzeichnet; in diesem Kurs steht aber ein Betonungszeichen über dem Vokal: молоко́ (Milch). Das Betonungszeichen ist eine Lernhilfe und gehört nicht zur Schreibung: Du tippst es nie. Die Betonung verändert auch den Klang: Ein unbetontes о klingt ähnlich wie а, deshalb spricht man молоко́ wie малако́. Mehr dazu in der Einheit zur Betonung.\n\nDer Buchstabe ё ist immer betont und braucht deshalb kein Betonungszeichen: ёлка (Weihnachtsbaum). In den meisten gedruckten Texten steht für ё einfach е; dieser Kurs schreibt immer ё."
+         },
+         "examples": [
+          {
+           "text": "молоко",
+           "reading": "молоко́",
+           "translation": {
+            "en": "milk",
+            "de": "Milch"
+           }
+          },
+          {
+           "text": "ёлка",
+           "reading": "ёлка",
+           "translation": {
+            "en": "Christmas tree, spruce",
+            "de": "Weihnachtsbaum, Fichte"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How many letters does the Russian alphabet have?",
+          "de": "Wie viele Buchstaben hat das russische Alphabet?"
+         },
+         "answer": {
+          "en": "33",
+          "de": "33"
+         },
+         "wrong": [
+          {
+           "en": "26",
+           "de": "26"
+          },
+          {
+           "en": "40",
+           "de": "40"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Is the stress mark part of normal Russian spelling?",
+          "de": "Gehört das Betonungszeichen zur normalen russischen Schreibung?"
+         },
+         "answer": {
+          "en": "No, it is a learning aid",
+          "de": "Nein, es ist eine Lernhilfe"
+         },
+         "wrong": [
+          {
+           "en": "Yes, always",
+           "de": "Ja, immer"
+          },
+          {
+           "en": "Only on long words",
+           "de": "Nur bei langen Wörtern"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ru-start-letters-1",
+     "title": {
+      "en": "Letters you know: А К М О Т",
+      "de": "Bekannte Buchstaben: А К М О Т"
+     },
+     "test": false,
+     "scripts": [
+      "cyrillic"
+     ],
+     "notes": [
+      {
+       "id": "familiar",
+       "title": {
+        "en": "Five familiar letters",
+        "de": "Fünf vertraute Buchstaben"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "А, К, М, О and Т look (especially as capitals) and sound much as in English: а as in father, к as k, м as m, о like the o in British more, but short, with no r and no glide into oo, т as t; к and т come without the puff of air that follows English k and t. In handwriting and in italics, т looks like an m; the trainer shows you these forms.\n\nWith just these five letters you can read real words.",
+          "de": "А, К, М, О und Т sehen (vor allem als Großbuchstaben) aus wie im Deutschen und klingen auch ungefähr so: а wie in Vater, к wie k, м wie m, о wie in oft, т wie t; к und т sprichst du aber ohne Hauch, anders als im Deutschen. In Schreibschrift und im Kursivdruck sieht т wie ein m aus; der Trainer zeigt dir diese Formen.\n\nSchon mit diesen fünf Buchstaben kannst du echte Wörter lesen."
+         },
+         "examples": [
+          {
+           "text": "кот",
+           "reading": "кот",
+           "translation": {
+            "en": "cat",
+            "de": "Kater, Katze"
+           }
+          },
+          {
+           "text": "там",
+           "reading": "там",
+           "translation": {
+            "en": "there",
+            "de": "dort"
+           }
+          },
+          {
+           "text": "так",
+           "reading": "так",
+           "translation": {
+            "en": "so, like this",
+            "de": "so"
+           }
+          },
+          {
+           "text": "мама",
+           "reading": "ма́ма",
+           "translation": {
+            "en": "mum",
+            "de": "Mama"
+           }
+          },
+          {
+           "text": "мак",
+           "reading": "мак",
+           "translation": {
+            "en": "poppy",
+            "de": "Mohn"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which word means “cat”?",
+          "de": "Welches Wort bedeutet „Kater“?"
+         },
+         "answer": {
+          "en": "кот",
+          "de": "кот"
+         },
+         "wrong": [
+          {
+           "en": "там",
+           "de": "там"
+          },
+          {
+           "en": "так",
+           "de": "так"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which sound does т stand for?",
+          "de": "Für welchen Laut steht т?"
+         },
+         "answer": {
+          "en": "t",
+          "de": "t"
+         },
+         "wrong": [
+          {
+           "en": "m",
+           "de": "m"
+          },
+          {
+           "en": "p",
+           "de": "p"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ru-start-letters-2",
+     "title": {
+      "en": "False friends: В Е Н Р С У Х",
+      "de": "Falsche Freunde: В Е Н Р С У Х"
+     },
+     "test": false,
+     "scripts": [
+      "cyrillic"
+     ],
+     "notes": [
+      {
+       "id": "false-friends",
+       "title": {
+        "en": "Familiar shapes, other sounds",
+        "de": "Vertraute Formen, andere Laute"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "These letters look like Latin ones but stand for other sounds:\n\nв is v (not b), н is n (not h), р is a rolled r (not p), с is s (not k), у is oo as in boot (not y), х is the ch of Scottish loch (not x). е is ye as in yes at the start of a word and after a vowel; after a consonant it is e as in met and softens the consonant.",
+          "de": "Diese Buchstaben sehen aus wie lateinische, stehen aber für andere Laute:\n\nв ist w (nicht b), н ist n (nicht h), р ist ein gerolltes r (nicht p), с ist ein stimmloses s wie in Haus, auch am Wortanfang (nicht k oder z), у ist u (nicht y), х ist das ch in Bach (nicht x). Das р rollst du mit der Zungenspitze, nie im Rachen. е spricht man am Wortanfang und nach einem Vokal wie je in jetzt; nach einem Konsonanten ist es e wie in Bett und macht den Konsonanten weich."
+         },
+         "examples": [
+          {
+           "text": "нет",
+           "reading": "нет",
+           "translation": {
+            "en": "no",
+            "de": "nein"
+           }
+          },
+          {
+           "text": "вот",
+           "reading": "вот",
+           "translation": {
+            "en": "here is, there is",
+            "de": "hier ist, da ist"
+           }
+          },
+          {
+           "text": "сок",
+           "reading": "сок",
+           "translation": {
+            "en": "juice",
+            "de": "Saft"
+           }
+          },
+          {
+           "text": "нос",
+           "reading": "нос",
+           "translation": {
+            "en": "nose",
+            "de": "Nase"
+           }
+          },
+          {
+           "text": "ухо",
+           "reading": "у́хо",
+           "translation": {
+            "en": "ear",
+            "de": "Ohr"
+           }
+          },
+          {
+           "text": "метро",
+           "reading": "метро́",
+           "translation": {
+            "en": "underground, metro",
+            "de": "U-Bahn, Metro"
+           }
+          },
+          {
+           "text": "ресторан",
+           "reading": "рестора́н",
+           "translation": {
+            "en": "restaurant",
+            "de": "Restaurant"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is в said?",
+          "de": "Wie wird в ausgesprochen?"
+         },
+         "answer": {
+          "en": "v",
+          "de": "w"
+         },
+         "wrong": [
+          {
+           "en": "b",
+           "de": "b"
+          },
+          {
+           "en": "n",
+           "de": "n"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which letter stands for the r sound?",
+          "de": "Welcher Buchstabe steht für den r-Laut?"
+         },
+         "answer": {
+          "en": "р",
+          "de": "р"
+         },
+         "wrong": [
+          {
+           "en": "н",
+           "de": "н"
+          },
+          {
+           "en": "в",
+           "de": "в"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which word means “no”?",
+          "de": "Welches Wort bedeutet „nein“?"
+         },
+         "answer": {
+          "en": "нет",
+          "de": "нет"
+         },
+         "wrong": [
+          {
+           "en": "вот",
+           "de": "вот"
+          },
+          {
+           "en": "нос",
+           "de": "нос"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ru-start-letters-3",
+     "title": {
+      "en": "New shapes: Б Г Д З И Й Л П Ф Э",
+      "de": "Neue Formen: Б Г Д З И Й Л П Ф Э"
+     },
+     "test": false,
+     "scripts": [
+      "cyrillic"
+     ],
+     "notes": [
+      {
+       "id": "new-shapes",
+       "title": {
+        "en": "New shapes, familiar sounds",
+        "de": "Neue Formen, vertraute Laute"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "These letters look new, but their sounds are easy: б is b, г is g as in go, д is d, з is z as in zoo, и is ee as in meet, й is the y of boy, л is a dark l as in full, п is p, also without a puff of air, ф is f, э is e as in met. In handwriting and in italics, и looks like u, п like n and д like g; the trainer shows you these forms.\n\nй usually comes after a vowel and closes the syllable: мой (my), май (May).",
+          "de": "Diese Buchstaben sehen ungewohnt aus, ihre Laute sind aber einfach: б ist b, г ist g wie in gut, д ist d, з ist ein stimmhaftes s wie in Rose, и ist i wie in Igel, й ist ein kurzes j wie das i in Mai, п ist p, ebenfalls ohne Hauch, ф ist f, э ist e wie in Ende. л ist ein dunkles l, deutlich dunkler als das deutsche, etwa wie im englischen Wort full. In Schreibschrift und im Kursivdruck sieht и wie u aus, п wie n und д wie g; der Trainer zeigt dir diese Formen.\n\nй steht meist nach einem Vokal und schließt die Silbe: мой (mein), май (Mai)."
+         },
+         "examples": [
+          {
+           "text": "да",
+           "reading": "да",
+           "translation": {
+            "en": "yes",
+            "de": "ja"
+           }
+          },
+          {
+           "text": "дом",
+           "reading": "дом",
+           "translation": {
+            "en": "house",
+            "de": "Haus"
+           }
+          },
+          {
+           "text": "папа",
+           "reading": "па́па",
+           "translation": {
+            "en": "dad",
+            "de": "Papa"
+           }
+          },
+          {
+           "text": "зима",
+           "reading": "зима́",
+           "translation": {
+            "en": "winter",
+            "de": "Winter"
+           }
+          },
+          {
+           "text": "мой",
+           "reading": "мой",
+           "translation": {
+            "en": "my",
+            "de": "mein"
+           }
+          },
+          {
+           "text": "это",
+           "reading": "э́то",
+           "translation": {
+            "en": "this, that",
+            "de": "das, dies"
+           }
+          },
+          {
+           "text": "Москва",
+           "reading": "Москва́",
+           "translation": {
+            "en": "Moscow",
+            "de": "Moskau"
+           }
+          },
+          {
+           "text": "привет",
+           "reading": "приве́т",
+           "translation": {
+            "en": "hi",
+            "de": "hallo"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which word means “yes”?",
+          "de": "Welches Wort bedeutet „ja“?"
+         },
+         "answer": {
+          "en": "да",
+          "de": "да"
+         },
+         "wrong": [
+          {
+           "en": "дом",
+           "de": "дом"
+          },
+          {
+           "en": "мой",
+           "de": "мой"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which letter sounds like the y in boy?",
+          "de": "Welcher Buchstabe klingt wie ein kurzes j?"
+         },
+         "answer": {
+          "en": "й",
+          "de": "й"
+         },
+         "wrong": [
+          {
+           "en": "и",
+           "de": "и"
+          },
+          {
+           "en": "э",
+           "de": "э"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ru-start-letters-4",
+     "title": {
+      "en": "New sounds: Ж Ш Щ Ч Ц Ы",
+      "de": "Neue Laute: Ж Ш Щ Ч Ц Ы"
+     },
+     "test": false,
+     "scripts": [
+      "cyrillic"
+     ],
+     "notes": [
+      {
+       "id": "new-sounds",
+       "title": {
+        "en": "Hushing sounds, ц and ы",
+        "de": "Zischlaute, ц und ы"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "ж is like the s in pleasure, but said with the tongue pulled back, ш is sh, also with the tongue pulled back, щ is a long soft sh, ч is ch as in cheese, ц is ts as in cats. ж, ш and ц are always hard: е after them does not soften them. After them, a stressed е sounds like э and an е before the stress like ы: жена́ is said жына́.\n\nы has no English match: say ee, then pull your tongue back. It never starts an ordinary Russian word: мы (we), вы (you), сыр (cheese).",
+          "de": "ж ist das stimmhafte sch wie in Garage, aber mit zurückgezogener Zunge, ш ist ein hartes sch, ebenfalls mit zurückgezogener Zunge, щ ist ein langes, weiches sch, ч ist tsch wie in Matsch, aber weicher, ц ist z wie in Zeit. ж, ш und ц sind immer hart: е danach macht sie nicht weich. Nach ihnen klingt ein betontes е wie э, ein е vor der Betonung wie ы: жена́ spricht man wie жына́.\n\nы hat im Deutschen keine Entsprechung: Sag i und zieh die Zunge zurück. Ein gewöhnliches russisches Wort beginnt nie mit ы: мы (wir), вы (ihr, Sie), сыр (Käse)."
+         },
+         "examples": [
+          {
+           "text": "жена",
+           "reading": "жена́",
+           "translation": {
+            "en": "wife",
+            "de": "Ehefrau"
+           }
+          },
+          {
+           "text": "школа",
+           "reading": "шко́ла",
+           "translation": {
+            "en": "school",
+            "de": "Schule"
+           }
+          },
+          {
+           "text": "борщ",
+           "reading": "борщ",
+           "translation": {
+            "en": "borscht",
+            "de": "Borschtsch"
+           }
+          },
+          {
+           "text": "чай",
+           "reading": "чай",
+           "translation": {
+            "en": "tea",
+            "de": "Tee"
+           }
+          },
+          {
+           "text": "цирк",
+           "reading": "цирк",
+           "translation": {
+            "en": "circus",
+            "de": "Zirkus"
+           }
+          },
+          {
+           "text": "мы",
+           "reading": "мы",
+           "translation": {
+            "en": "we",
+            "de": "wir"
+           }
+          },
+          {
+           "text": "сыр",
+           "reading": "сыр",
+           "translation": {
+            "en": "cheese",
+            "de": "Käse"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which letter sounds like the ts in cats?",
+          "de": "Welcher Buchstabe klingt wie das z in Zeit?"
+         },
+         "answer": {
+          "en": "ц",
+          "de": "ц"
+         },
+         "wrong": [
+          {
+           "en": "ч",
+           "de": "ч"
+          },
+          {
+           "en": "щ",
+           "de": "щ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which word means “tea”?",
+          "de": "Welches Wort bedeutet „Tee“?"
+         },
+         "answer": {
+          "en": "чай",
+          "de": "чай"
+         },
+         "wrong": [
+          {
+           "en": "сыр",
+           "de": "сыр"
+          },
+          {
+           "en": "мы",
+           "de": "мы"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Does an ordinary Russian word start with ы?",
+          "de": "Beginnt ein gewöhnliches russisches Wort mit ы?"
+         },
+         "answer": {
+          "en": "No",
+          "de": "Nein"
+         },
+         "wrong": [
+          {
+           "en": "Yes",
+           "de": "Ja"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ru-start-letters-5",
+     "title": {
+      "en": "Я Ё Ю, and the signs Ь Ъ",
+      "de": "Я Ё Ю und die Zeichen Ь Ъ"
+     },
+     "test": false,
+     "scripts": [
+      "cyrillic"
+     ],
+     "notes": [
+      {
+       "id": "soft-vowels",
+       "title": {
+        "en": "Я Ё Ю Е: two jobs",
+        "de": "Я Ё Ю Е: zwei Aufgaben"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "я, ё, ю and е stand for ya, yo, yu and ye at the start of a word, after a vowel and after ь or ъ: я (I), ёлка (Christmas tree), юг (south), ем (I eat).\n\nAfter a consonant they lose the y sound and make the consonant soft instead: мя́со (meat), тётя (aunt), люблю́ (I love). (ж, ш and ц stay hard: more on this later.)",
+          "de": "я, ё, ю und е stehen am Wortanfang, nach einem Vokal und nach ь oder ъ für ja, jo, ju und je: я (ich), ёлка (Weihnachtsbaum), юг (Süden), ем (ich esse).\n\nNach einem Konsonanten verlieren sie das j und machen stattdessen den Konsonanten weich: мя́со (Fleisch), тётя (Tante), люблю́ (ich liebe). (ж, ш und ц bleiben hart: mehr dazu später.)"
+         },
+         "examples": [
+          {
+           "text": "я",
+           "reading": "я",
+           "translation": {
+            "en": "I",
+            "de": "ich"
+           }
+          },
+          {
+           "text": "ёлка",
+           "reading": "ёлка",
+           "translation": {
+            "en": "Christmas tree, spruce",
+            "de": "Weihnachtsbaum, Fichte"
+           }
+          },
+          {
+           "text": "юг",
+           "reading": "юг",
+           "translation": {
+            "en": "south",
+            "de": "Süden"
+           }
+          },
+          {
+           "text": "мясо",
+           "reading": "мя́со",
+           "translation": {
+            "en": "meat",
+            "de": "Fleisch"
+           }
+          },
+          {
+           "text": "тётя",
+           "reading": "тётя",
+           "translation": {
+            "en": "aunt",
+            "de": "Tante"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "signs",
+       "title": {
+        "en": "The soft and the hard sign",
+        "de": "Weichheitszeichen und Härtezeichen"
+       },
+       "after": "script",
+       "pages": [
+        {
+         "body": {
+          "en": "ь and ъ have no sound of their own. The soft sign ь makes the consonant before it soft: мать (mother), день (day), соль (salt). After ж, ш, ч and щ, ь changes nothing in the sound: ночь (night).\n\nThe hard sign ъ is rare. It keeps a consonant hard and apart from the я, ё, ю or е after it, so you hear the y: подъе́зд (entrance of a block of flats), объявле́ние (announcement, notice). ь before я, ё, ю, е and и also keeps the consonant apart from the vowel, so you hear the y, but it makes the consonant soft: семья́ (family), пла́тье (dress).",
+          "de": "ь und ъ haben keinen eigenen Laut. Das Weichheitszeichen ь macht den Konsonanten davor weich: мать (Mutter), день (Tag), соль (Salz). Nach ж, ш, ч und щ ändert ь nichts an der Aussprache: ночь (Nacht).\n\nDas Härtezeichen ъ ist selten. Es lässt einen Konsonanten hart und trennt ihn vom folgenden я, ё, ю oder е, sodass du das j hörst: подъе́зд (Hauseingang, Treppenhaus), объявле́ние (Bekanntmachung, Anzeige). Auch ь trennt vor я, ё, ю, е und и den Konsonanten vom Vokal, sodass du das j hörst. Anders als ъ macht es den Konsonanten aber weich: семья́ (Familie), пла́тье (Kleid)."
+         },
+         "examples": [
+          {
+           "text": "мать",
+           "reading": "мать",
+           "translation": {
+            "en": "mother",
+            "de": "Mutter"
+           }
+          },
+          {
+           "text": "день",
+           "reading": "день",
+           "translation": {
+            "en": "day",
+            "de": "Tag"
+           }
+          },
+          {
+           "text": "соль",
+           "reading": "соль",
+           "translation": {
+            "en": "salt",
+            "de": "Salz"
+           }
+          },
+          {
+           "text": "подъезд",
+           "reading": "подъе́зд",
+           "translation": {
+            "en": "entrance (of a block of flats)",
+            "de": "Hauseingang, Treppenhaus"
+           }
+          },
+          {
+           "text": "объявление",
+           "reading": "объявле́ние",
+           "translation": {
+            "en": "announcement, notice",
+            "de": "Bekanntmachung, Anzeige"
+           }
+          },
+          {
+           "text": "семья",
+           "reading": "семья́",
+           "translation": {
+            "en": "family",
+            "de": "Familie"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is я read at the start of a word?",
+          "de": "Wie wird я am Wortanfang gelesen?"
+         },
+         "answer": {
+          "en": "ya",
+          "de": "ja"
+         },
+         "wrong": [
+          {
+           "en": "a",
+           "de": "a"
+          },
+          {
+           "en": "ye",
+           "de": "je"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does ь do?",
+          "de": "Was bewirkt ь?"
+         },
+         "answer": {
+          "en": "It makes the consonant before it soft",
+          "de": "Es macht den Konsonanten davor weich"
+         },
+         "wrong": [
+          {
+           "en": "It is said like i",
+           "de": "Es wird wie i gesprochen"
+          },
+          {
+           "en": "It makes the vowel long",
+           "de": "Es macht den Vokal lang"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which sign keeps a consonant hard and apart from the е after it?",
+          "de": "Welches Zeichen lässt einen Konsonanten hart und trennt ihn vom folgenden е?"
+         },
+         "answer": {
+          "en": "ъ",
+          "de": "ъ"
+         },
+         "wrong": [
+          {
+           "en": "ь",
+           "de": "ь"
+          },
+          {
+           "en": "й",
+           "de": "й"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ru-start-hard-soft",
+     "title": {
+      "en": "Hard and soft consonants",
+      "de": "Harte und weiche Konsonanten"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "pairs",
+       "title": {
+        "en": "Hard and soft",
+        "de": "Hart und weich"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Most Russian consonants come in pairs: hard and soft. A soft consonant is said with the middle of the tongue raised, as if a short y were about to follow. Most consonants are soft before я, ё, ю, е, и and ь and hard elsewhere; a few are always hard or always soft (more on this next).\n\nHard or soft can change the word: брат (brother) and брать (to take), у́гол (corner) and у́голь (coal).",
+          "de": "Die meisten russischen Konsonanten gibt es paarweise: hart und weich. Bei einem weichen Konsonanten hebst du die Zungenmitte zum harten Gaumen, als folgte gleich ein kurzes j. Die meisten Konsonanten sind vor я, ё, ю, е, и und ь weich und sonst hart; einige sind immer hart oder immer weich (mehr dazu gleich).\n\nOb ein Konsonant hart oder weich ist, kann Wörter unterscheiden: брат (Bruder) und брать (nehmen), у́гол (Ecke) und у́голь (Kohle)."
+         },
+         "examples": [
+          {
+           "text": "брат",
+           "reading": "брат",
+           "translation": {
+            "en": "brother",
+            "de": "Bruder"
+           }
+          },
+          {
+           "text": "брать",
+           "reading": "брать",
+           "translation": {
+            "en": "to take",
+            "de": "nehmen"
+           }
+          },
+          {
+           "text": "угол",
+           "reading": "у́гол",
+           "translation": {
+            "en": "corner",
+            "de": "Ecke"
+           }
+          },
+          {
+           "text": "уголь",
+           "reading": "у́голь",
+           "translation": {
+            "en": "coal",
+            "de": "Kohle"
+           }
+          },
+          {
+           "text": "лук",
+           "reading": "лук",
+           "translation": {
+            "en": "onion",
+            "de": "Zwiebel"
+           }
+          },
+          {
+           "text": "люк",
+           "reading": "люк",
+           "translation": {
+            "en": "hatch",
+            "de": "Luke"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which word has a soft т at the end?",
+          "de": "Welches Wort hat am Ende ein weiches т?"
+         },
+         "answer": {
+          "en": "брать",
+          "de": "брать"
+         },
+         "wrong": [
+          {
+           "en": "брат",
+           "de": "брат"
+          },
+          {
+           "en": "кот",
+           "de": "кот"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "always",
+       "title": {
+        "en": "Always hard, always soft",
+        "de": "Immer hart, immer weich"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "ж, ш and ц are always hard, even before и or е: жить (to live) is said жыть, ши́на (tyre) шы́на, цирк (circus) цырк.\n\nч, щ and й are always soft: чай (tea), щи (cabbage soup).",
+          "de": "ж, ш und ц sind immer hart, auch vor и oder е: жить (leben) spricht man жыть, ши́на (Reifen) шы́на, цирк (Zirkus) цырк.\n\nч, щ und й sind immer weich: чай (Tee), щи (Kohlsuppe)."
+         },
+         "examples": [
+          {
+           "text": "жить",
+           "reading": "жить",
+           "translation": {
+            "en": "to live",
+            "de": "leben"
+           }
+          },
+          {
+           "text": "шина",
+           "reading": "ши́на",
+           "translation": {
+            "en": "tyre",
+            "de": "Reifen"
+           }
+          },
+          {
+           "text": "цирк",
+           "reading": "цирк",
+           "translation": {
+            "en": "circus",
+            "de": "Zirkus"
+           }
+          },
+          {
+           "text": "чай",
+           "reading": "чай",
+           "translation": {
+            "en": "tea",
+            "de": "Tee"
+           }
+          },
+          {
+           "text": "щи",
+           "reading": "щи",
+           "translation": {
+            "en": "cabbage soup",
+            "de": "Kohlsuppe"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is жить said?",
+          "de": "Wie spricht man жить aus?"
+         },
+         "answer": {
+          "en": "жыть",
+          "de": "жыть"
+         },
+         "wrong": [
+          {
+           "en": "жить with a soft ж",
+           "de": "жить mit weichem ж"
+          },
+          {
+           "en": "шить",
+           "de": "шить"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which letter is always soft?",
+          "de": "Welcher Buchstabe ist immer weich?"
+         },
+         "answer": {
+          "en": "ч",
+          "de": "ч"
+         },
+         "wrong": [
+          {
+           "en": "ш",
+           "de": "ш"
+          },
+          {
+           "en": "ц",
+           "de": "ц"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ru-start-stress",
+     "title": {
+      "en": "Stress and weak vowels",
+      "de": "Betonung und unbetonte Vokale"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "stress",
+       "title": {
+        "en": "Where the stress falls",
+        "de": "Wo die Betonung liegt"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Russian stress can fall on any syllable, and no rule tells you where: learn it with each word. In some words it moves when the word changes: рука́ (hand), but ру́ки (hands).\n\nStress can tell words apart: за́мок is a castle, замо́к a lock. Words of one syllable get no mark: дом, кот.",
+          "de": "Im Russischen kann die Betonung auf jeder Silbe liegen, und keine Regel sagt dir, wo: Lerne sie bei jedem Wort mit. Bei manchen Wörtern wandert sie, wenn sich die Wortform ändert: рука́ (Hand), aber ру́ки (Hände).\n\nDie Betonung kann Wörter unterscheiden: за́мок ist ein Schloss oder eine Burg, замо́к ein Schloss zum Abschließen. Einsilbige Wörter bekommen kein Betonungszeichen: дом, кот."
+         },
+         "examples": [
+          {
+           "text": "рука",
+           "reading": "рука́",
+           "translation": {
+            "en": "hand",
+            "de": "Hand"
+           }
+          },
+          {
+           "text": "руки",
+           "reading": "ру́ки",
+           "translation": {
+            "en": "hands",
+            "de": "Hände"
+           }
+          },
+          {
+           "text": "замок",
+           "reading": "за́мок",
+           "translation": {
+            "en": "castle",
+            "de": "Schloss, Burg"
+           }
+          },
+          {
+           "text": "замок",
+           "reading": "замо́к",
+           "translation": {
+            "en": "lock",
+            "de": "Schloss (zum Abschließen)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Is there a rule for where the stress falls?",
+          "de": "Gibt es eine Regel dafür, wo die Betonung liegt?"
+         },
+         "answer": {
+          "en": "No, it is learnt with each word",
+          "de": "Nein, du lernst sie bei jedem Wort mit"
+         },
+         "wrong": [
+          {
+           "en": "Yes, always on the first syllable",
+           "de": "Ja, immer auf der ersten Silbe"
+          },
+          {
+           "en": "Yes, always on the last syllable",
+           "de": "Ja, immer auf der letzten Silbe"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "reduction",
+       "title": {
+        "en": "Weak о, е and я",
+        "de": "Unbetontes о, е und я"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Only the stressed vowel is said fully; и, у and ы keep their sound, only shorter. Right before the stress, an unstressed о sounds like a short а: вода́ is said вада́, молоко́ is said малако́. This is the most important reading rule of Russian. In the other unstressed places (two or more syllables before the stress, and after it), о and а are even weaker, like the a in about: the first а of малако́, the end of мя́со. хорошо́ shows both: it is said харашо́, with the first а weaker than the second. At the start of a word, though, they sound like a short а: огуре́ц (cucumber) is said агуре́ц.\n\nBefore the stress, unstressed е and я sound close to a short и: сестра́ (sister) is said систра́, язы́к (language) йизы́к. At the end of a word, unstressed я is as weak as the a in about: the end of тётя.",
+          "de": "Nur der betonte Vokal wird voll gesprochen; и, у und ы behalten ihren Klang und werden nur kürzer. Direkt vor der Betonung klingt ein unbetontes о wie ein kurzes а: вода́ spricht man вада́, молоко́ spricht man малако́. Das ist die wichtigste Leseregel des Russischen. An den übrigen unbetonten Stellen (zwei oder mehr Silben vor der Betonung und nach ihr) klingen о und а noch schwächer, etwa wie das e in bitte: das erste а in малако́, das Ende von мя́со. хорошо́ zeigt beides: Man spricht es харашо́, wobei das erste а schwächer klingt als das zweite. Am Wortanfang klingen sie dagegen wie ein kurzes а: огуре́ц (Gurke) spricht man агуре́ц.\n\nVor der Betonung klingen unbetontes е und я fast wie ein kurzes и: сестра́ (Schwester) spricht man систра́, язы́к (Sprache) йизы́к. Am Wortende ist ein unbetontes я ebenso schwach wie das e in bitte: das Ende von тётя."
+         },
+         "examples": [
+          {
+           "text": "вода",
+           "reading": "вода́",
+           "translation": {
+            "en": "water",
+            "de": "Wasser"
+           }
+          },
+          {
+           "text": "молоко",
+           "reading": "молоко́",
+           "translation": {
+            "en": "milk",
+            "de": "Milch"
+           }
+          },
+          {
+           "text": "хорошо",
+           "reading": "хорошо́",
+           "translation": {
+            "en": "good, well",
+            "de": "gut"
+           }
+          },
+          {
+           "text": "сестра",
+           "reading": "сестра́",
+           "translation": {
+            "en": "sister",
+            "de": "Schwester"
+           }
+          },
+          {
+           "text": "язык",
+           "reading": "язы́к",
+           "translation": {
+            "en": "language",
+            "de": "Sprache"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How does the о right before the stress in молоко́ sound?",
+          "de": "Wie klingt das о direkt vor der Betonung in молоко́?"
+         },
+         "answer": {
+          "en": "Like a short а",
+          "de": "Wie ein kurzes а"
+         },
+         "wrong": [
+          {
+           "en": "Like a full о",
+           "de": "Wie ein volles о"
+          },
+          {
+           "en": "Like у",
+           "de": "Wie у"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which vowel of вода́ is said fully?",
+          "de": "Welcher Vokal in вода́ wird voll gesprochen?"
+         },
+         "answer": {
+          "en": "The а",
+          "de": "Das а"
+         },
+         "wrong": [
+          {
+           "en": "The о",
+           "de": "Das о"
+          },
+          {
+           "en": "Both",
+           "de": "Beide"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ru-start-reading",
+     "title": {
+      "en": "Reading rules",
+      "de": "Leseregeln"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "voicing",
+       "title": {
+        "en": "Letters that change their sound",
+        "de": "Buchstaben, die ihren Laut ändern"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At the end of a word, б, в, г, д, ж and з lose their voice: хлеб (bread) is said хлеп, друг (friend) друк, глаз (eye) глас.\n\nInside a word, a voiced consonant (б, в, г, д, ж, з) becomes voiceless before a voiceless one (п, ф, к, т, ш, с, х, ц, ч, щ): ло́дка (boat) is said ло́тка. A voiceless consonant becomes voiced before б, г, д, ж, з, but not before в: вокза́л (station) is said вагза́л, while твой (your) stays твой.",
+          "de": "Am Wortende werden б, в, г, д, ж und з stimmlos: хлеб (Brot) spricht man хлеп, друг (Freund) друк, глаз (Auge) глас – wie im Deutschen bei Rad und Tag.\n\nIm Wortinneren wird ein stimmhafter Konsonant (б, в, г, д, ж, з) vor einem stimmlosen (п, ф, к, т, ш, с, х, ц, ч, щ) stimmlos: ло́дка (Boot) spricht man ло́тка. Ein stimmloser Konsonant wird vor б, г, д, ж, з stimmhaft, aber nicht vor в: вокза́л (Bahnhof) spricht man вагза́л, твой (dein) dagegen so, wie es geschrieben wird."
+         },
+         "examples": [
+          {
+           "text": "хлеб",
+           "reading": "хлеб",
+           "translation": {
+            "en": "bread",
+            "de": "Brot"
+           }
+          },
+          {
+           "text": "друг",
+           "reading": "друг",
+           "translation": {
+            "en": "friend",
+            "de": "Freund"
+           }
+          },
+          {
+           "text": "глаз",
+           "reading": "глаз",
+           "translation": {
+            "en": "eye",
+            "de": "Auge"
+           }
+          },
+          {
+           "text": "лодка",
+           "reading": "ло́дка",
+           "translation": {
+            "en": "boat",
+            "de": "Boot"
+           }
+          },
+          {
+           "text": "вокзал",
+           "reading": "вокза́л",
+           "translation": {
+            "en": "railway station",
+            "de": "Bahnhof"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is the end of хлеб said?",
+          "de": "Wie spricht man das Ende von хлеб aus?"
+         },
+         "answer": {
+          "en": "п",
+          "de": "п"
+         },
+         "wrong": [
+          {
+           "en": "б",
+           "de": "б"
+          },
+          {
+           "en": "в",
+           "de": "в"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "exceptions",
+       "title": {
+        "en": "A few reading exceptions",
+        "de": "Ausnahmen beim Lesen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In the endings -ого and -его of adjectives and pronouns, г is said в: его́ (him, his) is said йиво́. The same happens in сего́дня (today), said сиво́дня. Elsewhere г is not said в: мно́го (much, many).\n\nчто (what) is said што. Some letters are silent: the first в in здра́вствуйте (hello), said здра́ствуйте, and the л in со́лнце (sun), said со́нце.",
+          "de": "In den Endungen -ого und -его von Adjektiven und Pronomen spricht man г wie в aus: его́ (ihn, sein) spricht man йиво́. Ebenso in сего́дня (heute), gesprochen сиво́дня. Sonst wird г nicht wie в gesprochen: мно́го (viel, viele).\n\nчто (was) spricht man што. Manche Buchstaben sind stumm: das erste в in здра́вствуйте (guten Tag), gesprochen здра́ствуйте, und das л in со́лнце (Sonne), gesprochen со́нце."
+         },
+         "examples": [
+          {
+           "text": "его",
+           "reading": "его́",
+           "translation": {
+            "en": "him, his",
+            "de": "ihn, sein"
+           }
+          },
+          {
+           "text": "сегодня",
+           "reading": "сего́дня",
+           "translation": {
+            "en": "today",
+            "de": "heute"
+           }
+          },
+          {
+           "text": "что",
+           "reading": "что",
+           "translation": {
+            "en": "what",
+            "de": "was"
+           }
+          },
+          {
+           "text": "здравствуйте",
+           "reading": "здра́вствуйте",
+           "translation": {
+            "en": "hello (polite)",
+            "de": "guten Tag"
+           }
+          },
+          {
+           "text": "солнце",
+           "reading": "со́лнце",
+           "translation": {
+            "en": "sun",
+            "de": "Sonne"
+           }
+          },
+          {
+           "text": "много",
+           "reading": "мно́го",
+           "translation": {
+            "en": "much, many",
+            "de": "viel, viele"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How is г said in сего́дня?",
+          "de": "Wie spricht man das г in сего́дня aus?"
+         },
+         "answer": {
+          "en": "As в",
+          "de": "Wie в"
+         },
+         "wrong": [
+          {
+           "en": "As г",
+           "de": "Wie г"
+          },
+          {
+           "en": "As к",
+           "de": "Wie к"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is что said?",
+          "de": "Wie spricht man что aus?"
+         },
+         "answer": {
+          "en": "што",
+          "de": "што"
+         },
+         "wrong": [
+          {
+           "en": "что",
+           "de": "что"
+          },
+          {
+           "en": "чта",
+           "de": "чта"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ru-start-phrases",
+     "title": {
+      "en": "First phrases",
+      "de": "Erste Wendungen"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "ty-vy",
+       "title": {
+        "en": "Hello: ты and вы",
+        "de": "Hallo: ты und вы"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Russian has two words for you. ты is for family, friends and children; вы is for everyone else, and for more than one person. The greeting follows it: Приве́т! to someone you call ты (and to a group of friends), Здра́вствуйте! to someone you call вы. Goodbye: Пока́! only to people you call ты (also to a group of friends); До свида́ния! is neutral and works with everyone. до has no stress of its own: До свида́ния is said да свида́ния.",
+          "de": "Wie das Deutsche unterscheidet das Russische zwischen vertrauter und höflicher Anrede. ты entspricht dem „du“ (für Familie, Freunde und Kinder). вы entspricht dem „Sie“ und außerdem dem „ihr“, wenn du mehrere Personen ansprichst. Danach richtet sich auch der Gruß: Приве́т! sagst du zu allen, die du duzt (auch zu mehreren Freunden), Здра́вствуйте! zu allen, die du siezt. Beim Abschied sagst du Пока́! nur zu Leuten, die du duzt (auch zu mehreren Freunden); До свида́ния! ist neutral und passt immer. до ist unbetont: До свида́ния spricht man да свида́ния."
+         },
+         "examples": [
+          {
+           "text": "Привет!",
+           "reading": "Приве́т!",
+           "translation": {
+            "en": "Hi!",
+            "de": "Hallo!"
+           }
+          },
+          {
+           "text": "Здравствуйте!",
+           "reading": "Здра́вствуйте!",
+           "translation": {
+            "en": "Hello!",
+            "de": "Guten Tag! (zu jeder Tageszeit)"
+           }
+          },
+          {
+           "text": "Доброе утро!",
+           "reading": "До́брое у́тро!",
+           "translation": {
+            "en": "Good morning!",
+            "de": "Guten Morgen!"
+           }
+          },
+          {
+           "text": "Добрый день!",
+           "reading": "До́брый день!",
+           "translation": {
+            "en": "Good afternoon!",
+            "de": "Guten Tag!"
+           }
+          },
+          {
+           "text": "Добрый вечер!",
+           "reading": "До́брый ве́чер!",
+           "translation": {
+            "en": "Good evening!",
+            "de": "Guten Abend!"
+           }
+          },
+          {
+           "text": "Пока!",
+           "reading": "Пока́!",
+           "translation": {
+            "en": "Bye!",
+            "de": "Tschüss!"
+           }
+          },
+          {
+           "text": "До свидания!",
+           "reading": "До свида́ния!",
+           "translation": {
+            "en": "Goodbye!",
+            "de": "Auf Wiedersehen!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which greeting do you use with a teacher?",
+          "de": "Wie begrüßt du eine Lehrerin oder einen Lehrer?"
+         },
+         "answer": {
+          "en": "Здра́вствуйте!",
+          "de": "Здра́вствуйте!"
+         },
+         "wrong": [
+          {
+           "en": "Приве́т!",
+           "de": "Приве́т!"
+          },
+          {
+           "en": "Пока́!",
+           "de": "Пока́!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does Пока́! mean?",
+          "de": "Was bedeutet „Пока́!“?"
+         },
+         "answer": {
+          "en": "Bye!",
+          "de": "Tschüss!"
+         },
+         "wrong": [
+          {
+           "en": "Hi!",
+           "de": "Hallo!"
+          },
+          {
+           "en": "Thank you!",
+           "de": "Danke!"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "first-words",
+       "title": {
+        "en": "Please, thank you, my name is",
+        "de": "Bitte, danke, ich heiße"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "These few phrases go a long way. Меня́ зову́т … (literally: they call me …) is how you say your name. Пожа́луйста (please): the й is not said, пажа́луста; in quick speech often пажа́лста. Как дела́? is for people you know, and it expects a real answer; it is not a greeting for strangers.",
+          "de": "Mit diesen wenigen Wendungen kommst du schon weit. Mit Меня́ зову́т … (wörtlich: man nennt mich …) sagst du, wie du heißt. Пожа́луйста (bitte): Das й spricht man nicht, пажа́луста; schnell gesprochen oft пажа́лста. Как дела́? fragst du Bekannte, und man erwartet darauf eine echte Antwort; zur Begrüßung von Fremden passt es nicht."
+         },
+         "examples": [
+          {
+           "text": "Спасибо!",
+           "reading": "Спаси́бо!",
+           "translation": {
+            "en": "Thank you!",
+            "de": "Danke!"
+           }
+          },
+          {
+           "text": "Пожалуйста.",
+           "reading": "Пожа́луйста.",
+           "translation": {
+            "en": "Please. / You're welcome.",
+            "de": "Bitte."
+           }
+          },
+          {
+           "text": "Извините!",
+           "reading": "Извини́те!",
+           "translation": {
+            "en": "Excuse me!",
+            "de": "Entschuldigen Sie!"
+           }
+          },
+          {
+           "text": "Меня зовут Анна.",
+           "reading": "Меня́ зову́т А́нна.",
+           "translation": {
+            "en": "My name is Anna.",
+            "de": "Ich heiße Anna."
+           }
+          },
+          {
+           "text": "Как вас зовут?",
+           "reading": "Как вас зову́т?",
+           "translation": {
+            "en": "What is your name?",
+            "de": "Wie heißen Sie?"
+           }
+          },
+          {
+           "text": "Очень приятно!",
+           "reading": "О́чень прия́тно!",
+           "translation": {
+            "en": "Nice to meet you!",
+            "de": "Freut mich!"
+           }
+          },
+          {
+           "text": "Как дела?",
+           "reading": "Как дела́?",
+           "translation": {
+            "en": "How are you?",
+            "de": "Wie geht's?"
+           }
+          },
+          {
+           "text": "Я не понимаю.",
+           "reading": "Я не понима́ю.",
+           "translation": {
+            "en": "I don't understand.",
+            "de": "Ich verstehe nicht."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say “thank you”?",
+          "de": "Wie sagt man „danke“?"
+         },
+         "answer": {
+          "en": "Спаси́бо",
+          "de": "Спаси́бо"
+         },
+         "wrong": [
+          {
+           "en": "Пожа́луйста",
+           "de": "Пожа́луйста"
+          },
+          {
+           "en": "Извини́те",
+           "de": "Извини́те"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Меня́ зову́т Ива́н. What is he telling you?",
+          "de": "Меня́ зову́т Ива́н. Was sagt er dir?"
+         },
+         "answer": {
+          "en": "His name",
+          "de": "Seinen Namen"
+         },
+         "wrong": [
+          {
+           "en": "Where he lives",
+           "de": "Wo er wohnt"
+          },
+          {
+           "en": "How he is",
+           "de": "Wie es ihm geht"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What did you hear?",
+          "de": "Was hast du gehört?"
+         },
+         "say": "Спаси́бо",
+         "answer": {
+          "en": "Thank you",
+          "de": "Danke"
+         },
+         "wrong": [
+          {
+           "en": "Please",
+           "de": "Bitte"
+          },
+          {
+           "en": "Hello",
+           "de": "Hallo"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "level": 1,
+   "title": {
+    "en": "≈ A1",
+    "de": "≈ A1"
+   },
+   "units": [
+    {
+     "id": "a1-hello",
+     "title": {
+      "en": "Hello!",
+      "de": "Hallo!"
+     },
+     "topics": [
+      "greetings",
+      "people"
+     ],
+     "grammar": [
+      "ru-grammar:a1-pronouns",
+      "ru-grammar:a1-gender"
+     ],
+     "text": {
+      "title": "Здравствуйте!",
+      "titleReading": "Здра́вствуйте!",
+      "body": "— Здравствуйте! Меня зовут Анна.\n— Здравствуйте, Анна! Я Макс.\n— Извините, как?\n— Макс!\n— Спасибо!",
+      "reading": "— Здра́вствуйте! Меня́ зову́т А́нна.\n— Здра́вствуйте, А́нна! Я Макс.\n— Извини́те, как?\n— Макс!\n— Спаси́бо!",
+      "translation": {
+       "en": "“Hello! My name is Anna.”\n“Hello, Anna! I'm Max.”\n“Sorry, what?”\n“Max!”\n“Thank you!”",
+       "de": "„Guten Tag! Ich heiße Anna.“\n„Guten Tag, Anna! Ich bin Max.“\n„Entschuldigung, wie bitte?“\n„Max!“\n„Danke!“"
+      }
+     }
+    },
+    {
+     "id": "a1-about-me",
+     "title": {
+      "en": "About me",
+      "de": "Über mich"
+     },
+     "topics": [
+      "language",
+      "geography",
+      "people"
+     ],
+     "grammar": [
+      "ru-grammar:a1-eto",
+      "ru-grammar:a1-questions",
+      "ru-grammar:a1-present-1",
+      "ru-grammar:a1-present-2"
+     ],
+     "text": {
+      "title": "Ты говоришь по-русски?",
+      "titleReading": "Ты говори́шь по-ру́сски?",
+      "body": "— Привет! Ты говоришь по-русски?\n— Да, я русский.\n— Кто это?\n— Это Макс. Он не русский, но говорит по-русски.",
+      "reading": "— Приве́т! Ты говори́шь по-ру́сски?\n— Да, я ру́сский.\n— Кто э́то?\n— Э́то Макс. Он не ру́сский, но говори́т по-ру́сски.",
+      "translation": {
+       "en": "“Hi! Do you speak Russian?”\n“Yes, I'm Russian.”\n“Who's that?”\n“That's Max. He isn't Russian, but he speaks Russian.”",
+       "de": "„Hallo! Sprichst du Russisch?“\n„Ja, ich bin Russe.“\n„Wer ist das?“\n„Das ist Max. Er ist kein Russe, aber er spricht Russisch.“"
+      }
+     }
+    },
+    {
+     "id": "a1-where",
+     "title": {
+      "en": "Where is it?",
+      "de": "Wo ist das?"
+     },
+     "topics": [
+      "position",
+      "home"
+     ],
+     "grammar": [
+      "ru-grammar:a1-prep-location",
+      "ru-grammar:a1-v-or-na",
+      "ru-grammar:a1-negation",
+      "ru-grammar:a1-present-stems"
+     ],
+     "text": {
+      "title": "Где туалет?",
+      "titleReading": "Где туале́т?",
+      "body": "— Вы живёте здесь, в Москве?\n— Да, мы живём здесь. А вы откуда?\n— Я не из Москвы, я из Петербурга. Извините, где здесь туалет?\n— Там.\n— Спасибо!",
+      "reading": "— Вы живёте здесь, в Москве́?\n— Да, мы живём здесь. А вы отку́да?\n— Я не из Москвы́, я из Петербу́рга. Извини́те, где здесь туале́т?\n— Там.\n— Спаси́бо!",
+      "translation": {
+       "en": "“Do you live here, in Moscow?”\n“Yes, we live here. And where are you from?”\n“I'm not from Moscow, I'm from St Petersburg. Excuse me, where's the toilet around here?”\n“Over there.”\n“Thank you!”",
+       "de": "„Wohnen Sie hier in Moskau?“\n„Ja, wir wohnen hier. Und woher kommen Sie?“\n„Ich komme nicht aus Moskau, sondern aus Sankt Petersburg. Entschuldigung, wo ist hier die Toilette?“\n„Da drüben.“\n„Danke!“"
+      }
+     }
+    },
+    {
+     "id": "a1-what-i-do",
+     "title": {
+      "en": "What I do",
+      "de": "Was ich mache"
+     },
+     "topics": [
+      "actions",
+      "work",
+      "thinking",
+      "school"
+     ],
+     "grammar": [
+      "ru-grammar:a1-modal",
+      "ru-grammar:a1-conjunctions"
+     ],
+     "text": {
+      "title": "Что ты делаешь?",
+      "titleReading": "Что ты де́лаешь?",
+      "body": "— Что ты делаешь?\n— Я работаю.\n— А где ты работаешь?\n— Дома. А ты?\n— Я сейчас не работаю. Могу помочь. Хочешь?\n— Да, спасибо!",
+      "reading": "— Что ты де́лаешь?\n— Я рабо́таю.\n— А где ты рабо́таешь?\n— До́ма. А ты?\n— Я сейча́с не рабо́таю. Могу́ помо́чь. Хо́чешь?\n— Да, спаси́бо!",
+      "translation": {
+       "en": "“What are you doing?”\n“I'm working.”\n“And where do you work?”\n“At home. And you?”\n“I'm not working right now. I can help. Do you want me to?”\n“Yes, thank you!”",
+       "de": "„Was machst du?“\n„Ich arbeite.“\n„Und wo arbeitest du?“\n„Zu Hause. Und du?“\n„Ich arbeite gerade nicht. Ich kann dir helfen. Soll ich?“\n„Ja, danke!“"
+      }
+     }
+    },
+    {
+     "id": "a1-numbers",
+     "title": {
+      "en": "Numbers and prices",
+      "de": "Zahlen und Preise"
+     },
+     "topics": [
+      "numbers",
+      "money",
+      "shopping"
+     ],
+     "grammar": [
+      "ru-grammar:a1-plural",
+      "ru-grammar:a1-u-menya-est",
+      "ru-grammar:a1-net-gen",
+      "ru-grammar:a1-numbers"
+     ],
+     "text": {
+      "title": "В магазине",
+      "titleReading": "В магази́не",
+      "body": "— Здравствуйте! Сколько это стоит?\n— Сто рублей.\n— А это?\n— Пятьдесят.\n— Можно три, пожалуйста?\n— Пожалуйста. Сто пятьдесят рублей.\n— Спасибо!",
+      "reading": "— Здра́вствуйте! Ско́лько э́то сто́ит?\n— Сто рубле́й.\n— А э́то?\n— Пятьдеся́т.\n— Мо́жно три, пожа́луйста?\n— Пожа́луйста. Сто пятьдеся́т рубле́й.\n— Спаси́бо!",
+      "translation": {
+       "en": "“Hello! How much is this?”\n“A hundred roubles.”\n“And this?”\n“Fifty.”\n“Could I have three, please?”\n“Here you are. A hundred and fifty roubles.”\n“Thank you!”",
+       "de": "„Guten Tag! Wie viel kostet das?“\n„Hundert Rubel.“\n„Und das?“\n„Fünfzig.“\n„Kann ich bitte drei haben?“\n„Bitte schön. Das macht hundertfünfzig Rubel.“\n„Danke!“"
+      }
+     }
+    },
+    {
+     "id": "a1-cafe",
+     "title": {
+      "en": "In a café",
+      "de": "Im Café"
+     },
+     "topics": [
+      "drink",
+      "food"
+     ],
+     "grammar": [
+      "ru-grammar:a1-acc-things",
+      "ru-grammar:a1-mozhno-nado",
+      "ru-grammar:a1-pronoun-objects",
+      "ru-grammar:a1-with"
+     ],
+     "text": {
+      "title": "В кафе",
+      "titleReading": "В кафе́",
+      "body": "— Что будете: чай или кофе?\n— Кофе с молоком, пожалуйста.\n— А вы?\n— Мне чай, пожалуйста.\n— Пожалуйста.\n— Спасибо! Вкусно!\n— Можно счёт?",
+      "reading": "— Что бу́дете: чай и́ли ко́фе?\n— Ко́фе с молоко́м, пожа́луйста.\n— А вы?\n— Мне чай, пожа́луйста.\n— Пожа́луйста.\n— Спаси́бо! Вку́сно!\n— Мо́жно счёт?",
+      "translation": {
+       "en": "“What will you have: tea or coffee?”\n“Coffee with milk, please.”\n“And you?”\n“Tea for me, please.”\n“Here you are.”\n“Thank you! Delicious!”\n“Can we have the bill?”",
+       "de": "„Was darf es sein: Tee oder Kaffee?“\n„Kaffee mit Milch, bitte.“\n„Und Sie?“\n„Für mich einen Tee, bitte.“\n„Bitte schön.“\n„Danke! Lecker!“\n„Können wir bitte die Rechnung haben?“"
+      }
+     }
+    },
+    {
+     "id": "a1-town",
+     "title": {
+      "en": "In town",
+      "de": "In der Stadt"
+     },
+     "topics": [
+      "city",
+      "transport",
+      "travel",
+      "position"
+     ],
+     "grammar": [
+      "ru-grammar:a1-possessives",
+      "ru-grammar:a1-acc-direction",
+      "ru-grammar:a1-here-there",
+      "ru-grammar:a1-adjectives"
+     ],
+     "text": {
+      "title": "Где аптека?",
+      "titleReading": "Где апте́ка?",
+      "body": "— Извините, где здесь аптека?\n— Аптека? Там, у гостиницы.\n— А супермаркет здесь есть?\n— Есть, тоже у гостиницы.\n— Спасибо! А такси?\n— Такси только там. Идите туда.",
+      "reading": "— Извини́те, где здесь апте́ка?\n— Апте́ка? Там, у гости́ницы.\n— А суперма́ркет здесь есть?\n— Есть, то́же у гости́ницы.\n— Спаси́бо! А такси́?\n— Такси́ то́лько там. Иди́те туда́.",
+      "translation": {
+       "en": "“Excuse me, where's the chemist's around here?”\n“The chemist's? Over there, by the hotel.”\n“And is there a supermarket here?”\n“Yes, also by the hotel.”\n“Thank you! And taxis?”\n“Taxis are only over there. Go that way.”",
+       "de": "„Entschuldigung, wo ist hier die Apotheke?“\n„Die Apotheke? Dort, beim Hotel.“\n„Und gibt es hier einen Supermarkt?“\n„Ja, auch beim Hotel.“\n„Danke! Und Taxis?“\n„Taxis gibt es nur dort. Gehen Sie dorthin.“"
+      }
+     }
+    },
+    {
+     "id": "a1-days",
+     "title": {
+      "en": "Time and weather",
+      "de": "Zeit und Wetter"
+     },
+     "topics": [
+      "time",
+      "weather"
+     ],
+     "grammar": [
+      "ru-grammar:a1-time",
+      "ru-grammar:a1-past",
+      "ru-grammar:a1-future-budu",
+      "ru-grammar:a1-prep-about"
+     ],
+     "text": {
+      "title": "Сегодня холодно",
+      "titleReading": "Сего́дня хо́лодно",
+      "body": "— Сегодня холодно?\n— Да, холодно. Ноль.\n— А вчера было тепло.\n— Я сегодня дома. Читаю книгу.\n— А потом?\n— Потом — не знаю.",
+      "reading": "— Сего́дня хо́лодно?\n— Да, хо́лодно. Ноль.\n— А вчера́ бы́ло тепло́.\n— Я сего́дня до́ма. Чита́ю кни́гу.\n— А пото́м?\n— Пото́м — не зна́ю.",
+      "translation": {
+       "en": "“Is it cold today?”\n“Yes, it's cold. Zero degrees.”\n“And yesterday it was warm.”\n“I'm at home today. I'm reading a book.”\n“And after that?”\n“After that, I don't know.”",
+       "de": "„Ist es heute kalt?“\n„Ja, es ist kalt. Null Grad.“\n„Und gestern war es warm.“\n„Ich bin heute zu Hause. Ich lese ein Buch.“\n„Und danach?“\n„Danach? Das weiß ich nicht.“"
+      }
+     }
+    },
+    {
+     "id": "a1-likes",
+     "title": {
+      "en": "What I like",
+      "de": "Was ich mag"
+     },
+     "topics": [
+      "feelings",
+      "relationships",
+      "hobbies",
+      "qualities"
+     ],
+     "grammar": [
+      "ru-grammar:a1-nravitsya",
+      "ru-grammar:a1-reflexive",
+      "ru-grammar:a1-adverbs"
+     ],
+     "text": {
+      "title": "Что ты любишь?",
+      "titleReading": "Что ты лю́бишь?",
+      "body": "— Что ты любишь?\n— Я люблю книги. А ты?\n— А мне нравится Москва. Она большая и красивая.\n— Ты хорошо говоришь по-русски!\n— Спасибо, но я ещё медленно говорю. Русский язык — это трудно, но интересно.",
+      "reading": "— Что ты лю́бишь?\n— Я люблю́ кни́ги. А ты?\n— А мне нра́вится Москва́. Она́ больша́я и краси́вая.\n— Ты хорошо́ говори́шь по-ру́сски!\n— Спаси́бо, но я ещё ме́дленно говорю́. Ру́сский язы́к — э́то тру́дно, но интере́сно.",
+      "translation": {
+       "en": "“What do you like?”\n“I love books. And you?”\n“I like Moscow. It's big and beautiful.”\n“You speak Russian well!”\n“Thank you, but I still speak slowly. Russian is hard, but interesting.”",
+       "de": "„Was magst du?“\n„Ich liebe Bücher. Und du?“\n„Mir gefällt Moskau. Es ist groß und schön.“\n„Du sprichst gut Russisch!“\n„Danke, aber ich spreche noch langsam. Russisch ist schwer, aber interessant.“"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "level": 2,
+   "title": {
+    "en": "≈ A2",
+    "de": "≈ A2"
+   },
+   "units": [
+    {
+     "id": "a2-family",
+     "title": {
+      "en": "Family",
+      "de": "Familie"
+     },
+     "topics": [
+      "family",
+      "relationships"
+     ],
+     "grammar": [
+      "ru-grammar:a2-acc-people",
+      "ru-grammar:a2-gen-of"
+     ],
+     "text": {
+      "title": "Моя семья",
+      "titleReading": "Моя́ семья́",
+      "body": "Это моя семья: папа, мама, брат и сестра. Папа работает, а мама дома. У меня есть и бабушка, и дедушка. Они живут в деревне, но мы часто видимся.",
+      "reading": "Э́то моя́ семья́: па́па, ма́ма, брат и сестра́. Па́па рабо́тает, а ма́ма до́ма. У меня́ есть и ба́бушка, и де́душка. Они́ живу́т в дере́вне, но мы ча́сто ви́димся.",
+      "translation": {
+       "en": "This is my family: Dad, Mum, my brother and my sister. Dad works, and Mum is at home. I also have a grandma and a grandpa. They live in a village, but we see each other often.",
+       "de": "Das ist meine Familie: Papa, Mama, mein Bruder und meine Schwester. Papa arbeitet, und Mama ist zu Hause. Ich habe auch eine Oma und einen Opa. Sie wohnen auf dem Dorf, aber wir sehen uns oft."
+      }
+     }
+    },
+    {
+     "id": "a2-home",
+     "title": {
+      "en": "At home",
+      "de": "Zu Hause"
+     },
+     "topics": [
+      "home"
+     ],
+     "grammar": [
+      "ru-grammar:a2-prep-plural"
+     ],
+     "text": {
+      "title": "Наша квартира",
+      "titleReading": "На́ша кварти́ра",
+      "body": "Мы живём на третьем этаже. В нашей квартире две комнаты и кухня. В одной комнате стоят кровать, стол и стул. На кухне стоит холодильник. Квартира маленькая, но уютная.",
+      "reading": "Мы живём на тре́тьем этаже́. В на́шей кварти́ре две ко́мнаты и ку́хня. В одно́й ко́мнате стоя́т крова́ть, стол и стул. На ку́хне стои́т холоди́льник. Кварти́ра ма́ленькая, но ую́тная.",
+      "translation": {
+       "en": "We live on the second floor. Our flat has two rooms and a kitchen. In one room there is a bed, a table and a chair. In the kitchen there is a fridge. The flat is small but cosy.",
+       "de": "Wir wohnen im zweiten Stock. Unsere Wohnung hat zwei Zimmer und eine Küche. In einem Zimmer stehen ein Bett, ein Tisch und ein Stuhl. In der Küche steht ein Kühlschrank. Die Wohnung ist klein, aber gemütlich."
+      }
+     },
+     "notes": [
+      {
+       "id": "floors",
+       "title": {
+        "en": "Floors",
+        "de": "Stockwerke"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Russian counts the ground floor as the first floor (пе́рвый эта́ж): на тре́тьем этаже́ is on the second floor in British English and on the third floor in American English.",
+          "de": "Im Russischen zählt das Erdgeschoss schon als erster Stock (пе́рвый эта́ж). Die russische Zahl ist also immer um eins höher als die deutsche: на тре́тьем этаже́ bedeutet „im zweiten Stock“."
+         },
+         "examples": [
+          {
+           "text": "на первом этаже",
+           "reading": "на пе́рвом этаже́",
+           "translation": {
+            "en": "on the ground floor (US: on the first floor)",
+            "de": "im Erdgeschoss"
+           }
+          },
+          {
+           "text": "на третьем этаже",
+           "reading": "на тре́тьем этаже́",
+           "translation": {
+            "en": "on the second floor (US: on the third floor)",
+            "de": "im zweiten Stock"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2-day",
+     "title": {
+      "en": "My day",
+      "de": "Mein Tag"
+     },
+     "topics": [
+      "routine",
+      "time"
+     ],
+     "grammar": [
+      "ru-grammar:a2-aspect",
+      "ru-grammar:a2-instr-means",
+      "ru-grammar:a2-dative-to"
+     ],
+     "text": {
+      "title": "Мой день",
+      "body": "Утром я дома, а в девять часов я уже на работе. Я работаю до шести. Вечером я снова дома. Иногда я звоню другу, иногда говорю с мамой. Ночью я сплю. А завтра всё сначала!",
+      "reading": "У́тром я до́ма, а в де́вять часо́в я уже́ на рабо́те. Я рабо́таю до шести́. Ве́чером я сно́ва до́ма. Иногда́ я звоню́ дру́гу, иногда́ говорю́ с ма́мой. Но́чью я сплю. А за́втра всё снача́ла!",
+      "translation": {
+       "en": "In the morning I'm at home, and at nine o'clock I'm already at work. I work until six. In the evening I'm at home again. Sometimes I call a friend, sometimes I talk to my mum. At night I sleep. And tomorrow, it all starts again!",
+       "de": "Morgens bin ich zu Hause, und um neun Uhr bin ich schon bei der Arbeit. Ich arbeite bis sechs. Abends bin ich wieder zu Hause. Manchmal rufe ich einen Freund an, manchmal spreche ich mit meiner Mama. Nachts schlafe ich. Und morgen geht alles von vorn los!"
+      }
+     }
+    },
+    {
+     "id": "a2-numbers",
+     "title": {
+      "en": "Numbers and money",
+      "de": "Zahlen und Geld"
+     },
+     "topics": [
+      "numbers",
+      "measures",
+      "money"
+     ],
+     "grammar": [
+      "ru-grammar:a2-gen-plural",
+      "ru-grammar:a2-quantity"
+     ],
+     "text": {
+      "title": "Сколько стоит?",
+      "titleReading": "Ско́лько сто́ит?",
+      "body": "— Сколько стоит эта книга?\n— Пятьсот рублей.\n— Это дорого! А эта?\n— Эта не такая дорогая: двести пятьдесят.\n— Хорошо, тогда эту. Можно платить картой?\n— Да, можно.",
+      "reading": "— Ско́лько сто́ит э́та кни́га?\n— Пятьсо́т рубле́й.\n— Э́то до́рого! А э́та?\n— Э́та не така́я дорога́я: две́сти пятьдеся́т.\n— Хорошо́, тогда́ э́ту. Мо́жно плати́ть ка́ртой?\n— Да, мо́жно.",
+      "translation": {
+       "en": "“How much is this book?”\n“Five hundred roubles.”\n“That's expensive! And this one?”\n“This one isn't as expensive: two hundred and fifty.”\n“All right, this one then. Can I pay by card?”\n“Yes, you can.”",
+       "de": "„Wie viel kostet dieses Buch?“\n„Fünfhundert Rubel.“\n„Das ist teuer! Und das hier?“\n„Das hier ist nicht so teuer: zweihundertfünfzig.“\n„Gut, dann das hier. Kann ich mit Karte zahlen?“\n„Ja, das geht.“"
+      }
+     },
+     "notes": [
+      {
+       "id": "ordinals",
+       "title": {
+        "en": "Ordinal numbers",
+        "de": "Ordnungszahlen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The words четвёртый, шесто́й … деся́тый are ordinal numbers (fourth, sixth … tenth). They take adjective endings: шесто́й день, шеста́я неде́ля. You will use them for dates in a later unit.",
+          "de": "Die Wörter четвёртый, шесто́й … деся́тый sind Ordnungszahlen (vierter, sechster … zehnter). Sie haben Adjektivendungen: шесто́й день, шеста́я неде́ля. In einer späteren Lektion brauchst du sie für Datumsangaben."
+         },
+         "examples": [
+          {
+           "text": "седьмой день",
+           "reading": "седьмо́й день",
+           "translation": {
+            "en": "the seventh day",
+            "de": "der siebte Tag"
+           }
+          },
+          {
+           "text": "десятый раз",
+           "reading": "деся́тый раз",
+           "translation": {
+            "en": "the tenth time",
+            "de": "das zehnte Mal"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "numbers-sound",
+       "title": {
+        "en": "Saying the numbers",
+        "de": "Zahlen aussprechen"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In the numbers from оди́ннадцать to девятна́дцать the д is not pronounced: двена́дцать is said двена́цать, пятна́дцать is said пятна́цать. In два́дцать and три́дцать, дц sounds like a long ц: два́дцать is said два́ццать. The hundreds from пятьсо́т to девятьсо́т are stressed on the last syllable: пятьсо́т, шестьсо́т, семьсо́т; compare две́сти, три́ста, четы́реста.",
+          "de": "In den Zahlen von оди́ннадцать bis девятна́дцать wird das д nicht ausgesprochen: двена́дцать klingt wie двена́цать, пятна́дцать wie пятна́цать. In два́дцать und три́дцать klingt дц wie ein langes ц: два́дцать klingt wie два́ццать. Die Hunderter von пятьсо́т bis девятьсо́т werden auf der letzten Silbe betont: пятьсо́т, шестьсо́т, семьсо́т. Vergleiche dagegen две́сти, три́ста, четы́реста."
+         },
+         "examples": [
+          {
+           "text": "пятнадцать лет",
+           "reading": "пятна́дцать лет",
+           "translation": {
+            "en": "fifteen years",
+            "de": "fünfzehn Jahre"
+           }
+          },
+          {
+           "text": "пятьсот рублей",
+           "reading": "пятьсо́т рубле́й",
+           "translation": {
+            "en": "five hundred roubles",
+            "de": "fünfhundert Rubel"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2-calendar",
+     "title": {
+      "en": "Weeks, months and weather",
+      "de": "Wochen, Monate und Wetter"
+     },
+     "topics": [
+      "calendar",
+      "weather"
+     ],
+     "grammar": [
+      "ru-grammar:a2-time-expr",
+      "ru-grammar:a2-pronoun-cases",
+      "ru-grammar:a2-dative-feel",
+      "ru-grammar:a2-adj-cases"
+     ],
+     "text": {
+      "title": "Какая погода?",
+      "titleReading": "Кака́я пого́да?",
+      "body": "Зимой в Москве холодно и идёт снег. Весной уже тепло. Летом бывает жарко, а осенью часто идёт дождь. А какое твоё любимое время года? Я люблю лето.",
+      "reading": "Зимо́й в Москве́ хо́лодно и идёт снег. Весно́й уже́ тепло́. Ле́том быва́ет жа́рко, а о́сенью ча́сто идёт дождь. А како́е твоё люби́мое вре́мя го́да? Я люблю́ ле́то.",
+      "translation": {
+       "en": "In winter it's cold in Moscow and it snows. In spring it's already warm. In summer it can be hot, and in autumn it often rains. And what is your favourite season? I love summer.",
+       "de": "Im Winter ist es in Moskau kalt, und es schneit. Im Frühling ist es schon warm. Im Sommer kann es heiß sein, und im Herbst regnet es oft. Und was ist deine Lieblingsjahreszeit? Ich liebe den Sommer."
+      }
+     }
+    },
+    {
+     "id": "a2-big-numbers",
+     "title": {
+      "en": "Numbers and dates",
+      "de": "Zahlen und Datumsangaben"
+     },
+     "topics": [
+      "numbers",
+      "calendar"
+     ],
+     "grammar": [
+      "ru-grammar:a2-dates"
+     ],
+     "text": {
+      "title": "День рождения",
+      "titleReading": "День рожде́ния",
+      "body": "Сегодня первое мая, и у меня день рождения: мне двадцать один год. Мама родилась пятого октября, а папа — третьего декабря. Мой брат родился в январе.",
+      "reading": "Сего́дня пе́рвое ма́я, и у меня́ день рожде́ния: мне два́дцать оди́н год. Ма́ма родила́сь пя́того октября́, а па́па — тре́тьего декабря́. Мой брат роди́лся в январе́.",
+      "translation": {
+       "en": "Today is the first of May, and it's my birthday: I'm twenty-one. My mum was born on the fifth of October, and my dad on the third of December. My brother was born in January.",
+       "de": "Heute ist der erste Mai, und ich habe Geburtstag: Ich bin jetzt einundzwanzig. Meine Mama ist am fünften Oktober geboren und mein Papa am dritten Dezember. Mein Bruder ist im Januar geboren."
+      }
+     }
+    },
+    {
+     "id": "a2-food",
+     "title": {
+      "en": "Food and meals",
+      "de": "Essen und Mahlzeiten"
+     },
+     "topics": [
+      "food"
+     ],
+     "grammar": [
+      "ru-grammar:a2-gen-prepositions"
+     ],
+     "text": {
+      "title": "Что на ужин?",
+      "titleReading": "Что на у́жин?",
+      "body": "— Что ты готовишь?\n— Суп и картошку с овощами.\n— А мясо есть?\n— Нет, сегодня без мяса. Но есть сыр, яблоки и мороженое.\n— Отлично! Я очень хочу есть.",
+      "reading": "— Что ты гото́вишь?\n— Суп и карто́шку с овоща́ми.\n— А мя́со есть?\n— Нет, сего́дня без мя́са. Но есть сыр, я́блоки и моро́женое.\n— Отли́чно! Я о́чень хочу́ есть.",
+      "translation": {
+       "en": "“What are you cooking?”\n“Soup, and potatoes with vegetables.”\n“Is there any meat?”\n“No, no meat today. But there's cheese, apples and ice cream.”\n“Great! I'm really hungry.”",
+       "de": "„Was kochst du?“\n„Suppe und Kartoffeln mit Gemüse.“\n„Gibt es auch Fleisch?“\n„Nein, heute ohne Fleisch. Aber es gibt Käse, Äpfel und Eis.“\n„Super! Ich habe großen Hunger.“"
+      }
+     }
+    },
+    {
+     "id": "a2-restaurant",
+     "title": {
+      "en": "At a restaurant",
+      "de": "Im Restaurant"
+     },
+     "topics": [
+      "drink",
+      "food",
+      "shopping"
+     ],
+     "grammar": [
+      "ru-grammar:a2-imperative"
+     ],
+     "text": {
+      "title": "В ресторане",
+      "titleReading": "В рестора́не",
+      "body": "— Принесите, пожалуйста, меню.\n— Вот, пожалуйста. Что будете пить?\n— Стакан сока. И салат, пожалуйста.\n— А на горячее?\n— Рыбу с рисом.\n— Хорошо. Сейчас принесу.",
+      "reading": "— Принеси́те, пожа́луйста, меню́.\n— Вот, пожа́луйста. Что бу́дете пить?\n— Стака́н со́ка. И сала́т, пожа́луйста.\n— А на горя́чее?\n— Ры́бу с ри́сом.\n— Хорошо́. Сейча́с принесу́.",
+      "translation": {
+       "en": "“Could you bring me the menu, please?”\n“Here you are. What would you like to drink?”\n“A glass of juice. And a salad, please.”\n“And for the main course?”\n“Fish with rice.”\n“Very good. I'll bring it right away.”",
+       "de": "„Bringen Sie mir bitte die Speisekarte.“\n„Bitte schön. Was möchten Sie trinken?“\n„Ein Glas Saft. Und einen Salat, bitte.“\n„Und als Hauptgericht?“\n„Fisch mit Reis.“\n„Gern. Kommt sofort.“"
+      }
+     }
+    },
+    {
+     "id": "a2-clothes",
+     "title": {
+      "en": "Clothes and colours",
+      "de": "Kleidung und Farben"
+     },
+     "topics": [
+      "clothing",
+      "colours",
+      "shopping"
+     ],
+     "grammar": [
+      "ru-grammar:a2-comparative"
+     ],
+     "text": {
+      "title": "Какое платье?",
+      "titleReading": "Како́е пла́тье?",
+      "body": "— Тебе нравится это платье?\n— Красное? Да, очень. Но мне больше нравится чёрное.\n— А рубашка?\n— Белая лучше, чем голубая.\n— Хорошо, берём чёрное платье и белую рубашку.",
+      "reading": "— Тебе́ нра́вится э́то пла́тье?\n— Кра́сное? Да, о́чень. Но мне бо́льше нра́вится чёрное.\n— А руба́шка?\n— Бе́лая лу́чше, чем голуба́я.\n— Хорошо́, берём чёрное пла́тье и бе́лую руба́шку.",
+      "translation": {
+       "en": "“Do you like this dress?”\n“The red one? Yes, very much. But I like the black one better.”\n“And the shirt?”\n“The white one is better than the light blue one.”\n“All right, we'll take the black dress and the white shirt.”",
+       "de": "„Gefällt dir dieses Kleid?“\n„Das rote? Ja, sehr. Aber das schwarze gefällt mir besser.“\n„Und das Hemd?“\n„Das weiße ist besser als das hellblaue.“\n„Gut, wir nehmen das schwarze Kleid und das weiße Hemd.“"
+      }
+     },
+     "notes": [
+      {
+       "id": "two-blues",
+       "title": {
+        "en": "Two blues",
+        "de": "Zwei Blautöne"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Russian has two words for blue: си́ний is blue, a full, strong blue; голубо́й is light blue, the colour of the sky. For Russians they are two different colours, like red and pink.",
+          "de": "Im Russischen gibt es zwei Wörter für Blau: си́ний ist ein kräftiges, sattes Blau, голубо́й ist hellblau, wie der Himmel. Für Russen sind das zwei verschiedene Farben, wie Rot und Rosa."
+         },
+         "examples": [
+          {
+           "text": "синяя куртка",
+           "reading": "си́няя ку́ртка",
+           "translation": {
+            "en": "a blue jacket",
+            "de": "eine blaue Jacke"
+           }
+          },
+          {
+           "text": "голубое платье",
+           "reading": "голубо́е пла́тье",
+           "translation": {
+            "en": "a light blue dress",
+            "de": "ein hellblaues Kleid"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2-city",
+     "title": {
+      "en": "Around the city",
+      "de": "In der Stadt unterwegs"
+     },
+     "topics": [
+      "city",
+      "position"
+     ],
+     "grammar": [
+      "ru-grammar:a2-po",
+      "ru-grammar:a2-instr-place"
+     ],
+     "text": {
+      "title": "Как пройти в музей?",
+      "titleReading": "Как пройти́ в музе́й?",
+      "body": "— Извините, где здесь музей?\n— Музей? Это близко. Идите прямо по этой улице, потом налево.\n— А библиотека?\n— Библиотека между почтой и парком.\n— Спасибо!",
+      "reading": "— Извини́те, где здесь музе́й?\n— Музе́й? Э́то бли́зко. Иди́те пря́мо по э́той у́лице, пото́м нале́во.\n— А библиоте́ка?\n— Библиоте́ка ме́жду по́чтой и па́рком.\n— Спаси́бо!",
+      "translation": {
+       "en": "“Excuse me, where is the museum?”\n“The museum? It's close by. Go straight along this street, then left.”\n“And the library?”\n“The library is between the post office and the park.”\n“Thank you!”",
+       "de": "„Entschuldigung, wo ist hier das Museum?“\n„Das Museum? Das ist ganz in der Nähe. Gehen Sie diese Straße geradeaus, dann links.“\n„Und die Bibliothek?“\n„Die Bibliothek ist zwischen der Post und dem Park.“\n„Danke!“"
+      }
+     }
+    },
+    {
+     "id": "a2-transport",
+     "title": {
+      "en": "Transport and travel",
+      "de": "Verkehrsmittel und Reisen"
+     },
+     "topics": [
+      "transport",
+      "travel",
+      "movement"
+     ],
+     "grammar": [
+      "ru-grammar:a2-idti-hodit",
+      "ru-grammar:a2-ehat-ezdit",
+      "ru-grammar:a2-motion-prefixes"
+     ],
+     "text": {
+      "title": "На вокзале",
+      "titleReading": "На вокза́ле",
+      "body": "Я еду в Петербург. Сначала я ехал на метро, потом шёл пешком. Сейчас я на вокзале. Билет у меня есть, паспорт тоже. А вот и поезд!",
+      "reading": "Я е́ду в Петербу́рг. Снача́ла я е́хал на метро́, пото́м шёл пешко́м. Сейча́с я на вокза́ле. Биле́т у меня́ есть, па́спорт то́же. А вот и по́езд!",
+      "translation": {
+       "en": "I'm going to St Petersburg. First I went by metro, then I walked. Now I'm at the station. I have my ticket, and my passport too. And here's the train!",
+       "de": "Ich fahre nach Sankt Petersburg. Zuerst bin ich mit der Metro gefahren, dann bin ich zu Fuß gegangen. Jetzt bin ich am Bahnhof. Die Fahrkarte habe ich, den Pass auch. Und da ist auch schon der Zug!"
+      }
+     }
+    },
+    {
+     "id": "a2-health",
+     "title": {
+      "en": "Body and health",
+      "de": "Körper und Gesundheit"
+     },
+     "topics": [
+      "body",
+      "health"
+     ],
+     "grammar": [
+      "ru-grammar:a2-short-adj"
+     ],
+     "text": {
+      "title": "У врача",
+      "titleReading": "У врача́",
+      "body": "— Что у вас болит?\n— Голова и нога.\n— Покажите, пожалуйста, ногу. Так… Ничего страшного. Работать можно, но много ходить нельзя.\n— Спасибо!",
+      "reading": "— Что у вас боли́т?\n— Голова́ и нога́.\n— Покажи́те, пожа́луйста, но́гу. Так… Ничего́ стра́шного. Рабо́тать мо́жно, но мно́го ходи́ть нельзя́.\n— Спаси́бо!",
+      "translation": {
+       "en": "“Where does it hurt?”\n“My head and my leg.”\n“Show me your leg, please. Right… It's nothing serious. You can work, but you mustn't walk a lot.”\n“Thank you!”",
+       "de": "„Was tut Ihnen weh?“\n„Der Kopf und das Bein.“\n„Zeigen Sie mir bitte das Bein. So … Das ist nichts Schlimmes. Sie dürfen arbeiten, aber nicht viel laufen.“\n„Danke!“"
+      }
+     },
+     "notes": [
+      {
+       "id": "two-verbs",
+       "title": {
+        "en": "боле́ть: to be ill or to hurt",
+        "de": "боле́ть: krank sein oder wehtun"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Two verbs look the same. The first, боле́ть (я боле́ю, он боле́ет), means “to be ill”. The second, боле́ть (боли́т, боля́т), means “to hurt”; it is used only in the third person, with the thing that hurts as the subject: У меня́ боли́т голова́.",
+          "de": "Zwei Verben sehen gleich aus. Das erste, боле́ть (я боле́ю, он боле́ет), heißt „krank sein“. Das zweite, боле́ть (боли́т, боля́т), heißt „wehtun“. Es steht nur in der 3. Person, und das Subjekt ist der Körperteil, der wehtut – wie im Deutschen: У меня́ боли́т голова́ („Mir tut der Kopf weh“)."
+         },
+         "examples": [
+          {
+           "text": "Я болею.",
+           "reading": "Я боле́ю.",
+           "translation": {
+            "en": "I'm ill.",
+            "de": "Ich bin krank."
+           }
+          },
+          {
+           "text": "У меня болит голова.",
+           "reading": "У меня́ боли́т голова́.",
+           "translation": {
+            "en": "My head hurts.",
+            "de": "Mir tut der Kopf weh."
+           }
+          },
+          {
+           "text": "У меня болят глаза.",
+           "reading": "У меня́ боля́т глаза́.",
+           "translation": {
+            "en": "My eyes hurt.",
+            "de": "Mir tun die Augen weh."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2-study",
+     "title": {
+      "en": "Studying and languages",
+      "de": "Lernen und Sprachen"
+     },
+     "topics": [
+      "school",
+      "language",
+      "communication"
+     ],
+     "grammar": [
+      "ru-grammar:a2-aspect-pairs",
+      "ru-grammar:a2-aspect-past"
+     ],
+     "text": {
+      "title": "Я изучаю русский",
+      "titleReading": "Я изуча́ю ру́сский",
+      "body": "Я студент. Я учусь в университете и изучаю русский язык. Каждый день я читаю тексты и пишу новые слова в тетрадь. Вчера я написал письмо по-русски. Преподаватель сказал: «Молодец!»",
+      "reading": "Я студе́нт. Я учу́сь в университе́те и изуча́ю ру́сский язы́к. Ка́ждый день я чита́ю те́ксты и пишу́ но́вые слова́ в тетра́дь. Вчера́ я написа́л письмо́ по-ру́сски. Преподава́тель сказа́л: «Молоде́ц!»",
+      "translation": {
+       "en": "I'm a student. I study at university, and I'm learning Russian. Every day I read texts and write new words in my notebook. Yesterday I wrote a letter in Russian. My teacher said: “Well done!”",
+       "de": "Ich bin Student. Ich studiere an der Universität und lerne Russisch. Jeden Tag lese ich Texte und schreibe neue Wörter in mein Heft. Gestern habe ich einen Brief auf Russisch geschrieben. Der Dozent hat gesagt: „Gut gemacht!“"
+      }
+     }
+    },
+    {
+     "id": "a2-work",
+     "title": {
+      "en": "Work and people",
+      "de": "Arbeit und Menschen"
+     },
+     "topics": [
+      "work",
+      "people",
+      "character"
+     ],
+     "grammar": [
+      "ru-grammar:a2-instr-role",
+      "ru-grammar:a2-svoy"
+     ],
+     "text": {
+      "title": "Кем ты работаешь?",
+      "titleReading": "Кем ты рабо́таешь?",
+      "body": "— Кем ты работаешь?\n— Я учительница. А ты?\n— Я работаю официантом. Встаю рано, а домой прихожу поздно.\n— Ты любишь свою профессию?\n— Да, у меня интересная работа.",
+      "reading": "— Кем ты рабо́таешь?\n— Я учи́тельница. А ты?\n— Я рабо́таю официа́нтом. Встаю́ ра́но, а домо́й прихожу́ по́здно.\n— Ты лю́бишь свою́ профе́ссию?\n— Да, у меня́ интере́сная рабо́та.",
+      "translation": {
+       "en": "“What do you do for a living?”\n“I'm a teacher. And you?”\n“I work as a waiter. I get up early and come home late.”\n“Do you like your job?”\n“Yes, my work is interesting.”",
+       "de": "„Was machst du beruflich?“\n„Ich bin Lehrerin. Und du?“\n„Ich arbeite als Kellner. Ich stehe früh auf und komme spät nach Hause.“\n„Magst du deinen Beruf?“\n„Ja, ich habe eine interessante Arbeit.“"
+      }
+     }
+    },
+    {
+     "id": "a2-free-time",
+     "title": {
+      "en": "Free time",
+      "de": "Freizeit"
+     },
+     "topics": [
+      "hobbies",
+      "sports",
+      "arts",
+      "media"
+     ],
+     "grammar": [
+      "ru-grammar:a2-hodil-byl",
+      "ru-grammar:a2-aspect-future",
+      "ru-grammar:a2-superlative"
+     ],
+     "text": {
+      "title": "Суббота и воскресенье",
+      "titleReading": "Суббо́та и воскресе́нье",
+      "body": "В субботу мы с другом ходили в кино. Это был самый интересный фильм в этом году! В воскресенье я гулял в парке и слушал музыку. А вечером мы играли в футбол. Футбол — мой любимый вид спорта.",
+      "reading": "В суббо́ту мы с дру́гом ходи́ли в кино́. Э́то был са́мый интере́сный фильм в э́том году́! В воскресе́нье я гуля́л в па́рке и слу́шал му́зыку. А ве́чером мы игра́ли в футбо́л. Футбо́л — мой люби́мый вид спо́рта.",
+      "translation": {
+       "en": "On Saturday my friend and I went to the cinema. It was the most interesting film this year! On Sunday I went for a walk in the park and listened to music. And in the evening we played football. Football is my favourite sport.",
+       "de": "Am Samstag war ich mit einem Freund im Kino. Das war der interessanteste Film in diesem Jahr! Am Sonntag bin ich im Park spazieren gegangen und habe Musik gehört. Und am Abend haben wir Fußball gespielt. Fußball ist mein Lieblingssport."
+      }
+     }
+    },
+    {
+     "id": "a2-nature",
+     "title": {
+      "en": "Animals, numbers and more",
+      "de": "Tiere, Zahlen und mehr"
+     },
+     "topics": [
+      "nature",
+      "animals",
+      "plants",
+      "geography"
+     ],
+     "grammar": [
+      "ru-grammar:a2-kotoryi"
+     ],
+     "text": {
+      "title": "Собака и кошка",
+      "titleReading": "Соба́ка и ко́шка",
+      "body": "У нас есть собака, которая любит гулять, и кошка, которая любит спать на солнце. Кошка у нас очень умная. Она не любит рыбу, но любит молоко.",
+      "reading": "У нас есть соба́ка, кото́рая лю́бит гуля́ть, и ко́шка, кото́рая лю́бит спать на со́лнце. Ко́шка у нас о́чень у́мная. Она́ не лю́бит ры́бу, но лю́бит молоко́.",
+      "translation": {
+       "en": "We have a dog that likes going for walks and a cat that likes sleeping in the sun. Our cat is very clever. She doesn't like fish, but she loves milk.",
+       "de": "Wir haben einen Hund, der gern spazieren geht, und eine Katze, die gern in der Sonne schläft. Unsere Katze ist sehr klug. Sie mag keinen Fisch, aber sie liebt Milch."
+      }
+     },
+     "notes": [
+      {
+       "id": "teens",
+       "title": {
+        "en": "Saying the numbers (review)",
+        "de": "Zahlen aussprechen (Wiederholung)"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "As a reminder: in the numbers from оди́ннадцать to девятна́дцать the д is not pronounced: трина́дцать is said трина́цать, четы́рнадцать is said четы́рнацать. In два́дцать and три́дцать, дц sounds like a long ц: три́дцать is said три́ццать. The hundreds from пятьсо́т to девятьсо́т are stressed on the last syllable: шестьсо́т, семьсо́т, восемьсо́т; compare две́сти, три́ста, четы́реста.",
+          "de": "Zur Wiederholung: In den Zahlen von оди́ннадцать bis девятна́дцать wird das д nicht ausgesprochen: трина́дцать klingt wie трина́цать, четы́рнадцать wie четы́рнацать. In два́дцать und три́дцать klingt дц wie ein langes ц: три́дцать klingt wie три́ццать. Die Hunderter von пятьсо́т bis девятьсо́т werden auf der letzten Silbe betont: шестьсо́т, семьсо́т, восемьсо́т. Vergleiche dagegen две́сти, три́ста, четы́реста."
+         },
+         "examples": [
+          {
+           "text": "девятнадцать лет",
+           "reading": "девятна́дцать лет",
+           "translation": {
+            "en": "nineteen years",
+            "de": "neunzehn Jahre"
+           }
+          },
+          {
+           "text": "семьсот рублей",
+           "reading": "семьсо́т рубле́й",
+           "translation": {
+            "en": "seven hundred roubles",
+            "de": "siebenhundert Rubel"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "level": 3,
+   "title": {
+    "en": "≈ B1",
+    "de": "≈ B1"
+   },
+   "units": [
+    {
+     "id": "b1-time",
+     "title": {
+      "en": "Time and numbers",
+      "de": "Zeit und Zahlen"
+     },
+     "topics": [
+      "time",
+      "numbers",
+      "measures"
+     ],
+     "grammar": [
+      "ru-grammar:b1-plural-cases",
+      "ru-grammar:b1-numerals-cases"
+     ]
+    },
+    {
+     "id": "b1-requests",
+     "title": {
+      "en": "Wishes and requests",
+      "de": "Wünsche und Bitten"
+     },
+     "topics": [
+      "communication",
+      "greetings"
+     ],
+     "grammar": [
+      "ru-grammar:b1-by-wish",
+      "ru-grammar:b1-particles"
+     ]
+    },
+    {
+     "id": "b1-if",
+     "title": {
+      "en": "Conditions and qualities",
+      "de": "Bedingungen und Eigenschaften"
+     },
+     "topics": [
+      "thinking",
+      "qualities"
+     ],
+     "grammar": [
+      "ru-grammar:b1-esli",
+      "ru-grammar:b1-by-unreal"
+     ]
+    },
+    {
+     "id": "b1-plans",
+     "title": {
+      "en": "Plans and purposes",
+      "de": "Pläne und Ziele"
+     },
+     "topics": [
+      "thinking"
+     ],
+     "grammar": [
+      "ru-grammar:b1-chtoby",
+      "ru-grammar:b1-chtoby-want"
+     ]
+    },
+    {
+     "id": "b1-news",
+     "title": {
+      "en": "Who said what",
+      "de": "Wer was gesagt hat"
+     },
+     "topics": [
+      "communication",
+      "media",
+      "technology"
+     ],
+     "grammar": [
+      "ru-grammar:b1-li",
+      "ru-grammar:b1-reported"
+     ]
+    },
+    {
+     "id": "b1-coming-going",
+     "title": {
+      "en": "Coming and going",
+      "de": "Kommen und Gehen"
+     },
+     "topics": [
+      "movement",
+      "position",
+      "actions"
+     ],
+     "grammar": [
+      "ru-grammar:b1-motion-pairs",
+      "ru-grammar:b1-time-clauses"
+     ]
+    },
+    {
+     "id": "b1-travel",
+     "title": {
+      "en": "Travel",
+      "de": "Reisen"
+     },
+     "topics": [
+      "travel",
+      "transport"
+     ],
+     "grammar": [
+      "ru-grammar:b1-carry",
+      "ru-grammar:b1-motion-prefixes-2"
+     ]
+    },
+    {
+     "id": "b1-character",
+     "title": {
+      "en": "People and character",
+      "de": "Menschen und Charakter"
+     },
+     "topics": [
+      "character",
+      "people",
+      "qualities"
+     ],
+     "grammar": [
+      "ru-grammar:b1-sebya",
+      "ru-grammar:b1-to-nibud"
+     ]
+    },
+    {
+     "id": "b1-relationships",
+     "title": {
+      "en": "Friends and feelings",
+      "de": "Freunde und Gefühle"
+     },
+     "topics": [
+      "relationships",
+      "feelings"
+     ],
+     "grammar": [
+      "ru-grammar:b1-each-other",
+      "ru-grammar:b1-ni-ne"
+     ]
+    },
+    {
+     "id": "b1-home-life",
+     "title": {
+      "en": "Home life",
+      "de": "Zu Hause"
+     },
+     "topics": [
+      "home",
+      "routine",
+      "family"
+     ],
+     "grammar": [
+      "ru-grammar:b1-nekogo",
+      "ru-grammar:b1-aspect-negation"
+     ]
+    },
+    {
+     "id": "b1-health",
+     "title": {
+      "en": "Health",
+      "de": "Gesundheit"
+     },
+     "topics": [
+      "health",
+      "body"
+     ],
+     "grammar": [
+      "ru-grammar:b1-aspect-infinitive",
+      "ru-grammar:b1-comparison-2"
+     ]
+    },
+    {
+     "id": "b1-shopping",
+     "title": {
+      "en": "Food, clothes and shopping",
+      "de": "Essen, Kleidung und Einkaufen"
+     },
+     "topics": [
+      "food",
+      "clothing",
+      "shopping",
+      "drink"
+     ],
+     "grammar": [
+      "ru-grammar:b1-passive-sya",
+      "ru-grammar:b1-short-participles"
+     ]
+    },
+    {
+     "id": "b1-free-time",
+     "title": {
+      "en": "Hobbies, sport and celebrations",
+      "de": "Hobbys, Sport und Feste"
+     },
+     "topics": [
+      "hobbies",
+      "arts",
+      "sports",
+      "festivals"
+     ],
+     "grammar": [
+      "ru-grammar:b1-long-passive-participles",
+      "ru-grammar:b1-active-participles"
+     ]
+    },
+    {
+     "id": "b1-nature",
+     "title": {
+      "en": "Nature, weather and places",
+      "de": "Natur, Wetter und Orte"
+     },
+     "topics": [
+      "nature",
+      "weather",
+      "geography",
+      "plants",
+      "animals"
+     ],
+     "grammar": [
+      "ru-grammar:b1-gerunds",
+      "ru-grammar:b1-impersonal"
+     ]
+    },
+    {
+     "id": "b1-society",
+     "title": {
+      "en": "Society, state and work",
+      "de": "Gesellschaft, Staat und Arbeit"
+     },
+     "topics": [
+      "society",
+      "work",
+      "law",
+      "school"
+     ],
+     "grammar": [
+      "ru-grammar:b1-cause-concession",
+      "ru-grammar:b1-tot-kto"
+     ]
+    }
+   ]
+  }
+ ],
+ "skip": [
+  "бой",
+  "генерал",
+  "глядеть",
+  "господин",
+  "должный",
+  "дух",
+  "едва",
+  "иной",
+  "капитан",
+  "ко",
+  "командир",
+  "кушать",
+  "лейтенант",
+  "мужик",
+  "об",
+  "сквозь",
+  "словно",
+  "чтоб"
+ ],
+ "grammarLanguages": {
+  "ru-grammar": {
+   "de": "ru-grammar-de"
+  }
+ }
+}

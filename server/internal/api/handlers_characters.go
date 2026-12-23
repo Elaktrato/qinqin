@@ -119,15 +119,17 @@ func (c *payloadCache) get(language string, cacheable bool, version func() (stri
 }
 
 // charactersCache keeps the last /api/characters payload per language
-// with a character universe (ja, zh), under lexicon.CharactersVersion.
+// with a character universe (ja, zh) and gloss language
+// (sharedGlossPreference: en or a language a server dictionary that is not
+// local is glossed in), under lexicon.CharactersVersion.
 // Languages without a universe are built (empty) and not cached.
 type charactersCache struct{ payloadCache }
 
-func (c *charactersCache) get(ctx context.Context, st lexicon.Store, language string) (*charactersPayload, error) {
-	return c.payloadCache.get(language, lexicon.HasCharacterUniverse(language),
+func (c *charactersCache) get(ctx context.Context, st lexicon.Store, language, glossLanguage string) (*charactersPayload, error) {
+	return c.payloadCache.get(language+"/"+glossLanguage, lexicon.HasCharacterUniverse(language),
 		func() (string, error) { return st.CharactersVersion(ctx) },
 		func(version string) (*charactersPayload, error) {
-			return buildCharactersPayload(ctx, st, language, version)
+			return buildCharactersPayload(ctx, st, language, glossLanguage, version)
 		})
 }
 
@@ -139,11 +141,12 @@ func (c *charactersCache) get(ctx context.Context, st lexicon.Store, language st
 const charactersFormat = 3
 
 // buildCharactersPayload lists, encodes and compresses language's
-// universe. The weak ETag names the body format, the language, the count
-// and a digest of the lexicon version (the latest stamps), the same for
-// both encodings.
-func buildCharactersPayload(ctx context.Context, st lexicon.Store, language, version string) (*charactersPayload, error) {
-	set, err := st.Characters(ctx, language)
+// universe, each character's gloss preferring glossLanguage. The weak ETag
+// names the body format, the language, the gloss language, the count and
+// a digest of the lexicon version (the latest stamps), the same for both
+// encodings.
+func buildCharactersPayload(ctx context.Context, st lexicon.Store, language, glossLanguage, version string) (*charactersPayload, error) {
+	set, err := st.Characters(ctx, language, glossLanguage)
 	if err != nil {
 		return nil, err
 	}
@@ -157,7 +160,7 @@ func buildCharactersPayload(ctx context.Context, st lexicon.Store, language, ver
 		}
 	}
 	sum := sha256.Sum256([]byte(version))
-	return encodePayload(body, version, fmt.Sprintf(`W/"chars%d-%s-%d-%s"`, charactersFormat, language, body.Count, hex.EncodeToString(sum[:8])))
+	return encodePayload(body, version, fmt.Sprintf(`W/"chars%d-%s-%s-%d-%s"`, charactersFormat, language, glossLanguage, body.Count, hex.EncodeToString(sum[:8])))
 }
 
 // encodePayload encodes body as JSON (HTML not escaped) and its gzip
@@ -184,7 +187,7 @@ func encodePayload(body any, version, etag string) (*charactersPayload, error) {
 
 // handleListCharacters serves GET /api/characters?language=: every
 // character of the language's universe in compact form, for the mastery
-// map. It is public. A missing or malformed language is 400; a
+// map of a signed-in caller. A missing or malformed language is 400; a
 // well-formed language without a universe (only ja and zh have one) gets
 // an empty list.
 //
@@ -196,6 +199,13 @@ func encodePayload(body any, version, etag string) (*charactersPayload, error) {
 // the zh pinyin rule, and the body carries "stale": true so the page can
 // ask for a re-seed (`qinqin seed`).
 //
+// Each character's meaning prefers the dictionaries glossed in the
+// caller's interface language, then English; the ETag names the gloss
+// language normalised as for a shared cache (sharedGlossPreference: en when
+// no live server dictionary is glossed in the interface language), not the
+// interface language itself, so a revalidation (every visit) never keeps
+// another language's list.
+//
 // The body is gzip-compressed when Accept-Encoding allows. It carries a
 // weak ETag and `Cache-Control: private, max-age=0, must-revalidate`: the
 // browser revalidates each visit and a matching If-None-Match gets a
@@ -206,11 +216,12 @@ func (s *dictAPI) handleListCharacters(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid language.")
 		return
 	}
-	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language)
+	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language, s.sharedGlossPreference(r, userOf(r).ID, false))
 	if err != nil {
 		writeInternal(w, r, err)
 		return
 	}
+	varyGlossPreference(w)
 	servePayload(w, r, p)
 }
 
@@ -220,7 +231,7 @@ func (s *dictAPI) handleListCharacters(w http.ResponseWriter, r *http.Request) {
 func servePayload(w http.ResponseWriter, r *http.Request, p *charactersPayload) {
 	h := w.Header()
 	h.Set("Cache-Control", "private, max-age=0, must-revalidate")
-	h.Set("Vary", "Accept-Encoding")
+	h.Add("Vary", "Accept-Encoding") // Add: keeps the Origin of a CORS answer (appcors.go)
 	h.Set("ETag", p.etag)
 	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), p.etag) {
 		w.WriteHeader(http.StatusNotModified)

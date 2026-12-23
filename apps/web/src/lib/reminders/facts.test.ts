@@ -4,7 +4,15 @@ import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 import { studyContext, type TestContext } from '#lib/testing/context.ts';
 import * as build from '#lib/testing/study.ts';
 import type { GoalView } from '#lib/goals/loadGoal.ts';
-import { MAX_BUCKETS, MAX_VACATION_DATES, buildFacts, dueBucketsOf, factsOf, vacationDatesOf } from './facts';
+import {
+	MAX_BUCKETS,
+	MAX_VACATION_DATES,
+	buildFacts,
+	dueBucketsOf,
+	factsOf,
+	restedDue,
+	vacationDatesOf
+} from './facts';
 
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
@@ -142,5 +150,17 @@ describe('publishFacts', () => {
 			streak: { current: 2, todayMet: false },
 			vacation: []
 		});
+	});
+});
+
+describe('restedDue', () => {
+	const day = studyDayOf([{ zone: 'UTC', from: null }]);
+	it('moves a due inside a rest to the start of the day after it', () => {
+		expect(restedDue('2026-12-18T08:00:00Z', '2026-12-23', day, '2026-12-17')).toBe('2026-12-24T00:00:00.000Z');
+		expect(restedDue('2026-12-30T08:00:00Z', '2026-12-23', day, '2026-12-17')).toBe('2026-12-30T08:00:00Z');
+	});
+	it('a rest that is over, or none, changes nothing', () => {
+		expect(restedDue('2026-12-18T08:00:00Z', '2026-12-16', day, '2026-12-17')).toBe('2026-12-18T08:00:00Z');
+		expect(restedDue('2026-12-18T08:00:00Z', undefined, day, '2026-12-17')).toBe('2026-12-18T08:00:00Z');
 	});
 });

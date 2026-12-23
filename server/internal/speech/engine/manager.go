@@ -5,8 +5,9 @@
 // timeout, a protocol violation or the server's shutdown.
 //
 // The boundary (plan D1, review focus 3): the sidecar gets an empty
-// environment except ORT_DYLIB_PATH, only absolute paths under its pack's
-// directory, and never a user id; frames are capped both ways; nothing a
+// environment except ORT_DYLIB_PATH, its pack's files as descriptors
+// (fd 3 on, named /proc/self/fd/N in a load, so that it can run as the
+// helpers' user, #622), and never a user id; frames are capped both ways; nothing a
 // user typed reaches a log line or an error message: errors carry codes,
 // and the sidecar's stderr is logged only as a line count.
 package engine
@@ -21,6 +22,7 @@ import (
 	"sync"
 	"time"
 
+	"qinqin/internal/helperproc"
 	"qinqin/internal/pack"
 )
 
@@ -53,7 +55,10 @@ var (
 // log). It is ErrFailed for errors.Is.
 type EngineError struct{ Code string }
 
+// Error names the sidecar's error code.
 func (e *EngineError) Error() string { return "speech engine: " + e.Code }
+
+// Unwrap makes errors.Is(err, ErrFailed) hold.
 func (e *EngineError) Unwrap() error { return ErrFailed }
 
 // errorCode is an error code as the contract writes them; anything else
@@ -95,13 +100,7 @@ func PackFromManifest(dir string, m pack.Manifest) (Pack, error) {
 }
 
 // key identifies what a load request loads.
-func (r loadRequest) key() string {
-	var v loadVoices
-	if r.Voices != nil {
-		v = *r.Voices
-	}
-	return fmt.Sprintf("%q %q %q %q %d", r.Model, v.Female, v.Male, r.Dict, r.Threads)
-}
+func (r loadRequest) key() string { return fmt.Sprintf("%s %d", r.files(), r.Threads) }
 
 // load is the pack's load request: every path absolute and under Dir.
 func (pk Pack) load(threads int) (loadRequest, error) {
@@ -402,6 +401,14 @@ func (m *Manager) ensure(s *slot, ls loads) (*proc, error) {
 		m.drop(s, p, errCrashed)
 		p = nil
 	}
+	if p != nil && p.pack != ls.full.files() {
+		// It holds another pack's files: a sidecar with this pack's
+		// replaces it.
+		p.stop(m.opt.Timeout)
+		m.forget(s, p)
+		m.logExit(s, p, "reload")
+		p = nil
+	}
 	if p != nil && (s.loaded == ls.full.key() || (ls.dict != nil && s.loaded == ls.dict.key())) {
 		return p, nil
 	}
@@ -411,12 +418,16 @@ func (m *Manager) ensure(s *slot, ls loads) (*proc, error) {
 	}
 	if p == nil {
 		var err error
-		if p, err = m.start(s); err != nil {
+		if p, err = m.start(s, ls.full); err != nil {
 			return nil, err
 		}
 	}
+	sent, err := p.local(load)
+	if err != nil {
+		return nil, err
+	}
 	start := time.Now()
-	a, _, err := p.roundTrip(load, m.opt.Timeout)
+	a, _, err := p.roundTrip(sent, m.opt.Timeout)
 	if err == nil && a.Type != "loaded" && a.Type != "error" {
 		err = fmt.Errorf("%w: a %q answer to a load", errProtocol, a.Type)
 	}
@@ -440,20 +451,39 @@ func (m *Manager) ensure(s *slot, ls loads) (*proc, error) {
 	return p, nil
 }
 
-// start starts s's sidecar (refused once the manager is closed).
-func (m *Manager) start(s *slot) (*proc, error) {
+// start starts s's sidecar with the files of full (refused once the
+// manager is closed). The files are opened and the process started outside
+// m.mu (a send to the helper launcher may wait); one that started as the
+// manager closed is killed here.
+func (m *Manager) start(s *slot, full loadRequest) (*proc, error) {
 	m.mu.Lock()
-	defer m.mu.Unlock()
-	if m.closed {
+	closed := m.closed
+	m.mu.Unlock()
+	if closed {
 		return nil, ErrClosed
 	}
-	p, err := startProc(m.opt.Path, m.opt.ORTDylib)
+	pf, err := openPack(full, helperproc.Through(Tool))
+	if err != nil {
+		// What the sidecar would answer to a load of a missing file.
+		m.opt.Logf("speech: %s engine not started: its pack files cannot be opened or shared with the helpers' user", s.lang)
+		return nil, &EngineError{Code: "load_failed"}
+	}
+	p, err := startProc(m.opt.Path, m.opt.ORTDylib, pf)
+	pf.close()
 	if err != nil {
 		m.opt.Logf("speech: %s engine did not start", s.lang)
 		return nil, fmt.Errorf("%w: start", ErrFailed)
 	}
+	m.mu.Lock()
+	if m.closed {
+		m.mu.Unlock()
+		p.kill()
+		p.reap()
+		return nil, ErrClosed
+	}
 	s.p = p
 	s.loaded, s.model = "", false
+	m.mu.Unlock()
 	m.opt.Logf("speech: %s engine started", s.lang)
 	return p, nil
 }

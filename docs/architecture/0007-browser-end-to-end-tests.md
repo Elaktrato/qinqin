@@ -31,8 +31,10 @@ main flows through those refactors and stays green.
 - **Stable by construction:** role and text locators; every wait is a web-first assertion or a poll on a
   condition, never a fixed sleep; no retries (a flaky test is fixed or quarantined with `test.fixme` and an
   issue); randomness the app draws from `Math.random` is seeded where a test depends on it.
-- **Functional only:** no visual snapshots, no axe scan (both decided in #157, see the plan
-  `docs/superpowers/plans/2026-11-23-e2e.md`).
+- **Functional only** (decided in #157, see the plan `docs/superpowers/plans/2026-11-23-e2e.md`), with the
+  later exceptions: the screenshot baselines (#402, their own Playwright project) and the axe audits (#369:
+  `axe.spec.ts` on every route, `axe-states.spec.ts` on the states a page load never shows, the add-on's pages in
+  `browser-addon.spec.ts`; the rules in `apps/web/e2e/support/axe.ts`, any finding fails).
 - **No network** but the local server: the browser context aborts a request to any other host and the test
   fails (`apps/web/e2e/support/fixtures.ts`).
 - **Phone width** (#296): every screen fits a 360 × 740 phone without scrolling sideways. The guard

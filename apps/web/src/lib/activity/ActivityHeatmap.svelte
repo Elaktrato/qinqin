@@ -2,14 +2,12 @@
 	import { onMount, untrack } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { activityLabel } from '#lib/activity/sources.ts';
 	import { fetchActivity, type ActivityResponse } from '#lib/api/stats.ts';
 	import {
 		HEATMAP_DAYS,
 		dayTooltip,
 		foldRange,
 		levelFor,
-		sourcePoints,
 		stageName,
 		vacationMarksRange,
 		windowStart,
@@ -40,30 +38,27 @@
 	import type { HeatmapLayout } from '#lib/widgets/options.ts';
 	import {
 		activityViewFor,
-		chipLabel,
 		createSaveQueue,
 		createSequencer,
 		effectiveScope,
 		heatmapStatus,
 		initialPrefs,
 		prefsChanged,
-		prefsLoaded,
-		toggleHidden
+		prefsLoaded
 	} from '#lib/activity/heatmapState.ts';
 	import { loadActivityView, saveActivityView, type StoredActivityView } from '#lib/activity/viewPrefs.ts';
 	import type { VacationPeriod } from '#lib/studycore/vacation.ts';
 	import { workspaceDisplay } from '#lib/languages/index.ts';
 	import WidgetCard from '#lib/widgets/WidgetCard.svelte';
-	import FilterTabs from '#lib/ui/FilterTabs.svelte';
 	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 	import type { WidgetStatus } from '#lib/widgets/types.ts';
 	import { useSession } from '#lib/context/context.ts';
 
 	const session = useSession();
 	// The core home heatmap: the server-aggregated activity (one request
-	// for every workspace and type), folded here per scope and filter, one
-	// cell per learner day (the user's time zone, lib/time/studyDay.ts) over the last 52 weeks. The view (scope, hidden
-	// types) is remembered per user.
+	// for every workspace and type), folded here per scope, one
+	// cell per learner day (the user's time zone, lib/time/studyDay.ts) over the last 52 weeks. Every activity type counts;
+	// the scope is remembered per user.
 	//
 	// `layout` picks the drawing (design §9 "Home"): the garden grid (the
 	// default, and Stats), the month calendar or this week. In This workspace
@@ -188,15 +183,8 @@
 	const byDay = $derived(
 		loaded ? foldRange(response ?? empty, view, range.from, range.to, marks) : new Map<string, DayActivity>()
 	);
-	// Chip counts ignore the filter, so a hidden type shows what it would add.
-	const chipPoints = $derived(
-		sourcePoints(
-			loaded ? foldRange(response ?? empty, { ...view, hidden: [] }, range.from, range.to, marks) : new Map()
-		)
-	);
-	const allHidden = $derived(sources.length > 0 && sources.every((s) => stored.hidden.includes(s.type)));
 	const days = $derived([...byDay.values()]);
-	// Flower stages: one workspace with a goal row; every type counts toward the goal, whatever the chips hide.
+	// Flower stages: one workspace with a goal row; every type counts toward the goal.
 	const stages = $derived.by((): Map<string, DayStage | null> => {
 		if (scope !== 'workspace' || workspaceId === null || response === null || !loaded) return new Map();
 		if (goals === null || goals.workspaceId !== workspaceId || goals.row === null) return new Map();
@@ -224,7 +212,7 @@
 			const isToday = day.day === today;
 			return {
 				day: day.day,
-				label: dayTooltip(day, sources, workspaceName, allHidden, { stage, today: isToday }),
+				label: dayTooltip(day, sources, workspaceName, { stage, today: isToday }),
 				level: levelFor(day.total),
 				vacation: day.vacation !== null,
 				today: isToday,
@@ -454,23 +442,6 @@
 		{/if}
 	{/snippet}
 
-	{#if sources.length > 0}
-		<!-- The types as the library's toggle tabs (#487): one row that scrolls sideways at phone width. -->
-		<div class="filters">
-			<FilterTabs
-				label={t('stats.activity.types')}
-				items={sources.map((source) => ({
-					id: source.type,
-					label: activityLabel(source),
-					count: chipPoints[source.type] ?? 0,
-					name: chipLabel(activityLabel(source), chipPoints[source.type] ?? 0)
-				}))}
-				pressed={sources.filter((source) => !stored.hidden.includes(source.type)).map((source) => source.type)}
-				ontoggle={(type) => remember({ ...stored, hidden: toggleHidden(stored.hidden, type) })}
-			/>
-		</div>
-	{/if}
-
 	<!-- The coloured tiles are for sighted users (tooltips via title); assistive
 	     tech gets the window summary and one list item per day with activity
 	     or a flower stage (HeatmapDayList). -->
@@ -510,8 +481,6 @@
 		<span>
 			{#if layout !== 'garden'}
 				<!-- The month and the week have their own summary line. -->
-			{:else if allHidden}
-				{t('stats.activity.allHidden')}
 			{:else if windowTotal === 0}
 				{t('stats.activity.noneYet', { weeks })}
 			{:else}
@@ -623,10 +592,6 @@
 
 	.switch input:disabled + .track {
 		opacity: 0.6;
-	}
-
-	.filters {
-		margin-top: var(--space-2);
 	}
 
 	/* The tiles of every layout (design §6 heatmap tint; tint only until the

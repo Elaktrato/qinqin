@@ -1,13 +1,14 @@
 // axe checks on every route (#369): each page of the app, signed in as a learner (and as the administrator for the
 // admin area), at phone and desktop width, in qinqin Day; every route again at phone width
-// in qinqin Night, and the core screens in the other house themes (Deep, the two high-contrast themes). A serious or
-// critical axe violation fails the test. The rules that run are WCAG 2.0/2.1/2.2 A and AA; a rule left out needs a
-// written ruling (docs/superpowers/plans/2026-12-05-369-lastpass.md, "Rulings") — none is left out today.
+// in qinqin Night, and the core screens in the other house themes (Deep, the two high-contrast themes). Any axe
+// violation fails the test, whatever its impact: the rules that run are WCAG 2.0/2.1/2.2 A and AA, axe's best
+// practices and label-in-name (support/axe.ts); a rule left out needs a written ruling
+// (docs/superpowers/plans/2026-12-05-369-lastpass.md, "Rulings") — none is left out today. The states a page load
+// never shows are audited in axe-states.spec.ts.
 //
 // A new route adds its path to ROUTES (or ADMIN_ROUTES); the route manifest (lib/ui/lint/pages.ts) lists them all.
 
 import { writeFileSync } from 'node:fs';
-import AxeBuilder from '@axe-core/playwright';
 import type { Page, TestInfo } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import type { Learner } from '../support/fixtures';
@@ -15,9 +16,7 @@ import { PHONE } from '../support/layout';
 import { addBook, addCards } from '../support/study';
 import { signInPage, type Api } from '../support/api';
 import { ADMIN } from '../support/build';
-
-/** The WCAG levels axe checks. */
-const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
+import { axeFindings, type AxeFinding } from '../support/axe';
 
 const WIDTHS = {
 	phone: { viewport: PHONE, isMobile: true, hasTouch: true },
@@ -220,8 +219,8 @@ async function useTheme(api: Api, t: Theme): Promise<void> {
 	});
 }
 
-/** One line per serious or critical violation: the rule, the route and the first nodes. */
-type Finding = string;
+/** One line per violation: the route, the impact, the rule and the first nodes. */
+type Finding = AxeFinding;
 
 async function audit(page: Page, path: string, scheme: Scheme | null): Promise<Finding[]> {
 	await page.goto(path);
@@ -243,18 +242,7 @@ async function audit(page: Page, path: string, scheme: Scheme | null): Promise<F
 			if (['fixed', 'sticky'].includes(getComputedStyle(el).position)) el.style.position = 'static';
 		}
 	});
-	const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-	return found.concat(
-		result.violations
-			.filter((v) => v.impact === 'serious' || v.impact === 'critical')
-			.map(
-				(v) =>
-					`${path} [${v.impact}] ${v.id}: ${v.nodes
-						.slice(0, 4)
-						.map((n) => n.target.join(' '))
-						.join(' | ')}${v.nodes.length > 4 ? ` (+${v.nodes.length - 4})` : ''}`
-			)
-	);
+	return found.concat(await axeFindings(page, path));
 }
 
 async function auditAll(page: Page, paths: string[], scheme: Scheme | null, info: TestInfo): Promise<void> {
@@ -268,7 +256,7 @@ async function auditAll(page: Page, paths: string[], scheme: Scheme | null, info
 	const file = info.outputPath('axe.txt');
 	writeFileSync(file, `${all.join('\n')}\n`);
 	await info.attach('axe', { path: file, contentType: 'text/plain' });
-	expect(all, 'serious or critical axe violations').toEqual([]);
+	expect(all, 'axe violations').toEqual([]);
 }
 
 /** The data the routes show: cards, a book, a group the learner is in (as a group admin), a second person. */

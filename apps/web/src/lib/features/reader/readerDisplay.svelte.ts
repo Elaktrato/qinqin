@@ -4,7 +4,7 @@
 // Built by BookReader at the place its effects had in BookView.
 import { tick, untrack } from 'svelte';
 import { createDisplayController, type DisplayController } from './displayController';
-import { DEFAULT_DISPLAY } from './displaySettings';
+import { DEFAULT_DISPLAY, defaultReadings } from './displaySettings';
 import { apiErrorMessage } from './errors';
 import { paragraphElement } from './dom';
 import { saveFurigana, browserStorage } from './prefs';
@@ -16,6 +16,7 @@ export function reducedMotion(): boolean {
 	return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/** The book reader's display settings and writing direction (#150, #418). */
 export class ReaderDisplay {
 	readonly #r: BookReader;
 	settings = $state(DEFAULT_DISPLAY);
@@ -55,12 +56,17 @@ export class ReaderDisplay {
 				this.#controller?.destroy();
 				this.#controller = null;
 				if (wsId === null) {
-					this.settings = { ...DEFAULT_DISPLAY, bookRuby: r.prefs.furigana };
+					this.settings = {
+						...DEFAULT_DISPLAY,
+						bookRuby: r.prefs.furigana,
+						readings: defaultReadings(r.book?.language)
+					};
 					return;
 				}
 				this.#controller = createDisplayController({
 					settings: () => r.settingsOf(wsId),
 					localFurigana: () => r.prefs.furigana,
+					language: () => r.settingsLanguageOf(wsId),
 					save: (patch) => session.workspaces.setSettings(wsId, patch),
 					onError: (err) => (this.notice = apiErrorMessage(err, 'display')),
 					onChange: (next) => (this.settings = next)

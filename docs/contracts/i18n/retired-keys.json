@@ -675,6 +675,12 @@
     "settings.home.previewHint",
     "settings.home.previewHintLanguage",
     "settings.home.title",
-    "settings.screens.layout"
+    "settings.screens.layout",
+    "reader.comprehension.showEnglish",
+    "reader.comprehension.hideEnglish",
+    "stats.activity.types",
+    "stats.activity.chip",
+    "stats.activity.allHidden",
+    "stats.activity.dayHidden"
   ]
 }

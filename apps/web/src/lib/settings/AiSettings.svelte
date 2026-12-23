@@ -13,9 +13,13 @@
 	} from '#lib/api/ai.ts';
 	import { aiErrorView } from '#lib/features/journal/aiErrors.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import AiProviderForm from './AiProviderForm.svelte';
+	import AiServerPanel from './AiServerPanel.svelte';
 	import { aiSettingsView, modelSuggestions } from './aiSettingsView';
-	import { Button, ConfirmSheet, Field, Row, Section, Tag } from '#lib/ui/index.ts';
+	import { Button, ConfirmSheet, Field, Notice, Row, Section, Tag } from '#lib/ui/index.ts';
 
 	let status = $state<AiStatus | null>(null);
 	let registry = $state<ProvidersResponse | null>(null);
@@ -27,7 +31,10 @@
 	let editingModel = $state<string | null>(null);
 	let modelDraft = $state('');
 
-	const view = $derived(status && registry ? aiSettingsView(status, registry) : null);
+	const session = useSession();
+	const view = $derived(
+		status && registry ? aiSettingsView(status, registry, session.permissions.can('aiOwnKey')) : null
+	);
 	const removingRow = $derived(view?.rows.find((r) => r.id === confirmingRemove) ?? null);
 
 	async function load(): Promise<void> {
@@ -112,6 +119,14 @@
 <!-- Settings → AI (#366, the SettingsAI board): one heading, the screen's own; the providers as rows (name, model,
      what it reads; Active in the accent), their actions as text, Remove behind a confirmation sheet; a new key; the
      server's custom endpoints for those who may add them. A key is never shown back, only its last characters. -->
+{#if !aiOn(session.features.list)}
+	<!-- The keys stay editable while the AI switch is off; this says why nothing uses them. -->
+	<Notice title={t('features.ai.switchedOff')}>
+		<Msg key="features.switchedOff.text">
+			{#snippet link(text: string)}<a href="/settings?tab=features">{text}</a>{/snippet}
+		</Msg>
+	</Notice>
+{/if}
 {#if loadError}
 	<p class="error" role="alert">{loadError}</p>
 	<Button onclick={load}>{t('settings.ai.retry')}</Button>
@@ -123,6 +138,9 @@
 	{/if}
 	{#if view.banner}
 		<p class="banner">{view.banner}</p>
+	{/if}
+	{#if view.server}
+		<AiServerPanel panel={view.server} />
 	{/if}
 
 	{#if view.rows.length > 0}

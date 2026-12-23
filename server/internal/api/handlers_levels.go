@@ -19,7 +19,7 @@ import (
 
 // handleSchemeEntries serves GET /api/schemes/{id}/entries: the scheme's
 // member entries — words and derived characters — across all its active
-// levels, or only one level's when ?level names it. It is public; an
+// levels, or only one level's when ?level names it, for a signed-in caller; an
 // unknown scheme or level name is 404.
 func (s *dictAPI) handleSchemeEntries(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
@@ -109,7 +109,7 @@ const schemeCharsFormat = 1
 // handleSchemeCharacters serves GET /api/schemes/{id}/characters: the
 // scheme's active levels in order, each with its Han characters as one
 // string (see levels.SchemeCharacters), for the mastery map's scheme
-// grouping. It is public like GET /api/schemes; an unknown, uninstalled
+// grouping of a signed-in caller; an unknown, uninstalled
 // or malformed scheme id is 404. The body carries a weak ETag over the
 // scheme's level and membership stamps and counts, revalidates each visit
 // (a match is a bodyless 304) and is gzip-compressed when accepted.
@@ -132,7 +132,7 @@ func (s *dictAPI) handleSchemeCharacters(w http.ResponseWriter, r *http.Request)
 	etag := fmt.Sprintf(`W/"schemechars%d-%d-%s"`, schemeCharsFormat, id, hex.EncodeToString(sum[:8]))
 	h := w.Header()
 	h.Set("Cache-Control", "private, max-age=0, must-revalidate")
-	h.Set("Vary", "Accept-Encoding")
+	h.Add("Vary", "Accept-Encoding") // Add: keeps the Origin of a CORS answer (appcors.go)
 	h.Set("ETag", etag)
 	if httpcache.ETagMatches(r.Header.Get("If-None-Match"), etag) {
 		w.WriteHeader(http.StatusNotModified)

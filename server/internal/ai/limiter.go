@@ -23,6 +23,20 @@ const SpeechHourlyLimit = 200
 // KindSpeak is the ai_calls kind of a speech call.
 const KindSpeak = "speak"
 
+// HearingHourlyLimit is the number of transcriptions of a recording
+// (#430, kind "hear") a user may make per rolling hour
+// (docs/contracts/hearing/hearing.json limits.hearPerHour): practice says
+// a word again and again, so hearing has its own lane.
+const HearingHourlyLimit = 120
+
+// SubtitlesHourlyLimit is the number of pieces of an audio or video file
+// a user may send for automatic subtitles per rolling hour (kind
+// "subtitles", docs/contracts/hearing/hearing.json
+// subtitles.piecesPerHour): a piece averages about 21 s of talk, so about
+// two and a half hours of sound an hour (a 2-hour MP3 fits), apart from
+// the checks of the hearing lane.
+const SubtitlesHourlyLimit = 450
+
 // RateLimitedError is returned when the user used up the hourly calls of a
 // lane; Limit is that lane's hourly number (0 reads as HourlyLimit).
 type RateLimitedError struct {
@@ -30,6 +44,7 @@ type RateLimitedError struct {
 	Limit      int
 }
 
+// Error says the hourly limit was reached; RetryAfter says how long to wait.
 func (e *RateLimitedError) Error() string { return "ai: hourly call limit reached" }
 
 // ErrInFlight means the user already has a provider call running.
@@ -51,6 +66,8 @@ type lane int
 const (
 	laneText lane = iota
 	laneSpeech
+	laneHearing
+	laneSubtitles
 )
 
 type laneKey struct {
@@ -61,7 +78,9 @@ type laneKey struct {
 // Limiter allows PerHour calls per user in a rolling hour (counted from the
 // ai_calls table, so the count survives restarts) and one call in flight;
 // speech calls (kind "speak") are counted apart, SpeechPerHour of them
-// (0: SpeechHourlyLimit), with their own call in flight.
+// (0: SpeechHourlyLimit), with their own call in flight, and so are
+// transcriptions (kind "hear", HearingHourlyLimit) and the pieces sent for
+// subtitles (kind "subtitles", SubtitlesHourlyLimit).
 type Limiter struct {
 	DB            *sql.DB
 	PerHour       int
@@ -93,6 +112,19 @@ func (l *Limiter) AcquireSpeech(ctx context.Context, userID int64) (release func
 	return l.acquire(ctx, userID, laneSpeech)
 }
 
+// AcquireHearing is Acquire for a transcription (#430): the hearing
+// lane's hourly count and its own slot.
+func (l *Limiter) AcquireHearing(ctx context.Context, userID int64) (release func(), err error) {
+	return l.acquire(ctx, userID, laneHearing)
+}
+
+// AcquireSubtitles is Acquire for a piece sent for automatic subtitles:
+// the subtitles lane's hourly count and its own slot, so a long podcast
+// neither waits for nor uses up the pronunciation checks.
+func (l *Limiter) AcquireSubtitles(ctx context.Context, userID int64) (release func(), err error) {
+	return l.acquire(ctx, userID, laneSubtitles)
+}
+
 func (l *Limiter) acquire(ctx context.Context, userID int64, ln lane) (release func(), err error) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -100,12 +132,17 @@ func (l *Limiter) acquire(ctx context.Context, userID int64, ln lane) (release f
 	if l.inflight[key] {
 		return nil, ErrInFlight
 	}
-	limit, filter := l.PerHour, `kind <> 'speak'`
-	if ln == laneSpeech {
+	limit, filter := l.PerHour, `kind NOT IN ('speak', 'hear', 'subtitles')`
+	switch ln {
+	case laneSpeech:
 		limit, filter = l.SpeechPerHour, `kind = 'speak'`
 		if limit <= 0 {
 			limit = SpeechHourlyLimit
 		}
+	case laneHearing:
+		limit, filter = HearingHourlyLimit, `kind = 'hear'`
+	case laneSubtitles:
+		limit, filter = SubtitlesHourlyLimit, `kind = 'subtitles'`
 	}
 	now := l.now()
 	cutoff := stamp(now.Add(-time.Hour))
@@ -151,12 +188,12 @@ func (l *Limiter) Record(ctx context.Context, c Call) error {
 }
 
 // CallsLastHour counts the user's calls in the rolling hour and their tokens
-// (the journal's lane: speech calls are not counted).
+// (the journal's lane: speech, hearing and subtitle calls are not counted).
 func (l *Limiter) CallsLastHour(ctx context.Context, userID int64) (int, Usage, error) {
 	var n int
 	var u Usage
 	err := l.DB.QueryRowContext(ctx, `SELECT COUNT(*), COALESCE(SUM(input_tokens), 0), COALESCE(SUM(output_tokens), 0)
-		FROM ai_calls WHERE user_id = ? AND at > ? AND kind <> 'speak'`, userID, stamp(l.now().Add(-time.Hour))).Scan(&n, &u.InputTokens, &u.OutputTokens)
+		FROM ai_calls WHERE user_id = ? AND at > ? AND kind NOT IN ('speak', 'hear', 'subtitles')`, userID, stamp(l.now().Add(-time.Hour))).Scan(&n, &u.InputTokens, &u.OutputTokens)
 	return n, u, err
 }
 

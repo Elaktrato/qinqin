@@ -39,6 +39,7 @@ const STATE_LABELS: Record<InviteDto['state'], MessageKey> = {
 	inactive: 'admin.invites.state.inactive'
 };
 
+/** The label of an invite's state; the state itself when it is unknown. */
 export function stateLabel(state: InviteDto['state']): string {
 	return Object.hasOwn(STATE_LABELS, state) ? t(STATE_LABELS[state]) : state;
 }
@@ -67,6 +68,7 @@ export function inviteRows(invites: readonly InviteDto[]): InviteRow[] {
 	}));
 }
 
+/** The note that invites do not work while registration is closed. */
 export function closedNote(): string {
 	return t('admin.invites.closedNote');
 }

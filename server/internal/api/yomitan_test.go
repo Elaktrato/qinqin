@@ -96,12 +96,13 @@ func TestYomitanSensesAndPicturesAreForSignedInUsers(t *testing.T) {
 		t.Fatal(err)
 	}
 	path := "/api/entries/" + itoa(entryID)
-	// A headword the local dictionary made is part of it (Ruling 19): an
-	// anonymous caller walking the ids gets 404, not its forms and readings.
+	// A headword the local dictionary made is part of it (Ruling 19): a
+	// signed-out caller walking the ids is turned away (the entry route
+	// needs a session), never shown its forms and readings.
 	resp := doJSON(t, http.MethodGet, e.ts.URL, path, "", nil)
 	body, _ := io.ReadAll(resp.Body)
 	resp.Body.Close()
-	if resp.StatusCode != http.StatusNotFound || strings.Contains(string(body), "猫又") {
+	if resp.StatusCode != http.StatusUnauthorized || strings.Contains(string(body), "猫又") {
 		t.Errorf("an anonymous caller gets the local headword: %d %s", resp.StatusCode, body)
 	}
 	var signed struct {

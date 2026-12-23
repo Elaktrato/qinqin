@@ -34,29 +34,54 @@ export interface FeedItem {
 	reacted: boolean;
 }
 
+/** GET /api/activity/sharing: what the person shares in their groups' activity feeds. */
 export async function loadFeedSharing(): Promise<FeedSharing> {
-	return (await api<{ sharing: FeedSharing }>('/api/activity/sharing')).sharing;
+	return (await api<{ sharing: FeedSharing }, 'GET /api/activity/sharing'>('/api/activity/sharing')).sharing;
 }
 
+/** PUT /api/activity/sharing: saves the feed sharing choices and returns them as stored. */
 export async function saveFeedSharing(sharing: FeedSharing): Promise<FeedSharing> {
-	return (await api<{ sharing: FeedSharing }>('/api/activity/sharing', { method: 'PUT', body: sharing })).sharing;
+	return (
+		await api<{ sharing: FeedSharing }, 'PUT /api/activity/sharing'>('/api/activity/sharing', {
+			method: 'PUT',
+			body: sharing
+		})
+	).sharing;
 }
 
+/** GET /api/groups/{id}/activity: a group's activity feed; none when the answer has no items. */
 export async function groupFeed(groupId: number): Promise<FeedItem[]> {
-	return (await api<{ items?: FeedItem[] }>(`/api/groups/${groupId}/activity`)).items ?? [];
+	return (
+		(await api<{ items?: FeedItem[] }, 'GET /api/groups/{id}/activity'>(`/api/groups/${groupId}/activity`)).items ??
+		[]
+	);
 }
 
+/** GET /api/groups/{id}/activity/preview: the short feed preview for a group. */
 export async function feedPreview(groupId: number): Promise<FeedItem[]> {
-	return (await api<{ items?: FeedItem[] }>(`/api/groups/${groupId}/activity/preview`)).items ?? [];
+	return (
+		(
+			await api<{ items?: FeedItem[] }, 'GET /api/groups/{id}/activity/preview'>(
+				`/api/groups/${groupId}/activity/preview`
+			)
+		).items ?? []
+	);
 }
 
+/**
+ * PUT /api/groups/{id}/activity/reaction: sets or clears the person's reaction on a feed item; returns the new
+ * count.
+ */
 export function reactToItem(
 	groupId: number,
 	item: FeedItem,
 	reacted: boolean
 ): Promise<{ reactions: number; reacted: boolean }> {
-	return api<{ reactions: number; reacted: boolean }>(`/api/groups/${groupId}/activity/reaction`, {
-		method: 'PUT',
-		body: { userId: item.userId, item: item.id, reacted }
-	});
+	return api<{ reactions: number; reacted: boolean }, 'PUT /api/groups/{id}/activity/reaction'>(
+		`/api/groups/${groupId}/activity/reaction`,
+		{
+			method: 'PUT',
+			body: { userId: item.userId, item: item.id, reacted }
+		}
+	);
 }

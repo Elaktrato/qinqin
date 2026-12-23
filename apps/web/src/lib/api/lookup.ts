@@ -1,5 +1,5 @@
 import { api } from './client';
-import { windowAt } from './segment';
+import { lookupWindow } from './lookupWindow';
 import type { LookupResult } from './types';
 
 /**
@@ -14,7 +14,8 @@ export const LOOKUP_WINDOW = 12;
  * lookupAt returns the dictionary results for the text starting at the
  * code-point `offset` of `text`, with start/end translated back to the
  * original text's offsets. Only a short window is sent (offset 0 on the
- * server) so the GET URL stays small. Resolves to [] without a request when
+ * server; in an alphabetic language the word around the offset, lookupWindow)
+ * so the GET URL stays small. Resolves to [] without a request when
  * the offset is out of range.
  */
 export async function lookupAt(
@@ -24,11 +25,11 @@ export async function lookupAt(
 	kinds?: string[],
 	signal?: AbortSignal
 ): Promise<LookupResult[]> {
-	const window = windowAt(text, offset, LOOKUP_WINDOW);
-	if (window === null) return [];
-	const query = new URLSearchParams({ lang, text: window, offset: '0' });
+	const sent = lookupWindow(lang, text, offset, LOOKUP_WINDOW, true);
+	if (sent === null) return [];
+	const query = new URLSearchParams({ lang, text: sent.window, offset: String(sent.at) });
 	for (const kind of kinds ?? []) query.append('kind', kind);
-	const body = await api<{ results?: LookupResult[] | null }>(`/api/lookup?${query}`, { signal });
+	const body = await api<{ results?: LookupResult[] | null }, 'GET /api/lookup'>(`/api/lookup?${query}`, { signal });
 	return (body?.results ?? []).map((r) => ({
 		...r,
 		forms: r.forms ?? [],
@@ -38,7 +39,7 @@ export async function lookupAt(
 		frequencies: r.frequencies ?? [],
 		senses: r.senses ?? [],
 		levels: r.levels ?? [],
-		start: r.start + offset,
-		end: r.end + offset
+		start: r.start + sent.base,
+		end: r.end + sent.base
 	}));
 }

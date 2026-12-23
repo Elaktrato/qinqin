@@ -2,6 +2,7 @@
 import type { AssignmentKind } from '#lib/api/classes.ts';
 import { t } from '#lib/i18n/index.ts';
 
+/** The label of an assignment kind. */
 export function kindLabel(kind: AssignmentKind): string {
 	switch (kind) {
 		case 'deck':

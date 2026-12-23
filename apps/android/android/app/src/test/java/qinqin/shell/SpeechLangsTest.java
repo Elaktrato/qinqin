@@ -30,6 +30,24 @@ public class SpeechLangsTest {
     }
 
     @Test
+    public void portugueseTriesPortugalThenBrazil() {
+        // #735: European Portuguese is taught; a Brazilian voice speaks only when the engine has no voice of Portugal.
+        assertArrayEquals(new String[] {"pt-PT", "pt-BR", "pt"}, SpeechLangs.candidates("pt"));
+        assertArrayEquals(new String[] {"pt-PT", "pt-BR", "pt"}, SpeechLangs.candidates("pt-PT"));
+        assertArrayEquals(new String[] {"pt-BR", "pt-PT", "pt"}, SpeechLangs.candidates("pt_BR"));
+    }
+
+    @Test
+    public void portugalNeedsAVoiceOfItsOwnCountry() {
+        // An engine answers LANG_AVAILABLE for pt-PT when it has only pt-BR: that voice would be Brazilian.
+        assertTrue(SpeechLangs.needsCountry("pt-PT"));
+        assertFalse(SpeechLangs.needsCountry("pt-BR"));
+        assertFalse(SpeechLangs.needsCountry("pt"));
+        assertFalse(SpeechLangs.needsCountry("zh-CN"));
+        assertFalse(SpeechLangs.needsCountry(null));
+    }
+
+    @Test
     public void garbageHasNoCandidates() {
         assertArrayEquals(new String[0], SpeechLangs.candidates(null));
         assertArrayEquals(new String[0], SpeechLangs.candidates(""));

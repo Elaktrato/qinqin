@@ -4,8 +4,8 @@ What is wrong with your server, and how to fix it. Useful before and after an up
 oddly. The same checks run in two places:
 
 - **Server admin → Health check** runs the *quick* checks: a summary, then per area what needs attention with its fix
-  (a command to run on the server, a link to the right Admin section, or a **Repair** button), and the passed checks
-  folded away.
+  (a command to run on the server, a link to the right Admin section, or a repair button), and the passed checks
+  folded away. **Check again** runs them once more.
 - **`qinqin doctor`** on the server runs the *full* checks: SQLite's complete `integrity_check`, every audio clip,
   font slice and download package hashed, and the bundled files against their pinned checksums.
 
@@ -23,17 +23,17 @@ docker compose exec qinqin qinqin doctor --fix      # apply the safe repairs, th
 | Packs | each pack folder's manifest and whether the stored licence terms still match it, the licence files of every installed pack, the audio and font files of the packs, pack data of packs that are no longer installed |
 | Download packages | built, current format and up to date with their packs; each file passes the four verification steps a client follows (the web: its size) |
 | Search | journal entries and own sentences missing from the search index, the index's own consistency |
-| Settings | `QINQIN_SECRET` set and able to decrypt every stored secret (by fingerprint: nothing is decrypted), the saved email settings, the web push key, the public URL, from the web the reverse proxy's forwarded headers, and the key exchange your proxy offers at the public https address (post-quantum or classical, below) |
-| Storage | free space on the data volume (warning below 10 % or 2 GiB, problem below 2 % or 500 MiB), folders of deleted accounts, the age of the last server backup made in Settings |
-| Bundled packs | packs this version ships that are not installed or are at another version (the case of the missing Japanese sentences after v0.8.0, #288), an unfinished first-start seed, the pinned checksums of the bundled files (`UPSTREAM.sha256`, command line only) |
+| Settings | `QINQIN_SECRET` set and able to decrypt every stored secret (by fingerprint: nothing is decrypted), the saved email settings, the web push key, the public URL (`QINQIN_PUBLIC_URL`, else the public URL of the email settings), from the web the reverse proxy's forwarded headers, and the key exchange your proxy offers at the public https address (post-quantum or classical, below) |
+| Storage | free space on the data volume (warning below 10 % or 2 GiB, problem below 2 % or 500 MiB), folders of deleted accounts and files of books or journal photos that belong to no entry any more ([Storage](Admin-storage#orphaned-files)), the age of the last server backup made in Settings |
+| Bundled packs | packs this version ships for the server's languages (picked in Setup or by `QINQIN_SEED_LANGUAGES`) that are not installed, installed bundled packs at another version (the case of the missing Japanese sentences after v0.8.0, #288), a server still waiting for its first administrator to pick the languages, an unfinished first-start seed, the pinned checksums of the bundled files (`UPSTREAM.sha256`, command line only) |
 
 Each finding is **ok**, a **warning** or a **problem**, with one line and its fix.
 
 ## Repairs
 
-`--fix` (and the Repair buttons) apply only safe repairs, and never delete anything you or your learners made:
+`--fix` (and the page's repair buttons) apply only safe repairs, and never delete anything you or your learners made:
 
-- **Checkpoint**: writes the write-ahead log back into the database.
+- **Run a checkpoint**: writes the write-ahead log back into the database.
 - **Rebuild download packages**: removes damaged package files (they are built from the database and never backed up)
   and builds every stale package again.
 - **Rebuild the search index**: indexes the learners' texts again.
@@ -42,6 +42,12 @@ Each repair is logged and shows in the audit log (Settings → Server admin → 
 only with the explicit `qinqin doctor --remove-orphans` (the server also removes them at every start).
 
 ## Notes
+
+- A fresh server with `QINQIN_SECRET`, `QINQIN_PUBLIC_URL` and a first server backup made in Settings shows no
+  warning on the page (#578). The public URL check uses `QINQIN_PUBLIC_URL` when it is set, the public URL of the email
+  settings otherwise, like the links in mails and push reminders.
+- After an upgrade, a bundled pack that is new in this version (for example `wiktionary-pitch`, new in v0.13.0) shows
+  as not installed until `qinqin seed` runs once; **Run seed** on the Updates page refreshes installed packs only.
 
 - `qinqin doctor` never migrates the database and works on a stopped server. It may also run while the server runs: the
   checks read a snapshot, and the repairs take the same locks as the server.

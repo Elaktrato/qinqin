@@ -25,6 +25,8 @@ import (
 //   - Suggest: three items "Topic 1".."Topic 3", each with up to 2 of the
 //     given words and the invented word "捏造" (for validation to drop).
 //   - Transcribe: "fake transcription"; unreadable below 100 bytes.
+//   - Hear (hearing.go, #430): 你好, こんにちは or "hello" by language; a
+//     silent WAV is heard as nothing.
 //   - Converse (converse.go): a fixed reply in the workspace language (zh and
 //     ja mention 学校) and Review's corrections of the new message.
 //   - Examples (examples.go): four fixed sentences around the word and one
@@ -38,6 +40,7 @@ import (
 //     corrections of the answer and two translations; five fixed prompts.
 type Fake struct{}
 
+// Validate rejects an APIKey containing "bad" with ErrKeyRejected.
 func (Fake) Validate(_ context.Context, c Credentials) error {
 	if strings.Contains(c.APIKey, "bad") {
 		return ErrKeyRejected
@@ -45,6 +48,8 @@ func (Fake) Validate(_ context.Context, c Credentials) error {
 	return nil
 }
 
+// Review answers the markers and the per-sentence annotations described on
+// Fake.
 func (Fake) Review(ctx context.Context, c Credentials, r ReviewRequest) (ReviewReply, error) {
 	switch {
 	case strings.Contains(r.Text, "[[fake:refusal]]"):
@@ -147,6 +152,8 @@ func (Fake) Review(ctx context.Context, c Credentials, r ReviewRequest) (ReviewR
 	}, nil
 }
 
+// Suggest returns three fixed topics, each with up to two of r.Words and
+// the invented word 捏造 for validation to drop.
 func (Fake) Suggest(_ context.Context, c Credentials, r SuggestRequest) (SuggestReply, error) {
 	var items []SuggestionItem
 	for i := 0; i < 3; i++ {
@@ -164,6 +171,8 @@ func (Fake) Suggest(_ context.Context, c Credentials, r SuggestRequest) (Suggest
 	return SuggestReply{Items: items, Model: c.Model}, nil
 }
 
+// Transcribe returns "fake transcription", unreadable when the image is
+// under 100 bytes.
 func (Fake) Transcribe(_ context.Context, c Credentials, r TranscribeRequest) (TranscribeReply, error) {
 	return TranscribeReply{Text: "fake transcription", Unreadable: len(r.Image) < 100, Model: c.Model}, nil
 }

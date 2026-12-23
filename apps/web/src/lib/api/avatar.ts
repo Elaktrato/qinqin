@@ -10,18 +10,24 @@ import type { Reauth } from '#lib/admin/reauth.ts';
 export async function uploadAvatar(picture: Blob): Promise<string> {
 	const form = new FormData();
 	form.set('file', picture, 'avatar.png');
-	const out = await api<{ avatarUrl: string }>('/api/account/avatar', { method: 'POST', body: form });
+	const out = await api<{ avatarUrl: string }, 'POST /api/account/avatar'>('/api/account/avatar', {
+		method: 'POST',
+		body: form
+	});
 	return out.avatarUrl;
 }
 
 /** removeAvatar removes your own picture (204 also when there is none). */
 export async function removeAvatar(): Promise<void> {
-	await api('/api/account/avatar', { method: 'DELETE' });
+	await api<void, 'DELETE /api/account/avatar'>('/api/account/avatar', { method: 'DELETE' });
 }
 
 /** removeUserAvatar: an administrator removes user `id`'s picture (audited; re-authenticated, #367). */
 export async function removeUserAvatar(id: number, reauth: Reauth): Promise<void> {
-	await api(`/api/admin/users/${id}/avatar`, { method: 'DELETE', body: { ...reauth } });
+	await api<void, 'DELETE /api/admin/users/{id}/avatar'>(`/api/admin/users/${id}/avatar`, {
+		method: 'DELETE',
+		body: { ...reauth }
+	});
 }
 
 /** The picture a path names, without the size: `/api/avatars/{user}/{hash}`. */

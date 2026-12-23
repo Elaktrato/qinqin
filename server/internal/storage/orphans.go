@@ -18,6 +18,9 @@ var liveQueries = map[string]string{
 	"level_members":   `SELECT l.scheme_id, COUNT(*) FROM level_members m JOIN levels l ON l.id = m.level_id WHERE m.deleted_at IS NULL GROUP BY 1`,
 	"sentences":       `SELECT source_pack, COUNT(*) FROM sentences WHERE source_pack IS NOT NULL AND source_pack <> '' AND deleted_at IS NULL GROUP BY 1`,
 	"grammar_lessons": `SELECT pack_id, COUNT(*) FROM grammar_lessons WHERE deleted_at IS NULL GROUP BY 1`,
+	// A lesson's key words have no tombstone of their own: they live while
+	// their lesson does.
+	"grammar_lesson_words": `SELECT l.pack_id, COUNT(*) FROM grammar_lesson_words w JOIN grammar_lessons l ON l.id = w.lesson_id WHERE l.deleted_at IS NULL GROUP BY 1`,
 }
 
 // OrphanRows is a pack content table's live rows that belong to no

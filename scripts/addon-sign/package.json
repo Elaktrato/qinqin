@@ -1,0 +1,15 @@
+{
+	"name": "qinqin-addon-sign",
+	"private": true,
+	"description": "The Firefox add-on's signing tool (#754): Mozilla's web-ext, run only by .github/workflows/addon-sign.yml.",
+	"license": "MIT",
+	"devDependencies": {
+		"web-ext": "10.9.0"
+	},
+	"overrides": {
+		"winreg": "1.2.5",
+		"parse5": "8.1.1",
+		"parse5-htmlparser2-tree-adapter": "8.0.2",
+		"parse5-parser-stream": "8.1.1"
+	}
+}

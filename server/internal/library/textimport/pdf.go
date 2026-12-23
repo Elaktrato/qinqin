@@ -59,7 +59,10 @@ func pdfChapters(data []byte) ([]library.Chapter, pdfMeta, error) {
 	if len(p.Pages) > pdfMaxPages {
 		return nil, pdfMeta{}, ErrTooLarge
 	}
-	var chapters []library.Chapter
+	var (
+		chapters []library.Chapter
+		count    tally
+	)
 	last := 0
 	for _, pg := range p.Pages {
 		switch {
@@ -70,7 +73,10 @@ func pdfChapters(data []byte) ([]library.Chapter, pdfMeta, error) {
 		}
 		last = pg.Page
 		c := library.Chapter{Title: pdfTitlePrefix + pdfLabel(pg.Label, pg.Page), Page: pg.Page}
-		for _, l := range lines(pg.Text) {
+		for l := range lines(pg.Text) {
+			if err := count.para(); err != nil {
+				return nil, pdfMeta{}, err
+			}
 			c.Paragraphs = append(c.Paragraphs, library.Paragraph{{Text: l}})
 		}
 		if len(c.Paragraphs) > 0 {

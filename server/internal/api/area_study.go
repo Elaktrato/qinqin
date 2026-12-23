@@ -2,6 +2,7 @@ package api
 
 import (
 	"qinqin/internal/courses"
+	"qinqin/internal/library/feeds"
 	"qinqin/internal/netguard"
 	"qinqin/internal/readnext"
 )
@@ -23,6 +24,7 @@ type studyAPI struct {
 	readNext     readnext.Memory  // POST /api/library/read-next: shared texts' tallies, one count at a time
 	courses      courses.Cache    // GET /api/courses/{id}: the filled courses per input fingerprint
 	testGate     reminderTestGate // one reminder test a minute per account
+	feeds        *feeds.Cache     // POST /api/library/feeds/*: fetched feeds per user, kept a short time
 }
 
 // routes is the area's part of the route table (server.routes).
@@ -114,6 +116,12 @@ func (s *studyAPI) routes() []route {
 		// Reading a photo for a lookup (#467, docs/contracts/recognize/): the photo is read and dropped.
 		{"GET /api/recognize", s.handleRecognizeCapabilities, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/recognize", s.handleRecognize, accUser, nil, noTok, ownWorkspace},
+		// Was a recording understood (#430, docs/contracts/hearing/): transcribed and compared, nothing kept.
+		{"GET /api/hearing", s.handleHearingCapabilities, accUser, nil, noTok, ownWorkspace},
+		{"POST /api/hearing", s.handleHearing, accUser, nil, noTok, ownWorkspace},
+		{"POST /api/hearing/transcribe", s.handleTranscribe, accUser, nil, noTok, ownWorkspace},
+		// A piece of an audio or video file written down for its automatic subtitles; nothing kept.
+		{"POST /api/hearing/subtitles", s.handleSubtitlePiece, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/journal/photos", s.handleUploadPhoto, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/journal/photos/{id}", s.handleGetPhoto, accUser, nil, noTok, ownObject},
 		{"PUT /api/journal/photos/{id}/keepalive", s.handlePhotoKeepalive, accUser, nil, noTok, ownObject},
@@ -138,9 +146,14 @@ func (s *studyAPI) routes() []route {
 		{"POST /api/translation/prompts/ai", s.handleTranslationDraftsAI, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/translation/exercises", s.handleListExercises, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/translation/exercises", s.handleCreateExercise, accUser, nil, noTok, ownWorkspace},
+		// Sentence dictation: the caller's saved sentences of the workspace's language.
+		{"GET /api/dictation/sentences", s.handleDictationSentences, accUser, nil, noTok, ownWorkspace},
 		// Comprehension questions with the learner's own AI key (#235,
 		// docs/contracts/comprehension/): nothing stored.
 		{"POST /api/reader/comprehension", s.handleComprehension, accUser, nil, noTok, ownSelf},
+		{"POST /api/weekly/coach", s.handleWeeklyCoach, accUser, nil, noTok, ownSelf},
+		// A story from the due words (docs/contracts/story/): kept as a book of the workspace.
+		{"POST /api/reader/story", s.handleStory, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/reader/comprehension/judge", s.handleComprehensionJudge, accUser, nil, noTok, ownSelf},
 		{"GET /api/translation/exercises/{id}", s.handleGetExercise, accUser, nil, noTok, ownObject},
 		{"DELETE /api/translation/exercises/{id}", s.handleDeleteExercise, accUser, nil, noTok, ownObject},
@@ -168,6 +181,11 @@ func (s *studyAPI) routes() []route {
 		{"GET /api/library/sources/{source}/browse", s.handleBrowseSource, accUser, nil, noTok, ownServer},
 		{"POST /api/library/sources/{source}/import", s.handleImportSource, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/library/graded", s.handleGradedCatalogue, accUser, nil, noTok, ownServer},
+		// News and feeds (docs/contracts/library/feeds.json): suggested feeds, a feed read when
+		// opened, and one of its items read into the library.
+		{"GET /api/library/feeds/suggested", s.handleSuggestedFeeds, accUser, nil, noTok, ownServer},
+		{"POST /api/library/feeds/read", s.handleReadFeed, accUser, nil, noTok, ownSelf},
+		{"POST /api/library/feeds/import", s.handleImportFeedItem, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/library/read-next", s.handleReadNext, accUser, nil, noTok, ownWorkspace},
 		{"PUT /api/features/{id}", s.handleSetFeature, accUser, nil, tokWriteAny, ownSelf},
 		{"GET /api/rows", s.handleListRows, accUser, nil, tokReadWS, ownWorkspace},

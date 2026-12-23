@@ -646,6 +646,8 @@ describe('the Dictionary views (#361)', () => {
 		render(Page, { context: ctx.context });
 		const strip = (await screen.findByRole('heading', { name: /Characters · 1/ })).closest('section')!;
 		expect(within(strip).getAllByRole('link')).toHaveLength(1);
+		// Asked without its tone, so every tone of gu comes back to pick from.
+		expect(searchMock).toHaveBeenCalledWith('zh', 'gu', expect.anything());
 		cleanup();
 		setUrl('/search?q=gu4&tone=0');
 		render(Page, { context: ctx.context });
@@ -659,6 +661,19 @@ describe('the Dictionary views (#361)', () => {
 		await screen.findByRole('heading', { name: /Words · 1/ });
 		expect(screen.queryByRole('heading', { name: /Characters/ })).toBeNull();
 		expect(screen.queryByRole('radiogroup')).toBeNull();
+	});
+
+	it('a toned pinyin word over capped results says only those were checked, not "the first 50 shown"', async () => {
+		searchMock.mockResolvedValue([
+			zhHit(1, '事实', 'word', 'shi4 shi2'),
+			zhHit(2, '逝世', 'word', 'shi4 shi4'),
+			...Array.from({ length: 48 }, (_, i) => zhHit(100 + i, `s${i}`, 'word', 'shi2 shi4'))
+		]);
+		setUrl('/search?q=shi4shi2');
+		render(Page, { context: ctx.context });
+		await screen.findByRole('heading', { name: /Words · 1/ });
+		expect(screen.getByText(/Only the first 50 dictionary results were checked/)).toBeTruthy();
+		expect(screen.queryByText(/Showing the first 50 results/)).toBeNull();
 	});
 
 	it('the My notes tab shows your own results, not the dictionary list', async () => {

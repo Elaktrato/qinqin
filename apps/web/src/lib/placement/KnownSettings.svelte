@@ -65,7 +65,7 @@
 		const lang = language;
 		schemes = null;
 		loadFailed = false;
-		getSchemes().then(
+		getSchemes(session.caches.schemeList).then(
 			(all) => {
 				if (lang !== language) return;
 				schemes = declarableSchemes(lang, all);

@@ -2,7 +2,9 @@
 	import { t } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { getSchemes } from '#lib/api/schemes.ts';
-	import { formatNumber } from '#lib/i18n/format.ts';
+	import { formatNumber, languageName } from '#lib/i18n/format.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { grammarLanguagePatch } from './explanation';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { browseView, pointGlyph, topicsOf } from './browse';
 	import { topicLabel } from './topics';
@@ -40,7 +42,10 @@
 		data = null;
 		error = '';
 		topic = '';
-		void Promise.all([loadReview(session, ws, now), getSchemes().catch(() => [] as Scheme[])]).then(
+		void Promise.all([
+			loadReview(session, ws, now),
+			getSchemes(session.caches.schemeList).catch(() => [] as Scheme[])
+		]).then(
 			([d, s]) => {
 				if (mine !== seq) return;
 				data = d;
@@ -59,6 +64,22 @@
 		options.sort((a, b) => a.label.localeCompare(b.label));
 		return [{ value: '', label: t('grammar.browse.allTopics') }, ...options];
 	});
+	// The explanation language (#766): shown when the lessons of the workspace's language come in more than one; the
+	// choice is the workspace's (settings key grammarLanguage) and the list reloads with it.
+	const languageOptions = $derived(
+		(data?.languages ?? []).map((code) => ({ value: code, label: languageName(code) }))
+	);
+	let languageError = $state('');
+	async function chooseLanguage(code: string): Promise<void> {
+		const ws = workspace;
+		if (ws === null || code === data?.language) return;
+		languageError = '';
+		try {
+			await session.workspaces.setSettings(ws.id, grammarLanguagePatch(code));
+		} catch (err) {
+			languageError = errorText(err, t('settings.saveFailed'));
+		}
+	}
 	// The search (#360, Grammar board): titles and summaries.
 	let search = $state('');
 	const view = $derived(
@@ -98,6 +119,17 @@
 				placeholder={t('grammar.browse.searchPlaceholder')}
 				bind:value={search}
 			/>
+			{#if languageOptions.length > 1}
+				<div class="topic">
+					<Select
+						label={t('grammar.browse.explainedIn')}
+						value={data.language ?? ''}
+						options={languageOptions}
+						error={languageError || undefined}
+						onchange={(e) => void chooseLanguage(e.currentTarget.value)}
+					/>
+				</div>
+			{/if}
 			{#if topicOptions.length > 1}
 				<div class="topic">
 					<Select label={t('grammar.browse.topic')} bind:value={topic} options={topicOptions} />

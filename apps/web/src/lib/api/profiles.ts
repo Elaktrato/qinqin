@@ -190,22 +190,27 @@ export function decodePerson(raw: unknown): ProfileView {
 	return decodeView(obj(raw).profile, 'none');
 }
 
+/** GET /api/profile: the person's own profile and privacy, decoded. */
 export async function loadMyProfile(): Promise<MineView> {
 	return decodeMine(await api<unknown>('/api/profile'));
 }
 
+/** PUT /api/profile: saves the profile fields; returns the profile as stored. */
 export async function saveProfile(f: ProfileFields): Promise<MineView> {
 	return decodeMine(await api<unknown>('/api/profile', { method: 'PUT', body: f }));
 }
 
+/** PUT /api/profile/privacy: saves who may see what of the profile. */
 export async function savePrivacy(p: Privacy): Promise<Privacy> {
 	return decodePrivacy(obj(await api<unknown>('/api/profile/privacy', { method: 'PUT', body: p })).privacy);
 }
 
+/** GET /api/profile/preview: the person's profile as a friend, a group member or a requester sees it. */
 export async function previewProfile(as: 'friend' | 'group' | 'requester'): Promise<ProfileView> {
 	return decodePerson(await api<unknown>(`/api/profile/preview?as=${as}`));
 }
 
+/** GET /api/people/{id}: another person's profile, as far as they let the person see it. */
 export async function loadPerson(id: number): Promise<ProfileView> {
 	return decodePerson(await api<unknown>(`/api/people/${id}`));
 }

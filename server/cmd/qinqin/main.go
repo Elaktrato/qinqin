@@ -54,6 +54,9 @@ var errUsage = errors.New("usage error")
 
 func main() {
 	setPrivateUmask()
+	if err := dropRoot(os.Getenv); err != nil {
+		log.Fatalf("qinqin: %v", err)
+	}
 	backup.AppVersion = version // every backup manifest (personal, server, off-site) names the release that wrote it
 	args := os.Args[1:]
 	cmd := "serve"
@@ -64,6 +67,8 @@ func main() {
 	switch cmd {
 	case "serve":
 		err = serveCmd(args)
+	case helperLauncherArg:
+		err = helperLauncherCmd(args)
 	case "seed":
 		err = seedCmd(args, os.Stdout)
 	case "adduser":
@@ -361,7 +366,7 @@ func newHTTPServer(h http.Handler) *http.Server {
 }
 
 // version is sent in the User-Agent of requests to the text sources and
-// reported by GET /api/version; set it at build time with -ldflags "-X
+// reported by GET /api/version to signed-in users; set it at build time with -ldflags "-X
 // main.version=1.2.3" (see commit and buildDate in buildinfo.go).
 var version = "dev"
 

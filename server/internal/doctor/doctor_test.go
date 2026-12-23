@@ -427,6 +427,40 @@ func TestEveryFingerprintColumnIsChecked(t *testing.T) {
 	}
 }
 
+// TestPublicURLFromEnvironment (#578): QINQIN_PUBLIC_URL alone clears the
+// check on a server without mail, wins over the email settings' address, and
+// a mismatch with it names the variable as the fix.
+func TestPublicURLFromEnvironment(t *testing.T) {
+	in := newInstance(t)
+	in.env["QINQIN_PUBLIC_URL"] = "http://localhost:8080/"
+	r := in.run()
+	expect(t, r, doctor.CheckMail, "notConfigured:ok")
+	expect(t, r, doctor.CheckPublicURL, "ok:ok")
+	if f := find(r, doctor.CheckPublicURL); f.Params["configured"] != "http://localhost:8080" {
+		t.Errorf("configured = %v, want the normalised QINQIN_PUBLIC_URL", f.Params["configured"])
+	}
+
+	in.exec(`INSERT INTO smtp_settings (id, host, port, tls_mode, from_address, public_url, updated_at)
+		VALUES (1, 'smtp.example.org', 587, 'starttls', 'qq@example.org', 'https://qq.example.org', ?)`, stamp)
+	in.req = &doctor.RequestView{Origin: "https://qq.example.org", Forwarded: true, PeerTrusted: true}
+	r = in.run()
+	expect(t, r, doctor.CheckPublicURL, "mismatch:warning")
+	if f := find(r, doctor.CheckPublicURL); f.Fix == nil || f.Fix.Docs != doctor.PublicURLDocs {
+		t.Errorf("fix = %+v, want the QINQIN_PUBLIC_URL wiki page", f.Fix)
+	}
+	in.req = &doctor.RequestView{Origin: "http://localhost:8080"}
+	expect(t, in.run(), doctor.CheckPublicURL, "ok:ok")
+
+	// Without the variable the email settings' address is used, and a
+	// mismatch points to the email settings.
+	delete(in.env, "QINQIN_PUBLIC_URL")
+	r = in.run()
+	expect(t, r, doctor.CheckPublicURL, "mismatch:warning")
+	if f := find(r, doctor.CheckPublicURL); f.Fix == nil || f.Fix.Settings != "email" || f.Fix.Docs != "" {
+		t.Errorf("fix = %+v, want the email settings", f.Fix)
+	}
+}
+
 func TestMailPublicURLAndProxy(t *testing.T) {
 	in := newInstance(t)
 	r := in.run()
@@ -493,10 +527,21 @@ func TestSeedStateAndPins(t *testing.T) {
 	}
 	in.root = []string{root}
 	expect(t, in.run(), doctor.CheckSeedMissing, "missing:warning")
+	// The first start installed another language: this pack is not missed.
+	in.exec(`INSERT INTO server_meta (key, value) VALUES ('packs_seed_choice', '{"languages":["xx"],"meanings":[]}')`)
+	expect(t, in.run(), doctor.CheckSeedMissing, "ok:ok")
+	// Waiting for the first administrator's languages.
+	in.exec(`INSERT INTO server_meta (key, value) VALUES ('packs_auto_seed', 'waiting')`)
+	expect(t, in.run(), doctor.CheckSeedMissing, "waiting:warning")
+	in.exec(`DELETE FROM server_meta WHERE key IN ('packs_seed_choice', 'packs_auto_seed')`)
 	importPack(t, in.db, dict)
 	expect(t, in.run(), doctor.CheckSeedMissing, "ok:ok")
 	in.exec(`UPDATE dictionaries SET version = '0' WHERE pack_id = 'dbtest-dict'`)
 	expect(t, in.run(), doctor.CheckSeedMissing, "outdated:warning")
+	// Installed though another language was chosen: still checked for drift.
+	in.exec(`INSERT INTO server_meta (key, value) VALUES ('packs_seed_choice', '{"languages":["xx"],"meanings":[]}')`)
+	expect(t, in.run(), doctor.CheckSeedMissing, "outdated:warning")
+	in.exec(`DELETE FROM server_meta WHERE key = 'packs_seed_choice'`)
 	in.exec(`INSERT INTO server_meta (key, value) VALUES ('packs_auto_seed', 'running')`)
 	expect(t, in.run(), doctor.CheckSeedMissing, "unfinished:warning", "outdated:warning")
 
@@ -524,3 +569,13 @@ func TestManyFindingsAreCapped(t *testing.T) {
 }
 
 func fingerprintOf(raw []byte) string { return secretbox.NewSealer(raw).Fingerprint() }
+
+// find is the first finding of a check.
+func find(r *doctor.Report, check string) doctor.Finding {
+	for _, f := range r.Findings {
+		if f.Check == check {
+			return f
+		}
+	}
+	return doctor.Finding{}
+}

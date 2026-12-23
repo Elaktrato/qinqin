@@ -9,7 +9,7 @@
 	import { Button, PageHead, Section } from '#lib/ui/index.ts';
 	import type { ComponentPack, Dictionary, FrequencyPack, LemmaPack, Scheme, StrokePack } from '#lib/api/types.ts';
 	import { getComponentPacks, getLemmaPacks } from '#lib/api/components.ts';
-	import { getOriginPacks, type OriginPack } from '#lib/api/origins.ts';
+	import { getGlyphFormPacks, getOriginPacks, type GlyphFormPack, type OriginPack } from '#lib/api/origins.ts';
 	import { getPitchPacks, type PitchPack } from '#lib/api/pitch.ts';
 	import { getStrokePacks } from '#lib/api/packages.ts';
 	import { imagePacks, type ImagePackInfo } from '#lib/api/images.ts';
@@ -30,6 +30,7 @@
 		componentsSection,
 		lemmaSection,
 		originsSection,
+		glyphFormsSection,
 		pitchSection,
 		creditView,
 		fontsSection,
@@ -86,7 +87,7 @@
 	async function loadAudio(): Promise<void> {
 		audioError = '';
 		try {
-			audioPacks = await api<AudioPackInfo[]>('/api/audio-packs', { auth: false });
+			audioPacks = await api<AudioPackInfo[], 'GET /api/audio-packs'>('/api/audio-packs', { auth: false });
 		} catch (err) {
 			audioPacks = [];
 			audioError = message(err, t('sources.error.audio'));
@@ -123,7 +124,7 @@
 		try {
 			// The list endpoint is public; a stale token must not turn a
 			// credits page into a login redirect.
-			dictionaries = await api<Dictionary[]>('/api/dictionaries', { auth: false });
+			dictionaries = await api<Dictionary[], 'GET /api/dictionaries'>('/api/dictionaries', { auth: false });
 		} catch (err) {
 			dictionaries = [];
 			error = message(err, t('sources.error.dictionaries'));
@@ -136,7 +137,9 @@
 		frequencyLoading = true;
 		frequencyError = '';
 		try {
-			frequencyPacks = await api<FrequencyPack[]>('/api/frequency-packs', { auth: false });
+			frequencyPacks = await api<FrequencyPack[], 'GET /api/frequency-packs'>('/api/frequency-packs', {
+				auth: false
+			});
 		} catch (err) {
 			frequencyPacks = [];
 			frequencyError = message(err, t('sources.error.frequency'));
@@ -187,6 +190,21 @@
 		} catch (err) {
 			originPacks = [];
 			originsError = message(err, t('sources.error.origins'));
+		}
+	}
+
+	// The Historical character forms section (#312) exists only while a glyph-forms pack is installed.
+	let glyphFormPacks = $state<GlyphFormPack[]>([]);
+	let glyphFormsError = $state('');
+	const glyphForms = $derived(glyphFormsSection(glyphFormPacks, glyphFormsError));
+
+	async function loadGlyphForms(): Promise<void> {
+		glyphFormsError = '';
+		try {
+			glyphFormPacks = await getGlyphFormPacks();
+		} catch (err) {
+			glyphFormPacks = [];
+			glyphFormsError = message(err, t('sources.error.glyphForms'));
 		}
 	}
 
@@ -275,7 +293,7 @@
 		schemesLoading = true;
 		schemesError = '';
 		try {
-			schemes = await api<Scheme[]>('/api/schemes', { auth: false });
+			schemes = await api<Scheme[], 'GET /api/schemes'>('/api/schemes', { auth: false });
 		} catch (err) {
 			schemes = [];
 			schemesError = message(err, t('sources.error.levels'));
@@ -317,6 +335,7 @@
 		loadSchemes();
 		loadComponents();
 		loadOrigins();
+		loadGlyphForms();
 		loadPitch();
 		loadLemma();
 		loadStrokes();
@@ -419,6 +438,21 @@
 			{/if}
 			<p class="notice">
 				{t('sources.origins.notice')}
+			</p>
+		</Section>
+	{/if}
+
+	{#if glyphForms.show}
+		<Section title={t('sources.glyphForms.title')} headingId="sources-glyph-forms">
+			{#if glyphFormsError}
+				<p class="error" role="alert">{glyphFormsError}</p>
+				<Button onclick={loadGlyphForms}>{t('sources.retry')}</Button>
+			{:else}
+				<PackTableView table={glyphForms.table} labelledBy="sources-glyph-forms" />
+				<PackNotes table={glyphForms.table} />
+			{/if}
+			<p class="notice">
+				{t('sources.glyphForms.notice')}
 			</p>
 		</Section>
 	{/if}

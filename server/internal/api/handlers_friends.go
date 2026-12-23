@@ -101,7 +101,7 @@ func (s *socialAPI) handleFriends(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r, err)
 		return
 	}
-	_, myToday, err := friends.Today(ctx, s.db, u.ID, now)
+	myDay, err := friends.DayOf(ctx, s.db, u.ID, now)
 	if err != nil {
 		writeInternal(w, r, err)
 		return
@@ -116,7 +116,7 @@ func (s *socialAPI) handleFriends(w http.ResponseWriter, r *http.Request) {
 		if !ok {
 			continue
 		}
-		view, err := s.friendViewOf(ctx, u.ID, f, myToday, now)
+		view, err := s.friendViewOf(ctx, u.ID, f, myDay, now)
 		if err != nil {
 			writeInternal(w, r, err)
 			return
@@ -143,22 +143,25 @@ func (s *socialAPI) handleFriends(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"sharing": sharing, "friends": out, "incoming": incoming, "outgoing": outgoing})
 }
 
-func (s *server) friendViewOf(ctx context.Context, me int64, f friends.Friend, myToday studyday.Date, now time.Time) (friendView, error) {
+// friendViewOf builds one friend's entry. Each person's learner days are
+// read once: mine by the caller for the whole list, the friend's here
+// (#589).
+func (s *server) friendViewOf(ctx context.Context, me int64, f friends.Friend, myDay friends.Day, now time.Time) (friendView, error) {
 	st := s.friendsStore()
 	view := friendView{Friend: f}
 	sh, err := st.SharingOf(ctx, f.UserID)
 	if err != nil {
 		return view, err
 	}
-	if view.Shared, err = friends.Numbers(ctx, s.db, f.UserID, sh, now); err != nil {
-		return view, err
-	}
-	_, theirToday, err := friends.Today(ctx, s.db, f.UserID, now)
+	theirDay, err := friends.DayOf(ctx, s.db, f.UserID, now)
 	if err != nil {
 		return view, err
 	}
-	week := friends.Monday(myToday)
-	if theirs := friends.Monday(theirToday); theirs.Before(week) {
+	if view.Shared, err = friends.NumbersOn(ctx, s.db, f.UserID, sh, theirDay); err != nil {
+		return view, err
+	}
+	week := friends.Monday(myDay.Today)
+	if theirs := friends.Monday(theirDay.Today); theirs.Before(week) {
 		week = theirs
 	}
 	g, err := st.GoalOf(ctx, me, f.UserID, week.String())
@@ -171,11 +174,11 @@ func (s *server) friendViewOf(ctx context.Context, me int64, f friends.Friend, m
 		if err != nil {
 			return view, err
 		}
-		a, err := friends.DaysReached(ctx, s.db, me, monday, g.Minutes, now)
+		a, err := friends.DaysReachedOn(ctx, s.db, me, myDay, monday, g.Minutes)
 		if err != nil {
 			return view, err
 		}
-		b, err := friends.DaysReached(ctx, s.db, f.UserID, monday, g.Minutes, now)
+		b, err := friends.DaysReachedOn(ctx, s.db, f.UserID, theirDay, monday, g.Minutes)
 		if err != nil {
 			return view, err
 		}
@@ -390,7 +393,8 @@ func (s *socialAPI) handleUnfriend(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleMuteFriend serves PUT /api/friends/{userId}/mute {muted}.
+// handleMuteFriend serves PUT /api/friends/{userId}/mute {muted}: the caller mutes or unmutes a
+// friend, whose activity then leaves or returns to their feed; the friendship stays.
 func (s *socialAPI) handleMuteFriend(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := groupPathID(w, r, "userId", "friend")

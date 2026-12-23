@@ -3,6 +3,7 @@ package lookup
 import (
 	"context"
 
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lexicon"
 )
 
@@ -10,7 +11,7 @@ import (
 // segmentation looks up every position of a text, and the same kana
 // prefixes recur in every sentence): entries by written form and by
 // reading, frequencies per entry, retired entries and dictionary names,
-// and the probes of the windows Prefetch filled it for.
+// the form index's lemmas, and the probes of the windows Prefetch filled it for.
 // It changes no result, only how often the database is asked. One cache
 // serves one language and one request; nil in Lang means no memo. Not safe
 // for concurrent use.
@@ -25,6 +26,16 @@ type Cache struct {
 	// limit; Prefetch alone writes them, LookupIn takes each out as it
 	// uses it.
 	probes map[probeKey]probed
+	// lemmaForms holds the form index's lemmas by key (forms.go), absent
+	// keys as nil.
+	lemmaForms map[string][]lemmaforms.Lemma
+	// older holds olderParts' answer for each word (oldspelling.go), at
+	// offsets 0 and the word's length; nil for none.
+	older map[string][]Result
+	// olderLeft is how many more distinct words olderParts may read
+	// (MaxOlderWords at first): past it, a word no entry matches stays
+	// unmatched, so a text full of names or another language stays cheap.
+	olderLeft int
 }
 
 // probeKey is a window and the limit buildProbes effectively had for it
@@ -32,6 +43,7 @@ type Cache struct {
 type probeKey struct {
 	window string
 	limit  int
+	words  bool // word mode (words.go)
 }
 
 // probed is a window's probes and the work building them spent.
@@ -52,7 +64,8 @@ func NewCache() *Cache {
 	return &Cache{
 		forms: map[string][]lexicon.Entry{}, readings: map[string][]lexicon.Entry{},
 		freqs: map[int64][]Frequency{}, retired: map[int64]bool{}, names: map[int64]string{},
-		probes: map[probeKey]probed{},
+		probes: map[probeKey]probed{}, lemmaForms: map[string][]lemmaforms.Lemma{},
+		older: map[string][]Result{}, olderLeft: MaxOlderWords,
 	}
 }
 

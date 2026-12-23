@@ -9,6 +9,7 @@ import type { Auth } from '#lib/auth/auth.svelte.ts';
 import { EventLog } from '#lib/events/index.ts';
 import { LookupsState } from '../lookups/state';
 import { FeatureSwitches } from '../features/switches.svelte';
+import { aiOn } from '../features/index.ts';
 import { Permissions } from '../groups/permissions.svelte';
 import { loadWorkspaceOrder, saveWorkspaceOrder } from '../workspace/order';
 import { StudyDays } from '../time/studyDays';
@@ -19,7 +20,8 @@ import { Warnings } from '#lib/safety/warnings.svelte.ts';
 import type { Connectivity } from '../pwa/offlineState.svelte';
 import { createStudyState, type StudyState } from '#lib/studycore/data.ts';
 import { ReviewOutbox } from '#lib/studycore/events.ts';
-import { createOutboxStore } from '#lib/studycore/outboxStore.ts';
+import { reportOutbox } from '#lib/native/index.ts';
+import { createOutboxStore, reportingStore } from '#lib/studycore/outboxStore.ts';
 import { flushQueuedRows } from '#lib/studycore/rowFlush.ts';
 import { sendPush } from '#lib/sync/push.ts';
 import { clearRecentSent, rememberSent } from '#lib/studycore/recentSent.ts';
@@ -43,10 +45,11 @@ import { forgetLineClips } from '#lib/features/reader/video/lineClips.ts';
 import { SpeakingStrictness } from '#lib/speaking/strictness.svelte.ts';
 import { WorkspaceRecovery } from '#lib/workspace/workspaceGone.ts';
 import { Workspaces } from '#lib/workspace/workspaces.svelte.ts';
+import { InstalledDictionaries } from '#lib/workspace/installedDictionaries.svelte.ts';
 import { createPlayer, type Player } from '../audio/player';
 import { AiVoice } from '../audio/aiVoice.svelte';
 import { NaturalVoice } from '../audio/naturalVoice.svelte';
-import { t } from '../i18n';
+import { getLanguage, t } from '../i18n';
 import { clipObjectUrl, readyClipUrl } from '../audio/source';
 import { SessionCaches } from './caches';
 import { OfflineDictionaries, browserOfflineDeps } from '#lib/offline/offline.svelte.ts';
@@ -64,6 +67,10 @@ export interface SessionDeps extends AppDeps {
 
 type Disposer = (reason: SessionEndReason) => void;
 
+/**
+ * One signed-in session (record 0009): owns every per-user cache and state object; disposing it stops their timers
+ * and listeners.
+ */
 export class Session {
 	readonly deps: SessionDeps;
 	#user = $state<number | null>(null);
@@ -116,6 +123,8 @@ export class Session {
 	readonly speakingStrictness: SpeakingStrictness;
 	/** The offline dictionaries of this device (#455): what is kept, the catalogue, the downloads. */
 	readonly offlineDictionaries: OfflineDictionaries;
+	/** The installed dictionaries and their meaning languages: the default dictionary order and a gloss's `lang`. */
+	readonly dictionaries: InstalledDictionaries;
 
 	constructor(deps: SessionDeps, user: number | null) {
 		this.deps = deps;
@@ -133,7 +142,10 @@ export class Session {
 			// The workspace's own switches (the settings key `features`); workspaces is set further down.
 			workspaceSettings: () => (this.workspaces as Workspaces | undefined)?.current?.settings
 		});
-		this.offlineDictionaries = new OfflineDictionaries(browserOfflineDeps(deps.indexedDB ?? null));
+		this.offlineDictionaries = new OfflineDictionaries({
+			...browserOfflineDeps(deps.indexedDB ?? null),
+			language: getLanguage
+		});
 		this.onDispose(() => this.offlineDictionaries.dispose());
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
 		this.onDispose(() => this.announcements.dispose());
@@ -141,6 +153,8 @@ export class Session {
 		this.onDispose(() => this.inbox.dispose());
 		this.warnings = new Warnings({ api, alive: () => this.alive });
 		this.permissions = new Permissions({ api, alive: () => this.alive });
+		// The interface language is the page catalogue's (a change of language reloads the page, record 0009).
+		this.dictionaries = new InstalledDictionaries({ api, alive: () => this.alive, language: getLanguage });
 		this.zone = new StudyDays({ local });
 		this.onDispose(() => this.zone.dispose());
 		this.events = new EventLog({
@@ -182,7 +196,12 @@ export class Session {
 		this.outbox = new ReviewOutbox({
 			post: (events) => this.events.post(events),
 			local,
-			store: createOutboxStore({ indexedDB: deps.indexedDB ?? null, local }),
+			// The Android shell hears the device's outbox size after every change (#456, lib/native/handover.ts).
+			store: reportingStore(
+				createOutboxStore({ indexedDB: deps.indexedDB ?? null, local }),
+				local,
+				(n) => void reportOutbox(n)
+			),
 			now,
 			timers: deps.timers,
 			window: deps.window,
@@ -242,6 +261,7 @@ export class Session {
 		this.speakingStrictness = new SpeakingStrictness({ local, user: () => this.#user });
 		this.aiVoice = new AiVoice({
 			settings: () => this.workspaces.current?.settings,
+			allowed: () => aiOn(this.features.list),
 			clips: this.caches.clips,
 			notify: (device) =>
 				this.notices.show(

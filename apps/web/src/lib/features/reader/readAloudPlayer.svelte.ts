@@ -37,6 +37,7 @@ export interface StartOptions {
 
 const ACTIVE: ReadonlySet<AloudState> = new Set(['checking', 'speaking', 'turn', 'turning']);
 
+/** Speaks a plan of utterances one after another, with pause, skip, speed and shadowing turns (#232). */
 export class ReadAloudPlayer {
 	state = $state<AloudState>('idle');
 	problem = $state<AloudProblem | null>(null);

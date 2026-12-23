@@ -46,22 +46,25 @@ func baseOf(spec ProviderSpec, cr Credentials) string {
 // provider's body reaches the error text or the log beyond kind, provider id,
 // status and our code.
 func (o *OpenAICompat) do(ctx context.Context, kind string, spec ProviderSpec, cr Credentials, method, path string, body any) ([]byte, int, error) {
-	var rdr *bytes.Reader
-	if body != nil {
-		b, err := json.Marshal(body)
-		if err != nil {
-			return nil, 0, ErrBadRequest
-		}
-		rdr = bytes.NewReader(b)
-	} else {
-		rdr = bytes.NewReader(nil)
+	if body == nil {
+		return o.doRaw(ctx, kind, spec, cr, method, path, "", nil)
 	}
-	req, err := http.NewRequestWithContext(ctx, method, baseOf(spec, cr)+path, rdr)
+	b, err := json.Marshal(body)
 	if err != nil {
 		return nil, 0, ErrBadRequest
 	}
-	if body != nil {
-		req.Header.Set("Content-Type", "application/json")
+	return o.doRaw(ctx, kind, spec, cr, method, path, "application/json", b)
+}
+
+// doRaw is do with a body already encoded (a multipart form, #430);
+// contentType "" sends no body.
+func (o *OpenAICompat) doRaw(ctx context.Context, kind string, spec ProviderSpec, cr Credentials, method, path, contentType string, body []byte) ([]byte, int, error) {
+	req, err := http.NewRequestWithContext(ctx, method, baseOf(spec, cr)+path, bytes.NewReader(body))
+	if err != nil {
+		return nil, 0, ErrBadRequest
+	}
+	if contentType != "" {
+		req.Header.Set("Content-Type", contentType)
 	}
 	if cr.APIKey != "" || spec.KeyRequired {
 		req.Header.Set("Authorization", "Bearer "+cr.APIKey)
@@ -269,6 +272,8 @@ func (o *OpenAICompat) run(ctx context.Context, task string, cr Credentials, use
 	return model, total, calls, nil
 }
 
+// Review asks an OpenAI-compatible provider for corrections of r.Text and
+// an overall verdict, with one repair call when the reply does not decode.
 func (o *OpenAICompat) Review(ctx context.Context, cr Credentials, r ReviewRequest) (ReviewReply, error) {
 	var out reviewWire
 	msgR := reviewUserMessage(r, newNonce())
@@ -283,6 +288,8 @@ func (o *OpenAICompat) Review(ctx context.Context, cr Credentials, r ReviewReque
 	return rep, nil
 }
 
+// Suggest asks an OpenAI-compatible provider for topic ideas, with one
+// repair call.
 func (o *OpenAICompat) Suggest(ctx context.Context, cr Credentials, r SuggestRequest) (SuggestReply, error) {
 	var out suggestWire
 	msgS := suggestUserMessage(r, newNonce())
@@ -290,6 +297,8 @@ func (o *OpenAICompat) Suggest(ctx context.Context, cr Credentials, r SuggestReq
 	return SuggestReply{Items: out.Items, Model: model, Usage: usage, Calls: calls}, err
 }
 
+// Transcribe sends one photo as a data URL; any MediaType but image/jpeg is
+// ErrBadRequest. The repair turn, if needed, does not send the photo again.
 func (o *OpenAICompat) Transcribe(ctx context.Context, cr Credentials, r TranscribeRequest) (TranscribeReply, error) {
 	if r.MediaType != "image/jpeg" {
 		return TranscribeReply{}, ErrBadRequest

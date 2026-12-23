@@ -15,15 +15,15 @@ import (
 type Kind string
 
 const (
-	KindReset     Kind = "reset"
-	KindLoginCode Kind = "login_code"
-	KindMFACode   Kind = "mfa_code"
+	KindReset     Kind = "reset"      // the password reset link
+	KindLoginCode Kind = "login_code" // the code of a sign-in by email
+	KindMFACode   Kind = "mfa_code"   // the two-step sign-in code
 	// KindConfirmChange is the code that confirms a change to one's own
 	// account from a signed-in session (#424): no password was asked for it.
 	KindConfirmChange Kind = "confirm_change"
-	KindVerifyEmail   Kind = "verify_email"
-	KindTest          Kind = "test"
-	KindEmailChanged  Kind = "email_changed"
+	KindVerifyEmail   Kind = "verify_email"  // the code that confirms an address
+	KindTest          Kind = "test"          // the administrator's test message
+	KindEmailChanged  Kind = "email_changed" // tells the old address it was replaced
 	// KindEmailRemoved tells the old address that it was removed from the
 	// account (#447), like KindEmailChanged for a change: no link, no code.
 	KindEmailRemoved Kind = "email_removed"
@@ -31,8 +31,8 @@ const (
 	// address's consent (#378): the link to confirm or cancel it, and the
 	// address asked for (body only).
 	KindEmailChangeConfirm Kind = "email_change_confirm"
-	KindEmailRemoveConfirm Kind = "email_remove_confirm"
-	KindReminder           Kind = "reminder"
+	KindEmailRemoveConfirm Kind = "email_remove_confirm" // the removal's counterpart of KindEmailChangeConfirm
+	KindReminder           Kind = "reminder"             // a study reminder (internal/reminders)
 	// KindOffsiteFailed tells the administrators a scheduled off-site
 	// backup failed (#233).
 	KindOffsiteFailed Kind = "offsite_failed"
@@ -40,12 +40,15 @@ const (
 	// that sign-ups wait (naming nobody); the person is told the decision,
 	// with the administrator's message when there is one.
 	KindRegistrationWaiting  Kind = "registration_waiting"
-	KindRegistrationApproved Kind = "registration_approved"
-	KindRegistrationDenied   Kind = "registration_denied"
+	KindRegistrationApproved Kind = "registration_approved" // the sign-up was approved: sign in with the password
+	KindRegistrationDenied   Kind = "registration_denied"   // the sign-up was refused
+	// KindRegistrationApprovedProvider: the approval of a sign-up through a
+	// sign-in provider (#379), which signs in there and has no password.
+	KindRegistrationApprovedProvider Kind = "registration_approved_provider"
 	// An administrator required a new password at the next sign-in, or
 	// signed the person out everywhere (#316, bulk actions).
 	KindPasswordChangeRequired Kind = "password_change_required"
-	KindSignedOut              Kind = "signed_out"
+	KindSignedOut              Kind = "signed_out"        // signed out everywhere
 	KindSignedOutTokens        Kind = "signed_out_tokens" // signed out, and the access tokens revoked
 	// KindAnnouncement is an administrator's announcement sent by email
 	// (#320): the subject names only the site, the body carries the text.
@@ -54,7 +57,7 @@ const (
 	// naming the dates of the steps that follow, and the notice that the
 	// account was disabled. Subjects name only the site.
 	KindInactiveWarning  Kind = "inactive_warning"
-	KindInactiveDisabled Kind = "inactive_disabled"
+	KindInactiveDisabled Kind = "inactive_disabled" // the account was disabled by the policy
 	// KindJournalActivity tells a person that something is new on a shared
 	// journal entry (#59), through the reminder channel: it names nobody
 	// and no entry, only the site and the link.
@@ -155,10 +158,14 @@ type TemplateData struct {
 	// Address is the new address of a pending address change (#378), in
 	// the body of the mail to the old address only.
 	Address string
+
+	// Provider is the sign-in provider's name in the approval of a provider
+	// sign-up (#379), body only.
+	Provider string
 }
 
 func (d TemplateData) args() map[string]any {
-	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text, "user": d.User, "date": d.Date, "address": d.Address, "note": ""}
+	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text, "user": d.User, "date": d.Date, "address": d.Address, "provider": d.Provider, "note": ""}
 }
 
 // noteKey is the line that carries an administrator's message (#321).

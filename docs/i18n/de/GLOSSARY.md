@@ -123,6 +123,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 |---|---|---|
 | administrator (in running text, "ask an administrator") | die Administration / ein Admin | gender-neutral and short; labels/roles keep „Administrator“ |
 | user (admin role/list) | der Benutzer | |
+| disable / disabled / enable (an account: by an admin or by the inactivity rule) | sperren / gesperrt / entsperren | never „deaktivieren“ (2026-12-16: the user list, its filter and the sign-in error say „Gesperrt“, so the inactivity steps, their audit lines and mails do too) |
 | invite / invite link | die Einladung / der Einladungslink | |
 | reset link | der Link zum Zurücksetzen | |
 | recovery code | der Wiederherstellungscode | |
@@ -132,7 +133,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | server backup | die Serversicherung | |
 | offline reading (OCR of journal photos) | die Offline-Texterkennung | |
 | highlight / bookmark (books) | die Markierung / das Lesezeichen | |
-| AI / AI key / provider | KI / KI-Schlüssel / der Anbieter | |
+| AI / AI key / provider | KI / API-Schlüssel / der Anbieter | owner's decision 2026-12-16: „API-Schlüssel“, never „KI-Schlüssel“ (the field the key goes into says so too) |
 | study history | der Lernverlauf | |
 | Starter mode / Starter words | Starter-Modus / Starter-Wörter | feature name kept |
 | level session | die Stufen-Lernsitzung | |
@@ -333,7 +334,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Storage (admin page and section) / disk / free on the disk | der Speicherplatz / der Datenträger / frei auf dem Datenträger | Einstellungen → Admin → Speicherplatz |
 | measure / measurement / Measure again | messen / die Messung / Neu messen | status line „Wird gemessen…“ |
 | backups made before a restore / the copy | die Sicherungen vor einer Wiederherstellung / die Kopie | with a verb, use a relative clause („…, die vor einer Wiederherstellung angelegt wurden“) so „vor“ does not attach to the verb |
-| AI audio (AI voice clips kept on the server) / clear | das KI-Audio / löschen | the learner's own key is the „KI-Schlüssel“, never „API-Schlüssel“ |
+| AI audio (AI voice clips kept on the server) / clear | das KI-Audio / löschen | the learner's own key is the „API-Schlüssel“ (see AI key above) |
 | person / people (accounts in admin headings and prose) | die Person / Personen | „Nach Person“, „Alle {count} Personen anzeigen“; role and list labels stay „Benutzer“; „Benutzerdaten“ |
 | largest items | Größte Einzelposten | not „Einträge“ (dictionary, journal) and not „Elemente“ |
 | table / row (database) / write-ahead log | die Tabelle / die Zeile / das Write-Ahead-Log | |
@@ -501,3 +502,37 @@ Settled by the #376 adjudication (2026-12-03) from two independent agent reviews
 | since + a formatted date | seit dem {date} | as the „am“ rule for dates |
 | ellipsis after a word | „Wird geladen…“, „Teilen…“ | no space before a trailing ellipsis; a space only where „…“ stands for left-out words („Reisen …“, „Weiter mit …“) |
 | decimal numbers shown to people | formatted in the interface locale: „4,5 ★ (12)“, „4,5 von 5“ | the code formats them (`formatNumber`, `formatRating`); never a raw number in a message |
+
+## Cyrillic trainer (#711)
+
+| English | German | Note |
+|---|---|---|
+| italic / in italics | kursiv / Kursivschrift | „Kursiv“ as the mode's tab |
+| upright (letter form) | aufrecht | never „gerade“ (also "just now", "even") |
+| phonetic keyboard layout | „Russisch – Phonetisch“ (option label: Phonetisch) | the macOS name, quoted where it names the setting; Windows' „Mnemonisch“ is another layout |
+| keyboard (layout choice) | Tastatur | not „Layout“ |
+| school cursive (handwritten letter form) | Schreibschrift | „in Schreibschrift geschrieben“; not „handgeschrieben“ for a font |
+
+## The Android app's own update (#731)
+
+Settled by the #731 adjudication (2026-12-20) from two agent reviews.
+
+| English | German | Note |
+|---|---|---|
+| app update / Update (button) | das Update, das App-Update / „Aktualisieren“ | not „Aktualisierung“ in prose |
+| Version X is ready (an update to install) | „Version {version} ist verfügbar“ | as `pwa.update.available` |
+| check for updates (the switch, the state) | nach Updates suchen / die Suche nach Updates | never „Prüfung“ (the exam); the verb „prüfen“ for verifying a file and „Zuletzt geprüft am“ |
+| the download (the file) / the download (the process) | die heruntergeladene Datei / der Download | the verb is „herunterladen“, never a bare „laden“ |
+| release page / release notes | die Release-Seite (GitHub's page) / die Versionshinweise | everywhere else „Version“, not „Release“ |
+| free space on the phone | der Speicherplatz | a bare „Speicher“ can mean memory |
+
+## Browser add-on updates (#754)
+
+| English | German | Note |
+|---|---|---|
+| Version X is available. | Version X ist verfügbar. | as the Android app's „Version X ist verfügbar“ (#731) |
+| Release page | Release-Seite | GitHub's page of a release, as #731 |
+| Later (hides it until the next version) | Später | the owner's word |
+| Check for add-on updates | Nach Add-on-Updates suchen | as the Android app's „Nach App-Updates suchen“ |
+| the browser's Extensions page | die Seite „Erweiterungen“ deines Browsers | the page's name in Chrome and Edge |
+| which browser you use | welchen Browser du nutzt | never „sieht deinen Browser“ |

@@ -1,6 +1,7 @@
 // In-memory CacheStorage for tests of the service worker modules and their
 // page-side helpers. Keys keep insertion order, like the real Cache.keys().
 
+/** An in-memory Cache for tests; `putError` makes put() fail like a full disk. */
 export class FakeCache {
 	entries = new Map<string, Response>();
 	/** When set, put() rejects with this error (a full disk). */
@@ -27,8 +28,19 @@ export class FakeCache {
 		return this.entries.delete(this.key(request));
 	}
 
-	async keys(): Promise<Request[]> {
-		return [...this.entries.keys()].map((url) => new Request(url));
+	/** With a request: its URL's keys only (ignoreSearch: any query), as the real Cache.keys(). */
+	async keys(request?: Request | string, options?: { ignoreSearch?: boolean }): Promise<Request[]> {
+		let urls = [...this.entries.keys()];
+		if (request !== undefined) {
+			const want = new URL(this.key(request));
+			urls = urls.filter((u) => {
+				const got = new URL(u);
+				return options?.ignoreSearch
+					? got.origin + got.pathname === want.origin + want.pathname
+					: u === want.href;
+			});
+		}
+		return urls.map((url) => new Request(url));
 	}
 
 	async add(request: Request | string): Promise<void> {
@@ -36,6 +48,7 @@ export class FakeCache {
 	}
 }
 
+/** An in-memory CacheStorage for tests of the service worker code. */
 export class FakeCacheStorage {
 	stores = new Map<string, FakeCache>();
 

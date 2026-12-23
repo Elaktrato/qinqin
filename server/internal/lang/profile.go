@@ -1,6 +1,9 @@
 package lang
 
-import "strings"
+import (
+	"slices"
+	"strings"
+)
 
 // The language profiles (#199, docs/contracts/languages/profiles.json): one
 // core definition per language of what it has, read by availability checks
@@ -31,7 +34,96 @@ type Profile struct {
 	PracticeModes []string `json:"practiceModes"`
 	// WritingSystems are the scripts the writing-system trainer teaches (#204, #63): ids of the script data in the web app.
 	WritingSystems []string `json:"writingSystems"`
+	// Folding is how a typed answer and a search query of the language
+	// match besides case (#709): FoldUmlauts, FoldStress, FoldYo.
+	Folding []string `json:"folding"`
+	// GenderAid is where a noun's gender comes from for the gender aids
+	// (colours, the articles drill, the article on a reverse card):
+	// GenderArticle (German), GenderGrammar (Russian, #721; Portuguese, #745), or "" for none.
+	GenderAid string `json:"genderAid"`
+	// WordCounts: the Reader reads whole words of the language (dictionary
+	// segmentation, a shipped lemmatizer table, or a form index pack:
+	// Russian's ru-forms, #728): word counts, word states, the Words tab and
+	// the Reader's upload language.
+	WordCounts bool `json:"wordCounts"`
+	// Translation: the translation exercises' AI review is written for it.
+	Translation bool `json:"translation"`
+	// Compounds: in word mode (an alphabet), a word no entry matches whole
+	// is read as a compound of dictionary words (Hundehütte, lookup.Parts).
+	// False for Portuguese (#735), whose hyphenated words and clitics are
+	// read otherwise (Portuguese plan P3).
+	Compounds bool `json:"compounds"`
+	// GrammarDrills are the Practice drills of the language's grammar that
+	// read its own drill data (#722): "genders" (a noun's masculine,
+	// feminine or neuter gender), "aspect-pairs" (a verb's aspect partner)
+	// and "case-endings" (a noun's case in a short sentence), Russian's;
+	// "genders" (by the article o or a), "plurals" (a noun's plural in -ão,
+	// -l or -m) and "verb-forms" (a verb's form for a person and tense),
+	// Portuguese's (#746). Empty elsewhere.
+	GrammarDrills []string `json:"grammarDrills"`
+	// Clitics are the object pronouns a clitic rule can take off a verb
+	// joined to it by a hyphen (Portuguese, #741: chama-se, fazê-lo,
+	// dar-lhe-ei), each with the part of speech of its dictionary entry: a
+	// lookup of such a word lists, after the verb, the pronoun each rule's
+	// reason names (lookup cliticProbes). Empty elsewhere.
+	Clitics map[string]string `json:"clitics"`
+	// IPA: the language's dictionaries give IPA transcriptions as readings
+	// of type ipa that follow the workspace's Show IPA on cards setting
+	// (Portuguese, #745): never a hint on a card's front, shown after the
+	// answer unless the setting says never, and the first one in the lookup
+	// popup. German's IPA stays a plain reading.
+	IPA bool `json:"ipa"`
+	// SeparableParticles are the particles a separable verb leaves at the
+	// end of its clause (German: "Er steht um sieben auf" is aufstehen).
+	// A word-mode lookup in a clause that ends in one also finds the verb
+	// written with it (lemma/README.md, "Separable verbs"); the client sends
+	// the clause around the word. Empty elsewhere.
+	SeparableParticles []string `json:"separableParticles"`
 }
+
+// The foldings of a profile (#709, docs/contracts/languages/stress.json).
+const (
+	// FoldUmlauts: German ä ö ü ß also typed ae oe ue ss.
+	FoldUmlauts = "umlauts"
+	// FoldStress: the stress marks (combining acute and grave on a Cyrillic
+	// letter) are ignored.
+	FoldStress = "stress"
+	// FoldYo: ё and е match each other.
+	FoldYo = "yo"
+	// FoldDiacritics: search ignores accents, the tilde and the cedilla
+	// (cafe finds café, #735); a typed answer with only a slip in its marks
+	// is right and corrected unless the dictionary has another word that
+	// differs from it only in its marks (avô/avó; web typedSpelling.ts).
+	FoldDiacritics = "diacritics"
+	// FoldAO1990: a spelling from before the 1990 agreement with a silent c
+	// or p before c, ç or t is taken as the current one (acção is ação,
+	// óptimo ótimo; CurrentSpellings).
+	FoldAO1990 = "ao1990"
+	// FoldPre1918: a Russian spelling from before the 1918 reform (ѣ, і, ѳ,
+	// ѵ, a final ъ, endings such as -аго and -ыя) is looked up as today's
+	// (хлѣбъ is хлеб, новаго нового; OlderSpellings).
+	FoldPre1918 = "pre1918"
+)
+
+// ReadingStress is the reading type of Russian stress (#709): the word
+// itself with U+0301 after its stressed vowel, written in the word, not
+// over it.
+const ReadingStress = "stress"
+
+// StressReading reports whether the profile's reading is stress (#719): a
+// match's reading is then its own stressed spelling, never its lemma's.
+func (p Profile) StressReading() bool { return slices.Contains(p.Readings, ReadingStress) }
+
+// GenderArticle: a noun's gender is read from its article reading.
+const GenderArticle = "article"
+
+// GenderGrammar: a noun's gender is read from its entry's grammar attr
+// (docs/contracts/inflection/grammar.json, ru-words): gender colours and the
+// word page's and cards' gender name, no article (#721).
+const GenderGrammar = "grammar"
+
+// Folds reports whether the profile folds f.
+func (p Profile) Folds(f string) bool { return slices.Contains(p.Folding, f) }
 
 // HasCardKind reports whether a session of the language may hold kind.
 func (p Profile) HasCardKind(kind string) bool {
@@ -46,18 +138,32 @@ func (p Profile) HasCardKind(kind string) bool {
 var (
 	allPractice = []string{"decks", "levels", "characterMap"}
 	plainKinds  = []string{"vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation", "speaking"}
+	noFolding   = []string{}
+	noClitics   = map[string]string{}
+	noDrills    = []string{}
+	noParticles = []string{}
+	// deParticles are German's separable verb particles (aufstehen,
+	// zurückgeben, kennenlernen), the inseparable prefixes (be-, ver-) left
+	// out.
+	deParticles = []string{"ab", "an", "auf", "aus", "bei", "beisammen", "dabei", "dagegen", "daher", "dahin", "daneben", "dar", "daran", "darauf", "davon", "dazu", "dazwischen", "durch", "ein", "empor", "entgegen", "entlang", "entzwei", "fehl", "fern", "fest", "fort", "frei", "gegenüber", "heim", "her", "herab", "heran", "herauf", "heraus", "herbei", "herein", "hernieder", "herüber", "herum", "herunter", "hervor", "herzu", "hin", "hinab", "hinauf", "hinaus", "hindurch", "hinein", "hinterher", "hinüber", "hinunter", "hinweg", "hinzu", "hoch", "kaputt", "kennen", "kund", "los", "mit", "nach", "nieder", "offen", "preis", "statt", "teil", "um", "unter", "vor", "voran", "voraus", "vorbei", "vorher", "vorüber", "vorweg", "weg", "weiter", "wieder", "zu", "zurecht", "zurück", "zusammen", "zuvor", "über"}
+	// ptClitics are the European Portuguese object pronouns a clitic rule
+	// names (o for -lo and -no too), and two of them joined (mo, lho:
+	// contractions in the dictionary).
+	ptClitics = map[string]string{"me": "pronoun", "te": "pronoun", "se": "pronoun", "nos": "pronoun", "vos": "pronoun", "lhe": "pronoun", "lhes": "pronoun", "o": "pronoun", "a": "pronoun", "os": "pronoun", "as": "pronoun", "mo": "contraction", "ma": "contraction", "mos": "contraction", "mas": "contraction", "to": "contraction", "ta": "contraction", "tos": "contraction", "tas": "contraction", "lho": "contraction", "lha": "contraction", "lhos": "contraction", "lhas": "contraction"}
 )
 
 // Profiles are the profiles in the fixture's order; the fallback is last.
 var Profiles = []Profile{
 	{Code: "zh", Script: ScriptHan, Readings: []string{"pinyin"}, Romanisations: []string{"pinyin", "bopomofo"}, Segmentation: "dictionary", Tones: true, Strokes: true, Variants: true,
-		CardKinds: []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"bopomofo"}},
+		CardKinds: []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"bopomofo"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "ja", Script: ScriptHan, Readings: []string{"kana"}, Romanisations: []string{"romaji"}, Segmentation: "dictionary", Kana: true,
-		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}},
-	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}},
-	{Code: "ko", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}},
-	{Code: "ru", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}},
-	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}},
+		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
+	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
+	{Code: "de", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldUmlauts}, GenderAid: GenderArticle, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: deParticles},
+	{Code: "ko", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
+	{Code: "ru", Script: ScriptOther, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo, FoldPre1918}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: []string{"genders", "aspect-pairs", "case-endings"}, Clitics: noClitics, SeparableParticles: noParticles},
+	{Code: "pt", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics, FoldAO1990}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: []string{"genders", "plurals", "verb-forms"}, Clitics: ptClitics, IPA: true, SeparableParticles: noParticles},
+	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 }
 
 // ProfileOf resolves a code by its primary subtag, case-insensitive

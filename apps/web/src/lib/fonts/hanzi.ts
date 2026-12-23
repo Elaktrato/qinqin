@@ -13,6 +13,7 @@ export type HanziScript = (typeof HANZI_SCRIPTS)[number];
 /** The installed pack faces, as `<face>-<script>` keys (installedFaces builds it). */
 export type InstalledFaces = ReadonlySet<string>;
 
+/** The installed font faces as `<face>-<script>` keys. */
 export function installedFaces(faces: readonly { face: string; script: string }[]): InstalledFaces {
 	return new Set(faces.map((f) => `${f.face}-${f.script}`));
 }
@@ -53,6 +54,51 @@ export function hanziScript(lang: string): HanziScript | null {
 	return 'Hans';
 }
 
+/** Study scripts with a face of their own: the hanzi scripts and Cyrillic (#713). */
+export type StudyScript = HanziScript | 'Cyrl';
+
+/** The languages whose study text is Cyrillic. Only Russian is a study language (#705); others join when they are. */
+const CYRILLIC_LANGS = new Set(['ru']);
+
+/** studyScript: hanziScript, and `Cyrl` for Russian study text (not its romanisation, `ru-Latn`). */
+export function studyScript(lang: string): StudyScript | null {
+	const sub = lang.trim().toLowerCase().split('-');
+	if (CYRILLIC_LANGS.has(sub[0])) return sub[1] === 'latn' ? null : 'Cyrl';
+	return hanziScript(lang);
+}
+
+/**
+ * The Cyrillic faces (#713, packs pt-sans, pt-serif, marck-script): sans for Russian study text, serif for the reader's
+ * Serif and Kai choices and with a true italic, hand (handwriting) for the script trainer only — it has no stress
+ * mark, so text shown in it carries none (docs/contracts/fonts/README.md, "Cyrillic faces").
+ */
+export const CYRILLIC_FACES = ['sans', 'serif', 'hand'] as const;
+export type CyrillicFace = (typeof CYRILLIC_FACES)[number];
+
+/** The device's own copy of each pack's face, then families of the same kind that have Cyrillic. */
+const CYRILLIC_SYSTEM: Record<CyrillicFace, string> = {
+	sans: '"PT Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
+	serif: '"PT Serif", Georgia, "Times New Roman", serif',
+	hand: '"Marck Script", cursive'
+};
+
+/** cyrillicStack: the CSS font-family of a Cyrillic face, an installed pack face first. */
+export function cyrillicStack(face: CyrillicFace, installed: InstalledFaces): string {
+	const system = CYRILLIC_SYSTEM[face];
+	return installed.has(`${face}-Cyrl`) ? `"${packFamily(face, 'Cyrl')}", ${system}` : system;
+}
+
+/**
+ * The IPA face (#739, pack noto-sans-ipa): IPA readings in every language. Without the pack, a device copy of its
+ * original (Noto Sans) or of an IPA face of SIL's, then the system sans fonts.
+ */
+const IPA_SYSTEM = '"Noto Sans", "Charis SIL", "Gentium Plus", "Doulos SIL", "Segoe UI", "Lucida Grande", sans-serif';
+
+/** ipaStack: the CSS font-family of IPA readings, the installed IPA face first. */
+export function ipaStack(installed: InstalledFaces): string {
+	return installed.has('ipa-Latn') ? `"${packFamily('ipa', 'Latn')}", ${IPA_SYSTEM}` : IPA_SYSTEM;
+}
+
 const SYSTEM: Record<HanziFace, Record<HanziScript, string>> = {
 	sans: {
 		Hans: '"PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif',
@@ -71,8 +117,12 @@ const SYSTEM: Record<HanziFace, Record<HanziScript, string>> = {
 	}
 };
 
-/** hanziStack: the CSS font-family of a face for study text in `lang`, an installed pack face first. */
+/**
+ * hanziStack: the CSS font-family of a face for study text in `lang`, an installed pack face first. Russian text takes
+ * the Cyrillic face of the same kind (Kai, which Cyrillic has not, the serif).
+ */
 export function hanziStack(face: HanziFace, lang: string, installed: InstalledFaces): string {
+	if (studyScript(lang) === 'Cyrl') return cyrillicStack(face === 'sans' ? 'sans' : 'serif', installed);
 	const script = hanziScript(lang);
 	if (script === null) return face === 'sans' ? 'sans-serif' : 'serif';
 	const system = SYSTEM[face][script];

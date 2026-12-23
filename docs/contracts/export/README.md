@@ -74,7 +74,7 @@ the request's order (`csv` cases):
 | `card_id`, `entry_id`, `kind` | the card row's (a newer client's kind verbatim) |
 | `written` | the card's `written` snapshot, else the entry's written form (the learner's overlay applied) |
 | `reading` | the pinned `extra.reading`, else the readings joined by `; ` |
-| `meaning` | up to 8 distinct glosses in sense order, joined by `; ` |
+| `meaning` | up to 8 distinct glosses in sense order, joined by `; `, from one gloss language: the dictionaries glossed in the exporter's gloss language (`senses/README.md` "Server lists", read when the ticket is issued), else in English, else the rest |
 | `sentence`, `sentence_translation` | a sentence or read card's `sentenceId` sentence; a cloze card's first of the entry's first 8 non-blank sentences that holds the written form; else empty |
 | `decks` | the names of the card's live decks in code point order, joined by `; ` (`general`: `generalDeck`) |
 | `tags` | the card's tags, space-separated |

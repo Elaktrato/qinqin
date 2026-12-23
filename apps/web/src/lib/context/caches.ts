@@ -6,6 +6,7 @@
 // the class as a type, so a test that mocks that module still gets a session.
 
 import { PictureCache } from '../aids/pictures';
+import { Loader } from './loader';
 import { PitchCache } from '../pitch/cache';
 import type { AudioResolution } from '../api/audio';
 import type { CharacterList, Pending } from '../api/characters';
@@ -13,7 +14,8 @@ import type { Course, CourseInfo } from '../api/courses';
 import type { ComponentIndex } from '../api/components';
 import type { StrokeShapes } from '../api/strokeShapes';
 import type { StarterEntry } from '../api/frequency';
-import type { EntryBase, EntryBaseRow } from '../api/types';
+import type { DeckPackEntry } from '../api/deckPacks';
+import type { EntryBase, EntryBaseRow, Scheme } from '../api/types';
 import type { Slot } from '../audio/source';
 import type { JournalEntries } from '../features/journal/journalEntries.svelte';
 import type { SchemeLevelMembers } from '#lib/studycore/charGroups.ts';
@@ -25,6 +27,8 @@ import type { Timelines } from '../weekly/replay';
 import type { WeekPasses } from '../weekly/summary';
 import type { WidgetOptions } from '../widgets/options';
 import type { PairWords } from '../features/practice/tonePairs/words';
+import type { PitchWords } from '../features/practice/hearPitch/words';
+import type { EntryWithPitch } from '../api/pitch';
 
 /** AudioCache: a per-session cache (record 0009). */
 export class AudioCache {
@@ -80,28 +84,10 @@ export class CharacterCache {
 }
 
 /** ComponentsCache: a per-session cache (record 0009). */
-export class ComponentsCache {
-	readonly loaded = new Map<string, ComponentIndex>();
-	readonly inFlight = new Map<string, Promise<ComponentIndex>>();
-
-	/** clear forgets everything (the session end). */
-	clear(): void {
-		this.loaded.clear();
-		this.inFlight.clear();
-	}
-}
+export class ComponentsCache extends Loader<string, ComponentIndex> {}
 
 /** StrokeShapesCache: the handwriting lookup's candidates per language (api/strokeShapes.ts), per session (record 0009). */
-export class StrokeShapesCache {
-	readonly loaded = new Map<string, StrokeShapes>();
-	readonly inFlight = new Map<string, Promise<StrokeShapes>>();
-
-	/** clear forgets everything (the session end). */
-	clear(): void {
-		this.loaded.clear();
-		this.inFlight.clear();
-	}
-}
+export class StrokeShapesCache extends Loader<string, StrokeShapes> {}
 
 /** EntryBasesCache: a per-session cache (record 0009). */
 export class EntryBasesCache {
@@ -115,17 +101,14 @@ export class EntryBasesCache {
 	}
 }
 
-/** SchemeCache: a per-session cache (record 0009). */
-export class SchemeCache {
-	readonly loadedSchemes = new Map<number, SchemeLevelMembers[]>();
-	readonly pendingSchemes = new Map<number, Promise<SchemeLevelMembers[]>>();
+/** SchemeCache: each scheme's level characters by scheme id (api/schemes.ts fetchSchemeCharacters), per session (record 0009). */
+export class SchemeCache extends Loader<number, SchemeLevelMembers[]> {}
 
-	/** clear forgets everything (the session end). */
-	clear(): void {
-		this.loadedSchemes.clear();
-		this.pendingSchemes.clear();
-	}
-}
+/**
+ * SchemeListCache: the installed level schemes (api/schemes.ts getSchemes), per session (record 0009); one key,
+ * since the list is workspace-independent. Installing or removing a pack forgets it (api/schemes.ts forgetSchemes).
+ */
+export class SchemeListCache extends Loader<'all', Scheme[]> {}
 
 /** ClipCache: the session's fetched clips (record 0009); its end revokes their object URLs. */
 export class ClipCache {
@@ -159,17 +142,22 @@ export class StarterCache {
 	}
 }
 
-/** LevelItemsCache: the session's loaded levels and its request slots (record 0009). */
-export class LevelItemsCache {
-	readonly loaded = new Map<string, EntryBase[]>();
-	readonly inflight = new Map<string, Promise<EntryBase[]>>();
-	readonly waiting: (() => void)[] = [];
-	running = 0;
+/** ThemeDeckCache: the session's loaded theme deck packs, their decks' words by pack id (record 0009). */
+export class ThemeDeckCache {
+	readonly cache = new Map<string, Promise<Map<string, DeckPackEntry[]>>>();
 
+	/** clear forgets everything (the session end). */
 	clear(): void {
-		this.loaded.clear();
-		this.inflight.clear();
+		this.cache.clear();
 	}
+}
+
+/** LevelItemsCache: the session's loaded levels by deck key and its request slots (record 0009). */
+export class LevelItemsCache extends Loader<string, EntryBase[]> {
+	/** The loads waiting for a request slot (features/flashcards/decks/systemDeckItems.ts). */
+	readonly waiting: (() => void)[] = [];
+	/** The requests under way; a clear leaves the slots alone, so a request still running releases its own. */
+	running = 0;
 }
 
 /** JournalEntriesCache: the session's column stores, one per workspace (record 0009). */
@@ -262,6 +250,7 @@ export class HeldValues {
 	}
 }
 
+/** The session's caches of server answers (record 0009); a new session starts with them empty. */
 export class SessionCaches {
 	/** Weekly replay timelines by log content (weekly/replay.ts timelinesFor). */
 	readonly timelines = new Map<string, Timelines>();
@@ -277,16 +266,23 @@ export class SessionCaches {
 	readonly goals = new Map<string, Promise<unknown>>();
 	/** The tone-pair drill's level-list words by language (features/practice/tonePairs/words.ts levelWords). */
 	readonly tonePairWords = new Map<string, Promise<PairWords>>();
+	/** The hear-the-pitch drill's level-list words by language (features/practice/hearPitch/words.ts levelWords). */
+	readonly hearPitchWords = new Map<string, Promise<PitchWords>>();
+	/** The hear-the-pitch drill's deck entries with their pitch, null for an unknown id (hearPitch/words.ts deckWords). */
+	readonly hearPitchEntries = new Map<number, EntryWithPitch | null>();
 	readonly audio = new AudioCache();
 	readonly characters = new CharacterCache();
 	readonly components = new ComponentsCache();
 	readonly strokeShapes = new StrokeShapesCache();
 	readonly entryBases = new EntryBasesCache();
 	readonly schemes = new SchemeCache();
+	/** The installed level schemes (api/schemes.ts getSchemes). */
+	readonly schemeList = new SchemeListCache();
 	readonly clips = new ClipCache();
 	/** Profile pictures (api/avatar.ts avatarObjectUrl). */
 	readonly avatars = new AvatarCache();
 	readonly starters = new StarterCache();
+	readonly themeDecks = new ThemeDeckCache();
 	readonly levelItems = new LevelItemsCache();
 	readonly journalEntries = new JournalEntriesCache();
 	readonly providerNames = new ProviderNamesCache();
@@ -303,12 +299,17 @@ export class SessionCaches {
 	readonly held = new HeldValues();
 	/** The installed and filled courses (features/courses/courseData.ts, #222). */
 	readonly courses = new CourseCache();
+	/** The stress marks of Russian sentences (languages/sentenceStress.ts, #719). */
+	readonly sentenceStress = new Map<string, Promise<number[]>>();
 
 	/** clear empties every cache (the session end; the clips' object URLs are revoked). */
 	clear(): void {
 		this.goals.clear();
 		this.tonePairWords.clear();
+		this.hearPitchWords.clear();
+		this.hearPitchEntries.clear();
 		this.journalSent.clear();
+		this.sentenceStress.clear();
 		this.timelines.clear();
 		this.weekPasses.clear();
 		this.reached.clear();
@@ -320,9 +321,11 @@ export class SessionCaches {
 			this.strokeShapes,
 			this.entryBases,
 			this.schemes,
+			this.schemeList,
 			this.clips,
 			this.avatars,
 			this.starters,
+			this.themeDecks,
 			this.levelItems,
 			this.journalEntries,
 			this.providerNames,

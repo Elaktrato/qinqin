@@ -2,11 +2,13 @@
 // ServiceWorkerGlobalScope can drive it in tests. src/service-worker/index.ts
 // (the SvelteKit entry) only passes the real scope and the build lists.
 
+import { exactOrigin } from '#lib/api/origin.ts';
 import { classify } from './classify';
-import { onActivate, onInstall, onMessage, shellCacheName } from './lifecycle';
+import { onActivate, onInstall, onMessage, shellCacheName, topUpShell } from './lifecycle';
 import { partitionName } from './partition';
 import { onNotificationClick, onPush, type ClickEv, type ClientLike, type PushEv } from './push';
 import { readPushTexts } from './pushTexts';
+import { deviceLanguage, precacheList, readShellLanguages } from './shellLanguages';
 import { handleFetch, type CacheStorageLike, type Deps } from './strategies';
 
 export interface SwEv {
@@ -41,7 +43,8 @@ export interface SwScope {
 	};
 	caches: CacheStorageLike;
 	fetch(request: Request, init?: { signal?: AbortSignal }): Promise<Response>;
-	location: { origin: string };
+	location: { origin: string; search?: string };
+	navigator?: { languages?: readonly string[] };
 }
 
 export interface WorkerConfig {
@@ -50,6 +53,13 @@ export interface WorkerConfig {
 	build: readonly string[];
 	/** Static files, already filtered (no hanzi/, no licence texts; see shellLists). */
 	files: readonly string[];
+	/**
+	 * The catalogue chunk of each interface language (scripts/sw-catalogues.mjs), all of them in `build`: the install
+	 * fetches only those of the languages this device used (shellLanguages.ts). Empty: every one.
+	 */
+	catalogues?: Readonly<Record<string, string>>;
+	/** The languages whose catalogue lacks keys in this build, so the page loads English with it. */
+	incompleteCatalogues?: readonly string[];
 }
 
 /** One `$app/manifest` entry: a path below the app's root. */
@@ -86,10 +96,29 @@ export function shellLists(
 	};
 }
 
+/**
+ * apiOriginOf: the server origin a bundled web app (#456) named in the worker's script URL (`?api=`, register.svelte.ts
+ * `workerScript`), or null: none, not an exact http(s) origin, or the worker's own origin.
+ */
+export function apiOriginOf(search: string, own: string): string | null {
+	const named = exactOrigin(new URLSearchParams(search).get('api'));
+	return named === null || named === own ? null : named;
+}
+
+/** Wires the service worker's install, activate, fetch, message and push handlers on the scope. */
 export function startWorker(scope: SwScope, config: WorkerConfig): void {
 	const origin = scope.location.origin;
+	const apiOrigin = apiOriginOf(scope.location.search ?? '', origin);
 	const shellUrls = [...config.build, ...config.files];
 	const shellSet = new Set(shellUrls);
+	const catalogues = config.catalogues ?? {};
+	/** The recorded languages plus the device's own (null: no record, keep every catalogue). */
+	const usedLanguages = async (): Promise<ReadonlySet<string> | null> => {
+		const used = await readShellLanguages(scope.caches, Date.now());
+		if (used === null) return null;
+		const device = deviceLanguage(scope.navigator?.languages ?? [], catalogues);
+		return device === null ? used : new Set([...used, device]);
+	};
 	const deps: Deps = {
 		caches: scope.caches,
 		fetch: (req, init) => scope.fetch(req, init),
@@ -102,20 +131,38 @@ export function startWorker(scope: SwScope, config: WorkerConfig): void {
 
 	scope.addEventListener('install', (event) => {
 		event.waitUntil(
-			onInstall({ caches: scope.caches, fetch: (r) => scope.fetch(r), origin }, config.version, shellUrls)
+			usedLanguages().then((used) =>
+				onInstall(
+					{ caches: scope.caches, fetch: (r) => scope.fetch(r), origin },
+					config.version,
+					precacheList(shellUrls, catalogues, used, config.incompleteCatalogues)
+				)
+			)
 		);
 	});
 	scope.addEventListener('activate', (event) => {
-		event.waitUntil(onActivate({ caches: scope.caches, claim: () => scope.clients.claim() }, config.version));
+		// A language recorded while this version waited (the page switched language) joins the shell before the old
+		// shells, which may hold its only copy, are removed.
+		event.waitUntil(
+			usedLanguages()
+				.then((used) =>
+					topUpShell(
+						{ caches: scope.caches, fetch: (r) => scope.fetch(r), origin },
+						config.version,
+						precacheList(Object.values(catalogues), catalogues, used, config.incompleteCatalogues)
+					)
+				)
+				.then(() => onActivate({ caches: scope.caches, claim: () => scope.clients.claim() }, config.version))
+		);
 	});
 	scope.addEventListener('message', (event) => {
 		onMessage(event.data, () => void scope.skipWaiting());
 	});
 	scope.addEventListener('fetch', (event) => {
-		const kind = classify(event.request, { origin, shellUrls: shellSet });
+		const kind = classify(event.request, { origin, apiOrigin, shellUrls: shellSet });
 		// Not ours: no respondWith, the browser does what it always did.
 		if (kind === 'bypass') return;
-		event.respondWith(handleFetch(kind, event.request, deps));
+		event.respondWith(handleFetch(kind, event.request, { ...deps, keep: (work) => event.waitUntil(work) }));
 	});
 	// Push (#139): the payload is text-free; the notification text is the page's stored map (pushTexts.ts).
 	// Nothing here is cached, and no fetch is involved.

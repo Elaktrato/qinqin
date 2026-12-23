@@ -48,7 +48,10 @@ export async function listOwnThemes(): Promise<OwnThemes> {
 
 /** saveOwnTheme: PUT /api/themes/own/{id} (422 theme_contrast, 409 theme_limit, 400 theme_invalid reject). */
 export async function saveOwnTheme(theme: Theme): Promise<void> {
-	await api(`/api/themes/own/${encodeURIComponent(theme.id)}`, { method: 'PUT', body: themeFileForm(theme) });
+	await api<void, 'PUT /api/themes/own/{id}'>(`/api/themes/own/${encodeURIComponent(theme.id)}`, {
+		method: 'PUT',
+		body: themeFileForm(theme)
+	});
 }
 
 /** themeFileForm: only the members of the theme file (a listed theme's packId, builtin, own are not theme members). */
@@ -67,7 +70,7 @@ export function themeFileForm(theme: Theme): Theme {
 
 /** deleteOwnTheme: DELETE /api/themes/own/{id}. */
 export async function deleteOwnTheme(id: string): Promise<void> {
-	await api(`/api/themes/own/${encodeURIComponent(id)}`, { method: 'DELETE' });
+	await api<void, 'DELETE /api/themes/own/{id}'>(`/api/themes/own/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
 /**

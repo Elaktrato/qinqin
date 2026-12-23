@@ -183,7 +183,7 @@
 		</div>
 		<form id="{uid}-form" class="policy" onsubmit={submit}>
 			<fieldset disabled={busy}>
-				<legend><SectionHeading text={t('admin.inactivity.steps')} level={3} /></legend>
+				<legend><SectionHeading text={t('admin.inactivity.steps')} /></legend>
 				<Field
 					label={t('admin.inactivity.warnMonths')}
 					hint={t('admin.inactivity.warnHint')}
@@ -221,7 +221,7 @@
 			</fieldset>
 
 			<fieldset disabled={busy}>
-				<legend><SectionHeading text={t('admin.inactivity.exemptions')} level={3} /></legend>
+				<legend><SectionHeading text={t('admin.inactivity.exemptions')} /></legend>
 				<p class="hint">{t('admin.inactivity.alwaysExempt')}</p>
 				<SwitchRow label={t('admin.inactivity.exemptTokenHolders')} bind:checked={form.exemptTokenHolders} />
 				{#each groups as g (g.id)}
@@ -243,7 +243,7 @@
 
 			{#if preview}
 				<div class="preview" data-testid="inactivity-preview" aria-live="polite">
-					<SectionHeading text={t('admin.inactivity.preview.title')} level={3} />
+					<SectionHeading text={t('admin.inactivity.preview.title')} />
 					{#if stale}<p class="hint">{t('admin.inactivity.preview.stale')}</p>{/if}
 					{#each previewLines(preview) as line (line)}<p>{line}</p>{/each}
 					{#if preview.accounts.length > 0}
@@ -280,7 +280,7 @@
 			{/if}
 
 			<fieldset disabled={busy} class="switch">
-				<legend><SectionHeading text={t('admin.inactivity.apply')} level={3} /></legend>
+				<legend><SectionHeading text={t('admin.inactivity.apply')} /></legend>
 				<SwitchRow label={t('admin.inactivity.enabled')} bind:checked={form.enabled} />
 				{#if draft && draft.enabled && previewed !== draftKey(draft)}
 					<p class="hint" data-testid="inactivity-preview-first">{t('admin.inactivity.previewFirst')}</p>

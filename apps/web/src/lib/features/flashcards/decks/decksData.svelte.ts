@@ -19,7 +19,7 @@ import type { LeechPolicy } from '#lib/studycore/leech.ts';
 import { addDays } from '#lib/time/studyDay.ts';
 import { contextForData } from '#lib/studycore/currentContext.ts';
 import type { StudyContext } from '#lib/studycore/studyContext.ts';
-import { scheduleIndex, type ScheduleIndex } from './deckStats';
+import { scheduleIndex, type ScheduleIndex } from '#lib/studycore/scheduler.ts';
 import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 
 export interface DecksSnapshot {
@@ -41,6 +41,10 @@ export interface DecksSnapshot {
 
 export type DecksStatus = 'loading' | 'ready' | 'error' | 'no-workspace';
 
+/**
+ * The decks pages' data for the session: one load of the study history, its schedules and the clock it was built at;
+ * the last snapshot is shown while a reload runs.
+ */
 export function createDecksData(session: Session) {
 	const opened = session.workspaces.current?.id ?? null;
 	const held = opened === null ? undefined : heldValue<DecksSnapshot>(session, 'decks', opened);

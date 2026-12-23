@@ -13,6 +13,7 @@ import (
 
 	"golang.org/x/text/unicode/norm"
 
+	"qinqin/internal/auth"
 	"qinqin/internal/randx"
 )
 
@@ -30,8 +31,12 @@ func invalid(format string, a ...any) error {
 type CustomInput struct {
 	Name, BaseURL, DefaultModel string
 	Vision, KeyRequired         bool
-	Structured                  Structured // empty means json_object
-	MaxOutputTokens             *int
+	// HearingModel is the endpoint's transcription model (#430; "" none):
+	// an OpenAI-compatible POST /audio/transcriptions such as a Whisper
+	// server.
+	HearingModel    string
+	Structured      Structured // empty means json_object
+	MaxOutputTokens *int
 }
 
 // CustomPatch changes the mutable fields; the URL, name and key-required
@@ -39,6 +44,7 @@ type CustomInput struct {
 type CustomPatch struct {
 	DefaultModel    *string
 	Vision          *bool
+	HearingModel    *string // "" removes it
 	Structured      *Structured
 	MaxOutputTokens *int
 	// ClearMaxOutputTokens removes the cap (a JSON null in the PATCH body).
@@ -165,14 +171,14 @@ func (c *CustomStore) now() time.Time {
 	return time.Now().UTC()
 }
 
-const customColumns = `id, name, base_url, default_model, vision, structured, max_output_tokens, key_required`
+const customColumns = `id, name, base_url, default_model, vision, structured, max_output_tokens, key_required, hearing_model`
 
 func scanCustom(s rowScanner) (ProviderSpec, error) {
 	var sp ProviderSpec
 	var vision, keyReq int
 	var max sql.NullInt64
-	var structured string
-	if err := s.Scan(&sp.ID, &sp.Name, &sp.BaseURL, &sp.DefaultModel, &vision, &structured, &max, &keyReq); err != nil {
+	var structured, hearing string
+	if err := s.Scan(&sp.ID, &sp.Name, &sp.BaseURL, &sp.DefaultModel, &vision, &structured, &max, &keyReq, &hearing); err != nil {
 		return sp, err
 	}
 	sp.Kind, sp.Vision, sp.KeyRequired = KindOpenAI, vision != 0, keyReq != 0
@@ -184,10 +190,15 @@ func scanCustom(s rowScanner) (ProviderSpec, error) {
 	if max.Valid {
 		sp.MaxOutputTokens = int(max.Int64)
 	}
+	if hearing != "" {
+		sp.Hearing = customHearing(hearing)
+	}
 	return sp, nil
 }
 
 // Create registers an endpoint. A new id is drawn each time and never reused.
+// It is audited ai_endpoint_created for adminID in the same transaction
+// (#583), with the id only: never the name or the URL.
 func (c *CustomStore) Create(ctx context.Context, adminID int64, in CustomInput) (ProviderSpec, error) {
 	name, nameKey, err := checkName(in.Name)
 	if err != nil {
@@ -209,15 +220,21 @@ func (c *CustomStore) Create(ctx context.Context, adminID int64, in CustomInput)
 	if err := checkTokens(in.MaxOutputTokens); err != nil {
 		return ProviderSpec{}, err
 	}
+	if in.HearingModel != "" && !ValidModelID(in.HearingModel) {
+		return ProviderSpec{}, invalid("transcription model is not a valid model id")
+	}
 	var max any
 	if in.MaxOutputTokens != nil {
 		max = *in.MaxOutputTokens
 	}
 	for attempt := 0; attempt < 5; attempt++ {
 		id := newCustomID()
-		_, err := c.DB.ExecContext(ctx, `INSERT INTO ai_custom_providers (id, name, name_key, base_url, default_model, vision, structured, max_output_tokens, key_required, created_by, created_at)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-			id, name, nameKey, u.String(), in.DefaultModel, b2i(in.Vision), string(in.Structured), max, b2i(in.KeyRequired), adminID, stamp(c.now()))
+		err := c.insertAudited(ctx, adminID, id, func(tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `INSERT INTO ai_custom_providers (id, name, name_key, base_url, default_model, vision, structured, max_output_tokens, key_required, hearing_model, created_by, created_at)
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				id, name, nameKey, u.String(), in.DefaultModel, b2i(in.Vision), string(in.Structured), max, b2i(in.KeyRequired), in.HearingModel, adminID, stamp(c.now()))
+			return err
+		})
 		if err != nil && strings.Contains(err.Error(), "UNIQUE") {
 			if strings.Contains(err.Error(), "name_key") {
 				return ProviderSpec{}, invalid("an endpoint with this name exists")
@@ -232,6 +249,23 @@ func (c *CustomStore) Create(ctx context.Context, adminID int64, in CustomInput)
 	return ProviderSpec{}, errors.New("ai: could not draw a free custom id")
 }
 
+// insertAudited runs write and the ai_endpoint_created row in one transaction.
+func (c *CustomStore) insertAudited(ctx context.Context, adminID int64, id string, write func(*sql.Tx) error) error {
+	tx, err := c.DB.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err := write(tx); err != nil {
+		return err
+	}
+	if err := auth.Audit(ctx, tx, auth.AuditEvent{Action: "ai_endpoint_created", ActorID: adminID,
+		Detail: map[string]any{"provider": id}}); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
 func b2i(b bool) int {
 	if b {
 		return 1
@@ -239,12 +273,27 @@ func b2i(b bool) int {
 	return 0
 }
 
-// Update changes the mutable fields of an endpoint.
-func (c *CustomStore) Update(ctx context.Context, id string, in CustomPatch) (ProviderSpec, error) {
-	cur, err := c.Get(ctx, id)
+// Update changes the mutable fields of an endpoint for adminID. A patch
+// that changes a member is audited ai_endpoint_changed in the same
+// transaction (#583), with the id and the members it changed in "field";
+// one that changes nothing is not.
+func (c *CustomStore) Update(ctx context.Context, adminID int64, id string, in CustomPatch) (ProviderSpec, error) {
+	// Read and write in one transaction (they are immediate): two patches
+	// at once apply one after the other, each against what the other left,
+	// and each row names what it really changed.
+	tx, err := c.DB.BeginTx(ctx, nil)
 	if err != nil {
 		return ProviderSpec{}, err
 	}
+	defer tx.Rollback()
+	cur, err := scanCustom(tx.QueryRowContext(ctx, `SELECT `+customColumns+` FROM ai_custom_providers WHERE id = ?`, id))
+	if errors.Is(err, sql.ErrNoRows) {
+		return ProviderSpec{}, ErrUnknownProvider
+	}
+	if err != nil {
+		return ProviderSpec{}, err
+	}
+	was := cur
 	if in.DefaultModel != nil {
 		if !ValidModelID(*in.DefaultModel) {
 			return ProviderSpec{}, invalid("default model is not a valid model id")
@@ -253,6 +302,15 @@ func (c *CustomStore) Update(ctx context.Context, id string, in CustomPatch) (Pr
 	}
 	if in.Vision != nil {
 		cur.Vision = *in.Vision
+	}
+	if in.HearingModel != nil {
+		if *in.HearingModel == "" {
+			cur.Hearing = nil
+		} else if !ValidModelID(*in.HearingModel) {
+			return ProviderSpec{}, invalid("transcription model is not a valid model id")
+		} else {
+			cur.Hearing = customHearing(*in.HearingModel)
+		}
 	}
 	if in.Structured != nil {
 		if !in.Structured.valid() {
@@ -273,11 +331,46 @@ func (c *CustomStore) Update(ctx context.Context, id string, in CustomPatch) (Pr
 	if cur.MaxOutputTokens > 0 {
 		max = cur.MaxOutputTokens
 	}
-	if _, err := c.DB.ExecContext(ctx, `UPDATE ai_custom_providers SET default_model = ?, vision = ?, structured = ?, max_output_tokens = ? WHERE id = ?`,
-		cur.DefaultModel, b2i(cur.Vision), string(cur.Structured), max, id); err != nil {
+	res, err := tx.ExecContext(ctx, `UPDATE ai_custom_providers SET default_model = ?, vision = ?, structured = ?, max_output_tokens = ?, hearing_model = ? WHERE id = ?`,
+		cur.DefaultModel, b2i(cur.Vision), string(cur.Structured), max, hearingModel(cur), id)
+	if err != nil {
+		return ProviderSpec{}, err
+	}
+	if n, _ := res.RowsAffected(); n == 0 {
+		return ProviderSpec{}, ErrUnknownProvider // removed since it was read: nothing changed, nothing recorded
+	}
+	if fields := changedMembers(was, cur); fields != "" {
+		if err := auth.Audit(ctx, tx, auth.AuditEvent{Action: "ai_endpoint_changed", ActorID: adminID,
+			Detail: map[string]any{"provider": id, "field": fields}}); err != nil {
+			return ProviderSpec{}, err
+		}
+	}
+	if err := tx.Commit(); err != nil {
 		return ProviderSpec{}, err
 	}
 	return c.Get(ctx, id)
+}
+
+// changedMembers names the members that differ between was and now,
+// sorted and comma-separated ("": none).
+func changedMembers(was, now ProviderSpec) string {
+	var m []string
+	if was.DefaultModel != now.DefaultModel {
+		m = append(m, "defaultModel")
+	}
+	if hearingModel(was) != hearingModel(now) {
+		m = append(m, "hearingModel")
+	}
+	if was.MaxOutputTokens != now.MaxOutputTokens {
+		m = append(m, "maxOutputTokens")
+	}
+	if was.Structured != now.Structured {
+		m = append(m, "structured")
+	}
+	if was.Vision != now.Vision {
+		m = append(m, "vision")
+	}
+	return strings.Join(m, ",")
 }
 
 // Delete removes an endpoint; the caller removes its keys and selections.
@@ -317,4 +410,18 @@ func (c *CustomStore) Get(ctx context.Context, id string) (ProviderSpec, error) 
 		return ProviderSpec{}, ErrUnknownProvider
 	}
 	return sp, err
+}
+
+// hearingModel is a spec's transcription model ("" none).
+func hearingModel(sp ProviderSpec) string {
+	if sp.Hearing == nil {
+		return ""
+	}
+	return sp.Hearing.DefaultModel
+}
+
+// customHearing is the hearing spec of a custom endpoint whose
+// transcription model is model: that one model.
+func customHearing(model string) *HearingSpec {
+	return &HearingSpec{DefaultModel: model, Models: []ModelSpec{{ID: model, Label: model}}}
 }

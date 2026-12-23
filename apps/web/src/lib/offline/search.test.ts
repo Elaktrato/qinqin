@@ -5,11 +5,30 @@ import fixture from '../../../../../docs/contracts/offline/search.json';
 import { offlineDbWith } from '#lib/testing/offlineDb.ts';
 import { offlineSearch, offlineSearchIds } from './search';
 import { searchPlain } from './searchPlain';
+import { writtenPrefixes, writtenSpellings } from './spellings';
+import { preReformSearchSpellings } from './pre1918';
 
 describe("docs/contracts/offline/search.json plain (searchPlain = the Go packs' SearchPlain)", () => {
 	for (const c of fixture.plain) {
 		it(`${c.lang}: ${JSON.stringify(c.query)}`, () => {
 			expect(searchPlain(c.lang, c.query)).toBe(c.plain);
+		});
+	}
+});
+
+describe('docs/contracts/offline/search.json spellings (= lang.WrittenSpellings, lang.WrittenPrefixes)', () => {
+	for (const c of fixture.spellings) {
+		it(`${c.lang}: ${JSON.stringify(c.query)}`, () => {
+			expect(writtenSpellings(c.lang, c.query)).toEqual(c.spellings);
+			expect(writtenPrefixes(c.lang, c.query)).toEqual(c.prefixes);
+		});
+	}
+});
+
+describe('docs/contracts/offline/search.json preReform (= lang.PreReformSearchSpellings)', () => {
+	for (const c of fixture.preReform) {
+		it(`${c.lang}: ${JSON.stringify(c.query)}`, () => {
+			expect(preReformSearchSpellings(c.lang, c.query)).toEqual(c.spellings);
 		});
 	}
 });
@@ -22,12 +41,14 @@ describe('docs/contracts/offline/search.json cases (offlineSearchIds = lexicon.S
 		query: string;
 		kind?: string;
 		limit?: number;
-		expect: [number, string][];
-		offline?: [number, string][];
+		expect: ([number, string] | [number, string, string])[];
+		offline?: ([number, string] | [number, string, string])[];
 	}[]) {
 		it(c.name, async () => {
 			const got = await offlineSearchIds(await db, { lang: c.lang, text: c.query, kind: c.kind, limit: c.limit });
-			expect(got?.map((h) => [h.id, h.source])).toEqual(c.offline ?? c.expect);
+			expect(got?.map((h) => (h.mark ? [h.id, h.source, h.mark] : [h.id, h.source]))).toEqual(
+				c.offline ?? c.expect
+			);
 		});
 	}
 });
@@ -53,6 +74,16 @@ describe('offlineSearch', () => {
 				levels: []
 			}
 		]);
+	});
+
+	it('marks a hit found only by a rude meaning and shows that meaning, as the server does (#789)', async () => {
+		const db = await offlineDbWith(fixture.dictionaries);
+		const hits = (await offlineSearch(db, { lang: 'ru', text: 'come' }))!;
+		expect(hits.map((h) => [h.written, h.mark, h.glosses?.map((g) => g.gloss)])).toEqual([
+			['приходить', undefined, ['to come, to arrive']],
+			['кончать', 'vulg', ['(vulgar, slang) to come, to cum']]
+		]);
+		expect('mark' in hits[0]).toBe(false);
 	});
 
 	it('shows a usually-kana word by its kana, as the server does', async () => {

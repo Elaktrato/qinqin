@@ -1,31 +1,35 @@
 # Grammar lessons
 
-**Grammar** (`/grammar`, the grammar icon in the top bar or the phone menu) holds short grammar lessons with examples and a practice run after each. It is a core feature: it is on for everyone until you switch it off in [Settings → Features](Settings-tour#features). Each finished run is saved in your study history, and your best score of each lesson is worked out from it.
+**Grammar** (`/grammar`, a tile of the Study place) holds short grammar lessons with examples and a practice run after each. It is a core feature: it is on for everyone until you switch it off in [Settings → Features](Settings-tour#features). Each finished run is saved in your study history, and your best score of each lesson is worked out from it.
 
 ## What there is to learn
 
-Lessons come from **grammar packs** installed on the server. The page shows the packs for the language of the current workspace ("Grammar · Japanese") as **one list per level**: links at the top jump to each level, and inside a level come qinqin's own lessons first, then the points of any other pack, under the pack's name. A level can carry a badge such as "≈ HSK 1" when the matching level list is installed; the "≈" says the match is approximate. The page ends with each pack's licence and attribution.
+Lessons come from **grammar packs** installed on the server. The page shows the packs for the language of the current workspace as **one list per level**, each level headed by how many of its points you have learned ("3 of 40 learned"); inside a level come qinqin's own lessons first, then the points of any other pack, under the pack's name. A level can carry a badge such as "≈ HSK 1" when the matching level list is installed; the "≈" says the match is approximate. **Search grammar** at the top keeps the lessons whose title or summary contains what you type ("了" or "before"). The page ends with each pack's licence and attribution.
 
-When another pack teaches the same point as one of qinqin's lessons in the same level, it gets no row of its own: the lesson's row says "Also in Japanese grammar points (OpenJLPT):" and links its points (for example 〜ましょう, 〜ましょうか, 〜ませんか under qinqin's lesson on ませんか, ましょう and ましょうか). When the same point sits at another level, its row says "Same point as …" with the lesson and its level. A lesson lists the same point in the other packs under **The same point in other lessons**, both ways.
+When another pack teaches the same point as one of qinqin's lessons in the same level, it gets no row of its own (for example 〜ましょう, 〜ましょうか and 〜ませんか go with qinqin's lesson on ませんか, ましょう and ましょうか). When the same point sits at another level, its row says "Same point as …" with the lesson and its level. A lesson lists the same point in the other packs under **The same point in other lessons**, both ways.
 
-qinqin ships three packs, all installed on the first start:
+qinqin ships these packs, installed with their language (the languages picked in Setup, or `QINQIN_SEED_LANGUAGES`):
 
 - **Chinese grammar (HSK-aligned)**: 386 lessons in seven levels, ≈ HSK 1 to 7–9, written for qinqin (CC BY 4.0). The topics follow the grammar outline of the HSK 3.0 syllabus, used as a topic index only; the explanations, examples and exercises are qinqin's own.
 - **Japanese grammar (≈ JLPT levels)**: 265 lessons in five levels, ≈ N5 to N1, written for qinqin (CC BY 4.0). The JLPT publishes no grammar list, so the choice and order of points are qinqin's own.
+- **Njemačka gramatika na hrvatskom (≈ A1–B2)**: German grammar explained in Croatian, for Croatian speakers: 109 lessons in four levels, ≈ A1 to B2, written for qinqin by an AI model and checked by AI reviewers (CC BY 4.0). The explanations and translations are in Croatian whatever the interface language; the examples have no readings. The CEFR publishes no grammar list, so the choice and order of points are qinqin's own.
+- **Russian grammar** and **European Portuguese grammar** (≈ A1–B1): each in two packs with the same lessons, one explained in English and one in German, written for qinqin by an AI model and reviewed by AI agents acting as native teachers (CC BY 4.0).
 - **Japanese grammar points (OpenJLPT)**: the 526 grammar points of [OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0, written by the OpenJLPT contributors), N5 to N1 by OpenJLPT's placement. Each has its pattern, meaning, how it is formed, a note and two or three examples with readings and translations. They have no fill-the-gap answers, so their practice and review are word order only. 328 of them teach the same point as one of qinqin's lessons and show with it.
 
-qinqin's lessons have 4–8 example sentences each. The levels are estimates, not official HSK or JLPT levels, and no pack has been reviewed by a native speaker yet. For a language without a pack the page says "No grammar lessons for this language yet" and links to the Sources page, which lists the packs that are installed. An administrator can install more packs ([installing packs](Admin-data-packs); format: [Data pack format](Data-pack-format)).
+**Explanation language.** When the lessons of a language come explained in more than one language (Russian and Portuguese, in English and in German), the page shows each lesson once, in the workspace's explanation language, and offers **Explanations in** at the top to change it. A workspace starts with its meaning language (the language of its first dictionary), else the interface language. The choice is the workspace's: practice, reviews, the course's grammar lessons, the mistake notebook and a word's lesson links follow it, and a link to the lesson in the other language opens it in the workspace's. Switching keeps each lesson's progress and reviews, which belong to the lesson, not to its language.
+
+qinqin's lessons have 4–8 example sentences each. The levels are estimates, not official HSK, JLPT or CEFR levels, and no pack has been reviewed by a native speaker yet. For a language without a pack the page says "No grammar lessons for this language yet" and links to the Sources page, which lists the packs that are installed. An administrator can install more packs ([installing packs](Admin-data-packs); format: [Data pack format](Data-pack-format)).
 
 ## A lesson
 
-Each lesson row shows its title and a one-line summary; a finished lesson has a tick and your best score (for example `4/5`).
+Each lesson row shows its pattern and what it means; a lesson whose practice you finished has a tick (**Done**), and one due for review says **due**.
 
-**Topic** (#373), above the levels: show only the lessons of one grammar topic, such as *Conditions*, *Giving and
+**Topic** (#373), beside the search: show only the lessons of one grammar topic, such as *Conditions*, *Giving and
 receiving* or *Particles*. The topics are OpenJLPT's tags (1 to 3 per point); qinqin's own lessons have none of their
 own but are found through the OpenJLPT points that teach the same point. **All topics** shows every lesson again.
 The filter appears only when an installed pack has topics.
 
-Opening a lesson (`/p/grammar/<pack>/<lesson>`) shows:
+Opening a lesson (`/grammar/<pack>/<lesson>`; old `/p/grammar/…` links still work) shows:
 
 - the title and summary, and the point's **Topics** (#373) when it has any,
 - **Watch out** (#375), only when your own [journal](Journal-and-AI#review) has a correction on this point: what you
@@ -37,7 +41,7 @@ Opening a lesson (`/p/grammar/<pack>/<lesson>`) shows:
 - the explanation,
 - **Examples**: each sentence with the grammar point in the accent colour, its reading and its translation. **Show readings** hides or shows the readings; the choice is remembered in this browser.
 - **Grammar diagrams** (a [visual aid](Settings-tour#study), on by default): an example that has one is drawn under its translation as a row of blocks, one per part of the sentence, each labelled with its role: *topic*, *subject*, *predicate*, *auxiliary*, *object*, *complement*, *adverbial*, *modifier*, *particle*, *connector* or *other*. Each role has its own tint and its own border (solid, double, dashed, dotted), so the label and the border tell the role without the colour; **Show as text** prints the diagram as a line ("我 — subject · 想 — auxiliary · 去 — predicate · 中国 — object"). Every HSK 1 and N5 lesson has one diagrammed example, written for qinqin and reviewed by agents acting as native-speaker teachers, not yet by a person. The same diagrams show in a course's grammar step.
-- **Practice**, and links to the **previous** and **next lesson** and back to **All lessons**.
+- **Practice**, and links to the **previous** and **next lesson**; the back arrow at the top returns to the list.
 
 Every word in the pattern, the explanation and the examples can be looked up like in the [Reader](Reader#looking-words-up): hover or select it for the popup, or tap it on a phone. **Add to deck** in the popup adds the word to the current workspace when the workspace has the lesson's language. Popups that stay open, and every tap or selection that finds an entry, count in your [lookup history](Searching-and-entries#lookup-history) as lookups "in lessons".
 
@@ -56,11 +60,13 @@ After each answer the whole sentence and its reading are shown; **Next** goes on
 
 A grammar point is **learned** once you finish its lesson with at least 80 % (4 of 5, 8 of 10). From then on it comes back for **spaced review**, scheduled with FSRS like a flashcard or a [drill](Practice-and-drills) item (the default FSRS parameters, vacation days frozen): the first time a little after the lesson, then at growing intervals while you get it right, sooner again after a weak review.
 
-- **The Grammar page** shows a **Grammar review** section once a point is learned: how many points are due ("3 grammar points to review") with **Review now**, or when the next review is. Each learned lesson's row says "Due for review" or "Review 5 Dec", and when you last reviewed it ("last reviewed 1 Dec"; before the first review: when you learned it).
+- **The Grammar page** shows **Review N** at the top while points are waiting (due points and new ones that may start today); a lesson's row says **due** when it is due. The lesson page names the next review ("next 5 Dec") or "due now".
 - **A review round** (`/grammar/review`) takes the due points one after another ("Point 2 of 5", "first review" for a point never reviewed). Each point asks up to **three exercises from its lesson's own examples**: fill the gap with the lesson's wrong choices, or put the words in order, alternating. The next review of the point starts three examples further on, so you meet other sentences each time. **Skip this point** passes one over without saving anything, **End review** stops.
 - **How a review counts for the schedule:** 80 % or more right on the first try is Good, at least half is Hard, less is Again. Practising the whole lesson again is a review too.
 - **At most 5 new points a day:** a point you have never reviewed starts its reviews only while fewer than 5 points had their first review today, so finishing many lessons in one day does not flood the next days. Points already under review are not limited. A round holds at most 20 points.
-- **In a study session:** the study modal has a **Grammar review** chip with the number due (while Grammar is switched on); with it on, a session runs the grammar review after its cards, also when no card is due, and the summary counts the points and their XP ([Flashcards and study sessions](Flashcards-study-sessions#starting-a-session)).
+- **In a study session:** the study window has a **Grammar review** switch with the number due (while Grammar is switched on); with it on, a session runs the grammar review after its cards, also when no card is due, and the summary counts the points and their XP ([Flashcards and study sessions](Flashcards-study-sessions#starting-a-session)).
+
+**Key words.** Most lessons name the dictionary words they are about (把, 了, は, から, ...). The lesson shows them under **Key words**, each a link to the word's page, and the word's page lists the lesson under **Grammar**. Once you have learned a point, its key words get no new **Build the sentence** or **Fill the gap** card of their own: the grammar review practises them. Cards they already have stay. Lessons that list vocabulary (measure words, numbers, pronouns) name no key words, and the OpenJLPT points name none yet.
 
 A review is saved like a lesson run (a `grammar` event of mode `review`) and counts the same way (below); it does not change the lesson's best score.
 
@@ -71,7 +77,7 @@ Each finished run is saved to the workspace's study history, like a flashcard re
 A finished lesson or review counts:
 
 - on the [heatmap](Stats-and-heatmap) and in the [weekly summary](Weekly-summary) as "Grammar lessons": one point per grammar point worked on, once per point a day (practising or reviewing the same point again that day adds nothing);
-- for a [daily goal](Daily-goals) of grammar lessons (Settings → Study → Daily goal);
+- for a [daily goal](Daily-goals) of grammar lessons (Progress → Goals);
 - 20 XP per run, whatever the score, towards your level ([XP and streaks](Flashcards-study-sessions#scheduling-xp-and-streaks));
 - for your streak: a day with a finished lesson keeps it going like a day with a review, and for the streak and days-active [milestones](Milestones).
 

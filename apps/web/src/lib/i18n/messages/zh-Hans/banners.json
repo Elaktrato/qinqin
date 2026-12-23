@@ -1,0 +1,17 @@
+{
+	"banners.appUpdate.allow": "允许",
+	"banners.appUpdate.allowNeeded": "需要在 Android 中允许 qinqin 安装更新。",
+	"banners.appUpdate.confirm": "请在 Android 的界面中确认更新。",
+	"banners.appUpdate.downloading": "下载中… {percent}%",
+	"banners.appUpdate.heading": "{version} 版本已就绪",
+	"banners.appUpdate.later": "稍后",
+	"banners.appUpdate.page": "发布页面",
+	"banners.appUpdate.update": "更新",
+	"banners.dismiss": "关闭",
+	"banners.email.add": "添加",
+	"banners.email.heading": "添加邮箱地址",
+	"banners.next": "下一条",
+	"banners.nudge.study": "去学习",
+	"banners.place": "{n} / {total}",
+	"banners.update.heading": "新版本"
+}

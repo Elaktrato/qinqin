@@ -1,10 +1,15 @@
 <script lang="ts">
+	import StressedText from '#lib/components/StressedText.svelte';
+	import { useSentenceStress } from '#lib/languages/useSentenceStress.svelte.ts';
+	import GenderWord from '#lib/aids/GenderWord.svelte';
+	import { genderOf } from '#lib/aids/genders.ts';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import SentenceSource from '#lib/entry/SentenceSource.svelte';
 	import AiTag from '#lib/components/AiTag.svelte';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useIpaCards } from '#lib/languages/useIpaCards.ts';
 	import type { Entry } from '#lib/api/types.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
 	import SayIt from '#lib/speaking/SayIt.svelte';
@@ -15,6 +20,7 @@
 	import { buildVocabFaces, cardDictionaries } from './cardView';
 	import { existingApp } from '#lib/context/context.ts';
 	import CardGlosses from './CardGlosses.svelte';
+	import CardGrammar from './CardGrammar.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
@@ -60,13 +66,23 @@
 	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
 	const prefs = $derived(
-		cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null)
+		cardDictionaries(
+			cardSession?.workspaces.list ?? [],
+			workspaceId,
+			cardSession?.workspaces.current ?? null,
+			cardSession?.dictionaries.view
+		)
 	);
+	// A Russian example's stress (#719), from the server's segmentation once it answers.
+	const sentenceStress = useSentenceStress();
 	const faces = $derived(buildVocabFaces(entry, shownSentence, entry.language, item.card?.reading, prefs));
 
 	// The prompt is the word alone; its readings and example sentence belong
 	// to the answer, below the hairline (design §9, #101).
-	const hasReadings = $derived(roman.shown(faces.back.readings).length > 0);
+	// Show IPA on cards (#745): a Portuguese word's IPA shows with the answer unless the workspace says never.
+	const ipa = useIpaCards();
+	const answerReadings = $derived(ipa.on(faces.back.readings, entry.language, 'back'));
+	const hasReadings = $derived(roman.shown(answerReadings).length > 0);
 
 	const credit = $derived(audio ? creditLine(audio.clips) : '');
 
@@ -116,7 +132,14 @@
 			</span>
 		{/if}
 	{:else}
-		<p class="fp-word" lang={studyLang(entry.language)}>{faces.front.written}</p>
+		<p class="fp-word" lang={studyLang(entry.language)}>
+			<GenderWord
+				text={faces.front.written}
+				stressed={faces.front.stressed}
+				gender={genderOf(entry.language, entry.readings, entry.attrs)}
+				language={entry.language}
+			/><CardGrammar language={entry.language} attrs={entry.attrs} />
+		</p>
 	{/if}
 </FacePrompt>
 
@@ -141,7 +164,7 @@
 			<div class="fa-readings">
 				{#if hasReadings}
 					<ReadingTable
-						readings={faces.back.readings}
+						readings={answerReadings}
 						language={entry.language}
 						label={t('flashcards.card.readings')}
 					/>
@@ -160,7 +183,9 @@
 			</div>
 		{/if}
 		{#each faces.back.sentenceLines as line, lineIndex (lineIndex)}
-			<p class="sentence">{line}</p>
+			<p class="sentence">
+				<StressedText text={line} marks={sentenceStress.marks(entry.language, line)} />
+			</p>
 		{/each}
 		{#if faces.back.sentenceLines.length > 0}<AiTag ai={shownSentence?.ai} />{/if}
 		{#if faces.back.sentenceLines.length > 0 && shownSentence?.source}<SentenceSource

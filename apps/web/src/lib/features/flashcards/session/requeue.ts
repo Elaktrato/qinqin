@@ -30,7 +30,8 @@ export function requeueAfterGrade(
 	grade: ReviewGrade,
 	card?: StudyCard,
 	tier?: SaladTier,
-	cloze?: { sentenceId: number; mode: ClozeMode }
+	cloze?: { sentenceId: number; mode: ClozeMode },
+	saladSentenceId?: number
 ): FlowItem[] {
 	const current = queue[index];
 	if (grade !== 1 || current === undefined) return queue as FlowItem[];
@@ -52,7 +53,9 @@ export function requeueAfterGrade(
 		reshow: count + 1,
 		...(tier === undefined ? {} : { tier }),
 		// A cloze re-show keeps the sentence and answer mode of its first showing.
-		...(cloze === undefined ? {} : { clozeSentenceId: cloze.sentenceId, clozeMode: cloze.mode })
+		...(cloze === undefined ? {} : { clozeSentenceId: cloze.sentenceId, clozeMode: cloze.mode }),
+		// A word salad re-show keeps the sentence of its first showing (the review count moved on).
+		...(saladSentenceId === undefined ? {} : { saladSentenceId })
 	};
 	let at = Math.min(index + 1 + REQUEUE_GAP, queue.length);
 	// First in, first out among re-shows that land on the same spot.
@@ -109,15 +112,17 @@ export async function applyGrade(input: {
 	tier?: SaladTier;
 	/** The cloze sentence and mode of this showing; kept by a re-show. */
 	cloze?: { sentenceId: number; mode: ClozeMode };
+	/** The word salad sentence of this showing; kept by a re-show. */
+	saladSentenceId?: number;
 	record: () => Promise<GradeItemResult>;
 }): Promise<GradeStep> {
-	const { queue, index, grade, tier, cloze, record } = input;
+	const { queue, index, grade, tier, cloze, saladSentenceId, record } = input;
 	const item = queue[index];
 	if (item === undefined) return { ok: false, error: t('study.grade.cardGone') };
 	if (!reviewRecorded(item)) {
 		return {
 			ok: true,
-			queue: requeueAfterGrade(queue, index, grade, undefined, tier, cloze),
+			queue: requeueAfterGrade(queue, index, grade, undefined, tier, cloze, saladSentenceId),
 			index: index + 1,
 			recorded: null
 		};
@@ -126,7 +131,7 @@ export async function applyGrade(input: {
 	if (!result.ok) return { ok: false, error: result.error };
 	return {
 		ok: true,
-		queue: requeueAfterGrade(queue, index, grade, result.card, tier, cloze),
+		queue: requeueAfterGrade(queue, index, grade, result.card, tier, cloze, saladSentenceId),
 		index: index + 1,
 		recorded: result
 	};

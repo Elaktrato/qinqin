@@ -583,7 +583,7 @@ func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[stri
 type authzProbe struct {
 	path, body string
 	form       map[string]string
-	file       string // with form: "jpeg" or "epub" sends a valid file of that kind (the intake checks it first)
+	file       string // with form: "jpeg", "epub" or "wav" sends a valid file of that kind (the intake checks it first)
 	want       int
 }
 
@@ -680,12 +680,17 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/journal/photos":                  {{path: "/api/journal/photos", form: map[string]string{"workspace": "{wsB}"}, file: "jpeg"}},
 	"GET /api/recognize":                        {{path: "/api/recognize?workspace={wsB}"}},
 	"POST /api/recognize":                       {{path: "/api/recognize", form: map[string]string{"workspace": "{wsB}", "engine": "offline"}, file: "jpeg"}},
+	"GET /api/hearing":                          {{path: "/api/hearing?workspace={wsB}"}},
+	"POST /api/hearing":                         {{path: "/api/hearing", form: map[string]string{"workspace": "{wsB}", "text": "你好"}, file: "wav"}},
+	"POST /api/hearing/transcribe":              {{path: "/api/hearing/transcribe", form: map[string]string{"workspace": "{wsB}"}, file: "wav"}},
+	"POST /api/hearing/subtitles":               {{path: "/api/hearing/subtitles", form: map[string]string{"workspace": "{wsB}"}, file: "wav"}},
 	"GET /api/journal/conversations":            {{path: "/api/journal/conversations?workspace={wsB}"}},
 	"POST /api/journal/conversations":           {{path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"beginner"}`}},
 	"GET /api/translation/prompts":              {{path: "/api/translation/prompts?source=tatoeba&workspace={wsB}"}},
 	"GET /api/translation/prompts/ai":           {{path: "/api/translation/prompts/ai?workspace={wsB}"}},
 	"POST /api/translation/prompts/ai":          {{path: "/api/translation/prompts/ai?workspace={wsB}", body: `{"level":"beginner"}`}},
 	"GET /api/translation/exercises":            {{path: "/api/translation/exercises?workspace={wsB}"}},
+	"GET /api/dictation/sentences":              {{path: "/api/dictation/sentences?workspace={wsB}"}},
 	"POST /api/translation/exercises":           {{path: "/api/translation/exercises?workspace={wsB}", body: `{"id":"{ex}","promptKey":"tatoeba:101","answer":"好"}`}},
 	"POST /api/library/upload":                  {{path: "/api/library/upload", form: map[string]string{"workspace": "{wsB}"}, file: "epub"}},
 	"POST /api/library/import":                  {{path: "/api/library/import", form: map[string]string{"workspace": "{wsB}", "kind": "paste", "text": "你好。", "title": "taken"}}},
@@ -693,6 +698,8 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/shared-notes":                     {{path: "/api/shared-notes?workspace={wsB}"}},
 	"POST /api/library/sources/{source}/import": {{path: "/api/library/sources/stub/import", body: `{"sourceId":"x1","workspaceId":{wsB}}`}},
 	"POST /api/library/read-next":               {{path: "/api/library/read-next", body: `{"workspace":{wsB},"known":[]}`}},
+	"POST /api/library/feeds/import":            {{path: "/api/library/feeds/import", body: `{"workspaceId":{wsB},"url":"https://feed.example/rss","key":"0000000000000000000000000000000000000000000000000000000000000000"}`}},
+	"POST /api/reader/story":                    {{path: "/api/reader/story", body: `{"workspaceId":{wsB},"level":"beginner","words":[{"written":"学校"},{"written":"老师"}]}`}},
 	"GET /api/rows":                             {{path: "/api/rows?workspace={wsB}"}},
 	"GET /api/rows/{key}":                       {{path: "/api/rows/known:1?workspace={wsB}"}},
 
@@ -761,6 +768,8 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/groups/{id}/assignments/progress": {{path: "/api/groups/{grpB}/assignments/progress"}, {path: "/api/groups/{grpC}/assignments/progress", want: 403}},
 	// The activity feed (#335): bob's group alice is not in.
 	"GET /api/groups/{id}/activity":                 {{path: "/api/groups/{grpB}/activity"}},
+	"GET /api/groups/{id}/board":                    {{path: "/api/groups/{grpB}/board"}},
+	"PUT /api/groups/{id}/board/me":                 {{path: "/api/groups/{grpB}/board/me", body: `{"on":true}`}},
 	"GET /api/groups/{id}/activity/preview":         {{path: "/api/groups/{grpB}/activity/preview"}},
 	"PUT /api/groups/{id}/activity/reaction":        {{path: "/api/groups/{grpB}/activity/reaction", body: `{"userId":{bobID},"item":"m:1:streak:7","reacted":true}`}},
 	"DELETE /api/groups/{id}/shared-books/{bookId}": {{path: "/api/groups/{grpB}/shared-books/{book}"}, {path: "/api/groups/{grpC}/shared-books/{book}", want: 403}},
@@ -871,6 +880,7 @@ var authzLeakPaths = []string{
 	"/api/journal/entries?workspace={wsA}",
 	"/api/journal/conversations?workspace={wsA}",
 	"/api/translation/exercises?workspace={wsA}",
+	"/api/dictation/sentences?workspace={wsA}",
 }
 
 const (
@@ -894,6 +904,8 @@ func (w *authzWorld) send(t *testing.T, method string, p authzProbe, token strin
 			name, data = "page.jpg", testJPEG(t, 40, 30)
 		case "epub":
 			name, data = "book.epub", tinyEpub(t, "zh")
+		case "wav":
+			name, data = "take.wav", testWAV(1000)
 		}
 		resp = w.multipart(t, path, token, fields, "file", name, data)
 	} else {

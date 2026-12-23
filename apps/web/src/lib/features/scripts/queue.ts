@@ -1,8 +1,18 @@
 // What to ask next and how to ask it: pure, with the random source passed in (tests pass a seeded one).
 
 import { composeSyllable, FINALS, INITIALS, MEDIALS, romanSyllable } from './hangul';
+import { stripStress } from '#lib/languages/stress.ts';
 import { isDue, type ItemState } from './progress';
-import { canWrite, type Mode, type Question, type ScriptItem, type ScriptSystem, type ScriptWord } from './types';
+import {
+	canForms,
+	canWrite,
+	type Mode,
+	type Question,
+	type ScriptItem,
+	type ScriptSyllable,
+	type ScriptSystem,
+	type ScriptWord
+} from './types';
 
 export type Rng = () => number;
 
@@ -101,7 +111,12 @@ export function distractors(answer: ScriptItem, pool: readonly ScriptItem[], n: 
 }
 
 /** itemQuestion asks about one chart item in a recognise, recall or type round. */
-export function itemQuestion(system: ScriptSystem, mode: Exclude<Mode, 'read'>, item: ScriptItem, rng: Rng): Question {
+export function itemQuestion(
+	system: ScriptSystem,
+	mode: Exclude<Mode, 'read' | 'forms'>,
+	item: ScriptItem,
+	rng: Rng
+): Question {
 	const base = { mode, system: system.id, itemId: item.id };
 	if (mode === 'recognise') {
 		const options = shuffle([item, ...distractors(item, system.items, OPTIONS - 1, rng)], rng).map((i) => i.roman);
@@ -134,10 +149,48 @@ export function itemQuestion(system: ScriptSystem, mode: Exclude<Mode, 'read'>, 
 		options: [],
 		answer: item.lower ?? item.glyph,
 		accepts,
-		...(item.key === undefined ? {} : { key: item.key })
+		...(item.key === undefined ? {} : { key: item.key }),
+		// A system with a phonetic layout (Cyrillic) names that key too, or null where phonetic layouts disagree.
+		...(system.items.some((i) => i.phonetic !== undefined) ? { phonetic: item.phonetic ?? null } : {})
 	};
 }
 
+/** formId: the progress key of a letter's italic form (`cyrillic:italic:т`), apart from the letter's own. */
+export function formId(system: ScriptSystem, item: ScriptItem): string {
+	return `${system.id}:italic:${item.lower ?? item.glyph}`;
+}
+
+/**
+ * formQuestion (#711): a letter's italic or handwritten form, lower case, to its upright letter among four. The
+ * letters that form is mistaken for (italic т for м) come first among the wrong ones, then letters of the same group.
+ * Half the questions draw it in the handwriting face (#713), which has no stress mark: its text never carries one.
+ */
+export function formQuestion(system: ScriptSystem, item: ScriptItem, rng: Rng): Question {
+	const upright = (i: ScriptItem) => i.lower ?? i.glyph;
+	const answer = upright(item);
+	const face = rng() < 0.5 ? 'hand' : 'italic';
+	const like = (item.italicLike ?? []).filter((l) => l !== answer);
+	const options: string[] = [];
+	for (const l of like) if (options.length < OPTIONS - 1 && !options.includes(l)) options.push(l);
+	for (const d of distractors(item, system.items, OPTIONS - 1, rng)) {
+		if (options.length >= OPTIONS - 1) break;
+		if (!options.includes(upright(d))) options.push(upright(d));
+	}
+	return {
+		mode: 'forms',
+		system: system.id,
+		itemId: formId(system, item),
+		prompt: stripStress(answer),
+		speak: item.sound,
+		options: shuffle([answer, ...options], rng),
+		answer,
+		accepts: [answer],
+		...(item.italic === undefined ? {} : { note: item.italic }),
+		face
+	};
+}
+
+/** The progress id of a practice word: `<system>:word:<text>`. */
 export function wordId(system: ScriptSystem, word: ScriptWord): string {
 	return `${system.id}:word:${word.text}`;
 }
@@ -159,12 +212,41 @@ export function wordQuestion(system: ScriptSystem, word: ScriptWord, rng: Rng): 
 		mode: 'read',
 		system: system.id,
 		itemId: wordId(system, word),
-		prompt: word.text,
+		prompt: word.shown,
 		speak: word.sound,
 		options: shuffle([word.roman, ...options], rng),
 		answer: word.roman,
 		accepts: [word.roman],
-		gloss: word.gloss
+		gloss: word.gloss,
+		...(word.note === undefined ? {} : { note: word.note })
+	};
+}
+
+/**
+ * pairQuestion (#711): read a syllable of the data's list (Cyrillic ма, мя). Its partner of the other kind (мя for
+ * ма) is always among the options, so the learner tells hard from soft; the rest share its consonant where they can.
+ */
+export function pairQuestion(system: ScriptSystem, syllable: ScriptSyllable, rng: Rng): Question {
+	const partner = system.syllables.find((y) => y.text === syllable.pair);
+	const others = shuffle(
+		system.syllables.filter((y) => y.text !== syllable.text && y.text !== syllable.pair),
+		rng
+	);
+	const consonant = [...syllable.text][0];
+	const options: string[] = partner === undefined ? [] : [partner.roman];
+	for (const y of [...others.filter((o) => [...o.text][0] === consonant), ...others]) {
+		if (options.length >= OPTIONS - 1) break;
+		if (y.roman !== syllable.roman && !options.includes(y.roman)) options.push(y.roman);
+	}
+	return {
+		mode: 'read',
+		system: system.id,
+		itemId: `${system.id}:syllable:${syllable.text}`,
+		prompt: syllable.text,
+		speak: syllable.text,
+		options: shuffle([syllable.roman, ...options], rng),
+		answer: syllable.roman,
+		accepts: [syllable.roman]
 	};
 }
 
@@ -213,8 +295,9 @@ export function readIds(system: ScriptSystem): string[] {
 }
 
 /**
- * buildRound: the questions of one round. Recognise, recall, type and write ask chart items; read asks example words
- * (and, for Hangul, half of it blocks built from the learner's jamo).
+ * buildRound: the questions of one round. Recognise, recall, type and write ask chart items; forms asks the italic
+ * forms of the letters whose italic differs; read asks example words (and, for Hangul, half of it blocks built from
+ * the learner's jamo; for Cyrillic, four of ten hard and soft syllables).
  */
 export function buildRound(
 	system: ScriptSystem,
@@ -245,6 +328,26 @@ export function buildRound(
 			)
 		);
 	}
+	if (mode === 'forms') {
+		// Only the letters whose italic form differs from the upright one.
+		if (!canForms(system)) return [];
+		const letters = system.items.filter((i) => i.italic !== undefined);
+		const ids = pickIds(
+			letters.map((i) => formId(system, i)),
+			map,
+			now,
+			size,
+			NEW_PER_ROUND,
+			rng
+		);
+		return ids.map((id) =>
+			formQuestion(
+				system,
+				letters.find((i) => formId(system, i) === id)!,
+				rng
+			)
+		);
+	}
 	if (mode !== 'read') {
 		const ids = pickIds(
 			system.items.map((i) => i.id),
@@ -264,7 +367,24 @@ export function buildRound(
 		);
 	}
 	const blocks = system.id === 'hangul' ? Math.floor(size / 2) : 0;
-	const wordIds = pickIds(readIds(system), map, now, size - blocks, NEW_PER_ROUND, rng);
+	// A system with a syllable list (Cyrillic hard and soft pairs) asks four of them among the words.
+	const pairs = system.syllables.length > 0 ? Math.floor((size * 2) / 5) : 0;
+	const pairIds = pickIds(
+		system.syllables.map((y) => `${system.id}:syllable:${y.text}`),
+		map,
+		now,
+		pairs,
+		NEW_PER_ROUND,
+		rng
+	);
+	const pairQuestions = pairIds.map((id) =>
+		pairQuestion(
+			system,
+			system.syllables.find((y) => `${system.id}:syllable:${y.text}` === id)!,
+			rng
+		)
+	);
+	const wordIds = pickIds(readIds(system), map, now, size - blocks - pairQuestions.length, NEW_PER_ROUND, rng);
 	const words = wordIds.map((id) =>
 		wordQuestion(
 			system,
@@ -274,5 +394,5 @@ export function buildRound(
 	);
 	const seen = new Set([...map.keys()].filter((k) => !k.includes(':word:') && !k.includes(':syllable:')));
 	const syllables = Array.from({ length: blocks }, () => syllableQuestion(system, seen, rng));
-	return shuffle([...words, ...syllables], rng);
+	return shuffle([...words, ...syllables, ...pairQuestions], rng);
 }

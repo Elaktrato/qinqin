@@ -116,15 +116,20 @@ func writeLastMethod(w http.ResponseWriter) {
 // adminOIDCBody is the body of POST and PUT /api/admin/oidc/providers. PUT
 // ignores slug and issuer (they never change) and changes what is present.
 type adminOIDCBody struct {
-	Slug         string  `json:"slug"`
-	Name         *string `json:"name"`
-	Issuer       string  `json:"issuer"`
+	Slug   string  `json:"slug"`
+	Name   *string `json:"name"`
+	Issuer string  `json:"issuer"`
+	// Kind is "oidc" (the default) or an adapter (#343); POST only.
+	Kind         string  `json:"kind"`
 	ClientID     *string `json:"clientId"`
 	ClientSecret *string `json:"clientSecret"`
 	Scopes       *string `json:"scopes"`
 	Enabled      *bool   `json:"enabled"`
 	AllowSignup  *bool   `json:"allowSignup"`
 	TrustMFA     *bool   `json:"trustMfa"`
+	// #379: the groups claim and its rules (present: replaces them all).
+	GroupsClaim *string                    `json:"groupsClaim"`
+	GroupRules  *[]auth.OIDCGroupRuleInput `json:"groupRules"`
 	// The acting administrator's re-authentication.
 	adminProof // the acting administrator's re-authentication
 }
@@ -132,7 +137,9 @@ type adminOIDCBody struct {
 // oidcUpdateNeedsReauth: a change that opens a way in or lowers a
 // protection (docs/contracts/auth/admin-reauth.json "oidcProvider"):
 // enabling, allowing sign-ups, trusting the provider's two-step sign-in,
-// a new client ID or secret. Turning things off, renaming and scopes do not.
+// a new client ID or secret, and a changed groups claim or group rules
+// (#379: they decide who joins which group, and who becomes an
+// administrator). Turning things off, renaming and scopes do not.
 func oidcUpdateNeedsReauth(cur auth.OIDCProvider, b adminOIDCBody) bool {
 	on := func(v *bool, was bool) bool { return v != nil && *v && !was }
 	switch {
@@ -142,17 +149,37 @@ func oidcUpdateNeedsReauth(cur auth.OIDCProvider, b adminOIDCBody) bool {
 		return true
 	case b.ClientID != nil && *b.ClientID != cur.ClientID:
 		return true
+	case b.GroupsClaim != nil && *b.GroupsClaim != cur.GroupsClaim:
+		return true
+	case b.GroupRules != nil && !sameGroupRules(cur.GroupRules, *b.GroupRules):
+		return true
 	}
 	return false
 }
 
+// sameGroupRules: the rules sent are the stored ones, in the same order.
+func sameGroupRules(cur []auth.OIDCGroupRule, next []auth.OIDCGroupRuleInput) bool {
+	if len(cur) != len(next) {
+		return false
+	}
+	for i, c := range cur {
+		n := next[i]
+		if c.Value != n.Value || c.Admin != n.Admin || (c.Group == nil) != (n.GroupID == nil) ||
+			(c.Group != nil && c.Group.ID != *n.GroupID) {
+			return false
+		}
+	}
+	return true
+}
+
 // adminOIDCList is the answer of the admin routes: the providers, the
-// callback URL to register at each, and whether sign-ins can work.
-func (s *authAPI) adminOIDCList(w http.ResponseWriter, r *http.Request, created bool) {
+// callback URL to register at each, and whether sign-ins can work; false
+// when an error was written.
+func (s *authAPI) adminOIDCList(w http.ResponseWriter, r *http.Request) (map[string]any, bool) {
 	list, err := s.providers().List(r.Context())
 	if err != nil {
 		writeInternal(w, r, err)
-		return
+		return nil, false
 	}
 	body := map[string]any{"providers": list, "available": s.oidcAvailable(), "secretsAvailable": s.sealCur != nil}
 	if uri := s.oidcRedirectURI(); uri != "" {
@@ -162,16 +189,15 @@ func (s *authAPI) adminOIDCList(w http.ResponseWriter, r *http.Request, created 
 		body["reason"] = reason
 	}
 	w.Header().Set("Cache-Control", "no-store")
-	if created {
-		writeJSON(w, http.StatusCreated, body)
-		return
-	}
-	writeJSON(w, http.StatusOK, body)
+	return body, true
 }
 
-// handleAdminListOIDC serves GET /api/admin/oidc/providers.
+// handleAdminListOIDC serves GET /api/admin/oidc/providers: the configured OpenID Connect
+// providers, the callback URL to register at each and whether sign-ins through them can work.
 func (s *authAPI) handleAdminListOIDC(w http.ResponseWriter, r *http.Request) {
-	s.adminOIDCList(w, r, false)
+	if body, ok := s.adminOIDCList(w, r); ok {
+		writeJSON(w, http.StatusOK, body)
+	}
 }
 
 // writeOIDCInputError maps a provider validation error.
@@ -187,6 +213,16 @@ func writeOIDCInputError(w http.ResponseWriter, r *http.Request, err error) {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "Enter the client ID (and a secret of at most 1024 characters).", map[string]any{"field": "clientId"})
 	case errors.Is(err, auth.ErrOIDCScopes):
 		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "Scopes are words separated by spaces.", map[string]any{"field": "scopes"})
+	case errors.Is(err, auth.ErrOIDCGroupsClaim):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "The groups claim is the name of a claim: at most 64 characters, no spaces.", map[string]any{"field": "groupsClaim"})
+	case errors.Is(err, auth.ErrOIDCGroupRule):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "Each group rule needs a value of at most 256 characters and either a group or the administrator role, once.", map[string]any{"field": "groupRules"})
+	case errors.Is(err, auth.ErrGroupNotFound):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "A group rule names a group that does not exist.", map[string]any{"field": "groupRules"})
+	case errors.Is(err, auth.ErrOIDCKind):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "The kind must be oidc, github, discord or x; only OpenID Connect providers have group rules.", map[string]any{"field": "kind"})
+	case errors.Is(err, auth.ErrOIDCSecretRequired):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "GitHub needs the client secret of the app.", map[string]any{"field": "clientSecret"})
 	case errors.Is(err, auth.ErrOIDCSlugTaken):
 		writeError(w, http.StatusConflict, "provider_slug_taken", "Another provider already uses this short name.")
 	case errors.Is(err, auth.ErrNoSealer):
@@ -200,7 +236,7 @@ func writeOIDCInputError(w http.ResponseWriter, r *http.Request, err error) {
 
 // checkDiscovery refuses to enable a provider that cannot be discovered.
 func (s *authAPI) checkDiscovery(w http.ResponseWriter, r *http.Request, p auth.OIDCProvider) bool {
-	if !p.Enabled {
+	if !p.Enabled || isOAuthKind(p) {
 		return true
 	}
 	if _, err := s.discover(r.Context(), p); err != nil {
@@ -220,7 +256,7 @@ func (s *authAPI) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) 
 	if !decodeBody(w, r, &b, maxAuthBody, true) {
 		return
 	}
-	in := auth.OIDCProviderInput{Slug: b.Slug, Issuer: b.Issuer, ClientSecret: b.ClientSecret}
+	in := auth.OIDCProviderInput{Slug: b.Slug, Kind: b.Kind, Issuer: b.Issuer, ClientSecret: b.ClientSecret}
 	if b.Name != nil {
 		in.Name = *b.Name
 	}
@@ -233,12 +269,18 @@ func (s *authAPI) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) 
 	in.Enabled = b.Enabled != nil && *b.Enabled
 	in.AllowSignup = b.AllowSignup != nil && *b.AllowSignup
 	in.TrustMFA = b.TrustMFA != nil && *b.TrustMFA
+	if b.GroupsClaim != nil {
+		in.GroupsClaim = *b.GroupsClaim
+	}
+	if b.GroupRules != nil {
+		in.GroupRules = *b.GroupRules
+	}
 	if !s.requireAdminReauth(w, r, admin.ID, b.adminProof) {
 		return
 	}
 	// Validate (and discover) before storing: a dry run on a disabled copy.
-	probe := auth.OIDCProvider{Slug: in.Slug, Issuer: in.Issuer, ClientID: in.ClientID, Enabled: in.Enabled, UpdatedAt: "probe"}
-	if err := auth.CheckIssuerURL(in.Issuer); err != nil {
+	probe, err := auth.ProbeProvider(in)
+	if err != nil {
 		writeOIDCInputError(w, r, err)
 		return
 	}
@@ -250,11 +292,16 @@ func (s *authAPI) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) 
 		writeOIDCInputError(w, r, err)
 		return
 	}
-	s.auditOIDC(r, admin.ID, "oidc_provider_created", p.Slug)
-	s.adminOIDCList(w, r, true)
+	s.auditOIDC(r, admin.ID, "oidc_provider_created", p)
+	if body, ok := s.adminOIDCList(w, r); ok {
+		writeJSON(w, http.StatusCreated, body)
+	}
 }
 
-// handleAdminUpdateOIDC serves PUT /api/admin/oidc/providers/{id}.
+// handleAdminUpdateOIDC serves PUT /api/admin/oidc/providers/{id}: an administrator changes an
+// OpenID Connect provider's settings, re-authenticating when the change needs it; 422
+// invalid_provider names the bad field, 422 provider_discovery_failed when the issuer cannot be
+// read, 404 for an unknown provider.
 func (s *authAPI) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, ok := oidcPathID(w, r, "sign-in provider")
@@ -268,6 +315,10 @@ func (s *authAPI) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) 
 	cur, err := s.providers().Get(r.Context(), id)
 	if err != nil {
 		writeOIDCInputError(w, r, err)
+		return
+	}
+	if b.Kind != "" && b.Kind != cur.Kind {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "The service cannot change. Add a new provider instead.", map[string]any{"field": "kind"})
 		return
 	}
 	if (b.Issuer != "" && b.Issuer != cur.Issuer) || (b.Slug != "" && b.Slug != cur.Slug) {
@@ -289,13 +340,16 @@ func (s *authAPI) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	p, err := s.providers().Update(r.Context(), id, auth.OIDCProviderUpdate{Name: b.Name, ClientID: b.ClientID, ClientSecret: b.ClientSecret,
-		Scopes: b.Scopes, Enabled: b.Enabled, AllowSignup: b.AllowSignup, TrustMFA: b.TrustMFA})
+		Scopes: b.Scopes, Enabled: b.Enabled, AllowSignup: b.AllowSignup, TrustMFA: b.TrustMFA,
+		GroupsClaim: b.GroupsClaim, GroupRules: b.GroupRules})
 	if err != nil {
 		writeOIDCInputError(w, r, err)
 		return
 	}
-	s.auditOIDC(r, admin.ID, "oidc_provider_updated", p.Slug)
-	s.adminOIDCList(w, r, false)
+	s.auditOIDC(r, admin.ID, "oidc_provider_updated", p)
+	if body, ok := s.adminOIDCList(w, r); ok {
+		writeJSON(w, http.StatusOK, body)
+	}
 }
 
 // handleAdminDeleteOIDC serves DELETE /api/admin/oidc/providers/{id}
@@ -334,12 +388,13 @@ func (s *authAPI) handleAdminDeleteOIDC(w http.ResponseWriter, r *http.Request) 
 	s.oidcRuntimes.mu.Lock()
 	delete(s.oidcRuntimes.m, id)
 	s.oidcRuntimes.mu.Unlock()
-	s.auditOIDC(r, admin.ID, "oidc_provider_deleted", cur.Slug)
+	s.auditOIDC(r, admin.ID, "oidc_provider_deleted", cur)
 	w.WriteHeader(http.StatusNoContent)
 }
 
-func (s *authAPI) auditOIDC(r *http.Request, actorID int64, action, slug string) {
-	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: action, ActorID: actorID, Detail: map[string]any{"provider": slug}}); err != nil {
+func (s *authAPI) auditOIDC(r *http.Request, actorID int64, action string, p auth.OIDCProvider) {
+	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: action, ActorID: actorID,
+		Detail: map[string]any{"provider": p.Slug, "kind": p.Kind}}); err != nil {
 		log.Printf("auth: audit %s failed: %v", action, err)
 	}
 }

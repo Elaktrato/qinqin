@@ -1,8 +1,11 @@
 // Saved sentences (#279, docs/contracts/reader/saved-sentences.json): the
 // book sentence a studied word is met in becomes an own sentence of the
-// entry and a sentence (Word Salad) card of the word, from the popup's
-// "Save this sentence" or, with the workspace's `reader.saveSentences` on,
-// whenever such a word is looked up. No limit per word (owner).
+// entry, from the popup's "Save this sentence" or, with the workspace's
+// `reader.saveSentences` on, whenever such a word is looked up. No limit per
+// word (owner). It makes no card of its own: the word's one Build the
+// sentence card rotates through its sentences, the learner's own first
+// (cards/word-salad.json). A Reading card (`read`, #184) is still one card
+// per sentence.
 
 import { compareCanonical } from '#lib/studycore/canonical.ts';
 import { GENERAL_DECK_ID, type StudyCard } from '#lib/studycore/types.ts';
@@ -97,19 +100,29 @@ export function planSentenceSave({
 }): SavePlan {
 	const wanted = normalizeSentence(text);
 	if (entryKind === 'character' || wanted === '') return { action: 'none' };
-	const vocab = cards.filter((c) => c.kind === 'vocab' && c.entryId === entryId).sort(compareCanonical)[0];
+	const vocab = canonicalVocab(cards, entryId);
 	if (vocab === undefined && kind === 'sentence') return { action: 'none' };
+	const same = sameSentence(sentences, wanted);
+	// A Build the sentence sentence joins the word's sentences; the word's one card rotates through them.
+	if (kind === 'sentence')
+		return same === null
+			? { action: 'save', text: wanted, card: null }
+			: { action: 'already', sentenceId: same.id };
 	const card: CardPart | null =
 		vocab === undefined
 			? { deckIds: [GENERAL_DECK_ID] }
 			: vocab.skipKinds?.includes(kind)
 				? null
 				: { deckIds: [...vocab.deckIds], ...(vocab.written !== undefined ? { written: vocab.written } : {}) };
-	const same = sameSentence(sentences, wanted);
 	if (same === null) return { action: 'save', text: wanted, card };
 	const carded = cards.some((c) => c.kind === kind && c.entryId === entryId && c.sentenceId === same.id);
 	if (carded || card === null) return { action: 'already', sentenceId: same.id };
 	return { action: 'card', sentenceId: same.id, card };
+}
+
+/** The word's canonical vocab card in the workspace's cards, or undefined when the word is not in study. */
+function canonicalVocab(cards: readonly StudyCard[], entryId: number): StudyCard | undefined {
+	return cards.filter((c) => c.kind === 'vocab' && c.entryId === entryId).sort(compareCanonical)[0];
 }
 
 /** Whether the workspace settings switch the automatic mode on (`reader.saveSentences`, default off). */
@@ -196,7 +209,12 @@ export async function saveBookSentence(
 			const created = req.source
 				? await deps.addSentence(req.entryId, plan.text, req.source)
 				: await deps.addSentence(req.entryId, plan.text);
-			if (plan.card === null) return { outcome: 'savedNoCard', sentenceId: created.id };
+			if (plan.card === null) {
+				// A Build the sentence sentence never makes a card: saved, unless the word switched those cards off.
+				const skipped =
+					kind === 'read' || canonicalVocab(cards, req.entryId)?.skipKinds?.includes('sentence') === true;
+				return { outcome: skipped ? 'savedNoCard' : 'saved', sentenceId: created.id };
+			}
 			await deps.addCard(req.workspaceId, req.entryId, { kind, sentenceId: created.id, ...plan.card });
 			return { outcome: 'saved', sentenceId: created.id };
 		}

@@ -85,12 +85,12 @@ type appliedCorrection struct {
 
 // correctedEntryResponse builds the entry answer of e with the viewer's
 // correction layer applied (before the caller's personal overlay).
-func (s *server) correctedEntryResponse(ctx context.Context, e *lexicon.Entry, viewerID int64) (*entryResponse, error) {
+func (s *server) correctedEntryResponse(ctx context.Context, e *lexicon.Entry, viewerID int64, glossLanguage string) (*entryResponse, error) {
 	fixed, applied, err := s.correctEntries(ctx, []lexicon.Entry{*e})
 	if err != nil {
 		return nil, err
 	}
-	resp, err := buildEntryResponse(ctx, s.db, &fixed[0], viewerID)
+	resp, err := buildEntryResponse(ctx, s.db, &fixed[0], viewerID, glossLanguage)
 	if err != nil {
 		return nil, err
 	}
@@ -255,7 +255,9 @@ func (s *socialAPI) handleAdminCorrections(w http.ResponseWriter, r *http.Reques
 	s.correctionQueue(w, r, userOf(r), nil)
 }
 
-// handleAdminCorrectionDecision serves POST /api/admin/corrections/{id}/decision.
+// handleAdminCorrectionDecision serves POST /api/admin/corrections/{id}/decision {action, patch?,
+// note}: an administrator approves, rejects or reverts a server-wide correction
+// (correctionDecision); an author out of reach is 404 like an unknown id.
 func (s *socialAPI) handleAdminCorrectionDecision(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "correction")
@@ -265,7 +267,8 @@ func (s *socialAPI) handleAdminCorrectionDecision(w http.ResponseWriter, r *http
 	s.correctionDecision(w, r, u, nil, id)
 }
 
-// handleAdminCorrectionExport serves GET /api/admin/corrections/export.
+// handleAdminCorrectionExport serves GET /api/admin/corrections/export: the server's approved
+// corrections as a JSON file download (no person named; each carries its licence).
 func (s *socialAPI) handleAdminCorrectionExport(w http.ResponseWriter, r *http.Request) {
 	s.correctionExport(w, r, nil, "qinqin-corrections.json")
 }
@@ -277,8 +280,9 @@ func (s *socialAPI) handleGroupCorrections(w http.ResponseWriter, r *http.Reques
 	s.correctionQueue(w, r, userOf(r), &gid)
 }
 
-// handleGroupCorrectionDecision serves POST
-// /api/groups/{id}/corrections/{correctionId}/decision.
+// handleGroupCorrectionDecision serves POST /api/groups/{id}/corrections/{correctionId}/decision
+// {action, patch?, note}: a group admin approves, rejects or reverts a correction made in the group
+// (correctionDecision); an author out of reach is 404 like an unknown id.
 func (s *socialAPI) handleGroupCorrectionDecision(w http.ResponseWriter, r *http.Request) {
 	u, gid := userOf(r), groupOf(r)
 	id, ok := groupPathID(w, r, "correctionId", "correction")
@@ -288,7 +292,8 @@ func (s *socialAPI) handleGroupCorrectionDecision(w http.ResponseWriter, r *http
 	s.correctionDecision(w, r, u, &gid, id)
 }
 
-// handleGroupCorrectionExport serves GET /api/groups/{id}/corrections/export.
+// handleGroupCorrectionExport serves GET /api/groups/{id}/corrections/export: the group's approved
+// corrections as a JSON file download (no person named; each carries its licence).
 func (s *socialAPI) handleGroupCorrectionExport(w http.ResponseWriter, r *http.Request) {
 	gid := groupOf(r)
 	s.correctionExport(w, r, &gid, "qinqin-group-corrections.json")

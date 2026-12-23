@@ -5,7 +5,9 @@
 //   error page (src/error.html with a status and an escaped message, parsed when the app cannot start at all);
 //   anything else is refused;
 // - script URLs: only this origin's built scripts (`/_app/immutable/…/*.js`: the FSRS optimizer worker) and
-//   `/service-worker.js` (its registration), with no query, fragment or login;
+//   `/service-worker.js` (its registration), with no query, fragment or login; the one query allowed is the worker's
+//   `?api=<origin>` of the web app bundled in the Android app (#456, pwa/register.svelte.ts `workerScript`), whose
+//   value must be a bare http(s) origin written exactly as encodeURIComponent writes it;
 // - script text: no rule, so always refused (no eval, no inline script, no string timers).
 // The app has no {@html} and no innerHTML of its own; a new sink is refused until it is added here on purpose.
 
@@ -30,8 +32,27 @@ export function allowedHtml(input: string): string | null {
 	return input === '' || ERROR_PAGE.test(input) ? input : null;
 }
 
+const WORKER_WITH_API = /^\/service-worker\.js\?api=([A-Za-z0-9%._~-]+)$/;
+
+/** workerWithApi: `/service-worker.js?api=<encoded origin>` exactly as workerScript writes it, else null. */
+function workerWithApi(input: string, origin: string): string | null {
+	const match = WORKER_WITH_API.exec(input);
+	if (match === null) return null;
+	let api: string;
+	try {
+		api = decodeURIComponent(match[1]);
+		const url = new URL(api);
+		if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.origin !== api) return null;
+	} catch {
+		return null;
+	}
+	return encodeURIComponent(api) === match[1] ? new URL(input, origin).href : null;
+}
+
 /** allowedScriptUrl is the default policy's createScriptURL for a page on `origin`: the absolute URL, else null. */
 export function allowedScriptUrl(input: string, origin: string): string | null {
+	const worker = workerWithApi(input, origin);
+	if (worker !== null) return worker;
 	let url: URL;
 	try {
 		url = new URL(input, origin);

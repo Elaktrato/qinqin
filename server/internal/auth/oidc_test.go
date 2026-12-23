@@ -22,7 +22,7 @@ func strp(s string) *string { return &s }
 func mkProvider(t *testing.T, ps *auth.OIDCProviders, slug string) auth.OIDCProvider {
 	t.Helper()
 	p, err := ps.Create(context.Background(), auth.OIDCProviderInput{Slug: slug, Name: "Keycloak " + slug,
-		Issuer: "https://id.example.org/realms/" + slug, ClientID: "qinqin", ClientSecret: strp("s3cret-" + slug), Enabled: true})
+		Issuer: "https://id.example.org/realms/" + slug, ClientID: "qinqin", ClientSecret: strp("s3cret-" + slug), Enabled: true, AllowSignup: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -175,7 +175,7 @@ func TestOIDCUnlinkNeverRemovesTheLastSignInMethod(t *testing.T) {
 	ctx := context.Background()
 	kc, gl := mkProvider(t, ps, "kc"), mkProvider(t, ps, "gl")
 	// A provider-only account: no password, one link.
-	u, err := auth.CreateOIDCUser(ctx, ps.DB, "", auth.NewUser{Username: "carol"}, kc.ID, "sub-c", nil)
+	u, err := auth.CreateOIDCUser(ctx, ps.DB, "", auth.NewUser{Username: "carol"}, kc.ID, "sub-c", nil, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -226,7 +226,7 @@ func TestOIDCProviderWithLinksCannotBeDeletedAndOnlyMethodIsCounted(t *testing.T
 	ps := oidcStore(t)
 	ctx := context.Background()
 	kc := mkProvider(t, ps, "kc")
-	if _, err := auth.CreateOIDCUser(ctx, ps.DB, "", auth.NewUser{Username: "carol"}, kc.ID, "sub-c", nil); err != nil {
+	if _, err := auth.CreateOIDCUser(ctx, ps.DB, "", auth.NewUser{Username: "carol"}, kc.ID, "sub-c", nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	alice := mkUser(t, ps.DB, "alice", false)
@@ -253,7 +253,7 @@ func TestPasswordlessAccountCannotSignInWithAnyPassword(t *testing.T) {
 	ps := oidcStore(t)
 	ctx := context.Background()
 	kc := mkProvider(t, ps, "kc")
-	if _, err := auth.CreateOIDCUser(ctx, ps.DB, "", auth.NewUser{Username: "carol"}, kc.ID, "sub-c", nil); err != nil {
+	if _, err := auth.CreateOIDCUser(ctx, ps.DB, "", auth.NewUser{Username: "carol"}, kc.ID, "sub-c", nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	calls := 0
@@ -284,7 +284,7 @@ func TestCreateOIDCUserSpendsTheInviteInOneTransaction(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	u, err := auth.CreateOIDCUser(ctx, ps.DB, token, auth.NewUser{Username: "dave"}, kc.ID, "sub-d", strp("d@example.org"))
+	u, err := auth.CreateOIDCUser(ctx, ps.DB, token, auth.NewUser{Username: "dave"}, kc.ID, "sub-d", strp("d@example.org"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -292,7 +292,7 @@ func TestCreateOIDCUserSpendsTheInviteInOneTransaction(t *testing.T) {
 		t.Fatalf("links %v", links)
 	}
 	// The invite is spent: the next account fails and leaves nothing behind.
-	if _, err := auth.CreateOIDCUser(ctx, ps.DB, token, auth.NewUser{Username: "erin"}, kc.ID, "sub-e", nil); !errors.Is(err, auth.ErrInviteInvalid) {
+	if _, err := auth.CreateOIDCUser(ctx, ps.DB, token, auth.NewUser{Username: "erin"}, kc.ID, "sub-e", nil, nil); !errors.Is(err, auth.ErrInviteInvalid) {
 		t.Fatalf("spent invite: %v", err)
 	}
 	var n int
@@ -301,7 +301,7 @@ func TestCreateOIDCUserSpendsTheInviteInOneTransaction(t *testing.T) {
 		t.Fatal("no account without the invite")
 	}
 	// A subject already linked rolls the new account back.
-	if _, err := auth.CreateOIDCUser(ctx, ps.DB, "", auth.NewUser{Username: "frank"}, kc.ID, "sub-d", nil); !errors.Is(err, auth.ErrOIDCSubjectTaken) {
+	if _, err := auth.CreateOIDCUser(ctx, ps.DB, "", auth.NewUser{Username: "frank"}, kc.ID, "sub-d", nil, nil); !errors.Is(err, auth.ErrOIDCSubjectTaken) {
 		t.Fatalf("taken subject: %v", err)
 	}
 	ps.DB.QueryRow(`SELECT COUNT(*) FROM users WHERE username = 'frank'`).Scan(&n)

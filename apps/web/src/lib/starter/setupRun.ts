@@ -1,6 +1,5 @@
 // Setup's writes (#368): each SetupWrite done the way its Settings screen does it, so Setup and the starter flow
 // leave the same rows behind. The dependencies are injected (setupRun.test.ts); setupDeps() wires the real ones.
-import { getSchemes } from '#lib/api/schemes.ts';
 import type { Scheme, Workspace } from '#lib/api/types.ts';
 import { newUlid } from '#lib/events/ulid.ts';
 import { PRIMARY_GOAL, planGoalsEdit } from '#lib/goals/goals.ts';
@@ -8,6 +7,8 @@ import { newMarks, nonEmptyLevels, rangeEntries, scopeLabel } from '#lib/placeme
 import { declarableSchemes, loadSchemeLevels, type SchemeLevels } from '#lib/placement/levels.ts';
 import { DEFAULT_TIME } from '#lib/reminders/settings.ts';
 import type { KnownBatch } from '#lib/studycore/knownMarks.ts';
+import type { OptInKind } from '#lib/studycore/types.ts';
+import type { AppearanceChange } from '#lib/theme/appearance.ts';
 import type { SetupWrite } from './setup';
 
 export interface SetupDeps {
@@ -24,6 +25,14 @@ export interface SetupDeps {
 	saveFeature(id: string, enabled: boolean): Promise<void>;
 	today(): string;
 	languageOf(workspace: number): string | null;
+	/** Writes a workspace's dictionary order (the meaning language Setup asked for, dictionaryPrefs.ts). */
+	setDictionaryOrder(workspace: number, order: readonly number[]): Promise<void>;
+	/** Sets the card types of a workspace's General deck (a deck's settings, Decks → a deck). */
+	saveCardTypes(workspace: number, kinds: readonly OptInKind[]): Promise<void>;
+	/** Shows or hides a workspace's Practice drills (the workspace-settings key `practiceDrills`, by merge patch). */
+	setDrills(workspace: number, shown: Readonly<Record<string, boolean>>): Promise<void>;
+	/** Saves the appearance (Settings → Appearance's row). */
+	saveAppearance(change: AppearanceChange): Promise<void>;
 }
 
 /** goalRow: a new workspace's goal row with the "study time" goal of `minutes`, from `today`. */
@@ -81,6 +90,18 @@ export async function runWrites(writes: readonly SetupWrite[], deps: SetupDeps):
 			case 'feature':
 				await deps.saveFeature(w.id, w.enabled);
 				break;
+			case 'dictionaryOrder':
+				await deps.setDictionaryOrder(w.workspace, w.order);
+				break;
+			case 'cardTypes':
+				await deps.saveCardTypes(w.workspace, w.kinds);
+				break;
+			case 'drills':
+				await deps.setDrills(w.workspace, w.shown);
+				break;
+			case 'appearance':
+				await deps.saveAppearance(w.change);
+				break;
 		}
 	}
 	return out;
@@ -90,7 +111,7 @@ export async function runWrites(writes: readonly SetupWrite[], deps: SetupDeps):
 export async function firstSchemeLevels(
 	language: string,
 	load: (scheme: Scheme) => Promise<SchemeLevels>,
-	schemes: () => Promise<Scheme[]> = getSchemes
+	schemes: () => Promise<Scheme[]>
 ): Promise<{ scheme: Scheme; data: SchemeLevels } | null> {
 	const scheme = declarableSchemes(language, await schemes())[0];
 	if (scheme === undefined) return null;

@@ -88,3 +88,10 @@ describe('hintPatch', () => {
 		expect(readHintSettings(settings).picture.cloze).toBe('hint');
 	});
 });
+
+describe('hintsForEntry: a Russian word (#719)', () => {
+	it('offers its written form on a listening card even when its stress reading spells it (one vowel)', () => {
+		const got = hintsForEntry({ written: 'дом', readings: [{ type: 'stress', value: 'дом' }] });
+		expect(got).toEqual({ hasReading: false, hasPicture: false, hasRomanisation: false, hasWritten: true });
+	});
+});

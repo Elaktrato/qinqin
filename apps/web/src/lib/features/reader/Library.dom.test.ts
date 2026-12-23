@@ -60,13 +60,14 @@ describe('the Read place (#362)', () => {
 	const journal = (enabled: boolean) =>
 		ctx.session.features.set({ list: [{ id: 'journal', enabled, updatedAt: null }], status: 'ready' } as never);
 
-	it('opens with the place tiles: Library, Graded, Journal and Add text', async () => {
+	it('opens with the place tiles: Library, Graded, News, Journal and Add text', async () => {
 		journal(true);
 		render(Library, { context: ctx.context });
 		const places = await screen.findByRole('navigation', { name: 'Places to read' });
 		const href = (name: string) => within(places).getByRole('link', { name }).getAttribute('href');
 		expect(href('Libraries')).toBe('/reader/sources');
 		expect(href('Graded')).toBe('/reader/sources?source=graded');
+		expect(href('News')).toBe('/reader/feeds');
 		expect(href('Journal')).toBe('/journal');
 		expect(href('Add text')).toBe('/reader/import');
 	});
@@ -76,7 +77,7 @@ describe('the Read place (#362)', () => {
 		render(Library, { context: ctx.context });
 		const places = await screen.findByRole('navigation', { name: 'Places to read' });
 		expect(within(places).queryByRole('link', { name: 'Journal' })).toBeNull();
-		expect(within(places).getAllByRole('link')).toHaveLength(3);
+		expect(within(places).getAllByRole('link')).toHaveLength(5);
 	});
 
 	it('lists the books under Continue as rows with the chapter reached; no primary on the place', async () => {

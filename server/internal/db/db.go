@@ -6,6 +6,7 @@ import (
 	"context"
 	"database/sql"
 	"embed"
+	"errors"
 	"fmt"
 	"io/fs"
 	"net/url"
@@ -90,7 +91,7 @@ func OpenForSeed(path string) (*sql.DB, error) {
 // way an older release left it before the next migration runs; serving code
 // always uses Open.
 func OpenThrough(path, last string) (*sql.DB, error) {
-	sqlDB, err := sql.Open("sqlite", path+"?"+Params("FULL"))
+	sqlDB, err := openCached(path + "?" + Params("FULL"))
 	if err != nil {
 		return nil, fmt.Errorf("open database %s: %w", path, err)
 	}
@@ -128,7 +129,9 @@ func OpenReadOnly(path string) (*sql.DB, error) {
 }
 
 func open(path, synchronous string) (*sql.DB, error) {
-	sqlDB, err := sql.Open("sqlite", path+"?"+Params(synchronous))
+	// Through the statement cache (#585): each connection keeps the
+	// statements it ran recently.
+	sqlDB, err := openCached(path + "?" + Params(synchronous))
 	if err != nil {
 		return nil, fmt.Errorf("open database %s: %w", path, err)
 	}
@@ -190,6 +193,9 @@ func migrateThrough(sqlDB *sql.DB, last string) error {
 		return fmt.Errorf("list migrations: %w", err)
 	}
 	sort.Strings(names)
+	if err := refuseNewer(applied, names); err != nil {
+		return err
+	}
 
 	for _, name := range names {
 		version := versionOf(name)
@@ -208,6 +214,35 @@ func migrateThrough(sqlDB *sql.DB, last string) error {
 		}
 	}
 	return nil
+}
+
+// ErrNewerSchema is the error Open and OpenForSeed wrap when the database
+// holds a migration this binary does not carry: a newer qinqin migrated it.
+// Migrations are one-way, so an older binary must not serve or seed such a
+// database (it would write rows the newer schema reads differently); the way
+// back is the backup made before the upgrade.
+var ErrNewerSchema = errors.New("the database was migrated by a newer qinqin")
+
+// refuseNewer returns ErrNewerSchema, naming the count and the last of them,
+// when applied holds a version none of the embedded migration files has.
+// It runs before any migration, so the database is left as it was.
+func refuseNewer(applied map[string]bool, names []string) error {
+	known := make(map[string]bool, len(names))
+	for _, name := range names {
+		known[versionOf(name)] = true
+	}
+	var newer []string
+	for v := range applied {
+		if !known[v] {
+			newer = append(newer, v)
+		}
+	}
+	if len(newer) == 0 {
+		return nil
+	}
+	sort.Strings(newer)
+	return fmt.Errorf("%w: it has %d migration(s) this binary does not know (up to %s); run that version again, or restore the backup made before the upgrade",
+		ErrNewerSchema, len(newer), newer[len(newer)-1])
 }
 
 // appliedMigrations returns the set of migration versions already recorded.

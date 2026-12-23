@@ -6,6 +6,7 @@ import { loadWeek, loadWeekCharacters } from '#lib/weekly/loadWeek.ts';
 import { weekOf } from '#lib/weekly/week.ts';
 import { loadMilestones, type MilestonesView } from './loadMilestones';
 
+/** The Milestones page's data for a workspace (#363); offline, the character families are left out. */
 export async function loadMilestonesPage(
 	session: Session,
 	workspace: { id: number; language: string }
@@ -26,6 +27,7 @@ export async function loadMilestonesPage(
 				};
 	return loadMilestones(session, workspace.id, {
 		scope: 'week',
+		board: true,
 		language: workspace.language,
 		states: session.features,
 		...inputs

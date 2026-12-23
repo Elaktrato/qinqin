@@ -7,9 +7,10 @@ import (
 )
 
 // A session restricted by a forced password change or an MFA enrolment is
-// anonymous on GET /api/entries/{id}: it sees the shared entry, never its
-// owner's overlay, and is not turned away.
-func TestGetEntryWithRestrictedSessionIsAnonymousView(t *testing.T) {
+// turned away from GET /api/entries/{id} with the restriction's 403: the
+// dictionary needs a full session, like every route but sign-in and the
+// open pages' lists.
+func TestGetEntryWithRestrictedSessionIsRefused(t *testing.T) {
 	ts, sqlDB := newServer(t)
 	seedEntries(t, sqlDB)
 	fa := lexID(t, sqlDB, "zh", "character", "发")
@@ -33,13 +34,9 @@ func TestGetEntryWithRestrictedSessionIsAnonymousView(t *testing.T) {
 			t.Fatal(err)
 		}
 		resp := doJSON(t, http.MethodGet, ts.URL, path, alice, nil)
-		if resp.StatusCode != http.StatusOK {
-			t.Fatalf("%s: status %d, want 200 anonymous view", name, resp.StatusCode)
+		if resp.StatusCode != http.StatusForbidden {
+			t.Errorf("%s: status %d, want 403", name, resp.StatusCode)
 		}
-		var body entryBody
-		decodeJSON(t, resp, &body)
-		if body.Written != "发" {
-			t.Errorf("%s: sees %q, want the shared 发", name, body.Written)
-		}
+		resp.Body.Close()
 	}
 }

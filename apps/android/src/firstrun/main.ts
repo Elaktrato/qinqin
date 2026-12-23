@@ -1,4 +1,4 @@
-// The first-run screen (bundled in the APK, shown at https://localhost): ask for the server address, check it,
+// The first-run screen (bundled in the APK, shown at http://localhost/first-run/): ask for the server address, check it,
 // save it natively and let the shell load the server's web app. It is also the error screen: when the saved
 // server could not be reached the shell comes back here with ?error=<kind>&server=<address>.
 // The decisions are in address.ts, verify.ts and localNetwork.ts (tested); this file is the DOM and the plugin calls.
@@ -6,7 +6,7 @@
 // ServerErrors boards (#368).
 import { CapacitorHttp, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
-import { normalizeAddress, offlineNeedsHttps } from './address';
+import { normalizeAddress } from './address';
 import {
 	afterFailure,
 	beforeCheck,
@@ -201,7 +201,6 @@ async function submit(): Promise<void> {
 		return;
 	}
 	if (a.cleartext) note('warn', t('app.firstRun.cleartext'));
-	if (offlineNeedsHttps(a.url)) note('warn', t('app.firstRun.httpOffline'));
 	if (a.droppedPath) note('warn', t('app.firstRun.droppedPath', { address: a.url }));
 	connect.disabled = true;
 	status.textContent = t('app.firstRun.checking');
@@ -230,12 +229,7 @@ async function submit(): Promise<void> {
 		input.focus();
 		return;
 	}
-	note(
-		'good',
-		a.cleartext
-			? t('app.firstRun.found', { version: r.version })
-			: `${t('app.firstRun.found', { version: r.version })} ${t('app.firstRun.secure')}`
-	);
+	note('good', a.cleartext ? t('app.firstRun.found') : `${t('app.firstRun.found')} ${t('app.firstRun.secure')}`);
 	if (r.compat.status === 'shellOutdated') {
 		note('warn', t('app.firstRun.compat.shellOutdated'));
 		if (r.compat.missing.length > 0)
@@ -284,7 +278,6 @@ async function start(): Promise<void> {
 		try {
 			const saved = await Shell.getServer();
 			if (saved.lastUrl) input.value = saved.lastUrl;
-			if (offlineNeedsHttps(saved.lastUrl)) note('warn', t('app.firstRun.httpOffline'));
 		} catch {
 			// No plugin (the page opened in a browser): the form still works for a look.
 		}
@@ -324,7 +317,6 @@ async function start(): Promise<void> {
 		h.textContent = t('app.firstRun.errorTitle');
 		notes.append(h);
 		note('bad', t(SAVED[error], { address: server }));
-		if (offlineNeedsHttps(server)) note('warn', t('app.firstRun.httpOffline'));
 		const retry = button(t('app.firstRun.retry'), () => void Shell.retry(), true);
 		actions.classList.add('pair');
 		actions.append(

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+	formatBytes,
 	formatDate,
 	formatDateTime,
 	formatDay,
@@ -12,7 +13,8 @@ import {
 	formatRelativeFrom,
 	formatTime,
 	formatWeekday,
-	languageName
+	languageName,
+	autonym
 } from './format';
 import { installCatalogue, resetCatalogue } from './index';
 import en from './messages/en';
@@ -37,6 +39,23 @@ describe('numbers', () => {
 		inLocale('de');
 		expect(formatNumber(1234.5)).toBe('1.234,5');
 		expect(plain(formatPercent(0.256, { maximumFractionDigits: 1 }))).toBe('25,6 %');
+	});
+});
+
+describe('formatBytes', () => {
+	it('uses decimal units, one decimal under 10 of a unit and whole units from there', () => {
+		expect(formatBytes(0)).toBe('0 B');
+		expect(formatBytes(999)).toBe('999 B');
+		expect(formatBytes(1500)).toBe('1.5 kB');
+		expect(formatBytes(7_200_000)).toBe('7.2 MB');
+		expect(formatBytes(9_970_000)).toBe('10 MB');
+		expect(formatBytes(136_400_000)).toBe('136 MB');
+		expect(formatBytes(4_200_000_000)).toBe('4.2 GB');
+		expect(formatBytes(5_000_000_000_000_000)).toBe('5,000 TB');
+	});
+	it('follows the format locale', () => {
+		inLocale('de');
+		expect(plain(formatBytes(1500))).toBe('1,5 kB');
 	});
 });
 
@@ -159,6 +178,13 @@ describe('lists and language names', () => {
 		inLocale('en-US');
 		expect(formatList(['a', 'b', 'c'])).toBe('a, b, and c');
 		expect(formatList(['a', 'b'], 'disjunction')).toBe('a or b');
+	});
+	it('autonym: a language named in itself with a capital first letter', () => {
+		expect(autonym('es')).toBe('Español');
+		expect(autonym('de')).toBe('Deutsch');
+		expect(autonym('hr')).toBe('Hrvatski');
+		expect(autonym('zh-Hans')).toBe('简体中文');
+		expect(autonym('xx-broken-')).toBe('xx-broken-');
 	});
 	it('languageName in the interface language, the code for unknown or broken codes', () => {
 		expect(languageName('ja')).toBe('Japanese');

@@ -57,7 +57,7 @@ about 5 s after grading lost reviews that localStorage had not yet written):
   another user's items on the same browser stay.
 - A flush sends only the current user's items, oldest first, one event per request.
   A 401 (revoked or expired session) or a 403 whose body names a restriction
-  (`password_change_required`, `mfa_enrollment_required`) stops the flush and keeps
+  (`password_change_required`, `mfa_enrollment_required`, `terms_acceptance_required`) stops the flush and keeps
   everything; other permanent 4xx drop that item; 5xx, 408, 429 and network errors
   keep it.
 - Items of another user are kept 30 days from `queuedAt`, never sent for anyone
@@ -107,7 +107,8 @@ the server held for the row when the first queued write was planned.
 
 The service worker answers from its saved copy only for these `GET`s, and only
 when the request carries an `Authorization` header: `/api/auth/me`,
-`/api/workspaces`, `/api/features`, `/api/languages`, `/api/me/time-zone`,
+`/api/workspaces`, `/api/features`, `/api/languages`, `/api/dictionaries` (the installed dictionaries' meaning
+languages: the default dictionary order and a gloss's `lang` offline), `/api/me/time-zone`,
 `/api/sync/pull` in two forms. Paged (`v=2`, `docs/contracts/sync/`): a round's first
 page with `workspace=<id>` and `collections` a non-empty subset of
 `rows,cards,decks,deckSettings,limits,fsrsSets,fsrsActive`
@@ -118,7 +119,7 @@ them, and the URL is the cache key). Each page is a separate saved copy, so offl
 study reads the same pages in the same order; "Prepare offline" reads the round
 through the study read and its receipt counts the pages. A pull without `v=2` (the removed legacy form, #198)
 is never cached. Also `/api/rows` (with a `prefix` that cannot match a lookup row) and `/api/rows/{key}`, `/api/events` with `workspace=` (the legacy array or a first page with `limit`, and a page continuation of exactly `page=e1.<token>&workspace=<id>`: the token holds no clock, so the URL is a stable cache key; each page is its own saved copy; after a complete read the page deletes the saved continuations of the workspace that no saved first page leads to, `events/` Paging),
-`/api/entries/{id}` and the theme list `/api/themes` (public and not personal, but cached per credential like every other read; signed out, the web paints from its stored tokens and the compiled-in fallback, `themes/`), your themes `/api/themes/own` (#311: personal, cached per credential so a personal theme the `appearance` row names paints offline); plus stroke data `/hanzi/U<HEX>.json` without credentials (served from the
+`/api/entries/{id}` (kept per interface language: its key adds the request's `X-Qinqin-Interface-Language` as `_interfaceLanguage=<lang>`, since its characters' meanings follow it, `i18n/README.md`; `sw/classify.ts` `apiCacheKey`; one copy per entry: a language's own copy answers it, and while it is missing a copy under the plain key, saved before, or under another language answers; saving a language's copy deletes the plain one and the other languages' ones) and the theme list `/api/themes` (public and not personal, but cached per credential like every other read; signed out, the web paints from its stored tokens and the compiled-in fallback, `themes/`), your themes `/api/themes/own` (#311: personal, cached per credential so a personal theme the `appearance` row names paints offline); plus stroke data `/hanzi/U<HEX>.json` without credentials (served from the
 installed strokes packages; 404 when none has the character; cache-first and keyed by the path and a well-formed `?lang=` only, `strokes/`). The font list `/api/fonts` and the font slices `/fonts/<sha256>.woff2` (#97) are not cached by the worker yet (`bypass`): the web does not use them until it registers pack faces, which adds them (slices cache-first in a shared, content-addressed cache) together with their consumer. The package catalogue and package downloads
 (`/api/packages…`) are never cached by the worker: the web reads the catalogue only for Settings and
 installs no packages.

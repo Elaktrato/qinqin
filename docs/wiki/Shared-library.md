@@ -1,12 +1,12 @@
 # Shared library
 
-Share a book or text from your reader library with groups you belong to (#322), so a class or a book club reads the
+Share a book or text from your reader library with [groups](Groups) you belong to (#322), so a class or a book club reads the
 same thing. Everything stays on this qinqin server.
 
 ## Sharing a book
 
-In the reader's library, press **Share** next to one of your own books. Tick the groups you are an active member of
-and **Save**. **Stop sharing** ends it for everyone; untick a group to end it for that group only.
+In the reader's library, press **Share** next to one of your own books (**Share with your groups**). Tick the groups
+you are an active member of and **Save**. **Stop sharing** ends it for everyone; untick a group to end it for that group only.
 
 - **Only share texts you have the right to share.** You are responsible for this; the share panel says so. Group
   admins can remove a book from their group, and anyone can report a shared book to the moderators.
@@ -35,6 +35,6 @@ with their names; tap one to jump there.
 ## For administrators
 
 The **Shared library** permission (`shareTexts`) switches the feature off per group or by default
-([Users, registration and invites](Admin-users-and-registration#permissions-per-group)). A person whose permission is off cannot share, cannot open books others
+([Accounts, registration and invites](Admin-users-and-registration#permissions-per-group)). A person whose permission is off cannot share, cannot open books others
 shared, and is out of reach for others there. Blocking someone hides their shared books and
 highlights both ways.

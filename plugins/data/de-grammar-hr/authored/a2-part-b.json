@@ -1,0 +1,1174 @@
+{
+  "level": { "id": "a2" },
+  "rows": [
+    {
+      "row": 16,
+      "label": "Adjective endings after the definite article (der neue Tisch, den neuen Tisch)",
+      "lesson": {
+        "id": "a2-adj-definite",
+        "level": "a2",
+        "title": "Pridjevi iza određenog člana: der neue Tisch, den neuen Tisch",
+        "summary": "Iza određenog člana (der, die, das) pridjev ima samo dva nastavka: -e ili -en. Član već pokazuje rod i padež, pa pridjevu ostaje lagan posao.",
+        "pattern": ["der/die/das + pridjev-e + imenica (nominativ jednine)", "den/dem/der/die (množina) + pridjev-en + imenica"],
+        "body": [
+          "Kad pridjev stoji ispred imenice, u njemačkom dobiva nastavak, kao i u hrvatskom (novi stol, novog stola). Iza određenog člana der, die, das stvar je jednostavna jer član već nosi svu informaciju o rodu, broju i padežu. Pridjev zato ima samo dva moguća nastavka: -e ili -en.",
+          "Nastavak -e dobiva pridjev u nominativu jednine za sva tri roda (der neue Tisch, die neue Lampe, das neue Auto) te u akuzativu jednine ženskog i srednjeg roda, jer su ti oblici jednaki nominativu (die neue Lampe, das neue Auto). Svugdje drugdje je -en: u akuzativu muškog roda (den neuen Tisch), u cijelom dativu (dem neuen Tisch, der alten Frau) i u cijeloj množini (die roten Schuhe, den roten Schuhen). Zapamti: gdje se član promijenio u den ili dem, pridjev ima -en.",
+          "Tipična pogreška hrvatskog govornika je da pridjevu doda nastavak koji pokazuje rod, pa kaže der neuer Tisch ili das neues Auto. Takvi nastavci postoje, ali samo kad ispred pridjeva nema člana koji to već pokazuje (o tome su druge lekcije). Iza der, die, das rod više ne treba pokazivati.",
+          "U kontrastnom primjeru vidiš akuzativ ženskog roda: Siehst du die neue Lampe? Pridjev ostaje na -e jer se član die u akuzativu ne mijenja. Usporedi s muškim rodom, gdje se član mijenja u den i pridjev dobiva -en: Ich kaufe den neuen Tisch."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-definite-1",
+            "text": "Der neue Tisch ist sehr schön.",
+            "translation": "Novi stol je jako lijep.",
+            "focus": "neue",
+            "distractors": ["neuen", "neuer", "neues"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-definite-2",
+            "text": "Ich kaufe den neuen Tisch.",
+            "translation": "Kupujem novi stol.",
+            "focus": "neuen",
+            "distractors": ["neue", "neuer", "neues"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-definite-3",
+            "text": "Ich helfe der alten Frau.",
+            "translation": "Pomažem staroj gospođi.",
+            "focus": "alten",
+            "distractors": ["alte", "alter", "altes"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-definite-4",
+            "text": "Das kleine Kind schläft.",
+            "translation": "Malo dijete spava.",
+            "focus": "kleine",
+            "distractors": ["kleinen", "kleines", "kleiner"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-definite-5",
+            "text": "Die roten Schuhe sind teuer.",
+            "translation": "Crvene cipele su skupe.",
+            "focus": "roten",
+            "distractors": ["rote", "roter", "rotes"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-definite-6",
+            "text": "Siehst du die neue Lampe?",
+            "translation": "Vidiš li novu svjetiljku?",
+            "focus": "neue",
+            "distractors": ["neuen", "neuer", "neues"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["der"]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Adjective endings after the indefinite article and possessives (ein neuer Tisch, mein neues Auto)",
+      "lesson": {
+        "id": "a2-adj-indefinite",
+        "level": "a2",
+        "title": "Pridjevi iza neodređenog člana i posvojnih riječi: ein neuer Tisch, mein neues Auto",
+        "summary": "Iza ein, kein i posvojnih riječi (mein, dein, unser ...) pridjev u tri oblika sam pokazuje rod: ein neuer Tisch, ein neues Auto. Inače ima -e ili -en.",
+        "pattern": ["ein + pridjev-er (m.), eine + pridjev-e (ž.), ein + pridjev-es (s.)", "einen/einem/einer/meinen + pridjev-en + imenica"],
+        "body": [
+          "Član ein nema nastavka u nominativu muškog roda ni u nominativu i akuzativu srednjeg roda: ein Tisch, ein Auto. Iz same riječi ein ne vidiš je li imenica muškog ili srednjeg roda. Zato tu informaciju preuzima pridjev: ein neuer Tisch (der Tisch), ein neues Auto (das Auto). Ženski rod dobiva -e, kao iza određenog člana: eine schöne Jacke. Isto vrijedi za kein i za posvojne riječi mein, dein, sein, ihr, unser, euer, Ihr: mein neues Auto, kein alter Hund.",
+          "U svim ostalim oblicima pridjev ima -en: u akuzativu muškog roda (einen alten Hund), u dativu (in einem kleinen Haus, mit meiner neuen Jacke) i u množini iza kein i posvojnih riječi (meine neuen Schuhe, keine kleinen Kinder). Pomaže pravilo: kad član ima nastavak -en, -em ili -er (einen, einem, einer, meinen), pridjev ima -en, a isto vrijedi za cijelu množinu (meine neuen Schuhe). Pazi samo da je kod unser i euer -er dio same riječi, a ne nastavak, pa je unser neuer Tisch.",
+          "Hrvatskom govorniku najteže je zapamtiti razliku između -er i -es, jer u hrvatskom rod imenice često ne odgovara njemačkom. Zato uči imenice uvijek s članom (der Tisch, das Auto), pa ćeš znati i nastavak pridjeva: der daje -er, das daje -es.",
+          "U kontrastnom primjeru stoji određeni član: Das neue Auto gehört meinem Bruder. Iza das pridjev ima samo -e, jer das već pokazuje srednji rod. Usporedi: ein neues Auto, ali das neue Auto; ein neuer Tisch, ali der neue Tisch."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-indefinite-1",
+            "text": "Das ist ein neuer Tisch.",
+            "translation": "Ovo je novi stol.",
+            "focus": "neuer",
+            "distractors": ["neue", "neuen", "neues"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-2",
+            "text": "Mein neues Auto ist rot.",
+            "translation": "Moj novi auto je crven.",
+            "focus": "neues",
+            "distractors": ["neue", "neuer", "neuen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-3",
+            "text": "Ich habe einen alten Hund.",
+            "translation": "Imam starog psa.",
+            "focus": "alten",
+            "distractors": ["alte", "alter", "altes"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-4",
+            "text": "Sie trägt eine schöne Jacke.",
+            "translation": "Nosi lijepu jaknu.",
+            "focus": "schöne",
+            "distractors": ["schönen", "schöner", "schönes"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-5",
+            "text": "Wir wohnen in einem kleinen Haus.",
+            "translation": "Živimo u maloj kući.",
+            "focus": "kleinen",
+            "distractors": ["kleine", "kleines", "kleiner"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-6",
+            "text": "Meine neuen Schuhe sind sehr bequem.",
+            "translation": "Moje nove cipele su jako udobne.",
+            "focus": "neuen",
+            "distractors": ["neue", "neuer", "neues"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-indefinite-7",
+            "text": "Das neue Auto gehört meinem Bruder.",
+            "translation": "Novi auto pripada mom bratu.",
+            "focus": "neue",
+            "distractors": ["neues", "neuen", "neuer"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["ein", "kein", "mein"]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Modal verbs in the Präteritum (konnte, musste, wollte, durfte, sollte)",
+      "lesson": {
+        "id": "a2-modal-past",
+        "level": "a2",
+        "title": "Modalni glagoli u preteritu: konnte, musste, wollte, durfte, sollte",
+        "summary": "Za prošlost modalnih glagola Nijemci gotovo uvijek koriste preterit, a ne perfekt: Ich musste arbeiten. Preglas nestaje, a dodaje se -te.",
+        "pattern": ["können → konnte, müssen → musste, dürfen → durfte, wollen → wollte, sollen → sollte", "ich/er konnte, du konntest, wir/sie konnten, ihr konntet"],
+        "body": [
+          "Kad govoriš o prošlosti s modalnim glagolom (moći, morati, htjeti, smjeti, trebati), u njemačkom se koristi preterit (Präteritum), i to i u govoru. Perfekt kao Ich habe arbeiten müssen gramatički postoji, ali je dug i rijedak. Reci jednostavno: Gestern musste ich lange arbeiten.",
+          "Preterit se gradi tako da se osnovi infinitiva makne preglas i doda -te: können postaje konnte, müssen postaje musste, dürfen postaje durfte, a wollen i sollen samo dobivaju -te (wollte, sollte). Mögen ima oblik mochte. Osobni nastavci su: ich konnte, du konntest, er konnte, wir konnten, ihr konntet, sie konnten. Pazi: prvo i treće lice jednine su jednaki i nemaju -t na kraju (ich musste, er musste).",
+          "Red riječi ostaje isti kao u prezentu: modalni glagol na drugom mjestu, infinitiv na kraju rečenice (okvir rečenice). Česta pogreška je zadržati preglas iz infinitiva, pa napisati müsste ili könnte. To su posve drugi oblici, konjunktiv II (morao bi, mogao bi), i ne znače prošlost.",
+          "U kontrastnom primjeru stoji prezent: Morgen muss ich um sechs Uhr aufstehen. Riječ morgen govori o budućnosti, pa ovdje ne smiješ upotrijebiti musste. Usporedi: heute ili morgen muss ich, ali gestern musste ich."
+        ],
+        "examples": [
+          {
+            "id": "a2-modal-past-1",
+            "text": "Gestern musste ich lange arbeiten.",
+            "translation": "Jučer sam morala dugo raditi.",
+            "focus": "musste",
+            "distractors": ["muss", "musstest", "mussten"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-modal-past-2",
+            "text": "Als Kind konnte ich gut schwimmen.",
+            "translation": "Kao dijete znao sam dobro plivati.",
+            "focus": "konnte",
+            "distractors": ["kann", "konntest", "können"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-modal-past-3",
+            "text": "Warum wolltest du nicht mitkommen?",
+            "translation": "Zašto nisi htio poći s nama?",
+            "focus": "wolltest",
+            "distractors": ["wollte", "wolltet", "wollten"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-modal-past-4",
+            "text": "Wir durften im Park nicht Fußball spielen.",
+            "translation": "U parku nismo smjeli igrati nogomet.",
+            "focus": "durften",
+            "distractors": ["durfte", "durftet", "darfst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-5",
+            "text": "Ana sollte gestern ihre Mutter anrufen.",
+            "translation": "Ana je jučer trebala nazvati majku.",
+            "focus": "sollte",
+            "distractors": ["sollten", "solltest", "sollst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-6",
+            "text": "Morgen muss ich um sechs Uhr aufstehen.",
+            "translation": "Sutra moram ustati u šest sati.",
+            "focus": "muss",
+            "distractors": ["musste", "müssen", "musst"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["können", "müssen", "wollen", "dürfen", "sollen"]
+      }
+    },
+    {
+      "row": 19,
+      "label": "sollen and dürfen (advice, rules, permission; nicht dürfen vs. nicht müssen)",
+      "lesson": {
+        "id": "a2-sollen-duerfen",
+        "level": "a2",
+        "title": "sollen i dürfen: savjet, pravilo, dopuštenje",
+        "summary": "Dürfen znači smjeti (dopuštenje), sollen znači trebati kad netko drugi nešto traži ili savjetuje. Pazi: nicht dürfen je ne smjeti, a nicht müssen je ne morati.",
+        "pattern": ["ich/er darf, du darfst, wir/sie dürfen, ihr dürft", "ich/er soll, du sollst, wir/sie sollen, ihr sollt"],
+        "body": [
+          "Dürfen izražava dopuštenje ili zabranu: Darf ich das Fenster öffnen? (Smijem li otvoriti prozor?), Hier darf man nicht rauchen. U jednini se mijenja samoglasnik: ich darf, du darfst, er darf, a u množini ostaje ü: wir dürfen, ihr dürft, sie dürfen. Kao kod svih modalnih glagola, prvo i treće lice jednine nemaju nastavak.",
+          "Sollen znači da netko drugi nešto od tebe očekuje: liječnik, šef, roditelji, pravilo. Der Arzt sagt, ich soll im Bett bleiben (Liječnik kaže da trebam ostati u krevetu). Du sollst mehr Wasser trinken je uputa, često prenesena od nekog drugog (npr. liječnik je tako rekao). Oblici su ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen. Kad savjet daje sam govornik, obično se koristi konjunktiv sollte (Du solltest mehr schlafen), ali to je tema druge lekcije.",
+          "Hrvatski govornik ovdje lako pogriješi zbog niječnice. Nicht dürfen znači ne smjeti, dakle zabranu: Kinder dürfen diesen Film nicht sehen. Nicht müssen znači ne morati, dakle nema obveze, ali je dopušteno: Am Sonntag musst du nicht arbeiten. Mnogi zbog engleskog must not krivo misle da je nicht müssen zabrana.",
+          "U kontrastnom primjeru zato stoji müssen s nicht: Am Sonntag musst du nicht arbeiten (nedjeljom ne moraš raditi, ali možeš). Da je rečenica Am Sonntag darfst du nicht arbeiten, značila bi da je rad nedjeljom zabranjen."
+        ],
+        "examples": [
+          {
+            "id": "a2-sollen-duerfen-1",
+            "text": "Du sollst mehr Wasser trinken.",
+            "translation": "Trebaš piti više vode.",
+            "focus": "sollst",
+            "distractors": ["sollt", "soll", "sollen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-sollen-duerfen-2",
+            "text": "Hier darf man nicht rauchen.",
+            "translation": "Ovdje se ne smije pušiti.",
+            "focus": "darf",
+            "distractors": ["dürfen", "darfst", "dürft"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-sollen-duerfen-3",
+            "text": "Darf ich das Fenster öffnen?",
+            "translation": "Smijem li otvoriti prozor?",
+            "focus": "Darf",
+            "distractors": ["Darfst", "Dürfen", "Dürft"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-sollen-duerfen-4",
+            "text": "Der Arzt sagt, ich soll im Bett bleiben.",
+            "translation": "Liječnik kaže da trebam ostati u krevetu.",
+            "focus": "soll",
+            "distractors": ["sollst", "sollen", "sollt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-sollen-duerfen-5",
+            "text": "Kinder dürfen diesen Film nicht sehen.",
+            "translation": "Djeca ne smiju gledati ovaj film.",
+            "focus": "dürfen",
+            "distractors": ["darf", "dürft", "darfst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-sollen-duerfen-6",
+            "text": "Am Sonntag musst du nicht arbeiten.",
+            "translation": "Nedjeljom ne moraš raditi.",
+            "focus": "musst",
+            "distractors": ["muss", "müssen", "müsst"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["sollen", "dürfen", "müssen"]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Konjunktiv II for politeness and wishes (würde, hätte, wäre, könnte)",
+      "lesson": {
+        "id": "a2-wuerde-polite",
+        "level": "a2",
+        "title": "Konjunktiv II za uljudnost i želje: würde, hätte, wäre, könnte",
+        "summary": "Uljudne molbe i želje izražavaš konjunktivom II: Könnten Sie mir helfen? Ich hätte gern einen Kaffee. Ich wäre gern am Meer. Odgovara hrvatskom kondicionalu.",
+        "pattern": ["Könnten Sie / Könntest du / Würdest du ... bitte + infinitiv?", "Ich hätte gern + akuzativ. Ich wäre gern + mjesto. Ich würde gern + infinitiv."],
+        "body": [
+          "Konjunktiv II odgovara hrvatskom kondicionalu (bih, bi, bismo). Na razini A2 trebaš ga za dvije stvari: za uljudne molbe i za želje. Umjesto Kannst du mir helfen? uljudnije je Könntest du mir helfen? ili Würdest du mir bitte helfen? U kafiću ili trgovini kaže se Ich hätte gern einen Kaffee (Htjela bih kavu).",
+          "Najvažniji oblici su: hätte (od haben), wäre (od sein), könnte (od können) i würde (od werden). Svi imaju preglas, a nastavci su kao u preteritu: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten. Za razliku od preterita war, wäre u prvom i trećem licu jednine ima -e: ich wäre, er wäre (ali ich war, er war); dalje du wär(e)st, wir wären. Za ostale glagole koristi se würde + infinitiv na kraju: Wir würden gern nach Split fahren (Rado bismo otišli u Split). Riječ gern pokazuje da je to želja.",
+          "Pazi na preglas, jer bez njega dobivaš preterit: hatte je imao, a hätte bi imao; war je bio, a wäre bi bio; konnte je mogao, a könnte bi mogao. Hrvatski govornik u pisanju često ispusti točkice, a time se mijenja značenje.",
+          "U kontrastnom primjeru stoji wurde bez preglasa: Letztes Jahr wurde Marko Vater. To je preterit glagola werden i znači postao je. S preglasom würde ta rečenica ne bi imala smisla, jer govori o nečemu što se stvarno dogodilo."
+        ],
+        "examples": [
+          {
+            "id": "a2-wuerde-polite-1",
+            "text": "Ich hätte gern einen Kaffee.",
+            "translation": "Htjela bih kavu.",
+            "focus": "hätte",
+            "distractors": ["hättest", "hätten", "haben"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-wuerde-polite-2",
+            "text": "Könnten Sie mir bitte helfen?",
+            "translation": "Biste li mi mogli pomoći?",
+            "focus": "Könnten",
+            "distractors": ["Könntest", "Konnten", "Könnte"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-wuerde-polite-3",
+            "text": "Würdest du bitte das Fenster schließen?",
+            "translation": "Bi li, molim te, zatvorio prozor?",
+            "focus": "Würdest",
+            "distractors": ["Würde", "Würden", "Wurdest"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-wuerde-polite-4",
+            "text": "Ich wäre jetzt gern am Meer.",
+            "translation": "Sad bih rado bila na moru.",
+            "focus": "wäre",
+            "distractors": ["war", "wären", "wärst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-5",
+            "text": "Wir würden gern nach Split fahren.",
+            "translation": "Rado bismo otišli u Split.",
+            "focus": "würden",
+            "distractors": ["würde", "wurden", "würdet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-6",
+            "text": "Letztes Jahr wurde Marko Vater.",
+            "translation": "Marko je prošle godine postao otac.",
+            "focus": "wurde",
+            "distractors": ["würde", "wurden", "wird"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["werden", "haben", "sein", "können"]
+      }
+    },
+    {
+      "row": 21,
+      "label": "The future with werden (and the present for future)",
+      "lesson": {
+        "id": "a2-futur",
+        "level": "a2",
+        "title": "Futur s werden i prezent za budućnost",
+        "summary": "Futur se gradi od werden i infinitiva na kraju: Ich werde dich anrufen. Kad je iz konteksta jasno da je riječ o budućnosti, Nijemci najčešće koriste prezent.",
+        "pattern": ["werden (2. mjesto) + ... + infinitiv (na kraju)", "ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden"],
+        "body": [
+          "Futur (Futur I) gradi se kao hrvatski futur prvi: pomoćni glagol werden plus infinitiv. Razlika je u redu riječi: werden stoji na drugom mjestu, a infinitiv ide na sam kraj rečenice (okvir rečenice). Ich werde dich nächste Woche anrufen znači Nazvat ću te idući tjedan. Oblici glagola werden su nepravilni: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden.",
+          "Futur s werden koristi se za planove i obećanja (Wir werden das Problem lösen), za predviđanja (Morgen wird es regnen) i za pretpostavke. U svakodnevnom govoru, međutim, Nijemci za budućnost vrlo često koriste prezent, osobito kad riječ kao morgen, nächste Woche ili im Sommer već pokazuje vrijeme: Ich fahre morgen nach Zagreb.",
+          "Hrvatski govornik ponekad stavi infinitiv odmah iza werden, kao u hrvatskom ću nazvati, pa kaže Ich werde anrufen dich. U njemačkom je infinitiv uvijek na kraju glavne rečenice: Ich werde dich anrufen. Pazi i na to da werden samostalno znači postati: Er wird Arzt znači Postaje liječnik, a ne futur.",
+          "U kontrastnom primjeru budućnost je izražena prezentom: Ich fahre morgen nach Zagreb. Rečenica nema werden, a ipak govori o sutrašnjem danu, jer vrijeme pokazuje riječ morgen. To je najčešći način govora o planovima."
+        ],
+        "examples": [
+          {
+            "id": "a2-futur-1",
+            "text": "Morgen wird es regnen.",
+            "translation": "Sutra će padati kiša.",
+            "focus": "wird",
+            "distractors": ["werden", "wirst", "werde"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-futur-2",
+            "text": "Ich werde dich nächste Woche anrufen.",
+            "translation": "Nazvat ću te idući tjedan.",
+            "focus": "werde",
+            "distractors": ["wird", "werden", "wirst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-3",
+            "text": "Wirst du im Sommer nach Kroatien fahren?",
+            "translation": "Hoćeš li ljeti putovati u Hrvatsku?",
+            "focus": "Wirst",
+            "distractors": ["Wird", "Werdet", "Werde"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-4",
+            "text": "Wir werden das Problem lösen.",
+            "translation": "Riješit ćemo taj problem.",
+            "focus": "werden",
+            "distractors": ["wird", "werdet", "wirst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-futur-5",
+            "text": "Nach dem Studium werden Ana und Luka heiraten.",
+            "translation": "Ana i Luka vjenčat će se nakon studija.",
+            "focus": "werden",
+            "distractors": ["wird", "werdet", "werde"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-6",
+            "text": "Ich fahre morgen nach Zagreb.",
+            "translation": "Sutra putujem u Zagreb.",
+            "focus": "fahre",
+            "distractors": ["fahren", "fährt", "fährst"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["werden"]
+      }
+    },
+    {
+      "row": 22,
+      "label": "welcher, welche, welches and was für ein",
+      "lesson": {
+        "id": "a2-welcher",
+        "level": "a2",
+        "title": "welcher, welche, welches i was für ein",
+        "summary": "Welcher (koji od ponuđenih) mijenja nastavke kao član der. Was für ein (kakav) pita za vrstu, a ein se pritom sklanja kao neodređeni član.",
+        "pattern": ["welcher (m.) / welche (ž., mn.) / welches (s.) + imenica?", "Was für ein / eine / einen + imenica?"],
+        "body": [
+          "Welcher odgovara hrvatskom koji, koja, koje i pita za izbor iz poznate skupine: Welcher Bus fährt zum Bahnhof? Nastavci su isti kao kod određenog člana: der Bus daje welcher, die Farbe daje welche, das Buch daje welches. U akuzativu muškog roda je welchen (Welchen Film möchtest du sehen?), u dativu welchem i welcher (In welchem Hotel wohnt ihr?), a u množini welche.",
+          "Was für ein znači kakav i pita za vrstu ili osobine, ne za izbor: Was für ein Auto hast du? Odgovor je na primjer Einen kleinen VW. Pazi: für ovdje nije prijedlog s akuzativom, pa padež riječi ein ovisi o njezinoj ulozi u rečenici, a ne o für. U Was für eine Wohnung sucht ihr? je eine akuzativ ženskog roda jer je Wohnung objekt. U množini se ein izostavlja: Was für Bücher liest du?",
+          "Tipična pogreška je da hrvatski govornik koristi isti oblik welche za sve rodove ili da za muški akuzativ zaboravi -en. Usporedi s članom: den Film, dakle welchen Film.",
+          "U kontrastnim primjerima stoji was für ein umjesto welcher. Welches Auto znači koji od ovih automobila, a was für ein Auto znači kakav auto, kakve vrste. Zato se u odgovoru na was für ein često pojavljuje pridjev."
+        ],
+        "examples": [
+          {
+            "id": "a2-welcher-1",
+            "text": "Welcher Bus fährt zum Bahnhof?",
+            "translation": "Koji autobus vozi do kolodvora?",
+            "focus": "Welcher",
+            "distractors": ["Welche", "Welches", "Welchen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-2",
+            "text": "Welche Farbe magst du?",
+            "translation": "Koju boju voliš?",
+            "focus": "Welche",
+            "distractors": ["Welcher", "Welches", "Welchen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-3",
+            "text": "Welches Buch liest du gerade?",
+            "translation": "Koju knjigu upravo čitaš?",
+            "focus": "Welches",
+            "distractors": ["Welcher", "Welche", "Welchen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-4",
+            "text": "Welchen Film möchtest du sehen?",
+            "translation": "Koji film želiš gledati?",
+            "focus": "Welchen",
+            "distractors": ["Welcher", "Welches", "Welchem"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-5",
+            "text": "In welchem Hotel wohnt ihr?",
+            "translation": "U kojem hotelu ste smješteni?",
+            "focus": "welchem",
+            "distractors": ["welchen", "welcher", "welches"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-6",
+            "text": "Was für ein Auto hast du?",
+            "translation": "Kakav auto imaš?",
+            "focus": "ein",
+            "distractors": ["einen", "eine", "einer"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-welcher-7",
+            "text": "Was für eine Wohnung sucht ihr?",
+            "translation": "Kakav stan tražite?",
+            "focus": "eine",
+            "distractors": ["einen", "ein", "einem"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["welcher", "was", "für"]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Indefinite pronouns jemand, niemand, etwas, nichts, alle, viele",
+      "lesson": {
+        "id": "a2-indefinite-pronouns",
+        "level": "a2",
+        "title": "Neodređene zamjenice: jemand, niemand, etwas, nichts, alle, viele",
+        "summary": "Jemand (netko), niemand (nitko), etwas (nešto), nichts (ništa), alle (svi), viele (mnogi). Za razliku od hrvatskog, u njemačkom stoji samo jedna niječnica.",
+        "pattern": ["jemand / niemand + glagol u 3. licu jednine", "alle / viele + glagol u množini; etwas / nichts ne mijenjaju oblik"],
+        "body": [
+          "Jemand znači netko, a niemand nitko. Obje riječi traže glagol u trećem licu jednine: Ist jemand zu Hause? Niemand hat mich angerufen. U akuzativu i dativu mogu imati nastavak (jemanden, niemandem), ali u govoru se često koriste i bez njega. Etwas znači nešto, a nichts ništa. One se nikad ne mijenjaju: Hast du etwas zu trinken? Es gibt nichts zu essen.",
+          "Alle znači svi, a viele mnogi. To su riječi u množini, pa i glagol mora biti u množini: Alle sind schon da. Mogu stajati i ispred imenice u množini: alle Kinder, viele Leute. Jednina alles znači sve, a vieles mnogo toga.",
+          "Najvažnija razlika prema hrvatskom: u hrvatskom kažemo Nitko me nije nazvao, s dvije niječnice. U njemačkom je jedna dovoljna, pa je Niemand hat mich nicht angerufen pogrešno. Niemand i nichts već same niječu rečenicu.",
+          "U kontrastnom primjeru stoji nicht, a ne nichts: Ich komme heute nicht. Nicht je niječnica uz glagol ili cijelu rečenicu (ne dolazim), a nichts je zamjenica i znači ništa, stoji tamo gdje bi stajao objekt: Ich esse nichts."
+        ],
+        "examples": [
+          {
+            "id": "a2-indefinite-pronouns-1",
+            "text": "Ist jemand zu Hause?",
+            "translation": "Je li netko kod kuće?",
+            "focus": "jemand",
+            "distractors": ["jemanden", "alle", "viele"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-2",
+            "text": "Hast du etwas zu trinken?",
+            "translation": "Imaš li nešto za piće?",
+            "focus": "etwas",
+            "distractors": ["jemand", "niemand", "alle"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-3",
+            "text": "Es gibt nichts zu essen.",
+            "translation": "Nema ništa za jelo.",
+            "focus": "nichts",
+            "distractors": ["niemand", "nicht", "jemand"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-4",
+            "text": "Niemand hat mich angerufen.",
+            "translation": "Nitko me nije nazvao.",
+            "focus": "Niemand",
+            "distractors": ["Niemanden", "Nichts", "Alle"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-5",
+            "text": "Alle sind schon da.",
+            "translation": "Svi su već tu.",
+            "focus": "Alle",
+            "distractors": ["Jeder", "Jemand", "Niemand"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-6",
+            "text": "Viele Leute wohnen in der Stadt.",
+            "translation": "Mnogo ljudi živi u gradu.",
+            "focus": "Viele",
+            "distractors": ["Vieles", "Jeder", "Etwas"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-indefinite-pronouns-7",
+            "text": "Ich komme heute nicht.",
+            "translation": "Danas ne dolazim.",
+            "focus": "nicht",
+            "distractors": ["nichts", "niemand", "kein"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["jemand", "niemand", "etwas", "nichts", "alle", "viel"]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Time with seit, vor and für (seit zwei Jahren, vor zwei Jahren)",
+      "lesson": {
+        "id": "a2-seit-vor",
+        "level": "a2",
+        "title": "Vrijeme sa seit, vor i für: seit zwei Jahren, vor zwei Jahren",
+        "summary": "Seit (od, već) + dativ za nešto što traje do danas, s prezentom. Vor (prije) + dativ za završenu prošlost. Für (na, za) + akuzativ za planirano trajanje.",
+        "pattern": ["seit + dativ + prezent: Ich wohne seit zwei Jahren hier.", "vor + dativ + prošlo vrijeme; für + akuzativ: für eine Woche"],
+        "body": [
+          "Seit izražava radnju koja je počela u prošlosti i još traje. Zato uz seit stoji prezent, kao i u hrvatskom: već dvije godine živim ovdje. Ich wohne seit zwei Jahren in Berlin. Seit traži dativ, pa množina dobiva -n: seit zwei Jahren, seit drei Tagen, seit einer Woche. Pitanje glasi Seit wann ...?",
+          "Vor s vremenskim izrazom znači prije i pokazuje kada se nešto dogodilo. Radnja je završena, pa glagol stoji u perfektu ili preteritu: Vor drei Tagen hat Ivana mich besucht. I vor traži dativ: vor einer Stunde, vor zwei Jahren. Vor stoji ispred izraza, kao i hrvatsko prije. Pazi samo da ga ne zamijeniš sa seit: vor zwei Jahren znači prije dvije godine (jednom, završeno), a seit zwei Jahren već dvije godine (i još traje).",
+          "Tipična pogreška je seit s perfektom (često pod utjecajem engleskog): Ich habe seit zwei Jahren in Berlin gewohnt umjesto Ich wohne seit zwei Jahren in Berlin. Ako radnja još traje, uzmi prezent, kao i u hrvatskom.",
+          "U kontrastnom primjeru stoji für: Wir fahren für eine Woche nach Wien. Für ne pokazuje početak, nego koliko nešto treba trajati, obično u budućnosti (idemo na tjedan dana). Für traži akuzativ, pa je eine Woche, a ne einer Woche."
+        ],
+        "examples": [
+          {
+            "id": "a2-seit-vor-1",
+            "text": "Ich wohne seit zwei Jahren in Berlin.",
+            "translation": "Već dvije godine živim u Berlinu.",
+            "focus": "seit",
+            "distractors": ["vor", "für", "ab"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-2",
+            "text": "Vor drei Tagen hat Ivana mich besucht.",
+            "translation": "Prije tri dana me posjetila Ivana.",
+            "focus": "Vor",
+            "distractors": ["Seit", "Für"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-3",
+            "text": "Seit wann lernst du Deutsch?",
+            "translation": "Otkad učiš njemački?",
+            "focus": "Seit",
+            "distractors": ["Vor", "Vom"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"]
+          },
+          {
+            "id": "a2-seit-vor-4",
+            "text": "Der Film hat vor einer Stunde begonnen.",
+            "translation": "Film je počeo prije sat vremena.",
+            "focus": "vor",
+            "distractors": ["seit", "für"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"]
+          },
+          {
+            "id": "a2-seit-vor-5",
+            "text": "Petra ist seit einer Woche im Urlaub.",
+            "translation": "Petra je već tjedan dana na godišnjem odmoru.",
+            "focus": "seit",
+            "distractors": ["vor", "für"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-6",
+            "text": "Wir fahren für eine Woche nach Wien.",
+            "translation": "Idemo na tjedan dana u Beč.",
+            "focus": "für",
+            "distractors": ["seit", "vor"],
+            "contrast": true,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["seit", "vor", "für"]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Possession: Annas Buch and das Buch von meinem Bruder",
+      "lesson": {
+        "id": "a2-genitive-names",
+        "level": "a2",
+        "title": "Posvojnost: Annas Buch i das Buch von meinem Bruder",
+        "summary": "Uz imena se posvojnost izražava s -s bez apostrofa: Annas Buch (Annina knjiga). Inače se u govoru koristi von + dativ: das Auto von meinem Vater.",
+        "pattern": ["Ime + s + imenica (bez člana): Annas Buch, Markos Wohnung", "član + imenica + von + dativ: das Auto von meinem Vater"],
+        "body": [
+          "Kad je vlasnik osoba s imenom, njemački dodaje imenu -s i stavlja ga ispred imenice, slično hrvatskom Annina knjiga ili Markov stan: Annas Buch, Markos Wohnung, Lenas Bruder. Pritom imenica nema člana: kaže se Annas Buch, a ne das Annas Buch. Apostrof se ne piše, dakle ne Anna's Buch kao u engleskom. Samo kad ime završava na s, ss, ß, z, tz ili x, umjesto -s piše se apostrof: Jonas' Fahrrad.",
+          "Za sve ostale vlasnike u govoru se najčešće koristi von + dativ iza imenice: das Auto von meinem Vater, das Handy von meiner Schwester. Ovaj oblik ide i uz imena: die Freundin von Luka. U pisanom jeziku postoji i genitiv (das Auto meines Vaters), koji ćeš detaljno učiti na višoj razini.",
+          "Hrvatski govornik često prevodi doslovno i kaže das Buch Anna ili zaboravi da von traži dativ, pa kaže von mein Vater. Zapamti: von uvijek s dativom, dakle von meinem Vater, von meiner Mutter, von meinen Eltern.",
+          "U kontrastnom primjeru vlasnik nije ime nego imenica s posvojnom riječi: Das ist das Auto von meinem Vater. Ovdje ne možeš dodati -s kao kod imena, nego koristiš von i dativ meinem."
+        ],
+        "examples": [
+          {
+            "id": "a2-genitive-names-1",
+            "text": "Das ist Annas Buch.",
+            "translation": "Ovo je Annina knjiga.",
+            "focus": "Annas",
+            "distractors": ["Anna", "Annes", "Annen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-genitive-names-2",
+            "text": "Markos Wohnung ist sehr groß.",
+            "translation": "Markov stan je jako velik.",
+            "focus": "Markos",
+            "distractors": ["Marko", "Markoes", "Markon"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-genitive-names-3",
+            "text": "Wo ist Ivanas Tasche?",
+            "translation": "Gdje je Ivanina torba?",
+            "focus": "Ivanas",
+            "distractors": ["Ivana", "Ivanes", "Ivanen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-genitive-names-4",
+            "text": "Das ist das Auto von meinem Vater.",
+            "translation": "To je auto mog oca.",
+            "focus": "meinem",
+            "distractors": ["meinen", "meines", "mein"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-genitive-names-5",
+            "text": "Hier ist das Handy von meiner Schwester.",
+            "translation": "Evo mobitela moje sestre.",
+            "focus": "meiner",
+            "distractors": ["meine", "meinem", "meinen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-genitive-names-6",
+            "text": "Die Freundin von Luka kommt aus Split.",
+            "translation": "Lukina djevojka je iz Splita.",
+            "focus": "von",
+            "distractors": ["aus", "zum", "der"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["von"]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Adverbial connectors with inversion: deshalb, trotzdem, dann, danach",
+      "lesson": {
+        "id": "a2-deshalb-trotzdem",
+        "level": "a2",
+        "title": "deshalb, trotzdem, dann, danach: glagol odmah iza priloga",
+        "summary": "Kad deshalb (zato), trotzdem (ipak), dann (onda) ili danach (nakon toga) stoje na početku rečenice, zauzimaju prvo mjesto, pa glagol dolazi odmah iza njih, a subjekt iza glagola.",
+        "pattern": ["..., deshalb / trotzdem + glagol + subjekt + ...", "Dann / Danach + glagol + subjekt + ..."],
+        "body": [
+          "Riječi deshalb (zato, stoga), trotzdem (ipak, unatoč tome), dann (onda, zatim) i danach (nakon toga) povezuju dvije rečenice, ali gramatički nisu veznici nego prilozi. Zato, kad stoje na početku, zauzimaju prvo mjesto u rečenici, a glagol mora stajati na drugom mjestu, odmah iza njih. Subjekt se seli iza glagola: Ich bin müde, deshalb gehe ich ins Bett. Es regnet, trotzdem fahren wir ans Meer.",
+          "To je isto pravilo kao kod Heute lerne ich: kad prvo mjesto zauzme nešto što nije subjekt, slijedi glagol pa subjekt (inverzija). Ostatak rečenice ostaje na svom mjestu, a particip ili infinitiv ide na kraj: Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+          "Hrvatski govornik ovdje najčešće pogriješi jer u hrvatskom kažemo zato ja idem ili zato idem, kako želimo. U njemačkom je deshalb ich gehe pogrešno. Kad su deshalb, trotzdem, dann ili danach na prvom mjestu, glagol je uvijek odmah iza njih. Mogu stajati i iza glagola, kao drugi prilozi: Ich bin müde, ich gehe deshalb ins Bett.",
+          "U kontrastnom primjeru stoji denn: Ich bleibe zu Hause, denn ich bin krank. Denn je pravi veznik na nultom mjestu i ne mijenja red riječi, pa iza njega stoji subjekt pa glagol, kao u običnoj izjavnoj rečenici. Isto vrijedi za und, aber, oder i sondern."
+        ],
+        "examples": [
+          {
+            "id": "a2-deshalb-trotzdem-1",
+            "text": "Ich bin müde, deshalb gehe ich ins Bett.",
+            "translation": "Umoran sam, zato idem u krevet.",
+            "focus": "gehe ich",
+            "distractors": ["ich gehe", "gehen ich", "ich gehen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-2",
+            "text": "Es regnet, trotzdem fahren wir ans Meer.",
+            "translation": "Pada kiša, ali ipak idemo na more.",
+            "focus": "fahren wir",
+            "distractors": ["wir fahren", "fährt wir", "wir fährt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-3",
+            "text": "Zuerst essen wir, dann gehen wir ins Kino.",
+            "translation": "Prvo jedemo, a onda idemo u kino.",
+            "focus": "gehen wir",
+            "distractors": ["wir gehen", "wir geht", "geht wir"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-4",
+            "text": "Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+            "translation": "Luka je puno učio, zato je položio ispit.",
+            "focus": "hat er",
+            "distractors": ["er hat", "er haben", "haben er"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-5",
+            "text": "Danach trinken wir einen Kaffee.",
+            "translation": "Nakon toga popit ćemo kavu.",
+            "focus": "trinken wir",
+            "distractors": ["wir trinken", "trinkt wir", "wir trinkt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-deshalb-trotzdem-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "Ostajem kod kuće jer sam bolesna.",
+            "focus": "ich bin",
+            "distractors": ["bin ich", "ich sind", "sind ich"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["deshalb", "trotzdem", "dann", "danach"]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Order of adverbials: time, cause, manner, place (temporal, kausal, modal, lokal)",
+      "lesson": {
+        "id": "a2-tekamolo",
+        "level": "a2",
+        "title": "Red priloških oznaka: vrijeme, uzrok, način, mjesto (te-ka-mo-lo)",
+        "summary": "Kad u rečenici ima više priloških oznaka, njemački ih obično slaže ovim redom: kada, zašto, kako, gdje ili kamo. Pravilo se pamti kao te-ka-mo-lo.",
+        "pattern": ["temporal (wann?) + kausal (warum?) + modal (wie?) + lokal (wo? wohin?)", "Ich fahre morgen wegen der Arbeit mit dem Zug nach Wien."],
+        "body": [
+          "U hrvatskom je red priloških oznaka slobodan, a u njemačkom postoji uobičajen, neutralan redoslijed. Pamti ga kao te-ka-mo-lo: prvo vrijeme (temporal, wann?), zatim uzrok (kausal, warum?), onda način (modal, wie? womit?) i na kraju mjesto ili smjer (lokal, wo? wohin?). Na primjer: Ana bleibt heute wegen ihrer Erkältung zu Hause. Ich fahre morgen mit dem Zug nach Wien.",
+          "Najvažniji dio pravila na razini A2 je da vrijeme stoji prije mjesta: Wir gehen heute ins Kino, a ne Wir gehen ins Kino heute. Oznaka mjesta ili smjera, osobito kod glagola kretanja (fahren, gehen, kommen), stoji najbliže kraju rečenice, jer je usko vezana uz glagol. Rijetko su sve četiri oznake u istoj rečenici, ali dvije ili tri su česte.",
+          "Hrvatski govornik često stavi mjesto prije vremena, jer je u hrvatskom i taj red moguć (Idemo u kino danas). Pazi i na prijedloge u tim oznakama: ins Kino, zum Bäcker, in Graz, mit dem Zug. Te-ka-mo-lo je osnovni red; ako nešto želiš posebno naglasiti, možeš ga pomaknuti, ali neutralno je ovako.",
+          "U kontrastnom primjeru oznaka vremena stoji na prvom mjestu: Am Montag fahre ich mit dem Bus zur Arbeit. Tada glagol ostaje na drugom mjestu, subjekt dolazi iza njega, a preostale oznake zadržavaju red te-ka-mo-lo: prvo način, pa mjesto."
+        ],
+        "examples": [
+          {
+            "id": "a2-tekamolo-1",
+            "text": "Wir gehen heute ins Kino.",
+            "translation": "Danas idemo u kino.",
+            "focus": "ins",
+            "distractors": ["im", "in", "am"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-tekamolo-2",
+            "text": "Ich wohne jetzt in Graz.",
+            "translation": "Sada živim u Grazu.",
+            "focus": "in",
+            "distractors": ["nach", "zu", "im"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-tekamolo-3",
+            "text": "Ich fahre morgen mit dem Zug nach Wien.",
+            "translation": "Sutra idem vlakom u Beč.",
+            "focus": "dem",
+            "distractors": ["den", "der", "das"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-4",
+            "text": "Ana bleibt heute wegen ihrer Erkältung zu Hause.",
+            "translation": "Ana danas zbog prehlade ostaje kod kuće.",
+            "focus": "wegen",
+            "distractors": ["weil", "deshalb", "denn"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-5",
+            "text": "Lena geht jeden Morgen schnell zum Bäcker.",
+            "translation": "Lena svako jutro brzo ode do pekarnice.",
+            "focus": "zum",
+            "distractors": ["zur", "nach", "im"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-6",
+            "text": "Am Montag fahre ich mit dem Bus zur Arbeit.",
+            "translation": "U ponedjeljak idem autobusom na posao.",
+            "focus": "fahre ich",
+            "distractors": ["ich fahre", "fahren ich", "ich fahren"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Perfekt of separable and inseparable verbs (aufgestanden, verstanden, eingekauft)",
+      "lesson": {
+        "id": "a2-partizip-separable",
+        "level": "a2",
+        "title": "Perfekt razdvojnih i nerazdvojnih glagola: aufgestanden, verstanden, eingekauft",
+        "summary": "Kod razdvojnih glagola ge- stoji između predmetka i osnove: aufgestanden, eingekauft. Nerazdvojni glagoli (be-, ver-, er-, ge-, ent-, emp-, zer-, miss-) nemaju ge-: verstanden, bezahlt.",
+        "pattern": ["razdvojni: predmetak + ge + osnova: auf-ge-standen, ein-ge-kauft, an-ge-rufen", "nerazdvojni: bez ge-: verstanden, bezahlt, bekommen"],
+        "body": [
+          "Razdvojni glagoli (trennbare Verben) kao aufstehen, einkaufen, ankommen, anrufen u prezentu odvajaju predmetak i šalju ga na kraj rečenice. U participu II predmetak ostaje sprijeda, a ge- se umeće između predmetka i ostatka glagola: aufstehen daje aufgestanden, einkaufen daje eingekauft, ankommen daje angekommen, anrufen daje angerufen. Ostatak participa gradi se kao kod osnovnog glagola: stehen, gestanden, dakle aufgestanden.",
+          "Nerazdvojni glagoli imaju predmetke be-, ver-, er-, ge-, ent-, emp-, zer- i miss-. Ti predmeci nikad se ne odvajaju i nisu naglašeni. U participu II nemaju ge-: verstehen daje verstanden, bezahlen daje bezahlt, bekommen daje bekommen. Za pomoćni glagol vrijede ista pravila kao inače: glagoli kretanja i promjene stanja imaju sein (Ich bin aufgestanden, Der Zug ist angekommen), ostali haben (Wir haben eingekauft).",
+          "Tipične pogreške su geaufstanden, s ge- na početku, i geverstanden, s ge- koje tu ne pripada. Pomaže naglasak: kod razdvojnih glagola naglašen je predmetak (AUFstehen), a kod nerazdvojnih osnova (verSTEhen).",
+          "U kontrastnim primjerima stoje nerazdvojni glagoli verstehen i bezahlen. Verstanden ima istu osnovu kao aufgestanden, ali jer je ver- nerazdvojni predmetak, ge- se uopće ne dodaje. Usporedi: aufgestanden, ali verstanden."
+        ],
+        "examples": [
+          {
+            "id": "a2-partizip-separable-1",
+            "text": "Ich bin heute um sechs Uhr aufgestanden.",
+            "translation": "Danas sam ustala u šest sati.",
+            "focus": "aufgestanden",
+            "distractors": ["geaufstanden", "aufgesteht", "aufstanden"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-partizip-separable-2",
+            "text": "Hast du alles verstanden?",
+            "translation": "Jesi li sve razumio?",
+            "focus": "verstanden",
+            "distractors": ["geverstanden", "verstehen", "verstandet"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-partizip-separable-3",
+            "text": "Wir haben im Supermarkt eingekauft.",
+            "translation": "Kupovali smo u supermarketu.",
+            "focus": "eingekauft",
+            "distractors": ["geeinkauft", "eingekaufen", "einkauft"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-partizip-separable-4",
+            "text": "Der Zug ist pünktlich angekommen.",
+            "translation": "Vlak je stigao na vrijeme.",
+            "focus": "angekommen",
+            "distractors": ["geankommen", "angekommt", "ankommen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-partizip-separable-5",
+            "text": "Wer hat das Essen bezahlt?",
+            "translation": "Tko je platio jelo?",
+            "focus": "bezahlt",
+            "distractors": ["gebezahlt", "bezahlen", "bezahlte"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-partizip-separable-6",
+            "text": "Mein Bruder hat mich gestern angerufen.",
+            "translation": "Brat me je jučer nazvao.",
+            "focus": "angerufen",
+            "distractors": ["geanrufen", "angeruft", "anrufen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["aufstehen", "verstehen", "einkaufen", "ankommen", "bezahlen", "anrufen"]
+      }
+    },
+    {
+      "row": 29,
+      "label": "dieser, jeder, alle (demonstrative and quantifying articles)",
+      "lesson": {
+        "id": "a2-dieser-jeder",
+        "level": "a2",
+        "title": "dieser, jeder, alle",
+        "summary": "Dieser (ovaj) i jeder (svaki) imaju iste nastavke kao član der: dieser Rock, diese Jacke, dieses Kleid. Jeder stoji samo u jednini, a za množinu se koristi alle.",
+        "pattern": ["dieser / diese / dieses (kao der / die / das), akuzativ m. diesen", "jeder / jede / jedes + jednina; alle + množina"],
+        "body": [
+          "Dieser znači ovaj, ova, ovo i pokazuje na nešto određeno. Nastavci su isti kao kod određenog člana: der Rock daje dieser Rock, die Jacke daje diese Jacke, das Kleid daje dieses Kleid. Kao i član, mijenja se po padežima: akuzativ muškog roda je diesen (Ich nehme diesen Rock), dativ diesem i dieser, a množina diese.",
+          "Jeder znači svaki i ima iste nastavke: jeder Tag, jede Woche, jedes Jahr, u akuzativu muškog roda jeden (Jeden Tag fahre ich mit dem Rad). Jeder nema množine: kad želiš reći svi, koristiš alle s imenicom u množini: alle Kinder, alle Leute. Pridjev iza dieser, jeder i alle ima nastavke kao iza der (dieser neue Rock, alle neuen Bücher).",
+          "U hrvatskom se i zamjenica ovaj slaže s imenicom u rodu, broju i padežu, pa to hrvatskom govorniku nije strano. Ipak, pazi na rod: ovaj stol je dieser Tisch, ali ova knjiga je dieses Buch, jer je Buch srednjeg roda. Pazi i na to da vremenski izraz s jeder bez prijedloga stoji u akuzativu: jeden Tag, jeden Morgen.",
+          "U kontrastnom primjeru pazi na glagol: Jeder Schüler hat ein Heft. Jeder znači svaki pojedini, pa je glagol u jednini (hat). Uz alle je glagol u množini: Alle Schüler haben ein Heft."
+        ],
+        "examples": [
+          {
+            "id": "a2-dieser-jeder-1",
+            "text": "Dieser Rock ist zu teuer.",
+            "translation": "Ova suknja je preskupa.",
+            "focus": "Dieser",
+            "distractors": ["Diese", "Dieses", "Diesen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-dieser-jeder-2",
+            "text": "Ich nehme diese Jacke.",
+            "translation": "Uzet ću ovu jaknu.",
+            "focus": "diese",
+            "distractors": ["dieser", "dieses", "diesen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-dieser-jeder-3",
+            "text": "Jeden Tag fahre ich mit dem Rad.",
+            "translation": "Svaki dan vozim bicikl.",
+            "focus": "Jeden",
+            "distractors": ["Jeder", "Jedes", "Jedem"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-dieser-jeder-4",
+            "text": "Jedes Kind bekommt ein Geschenk.",
+            "translation": "Svako dijete dobiva poklon.",
+            "focus": "Jedes",
+            "distractors": ["Jeder", "Jede", "Jeden"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-dieser-jeder-5",
+            "text": "Alle Kinder spielen im Garten.",
+            "translation": "Sva se djeca igraju u vrtu.",
+            "focus": "Alle",
+            "distractors": ["Jedes", "Jeder", "Alles"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-dieser-jeder-6",
+            "text": "Jeder Schüler hat ein Heft.",
+            "translation": "Svaki učenik ima bilježnicu.",
+            "focus": "hat",
+            "distractors": ["haben", "habt", "hast"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["dieser", "jeder", "alle"]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Adjective endings without an article (kalter Kaffee, frisches Brot, mit kaltem Wasser)",
+      "lesson": {
+        "id": "a2-adj-no-article",
+        "level": "a2",
+        "title": "Pridjevi bez člana: kalter Kaffee, frisches Brot, mit kaltem Wasser",
+        "summary": "Kad ispred pridjeva nema člana, pridjev preuzima nastavak koji bi imao član: der daje kalter, das daje frisches, dem daje kaltem.",
+        "pattern": ["pridjev + nastavak člana: kalter Kaffee (der), kalte Milch (die), frisches Brot (das)", "dativ m. i s.: pridjev-em (mit kaltem Wasser); množina: deutsche Autos"],
+        "body": [
+          "Bez člana nema riječi koja pokazuje rod i padež, pa taj posao preuzima pridjev. Nastavak pridjeva tada je gotovo isti kao zadnje slovo određenog člana: der Kaffee, dakle kalter Kaffee; die Milch, dakle kalte Milch; das Brot, dakle frisches Brot; den Fisch, dakle frischen Fisch; dem Wasser, dakle mit kaltem Wasser. U množini je deutsche Autos (kao die Autos), a u dativu množine mit deutschen Autos.",
+          "Pridjevi bez člana česti su uz nebrojive imenice (Kaffee, Milch, Wasser, Brot), u množini bez člana (deutsche Autos, frische Eier), na jelovnicima i u oglasima. Jedina iznimka koju treba zapamtiti je genitiv muškog i srednjeg roda, ali njega ćeš rijetko trebati na ovoj razini.",
+          "Hrvatski govornik ovdje često stavi -en svugdje, jer tako zvuči u mnogim izrazima, pa kaže mit kalten Wasser. U standardnom jeziku to je pogrešno: dativ srednjeg roda je dem, dakle kaltem. Pomaže kratka provjera: zamisli član i prepiši njegov kraj na pridjev.",
+          "U kontrastnom primjeru ispred pridjeva stoji određeni član: Der kalte Kaffee steht auf dem Tisch. Član der već pokazuje muški rod, pa pridjev ima samo -e. Usporedi: kalter Kaffee, ali der kalte Kaffee."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-no-article-1",
+            "text": "Kalter Kaffee schmeckt nicht gut.",
+            "translation": "Hladna kava nije ukusna.",
+            "focus": "Kalter",
+            "distractors": ["Kalte", "Kaltes", "Kalten"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-no-article-2",
+            "text": "Wir kaufen frisches Brot.",
+            "translation": "Kupujemo svjež kruh.",
+            "focus": "frisches",
+            "distractors": ["frische", "frischer", "frischen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-no-article-3",
+            "text": "Ich trinke gern kalte Milch.",
+            "translation": "Rado pijem hladno mlijeko.",
+            "focus": "kalte",
+            "distractors": ["kalter", "kaltes", "kalten"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-4",
+            "text": "Wasch das Obst mit kaltem Wasser!",
+            "translation": "Operi voće hladnom vodom!",
+            "focus": "kaltem",
+            "distractors": ["kalten", "kaltes", "kalter"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-no-article-5",
+            "text": "Deutsche Autos sind teuer.",
+            "translation": "Njemački automobili su skupi.",
+            "focus": "Deutsche",
+            "distractors": ["Deutschen", "Deutscher", "Deutsches"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a2-adj-no-article-6",
+            "text": "Ich esse gern frischen Fisch.",
+            "translation": "Rado jedem svježu ribu.",
+            "focus": "frischen",
+            "distractors": ["frischer", "frisches", "frischem"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-7",
+            "text": "Der kalte Kaffee steht auf dem Tisch.",
+            "translation": "Hladna kava stoji na stolu.",
+            "focus": "kalte",
+            "distractors": ["kalter", "kalten", "kaltes"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ]
+      }
+    }
+  ]
+}

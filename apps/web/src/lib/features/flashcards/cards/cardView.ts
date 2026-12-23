@@ -2,17 +2,24 @@
 // readings, and an example sentence with the word blanked; the back is
 // the same content plus glosses grouped by dictionary, every dictionary
 // open in the person's order (#503), in the order of the sense display rule
-// (docs/contracts/senses: slang, vulgar and derogatory glosses last, folded
+// (docs/contracts/senses: vulgar and derogatory glosses last, folded
 // behind "more"). Building this separately from the page keeps the reveal
 // rules testable.
 
 import type { Entry, Sentence, Workspace } from '#lib/api/types.ts';
 import { shownWritten } from '#lib/entry/displayForm.ts';
-import { entrySenses, unitsOf, type EntrySense } from '#lib/entry/entrySenses.ts';
+import { entrySenses, senseGlossLanguage, unitsOf, type EntrySense, type UnitOf } from '#lib/entry/entrySenses.ts';
 import { richGlossesFor, type RichNode } from '#lib/entry/richGloss.ts';
 import type { SenseMark } from '#lib/entry/senseDisplay.ts';
-import { dictionaryPrefs, entrySenses as personsSenses, type DictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
+import {
+	dictionaryPrefs,
+	entrySenses as personsSenses,
+	type DictionaryPrefs,
+	type GlossView
+} from '#lib/workspace/dictionaryPrefs.ts';
 import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
+import { isInWordReading } from '#lib/languages/profiles.ts';
+import { wordStress } from '#lib/languages/stress.ts';
 
 /**
  * The person's dictionaries as a card shows them (#503): their order and names, and the dictionaries left out — those
@@ -25,16 +32,40 @@ export interface CardDictionaries extends DictionaryPrefs {
 
 /**
  * cardDictionaries reads the dictionary settings of the card's own workspace (the session's, `workspaceId`), falling
- * back to the current workspace when that is not in the list.
+ * back to the current workspace when that is not in the list. `view` (the session's installed dictionaries and the
+ * interface language) gives the default order and each dictionary's meaning language.
  */
 export function cardDictionaries(
 	list: readonly Workspace[],
 	workspaceId: number | null | undefined,
-	current: Workspace | null
+	current: Workspace | null,
+	view?: GlossView
 ): CardDictionaries {
 	const own = workspaceId === null || workspaceId === undefined ? undefined : list.find((w) => w.id === workspaceId);
 	const ws = own ?? current;
-	return { ...dictionaryPrefs(ws), hidden: hiddenDictionaries(ws) };
+	return { ...dictionaryPrefs(ws, view), hidden: hiddenDictionaries(ws) };
+}
+
+/**
+ * shownGlossesLang: the `lang` of the glosses `shownGlosses(units, max)` shows: their senses' meaning language
+ * (senseGlossLanguage: the answer's, else the dictionary's) when they all share one known language; undefined when they mix languages or one is unknown (the
+ * glosses then carry no `lang` of their own).
+ */
+export function shownGlossesLang(
+	units: readonly UnitOf<Pick<EntrySense, 'dictionaryId' | 'glossLanguage'>>[],
+	max: number,
+	dicts?: Pick<DictionaryPrefs, 'glossLanguages'>
+): string | undefined {
+	const langs = new Set<string | undefined>();
+	let count = 0;
+	for (const unit of units) {
+		if (count >= max) break;
+		if (unit.folded || unit.glosses.length === 0) continue;
+		langs.add(senseGlossLanguage(unit.of, (id) => dicts?.glossLanguages.get(id)));
+		count += unit.glosses.length;
+	}
+	const [only] = langs;
+	return langs.size === 1 ? only : undefined;
 }
 
 /**
@@ -72,7 +103,7 @@ export interface VocabReading {
 	value: string;
 }
 
-/** One gloss on a card; mark: the slang, vulgar or derogatory mark of a sensitive gloss, else null. */
+/** One gloss on a card; mark: the vulgar or derogatory mark of a sensitive gloss, slang on a slang sense's, else null. */
 export interface VocabGloss {
 	text: string;
 	mark: SenseMark | null;
@@ -85,11 +116,19 @@ export interface VocabGloss {
 /** One dictionary's glosses for the word, in display order. */
 export interface VocabGlossGroup {
 	dictionaryName: string;
+	/** The language of the dictionary's meanings (the glosses' `lang`); absent when unknown (English). */
+	lang?: string;
 	glosses: VocabGloss[];
 }
 
 export interface VocabFace {
 	written: string;
+	/**
+	 * The written form with its stress marks (Russian, #719: the one stressed spelling its stress readings give), drawn
+	 * in the word wherever the word shows; null when it has none.
+	 */
+	stressed: string | null;
+	/** The readings shown as rows; a reading written in the word (stress) is never one. */
 	readings: VocabReading[];
 	sentenceLines: string[];
 }
@@ -97,7 +136,7 @@ export interface VocabFace {
 export interface VocabBackFace extends VocabFace {
 	/** The glosses shown at once: every dictionary, in the person's order (#503). */
 	glosses: VocabGlossGroup[];
-	/** The folded slang, vulgar and derogatory ones, behind "Show n more meanings" (empty for most words). */
+	/** The folded vulgar and derogatory ones, behind "Show n more meanings" (empty for most words). */
 	folded: VocabGlossGroup[];
 }
 
@@ -144,7 +183,11 @@ function groupGlosses(
 		const key = `${unit.folded ? 1 : 0}\u0000${name}`;
 		let group = byName.get(key);
 		if (group === undefined) {
-			group = { dictionaryName: name, glosses: [] };
+			const lang = senseGlossLanguage(unit.of, (id) => dicts?.glossLanguages.get(id));
+			group =
+				lang === undefined
+					? { dictionaryName: name, glosses: [] }
+					: { dictionaryName: name, lang, glosses: [] };
 			byName.set(key, group);
 			(unit.folded ? folded : shown).push(group);
 		}
@@ -184,15 +227,19 @@ export function buildVocabFaces(
 ): VocabFaces {
 	void language;
 
-	const readings = entry.readings.map(({ type, value }): VocabReading => ({ type, value }));
+	const readings = entry.readings
+		.filter(({ type }) => !isInWordReading(type))
+		.map(({ type, value }): VocabReading => ({ type, value }));
+	const stressed = wordStress(entry.written, entry.readings);
 	if (entry.kind === 'character') {
 		// A character's readings (on/kun, several pinyin) would give the
 		// answer away and a blanked sentence would show half of it: the
 		// front is the glyph alone, the readings appear after the reveal.
 		return {
-			front: { written: entry.written, readings: [], sentenceLines: [] },
+			front: { written: entry.written, stressed, readings: [], sentenceLines: [] },
 			back: {
 				written: entry.written,
+				stressed,
 				readings: groupReadings(readings),
 				sentenceLines: [],
 				...groupGlosses(entry, pinned, dicts)
@@ -202,6 +249,7 @@ export function buildVocabFaces(
 
 	const front: VocabFace = {
 		written: entry.written,
+		stressed,
 		readings,
 		sentenceLines: sentenceLines(entry, sentence)
 	};

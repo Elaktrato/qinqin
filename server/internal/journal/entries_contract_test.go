@@ -44,6 +44,14 @@ func TestEntriesContract(t *testing.T) {
 				Stored json.RawMessage `json:"stored"`
 				Expect Settings        `json:"expect"`
 			} `json:"reads"`
+			InterfaceLanguages []string `json:"interfaceLanguages"`
+			DefaultLanguages   []struct {
+				Name           string `json:"name"`
+				Workspace      string `json:"workspace"`
+				Account        string `json:"account"`
+				AcceptLanguage string `json:"acceptLanguage"`
+				Expect         string `json:"expect"`
+			} `json:"defaultLanguages"`
 		} `json:"settings"`
 	}
 	if err := json.Unmarshal(raw, &fx); err != nil {
@@ -79,6 +87,23 @@ func TestEntriesContract(t *testing.T) {
 	if s, err := GetSettings(ctx, sqlDB, u, ws); err != nil || s != fx.Settings.Defaults {
 		t.Errorf("defaults = %+v (%v), want %+v", s, err, fx.Settings.Defaults)
 	}
+	if len(fx.Settings.DefaultLanguages) < 5 {
+		t.Fatalf("fixture too small: %d default languages", len(fx.Settings.DefaultLanguages))
+	}
+	for _, c := range fx.Settings.DefaultLanguages {
+		settings, _ := json.Marshal(map[string]string{"interfaceLanguage": c.Workspace})
+		if _, err := sqlDB.Exec(`UPDATE workspaces SET settings = ? WHERE id = ?`, string(settings), ws); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := sqlDB.Exec(`UPDATE users SET interface_language = ? WHERE id = ?`, c.Account, u); err != nil {
+			t.Fatal(err)
+		}
+		s, err := GetSettingsFor(ctx, sqlDB, u, ws, c.AcceptLanguage, fx.Settings.InterfaceLanguages)
+		want := Settings{Guidance: fx.Settings.Defaults.Guidance, ExplanationLanguage: c.Expect}
+		if err != nil || s != want {
+			t.Errorf("default %s = %+v (%v), want %+v", c.Name, s, err, want)
+		}
+	}
 	for _, c := range fx.Settings.Puts {
 		_, err := PutSettings(ctx, sqlDB, u, ws, c.Body)
 		if (err == nil) != c.OK {
@@ -97,6 +122,10 @@ func TestEntriesContract(t *testing.T) {
 		}
 		if s, err := GetSettings(ctx, sqlDB, u, ws); err != nil || s != c.Expect {
 			t.Errorf("read %s = %+v (%v), want %+v", c.Name, s, err, c.Expect)
+		}
+		// Stored settings are read as they are, whatever the interface language.
+		if s, err := GetSettingsFor(ctx, sqlDB, u, ws, "ja", fx.Settings.InterfaceLanguages); err != nil || s != c.Expect {
+			t.Errorf("read %s for a ja interface = %+v (%v), want %+v", c.Name, s, err, c.Expect)
 		}
 	}
 }

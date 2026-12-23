@@ -127,6 +127,7 @@ function reducedMotion(): boolean {
 	return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/** Hover, tap and selection lookups over the chapter text, shown as a stack of popups; one per reading view. */
 export class LookupController implements PopupHost {
 	readonly stack = new PopupStack();
 	info = $state<StackInfo | null>(null);
@@ -433,7 +434,7 @@ export class LookupController implements PopupHost {
 	 * wordAt finds the lookable character under a point of the text: the
 	 * word finding of hover and tap alike, so the two always agree. Null
 	 * over a gap between lines or paragraphs, outside the text, or on
-	 * whitespace, punctuation, Latin letters and digits. A tap (`tap`) may
+	 * whitespace, punctuation and digits (and Latin letters in Chinese and Japanese). A tap (`tap`) may
 	 * land in the gap between lines: it also tries points up to TAP_SLACK_PX
 	 * above and below (tapProbes) and takes the first character it meets;
 	 * hover stays exact.
@@ -445,7 +446,7 @@ export class LookupController implements PopupHost {
 		if (!target.closest(tap ? '[data-p]' : '[data-r]')) return null;
 		for (const probe of tap ? tapProbes(x, y) : [{ x, y }]) {
 			const at = this.#charAt(container, probe.x, probe.y);
-			if (at) return hoverable(sliceCodePoints(at.text, at.offset, at.offset + 1)) ? at : null;
+			if (at) return hoverable(sliceCodePoints(at.text, at.offset, at.offset + 1), this.#opts.lang()) ? at : null;
 		}
 		return null;
 	}

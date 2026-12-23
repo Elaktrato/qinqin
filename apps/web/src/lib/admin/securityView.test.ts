@@ -33,6 +33,8 @@ describe('security view', () => {
 		);
 		expect(auditLine(e({ action: 'mfa_reset' }))).toBe('alice reset the two-step sign-in (bobby)');
 		expect(auditLine(e({ action: 'avatar_removed' }))).toBe('alice removed the profile picture (bobby)');
+		expect(auditLine(e({ action: 'group_book_removed' }))).toBe('alice removed a shared book from a group (bobby)');
+		expect(auditLine(e({ action: 'pack_installed', target: null }))).toBe('alice installed a pack');
 		expect(auditLine(e({ action: 'something_new' }))).toContain('something new');
 	});
 });

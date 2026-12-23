@@ -1,0 +1,141 @@
+{
+	"entries": [
+		{
+			"written": "casa",
+			"key": "casa|noun",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "ipa", "value": "[ˈka.zɐ]" }],
+			"attrs": { "grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"casas\"]}" }
+		},
+		{
+			"written": "cão",
+			"key": "cão|noun",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "ipa", "value": "[ˈkɐ̃w̃]" }],
+			"attrs": {
+				"grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"cães\"],\"feminine\":[\"cadela\"]}"
+			}
+		},
+		{
+			"written": "alemão",
+			"key": "alemão|adjective",
+			"kind": "word",
+			"pos": ["adjective"],
+			"readings": [{ "type": "ipa", "value": "[ɐ.lɨˈmɐ̃w̃]" }],
+			"attrs": {
+				"grammar": "{\"pos\":\"adjective\",\"plural\":[\"alemães\"],\"feminine\":[\"alemã\"],\"femininePlural\":[\"alemãs\"]}"
+			}
+		},
+		{
+			"written": "bom",
+			"key": "bom|adjective",
+			"kind": "word",
+			"pos": ["adjective"],
+			"readings": [{ "type": "ipa", "value": "[ˈbõ]" }],
+			"attrs": {
+				"comparison": "{\"comparative\":[\"melhor\"],\"superlative\":[\"ótimo\",\"boníssimo\"]}",
+				"grammar": "{\"pos\":\"adjective\",\"plural\":[\"bons\"],\"feminine\":[\"boa\"],\"femininePlural\":[\"boas\"]}"
+			}
+		},
+		{
+			"written": "feliz",
+			"key": "feliz|adjective",
+			"kind": "word",
+			"pos": ["adjective"],
+			"readings": [{ "type": "ipa", "value": "[fɨˈliʃ]" }],
+			"attrs": { "grammar": "{\"pos\":\"adjective\",\"uniform\":true,\"plural\":[\"felizes\"]}" }
+		},
+		{
+			"written": "ônibus",
+			"key": "ônibus|noun",
+			"kind": "word",
+			"pos": ["noun"],
+			"attrs": { "grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"ônibus\"]}", "variety": "BR" }
+		},
+		{
+			"written": "autocarro",
+			"key": "autocarro|noun",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "ipa", "value": "[ˌaw.tuˈka.ʁu]" }],
+			"attrs": { "grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"autocarros\"]}", "variety": "PT" }
+		},
+		{
+			"written": "econômico",
+			"key": "econômico|adjective",
+			"kind": "word",
+			"pos": ["adjective"],
+			"attrs": { "grammar": "{\"pos\":\"adjective\"}", "spelling": "económico", "variety": "BR" }
+		},
+		{
+			"written": "económico",
+			"key": "económico|adjective",
+			"kind": "word",
+			"pos": ["adjective"],
+			"readings": [{ "type": "ipa", "value": "[i.kuˈnɔ.mi.ku]" }],
+			"attrs": {
+				"grammar": "{\"pos\":\"adjective\",\"plural\":[\"económicos\"],\"feminine\":[\"económica\"],\"femininePlural\":[\"económicas\"]}"
+			}
+		},
+		{
+			"written": "acção",
+			"key": "acção|noun",
+			"kind": "word",
+			"pos": ["noun"],
+			"attrs": { "grammar": "{\"pos\":\"noun\"}", "spelling": "ação", "variety": "pre1990" }
+		},
+		{
+			"written": "ação",
+			"key": "ação|noun",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "ipa", "value": "[aˈsɐ̃w̃]" }],
+			"attrs": { "grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"ações\"]}" }
+		},
+		{
+			"written": "rapariga",
+			"key": "rapariga|noun",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "ipa", "value": "[ʁɐ.pɐˈɾi.ɣɐ]" }],
+			"attrs": { "grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"raparigas\"]}" }
+		},
+		{
+			"written": "falar",
+			"key": "falar|verb",
+			"kind": "word",
+			"pos": ["verb"],
+			"readings": [{ "type": "ipa", "value": "[fɐˈlaɾ]" }],
+			"attrs": {
+				"conjugation": "{\"conditional\":{\"1p\":[\"falaríamos\"],\"1s\":[\"falaria\"],\"2p\":[\"falaríeis\"],\"2s\":[\"falarias\"],\"3p\":[\"falariam\"],\"3s\":[\"falaria\"]},\"future\":{\"1p\":[\"falaremos\"],\"1s\":[\"falarei\"],\"2p\":[\"falareis\"],\"2s\":[\"falarás\"],\"3p\":[\"falarão\"],\"3s\":[\"falará\"]},\"future-subjunctive\":{\"1p\":[\"falarmos\"],\"1s\":[\"falar\"],\"2p\":[\"falardes\"],\"2s\":[\"falares\"],\"3p\":[\"falarem\"],\"3s\":[\"falar\"]},\"gerund\":[\"falando\"],\"imperative\":{\"1p\":[\"falemos\"],\"2p\":[\"falai\"],\"2s\":[\"fala\"],\"3p\":[\"falem\"],\"3s\":[\"fale\"]},\"imperfect\":{\"1p\":[\"falávamos\"],\"1s\":[\"falava\"],\"2p\":[\"faláveis\"],\"2s\":[\"falavas\"],\"3p\":[\"falavam\"],\"3s\":[\"falava\"]},\"imperfect-subjunctive\":{\"1p\":[\"falássemos\"],\"1s\":[\"falasse\"],\"2p\":[\"falásseis\"],\"2s\":[\"falasses\"],\"3p\":[\"falassem\"],\"3s\":[\"falasse\"]},\"negative-imperative\":{\"1p\":[\"não falemos\"],\"2p\":[\"não faleis\"],\"2s\":[\"não fales\"],\"3p\":[\"não falem\"],\"3s\":[\"não fale\"]},\"participle\":[\"falado\"],\"personal-infinitive\":{\"1p\":[\"falarmos\"],\"1s\":[\"falar\"],\"2p\":[\"falardes\"],\"2s\":[\"falares\"],\"3p\":[\"falarem\"],\"3s\":[\"falar\"]},\"pluperfect\":{\"1p\":[\"faláramos\"],\"1s\":[\"falara\"],\"2p\":[\"faláreis\"],\"2s\":[\"falaras\"],\"3p\":[\"falaram\"],\"3s\":[\"falara\"]},\"present\":{\"1p\":[\"falamos\"],\"1s\":[\"falo\"],\"2p\":[\"falais\"],\"2s\":[\"falas\"],\"3p\":[\"falam\"],\"3s\":[\"fala\"]},\"present-subjunctive\":{\"1p\":[\"falemos\"],\"1s\":[\"fale\"],\"2p\":[\"faleis\"],\"2s\":[\"fales\"],\"3p\":[\"falem\"],\"3s\":[\"fale\"]},\"preterite\":{\"1p\":[\"falámos\"],\"1s\":[\"falei\"],\"2p\":[\"falastes\"],\"2s\":[\"falaste\"],\"3p\":[\"falaram\"],\"3s\":[\"falou\"]}}",
+				"grammar": "{\"pos\":\"verb\"}"
+			}
+		},
+		{
+			"written": "estudante",
+			"key": "estudante|noun",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "ipa", "value": "[ɨʃ.tuˈðɐ̃.tɨ]" }],
+			"attrs": { "grammar": "{\"pos\":\"noun\",\"gender\":\"common\",\"plural\":[\"estudantes\"]}" }
+		},
+		{
+			"written": "avó",
+			"key": "avó|noun",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "ipa", "value": "[ɐˈvɔ]" }],
+			"attrs": { "grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"avós\"]}" }
+		},
+		{
+			"written": "avô",
+			"key": "avô|noun",
+			"kind": "word",
+			"pos": ["noun"],
+			"readings": [{ "type": "ipa", "value": "[ɐˈvo]" }],
+			"attrs": { "grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"avôs\"]}" }
+		}
+	]
+}

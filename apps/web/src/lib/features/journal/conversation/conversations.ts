@@ -107,6 +107,7 @@ export async function listConversations(workspaceId: number): Promise<Conversati
 	return out.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
+/** POST /api/journal/conversations: starts a conversation on a topic at a level. */
 export async function startConversation(workspaceId: number, topic: string, lvl: Level): Promise<Conversation> {
 	return conversationOf(
 		await api<unknown>(`/api/journal/conversations${q(workspaceId)}`, { body: { topic, level: lvl } })
@@ -151,7 +152,7 @@ export async function saveConversation(
 /** Discards the conversation; one that is already gone counts as done. */
 export async function discardConversation(workspaceId: number, id: string): Promise<void> {
 	try {
-		await api(path(workspaceId, id), { method: 'DELETE' });
+		await api<unknown>(path(workspaceId, id), { method: 'DELETE' });
 	} catch (err) {
 		if (notFound(err)) return;
 		throw err;

@@ -3,6 +3,8 @@
 // play the learner's first try back. Per word the first take and the two latest are kept, at most KEEP_MAX_BYTES in
 // all. Nothing here is uploaded, synced or backed up; turning the setting off or signing out deletes the takes.
 
+import { reportDeviceFiles } from '#lib/native/index.ts';
+
 /** All kept takes of a user together stay under this size. */
 export const KEEP_MAX_BYTES = 40 * 1024 * 1024;
 /** Per word: the first take and this many latest ones. */
@@ -75,6 +77,7 @@ export function readKeepRecordings(storage: Storage | null, user: number | null)
 	}
 }
 
+/** Stores the person's "Keep my recordings" choice on this device; a storage failure leaves it off. */
 export function writeKeepRecordings(storage: Storage | null, user: number, on: boolean): void {
 	if (storage === null) return;
 	try {
@@ -171,6 +174,8 @@ export function createRecordingStore(deps: { indexedDB: IDBFactory | null; user:
 				if (!drop.includes(take.id)) store.put(take);
 				for (const id of drop) if (id !== take.id) store.delete(id);
 				await done(tx);
+				// A take only this phone has holds the Android app on this web app's origin (#456).
+				void reportDeviceFiles({ kept: !drop.includes(take.id) });
 			} catch {
 				// A full or blocked storage keeps nothing; the take was only ever a convenience.
 			}
@@ -205,6 +210,7 @@ export function createRecordingStore(deps: { indexedDB: IDBFactory | null; user:
 				const tx = (await open()).transaction(STORE, 'readwrite');
 				for (const id of ids) tx.objectStore(STORE).delete(id);
 				await done(tx);
+				void reportDeviceFiles();
 			} catch {
 				// Nothing to delete where nothing could be kept.
 			}

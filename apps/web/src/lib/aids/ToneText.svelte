@@ -1,10 +1,13 @@
 <script lang="ts">
 	// A reading's text. A pinyin reading is drawn with each syllable in the colour of its tone when the Tone
 	// colours aid is on, and with its contour under it when the Tone contour aid is on (#212; two switches since
-	// the owner ruling of 2026-11-26); any other reading, or both off, is the plain text.
+	// the owner ruling of 2026-11-26); a German article line has its singular in its gender's colour (GenderWord,
+	// #429); any other reading, or the aids off, is the plain text.
 	// The contour is the cue that is not a colour: it stays when colours are forced or cannot be told apart.
 	// The colours come from the painted theme (aids/tones.ts). Motion: none.
 	import { TONE_CONTOURS, toneName, toneSegments } from './tones';
+	import { articlesOf, splitArticleLine } from './genders';
+	import GenderWord from './GenderWord.svelte';
 	import { useVisualAids } from './useAids';
 
 	// `force` draws colours and contour whatever the switches say; `colors` and `contour` decide one each (the
@@ -22,9 +25,15 @@
 	const withContour = $derived(pinyin && (contour ?? (force || view.aids.toneContour)));
 	const on = $derived(withColors || withContour);
 	const segments = $derived(on ? toneSegments(value) : []);
+	// A German noun's article line (`das Haus, die Häuser`): its singular in the gender's colour (#429).
+	const articleLine = $derived(type.trim().toLowerCase() === 'article' ? splitArticleLine(value) : null);
+	const lineArticles = $derived(articleLine === null ? [] : articlesOf(value));
 </script>
 
-{#if !on}{value}{:else}<span class="tones" style={view.toneStyle}>
+{#if articleLine !== null}<GenderWord
+		text={articleLine.singular}
+		gender={lineArticles.length === 1 ? lineArticles[0] : null}
+	/>{articleLine.rest}{:else if !on}{value}{:else}<span class="tones" style={view.toneStyle}>
 		{#each segments as segment, i (i)}{#if segment.tone === null}{segment.text}{:else}<span
 					class="syl"
 					class:with-contour={withContour}

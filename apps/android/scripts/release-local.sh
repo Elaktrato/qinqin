@@ -107,8 +107,10 @@ echo "== JDK $java_major ($JAVA_HOME), SDK $sdk, build-tools $bt_version"
 # --- install, test, sync (no secrets in this environment) -----------------------------------------------------
 # apps/web first: the Android tests and build:web import its sources, and its tsconfig.json extends $app/tsconfig,
 # which only `svelte-kit sync` writes (into apps/web/.svelte-kit). A fresh checkout of the tag has neither that nor
-# apps/web/node_modules (CI sets apps/web up in its own jobs). Both are gitignored, so the tree stays clean.
-(cd "$repo/apps/web" && npm ci && npx --no-install svelte-kit sync)
+# apps/web/node_modules (CI sets apps/web up in its own jobs). The APK also carries the built web app (#456:
+# plain-http servers run it from http://s<hash>.localhost), which `npm run sync` copies from apps/web/build. All of these
+# are gitignored, so the tree stays clean.
+(cd "$repo/apps/web" && npm ci && npx --no-install svelte-kit sync && npm run build)
 cd "$android_dir"
 npm ci
 npm test
@@ -154,13 +156,22 @@ apk_name=qinqin-$version_name.apk
 mkdir -p "$dist"
 cp "$built" "$dist/$apk_name"
 (cd "$dist" && sha256sum "$apk_name" > "$apk_name.sha256" && sha256sum --check "$apk_name.sha256")
+# R8 renames the library classes of the release build: keep its mapping to read a stack trace from this APK later
+# (not uploaded; it only names classes and methods).
+mapping=$android_dir/android/app/build/outputs/mapping/release/mapping.txt
+[ -f "$mapping" ] || die "Gradle did not write the R8 mapping $mapping"
+cp "$mapping" "$dist/qinqin-$version_name-mapping.txt"
 
 echo
 echo "== $badging_out"
 echo "== signing certificate SHA-256: $fingerprint"
 echo "== $dist/$apk_name"
 echo "== $dist/$apk_name.sha256"
+echo "== $dist/qinqin-$version_name-mapping.txt (keep it, do not upload)"
 echo
 echo "Smoke-test the APK on a phone, then upload it to the (draft) release and publish it:"
 echo
 echo "  gh release upload $tag dist/$apk_name dist/$apk_name.sha256 --clobber"
+echo
+echo "Installed apps update themselves from the latest published release (#731): attach both files under these names."
+echo "A release that should not reach phones is published as a pre-release."

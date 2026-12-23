@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "reader/coverage",
- "_doc": "A case is one chapter (paragraphs, matches per paragraph) or a book (chapters: [{paragraphs, matches}]). Offsets are code points. states: entryId -> familiarity of the type (the first candidate's entry). Token = a match whose surface holds a word character (zh: Han, 々, 〆; ja: also hiragana and katakana, not the lone ー). Unmatched = maximal runs of word characters outside every match. percent = floor(100 * known / tokens), null without tokens. Book = summed counts. unknown = types not known, count descending, then first occurrence (chapter, paragraph, start).",
+ "_doc": "A case is one chapter (paragraphs, matches per paragraph) or a book (chapters: [{paragraphs, matches}]). Offsets are code points. states: entryId -> familiarity of the type (the first candidate's entry). Token = a match whose surface holds a word character (zh: Han, 々, 〆; ja: also hiragana and katakana, not the lone ー; any other language: a letter of any script). Unmatched = maximal runs of word characters outside every match. percent = floor(100 * known / tokens), null without tokens. Book = summed counts. unknown = types not known, count descending, then first occurrence (chapter, paragraph, start).",
  "cases": [
   {
    "name": "zh: punctuation and digits never form tokens",
@@ -844,6 +844,183 @@
       "entryId": 18,
       "count": 1,
       "state": "new"
+     }
+    ]
+   }
+  },
+  {
+   "name": "de: letters are word characters, a compound's parts are tokens, digits are not",
+   "lang": "de",
+   "paragraphs": [
+    "Der Hund, 3 Katzen und Hundehütte."
+   ],
+   "matches": [
+    [
+     {
+      "start": 0,
+      "end": 3,
+      "surface": "Der",
+      "lemma": "der",
+      "entries": [
+       1
+      ]
+     },
+     {
+      "start": 4,
+      "end": 8,
+      "surface": "Hund",
+      "lemma": "Hund",
+      "entries": [
+       2
+      ]
+     },
+     {
+      "start": 12,
+      "end": 18,
+      "surface": "Katzen",
+      "lemma": "Katze",
+      "entries": [
+       3
+      ]
+     },
+     {
+      "start": 23,
+      "end": 28,
+      "surface": "Hunde",
+      "lemma": "Hund",
+      "entries": [
+       2
+      ]
+     },
+     {
+      "start": 28,
+      "end": 33,
+      "surface": "hütte",
+      "lemma": "Hütte",
+      "entries": [
+       4
+      ]
+     }
+    ]
+   ],
+   "states": {
+    "1": "known",
+    "2": "learning",
+    "3": "new",
+    "4": "new"
+   },
+   "expect": {
+    "tokens": 5,
+    "known": 1,
+    "learning": 2,
+    "new": 2,
+    "types": {
+     "new": 2,
+     "learning": 1
+    },
+    "unmatched": 1,
+    "percent": 20,
+    "unknown": [
+     {
+      "entryId": 2,
+      "count": 2,
+      "state": "learning"
+     },
+     {
+      "entryId": 3,
+      "count": 1,
+      "state": "new"
+     },
+     {
+      "entryId": 4,
+      "count": 1,
+      "state": "new"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ru: Cyrillic letters are word characters; a stress mark inside an unmatched word does not split it (до́ма is one unmatched run), digits and dashes are not words",
+   "lang": "ru",
+   "paragraphs": [
+    "Мама читала кни́ги, 5 книг и ещё, а до́ма — нет."
+   ],
+   "matches": [
+    [
+     {
+      "start": 0,
+      "end": 4,
+      "surface": "Мама",
+      "lemma": "мама",
+      "entries": [
+       1
+      ]
+     },
+     {
+      "start": 5,
+      "end": 11,
+      "surface": "читала",
+      "lemma": "читать",
+      "entries": [
+       2
+      ]
+     },
+     {
+      "start": 12,
+      "end": 18,
+      "surface": "кни́ги",
+      "lemma": "книга",
+      "entries": [
+       3
+      ]
+     },
+     {
+      "start": 22,
+      "end": 26,
+      "surface": "книг",
+      "lemma": "книга",
+      "entries": [
+       3
+      ]
+     },
+     {
+      "start": 29,
+      "end": 32,
+      "surface": "ещё",
+      "lemma": "ещё",
+      "entries": [
+       4
+      ]
+     }
+    ]
+   ],
+   "states": {
+    "1": "known",
+    "2": "learning",
+    "3": "new",
+    "4": "known"
+   },
+   "expect": {
+    "tokens": 5,
+    "known": 2,
+    "learning": 1,
+    "new": 2,
+    "types": {
+     "new": 1,
+     "learning": 1
+    },
+    "unmatched": 4,
+    "percent": 40,
+    "unknown": [
+     {
+      "entryId": 3,
+      "count": 2,
+      "state": "new"
+     },
+     {
+      "entryId": 2,
+      "count": 1,
+      "state": "learning"
      }
     ]
    }

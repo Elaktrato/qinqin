@@ -4,11 +4,26 @@
 // sends it as X-Qinqin-Csrf on every request to its own API; while signed out it sends "-", which asks a sign-in for
 // the cookie. TOKEN_KEY is where earlier versions kept the bearer token: a token found there is used as a bearer
 // until it moves to the cookie (POST /api/auth/session/cookie, Auth.loadMe).
+//
+// The web app bundled in the Android app (#456, lib/api/origin.ts) is the exception: it reaches its plain-http server
+// cross-origin, where no cookie can carry the session, so it signs in with a bearer token kept under TOKEN_KEY, sends
+// it as Authorization and never sends X-Qinqin-Csrf (CORS does not allow it; docs/contracts/app-origin/).
+import { getLanguage } from '#lib/i18n/index.ts';
+import { apiUrl, isBundled } from './origin';
+import type { ApiAnswers } from './generated/apiTypes';
+import type { AnswerFits, AnswerFitsOne, Differences } from './generated/shape';
+
 export const SESSION_KEY = 'qinqin.sessionKey';
 export const TOKEN_KEY = 'qinqin.token';
 export const CSRF_HEADER = 'x-qinqin-csrf';
 /** The X-Qinqin-Csrf value of a signed-out page: no session, and cookie mode for a sign-in. */
 export const NO_SESSION = '-';
+/**
+ * The resolved interface language (`getLanguage()`, which may be a workspace's own) on every request to the app's own
+ * API: the server prefers its glosses in that language where an answer picks one (docs/contracts/i18n/README.md).
+ * Never on the Android app's or the add-on's cross-origin requests (CORS does not allow it).
+ */
+export const INTERFACE_LANGUAGE_HEADER = 'x-qinqin-interface-language';
 
 // ApiError carries the HTTP status of a 4xx/5xx answer and its body, parsed once here: every API error is
 // `{error, message}` (docs/contracts/auth/errors.json). `code` is the `error` string, `body` the parsed object;
@@ -98,12 +113,19 @@ export function isWorkspaceGoneResponse(status: number, code: string | undefined
 	return status === 404 && code === WORKSPACE_GONE_CODE;
 }
 
-/** True for the 403 body of a restricted session (`password_change_required`, `mfa_enrollment_required`). */
+/**
+ * True for the 403 body of a restricted session (`password_change_required`, `mfa_enrollment_required`,
+ * `terms_acceptance_required`).
+ */
 export function isRestrictionResponse(status: number, code: string | undefined): boolean {
 	return status === 403 && code !== undefined && RESTRICTION_CODES.has(code);
 }
 
-const RESTRICTION_CODES: ReadonlySet<string> = new Set(['password_change_required', 'mfa_enrollment_required']);
+const RESTRICTION_CODES: ReadonlySet<string> = new Set([
+	'password_change_required',
+	'mfa_enrollment_required',
+	'terms_acceptance_required'
+]);
 
 // Only used when storage refuses the write (blocked or private mode): the
 // session then lasts until the tab is closed instead of failing at once.
@@ -158,7 +180,10 @@ export function setSessionKey(key: string): void {
 	}
 }
 
-/** setToken stores a legacy bearer token: what an earlier version kept (tests set one up); the app never writes one (#377). */
+/**
+ * setToken stores a bearer token: the session of the web app bundled in the Android app (#456), or what an earlier
+ * version kept (tests set one up). A browser never writes one (#377).
+ */
 export function setToken(token: string): void {
 	memoryKey = null;
 	remove(SESSION_KEY);
@@ -192,6 +217,10 @@ export function partitionCredential(token: string): string {
 /** The session headers of a request to the app's own API (`auth` false: as signed out). */
 export function sessionHeaders(path: string, auth = true): Record<string, string> {
 	if (!isOwnApiPath(path)) return {};
+	if (isBundled()) {
+		const token = auth ? getLegacyToken() : null;
+		return token !== null ? { authorization: `Bearer ${token}` } : {};
+	}
 	if (!auth) return { [CSRF_HEADER]: NO_SESSION };
 	const key = getSessionKey();
 	if (key !== null) return { [CSRF_HEADER]: key };
@@ -201,11 +230,24 @@ export function sessionHeaders(path: string, auth = true): Record<string, string
 		: { [CSRF_HEADER]: NO_SESSION };
 }
 
+/** The interface-language header of a request to the app's own, same-origin API (none from the Android app). */
+export function languageHeaders(path: string): Record<string, string> {
+	if (!isOwnApiPath(path) || isBundled()) return {};
+	const language = getLanguage();
+	return language === '' ? {} : { [INTERFACE_LANGUAGE_HEADER]: language };
+}
+
 // The bearer token goes only to this app's own API: a same-origin absolute
 // path. An absolute URL or a protocol-relative `//host/...` would send the
-// token to another origin.
+// token to another origin. The URL parser drops tabs and newlines, so
+// `/<tab>/host/...` is protocol-relative too: no control character passes.
 export function isOwnApiPath(path: string): boolean {
-	return path.startsWith('/') && !path.startsWith('//') && !path.includes('\\');
+	if (!path.startsWith('/') || path.startsWith('//') || path.includes('\\')) return false;
+	for (let i = 0; i < path.length; i++) {
+		const c = path.charCodeAt(i);
+		if (c < 0x20 || c === 0x7f) return false;
+	}
+	return true;
 }
 
 /**
@@ -232,7 +274,8 @@ async function request(path: string, options: ApiOptions): Promise<Response> {
 	const sentAs = getToken();
 	const headers: Record<string, string> = {
 		accept: 'application/json',
-		...sessionHeaders(path, options.auth !== false)
+		...sessionHeaders(path, options.auth !== false),
+		...languageHeaders(path)
 	};
 
 	const hasBody = options.body !== undefined;
@@ -245,7 +288,7 @@ async function request(path: string, options: ApiOptions): Promise<Response> {
 
 	let response: Response;
 	try {
-		response = await fetch(path, {
+		response = await fetch(apiUrl(path), {
 			method: options.method ?? (hasBody ? 'POST' : 'GET'),
 			headers,
 			body: hasBody ? (isForm ? (options.body as FormData) : JSON.stringify(options.body)) : undefined,
@@ -286,8 +329,42 @@ export function isMaintenanceResponse(status: number, code: string | undefined):
 	return status === 503 && code === 'maintenance';
 }
 
-export async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {
-	const response = await request(path, options);
+/** A route of the server's route table, by its pattern ('GET /api/lookup'): what api() may name (#458). */
+export type ApiRoute = keyof ApiAnswers;
+
+/**
+ * The routes whose answer is one of several by what the request asks: the text import answers a preview, the book or
+ * the lines (`preview`, `lines` in the form); the Anki routes share one handler; an invite with a group answers the
+ * group's links; emailed codes turned on answer a confirmation, turned off the setting. A call names the route and reads the
+ * alternative its request asks for (AnswerFitsOne); every other route's call reads every alternative.
+ */
+export type AnswerByRequest =
+	| 'POST /api/account/mfa/email'
+	| 'POST /api/admin/invites'
+	| 'POST /api/import/anki'
+	| 'POST /api/import/anki/preview'
+	| 'POST /api/library/import';
+
+/**
+ * The path argument of api(): a string, and when the call names its route, only while the answer type has the
+ * shape of the Go answer (generated/apiTypes.ts). A mismatch names the members that differ in the type error.
+ */
+export type ApiPath<T, R extends ApiRoute | undefined> = R extends ApiRoute
+	? (R extends AnswerByRequest ? AnswerFitsOne<T, ApiAnswers[R]> : AnswerFits<T, ApiAnswers[R]>) extends true
+		? string
+		: { 'the answer type differs from the Go answer': Differences<T, ApiAnswers[R]> }
+	: string;
+
+/**
+ * api fetches path and parses its JSON answer as T. The second type argument names the route the call reaches
+ * (`api<Answer, 'GET /api/lookup'>(...)`); the type check then holds T to the Go handler's answer, so a Go
+ * change fails the build instead of the client (#458).
+ */
+export async function api<T, R extends ApiRoute | undefined = undefined>(
+	path: ApiPath<T, R>,
+	options: ApiOptions = {}
+): Promise<T> {
+	const response = await request(path as string, options);
 	if (response.status === 204) {
 		return undefined as T;
 	}

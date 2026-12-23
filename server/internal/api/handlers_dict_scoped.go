@@ -2,6 +2,7 @@ package api
 
 import (
 	"archive/zip"
+	"context"
 	"errors"
 	"fmt"
 	"log"
@@ -11,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 
+	"qinqin/internal/auth"
 	"qinqin/internal/dict"
 	"qinqin/internal/intake"
 	"qinqin/internal/pack"
@@ -38,7 +40,9 @@ func (s *dictAPI) handleMyDictionaries(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"dictionaries": list})
 }
 
-// handleImportMyDictionary serves POST /api/account/dictionaries.
+// handleImportMyDictionary serves POST /api/account/dictionaries: the caller uploads a Yomitan
+// dictionary zip that only they see (#318); their quota is checked first. Answers the installed
+// dictionary.
 func (s *dictAPI) handleImportMyDictionary(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	s.importScoped(w, r, pack.InstallScope{Scope: pack.ScopePersonal, UserID: u.ID, InstalledBy: u.ID})
@@ -51,7 +55,8 @@ func (s *dictAPI) handleDeleteMyDictionary(w http.ResponseWriter, r *http.Reques
 	s.deleteScoped(w, r, r.PathValue("id"), pack.PurgeUser, u.ID)
 }
 
-// handleGroupDictionaries serves GET /api/groups/{id}/dictionaries.
+// handleGroupDictionaries serves GET /api/groups/{id}/dictionaries: the group's own dictionaries
+// (#318), {dictionaries}, for its group admins.
 func (s *dictAPI) handleGroupDictionaries(w http.ResponseWriter, r *http.Request) {
 	gid := groupOf(r)
 	list, err := dict.ListScoped(r.Context(), s.db, pack.PurgeGroup, gid)
@@ -62,7 +67,9 @@ func (s *dictAPI) handleGroupDictionaries(w http.ResponseWriter, r *http.Request
 	writeJSON(w, http.StatusOK, map[string]any{"dictionaries": list})
 }
 
-// handleImportGroupDictionary serves POST /api/groups/{id}/dictionaries.
+// handleImportGroupDictionary serves POST /api/groups/{id}/dictionaries: a group admin uploads a
+// Yomitan dictionary zip for the group's members (#318); the installer's quota is checked first.
+// Answers the installed dictionary.
 func (s *dictAPI) handleImportGroupDictionary(w http.ResponseWriter, r *http.Request) {
 	u, gid := userOf(r), groupOf(r)
 	s.importScoped(w, r, pack.InstallScope{Scope: pack.ScopeGroup, GroupID: gid, InstalledBy: u.ID})
@@ -204,12 +211,26 @@ func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.In
 		writePackError(w, r, err, u.stage, s.dataDir)
 		return
 	}
+	// The import committed: what follows runs to the end whether or not the
+	// request is still open. A group admin's dictionary reaches every
+	// member: audited first (#583); a failed row is a 500 once the rest is
+	// done, as for the uninstall. A personal one is the person's own data,
+	// like their other uploads.
+	ctx = context.WithoutCancel(ctx)
+	var auditErr error
+	if sc.Scope == pack.ScopeGroup {
+		auditErr = s.auditGroupDictionary(ctx, "group_dictionary_added", sc.InstalledBy, sc.GroupID, pk.Manifest.ID)
+	}
 	d, err := dict.ScopedByPack(ctx, s.db, pk.Manifest.ID)
 	if err != nil {
 		writeInternal(w, r, err)
 		return
 	}
 	s.offlineScopedChanged(ctx, d.ID) // a re-import of a kept dictionary: its offline file again (#455)
+	if auditErr != nil {
+		writeInternal(w, r, auditErr)
+		return
+	}
 	writeJSON(w, http.StatusCreated, d)
 }
 
@@ -229,13 +250,17 @@ type dictionaryCheck struct {
 	Fits         bool   `json:"fits"`
 }
 
-// handleCheckMyDictionary serves POST /api/account/dictionaries/check.
+// handleCheckMyDictionary serves POST /api/account/dictionaries/check: a dry run of a personal
+// dictionary import (checkScoped): the upload is read and checked and the answer says what would be
+// installed and whether it fits the caller's quota; nothing is stored.
 func (s *dictAPI) handleCheckMyDictionary(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	s.checkScoped(w, r, u.ID)
 }
 
-// handleCheckGroupDictionary serves POST /api/groups/{id}/dictionaries/check.
+// handleCheckGroupDictionary serves POST /api/groups/{id}/dictionaries/check: a dry run of a group
+// dictionary import by a group admin (checkScoped): the upload is read and checked and the answer
+// says what would be installed and whether it fits the quota; nothing is stored.
 func (s *dictAPI) handleCheckGroupDictionary(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	s.checkScoped(w, r, u.ID)
@@ -303,10 +328,28 @@ func (s *server) deleteScoped(w http.ResponseWriter, r *http.Request, rawID, whe
 		return
 	}
 	s.offlineSweep() // its offline files leave the disk (#455)
+	if where == pack.PurgeGroup {
+		if err := s.auditGroupDictionary(context.WithoutCancel(r.Context()), "group_dictionary_removed", userOf(r).ID, owner, packID); err != nil {
+			writeInternal(w, r, err)
+			return
+		}
+	}
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleAdminScopedDictionaries serves GET /api/admin/dictionaries/scoped.
+// auditGroupDictionary writes a group dictionary's audit row (#583): the
+// group admin, the group and the dictionary's pack id. For a Yomitan file
+// that id is made from the file's title (pack.ScopedID, yomitan's slug),
+// cut to 64 bytes: administrators see a scoped dictionary's metadata
+// anyway.
+func (s *server) auditGroupDictionary(ctx context.Context, action string, actorID, groupID int64, packID string) error {
+	return auth.Audit(ctx, s.db, auth.AuditEvent{Action: action, ActorID: actorID,
+		Detail: map[string]any{"groupId": groupID, "packId": auditPackID(packID)}})
+}
+
+// handleAdminScopedDictionaries serves GET /api/admin/dictionaries/scoped: every group and personal
+// dictionary on the server (#318), largest first, metadata only (owner, language, size), never
+// their content.
 func (s *dictAPI) handleAdminScopedDictionaries(w http.ResponseWriter, r *http.Request) {
 	out, err := dict.ListAdminScoped(r.Context(), s.db)
 	if err != nil {

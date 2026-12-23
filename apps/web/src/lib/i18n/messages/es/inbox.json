@@ -1,0 +1,23 @@
+{
+	"inbox.empty.text": "Aquí aparecen las solicitudes de amistad, los ánimos, las respuestas y las novedades de tus grupos.",
+	"inbox.empty.title": "Nada nuevo",
+	"inbox.group.earlier": "Antes",
+	"inbox.group.today": "Hoy",
+	"inbox.group.week": "Esta semana",
+	"inbox.item.announcement": "Aviso: {title}",
+	"inbox.item.challengeHalfway": "{group}: «{challenge}» va por la mitad",
+	"inbox.item.challengeLastDay": "{group}: último día de «{challenge}»",
+	"inbox.item.challengeStart": "{group}: «{challenge}» empieza hoy",
+	"inbox.item.cheer": "{name} te anima a seguir",
+	"inbox.item.correctionAccepted": "Se aceptó tu corrección de {word}",
+	"inbox.item.deckComment": "{count, plural, one {{name} comentó en «{deck}»} many {{name} y otras personas dejaron # de comentarios en «{deck}»} other {{name} y otras personas dejaron # comentarios en «{deck}»}}",
+	"inbox.item.deckReply": "{name} respondió a tu comentario en «{deck}»",
+	"inbox.item.friendRequest": "{name} te envió una solicitud de amistad",
+	"inbox.item.journalComment": "{count, plural, one {{name} comentó tu entrada compartida del diario} many {# de comentarios nuevos en tu entrada compartida del diario} other {# comentarios nuevos en tu entrada compartida del diario}}",
+	"inbox.item.journalCorrection": "{count, plural, one {{name} sugirió una corrección a tu entrada del diario} many {{name} sugirió # de correcciones a tu entrada del diario} other {{name} sugirió # correcciones a tu entrada del diario}}",
+	"inbox.item.studyTogether": "{name} quiere estudiar contigo",
+	"inbox.item.upvote": "{count, plural, one {# persona votó tu mnemotecnia para {word}} many {# de personas votaron tu mnemotecnia para {word}} other {# personas votaron tu mnemotecnia para {word}}}",
+	"inbox.markAll": "Marcar todo como leído",
+	"inbox.settings": "Elegir de qué se te avisa",
+	"inbox.unread": "No leído"
+}

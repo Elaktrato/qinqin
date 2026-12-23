@@ -1,6 +1,6 @@
 # qinqin wiki
 
-qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying Chinese and Japanese: dictionary lookup, character readings and stroke order, flashcards scheduled with FSRS, a Reader for books, short grammar lessons, a Journal with optional AI review, statistics, and themes of your choice. It is one small Docker stack: a Go server with a SQLite database and an embedded web app.
+qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying languages, Chinese and Japanese in the most depth, German, Russian and European Portuguese too ([what each language has](Workspaces-and-languages#what-each-language-has)): dictionary lookup, character readings and stroke order, flashcards scheduled with FSRS, a Reader for books, short grammar lessons, a Journal with optional AI review, courses, statistics, friends and groups on the same server, and themes of your choice. The interface speaks English, German, Spanish, Croatian, Japanese and Simplified Chinese. It is one small Docker stack: a Go server with a SQLite database and an embedded web app.
 
 This wiki has five parts. Pick the one that matches why you are here.
 
@@ -11,11 +11,14 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Workspaces and languages](Workspaces-and-languages)
 - [Searching and entries](Searching-and-entries): search, radical and part lookup, entries, notes, lookup history.
 - [Flashcards: study sessions](Flashcards-study-sessions), [Decks, limits and vacation](Flashcards-decks-limits-vacation), [Daily goals](Daily-goals), [Study plan](Study-plan), [Reminders](Reminders), [Scheduling and the FSRS optimizer](Scheduling-and-FSRS)
-- [Reader](Reader), [Grammar lessons](Grammar-lessons) and [Scripts: kana, Hangul, Cyrillic](Scripts-trainer)
+- [Reader](Reader), [Video with subtitles](Video), [Grammar lessons](Grammar-lessons) and [Scripts: kana, Hangul, Cyrillic](Scripts-trainer)
+- [Courses](Courses): guided units with lessons, unit tests and section exams.
 - [Practice and drills](Practice-and-drills) and the [mistake notebook](Mistake-notebook)
 - [Journal and AI providers](Journal-and-AI)
 - [Stats and the activity heatmap](Stats-and-heatmap), [Weekly summary](Weekly-summary), [Milestones](Milestones)
+- Together with others on your server (the Community place): [Friends and profiles](Friends), [Notifications](Notifications), [Groups](Groups), [Group challenges](Group-challenges), [Journal sharing](Journal-sharing), [Shared library](Shared-library), [Classes and assignments](Classes), [Group activity feed](Group-activity-feed), [Shared mnemonics](Shared-mnemonics) and [Dictionary corrections](Dictionary-corrections).
 - [Settings tour](Settings-tour) and [Appearance and themes](Appearance-and-themes): colour themes, accent, corners, spacing and the hanzi font.
+- [Accessibility](Accessibility): high contrast, easier reading, the keyboard, screen readers and typed writing cards.
 - [Accounts and sign-in](Accounts-and-sign-in)
 - [Your data: export and restore](Your-data)
 - [Import formats](Import-formats): everything you can bring in (texts, books, dictionaries, decks, backups, themes), with limits and where each lives.
@@ -29,13 +32,15 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Upgrading](Admin-upgrading): the routine, log lines after an upgrade, notes per release.
 - [Storage overview](Admin-storage): where the disk space goes, per category, person and pack; sizes and counts only.
 - [Health checks](Admin-health): `qinqin doctor` and Server admin → Health check: what is wrong with the server and how to fix it.
+- [Problem reports](Problem-reports): people report problems from the app without a GitHub account; the inbox, the Markdown export and reader keys that let an AI file the issues.
 - [Metrics (Prometheus)](Admin-metrics): opt-in request, sync, database and runtime metrics on a separate listener; no personal data.
 - [Updates and the release check](Admin-updates): installed against latest version, release notes, the offline state, what is sent to GitHub and how to switch it off.
 - [Maintenance mode](Admin-maintenance): read-only with a message before an update or a restore; Server admin → Announcements → Maintenance, `qinqin maintenance` and `QINQIN_MAINTENANCE`.
 - [Environment variables](Admin-environment-variables)
-- [Users, registration and invites](Admin-users-and-registration)
+- [Accounts, registration and invites](Admin-users-and-registration)
 - [Email, two-step sign-in and security](Admin-email-and-security)
 - [Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)
+- [Hardening a server](Admin-hardening): HTTPS, the session cookie, backups off the host, the image and its user.
 - [Backup, recovery and the command line](Admin-backup-and-recovery)
 - [Secrets at rest, rotation and backups](Admin-secrets): where every secret lives, `qinqin secret rotate`, what backups hold.
 - [Cryptography](Cryptography): every algorithm qinqin uses, what is quantum-safe and what is not, and the proxy's post-quantum key exchange.

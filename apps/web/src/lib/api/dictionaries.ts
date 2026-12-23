@@ -34,8 +34,13 @@ export function dictionariesBase(groupId?: number): string {
 	return groupId === undefined ? '/api/account/dictionaries' : `/api/groups/${groupId}/dictionaries`;
 }
 
-export async function listScopedDictionaries(base: string): Promise<ScopedDictionary[]> {
-	const r = await api<{ dictionaries: ScopedDictionary[] }>(base);
+/** The caller's own scoped dictionaries, or a group's (groupId given). */
+export async function listScopedDictionaries(groupId?: number): Promise<ScopedDictionary[]> {
+	type Out = { dictionaries: ScopedDictionary[] };
+	const r =
+		groupId === undefined
+			? await api<Out, 'GET /api/account/dictionaries'>('/api/account/dictionaries')
+			: await api<Out, 'GET /api/groups/{id}/dictionaries'>(`/api/groups/${groupId}/dictionaries`);
 	return Array.isArray(r?.dictionaries) ? r.dictionaries : [];
 }
 
@@ -83,11 +88,22 @@ export function checkScopedDictionary(
 	return uploadWithProgress<DictionaryCheck>(`${base}/check`, form, opts);
 }
 
-export async function removeScopedDictionary(base: string, id: number): Promise<void> {
-	await api(`${base}/${id}`, { method: 'DELETE' });
+/** Removes one of the caller's own scoped dictionaries, or a group's (groupId given). */
+export async function removeScopedDictionary(groupId: number | undefined, id: number): Promise<void> {
+	if (groupId === undefined)
+		await api<void, 'DELETE /api/account/dictionaries/{id}'>(`/api/account/dictionaries/${id}`, {
+			method: 'DELETE'
+		});
+	else
+		await api<void, 'DELETE /api/groups/{id}/dictionaries/{dictId}'>(`/api/groups/${groupId}/dictionaries/${id}`, {
+			method: 'DELETE'
+		});
 }
 
+/** GET /api/admin/dictionaries/scoped: the dictionaries limited to some groups or people. */
 export async function listAdminScopedDictionaries(): Promise<AdminScopedDictionary[]> {
-	const r = await api<{ dictionaries: AdminScopedDictionary[] }>('/api/admin/dictionaries/scoped');
+	const r = await api<{ dictionaries: AdminScopedDictionary[] }, 'GET /api/admin/dictionaries/scoped'>(
+		'/api/admin/dictionaries/scoped'
+	);
 	return Array.isArray(r?.dictionaries) ? r.dictionaries : [];
 }

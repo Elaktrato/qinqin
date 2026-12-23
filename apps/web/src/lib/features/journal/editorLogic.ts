@@ -11,7 +11,12 @@ export interface AiGate {
 	enabled: boolean;
 	hint: string | null;
 	settingsLink: boolean;
+	/** The learner's AI switch is off (lib/features AI_ID): the control is not shown at all, nor any hint. */
+	off?: boolean;
 }
+
+/** AI_OFF: the gate of every AI control while the learner's AI switch is off. */
+export const AI_OFF: AiGate = Object.freeze({ enabled: false, hint: null, settingsLink: false, off: true });
 
 /**
  * Whether the Review or Ideas button may be pressed, and why not.
@@ -22,7 +27,10 @@ export function aiButtonGate(input: {
 	banner: string | null;
 	chars: number;
 	forReview: boolean;
+	/** The learner's AI switch is off. */
+	off?: boolean;
 }): AiGate {
+	if (input.off) return AI_OFF;
 	if (input.available === null) return { enabled: false, hint: null, settingsLink: false };
 	if (!input.available) {
 		return {
@@ -50,6 +58,7 @@ export function listedAnnotations(all: Annotation[], anchoring: Anchoring): Anno
 	return all.filter((a) => !gone.has(a.id));
 }
 
+/** What a screen reader hears when a review arrives: how many corrections, and how many could not be placed. */
 export function reviewAnnouncement(corrections: number, missing: number): string {
 	if (corrections === 0 && missing === 0) return t('journal.review.readyNone');
 	return missing > 0
@@ -59,6 +68,7 @@ export function reviewAnnouncement(corrections: number, missing: number): string
 
 export type SaveState = 'idle' | 'dirty' | 'saving' | 'saved' | 'error';
 
+/** The autosave status line for a save state; '' while idle. */
 export function saveStatusText(state: SaveState): string {
 	switch (state) {
 		case 'dirty':
@@ -105,6 +115,7 @@ export function isEntryGone(err: unknown): boolean {
 	return err instanceof ApiError && err.status === 404;
 }
 
+/** The hint shown when the text is over the review limit (MAX_REVIEW_CHARS); '' otherwise. */
 export function tooLongHint(chars: number): string {
 	return chars > MAX_REVIEW_CHARS ? t('journal.tooLongHint', { max: formatNumber(MAX_REVIEW_CHARS) }) : '';
 }

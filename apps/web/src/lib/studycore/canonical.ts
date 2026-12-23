@@ -7,7 +7,9 @@
 // others count for it. Stored data is never rewritten.
 
 import { cardKey } from './reviewParse';
+import { lastBuriedDay } from './bury';
 import { laterReset } from './reset';
+import { laterSooner } from './sooner';
 import { mergeTags } from './tags';
 import { strongerMark } from './leech';
 import { CARD_KINDS, type ReviewEvent, type StudyCard, type StudyCardKind } from './types';
@@ -76,8 +78,11 @@ function mergeInto(survivor: StudyCard, others: readonly StudyCard[]): StudyCard
 		if (merged.suspended === undefined && other.suspended !== undefined) {
 			merged.suspended = { ...other.suspended };
 		}
-		// The latest bury day of the duplicates wins (#359, study/bury.json).
-		if (other.buried !== undefined && (merged.buried === undefined || other.buried.day > merged.buried.day)) {
+		// The bury that ends latest wins (#359, study/bury.json; a rest's `until` is its end).
+		if (
+			other.buried !== undefined &&
+			(merged.buried === undefined || lastBuriedDay(other.buried) > lastBuriedDay(merged.buried))
+		) {
 			merged.buried = { ...other.buried };
 		}
 		// Tags join; the latest reset wins (#305, study/card-browser.json).
@@ -87,6 +92,9 @@ function mergeInto(survivor: StudyCard, others: readonly StudyCard[]): StudyCard
 		// The leech mark with more lapses wins (#66, study/leeches.json).
 		const leech = strongerMark(merged.leech, other.leech);
 		if (leech !== undefined) merged.leech = leech;
+		// The latest ask to come up sooner wins (study/sooner.json).
+		const sooner = laterSooner(merged.sooner, other.sooner);
+		if (sooner !== undefined) merged.sooner = sooner;
 	}
 	return merged;
 }

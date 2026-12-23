@@ -1,0 +1,191 @@
+# Part-of-speech corrections from the teacher review (#842; REVIEW.md, "Round 8"): words the OpenRussian export
+# files under the wrong part of speech. One line each, tab-separated: the export's part of speech, its accented form
+# (the export's notation, the key stress-overrides.tsv uses), the decided part of speech, the grammar and the reason.
+# The grammar is gender=<m|f|n|common|->,animate=<1|0> for a noun (- for a plural-only noun),
+# aspect=<impf|perf|both> for a verb and - otherwise. A moved word keeps its meanings and gets no inflection table.
+adjective	донизу	other	-	adverb of direction
+adjective	играючи	other	-	adverbial gerund used as adverb
+adjective	впотьмах	other	-	adverb
+adjective	начистоту	other	-	adverb
+adjective	навзрыд	other	-	adverb
+adjective	догола	other	-	adverb
+adjective	навыкате	other	-	adverb
+adjective	втихомолку	other	-	adverb
+adjective	кахетинское	noun	gender=n,animate=0	substantivised neuter (вино) wine name
+other	баттерфляй	noun	gender=m,animate=0	masculine noun, swimming stroke
+other	вагоновожатый	noun	gender=m,animate=1	substantivised adjective noun, a person
+other	виндсерфинг	noun	gender=m,animate=0	masculine noun
+other	водонепроницаемый	adjective	-	adjective
+other	восьмичасовой	adjective	-	adjective
+other	звуконепроницаемый	adjective	-	adjective
+other	общеупотребительный	adjective	-	adjective
+other	отварной	adjective	-	adjective
+other	пацифизм	noun	gender=m,animate=0	masculine noun
+other	пельмени	noun	gender=m,animate=0	plural of пельмень (m); not plurale tantum
+other	перегной	noun	gender=m,animate=0	masculine noun
+other	пол-литра	noun	gender=m,animate=0	noun with пол-; dictionaries give masculine
+other	полупальто	noun	gender=n,animate=0	indeclinable neuter like пальто
+other	профтехучилище	noun	gender=n,animate=0	neuter noun
+other	стенографический	adjective	-	adjective
+other	стенография	noun	gender=f,animate=0	feminine noun
+other	пашто	noun	gender=m,animate=0	indeclinable language name, masculine (язык)
+other	трезвон	noun	gender=m,animate=0	masculine noun
+other	кенгуриный	adjective	-	adjective
+other	курвин	adjective	-	possessive adjective (курвин сын)
+other	можжевельный	adjective	-	adjective, variant of можжевеловый
+other	светло-голубой	adjective	-	compound colour adjective
+other	пара-тройка	noun	gender=f,animate=0	feminine compound noun
+other	пельменный	adjective	-	adjective
+other	пшечка	noun	gender=f,animate=1	female of пшек, a person
+other	порноактриса	noun	gender=f,animate=1	female person
+other	вырожденный	adjective	-	participle used as adjective
+other	ролевик	noun	gender=m,animate=1	person (role-player)
+other	выгорание	noun	gender=n,animate=0	verbal noun
+other	эмпатия	noun	gender=f,animate=0	feminine noun
+other	сицилиец	noun	gender=m,animate=1	person
+other	рацио	noun	gender=n,animate=0	indeclinable neuter
+other	коллаборация	noun	gender=f,animate=0	feminine noun
+other	спонсировать	verb	aspect=both	Biaspectual -ировать loan verb (несов. и сов. in Ефремова/Кузнецов, like финансировать); colloquial проспонсировать does not remove its perfective use
+other	сталкерство	noun	gender=n,animate=0	neuter noun
+other	страусиный	adjective	-	adjective
+other	тапок	noun	gender=m,animate=0	masculine noun
+other	толерастия	noun	gender=f,animate=0	feminine noun
+other	тыкание	noun	gender=n,animate=0	verbal noun
+other	бегивать	verb	aspect=impf	iterative verb, imperfective only
+other	угревой	adjective	-	adjective
+other	усердство	noun	gender=n,animate=0	neuter noun (nonstandard for усердие)
+other	феерия	noun	gender=f,animate=0	feminine noun
+other	фаршировать	verb	aspect=impf	imperfective (perf нафаршировать)
+other	фашизация	noun	gender=f,animate=0	feminine noun
+other	фашизировать	verb	aspect=both	biaspectual -ировать verb
+other	ферментация	noun	gender=f,animate=0	feminine noun
+other	энзим	noun	gender=m,animate=0	masculine noun
+other	фиговина	noun	gender=f,animate=0	feminine noun
+other	фича	noun	gender=f,animate=0	feminine noun
+other	флейтистка	noun	gender=f,animate=1	female person
+other	флейтовый	adjective	-	adjective
+other	хамло	noun	gender=n,animate=1	neuter noun naming a person, like трепло
+other	многоходовка	noun	gender=f,animate=0	feminine noun
+other	хохляцкий	adjective	-	adjective
+other	эзотеризм	noun	gender=m,animate=0	masculine noun
+other	экраноплан	noun	gender=m,animate=0	masculine noun
+other	гедонистический	adjective	-	adjective
+other	идиосинкразический	adjective	-	adjective
+other	литиевый	adjective	-	adjective
+other	сербохорватский	adjective	-	adjective
+other	спиртяга	noun	gender=m,animate=0	augmentative of спирт, keeps masculine
+other	ссаный	adjective	-	adjective
+other	бозонный	adjective	-	adjective
+other	лептонный	adjective	-	adjective
+other	натурал	noun	gender=m,animate=1	person
+noun	бах	other	-	interjection (bang); the composer is Бах
+noun	пардо'н	other	-	interjection
+noun	му	other	-	interjection
+noun	ве'домо	other	-	predicative
+noun	мерси'	other	-	interjection
+noun	инфици'рованный	adjective	-	participle used as adjective
+noun	ква	other	-	interjection
+noun	м-м	other	-	interjection
+noun	грейпфру'товый	adjective	-	adjective
+adjective	повто'рно	other	-	adverb
+adjective	органи'чески	other	-	adverb
+adjective	герои'чески	other	-	adverb
+adjective	впряму'ю	other	-	adverb
+adjective	вы'нужденно	other	-	adverb
+adjective	ака'кий	noun	gender=m,animate=1	male given name
+adjective	фантасти'чески	other	-	adverb
+adjective	стратеги'чески	other	-	adverb
+other	те'та	noun	gender=f,animate=0	Greek letter name, declines like бета
+other	ляп	noun	gender=m,animate=0	masculine noun (blunder)
+other	ку'пля-прода'жа	noun	gender=f,animate=0	feminine compound noun
+other	материа'льно-техни'ческий	adjective	-	compound adjective
+other	вэ	noun	gender=n,animate=0	indeclinable letter name, neuter
+other	ворофили'я	noun	gender=f,animate=0	feminine noun
+other	дубль-вэ'	noun	gender=n,animate=0	indeclinable letter name, neuter
+other	брю'ки-галифе'	noun	gender=-,animate=0	plural-only like брюки
+other	пу'шка-га'убица	noun	gender=f,animate=0	compound, first part feminine
+other	говни'стость	noun	gender=f,animate=0	feminine noun
+other	деревору'бка	noun	gender=f,animate=0	feminine noun
+other	древое'ды	noun	gender=m,animate=1	plural of древоед (m), animals
+other	древотёрка	noun	gender=f,animate=0	feminine noun
+other	древпла'стики	noun	gender=m,animate=0	plural of древпластик (m)
+other	инти'м	noun	gender=m,animate=0	masculine noun
+other	крымча'нин	noun	gender=m,animate=1	person
+other	ливи'йский	adjective	-	adjective
+other	ми'на-лову'шка	noun	gender=f,animate=0	compound, first part feminine
+other	ме'сячные	noun	gender=-,animate=0	substantivised plural-only
+other	подпи'тывать	verb	aspect=impf	imperfective (perf подпитать)
+other	падо'нак	noun	gender=m,animate=1	person (slang)
+other	ваго'н-рестора'н	noun	gender=m,animate=0	masculine compound noun
+other	порноактёр	noun	gender=m,animate=1	person
+other	птах	noun	gender=m,animate=1	bird, animate
+other	пьянь	noun	gender=f,animate=1	feminine, refers to drunkards
+other	ради'стский	adjective	-	adjective
+other	дисбала'нс	noun	gender=m,animate=0	masculine noun
+other	отрисо'вка	noun	gender=f,animate=0	feminine noun
+other	ролево'й	adjective	-	adjective
+other	двуру'чка	noun	gender=f,animate=0	feminine noun
+other	зарука'вье	noun	gender=n,animate=0	neuter noun
+other	на'ручни	noun	gender=-,animate=0	used in plural only
+other	худру'к	noun	gender=m,animate=1	person (художественный руководитель)
+other	короткору'кий	adjective	-	adjective
+other	обезру'чить	verb	aspect=perf	perfective
+other	рулёжка	noun	gender=f,animate=0	feminine noun
+other	лафи'тник	noun	gender=m,animate=0	masculine noun
+other	сексапи'льный	adjective	-	adjective
+other	серва'к	noun	gender=m,animate=0	masculine noun
+other	сертифици'ровать	verb	aspect=both	biaspectual -ировать verb
+other	консона'нтный	adjective	-	adjective
+other	со'ня-полчо'к	noun	gender=f,animate=1	animal; first part соня is feminine
+other	спо'нсорский	adjective	-	adjective
+other	стека'ние	noun	gender=n,animate=0	verbal noun
+other	страши'лка	noun	gender=f,animate=0	feminine noun
+other	стро'ганый	adjective	-	participle used as adjective
+other	недостро'й	noun	gender=m,animate=0	masculine noun
+other	структури'ровать	verb	aspect=both	biaspectual -ировать verb
+other	тверитя'нин	noun	gender=m,animate=1	person
+other	те'лик	noun	gender=m,animate=0	masculine noun
+other	токи'ец	noun	gender=m,animate=1	person
+other	токи'йский	adjective	-	adjective
+other	тороида'льный	adjective	-	adjective
+other	рабо'тающий	adjective	-	participle used as adjective
+other	тупизна'	noun	gender=f,animate=0	feminine noun
+other	наты'льник	noun	gender=m,animate=0	masculine noun
+other	обзаты'ливать	verb	aspect=impf	imperfective
+other	оты'лить	verb	aspect=perf	perfective
+other	уплотнённый	adjective	-	participle used as adjective
+other	уча'стнический	adjective	-	adjective
+other	старофранцу'зский	adjective	-	adjective
+other	аш	noun	gender=n,animate=0	indeclinable letter name, neuter
+other	неповреждённый	adjective	-	participle used as adjective
+other	бесче'стие	noun	gender=n,animate=0	neuter noun
+other	щитова'я	noun	gender=f,animate=0	substantivised feminine (комната)
+other	антифаши'зм	noun	gender=m,animate=0	masculine noun
+other	апологе'тика	noun	gender=f,animate=0	feminine noun
+other	арабе'ск	noun	gender=m,animate=0	masculine noun
+other	пандеи'зм	noun	gender=m,animate=0	masculine noun
+other	деревообде'лочная	noun	gender=f,animate=0	substantivised feminine (мастерская)
+other	светодио'д	noun	gender=m,animate=0	masculine noun
+other	изоба'р	noun	gender=m,animate=0	masculine noun (nuclide; also variant of изобара)
+other	ара'бица	noun	gender=f,animate=0	feminine noun
+other	курси'ха	noun	gender=f,animate=1	female person
+other	патрули'рование	noun	gender=n,animate=0	verbal noun
+other	плева'льница	noun	gender=f,animate=0	feminine noun
+other	многоречи'стый	adjective	-	adjective
+other	сама'нный	adjective	-	adjective
+other	сикамо'р	noun	gender=m,animate=0	masculine noun
+other	да'бл-ю	noun	gender=n,animate=0	indeclinable letter name, neuter
+other	бля'дский	adjective	-	adjective
+other	североамерика'нский	adjective	-	adjective
+other	струга'ч	noun	gender=m,animate=1	person (worker with a струг)
+other	Татария	noun	gender=f,animate=0	place name
+other	Византи'я	noun	gender=f,animate=0	place name
+other	Вашингто'н	noun	gender=m,animate=0	city name
+other	ПМЖ	noun	gender=n,animate=0	abbreviation, место is neuter
+other	На'дя	noun	gender=f,animate=1	female given name
+other	Дже'к-Потроши'тель	noun	gender=m,animate=1	person's name
+other	Белосне'жка	noun	gender=f,animate=1	character name
+other	Со'фья	noun	gender=f,animate=1	female given name
+other	Кабарди'но-Балка'рия	noun	gender=f,animate=0	place name
+other	А'встро-Ве'нгрия	noun	gender=f,animate=0	place name
+noun	спра'ва	other	-	adverb (on the right), like сле́ва; filed as a noun (course review round 4)

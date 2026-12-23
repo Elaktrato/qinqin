@@ -1,0 +1,6 @@
+{
+  "entries": [
+    {"written": "кошка", "key": "ко́шка|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "ко́шка"}], "glosses": ["cat"]},
+    {"written": "молоко", "key": "молоко́|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "молоко́"}], "glosses": ["milk"]}
+  ]
+}

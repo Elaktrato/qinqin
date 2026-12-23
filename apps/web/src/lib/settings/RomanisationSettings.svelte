@@ -53,7 +53,7 @@
 </script>
 
 {#if workspace && types.length > 0}
-	<Section title={t(romajiOnly ? 'settings.romanisation.titleRomaji' : 'settings.romanisation.title')} level={4}>
+	<Section title={t(romajiOnly ? 'settings.romanisation.titleRomaji' : 'settings.romanisation.title')}>
 		<p class="note intro">{t(romajiOnly ? 'settings.romanisation.introRomaji' : 'settings.romanisation.intro')}</p>
 		{#each types as type (type)}
 			<fieldset class="type" data-romanisation={type}>

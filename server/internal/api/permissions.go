@@ -25,33 +25,32 @@ import (
 //     handler reads the body. keys.json lists the same routes (tested).
 //   - Parts of routes call requirePermission (or permitted) themselves: a
 //     workspace's interfaceLanguage, the appearance row, and every AI call
-//     (runAI, SpeakerFor), so an AI route missing from the table still
-//     cannot reach the provider.
+//     (runAI and the speech handler through aiSource: aiOwnKey for the
+//     person's own key, aiServerKey for the server's, #342).
 
 // gatedRoutes maps each wholly gated route pattern to its key.
 var gatedRoutes = map[string]permissions.Key{
 	"POST /api/library/upload": permissions.UploadTexts,
 	"POST /api/library/import": permissions.UploadTexts,
+	// News feeds read web pages as the URL import does.
+	"POST /api/library/feeds/read":   permissions.UploadTexts,
+	"POST /api/library/feeds/import": permissions.UploadTexts,
+	// A story from the due words becomes a book as an upload does.
+	"POST /api/reader/story": permissions.UploadTexts,
+	// Automatic subtitles become a video text through the import.
+	"POST /api/hearing/subtitles": permissions.UploadTexts,
 
 	"POST /api/account/dictionaries":       permissions.ImportDictionaries,
 	"POST /api/account/dictionaries/check": permissions.ImportDictionaries,
 
 	"POST /api/shared-decks": permissions.PublishDecks,
 
-	"PUT /api/ai/keys/{provider}":                                  permissions.AIOwnKey,
-	"POST /api/ai/keys/{provider}/test":                            permissions.AIOwnKey,
-	"PUT /api/ai/active":                                           permissions.AIOwnKey,
-	"POST /api/ai/speech":                                          permissions.AIOwnKey,
-	"POST /api/entries/{id}/examples":                              permissions.AIOwnKey,
-	"POST /api/entries/{id}/sentences/{sentenceId}/translation/ai": permissions.AIOwnKey,
-	"POST /api/journal/review":                                     permissions.AIOwnKey,
-	"POST /api/journal/suggestions":                                permissions.AIOwnKey,
-	"POST /api/journal/conversations/{id}/turn":                    permissions.AIOwnKey,
-	"POST /api/journal/entries/{id}/followups/ask":                 permissions.AIOwnKey,
-	"POST /api/journal/conversations/{id}/followups/ask":           permissions.AIOwnKey,
-	"POST /api/translation/prompts/ai":                             permissions.AIOwnKey,
-	"POST /api/translation/exercises":                              permissions.AIOwnKey,
-	"POST /api/translation/exercises/{id}/followups/ask":           permissions.AIOwnKey,
+	"PUT /api/ai/keys/{provider}":       permissions.AIOwnKey,
+	"POST /api/ai/keys/{provider}/test": permissions.AIOwnKey,
+	"PUT /api/ai/active":                permissions.AIOwnKey,
+	// The AI calls themselves are gated in runAI and the speech handler,
+	// not here: a person may send them with the server's key instead
+	// (aiServerKey, #342; aiSource).
 
 	// Group challenges (#334): every route but the group admins' switch.
 	"GET /api/challenges":              permissions.Social,
@@ -61,6 +60,11 @@ var gatedRoutes = map[string]permissions.Key{
 	"PUT /api/challenges/{id}/me":      permissions.Social,
 	"DELETE /api/challenges/{id}/me":   permissions.Social,
 	"POST /api/challenges/{id}/seen":   permissions.Social,
+	// The weekly group board.
+	"GET /api/groups/{id}/board":    permissions.Social,
+	"PUT /api/groups/{id}/board/me": permissions.Social,
+	// The Community achievements.
+	"GET /api/milestones/community": permissions.Social,
 
 	// Friends (#236): every route; the server default is the administrator's switch.
 	"GET /api/friends":                      permissions.Social,
@@ -160,19 +164,6 @@ func (s *server) requirePermission(w http.ResponseWriter, r *http.Request, u *mo
 		return false
 	}
 	return true
-}
-
-// permissionError is permitted for a call chain: an *errPermissionDenied
-// when u may not use k.
-func (s *server) permissionError(ctx context.Context, userID int64, k permissions.Key) error {
-	d, err := permissions.AllowedUser(ctx, s.db, userID, k)
-	if err != nil {
-		return err
-	}
-	if !d.Allowed {
-		return &errPermissionDenied{key: k}
-	}
-	return nil
 }
 
 // gatePermission wraps a wholly gated route: a caller with a full session
@@ -334,7 +325,9 @@ func (s *server) adminGroupID(w http.ResponseWriter, r *http.Request) (int64, bo
 	return id, true
 }
 
-// handleAdminGetGroupPermissions serves GET /api/admin/groups/{id}/permissions.
+// handleAdminGetGroupPermissions serves GET /api/admin/groups/{id}/permissions: the group's
+// permission settings, each key with its value, whether a group admin narrowed it, the server
+// default and the effective grant.
 func (s *adminAPI) handleAdminGetGroupPermissions(w http.ResponseWriter, r *http.Request) {
 	id, ok := s.adminGroupID(w, r)
 	if !ok {

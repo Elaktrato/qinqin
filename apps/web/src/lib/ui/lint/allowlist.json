@@ -4,49 +4,91 @@
 		"file": "lib/components/Flag.svelte",
 		"text": "#de2910",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#ffde00",
 		"count": 2,
-		"reason": "A national flag's own colours (China, Japan, Spain): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#ffffff",
-		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain): content, not interface; the same in every theme."
+		"count": 2,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#bc002d",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#000",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#aa151b",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
 		"file": "lib/components/Flag.svelte",
 		"text": "#f1bf00",
 		"count": 1,
-		"reason": "A national flag's own colours (China, Japan, Spain): content, not interface; the same in every theme."
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#000000",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#dd0000",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#ffce00",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#da291c",
+		"count": 2,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#046a38",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/components/Flag.svelte",
+		"text": "#ffe900",
+		"count": 1,
+		"reason": "A national flag's own colours (China, Japan, Spain, Germany, Portugal): content, not interface; the same in every theme."
 	},
 	{
 		"rule": "colour",
@@ -216,5 +258,26 @@
 		"text": "border-top: 2px dashed transparent",
 		"count": 1,
 		"reason": "The pitch-accent line over the kana (#281) is the drawing itself, not a box edge: a 2px line over the high morae, the drop hook and the dashed particle slot; a 1px hairline is too faint to read as the pitch line over 20px kana."
+	},
+	{
+		"rule": "border",
+		"file": "lib/features/practice/hearPitch/HearPitchQuestion.svelte",
+		"text": "border-top: 2px solid transparent",
+		"count": 1,
+		"reason": "The hear-the-pitch choices (contract 211) draw each pattern as the pitch-accent lines do (#281): the 2px line over the high morae, the drop hook and the dashed particle slot are the drawing itself, not a box edge."
+	},
+	{
+		"rule": "border",
+		"file": "lib/features/practice/hearPitch/HearPitchQuestion.svelte",
+		"text": "border-inline-end: 2px solid currentColor",
+		"count": 1,
+		"reason": "The hear-the-pitch choices (contract 211) draw each pattern as the pitch-accent lines do (#281): the 2px line over the high morae, the drop hook and the dashed particle slot are the drawing itself, not a box edge."
+	},
+	{
+		"rule": "border",
+		"file": "lib/features/practice/hearPitch/HearPitchQuestion.svelte",
+		"text": "border-top: 2px dashed transparent",
+		"count": 1,
+		"reason": "The hear-the-pitch choices (contract 211) draw each pattern as the pitch-accent lines do (#281): the 2px line over the high morae, the drop hook and the dashed particle slot are the drawing itself, not a box edge."
 	}
 ]

@@ -26,8 +26,17 @@ Fixtures:
   `apps/web/src/lib/packages/lemmaRules.contract.test.ts`, the Reader popup's offline match, #455).
 - `segment.json` — a small lexicon and texts with the tokens the server must produce (boundaries, lemma,
   reason chain, first entry).
+- `forms.json` — form index packs ("Form index packs" below): the limits, the key a form is stored and looked up by,
+  the labels of grammemes, whole `forms-tsv` files a reader accepts or refuses, and lookups through one index.
+- `pt-forms.json` — European Portuguese (#741, "Portuguese grammemes" and "Portuguese clitics" below): the labels of
+  the Portuguese grammemes, `forms-tsv` files of language `pt`, lookups through a Portuguese index with the clitic rule
+  table `plugins/data/pt-lemma/rules.json` in effect, the forms that differ from a word only in their marks
+  (`others`), and the work and candidates of that table on clitic words (`budget`, run by the Go and the web engine).
 
-Go: `server/internal/lemma/contract_test.go`, `server/internal/lemma/budget_test.go`, `server/internal/segment/contract_lemma_test.go`.
+Go: `server/internal/lemma/contract_test.go`, `server/internal/lemma/budget_test.go`, `server/internal/segment/contract_lemma_test.go`,
+`server/internal/lemmaforms/contract_test.go`, `server/internal/lookup/forms_contract_test.go`; Portuguese:
+`server/internal/lemmaforms/pt_contract_test.go`, `server/internal/lookup/pt_contract_test.go`,
+`server/internal/lemma/pt_budget_test.go`; web: `apps/web/src/lib/offline/lemma.test.ts` (the `budget` cases).
 
 ## Table format (`format: 2`)
 
@@ -154,10 +163,55 @@ written forms only. Two rules outside the table stay with the language code (the
 display, not lemmatization): which letters can start a word (Latin letters never in zh/ja) and that a
 Japanese form match shows the matched written form as the headword.
 
+## Alphabetic languages (word mode)
+
+Text in an alphabet that writes spaces between inflected words — a letter of the Latin, Greek or Cyrillic script —
+is read **a whole word at a time** in every language but Chinese and Japanese (`server/internal/lookup/words.go`;
+German is the first, with the `de-lemma` table). Han, kana and Hangul keep the prefix rules above.
+
+- **The word** around an offset: the run of letters and combining marks holding it, a hyphen (`-`, U+2011) between
+  two of them included (`E-Mail-Adresse`); at most **48** code points (`MaxWordRunes`, the web's `LOOKUP_WORD`). A
+  lookup at any offset of the word answers for the word, so the web sends the word and the offset in it.
+- **A whole match**: the prefixes of the word from its start are probed longest first, each as written, then in
+  lower case, then capitalised (`Der` → `der`, `ZIMMER` → `Zimmer`), each spelling followed by its deinflections. The
+  word matches only by a probe of its full length — never `Kinder` inside `Kindergarten`. A spelling other than the
+  written one ranks after the written one right after the matched length (`Essen` the noun before `essen`).
+- **A compound**: a word of at most **32** code points (`MaxCoverRunes`) that matches nothing whole is read as the
+  fewest parts of at least **3** code points (`MinPartRunes`), each a whole match of its text (so a part's
+  deinflection drops a linking element: `Hunde|hütte` → `Hund`, `Hütte`; `Arbeits|zimmer` → `Arbeit`), hyphens between
+  parts skipped; on a tie the longer first part. A word the parts do not cover (`beinahe`: `Bein` + `ahe`) stays
+  unmatched. A lookup answers the part under its offset; segmentation (`/api/segment`) gives each part as a token.
+- **Bounds**: as for any window above; the probes of a word are one window. Segmentation prefetches whole words
+  only; a compound's parts are read when a word matches nothing whole.
+- **No compounds** (#735, #741): in a language whose profile reads no compounds (`languages/profiles.json`
+  `compounds: false`, Portuguese) only a whole match counts, so only the whole word is probed (as written, in lower
+  case, capitalised, each with its deinflections): no work goes to its prefixes.
+
+## Separable verbs
+
+In a German main clause a separable verb leaves its particle at the end of the clause: "Er **steht** um sieben
+**auf**" is `aufstehen`, "Ich **mache** die Tür **zu**" is `zumachen` (`server/internal/lookup/separable.go`).
+
+- **The particles**: a profile's `separableParticles` (`languages/profiles.json`; German only, empty elsewhere).
+- **The clause**: in word mode a lookup of such a language sends the clause around the word, not the word alone
+  (`lookupWindow.ts`, at most **200** code points, `LOOKUP_CLAUSE`; a longer clause sends the word). The clause ends at
+  sentence or clause punctuation, a bracket, a quotation mark, a line break or a joining conjunction (`und`, `oder`,
+  `aber`, `dass`, `weil`, `wenn`, ...), and is read at most **16** words (`MaxClauseWords`) on each side of the word.
+- **A verb**: when the clause's last word is a particle, a lookup of a lower-case word before it also looks up the
+  particle written before the word (`steht` → `aufsteht`, a form of `aufstehen`) and before each verb the word
+  deinflects to; a result whose headword starts with the particle counts.
+- **The particle**: a lookup of the clause's last word, when it is a particle, tries the clause's first **8** words
+  (`maxSeparableVerbs`) in order the same way, and answers with the first that makes a verb.
+- **The answer**: those results come first, matched on the word looked up, with the reason `separable verb` after the
+  verb's own reasons; the plain results follow. A capitalised word that does not start the clause (a noun) is not read
+  as a verb, and a capitalised headword (the noun `Aufstand`) is never the answer.
+
 ## Ranking keys and the boundary rule
 
-Lookup ranks entries (`server/internal/lookup/rank.go`, keys in order): matched length; **expression
-yields**; frequency; primary; **kana fit**; chain length; exact matches; dictionary order; entry score;
+Lookup ranks entries (`server/internal/lookup/rank.go`, keys in order): matched length; **parts last** (#741: an
+entry that is a part of the matched word, not its dictionary form — a contraction's part, a clitic pronoun — ranks after
+every same-length entry that is not, and is no result when no such entry matched: "Portuguese clitics"); **expression
+yields**; **variant yields** (#835, "Form index packs"); frequency; primary; **kana fit**; chain length; exact matches; dictionary order; entry score;
 headword. The two keys from this item, language-neutral and parameterised by `hints`:
 
 - **Expression yields**: an exact match (empty chain) of an entry without written forms whose every sense
@@ -261,6 +315,212 @@ A table also ships as a data pack: manifest `type: lemma-rules`, `format: rules-
   never after an uninstall.
 - **Credits:** `GET /api/lemma-packs` (public) lists `{packId, name, version, language, license, attribution,
   notice}` of every live pack by pack id.
+
+## Form index packs (`lemma-forms`, #716)
+
+Suffix rules cannot lemmatise Russian (stress shifts, vowel alternations, suppletion: шёл → идти, лучше → хороший,
+детей → ребёнок). A **form index** lists every inflected form with its lemma instead; the server keeps it in SQLite
+and reads it per lookup (only the set of languages with an index is held in memory). Owner code:
+`server/internal/lemmaforms` (reader, store, labels), `server/internal/lookup/forms.go` (probes).
+
+**Pack.** Manifest `type: lemma-forms`, `format: forms-tsv`, `language` (one), and `forms.tsv.gz` (read first) or
+`forms.tsv`. No data package: the web app and the add-on read the server's lookups. Several packs of one language
+may be live; their rows are read together, pack by pack id.
+
+**File.** UTF-8, one line per form ending in a newline (no carriage return, no empty line, no header), fields
+separated by tabs:
+
+| Field | Rule |
+| --- | --- |
+| form | the inflected form as written: 1–48 code points, NFC, letters and combining marks, a hyphen only between two of them; in a language whose profile folds stress (Russian), no stress mark |
+| lemma | the dictionary form as the language's dictionaries write the word (ё kept; a proper name with its capital): the same rule |
+| part of speech | the lemma's, in the vocabulary of the language's dictionaries (`ru-words`: `noun`, `verb`, `adjective`, `other`): 1–32 of `a-z`, `0-9`, `-` |
+| grammemes | the **form's** grammemes, comma-separated, possibly none: at most 16, each 1–16 of `A-Z`, `a-z`, `0-9`, `-`, none twice. Russian packs use OpenCorpora's names: the form's own part of speech (`NOUN`, `VERB`, `INFN`, `PRTF`, `ADJS`, `COMP` …) first, then the others in any order; grammemes of the word (a noun's gender, animacy, aspect) are left out |
+| stressed form (optional) | the form with its stress marks (U+0301), NFC, at most 96 code points; stripping the marks (`languages/stress.json`) gives exactly the form. Left out when the source gives none |
+
+A repeated line is stored once. **Limits** (a file over any of them is refused as a whole): 512 MiB uncompressed,
+1,024 bytes a line, 8,000,000 lines, 1,000,000 distinct (lemma, part of speech) pairs, 4,096 distinct grammeme lists.
+A line that breaks a rule refuses the whole pack (the error names the line); nothing of it is stored.
+
+**Key.** A form is stored and looked up by its key: NFC, lower case, then the language's folding
+(`languages/profiles.json` `folding`: Russian strips stress marks and writes ё as е). So Стали, СТАЛИ and стали share
+a key, еще finds ещё, and кни́гами (a stressed text) finds книгами.
+
+**Lookup.** In a language with a live index, a **word-mode** window (the word from the offset to its end,
+"Alphabetic languages" above) is also looked up by its key; only the whole window, never a shorter prefix (a word
+the index does not know is not cut into forms of other words). The key's rows give at most **16** (lemma, part of
+speech) pairs, in pack id order and then the order the pack's file first names each; each pair becomes one probe of
+the window's full length, after the window's own probes, unless the lemma is one of the window's own spellings (the
+word as written, in lower case or capitalised: the exact probes find it). Each such probe costs 16 units of the
+request budget (`ProbeCost`, like a deinflected form) and counts against the window's 128 probes; once either is
+spent the rest are dropped.
+
+- **Part of speech:** a probe matches an entry only when a sense of the entry has the probe's part of speech, or when
+  no sense of the entry has any (a dictionary without parts of speech): стали finds the verb стать, not the noun
+  стать.
+- **Folded:** the probe is folded (it ranks after a same-length match as written, "Ranking keys") unless one of the
+  lemma's forms under the key equals the window as written with its stress marks stripped. Only those forms are
+  named then: все gives весь (nominative plural) before всё, which е for ё reached.
+- **Reasons:** an inflected match has one reason naming its forms: each form's grammemes as words — the kind of form
+  (`INFN` infinitive, `PRTF` participle, `PRTS` short participle, `GRND` adverbial participle, `ADJS` short form,
+  `COMP` comparative, `Supr` superlative), tense (`pres`, `past`, `futr`), `impr` imperative, voice (`actv`, `pssv`),
+  person (`1per` 1st person …), case (`nomn` nominative, `gent` genitive, `gen2` partitive, `datv` dative, `accs`
+  accusative, `ablt` instrumental, `loct` prepositional, `loc2` locative, `voct` vocative), gender (`masc`, `femn`,
+  `neut`), number (`sing`, `plur`), in that order; "inflected form" when none is named — distinct labels in file order
+  joined by " / ", at most 3 and then " / …". A match whose forms include the lemma itself (ещё for еще) has no reason:
+  it is the word, spelled another way. The chain length of an inflected match is 1.
+- **Ambiguous forms** list every lemma (стали: сталь, стать); the usual ranking orders them (frequency first, then
+  the headword).
+- **Variant yields** (#835): an exact match (no reason, not a part) of an entry with no meaning of its own, every gloss
+  of every sense only pointing at another word as one of its spellings or forms (`lexicon.VariantOnly`), is flagged
+  when a same-length match of the index has an entry that is no part and has a meaning of its own. A flagged match
+  ranks after **every** same-length candidate without the flag (the index's words and any other match), whatever the
+  later keys say: acabo, "(Brazil) nonstandard form of acabado", comes after acabar, whose present 1st person singular
+  it is. An entry with a meaning of its own keeps its place (como: how, then comer). The dictionary search does the
+  same (`dictionary/README.md`). A pointer gloss (`lexicon.VariantPointer`), once the label notes at its start are
+  taken off, is:
+  - up to four qualifier words, each from a fixed list: English `alternative`, `alternate`, `variant`, `obsolete`,
+    `archaic`, `dated`, `old`, `older`, `former`, `earlier`, `nonstandard`, `non-standard`, `standard`, `superseded`,
+    `deprecated`, `pre-reform`, `pre-1990`, `prescribed`, `proscribed`, `rare`, `uncommon`, `informal`,
+    `colloquial`, `eye`, `dialect`, `dialectal`, `misspelt`, `misspelled`, `letter-case`, `pronunciation`,
+    `spelling`, `euphemistic`, `abbreviated`, `contracted`, `Brazilian`, `Brazil`, `European`, `Portuguese`,
+    `Portugal`; German `alte`, `veraltete`, `frühere`, `seltene`, `ältere` (each also ending in `-n`), `nicht`,
+    `mehr`, `gültige`, `gültigen`, `falsche`, `umgangssprachliche`, `brasilianische`, `europäische`,
+    `portugiesische`; compared without case;
+  - a head: `form`, `spelling`, `variant` or `misspelling` with `of`; German `Schreibweise`, `Schreibung`, `Form`,
+    `Variante` or `Nebenform` with `von`, `zu` or `für`. Only `misspelling` and `Nebenform` stand without a
+    qualifier;
+  - then the word, which does not begin with an article (`the`, `a`, `an`, `one`, `der`, `die`, `das`, `den`, `dem`,
+    `des`, `ein`, `eine`, `einer`, `eines`, `einem`, `einen`).
+
+  So "alternative form of louro", "(Brazil) nonstandard form of acabado", "European Portuguese standard spelling of
+  econômico", "misspelling of companhia", "veraltete Schreibweise von ação" and "Nebenform von louro" point; "form of
+  payment", "polite form of address", "musical form of the Baroque", "regional variant of the game" and "in Form von
+  Geld" are meanings.
+- **Stressed forms** (#719): an inflected match carries `stressed`, the stressed spellings of the forms it named
+  (their fifth column, rows without one left out, and only those that spell the window as written, its case aside:
+  `languages/stress.json` apply), written in the window's case, one per distinct spelling in file order, each with
+  the reason of its forms (ру́ки "nominative plural / accusative plural", руки́ "genitive singular"). Absent when
+  none: an exact match's stress is its entry's reading. The segmenter's `reading` reads them (`segment/README.md`,
+  "Stress").
+
+`/api/lookup`, `/api/segment/at` and `/api/segment` serve a language with a live form index (as they serve one with a
+code pack or a rule table); the add-on's lookups are `/api/lookup`. A segmentation token's `lemma` is its first entry's
+lemma and its `reason` the reason above.
+
+### Portuguese grammemes (#741)
+
+`pt-forms` (`server/tools/portuguesepacks`, from pt-words' tables and English Wiktionary's pages of inflected forms)
+writes the form's part of speech first (`VERB`, `NOUN`, `ADJ`; none for a determiner's or a pronoun's form), then:
+tense `pres`, `pret` (preterite), `imperf` (imperfect), `plupf` (pluperfect), `futr`, `cond` (conditional); mood `subj`,
+`impr` and `neg` (the negative imperative: `neg,impr`); person and number as Russian (`1per` … `3per`, `sing`, `plur`);
+`masc`, `femn`; the kinds of form `PINF` (personal infinitive), `GER` (gerund), `PCP` (past participle, with its gender
+and number: the builder writes falada, falados, faladas from falado), `COMP`, `Supr`, `dimin` (diminutive), `augm`
+(augmentative), and `CNTR`, a **part of a contraction** (`do de preposition CNTR`, `do o article CNTR`: the lemma is a
+part of the form, not its dictionary form). The builder reads a part as the preposition only if it is one; when the
+first part is a pronoun (mo: me + o; lho: lhe + o) every part is its pronoun; a later part is the article (o of do, um
+of num) only after a preposition, else its pronoun or determiner (ele of dele); Wiktionary's per and lo of pelo (per +
+lo) are read as por and o. Labels: `pres` present, `pret` preterite, `imperf` imperfect, `plupf`
+pluperfect, `futr` future, `cond` conditional, `subj` subjunctive, `neg` negative, `impr` imperative, `PINF` personal
+infinitive, `GER` gerund, `PCP` past participle, `dimin` diminutive, `augm` augmentative, `CNTR` part of a contraction,
+in the groups above (kind, tense, mood, …): "present subjunctive 1st person plural", "negative imperative 2nd person
+singular", "past participle feminine plural". A Portuguese form keeps its marks in the key (pôde and pode are two keys;
+the profile folds no stress and no ё).
+
+**Parts.** A lemma all of whose forms under a key carry `CNTR` is a *part* probe: it ranks after the word's own entries
+("parts last"), and only with one of them (do: the contraction do, then de and o).
+
+**Others** (typed answers, `cards/typed-answers.json`). In a language whose profile folds diacritics each row also
+keeps the form's fold (lower case without accents, tilde or cedilla: `lang.FormFold`, migration 143). `lemmaforms.Others`
+lists a word's forms that differ from it only in their marks (prática: pratica of praticar), never the word itself,
+each (form, lemma, part of speech) once, in pack and file order, at most 32. `GET /api/lemma-forms/others?lang=&q=`
+answers, as other words a typed answer could hit, every other form of q's own word (mantém for mantêm) and the forms
+of a word among the **5,000** most frequent of a frequency pack whose lemma counts leave out the forms that are another
+word's form without its marks (historia counted for história, not for historiar: a *decontaminated* pack, listed in
+`api.OthersFrequencyPacks`: `pt-frequency` since #812; the teachers' verdict on a pair ranked 2,000 to 8,000,
+`server/internal/lemmaforms/reviewed-pt.tsv`, stands over the rank), and whether q itself is a form of the index (`known`: pedia, for pedi-a typed
+without its hyphen).
+
+### Portuguese clitics (#741)
+
+The object pronouns of European Portuguese lean on the verb with hyphens: enclisis (chama-se, diz-me, comprei-o), the
+-lo/-la forms after a verb form that loses its r, s or z (amá-lo, fê-lo, pu-los; -ns and -ões lose their s: tem-lo,
+põe-lo), the -no/-na forms after a nasal (dão-no, fazem-na), the first person plural's s dropped before nos (amamo-nos)
+and mesoclisis (dar-lhe-ei, amá-lo-ia, with two pronouns dir-se-lhe-ia, dar-no-lo-á). The **rule table of the
+`pt-lemma` pack** (`plugins/data/pt-lemma/rules.json`, written by `go run ./tools/portuguesepacks clitic-rules` from
+`server/tools/portuguesepacks/clitics.go`; CC BY 4.0) takes such a word back to the verb form, and leads the pre-1990
+hei-de, hás-de, há-de, heis-de, hão-de to the form of haver (reason "haver de (older spelling)"). Classes: `v` (tag
+`verb`); `vn`, the same tag, for o, a, os, as written after a nasal, so that dão-nos keeps both readings (nos "us" and
+os "them"; the engine keeps one candidate per form and class); `m`, an intermediate future or conditional with one of
+two inner pronouns taken off, read only by the mesoclisis rules. `maxDepth` 2. Every rule's `from` holds a hyphen (a word
+without one is never rewritten, and a hyphenated entry such as guarda-chuva matches whole first).
+
+**Reasons** name the pronoun first, then how it is written and where: `pronoun se`, `pronoun mo (me + o)`, `pronoun lho
+(lhe/lhes + o)`, `pronoun o (written lo)`, `pronoun o (written no)`, `pronoun lhe (inside the verb)`, `pronoun o (written
+lo, inside the verb)`.
+
+- **Through the index.** In a language with a rule table and a live form index, a rule's candidate of the whole word
+  (chama, darei, fez) is also looked up by its key: each lemma the index gives it whose part of speech the candidate's
+  class admits is a probe of the whole word, with the rule chain and then the form's reason (chama-se → chamar [pronoun
+  se, present 3rd person singular / imperative 2nd person singular]; fê-lo → fazer [pronoun o (written lo), preterite
+  3rd person singular]); a lemma that is the candidate itself adds nothing (fazê-lo: fazer is found as written). Each
+  probe costs 16 units and counts against the 128 probes, like any index probe.
+- **The pronouns.** The profile's `clitics` (`languages/profiles.json`) list the pronouns a rule can name, with the part
+  of speech of their entries (se, lhe, o, nos: `pronoun`; mo, lho: `contraction`). A rule's reason names the first of
+  its words that the profile lists (`pronoun o (written lo)` names o). For every candidate of the whole word of a
+  dictionary class (not `m`), the longest chains first, each pronoun its rules named becomes a **part** probe of the
+  whole word, in the order the pronouns stand in the word (the rule applied first took off the last: dá-no-lo gives nos,
+  then o), each once, held to that part of speech, with the reason `attached pronoun`: the popup shows the verb, then
+  the pronouns. A pronoun alone is no result (a word whose verb is unknown stays unmatched).
+- **Parts in order.** Part entries rank after the word's own and among themselves in the order of their probes (de
+  before o for do; nos before o for dá-no-lo).
+- **Segmentation** gives the whole word as one token whose lemma is the verb's.
+- **Bound.** The table has 672 rules; a word of the fixture costs at most 1,408 units (amamo-nos) and gives at most 3
+  candidates (`pt-forms.json` `budget`).
+- **Reflexive senses first** (#752). A verb read with the pronoun se joined to it (a reason `pronoun se` or `pronoun se
+  (inside the verb)`: chama-se, chamar-se-á) lists, within each dictionary, the senses labelled reflexive or pronominal
+  first (a tag, or a first gloss starting with such a label in parentheses: "(pronominal, transitive) to be called";
+  German Wiktionary's "reflexiv"), the others after them in their order. Another pronoun (chama-me) changes nothing.
+
+### Older Portuguese spellings (#752)
+
+Most Portuguese books on Project Gutenberg predate the 1911, 1945 or 1990 reforms. A word no entry matches whole, in a
+language whose profile folds `ao1990`, is looked up (server, word mode, before any compound reading) by the spellings
+it may stand for (`lang.OlderSpellings`, at most 8): ph and rh written f and r, th written t in a word of at least
+five letters, y written i before a consonant, and a doubled b, d, f, g, l, m, n, p or t written once, each letter
+keeping its case (pharmacia → farmacia, Estylo → Estilo, elle → ele; rr, ss and cc stay; the English the, them, pay,
+boy are left alone); then the current spellings of the word and of that spelling (`CurrentSpellings`: acção → ação).
+The first of them an entry matches whole wins (reason `older spelling`); else the headwords and inflected forms (form
+index) whose search key (`FormFold`) is the word's (reason `other accents`: êle → ele, lirio → lírio) or one of those
+spellings' (reason `older spelling`: farmacia → farmácia, pharmacias → farmácias), at most 4 each. Its results span
+the word as written (`matched` is the word) and their reasons start with that reason. It applies to every Portuguese
+text, not only old books. A word that matches as written is never rewritten (pacto stays pacto, never pato); one that
+matches none stays unmatched, and so does a word capitalised inside a sentence (a letter, digit, comma or semicolon
+before it on its line: a name such as Thomas); only a segmentation sees the text before a word, so a lookup the
+learner points at (which sends the word alone) reads it. Each lookup or search-key query tried costs `ProbeCost` of the request budget (none
+once it is spent), and a request's cache keeps each word's answer, so a word met again costs nothing; a request reads at most 256
+distinct words this way (`MaxOlderWords`), the others staying unmatched. Segmentation
+reads the same.
+
+### Older Russian spellings
+
+Most Russian books on Project Gutenberg were printed before the 1918 reform. In a language whose profile folds
+`pre1918` (Russian), a word no entry matches whole is looked up the same way (`lookup.Parts`, after the word as
+written, before any compound reading) by today's spellings it may stand for (`lang.OlderSpellings`, at most 8, each
+letter keeping its case): first the word with ѣ, і, ѳ, ѵ written е, и, ф, и (a Latin i in a Cyrillic word, as some
+digitised books print it, written и) and a ъ at its end or before a hyphen dropped (хлѣбъ → хлеб, Россія → Россия,
+каѳедра → кафедра, какъ-то → как-то); онѣ, однѣ (and their forms) and ея, нея as они, одни, её, неё; then that
+spelling with (after at least two letters, and in a capitalised word, even at a sentence's start, only when it had one of those letters: саго and Живаго stay) the ending -аго written -ого then -его (новаго → нового, хорошаго → хорошего), -яго -его, -ыя -ые and,
+only when the word had one of those letters, -ия -ие (синія → синие; здания stays), and with the з of a prefix (at the
+start or after не) written с: без, обез, чрез, через before any voiceless consonant (безполезный → бесполезный,
+обезпеченіе → обеспечение), and every зс anywhere in the word as сс (воз, вз, из, низ, раз, роз kept з only before с: разсказъ → рассказ, предразсудокъ → предрассудок; возка stays), each and
+both. The first an entry or the form index (`ru-forms`) matches whole wins, with reason `older spelling`; Russian has
+no search keys, so no `other accents` and no key queries. The results span the word as written. A capitalised word
+inside a sentence is read only when it has one of those letters (ѣ, і, ѳ, ѵ, a final ъ, a Latin i: Россія, Петръ),
+since one without may be a name; the same budget, cache and cap as Portuguese apply. A word with ї, є, ґ or ў (Ukrainian or Belarusian:
+Київ) gets none; one with only і may still be read as Russian. Dictionary search reads them too, as a last written
+tier when nothing else was found (`lang.PreReformSearchSpellings`, `offline/README.md`, Device search): there the
+query is also tried in lower case, so a capitalised query without an older letter (Новаго) is read too.
 
 ## Android notes
 

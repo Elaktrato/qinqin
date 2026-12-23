@@ -251,7 +251,8 @@ func Apply(e lexicon.Entry, list []Correction) (out lexicon.Entry, applied []App
 			p := c.Patch.Sense
 			if p.Ord < 0 {
 				at := lastOf(out.Senses, p.DictionaryID)
-				s := lexicon.Sense{DictionaryID: p.DictionaryID, Ord: out.Senses[at].Ord + 1, POS: nonNil(p.POS), Glosses: nonNil(p.Glosses)}
+				s := lexicon.Sense{DictionaryID: p.DictionaryID, Ord: out.Senses[at].Ord + 1, POS: nonNil(p.POS), Glosses: nonNil(p.Glosses),
+					GlossLanguage: out.Senses[at].GlossLanguage}
 				out.Senses = slices.Insert(out.Senses, at+1, s)
 				for i := range applied {
 					if applied[i].SenseIndex > at {

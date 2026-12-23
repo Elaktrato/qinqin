@@ -5,6 +5,7 @@
 import type { CatalogueRow } from '../api/packages';
 import { readZip, zipMember, ZipError } from './zip';
 
+/** A downloaded package failed a verification step; nothing of it may be used. */
 export class PackageCheckError extends Error {}
 
 export interface PackageManifest {
@@ -25,6 +26,7 @@ export interface CheckedPackage {
 	files: Map<string, Uint8Array>;
 }
 
+/** The SHA-256 of the bytes as lower-case hex. */
 export async function sha256Hex(bytes: Uint8Array): Promise<string> {
 	const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes as BufferSource));
 	let hex = '';
@@ -54,6 +56,10 @@ function isManifest(raw: unknown): raw is PackageManifest {
 	);
 }
 
+/**
+ * Verifies a downloaded package against its catalogue row and this server, in the contract's order; throws
+ * PackageCheckError at the first failure.
+ */
 export async function checkPackage(
 	bytes: Uint8Array,
 	row: Pick<CatalogueRow, 'id' | 'revision' | 'contentHash' | 'sha256'>,

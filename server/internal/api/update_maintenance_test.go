@@ -87,21 +87,26 @@ func TestUpdateSettlesAtStartWithoutARequest(t *testing.T) {
 	ts2 := httptest.NewServer(api.New(e.db, e.data, nil, api.WithBuild(api.Build{Version: "0.7.0"}),
 		api.WithStageSweeper(ctx, time.Hour), api.WithBackgroundGroup(&jobs)))
 	t.Cleanup(func() { cancel(); jobs.Wait(); ts2.Close() })
+	// The settle switches maintenance off, then records it on the attempt:
+	// wait for the attempt's record, the later of the two writes.
+	var state, maint string
 	for tries := 0; ; tries++ {
-		var active int
-		if err := e.db.QueryRow(`SELECT active FROM maintenance_state WHERE id = 1`).Scan(&active); err != nil {
+		if err := e.db.QueryRow(`SELECT state, maintenance FROM update_attempts ORDER BY id DESC LIMIT 1`).Scan(&state, &maint); err != nil {
 			t.Fatal(err)
 		}
-		if active == 0 {
+		if maint != "on" {
 			break
 		}
 		if tries == 500 {
-			t.Fatal("maintenance still on after the new version started")
+			t.Fatal("the attempt still holds maintenance after the new version started")
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
-	var state, maint string
-	if err := e.db.QueryRow(`SELECT state, maintenance FROM update_attempts ORDER BY id DESC LIMIT 1`).Scan(&state, &maint); err != nil || state != "completed" || maint != "ended" {
-		t.Errorf("attempt %s/%s (%v)", state, maint, err)
+	if state != "completed" || maint != "ended" {
+		t.Errorf("attempt %s/%s", state, maint)
+	}
+	var active int
+	if err := e.db.QueryRow(`SELECT active FROM maintenance_state WHERE id = 1`).Scan(&active); err != nil || active != 0 {
+		t.Errorf("maintenance active = %d (%v), want off after the new version started", active, err)
 	}
 }

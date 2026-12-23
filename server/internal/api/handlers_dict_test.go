@@ -203,6 +203,8 @@ func TestDictionaryRoutes(t *testing.T) {
 	}
 	var installed dictionaryBody
 	decodeJSON(t, resp, &installed)
+	// The install is audited (#583): the administrator, the pack's type and id.
+	wantAudit(t, sqlDB, "pack_installed", auditRow{Actor: "admin", Detail: `{"kind":"dictionary","packId":"mkgloss"}`})
 	if installed.ID == 0 || installed.Name != "Mkgloss demo dictionary" || installed.Version != "1.0" ||
 		installed.License != "CC BY-SA 4.0" || installed.Attribution != "Qinqin test fixtures" {
 		t.Errorf("installed dictionary = %+v, want the fixture pack's registry row", installed)

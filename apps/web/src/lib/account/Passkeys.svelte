@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { serverHost } from '#lib/api/origin.ts';
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { listPasskeys, removePasskey, renamePasskey, type OwnProof, type PasskeyList } from '#lib/api/passkeys.ts';
@@ -130,7 +131,7 @@
 	{/if}
 	{#if fresh}
 		<p>{t('account.passkeys.recoveryIntro')}</p>
-		<RecoveryCodes codes={fresh} site={location.host} oncontinue={() => (fresh = null)} />
+		<RecoveryCodes codes={fresh} site={serverHost()} oncontinue={() => (fresh = null)} />
 	{:else if list && section?.kind === 'ready'}
 		{#if rows.length === 0}
 			<p class="hint">{t('account.passkeys.none')}</p>

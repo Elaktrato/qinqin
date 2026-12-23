@@ -2,7 +2,7 @@
 // access key, the WebDAV password and the passphrase are only ever typed in, sent once and forgotten: no answer
 // carries them.
 import { labelRecord, t } from '#lib/i18n/index.ts';
-import { formatDateTime, formatWeekday } from '#lib/i18n/format.ts';
+import { formatDateTime, formatWeekday, formatBytes } from '#lib/i18n/format.ts';
 import type {
 	OffsiteAnswer,
 	OffsiteFrequency,
@@ -14,7 +14,6 @@ import type {
 	OffsiteWebDAV
 } from '#lib/api/adminOffsite.ts';
 import { apiErrorText } from '#lib/api/apiErrors.ts';
-import { formatSize } from './storageView';
 
 /** The contract's passphrase limits (characters; surrounding space does not count towards the minimum). */
 export const PASSPHRASE_MIN = 12;
@@ -79,6 +78,7 @@ export interface OffsiteDraft {
 	keep: number;
 }
 
+/** The off-site backup form for the stored settings; secrets start empty, with a stored secret kept unless replaced. */
 export function draftFrom(s: OffsiteSettings): OffsiteDraft {
 	return {
 		enabled: s.enabled,
@@ -176,10 +176,14 @@ function runError(code: string): string {
 	return Object.hasOwn(RUN_ERROR_TEXT, code) ? RUN_ERROR_TEXT[code] : code;
 }
 
-/** The status sentences: a running job, the last success, a newer failure, the last restore test, the next run. */
+/**
+ * The status sentences: a schedule paused by a restore, a running job, the last success, a newer failure, the last
+ * restore test, the next run.
+ */
 export function statusLines(a: OffsiteAnswer): string[] {
 	const out: string[] = [];
 	const st = a.status;
+	if (st.pausedByRestore === true) out.push(t('admin.offsite.status.pausedByRestore'));
 	if (st.running) {
 		const key =
 			st.running.kind === 'backup' ? 'admin.offsite.status.runningBackup' : 'admin.offsite.status.runningTest';
@@ -189,7 +193,7 @@ export function statusLines(a: OffsiteAnswer): string[] {
 		out.push(
 			t('admin.offsite.status.lastSuccess', {
 				time: formatDateTime(st.lastSuccess.finishedAt ?? st.lastSuccess.startedAt),
-				size: formatSize(st.lastSuccess.bytes)
+				size: formatBytes(st.lastSuccess.bytes)
 			})
 		);
 	} else {
@@ -227,7 +231,7 @@ export function runLine(r: OffsiteRun): string {
 	const trigger = r.trigger === 'schedule' ? t('admin.offsite.runs.schedule') : t('admin.offsite.runs.manual');
 	const time = formatDateTime(r.startedAt);
 	if (r.status === 'running') return t('admin.offsite.runs.running', { time, kind, trigger });
-	if (r.status === 'ok') return t('admin.offsite.runs.ok', { time, kind, trigger, size: formatSize(r.bytes) });
+	if (r.status === 'ok') return t('admin.offsite.runs.ok', { time, kind, trigger, size: formatBytes(r.bytes) });
 	return t('admin.offsite.runs.failed', { time, kind, trigger, reason: runError(r.error) });
 }
 

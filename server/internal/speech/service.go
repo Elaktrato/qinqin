@@ -64,6 +64,7 @@ type Error struct {
 	RetryAfter int
 }
 
+// Error names the code only; Message is what the API answers.
 func (e *Error) Error() string { return "speech: " + e.Code }
 
 func badRequest(msg string) *Error {

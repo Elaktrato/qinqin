@@ -7,6 +7,7 @@ import type { ReviewGrade } from '#lib/studycore/types.ts';
 /** 0 = whole words, 1 = words (stability >= 4), 2 = single characters (>= 21). */
 export type SaladTier = 0 | 1 | 2;
 
+/** The Word Salad tier for a card's stability in days: 0 when new or below 4, 1 from 4, 2 from 21. */
 export function tierFor(stability: number | null): SaladTier {
 	if (stability === null || Number.isNaN(stability)) return 0;
 	if (stability >= 21) return 2;
@@ -99,6 +100,10 @@ function attachPunctuation(tokens: string[]): string[] {
 const isAsciiAlnum = (c: string | undefined) => c !== undefined && /^[A-Za-z0-9]$/.test(c);
 const isDigit = (c: string | undefined) => c !== undefined && /^[0-9]$/.test(c);
 
+/**
+ * Splits a sentence into Word Salad tokens: by spaces, or for a language segmented by dictionary by the segmenter's
+ * matches, with punctuation attached.
+ */
 export function tokenize(language: string, text: string, matches: MatchSpan[]): string[] {
 	if (!isCjk(language)) {
 		return text.split(/\s+/u).filter((t) => t !== '');
@@ -189,10 +194,12 @@ export function shuffleTokens<T>(items: T[], seed: string): T[] {
 	return result;
 }
 
+/** Whether the tokens are in the solution's order. */
 export function isCorrect(answer: string[], solution: string[]): boolean {
 	return sameOrder(answer, solution);
 }
 
+/** The suggested grade: Again when revealed or wrong three times, Hard after a wrong check, else Good. */
 export function suggestSaladGrade(args: { wrongChecks: number; revealed: boolean }): ReviewGrade {
 	if (args.revealed || args.wrongChecks >= 3) return 1;
 	if (args.wrongChecks >= 1) return 2;

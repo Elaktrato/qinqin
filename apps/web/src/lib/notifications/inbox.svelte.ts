@@ -9,6 +9,10 @@ export interface InboxDeps {
 	document: VisibilitySource | null;
 }
 
+/**
+ * The bell's unread count (#365), refreshed on start, when the tab comes back and after navigations; a failure keeps
+ * the last count.
+ */
 export class InboxState {
 	readonly #deps: InboxDeps;
 	#unread = $state(0);
@@ -37,7 +41,9 @@ export class InboxState {
 	async refresh(): Promise<void> {
 		if (!this.#started) return;
 		try {
-			const out = await this.#deps.api<{ unread?: unknown }>('/api/notifications/unread');
+			const out = await this.#deps.api<{ unread?: unknown }, 'GET /api/notifications/unread'>(
+				'/api/notifications/unread'
+			);
 			if (!this.#deps.alive()) return;
 			const n = out?.unread;
 			this.#unread = typeof n === 'number' && Number.isInteger(n) && n >= 0 ? n : 0;

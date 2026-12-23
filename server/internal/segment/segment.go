@@ -53,7 +53,10 @@ type Match struct {
 	// reading, for a reading match the matched one; Chinese pinyin. It is
 	// unrelated to Candidate.Reading, the "matched by a reading" flag.
 	// Under rules that choose readings (Chinese) it is the function
-	// word's reading or the common reading (reading.go).
+	// word's reading or the common reading (reading.go). In a language
+	// whose reading is stress (Russian, #719) it is the surface itself with
+	// its stress marks, when every entry of the match that gives one agrees
+	// (stressReading); none when they differ (ру́ки / руки́) or none does.
 	Reading *Reading `json:"reading,omitempty"`
 	// Function is true for a function word (a particle, the copula, an
 	// auxiliary: docs/contracts/segment/): never new, learning or
@@ -80,19 +83,36 @@ type Service struct {
 
 // MatchAt returns the longest dictionary match starting at the code-point
 // offset, or nil, nil when nothing matches there (or the offset is out of
-// range).
+// range). At an alphabetic letter outside zh and ja it is the word, or the
+// compound part, holding the offset (lookup word mode), which may start
+// before it.
 //
 // The match is the longest text any lookup result matched; its lemma and
 // reason come from the best-ranked result of that length, and its
 // entries are the results of that length in ranking order.
 func (s Service) MatchAt(ctx context.Context, language, text string, offset int) (*Match, error) {
-	return s.matchAt(ctx, lookup.LangOf(language), []rune(text), offset)
+	runes := []rune(text)
+	if lookup.WordMode(language, runes, offset) {
+		start, end := lookup.WordSpan(runes, offset)
+		parts, err := s.Lookup.Parts(ctx, lookup.LangOf(language), runes, start, end, nil)
+		if err != nil {
+			return nil, fmt.Errorf("segment: %w", err)
+		}
+		for _, p := range parts {
+			if offset >= p.Start && offset < p.End {
+				return s.matchOf(language, p.Results, p.Results[0].Matched, 0), nil
+			}
+		}
+		return nil, nil
+	}
+	return s.matchAt(ctx, lookup.LangOf(language), runes, offset)
 }
 
 // Segment returns the non-overlapping matches of text in ascending order;
 // runs without a match are skipped. With segmentation rules the matches
 // are the cheapest reading of the whole text (lattice); otherwise a match
-// is the longest one at its position. Either way an expression never cuts
+// is the longest one at its position, and an alphabetic word is matched
+// whole or as a compound's parts (lookup word mode). Either way an expression never cuts
 // a longer word (splitParticle).
 func (s Service) Segment(ctx context.Context, language, text string) ([]Match, error) {
 	runes := []rune(text)
@@ -122,6 +142,19 @@ func (s Service) greedy(ctx context.Context, l lookup.Lang, runes []rune) ([]Mat
 	hints := hintsOf(l)
 	at := func(offset int) (*Match, []lookup.Result, error) { return s.lookupAt(ctx, l, runes, offset) }
 	for i := 0; i < len(runes); {
+		if lookup.WordMode(l.Code, runes, i) {
+			// A whole word, or the parts of a compound (lookup word mode).
+			_, end := lookup.WordSpan(runes, i)
+			parts, err := s.Lookup.Parts(ctx, l, runes, i, end, nil)
+			if err != nil {
+				return nil, fmt.Errorf("segment: %w", err)
+			}
+			for _, p := range parts {
+				matches = append(matches, *s.matchOf(l.Code, p.Results, p.Results[0].Matched, 0))
+			}
+			i = end
+			continue
+		}
 		m, results, err := s.lookupAt(ctx, l, runes, i)
 		if err != nil {
 			return nil, err
@@ -191,7 +224,7 @@ func (s Service) splitParticle(at func(int) (*Match, []lookup.Result, error), of
 	})) {
 		return nil, nil
 	}
-	return s.matchOf(results, results[short].Matched, offset), nil
+	return s.matchOf("", results, results[short].Matched, offset), nil
 }
 
 // everySense reports whether r has senses and each has a tag in tags.
@@ -231,12 +264,12 @@ func (s Service) lookupAt(ctx context.Context, language lookup.Lang, runes []run
 	}
 	// The lookup ranks by matched length first, so the longest match
 	// leads and every result of that length follows it.
-	return s.matchOf(results, results[0].Matched, offset), results, nil
+	return s.matchOf(language.Code, results, results[0].Matched, offset), results, nil
 }
 
 // matchOf is the match of the results that matched surface (the first
 // of them is its best), at offset.
-func (s Service) matchOf(results []lookup.Result, surface string, offset int) *Match {
+func (s Service) matchOf(language string, results []lookup.Result, surface string, offset int) *Match {
 	var m *Match
 	var best lookup.Result
 	for _, r := range results {
@@ -255,10 +288,53 @@ func (s Service) matchOf(results []lookup.Result, surface string, offset int) *M
 		}
 		m.Entries = append(m.Entries, Candidate{ID: r.EntryID, Kind: r.Kind, Reading: r.ViaReading})
 	}
-	if s.WithReadings {
+	switch {
+	case !s.WithReadings:
+	case lang.ProfileOf(language).StressReading():
+		m.Reading = stressReading(results, surface)
+	default:
 		m.Reading = readingOf(best)
 	}
 	return m
+}
+
+// stressReading is the stress reading of surface (#719; segment/README.md,
+// "Stress"): each result that matched surface gives its stressed spellings
+// (an inflected form's from the form index, lookup.Result.Stressed; the word
+// itself its stress readings that spell it); a result that gives none (an
+// inflected form the index has no stress for) is not counted. Exactly one
+// spelling, with a mark, is the reading; none, or several (ру́ки and руки́,
+// за́мок and замо́к), give nil: a wrong mark would teach a wrong word.
+func stressReading(results []lookup.Result, surface string) *Reading {
+	var found []string
+	add := func(text string) {
+		if !slices.Contains(found, text) {
+			found = append(found, text)
+		}
+	}
+	for _, r := range results {
+		if r.Matched != surface {
+			continue
+		}
+		for _, f := range r.Stressed {
+			add(f.Text)
+		}
+		if len(r.Stressed) > 0 || len(r.Reasons) > 0 {
+			continue
+		}
+		for _, rd := range r.Readings {
+			if rd.Type != lang.ReadingStress {
+				continue
+			}
+			if text, ok := lang.ApplyStress(surface, rd.Value); ok {
+				add(text)
+			}
+		}
+	}
+	if len(found) != 1 || lang.StripStress(found[0]) == found[0] {
+		return nil
+	}
+	return &Reading{Type: lang.ReadingStress, Value: found[0]}
 }
 
 // readingOf is the reading lookup reports for r (the matched one, else

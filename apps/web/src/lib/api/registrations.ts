@@ -12,6 +12,12 @@ export interface RegistrationRequest {
 	expiresAt: string;
 	/** The group of a group admin's invite, pre-selected on approval. */
 	group: { id: number; name: string } | null;
+	/** The sign-in provider of a provider sign-up (#379); null (or missing, before contract 182) for a password one. */
+	provider?: { id: number; name: string } | null;
+	/** The groups the provider's groups claim maps to, pre-selected on approval. */
+	providerGroups?: { id: number; name: string }[];
+	/** The claim maps to the admin role, which an approval never gives. */
+	providerAdmin?: boolean;
 }
 
 export interface RegistrationList {
@@ -20,8 +26,9 @@ export interface RegistrationList {
 	max: number;
 }
 
+/** GET /api/admin/registrations: the open registration requests and the cap on them. */
 export async function listRegistrations(): Promise<RegistrationList> {
-	const out = await api<RegistrationList>('/api/admin/registrations');
+	const out = await api<RegistrationList, 'GET /api/admin/registrations'>('/api/admin/registrations');
 	return { requests: Array.isArray(out?.requests) ? out.requests : [], max: out?.max ?? 0 };
 }
 
@@ -30,9 +37,16 @@ export function approveRegistration(
 	id: number,
 	body: { groupIds: number[]; message: string }
 ): Promise<{ user: User; notified: boolean }> {
-	return api(`/api/admin/registrations/${id}/approve`, { method: 'POST', body });
+	return api<{ user: User; notified: boolean }, 'POST /api/admin/registrations/{id}/approve'>(
+		`/api/admin/registrations/${id}/approve`,
+		{ method: 'POST', body }
+	);
 }
 
+/** POST /api/admin/registrations/{id}/deny: denies a request with a message; `notified` says whether it was mailed. */
 export function denyRegistration(id: number, message: string): Promise<{ notified: boolean }> {
-	return api(`/api/admin/registrations/${id}/deny`, { method: 'POST', body: { message } });
+	return api<{ notified: boolean }, 'POST /api/admin/registrations/{id}/deny'>(
+		`/api/admin/registrations/${id}/deny`,
+		{ method: 'POST', body: { message } }
+	);
 }

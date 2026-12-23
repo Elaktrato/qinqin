@@ -10,17 +10,17 @@ readings, glosses and cross-references, the grammar packs), plus one route for t
 ## The setting (`visual-aids.json`)
 
 The workspace-settings key `visualAids` (`settings/`): `{<aid>: boolean}` with the aids `pictures`, `toneColors`, `toneContour`,
-`anatomy`, `grammarDiagrams`, `wordMaps` (#276) and `pitchAccent` (#281). **Defaults: all on** (a picture shows only where an installed images
+`anatomy`, `grammarDiagrams`, `wordMaps` (#276), `pitchAccent` (#281), `genderColors` and `caseColors` (#429). **Defaults: all on** (a picture shows only where an installed images
 pack maps the word, anatomy only where a components pack has the character, tone colours only on pinyin, a grammar
 diagram only on an annotated example, a word map only where the word has related words, a pitch line only on a
-Japanese word an installed pitch pack has). Each switch is read alone: an absent
+Japanese word an installed pitch pack has, a gender colour only on a German noun with one article, a case colour only in
+a declension table). Each switch is read alone: an absent
 member, a non-boolean, an unknown member or a non-object value is the default (never an error); one exception: a
 stored `toneColors: false` with no stored `toneContour` reads as `toneContour: false` (before the contour had its
 own switch, `toneColors` drew both, so a learner who turned it off keeps seeing no tone marks). A client writes one
 switch at a time by merge patch (`{"visualAids": {"anatomy": false}}`) and keeps members it does not know. Because it is
-a workspace setting it is synced with the workspace and part of a backup (a restore keeps unknown members). Aids that
-are not built yet (gender and case colours; spec "Follow-ups") add a key
-when they are; an older client ignores it.
+a workspace setting it is synced with the workspace and part of a backup (a restore keeps unknown members). A new aid
+adds a key; an older client ignores it.
 
 ## Pictures
 
@@ -192,3 +192,34 @@ up the layout).
 - **Credit**: each source pack once, as `study.aids.pitch.credit` ("Pitch accent from UniDic accent types (BSD-3-Clause)",
   worded as a credit so it does not read as the accent's value, #504), wherever lines are drawn.
 - A client asks once per entry per session and remembers "none"; the service worker keeps no copy (contract 128).
+
+## Gender colours (#429)
+
+The switch `genderColors` (default on). A German noun (`de`, any region) whose entry has an `article` reading (the
+article line of dewiktionary-hr, `das Haus, die Häuser`) with one article is drawn in its gender's colour: der from
+Okabe-Ito blue `#0072b2`, die from vermillion `#d55e00`, das from bluish green `#009e73`, each moved toward the theme's
+text until it reads on the panel (`readableOn`, 4.5:1, as the tone colours). Colour is never the only cue: der has a
+solid underline, die a dashed one, das a dotted one, kept in forced colours, and the gender's name ("masculine (der)")
+is in the text for screen readers and in the tooltip. A noun of two genders (`der/die See`) or none is plain. Where:
+the headword of a word's page, the front of a vocab card, the reader popup's term, and the singular of an article line
+wherever readings are shown (`ToneText` with type `article`). The der/die/das drill colours its question's noun only after the answer. Web:
+`apps/web/src/lib/aids/genders.ts`, `GenderWord.svelte`.
+
+Russian (`ru`, #721; the profile's `genderAid` `grammar`): a noun whose entry's `grammar` attr (`inflection/grammar.json`)
+names `m`, `f` or `n` takes der's, die's or das's colour and underline; its name is "masculine", "feminine" or "neuter"
+(no article). A common-gender noun (`common`, named "masculine or feminine", marked m/f on a card), a plural-only noun
+(it has no gender: named and marked "plural only", pl) and any other part of speech are plain. Where: the headword of a word's page and the gender's name in the line under it (`entry/WordFacts.svelte`,
+where the name is always written), and on a card the word and its short mark (m, f, n; `CardGrammar.svelte`) on the front
+of a vocab card and with the answer of the reverse, listening, dictation and speaking cards.
+
+## Case colours (#429)
+
+The switch `caseColors` (default on). Each row of a German noun's or a Russian noun's or adjective's (#721) declension
+table on the word page (`inflection/`) is drawn in its case's colour: nominative from Okabe-Ito sky blue `#56b4e9`,
+genitive from reddish purple `#cc79a7`, dative from orange `#e69f00`, accusative from yellow `#f0e442`, and Russian's
+instrumental from Dark2 blue-violet `#7570b3` and prepositional from tab10 brown `#8c564b` (Okabe-Ito has no hue left:
+of the candidates that are no gender's hue, these two are furthest, in CIELAB, from the other cases, the gender hues
+and the text on qinqin's five themes), each made readable on the panel (`readableOn`, as above; six different colours on a light and a dark theme). A
+Russian adjective's short-form row has no colour. The gender hues are not used. Colour is
+never the only cue: every row starts with the case's name (a row header); in forced colours the system's text colour
+is used. Web: `apps/web/src/lib/aids/cases.ts`, `lib/entry/EntryInflection.svelte`.

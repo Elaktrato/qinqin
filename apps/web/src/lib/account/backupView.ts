@@ -79,10 +79,12 @@ export function countsLine(c: Counts): string {
 	return out.length ? formatList(out) : t('account.backup.nothing');
 }
 
+/** The restore's sentence on what it replaces. */
 export function replaceSentence(r: Report): string {
 	return t('account.backup.replaces', { counts: countsLine(r.replaces) });
 }
 
+/** The restore's sentence on what it brings back from which day's backup. */
 export function restoreSentence(r: Report): string {
 	return t('account.backup.restores', { day: r.backup.createdAt.slice(0, 10), counts: countsLine(r.restores) });
 }
@@ -104,6 +106,7 @@ export function unresolvedLines(r: Report): string[] {
 	return lines;
 }
 
+/** Whether the restore holds rows it cannot resolve, which the person must agree to drop. */
 export function needsDropAck(r: Report): boolean {
 	return r.unresolved.entryCount > 0 || r.unresolved.sentences > 0;
 }
@@ -163,15 +166,6 @@ export function stageProblem(v: StageView): string {
 /** Polling: every second at first, then every five. */
 export function nextPollDelay(attempt: number): number {
 	return attempt < 10 ? 1000 : 5000;
-}
-
-export function formatBytes(n: number): string {
-	if (n < 1024) return `${n} B`;
-	if (n < 1024 * 1024)
-		return t('account.backup.sizeKib', { n: formatNumber(n / 1024, { maximumFractionDigits: 0 }) });
-	return t('account.backup.sizeMib', {
-		n: formatNumber(n / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-	});
 }
 
 export const LOCAL_KEYS_AFTER_RESTORE = ['qinqin.workspace', 'qinqin.study.session'] as const;

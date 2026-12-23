@@ -3148,6 +3148,503 @@
      "unplaced": 0
     }
    }
+  },
+  {
+   "name": "a Russian course: words left out of the fill, a stressed text, examples with their stress, a script lesson with no characters and the grammar in German",
+   "note": "война and солдат are level words the course's `skip` names: they are no candidates, not unplaced and not counted. The start unit has a script lesson for the Cyrillic trainer and no characters; its note comes right after it (`after: script`), with each example's stressed reading served as written (no bopomofo outside Chinese). A text's `titleReading` and `reading` are served with it. A grammar lesson of a pack that `grammarLanguages` names carries `in`, the same lesson of each language's pack and whether it is installed; a lesson of another pack carries none. The words keep their stress readings; no Taiwan reading and no bopomofo outside Chinese.",
+   "course": {
+    "version": 1,
+    "language": "ru",
+    "title": {
+     "en": "Russian",
+     "de": "Russisch"
+    },
+    "levels": {
+     "scheme": "ru-levels"
+    },
+    "skip": [
+     "война",
+     "солдат"
+    ],
+    "grammarLanguages": {
+     "ru-grammar": {
+      "de": "ru-grammar-de"
+     }
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "title": {
+       "en": "Before the words",
+       "de": "Vor den Wörtern"
+      },
+      "units": [
+       {
+        "id": "letters",
+        "title": {
+         "en": "Letters",
+         "de": "Buchstaben"
+        },
+        "test": false,
+        "scripts": [
+         "cyrillic"
+        ],
+        "notes": [
+         {
+          "id": "stress",
+          "title": {
+           "en": "Stress",
+           "de": "Betonung"
+          },
+          "after": "script",
+          "pages": [
+           {
+            "body": {
+             "en": "The stressed vowel is marked: молоко́.",
+             "de": "Der betonte Vokal ist markiert: молоко́."
+            },
+            "examples": [
+             {
+              "text": "молоко",
+              "reading": "молоко́",
+              "translation": {
+               "en": "milk",
+               "de": "Milch"
+              }
+             },
+             {
+              "text": "дом",
+              "reading": "дом",
+              "translation": {
+               "en": "house",
+               "de": "Haus"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "level": 1,
+      "title": {
+       "en": "≈ A1",
+       "de": "≈ A1"
+      },
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "en": "Hello",
+         "de": "Hallo"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "ru-grammar:a1-eto"
+        ],
+        "text": {
+         "title": "Привет",
+         "titleReading": "Приве́т",
+         "body": "Привет! Это мама.",
+         "reading": "Приве́т! Э́то ма́ма.",
+         "translation": {
+          "en": "Hi! This is Mum.",
+          "de": "Hallo! Das ist Mama."
+         }
+        }
+       },
+       {
+        "id": "cafe",
+        "title": {
+         "en": "Café",
+         "de": "Café"
+        },
+        "topics": [
+         "drink"
+        ],
+        "grammar": [
+         "ru-grammar:a1-modal",
+         "zh-grammar:x"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "input": {
+    "levels": {
+     "pack": "ru-levels",
+     "levels": [
+      {
+       "name": "A1",
+       "words": [
+        {
+         "key": "э́то|other",
+         "form": "это",
+         "reading": "э́то",
+         "entryId": 1
+        },
+        {
+         "key": "война́|noun",
+         "form": "война",
+         "reading": "война́",
+         "entryId": 2
+        },
+        {
+         "key": "приве́т|other",
+         "form": "привет",
+         "reading": "приве́т",
+         "entryId": 3
+        },
+        {
+         "key": "чай|noun",
+         "form": "чай",
+         "reading": "чай",
+         "entryId": 4
+        },
+        {
+         "key": "солда́т|noun",
+         "form": "солдат",
+         "reading": "солда́т",
+         "entryId": 5
+        },
+        {
+         "key": "ма́ма|noun",
+         "form": "мама",
+         "reading": "ма́ма",
+         "entryId": 6
+        }
+       ]
+      }
+     ]
+    },
+    "frequency": null,
+    "labels": [
+     {
+      "key": "приве́т|other",
+      "sense": 0,
+      "topics": [
+       "greetings"
+      ]
+     },
+     {
+      "key": "чай|noun",
+      "sense": 0,
+      "topics": [
+       "drink"
+      ]
+     }
+    ],
+    "grammar": [
+     "ru-grammar:a1-eto",
+     "ru-grammar-de:a1-eto",
+     "ru-grammar:a1-modal"
+    ]
+   },
+   "expect": {
+    "language": "ru",
+    "title": {
+     "de": "Russisch",
+     "en": "Russian"
+    },
+    "source": {
+     "kind": "levels",
+     "pack": "ru-levels"
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 12,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 30,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "start",
+      "level": null,
+      "levelName": null,
+      "title": {
+       "de": "Vor den Wörtern",
+       "en": "Before the words"
+      },
+      "exam": false,
+      "units": [
+       {
+        "id": "letters",
+        "title": {
+         "de": "Buchstaben",
+         "en": "Letters"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [],
+        "scripts": [
+         "cyrillic"
+        ],
+        "text": null,
+        "focus": null,
+        "test": false,
+        "for": null,
+        "words": [],
+        "lessons": [
+         {
+          "id": "script",
+          "kind": "script",
+          "characters": [],
+          "scripts": [
+           "cyrillic"
+          ]
+         },
+         {
+          "id": "note-stress",
+          "kind": "note",
+          "title": {
+           "de": "Betonung",
+           "en": "Stress"
+          },
+          "choice": null,
+          "pages": [
+           {
+            "body": {
+             "de": "Der betonte Vokal ist markiert: молоко́.",
+             "en": "The stressed vowel is marked: молоко́."
+            },
+            "examples": [
+             {
+              "text": "молоко",
+              "reading": "молоко́",
+              "taiwan": "",
+              "bopomofo": "",
+              "translation": {
+               "de": "Milch",
+               "en": "milk"
+              }
+             },
+             {
+              "text": "дом",
+              "reading": "дом",
+              "taiwan": "",
+              "bopomofo": "",
+              "translation": {
+               "de": "Haus",
+               "en": "house"
+              }
+             }
+            ],
+            "asWritten": false
+           }
+          ],
+          "checks": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "level": 1,
+      "levelName": "A1",
+      "title": {
+       "de": "≈ A1",
+       "en": "≈ A1"
+      },
+      "exam": true,
+      "units": [
+       {
+        "id": "hello",
+        "title": {
+         "de": "Hallo",
+         "en": "Hello"
+        },
+        "topics": [
+         "greetings"
+        ],
+        "grammar": [
+         "ru-grammar:a1-eto"
+        ],
+        "characters": [],
+        "scripts": [],
+        "text": {
+         "title": "Привет",
+         "titleReading": "Приве́т",
+         "body": "Привет! Это мама.",
+         "reading": "Приве́т! Э́то ма́ма.",
+         "translation": {
+          "de": "Hallo! Das ist Mama.",
+          "en": "Hi! This is Mum."
+         }
+        },
+        "focus": null,
+        "test": true,
+        "for": null,
+        "words": [
+         {
+          "key": "э́то|other",
+          "form": "это",
+          "reading": "э́то",
+          "taiwan": "",
+          "entryId": 1,
+          "bopomofo": "",
+          "rank": null,
+          "topics": []
+         },
+         {
+          "key": "приве́т|other",
+          "form": "привет",
+          "reading": "приве́т",
+          "taiwan": "",
+          "entryId": 3,
+          "bopomofo": "",
+          "rank": null,
+          "topics": [
+           "greetings"
+          ]
+         }
+        ],
+        "lessons": [
+         {
+          "id": "words-1",
+          "kind": "words",
+          "words": [
+           "э́то|other",
+           "приве́т|other"
+          ]
+         },
+         {
+          "id": "grammar-a1-eto",
+          "kind": "grammar",
+          "point": "ru-grammar:a1-eto",
+          "available": true,
+          "in": {
+           "de": {
+            "point": "ru-grammar-de:a1-eto",
+            "available": true
+           }
+          }
+         },
+         {
+          "id": "practice",
+          "kind": "practice"
+         },
+         {
+          "id": "reading",
+          "kind": "reading"
+         }
+        ]
+       },
+       {
+        "id": "cafe",
+        "title": {
+         "de": "Café",
+         "en": "Café"
+        },
+        "topics": [
+         "drink"
+        ],
+        "grammar": [
+         "ru-grammar:a1-modal",
+         "zh-grammar:x"
+        ],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": true,
+        "for": null,
+        "words": [
+         {
+          "key": "чай|noun",
+          "form": "чай",
+          "reading": "чай",
+          "taiwan": "",
+          "entryId": 4,
+          "bopomofo": "",
+          "rank": null,
+          "topics": [
+           "drink"
+          ]
+         },
+         {
+          "key": "ма́ма|noun",
+          "form": "мама",
+          "reading": "ма́ма",
+          "taiwan": "",
+          "entryId": 6,
+          "bopomofo": "",
+          "rank": null,
+          "topics": []
+         }
+        ],
+        "lessons": [
+         {
+          "id": "words-1",
+          "kind": "words",
+          "words": [
+           "чай|noun",
+           "ма́ма|noun"
+          ]
+         },
+         {
+          "id": "grammar-a1-modal",
+          "kind": "grammar",
+          "point": "ru-grammar:a1-modal",
+          "available": true,
+          "in": {
+           "de": {
+            "point": "ru-grammar-de:a1-modal",
+            "available": false
+           }
+          }
+         },
+         {
+          "id": "grammar-x",
+          "kind": "grammar",
+          "point": "zh-grammar:x",
+          "available": false
+         },
+         {
+          "id": "practice",
+          "kind": "practice"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "unplaced": [],
+    "counts": {
+     "candidates": 4,
+     "placed": 4,
+     "byTopic": 2,
+     "unplaced": 0
+    }
+   }
   }
  ]
 }

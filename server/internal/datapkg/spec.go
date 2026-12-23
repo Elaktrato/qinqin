@@ -44,11 +44,13 @@ const FormatVersion = 1
 
 // FormatVersionOf is the data.sqlite schema version of a type: 1 for every type
 // except sentences, which is 2 (every sentence carries its credit: Tatoeba id
-// and owner, and its translation's id and owner). There is no reading of the
-// older shape: a package of an old format version is rebuilt at the next
-// reconcile and a client that knows only format 1 meets "unsupported".
+// and owner, and its translation's id and owner), and lexicon, which is 2 (its
+// dictionaries table has gloss_language, the language of each dictionary's
+// meanings). There is no reading of the older shape: a package of an old
+// format version is rebuilt at the next reconcile and a client that knows
+// only format 1 meets "unsupported".
 func FormatVersionOf(t Type) int {
-	if t == TypeSentences {
+	if t == TypeSentences || t == TypeLexicon {
 		return 2
 	}
 	return FormatVersion

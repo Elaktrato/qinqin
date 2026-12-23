@@ -16,6 +16,7 @@ export function displayRuns(paragraph: Run[], variant: Variant): Run[] {
 	return paragraph.map((run) => ({ ...run, text: convertText(run.text, variant) }));
 }
 
+/** The paragraph's string as the tokenizer sees it: the displayed run texts joined, without ruby. */
 export function paragraphString(runs: Run[]): string {
 	return runs.map((run) => run.text).join('');
 }

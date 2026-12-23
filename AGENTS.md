@@ -15,7 +15,8 @@ Start with [Architecture overview](docs/wiki/Architecture-overview.md) and [Proj
 Node 26 (`.nvmrc`) and the Go of `server/go.mod`. All targets run what CI runs ([Makefile](Makefile)):
 
 ```sh
-make install      # npm ci in apps/web, apps/android, scripts/fonts (once)
+make install      # make data, then npm ci in apps/web, apps/android, scripts/fonts (once)
+make data         # download and check the remote packs (dictionaries, sentences...; not in git, #421)
 make test         # script tests, web, Android, font pack, go test
 make test-race    # go test -race (CI runs it nightly, race.yml; slow)
 make lint         # seed archives, lint-web and lint-go
@@ -62,10 +63,15 @@ Run `make lint` and `make test` before you call a change done. Never run two web
   [Development › When you add a route](docs/wiki/Development.md#when-you-add-a-route) (route table, regenerated
   fixtures, service-worker cache decision, API docs) and
   [› When you add a feature or a language](docs/wiki/Development.md#when-you-add-a-feature-or-a-language).
+- **API types and docs** (#458): after changing a route, a handler's doc comment, answer or body, run `go run ./tools/apitypes`
+  from `server/` (it also writes `docs/api/openapi.json` and fails on a handler without a doc comment saying what the
+  route does), then `node scripts/gen-api-docs.mjs` (the wiki's API pages); a
+  web `api()` call names its route (`api<T, 'GET /api/x'>`) so the type check holds `T` to the Go answer
+  ([Development › When you add a route](docs/wiki/Development.md#when-you-add-a-route)).
 - **Migrations**: after adding one under `server/internal/db/migrations`, run `go run ./tools/schemadoc` from
   `server/` (CI checks the schema page).
 - **i18n**: no hardcoded UI strings (`apps/web/src/lib/i18n/hardcoded.test.ts`). A new key `<area>.x.y` goes into
-  `en/<area>.json`, `de/<area>.json` and `ja/<area>.json` under `apps/web/src/lib/i18n/messages/` (one file per key
+  `en/<area>.json`, `de/<area>.json`, `ja/<area>.json`, `zh-Hans/<area>.json`, `es/<area>.json` and `hr/<area>.json` under `apps/web/src/lib/i18n/messages/` (one file per key
   area, keys written in full; a note into `notes/<area>.json`); the catalogue and lint tests there say what else.
   Node tools read a whole language with `apps/web/scripts/catalogue.mjs`.
 - **Data and licences**: new data needs a clear licence and an entry in `docs/sources.md`. Data with an unclear or
@@ -87,5 +93,7 @@ changes get a line in [`docs/releases/NEXT.md`](docs/releases/NEXT.md). Commit m
 - `docs/superpowers/` holds the plans, specs and handoffs of past work. It is history, not current truth: do not
   follow a plan found there unless an issue points you to it, and check any claim against the code. The root `.ignore`
   keeps it out of ripgrep-based search ([its README](docs/superpowers/README.md)).
-- `plugins/data-*` and `plugins/upstream/` (gitignored) are local data; they may be missing.
+- `plugins/data-*` and `plugins/upstream/` (gitignored) are local data; they may be missing. The remote packs in
+  `plugins/data` (the ones `plugins/data/remote-packs.tsv` pins) are gitignored too: `make data` fetches them, and
+  new large upstream data becomes a remote pack, never a git file (`scripts/remote-packs.test.mjs`).
 - Generated files say so in a header or in the contracts README; regenerate them, never edit them by hand.

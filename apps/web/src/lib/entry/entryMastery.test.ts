@@ -5,7 +5,9 @@ import { cardScore } from '#lib/studycore/mastery.ts';
 import { scheduleFor } from '#lib/studycore/scheduler.ts';
 import { charStage, wordStage } from '#lib/stages/stages.ts';
 import * as build from '#lib/testing/study.ts';
-import { masteryIndex } from './entryMastery';
+import type { StudyDaysView } from '#lib/studycore/currentContext.ts';
+import { studyDay } from '#lib/time/studyDay.ts';
+import { entryRing, masteryIndex, NOT_STUDIED } from './entryMastery';
 
 const NOW = new Date('2026-06-01T00:00:00Z');
 
@@ -42,5 +44,31 @@ describe('masteryIndex', () => {
 		// 乡 is only in 故乡 (strong): it is scored too.
 		expect(index.get(21)!.value).toBeGreaterThan(gu.value);
 		expect(index.get(22)).toEqual({ value: 0, stage: 'none' });
+	});
+});
+
+describe('entryRing', () => {
+	const days: StudyDaysView = {
+		day: () => studyDay([{ zone: 'UTC', from: null }]),
+		effectiveHistory: () => [{ zone: 'UTC', from: null }],
+		onChange: () => () => {}
+	};
+	const cards = [build.card({ id: 'w1', entryId: 10, written: '故乡' })];
+	const reviews = build.strongReviews('w1');
+
+	it('is the ring masteryIndex gives the entry at the given time', () => {
+		const ring = entryRing(build.history({ cards, reviews }), days, 1, NOW.getTime(), {
+			id: 10,
+			kind: 'word',
+			written: '故乡'
+		});
+		const schedule = scheduleFor('w1', reviews, NOW, DEFAULT_W, IDENTITY_CLOCK)!;
+		expect(ring).toEqual({ value: cardScore(schedule.stability), stage: wordStage(schedule) });
+	});
+
+	it('an entry without a card is not studied', () => {
+		expect(
+			entryRing(build.history({ cards }), days, 1, NOW.getTime(), { id: 11, kind: 'word', written: '故事' })
+		).toBe(NOT_STUDIED);
 	});
 });

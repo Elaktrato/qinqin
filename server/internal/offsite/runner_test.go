@@ -470,3 +470,28 @@ func TestTickRunsWhenDueOnceAndCatchesUpOnce(t *testing.T) {
 		t.Fatalf("last = %+v, runs %d, notices %v", r, count(), w.notices)
 	}
 }
+
+// TestManualRunPrunesNothingWhilePausedByRestore (#579): a restored copy may
+// share the target with the old server, so until its settings are saved a
+// manual backup adds its own and deletes none.
+func TestManualRunPrunesNothingWhilePausedByRestore(t *testing.T) {
+	w := newWorld(t)
+	w.key()
+	f, srv := newFakeS3(t)
+	w.s3(f, srv) // keep 2
+	for i := 0; i < 2; i++ {
+		if _, err := w.backup(TriggerManual); err != nil {
+			t.Fatal(err)
+		}
+		w.now = w.now.Add(24 * time.Hour)
+	}
+	if _, err := w.store.DB.Exec(`UPDATE offsite_backup_settings SET paused_by_restore = 1`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.backup(TriggerManual); err != nil {
+		t.Fatal(err)
+	}
+	if got := f.keys(); len(got) != 4 { // three backups and the key file
+		t.Fatalf("objects = %v, want nothing pruned", got)
+	}
+}

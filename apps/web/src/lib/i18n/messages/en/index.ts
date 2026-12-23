@@ -1,5 +1,5 @@
 // The English catalogue, the source of every key (#477): one file per key area, keys fully qualified, merged into
-// the flat catalogue the app and `MessageKey` see. English is in the main bundle (../../index.ts). A new area's file is
+// the flat catalogue the app and `MessageKey` see. English is a lazy chunk like the others (../../index.ts, #592). A new area's file is
 // imported here; catalogue.test.ts fails on an area file this list misses.
 import account from './account.json';
 import activity from './activity.json';
@@ -30,6 +30,7 @@ import nav from './nav.json';
 import notes from './notes.json';
 import packs from './packs.json';
 import practice from './practice.json';
+import problems from './problems.json';
 import profile from './profile.json';
 import pwa from './pwa.json';
 import reader from './reader.json';
@@ -74,6 +75,7 @@ export default {
 	...notes,
 	...packs,
 	...practice,
+	...problems,
 	...profile,
 	...pwa,
 	...reader,

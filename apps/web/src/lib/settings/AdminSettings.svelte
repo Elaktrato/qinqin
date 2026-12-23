@@ -12,6 +12,7 @@
 	import AdminUserNew from '#lib/admin/AdminUserNew.svelte';
 	import AdminUsers from '#lib/admin/AdminUsers.svelte';
 	import AnnouncementsAdmin from '#lib/admin/AnnouncementsAdmin.svelte';
+	import BrandingAdmin from '#lib/admin/BrandingAdmin.svelte';
 	import DashboardAdmin from '#lib/admin/DashboardAdmin.svelte';
 	import EmailAdmin from '#lib/admin/EmailAdmin.svelte';
 	import GroupAdminDetail from '#lib/admin/GroupAdminDetail.svelte';
@@ -20,6 +21,7 @@
 	import InactivityAdmin from '#lib/admin/InactivityAdmin.svelte';
 	import MaintenanceAdmin from '#lib/admin/MaintenanceAdmin.svelte';
 	import ModerationAdmin from '#lib/admin/ModerationAdmin.svelte';
+	import ProblemInbox from '#lib/problems/ProblemInbox.svelte';
 	import OffsiteBackup from '#lib/admin/OffsiteBackup.svelte';
 	import PermissionDefaults from '#lib/admin/PermissionDefaults.svelte';
 	import SignupAdmin from '#lib/admin/SignupAdmin.svelte';
@@ -31,6 +33,7 @@
 	import UserOverview from '#lib/admin/UserOverview.svelte';
 	import { ADMIN_SECTION_LABELS, adminHomeHref, parseAdminSection } from '#lib/admin/sections.ts';
 	import AiCustomEndpoints from '#lib/settings/AiCustomEndpoints.svelte';
+	import AiServerAdmin from '#lib/admin/AiServerAdmin.svelte';
 	import LanguageManager from '#lib/settings/LanguageManager.svelte';
 	import PackManager from '#lib/settings/PackManager.svelte';
 	import SpeechAdmin from '#lib/admin/SpeechAdmin.svelte';
@@ -84,16 +87,21 @@
 			<StorageAdmin />
 		{:else if section === 'reports'}
 			<ModerationAdmin />
+		{:else if section === 'problems'}
+			<ProblemInbox />
 		{:else if section === 'announcements'}
 			<AnnouncementsAdmin />
 			<MaintenanceAdmin />
 		{:else if section === 'inactivity'}
 			<InactivityAdmin />
+		{:else if section === 'branding'}
+			<BrandingAdmin />
 		{:else if section === 'packs'}
 			<PackManager />
 		{:else if section === 'languages'}
 			<LanguageManager />
 		{:else if section === 'ai'}
+			<AiServerAdmin />
 			<AiCustomEndpoints />
 		{:else if section === 'speech'}
 			<SpeechAdmin />

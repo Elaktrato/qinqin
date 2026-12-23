@@ -12,6 +12,7 @@
 // at the next refresh, which reads the server first; a refusal (another 4xx)
 // drops the patch and says so.
 
+import { reportDeviceOutbox } from '#lib/native/index.ts';
 import { untrack } from 'svelte';
 import { parseSetup, withSetup, type StudySetup } from './setup';
 
@@ -80,6 +81,10 @@ function retryable(err: unknown): boolean {
 	return status === 408 || status === 429 || status >= 500;
 }
 
+/**
+ * The session user's saved study setups, one per workspace: answered from memory or the device cache, then refreshed
+ * from the server.
+ */
 export class StudySetups {
 	readonly #deps: StudySetupsDeps;
 	#entries = $state.raw<Record<number, SetupEntry>>({});
@@ -233,5 +238,7 @@ export class StudySetups {
 		} catch {
 			// A full or blocked storage only costs the instant paint after a reload.
 		}
+		// An unsaved change waits here: the Android app keeps a plain-http server's web app meanwhile (#456).
+		void reportDeviceOutbox();
 	}
 }

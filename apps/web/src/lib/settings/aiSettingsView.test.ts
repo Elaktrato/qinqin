@@ -71,6 +71,9 @@ function status(over: Partial<AiStatus> = {}, reason = ''): AiStatus {
 		usage: { callsLastHour: 0, limitPerHour: 30, inputTokens: 0, outputTokens: 0 },
 		available: reason === '',
 		reason,
+		source: reason === '' ? 'own' : '',
+		server: null,
+		budget: null,
 		...over
 	};
 }
@@ -241,5 +244,72 @@ describe('aiBanner', () => {
 	it('is the banner of a status alone (the journal page has no registry)', () => {
 		expect(aiBanner(status({}, 'no_selection'))).toBe('Choose which provider to use.');
 		expect(aiBanner(status())).toBeNull();
+	});
+});
+
+// #342: the AI the administrator provides.
+const SERVER_STATUS = (budget: Partial<NonNullable<AiStatus['budget']>> = {}): Partial<AiStatus> => ({
+	source: 'server',
+	keys: [key('anthropic', 'claude-opus-5-5')],
+	active: {
+		provider: 'deepseek',
+		name: 'DeepSeek',
+		model: 'deepseek-chat',
+		vision: false,
+		structured: 'json_object'
+	},
+	server: {
+		provider: 'deepseek',
+		name: 'DeepSeek',
+		model: 'deepseek-chat',
+		vision: false,
+		structured: 'json_object',
+		speech: false
+	},
+	budget: {
+		month: '2026-12',
+		resetsAt: '2027-01-01T00:00:00Z',
+		calls: { used: 12, limit: 100 },
+		tokens: { used: 9600, limit: 0 },
+		exhausted: '',
+		...budget
+	}
+});
+
+describe('the server panel (#342)', () => {
+	it('shows the provider, the limited meters and when the budget starts again', () => {
+		const v = aiSettingsView(status(SERVER_STATUS()), PROVIDERS);
+		expect(v.server).toMatchObject({ name: 'DeepSeek', model: 'deepseek-chat', notice: null });
+		expect(v.server?.meters.map((m) => [m.key, m.text, m.level])).toEqual([['calls', '12 of 100 calls', 'ok']]);
+		expect(v.server?.resets).toContain('2027');
+		// The person's own key is not active while the server's serves them.
+		expect(v.rows.every((r) => !r.active)).toBe(true);
+	});
+
+	it('shows every meter when none has a limit', () => {
+		const v = aiSettingsView(status(SERVER_STATUS({ calls: { used: 3, limit: 0 } })), PROVIDERS);
+		expect(v.server?.meters.map((m) => m.level)).toEqual(['none', 'none']);
+	});
+
+	it('words a used-up budget in the panel, not the banner', () => {
+		const used = SERVER_STATUS({ calls: { used: 100, limit: 100 }, exhausted: 'person' });
+		const v = aiSettingsView(status({ ...used, available: false, reason: 'budget_exhausted' }), PROVIDERS);
+		expect(v.banner).toBeNull();
+		expect(v.server?.notice?.level).toBe('full');
+		expect(v.server?.notice?.text).toMatch(/your AI budget/);
+	});
+
+	it('warns near the limit and names the server total', () => {
+		expect(
+			aiSettingsView(status(SERVER_STATUS({ calls: { used: 95, limit: 100 } })), PROVIDERS).server?.notice?.level
+		).toBe('near');
+		const total = aiSettingsView(status(SERVER_STATUS({ exhausted: 'total' })), PROVIDERS).server?.notice;
+		expect(total?.text).toMatch(/server/);
+	});
+
+	it('has no panel for an own key, and no key form without aiOwnKey', () => {
+		expect(aiSettingsView(status(), PROVIDERS).server).toBeNull();
+		expect(aiSettingsView(status(SERVER_STATUS()), PROVIDERS, false).canAddKey).toBe(false);
+		expect(aiSettingsView(status(SERVER_STATUS()), PROVIDERS, true).canAddKey).toBe(true);
 	});
 });

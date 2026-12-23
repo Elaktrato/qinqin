@@ -36,14 +36,15 @@ Unknown members are refused (so is a `words` list).
   "sections": [ {"id": "…", "level": 1 | null, "title": {"en": "…"}, "units": [
     {"id": "…", "title": {"en": "…"}, "topics": ["food"], "grammar": ["<packId>:<lessonId>"],
      "characters": ["你"], "scripts": ["hiragana"],
-     "text": {"title": "…", "body": "…", "translation": {"en": "…"}},
+     "text": {"title": "…", "titleReading": "…", "body": "…", "reading": "…", "translation": {"en": "…"}},
      "focus": "listening" | "speaking", "test": true, "for": "pinyin" | "bopomofo",
      "notes": [{"id": "…", "title": {"en": "…"}, "after": "script", "choice": "script" | "reading",
                 "pages": [{"body": {"en": "…"}, "examples": [{"text": "…", "reading": "…", "taiwan": "…", "translation": {"en": "…"}}],
                            "asWritten": true}],
                 "checks": [{"prompt": {"en": "…"}, "say": "…", "answer": {"en": "…"}, "wrong": [{"en": "…"}]}]}],
      "build": [{"tiles": ["今天", "星期一"], "reading": "…", "taiwan": "…", "translation": {"en": "…"}}] } ] } ],
-  "taiwan": {"星期": "xīng qí"} }
+  "taiwan": {"星期": "xīng qí"},
+  "skip": ["война"], "grammarLanguages": {"ru-grammar": {"de": "ru-grammar-de"}} }
 ```
 
 - **Ids** (sections and units): `^[a-z0-9]+(-[a-z0-9]+)*$`, at most 64 bytes, unique across the course's sections
@@ -60,7 +61,13 @@ Unknown members are refused (so is a `words` list).
 - **`text`**: the unit's reading text in the course's language (body at most 8000 bytes), with optional translations
   (`{language code: text}`, `en` required, each at most 8000 bytes like the body).
   Words of the text the learner has not reached show a reading and a gloss (plan §4, #224); the client works that out
-  from the dictionary and the state's `met` and `known`.
+  from the dictionary and the state's `met` and `known`. A course word of several words (a set phrase: Portuguese *bom
+  dia*) that the learner has reached counts as reached where it stands whole in the text (whole words, case aside),
+  every word the segmenter finds in it: the segmenter reads such a text a word at a time. In a language that writes its stress in the word (the
+  language profile's `stress` reading: Russian, #725), `titleReading` and `reading` are the title and the body with
+  stress marks (U+0301 after the stressed vowel), each optional; stripping the marks gives the title and the body back
+  exactly. A client draws the marks over the text (`StressedText`); a reading written in the word is never ruby. In
+  any other language they are refused.
 - **`test`** (default true): a unit test closes the unit. A start unit may have none.
 - **`for`**: `pinyin` or `bopomofo`: the unit is for learners who see that reading notation (a client leaves it out of
   the course it shows while the learner's romanisation setting hides it; `settings/romanisation.json`). Absent: every
@@ -83,6 +90,14 @@ Unknown members are refused (so is a `words` list).
   (no spaces, at most 64 bytes) to its Taiwan reading where the dictionary does not give it (pinyin that converts,
   spelled like the dictionary's readings, one syllable group per space: `"xīng qí"`). A client shows the Taiwan
   reading's pinyin to a learner who reads traditional characters, and the bopomofo is always worked out from it.
+- **Stress** (#725): in a language that writes its stress in the word, an example's `reading` (and a sentence to
+  build's, against its tiles joined by spaces) is its text with stress marks: stripping them gives the text back
+  exactly. A client draws them over the text and shows no reading line.
+- **`skip`** (at most 2000): written forms (as a level list names them, no stress marks, at most 64 bytes each, each
+  once) of level-list words the fill leaves out (a level that is a frequency band, such as ≈ B1 of `ru-levels`). The
+  pack still holds no unit words; it only names the words it does not teach.
+- **`grammarLanguages`** (at most 8 packs, 8 languages each): per grammar pack the units' points name, the pack of
+  the same lessons explained in another language (`{"ru-grammar": {"de": "ru-grammar-de"}}`).
 - **`build`** (at most 12): sentences to build, each 2–12 `tiles` in the right order, an optional `reading` and a
   `translation`.
 - **`checkpoints`**: questions 0–200; `passPercent` 50–100, default 80 (unit) and 75 (section); a lesson check has
@@ -109,7 +124,7 @@ level is the first `i` with `rank <= estimate[i]`; beyond the last, out of scope
 `none`, and no unit has words.
 
 **Candidates.** A section's candidates are the words of its level (out-of-scope levels are not reported), first
-occurrence of a key only, in **teaching order**: frequency rank (lower first; no rank after every ranked word), then
+occurrence of a key only, never a word whose `form` the course's `skip` names (it is not unplaced and not counted), in **teaching order**: frequency rank (lower first; no rank after every ranked word), then
 the source's order, then the key.
 
 **Characters first.** A word may go only to units at or after the last unit that introduces one of its Han
@@ -128,7 +143,9 @@ A unit's words are in teaching order. `counts.byTopic` counts pass-1 placements.
 in bopomofo for a Chinese course, one space between syllables, a neutral-tone syllable with ˙ before it, punctuation
 and hyphens dropped, else `""`), `script` (if the unit has characters or scripts: `{characters, scripts}`), the notes with `after: "script"`, the word
 lessons `words-1` … (`ceil(n/7)` lessons, sizes differing by at most one, the larger first: 5–7 words from 10 words
-on, one lesson of 1–7, two of 4–5 for 8 or 9), each grammar lesson `grammar-<lessonId>` (`{point, available}`) after
+on, one lesson of 1–7, two of 4–5 for 8 or 9), each grammar lesson `grammar-<lessonId>` (`{point, available}`, and `in` when `grammarLanguages` names the point's
+pack: `{language: {point, available}}`, the same lesson id in that language's pack and whether it is installed; a
+client shows the one of its interface language when it is installed, else the point as named) after
 word lesson `ceil(j·W/G)` (`j` its 1-based place, `W` word lessons, `G` grammar lessons; right after the script when
 the unit has no words), `build` (if the unit has sentences to build: `{items: [{tiles, reading, taiwan,
 bopomofo, translation}]}`, the readings as an example's), `practice` (if the unit has words), `listening`/`speaking` (its focus, if the unit has words),

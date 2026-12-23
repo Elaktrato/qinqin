@@ -2,10 +2,12 @@
 // from its schedule through the shared stage module (wordStage) and the fill from the card's own score; a character's
 // is the character mastery the map shows (masteryForChars, charStage). Nothing is stored; no stage is computed here.
 
+import { contextForData, type StudyDaysView } from '#lib/studycore/currentContext.ts';
+import { activeWeights } from '#lib/studycore/readModel.ts';
 import { scheduleFor } from '#lib/studycore/scheduler.ts';
 import { cardScore, masteryForChars } from '#lib/studycore/mastery.ts';
 import type { StudyClock } from '#lib/studycore/studyClock.ts';
-import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import type { ReviewEvent, StudyCard, StudyHistory } from '#lib/studycore/types.ts';
 import { wordStage, type Stage } from '#lib/stages/stages.ts';
 
 export interface RingValue {
@@ -53,4 +55,16 @@ export function masteryIndex(
 		out.set(e.id, { value: schedule === null ? 0 : cardScore(schedule.stability), stage: wordStage(schedule) });
 	}
 	return out;
+}
+
+/** entryRing: the ring of the entry page's entry, from the workspace's study history at `now` (ms). */
+export function entryRing(
+	history: StudyHistory,
+	days: StudyDaysView,
+	workspaceId: number,
+	now: number,
+	entry: { id: number; kind: string; written: string }
+): RingValue {
+	const clock = contextForData(days, history, workspaceId, now).clock;
+	return masteryIndex(history, new Date(now), activeWeights(history), clock, [entry]).get(entry.id) ?? NOT_STUDIED;
 }

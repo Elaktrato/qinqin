@@ -43,10 +43,17 @@ function el(
 }
 
 /** Runs SAMPLE against stubs: `target` is the finder, `under` what elementFromPoint returns. */
-function runSample(target, under, { innerHeight = 800, vvHeight = innerHeight } = {}) {
+function runSample(target, under, { innerHeight = 800, vvHeight = innerHeight, rootStyle } = {}) {
 	const names = ['target', 'window', 'document', 'innerWidth', 'innerHeight', 'scrollX', 'scrollY'];
-	const window = { visualViewport: { width: 412, height: vvHeight, offsetTop: 0 } };
-	const document = { elementFromPoint: () => under };
+	const root = { nodeType: 1 };
+	const window = {
+		visualViewport: { width: 412, height: vvHeight, offsetTop: 0 },
+		getComputedStyle: (node) =>
+			node === root
+				? { scrollPaddingTop: 'auto', scrollPaddingBottom: 'auto', ...rootStyle }
+				: { scrollPaddingTop: '', scrollPaddingBottom: '' }
+	};
+	const document = { documentElement: root, elementFromPoint: () => under };
 	return new Function(...names, `return ${SAMPLE('target')}`)(target, window, document, 412, innerHeight, 0, 0);
 }
 
@@ -145,6 +152,17 @@ describe('SAMPLE', () => {
 		expect(field.scrolled).toBe(1);
 		expect(s.box.y).toBe(376);
 		expect(s.view.vh).toBe(520);
+	});
+
+	it('scrolls a target behind the fixed bottom bar (the root scroll padding) though it is inside the viewport', () => {
+		// A switch at 700-748 on an 800 px phone, under a bottom bar the root's scroll-padding-bottom (96 px) reserves.
+		const field = el('input', { rect: { left: 24, top: 700, width: 364, height: 48 } });
+		const s = runSample(field, field, { rootStyle: { scrollPaddingBottom: '96px' } });
+		expect(field.scrolled).toBe(1);
+		expect(s.box.y).toBe(376);
+		const clear = el('input', { rect: { left: 24, top: 600, width: 364, height: 48 } });
+		runSample(clear, clear, { rootStyle: { scrollPaddingBottom: '96px' } });
+		expect(clear.scrolled).toBe(0);
 	});
 
 	it('is null while the target is absent', () => {

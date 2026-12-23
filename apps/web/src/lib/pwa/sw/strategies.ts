@@ -2,8 +2,9 @@
 // caches, fetch, the digest and the clock are injected, so every rule is
 // tested with fakes (src/lib/testing/fakeCaches.ts).
 
-import { normalizeUrl, type Kind } from './classify';
+import { LANGUAGE_HEADER, apiCacheKey, withoutLanguageKey, type Kind } from './classify';
 import { scrubForCache } from './scrub';
+import { immutableResponse } from './lifecycle';
 import { REVOKED_CACHE, requestCredential, revokedKey } from './partition';
 
 export const HANZI_CACHE = 'qinqin-hanzi-v1';
@@ -20,7 +21,8 @@ export interface CacheLike {
 	match(request: Request | string): Promise<Response | undefined>;
 	put(request: Request | string, response: Response): Promise<void>;
 	delete(request: Request | string): Promise<boolean>;
-	keys(): Promise<readonly Request[]>;
+	/** With a request and ignoreSearch: the keys of that path only (the Cache API's own filter). */
+	keys(request?: Request | string, options?: { ignoreSearch?: boolean }): Promise<readonly Request[]>;
 }
 
 export interface CacheStorageLike {
@@ -39,6 +41,8 @@ export interface Deps {
 	shellCache: string;
 	origin: string;
 	timeouts: { navigate: number; api: number };
+	/** Keeps the worker alive for work that outlives the answer (the fetch event's waitUntil). */
+	keep?(work: Promise<unknown>): void;
 }
 
 /** A gateway or availability failure: the server is unreachable in effect. */
@@ -113,12 +117,27 @@ function marked(hit: Response): Response {
 	return new Response(hit.body, { status: hit.status, statusText: hit.statusText, headers });
 }
 
+/**
+ * otherLanguageCopies: the keys of the copies of `plain`'s read saved under an interface language other than `key`'s
+ * (apiCacheKey); none for a read not kept per language (`key` is `plain`).
+ */
+async function otherLanguageCopies(cache: CacheLike, key: string, plain: string, origin: string): Promise<string[]> {
+	if (key === plain) return [];
+	const keys = await cache.keys(plain, { ignoreSearch: true });
+	return keys
+		.map((k) => k.url)
+		.filter((u) => u !== key && u !== plain && new URL(withoutLanguageKey(u), origin).href === plain);
+}
+
 async function apiRequest(req: Request, d: Deps): Promise<Response> {
 	const credential = requestCredential(req.headers);
 	// classify() never sends such a request here; stay safe if one arrives.
 	if (credential === null) return d.fetch(req);
 	const name = await d.digest(credential);
-	const key = new URL(normalizeUrl(req.url), d.origin).href;
+	const key = new URL(apiCacheKey(req.url, req.headers.get(LANGUAGE_HEADER)), d.origin).href;
+	// The key without the language: a copy saved before the read was kept per language (an older worker), or under
+	// another language, answers while the language's own copy is missing; one copy per read is kept.
+	const plain = new URL(apiCacheKey(req.url, null), d.origin).href;
 	// A session signed out on this device: open() would re-create its partition.
 	if (await revoked(d, name)) return d.fetch(req);
 	const cache = await d.caches.open(name);
@@ -127,7 +146,12 @@ async function apiRequest(req: Request, d: Deps): Promise<Response> {
 		d,
 		d.timeouts.api,
 		async () => {
-			const hit = await cache.match(key);
+			let hit = await cache.match(key);
+			if (!hit && key !== plain) hit = await cache.match(plain);
+			for (const other of hit ? [] : await otherLanguageCopies(cache, key, plain, d.origin)) {
+				hit = await cache.match(other);
+				if (hit) break;
+			}
 			return hit ? marked(hit) : undefined;
 		},
 		async (res) => {
@@ -153,6 +177,11 @@ async function apiRequest(req: Request, d: Deps): Promise<Response> {
 				}
 				headers.delete('content-length');
 				await cache.put(key, new Response(body, { status: 200, statusText: copy.statusText, headers }));
+				if (key !== plain) {
+					await cache.delete(plain);
+					for (const other of await otherLanguageCopies(cache, key, plain, d.origin))
+						await cache.delete(other);
+				}
 			} catch {
 				// Quota or a closed cache: the live response is still returned.
 			}
@@ -188,11 +217,30 @@ async function navigateRequest(req: Request, d: Deps): Promise<Response> {
 	return networkFirst(req, d, d.timeouts.navigate, shell, async () => undefined);
 }
 
+/**
+ * A shell file from this version's shell cache, else from the network. A content-hashed file the install left out (an
+ * interface catalogue of a language this device did not use, shellLanguages.ts) is kept once fetched, so it works
+ * offline from then on.
+ */
 async function shellRequest(req: Request, d: Deps): Promise<Response> {
 	const cache = await d.caches.open(d.shellCache);
-	const hit = await cache.match(new URL(new URL(req.url).pathname, d.origin).href);
-	return hit ?? d.fetch(req);
+	const pathname = new URL(req.url).pathname;
+	const key = new URL(pathname, d.origin).href;
+	const hit = await cache.match(key);
+	if (hit) return hit;
+	const res = await d.fetch(req);
+	// Only a copy the server marked immutable: a server newer than this worker answers an unknown path with the SPA
+	// entry, also a 200.
+	if (res.status === 200 && IMMUTABLE_FILE.test(pathname) && immutableResponse(res)) {
+		// Not awaited: the page's import need not wait for the copy to be written; the event waits for it instead.
+		const put = cache.put(key, res.clone()).catch(() => undefined);
+		d.keep?.(put);
+	}
+	return res;
 }
+
+/** SvelteKit's content-hashed build output: the same URL always holds the same bytes. */
+const IMMUTABLE_FILE = /^\/_app\/immutable\//;
 
 /** cacheFirst: a public, immutable file kept on demand in a shared cache of at most `cap` entries, oldest out first. */
 async function cacheFirst(req: Request, d: Deps, name: string, cap: number, keepLang = false): Promise<Response> {

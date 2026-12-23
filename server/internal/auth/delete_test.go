@@ -80,10 +80,18 @@ var seedSQL = map[string][]string{
 	"dictionaries": {`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, scope, owner_user_id, installed_by, local)
 		VALUES ('~u' || ?1 || '.seed', 'd', '1', 'CC0', 'a', 't', 'personal', ?1, ?1, 1)`},
 	"user_storage_quotas": {`INSERT INTO user_storage_quotas (user_id, total_bytes, updated_at) VALUES (?1, 100, 't')`},
+	// #342: an AI budget for the account and its use of the server's key.
+	"user_ai_budgets": {`INSERT INTO user_ai_budgets (user_id, calls, updated_at) VALUES (?1, 10, 't')`},
+	"ai_server_usage": {`INSERT INTO ai_server_usage (user_id, month, calls) VALUES (?1, '2026-12', 1)`},
 	// #320: an announcement the user wrote (kept, author cleared) and the
 	// user's dismissal of it (removed).
 	"announcement_dismissals": {`INSERT INTO announcements (audience, severity, lang, title, body, starts_at, created_by, created_at, updated_at) VALUES ('all', 'info', 'en', 'a' || ?1, 'b', 't', ?1, 't', 't')`,
 		`INSERT INTO announcement_dismissals (announcement_id, user_id, dismissed_at) VALUES ((SELECT id FROM announcements WHERE title = 'a' || ?1), ?1, 't')`},
+	// Problem reports: one the user sent and changed, and a reader key they made.
+	"problem_reports":     {`INSERT INTO problem_reports (created_by, kind, summary, created_at, updated_at, updated_by) VALUES (?1, 'bug', 's' || ?1, 't', 't', ?1)`},
+	"problem_report_keys": {`INSERT INTO problem_report_keys (name, key_hash, hint, created_by, created_at) VALUES ('k', 'h' || ?1, 'abcdef', ?1, 't')`},
+	// #339: the user accepted the first version of the terms.
+	"terms_acceptances": {`INSERT INTO terms_acceptances (user_id, version, accepted_at) VALUES (?1, 1, 't')`},
 	// #329: the user blocks the first account and has a warning; reports and
 	// hidden content are kept tables (internal/safety's deletion test).
 	"user_blocks":     {`INSERT INTO user_blocks (user_id, target_id, created_at) SELECT ?1, MIN(id), 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
@@ -124,7 +132,8 @@ var seedSQL = map[string][]string{
 	// #334: a challenge the user made (with another person's target in it) and the user's own target.
 	"challenges": {`INSERT INTO challenges (group_id, user_id, name, start_date, end_date, created_at) VALUES (1, ?1, 'c', '2026-12-01', '2026-12-07', 't')`,
 		`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) SELECT MAX(id), 0, 0, 'reviews', 1, 't' FROM challenges WHERE user_id = ?1`},
-	"challenge_members": {`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) VALUES (999999, ?1, (SELECT MIN(id) FROM workspaces WHERE user_id = ?1), 'reviews', 1, 't')`},
+	"challenge_members":   {`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) VALUES (999999, ?1, (SELECT MIN(id) FROM workspaces WHERE user_id = ?1), 'reviews', 1, 't')`},
+	"group_board_members": {`INSERT INTO group_board_members (group_id, user_id, joined_at) VALUES (999999, ?1, 't')`},
 	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
 		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
 	// #187: an assignment the user made (kept, author cleared) and a done mark (goes).
@@ -225,7 +234,7 @@ func countFor(t *testing.T, sqlDB *sql.DB, table string, id int64) int {
 	t.Helper()
 	col := "user_id"
 	switch table {
-	case "invites":
+	case "invites", "problem_reports", "problem_report_keys":
 		col = "created_by"
 	case "dictionaries":
 		col = "owner_user_id"
@@ -456,6 +465,12 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 			// #314: bookkeeping of what a default wrote; after a restore every value counts as the user's own.
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
 				t.Errorf("default_marks: skip export (bookkeeping), drop on restore")
+			}
+		case tb.Name == "terms_acceptances":
+			// #339: the record of the terms the person accepted, listed in the
+			// export for information; a restore never changes what this server recorded.
+			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
+				t.Errorf("%s: exported for information, kept on restore", tb.Name)
 			}
 		case tb.Name == "user_blocks" || tb.Name == "safety_warnings":
 			// #329: listed in account.json for information (the ids are this

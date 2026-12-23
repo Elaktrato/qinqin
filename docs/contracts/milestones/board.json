@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "rule": "milestones/board",
+  "note": "The full list (contract 216, README \"The full list\"). Input: the enabled families, every reached id with its day (the history), the running values (reading in seconds; a missing family is unknown), the installed levels (members learned of the size) and the workspace's course parts. expect: the areas in order with their rows: key, family, tiers (how many), reached (how many), next (the first id not reached, null when all are), value, share (toward next; reached of all when the tier has no threshold or the value is unknown; 1 when all are reached), and the totals.",
+  "cases": [
+    {"name": "threshold families: progress toward the first tier not reached",
+     "note": "312 reviews: reviews:100 reached, next reviews:500, 312 / 500 = 0.624. Reading 5400 s: 1 h reached, next 5 h = 18000 s, 0.3. The reader area comes after study.",
+     "families": ["reviews", "reading-hours"],
+     "reached": [{"id": "reviews:100", "day": "2026-11-02"}, {"id": "reading-hours:1", "day": "2026-11-03"}],
+     "totals": {"reviews": 312, "reading-hours": 5400}, "levels": [], "course": null,
+     "expect": {"reached": 2, "total": 18, "areas": [
+       {"area": "study", "rows": [{"key": "reviews", "family": "reviews", "tiers": 9, "reached": 1, "next": "reviews:500", "value": 312, "share": 0.624}]},
+       {"area": "reading", "rows": [{"key": "reading-hours", "family": "reading-hours", "tiers": 9, "reached": 1, "next": "reading-hours:5", "value": 5400, "share": 0.3}]}
+     ]}},
+    {"name": "ever reached: a tier stays reached when the value drops; an unknown value counts tiers",
+     "note": "words-mature:10 was reached and 8 words are mature now: it stays reached, next 50, 8 / 50 = 0.16. characters-learned has no value (no character universe offline): 0 of 9, share 0 / 9 = 0.",
+     "families": ["words-mature", "characters-learned"],
+     "reached": [{"id": "words-mature:10", "day": "2026-11-02"}],
+     "totals": {"words-mature": 8, "characters-learned": null}, "levels": [], "course": null,
+     "expect": {"reached": 1, "total": 17, "areas": [
+       {"area": "words", "rows": [
+         {"key": "words-mature", "family": "words-mature", "tiers": 8, "reached": 1, "next": "words-mature:50", "value": 8, "share": 0.16},
+         {"key": "characters-learned", "family": "characters-learned", "tiers": 9, "reached": 0, "next": "characters-learned:10", "value": null, "share": 0}
+       ]}
+     ]}},
+    {"name": "a badge with one tier, all reached",
+     "note": "comeback has the one tier 1, reached: next null, share 1. early-bird 1 of 3 with 4 mornings: next 10, 0.4. Badges in row order: early bird before comeback.",
+     "families": ["comeback", "early-bird"],
+     "reached": [{"id": "comeback:1", "day": "2026-11-16"}, {"id": "early-bird:1", "day": "2026-11-02"}],
+     "totals": {"comeback": 1, "early-bird": 4}, "levels": [], "course": null,
+     "expect": {"reached": 2, "total": 4, "areas": [
+       {"area": "badges", "rows": [
+         {"key": "early-bird", "family": "early-bird", "tiers": 3, "reached": 1, "next": "early-bird:10", "value": 4, "share": 0.4},
+         {"key": "comeback", "family": "comeback", "tiers": 1, "reached": 1, "next": null, "value": 1, "share": 1}
+       ]}
+     ]}},
+    {"name": "levels and the course: one row per level, named parts by count",
+     "note": "Level HSK 1: 120 of 150 learned, 0.8; a level of size 0 is left out. The course has 3 units (1 done by its own work: 1 / 3), 1 section (0 / 1), no scripts (no row), 260 characters (100 reached; course-characters:250 is not in the history, so it is next, its share capped at 1), 40 words (next 50, 0.8). course-started reached, graduated not (0 / 1). Course families come in their own order: started, unit, section, characters, words, graduated. Tiers: 1 + 1 + 3 + 1 + 4 + 8 + 1 = 19.",
+     "families": ["level-complete", "course-started", "course-unit", "course-section", "course-script", "course-characters", "course-words", "course-graduated"],
+     "reached": [{"id": "course-started:zh-course", "day": "2026-11-01"}, {"id": "course-unit:zh-course:hello", "day": "2026-11-02"}, {"id": "course-characters:zh-course:100", "day": "2026-11-05"}],
+     "totals": {},
+     "levels": [{"id": "level-complete:d-lvl-hsk-words-b06fd2ac", "value": 120, "size": 150}, {"id": "level-complete:d-lvl-hsk-words-00000000", "value": 0, "size": 0}],
+     "course": {"id": "zh-course", "units": ["hello", "numbers", "family"], "sections": ["start"], "scripts": [], "characters": 260, "words": 40},
+     "expect": {"reached": 3, "total": 19, "areas": [
+       {"area": "levels", "rows": [{"key": "level-complete:d-lvl-hsk-words-b06fd2ac", "family": "level-complete", "tiers": 1, "reached": 0, "next": "level-complete:d-lvl-hsk-words-b06fd2ac", "value": 120, "share": 0.8}]},
+       {"area": "course", "rows": [
+         {"key": "course-started", "family": "course-started", "tiers": 1, "reached": 1, "next": null, "value": null, "share": 1},
+         {"key": "course-unit", "family": "course-unit", "tiers": 3, "reached": 1, "next": "course-unit:zh-course:numbers", "value": null, "share": 0.3333333333333333},
+         {"key": "course-section", "family": "course-section", "tiers": 1, "reached": 0, "next": "course-section:zh-course:start", "value": null, "share": 0},
+         {"key": "course-characters", "family": "course-characters", "tiers": 4, "reached": 1, "next": "course-characters:zh-course:250", "value": 260, "share": 1},
+         {"key": "course-words", "family": "course-words", "tiers": 8, "reached": 0, "next": "course-words:zh-course:50", "value": 40, "share": 0.8},
+         {"key": "course-graduated", "family": "course-graduated", "tiers": 1, "reached": 0, "next": "course-graduated:zh-course", "value": null, "share": 0}
+       ]}
+     ]}},
+    {"name": "families that are not enabled are left out; so is the course without a copy",
+     "note": "Only streak is enabled (reviews:100 in the history is not shown, it is not counted either). The course families are enabled but there is no course: no course area.",
+     "families": ["streak", "course-unit"],
+     "reached": [{"id": "reviews:100", "day": "2026-11-02"}, {"id": "streak:3", "day": "2026-11-04"}],
+     "totals": {"streak": 0}, "levels": [], "course": null,
+     "expect": {"reached": 1, "total": 11, "areas": [
+       {"area": "study", "rows": [{"key": "streak", "family": "streak", "tiers": 11, "reached": 1, "next": "streak:7", "value": 0, "share": 0}]}
+     ]}}
+  ]
+}

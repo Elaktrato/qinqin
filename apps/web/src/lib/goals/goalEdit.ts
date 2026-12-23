@@ -45,6 +45,7 @@ export function formFrom(row: GoalsRow | null, today: string): GoalFormState {
 	};
 }
 
+/** The error for a goal target out of range, with the maximum for the unit. */
 export function rangeError(unit: 'count' | 'minutes'): string {
 	return unit === 'minutes'
 		? t('settings.goal.rangeMinutes', { max: MAX_MINUTES_TARGET })
@@ -56,6 +57,7 @@ function wholeNumber(text: string): number | null {
 	return /^\d+$/.test(trimmed) ? Number(trimmed) : null;
 }
 
+/** The goal edit a form describes (null: no goal), or the error to show. */
 export function validateForm(
 	s: GoalFormState | OtherGoalFormState,
 	options: readonly MetricOption[]
@@ -161,8 +163,8 @@ export function planOtherAction(
 	return 'error' in planned ? { error: editError(planned.error) } : planned;
 }
 
-/** newGoalId: a random slot id (8 base-36 characters; unique in one row is enough). */
+/** newGoalId: a random slot id (8 base-32 characters, 40 bits; unique in one row is enough). */
 export function newGoalId(): string {
 	const bytes = crypto.getRandomValues(new Uint8Array(8));
-	return [...bytes].map((b) => (b % 36).toString(36)).join('');
+	return [...bytes].map((b) => (b & 31).toString(32)).join('');
 }

@@ -1,0 +1,11 @@
+{
+  "id": "ru-words-wiktionary",
+  "name": "Russian words (Wiktionary)",
+  "version": "openrussian@50e210c+kaikki@2026-12-20",
+  "type": "dictionary",
+  "language": "ru",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Wiktionary contributors (English Wiktionary, https://en.wiktionary.org, and German Wiktionary, https://de.wiktionary.org), extracted by kaikki.org (https://kaikki.org, wiktextract)",
+  "notice": "Russian words that ru-words lacks, with their stress, part of speech, gender, animacy, aspect and aspect partners and their declension and conjugation tables, from [English Wiktionary](https://en.wiktionary.org) and [German Wiktionary](https://de.wiktionary.org) (via [kaikki.org](https://kaikki.org)), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This pack holds no meanings: the meaning packs of one language each (enwiktionary-ru-en, dewiktionary-ru-de) add them. Names and inflected forms are left out. qinqin converted Wiktionary's stress marks and chose the forms automatically, without a person checking each; this may contain errors.",
+  "format": "json"
+}

@@ -29,8 +29,11 @@ var repoRoot = filepath.Join("..", "..", "..")
 
 // TestShippedSetsResolveInTheCommittedDictionaries resolves every shipped set against the dictionaries the repository
 // ships (plugins/data/cedict and plugins/data/jmdict), imported with the real importer but cut down to the entries
-// that carry one of the set's forms or readings (every entry the resolver could choose between). Every word must
-// resolve, to its own entry, carrying the word's form (or kana) and its reading when the set names one, and the picture
+// that carry one of the set's forms or readings (every entry the resolver could choose between), and the Russian set
+// against its cut of ru-words and the two OpenRussian meaning packs (testdata/ru, rufixture_test.go), the Portuguese
+// set against its cut of pt-words and the two Wiktionary meaning packs (testdata/pt, ptfixture_test.go). Every word must
+// resolve, to its own entry (its key's, when it names one), carrying the word's form (or kana) and its reading when
+// the set names one, and the picture
 // the server would serve for that entry (the best row of the committed images mappings for its targets,
 // docs/contracts/images/README.md "Resolution") must be the picture the set names, so the set never promises a
 // picture the learner does not get. TestRealDictionaries does the same against a full seed when one is at hand.
@@ -71,6 +74,23 @@ func TestShippedSetsResolveInTheCommittedDictionaries(t *testing.T) {
 			t.Fatalf("%s: %v", src.dir, err)
 		}
 	}
+	for _, fx := range []struct {
+		language, dir string
+		packs         []struct{ dir, file string }
+	}{{"ru", ruFixture, ruFixturePacks}, {"pt", ptFixture, ptFixturePacks}} {
+		if words[fx.language] == nil {
+			continue
+		}
+		for _, src := range fx.packs {
+			p, err := pack.LoadPack(filepath.Join(fx.dir, src.dir))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := dict.ImportLexicon(ctx, sqlDB, &p); err != nil {
+				t.Fatalf("%s: %v", src.dir, err)
+			}
+		}
+	}
 	store := lexicon.Store{DB: sqlDB}
 	pictures := committedMappings(t)
 	for _, s := range sets {
@@ -104,6 +124,9 @@ func TestShippedSetsResolveInTheCommittedDictionaries(t *testing.T) {
 			if w.Reading != "" && !carries(e, "", w.Reading) {
 				t.Errorf("%s: %s resolves to %s, which does not have the reading %s", s.ID, w.Form, e.Key, w.Reading)
 			}
+			if w.Key != "" && e.Key != w.Key {
+				t.Errorf("%s: %s resolves to %s, not to its key %s", s.ID, w.Form, e.Key, w.Key)
+			}
 			if w.Picture.Target != "" && !slices.Contains(pictureTargets(e), w.Picture.Target) {
 				t.Errorf("%s: %s resolves to %s, but its picture is mapped to %s", s.ID, w.Form, e.Key, w.Picture.Target)
 			}
@@ -130,7 +153,7 @@ func TestShippedSetsResolveInTheCommittedDictionaries(t *testing.T) {
 			if len(e.Senses) > 0 && len(e.Senses[0].Glosses) > 0 {
 				gloss = e.Senses[0].Glosses[0]
 			}
-			t.Logf("%s\t%s\t%s\t%s\tgloss=%q\twant=%q\tpicture=%s\ttopics=%s", s.ID, w.Form, w.Reading, e.Key, gloss, w.Gloss, w.Picture.Concept, strings.Join(slices.Compact(themes), ","))
+			t.Logf("%s\t%s\t%s\t%s\tgloss=%q\twant=%q\twantDe=%q\tpicture=%s\ttopics=%s", s.ID, w.Form, w.Reading, e.Key, gloss, w.Gloss, w.GlossDe, w.Picture.Concept, strings.Join(slices.Compact(themes), ","))
 		}
 		// Section 0 of a course is the Starter set itself, so a word needs no topic to be placed; the words the
 		// topic labels (#220) do not cover yet are reported for the people who extend them.
@@ -141,7 +164,7 @@ func TestShippedSetsResolveInTheCommittedDictionaries(t *testing.T) {
 }
 
 // carries says whether e has form as a written form (or, for a kana form, as a kana reading) and reading as a
-// reading; an empty argument is not checked.
+// reading (kana, pinyin, or the stressed form of a Russian word); an empty argument is not checked.
 func carries(e *lexicon.Entry, form, reading string) bool {
 	if form != "" {
 		has := e.Key == form
@@ -157,7 +180,7 @@ func carries(e *lexicon.Entry, form, reading string) bool {
 	}
 	if reading != "" {
 		for _, r := range e.Readings {
-			if r.Value == reading && (r.Type == "kana" || r.Type == "pinyin") {
+			if r.Value == reading && (r.Type == "kana" || r.Type == "pinyin" || r.Type == "stress") {
 				return true
 			}
 		}

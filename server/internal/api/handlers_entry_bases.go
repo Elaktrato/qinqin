@@ -8,6 +8,7 @@ import (
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
 	"qinqin/internal/overlay"
+	"qinqin/internal/pitch"
 )
 
 const (
@@ -21,8 +22,9 @@ const (
 // members the request asked for with "with" (#305, the card browser).
 type entryBaseWith struct {
 	model.EntryBase
-	Glosses *[]string      `json:"glosses,omitempty"`
-	Levels  *[]lookupLevel `json:"levels,omitempty"`
+	Glosses *[]string       `json:"glosses,omitempty"`
+	Levels  *[]lookupLevel  `json:"levels,omitempty"`
+	Pitch   *[]pitchReading `json:"pitch,omitempty"`
 }
 
 // handleEntryBases serves POST /api/entries/bases {"ids":[...]}: the base
@@ -32,8 +34,12 @@ type entryBaseWith struct {
 // so a deck list and the entry page agree; nothing of it reaches another
 // user. It exists so a client can read a whole deck's written forms and
 // readings in a few requests instead of one per entry. An optional
-// "with": ["glosses", "levels"] adds the entry's glosses (entryGlosses) and
-// its lowest level per scheme (the entry page's badge rule); unknown names
+// "with": ["glosses", "levels"] adds the entry's glosses (entryGlosses, in
+// the caller's gloss preference; the answer then varies on it) and
+// its lowest level per scheme (the entry page's badge rule); "pitch" adds
+// the pitch accent of its kana readings in the shape of GET
+// /api/entries/{id}/pitch, of the readings the row shows (the dictionary
+// corrections and the caller's own edit applied) (the hear-the-pitch drill sorts many words by pattern); unknown names
 // are ignored (docs/contracts/decks/README.md "Entry bases").
 func (s *dictAPI) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
@@ -60,13 +66,15 @@ func (s *dictAPI) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 			ids = append(ids, id)
 		}
 	}
-	var withGlosses, withLevels bool
+	var withGlosses, withLevels, withPitch bool
 	for _, name := range req.With {
 		switch name {
 		case "glosses":
 			withGlosses = true
 		case "levels":
 			withLevels = true
+		case "pitch":
+			withPitch = true
 		}
 	}
 	store := lexicon.Store{DB: s.db}
@@ -103,23 +111,46 @@ func (s *dictAPI) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	pref := ""
+	if withGlosses {
+		varyGlossPreference(w)
+		pref = s.glossPreferenceOf(r, u.ID)
+	}
+	var pitchPacks []pitch.PackInfo
+	if withPitch {
+		if pitchPacks, err = pitch.List(r.Context(), s.db); err != nil {
+			writeInternal(w, r, err)
+			return
+		}
+	}
 	out := make([]entryBaseWith, len(list))
 	for i := range list {
 		out[i].EntryBase = list[i]
 		if withGlosses {
-			g := entryGlosses(es[i].Senses)
+			g := entryGlosses(lexicon.PreferGlossLanguage(es[i].Senses, pref))
 			out[i].Glosses = &g
 		}
 		if withLevels {
 			l := levelViews(lv[es[i].ID])
 			out[i].Levels = &l
 		}
+		if withPitch {
+			p, err := s.entryPitch(r.Context(), &es[i], pitchPacks, list[i].Readings)
+			if err != nil {
+				writeInternal(w, r, err)
+				return
+			}
+			out[i].Pitch = &p
+		}
 	}
 	writeJSON(w, http.StatusOK, out)
 }
 
 // entryGlosses are the glosses of an entry's senses in sense order, blanks
-// and repeats dropped, at most maxBaseGlosses; never nil.
+// and repeats dropped, at most maxBaseGlosses; never nil. The handler hands
+// it the senses in the caller's gloss preference order
+// (lexicon.PreferGlossLanguage), so a Spanish dictionary installed first
+// does not fill an English reader's eight glosses.
 func entryGlosses(senses []lexicon.Sense) []string {
 	out := []string{}
 	seen := map[string]bool{}

@@ -7,6 +7,7 @@ export interface TermSegment {
 	match: boolean;
 }
 
+/** Splits a sentence around every occurrence of the term so the page can set it apart (#104). */
 export function markTerm(sentence: string, term: string): TermSegment[] {
 	if (!term || !sentence.includes(term)) return sentence ? [{ text: sentence, match: false }] : [];
 	const out: TermSegment[] = [];

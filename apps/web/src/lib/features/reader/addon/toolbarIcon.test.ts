@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ICON_PATH, dimPixels, paintToolbar } from './toolbarIcon';
+import { BADGE_COLOR, BADGE_DOT, ICON_PATH, dimPixels, paintBadge, paintToolbar } from './toolbarIcon';
 
 // The toolbar button shows the switch (#372): the add-on's icon when on, a dimmed copy (grey, fainter) when off.
 
@@ -25,5 +25,24 @@ describe('paintToolbar', () => {
 			paintToolbar({ setIcon }, false, async () => Promise.reject(new Error('no OffscreenCanvas')))
 		).resolves.toBe(false);
 		expect(setIcon).not.toHaveBeenCalled();
+	});
+});
+
+// The update notice's dot (#754): a badge on the toolbar button while "Version X is available" shows.
+describe('paintBadge', () => {
+	it('a dot while there is a notice, nothing otherwise', async () => {
+		const setBadgeText = vi.fn(async (_d: { text: string }) => undefined);
+		const setBadgeBackgroundColor = vi.fn(async (_d: { color: string }) => undefined);
+		const action = { setIcon: async () => undefined, setBadgeText, setBadgeBackgroundColor };
+		expect(await paintBadge(action, true)).toBe(true);
+		expect(await paintBadge(action, false)).toBe(true);
+		expect(setBadgeText.mock.calls).toEqual([[{ text: BADGE_DOT }], [{ text: '' }]]);
+		expect(setBadgeBackgroundColor.mock.calls).toEqual([[{ color: BADGE_COLOR }]]);
+		expect(BADGE_DOT).toHaveLength(1);
+	});
+	it('a browser without a badge keeps going', async () => {
+		expect(await paintBadge({ setIcon: async () => undefined }, true)).toBe(false);
+		const failing = { setIcon: async () => undefined, setBadgeText: async () => Promise.reject(new Error('x')) };
+		expect(await paintBadge(failing, true)).toBe(false);
 	});
 });

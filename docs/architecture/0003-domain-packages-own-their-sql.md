@@ -26,7 +26,7 @@ with its Rulings is `docs/superpowers/plans/2026-11-24-domain-packages.md`.
     `workspace_id`, which empties it or keeps it for a stated reason (`library_deletions`, the sync log that
     tells other devices the workspace's books are gone).
   - `server/internal/lang` (`server/internal/lang/registry.go`): the language registry next to the language
-    rules: `Installed`, `Known`, `Exists`, `AddData`, `AddDataRow`, `Use` with `Usage`, `Remove`,
+    rules: `Installed`, `Known`, `Exists`, `AddDataThen`, `AddDataRow`, `Use` with `Usage`, `Remove`,
     `WorkspaceCounts`.
   - `server/internal/audio`: `ClipActive`, `Packs`, `Credits`; `server/internal/dict`: `List`, `ByPack`,
     `PackOf`, `Credits`; `server/internal/auth`: `CountUsers`, `ActiveUser`, `Username`, `Disabled`,
@@ -53,7 +53,8 @@ with its Rulings is `docs/superpowers/plans/2026-11-24-domain-packages.md`.
   function (`auth.Username`), which costs a little ceremony.
 - A new table with a `workspace_id` fails the workspace schema guard until `Delete` has a rule for it; a new
   table that references a user fails the user deletion guard until the deletion registry
-  (`server/internal/auth/delete.go`) lists it.
+  (`server/internal/auth/delete.go`) lists it; a new table that refers to a group fails the group deletion guard
+  until the group delete rules (`server/internal/groups/delete.go`) have one for it.
 
 ## Allowed / Not allowed
 
@@ -97,6 +98,12 @@ Not allowed:
 - `TestSchemaGuardEveryUserTableIsListed` (`server/internal/auth/delete_test.go`) does the same for the
   account deletion: every table with a user reference column, `workspace_id` included, must be in the deletion
   registry.
+- `TestEveryGroupTableHasADeleteRule` (`server/internal/groups/delete_rules_test.go`) does it for the group
+  delete (#591): every table with a `group_id`, `owner_group_id` or `scope_group` column or a foreign key to `user_groups` needs
+  a rule in `groups.Rules` (its rows go, or stay without the group for a stated reason), and a rule needs such a
+  table. The group delete tests also check that no such column still names the deleted group. Inbox items name a
+  group's content only by id (`notifications.ref`, `dedupe`), which the guard cannot see; `notify.ForgetGroup` clears
+  them.
 - `TestMovedRoutesAnswerAsBefore` (`server/internal/api/domain_pins_test.go`) compares the answers of the moved
   routes with `server/internal/api/testdata/domain_routes.golden`, written on the code before the move.
 - Review, since no check sees these: business rules in a handler without SQL (a decision on data the handler

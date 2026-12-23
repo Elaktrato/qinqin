@@ -65,6 +65,7 @@ const (
 	skipDeckFeedback  = "ratings and comments on decks shared on this server (#336): their ids mean nothing elsewhere"
 	skipActivity      = "activity feed sharing and reactions between people of this server (#335): their ids mean nothing elsewhere"
 	skipChallenges    = "group challenges of this server (#334): their ids mean nothing elsewhere"
+	skipGroupBoard    = "the weekly group boards of this server the user is on: their ids mean nothing elsewhere"
 	skipSecurity      = "security or account data: never part of a personal export"
 	skipDraft         = "temporary drafts"
 	skipIndex         = "a derived search index, rebuilt from the content"
@@ -151,6 +152,10 @@ var userTables = []UserTable{
 	{Name: "reminder_facts", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM reminder_facts WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "a derived cache the clients publish again", Restore: RestoreKeep},
 	{Name: "push_subscriptions", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM push_subscriptions WHERE user_id = ?1`}, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
+	// The problem-report reader keys an administrator made go with them (#685; migration 146's trigger deletes them
+	// with the users row too).
+	{Name: "problem_report_keys", Columns: []string{"created_by"}, Statements: []string{`DELETE FROM problem_report_keys WHERE created_by = ?1`},
+		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	{Name: "reminder_deliveries", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM reminder_deliveries WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "a delivery log of this server", Restore: RestoreKeep},
 	{Name: "journal_photos", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM journal_photos WHERE user_id = ?1`},
@@ -204,6 +209,11 @@ var userTables = []UserTable{
 	// restore keeps them.
 	{Name: "announcement_dismissals", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM announcement_dismissals WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "display state of this server's announcements", Restore: RestoreKeep},
+	// Terms acceptances (#339, migration 131): which version of this
+	// server's terms the person accepted, and when. Theirs to take along;
+	// a restore never changes what this server recorded.
+	{Name: "terms_acceptances", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM terms_acceptances WHERE user_id = ?1`},
+		Export: ExportRows, Restore: RestoreKeep},
 	// Safety (#329, migration 089). Blocks: the blocker's list, removed with
 	// either account; exported (the user's own choice), kept on restore (the
 	// ids are this server's). Warnings: addressed to the warned person,
@@ -354,6 +364,12 @@ var userTables = []UserTable{
 	// account, not the user's data.
 	{Name: "user_storage_quotas", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_storage_quotas WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "an administrator's storage limit for the account", Restore: RestoreKeep},
+	// Admin-provided AI (#342, migration 132): an administrator's budget for
+	// the account and what the account spent of the server's key.
+	{Name: "user_ai_budgets", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_ai_budgets WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "an administrator's AI budget for the account", Restore: RestoreKeep},
+	{Name: "ai_server_usage", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM ai_server_usage WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "this server's record of the account's use of its AI key", Restore: RestoreKeep},
 	{Name: "inactivity_marks", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM inactivity_marks WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "the inactive account policy's state for the account", Restore: RestoreKeep},
 	// Shared decks (#142, migration 098): what the user published goes with
@@ -426,6 +442,11 @@ var userTables = []UserTable{
 	{Name: "challenge_members", Columns: []string{"user_id", "workspace_id"},
 		Statements: []string{`DELETE FROM challenge_members WHERE user_id = ?1`},
 		Export:     ExportSkip, ExportReason: skipChallenges, Restore: RestoreKeep},
+	// The weekly group boards the user is on (migration 140). Community data
+	// of this server: never in a personal export, kept on restore.
+	{Name: "group_board_members", Columns: []string{"user_id"},
+		Statements: []string{`DELETE FROM group_board_members WHERE user_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipGroupBoard, Restore: RestoreKeep},
 	// Two-factor data and pending one-time-code challenges: secrets, never exported.
 	{Name: "mfa_totp", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM mfa_totp WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
@@ -484,6 +505,13 @@ var keptTables = []UserTable{
 		Export: ExportSkip, ExportReason: "moderation records of this server", Restore: RestoreKeep},
 	{Name: "hidden_content", Columns: []string{"created_by"}, Statements: []string{`UPDATE hidden_content SET created_by = NULL WHERE created_by = ?1`},
 		Export: ExportSkip, ExportReason: "moderation records of this server", Restore: RestoreKeep},
+	// Problem reports (docs/contracts/problem-reports/) are told to the server's administrators: a person's reports
+	// stay without them, an administrator who changed one becomes nobody.
+	{Name: "problem_reports", Columns: []string{"created_by", "updated_by"},
+		Statements: []string{
+			`UPDATE problem_reports SET created_by = NULL WHERE created_by = ?1`,
+			`UPDATE problem_reports SET updated_by = NULL WHERE updated_by = ?1`},
+		Export: ExportSkip, ExportReason: "reports to this server's administrators", Restore: RestoreKeep},
 	// The inactive account policy (#341): who last changed it becomes nobody.
 	{Name: "inactivity_policy", Columns: []string{"updated_by"}, Statements: []string{`UPDATE inactivity_policy SET updated_by = NULL WHERE updated_by = ?1`},
 		Export: ExportSkip, ExportReason: "instance settings", Restore: RestoreKeep},

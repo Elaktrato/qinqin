@@ -2,6 +2,10 @@
 // notices an update waiting behind the running worker, and applies it on the
 // user's say-so. The worker never takes over by itself (see sw/lifecycle.ts).
 
+import { apiOrigin } from '#lib/api/origin.ts';
+import { loadedCatalogueLanguages } from '#lib/i18n/index.ts';
+import { recordShellLanguages } from './sw/shellLanguages';
+
 interface WorkerLike extends EventTarget {
 	state: string;
 	postMessage(message: unknown): void;
@@ -21,9 +25,25 @@ export interface RegistrationEnv {
 	serviceWorker: ContainerLike | undefined;
 	reload(): void;
 	setInterval(handler: () => void, ms: number): number;
+	/**
+	 * Notes this page's catalogue languages for the worker's next install (sw/shellLanguages.ts), before it registers.
+	 * Never rejects.
+	 */
+	recordLanguages?(): Promise<void>;
 }
 
 const HOUR_MS = 3_600_000;
+const RECORD_WAIT_MS = 2_000;
+const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * workerScript: the worker's script URL. A web app bundled in the Android app (#456) names its server's origin in
+ * the query, so the worker knows which cross-origin requests are its API (sw/worker.ts, `apiOriginOf`); a new server
+ * is a new script URL, so the worker updates with it.
+ */
+export function workerScript(api: string): string {
+	return api === '' ? '/service-worker.js' : `/service-worker.js?api=${encodeURIComponent(api)}`;
+}
 
 export interface WorkerRegistration {
 	/** True while a new version is installed and waiting for the user's Reload. */
@@ -33,6 +53,7 @@ export interface WorkerRegistration {
 	apply(): void;
 }
 
+/** Registers the service worker (secure pages only), notices an update waiting and applies it when the user asks. */
 export function createWorkerRegistration(env: RegistrationEnv): WorkerRegistration {
 	let available = $state(false);
 	let registration: RegistrationLike | null = null;
@@ -50,7 +71,9 @@ export function createWorkerRegistration(env: RegistrationEnv): WorkerRegistrati
 			// update. Without a controller it is the first install (nothing to offer).
 			const hadController = container.controller !== null;
 			wasControlled = hadController;
-			registration = await container.register('/service-worker.js', { scope: '/', updateViaCache: 'none' });
+			// Before registering, so a first install reads it too; a Cache API that hangs delays registration by 2 s at most.
+			if (env.recordLanguages) await Promise.race([env.recordLanguages(), wait(RECORD_WAIT_MS)]);
+			registration = await container.register(workerScript(apiOrigin()), { scope: '/', updateViaCache: 'none' });
 			const reg = registration;
 			if (hadController && reg.waiting) available = true;
 			reg.addEventListener('updatefound', () => {
@@ -112,6 +135,10 @@ export function browserRegistrationEnv(): RegistrationEnv {
 				: undefined;
 		},
 		reload: () => location.reload(),
-		setInterval: (handler, ms) => window.setInterval(handler, ms)
+		setInterval: (handler, ms) => window.setInterval(handler, ms),
+		recordLanguages: () =>
+			typeof caches === 'undefined'
+				? Promise.resolve()
+				: recordShellLanguages(caches, loadedCatalogueLanguages(), Date.now())
 	};
 }

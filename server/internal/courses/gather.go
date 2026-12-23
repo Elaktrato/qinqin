@@ -24,15 +24,15 @@ import (
 	"qinqin/internal/topics"
 )
 
-// fillFormat changes whenever the filled course gains or changes a member (contract 178: Taiwan readings, a word's
-// bopomofo).
-const fillFormat = "fill:178"
+// fillFormat changes whenever the filled course gains or changes a member (contract 247: stressed texts, a grammar
+// lesson's languages; 178: Taiwan readings, a word's bopomofo).
+const fillFormat = "fill:247"
 
 // maxEstimateWords caps the frequency rows a level estimate resolves (the last cut-off, at most this many).
 const maxEstimateWords = 20000
 
 // readingTypes are the reading types a course word shows, best first.
-var readingTypes = []string{"pinyin", "kana"}
+var readingTypes = []string{"pinyin", "kana", "stress"}
 
 // gathered is what Fill reads from the installed packs.
 type gathered struct {
@@ -385,7 +385,7 @@ func (c *Cache) Get(ctx context.Context, sqlDB *sql.DB, packID string) (Served, 
 	if err != nil {
 		return Served{}, err
 	}
-	course, err := Parse([]byte(p.raw))
+	course, err := parsed.of(p.ID, p.hash, p.raw)
 	if err != nil {
 		return Served{}, fmt.Errorf("courses: stored course %s: %w", packID, err)
 	}

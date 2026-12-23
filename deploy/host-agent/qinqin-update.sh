@@ -11,7 +11,10 @@
 # Configuration (default /etc/qinqin-update.conf, or $QINQIN_AGENT_CONF), shell
 # assignments: COMPOSE_DIR, UPDATES_DIR, IMAGE_REPO; optional SERVICE
 # (default qinqin), STATE_DIR (default /var/lib/qinqin-update), DOCKER
-# (default docker). See qinqin-update.conf.example.
+# (default docker); the signature check (#582): VERIFY_SIGNATURE (auto,
+# require or off; default auto), COSIGN (default cosign), SIGNER_WORKFLOW and
+# SIGNER_ISSUER (default qinqin's release workflow and GitHub's sign-in
+# service). See qinqin-update.conf.example.
 set -eu
 
 CONF=${QINQIN_AGENT_CONF:-/etc/qinqin-update.conf}
@@ -23,6 +26,10 @@ CONF=${QINQIN_AGENT_CONF:-/etc/qinqin-update.conf}
 SERVICE=${SERVICE:-qinqin}
 STATE_DIR=${STATE_DIR:-/var/lib/qinqin-update}
 DOCKER=${DOCKER:-docker}
+VERIFY_SIGNATURE=${VERIFY_SIGNATURE:-auto}
+COSIGN=${COSIGN:-cosign}
+SIGNER_WORKFLOW=${SIGNER_WORKFLOW:-https://github.com/Elaktrato/qinqin/.github/workflows/build.yml}
+SIGNER_ISSUER=${SIGNER_ISSUER:-https://token.actions.githubusercontent.com}
 
 # The shared directory is writable by the container, so every name in it may be
 # a symlink, a FIFO or a directory the container planted (#330 review infra-1).
@@ -33,6 +40,28 @@ DOCKER=${DOCKER:-docker}
 # following it.
 req="$UPDATES_DIR/request.json"
 [ -e "$req" ] || [ -L "$req" ] || exit 0
+
+# The shared directory's own path must not be the container's either: if it
+# sat in a directory the container owns (inside the data volume), the
+# container could swap it for a link and steer the moves below into any host
+# directory. So UPDATES_DIR is an absolute path, not a link, and every
+# directory above it is no link and belongs to root (or the agent's own user).
+shared_dir_ok() {
+	case $UPDATES_DIR in /*) ;; *) return 1 ;; esac
+	[ -d "$UPDATES_DIR" ] && [ ! -L "$UPDATES_DIR" ] || return 1
+	me=$(id -u)
+	d=$UPDATES_DIR
+	while [ "$d" != / ]; do
+		d=$(dirname -- "$d")
+		[ ! -L "$d" ] || return 1
+		owner=$(stat -c %u -- "$d") || return 1
+		[ "$owner" = 0 ] || [ "$owner" = "$me" ] || return 1
+	done
+}
+if ! shared_dir_ok; then
+	echo "qinqin-update: refusing UPDATES_DIR=$UPDATES_DIR: it must be a real directory whose parents all belong to root (keep it outside the data volume)" >&2
+	exit 1
+fi
 umask 077
 mkdir -p "$STATE_DIR"
 taken="$STATE_DIR/request.$$"
@@ -79,7 +108,102 @@ fi
 printf '%s\n' "$nonce" >>"$seen"
 
 image="$IMAGE_REPO:$tag"
-status running "pulling $image"
+
+# The signature check (#582). The release workflow signs every image it
+# publishes, keyless, by digest: a release tag from that tag's own run, latest
+# from main's. So the signer the agent asks for is the one that must have
+# built this tag; for a release tag that also refuses an older signed image
+# moved onto it (latest accepts any build of main). auto checks when cosign is
+# installed, require refuses an update without it, off never checks.
+case "$VERIFY_SIGNATURE" in
+auto)
+	if command -v "$COSIGN" >/dev/null 2>&1; then verify=yes; else verify=no; fi
+	;;
+require)
+	if ! command -v "$COSIGN" >/dev/null 2>&1; then
+		status failed "VERIFY_SIGNATURE=require but cosign is not installed"
+		exit 1
+	fi
+	verify=yes
+	;;
+off) verify=no ;;
+*)
+	status failed "VERIFY_SIGNATURE must be auto, require or off"
+	exit 1
+	;;
+esac
+if [ "$tag" = latest ]; then
+	signer="$SIGNER_WORKFLOW@refs/heads/main"
+else
+	signer="$SIGNER_WORKFLOW@refs/tags/$tag"
+fi
+
+# cosign keeps Sigstore's trust root under $HOME; a systemd service may run
+# without one. The account's own home, so that docker and cosign still find
+# the registry logins in ~/.docker.
+if [ -z "${HOME:-}" ]; then
+	HOME=$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f6)
+	[ -n "$HOME" ] || HOME=$STATE_DIR
+	export HOME
+fi
+
+note=""
+if [ "$verify" = yes ]; then
+	# cosign 2 looks only for legacy signatures by default and finds none on
+	# these releases; say so instead of reporting every release as unverifiable.
+	if "$COSIGN" version 2>&1 | grep -Eq 'GitVersion:[[:space:]]*v?[0-2]\.'; then
+		status failed "cosign 3 or newer is needed to verify the image"
+		exit 1
+	fi
+	# Verified first, pulled after: cosign resolves the tag in the registry
+	# and checks the signature of that digest; the agent then pulls that
+	# digest, never the tag, so nothing on this host changes before the check
+	# and a tag moved in the registry meanwhile is not followed.
+	status running "verifying the signature of $image"
+	if ! out=$("$COSIGN" verify "$image" --certificate-identity "$signer" \
+		--certificate-oidc-issuer "$SIGNER_ISSUER"); then
+		status failed "the signature of $image could not be verified (see journalctl -u qinqin-update); nothing was changed"
+		exit 1
+	fi
+	digests=$(printf '%s' "$out" | grep -o '"image":{"docker-manifest-digest":"sha256:[0-9a-f]\{64\}"}' |
+		grep -o 'sha256:[0-9a-f]*' | sort -u)
+	if [ -z "$digests" ] || [ "$(printf '%s\n' "$digests" | wc -l)" -ne 1 ]; then
+		status failed "cosign named no single verified digest for $image; nothing was changed"
+		exit 1
+	fi
+	pinned="$IMAGE_REPO@$digests"
+	# compose must start the verified image without pulling the tag again
+	# (up --pull never); an older Compose without the flag is refused here,
+	# before the host changes, not halfway through.
+	if ! "$DOCKER" compose up --help 2>/dev/null | grep -Eq '^[[:space:]]*--pull[[:space:]]'; then
+		status failed "docker compose is too old for a verified update (no up --pull); nothing was changed"
+		exit 1
+	fi
+	status running "pulling $pinned"
+	if ! "$DOCKER" pull "$pinned"; then
+		status failed "docker pull failed"
+		exit 1
+	fi
+	# The tag on this host now names the verified image, and compose starts
+	# it without pulling (--pull never, whatever pull_policy says). A later
+	# manual pull of the tag is not checked.
+	if ! "$DOCKER" tag "$pinned" "$image"; then
+		status failed "docker tag failed"
+		exit 1
+	fi
+	note=", signature verified ($digests)"
+else
+	status running "pulling $image"
+	if ! "$DOCKER" pull "$image"; then
+		status failed "docker pull failed"
+		exit 1
+	fi
+	if [ "$VERIFY_SIGNATURE" = auto ]; then
+		note=", signature not checked: cosign is not installed"
+	else
+		note=", signature not checked: VERIFY_SIGNATURE=off"
+	fi
+fi
 
 env_file="$COMPOSE_DIR/.env"
 touch "$env_file"
@@ -93,12 +217,13 @@ else
 fi
 
 cd "$COMPOSE_DIR"
-if ! "$DOCKER" compose pull "$SERVICE"; then
-	status failed "docker compose pull failed"
-	exit 1
+if [ "$verify" = yes ]; then
+	set -- --pull never "$SERVICE"
+else
+	set -- "$SERVICE"
 fi
-if ! "$DOCKER" compose up -d "$SERVICE"; then
+if ! "$DOCKER" compose up -d "$@"; then
 	status failed "docker compose up failed"
 	exit 1
 fi
-status done "recreated $SERVICE with $image"
+status done "recreated $SERVICE with $image$note"

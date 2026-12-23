@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { updateWorkspaces, testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, beforeEach } from 'vitest';
 import type { SenseGroup, SenseView } from '#lib/api/types.ts';
@@ -170,5 +170,97 @@ describe('Senses in the person dictionary order (#361, set by #397)', () => {
 			'Meanings · Everyday',
 			'Meanings · Unihan'
 		]);
+	});
+});
+
+describe("Senses: a gloss's lang", () => {
+	it("is the sense's own glossLanguage, without the installed list; none when nothing names it", () => {
+		const senses = [
+			{ ...sense(1, 'JMdict', 'school'), glossLanguage: 'en' },
+			{ ...sense(2, 'JMdict es', 'escuela'), glossLanguage: 'es' },
+			sense(3, 'Older answer', 'gakkou')
+		];
+		render(Senses, { props: { senses }, context: ctx.context });
+		expect(screen.getByText('school').closest('li')?.getAttribute('lang')).toBe('en');
+		expect(screen.getByText('escuela').closest('li')?.getAttribute('lang')).toBe('es');
+		expect(screen.getByText('gakkou').closest('li')?.hasAttribute('lang')).toBe(false);
+	});
+});
+
+describe('Senses of a word without a meaning (#710)', () => {
+	const wordOnly: SenseGroup = {
+		dictionaryId: 7,
+		dictionaryName: 'Russian words (OpenRussian)',
+		packId: 'ru-words',
+		license: '',
+		attribution: '',
+		pos: ['noun'],
+		tags: ['reading:замо́к'],
+		glosses: [],
+		xrefs: []
+	};
+
+	it('says that the word has no meaning yet, never an empty section', () => {
+		render(Senses, { props: { senses: [], senseGroups: [wordOnly] }, context: ctx.context });
+		expect(screen.getByText('No meaning in English yet.')).toBeTruthy();
+		expect(screen.queryByRole('heading')).toBeNull();
+	});
+
+	it("names the workspace's meaning language: the first of its dictionaries of the word's language (#721)", () => {
+		// A Russian workspace whose meanings are German (Setup's meaning choice wrote the order), in an English interface.
+		const ws = {
+			id: 9,
+			language: 'ru',
+			name: '',
+			settings: { dictionaryOrder: [8, 7] },
+			updatedAt: 't'
+		};
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		ctx.session.dictionaries.set([
+			{ id: 7, language: 'ru' },
+			{ id: 8, language: 'ru', glossLanguage: 'de' },
+			{ id: 3, language: 'ja', glossLanguage: 'es' }
+		]);
+		render(Senses, { props: { senses: [], senseGroups: [wordOnly], language: 'ru' }, context: ctx.context });
+		expect(screen.getByText('No meaning in German yet.')).toBeTruthy();
+	});
+
+	it('shows nothing for an entry without senses, as before', () => {
+		const { container } = render(Senses, { props: { senses: [], senseGroups: [] }, context: ctx.context });
+		expect(container.textContent?.trim()).toBe('');
+	});
+
+	it('shows the meanings of another pack and no note', () => {
+		const de: SenseGroup = {
+			...wordOnly,
+			dictionaryId: 8,
+			dictionaryName: 'OpenRussian Russian–German',
+			pos: [],
+			glosses: ['Schloss']
+		};
+		render(Senses, {
+			props: { senses: [sense(8, 'OpenRussian Russian–German', 'Schloss')], senseGroups: [wordOnly, de] },
+			context: ctx.context
+		});
+		expect(screen.getByText('Schloss')).toBeTruthy();
+		expect(screen.queryByText(/No meaning/)).toBeNull();
+	});
+});
+
+describe('Senses of Brazil (#745)', () => {
+	it('labels a sense whose leading note names Brazil, and keeps its other labels', () => {
+		const senses = [
+			sense(1, 'Wiktionary', '(Portugal) girl; young woman'),
+			sense(1, 'Wiktionary', '(Brazil, derogatory) prostitute')
+		];
+		const { container } = render(Senses, { props: { senses }, context: ctx.context });
+		const items = [...container.querySelectorAll('li')];
+		const chips = (li: Element) => [...li.querySelectorAll('.mark')].map((m) => m.textContent?.trim());
+		expect(chips(items[0])).toEqual([]);
+		expect(items[0].textContent?.trim()).toBe('(Portugal) girl; young woman');
+		// The derogatory mark keeps its own chip (#789), and the note keeps its other label.
+		expect(chips(items[1])).toEqual(['derogatory', 'Brazil']);
+		expect(items[1].textContent?.trim()).toMatch(/Brazil\s*\(derogatory\) prostitute$/);
+		expect(items[1].textContent).not.toContain('Brazil,');
 	});
 });

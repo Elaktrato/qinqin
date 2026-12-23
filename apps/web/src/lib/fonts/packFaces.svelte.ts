@@ -9,6 +9,7 @@
 
 import { getFonts, type FontList, type InstalledFontFace } from '#lib/api/fonts.ts';
 import { installedFaces, packFamily, type InstalledFaces } from './hanzi';
+import { apiUrl } from '#lib/api/origin.ts';
 
 /** The slice of a FontFaceSet (document.fonts) used here. */
 export interface FontFaceSetLike {
@@ -36,6 +37,7 @@ interface Wanted {
 	descriptors: FontFaceDescriptors;
 }
 
+/** The installed font packs' faces, registered with the FontFace API so only the slices a page uses download. */
 export function createPackFaces(overrides: Partial<PackFacesDeps> = {}) {
 	const deps: PackFacesDeps = { ...defaultDeps, ...overrides };
 	let faces = $state.raw<readonly InstalledFontFace[]>([]);
@@ -48,14 +50,14 @@ export function createPackFaces(overrides: Partial<PackFacesDeps> = {}) {
 		for (const list of needs.values()) for (const f of list) need.add(f);
 		const out = new Map<string, Wanted>();
 		for (const f of faces) {
-			if (!need.has(f.face)) continue;
+			if (!need.has(f.face) && !need.has(`${f.face}-${f.script}`)) continue;
 			const family = packFamily(f.face, f.script);
 			for (const s of f.slices ?? []) {
 				if (typeof s?.url !== 'string' || !SLICE_URL.test(s.url)) continue;
 				const key = `${family}|${f.weight}|${f.style}|${s.url}|${s.unicodeRange}`;
 				out.set(key, {
 					family,
-					source: `url("${s.url}") format("woff2")`,
+					source: `url("${apiUrl(s.url)}") format("woff2")`,
 					descriptors: { unicodeRange: s.unicodeRange, weight: f.weight, style: f.style, display: 'swap' }
 				});
 			}
@@ -106,7 +108,10 @@ export function createPackFaces(overrides: Partial<PackFacesDeps> = {}) {
 			}
 			sync();
 		},
-		/** need: the faces `owner` (the app's choices, the reader) wants registered now: hanzi faces and the Latin reading faces. */
+		/**
+		 * need: the faces `owner` (the app's choices, the reader) wants registered now: a face in every script (`sans`), or
+		 * in one (`sans-Cyrl`, the Cyrillic faces of #713, which must not register the CJK slices of the same face).
+		 */
 		need(owner: string, list: readonly string[]): void {
 			needs.set(owner, new Set(list));
 			sync();

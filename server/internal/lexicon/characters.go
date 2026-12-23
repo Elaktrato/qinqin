@@ -106,12 +106,19 @@ const firstReadingOf = `(SELECT r.value FROM readings r
 // the JSON text of a list (control characters are escaped).
 const senseSep = "\x1f"
 
-// glossLists is e's live senses of live dictionaries, in dictionary then
-// sense order, as their JSON gloss lists joined by senseSep (NULL when
-// none): one seek on e's sense index. firstMeaning picks the gloss. A
-// local dictionary (docs/contracts/yomitan/) never gives a gloss here: the
-// list is one cached payload for every caller, signed in or not.
-const glossLists = `(SELECT group_concat(s.glosses, char(31) ORDER BY s.dictionary_id, s.ord, s.id)
+// glossPrimary is the primary subtag of dictionary d's gloss language
+// (stored lower case, "-" separated: "pt-br" -> "pt").
+const glossPrimary = `substr(d.gloss_language, 1, instr(d.gloss_language || '-', '-') - 1)`
+
+// glossLists is e's live senses of live dictionaries, those glossed in the
+// bound preferred language (a primary subtag, lower case) first, then those glossed in English, then the
+// rest (as lexicon.PreferGlossLanguage), each in dictionary then sense
+// order, as their JSON gloss lists joined by senseSep (NULL when none): one
+// seek on e's sense index. firstMeaning picks the gloss. A local dictionary
+// (docs/contracts/yomitan/) never gives a gloss here: the list is one
+// cached payload for every caller of a gloss language, signed in or not.
+const glossLists = `(SELECT group_concat(s.glosses, char(31)
+		ORDER BY ` + glossPrimary + ` <> ?, ` + glossPrimary + ` <> 'en', s.dictionary_id, s.ord, s.id)
 	FROM senses s
 	JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL AND d.local = 0
 	WHERE s.entry_id = e.id AND s.deleted_at IS NULL AND s.glosses <> '[]')`
@@ -230,7 +237,9 @@ func (s Store) CharactersVersion(ctx context.Context) (string, error) {
 // Characters returns language's character universe (see
 // characterUniverses) in code point order of the written form, then id.
 // A language without a universe gets an empty set. Rows is never nil.
-func (s Store) Characters(ctx context.Context, language string) (CharacterSet, error) {
+// Each row's gloss prefers the dictionaries glossed in glossLanguage, then
+// English (see glossLists).
+func (s Store) Characters(ctx context.Context, language, glossLanguage string) (CharacterSet, error) {
 	set := CharacterSet{Rows: []CharacterRow{}}
 	marker, ok := characterMarkerQuery(language)
 	if !ok {
@@ -242,7 +251,7 @@ func (s Store) Characters(ctx context.Context, language string) (CharacterSet, e
 	}
 	set.Stale = !current
 	query, _ := charactersQuery(language, set.Stale)
-	rows, err := s.DB.QueryContext(ctx, query, language)
+	rows, err := s.DB.QueryContext(ctx, query, primaryLanguage(glossLanguage), language)
 	if err != nil {
 		return CharacterSet{}, fmt.Errorf("characters %s: %w", language, err)
 	}
@@ -316,8 +325,8 @@ func isMetaGloss(g string) bool {
 
 // firstMeaning picks the gloss of a glossLists value: over every gloss
 // of every sense in order, the first non-empty one that is not a meta
-// line nor marked slang, vulgar or derogatory (the sense display rule's
-// gloss marks, docs/contracts/senses); when all are, the first non-empty
+// line nor marked vulgar or derogatory (the sense display rule's rude
+// gloss marks, docs/contracts/senses; slang is a normal meaning, #789); when all are, the first non-empty
 // one. Most characters stop
 // at the first gloss, so the later lists are decoded only when needed.
 func firstMeaning(lists string) (string, error) {
@@ -331,7 +340,7 @@ func firstMeaning(lists string) (string, error) {
 			if g == "" {
 				continue
 			}
-			if !isMetaGloss(g) && glossMark(g, "") == "" {
+			if !isMetaGloss(g) && glossMark(g, Sense{}) == "" {
 				return g, nil
 			}
 			if first == "" {

@@ -1,0 +1,408 @@
+# Level placements of ru-levels (#718): OpenRussian's levels are never edited; each line moves one word of ru-words to
+# another level, places a word that has none, or takes it out of the levels (-). Columns, tab-separated: the stressed
+# form as ru-words writes it (U+0301), the level (A1–C2, or -), the reason. Decided by the teacher review (REVIEW.md,
+# "ru-levels"); `go run ./tools/russianpacks levels` reads it and its report lists every move.
+#
+# Round 1 (2026-12-21): the A1–B1 words and the basic words OpenRussian puts at B2–C2 or at no level.
+быть	A1	core verb, needed from lesson one
+мой	A1	basic possessive, first weeks
+твой	A1	basic possessive, first weeks
+их	A1	pronoun/possessive, sits with the A1 pronouns
+э́тот	A1	demonstrative, pairs with э́то in the first lessons
+де́лать	A1	core verb ("что ты делаешь?")
+звать	A1	lemma for "меня зовут", replaces the зову́т card
+знать	A1	"я не знаю", first-week verb
+в	A1	core preposition (в Москве, в магазине)
+на	A1	core preposition
+как	A1	"Как вас зовут?", "Как дела?"
+приве́т	A1	basic greeting
+пока́	A1	pairs with привет
+до́брое у́тро	A1	greeting set, with здравствуйте/до свидания
+до́брый день	A1	greeting set
+до́брый ве́чер	A1	greeting set (its stress fixed in stress-overrides.tsv by the R17 deck review, #726)
+ру́сский	A1	"русский язык", first lesson
+язы́к	A1	"русский язык", first lesson
+кни́га	A1	basic noun
+хлеб	A1	basic food, with вода/чай/кофе
+молоко́	A1	basic food
+магази́н	A1	basic place, A1 has супермаркет
+и́мя	A1	introductions
+прия́тно	A1	"очень приятно"
+Москва́	A1	capital, Россия is A1
+до́ма	A1	"я дома", answers где (A1)
+оди́н	A1	numbers 1–10, first lessons
+два	A1	numbers 1–10
+три	A1	numbers 1–10
+четы́ре	A1	numbers 1–10
+пять	A1	numbers 1–10
+шесть	A1	numbers 1–10
+семь	A1	numbers 1–10
+во́семь	A1	numbers 1–10
+де́вять	A1	numbers 1–10
+де́сять	A1	numbers 1–10
+зову́т	-	inflected form of звать, which is now A1
+не́сколькие	-	marginal plural, не́сколько is A2
+чём	-	inflected form of что
+ж	-	clipped form of же, not a study card
+носо́к	A2	odd in the A1 starter deck, goes with clothing at A2
+октя́брь	A2	months taught as a set with weekdays
+янва́рь	A2	month set
+февра́ль	A2	month set
+март	A2	month set
+апре́ль	A2	month set
+май	A2	month set
+ию́нь	A2	month set
+ию́ль	A2	month set
+а́вгуст	A2	month set
+сентя́брь	A2	month set
+ноя́брь	A2	month set
+дека́брь	A2	month set
+зима́	A2	season set
+весна́	A2	season set
+ле́то	A2	season set
+о́сень	A2	season set
+у́тро	A2	part of day, with день/ночь
+ве́чер	A2	part of day, with день/ночь
+ра́но	A2	basic time adverb
+по́здно	A2	basic time adverb
+ча́сто	A1	needed before A2 (course review round 4)
+ре́дко	A2	frequency set, kept with часто
+оди́ннадцать	A2	numbers 11–19
+двена́дцать	A2	numbers 11–19
+трина́дцать	A2	numbers 11–19
+четы́рнадцать	A2	numbers 11–19
+пятна́дцать	A2	numbers 11–19
+шестна́дцать	A2	numbers 11–19
+семна́дцать	A2	numbers 11–19
+восемна́дцать	A2	numbers 11–19
+девятна́дцать	A2	numbers 11–19
+два́дцать	A2	tens, for prices/age/time
+три́дцать	A2	tens
+со́рок	A2	tens
+пятьдеся́т	A2	tens
+шестьдеся́т	A2	tens
+се́мьдесят	A2	tens
+во́семьдесят	A2	tens
+девяно́сто	A2	tens
+сто	A2	hundreds, prices
+две́сти	A2	hundreds, prices
+три́ста	A2	hundreds, prices
+пятьсо́т	A2	hundreds, prices
+ты́сяча	A2	prices in roubles
+ноль	A1	Needed with the A1 digits for phone numbers and prices (round 2; round 1: A2)
+второ́й	A2	ordinals, пе́рвый is A2
+тре́тий	A2	ordinals
+четвёртый	A2	ordinals (dates, floors)
+пя́тый	A2	ordinals
+шесто́й	A2	ordinals
+седьмо́й	A2	ordinals
+восьмо́й	A2	ordinals
+девя́тый	A2	ordinals
+деся́тый	A2	ordinals
+цвет	A2	"Какого цвета?", heads the colour set
+бе́лый	A2	colour set
+чёрный	A2	colour set
+кра́сный	A2	colour set
+зелёный	A2	colour set
+жёлтый	A2	colour set
+си́ний	A2	colour set
+голубо́й	A2	colour set
+се́рый	A2	colour set
+кори́чневый	A2	colour set
+ро́зовый	A2	colour set, taught together
+ора́нжевый	A2	colour set, taught together
+фиоле́товый	A2	colour set, taught together
+ничего́	A2	very frequent ("ничего не понимаю", "ничего!")
+дава́й	A2	very frequent in speech
+по	A2	very common preposition
+за	A2	very common preposition
+куда́	A2	question word, with где/откуда
+чей	A2	question word
+домо́й	A2	"иду домой"
+сюда́	A2	pairs with туда (A2)
+вме́сте	A2	basic adverb
+немно́го	A2	basic adverb
+нельзя́	A2	pairs with можно/надо
+бли́зко	A2	pairs with далеко (A2)
+сле́ва	A1	directions in town, the four words together (course review round 4)
+спра́ва	A1	directions in town, the four words together (course review round 4)
+пешко́м	A2	"идти пешком"
+интере́сно	A2	basic evaluation
+интере́сный	A2	basic adjective
+отли́чно	A2	basic evaluation
+отли́чный	A2	kept with отлично, like интересно/интересный
+непло́хо	A2	"Как дела? — Неплохо"
+молоде́ц	A2	classroom praise
+тепло́	A1	The card's first use for learners is "Сего́дня тепло́", with хо́лодно and жа́рко at A1; the noun sense is not harder (round 2; round 1: A2)
+тёплый	A2	weather/clothing
+горя́чий	A2	"горячий чай"
+до́рого	A2	shopping
+люби́мый	A2	"мой любимый фильм"
+рад	A2	"рад познакомиться"
+мужчи́на	A2	pairs with женщина
+ма́льчик	A2	basic people noun
+де́вочка	A2	basic people noun
+дочь	A2	family, до́чка is A2
+ба́бушка	A2	family
+де́душка	A2	family
+фами́лия	A2	personal data
+а́дрес	A2	personal data
+па́спорт	A2	documents, travel
+англи́йский	A2	languages topic
+Петербу́рг	A1	the a1-about-me text has из Петербу́рга; sits with Москва́ and Росси́я (course review round 4)
+шко́ла	A2	study topic
+университе́т	A2	study topic
+студе́нт	A2	study topic
+учи́тель	A2	study topic
+учи́тельница	A2	study topic
+уро́к	A2	classroom
+уче́бник	A1	classroom objects with кни́га (course review round 4)
+тетра́дь	A1	classroom objects with кни́га (course review round 4)
+ру́чка	A2	classroom (pen)
+каранда́ш	A1	classroom objects with кни́га, in the unit about what I do (course review round 4)
+изуча́ть	A2	"изучаю русский язык"
+учи́ться	A2	"я учусь"
+профе́ссия	A2	"Кто вы по профессии?"
+врач	A2	basic profession
+официа́нт	A2	restaurant, ресторан is A1
+кварти́ра	A2	home set, with комната/кухня
+окно́	A2	home set
+ку́хня	A2	home set
+шкаф	A2	furniture, with стол/стул
+дива́н	A2	furniture
+эта́ж	A2	home/address
+лифт	A2	with этаж, transparent
+ключ	A2	everyday object, with дверь/квартира
+холоди́льник	A2	home appliance, with телевизор
+телеви́зор	A2	everyday object
+компью́тер	A2	everyday object
+телефо́н	A2	everyday object
+газе́та	A2	basic noun
+письмо́	A2	basic noun
+су́мка	A2	everyday object
+банк	A2	city
+по́чта	A2	city
+больни́ца	A2	city
+библиоте́ка	A2	city
+парк	A2	city
+музе́й	A2	city/leisure
+теа́тр	A2	city/leisure
+кино́	A2	city/leisure
+вокза́л	A2	transport set
+аэропо́рт	A2	transport set
+остано́вка	A2	transport set
+по́езд	A2	transport set
+самолёт	A2	transport set
+трамва́й	A2	transport set, kept together
+велосипе́д	A2	transport set, kept together
+фильм	A2	leisure
+му́зыка	A2	leisure
+спорт	A2	leisure
+игра́ть	A2	core hobby verb
+гуля́ть	A2	leisure verb
+отдыха́ть	A2	leisure verb
+ры́ба	A2	basic food
+мя́со	A2	basic food
+сыр	A2	basic food
+ма́сло	A2	basic food
+яйцо́	A2	basic food
+сок	A2	basic drink
+я́блоко	A2	basic fruit
+фрукт	A2	food group
+о́вощ	A2	food group
+ку́рица	A2	basic food
+карто́шка	A2	basic food
+рис	A2	basic food
+колбаса́	A2	Russian staple, with сыр/хлеб
+са́хар	A2	basic food
+соль	A2	basic food
+за́втрак	A2	meals set
+обе́д	A2	meals set
+у́жин	A2	meals set
+за́втракать	A2	meal verbs set
+обе́дать	A2	meal verbs set
+у́жинать	A2	meal verbs set
+ча́шка	A2	tableware set ("чашка кофе")
+стака́н	A2	tableware set ("стакан воды")
+таре́лка	A2	tableware set
+ло́жка	A2	tableware set
+оде́жда	A2	clothing set
+пла́тье	A2	clothing set
+руба́шка	A2	clothing set
+брю́ки	A2	clothing set
+ю́бка	A2	clothing set
+ша́пка	A2	clothing set
+пальто́	A2	clothing set
+пра́здник	A2	holidays topic
+пода́рок	A2	holidays topic
+кот	A2	pet, ко́шка is A2
+цвето́к	A2	basic noun
+рот	A2	body parts set, with глаз/лицо
+нос	A2	body parts set
+у́хо	A2	body parts set
+слу́шать	A2	core verb
+писа́ть	A2	core verb (common homograph shows first)
+ходи́ть	A2	motion verb, pairs with идти
+е́здить	A2	motion verb, pairs with ехать
+покупа́ть	A2	pairs with купить
+помога́ть	A2	pairs with помочь
+звони́ть	A2	everyday verb
+позвони́ть	A2	everyday verb
+познако́миться	A2	introductions
+встава́ть	A2	daily routine
+ничто́	B1	bookish nominative, ничего covers A2
+внук	B1	family
+ви́за	B1	travel
+спа́льня	B1	home
+балко́н	B1	home
+ва́нна	B1	home
+ме́бель	B1	home
+ла́мпа	B1	home
+посу́да	B1	home
+ча́йник	B1	home
+ле́кция	B1	study
+экза́мен	B1	study
+ра́дио	B1	everyday object
+оте́ль	B1	travel
+пляж	B1	travel
+о́тпуск	B1	travel/work
+тури́ст	B1	travel
+путеше́ствие	B1	travel
+мяч	B1	leisure
+гита́ра	B1	leisure
+игру́шка	B1	everyday noun
+медсестра́	B1	profession
+продаве́ц	B1	profession/shopping
+по́вар	B1	profession
+зарпла́та	B1	work
+огуре́ц	B1	food
+капу́ста	B1	food
+конфе́та	B1	food
+мёд	B1	food
+ка́ша	B1	Russian staple food
+блин	B1	Russian staple food
+я́года	B1	food
+пе́рец	B1	food
+блю́до	B1	food/restaurant
+арбу́з	B1	common fruit, beyond the A2 core
+вари́ть	B1	cooking
+ту́фля	B1	clothing
+о́бувь	B1	clothing
+перча́тка	B1	clothing
+шу́ба	B1	winter clothing
+га́лстук	B1	clothing
+ма́йка	B1	clothing
+рюкза́к	B1	everyday object
+поздравля́ть	B1	holidays
+подари́ть	B1	gifts
+сва́дьба	B1	family/holidays
+ёлка	B1	New Year, culture
+берёза	B1	culture
+пикни́к	B1	leisure
+коро́ва	B1	basic animal
+медве́дь	B1	basic animal
+температу́ра	B1	weather/health
+гра́дус	B1	weather
+о́блако	B1	weather
+юг	B1	compass point
+се́вер	B1	compass point
+лека́рство	B1	health (common homograph shows first)
+кла́ссно	B1	frequent colloquial evaluation
+удо́бно	B1	everyday adverb
+удо́бный	B1	everyday adjective
+ску́чно	B1	everyday adverb
+ску́чный	B1	everyday adjective
+симпати́чный	B1	describing people
+сла́дкий	B1	taste
+гру́стный	B1	feelings
+поле́зный	B1	everyday adjective
+о́тдых	B1	leisure
+отдохну́ть	B1	leisure
+танцева́ть	B1	hobby verbs set, with рисовать
+пла́вать	B1	hobby verbs set, with рисовать
+рисова́ть	B1	hobby verbs set
+купа́ться	B1	leisure
+продава́ть	B1	shopping
+мыть	B1	everyday verb
+опозда́ть	B1	everyday verb
+обща́ться	B1	everyday verb
+дружи́ть	B1	everyday verb
+уста́ть	B1	everyday verb
+закрыва́ть	B1	everyday verb
+одева́ться	B1	daily routine
+ложи́ться	B1	daily routine
+просыпа́ться	B1	daily routine (common homograph shows first)
+выходно́й	B1	"выходной день"
+мотоци́кл	B1	transport
+проспе́кт	B1	city, addresses
+перекрёсток	B1	city, directions
+ма́лый	B2	bookish/collocational, beginners use маленький
+шторм	B2	specialised weather word
+недалёкий	B2	mainly "dim-witted", недалеко covers beginners
+спа́ржа	B2	rare food word, concrete but not basic
+таки́	C1	particle fragment (всё-таки)
+кой	C1	archaic, set phrases only
+сей	C1	archaic/bookish
+ро́та	C1	military term
+ге́теро	C2	slang clipping
+стри́нги	C2	specialised/slang clothing word
+
+# Round 2 (2026-12-21): the A1 and A2 decks after round 1, and the words still without a level.
+его́	A1	Possessive/3rd-person form; belongs with он, она́, их, мой, твой (both teachers)
+её	A1	Same set as его́ (both teachers)
+четы́реста	A2	Completes the hundreds with две́сти, три́ста, пятьсо́т
+шестьсо́т	A2	Completes the hundreds set
+семьсо́т	A2	Completes the hundreds set
+восемьсо́т	A2	Completes the hundreds set
+девятьсо́т	A2	Completes the hundreds set
+апте́ка	A1	Survival place word with туале́т, гости́ница, банкома́т
+ва́нная	A2	Rooms of the flat with ку́хня, ко́мната, кварти́ра
+шарф	A2	Clothing set with ша́пка, ку́ртка, пальто́
+помидо́р	A2	Food set with карто́шка, о́вощ, сала́т
+ви́лка	A2	Tableware set with ло́жка, таре́лка, ча́шка
+моро́женое	A2	Everyday food with сок, сыр, колбаса́
+восто́к	B1	Compass set must sit with юг and се́вер (B1); B2 is too high
+за́пад	B1	Compass set must sit with юг and се́вер (B1)
+когда́	A1	Core question word with кто, что, где, как, ско́лько
+како́й	A1	Core first-lesson question word
+почему́	A1	Core question word in the same set
+отку́да	A1	"Отку́да вы?" is a first-week chunk; из is already A1
+а	A1	"А вы?" is first-lesson; joins и, и́ли
+но	A1	Basic conjunction next to и, и́ли ("говорю́, но пло́хо")
+пло́хо	A1	Pairs with хорошо́ (A1), mirroring хоро́ший/плохо́й together at A2
+рабо́тать	A1	"Где вы рабо́таете?" is first-week; рабо́та is A1
+прости́те	A1	Politeness set with извини́те, пожа́луйста
+ку́шать	B1	Register-marked (to children or politely to guests); the basic verb есть is already A1
+весь	A2	Basic determiner ("весь день", "всю ночь"); B1 is too late, and it must sit with все
+всё	A2	"Это всё", "Всё хорошо́"; completes the весь/все/всё set at A2
+кафе́	A1	Survival eating-out venue; ресторан and бар are A1, and кафе́ is the more basic of the three
+# Round 3 (2026-12-22): the course review's follow-ups (core words at B1, off-topic words in the A2 units), with
+# the course's units filled again; reviewed by two teachers and the adjudicator (REVIEW.md, "Course follow-ups and aspect partners").
+тот	A1	demonstrative pair of э́тот; a core word the levels put at B1 (course review)
+тут	A1	with здесь and там in the first lessons; B1 is too late (course review)
+до́лжен	A1	я до́лжен is taught with мочь and хоте́ть; replaces до́лжный, the bookish adjective (course review)
+до́лжный	-	the course and decks show до́лжен instead (course review)
+свой	A2	the свой vs его/её contrast is an A2 grammar point (adjudicator)
+сам	A2	core pronoun; B1 is too late (course review)
+дать	A2	core verb, pair of дава́ть; дайте at A1 is a fixed phrase (course review)
+взять	A2	core verb, pair of брать (course review)
+жизнь	A2	core noun; B1 is too late (course review)
+мо́ре	A2	nature unit word; B1 is too late (course review)
+напра́во	A1	directions in town, the four words together (course review round 4)
+нале́во	A1	directions in town, the four words together (course review round 4)
+сейча́с	A1	time word of the first lessons, with сего́дня (adjudicator)
+за́втра	A1	time word of the first lessons, with сего́дня (adjudicator)
+вчера́	A1	time word of the first lessons, with сего́дня (adjudicator)
+банкома́т	A2	landed in the days unit at A1; money words of A2 (course review round 4)
+эскала́тор	B1	rare; at A2 it filled the nature unit; travel at B1 (course review round 4)
+креди́тная ка́рта	B1	at A2 it filled the nature unit; shopping at B1 (course review round 4)
+лес	A2	nature unit word; the unit was mostly numbers (course review round 4)
+река́	A2	nature unit word (course review round 4)
+де́рево	A2	nature unit word (course review round 4)
+гора́	A2	nature unit word (course review round 4)
+не́бо	A2	nature unit word (course review round 4)
+пти́ца	A2	nature unit word (course review round 4)
+о́зеро	A2	nature unit word (course review round 4)
+приро́да	A2	nature unit word (course review round 4)
+живо́тное	A2	nature unit word, no level before (course review round 4)
+мем	-	internet slang, not a course word (course review round 4)

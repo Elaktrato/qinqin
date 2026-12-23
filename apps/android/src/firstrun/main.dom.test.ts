@@ -26,18 +26,18 @@ vi.mock('@capacitor/core', () => ({ CapacitorHttp: http, registerPlugin: () => s
 vi.mock('@capacitor/app', () => ({ App: app }));
 
 import { readLanguage } from '../../../web/scripts/catalogue.mjs';
-import { inlineMessages, pickMessages } from './generate';
+import { FIRST_RUN_LANGUAGES, inlineMessages, pickMessages } from './generate';
 
 // The page as build-first-run.mjs makes it: the web catalogue's first-run messages inlined (#405).
 const catalogue = (lang: string) => readLanguage(lang);
-const messages = pickMessages({ en: catalogue('en'), de: catalogue('de'), ja: catalogue('ja') });
+const messages = pickMessages(Object.fromEntries(FIRST_RUN_LANGUAGES.map((l) => [l, catalogue(l)])));
 const page = inlineMessages(readFileSync(join(process.cwd(), 'src/firstrun/index.html'), 'utf8'), messages);
-const answer = { app: 'qinqin', version: '0.7.0', contract: 2, bridge: { level: 1, features: [] } };
+const answer = { app: 'qinqin', contract: 2, bridge: { level: 1, features: [] } };
 
 async function load(search = ''): Promise<void> {
 	vi.resetModules();
 	document.documentElement.innerHTML = page.replace(/<!doctype html>|<\/?html[^>]*>/gi, '');
-	history.replaceState(null, '', `/index.html${search}`);
+	history.replaceState(null, '', `/first-run/index.html${search}`);
 	await import('./main');
 	await vi.waitFor(() => expect(document.getElementById('title')!.textContent).not.toBe(''));
 }
@@ -76,13 +76,13 @@ describe('first-run screen', () => {
 		expect(document.getElementById('status')!.getAttribute('aria-live')).toBe('polite');
 	});
 
-	it('a good address: checks /api/version natively, shows the version, saves only on "Open qinqin"', async () => {
+	it('a good address: checks /api/version natively, says it found qinqin, saves only on "Open qinqin"', async () => {
 		http.get.mockResolvedValue({ status: 200, url: 'https://q.example.org/api/version', data: answer });
 		await load();
 		await enter('q.example.org/study?x=1');
 		await vi.waitFor(() => expect(buttons()).toEqual(['Open qinqin']));
 		expect(http.get.mock.calls[0][0]).toMatchObject({ url: 'https://q.example.org/api/version' });
-		expect(text('notes')).toContain('Found qinqin 0.7.0. Secure connection');
+		expect(text('notes')).toContain('Found a qinqin server. Secure connection');
 		expect(text('notes')).toContain('Only the server');
 		// One primary: Open takes Continue's place.
 		expect(document.getElementById('connect')!.hidden).toBe(true);
@@ -109,18 +109,7 @@ describe('first-run screen', () => {
 		await enter('http://10.0.2.2:8085');
 		await vi.waitFor(() => expect(buttons()).toEqual(['Open qinqin']));
 		expect(text('notes')).toMatch(/plain HTTP/i);
-		expect(text('notes')).toContain(
-			'Offline use needs https: over plain http the app works only while it reaches the server.'
-		);
-	});
-
-	it('a saved plain http address says on the first screen that offline use needs https (#455)', async () => {
-		shell.getServer.mockResolvedValue({ url: null, lastUrl: 'http://10.0.2.2:8085' });
-		await load();
-		await vi.waitFor(() => expect(text('notes')).toContain('Offline use needs https'));
-		shell.getServer.mockResolvedValue({ url: null, lastUrl: 'https://q.example.org' });
-		await load();
-		await new Promise((r) => setTimeout(r, 0));
+		// Offline works there too: the app runs its built-in web app for a plain-http server (#456).
 		expect(text('notes')).not.toContain('Offline use needs https');
 	});
 
@@ -210,13 +199,9 @@ describe('first-run screen as the error screen of a saved server', () => {
 		expect(text('notes')).toContain('Update Android System WebView');
 	});
 
-	it('a saved plain http server that cannot be reached says offline use needs https (#455)', async () => {
+	it('a saved plain http server that cannot be reached says so, with no https note (#456)', async () => {
 		await load('?error=unreachable&server=http%3A%2F%2F10.0.2.2%3A8085');
 		expect(text('notes')).toContain('Can’t reach http://10.0.2.2:8085');
-		expect(text('notes')).toContain(
-			'Offline use needs https: over plain http the app works only while it reaches the server.'
-		);
-		await load('?error=unreachable&server=https%3A%2F%2Fq.example.org');
 		expect(text('notes')).not.toContain('Offline use needs https');
 	});
 

@@ -9,6 +9,8 @@
 	import { answerEvent } from './answer';
 	import { deviceStorage } from './applies';
 	import { availableDrills } from './drills';
+	import { AI_DRILLS, shownDrills } from './drillSwitches';
+	import { aiOn } from '#lib/features/index.ts';
 	import { loadPractice, type PracticeData } from './load';
 	import { drillSummary, roundOf, weakestRound } from './overview';
 	import PracticeList from './PracticeList.svelte';
@@ -21,16 +23,30 @@
 
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
-	const drills = $derived(workspace === null ? [] : availableDrills(workspace.language, deviceStorage()));
+	// The drills of the language, and the ones the workspace does not hide (`practiceDrills`, drillSwitches.ts): a
+	// hidden one is neither listed nor asked in the weakest round, but its own address (the mistake notebook's link)
+	// still opens its round. With the AI switch off the AI drills are not there at all, address included.
+	const ai = $derived(aiOn(session.features.list));
+	const every = $derived(
+		workspace === null
+			? []
+			: availableDrills(workspace.language, deviceStorage()).filter((d) => ai || !AI_DRILLS.includes(d.id))
+	);
+	const shown = $derived(workspace === null ? [] : shownDrills(every, workspace.settings));
+	// Every drill of the language hidden: the list says so, not that there are none.
+	const allHidden = $derived(shown.length === 0 && every.length > 0);
 	const route = $derived(
 		parsePracticeRoute(
 			rest,
-			drills.map((d) => d.id)
+			every.map((d) => d.id)
 		)
 	);
 	const drill = $derived(
-		route.view === 'drill' || route.view === 'drillWeakest' ? drills.find((d) => d.id === route.drill) : undefined
+		route.view === 'drill' || route.view === 'drillWeakest' ? every.find((d) => d.id === route.drill) : undefined
 	);
+	// What is loaded: the shown drills, and the one the address names when it is hidden.
+	const drills = $derived(drill !== undefined && !shown.includes(drill) ? [...shown, drill] : shown);
+	const listed = $derived(drills.filter((d) => shown.includes(d)));
 
 	let data = $state.raw<PracticeData | null>(null);
 	let error = $state('');
@@ -64,7 +80,7 @@
 	const summaries = $derived(
 		data === null
 			? []
-			: drills.map((d) => {
+			: listed.map((d) => {
 					const items = data!.items.get(d.id) ?? [];
 					return {
 						drill: d,
@@ -83,7 +99,7 @@
 		data === null
 			? []
 			: weakestRound(
-					drills.map((d) => ({ drill: d.id, items: data!.items.get(d.id) ?? [] })),
+					listed.map((d) => ({ drill: d.id, items: data!.items.get(d.id) ?? [] })),
 					data.states,
 					now,
 					data.clock
@@ -151,7 +167,14 @@
 		<PageHead title={headTitle} back={headBack} />
 		<Skeleton count={5} />
 	{:else if route.view === 'list'}
-		<PracticeList {summaries} weakestCount={weakest.length} states={data.states} {now} />
+		<PracticeList
+			{summaries}
+			language={workspace.language}
+			{allHidden}
+			weakestCount={weakest.length}
+			states={data.states}
+			{now}
+		/>
 	{:else}
 		{#key `${rest}:${generation}`}
 			<RoundView

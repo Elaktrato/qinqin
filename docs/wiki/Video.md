@@ -1,10 +1,13 @@
 # Video with subtitles
 
-Watch a video from your own device with its subtitles, tap a word in the subtitles to look it up, and add it to a
-deck with the line it was in (#470). The page is part of the [Reader](Reader): **Read → Add text → Watch a video with
-subtitles** (`/reader/video`), in a Chinese or Japanese workspace.
+Watch a video or listen to an audio file (such as a podcast episode) from your own device with its subtitles, tap a
+word in the subtitles to look it up, and add it to a deck with the line it was in (#470). The page is part of the
+[Reader](Reader): **Read → Add text → Watch a video or listen to audio with subtitles** (`/reader/video`), in a
+Chinese or Japanese workspace. Without a subtitle file, the page can [write the subtitles
+automatically](#automatic-subtitles).
 
-**The video stays on your device.** It is never uploaded, and no video or audio is sent to the server: the page says
+**The file stays on your device.** It is never uploaded, and no video or audio is sent to the server (unless you
+choose [automatic subtitles](#automatic-subtitles), which send the sound in pieces to be written down): the page says
 so before you choose anything. The same goes for the sound of the lines your cards keep ([Cards from a
 video](#cards-from-a-video)). Only the subtitle file goes to your server, where it becomes a text in your library
 (a *video text*), linked to the video by the video file's name and length. Your place in the video is that text's
@@ -12,16 +15,39 @@ reading position.
 
 ## Starting a video
 
-1. **Choose a video**: a video file this browser can play (for example `.mp4` or `.webm`; what plays depends on the
-   browser and the phone). The page reads its length from the file; a file the browser cannot play is said so at
+1. **Choose a video or audio file**: a file this browser can play (for example `.mp4`, `.webm`, `.mp3` or `.m4a`;
+   what plays depends on the browser and the phone). An audio file plays with only its controls bar above the
+   subtitles, and its row in the library says "Audio · *file name*". The page reads its length from the file; a file the browser cannot play is said so at
    once, before anything is sent.
-2. **Choose the subtitles**: the video's subtitle file in the workspace's language, `.srt`, `.vtt` or `.ass`/`.ssa`, up
+2. **Choose the subtitles** (**From a subtitle file**): the video's subtitle file in the workspace's language, `.srt`, `.vtt` or `.ass`/`.ssa`, up
    to 20 MB (the same limits as [importing your own text](Import-formats#books-and-texts-the-reader)).
 3. **Start watching.** The server reads the subtitles (formatting tags, ASS styling and drawings are dropped; only the
    text stays) and the player opens. The same video and subtitles again open the text made the first time.
 
 Adding a video text needs the group permission **Upload books and texts**, as any import does
-([Users and registration](Admin-users-and-registration)).
+([Accounts and registration](Admin-users-and-registration)).
+
+## Automatic subtitles
+
+Under **Subtitles**, choose **Write them automatically** instead of a file. Your speech recogniser writes down what
+is said, the same one that checks your pronunciation ([Was it understood?](Flashcards-study-sessions#speaking-cards)): your own OpenAI
+or Google Gemini key, a Whisper endpoint your administrator set up, or the server's key. The page names the provider
+and model before anything is sent; without one that can transcribe speech it says so.
+
+**Write the subtitles and start** reads the sound of the file in this browser, cuts it at pauses into pieces of at
+most 30 seconds and sends them one after another. Only those pieces of sound (and the workspace's language) leave the
+device; your server passes each on and keeps nothing, and the file itself is never uploaded. A bar shows how far it
+has come; on a phone, keep the page open. **Stop** halts it, and **Go on** continues from where it stopped (also after
+an error, such as the hourly limit), as long as you stay on the page. Once done, the lines become a video text like
+one made from a subtitle file, and the player opens. Choosing the same file again later opens that text, without
+writing it again.
+
+- The recogniser can get words wrong, and the times of the lines are estimated from the pauses: a line may appear a
+  little early or late. Music or several people talking at once make it worse.
+- Limits: an MP3 of up to 2 hours (it is read a few minutes at a time), any other file (and a file named .mp3 that is no MP3) of up to half an
+  hour and 250 MB (read and decoded whole, which takes much more memory: convert a longer one to MP3). The pieces have their own hourly limit, 450 an hour (about
+  two and a half hours of talk); with the server's key they count on your AI budget.
+- It needs the group permission **Upload books and texts**, as the import does.
 
 ## Watching
 
@@ -70,7 +96,7 @@ The speed, pause after each line and Always show it are remembered on this devic
 
 ### Keyboard
 
-On a computer the video page has its own keys (they can be changed in **Settings → Keyboard**, and `?` lists them):
+On a computer the video page has its own keys (they can be changed in **Settings → Keyboard and lookup**, and `?` lists them):
 
 | Key | |
 | --- | --- |
@@ -130,6 +156,6 @@ is a video text too, watched with the other person's own copy of the video.
 
 ## Limits
 
-Subtitles inside the video file and videos from a link are not supported: the page plays a video file from your
+Subtitles inside the video file and videos or podcasts from a link are not supported: the page plays a video file from your
 device with a separate subtitle file. A clip for a card added before clips existed (or on another device) is not made
 afterwards.

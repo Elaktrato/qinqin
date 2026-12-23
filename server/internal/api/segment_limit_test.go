@@ -22,10 +22,15 @@ func limitServer(t *testing.T, opts ...api.Option) *httptest.Server {
 	return ts
 }
 
-func getFrom(t *testing.T, url, ip string) *http.Response {
+// getFrom requests path on the test server as the signed-in reader, from
+// the client address ip (X-Forwarded-For; "" for none).
+func getFrom(t *testing.T, tsURL, path, ip string) *http.Response {
 	t.Helper()
-	req, _ := http.NewRequest(http.MethodGet, url, nil)
-	req.Header.Set("X-Forwarded-For", ip)
+	req, _ := http.NewRequest(http.MethodGet, tsURL+path, nil)
+	req.Header.Set("Authorization", "Bearer "+readerToken(t, tsURL))
+	if ip != "" {
+		req.Header.Set("X-Forwarded-For", ip)
+	}
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		t.Fatal(err)
@@ -34,7 +39,7 @@ func getFrom(t *testing.T, url, ip string) *http.Response {
 	return resp
 }
 
-// The anonymous lookup routes share a per-address bucket: past it 429
+// The lookup routes share a per-address bucket: past it 429
 // rate_limited with Retry-After, while another address goes on.
 func TestLookupRoutesAreLimitedPerAddress(t *testing.T) {
 	p := api.DefaultAuthPolicy()
@@ -43,15 +48,15 @@ func TestLookupRoutesAreLimitedPerAddress(t *testing.T) {
 	ts := limitServer(t, api.WithAuthPolicy(p), api.WithTrustedProxies(trusted))
 	paths := []string{segmentAtPath("zh", "学", "0"), lookupPath("zh", "学", "0"), segmentAtPath("zh", "学", "0")}
 	for _, path := range paths {
-		if resp := getFrom(t, ts.URL+path, "203.0.113.1"); resp.StatusCode != http.StatusOK {
+		if resp := getFrom(t, ts.URL, path, "203.0.113.1"); resp.StatusCode != http.StatusOK {
 			t.Fatalf("%s = %d within the burst", path, resp.StatusCode)
 		}
 	}
-	resp := getFrom(t, ts.URL+lookupPath("zh", "学", "0"), "203.0.113.1")
+	resp := getFrom(t, ts.URL, lookupPath("zh", "学", "0"), "203.0.113.1")
 	if resp.StatusCode != http.StatusTooManyRequests || resp.Header.Get("Retry-After") == "" {
 		t.Errorf("past the burst = %d, Retry-After %q", resp.StatusCode, resp.Header.Get("Retry-After"))
 	}
-	if resp := getFrom(t, ts.URL+segmentAtPath("zh", "学", "0"), "203.0.113.2"); resp.StatusCode != http.StatusOK {
+	if resp := getFrom(t, ts.URL, segmentAtPath("zh", "学", "0"), "203.0.113.2"); resp.StatusCode != http.StatusOK {
 		t.Errorf("another address = %d", resp.StatusCode)
 	}
 }
@@ -65,7 +70,7 @@ func TestReaderBurstPassesTheDefaultLimits(t *testing.T) {
 		if i%2 == 0 {
 			path = segmentAtPath("zh", "学", "0")
 		}
-		if resp := getFrom(t, ts.URL+path, ""); resp.StatusCode != http.StatusOK {
+		if resp := getFrom(t, ts.URL, path, ""); resp.StatusCode != http.StatusOK {
 			t.Fatalf("request %d = %d", i+1, resp.StatusCode)
 		}
 	}

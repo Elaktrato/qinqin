@@ -5,8 +5,17 @@
 // registered), and it shows the whole path in a real browser before the first drill exists.
 
 import type { DrillDef } from './types';
+import { articlesDrill } from './articles/articlesDrill';
+import { aspectPairsDrill } from './aspectPairs/aspectPairsDrill';
+import { caseEndingsDrill } from './caseEndings/caseEndingsDrill';
+import { gendersDrill } from './genders/gendersDrill';
+import { pluralsDrill } from './plurals/pluralsDrill';
+import { verbFormsDrill } from './verbForms/verbFormsDrill';
 import { devDrillIds } from './applies';
+import { hearPitchDrill } from './hearPitch/hearPitchDrill';
+import { hearTonesDrill } from './hearTones/hearTonesDrill';
 import { conjugationDrill } from './conjugation/conjugationDrill';
+import { sentenceDictationDrill } from './dictation/dictationDrill';
 import { counterReadingsDrill, countersDrill, measureWordsDrill } from './counters/counterDrills';
 import { lookAlikeDrill } from './lookAlikes/lookAlikeDrill';
 import { sampleDrill } from './sample/sampleDrill';
@@ -21,7 +30,16 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	countersDrill, // #179
 	counterReadingsDrill, // #179
 	lookAlikeDrill, // #228
-	translationDrill // #307
+	translationDrill, // #307
+	sentenceDictationDrill, // dictation of saved sentences
+	hearTonesDrill, // contract 211
+	hearPitchDrill, // contract 211
+	articlesDrill, // der, die or das (German)
+	gendersDrill, // the gender of a Russian noun (#722), a Portuguese noun's article (#746)
+	aspectPairsDrill, // a Russian verb's aspect partner (#722)
+	caseEndingsDrill, // a Russian noun's case in a short sentence (#722)
+	pluralsDrill, // a Portuguese noun's plural (#746)
+	verbFormsDrill // a Portuguese verb's form for a person and tense (#746)
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

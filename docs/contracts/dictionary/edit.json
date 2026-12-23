@@ -39,7 +39,8 @@
      "packId": "cedict-test",
      "license": "CC BY-SA 4.0",
      "attribution": "MDBG",
-     "gloss": "good"
+     "gloss": "good",
+     "glossLanguage": "en"
     },
     {
      "dictionaryId": 3,
@@ -47,7 +48,8 @@
      "packId": "unihan",
      "license": "Unicode License v3 (fixture)",
      "attribution": "Unicode Consortium (fixture attribution)",
-     "gloss": "good, excellent, fine; well"
+     "gloss": "good, excellent, fine; well",
+     "glossLanguage": "en"
     }
    ],
    "senseGroups": [
@@ -64,7 +66,8 @@
      "glosses": [
       "good"
      ],
-     "xrefs": []
+     "xrefs": [],
+     "glossLanguage": "en"
     },
     {
      "dictionaryId": 3,
@@ -77,7 +80,8 @@
      "glosses": [
       "good, excellent, fine; well"
      ],
-     "xrefs": []
+     "xrefs": [],
+     "glossLanguage": "en"
     }
    ],
    "variants": [],
@@ -94,7 +98,8 @@
    "pictureTargets": [
     "好",
     "好"
-   ]
+   ],
+   "grammar": []
   }
  }
 }

@@ -53,7 +53,7 @@ beforeEach(() => {
 	ctx = testContext();
 	recorded = [];
 	localStorage.setItem(DEV_DRILLS_KEY, 'sample');
-	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'es', name: 'es' } as never });
+	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'fr', name: 'fr' } as never });
 	vi.mocked(loadStudyHistory).mockResolvedValue(history());
 	vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => {
 		recorded.push(event);
@@ -71,6 +71,17 @@ afterEach(() => {
 const show = (rest: string) => render(PracticePage, { props: { rest }, context: ctx.context });
 
 describe('the Practice list', () => {
+	it('by address with the AI switch off, the translation pages land on the list (the drill is not there)', async () => {
+		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh' } as never });
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		show('translation/new');
+		await waitFor(() =>
+			expect(document.querySelector('[data-testid="practice-list"], .practice-list, ul')).toBeTruthy()
+		);
+		expect(screen.queryByRole('button', { name: /Translate|Send/ })).toBeNull();
+		expect(screen.queryByText('Translation')).toBeNull();
+	});
+
 	it('lists the sample drill with its counts; nothing is weak before an answer', async () => {
 		show('');
 		const row = await screen.findByRole('link', { name: /^Sample drill/ });
@@ -82,7 +93,7 @@ describe('the Practice list', () => {
 
 	it('says so when no drill applies (no developer flag, no registered drill of the language)', async () => {
 		localStorage.removeItem(DEV_DRILLS_KEY);
-		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'ko', name: 'ko' } as never });
+		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'fr', name: 'fr' } as never });
 		show('');
 		expect(await screen.findByText('No drills for this language yet.')).toBeTruthy();
 	});

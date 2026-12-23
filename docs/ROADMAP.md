@@ -7,6 +7,10 @@ group issues by release, labels by area (`backend`, `web`, `mobile`, `flashcards
 
 ## Shipped
 
+- **v0.14.0** — Russian, European Portuguese and German as study languages (courses, grammar, dictionaries with
+  stress or IPA, inflected-word lookups, decks and drills), the interface in Croatian, Spanish and Simplified Chinese,
+  the server as a non-root user, branding and legal pages, admin-provided AI, more sign-in providers, the APK's
+  built-in web app, data packs out of the repository and the third security review ([notes](releases/v0.14.0.md)).
 - **v0.13.0** — photo lookup, PDFs and videos with subtitles in the Reader, the Android widget and Android 17,
   new starts for the Chinese and Japanese courses, the group dashboard, maintenance around updates, comprehension
   questions and the fixes of the second security review (#424) ([notes](releases/v0.13.0.md)).
@@ -72,8 +76,13 @@ detail.
 
 ## The road ahead
 
-The GitHub milestones are the plan; this section names their themes (checked 2026-12-07). Order inside a milestone
+The GitHub milestones are the plan; this section names their themes (checked 2026-12-23). Order inside a milestone
 is not a commitment.
+
+### v0.15.0
+
+Korean (#209), Spanish (#207), Lithuanian (#206) and Malay (#210) as study languages, with Korean, Lithuanian and
+Malay as interface languages too, and a timed practice exam for Japanese (#659).
 
 ### Maintenance
 
@@ -81,9 +90,6 @@ Technical debt and docs from the survey of 2026-12-04, worked through between th
 driving, before v1.0:
 
 - The owner's drawings: lotus stages, level badges and day markers (#107).
-- Privacy clean-up (no issue yet; found while building the natural voice): the lexicon errors that still quote a
-  form or a search text (`server/internal/lexicon`: `search.go`, the best-entry lookups in `lexicon.go`,
-  `compounds.go`) should name a count instead, as `Store.Pinyin`'s errors now do.
 
 ### v1.0 — ready to show others
 
@@ -97,16 +103,9 @@ interface in German and Japanese. Then v1.0.0 is cut.
 
 Planned, not scheduled; each issue holds the detail.
 
-- New study languages (#201: Russian, Lithuanian, Spanish, European Portuguese, Korean, Malay), frequency lists and
-  CEFR estimates (#203), gender and case colours (#429).
-- Interface languages: Chinese (#143, #146).
-- Study and reading: pronunciation feedback stages 3 and 4 (#430), ancient script
-  forms (#312), Mandarin recordings (#237).
-- Accounts and administration: more sign-in providers (#343), OIDC group mapping (#379), branding and legal pages (#339),
-  admin-provided AI (#342, an idea).
-- Code: split the API package and the large screens (#417, #418), contract checks and generated types (#419), one
-  server config (#420), bundled data out of the git history (#421), post-quantum signatures (#423).
-- Store presence: Play Store and F-Droid (#149).
+- More study languages beyond v0.15.0 (#201), frequency lists and CEFR estimates (#203).
+- Interface languages: Chinese beyond Simplified Chinese (#143).
+- Security: post-quantum signatures beyond passkeys, a watch list (#423).
 
 Design documents: `docs/superpowers/specs/`; plans: `docs/superpowers/plans/`.
 Branching and releases: `docs/git-flow.md`; contributing: [`CONTRIBUTING.md`](../CONTRIBUTING.md).

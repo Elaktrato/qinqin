@@ -23,7 +23,7 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 }));
 vi.mock('#lib/features/flashcards/commands/cards.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/features/flashcards/commands/cards.ts')>()),
-	buryCards: vi.fn(async () => {})
+	buryCards: vi.fn(async () => [{ id: 'v11' }])
 }));
 vi.mock('#lib/native/awake.ts', () => ({ keepAwake: vi.fn(() => release) }));
 const release = vi.hoisted(() => vi.fn());
@@ -240,6 +240,58 @@ describe('StudySessionController: answering', () => {
 		expect(ctl.shownDone).toBe(true);
 		await ctl.leaveBack();
 		expect(ctl.backAt).toBeNull();
+	});
+
+	it('keys typed while a grade saves go to the next cards in order, not lost (fast Space, 1, Space, 4)', async () => {
+		vi.mocked(loadStudyData).mockResolvedValue(build.history({ cards: [card(11), card(12)], reviews: [] }));
+		let save!: () => void;
+		const record = vi.mocked(ctx.session.outbox.recordReview);
+		record.mockImplementationOnce(() => new Promise((resolve) => (save = () => resolve(null))));
+		const { ctl } = start();
+		await settle();
+		const press = (key: string) => ctl.onKeydown(new KeyboardEvent('keydown', { key, cancelable: true }));
+		press(' ');
+		await tick();
+		press('1');
+		await tick();
+		expect(ctl.grading).toBe(true);
+		press(' ');
+		press('4');
+		expect(record).toHaveBeenCalledTimes(1);
+		save();
+		await settle();
+		expect(record.mock.calls.map((call) => [call[1], call[2]])).toEqual([
+			[record.mock.calls[0][1], 1],
+			[record.mock.calls[1][1], 4]
+		]);
+		expect(record.mock.calls[0][1]).not.toBe(record.mock.calls[1][1]);
+		// Again shows the first card once more: the third card waits, unanswered.
+		expect(ctl.index).toBe(2);
+		expect(ctl.done).toBe(false);
+		expect(ctl.heldKeys).toEqual([]);
+	});
+
+	it('keys typed while a grade fails are dropped with it', async () => {
+		vi.mocked(loadStudyData).mockResolvedValue(build.history({ cards: [card(11), card(12)], reviews: [] }));
+		let fail!: () => void;
+		const record = vi.mocked(ctx.session.outbox.recordReview);
+		record.mockImplementationOnce(() => new Promise((_, reject) => (fail = () => reject(new Error('down')))));
+		const failed = vi.fn();
+		const { ctl } = start();
+		await settle();
+		const press = (key: string) => ctl.onKeydown(new KeyboardEvent('keydown', { key, cancelable: true }));
+		press(' ');
+		await tick();
+		ctl.submitGrade(1, 'key-digit').catch(failed);
+		await tick();
+		press(' ');
+		press('4');
+		fail();
+		await settle();
+		expect(failed).toHaveBeenCalled();
+		expect(record).toHaveBeenCalledTimes(1);
+		expect(ctl.heldKeys).toEqual([]);
+		expect(ctl.index).toBe(0);
 	});
 
 	it('offline the card menu can still suspend and bury: the change waits in the outbox (#455)', async () => {

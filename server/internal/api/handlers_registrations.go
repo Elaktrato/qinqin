@@ -88,7 +88,8 @@ func (s *server) notifyRegistrationWaiting(r *http.Request) {
 	}
 }
 
-// handleListRegistrations serves GET /api/admin/registrations.
+// handleListRegistrations serves GET /api/admin/registrations: the sign-ups waiting for an
+// administrator's approval ({requests}) and how many may wait at once ({max}).
 func (s *adminAPI) handleListRegistrations(w http.ResponseWriter, r *http.Request) {
 	list, err := auth.ListRegistrations(r.Context(), s.db)
 	if err != nil {
@@ -134,12 +135,16 @@ func (s *adminAPI) sendDecision(kind mail.Kind, userID int64, dec auth.Decision,
 	if !dec.Notified || dec.Email == nil {
 		return
 	}
+	if kind == mail.KindRegistrationApproved && dec.Provider != "" {
+		kind = mail.KindRegistrationApprovedProvider
+	}
 	s.mail.Enqueue(mail.Job{Kind: kind, UserID: userID, To: *dec.Email, AcceptLanguage: dec.Language,
-		Data: mail.TemplateData{Message: message}})
+		Data: mail.TemplateData{Message: message, Provider: dec.Provider}})
 }
 
-// handleApproveRegistration serves POST /api/admin/registrations/{id}/approve
-// {groupIds?, message?}: 201 {user, notified}.
+// handleApproveRegistration serves POST /api/admin/registrations/{id}/approve {groupIds?,
+// message?}: an administrator approves a pending sign-up, which creates the account, adds it to the
+// given groups and, when mail works, tells the person; 201 {user, notified}.
 func (s *adminAPI) handleApproveRegistration(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, ok := registrationID(w, r)
@@ -165,6 +170,12 @@ func (s *adminAPI) handleApproveRegistration(w http.ResponseWriter, r *http.Requ
 		writeNoGroup(w)
 	case errors.Is(err, auth.ErrUsernameTaken):
 		writeError(w, http.StatusConflict, "username_taken", "That username is taken.")
+	case errors.Is(err, auth.ErrOIDCProviderDisabled):
+		writeError(w, http.StatusConflict, "oidc_provider_disabled", "The sign-in provider of this sign-up is turned off, so the account could not sign in. Turn it on again, or deny the sign-up.")
+	case errors.Is(err, auth.ErrOIDCProviderNotFound):
+		writeError(w, http.StatusNotFound, "not_found", "No such sign-in provider.")
+	case errors.Is(err, auth.ErrOIDCSubjectTaken):
+		writeError(w, http.StatusConflict, "oidc_subject_taken", "This provider account is already linked to another qinqin account.")
 	case err != nil:
 		writeInternal(w, r, err)
 	default:

@@ -4,10 +4,10 @@
 // says there may not be room for it. Pure, so the DOM tests and the screens share it.
 
 import type { OfflineDictionaryRow } from '#lib/api/offline.ts';
+import { formatBytes } from '#lib/i18n/format.ts';
 import type { Progress } from '#lib/offline/offline.svelte.ts';
 import type { DictionaryRecord, StrokeFileRecord } from '#lib/offline/db.ts';
 import { t } from '#lib/i18n/index.ts';
-import { formatApproxBytes, formatBytes } from './install';
 
 export interface KeepView {
 	checked: boolean;
@@ -29,7 +29,7 @@ export function sizeLine(row: Pick<Row, 'bytes' | 'deviceBytes'>): string {
 	if (row.deviceBytes === undefined) return t('pwa.dictionaries.keepSize', { size: formatBytes(row.bytes) });
 	return t('pwa.dictionaries.keepSizeDevice', {
 		download: formatBytes(row.bytes),
-		device: formatApproxBytes(row.deviceBytes)
+		device: formatBytes(row.deviceBytes)
 	});
 }
 
@@ -38,6 +38,10 @@ export function tooBig(row: Pick<Row, 'state' | 'bytes' | 'deviceBytes'> | undef
 	return row !== undefined && row.state === 'ready' && free !== null && (row.deviceBytes ?? row.bytes) > free;
 }
 
+/**
+ * What a "Keep on this device" switch shows for a dictionary (#455): state, size or progress line, waiting update
+ * and room warning.
+ */
 export function keepView(
 	kept: Kept | undefined,
 	row: Row | undefined,
@@ -66,7 +70,7 @@ export function keepView(
 		const sub =
 			device === undefined
 				? t('pwa.dictionaries.keepKept', { size: formatBytes(kept.active.bytes) })
-				: t('pwa.dictionaries.keepKeptDevice', { size: formatApproxBytes(device) });
+				: t('pwa.dictionaries.keepKeptDevice', { size: formatBytes(device) });
 		return { checked: true, sub, update, low };
 	}
 	if (row !== undefined && row.state !== 'ready')

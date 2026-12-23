@@ -92,7 +92,7 @@ describe('reportPicture (#274)', () => {
 	it('sends the report, forgets the answer and tells the kept packages', async () => {
 		const offline = { reset: vi.fn(), noteReported: vi.fn() } as unknown as OfflinePictures;
 		const cache = new PictureCache(offline);
-		cache.loaded.set(7, apple);
+		await pictureFor(cache, 7, async () => apple);
 		const send = vi.fn(async () => undefined);
 		await reportPicture(cache, 7, apple, 'wrong', send);
 		expect(send).toHaveBeenCalledWith({ entryId: 7, packId: 'openmoji', concept: '1F34E', reason: 'wrong' });
@@ -102,7 +102,7 @@ describe('reportPicture (#274)', () => {
 
 	it('changes nothing when the report fails', async () => {
 		const cache = new PictureCache({ reset: vi.fn(), noteReported: vi.fn() } as unknown as OfflinePictures);
-		cache.loaded.set(7, apple);
+		await pictureFor(cache, 7, async () => apple);
 		await expect(
 			reportPicture(cache, 7, apple, 'wrong', async () => Promise.reject(new Error('offline')))
 		).rejects.toThrow();

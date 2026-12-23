@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"time"
+
+	"qinqin/internal/periodic"
 )
 
 // NextRun is when the next scheduled backup is due: the first scheduled
@@ -53,14 +55,5 @@ func (r *Runner) Run(ctx context.Context, every time.Duration) {
 	if every <= 0 {
 		every = time.Minute
 	}
-	t := time.NewTicker(every)
-	defer t.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-t.C:
-			r.Tick(ctx)
-		}
-	}
+	periodic.Job{Name: "off-site backup schedule", Every: every, Delay: true, Logf: r.logf, Pass: r.Tick}.Run(ctx)
 }

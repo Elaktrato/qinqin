@@ -1,0 +1,157 @@
+name: german-packs
+
+# Builds the packs that make German a study language for Croatian speakers with `go run ./tools/germanpacks build`:
+# dewiktionary-hr (German Wiktionary's Croatian translations, from the kaikki.org extract), de-frequency (Hermit Dave's
+# FrequencyWords, OpenSubtitles 2018) and de-sentences-tatoeba-hr (Tatoeba's German sentences with a Croatian
+# translation), plus gaps.tsv, the frequent words without a translation, and de-hr-ai, the AI's Croatian meanings for
+# them (from the committed server/tools/germanpacks/ai-glosses.jsonl.gz), and enwiktionary-de-en, English Wiktionary's
+# English meanings of German words (`go run ./tools/germanpacks english`). It uploads
+# the pack folders, gaps.tsv and the release zips as workflow artifacts, with the report and the pin lines in the job
+# summary. Nothing is published or committed: a maintainer uploads the zips to the data release and commits the pins
+# (docs/wiki/Data-and-licences.md). A pull request runs it when labelled `german-packs`.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'german-packs'
+    # On the job, not the workflow, so a run for another label (whose job is skipped) never cancels a build.
+    concurrency:
+      group: german-packs-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      # fetch URL FILE: curl with its errors shown, a generic User-Agent and redirects followed; the URL, the size and
+      # the SHA-256 of every file go into the summary, so the build can be traced to its inputs.
+      - name: Download the German Wiktionary extract
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          mkdir -p "$up"
+          base=https://kaikki.org/dewiktionary/Deutsch/
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/index.html" "$base"
+          # The page links the JSONL of all German entries; its name has changed over time (.jsonl or .jsonl.gz).
+          file="$(grep -oE 'href="[^"]*kaikki\.org-dictionary-Deutsch[^"]*\.jsonl(\.gz)?"' "$up/index.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
+          if [ -z "$file" ]; then
+            echo 'No link to the German JSONL on the kaikki.org page; its links:'
+            grep -oE 'href="[^"]*"' "$up/index.html" | head -n 80
+            exit 1
+          fi
+          case "$file" in
+            http://* | https://*) url="$file" ;;
+            /*) url="https://kaikki.org$file" ;;
+            *) url="$base$file" ;;
+          esac
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/wiktionary.download" "$url"
+          {
+            printf '## Inputs\n\n- German Wiktionary extract: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/wiktionary.download")" "$(sha256sum "$up/wiktionary.download" | cut -d' ' -f1)"
+            printf -- '- kaikki.org page text about the data:\n\n```\n'
+            sed -e 's/<[^>]*>/ /g' "$up/index.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d' | head -c 4000
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      # English Wiktionary's German entries (kaikki.org's extract, gzip), for enwiktionary-de-en.
+      - name: Download the English Wiktionary extract of German
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          url=https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz
+          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/enwiktionary-de.jsonl.gz" "$url"
+          printf -- '- English Wiktionary extract of German: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/enwiktionary-de.jsonl.gz")" "$(sha256sum "$up/enwiktionary-de.jsonl.gz" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Download FrequencyWords and Tatoeba
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          fetch() {
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1"
+            printf -- '- %s (%s bytes, sha256 %s)\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+          }
+          fetch https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_full.txt "$up/de_full.txt"
+          tat=https://downloads.tatoeba.org/exports/per_language
+          fetch "$tat/deu/deu_sentences_detailed.tsv.bz2" "$up/deu.tsv.bz2"
+          fetch "$tat/hrv/hrv_sentences_detailed.tsv.bz2" "$up/hrv.tsv.bz2"
+          bunzip2 -f "$up/deu.tsv.bz2" "$up/hrv.tsv.bz2"
+          # The links of the pair, else the full links file (both directions, every language).
+          if curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/links.tsv.bz2" "$tat/deu/deu-hrv_links.tsv.bz2"; then
+            printf -- '- %s\n' "$tat/deu/deu-hrv_links.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"
+            bunzip2 -f "$up/links.tsv.bz2"
+          else
+            fetch https://downloads.tatoeba.org/exports/links.tar.bz2 "$up/links.tar.bz2"
+            tar -xjf "$up/links.tar.bz2" -C "$up"
+            mv "$up/links.csv" "$up/links.tsv"
+          fi
+          wc -l "$up"/*.tsv
+      - name: Build the packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/upstream"
+          go run ./tools/germanpacks build --wiktionary "$up/wiktionary.download" --version "$(date -u +%F)" --out "$RUNNER_TEMP/packs" \
+            --freq "$up/de_full.txt" --answered tools/germanpacks/ai-glosses.jsonl.gz \
+            --tatoeba-de "$up/deu.tsv" --tatoeba-hr "$up/hrv.tsv" --tatoeba-links "$up/links.tsv" --tatoeba-version "$(date -u +%F)"
+          cat "$RUNNER_TEMP/packs/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          # The English meanings.
+          go run ./tools/germanpacks english --extract "$up/enwiktionary-de.jsonl.gz" --version "$(date -u +%F)" \
+            --out "$RUNNER_TEMP/packs/enwiktionary-de-en" | tee -a "$GITHUB_STEP_SUMMARY"
+          # The AI pack: the committed AI answers for the words of this build's gaps.tsv.
+          go run ./tools/germanpacks aipack --gaps "$RUNNER_TEMP/packs/gaps.tsv" --glosses tools/germanpacks/ai-glosses.jsonl.gz \
+            --version "$(date -u +%F)" --out "$RUNNER_TEMP/packs/de-hr-ai" | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/gaps"
+          mv "$RUNNER_TEMP/packs/gaps.tsv" "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/gaps/"
+          # gaps.tsv in the log too (gzip, base64, between markers): some sandboxes can read job logs but not artifacts.
+          echo '--- gaps.tsv.gz.b64 begin ---'
+          gzip -9n < "$RUNNER_TEMP/gaps/gaps.tsv" | base64
+          echo '--- gaps.tsv.gz.b64 end ---'
+      # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
+      - name: Build the release zips and their pins
+        working-directory: server
+        run: |
+          set -euo pipefail
+          release="data-$(date -u +%F)"
+          ids=""
+          for id in dewiktionary-hr de-frequency de-sentences-tatoeba-hr de-hr-ai enwiktionary-de-en; do
+            if [ -d "$RUNNER_TEMP/packs/$id" ]; then ids="$ids $id"; fi
+            # This build replaces any pin of the same pack.
+            sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv
+          done
+          # shellcheck disable=SC2086 # one argument per id
+          go run ./tools/datapacks pack --packs "$RUNNER_TEMP/packs" --out "$RUNNER_TEMP/release" --release "$release" $ids
+          printf '\n## Pins\n\nUpload the zips of the `german-packs-release` artifact to the pre-release `%s`, and pin them with these lines in plugins/data/remote-packs.tsv:\n\n```\n' "$release" >> "$GITHUB_STEP_SUMMARY"
+          for id in $ids; do
+            pin="$(grep -P "^$id\t" ../plugins/data/remote-packs.tsv)"
+            printf 'pin: %s\n' "$pin"
+            printf '%s\n' "$pin" >> "$GITHUB_STEP_SUMMARY"
+          done
+          printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the packs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: german-packs
+          path: ${{ runner.temp }}/packs
+          retention-days: 30
+      - name: Upload gaps.tsv and the report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: german-packs-gaps
+          path: ${{ runner.temp }}/gaps
+          retention-days: 30
+      - name: Upload the release zips
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: german-packs-release
+          path: ${{ runner.temp }}/release/*.zip
+          retention-days: 30

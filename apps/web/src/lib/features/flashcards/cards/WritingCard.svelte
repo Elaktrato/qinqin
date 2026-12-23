@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
-	import { cardDictionaries, cardSenses } from './cardView';
+	import { cardDictionaries, cardSenses, shownGlossesLang } from './cardView';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { untrack } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import type { Entry } from '#lib/api/types.ts';
 	import { type CardResult, type FlowItem } from '../session/cardFlow';
 	import { loadStrokeData } from '#lib/writing/strokeData.ts';
@@ -11,6 +11,8 @@
 	import { parseStrokeData, type CharStrokes } from '#lib/writing/strokes.ts';
 	import { fitPad } from '#lib/writing/padSize.ts';
 	import WritingPad from './WritingPad.svelte';
+	import WritingTyped from './WritingTyped.svelte';
+	import { isTypedEmpty, readWritingSettings, type WritingAnswer } from './writingTyped';
 	import Button from '#lib/ui/Button.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
@@ -57,6 +59,27 @@
 	let revealSignal = $state(0);
 	let hintSignal = $state(0);
 
+	// Draw on the pad or type the word (writingTyped.ts): the card's own workspace setting picks; the card can switch
+	// while nothing is drawn or typed yet, or when the pad could not load a character.
+	const cardWorkspace = $derived(
+		session.workspaces.list.find((w) => w.id === workspaceId) ?? session.workspaces.current
+	);
+	let mode = $state<WritingAnswer>(untrack(() => readWritingSettings(cardWorkspace?.settings).answer));
+	let typed = $state('');
+	let typedCard = $state<WritingTyped>();
+	// A stroke was drawn (right or wrong) on this card.
+	let started = $state(false);
+	// Something was typed (an input method's candidates show the characters): no way back to the pad then.
+	let typedOnce = $state(false);
+	$effect(() => {
+		if (typed !== '') typedOnce = true;
+	});
+	// Only before any work counts: a stroke, a stroke hint, Show strokes or a finished character (drawn), or anything
+	// typed. A character the pad could not load is offered too, only while nothing was drawn before it.
+	const canSwitch = $derived(
+		!done && (mode === 'type' ? !typedOnce : !started && position === 0 && outcomes.length === 0)
+	);
+
 	// Long enough to see the finished character before the pad clears.
 	const NEXT_CHAR_DELAY_MS = 600;
 	let nextTimer: ReturnType<typeof setTimeout> | null = null;
@@ -72,21 +95,44 @@
 
 	function fail(): void {
 		if (!alive) return;
+		// The switch under the pad gives way to the error row: its own switch keeps the focus.
+		const hadSwitch =
+			document.activeElement instanceof HTMLElement && document.activeElement.dataset.testid === 'writing-switch';
 		failed = t('flashcards.writing.loadFailed');
 		busy = false;
+		if (hadSwitch) void focusSwitch();
+	}
+
+	/** Focuses the switch to typing (under the pad, or beside Continue when the pad could not load the character). */
+	async function focusSwitch(): Promise<void> {
+		await tick();
+		feedbackLine?.closest('.face-work')?.querySelector<HTMLElement>('[data-testid="writing-switch"]')?.focus();
 	}
 
 	const written = $derived(item.written ?? entry.written);
+	const wordLabel = $derived(
+		done ? written : mode === 'type' ? t('flashcards.writing.wordLabelTyped') : t('flashcards.writing.wordLabel')
+	);
 	const masked = $derived(maskWritten(written, chars, done ? chars.length : position));
-	// The prompt's meaning: shown glosses only, never a folded slang or vulgar one (docs/contracts/senses), in the
+	// The prompt's meaning: shown glosses only, never a folded vulgar or derogatory one (docs/contracts/senses), in the
 	// dictionary order of the card's own workspace, its hidden dictionaries left out (#503).
-	const dicts = $derived(cardDictionaries(session.workspaces.list, workspaceId, session.workspaces.current));
-	const glosses = $derived(shownGlosses(unitsOf(cardSenses(entry, dicts), item.card?.reading), 3));
+	const dicts = $derived(
+		cardDictionaries(session.workspaces.list, workspaceId, session.workspaces.current, session.dictionaries.view)
+	);
+	const units = $derived(unitsOf(cardSenses(entry, dicts), item.card?.reading));
+	const glosses = $derived(shownGlosses(units, 3));
+	// Their `lang`: the meaning language their dictionaries share; none when they mix languages or one is unknown.
+	const glossesLang = $derived(shownGlossesLang(units, 3, dicts));
+
+	// The latest load: one that resolves after a switch to typing, or after a newer load, is dropped.
+	let loadToken = 0;
 
 	async function loadChar(index: number): Promise<void> {
+		const token = ++loadToken;
 		busy = true;
 		mistakes = 0;
 		strokeNote = '';
+		failed = '';
 		current = null;
 		try {
 			const ch = chars[index];
@@ -94,7 +140,7 @@
 				ch,
 				await loadStrokeData(session.caches.strokes, ch, undefined, entry.language)
 			);
-			if (!alive) return;
+			if (!alive || token !== loadToken || mode !== 'draw') return;
 			if (parsed === null) throw new Error(`No stroke data for ${ch}`);
 			current = parsed;
 			busy = false;
@@ -102,7 +148,7 @@
 			if (index + 1 < chars.length)
 				void loadStrokeData(session.caches.strokes, chars[index + 1], undefined, entry.language);
 		} catch {
-			fail();
+			if (token === loadToken && mode === 'draw') fail();
 		}
 	}
 
@@ -138,6 +184,7 @@
 	}
 
 	function onChange(progress: { mistakes: number; remaining: number }): void {
+		started = true;
 		const changed = progress.mistakes !== mistakes;
 		mistakes = progress.mistakes;
 		if (changed) feedback = t('flashcards.writing.wrongStroke', { count: progress.mistakes });
@@ -150,7 +197,9 @@
 
 	$effect(() => {
 		alive = true;
-		untrack(() => void loadChar(0));
+		untrack(() => {
+			if (mode === 'draw') void loadChar(0);
+		});
 		return () => {
 			alive = false;
 			if (nextTimer !== null) {
@@ -163,22 +212,50 @@
 	function reveal(): void {
 		if (busy || done || current === null) return;
 		busy = true;
+		// Shown strokes count from the press, not from the end of the animation: no switch to typing then.
+		started = true;
 		revealSignal += 1;
 	}
 
 	function hint(): void {
 		if (busy || done || current === null) return;
+		// A hint counts from the press: no switch to typing then.
+		started = true;
 		hintSignal += 1;
 	}
 
 	// The docked primary (#101): Show strokes reveals the current character
 	// (the give-up path; its suggestion is unchanged). Not offered while the
 	// character's stroke data (the installed strokes pack) is loading or missing.
-	usePrimary(() =>
-		done || failed !== '' || current === null
+	usePrimary(() => {
+		if (done) return null;
+		if (mode === 'type') {
+			return {
+				label: isTypedEmpty(typed) ? t('flashcards.card.showAnswer') : t('flashcards.card.check'),
+				run: () => typedCard?.finish()
+			};
+		}
+		return failed !== '' || current === null
 			? null
-			: { label: t('flashcards.writing.showStrokes'), run: reveal, disabled: busy }
-	);
+			: { label: t('flashcards.writing.showStrokes'), run: reveal, disabled: busy };
+	});
+
+	function switchMode(): void {
+		if (!canSwitch) return;
+		if (mode === 'draw') {
+			mode = 'type';
+			failed = '';
+			feedback = '';
+			// The typed card loads no stroke data itself: a first character the pad could not load (offline, an evicted
+			// cache) is no dead end. The button goes with the pad: the field takes focus as it opens.
+			return;
+		}
+		mode = 'draw';
+		// The character the pad stopped at (a later one may be the one that could not load).
+		void loadChar(position);
+		// Draw instead goes with the field: focus moves at once to Type instead, the way back.
+		void focusSwitch();
+	}
 
 	function giveUpOnError(): void {
 		onDone({ suggested: 1, meta: { mistakes: 0, hints: chars.length } });
@@ -186,86 +263,124 @@
 </script>
 
 <FacePrompt>
-	<p
-		class="fp-word written"
-		lang={studyLang(entry.language)}
-		aria-label={done ? written : t('flashcards.writing.wordLabel')}
-	>
+	<p class="fp-word written" lang={studyLang(entry.language)} aria-label={wordLabel}>
 		{masked}
 	</p>
 	<HintShown {entry} />
 	{#if glosses.length > 0}
-		<p class="fp-sub">{glosses.join('; ')}</p>
+		<p class="fp-sub" lang={glossesLang}>{glosses.join('; ')}</p>
 	{/if}
 </FacePrompt>
 
 <FaceWork>
 	<div class="work-head">
 		<HintControl />
-		<ol class="dots" aria-label={t('flashcards.writing.characters')}>
-			{#each chars as ch, index (index)}
-				{@const outcome = outcomes[index]}
-				<li
-					class="dot"
-					class:current={index === position && !done}
-					class:ok={outcome !== undefined && !outcome.revealed && outcome.mistakes === 0}
-					class:missed={outcome !== undefined && !outcome.revealed && outcome.mistakes > 0}
-					class:revealed={outcome?.revealed}
-					aria-label={outcome === undefined
-						? index === position
-							? t('flashcards.writing.dotCurrent', { n: index + 1 })
-							: t('flashcards.writing.dot', { n: index + 1 })
-						: outcome.revealed
-							? t('flashcards.writing.dotRevealed', { char: ch })
-							: t('flashcards.writing.dotMistakes', { char: ch, count: outcome.mistakes })}
-				></li>
-			{/each}
-		</ol>
-	</div>
-
-	{#if failed}
-		<p class="error" role="alert">{failed}</p>
-		{#if !done}
-			<Button variant="secondary" onclick={giveUpOnError}>{t('flashcards.writing.continue')}</Button>
+		{#if mode === 'type' && canSwitch}
+			<Button variant="plain" onclick={switchMode} data-testid="writing-switch">
+				{t('flashcards.writing.drawInstead')}
+			</Button>
 		{/if}
-	{/if}
-
-	<div class="pad-wrap" class:hidden={failed !== ''} use:fitPad={padFit}>
-		{#if current !== null}
-			{#key current}
-				<WritingPad
-					strokes={current}
-					{onComplete}
-					{onChange}
-					{revealSignal}
-					{hintSignal}
-					label={done
-						? t('flashcards.writing.written', { word: written })
-						: t('flashcards.writing.draw', {
-								n: Math.min(position + 1, chars.length),
-								total: chars.length
-							})}
-				/>
-			{/key}
-		{:else}
-			<div class="pad-placeholder" data-card-input></div>
+		{#if mode === 'draw'}
+			<ol class="dots" aria-label={t('flashcards.writing.characters')}>
+				{#each chars as ch, index (index)}
+					{@const outcome = outcomes[index]}
+					<li
+						class="dot"
+						class:current={index === position && !done}
+						class:ok={outcome !== undefined && !outcome.revealed && outcome.mistakes === 0}
+						class:missed={outcome !== undefined && !outcome.revealed && outcome.mistakes > 0}
+						class:revealed={outcome?.revealed}
+						aria-label={outcome === undefined
+							? index === position
+								? t('flashcards.writing.dotCurrent', { n: index + 1 })
+								: t('flashcards.writing.dot', { n: index + 1 })
+							: outcome.revealed
+								? t('flashcards.writing.dotRevealed', { char: ch })
+								: t('flashcards.writing.dotMistakes', { char: ch, count: outcome.mistakes })}
+					></li>
+				{/each}
+			</ol>
 		{/if}
 	</div>
 
-	{#if !done && !failed}
-		<div class="actions">
-			<Button variant="secondary" disabled={busy} onclick={hint}>{t('flashcards.writing.strokeHint')}</Button>
-			<span class="count" aria-hidden="true">{t('flashcards.writing.mistakes', { count: mistakes })}</span>
+	{#if mode === 'draw'}
+		{#if failed}
+			<p class="error" role="alert">{failed}</p>
+			{#if !done}
+				<div class="actions">
+					<Button variant="secondary" onclick={giveUpOnError}>{t('flashcards.writing.continue')}</Button>
+					{#if canSwitch}
+						<Button variant="plain" onclick={switchMode} data-testid="writing-switch">
+							{t('flashcards.writing.typeInstead')}
+						</Button>
+					{/if}
+				</div>
+			{/if}
+		{/if}
+
+		<div class="pad-wrap" class:hidden={failed !== ''} use:fitPad={padFit}>
+			{#if current !== null}
+				{#key current}
+					<WritingPad
+						strokes={current}
+						{onComplete}
+						{onChange}
+						{revealSignal}
+						{hintSignal}
+						label={done
+							? t('flashcards.writing.written', { word: written })
+							: t('flashcards.writing.draw', {
+									n: Math.min(position + 1, chars.length),
+									total: chars.length
+								})}
+					/>
+				{/key}
+			{:else}
+				<div class="pad-placeholder" data-card-input></div>
+			{/if}
 		</div>
-	{/if}
 
-	{#if !done}
-		<p class="feedback" role="status" aria-live="polite" bind:this={feedbackLine}>{feedback}</p>
+		{#if !done && !failed}
+			<div class="actions">
+				<Button variant="secondary" disabled={busy} onclick={hint}>
+					{t('flashcards.writing.strokeHint')}
+				</Button>
+				<!-- Before the first stroke the count says nothing (0): the switch to typing takes its place, so the row
+				 keeps its height and the pad its size (#285). -->
+				{#if canSwitch}
+					<Button variant="plain" onclick={switchMode} data-testid="writing-switch">
+						{t('flashcards.writing.typeInstead')}
+					</Button>
+				{:else}
+					<span class="count" aria-hidden="true">
+						{t('flashcards.writing.mistakes', { count: mistakes })}
+					</span>
+				{/if}
+			</div>
+		{/if}
+
+		{#if !done}
+			<p class="feedback" role="status" aria-live="polite" bind:this={feedbackLine}>{feedback}</p>
+		{/if}
+		<p class="sr-only" aria-live="polite">{strokeNote}</p>
 	{/if}
-	<p class="sr-only" aria-live="polite">{strokeNote}</p>
 </FaceWork>
 
-{#if done && feedback}
+{#if mode === 'type'}
+	<!-- After the face's work area: the field is the typed card's own work area, its marks the answer. -->
+	<WritingTyped
+		bind:this={typedCard}
+		bind:typed
+		{entry}
+		{written}
+		{chars}
+		{done}
+		{onDone}
+		onstart={() => (typedOnce = true)}
+	/>
+{/if}
+
+{#if mode === 'draw' && done && feedback}
 	<FaceAnswer>
 		<p class="fa-source">{feedback}</p>
 		<AnswerAids {entry} {chars} />
@@ -360,7 +475,11 @@
 		gap: var(--space-3);
 	}
 
+	/* As tall as Type instead, whose place it takes after the first stroke: a wrapped row keeps its height (#285). */
 	.count {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
 		color: var(--readable-muted);
 		font-size: var(--font-size-label);
 		font-variant-numeric: tabular-nums;

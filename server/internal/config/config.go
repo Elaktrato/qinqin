@@ -7,7 +7,7 @@
 // the reference test compares.
 //
 // Load fails only where a start fails today: a malformed
-// QINQIN_TRUSTED_PROXIES, QINQIN_EXTENSION_ORIGINS, QINQIN_PUBLIC_URL,
+// QINQIN_TRUSTED_PROXIES, QINQIN_EXTENSION_ORIGINS, QINQIN_APP_ORIGINS, QINQIN_PUBLIC_URL,
 // QINQIN_MAINTENANCE or its message, metrics settings, or an unreadable
 // QINQIN_COMMON_PASSWORDS_FILE. Every other wrong value is ignored with a log
 // line, as before: the section keeps the line in Warnings and the wiring step
@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"net"
 	"net/netip"
+	"os"
 	"strconv"
 	"strings"
 
@@ -27,6 +28,7 @@ import (
 	"qinqin/internal/doctor"
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
+	"qinqin/internal/seedchoice"
 	"qinqin/internal/update"
 )
 
@@ -39,6 +41,9 @@ type Config struct {
 	// ExtensionOrigins is QINQIN_EXTENSION_ORIGINS (the browser add-on's
 	// origins, #58) as api.ParseExtensionOrigins read it.
 	ExtensionOrigins []string
+	// AppOrigins is QINQIN_APP_ORIGINS (the Android app's bundled web app,
+	// #456) as api.ParseAppOrigins read it.
+	AppOrigins []string
 	// CommonPasswords is the list QINQIN_COMMON_PASSWORDS_FILE names; nil
 	// when it is unset.
 	CommonPasswords *auth.CommonPasswords
@@ -76,6 +81,12 @@ type Config struct {
 	// AutoSeed is false when QINQIN_AUTO_SEED is 0, false or off: the first
 	// start does not install the bundled packs.
 	AutoSeed bool
+	// SeedChoice is QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS (else the
+	// image's QINQIN_DATA_LANGUAGES and QINQIN_DATA_MEANINGS): the languages
+	// the first start installs the bundled packs of, without asking the
+	// first administrator (SeedChosen false: unset, Setup asks).
+	SeedChoice seedchoice.Choice
+	SeedChosen bool
 	// Tesseract is the offline OCR binary (#150).
 	Tesseract Tesseract
 	// Speech is the natural voice's engine and the pack fetching switch
@@ -101,6 +112,9 @@ func Load(getenv func(string) string, readFile func(string) ([]byte, error)) (Co
 	if c.ExtensionOrigins, err = api.ParseExtensionOrigins(getenv("QINQIN_EXTENSION_ORIGINS")); err != nil {
 		return Config{}, fmt.Errorf("QINQIN_EXTENSION_ORIGINS: %w", err)
 	}
+	if c.AppOrigins, err = api.ParseAppOrigins(getenv("QINQIN_APP_ORIGINS")); err != nil {
+		return Config{}, fmt.Errorf("QINQIN_APP_ORIGINS: %w", err)
+	}
 	if c.CommonPasswords, err = CommonPasswords(getenv); err != nil {
 		return Config{}, err
 	}
@@ -123,10 +137,10 @@ func Load(getenv func(string) string, readFile func(string) ([]byte, error)) (Co
 	c.VAPIDSubject = getenv("QINQIN_VAPID_SUBJECT")
 	c.Bootstrap = Bootstrap{Admin: getenv("QINQIN_BOOTSTRAP_ADMIN"), Password: getenv("QINQIN_BOOTSTRAP_PASSWORD")}
 	c.AutoSeed = !autoSeedOff(getenv("QINQIN_AUTO_SEED"))
-	c.Tesseract = Tesseract{Path: getenv("QINQIN_TESSERACT"), DataPrefix: getenv("TESSDATA_PREFIX")}
-	if c.Tesseract.Path == "" {
-		c.Tesseract.Path = DefaultTesseract
+	if c.SeedChoice, c.SeedChosen, err = LoadSeedChoice(getenv); err != nil {
+		return Config{}, err
 	}
+	c.Tesseract = Tesseract{Path: TesseractPath(getenv), DataPrefix: getenv("TESSDATA_PREFIX")}
 	c.Speech = loadSpeech(getenv)
 	c.Update = Update{
 		Provider: update.ProviderSettings{
@@ -271,4 +285,48 @@ func loopbackHost(host string) bool {
 	}
 	ip := net.ParseIP(host)
 	return ip != nil && ip.IsLoopback()
+}
+
+// TesseractPath is the OCR binary: QINQIN_TESSERACT, or DefaultTesseract.
+// cmd/qinqin also reads it at a root start, for the helper launcher (#574).
+func TesseractPath(getenv func(string) string) string {
+	if p := getenv("QINQIN_TESSERACT"); p != "" {
+		return p
+	}
+	return DefaultTesseract
+}
+
+// HostDirs are the directories the server writes that the host may have
+// mounted: a local backup directory (empty when unset) and, with the agent
+// update provider, the host agent's shared directory (its default
+// <dataDir>/updates when unset; empty for another provider). cmd/qinqin hands
+// them to the server's user at a root start (#574), before Load runs.
+func HostDirs(getenv func(string) string, dataDir string) (backupLocal, agentDir string) {
+	backupLocal = strings.TrimSpace(getenv("QINQIN_BACKUP_LOCAL_DIR"))
+	s := update.ProviderSettings{Provider: getenv("QINQIN_UPDATE_PROVIDER"), AgentDir: getenv("QINQIN_UPDATE_AGENT_DIR")}
+	if strings.ToLower(strings.TrimSpace(s.Provider)) == update.KindAgent {
+		noFile := func(string) ([]byte, error) { return nil, os.ErrNotExist }
+		agentDir = update.NewProviderConfig(s, noFile, dataDir).AgentDir()
+	}
+	return backupLocal, agentDir
+}
+
+// LoadSeedChoice reads QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS: the
+// languages whose bundled packs the first start (and `qinqin seed`)
+// installs; ok is false when none is named.
+//
+// When QINQIN_SEED_LANGUAGES is empty, QINQIN_DATA_LANGUAGES and
+// QINQIN_DATA_MEANINGS stand in: an image built with DATA_LANGUAGES sets them
+// to the languages it holds (the compose file passes QINQIN_SEED_LANGUAGES
+// empty, which would otherwise hide the image's choice).
+func LoadSeedChoice(getenv func(string) string) (c seedchoice.Choice, ok bool, err error) {
+	languages, meanings, names := getenv("QINQIN_SEED_LANGUAGES"), getenv("QINQIN_SEED_MEANINGS"), "QINQIN_SEED_LANGUAGES / QINQIN_SEED_MEANINGS"
+	if strings.TrimSpace(languages) == "" && strings.TrimSpace(meanings) == "" {
+		languages, meanings, names = getenv("QINQIN_DATA_LANGUAGES"), getenv("QINQIN_DATA_MEANINGS"), "QINQIN_DATA_LANGUAGES / QINQIN_DATA_MEANINGS"
+	}
+	c, ok, err = seedchoice.Parse(languages, meanings)
+	if err != nil {
+		err = fmt.Errorf("%s: %w", names, err)
+	}
+	return c, ok, err
 }

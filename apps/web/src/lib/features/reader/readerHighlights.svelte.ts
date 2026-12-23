@@ -60,6 +60,7 @@ export interface EditorState {
 	failure: string;
 }
 
+/** The book reader's highlights: the list, what is drawn on the chapter, the editor and the notices (#418). */
 export class ReaderHighlights {
 	readonly #r: BookReader;
 	readonly list = new HighlightList({

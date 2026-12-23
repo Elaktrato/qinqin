@@ -3,6 +3,7 @@
 	// its group admins), adding a plain Yomitan zip and removing one. A personal dictionary is seen by nobody else,
 	// administrators included; a group's by its members. Nothing here is ever shared further.
 	import { onMount } from 'svelte';
+	import { formatBytes } from '#lib/i18n/format.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		addScopedDictionary,
@@ -12,7 +13,7 @@
 		type ScopedDictionary
 	} from '#lib/api/dictionaries.ts';
 	import { listLanguages } from '#lib/api/languages.ts';
-	import { formatSize } from '#lib/admin/storageView.ts';
+
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useSession } from '#lib/context/context.ts';
@@ -35,7 +36,7 @@
 
 	async function load(): Promise<void> {
 		try {
-			list = await listScopedDictionaries(base);
+			list = await listScopedDictionaries(groupId);
 		} catch (err) {
 			error = errorText(err, t('packs.scoped.loadError'));
 		}
@@ -57,6 +58,7 @@
 			await addScopedDictionary(base, file, language);
 			// A dictionary added or removed changes entries' senses: course lessons read their glosses again.
 			session.caches.courses.forgetGlosses();
+			void session.dictionaries.load();
 			file = null;
 			if (fileInput) fileInput.value = '';
 			await load();
@@ -72,8 +74,9 @@
 		busy = true;
 		removeError = '';
 		try {
-			await removeScopedDictionary(base, id);
+			await removeScopedDictionary(groupId, id);
 			session.caches.courses.forgetGlosses();
+			void session.dictionaries.load();
 			confirming = null;
 			await load();
 		} catch (err) {
@@ -98,7 +101,7 @@
 					<Row
 						label={d.name}
 						sub={[
-							`${languageLabel(d.language)} · ${formatSize(d.bytes)}`,
+							`${languageLabel(d.language)} · ${formatBytes(d.bytes)}`,
 							d.attribution
 								? t('packs.scoped.credit', { attribution: d.attribution, license: d.license })
 								: ''

@@ -10,9 +10,17 @@ export interface CardSpec {
 	written: string;
 	/** Days ago of one earlier review graded Easy (not due today; buries nothing today). */
 	reviewedDaysAgo?: number;
+	/** Days ago of later reviews (after `reviewedDaysAgo`), each graded Good: repeat reviews that count for recall. */
+	repeatDaysAgo?: number[];
+	/** Answer time of each of those reviews (meta.durationMs), for the time a day and this week. */
+	answerMs?: number;
 }
 
 const DAY = 86_400_000;
+
+function meta(c: CardSpec): { meta?: { durationMs: number } } {
+	return c.answerMs === undefined ? {} : { meta: { durationMs: c.answerMs } };
+}
 
 /**
  * Puts cards in the General deck of a workspace, in the given order (oldest
@@ -56,8 +64,19 @@ export async function addCards(
 				device: 'e2e',
 				ts: new Date(ts).toISOString(),
 				type: 'review',
-				payload: { cardId: id, mode: c.kind, grade: 4 }
+				payload: { cardId: id, mode: c.kind, grade: 4, ...meta(c) }
 			});
+			for (const daysAgo of c.repeatDaysAgo ?? []) {
+				const at = now - daysAgo * DAY + i * 1000;
+				events.push({
+					id: ulid(at),
+					workspaceId: ws,
+					device: 'e2e',
+					ts: new Date(at).toISOString(),
+					type: 'review',
+					payload: { cardId: id, mode: c.kind, grade: 3, ...meta(c) }
+				});
+			}
 		}
 	}
 	const deckSettings =

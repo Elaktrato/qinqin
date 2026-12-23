@@ -11,6 +11,10 @@ export interface KeptRecordingsDeps {
 	user: () => number | null;
 }
 
+/**
+ * Whether this person keeps their speaking takes on this device, and the store of them (#136); turning it off
+ * deletes the takes.
+ */
 export class KeptRecordings {
 	#deps: KeptRecordingsDeps;
 	#store: { user: number; store: RecordingStore } | null = null;

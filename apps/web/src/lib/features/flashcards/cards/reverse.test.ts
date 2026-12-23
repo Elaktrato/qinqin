@@ -24,6 +24,32 @@ function entry(extra: Partial<Entry> = {}): Entry {
 }
 
 describe('buildReverseFront', () => {
+	it("carries the glosses' lang only when their dictionaries share one meaning language ", () => {
+		const of = (dictionaryId: number, gloss: string) => ({ ...sense(gloss), dictionaryId });
+		const dicts = (langs: [number, string][]) => ({
+			...dictionaryPrefs(null),
+			hidden: new Set<number>(),
+			glossLanguages: new Map(langs)
+		});
+		const mixed = entry({ senses: [of(2, 'escuela'), of(1, 'school')] });
+		// One Spanish gloss and an English one: no lang of their own.
+		expect(
+			buildReverseFront(
+				mixed,
+				undefined,
+				dicts([
+					[1, 'en'],
+					[2, 'es']
+				])
+			).lang
+		).toBeUndefined();
+		// Both Spanish: es.
+		const spanish = entry({ senses: [of(2, 'escuela'), of(2, 'colegio')] });
+		expect(buildReverseFront(spanish, undefined, dicts([[2, 'es']])).lang).toBe('es');
+		// A dictionary whose language is not known: none.
+		expect(buildReverseFront(spanish, undefined, dicts([])).lang).toBeUndefined();
+	});
+
 	it('uses the first sense group: its pos and at most three glosses', () => {
 		const front = buildReverseFront(
 			entry({
@@ -133,5 +159,46 @@ describe('typed answers with symbols', () => {
 		const plus = acceptedReverseAnswers(entry({ written: '+' }));
 		expect(suggestReverseGrade({ typed: '＋', accepted: plus })).toBe(3);
 		expect(suggestReverseGrade({ typed: '$5', accepted: acceptedReverseAnswers(entry({ written: '5' })) })).toBe(1);
+	});
+});
+
+describe('typed answers in German', () => {
+	const haus = entry({
+		language: 'de',
+		written: 'Haus',
+		readings: [{ type: 'article', value: 'das Haus, die Häuser', plain: 'das haus, die häuser', ord: 0 }]
+	});
+	const grade = (e: Entry, typed: string) =>
+		suggestReverseGrade({ typed, accepted: acceptedReverseAnswers(e), language: e.language });
+
+	it('accepts the noun alone and with its right article only', () => {
+		expect(grade(haus, 'Haus')).toBe(3);
+		expect(grade(haus, 'haus')).toBe(3);
+		expect(grade(haus, 'das Haus')).toBe(3);
+		expect(grade(haus, 'der Haus')).toBe(1);
+		expect(grade(haus, 'die Haus')).toBe(1);
+	});
+
+	it('accepts both articles of a noun with two genders', () => {
+		const see = entry({
+			language: 'de',
+			written: 'See',
+			readings: [{ type: 'article', value: 'der/die See, die Seen', plain: '', ord: 0 }]
+		});
+		expect([grade(see, 'der See'), grade(see, 'die See'), grade(see, 'das See')]).toEqual([3, 3, 1]);
+	});
+
+	it('takes ae oe ue ss for ä ö ü ß', () => {
+		const strasse = entry({ language: 'de', written: 'Straße' });
+		expect(grade(strasse, 'Strasse')).toBe(3);
+		expect(grade(strasse, 'Straße')).toBe(3);
+		expect(grade(entry({ language: 'de', written: 'schön' }), 'schoen')).toBe(3);
+		expect(grade(entry({ language: 'de', written: 'über' }), 'uber')).toBe(1);
+	});
+
+	it('keeps other languages as typed', () => {
+		const e = entry({ language: 'es', written: 'bär' });
+		expect(grade(e, 'baer')).toBe(1);
+		expect(grade(entry({ language: 'es', written: 'casa' }), 'la casa')).toBe(1);
 	});
 });

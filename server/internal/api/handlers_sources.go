@@ -43,7 +43,7 @@ var sourceInfo = map[string]struct {
 }{
 	graded.SourceID: {"Graded readers", graded.Languages()},
 	"aozora":        {"Aozora Bunko", []string{"ja"}},
-	"gutenberg":     {"Project Gutenberg", []string{"zh", "ja"}},
+	"gutenberg":     {"Project Gutenberg", []string{"zh", "ja", "de", "ru", "pt"}},
 }
 
 // source returns the source named by the {source} path value, or answers
@@ -58,7 +58,8 @@ func (s *server) source(w http.ResponseWriter, r *http.Request) (sources.Source,
 	return nil, false
 }
 
-// handleListSources serves GET /api/library/sources.
+// handleListSources serves GET /api/library/sources: the online text sources the library can search
+// and import from, each with its id, display name and languages.
 func (s *studyAPI) handleListSources(w http.ResponseWriter, r *http.Request) {
 	type entry struct {
 		ID        string   `json:"id"`
@@ -76,7 +77,8 @@ func (s *studyAPI) handleListSources(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, out)
 }
 
-// handleSearchSource serves GET /api/library/sources/{source}/search.
+// handleSearchSource serves GET /api/library/sources/{source}/search?q=&limit=: searches one online
+// text source for texts to import; limit must be a non-negative integer.
 func (s *studyAPI) handleSearchSource(w http.ResponseWriter, r *http.Request) {
 	src, ok := s.source(w, r)
 	if !ok {

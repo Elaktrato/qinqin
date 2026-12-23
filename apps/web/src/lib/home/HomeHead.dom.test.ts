@@ -156,7 +156,7 @@ describe('HomeHead', () => {
 		);
 		expect(kept).not.toBeNull();
 		ctx.session.caches.held.values.clear();
-		const head = kept.held['home-head'].value;
+		const head = kept.held['home-head'][0].value;
 		holdValue(ctx.session, 'home-head', 1, { ...head, minutes: 4 });
 		render(HomeHead, { context: ctx.context });
 		await screen.findByRole('radiogroup');

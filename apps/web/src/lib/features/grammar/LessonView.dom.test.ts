@@ -114,6 +114,27 @@ describe('the same point in other packs (OpenJLPT plan, Task B)', () => {
 	});
 });
 
+describe('the key words of a lesson', () => {
+	it('links each key word a dictionary has to its entry, and shows the others as text', async () => {
+		const base = await vi.mocked(loadDisplayLesson).getMockImplementation()!('basics', 'l1');
+		vi.mocked(loadDisplayLesson).mockResolvedValue({
+			...base!,
+			lesson: { ...base!.lesson, words: ['は', 'では'] },
+			view: { ...base!.view, wordEntries: [{ word: 'は', entryId: 42 }] }
+		});
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		expect(await screen.findByRole('heading', { name: 'Key words' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'は' }).getAttribute('href')).toBe('/entry/42');
+		expect(screen.queryByRole('link', { name: 'では' })).toBeNull();
+		expect(screen.getByText('では')).toBeTruthy();
+	});
+	it('has no key words section for a lesson without words', async () => {
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByRole('heading', { name: 'The は particle' });
+		expect(screen.queryByRole('heading', { name: 'Key words' })).toBeNull();
+	});
+});
+
 describe('grammar diagrams on a lesson (#276)', () => {
 	it('draws an annotated example as labelled blocks', async () => {
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
@@ -214,5 +235,38 @@ describe('the watch-out line from your own journal corrections (#375)', () => {
 		await vi.waitFor(() => expect(vi.mocked(loadWatchOut)).toHaveBeenCalled());
 		expect(screen.queryByRole('region', { name: 'Watch out' })).toBeNull();
 		expect(screen.queryByRole('alert')).toBeNull();
+	});
+});
+
+describe('an IPA reading line (#739)', () => {
+	it('carries the language with fonipa, so it is set in the IPA face; other readings carry no lang', async () => {
+		const base = (await vi.mocked(loadDisplayLesson).getMockImplementation()!('basics', 'l1'))!;
+		const example = (id: string, text: string, reading: string) => ({
+			...base.lesson.examples[0],
+			id,
+			text,
+			focus: '',
+			reading,
+			diagram: []
+		});
+		vi.mocked(loadDisplayLesson).mockResolvedValue({
+			...base,
+			textLang: 'pt-PT',
+			view: { ...base.view, pack: { ...base.view.pack, language: 'pt' } },
+			lesson: {
+				...base.lesson,
+				examples: [
+					example('e1', 'As crianças têm fome.', '/ɐʃ kɾiˈɐ̃sɐʃ ˈtɐ̃j̃ɐ̃j̃ ˈfɔmɨ/'),
+					example('e2', 'Olá.', 'olá')
+				]
+			}
+		} as never);
+		render(LessonView, { props: { pack: 'pt-grammar', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByText('As crianças têm fome.');
+		const lines = [...document.querySelectorAll('p.reading')];
+		expect(lines.map((p) => [p.textContent?.trim(), p.getAttribute('lang')])).toEqual([
+			['/ɐʃ kɾiˈɐ̃sɐʃ ˈtɐ̃j̃ɐ̃j̃ ˈfɔmɨ/', 'pt-PT-fonipa'],
+			['olá', null]
+		]);
 	});
 });

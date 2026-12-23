@@ -25,6 +25,7 @@ a test fails when a new one is not. The secrets:
 | Column | What |
 |---|---|
 | `ai_keys.ciphertext` | A user's AI provider key (bound to the user, the provider and a custom endpoint's address) |
+| `ai_server_key.ciphertext` | The server's own AI provider key, which members may use within their budget (#342; bound to the provider and a custom endpoint's address) |
 | `mfa_totp.secret_ct` | A confirmed authenticator (TOTP) secret |
 | `mfa_totp.pending_ct` | An authenticator secret being set up (10 minutes) |
 | `smtp_settings.password_ct` | The SMTP password |
@@ -42,6 +43,7 @@ a test fails when a new one is not. The secrets:
 | `sessions.token_hash` | Session tokens (SHA-256 of 256 random bits) |
 | `sessions.old_token_hash` | The session token a move to the cookie replaced, until the new cookie is first used (SHA-256) |
 | `access_tokens.token_hash` | [Personal access tokens](API-Access-tokens) (SHA-256) |
+| `problem_report_keys.key_hash` | [Problem report](Problem-reports) reader keys (SHA-256) |
 | `invites.token_hash` | Invite links (SHA-256) |
 | `password_resets.token_hash` | Reset links (SHA-256) |
 | `email_changes.token_hash` | Links that ask the old address to consent to an address change (SHA-256, 24 hours) |

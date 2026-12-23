@@ -56,3 +56,50 @@ test-results/
 
 # Trivy ignore file, generated in CI from .github/vulnerability-exceptions.json (scripts/vuln-gate.mjs)
 /.trivyignore.yaml
+
+# The remote packs (#421): zips on `data-*` releases, pinned in plugins/data/remote-packs.tsv and unpacked here by
+# `make data`; never committed (scripts/remote-packs.test.mjs keeps this list equal to the pinned one).
+/plugins/data/cedict/
+/plugins/data/de-frequency/
+/plugins/data/de-hr-ai/
+/plugins/data/de-sentences-tatoeba-hr/
+/plugins/data/dewiktionary-hr/
+/plugins/data/dewiktionary-pt-de/
+/plugins/data/dewiktionary-ru-de/
+/plugins/data/enwiktionary-de-en/
+/plugins/data/enwiktionary-pt-en/
+/plugins/data/enwiktionary-ru-en/
+/plugins/data/glyph-forms/
+/plugins/data/handedict/
+/plugins/data/ja-glosses-openjlpt/
+/plugins/data/ja-sentences-openjlpt/
+/plugins/data/ja-sentences-tatoeba/
+/plugins/data/jiten-frequency/
+/plugins/data/jmdict/
+/plugins/data/jmdict-de/
+/plugins/data/jmdict-es/
+/plugins/data/kanjidic2/
+/plugins/data/kanjivg-components/
+/plugins/data/openrussian-de/
+/plugins/data/openrussian-en/
+/plugins/data/pt-forms/
+/plugins/data/pt-frequency/
+/plugins/data/pt-levels/
+/plugins/data/pt-sentences-tatoeba-de/
+/plugins/data/pt-sentences-tatoeba-en/
+/plugins/data/pt-words/
+/plugins/data/ru-forms/
+/plugins/data/ru-frequency/
+/plugins/data/ru-levels/
+/plugins/data/ru-sentences-tatoeba-de/
+/plugins/data/ru-sentences-tatoeba-en/
+/plugins/data/ru-words/
+/plugins/data/ru-words-wiktionary/
+/plugins/data/unidic-pitch/
+/plugins/data/unihan/
+/plugins/data/wiktionary-pitch/
+/plugins/data/zh-sentences-tatoeba/
+# Pack state of `go run ./tools/datapacks` (#421): which pinned zip each fetched pack came from.
+/plugins/data/.fetched/
+# Its work folders, beside the pack root (removed when it ends; left behind only by a killed run).
+/plugins/.datapacks-*/

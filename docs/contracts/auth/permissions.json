@@ -3,7 +3,10 @@
 	"routes": [
 		{
 			"pattern": "DELETE /api/account",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},
@@ -71,7 +74,19 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "DELETE /api/admin/ai/server",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "DELETE /api/admin/announcements/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/branding/logo",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -96,6 +111,12 @@
 		},
 		{
 			"pattern": "DELETE /api/admin/invites/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/language-packs/{code}",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -126,6 +147,18 @@
 		},
 		{
 			"pattern": "DELETE /api/admin/packs/{type}/{packId}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/problem-reports/keys/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/problem-reports/{id}",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -426,7 +459,10 @@
 		},
 		{
 			"pattern": "GET /api/account/deletion-preview",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},
@@ -506,6 +542,18 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/admin/ai/budgets",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/ai/server",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/announcements",
 			"access": "admin",
 			"token": null,
@@ -522,6 +570,12 @@
 			"access": "public",
 			"token": null,
 			"owner": "ticket"
+		},
+		{
+			"pattern": "GET /api/admin/branding",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
 		},
 		{
 			"pattern": "GET /api/admin/corrections",
@@ -596,6 +650,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/language-packs",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/languages/usage",
 			"access": "admin",
 			"token": null,
@@ -650,6 +710,24 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/problem-reports",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/problem-reports/export",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/problem-reports/keys",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/registrations",
 			"access": "admin",
 			"token": null,
@@ -669,6 +747,12 @@
 		},
 		{
 			"pattern": "GET /api/admin/settings/smtp",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/setup/languages",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -840,7 +924,8 @@
 			"access": "session",
 			"allow": [
 				"mfa_enrollment",
-				"password_change"
+				"password_change",
+				"terms_acceptance"
 			],
 			"token": null,
 			"owner": "self"
@@ -864,6 +949,18 @@
 			"owner": "shared"
 		},
 		{
+			"pattern": "GET /api/branding",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/branding/logo",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/challenges",
 			"access": "user",
 			"token": null,
@@ -877,7 +974,7 @@
 		},
 		{
 			"pattern": "GET /api/characters",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -895,7 +992,7 @@
 		},
 		{
 			"pattern": "GET /api/components",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -921,6 +1018,24 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/deck-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/deck-packs/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/dictation/sentences",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "GET /api/dictionaries",
 			"access": "public",
 			"token": {
@@ -943,7 +1058,7 @@
 		},
 		{
 			"pattern": "GET /api/entries/{id}",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -952,7 +1067,7 @@
 		},
 		{
 			"pattern": "GET /api/entries/{id}/chars",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -970,6 +1085,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/glyph-forms",
+			"access": "user",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "GET /api/entries/{id}/homophones",
@@ -1065,6 +1186,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/glyph-form-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/grammar",
 			"access": "public",
 			"token": {
@@ -1075,7 +1202,7 @@
 		},
 		{
 			"pattern": "GET /api/grammar/{pack}/{lesson}",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1121,6 +1248,12 @@
 		{
 			"pattern": "GET /api/groups/{id}/assignments/progress",
 			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/board",
+			"access": "user",
 			"token": null,
 			"owner": "group"
 		},
@@ -1183,6 +1316,12 @@
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/hearing",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
 		},
 		{
 			"pattern": "GET /api/image-packs",
@@ -1300,11 +1439,23 @@
 		},
 		{
 			"pattern": "GET /api/languages",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
 			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/legal/{kind}",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/lemma-forms/others",
+			"access": "user",
+			"token": null,
 			"owner": "server"
 		},
 		{
@@ -1374,6 +1525,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "GET /api/library/feeds/suggested",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/library/graded",
 			"access": "user",
 			"token": null,
@@ -1405,7 +1562,7 @@
 		},
 		{
 			"pattern": "GET /api/lookup",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1425,6 +1582,12 @@
 				"scope": "read",
 				"workspace": "refused"
 			},
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/milestones/community",
+			"access": "user",
+			"token": null,
 			"owner": "self"
 		},
 		{
@@ -1498,6 +1661,18 @@
 			"access": "public",
 			"token": null,
 			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/problem-reports",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/problem-reports/reader",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
 		},
 		{
 			"pattern": "GET /api/profile",
@@ -1582,7 +1757,7 @@
 		},
 		{
 			"pattern": "GET /api/schemes/{id}/characters",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1591,7 +1766,7 @@
 		},
 		{
 			"pattern": "GET /api/schemes/{id}/entries",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1600,7 +1775,7 @@
 		},
 		{
 			"pattern": "GET /api/search",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1615,7 +1790,7 @@
 		},
 		{
 			"pattern": "GET /api/segment/at",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1681,7 +1856,7 @@
 		},
 		{
 			"pattern": "GET /api/starter-sets",
-			"access": "public",
+			"access": "user",
 			"token": null,
 			"owner": "server"
 		},
@@ -1711,7 +1886,7 @@
 		},
 		{
 			"pattern": "GET /api/stroke-shapes",
-			"access": "public",
+			"access": "user",
 			"token": null,
 			"owner": "server"
 		},
@@ -1821,7 +1996,19 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "PATCH /api/admin/branding",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "PATCH /api/admin/groups/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PATCH /api/admin/problem-reports/{id}",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -1869,6 +2056,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "PATCH /api/problem-reports/reader/{id}",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
 			"pattern": "POST /api/account/avatar",
 			"access": "user",
 			"token": null,
@@ -1876,7 +2069,10 @@
 		},
 		{
 			"pattern": "POST /api/account/confirm/code",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},
@@ -1918,7 +2114,10 @@
 		},
 		{
 			"pattern": "POST /api/account/export",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},
@@ -1978,13 +2177,19 @@
 		},
 		{
 			"pattern": "POST /api/account/passkeys/confirm/begin",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},
 		{
 			"pattern": "POST /api/account/passkeys/confirm/finish",
-			"access": "user",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
 			"token": null,
 			"owner": "self"
 		},
@@ -2034,6 +2239,15 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/account/terms",
+			"access": "session",
+			"allow": [
+				"terms_acceptance"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/account/tokens",
 			"access": "user",
 			"token": null,
@@ -2047,6 +2261,12 @@
 		},
 		{
 			"pattern": "POST /api/admin/backup",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/branding/logo",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -2100,6 +2320,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/language-packs/{code}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/languages",
 			"access": "admin",
 			"token": null,
@@ -2148,6 +2374,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/problem-reports/keys",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/registrations/{id}/approve",
 			"access": "admin",
 			"token": null,
@@ -2168,6 +2400,12 @@
 		{
 			"pattern": "POST /api/admin/settings/smtp/test",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/setup/languages",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},
@@ -2350,7 +2588,8 @@
 			"access": "session",
 			"allow": [
 				"mfa_enrollment",
-				"password_change"
+				"password_change",
+				"terms_acceptance"
 			],
 			"token": null,
 			"owner": "self"
@@ -2408,7 +2647,8 @@
 			"access": "session",
 			"allow": [
 				"mfa_enrollment",
-				"password_change"
+				"password_change",
+				"terms_acceptance"
 			],
 			"token": null,
 			"owner": "self"
@@ -2475,6 +2715,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/entries/{id}/mnemonic",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "POST /api/entries/{id}/sentences",
@@ -2621,6 +2867,24 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "POST /api/hearing",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/hearing/subtitles",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/hearing/transcribe",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "POST /api/images/reports",
 			"access": "user",
 			"token": null,
@@ -2729,6 +2993,18 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "POST /api/library/feeds/import",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/library/feeds/read",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/library/import",
 			"access": "user",
 			"token": null,
@@ -2768,6 +3044,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/problem-reports",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/push/subscriptions",
 			"access": "user",
 			"token": null,
@@ -2784,6 +3066,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reader/story",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
 		},
 		{
 			"pattern": "POST /api/recognize",
@@ -2900,6 +3188,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/weekly/coach",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/workspaces",
 			"access": "user",
 			"token": null,
@@ -2919,6 +3213,36 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/groups/{id}",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/server",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/total",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/users/{id}",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/server",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
 		},
 		{
 			"pattern": "PUT /api/admin/defaults",
@@ -2946,6 +3270,12 @@
 		},
 		{
 			"pattern": "PUT /api/admin/inactivity",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/legal/{kind}",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -3084,6 +3414,12 @@
 		},
 		{
 			"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/board/me",
 			"access": "user",
 			"token": null,
 			"owner": "group"

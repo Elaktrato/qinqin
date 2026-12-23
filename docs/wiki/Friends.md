@@ -3,7 +3,7 @@
 Study together with people on the same qinqin server (#236): see each other's progress, cheer each other on and take
 on a shared goal for the week. Friends are a tab of the **Community** place (`/community?tab=friends`; `/friends`
 opens it too). Every person has a **profile page**: yours is in the account menu (**Your profile**, `/profile`),
-another person's opens from your friends, requests and groups (`/people/<id>`). There is no connection between servers.
+another person's opens from your friends, requests and [groups](Groups) (`/people/<id>`). There is no connection between servers.
 
 ## Adding a friend
 
@@ -55,7 +55,7 @@ vacation days are not taken into account there.
 
 **Cheer** on a friend's profile sends a "Keep going!" notice; **Study together?** is in the ⋯ menu. It shows as a
 banner the next time they open the app and in their bell (and as a push when they allow it, see
-[Notifications](Notifications)). A friend can **Mute nudges** from you on your profile; you are not told. Each person
+[Notifications](Notifications)). A friend can switch off **<your name> may nudge me** on your profile (or under **Change what you share**); you are not told. Each person
 can send up to 20 a day.
 
 ## The shared goal
@@ -70,9 +70,10 @@ bar. Either of you can end it; it ends with the week.
   shared goal.
 - **Report** and **Block** are in the same menu. A block hides you from each other completely and silently; see
   [Settings tour](Settings-tour#privacy-and-blocked-people).
-- An administrator can switch friends off for the whole server or for a group with the **Friends** permission, and
+- An administrator can switch friends off for the whole server or for a group with the **Friends and challenges**
+  permission, and
   can limit members to contacting only their group admins with **Contact other members**; see
-  [Users, registration and invites](Admin-users-and-registration#permissions-per-group).
+  [Accounts, registration and invites](Admin-users-and-registration#permissions-per-group).
 - Deleting your account removes your profile, friendships, requests, nudges and shared goals. Your profile (what you
   wrote and who sees each part) is listed in your personal export for your information; restoring a backup never
   changes it. Friendships, requests, nudges and shared goals are not part of the export.

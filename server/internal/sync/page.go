@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"qinqin/internal/study"
+	"qinqin/internal/writehold"
 )
 
 // The paged pull (sync v2, GET /api/sync/pull?v=2): the caller's own rows,
@@ -293,8 +294,16 @@ func pullPage(ctx context.Context, sqlDB *sql.DB, userID int64, req PageRequest,
 			}
 		}
 		scope = &sc
-		st = pageToken{User: userID, Since: cur.Time, Until: now.UTC().Truncate(time.Second).Format(time.RFC3339),
+		until := now.UTC().Truncate(time.Second)
+		st = pageToken{User: userID, Since: cur.Time, Until: until.Format(time.RFC3339),
 			Filters: f, Limit: limit, Languages: langs}
+		// A long write of the user still open (#806): its rows may carry stamps
+		// from its start, so the round's cursor starts there instead of at until.
+		if held, ok := writehold.Oldest(sqlDB, userID); ok {
+			if held = held.UTC().Truncate(time.Second); held.Before(until) {
+				st.Held = held.Format(time.RFC3339)
+			}
+		}
 		st.Restarted = req.Since != "" && !slices.Equal(cur.Languages, langs)
 	}
 
@@ -407,7 +416,7 @@ func walk(ctx context.Context, sqlDB *sql.DB, st pageToken, set roundSet) (Page,
 		s := nt.encode()
 		page.Next = &s
 	} else {
-		ct := cursorToken{User: st.User, Time: until.Add(-cursorMargin).Format(time.RFC3339), Filters: st.Filters, Languages: st.Languages}
+		ct := cursorToken{User: st.User, Time: st.cursorBase(until).Add(-cursorMargin).Format(time.RFC3339), Filters: st.Filters, Languages: st.Languages}
 		s := ct.encode()
 		page.Cursor = &s
 	}

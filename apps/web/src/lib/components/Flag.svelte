@@ -28,6 +28,7 @@
 
 <svg
 	class="flag"
+	data-flag={kind}
 	role={decorative ? undefined : 'img'}
 	aria-label={decorative ? undefined : label}
 	aria-hidden={decorative ? 'true' : undefined}
@@ -47,10 +48,39 @@
 	{:else if kind === 'jp'}
 		<rect width="30" height="20" fill="#ffffff" />
 		<circle cx="15" cy="10" r="6" fill="#bc002d" />
-		<rect x="0.5" y="0.5" width="29" height="19" fill="none" stroke="#000" stroke-opacity="0.2" />
+		<!-- The white field's edge: a full pixel at any size, firm enough that on a light panel the flag is not a lone
+		     red dot (at 16 px a 0.2 hairline vanished). -->
+		<rect
+			x="0.5"
+			y="0.5"
+			width="29"
+			height="19"
+			fill="none"
+			stroke="#000"
+			stroke-opacity="0.35"
+			stroke-width="1"
+			vector-effect="non-scaling-stroke"
+		/>
 	{:else if kind === 'es'}
 		<rect width="30" height="20" fill="#aa151b" />
 		<rect y="5" width="30" height="10" fill="#f1bf00" />
+	{:else if kind === 'de'}
+		<rect width="30" height="20" fill="#000000" />
+		<rect y="6.67" width="30" height="6.67" fill="#dd0000" />
+		<rect y="13.33" width="30" height="6.67" fill="#ffce00" />
+	{:else if kind === 'pt'}
+		<!-- Portugal (#735): green at the hoist (2/5), red beyond, the armillary sphere and the shield on the line between,
+		     simplified to a yellow ring and a white shield with a red border that still read at 16 px. -->
+		<rect width="30" height="20" fill="#da291c" />
+		<rect width="12" height="20" fill="#046a38" />
+		<circle cx="12" cy="10" r="4.6" fill="none" stroke="#ffe900" stroke-width="1.5" />
+		<path d="M10 7.6H14V10.6A2 2 0 0 1 10 10.6Z" fill="#ffffff" stroke="#da291c" stroke-width="0.9" />
+	{:else if kind === 'ya'}
+		<!-- A letter badge, drawn as strokes (no font needed): the letter Я in an outline, in the text colour. -->
+		<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+			<rect x="0.75" y="0.75" width="28.5" height="18.5" rx="3" stroke-width="1.4" />
+			<path d="M18.6 4V16M18.6 4H14.6A3.2 3.2 0 0 0 14.6 10.4H18.6M15.6 10.4L12 16" stroke-width="1.8" />
+		</g>
 	{:else}
 		<g fill="none" stroke="currentColor" stroke-width="1.4">
 			<circle cx="15" cy="10" r="8.3" />

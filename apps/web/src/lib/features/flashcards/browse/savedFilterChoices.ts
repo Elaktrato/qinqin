@@ -8,6 +8,7 @@ import type { SavedFilter } from './savedFilters';
 /** The built-in Leeches view: first in the list, not stored, never deleted. */
 export const LEECHES_ID = 'builtin:leeches';
 
+/** The saved filters to choose from: the built-in Leeches view first, then the workspace's own. */
 export function savedFilterChoices(saved: readonly SavedFilter[]): { id: string; name: string }[] {
 	return [
 		{ id: LEECHES_ID, name: t('flashcards.browse.saved.leeches') },

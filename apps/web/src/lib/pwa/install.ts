@@ -10,6 +10,7 @@ export function isIos(userAgent: string, maxTouchPoints: number): boolean {
 	return /Macintosh/.test(userAgent) && maxTouchPoints > 1;
 }
 
+/** Whether the app runs installed (display-mode standalone, or iOS's navigator.standalone). */
 export function isStandalone(env: {
 	matchMedia: ((query: string) => { matches: boolean }) | undefined;
 	standalone: boolean | undefined;
@@ -20,34 +21,6 @@ export function isStandalone(env: {
 	} catch {
 		return false;
 	}
-}
-
-/** scaled: bytes in the largest unit (KB to TB) that keeps the value below 1024. */
-function scaled(bytes: number): { value: number; unit: string } {
-	const units = ['KB', 'MB', 'GB', 'TB'];
-	let value = bytes / 1024;
-	let unit = 0;
-	while (value >= 1024 && unit < units.length - 1) {
-		value /= 1024;
-		unit++;
-	}
-	return { value, unit: units[unit] };
-}
-
-export function formatBytes(bytes: number): string {
-	if (bytes < 1024) return `${Math.round(bytes)} B`;
-	const { value, unit } = scaled(bytes);
-	return `${value.toFixed(1)} ${unit}`;
-}
-
-/**
- * formatApproxBytes formats an estimate ("about …"): as formatBytes, but whole units from 10 up (136 MB, not
- * 135.5 MB), so the number claims no more precision than it has.
- */
-export function formatApproxBytes(bytes: number): string {
-	if (bytes < 1024) return formatBytes(bytes);
-	const { value, unit } = scaled(bytes);
-	return value < 10 ? `${value.toFixed(1)} ${unit}` : `${Math.round(value)} ${unit}`;
 }
 
 const PERSIST_KEY = 'qinqin.pwa.persist';
@@ -82,10 +55,15 @@ export function currentStandalone(): boolean {
 	});
 }
 
+/** Whether this browser runs on iOS or iPadOS. */
 export function currentIos(): boolean {
 	return typeof navigator !== 'undefined' && isIos(navigator.userAgent, navigator.maxTouchPoints ?? 0);
 }
 
+/**
+ * requestPersistOnce for this browser: asks once for persistent storage when the app runs installed (the Android
+ * shell counts).
+ */
 export function persistOnceNow(): Promise<void> {
 	if (typeof navigator === 'undefined') return Promise.resolve();
 	let storage: Storage | null;

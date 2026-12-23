@@ -2,7 +2,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('#lib/studycore/data.ts', () => ({ loadStudyHistory: vi.fn() }));
-vi.mock('#lib/features/flashcards/decks/deckStats.ts', () => ({ scheduleIndex: vi.fn(() => new Map()) }));
+vi.mock('#lib/studycore/scheduler.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/scheduler.ts')>()),
+	scheduleIndex: vi.fn(() => new Map())
+}));
 vi.mock('#lib/studycore/currentContext.ts', () => ({ contextForData: vi.fn(() => ({ clock: 0 })) }));
 vi.mock('#lib/studycore/readModel.ts', () => ({ activeWeights: vi.fn(() => null) }));
 vi.mock('./api', () => ({ fetchReadNext: vi.fn() }));

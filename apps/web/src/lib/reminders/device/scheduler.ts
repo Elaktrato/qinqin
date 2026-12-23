@@ -57,6 +57,7 @@ export interface DeviceScheduler {
 	stop(): void;
 }
 
+/** Plans the shell's local reminder notifications from the server's plan; does nothing outside the shell. */
 export function createDeviceScheduler(deps: DeviceSchedulerDeps): DeviceScheduler {
 	const inShell = deps.isShell ?? shellPredicate;
 	let running: Promise<void> | null = null;
@@ -108,8 +109,8 @@ export function createDeviceScheduler(deps: DeviceSchedulerDeps): DeviceSchedule
 					route: ROUTE
 				};
 			});
-		await deps.port.cancelAll();
-		if (items.length > 0) await deps.port.schedule(items);
+		// One call: only the alarms that changed are cancelled or scheduled; the shown ones are dismissed (#594).
+		await deps.port.replaceAll(items);
 		if (!factsFailed) stale = false;
 	}
 

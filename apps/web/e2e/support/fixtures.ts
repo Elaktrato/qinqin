@@ -119,7 +119,8 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
 const CSP_CONSOLE = /Content Security Policy|Trusted ?Type|Permissions-Policy|permissions policy/i;
 
 /** Any http(s) URL whose host is not the loopback server. */
-const NOT_LOOPBACK = /^https?:\/\/(?!(127\.0\.0\.1|localhost|\[::1\])(:\d+)?\/)/;
+// A name under localhost is this machine too (Chromium resolves it there): the bundled Android web app's (#456).
+const NOT_LOOPBACK = /^https?:\/\/(?!(127\.0\.0\.1|(?:[a-z0-9-]+\.)?localhost|\[::1\])(:\d+)?\/)/;
 
 /**
  * The browser storage of a signed-in learner: the session cookie and the session key (#377), a session of its own

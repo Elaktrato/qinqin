@@ -15,6 +15,7 @@ import (
 	"qinqin/internal/dict"
 	"qinqin/internal/freq"
 	"qinqin/internal/lang"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/levels"
 	"qinqin/internal/pack"
 )
@@ -63,9 +64,12 @@ func lookupImport(t *testing.T, sqlDB *sql.DB, m pack.Manifest, file, content st
 	if err != nil {
 		t.Fatalf("LoadPack(%s): %v", m.ID, err)
 	}
-	if m.Type == pack.TypeFrequency {
+	switch m.Type {
+	case pack.TypeFrequency:
 		_, err = freq.Import(context.Background(), sqlDB, &p)
-	} else {
+	case pack.TypeLemmaForms:
+		_, err = lemmaforms.Import(context.Background(), sqlDB, p)
+	default:
 		_, err = dict.ImportLexicon(context.Background(), sqlDB, &p)
 	}
 	if err != nil {
@@ -102,7 +106,7 @@ func lookupPath(language, text, offset string, kinds ...string) string {
 
 func lookupRaw(t *testing.T, tsURL, path string) (int, string) {
 	t.Helper()
-	resp := doJSON(t, http.MethodGet, tsURL, path, "", nil)
+	resp := doJSON(t, http.MethodGet, tsURL, path, readerToken(t, tsURL), nil)
 	defer resp.Body.Close()
 	b, err := io.ReadAll(resp.Body)
 	if err != nil {
@@ -291,15 +295,15 @@ func TestLookupErrors(t *testing.T) {
 		{"empty text", lookupPath("ja", "", "0"), http.StatusBadRequest},
 		{"missing offset", "/api/lookup?lang=ja&text=%E3%81%97%E3%81%9F", http.StatusBadRequest},
 		{"non-integer offset", lookupPath("ja", "した", "x"), http.StatusBadRequest},
-		{"text too long", lookupPath("ja", strings.Repeat("あ", 65), "0"), http.StatusRequestEntityTooLarge},
+		{"text too long", lookupPath("ja", strings.Repeat("あ", 201), "0"), http.StatusRequestEntityTooLarge},
 	}
 	for _, c := range cases {
 		if status, body := lookupRaw(t, tsURL, c.path); status != c.want {
 			t.Errorf("%s: status = %d, want %d (%s)", c.name, status, c.want, body)
 		}
 	}
-	if status, _ := lookupRaw(t, tsURL, lookupPath("ja", strings.Repeat("あ", 64), "0")); status != http.StatusOK {
-		t.Errorf("64 code points: status = %d, want 200", status)
+	if status, _ := lookupRaw(t, tsURL, lookupPath("ja", strings.Repeat("あ", 200), "0")); status != http.StatusOK {
+		t.Errorf("200 code points: status = %d, want 200", status)
 	}
 }
 
@@ -317,15 +321,17 @@ func TestLookupEmptyResults(t *testing.T) {
 	}
 }
 
-func TestLookupIsPublicAndUncached(t *testing.T) {
+func TestLookupNeedsSignInAndIsUncached(t *testing.T) {
 	tsURL := seedLookup(t)
-	resp, err := http.Get(tsURL + lookupPath("ja", "した", "0"))
-	if err != nil {
-		t.Fatal(err)
+	anon := doJSON(t, http.MethodGet, tsURL, lookupPath("ja", "した", "0"), "", nil)
+	anon.Body.Close()
+	if anon.StatusCode != http.StatusUnauthorized {
+		t.Errorf("signed-out status = %d, want 401", anon.StatusCode)
 	}
+	resp := doJSON(t, http.MethodGet, tsURL, lookupPath("ja", "した", "0"), readerToken(t, tsURL), nil)
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		t.Errorf("anonymous status = %d, want 200", resp.StatusCode)
+		t.Errorf("signed-in status = %d, want 200", resp.StatusCode)
 	}
 	if cc := resp.Header.Get("Cache-Control"); cc != "" {
 		t.Errorf("Cache-Control = %q, want none", cc)

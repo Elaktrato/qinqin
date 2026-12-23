@@ -10,12 +10,18 @@ Manifest fields:
 | Field | Required | Meaning |
 |---|---|---|
 | `id`, `name`, `version` | yes | identity of the pack |
-| `type` | yes | `dictionary`, `levels`, `sentences`, `frequency`, `grammar`, `audio`, `components` or `lemma-rules` (also `strokes`, `theme`, `font`, `images`, `course`) |
+| `type` | yes | `dictionary`, `levels`, `sentences`, `frequency`, `grammar`, `audio`, `components` or `lemma-rules` (also `strokes`, `theme`, `font`, `images`, `course`, `decks`) |
 | `language` | yes | language tag (`ja`, `zh`, `es`, ...) |
 | `format` | yes | how the data file is read |
 | `license` | yes | the licence as the publisher states it |
 | `attribution` | yes | who made it, with a link where there is one |
 | `notice` | no | longer caveats shown on the Sources page, for dictionary, frequency, levels and sentences packs: plain text, paragraphs separated by a blank line, links only as `[text](https://…)` (https only), no bidi embedding, override or isolate characters, at most 4,000 bytes. The server rejects a pack whose notice breaks these rules, and `node scripts/check-sources.mjs` checks the committed manifests. A sentences pack's notice is validated the same way, stored with the pack's registry row (migration 027) and shown in the Sources page's Sentences section |
+
+**Remote packs (#421).** The large packs built from upstream data are not in git: each is a zip on a `data-*` release,
+pinned in `remote-packs.tsv` by size and SHA-256. Run `make data` (from the repository root) before seeding or
+testing: it downloads and checks them into this directory, where they are gitignored (`server/tools/datapacks`;
+[Data and licences](../../docs/wiki/Data-and-licences.md#remote-packs-release-assets)). A pack's tool still writes
+its pack here; publishing a rebuilt one is described there. `seed` warns when a pinned pack is missing.
 
 `license` and `attribution` are checked for every pack here and in
 `plugins/samples/`, and every pack in this directory must be named in
@@ -45,19 +51,32 @@ directory. A reverse proxy in front of qinqin may cap request bodies lower
 import; the import itself keeps running on the server, and the list shows
 the pack once it is done.
 
-Committed (hand-written; the demo is a CC0 sample, the grammar, lemma and course packs are project-written content under CC BY 4.0, credited "qinqin contributors, CC BY 4.0"):
+Committed (hand-written; the demo is a CC0 sample, the grammar, lemma and course packs are project-written content under CC BY 4.0, credited "qinqin contributors, CC BY 4.0"; `ja-sentences-openjlpt` and `ja-glosses-openjlpt` in this table are generated remote packs, not in git):
 
 | Pack | Type | Language | Shows |
 |------|------|----------|-------|
 | `es-demo` | dictionary | es | a runtime-added, data-only language (no code pack); install it from Settings → Data to try a data-only language |
 | `zh-grammar` | grammar | zh | HSK-aligned grammar lessons (≈ HSK 1 to 7–9), 4–8 examples per syllabus point, written for qinqin, CC BY 4.0; topic coverage follows the HSK 3.0 grammar outline (CLEC/CTI, 2025-11/2026-07) as a topic index only, no syllabus text reproduced, no reuse licence granted; not reviewed by a native speaker |
 | `ja-grammar` | grammar | ja | Japanese grammar lessons (≈ JLPT N5 to N1), 4–8 examples per grammar point with kana readings, written for qinqin, CC BY 4.0; qinqin's own selection and order of points (the JLPT publishes no grammar list); not reviewed by a native speaker |
+| `ru-grammar` | grammar | ru | Russian grammar lessons explained in English (12 sounds-and-spelling lessons tagged `pronunciation`, every example with IPA, #738; then ≈ A1 to B1, 91 points), 4–8 examples per point with stress marks (the `reading` is the text with U+0301) and English translations, written for qinqin by an AI model, CC BY 4.0; built from `authored/` by `scripts/build-grammar-pack.mjs --pack ru`; qinqin's own selection and order of points; reviewed by agents acting as native Russian teachers, not yet by a person (`REVIEW.md`) |
+| `ru-grammar-de` | grammar | ru | The same Russian grammar points explained in German, with German translations, lesson for lesson the same as `ru-grammar` (no `sameAs`, so the Grammar page lists both); built by `--pack ru-de` after `ru-grammar`; reviewed by agents acting as native Russian teachers and native German speakers, not yet by a person (`REVIEW.md`) |
+| `ru-decks` | decks | ru | Eight Russian theme decks shown under Flashcards → Ready-made decks (#726): survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers; each word named by its `ru-words` entry key (`decks.json`, format `decks-json`, `docs/contracts/deck-packs/`), its stress and meanings shown from the installed packs. The choice is written for qinqin, CC BY 4.0, built from `server/tools/russianpacks/theme-decks.json` by `go run ./tools/russianpacks decks`; reviewed by agents acting as native Russian teachers and, for the false friends, native German and English speakers, not yet by a person (`REVIEW.md`) |
+| `pt-grammar` | grammar | pt | European Portuguese grammar lessons explained in English (≈ A1 to B1, 91 points), 4–8 examples per point with English translations and, where the sound teaches something, a broad pt-PT IPA `reading` between slashes; every example states `noOrder`; written for qinqin by an AI model, CC BY 4.0; built from `authored/` by `scripts/build-grammar-pack.mjs --pack pt`; the Portuguese of Portugal, 1990 spelling as Portugal applies it, Brazilian forms only labelled in the explanations; qinqin's own selection and order of points; reviewed by agents acting as native European Portuguese teachers, not yet by a person (`REVIEW.md`) |
+| `pt-grammar-de` | grammar | pt | The same European Portuguese grammar points explained in German, with German translations, lesson for lesson the same as `pt-grammar` (no `sameAs`, so the Grammar page lists both); built by `--pack pt-de` after `pt-grammar`; reviewed by agents acting as native European Portuguese teachers and native German speakers, not yet by a person (`REVIEW.md`) |
+| `pt-decks` | decks | pt | Eight European Portuguese theme decks shown under Flashcards → Ready-made decks (#750): survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil (61 pairs, the word of Portugal first), forms of address, false friends for English and for German speakers; each word named by its `pt-words` entry key (`decks.json`, `decks-json`), its pronunciation and meanings shown from the installed Wiktionary packs; written for qinqin, CC BY 4.0; reviewed by agents acting as native European Portuguese teachers and native German and English speakers, not yet by a person (`REVIEW.md`) |
+| `de-grammar-hr` | grammar | de | German grammar lessons explained in Croatian (≈ A1 to B2, 109 points), 4–8 examples per point with Croatian translations, written for qinqin by an AI model and checked by AI reviewers, CC BY 4.0; built from `authored/` by `scripts/build-grammar-pack.mjs --pack de`; qinqin's own selection and order of points; not reviewed by a native speaker |
 | `ja-grammar-openjlpt` | grammar | ja | OpenJLPT's 526 grammar points (N5 81, N4 98, N3 101, N2 123, N1 123; https://github.com/evanclan/OpenJLPT, release 0.3.0, commit `0d1d341`): pattern, meaning, formation, notes, 2–3 examples with kana readings and translations; **CC BY-SA 4.0** (OpenJLPT contributors; `LICENSE` is the legal code), not CC BY; generated by `scripts/build-openjlpt-grammar.mjs --openjlpt <dir>` (`--check` for staleness), never edited by hand; 328 points carry `sameAs` links to the `ja-grammar` lesson teaching the same point (`scripts/openjlpt-grammar/overlaps.tsv`); no fill-the-gap answers, so practice is word order; levels are OpenJLPT's, not official |
 | `ja-sentences-openjlpt` | sentences | ja | 13,714 Tatoeba example sentences (CC BY 2.0 FR), up to two per JLPT word as OpenJLPT 0.3.0 (commit `0d1d341`) picked them, each credited "Tatoeba #<id>", with OpenJLPT's furigana as the kana reading where it gives one (10,514); 4 left out after a teacher review (`scripts/openjlpt-words/skip.tsv`); filed under the word by form and reading; **CC BY-SA 4.0** (OpenJLPT); generated by `scripts/build-openjlpt-words.mjs --openjlpt <dir>` (`--check` for staleness), never edited by hand (#373) |
 | `ja-glosses-openjlpt` | dictionary (`glosses-json`) | ja | Waller's short English meanings of 7,697 JLPT words (tidied, 99 corrected after review, #383) (CC BY, credit tanos.co.uk) via OpenJLPT 0.3.0, one `short` sense per word on the JMdict word with the same form and reading; cards and the lookup popup show it first, JMdict behind "more"; **CC BY-SA 4.0**; generated by the same script (#373) |
 | `ja-lemma` | lemma-rules | ja | the Japanese lemmatizer rule table (`rules.json`, format `rules-json`, `docs/contracts/lemma/`), byte-identical to the table built into the server; written for qinqin, CC BY 4.0; a fresh server installs it and `qinqin serve` refreshes it from an upgraded image |
+| `de-levels` | levels | de | German levels, estimated (not official Goethe levels): 4,959 words, ≈ A1 697, ≈ A2 845, ≈ B1 1,402, ≈ B2 2,015, unit `word`, each level in `de-frequency` order; placed by agents acting as native-speaker teachers of German (`server/tools/germanpacks/REVIEW-levels.md`); built by `go run ./tools/germanpacks levels` from `server/tools/germanpacks/levels-placements.tsv`, see `docs/sources.md` | CC BY-SA 4.0 |
+| `de-lemma` | lemma-rules | de | German lemmatizer rules: suffix rules that lead regular forms (Kindern, machte, kleinsten) back to the dictionary form; irregular forms are entries of the German dictionaries (`server/tools/germanpacks`); written for qinqin, CC BY 4.0; not built into the server |
+| `pt-lemma` | lemma-rules | pt | European Portuguese clitic rules (#741): 672 suffix rules, each with a hyphen, that take the object pronouns off a verb (chama-se, fazê-lo, dão-no, amamo-nos, dar-lhe-ei, amá-lo-ia, dir-se-lhe-ia) and lead hei-de to hei; the form index `pt-forms` then leads the verb form to its infinitive; generated by `go run ./tools/portuguesepacks clitic-rules` (`server/tools/portuguesepacks/clitics.go`, a test keeps them equal); written for qinqin, CC BY 4.0; reviewed by agents acting as native European Portuguese teachers, not yet by a person (`REVIEW.md`); not built into the server |
 | `zh-course` | course | zh | the Chinese course (≈ HSK 1–4): a start section and four level sections, 65 units with themes, grammar lessons, the hanzi each introduces and, in ≈ HSK 1–2, a reading text with a translation (`course.json`, format `course-json`, `docs/contracts/courses/`); no words: the server fills the units from `hsk-words`; written for qinqin, CC BY 4.0, reviewed by agents (`REVIEW.md`) |
 | `ja-course` | course | ja | the Japanese course (≈ JLPT N5–N3): a start section (sounds, hiragana, katakana) and three level sections, 73 units, the kanji each introduces and, in ≈ N5–N4, a reading text with a translation; filled from `jlpt-words`; written for qinqin, CC BY 4.0, reviewed by agents (`REVIEW.md`) |
+| `de-course` | course | de | the German course for Croatian speakers (≈ A1–B2): a start section (the alphabet and spelling, long and short vowels, ä ö ü, ei ie eu, consonants, stress, regional words, du and Sie, numbers and the clock) and four level sections, 52 units with themes, every `de-grammar-hr` lesson and, in ≈ A1–A2, a reading text with English and Croatian translations; titles and notes in English and Croatian; filled from `de-levels`; written for qinqin, CC BY 4.0, reviewed by agents (`REVIEW.md`) |
+| `ru-course` | course | ru | the Russian course (≈ A1–B1): a start section (the letters in five groups opening the Cyrillic trainer, stress and unstressed vowels, reading rules, hard and soft consonants, first phrases) and three level sections, 50 units with themes, the `ru-grammar` lessons (`ru-grammar-de` in a German interface) and, in ≈ A1–A2, a reading text with stress marks and English and German translations; titles and notes in English and German; filled from `ru-levels`, a few ≈ B1 words left out (`skip`); written for qinqin, CC BY 4.0, reviewed by agents (`REVIEW.md`) |
+| `pt-course` | course | pt | the European Portuguese course (≈ A1–B1): a start section "Sounds and spelling" (the 12 `pt-grammar` pronunciation lessons, first phrases with tu and o senhor / a senhora, numbers 0–20) and three level sections, 42 units with themes, the `pt-grammar` lessons (`pt-grammar-de` in a German interface) and, in ≈ A1–A2, a reading text set in Portugal with English and German translations; titles and notes in English and German; filled from `pt-levels`, about 100 words left out (`skip`); written for qinqin, CC BY 4.0, reviewed by agents (`REVIEW.md`) |
 
 Components pack format (`format: components-tsv`): `components.tsv` holds one
 character per line, the character, a tab and its parts separated by spaces
@@ -87,18 +106,29 @@ sense display rule shows a short sense first and folds the rest behind it on car
 Settings → Data, it needs JMdict (or the dictionary it attaches to) installed first. A re-import rewrites only the
 words whose line changed.
 
+A line may give `senses` instead of `glosses` (#710): 1 to 32 lists of 1 to 20 glosses, each list one sense (not
+tagged `short`), in order; and a `key`, the entry key of the word it attaches to (the line then needs no matching
+form and reading). The manifest's `glossLanguage` names the language of the meanings. This is how a **meaning pack of
+one language pair** (`openrussian-en`, `openrussian-de`) adds meanings to the words of a **language-only** dictionary
+(`ru-words`: a `json` dictionary whose lines give `key`, `pos`, readings and `attrs` and no `glosses`, so each word
+holds one sense without meanings and stays found when no meaning pack is installed). The rules for
+the Russian packs are under "Russian packs" below.
+
 Grammar pack format (`format: json`): `lessons.json` is `{"levels": [{"id",
 "name", "schemeLevels": [{"scheme": "<levels pack id>", "level": "<level name>"}]}],
 "lessons": [{"id", "level", "title", "summary", "pattern": [...], "body": [...],
 "examples": [{"id", "text", "reading", "translation", "focus", "distractors": [...],
-"noOrder"}], "sameAs": [...], "tags": [...]}]}`.
+"noOrder"}], "sameAs": [...], "tags": [...], "words": [...]}]}`.
 Lesson text is plain text. A pack holds 1 to 1,000 lessons. The optional
 `sameAs` (at most 5) names lessons of other packs that teach the same grammar
 point, as `"<packId>:<lessonId>"`; the Grammar page then shows the two
 together and each lesson links the other. A target that is not installed is
 ignored; a pack may not name itself. The optional `tags` (#373; at most 10 lowercase ids such as `permission` or
 `giving-receiving`, none twice) are the lesson's topics: the Grammar page filters by them, and a lesson sharing a
-point (`sameAs`) is found by its partner's tags too. `focus` (a part of `text`) and at least two
+point (`sameAs`) is found by its partner's tags too. The optional `words` (at most 12, each at most 20
+characters, none twice) are the lesson's key words as a dictionary writes them: the lesson links their entries,
+the word's page shows the lesson, and once the learner has learned the point those words get no word salad or
+cloze card ([docs/contracts/grammar/README.md](../../docs/contracts/grammar/README.md#key-words)). `focus` (a part of `text`) and at least two
 `distractors` that are wrong in that sentence give a fill-the-gap exercise.
 The optional `noOrder: true` on an example skips its word-order exercise for a
 sentence whose tokens have a second legal order (time-adverb fronting, `A和B`
@@ -118,9 +148,10 @@ JLPT kanji and word lists; the map hides them even when seeded. Seed them explic
 `qinqin seed --packs plugins/samples` (or `--packs plugins/data,plugins/samples`).
 The seed tests use them as small fixtures.
 
-Committed too (the starter bundle: compressed upstream files as shipped, and
+Remote packs (the starter bundle: compressed upstream files as shipped, and
 the converted Jiten list, with `LICENSE` and `ATTRIBUTION.md` in each
-directory):
+directory; `kanjivg-components`, `unidic-pitch`, and the sentence, glosses and
+Wiktionary pitch packs are remote packs too):
 
 | Pack | Type | Language | Contents |
 |------|------|----------|----------|
@@ -132,6 +163,7 @@ directory):
 | `kanjivg-strokes` (not committed: `scripts/fetch-kanjivg-strokes.sh` builds it into `plugins/data-strokes`, the image builds it) | strokes | ja | the stroke order of kana and Japanese kanji forms from KanjiVG `r20260714` (CC BY-SA 3.0, © Ulrich Apel), pen centre lines widened into outlines (an adaptation, same licence) |
 | `kanjivg-components` | components | ja | the parts each kanji is drawn from, derived from KanjiVG `r20260714` (CC BY-SA 3.0, © Ulrich Apel), for the radical and part lookup: `components.tsv` (`語<TAB>言 口 吾 五 二`, 6,312 kanji) and `parts.tsv` (part stroke counts); `LICENSE` is KanjiVG's `COPYING`; rebuilt by `scripts/fetch-kanjivg-components.sh` |
 | `unidic-pitch` | pitch | ja | Japanese pitch accents: the accent types (aType) of UniDic 2.1.2's dictionary forms (BSD 3-clause, © The UniDic Consortium), built by `scripts/fetch-unidic-pitch.sh` from the pinned unidic-lite 1.0.8 sdist: `pitch.tsv.gz` (`橋<TAB>はし<TAB>2`, 213,356 rows, `docs/contracts/pitch/`); `LICENSE` is UniDic's BSD text (pinned in `UPSTREAM.sha256`) |
+| `glyph-forms` | glyph-forms | none | historical forms of Chinese characters (oracle bone, bronze, seal, clerical) from the Wikimedia Commons Ancient Chinese characters project, built by `server/tools/glyphforms` in CI (`.github/workflows/glyph-forms.yml`): `forms.tsv` (character, script, drawing, author, licence, file page) and the cleaned drawings under `forms/`; each drawing keeps its own licence (public domain, CC0, CC BY or CC BY-SA) and is credited in `forms.tsv` and in the app; `ATTRIBUTION.md` counts the drawings by licence and lists what was left out; coverage in `REPORT.md` |
 
 Committed level lists (converted; each with an `ATTRIBUTION.md`, and the
 upstream `LICENSE` where upstream has one; `jlpt-kanji` also carries the
@@ -143,6 +175,7 @@ CC BY-SA 4.0 legal code as `LICENSE`):
 | `hsk-chars` | levels | zh | HSK 3.0 (characters) | the official HSK character list, unit `character`: the characters to recognise (认读字) per level, HSK 1 246, HSK 2 125, HSK 3 284, HSK 4 441, HSK 5 431, HSK 6 413, HSK 7–9 1,148 (3,088, none repeated; the 1,200 characters to write, 书写字, assign no level) | no reuse licence granted (CTI Legal Notice: source must be indicated, reasonable good-faith quoting only); included with attribution at the project owner's decision; legal status not verified (no `LICENSE` file) |
 | `hsk-words` | levels | zh | HSK 3.0 (words) | the official HSK word list, unit `word`, each entry with its pinyin as reading: HSK 1 300, HSK 2 198, HSK 3 497, HSK 4 997, HSK 5 1,591, HSK 6 1,792, HSK 7–9 5,584 (from the syllabus's 11,000 rows: 300/200/500/1,000/1,600/1,800/5,600; 41 homographs repeating an easier row's form and pinyin, 本1/本2 běn, are kept once) | no reuse licence granted (CTI Legal Notice: source must be indicated, reasonable good-faith quoting only); included with attribution at the project owner's decision; legal status not verified (no `LICENSE` file) |
 | `joyo-grades` | levels | ja | Jōyō kanji by school grade | the 2,136 jōyō kanji by KANJIDIC2 grade, unit `character`: Grade 1 80, Grade 2 160, Grade 3 200, Grade 4 202, Grade 5 193, Grade 6 191, Secondary 1,110; jinmeiyō excluded; derived by `scripts/prepare-standard-levels.mjs` (the map's Group-by hides it, the built-in Grade covers it) | CC BY-SA 4.0, EDRDG (derived) |
+| `kanken-kanji` | levels | ja | Kanji Kentei (漢検) levels | kanji by Kanji Kentei level, unit `character`: 10級 80, 9級 160, 8級 200, 7級 202, 6級 193, 5級 191, 4級 313, 3級 284, 準2級 328, 2級 189 (with the jōyō forms 𠮟 剝 塡 頰), 準1級 1,159, 1級 2,532 (準1級 and 1級 unverified, see `docs/sources.md`); levels from the Rust crate `kanji` 2.0.0 (MIT, Colin Woodbury), order from KANJIDIC2; built by `scripts/prepare-kanken-levels.mjs <kanji-crate-dir>`, see `docs/sources.md` | CC BY-SA 4.0 (order from KANJIDIC2); the level lists MIT (`LICENSE-kanji-crate`) |
 | `tgh-chars` | levels | zh | 通用规范汉字表 (2013) levels | the 8,105 characters of the State Council table by `kTGH` serial, unit `character`: Level 1 3,500, Level 2 3,000, Level 3 1,605; derived by `scripts/prepare-standard-levels.mjs` | Unicode License v3 (derived from Unihan) |
 | `jlpt-words` | levels | ja | JLPT words (approximate) | approximate JLPT vocabulary levels (no official list since 2010), unit `word`, levels ≈ N5 817, ≈ N4 738, ≈ N3 2,331, ≈ N2 2,468, ≈ N1 3,635 (9,989 JMdict words as `{"form", "reading"}`, kana-only words as their kana). Jonathan Waller's word levels (tanos.co.uk, CC BY, via OpenJLPT 0d1d341, CC BY-SA 4.0) for the 7,066 words on his lists; reviewed overrides (`scripts/jlpt-words/overrides.tsv`, 43 rows, CC BY 4.0) and a reviewed core of 629 N5/N4 textbook words (`scripts/jlpt-words/core.tsv`, CC BY 4.0) set their own levels first; the other 2,251 words are qinqin's estimate: the Jiten rank (cuts fitted on Waller's levels), JMdict's priority tags, harder kanji (one level at most), reviewed lower bounds (`floor.tsv`) and junk entries (`junk.tsv`); grammar pieces, counted amounts, particles and noise are left out. Waller words and Jiten ranks no JMdict entry matches are listed in `UNMATCHED.tsv`. Built by `scripts/prepare-jlpt-words.mjs --openjlpt <dir>` from OpenJLPT, `jiten-frequency`, `jmdict`, `jlpt-kanji`, `joyo-grades` and `scripts/jlpt-words`; see `docs/sources.md` | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0) |
 | `jlpt-kanji` | levels | ja | JLPT kanji (approximate) | kanji by approximate JLPT level, unit `character`: N5 80, N4 167, N3 391, N2 397, N1 1,352. Base: Jonathan Waller's kanji lists (tanos.co.uk, CC BY) via OpenJLPT 0d1d341 (2,211 kanji, levels kept; unofficial, as every N5–N1 list is; his N1 holds 247 jinmeiyō name kanji). The kanji he omits: 68 at the level of his easiest word written with them when that is N3 or harder and the word is not usually written in kana (頃 謎 N3), the other 104 placed from KANJIDIC2's old JLPT level or school grade like the 4 other kanji added (108 in all); 暑 N4 as a reviewed override, see `docs/sources.md` | CC BY-SA 4.0 (OpenJLPT; derived levels EDRDG); Waller's levels CC BY, credit tanos.co.uk |
@@ -231,14 +264,17 @@ character lists.
 `scripts/prepare-standard-levels.mjs` rebuilds `joyo-grades` and `tgh-chars` byte for byte
 from the bundled `kanjidic2` and `unihan` packs alone (no network).
 
+`scripts/prepare-kanken-levels.mjs <kanji-crate-dir>` rebuilds `kanken-kanji` from the `kanji` 2.0.0 crate
+(download commands in its header) and the bundled `kanjidic2`.
+
 `scripts/prepare-level-packs.mjs <openjlpt-dir>` rebuilds the `jlpt-kanji`
 directory byte for byte from a clone of OpenJLPT at the pinned commit (the
 clone commands are in its header; only its JSON lists and `LICENSE` are read)
 and the bundled `kanjidic2/kanjidic2.xml.gz`; `--calibrate <openjlpt-dir>`
 prints the evaluation of its gap-fill thresholds.
 
-The importers read the compressed files directly, so a fresh clone or the
-Docker image seeds with no network and no decompression step. Run
+The importers read the compressed files directly, so the Docker image (and a
+checkout after `make data`) seeds with no network and no decompression step. Run
 `scripts/fetch-seeds.sh` to refresh the bundle; it rewrites these pack
 directories in the bundled layout and removes any legacy decompressed
 payloads (`dictionary.txt`, `jmdict.xml`, `kanjidic2.xml`). The Jiten pack
@@ -281,3 +317,34 @@ they are removed (uninstall the dictionary, or delete the nine entries by hand);
 a re-import writes the words next to them.
 The pinyin plain form now also folds the syllabic nasals and ê (ń, ǹg, ế), so
 the stored search keys of such readings change: re-seed to refresh them.
+
+## Russian packs: one pair per pack, shared data language-only (#705)
+
+Russian (planned; `docs/superpowers/plans/2026-12-20-russian-plan.md`, `docs/sources.md`, "Russian") is the first
+language whose packs follow two rules from the start (owner, 2026-12-20):
+
+- **One language pair per dictionary pack.** A meaning pack holds the meanings of exactly one pair, ru→en
+  (`openrussian-en`, `enwiktionary-ru-en`) or ru→de (`openrussian-de`, `dewiktionary-ru-de`), and nothing else: no
+  stress, forms or grammar tags, no second meaning language. A sentence pack carries the translations of one
+  language (`ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de`), and a grammar pack explains in one language
+  (`ru-grammar` in English, `ru-grammar-de` in German).
+- **Shared data in language-only packs.** What every meaning language uses (the bare and stressed headword, part of
+  speech, gender, animacy, aspect and partner, the inflection tables, the form index, frequency, levels) is in `ru-*`
+  packs that carry no meanings: `ru-words`, `ru-words-wiktionary`, `ru-forms`, `ru-frequency`, `ru-levels`. No
+  meaning pack repeats it; the meaning packs attach to these words by form and stressed reading, and the sentence
+  packs file their sentences under them by the `ru-words` entry key.
+
+Manifests: every Russian pack states `"language": "ru"`. A language-only pack has no `glossLanguage`, and neither has
+an English one (English is the default); a German one states `"glossLanguage": "de"`. The licence keeps the source's:
+CC BY-SA 4.0 for the OpenRussian, Wiktionary, OpenCorpora and FrequencyWords packs, Tatoeba's CC BY 2.0 FR for the
+sentences, CC BY 4.0 for what qinqin writes.
+
+`remote-packs.tsv`: `go run ./tools/datapacks pack` writes the row from the manifest (never by hand), so a Russian
+row has language `ru` and gloss `-` (language-only or English; the column has no separate "no meanings") or `de`
+(German). The seed choice and `datapacks fetch --languages ru [--meanings de]` therefore bring the language-only and
+English packs with Russian, and the German packs only when German meanings are chosen.
+
+`node scripts/check-sources.mjs` checks this (rule l): each Russian pack is declared in `RUSSIAN_PACKS` with its kind,
+meaning language and licence; a pack under `plugins/data` or a pin row that breaks its kind, or a `ru` pack that is
+not declared, is a problem. A new Russian pack is added to `RUSSIAN_PACKS` and to `docs/sources.md`, "Russian", in
+the same change.

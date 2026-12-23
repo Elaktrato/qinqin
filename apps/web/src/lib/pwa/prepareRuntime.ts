@@ -1,7 +1,7 @@
 // The real dependencies of offline preparation, and the one call the app
 // shell makes. Kept out of prepareOffline.ts so that module stays pure.
 
-import { api, apiBlob, getToken } from '../api/client';
+import { INTERFACE_LANGUAGE_HEADER, api, apiBlob, getToken, languageHeaders } from '../api/client';
 import { parseCatalogue } from '../api/packages';
 import { readVisualAids } from '#lib/aids/visualAids.ts';
 import { PackageStore, platformCaches } from '#lib/packages/store.ts';
@@ -13,7 +13,7 @@ import { studyPullPages, loadStudyHistory } from '#lib/studycore/data.ts';
 import { activeWeights } from '#lib/studycore/readModel.ts';
 import { fetchStrokeData } from '#lib/writing/strokeData.ts';
 import { ownPartition } from './partitions';
-import { normalizeUrl } from './sw/classify';
+import { apiCacheKey } from './sw/classify';
 import { prepareOffline } from './prepareOffline';
 
 function controlled(): boolean {
@@ -35,7 +35,9 @@ async function cachedInPartition(path: string): Promise<boolean> {
 		const name = await currentPartition();
 		if (name === null || typeof caches === 'undefined' || !(await caches.has(name))) return false;
 		const cache = await caches.open(name);
-		return (await cache.match(new URL(normalizeUrl(path), location.origin).href)) !== undefined;
+		// The key the worker saved the read under: with the interface language the client sends (sw/classify.ts).
+		const key = apiCacheKey(path, languageHeaders(path)[INTERFACE_LANGUAGE_HEADER] ?? null);
+		return (await cache.match(new URL(key, location.origin).href)) !== undefined;
 	} catch {
 		return false;
 	}
@@ -65,7 +67,7 @@ export async function prepareActiveWorkspace(app: AppContext): Promise<void> {
 		weights: (data) => activeWeights(data),
 		fetchEntry: (id) => getEntry(id),
 		fetchStroke: (ch) => fetchStrokeData(session.caches.strokes, ch, undefined, ws.language),
-		fetchApi: (path) => (session.alive ? api(path) : Promise.reject(new Error('the session ended'))),
+		fetchApi: (path) => (session.alive ? api<unknown>(path) : Promise.reject(new Error('the session ended'))),
 		pullPages: (id) => studyPullPages(session.study, id),
 		// The images packages (#274): kept for offline pictures while the workspace shows pictures.
 		syncPictures: async () => {

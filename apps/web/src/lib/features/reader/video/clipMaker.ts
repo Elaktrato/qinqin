@@ -18,6 +18,10 @@ export interface ClipMakerDeps {
 	allowed: () => boolean;
 }
 
+/**
+ * Cuts a line's sound for a card made on the video page and keeps it on the device; one cut at a time, each line
+ * once.
+ */
 export class ClipMaker {
 	#deps: ClipMakerDeps;
 	/** The lines being cut or waiting, by their place. */

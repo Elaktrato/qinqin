@@ -13,6 +13,7 @@ import (
 	"testing"
 	"time"
 
+	"qinqin/internal/auth"
 	"qinqin/internal/db"
 	"qinqin/internal/dbtest"
 	"qinqin/internal/lemma"
@@ -51,6 +52,11 @@ func TestServeUsesInstalledAndOutsideChangedTables(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	// segment/at needs a session: a plain user signs in once, and the
+	// session outlives the restart below.
+	if _, err := auth.CreateUser(ctx, sqlDB, "reader", "Secret-pass-1-reader", false); err != nil {
+		t.Fatal(err)
+	}
 	sqlDB.Close()
 	lemma.SetInstalled(nil) // a new process knows nothing of the pack yet
 
@@ -58,9 +64,15 @@ func TestServeUsesInstalledAndOutsideChangedTables(t *testing.T) {
 	// load can make the pack's table the one in effect.
 	lemmaWatchEvery = time.Hour
 	addr, stop := startServe(t, data)
+	token := signIn(t, addr, "reader", "Secret-pass-1-reader")
 	reason := func() string {
 		t.Helper()
-		resp, err := http.Get("http://" + addr + "/api/segment/at?" + url.Values{"lang": {"xh"}, "text": {"hablaba"}, "offset": {"0"}}.Encode())
+		req, err := http.NewRequest(http.MethodGet, "http://"+addr+"/api/segment/at?"+url.Values{"lang": {"xh"}, "text": {"hablaba"}, "offset": {"0"}}.Encode(), nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Authorization", "Bearer "+token)
+		resp, err := http.DefaultClient.Do(req)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -175,4 +187,22 @@ func TestServeRebuildsTheRefreshedBundledPackage(t *testing.T) {
 	_, stop = startServe(t, data)
 	defer stop()
 	revision(2)
+}
+
+// signIn signs username in on the server at addr and returns the bearer token.
+func signIn(t *testing.T, addr, username, password string) string {
+	t.Helper()
+	body, _ := json.Marshal(map[string]string{"username": username, "password": password})
+	resp, err := http.Post("http://"+addr+"/api/auth/login", "application/json", strings.NewReader(string(body)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	var out struct {
+		Token string `json:"token"`
+	}
+	if resp.StatusCode != http.StatusOK || json.NewDecoder(resp.Body).Decode(&out) != nil || out.Token == "" {
+		t.Fatalf("sign in %s: status %d", username, resp.StatusCode)
+	}
+	return out.Token
 }

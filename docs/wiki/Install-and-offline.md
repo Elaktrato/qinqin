@@ -4,7 +4,7 @@ qinqin is an installable web app (PWA). The Android app is this same web app in 
 
 ## Requirements
 
-HTTPS, or `http://localhost` on the same machine. Over plain HTTP (including a LAN address such as `http://192.168.1.20:8080`) browsers do not allow installing or offline use: the site works as before, without installing, offline study or offline dictionaries, and Settings → About and licences says so ("This server is reached over plain HTTP, so qinqin works as an ordinary website here." and "Offline use needs https: over plain http the app works only while it reaches the server."). Ask your administrator for an HTTPS address ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)).
+HTTPS, or `http://localhost` on the same machine. Over plain HTTP (including a LAN address such as `http://192.168.1.20:8080`) browsers do not allow installing or offline use: the site works as before, without installing, offline study or offline dictionaries, and Settings → About and licences says so ("This server is reached over plain HTTP, so qinqin works as an ordinary website here." and "Offline use needs https: over plain http the app works only while it reaches the server."). Ask your administrator for an HTTPS address ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)). The Android app is the exception: on a plain-http server on your own network it runs its built-in web app, which works offline ([The Android app](Android#plain-http-servers-the-built-in-web-app)).
 
 ## Installing
 
@@ -24,7 +24,7 @@ Your study data is read page by page (the paged sync pull), and each page is sav
 
 ## Offline dictionaries
 
-Switch **Keep on this device** on for a dictionary and the app downloads it into the browser's database, so search, the word pages and the Reader's lookup popup work without a connection. The switch is on each dictionary's page and in Settings → Dictionaries; Settings → About and licences, **Offline dictionaries**, lists what is kept, offers the main dictionary of the workspace language (CC-CEDICT for Chinese, JMdict and KANJIDIC2 for Japanese) and the stroke order data of that language. The download runs in the background, in a worker, one piece at a time (a stopped download goes on later), shows its progress and is checked before it replaces the copy on the device. Your personal and group dictionaries can be kept too, for as long as you may see them.
+Switch **Keep on this device** on for a dictionary and the app downloads it into the browser's database, so search, the word pages and the Reader's lookup popup work without a connection. The switch is on each dictionary's page and in Settings → Dictionaries and packs; Settings → About and licences, **Offline dictionaries**, lists what is kept, offers the main dictionary of the workspace language (CC-CEDICT for Chinese, JMdict and KANJIDIC2 for Japanese) and the stroke order data of that language. The download runs in the background, in a worker, one piece at a time (a stopped download goes on later), shows its progress and is checked before it replaces the copy on the device. Your personal and group dictionaries can be kept too, for as long as you may see them.
 
 Size, before you switch it on: the download is small, the copy on the device is not, because the device builds the indexes the server would otherwise answer from.
 
@@ -66,7 +66,7 @@ If your session was revoked while you were offline (it expired, you ended it on 
 
 ## Updates
 
-A new version downloads in the background (only the files that changed: the app keeps the ones the new version shares with the one you have) and a bar says "A new version of qinqin is available. Reload". Nothing changes under an open page until you press Reload.
+A new version downloads in the background (only the files that changed: the app keeps the ones the new version shares with the one you have, and of the interface languages only the ones this device used in the last 30 days; another language downloads the first time you switch to it online) and a bar says "A new version of qinqin is available. Reload". Nothing changes under an open page until you press Reload.
 
 ## Settings → About and licences
 

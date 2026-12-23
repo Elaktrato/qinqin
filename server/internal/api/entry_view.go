@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"qinqin/internal/dict"
+	"qinqin/internal/grammar"
 	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
@@ -40,6 +41,11 @@ type entryResponse struct {
 	// Corrections (#333) are the dictionary corrections applied to this
 	// answer (docs/contracts/corrections/): the page labels them.
 	Corrections []appliedCorrection `json:"corrections,omitempty"`
+	// Grammar lists the installed grammar lessons that name the entry among
+	// their key words (its headword or one of its forms, when the word names
+	// this entry: grammar.LessonsNaming,
+	// docs/contracts/grammar/README.md "Key words"); never nil.
+	Grammar []grammar.WordLesson `json:"grammar"`
 }
 
 // formView is one written form of an entry: its text, its source flags
@@ -62,6 +68,9 @@ type senseGroup struct {
 	Tags           []string `json:"tags"`
 	Glosses        []string `json:"glosses"`
 	Xrefs          []string `json:"xrefs"`
+	// GlossLanguage is the language of the glosses: the dictionary's
+	// gloss language (en when it states none).
+	GlossLanguage string `json:"glossLanguage"`
 	// Rich: a Yomitan sense's structured content and tag notes
 	// (docs/contracts/yomitan/); absent for every other sense.
 	Rich json.RawMessage `json:"rich,omitempty"`
@@ -78,16 +87,32 @@ type senseGroup struct {
 type searchGloss struct {
 	DictionaryID int64  `json:"dictionaryId"`
 	Gloss        string `json:"gloss"`
+	// GlossLanguage is the language of the gloss (its dictionary's).
+	GlossLanguage string `json:"glossLanguage"`
 }
 
 // searchHit is one element of GET /api/search: the entry's base fields,
-// why it matched ("written", "gloss", or a reading type), the first gloss
-// of each dictionary and the lowest level per scheme.
+// why it matched ("written", "gloss", a reading type, or "form": the query
+// is an inflected form of the entry's word, #835), the rude mark of a
+// meaning match, the first gloss of each dictionary and the lowest level per
+// scheme.
 type searchHit struct {
 	model.EntryBase
-	Source  string        `json:"source"`
+	Source string `json:"source"`
+	// Mark is "slur", "vulg" or "derog" on a gloss hit found only by rude meanings
+	// (#789: it ranks after the other gloss hits); absent otherwise.
+	Mark    string        `json:"mark,omitempty"`
 	Glosses []searchGloss `json:"glosses"`
 	Levels  []lookupLevel `json:"levels"`
+}
+
+// senseGlossLanguage is the language a sense's glosses are written in: its
+// dictionary's gloss language, en when it states none.
+func senseGlossLanguage(s lexicon.Sense) string {
+	if s.GlossLanguage == "" {
+		return pack.DefaultGlossLanguage
+	}
+	return s.GlossLanguage
 }
 
 // entryBase maps a lexicon entry onto the API's base view: Written is
@@ -141,7 +166,7 @@ func entryBases(ctx context.Context, store lexicon.Store, es []lexicon.Entry) ([
 // lines), variants, badges and the sentences viewerID may see (pack
 // sentences plus the viewer's own; 0 for an anonymous caller). A user's
 // overlay is applied by the caller on the returned EntryBase.
-func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, viewerID int64) (*entryResponse, error) {
+func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, viewerID int64, glossLanguage string) (*entryResponse, error) {
 	store := lexicon.Store{DB: sqlDB}
 	bases, err := entryBases(ctx, store, []lexicon.Entry{*e})
 	if err != nil {
@@ -168,14 +193,16 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 	}
 	for _, sn := range e.Senses {
 		d := dicts[sn.DictionaryID]
+		gl := senseGlossLanguage(sn)
 		resp.SenseGroups = append(resp.SenseGroups, senseGroup{
 			DictionaryID: d.ID, DictionaryName: d.Name, PackID: d.PackID, License: d.License, Attribution: d.Attribution,
-			POS: sn.POS, Tags: sn.Tags, Glosses: sn.Glosses, Xrefs: sn.Xrefs, Rich: richOf(sn.Rich), Scope: scopeLabel(d.Scope),
+			POS: sn.POS, Tags: sn.Tags, Glosses: sn.Glosses, Xrefs: sn.Xrefs, GlossLanguage: gl, Rich: richOf(sn.Rich),
+			Scope: scopeLabel(d.Scope),
 		})
 		for _, g := range sn.Glosses {
 			resp.Senses = append(resp.Senses, model.SenseView{
 				DictionaryID: d.ID, DictionaryName: d.Name, PackID: d.PackID, License: d.License, Attribution: d.Attribution,
-				Gloss: g,
+				Gloss: g, GlossLanguage: gl,
 			})
 		}
 	}
@@ -193,7 +220,14 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 	if resp.Sentences, err = sentences.ForEntry(ctx, sqlDB, e.ID, viewerID); err != nil {
 		return nil, err
 	}
-	if resp.Characters, err = entryCharacters(ctx, sqlDB, e); err != nil {
+	if resp.Characters, err = entryCharacters(ctx, sqlDB, e, glossLanguage); err != nil {
+		return nil, err
+	}
+	forms := []string{e.Headword()}
+	for _, f := range e.Forms {
+		forms = append(forms, f.Text)
+	}
+	if resp.Grammar, err = grammar.LessonsNaming(ctx, sqlDB, e.Language, e.ID, forms); err != nil {
 		return nil, err
 	}
 	return resp, nil

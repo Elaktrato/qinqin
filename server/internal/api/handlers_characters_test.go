@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"reflect"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -66,13 +67,15 @@ func seedCharacters(t *testing.T, sqlDB *sql.DB) charIDs {
 }
 
 // getCharacters requests GET /api/characters with the given query and
-// request headers through a client that does not negotiate compression.
+// request headers (the signed-in reader unless they set Authorization)
+// through a client that does not negotiate compression.
 func getCharacters(t *testing.T, tsURL, query string, header map[string]string) (*http.Response, []byte) {
 	t.Helper()
 	req, err := http.NewRequest(http.MethodGet, tsURL+"/api/characters"+query, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
+	req.Header.Set("Authorization", "Bearer "+readerToken(t, tsURL))
 	for k, v := range header {
 		req.Header.Set(k, v)
 	}
@@ -148,8 +151,10 @@ func TestCharactersCaching(t *testing.T) {
 	if cc := resp.Header.Get("Cache-Control"); cc != "private, max-age=0, must-revalidate" {
 		t.Errorf("Cache-Control = %q", cc)
 	}
-	if v := resp.Header.Get("Vary"); v != "Accept-Encoding" {
-		t.Errorf("Vary = %q, want Accept-Encoding", v)
+	// The meanings follow the caller's interface language (glossPreference).
+	const vary = "X-Qinqin-Interface-Language, Accept-Language, Accept-Encoding"
+	if v := strings.Join(resp.Header.Values("Vary"), ", "); v != vary {
+		t.Errorf("Vary = %q, want %s", v, vary)
 	}
 	if zh, _ := getCharacters(t, ts.URL, "?language=zh", nil); zh.Header.Get("ETag") == etag {
 		t.Errorf("ja and zh share the ETag %q", etag)
@@ -167,7 +172,7 @@ func TestCharactersCaching(t *testing.T) {
 		if len(b) != 0 || resp.Header.Get("Content-Encoding") != "" {
 			t.Errorf("If-None-Match %q: 304 has body %q, encoding %q", inm, b, resp.Header.Get("Content-Encoding"))
 		}
-		if resp.Header.Get("ETag") != etag || resp.Header.Get("Vary") != "Accept-Encoding" ||
+		if resp.Header.Get("ETag") != etag || strings.Join(resp.Header.Values("Vary"), ", ") != vary ||
 			resp.Header.Get("Cache-Control") != "private, max-age=0, must-revalidate" {
 			t.Errorf("If-None-Match %q: 304 headers %v", inm, resp.Header)
 		}
@@ -211,8 +216,8 @@ func TestCharactersGzip(t *testing.T) {
 		if !bytes.Equal(got, plain) {
 			t.Errorf("Accept-Encoding %q: decompressed %s, want %s", ae, got, plain)
 		}
-		if resp.Header.Get("Vary") != "Accept-Encoding" {
-			t.Errorf("Accept-Encoding %q: Vary %q", ae, resp.Header.Get("Vary"))
+		if !slices.Contains(resp.Header.Values("Vary"), "Accept-Encoding") {
+			t.Errorf("Accept-Encoding %q: Vary %q", ae, resp.Header.Values("Vary"))
 		}
 	}
 	for _, ae := range []string{"", "identity", "gzip;q=0", "br", "x-gzip-not"} {
@@ -259,6 +264,7 @@ func TestCharactersConcurrentLoads(t *testing.T) {
 	if _, err := sqlDB.Exec(`UPDATE dictionaries SET updated_at = '2099-01-01T00:00:00Z'`); err != nil {
 		t.Fatal(err)
 	}
+	reader := readerToken(t, ts.URL)
 	var wg sync.WaitGroup
 	for i := 0; i < 8; i++ {
 		wg.Add(1)
@@ -269,6 +275,7 @@ func TestCharactersConcurrentLoads(t *testing.T) {
 				query, want = "?language=zh", wantZH
 			}
 			req, _ := http.NewRequest(http.MethodGet, ts.URL+"/api/characters"+query, nil)
+			req.Header.Set("Authorization", "Bearer "+reader)
 			resp, err := http.DefaultClient.Do(req)
 			if err != nil {
 				t.Error(err)

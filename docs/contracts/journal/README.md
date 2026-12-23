@@ -22,7 +22,10 @@ the first write's (the client's when it sent one) and never changes. Anything el
 
 Settings: `explanationLanguage` is one of the fixture's `explanationLanguages` (a PUT of anything else is 400);
 a stored value that is no longer listed reads as `en`, and `guidance` (at most 2000 code points) is cut to
-that length when read.
+that length when read. With nothing stored, `GET` answers the defaults with the explanation language of the
+interface (contract 188): the workspace's own `interfaceLanguage` setting, else the account's, else the request's
+`Accept-Language`, negotiated against the fixture's `interfaceLanguages` (the server's mail catalogues, the web's
+catalogues), when `explanationLanguages` lists it, else `en` (`defaultLanguages`). A stored setting is read as stored.
 
 A personal backup carries these documents in their keyed form (`journal:entry:<id>`, `journal:review:<entryId>`,
 `journal:suggestions`, `journal:settings`, `journal:conversation:<id>`, `journal:followups:entry:<entryId>`,
@@ -165,7 +168,10 @@ Every annotation is `{id, quote, prefix, suffix, correction, explanation, catego
 `prefix` and `suffix` are computed by the server from the entry text, never taken
 from the model. `quote` and `correction` are the learner's language; `explanation`
 is the explanation language; `category` is free text cut to 40 code points (the
-schema asks for `grammar`, `word choice`, `spelling`, `style`, `other`).
+schema asks for `grammar`, `word choice`, `spelling`, `style`, `other`). In a language whose reading is
+written in the word (Russian) the server drops the model's stress marks from a
+correction (a correction that only adds or removes them is `noChange`): the client draws
+stress from the dictionaries (#728).
 
 `kind` is the closed set **`mistake` | `suggestion`**:
 

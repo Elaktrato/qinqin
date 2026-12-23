@@ -81,11 +81,13 @@ export interface DeletionPreview {
 	challenges?: number;
 }
 
+/** GET /api/admin/users: every account; none when the answer has no list. */
 export async function listUsers(): Promise<AdminUserDto[]> {
-	const out = await api<{ users: AdminUserDto[] }>('/api/admin/users');
+	const out = await api<{ users: AdminUserDto[] }, 'GET /api/admin/users'>('/api/admin/users');
 	return Array.isArray(out?.users) ? out.users : [];
 }
 
+/** POST /api/admin/users: creates an account; creating an administrator needs re-authentication. */
 export function createUser(body: {
 	username: string;
 	password: string;
@@ -97,9 +99,10 @@ export function createUser(body: {
 	passkeyConfirmation?: string;
 	providerConfirmation?: string;
 }): Promise<AdminUserDto> {
-	return api('/api/admin/users', { method: 'POST', body });
+	return api<AdminUserDto, 'POST /api/admin/users'>('/api/admin/users', { method: 'POST', body });
 }
 
+/** PATCH /api/admin/users/{id}: changes an account's flags or email. */
 export function patchUser(
 	id: number,
 	body: {
@@ -114,35 +117,58 @@ export function patchUser(
 		providerConfirmation?: string;
 	}
 ): Promise<AdminUserDto> {
-	return api(`/api/admin/users/${id}`, { method: 'PATCH', body });
+	return api<AdminUserDto, 'PATCH /api/admin/users/{id}'>(`/api/admin/users/${id}`, { method: 'PATCH', body });
 }
 
 /** Signs an account out on every device; re-authenticated (#367, contract 146). */
 export function revokeUserSessions(id: number, reauth: Reauth): Promise<{ revoked: number }> {
-	return api(`/api/admin/users/${id}/sessions/revoke`, { method: 'POST', body: { ...reauth } });
+	return api<{ revoked: number }, 'POST /api/admin/users/{id}/sessions/revoke'>(
+		`/api/admin/users/${id}/sessions/revoke`,
+		{ method: 'POST', body: { ...reauth } }
+	);
 }
 
+/**
+ * POST /api/admin/users/{id}/reset-link: issues a password-reset link (re-authenticated); returns its path and
+ * expiry.
+ */
 export function issueResetLink(
 	id: number,
 	reauth: Reauth,
 	expiresInHours?: number
 ): Promise<{ path: string; expiresAt: string }> {
-	return api(`/api/admin/users/${id}/reset-link`, {
-		method: 'POST',
-		body: expiresInHours === undefined ? { ...reauth } : { ...reauth, expiresInHours }
+	return api<{ path: string; expiresAt: string }, 'POST /api/admin/users/{id}/reset-link'>(
+		`/api/admin/users/${id}/reset-link`,
+		{
+			method: 'POST',
+			body: expiresInHours === undefined ? { ...reauth } : { ...reauth, expiresInHours }
+		}
+	);
+}
+
+/** DELETE /api/admin/users/{id}/reset-link: revokes the account's open reset link. */
+export function revokeResetLink(id: number): Promise<void> {
+	return api<void, 'DELETE /api/admin/users/{id}/reset-link'>(`/api/admin/users/${id}/reset-link`, {
+		method: 'DELETE'
 	});
 }
 
-export function revokeResetLink(id: number): Promise<void> {
-	return api(`/api/admin/users/${id}/reset-link`, { method: 'DELETE' });
-}
-
+/** GET /api/admin/users/{id}/deletion-preview: what deleting the account would remove. */
 export function deletionPreview(id: number): Promise<DeletionPreview> {
-	return api(`/api/admin/users/${id}/deletion-preview`);
+	return api<DeletionPreview, 'GET /api/admin/users/{id}/deletion-preview'>(
+		`/api/admin/users/${id}/deletion-preview`
+	);
 }
 
+/**
+ * DELETE /api/admin/users/{id}: deletes an account; `confirm` is the text the administrator typed to confirm, and
+ * the administrator re-authenticates.
+ */
 export function deleteUser(id: number, confirm: string, reauth: Reauth): Promise<void> {
-	return api(`/api/admin/users/${id}`, { method: 'DELETE', body: { confirm, ...reauth } });
+	return api<void, 'DELETE /api/admin/users/{id}'>(`/api/admin/users/${id}`, {
+		method: 'DELETE',
+		body: { confirm, ...reauth }
+	});
 }
 
 /**
@@ -151,7 +177,10 @@ export function deleteUser(id: number, confirm: string, reauth: Reauth): Promise
  * when they have an authenticator, their code.
  */
 export function resetUserMfa(id: number, reauth: Reauth): Promise<void> {
-	return api(`/api/admin/users/${id}/mfa/reset`, { method: 'POST', body: { ...reauth } });
+	return api<void, 'POST /api/admin/users/{id}/mfa/reset'>(`/api/admin/users/${id}/mfa/reset`, {
+		method: 'POST',
+		body: { ...reauth }
+	});
 }
 
 /** The accounts of a bulk action (#316, docs/contracts/auth/admin-bulk.json): everyone, a selection or a group's active members. */
@@ -191,10 +220,15 @@ export interface BulkResult {
 	emailsQueued: number;
 }
 
+/** POST /api/admin/users/bulk/preview: the accounts a bulk action would touch. */
 export function previewBulk(scope: BulkScope): Promise<BulkPreview> {
-	return api('/api/admin/users/bulk/preview', { method: 'POST', body: { scope } });
+	return api<BulkPreview, 'POST /api/admin/users/bulk/preview'>('/api/admin/users/bulk/preview', {
+		method: 'POST',
+		body: { scope }
+	});
 }
 
+/** POST /api/admin/users/bulk: runs a bulk action on accounts. */
 export function runBulk(body: BulkRequest): Promise<BulkResult> {
-	return api('/api/admin/users/bulk', { method: 'POST', body });
+	return api<BulkResult, 'POST /api/admin/users/bulk'>('/api/admin/users/bulk', { method: 'POST', body });
 }

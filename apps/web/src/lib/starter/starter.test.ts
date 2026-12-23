@@ -2,12 +2,15 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	cardStarterReviews,
+	isNormalStage,
 	stageNote,
 	readStarterSettings,
 	starterForcedHints,
 	starterFront,
 	starterPatch,
 	starterProfile,
+	starterSetDeckId,
+	withArticle,
 	usuallyKanaOf
 } from './starter';
 import type { ReviewEvent } from '#lib/studycore/types.ts';
@@ -38,10 +41,14 @@ describe('cardStarterReviews', () => {
 });
 
 describe('starterProfile', () => {
-	it('knows the two languages with stages', () => {
+	it('knows the languages with stages', () => {
 		expect(starterProfile('ja')).toBe('ja');
 		expect(starterProfile('zh')).toBe('zh');
 		expect(starterProfile('zh-hant')).toBe('zh');
+		expect(starterProfile('ru')).toBe('ru');
+		expect(starterProfile('pt')).toBe('pt');
+		expect(starterProfile('pt-PT')).toBe('pt');
+		expect(starterProfile('de')).toBeNull();
 		expect(starterProfile('es')).toBeNull();
 	});
 });
@@ -159,6 +166,42 @@ describe('starterFront', () => {
 	});
 });
 
+describe('Russian Starter fronts (#724)', () => {
+	const ru = { language: 'ru', written: 'кошка', readings: [{ type: 'stress', value: 'ко́шка' }] };
+	const word = { usuallyKana: false };
+	it('stages 1 and 2 show the stressed word, no romanisation and nothing above or below it', () => {
+		for (const stage of [1, 2]) {
+			expect(starterFront('ru', stage, word, ru)).toEqual({
+				main: 'ко́шка',
+				mainLang: 'ru',
+				annotation: null,
+				annotationLang: null,
+				placement: null
+			});
+		}
+	});
+	it('a word without a stress reading shows its written form', () => {
+		expect(starterFront('ru', 1, word, { language: 'ru', written: 'дом', readings: [] })).toMatchObject({
+			main: 'дом'
+		});
+	});
+	it('the third stage is the normal card', () => {
+		expect(starterFront('ru', 3, word, ru)).toBeNull();
+		expect(isNormalStage('ru', 3, word)).toBe(true);
+	});
+	it('the picture is on the front, then a hint', () => {
+		expect(starterForcedHints('ru', 1, word)).toEqual({ picture: 'always', reading: 'never' });
+		expect(starterForcedHints('ru', 2, word)).toEqual({ picture: 'hint', reading: 'never' });
+		expect(starterForcedHints('ru', 3, word)).toEqual({});
+	});
+	it('names what a Russian stage changes', () => {
+		expect([1, 2, 3].map((s) => stageNote('ru', s, word))).toEqual([null, 'pictureHint', 'normal']);
+	});
+	it('the Starter deck of a Russian workspace', () => {
+		expect(starterSetDeckId('ru')).toBe('d-starter-ru');
+	});
+});
+
 describe('stageNote', () => {
 	const plain = { usuallyKana: false };
 	it('names what a Japanese stage adds', () => {
@@ -251,5 +294,49 @@ describe('Starter mode and hidden romanisation (#284)', () => {
 		expect(stageNote('zh', 4, word, { shows: neither })).toBeNull();
 		expect(stageNote('zh', 3, word, { shows: neither })).toBe('pictureHint');
 		expect(stageNote('zh', 2, word, { shows: noPinyin })).toBe('hanzi');
+	});
+});
+
+describe('Portuguese Starter fronts (#748)', () => {
+	const noun = (written: string, grammar: object) => ({
+		language: 'pt',
+		written,
+		readings: [{ type: 'ipa', value: '/x/' }],
+		attrs: { grammar: JSON.stringify(grammar) }
+	});
+	const gato = noun('gato', { pos: 'noun', gender: 'm' });
+	const word = { usuallyKana: false };
+	it('stages 1 and 2 show a noun with its definite article, never the IPA', () => {
+		for (const stage of [1, 2]) {
+			expect(starterFront('pt', stage, word, gato)).toEqual({
+				main: 'o gato',
+				mainLang: 'pt-PT',
+				annotation: null,
+				annotationLang: null,
+				placement: null
+			});
+		}
+	});
+	it('the article follows the gender and a plural-only noun', () => {
+		expect(withArticle(noun('casa', { pos: 'noun', gender: 'f' }))).toBe('a casa');
+		expect(withArticle(noun('óculos', { pos: 'noun', gender: 'm', number: 'plural-only' }))).toBe('os óculos');
+		expect(withArticle(noun('calças', { pos: 'noun', gender: 'f', number: 'plural-only' }))).toBe('as calças');
+	});
+	it('a common-gender noun, a noun without a gender and any other word stay bare', () => {
+		expect(withArticle(noun('estudante', { pos: 'noun', gender: 'common' }))).toBe('estudante');
+		expect(withArticle(noun('capital', { pos: 'noun' }))).toBe('capital');
+		expect(withArticle(noun('beber', { pos: 'verb' }))).toBe('beber');
+		expect(withArticle(noun('azul', { pos: 'adjective' }))).toBe('azul');
+		expect(withArticle({ language: 'pt', written: 'dois', readings: [] })).toBe('dois');
+		expect(withArticle({ language: 'pt', written: 'mesa', readings: [], attrs: { grammar: '{' } })).toBe('mesa');
+	});
+	it('the third stage is the normal card, the picture on the front, then a hint', () => {
+		expect(starterFront('pt', 3, word, gato)).toBeNull();
+		expect(starterForcedHints('pt', 1, word)).toEqual({ picture: 'always', reading: 'never' });
+		expect(starterForcedHints('pt', 2, word)).toEqual({ picture: 'hint', reading: 'never' });
+		expect([1, 2, 3].map((s) => stageNote('pt', s, word))).toEqual([null, 'pictureHint', 'normal']);
+	});
+	it('the Starter deck of a Portuguese workspace', () => {
+		expect(starterSetDeckId('pt')).toBe('d-starter-pt');
 	});
 });

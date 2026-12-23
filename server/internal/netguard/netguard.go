@@ -96,6 +96,10 @@ func ownAlwaysBlocked(a netip.Addr) bool {
 	return false
 }
 
+// AlwaysBlocked reports whether a is never connectable whatever the policy:
+// unspecified, link-local, multicast, metadata and reserved addresses,
+// checked also on the IPv4 address inside a mapped, NAT64, 6to4 or Teredo
+// form.
 func AlwaysBlocked(a netip.Addr) bool {
 	for _, e := range effective(a) {
 		if ownAlwaysBlocked(e) {
@@ -105,6 +109,9 @@ func AlwaysBlocked(a netip.Addr) bool {
 	return false
 }
 
+// PrivateClass reports whether a (or the IPv4 address inside it) is
+// loopback, RFC 1918, unique-local or CGNAT: reachable only when the policy
+// allows private targets.
 func PrivateClass(a netip.Addr) bool {
 	for _, e := range effective(a) {
 		if e.IsLoopback() || e.IsPrivate() || cgnat.Contains(e) {
@@ -125,6 +132,8 @@ func AllowedAddr(a netip.Addr, p GuardPolicy) bool {
 	return true
 }
 
+// LocalName reports whether host is localhost or under .localhost, which
+// resolves to loopback without DNS.
 func LocalName(host string) bool { return host == "localhost" || strings.HasSuffix(host, ".localhost") }
 
 // NumericHost reports whether the last label looks like a number, which

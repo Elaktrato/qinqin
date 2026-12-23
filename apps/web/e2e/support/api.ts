@@ -1,7 +1,7 @@
 // The HTTP API as the fixture and the assertions use it: from Node, never
 // through the browser, so a browser that is offline does not affect it.
 
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomInt } from 'node:crypto';
 
 export class Api {
 	constructor(
@@ -62,9 +62,15 @@ export interface ReviewEvent extends StoredEvent {
 	payload: { cardId: string; mode: string; grade: number; meta?: Record<string, unknown>; replaces?: string };
 }
 
+/** randomAddress: a random 10.x.y.z address (z from 1 to 254), so each sign-in has a rate-limit bucket of its own. */
+function randomAddress(): string {
+	const [a, b] = randomBytes(2);
+	return `10.${a}.${b}.${1 + randomInt(254)}`;
+}
+
 /** Signs in through the API, from an address of its own (X-Forwarded-For; the server trusts loopback). */
 export async function login(base: string, username: string, password: string): Promise<string> {
-	const address = `10.${randomBytes(1)[0]}.${randomBytes(1)[0]}.${1 + (randomBytes(1)[0] % 250)}`;
+	const address = randomAddress();
 	const res = await fetch(`${base}/api/auth/login`, {
 		method: 'POST',
 		headers: { 'content-type': 'application/json', 'x-forwarded-for': address },
@@ -102,7 +108,7 @@ export interface BrowserSession {
 }
 
 export async function browserSession(base: string, username: string, password: string): Promise<BrowserSession> {
-	const address = `10.${randomBytes(1)[0]}.${randomBytes(1)[0]}.${1 + (randomBytes(1)[0] % 250)}`;
+	const address = randomAddress();
 	const res = await fetch(`${base}/api/auth/login`, {
 		method: 'POST',
 		headers: { 'content-type': 'application/json', 'x-forwarded-for': address, 'x-qinqin-csrf': '-' },

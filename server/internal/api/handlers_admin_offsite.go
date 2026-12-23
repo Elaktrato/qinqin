@@ -75,6 +75,10 @@ type offsiteView struct {
 		LastFailure     *offsite.RunRecord `json:"lastFailure"`
 		LastRestoreTest *offsite.RunRecord `json:"lastRestoreTest"`
 		NextRunAt       *string            `json:"nextRunAt"`
+		// PausedByRestore: this server was restored from a server backup,
+		// which turned the schedule off and stops manual runs pruning
+		// (#579), and the settings have not been saved since.
+		PausedByRestore bool `json:"pausedByRestore"`
 	} `json:"status"`
 	Runs []offsite.RunRecord `json:"runs"`
 }
@@ -107,6 +111,9 @@ func (s *adminAPI) offsiteView(ctx context.Context) (offsiteView, error) {
 	if v.Status.LastRestoreTest, err = st.Last(ctx, offsite.KindRestoreTest, ""); err != nil {
 		return v, err
 	}
+	if v.Status.PausedByRestore, err = st.PausedByRestore(ctx); err != nil {
+		return v, err
+	}
 	next, err := s.offsite.NextRun(ctx)
 	if err != nil {
 		return v, err
@@ -128,7 +135,9 @@ func (s *adminAPI) writeOffsiteView(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, v)
 }
 
-// handleGetOffsite serves GET /api/admin/offsite-backup.
+// handleGetOffsite serves GET /api/admin/offsite-backup: the off-site backup settings (S3 or
+// WebDAV, secrets never shown), what the environment allows, the state of the running, last and
+// next runs and the run history.
 func (s *adminAPI) handleGetOffsite(w http.ResponseWriter, r *http.Request) {
 	s.writeOffsiteView(w, r)
 }

@@ -17,11 +17,12 @@ import pullPageFixture from '../../../../../../docs/contracts/sync/pull-page.jso
 
 const ORIGIN = 'https://qinqin.example';
 const SHELL = 'qinqin-shell-v1';
-const shellUrls = new Set(['/_app/immutable/a.js']);
+const shellUrls = new Set(['/_app/immutable/a.js', '/_app/immutable/chunks/ja.js', '/_app/immutable/chunks/old.js']);
 
-function request(path: string, init: { auth?: string; mode?: string } = {}): Request {
+function request(path: string, init: { auth?: string; mode?: string; language?: string } = {}): Request {
 	const headers: Record<string, string> = {};
 	if (init.auth) headers.authorization = init.auth;
+	if (init.language) headers['x-qinqin-interface-language'] = init.language;
 	const req = new Request(ORIGIN + path, { headers });
 	if (init.mode === 'navigate') Object.defineProperty(req, 'mode', { value: 'navigate' });
 	return req;
@@ -91,6 +92,54 @@ describe('api: the lookup history never reaches Cache Storage (#72)', () => {
 		expect(texts.join('\n')).not.toContain('"lookup"');
 		expect(texts.join('\n')).toContain('known:5');
 		expect(texts.join('\n')).toContain('review');
+	});
+});
+
+describe('api: an entry is kept per interface language', () => {
+	it("a language's own copy answers it; a copy in another language replaces it and answers while offline", async () => {
+		const cache = await caches.open(await partitionName('Bearer a'));
+		fetchMock.mockResolvedValueOnce(json({ id: 7, meaning: 'school' }));
+		await run(request('/api/entries/7', { auth: 'Bearer a', language: 'en' }));
+		fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+		const en = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'en' }));
+		expect(en.headers.get(OFFLINE_HEADER)).toBe('1');
+		expect((await en.json()).meaning).toBe('school');
+		// The interface language changed while offline: the English copy still answers.
+		fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+		const offlineEs = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect(offlineEs.headers.get(OFFLINE_HEADER)).toBe('1');
+		expect((await offlineEs.json()).meaning).toBe('school');
+		// Online again: the Spanish copy replaces the English one (one copy per entry).
+		fetchMock.mockResolvedValueOnce(json({ id: 7, meaning: 'escuela' }));
+		await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect([...cache.entries.keys()]).toEqual([`${ORIGIN}/api/entries/7?_interfaceLanguage=es`]);
+		fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
+		const es = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect((await es.json()).meaning).toBe('escuela');
+		const backToEn = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'en' }));
+		expect((await backToEn.json()).meaning).toBe('escuela');
+		// Another entry's copy never answers.
+		await expect(run(request('/api/entries/70', { auth: 'Bearer a', language: 'en' }))).rejects.toThrow();
+	});
+});
+
+describe('api: an entry saved before it was kept per language', () => {
+	it('answers for any language until the language copy replaces it, then is gone', async () => {
+		const cache = await caches.open(await partitionName('Bearer a'));
+		// An older worker kept the entry under its plain key.
+		fetchMock.mockResolvedValueOnce(json({ id: 7, meaning: 'school' }));
+		await run(request('/api/entries/7', { auth: 'Bearer a' }));
+		expect([...cache.entries.keys()]).toEqual([`${ORIGIN}/api/entries/7`]);
+		fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+		const old = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect(old.headers.get(OFFLINE_HEADER)).toBe('1');
+		expect((await old.json()).meaning).toBe('school');
+		fetchMock.mockResolvedValueOnce(json({ id: 7, meaning: 'escuela' }));
+		await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect([...cache.entries.keys()]).toEqual([`${ORIGIN}/api/entries/7?_interfaceLanguage=es`]);
+		fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+		const es = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect((await es.json()).meaning).toBe('escuela');
 	});
 });
 
@@ -363,9 +412,24 @@ describe('shell', () => {
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 
-	it('goes to the network on a miss', async () => {
+	it('goes to the network on a miss, and keeps only a content-hashed file', async () => {
 		fetchMock.mockResolvedValue(new Response('net'));
 		expect(await (await run(request('/icons/icon-192.png'))).text()).toBe('net');
+		expect((await caches.open(SHELL)).entries.size).toBe(0);
+		// A server newer than this worker answers an unknown hashed path with the SPA entry: not kept.
+		fetchMock.mockResolvedValue(new Response('<html>spa</html>'));
+		await run(request('/_app/immutable/chunks/ja.js'));
+		expect((await caches.open(SHELL)).entries.size).toBe(0);
+		fetchMock.mockClear();
+		fetchMock.mockResolvedValue(
+			new Response('catalogue', { headers: { 'Cache-Control': 'public, max-age=31536000, immutable' } })
+		);
+		expect(await (await run(request('/_app/immutable/chunks/ja.js'))).text()).toBe('catalogue');
+		expect(await (await run(request('/_app/immutable/chunks/ja.js'))).text()).toBe('catalogue');
+		expect(fetchMock).toHaveBeenCalledTimes(1);
+		fetchMock.mockResolvedValue(new Response('gone', { status: 404 }));
+		await run(request('/_app/immutable/chunks/old.js'));
+		expect([...(await caches.open(SHELL)).entries.keys()]).toEqual([ORIGIN + '/_app/immutable/chunks/ja.js']);
 	});
 });
 

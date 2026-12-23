@@ -3,19 +3,22 @@
 **Practice** (`/practice`) is the home of the drills: short exercises that train one thing at a time, apart from your
 flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and adjectives, below), measure words
 and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
-to your workspace's language (today: Chinese, with tone pairs, measure words and look-alike characters, and Japanese,
-with conjugation, counters, counter readings and look-alike characters); until then `/practice` says "No drills for this language yet".
+to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
+Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
+[der, die or das](#der-die-or-das-german) and translation, Russian, with
+[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
+with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
 
 - Every drill item (a word and a verb form, a noun, a tone pair, a set of look-alike characters) has its **own
   schedule**, worked out with FSRS from your answers, like a flashcard's, but never in the flashcard queue. Drills use
   the default FSRS parameters, not the ones you optimised for flashcards. Vacation days count for drills as for cards.
-- The Practice page lists each drill with how many of its items are due, new and practised, and a **Practise** button.
-  A drill's round has up to 20 questions: the due items first, then up to 10 new ones, then the items that are not due
+- The Practice page lists each drill under **Drills** as a row with its description and how many of its items are due
+  (or new); the row starts a round. A drill's round has up to 20 questions: the due items first, then up to 10 new ones, then the items that are not due
   yet, weakest first. A wrong answer comes back in the next round.
-- **Practise weakest** picks the 20 items you are most likely to get wrong right now, from every drill (FSRS's
-  "retrievability"). It shows up once you have answered something.
+- **Practise my weakest · N**, at the top, picks the 20 items you are most likely to get wrong right now, from every
+  drill (FSRS's "retrievability"). Until you have answered something, a line says so in its place.
 - At the end of a round you see how many you got right and the items to practise again. The browser's (or the
   Android app's) back button leaves a round; your answers are already saved.
 - Items you answered wrong are also in the [mistake notebook](Mistake-notebook), until you answer them right three
@@ -38,9 +41,33 @@ two characters and its dictionary readings agree on one pattern, so words with t
   after the citation tone (`nǐ → ní`). A word is always practised under its dictionary pattern: 你好 is the pair 3-3.
 - **With pinyin hidden** (Settings → Reading aids, romanisation) nothing changes in the exercise: you see the characters,
   and the answer shows tone numbers and tone contours instead of pinyin.
-- **The grid** on the Practice page shows each pair's share of right answers over its last 10 answers, marked weak
-  (below 60 %), fair or strong; pairs without any word are dimmed. **Practise my weakest pairs** starts a round of
+- **Your tone pairs**, a grid on the Practice page, shows each pair's share of right answers over its last 10 answers, marked weak
+  (below 60 %), fair or strong (from 85 %); pairs without any word are dimmed. **Practise my weakest pairs** starts a round of
   your weakest pairs (`/practice/tone-pairs/weakest`).
+
+## Hear the tones (Chinese) and hear the pitch (Japanese)
+
+Two listening drills play a word **with no text**: no characters, no pinyin, no kana. The word plays by itself when
+the question opens; **Play the word** plays it again and **Slower** plays it at three quarters of the speed. The voice
+is the word's recording when it has one, else the voice a play button uses (the AI voice, the server's natural voice,
+your device's voice). Without any voice the question says so, and you can still answer. Once you answer, the word
+shows with its reading and you can play it again.
+
+- **Hear the tones** has the tone pairs' items and words (the 20 two-syllable patterns, your deck words first, then the
+  HSK list), with its own schedule per pair: knowing 3-4 on the page and by ear are trained apart. Mark the two tones
+  as in the tone-pair drill (the boxes say *Syllable 1* and *Syllable 2* until you answer). By ear both the dictionary
+  tones and the tones as spoken (tone sandhi) count, whatever **Grade spoken tones** says: a word without its own
+  recording is played syllable by syllable, in its dictionary tones. The round summary and the mistake notebook name
+  a pair by its tones only, so they never give away the next word.
+- **Hear the pitch** needs a pitch-accent pack (the bundled `wiktionary-pitch`, or another the admin installs).
+  Its items are the four kinds of pattern, heiban, atamadaka, nakadaka and odaka, each practised with words of 2 to 6
+  morae of that kind with a single kana reading: words from your decks first (your newest 500 cards), then the
+  installed JLPT list. The
+  question says how many morae the word has and offers every pattern of that length, drawn as the pitch-accent lines
+  draw them (a line over the high morae, a hook where it drops, a slot for a following particle); a tap answers. A
+  word with more than one accent in the pack takes any of them. Said alone, a heiban word and an odaka word sound the
+  same (they differ only on a particle after the word), so either counts as right for the other, and the answer says
+  so. The answer then shows the word, its reading and its pitch line, credited to its pack.
 
 ## The conjugation drill
 
@@ -115,24 +142,25 @@ are there from the start. A traditional-Chinese workspace (zh-Hant) gets the tra
 The sets (53 Chinese, 56 Japanese) are written for qinqin (CC BY 4.0) and were reviewed by agents acting as Chinese and
 Japanese teachers, not yet by a person.
 
-## Translation (Chinese and Japanese)
+## Translation (Chinese, Japanese, German, Russian and Portuguese)
 
 **Translation** (#307) asks you to translate a sentence into the language you study and has your own AI check it
-(Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). **Translate a sentence**
-under the drill opens the exercise page:
+(Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). The **Translation** row on the Practice page opens
+the exercise page, **Translate a sentence**:
 
-- **Choose a sentence** from three sources: **Tatoeba sentences** (English translations of the Tatoeba example
+- Under **Sentences from**, choose a sentence from three sources: **Tatoeba sentences** (English translations of the Tatoeba example
   sentences filed under the words in your cards, credited "Tatoeba · owner" with a link, or "Tatoeba #id" when
   the pack names no owner, CC BY 2.0 FR), **Course
   texts** (the English lines of the reading texts of the course units you have started), or **AI sentences**: choose a
   level and **Write new sentences** asks your AI for five sentences in your explanation language, using some of the
   words you study recently; they are marked as written by AI.
-- **Type your translation** (one line, at most 500 characters, through your keyboard's input; Enter while converting
+- Type it under **Your translation** (one line, at most 500 characters, through your keyboard's input; Enter while converting
   does not send) and **Check my translation**: one AI call returns the mistakes and suggestions of your answer (as in a
   journal review), a short summary and one to three model translations. A Tatoeba or course sentence also shows the
   original. You can ask **follow-up questions** about each correction and about the whole check, and mark a mistake as
   not a mistake, as in the journal.
-- **Your exercises** lists them, newest first; an exercise can be deleted.
+- **Your exercises** lists them, newest first, each with its date and how many mistakes it had; an exercise can be
+  deleted (**Delete this exercise**). **Sentences to try again**, above the list, starts the Translation drill.
 
 Each exercise is a drill answer: **Again** with a mistake (it goes into the [mistake notebook](Mistake-notebook)),
 **Good** without. The **Translation** drill then brings back the sentences you got wrong, on their own schedule: it
@@ -140,6 +168,96 @@ shows the sentence, you type or just think the translation, **Show translations*
 the original, and you say **I had it** or **Not yet** (no AI call); **Translate it again and ask the AI** opens a new
 exercise of the sentence. Only the sentence, its original and your answer are sent to your provider; the hourly AI
 limit applies.
+
+In Russian the corrections, the model translations and the original show their stress, drawn from the dictionaries as
+in the Reader (the AI's own stress marks are dropped, so a correction that only adds marks is no correction); your
+answer stays as you typed it, and a correction or a model translation not written in Cyrillic is refused as in the
+wrong language.
+
+In Portuguese the AI is asked for European Portuguese, as spoken and spelt in Portugal, in its sentences, model
+translations and corrections.
+
+## Sentence dictation
+
+**Sentence dictation** plays the sentences you saved: with **Save this sentence** in the reader or a video, in a
+grammar lesson or a conversation (your own sentences; AI-written examples are left out). The same sentence saved for
+two words is asked once. Each sentence is an item with its own schedule; new ones come newest first.
+
+- **A question** plays the sentence once on its own (where the browser allows it), with **Play** and **Slower**
+  (three quarters speed) to hear it again, as often as you like. The voice is the one a sentence gets everywhere: the
+  AI voice when you switched it on, your server's natural voice, or your device's voice. Without any of them the
+  question says so and asks nothing (no grade, no card moved).
+- **Type** what you hear and press **Check** (an empty field is not checked) (or Enter; an Enter that finishes converting does not check). The
+  sentence is shown with each word marked heard or missed, the characters you typed that fit no word ("Also typed"),
+  its translation and where you read it.
+- **What counts:** punctuation, spaces, full-width or half-width forms and capitals never count. A word is heard only
+  when you typed it whole, in its place: in Japanese its kana reading counts too (ねこ or ネコ for 猫); in Chinese a
+  homophone (他 for 她) is a miss; in Spanish a missing accent is a miss. Without a connection the sentence is cut into
+  characters (Chinese, Japanese) or at spaces instead of into dictionary words.
+- **The grade:** every word heard and nothing extra is right (Good); at least 80 % of the characters heard, or
+  everything heard with something extra, is right after a slip (Hard); less is wrong (Again), and the sentence goes
+  into the [mistake notebook](Mistake-notebook).
+- **Missed words come up sooner.** After a check, the flashcards of each word you missed (not particles and other
+  function words) are due at once, so they come up in your next reviews; the question says how many cards. Their
+  memory strength is untouched: the review that follows is an early review, as when you study ahead. Cards you never
+  reviewed stay new, and suspended cards stay suspended.
+- Offline there are no sentences to dictate (the list comes from the server).
+
+## der, die or das (German)
+
+**der, die or das** asks the article of the German nouns you study: the nouns of your cards whose dictionary entry
+names an article (the German dictionary's "das Haus, die Häuser" line). Each noun is an item with its own schedule.
+
+- **A question** shows the noun and three buttons, **der**, **die** and **das**. A noun with two articles (der or die
+  See) takes either.
+- After you answer, the dictionary line with the article and the plural is shown. A right answer is Good, a wrong one
+  Again, and the noun goes into the [mistake notebook](Mistake-notebook).
+- With [gender colours](Settings-tour#reading-aids) on, the answer shows the noun in its gender's colour.
+
+## Russian grammar drills
+
+Three drills for a Russian workspace, built from the words of your cards, with the stress drawn on every word. Each
+question is an item with its own schedule; a right answer is Good, a wrong one Again, and missed items go into the
+[mistake notebook](Mistake-notebook).
+
+- **Noun gender** asks whether a noun you study is masculine, feminine or neuter (buttons in your interface
+  language). Nouns of common gender (сирота́), nouns with only a plural (но́жницы) and a few words the dictionary
+  lists as nouns that are not (numerals, спра́ва, приве́т) are not asked. With [gender colours](Settings-tour#reading-aids) on, the
+  answer shows the noun in its gender's colour.
+- **Aspect pairs** shows a verb you study and asks its partner of the other aspect (говори́ть → сказа́ть, or the other
+  way round) among four verbs. Only the verbs of a list of 100 common pairs are asked. The wrong choices often share
+  the verb's ending (брать: вы́брать), so the prefix is what you look at.
+- **Case endings** shows a noun you study, a case and a short sentence with a gap (Э́то для ___., Мы ра́ды ___.,
+  Расскажи́ про ___., Что с ___?, Мы говори́м о ___.), and you choose the noun's form for it. Each noun has up to five
+  items, one per case after the nominative, in the singular. One form is right, the standard one (о шка́фе, not the
+  в шкафу́ form). A case is left out where its sentence would be odd for the noun (Мы ра́ды руке́): the dative (Мы
+  ра́ды ___.) is asked only of about a hundred A1–B1 nouns for people, animals, food, weather, events and gifts. After
+  the answer the whole sentence is shown.
+
+The pairs and sentences are in `apps/web/src/lib/features/practice/grammarData/ru.json` (CC BY 4.0), reviewed by agents
+acting as native Russian teachers, not yet by a person; the words, their forms and meanings come from your Russian
+dictionary.
+
+## Portuguese grammar drills
+
+Three drills for a European Portuguese workspace, built from the words of your cards. Each question is an item with its
+own schedule; a right answer is Good, a wrong one Again, and missed items go into the
+[mistake notebook](Mistake-notebook).
+
+- **Noun gender** shows a noun you study and two buttons, **o** and **a**; after the answer the noun is shown with its
+  article (o cão). Nouns that take both articles, nouns with only a plural (calças, óculos) and a few dictionary entries
+  that are no noun a learner studies (numerals, cima) are not asked.
+- **Plurals** shows a noun you study that ends in -ão, -l or -m with its article (o cão) and asks its plural (os ___)
+  among three or four forms: the right one and the ones the other rules of its ending would make (cões, cãos). A noun
+  with two plurals (vulcões, vulcãos) is not asked.
+- **Verb forms** shows a verb you study, a tense (present, preterite, imperfect, with its Portuguese name) and a person
+  (eu ___, tu ___, ele ___, nós ___, eles ___), and you choose the form among the tense's forms. Each verb has up to 15
+  items. Vós is not asked; verbs said of no person (chover) and verbs used only with a pronoun (queixar-se) are left
+  out. The accents count: falámos (preterite) is not falamos (present).
+
+The articles, person cues and word lists are in `apps/web/src/lib/features/practice/grammarData/pt.json` (CC BY 4.0),
+reviewed by agents acting as native European Portuguese teachers, not yet by a person; the words, their forms and
+meanings come from your Portuguese dictionary (`pt-words`).
 
 ## What a drill answer counts for
 
@@ -151,9 +269,9 @@ offline. It counts for:
 - **XP**: 5 per answer, 5 more for a right answer (Good) and 10 for an Easy one;
 - your **streak**, and the streak and days-active [milestones](Milestones): a day with a drill answer is a study day.
 
-Practice is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing.
+Practice is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing. Single drills can be hidden in a workspace too (Settings → Features → Practice drills, or the goals picked in Setup); a hidden drill leaves the list and the weakest round, and its answers stay.
 
 For developers: the conjugation rules are in `docs/contracts/conjugation/`, the measure-word and counter rules in
 `docs/contracts/counters/` (the table and its review notes: `server/internal/counters/table/`), the look-alike rules in
-`docs/contracts/lookalikes/` (the sets and their review notes: `apps/web/src/lib/features/practice/lookAlikes/data/`), the translation exercises in `docs/contracts/translation/`; the drill rules are in `docs/contracts/drills/` (item keys, the event, schedules, the rounds, counting) and
+`docs/contracts/lookalikes/` (the sets and their review notes: `apps/web/src/lib/features/practice/lookAlikes/data/`), the translation exercises in `docs/contracts/translation/`, the sentence dictation in `docs/contracts/dictation/`; the drill rules are in `docs/contracts/drills/` (item keys, the event, schedules, the rounds, counting) and
 [Development](Development#drills) explains how a drill plugs in.

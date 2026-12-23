@@ -15,19 +15,15 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"qinqin/internal/activityfeed"
-	"qinqin/internal/dbx"
-	"qinqin/internal/pack"
 	"strings"
 	"time"
 	"unicode"
 	"unicode/utf8"
 
-	"qinqin/internal/announcements"
+	"qinqin/internal/dbx"
+
 	"qinqin/internal/auth"
-	"qinqin/internal/classes"
 	"qinqin/internal/model"
-	"qinqin/internal/notify"
 )
 
 // The roles and states as the API spells them (the database spells the
@@ -358,158 +354,6 @@ func (s *Store) Update(ctx context.Context, actorID, id int64, p Patch) (Group, 
 	return s.Get(ctx, id)
 }
 
-// Delete removes a group, its memberships, its invites and its permissions, and
-// clears it from waiting sign-ups, in one transaction (foreign keys do not cascade
-// here: db.go, decision #1).
-func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
-	tx, err := dbx.BeginWrite(ctx, s.DB)
-	if err != nil {
-		return fmt.Errorf("begin delete group: %w", err)
-	}
-	defer tx.Rollback()
-	res, err := tx.ExecContext(ctx, `DELETE FROM user_groups WHERE id = ?`, id)
-	if err != nil {
-		return fmt.Errorf("delete group: %w", err)
-	}
-	if n, _ := res.RowsAffected(); n == 0 {
-		return ErrNotFound
-	}
-	// The inbox items about the group's challenges, announcements, shared decks
-	// and notes (#365), before those rows go.
-	if err := notify.ForgetGroup(ctx, tx, id); err != nil {
-		return err
-	}
-	res, err = tx.ExecContext(ctx, `DELETE FROM group_members WHERE group_id = ?`, id)
-	if err != nil {
-		return fmt.Errorf("delete group members: %w", err)
-	}
-	members, _ := res.RowsAffected()
-	if _, err := tx.ExecContext(ctx, `DELETE FROM invites WHERE group_id = ?`, id); err != nil {
-		return fmt.Errorf("delete group invites: %w", err)
-	}
-	// A waiting sign-up from a group admin's invite stays in the queue
-	// without its group (#321).
-	if _, err := tx.ExecContext(ctx, `UPDATE registration_requests SET group_id = NULL WHERE group_id = ?`, id); err != nil {
-		return fmt.Errorf("clear the group of waiting sign-ups: %w", err)
-	}
-	// Its announcements (#320): the group leaves every audience; one left
-	// without groups goes, never widened to everyone.
-	if err := announcements.ForgetGroup(ctx, tx.Tx, id); err != nil {
-		return err
-	}
-	// Its reports and warnings (#329) stay with the server, without the group.
-	if _, err := tx.ExecContext(ctx, `UPDATE reports SET group_id = NULL WHERE group_id = ?`, id); err != nil {
-		return fmt.Errorf("clear group reports: %w", err)
-	}
-	if _, err := tx.ExecContext(ctx, `UPDATE safety_warnings SET group_id = NULL WHERE group_id = ?`, id); err != nil {
-		return fmt.Errorf("clear group warnings: %w", err)
-	}
-	// Its shared decks (#142, migration 098) go with it, never widened to
-	// everyone, with their reports and hidden marks.
-	for _, q := range []string{
-		`DELETE FROM inactivity_exempt_groups WHERE group_id = ?1`, // its exemption from the inactive account policy (#341)
-		`DELETE FROM group_usage_days WHERE group_id = ?1`,         // the dashboard's kept days (#382)
-		// Their ratings, imports and comments (#336) first.
-		`DELETE FROM reports WHERE content_kind = 'deckComment' AND content_id IN (SELECT id FROM shared_deck_comments WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1))`,
-		`DELETE FROM hidden_content WHERE content_kind = 'deckComment' AND content_id IN (SELECT id FROM shared_deck_comments WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1))`,
-		`DELETE FROM shared_deck_comments WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,
-		`DELETE FROM shared_deck_ratings WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,
-		`DELETE FROM shared_deck_imports WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,
-		`DELETE FROM hidden_content WHERE content_kind = 'deck' AND content_id IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,
-		`DELETE FROM reports WHERE content_kind = 'deck' AND content_id IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,
-		`DELETE FROM shared_decks WHERE group_id = ?1`,
-	} {
-		if _, err := tx.ExecContext(ctx, q, id); err != nil {
-			return fmt.Errorf("delete group data: %w", err)
-		}
-	}
-	// Its challenges (#334, migration 101) with every target, and its switch.
-	for _, q := range []string{
-		`DELETE FROM challenge_members WHERE challenge_id IN (SELECT id FROM challenges WHERE group_id = ?1)`,
-		`DELETE FROM challenges WHERE group_id = ?1`,
-		`DELETE FROM challenge_group_settings WHERE group_id = ?1`,
-	} {
-		if _, err := tx.ExecContext(ctx, q, id); err != nil {
-			return fmt.Errorf("delete group challenges: %w", err)
-		}
-	}
-	// Its library shares (#322, migration 095): a book shared with no other
-	// group is no longer shared, so its reports and hidden marks go (as
-	// libraryshare.RemoveFromGroup does); members' linked copies are pruned
-	// when they next read. Its journal share targets (#59, migration 094):
-	// the shares stay with their other targets.
-	for _, q := range []string{
-		`DELETE FROM reports WHERE content_kind = 'book' AND content_id IN (SELECT book_id FROM library_shares WHERE group_id = ?1)
-			AND content_id NOT IN (SELECT book_id FROM library_shares WHERE group_id <> ?1)`,
-		`DELETE FROM hidden_content WHERE content_kind = 'book' AND content_id IN (SELECT book_id FROM library_shares WHERE group_id = ?1)
-			AND content_id NOT IN (SELECT book_id FROM library_shares WHERE group_id <> ?1)`,
-		`DELETE FROM library_shares WHERE group_id = ?1`,
-		`DELETE FROM journal_share_targets WHERE group_id = ?1`,
-	} {
-		if _, err := tx.ExecContext(ctx, q, id); err != nil {
-			return fmt.Errorf("delete group shares: %w", err)
-		}
-	}
-	// Its storage quota (#317, migration 090).
-	if _, err := tx.ExecContext(ctx, `DELETE FROM storage_quotas WHERE scope = 'group' AND group_id = ?`, id); err != nil {
-		return fmt.Errorf("delete group storage quota: %w", err)
-	}
-	// Its shared notes (#332, migration 096) with their votes, reports and
-	// hidden marks.
-	for _, q := range []string{
-		`DELETE FROM reports WHERE content_kind = 'note' AND content_id IN (SELECT id FROM shared_notes WHERE group_id = ?1)`,
-		`DELETE FROM hidden_content WHERE content_kind = 'note' AND content_id IN (SELECT id FROM shared_notes WHERE group_id = ?1)`,
-		`DELETE FROM shared_note_votes WHERE note_id IN (SELECT id FROM shared_notes WHERE group_id = ?1)`,
-		`DELETE FROM shared_notes WHERE group_id = ?1`,
-	} {
-		if _, err := tx.ExecContext(ctx, q, id); err != nil {
-			return fmt.Errorf("delete group shared notes: %w", err)
-		}
-	}
-	// Its dictionary corrections (#333, migration 097) with their reports
-	// and hidden marks.
-	for _, q := range []string{
-		`DELETE FROM reports WHERE content_kind = 'correction' AND content_id IN (SELECT id FROM dictionary_corrections WHERE group_id = ?1)`,
-		`DELETE FROM hidden_content WHERE content_kind = 'correction' AND content_id IN (SELECT id FROM dictionary_corrections WHERE group_id = ?1)`,
-		`DELETE FROM dictionary_corrections WHERE group_id = ?1`,
-	} {
-		if _, err := tx.ExecContext(ctx, q, id); err != nil {
-			return fmt.Errorf("delete group corrections: %w", err)
-		}
-	}
-	// Its assignments (#187, migration 100) with the students' marks.
-	for _, q := range classes.ForgetGroupSQL {
-		if _, err := tx.ExecContext(ctx, q, id); err != nil {
-			return fmt.Errorf("delete group assignments: %w", err)
-		}
-	}
-	// It leaves everyone's activity feed sharing (#335, migration 102).
-	if _, err := tx.ExecContext(ctx, activityfeed.ForgetGroupSQL, id); err != nil {
-		return fmt.Errorf("delete group feed sharing: %w", err)
-	}
-	// Its permissions (#319, migration 081).
-	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {
-		return fmt.Errorf("delete group permissions: %w", err)
-	}
-	// Its dictionaries (#318, migration 091) go with everything they made.
-	for _, q := range pack.PurgeScopedSQL(pack.PurgeGroup) {
-		if _, err := tx.ExecContext(ctx, q, id); err != nil {
-			return fmt.Errorf("delete group dictionaries: %w", err)
-		}
-	}
-	// Its default profile (#314, migration 087).
-	if _, err := tx.ExecContext(ctx, `DELETE FROM group_default_profiles WHERE group_id = ?`, id); err != nil {
-		return fmt.Errorf("delete group defaults: %w", err)
-	}
-	if err := audit(ctx, tx.Tx, "group_deleted", actorID, nil, id, map[string]any{"count": members}); err != nil {
-		return err
-	}
-	if err := tx.Commit(); err != nil {
-		return fmt.Errorf("commit delete group: %w", err)
-	}
-	return nil
-}
-
 // Members lists a group's members and requests: group admins first, then
 // by username.
 func (s *Store) Members(ctx context.Context, groupID int64) ([]Member, error) {
@@ -702,12 +546,8 @@ func (s *Store) Remove(ctx context.Context, actorID, groupID, userID int64, byGr
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_members WHERE group_id = ? AND user_id = ?`, groupID, userID); err != nil {
 		return fmt.Errorf("remove member: %w", err)
 	}
-	if _, err := tx.ExecContext(ctx, classes.ForgetMemberSQL, groupID, userID); err != nil {
-		return fmt.Errorf("remove member's assignment marks: %w", err)
-	}
-	// The group leaves their activity feed sharing (#335).
-	if _, err := tx.ExecContext(ctx, activityfeed.ForgetMemberSQL, groupID, userID); err != nil {
-		return fmt.Errorf("remove member's feed sharing: %w", err)
+	if err := forgetMember(ctx, tx.Tx, groupID, userID); err != nil {
+		return err
 	}
 	if err := audit(ctx, tx.Tx, "group_member_removed", actorID, &userID, groupID, nil); err != nil {
 		return err
@@ -747,13 +587,8 @@ func (s *Store) Leave(ctx context.Context, userID, groupID int64) error {
 		}
 		return ErrLocked
 	}
-	// Their own marks of the group's assignments (#187) go with them.
-	if _, err := tx.ExecContext(ctx, classes.ForgetMemberSQL, groupID, userID); err != nil {
-		return fmt.Errorf("leave: assignment marks: %w", err)
-	}
-	// The group leaves their activity feed sharing (#335).
-	if _, err := tx.ExecContext(ctx, activityfeed.ForgetMemberSQL, groupID, userID); err != nil {
-		return fmt.Errorf("leave: feed sharing: %w", err)
+	if err := forgetMember(ctx, tx.Tx, groupID, userID); err != nil {
+		return err
 	}
 	action := "group_member_left"
 	if st.Status == StatusPending {

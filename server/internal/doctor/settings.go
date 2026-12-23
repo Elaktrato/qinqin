@@ -20,7 +20,7 @@ type SealedColumn struct {
 // that no `*_fp` column is missing): the AI keys, the SMTP password, the
 // two-factor secrets (current and pending), the web push key and the
 // off-site backup's storage secret (#233) and sign-in provider client
-// secrets (#337).
+// secrets (#337) and the server's own AI key (#342).
 var SealedColumns = []SealedColumn{
 	{"ai_keys", "secret_fp", ""},
 	{"smtp_settings", "secret_fp", "password_ct IS NOT NULL AND length(password_ct) > 0"},
@@ -29,6 +29,7 @@ var SealedColumns = []SealedColumn{
 	{"push_vapid", "secret_fp", ""},
 	{"offsite_backup_settings", "secret_fp", "secret_ct IS NOT NULL"},
 	{"oidc_providers", "secret_fp", "secret_ct IS NOT NULL"}, // a sign-in provider's client secret (#337)
+	{"ai_server_key", "secret_fp", ""},                       // the AI key the server provides (#342)
 }
 
 // secrets is QINQIN_SECRET and QINQIN_SECRET_PREVIOUS as parsed.
@@ -99,13 +100,17 @@ func fingerprints(ctx context.Context, db *sql.DB, s secrets) (current, previous
 	return current, previous, none, nil
 }
 
+// PublicURLDocs is the wiki page of QINQIN_PUBLIC_URL, the fix of a public
+// URL that is missing or comes from the variable (#578).
+const PublicURLDocs = "Admin-environment-variables"
+
 func checkSettings(ctx context.Context, env Env, r *Report) {
 	sec := parseSecrets(env.Settings)
 	check(r, CheckSecret, "", nil, func(c *collector) error {
 		switch sec.state {
 		case secretbox.SecretMissing:
 			c.add("missing", Warning, map[string]any{"variable": "QINQIN_SECRET"}, &Fix{Command: "openssl rand -base64 32"},
-				"QINQIN_SECRET is not set: authenticator apps, AI keys and the mail password cannot be stored. Set it to 32 random bytes in base64.")
+				"QINQIN_SECRET is not set: authenticator apps, AI keys and the mail password cannot be stored. Put the output of openssl rand -base64 32 into QINQIN_SECRET (in .env or the stack) and recreate the container.")
 		case secretbox.SecretInvalid:
 			c.add("invalid", Problem, map[string]any{"variable": "QINQIN_SECRET"}, &Fix{Command: "openssl rand -base64 32"},
 				"QINQIN_SECRET is not 32 bytes of base64; every feature that needs it is off.")
@@ -174,22 +179,29 @@ func checkSettings(ctx context.Context, env Env, r *Report) {
 		return nil
 	})
 
+	stored := ""
+	if cfgErr == nil && cfg != nil {
+		stored = cfg.PublicURL
+	}
 	check(r, CheckPublicURL, "", nil, func(c *collector) error {
 		if cfgErr != nil {
 			return cfgErr
 		}
-		public := ""
-		if cfg != nil {
-			public = cfg.PublicURL
-		}
+		// QINQIN_PUBLIC_URL wins over the email settings' public URL, as for
+		// passkeys and the links in mails and push reminders (#578).
+		public := publicAddress(env, stored)
 		if public == "" {
-			c.add("missing", Warning, nil, &Fix{Settings: "email"},
-				"No public URL is set: links in mails and push reminders cannot be built. Set it in the email settings.")
+			c.add("missing", Warning, nil, &Fix{Docs: PublicURLDocs},
+				"No public URL is set: links in mails and push reminders cannot be built. Set QINQIN_PUBLIC_URL (or the public URL in the email settings) and recreate the container.")
 			return nil
 		}
 		if env.Request != nil && env.Request.Origin != "" && !strings.EqualFold(strings.TrimSuffix(env.Request.Origin, "/"), public) {
-			c.add("mismatch", Warning, map[string]any{"configured": public, "seen": env.Request.Origin}, &Fix{Settings: "email"},
-				"This page reached the server as %s, but the public URL is %s. If users reach it the way you do, correct the public URL; check the proxy's forwarded headers.", env.Request.Origin, public)
+			fix := &Fix{Settings: "email"}
+			if publicAddress(env, "") != "" { // it came from QINQIN_PUBLIC_URL
+				fix = &Fix{Docs: PublicURLDocs}
+			}
+			c.add("mismatch", Warning, map[string]any{"configured": public, "seen": env.Request.Origin}, fix,
+				"This page reached the server as %s, but the public URL is %s. If users reach it the way you do, correct the public URL (QINQIN_PUBLIC_URL when it is set, else the one in the email settings); check the proxy's forwarded headers.", env.Request.Origin, public)
 			return nil
 		}
 		c.add("ok", OK, map[string]any{"configured": public}, nil, "The public URL is %s.", public)
@@ -210,10 +222,6 @@ func checkSettings(ctx context.Context, env Env, r *Report) {
 		return nil
 	})
 
-	stored := ""
-	if cfgErr == nil && cfg != nil {
-		stored = cfg.PublicURL
-	}
 	checkPostQuantum(ctx, env, r, stored)
 }
 

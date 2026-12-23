@@ -4,6 +4,7 @@
 	import { languageLabel } from '#lib/languages/index.ts';
 	import Logo from '#lib/frame/Logo.svelte';
 	import { Button, InlineChoice, SearchField, SwitchRow } from '#lib/ui/index.ts';
+	import AddonUpdateNotice from './AddonUpdateNotice.svelte';
 	import { hintOf, serverHost, type NotSetUpReason } from './popup';
 	import type { PopupModel } from './popupModel.svelte';
 
@@ -61,6 +62,8 @@
 		</span>
 	</header>
 
+	<AddonUpdateNotice model={model.update} />
+
 	{#if view.kind === 'checking'}
 		<p class="muted" role="status">{t('reader.addon.popup.checking')}</p>
 	{:else if view.kind === 'notSetUp'}
@@ -113,6 +116,9 @@
 		<Button variant="plain" onclick={() => void model.openSettings()}>{t('reader.addon.popup.settings')}</Button>
 		{#if model.server !== ''}<Button variant="plain" onclick={() => void model.openServer()}>
 				{t('reader.addon.popup.open')}
+			</Button>{/if}
+		{#if model.server !== ''}<Button variant="plain" tone="muted" onclick={() => void model.openReport()}>
+				{t('settings.screens.report')}
 			</Button>{/if}
 		<Button variant="plain" tone="muted" onclick={() => void model.openHelp()}>
 			{t('reader.addon.popup.help')}

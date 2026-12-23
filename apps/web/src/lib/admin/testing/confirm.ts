@@ -3,6 +3,10 @@
 import { fireEvent, screen, within } from '@testing-library/svelte';
 import { expect } from 'vitest';
 
+/**
+ * Test helper: confirms the admin confirm sheet titled `title` with a password, checking its note and disabled
+ * button on the way; returns the sheet.
+ */
 export async function confirmWithPassword(title: string, confirm: string, password = 'own-pw'): Promise<HTMLElement> {
 	const sheet = await screen.findByRole('dialog', { name: title });
 	expect(within(sheet).getByText('It’s noted in the activity log.')).toBeTruthy();

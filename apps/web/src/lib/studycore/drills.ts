@@ -30,7 +30,16 @@ export const DRILL_IDS: readonly string[] = Object.freeze<string[]>([
 	'counters', // Japanese counters (#179)
 	'counter-readings', // Japanese number + counter readings (#179)
 	'look-alikes', // look-alike characters (#228)
-	'translation' // translation exercises (#307)
+	'translation', // translation exercises (#307)
+	'sentence-dictation', // dictation of saved sentences
+	'hear-tones', // hear a word's tones, no text (Chinese)
+	'hear-pitch', // hear a word's pitch pattern, no text (Japanese)
+	'articles', // der, die or das: the gender of a German noun
+	'genders', // the gender of a Russian noun (#722)
+	'aspect-pairs', // a Russian verb's aspect partner (#722)
+	'case-endings', // a Russian noun's case in a short sentence (#722)
+	'plurals', // a Portuguese noun's plural (#746)
+	'verb-forms' // a Portuguese verb's form for a person and tense (#746)
 ]);
 
 export const MAX_DRILL_ID_LENGTH = 32;
@@ -138,6 +147,7 @@ export function drillItemKey(drill: string, item: string): string {
 
 export type DrillStates = ReadonlyMap<string, DrillItemState>;
 
+/** A drill item's schedule state; undefined while it was never answered. */
 export function stateOf(states: DrillStates, drill: string, item: string): DrillItemState | undefined {
 	return states.get(drillItemKey(drill, item));
 }
@@ -194,6 +204,7 @@ export function retrievability(
 	return forgettingCurve(DEFAULT_W, elapsed, state.stability);
 }
 
+/** Whether a drill item is due at `now` (epoch milliseconds). */
 export function isDrillDue(state: Pick<DrillItemState, 'due'>, now: number): boolean {
 	return Date.parse(state.due) <= now;
 }

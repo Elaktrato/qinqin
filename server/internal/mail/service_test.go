@@ -217,3 +217,73 @@ func TestPendingCountsQueuedMails(t *testing.T) {
 		t.Fatal("a nil service has pending mail")
 	}
 }
+
+// TestAddressWinsOverTheStoredPublicURL (#578): QINQIN_PUBLIC_URL (Address)
+// is the base of every link, for queued mails as for push reminders, and is
+// there even without mail settings.
+func TestAddressWinsOverTheStoredPublicURL(t *testing.T) {
+	fake, _ := mailtest.New(mailtest.Options{})
+	defer fake.Close()
+	s := svcFor(t, fake, &logSink{})
+	if got := s.PublicURL(context.Background()); got != "https://words.example.org" {
+		t.Fatalf("without Address: %q, want the stored public URL", got)
+	}
+	s.Address = "https://qq.example.net"
+	if got := s.PublicURL(context.Background()); got != "https://qq.example.net" {
+		t.Fatalf("with Address: %q", got)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go s.Run(ctx)
+	seen := make(chan string, 1)
+	s.Enqueue(Job{Kind: KindReset, UserID: 1, To: "bob@example.com", Build: func(_ context.Context, c Config) (TemplateData, bool) {
+		seen <- c.PublicURL
+		return TemplateData{Link: c.PublicURL + "/reset#t=abc"}, true
+	}})
+	select {
+	case base := <-seen:
+		if base != "https://qq.example.net" {
+			t.Errorf("the build hook saw %q, want Address", base)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("the job was not built")
+	}
+	wait(t, func() bool { return len(fake.Messages()) == 1 })
+
+	// A reminder names the site of Address, not of the email settings.
+	if err := s.SendReminder(context.Background(), 0, "ann@example.org", ReminderData{Items: []ReminderItem{{Kind: "due", Count: 3}}}); err != nil {
+		t.Fatal(err)
+	}
+	if got := fake.Messages()[1].Data; !strings.Contains(got, "qq.example.net") || strings.Contains(got, "words.example.org") {
+		t.Errorf("the reminder names another site: %s", got)
+	}
+
+	bare := &Service{Address: "http://localhost:8080"}
+	if got := bare.PublicURL(context.Background()); got != "http://localhost:8080" {
+		t.Errorf("without mail settings: %q, want Address", got)
+	}
+}
+
+// A mail whose build panics is logged and dropped; the worker keeps sending
+// the mails after it (#596).
+func TestQueueSurvivesAPanickingBuild(t *testing.T) {
+	fake, _ := mailtest.New(mailtest.Options{})
+	defer fake.Close()
+	sink := &logSink{}
+	s := svcFor(t, fake, sink)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go s.Run(ctx)
+	bad := Job{Kind: KindLoginCode, UserID: 1, To: "bob@example.com",
+		Build: func(context.Context, Config) (TemplateData, bool) { panic("build exploded") }}
+	if !s.Enqueue(bad) {
+		t.Fatal("enqueue refused")
+	}
+	if !s.Enqueue(Job{Kind: KindLoginCode, UserID: 2, To: "bob@example.com", Data: TemplateData{Code: "654321"}}) {
+		t.Fatal("enqueue refused")
+	}
+	wait(t, func() bool { return len(fake.Messages()) == 1 })
+	if !strings.Contains(sink.all(), "mail: deliver kind=login_code: panicked: build exploded") {
+		t.Errorf("no panic line in the log: %s", sink.all())
+	}
+}

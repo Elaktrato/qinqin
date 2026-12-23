@@ -2,9 +2,10 @@
 // "Clear offline data" button deletes.
 
 import { forgetAllOffline, platformIndexedDB } from '#lib/offline/db.ts';
+import { formatBytes } from '#lib/i18n/format.ts';
 import { cleanupPartitions, type CachesLike } from './partitions';
 import { t } from '#lib/i18n/index.ts';
-import { formatBytes } from './install';
+
 import { clearPackages } from '#lib/packages/store.ts';
 import { clearReceipts } from './prepareOffline';
 import type { OfflineState } from './offlineState.svelte';
@@ -93,6 +94,7 @@ function clock(iso: string): string {
 	return `${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
 }
 
+/** What Settings, Account, App shows for the browser's state; only an HTTPS note on an insecure page. */
 export function appSectionView(i: AppViewInput): AppView {
 	if (!i.secure) {
 		return {

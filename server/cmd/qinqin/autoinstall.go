@@ -8,6 +8,7 @@ import (
 	"os"
 
 	"qinqin/internal/fonts"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
@@ -53,9 +54,11 @@ func autoInstallStrokes(ctx context.Context, sqlDB *sql.DB, roots []string, logf
 }
 
 // autoInstallReadingFonts installs the bundled Latin reading font packs
-// (#234: Atkinson Hyperlegible, OpenDyslexic) at serve start, so an upgraded
-// server offers the reading fonts without a re-seed. A font pack in the roots
-// whose every face is a Latin reading face (legible, dyslexic) is imported
+// (#234: Atkinson Hyperlegible, OpenDyslexic) and the Cyrillic font packs
+// (#713: PT Sans, PT Serif, Marck Script) and the IPA font pack (#739) at serve
+// start, so an upgraded server offers them without a re-seed. A font pack in the
+// roots whose every face is a Latin reading face (legible, dyslexic), a Cyrillic
+// face or the IPA face is imported
 // when font_packs has no row of its id; an installed one is left alone (a
 // re-seed updates it) unless files of it are missing from the store, as after
 // a server backup is restored, when it is imported again to write them back;
@@ -78,7 +81,7 @@ func autoInstallReadingFonts(ctx context.Context, sqlDB *sql.DB, storeDir string
 				continue
 			}
 			faces, err := fonts.CheckPack(p.pack)
-			if err != nil || !allLatin(faces) {
+			if err != nil || !allBundledReading(faces) {
 				continue // a CJK pack, or a broken one: `qinqin seed` reports it
 			}
 			known, err := fonts.Known(ctx, sqlDB, p.pack.ID)
@@ -113,9 +116,9 @@ func autoInstallReadingFonts(ctx context.Context, sqlDB *sql.DB, storeDir string
 	return errors.Join(errs...)
 }
 
-func allLatin(faces []fonts.Face) bool {
+func allBundledReading(faces []fonts.Face) bool {
 	for _, f := range faces {
-		if !fonts.IsLatinFace(f.Face) {
+		if !fonts.IsBundledReadingFace(f) {
 			return false
 		}
 	}
@@ -186,7 +189,8 @@ func syncBundledLemmaPack(ctx context.Context, sqlDB *sql.DB, p seedPack, logf f
 
 // loadLemmaTables brings the lemmatizer rule tables up at serve start: the
 // bundled packs are synced (syncBundledLemmaPacks), then the overlay of
-// every live lemma-rules pack is loaded (lemmapack.Reload). opts reach
+// every live lemma-rules pack is loaded (lemmapack.Reload), and the
+// languages with a form index pack are read (lemmaforms.Reload). opts reach
 // packs.Import: serve passes the package builder's hook, so a refreshed
 // table also gets a new package revision (the reconcile compares only the
 // manifest terms). Failures are logged; the built-in tables keep working.
@@ -196,5 +200,8 @@ func loadLemmaTables(ctx context.Context, sqlDB *sql.DB, roots []string, logf fu
 	}
 	if err := lemmapack.Reload(ctx, sqlDB); err != nil {
 		logf("lemma-rules: loading the installed rule tables: %v (the built-in tables apply)", err)
+	}
+	if err := lemmaforms.Reload(ctx, sqlDB); err != nil {
+		logf("lemma-forms: reading the languages with a form index: %v (retried by the watcher)", err)
 	}
 }

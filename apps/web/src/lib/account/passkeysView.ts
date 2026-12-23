@@ -32,6 +32,7 @@ export interface PasskeyRow {
 	lastUsed: string;
 }
 
+/** The Passkeys section's rows. */
 export function passkeyRows(list: readonly PasskeyDto[], now: Date, tz?: string): PasskeyRow[] {
 	return list.map((p) => ({
 		id: p.id,

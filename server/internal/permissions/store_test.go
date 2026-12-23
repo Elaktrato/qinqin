@@ -10,6 +10,7 @@ import (
 	"qinqin/internal/dbtest"
 	"qinqin/internal/groups"
 	"qinqin/internal/permissions"
+	"qinqin/internal/reqmemo"
 )
 
 var ctx = context.Background()
@@ -87,9 +88,12 @@ func TestDefaultsAreBuiltinUntilChanged(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, k := range permissions.Keys() {
-		if !d[k] {
-			t.Errorf("%s default off out of the box", k)
+		if d[k] != permissions.BuiltinDefault(k) {
+			t.Errorf("%s default %v out of the box, want the built-in %v", k, d[k], permissions.BuiltinDefault(k))
 		}
+	}
+	if d[permissions.AIServerKey] {
+		t.Error("aiServerKey (#342) is on out of the box: it spends the administrator's account")
 	}
 	if err := w.p.SetDefaults(ctx, w.root, map[permissions.Key]bool{permissions.AIOwnKey: false, permissions.UploadTexts: true}); err != nil {
 		t.Fatal(err)
@@ -275,5 +279,42 @@ func TestSetGroupIsOneChange(t *testing.T) {
 	}
 	if n := auditCount(t, w.db, "group_permission_narrowed"); n != 2 {
 		t.Errorf("%d narrowing audit rows, want 2", n)
+	}
+}
+
+// In one request the defaults are read once (#586); a change in that request
+// is seen at once, a change by another request from its next request on, and
+// a caller that changes the map it got changes nobody else's.
+func TestDefaultsAreReadOncePerRequest(t *testing.T) {
+	w := newWorld(t)
+	req := reqmemo.With(ctx)
+	first, err := permissions.Defaults(req, w.db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first[permissions.AIOwnKey] = false // a caller's own copy
+	// Another request (or process) turns a default off: this request keeps
+	// what it read, the next one sees the change.
+	if _, err := w.db.Exec(`INSERT INTO permission_defaults (perm_key, allowed, updated_at) VALUES ('uploadTexts', 0, 't')`); err != nil {
+		t.Fatal(err)
+	}
+	again, err := permissions.Defaults(req, w.db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !again[permissions.AIOwnKey] || !again[permissions.UploadTexts] {
+		t.Errorf("the same request read %+v, want what it read first (both on)", again)
+	}
+	next, _ := permissions.Defaults(reqmemo.With(ctx), w.db)
+	if next[permissions.UploadTexts] {
+		t.Error("the next request did not see the change")
+	}
+	// A change made in this request is seen in it at once.
+	if err := w.p.SetDefaults(req, w.root, map[permissions.Key]bool{permissions.AIOwnKey: false}); err != nil {
+		t.Fatal(err)
+	}
+	after, _ := permissions.Defaults(req, w.db)
+	if after[permissions.AIOwnKey] || after[permissions.UploadTexts] {
+		t.Errorf("after the request's own change: %+v, want both off", after)
 	}
 }

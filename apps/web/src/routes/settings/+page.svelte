@@ -7,6 +7,7 @@
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	import { PageHead, Row, Section, StateNote } from '#lib/ui/index.ts';
 	import SettingsList from '#lib/settings/SettingsList.svelte';
 	import {
@@ -128,22 +129,26 @@
 							{ default: HintSettings },
 							{ default: FeedbackSettings },
 							{ default: DictationSettings },
+							{ default: WritingSettings },
 							{ default: ConjugationSettings },
 							{ default: StarterSettings }
 						] = loaded.parts}
 						<HintSettings />
 						<FeedbackSettings />
 						<DictationSettings />
+						<WritingSettings />
 						<ConjugationSettings />
 						<StarterSettings />
 					{:else if loaded?.screen === 'display'}
 						{@const [
 							{ default: ScriptSettings },
 							{ default: RomanisationSettings },
+							{ default: IpaCardsSettings },
 							{ default: ToneSettings }
 						] = loaded.parts}
 						<ScriptSettings />
 						<RomanisationSettings />
+						<IpaCardsSettings />
 						<ToneSettings />
 						<Section>
 							<Row {...below.aids} />
@@ -167,12 +172,15 @@
 								onChange={async (patch) =>
 									void (await session.workspaces.setSettings(active.id, patch))}
 							/>
-							<AiVoiceSettings
-								settings={active.settings}
-								language={active.language}
-								onChange={async (patch) =>
-									void (await session.workspaces.setSettings(active.id, patch))}
-							/>
+							<!-- The AI voice is not offered while the learner's AI switch is off (Settings → Features). -->
+							{#if aiOn(session.features.list)}
+								<AiVoiceSettings
+									settings={active.settings}
+									language={active.language}
+									onChange={async (patch) =>
+										void (await session.workspaces.setSettings(active.id, patch))}
+								/>
+							{/if}
 						{:else}
 							<StateNote kind="no-workspace" layout="inline" />
 						{/if}
@@ -214,6 +222,9 @@
 					{:else if loaded?.screen === 'about'}
 						{@const { default: SettingsAbout } = loaded.parts}
 						<SettingsAbout />
+					{:else if loaded?.screen === 'report'}
+						{@const { default: ReportProblem } = loaded.parts}
+						<ReportProblem />
 					{/if}
 				</div>
 			{/key}

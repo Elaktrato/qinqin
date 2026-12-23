@@ -15,7 +15,7 @@
 	import { workspacesWithBooks } from './libraryElsewhere';
 	import { initialUploadLanguage } from './uploadLanguage';
 	import { savedChapter } from './position';
-	import { IMPORT_HREF, SOURCES_HREF, bookHref, sourceTabHref, videoHref } from './route';
+	import { FEEDS_HREF, IMPORT_HREF, SOURCES_HREF, STORY_HREF, bookHref, sourceTabHref, videoHref } from './route';
 	import { Button, ConfirmSheet, Face, IconTile, Menu, MenuItem, Row, SectionHeading, Sheet } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
@@ -26,6 +26,7 @@
 	import { GRADED_SOURCE } from './graded/catalogue';
 	import BookSharePanel from './BookSharePanel.svelte';
 	import SharedBooks from './SharedBooks.svelte';
+	import { isAudioName } from './video/videoFile';
 	const session = useSession();
 
 	// The library of the selected workspace: switching the workspace in
@@ -153,7 +154,10 @@
 
 	/** "Chapter 2 of 3 · Lu Xun": the chapter a book row opens, of all, and the author; a video text names its video. */
 	function bookSub(book: Book): string {
-		if (book.video) return t('reader.library.videoSub', { name: book.video.name });
+		if (book.video)
+			return t(isAudioName(book.video.name) ? 'reader.library.audioSub' : 'reader.library.videoSub', {
+				name: book.video.name
+			});
 		const chapter = savedChapter(book.position, book.chapterCount) + 1;
 		return t('reader.library.bookSub', {
 			chapter,
@@ -170,6 +174,8 @@
 		<nav class="places" aria-label={t('reader.places.label')}>
 			<IconTile icon="library" label={t('reader.places.library')} href={SOURCES_HREF} />
 			<IconTile icon="graded" label={t('reader.places.graded')} href={sourceTabHref(GRADED_SOURCE)} />
+			{#if bookLanguage}<IconTile icon="news" label={t('reader.places.feeds')} href={FEEDS_HREF} />{/if}
+			{#if bookLanguage}<IconTile icon="ai" label={t('reader.places.story')} href={STORY_HREF} />{/if}
 			{#if journalOn}<IconTile icon="journal" label={t('reader.places.journal')} href="/journal" />{/if}
 			{#if bookLanguage}<IconTile icon="add" label={t('reader.places.addText')} href={IMPORT_HREF} />{/if}
 		</nav>

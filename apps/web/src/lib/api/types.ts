@@ -22,6 +22,8 @@ export interface SenseView {
 	license: string;
 	attribution: string;
 	gloss: string;
+	/** The language the gloss is written in: its dictionary's gloss language (`en` when it states none). Absent in an answer saved before contract 191. */
+	glossLanguage?: string;
 }
 
 export interface Sentence {
@@ -111,11 +113,14 @@ export interface EntryBaseRow extends EntryBase {
 }
 
 // SearchHit is one result of GET /api/search: the entry plus the source
-// of the match — "written", "gloss", or the type of the matching reading
-// ("pinyin", "bopomofo", "kana", …).
+// of the match — "written", "gloss", the type of the matching reading
+// ("pinyin", "bopomofo", "kana", …), or "form" (the query is an inflected
+// form of the entry's word; #835, server only).
 export interface SearchGloss {
 	dictionaryId: number;
 	gloss: string;
+	/** The language the gloss is written in: its dictionary's gloss language. */
+	glossLanguage?: string;
 }
 
 export interface SearchLevel {
@@ -125,6 +130,8 @@ export interface SearchLevel {
 
 export interface SearchHit extends EntryBase {
 	source: string;
+	/** A gloss hit found only by rude meanings (#789): "slur", "vulg" or "derog"; it ranks after the other gloss hits. Absent otherwise. */
+	mark?: 'slur' | 'vulg' | 'derog';
 	glosses?: SearchGloss[];
 	levels?: SearchLevel[];
 }
@@ -152,6 +159,8 @@ export interface SenseGroup {
 	tags: string[];
 	glosses: string[];
 	xrefs: string[];
+	/** The language of the glosses: the dictionary's gloss language. Absent in an answer saved before contract 191. */
+	glossLanguage?: string;
 	/** A Yomitan sense's rich column (docs/contracts/yomitan/, lib/entry/richGloss.ts); absent for other senses. */
 	rich?: unknown;
 	/** A group or personal dictionary's sense (#318); absent for a server dictionary. */
@@ -180,6 +189,23 @@ export interface Entry extends EntryBase {
 	 * The server always sends it; an entry answer saved before #274 lacks it.
 	 */
 	pictureTargets?: string[];
+	/**
+	 * The installed grammar lessons that name the entry among their key words (docs/contracts/grammar/README.md
+	 * "Key words"). The server always sends it; an entry answer saved before lacks it.
+	 */
+	grammar?: GrammarLink[];
+}
+
+/** A grammar lesson that names a word among its key words: the point, its pack and lesson ids, title and level id. */
+export interface GrammarLink {
+	/** The point the lesson's runs are recorded under: of the pack its pack translates, when it names one (#766). */
+	point: string;
+	pack: string;
+	lesson: string;
+	title: string;
+	level: string;
+	/** The language the pack explains its lessons in (#766); absent in an answer saved before. */
+	glossLanguage?: string;
 }
 
 /** A dictionary correction applied to an entry answer (#333, docs/contracts/corrections/). */
@@ -274,6 +300,8 @@ export interface Dictionary {
 	packId: string;
 	/** The language the dictionary covers ('' for rows from before pack management). */
 	language: string;
+	/** The language its meanings are written in (the pack's glossLanguage); absent reads as English. */
+	glossLanguage?: string;
 	/** The server's own copy of a user's Yomitan file (#299): credited, never shared. */
 	local?: boolean;
 	/** Who it is installed for (#318): everyone, a group (groupId, groupName) or the caller alone. */
@@ -410,6 +438,8 @@ export interface LookupResult {
 		tags: string[];
 		glosses: string[];
 		xrefs: string[];
+		/** The language of the glosses: the dictionary's gloss language (`en` when it states none). */
+		glossLanguage: string;
 		/** A Yomitan sense's rich column (docs/contracts/yomitan/); absent for other senses. */
 		rich?: unknown;
 		/** A group or personal dictionary's sense (#318, #381); absent for a server dictionary. */
@@ -420,6 +450,11 @@ export interface LookupResult {
 	pri: number;
 	/** The entry's lowest level in each installed levels scheme, scheme order. */
 	levels: { scheme: string; level: string }[];
+	/**
+	 * An inflected Russian match's stressed spellings from the form index (#719), each with the reason of its forms
+	 * (ру́ки "nominative plural / accusative plural", руки́ "genitive singular"); absent when the index gives none.
+	 */
+	stressed?: { text: string; reason: string }[];
 }
 
 // SegmentMatch is one dictionary match from /api/segment[/at]; start and
@@ -530,6 +565,42 @@ export interface GradedGloss {
 }
 
 /** One graded reader of GET /api/library/graded (docs/contracts/graded/README.md, Catalogue). */
+/** A news or reading feed the reader suggests (docs/contracts/library/feeds.json). */
+export interface SuggestedFeed {
+	id: string;
+	name: string;
+	url: string;
+	siteUrl: string;
+	language: string;
+	/** beginner, intermediate or advanced. */
+	level: string;
+	/** The site's own level range, shown as written ("HSK 2–4", "N3"). */
+	levelHint: string;
+}
+
+/** One item of a feed (POST /api/library/feeds/read). */
+export interface FeedItem {
+	/** Names the item in its feed; a book read from it has it as its sourceId. */
+	key: string;
+	title: string;
+	link: string;
+	/** RFC 3339, '' when the feed does not say. */
+	published: string;
+	summary: string;
+	/** The feed carries the whole article. */
+	full: boolean;
+}
+
+/** A feed as read (POST /api/library/feeds/read). */
+export interface FeedAnswer {
+	/** The address it was read from, after redirects and discovery. */
+	url: string;
+	title: string;
+	siteUrl: string;
+	fetchedAt: string;
+	items: FeedItem[];
+}
+
 export interface GradedText {
 	id: string;
 	language: string;

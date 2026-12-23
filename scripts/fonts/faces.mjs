@@ -11,10 +11,23 @@ export const MAX_FACES_BYTES = 4 << 20;
 export const MAX_FACES = 16;
 export const MAX_SLICES = 1500;
 export const MAX_SLICE_BYTES = 2 << 20;
-export const FACES = ['sans', 'serif', 'kai', 'legible', 'dyslexic'];
-export const SCRIPTS = ['Hans', 'Hant', 'Jpan', 'Latn'];
+export const FACES = ['sans', 'serif', 'kai', 'legible', 'dyslexic', 'hand', 'ipa'];
+export const SCRIPTS = ['Hans', 'Hant', 'Jpan', 'Latn', 'Cyrl'];
 /** The Latin reading faces (#234): only with script Latn, which no other face takes. */
 export const LATIN_FACES = ['legible', 'dyslexic'];
+const CJK = ['Hans', 'Hant', 'Jpan'];
+
+/**
+ * scriptFits: whether `face` takes `script` — the Latin reading faces and ipa (the face of IPA readings, #739) only
+ * Latn; sans and serif a CJK script or Cyrl (#713); kai only a CJK script; hand (the Cyrillic handwriting face of the
+ * script trainer) only Cyrl.
+ */
+export function scriptFits(face, script) {
+	if (LATIN_FACES.includes(face) || face === 'ipa') return script === 'Latn';
+	if (face === 'sans' || face === 'serif') return CJK.includes(script) || script === 'Cyrl';
+	if (face === 'kai') return CJK.includes(script);
+	return face === 'hand' && script === 'Cyrl';
+}
 export const STYLES = ['normal', 'italic'];
 
 const FILE = /^slices\/([0-9a-f]{64})\.woff2$/;
@@ -180,7 +193,7 @@ export function parseFaces(text) {
 		dupAt(path);
 		strict(f, path, ['face', 'script', 'original', 'weight', 'style', 'slices']);
 		if (!FACES.includes(f.face)) fail('bad-face', `${path}.face`);
-		if (!SCRIPTS.includes(f.script) || LATIN_FACES.includes(f.face) !== (f.script === 'Latn')) fail('bad-script', `${path}.script`);
+		if (!SCRIPTS.includes(f.script) || !scriptFits(f.face, f.script)) fail('bad-script', `${path}.script`);
 		if (!validName(f.original)) fail('bad-original', `${path}.original`);
 		const w = parseWeight(f.weight);
 		if (!w) fail('bad-weight', `${path}.weight`);

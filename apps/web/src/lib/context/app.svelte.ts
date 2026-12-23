@@ -1,6 +1,6 @@
 // The app context (record 0009): one per tab, created by the root layout and
 // disposed when it unmounts. It holds what is tab-wide and outlives a sign-in
-// (auth, connectivity, the install prompt, the service worker's update, the
+// (auth, connectivity, the install prompt, the service worker's update, the Android app's own update, the
 // sign-out prompt, the theme, the navigation layout and the font faces) and the current session, which it follows from auth: a session
 // exists while a token does, a user other than the session's ends it
 // (`switched`), a sign-out or a 401 ends it with that reason.
@@ -10,16 +10,20 @@ import { createPackFaces, type PackFaces } from '../fonts/packFaces.svelte';
 import { createNavLayoutStore, type NavLayoutStore } from '../frame/navLayoutStore.svelte';
 import { HomeEditRequest } from '../widgets/edit/editRequest.svelte';
 import { InstallPrompt } from '../pwa/installPrompt.svelte';
+import { AppUpdateState } from '../pwa/appUpdate.svelte';
+import { appUpdateDoor } from '../native/appUpdate';
 import { createThemeStore, type ThemeStore } from '../theme/store.svelte';
 import { ShortcutStore } from '../shortcuts/store.svelte';
 import { Connectivity } from '../pwa/offlineState.svelte';
 import { MaintenanceState } from '../maintenance/state.svelte';
+import { BrandingState } from '../branding/state.svelte';
 import { createWorkerRegistration, type WorkerRegistration } from '../pwa/register.svelte';
 import { Auth, type AuthState } from '#lib/auth/auth.svelte.ts';
 import type { AppDeps } from './deps';
 import type { QueuedCounts } from '#lib/studycore/outbox.ts';
 import { createSession, type Session, type SessionEndReason } from './session.svelte';
 
+/** The tab's app context (record 0009): the state that outlives a sign-in, and the current session. */
 export class AppContext {
 	readonly deps: AppDeps;
 	readonly auth: Auth;
@@ -27,10 +31,14 @@ export class AppContext {
 	readonly offline: Connectivity;
 	/** The server's maintenance mode (#340): the banner, and what ends it. */
 	readonly maintenance: MaintenanceState;
+	/** The server's own name, accent colour and logo, and its legal pages (#339). */
+	readonly branding: BrandingState;
 	/** The deferred browser install prompt. */
 	readonly install = new InstallPrompt();
 	/** The service worker's registration and its waiting update. */
 	readonly worker: WorkerRegistration;
+	/** The Android app's own update (#731): the notice and the About line; nothing in a browser. */
+	readonly appUpdate: AppUpdateState;
 	/** The installed themes, the person's appearance row and the device's light/dark switch. */
 	readonly theme: ThemeStore;
 	/** The learner's keyboard shortcuts (#306): their keys, the screen's scopes, the `?` overlay. */
@@ -65,6 +73,7 @@ export class AppContext {
 				void this.#session?.lookups.recorder.flush();
 			}
 		});
+		this.branding = new BrandingState({ api: deps.api });
 		this.worker = createWorkerRegistration(
 			deps.worker ?? {
 				isSecureContext: false,
@@ -76,6 +85,11 @@ export class AppContext {
 		this.theme = createThemeStore({ storage: deps.local });
 		this.navLayout = createNavLayoutStore({ storage: deps.local, now: deps.now });
 		this.fonts = createPackFaces();
+		this.appUpdate = new AppUpdateState({
+			door: deps.appUpdate === undefined ? appUpdateDoor() : deps.appUpdate,
+			timers: deps.timers,
+			online: deps.online
+		});
 		this.auth = new Auth(deps, (state, reason) => this.#follow(state, reason));
 	}
 
@@ -106,6 +120,7 @@ export class AppContext {
 			this.offline.watch(this.deps.window),
 			this.maintenance.watch(this.deps.window, this.deps.document),
 			this.install.capture(this.deps.window as EventTarget | null),
+			this.appUpdate.watch(this.deps.window, this.deps.document),
 			removeObserver
 		];
 		void this.worker.register();

@@ -4,22 +4,25 @@
 
 import type { InstalledPack, PackType, StagedPack, StagedTheme } from '#lib/api/packs.ts';
 import type { FetchProgress } from '#lib/api/adminSpeech.ts';
-import { formatSize } from '#lib/admin/storageView.ts';
+
 import type { CatalogueRow } from '#lib/api/packages.ts';
 import type { UploadProgress } from '#lib/api/upload.ts';
 import { labelRecord, t, type MessageKey } from '#lib/i18n/index.ts';
-import { formatNumber } from '#lib/i18n/format.ts';
+import { formatNumber, formatBytes } from '#lib/i18n/format.ts';
 
 /** The heading over a pack's licence. */
 export function licenceLabel(): string {
 	return t('packs.licence.label');
 }
+/** The note that a pack's licence was not recorded. */
 export function licenceNotRecorded(): string {
 	return t('packs.licence.notRecorded');
 }
+/** The checkbox text confirming the licence was read before installing. */
 export function licenceConfirmation(): string {
 	return t('packs.licence.confirmation');
 }
+/** The caution shown for a licence that may restrict use. */
 export function licenceCautionText(): string {
 	return t('packs.licence.caution');
 }
@@ -40,7 +43,10 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 	course: 'packs.type.course',
 	origins: 'packs.type.origins',
 	pitch: 'packs.type.pitch',
-	speech: 'packs.type.speech'
+	speech: 'packs.type.speech',
+	'glyph-forms': 'packs.type.glyphForms',
+	'lemma-forms': 'packs.type.lemmaForms',
+	decks: 'packs.type.decks'
 });
 
 // The server's list order (docs/contracts/packages/pack-types.json).
@@ -60,7 +66,10 @@ const TYPE_ORDER: PackType[] = [
 	'course',
 	'origins',
 	'pitch',
-	'speech'
+	'speech',
+	'glyph-forms',
+	'lemma-forms',
+	'decks'
 ];
 
 /** packLanguages is the languages a listed pack covers: a strokes pack's list, else its one language. */
@@ -125,18 +134,14 @@ export function importProgressText(p: { done: number; total: number } | undefine
 	return t('packs.review.importProgress', { done: formatNumber(p.done), total: formatNumber(p.total) });
 }
 
-/** progressText formats an upload's progress, e.g. "3.2 of 10.6 MB (30 %)". */
+/** progressText formats an upload's progress, e.g. "3.4 of 11 MB (30 %)". */
 export function progressText(p: UploadProgress): string {
 	if (p.total <= 0) return t('packs.progress.bytes', { count: p.loaded });
-	const mb = p.total >= 1024 * 1024;
-	const unit = mb ? 1024 * 1024 : 1024;
-	const fmt = (n: number) => formatNumber(n / unit, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-	const args = {
-		loaded: fmt(p.loaded),
-		total: fmt(p.total),
+	return t('packs.progress.sizes', {
+		loaded: formatBytes(p.loaded),
+		total: formatBytes(p.total),
 		percent: Math.min(100, Math.floor((p.loaded / p.total) * 100))
-	};
-	return mb ? t('packs.progress.mb', args) : t('packs.progress.kb', args);
+	});
 }
 
 /**
@@ -147,7 +152,11 @@ export function fetchProgressText(p: FetchProgress): string {
 	switch (p.state) {
 		case 'fetching': {
 			const percent = p.total > 0 ? Math.min(100, Math.floor((p.done / p.total) * 100)) : 0;
-			return t('packs.available.downloading', { done: formatSize(p.done), total: formatSize(p.total), percent });
+			return t('packs.available.downloading', {
+				done: formatBytes(p.done),
+				total: formatBytes(p.total),
+				percent
+			});
 		}
 		case 'verifying':
 			return t('packs.available.verifying');
@@ -174,7 +183,10 @@ const UNINSTALL: Record<PackType, MessageKey> = {
 	course: 'packs.uninstall.course',
 	origins: 'packs.uninstall.origins',
 	pitch: 'packs.uninstall.pitch',
-	speech: 'packs.uninstall.speech'
+	speech: 'packs.uninstall.speech',
+	'glyph-forms': 'packs.uninstall.glyphForms',
+	'lemma-forms': 'packs.uninstall.lemmaForms',
+	decks: 'packs.uninstall.decks'
 };
 
 /** uninstallWarning says what an uninstall removes and what stays. */
@@ -182,9 +194,11 @@ export function uninstallWarning(type: PackType): string {
 	return t(UNINSTALL[type]);
 }
 
+/** The note that packages are being built. */
 export function packagesBuilding(): string {
 	return t('packs.packages.building');
 }
+/** The note that the package state is not available. */
 export function packagesUnavailable(): string {
 	return t('packs.packages.unavailable');
 }
@@ -211,7 +225,7 @@ export function packageLine(row: CatalogueRow): { text: string; error: string | 
 				text: t('packs.package.ready', {
 					id: row.id,
 					revision: row.revision,
-					mb: formatNumber(row.bytes / (1024 * 1024), { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+					size: formatBytes(row.bytes)
 				}),
 				error
 			};

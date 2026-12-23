@@ -5,8 +5,10 @@ import { parseSenseRich, richGlossesFor, type RichInfo, type RichNode } from '#l
 import { formatNumber } from '#lib/i18n/format.ts';
 import type { LookupResult } from '#lib/api/types.ts';
 import { formatReading } from '#lib/languages/format.ts';
+import { hasInWordReadings, profileOf } from '#lib/languages/profiles.ts';
+import { stressedSpellings, stressedVowels } from '#lib/languages/stress.ts';
 import { MARK_TAGS, scopeLabelKey, unitsOf } from '#lib/entry/entrySenses.ts';
-import { TAG_ANTONYM, TAG_READING, TAG_SHORT, type SenseMark } from '#lib/entry/senseDisplay.ts';
+import { TAG_ANTONYM, TAG_READING, TAG_LABELLED, TAG_SHORT, type SenseMark } from '#lib/entry/senseDisplay.ts';
 import { SENSES_VISIBLE } from './showMore';
 
 type Sense = LookupResult['senses'][number];
@@ -44,6 +46,42 @@ export function readingLine(r: LookupResult, lang: string, shows: (type: string)
 		byType.set(reading.type, [...(byType.get(reading.type) ?? []), reading.value]);
 	}
 	return [...byType].map(([type, values]) => formatReading(type, values.join(', '))).join(' · ');
+}
+
+/**
+ * popupIpa: the IPA reading the popup shows beside a word of a language whose profile has `ipa` (Portuguese, #745; P12
+ * ruling P12.5): the entry's first, as Wiktionary orders them; null in another language or without one.
+ */
+export function popupIpa(r: LookupResult, lang: string): string | null {
+	if (!profileOf(lang).ipa) return null;
+	return r.readings.find((x) => x.type.trim().toLowerCase() === 'ipa')?.value ?? null;
+}
+
+/** What the popup shows of a Russian entry's stress (#719). */
+export interface PopupStress {
+	/** The headword's one stressed spelling, drawn in the word; null when it has none or several. */
+	head: string | null;
+	/** Several stressed spellings of the headword (variants, homographs in one entry): each shown, none drawn. */
+	spellings: string[];
+	/** An inflected match's stressed spellings, each with the forms it is (the lookup's `stressed`). */
+	forms: { text: string; reason: string }[];
+}
+
+/**
+ * popupStress: the stress of a result in a language whose reading is written in the word (Russian stress, #719);
+ * null in any other. A stressed form that does not spell the matched text is left out.
+ */
+export function popupStress(
+	r: Pick<LookupResult, 'term' | 'readings' | 'matched' | 'stressed'>,
+	lang: string
+): PopupStress | null {
+	if (!hasInWordReadings(lang)) return null;
+	const all = stressedSpellings(r.term, r.readings);
+	return {
+		head: all.length === 1 ? all[0] : null,
+		spellings: all.length > 1 ? all : [],
+		forms: (r.stressed ?? []).filter((f) => stressedVowels(r.matched, f.text) !== null)
+	};
 }
 
 // SEARCH_ONLY is JMdict's sK flag: a form kept for searching, never shown.
@@ -108,7 +146,7 @@ function correctedKeyOf(corrected: Sense['corrected']): PopupSense['correctedKey
 
 /**
  * shownSenses are the senses with something to show, in display order: dictionary by dictionary in the order given
- * (the person's, #503; a short meaning sits where its dictionary is), slang and vulgar units last.
+ * (the person's, #503; a short meaning sits where its dictionary is), vulgar and derogatory units last (slang keeps its place, #789).
  */
 export function shownSenses(r: LookupResult): PopupSense[] {
 	return unitsOf(r.senses).map((u, i, all) => {
@@ -155,8 +193,8 @@ export function dictionaryLabelShown(shown: readonly PopupSense[], index: number
 
 /**
  * senseChips are a sense's part-of-speech and other tags; "usually kana"
- * shows per entry, the slang, vulgar and derogatory tags as the unit's
- * mark chip, and reading tags (`reading:hē`), antonym tags (`ant:暑い`, the word map's) and the short tag (#373) not at all.
+ * shows per entry, the vulgar, derogatory and slang tags as the unit's
+ * mark chip, and reading tags (`reading:hē`), antonym tags (`ant:暑い`, the word map's) the short tag (#373) and the labelled tag (#799) not at all.
  */
 export function senseChips(s: Sense): string[] {
 	return [
@@ -165,6 +203,7 @@ export function senseChips(s: Sense): string[] {
 			(t) =>
 				t !== 'uk' &&
 				t !== TAG_SHORT &&
+				t !== TAG_LABELLED &&
 				!MARK_TAGS.includes(t) &&
 				!t.startsWith(TAG_READING) &&
 				!t.startsWith(TAG_ANTONYM)

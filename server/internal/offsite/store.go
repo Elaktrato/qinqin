@@ -28,6 +28,8 @@ const (
 // SecretState is what a reader may learn about the stored credential.
 type SecretState string
 
+// The credential is set and opens, absent, or sealed with another
+// QINQIN_SECRET.
 const (
 	SecretSet           SecretState = "set"
 	SecretNone          SecretState = "none"
@@ -96,6 +98,7 @@ type Input struct {
 // FieldError is a validation failure; Code is the API's error code.
 type FieldError struct{ Code string }
 
+// Error is "offsite: " and the code.
 func (e *FieldError) Error() string { return "offsite: " + e.Code }
 
 func field(code string) error { return &FieldError{Code: code} }
@@ -361,13 +364,28 @@ func (s *Store) Save(ctx context.Context, in Input, by int64) (Settings, error) 
 			s3_access_key=excluded.s3_access_key, webdav_url=excluded.webdav_url, webdav_username=excluded.webdav_username,
 			secret_ct=excluded.secret_ct, secret_nonce=excluded.secret_nonce, secret_fp=excluded.secret_fp, frequency=excluded.frequency,
 			weekday=excluded.weekday, at_time=excluded.at_time, time_zone=excluded.time_zone, keep=excluded.keep,
-			updated_at=excluded.updated_at, updated_by=excluded.updated_by`,
+			updated_at=excluded.updated_at, updated_by=excluded.updated_by, paused_by_restore=0`,
 		cfg.Enabled, cfg.Target, cfg.S3.Endpoint, cfg.S3.Region, cfg.S3.Bucket, cfg.S3.Prefix, cfg.S3.PathStyle, cfg.S3.AccessKey,
 		cfg.WebDAV.URL, cfg.WebDAV.Username, nullBytes(ct), nullBytes(nc), fp, cfg.Frequency, cfg.Weekday, cfg.Time, cfg.TimeZone, cfg.Keep, now, who)
 	if err != nil {
 		return Settings{}, fmt.Errorf("offsite: save settings: %w", err)
 	}
 	return s.Load(ctx)
+}
+
+// PausedByRestore reports whether this server runs from a server backup
+// whose snapshot paused scheduled off-site backups (#579) and no admin has
+// saved the settings since.
+func (s *Store) PausedByRestore(ctx context.Context) (bool, error) {
+	var p int
+	err := s.DB.QueryRowContext(ctx, `SELECT paused_by_restore FROM offsite_backup_settings WHERE id = 1`).Scan(&p)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, nil
+	}
+	if err != nil {
+		return false, fmt.Errorf("offsite: load settings: %w", err)
+	}
+	return p == 1, nil
 }
 
 // SetKey stores a new backup key (a row with the defaults, disabled, is
