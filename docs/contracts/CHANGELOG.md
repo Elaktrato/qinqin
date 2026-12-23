@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks, the course and the Reader (contract 270)
+## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks, the course and the Reader (contract 272)
 
 - **The Reader and the add-on read Spanish** (#207, Spanish plan S8): `languages/profiles.json`, `es`: `wordCounts`
   true (word counts, word states, the Words tab and the Reader's upload language, through `es-forms`) and `clitics`
@@ -34,6 +34,24 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **A bundled deck pack, `es-decks`** (#207): eight theme decks of the Spanish of Spain in the `decks-json` format of
   `deck-packs/`, each word an `es-words` entry key with its `form` and no `reading`, as `pt-decks` has them; the Spain
   and Latin America deck in pairs. No change to the routes or the format.
+
+## Lithuanian tables and forms (contract 271)
+
+- **`inflection/tables.json`** (version 4, #206): declension rows `locative` and `vocative` (after `prepositional`,
+  before `short`), columns `masculine-plural` and `feminine-plural` (a Lithuanian adjective, after `plural`) and the
+  tense `past-frequentative` (after `past`); three Lithuanian cases. The two cases that showed an unknown case with
+  `vocative` now use `ablative`.
+- **`lemma/forms.json`** labels: `freq` is "past frequentative"; `loc2` "locative" as before (a Lithuanian locative).
+- **Levels packs** (`levels.json`, #203): an entry `{"form", "reading", "key"}` may name its word by dictionary entry
+  key, tried first, as a deck pack's entry does (`deck-packs/README.md`); without a live word of that key the form and
+  reading resolve as before. `lt-levels` gives keys: Lithuanian words spelt alike fold to one plain reading.
+
+## Malay Starter words (contract 270)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `ms` (Malay, #210) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  written word. Two new histories cover it. The server's Starter sets gain `starter-ms` (158 words, each naming its
+  `enwiktionary-ms-en` or `ms-en-ai` entry by key).
 
 ## Korean Hanja, the Hangul keyboard: the profile's `hanja`, search by a word's Hanja, clusters in initial queries (contract 269)
 

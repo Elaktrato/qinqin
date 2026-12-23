@@ -18,6 +18,9 @@ describe('badgeScheme', () => {
 		expect(badgeScheme('My own list')).toBe('My own list');
 		expect(badgeScheme('  Jōyō  ')).toBe('Jōyō');
 		expect(badgeScheme('HSK mini (sample) list')).toBe('HSK mini (sample) list');
+		expect(badgeScheme('OpenRussian levels (not official ТРКИ levels)')).toBe(
+			'OpenRussian levels (not official ТРКИ levels)'
+		);
 	});
 });
 

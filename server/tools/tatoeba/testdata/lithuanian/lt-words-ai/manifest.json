@@ -1,0 +1,10 @@
+{
+  "id": "lt-words-ai",
+  "name": "Lithuanian words, AI-written (test fixture)",
+  "version": "fixture",
+  "type": "dictionary",
+  "language": "lt",
+  "license": "CC0 1.0",
+  "attribution": "qinqin test fixtures",
+  "format": "json"
+}

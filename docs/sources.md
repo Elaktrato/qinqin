@@ -346,7 +346,7 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json` and `starter-es.json`
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json` and `starter-es.json`
 (embedded in the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
 images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
@@ -354,19 +354,22 @@ gloss beside the English one; its 150 words come from the A1–A2 words of `ru-l
 of the installed meaning pack (`openrussian-en` or `openrussian-de`), not the list's gloss. The European Portuguese list
 (#748) names each word's `pt-words` entry by its key the same way, with an English and a German gloss; its 151 words
 are pt-PT words of `pt-levels` (A1–A2 but one), never a Brazilian word, and the card shows the meaning of
-`enwiktionary-pt-en` or `dewiktionary-pt-de` and the article the noun's `pt-words` grammar gives. The Spanish list (#207)
-names each word's `es-words` entry by its key the same way, with an English and a German gloss; its 151 words are words
+`enwiktionary-pt-en` or `dewiktionary-pt-de` and the article the noun's `pt-words` grammar gives. The Malay list (#210) names each word's `enwiktionary-ms-en`
+entry by its key (the word itself), with an English gloss only (no Malay pack has German meanings); its 158 words are
+everyday Malaysian words, with local ones (masjid, kelapa, nanas, tembikai, orang utan), and
+the card shows the meaning of `enwiktionary-ms-en` (four words, matahari, sup, tiket and sofa, of `ms-en-ai`). The Spanish list (#207)
+names each word's `es-words` entry by its key the same way as the Portuguese one, with an English and a German gloss; its 151 words are words
 of the Spanish of Spain (coche, zumo, móvil, ordenador, patata), never one `es-words` labels Latin American, and it
 reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-words` key); Spanish has no Starter mode
 yet. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748) and 151 (Spanish, #207) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210) and 151 (Spanish, #207) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator read every word, its dictionary entry
-and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, and two German
+and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Malay a teacher agent of Malaysian Malay, and two German
 reviewer agents the German glosses) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so. The Spanish list was chosen by one agent
 acting as a native-speaker teacher of the Spanish of Spain, then reviewed the same way (two teacher agents, one of them
@@ -719,8 +722,8 @@ from 說文解字 (the Xu Xuan edition) and clerical forms from 隸辨 and Han m
   check does not rely on it. A CC BY-SA drawing stays under its own licence, with its own notice, and is never
   relicensed.
 - **Attribution.** Each drawing is shown with its author (the attribution the file page asks for, its `Attribution`
-  field, as CC BY asks for credit in the manner the licensor specifies; else its Artist field; for a public-domain file
-  without either, "Ancient Chinese characters project contributors"), its licence (linked to the licence text, except public
+  field, as CC BY asks for credit in the manner the licensor specifies; else its Artist field, unless that is Commons'
+  "see the File history" placeholder; for a public-domain file without either, "Ancient Chinese characters project contributors"), its licence (linked to the licence text, except public
   domain) and a link to its
   Commons file page, whose history lists everyone who edited it. A CC BY or CC BY-SA file without an author is left
   out. The Sources page shows the pack's notice; `forms.tsv` records the credit of every drawing.
@@ -1392,6 +1395,55 @@ pinned.
 | Sejong corpus | restricted |
 | Kokoro (natural voice) | no Korean voice; the device voice (ko-KR) speaks |
 | Noto Sans KR / Noto Serif KR (SIL OFL 1.1) | licence fine, not needed now: every device ships a Korean font (owner answer Q8) |
+## Lithuanian (#206)
+
+Lithuanian as a study language with English and German meanings: the plan is
+`docs/superpowers/plans/2026-12-23-lithuanian-plan.md` (its survey: which sources are open, which are not). The two
+rules of the Russian packs apply: **one language pair per dictionary pack** and **shared data in language-only packs**
+(`lt-*`: headword, accent marks, part of speech, gender, tables, forms, frequency), which no meaning pack repeats; the
+meaning packs attach by the `lt-words` entry key (`<word>|<part of speech>`, `|2` for a second homograph). Every
+licence is read again from the source's own page when it is pinned (the `lithuanian-packs` workflow stops when
+Wiktionary's licence page names no CC BY-SA licence). Not used, their licences being unclear or closed: the VDU corpus
+and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accentuator, Apertium's Lithuanian data (GPL).
+
+| Pack | Kind (pin gloss) | Provides | License | Upstream |
+|---|---|---|---|---|
+| **Lithuanian words** (`lt-words`) | language-only (`-`) | One entry per word: headword, its accent marks as the reading of type `stress` (`docs/contracts/languages/accents.json`), part of speech, gender, the seven-case declension and the conjugation tables | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English Wiktionary (`kaikki.org/dictionary/Lithuanian/`) and German Wiktionary (`kaikki.org/dewiktionary/Litauisch/`) |
+| **Wiktionary, English meanings** (`enwiktionary-lt-en`) | lt→en (`-`) | The English meanings of the `lt-words` words, rude senses last and labelled | CC BY-SA 4.0 (English Wiktionary contributors) | kaikki.org, English Wiktionary |
+| **Wiktionary, German meanings** (`dewiktionary-lt-de`) | lt→de (`de`) | The German meanings German Wiktionary gives (about 1,200 words) | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org, German Wiktionary |
+| **Lithuanian word forms** (`lt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes, accented form) of the `lt-words` tables and the pages of inflected forms | CC BY-SA 4.0 (Wiktionary contributors) | same |
+| **Lithuanian word frequency (subtitles)** (`lt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/lt/lt_full.txt` at the commit `server/tools/lithuanianpacks/frequency-pin.json` names (README: "CC-by-sa-4.0 for content", read 2026-12-23) |
+
+| **Lithuanian words (AI-written)** (`lt-words-ai`) | language-only (`-`) | Frequent words Wiktionary lacks (na, ei, pamiršti) with part of speech and gender, no accents | CC BY-SA 4.0 (qinqin contributors; written by an AI model, Claude) | the AI's answers committed as `server/tools/lithuanianpacks/ai-gaps.jsonl.gz`, for the most frequent FrequencyWords forms no Wiktionary word explained (and a few it gives only to a wrong word: tiek, tarsi) |
+| **Lithuanian word forms (AI-written)** (`lt-forms-ai`) | language-only (`-`) | Frequent forms that lead to their word (pamiršau: pamiršti), no grammemes | CC BY-SA 4.0 (same) | same |
+| **AI Lithuanian–English meanings** (`lt-en-ai`) | lt→en (`-`) | The English meanings of the `lt-words-ai` words | CC BY-SA 4.0 (same) | same |
+| **AI Lithuanian–German meanings** (`lt-de-ai`) | lt→de (`de`) | The German meanings of the `lt-words-ai` words and of the `lt-words` words German Wiktionary gives none, the latter written from English Wiktionary's meanings (hence CC BY-SA) | CC BY-SA 4.0 (same; English Wiktionary contributors) | `ai-gaps.jsonl.gz` and `ai-de.jsonl.gz` beside the tool |
+| **Tatoeba sentences, English** (`lt-sentences-tatoeba-en`) | sentences, en (`-`) | Lithuanian sentences with an English translation, filed under the `lt-words` (and `lt-words-ai`) entries | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`lit`, `eng`, `lit-eng_links`), the export's tags, user languages and reviews |
+| **Tatoeba sentences, German** (`lt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`lit`, `deu`, `lit-deu_links`) |
+| **Lithuanian levels, estimated** (`lt-levels`, bundled) | levels (bundled, not pinned) | Estimated A1–B2 word levels, labelled "not official": 4,728 dictionary words (4,738 entries) placed by hand (with their accent marks where the dictionary gives them) in four levels, each level in `lt-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `lt-frequency`; the placements qinqin's own, compatible) | the placements `server/tools/lithuanianpacks/levels-placements.tsv`, `lt-frequency` |
+
+The AI-written packs are kept apart from Wiktionary's (a choice of 2026-12-23), each labelled AI-written in its name
+and notice, so a server can leave them out. Nobody has checked their lines one by one. The first nine are built by
+`server/tools/lithuanianpacks` (the `lithuanian-packs` workflow) and are not pinned yet.
+
+The two sentence packs are built by `server/tools/tatoeba lithuanian` in the same workflow, after `lt-forms`, as the
+Russian ones are (above): the same licence check of Tatoeba's downloads page on the day of the download, the shared
+filter of `rules.json`, only sentences every word of which `lt-forms`, `lt-forms-ai` or a headword knows; each word
+filed under its entry, a group carrying the entry's accented form as its reading; a word that leads to several lemmas,
+or a lemma with several entries of its part of speech (*antis*), is not filed. `skip-lt.tsv` beside the tool holds the
+sentences a teacher review leaves out (round 1 of 2026-12-23: 612 lines, `server/tools/tatoeba/REVIEW-lt.md`). A server that leaves
+the AI packs out still imports the sentence packs; the groups filed under AI-written words are usually skipped. Neither sentence pack
+is pinned yet.
+
+**Levels (`lt-levels`, #203).** No openly licensed Lithuanian CEFR word list was found (the VDU learner corpus and its
+CEFR database name no licence that allows reuse). So, as `de-levels` does for German, the levels are qinqin's own
+estimate: agents acting as native-speaker teachers of Lithuanian placed the about 7,200 dictionary words `lt-frequency`
+ranks (A1, A2, B1, B2, above B2, or not a card), then two review rounds evened out each level and added set phrases the
+subtitle list ranks low. `server/tools/lithuanianpacks/REVIEW-levels.md` records the rounds. `go run
+./tools/lithuanianpacks levels` checks every placed entry key, word and accented spelling against `lt-words` and
+`lt-words-ai` and orders each level by `lt-frequency`; each entry carries its key, so of two words spelt alike only the
+placed one gets the level. The pack is bundled (about 330 KB): its words are the placements, its order a ranking of a
+CC BY-SA list, hence CC BY-SA 4.0. Its words reach a server only with `lt-words` and `lt-words-ai` installed.
 
 ## Spanish (#207)
 
@@ -2616,8 +2668,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,353 (zh 1,935, ja 1,230, ru 88, pt 100) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,428 (zh 514, ja 1,801, ru 62, pt 51) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,464 (zh 1,935, ja 1,230, ru 88, pt 100, ms 111) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,475 (zh 514, ja 1,801, ru 62, pt 51, ms 47) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -2646,7 +2698,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   **Russian** (#724) has only hand-made rows: the 150 Starter words, each mapped by its `ru-words` key
   (`ко́шка|noun`) in `manual.tsv` (88 OpenMoji, 62 Mulberry), every picture looked at and reviewed with the set by
   teacher agents; the matcher does not run for Russian (`ru-words` is a remote pack, not repository data). **European Portuguese**
-  (#748) likewise: the 151 Starter words by their `pt-words` key (`gato|noun`), 100 OpenMoji and 51 Mulberry rows.
+  (#748) likewise: the 151 Starter words by their `pt-words` key (`gato|noun`), 100 OpenMoji and 51 Mulberry rows. **Malay** (#210) likewise: the 158 Starter words by their
+  `enwiktionary-ms-en` key (`kucing`), 111 OpenMoji and 47 Mulberry rows.
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are

@@ -364,7 +364,7 @@ func cutBytes(s string, limit int) string {
 
 // anonymous is the credit of a public-domain drawing whose page names no
 // author: the project that made it.
-const anonymous = "Ancient Chinese characters project contributors"
+const anonymous = glyphforms.Anonymous
 
 // author is the credit of a file: the attribution its page asks for (the
 // Attribution field: CC BY asks for credit "in the manner specified"), else
@@ -372,6 +372,10 @@ const anonymous = "Ancient Chinese characters project contributors"
 // without either has none (left out).
 func author(attribution, artist, licence string) string {
 	for _, credit := range []string{attribution, artist} {
+		// Commons' "see the File history section below" placeholder names nobody.
+		if glyphforms.IsBoilerplate(credit) {
+			continue
+		}
 		if credit = cutBytes(credit, maxAuthor); credit != "" {
 			return credit
 		}

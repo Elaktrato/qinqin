@@ -11,6 +11,7 @@
 	// future (бу́ду + infinitive, which the tables do not hold), both with the word's own forms (R2's teacher review). A
 	// Portuguese verb's vós rows are folded as archaic or regional until asked for (#745); a Spanish verb's tables (#207)
 	// keep vosotros, which Spain teaches, and name their tenses as Spain's grammar does.
+	import { colourOfCase } from '#lib/aids/cases.ts';
 	import { useVisualAids } from '#lib/aids/useAids.ts';
 	import StressedText from '#lib/components/StressedText.svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -72,7 +73,7 @@
 	const foldedPronoun = $derived(folded.map((p) => pronouns[p] ?? '').join(', '));
 	const view = useVisualAids();
 	const caseColor = (c: Case): string | undefined =>
-		view.aids.caseColors ? (view.caseColors?.[c] ?? undefined) : undefined;
+		view.aids.caseColors ? colourOfCase(view.caseColors, c) : undefined;
 
 	// Literal keys (the catalogue lint): one label per case, number and tense.
 	const CASE_LABEL: Record<Case, () => string> = {
@@ -83,6 +84,8 @@
 		accusative: () => t('entry.inflection.case.accusative'),
 		instrumental: () => t('entry.inflection.case.instrumental'),
 		prepositional: () => t('entry.inflection.case.prepositional'),
+		locative: () => t('entry.inflection.case.locative'),
+		vocative: () => t('entry.inflection.case.vocative'),
 		short: () => t('entry.inflection.case.short')
 	};
 	const NUMBER_LABEL: Record<GrammaticalNumber, () => string> = {
@@ -90,12 +93,15 @@
 		masculine: () => t('entry.inflection.gender.masculine'),
 		feminine: () => t('entry.inflection.gender.feminine'),
 		neuter: () => t('entry.inflection.gender.neuter'),
-		plural: () => t('entry.inflection.number.plural')
+		plural: () => t('entry.inflection.number.plural'),
+		'masculine-plural': () => t('entry.inflection.number.masculinePlural'),
+		'feminine-plural': () => t('entry.inflection.number.femininePlural')
 	};
 	const TENSE_LABEL: Record<Tense, () => string> = {
 		present: () => t('entry.inflection.tense.present'),
 		future: () => t('entry.inflection.tense.future'),
 		past: () => t('entry.inflection.tense.past'),
+		'past-frequentative': () => t('entry.inflection.tense.pastFrequentative'),
 		perfect: () => t('entry.inflection.tense.perfect'),
 		'subjunctive-ii': () => t('entry.inflection.tense.subjunctive'),
 		preterite: () => t('entry.inflection.tense.preterite'),

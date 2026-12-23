@@ -1,0 +1,10 @@
+{
+  "id": "lt-forms-ai",
+  "name": "Lithuanian word forms, AI-written (test fixture)",
+  "version": "fixture",
+  "type": "lemma-forms",
+  "language": "lt",
+  "license": "CC0 1.0",
+  "attribution": "qinqin test fixtures",
+  "format": "forms-tsv"
+}

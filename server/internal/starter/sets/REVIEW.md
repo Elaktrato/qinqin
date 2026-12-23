@@ -384,6 +384,25 @@ guarda-chuva.
 ler (a plain reading picture), paragem (a bus-pictogram stop sign), comer (a person eating), noite and manhã (pictures
 that do not read as sunset), prato (a flat plate).
 
+## Malay (#210, 2026-12-23)
+
+`starter-ms.json`: 158 everyday words of Standard Malay of Malaysia, each named by its `enwiktionary-ms-en` key (the
+word itself; four, matahari, sup, tiket and sofa, resolve to `ms-en-ai`), with an English review gloss and no German
+one (no Malay pack has German meanings). The pictures reuse the Portuguese set's concepts for the same meanings; the
+seasons, snow, the tram, the metro, cheese and church were left out as not everyday in Malaysia, and local words with
+OpenMoji pictures were added (masjid, kelapa, mangga, cili, gajah, monyet, harimau, nanas, tembikai, teksi, pulau).
+
+**Review.** One agent acting as a teacher of Malaysian Malay (DBP usage) read every word, gloss and picture. Applied:
+abang "older brother" and kakak "older sister" (not "brother", "sister"); ayam "chicken" (not "hen"); baju "top
+(clothing)"; bandar "town, city"; kaki "foot, leg"; oren with an orange-fruit picture (OpenMoji 1F34A, so it does not
+read as the colour); added nyamuk, cicak, ketam, udang, jagung, mi, penyu, kampung and orang utan. sifar, not kosong,
+for zero (kosong's first meaning is "empty"). Kept: bapa (ayah is the home word; bapa the standard one), datuk (also
+a title; atuk/tok at home), the bare roots dengar and tulis beside berenang (all common as written), anjing.
+
+**Meanings.** The card shows the meaning pack's first meaning: buku, bintang, teh, surat and others led with a rare
+meaning in Wiktionary's order; `server/tools/malaypacks/sense-first.tsv` (REVIEW-senses.md there) puts the everyday one
+first in the pack build. lelaki and perempuan lead with "male", "female" (fine for man, woman).
+
 ## Spanish (#207)
 
 `starter-es.json` (151 words) was chosen for qinqin by an agent acting as a native-speaker teacher of the Spanish of

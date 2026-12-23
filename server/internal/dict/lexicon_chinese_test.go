@@ -555,3 +555,30 @@ func TestLexiconReimportUpdatesChangedDictionaryRow(t *testing.T) {
 		t.Errorf("re-import after uninstall: deleted_at = %v, %v; want revived", deleted, err)
 	}
 }
+
+// A character's everyday reading and meaning come first, whatever the file order: CC-CEDICT lists 上's "used in 上聲"
+// line (shǎng) before shàng "up" and 中's proper-noun line (Zhong1 "(bound form) China") before zhōng "middle", and a
+// course or search hit shows the first reading and meaning. A reading with only minor lines (shǎng) goes last.
+func TestLexiconCedictEverydayLinesFirst(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	importLexiconPack(t, sqlDB, cedictLexPack(t, `上 上 [shang3] /used in 上聲|上声[shang3 sheng1]/
+上 上 [shang4] /(bound form) up; upper; above/to climb/
+中 中 [Zhong1] /(bound form) China; Chinese/surname Zhong/
+中 中 [zhong1] /within; among; in/middle; center/
+中 中 [zhong4] /to hit (a target)/
+`))
+	shang := lexByKey(t, sqlDB, "zh", "character", "上")
+	if got := readingList(shang); len(got) < 2 || got[0] != "pinyin|shàng|shang" || got[1] != "pinyin|shǎng|shang" {
+		t.Errorf("上 readings = %v, want shàng first, then shǎng", got)
+	}
+	if got, want := senseGlosses(t, sqlDB, shang), []string{"cedict-lex: (bound form) up; upper; above/to climb", "cedict-lex: used in 上聲|上声[shang3 sheng1]"}; !reflect.DeepEqual(got, want) {
+		t.Errorf("上 senses = %v, want %v", got, want)
+	}
+	zhong := lexByKey(t, sqlDB, "zh", "character", "中")
+	if got := readingList(zhong); len(got) == 0 || got[0] != "pinyin|zhōng|zhong" {
+		t.Errorf("中 readings = %v, want zhōng first", got)
+	}
+	if got := senseGlosses(t, sqlDB, zhong); len(got) != 3 || got[0] != "cedict-lex: within; among; in/middle; center" || got[2] != "cedict-lex: (bound form) China; Chinese/surname Zhong" {
+		t.Errorf("中 senses = %v, want middle first and the proper noun last", got)
+	}
+}

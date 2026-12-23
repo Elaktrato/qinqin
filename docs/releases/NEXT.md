@@ -5,7 +5,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
-(nothing yet)
+- Chinese characters take their everyday reading first only once the Chinese dictionary is imported again:
+  reinstall CC-CEDICT under Packs (or run `qinqin seed`) after the update.
 
 ## New
 
@@ -28,6 +29,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Lithuanian, first step** (#206): the language itself. A Lithuanian word's accented spelling (vaĩkas, rankà) is
   drawn in the word, search and typed answers ignore the accents, and search finds a word typed without the Lithuanian
   letters (zmogus finds žmogus). Lithuania's flag marks Lithuanian workspaces. The dictionaries follow.
+- **Lithuanian dictionaries** (#206): `server/tools/lithuanianpacks` and the `lithuanian-packs` workflow build the
+  Lithuanian words with their accent marks, gender and tables (lt-words, about 7,500 words), their English and German
+  meanings from Wiktionary, the form index that leads vaiko to vaikas and ėjo to eiti (lt-forms) and the subtitle
+  frequency ranks (lt-frequency), and, kept apart and labelled AI-written, about 1,700 frequent words Wiktionary lacks
+  with English and German meanings and German meanings for 5,600 Wiktionary words (lt-words-ai, lt-forms-ai, lt-en-ai,
+  lt-de-ai), and Tatoeba's Lithuanian example sentences with English or German translations, filed under the words
+  (lt-sentences-tatoeba-en, lt-sentences-tatoeba-de). A word page shows the Lithuanian tables: seven cases (the locative and the vocative
+  are new rows), an adjective's genders in the singular and the plural, and the past frequentative (eidavau). The zips
+  are uploaded and pinned in a later step. Estimated levels (#203, lt-levels, "not official") give a Lithuanian
+  workspace ≈ A1 to ≈ B2 level decks: 4,728 words placed by agents acting as teachers of Lithuanian.
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds
   niño, after the words written exactly as typed (`ano` shows ano first, then año), on the server and in the offline
   dictionary. Typed answers on cards accept a missing accent with a correction unless it spells another word (ano for
@@ -57,6 +68,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   28 at ≈ B1, each with example sentences, gap and word-order exercises. Latin American forms are named as such, never
   taught as the norm; the levels are estimates. Written by an AI model and reviewed by AI agents acting as native
   teachers; no person has reviewed them yet.
+- **Starter words for Malay.** A Malay workspace gets the Starter set: 158 everyday Malaysian words with pictures
+  (kucing, nasi, masjid, kelapa, orang utan...), each shown first with its picture, then with the picture as a hint,
+  then as a normal card. Chosen for qinqin and reviewed by an agent acting as a teacher of Malaysian Malay.
 - **Spanish word page and drills (#207).** A Spanish word's page names its gender, plural and feminine, labels words
   and spellings of Latin America and old spellings with the word of Spain linked, and shows verb tables with
   vosotros and Spain's names of the tenses; its IPA shows on cards with the answer (Settings → Reading aids → IPA on
@@ -131,3 +145,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
   tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
   Administrators can upload exam packs like other packs. Once Practice exams has been opened online, every level also starts offline.
+
+## Fixes
+
+- **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning
+  first (the course taught 上 as shǎng and 中 as "(bound form) China"; now shàng "up" and zhōng "middle"); the
+  character origins credit the Ancient Chinese characters project instead of a Wikimedia Commons placeholder sentence;
+  the end of a lesson and the roadmap name the unit of the lesson they continue to ("Hello! · Reading") unless the
+  lesson has its own title; a grammar lesson's title keeps its case (its IPA no longer turns into capitals); the Read place shows the **Graded** tile only in a language with graded
+  readers (Chinese and Japanese); level badges keep a long note in parentheses ("OpenRussian levels (not official ТРКИ
+  levels)"); Setup lists the server's languages by name and opens another device on the language picked; and the
+  skip link no longer leaves a grey smudge in the top-left corner.
