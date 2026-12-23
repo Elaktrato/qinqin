@@ -1,0 +1,1391 @@
+[
+	{
+		"id": "n5-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "わたし（　　）山田です。どうぞ よろしく おねがいします。",
+		"choices": [
+			"を",
+			"に",
+			"は",
+			"で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "は marks the topic: in a self-introduction, わたしは 山田です says who you are. を marks an object and に and で mark a time, place or means; none of them can stand before です like this.",
+			"ja": "「は」は話題を示し、自己紹介では「わたしは山田です」と言う。「を」は目的語、「に」「で」は時間・場所・手段などを表すので、「です」の文の主語には使えない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-wa-ga"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "えんぴつは ありますが、ペン（　　）ありません。",
+		"choices": [
+			"は",
+			"も",
+			"を",
+			"で"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "は also contrasts two things: there are pencils, but as for pens, there are none. も (also) does not fit after ありますが, because the first part says the pencils are there. を and で cannot mark the thing that あります refers to.",
+			"ja": "「は」は二つのものを比べるときにも使う。「えんぴつはあるが、ペンはない」という対比になる。前半で「ある」と言っているので「も」は合わない。「ある・ない」の対象に「を」「で」は使えない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-wa-ga"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "だれ（　　）この ケーキを つくりましたか。",
+		"choices": [
+			"が",
+			"は",
+			"を",
+			"に"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A question word that is the subject takes が: だれが つくりましたか, who made it. A question word never takes は, so だれは is wrong. を and に would make だれ the object or the receiver, but the cake is already the object.",
+			"ja": "主語になる疑問詞には「が」を使い、「だれが作りましたか」と言う。疑問詞に「は」は付かない。目的語はもう「ケーキを」があるので「を」は入らず、「に」も合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-wa-ga"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "父は りょうり（　　）上手です。",
+		"choices": [
+			"を",
+			"が",
+			"に",
+			"で"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "上手 (good at) marks what one is good at with が: りょうりが上手です, he is good at cooking. 上手 is a な-adjective, not a verb, so it does not take an object with を. に and で do not go with 上手 here.",
+			"ja": "「上手」は得意なことを「が」で示し、「料理が上手です」と言う。「上手」は動詞ではなくな形容詞なので、「を」は使わない。「に」「で」もこの形では使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ga-suki"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "まいばん テレビ（　　）見ます。",
+		"choices": [
+			"が",
+			"に",
+			"を",
+			"へ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "を marks the object of a verb: テレビを見ます, I watch TV. が would make the TV the one who watches. に and へ mark a goal or direction, not the thing that is watched.",
+			"ja": "「を」は動詞の目的語を示し、「テレビを見ます」と言う。「が」ではテレビが見る人になってしまう。「に」「へ」は行き先や方向を表すので、見るものには使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-wo"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "毎あさ 八時に うち（　　）出ます。",
+		"choices": [
+			"で",
+			"に",
+			"へ",
+			"を"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "出る takes を for the place one leaves: うちを出ます, I leave home. に and へ would mark where one goes to, which does not fit leaving home. で marks where an action happens, not the place left.",
+			"ja": "「出る」は出発する場所を「を」で示し、「うちを出ます」と言う。「に」「へ」は行き先を表すので、うちから出る意味にならない。「で」は動作をする場所を表す。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あしたは 六時（　　）おきます。",
+		"choices": [
+			"で",
+			"に",
+			"を",
+			"が"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A clock time takes に: 六時におきます, I get up at six. で does not mark a time like this, を marks an object, and が would make six o'clock the one who gets up.",
+			"ja": "時刻には「に」を付け、「六時に起きます」と言う。「で」は時刻には使わず、「を」は目的語、「が」では六時が起きる人になってしまう。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ni-he"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "ねこは いすの 下（　　）います。",
+		"choices": [
+			"に",
+			"で",
+			"を",
+			"へ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With います and あります, the place where something is takes に: いすの下にいます, the cat is under the chair. で marks where an action happens, not where something simply is. を and へ do not go with います.",
+			"ja": "「いる・ある」の場所には「に」を使い、「いすの下にいます」と言う。「で」は動作をする場所に使うので、存在の場所には使わない。「を」「へ」も「います」とは使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ni-arimasu-position"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "としょかん（　　）しゅくだいを します。",
+		"choices": [
+			"に",
+			"を",
+			"で",
+			"へ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "で marks the place where an action is done: としょかんでしゅくだいをします, I do my homework at the library. に marks where something is or where one goes, not where an action happens. を is already used for しゅくだい, and へ is a direction.",
+			"ja": "「で」は動作をする場所を示し、「図書館で宿題をします」と言う。「に」は存在の場所や行き先を表すので、動作の場所には使わない。目的語は「宿題を」で、「へ」は方向を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-de"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "わたしは 毎日 電車（　　）会社へ 行きます。",
+		"choices": [
+			"に",
+			"を",
+			"が",
+			"で"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "で marks the means: 電車で行きます, I go by train. 電車に is used with のります (get on), not with 行きます. を and が cannot mark how one travels, and わたしは already names who goes.",
+			"ja": "「で」は手段を示し、「電車で行きます」と言う。「電車に」は「乗ります」と一緒に使う形で、「行きます」には合わない。「を」「が」は手段を表さず、行く人は「わたしは」で示されている。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-de"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "なつ休みに 国（　　）かえります。",
+		"choices": [
+			"で",
+			"を",
+			"へ",
+			"が"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "へ marks the direction or goal of movement: 国へ帰ります, I go back to my country. で marks where an action happens, を would make the country an object, and が would make the country the one who goes back.",
+			"ja": "「へ」は移動の方向や行き先を示し、「国へ帰ります」と言う。「で」は動作の場所、「を」は目的語を表し、「が」では国が帰ることになってしまう。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ni-he"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "きのう 母（　　）デパートへ 行きました。",
+		"choices": [
+			"に",
+			"を",
+			"や",
+			"と"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "と marks the person you do something with: 母とデパートへ行きました, I went to the department store with my mother. に would make the mother a goal, and を an object. や lists nouns as examples and cannot mark a companion on its own.",
+			"ja": "「と」は一緒に何かをする相手を示し、「母とデパートへ行きました」と言う。「に」は行き先や相手、「を」は目的語を表す。「や」は例を並べる助詞で、一人で相手を示すことはできない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-to"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "わたしの かぞくは 父と 母（　　）わたしの 三人です。",
+		"choices": [
+			"や",
+			"と",
+			"も",
+			"の"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "と joins nouns into a complete list: 父と母とわたし, father, mother and me, the whole family of three. や lists only some examples, so it does not fit an exact count like 三人. も (also) and の (of) do not join the members of a list.",
+			"ja": "「と」は全部を並べるときに使う。「三人です」と全部を数えているので、例の一部を並べる「や」は合わない。「も」「の」では名詞を並べることができない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-to"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "かばんの 中に ノート（　　）ペンなどが あります。",
+		"choices": [
+			"や",
+			"を",
+			"で",
+			"へ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "や lists some examples, and it often goes with など (and so on): ノートやペンなど, notebooks, pens and other things. を marks an object, which あります does not take. で and へ cannot join two nouns.",
+			"ja": "「や」はいくつかの例を並べ、「など」とよく一緒に使う。「ノートやペンなど」で、ほかにもあることを表す。「あります」に「を」は使わず、「で」「へ」は名詞を並べられない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "父は 先生です。あに（　　）先生です。",
+		"choices": [
+			"や",
+			"を",
+			"も",
+			"で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "も means also: the father is a teacher, and the older brother is a teacher too. や lists nouns and needs a second noun after it. を and で cannot mark the subject of a です sentence.",
+			"ja": "「も」は「同じように」という意味で、父も兄も先生だということになる。「や」は名詞を並べる助詞で、後に別の名詞が必要。「を」「で」は「です」の文の主語には使えない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-mo"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "きのうは 何（　　）食べませんでした。",
+		"choices": [
+			"を",
+			"が",
+			"に",
+			"も"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "A question word with も and a negative verb means nothing at all: 何も食べませんでした, I did not eat anything. 何を would make a question and needs か at the end. 何が and 何に do not fit 食べる here.",
+			"ja": "疑問詞に「も」と否定の形を付けると、「全然ない」という意味になる。「何も食べませんでした」で、何一つ食べなかったことを表す。「何を」は質問の形で、文の終わりに「か」が必要。「が」「に」は合わない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "ぎんこうは 九時（　　）三時までです。",
+		"choices": [
+			"から",
+			"に",
+			"で",
+			"を"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "から marks a starting point and まで an end point: 九時から三時まで, from nine to three. に marks a point in time, but with まで later in the sentence a starting point is needed. で and を cannot mark a time like this.",
+			"ja": "「から」は始まり、「まで」は終わりを示し、「九時から三時まで」と言う。後に「まで」があるので、始まりの「から」が必要。「に」は時の一点、「で」「を」は時刻のこの形には使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-kara-made"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "パーティーは 六時から 九時（　　）です。",
+		"choices": [
+			"に",
+			"まで",
+			"へ",
+			"を"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "まで marks the end of a period: 六時から九時まで, from six until nine. に marks a point in time and cannot answer から like this. へ is a direction and を marks an object.",
+			"ja": "「まで」は時間の終わりを示し、「六時から九時まで」と言う。「から」と組むのは「まで」で、時の一点を表す「に」は合わない。「へ」は方向、「を」は目的語を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-kara-made"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "うちから 駅（　　）あるいて 十分です。",
+		"choices": [
+			"まで",
+			"を",
+			"が",
+			"で"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "まで also marks the end point of a distance: うちから駅まで, from my home to the station. を would make the station a place one walks through, が a subject, and で the place of an action; none of them answers うちから.",
+			"ja": "「まで」は距離の終わりも表し、「うちから駅まで」と言う。「を」は通る場所、「が」は主語、「で」は動作の場所を表すので、「うちから」と組むことができない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-kara-made"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "これは 先生（　　）本です。",
+		"choices": [
+			"が",
+			"の",
+			"を",
+			"に"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "の links two nouns and here shows whose it is: 先生の本, the teacher's book. が, を and に are particles for a verb or adjective and cannot join two nouns.",
+			"ja": "「の」は名詞と名詞をつなぎ、ここではだれのものかを表す。「先生の本」と言う。「が」「を」「に」は動詞や形容詞と使う助詞で、名詞と名詞をつなげない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-no"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この かさは だれ（　　）ですか。",
+		"choices": [
+			"が",
+			"を",
+			"で",
+			"の"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "の after a person can stand for a thing that belongs to them: だれのですか, whose is it? が and を cannot come before です. で cannot follow だれ here either.",
+			"ja": "人の後の「の」は、その人のものを表すことができる。「だれのですか」で「だれのかさですか」という意味になる。「が」「を」は「です」の前に来ない。「で」もここでは使えない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "バスは 電車（　　）おそいです。",
+		"choices": [
+			"から",
+			"まで",
+			"より",
+			"で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "より marks what something is compared with: 電車よりおそい, slower than the train. から and まで mark a start and an end. で would mean by train, which does not fit a comparison.",
+			"ja": "「より」は比べる相手を示し、「電車よりおそい」と言う。「から」「まで」は始まりと終わりを表す。「で」は手段を表すので、比べる文には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-yori-nohouga"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：これは 何です（　　）。\nB：じしょです。",
+		"choices": [
+			"ね",
+			"よ",
+			"を",
+			"か"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "か at the end of a sentence makes a question, and 何 asks what something is: 何ですか. ね and よ cannot end a sentence that asks with 何. を marks an object and cannot follow です.",
+			"ja": "文の終わりの「か」は質問を作り、「何ですか」と言う。「何」を使った質問に「ね」「よ」は付かない。「を」は目的語を表す助詞で、「です」の後には来ない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ka-question-words"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あれ？ つくえの 上に 何（　　）ありますよ。",
+		"choices": [
+			"も",
+			"を",
+			"で",
+			"か"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "A question word with か means something: 何かあります, there is something. 何も goes with a negative verb, so it does not fit あります. を does not go with あります, and で does not fit either.",
+			"ja": "疑問詞に「か」を付けると、「はっきり分からないもの」という意味になる。「何かあります」と言う。「何も」は否定の形と使うので「あります」には合わない。「を」「で」も「あります」と使わない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あついですね。つめたい ジュースが（　　）です。",
+		"choices": [
+			"飲みたく",
+			"飲む",
+			"飲みたい",
+			"飲んで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "たい after the ます stem says what one wants to do: 飲みたいです, I want to drink. 飲みたく is the form before ない or なる, not before です. 飲むです and 飲んでです are not correct forms.",
+			"ja": "動詞のます形に「たい」を付けると、したいことを表す。「飲みたいです」と言う。「飲みたく」は「ない」や「なる」の前の形。「飲むです」「飲んでです」という形はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-tai"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "おなかが いっぱいです。もう 何も（　　）。",
+		"choices": [
+			"食べたくないです",
+			"食べたいです",
+			"食べたかったです",
+			"食べましょう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "何も needs a negative verb, and the negative of たい is たくない: 食べたくないです, I do not want to eat anything. 食べたいです and 食べたかったです are not negative, and 食べましょう invites someone to eat, which does not fit a full stomach.",
+			"ja": "「何も」の後には否定の形が来る。「たい」の否定は「たくない」で、「食べたくないです」となる。「食べたいです」「食べたかったです」は否定ではなく、「食べましょう」は誘う言い方なので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-tai"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：いっしょに かえりませんか。\nB：ええ、（　　）。",
+		"choices": [
+			"かえりませんか",
+			"かえりましょう",
+			"かえりませんでした",
+			"かえってください"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ましょう accepts an invitation and suggests doing it together: ええ、帰りましょう, yes, let's go home. 帰りませんか only repeats the invitation, and 帰りませんでした talks about the past. 帰ってください asks the other person to go home alone.",
+			"ja": "「ましょう」は誘いに答えて、一緒にしようと言う形。「ええ、帰りましょう」となる。「帰りませんか」は同じ誘いをくり返すだけで、「帰りませんでした」は過去のこと。「帰ってください」は相手だけに頼む言い方。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-mashou"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "おもい にもつですね。わたしが（　　）。",
+		"choices": [
+			"もちませんか",
+			"もちましたか",
+			"もってください",
+			"もちましょうか"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ましょうか offers to do something for someone: わたしがもちましょうか, shall I carry it? もちませんか invites the listener to carry it, which does not fit わたしが. もちましたか asks about the past, and もってください asks the listener to carry it.",
+			"ja": "「ましょうか」は相手のために何かをしようと申し出る形。「わたしが持ちましょうか」と言う。「持ちませんか」は相手を誘う形で「わたしが」と合わない。「持ちましたか」は過去の質問、「持ってください」は相手に頼む形。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-mashou"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あした いっしょに えいがを（　　）。",
+		"choices": [
+			"見ませんでしたか",
+			"見ませんでした",
+			"見ませんか",
+			"見ていました"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ませんか politely invites someone to do something: いっしょに見ませんか, would you like to watch a film together? The other three are past forms, and あした (tomorrow) needs a non-past form.",
+			"ja": "「ませんか」は相手をていねいに誘う形で、「一緒に見ませんか」と言う。ほかの三つは過去の形なので、「あした」とは使えない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-mashou"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "すみません、駅へ 行く 道を（　　）。",
+		"choices": [
+			"おしえてください",
+			"おしえましょう",
+			"おしえたいです",
+			"おしえています"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "てください politely asks someone to do something: 駅へ行く道をおしえてください, please tell me the way to the station. おしえましょう offers or suggests teaching, and おしえたいです says the speaker wants to teach, but すみません here opens a request. おしえています describes what someone is doing.",
+			"ja": "「てください」はていねいに頼む形で、「駅へ行く道を教えてください」と言う。「すみません」と言って頼んでいるので、自分が教えるという「教えましょう」「教えたいです」は合わない。「教えています」は今していることを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-tekudasai"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "ここは としょかんです。大きい こえで（　　）ください。",
+		"choices": [
+			"話して",
+			"話さなくて",
+			"話さないで",
+			"話しないで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ないでください asks someone not to do something: 話さないでください, please do not talk. In a library you do not ask people to talk loudly, so 話してください is wrong. 話さなくて does not go before ください, and 話しないで is not a correct form of 話す.",
+			"ja": "「ないでください」は「しないように」と頼む形で、「話さないでください」と言う。図書館なので、大きい声で「話してください」と頼むのはおかしい。「話さなくてください」「話しないでください」という形はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-naide"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：山田さんは どこですか。\nB：あそこで 本を（　　）よ。",
+		"choices": [
+			"読みましょう",
+			"読んでください",
+			"読んでいます",
+			"読みませんか"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ている says that an action is going on now: あそこで本を読んでいます, he is reading over there. 読みましょう and 読みませんか invite someone to read, and 読んでください asks someone to read; none of them tells where 山田さん is and what he is doing.",
+			"ja": "「ている」は今している動作を表し、「あそこで本を読んでいます」と言う。「読みましょう」「読みませんか」は誘う形、「読んでください」は頼む形で、山田さんが今何をしているかを伝えることができない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-teiru"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "わたしは 今 小さい アパートに（　　）。",
+		"choices": [
+			"すみます",
+			"すんでいます",
+			"すみましょう",
+			"すんでください"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "すむ (to live somewhere) uses ている for a state that continues: 今アパートにすんでいます, I live in a flat now. すみます would mean I will live there, which does not fit 今. すみましょう invites, and すんでください asks someone else.",
+			"ja": "「住む」は続いている状態を「ている」で表し、「今アパートに住んでいます」と言う。「住みます」はこれからのことになるので「今」と合わない。「住みましょう」は誘う形、「住んでください」は相手に頼む形。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-teiru"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "わたしは 一ど ふじさんに（　　）ことが あります。",
+		"choices": [
+			"のぼった",
+			"のぼる",
+			"のぼって",
+			"のぼり"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "たことがある says one has done something before: のぼったことがあります, I have climbed it. のぼることがある means one sometimes climbs, which does not fit 一ど (once). のぼって and のぼり cannot come before こと.",
+			"ja": "「たことがある」は前にした経験を表し、「登ったことがあります」と言う。「登ることがある」は「ときどきする」という意味なので、「一度」と合わない。「登って」「登り」は「こと」の前に来ない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-takotogaaru"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "きょうは 雨が ふって いる（　　）、タクシーで 行きます。",
+		"choices": [
+			"から",
+			"まで",
+			"ながら",
+			"より"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "から after a clause gives the reason: 雨がふっているから, because it is raining, I will take a taxi. ながら follows the ます stem (ふりながら), not ふっている. まで and より cannot join a reason to what follows like this.",
+			"ja": "文の後の「から」は理由を表し、「雨が降っているから、タクシーで行きます」と言う。「ながら」はます形に付く形なので、「降っている」の後には来ない。「まで」「より」はこのように理由をつなげない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-kara-because"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：どうして きのう 休みましたか。\nB：かぜを ひいた（　　）です。",
+		"choices": [
+			"まで",
+			"から",
+			"と",
+			"や"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "からです answers どうして (why) with a reason: かぜをひいたからです, because I caught a cold. まで marks an end point and cannot give a reason. と and や join nouns, and ひいたとです and ひいたやです are not said.",
+			"ja": "「からです」は「どうして」に理由で答える形で、「かぜをひいたからです」と言う。「まで」は終わりを表し、理由を言うことはできない。「と」「や」は名詞をつなぐ助詞で、「ひいたとです」「ひいたやです」とは言わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-kara-because"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "ごはんを 食べる（　　）、手を あらいます。",
+		"choices": [
+			"後で",
+			"ながら",
+			"中に",
+			"前に"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "前に follows the dictionary form: 食べる前に, before eating. 後で follows the た form (食べた後で), not 食べる. ながら follows the ます stem (食べながら), and 食べる中に is not a correct form.",
+			"ja": "「前に」は辞書形に付き、「食べる前に」と言う。「後で」はた形に付くので「食べた後で」となる。「ながら」はます形に付いて「食べながら」となり、「食べる中に」という言い方はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-mae-ato"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "テストの（　　）、たくさん べんきょうしました。",
+		"choices": [
+			"前に",
+			"前で",
+			"前を",
+			"前が"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a noun and の, 前に means before it in time: テストの前に、たくさんべんきょうしました, before the test I studied a lot. 前で means in front of a place, which does not fit a test. 前を and 前が do not express time.",
+			"ja": "名詞と「の」の後の「前に」は時間の前を表し、「テストの前に」と言う。「前で」は場所の前を表すので、テストには合わない。「前を」「前が」は時間を表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-mae-ato"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "しごとが（　　）あとで、友だちと 会います。",
+		"choices": [
+			"おわる",
+			"おわって",
+			"おわった",
+			"おわり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "あとで follows the た form: おわったあとで, after work finishes. おわるあとで is a common mistake; the dictionary form goes with 前に. おわって and おわり cannot come before あとで.",
+			"ja": "「あとで」はた形に付き、「終わったあとで」と言う。辞書形は「前に」と使う形なので、「終わるあとで」は間違い。「終わって」「終わり」も「あとで」の前に来ない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-mae-ato"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "えいがの（　　）、いっしょに ごはんを 食べませんか。",
+		"choices": [
+			"あとを",
+			"あとが",
+			"あとへ",
+			"あとで"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "After a noun and の, あとで means after it: えいがのあとで, after the film. あとを, あとが and あとへ do not express time, so they cannot say when to eat together.",
+			"ja": "名詞と「の」の後の「あとで」は「その後に」という意味で、「映画のあとで」と言う。「あとを」「あとが」「あとへ」は時を表さないので、いつ食べるかを言うことができない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-mae-ato"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "子どもの（　　）、よく この 川で およぎました。",
+		"choices": [
+			"ながら",
+			"から",
+			"とき",
+			"まで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "とき after a noun and の means at the time of: 子どものとき, when I was a child. ながら follows the ます stem of a verb, not a noun with の. から and まで cannot follow の like this.",
+			"ja": "「とき」は名詞と「の」の後に付き、「子どものとき」と言う。「ながら」は動詞のます形に付く形で、「の」の後には来ない。「から」「まで」も「の」の後にこのように来ない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　）とき、よく つめたい 水を 飲みます。",
+		"choices": [
+			"あつく",
+			"あつくて",
+			"あつい",
+			"あつさ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "An い-adjective goes before とき in its plain form: あついとき, when it is hot. あつく and あつくて are forms that link to a verb or another sentence, and あつさ is a noun meaning heat, which would need の.",
+			"ja": "い形容詞はそのままの形で「とき」の前に来て、「あついとき」と言う。「あつく」「あつくて」は後に動詞や文が続く形。「あつさ」は名詞なので、「の」がなければ「とき」に付かない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "おんがくを 聞き（　　）、べんきょうします。",
+		"choices": [
+			"たり",
+			"ながら",
+			"て",
+			"から"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ながら after the ます stem means doing two things at the same time: 聞きながら, while listening. たり and て follow the た form and the て form (聞いたり, 聞いて), and から does not follow the ます stem.",
+			"ja": "「ながら」はます形に付き、二つのことを同時にすることを表す。「聞きながら」と言う。「たり」「て」は「聞いたり」「聞いて」の形になり、「から」もます形には付かない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "きのうの テストは とても（　　）。",
+		"choices": [
+			"むずかしいでした",
+			"むずかしかったです",
+			"むずかしいだったです",
+			"むずかしくでした"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The past of an い-adjective changes い to かった: むずかしかったです, it was difficult. むずかしいでした is a common mistake: でした follows nouns and な-adjectives, not い-adjectives. The other two are not correct forms.",
+			"ja": "い形容詞の過去は「い」を「かった」にして、「むずかしかったです」と言う。「でした」は名詞やな形容詞に付くので、「むずかしいでした」はよくある間違い。ほかの二つも正しい形ではない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-i-adjectives"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "先週の パーティーは とても（　　）。",
+		"choices": [
+			"にぎやかかったです",
+			"にぎやかいでした",
+			"にぎやかでした",
+			"にぎやかくでした"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "にぎやか is a な-adjective, so its polite past is にぎやかでした, it was lively. かった belongs to い-adjectives, so にぎやかかったです is wrong. にぎやかい and にぎやかく are not forms of にぎやか.",
+			"ja": "「にぎやか」はな形容詞なので、ていねいな過去は「にぎやかでした」となる。「かった」はい形容詞の形なので「にぎやかかったです」は間違い。「にぎやかい」「にぎやかく」という形もない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-na-adjectives"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この へやは あまり（　　）。",
+		"choices": [
+			"ひろいじゃないです",
+			"ひろくないです",
+			"ひろいくないです",
+			"ひろくです"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The negative of an い-adjective changes い to くない: ひろくないです, it is not big; あまり goes with a negative. じゃない follows nouns and な-adjectives, so ひろいじゃないです is wrong, and the other two are not correct forms.",
+			"ja": "い形容詞の否定は「い」を「くない」にして、「ひろくないです」と言う。「あまり」は否定と使う。「じゃない」は名詞やな形容詞に付くので「ひろいじゃないです」は間違いで、ほかの二つも正しい形ではない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-i-adjectives"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この まちは あまり（　　）。",
+		"choices": [
+			"しずかくないです",
+			"しずかじゃありません",
+			"しずかないです",
+			"しずかいじゃないです"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "しずか is a な-adjective, so its negative is しずかじゃありません, it is not quiet. くない belongs to い-adjectives, so しずかくないです is wrong. しずかない and しずかい are not forms of しずか.",
+			"ja": "「しずか」はな形容詞なので、否定は「しずかじゃありません」となる。「くない」はい形容詞の形なので「しずかくないです」は間違い。「しずかない」「しずかい」という形もない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-na-adjectives"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：きのう（　　）を 食べましたか。\nB：カレーを 食べました。",
+		"choices": [
+			"何",
+			"だれ",
+			"どこ",
+			"いつ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "何 (what) asks about a thing, and the answer カレー is a thing to eat. だれ asks about a person, どこ about a place and いつ about a time; none of them is something eaten.",
+			"ja": "「何」はものについて聞く疑問詞で、答えの「カレー」は食べ物。「だれ」は人、「どこ」は場所、「いつ」は時を聞くので、食べるものを聞くことはできない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ka-question-words"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：あの 人は（　　）ですか。\nB：山田さんです。",
+		"choices": [
+			"何",
+			"どこ",
+			"いくら",
+			"だれ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "だれ (who) asks about a person, and the answer is a name. 何 is for things, not people. どこ would ask where the person is, and いくら asks a price; neither fits the answer 山田さんです.",
+			"ja": "「だれ」は人について聞く疑問詞で、答えは人の名前になる。「何」はものに使い、人には使わない。「どこ」は場所、「いくら」は値段を聞くので、「山田さんです」という答えに合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ka-question-words"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：トイレは（　　）ですか。\nB：あそこです。",
+		"choices": [
+			"だれ",
+			"どこ",
+			"いつ",
+			"いくら"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "どこ (where) asks about a place, and あそこ (over there) is a place. だれ asks about a person, いつ about a time and いくら about a price.",
+			"ja": "「どこ」は場所を聞く疑問詞で、答えの「あそこ」は場所を表す。「だれ」は人、「いつ」は時、「いくら」は値段を聞くので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ka-question-words"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：たんじょうびは（　　）ですか。\nB：五月 十日です。",
+		"choices": [
+			"いつ",
+			"どこ",
+			"だれ",
+			"どれ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "いつ (when) asks about a time, and 五月十日 is a date. どこ asks about a place, だれ about a person, and どれ asks which one of several things.",
+			"ja": "「いつ」は時を聞く疑問詞で、答えの「五月十日」は日付。「どこ」は場所、「だれ」は人、「どれ」はいくつかの中のどのものかを聞くので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ka-question-words"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：この かさは（　　）ですか。\nB：千五百円です。",
+		"choices": [
+			"いくら",
+			"いくつ",
+			"どれ",
+			"どう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "いくら (how much) asks a price, and the answer is in yen. いくつ asks how many or how old, どれ asks which one, and どう asks how something is.",
+			"ja": "「いくら」は値段を聞く疑問詞で、答えは「〜円」になる。「いくつ」は数や年、「どれ」はどのもの、「どう」は様子を聞くので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ka-question-words"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：りんごを（　　）買いましたか。\nB：五つ 買いました。",
+		"choices": [
+			"いつ",
+			"どれ",
+			"いくつ",
+			"どう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "いくつ (how many) asks a number of things, and the answer 五つ counts them. いつ asks when, どれ asks which one and needs を after it (どれを), and どう asks how; none of them fits the answer 五つ.",
+			"ja": "「いくつ」はものの数を聞く疑問詞で、答えの「五つ」は数を表す。「いつ」は時を聞き、「どれ」は「どれを」の形が必要で、「どう」は様子を聞くので、「五つ」という答えに合わない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：きのうの えいがは（　　）でしたか。\nB：とても おもしろかったです。",
+		"choices": [
+			"どこ",
+			"どう",
+			"だれ",
+			"いくつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "どう (how) asks what something was like, and the answer gives an impression: とてもおもしろかったです. どこ asks about a place, だれ about a person and いくつ about a number.",
+			"ja": "「どう」は様子や感想を聞く疑問詞で、答えは「とてもおもしろかったです」という感想になる。「どこ」は場所、「だれ」は人、「いくつ」は数を聞くので合わない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：田中さんは（　　）人ですか。\nB：あの めがねの 人です。",
+		"choices": [
+			"どの",
+			"どれ",
+			"どこ",
+			"どう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "どの (which) goes directly before a noun: どの人, which person. どれ, どこ and どう stand alone and cannot come right before 人; どこの人 would also need の.",
+			"ja": "「どの」は名詞の前に付いて、「どの人」と言う。「どれ」「どこ」「どう」は一人で使う言葉なので、すぐ後に「人」を付けることはできない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-kore-kono"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：あなたの まちは（　　）まちですか。\nB：小さくて しずかな まちです。",
+		"choices": [
+			"どの",
+			"どう",
+			"どれ",
+			"どんな"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "どんな (what kind of) asks what something is like and goes before a noun: どんな町, what kind of town; the answer describes it as small and quiet. どの asks which one of several, which does not fit the answer. どう and どれ cannot come before a noun.",
+			"ja": "「どんな」は様子を聞き、名詞の前に付いて「どんな町」と言う。答えは「小さくて静かな町」と様子を説明している。「どの」はいくつかの中から選ぶときに使うので答えに合わず、「どう」「どれ」は名詞の前に来ない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：（　　）日本語を べんきょうして いますか。\nB：日本の えいがが すきだからです。",
+		"choices": [
+			"どうして",
+			"どう",
+			"どこ",
+			"どれ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "どうして (why) asks for a reason, and the answer gives one with からです. どう asks how and どこ where; neither is answered by からです. どれ asks which one and cannot be used like this.",
+			"ja": "「どうして」は理由を聞く疑問詞で、答えは「〜からです」と理由を言っている。「どう」は様子、「どこ」は場所を聞くので、「からです」の答えに合わない。「どれ」もこのようには使わない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "らいねんは 大学に 入る（　　）です。",
+		"choices": [
+			"ながら",
+			"たい",
+			"ましょう",
+			"つもり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "つもり after the dictionary form says what one plans to do: 大学に入るつもりです, I plan to enter university. ながら, たい and ましょう all follow the ます stem (入りながら, 入りたい, 入りましょう), not the dictionary form 入る.",
+			"ja": "「つもり」は辞書形に付いて予定を表し、「大学に入るつもりです」と言う。「ながら」「たい」「ましょう」はます形に付く形なので、「入る」の後には来ない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "わたしは 新しい じてんしゃが（　　）。",
+		"choices": [
+			"たいです",
+			"ほしくです",
+			"ほしいです",
+			"ほしいでした"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ほしい says you want a thing, marked with が: じてんしゃがほしいです, I want a bicycle. たい is for wanting to do something and follows a verb, not a noun. ほしくです and ほしいでした are not correct forms.",
+			"ja": "「ほしい」はものがほしいことを表し、「自転車がほしいです」と言う。「たい」はしたいことを表し、動詞に付くので名詞の後には来ない。「ほしくです」「ほしいでした」という形はない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "十さいの とき、いぬが とても（　　）。",
+		"choices": [
+			"ほしいでした",
+			"ほしかったでした",
+			"ほしかったです",
+			"ほしくでした"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ほしい bends like an い-adjective, so its past is ほしかったです, I wanted (a dog) very much. ほしいでした is a common mistake, ほしかったでした adds a second past, and ほしくでした is not a correct form.",
+			"ja": "「ほしい」はい形容詞と同じように変わるので、過去は「ほしかったです」となる。「ほしいでした」はよくある間違いで、「ほしかったでした」は過去が二つになっている。「ほしくでした」という形もない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "十一月に なって、あさが（　　）なりました。",
+		"choices": [
+			"さむい",
+			"さむく",
+			"さむいに",
+			"さむくて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An い-adjective before なる changes い to く: さむくなりました, it has become cold. さむいなる and さむいになる are not correct; に goes after nouns and な-adjectives. さむくて links to another sentence, not to なる.",
+			"ja": "い形容詞は「なる」の前で「い」を「く」にして、「寒くなりました」と言う。「寒いなる」「寒いになる」とは言わない。「に」は名詞やな形容詞に付く。「寒くて」は後に文が続く形。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-naru"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "らいねん、わたしは 二十さいに（　　）。",
+		"choices": [
+			"あります",
+			"います",
+			"なります",
+			"します"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "N になる means to become N: 二十さいになります, I will turn twenty. あります and います say that something is there, and 二十さいにします is not said; on age, only なる fits.",
+			"ja": "「〜になる」は変化を表し、「二十歳になります」と言う。「あります」「います」は存在を表し、「二十歳にします」とは言わない。年が変わることには「なる」を使う。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-naru"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あしたは たぶん 雨が ふる（　　）。",
+		"choices": [
+			"ましょう",
+			"ください",
+			"たいです",
+			"でしょう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "でしょう after the plain form guesses what will happen, and it goes well with たぶん (probably): ふるでしょう, it will probably rain. ましょう, ください and たいです do not follow the dictionary form ふる, and none of them is a guess.",
+			"ja": "「でしょう」は普通形に付いて推量を表し、「たぶん」とよく一緒に使う。「降るでしょう」と言う。「ましょう」「ください」「たいです」は辞書形「降る」に付かず、推量の意味もない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この ケーキ、おいしい（　　）？ わたしが つくりました。",
+		"choices": [
+			"ましょう",
+			"でしょう",
+			"ください",
+			"ませんか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "でしょう with a rising voice asks the listener to agree: おいしいでしょう？, it's good, isn't it? ましょう and ませんか follow the ます stem of a verb, and ください follows the て form; none of them follows an adjective.",
+			"ja": "上がる調子の「でしょう？」は、相手に同意を求める言い方。「おいしいでしょう？」と言う。「ましょう」「ませんか」は動詞のます形、「ください」はて形に付くので、形容詞の後には来ない。"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：この ペンを（　　）いいですか。\nB：ええ、どうぞ。",
+		"choices": [
+			"つかっては",
+			"つかうも",
+			"つかいも",
+			"つかっても"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "てもいいですか asks for permission: つかってもいいですか, may I use it? てはいけない means must not, so つかってはいいですか is wrong. つかうも and つかいも are not correct forms.",
+			"ja": "「てもいいですか」は許可を求める形で、「使ってもいいですか」と言う。「ては」は「てはいけない」と使う形なので、「使ってはいいですか」は間違い。「使うも」「使いも」という形もない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-temoii"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "びょういんの 中で たばこを すっては（　　）。",
+		"choices": [
+			"いけません",
+			"いいです",
+			"ください",
+			"ありません"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "てはいけません says something is not allowed: すってはいけません, you must not smoke. てもいい is the form for permission, so すってはいいです is wrong. すってはください and すってはありません are not said.",
+			"ja": "「てはいけません」は禁止を表し、「吸ってはいけません」と言う。許可は「てもいい」の形なので、「吸ってはいいです」は間違い。「吸ってはください」「吸ってはありません」とも言わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-temoii"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "わたしは ピアノを ひく（　　）できます。",
+		"choices": [
+			"ことに",
+			"ながら",
+			"たり",
+			"ことが"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ことができる after the dictionary form says one can do something: ひくことができます, I can play. ことに does not go with できる. ながら and たり follow the ます stem and the た form, not ひく.",
+			"ja": "辞書形に「ことができる」を付けると、できることを表す。「ひくことができます」と言う。「ことにできる」とは言わない。「ながら」「たり」はます形やた形に付くので、「ひく」の後には来ない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-kotogadekiru"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "日よう日は、そうじを したり、せんたくを（　　）します。",
+		"choices": [
+			"して",
+			"したり",
+			"する",
+			"した"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "たり〜たりする lists actions as examples, and both verbs take たり: そうじをしたり、せんたくをしたりします. して, する and した cannot come right before します.",
+			"ja": "「たり〜たりする」はいくつかの動作を例として並べ、両方の動詞に「たり」を付ける。「掃除をしたり、洗濯をしたりします」と言う。「して」「する」「した」は「します」の前に来ない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-tari"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あさ おきて、かおを（　　）、ごはんを 食べます。",
+		"choices": [
+			"あらいて",
+			"あらって",
+			"あらった",
+			"あらう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The て form joins actions in order: おきて、かおをあらって、ごはんを食べます. The て form of あらう is あらって; あらいて is a common mistake. あらった and あらう cannot be followed by a comma and the next action like this.",
+			"ja": "て形は動作を順番につなぎ、「起きて、顔を洗って、ご飯を食べます」と言う。「洗う」のて形は「洗って」で、「洗いて」はよくある間違い。「洗った」「洗う」では次の動作にこのようにつながらない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-te-linking"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "にくは すきです（　　）、さかなは すきじゃありません。",
+		"choices": [
+			"けど",
+			"から",
+			"と",
+			"や"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "けど (but) joins two opposite facts: I like meat, but I do not like fish. から would make liking meat the reason for not liking fish, which makes no sense. と and や join nouns, not sentences ending in です.",
+			"ja": "「けど」は反対のことをつなぎ、「肉は好きですけど、魚は好きじゃありません」と言う。「から」では肉が好きなことが理由になってしまい、意味が通らない。「と」「や」は名詞をつなぐ助詞で、「です」の後には来ない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ga-kedo"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：田中さんは どこですか。\nB：田中さんは もう かえりました（　　）。",
+		"choices": [
+			"ね",
+			"か",
+			"を",
+			"よ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "よ tells the listener something they do not know: A asked where 田中さん is, so B gives new information. ね seeks agreement on something both already know, which A does not. か would turn the answer into a question, and を cannot end a sentence.",
+			"ja": "「よ」は相手が知らないことを伝える。Aは田中さんがどこにいるか知らないので、Bは新しい情報を伝えている。「ね」はお互いに知っていることに同意を求める形で、ここには合わない。「か」では質問になり、「を」は文の終わりに来ない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ne-yo"
+		}
+	},
+	{
+		"id": "n5-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "くだものの 中で りんごが（　　）すきです。",
+		"choices": [
+			"もっと",
+			"より",
+			"ほう",
+			"いちばん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "〜の中で…がいちばん says which is the most of a group: くだものの中でりんごがいちばんすきです, of all fruit I like apples best. もっと and より compare two things, not a whole group, and ほう needs が (りんごのほうが) and a second thing to compare.",
+			"ja": "「〜の中で…がいちばん」は、グループの中で一番であることを表す。「果物の中でりんごがいちばん好きです」と言う。「もっと」「より」は二つを比べる言葉で、「ほう」は「りんごのほうが」の形と比べる相手が必要。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ichiban"
+		}
+	}
+]

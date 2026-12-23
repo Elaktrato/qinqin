@@ -42,6 +42,8 @@ for (const dir of [
 	pack,
 	join(root, 'plugins/data/ja-exam-n2'),
 	join(root, 'plugins/data/ja-exam-n3'),
+	join(root, 'plugins/data/ja-exam-n4'),
+	join(root, 'plugins/data/ja-exam-n5'),
 	join(root, 'plugins/data/zh-exam-hsk3'),
 	join(root, 'plugins/data/zh-exam-hsk4')
 ]) {

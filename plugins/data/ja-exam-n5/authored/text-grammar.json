@@ -1,0 +1,594 @@
+[
+	{
+		"id": "n5-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "つぎは、日本でべんきょうしているりゅうがくせいが書いたさくぶんです。\n\n「わたしのかぞく」\nアンナ・シュミット\n\nわたしはドイツから来ました。今、とうきょうの大学で日本語をべんきょうしています。\n\nわたしのかぞくは、父と母とおとうととわたしの[1]です。父は高校の先生で、母は本やではたらいています。おとうとは十五さいです。サッカーが大すきで、毎日友だち[2]サッカーをしています。\n\n日本のせいかつはたのしいです。[3]、ときどきかぞくに会いたくなります。そんなときは、かぞくに電話をします。\n\nなつ休みに、かぞくが日本へ来ます。わたしはかぞくといっしょに、ふじさんへ[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-text-grammar-0001-1",
+				"stem": "[1]",
+				"choices": [
+					"四つ",
+					"四まい",
+					"四人",
+					"四さつ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The family members are people, and people are counted with 人, so 四人 (four people). つ counts things, まい flat things such as paper, and さつ books.",
+					"ja": "かぞくは人なので、人をかぞえる「人」をつかって「四人」と言います。「つ」はものを、「まい」はかみのようなうすいものを、「さつ」は本をかぞえるときにつかいます。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0001-2",
+				"stem": "[2]",
+				"choices": [
+					"と",
+					"を",
+					"に",
+					"へ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "と marks the person you do something together with: the brother plays football with his friends. を would make the friends the object, and に and へ mark a place or a goal, which does not fit playing.",
+					"ja": "「友だちとサッカーをする」の「と」は、いっしょにする人をあらわします。「を」では友だちがサッカーのもくてきごになってしまいます。「に」と「へ」は行くところなどをあらわすので、ここではつかいません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0001-3",
+				"stem": "[3]",
+				"choices": [
+					"だから",
+					"それから",
+					"では",
+					"でも"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Life in Japan is fun, but the writer sometimes misses the family: the two sentences contrast, so でも (but). だから would make missing the family a result of having fun, それから adds the next event in time, and では (well then) starts a new step in a conversation.",
+					"ja": "「せいかつはたのしい」と「かぞくに会いたくなる」は、はんたいの気もちなので「でも」が入ります。「だから」では、たのしいから会いたくなるといういみになります。「それから」はつぎにすることを、「では」は話をかえるときにつかいます。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0001-4",
+				"stem": "[4]",
+				"choices": [
+					"行きました",
+					"行きたいです",
+					"行ってください",
+					"行きませんか"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The family is coming in the summer holidays, which are still ahead, and わたしは shows the writer is telling the reader her own wish, so 行きたいです (I want to go). 行きました is past, but the trip has not happened yet. 行きませんか invites the listener and 行ってください asks someone else to go; neither fits a sentence about herself in a composition.",
+					"ja": "「なつ休みに、かぞくが日本へ来ます」とあり、これからのことです。「わたしは」とあるので、じぶんのきぼうをあらわす「行きたいです」が入ります。「行きました」はすぎたことのかたちなので、まだ行っていないなつ休みの話にあいません。「行きませんか」は人をさそうとき、「行ってください」は人にたのむときにつかうので、じぶんのことを書くぶんにはあいません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "つぎは、日本でべんきょうしているりゅうがくせいが書いたさくぶんです。\n\n「わたしのへや」\nリー・メイ\n\nわたしは中国から来ました。今、学校のちかくのアパートに一人ですんでいます。\n\nわたしのへやはあまり[1]が、あかるくて、きれいです。まどの外には、小さい山があります。\n\nへやには、ベッドとつくえと本だなが[2]。本だなには、日本語の本やじしょがたくさんあります。つくえの上には、かぞくのしゃしんがあります。\n\nへやでは、よくおんがくを[3]、本を読んだりします。先週、友だちがあそびに来て、「いいへやですね」と言いました。わたしはこのへやがとても[4]です。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-text-grammar-0002-1",
+				"stem": "[1]",
+				"choices": [
+					"ひろいです",
+					"ひろくて",
+					"ひろくありません",
+					"ひろかったです"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "あまり is followed by a negative (not very ...), so ひろくありません (is not very big). ひろいです and ひろくて are not negative, and ひろかったです is past and not negative, while the writer describes the room she lives in now.",
+					"ja": "「あまり」のあとは「〜ない」「〜ません」のかたちになるので、「ひろくありません」が入ります。「ひろいです」「ひろくて」は「ない」のかたちではありません。「ひろかったです」は、今のへやの話なのに、すぎたことのかたちで、「ない」のかたちでもありません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0002-2",
+				"stem": "[2]",
+				"choices": [
+					"あります",
+					"います",
+					"ありません",
+					"いません"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A bed, a desk and a bookshelf are things, so あります. います is used for people and animals. ありません does not fit, because the next sentence talks about the books on the bookshelf, and いません is for living things too.",
+					"ja": "ベッドやつくえや本だなはものなので、「あります」をつかいます。「います」「いません」は人やどうぶつにつかいます。「ありません」では、つぎのぶんで本だなの本の話をしているので、あいません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0002-3",
+				"stem": "[3]",
+				"choices": [
+					"聞いた",
+					"聞きたい",
+					"聞きます",
+					"聞いたり"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The sentence ends with 読んだりします, so the first action takes the same たり form: 〜たり〜たりする lists examples of what the writer does. 聞いた, 聞きたい and 聞きます cannot be joined to the next part with a comma in this way.",
+					"ja": "ぶんのおわりが「読んだりします」なので、前も「聞いたり」のかたちにして、「〜たり〜たりする」でするいくつかのことを言います。「聞いた」「聞きたい」「聞きます」は、このように「、」でつぎにつなげることができません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0002-4",
+				"stem": "[4]",
+				"choices": [
+					"すき",
+					"すきな",
+					"すきだ",
+					"すきに"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A な-adjective takes です directly: すきです (I like it). すきな is the form before a noun, すきだ already ends the sentence in plain style and cannot take です, and すきに is the adverb form.",
+					"ja": "なけいようしは、そのまま「です」をつけて「すきです」と言います。「すきな」はめいしの前のかたち、「すきだ」はふつうのかたちで、あとに「です」はつきません。「すきに」は「なる」などの前のかたちです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "つぎは、日本でべんきょうしているりゅうがくせいが書いたさくぶんです。\n\n「わたしの一日」\nトム・ブラウン\n\nわたしはアメリカから来ました。わたしの一日について書きます。\n\nわたしは毎あさ六時[1]おきます。かおをあらって、あさごはんを食べます。[2]、電車で学校へ行きます。学校は九時から三時[3]です。ひるごはんは、学校のしょくどうで友だちと食べます。\n\n学校のあとは、としょかんでしゅくだいをします。七時ごろうちへかえって、ばんごはんをつくります。\n\nよるは、十一時ごろねます。ねる[4]、いつもシャワーをあびて、少し本を読みます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-text-grammar-0003-1",
+				"stem": "[1]",
+				"choices": [
+					"で",
+					"を",
+					"が",
+					"に"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "に marks the time at which something happens: 六時におきます (I get up at six). で marks a place or a means, を an object, and が a subject; none of them follows a clock time here.",
+					"ja": "「六時におきます」のように、何かをする時間には「に」をつかいます。「で」はところやつかうもの、「を」はもくてきご、「が」はしゅごをあらわすので、時間のあとにはつかいません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0003-2",
+				"stem": "[2]",
+				"choices": [
+					"でも",
+					"だから",
+					"それから",
+					"それとも"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer lists the morning in order: wash, eat breakfast, and then go to school, so それから (after that). でも marks a contrast, だから a result, and それとも (or) offers a choice in a question.",
+					"ja": "かおをあらう、あさごはんを食べる、そのつぎに学校へ行く、とじゅんばんに書いているので、「それから」が入ります。「でも」ははんたいのこと、「だから」はりゆうのあとのこと、「それとも」はしつもんでどちらかをえらぶときにつかいます。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0003-3",
+				"stem": "[3]",
+				"choices": [
+					"から",
+					"まで",
+					"に",
+					"で"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "〜から〜まで gives a span: school is from nine until three. から would repeat the starting point, and に and で cannot end the span before です.",
+					"ja": "「九時から三時までです」のように、「〜から〜まで」ではじめとおわりを言います。「から」はもう前にあり、はじめの時間をあらわします。「に」「で」は「です」の前で時間のおわりをあらわすことができません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0003-4",
+				"stem": "[4]",
+				"choices": [
+					"あとで",
+					"ごろ",
+					"では",
+					"前に"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The dictionary form ねる + 前に means before going to bed: the writer showers and reads, then sleeps. あとで needs the past form (ねたあとで), and you cannot shower and read after falling asleep anyway. ごろ follows a time, not a verb, and では does not join two actions.",
+					"ja": "「ねる前に」は、ねるよりも前にシャワーをあびて本を読むといういみです。「あとで」は「ねたあとで」のように「た」のかたちにつきます。それに、ねたあとでシャワーをあびたり本を読んだりすることはできません。「ごろ」は時間のあとに、「では」は二つのことをつなげるときにはつかいません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "つぎは、日本でべんきょうしているりゅうがくせいが書いたさくぶんです。\n\n「わたしのしゅみ」\nマリア・シルバ\n\nわたしはブラジルから来ました。わたしのしゅみは、りょうりです。国では、よく母といっしょにりょうりをつくりました。\n\n日本に来てから、毎週土よう日に、りょうりきょうしつ[1]日本のりょうりをならっています。すしはまだつくった[2]が、てんぷらは三かいつくりました。友だちは「おいしい」と言いました。日本のりょうりの中で、わたしは[3]てんぷらがすきです。\n\n今は、ブラジルのりょうりも日本のりょうりも[4]。国へかえって、かぞくに日本のりょうりをつくりたいです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-text-grammar-0004-1",
+				"stem": "[1]",
+				"choices": [
+					"に",
+					"で",
+					"を",
+					"が"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "で marks the place where an action happens: she learns Japanese cooking at a cooking class. に marks where something is or a destination, を is already used for the object, and が would make the class the one who learns.",
+					"ja": "「きょうしつでならう」の「で」は、何かをするところをあらわします。「に」はものがあるところや行くところ、「を」はもくてきごで、もう「りょうりを」があります。「が」では、きょうしつがならうことになってしまいます。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0004-2",
+				"stem": "[2]",
+				"choices": [
+					"ことがあります",
+					"ことができます",
+					"ことがありません",
+					"ことがすきです"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "まだ with 〜たことがありません means \"have not yet done\": she has not made sushi yet, while she has made tempura three times. ことがあります would say she has, which clashes with まだ and with the contrast with tempura. ことができます and ことがすきです do not follow the past form つくった.",
+					"ja": "「まだ〜たことがありません」は、一かいもしていないといういみです。すしはつくっていませんが、てんぷらは三かいつくったと、くらべています。「ことがあります」は「まだ」とてんぷらの話にあいません。「ことができます」「ことがすきです」は「つくった」のかたちにはつきません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0004-3",
+				"stem": "[3]",
+				"choices": [
+					"あまり",
+					"ぜんぜん",
+					"もう",
+					"いちばん"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "〜の中で ... いちばん says which one is liked most of a group: of Japanese dishes, she likes tempura best. あまり and ぜんぜん need a negative ending, and もう (already) does not fit liking something among many.",
+					"ja": "「〜の中で、いちばん〜がすきです」で、いくつかの中でどれがいちばんすきかを言います。「あまり」「ぜんぜん」はあとに「〜ません」がいります。「もう」は「すき」といっしょに、いくつかの中からえらぶときにはつかいません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0004-4",
+				"stem": "[4]",
+				"choices": [
+					"つくったことがありません",
+					"つくってください",
+					"つくることができます",
+					"つくりませんか"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After learning, she is now able to cook both kinds of food, so つくることができます (can make). つくったことがありません is wrong because she has cooked both. つくってください and つくりませんか ask or invite someone else, which does not fit a sentence about herself.",
+					"ja": "ならったので、今はどちらのりょうりもつくれる、といういみの「つくることができます」が入ります。りょうりはどちらもつくったので、「つくったことがありません」はほんぶんとあいません。「つくってください」「つくりませんか」は人にたのんだり、さそったりする言いかたです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "つぎは、日本でべんきょうしているりゅうがくせいが書いたさくぶんです。\n\n「わたしのまち」\nグエン・ミン\n\nわたしはベトナムから来ました。今、山のちかくの小さいまちにすんでいます。\n\nこのまちは、わたしの国のまち[1]しずかです。車も人もあまり多くありません。\n\nまちには大きいデパートはありません[2]、小さい店がたくさんあります。駅の前のパンやのパンは、安くて、とてもおいしいです。[3]、わたしは毎あさそのパンやへ行きます。\n\nまちの北には、高い山があります。わたしは[4]三かいその山にのぼりました。山の上から見るまちは、とてもきれいです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-text-grammar-0005-1",
+				"stem": "[1]",
+				"choices": [
+					"より",
+					"から",
+					"まで",
+					"ほう"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "AはBよりしずかです compares two things: this town is quieter than the towns in the writer's country. から and まで mark a start and an end, and ほう needs の and a different pattern (このまちのほうが...).",
+					"ja": "「AはBより〜です」で二つをくらべます。このまちは、国のまちよりしずかだといういみです。「から」「まで」ははじめとおわりをあらわし、「ほう」は「このまちのほうが」のようなかたちでつかいます。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0005-2",
+				"stem": "[2]",
+				"choices": [
+					"と",
+					"を",
+					"が",
+					"に"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "が here joins two clauses that contrast: there is no big department store, but there are many small shops. と, を and に cannot join a clause that ends in ありません to the next one.",
+					"ja": "この「が」は「けど」とおなじで、「デパートはない」と「小さい店はたくさんある」をはんたいのいみでつなげます。「と」「を」「に」は「ありません」のあとについてぶんをつなげることができません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0005-3",
+				"stem": "[3]",
+				"choices": [
+					"でも",
+					"それとも",
+					"では",
+					"だから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The bread is cheap and very good; for that reason the writer goes there every morning, so だから (so, therefore). でも would mark a contrast, それとも (or) gives a choice in a question, and では (well then) moves a conversation on.",
+					"ja": "パンが安くておいしいことがりゆうで、毎あさ行くので、「だから」が入ります。「でも」ははんたいのことを言うとき、「それとも」はしつもんでどちらかをえらぶとき、「では」は話をかえるときにつかいます。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0005-4",
+				"stem": "[4]",
+				"choices": [
+					"もう",
+					"まだ",
+					"あまり",
+					"いちばん"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "もう with a past verb means \"already\": the writer has already climbed the mountain three times. まだ (still, not yet) and あまり (not very) need a negative here, and いちばん (most) does not go with a number of times.",
+					"ja": "「もう三かいのぼりました」は、今までにのぼったかいすうを言っています。「まだ」と「あまり」はここではあとに「〜ません」がいります。「いちばん」は「三かい」のようなかずといっしょにつかいません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "つぎは、日本でべんきょうしているりゅうがくせいが書いたさくぶんです。\n\n「わたしの友だち」\nサラ・ジョーンズ\n\nわたしはイギリスから来ました。わたしの日本の友だちは、ゆいさんです。ゆいさんは、おなじクラスの学生です。\n\nゆいさんはせが高くて、めがねを[1]。[2]、とてもやさしい人です。わたしがわからないとき、ゆいさんはいつもゆっくり話します。\n\n先週の土よう日、ゆいさんといっしょにどうぶつえんへ行きました。どうぶつえんはとてもひろくて、パンダもいました。とても[3]。\n\nかえるとき、ゆいさんは「こんどは、いっしょにうみへ[4]」と言いました。わたしは「はい、ぜひ」とこたえました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-text-grammar-0006-1",
+				"stem": "[1]",
+				"choices": [
+					"かけます",
+					"かけています",
+					"かけました",
+					"かけましょう"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "When describing how someone looks, wearing glasses is a state, so the ている form: めがねをかけています. かけます would be a single or habitual action, かけました a past action, and かけましょう an invitation; none describes her appearance.",
+					"ja": "人のようすを言うとき、めがねをかけているじょうたいは「かけています」と言います。「かけます」は、これからすることやいつもすること、「かけました」はすぎたこと、「かけましょう」はさそうときの言いかたなので、ようすを言うぶんにはあいません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0006-2",
+				"stem": "[2]",
+				"choices": [
+					"だから",
+					"それとも",
+					"そして",
+					"では"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer adds one more point about Yui: she is tall, wears glasses, and also she is very kind. そして (and) adds information. だから would make her kindness a result of her glasses, それとも (or) is for questions, and では (well then) changes the topic in a conversation.",
+					"ja": "ゆいさんについて、もう一つのことを足しているので、「そして」が入ります。「だから」では、めがねをかけているからやさしい、といういみになります。「それとも」はしつもんでどちらかをえらぶとき、「では」は話をかえるときにつかいます。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0006-3",
+				"stem": "[3]",
+				"choices": [
+					"たのしいでした",
+					"たのしかったです",
+					"たのしかったでした",
+					"たのしくてです"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The visit to the zoo was last Saturday, so the past of an い-adjective: たのしかったです. An い-adjective never takes でした (たのしいでした), the past is not doubled (たのしかったでした), and the て form cannot end a sentence with です.",
+					"ja": "どうぶつえんへ行ったのは先週なので、いけいようしのすぎたことのかたち「たのしかったです」が入ります。いけいようしに「でした」はつかないので、「たのしいでした」「たのしかったでした」はまちがいです。「たのしくて」のあとに「です」もつきません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0006-4",
+				"stem": "[4]",
+				"choices": [
+					"行きませんか",
+					"行きました",
+					"行きません",
+					"行かないでください"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "こんどは、いっしょに... and the answer はい、ぜひ show that Yui is inviting the writer: 行きませんか (won't you go with me?). 行きました talks about the past, 行きません refuses, and 行かないでください asks her not to go; ぜひ cannot answer any of them.",
+					"ja": "「こんどは、いっしょに」と言い、「はい、ぜひ」とこたえているので、さそう言いかたの「行きませんか」が入ります。「行きました」はすぎたこと、「行きません」は行かないこと、「行かないでください」は行かないようにたのむことなので、「はい、ぜひ」というこたえにあいません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "つぎは、日本でべんきょうしているりゅうがくせいが書いたさくぶんです。\n\n「わたしの学校」\nパク・ジウ\n\nわたしはかんこくから来ました。今、とうきょうの日本語学校でべんきょうしています。\n\nわたしの学校は、駅から[1]五分です。学校には、いろいろな国の学生がいます。わたしのクラスは十二人で、先生は女の人です。\n\n日本へ来たとき、わたしは日本語がぜんぜん[2]。でも、毎日四時間べんきょうして、今は少しわかります。日本語のべんきょうが、[3]なりました。\n\nでも、かいわは[4]上手じゃありません。もっとれんしゅうしたいです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-text-grammar-0007-1",
+				"stem": "[1]",
+				"choices": [
+					"あるく",
+					"あるき",
+					"あるいた",
+					"あるいて"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The て form says how you do something: 駅からあるいて五分 means five minutes from the station on foot. あるく, あるき and あるいた cannot link the way of going to the time it takes.",
+					"ja": "「あるいて五分」の「て」のかたちは、どうやって行くかをあらわします。「あるく」「あるき」「あるいた」は、つぎの「五分」にこのようにつなげることができません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0007-2",
+				"stem": "[2]",
+				"choices": [
+					"わかりません",
+					"わかりました",
+					"わかりませんでした",
+					"わかっていました"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "ぜんぜん needs a negative, and 日本へ来たとき is in the past, so the past negative わかりませんでした. わかりません is present, and わかりました and わかっていました are not negative.",
+					"ja": "「ぜんぜん」のあとは「〜ません」のかたちになり、「日本へ来たとき」はすぎたことなので、「わかりませんでした」が入ります。「わかりません」は今のこと、「わかりました」「わかっていました」は「ない」のかたちではありません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0007-3",
+				"stem": "[3]",
+				"choices": [
+					"おもしろく",
+					"おもしろい",
+					"おもしろくて",
+					"おもしろに"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "An い-adjective before なる changes い to く: おもしろくなりました (became interesting). おもしろい cannot come straight before なる, おもしろくて is the joining form, and おもしろに is the な-adjective pattern, wrong for an い-adjective.",
+					"ja": "いけいようしに「なる」がつくときは、「い」を「く」にして「おもしろくなりました」と言います。「おもしろい」はそのまま「なる」の前におけません。「おもしろくて」はぶんをつなげるかたち、「おもしろに」はなけいようしのかたちで、いけいようしにはつかいません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0007-4",
+				"stem": "[4]",
+				"choices": [
+					"もう",
+					"まだ",
+					"よく",
+					"いちばん"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "まだ with a negative means \"not yet\": the writer understands a little now, but is still not good at conversation and wants more practice. もう with a negative would mean \"no longer\", as if the writer had been good before. よく and いちばん do not fit 上手じゃありません.",
+					"ja": "「まだ上手じゃありません」は、今も上手ではなく、これからもっとれんしゅうしたいといういみです。「もう上手じゃありません」では、前は上手だったといういみになり、ほんぶんとあいません。「よく」「いちばん」は「上手じゃありません」といっしょにつかいません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "つぎは、日本でべんきょうしているりゅうがくせいが書いたさくぶんです。\n\n「わたしのたんじょう日」\nエマ・マルタン\n\nわたしはフランスから来ました。先月、日本で二十さいのたんじょう日がありました。\n\nその日は日よう日でした[1]、学校は休みでした。あさ、国の母から電話がありました。ひるごはんを食べた[2]、友だちとこうえんをさんぽしました。\n\nよるは、クラスの友だちが五人、わたしのアパートに来ました。みんなでケーキ[3]食べて、うたをうたいました。友だちは「エマさん、このはこを[4]」と言いました。はこの中には、きれいなかさがありました。とてもうれしかったです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-text-grammar-0008-1",
+				"stem": "[1]",
+				"choices": [
+					"が",
+					"まで",
+					"で",
+					"から"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "から after a clause gives a reason: it was Sunday, so there was no school. が would mark a contrast, which makes no sense here, and まで and で cannot follow でした to join two clauses.",
+					"ja": "「日よう日でしたから」は、学校が休みだったりゆうを言っています。「が」でははんたいのいみになり、あいません。「まで」「で」は「でした」のあとについてぶんをつなげることができません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0008-2",
+				"stem": "[2]",
+				"choices": [
+					"前に",
+					"あとで",
+					"まで",
+					"ごろ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The past form 食べた + あとで means after eating lunch. 前に needs the dictionary form (食べる前に), and まで and ごろ cannot follow the た form in this way.",
+					"ja": "「食べたあとで」は、ひるごはんを食べて、そのあとでさんぽしたといういみです。「前に」は「食べる前に」のようにじしょのかたちにつきます。「まで」「ごろ」は、このように「た」のかたちのあとにつかいません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0008-3",
+				"stem": "[3]",
+				"choices": [
+					"を",
+					"に",
+					"が",
+					"で"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "を marks the object of 食べる: they ate the cake. に would mark a place or a target, が would make the cake the one eating, and で would mark a place or a tool.",
+					"ja": "「ケーキを食べる」の「を」はもくてきごをあらわします。「に」はところや「だれに」、「が」ではケーキが食べることになり、「で」はところやつかうものをあらわすので、あいません。"
+				}
+			},
+			{
+				"id": "n5-text-grammar-0008-4",
+				"stem": "[4]",
+				"choices": [
+					"あけないでください",
+					"あけてください",
+					"あけています",
+					"あけたことがあります"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The friends give Emma a present and ask her to open the box, so the request form あけてください (please open it). あけないでください (please don't open it) clashes with what follows, where the umbrella inside is seen. あけています and あけたことがあります do not fit what they say when handing over a gift.",
+					"ja": "友だちはプレゼントのはこをわたして、「あけてください」とたのんでいます。つぎのぶんではこの中のかさを見ているので、「あけないでください」はあいません。「あけています」「あけたことがあります」は、プレゼントをわたすときに言うことばではありません。"
+				}
+			}
+		]
+	}
+]
