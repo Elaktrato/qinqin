@@ -25,8 +25,8 @@ levels are estimates ("≈ A1" to "≈ B1"), without a badge. (`lt-levels` place
 
 ## How it is built
 
-- The source is `authored/<level>-part-<x>.json`, two fragments per level (the row, an English label and the
-  lesson). `node scripts/build-grammar-pack.mjs --pack lt` validates the fragments and writes `lessons.json` and
+- The source is `authored/<level>-part-<x>.json`, two fragments per level, and `authored/sounds.json` (the row,
+  an English label and the lesson). `node scripts/build-grammar-pack.mjs --pack lt` validates the fragments and writes `lessons.json` and
   `COVERAGE.md` (the row-to-lesson table). Never edit `lessons.json` by hand.
 - **Norm.** Standard Lithuanian as the Lithuanian Language Commission and the standard dictionaries describe it.
   Spoken and regional forms (kad for jei or kada, present for future after kai) are named as spoken where a lesson

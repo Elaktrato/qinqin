@@ -748,7 +748,7 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
   `server/tools/lithuanianpacks/theme-decks.json`: `go run ./tools/lithuanianpacks decks --packs <dir>` writes `decks.json`
   from it and a build, and with `--check` (run by the workflow on every build) fails when a deck word is gone or its
   accents changed.
-- `lt-course` (project, `course`, #206; committed in `plugins/data/lt-course`, CC BY 4.0): the Lithuanian [course](Courses) ≈ A1–B1 with a sounds-and-spelling start and 37 reading texts in English; it names no words (the server fills the units from `lt-levels` with the Lithuanian topic labels) and leaves out 8 (`skip`); reviewed by agents acting as native-speaker teachers in four rounds, not yet by a person (`REVIEW.md`).
+- `lt-course` (project, `course`, #206; committed in `plugins/data/lt-course`, CC BY 4.0): the Lithuanian [course](Courses) ≈ A1–B1 with a sounds-and-spelling start and 37 reading texts set in Lithuania with English translations; it names no words (the server fills the units from `lt-levels` with the Lithuanian topic labels) and leaves out 8 (`skip`); reviewed by agents acting as native-speaker teachers in four rounds, not yet by a person (`REVIEW.md`).
 
 **Building them** (maintainers): label a pull request `lithuanian-packs` (or run the `lithuanian-packs` workflow by
 hand). It downloads the two extracts, reads each Wiktionary's licence page (it stops unless it names CC BY-SA), builds
