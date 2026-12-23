@@ -231,11 +231,13 @@ export function takesBothArticles(
  * obsolete or dated, or a region outside Spain (Latin America and its countries) unless the label names Spain too
  * ("both Latin America and Spain"). Spanish teachers' round 1 (REVIEW-es.md).
  */
-const OLD = /\b(?:archaic|obsolete|dated)\b/iu;
-// Latin America and its countries, by the English names Wiktionary labels them with.
+const OLD = /(?<!\p{L})(?:archaic|obsolete|dated|veraltet|archaisch|obsolet)/iu;
+// Latin America and its countries, by the stems of the English and German labels the meaning packs write (es-words'
+// region labels from the sense tags, "(Mexican)", "(Americas)", "(Latin American Spanish)"; the German pack's
+// "(Lateinamerika)", "(Mexiko)"), as the server's tagVariety reads the tags.
 const OUTSIDE_SPAIN =
-	/(?<!\p{L})(?:(?:Latin|Spanish|Hispanic|Central|South) America|Caribbean|Mexico|México|Guatemala|Honduras|El Salvador|Nicaragua|Costa Rica|Panam[aá]|Cuba|Dominican Republic|Puerto Rico|Venezuela|Colombia|Ecuador|Per[uú]|Bolivia|Chile|Argentina|Uruguay|Paraguay|Rioplatense|River Plate|Andes)(?!\p{L})/u;
-const SPAIN = /(?<!\p{L})Spain(?!\p{L})/u;
+	/(?<!\p{L})(?:americ|amerik|lateinamerik|südamerik|mittelamerik|nordamerik|hispanoamerik|hispanic|caribbean|karibik|mexic|méxic|mexik|guatemal|hondur|salvador|nicaragu|costa ric|panam|cuba|kuba|dominican|dominikan|puerto ric|venezuel|colombia|kolumbi|ecuador|per[uú]|bolivi|chile|argentin|uruguay|paraguay|rioplat|river plate|andes|andean|anden|lunfardo|us(?!\p{L})|united states|usa(?!\p{L}))/iu;
+const SPAIN = /(?<!\p{L})(?:spain|spanien|peninsular)/iu;
 
 /**
  * leadingLabels: the words of a meaning's leading labels, `(…)` groups before its text, without what is nested in them:

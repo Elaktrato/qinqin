@@ -44,7 +44,7 @@ export interface SpellingHit {
 	attrs?: Readonly<Record<string, string>>;
 }
 
-const OTHER_SPELLINGS = new Set(['BR', 'pre1990', 'LatAm', 'old']);
+const OTHER_SPELLINGS = new Set(['BR', 'pre1990', 'old']);
 
 /**
  * spellingHref: the address of the headword `spelling` names (a search hit written so, not itself another spelling),

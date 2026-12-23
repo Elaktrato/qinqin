@@ -123,6 +123,25 @@ describe('drillGloss: the meaning shown (Spanish teachers’ round 1)', () => {
 		expect(drillGloss('es', ['(colloquial, Spain) girl'])).toBe('(colloquial, Spain) girl');
 	});
 
+	it('reads the labels the meaning packs write: es-words region labels, Wiktionary names, German labels', () => {
+		for (const label of [
+			'Mexican',
+			'Americas',
+			'Latin American Spanish',
+			'US',
+			'North America',
+			'Chilean',
+			'Andean',
+			'Lunfardo'
+		])
+			expect(notForSpain(`(${label}) car`), label).toBe(true);
+		for (const label of ['Lateinamerika', 'Mexiko', 'veraltet', 'Kuba'])
+			expect(notForSpain(`(${label}) Auto`), label).toBe(true);
+		expect(notForSpain('(Spanien, Lateinamerika) Auto')).toBe(false);
+		expect(notForSpain('(usually plural) glasses')).toBe(false);
+		expect(drillGloss('es', ['(Lateinamerika) Auto', 'Wagen'])).toBe('Wagen');
+	});
+
 	it('reads only the leading labels, and keeps the first meaning when every one is labelled', () => {
 		expect(notForSpain('industry (the tendency to work persistently)')).toBe(false);
 		expect(notForSpain('Chile pepper')).toBe(false);
