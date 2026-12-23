@@ -494,6 +494,7 @@ func TestImportRejectsInvalidPacks(t *testing.T) {
 		"malformed json": `{"entries":`,
 		"empty array":    `{"entries":[{"word":"你好","sentences":[]}]}`,
 		"no sentences":   `{"entries":[{"word":"你好"}]}`,
+		"unknown kind":   `{"entries":[{"word":"你","kind":"radical","sentences":[{"hanzi":"你好！","translation":"Hi!"}]}]}`,
 	} {
 		if _, err := sentences.ImportPack(ctx, sqlDB, buildPack(t, "invalid-"+name, sentencesJSON)); !errors.Is(err, pack.ErrInvalidPack) {
 			t.Errorf("import %s err = %v, want ErrInvalidPack", name, err)

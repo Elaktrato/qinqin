@@ -554,6 +554,7 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
 | **Tatoeba example sentences (Mandarin)** (`zh-sentences-tatoeba`) | Mandarin sentences with an English translation and generated pinyin, filed under the CC-CEDICT words they contain | Sentence text CC BY 2.0 FR; some sentences CC0 1.0 (as stated by Tatoeba; re-checked at every pin); generated readings CC BY-SA 4.0 (CC-CEDICT) | https://tatoeba.org/en/downloads |
+| **Tatoeba example sentences for single characters (Mandarin)** (`zh-sentences-tatoeba-chars`) | Sentences of `zh-sentences-tatoeba` filed under the Chinese words written with one character (是, 我), which CC-CEDICT lists as character entries; committed, built by `go run ./tools/tatoeba chars` from `server/` | Same as `zh-sentences-tatoeba` | https://tatoeba.org/en/downloads |
 | **Tatoeba example sentences (Japanese)** (`ja-sentences-tatoeba`) | Japanese sentences (including the Tanaka corpus) with an English translation and, where certain, generated kana readings, filed under JMdict words | Sentence text CC BY 2.0 FR; some sentences CC0 1.0 (as stated by Tatoeba; re-checked at every pin); generated readings CC BY-SA 4.0 (JMdict, EDRDG) | https://tatoeba.org/en/downloads |
 
 - **Licence.** Tatoeba states that sentence text is CC BY 2.0 FR and that the
@@ -606,7 +607,10 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
   near-duplicates and sentences with too little dictionary coverage or no word
   that links are dropped; sentences by self-declared native speakers rank first;
   each word keeps at most `maxPerWord` sentences. Chinese single-character words
-  are character entries, to which the importer links no sentences.
+  are character entries, which this pack leaves out; `zh-sentences-tatoeba-chars`
+  files its simplified sentences of 5 to 20 characters under them (lowest HSK
+  character level first, up to 5 per character, only where the segmenter reads
+  the character as a word of its own; a group with `"kind": "character"`).
 - **How to produce the packs** (from `server/`, with access to
   downloads.tatoeba.org):
   1. Re-read <https://tatoeba.org/en/downloads> and
@@ -628,6 +632,9 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
      `node scripts/check-sources.mjs` and commit `pin.json`, `rules.json` and
      both pack folders together: once `pin.json` is pinned, `check-sources` requires
      both packs at the pinned export date. A build without a pin is refused.
+  5. After a new `zh-sentences-tatoeba`, `go run ./tools/tatoeba chars` (from
+     `server/`, no download) rewrites `plugins/data/zh-sentences-tatoeba-chars`
+     from it; commit both.
 
 ## OpenJLPT word sentences and short meanings (#373)
 
