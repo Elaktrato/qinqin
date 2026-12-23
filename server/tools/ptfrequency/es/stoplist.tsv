@@ -1,0 +1,32 @@
+# Words and listed forms that take no count in es-frequency, so they never enter the Top 500/1000/2000 decks (Spanish
+# plan S3, #207; the Portuguese rules of REVIEW.md). One line each: an es-words key or headword (every word written
+# so), or "list:" and a form as FrequencyWords writes it (the form counts for no word); a tab; the reason. A line that
+# matches nothing is listed in the build's REPORT-frequency.md.
+#
+# Entries that take a verb's or another word's count: the listed form is almost always that other word (first pass,
+# 2026-12-23, before the teacher review).
+son|noun	"son" is ser's (they are); the noun (a tone, the Cuban son) is rare
+he|adverb	"he" is haber's (I have); "he aquí" is literary
+he|interjection	"he" is haber's; obsolete "hey"
+hay|adverb	"hay" is haber's (there is); a misspelling of ahí
+hay|interjection	"hay" is haber's; a misspelling of ay
+hace|preposition	"hace" is hacer's (it does, it's been); "hace dos años" is taught with hacer
+veces|preposition	"veces" is the plural of vez; the multiplication "times" is rare
+mira|interjection	"mira" is mirar's imperative
+pasa|noun	"pasa" is pasar's; the raisin is rare
+toma|noun	"toma" is tomar's
+espera|noun	"espera" is esperar's (wait!); the noun keeps its forms in "la espera" less often
+trata|noun	"trata" is tratar's; the trafficking noun is rare
+amo|noun	"amo" is amar's (I love)
+amo|interjection	"amo" is amar's
+recuerdo|noun	"recuerdo" is mostly recordar's (I remember)
+dicho|determiner	"dicho" is decir's participle
+ido|noun	"ido" is ir's participle; the Ido language
+dije|noun	"dije" is decir's (I said)
+buena|noun	"buena" is the feminine of bueno; obsolete "inheritance"
+nueva|noun	"nueva" is the feminine of nuevo; "news" is dated
+primera|noun	"primera" is the feminine of primero
+vale|noun	"vale" is valer's and the Spain "okay"; the voucher is rare
+sus|interjection	"sus" is the possessive
+sus|adjective	"sus" is the possessive
+list:mas	subtitles write más without its accent; the literary "but" (mas) is rare

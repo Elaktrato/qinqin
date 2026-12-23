@@ -299,3 +299,39 @@ read it: unmatched lines get their headword, and B1/B2 words that are noise or t
   plurals *pais* "parents" and *filhos* "children" on the pai and filho cards; *você* glossed with care (the polite
   default is *o senhor / a senhora*); *obrigada* on the obrigado card.
 - Homographs share one card (P5a.5): colher (verb and noun), acordo (noun and form of acordar), volta.
+
+# es-frequency and es-levels (Spanish plan S3, #207, #203)
+
+The Spanish of Spain taught; built with `--language es` from FrequencyWords' `es_full.txt` (es/pin.json) and the
+es-words/es-forms of a local build of `spanishpacks` on kaikki.org's extracts (2026-12-23). The teachers are agents
+acting as native teachers of Spanish from Spain, not yet a person (humanReviewed: false).
+
+## Builder pass (2026-12-23): what the first Top 500 showed
+
+- *me* was Latin American in es-words (its one kept sense was the Latin American expletive; "accusative of yo" is a
+  form sense): spanishpacks now looks at the form senses too before it calls a word Latin American.
+- German Wiktionary's "Konjugierte Form" pages (*estás*, *estamos*) made entries of their own: dropped.
+- *eso*, *ellos*, *ti*, *aquello*, *sobrina*, *enfermera*, *peor* were form pages only, so no entry: a pronoun's
+  neuter, prepositional or plural form, a "female equivalent" and a comparative are now entries too.
+- Apocopes (*muy*, *gran*, *buen*, *primer*, *algún*, *mi*, *tu*) took no count ("apocopic form of"): for Spanish they
+  keep their count (lang.go `apocopesAreWords`).
+- *sólo* ("superseded spelling of solo") counted for nothing: an es-words entry of variety `old` counts for its
+  `spelling`.
+- es/stoplist.tsv, first pass: the noun and interjection entries that take a verb's count (*son*, *he*, *hay*,
+  *mira*, *pasa*, *toma*, *espera*, *dicho*, *ido*, *dije*...) and `list:mas` (subtitles' *más* without its accent).
+
+## Round 1 (2026-12-23): placing A1 and A2
+
+One teacher drafted A1 (518) and A2 (774) with sets and 232 kept-out lines from the 4,000 most frequent taught words
+and the Portuguese placements as a model; the builder added the pronouns the dictionary lacked at draft time (*eso*,
+*ellos*, *ti*, *aquello*, *peor* and five female nouns). A second teacher reviewed it: 68 additions (*cosa*, *verdad*,
+*vida*, *problema*, *lugar*, *gran*/*buen*, *tener sueño*/*ganas*/*prisa*, *tapa*...), 31 moves (A2 to A1: *música*,
+*película*, *perro*, *primero*, *precio*, *rubio*/*moreno*...; A2 out to B1+: *ello*, *ambos*, *sino*, *incluso*,
+*existir*...), 22 removals and 17 keep-outs (Latin American words es-words does not mark: *auto*, *celular*, *jugo*,
+*estacionar*, *empacar*, *vos*; forms: *segunda*, *perra*, *ama*, *tenia*). All applied: A1 559, A2 790, kept out 247.
+
+Not es-words headwords, so not placed: *mis*, *tus*, *padres*, *vacaciones* (*vacación* placed), *ducharse*
+(*duchar* placed); *regresar* is Latin American in English Wiktionary (`Latin-America, colloquial`), so it gets no
+level although it is used in Spain.
+
+Still to do: a round on the B1/B2 fill (`REPORT-levels.md`'s samples) and on the Top 500 after these fixes.

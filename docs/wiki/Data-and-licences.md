@@ -532,12 +532,20 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   *ser*) and a contraction to its parts (*del*: *de*, *el*)
   ([lemma contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/lemma/README.md), "Spanish
   grammemes").
+- `es-frequency` (#207, plan S3) and `es-levels` (#203): the frequency ranks of the `es-words` words, from Hermit
+  Dave's FrequencyWords list for Spanish (OpenSubtitles 2018, CC BY-SA 4.0 content; pinned in
+  `server/tools/ptfrequency/es/pin.json`), and estimated A1–B2 levels, "not official Instituto Cervantes levels".
+  `go run ./tools/ptfrequency --language es` builds them with the Portuguese rules (forms count for their words, the
+  stoplist `es/stoplist.tsv`), plus two Spanish ones: a short form before the noun (*muy*, *gran*, *primer*) keeps its
+  own count, and a spelling no longer used counts for today's (*sólo* for *solo*). Latin American words keep a rank but
+  never enter the Top decks or a level. A1 and A2 are the teachers' placements (`es/levels-placements.tsv`, reviewed
+  by agents acting as native teachers of Spanish from Spain, not yet by a person); B1 and B2 are filled by frequency.
 
 **Building them** (maintainers): label a pull request `spanish-packs` (or run the `spanish-packs` workflow by hand once
 it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/Spanish/` and
 `https://kaikki.org/dewiktionary/Spanisch/` and, for the fill-in, German Wiktionary's German entries and English
 Wiktionary's English entries, reads each Wiktionary's licence page (and stops when it names no CC BY-SA licence),
-records each file's URL, size and SHA-256 in its summary, builds the four packs, writes the build report and the
+records each file's URL, size and SHA-256 in its summary, downloads the pinned FrequencyWords list, builds the six packs, writes the build report and the
 `remote-packs.tsv` lines (language `es`; gloss `-` except `de` for `dewiktionary-es-de`) and uploads the pack folders as
 `spanish-packs`, the report with `review-sample.tsv` and `filled.tsv` as `spanish-packs-report` and the zips as
 `spanish-packs-release`. Locally, from `server/`:
