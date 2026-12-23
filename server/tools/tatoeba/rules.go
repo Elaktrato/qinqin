@@ -52,6 +52,9 @@ type Rules struct {
 	// Malay are the rules of the Malay pack (#210), built by the malay
 	// command the same way, from Tatoeba's Standard Malay (zsm) only.
 	Malay *FiledRules `json:"malay,omitempty"`
+	// Lithuanian are the rules of the Lithuanian packs (#206), built by the
+	// lithuanian command as the Russian ones.
+	Lithuanian *FiledRules `json:"lithuanian,omitempty"`
 
 	sum string // SHA-256 of the file, recorded in ATTRIBUTION.md
 }
@@ -536,6 +539,14 @@ func (r Rules) check() error {
 		}
 		if r.Malay.Variety != nil || r.Malay.Context != nil || len(r.Malay.HeldWords) > 0 {
 			return fmt.Errorf("malay: the variety filter, the context rules and heldWords are Portuguese only")
+		}
+	}
+	if r.Lithuanian != nil {
+		if err := r.Lithuanian.check("lithuanian"); err != nil {
+			return err
+		}
+		if r.Lithuanian.Variety != nil || r.Lithuanian.Context != nil || len(r.Lithuanian.HeldWords) > 0 {
+			return fmt.Errorf("lithuanian: the variety filter, the context rules and heldWords are Portuguese only")
 		}
 	}
 	for _, code := range sortedKeys(r.Languages) {

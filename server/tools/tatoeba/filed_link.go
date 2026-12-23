@@ -352,11 +352,17 @@ func (l *wordLinker) linkRows(t wordToken) ([]formRow, linkKind) {
 	if len(rows) == 0 {
 		return nil, linkUnknown
 	}
-	written := strings.ToLower(lang.StripStress(t.text))
+	written := strings.ToLower(l.plain(t.text))
 	if exact := slices.DeleteFunc(slices.Clone(rows), func(r formRow) bool { return strings.ToLower(r.form) != written }); len(exact) > 0 {
 		rows = exact
 	}
 	return rows, linkFiled
+}
+
+// plain is a word as written without its stress or accent marks (Russian
+// stress; Lithuanian accents: Vaĩkas is vaikas).
+func (l *wordLinker) plain(s string) string {
+	return lang.StripReading(l.words.language, lang.StripStress(s))
 }
 
 // link files toks[i]: the entry it is filed under (when linkFiled or
@@ -367,7 +373,7 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 	if how != linkFiled {
 		return entryWord{}, how, nil
 	}
-	written := strings.ToLower(lang.StripStress(t.text))
+	written := strings.ToLower(l.plain(t.text))
 	type pair struct{ lemma, pos string }
 	pairsOf := func(rows []formRow) []pair {
 		var pairs []pair

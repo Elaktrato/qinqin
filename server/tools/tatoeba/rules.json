@@ -1125,6 +1125,36 @@
       {"packId": "ms-sentences-tatoeba-en", "name": "Tatoeba Malay sentences with English translations", "translation": "eng"}
     ]
   },
+  "lithuanian": {
+    "notes": [
+      "The Lithuanian packs (#206), built by `go run ./tools/tatoeba lithuanian` in the lithuanian-packs workflow from Tatoeba's per-language files, lemmatised through lt-forms (and the AI-written lt-forms-ai) and filed under the lt-words (and lt-words-ai) entries by their keys; a group's reading is the entry's accented form.",
+      "One pack per translation language (the one-pair rule, docs/sources.md R0.3); the shared rules above (tags, reviews, orphans, maxPerWord) apply. Sentences are filed shortest first, at most 200 characters; a word spelled like a headword is a form of it, as for Portuguese.",
+      "A word the form index leads to several lemmas, a lemma with several lt-words entries of its part of speech (antis \"duck\" and antis \"bosom\") and a name are not filed; the counts are in report-lt.txt.",
+      "skip-lt.tsv beside this file holds the sentences a teacher review leaves out; it is empty until the first review of a lithuanian-packs run's review-lt.tsv."
+    ],
+    "tatoeba": "lit",
+    "minRunes": 4,
+    "maxRunes": 200,
+    "minCoverage": 1,
+    "nameShare": 0.5,
+    "nameMinCount": 3,
+    "denyWords": [],
+    "skipWords": [],
+    "reviewWords": 1500,
+    "packs": [
+      {
+        "packId": "lt-sentences-tatoeba-en",
+        "name": "Tatoeba Lithuanian sentences with English translations",
+        "translation": "eng"
+      },
+      {
+        "packId": "lt-sentences-tatoeba-de",
+        "name": "Tatoeba Lithuanian sentences with German translations",
+        "translation": "deu",
+        "glossLanguage": "de"
+      }
+    ]
+  },
   "languages": {
     "ja": {
       "tatoeba": "jpn",

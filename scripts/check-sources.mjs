@@ -61,6 +61,8 @@
 //   n. the Malay packs (#210, MALAY_PACKS): rule l for "language": "ms" (docs/sources.md, "Malay (#210)").
 //   o. the Korean packs (#209, KOREAN_PACKS): rule l for "language": "ko" (docs/sources.md, "Korean").
 //   p. the Spanish packs (#207, SPANISH_PACKS): rule l for "language": "es" (docs/sources.md, "Spanish (#207)").
+//   q. the Lithuanian packs (#206, LITHUANIAN_PACKS): rule l for "language": "lt" (docs/sources.md, "Lithuanian
+//      (#206)").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -519,7 +521,29 @@ export const KOREAN_PACKS = {
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o and p). */
+
+// ---- Rule q: the Lithuanian packs (#206) ----
+
+/**
+ * The Lithuanian packs server/tools/lithuanianpacks builds (#206; docs/sources.md, "Lithuanian (#206)"), with the
+ * kinds, meaning languages and licences of rule l.
+ */
+export const LITHUANIAN_PACKS = {
+	'lt-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-lt-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-lt-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'lt-words-ai': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-forms-ai': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-de-ai': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'lt-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'lt-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'lt-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+};
+
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p and q). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{
@@ -531,7 +555,8 @@ const ONE_PAIR_LANGUAGES = [
 	},
 	{ lang: 'ms', name: 'Malay', table: MALAY_PACKS, tableName: 'MALAY_PACKS', section: 'Malay (#210)' },
 	{ lang: 'ko', name: 'Korean', table: KOREAN_PACKS, tableName: 'KOREAN_PACKS', section: 'Korean' },
-	{ lang: 'es', name: 'Spanish', table: SPANISH_PACKS, tableName: 'SPANISH_PACKS', section: 'Spanish (#207)' }
+	{ lang: 'es', name: 'Spanish', table: SPANISH_PACKS, tableName: 'SPANISH_PACKS', section: 'Spanish (#207)' },
+	{ lang: 'lt', name: 'Lithuanian', table: LITHUANIAN_PACKS, tableName: 'LITHUANIAN_PACKS', section: 'Lithuanian (#206)' }
 ];
 
 /**
@@ -879,7 +904,8 @@ export function checkSources(root) {
 		...Object.keys(PORTUGUESE_PACKS),
 		...Object.keys(MALAY_PACKS),
 		...Object.keys(KOREAN_PACKS),
-		...Object.keys(SPANISH_PACKS)
+		...Object.keys(SPANISH_PACKS),
+		...Object.keys(LITHUANIAN_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 

@@ -1,0 +1,62 @@
+Tatoeba Lithuanian sentences (#206), downloaded 2026-12-23, version tatoeba@2026-12-23+qinqin@fixture
+rules SHA-256 cd1a741433e2947dd753390f44869f9a47ea7a34626221ebde8b5b76a4f80ab0, max 5 per word, 4 to 200 characters
+words: lt-words fixture, lt-words-ai fixture; form index: lt-forms fixture, lt-forms-ai fixture (15 rows read)
+licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
+
+lt-sentences-tatoeba-en (translations: eng)
+  sentences read (lit): 10, past the text filters: 9
+  dropped:
+    orphan (no owner): 0
+    owner not native (nativeOnly): 0
+    unreliable tag: 1
+    deny tag: 0
+    negative review: 0
+    control characters in the text: 0
+    length out of bounds: 0
+    deny word: 0
+    no usable translation: 0
+    near duplicate: 0
+    words the form index does not know: 1
+    no word that files: 0
+    skip list (teacher review): 0
+  bundled: 8 sentences under 13 words (24 sentence rows after import)
+
+lt-sentences-tatoeba-de (translations: deu)
+  sentences read (lit): 10, past the text filters: 3
+  dropped:
+    orphan (no owner): 0
+    owner not native (nativeOnly): 0
+    unreliable tag: 1
+    deny tag: 0
+    negative review: 0
+    control characters in the text: 0
+    length out of bounds: 0
+    deny word: 0
+    no usable translation: 6
+    near duplicate: 0
+    words the form index does not know: 0
+    no word that files: 0
+    skip list (teacher review): 0
+  bundled: 3 sentences under 7 words (10 sentence rows after import)
+
+filing (each word of the sentences past the text filters):
+  filed under one word: 27 (90.0%)
+  names (not filed): 1 (3.3%)
+  forms of several words (not filed): 0 (0.0%)
+  lemmas with several entries of their part of speech (not filed): 1 (3.3%)
+  lemmas without a lt-words entry (not filed): 0 (0.0%)
+  skipWords (not filed): 0 (0.0%)
+  not in the form index: 1 (3.3%)
+
+most frequent ambiguous words:
+
+most frequent homograph lemmas:
+  antis|noun antis|noun|2 (1)
+
+most frequent lemmas without a lt-words entry:
+
+most frequent words the index does not know:
+  name (1)
+
+skip list: 1 lines, 0 matched a sentence
+  line 2 matched nothing (sentence 9000099 gone, filtered out or no longer filed under *)

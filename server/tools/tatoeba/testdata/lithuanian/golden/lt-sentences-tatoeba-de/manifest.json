@@ -1,0 +1,12 @@
+{
+  "id": "lt-sentences-tatoeba-de",
+  "name": "Tatoeba Lithuanian sentences with German translations",
+  "version": "tatoeba@2026-12-23+qinqin@fixture",
+  "type": "sentences",
+  "language": "lt",
+  "glossLanguage": "de",
+  "format": "json",
+  "license": "CC BY 2.0 FR (some sentences CC0 1.0); filing under words from lt-forms and lt-words, CC BY-SA 4.0",
+  "attribution": "Tatoeba (https://tatoeba.org) and its contributors; each sentence shows its owner and links to its Tatoeba page (full list: the pack's credits.tsv); filed under the words of lt-words with the lt-forms index (English and German Wiktionary contributors via kaikki.org, CC BY-SA 4.0) and of lt-words-ai with lt-forms-ai (written by an AI model for qinqin, CC BY-SA 4.0)",
+  "notice": "Lithuanian example sentences with German translations from [Tatoeba](https://tatoeba.org), downloaded on 2026-12-23, written by Tatoeba's contributors and shared under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/); some are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Each sentence shows its owner (as listed by Tatoeba) and links to its page on Tatoeba, where it is shown in the app; all of them are also listed in the pack's credits.tsv.\n\nqinqin chose these sentences with a program: it kept sentences with a German translation, dropped flagged, negatively reviewed, duplicate and unsuitable ones and those with words its form index does not know, and filed each under the dictionary words its words are forms of (lt-words, through the lt-forms index: Wiktionary, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); lt-words-ai, through lt-forms-ai: written by an AI model), at most 5 a word, shortest first; a word that could be a form of several words is not filed. No person has reviewed the sentences, and no review by agents acting as teachers has been made yet. The selection and the filing were made automatically and may contain errors."
+}

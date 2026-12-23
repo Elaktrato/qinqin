@@ -609,6 +609,63 @@ records each file's URL, size and SHA-256 in its summary, downloads the pinned F
 go run ./tools/spanishpacks build --enwikt kaikki.org-dictionary-Spanish.jsonl --dewikt kaikki.org-dictionary-Spanisch.jsonl --version kaikki-YYYY-MM-DD --out /tmp/es-packs \
   --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
 ```
+## Lithuanian
+
+Lithuanian is a study language with English or German meanings (#206), with the same rules as Russian: one language
+pair per dictionary pack, the shared data in a language-only pack. `server/tools/lithuanianpacks` builds, from
+kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0):
+
+- `lt-words` (language-only, no meanings): every word with its accent marks as its reading (type `stress`: *vaĩkas*,
+  the acute, grave or tilde over the stressed syllable, shown over the word like Russian stress), its part of speech,
+  gender, the declension (seven cases, an adjective's genders in both numbers) and the conjugation (present, past,
+  past frequentative, future, conditional, imperative;
+  [inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)).
+- `enwiktionary-lt-en` and `dewiktionary-lt-de`: the English and German meanings, keyed to the `lt-words` entries.
+  Install `lt-words` first.
+- `lt-forms` (type `lemma-forms`): the form index that leads a case form or a conjugated verb to its word (*vaiko*:
+  *vaikas*; *ėjo*: *eiti*), from lt-words' tables and the pages of inflected forms.
+- `lt-frequency`: FrequencyWords' Lithuanian subtitle list (CC BY-SA 4.0), each form's count given to its word (a
+  function word keeps its headword's count, *kas* not *kasti*; a form of several words is shared by how common each is
+  otherwise, a word's own headword spelling counting for it on its other forms, each starting from a little; a negated verb form,
+  *nežinau*, counts for *žinoti*).
+- The AI-written packs, apart from Wiktionary's and labelled so: `lt-words-ai` and `lt-forms-ai` (frequent words and
+  forms Wiktionary lacks: *na*, *pamiršti*; *pamiršau* → *pamiršti*), `lt-en-ai` (their English meanings) and `lt-de-ai`
+  (their German meanings, and German meanings for the Wiktionary words German Wiktionary lacks). An AI model (Claude)
+  wrote them from the most frequent subtitle forms no Wiktionary word explained; its answers are committed beside the
+  tool (`ai-gaps.jsonl.gz`, `ai-de.jsonl.gz`), and `frequency` writes `unmatched.tsv`, the next round's input. Nobody
+  has checked them line by line. `lt-frequency` counts their words too.
+- `lt-sentences-tatoeba-en` and `lt-sentences-tatoeba-de`: Tatoeba's Lithuanian sentences (CC BY 2.0 FR, some CC0
+  1.0) with an English or a German translation, filed under the words their words are forms of through `lt-forms` and
+  `lt-forms-ai` (`server/tools/tatoeba lithuanian`, the same filter and licence check as the Russian packs). Without
+  the AI packs installed, the groups of their words are usually skipped.
+- `lt-levels` (committed): estimated A1–B2 word levels (not official levels), 4,728 words (4,738 entries) placed by entry key
+  (with their accent marks where the dictionary gives them) by agents acting as native-speaker teachers of Lithuanian,
+  each level in `lt-frequency` order; CC BY-SA 4.0.
+  Rebuild it after editing `server/tools/lithuanianpacks/levels-placements.tsv`: remove `../plugins/data/lt-levels`
+  first, then run `go run ./tools/lithuanianpacks levels --packs <dir> --version YYYY-MM-DD --out ../plugins/data`,
+  where `<dir>` holds `lt-words`, `lt-words-ai` and `lt-frequency`.
+
+**Building them** (maintainers): label a pull request `lithuanian-packs` (or run the `lithuanian-packs` workflow by
+hand). It downloads the two extracts, reads each Wiktionary's licence page (it stops unless it names CC BY-SA), builds
+the packs and `lt-frequency`, downloads Tatoeba's files and builds the sentence packs (it stops unless Tatoeba's
+downloads page states CC BY 2.0 FR), writes `REPORT.md`, `REPORT-frequency.md`, `report-lt.txt` and the pin lines into
+its summary, and uploads the pack folders (`lithuanian-packs`), the reports (`lithuanian-packs-report`) and the zips
+(`lithuanian-packs-release`). Locally, from `server/`:
+
+```sh
+go run ./tools/lithuanianpacks build --enwikt kaikki.org-dictionary-Lithuanian.jsonl \
+  --dewikt kaikki.org-dictionary-Litauisch.jsonl --version <version> --out <dir>
+go run ./tools/lithuanianpacks frequency --packs <dir> --list lt_full.txt --version <version> --out <dir>
+go run ./tools/tatoeba lithuanian --sentences lit_sentences_detailed.tsv --sentences eng_sentences_detailed.tsv \
+  --sentences deu_sentences_detailed.tsv --links lit-eng_links.tsv --links lit-deu_links.tsv --tags tags.csv \
+  --user-languages user_languages.csv --reviews users_sentences.csv --forms <dir>/lt-forms --forms <dir>/lt-forms-ai \
+  --words <dir>/lt-words --words <dir>/lt-words-ai --licence-page downloads.html --export-date <YYYY-MM-DD> \
+  --version <version> --out <dir> --reports <dir>
+```
+
+**Publishing.** None is pinned yet: they reach a server once their zips are uploaded to a `data-*` pre-release and their
+lines are committed to `plugins/data/remote-packs.tsv`; until then an administrator installs a build by hand (an upload
+in Server admin → Packs, or `qinqin seed --packs <folder>`).
 
 ## Local-only packs
 

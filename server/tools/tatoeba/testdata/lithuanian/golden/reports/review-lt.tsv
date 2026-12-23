@@ -1,0 +1,25 @@
+rank	key	word	id	text	en	de
+1	knyga|noun	knyga	9000001	Aš skaitau knygą.	I am reading a book.	Ich lese ein Buch.
+1	knyga|noun	knyga	9000010	Vaĩkas skaĩto knỹgą.	The child is reading a book.	
+1	knyga|noun	knyga	9000009	Na, aš pamiršau knygą.	Well, I forgot the book.	
+1	knyga|noun	knyga	9000002	Jis skaito seną knygą.	He is reading an old book.	Er liest ein altes Buch.
+1	knyga|noun	knyga	9000008	Jis skaito Petro knygą.	He is reading Peter's book.	
+2	skaityti|verb	skaityti	9000001	Aš skaitau knygą.	I am reading a book.	Ich lese ein Buch.
+2	skaityti|verb	skaityti	9000010	Vaĩkas skaĩto knỹgą.	The child is reading a book.	
+2	skaityti|verb	skaityti	9000002	Jis skaito seną knygą.	He is reading an old book.	Er liest ein altes Buch.
+2	skaityti|verb	skaityti	9000008	Jis skaito Petro knygą.	He is reading Peter's book.	
+3	jis|pronoun	jis	9000006	Jis yra didelis.	He is big.	Er ist groß.
+3	jis|pronoun	jis	9000002	Jis skaito seną knygą.	He is reading an old book.	Er liest ein altes Buch.
+3	jis|pronoun	jis	9000008	Jis skaito Petro knygą.	He is reading Peter's book.	
+4	aš|pronoun	aš	9000001	Aš skaitau knygą.	I am reading a book.	Ich lese ein Buch.
+4	aš|pronoun	aš	9000009	Na, aš pamiršau knygą.	Well, I forgot the book.	
+5	būti|verb	būti	9000006	Jis yra didelis.	He is big.	Er ist groß.
+5	būti|verb	būti	9000003	Mes buvome namuose.	We were at home.	
+6	didelis|adjective	didelis	9000006	Jis yra didelis.	He is big.	Er ist groß.
+7	mes|pronoun	mes	9000003	Mes buvome namuose.	We were at home.	
+8	namas|noun	namas	9000003	Mes buvome namuose.	We were at home.	
+9	na|particle	na	9000009	Na, aš pamiršau knygą.	Well, I forgot the book.	
+10	pamiršti|verb	pamiršti	9000009	Na, aš pamiršau knygą.	Well, I forgot the book.	
+11	plaukti|verb	plaukti	9000004	Antis plaukia.	The duck is swimming.	
+12	senas|adjective	senas	9000002	Jis skaito seną knygą.	He is reading an old book.	Er liest ein altes Buch.
+13	vaikas|noun	vaikas	9000010	Vaĩkas skaĩto knỹgą.	The child is reading a book.	

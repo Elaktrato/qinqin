@@ -17,7 +17,9 @@
 // russian builds the two Russian packs (#720) from files the russian-packs
 // workflow downloads, with the same filter (russian.go); portuguese the two
 // European Portuguese packs (#744) from files the portuguese-packs workflow
-// downloads, with a variety filter on top (portuguese.go, variety.go).
+// downloads, with a variety filter on top (portuguese.go, variety.go);
+// lithuanian the two Lithuanian packs (#206) from files the lithuanian-packs
+// workflow downloads, as russian does (lithuanian.go).
 package main
 
 import (
@@ -46,6 +48,7 @@ const usage = `usage (from server/):
 ` + portugueseUsage + `
 ` + spanishUsage + `
 ` + malayUsage + `
+` + lithuanianUsage + `
 common flags: --root (repository root, default ..), --pin, --export, --rules, --out, --reports`
 
 func run(ctx context.Context, args []string, log io.Writer) error {
@@ -62,6 +65,8 @@ func run(ctx context.Context, args []string, log io.Writer) error {
 		return runSpanish(rest, log)
 	case "malay":
 		return runMalay(rest, log)
+	case "lithuanian":
+		return runLithuanian(rest, log)
 	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(log)
