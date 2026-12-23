@@ -14,18 +14,19 @@ phrase	(?:a|de|em|para|sem) você(?:[.,;:!?…]|$)	1	9500095	Isto é para você.
 phrase	todo mundo	1	9500086	Todo mundo gosta de café.
 phrase	^meu nome é	1	9500094	Ele chegou. Meu nome é Rita.
 phrase	(?:telefone|o|um|meu|teu|seu|nosso|no|do|ao|pelo|num|este|esse|aquele|neste|nesse) celular	1	9500052	Ela tem um celular.
-dropped	a Brazilian word or spelling: ônibus	15	9500041	Vou de ônibus.
-dropped	a Brazilian word or spelling: time	15	9500043	O time ganhou.
-dropped	a pronoun before the verb at the start of a sentence: Te amo	15	9500048	Te amo.
-dropped	a pronoun before the verb at the start of a sentence: Lhe disse	15	9500049	Lhe disse que sim.
-dropped	a Brazilian word or spelling: celular	15	9500052	Ela tem um celular.
-dropped	a Brazilian word or spelling: ônibus	15	9500053	O ônibus é bom.
-dropped	a spelling from before 1990: acção	15	9500061	É uma acção boa.
-dropped	a spelling from before 1990: óptimo	15	9500062	Está óptimo!
-dropped	the progressive with a gerund: Continua … chovendo	15	9500081	Continua chovendo.
-dropped	a pronoun before the verb at the start of a sentence: Eu te amo	15	9500084	Eu te amo.
-dropped	a pronoun before the verb at the start of a sentence: Ele nos ajudou	15	9500085	Ele nos ajudou.
-dropped	a phrase on the teachers' list: Todo mundo (Portugal: toda a gente, todo o mundo)	15	9500086	Todo mundo gosta de café.
-dropped	a spelling from before 1990: óptimo	15	9500090	Isto está óptimo!
-dropped	a phrase on the teachers' list: Meu nome é (Portugal: O meu nome é, Chamo-me)	15	9500094	Ele chegou. Meu nome é Rita.
-dropped	a phrase on the teachers' list: para você. (Portugal: si after a preposition. Clause end only (para você ver is European))	15	9500095	Isto é para você.
+dropped	a Brazilian word or spelling: ônibus	16	9500041	Vou de ônibus.
+dropped	a Brazilian word or spelling: time	16	9500043	O time ganhou.
+dropped	a pronoun before the verb at the start of a sentence: Te amo	16	9500048	Te amo.
+dropped	a pronoun before the verb at the start of a sentence: Lhe disse	16	9500049	Lhe disse que sim.
+dropped	a Brazilian word or spelling: celular	16	9500052	Ela tem um celular.
+dropped	a Brazilian word or spelling: ônibus	16	9500053	O ônibus é bom.
+dropped	a spelling from before 1990: acção	16	9500061	É uma acção boa.
+dropped	a spelling from before 1990: óptimo	16	9500062	Está óptimo!
+dropped	tagged Brazilian Portuguese: brazil	16	9500071	Vou ao Brasil.
+dropped	the progressive with a gerund: Continua … chovendo	16	9500081	Continua chovendo.
+dropped	a pronoun before the verb at the start of a sentence: Eu te amo	16	9500084	Eu te amo.
+dropped	a pronoun before the verb at the start of a sentence: Ele nos ajudou	16	9500085	Ele nos ajudou.
+dropped	a phrase on the teachers' list: Todo mundo (Portugal: toda a gente, todo o mundo)	16	9500086	Todo mundo gosta de café.
+dropped	a spelling from before 1990: óptimo	16	9500090	Isto está óptimo!
+dropped	a phrase on the teachers' list: Meu nome é (Portugal: O meu nome é, Chamo-me)	16	9500094	Ele chegou. Meu nome é Rita.
+dropped	a phrase on the teachers' list: para você. (Portugal: si after a preposition. Clause end only (para você ver is European))	16	9500095	Isto é para você.

@@ -1,5 +1,6 @@
 // Problem reports (docs/contracts/problem-reports/): a person's report to this server's administrators and their own
 // list, the administrators' inbox with its statuses and Markdown export, and the reader keys an AI uses.
+import type { Reauth } from '#lib/admin/reauth.ts';
 import { api, apiBlob } from './client';
 
 export const PROBLEM_KINDS = ['bug', 'content', 'idea', 'other'] as const;
@@ -140,11 +141,11 @@ export async function readerKeys(): Promise<ReaderKey[]> {
 		.keys;
 }
 
-/** A new reader key: `key` is shown once. */
-export async function createReaderKey(name: string): Promise<{ key: string; info: ReaderKey }> {
+/** A new reader key: `key` is shown once. The administrator re-authenticates (admin-reauth.json). */
+export async function createReaderKey(name: string, reauth: Reauth): Promise<{ key: string; info: ReaderKey }> {
 	return api<{ key: string; info: ReaderKey }, 'POST /api/admin/problem-reports/keys'>(
 		'/api/admin/problem-reports/keys',
-		{ method: 'POST', body: { name } }
+		{ method: 'POST', body: { name, ...reauth } }
 	);
 }
 

@@ -1,6 +1,6 @@
 # German topic labels: teacher review
 
-`server/internal/topics/labels/de.json` gives 2,987 German words their topics (the 49 themes of
+`server/internal/topics/labels/de.json` gives 5,017 German words their topics (the 49 themes of
 `docs/contracts/topics/topics.json`), so the German course (`de-course`) can fill its units by theme. Built by
 `node scripts/build-topic-labels.mjs` from the batches in this folder. CC BY-SA 4.0 (keyed to the German dictionary
 packs' headwords, from German Wiktionary; `scripts/topics/NOTICE.md`). **Reviewed by agents acting as teachers of
@@ -8,8 +8,9 @@ German, not yet by a person** (`humanReviewed: false`).
 
 ## The words
 
-- **≈ A1–B1 of `de-levels`** (2,944 words: A1 697, A2 845, B1 1,402; 43 more since round 2), each keyed to the entry the server resolves the
-  level row to (the headword of `dewiktionary-hr` or `de-hr-ai`). ≈ B2 is not labelled; its words fill by order.
+- **≈ A1–B2 of `de-levels`** (5,017 words: A1 697, A2 845, B1 1,402 in round 1, 43 ≈ A1–B1 nouns in round 2, B2 2,030
+  in the ≈ B2 round), each keyed to the entry the server resolves the level row to (the headword of `dewiktionary-hr`
+  or `de-hr-ai`).
 - Labels are whole words, no sense rows: the two German meaning packs number their senses differently. A word with two
   common meanings in different themes gets both topics.
 - The agents read each word, its level and the packs' Croatian meanings (partly AI-written; the agents were told to
@@ -20,7 +21,7 @@ German, not yet by a person** (`humanReviewed: false`).
 Agent personas (`scripts/topics/reviewers.json`), each given the topic list, the rules and its batch:
 
 - `de-labeller`: a lexicographer and teacher of German as a foreign language, suggests the topics;
-- `de-teacher-1`: a native Croatian speaker from Zagreb, fifteen years teaching German to Croatian adults (A1–B1),
+- `de-teacher-1`: a native Croatian speaker from Zagreb, fifteen years teaching German to Croatian adults (A1–B2),
   builds theme-based units;
 - `de-teacher-2`: a native German speaker from Munich who lived in Vienna and teaches German to Croatian adults in
   Split; writes graded readers, checks meanings and false friends;
@@ -39,3 +40,9 @@ Staatsangehörigkeit, Fest, Recht, Mittel, ...): `batch-07.json`, same personas 
 words (36 as suggested, 5 changed alike: Klasse also transport for erste/zweite Klasse, Recht also thinking for Recht
 haben, Mittel health and money, Tempo movement and transport, Tropfen health and weather); the adjudicator decided
 Staatsangehörigkeit (society, geography) and Felsen (nature).
+
+## ≈ B2 round (2026-12-22): the 2,030 ≈ B2 words
+
+Batches 8–12 (406 words each). The agents read the packs' Croatian meanings and the English meanings of
+`enwiktionary-de-en`, with the same topic list and rules. The two teachers reviewed every suggestion independently
+(each changed 2 to 17 words a batch); the adjudicator decided the 50 words where they differed.

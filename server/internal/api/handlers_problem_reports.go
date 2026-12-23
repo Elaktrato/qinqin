@@ -188,16 +188,22 @@ func (s *adminAPI) handleAdminProblemReportKeys(w http.ResponseWriter, r *http.R
 	writeJSON(w, http.StatusOK, map[string]any{"keys": list})
 }
 
-// handleAdminCreateProblemReportKey serves POST /api/admin/problem-reports/keys {name}: 201 {key, info}; the key is
-// in this answer only.
+// handleAdminCreateProblemReportKey serves POST /api/admin/problem-reports/keys {name, ...proof}: 201 {key, info};
+// the key is in this answer only. A key outlives sessions, so the acting administrator re-authenticates
+// (admin-reauth.json).
 func (s *adminAPI) handleAdminCreateProblemReportKey(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		Name string `json:"name"`
+		adminProof
 	}
 	if !decodeBody(w, r, &in, maxAuthBody, true) {
 		return
 	}
-	key, info, err := s.problemReportStore().CreateKey(r.Context(), userOf(r).ID, in.Name)
+	u := userOf(r)
+	if !s.requireAdminReauth(w, r, u.ID, in.adminProof) {
+		return
+	}
+	key, info, err := s.problemReportStore().CreateKey(r.Context(), u.ID, in.Name)
 	if err != nil {
 		problemReportFail(w, r, err)
 		return

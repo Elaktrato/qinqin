@@ -23,6 +23,21 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Servers upgraded from v0.12.x or earlier** lack the bundled pitch pack `wiktionary-pitch` (new in v0.13.0) until
   `qinqin seed` runs once (`docker compose exec qinqin qinqin seed`); Server admin → Health names it. **Run seed** on
   the Updates page refreshes installed packs only.
+- **From v0.13.0, tested end to end.** The first start of v0.14.0 on a v0.13.0 server applies migrations 127 to 145
+  and was up in about 5 seconds on a test server with three users, five workspaces, about 1,070 cards and 7,900
+  reviews; every account, card, review, deck, book, journal entry, group, token, authenticator, AI key, mail setting
+  and off-site backup setting was still there, and the data packages are rebuilt on their own. Three steps are yours
+  afterwards, and Server admin → Health lists what is left:
+  - **Run seed** on the Updates page (about a minute) brings the Chinese and Japanese grammar packs to version 1.1
+    (their key words, below).
+  - **New packs are not installed on their own.** Server admin → Packs → **Languages on this server** adds a whole
+    language or its meanings in another language (Kanji Kentei levels come with **Install** on Japanese). Packs of no
+    one language, such as the ancient character forms (`glyph-forms`), only come with `qinqin seed`
+    (`docker compose exec qinqin qinqin seed`, about 5 minutes), which on a server upgraded from v0.13.0 installs
+    every bundled pack: Russian, Portuguese and German too, and a font you uninstalled. Health names each missing
+    pack; ignore the ones you do not want.
+  - **A v0.13.0 server backup restored on a second machine keeps its off-site schedule** (only backups made by
+    v0.14.0 turn it off, #579): turn it off there yourself, or both servers write to and prune the same target.
 - **Russian needs its data packs (#705).** The Russian course, grammar lessons, theme decks, Starter words, Cyrillic
   trainer and fonts come with the server, but the words they use (`ru-words` and its meaning packs), the form index
   the Reader looks words up through (`ru-forms`), the frequency list and levels behind the ready-made decks and the
@@ -111,6 +126,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (*scâner* its Brazilian spelling), and Portugal's everyday sense comes first for *bicha* (queue), *pica* (kick,
   buzz), *fação* (faction) and *manifestação* (demonstration). Brazilian slurs and vulgar senses (*boiola*, *buceta*,
   *perereca*, *picudo*, *esporro*) are labelled and come last.
+- **Portuguese lookups no longer name rare verbs for common words.** The Portuguese form index stops leading common
+  words to rare verbs that share their spelling (*aquela* to *aquelar*, *quarto* and *quarta* to *quartar*, *humana*
+  to *humanar*, *começo* to *comedir*) and drops the made-up forms of obsolete verb spellings (*far*: *fada*, *fado*),
+  so the Reader and lookups show the word you are reading. Real verb forms stay (*nada* still finds *nadar*). The
+  dictionary labels *bica* (Lisbon), *garoto* (Portugal's small coffee with milk), *propina* (tuition in Portugal,
+  a bribe in Brazil), *baixa* (sick leave), *mano* (brother) and the insults of *cabra* and Brazilian *rapariga*
+  (vulgar, never first), in English and German.
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
@@ -158,6 +180,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Goethe levels)": no openly licensed German word list by level exists, so agents acting as native-speaker teachers
   placed the 8,000 most frequent German words and reviewed each level, not yet a person. The German course fills its
   units from them.
+- **German with English meanings.** A new remote pack, `enwiktionary-de-en` (English Wiktionary, CC BY-SA 4.0), gives
+  about 91,000 German words their English meanings, with the article and plural of nouns, so German no longer needs
+  Croatian, and a new server offers German in Setup and under Packs → Languages (both list only languages with an
+  English dictionary; the Croatian ones come as extra meanings). Inflected forms (ging, wurde, mir) say what they are
+  a form of and what that word means. The order of meanings was reviewed by agents acting as native-speaker teachers,
+  not yet by a person.
+- **Topics for ≈ B2 German words.** The 2,030 ≈ B2 words of the German levels now have topics too (5,017 German words
+  in all), so the German course can fill its ≈ B2 units by theme. Labelled and reviewed by agents acting as teachers
+  of German, not yet by a person.
 - **A German course for Croatian speakers.** A German workspace gets a course, `de-course`, from the first sounds to
   about B2, explained in Croatian (English in an English interface). It starts with "Before the words" (Prije riječi):
   spelling, long and short vowels, ä ö ü, ei and ie, the two kinds of ch, stress, words that differ in Austria and
@@ -198,9 +229,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **European Portuguese example sentences (#744).** Two new packs, `pt-sentences-tatoeba-en` and
   `pt-sentences-tatoeba-de`, put Tatoeba's Portuguese sentences under the words they use, with an English or a German
   translation (one pack per language; the German one comes with German meanings), each credited to its owner, at most
-  five a word, shortest first. Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral
-  Portuguese is kept: a sentence with a Brazilian word or spelling, a spelling from before 1990, *estou falando* or a
-  pronoun before the verb at the start (*Me diga*) is left out. Words with a Brazilian meaning (*fato*, *propina*) get
+  five a word, shortest first, and those with a usage less common in Portugal (*você*, *em um*, *colocar*) after the
+  others (#837). Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral Portuguese is kept: a
+  sentence with a Brazilian word or spelling, a spelling from before 1990 (*recepção*, *aspecto*), *estou falando* or
+  a pronoun before the verb at the start (*Me diga*, *As coisas se acalmaram*) is left out; a name (*Oscar Wilde*) does
+  not count as a Brazilian word. Words with a Brazilian meaning (*fato*, *propina*) get
   no examples yet, and a sentence that uses one is shown under none of its words. The sentences shown for the 1,500
   most frequent words and those with such a word were read by agents acting as native European Portuguese teachers
   (not yet a person): about 4,300 Brazilian, unnatural or unsuitable sentences, wrong translations and sentences under
@@ -213,10 +246,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   nasal vowels, the special consonants, each with IPA), then first phrases (greetings, *tu* and *o senhor / a
   senhora*, please and thank you) and numbers to 20. Then come ≈ A1, ≈ A2 and ≈ B1, whose units the server fills from
   the installed `pt-levels` list by theme, with the Portuguese grammar lessons (the German ones in a German interface)
-  and, in ≈ A1 and ≈ A2, a short reading text set in Portugal with its translation. The course leaves out about 100
-  words (word forms, names, Brazilian-only and genre words). Written by AI and reviewed by AI agents acting as
-  native European Portuguese teachers (and native German editors for the German), not yet by a person. Its units fill
-  once `pt-levels` is installed.
+  and, in every unit of ≈ A1, ≈ A2 and ≈ B1, a short reading text set in Portugal with its translation (the ≈ B1
+  texts use the unit's grammar: the conjuntivo, conditions, reported speech, pronouns joined to the verb). The course
+  leaves out about 100 words (word forms, names, Brazilian-only and genre words). Written by AI and reviewed by AI
+  agents acting as native European Portuguese teachers (and native German editors for the German), not yet by a
+  person. Its units fill once `pt-levels` is installed.
+- **Set phrases count as met in a course's reading texts.** Once you have met a set phrase the course teaches as one
+  word, such as *bom dia* or *faz favor*, its words no longer show a reading and a meaning where the phrase stands in a
+  unit's text. The Portuguese texts now greet with *Bom dia!* and order *por favor*.
 
 - **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
   lookups, the browser add-on and the server's segmentation lead a Portuguese word to its dictionary word: a conjugated
@@ -230,6 +267,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   take *fim-de-semana*, *hei-de*, *auto-estrada*, *pára-quedas* as older spellings of *fim de semana*, *hei de*,
   *autoestrada*, *paraquedas*. Server admins: the first start adds a column and an index to the word forms table (migration 143,
   instant; filled only by a Portuguese form index).
+- **A form before a spelling-only entry (#835).** When a word you look up or search for is a dictionary entry that only
+  points at another word and also a form of a word, the word comes first: *acabo* ("(Brazil) nonstandard form of
+  acabado") finds *acabar* (I finish) first, in the Reader's lookup, the browser add-on and the dictionary search
+  (online; the offline search keeps its order). An entry with a meaning of its own keeps its place (*como*: how, then
+  *comer*). Any language with a form index (Portuguese, Russian) does the same.
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
@@ -271,7 +313,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   feature of a Portuguese workspace is asked for European Portuguese.
 - **Older Russian books in the Reader.** A word printed in the spelling from before 1918 (ѣ, і, ѳ, ѵ, a final ъ,
   endings such as -аго and -ыя), as in most of Project Gutenberg's Russian books, is looked up and counted as today's
-  word: хлѣбъ is хлеб, Россія Россия, новаго нового, разсказъ рассказ. The browser add-on reads them the same way.
+  word: хлѣбъ is хлеб, Россія Россия, новаго нового, разсказъ рассказ. The browser add-on reads them the same way, and
+  dictionary search finds today's word when the old spelling finds nothing (`хлѣбъ` finds хлеб), on the device too.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
@@ -299,6 +342,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with vocabulary, ≈ B1, and its slowly spoken news, ≈ B2, then DW Deutsch and tagesschau) and Russian ones (BBC News
   Русская служба, DW на русском, Медуза), with CEFR levels beside the HSK and JLPT ones. Neither language has a
   beginner feed yet.
+- **Whole articles straight from the feed in German, Russian and Portuguese.** A feed that carries its articles in full
+  (Meduza, tagesschau) is now read from the feed for these languages too, marked **Full text**, instead of fetching
+  each article's page: an article's own text counts as whole from 80 words, as it did from 400 Chinese or Japanese
+  characters. A feed that carries a sentence or two, or a longer text cut off with "…" or a "Read more" link, still
+  reads the page, and a list of links to other articles inside a feed's text (Meduza's «Читайте также») is left out.
 - **A new server asks which languages to install.** The first administrator's Setup opens with **Languages on this
   server**: pick the study languages (Chinese and Japanese start picked) and any meaning languages besides English,
   and only their dictionaries and data are installed, with the progress on screen. `QINQIN_SEED_LANGUAGES=zh,ja` (and
@@ -677,6 +725,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
   device simply sends it again. Large syncs are also faster.
+- **An older version no longer starts on a newer database.** Starting a qinqin on a database a newer version has
+  migrated (an older image put back after an update, before its backup was restored) used to serve it as if nothing
+  were wrong, writing rows the newer schema reads differently. The server and `qinqin seed` now refuse to start and
+  log which migration they do not know; restore the backup made before the upgrade, or run the newer image again.
+  v0.13.0 and older do not have this check.
 - **A restored server no longer takes over the old server's off-site backups (#579).** A server backup now turns
   scheduled off-site backups off in its copy of the database, so a restore on a second machine does not write to the
   same storage and delete the old server's backups. Server admin → Backups says so; turn the schedule on again there
@@ -787,6 +840,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   comes close), and a row keeps its first 256 glosses. The host update agent now refuses a shared directory that is a
   link or sits inside a directory the container owns: keep it outside the data volume, as the install steps show
   (`/srv/qinqin/updates`).
+
+- **Import limits.** Every library import (a file, a paste, a web page, an epub upload) now takes your one import slot: while
+  another import of yours runs, a new one is refused with "another import is running". One tag or text run of an epub
+  chapter is at most 4 MiB. A web page is not imported (nor read for its feed) when one
+  element has more than 64 attributes, the page more than 200,000 tags or one tag or text run over 4 MiB; a feed
+  is not read when an element has more than 64 attributes, an item more than 256 child elements or elements nest
+  more than 128 deep, nor a feed in UTF-16 or ISO-2022-JP or one that declares a second encoding. A text or PDF over 500,000 paragraphs or 2,000 chapters, or a subtitle file over 2,000,000 cues, is refused as
+  soon as it passes them. Real books, pages and feeds stay far below these.
+- **Problem-report reader keys.** Making a reader key asks for your password (or passkey) like other administrator
+  actions. **Sign everyone else out now** (with required two-step sign-in) also revokes every reader key, and a key
+  is deleted once the administrator who made it is no longer an administrator (demoted, disabled or deleted).
+- **Older spellings in the Reader** are looked up only in the dictionaries you can see.
 
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session

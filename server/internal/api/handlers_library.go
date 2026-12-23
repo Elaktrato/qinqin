@@ -81,7 +81,9 @@ func epubLanguage(tag string) string {
 // library of the caller's workspace named by the "workspace" field
 // (required; 404 when it is not the caller's). The book's language is
 // the epub's dc:language, or the "language" form field only when the
-// epub declares none; it must be the workspace's (422 otherwise).
+// epub declares none; it must be the workspace's (422 otherwise). The
+// parse takes the user's one import slot (429 import_busy while another
+// import runs).
 func (s *studyAPI) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	up, err := intake.Receive(w, r, intake.Epub, "")
@@ -104,6 +106,14 @@ func (s *studyAPI) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	data := up.Data
+	// The parse takes the user's one import slot (shared with the text,
+	// feed and source imports), so one user parses one book at a time.
+	release, ok := s.imports.acquire(u.ID, 1)
+	if !ok {
+		writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
+		return
+	}
+	defer release()
 
 	meta, chapters, err := epub.Parse(bytes.NewReader(data), int64(len(data)))
 	if err != nil {

@@ -1,6 +1,7 @@
 // Search over the kept dictionaries (#455, docs/contracts/offline/search.json): the server's tiers
 // (server/internal/lexicon/search.go) over the device database. In order: the exact written form; in an alphabetic
-// language its other spellings (spellings.ts: haus for Haus, Strasse for Straße); the exact plain reading (the query
+// language its other spellings (spellings.ts: haus for Haus, Strasse for Straße); in Russian, only when nothing was
+// found, today's spellings of a word printed before the 1918 reform (pre1918.ts: хлѣбъ finds хлеб); the exact plain reading (the query
 // normalised by the language pack, searchPlain.ts); in an alphabetic language the written forms the query begins (by
 // rank, then the shortest form); a plain-reading prefix (bopomofo excluded), the two reading tiers each led by the
 // readings that have the tones a Chinese query gives (`hao4` puts hào before hǎo); a bopomofo prefix of the query as
@@ -18,6 +19,7 @@ import type { DictionaryRecord, EntryRecord, OfflineDB } from './db';
 import { baseOf, glossLanguageOf, keptDictionaries, recordsOf } from './entry';
 import { searchPlain } from './searchPlain';
 import { writtenPrefixes, writtenSpellings } from './spellings';
+import { preReformSearchSpellings } from './pre1918';
 import { currentSpellings, formFold } from '#lib/languages/diacritics.ts';
 import { glossRudeMark } from '#lib/entry/senseDisplay.ts';
 import { strongerRude as stronger, type RudeMark } from '#lib/entry/glossLabels.ts';
@@ -135,6 +137,16 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 					.map((entry) => ({ entry, source: 'written' }))
 			);
 		}
+	}
+	// Russian: only when nothing was found, today's spellings of a word printed before the 1918 reform (хлѣбъ finds хлеб).
+	const older = preReformSearchSpellings(language, text);
+	if (older.length > 0 && out.length === 0) {
+		const found = (await Promise.all(older.map((c) => db.entriesByForm(c)))).flat();
+		tier(
+			found
+				.filter((e) => e.forms.some((f) => older.includes(f.text)))
+				.map((entry) => ({ entry, source: 'written' }))
+		);
 	}
 	// The written forms the query begins: after the exact readings, before the reading prefixes (the server's order).
 	let prefixPending = writtenPrefixes(language, text).length > 0;

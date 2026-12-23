@@ -1327,7 +1327,7 @@ de	polícia|noun|2	Polizistin	Polizist, Polizistin	the decks' review D70 (#860):
 de	tela|noun	+last	Leinwand; Gemälde	hand-added (#860, the decks' review D89): in Portugal tela is the canvas or painting; the pair sense stays first
 de	técnico|noun	+last	Techniker; Fachmann	hand-added (#860, the decks' review D96): o técnico do gás, the everyday sense in Portugal; the pair sense stays first
 de	rapariga|noun	+	(Portugal) Mädchen, junge Frau — in Brasilien ein derbes Wort für eine Prostituierte; dort moça oder garota	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
-de	rapariga|noun	+	(Brasilien, abwertend) Hure, Prostituierte	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording; the rude sense labelled and last, as in English
+de	rapariga|noun	+	(Brasilien, vulgär, abwertend) Hure, Prostituierte	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording; the rude sense labelled and last, as in English; vulgär added with the English label (the Portuguese course review's follow-up)
 de	bica|noun	+	(Portugal, v. a. Lissabon) Espresso	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
 de	bica|noun	+	Ausflussrohr, Wasserrohr	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
 de	meia de leite|noun	+	(Portugal) Milchkaffee (in der Tasse)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
@@ -1437,3 +1437,23 @@ en	punhetagem|noun	(Brazil, slang) delay	(Brazil, vulgar slang) delay	#835: buil
 en	punhetagem|noun	(Brazil, slang) the act of protracting or procrastinating	(Brazil, vulgar slang) the act of protracting or procrastinating	#835: built on punheta (wank), vulgar
 en	síndrome|noun	(Portugal) (medicine, pathology) syndrome (a well-defined set of symptoms that do not characterize a single disease, but can reflect a pathogenic modality)	(medicine, pathology) syndrome (a well-defined set of symptoms that do not characterize a single disease, but can reflect a pathogenic modality)	#835: the word of both countries; "Portugal" came from a gender note
 en	síndrome|noun	(Portugal) (figuratively) syndrome (set of signs or characteristics associated with a critical situation and causing fear or insecurity)	(figuratively) syndrome (set of signs or characteristics associated with a critical situation and causing fear or insecurity)	#835: the word of both countries; "Portugal" came from a gender note
+en	rapariga|noun	(Brazil, derogatory) hooker, whore, slut, female prostitute	(Brazil, vulgar, derogatory) hooker, whore, slut, female prostitute	the Portuguese course review's follow-up: the Brazilian sense is vulgar, labelled so and never first
+en	garoto|noun	(Portugal, regional) café au lait, latte (coffee with milk)	(Portugal) small coffee with milk (a little espresso topped up with milk, in a small cup)	the Portuguese course review's follow-up: the everyday café order of Portugal, not a latte
+en	baixa|noun	temporary leave from work due to medical reasons	(Portugal) sick leave (estar de baixa: to be on sick leave)	the Portuguese course review's follow-up: the everyday word of Portugal
+en	baixa|noun	+	(Portugal) sick leave (estar de baixa: to be on sick leave)	the Portuguese course review's follow-up: sick leave first, downtown (a Baixa) second
+en	cabra|noun	(vulgar, offensive, regional) bitch (despicable woman)	(chiefly Portugal, vulgar, offensive) bitch (despicable woman)	the Portuguese course review's follow-up: the common insult of Portugal, not a regional word; vulgar, so never first
+de	garoto|noun	+last	(Portugal) kleiner Milchkaffee (etwas Espresso mit Milch aufgefüllt, in einer kleinen Tasse)	the Portuguese course review's follow-up: no German table names the coffee; as in English
+de	propina|noun	+	(Portugal) Studiengebühren	the Portuguese course review's follow-up: the check word is held (fill-checks.tsv); the ruled first meaning by hand
+de	propina|noun	+last	(Brasilien) Bestechungsgeld, Schmiergeld	the Portuguese course review's follow-up: the Brazilian meaning labelled, as in English
+de	baixa|noun	+	(Portugal) Krankschreibung (estar de baixa: krankgeschrieben sein)	the Portuguese course review's follow-up: no German table names it; as in English
+de	baixa|noun	+	Unterstadt, Stadtzentrum (a Baixa, etwa in Lissabon)	the Portuguese course review's follow-up: no German table names it; as in English
+de	cabra|noun	+last	(v. a. Portugal, vulgär, abwertend) Miststück (Schimpfwort für eine Frau)	the Portuguese course review's follow-up: the insult as in English, labelled and last
+de	mano|noun	+	(umgangssprachlich) Bruder	the Portuguese course review's follow-up: no German table names it; as in English
+de	mano|noun	+last	(umgangssprachlich) Kumpel, Alter (als Anrede)	the Portuguese course review's follow-up: no German table names it; as in English
+en	baixa|noun	medical discharge	(military) casualty (as baixas: the casualties); a drop, fall (in prices, temperature)	the Portuguese course review's follow-up, teacher round: in Portugal leaving hospital is ter alta, and dar baixa means being admitted, so medical discharge misleads (both teachers)
+en	garoto|noun	boy, young man	boy, kid (child)	the Portuguese course review's follow-up, teacher round: in Portugal garoto is a child; young man is the Brazilian sense (adjudicator)
+de	garoto|noun	Junge	Junge, (süddt., österr.) Bub	the Portuguese course review's follow-up, teacher round: Junge and Bub are one meaning (both German reviewers)
+de	garoto|noun	Bub	-	the Portuguese course review's follow-up, teacher round: merged into Junge (both German reviewers)
+de	garoto|noun	Stöpsel (kleiner Junge, kleines Mädchen)	(umgangssprachlich) Stöpsel, Knirps (kleiner Junge)	the Portuguese course review's follow-up, teacher round: colloquial, and garoto is masculine (both German reviewers)
+de	cabra|noun|2	+last	(Nordostbrasilien, umgangssprachlich) Kerl, Typ	the Portuguese course review's follow-up, teacher round: no German table names it; as in English (both German reviewers)
+de	mano|interjection	+last	(umgangssprachlich) Alter!, Mann!	the Portuguese course review's follow-up, teacher round: no German table names it; as in English, not Brazil only (adjudicator)

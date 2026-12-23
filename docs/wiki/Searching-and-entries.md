@@ -4,9 +4,15 @@
 
 Search looks across written forms, readings and meanings and is scoped to the language of the current workspace. Hits are ranked in tiers: exact written form, exact reading, reading prefix, bopomofo prefix, and then a substring of a meaning. Within a tier, words that are usually written in kana and have a priority mark come first, then by priority. The server returns at most 50 hits by default.
 
-In a language written with an alphabet (German, Spanish, Korean, Russian) capitals do not matter: `haus` finds Haus and `Weg` finds weg, the word as you typed it first. From two letters the search also finds the words your query begins (`hau` finds Haus, Haut and Hauptbahnhof, the shortest first), after the exact matches. In German you can type ae, oe, ue and ss for ä, ö, ü and ß: `Strasse` finds Straße and `schoen` finds schön. Typed answers on flashcards and in dictation accept the same spelling in German (see [Flashcards](Flashcards-study-sessions)).
+In a language written with an alphabet (German, Spanish, Korean, Russian) capitals do not matter: `haus` finds Haus and `Weg` finds weg, the word as you typed it first. From two letters the search also finds the words your query begins (`hau` finds Haus, Haut and Hauptbahnhof, the shortest first), after the exact matches. In German you can type ae, oe, ue and ss for ä, ö, ü and ß: `Strasse` finds Straße and `schoen` finds schön. Typed answers on flashcards and in dictation accept the same spelling in German (see [Flashcards](Flashcards-study-sessions)). In Russian, a word in the spelling from before 1918 finds today's word when it finds nothing as typed: `хлѣбъ` finds хлеб, `міръ` мир, `разсказъ` рассказ, `безполезный` бесполезный.
 
 Pinyin finds a word with or without tones: `women`, `wǒmen`, `wo3men5` and `wo3men0` all find 我们 (0 and 5 both mean the neutral tone). When your query gives tones, the search page shows the words with those tones: `shi4shi2` shows 事实 (shìshí), not 实施 (shíshī) or 时时 (shíshí); only when no word has them does it show every word the search found. A syllable without a tone matches any tone (`wo3men`). The tones also rank those words first in the results the search fetches, so a common spelling no longer crowds them out of the first 50. A single syllable (`yi4`, `gu3`) works differently: the page looks up every tone of it and groups the results by tone, starting on the tone you typed, so the tone picker can offer all of them. A query without tones ranks as before.
+
+**A form that is also another word's spelling** (Portuguese, Russian: languages with a form index): when what you type
+is a dictionary entry that only points at another word ("(Brazil) nonstandard form of acabado") and also an inflected
+form of a word, the word comes first, in the search and in the Reader's lookup: `acabo`
+finds acabar (I finish) before that entry. An entry with a meaning of its own keeps its place (`como` finds "how"
+before comer). A search on the device while offline has no form index and keeps the order it had.
 
 Readings you can search by: pinyin and bopomofo for Chinese, kana (and romaji) for Japanese.
 

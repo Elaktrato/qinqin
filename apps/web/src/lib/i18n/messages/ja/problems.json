@@ -55,6 +55,7 @@
 	"problems.keys.copyExample": "例をコピー",
 	"problems.keys.copyKey": "キーをコピー",
 	"problems.keys.create": "キーを作成",
+	"problems.keys.createConfirm": "読み取りキー「{name}」を作成しますか？",
 	"problems.keys.createError": "キーを作成できませんでした。",
 	"problems.keys.example": "リクエストの例",
 	"problems.keys.full": "キーは上限の {max} 個あります。新しく作るには 1 つ無効にしてください。",

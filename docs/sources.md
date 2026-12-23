@@ -238,7 +238,7 @@ unverified facts marked unverified) must stay the same in both places.
 - **European Portuguese course (≈ A1–B1)** (`pt-course`, type `course`; bundled, #749): the course skeleton (a start
   section "Sounds and spelling" that opens the `pt-grammar` pronunciation lessons, with first phrases and numbers;
   sections ≈ A1–B1, units, themes, the placement of the `pt-grammar` lessons, checkpoints), the start section's notes
-  and checks and the reading texts of ≈ A1–A2 with their English and German translations, **written for qinqin by
+  and checks and the reading texts of ≈ A1–B1 with their English and German translations, **written for qinqin by
   the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
   https://github.com/Elaktrato/qinqin; `plugins/data/pt-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`).
   The selection and order are qinqin's own, not taken from a textbook, a CAPLE syllabus or a published list. The pack
@@ -400,10 +400,10 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   native-Russian teacher agents and an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/ru/REVIEW.md`).
   `ru-words`, the meaning packs and `ru-levels` are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a
   local `russianpacks` build (`--ru <dir>`).
-- **German** (2026-12-22): the 2,944 words of ≈ A1–B1 of `de-levels` (used only to choose the words; ≈ B2 is not
-  labelled yet and fills by order), keyed to the German dictionary packs' headwords (`dewiktionary-hr`, adapted from
+- **German** (2026-12-22): the 5,017 words of ≈ A1–B2 of `de-levels` (used only to choose the words), keyed to the German dictionary packs' headwords (`dewiktionary-hr`, adapted from
   German Wiktionary, CC BY-SA 4.0; `de-hr-ai`) and labelled as whole words (the two packs number their senses
-  differently). The agents read the packs' Croatian meanings; the batches keep only the words and the answers.
+  differently). The agents read the packs' Croatian meanings (for ≈ B2 also the English ones of
+  `enwiktionary-de-en`); the batches keep only the words and the answers.
   Reviewers: `de-labeller`, two teacher agents (a Croatian teacher of German, a native German teacher in Croatia) and
   an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/de/REVIEW.md`).
 - **European Portuguese** (#747, read 2026-12-22): the words of ≈ A1–≈ B1 of `pt-levels` (the teachers' placements and
@@ -689,6 +689,7 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
 | **Wiktionary German–Croatian** (`dewiktionary-hr`) | German words with the Croatian translations German Wiktionary lists, the article and plural of nouns, IPA, short Croatian entries for irregular forms (ging, gegangen, Häuser, besser), and the inflection tables (declension, conjugation, comparison) of German Wiktionary | CC BY-SA 4.0 (German Wiktionary contributors) | https://kaikki.org/dewiktionary/Deutsch/ (wiktextract extract of https://de.wiktionary.org) |
+| **Wiktionary German–English** (`enwiktionary-de-en`) | German words with their English meanings from English Wiktionary (qualifiers such as "(colloquial)" or "(vulgar)" kept in front, rude meanings never first), the article and plural of nouns, IPA, and English entries for irregular forms (ging, wurde, Häuser) the rule table does not lead back to; the first meaning of 33 frequent words (ja "yes", bitte "please") moved to the front by `server/tools/germanpacks/english-first.tsv`, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (English Wiktionary contributors; Wiktionary's text is also under the GFDL, qinqin uses CC BY-SA 4.0 as for `enwiktionary-pt-en`) | https://kaikki.org/dictionary/German/ (wiktextract extract of https://en.wiktionary.org, `kaikki.org-dictionary-German.jsonl.gz`) |
 | **German word frequency (subtitles)** (`de-frequency`) | Frequency ranks of German dictionary forms: each listed form's count added to every word it is a form of | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/de/de_full.txt`; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba German sentences with Croatian translations** (`de-sentences-tatoeba-hr`) | German sentences that have a Croatian translation on Tatoeba, filed under dictionary forms (at most five per word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `hrv`, `deu-hrv_links`) |
 | **German levels, estimated** (`de-levels`, bundled) | Estimated A1–B2 word levels for German, labelled "not the official Goethe-Institut levels": 5,017 dictionary words placed by hand in four levels, each level in `de-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `de-frequency`; the placements qinqin's own, CC BY 4.0, compatible) | the placements `server/tools/germanpacks/levels-placements.tsv`, `de-frequency` |
@@ -1099,8 +1100,11 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   grammemes (`docs/contracts/lemma/README.md`, "Portuguese grammemes"), the feminine and plural of each past participle
   (written by the builder from the masculine singular: *falado* gives *falada*, *falados*, *faladas*), the parts of each
   contraction (*do*: *de* + *o*, from the grammar's `parts`), and English Wiktionary's pages of an inflected form, which
-  make no entry of pt-words (*minha*: feminine singular of *meu*; *casinha*: diminutive of *casa*). CC BY-SA 4.0 like
-  its sources; the counts are in `REPORT.md` ("pt-forms"). It is a remote pack once pinned.
+  make no entry of pt-words (*minha*: feminine singular of *meu*; *casinha*: diminutive of *casa*). Left out: the
+  tables of an entry that is only an obsolete form of another word (*far*), and a verb's form that is another part of
+  speech's word when FrequencyWords' pinned list (the list pt-frequency is built from; read only for this choice) counts the
+  verb's own forms under a hundredth of that form (*aquela* of *aquelar*). CC BY-SA 4.0 like its sources; the counts
+  are in `REPORT.md` ("pt-forms"). It is a remote pack once pinned.
 - **`pt-lemma`** (`plugins/data/pt-lemma`, bundled, CC BY 4.0, "qinqin contributors") is the clitic rule table qinqin
   writes (`server/tools/portuguesepacks/clitics.go`): no third-party text. Reviewed by agents acting as native European
   Portuguese teachers (`plugins/data/pt-lemma/REVIEW.md`), not yet by a person.
@@ -1139,13 +1143,16 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   `pt-words` headword, or a clitic form such as *chama-se*) knows. Each word is filed under its `pt-words` entry; a
   word that leads to several lemmas is not filed, except that a verb form spelled like another word (*como*, *gosto*,
   *casa*) is told by the word before it, agreeing in gender, number or person (*a casa*, *ele casa*), and is otherwise
-  not filed. At most five sentences a word, shortest first.
+  not filed. At most five sentences a word: first those without a usage less common in Portugal (*você*, *em um*,
+  *colocar*: the teachers' `rankLower` phrases), then the shortest.
 - **Variety filter.** Tatoeba has one code (`por`) for both varieties and most of it is Brazilian. A sentence is
   dropped when it is tagged Brazilian Portuguese or shows a marker: a word all of whose `pt-words` entries are
-  Brazilian or spelled before 1990 (or on the teachers' list of Brazilian words), the progressive with a gerund
-  (*estou falando*), an object pronoun before the verb at the start of a sentence (*Me diga*, *Eu te amo*), or one of
-  the teachers' phrases (*de fato*, *todo mundo*, *café da manhã*). A sentence tagged European Portuguese is kept
-  unless it spells a word the pre-1990 way. Words with a Brazilian meaning (*fato*, *propina*, *rapariga*) get no
+  Brazilian or spelled before 1990 (or on the teachers' lists of Brazilian words and of spellings from before 1990,
+  such as *recepção*), or written without its accent (*taxi*), the progressive with a gerund (*estou falando*), an
+  object pronoun before the verb at the start of a sentence (*Me diga*, *Eu te amo*, *As coisas se acalmaram*), or one
+  of the teachers' phrases (*de fato*, *todo mundo*, *café da manhã*). A name (*Van Buren*, *Oscar Wilde*) is no marker
+  by the dictionary's labels. A sentence tagged European Portuguese is kept unless it spells a word the pre-1990 way
+  or without its accent. Words with a Brazilian meaning (*fato*, *propina*, *rapariga*) get no
   example until the teachers have read their sentences. The rules are the teachers' (`server/tools/tatoeba/
   REVIEW-pt.md`); `report-pt.txt` counts every step, `variety-pt.tsv` lists every sentence dropped.
 - **Teacher review.** The sentences shown for the 1,500 most frequent words (`review-pt.tsv`) are reviewed by agents

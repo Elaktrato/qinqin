@@ -68,3 +68,25 @@ func TestRussianOlderSpellings(t *testing.T) {
 		t.Error("ReadsOlderSpellings")
 	}
 }
+
+// A search query printed before the 1918 reform tries today's spellings in
+// lower case and with е and ё as each other too, stress marks ignored; a
+// query in today's spelling and another language get none.
+func TestPreReformSearchSpellings(t *testing.T) {
+	for q, want := range map[string][]string{
+		"хлѣбъ":  {"хлеб", "Хлеб", "хлёб", "Хлёб"},
+		"Хлѣбъ":  {"Хлеб", "хлеб", "Хлёб", "хлёб"},
+		"хлѣ́бъ": {"хлеб", "Хлеб", "хлёб", "Хлёб"},
+		"міръ":   {"мир", "Мир"},
+		"Новаго": {"нового", "новего", "Нового", "Новего", "новёго", "Новёго"},
+		"хлеб":   nil,
+		"":       nil,
+	} {
+		if got := PreReformSearchSpellings("ru", q); !slices.Equal(got, want) {
+			t.Errorf("PreReformSearchSpellings(ru, %q) = %q, want %q", q, got, want)
+		}
+	}
+	if got := PreReformSearchSpellings("pt", "pharmacia"); got != nil {
+		t.Errorf("pt: %q", got)
+	}
+}
