@@ -65,7 +65,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   ≈ A1, 16 at ≈ A2 and 15 at ≈ B1, each with a theme, the grammar lessons of its level, the words your server's
   Spanish levels place there and a short reading text set in Spain (a bar in Madrid, the Rastro, Toledo, the Picos de
   Europa, a letter home for Reyes) with English and German translations. Written by an AI model acting as a native
-  teacher of the Spanish of Spain; its review by AI teacher agents is still to come, and no person has reviewed it yet.
+  teacher of the Spanish of Spain and reviewed by AI teacher agents; no person has reviewed it yet.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.

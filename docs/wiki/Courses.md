@@ -54,14 +54,14 @@ qinqin ships six courses, installed with the other bundled packs (`zh-course`, `
   your server has it; the course leaves out about 130 words (forms of *un* and the vulgar and genre words of a
   frequency band). Titles, explanations and translations are in English and in German, and a German interface opens
   the German grammar lessons (`es-grammar-de`) when they are installed. Every unit of ≈ A1–B1 has a reading text, set
-  in Spain. Its review by agents acting as native-speaker teachers is still to come.
+  in Spain. It was reviewed by agents acting as native-speaker teachers of the Spanish of Spain, not yet by a person.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
 ≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese and Spanish) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
 have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
-were reviewed by agents acting as native-speaker teachers (the Spanish course not yet), not yet by a person. With **Traditional** chosen (Settings →
+were reviewed by agents acting as native-speaker teachers, not yet by a person. With **Traditional** chosen (Settings →
 Reading aids → Chinese characters), the Chinese course shows its characters, words and texts in traditional
 characters.
 

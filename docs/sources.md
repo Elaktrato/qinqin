@@ -280,11 +280,11 @@ unverified facts marked unverified) must stay the same in both places.
   not taken from a textbook, the Instituto Cervantes *Plan curricular* or a published list. The pack contains **no
   level-list words** for its units: each server fills them from its installed `es-levels` (estimated levels, CC BY-SA
   4.0, "Spanish (#207)" below), the Spanish topic labels and `es-frequency`. Its `skip` list names the written forms
-  of 131 words the fill leaves out (forms of *un*; vulgar, fantasy, war and crime genre words, Latin American words and
-  nationalities of a band that is partly the next most frequent subtitle words); that is the project's choice, not a
+  of 128 words the fill leaves out (forms of *un*; vulgar, fantasy, war and crime genre words, Latin American words and
+  religions of a band that is partly the next most frequent subtitle words); that is the project's choice, not a
   copy of the list. The grammar points name `es-grammar` and, for a German interface, `es-grammar-de`. An AI model
-  wrote it; its **review by agents acting as native-speaker teachers of the Spanish of Spain and as native German
-  editors is pending, and it is not yet reviewed by a person** (`REVIEW.md`); errors are possible.
+  wrote it; it was **reviewed by two agents acting as native-speaker teachers of the Spanish of Spain and an
+  adjudicator, and it is not yet reviewed by a person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -1374,7 +1374,7 @@ kept)
 | `es-grammar` | grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English (plan S5; bundled: `plugins/data/es-grammar`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es` |
 | `es-grammar-de` | the same explained in German (plan S5; bundled: `plugins/data/es-grammar-de`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es-de` |
 | `es-decks` | eight theme decks of `es-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America (55 pairs, the word of Spain first), forms of address, false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/es-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/spanishpacks/gloss-overrides.tsv`) | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/spanishpacks decks` from `server/tools/spanishpacks/theme-decks.json` |
-| `es-course` | the course from the first sounds to ≈ B1 (plan S7; bundled: `plugins/data/es-course`, `REVIEW.md`): a sounds-and-spelling start that opens the `es-grammar` sounds lessons, 42 units in ≈ A1–B1 with themes, the `es-grammar` lessons and a reading text set in Spain with English and German translations, and a skip list of 131 forms; no level-list words (each server fills the units from `es-levels`); drafted by an AI model, the review by agents acting as native-speaker teachers pending, not yet by a person | CC BY 4.0 (qinqin contributors) | written for qinqin |
+| `es-course` | the course from the first sounds to ≈ B1 (plan S7; bundled: `plugins/data/es-course`, `REVIEW.md`): a sounds-and-spelling start that opens the `es-grammar` sounds lessons, 42 units in ≈ A1–B1 with themes, the `es-grammar` lessons and a reading text set in Spain with English and German translations, and a skip list of 128 forms; no level-list words (each server fills the units from `es-levels`); drafted by an AI model, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY 4.0 (qinqin contributors) | written for qinqin |
 
 ## Pitch accent (#182)
 

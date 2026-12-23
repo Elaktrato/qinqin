@@ -15,8 +15,9 @@ sounds to about B1 (plan: `docs/superpowers/plans/2026-12-23-spanish-plan.md`, i
 - Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
   https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
   https://github.com/Elaktrato/qinqin.
-- Review: not yet reviewed by agents acting as native-speaker teachers, nor by a person; that review is pending
-  (`REVIEW.md`). `humanReviewed` is false.
+- Review: reviewed by two agents acting as native-speaker teachers of the Spanish of Spain (one from Salamanca, one
+  from Madrid who teaches German speakers) and an adjudicator, not yet by a person (`REVIEW.md`). `humanReviewed` is
+  false: the owner checks the first units in use.
 
 ## What the pack holds, and what it does not
 
