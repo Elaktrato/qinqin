@@ -25,17 +25,18 @@ written by its contributors.
 - Licence check: Tatoeba's downloads page as read on 2026-12-22:
   These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 - Changes: qinqin's tool server/tools/tatoeba selected the sentences with
-  rules.json (SHA-256 068ff3552aac6d494e8bafb055242680b55a60bfdaf30be672842c5b745f41e4): only sentences with a German
+  rules.json (SHA-256 82904840d47d332728941be6da11dd8b98d18d9d84f08fbd89d405065e8d6da7): only sentences with a German
   translation; orphaned, flagged, negatively reviewed, deny-listed,
   near-duplicate and too short or long (over 200 characters)
   sentences dropped, and those with a word the form index does not know.
   Tatoeba has one code for the Portuguese of Portugal and of Brazil, so a
   variety filter dropped the sentences tagged Brazilian Portuguese and those
-  with a Brazilian word or spelling, a spelling from before 1990, the
-  progressive with a gerund, a pronoun before the verb at the start of a
+  with a Brazilian word or spelling, a spelling from before 1990 or without
+  its accent, the progressive with a gerund, a pronoun before the verb at the start of a
   sentence or a phrase that agents acting as native-speaker teachers of
   European Portuguese listed as Brazilian. At most 5 sentences
-  per word, shortest first. A word that could be a form of several dictionary
+  per word: first those without a usage less common in Portugal (você, em
+  um, colocar), then the shortest. A word that could be a form of several dictionary
   words, or of a word with several entries of its part of speech, is not
   filed. The sentences of the skip list (server/tools/tatoeba/skip-pt.tsv,
   SHA-256 43e3f8126ef322ceaac4ee49292beeacf94ef68be33e80e1f3c586ec6135c880, 3 lines), which a review by agents acting
@@ -43,4 +44,4 @@ written by its contributors.
   unnatural, wrong or unsuitable, are left out; no person has reviewed them
   yet. The selection and the filing were made by a program and may contain
   errors.
-- Contents: 45 sentences under 65 words.
+- Contents: 44 sentences under 63 words.

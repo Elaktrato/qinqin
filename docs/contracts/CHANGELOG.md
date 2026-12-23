@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## A word before an entry that only points at another (contract 261)
+
+- **`GET /api/search` and the lookup** (`lemma/README.md`, "Variant yields"; `lemma/pt-forms.json` gains *acabo*):
+  in a language with a live form index, a written form whose own entries are only variant pointers ("(Brazil)
+  nonstandard form of acabado") lists the word the index makes it a form of (*acabar*) first. Search adds such
+  words to the answer with the new `source` value `"form"` (`dictionary/README.md`); the answer's shape is otherwise
+  unchanged, and a device search keeps its order (it has no form index).
+
 ## Reader keys re-authenticate; import limits (contract 260)
 
 - **`POST /api/admin/problem-reports/keys` re-authenticates the administrator** (`auth/admin-reauth.json`): the body

@@ -44,7 +44,7 @@ jobs:
           up="$RUNNER_TEMP/upstream"
           mkdir -p "$up"
           base=https://kaikki.org/dewiktionary/Deutsch/
-          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/index.html" "$base"
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/index.html" "$base"
           # The page links the JSONL of all German entries; its name has changed over time (.jsonl or .jsonl.gz).
           file="$(grep -oE 'href="[^"]*kaikki\.org-dictionary-Deutsch[^"]*\.jsonl(\.gz)?"' "$up/index.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
           if [ -z "$file" ]; then
@@ -57,7 +57,7 @@ jobs:
             /*) url="https://kaikki.org$file" ;;
             *) url="$base$file" ;;
           esac
-          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/wiktionary.download" "$url"
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/wiktionary.download" "$url"
           {
             printf '## Inputs\n\n- German Wiktionary extract: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/wiktionary.download")" "$(sha256sum "$up/wiktionary.download" | cut -d' ' -f1)"
             printf -- '- kaikki.org page text about the data:\n\n```\n'
@@ -77,7 +77,7 @@ jobs:
           set -euo pipefail
           up="$RUNNER_TEMP/upstream"
           fetch() {
-            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$2" "$1"
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1"
             printf -- '- %s (%s bytes, sha256 %s)\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
           }
           fetch https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_full.txt "$up/de_full.txt"
@@ -86,7 +86,7 @@ jobs:
           fetch "$tat/hrv/hrv_sentences_detailed.tsv.bz2" "$up/hrv.tsv.bz2"
           bunzip2 -f "$up/deu.tsv.bz2" "$up/hrv.tsv.bz2"
           # The links of the pair, else the full links file (both directions, every language).
-          if curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/links.tsv.bz2" "$tat/deu/deu-hrv_links.tsv.bz2"; then
+          if curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/links.tsv.bz2" "$tat/deu/deu-hrv_links.tsv.bz2"; then
             printf -- '- %s\n' "$tat/deu/deu-hrv_links.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"
             bunzip2 -f "$up/links.tsv.bz2"
           else

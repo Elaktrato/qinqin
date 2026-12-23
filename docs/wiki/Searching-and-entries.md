@@ -8,6 +8,12 @@ In a language written with an alphabet (German, Spanish, Korean, Russian) capita
 
 Pinyin finds a word with or without tones: `women`, `wǒmen`, `wo3men5` and `wo3men0` all find 我们 (0 and 5 both mean the neutral tone). When your query gives tones, the search page shows the words with those tones: `shi4shi2` shows 事实 (shìshí), not 实施 (shíshī) or 时时 (shíshí); only when no word has them does it show every word the search found. A syllable without a tone matches any tone (`wo3men`). The tones also rank those words first in the results the search fetches, so a common spelling no longer crowds them out of the first 50. A single syllable (`yi4`, `gu3`) works differently: the page looks up every tone of it and groups the results by tone, starting on the tone you typed, so the tone picker can offer all of them. A query without tones ranks as before.
 
+**A form that is also another word's spelling** (Portuguese, Russian: languages with a form index): when what you type
+is a dictionary entry that only points at another word ("(Brazil) nonstandard form of acabado") and also an inflected
+form of a word, the word comes first, in the search and in the Reader's lookup: `acabo`
+finds acabar (I finish) before that entry. An entry with a meaning of its own keeps its place (`como` finds "how"
+before comer). A search on the device while offline has no form index and keeps the order it had.
+
 Readings you can search by: pinyin and bopomofo for Chinese, kana (and romaji) for Japanese.
 
 On a wide screen the results stay on the left and the selected entry opens beside them; a row is one link, named by the word, with its reading, the first gloss your workspace does not hide and its kind and level. Choosing a row keeps the list in place. The address carries everything, so a search can be shared or reloaded: `/search?q=…&kind=…&scheme=…&level=…&e=<entry id>`. A new query drops the selected entry; changing a filter keeps it. On a phone the list and the entry are two views: tapping a result opens the entry, and **Back to results** returns to the list. A link with `e` shows that entry even when your filters or the result cap would hide its row, and the entry is still shown (with **Back to results**) when the search finds nothing or fails.

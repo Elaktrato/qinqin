@@ -337,7 +337,9 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   last with their label. Install `pt-words` first.
 - `pt-forms` (language-only, type `lemma-forms`, #741): the form index that leads a conjugated verb, a plural, a
   feminine, a diminutive to its word (*fui*: *ir* and *ser*; *minha*: *meu*) and a contraction to its parts (*do*: *de*,
-  *o*), from pt-words' tables and English Wiktionary's pages of inflected forms
+  *o*), from pt-words' tables and English Wiktionary's pages of inflected forms; a rare verb's forms that are a common
+  word of another part of speech (*aquela* of *aquelar*, judged by the FrequencyWords list pt-frequency is built from)
+  and the tables of obsolete forms of another word (*far*) are left out
   ([lemma contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/lemma/README.md), "Portuguese
   grammemes").
 
@@ -373,7 +375,8 @@ first. The meaning packs' `ATTRIBUTION.md` count them as "from the German word's
 hand once it is on the default branch). It downloads both extracts named on `https://kaikki.org/dictionary/Portuguese/`
 and `https://kaikki.org/dewiktionary/Portugiesisch/`, and for the fill-in the extracts of German Wiktionary's German
 entries (`https://kaikki.org/dewiktionary/Deutsch/`) and English Wiktionary's English entries
-(`https://kaikki.org/dictionary/English/`, gigabytes), records each file's URL, size and SHA-256 and kaikki.org's text
+(`https://kaikki.org/dictionary/English/`, gigabytes) and the pinned FrequencyWords list (below; `pt-forms` reads it
+to leave out rare verbs' forms that are another word's), records each file's URL, size and SHA-256 and kaikki.org's text
 about the data in its summary (and stops when that text names no CC BY-SA licence), builds the four packs (and,
 from them, `pt-frequency` and `pt-levels`, below), writes the
 build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words`, `enwiktionary-pt-en` and
@@ -387,7 +390,8 @@ Locally, from `server/`:
 
 ```sh
 go run ./tools/portuguesepacks build --enwikt kaikki.org-dictionary-Portuguese.jsonl.gz --dewikt kaikki.org-dictionary-Portugiesisch.jsonl.gz --version kaikki-YYYY-MM-DD --out /tmp/pt-packs \
-  --dewikt-de kaikki.org-dictionary-Deutsch.jsonl.gz --enwikt-en kaikki.org-dictionary-English.jsonl.gz
+  --dewikt-de kaikki.org-dictionary-Deutsch.jsonl.gz --enwikt-en kaikki.org-dictionary-English.jsonl.gz \
+  --frequency-list /tmp/pt_full.txt   # the pinned FrequencyWords list (below); optional
 # after ptfrequency has written /tmp/pt-packs/pt-frequency:
 go run ./tools/portuguesepacks coverage --packs /tmp/pt-packs --filled /tmp/pt-packs/filled.tsv
 ```
@@ -457,11 +461,13 @@ pinning.
 The example sentences come from Tatoeba (#744), one pack per translation language, as the Russian ones:
 `pt-sentences-tatoeba-en` and `pt-sentences-tatoeba-de` (`"glossLanguage": "de"`). `server/tools/tatoeba portuguese`
 files each sentence under the `pt-words` entries its words are forms of (through `pt-forms`, a headword, or the clitic
-rules of `pt-lemma` for *chama-se*), at most five a word, shortest first. A verb form spelled like another word (*como*,
+rules of `pt-lemma` for *chama-se*), at most five a word: first those without a usage less common in Portugal (*você*,
+*em um*), then the shortest. A verb form spelled like another word (*como*,
 *gosto*, *casa*) is filed only when the word before it tells which it is (*a casa*, *ele casa*). Tatoeba has one code
 for both varieties and is mostly Brazilian, so a **variety filter** drops a sentence tagged Brazilian Portuguese or
-showing a marker: a Brazilian word or a spelling from before 1990, the progressive with a gerund (*estou falando*), an
-object pronoun before the verb at the start (*Me diga*, *Eu te amo*), or a phrase on the teachers' list. Words with a
+showing a marker: a Brazilian word, a spelling from before 1990 or a word without its accent (a name is none), the
+progressive with a gerund (*estou falando*), an object pronoun before the verb at the start (*Me diga*, *Eu te amo*,
+*As coisas se acalmaram*), or a phrase on the teachers' list. Words with a
 Brazilian meaning (*fato*, *propina*) get no example until the teachers have read their sentences. The rules are in
 `server/tools/tatoeba/rules.json` ("portuguese"), the teachers' review in `REVIEW-pt.md` beside it, and the sentences
 the review left out in `skip-pt.tsv`.

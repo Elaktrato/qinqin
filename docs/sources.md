@@ -238,7 +238,7 @@ unverified facts marked unverified) must stay the same in both places.
 - **European Portuguese course (≈ A1–B1)** (`pt-course`, type `course`; bundled, #749): the course skeleton (a start
   section "Sounds and spelling" that opens the `pt-grammar` pronunciation lessons, with first phrases and numbers;
   sections ≈ A1–B1, units, themes, the placement of the `pt-grammar` lessons, checkpoints), the start section's notes
-  and checks and the reading texts of ≈ A1–A2 with their English and German translations, **written for qinqin by
+  and checks and the reading texts of ≈ A1–B1 with their English and German translations, **written for qinqin by
   the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
   https://github.com/Elaktrato/qinqin; `plugins/data/pt-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`).
   The selection and order are qinqin's own, not taken from a textbook, a CAPLE syllabus or a published list. The pack
@@ -1099,8 +1099,11 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   grammemes (`docs/contracts/lemma/README.md`, "Portuguese grammemes"), the feminine and plural of each past participle
   (written by the builder from the masculine singular: *falado* gives *falada*, *falados*, *faladas*), the parts of each
   contraction (*do*: *de* + *o*, from the grammar's `parts`), and English Wiktionary's pages of an inflected form, which
-  make no entry of pt-words (*minha*: feminine singular of *meu*; *casinha*: diminutive of *casa*). CC BY-SA 4.0 like
-  its sources; the counts are in `REPORT.md` ("pt-forms"). It is a remote pack once pinned.
+  make no entry of pt-words (*minha*: feminine singular of *meu*; *casinha*: diminutive of *casa*). Left out: the
+  tables of an entry that is only an obsolete form of another word (*far*), and a verb's form that is another part of
+  speech's word when FrequencyWords' pinned list (the list pt-frequency is built from; read only for this choice) counts the
+  verb's own forms under a hundredth of that form (*aquela* of *aquelar*). CC BY-SA 4.0 like its sources; the counts
+  are in `REPORT.md` ("pt-forms"). It is a remote pack once pinned.
 - **`pt-lemma`** (`plugins/data/pt-lemma`, bundled, CC BY 4.0, "qinqin contributors") is the clitic rule table qinqin
   writes (`server/tools/portuguesepacks/clitics.go`): no third-party text. Reviewed by agents acting as native European
   Portuguese teachers (`plugins/data/pt-lemma/REVIEW.md`), not yet by a person.
@@ -1139,13 +1142,16 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   `pt-words` headword, or a clitic form such as *chama-se*) knows. Each word is filed under its `pt-words` entry; a
   word that leads to several lemmas is not filed, except that a verb form spelled like another word (*como*, *gosto*,
   *casa*) is told by the word before it, agreeing in gender, number or person (*a casa*, *ele casa*), and is otherwise
-  not filed. At most five sentences a word, shortest first.
+  not filed. At most five sentences a word: first those without a usage less common in Portugal (*você*, *em um*,
+  *colocar*: the teachers' `rankLower` phrases), then the shortest.
 - **Variety filter.** Tatoeba has one code (`por`) for both varieties and most of it is Brazilian. A sentence is
   dropped when it is tagged Brazilian Portuguese or shows a marker: a word all of whose `pt-words` entries are
-  Brazilian or spelled before 1990 (or on the teachers' list of Brazilian words), the progressive with a gerund
-  (*estou falando*), an object pronoun before the verb at the start of a sentence (*Me diga*, *Eu te amo*), or one of
-  the teachers' phrases (*de fato*, *todo mundo*, *café da manhã*). A sentence tagged European Portuguese is kept
-  unless it spells a word the pre-1990 way. Words with a Brazilian meaning (*fato*, *propina*, *rapariga*) get no
+  Brazilian or spelled before 1990 (or on the teachers' lists of Brazilian words and of spellings from before 1990,
+  such as *recepção*), or written without its accent (*taxi*), the progressive with a gerund (*estou falando*), an
+  object pronoun before the verb at the start of a sentence (*Me diga*, *Eu te amo*, *As coisas se acalmaram*), or one
+  of the teachers' phrases (*de fato*, *todo mundo*, *café da manhã*). A name (*Van Buren*, *Oscar Wilde*) is no marker
+  by the dictionary's labels. A sentence tagged European Portuguese is kept unless it spells a word the pre-1990 way
+  or without its accent. Words with a Brazilian meaning (*fato*, *propina*, *rapariga*) get no
   example until the teachers have read their sentences. The rules are the teachers' (`server/tools/tatoeba/
   REVIEW-pt.md`); `report-pt.txt` counts every step, `variety-pt.tsv` lists every sentence dropped.
 - **Teacher review.** The sentences shown for the 1,500 most frequent words (`review-pt.tsv`) are reviewed by agents

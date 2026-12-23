@@ -89,12 +89,12 @@ func ptNotice(p FiledPack, date string, perWord int) string {
 		"all of them are also listed in the pack's credits.tsv.\n\n" +
 		"Tatoeba does not tell the Portuguese of Portugal and of Brazil apart, so qinqin kept only sentences that show no sign of " +
 		"Brazilian Portuguese: it dropped those tagged Brazilian and those with a Brazilian word or spelling, a spelling from before " +
-		"1990, the progressive with a gerund (estou falando), a pronoun before the verb at the start (Me diga) or a phrase " +
+		"1990 or without its accent, the progressive with a gerund (estou falando), a pronoun before the verb at the start (Me diga) or a phrase " +
 		"the teachers listed (todo mundo). " +
 		"It kept sentences with a " + tr + " translation, dropped flagged, negatively reviewed, duplicate and unsuitable ones and " +
 		"those with words its form index does not know, and filed each under the dictionary words its words are forms of, through " +
-		"the pt-forms index (Wiktionary, [CC BY-SA 4.0](" + bySAURI + ")), at most " + fmt.Sprint(perWord) + " a word, shortest " +
-		"first; a word that could be a form of several words is not filed unless the word before it tells which. Sentences that a review by agents acting as " +
+		"the pt-forms index (Wiktionary, [CC BY-SA 4.0](" + bySAURI + ")), at most " + fmt.Sprint(perWord) + " a word: first those " +
+		"without a usage less common in Portugal (você, em um), then the shortest; a word that could be a form of several words is not filed unless the word before it tells which. Sentences that a review by agents acting as " +
 		"native-speaker teachers of European Portuguese found Brazilian, unnatural, wrong or unsuitable are left out; no person " +
 		"has reviewed them yet. The selection and the filing were made automatically and may contain errors."
 }
@@ -165,11 +165,12 @@ written by its contributors.
   sentences dropped, and those with a word the form index does not know.
   Tatoeba has one code for the Portuguese of Portugal and of Brazil, so a
   variety filter dropped the sentences tagged Brazilian Portuguese and those
-  with a Brazilian word or spelling, a spelling from before 1990, the
-  progressive with a gerund, a pronoun before the verb at the start of a
+  with a Brazilian word or spelling, a spelling from before 1990 or without
+  its accent, the progressive with a gerund, a pronoun before the verb at the start of a
   sentence or a phrase that agents acting as native-speaker teachers of
   European Portuguese listed as Brazilian. At most {{.MaxPerWord}} sentences
-  per word, shortest first. A word that could be a form of several dictionary
+  per word: first those without a usage less common in Portugal (você, em
+  um, colocar), then the shortest. A word that could be a form of several dictionary
   words, or of a word with several entries of its part of speech, is not
   filed. The sentences of the skip list (server/tools/tatoeba/skip-pt.tsv,
   SHA-256 {{.SkipSum}}, {{.SkipLines}} lines), which a review by agents acting

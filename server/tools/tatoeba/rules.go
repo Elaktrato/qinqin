@@ -216,6 +216,37 @@ type VarietyRules struct {
 	// estômago; "trem de aterragem" protects the trem in it).
 	BrazilianWords []string `json:"brazilianWords"`
 	NeverMarkers   []string `json:"neverMarkers"`
+	// Pre1990Words are spellings from before 1990 whatever the dictionary
+	// says (the silent consonants Portugal dropped in 1990 and Brazil kept:
+	// recepção, aspecto; rules round 4), as BrazilianWords are Brazilian. A
+	// form counts when every lemma it leads to is one, or Brazilian.
+	Pre1990Words []string `json:"pre1990Words,omitempty"`
+	// NounSubjectProclisis is the pronoun before the verb after a noun
+	// subject at the start of a sentence (As coisas se acalmaram; rules
+	// round 4); nil: none.
+	NounSubjectProclisis *NounSubjectProclisis `json:"nounSubjectProclisis,omitempty"`
+	// RankLower are phrases that make a sentence less European without
+	// dropping it (você, em um, tão … quanto; rules round 4): under each
+	// word, a sentence with fewer of them comes first. As Phrases, without
+	// Masked.
+	RankLower []VarietyPhrase `json:"rankLower,omitempty"`
+}
+
+// NounSubjectProclisis: an article first in a sentence, a noun phrase of
+// at most MaxWords words (nouns, adjectives, names and Links, none of them
+// an Attractor), Pronoun and a verb form all of whose readings are in one
+// of Tenses and none a subjunctive (As coisas se acalmaram; European As
+// coisas acalmaram-se). Pronoun before one of NotBefore is no marker (se
+// calhar); a subjunctive is left out because se may mean "if" (A casa se
+// fosse minha).
+type NounSubjectProclisis struct {
+	Articles   []string `json:"articles"`
+	Pronoun    string   `json:"pronoun"`
+	MaxWords   int      `json:"maxWords"`
+	Links      []string `json:"links"`
+	Attractors []string `json:"attractors"`
+	Tenses     []string `json:"tenses"`
+	NotBefore  []string `json:"notBefore"`
 }
 
 // SubjectProclisis is the subject + pronoun + verb marker.
@@ -333,6 +364,20 @@ func (r *FiledRules) checkPortuguese() error {
 		if _, err := compilePhrase(ph.Pattern); err != nil {
 			return fmt.Errorf("portuguese: variety: phrase %d: %w", i, err)
 		}
+	}
+	for i, ph := range v.RankLower {
+		switch {
+		case strings.TrimSpace(ph.Why) == "" || ph.Masked:
+			return fmt.Errorf("portuguese: variety: rankLower %d (%s) needs a reason and no masked", i, ph.Pattern)
+		case strings.Contains(ph.Pattern, `\b`):
+			return fmt.Errorf("portuguese: variety: rankLower %d (%s): no \\b; the build bounds every phrase by letters", i, ph.Pattern)
+		}
+		if _, err := compilePhrase(ph.Pattern); err != nil {
+			return fmt.Errorf("portuguese: variety: rankLower %d: %w", i, err)
+		}
+	}
+	if n := v.NounSubjectProclisis; n != nil && (len(n.Articles) == 0 || n.Pronoun == "" || n.MaxWords < 1 || len(n.Tenses) == 0) {
+		return fmt.Errorf("portuguese: variety: nounSubjectProclisis needs articles, a pronoun, maxWords of at least 1 and tenses")
 	}
 	for w, agr := range r.Context.NounAfter {
 		if !agreementRe.MatchString(agr) {

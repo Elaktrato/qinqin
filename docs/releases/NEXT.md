@@ -121,6 +121,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (*scâner* its Brazilian spelling), and Portugal's everyday sense comes first for *bicha* (queue), *pica* (kick,
   buzz), *fação* (faction) and *manifestação* (demonstration). Brazilian slurs and vulgar senses (*boiola*, *buceta*,
   *perereca*, *picudo*, *esporro*) are labelled and come last.
+- **Portuguese lookups no longer name rare verbs for common words.** The Portuguese form index stops leading common
+  words to rare verbs that share their spelling (*aquela* to *aquelar*, *quarto* and *quarta* to *quartar*, *humana*
+  to *humanar*, *começo* to *comedir*) and drops the made-up forms of obsolete verb spellings (*far*: *fada*, *fado*),
+  so the Reader and lookups show the word you are reading. Real verb forms stay (*nada* still finds *nadar*). The
+  dictionary labels *bica* (Lisbon), *garoto* (Portugal's small coffee with milk), *propina* (tuition in Portugal,
+  a bribe in Brazil), *baixa* (sick leave), *mano* (brother) and the insults of *cabra* and Brazilian *rapariga*
+  (vulgar, never first), in English and German.
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
@@ -217,9 +224,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **European Portuguese example sentences (#744).** Two new packs, `pt-sentences-tatoeba-en` and
   `pt-sentences-tatoeba-de`, put Tatoeba's Portuguese sentences under the words they use, with an English or a German
   translation (one pack per language; the German one comes with German meanings), each credited to its owner, at most
-  five a word, shortest first. Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral
-  Portuguese is kept: a sentence with a Brazilian word or spelling, a spelling from before 1990, *estou falando* or a
-  pronoun before the verb at the start (*Me diga*) is left out. Words with a Brazilian meaning (*fato*, *propina*) get
+  five a word, shortest first, and those with a usage less common in Portugal (*você*, *em um*, *colocar*) after the
+  others (#837). Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral Portuguese is kept: a
+  sentence with a Brazilian word or spelling, a spelling from before 1990 (*recepção*, *aspecto*), *estou falando* or
+  a pronoun before the verb at the start (*Me diga*, *As coisas se acalmaram*) is left out; a name (*Oscar Wilde*) does
+  not count as a Brazilian word. Words with a Brazilian meaning (*fato*, *propina*) get
   no examples yet, and a sentence that uses one is shown under none of its words. The sentences shown for the 1,500
   most frequent words and those with such a word were read by agents acting as native European Portuguese teachers
   (not yet a person): about 4,300 Brazilian, unnatural or unsuitable sentences, wrong translations and sentences under
@@ -232,10 +241,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   nasal vowels, the special consonants, each with IPA), then first phrases (greetings, *tu* and *o senhor / a
   senhora*, please and thank you) and numbers to 20. Then come ≈ A1, ≈ A2 and ≈ B1, whose units the server fills from
   the installed `pt-levels` list by theme, with the Portuguese grammar lessons (the German ones in a German interface)
-  and, in ≈ A1 and ≈ A2, a short reading text set in Portugal with its translation. The course leaves out about 100
-  words (word forms, names, Brazilian-only and genre words). Written by AI and reviewed by AI agents acting as
-  native European Portuguese teachers (and native German editors for the German), not yet by a person. Its units fill
-  once `pt-levels` is installed.
+  and, in every unit of ≈ A1, ≈ A2 and ≈ B1, a short reading text set in Portugal with its translation (the ≈ B1
+  texts use the unit's grammar: the conjuntivo, conditions, reported speech, pronouns joined to the verb). The course
+  leaves out about 100 words (word forms, names, Brazilian-only and genre words). Written by AI and reviewed by AI
+  agents acting as native European Portuguese teachers (and native German editors for the German), not yet by a
+  person. Its units fill once `pt-levels` is installed.
 - **Set phrases count as met in a course's reading texts.** Once you have met a set phrase the course teaches as one
   word, such as *bom dia* or *faz favor*, its words no longer show a reading and a meaning where the phrase stands in a
   unit's text. The Portuguese texts now greet with *Bom dia!* and order *por favor*.
@@ -252,6 +262,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   take *fim-de-semana*, *hei-de*, *auto-estrada*, *pára-quedas* as older spellings of *fim de semana*, *hei de*,
   *autoestrada*, *paraquedas*. Server admins: the first start adds a column and an index to the word forms table (migration 143,
   instant; filled only by a Portuguese form index).
+- **A form before a spelling-only entry (#835).** When a word you look up or search for is a dictionary entry that only
+  points at another word and also a form of a word, the word comes first: *acabo* ("(Brazil) nonstandard form of
+  acabado") finds *acabar* (I finish) first, in the Reader's lookup, the browser add-on and the dictionary search
+  (online; the offline search keeps its order). An entry with a meaning of its own keeps its place (*como*: how, then
+  *comer*). Any language with a form index (Portuguese, Russian) does the same.
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox

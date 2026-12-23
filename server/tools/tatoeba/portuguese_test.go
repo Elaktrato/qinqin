@@ -117,6 +117,9 @@ func TestPortugueseVarietyFilter(t *testing.T) {
 		// Rules round 3: a month capitalised inside a sentence is still a
 		// spelling from before 1990.
 		"9500101": markPre1990,
+		// Rules round 4, the teachers' reading of the export: owners use a
+		// bare Brazil tag for the variety.
+		"9500071": markBrazilTag,
 	}
 	for id, m := range want {
 		if got[id] != m {
@@ -149,7 +152,7 @@ func TestPortugueseVarietyFilter(t *testing.T) {
 		9500002: "estar a + infinitive is European", 9500016: "a pronoun after não", 9500020: "tagged European Portuguese",
 		9500023: "se at the start is if", 9500025: "a comma between estar and the gerund", 9500026: "enclisis",
 		9500013: "a gente is no marker", 9500017: "você alone is no marker",
-		9500071: "a topic tag Brazil is no variety tag", 9500082: "ficar sabendo is exempt",
+		9500082: "ficar sabendo is exempt",
 		9500083: "e ends the search for a gerund", 9500087: "estômago is a neverMarker",
 		9500093: "a gerund after an article is none", 9500100: "a month name first in a sentence is no spelling from before 1990",
 	} {

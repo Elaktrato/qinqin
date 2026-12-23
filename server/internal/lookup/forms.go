@@ -65,7 +65,7 @@ func formProbes(probes []probe, window []rune, lemmas []lemmaforms.Lemma, budget
 		}
 		forms, folded := namedForms(l.Forms, plain)
 		probes = append(probes, probe{term: l.Lemma, form: l.Lemma, length: len(window), reasons: formReasons(nil, forms, l.Lemma),
-			folded: folded, pos: l.POS, part: lemmaforms.IsPart(forms), stressed: stressedForms(written, forms)})
+			folded: folded, pos: l.POS, part: lemmaforms.IsPart(forms), stressed: stressedForms(written, forms), indexed: true})
 	}
 	return probes
 }
@@ -116,7 +116,7 @@ func hopProbes(probes []probe, rules *lemma.Table, via probe, lemmas []lemmaform
 		}
 		forms, folded := namedForms(l.Forms, via.form)
 		probes = append(probes, probe{term: l.Lemma, form: l.Lemma, length: length, reasons: formReasons(via.reasons, forms, l.Lemma),
-			folded: via.folded || folded, pos: l.POS})
+			folded: via.folded || folded, pos: l.POS, indexed: true})
 	}
 	return probes
 }

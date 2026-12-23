@@ -705,3 +705,60 @@ Follow-ups (one reader, not plainly settled):
 - pica (pt-teacher-1): injection second, before "energy" and "enthusiasm"; pt-teacher-2 placed it after Portugal's
   colloquial senses (applied).
 - nos (question 3, both teachers, optional): "(reciprocal) each other" (vemo-nos amanhã) could be added.
+
+## The course review's follow-ups: dictionary labels and false lemmas (2026-12-22)
+
+The Portuguese course's review (`plugins/data/pt-course/REVIEW.md`, "Follow-ups (outside this pack)") named dictionary
+labels and the form index's false lemmas. **Builder's change, not yet read by the teachers** (`humanReviewed: false`).
+
+**Labels** (`gloss-overrides.tsv`, 5 English and 8 German lines, one German line changed; English and German alike):
+*rapariga*'s Brazilian sense "(Brazil, vulgar, derogatory)" / "(Brasilien, vulgär, abwertend)", second and folded;
+*garoto*'s coffee "(Portugal) small coffee with milk (…)" (was "(Portugal, regional) café au lait, latte"), German
+added last; *propina* in German "(Portugal) Studiengebühr" first, "(Brasilien, umgangssprachlich) Bestechungsgeld" last
+(the check word is held by the fill; the English already had both); *baixa* "(Portugal) sick leave (estar de baixa …)"
+first, then downtown, German both; *cabra*'s insult "(chiefly Portugal, vulgar, offensive) bitch" (was "regional"),
+last and folded, German "(v. a. Portugal, vulgär) Miststück" last; *mano* in German "Bruder", "Kumpel, Alter" (the
+English "(informal) brother" stood). *bica* needed nothing: "(Portugal, chiefly Lisbon) espresso" is first in both
+languages since #750.
+
+**False lemmas of pt-forms** (`rarelemmas.go`, tests `rarelemmas_test.go`). English Wiktionary conjugates every verb it
+lists, so a rare verb's forms are spelt like common words (aquela of aquelar, quarto of quartar, humana of humanar,
+começo of comedir), and an obsolete form of a verb gets a table of invented forms (far, "obsolete form of fazer": fada,
+fado, fava). pt-frequency already gave such verbs no count (#873), but the form index still named them beside the word
+in lookups, and Tatoeba's sentences were filed under them. Two rules, pt-words unchanged:
+
+- an entry every sense of which is an obsolete form of another word gives no forms (1,471 rows: far, poer, pidir,
+  conhocer …);
+- a verb's form that is another part of speech's word (a headword, or a form of a noun, adjective, determiner, pronoun
+  or contraction) is left out for that verb when FrequencyWords' pinned list counts the verb's own forms (those no other
+  word shares) under a hundredth of the form's count (`--frequency-list`; the workflow now downloads the list before
+  the build). 850 forms of 462 verbs (1,064 rows): coisa → coisar, vida → vidar, aquela → aquelar, quarto → quartar,
+  humana → humanar, rua → ruar, china → chinar, objetivo → objetivar, começo → comedir, aposto → apor, posto → poer.
+  A form the list does not count stays, and so does every form of a verb in use: nada of nadar (own forms 7,554
+  against 438,483), casa of casar, sobre of sobrar, porta of portar, obrigado of obrigar, bomba of bombar, vela of
+  velar, tarde of tardar. A rule on the absolute count (a verb under 100 own forms) was measured and rejected: it
+  would cut real participles (obcecado, apropriado, arguido, dourado, civilizado).
+
+Measured on a local build of the extracts of 2026-12-22 against the same build without the rules (which matches the
+release build 51154829890's pt-forms but for 9 rows): pt-forms 476,347 → 473,812 rows, nothing added; of the 2,373
+verb links of the 5,000 most frequent list forms, 199 go, all to rare or obsolete verbs (the full list was read), and
+the 31 common pairs checked stay (nada nadar, casa casar, como comer, tão and tá estar …). Of the course's named
+verbs, aquelar, humanar, amantar, frescar, rotar and far lose every shared form, quartar, secretar, bolar and chinar
+their frequent ones; finar, irar, ruas → ruar, locar, ratar, velar, bombar, peitar and objetivar keep forms their own
+use supports (their own forms counted over a hundredth of the shared form). pt-levels: **0 rows change** (#873 had
+already taken these verbs out); pt-frequency: no rank in the top 5,000 changes, 21 in the top 10,000.
+
+### Teacher round on the follow-ups
+
+Two agents acting as native teachers of European Portuguese, two acting as native German dictionary editors and an
+adjudicator read the new labels, the 199 form links the rare-verb rule removes from the 5,000 most frequent forms, and
+the meanings of the seven words. No removed link was named (both asked that *tá* and *tão* keep their link to *estar*,
+which they do). Applied: *baixa*'s "medical discharge" (in Portugal leaving hospital is *ter alta*, and *dar baixa*
+means being admitted) is now "(military) casualty; a drop, fall" (both teachers); *garoto* is "boy, kid (child)", as
+"young man" is the Brazilian sense (adjudicator); German: *propina* "(Portugal) Studiengebühren" and "(Brasilien)
+Bestechungsgeld, Schmiergeld" (a normal word there, not colloquial), *cabra* "vulgär, abwertend", *garoto* "Junge,
+(süddt., österr.) Bub" and "(umgangssprachlich) Stöpsel, Knirps (kleiner Junge)", and German meanings for *cabra* (2)
+and the interjection *mano* (both German reviewers). Rejected by the adjudicator: a Lisbon label on *garoto* (ordered
+all over Portugal; *pingo* is another drink), a Brazil label on *mano* "bro" (everyday youth speech in Portugal too), and
+a shorter German first sense of *rapariga* (the warning on the neutral sense is there by design).
+
