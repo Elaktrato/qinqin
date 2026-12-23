@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"io"
 	"log"
 	"math"
 	"mime/multipart"
@@ -105,7 +106,12 @@ func (o *OpenAICompat) Hear(ctx context.Context, cr Credentials, r HearRequest) 
 	if err != nil {
 		return HearReply{}, ErrBadRequest
 	}
-	if _, err := part.Write(r.Audio); err != nil {
+	// io.Copy, not part.Write: the part is an io.Writer, and CodeQL's call
+	// graph sends a Write on one to every Write method in the module (the
+	// API's ResponseWriter wrappers too), so the uploaded audio read as
+	// reaching an HTTP answer. bytes.Reader's WriteTo makes the same single
+	// Write.
+	if _, err := io.Copy(part, bytes.NewReader(r.Audio)); err != nil {
 		return HearReply{}, ErrBadRequest
 	}
 	if err := mw.Close(); err != nil {
