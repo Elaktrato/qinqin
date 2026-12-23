@@ -1332,6 +1332,7 @@ kept)
 | `es-demo` | the hand-written demo dictionary, retired once the packs above are pinned | CC0 1.0 | hand-written |
 | `es-grammar` | grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English (plan S5; bundled: `plugins/data/es-grammar`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es` |
 | `es-grammar-de` | the same explained in German (plan S5; bundled: `plugins/data/es-grammar-de`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es-de` |
+| `es-decks` | eight theme decks of `es-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America (55 pairs, the word of Spain first), forms of address, false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/es-decks`; drafted by an AI model, teacher review pending, `REVIEW.md`) | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/spanishpacks decks` from `server/tools/spanishpacks/theme-decks.json` |
 
 ## Pitch accent (#182)
 

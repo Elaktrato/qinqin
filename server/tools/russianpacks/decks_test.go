@@ -2,12 +2,12 @@ package main
 
 import (
 	"bytes"
-	"encoding/json"
 	"os"
 	"strings"
 	"testing"
 
 	"qinqin/internal/deckpacks"
+	"qinqin/tools/internal/packkit"
 )
 
 // The committed ru-decks pack is what the decks command writes from the
@@ -53,8 +53,8 @@ func TestCommittedDecksFollowTheSource(t *testing.T) {
 
 // The aspect deck lists each pair imperfective first, as two verbs.
 func TestAspectDeckIsPairs(t *testing.T) {
-	var td themeDecks
-	if err := json.Unmarshal(themeDecksJSON, &td); err != nil {
+	td, err := packkit.ParseThemeDecks(themeDecksJSON)
+	if err != nil {
 		t.Fatal(err)
 	}
 	for _, d := range td.Decks {

@@ -137,6 +137,15 @@ jobs:
           echo '--- filled.tsv.gz.b64 begin ---'
           gzip -9n < "$RUNNER_TEMP/report/filled.tsv" | base64
           echo '--- filled.tsv.gz.b64 end ---'
+      # The committed theme decks (es-decks, #207) name es-words keys: a build whose words lack one, or that marks one of
+      # them Latin American outside the second slot of the Spain and Latin America deck, obsolete or another spelling,
+      # stops here, and a decks.json that differs from theme-decks.json fails too.
+      - name: Check es-decks against es-words
+        working-directory: server
+        run: |
+          set -euo pipefail
+          go run ./tools/spanishpacks decks --words "$RUNNER_TEMP/packs/es-words" --out "$RUNNER_TEMP/decks.json"
+          cmp "$RUNNER_TEMP/decks.json" ../plugins/data/es-decks/decks.json
       # es-frequency and es-levels, from the es-words and es-forms just built and the FrequencyWords list the download
       # step fetched.
       - name: Build es-frequency and es-levels

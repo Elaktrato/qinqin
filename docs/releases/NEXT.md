@@ -34,6 +34,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   28 at ≈ B1, each with example sentences, gap and word-order exercises. Latin American forms are named as such, never
   taught as the norm; the levels are estimates. Written by an AI model and reviewed by AI agents acting as native
   teachers; no person has reviewed them yet.
+- **Spanish theme decks (#207).** The bundled `es-decks` pack gives a Spanish workspace eight decks under Ready-made
+  decks, in the Spanish of Spain: survival words and phrases (*vale*, *perdone*), numbers and time, family, food and
+  drink and the bar (*caña*, *cortado*, *tapas*, *raciones*), Spain and Latin America (55 pairs, the word of Spain
+  first and the Latin American one to recognise: *coche*/*carro*, *ordenador*/*computadora*, *móvil*/*celular*), forms
+  of address (*tú*, *usted*, *vosotros*), and false friends for English speakers (*embarazada*, *constipado*, *éxito*)
+  and for German speakers (*regalo*, *mantel*, *gimnasio*). Drafted by an AI model; the review by agents acting as
+  native teachers is still to come, and no person has reviewed them.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.

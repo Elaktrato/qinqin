@@ -53,6 +53,7 @@ which the image downloads and checks when it is built):
 | Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
 | Spanish grammar (Spain, ≈ A1–B1) (`es-grammar`) | Grammar lessons for the Spanish of Spain ≈ A1 to B1 explained in English, with the sounds-and-spelling lessons and IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Spanische Grammatik auf Deutsch (Spanien, ≈ A1–B1) (`es-grammar-de`) | The same Spanish grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
+| Spanish theme decks (Spain) (`es-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `es-words`; their pronunciation and meanings come from the installed packs; drafted by an AI model, review by agents acting as native-speaker teachers pending, not reviewed by a person | CC BY 4.0 |
 | European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | Malay theme decks (`ms-decks`) | Seven ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), chosen for qinqin from the Malay dictionaries; their meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai` packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Japanese grammar points (OpenJLPT) (`ja-grammar-openjlpt`) | OpenJLPT's grammar points: patterns, meanings, formation, notes and example sentences | CC BY-SA 4.0 (OpenJLPT contributors) |
@@ -602,6 +603,15 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   ([Grammar lessons](Grammar-lessons)); built from `authored/` by `node scripts/build-grammar-pack.mjs --pack es` and
   `--pack es-de`; reviewed by agents acting as native teachers of Spanish from Spain (and native German speakers for
   the German pack), not yet by a person (each pack's `REVIEW.md`).
+- `es-decks` (project, `decks`, #207; committed in `plugins/data/es-decks`, CC BY 4.0): eight theme decks under
+  Ready-made decks (survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin
+  America, forms of address, false friends for English and for German speakers), each word an `es-words` key, as
+  `pt-decks` has them. The Spain and Latin America deck is pairs, the word of Spain first and a Latin American word for
+  the same thing second, to recognise (coche/carro, ordenador/computadora, móvil/celular). `go run ./tools/spanishpacks
+  decks` writes its `decks.json` from `theme-decks.json` and stops on a missing key, an obsolete word, another spelling
+  or a Latin American word anywhere but the second slot of a pair; the `spanish-packs` workflow checks every key against
+  the `es-words` it builds. Drafted by an AI model; the teacher review is pending (`REVIEW.md` of the pack). Like
+  `ru-decks`, the decks give words no level badge.
 
 **Building them** (maintainers): label a pull request `spanish-packs` (or run the `spanish-packs` workflow by hand once
 it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/Spanish/` and
@@ -615,6 +625,7 @@ records each file's URL, size and SHA-256 in its summary, downloads the pinned F
 ```sh
 go run ./tools/spanishpacks build --enwikt kaikki.org-dictionary-Spanish.jsonl --dewikt kaikki.org-dictionary-Spanisch.jsonl --version kaikki-YYYY-MM-DD --out /tmp/es-packs \
   --dewikt-de kaikki.org-dictionary-Deutsch.jsonl --enwikt-en kaikki.org-dictionary-English.jsonl   # the fill-in; optional
+go run ./tools/spanishpacks decks --words /tmp/es-packs/es-words --out ../plugins/data/es-decks/decks.json   # es-decks
 ```
 
 ## Local-only packs

@@ -27,6 +27,12 @@
 // (tools/internal/wiktfill; the teachers' check words in fill-checks.tsv), and filled.tsv lists them with what was
 // held back, dropped or is to be read.
 //
+//	go run ./tools/spanishpacks decks --out ../plugins/data/es-decks/decks.json [--words <build>/es-words]
+//
+// decks (#207, decks.go) writes the decks.json of es-decks, the eight theme decks, from theme-decks.json; with --words
+// it checks that every key is a word of that es-words build and that Latin American words appear only in the Spain and
+// Latin America deck, as the second word of a pair.
+//
 // The upstream servers are not reachable from every sandbox: the spanish-packs workflow downloads the extracts,
 // records their size, SHA-256 and the Wiktionaries' licence text, and runs build (docs/wiki/Data-and-licences.md).
 package main
@@ -54,8 +60,12 @@ func run(args []string, out io.Writer) error {
 		return errors.New(usage)
 	}
 	cmd, rest := args[0], args[1:]
-	if cmd != "build" {
-		return fmt.Errorf("unknown command %q\n%s", cmd, usage)
+	switch cmd {
+	case "build":
+	case "decks":
+		return runDecks(rest, out)
+	default:
+		return fmt.Errorf("unknown command %q\n%s\n%s", cmd, usage, decksUsage)
 	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(out)
