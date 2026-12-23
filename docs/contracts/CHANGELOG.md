@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Exam packs (contract 264)
+
+- **A new pack type `exam`** (format `exam-json`, registry `exam_packs`; `exam-packs/README.md`, fixture
+  `exam-packs/items.json`; `packages/pack-types.json` gains the row): practice-exam questions for one level of one
+  language (#659, bundled `ja-exam-n1`), single questions and texts with their questions, each tagged with its question
+  type and optionally the word or grammar lesson it tests, and the paper the level's exam follows. An administrator
+  may upload one; the pack lists and the licence pages show it like any other. No route reads it yet.
+
 ## Spanish search ignores accents (contract 263)
 
 - **Spanish's profile** (`languages/profiles.json`, #207): `folding` is `["diacritics"]`, `translation` true and

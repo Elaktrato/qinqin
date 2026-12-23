@@ -1,0 +1,59 @@
+[
+	{
+		"id": "n1-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "社長の頼み（　　）、断るわけにはいかない。",
+		"choices": [
+			"とあって",
+			"ともなると",
+			"とはいえ",
+			"とあれば"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "N とあれば: if it is N (a special case), then. \"If it is the president asking, I cannot refuse.\" とあって states a cause seen from outside and does not go with the speaker's own resolve."
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-toareba"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "台風の接近により、私たちは旅行の中止を（　　）。",
+		"choices": [
+			"余儀なくさせた",
+			"余儀なくされた",
+			"禁じ得なかった",
+			"免れなかった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜を余儀なくされる: to be forced by circumstances to do something. The travellers are the ones forced, so the passive された form is needed."
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-woyoginakusareru"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "兄が社交的なのに（　　）、弟は人見知りで無口だ。",
+		"choices": [
+			"加えて",
+			"応じて",
+			"ひきかえ",
+			"先立って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜のにひきかえ: in contrast to. The sentence sets the two brothers against each other."
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-nihikikae"
+		}
+	}
+]

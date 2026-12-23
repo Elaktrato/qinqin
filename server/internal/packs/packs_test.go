@@ -72,6 +72,15 @@ func decksPack(t *testing.T) pack.Pack {
 
 const esForms = "casas\tcasa\tnoun\tplur\nhablé\thablar\tverb\tpast,1per,sing\n"
 
+// esExam is a small exam.json in the format of docs/contracts/exam-packs/ (#659).
+const esExam = `{"version":1,"language":"es","level":"a1","paper":{"minutes":10,"shortMinutes":5,"types":[` +
+	`{"type":"context","items":1,"short":1,"instruction":{"es":"Elige."}}]},"items":[` +
+	`{"id":"a1-context-0001","section":"vocab","type":"context","stem":"Bebo （　） fría.","choices":["agua","casa","hola","mesa"],"answer":0,"explanation":{"en":"Water."}}]}`
+
+func examPack(t *testing.T) pack.Pack {
+	return buildPack(t, "exam", "es-exam", "Spanish exam", "CC-BY-4.0", "exam-json", map[string]string{"exam.json": esExam})
+}
+
 func formsPack(t *testing.T) pack.Pack {
 	return buildPack(t, "lemma-forms", "es-forms", "Word forms", "CC0-1.0", "forms-tsv", map[string]string{"forms.tsv": esForms})
 }
