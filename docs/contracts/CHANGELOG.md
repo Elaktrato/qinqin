@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Korean word forms: lemma engine format 3, jamo tables (contract 263)
+## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 263)
 
 - **`lemma/` engine format 3** (`lemma/README.md`, "Jamo tables"): a table may set `jamo: true` (the surface and every
   rule's `from`, `to` and stem `notSuffix` entries are read as conjoining jamo, each candidate is composed back into
@@ -18,9 +18,6 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   #209, Korean plan K3); Go and the web engine run it unit for unit.
 - **Korean interface** (`journal/entries.json` `interfaceLanguages`, `i18n/README.md`): `ko` is an interface
   language (web catalogue, mails, Android widget and first-run screen).
-
-## Korean: Hangul search keys, the pronunciation reading, Hanja as Korean (contract 262)
-
 - **`languages/profiles.json`, `ko`**: `readings` `["pron"]` (the standard pronunciation in Hangul, not a
   romanisation), `folding` `["hangul"]`, `compounds` false (#209, Korean plan K1).
 - **New `languages/hangul.json`**: syllable blocks and their jamo, initial consonants, batchim, NFC, the Revised
@@ -33,6 +30,12 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   these ways (no Korean dictionary has shipped yet).
 - **`cards/typed-answers.json`**: Korean cases (conjoining jamo are the syllable, spaces are not judged, a
   romanization is never an answer). The journal's and the AI's script check takes Hanja in Korean text as Korean.
+
+## A Malay language profile (contract 262)
+
+- **`languages/profiles.json` gains `ms`** (#210): Standard Malay of Malaysia in Latin script, read word by word
+  (`wordCounts`), with translation exercises and no compounds. `ms`, `ms-MY` and `ms_BN` resolve to it; Indonesian
+  (`id`) keeps the fallback profile. Clients that copy the table add the profile; nothing else changes.
 
 ## A word before an entry that only points at another (contract 261)
 

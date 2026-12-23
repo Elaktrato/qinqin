@@ -18,7 +18,7 @@ final class SpeechLangs {
      * The BCP 47 tags to try, best first. "zh" tries mainland, Taiwan, Hong Kong; a region the caller named
      * comes first. "ja" is ja-JP. "pt" tries Portugal, then Brazil, then any Portuguese voice (#735: European
      * Portuguese is taught; a Brazilian voice speaks only when there is no voice of Portugal, and the web app says
-     * so from the tag the check answers). Anything that is not a language tag has no candidates.
+     * so from the tag the check answers). "ms" tries Malaysia, then any Malay voice (#210). Anything that is not a language tag has no candidates.
      */
     static String[] candidates(String lang) {
         if (lang == null) return new String[0];
@@ -42,6 +42,10 @@ final class SpeechLangs {
             }
         } else if (code.equals("ja")) {
             out.add("ja-JP");
+        } else if (code.equals("ms")) {
+            if (region != null) out.add("ms-" + region);
+            if (!out.contains("ms-MY")) out.add("ms-MY");
+            out.add("ms");
         } else if (code.equals("pt")) {
             if (region != null) out.add("pt-" + region);
             for (String r : new String[] {"PT", "BR"}) {
