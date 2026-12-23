@@ -4,6 +4,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -105,7 +106,7 @@ func sameIDs(a, b []int64) bool {
 	return true
 }
 
-// TestSpanishRulesCheck: the spanish section may not use the Portuguese-only markers or context rules.
+// TestSpanishRulesCheck: the spanish section may not use the Portuguese-only markers, and needs valid context rules.
 func TestSpanishRulesCheck(t *testing.T) {
 	r, err := loadRules("rules.json")
 	if err != nil {
@@ -119,9 +120,83 @@ func TestSpanishRulesCheck(t *testing.T) {
 		t.Errorf("a proclisis marker: %v", err)
 	}
 	es = *r.Spanish
-	es.Context = &ContextRules{}
+	es.Context = nil
 	if err := es.checkSpanish(); err == nil {
-		t.Error("context rules are Portuguese only")
+		t.Error("the context rules are required")
+	}
+	es = *r.Spanish
+	es.Context = &ContextRules{VerbAfter: map[string]string{"yo": "first"}}
+	if err := es.checkSpanish(); err == nil {
+		t.Error("a verbAfter value that is not a person")
+	}
+	es = *r.Spanish
+	es.PreferReadings = map[string]string{"Son": "verb"}
+	if err := es.check("spanish"); err == nil {
+		t.Error("a preferReadings word with a capital")
+	}
+}
+
+// TestSpanishContext: son, era, trabajo and the other verb forms spelled like another word are told by the word
+// before them (Portuguese's context rule), and preferReadings decides when nothing tells; lo, la, los and las are
+// told by the word after them; a noun spelled like an adjective is the noun (sentence round 1, REVIEW-es.md).
+func TestSpanishContext(t *testing.T) {
+	r, err := loadRules("rules.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	words := &wordIndex{byLemma: map[string][]entryWord{}, headwords: map[string][]formRow{}, nominal: map[string]nominal{}, language: "es"}
+	for _, e := range [][3]string{
+		{"son", "noun", "m"}, {"ser", "verb", ""}, {"trabajo", "noun", "m"}, {"trabajar", "verb", ""}, {"casa", "noun", "f"},
+		{"casar", "verb", ""}, {"la", "article", ""}, {"la", "pronoun", ""}, {"la", "noun", "m"}, {"el", "article", ""},
+		{"los", "pronoun", ""}, {"ver", "verb", ""}, {"padre", "noun", "m"}, {"padre", "adjective", ""}, {"más", "adverb", ""},
+		{"más", "conjunction", ""}, {"ido", "adjective", ""}, {"ir", "verb", ""}, {"libro", "noun", "m"},
+	} {
+		k := e[0] + "\t" + e[1]
+		words.byLemma[k] = []entryWord{{key: e[0] + "|" + e[1], written: e[0], pos: e[1]}}
+		words.headwords[e[0]] = append(words.headwords[e[0]], formRow{form: e[0], lemma: e[0], pos: e[1]})
+		if e[2] != "" {
+			words.nominal[k] = nominal{gender: e[2]}
+		}
+	}
+	forms := &formIndex{byKey: map[string][]formRow{
+		"son":     {{form: "son", lemma: "ser", pos: "verb", tags: "VERB,pres,3per,plur"}},
+		"trabajo": {{form: "trabajo", lemma: "trabajar", pos: "verb", tags: "VERB,pres,1per,sing"}},
+		"casa":    {{form: "casa", lemma: "casar", pos: "verb", tags: "VERB,pres,3per,sing"}},
+		"veo":     {{form: "veo", lemma: "ver", pos: "verb", tags: "VERB,pres,1per,sing"}},
+		"los":     {{form: "los", lemma: "el", pos: "article", tags: "masc,plur"}},
+		"libros":  {{form: "libros", lemma: "libro", pos: "noun", tags: "NOUN,plur"}},
+		"ido":     {{form: "ido", lemma: "ir", pos: "verb", tags: "PCP,masc,sing"}},
+	}}
+	l := &wordLinker{forms: forms, words: words, names: newNameCounts(), rules: r.Spanish, headwords: true,
+		context: newContextLinker(r.Spanish.Context, words)}
+	for _, tc := range []struct {
+		text, word, want, why string
+	}{
+		{"Ellos son altos.", "son", "ser|verb", "ellos: third person plural"},
+		{"Son las tres.", "son", "ser|verb", "nothing tells: preferReadings names the verb"},
+		{"El son cubano.", "son", "son|noun", "el: masculine singular, like son"},
+		{"Yo trabajo mucho.", "trabajo", "trabajar|verb", "yo: first person singular"},
+		{"Mi trabajo es duro.", "trabajo", "trabajo|noun", "mi: a singular noun"},
+		{"Hoy trabajo.", "trabajo", "", "nothing tells and no preferred reading"},
+		{"No la casa.", "casa", "", "la after no is the pronoun"},
+		{"La veo.", "la", "la|pronoun", "veo can only be a verb"},
+		{"La casa.", "la", "la|article", "casa can be both: preferReadings names the article"},
+		{"Los libros.", "los", "el|article", "libros cannot be a verb"},
+		{"Los veo.", "los", "los|pronoun", "veo can only be a verb"},
+		{"He ido.", "ido", "ir|verb", "a form of haber before it"},
+		{"Su padre.", "padre", "padre|noun", "su: a singular noun; and nouns before adjectives"},
+		{"Quiero más.", "más", "más|adverb", "preferReadings: the adverb"},
+	} {
+		toks := splitWords(tc.text, spanishLang)
+		i := slices.IndexFunc(toks, func(w wordToken) bool { return strings.EqualFold(w.text, tc.word) })
+		w, how, _ := l.link(toks, i)
+		got := ""
+		if how == linkFiled {
+			got = w.key
+		}
+		if got != tc.want {
+			t.Errorf("%s (%s): %q, want %q (%s)", tc.text, tc.word, got, tc.want, tc.why)
+		}
 	}
 }
 

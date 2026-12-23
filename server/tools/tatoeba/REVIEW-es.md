@@ -42,4 +42,20 @@ for a spelling no longer used, almost all *sólo*. Changes:
 - Words with two entries of one part of speech (*gato*, *mano*, *parte*, *cabeza*: other etymologies) were not filed:
   `firstHomograph` files them under the first entry.
 
-Still to do: the teacher review of review-es.tsv (the sentences of the 1,500 most frequent words) on the next build.
+## Sentence round 1 (2026-12-23): run 51312264772, first half of the sample
+
+Four agents acting as native Spanish teachers from Madrid read the first half of review-es.tsv (6,418 sentence lines,
+about the 750 most frequent words). 1,159 lines went into `skip-es.tsv`: 306 for the sentence or a translation
+(voseo forms such as *sos*, *tenés*, *mirá*; Latin American words such as *auto*, *manejar*, *extrañar* for "miss";
+calques; missing accents; wrong translations) and the rest for a sentence filed under the wrong word.
+
+That last group showed a filing fault more than bad sentences: the lemma spelled like the word won every tie (*son*
+under the noun, not *ser*; *la* and *los* always the article; *trabajo*, *mira*, *espera* always the noun), and
+`preferPos` put adjectives before nouns (*padre*, *pueblo*, *señor* under rare adjectives). So the Spanish rules now
+use the Portuguese context rule (context.go): a verb form spelled like another word is told by the word before it
+(*ellos son*, *mi trabajo*, *he ido*); *lo*, *la*, *los*, *las* by the word after them (`articleOrPronoun`: *la veo*,
+*la casa*); `preferReadings` names the reading of 66 frequent words when nothing tells (*son*: *ser*; *más*: the
+adverb; *vale*: the interjection), and nouns come before adjectives in `preferPos`. The skip lines whose sentence is
+no longer filed under their key match nothing and are dropped after the next build.
+
+Still to do: the second half of the sample, and the sentences the new filing puts under the reviewed words.

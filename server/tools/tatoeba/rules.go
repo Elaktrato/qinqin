@@ -117,6 +117,13 @@ type FiledRules struct {
 	// "volume"; настоящее: the adjective настоящий, not the noun "the
 	// present"; #842). A word with one reading is filed as before.
 	PreferLemmas map[string]string `json:"preferLemmas,omitempty"`
+	// PreferReadings: a word written so (lower case) that still has several
+	// readings is filed under the one of the part of speech named, when it
+	// has one (Spanish más: the adverb, not the conjunction of mathematics;
+	// son, when the word before it tells nothing: ser, not the noun; from
+	// the teacher review of the sentences, REVIEW-es.md). It also decides
+	// a word the context rule leaves open.
+	PreferReadings map[string]string `json:"preferReadings,omitempty"`
 	// PreferPOS breaks a tie that is left after the lemma spelled like the
 	// word wins: the reading whose part of speech comes first here, when it
 	// is the only one of that part of speech (Spanish de: the preposition,
@@ -184,6 +191,11 @@ func (r *FiledRules) check(name string) error {
 	for w, lemma := range r.PreferLemmas {
 		if w == "" || lemma == "" || w != strings.ToLower(w) || w == lemma {
 			return fmt.Errorf("%s: preferLemmas %q: %q: need a lower-case written form and another lemma", name, w, lemma)
+		}
+	}
+	for w, pos := range r.PreferReadings {
+		if w == "" || pos == "" || w != strings.ToLower(w) {
+			return fmt.Errorf("%s: preferReadings %q: %q: need a lower-case written form and a part of speech", name, w, pos)
 		}
 	}
 	ids, glosses := map[string]bool{}, map[string]bool{}
@@ -349,6 +361,12 @@ type ContextRules struct {
 	// VerbFrames: a word first in a sentence and followed by one of the
 	// phrases is the verb (Gosto de, Gosto muito de).
 	VerbFrames []VerbFrame `json:"verbFrames"`
+	// ArticleOrPronoun (Spanish: lo, la, los, las) are told by the word
+	// after them: the object pronoun before a word that can only be a verb
+	// (la veo), the article before a word that cannot be one (la casa); not
+	// filed when the next word can be both (la casa: casar), unless
+	// preferReadings names one.
+	ArticleOrPronoun []string `json:"articleOrPronoun,omitempty"`
 }
 
 // VerbFrame is a word that is the verb at the start of a sentence before
@@ -398,22 +416,28 @@ func (r *FiledRules) checkPortuguese() error {
 	if n := v.NounSubjectProclisis; n != nil && (len(n.Articles) == 0 || n.Pronoun == "" || n.MaxWords < 1 || len(n.Tenses) == 0) {
 		return fmt.Errorf("portuguese: variety: nounSubjectProclisis needs articles, a pronoun, maxWords of at least 1 and tenses")
 	}
-	for w, agr := range r.Context.NounAfter {
+	return r.Context.check("portuguese")
+}
+
+// check checks the context rules' agreement and person values.
+func (c *ContextRules) check(name string) error {
+	for w, agr := range c.NounAfter {
 		if !agreementRe.MatchString(agr) {
-			return fmt.Errorf("portuguese: context: nounAfter %s: %q is not m/f and s/p (ms, fp, s, p or empty)", w, agr)
+			return fmt.Errorf("%s: context: nounAfter %s: %q is not m/f and s/p (ms, fp, s, p or empty)", name, w, agr)
 		}
 	}
-	for w, per := range r.Context.VerbAfter {
+	for w, per := range c.VerbAfter {
 		if !personRe.MatchString(per) {
-			return fmt.Errorf("portuguese: context: verbAfter %s: %q is not a person and number (1s … 3p or empty)", w, per)
+			return fmt.Errorf("%s: context: verbAfter %s: %q is not a person and number (1s … 3p or empty)", name, w, per)
 		}
 	}
 	return nil
 }
 
-// checkSpanish checks the spanish section: the filed packs' checks and a
-// variety filter of tags, words and phrases only (no context rules, no
-// progressive or pronoun markers: those are Portuguese).
+// checkSpanish checks the spanish section: the filed packs' checks, a
+// variety filter of tags, words and phrases only (no progressive or pronoun
+// markers: those are Portuguese) and the context rules (son: ser or the
+// noun; la: the article or the pronoun).
 func (r *FiledRules) checkSpanish() error {
 	if err := r.check("spanish"); err != nil {
 		return err
@@ -422,8 +446,8 @@ func (r *FiledRules) checkSpanish() error {
 	switch {
 	case v == nil:
 		return fmt.Errorf("spanish: the variety filter is required (the Spanish of Spain taught)")
-	case r.Context != nil:
-		return fmt.Errorf("spanish: the context rules are Portuguese only")
+	case r.Context == nil:
+		return fmt.Errorf("spanish: the context rules are required (a verb form spelled like another word)")
 	case len(v.Progressive.Verbs) > 0 || len(v.Proclisis) > 0 || len(v.SubjectProclisis.Subjects) > 0 || v.NounSubjectProclisis != nil || len(v.Pre1990Words) > 0:
 		return fmt.Errorf("spanish: variety: the progressive, pronoun and pre1990Words markers are Portuguese only")
 	}
@@ -438,7 +462,7 @@ func (r *FiledRules) checkSpanish() error {
 			return fmt.Errorf("spanish: variety: phrase %d: %w", i, err)
 		}
 	}
-	return nil
+	return r.Context.check("spanish")
 }
 
 var (

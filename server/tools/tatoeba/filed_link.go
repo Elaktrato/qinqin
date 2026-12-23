@@ -386,20 +386,57 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 		}
 		return entryWord{}, linkAmbiguous, lemmas
 	}
+	// preferred keeps the readings of the part of speech preferReadings
+	// names for the word, when it has some; ok false when it names none.
+	preferred := func(pairs []pair) ([]pair, bool) {
+		want, named := l.rules.PreferReadings[written]
+		if !named {
+			return pairs, false
+		}
+		kept := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return p.pos != want })
+		if len(kept) == 0 {
+			return pairs, false
+		}
+		return kept, true
+	}
 	verb := func(p pair) bool { return p.pos == "verb" }
-	if l.context != nil && slices.ContainsFunc(pairs, verb) && slices.ContainsFunc(pairs, func(p pair) bool { return !verb(p) }) {
+	pronoun := func(p pair) bool { return p.pos == "pronoun" }
+	switch {
+	case l.context != nil && l.context.articleOrPronoun[written] && slices.ContainsFunc(pairs, pronoun):
+		// lo, la, los, las: told by the word after them (context.go).
+		switch l.nextIsVerb(toks, i) {
+		case verbOnly:
+			pairs = slices.DeleteFunc(pairs, func(p pair) bool { return !pronoun(p) })
+		case verbNever:
+			pairs = slices.DeleteFunc(pairs, pronoun)
+		default:
+			var ok bool
+			if pairs, ok = preferred(pairs); !ok {
+				return ambiguous()
+			}
+		}
+	case l.context != nil && slices.ContainsFunc(pairs, verb) && slices.ContainsFunc(pairs, func(p pair) bool { return !verb(p) }):
 		// A verb form spelled like another word is told by the word
-		// before it, or not filed (context.go).
+		// before it, or not filed (context.go), unless preferReadings
+		// names the reading to take then.
 		// Two readings that both fit (o seguro: the noun and the
 		// adjective) are not filed either.
-		if pairs = pairsOf(l.context.decide(toks, i, rows)); len(pairs) != 1 {
-			return ambiguous()
+		if told := pairsOf(l.context.decide(toks, i, rows)); len(told) == 1 {
+			pairs = told
+		} else {
+			var ok bool
+			if pairs, ok = preferred(pairs); !ok {
+				return ambiguous()
+			}
 		}
 	}
 	if pref, ok := l.rules.PreferLemmas[written]; ok && len(pairs) > 1 {
 		if chosen := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return p.lemma != pref }); len(chosen) > 0 {
 			pairs = chosen
 		}
+	}
+	if len(pairs) > 1 {
+		pairs, _ = preferred(pairs)
 	}
 	if len(pairs) > 1 {
 		if same := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return strings.ToLower(p.lemma) != written }); len(same) > 0 {
@@ -439,6 +476,41 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 		}
 		return entryWord{}, linkHomograph, keys
 	}
+}
+
+// nextVerb is what the word after a word can be: only a verb, never a verb,
+// either, or unknown (none, past a punctuation mark, or not known).
+type nextVerb int
+
+const (
+	verbUnknown nextVerb = iota
+	verbOnly
+	verbNever
+	verbEither
+)
+
+// nextIsVerb tells whether toks[i+1] can be a verb, by its form rows.
+func (l *wordLinker) nextIsVerb(toks []wordToken, i int) nextVerb {
+	if i+1 >= len(toks) || toks[i+1].pause {
+		return verbUnknown
+	}
+	rows, how := l.linkRows(toks[i+1])
+	if how != linkFiled {
+		return verbUnknown
+	}
+	verbs := 0
+	for _, r := range rows {
+		if r.pos == "verb" {
+			verbs++
+		}
+	}
+	switch verbs {
+	case len(rows):
+		return verbOnly
+	case 0:
+		return verbNever
+	}
+	return verbEither
 }
 
 // preferPOS keeps, of several readings, the one whose part of speech comes

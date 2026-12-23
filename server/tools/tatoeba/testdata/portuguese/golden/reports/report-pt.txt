@@ -1,5 +1,5 @@
 Tatoeba European Portuguese sentences (#744), downloaded 2026-12-22, version tatoeba@2026-12-22+qinqin@fixture
-rules SHA-256 275aa71dc7dedb7e6c5ff35622c61ccc1ba0416d5997e8f34a6b6da1fa362ac2, max 5 per word, 4 to 200 characters
+rules SHA-256 1f75075ae3f4ff8958e23aebd3ce67b5d7ed1e2b1ec15363c50c1a0dc2bb47e6, max 5 per word, 4 to 200 characters
 words: pt-words fixture; form index: pt-forms fixture (51 rows read)
 licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 
@@ -68,7 +68,7 @@ filing (each word of the sentences past the text filters):
 most frequent ambiguous words:
   o: o (article), o (pronoun) (16)
   a: a (article), a (preposition), a (pronoun) (11)
-  como:  (3)
+  como: comer (verb), como (adverb) (3)
   português: português (noun), português (adjective) (1)
   que: que (conjunction), que (pronoun) (1)
   se: se (pronoun), se (conjunction) (1)
