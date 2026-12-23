@@ -153,9 +153,10 @@ native-speaker teachers, not yet by a person" once the broken 어머니 sense is
 
 ### Open points for a next round
 
-The romanization rule also hides culture words' first senses outside the decks whose English is only a romanization
-(씨름, 씨름하다, 마루, 보름, 딱지, 바가지, 비지, 먹물, 인정, 띠, 소리's "sori"): they need meanings in `overrides.tsv` (the
-next sample review of the short meanings). The points of round 1 (감사하다, 있다, a per-word gloss in a deck pack) stand.
+The romanization rule never drops a word's first sense: for culture words whose English is only a romanization (씨름,
+씨름하다, 마루, 보름, 딱지, 바가지, 비지, 먹물, 인정, 띠, 소리's "sori") it is the English name of the thing, and a later
+sense is often figurative (씨름 "struggle"). Those first senses would read better with a short gloss in `overrides.tsv`
+(the next sample review of the short meanings). The points of round 1 (감사하다, 있다, a per-word gloss in a deck pack) stand.
 
 The review files of the current data (one TSV per deck: word, key, the first sense a card shows with `overrides.tsv`
 and the build's sense rules applied, the note, and the next three senses) are written for the next round.

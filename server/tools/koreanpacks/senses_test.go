@@ -61,7 +61,7 @@ func TestRomanizations(t *testing.T) {
 
 // TestPruneSenses: placeholder senses go when a meaning is left, a line of
 // placeholders only stays, a repeated sense goes, a capitalised name and a
-// loanword's English are no romanization.
+// loanword's English are no romanization, and a romanization in the first sense stays (씨름).
 func TestPruneSenses(t *testing.T) {
 	var st meaningStats
 	lines := []glossLine{
@@ -71,6 +71,7 @@ func TestPruneSenses(t *testing.T) {
 		{Word: "부산", Reading: "부산", Key: "k4", Senses: [][]string{{"Busan"}, {"port"}}},
 		{Word: "펜", Key: "k5", loan: true, Senses: [][]string{{"pen"}, {"writing"}}},
 		{Word: "떡", Reading: "떡", Key: "k6", Senses: [][]string{{"tteok", "rice cake"}, {"tteok"}, {"(No hay expresión equivalente)", "tteok"}}},
+		{Word: "씨름", Reading: "씨름", Key: "k7", Senses: [][]string{{"ssireum"}, {"struggle"}}},
 	}
 	pruneSenses(lines, &st)
 	want := [][][]string{
@@ -80,6 +81,7 @@ func TestPruneSenses(t *testing.T) {
 		{{"Busan"}, {"port"}},
 		{{"pen"}, {"writing"}},
 		{{"tteok", "rice cake"}},
+		{{"ssireum"}, {"struggle"}},
 	}
 	for i, l := range lines {
 		if !slices.EqualFunc(l.Senses, want[i], slices.Equal) {

@@ -560,8 +560,8 @@ export as mirrored at `github.com/spellcheck-ko/korean-dict-nikl` (the commit an
   semicolons (outside brackets and double quotes, after the HTML entities the export keeps, such as `&apos;`, are
   decoded), one pack per language pair (`glosses-json` with `senses`), keyed to the `ko-words` entries. Corrections
   go into `server/tools/koreanpacks/overrides.tsv`, numbered by krdict's senses; after them the build leaves out a
-  sense that gives only the headword's romanization ("eun", "beon"; never a loanword's English or a capitalised name)
-  or only "(no equivalent expression)", when the word keeps another sense, and a sense equal to an earlier one of the
+  later sense that gives only the headword's romanization ("eun", "beon"; never the first sense, a loanword's English or a
+  capitalised name) or only "(no equivalent expression)", when the word keeps another sense, and a sense equal to an earlier one of the
   same word. `REPORT.md` counts all three.
 
 ```sh

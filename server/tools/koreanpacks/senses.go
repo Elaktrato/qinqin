@@ -22,7 +22,10 @@ var placeholderGlosses = map[string]bool{
 
 // pruneSenses drops a line's placeholder senses when one sense is left that
 // is not one (a line of placeholders only is kept as it is), then every
-// sense equal to an earlier one; it counts both.
+// sense equal to an earlier one; it counts both. A romanization in the first
+// sense stays: for a culture word it is the English name of the thing (씨름
+// "ssireum", 보름 "boreum"), and a later sense is often a figurative one
+// (씨름 "struggle").
 func pruneSenses(lines []glossLine, st *meaningStats) {
 	for i := range lines {
 		l := &lines[i]
@@ -41,7 +44,7 @@ func pruneSenses(lines []glossLine, st *meaningStats) {
 		var senses [][]string
 		for j, s := range l.Senses {
 			switch {
-			case meaning && kinds[j] == senseRomanization:
+			case meaning && kinds[j] == senseRomanization && j > 0:
 				st.romanized++
 			case meaning && kinds[j] == sensePlaceholder:
 				st.noEquivalent++
