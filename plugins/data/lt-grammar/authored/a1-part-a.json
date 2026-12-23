@@ -1479,7 +1479,7 @@
               "jus"
             ],
             "contrast": false,
-            "noOrder": false,
+            "noOrder": true,
             "kinds": [
               "similar",
               "clearly-wrong"
@@ -2197,7 +2197,7 @@
             "translation": "She's going to work now.",
             "focus": "eina",
             "distractors": [
-              "ėjo",
+              "ėina",
               "eiti"
             ],
             "contrast": false,
@@ -2246,7 +2246,7 @@
             "translation": "Jonas is drinking tea now.",
             "focus": "geria",
             "distractors": [
-              "gėrė",
+              "gėria",
               "gerti"
             ],
             "contrast": false,

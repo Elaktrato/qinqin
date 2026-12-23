@@ -2194,9 +2194,9 @@
 						"translation": "I feel really good here.",
 						"focus": "gera",
 						"distractors": [
-							"geras",
+							"gero",
 							"gerą",
-							"geri"
+							"geram"
 						],
 						"contrast": false,
 						"noOrder": true,

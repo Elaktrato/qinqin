@@ -1052,7 +1052,7 @@
 						"text": "Prašoma neliesti eksponatų.",
 						"translation": "Please do not touch the exhibits.",
 						"focus": "Prašoma",
-						"distractors": ["Prašomą", "Prašantis", "Prašyti"],
+						"distractors": ["Prašomą", "Prašantis", "Prašomo"],
 						"contrast": false,
 						"noOrder": false,
 						"kinds": ["similar", "clearly-wrong"]

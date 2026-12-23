@@ -1211,16 +1211,16 @@
         "id": "a1-future",
         "level": "a1",
         "title": "Future tense: dirbsiu, dirbs",
-        "summary": "The future comes from the infinitive: drop -ti and add s with the endings -iu, -i, nothing, -ime, -ite: dirbsiu, dirbsi, dirbs, dirbsime, dirbsite. Rytoj dirbsiu means I will work tomorrow. Būti gives busiu, busi, bus, būsime, būsite.",
+        "summary": "The future comes from the infinitive: drop -ti and add s with the endings -iu, -i, nothing, -ime, -ite: dirbsiu, dirbsi, dirbs, dirbsime, dirbsite. Rytoj dirbsiu means I will work tomorrow. Būti gives būsiu, būsi, bus, būsime, būsite.",
         "pattern": [
           "dirbti → dirb + s: dirbsiu, dirbsi, dirbs · dirbsime, dirbsite, dirbs",
-          "skaityti → skaitysiu, skaitys · būti → busiu, bus, būsime",
+          "skaityti → skaitysiu, skaitys · būti → būsiu, bus, būsime",
           "Rytoj dirbsiu. (I will work tomorrow.)"
         ],
         "body": [
           "The Lithuanian future is the easiest tense to form, because it comes straight from the infinitive. Take away -ti and add s plus the endings: dirbti (to work) gives dirbsiu (I will work), dirbsi (you will work), dirbs (he, she, it, they will work), dirbsime (we will work), dirbsite (you will work). The third person has no ending after the s at all, and as always it serves for singular and plural: jis dirbs, jie dirbs.",
           "It works the same for almost every verb, whatever its present or past: skaityti (to read) gives skaitysiu, skaitysi, skaitys; tikėti (to believe) gives tikėsiu, tikės; kalbėti (to speak) gives kalbėsiu, kalbės; važiuoti (to go by vehicle) gives važiuosiu, važiuos; eiti (to go) gives eisiu, eis. If the stem itself ends in s, š, z or ž, the extra s merges with it: nešti (to carry) gives nešiu, neš, and vežti (to take by vehicle) gives vešiu, veš.",
-          "Būti (to be) has a short u in the singular and the third person but keeps its long ū in the plural: busiu (I will be), busi, bus, būsime, būsite. Bus is very common: Rytoj bus šalta (it will be cold tomorrow), Ten bus daug žmonių (there will be a lot of people there). Its negative nebus takes the genitive, like nėra: Rytoj nebus pamokos (there will be no lesson tomorrow).",
+          "Būti (to be) keeps its long ū in every form except the third person, which has a short u: būsiu (I will be), būsi, bus, būsime, būsite. Bus is very common: Rytoj bus šalta (it will be cold tomorrow), Ten bus daug žmonių (there will be a lot of people there). Its negative nebus takes the genitive, like nėra: Rytoj nebus pamokos (there will be no lesson tomorrow).",
           "Use the future for plans, promises and predictions: Vasarą važiuosime į Palangą (in the summer we will go to Palanga), Aš tau paskambinsiu (I will call you). As in English, the present can also stand for a fixed plan in the near future, especially with a verb of motion: Rytoj važiuoju į Kauną (I am going to Kaunas tomorrow). Negation works as in the other tenses: Rytoj nedirbsiu (I will not work tomorrow)."
         ],
         "examples": [
