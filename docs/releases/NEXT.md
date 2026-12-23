@@ -10,6 +10,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Conjugation trainer for German, Spanish, Portuguese, Russian and Lithuanian.** Practice → Conjugation, so far
+  Japanese only, now drills the verbs you study in these languages too: it names a tense and a person (hablar,
+  pretérito indefinido, tú ___) and you type the form, or, for a new verb, it shows a form and you pick whose it is.
+  Russian stress marks, ё and Lithuanian accent marks are optional; Spanish and Portuguese accents count. Choose the
+  tenses in Settings → Study → More study options → Conjugation (present and the common past are on at the start).
+  German verbs have tables only in the German Wiktionary dictionary (Croatian meanings) for now.
 - **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
   words with pictures, all but one (포크) from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
   home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and

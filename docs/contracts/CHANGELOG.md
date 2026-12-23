@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Conjugation in the table languages (contract 279)
+
+- **Conjugation drill** (`conjugation/README.md` "Table languages", new fixture `conjugation/tables.json`): the drill
+  `conjugation` also applies to German, Spanish, Portuguese, Russian and Lithuanian, from the studied verbs'
+  `conjugation` tables; its item key `<entryId>:<family>` takes a tense as the family there (`5678:preterite`), and
+  the workspace-settings key `conjugation.families` names that language's tenses, with their own defaults.
+
 ## Learner-test choices (contract 275)
 
 - **Goal amounts** (`goals/README.md`, `goal-amounts.json`): `flashcards:studyTime` adds the time of each finished
