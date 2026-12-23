@@ -133,6 +133,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   spelling (with IPA), then ≈ A1 to B1, from word order, pronouns and the meN- and ber- verbs to the passive, -kan and
   -i, and formal writing, each with fill-the-gap and word-order practice. The Malay of Malaysia is taught; Indonesian
   forms are named as Indonesian. Written for qinqin by an AI model and reviewed by agents acting as Malaysian teachers.
+- **A Malay beginner course.** A Malay workspace gets a course from the first sounds to ≈ B1: a start section on
+  sounds, spelling, greetings and numbers, then 37 units, each with its theme, grammar lessons and a short reading text
+  set in Malaysia with an English translation. The units fill with words from the estimated Malay levels once the
+  Malay data packs are installed. Reviewed by agents acting as Malaysian teachers.
 - **The interface in Malay.** qinqin now speaks Bahasa Melayu (Standard Malay of Malaysia): the web app, the server's
   mails, the Android widget and shortcuts, and the Android first-run screen. A browser or phone set to Malay gets it by
   default (Indonesian keeps English); anyone can choose it in Settings → Account (Interface language) or per

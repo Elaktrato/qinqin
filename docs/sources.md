@@ -296,6 +296,17 @@ unverified facts marked unverified) must stay the same in both places.
   copy of the list. The grammar points name `es-grammar` and, for a German interface, `es-grammar-de`. An AI model
   wrote it; it was **reviewed by two agents acting as native-speaker teachers of the Spanish of Spain and an
   adjudicator, and it is not yet reviewed by a person** (`REVIEW.md`); errors are possible.
+- **Malay course (≈ A1–B1)** (`ms-course`, type `course`; bundled, #210): the course skeleton (a start section
+  "Sounds and spelling" that opens the `ms-grammar` sounds lessons, with greetings, saying you and numbers to 20;
+  sections ≈ A1–B1, units, themes, the placement of the `ms-grammar` lessons, checkpoints), the start section's notes
+  and checks and the reading texts of ≈ A1–B1 with their English translations, **written for qinqin by the project
+  and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ms-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). It teaches the Malay of Malaysia, not
+  Indonesian. The pack contains **no level-list words** for its units: each server fills them from its installed
+  `ms-levels` (estimated levels, CC BY-SA 4.0), the Malay topic labels and `ms-frequency`. Its `skip` list names 98
+  words the fill leaves out (film words, alcohol, gambling and pork, insults, bare clitics, spelling variants,
+  Indonesian forms); that is the project's choice, not a copy of the list. The content was **reviewed by agents
+  acting as native-speaker teachers of Malaysian Malay, not yet by a person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -840,6 +851,7 @@ Licences read on 2026-12-23 from each source's own pages and files.
 | **Malay levels, estimated** (`ms-levels`, bundled with the pins) | Estimated A1–B2 word levels for Malay, labelled "not an official list" (no official Malay CEFR word list exists): about 5,800 dictionary words placed by agents acting as teachers of Malay in four levels, each level in `ms-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `ms-frequency`; the placements qinqin's own) | the placements `server/tools/malaypacks/levels-placements.tsv` (`server/tools/malaypacks/REVIEW-levels.md`), `ms-frequency` |
 | **Malay theme decks** (`ms-decks`, committed in `plugins/data/ms-decks`) | Seven ready-made decks of dictionary words by key (the word itself): survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words; titles and notes in English and Malay; pronunciation and meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai`. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `go run ./tools/malaypacks decks` checks every word against the dictionary packs |
 | **Malay grammar** (`ms-grammar`, committed in `plugins/data/ms-grammar`) | 82 grammar lessons explained in English: six sounds-and-spelling lessons with IPA, then ≈ A1–B1 (levels are estimates, qinqin's own selection; no Dewan Bahasa dan Pustaka text reproduced). Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
+| **Malay course** (`ms-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English; no level-list words (the server fills units from `ms-levels`) | CC BY 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | #210 (bundled) |
 
 - **Wordnet Bahasa** (https://wn-msa.sourceforge.net/, MIT licence, via the Open Multilingual Wordnet's
   `wns/msa/wn-data-zsm.tab`) and **Princeton WordNet 3.0** (WordNet licence, via NLTK's data) are read only to give the
