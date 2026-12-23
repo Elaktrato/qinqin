@@ -7,7 +7,7 @@
 `krdict-en` packs). **CC BY-SA 2.0 KR**, the licence of the Basic Korean Dictionary they are adapted from
 (`scripts/topics/NOTICE.md`, `LICENSING.md`).
 
-**Suggested labels reviewed by agents acting as Korean teachers, not yet by a person.** Every label has review state
+**Suggested labels, checked in samples by agents acting as Korean teachers, not yet by a person.** Every label has review state
 `suggested` (confidence 0.40, `by: ["ko-labeller"]`) and the file says `humanReviewed: false`. The project's rule for
 topic labels is two teacher agents and an adjudicator; that full review has not been run on these labels. Two sample
 reviews by independent agents acting as Korean teachers have (rounds 1 and 2, below); they changed the tables and many
@@ -175,4 +175,4 @@ The review can run as for the other languages, once the teacher agents and the a
 (`ko`) and to each batch's `reviewers` (`a`, `b`, `c`): `node scripts/topic-agents.mjs run ko a --ko <dir>` (and `b`, then `c`)
 shows each word with the whole suggestion (the tables' and the labeller's) and writes the teachers' answers into the
 batches; the build then gives `confirmed`, `changed` or `adjudicated` labels, and this file, the attribution in
-`reviewers.json` and the docs that say "suggested labels reviewed by agents acting as Korean teachers" change with it.
+`reviewers.json` and the docs that say "suggested labels, checked in samples by agents acting as Korean teachers" change with it.

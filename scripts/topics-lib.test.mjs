@@ -514,9 +514,33 @@ test('msTargets: A1-B1 placements in level then file order, each word once, keye
 	assert.deepEqual(t[0].senses, []);
 });
 
-test('decide: a word no teacher has read yet keeps the suggestion as suggested (Korean, #209)', () => {
-	const d = decide({ t: ['food'], n: 'the tables give drink' }, {});
+test('decide: a batch without teachers keeps the suggestion as suggested (Korean, #209)', () => {
+	const d = decide({ t: ['food'], n: 'the tables give drink' }, {}, { teachers: false });
 	assert.deepEqual(d, { t: ['food'], confidence: 0.4, review: 'suggested', note: 'the tables give drink' });
+});
+
+test('decide: in a batch with teachers a word no teacher answered stays disputed', () => {
+	const d = decide({ t: ['food'], n: 's' }, {});
+	assert.equal(d.review, 'disputed');
+	assert.equal(decide({ t: ['food'] }, { a: { ok: true } }).review, 'disputed');
+});
+
+test('buildLabels: suggested only in a batch without teachers, which needs a suggest reviewer', () => {
+	const items = [{ i: 1, key: 'w', form: 'w' }];
+	const batch = (reviewers, extra = {}) => ({ batch: 1, items, suggest: [{ i: 1, t: ['food'] }], reviewers, ...extra });
+	const ids = ['food', 'drink'];
+	const meta = { attribution: 'x', reviewers: [] };
+	const only = buildLabels('ko', [batch({ suggest: 'ko-labeller' })], new Map(), ids, meta).labels;
+	assert.deepEqual(
+		only.map((l) => [l.review, l.by]),
+		[['suggested', ['ko-labeller']]]
+	);
+	const unanswered = buildLabels('ko', [batch({ suggest: 'l', a: 't1', b: 't2' })], new Map(), ids, meta).labels;
+	assert.deepEqual(
+		unanswered.map((l) => l.review),
+		['disputed']
+	);
+	assert.throws(() => buildLabels('ko', [batch({})], new Map(), ids, meta), /no suggest reviewer/);
 });
 
 test('koTargets: beginner then intermediate entries in dictionary order, keyed by entry, with category, topic and four meanings', () => {

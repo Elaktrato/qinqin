@@ -98,3 +98,9 @@ krdict-en	krdict:88691	1	about, around | approximately
 krdict-en	krdict:58161	3	talent | responsible member
 krdict-en	krdict:20199	2	a sticky clump | matted hair
 krdict-en	krdict:57275	1	galbi | beef or pork ribs (as food)
+# From the ko-decks review round 3 (#209, K17; plugins/data/ko-decks/REVIEW.md): an independent agent acting as a Seoul
+# teacher who reads German. 있다's and 없다's first sense, which the export gives as "existent, existing" and
+# "non-existent" (adjectives for verbs that learners meet first as "there is" and "there is not"); the same sense,
+# reworded. Not yet reviewed by a person.
+krdict-en	krdict:68797	1	exist, be | there is
+krdict-en	krdict:89917	1	not exist | there is not

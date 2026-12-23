@@ -2,7 +2,7 @@
  "version": 1,
  "language": "ko",
  "license": "CC-BY-SA-2.0-KR",
- "attribution": "Topic labels for Korean words, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 2.0 KR: topics taken from each word's semantic category and topic in the Basic Korean Dictionary through the project's tables, or suggested by an agent where the tables give none; suggested labels reviewed by agents acting as Korean teachers, not yet by a person. Adapted from: the Basic Korean Dictionary (한국어기초사전, National Institute of Korean Language (국립국어원), https://krdict.korean.go.kr, CC BY-SA 2.0 KR), whose entries key the labels, whose learner levels chose the words, whose semantic categories and topics give most of the topics and whose English meanings (krdict-en) the agent read. Licence: https://creativecommons.org/licenses/by-sa/2.0/kr/",
+ "attribution": "Topic labels for Korean words, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 2.0 KR: topics taken from each word's semantic category and topic in the Basic Korean Dictionary through the project's tables, or suggested by an agent where the tables give none; suggested labels, checked in samples by agents acting as Korean teachers, not yet by a person. Adapted from: the Basic Korean Dictionary (한국어기초사전, National Institute of Korean Language (국립국어원), https://krdict.korean.go.kr, CC BY-SA 2.0 KR), whose entries key the labels, whose learner levels chose the words, whose semantic categories and topics give most of the topics and whose English meanings (krdict-en) the agent read. Licence: https://creativecommons.org/licenses/by-sa/2.0/kr/",
  "humanReviewed": false,
  "reviewers": [
   {

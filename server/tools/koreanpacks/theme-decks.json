@@ -7,8 +7,8 @@
     "de": "Die wichtigsten Wörter und Wendungen"
    },
    "note": {
-    "en": "Words are in their dictionary form, and the polite forms you hear come from them: 안녕하세요 (hello) from 안녕하다, 감사합니다 and 고맙습니다 (thank you) from 감사하다 and 고맙다, 죄송합니다 (sorry) from 죄송하다, 주세요 (please give me) from 주다. When leaving, say 안녕히 계세요 to those who stay; to someone leaving, 안녕히 가세요. 안녕 alone is for friends and children. 저기요 (excuse me!) calls someone; 어떻게? is how?",
-    "de": "Die Wörter stehen in der Grundform; die höflichen Formen, die man hört, sind davon abgeleitet: 안녕하세요 (Hallo) von 안녕하다, 감사합니다 und 고맙습니다 (danke) von 감사하다 und 고맙다, 죄송합니다 (Entschuldigung) von 죄송하다, 주세요 (bitte geben Sie mir) von 주다. Wer geht, sagt 안녕히 계세요; wer bleibt, 안녕히 가세요. 안녕 allein sagt man nur unter Freunden und zu Kindern. Mit 저기요 spricht man jemanden an; 어떻게? heißt wie?"
+    "en": "Words are in their dictionary form, and the polite forms you hear come from them: 안녕하세요 (hello) from 안녕하다, 감사합니다 and 고맙습니다 (thank you) from 감사하다 and 고맙다, 죄송합니다 (sorry) from 죄송하다, 주세요 (please give me) from 주다. When leaving, say 안녕히 계세요 to those who stay; to someone leaving, 안녕히 가세요. 안녕 alone is for friends and children. 저기요 (excuse me!) calls someone; 어떻게? is how? 이것 and 저것 (this, that) are for things: said of a person they are insulting.",
+    "de": "Die Wörter stehen in der Grundform; die höflichen Formen, die man hört, sind davon abgeleitet: 안녕하세요 (Hallo) von 안녕하다, 감사합니다 und 고맙습니다 (danke) von 감사하다 und 고맙다, 죄송합니다 (Entschuldigung) von 죄송하다, 주세요 (bitte geben Sie mir) von 주다. Wer geht, sagt 안녕히 계세요; wer bleibt, 안녕히 가세요. 안녕 allein sagt man nur unter Freunden und zu Kindern. Mit 저기요 spricht man jemanden an; 어떻게? heißt wie? 이것 und 저것 (dies, das) sagt man von Dingen; von einem Menschen gesagt, beleidigen sie."
    },
    "words": [
     "안녕|krdict:17298",
@@ -153,8 +153,8 @@
     "de": "Familie und Anrede"
    },
    "note": {
-    "en": "Older siblings are named by the speaker's sex: a man says 형 and 누나, a woman 오빠 and 언니; 동생 is a younger brother or sister. Uncles, aunts and grandparents differ by side of the family (외- is the mother's). Elders are not called 'you' or by name but by a title (어머니, 선배님, 사장님), and the same words address strangers: 아저씨 a man, 이모 the woman running a small restaurant. 친구 is a friend of your age.",
-    "de": "Ältere Geschwister heißen je nach Geschlecht des Sprechers: Ein Mann sagt 형 und 누나, eine Frau 오빠 und 언니; 동생 ist ein jüngerer Bruder oder eine jüngere Schwester. Bei Onkeln, Tanten und Großeltern unterscheidet man zwischen väterlicher und mütterlicher Seite (외-). Ältere spricht man weder mit „du“ noch mit „Sie“ oder dem Namen an, sondern mit einem Titel (어머니, 선배님, 사장님); damit spricht man auch Fremde an: 아저씨 einen Mann, 이모 die Wirtin eines kleinen Lokals. 친구 ist ein Freund im selben Alter."
+    "en": "Older siblings are named by the speaker's sex: a man says 형 and 누나, a woman 오빠 and 언니; 동생 is a younger brother or sister. Uncles, aunts and grandparents differ by side of the family (외- is the mother's). Elders are not called 'you' or by name but by a title (어머니, 선배님, 사장님), and the same words address strangers: 아저씨 a middle-aged man, 이모 the woman running a small restaurant. 친구 is a friend of your age.",
+    "de": "Ältere Geschwister heißen je nach Geschlecht des Sprechers: Ein Mann sagt 형 und 누나, eine Frau 오빠 und 언니; 동생 ist ein jüngerer Bruder oder eine jüngere Schwester. Bei Onkeln, Tanten und Großeltern unterscheidet man zwischen väterlicher und mütterlicher Seite (외- kennzeichnet die mütterliche). Ältere spricht man weder mit „du“ noch mit „Sie“ oder dem Namen an, sondern mit einem Titel (어머니, 선배님, 사장님), ebenso Fremde: 아저씨 einen Mann mittleren Alters, 이모 die Wirtin eines kleinen Lokals. 친구 ist ein Freund im selben Alter."
    },
    "words": [
     "가족|krdict:44487",
@@ -294,8 +294,8 @@
     "de": "Unregelmäßige Verben"
    },
    "note": {
-    "en": "These verbs change their stem, mostly before an ending that starts with a vowel (-아요/-어요, -으니), ㅎ verbs also before ㄴ and ㅁ: ㅂ becomes 우 (덥다, 더워요; 오 in 돕다, 도와요), ㄷ becomes ㄹ (듣다, 들어요), ㅅ drops (낫다, 나아요), 르 becomes ㄹㄹ (모르다, 몰라요), ㅎ drops (그렇다, 그래요, 그런), 러 is added (이르다, 이르러요), 하다 gives 해요. Dropping ㅡ (쓰다, 써요) and ㄹ before ㄴ, ㅂ, ㅅ (살다, 삽니다) is strictly regular but learnt here. Regular look-alikes: 입다 (입어요), 받다, 웃다, 좋다.",
-    "de": "Diese Verben ändern den Stamm, meist vor einer Endung mit Vokal (-아요, -으니), ㅎ-Verben auch vor ㄴ, ㅁ: ㅂ wird 우 (덥다, 더워요; 오 bei 돕다, 도와요), ㄷ wird ㄹ (듣다, 들어요), ㅅ entfällt (낫다, 나아요), 르 wird ㄹㄹ (모르다, 몰라요), ㅎ entfällt (그렇다, 그래요, 그런), 러 tritt hinzu (이르다, 이르러요), 하다 wird 해요. Der Wegfall von ㅡ (쓰다, 써요) und ㄹ (살다, 삽니다) ist eigentlich regelmäßig, wird aber hier mitgelernt. Ähnlich aussehend, aber regelmäßig: 입다 (입어요), 받다, 웃다, 좋다."
+    "en": "These verbs change their stem, mostly before a vowel ending (-아요/-어요, -으니), ㅎ verbs also before 으 (-은, -으면): 그런, 그러면. ㅂ becomes 우 (덥다, 더워요; 오 in 돕다, 도와요), ㄷ becomes ㄹ (듣다, 들어요), ㅅ drops (낫다, 나아요), 르 becomes ㄹㄹ (모르다, 몰라요), ㅎ drops (그렇다, 그래요), 러 is added (이르다, 이르러요), 하다 gives 해요. Dropping ㅡ (쓰다, 써요) and ㄹ before ㄴ, ㅂ, ㅅ (살다, 삽니다) is regular but learnt here. Regular look-alikes: 입다 (입어요), 받다, 웃다, 좋다.",
+    "de": "Diese Verben ändern den Stamm, meist vor Vokal (-아요/-어요, -으니), ㅎ-Verben auch vor 으 (-은, -으면): 그런, 그러면. ㅂ wird 우 (덥다, 더워요; 오 bei 돕다, 도와요), ㄷ wird ㄹ (듣다, 들어요), ㅅ entfällt (낫다, 나아요), 르 wird ㄹㄹ (모르다, 몰라요), ㅎ entfällt (그렇다, 그래요), 러 tritt hinzu (이르다, 이르러요), 하다 wird 해요. Der Wegfall von ㅡ (쓰다, 써요) und ㄹ vor ㄴ, ㅂ, ㅅ (살다, 삽니다) ist regulär, wird aber mitgelernt. Ähnlich, aber regelmäßig: 입다 (입어요), 받다, 웃다, 좋다."
    },
    "words": [
     "덥다|krdict:44484",

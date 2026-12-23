@@ -49,6 +49,8 @@ func TestRomanizations(t *testing.T) {
 		{"-을 수밖에 없다", "", "-eul subakke eopda"},
 		{"좋아", "", "joa"},
 		{"음력설", "음녁썰", "eumnyeokseol"},
+		{"같이", "", "gachi"}, // ㅌ before 이 as ㅊ
+		{"굳이", "", "guji"},
 	} {
 		if r := romanizations(c.word, c.reading); !r[romanKey(c.want)] {
 			t.Errorf("romanizations(%s, %s) = %v, want %s", c.word, c.reading, r, c.want)
@@ -61,7 +63,9 @@ func TestRomanizations(t *testing.T) {
 
 // TestPruneSenses: placeholder senses go when a meaning is left, a line of
 // placeholders only stays, a repeated sense goes, a capitalised name and a
-// loanword's English are no romanization, and a romanization in the first sense stays (씨름).
+// loanword's English are no romanization, and a romanization in the first
+// sense stays and counts as a meaning (씨름), so the placeholders beside it go
+// (-아서).
 func TestPruneSenses(t *testing.T) {
 	var st meaningStats
 	lines := []glossLine{
@@ -76,7 +80,7 @@ func TestPruneSenses(t *testing.T) {
 	pruneSenses(lines, &st)
 	want := [][][]string{
 		{{"subject marker"}},
-		{{"-aseo"}, {"(no equivalent expression)"}},
+		{{"-aseo"}},
 		{{"mother"}, {"ma'am"}},
 		{{"Busan"}, {"port"}},
 		{{"pen"}, {"writing"}},
@@ -88,8 +92,8 @@ func TestPruneSenses(t *testing.T) {
 			t.Errorf("%s: senses = %q, want %q", l.Word, l.Senses, want[i])
 		}
 	}
-	if st.romanized != 3 || st.noEquivalent != 2 || st.repeated != 3 {
-		t.Errorf("romanized %d, no equivalent %d, repeated %d; want 3, 2, 3", st.romanized, st.noEquivalent, st.repeated)
+	if st.romanized != 4 || st.noEquivalent != 3 || st.repeated != 2 {
+		t.Errorf("romanized %d, no equivalent %d, repeated %d; want 4, 3, 2", st.romanized, st.noEquivalent, st.repeated)
 	}
 }
 

@@ -30,7 +30,7 @@ krdict export of 2026-06-19, https://github.com/spellcheck-ko/korean-dict-nikl a
 - meanings left out (over 300 characters or a control character): 0; cut past the limits: 1
 - words over 100 characters left out: 0
 - overrides applied: 0
-- senses left out, after the overrides: only the headword's romanization 0, only "no equivalent expression" 0, the same as an earlier sense 18
+- senses left out, after the overrides: only the headword's romanization 7, only "no equivalent expression" 0, the same as an earlier sense 11
 
 ## krdict-es
 

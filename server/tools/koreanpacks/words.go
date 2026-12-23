@@ -486,14 +486,17 @@ func firstClause(def string) string {
 }
 
 // splitGlosses splits a lemma on "," and ";" outside brackets and double
-// quotes ("pil, pil" is one meaning); glosses
-// trimmed, empty and repeated ones dropped, at most 20, none over 300
-// characters or with a control character.
+// quotes ("pil, pil" is one meaning; with an odd number of double quotes,
+// as if there were none); glosses trimmed, empty and repeated ones dropped,
+// at most 20, none over 300 characters or with a control character.
 func splitGlosses(s string, st *meaningStats) []string {
 	var out []string
 	seen := map[string]bool{}
 	depth := 0
 	quoted := false
+	// An unpaired quote would join the rest of the line: quotes count only
+	// when they pair up.
+	quotes := strings.Count(s, `"`)%2 == 0
 	start := 0
 	add := func(g string) {
 		g = strings.Join(strings.Fields(g), " ")
@@ -520,7 +523,7 @@ func splitGlosses(s string, st *meaningStats) []string {
 				depth--
 			}
 		case '"':
-			quoted = !quoted
+			quoted = quotes && !quoted
 		case ',', ';':
 			if depth == 0 && !quoted {
 				add(s[start:i])

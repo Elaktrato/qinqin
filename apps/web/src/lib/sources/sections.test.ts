@@ -262,7 +262,9 @@ describe('featureCredits', () => {
 		expect(ko).toBeDefined();
 		expect(ko.license).toBe('CC BY-SA 2.0 KR');
 		expect(ko.attribution).toMatch(/Basic Korean Dictionary/);
-		expect(ko.notice).toMatch(/reviewed by agents acting as Korean teachers, not yet by a person/);
+		expect(ko.notice).toMatch(
+			/suggested labels, checked in samples by agents acting as Korean teachers, not yet by a person/
+		);
 	});
 
 	it('credits the feature sources from the real features', () => {

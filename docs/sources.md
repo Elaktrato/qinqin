@@ -480,7 +480,7 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   overrode the tables on 1,300 words (krdict gives one category per entry, so a word with many senses can take that of
   a minor one: 듣다 "hear" has the weather's). Two sample reviews by independent agents acting as Korean teachers
   (rounds 1 and 2, 2026-12-23; 9.0 % of round 2's 300 labels off) led to these table rows and corrections. The
-  batches keep the words, krdict's category and topic of each, and the labeller's answers. **Suggested labels reviewed
+  batches keep the words, krdict's category and topic of each, and the labeller's answers. **Suggested labels, checked in samples
   by agents acting as Korean teachers, not yet by a person**: every label has review state `suggested`
   (`scripts/topics/ko/REVIEW.md`). Because
   they are adapted from krdict, the Korean labels, their batches and the two tables are under **CC BY-SA 2.0 KR**, the
@@ -1298,9 +1298,9 @@ in the builder), cleaned of stray control characters but never edited (fixes go 
 against its SHA-256 in `server/tools/koreanpacks/pin.json`); the packs become remote packs once their release zips are
 uploaded. Teacher-review corrections of the short meanings go into `server/tools/koreanpacks/overrides.tsv`. The
 meaning packs decode the HTML entities the export keeps inside its XML (`&apos;`) before splitting an equivalent into
-short meanings, and after the overrides leave out a sense that is only the headword's romanization or only "(no
-equivalent expression)" (when the word keeps another sense) and a sense repeating an earlier one (ko-decks review
-round 2); nothing else of krdict's text is changed. The test
+short meanings, and after the overrides leave out a later sense that is only the headword's romanization and any sense
+that is only "(no equivalent expression)" (when another sense of the word is a meaning; a first sense that is only the
+romanization stays and counts as one, 씨름 "ssireum") and a sense repeating an earlier one (ko-decks review round 2); nothing else of krdict's text is changed. The test
 data `server/tools/koreanpacks/testdata/krdict/` is an excerpt of 31 entries of the same export (CC BY-SA 2.0 KR), its
 examples, media links and unused languages removed. The Starter tests' cut `server/internal/starter/testdata/ko/` (the
 `ko-words` entries of the 153 Starter forms and their `krdict-en` meanings, 245 entries, built by the same tool) is

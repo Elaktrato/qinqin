@@ -23,9 +23,10 @@ var placeholderGlosses = map[string]bool{
 // pruneSenses drops a line's placeholder senses when one sense is left that
 // is not one (a line of placeholders only is kept as it is), then every
 // sense equal to an earlier one; it counts both. A romanization in the first
-// sense stays: for a culture word it is the English name of the thing (씨름
-// "ssireum", 보름 "boreum"), and a later sense is often a figurative one
-// (씨름 "struggle").
+// sense stays and counts as a meaning: for a culture word it is the English
+// name of the thing (씨름 "ssireum", 보름 "boreum"), and a later sense is
+// often a figurative one (씨름 "struggle"). So beside it a later
+// romanization or "(no equivalent expression)" sense goes.
 func pruneSenses(lines []glossLine, st *meaningStats) {
 	for i := range lines {
 		l := &lines[i]
@@ -37,7 +38,7 @@ func pruneSenses(lines []glossLine, st *meaningStats) {
 		meaning := false
 		for j, s := range l.Senses {
 			kinds[j] = senseKind(s, roms)
-			if kinds[j] == senseMeaning {
+			if kinds[j] == senseMeaning || j == 0 && kinds[j] == senseRomanization {
 				meaning = true
 			}
 		}
@@ -110,8 +111,8 @@ func romanKey(g string) string {
 // romanizations are the Revised Romanization spellings krdict gives for a
 // headword with no English equivalent: of the written form with the sound
 // changes RR writes (a final consonant carried to a following vowel,
-// aspiration with ㅎ, nasalisation, the ㄹ rules, and with and without the
-// inserted ㄴ of 거든요 [거든뇨]), and of the pronunciation as krdict writes
+// aspiration with ㅎ, nasalisation, the ㄹ rules, ㄷ and ㅌ before 이 as ㅈ
+// and ㅊ, and with and without the inserted ㄴ of 거든요 [거든뇨]), and of the pronunciation as krdict writes
 // it, also with its tensed consonants plain (RR does not write them: 시집살이
 // [시집싸리] sijipsari). Keys as romanKey makes them.
 func romanizations(word, reading string) map[string]bool {
@@ -151,6 +152,11 @@ const (
 	iR          = 5  // ㄹ
 	iN          = 2  // ㄴ
 	iM          = 6  // ㅁ
+	iD          = 3  // ㄷ
+	iT          = 16 // ㅌ
+	iJ          = 12 // ㅈ
+	iCh         = 14 // ㅊ
+	vI          = 20 // ㅣ
 )
 
 var (
@@ -260,9 +266,12 @@ func romanizeSyllables(syl []syllable, insertN bool) string {
 				next = iN
 				ini[i+1] = iN
 			} else {
-				// The final is carried to the vowel (ㅎ is silent; of a double final the second).
+				// The final is carried to the vowel (ㅎ is silent; of a double final the second;
+				// ㄷ and ㅌ before 이 become ㅈ and ㅊ, which RR writes: 같이 gachi, 굳이 guji).
 				switch {
 				case single && last == iH:
+				case single && syl[i+1].vow == vI && (last == iD || last == iT):
+					ini[i+1] = map[int]int{iD: iJ, iT: iCh}[last]
 				case single:
 					ini[i+1] = last
 				case last == iH:

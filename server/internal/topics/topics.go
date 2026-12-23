@@ -3,7 +3,8 @@
 // project and released under CC BY-SA 4.0 (LICENSING.md: they draw on OpenMoji's groups and are keyed to CC-CEDICT,
 // JMdict, OpenRussian and English Wiktionary, all CC BY-SA 4.0), the Korean ones under CC BY-SA 2.0 KR, the licence of
 // the Basic Korean Dictionary they are adapted from: suggested by an agent, reviewed by agents acting as
-// native-language teachers, or taken from the group of the word's OpenMoji picture; the owner reviews them later
+// native-language teachers (the Korean ones only checked in samples), or taken from the group of the word's OpenMoji
+// picture; the owner reviews them later
 // (`humanReviewed`). The files are built by scripts/build-topic-labels.mjs and embedded here.
 //
 // Format and rules: docs/contracts/topics/README.md; fixtures topics.json and labels.json.

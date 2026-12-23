@@ -372,11 +372,13 @@ const notes = (...xs) => xs.map((x) => x?.n).filter(Boolean).join(' | ').slice(0
 
 /**
  * The review decision of one word (README "Review"): the suggestion, two teachers' answers (a, b) and, where they
- * differ, an adjudicator's (c). Returns the topics, sense topics, confidence, review state and the notes.
+ * differ, an adjudicator's (c). Returns the topics, sense topics, confidence, review state and the notes. `teachers`
+ * false: the batch has no teacher stage at all (Korean, #209, until its review), so the labeller's suggestion stands as
+ * it is, review "suggested"; in a batch with teachers a missing answer leaves the word "disputed".
  */
-export function decide(suggestion, { a, b, c }) {
-	// no teacher has read the word yet (Korean, #209, until its review): the labeller's suggestion as it is
-	if (!a && !b && !c) {
+export function decide(suggestion, { a, b, c }, { teachers = true } = {}) {
+	if (!teachers) {
+		if (a || b || c) throw new Error('decide: answers of teachers in a batch without a teacher stage');
 		const d = { t: suggestion.t, confidence: CONFIDENCE.suggested, review: 'suggested', note: notes(suggestion) };
 		if (suggestion.s && Object.keys(suggestion.s).length) d.s = suggestion.s;
 		return d;
@@ -419,10 +421,13 @@ export function buildLabels(language, batches, picture, ids, meta) {
 		const senseCheck = new Map((batch.d ?? []).filter((x) => Number.isInteger(x.i) && Array.isArray(x.keep)).map((x) => [x.i, x.keep.map(Number)]));
 		const round2 = new Map((batch.round2 ?? []).filter((x) => Number.isInteger(x.i)).map((x) => [x.i, x]));
 		const r = batch.reviewers;
+		// a batch without teachers (no reviewers a and b) keeps the labeller's suggestions, review "suggested"
+		const teachers = Boolean(r.a || r.b);
+		if (!teachers && !r.suggest) throw new Error(`batch ${batch.batch}: no teachers and no suggest reviewer`);
 		for (const item of batch.items) {
 			const s = suggest.get(item.i);
 			if (!s || s.ok) continue;
-			const d = decide(s, { a: a.get(item.i), b: b.get(item.i), c: c.get(item.i) });
+			const d = decide(s, { a: a.get(item.i), b: b.get(item.i), c: c.get(item.i) }, { teachers });
 			const by = d.review === 'suggested' ? [r.suggest] : [r.a, r.b, ...(c.has(item.i) && d.review === 'adjudicated' ? [r.c] : [])];
 			// round 2 (the whole result read again): a point both teachers named, or one the adjudicator decided,
 			// replaces the label; no topics leaves the word out

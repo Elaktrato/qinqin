@@ -2,7 +2,7 @@
 
 **Reviewed by agents acting as native-speaker teachers, not yet by a person.** The eight decks, their order, titles
 and notes (English and German), and the English meanings added for the deck words in
-`server/tools/koreanpacks/overrides.tsv` were drafted by an AI model (Claude, Anthropic), then reviewed in two rounds
+`server/tools/koreanpacks/overrides.tsv` were drafted by an AI model (Claude, Anthropic), then reviewed in three rounds
 by independent agents (below). No person has reviewed them yet; the owner reviews in use.
 
 ## What the draft did
@@ -160,3 +160,31 @@ sense is often figurative (씨름 "struggle"). Those first senses would read bet
 
 The review files of the current data (one TSV per deck: word, key, the first sense a card shows with `overrides.tsv`
 and the build's sense rules applied, the note, and the next three senses) are written for the next round.
+
+## Review round 3 (2026-12-23)
+
+One independent agent, **acting as a Korean teacher from Seoul who reads German**, reviewed the review files of round
+2's result (every deck, the titles and notes in both languages, the meanings a card shows). Verdict: **0 blocking, 9
+minor findings, ready to ship** as "reviewed by agents acting as native-speaker teachers, not yet by a person". The
+minor findings below were applied; a code review of the branch at the same time changed the meaning build.
+
+### What changed
+
+- **Notes** (each within a note's 600 bytes):
+  - family: 아저씨 addresses "a middle-aged man" (de "einen Mann mittleren Alters"), not any man; the German says
+    "zwischen väterlicher und mütterlicher Seite (외- kennzeichnet die mütterliche)".
+  - irregular: ㅎ verbs change "also before 으 (-은, -으면): 그런, 그러면" (was "also before ㄴ and ㅁ"), and 그런 left
+    the ㅎ example; the German now matches and carries "-아요/-어요" and "ㄹ vor ㄴ, ㅂ, ㅅ (살다, 삽니다)", which round 2
+    had cut for length.
+  - survival (en, de): 이것 and 저것 (this, that) are for things; said of a person they are insulting.
+- **Meanings** (`overrides.tsv`, the same sense reworded): 있다 sense 1 "exist, be; there is" (was "existent,
+  existing"), 없다 sense 1 "not exist; there is not" (was "non-existent").
+- **The meaning build** (`server/tools/koreanpacks`, every word of `krdict-en` and `krdict-es`):
+  - A first sense that is only the headword's romanization stays and now counts as a meaning, so the "(no equivalent
+    expression)" senses and later romanizations beside it go (-아서 shows "-aseo" once).
+  - The romanization writes ㄷ and ㅌ before 이 as ㅈ and ㅊ, as Revised Romanization does, so 같이's second sense
+    "gachi" goes beside its "like, as".
+  - An equivalent with an odd number of double quotes is split at its commas as if it had none (an unpaired quote no
+    longer keeps the rest of the line in one meaning).
+
+The open points of rounds 1 and 2 stand.
