@@ -1,0 +1,6 @@
+{
+	"format.duration.days": "{count, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}}",
+	"format.duration.hours": "{count, plural, one {# valanda} few {# valandos} many {# valandos} other {# valandų}}",
+	"format.duration.minutes": "{count, plural, one {# minutė} few {# minutės} many {# minutės} other {# minučių}}",
+	"format.duration.seconds": "{count, plural, one {# sekundė} few {# sekundės} many {# sekundės} other {# sekundžių}}"
+}

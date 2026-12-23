@@ -1,0 +1,17 @@
+{
+	"banners.appUpdate.allow": "Leisti",
+	"banners.appUpdate.allowNeeded": "Kad qinqin galėtų įdiegti naujinius, Android reikia jūsų leidimo.",
+	"banners.appUpdate.confirm": "Android prašo patvirtinti naujinį.",
+	"banners.appUpdate.downloading": "Atsisiunčiama… {percent} %",
+	"banners.appUpdate.heading": "Versija {version} paruošta",
+	"banners.appUpdate.later": "Vėliau",
+	"banners.appUpdate.page": "Laidos puslapis",
+	"banners.appUpdate.update": "Atnaujinti",
+	"banners.dismiss": "Paslėpti",
+	"banners.email.add": "Pridėti",
+	"banners.email.heading": "Pridėkite el. pašto adresą",
+	"banners.next": "Kitas",
+	"banners.nudge.study": "Mokytis dabar",
+	"banners.place": "{n} iš {total}",
+	"banners.update.heading": "Nauja versija"
+}
