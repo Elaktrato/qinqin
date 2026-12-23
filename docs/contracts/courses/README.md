@@ -134,7 +134,7 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
 
 **Source.** A specialised course: `listed`. With the level pack: `levels`. Without it, with a frequency pack and an `estimate`: `frequency` (a row's
 level is the first `i` with `rank <= estimate[i]`; beyond the last, out of scope; a key's best row counts). Else
-`none`, and no unit has words.
+`none`, and only listed words fill units.
 
 **Candidates.** A section's candidates are the words of its level (out-of-scope levels are not reported), first
 occurrence of a key only, never a word whose `form` the course's `skip` names (it is not unplaced and not counted), in **teaching order**: frequency rank (lower first; no rank after every ranked word), then
@@ -143,7 +143,7 @@ the source's order, then the key.
 **Listed words.** A unit of a section without a level gets the words it lists, in its order: a spelling in no
 dictionary is **unplaced** (`{key: "", form, reading, level: 0, reason: "not-in-dictionary"}`, after the level words'
 unplaced); a word whose entry an earlier listed word took is taught once, where it comes first; a listed word is no
-candidate of any level. Its rank and topics are a level word's. `counts.candidates` counts every listed spelling.
+candidate of any level, and neither `skip` nor characters first holds it back. Its rank and topics are a level word's. `counts.candidates` counts every listed spelling.
 
 **Characters first.** A word may go only to units at or after the last unit that introduces one of its Han
 characters (characters no unit introduces do not constrain). A word whose character comes in a later section is

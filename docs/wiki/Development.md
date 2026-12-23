@@ -73,7 +73,7 @@ errcheck's eye). `.editorconfig` sets the basics for every editor. The one commi
 
   | Variable | Test (from `server/`) | What it checks |
   |---|---|---|
-  | `QINQIN_COURSE_DB` (`QINQIN_COURSE_PACKS` another packs root, `QINQIN_COURSE_DUMP` a directory for the filled courses) | `go test ./internal/courses -run TestBundledCoursesRealFill -v` | The shipped courses fill from the real dictionaries and level lists; every reading text stays within the words its unit reached |
+  | `QINQIN_COURSE_DB` (`QINQIN_COURSE_PACKS` another packs root, `QINQIN_COURSE_DUMP` a directory for the filled courses) | `go test ./internal/courses -run 'TestBundledCoursesRealFill\|TestSpecialCoursesRealFill' -v` | The shipped courses fill from the real dictionaries and level lists; every reading text stays within the words its unit reached; every word a specialised course lists is in the dictionary |
   | `QINQIN_GRADED_DB` (`QINQIN_GRADED_DUMP` a directory for the results) | `go test ./internal/library/sources/graded -v` | The graded readers' levels against the full dictionaries and the frequency pack |
   | `QINQIN_STARTER_DB` | `go test ./internal/starter -v` | Every Starter word resolves to its own entry; logs each first meaning for review |
   | `QINQIN_IMAGES_PACKS` (comma list of directories `scripts/prepare-images-pack.mjs` built; `QINQIN_IMAGES_PACKAGES_OUT` copies the packages for the web test `imagesPackage.real.test.ts`) | `go test ./internal/images ./internal/datapkg -v` | Every picture passes the SVG check, every pack imports, the packages stay within their size budget |
