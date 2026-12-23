@@ -35,6 +35,8 @@ public class SpeechLangsTest {
         assertArrayEquals(new String[] {"pt-PT", "pt-BR", "pt"}, SpeechLangs.candidates("pt"));
         assertArrayEquals(new String[] {"pt-PT", "pt-BR", "pt"}, SpeechLangs.candidates("pt-PT"));
         assertArrayEquals(new String[] {"pt-BR", "pt-PT", "pt"}, SpeechLangs.candidates("pt_BR"));
+        assertArrayEquals(new String[] {"es-ES", "es-US", "es-MX", "es"}, SpeechLangs.candidates("es"));
+        assertArrayEquals(new String[] {"es-AR", "es-ES", "es-US", "es-MX", "es"}, SpeechLangs.candidates("es-AR"));
     }
 
     @Test
@@ -43,6 +45,8 @@ public class SpeechLangsTest {
         assertTrue(SpeechLangs.needsCountry("pt-PT"));
         assertFalse(SpeechLangs.needsCountry("pt-BR"));
         assertFalse(SpeechLangs.needsCountry("pt"));
+        assertTrue(SpeechLangs.needsCountry("es-ES"));
+        assertFalse(SpeechLangs.needsCountry("es-MX"));
         assertFalse(SpeechLangs.needsCountry("zh-CN"));
         assertFalse(SpeechLangs.needsCountry(null));
     }

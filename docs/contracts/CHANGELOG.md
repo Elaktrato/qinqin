@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Spanish search ignores accents (contract 262)
+
+- **Spanish's profile** (`languages/profiles.json`, #207): `folding` is `["diacritics"]`, `translation` true and
+  `compounds` false. Search ignores accents, the diaeresis and the tilde of ñ (`languages/diacritics.json`: árbol is
+  `arbol`, niño `nino`), after the forms as typed (`offline/search.json`: `ano` lists *ano* before *año*); migration
+  147 gives the Spanish forms already stored their key. Typed answers take a slip of marks as right with a correction
+  unless the typed form is another word (`cards/typed-answers.json`: *nino* for *niño* is right, *ano* for *año*
+  wrong). The answers' shapes are unchanged.
+
 ## A word before an entry that only points at another (contract 261)
 
 - **`GET /api/search` and the lookup** (`lemma/README.md`, "Variant yields"; `lemma/pt-forms.json` gains *acabo*):

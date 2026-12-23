@@ -132,7 +132,7 @@ func normalize(s string) string {
 func languageOf(field string) string {
 	for _, code := range strings.Split(field, ";") {
 		switch code = strings.ToLower(strings.TrimSpace(code)); code {
-		case "zh", "ja", "de", "ru", "pt":
+		case "zh", "ja", "de", "ru", "pt", "es":
 			return code
 		}
 	}
@@ -331,11 +331,11 @@ func (w *work) result() sources.Result {
 	return sources.Result{SourceID: w.id, Title: w.title, Author: w.author, Language: w.language}
 }
 
-// Browse returns an assortment of the Chinese, Japanese, German, Russian or Portuguese
+// Browse returns an assortment of the Chinese, Japanese, German, Russian, Portuguese or Spanish
 // works (see sources.Browser), seeded by the source id and seed; "" means
 // all of them. Any other language is an empty list.
 func (a *adapter) Browse(ctx context.Context, language, seed string, limit int) ([]sources.Result, error) {
-	if language != "" && language != "zh" && language != "ja" && language != "de" && language != "ru" && language != "pt" {
+	if language != "" && language != "zh" && language != "ja" && language != "de" && language != "ru" && language != "pt" && language != "es" {
 		return []sources.Result{}, nil
 	}
 	cat, err := a.catalog(ctx)

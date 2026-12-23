@@ -240,3 +240,22 @@ describe('AudioSettings: a Portuguese workspace with only a Brazilian voice (#73
 		expect(await screen.findByText(HINT)).toBeTruthy();
 	});
 });
+
+describe('AudioSettings: a Spanish workspace with only a Latin American voice (#207)', () => {
+	const win = window as unknown as { speechSynthesis?: unknown };
+	afterEach(() => {
+		delete win.speechSynthesis;
+		resetSpeechCache();
+	});
+
+	it('names the Spanish of Spain, not Portuguese', async () => {
+		win.speechSynthesis = {
+			getVoices: () => [{ lang: 'es-MX' }],
+			addEventListener: () => undefined,
+			removeEventListener: () => undefined
+		};
+		setup({ language: 'es' });
+		expect(await screen.findByText(/No voice from Spain on this device/)).toBeTruthy();
+		expect(screen.queryByText(/European Portuguese/)).toBeNull();
+	});
+});

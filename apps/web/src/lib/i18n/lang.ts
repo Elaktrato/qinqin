@@ -7,7 +7,8 @@ export type ScriptVariant = 'original' | 'simplified' | 'traditional';
 /**
  * The `lang` of study text in `language` (the workspace's, a book's or a pack's): a bare `zh` reads as simplified
  * (`zh-Hans`); a converted variant names its script; a bare `pt` is European Portuguese (`pt-PT`, #735: the variety
- * taught, so screen readers, hyphenation and voices pick it); `undefined` (no attribute) for an unknown language.
+ * taught, so screen readers, hyphenation and voices pick it), a bare `es` the Spanish of Spain (`es-ES`, #207);
+ * `undefined` (no attribute) for an unknown language.
  */
 export function studyLang(language: string | undefined, opts: { variant?: ScriptVariant } = {}): string | undefined {
 	const tag = (language ?? '').trim();
@@ -17,6 +18,7 @@ export function studyLang(language: string | undefined, opts: { variant?: Script
 		return opts.variant === 'traditional' ? 'zh-Hant' : 'zh-Hans';
 	}
 	if (tag.toLowerCase() === 'pt') return 'pt-PT';
+	if (tag.toLowerCase() === 'es') return 'es-ES';
 	return tag;
 }
 
