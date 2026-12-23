@@ -16,7 +16,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   language, else the interface language), progress is shared, and the German course's grammar steps follow it. The
   course's start section on German sounds and spelling is now written for English speakers in English. Reviewed by
   AI agents acting as English-speaking teachers of German, not yet by a person; their review also fixed a few German
-  exercises in the Croatian lessons.
+  exercises in the Croatian lessons. German example sentences now come with English translations for learners with
+  English meanings (`de-sentences-tatoeba-en`, from Tatoeba); the Croatian ones come only with Croatian meanings.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as

@@ -35,7 +35,7 @@
 	} from './courseScript';
 	import NotePage from './NotePage.svelte';
 	import { CourseView } from './courseView.svelte';
-	import { buildLessonFlow, scoreOf, wordGrades, type Step, type WordInfo } from './flow';
+	import { buildLessonFlow, grammarIn, scoreOf, wordGrades, type Step, type WordInfo } from './flow';
 	import GrammarStep from './GrammarStep.svelte';
 	import { courseGlosses, courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
 	import LessonStart from './LessonStart.svelte';
@@ -461,7 +461,11 @@
 		if (!showStart || !unit || !lesson || run === null) return null;
 		const unitTitle = titleText(unit.title, getLanguage());
 		const n = unit.lessons.findIndex((l) => l.id === lesson.id);
-		const point = lesson.kind === 'grammar' && lesson.available ? splitPoint(lesson.point) : null;
+		const shown =
+			lesson.kind === 'grammar'
+				? grammarIn(lesson, view?.grammarLanguages(getLanguage()) ?? getLanguage(), lesson.explained)
+				: null;
+		const point = shown?.available ? splitPoint(shown.point) : null;
 		return {
 			kicker: n < 0 ? unitTitle : t('courses.start.where', { unit: unitTitle, n: n + 1 }),
 			words: lesson.kind === 'script' ? lessonWords(lesson.characters, characters) : lessonWords(words, info),

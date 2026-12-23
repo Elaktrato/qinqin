@@ -93,7 +93,7 @@ export type CourseLesson =
 			available: boolean;
 			/** The same lesson in other explanation languages (the course's grammarLanguages), by language code. */
 			in?: Record<string, { point: string; available: boolean }>;
-			/** The language the named lesson is explained in, when its pack is installed and not explained in English. */
+			/** The language the named lesson is explained in, when it is installed and its pack is not explained in English. */
 			explained?: string;
 	  }
 	| { id: string; kind: 'practice' | 'listening' | 'speaking' | 'reading' };
