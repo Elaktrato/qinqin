@@ -11,6 +11,9 @@ import { caseEndingsDrill } from './caseEndings/caseEndingsDrill';
 import { gendersDrill } from './genders/gendersDrill';
 import { pluralsDrill } from './plurals/pluralsDrill';
 import { verbFormsDrill } from './verbForms/verbFormsDrill';
+import { particlesDrill } from './particles/particlesDrill';
+import { politeFormsDrill } from './politeForms/politeFormsDrill';
+import { numberReadingsDrill } from './numberReadings/numberReadingsDrill';
 import { devDrillIds } from './applies';
 import { hearPitchDrill } from './hearPitch/hearPitchDrill';
 import { hearTonesDrill } from './hearTones/hearTonesDrill';
@@ -39,7 +42,10 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	aspectPairsDrill, // a Russian verb's aspect partner (#722)
 	caseEndingsDrill, // a Russian noun's case in a short sentence (#722)
 	pluralsDrill, // a Portuguese or Spanish noun's plural (#746, #207)
-	verbFormsDrill // a Portuguese or Spanish verb's form for a person and tense (#746, #207)
+	verbFormsDrill, // a Portuguese or Spanish verb's form for a person and tense (#746, #207)
+	particlesDrill, // a Korean noun's subject, topic or object particle in a short frame (#209)
+	politeFormsDrill, // a Korean verb's polite present or past (#209)
+	numberReadingsDrill // a Korean number with its counter, native or Sino-Korean (#209)
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

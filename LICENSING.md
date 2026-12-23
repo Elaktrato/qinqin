@@ -150,6 +150,13 @@ and is under CC BY 4.0, with the `NOTICE` beside it and the credit in the file (
 plural or table of Wiktionary or any other dictionary: the drills read those at run time from the installed packs,
 which keep their own licence (CC BY-SA 4.0). Not yet reviewed by a person (`REVIEW-es.md` beside it).
 
+### The Korean drills' data: CC BY 4.0
+
+The data of the Korean drills (`apps/web/src/lib/features/practice/grammarData/ko.json`, #209: the particle frames and
+their nouns, the verbs and adjectives with their class and polite forms, and the counters with the numbers asked) is
+chosen and written by the project and is under CC BY 4.0, with the `NOTICE` beside it and the credit in the file (rule
+i). It copies no dictionary or textbook. Not yet reviewed by a person (`REVIEW-ko.md` beside it).
+
 ### The topic labels: CC BY-SA 4.0
 
 The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json`, `pt.json` (#747), `es.json` (#207), `ms.json` (#210) and `ko.json` (#209)) are written for the project

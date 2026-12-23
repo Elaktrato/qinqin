@@ -27,7 +27,15 @@ export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'p
  */
 export type GenderAid = 'article' | 'grammar' | '';
 /** A grammar drill a profile can name (#722). */
-export type GrammarDrill = 'genders' | 'aspect-pairs' | 'case-endings' | 'plurals' | 'verb-forms';
+export type GrammarDrill =
+	| 'genders'
+	| 'aspect-pairs'
+	| 'case-endings'
+	| 'plurals'
+	| 'verb-forms'
+	| 'particles'
+	| 'polite-forms'
+	| 'number-readings';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -65,7 +73,9 @@ export interface LanguageProfile {
 	 * The Practice drills of the language's grammar that read its own drill data (#722): `genders` (a noun's masculine,
 	 * feminine or neuter gender), `aspect-pairs` (a verb's aspect partner) and `case-endings` (a noun's case in a short
 	 * sentence), Russian's; `genders` (by the article o or a, el or la), `plurals` (a noun's plural that is not just -s) and
-	 * `verb-forms` (a verb's form for a person and tense), Portuguese's (#746) and Spanish's (#207).
+	 * `verb-forms` (a verb's form for a person and tense), Portuguese's (#746) and Spanish's (#207); `particles` (이/가,
+	 * 은/는 or 을/를 in a short frame), `polite-forms` (a verb's polite present or past from its class) and `number-readings`
+	 * (a number with a counter, native or Sino-Korean), Korean's (#209).
 	 */
 	grammarDrills: readonly GrammarDrill[];
 	/**
@@ -363,7 +373,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: true,
 		translation: true,
 		compounds: false,
-		grammarDrills: [],
+		grammarDrills: ['particles', 'polite-forms', 'number-readings'],
 		clitics: {},
 		ipa: false,
 		hanja: true,

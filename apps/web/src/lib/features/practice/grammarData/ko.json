@@ -1,0 +1,661 @@
+{
+	"version": 1,
+	"license": "CC-BY-4.0",
+	"attribution": "Korean grammar drills: the particle frames and their nouns, the verbs and adjectives with their class and polite forms, and the counters with the numbers asked, chosen and written for qinqin and checked in two review rounds by the agent that wrote it, acting as a Seoul teacher of Korean to adult beginners, not yet by a person (REVIEW-ko.md). Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "ko",
+	"particles": [
+		{
+			"id": "who-came",
+			"role": "subject",
+			"text": "누가 왔어요? — {n} 왔어요.",
+			"nouns": ["친구", "동생", "형", "언니", "사촌", "누나"]
+		},
+		{
+			"id": "what-is-there",
+			"role": "subject",
+			"text": "책상 위에 뭐가 있어요? — {n} 있어요.",
+			"nouns": ["책", "컴퓨터", "가방", "우유", "연필", "시계"]
+		},
+		{
+			"id": "where-hurts",
+			"role": "subject",
+			"text": "어디가 아파요? — {n} 아파요.",
+			"nouns": ["머리", "배", "다리", "목", "눈", "팔"]
+		},
+		{
+			"id": "tastiest",
+			"role": "subject",
+			"text": "뭐가 제일 맛있어요? — {n} 제일 맛있어요.",
+			"nouns": ["김치찌개", "불고기", "비빔밥", "떡볶이", "냉면", "김밥"]
+		},
+		{
+			"id": "become",
+			"role": "subject",
+			"text": "저는 {n} 되고 싶어요.",
+			"nouns": ["의사", "가수", "선생님", "경찰관", "요리사", "공무원"]
+		},
+		{
+			"id": "no-time",
+			"role": "subject",
+			"text": "오늘은 {n} 없어요.",
+			"nouns": ["시간", "돈", "수업", "숙제", "회의", "약속"]
+		},
+		{
+			"id": "eat",
+			"role": "object",
+			"text": "뭐 먹어요? — {n} 먹어요.",
+			"nouns": ["밥", "빵", "사과", "라면", "고기", "과자"]
+		},
+		{
+			"id": "drink",
+			"role": "object",
+			"text": "뭐 마셔요? — {n} 마셔요.",
+			"nouns": ["물", "술", "와인", "커피", "우유", "주스"]
+		},
+		{
+			"id": "met",
+			"role": "object",
+			"text": "누구를 만났어요? — {n} 만났어요.",
+			"nouns": ["친구", "선생님", "동생", "사촌", "할머니", "언니"]
+		},
+		{
+			"id": "bought",
+			"role": "object",
+			"text": "어제 뭘 샀어요? — {n} 샀어요.",
+			"nouns": ["옷", "신발", "가방", "모자", "치마", "바지"]
+		},
+		{
+			"id": "watch",
+			"role": "object",
+			"text": "주말에 뭘 봐요? — {n} 봐요.",
+			"nouns": ["영화", "드라마", "뉴스", "연극", "공연", "뮤지컬"]
+		},
+		{
+			"id": "sport",
+			"role": "object",
+			"text": "무슨 운동을 좋아해요? — {n} 좋아해요.",
+			"nouns": ["축구", "수영", "농구", "배드민턴", "태권도", "등산"]
+		},
+		{
+			"id": "not-like",
+			"role": "topic",
+			"text": "고기는 좋아해요. 그런데 {n} 안 좋아해요.",
+			"nouns": ["생선", "야채", "김치", "두부", "버섯", "당근"]
+		},
+		{
+			"id": "nationality",
+			"role": "topic",
+			"text": "저는 한국 사람이에요. 그런데 제 {n} 일본 사람이에요.",
+			"nouns": ["친구", "남편", "아내", "이웃", "동생", "룸메이트"]
+		},
+		{
+			"id": "short",
+			"role": "topic",
+			"text": "형은 키가 커요. 그런데 {n} 키가 작아요.",
+			"nouns": ["동생", "누나", "아빠", "사촌", "막내", "삼촌"]
+		},
+		{
+			"id": "warm",
+			"role": "topic",
+			"text": "서울은 추워요. 그런데 {n} 따뜻해요.",
+			"nouns": ["부산", "제주도", "대만", "하와이", "베트남", "오사카"]
+		}
+	],
+	"verbs": [
+		{
+			"verb": "먹다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "먹어요",
+			"past": "먹었어요"
+		},
+		{
+			"verb": "읽다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "읽어요",
+			"past": "읽었어요"
+		},
+		{
+			"verb": "앉다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "앉아요",
+			"past": "앉았어요"
+		},
+		{
+			"verb": "받다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "받아요",
+			"past": "받았어요"
+		},
+		{
+			"verb": "입다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "입어요",
+			"past": "입었어요"
+		},
+		{
+			"verb": "찾다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "찾아요",
+			"past": "찾았어요"
+		},
+		{
+			"verb": "웃다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "웃어요",
+			"past": "웃었어요"
+		},
+		{
+			"verb": "씻다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "씻어요",
+			"past": "씻었어요"
+		},
+		{
+			"verb": "닫다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "닫아요",
+			"past": "닫았어요"
+		},
+		{
+			"verb": "좋다",
+			"class": "regular",
+			"kind": "adjective",
+			"present": "좋아요",
+			"past": "좋았어요"
+		},
+		{
+			"verb": "많다",
+			"class": "regular",
+			"kind": "adjective",
+			"present": "많아요",
+			"past": "많았어요"
+		},
+		{
+			"verb": "작다",
+			"class": "regular",
+			"kind": "adjective",
+			"present": "작아요",
+			"past": "작았어요"
+		},
+		{
+			"verb": "없다",
+			"class": "regular",
+			"kind": "adjective",
+			"present": "없어요",
+			"past": "없었어요"
+		},
+		{
+			"verb": "가다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "가요",
+			"past": "갔어요"
+		},
+		{
+			"verb": "자다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "자요",
+			"past": "잤어요"
+		},
+		{
+			"verb": "사다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "사요",
+			"past": "샀어요"
+		},
+		{
+			"verb": "만나다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "만나요",
+			"past": "만났어요"
+		},
+		{
+			"verb": "서다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "서요",
+			"past": "섰어요"
+		},
+		{
+			"verb": "켜다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "켜요",
+			"past": "켰어요"
+		},
+		{
+			"verb": "오다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "와요",
+			"past": "왔어요"
+		},
+		{
+			"verb": "보다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "봐요",
+			"past": "봤어요"
+		},
+		{
+			"verb": "배우다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "배워요",
+			"past": "배웠어요"
+		},
+		{
+			"verb": "주다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "줘요",
+			"past": "줬어요"
+		},
+		{
+			"verb": "마시다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "마셔요",
+			"past": "마셨어요"
+		},
+		{
+			"verb": "기다리다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "기다려요",
+			"past": "기다렸어요"
+		},
+		{
+			"verb": "가르치다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "가르쳐요",
+			"past": "가르쳤어요"
+		},
+		{
+			"verb": "되다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "돼요",
+			"past": "됐어요"
+		},
+		{
+			"verb": "쉬다",
+			"class": "regular",
+			"kind": "verb",
+			"present": "쉬어요",
+			"past": "쉬었어요"
+		},
+		{
+			"verb": "살다",
+			"class": "ㄹ",
+			"kind": "verb",
+			"present": "살아요",
+			"past": "살았어요"
+		},
+		{
+			"verb": "만들다",
+			"class": "ㄹ",
+			"kind": "verb",
+			"present": "만들어요",
+			"past": "만들었어요"
+		},
+		{
+			"verb": "알다",
+			"class": "ㄹ",
+			"kind": "verb",
+			"present": "알아요",
+			"past": "알았어요"
+		},
+		{
+			"verb": "놀다",
+			"class": "ㄹ",
+			"kind": "verb",
+			"present": "놀아요",
+			"past": "놀았어요"
+		},
+		{
+			"verb": "열다",
+			"class": "ㄹ",
+			"kind": "verb",
+			"present": "열어요",
+			"past": "열었어요"
+		},
+		{
+			"verb": "길다",
+			"class": "ㄹ",
+			"kind": "adjective",
+			"present": "길어요",
+			"past": "길었어요"
+		},
+		{
+			"verb": "공부하다",
+			"class": "하",
+			"kind": "verb",
+			"present": "공부해요",
+			"past": "공부했어요"
+		},
+		{
+			"verb": "일하다",
+			"class": "하",
+			"kind": "verb",
+			"present": "일해요",
+			"past": "일했어요"
+		},
+		{
+			"verb": "좋아하다",
+			"class": "하",
+			"kind": "verb",
+			"present": "좋아해요",
+			"past": "좋아했어요"
+		},
+		{
+			"verb": "운동하다",
+			"class": "하",
+			"kind": "verb",
+			"present": "운동해요",
+			"past": "운동했어요"
+		},
+		{
+			"verb": "따뜻하다",
+			"class": "하",
+			"kind": "adjective",
+			"present": "따뜻해요",
+			"past": "따뜻했어요"
+		},
+		{
+			"verb": "덥다",
+			"class": "ㅂ",
+			"kind": "adjective",
+			"present": "더워요",
+			"past": "더웠어요"
+		},
+		{
+			"verb": "춥다",
+			"class": "ㅂ",
+			"kind": "adjective",
+			"present": "추워요",
+			"past": "추웠어요"
+		},
+		{
+			"verb": "쉽다",
+			"class": "ㅂ",
+			"kind": "adjective",
+			"present": "쉬워요",
+			"past": "쉬웠어요"
+		},
+		{
+			"verb": "어렵다",
+			"class": "ㅂ",
+			"kind": "adjective",
+			"present": "어려워요",
+			"past": "어려웠어요"
+		},
+		{
+			"verb": "맵다",
+			"class": "ㅂ",
+			"kind": "adjective",
+			"present": "매워요",
+			"past": "매웠어요"
+		},
+		{
+			"verb": "가깝다",
+			"class": "ㅂ",
+			"kind": "adjective",
+			"present": "가까워요",
+			"past": "가까웠어요"
+		},
+		{
+			"verb": "돕다",
+			"class": "ㅂ",
+			"kind": "verb",
+			"present": "도와요",
+			"past": "도왔어요"
+		},
+		{
+			"verb": "듣다",
+			"class": "ㄷ",
+			"kind": "verb",
+			"present": "들어요",
+			"past": "들었어요"
+		},
+		{
+			"verb": "걷다",
+			"class": "ㄷ",
+			"kind": "verb",
+			"present": "걸어요",
+			"past": "걸었어요"
+		},
+		{
+			"verb": "짓다",
+			"class": "ㅅ",
+			"kind": "verb",
+			"present": "지어요",
+			"past": "지었어요"
+		},
+		{
+			"verb": "낫다",
+			"class": "ㅅ",
+			"kind": "verb",
+			"present": "나아요",
+			"past": "나았어요"
+		},
+		{
+			"verb": "모르다",
+			"class": "르",
+			"kind": "verb",
+			"present": "몰라요",
+			"past": "몰랐어요"
+		},
+		{
+			"verb": "부르다",
+			"class": "르",
+			"kind": "verb",
+			"present": "불러요",
+			"past": "불렀어요"
+		},
+		{
+			"verb": "다르다",
+			"class": "르",
+			"kind": "adjective",
+			"present": "달라요",
+			"past": "달랐어요"
+		},
+		{
+			"verb": "빠르다",
+			"class": "르",
+			"kind": "adjective",
+			"present": "빨라요",
+			"past": "빨랐어요"
+		},
+		{
+			"verb": "고르다",
+			"class": "르",
+			"kind": "verb",
+			"present": "골라요",
+			"past": "골랐어요"
+		},
+		{
+			"verb": "그렇다",
+			"class": "ㅎ",
+			"kind": "adjective",
+			"present": "그래요",
+			"past": "그랬어요"
+		},
+		{
+			"verb": "어떻다",
+			"class": "ㅎ",
+			"kind": "adjective",
+			"present": "어때요",
+			"past": "어땠어요"
+		},
+		{
+			"verb": "빨갛다",
+			"class": "ㅎ",
+			"kind": "adjective",
+			"present": "빨개요",
+			"past": "빨갰어요"
+		},
+		{
+			"verb": "노랗다",
+			"class": "ㅎ",
+			"kind": "adjective",
+			"present": "노래요",
+			"past": "노랬어요"
+		},
+		{
+			"verb": "하얗다",
+			"class": "ㅎ",
+			"kind": "adjective",
+			"present": "하얘요",
+			"past": "하얬어요"
+		},
+		{
+			"verb": "쓰다",
+			"class": "으",
+			"kind": "verb",
+			"present": "써요",
+			"past": "썼어요"
+		},
+		{
+			"verb": "크다",
+			"class": "으",
+			"kind": "adjective",
+			"present": "커요",
+			"past": "컸어요"
+		},
+		{
+			"verb": "바쁘다",
+			"class": "으",
+			"kind": "adjective",
+			"present": "바빠요",
+			"past": "바빴어요"
+		},
+		{
+			"verb": "아프다",
+			"class": "으",
+			"kind": "adjective",
+			"present": "아파요",
+			"past": "아팠어요"
+		},
+		{
+			"verb": "예쁘다",
+			"class": "으",
+			"kind": "adjective",
+			"present": "예뻐요",
+			"past": "예뻤어요"
+		},
+		{
+			"verb": "슬프다",
+			"class": "으",
+			"kind": "adjective",
+			"present": "슬퍼요",
+			"past": "슬펐어요"
+		},
+		{
+			"verb": "기쁘다",
+			"class": "으",
+			"kind": "adjective",
+			"present": "기뻐요",
+			"past": "기뻤어요"
+		},
+		{
+			"verb": "배고프다",
+			"class": "으",
+			"kind": "adjective",
+			"present": "배고파요",
+			"past": "배고팠어요"
+		}
+	],
+	"numbers": [
+		{
+			"counter": "개",
+			"system": "native",
+			"context": "사과",
+			"numbers": [1, 2, 3, 4, 5, 6, 10, 11, 12, 20, 21, 24]
+		},
+		{
+			"counter": "명",
+			"system": "native",
+			"context": "학생",
+			"numbers": [1, 2, 3, 4, 5, 8, 10, 13, 20]
+		},
+		{
+			"counter": "살",
+			"system": "native",
+			"numbers": [1, 3, 7, 10, 19, 20, 22, 30, 45]
+		},
+		{
+			"counter": "시",
+			"system": "native",
+			"numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+		},
+		{
+			"counter": "마리",
+			"system": "native",
+			"context": "고양이",
+			"numbers": [1, 2, 3, 4, 10]
+		},
+		{
+			"counter": "잔",
+			"system": "native",
+			"context": "커피",
+			"numbers": [1, 2, 3]
+		},
+		{
+			"counter": "권",
+			"system": "native",
+			"context": "책",
+			"numbers": [1, 2, 3, 5]
+		},
+		{
+			"counter": "시간",
+			"system": "native",
+			"numbers": [1, 2, 3, 4, 10, 24]
+		},
+		{
+			"counter": "분",
+			"system": "sino",
+			"context": "지하철로",
+			"numbers": [5, 10, 15, 20, 30, 45]
+		},
+		{
+			"counter": "원",
+			"system": "sino",
+			"numbers": [10, 50]
+		},
+		{
+			"counter": "층",
+			"system": "sino",
+			"numbers": [1, 2, 3, 4, 5, 10, 12]
+		},
+		{
+			"counter": "월",
+			"system": "sino",
+			"numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+		},
+		{
+			"counter": "일",
+			"system": "sino",
+			"numbers": [1, 2, 3, 10, 14, 20, 25, 31]
+		},
+		{
+			"counter": "년",
+			"system": "sino",
+			"numbers": [1, 2, 3, 5, 10]
+		}
+	]
+}

@@ -120,6 +120,15 @@ func TestSpanishWordPageProfile(t *testing.T) {
 	}
 }
 
+// The Korean drills (#209, Korean plan K19): particles, polite forms and
+// number readings, from the project's own drill data, no gender aid.
+func TestKoreanDrillsProfile(t *testing.T) {
+	ko := ProfileOf("ko-KR")
+	if !slices.Equal(ko.GrammarDrills, []string{"particles", "polite-forms", "number-readings"}) || ko.GenderAid != "" {
+		t.Errorf("ko grammar drills = %v, gender aid %q", ko.GrammarDrills, ko.GenderAid)
+	}
+}
+
 // The Malay profile (#210): Latin script read word by word, translation
 // exercises, no compounds (a glued word is an affix form, not two words), and
 // Indonesian stays a separate language with the fallback profile.

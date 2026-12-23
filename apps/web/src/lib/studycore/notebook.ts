@@ -42,7 +42,10 @@ export const DRILL_GROUPS: Readonly<Record<string, NotebookGroup>> = Object.free
 	'aspect-pairs': 'grammar',
 	'case-endings': 'grammar',
 	plurals: 'grammar',
-	'verb-forms': 'grammar'
+	'verb-forms': 'grammar',
+	particles: 'grammar',
+	'polite-forms': 'grammar',
+	'number-readings': 'words'
 });
 export const DEFAULT_DRILL_GROUP: NotebookGroup = 'words';
 

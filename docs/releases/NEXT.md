@@ -24,6 +24,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (사과 the apple is food, the apology greetings). Most topics come from the dictionary's own semantic categories through
   a table written for qinqin, the rest were suggested by an agent; they are **suggested labels, checked in samples by agents acting as
   Korean teachers, not yet by a person**. They keep the dictionary's licence, CC BY-SA 2.0 KR, and are credited apart on the Sources page.
+- **Korean drills (#209).** Practice in a Korean workspace now has three drills that need no cards: **Particles**
+  (이/가, 은/는 or 을/를 after a noun in a short sentence), **Polite forms** (the polite present and past of common
+  verbs and adjectives, the ㅂ, ㄷ, ㅅ, 르, ㅎ and 으 irregulars included) and **Korean numbers** (native or
+  Sino-Korean before a counter: 세 개, 삼 층, 유월). Their sentences, verbs and counters were written for qinqin and
+  checked by the agent that wrote them acting as a Korean teacher, not yet by a person.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as

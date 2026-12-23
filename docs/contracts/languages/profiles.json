@@ -116,7 +116,7 @@
    "wordCounts": true,
    "translation": true,
    "compounds": false,
-   "grammarDrills": [],
+   "grammarDrills": ["particles", "polite-forms", "number-readings"],
    "clitics": {},
    "ipa": false,
    "hanja": true,

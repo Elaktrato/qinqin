@@ -1,0 +1,34 @@
+import { describe, expect, it } from 'vitest';
+import { numberChoices, numberItems, numberReading } from './items';
+
+describe('number items', () => {
+	it('reads native and Sino-Korean counters and the months', () => {
+		expect(numberReading({ counter: '개', system: 'native' }, 3)).toBe('세 개');
+		expect(numberReading({ counter: '살', system: 'native' }, 20)).toBe('스무 살');
+		expect(numberReading({ counter: '층', system: 'sino' }, 3)).toBe('삼 층');
+		expect(numberReading({ counter: '월', system: 'sino' }, 6)).toBe('유월');
+	});
+
+	it('offers the other system, the whole native form and the unsaid month', () => {
+		expect(numberChoices({ counter: '개', system: 'native' }, 3)).toEqual(['세 개', '삼 개', '셋 개']);
+		expect(numberChoices({ counter: '개', system: 'native' }, 5)).toEqual(['다섯 개', '오 개']);
+		expect(numberChoices({ counter: '층', system: 'sino' }, 2)).toEqual(['이 층', '두 층', '둘 층']);
+		expect(numberChoices({ counter: '월', system: 'sino' }, 10)).toEqual(['시월', '열 월', '십월']);
+		expect(numberChoices({ counter: '월', system: 'sino' }, 3)).toEqual(['삼월', '세 월', '셋 월']);
+	});
+
+	it('builds items in passes, with the context word and a stable order', () => {
+		const data = {
+			counters: [
+				{ counter: '개', system: 'native' as const, context: '사과', numbers: [1, 2] },
+				{ counter: '층', system: 'sino' as const, context: '', numbers: [3] }
+			]
+		};
+		const items = numberItems(data);
+		expect(items.map((i) => i.key)).toEqual(['개:1', '층:3', '개:2']);
+		expect(items[0].data).toMatchObject({ shown: '사과 1개', answer: '한 개' });
+		expect(items[1].data).toMatchObject({ shown: '3층', answer: '삼 층' });
+		expect([...items[0].data!.choices].sort()).toEqual(['일 개', '하나 개', '한 개'].sort());
+		expect(numberItems(data)[0].data!.choices).toEqual(items[0].data!.choices);
+	});
+});

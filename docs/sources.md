@@ -456,6 +456,16 @@ packs (Wiktionary via kaikki.org, CC BY-SA 4.0), which keep their own licence. *
 native teachers of the Spanish of Spain, and not yet reviewed by a person** (notes: `grammarData/REVIEW-es.md`);
 `humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
+## Practice: the Korean drills (#209)
+
+`apps/web/src/lib/features/practice/grammarData/ko.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the Korean drills: the particle drill's short sentence frames with the function each blank asks and the nouns
+asked in it, the polite-form drill's common verbs and adjectives with their class and their polite present and past,
+and the number drill's counters with the system they take (native or Sino-Korean) and the numbers asked. The
+**project chose and wrote it** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"); it copies no dictionary or
+textbook: the frames, word lists and forms are written from the rules of Korean grammar. **Checked in two review rounds by the agent that wrote it, acting as a Seoul teacher of Korean to adult beginners (no independent reviewer agent was available), not yet by a person** (notes: `grammarData/REVIEW-ko.md`); `humanReviewed` stays `false`. Credited on the Sources
+page under Practice.
+
 ## Topic labels (courses, #220)
 
 `server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json` and `ko.json` (embedded in the server) give words their **topics** (49

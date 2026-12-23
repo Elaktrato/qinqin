@@ -43,6 +43,10 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	// or an accent and its verb forms with vosotros (#207).
 	plurals: (language: string) => profileOf(language).grammarDrills.includes('plurals'),
 	'verb-forms': (language: string) => profileOf(language).grammarDrills.includes('verb-forms'),
+	// Korean's particles, polite forms and number readings, from its own drill data (#209).
+	particles: (language: string) => profileOf(language).grammarDrills.includes('particles'),
+	'polite-forms': (language: string) => profileOf(language).grammarDrills.includes('polite-forms'),
+	'number-readings': (language: string) => profileOf(language).grammarDrills.includes('number-readings'),
 	[SAMPLE_DRILL]: () => true
 });
 

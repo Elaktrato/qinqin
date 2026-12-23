@@ -283,7 +283,8 @@ describe('featureCredits', () => {
 			'qinqin look-alike sets',
 			'qinqin Russian grammar drills',
 			'qinqin Portuguese grammar drills',
-			'qinqin Spanish grammar drills'
+			'qinqin Spanish grammar drills',
+			'qinqin Korean grammar drills'
 		]);
 	});
 });

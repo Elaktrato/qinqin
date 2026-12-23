@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'vitest';
+import type { KoreanVerb } from '../grammarData/korean';
+import { politeChoices, politeFormItems } from './items';
+
+const verb = (v: string, cls: KoreanVerb['class'], present: string, past: string): KoreanVerb => ({
+	verb: v,
+	class: cls,
+	kind: 'verb',
+	present,
+	past
+});
+
+describe('polite-form items', () => {
+	it('offers the right form, two mistakes and the other tense', () => {
+		expect(politeChoices(verb('덥다', 'ㅂ', '더워요', '더웠어요'), 'present')).toEqual([
+			'더워요',
+			'덥어요',
+			'더와요',
+			'더웠어요'
+		]);
+		expect(politeChoices(verb('되다', 'regular', '돼요', '됐어요'), 'past')).toEqual([
+			'됐어요',
+			'됬어요',
+			'됐요',
+			'돼요'
+		]);
+		expect(politeChoices(verb('가다', 'regular', '가요', '갔어요'), 'present')).toEqual([
+			'가요',
+			'가아요',
+			'갔어요'
+		]);
+	});
+
+	it('asks each verb in both tenses, alternating in two passes', () => {
+		const items = politeFormItems({
+			verbs: [verb('먹다', 'regular', '먹어요', '먹었어요'), verb('듣다', 'ㄷ', '들어요', '들었어요')]
+		});
+		expect(items.map((i) => i.key)).toEqual(['먹다:present', '듣다:past', '먹다:past', '듣다:present']);
+		expect(items[1].data).toMatchObject({ verb: '듣다', tense: 'past', answer: '들었어요' });
+		expect(items[1].data!.choices).toContain('듣었어요');
+	});
+});
