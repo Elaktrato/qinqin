@@ -354,6 +354,40 @@ describe('the practice exam area', () => {
 			expect(screen.queryByText(/of 60$/)).toBeNull();
 		});
 
+		it('names an N4 reading-only exam after its part', async () => {
+			saved(
+				{},
+				{
+					pack: 'ja-exam-n4',
+					level: 'n4',
+					part: 'reading',
+					answers: { 'r-1': 1 },
+					items: [
+						{
+							id: 'r-1',
+							section: 'reading',
+							type: 'short-text',
+							texts: [{ text: '本文。' }],
+							questions: [
+								{
+									id: 'r-1',
+									stem: '問い',
+									choices: ['a', 'b', 'c', 'd'],
+									answer: 1,
+									explanation: { en: 'R.' }
+								}
+							]
+						}
+					]
+				}
+			);
+			openReport();
+			expect(await screen.findByText('120 of 120')).toBeTruthy();
+			expect(screen.getByText('1 of 1 right')).toBeTruthy();
+			expect(screen.queryByText('Language knowledge and reading')).toBeNull();
+			expect(screen.queryByText('Language knowledge')).toBeNull();
+		});
+
 		it("shows an N2 exam against N2's pass mark", async () => {
 			twoParts('n2', { 'n1-context-0001': 0, 'r-1': 1 });
 			openReport();
