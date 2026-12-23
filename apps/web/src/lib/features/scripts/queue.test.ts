@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { clusterKeys, typeJamo } from '#lib/languages/hangulInput.ts';
+import { isCorrect } from './run';
 import { allSystems, systemById } from './packs';
 import { DAY, MINUTE, type ItemState } from './progress';
 import {
@@ -302,6 +304,15 @@ describe('Cyrillic italic forms, stress and hard and soft syllables (#711)', () 
 		expect(itemQuestion(cyr, 'type', letter('ч'), seeded(1)).phonetic).toBe('H');
 		expect(itemQuestion(cyr, 'type', letter('ё'), seeded(1)).phonetic).toBeNull();
 		expect(itemQuestion(hangul, 'type', hangul.items[0], seeded(1))).not.toHaveProperty('phonetic');
+	});
+
+	it('a lone final cluster can be typed with the hinted keys on the on-screen 2-set keyboard (ㄱ ㅅ for ㄳ)', () => {
+		for (const item of hangul.items.filter((i) => i.group === 'cluster')) {
+			const q = itemQuestion(hangul, 'type', item, seeded(1));
+			const parts = [...clusterKeys(item.glyph)!];
+			expect(isCorrect(q, typeJamo(parts)), item.glyph).toBe(true);
+			expect(isCorrect(q, item.glyph), item.glyph).toBe(true);
+		}
 	});
 });
 

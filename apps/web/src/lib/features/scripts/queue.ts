@@ -1,6 +1,7 @@
 // What to ask next and how to ask it: pure, with the random source passed in (tests pass a seeded one).
 
 import { composeSyllable, FINALS, INITIALS, MEDIALS, romanSyllable } from './hangul';
+import { clusterKeys } from '#lib/languages/hangulInput.ts';
 import { stripStress } from '#lib/languages/stress.ts';
 import { isDue, type ItemState } from './progress';
 import {
@@ -143,6 +144,9 @@ export function itemQuestion(
 	const accepts = [item, ...twins].flatMap((i) => (i.lower === undefined ? [i.glyph] : [i.glyph, i.lower]));
 	// An input method may not write a tone mark without a syllable before it: its key counts too (#569).
 	if (MARK_GROUPS.includes(item.group) && item.key !== undefined) accepts.push(item.key);
+	// A final cluster on its own: the on-screen 2-set keys leave its two consonants apart (ㄱ ㅅ for ㄳ), so they count.
+	const keys = item.group === 'cluster' ? clusterKeys(item.glyph) : null;
+	if (keys !== null) accepts.push(keys);
 	return {
 		...base,
 		prompt: item.roman,

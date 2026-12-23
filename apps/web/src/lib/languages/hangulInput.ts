@@ -42,6 +42,14 @@ const split = (pairs: Readonly<Record<string, string>>): Record<string, [string,
 const VOWEL_PARTS = split(VOWEL_PAIRS);
 const FINAL_PARTS = split(FINAL_PAIRS);
 
+/**
+ * clusterKeys: the two consonants a final cluster is typed with (ㄳ → ㄱㅅ), or null for any other text. Typed apart
+ * they stay apart (lone consonants are an initial-consonant search), so an answer that is a lone cluster accepts them.
+ */
+export function clusterKeys(text: string): string | null {
+	return FINAL_PARTS[text]?.join('') ?? null;
+}
+
 /** isJamoKey: the key is a jamo the 2-set keyboard joins into blocks. */
 export function isJamoKey(key: string): boolean {
 	return CONSONANTS.has(key) || VOWELS.has(key);
