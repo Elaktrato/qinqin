@@ -568,7 +568,7 @@ func TestLexiconCedictEverydayLinesFirst(t *testing.T) {
 中 中 [zhong4] /to hit (a target)/
 `))
 	shang := lexByKey(t, sqlDB, "zh", "character", "上")
-	if got := readingList(shang); len(got) == 0 || got[0] != "pinyin|shàng|shang" || got[1] != "pinyin|shǎng|shang" {
+	if got := readingList(shang); len(got) < 2 || got[0] != "pinyin|shàng|shang" || got[1] != "pinyin|shǎng|shang" {
 		t.Errorf("上 readings = %v, want shàng first, then shǎng", got)
 	}
 	if got, want := senseGlosses(t, sqlDB, shang), []string{"cedict-lex: (bound form) up; upper; above/to climb", "cedict-lex: used in 上聲|上声[shang3 sheng1]"}; !reflect.DeepEqual(got, want) {
