@@ -2436,5 +2436,166 @@
 				"reading": "いんぱくと"
 			}
 		}
+	},
+	{
+		"id": "n1-context-0109",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このシートは、間に空気が入らないように、端から少しずつ押さえながら窓ガラスに（　　）させてください。",
+		"choices": [
+			"密集",
+			"執着",
+			"癒着",
+			"密着"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "密着させる: to make something stick tightly to a surface, with no gap. 密集 is many people or things crowded together, 癒着 is tissue growing together, or an improperly close relationship between organisations, and 執着 is being unable to let go of something in one's mind.",
+			"ja": "「密着」は、すき間なくぴったりと付くこと。「密集」は多くの人や物が狭い所に集まること、「癒着」は離れているべき体の組織がくっつくことや、組織どうしが不正に結び付くこと、「執着」はある物事に強く心がとらわれることで、シートをガラスに貼る場合には使えない。"
+		},
+		"tests": {
+			"word": {
+				"form": "密着",
+				"reading": "みっちゃく"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0110",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　）の時期に建てられた豪華な社員寮は、景気が冷え込むと、維持費のかかるお荷物になってしまった。",
+		"choices": [
+			"好評",
+			"好機",
+			"好況",
+			"盛況"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "好況: a period when the economy is doing well, the opposite of 不況; it contrasts with 景気が冷え込む. 盛況 is an event or shop full of people, 好評 is a good reputation or reception, and 好機 is a good chance.",
+			"ja": "「好況」は景気がよいことで、「景気が冷え込む」と対比されている。「盛況」は催しや店などに人が大勢集まってにぎわうこと、「好評」は評判がよいこと、「好機」は何かをするのにちょうどよい機会のことで、いずれも経済全体の状態は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "好況",
+				"reading": "こうきょう"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0111",
+		"section": "vocab",
+		"type": "context",
+		"stem": "蔵書は分散させずに一か所で保存してほしいというのが、寄贈した遺族の（　　）だった。",
+		"choices": [
+			"趣向",
+			"動向",
+			"意向",
+			"志向"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "意向: what someone wishes to have done about a matter. 志向 is the direction one's mind or tastes lean in (ブランド志向), 趣向 is an ingenious idea that makes something enjoyable, and 動向 is how things or people are moving (市場の動向).",
+			"ja": "「意向」は、ある事柄をどうしたいかという考えのこと。「志向」は「ブランド志向」のように、心がある方向を目指すこと、「趣向」は面白くするための工夫、「動向」は「市場の動向」のように、社会や人々の動きを表し、保存の仕方についての遺族の希望を表すことはできない。"
+		},
+		"tests": {
+			"word": {
+				"form": "意向",
+				"reading": "いこう"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0112",
+		"section": "vocab",
+		"type": "context",
+		"stem": "祖母の言う「昔」は、漠然と若い頃を指すだけで、何年から何年までという（　　）な区切りはない。",
+		"choices": [
+			"綿密",
+			"厳密",
+			"緊密",
+			"濃密"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "厳密: strict and exact, leaving no vagueness; it contrasts with 漠然と. 綿密 is thorough down to the details (of a plan or survey), 緊密 is close (of cooperation or contact), and 濃密 is dense or intense (of time, flavour, relationships).",
+			"ja": "「厳密」は、あいまいなところがなく正確なことで、「漠然と」と対比されている。「綿密」は計画や調査が細かいところまで行き届いていること、「緊密」は協力や連絡の関係が密接なこと、「濃密」は味や時間、関係などの中身が濃いことを表し、「区切り」の正確さを言うのには合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "厳密",
+				"reading": "げんみつ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0113",
+		"section": "vocab",
+		"type": "context",
+		"stem": "予算を一律に削るのではなく、教育費は増やし、広報費は半分にするといった、（　　）のある配分にした。",
+		"choices": [
+			"メリハリ",
+			"テンポ",
+			"ニュアンス",
+			"ボリューム"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "メリハリのある: with a clear contrast between where one puts weight and where one holds back. ニュアンス is a subtle shade of meaning, ボリューム is quantity or volume, and テンポ is tempo or pace; none describes strengthening some items and cutting others.",
+			"ja": "「メリハリ」は、強めるところと抑えるところの差をはっきり付けること。教育費を増やし、広報費を減らすという配分に合う。「ニュアンス」は言葉などの微妙な意味合い、「ボリューム」は分量や音量、「テンポ」は物事の進む速さで、力の入れ方に差を付けることは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "メリハリ",
+				"reading": "めりはり"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0114",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このままでは負けると見た棋士は、局面を（　　）しようと、大事な駒をあえて捨てる手に出た。",
+		"choices": [
+			"解明",
+			"解除",
+			"開拓",
+			"打開"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "局面を打開する: to find a way out of a deadlock or a difficult situation. 開拓 is opening up new land or a new market, 解除 is lifting a restriction or an alert, and 解明 is making clear a cause or a mystery.",
+			"ja": "「打開」は、行き詰まった状態や苦しい状況を切り開いて、進む道を見つけること。「開拓」は新しい土地や市場などを切り開くこと、「解除」は制限や警報などをなくすこと、「解明」はわからなかった原因などを明らかにすることで、不利な局面を変えようとするという内容には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "打開",
+				"reading": "だかい"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0115",
+		"section": "vocab",
+		"type": "context",
+		"stem": "廃止がほぼ決まっていた夜行列車だが、ここに来て、観光用に残すという案が（　　）した。",
+		"choices": [
+			"露呈",
+			"浮上",
+			"上昇",
+			"台頭"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "浮上する: (of a plan, a problem or a name) to emerge and come to attention. 上昇 is a rise in a temperature, price or rate, 台頭 is a new force gaining strength, and 露呈 is something bad that had been hidden coming to light.",
+			"ja": "「浮上」は、水面に浮かび上がることから、案や問題、名前などが表に現れてくることも表す。「上昇」は温度や物価、割合などが上がること、「台頭」は新しい勢力や人が力を伸ばしてくること、「露呈」は隠れていた欠点など、都合の悪いことが表に出ることで、新しい案が出てくることには使いにくい。"
+		},
+		"tests": {
+			"word": {
+				"form": "浮上",
+				"reading": "ふじょう"
+			}
+		}
 	}
 ]

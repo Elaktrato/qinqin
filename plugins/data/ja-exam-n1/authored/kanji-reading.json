@@ -2068,5 +2068,143 @@
 				"reading": "ずいじ"
 			}
 		}
+	},
+	{
+		"id": "n1-kanji-reading-0094",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この離島では、必要な電気の大半を風力発電で__賄って__いる。",
+		"choices": [
+			"おぎなって",
+			"まかなって",
+			"うしなって",
+			"つぐなって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "賄う is read まかなう: to meet a need out of what one has available. おぎなう is written 補う (to make up for a shortage), つぐなう 償う (to make amends) and うしなう 失う (to lose). 補う is close in meaning, but it is not a reading of 賄.",
+			"ja": "「賄う」は「まかなう」と読み、必要な費用や物を、限られた手段の中で用意して間に合わせることを表す。「おぎなう」は「補う」と書き、足りない分を満たすことで、意味は近いが「賄」の読み方ではない。「つぐなう」は「償う」、「うしなう」は「失う」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "賄う",
+				"reading": "まかなう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0095",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "長年日の当たる窓辺に置かれていた本は、背表紙の色あせが__甚だしい__。",
+		"choices": [
+			"おびただしい",
+			"はなばだしい",
+			"あわただしい",
+			"はなはだしい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "甚だしい is read はなはだしい: extreme, usually of something bad. はなばだしい, with ば, is a common slip and not a word. おびただしい is an enormous number or amount and is usually written in kana, and あわただしい is written 慌ただしい (hurried, busy).",
+			"ja": "「甚だしい」は「はなはだしい」と読み、程度が普通をはるかに超えていることを、多くは好ましくない事柄について言う。「はなばだしい」は濁る音を間違えた形で、このような語はない。「おびただしい」は数や量が非常に多いことを表す語で、ふつう平仮名で書く。「あわただしい」は「慌ただしい」と書き、落ち着かず忙しい様子を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "甚だしい",
+				"reading": "はなはだしい"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0096",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "始発列車が止まったのは、線路脇の斜面で__雪崩__が起きたためだった。",
+		"choices": [
+			"しぐれ",
+			"ふぶき",
+			"なだれ",
+			"つらら"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "雪崩 is read なだれ: a mass of snow sliding down a slope. It is a special reading given to the two characters together. ふぶき is written 吹雪 (snowstorm), しぐれ 時雨 (passing rain in late autumn and early winter) and つらら 氷柱 (icicle); these too are special readings of whole words.",
+			"ja": "「雪崩」は「なだれ」と読み、斜面に積もった雪が崩れ落ちることを表す。二字全体に当てられた特別な読み方である。「ふぶき」は「吹雪」、「しぐれ」は「時雨」、「つらら」は「氷柱」と書く。いずれも同じように、二字全体に当てられた読み方をする別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "雪崩",
+				"reading": "なだれ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0097",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この陶芸家は、製法の伝わっていない幻の青色に、三十年前から__挑んで__いる。",
+		"choices": [
+			"いどんで",
+			"のぞんで",
+			"からんで",
+			"はげんで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "挑む is read いどむ: to take on something difficult. はげむ is written 励む (to work hard at), のぞむ 臨む (to face, to attend) or 望む (to wish for), and からむ 絡む (to get entangled). 臨む and 励む are used in similar situations, but they are different words.",
+			"ja": "「挑む」は「いどむ」と読み、困難なことに立ち向かうことを表す。「はげむ」は「励む」、「のぞむ」は「臨む」や「望む」、「からむ」は「絡む」と書く。「試合に臨む」「練習に励む」のように似た場面で使う語もあるが、「挑」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "挑む",
+				"reading": "いどむ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0098",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "町を南北に__貫く__大通りは、昔の運河を埋め立てて造られたものだ。",
+		"choices": [
+			"つらぬく",
+			"みちびく",
+			"かたむく",
+			"あざむく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "貫く is read つらぬく: to run right through something, or to carry a belief through to the end. みちびく is written 導く (to guide), あざむく 欺く (to deceive) and かたむく 傾く (to lean).",
+			"ja": "「貫く」は「つらぬく」と読み、ここでは端から端まで通り抜けていることを表す。「信念を貫く」のように、最後まで変えずに保つという意味もある。「みちびく」は「導く」、「あざむく」は「欺く」、「かたむく」は「傾く」と書く。"
+		},
+		"tests": {
+			"word": {
+				"form": "貫く",
+				"reading": "つらぬく"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0099",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "電気代の値上がり分は、空調を新しくしたことによる節電の効果でほぼ__相殺__された。",
+		"choices": [
+			"しょうさい",
+			"そうさい",
+			"そうさく",
+			"しょうさつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "相殺 is read そうさい: two things cancelling each other out. 相 is そう here, not しょう as in 首相 (しゅしょう), and 殺 is さい here, not the usual さつ. しょうさい is 詳細 (details) and そうさく is 捜索 (a search) or 創作 (creative work); しょうさつ wrongly combines other readings of the two characters. The reading そうさつ also exists, originally for killing each other; in this sense そうさい is standard.",
+			"ja": "「相殺」は「そうさい」と読み、プラスとマイナスが互いに打ち消し合うことを表す。「相」はここでは「首相（しゅしょう）」のような「しょう」ではなく「そう」、「殺」は一般的な「さつ」ではなく「さい」と読む。「しょうさい」は「詳細」など、「そうさく」は「捜索」「創作」などの別の語である。「しょうさつ」は「相」「殺」の別の音を組み合わせた誤りである。なお、「そうさつ」という読みもあるが、もとは殺し合うことを表す語で、この意味では「そうさい」が標準である。"
+		},
+		"tests": {
+			"word": {
+				"form": "相殺",
+				"reading": "そうさい"
+			}
+		}
 	}
 ]

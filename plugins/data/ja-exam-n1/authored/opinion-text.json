@@ -883,5 +883,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-opinion-text-0017",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "小学一年生の甥を連れて、川へ行った。甥は足元の石を拾っては、水に投げ込んでいる。大きい石、平たい石、ときには枝。三十分たっても飽きる様子がない。手持ちぶさたになった私は、つい声をかけた。「水の上で何回跳ねるか、数えてみようか」。石の選び方も、低く投げるこつも教えてやった。甥は初めこそ夢中になったが、三回がどうしても四回にならないとわかると、「もう帰る」と言って石を捨てた。数え始めてから、十分とたっていなかった。\n\nよかれと思ってしたことが、なぜ遊びを終わらせてしまったのか。それまでの三十分、甥の投げる石には成功も失敗もなかった。大きな音がすれば面白いし、音もなく沈めば、それもまた面白い。ところが、回数という目当てができたとたん、四回に届かない石はすべて失敗になった。私は遊びを豊かにしたつもりで、__失敗のしようがなかったところに、失敗を持ち込んだ__のである。\n\n近頃、目的のない時間が大切だという話をよく聞く。ぼんやりしているときにこそ、よい発想が浮かぶ。無駄な寄り道が、後になって仕事に生きる。近くの図書館には、何もせずに座っていてよい部屋ができた。結構なことだと思う。ただ、部屋を出るときには、そこで過ごして何が得られたかを、用紙に書かなければならないという。私は甥の石を思い出した。何も得られなかった人の一時間は、用紙を前にしたとたん、失敗した一時間に変わってしまうだろう。\n\n無駄の効用を説く人は、効率ばかりを求める世の中から、無駄を守ろうとしているのだと思う。だが、「役に立つのだから無駄も認めよう」という言い方は、役に立つかどうかで時間の値打ちを量るという、当の相手の物差しをそっくり受け入れている。それでは、守ろうとしているものを、守る手つきで壊すことになりかねない。\n\nでは、目的のない時間にはどんな値打ちがあるのか。そう問われると、答えに困る。何かを挙げれば、それがまた目的になってしまうからだ。ただ、こうは言える。目的があるとき、私たちは石を、よく跳ねる石と跳ねない石とに分けて見る。目的がなければ、石は一つ一つ違う重さや冷たさを持って、手の中にある。物であれ人であれ、何かの手段としてではなく出会える時間は、一日のうちにそう多くはない。\n\n先日、甥がまた川へ行きたいと言った。私は少し離れた所に腰を下ろし、今度は黙っていた。何が面白いのかと尋ねたくなるのをこらえるのに、ずいぶん骨が折れた。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0017-1",
+				"stem": "__失敗のしようがなかったところに、失敗を持ち込んだ__とは、どういうことか。",
+				"choices": [
+					"上手に投げてみせたために、甥が自分の失敗を恥じるようになった。",
+					"口を出しすぎたために、甥が自分で工夫する機会を失ってしまった。",
+					"難しいこつを教えたために、甥が自信をなくしてしまった。",
+					"数を目当てにさせたために、結果に良しあしが生まれてしまった。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Before the counting any stone was interesting; once four skips became the aim, every stone short of it was a failure. The text says that the aim created failures, not that the technique was too hard or that confidence was lost. Losing the chance to find things out for himself is a plausible complaint about adults, but not the one made here, and the writer is not said to have shown off a good throw.",
+					"ja": "数えるまではどんな石も面白かったのに、回数という目当てができて、届かない石がすべて失敗になったと述べている。問題にしているのは目当てができたことで、こつが難しくて自信をなくしたとは述べていない。自分で工夫する機会を失ったという話も出てこない。筆者は投げるこつを教えたが、手本を見せて甥に恥ずかしい思いをさせたとは書かれていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0017-2",
+				"stem": "図書館の部屋の例で、筆者が問題だと感じているのはどのような点か。",
+				"choices": [
+					"用紙に書くことが多く、部屋で休む時間が短くなってしまう点",
+					"自由な時間に成果を求めることで、自由な時間ではなくしている点",
+					"利用者が何もせずに時間を過ごし、本を読もうとしない点",
+					"有意義に過ごした人もそうでない人も、同じように扱われる点"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The form asks what was gained, so an hour of doing nothing is judged by results, like the skipping stones. How people are treated according to what they write is not mentioned. A room for doing nothing is called 結構なこと, so not reading is no fault in the writer's eyes, and the trouble lies in what the form asks, not in how long it takes to fill in.",
+					"ja": "何が得られたかを用紙に書かせるので、何もしなくてよいはずの時間が成果で評価され、何も得られなければ失敗になってしまう。書いた内容によって利用者の扱いがどうなるかは述べていない。何もせずにいてよい部屋ができたことは「結構なこと」だとしており、本を読まないことを問題にしているのではない。用紙については、尋ねている内容が問題なのであって、書く量や時間には触れていない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0017-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"目的のない時間を役に立つという理由で守ろうとすると、かえって損なうおそれがある。",
+					"目的のない時間は、後で思いがけない形で役に立つので、大切にしたほうがよい。",
+					"目的のない時間の値打ちは言葉にできないので、人に勧めるべきではない。",
+					"目的のない時間を楽しめるのは子どものうちだけなので、邪魔してはいけない。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Defending useless time because it is useful accepts the very measure that threatens it, and so risks destroying what one wants to protect. That it turns out useful later is the common argument the writer examines and rejects. The writer finds the value hard to put into words but does describe it and does not say one should not recommend such time. The nephew is an example; the writer speaks of 私たち, not of children only.",
+					"ja": "「役に立つのだから」という理由で無駄を守ろうとすると、役に立つかどうかという相手の物差しを受け入れ、守りたいものを壊しかねないと述べている。後で役に立つから大切だというのは、筆者が取り上げて疑っている考えである。値打ちを言葉にするのは難しいとしながらも説明を試みており、人に勧めるべきではないとは述べていない。甥の話は例であって、「私たち」とあるように子どもだけの話ではない。"
+				}
+			}
+		]
 	}
 ]

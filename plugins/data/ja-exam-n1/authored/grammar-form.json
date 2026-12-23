@@ -2782,5 +2782,190 @@
 			"en": "VるにVられない: one cannot do it although there is a reason to. The boots are of no use, but the memories keep the writer from throwing them away. 捨てずにはいられない (cannot help throwing them away), 捨てるよりほかない (has no choice but to) and 捨てないではおかない (will certainly do so) all end in throwing them away, which does not follow from それでも and the memories.",
 			"ja": "「捨てるに捨てられない」は、捨てたほうがよい事情はあるが、気持ちなどが妨げになって捨てられないこと。履けない長靴でも、祖父を思い出すので手放せないのである。「捨てずにはいられない」はどうしても捨ててしまう、「捨てるよりほかない」は捨てる以外に方法がない、「捨てないではおかない」は必ず捨てるという意味で、いずれも捨てることになり、「それでも」以下の内容に合わない。"
 		}
+	},
+	{
+		"id": "n1-grammar-form-0154",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "家庭用の小さな消火器でも、火を完全に（　　）、消防車が着くまで燃え広がるのを抑えるくらいのことはできる。",
+		"choices": [
+			"消し止められないばかりか",
+			"消し止められないばかりに",
+			"消し止められないまでも",
+			"消し止められないかぎり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜ないまでも: even if not as much as that, at least this. A small extinguisher may not put the fire out, but it can hold it back. ないばかりか (not only not, but also) would be followed by a further shortcoming, ないばかりに (just because not) by a bad result, and ないかぎり (unless) would make putting the fire out a condition for holding it back.",
+			"ja": "「〜ないまでも」は、そこまでの程度には達しなくても、せめてこの程度はという意味で、「抑えるくらいのことはできる」につながる。「ないばかりか」の後には、できないことがさらに加わるはずである。「ないばかりに」は、それだけが原因で悪い結果になったことを表す。「ないかぎり」では、火を消し止めることが、燃え広がるのを抑えるための条件になってしまい、意味が通らない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-naimademo"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0155",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "朝の食卓では、二人とも、前の晩の大げんかなど（　　）、のんびりと天気の話をしていた。",
+		"choices": [
+			"なかったかのごとく",
+			"なかったばかりに",
+			"なかったにせよ",
+			"なかったとすれば"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜かのごとく: as if, a formal equivalent of かのように. They talked about the weather as if there had been no quarrel. なかったばかりに is just because there was none (with a bad result), なかったとすれば is supposing there was none, and なかったにせよ is even if there was none; all treat the quarrel as possibly or really not having happened, but 前の晩の大げんか says that it did.",
+			"ja": "「〜かのごとく」は「〜かのように」の硬い言い方で、実際には大げんかをしたのに、まるでしなかったような様子だったことを表す。「なかったばかりに」は、なかったことが原因で悪い結果になったという意味、「なかったとすれば」は仮定、「なかったにせよ」は、なかったことを認めたうえでの譲歩で、いずれも、実際に起きたけんかを受けて朝の様子をたとえる表現にはならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-gotoki-gotoku"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0156",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "主人公を一点の曇りもない英雄に（　　）、都合の悪い史実を省いてしまう伝記は少なくない。",
+		"choices": [
+			"仕立てようにも",
+			"仕立てんがために",
+			"仕立てたところで",
+			"仕立てまいとして"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vんがために: in order to, with a strong purpose. Inconvenient facts are left out in order to turn the subject into a spotless hero. 仕立てようにも (even if one tries to) is followed by being unable to, 仕立てたところで (even if one does) by a result that is of no use, and 仕立てまいとして (trying not to) is the opposite purpose.",
+			"ja": "「Vんがために」は、ぜひともそうするためにという強い目的を表す。都合の悪い史実を省くのは、立派な英雄に見せるためである。「仕立てようにも」の後には、できないという内容が来る。「仕立てたところで」の後には、無駄だという内容が来る。「仕立てまいとして」は、英雄にしないようにという反対の目的になる。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-ngatame"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0157",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "古い時計台をどの時代の姿に復元するか（　　）、専門家の間でも見解が割れている。",
+		"choices": [
+			"に先立って",
+			"をめぐって",
+			"をよそに",
+			"を踏まえて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜をめぐって: over, concerning; it marks what a dispute or a difference of opinion is about, so it goes with 見解が割れる. に先立って is before doing something, をよそに is paying no attention to something, and を踏まえて is on the basis of; none of them marks the point on which the experts disagree.",
+			"ja": "「〜をめぐって」は、議論や対立の中心となる事柄を示し、「見解が割れる」と合う。「に先立って」はその前に、「をよそに」はそれを気にかけずに、「を踏まえて」はそれを前提や根拠にして、という意味で、何について意見が分かれているのかを示すことはできない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-o-megutte"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0158",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "高速道路が通れば町はにぎわうと聞いていたが、にぎわう（　　）、客はみな隣の市の店へ流れてしまった。",
+		"choices": [
+			"どころか",
+			"のみならず",
+			"ばかりか",
+			"につれて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜どころか: far from; what happened is the opposite of what was expected. ばかりか and のみならず both mean not only that but also, so they would say that the town did become lively, and につれて (as) would have the town grow lively while its customers went away.",
+			"ja": "「〜どころか」は、前の内容を強く打ち消し、実際は反対であることを表す。にぎわうはずが、逆に客を失ったのである。「ばかりか」「のみならず」は、それだけでなくほかにもという意味で、町が実際ににぎわったことになってしまう。「につれて」は、一方の変化とともに他方も変化することを表すので、これも町がにぎわったことになる。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-dokoroka"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0159",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "私は手先が不器用で、説明書どおりに棚や机を組み立てたつもりでも、ねじが余らなかった（　　）。",
+		"choices": [
+			"も同然だ",
+			"だけのことはある",
+			"に決まっている",
+			"ためしがない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Vたためしがない: it has never once happened. Being clumsy, the writer has always had screws left over. だけのことはある praises a result as worthy of its cause, に決まっている is must surely be, and も同然だ is as good as; all three would say that no screws were left, which does not follow from being clumsy and つもりでも.",
+			"ja": "「Vたためしがない」は、これまでに一度もそうなったことがないという意味で、毎回ねじが余ってしまうことを表す。「だけのことはある」は、それにふさわしい結果だと感心する言い方、「に決まっている」は必ずそうだという確信、「も同然だ」はほとんど同じだという意味で、いずれもねじが余らなかったことになり、「不器用で」「つもりでも」とつながらない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0160",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "隣の家の犬は、よほど寂しかった（　　）、飼い主の車の音が聞こえただけで、門のところまで駆けていった。",
+		"choices": [
+			"ともなると",
+			"からといって",
+			"とみえて",
+			"にしては"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜とみえて: it seems that, judging from what one sees. The speaker infers from the dog's behaviour that it was lonely. にしては (for, considering) needs something unexpected after it, ともなると is once it comes to a certain stage, and からといって (just because) is followed by a denial such as not necessarily.",
+			"ja": "「〜とみえて」は、見たり聞いたりした様子を根拠に、そうであるらしいと推測する言い方で、「よほど」とよく合う。犬が駆けていった様子から、寂しかったのだろうと推測している。「にしては」の後には予想に反する内容が、「からといって」の後には「〜とは限らない」のような打ち消しが来る。「ともなると」は、それほどの段階になればという意味である。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0161",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（訪問先で）\n「すっかり長居をしてしまいました。次の約束もございますので、私はそろそろ（　　）。」",
+		"choices": [
+			"おいとまいたします",
+			"お見送りいたします",
+			"お立ち寄りいたします",
+			"お引き止めいたします"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "おいとまする: a humble way for a visitor to say that they are leaving. 長居をした shows that the speaker is the visitor. お見送りいたします (I will see you off) and お引き止めいたします (I will keep you from leaving) are what the host would do, and お立ち寄りいたします (I will drop in) is about coming, not leaving.",
+			"ja": "「おいとまする」は、訪問した人が、そこを去ることをへりくだって言う表現である。「長居をしてしまいました」とあるので、話しているのは客である。「お見送りいたします」「お引き止めいたします」は、客に対して迎えた側がすることである。「お立ち寄りいたします」は途中で訪ねることで、帰ろうとする場面には合わない。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0162",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あれほど故郷に帰りたがっていた父が、（　　）帰れるとなると、なぜか荷造りにも気が乗らない様子だ。",
+		"choices": [
+			"せめて",
+			"いっそ",
+			"さも",
+			"いざ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "いざ〜となると: when the moment actually comes. The father longed to go home, but now that he really can, he is not keen. いっそ is rather, choosing a drastic option, せめて is at least, and さも is just as if (さも〜ように).",
+			"ja": "「いざ〜となると」は、実際にそのときになるとという意味で、帰りたいと願っていたのに、実現すると気が乗らないという変化を表す。「いっそ」は思い切って別の道を選ぶ気持ち、「せめて」は最低限の希望を表す。「さも」は「さも〜ように」の形で、いかにもそうらしい様子を表す。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0163",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "満タンにしておいた灯油も、この寒さでは、もって二日（　　）。週末になる前に買いに行かなければ。",
+		"choices": [
+			"というものではない",
+			"にほかならない",
+			"といったところだ",
+			"といったらない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜といったところだ: about that much at most; the speaker estimates how long the kerosene will last. もって二日 is two days at the longest. というものではない denies that something is so, といったらない stresses an extreme degree and follows words such as 寒さ, and にほかならない (nothing but) states firmly what something really is; none gives a rough estimate.",
+			"ja": "「〜といったところだ」は、せいぜいその程度だという見積もりを表し、「もって二日」（長くても二日）とよく合う。「というものではない」は、そうとは言えないと打ち消す言い方で、買いに行かなければならないという後の文につながらない。「といったらない」は「寒いといったらない」のように、程度が極端であることを強調する。「にほかならない」は、まさにそれだと断定する言い方で、大まかな見積もりには使わない。"
+		}
 	}
 ]

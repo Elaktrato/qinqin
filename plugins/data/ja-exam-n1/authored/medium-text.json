@@ -2638,5 +2638,181 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-medium-text-0062",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "水産試験場に勤めていた頃、港を回り、漁の様子が昔とどう変わったかを尋ねたことがある。ある港で会った三人の答えは、見事に食い違っていた。三十代の漁師は「たいして変わらない」と言う。五十代の漁師は「半分に減った」と言い、八十に近い元漁師は「昔の二割も捕れていない」と嘆いた。\n\n年を取るほど、昔を美しく思い出すものなのだろう。初めはそう考えた。ところが、古い水揚げの記録に当たってみると、三人の言葉はどれも、ほぼ正しかった。違っていたのは、__「昔」の中身__である。それぞれが、自分が漁に出始めた頃の海を本来の姿だと思い、そこから減った分を数えていたのだ。三十代の漁師が初めて船に乗ったとき、魚はもう少なくなっていた。彼にとっては、それが普通の海なのである。\n\n私は少し怖くなった。この先さらに半分に減り、今の三十代が嘆くようになったとしても、その頃の若い漁師は、やはり「たいして変わらない」と答えるだろう。失われた分は、世代が替わるたびに、「普通」という言葉の中へ消えていく。魚が一年でいなくなれば、誰もが騒ぐ。だが、世代をまたいでゆっくりと進む変化には、騒ぐ人がいない。\n\n「以前と変わりありません」。報告書でよく見かけるこの一文を、私はもう、前のように安心して読むことができない。その「以前」とは、いつのことなのだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0062-1",
+				"stem": "__「昔」の中身__が違っていたとは、どういうことか。",
+				"choices": [
+					"三人が、それぞれ違う港の、違う魚について話していたということ",
+					"漁師の記憶と、古い記録に残された水揚げの量とが食い違っていたということ",
+					"何と比べて減ったと言うのか、その基準になる時期が違っていたということ",
+					"年を取った漁師ほど、昔の海を実際よりもよいものとして覚えていたということ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Each man measured the loss from the sea as it was when he started fishing, so 昔 meant a different time for each. That the old remember the past as better is the writer's first guess, which the records disproved. All three were met at one harbour, and nothing is said about different fish. The records showed that what the three said was more or less right.",
+					"ja": "三人は、それぞれ自分が漁に出始めた頃の海を基準にして、そこから減った分を数えていた。だから「昔」の指す時期が違っていたのである。年を取るほど昔を美しく思い出すというのは、筆者が初めに考えたことで、記録を調べた結果、そうではないとわかった。三人とは同じ港で会っており、魚の種類の違いには触れていない。記録に照らすと三人の言葉はほぼ正しかったので、記憶と記録が食い違っていたのでもない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0062-2",
+				"stem": "筆者は、どのようなことを怖いと感じたのか。",
+				"choices": [
+					"漁師の世代が替わるたびに、魚を捕る技術が少しずつ失われていくこと",
+					"魚が一年のうちに急にいなくなっても、若い漁師が誰も騒がなくなること",
+					"若い漁師が、年上の漁師の経験に耳を傾けようとしなくなっていくこと",
+					"長い間に大きく変わっても、それが普通とされ、変化に気づかれなくなること"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "With each generation the loss disappears into what counts as normal, and slow change has nobody to raise the alarm. A sudden disappearance is the case in which everyone would make a noise. What is lost as the generations change is the awareness of how many fish there used to be, not fishing skill. The young fisherman says 変わらない because of when he started, not because he refuses to listen.",
+					"ja": "失われた分は世代が替わるたびに「普通」の中へ消え、ゆっくり進む変化には騒ぐ人がいないと述べている。一年で急にいなくなる場合は「誰もが騒ぐ」とある。世代が替わるたびに見えなくなるのは魚が減ったという事実であって、魚を捕る技術の話ではない。若い漁師が「変わらない」と答えるのは、漁を始めた時にすでに魚が少なかったからで、年上の人の話を聞こうとしないからではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0063",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "市役所で公園の管理をしていた頃、トランペットの練習がうるさいという電話が、月に二、三本かかってくる公園があった。禁止するほどの音ではなかったが、何もしないわけにもいかず、「楽器の練習はご遠慮ください」という看板を立てた。これで静かになるだろうと思っていた。\n\nところが、翌月の電話は十本を超えた。練習する人が増えたのではない。見に行くと、むしろ減っていた。増えたのは、「看板があるのに吹いている」「子どもの縦笛は違反にならないのか」という声だった。それまで聞き流していた音が、看板を読んだ人の耳には、違反の音として届くようになったのである。\n\n看板は、してほしくないことをする人に向けて立てられる。だが、それを律儀に読むのは、もともとそんなことをするつもりのない人たちだ。ベンチでくつろいでいた人が、一枚の看板によって見張り役に変わってしまう。__そこまでは考えていなかった__。\n\n一年後、看板は外した。代わりに、練習している人に声をかけ、林の向こうの広場なら家から離れていると教えて回った。電話はなくなりはしなかったが、看板を立てる前よりは少なくなった。今でも街で「禁止」の文字を見かけると、書かれている事柄よりも、その前を行く人たちの顔のほうが気になる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0063-1",
+				"stem": "看板を立てた後、電話が増えたのはなぜか。",
+				"choices": [
+					"どの楽器が禁止されているのか、練習する人にわからなかったから",
+					"気にならなかった音まで、違反として意識されるようになったから",
+					"禁止するほどの音ではないと考え、看板に反対する人が多かったから",
+					"看板の言葉に反発して、わざと楽器を練習する人が現れたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Sounds that people had let pass now reached them as violations. The number of people practising had gone down. That the sound was not bad enough to ban was the writer's own view, not that of the callers. The question about recorders comes from people asking whether others are breaking the rule, not from players who want to know what they may play.",
+					"ja": "聞き流していた音が、看板を読んだ人には「違反の音」として届くようになったと述べている。練習する人はむしろ減っていた。禁止するほどの音ではないというのは筆者自身の判断で、電話をかけた人の意見ではない。縦笛についての電話は、違反ではないかと問うもので、練習する人からの問い合わせではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0063-2",
+				"stem": "__そこまでは考えていなかった__とあるが、筆者は何を考えていなかったのか。",
+				"choices": [
+					"楽器を練習しない人に、看板が与える影響",
+					"看板のほかにも、練習を減らす方法があること",
+					"看板を立てることに、反対する住民の意見",
+					"看板を読んでも、練習をやめない人の気持ち"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "そこまで refers to what comes just before: people relaxing on a bench are turned into watchmen by the sign. These are people who never meant to play. Players who carry on, opposition to the sign and other ways of dealing with the problem are not what the sentence points to; the other way is described only later.",
+					"ja": "「そこまで」は直前の、もともと練習するつもりのない人が、看板によって見張り役に変わってしまうことを指す。練習を続ける人の気持ちや、看板に反対する意見については述べていない。声をかけて別の場所を教えるという方法は、この後の段落で述べられていることで、「そこまで」の指す内容ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0064",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "試験場でいちごの品種改良をしていると言うと、「いちばんおいしいのは何という品種ですか」と必ず聞かれる。答えはあるが、教えても店では見つからない。\n\nそれは十五年前、数千株の苗の中から選び出した一株だった。香りも甘みも群を抜いていたが、皮が薄く、少し強くつまんだだけで傷んでしまう。箱に詰めて運べば、店に並ぶ頃には半分が売り物にならない。会議では、ものの十分で落選が決まった。代わりに選ばれたのは、香りは平凡だが皮の丈夫な株で、今では県内の畑の多くを占めている。\n\n私は長い間、これを、味が輸送の都合に負けた話として語ってきた。ところが数年前、観光農園を開いた若い夫婦が、あの株を育てたいと言ってきた。客が畑で摘んで、その場で食べるのだから、皮の薄さは欠点にならない。それどころか、口の中でほどけるようだと評判になった。\n\nしてみると、あの株は劣っていたわけでも、不運だったわけでもない。トラックで半日揺られるという条件に合わなかっただけだ。「よい品種」と言うとき、私たちは、どう運び、どこで食べるのかという前提を、口に出さないまま置いている。あの十分間に私たちが選んでいたのは、__実は苗だけではなかった__のである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0064-1",
+				"stem": "__実は苗だけではなかった__とあるが、苗のほかに何を選んでいたのか。",
+				"choices": [
+					"落選した株を、将来どの農家に育ててもらうかということ",
+					"苗を選ぶ会議に、どのくらい時間をかけるかということ",
+					"いちごをどのように売り、どのように食べるかということ",
+					"いちごの味と丈夫さを、どうすれば両立できるかということ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sentence before says that a good variety always rests on an unspoken assumption about how the fruit is carried and where it is eaten. By choosing the tough plant they had chosen the way of selling by lorry and shop. Combining flavour and toughness was not discussed; one was chosen over the other. The young couple came years later by themselves, and ten minutes is only how quickly the matter was decided.",
+					"ja": "直前に、「よい品種」と言うときには、どう運び、どこで食べるのかという前提が置かれているとある。皮の丈夫な株を選ぶことは、遠くへ運んで店で売るという形を選ぶことでもあった。味と丈夫さを両立させる話は出てこない。落選した株を若い夫婦が育てたのは後のことで、会議で決めたのではない。「ものの十分」は、すぐに決まったことを表しているだけである。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0064-2",
+				"stem": "落選した株についての筆者の見方は、どのように変わったか。",
+				"choices": [
+					"輸送の犠牲になった例から、評価が条件次第で変わる例になった。",
+					"店で売るには惜しい株から、観光農園でしか育たない株になった。",
+					"会議で正しく評価されなかった株から、もともと質の劣っていた株になった。",
+					"味だけが優れた失敗作から、丈夫さも備えた優れた品種になった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For years the writer told it as a story of flavour losing to transport; seeing the plant succeed at the farm, the writer concludes that it was neither inferior nor unlucky and just did not fit one condition. The plant itself is still thin-skinned. That it was simply a poor plant is ruled out by 劣っていたわけでも, and the farm suits it because it is eaten on the spot, not because it grows nowhere else.",
+					"ja": "初めは「味が輸送の都合に負けた話」として語っていたが、観光農園での評判を見て、条件に合わなかっただけだと考えるようになった。株の皮が薄いことは変わっていないので、丈夫さが備わったのではない。「劣っていたわけでも」ないと述べており、もともと質が劣っていたと考えるようになったのでもない。観光農園に向くのはその場で食べるからで、ほかの所では育たないとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0065",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "南極の氷を深くまで掘って取り出すと、はるか昔の空気を調べることができる。降り積もった雪が氷に変わるとき、すき間の空気が泡となって閉じ込められるからだ。では、ある深さの氷が一万年前に降った雪だとわかれば、中の泡も一万年前の空気だと言えるだろうか。\n\nそうはいかない。雪は、上に積もる雪の重みで少しずつ固く締まっていくが、数十メートルから百メートルほどの深さになるまでは、粒の間のすき間が地表とつながっていて、空気が出入りできる。すき間がふさがった時には、周りの雪が降ってから、すでに長い年月がたっている。つまり、泡の中の空気は、それを包む氷よりも若いのだ。その差は、雪の多い場所では比較的小さいが、めったに降らない内陸では数千年に及ぶこともある。\n\nこれは小さな問題ではない。昔の気温は氷の成分から、二酸化炭素の量は泡から推定する。同じ深さにあるからといって両者をそのまま並べれば、どちらが先に変化したのかという、肝心の順序を見誤りかねない。\n\n氷の層は、古い順に積み重なった日記帳のように見える。だが実際には、同じページに、書かれた時期の違う二つの文章が並んでいるのだ。書かれていることにうそはなくても、それに気づかずに読めば、__正直な記録から、誤った歴史を読み取ってしまう__。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0065-1",
+				"stem": "泡の中の空気が、それを包む氷よりも若いのはなぜか。",
+				"choices": [
+					"雪がほとんど降らない場所では、氷ができるのに時間がかかるから",
+					"雪が積もった後も、すき間がふさがるまで空気が入れ替わるから",
+					"氷に閉じ込められた空気は、氷よりも成分が変わりやすいから",
+					"上に積もる雪の重みで、新しい空気が深い所へ押し込まれるから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Until the gaps close, at a depth of several tens of metres to about a hundred, they are open to the surface and air can move in and out, so the air sealed in is later than the snow around it. The weight of the snow above presses the snow together; it is not said to push new air down. Little snowfall makes the difference larger but is not why there is a difference. Nothing is said about the trapped air changing.",
+					"ja": "数十メートルから百メートルほどの深さになるまでは、すき間が地表とつながっていて空気が出入りする。そのため、閉じ込められた空気は、周りの雪が降った時よりも後の時代のものになる。雪の重みは雪を締まらせるもので、空気を押し込むとは述べていない。雪が少ないことは差を大きくする条件であって、差が生じる理由ではない。閉じ込められた後に空気の成分が変わるという話もない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0065-2",
+				"stem": "__正直な記録から、誤った歴史を読み取ってしまう__とは、例えばどのようなことか。",
+				"choices": [
+					"氷の層が積み重なった順序を読み違え、新しい層を古い時代のものと考えること",
+					"雪の少ない場所の氷を調べて、昔の気温を実際よりも低く見積もること",
+					"氷の成分が後から変わったことに気づかず、ずっと古い時代の空気だと思うこと",
+					"同じ深さの氷と泡を同じ時代のものと考え、変化の順序を取り違えること"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The third paragraph gives the case: temperature is estimated from the ice and carbon dioxide from the bubbles, and lining them up by depth can reverse which changed first. The layers do lie in order of age; the mix-up is between the ice and the bubbles within one layer. A place with little snow has a larger age gap, but nothing is said about temperatures coming out too low, and the ice is not said to change later; what is written in it is true.",
+					"ja": "第三段落にあるように、氷から推定した気温と泡から推定した二酸化炭素の量を、同じ深さだからと並べると、どちらが先に変化したのかを見誤ることを指す。層そのものは古い順に積み重なっており、読み違えるのは、同じ層の中にある氷と泡の年代の違いである。雪の少ない場所では年代の差が大きくなるが、気温を低く見積もるとは述べていない。「書かれていることにうそはなくても」とあるように、氷の成分が後から変わるという話もない。"
+				}
+			}
+		]
 	}
 ]

@@ -1801,5 +1801,123 @@
 			"en": "いつ誰が 彫ったとも 知れない 小さな石の仏が ひっそりと立っている: behind the teahouse on the pass stands a little stone Buddha that nobody can say when or by whom it was carved. 〜とも知れない after a question word means it is not known, and the whole describes 石の仏. The third part is 知れない.",
 			"ja": "「いつ誰が 彫ったとも 知れない 小さな石の仏が」の順になる。「疑問詞＋とも知れない」は、はっきりわからないという意味で、全体が「小さな石の仏」を修飾する。三番目は「知れない」。"
 		}
+	},
+	{
+		"id": "n1-sentence-order-0078",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "明治の農家の暮らしを ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ しまった。",
+		"choices": [
+			"虫に食われて",
+			"欠かせない日記が",
+			"知るうえで",
+			"読めなくなって"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "知るうえで 欠かせない日記が 虫に食われて 読めなくなって しまった: a diary that is indispensable for learning how farmers lived in the Meiji era has been eaten by insects and can no longer be read. 知るうえで takes 暮らしを and leads into 欠かせない, and being eaten comes before becoming unreadable. The second part is 欠かせない日記が.",
+			"ja": "「知るうえで 欠かせない日記が 虫に食われて 読めなくなって」の順になる。「暮らしを」は「知る」が受け、「知るうえで」は「欠かせない」に係る。虫に食われた結果として読めなくなるので、「虫に食われて」が先に来る。二番目は「欠かせない日記が」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-uede"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0079",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "料理を始めたばかりの私を見て、母は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 台所から出ていった。",
+		"choices": [
+			"言わんばかりの",
+			"顔をして",
+			"危なっかしくて見て",
+			"いられないと"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "危なっかしくて見て いられないと 言わんばかりの 顔をして 台所から出ていった: she left the kitchen with a look that all but said it was too dangerous to watch. 見て joins いられない (cannot bear to watch), と leads to 言わんばかりの (as if to say), and の needs the noun 顔. The third part is 言わんばかりの.",
+			"ja": "「危なっかしくて見て いられないと 言わんばかりの 顔をして」の順になる。「見て」は「いられない」に続き、「と」が「言わんばかり」につながる。「言わんばかりの」は「顔」を修飾する。「顔をして」が先に来ると、「言わんばかりの」の後に合う名詞がなくなってしまう。三番目は「言わんばかりの」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0080",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "兄が ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ カメラが、棚の奥で今も新品同様に光っている。",
+		"choices": [
+			"一度も使わなかった",
+			"初めての給料を",
+			"全部はたいて",
+			"買ったまま"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "初めての給料を 全部はたいて 買ったまま 一度も使わなかった カメラ: a camera my brother spent his whole first pay on and then never used. はたいて takes 給料を, 買ったまま (having bought it and left it at that) leads to 使わなかった, and 使わなかった describes カメラ. The second part is 全部はたいて.",
+			"ja": "「初めての給料を 全部はたいて 買ったまま 一度も使わなかった」の順になる。「はたく」は「給料を」を受け、「全部はたいて」が「買った」につながる。「買ったまま」は「使わなかった」に係り、「使わなかった」が「カメラ」を修飾する。二番目は「全部はたいて」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0081",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "友人が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ のは、気の小さい私には難しい。",
+		"choices": [
+			"なかなか返事をよこさない",
+			"決めつけずにいる",
+			"のを",
+			"嫌われたからだと"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			2,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "なかなか返事をよこさない のを 嫌われたからだと 決めつけずにいる のは難しい: it is hard for me not to decide that a friend is slow to reply because I am disliked. のを makes the first part the object of 決めつける, 〜からだと gives the reason one jumps to, and 決めつけずにいる is followed by のは. The third part is 嫌われたからだと.",
+			"ja": "「なかなか返事をよこさない のを 嫌われたからだと 決めつけずにいる」の順になる。「友人が」は「よこさない」の主語で、「のを」がその全体を受ける。「嫌われたからだと」は「決めつける」の内容を表し、「決めつけずにいる」が文の「のは」につながる。三番目は「嫌われたからだと」。"
+		}
+	},
+	{
+		"id": "n1-sentence-order-0082",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "古い校舎を残すかどうかの議論は、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 先へ進まない。",
+		"choices": [
+			"抜きにしては",
+			"という問題を",
+			"維持する費用を",
+			"誰が負担するのか"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "維持する費用を 誰が負担するのか という問題を 抜きにしては 先へ進まない: the debate gets nowhere if it leaves out the question of who is to pay for the upkeep. 負担する takes 費用を, という問題 sums up the question, and 抜きにしては takes 問題を. The third part is という問題を.",
+			"ja": "「維持する費用を 誰が負担するのか という問題を 抜きにしては」の順になる。「費用を」は「負担する」が受け、「誰が負担するのか」という疑問を「という問題」がまとめる。「抜きにしては」は「問題を」を受け、「先へ進まない」という打ち消しにつながる。三番目は「という問題を」。"
+		}
 	}
 ]

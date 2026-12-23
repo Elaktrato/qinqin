@@ -1738,5 +1738,121 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-short-text-0063",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "受け持ちのクラスの小テストで、三十人全員が満点を取った。教え方がよかったのだと、得意になって先輩の教師に話すと、先輩は少し考えてから、「それは__もったいないことをした__ね」と言った。百点を取った子が、百点分の力しかないのか、それともその倍の問題でも解けたのか、答案からは見分けがつかない。どこかでつまずいてくれれば、次に何を教えればよいかも決まるのに、その手がかりもない。並んだ満点が示していたのは、生徒の力の大きさではなく、私が作った物差しの短さだったのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0063-1",
+				"stem": "__もったいないことをした__とあるが、先輩はなぜそう言ったのか。",
+				"choices": [
+					"つまずいている生徒がいるのに、見落としてしまったから",
+					"すでにわかっている内容を教えて、時間を無駄にしたから",
+					"生徒の力がどこまで及ぶのかを知る機会を逃したから",
+					"満点に満足して、生徒が努力しなくなるおそれがあるから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "If everyone gets full marks, the test cannot show how far each pupil could have gone or what to teach next; the ruler was too short. Pupils becoming lazy is not mentioned. Nobody stumbled in this test, and that is exactly what gives no clue. The writer regrets the way the test was made, not having taught something already known.",
+					"ja": "全員が満点では、一人一人がどこまで解けるのかも、次に何を教えればよいのかもわからない。「物差しの短さ」とは、テストが力の限界まで測れなかったことを指す。生徒が努力しなくなるとは述べていない。つまずいた生徒を見落としたのではなく、誰もつまずかなかったために手がかりがないのである。問題にしているのはテストの作り方で、教える時間を無駄にしたことではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0064",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "熱い物を食べたり飲んだりするのが苦手なことを「猫舌」という。ぴったり当たる一語のない言語も多いそうだが、だから訳せないというわけではない。少し長くなるだけで、説明すれば通じる。留学生の友人も、すぐにわかってくれた。面白かったのは、その後である。熱い汁物が出ると、友人は「猫舌なので」と言って、ゆっくり冷ますようになった。以前は、口に合わないのかと心配されるのが嫌で、無理をして飲んでいたのだという。くどくどとわけを述べなくても、一語で言えば、相手も「ああ」とうなずいて終わる。名前は、説明の手間だけでなく、遠慮まで省いてくれるらしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0064-1",
+				"stem": "筆者によると、友人にとって「猫舌」という一語を知ったことには、どのような意味があったか。",
+				"choices": [
+					"自分の国の言葉では説明できないことが、説明できるようになった。",
+					"苦手なことを、我慢して克服しようと思うようになった。",
+					"自分が熱い物を苦手としていることに、初めて気づいた。",
+					"苦手なことを、気兼ねせずに人に伝えられるようになった。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The friend used to force down hot soup so as not to worry anyone; now 猫舌なので is enough, and the word saves 遠慮 (holding back) as well as explanation. Putting up with hot soup is what the friend did before, not something the word brought about. The friend already knew that hot food was a problem. The writer says that the idea can be explained in other languages too; it just takes a few more words.",
+					"ja": "友人は、以前は心配されるのが嫌で無理をして飲んでいたが、今は「猫舌なので」と一言言って冷ましている。名前が「遠慮まで省いてくれる」とは、気兼ねなく言えるようになったということである。我慢していたのは言葉を知る前のことで、克服しようとしているのでもない。無理をして飲んでいたのだから、苦手なことは前から自分でわかっていた。ほかの言語でも、少し長くなるだけで説明すれば通じると述べているので、説明できなかったことができるようになったのでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0065",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "料理店で働き始めた頃、汁の味見を任された。一さじ口に含み、ちょうどいいと思ったところで塩を加えるのをやめると、料理長は首を振った。「今のは、一さじがちょうどいい味だ。客は一杯飲むんだぞ」。そこで、薄いと感じるくらいで止め、客に出すのと同じ量を飲んでみた。初めは頼りなかった味が、飲み終える頃には過不足なく感じられる。逆に、さっきの味を一杯飲むと、しまいには舌が疲れた。それ以来、人の書いた文章や知り合ったばかりの人について、すぐに何か言いたくなると、私はあの汁を思い出すことにしている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0065-1",
+				"stem": "筆者は、汁の味見の経験からどのようなことを学んだか。",
+				"choices": [
+					"第一印象をよくするためには、初めから強い個性を出したほうがよい。",
+					"わずかに触れただけの印象で、全体の良しあしを決めてはいけない。",
+					"物足りないと感じても、相手のために我慢することが必要だ。",
+					"自分がよいと思うものが、ほかの人にも好まれるとは限らない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "One spoonful and a whole bowl give different judgements, and the writer applies this to texts and to people just met. A strong taste that pleases at once becomes tiring, so a strong first impression is not advised. The head cook contrasts one spoonful with one bowl, not the writer's taste with the customers'. The weak taste turned out right in the end, so it was not something to put up with.",
+					"ja": "一さじで感じる味と一杯飲んだときの味は違い、筆者はそれを、文章や知り合ったばかりの人への評価にも当てはめている。初めにちょうどよいと感じた味では、一杯飲むうちに舌が疲れてしまったので、初めから強く出すのがよいとは言えない。料理長が比べたのは一さじと一杯であり、筆者の好みと客の好みではない。薄い味は最後にはちょうどよく感じられたのであって、我慢するという話ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0066",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ゆうなぎ水族館　臨時休館のお知らせ\n\n設備の故障のため、11月10日（火）から13日（金）まで休館いたします。この間の日付の入館券をお持ちの方は、次のいずれかをお選びください。\n\n1　払い戻し：11月30日（月）までに、購入された売り場でお手続きください。インターネットで購入された方には自動的に返金しますので、手続きは不要です。\n2　別の日の入館：12月25日（金）までのお好きな日に入館できます。ご連絡は不要ですが、インターネットで購入された方は、返金を止めるため、11月14日（土）までに専用ページからお申し込みください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0066-1",
+				"stem": "インターネットで11月12日の入館券を買った人が、別の日に入館したい場合、どうすればよいか。",
+				"choices": [
+					"11月14日までに、専用ページから申し込む。",
+					"11月14日までに、水族館に電話で連絡する。",
+					"11月30日までに、券を買った売り場で手続きをする。",
+					"手続きをせずに、12月25日までに券を持って行く。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "People who bought online get their money back automatically, so to use the ticket on another day they have to stop the refund through the special page by 14 November. Coming without any procedure is possible for tickets bought elsewhere. Going to the ticket office by 30 November is how other buyers get a refund, and contact by phone is not mentioned.",
+					"ja": "インターネットで買った人には自動的に返金されるため、別の日に入館するには、11月14日までに専用ページから申し込んで返金を止める必要がある。連絡せずに券を持って行けばよいのは、売り場で買った人の場合である。11月30日までに売り場で行うのは、払い戻しの手続きである。電話で連絡する方法は書かれていない。"
+				}
+			}
+		]
 	}
 ]

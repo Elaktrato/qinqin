@@ -2068,5 +2068,143 @@
 				"reading": "みあわせる"
 			}
 		}
+	},
+	{
+		"id": "n1-usage-0093",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "名乗る",
+		"choices": [
+			"司会者は、手を挙げた人の中から、いちばん後ろの女性を名乗って発言を求めた。",
+			"財布の持ち主だと名乗る人が二人も現れ、中身を尋ねて確かめることになった。",
+			"何でもよく知っている祖父は、近所の子どもたちから「博士」と名乗られている。",
+			"生まれた子猫が真っ白だったので、家族で相談して「ゆき」と名乗った。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "名乗る: to give one's own name, or to declare oneself to be someone (持ち主だと名乗る). Giving a name to a kitten is 名付ける, picking someone out to speak is 指名する, and what other people call one is 呼ばれる.",
+			"ja": "「名乗る」は、自分の名前や身分を自分から相手に告げること。子猫に名前を付けるのは「名付ける」、発言する人を選ぶのは「指名する」、周りの人が祖父をそう言うのは「呼ばれている」が適切である。いずれも、自分のことを自分で告げているのではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "名乗る",
+				"reading": "なのる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0094",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "手ごろ",
+		"choices": [
+			"この説明書は手ごろに書かれているので、初めての人でも迷わず組み立てられる。",
+			"この鍋は、一人分の煮物を作るのに手ごろな大きさだ。",
+			"明日の試験は手ごろに考えず、しっかり準備をしておいたほうがいい。",
+			"新しい部長は手ごろな人柄で、若い社員とも気軽に冗談を言い合っている。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "手ごろな: just right in size, price or level for one's purpose and means. A manual that is easy to follow is わかりやすく書かれている, an approachable person is 気さくな, and taking an exam too lightly is 軽く考える or 甘く見る.",
+			"ja": "「手ごろ」は、大きさや値段、程度などが、自分の使い道や条件にちょうど合っていること。説明書がすぐ理解できるのは「わかりやすく」、人柄に親しみやすさがあるのは「気さくな」、試験を大したことはないと思うのは「軽く考える・甘く見る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "手ごろ",
+				"reading": "てごろ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0095",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "不服",
+		"choices": [
+			"補欠に回されたのが不服らしく、彼は練習が終わると、誰とも口をきかずに帰った。",
+			"一人暮らしの娘が高い熱を出したと聞き、母は不服で眠れない夜を過ごした。",
+			"昨夜食べ過ぎたせいか、朝から胃のあたりが不服で食欲がない。",
+			"このアパートは駅からもスーパーからも遠く、車のない人には不服だ。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "不服: unwilling to accept a decision or treatment, dissatisfied with it. A mother worried about her daughter is 不安 or 心配, a flat far from everything is 不便, and a stomach that does not feel right is 不快 or もたれている.",
+			"ja": "「不服」は、決定や扱いに納得できず、不満に思うこと。娘の病気を案じて眠れない母の気持ちは「不安・心配」、駅や店から遠い住まいは「不便」、胃の具合がよくないのは「不快・もたれている」と言う。いずれも、決められたことに納得していないのではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "不服",
+				"reading": "ふふく"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0096",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "かばう",
+		"choices": [
+			"旅行の間、隣の家の人が毎日えさをやり、うちの犬をかばってくれた。",
+			"今月の赤字をかばうために、貯金を少し下ろさなければならなかった。",
+			"ひねった足首をかばって歩いていたら、今度は反対側の膝が痛くなってきた。",
+			"割ってしまった花瓶を親に見つからないように、押し入れの奥にかばった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "かばう: to protect someone or something weak from harm or blame; 足をかばって歩く is to walk so as not to put weight on a hurt leg. Putting a broken vase out of sight is 隠す, looking after a dog is 世話をする, and making up a shortfall is 補う or 埋める.",
+			"ja": "「かばう」は、弱いものや責められている人を、害や非難から守ること。痛めた足に負担がかからないようにすることも「足をかばう」と言う。花瓶を見つからない所に置くのは「隠す」、犬にえさをやるのは「世話をする」、赤字の分を貯金で満たすのは「補う・埋める」が適切である。"
+		},
+		"tests": {
+			"word": {
+				"form": "かばう",
+				"reading": "かばう"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0097",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "取り次ぐ",
+		"choices": [
+			"東京駅で新幹線に取り次げば、夕方までには実家に着くはずだ。",
+			"来月で退職する先輩から仕事を取り次ぎ、四月からは私がこの地区を担当する。",
+			"停電になったが、すぐに非常用の電源に取り次いだので、機械は止まらずに済んだ。",
+			"弟子になりたいという若者が訪ねてきたが、玄関に出た男は、師匠に取り次ぎもせずに追い返した。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "取り次ぐ: to stand between two people and pass on a visit, a call or a message. Taking over a colleague's work is 引き継ぐ, changing trains is 乗り継ぐ, and changing over to an emergency power supply is 切り替える.",
+			"ja": "「取り次ぐ」は、二人の間に立って、一方の用件や来客、電話などを他方に伝えること。先輩の仕事を受けて続けるのは「引き継ぐ」、別の列車に移って先へ進むのは「乗り継ぐ」、電源をほかのものに変えるのは「切り替える」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "取り次ぐ",
+				"reading": "とりつぐ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0098",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "心構え",
+		"choices": [
+			"この辺りは夜になると冷えるので、上着の心構えをしておいてください。",
+			"傘を忘れた私に、店の人が一本貸してくれた。その温かい心構えがうれしかった。",
+			"途中で何度も歩きそうになったが、弟に負けたくないという心構えだけで完走した。",
+			"父の病状は医師から聞かされていたので、別れの心構えだけはしてきたつもりだった。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "心構え: being mentally prepared for something to come. Not wanting to lose to a brother is 意地 or 気持ち, a shop's kindness is 心遣い, and getting a jacket ready is 用意.",
+			"ja": "「心構え」は、これから起こることや行うことに対する、心の準備のこと。弟に負けたくないという思いは「意地・気持ち」、傘を貸してくれた親切は「心遣い」、上着をあらかじめそろえておくのは「用意」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "心構え",
+				"reading": "こころがまえ"
+			}
+		}
 	}
 ]

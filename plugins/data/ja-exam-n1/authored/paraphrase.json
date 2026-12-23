@@ -2068,5 +2068,143 @@
 				"reading": "すべ"
 			}
 		}
+	},
+	{
+		"id": "n1-paraphrase-0093",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "監督は、次の作品の舞台が海外になることを__ほのめかした__。",
+		"choices": [
+			"うっかり漏らした",
+			"はっきりと認めた",
+			"事前に約束した",
+			"それとなく示した"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ほのめかす: to hint at something on purpose, without saying it outright, so それとなく示した. はっきりと認めた is admitting it openly, うっかり漏らした is letting it slip by mistake, and 事前に約束した is promising it in advance. Letting it slip also gives something away, but not on purpose.",
+			"ja": "「ほのめかす」は、はっきり言わずに、それとなくわかるように示すこと。「はっきりと認めた」は明言したことになり、反対の意味になる。「うっかり漏らした」も相手に知られる点は似ているが、言うつもりのないことを不注意で言ってしまうことで、意図して示すのとは違う。「事前に約束した」は、そうすると前もって請け合うことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "ほのめかす",
+				"reading": "ほのめかす"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0094",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "潮の引いた砂浜には、水鳥の__おびただしい__足跡が残っていた。",
+		"choices": [
+			"付いたばかりの",
+			"見たことのない",
+			"数えきれないほどの",
+			"今にも消えそうな"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "おびただしい: an enormous number or amount, so 数えきれないほどの. 今にも消えそうな is faint, 付いたばかりの fresh, and 見たことのない unfamiliar; all can describe footprints, but none is about how many there are.",
+			"ja": "「おびただしい」は、数や量が非常に多いことで、「数えきれないほどの」が最も近い。「今にも消えそうな」は薄れていること、「付いたばかりの」は新しいこと、「見たことのない」は珍しいことを表す。どれも足跡の様子として文には入るが、数の多さは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "おびただしい",
+				"reading": "おびただしい"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0095",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "眼鏡の度を合わせ直したら、夜の運転が__格段に__楽になった。",
+		"choices": [
+			"以前とは比べものにならないほど",
+			"多少なりとも",
+			"日を追うごとに",
+			"思っていたとおりに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "格段に: by a very large margin, so 以前とは比べものにならないほど. 思っていたとおりに is as expected, 多少なりとも is at least a little, and 日を追うごとに is more and more each day; none says that the difference is great.",
+			"ja": "「格段に」は、程度の差が非常に大きいことで、「以前とは比べものにならないほど」と言い換えられる。「思っていたとおりに」は予想と同じであること、「多少なりとも」は少しではあってもということ、「日を追うごとに」は日がたつにつれて進むことを表し、差の大きさは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "格段",
+				"reading": "かくだん"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0096",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "同じ染料でも、水の温度によって__仕上がり__がずいぶん違ってくる。",
+		"choices": [
+			"必要な量",
+			"手間",
+			"出来具合",
+			"値打ち"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "仕上がり: how something has turned out once finished, so 出来具合. 手間 is the time and trouble it takes, 必要な量 is the amount needed, and 値打ち is worth; all might vary, but none means the state of the finished work.",
+			"ja": "「仕上がり」は、完成したものの状態のことで、「出来具合」に当たる。「手間」は作業にかかる時間や労力、「必要な量」は使う分量、「値打ち」は物の価値のことで、温度によって変わると言うことはできても、染め上がったものの状態という意味にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "仕上がり",
+				"reading": "しあがり"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0097",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "若い農家が増えた__要因__を知ろうと、村は農家を一軒ずつ訪ねて話を聞いた。",
+		"choices": [
+			"詳しい経過",
+			"正確な時期",
+			"実際の効果",
+			"主な原因"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "要因: a main cause, one of the things that brought something about, so 主な原因. 実際の効果 is what came of it, 詳しい経過 how it went step by step, and 正確な時期 exactly when; one could ask about any of these, but they do not say what caused the increase.",
+			"ja": "「要因」は、物事を引き起こした主な原因のこと。「実際の効果」は増えたことで何が得られたか、「詳しい経過」はどのように増えていったか、「正確な時期」はいつ増えたかということで、どれも農家に尋ねることはできるが、増加をもたらした事情という意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "要因",
+				"reading": "よういん"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0098",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "腕を上げても突っ張らないように、袖に__ゆとり__を持たせて仕立ててもらった。",
+		"choices": [
+			"十分な幅",
+			"適度な弾力",
+			"程よい厚み",
+			"自然な丸み"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ゆとり: spare room, not being tight; for a sleeve this means 十分な幅, enough width. 適度な弾力 is a suitable amount of stretch, 程よい厚み the right thickness, and 自然な丸み a natural roundness. Elastic cloth would also make the arms easy to move, but ゆとり is about the size being generous, not about the cloth stretching.",
+			"ja": "「ゆとり」は、ぎりぎりではなく余りがあることで、ここでは袖をきつくならない「十分な幅」にしてもらったことを表す。「適度な弾力」は布がほどよく伸び縮みすることで、腕は動かしやすくなるが、寸法の余りを表すのではない。「程よい厚み」は布などの厚さがちょうどよいこと、「自然な丸み」は形に無理のない丸さがあることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "ゆとり",
+				"reading": "ゆとり"
+			}
+		}
 	}
 ]

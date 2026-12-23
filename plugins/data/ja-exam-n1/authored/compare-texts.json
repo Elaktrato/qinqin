@@ -733,5 +733,54 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-compare-texts-0017",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私の町内会では、敬老の日に七十五歳以上の人を集会所に招き、食事と子どもたちの歌で祝ってきた。だが、対象となる人は年々増えているのに、顔を出すのはいつも同じ十数人である。体が思うように動かず来られない人もいれば、年寄り扱いは御免だと断る人もいる。そこで昨年は会を開かず、希望を聞いたうえで、中学生が一軒ずつ訪ねて話を聞くことにした。訪問を断った人もいたが、町の昔の様子を二時間も語ってくれた人もいた。年齢だけで一まとめにして祝うより、一人の相手と向き合うほうが、敬う気持ちはずっとよく伝わると思う。手間はかかるが、今年も続けるつもりだ。"
+				},
+				{
+					"label": "B",
+					"text": "七十五になった。敬老の日が近づくと、市からは記念品の引換券が、孫からは花が届く。ありがたいとは思うが、どうも落ち着かない。昨日まで何とも言われなかった人間が、誕生日を一つ越えただけで、急に敬われる側に回るのである。私は今も週に三日、自転車の修理を引き受けている。「おかげで助かりました」と言われるほうが、年に一度の花よりよほどうれしい。同い年でも、できることや望むことは人によって違う。それを年で区切り、同じ品を配って済ませるのでは、祝われた気がしない。いっそ敬老の日は、私たちの腕を借りに来る日にしてはどうか。頼まれれば、喜んで道具を持って出かけていく。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0017-1",
+				"stem": "AとBの認識で共通していることは何か。",
+				"choices": [
+					"高齢者の数が増えたので、祝いの規模を小さくするべきだ。",
+					"高齢者は、若い世代と話をする機会を増やしたいと望んでいる。",
+					"高齢者の多くは、敬老の日に祝われることを嫌がっている。",
+					"高齢者を年齢だけでひとくくりにして祝うのは、好ましくない。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A says that meeting one person is better than celebrating people lumped together by age; B says that drawing a line by age and handing everyone the same gift does not feel like being honoured. Growing numbers appear only in A, and not as a reason for a smaller celebration. Talking with the young is A's plan, not a wish that both report. A mentions some who decline and B is thankful but uneasy; neither says that most dislike being honoured.",
+					"ja": "Aは「年齢だけで一まとめにして祝うより」一人と向き合うほうがよいと述べ、Bは年で区切って同じ品を配るのでは祝われた気がしないと述べている。対象者の増加に触れているのはAだけで、規模を小さくする理由にもしていない。若い世代と話すことはAの取り組みで、Bはそのような希望を述べていない。Aには断る人もいるとあるだけで、Bも「ありがたいとは思う」と述べており、多くの人が嫌がっているとはどちらも言っていない。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0017-2",
+				"stem": "敬老の日の過ごし方として、AとBはそれぞれどのようなことを勧めているか。",
+				"choices": [
+					"Aは高齢者に町の歴史を教わること、Bは働く高齢者を休ませることを勧めている。",
+					"Aは来られない人のために会を改めること、Bは家族だけで祝うことを勧めている。",
+					"Aは一人一人を訪ねて話を聞くこと、Bは高齢者の力を借りることを勧めている。",
+					"Aは中学生と一緒に歌や食事を楽しむこと、Bは役に立つ品を贈ることを勧めている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A replaced the gathering with home visits by pupils who listen to one person at a time, and B suggests a day for people to come and borrow the skills of the old. A gave up the gathering instead of changing it, and the songs and meals belonged to it. B would rather be thanked for work done than get flowers or goods, and offers to go out and work, not to rest. The history of the town is what one person happened to talk about.",
+					"ja": "Aは会を開く代わりに中学生が一軒ずつ訪ねて話を聞くことを、Bは「私たちの腕を借りに来る日」にすることを勧めている。Aは会を改めたのではなく、開かないことにしたのであり、歌や食事はその会で行っていたことである。Bは花や品物よりも感謝されるほうがうれしいと述べており、家族で祝うことや品を贈ることは勧めていない。町の昔の話は、訪問した相手の一人が語った内容である。Bは休むのではなく、頼まれれば出かけると言っている。"
+				}
+			}
+		]
 	}
 ]

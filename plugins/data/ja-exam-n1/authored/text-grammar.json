@@ -1108,5 +1108,79 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-text-grammar-0017",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある会社員が書いた文章である。\n\n一人暮らしを始めるとき、母が古い裁縫箱を持たせてくれた。ふたを開けると、針や糸のほかに、ボタンがぎっしり詰まった缶が入っていた。着られなくなった服を捨てる前に、母が外しておいたものだ。大きさも色もばらばらで、こんな半端なものが何の役に立つのかと思った。[1]、私は箱を押し入れにしまい込み、三年の間、一度も開けることがなかった。\n\nある冬の朝、出がけに、コートのボタンが一つなくなっていることに気づいた。それも胸元の、最も目立つ場所である。缶の中身を机に広げてみたが、似たものはあっても、[2]。困って電話をかけると、母はこともなげに言った。「いちばん下のボタンを外して、胸に付けなさい。下には似たのを付けておけばいいの。そんなところ、誰も見ないんだから」。\n\n言われたとおりにすると、確かに、自分でも忘れてしまうほど目立たない。感心しながら鏡をのぞいているうちに、ふと、母がよく着ていた紺の上着を思い出した。幼い私の目の高さには、いつもその上着のいちばん下のボタンがあった。それだけがほかと少し色が違うのを、私は長い間、そういう飾りなのだと[3]。\n\n誰も見ない、と母は言った。だが、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0017-1",
+				"stem": "[1]",
+				"choices": [
+					"そう思ったきり",
+					"そう思ったにもかかわらず",
+					"そう思ったかわりに",
+					"そう思うまでもなく"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "そう思ったきり: having thought so once, with nothing after it; the writer put the box away and never opened it. そう思うまでもなく (without even needing to think so) clashes with the sentence before, where the writer did think so. そう思ったにもかかわらず (although I thought so) needs a result one would not expect, and そう思ったかわりに (in return for thinking so) needs something that makes up for it. Putting away a useless-looking box is just what one would expect.",
+					"ja": "「そう思ったきり」は、そう思ったのを最後に、その後は何もしないままだという意味で、三年間開けなかったことにつながる。「そう思うまでもなく」は、思う必要もないほど明らかだという意味で、実際にそう思ったという直前の内容と合わない。「そう思ったにもかかわらず」の後には予想に反する結果が来るはずだが、役に立たないと思った箱をしまい込むのは自然な成り行きである。「そう思ったかわりに」は、代わりになる別の事柄を必要とする。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0017-2",
+				"stem": "[2]",
+				"choices": [
+					"同じものがないとも限らない",
+					"同じものがあるはずもない",
+					"同じものがないはずもない",
+					"同じものがあるに越したことはない"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The buttons were all different, so of course none was identical: あるはずもない. ないはずもない (there surely must be one) and ないとも限らない (there might be one) both suggest one could be found, which clashes with 似たものはあっても and with 困って. あるに越したことはない (it would be best to have one) is true but does not say what the search showed.",
+					"ja": "ばらばらのボタンを集めた缶なので、似たものはあっても、同じものは当然見つからない。だから困って電話をかけたのである。「ないはずもない」はきっとあるという意味、「ないとも限らない」はあるかもしれないという意味で、「似たものはあっても」や「困って」とつながらない。「あるに越したことはない」は、あるのがいちばんよいという一般的な判断で、探した結果を述べる文にならない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0017-3",
+				"stem": "[3]",
+				"choices": [
+					"思い込まれていたのだった",
+					"思い込ませていたのだった",
+					"思い込んでいたのだった",
+					"思い込んでくれたのだった"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is 私は: the writer, as a child, had wrongly believed that it was a decoration, so 思い込んでいたのだった. 思い込ませていた would mean that the writer led someone else to believe it, 思い込まれていた that someone believed it to the writer's cost, and 思い込んでくれた is used for a favour done by another person.",
+					"ja": "主語は「私は」で、色の違うボタンを飾りだと誤って信じていたのは幼い筆者自身である。「思い込ませていた」では、筆者がほかの人にそう信じさせたことになる。「思い込まれていた」では、筆者のほうが誰かに誤解されていたことになる。「思い込んでくれた」は、ほかの人が筆者のためにした行為を述べる言い方で、「私は」とは合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0017-4",
+				"stem": "[4]",
+				"choices": [
+					"あの頃の私は、代わりのボタンだと見抜いていたのである",
+					"私のコートのボタンには、誰もが気づいたのである",
+					"母自身は、人の目を気にしてばかりいたのである",
+					"いちばん近くにいた私は、ちゃんと見ていたのである"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "だが turns against 誰も見ない: the child standing at the height of that button had been looking at it. The child took it for a decoration, so 見抜いていた is wrong. The mother says lightly that nobody looks, which is not worrying about people's eyes, and the writer's own repair is said to be hard to notice.",
+					"ja": "「だが」で母の「誰も見ない」という言葉を受け、実際には、幼い筆者の目の高さにそのボタンがあり、見ていたのだと結ぶ。当時は「飾りなのだ」と思っていたので、代わりのボタンだと見抜いていたのではない。母は「誰も見ない」とこともなげに言っており、人の目を気にしてばかりいたとは言えない。筆者のコートについては、自分でも忘れるほど目立たないと述べている。"
+				}
+			}
+		]
 	}
 ]

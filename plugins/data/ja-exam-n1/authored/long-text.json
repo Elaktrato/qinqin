@@ -883,5 +883,64 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n1-long-text-0017",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、地図の製作を仕事とする人が書いた文章である。\n\nただ正確なだけの地図ほど使いにくいものはない。地図を作る仕事に就いて、最初に教わったことの一つである。\n\n例えば、幅六メートルの道を二万五千分の一に縮めると、線の太さは四分の一ミリにも満たない。これでは見づらいので、実際よりずっと太く描く。すると道沿いの家が線の下に隠れてしまうため、家のほうを少し外へずらす。位置を偽ってでも、道のどちら側に家があるのかという関係を守るのだ。細かな曲がりはならし、込み入った路地は省く。__うそをつかなければ、本当のことが伝わらない__。新人の頃の私は、この逆説がすっかり気に入り、一目でわかるように仕上げるのが腕の見せどころだと考えていた。\n\nその自信が揺らいだのは、ある山村の防災地図を手がけたときである。避難所までの道が一目でわかるようにという依頼だった。私は車の通れない細い道をすべて消し、避難所へ続く道だけを太い線で残した。われながらよい出来だった。\n\nところが、住民への説明会で、集落の外れに住む老人が、長いこと地図を眺めてからつぶやいた。「うちから下りる道が、ないね」。尾根伝いに、人一人がやっと通れる道があるのだという。車道は大雨のたびに崩れるので、その家では昔からそちらを使っていた。細い道は省いたのだと私が説明しかけたとき、隣にいた若い消防団員が顔を上げた。「私もこの地図を見て、あの家へは車道しかないものと思っていました」。私は__言葉に詰まった__。\n\n地図の空白は何も語らない。そこに何もないのか、あるのに省いたのか、それとも調べていないのか。作った者には区別がつくが、見る者にはつかない。しかも、見やすい地図であればあるほど、人は空白を疑わなくなる。私が消したのは、紙の上の一本の線だけではなかったのだ。\n\nだからといって、何もかも描き込めばよいというものではない。線で埋まった地図は、急いで逃げる人の役には立たない。省くことはやめられないし、やめるべきでもない。私が改めたのは、省いた後の仕事である。今は、刷る前の地図を持って現地を歩く。描いたものが合っているかどうかを確かめるだけでなく、地図に頼ったために見落としそうになるものを探すのだ。そして地図の隅に、どのような道を省いたかを必ず書き添える。見栄えは少し悪くなるが、その一行があれば、見る人は空白の前で立ち止まり、土地の人に尋ねてみようと思うかもしれない。\n\nあの尾根の道は、細い点線で載せることにした。長さにして二センチに満たない線である。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0017-1",
+				"stem": "__うそをつかなければ、本当のことが伝わらない__とは、どういうことか。",
+				"choices": [
+					"実際の寸法に忠実に描くことで、かえって読む人の信用を失ってしまう。",
+					"位置や太さを実際とは変えることで、物と物との関係が正しく伝わる。",
+					"細かな部分を省いて描くことで、製作者の考えが伝わりやすくなる。",
+					"目立つように大げさに描くことで、大切な場所に注意を向けられる。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The road is drawn too thick and the house moved, so that one can still tell on which side of the road the house stands. The thick line is there so that the road can be seen at all, not to draw attention to an important place. What gets across is the facts on the ground, not the mapmaker's ideas, and an exact map is called hard to use, not untrustworthy.",
+					"ja": "道を太く描き、家をずらすのは、「道のどちら側に家があるのかという関係を守る」ためである。道を太くするのは見づらさを避けるためで、大切な場所を目立たせるためではない。伝えようとしているのは土地の実際の様子であって、製作者の考えではない。忠実に描いた地図については「使いにくい」と述べているだけで、信用を失うとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0017-2",
+				"stem": "筆者が__言葉に詰まった__のはなぜか。",
+				"choices": [
+					"道を省いたことが見る人に伝わらず、道がないと受け取られていたから",
+					"見やすさを優先してほしいという依頼と、住民の希望が食い違っていたから",
+					"若い消防団員が、地元の道をよく知らないことにあきれてしまったから",
+					"老人の家へ通じる道があることを、作る前の調査で見落としていたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The young volunteer firefighter had taken the missing path to mean that there was none. The writer was just explaining that narrow paths had been left out on purpose, so it had not been overlooked. The next paragraph blames the blank on the map, not the volunteer's ignorance. The request was for an easy-to-read map, but the shock comes from how the map was read, not from being caught between two wishes.",
+					"ja": "消防団員は、地図に道がないのを見て、実際に車道しかないのだと思っていた。省いたことは作った者にしかわからないと気づかされたのである。筆者は「細い道は省いたのだ」と説明しようとしており、調査で見落としたのではない。次の段落で問題にしているのは地図の空白であって、消防団員の知識ではない。依頼と住民の希望との間で困ったという話でもない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0017-3",
+				"stem": "地図の省略について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"何を省くかの判断は、製作者ではなく土地の人に任せるべきだ。",
+					"安全に関わる地図に限っては、細い道も省かずにすべて描き込むべきだ。",
+					"省略は必要だが、省いたものがあることを見る人に気づかせるべきだ。",
+					"見る人が迷わないように、省いたことは知らせないほうがよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer keeps leaving things out but now adds a line saying what kind of roads were omitted, so that people stop at a blank and ask. Drawing everything is rejected, as such a map is no use to someone fleeing. Local people are to be asked by the users of the map; the writer does not hand the decision over to them. Not telling readers is what caused the trouble.",
+					"ja": "省くことはやめるべきでもないとしたうえで、どのような道を省いたかを書き添え、空白の前で立ち止まってもらおうとしている。すべて描き込んだ地図は、急いで逃げる人の役に立たないと述べている。土地の人に尋ねるのは地図を見る人で、省く判断を任せるとは述べていない。省いたことを知らせないのは、問題を起こした以前のやり方である。"
+				}
+			}
+		]
 	}
 ]
