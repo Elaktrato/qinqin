@@ -180,6 +180,7 @@
   {"i":6081,"t":["time","routine"],"n":"the tables give actions"},
   {"i":6083,"t":["time","routine"],"n":"the tables give actions"},
   {"i":6084,"t":["time","routine"],"n":"the tables give actions"},
+  {"i":6085,"t":["people","law"],"n":"the tables give people"},
   {"i":6088,"t":["food","plants"],"n":"the tables give plants"},
   {"i":6090,"t":["work","time"]},
   {"i":6091,"t":["work","time"],"n":"the tables give money, business"},

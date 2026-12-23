@@ -199,6 +199,7 @@
   {"i":11516,"t":["home"]},
   {"i":11517,"t":["time","sports"]},
   {"i":11521,"t":["society","geography"]},
+  {"i":11530,"t":["sports","law"],"n":"the tables give school"},
   {"i":11546,"t":["travel"]},
   {"i":11548,"t":["calendar","work"]},
   {"i":11549,"t":["routine","hobbies"],"n":"the tables give hobbies"},

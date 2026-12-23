@@ -164,7 +164,7 @@
   {"i":771,"t":["character","clothing"],"n":"the tables give clothing"},
   {"i":772,"t":["character","qualities"],"n":"the tables give qualities"},
   {"i":774,"t":["clothing","actions"],"n":"the tables give body"},
-  {"i":776,"t":["communication","language"],"n":"the tables give routine"},
+  {"i":776,"t":["communication","language"],"n":"the tables give actions"},
   {"i":777,"t":["communication","technology"],"n":"the tables give communication"},
   {"i":778,"t":["communication","technology"],"n":"the tables give communication"},
   {"i":780,"t":["calendar","function"],"n":"the tables give function"},

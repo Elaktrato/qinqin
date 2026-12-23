@@ -174,7 +174,7 @@
   {"i":9342,"t":["money"],"n":"the tables give money, business"},
   {"i":9344,"t":["money","people"],"n":"the tables give business, work"},
   {"i":9345,"t":["money"],"n":"the tables give money, business"},
-  {"i":9361,"t":["hobbies","movement"],"n":"the tables give routine"},
+  {"i":9361,"t":["hobbies","movement"],"n":"the tables give actions"},
   {"i":9362,"t":["thinking"]},
   {"i":9365,"t":["movement"],"n":"the tables give sports"},
   {"i":9366,"t":["money"],"n":"the tables give money, business"},

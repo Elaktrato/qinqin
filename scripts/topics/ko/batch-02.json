@@ -165,7 +165,7 @@
   {"i":163,"t":["numbers","money"],"n":"the tables give thinking"},
   {"i":166,"t":["time"]},
   {"i":167,"t":["time","actions"],"n":"the tables give actions"},
-  {"i":168,"t":["function"],"n":"the tables give routine"},
+  {"i":168,"t":["function"],"n":"the tables give actions"},
   {"i":169,"t":["function"]},
   {"i":171,"t":["money"]},
   {"i":180,"t":["thinking","shopping"],"n":"the tables give actions"},

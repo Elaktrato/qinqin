@@ -159,7 +159,7 @@
  "suggest": [
   {"i":1201,"t":["festivals","money"],"n":"the tables give culture"},
   {"i":1202,"t":["geography","society"],"n":"the tables give geography, city"},
-  {"i":1208,"t":["actions","transport"],"n":"the tables give routine"},
+  {"i":1208,"t":["actions","transport"],"n":"the tables give actions"},
   {"i":1214,"t":["city"],"n":"the tables give society, city"},
   {"i":1222,"t":["communication","people"]},
   {"i":1223,"t":["communication","people"],"n":"the tables give communication"},

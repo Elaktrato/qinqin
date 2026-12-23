@@ -126,7 +126,7 @@ export const coreCredits: SourceCredit[] = [
 		{ notice: 'sources.core.topicLabels' }
 	),
 	// The Korean topic labels (#209, server/internal/topics/labels/ko.json): adapted from the Basic Korean Dictionary's
-	// semantic categories, so under its licence, CC BY-SA 2.0 KR, and credited apart; not yet reviewed by teacher agents.
+	// semantic categories, so under its licence, CC BY-SA 2.0 KR, and credited apart; reviewed by agents acting as Korean teachers, not by a person.
 	credit(
 		{
 			name: 'qinqin Korean topic labels',

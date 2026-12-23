@@ -175,15 +175,15 @@
   {"i":495,"t":["clothing","sports"],"n":"the tables give clothing"},
   {"i":500,"t":["qualities","position"]},
   {"i":508,"t":["body","feelings"],"n":"the tables give body"},
-  {"i":510,"t":["actions","routine"],"n":"the tables give routine"},
+  {"i":510,"t":["actions","routine"],"n":"the tables give actions"},
   {"i":517,"t":["people","body"],"n":"the tables give body"},
   {"i":518,"t":["thinking"],"n":"the tables give thinking, character"},
-  {"i":523,"t":["movement","routine"],"n":"the tables give routine"},
-  {"i":524,"t":["movement","routine"],"n":"the tables give routine"},
+  {"i":523,"t":["movement","routine"],"n":"the tables give actions"},
+  {"i":524,"t":["movement","routine"],"n":"the tables give actions"},
   {"i":528,"t":["city","transport"],"n":"the tables give transport"},
   {"i":534,"t":["time","function"]},
   {"i":537,"t":["time","calendar"],"n":"the tables give time"},
-  {"i":538,"t":["health","food"],"n":"the tables give routine"},
+  {"i":538,"t":["health","food"],"n":"the tables give actions"},
   {"i":540,"t":["actions"]},
   {"i":547,"t":["plants","weather"],"n":"the tables give hobbies"},
   {"i":548,"t":["hobbies","plants"],"n":"the tables give hobbies"},
@@ -203,7 +203,7 @@
   {"i":594,"t":["movement","actions"]},
   {"i":595,"t":["technology"]},
   {"i":596,"t":["relationships"]},
-  {"i":597,"t":["relationships"],"n":"the tables give routine"},
+  {"i":597,"t":["relationships"],"n":"the tables give actions"},
   {"i":598,"t":["culture","society"]}
  ]
 }

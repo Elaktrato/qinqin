@@ -158,7 +158,6 @@
  ],
  "suggest": [
   {"i":2401,"t":["transport","arts"],"n":"the tables give transport"},
-  {"i":2404,"t":["actions"],"n":"the tables give routine"},
   {"i":2405,"t":["travel","nature"],"n":"the tables give hobbies"},
   {"i":2409,"t":["health"]},
   {"i":2410,"t":["health","body"],"n":"the tables give body, health"},
@@ -170,7 +169,6 @@
   {"i":2416,"t":["plants"],"n":"the tables give animals, plants"},
   {"i":2418,"t":["thinking","qualities"],"n":"the tables give qualities"},
   {"i":2424,"t":["function"]},
-  {"i":2425,"t":["actions"],"n":"the tables give routine"},
   {"i":2431,"t":["sports","hobbies"],"n":"the tables give hobbies"},
   {"i":2435,"t":["school","time"],"n":"the tables give time"},
   {"i":2436,"t":["school"],"n":"the tables give time"},
@@ -211,7 +209,6 @@
   {"i":2531,"t":["technology","communication"],"n":"the tables give communication"},
   {"i":2532,"t":["calendar","hobbies"],"n":"the tables give hobbies"},
   {"i":2535,"t":["movement","time"],"n":"the tables give time"},
-  {"i":2538,"t":["actions"],"n":"the tables give routine"},
   {"i":2540,"t":["feelings","thinking"],"n":"the tables give thinking"},
   {"i":2542,"t":["body"],"n":"the tables give body, health"},
   {"i":2543,"t":["feelings"],"n":"the tables give thinking, character"},

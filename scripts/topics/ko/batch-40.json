@@ -157,6 +157,7 @@
   {"i":6000,"key":"krdict:56544","form":"받침","pos":"noun","category":"주생활 > 생활 용품"}
  ],
  "suggest": [
+  {"i":5857,"t":["actions","qualities"],"n":"the tables give thinking"},
   {"i":5862,"t":["people"]},
   {"i":5866,"t":["culture","travel"]},
   {"i":5867,"t":["arts","culture"]},

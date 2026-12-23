@@ -202,7 +202,7 @@
   {"i":2392,"t":["communication"]},
   {"i":2394,"t":["health"],"n":"the tables give body, health"},
   {"i":2395,"t":["feelings","qualities"],"n":"the tables give feelings"},
-  {"i":2399,"t":["shopping","actions"],"n":"the tables give routine"},
+  {"i":2399,"t":["shopping","actions"],"n":"the tables give actions"},
   {"i":2400,"t":["shopping"]}
  ]
 }

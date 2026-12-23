@@ -24,4 +24,4 @@
   of Korean Language (국립국어원), <https://krdict.korean.go.kr>, export of 2026-06-19), so they are shared under its
   licence, **CC BY-SA 2.0 KR** (<https://creativecommons.org/licenses/by-sa/2.0/kr/>; legal code: the same text as
   `server/tools/koreanpacks/templates/CC-BY-SA-2.0-KR.txt`), not CC BY-SA 4.0. `ko/REVIEW.md` says how they were made;
-  they are not yet teacher-reviewed.
+  they are suggested labels reviewed by agents acting as Korean teachers, not yet by a person.

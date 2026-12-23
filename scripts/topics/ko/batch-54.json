@@ -171,6 +171,7 @@
   {"i":8029,"t":["city"]},
   {"i":8035,"t":["shopping"]},
   {"i":8040,"t":["arts","media"]},
+  {"i":8057,"t":["arts","city"],"n":"the tables give media, arts"},
   {"i":8066,"t":["feelings"],"n":"the tables give feelings, communication"},
   {"i":8070,"t":["greetings","body"]},
   {"i":8071,"t":["greetings","body"],"n":"the tables give actions"},

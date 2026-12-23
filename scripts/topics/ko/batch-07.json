@@ -158,6 +158,7 @@
  ],
  "suggest": [
   {"i":905,"t":["actions"]},
+  {"i":912,"t":["time"],"n":"the tables give qualities"},
   {"i":920,"t":["relationships","travel"]},
   {"i":921,"t":["relationships","travel"]},
   {"i":922,"t":["thinking"]},
@@ -168,8 +169,8 @@
   {"i":933,"t":["work","shopping"],"n":"the tables give work"},
   {"i":934,"t":["shopping","food"],"n":"the tables give money, business"},
   {"i":935,"t":["sports"],"n":"the tables give hobbies"},
-  {"i":949,"t":["routine","character"],"n":"the tables give routine"},
-  {"i":950,"t":["actions","home"],"n":"the tables give routine"},
+  {"i":949,"t":["routine","character"],"n":"the tables give actions"},
+  {"i":950,"t":["actions","home"],"n":"the tables give actions"},
   {"i":952,"t":["transport"]},
   {"i":953,"t":["transport","money"]},
   {"i":959,"t":["money","work"],"n":"the tables give money, business"},

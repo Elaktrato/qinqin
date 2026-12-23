@@ -477,11 +477,12 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   words → topics; a category too mixed for one answer gives none), and for a word without one from its krdict topic
   through `scripts/topics/ko-krdict-topics.tsv`; an agent (`ko-labeller`, reading the `krdict-en` meanings) labelled
   the 1,992 words the tables leave bare (affixes, auxiliaries, phrases and the mixed categories such as 사회 활동) and
-  overrode the tables on 1,305 words (krdict gives one category per entry, so a word with many senses can take that of
-  a minor one: 듣다 "hear" has the weather's). A first sample review by an independent teacher agent (round 1,
-  2026-12-23) led to these table rows and corrections; the labels stay suggestions. The
-  batches keep the words, krdict's category and topic of each, and the labeller's answers. **Not yet reviewed by
-  teacher agents or by a person**: every label has review state `suggested` (`scripts/topics/ko/REVIEW.md`). Because
+  overrode the tables on 1,300 words (krdict gives one category per entry, so a word with many senses can take that of
+  a minor one: 듣다 "hear" has the weather's). Two sample reviews by independent agents acting as Korean teachers
+  (rounds 1 and 2, 2026-12-23; 9.0 % of round 2's 300 labels off) led to these table rows and corrections. The
+  batches keep the words, krdict's category and topic of each, and the labeller's answers. **Suggested labels reviewed
+  by agents acting as Korean teachers, not yet by a person**: every label has review state `suggested`
+  (`scripts/topics/ko/REVIEW.md`). Because
   they are adapted from krdict, the Korean labels, their batches and the two tables are under **CC BY-SA 2.0 KR**, the
   dictionary's licence, not CC BY-SA 4.0 (LICENSING.md, "Korean data"). `ko-words` and `krdict-en` are not in git;
   `topic-agents.mjs` and `topic-coverage.mjs` read them from `--ko <dir>`.

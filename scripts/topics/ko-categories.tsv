@@ -23,11 +23,29 @@ category	pos	words	topics
 개념 > 온도	*		qualities
 개념 > 온도	*	영상,영하,따듯하다,온도,온도계	weather,qualities
 개념 > 위치 및 방향	*		position
+개념 > 위치 및 방향	verb	접근하다,접근되다,흘러가다,넘어가다,넘어서다,멀어지다,되돌아가다,직진하다,우회전하다,돌아서다,끼어들다,내려앉다	movement
+개념 > 위치 및 방향	verb	돌아보다	actions,thinking
+개념 > 위치 및 방향	verb	뒤집다,낮추다,어긋나다	actions
+개념 > 위치 및 방향	noun	뒷길	city
+개념 > 위치 및 방향	noun	이외	function
 개념 > 의문	*		function
 개념 > 인칭	*		function,people
 개념 > 접속	*		function
 개념 > 정도	*		qualities
 개념 > 정도	adverb		function,qualities
+개념 > 정도	adverb	아마,혹시,제발,어차피,아무튼,어쨌든,물론,비록,심지어,반드시,결코,도저히,차마,틀림없이,절대,절대로,도무지,좀처럼,아무리,적어도	function
+개념 > 정도	adverb	점차,차차,차츰,점점,서서히,수시로,이내	time
+개념 > 정도	noun	물론	function
+개념 > 정도	noun	점차	time
+개념 > 정도	noun	사망률	health,numbers
+개념 > 정도	noun	청취율	media,numbers
+개념 > 정도	noun	할인율	shopping,numbers
+개념 > 정도	noun	증가율,감소율,비율,증가량,평균,일평균,절반	numbers
+개념 > 정도	noun	영향	actions,thinking
+개념 > 정도	noun	강조,과장	communication
+개념 > 정도	noun	생략	language,actions
+개념 > 정도	noun	형성	actions
+개념 > 정도	noun	코스	travel,sports
 개념 > 지시	*		function
 개념 > 지역	*		geography,city
 개념 > 지역	*	각국,개최국,국외,남미,북미,동남아,동양,서양,섬나라,남해,동해,서해,남해안,동해안,서해안,해외,외국,우리나라,세계,국내적,전국,남부,동부,북부,서부,중부,지역,지방,수도	geography
@@ -35,6 +53,7 @@ category	pos	words	topics
 개념 > 지역	*	길가,길거리,뒷골목,골목골목,도심,중심가,대도시,교외,근교,농촌,어촌,섬마을,구역,중심지,수도권,강남,강북	city
 경제 생활 > 경제 산물	*		business,shopping
 경제 생활 > 경제 상태	*		money,business
+경제 생활 > 경제 상태	*	저렴하다,값싸다,싸구려,반값,가격대	money,shopping
 경제 생활 > 경제 수단	*		money
 경제 생활 > 경제 행위	*		money,business
 경제 생활 > 경제 행위	*	빌리다,빌려주다,꾸다	money,actions
@@ -70,6 +89,9 @@ category	pos	words	topics
 문화 > 문학	*		arts,language
 문화 > 문화 생활 장소	*		arts,hobbies
 문화 > 문화 활동	*		arts,hobbies
+문화 > 문화 활동	*	시청	media
+문화 > 문화 활동	*	시청률	media,numbers
+문화 > 문화 활동	*	창조,창작	arts,thinking
 문화 > 문화 활동 주체	*		arts,work
 문화 > 미술	*		arts
 문화 > 예술	*		arts
@@ -78,6 +100,8 @@ category	pos	words	topics
 사회 생활 > 교통 수단	*		transport
 사회 생활 > 교통 이용 장소	*		transport
 사회 생활 > 교통 이용 행위	*		transport
+사회 생활 > 교통 이용 행위	verb	입국하다,귀국하다	travel,movement
+사회 생활 > 교통 이용 행위	verb	이르다,헤매다	movement
 사회 생활 > 말	*		language,communication
 사회 생활 > 매체	*		media
 사회 생활 > 매체	*	디스켓,디스크,디지털,로그아웃,사이트,웹,웹사이트,유에스비,폴더,애플리케이션,어플리케이션,시디,디브이디,온라인,멀티미디어	technology
@@ -124,7 +148,30 @@ category	pos	words	topics
 삶 > 여가 활동	*	마사지,안마	health,body
 삶 > 여가 활동	*	배낭여행,패키지여행,바캉스,피서,휴가철,체크아웃,체크인,당일치기,기념품,출국하다	travel
 삶 > 여가 활동	*	주량	drink
-삶 > 일상 행위	*		routine
+삶 > 일상 행위	*		actions
+삶 > 일상 행위	*	감다,깨다,꾸다,꿈,꿈꾸다,단꿈,낮잠,늦잠,밤잠,새벽잠,새우잠,한잠,잠,자다,잠자다,잠들다,주무시다,잠버릇,깨우다,기상,기상하다,취침,취침하다,밤새다,밤새우다,외박,귀가,귀가하다,닦다,씻다,씻기다,목욕,목욕하다,목욕시키다,샤워,샤워하다,샴푸하다,세수,세수하다,세숫물,세면,세면하다,세안,세안하다,양치질,양치질하다,양치하다,칫솔질,습관,일기장,다이어리,일상생활,살아가다	routine
+삶 > 일상 행위	*	가정생활	family,routine
+삶 > 일상 행위	*	정돈	home,routine
+삶 > 일상 행위	verb	드나들다,이동되다,이동시키다,이동하다,지나다니다,지나오다,지나치다	movement
+삶 > 일상 행위	*	올라타다	movement,transport
+삶 > 일상 행위	*	떠오르다	movement,thinking
+삶 > 일상 행위	*	떠올리다	thinking
+삶 > 일상 행위	*	세일	shopping
+삶 > 일상 행위	*	삭제,입력	technology
+삶 > 일상 행위	*	열리다	plants
+삶 > 일상 행위	*	더하다	qualities
+삶 > 일상 행위	*	빚다	food,actions
+삶 > 일상 행위	*	꾸미다	home,actions
+삶 > 일상 행위	*	수납하다	home
+삶 > 일상 행위	*	세척,세정	home,actions
+삶 > 일상 행위	*	청결	qualities,health
+삶 > 일상 행위	*	나타내다	communication,actions
+삶 > 일상 행위	*	읽히다	language
+삶 > 일상 행위	*	몰다	transport,actions
+삶 > 일상 행위	*	세차,세차하다	transport
+삶 > 일상 행위	*	소일	hobbies,time
+삶 > 일상 행위	*	재활용	nature,home
+삶 > 일상 행위	*	심부름하다	family,actions
 삶 > 치료 시설	*		health,city
 삶 > 치료 행위	*		health
 삶 > 친족 관계	*		family
@@ -152,6 +199,13 @@ category	pos	words	topics
 인간 > 감각	*		body
 인간 > 감정	*		feelings
 인간 > 능력	*		thinking,character
+인간 > 능력	*	출신	people
+인간 > 능력	*	학력	school,people
+인간 > 능력	*	체력	body,health
+인간 > 능력	*	인력,인재	work
+인간 > 능력	*	경쟁력	business
+인간 > 능력	*	완벽,완벽히,우수,우수하다,특성,부족	qualities
+인간 > 능력	*	이룩하다,극복하다,극복되다,보완하다,보완되다,좌우하다,좌우되다	actions,thinking
 인간 > 사람의 종류	*		people
 인간 > 생리 현상	*		body
 인간 > 성격	*		character
@@ -163,6 +217,8 @@ category	pos	words	topics
 인간 > 소리	*	콧노래,휘파람	arts,hobbies
 인간 > 신체 내부 구성	*		body
 인간 > 신체 변화	*		body
+인간 > 신체 변화	*	연령	people
+인간 > 신체 변화	*	취하다	drink,body
 인간 > 신체 부위	*		body
 인간 > 신체 행위	*		actions
 인간 > 신체에 가하는 행위	*		actions
@@ -180,6 +236,7 @@ category	pos	words	topics
 자연 > 지형	*		nature,geography
 자연 > 천체	*		nature
 정치와 행정 > 공공 기관	*		society,city
+정치와 행정 > 공공 기관	*	파출소,서,소방서,검사대	law,city
 정치와 행정 > 무기	*		law
 정치와 행정 > 사법 및 치안 주체	*		law
 정치와 행정 > 사법 및 치안 행위	*		law

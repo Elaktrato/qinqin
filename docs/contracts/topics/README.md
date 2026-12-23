@@ -78,7 +78,7 @@ teacher agent decides, seeing both versions and reasons. `confidence`:
 | `changed` | both teachers made the same change | 0.90 |
 | `adjudicated` | they differed; the third chose one teacher's version (0.80) or wrote its own (0.70) | 0.80 / 0.70 |
 | `disputed` | they differed and no decision was recorded | 0.50 |
-| `suggested` | no teacher has reviewed the suggestion yet (`by` names the labeller; the Korean labels until their review, #209) | 0.40 |
+| `suggested` | no teacher has reviewed the suggestion yet (`by` names the labeller; the Korean labels, reviewed by agents acting as Korean teachers only in samples and not yet by a person, #209) | 0.40 |
 | `picture` | from the picture's group, no teacher review | 0.60 |
 | `owner` | set by the owner | any |
 

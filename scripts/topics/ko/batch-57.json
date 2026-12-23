@@ -169,6 +169,8 @@
   {"i":8460,"t":["travel","people"],"n":"the tables give work"},
   {"i":8465,"t":["qualities"]},
   {"i":8468,"t":["society","time"]},
+  {"i":8469,"t":["culture","society"],"n":"the tables give culture"},
+  {"i":8470,"t":["culture","society"],"n":"the tables give culture"},
   {"i":8472,"t":["work","people"]},
   {"i":8475,"t":["calendar","time"],"n":"the tables give time"},
   {"i":8479,"t":["thinking"]},
