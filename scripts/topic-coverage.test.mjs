@@ -94,3 +94,24 @@ test('Portuguese: every word of the batches has a label keyed to a pt-words entr
 		'every ≈ A1 and ≈ A2 word pt-words has needs a label'
 	);
 });
+
+test('Korean: every word of the batches has a whole-word label keyed to its krdict entry, from the tables or the labeller, not yet reviewed (#209)', () => {
+	const file = JSON.parse(readFileSync(join(root, 'server/internal/topics/labels/ko.json'), 'utf8'));
+	assert.equal(file.license, 'CC-BY-SA-2.0-KR', 'labels adapted from the Basic Korean Dictionary keep its licence');
+	const keys = new Set(file.labels.map((l) => l.key));
+	const items = batchFiles('ko').flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).items);
+	assert.ok(items.length > 10000, `${items.length} words`);
+	assert.deepEqual(
+		items.filter((it) => !keys.has(it.key)).map((it) => it.form),
+		[],
+		'give these words an answer in the batch (scripts/topic-agents.mjs run ko suggest …)'
+	);
+	for (const l of file.labels) {
+		assert.match(l.key, /^krdict:\d+(\/.+)?$/, `${l.form}: a ko-words key is krdict:<id>`);
+		assert.equal(l.reading, undefined, `${l.form}: Korean labels carry no reading`);
+		assert.equal(l.sense, undefined, `${l.form}: Korean labels are whole words`);
+	}
+	// until the teacher review: a file that says "reviewed" must have the teachers' answers in its batches
+	const reviewed = batchFiles('ko').some((f) => JSON.parse(readFileSync(f, 'utf8')).a);
+	if (!reviewed) assert.deepEqual([...new Set(file.labels.map((l) => l.review))], ['suggested']);
+});

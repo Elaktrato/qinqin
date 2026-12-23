@@ -257,6 +257,14 @@ describe('featureCredits', () => {
 		expect(starter.notice).toMatch(/reviewed by agents acting as native-speaker teachers/);
 	});
 
+	it('credits the Korean topic labels under the Basic Korean Dictionary licence and says nobody reviewed them (#209)', () => {
+		const ko = coreCredits.find((credit) => credit.name === 'qinqin Korean topic labels')!;
+		expect(ko).toBeDefined();
+		expect(ko.license).toBe('CC BY-SA 2.0 KR');
+		expect(ko.attribution).toMatch(/Basic Korean Dictionary/);
+		expect(ko.notice).toMatch(/no teacher and no person has reviewed them yet/);
+	});
+
 	it('credits the feature sources from the real features', () => {
 		const result = featureCredits(definedFeatures(), coreCredits);
 		expect(result.map((feature) => feature.id)).toEqual(['journal', 'scripts', 'practice']);

@@ -18,6 +18,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   agents acting as native Korean teachers (and a German reviewer), not yet by a person. The pictures come with the
   images packs, which now also map these Korean words. The words come from the Korean dictionary packs (`ko-words`,
   `krdict-en`), which arrive as remote packs with this release's data.
+- **Topics for Korean words (#209).** The 11,613 beginner and intermediate words of the Basic Korean Dictionary now
+  have topics (food, family, transport …), so a Korean course can fill its units by theme; homographs are told apart
+  (사과 the apple is food, the apology greetings). Most topics come from the dictionary's own semantic categories through
+  a table written for qinqin, the rest were suggested by an agent; **no teacher agent and no person has reviewed them
+  yet**. They keep the dictionary's licence, CC BY-SA 2.0 KR, and are credited apart on the Sources page.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as

@@ -1,0 +1,148 @@
+category	pos	topics
+개념 > 모양	*	qualities
+개념 > 밝기	*	qualities
+개념 > 빈도	*	time
+개념 > 색깔	*	colours
+개념 > 성질	*	qualities
+개념 > 세는 말	*	measures
+개념 > 속도	*	movement,qualities
+개념 > 수	*	numbers
+개념 > 순서	*	numbers,time
+개념 > 시간	*	time
+개념 > 양	*	numbers
+개념 > 온도	*	weather,qualities
+개념 > 위치 및 방향	*	position
+개념 > 의문	*	function
+개념 > 인칭	*	function,people
+개념 > 접속	*	function
+개념 > 정도	*	qualities
+개념 > 정도	adverb	function,qualities
+개념 > 지시	*	function
+개념 > 지역	*	geography,city
+경제 생활 > 경제 산물	*	business,shopping
+경제 생활 > 경제 상태	*	money,business
+경제 생활 > 경제 수단	*	money
+경제 생활 > 경제 행위	*	money,shopping
+경제 생활 > 경제 행위 장소	*	shopping,city
+경제 생활 > 경제 행위 주체	*	business,work
+과학 > 과학 및 기술	*	technology,science
+교육 > 교수 학습 주체	*	school,people
+교육 > 교수 학습 행위	*	school
+교육 > 교육 기관	*	school
+교육 > 전공과 교과목	*	school
+교육 > 학교 생활	*	school
+교육 > 학교 시설	*	school
+교육 > 학문 용어	*	science,school
+교육 > 학문 행위	*	school,thinking
+교육 > 학습 관련 사물	*	school
+동식물 > 곤충류	*	animals
+동식물 > 동물 소리	*	animals
+동식물 > 동물류	*	animals
+동식물 > 동물의 부분	*	animals
+동식물 > 동식물 행위	*	animals,plants
+동식물 > 식물류	*	plants
+동식물 > 식물의 부분	*	plants
+문화 > 대중 문화	*	media,arts
+문화 > 문학	*	arts,language
+문화 > 문화 생활 장소	*	arts,hobbies
+문화 > 문화 활동	*	arts,hobbies
+문화 > 문화 활동 주체	*	arts,work
+문화 > 미술	*	arts
+문화 > 예술	*	arts
+문화 > 음악	*	arts
+문화 > 전통 문화	*	culture
+사회 생활 > 교통 수단	*	transport
+사회 생활 > 교통 이용 장소	*	transport
+사회 생활 > 교통 이용 행위	*	transport
+사회 생활 > 말	*	language,communication
+사회 생활 > 매체	*	media,technology
+사회 생활 > 사회 생활 상태	*	society,qualities
+사회 생활 > 사회 생활 상태	verb	society,actions
+사회 생활 > 사회 행사	*	festivals
+사회 생활 > 사회 활동	*	society
+사회 생활 > 사회 활동	verb	actions
+사회 생활 > 소통 수단	*	communication,language
+사회 생활 > 언어 행위	*	communication
+사회 생활 > 인간관계	*	relationships
+사회 생활 > 직업	*	work
+사회 생활 > 직위	*	work,people
+사회 생활 > 직장	*	work,business
+사회 생활 > 직장 생활	*	work
+사회 생활 > 통신 행위	*	communication,technology
+삶 > 가족 행사	*	family,festivals
+삶 > 병과 증상	*	health
+삶 > 삶의 상태	*	qualities
+삶 > 삶의 행위	*	actions
+삶 > 약품류	*	health
+삶 > 여가 도구	*	hobbies
+삶 > 여가 시설	*	hobbies,city
+삶 > 여가 활동	*	hobbies
+삶 > 일상 행위	*	routine
+삶 > 치료 시설	*	health,city
+삶 > 치료 행위	*	health
+삶 > 친족 관계	*	family
+스포츠 > 스포츠 전반	*	sports
+식생활 > 곡류	*	food
+식생활 > 과일	*	food
+식생활 > 맛	*	food
+식생활 > 식사 도구	*	food
+식생활 > 식사 및 조리 행위	*	food
+식생활 > 식생활 관련 장소	*	food,city
+식생활 > 식재료	*	food
+식생활 > 영양	*	food,health
+식생활 > 음료	*	drink
+식생활 > 음식	*	food
+식생활 > 조리 도구	*	food,home
+식생활 > 채소	*	food
+의생활 > 모자, 신발, 장신구	*	clothing
+의생활 > 미용 행위	*	clothing,routine
+의생활 > 옷 종류	*	clothing
+의생활 > 옷감	*	clothing
+의생활 > 옷의 부분	*	clothing
+의생활 > 의복 착용 상태	*	clothing
+의생활 > 의복 착용 행위	*	clothing
+의생활 > 의생활 관련 장소	*	city,clothing
+인간 > 감각	*	body
+인간 > 감정	*	feelings
+인간 > 능력	*	thinking,character
+인간 > 사람의 종류	*	people
+인간 > 생리 현상	*	body
+인간 > 성격	*	character
+인간 > 소리	*	communication
+인간 > 신체 내부 구성	*	body
+인간 > 신체 변화	*	body
+인간 > 신체 부위	*	body
+인간 > 신체 행위	*	actions
+인간 > 신체에 가하는 행위	*	actions
+인간 > 용모	*	character,body
+인간 > 인지 행위	*	thinking
+인간 > 체력 상태	*	body,health
+인간 > 태도	*	character
+자연 > 기상 및 기후	*	weather
+자연 > 자원	*	nature
+자연 > 재해	*	nature,weather,law
+자연 > 지표면 사물	*	nature
+자연 > 지형	*	nature,geography
+자연 > 천체	*	nature
+정치와 행정 > 공공 기관	*	society,city
+정치와 행정 > 무기	*	law
+정치와 행정 > 사법 및 치안 주체	*	law
+정치와 행정 > 사법 및 치안 행위	*	law
+정치와 행정 > 정치 및 치안 상태	*	society
+정치와 행정 > 정치 및 행정 주체	*	society
+정치와 행정 > 정치 및 행정 행위	*	society
+종교 > 신앙 대상	*	culture
+종교 > 종교 유형	*	culture
+종교 > 종교 행위	*	culture
+종교 > 종교 활동 도구	*	culture
+종교 > 종교 활동 장소	*	culture
+종교 > 종교어	*	culture
+종교 > 종교인	*	culture
+주생활 > 가사 행위	*	home,routine
+주생활 > 건물 종류	*	home,city
+주생활 > 생활 용품	*	home
+주생활 > 주거 상태	*	home,qualities
+주생활 > 주거 지역	*	city
+주생활 > 주거 행위	*	home
+주생활 > 주거 형태	*	home
+주생활 > 주택 구성	*	home

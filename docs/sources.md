@@ -411,9 +411,10 @@ stays `false`. Credited on the Sources page under Practice.
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json` and `ms.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `ms.json` and `ko.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
-The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
+The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0; the Korean
+ones under CC BY-SA 2.0 KR, below): they
 are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict, OpenRussian, German Wiktionary and
 English Wiktionary words, all CC BY-SA 4.0. Credit: "qinqin contributors, CC BY-SA 4.0", with CC-CEDICT (MDBG and the
 CC-CEDICT community), JMdict (EDRDG), OpenRussian (OpenRussian.org and its contributors), German Wiktionary or English
@@ -468,10 +469,24 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   differently). The agents read the packs' English meanings; the batches keep only the words and the answers. No
   picture hints. Reviewers: `ms-labeller`, two Malaysian teacher agents and an adjudicator
   (`scripts/topics/reviewers.json`; `scripts/topics/ms/REVIEW.md`).
+- **Korean** (#209, read 2026-12-23): the 11,613 beginner and intermediate entries of `ko-words` (the Basic Korean
+  Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
+  entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase; homographs apart: 사과 the apple and the apology) and
+  labelled as a whole word. Most topics come from krdict's own semantic category of the entry (on 10,634 of them)
+  through the project's table `scripts/topics/ko-categories.tsv` (category, optionally part of speech → topics), and
+  for a word without one from its krdict topic through `scripts/topics/ko-krdict-topics.tsv`; an agent
+  (`ko-labeller`, reading the `krdict-en` meanings) labelled the 958 words the tables leave bare (affixes, auxiliaries,
+  phrases) and overrode the tables on 765 words, nearly all of the beginner ones it found wrong (krdict gives one
+  category per entry, so a word with many senses can take that of a minor one: 듣다 "hear" has the weather's). The
+  batches keep the words, krdict's category and topic of each, and the labeller's answers. **Not yet reviewed by
+  teacher agents or by a person**: every label has review state `suggested` (`scripts/topics/ko/REVIEW.md`). Because
+  they are adapted from krdict, the Korean labels, their batches and the two tables are under **CC BY-SA 2.0 KR**, the
+  dictionary's licence, not CC BY-SA 4.0 (LICENSING.md, "Korean data"). `ko-words` and `krdict-en` are not in git;
+  `topic-agents.mjs` and `topic-coverage.mjs` read them from `--ko <dir>`.
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under
-"Built into the app".
+"Built into the app" (the Korean ones apart, as "qinqin Korean topic labels", with their own licence).
 
 ## Example sentences (Tatoeba)
 
@@ -1282,7 +1297,9 @@ uploaded. Teacher-review corrections of the short meanings go into `server/tools
 data `server/tools/koreanpacks/testdata/krdict/` is an excerpt of 31 entries of the same export (CC BY-SA 2.0 KR), its
 examples, media links and unused languages removed. The Starter tests' cut `server/internal/starter/testdata/ko/` (the
 `ko-words` entries of the 153 Starter forms and their `krdict-en` meanings, 245 entries, built by the same tool) is
-under the same licence and credit.
+under the same licence and credit. The topic labels of the beginner and intermediate words
+(`server/internal/topics/labels/ko.json`, K13), made from krdict's semantic categories and so under CC BY-SA 2.0 KR
+too, are recorded under "Topic labels (courses, #220)" above.
 
 The same tool builds the fill-ins and the order (K4, K5a, K5b; the `korean-packs` workflow builds them all as release
 zips): `ko-words-wiktionary` and `enwiktionary-ko-en` from kaikki.org's extract of English Wiktionary's Korean entries
