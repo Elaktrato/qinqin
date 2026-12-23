@@ -52,6 +52,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Pointing at a case form or a conjugated verb opens its word (vaikai: vaikas, skaitė: skaityti) through the form index
   (lt-forms), each word is drawn with its accent (vaikaĩ, knygàs), and the Words tab counts words by their dictionary
   form. Two Lithuanian news feeds are suggested: 15min and Bernardinai.lt. The browser add-on looks Lithuanian words up too.
+- **Lithuanian grammar** (#206): 88 grammar lessons for Standard Lithuanian explained in English, ≈ A1 to ≈ B1, from
+  the cases and tenses to participles, the padalyvis and reported speech, with fill-the-gap and word-order exercises.
+  Written by an AI model and reviewed by agents acting as native-speaker teachers, not yet by a person.
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds
   niño, after the words written exactly as typed (`ano` shows ano first, then año), on the server and in the offline
   dictionary. Typed answers on cards accept a missing accent with a correction unless it spells another word (ano for
