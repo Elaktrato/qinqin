@@ -1451,7 +1451,8 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 
 The AI-written packs are kept apart from Wiktionary's (a choice of 2026-12-23), each labelled AI-written in its name
 and notice, so a server can leave them out. Nobody has checked their lines one by one. The first nine are built by
-`server/tools/lithuanianpacks` (the `lithuanian-packs` workflow) and are not pinned yet.
+`server/tools/lithuanianpacks` (the `lithuanian-packs` workflow) and pinned in `plugins/data/remote-packs.tsv`
+(release `data-2026-12-23`), like the two sentence packs.
 
 The two sentence packs are built by `server/tools/tatoeba lithuanian` in the same workflow, after `lt-forms`, as the
 Russian ones are (above): the same licence check of Tatoeba's downloads page on the day of the download, the shared
@@ -2422,8 +2423,8 @@ credits (`apps/web/src/lib/sources/coreCredits.ts`).
   copyright flag must both say no copyright, and a row that does not is skipped
   (fail closed). The catalog is used under CC BY 4.0, as stated on aozora.gr.jp,
   and each book keeps its 底本 (source edition) credit.
-- **Project Gutenberg** (<https://www.gutenberg.org/>) — Chinese and Japanese text
-  ebooks from the catalog. The catalog CSV has no rights column, so each imported
+- **Project Gutenberg** (<https://www.gutenberg.org/>) — text ebooks from the
+  catalog. The catalog CSV has no rights column, so each imported
   book carries the note "Distributed by Project Gutenberg as public domain in the
   USA; copyright status elsewhere may differ." A book is fetched only when a user
   imports it, one book per request, with requests rate limited and cached.

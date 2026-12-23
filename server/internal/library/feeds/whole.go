@@ -59,7 +59,9 @@ func letterWords(s string) int {
 // joins reports whether r joins two halves of a word (d'água, Rhein-Main, Kaiser’s).
 func joins(r rune) bool { return r == '\'' || r == '’' || r == '-' || r == '‐' }
 
-// readMore are the link texts of a cut-off text, lower case, in the reader's languages and English.
+// readMore are the link texts of a cut-off text, lower case: English, German, Russian, Portuguese, Chinese and
+// Japanese. Malay and Lithuanian have none, as theirs (baca lagi, skaityti toliau) also end plain sentences; there
+// only an ellipsis marks a cut-off text.
 var readMore = []string{
 	"read more", "continue reading", "read the full", "keep reading",
 	"weiterlesen", "mehr lesen", "zum artikel", "ganzen artikel",
