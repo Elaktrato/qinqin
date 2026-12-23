@@ -51,6 +51,8 @@ which the image downloads and checks when it is built):
 | Russian theme decks (`ru-decks`) | Eight ready-made Russian decks (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers), chosen for qinqin from OpenRussian's words; their stress and meanings come from the installed dictionary packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | European Portuguese grammar (≈ A1–B1) (`pt-grammar`) | Grammar lessons for the Portuguese of Portugal ≈ A1 to B1 explained in English, with IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
+| Korean grammar (beginner–intermediate) (`ko-grammar`) | Korean grammar lessons in four levels explained in English, with the pronunciation in Hangul where it differs from the spelling, written for qinqin by an AI model; reviewed by agents acting as native Korean teachers, not yet by a person | CC BY 4.0 |
+| Koreanische Grammatik auf Deutsch (Anfänger bis Mittelstufe) (`ko-grammar-de`) | The same Korean grammar points explained in German, for German speakers; reviewed by agents acting as native Korean teachers, not yet by a person | CC BY 4.0 |
 | Spanish grammar (Spain, ≈ A1–B1) (`es-grammar`) | Grammar lessons for the Spanish of Spain ≈ A1 to B1 explained in English, with the sounds-and-spelling lessons and IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Spanische Grammatik auf Deutsch (Spanien, ≈ A1–B1) (`es-grammar-de`) | The same Spanish grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
 | Malay grammar (≈ A1–B1) (`ms-grammar`) | Grammar lessons for Standard Malay of Malaysia ≈ A1 to B1 explained in English, with six sounds-and-spelling lessons in IPA, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
@@ -563,6 +565,63 @@ export as mirrored at `github.com/spellcheck-ko/korean-dict-nikl` (the commit an
 git clone https://github.com/spellcheck-ko/korean-dict-nikl && git -C korean-dict-nikl checkout 42c0d01889f3
 go run ./tools/koreanpacks build --krdict korean-dict-nikl/krdict --version krdict@42c0d01 --out /tmp/ko-packs
 QINQIN_KRDICT=$PWD/korean-dict-nikl/krdict go test ./tools/koreanpacks -run TestRealExport   # builds and imports the whole export
+```
+
+From those and two more sources the same tool builds:
+
+- `ko-words-wiktionary` and `enwiktionary-ko-en` (CC BY-SA 4.0, `koreanpacks wiktionary`): the Hangul words of two
+  syllables or more that English Wiktionary has and `ko-words` lacks (≈ 11,600, mostly nouns), with their pronunciation
+  and Hanja where given, and their English meanings, read from kaikki.org's extract (`kaikki.org/dictionary/Korean/`).
+  Entries that only point at another spelling, proper nouns and affixes are left out; vulgar, offensive and derogatory
+  senses come last, labelled.
+- `ko-frequency` (CC BY-SA 4.0, `koreanpacks frequency`): Hermit Dave's FrequencyWords list for Korean (OpenSubtitles
+  2018, the commit and SHA-256 in `server/tools/koreanpacks/frequency-pin.json`). The list counts words as written
+  between spaces; each count goes to the dictionary words the `ko-lemma` rules lead the form to and to its particles
+  (학교에서는 counts for 학교, 에서 and 는). A form read several ways counts for the word of the most basic krdict level,
+  then the reading the fewest rules make, then a noun's before a verb's, shared on a tie.
+  `frequency-contractions.tsv` names spoken contractions by hand (건 = 것 + 은), `frequency-stoplist.tsv` the names
+  and subtitle junk kept out. With the meaning packs it also writes `gaps.tsv`, the 5,000 most frequent words a pair has
+  no meaning for. Its Top 500, 1,000 and 2,000 decks need no other change.
+- `ko-levels` (CC BY-SA 2.0 KR, `koreanpacks levels`): krdict's own learner levels, **not TOPIK levels**: Beginner,
+  Intermediate, and the advanced level split into its 2,000 words most frequent in `ko-frequency` and the rest; each
+  level lists its words most frequent first. Words only (no phrases, idioms, affixes, endings or grammar expressions).
+
+`server/tools/tatoeba` (`go run ./tools/tatoeba korean`) adds the example sentences:
+
+- `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de` (one translation language each): Tatoeba's Korean sentences
+  (CC BY 2.0 FR, some CC0 1.0) with an English or German translation, at most five under each `ko-words` entry,
+  shortest first. Each word as written between spaces (punctuation stripped) is led to its dictionary word by the
+  `ko-lemma` rules (갔어요 under 가다, 학교에서 under 학교), so the filing derives from krdict (CC BY-SA 2.0 KR). A
+  sentence with a word the rules lead to no dictionary word is left out. A word read several ways goes to the entry
+  of the most basic krdict level (사과 "apple" before 사과 "apology"), then the reading the fewest rules make, then a
+  main word before an auxiliary and a noun before a verb; a tie is not filed. `rules.json`'s `korean` section holds
+  the rules, `skip-ko.tsv` the teacher review's leave-outs (`REVIEW-ko.md`; not reviewed yet).
+
+Two bundled packs come from the Unicode Unihan database (Unicode License v3) instead, built from the pinned `unihan`
+pack by `go run ./tools/koreanpacks hanja --unihan ../plugins/data/unihan/Unihan.zip --version <Unihan version> --out
+../plugins/data` (K9):
+
+- `ko-hanja-chars`: a Korean character entry for every Hanja Unihan gives a Hangul reading (`kHangul`, ≈ 8,500): its
+  readings (음; the education list's reading first: 樂 락, then 낙 악 요), its English definition, stroke count and,
+  on the 1,800 education Hanja, the attr `education`. A Korean character page shows them and lists the words written
+  with the Hanja (the words whose `origin` attr holds it: 學 → 학교, 학생). No Korean meaning (훈): Unihan has none.
+- `ko-hanja`: the 1,800 basic Hanja for education (교육용 기초 한자, 2007) as a ready-made deck of one level, fewest
+  strokes first. Unihan does not say which 900 are taught in middle school and which in high school.
+
+**Building them** (maintainers): label a pull request `korean-packs` (or run the `korean-packs` workflow by hand). It
+clones the export at the pin, downloads the Wiktionary extract, the FrequencyWords list and Tatoeba's Korean, English
+and German exports (their URL, size and SHA-256 and the licence statements read on the day go into the summary; the
+build stops when Tatoeba's downloads page does not state CC BY 2.0 FR), builds every pack above (the teacher review's
+sample `review-ko.tsv` is also in the log), and uploads the pack folders
+as `korean-packs`, the reports, `gaps.tsv` and the licence texts as `korean-packs-report`, and the zips as
+`korean-packs-release`, with the lines that pin them in `plugins/data/remote-packs.tsv` in its summary. A maintainer
+uploads the zips to the data release and commits the pins.
+
+```sh
+go run ./tools/koreanpacks wiktionary --words /tmp/ko-packs/ko-words --extract kaikki.org-dictionary-Korean.jsonl --version v --out /tmp/ko-packs
+go run ./tools/koreanpacks frequency --words /tmp/ko-packs/ko-words --words /tmp/ko-packs/ko-words-wiktionary --list ko_full.txt \
+  --meanings /tmp/ko-packs/krdict-en --meanings /tmp/ko-packs/enwiktionary-ko-en --meanings /tmp/ko-packs/krdict-es --version v --out /tmp/ko-packs
+go run ./tools/koreanpacks levels --words /tmp/ko-packs/ko-words --frequency /tmp/ko-packs/ko-frequency --version v --out /tmp/ko-packs
 ```
 
 ## Spanish

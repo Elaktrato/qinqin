@@ -321,14 +321,30 @@ export interface InitialRange {
 	to: number;
 }
 
-/**
- * hangulInitialQuery: a query of initial consonants (ㅅㄹ finds 사랑), also mixed with syllable blocks as an IME leaves a
- * word being typed (사ㄹ); one range per character. Null unless every character is a syllable block or one of the 19
- * initial consonants and at least one is a consonant.
- */
-/** The longest initial-consonant query (the server reads one condition per character); longer is none. */
+/** The longest initial-consonant query (the server reads one condition per character, a cluster two); longer is none. */
 export const MAX_INITIAL_QUERY = 32;
 
+/** The final clusters and the two consonants each is written with. */
+const CLUSTER_INITIALS: Readonly<Record<string, string>> = {
+	ㄳ: 'ㄱㅅ',
+	ㄵ: 'ㄴㅈ',
+	ㄶ: 'ㄴㅎ',
+	ㄺ: 'ㄹㄱ',
+	ㄻ: 'ㄹㅁ',
+	ㄼ: 'ㄹㅂ',
+	ㄽ: 'ㄹㅅ',
+	ㄾ: 'ㄹㅌ',
+	ㄿ: 'ㄹㅍ',
+	ㅀ: 'ㄹㅎ',
+	ㅄ: 'ㅂㅅ'
+};
+
+/**
+ * hangulInitialQuery: a query of initial consonants (ㅅㄹ finds 사랑), also mixed with syllable blocks as an IME leaves a
+ * word being typed (사ㄹ); one range per initial. A final cluster stands for its two consonants (ㅄ is ㅂㅅ and finds
+ * 버스: a desktop IME joins two lone consonants into one). Null unless every character is a syllable block, one of the
+ * 19 initial consonants or a cluster, at least one is a consonant, and there are at most MAX_INITIAL_QUERY ranges.
+ */
 export function hangulInitialQuery(query: string): InitialRange[] | null {
 	const out: InitialRange[] = [];
 	let consonant = false;
@@ -340,13 +356,15 @@ export function hangulInitialQuery(query: string): InitialRange[] | null {
 			out.push({ from: c, to: c });
 			continue;
 		}
-		const l = INITIALS.indexOf(ch);
-		if (l < 0) return null;
+		for (const part of CLUSTER_INITIALS[ch] ?? ch) {
+			const l = INITIALS.indexOf(part);
+			if (l < 0) return null;
+			const from = BASE + l * PER_INITIAL;
+			out.push({ from, to: from + PER_INITIAL - 1 });
+		}
 		consonant = true;
-		const from = BASE + l * PER_INITIAL;
-		out.push({ from, to: from + PER_INITIAL - 1 });
 	}
-	return consonant ? out : null;
+	return consonant && out.length <= MAX_INITIAL_QUERY ? out : null;
 }
 
 /** matchesInitialQuery: the form begins with the syllables q stands for. */

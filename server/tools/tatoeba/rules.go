@@ -52,6 +52,9 @@ type Rules struct {
 	// Malay are the rules of the Malay pack (#210), built by the malay
 	// command the same way, from Tatoeba's Standard Malay (zsm) only.
 	Malay *FiledRules `json:"malay,omitempty"`
+	// Korean are the rules of the Korean packs (#209), built by the korean
+	// command the same way, its words led by the ko-lemma rules.
+	Korean *FiledRules `json:"korean,omitempty"`
 
 	sum string // SHA-256 of the file, recorded in ATTRIBUTION.md
 }
@@ -536,6 +539,17 @@ func (r Rules) check() error {
 		}
 		if r.Malay.Variety != nil || r.Malay.Context != nil || len(r.Malay.HeldWords) > 0 {
 			return fmt.Errorf("malay: the variety filter, the context rules and heldWords are Portuguese only")
+		}
+	}
+	if r.Korean != nil {
+		if err := r.Korean.check("korean"); err != nil {
+			return err
+		}
+		if r.Korean.Tatoeba != "kor" {
+			return fmt.Errorf("korean: tatoeba must be kor")
+		}
+		if r.Korean.Variety != nil || r.Korean.Context != nil || len(r.Korean.HeldWords) > 0 {
+			return fmt.Errorf("korean: the variety filter, the context rules and heldWords are Portuguese only")
 		}
 	}
 	for _, code := range sortedKeys(r.Languages) {

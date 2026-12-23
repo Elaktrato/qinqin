@@ -135,3 +135,15 @@ func TestMalayProfile(t *testing.T) {
 		t.Error("Malay is a Latin-script language")
 	}
 }
+
+// Korean alone keeps the Hanja of its words in their origin attr (#209, K9).
+func TestHanjaProfile(t *testing.T) {
+	for _, code := range []string{"zh", "ja", "es", "de", "ru", "pt", "ms", "xx"} {
+		if ProfileOf(code).Hanja {
+			t.Errorf("%s: Hanja = true", code)
+		}
+	}
+	if !ProfileOf("ko").Hanja {
+		t.Error("ko: Hanja = false")
+	}
+}

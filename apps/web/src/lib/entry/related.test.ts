@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Entry } from '#lib/api/types.ts';
-import { relatedWords, wordsStartingWith } from './related';
+import { relatedWords, wordsStartingWith, wordsWithHanja } from './related';
 
 const entry = {
 	id: 1,
@@ -64,5 +64,18 @@ describe('wordsStartingWith', () => {
 			'故乡',
 			'故事'
 		]);
+	});
+});
+
+describe('wordsWithHanja', () => {
+	it('keeps the words found by their Hanja origin, in order, no affix, at most max', () => {
+		const hits = [
+			{ written: '學', source: 'written' },
+			{ written: '-학', source: 'origin' },
+			{ written: '학생', source: 'origin' },
+			{ written: '학교', source: 'origin' },
+			{ written: '대학', source: 'origin' }
+		];
+		expect(wordsWithHanja(hits, 2).map((h) => h.written)).toEqual(['학생', '학교']);
 	});
 });

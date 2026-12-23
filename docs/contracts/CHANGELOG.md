@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks, the course and the Reader (contract 269)
+## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks, the course and the Reader (contract 270)
 
 - **The Reader and the add-on read Spanish** (#207, Spanish plan S8): `languages/profiles.json`, `es`: `wordCounts`
   true (word counts, word states, the Words tab and the Reader's upload language, through `es-forms`) and `clitics`
@@ -34,6 +34,20 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **A bundled deck pack, `es-decks`** (#207): eight theme decks of the Spanish of Spain in the `decks-json` format of
   `deck-packs/`, each word an `es-words` entry key with its `form` and no `reading`, as `pt-decks` has them; the Spain
   and Latin America deck in pairs. No change to the routes or the format.
+
+## Korean Hanja, the Hangul keyboard: the profile's `hanja`, search by a word's Hanja, clusters in initial queries (contract 269)
+
+- **`languages/profiles.json`**: every profile gains `hanja` (true for `ko` only, #209, Korean plan K9): the language
+  keeps the Han characters of its words of Chinese origin in the word entry's `origin` attr.
+- **`GET /api/search`**: in a language whose profile has `hanja`, a query of Han characters only also finds the words
+  whose `origin` holds it, with the new source `origin` (學 finds 학교 and 학생, 學校 finds 학교 and 대학교), after the
+  written forms: the origins that begin with the query first, then by rank, then the shortest. The answer's shape is
+  unchanged. The device's offline search does not search origins.
+- A Korean character page (a Hanja of the bundled `ko-hanja-chars`) lists the words found that way instead of the
+  words that start with the character.
+- **`languages/hangul.json` `initialQuery`**: a final cluster in an initial-consonant query stands for its two
+  consonants (ㅄ finds 버스, as a desktop input method joins two lone consonants), at most 32 initials once split. New
+  **`languages/hangul-input.json`**: the on-screen 2-set keyboard (web only).
 
 ## Practice exams (contract 268)
 

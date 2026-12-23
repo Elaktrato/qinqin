@@ -46,7 +46,7 @@
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
-	import { hasInWordReadings, isInWordReading } from '#lib/languages/profiles.ts';
+	import { hasInWordReadings, isBracketReading, isInWordReading, soundsAsWritten } from '#lib/languages/profiles.ts';
 	import { wordStress } from '#lib/languages/stress.ts';
 	import StressedText from '#lib/components/StressedText.svelte';
 	import { partsHref } from '#lib/radicals/url.ts';
@@ -404,10 +404,14 @@
 		};
 	});
 
-	// Russian (#719): the stress is drawn in the word (stressOf), never a reading beside it.
+	// Russian (#719): the stress is drawn in the word (stressOf), never a reading beside it. Korean (K7): the
+	// pronunciation in brackets, only where it differs from the spelling (학교 [학꾜], not 나무).
 	function readingOf(hit: SearchHit): { value: string; lang?: string } | null {
-		const r = roman.shown(hit.readings).filter((x) => !isInWordReading(x.type))[0];
-		return r ? { value: r.value, lang: readingLang(r.type, hit.language) } : null;
+		const r = roman
+			.shown(hit.readings)
+			.filter((x) => !isInWordReading(x.type) && !soundsAsWritten(x, hit.written))[0];
+		if (!r) return null;
+		return { value: isBracketReading(r.type) ? `[${r.value}]` : r.value, lang: readingLang(r.type, hit.language) };
 	}
 	function tagsOf(hit: SearchHit) {
 		return hitTags(hit, {
