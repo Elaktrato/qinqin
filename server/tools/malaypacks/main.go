@@ -87,6 +87,7 @@ func run(args []string, out io.Writer) error {
 		fs.StringVar(&c.wordnetEn, "wordnet-en", "", "the Princeton WordNet 3.0 dict directory (data.noun, data.verb, ...)")
 		fs.StringVar(&c.answered, "answered", "", "the AI's answers (ai-glosses.jsonl, plain or .gz): their words count as headwords")
 		fs.StringVar(&c.tokens, "tokens", "", "Tatoeba's Malay sentences (zsm_sentences_detailed.tsv): their words get form index rows too")
+		fs.StringVar(&c.senseFirst, "sense-first", "tools/malaypacks/sense-first.tsv", "the reviewed list of meanings to put first (word, gloss start, reason); empty for none")
 		fs.IntVar(&c.gapLimit, "gap-limit", 8000, "how many of the most frequent listed words gaps.tsv considers")
 		if err := fs.Parse(rest); err != nil {
 			return err
