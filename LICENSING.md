@@ -375,6 +375,24 @@ read on 2026-12-22, to be read again at every pin:
 
 Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
 APK.
+### Lithuanian data (#206): CC BY-SA 4.0 and Tatoeba's CC BY 2.0 FR
+
+Lithuanian packs are recorded, with every source, in `docs/sources.md`, "Lithuanian (#206)". Their licences, as read on
+2026-12-23 and to be read again at every pin:
+
+| Packs | Licence | From |
+|---|---|---|
+| `lt-words`, `enwiktionary-lt-en`, `dewiktionary-lt-de`, `lt-forms` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
+| `lt-frequency` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018; README: "CC-by-sa-4.0 for content", read 2026-12-23), grouped by `lt-words` |
+| `lt-words-ai`, `lt-forms-ai`, `lt-en-ai`, `lt-de-ai` | CC BY-SA 4.0 | written for qinqin by an AI model (Claude), kept apart and labelled AI-written; `lt-de-ai`'s German for Wiktionary words is written from English Wiktionary's meanings |
+| `lt-sentences-tatoeba-en`, `lt-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
+
+All are built by the `lithuanian-packs` workflow (`server/tools/lithuanianpacks`, `server/tools/tatoeba lithuanian`)
+and, like every BY-SA pack, served by the running server and never compiled into the binary, the web build or the APK.
+They become remote packs once their zips are pinned. The sentence packs are made as the Russian ones: only when
+Tatoeba's downloads page, read that day, states CC BY 2.0 FR, with each sentence's owner, Tatoeba id and licence
+(`credits.tsv`), the CC BY 2.0 FR URI and the CC0 1.0 legal code in `LICENSE`, and the filing under words credited to
+`lt-forms`, `lt-words` and their AI-written companions (CC BY-SA 4.0).
 
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 

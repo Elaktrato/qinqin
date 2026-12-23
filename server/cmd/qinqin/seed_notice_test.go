@@ -31,6 +31,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ja-grammar":      {"CC BY 4.0", "no grammar list", "not been reviewed by a native speaker"},
 		"ja-exam-n1":      {"CC BY 4.0", "not connected with them", "none is taken from a JLPT paper", "not been reviewed by a native speaker"},
 		"de-levels":       {"not the official Goethe-Institut levels", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
+		"lt-levels":       {"not official levels", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
 		"de-grammar-hr":   {"CC BY 4.0", "AI model", "not been reviewed by a native speaker", "estimates"},
 		"ru-grammar":      {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "ТРКИ"},
 		"ru-grammar-de":   {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "native German speakers", "not yet by a person", "estimates", "ru-grammar"},

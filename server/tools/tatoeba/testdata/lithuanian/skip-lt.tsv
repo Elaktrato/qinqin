@@ -1,0 +1,2 @@
+# Fixture skip list (hand-made for the tests): <Tatoeba id>\t<entry key or *>\t<en, de or *>\t<why>.
+9000099	*	*	fixture: a sentence that is not in the files

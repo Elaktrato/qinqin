@@ -4,15 +4,16 @@ A dictionary entry can carry its inflection tables as entry attrs (`attrs` of th
 attr a JSON object in a string. The German dictionary packs write them (`server/tools/germanpacks/tables.go`, from
 German Wiktionary's inflection tables via kaikki.org), and so does `ru-words` for Russian
 (`server/tools/russianpacks/tables.go`, from OpenRussian's export, #710), and `pt-words` for European Portuguese
-(`server/tools/portuguesepacks/tables.go`, from English Wiktionary via kaikki.org, #736), and `es-words` for Spanish
-(`server/tools/spanishpacks/tables.go`, from English Wiktionary via kaikki.org, #207); the importer keeps a `json` pack's `attrs` as they are
+(`server/tools/portuguesepacks/tables.go`, from English Wiktionary via kaikki.org, #736), `es-words` for Spanish
+(`server/tools/spanishpacks/tables.go`, from English Wiktionary via kaikki.org, #207), and `lt-words` for Lithuanian
+(`server/tools/lithuanianpacks/tables.go`, from English Wiktionary via kaikki.org, #206); the importer keeps a `json` pack's `attrs` as they are
 (`server/internal/dict/import.go`, at most 16 KiB a value; the first line of a word that has an attr gives it). A
 pack owns the attr keys it writes anywhere: a refresh replaces them, and drops one a word no longer has.
 
 | Attr | Shape | Example |
 | --- | --- | --- |
-| `declension` | `{"<column>": {"<case>": [cells]}}`: columns `singular`, `masculine`, `feminine`, `neuter`, `plural` (a noun has the numbers, a Russian adjective the three genders and the plural); cases `nominative`, `genitive`, `dative`, `accusative`, `instrumental`, `prepositional` (Russian), and the row `short` (a Russian adjective's short form); a cell is the article and the form (German) or the form (Russian) | `{"singular":{"nominative":["das Haus"],"dative":["dem Haus","dem Hause"],…},"plural":{…}}` |
-| `conjugation` | tenses `present`, `preterite`, `imperfect`, `pluperfect` (Portuguese indicative), `future` (a Russian perfective verb's simple future; the Portuguese future), `conditional`, `past` (Präteritum; Russian past), `perfect`, `subjunctive-ii` (the simple Konjunktiv II), `present-subjunctive`, `imperfect-subjunctive`, `future-subjunctive`, `personal-infinitive` (Portuguese), each `{"<slot>": [forms]}` with the persons `1s` `2s` `3s` `1p` `2p` `3p`, or, for the Russian past, `masculine` `feminine` `neuter` `plural`; `imperative` and `negative-imperative` (`{"2s": […], "3s": […], "1p": […], "2p": […], "3p": […]}`; German has `2s` and `2p`), `gerund`, `participle` and `auxiliary` (lists) | `{"present":{"1s":["gehe"],…},"participle":["gegangen"],"auxiliary":["sein"]}` |
+| `declension` | `{"<column>": {"<case>": [cells]}}`: columns `singular`, `masculine`, `feminine`, `neuter`, `plural`, `masculine-plural`, `feminine-plural` (a noun has the numbers, a Russian adjective the three genders and the plural, a Lithuanian adjective its two genders in the singular and in the plural); cases `nominative`, `genitive`, `dative`, `accusative`, `instrumental`, `prepositional` (Russian), `locative`, `vocative` (Lithuanian), and the row `short` (a Russian adjective's short form); a cell is the article and the form (German) or the form (Russian) | `{"singular":{"nominative":["das Haus"],"dative":["dem Haus","dem Hause"],…},"plural":{…}}` |
+| `conjugation` | tenses `present`, `preterite`, `imperfect`, `pluperfect` (Portuguese indicative), `future` (a Russian perfective verb's simple future; the Portuguese future), `conditional`, `past` (Präteritum; Russian past; Lithuanian past), `past-frequentative` (Lithuanian: eĩdavau), `perfect`, `subjunctive-ii` (the simple Konjunktiv II), `present-subjunctive`, `imperfect-subjunctive`, `future-subjunctive`, `personal-infinitive` (Portuguese), each `{"<slot>": [forms]}` with the persons `1s` `2s` `3s` `1p` `2p` `3p`, or, for the Russian past, `masculine` `feminine` `neuter` `plural`; `imperative` and `negative-imperative` (`{"2s": […], "3s": […], "1p": […], "2p": […], "3p": […]}`; German has `2s` and `2p`), `gerund`, `participle` and `auxiliary` (lists) | `{"present":{"1s":["gehe"],…},"participle":["gegangen"],"auxiliary":["sein"]}` |
 | `comparison` | `comparative`, `superlative` (lists) | `{"comparative":["besser"],"superlative":["am besten"]}` |
 | `grammar` | Russian (`grammar.json`): `{"pos", "gender", "animate", "indeclinable", "number", "aspect", "aspectPartners", "genderPartners"}`: `pos` `noun` `verb` `adjective` `other`; `gender` `m` `f` `n` `common`; `animate` a boolean; `indeclinable` true or absent; `number` `singular-only` or `plural-only`; `aspect` `imperfective`, `perfective` or `biaspectual`; the partners lists of stressed forms (a verb's aspect partners, a noun's other-gender partner). Portuguese: `{"pos", "gender", "uniform", "number", "plural", "feminine", "femininePlural", "parts"}`: `gender` `m`, `f` or `common` (one form for both, o/a estudante; none when it changes with the meaning, o/a capital); `uniform` true for an adjective with one form for both genders (feliz); the lists of the plural, feminine and feminine plural forms; `parts` a contraction's (do: `["de","o"]`). Absent members are unknown | `{"pos":"verb","aspect":"perfective","aspectPartners":["говори́ть"]}` |
 | `variety` | Portuguese (`pt-words`): `PT` (a word of Portugal only), `BR` (a word or spelling of Brazil only), `pre1990` (a spelling from before the 1990 agreement); absent: common to both. Spanish (`es-words`, #207): `ES` (a word of Spain only), `LatAm` (a word or spelling of Latin America only), `old` (a spelling the Real Academia no longer uses: *zebra* for *cebra*); absent: common to both. Typed answers never count an entry with `BR` or `pre1990` as another word (`cards/typed-answers.json`) | `PT` |
@@ -55,6 +56,19 @@ negative imperative's forms without no (hables); the gerund; the masculine singu
 and the pronominal table that English Wiktionary gives after the verb's own table. A noun's `gender` is `common` for
 one form of both genders (el/la estudiante, el/la mar); a feminine noun's masculine counterpart (hija: hijo) is not
 its plural. Another spelling's entry (`spelling`) has no tables.
+The Lithuanian writer (`lt-words`): every form keeps the accent marks English Wiktionary writes (acute, grave or tilde
+over the stressed syllable, `docs/contracts/languages/accents.json`), without the dot it adds over an accented i or j.
+A noun's column only with all seven cases (six when the source has no vocative); an adjective's four columns from its
+declension template's positive block (the `lt-decl-adj` templates list, by position, the positive, comparative and
+superlative forms and then their definite forms; the source's tags do not tell them apart): the comparative,
+superlative and definite (pronominal) forms (gerèsnis, geriáusias, geróji) are left out of the table and kept in
+`lt-forms`, the first two tagged `COMP` and `Supr`. A form tagged comparative, superlative or definite, a table's dash
+for a missing form and a verb's participle declension make no declension; a personal pronoun keeps only the column
+whose nominative is the pronoun itself (aš: its singular). A verb's
+tenses come from the `lt-conj` template's 35 forms in their fixed order: present, past, past frequentative, future
+and conditional (each only with all six persons), then the imperative's `2s`, `3s` (the te- form), `1p`, `2p`, `3p`. A
+cell lists the source's alternatives in its order (eĩname, eĩnam). The comparison is an adverb's forms tagged only
+comparative or superlative.
 
 The reader (`tables.json` `cases`, web `lib/entry/inflection.ts`): a value that is not a JSON object, or a member
 that should be a list and is not, is no table (`null`); an unknown member, number, case, tense or person is skipped,

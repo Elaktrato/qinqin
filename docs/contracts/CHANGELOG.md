@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Lithuanian tables and forms (contract 271)
+
+- **`inflection/tables.json`** (version 4, #206): declension rows `locative` and `vocative` (after `prepositional`,
+  before `short`), columns `masculine-plural` and `feminine-plural` (a Lithuanian adjective, after `plural`) and the
+  tense `past-frequentative` (after `past`); three Lithuanian cases. The two cases that showed an unknown case with
+  `vocative` now use `ablative`.
+- **`lemma/forms.json`** labels: `freq` is "past frequentative"; `loc2` "locative" as before (a Lithuanian locative).
+- **Levels packs** (`levels.json`, #203): an entry `{"form", "reading", "key"}` may name its word by dictionary entry
+  key, tried first, as a deck pack's entry does (`deck-packs/README.md`); without a live word of that key the form and
+  reading resolve as before. `lt-levels` gives keys: Lithuanian words spelt alike fold to one plain reading.
+
 ## Malay Starter words (contract 270)
 
 - **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `ms` (Malay, #210) with Russian's three

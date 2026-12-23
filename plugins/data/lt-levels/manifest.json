@@ -1,0 +1,11 @@
+{
+  "id": "lt-levels",
+  "name": "Lithuanian levels, estimated (not official)",
+  "version": "2026-12-23",
+  "type": "levels",
+  "language": "lt",
+  "license": "CC BY-SA 4.0",
+  "attribution": "qinqin contributors (the level placements, https://github.com/Elaktrato/qinqin); the order within each level from the lt-frequency pack (FrequencyWords by Hermit Dave (https://github.com/hermitdave/FrequencyWords, commit 525f9b5), from the OpenSubtitles 2018 corpus (opus.nlpl.eu); word forms grouped by the words and forms of lt-words and lt-forms (English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)); words and forms Wiktionary lacks from lt-words-ai and lt-forms-ai (written by an AI model (Claude, Anthropic) for qinqin; qinqin contributors))",
+  "notice": "Estimated A1–B2 word levels for Lithuanian, not official levels: qinqin's own estimate, made without any examination's word list. Every word was placed by hand, from a list of the words of the Lithuanian dictionary ranked by how often they occur in film and TV subtitles ([FrequencyWords](https://github.com/hermitdave/FrequencyWords), OpenSubtitles 2018, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the lt-frequency pack), and each level lists its words in that order. The pack holds 4738 entries of 4728 words (a word spelt and stressed alike with two different meanings, such as ir \"and\" and \"even\", is listed under each). A word can be a level off, and a basic word the Lithuanian dictionary has no entry for has no level. The placements were made and reviewed by agents acting as native-speaker teachers of Lithuanian, not yet by a person.",
+  "format": "json"
+}
