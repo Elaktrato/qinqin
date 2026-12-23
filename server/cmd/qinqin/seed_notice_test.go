@@ -44,7 +44,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ms-grammar":      {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "Indonesian", "Malaysia"},
 		"pt-decks":        {"CC BY 4.0", "Wiktionary", "agents acting as native-speaker teachers", "native German and English speakers", "not yet by a person"},
 		"ms-decks":        {"CC BY 4.0", "Wiktionary", "AI-written", "agents acting as native-speaker teachers", "not yet by a person"},
-		"ko-decks":        {"CC BY 4.0", "Basic Korean Dictionary", "CC BY-SA 2.0 KR", "drafted by an AI model", "not yet reviewed"},
+		"ko-decks":        {"CC BY 4.0", "Basic Korean Dictionary", "CC BY-SA 2.0 KR", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ja-sentences-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC BY-SA 4.0",
 			"0d1d341", "Tatoeba id"},
 		"ja-glosses-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[tanos.co.uk](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "CC BY-SA 4.0",

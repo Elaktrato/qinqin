@@ -1,10 +1,9 @@
 # ko-decks: review of the Korean theme decks (#209, K17)
 
-**Not yet teacher-reviewed.** The eight decks, their order, titles and notes (English and German), and the English
-meanings added for the deck words in `server/tools/koreanpacks/overrides.tsv` were drafted by an AI model (Claude,
-Anthropic) in one session that could not start separate reviewer agents. No agent acting as a teacher and no person has
-reviewed them yet; the project's rule is that ready-made decks are reviewed by teacher agents before they are called
-reviewed. The owner reviews in use.
+**Reviewed by agents acting as native-speaker teachers, not yet by a person.** The eight decks, their order, titles
+and notes (English and German), and the English meanings added for the deck words in
+`server/tools/koreanpacks/overrides.tsv` were drafted by an AI model (Claude, Anthropic), then reviewed in one round by
+two independent agents (below). No person has reviewed them yet; the owner reviews in use.
 
 ## What the draft did
 
@@ -18,18 +17,89 @@ reviewed. The owner reviews in use.
 - Homographs named by key: 네 yes (not four or your), 저 I, 일/이 the numerals, 분 the honorific person and 분 the
   minute, 차 tea, 배 pear, 사과 apple, 듣다 hear, 걷다 walk, 묻다 ask, 붓다 pour, 쓰다 write, 이르다 reach, 장인 the
   father-in-law, 부인 the wife.
-- Particles: the cards show one particle each; the note and the per-word draft notes (the review files) give them in
+- Particles: the cards show one particle each; the note and the per-word notes (the review files) give them in
   sentences. Their English meanings in krdict-en were only romanizations, so their first sense gets a meaning in
   `overrides.tsv` (also some counters, 누구, 그것, 님, 외삼촌's broken text, 빌라 and 비닐).
-- Irregular verbs: 53, grouped by kind (ㅂ, ㄷ, ㅅ, 르, ㅎ, ㅡ, ㄹ, 러, 여). ㄹ-dropping and ㅡ-dropping verbs are
-  regular in school grammar (학교 문법) but taught as irregular in most learner textbooks; they are in, and the note
-  names regular look-alikes.
+- Irregular verbs grouped by kind (ㅂ, ㄷ, ㅅ, 르, ㅎ, ㅡ, ㄹ, 러, 여).
 
-## What the review should check
+## Review round 1 (2026-12-23)
 
-The review files (one TSV per deck: word, key, the meaning a card shows, the draft's note) were handed to the
-orchestrating session for independent teacher reviews: a Korean teacher on every list (choice, order, homograph,
-register of the address terms, the irregular groups), German and English speakers on the false friends and the
-German notes, and the meanings added in `overrides.tsv`. Open points: whether 감사하다 should be the adjective or the
-verb entry; whether 있다 should be the adjective (existence, possession) or the verb entry; whether the ㄹ and ㅡ verbs
-belong in the irregular deck; 층's first meaning in krdict-en is "layer", not "floor".
+Two independent agents reviewed the review files (one TSV per deck: word, key, the meaning a card shows, a note; and
+the titles and notes): **a Korean teacher from Seoul who teaches adult learners** (every list: choice, order,
+homographs, meanings, register of the address terms, the irregular groups, the English notes) and **a German teacher
+and translator who knows Korean** (the German titles and notes, and the false friends for German speakers). Every
+blocking finding and the minor ones were applied except those listed under "Not taken".
+
+### What changed
+
+- **Meanings** (`overrides.tsv`; each line restates the sense krdict's Korean definition gives, in better English; no
+  meaning is moved to another sense): 생선 "fish (as food)" (not "raw fish": that is 회), 린스 "hair conditioner"
+  (not "rinse"), 커피's first sense now starts with "coffee" (the Starter review's line amended, not a second one:
+  krdict's sense 1 is the roasted beans and their powder, which "coffee" names too), 어르신 sense 1 "someone else's
+  father (honorific)" and sense 2 "elderly person (honorific); sir, madam (to an elder)", 계시다 "stay, live
+  (honorific)" and "be, stay (honorific)", 괜찮다 "all right, okay", 여기 "here, this place", 저기 "over there, that
+  place", 층 sense 2 "floor, storey", 아저씨 "middle-aged man, mister" and 아주머니 "middle-aged woman, ma'am" (their
+  second sense; the first is the uncle or aunt), 동생 "younger sibling", 사장님 "boss, (company) president; shop
+  owner", 계산 sense 3 "paying, the bill", 어떻다 "how (is it), what kind" (was "such"), 빨갛다 "red" (was
+  "crimson"), 짓다 "build, make (rice, clothes, a house)", 파이팅 "Go for it! / Come on!"; and for the new words whose
+  krdict English is a romanization: 이다 "be (the copula)", 번째 "-th (ordinal)", 회 "raw fish, sashimi", -쯤
+  "about, around".
+- **Words added** (each by its exact key; 29 in, counting 깁스 in its new deck, and 1 out: 376 → 404 words):
+  - survival (50 → 53): 이다 (the copula `krdict:86232`, not the listing particle `krdict:86118`), 아니다, 한국어.
+  - numbers (59 → 67): 예순, 일흔, 여든, 아흔 (the numerals, as 쉰), 공 (zero, `krdict:18686`, not the ball), 억, 사람
+    (as a counter), 번째.
+  - family (47 → 52): 외할아버지, 외할머니, 시아버지, 장모, 아이 (the child, not the interjection).
+  - food (60 → 63): 회 (raw fish `krdict:87810`, not the counter), 포장 (packing, `krdict:71349`, not paving: 포장해
+    주세요), 배달.
+  - irregular (53 → 57): 고맙다, 눕다 (ㅂ), 따르다 (follow) and 들르다, which look like 르 verbs but only drop ㅡ.
+  - particles (34 → 36): 이다, -쯤 (`krdict:88691`, a suffix in krdict, written -쯤).
+  - loanwords (45 → 49): 엘리베이터, 와이파이, 스마트폰, and 깁스 moved here from the false friends.
+  - false friends (28 → 27): 깁스 out (German Gips is the cast too, so it is no false friend for German speakers).
+- **Notes**: survival (de) "Die wichtigsten Wörter und Wendungen", the polite forms "sind davon abgeleitet", "안녕
+  allein sagt man nur unter Freunden und zu Kindern", and 저기요 and 어떻게 (not headwords) named in both languages;
+  numbers: native numbers go only up to 99, 공 for zero in phone numbers, the German wording asked for ("rein
+  koreanischen", "verkürzt", "stehen für Minuten, Datumsangaben, Geldbeträge", "heißt also"); family: 동생 "a younger
+  brother or sister", uncles, aunts and grandparents by side (외-), "Ältere spricht man weder mit „du“ noch mit „Sie“
+  oder dem Namen an", "이모 die Wirtin eines kleinen Lokals", 친구 a friend of your own age; food: 잘 먹겠습니다,
+  포장해 주세요, "dient als Gruß", "bezahlt wird oft an der Kasse", "Gleich geschrieben, aber verschiedene Wörter";
+  irregular: "an ending that starts with a vowel", ㅂ→오 in 돕다, 러 (이르다, 이르러요), 하다 → 해요, ㅡ- and
+  ㄹ-dropping "strictly regular but learnt here", "Ähnlich aussehend, aber regelmäßig"; particles: "으로 (but 로
+  after ㄹ)" and the German wording asked for; loanwords: 오토바이 and 와이셔츠 were made in Japan from English parts
+  and came via Japanese (셀카 named as a Korean coinage instead), "Englischsprachige kennen sie nicht", 깁스 from
+  German; false friends: 미팅 is "also" a group blind date (at work it is a business meeting, as in English), 핸들,
+  린스 and 프로 for English speakers, 깁스 out, and in German 원피스, 헬스, 서비스 "etwas, das aufs Haus geht", 호프
+  "eine Bierkneipe". The English and German notes say the same things.
+- **Per-word notes** (the review files): 누구 + 가 → 누가, 수고하다 to staff or equals and not to seniors, 쉰, 몇,
+  친구, 씨 (with the full or given name; 김 씨 sounds condescending), 돕다 (도와요 but 도우면), 어떻다 (어떻게 keeps
+  ㅎ), 오토바이, 와이셔츠, 백미러 and 모닝콜 via Japanese, 아이스커피 "ice coffee" = iced coffee (kept, with that
+  note), 프로 (percent from Dutch procent; 프로그램 and "pro" are other words written 프로), 미팅, 펑크 (펑크 내다;
+  punk music is the same spelling), 클래식 (클래식한, classic in style).
+
+### Not taken, and why
+
+- **A gloss of the deck's own on the card** (asked for 커피, and the way the findings wanted 어르신 and 핸들 fixed):
+  a deck pack has no such field (`docs/contracts/deck-packs/README.md`: an entry is key, form and reading); a card
+  shows the dictionary's meanings, and a list its first one. Only `overrides.tsv` changes what a card shows, and it
+  restates krdict's own senses. So:
+  - **핸들** keeps "handle, grip" first: krdict's sense 1 *is* the handle (a part to open, lift or hold by hand); the
+    steering wheel is sense 2, which the card shows below it. The deck notes now say 핸들 is a steering wheel.
+  - **어르신** keeps "someone else's father (honorific)" first, as krdict's sense 1 defines it; sense 2, the elder,
+    now reads "elderly person (honorific); sir, madam (to an elder)".
+  - **층** shows "layer" first (krdict's sense 1); sense 2 now reads "floor, storey". **계산** shows "calculation"
+    first; sense 3 now reads "paying, the bill". **몇**, **식당** and **형제** keep krdict's first sense ("some,
+    several"; "cafeteria, restaurant"; "brothers"): it is what krdict defines first, and the asked-for meaning is the
+    next sense on the card. 부르다 already starts with "call" and has "sing" as its fourth sense.
+- **Not headwords of `ko-words`** (left out; the notes give the form where it fits): 저기요, 어떻게, 잘 먹겠습니다
+  (survival and food notes), 쯤 as a free word (in as the suffix -쯤), and the false friends 아이쇼핑, 스킨 (toner),
+  매직 (marker), 화이트 (correction fluid).
+- Duplicates across decks (물, 그릇, 메뉴, 노트북, 아르바이트, 아프다, 맵다, 커피, 고맙다, 이다): kept, as the reviewer
+  allowed.
+
+### Open points for a next round
+
+Whether 감사하다 should be the adjective or the verb entry; whether 있다 should be the adjective (existence,
+possession) or the verb entry; whether a deck pack should carry a gloss per word (a format change, ContractVersion and
+contract fixtures) so that 핸들, 어르신 and 층 can show their everyday meaning first.
+
+The review files of the current data (one TSV per deck: word, key, the first sense a card shows with
+`overrides.tsv` applied, the note, and the next senses) are written for the next round.

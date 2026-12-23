@@ -58,7 +58,7 @@ which the image downloads and checks when it is built):
 | Malay grammar (≈ A1–B1) (`ms-grammar`) | Grammar lessons for Standard Malay of Malaysia ≈ A1 to B1 explained in English, with six sounds-and-spelling lessons in IPA, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | European Portuguese theme decks (`pt-decks`) | Eight ready-made decks (survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil, forms of address, false friends for English and for German speakers), chosen for qinqin from the Wiktionary-based `pt-words`; their pronunciation and meanings come from the installed packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | Malay theme decks (`ms-decks`) | Seven ready-made decks (survival words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words that differ from Indonesian, words from English, counting words), chosen for qinqin from the Malay dictionaries; their meanings come from the installed `enwiktionary-ms-en` and `ms-en-ai` packs; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
-| Korean theme decks (`ko-decks`) | Eight ready-made decks (survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers), chosen for qinqin from the Basic Korean Dictionary (`ko-words`) by entry key, so homographs stay apart; their pronunciation and meanings come from the installed krdict packs; drafted by an AI model, not yet reviewed by teacher agents or a person | CC BY 4.0 |
+| Korean theme decks (`ko-decks`) | Eight ready-made decks (survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers), chosen for qinqin from the Basic Korean Dictionary (`ko-words`) by entry key, so homographs stay apart; their pronunciation and meanings come from the installed krdict packs; drafted by an AI model, then reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Japanese grammar points (OpenJLPT) (`ja-grammar-openjlpt`) | OpenJLPT's grammar points: patterns, meanings, formation, notes and example sentences | CC BY-SA 4.0 (OpenJLPT contributors) |
 | Chinese course (≈ HSK 1–4) (`zh-course`), Japanese course (≈ JLPT N5–N3) (`ja-course`) | The [courses](Courses): units, themes and reading texts written for qinqin | CC BY 4.0 |
 | Historical character forms (`glyph-forms`) | Oracle bone, bronze, seal and clerical script drawings from Wikimedia Commons (see "Historical character forms" below) | Each drawing its own: public domain, CC0, CC BY or CC BY-SA 2.0–4.0, credited per drawing |
@@ -587,13 +587,13 @@ From those and two more sources the same tool builds:
 
 `ko-decks` (project, `decks`, K17; committed in `plugins/data/ko-decks`, CC BY 4.0) holds eight theme decks under
 Ready-made decks: survival words and phrases, numbers and counters, family and forms of address, food and the
-restaurant, 53 irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers,
+restaurant, 57 irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers,
 titled and explained in English and German. Each word names its `ko-words` entry by key (사과 the apple is
 `krdict:66371`, not the apology `krdict:15830`). `go run ./tools/koreanpacks decks --out ../plugins/data/ko-decks/decks.json
 --words /tmp/ko-packs/ko-words` writes `decks.json` from `server/tools/koreanpacks/theme-decks.json` and stops on a key
 `ko-words` lacks or writes otherwise; the workflow runs it on every build. The deck words whose English equivalent in
-krdict is only a romanization (the particles, some counters) get a first meaning in `overrides.tsv`. Drafted by an AI
-model, **not yet reviewed by teacher agents or a person** (`REVIEW.md`).
+krdict is only a romanization (the particles, some counters) or misled get a meaning in `overrides.tsv`. Drafted by an
+AI model, then **reviewed by agents acting as native-speaker teachers, not yet by a person** (`REVIEW.md`).
 
 `server/tools/tatoeba` (`go run ./tools/tatoeba korean`) adds the example sentences:
 

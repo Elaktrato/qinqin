@@ -1,16 +1,17 @@
 # Korean theme decks (`ko-decks`)
 
 Eight ready-made Korean decks for Flashcards → Ready-made decks (#209, Korean plan K17, using the deck packs of #726):
-survival words and phrases (50 words), numbers and counters (59), family and forms of address (47), food and the
-restaurant (60), irregular verbs (53), particles (34), loanwords and Konglish (45) and false friends for English and
-German speakers (28).
+survival words and phrases (53 words), numbers and counters (67), family and forms of address (52), food and the
+restaurant (63), irregular verbs (57), particles (36), loanwords and Konglish (49) and false friends for English and
+German speakers (27).
 
 ## Authorship and licence
 
 - The choice of words, their order and the deck titles and notes (English and German) were written for qinqin: an AI
-  model (Claude, Anthropic) drafted the lists from the Basic Korean Dictionary pack `ko-words`.
-- **Not yet reviewed** by agents acting as native-speaker teachers, nor by a person (`REVIEW.md`). Corrections are
-  welcome.
+  model (Claude, Anthropic) drafted the lists from the Basic Korean Dictionary pack `ko-words`, then they were reviewed.
+- **Reviewed by agents acting as native-speaker teachers (a Korean teacher of adult learners and, for the German
+  notes and the false friends, a German teacher and translator who knows Korean), not yet by a person** (`REVIEW.md`).
+  Corrections are welcome.
 - Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International), https://creativecommons.org/licenses/by/4.0/,
   see `LICENSE`. Credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin.
 
@@ -23,8 +24,9 @@ German speakers (28).
   Dictionary (한국어기초사전, https://krdict.korean.go.kr, CC BY-SA 2.0 KR), as the meaning packs' keys are.
 - A learner sees a word's pronunciation and meanings from the installed packs `ko-words` and `krdict-en` (CC BY-SA 2.0
   KR). Where the dictionary's English equivalent of a deck word is only a romanization ("ga" for the particle 가, "mari"
-  for the counter 마리) or missing, `server/tools/koreanpacks/overrides.tsv` gives its first sense an English meaning,
-  which the build of `krdict-en` applies; the export's text is never edited by hand.
+  for the counter 마리), missing or misleading (생선 "raw fish", 린스 "rinse"), `server/tools/koreanpacks/overrides.tsv`
+  gives that sense an English meaning restating krdict's own definition, which the build of `krdict-en` applies; the
+  export's text is never edited by hand. A deck word carries no gloss of its own: a card shows the dictionary's meanings.
 - Words are in their dictionary form (주다, not 주세요); the notes give the everyday forms.
 
 ## How it is built

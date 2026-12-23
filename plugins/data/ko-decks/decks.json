@@ -2,7 +2,7 @@
   "version": 1,
   "language": "ko",
   "decks": [
-    {"id":"survival","note":{"de":"Die Wörter stehen in der Grundform; die höflichen Formen kommen von ihnen: 안녕하세요 (Hallo) von 안녕하다, 감사합니다 und 고맙습니다 (danke) von 감사하다 und 고맙다, 죄송합니다 (Entschuldigung) von 죄송하다, 주세요 (bitte geben Sie mir) von 주다. Wer geht, sagt 안녕히 계세요; wer bleibt, 안녕히 가세요. 안녕 allein nur unter Freunden und zu Kindern.","en":"Words are in their dictionary form, and the polite forms you hear come from them: 안녕하세요 (hello) from 안녕하다, 감사합니다 and 고맙습니다 (thank you) from 감사하다 and 고맙다, 죄송합니다 (sorry) from 죄송하다, 주세요 (please give me) from 주다. When leaving, say 안녕히 계세요 to those who stay; to someone leaving, 안녕히 가세요. 안녕 alone is for friends and children."},"title":{"de":"Wichtige Wörter und Wendungen für die ersten Tage","en":"Survival words and phrases"},"entries":[
+    {"id":"survival","note":{"de":"Die Wörter stehen in der Grundform; die höflichen Formen, die man hört, sind davon abgeleitet: 안녕하세요 (Hallo) von 안녕하다, 감사합니다 und 고맙습니다 (danke) von 감사하다 und 고맙다, 죄송합니다 (Entschuldigung) von 죄송하다, 주세요 (bitte geben Sie mir) von 주다. Wer geht, sagt 안녕히 계세요; wer bleibt, 안녕히 가세요. 안녕 allein sagt man nur unter Freunden und zu Kindern. Mit 저기요 spricht man jemanden an; 어떻게? heißt wie?","en":"Words are in their dictionary form, and the polite forms you hear come from them: 안녕하세요 (hello) from 안녕하다, 감사합니다 and 고맙습니다 (thank you) from 감사하다 and 고맙다, 죄송합니다 (sorry) from 죄송하다, 주세요 (please give me) from 주다. When leaving, say 안녕히 계세요 to those who stay; to someone leaving, 안녕히 가세요. 안녕 alone is for friends and children. 저기요 (excuse me!) calls someone; 어떻게? is how?"},"title":{"de":"Die wichtigsten Wörter und Wendungen","en":"Survival words and phrases"},"entries":[
       {"key":"krdict:17298","form":"안녕"},
       {"key":"krdict:72523","form":"안녕하다"},
       {"key":"krdict:28415","form":"안녕히"},
@@ -29,6 +29,7 @@
       {"key":"krdict:26902","form":"천천히"},
       {"key":"krdict:70744","form":"도와주다"},
       {"key":"krdict:71692","form":"이름"},
+      {"key":"krdict:26910","form":"한국어"},
       {"key":"krdict:44506","form":"저"},
       {"key":"krdict:17863","form":"여기"},
       {"key":"krdict:62258","form":"거기"},
@@ -44,6 +45,8 @@
       {"key":"krdict:67848","form":"왜"},
       {"key":"krdict:29750","form":"얼마"},
       {"key":"krdict:68797","form":"있다"},
+      {"key":"krdict:86232","form":"이다"},
+      {"key":"krdict:26878","form":"아니다"},
       {"key":"krdict:89917","form":"없다"},
       {"key":"krdict:79033","form":"좋다"},
       {"key":"krdict:66231","form":"맞다"},
@@ -54,7 +57,7 @@
       {"key":"krdict:62239","form":"아프다"},
       {"key":"krdict:64031","form":"수고하다"}
     ]},
-    {"id":"numbers","note":{"de":"Das Koreanische hat zwei Zahlenreihen. Die koreanischen (하나, 둘, 셋) zählen Dinge, Personen, Stunden und Lebensjahre und werden vor einem Zählwort kürzer: 한 개, 두 명, 세 시, 스무 살. Die sinokoreanischen (일, 이, 삼) nennen Minuten, Daten, Geld, Stockwerke und Telefonnummern: 삼십 분, 오천 원. 3:30 Uhr ist 세 시 삼십 분. Das Zählwort folgt der Zahl: 커피 두 잔.","en":"Korean has two sets of numbers. The native ones (하나, 둘, 셋) count things, people, hours and years of age, and shorten before a counter: 한 개, 두 명, 세 시, 스무 살. The Sino-Korean ones (일, 이, 삼) give minutes, dates, money, floors and phone numbers: 삼십 분, 오천 원. So 3:30 is 세 시 삼십 분. The counter follows the number: 커피 두 잔."},"title":{"de":"Zahlen und Zählwörter","en":"Numbers and counters"},"entries":[
+    {"id":"numbers","note":{"de":"Das Koreanische hat zwei Zahlenreihen. Die rein koreanischen (하나, 둘, 셋) zählen Dinge, Personen, Stunden und Lebensjahre, reichen nur bis 99 und werden vor einem Zählwort verkürzt: 한 개, 두 명, 세 시, 스무 살. Die sinokoreanischen (일, 이, 삼) stehen für Minuten, Datumsangaben, Geldbeträge, Stockwerke und Telefonnummern (die Null heißt dort 공): 삼십 분, 오천 원. 3:30 Uhr heißt also 세 시 삼십 분. Das Zählwort folgt der Zahl: 커피 두 잔.","en":"Korean has two sets of numbers. The native ones (하나, 둘, 셋) count things, people, hours and years of age, go only up to 99 and shorten before a counter: 한 개, 두 명, 세 시, 스무 살. The Sino-Korean ones (일, 이, 삼) give minutes, dates, money, floors and phone numbers (zero is 공 there): 삼십 분, 오천 원. So 3:30 is 세 시 삼십 분. The counter follows the number: 커피 두 잔."},"title":{"de":"Zahlen und Zählwörter","en":"Numbers and counters"},"entries":[
       {"key":"krdict:20279","form":"하나"},
       {"key":"krdict:34869","form":"둘"},
       {"key":"krdict:29602","form":"셋"},
@@ -69,12 +72,17 @@
       {"key":"krdict:31570","form":"서른"},
       {"key":"krdict:87909","form":"마흔"},
       {"key":"krdict:93500","form":"쉰"},
+      {"key":"krdict:87910","form":"예순"},
+      {"key":"krdict:68745","form":"일흔"},
+      {"key":"krdict:93503","form":"여든"},
+      {"key":"krdict:93507","form":"아흔"},
       {"key":"krdict:73278","form":"한"},
       {"key":"krdict:71458","form":"두"},
       {"key":"krdict:17194","form":"세"},
       {"key":"krdict:64556","form":"네"},
       {"key":"krdict:17822","form":"스무"},
       {"key":"krdict:21845","form":"영"},
+      {"key":"krdict:18686","form":"공"},
       {"key":"krdict:31523","form":"일"},
       {"key":"krdict:71125","form":"이"},
       {"key":"krdict:61854","form":"삼"},
@@ -88,9 +96,11 @@
       {"key":"krdict:36019","form":"백"},
       {"key":"krdict:17167","form":"천"},
       {"key":"krdict:64558","form":"만"},
+      {"key":"krdict:67175","form":"억"},
       {"key":"krdict:66236","form":"몇"},
       {"key":"krdict:22784","form":"개"},
       {"key":"krdict:70812","form":"명"},
+      {"key":"krdict:58161","form":"사람"},
       {"key":"krdict:27780","form":"분"},
       {"key":"krdict:51771","form":"마리"},
       {"key":"krdict:62537","form":"권"},
@@ -103,6 +113,7 @@
       {"key":"krdict:40639","form":"대"},
       {"key":"krdict:59921","form":"가지"},
       {"key":"krdict:26846","form":"번"},
+      {"key":"krdict:59074","form":"번째"},
       {"key":"krdict:67887","form":"살"},
       {"key":"krdict:65108","form":"시"},
       {"key":"krdict:62842","form":"시간"},
@@ -115,7 +126,7 @@
       {"key":"krdict:17304","form":"개월"},
       {"key":"krdict:90851","form":"주일"}
     ]},
-    {"id":"family","note":{"de":"Ältere Geschwister heißen je nach Geschlecht des Sprechers: Ein Mann sagt 형 und 누나, eine Frau 오빠 und 언니; 동생 ist jedes jüngere Geschwister. Onkel und Tanten unterscheiden sich nach Vater- und Mutterseite. Ältere redet man nicht mit „du“ oder dem Namen an, sondern mit einem Titel (어머니, 선배님, 사장님); dieselben Wörter gelten für Fremde: 아저씨 für einen Mann, 이모 für die Wirtin.","en":"Older siblings are named by the speaker's sex: a man says 형 and 누나, a woman 오빠 and 언니; 동생 is any younger sibling. Uncles and aunts differ by side of the family. Elders are not called 'you' or by name but by a title (어머니, 선배님, 사장님), and the same words address strangers: 아저씨 for a man, 이모 for the woman running a small restaurant."},"title":{"de":"Familie und Anrede","en":"Family and forms of address"},"entries":[
+    {"id":"family","note":{"de":"Ältere Geschwister heißen je nach Geschlecht des Sprechers: Ein Mann sagt 형 und 누나, eine Frau 오빠 und 언니; 동생 ist ein jüngerer Bruder oder eine jüngere Schwester. Bei Onkeln, Tanten und Großeltern unterscheidet man zwischen väterlicher und mütterlicher Seite (외-). Ältere spricht man weder mit „du“ noch mit „Sie“ oder dem Namen an, sondern mit einem Titel (어머니, 선배님, 사장님); damit spricht man auch Fremde an: 아저씨 einen Mann, 이모 die Wirtin eines kleinen Lokals. 친구 ist ein Freund im selben Alter.","en":"Older siblings are named by the speaker's sex: a man says 형 and 누나, a woman 오빠 and 언니; 동생 is a younger brother or sister. Uncles, aunts and grandparents differ by side of the family (외- is the mother's). Elders are not called 'you' or by name but by a title (어머니, 선배님, 사장님), and the same words address strangers: 아저씨 a man, 이모 the woman running a small restaurant. 친구 is a friend of your age."},"title":{"de":"Familie und Anrede","en":"Family and forms of address"},"entries":[
       {"key":"krdict:44487","form":"가족"},
       {"key":"krdict:62272","form":"부모님"},
       {"key":"krdict:71343","form":"아버지"},
@@ -124,11 +135,14 @@
       {"key":"krdict:67098","form":"엄마"},
       {"key":"krdict:74121","form":"할아버지"},
       {"key":"krdict:27375","form":"할머니"},
+      {"key":"krdict:26617","form":"외할아버지"},
+      {"key":"krdict:67858","form":"외할머니"},
       {"key":"krdict:31919","form":"남편"},
       {"key":"krdict:30196","form":"아내"},
       {"key":"krdict:62505","form":"부인"},
       {"key":"krdict:20240","form":"아들"},
       {"key":"krdict:30210","form":"딸"},
+      {"key":"krdict:62843","form":"아이"},
       {"key":"krdict:73223","form":"형제"},
       {"key":"krdict:20286","form":"형"},
       {"key":"krdict:68006","form":"오빠"},
@@ -148,8 +162,10 @@
       {"key":"krdict:63880","form":"손자"},
       {"key":"krdict:15599","form":"손녀"},
       {"key":"krdict:72158","form":"친척"},
+      {"key":"krdict:13967","form":"시아버지"},
       {"key":"krdict:65293","form":"시어머니"},
       {"key":"krdict:24887","form":"장인"},
+      {"key":"krdict:24820","form":"장모"},
       {"key":"krdict:29742","form":"친구"},
       {"key":"krdict:66306","form":"선배"},
       {"key":"krdict:73247","form":"후배"},
@@ -164,7 +180,7 @@
       {"key":"krdict:70493","form":"어르신"},
       {"key":"krdict:30200","form":"당신"}
     ]},
-    {"id":"food","note":{"de":"밥 ist gekochter Reis und auch eine Mahlzeit: 밥 먹었어요? (schon gegessen?) ist ein Gruß. Beilagen (반찬) sind gratis und werden nachgefüllt. Die Bedienung ruft man mit 저기요; man bestellt mit Gericht und Zahl: 김치찌개 두 개 주세요. 계산해 주세요 bittet um die Rechnung. Gleich geschrieben: 차 Tee oder Auto, 배 Birne, Bauch oder Schiff, 사과 Apfel oder Entschuldigung.","en":"밥 is cooked rice and also a meal: 밥 먹었어요? (have you eaten?) is a greeting. Side dishes (반찬) are free and refilled. Call staff with 저기요; order with the dish and a number: 김치찌개 두 개 주세요. 계산해 주세요 asks for the bill, often paid at the counter. Same spelling, other words: 차 tea or car, 배 pear, belly or boat, 사과 apple or apology."},"title":{"de":"Essen, Trinken und das Restaurant","en":"Food, drink and the restaurant"},"entries":[
+    {"id":"food","note":{"de":"밥 ist gekochter Reis und auch eine Mahlzeit: 밥 먹었어요? (schon gegessen?) dient als Gruß. Beilagen (반찬) sind gratis und werden nachgefüllt. Die Bedienung ruft man mit 저기요; man bestellt mit Gericht und Zahl: 김치찌개 두 개 주세요. Vor dem Essen sagt man 잘 먹겠습니다. Mit 계산해 주세요 bittet man um die Rechnung; bezahlt wird oft an der Kasse. 포장해 주세요: zum Mitnehmen. Gleich geschrieben, aber verschiedene Wörter: 차 Tee oder Auto, 배 Birne, Bauch oder Schiff, 사과 Apfel oder Entschuldigung.","en":"밥 is cooked rice and also a meal: 밥 먹었어요? (have you eaten?) is a greeting. Side dishes (반찬) are free and refilled. Call staff with 저기요; order with the dish and a number: 김치찌개 두 개 주세요. Before eating, say 잘 먹겠습니다. 계산해 주세요 asks for the bill, often paid at the counter; 포장해 주세요, to take away. Same spelling, other words: 차 tea or car, 배 pear, belly or boat, 사과 apple or apology."},"title":{"de":"Essen, Trinken und das Restaurant","en":"Food, drink and the restaurant"},"entries":[
       {"key":"krdict:62683","form":"밥"},
       {"key":"krdict:29596","form":"식사"},
       {"key":"krdict:27368","form":"아침"},
@@ -193,6 +209,7 @@
       {"key":"krdict:89811","form":"돼지고기"},
       {"key":"krdict:62268","form":"닭고기"},
       {"key":"krdict:26850","form":"생선"},
+      {"key":"krdict:87810","form":"회"},
       {"key":"krdict:15355","form":"계란"},
       {"key":"krdict:45275","form":"두부"},
       {"key":"krdict:90066","form":"야채"},
@@ -215,6 +232,8 @@
       {"key":"krdict:57299","form":"메뉴"},
       {"key":"krdict:91768","form":"주문하다"},
       {"key":"krdict:26229","form":"계산"},
+      {"key":"krdict:71349","form":"포장"},
+      {"key":"krdict:58797","form":"배달"},
       {"key":"krdict:58272","form":"먹다"},
       {"key":"krdict:64682","form":"마시다"},
       {"key":"krdict:70811","form":"맛있다"},
@@ -226,7 +245,7 @@
       {"key":"krdict:29316","form":"배고프다"},
       {"key":"krdict:58913","form":"배부르다"}
     ]},
-    {"id":"irregular","note":{"de":"Diese Verben ändern den Stamm vor einer Endung mit Vokal (-아요/-어요, -으니): ㅂ wird 우 (덥다, 더워요), ㄷ wird ㄹ (듣다, 들어요), ㅅ fällt weg (낫다, 나아요), 르 wird ㄹㄹ (모르다, 몰라요), ㅎ fällt weg (그렇다, 그래요), ㅡ fällt weg (쓰다, 써요). ㄹ fällt vor ㄴ, ㅂ und ㅅ weg (살다, 삽니다). Regelmäßig bleiben: 입다 (입어요), 받다, 닫다, 웃다, 씻다, 좋다.","en":"These verbs change their stem before a vowel ending (-아요/-어요, -으니): ㅂ becomes 우 (덥다, 더워요), ㄷ becomes ㄹ (듣다, 들어요), ㅅ drops (낫다, 나아요), 르 becomes ㄹㄹ (모르다, 몰라요), ㅎ drops (그렇다, 그래요), ㅡ drops (쓰다, 써요). ㄹ drops before ㄴ, ㅂ and ㅅ (살다, 삽니다). Look-alikes that stay regular: 입다 (입어요), 받다, 닫다, 웃다, 씻다, 좋다."},"title":{"de":"Unregelmäßige Verben","en":"Irregular verbs"},"entries":[
+    {"id":"irregular","note":{"de":"Sie ändern den Stamm vor einer Endung, die mit einem Vokal beginnt (-아요/-어요, -으니): ㅂ wird 우 (덥다, 더워요; 오 bei 돕다, 도와요), ㄷ wird ㄹ (듣다, 들어요), ㅅ fällt weg (낫다, 나아요), 르 wird ㄹㄹ (모르다, 몰라요), ㅎ fällt weg (그렇다, 그래요), 러 tritt hinzu (이르다, 이르러요), 하다 wird 해요. Der Wegfall von ㅡ (쓰다, 써요) und von ㄹ vor ㄴ, ㅂ, ㅅ (살다, 삽니다) ist eigentlich regelmäßig. Ähnlich aussehend, aber regelmäßig: 입다 (입어요), 받다, 웃다, 좋다.","en":"These verbs change their stem before an ending that starts with a vowel (-아요/-어요, -으니): ㅂ becomes 우 (덥다, 더워요; 오 in 돕다, 도와요), ㄷ becomes ㄹ (듣다, 들어요), ㅅ drops (낫다, 나아요), 르 becomes ㄹㄹ (모르다, 몰라요), ㅎ drops (그렇다, 그래요), 러 is added (이르다, 이르러요), 하다 gives 해요. Dropping ㅡ (쓰다, 써요) and ㄹ before ㄴ, ㅂ, ㅅ (살다, 삽니다) is strictly regular but learnt here. Regular look-alikes: 입다 (입어요), 받다, 웃다, 좋다."},"title":{"de":"Unregelmäßige Verben","en":"Irregular verbs"},"entries":[
       {"key":"krdict:44484","form":"덥다"},
       {"key":"krdict:72146","form":"춥다"},
       {"key":"krdict:62232","form":"어렵다"},
@@ -237,8 +256,10 @@
       {"key":"krdict:38323","form":"귀엽다"},
       {"key":"krdict:74131","form":"맵다"},
       {"key":"krdict:71290","form":"아름답다"},
+      {"key":"krdict:20041","form":"고맙다"},
       {"key":"krdict:17203","form":"돕다"},
       {"key":"krdict:60102","form":"굽다"},
+      {"key":"krdict:62063","form":"눕다"},
       {"key":"krdict:74104","form":"듣다"},
       {"key":"krdict:29667","form":"걷다"},
       {"key":"krdict:69471","form":"묻다"},
@@ -273,6 +294,8 @@
       {"key":"krdict:65103","form":"슬프다"},
       {"key":"krdict:26816","form":"나쁘다"},
       {"key":"krdict:73443","form":"끄다"},
+      {"key":"krdict:64547","form":"따르다"},
+      {"key":"krdict:67876","form":"들르다"},
       {"key":"krdict:69579","form":"살다"},
       {"key":"krdict:60317","form":"만들다"},
       {"key":"krdict:89445","form":"알다"},
@@ -281,7 +304,7 @@
       {"key":"krdict:73266","form":"푸르다"},
       {"key":"krdict:73277","form":"하다"}
     ]},
-    {"id":"particles","note":{"de":"Partikeln folgen dem Nomen und zeigen seine Rolle. Paare richten sich nach dem letzten Laut: nach Konsonant 이, 은, 을, 과, 으로; nach Vokal 가, 는, 를, 와, 로. 은/는 markiert das Thema oder einen Kontrast, 이/가 das Subjekt oder Neues: 저는 학생이에요, 누가 왔어요? 에 ist, wo man ist oder hingeht, 에서, wo etwas geschieht: 집에 있어요, 집에서 먹어요. Gesprochen fallen Partikeln oft weg.","en":"Particles follow a noun and show its role. Pairs depend on the noun's last sound: after a consonant 이, 은, 을, 과, 으로; after a vowel 가, 는, 를, 와, 로. 은/는 marks the topic or a contrast, 이/가 the subject or new information: 저는 학생이에요, 누가 왔어요? 에 is where you are or go, 에서 where something happens: 집에 있어요, 집에서 먹어요. In speech particles are often dropped."},"title":{"de":"Partikeln im Zusammenhang","en":"Particles in context"},"entries":[
+    {"id":"particles","note":{"de":"Partikeln stehen nach dem Nomen und zeigen seine Rolle. Bei Paaren entscheidet der letzte Laut des Nomens: nach Konsonant 이, 은, 을, 과, 으로 (aber 로 nach ㄹ); nach Vokal 가, 는, 를, 와, 로. 은/는 markiert das Thema oder einen Kontrast, 이/가 das Subjekt oder Neues: 저는 학생이에요, 누가 왔어요? 에 bezeichnet den Ort, an dem man ist oder wohin man geht, 에서 den Ort, an dem etwas geschieht: 집에 있어요, 집에서 먹어요. In der gesprochenen Sprache fallen Partikeln oft weg.","en":"Particles follow a noun and show its role. Pairs depend on the noun's last sound: after a consonant 이, 은, 을, 과, 으로 (but 로 after ㄹ); after a vowel 가, 는, 를, 와, 로. 은/는 marks the topic or a contrast, 이/가 the subject or new information: 저는 학생이에요, 누가 왔어요? 에 is where you are or go, 에서 where something happens: 집에 있어요, 집에서 먹어요. In speech particles are often dropped."},"title":{"de":"Partikeln im Zusammenhang","en":"Particles in context"},"entries":[
       {"key":"krdict:86289","form":"이"},
       {"key":"krdict:66341","form":"가"},
       {"key":"krdict:86111","form":"은"},
@@ -315,16 +338,21 @@
       {"key":"krdict:70070","form":"밖에"},
       {"key":"krdict:89214","form":"이나"},
       {"key":"krdict:89218","form":"나"},
-      {"key":"krdict:86116","form":"요"}
+      {"key":"krdict:86116","form":"요"},
+      {"key":"krdict:86232","form":"이다"},
+      {"key":"krdict:88691","form":"-쯤"}
     ]},
-    {"id":"loanwords","note":{"de":"Die meisten Lehnwörter kommen aus dem Englischen und werden nach dem Klang geschrieben: f wird ㅍ (커피), r und l sind beide ㄹ, ein Endkonsonant bekommt oft einen Vokal (버스, 스트레스). Lange Wörter werden gekürzt (에어컨, 리모컨), manche in Korea aus englischen Teilen gebildet (핸드폰, 오토바이, 파이팅). Einige kamen aus dem Deutschen oder über das Japanische (아르바이트, 알레르기, 라면).","en":"Most loanwords come from English, respelled by sound: f becomes ㅍ (커피), r and l are both ㄹ, and a final consonant often gets a vowel (버스, 스트레스). Long words are clipped (에어컨, 리모컨), and some are made in Korea from English parts (핸드폰, 오토바이, 파이팅): English speakers do not know them. A few came from German or through Japanese (아르바이트, 알레르기, 라면)."},"title":{"de":"Lehnwörter und Konglisch","en":"Loanwords and Konglish"},"entries":[
+    {"id":"loanwords","note":{"de":"Die meisten Lehnwörter kommen aus dem Englischen und werden nach dem Klang geschrieben: f wird ㅍ (커피), r und l sind beide ㄹ, ein Endkonsonant bekommt oft einen Vokal (버스, 스트레스). Lange Wörter werden gekürzt (에어컨, 리모컨), manche in Korea oder Japan aus englischen Teilen gebildet (핸드폰, 셀카, 파이팅; 오토바이 und 와이셔츠 über das Japanische); Englischsprachige kennen sie nicht. Einige kamen aus dem Deutschen oder über das Japanische (아르바이트, 깁스, 라면).","en":"Most loanwords come from English, respelled by sound: f becomes ㅍ (커피), r and l are both ㄹ, and a final consonant often gets a vowel (버스, 스트레스). Long words are clipped (에어컨, 리모컨), and some were made in Korea or Japan from English parts (핸드폰, 셀카, 파이팅; 오토바이 and 와이셔츠 via Japanese): English speakers do not know them. A few came from German or through Japanese (아르바이트, 깁스, 라면)."},"title":{"de":"Lehnwörter und Konglisch","en":"Loanwords and Konglish"},"entries":[
       {"key":"krdict:27372","form":"커피"},
       {"key":"krdict:36678","form":"버스"},
       {"key":"krdict:18772","form":"택시"},
       {"key":"krdict:30215","form":"호텔"},
+      {"key":"krdict:70973","form":"엘리베이터"},
       {"key":"krdict:72167","form":"컴퓨터"},
       {"key":"krdict:27373","form":"텔레비전"},
       {"key":"krdict:70774","form":"인터넷"},
+      {"key":"krdict:600950","form":"와이파이"},
+      {"key":"krdict:600162","form":"스마트폰"},
       {"key":"krdict:57332","form":"카메라"},
       {"key":"krdict:57276","form":"게임"},
       {"key":"krdict:71472","form":"카드"},
@@ -361,12 +389,12 @@
       {"key":"krdict:62270","form":"라면"},
       {"key":"krdict:48583","form":"돈가스"},
       {"key":"krdict:66765","form":"알레르기"},
+      {"key":"krdict:26412","form":"깁스"},
       {"key":"krdict:24506","form":"아르바이트"},
       {"key":"krdict:601381","form":"알바"}
     ]},
-    {"id":"false-friends","note":{"de":"Lehnwörter, die vertraut aussehen, aber etwas anderes bedeuten. Für Deutschsprachige: 아르바이트 ist nur ein Nebenjob, 깁스 ein Gipsverband, 호프 eine Kneipe, 노트 ein Heft, 빌라 ein kleines Mehrfamilienhaus, 프로 Prozent. Für Englischsprachige: 미팅 ist ein Gruppen-Blind-Date, 서비스 auch eine Gratisbeigabe, 커닝 Schummeln, 콘센트 eine Steckdose. 노트북 ist ein Laptop, wie im Deutschen.","en":"Loanwords that look familiar but mean something else. For English speakers: 미팅 is a group blind date, 서비스 also a free extra, 커닝 cheating, 콘센트 a socket, 원피스 a dress, 헬스 the gym. For German speakers: 아르바이트 is only a part-time job, 깁스 a plaster cast, 호프 a beer bar, 노트 a notebook, 빌라 a small block of flats, 프로 percent. 노트북 is a laptop, as in German."},"title":{"de":"Falsche Freunde für Englisch- und Deutschsprachige","en":"False friends for English and German speakers"},"entries":[
+    {"id":"false-friends","note":{"de":"Lehnwörter, die vertraut aussehen, aber etwas anderes bedeuten. Für Deutschsprachige: 아르바이트 ist nur ein Nebenjob, 호프 eine Bierkneipe, 노트 ein Heft, 빌라 ein kleines Mehrfamilienhaus. Für Englischsprachige: 미팅 ist auch ein Gruppen-Blind-Date, 서비스 auch etwas, das aufs Haus geht, 커닝 Schummeln, 콘센트 eine Steckdose, 원피스 ein Kleid, 헬스 Fitnesstraining im Studio, 핸들 ein Lenkrad, 린스 eine Haarspülung, 프로 Prozent. 노트북 ist ein Laptop, wie im Deutschen.","en":"Loanwords that look familiar but mean something else. For English speakers: 미팅 is also a group blind date, 서비스 also a free extra, 커닝 cheating, 콘센트 a socket, 원피스 a dress, 헬스 working out at a gym, 핸들 a steering wheel, 린스 hair conditioner, 프로 percent. For German speakers: 아르바이트 is only a part-time job, 호프 a beer bar, 노트 a notebook, 빌라 a small block of flats. 노트북 is a laptop, as in German."},"title":{"de":"Falsche Freunde für Englisch- und Deutschsprachige","en":"False friends for English and German speakers"},"entries":[
       {"key":"krdict:24506","form":"아르바이트"},
-      {"key":"krdict:26412","form":"깁스"},
       {"key":"krdict:88266","form":"호프"},
       {"key":"krdict:600764","form":"프로"},
       {"key":"krdict:32788","form":"노트"},
