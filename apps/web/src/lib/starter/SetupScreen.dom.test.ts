@@ -37,8 +37,7 @@ beforeEach(() => {
 			return made;
 		}),
 		setAppLanguage: vi.fn(async () => true),
-		workspaceUnused: vi.fn(async () => true),
-		deleteWorkspace: vi.fn(async (id: number) => {
+		deleteIfEmpty: vi.fn(async (id: number) => {
 			updateWorkspaces(ctx.session.workspaces, (s) => ({ ...s, list: s.list.filter((w) => w.id !== id) }));
 		}),
 		levelsOf: vi.fn(async () => ({
@@ -123,7 +122,10 @@ describe('Setup', () => {
 		const ru = { ...ws(22, 'ru'), settings: {} } as Workspace;
 		const zh = { ...ws(12, 'zh'), settings: {} } as Workspace;
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [de, pt, ru, zh], current: de }));
-		deps.workspaceUnused = vi.fn(async (id: number) => id !== 21);
+		deps.deleteIfEmpty = vi.fn(async (id: number) => {
+			if (id === 21) throw new Error('not_empty');
+			updateWorkspaces(ctx.session.workspaces, (s) => ({ ...s, list: s.list.filter((w) => w.id !== id) }));
+		});
 		setUrl('/setup');
 		show();
 		await fireEvent.click(await screen.findByRole('checkbox', { name: 'Chinese' }));
@@ -131,7 +133,7 @@ describe('Setup', () => {
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=2&ws=12', { replace: true }));
 		expect(deps.createWorkspace).not.toHaveBeenCalled();
 		// Portuguese holds something: it stays.
-		expect(deps.deleteWorkspace.mock.calls.map((c) => c[0])).toEqual([20, 22]);
+		expect(vi.mocked(deps.deleteIfEmpty).mock.calls.map((c) => c[0])).toEqual([20, 21, 22]);
 		expect(ctx.session.workspaces.list.map((w) => w.id)).toEqual([21, 12]);
 	});
 

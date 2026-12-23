@@ -23,7 +23,8 @@
 	const noun = $derived(data.noun);
 	const chinese = $derived(noun.language !== 'ja');
 	const lang = $derived(studyLang(noun.language));
-	// The noun in the learner's script (traditional where chosen); the measure words are answered as stored.
+	// The noun and the choices in the learner's script (traditional where chosen); a choice's value stays as stored,
+	// and a typed traditional measure word counts through its variants.
 	const session = useSession();
 	const han = new HanDisplay(() => session.workspaces.current);
 	const nounReading = $derived(
@@ -117,7 +118,7 @@
 {#if choosing}
 	<ChoiceGrid
 		label={chinese ? t('practice.measureWords.choicesLabel') : t('practice.counters.choicesLabel')}
-		choices={options.map((option) => ({ value: option }))}
+		choices={options.map((option) => ({ value: option, label: han.text(option) }))}
 		{answered}
 		right={verdict !== null && verdict !== 'wrong' ? picked : right.written}
 		{picked}

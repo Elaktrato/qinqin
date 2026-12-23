@@ -49,7 +49,7 @@
 	import { notifyRemindersChanged } from '#lib/reminders/runtime.ts';
 	import { DEFAULT_TIME, saveReminderSettings } from '#lib/reminders/settings.ts';
 	import { saveGoals, setKnownMarks } from '#lib/studycore/commands/keyed.ts';
-	import { getStudyData, loadStudyHistory } from '#lib/studycore/data.ts';
+	import { getStudyData } from '#lib/studycore/data.ts';
 	import {
 		Button,
 		CheckTile,
@@ -79,7 +79,6 @@
 	import { firstSchemeLevels, loadSchemeLevels, runWrites, type SetupDeps } from './setupRun';
 	import { START_ASKED_KEY } from './startOffer';
 	import { getSchemes } from '#lib/api/schemes.ts';
-	import { fetchWorkspaceContents } from '#lib/api/workspaceContents.ts';
 
 	const session = useSession();
 	const app = useApp();
@@ -96,21 +95,7 @@
 
 	const deps: SetupDeps = $derived({
 		createWorkspace: (language) => session.workspaces.create(language, ''),
-		async workspaceUnused(ws) {
-			const [contents, history] = await Promise.all([
-				fetchWorkspaceContents(session.study, ws),
-				loadStudyHistory(session.study, ws, { force: true })
-			]);
-			return (
-				contents.books === 0 &&
-				contents.cards === 0 &&
-				contents.decks === 0 &&
-				contents.reviews === 0 &&
-				(history.known?.length ?? 0) === 0 &&
-				history.courseEvents.length === 0
-			);
-		},
-		deleteWorkspace: (ws) => session.workspaces.delete(ws),
+		deleteIfEmpty: (ws) => session.workspaces.delete(ws, { ifEmpty: true }),
 		async setAppLanguage(language) {
 			const res = await putInterfaceLanguage(language);
 			let storage: Storage | null;
@@ -376,9 +361,9 @@
 				// holds nothing. Best effort: one that cannot be checked or deleted stays (Settings deletes it).
 				for (const w of unpickedDefaults(session.workspaces.list, ids)) {
 					try {
-						if (await deps.workspaceUnused(w.id)) await deps.deleteWorkspace(w.id);
+						await deps.deleteIfEmpty(w.id);
 					} catch {
-						// Kept.
+						// Kept: it holds something, or the server could not be reached.
 					}
 				}
 				const order = pickedFirst(

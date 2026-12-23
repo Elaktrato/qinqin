@@ -16,7 +16,7 @@ The **Previous week** and **Next week** arrows step through the weeks; at the ol
 |---|---|
 | Reviews | every flashcard review you graded (the same count as the heatmap and the daily goal) |
 | New cards | cards reviewed for the first time that week |
-| Flashcard study time | time spent answering cards, at most 60 seconds per card |
+| Study time | time spent answering cards, at most 60 seconds per card, and finished course lessons, at most 30 minutes each |
 | Reading | minutes read in the Reader |
 | Journal entries | journal entries written |
 | Other activity | each further activity type the server counted this week or last week (grammar lessons, drill answers, **Course lessons**: course lessons, unit tests and section exams, each once a day) |
@@ -72,7 +72,7 @@ leave the page.
 
 ## The home widget
 
-**This week** shows the current week so far: reviews, new cards, study time (flashcards and reading together), days active with the day strip and the streak, each compared with last week up to the same weekday. Offline its study time is the flashcard time alone, marked "(flashcards only)". New accounts have it on the home page after the daily goal; an existing home layout is not changed (add it with **Edit home page** at the end of the home page, see [Editing the home page](Finding-your-way#editing-the-home-page)).
+**This week** shows the current week so far: reviews, new cards, study time (flashcards and reading together), days active with the day strip and the streak, each compared with last week up to the same weekday. Offline its study time leaves reading out, marked "(without reading)". New accounts have it on the home page after the daily goal; an existing home layout is not changed (add it with **Edit home page** at the end of the home page, see [Editing the home page](Finding-your-way#editing-the-home-page)).
 
 ## Related
 

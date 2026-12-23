@@ -6,6 +6,7 @@ import (
 	"errors"
 	"slices"
 	"sort"
+	"strconv"
 	"testing"
 
 	"qinqin/internal/dbtest"
@@ -323,5 +324,43 @@ func TestDeleteRefusals(t *testing.T) {
 	db.QueryRow(`SELECT COUNT(*) FROM auth_audit`).Scan(&audits)
 	if audits != 0 {
 		t.Errorf("%d audit rows, want none", audits)
+	}
+}
+
+func TestDeleteIfEmptyKeepsEveryLearnerTable(t *testing.T) {
+	db := dbtest.Open(t)
+	ctx := context.Background()
+	for i, r := range workspaces.Rules() {
+		if r.Keep != "" {
+			continue
+		}
+		alice := dbtest.User(t, db, "alice"+strconv.Itoa(i))
+		dbtest.Workspace(t, db, alice, "ja") // so the one below is not the last
+		ws := dbtest.Workspace(t, db, alice, "zh")
+		for _, q := range seedSQL[r.Table] {
+			if _, err := db.Exec(q, alice, ws, i); err != nil {
+				t.Fatalf("seed %s: %v", r.Table, err)
+			}
+		}
+		_, err := workspaces.DeleteIfEmpty(ctx, db, alice, ws)
+		if workspaces.Derived(r.Table) {
+			if err != nil {
+				t.Errorf("%s: a workspace with only derived rows was kept: %v", r.Table, err)
+			}
+			continue
+		}
+		if !errors.Is(err, workspaces.ErrNotEmpty) {
+			t.Errorf("%s: DeleteIfEmpty = %v, want ErrNotEmpty", r.Table, err)
+		}
+		var n int
+		if err := db.QueryRow(`SELECT COUNT(*) FROM workspaces WHERE id = ?`, ws).Scan(&n); err != nil || n != 1 {
+			t.Errorf("%s: the workspace row is gone (n=%d, err=%v)", r.Table, n, err)
+		}
+	}
+	bob := dbtest.User(t, db, "bob")
+	dbtest.Workspace(t, db, bob, "ja")
+	empty := dbtest.Workspace(t, db, bob, "zh")
+	if _, err := workspaces.DeleteIfEmpty(ctx, db, bob, empty); err != nil {
+		t.Fatalf("empty workspace: %v", err)
 	}
 }

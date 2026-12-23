@@ -124,6 +124,47 @@ type Deleted struct {
 // (unknown and foreign ids), ErrLastWorkspace (a user without any would
 // get every installed language back as defaults on the next list).
 func Delete(ctx context.Context, db *sql.DB, userID, id int64) (Deleted, error) {
+	return deleteWorkspace(ctx, db, userID, id, false)
+}
+
+// derived names the workspace tables whose rows are no learner's work:
+// the search index and its queue, the reminder snapshot a client
+// publishes, and the ledger of what a default wrote (the default's
+// cards and decks are in the study tables and count).
+var derived = map[string]bool{"search_docs": true, "search_dirty": true, "reminder_facts": true, "default_marks": true}
+
+// Derived reports whether DeleteIfEmpty ignores table's rows.
+func Derived(table string) bool { return derived[table] }
+
+// DeleteIfEmpty is Delete for a workspace that holds nothing: when any
+// table of the rules other than the derived ones has a row of the
+// workspace, it deletes nothing and returns ErrNotEmpty. Setup uses it to
+// drop the untouched default workspaces of languages the learner did not
+// pick; the check runs in the delete's transaction, so a write cannot
+// slip in between.
+func DeleteIfEmpty(ctx context.Context, db *sql.DB, userID, id int64) (Deleted, error) {
+	return deleteWorkspace(ctx, db, userID, id, true)
+}
+
+// holdsSomething reports whether a table that is the learner's work has a
+// row of workspace id.
+func holdsSomething(ctx context.Context, tx *sql.Tx, id int64) (bool, error) {
+	for _, r := range rules() {
+		if r.del == nil || derived[r.Table] {
+			continue
+		}
+		var n int
+		if err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM `+r.Table+` WHERE workspace_id = ?)`, id).Scan(&n); err != nil {
+			return false, err
+		}
+		if n == 1 {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
+func deleteWorkspace(ctx context.Context, db *sql.DB, userID, id int64, onlyEmpty bool) (Deleted, error) {
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return Deleted{}, err
@@ -146,6 +187,13 @@ func Delete(ctx context.Context, db *sql.DB, userID, id int64) (Deleted, error) 
 			return Deleted{}, ErrLastWorkspace
 		}
 		return Deleted{}, ErrNotFound
+	}
+	if onlyEmpty {
+		if full, err := holdsSomething(ctx, tx, id); err != nil {
+			return Deleted{}, err
+		} else if full {
+			return Deleted{}, ErrNotEmpty
+		}
 	}
 	var d Deleted
 	for _, r := range rules() {

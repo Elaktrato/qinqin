@@ -94,6 +94,21 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
   tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
   Administrators can upload exam packs like other packs. Once Practice exams has been opened online, every level also starts offline.
+- **A smoother start for new learners.** Setup asks where you're starting once; Home no longer asks again. The
+  languages you didn't pick leave the switcher (only their untouched default workspaces; the server keeps any workspace
+  that holds something). Accounts made by an administrator, by invitation or through single sign-on get Setup at
+  their first sign-in too. Setup's goal step names the study modes each goal turns on for your languages.
+- **Course lessons count toward the daily goal.** The study-time goal (now "Study time (cards and course lessons)")
+  adds each finished lesson, up to 30 minutes, on Home, the activity calendar, the weekly summary, Stats and what
+  friends and groups see.
+- **Traditional characters everywhere you study.** Choosing traditional characters in the course or in Settings now
+  also shows cards, the tone-pair and measure-word drills and the Reader in them. Writing, sentence and fill-the-gap
+  cards and the dictionary stay simplified.
+- **Script lessons have you practise.** A course's script lesson now runs a short round of the script trainer before
+  it counts as done; the answers count in the trainer too.
+- **Simple German news.** nachrichtenleicht.de (Deutschlandfunk's news in simple German, about A2) is a suggested feed
+  in the Reader.
+- Study all says so when the selected Chinese words are single characters, which have fewer exercises.
 
 ## Fixes
 

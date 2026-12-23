@@ -3,6 +3,7 @@
 // Pure: the caller passes one workspace's history and the learner's day.
 // Rule and fixture: docs/contracts/stats/.
 
+import type { StudyEvent } from '#lib/events/index.ts';
 import { deckNumbers, STATS_WINDOW_DAYS } from '#lib/features/flashcards/decks/deckStats.ts';
 import { scheduleIndex, type ScheduleIndex } from '#lib/studycore/scheduler.ts';
 import { flashcardAmounts } from '#lib/goals/amounts.ts';
@@ -37,6 +38,8 @@ export interface SummaryInput {
 	courseSteps?: readonly CourseStep[];
 	/** The practice answers (#303; only the workspace's count): they keep the streak too. */
 	practice?: readonly PracticeEvent[];
+	/** The workspace's `course` events: finished lessons add to the month's study time (goals/amounts.ts). */
+	courseEvents?: readonly Pick<StudyEvent, 'id' | 'ts' | 'type' | 'payload'>[];
 	/** The live manual `known:<entryId>` marks. */
 	known?: readonly number[];
 	/** The merged vacation runs of this workspace. */
@@ -57,7 +60,7 @@ export interface SummaryNumbers {
 	wordsKnown: number;
 	/** The decks page's overall 30-day figure; share null below the floor. */
 	recall: { share: number | null; base: number };
-	/** Flashcard study seconds over the learner days of the calendar month through today. */
+	/** Study seconds (cards and finished course lessons) over the learner days of the calendar month through today. */
 	studiedSeconds: number;
 }
 
@@ -86,7 +89,7 @@ function schedulesOf(
 }
 
 function monthSeconds(input: SummaryInput, reviews: readonly ReviewEvent[], today: string): number {
-	const flash = flashcardAmounts(reviews, input.day.dayOf);
+	const flash = flashcardAmounts(reviews, input.day.dayOf, input.courseEvents ?? []);
 	const monthStart = `${today.slice(0, 7)}-01`;
 	let total = 0;
 	for (let date = monthStart; date <= today; date = addDays(date, 1)) {

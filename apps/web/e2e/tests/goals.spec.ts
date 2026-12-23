@@ -37,7 +37,7 @@ test('a learner adds a second daily goal, sees it on Home, makes it the main goa
 
 	await page.getByRole('button', { name: 'Add a goal' }).click();
 	const added = page.getByRole('dialog', { name: 'New goal' });
-	await added.getByRole('radio', { name: 'Flashcard study time' }).click();
+	await added.getByRole('radio', { name: 'Study time (cards and course lessons)' }).click();
 	await expect(added.getByRole('group', { name: 'How many a day' }).getByRole('status')).toHaveText('20');
 	await added.getByRole('button', { name: 'More: How many a day' }).click();
 	await expect(added.getByRole('group', { name: 'How many a day' }).getByRole('status')).toHaveText('25');

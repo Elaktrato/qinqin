@@ -13,10 +13,11 @@ import type { SetupWrite } from './setup';
 
 export interface SetupDeps {
 	createWorkspace(language: string): Promise<Workspace>;
-	/** Whether a workspace holds nothing yet: no card, deck, review, known mark, course event or library book. */
-	workspaceUnused(workspace: number): Promise<boolean>;
-	/** Deletes a workspace (one of a language not picked, holding nothing). */
-	deleteWorkspace(workspace: number): Promise<void>;
+	/**
+	 * Deletes a workspace of a language not picked when it holds nothing; the server checks every table in the
+	 * delete's transaction and refuses (throws) when it holds anything.
+	 */
+	deleteIfEmpty(workspace: number): Promise<void>;
 	/** Stores the account's interface language and reloads the app in it (false: it could not switch here). */
 	setAppLanguage(language: string): Promise<boolean>;
 	/** The declarable schemes of a language, the first one's levels. */

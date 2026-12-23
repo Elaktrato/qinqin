@@ -199,6 +199,7 @@
   "workspace_not_found": {"status": 404, "meaning": "The workspace the request names does not exist (any more) or belongs to someone else. The client drops it and switches to another workspace. (Sync pull and push and token creation answer the older not_found for the same case.)"},
   "workspace_exists": {"status": 409, "meaning": "A workspace with that name already exists for this user."},
   "last_workspace": {"status": 409, "meaning": "The workspace is the user's only one; keep at least one."},
+  "not_empty": {"status": 409, "meaning": "DELETE /api/workspaces/{id}?ifEmpty=1: the workspace holds something (any table of its delete rules but the derived ones), so nothing was deleted."},
   "language_unknown": {"status": 422, "meaning": "The workspace language is not registered on this server; an administrator adds it under Admin, Languages."},
   "language_built_in": {"status": 409, "meaning": "Admin languages: a built-in language cannot be removed."},
   "language_in_use": {"status": 409, "meaning": "Admin languages: workspaces or installed packs still use the language. The body carries usage, counts only (never who): {workspaces, dictionaries, levelLists, frequencyPacks, sentencePacks, grammarPacks, audioPacks, legacySentences}, each an integer (dictionaries and legacySentences 0 or 1). legacySentences: shared sentences without a registry row (imported before v0.2.0; GET /api/admin/packs does not list them); the message names each such pack with its removal route DELETE /api/admin/sentences/{pack}."},
