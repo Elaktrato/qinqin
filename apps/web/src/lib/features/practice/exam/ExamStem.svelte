@@ -1,7 +1,7 @@
 <script lang="ts">
 	// A question's stem or a line of a text in the study font: underlined parts, the blanks of a sentence-order
 	// question (the starred one stands out) and a text's numbered blanks drawn as the paper does (stem.ts).
-	import { t } from '#lib/i18n/index.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { stemPieces } from './stem';
 
 	let { text, lang, size = 'l' }: { text: string; lang: string; size?: 'l' | 'm' | 'inline' } = $props();
@@ -11,10 +11,14 @@
 {#snippet body()}
 	{#each pieces as p, i (i)}
 		{#if p.kind === 'underline'}<u>{p.text}</u>{:else if p.kind === 'blank'}<span class="blank" class:star={p.star}>
-				<span class="visually-hidden">
+				<span class="visually-hidden" lang={getLanguage()}>
 					{p.star ? t('practice.exam.run.starBlank') : t('practice.exam.run.blank')}
 				</span>{#if p.star}<span aria-hidden="true">★</span>{/if}
-			</span>{:else if p.kind === 'number'}<span class="number">{p.n}</span>{:else}{p.text}{/if}
+			</span>{:else if p.kind === 'number'}<span class="number">
+				<span class="visually-hidden" lang={getLanguage()}>
+					{t('practice.exam.run.blankN', { n: p.n })}
+				</span><span aria-hidden="true">{p.n}</span>
+			</span>{:else}{p.text}{/if}
 	{/each}
 {/snippet}
 

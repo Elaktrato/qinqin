@@ -205,6 +205,7 @@
 	"practice.exam.run.back": "上一页",
 	"practice.exam.run.backToQuestions": "返回题目",
 	"practice.exam.run.blank": "空格",
+	"practice.exam.run.blankN": "第 {n} 个空格",
 	"practice.exam.run.check": "检查答案",
 	"practice.exam.run.checkAndHandIn": "检查答案并交卷",
 	"practice.exam.run.checkTitle": "检查答案",

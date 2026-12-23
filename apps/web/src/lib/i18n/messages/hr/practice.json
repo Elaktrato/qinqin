@@ -205,6 +205,7 @@
 	"practice.exam.run.back": "Natrag",
 	"practice.exam.run.backToQuestions": "Natrag na pitanja",
 	"practice.exam.run.blank": "praznina",
+	"practice.exam.run.blankN": "praznina {n}",
 	"practice.exam.run.check": "Provjeri odgovore",
 	"practice.exam.run.checkAndHandIn": "Provjeri odgovore i predaj",
 	"practice.exam.run.checkTitle": "Provjeri odgovore",

@@ -141,19 +141,40 @@ function withExplanations(items: readonly ExamItem[], keep: (lang: string) => bo
 const jsonBytes = (v: unknown) => new TextEncoder().encode(JSON.stringify(v)).length;
 
 /**
- * examPayload is an `exam` event's payload, members in this order (docs/contracts/exam-packs/README.md, Exams). The
- * copied questions keep their explanation in `languages` only (English and the interface language); when that is
- * over MAX_EXAM_PAYLOAD, in English only, and when that is still over, none.
+ * examPayload is an `exam` event's payload, members in this order (docs/contracts/exam-packs/README.md, Exams), at or
+ * under MAX_EXAM_PAYLOAD. The copied questions keep their explanation in `languages` (English and the interface
+ * language); while the payload is over the cap, it keeps English only, then no explanations, then no texts, then
+ * stems and choices cut to 100 characters, and last no stems or choices (the ids and answers still score the exam).
  */
 export function examPayload(
 	r: Omit<ExamRecord, 'id' | 'ts'>,
 	languages: readonly string[] = ['en']
 ): Record<string, unknown> {
-	const first = payloadOf({ ...r, items: withExplanations(r.items, (l) => languages.includes(l)) });
-	if (jsonBytes(first) <= MAX_EXAM_PAYLOAD) return first;
-	const english = payloadOf({ ...r, items: withExplanations(r.items, (l) => l === 'en') });
-	if (jsonBytes(english) <= MAX_EXAM_PAYLOAD) return english;
-	return payloadOf({ ...r, items: withExplanations(r.items, () => false) });
+	const cutText = (t: string) => (t.length > 100 ? `${t.slice(0, 99)}…` : t);
+	const stages: ((items: ExamItem[]) => ExamItem[])[] = [
+		(items) => withExplanations(items, (l) => languages.includes(l)),
+		(items) => withExplanations(items, (l) => l === 'en'),
+		(items) => withExplanations(items, () => false),
+		(items) => withExplanations(items, () => false).map((it) => ({ ...it, texts: [] })),
+		(items) =>
+			withExplanations(items, () => false).map((it) => ({
+				...it,
+				texts: [],
+				questions: it.questions.map((q) => ({ ...q, stem: cutText(q.stem), choices: q.choices.map(cutText) }))
+			})),
+		(items) =>
+			withExplanations(items, () => false).map((it) => ({
+				...it,
+				texts: [],
+				questions: it.questions.map((q) => ({ ...q, stem: '', choices: q.choices.map(() => '') }))
+			}))
+	];
+	let payload: Record<string, unknown> = {};
+	for (const stage of stages) {
+		payload = payloadOf({ ...r, items: stage(r.items) });
+		if (jsonBytes(payload) <= MAX_EXAM_PAYLOAD) break;
+	}
+	return payload;
 }
 
 function payloadOf(r: Omit<ExamRecord, 'id' | 'ts'>): Record<string, unknown> {

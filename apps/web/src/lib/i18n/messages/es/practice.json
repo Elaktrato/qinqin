@@ -205,6 +205,7 @@
 	"practice.exam.run.back": "Atrás",
 	"practice.exam.run.backToQuestions": "Volver a las preguntas",
 	"practice.exam.run.blank": "hueco",
+	"practice.exam.run.blankN": "hueco {n}",
 	"practice.exam.run.check": "Revisar respuestas",
 	"practice.exam.run.checkAndHandIn": "Revisar respuestas y entregar",
 	"practice.exam.run.checkTitle": "Revisa tus respuestas",

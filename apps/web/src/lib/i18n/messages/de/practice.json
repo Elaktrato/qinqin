@@ -214,6 +214,7 @@
 	"practice.exam.run.back": "Zurück",
 	"practice.exam.run.backToQuestions": "Zurück zu den Fragen",
 	"practice.exam.run.blank": "Lücke",
+	"practice.exam.run.blankN": "Lücke {n}",
 	"practice.exam.run.check": "Antworten prüfen",
 	"practice.exam.run.checkAndHandIn": "Antworten prüfen und abgeben",
 	"practice.exam.run.checkTitle": "Antworten prüfen",

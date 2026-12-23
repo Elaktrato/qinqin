@@ -214,6 +214,7 @@
 	"practice.exam.run.back": "Back",
 	"practice.exam.run.backToQuestions": "Back to the questions",
 	"practice.exam.run.blank": "blank",
+	"practice.exam.run.blankN": "blank {n}",
 	"practice.exam.run.check": "Check answers",
 	"practice.exam.run.checkAndHandIn": "Check answers and hand in",
 	"practice.exam.run.checkTitle": "Check your answers",

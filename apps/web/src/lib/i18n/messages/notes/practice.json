@@ -47,6 +47,7 @@
 	"practice.exam.report.youChose": "{chosen} and {answer} are numbers of answer choices (1 to 4).",
 	"practice.exam.reports.change": "{change} is a signed number of points such as +12 or -3.",
 	"practice.exam.run.blank": "Screen reader name of a blank in a question sentence.",
+	"practice.exam.run.blankN": "Screen reader name of a numbered blank in a reading text; {n} is its number.",
 	"practice.exam.run.choice": "One answer choice: {n} is its number (1 to 4), {choice} its text. Keep the wide space or use your language's spacing.",
 	"practice.exam.run.count": "Position on a one-question screen: question {n} of {total}.",
 	"practice.exam.run.countRange": "Position on a screen with a text and several questions: questions {from} to {to} of {total}.",

@@ -175,6 +175,31 @@ describe('the exam event', () => {
 		expect(bytes(none)).toBeLessThanOrEqual(MAX_EXAM_PAYLOAD);
 	});
 
+	it('stays under the cap at the pack limits: texts, then long stems and choices go', () => {
+		const bytes = (p: unknown) => new TextEncoder().encode(JSON.stringify(p)).length;
+		const big = (id: string): ExamItem => ({
+			id,
+			section: 'reading',
+			type: 'longText',
+			texts: [{ text: '長'.repeat(5000) }],
+			questions: Array.from({ length: 4 }, (_, i) => ({
+				...q(`${id}-${i + 1}`),
+				stem: '問'.repeat(600),
+				choices: Array.from({ length: 4 }, () => '選'.repeat(300))
+			}))
+		});
+		for (const n of [3, 12, 60]) {
+			const p = examPayload(
+				record({ items: Array.from({ length: n }, (_, i) => big(`b${i}`)), answers: { 'b0-1': 0 } })
+			);
+			expect(bytes(p)).toBeLessThanOrEqual(MAX_EXAM_PAYLOAD);
+			expect(p.answers).toEqual({ 'b0-1': 0 });
+			const back = parseExamEvent({ id: 'X', ts: '2026-12-23T09:00:00Z', type: 'exam', payload: p });
+			expect(back?.items).toHaveLength(n);
+			expect(back?.items[0].questions).toHaveLength(4);
+		}
+	});
+
 	it('names the part only for a part exam', () => {
 		expect(examPayload(record({ mode: 'part', part: 'reading' })).part).toBe('reading');
 		expect('part' in examPayload(record({ mode: 'full', part: 'reading' }))).toBe(false);

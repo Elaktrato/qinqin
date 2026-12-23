@@ -214,6 +214,7 @@
 	"practice.exam.run.back": "前へ",
 	"practice.exam.run.backToQuestions": "問題に戻る",
 	"practice.exam.run.blank": "空欄",
+	"practice.exam.run.blankN": "空欄{n}",
 	"practice.exam.run.check": "答えを確認",
 	"practice.exam.run.checkAndHandIn": "答えを確認して提出",
 	"practice.exam.run.checkTitle": "答えを確認",

@@ -49,23 +49,33 @@
 		packs = null;
 		history = null;
 		error = '';
-		running = loadRunning(storage, ws.id);
+		const kept = loadRunning(storage, ws.id);
+		running = kept;
+		// An exam whose time ran out while away is handed in as it stands (README, Exams), without waiting for the
+		// network (the outbox keeps it offline); a microtask, so the hand-in's state is not read by this effect.
+		if (kept !== null && secondsLeft(kept, Date.now()) === 0) {
+			queueMicrotask(() => void handIn(kept, route.view === 'examRun'));
+		}
 		Promise.all([listExamPacks(ws.language), loadStudyHistory(session.study, ws.id)]).then(
 			([list, h]) => {
 				if (mine !== seq) return;
 				packs = list;
-				history = examHistory(h.examEvents ?? []);
-				// An exam whose time ran out while away is handed in as it stands (README, Exams); this runs after the
-				// load, outside the effect's tracking.
-				if (running !== null && secondsLeft(running, Date.now()) === 0) {
-					void handIn(running, route.view === 'examRun');
-				}
+				// Merged with what a hand-in meanwhile added: the snapshot may be older than its event.
+				history = mergeHistory(examHistory(h.examEvents ?? []), history);
 			},
 			(err) => {
 				if (mine === seq) error = errorText(err, t('practice.exam.loadFailed'));
 			}
 		);
 	});
+
+	function mergeHistory(loaded: ExamHistory, current: ExamHistory | null): ExamHistory {
+		if (current === null) return loaded;
+		const exams = [...loaded.exams];
+		for (const e of current.exams) if (!exams.some((x) => x.id === e.id)) exams.push(e);
+		exams.sort((a, b) => (a.ts < b.ts ? 1 : a.ts > b.ts ? -1 : a.id < b.id ? 1 : -1));
+		return { exams, notes: new Map([...loaded.notes, ...current.notes]) };
+	}
 
 	// The level the home shows (a tab per pack), the first by default.
 	let selected = $state<string | null>(null);
@@ -176,10 +186,7 @@
 	const startPack = $derived(route.view === 'examStart' ? (full.get(route.pack) ?? null) : null);
 </script>
 
-{#if error}
-	<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'list' })} />
-	<StateNote kind="error" text={error} />
-{:else if route.view === 'examRun'}
+{#if route.view === 'examRun'}
 	{#if running === null}
 		<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'exam' })} />
 		<StateNote
@@ -200,6 +207,9 @@
 			onleave={() => void goto(practiceHref({ view: 'exam' }))}
 		/>
 	{/if}
+{:else if error}
+	<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'list' })} />
+	<StateNote kind="error" text={error} />
 {:else if packs === null || history === null}
 	<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'list' })} />
 	<Skeleton count={4} />
