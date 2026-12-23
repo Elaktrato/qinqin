@@ -84,6 +84,7 @@ export async function loadWeek(
 		drillAnswers: data.drillAnswers,
 		practice: data.practice,
 		courseSteps: data.courseSteps,
+		courseEvents: data.courseEvents,
 		vacation: vacationRuns(data.vacations ?? [], workspaceId, today),
 		activity,
 		goals: goalsOf(data.goals),

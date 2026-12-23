@@ -104,15 +104,16 @@ export function stripDays(
 	});
 }
 
-/** minutesByDay: the flashcard answer time (the goals' amount) of each of `days` (the strip's learner days), rounded to
+/** minutesByDay: the flashcard answer time and course lesson time (the goals' amount) of each of `days` (the strip's learner days), rounded to
  *  whole minutes, 0 for a day without answers. A plain record, not a Map: Home's head is kept on the device as JSON
  *  (#485, widgets/homeData.ts). */
 export function minutesByDay(
 	reviews: readonly ReviewEvent[],
 	dayOf: (ms: number) => string,
-	days: readonly string[]
+	days: readonly string[],
+	courseEvents: Parameters<typeof flashcardAmounts>[2] = []
 ): Record<string, number> {
-	const amounts = flashcardAmounts(reviews, dayOf);
+	const amounts = flashcardAmounts(reviews, dayOf, courseEvents);
 	return Object.fromEntries(days.map((day) => [day, Math.round((amounts.get(day)?.studySeconds ?? 0) / 60)]));
 }
 

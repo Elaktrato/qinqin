@@ -82,6 +82,7 @@
 	"courses.player.say": "先听，然后大声说出这个词。",
 	"courses.player.sayWord": "跟读",
 	"courses.player.scripts": "在文字练习中练习这些字符：",
+	"courses.player.scriptsPractice": "继续之前，先做一小轮练习。",
 	"courses.player.test": "单元测验：{unit}",
 	"courses.player.testUnavailable": "此测验未能加载全部词语和语法，因此没有开始，也没有记录任何结果。请检查网络连接后重试。",
 	"courses.question.again": "再来一次",

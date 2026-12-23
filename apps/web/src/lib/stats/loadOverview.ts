@@ -94,6 +94,7 @@ export async function loadOverview(
 				drillAnswers: data.drillAnswers,
 				practice: data.practice,
 				courseSteps: data.courseSteps,
+				courseEvents: data.courseEvents,
 				known: data.known,
 				vacation: ctx.vacation,
 				w,
@@ -117,7 +118,7 @@ export async function loadOverview(
 			})
 		: null;
 
-	const flash = flashcardAmounts(own, day.dayOf);
+	const flash = flashcardAmounts(own, day.dayOf, data.courseEvents);
 	const days = foldRange(
 		{ sources: activity.sources, cells: activity.cells } as ActivityResponse,
 		{ workspace: id },

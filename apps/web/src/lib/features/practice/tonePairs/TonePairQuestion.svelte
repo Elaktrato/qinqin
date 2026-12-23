@@ -6,6 +6,7 @@
 	// up), is read-only once answered and empty for the next word. Pinyin letters only while pinyin shows (#284).
 	// `listen` is the hear-the-tones drill (contract 211): the same question with no text until it is answered, the
 	// word played by itself (HearWord) and the syllables named by their place.
+	import { HanDisplay } from '../hanDisplay.svelte.ts';
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
@@ -36,7 +37,9 @@
 
 	const data = $derived(item.data as PairItemData);
 	const word = $derived(data.words[data.next] ?? data.words[0]);
-	const chars = $derived([...word.written]);
+	// Shown in the learner's script (traditional where chosen); the stored form stays the word's key.
+	const han = new HanDisplay(() => session.workspaces.current);
+	const chars = $derived([...han.text(word.written)]);
 	const textLang = $derived(studyLang(session.workspaces.current?.language ?? word.language));
 
 	const TONES: { tone: Tone; name: string }[] = [

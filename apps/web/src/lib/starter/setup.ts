@@ -59,6 +59,8 @@ export type SetupWrite =
 	| { kind: 'workspace'; language: string }
 	| { kind: 'appLanguage'; language: string }
 	| { kind: 'known'; workspace: number; upTo: number }
+	/** Step 2 answered where this workspace starts: Home's start offer no longer asks it again (startOffer.ts). */
+	| { kind: 'startAsked'; workspace: number }
 	| { kind: 'goal'; workspace: number; minutes: number }
 	| { kind: 'reminder' }
 	| { kind: 'feature'; id: string; enabled: boolean }
@@ -115,6 +117,11 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 			const out: SetupWrite[] = input.starts
 				.filter((s) => s.choice === 'some' && s.upTo > 0)
 				.map((s) => ({ kind: 'known', workspace: s.workspace, upTo: s.upTo }));
+			// Noted where the answer was acted on, so Home does not ask again: "new", or "some" with a level declared.
+			// "Find my level first" (only the first one's check opens at the end) and an empty "some" stay offered.
+			for (const s of input.starts)
+				if (s.choice === 'new' || (s.choice === 'some' && s.upTo > 0))
+					out.push({ kind: 'startAsked', workspace: s.workspace });
 			for (const m of input.meanings ?? [])
 				if (m.order.length > 0 || m.reset === true)
 					out.push({ kind: 'dictionaryOrder', workspace: m.workspace, order: [...m.order] });
@@ -145,6 +152,34 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 				? []
 				: [{ kind: 'appearance', change: input.change }];
 	}
+}
+
+/** A workspace as unpickedDefaults reads it. */
+export interface SetupWorkspace {
+	id: number;
+	language: string;
+	name: string;
+	settings?: Record<string, unknown>;
+}
+
+/**
+ * unpickedDefaults: the workspaces step 1 may take away once the languages are picked. The server gives a new account
+ * an unnamed workspace for every installed language; the ones of languages not picked, never renamed and with no
+ * settings of their own are offered for removal.
+ * A workspace of a picked language (the picked one or another), a named one or one with settings stays. The server
+ * deletes only one that holds nothing (DELETE ?ifEmpty=1).
+ */
+export function unpickedDefaults<W extends SetupWorkspace>(list: readonly W[], picked: readonly number[]): W[] {
+	const keep = new Set(picked);
+	if (keep.size === 0) return [];
+	const languages = new Set(list.filter((w) => keep.has(w.id)).map((w) => w.language.toLowerCase()));
+	return list.filter(
+		(w) =>
+			!keep.has(w.id) &&
+			!languages.has(w.language.toLowerCase()) &&
+			w.name === '' &&
+			Object.keys(w.settings ?? {}).length === 0
+	);
 }
 
 /** endTarget: where "Start studying" leads: the placement test of the first workspace to check, else Home. */

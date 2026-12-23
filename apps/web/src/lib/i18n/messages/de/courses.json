@@ -82,6 +82,7 @@
 	"courses.player.say": "Hör zu und sprich das Wort dann laut nach.",
 	"courses.player.sayWord": "Sprich es aus",
 	"courses.player.scripts": "Übe die Schriftzeichen im Schrifttrainer:",
+	"courses.player.scriptsPractice": "Eine kurze Übungsrunde, bevor es weitergeht.",
 	"courses.player.test": "Einheitentest: {unit}",
 	"courses.player.testUnavailable": "Für diesen Test ließen sich nicht alle Wörter und Grammatikpunkte laden. Er wurde deshalb nicht gestartet, und es wurde nichts gespeichert. Prüfe deine Verbindung und versuch es noch einmal.",
 	"courses.question.again": "Noch einmal",

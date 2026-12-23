@@ -121,7 +121,7 @@ describe('DailyGoalWidget', () => {
 		const items = [...list.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
 		expect(items).toEqual([
 			'4 of 10 new cards today',
-			'✓ Goal reached: 6 of 5 minutes of flashcard study today',
+			'✓ Goal reached: 6 of 5 minutes of study today',
 			"3 pomodoro: This goal's activity is no longer counted"
 		]);
 		// One ring only: the main goal's.

@@ -142,13 +142,21 @@ export function noteText(notes: readonly SetupNote[]): string | null {
 }
 
 const HIDDEN_KEYS: Record<HiddenReason, MessageKey> = {
+	onlyCharacters: 'study.types.hidden.onlyCharacters',
 	noSentences: 'study.types.hidden.noSentences',
 	noWriting: 'study.types.hidden.noWriting',
 	noPinyin: 'study.types.hidden.noPinyin',
 	notInLevels: 'study.types.hidden.notInLevels',
 	nothingNow: 'study.types.hidden.nothingNow'
 };
-const HIDDEN_ORDER: readonly HiddenReason[] = ['noSentences', 'noWriting', 'noPinyin', 'notInLevels', 'nothingNow'];
+const HIDDEN_ORDER: readonly HiddenReason[] = [
+	'onlyCharacters',
+	'noSentences',
+	'noWriting',
+	'noPinyin',
+	'notInLevels',
+	'nothingNow'
+];
 
 /**
  * hiddenTypesText: one line per reason naming the card types left out (#289);

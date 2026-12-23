@@ -34,6 +34,7 @@
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { loadStudyHistory, getStudyData } from '#lib/studycore/data.ts';
 	import type { ReviewEvent } from '#lib/studycore/types.ts';
+	import type { StudyEvent } from '#lib/events/index.ts';
 	import { vacationRuns } from '#lib/studycore/vacation.ts';
 	import type { HeatmapLayout } from '#lib/widgets/options.ts';
 	import {
@@ -87,6 +88,8 @@
 			workspaceId: number;
 			row: GoalsRow | null;
 			reviews: readonly ReviewEvent[];
+			/** The workspace's course events: finished lessons add their time (goals/amounts.ts lessonTimes). */
+			courseEvents: readonly StudyEvent[];
 			vacations: readonly VacationPeriod[];
 		} | null;
 	}
@@ -194,7 +197,7 @@
 			from: range.from,
 			to: range.to,
 			today,
-			amountsOf: stageAmounts(response.cells, workspaceId, goals.reviews, studyDay.dayOf),
+			amountsOf: stageAmounts(response.cells, workspaceId, goals.reviews, studyDay.dayOf, goals.courseEvents),
 			vacation: vacationRuns(goals.vacations, workspaceId, today),
 			unitOf: (type) => units.find((s) => s.type === type)?.unit ?? null
 		});
@@ -358,7 +361,13 @@
 			// A slower load for the workspace switched away from never wins.
 			if (id !== workspaceId) return;
 			const row = history.goals === undefined || history.goals === 'newer' ? null : history.goals;
-			goals = { workspaceId: id, row, reviews: history.reviews, vacations: history.vacations ?? [] };
+			goals = {
+				workspaceId: id,
+				row,
+				reviews: history.reviews,
+				courseEvents: history.courseEvents,
+				vacations: history.vacations ?? []
+			};
 			untrack(() => holdDetail(id));
 		} catch {
 			// The stage is decoration until the drawings exist: tint only.
