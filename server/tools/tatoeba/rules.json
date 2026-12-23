@@ -585,6 +585,25 @@
       "neverMarkers": ["sólo", "éste", "ésta", "éstos", "éstas", "ése", "ésa", "ésos", "ésas", "aquél", "aquélla", "aquéllos", "aquéllas"]
     }
   },
+  "malay": {
+    "notes": [
+      "The Malay pack (#210), built by `go run ./tools/tatoeba malay` in the malay-packs workflow from Tatoeba's per-language files: Standard Malay (zsm) only, never Indonesian (ind). Lemmatised through ms-forms (server/tools/malaypacks: Wiktionary's forms and qinqin's affix rules) and filed under the enwiktionary-ms-en (and ms-en-ai) entries by their keys.",
+      "One pack, English translations; the shared rules above (tags, reviews, orphans, maxPerWord) apply. A word the form index leads to several roots is not filed.",
+      "skip-ms.tsv beside this file holds the sentences the teacher review leaves out."
+    ],
+    "tatoeba": "zsm",
+    "minRunes": 4,
+    "maxRunes": 200,
+    "minCoverage": 1,
+    "nameShare": 0.5,
+    "nameMinCount": 3,
+    "denyWords": [],
+    "skipWords": [],
+    "reviewWords": 1500,
+    "packs": [
+      {"packId": "ms-sentences-tatoeba-en", "name": "Tatoeba Malay sentences with English translations", "translation": "eng"}
+    ]
+  },
   "languages": {
     "ja": {
       "tatoeba": "jpn",

@@ -67,6 +67,9 @@ const (
 	// FormatDecksJSON is a deck pack: decks.json, the decks of one language
 	// with their titles and words (docs/contracts/deck-packs/).
 	FormatDecksJSON = "decks-json"
+	// FormatExamJSON is an exam pack: exam.json, the questions of one level
+	// and the paper they follow (docs/contracts/exam-packs/).
+	FormatExamJSON = "exam-json"
 )
 
 // Formats is every valid manifest format, in the order the validation
@@ -74,5 +77,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatFormsTSV, FormatDecksJSON,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON,
 }

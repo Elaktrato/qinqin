@@ -179,6 +179,11 @@ var typeChanges = map[string][]change{
 		{"language", both(setManifest("language", "pt"), replaceIn("decks.json", `"language":"es"`, `"language":"pt"`)), registryColumn(pack.TypeDecks, "language"), "pt", false},
 		{"a deck", replaceIn("decks.json", `"en":"Greetings"`, `"en":"Hello"`), registryColumn(pack.TypeDecks, "decks_json"), `"en":"Hello"`, true},
 	},
+	pack.TypeExam: {
+		{"a question", replaceIn("exam.json", `"Water."`, `"Agua."`), registryColumn(pack.TypeExam, "exam_json"), `"Agua."`, true},
+		{"language", both(setManifest("language", "pt"), replaceIn("exam.json", `"language":"es"`, `"language":"pt"`),
+			replaceIn("exam.json", `{"es":"Elige."}`, `{"pt":"Escolhe."}`)), registryColumn(pack.TypeExam, "language"), "pt", false},
+	},
 	pack.TypePitch: {
 		{"language", setManifest("language", "pt"), registryColumn(pack.TypePitch, "language"), "pt", false},
 		{"an accent", replaceIn("pitch.tsv", "橋\tはし\t2", "橋\tはし\t0"),

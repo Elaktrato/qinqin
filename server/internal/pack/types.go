@@ -65,6 +65,11 @@ const (
 	// several decks. It builds no data package: the server resolves a deck's
 	// words when it is asked for.
 	TypeDecks = "decks"
+	// TypeExam is an exam pack (#659): the practice-exam questions of one
+	// level of one language and the paper they follow (exam.json,
+	// docs/contracts/exam-packs/). It builds no data package: the server
+	// draws an exam from it when one is started.
+	TypeExam = "exam"
 )
 
 // LexiconPackage is the data package type built from the dictionaries: one
@@ -153,6 +158,7 @@ var All = []Descriptor{
 	{Type: TypeGlyphForms, Registry: "glyph_form_packs", Languages: None, Uploadable: true, Format: FormatGlyphFormsSVG},
 	{Type: TypeLemmaForms, Registry: "lemma_form_packs", Languages: One, Uploadable: true, Format: FormatFormsTSV},
 	{Type: TypeDecks, Registry: "deck_packs", Languages: One, Uploadable: true, Format: FormatDecksJSON},
+	{Type: TypeExam, Registry: "exam_packs", Languages: One, Uploadable: true, Format: FormatExamJSON},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

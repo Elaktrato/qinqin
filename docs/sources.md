@@ -138,6 +138,14 @@ unverified facts marked unverified) must stay the same in both places.
   Its N5 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
   the sentence's parts and their roles, also CC BY 4.0, reviewed by agents acting as
   Japanese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
+- **Japanese practice exam (≈ JLPT N1)** (`ja-exam-n1`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N1 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N1 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Version 0.1 holds sample questions only. It **has not been reviewed by a native speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
@@ -728,6 +736,31 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
   hence CC BY-SA 4.0. Some basic words have no entry in the German dictionaries yet and so no level (Abendessen,
   T-Shirt, Klasse as a noun, Fest, Recht as a noun).
 
+## Malay (#210)
+
+Malay as a study language: Standard Malay of Malaysia (`ms`, Tatoeba's `zsm`) in Latin (Rumi) script, with English
+meanings. Indonesian is a separate language and is kept out: Tatoeba's `ind` is never read, Wordnet Bahasa is read only
+for its Malay (`zsm`) lemmas, and Wiktionary's Indonesian-only meanings keep their "(Indonesia)" label. Jawi spellings
+are left out. `server/tools/malaypacks` and `go run ./tools/tatoeba malay` build the packs in the `malay-packs`
+workflow; they become remote packs once a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv`.
+Licences read on 2026-12-23 from each source's own pages and files.
+
+| Pack | Provides | License | Upstream |
+|---|---|---|---|
+| **Wiktionary Malay–English** (`enwiktionary-ms-en`) | About 10,000 Malay words with their English meanings (labels such as "(colloquial)" or "(Indonesia)" kept in front; Indonesian-only, obsolete, archaic, dated and rare meanings after the others), their IPA, and short entries for form and spelling pages ("passive of makan – to eat") | CC BY-SA 4.0 (English Wiktionary contributors) | https://kaikki.org/dictionary/Malay/ (wiktextract extract of https://en.wiktionary.org); licence read from https://en.wiktionary.org/wiki/Wiktionary:Copyrights at build time |
+| **Malay word forms** (`ms-forms`) | A form index (`forms-tsv`) that leads an affixed or doubled word to the word it is built on (mengatakan, dimakan, rumahnya, buku-buku): Wiktionary's forms and form-of pages, and qinqin's affix rules (`server/tools/malaypacks/affix.go`) run over the frequency list's and the sentences' words | CC BY-SA 4.0 (from Wiktionary; the rules qinqin's own) | the extract above |
+| **Malay word frequency (subtitles)** (`ms-frequency`) | Frequency ranks of Malay dictionary words: each listed word's count added to the word it is, else to the root `ms-forms` gives it; Indonesian-only words, names and words no dictionary has take no count | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/ms/ms_full.txt` at the commit `server/tools/malaypacks/pin.json` names; README: "CC-by-sa-4.0 for content") |
+| **Tatoeba Malay sentences with English translations** (`ms-sentences-tatoeba-en`) | Tatoeba's Standard Malay sentences with an English translation, filed under the words through `ms-forms` (at most five a word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | https://downloads.tatoeba.org/exports/per_language/ (`zsm`, `eng`, `zsm-eng_links`) |
+| **AI Malay–English meanings** (`ms-en-ai`) | English meanings for frequent Malay words Wiktionary has no entry for (mostly affixed words with a meaning of their own), written by an AI model (Claude, Anthropic) and reviewed by agents acting as Malay teachers, not yet by a person | CC BY-SA 4.0 (made with Wiktionary's text as a hint, so under its licence) | the AI's answers, committed as `server/tools/malaypacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
+| **Malay levels, estimated** (`ms-levels`, bundled with the pins) | Estimated A1–B2 word levels for Malay, labelled "not an official list" (no official Malay CEFR word list exists): about 5,800 dictionary words placed by agents acting as teachers of Malay in four levels, each level in `ms-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `ms-frequency`; the placements qinqin's own) | the placements `server/tools/malaypacks/levels-placements.tsv` (`server/tools/malaypacks/REVIEW-levels.md`), `ms-frequency` |
+
+- **Wordnet Bahasa** (https://wn-msa.sourceforge.net/, MIT licence, via the Open Multilingual Wordnet's
+  `wns/msa/wn-data-zsm.tab`) and **Princeton WordNet 3.0** (WordNet licence, via NLTK's data) are read only to give the
+  AI the English words a gap word is linked to. Their links are largely automatic and loose (melepaskan sits in 52
+  synsets), so they are never shown as meanings and no pack carries their data.
+- **Checked and left out:** Kamus Dewan and PRPM's online dictionaries (Dewan Bahasa dan Pustaka; no open licence),
+  KBBI (Indonesian, not Malay), the Leipzig Corpora word lists (non-commercial licence).
+
 ## Russian (#705)
 
 Russian as a study language with English and German meanings: the plan is
@@ -1198,7 +1231,7 @@ is pinned. The hand-written `es-demo` pack (CC0 1.0) is retired once the packs b
 | Tatoeba (`spa`, `eng`, `deu`, links) | sentence packs | CC BY 2.0 FR (some CC0 1.0) | both varieties: filtered for Spain's |
 | Instituto Cervantes, *Plan curricular* / *Niveles de referencia* | not used | copyrighted, no open licence | levels are estimates, labelled "≈ A1" and so on, never official |
 
-**Packs** (`SPANISH_PACKS` in `scripts/check-sources.mjs`, rule n: one meaning language per pack, the source's licence
+**Packs** (`SPANISH_PACKS` in `scripts/check-sources.mjs`, rule o: one meaning language per pack, the source's licence
 kept)
 
 | Pack | Kind | Licence | Built by |

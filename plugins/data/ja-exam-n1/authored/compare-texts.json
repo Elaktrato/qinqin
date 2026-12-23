@@ -1,0 +1,49 @@
+[
+	{
+		"id": "n1-compare-texts-0001",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "在宅勤務の最大の利点は、通勤に使っていた時間を自由に使えることだ。満員電車のストレスから解放され、仕事に集中できるという声も多い。ただし、同僚と顔を合わせる機会が減るため、ちょっとした相談がしにくくなるという問題もある。会社は、在宅で働く社員が孤立しないよう、気軽に話せる仕組みを用意すべきだろう。"
+				},
+				{
+					"label": "B",
+					"text": "在宅勤務が広がって数年がたつが、若手社員の育成に不安を感じる管理職は少なくない。先輩の仕事ぶりを近くで見て学ぶ機会が、画面越しでは得にくいからだ。在宅勤務の効率の良さは認めるが、少なくとも入社して間もない時期は、出社して働く日を設けるのが望ましい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0001-1",
+				"stem": "AとBのどちらの文章でも触れられている点は何か。",
+				"choices": [
+					"在宅勤務では通勤の負担がなくなること",
+					"在宅勤務では人と直接関わる機会が減ること",
+					"在宅勤務では若手社員の給料が下がること",
+					"在宅勤務は会社の経費を減らせること"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A mentions fewer chances to see colleagues; B mentions fewer chances to watch seniors at work. Only A mentions commuting."
+				}
+			},
+			{
+				"id": "n1-compare-texts-0001-2",
+				"stem": "在宅勤務について、AとBはどのように述べているか。",
+				"choices": [
+					"Aは在宅勤務をやめるべきだと述べ、Bは続けるべきだと述べている。",
+					"AもBも、在宅勤務には利点がないと述べている。",
+					"Aは孤立を防ぐ仕組みが必要だと述べ、Bは新人には出社する日が必要だと述べている。",
+					"Aは若手の育成が難しいと述べ、Bは通勤時間が無駄だと述べている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Each text ends with its proposal: A a way to keep people from being isolated, B office days for new staff."
+				}
+			}
+		]
+	}
+]

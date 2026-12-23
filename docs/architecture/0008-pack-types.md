@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #179, #182, #216, #221, #230, #274, #299, the natural voice (speech packs, 2026-12-09), #716 (lemma-forms), #726 (decks). A merge from one of these issues that changes what this record names updates the record.
+Touched by: #179, #182, #216, #221, #230, #274, #299, the natural voice (speech packs, 2026-12-09), #716 (lemma-forms), #726 (decks), #659 (exam). A merge from one of these issues that changes what this record names updates the record.
 
 ## Context
 

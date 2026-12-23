@@ -46,7 +46,8 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 	speech: 'packs.type.speech',
 	'glyph-forms': 'packs.type.glyphForms',
 	'lemma-forms': 'packs.type.lemmaForms',
-	decks: 'packs.type.decks'
+	decks: 'packs.type.decks',
+	exam: 'packs.type.exam'
 });
 
 // The server's list order (docs/contracts/packages/pack-types.json).
@@ -69,7 +70,8 @@ const TYPE_ORDER: PackType[] = [
 	'speech',
 	'glyph-forms',
 	'lemma-forms',
-	'decks'
+	'decks',
+	'exam'
 ];
 
 /** packLanguages is the languages a listed pack covers: a strokes pack's list, else its one language. */
@@ -186,7 +188,8 @@ const UNINSTALL: Record<PackType, MessageKey> = {
 	speech: 'packs.uninstall.speech',
 	'glyph-forms': 'packs.uninstall.glyphForms',
 	'lemma-forms': 'packs.uninstall.lemmaForms',
-	decks: 'packs.uninstall.decks'
+	decks: 'packs.uninstall.decks',
+	exam: 'packs.uninstall.exam'
 };
 
 /** uninstallWarning says what an uninstall removes and what stays. */

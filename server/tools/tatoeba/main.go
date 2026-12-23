@@ -45,6 +45,7 @@ const usage = `usage (from server/):
 ` + russianUsage + `
 ` + portugueseUsage + `
 ` + spanishUsage + `
+` + malayUsage + `
 common flags: --root (repository root, default ..), --pin, --export, --rules, --out, --reports`
 
 func run(ctx context.Context, args []string, log io.Writer) error {
@@ -59,6 +60,8 @@ func run(ctx context.Context, args []string, log io.Writer) error {
 		return runPortuguese(rest, log)
 	case "spanish":
 		return runSpanish(rest, log)
+	case "malay":
+		return runMalay(rest, log)
 	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(log)

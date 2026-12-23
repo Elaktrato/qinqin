@@ -1,0 +1,68 @@
+[
+	{
+		"id": "n1-kanji-reading-0001",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "彼の発言は、事態を収めるどころか、かえって混乱を__助長__した。",
+		"choices": [
+			"じょちょう",
+			"じょうちょう",
+			"じょじょう",
+			"ぞうちょう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "助長 is read じょちょう: 助 is じょ with a short vowel. It means encouraging something, usually something bad."
+		},
+		"tests": {
+			"word": {
+				"form": "助長",
+				"reading": "じょちょう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0002",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "長年の努力が__報われ__、ようやく新製品の開発に成功した。",
+		"choices": [
+			"あらわれ",
+			"むくわれ",
+			"つぐなわれ",
+			"おぎなわれ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "報われる (むくわれる): to be rewarded, to pay off. 償う (つぐなう, to make up for) and 補う (おぎなう, to supply) are other verbs."
+		},
+		"tests": {
+			"word": {
+				"form": "報われる",
+				"reading": "むくわれる"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0003",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "交渉は__円滑__に進み、予定より早く契約がまとまった。",
+		"choices": [
+			"えんこつ",
+			"えんがつ",
+			"えんかち",
+			"えんかつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "円滑 is read えんかつ: smooth, without trouble. 滑 is かつ here (as in 潤滑, じゅんかつ)."
+		},
+		"tests": {
+			"word": {
+				"form": "円滑",
+				"reading": "えんかつ"
+			}
+		}
+	}
+]
