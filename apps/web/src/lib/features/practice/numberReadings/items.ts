@@ -1,10 +1,12 @@
 // The items of the number drill (drill id `number-readings`, Korean plan K19; docs/contracts/drills/README.md, "Grammar
 // drills"): every counter of the Korean drill data with each of its numbers, in passes (each counter's first number,
 // then each counter's second …). A question shows the number in digits with its counter (사과 3개, 3층) and asks how
-// it is read: the right reading (native before 개, 명, 살, 시 …: 세 개; Sino-Korean before 분, 원, 층, 월, 일, 년: 삼
-// 층; the months 유월 and 시월), the other system's reading, the native number's whole form where it differs from the
-// form before a counter (셋 개, 스물 살) and, for June and October, the month as it is not said (육월, 십월), in an
-// order fixed by the item. The item is `<counter>:<number>`.
+// it is read: the right reading (native before 개, 명, 살, 시 …: 세 개; Sino-Korean before 분, 원, 층, 월, 일, 개월:
+// 삼 층; the months 유월 and 시월), the other system's reading, the native number's whole form where it differs from
+// the form before a counter (셋 개, 스물 살) and, for June and October, the month as it is not said (육월, 십월), in an
+// order fixed by the item. From 20 up a native count (스무 개, 스물네 명) gets no Sino-Korean reading to choose: Seoul
+// speech often counts things that high in Sino-Korean (이십 명), so it would not be wrong; ages keep it (이십 살 is
+// wrong, the Sino-Korean age counter is 세). The item is `<counter>:<number>`.
 
 import { stableOrder } from '../grammarData/drillData';
 import type { KoreanCounter, KoreanDrillData, NumberSystem } from '../grammarData/korean';
@@ -15,6 +17,10 @@ export const NUMBER_READINGS_DRILL = 'number-readings';
 
 /** The counter of the months: written with its number as one word (삼월, 유월). */
 const MONTH = '월';
+/** The counter of ages, whose Sino-Korean reading stays wrong past 20 (the Sino-Korean ages take 세). */
+const AGE = '살';
+/** The first native count whose Sino-Korean reading is no longer offered as wrong (except for ages). */
+const SINO_SAID_FROM = 20;
 
 export interface NumberItemData {
 	/** What the question shows: the context word, the number in digits and the counter (사과 3개, 지하철로 5분). */
@@ -40,8 +46,9 @@ export function numberChoices(counter: Pick<KoreanCounter, 'counter' | 'system'>
 	if (right === null) return [];
 	const c = counter.counter;
 	const sino = c === MONTH ? `${sinoNumber(n)}${MONTH}` : spaced(sinoNumber(n), c);
+	const sinoSaidToo = counter.system === 'native' && n >= SINO_SAID_FROM && c !== AGE;
 	const wrong = [
-		counter.system === 'native' ? sino : spaced(nativeNumber(n, true), c),
+		counter.system === 'native' ? (sinoSaidToo ? null : sino) : spaced(nativeNumber(n, true), c),
 		spaced(nativeNumber(n, false), c),
 		// 육월, 십월: the months 6 and 10 as their numbers are read elsewhere.
 		counter.system === 'sino' ? sino : null

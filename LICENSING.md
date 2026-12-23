@@ -155,7 +155,8 @@ which keep their own licence (CC BY-SA 4.0). Not yet reviewed by a person (`REVI
 The data of the Korean drills (`apps/web/src/lib/features/practice/grammarData/ko.json`, #209: the particle frames and
 their nouns, the verbs and adjectives with their class and polite forms, and the counters with the numbers asked) is
 chosen and written by the project and is under CC BY 4.0, with the `NOTICE` beside it and the credit in the file (rule
-i). It copies no dictionary or textbook. Not yet reviewed by a person (`REVIEW-ko.md` beside it).
+i). It copies no dictionary or textbook. Reviewed by agents acting as native-speaker teachers, not yet by a person
+(`REVIEW-ko.md` beside it).
 
 ### The topic labels: CC BY-SA 4.0
 

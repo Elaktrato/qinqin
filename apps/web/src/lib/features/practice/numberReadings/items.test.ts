@@ -17,6 +17,13 @@ describe('number items', () => {
 		expect(numberChoices({ counter: '월', system: 'sino' }, 3)).toEqual(['삼월', '세 월', '셋 월']);
 	});
 
+	it('offers no Sino-Korean reading for a native count from 20 up, except for ages', () => {
+		expect(numberChoices({ counter: '개', system: 'native' }, 19)).toEqual(['열아홉 개', '십구 개']);
+		expect(numberChoices({ counter: '개', system: 'native' }, 20)).toEqual(['스무 개', '스물 개']);
+		expect(numberChoices({ counter: '명', system: 'native' }, 24)).toEqual(['스물네 명', '스물넷 명']);
+		expect(numberChoices({ counter: '살', system: 'native' }, 20)).toEqual(['스무 살', '이십 살', '스물 살']);
+	});
+
 	it('builds items in passes, with the context word and a stable order', () => {
 		const data = {
 			counters: [

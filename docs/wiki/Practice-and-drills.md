@@ -303,12 +303,13 @@ Good, a wrong one Again, and missed items go into the [mistake notebook](Mistake
   verb conjugated as a regular one, 이워요 for a regular verb treated as irregular, 먹아요 with the other vowel, 되요 and
   됬어요, 가아요 left uncontracted) and the other tense. Regular verbs, 하다 verbs and the ㅂ, ㄷ, ㅅ, 르, ㅎ and 으
   irregulars; ㄹ verbs are regular in these forms (살아요).
-- **Korean numbers** shows a number in digits with its counter (사과 3개, 3층, 6월) and asks how it is read: native
-  Korean before 개, 명, 살, 시, 마리, 잔, 권 and 시간 (세 개, with 한, 두, 세, 네 and 스무 before a counter, not 하나,
-  둘, 셋, 넷, 스물), Sino-Korean before 분, 원, 층, 월, 일 and 년 (삼 층; June and October are 유월 and 시월).
+- **Korean numbers** shows a number in digits with its counter (사과 3개, 사무실은 3층, 6월) and asks how it is read:
+  native Korean before 개, 명, 살, 시, 마리, 잔, 권 and 시간 (세 개, with 한, 두, 세, 네 and 스무 before a counter, not
+  하나, 둘, 셋, 넷, 스물), Sino-Korean before 분, 원, 층, 월, 일 and 개월 (삼 층; June and October are 유월 and 시월).
+  From 20 up a count of things or people does not offer the Sino-Korean reading as wrong (이십 명 is heard too).
 
 The sentences, verbs with their classes and forms, and counters are in
-`apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY 4.0), checked in two review rounds by the agent that wrote it, acting as a Seoul teacher of Korean to adult beginners (no independent reviewer agent was available), not yet by a person (`REVIEW-ko.md`).
+`apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY 4.0), reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW-ko.md`).
 
 ## Practice exams (Japanese)
 

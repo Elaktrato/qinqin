@@ -40,6 +40,10 @@ describe('the Korean drill data', () => {
 		}
 	});
 
+	it('never asks 년 (its native misreadings 한 년, 두 년 read as a slur)', () => {
+		expect(parseKoreanDrillData(raw)!.counters.map((c) => c.counter)).not.toContain('년');
+	});
+
 	it('mixes nouns with and without a final consonant in each frame', () => {
 		for (const frame of parseKoreanDrillData(raw)!.particles) {
 			const forms = new Set(frame.nouns.map((n) => particleFor(frame.role, n)));

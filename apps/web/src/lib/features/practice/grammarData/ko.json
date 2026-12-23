@@ -1,7 +1,7 @@
 {
 	"version": 1,
 	"license": "CC-BY-4.0",
-	"attribution": "Korean grammar drills: the particle frames and their nouns, the verbs and adjectives with their class and polite forms, and the counters with the numbers asked, chosen and written for qinqin and checked in two review rounds by the agent that wrote it, acting as a Seoul teacher of Korean to adult beginners, not yet by a person (REVIEW-ko.md). Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+	"attribution": "Korean grammar drills: the particle frames and their nouns, the verbs and adjectives with their class and polite forms, and the counters with the numbers asked, chosen and written for qinqin and reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW-ko.md). Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
 	"humanReviewed": false,
 	"language": "ko",
 	"particles": [
@@ -57,7 +57,7 @@
 			"id": "met",
 			"role": "object",
 			"text": "누구를 만났어요? — {n} 만났어요.",
-			"nouns": ["친구", "선생님", "동생", "사촌", "할머니", "언니"]
+			"nouns": ["친구", "동창", "동생", "사촌", "동료", "언니"]
 		},
 		{
 			"id": "bought",
@@ -80,7 +80,7 @@
 		{
 			"id": "not-like",
 			"role": "topic",
-			"text": "고기는 좋아해요. 그런데 {n} 안 좋아해요.",
+			"text": "고기는 맛있어요. 그런데 {n} 맛없어요.",
 			"nouns": ["생선", "야채", "김치", "두부", "버섯", "당근"]
 		},
 		{
@@ -93,7 +93,7 @@
 			"id": "short",
 			"role": "topic",
 			"text": "형은 키가 커요. 그런데 {n} 키가 작아요.",
-			"nouns": ["동생", "누나", "아빠", "사촌", "막내", "삼촌"]
+			"nouns": ["동생", "누나", "조카", "사촌", "막내", "남동생"]
 		},
 		{
 			"id": "warm",
@@ -433,11 +433,11 @@
 			"past": "들었어요"
 		},
 		{
-			"verb": "걷다",
+			"verb": "싣다",
 			"class": "ㄷ",
 			"kind": "verb",
-			"present": "걸어요",
-			"past": "걸었어요"
+			"present": "실어요",
+			"past": "실었어요"
 		},
 		{
 			"verb": "짓다",
@@ -624,7 +624,7 @@
 		{
 			"counter": "시간",
 			"system": "native",
-			"numbers": [1, 2, 3, 4, 10, 24]
+			"numbers": [1, 2, 3, 4, 5, 10]
 		},
 		{
 			"counter": "분",
@@ -640,6 +640,7 @@
 		{
 			"counter": "층",
 			"system": "sino",
+			"context": "사무실은",
 			"numbers": [1, 2, 3, 4, 5, 10, 12]
 		},
 		{
@@ -653,9 +654,9 @@
 			"numbers": [1, 2, 3, 10, 14, 20, 25, 31]
 		},
 		{
-			"counter": "년",
+			"counter": "개월",
 			"system": "sino",
-			"numbers": [1, 2, 3, 5, 10]
+			"numbers": [3, 6, 10, 12, 18]
 		}
 	]
 }

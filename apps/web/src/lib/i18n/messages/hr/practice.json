@@ -313,7 +313,7 @@
 	"practice.noneTitle": "Još nema vježbi",
 	"practice.numberReadings.ask": "Kako se čita?",
 	"practice.numberReadings.choicesLabel": "Odaberi čitanje",
-	"practice.numberReadings.description": "Broj s brojivom riječju: izvorni korejski (한 개, 두 명, 세 시) ili sinokorejski (일 층, 삼 분, 유월)? Odaberi kako se čita.",
+	"practice.numberReadings.description": "Broj s klasifikatorom: izvorni korejski (한 개, 두 명, 세 시) ili sinokorejski (일 층, 삼 분, 유월)? Odaberi kako se čita.",
 	"practice.numberReadings.title": "Korejski brojevi",
 	"practice.particles.ask": "Koja čestica ide u prazninu?",
 	"practice.particles.choicesLabel": "Odaberi česticu",
