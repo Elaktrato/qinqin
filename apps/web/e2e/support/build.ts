@@ -53,6 +53,8 @@ export const fixturePortuguese = resolve(here, '..', 'fixtures', 'portuguese');
 export const fixturePortugueseCourse = resolve(here, '..', 'fixtures', 'portuguese-course');
 /** Portuguese words and a form index (lemma-forms) only the Portuguese Reader spec installs (#741). */
 export const fixturePortugueseReader = resolve(here, '..', 'fixtures', 'portuguese-reader');
+/** Malay words and a form index (lemma-forms) only the Malay Reader spec installs (#210). */
+export const fixtureMalayReader = resolve(here, '..', 'fixtures', 'malay-reader');
 /** The repository's bundled packs (plugins/data): the Portuguese Reader spec installs the real clitic rules, pt-lemma. */
 export const bundledPacks = resolve(here, '..', '..', '..', '..', 'plugins', 'data');
 /** A one-word French pack: a language no drill applies to (the practice spec without a drill). */

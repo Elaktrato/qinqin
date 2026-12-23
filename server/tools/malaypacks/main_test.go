@@ -82,7 +82,7 @@ func readFile(t *testing.T, path string) string {
 func TestBuild(t *testing.T) {
 	out := t.TempDir()
 	var log bytes.Buffer
-	if err := run([]string{"build", "--extract", "testdata/extract.jsonl", "--freq", "testdata/ms_full.txt", "--version", "2026-12-23", "--out", out}, &log); err != nil {
+	if err := run([]string{"build", "--extract", "testdata/extract.jsonl", "--freq", "testdata/ms_full.txt", "--sense-first", "testdata/sense-first.tsv", "--version", "2026-12-23", "--out", out}, &log); err != nil {
 		t.Fatalf("%v\n%s", err, log.String())
 	}
 	dict := readFile(t, filepath.Join(out, idDictionary, "dictionary.json"))
@@ -98,6 +98,14 @@ func TestBuild(t *testing.T) {
 	}
 	if strings.Contains(dict, "ماکن") {
 		t.Error("a Jawi spelling is a headword")
+	}
+	// sense-first.tsv puts the everyday meaning of buku (book) before Wiktionary's first (a lumpy joint); a line that
+	// matches nothing is named in the report.
+	if g := glosses["buku"]; len(g) < 2 || !strings.HasPrefix(g[0], "book (") {
+		t.Errorf("buku = %q", g)
+	}
+	if !strings.Contains(log.String(), "1 of 2 sense-first lines applied") || !strings.Contains(log.String(), "match no meaning (the extract changed: review them): zzzz") {
+		t.Errorf("the report does not name the sense-first lines:\n%s", log.String())
 	}
 	// A form-of page says whose form it is and what that word means.
 	if g := glosses["dimakan"]; len(g) == 0 || !strings.HasPrefix(g[0], "passive of makan – ") {
@@ -170,7 +178,7 @@ func TestBuildAnsweredKeepsGaps(t *testing.T) {
 	}
 	out := filepath.Join(dir, "packs")
 	var log bytes.Buffer
-	if err := run([]string{"build", "--extract", "testdata/extract.jsonl", "--freq", "testdata/ms_full.txt", "--answered", answers, "--version", "2026-12-23", "--out", out}, &log); err != nil {
+	if err := run([]string{"build", "--extract", "testdata/extract.jsonl", "--freq", "testdata/ms_full.txt", "--answered", answers, "--sense-first", "testdata/sense-first.tsv", "--version", "2026-12-23", "--out", out}, &log); err != nil {
 		t.Fatalf("%v\n%s", err, log.String())
 	}
 	if gaps := readFile(t, filepath.Join(out, "gaps.tsv")); !strings.Contains(gaps, "\nmenulis\t") {
@@ -181,5 +189,16 @@ func TestBuildAnsweredKeepsGaps(t *testing.T) {
 	}
 	if !strings.Contains(readFile(t, filepath.Join(dir, "ai", "dictionary.json")), `"written":"menulis"`) {
 		t.Error("ms-en-ai lacks menulis")
+	}
+}
+
+// The committed sense-first.tsv reads, and every line names a gloss start.
+func TestCommittedSenseFirst(t *testing.T) {
+	sf, err := readSenseFirst("sense-first.tsv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(sf) < 200 || sf["buku"] == "" || sf["teh"] == "" {
+		t.Errorf("sense-first.tsv has %d lines; want the reviewed list with buku and teh", len(sf))
 	}
 }
