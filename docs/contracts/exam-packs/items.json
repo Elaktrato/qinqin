@@ -2293,6 +2293,60 @@
      }
     ]
    }
+  },
+  {
+   "name": "a null word reading",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "stem": "彼の__発言__は問題になった。",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": null
+     }
+    }
+   }
+  },
+  {
+   "name": "a member in another letter case",
+   "valid": false,
+   "level": "n1",
+   "item": {
+    "id": "n1-kanji-reading-0001",
+    "section": "vocab",
+    "type": "kanji-reading",
+    "choices": [
+     "あ",
+     "い",
+     "う",
+     "え"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "発言",
+      "reading": "はつげん"
+     }
+    },
+    "STEM": "彼の__発言__は問題になった。"
+   }
   }
  ]
 }

@@ -1,7 +1,6 @@
 package exampacks_test
 
 import (
-	"bytes"
 	"encoding/json"
 	"os"
 	"testing"
@@ -33,10 +32,7 @@ func TestItemsContract(t *testing.T) {
 		t.Fatal("no cases")
 	}
 	for _, c := range f.Cases {
-		dec := json.NewDecoder(bytes.NewReader(c.Item))
-		dec.DisallowUnknownFields()
-		var it exampacks.Item
-		err := dec.Decode(&it)
+		it, err := exampacks.DecodeItem(c.Item)
 		if err == nil {
 			err = exampacks.CheckItem(it, c.Level, c.Choices)
 		}

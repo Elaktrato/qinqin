@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"reflect"
 	"regexp"
 	"strconv"
 	"strings"
@@ -234,7 +235,7 @@ type File struct {
 }
 
 // Parse reads and checks exam.json (docs/contracts/exam-packs/README.md): version 1, the paper, and every item
-// by the rules of its question type; unknown members are refused.
+// by the rules of its question type; unknown members, members in another letter case and null members are refused.
 func Parse(raw []byte) (*File, error) {
 	if len(raw) > MaxFileBytes {
 		return nil, errors.New("exam: exam.json is larger than 16 MiB")
@@ -250,6 +251,9 @@ func Parse(raw []byte) (*File, error) {
 	}
 	if _, err := dec.Token(); !errors.Is(err, io.EOF) {
 		return nil, errors.New("exam: data after the exam")
+	}
+	if err := strictMembers(raw, reflect.TypeFor[File]()); err != nil {
+		return nil, fmt.Errorf("exam: %w", err)
 	}
 	if err := f.check(); err != nil {
 		return nil, fmt.Errorf("exam: %w", err)
@@ -300,68 +304,8 @@ func questionIDs(it Item) []string {
 	return ids
 }
 
-// refuseNull refuses an object with a member that is null: only an absent member means none (the Node build agrees).
-func refuseNull(b []byte, what string) error {
-	var members map[string]json.RawMessage
-	if err := json.Unmarshal(b, &members); err != nil {
-		return err
-	}
-	for k, v := range members {
-		if string(bytes.TrimSpace(v)) == "null" {
-			return fmt.Errorf("%s member %q is null; leave it out", what, k)
-		}
-	}
-	return nil
-}
-
-// UnmarshalJSON reads an item as the decoder would, unknown members refused, and refuses a null member.
-func (it *Item) UnmarshalJSON(b []byte) error {
-	if err := refuseNull(b, "item"); err != nil {
-		return err
-	}
-	type plain Item
-	dec := json.NewDecoder(bytes.NewReader(b))
-	dec.DisallowUnknownFields()
-	return dec.Decode((*plain)(it))
-}
-
-// UnmarshalJSON reads a question as the decoder would, unknown members refused, and refuses a null member.
-func (q *Question) UnmarshalJSON(b []byte) error {
-	if err := refuseNull(b, "question"); err != nil {
-		return err
-	}
-	type plain Question
-	dec := json.NewDecoder(bytes.NewReader(b))
-	dec.DisallowUnknownFields()
-	return dec.Decode((*plain)(q))
-}
-
-// paperMembers are the members a paper may have, spelled exactly so (the decoder alone would match any letter case).
-var paperMembers = map[string]bool{"scoring": true, "choices": true, "minutes": true, "shortMinutes": true, "types": true}
-
 // sectionOrder is the order of the sections on a paper; a paper keeps each section's types together in this order.
 var sectionOrder = map[string]int{SectionVocab: 0, SectionGrammar: 1, SectionReading: 2, SectionWriting: 3}
-
-// UnmarshalJSON reads a paper as the decoder would, unknown members refused, and refuses an explicit null scoring or
-// choices: only an absent one means the default.
-func (p *Paper) UnmarshalJSON(b []byte) error {
-	var members map[string]json.RawMessage
-	if err := json.Unmarshal(b, &members); err != nil {
-		return err
-	}
-	for k, v := range members {
-		if !paperMembers[k] {
-			return fmt.Errorf("paper: unknown member %q", k)
-		}
-		if (k == "scoring" || k == "choices") && string(bytes.TrimSpace(v)) == "null" {
-			return fmt.Errorf("paper %s is null; leave it out for the default", k)
-		}
-	}
-	type plain Paper
-	dec := json.NewDecoder(bytes.NewReader(b))
-	dec.DisallowUnknownFields()
-	return dec.Decode((*plain)(p))
-}
 
 // ScoringOf is how the paper is scored: ScoringJLPT unless it says otherwise.
 func (p Paper) ScoringOf() string {

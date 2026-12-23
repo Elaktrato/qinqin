@@ -121,6 +121,8 @@ func TestPaperRules(t *testing.T) {
 		"null choices":        strings.Replace(smallExam, `"minutes":110`, `"choices":null,"minutes":110`, 1),
 		"unknown in paper":    strings.Replace(smallExam, `"minutes":110`, `"colour":"red","minutes":110`, 1),
 		"choices in capitals": strings.Replace(smallExam, `"minutes":110`, `"Choices":null,"minutes":110`, 1),
+		"null short":          strings.Replace(smallExam, `"short":0`, `"short":null`, 1),
+		"stem in capitals":    strings.Replace(smallExam, `"stem":"まだ`, `"STEM":"まだ`, 1),
 		"hsk with vocab":      strings.Replace(smallExam, `"minutes":110`, `"scoring":"hsk","minutes":110`, 1),
 		"reading before vocab": strings.Replace(smallExam,
 			`{"type":"context","items":1,"short":1,"instruction":{"ja":"選んでください。"}},{"type":"short-text","items":1,"short":0,"instruction":{"ja":"読んでください。"}}`,
