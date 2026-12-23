@@ -184,9 +184,9 @@ func (ix *freqIndex) readForms(path string) error {
 
 type freqStats struct {
 	lines, bad, matched, unmatched, negated, shared int
-	all, matchedCount                       int64
-	topUnmatched                            []string
-	unmatchedRows                           []string // form TAB count, list order, the first maxUnmatchedRows
+	all, matchedCount                               int64
+	topUnmatched                                    []string
+	unmatchedRows                                   []string // form TAB count, list order, the first maxUnmatchedRows
 }
 
 // maxUnmatchedRows is how many forms with no word unmatched.tsv lists: the next AI round's input.
