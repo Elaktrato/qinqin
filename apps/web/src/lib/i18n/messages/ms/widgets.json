@@ -14,7 +14,7 @@
 	"widgets.activity.title": "Aktiviti",
 	"widgets.activity.today": "hari ini",
 	"widgets.activity.week.link": "Minggu ini — buka Statistik, Minggu",
-	"widgets.activity.week.minutesToGo": "{count, plural, other {# minit lagi belajar kad imbas hari ini}}",
+	"widgets.activity.week.minutesToGo": "{count, plural, other {# minit lagi belajar hari ini}}",
 	"widgets.activity.week.newCardsToGo": "{count, plural, other {# kad baharu lagi hari ini}}",
 	"widgets.activity.week.points": "{count, plural, other {# mata minggu ini}}",
 	"widgets.activity.week.toGo": "{amount} lagi hari ini",

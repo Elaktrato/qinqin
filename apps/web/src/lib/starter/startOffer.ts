@@ -4,6 +4,12 @@
 import { dismissKey, setDismissed } from '#lib/placement/offer.ts';
 import { setStarterDismissed, starterDismissKey } from './offer';
 
+/**
+ * The workspace-settings key Setup sets once it asked where the workspace starts (brand new, some known, find my
+ * level): Home's offer then leaves out the ways that ask it again ("I know some already", "Find my level first").
+ */
+export const START_ASKED_KEY = 'setupStart';
+
 /** The localStorage key of the older course-start offer's "Not now" for a workspace. */
 export function courseStartDismissKey(workspaceId: number): string {
 	return `qinqin.courseStart.dismissed.${workspaceId}`;
@@ -63,15 +69,23 @@ export interface StartFacts {
 	/** Level schemes the learner can declare known (placement/levels.ts). */
 	schemes: number;
 	placementDismissed: boolean;
+	/** Setup already asked where this workspace starts (START_ASKED_KEY). */
+	askedInSetup?: boolean;
 }
 
 /**
  * startWays: the choices of Home's "How would you like to start?" for a fresh workspace, in the board's order. Where
  * a course applies it stands for the start (#225): follow it, add the Starter words too, find my place in it, or
  * declare levels; "Not now" on it hides the whole card. Without a course: the Starter words (#214) and the levels
- * (#74), each until its own "Not now" (the older offers' keys, so a choice made before #358 stays).
+ * (#74), each until its own "Not now" (the older offers' keys, so a choice made before #358 stays). Where Setup
+ * already asked where the workspace starts, the ways that ask it again (find my place, declare levels) are left out.
  */
 export function startWays(facts: StartFacts): StartWay[] {
+	const ways = allWays(facts);
+	return facts.askedInSetup === true ? ways.filter((w) => w !== 'check' && w !== 'known') : ways;
+}
+
+function allWays(facts: StartFacts): StartWay[] {
 	if (!facts.fresh) return [];
 	if (facts.course !== null) {
 		if (facts.courseDismissed) return [];

@@ -14,7 +14,7 @@
 	"widgets.activity.title": "Activity",
 	"widgets.activity.today": "today",
 	"widgets.activity.week.link": "This week — open Stats, Week",
-	"widgets.activity.week.minutesToGo": "{count, plural, one {# minute of flashcard study to go today} other {# minutes of flashcard study to go today}}",
+	"widgets.activity.week.minutesToGo": "{count, plural, one {# minute of study to go today} other {# minutes of study to go today}}",
 	"widgets.activity.week.newCardsToGo": "{count, plural, one {# new card to go today} other {# new cards to go today}}",
 	"widgets.activity.week.points": "{count, plural, one {# point this week} other {# points this week}}",
 	"widgets.activity.week.toGo": "{amount} to go today",

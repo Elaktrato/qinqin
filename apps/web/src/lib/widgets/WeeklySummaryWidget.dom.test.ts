@@ -126,7 +126,7 @@ describe('WeeklySummaryWidget', () => {
 		render(WeeklySummaryWidget, { context: ctx.context });
 		await waitFor(() => expect(reviewsValue()).toBe('Not available offline'));
 		expect(screen.getByText('1')).toBeTruthy();
-		expect(screen.getByText('10 min (flashcards only)')).toBeTruthy();
+		expect(screen.getByText('10 min (without reading)')).toBeTruthy();
 		screen.getByRole('button', { name: 'Retry' }).click();
 		await waitFor(() => expect(vi.mocked(loadWeek).mock.calls.at(-1)?.[3]).toEqual({ force: true }));
 	});

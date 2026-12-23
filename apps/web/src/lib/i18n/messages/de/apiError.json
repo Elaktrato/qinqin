@@ -127,6 +127,7 @@
 	"apiError.noSpeech": "Dieser Anbieter bietet keine KI-Stimmen an. Wähle in den KI-Einstellungen OpenAI oder Google Gemini.",
 	"apiError.noSubscription": "Noch kein Gerät hat Web-Push abonniert.",
 	"apiError.noVision": "Dieses Modell kann keine Fotos lesen. Nutze stattdessen die Offline-Texterkennung.",
+	"apiError.notEmpty": "Dieser Arbeitsbereich enthält schon etwas und wurde daher behalten.",
 	"apiError.notEnabled": "Die Zwei-Faktor-Anmeldung mit Authenticator ist nicht eingeschaltet.",
 	"apiError.notFound": "Das wurde nicht gefunden. Vielleicht wurde es gelöscht.",
 	"apiError.notImplemented": "Das ist hier nicht verfügbar.",

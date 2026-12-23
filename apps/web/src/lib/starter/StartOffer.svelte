@@ -24,7 +24,14 @@
 	import { Button, RadioList } from '#lib/ui/index.ts';
 	import { isStarterDismissed } from './offer';
 	import { readStarterSettings, starterProfile } from './starter';
-	import { clearStartDismissed, dismissStart, isCourseStartDismissed, startWays, type StartWay } from './startOffer';
+	import {
+		clearStartDismissed,
+		dismissStart,
+		isCourseStartDismissed,
+		START_ASKED_KEY,
+		startWays,
+		type StartWay
+	} from './startOffer';
 	import type { StartOfferSection } from './startOfferSection.svelte.ts';
 	import StarterAdd from './StarterAdd.svelte';
 	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
@@ -171,7 +178,8 @@
 					(Array.isArray(sets) ? sets : []).some((s) => s.language === code),
 				starterDismissed: isStarterDismissed(storage(), ws.id),
 				schemes: declarableSchemes(ws.language, Array.isArray(schemes) ? schemes : []).length,
-				placementDismissed: isDismissed(storage(), ws.id)
+				placementDismissed: isDismissed(storage(), ws.id),
+				askedInSetup: ws.settings?.[START_ASKED_KEY] === true
 			};
 			const next = startWays(facts);
 			show(ws.id, {

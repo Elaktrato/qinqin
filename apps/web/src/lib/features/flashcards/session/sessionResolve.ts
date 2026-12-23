@@ -1,6 +1,7 @@
 // How the study session turns a queue item into a card it can show (#101): the item's eligibility, its sentence, its
 // cloze blanks, a listening, dictation or speaking card's sound, and the sound of the card on screen. Split out of
 // sessionController.svelte.ts (#477); the controller keeps the state and calls these with itself.
+import { hasHanScript, inHanScript, readHanScript, type HanScript } from '#lib/languages/hanScript.ts';
 import { loadStrokeData } from '#lib/writing/strokeData.ts';
 import { resolveAudio, type AudioResolution } from '#lib/api/audio.ts';
 import { segmentBatch } from '#lib/api/segment.ts';
@@ -108,6 +109,15 @@ export function currentAudioOf(c: StudySessionController, d: SessionDeps): CardA
 				: null;
 }
 
+/** The card kinds drawn with the stored written form, whatever the script: the writing pad and the sentence cards. */
+const SCRIPT_KEEPS: ReadonlySet<string> = new Set(['writing', 'sentence', 'cloze', 'read']);
+
+/** The Chinese script of the session's workspace (simplified elsewhere and for other languages). */
+function sessionScript(c: StudySessionController, d: SessionDeps): HanScript {
+	const ws = d.session.workspaces.list.find((w) => w.id === c.sessionWorkspaceId);
+	return ws !== undefined && hasHanScript(ws.language) ? readHanScript(ws.settings) : 'simplified';
+}
+
 /**
  * resolveItem decides whether an item can be shown now and gathers
  * what its card needs. Null means ineligible: the item is dropped from
@@ -122,6 +132,9 @@ export async function resolveItem(
 	// Every face shows the card's kana snapshot when it is a reading (a
 	// starter deck's kana row), like the deck list.
 	entry = withShownWritten(entry, item.card?.written ?? item.written);
+	// A learner who chose traditional characters (the workspace's script, set in the course or Settings) sees the
+	// word in them; the writing card keeps the stroke data's form, and sentence cards their sentence's words.
+	if (!SCRIPT_KEEPS.has(item.kind)) entry = inHanScript(entry, sessionScript(c, d));
 	const language = c.sessionLanguage || entry.language;
 	const now = new Date();
 	const history = [...c.reviews, ...c.sessionReviews];

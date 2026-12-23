@@ -29,7 +29,7 @@ Rulings (copied from the implementation plan, because they define the numbers):
   at the mastery threshold), not the decks page's "Mastered" (cards only) — the reader and the starter decks
   use the same predicate, so the number matches what the reader underlines — cost: it can be higher than
   "Mastered" on the decks page.
-- Ruling: "studied this month" = flashcards study time (`studySeconds`, the `flashcards:studyTime` goal metric
+- Ruling: "studied this month" = study time (`studySeconds`: cards and finished course lessons, the `flashcards:studyTime` goal metric
   and the weekly "Study time" row) over the learner days of the current calendar month; reading time stays in
   its own widget — one definition of "studied" across goal, week and Stats — cost: a learner who only reads
   sees 0 here (the reading widget sits below).

@@ -82,6 +82,7 @@
 	"courses.player.say": "Listen, then say the word out loud.",
 	"courses.player.sayWord": "Say it",
 	"courses.player.scripts": "Practise the characters in the script trainer:",
+	"courses.player.scriptsPractice": "A short round of practice before you go on.",
 	"courses.player.test": "Unit test: {unit}",
 	"courses.player.testUnavailable": "This test could not load all its words and grammar, so it was not started and nothing was recorded. Check your connection and try again.",
 	"courses.question.again": "Once more",

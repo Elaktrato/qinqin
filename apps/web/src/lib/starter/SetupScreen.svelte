@@ -69,6 +69,7 @@
 		glossChoices,
 		meaningStep,
 		pickedFirst,
+		unpickedDefaults,
 		parseSetupUrl,
 		setupHref,
 		stepWrites,
@@ -76,6 +77,7 @@
 		type StartChoice
 	} from './setup';
 	import { firstSchemeLevels, loadSchemeLevels, runWrites, type SetupDeps } from './setupRun';
+	import { START_ASKED_KEY } from './startOffer';
 	import { getSchemes } from '#lib/api/schemes.ts';
 
 	const session = useSession();
@@ -93,6 +95,7 @@
 
 	const deps: SetupDeps = $derived({
 		createWorkspace: (language) => session.workspaces.create(language, ''),
+		deleteIfEmpty: (ws) => session.workspaces.delete(ws, { ifEmpty: true }),
 		async setAppLanguage(language) {
 			const res = await putInterfaceLanguage(language);
 			let storage: Storage | null;
@@ -116,6 +119,11 @@
 		knownIds: async (ws) => new Set((await getStudyData(session.study, ws, { force: true })).known ?? []),
 		setKnown: (ws, ids, batch) => setKnownMarks(session.study, ws, ids, true, { batch }),
 		saveGoal: (ws, row) => saveGoals(session.study, ws, row),
+		async markStartAsked(ws) {
+			const settings = session.workspaces.list.find((w) => w.id === ws)?.settings;
+			if (settings?.[START_ASKED_KEY] === true) return;
+			await session.workspaces.setSettings(ws, { [START_ASKED_KEY]: true });
+		},
 		async remind(time) {
 			// The phone's own notifications: nothing is sent to the server or a push service.
 			const permission = await devicePort.requestPermission().catch(() => 'unsupported' as const);
@@ -161,7 +169,8 @@
 	const appLanguages = SUPPORTED_LANGUAGES.map((code) => ({ value: code, label: autonym(code) }));
 	let appLanguage = $state(getLanguage());
 	// Every language of the server: a new account already has a workspace for each (the server's defaults); the
-	// ones picked here are the ones Setup sets up, a missing one is made. Setup never deletes a workspace.
+	// ones picked here are the ones Setup sets up, a missing one is made. The default workspaces of languages not
+	// picked go while they hold nothing (unpickedDefaults); Setup never deletes one with anything in it.
 	const languages = $derived(installed === null ? [] : languageOptions(installed, session.workspaces.list));
 
 	// Step 2: where each new workspace starts.
@@ -348,6 +357,15 @@
 					)
 					.filter((id): id is number => id !== undefined);
 				if (ids[0] !== undefined) session.workspaces.select(ids[0]);
+				// The languages not picked go from the switcher: the server's default workspace of each, while it
+				// holds nothing. Best effort: one that cannot be checked or deleted stays (Settings deletes it).
+				for (const w of unpickedDefaults(session.workspaces.list, ids)) {
+					try {
+						await deps.deleteIfEmpty(w.id);
+					} catch {
+						// Kept: it holds something, or the server could not be reached.
+					}
+				}
 				const order = pickedFirst(
 					session.workspaces.list.map((w) => w.id),
 					ids
