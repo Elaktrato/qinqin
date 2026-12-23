@@ -240,7 +240,7 @@ const KO_DE_SOURCE = 'Korean grammar explained in German, for German speakers. '
 // of the pronunciation lessons; each is tagged pronunciation and every example
 // has its IPA, and no lesson of another level carries that tag). The Malay pack
 // takes the same members, with ipaCheck (its own IPA symbols, checkMsIpa). The Lithuanian pack takes statedOrder and
-// adds accents (#206: no acute, grave or tilde in an example's text, a distractor, a key word or a pattern line,
+// soundsLevel (its two sounds lessons have no IPA, as the pack has no readings) and adds accents (#206: no acute, grave or tilde in an example's text, a distractor, a key word or a pattern line,
 // since Lithuanian is written without them; it has no readings). Any pack's
 // lesson may carry topic tags (the contract's lowercase ids). The Korean packs add pron (a reading is optional and,
 // when given, is the sentence's standard pronunciation in Hangul where it differs from the spelling, checked by
