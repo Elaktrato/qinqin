@@ -52,6 +52,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the rest; not TOPIK levels), a word frequency list from film and TV subtitles that gives Korean workspaces their Top
   500, 1,000 and 2,000 decks, and about 11,600 words from English Wiktionary that the dictionary lacks, with their
   English meanings. They arrive as remote packs once uploaded; the frequency ranks are not yet reviewed by teachers.
+- **Spanish grammar lessons (#207).** The Grammar page has 102 lessons for the Spanish of Spain, explained in English
+  (`es-grammar`) and in German (`es-grammar-de`): 11 on sounds and spelling with IPA, then 33 at ≈ A1, 30 at ≈ A2 and
+  28 at ≈ B1, each with example sentences, gap and word-order exercises. Latin American forms are named as such, never
+  taught as the norm; the levels are estimates. Written by an AI model and reviewed by AI agents acting as native
+  teachers; no person has reviewed them yet.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.
@@ -74,3 +79,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words too. The 1,800 education Hanja (교육용 기초 한자) come as a ready-made deck, fewest strokes first. The data is
   the Unicode Unihan database, bundled as `ko-hanja-chars` and `ko-hanja`. The Korean meaning (훈) and the middle
   school / high school split are not shown yet: Unihan has neither.
+- **Japanese practice exams (#659).** Practice → Practice exams draws a timed N1 exam in the style of the JLPT (full,
+  short or one part; no listening) from a new question pack, `ja-exam-n1`. A reading text keeps all its questions on
+  one screen. The report estimates the scaled scores and a pass, breaks the results down by question type, explains
+  every missed question, offers the tested words as cards and links the grammar lessons to repeat; with an AI key a
+  tutor writes what to work on next. Reports can be reopened, compared over time and printed or saved as PDF.
+  Administrators can upload exam packs like other packs.

@@ -16,7 +16,8 @@
 		allHidden = false,
 		weakestCount,
 		states,
-		now
+		now,
+		exams = []
 	}: {
 		summaries: readonly {
 			drill: DrillDef;
@@ -31,6 +32,8 @@
 		weakestCount: number;
 		states: DrillStates;
 		now: number;
+		/** The levels of the language's practice exams (#659), "N1"; none hides the row. */
+		exams?: readonly string[];
 	} = $props();
 
 	function countOf(summary: DrillSummary): { text: string; tone: 'accent' | 'muted' } | null {
@@ -81,6 +84,23 @@
 			{/each}
 		</ul>
 	</section>
+
+	{#if exams.length > 0}
+		<section aria-labelledby="practice-exams">
+			<SectionHeading id="practice-exams" text={t('practice.exam.title')} />
+			<ul class="drills">
+				<li>
+					<Row
+						href={practiceHref({ view: 'exam' })}
+						label={t('practice.exam.listLabel')}
+						sub={t('practice.exam.listSub', { levels: exams.join(', ') })}
+					>
+						{#snippet lead()}<span class="icon"><Icon name="test" size={22} /></span>{/snippet}
+					</Row>
+				</li>
+			</ul>
+		</section>
+	{/if}
 
 	{#each summaries as { drill, items, answers } (drill.id)}
 		{#if drill.overview !== undefined}

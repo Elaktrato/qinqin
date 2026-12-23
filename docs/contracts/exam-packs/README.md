@@ -128,6 +128,71 @@ What the build writes and the server imports (type `exam`, format `exam-json`, o
 within a type. The server stores the file as imported (registry table `exam_packs`) and refuses it unless every rule
 above holds, unknown members included, and nothing follows the object.
 
+## Routes
+
+- `GET /api/exam-packs?language=` (public): the installed exam packs of a language, by pack id, each with its credits,
+  `hash`, `level`, `minutes`, `shortMinutes` and `types` (the paper's types in exam order: `type`, `section`, `items`,
+  `short`, `instruction`, and `available`, the items the pack holds of the type).
+- `GET /api/exam-packs/{id}` (signed in): the same pack and its `items` as exam.json writes them, answers and
+  explanations included. 404 for an unknown pack.
+- `POST /api/exam-packs/words` `{language, words: [{form, reading?}]}` (signed in, at most 200 words): per word, in
+  order, the dictionary entry it resolves to as a deck pack's word does (`decks`, "Resolving"), as a deck entry with one
+  gloss, or `null`.
+- `POST /api/exams/tutor` `{language, level, facts, explanationLanguage?}` (signed in, an AI key): the tutor's note,
+  `{provider, model, text}` (below).
+
+## Exams
+
+The client draws, times and grades an exam; the server only serves the pack. An exam is full (every type, `items`
+each), short (`short` each, types with 0 left out) or one section's part (that section's types, `items` each). Per
+type, in paper order, it takes the items the learner never drew first, in random order, then the ones drawn longest
+ago (by the learner's `exam` events of the same pack). A full exam allows `minutes`, a short one `shortMinutes`, a
+part its share of `minutes` by questions, at least 5. When the time ends the exam is handed in as it stands. The running exam is kept on the device; one whose time ran out while the learner was away is handed in, as it
+stands, the next time the practice exams open (or before a new exam replaces it). A running exam not opened again
+within 30 days after its time ended is dropped without an event. A hand-in keeps its event with the running exam before it sends it, so one cut off (the app
+closed, the page reloaded) is sent again with the same event id, and stored once, the next time the practice exams open.
+
+A handed-in exam is one `exam` study event (`events/README.md`), through the outbox, members in this order:
+
+```json
+{"pack": "ja-exam-n1", "version": "1", "level": "n1", "mode": "full", "minutes": 110, "seconds": 5980,
+ "items": [{"id": "…", "section": "vocab", "type": "context", "questions": [{…}]},
+           {"id": "…", "section": "reading", "type": "short-text", "texts": [{"text": "…"}], "questions": [{…}]}],
+ "answers": {"n1-context-0001": 2}}
+```
+
+`mode` is `full`, `short` or `part`; a part names its `part` (a section) after `mode`. `items` copies each drawn item
+(a single question as one question with no `texts`), so a report reads the same after the pack changes. The copied
+questions keep their explanation in English and the interface language only. The payload stays at or under 60 KiB
+of JSON (a backup restore refuses an event over 64 KiB): while it is over, the copy keeps English explanations only,
+then none, then drops the texts, then cuts stems and choices to 100 characters, and last leaves stems and choices
+empty; the ids and answers always stay, so the exam still scores. `answers`
+maps a question id to the chosen choice (0–3); an unanswered question is absent. A reader drops an item or question
+it cannot read, and answers of questions not in `items`.
+
+## Scores
+
+As on the JLPT, vocabulary and grammar together are *language knowledge*, and reading is the second scored part. Each
+part is right ÷ questions × 60, rounded. With both parts the score is out of 120 and passes at 67 (the real 100 of 180
+scaled to the two parts taken) with at least 19 in each part; one part alone is out of 60 and is "on track" at 34. A
+report says these are estimates.
+
+## The tutor's note
+
+With an AI key the report can ask for a note on what to work on next. The client sends English facts, at most 60 of
+at most 400 characters: first the scores, then one line per missed question (at most 50) with its type, its stem (or
+"blank n of a text"), the choice made, the right one, and the word or grammar lesson it tests. The server answers
+422 `empty` without facts and 413 `too_long` past either cap. The note, at most 2,000 characters in the explanation
+language, is kept by the client as an `exam.note` event: `{exam: "<exam event id>", text, words, grammar, provider,
+model}` (`words` and `grammar` as the missed questions name them). A report shows the latest note of its exam.
+
+## Reports
+
+A report is read from the `exam` event alone: the scores, the results by question type, the missed questions with
+the choice made, the right one and the explanation, the words the missed vocabulary questions test (resolved through
+`POST /api/exam-packs/words` to be added as cards) and the grammar lessons they test, most missed first. Reports are
+listed newest first; a printable view opens every missed question.
+
 ## Limits
 
 exam.json at most 16 MiB and UTF-8; at most 20,000 items; a stem at most 2,000 bytes, a choice 1,000, an explanation

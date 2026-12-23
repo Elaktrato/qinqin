@@ -23,6 +23,8 @@
 	"activity.source.drill.tonePairs.label": "声调组合",
 	"activity.source.drill.translation.count": "{count, plural, other {{n} 道翻译题}}",
 	"activity.source.drill.translation.label": "翻译",
+	"activity.source.exam.count": "{count, plural, other {{n} 次模拟考试}}",
+	"activity.source.exam.label": "模拟考试",
 	"activity.source.grammar.count": "{count, plural, other {{n} 课语法}}",
 	"activity.source.grammar.label": "语法课",
 	"activity.source.journal.count": "{count, plural, other {{n} 篇日记}}",
