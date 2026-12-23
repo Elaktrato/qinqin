@@ -184,6 +184,7 @@ describe('lists and language names', () => {
 		expect(autonym('de')).toBe('Deutsch');
 		expect(autonym('hr')).toBe('Hrvatski');
 		expect(autonym('ko')).toBe('한국어');
+		expect(autonym('ms')).toBe('Melayu');
 		expect(autonym('zh-Hans')).toBe('简体中文');
 		expect(autonym('xx-broken-')).toBe('xx-broken-');
 	});
