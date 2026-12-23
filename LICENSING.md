@@ -152,7 +152,7 @@ which keep their own licence (CC BY-SA 4.0). Not yet reviewed by a person (`REVI
 
 ### The topic labels: CC BY-SA 4.0
 
-The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json`, `pt.json` (#747), `es.json` (#207) and `ms.json` (#210)) are written for the project
+The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json`, `pt.json` (#747), `es.json` (#207), `ms.json` (#210) and `lt.json` (#206)) are written for the project
 (the topics were suggested by an agent and reviewed by agents acting as native-language teachers, or taken from the
 group of the word's OpenMoji picture through the project's own group → topic table) and are shared under
 **CC BY-SA 4.0**, not the project's CC BY 4.0 (orchestrator ruling, 2026-11-28, under the owner's "licensing first"

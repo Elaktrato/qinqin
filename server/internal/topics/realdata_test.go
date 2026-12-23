@@ -55,7 +55,7 @@ func levelList(t *testing.T, path string) (map[string][][2]string, []string) {
 
 // TestShippedFilesParse loads the embedded labels of every language that has them.
 func TestShippedFilesParse(t *testing.T) {
-	for _, language := range []string{"zh", "ja", "ru", "pt", "es", "ms"} {
+	for _, language := range []string{"zh", "ja", "ru", "pt", "es", "ms", "lt"} {
 		f, err := topics.Load(language)
 		if err != nil {
 			t.Fatalf("%s: %v", language, err)
@@ -193,5 +193,26 @@ func TestMalayLabels(t *testing.T) {
 	}
 	if got := f.TopicsFor("bas", ""); !slices.Contains(got, "transport") {
 		t.Errorf("bas by form: %v, want transport", got)
+	}
+}
+
+// TestLithuanianLabels: the Lithuanian labels (#206) are keyed by the lt-words entry ("<word>|<part of speech>", which the
+// course fill passes to TopicsForKey), carry no reading and label whole words.
+func TestLithuanianLabels(t *testing.T) {
+	f, err := topics.Load("lt")
+	if err != nil || f == nil {
+		t.Fatalf("lt: %v %v", f, err)
+	}
+	for _, l := range f.Labels {
+		word, _, ok := strings.Cut(l.Key, "|")
+		if !ok || word != l.Form || l.Reading != "" || l.Sense != 0 {
+			t.Fatalf("label %+v: want the lt-words key of the form, no reading and no sense", l)
+		}
+	}
+	if got := f.TopicsForKey("duona|noun"); !slices.Contains(got, "food") {
+		t.Errorf("duona: %v, want food among its topics", got)
+	}
+	if got := f.TopicsFor("autobusas", ""); !slices.Contains(got, "transport") {
+		t.Errorf("autobusas by form: %v, want transport", got)
 	}
 }

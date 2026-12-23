@@ -31,7 +31,7 @@ import {
 } from './topics-lib.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const LANGS = ['zh', 'ja', 'ru', 'de', 'pt', 'es', 'ms'];
+export const LANGS = ['zh', 'ja', 'ru', 'de', 'pt', 'es', 'ms', 'lt'];
 const OUT = (lang) => join(root, 'server/internal/topics/labels', `${lang}.json`);
 
 /** Everything the build and the agent step read, from the committed files. */
@@ -44,8 +44,8 @@ export function inputs() {
 	const topicOf = groupTopics(table, ids);
 	// Portuguese labels come only from the reviewed batches (ruling P13.3); 852's picture rows are for cards. Spanish
 	// labels likewise (#207): the Starter set's picture rows label no word. Malay's labels come only from the reviewed
-	// batches too (#210).
-	const picture = (lang) => (lang === 'pt' || lang === 'es' || lang === 'ms' ? new Map() : pictureTopics(map, lang, groups, topicOf));
+	// batches too (#210), and Lithuanian's (#206).
+	const picture = (lang) => (lang === 'pt' || lang === 'es' || lang === 'ms' || lang === 'lt' ? new Map() : pictureTopics(map, lang, groups, topicOf));
 	return { ids, picture, reviewers };
 }
 

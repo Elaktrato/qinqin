@@ -467,7 +467,7 @@ native teachers of the Spanish of Spain, and not yet reviewed by a person** (not
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json` and `ms.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json` and `lt.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
 are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict, OpenRussian, German Wiktionary and
@@ -532,6 +532,13 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   differently). The agents read the packs' English meanings; the batches keep only the words and the answers. No
   picture hints. Reviewers: `ms-labeller`, two Malaysian teacher agents and an adjudicator
   (`scripts/topics/reviewers.json`; `scripts/topics/ms/REVIEW.md`).
+- **Lithuanian** (#206, read 2026-12-23): the 2,918 words of A1–B1 of the `lt-levels` placements
+  (`server/tools/lithuanianpacks/levels-placements.tsv`, from FrequencyWords' Lithuanian list, CC BY-SA 4.0; used only
+  to choose the words), each keyed by its `lt-words` entry key (`<word>|<part of speech>`, `|2` for a homograph; English
+  Wiktionary via kaikki.org, CC BY-SA 4.0), and labelled as whole words. The agents read the English meanings of
+  `enwiktionary-lt-en` (or `lt-en-ai`, marked AI); the batches keep only the words and the answers. No picture hints.
+  Reviewers: `lt-labeller`, two Lithuanian teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
+  `scripts/topics/lt/REVIEW.md`).
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under

@@ -19,6 +19,7 @@ import {
 	pictureTopics,
 	ptPrune,
 	ptRekey,
+	ltTargets,
 	msTargets,
 	ptTargets,
 	ptWordInfo,
@@ -538,5 +539,26 @@ test('msTargets: A1-B1 placements in level then file order, each word once, keye
 		t[2].senses.map((s) => s.n),
 		[1, 2, 3, 4]
 	);
+	assert.deepEqual(t[0].senses, []);
+});
+
+test('ltTargets: A1-B1 placements in level then file order, one item per entry key, four meanings at most', () => {
+	const placements = '# comment\nvalgyti\tvalgýti\tvalgyti|verb\tA2\naš\tàš\taš|pronoun\tA1\nir\t\tir|conjunction\tA1\nir\t\tir|particle\tA1\nvisuomenė\t\tvisuomenė|noun\tB2\naš\tàš\taš|pronoun\tA2\nskaityti\t\tskaityti|verb\tB1\n';
+	const senses = new Map([['valgyti|verb', ['to eat', 'to dine', 'to consume', 'to feed', 'to bite']]]);
+	const t = ltTargets(placements, senses, ['A1', 'A2', 'B1']);
+	assert.deepEqual(
+		t.map((w) => w.key),
+		['aš|pronoun', 'ir|conjunction', 'ir|particle', 'valgyti|verb', 'skaityti|verb']
+	);
+	assert.deepEqual(
+		t.map((w) => w.form),
+		['aš', 'ir', 'ir', 'valgyti', 'skaityti']
+	);
+	assert.equal(t[2].pos, 'particle');
+	assert.deepEqual(
+		t[3].senses.map((s) => s.n),
+		[1, 2, 3, 4]
+	);
+	assert.ok(t.every((w) => w.picture.length === 0));
 	assert.deepEqual(t[0].senses, []);
 });
