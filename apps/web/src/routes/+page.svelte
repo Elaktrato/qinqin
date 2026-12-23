@@ -77,12 +77,12 @@
 			const history = await loadStudyHistory(session.study, ws.id);
 			const fresh =
 				history.cards.length === 0 && (history.known?.length ?? 0) === 0 && history.courseEvents.length === 0;
-			if (!fresh) return false;
+			// Asked once per device either way: a learner who already studies here is not checked again.
+			markSetupOffered(deviceStorage(), user);
+			return fresh;
 		} catch {
 			return false;
 		}
-		markSetupOffered(deviceStorage(), user);
-		return true;
 	}
 
 	onMount(async () => {

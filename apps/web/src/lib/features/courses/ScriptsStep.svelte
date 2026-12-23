@@ -48,8 +48,10 @@
 	let progress = $state.raw<Map<string, ItemState> | null>(null);
 	let finished = $state(false);
 
+	// By the id alone: a settings save on the workspace does not reload the progress.
+	const workspaceId = $derived(workspace?.id);
 	$effect(() => {
-		const id = workspace?.id;
+		const id = workspaceId;
 		if (id === undefined || system === undefined) return;
 		let live = true;
 		// Offline it reads the answers still waiting on this device (never rejects).

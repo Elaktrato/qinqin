@@ -128,10 +128,10 @@ func Delete(ctx context.Context, db *sql.DB, userID, id int64) (Deleted, error) 
 }
 
 // derived names the workspace tables whose rows are no learner's work:
-// the search index and its queue, the reminder snapshot a client
-// publishes, and the ledger of what a default wrote (the default's
-// cards and decks are in the study tables and count).
-var derived = map[string]bool{"search_docs": true, "search_dirty": true, "reminder_facts": true, "default_marks": true}
+// the search index and its queue, and the reminder snapshot a client
+// publishes. The ledger of a default's writes (default_marks) counts: a
+// deck a group default grants is only a mark until the client copies it.
+var derived = map[string]bool{"search_docs": true, "search_dirty": true, "reminder_facts": true}
 
 // Derived reports whether DeleteIfEmpty ignores table's rows.
 func Derived(table string) bool { return derived[table] }
