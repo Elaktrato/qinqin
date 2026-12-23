@@ -83,7 +83,13 @@ export interface SetupPlanInput {
 }
 
 /** Why a card type is not offered (#289). */
-export type HiddenReason = 'noSentences' | 'noWriting' | 'noPinyin' | 'notInLevels' | 'nothingNow';
+export type HiddenReason =
+	| 'onlyCharacters'
+	| 'noSentences'
+	| 'noWriting'
+	| 'noPinyin'
+	| 'notInLevels'
+	| 'nothingNow';
 
 export interface HiddenType {
 	kind: StudyCardKind;
@@ -223,6 +229,10 @@ function deckHiddenReason(input: SetupPlanInput, kind: StudyCardKind, selected: 
 			(kind !== 'writing' || card.written === undefined || writableChars(card.written).length > 0)
 	);
 	if (qualifies) return 'nothingNow';
+	// Single characters (a course's script lessons) make no sentence, tone, reverse... cards: those come with words.
+	const vocab = selected.filter((card) => card.kind === 'vocab');
+	if (kind !== 'writing' && vocab.length > 0 && vocab.every((card) => card.entryKind === 'character'))
+		return 'onlyCharacters';
 	if (kind === 'sentence' || kind === 'cloze') return 'noSentences';
 	if (kind === 'writing') return 'noWriting';
 	if (kind === 'tone') return 'noPinyin';
