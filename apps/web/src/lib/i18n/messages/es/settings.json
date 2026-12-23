@@ -329,6 +329,7 @@
 	"settings.audio.natural.title": "Voz natural (del servidor)",
 	"settings.audio.natural.unavailableNow": "La voz natural no está disponible en este momento, así que habla la voz de tu dispositivo hasta que vuelva.",
 	"settings.audio.title": "Audio",
+	"settings.audio.voiceLatinAmericanOnly": "Este dispositivo no tiene una voz de España, así que se usa una voz de español latinoamericano.",
 	"settings.audio.voiceMissing": "No hay ninguna voz en {language} instalada en este teléfono, así que la voz del dispositivo no la pronuncia. Instala un paquete de voz en los ajustes de texto a voz de Android (tu motor y, después, «Instalar datos de voz»).",
 	"settings.audio.voiceSettings": "Abrir ajustes de voz",
 	"settings.conjugation.intro": "Las formas por las que pregunta el ejercicio de conjugación de «Práctica» sobre los verbos y adjetivos que estudias. Cada forma que activas se practica palabra por palabra, con su propio calendario de repasos.",

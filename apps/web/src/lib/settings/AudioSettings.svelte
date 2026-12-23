@@ -186,7 +186,11 @@
 			<p class="hint" role="status">{t('settings.audio.voiceMissing', { language: languageLabel(lang) })}</p>
 		{/each}
 		{#if otherVariant}
-			<p class="hint" role="status">{t('settings.audio.voiceBrazilianOnly')}</p>
+			<p class="hint" role="status">
+				{taughtRegion(language) === 'es'
+					? t('settings.audio.voiceLatinAmericanOnly')
+					: t('settings.audio.voiceBrazilianOnly')}
+			</p>
 		{/if}
 		{#if missing.length > 0}
 			<p>
