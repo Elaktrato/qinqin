@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Malay interface and explanation language (contract 265)
+
+- **`journal/entries.json`**: `explanationLanguages` gains `ms` (Malay, #210), so the journal's AI can explain in
+  Malay; `interfaceLanguages` gains `ms`, the new interface catalogue (`i18n/README.md`: the supported list is now
+  `["en", "de", "es", "hr", "ja", "ms", "zh-Hans"]`). A browser asking for `ms-MY` gets Malay; Indonesian (`id`) still
+  gets English.
+
 ## Exam packs (contract 264)
 
 - **A new pack type `exam`** (format `exam-json`, registry `exam_packs`; `exam-packs/README.md`, fixture

@@ -115,7 +115,7 @@ q-value (server). For each candidate in order: an exact match ignoring case in t
 `zh` candidate without a script the script is inserted (`zh-TW`, `zh-HK`, `zh-MO` → `zh-Hant`, every other `zh`
 → `zh-Hans`); then trailing subtags are dropped one at a time. First hit wins, spelled as the supported list
 spells it; no hit → `en`. The supported list is the catalogues that exist: on the web every
-`messages/<tag>/index.ts` (`catalogueLanguages`), `en` first; today `["en", "de", "es", "hr", "ja", "zh-Hans"]`.
+`messages/<tag>/index.ts` (`catalogueLanguages`), `en` first; today `["en", "de", "es", "hr", "ja", "ms", "zh-Hans"]`.
 
 Formatting locale (web and Android; `negotiate.json` `formatLocale`): dates and numbers use the interface
 language plus the region of the first device language with the same primary subtag (`en` + `en-GB` → `en-GB`),

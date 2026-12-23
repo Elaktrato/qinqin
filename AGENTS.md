@@ -71,7 +71,7 @@ Run `make lint` and `make test` before you call a change done. Never run two web
 - **Migrations**: after adding one under `server/internal/db/migrations`, run `go run ./tools/schemadoc` from
   `server/` (CI checks the schema page).
 - **i18n**: no hardcoded UI strings (`apps/web/src/lib/i18n/hardcoded.test.ts`). A new key `<area>.x.y` goes into
-  `en/<area>.json`, `de/<area>.json`, `ja/<area>.json`, `zh-Hans/<area>.json`, `es/<area>.json` and `hr/<area>.json` under `apps/web/src/lib/i18n/messages/` (one file per key
+  `en/<area>.json`, `de/<area>.json`, `ja/<area>.json`, `zh-Hans/<area>.json`, `es/<area>.json`, `hr/<area>.json` and `ms/<area>.json` under `apps/web/src/lib/i18n/messages/` (one file per key
   area, keys written in full; a note into `notes/<area>.json`); the catalogue and lint tests there say what else.
   Node tools read a whole language with `apps/web/scripts/catalogue.mjs`.
 - **Data and licences**: new data needs a clear licence and an entry in `docs/sources.md`. Data with an unclear or
