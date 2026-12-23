@@ -104,6 +104,7 @@ test('generated sentence packs may be named while absent, and are checked once p
 	assert.deepEqual([...GENERATED_PACKS].sort(), [
 		'de-frequency',
 		'de-hr-ai',
+		'de-sentences-tatoeba-en',
 		'de-sentences-tatoeba-hr',
 		'dewiktionary-hr',
 		'enwiktionary-de-en',

@@ -278,6 +278,7 @@ export const GERMAN_PACKS = [
 	'dewiktionary-hr',
 	'de-frequency',
 	'de-sentences-tatoeba-hr',
+	'de-sentences-tatoeba-en',
 	'de-hr-ai',
 	'enwiktionary-de-en'
 ];
