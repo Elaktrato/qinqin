@@ -184,7 +184,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
 - **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character
   (the course's first units) now get Word Salad, Tone and Cloze cards in Study all, with example sentences from the new
-  bundled pack `zh-sentences-tatoeba-chars` (Tatoeba sentences of `zh-sentences-tatoeba` filed under 1,451 characters).
+  bundled pack `zh-sentences-tatoeba-chars` (Tatoeba sentences of `zh-sentences-tatoeba` filed under 1,390 characters).
   They still get one Writing card each, and no Reverse, Listening, Dictation or Speaking card.
 
 ## Fixes
@@ -193,7 +193,6 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   where the administrator installed neither; Malay has the Malaysian flag; a pasted text starts a new chapter at
   "Bab 1", "Kapitel 1", "Глава 1", "Capítulo 1", "1 skyrius", "Poglavlje 1" and "제1장" too (the hint no longer shows
   only 第一章); and Home's level check no longer names only HSK and JLPT.
-
 - The Reader's Deck button offers every deck even when the decks arrive a moment after the word's popup opens (a course
   lesson's deck just before you opened the Reader); before, it could add the word straight to General.
 - **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning

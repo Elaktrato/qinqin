@@ -142,7 +142,11 @@ func buildChars(ctx context.Context, root, source, out string, perChar int, log 
 			}
 			seen[s.ID] = true
 			n := utf8.RuneCountInString(s.Hanzi)
-			if n < charsMinRunes || n > charsMaxRunes {
+			// A beginner's sentence: all in Chinese (no Marie, no 3D), no stray space.
+			if n < charsMinRunes || n > charsMaxRunes ||
+				strings.IndexFunc(s.Hanzi, func(r rune) bool {
+					return r < 0x80 && (unicode.IsLetter(r) || unicode.IsDigit(r)) || unicode.IsSpace(r)
+				}) >= 0 {
 				continue
 			}
 			level, ok := 0, true
@@ -166,6 +170,13 @@ func buildChars(ctx context.Context, root, source, out string, perChar int, log 
 		}
 	}
 	slices.SortStableFunc(cands, func(x, y charsCandidate) int {
+		// One with its pinyin first: the source leaves it out where a word has several readings.
+		if px, py := x.s.Pinyin != "", y.s.Pinyin != ""; px != py {
+			if px {
+				return -1
+			}
+			return 1
+		}
 		if x.level != y.level {
 			return x.level - y.level
 		}
@@ -232,7 +243,7 @@ func buildChars(ctx context.Context, root, source, out string, perChar int, log 
 		}
 	}
 	fmt.Fprintf(log, "chars: %d simplified sentences of %s ranked, %d segmented, %d characters filed\n", len(cands), charsSourceID, len(own), len(groups))
-	return writeChars(m, source, out, groups)
+	return writeChars(m, source, out, groups, perChar)
 }
 
 func abs(n int) int {
@@ -269,7 +280,7 @@ func hskCharLevels(file string) (map[rune]int, error) {
 // writeChars writes the pack: manifest, sentences.json (one character per
 // line), the credits of its sentences copied from the source's credits.tsv,
 // ATTRIBUTION.md and LICENSE.
-func writeChars(src manifest, source, out string, groups []charsGroup) error {
+func writeChars(src manifest, source, out string, groups []charsGroup, perChar int) error {
 	m := manifest{
 		ID: charsPackID, Name: "Tatoeba example sentences for single characters (Mandarin)", Version: src.Version,
 		Type: "sentences", Language: "zh", Format: "json", License: src.License,
@@ -326,7 +337,7 @@ func writeChars(src manifest, source, out string, groups []charsGroup) error {
 	}
 	files["credits.tsv"] = []byte(cb.String())
 	files["LICENSE"] = []byte(licenceText("zh"))
-	files["ATTRIBUTION.md"] = []byte(charsAttribution(src, len(groups), len(used)))
+	files["ATTRIBUTION.md"] = []byte(charsAttribution(src, len(groups), len(used), perChar))
 
 	if err := os.MkdirAll(out, 0o755); err != nil {
 		return err
@@ -339,7 +350,7 @@ func writeChars(src manifest, source, out string, groups []charsGroup) error {
 	return nil
 }
 
-func charsAttribution(src manifest, chars, sentences int) string {
+func charsAttribution(src manifest, chars, sentences, perChar int) string {
 	return `# Tatoeba example sentences for single characters (Mandarin)
 
 Example sentences with English translations from Tatoeba
@@ -361,8 +372,8 @@ character (是, 我, 好), which CC-CEDICT lists as character entries.
   (https://creativecommons.org/licenses/by-sa/4.0/).
 - Changes: qinqin's tool server/tools/tatoeba (` + "`go run ./tools/tatoeba chars`" + `) kept the
   ` + charsSourceID + ` sentences of ` + fmt.Sprint(charsMinRunes) + ` to ` + fmt.Sprint(charsMaxRunes) + ` characters written in simplified characters
-  only, ranked them by the highest HSK level of their characters (hsk-chars),
-  then by how close they are to ` + fmt.Sprint(charsIdealRunes) + ` characters, and filed up to ` + fmt.Sprint(defaultPerChar) + ` under each
+  only (no Latin letters, digits or spaces), those with pinyin first, ranked them by the highest HSK level of their characters (hsk-chars),
+  then by how close they are to ` + fmt.Sprint(charsIdealRunes) + ` characters, and filed up to ` + fmt.Sprint(perChar) + ` under each
   character the server's segmenter reads as a word of its own there.
   The selection was made automatically and may contain errors.
 `

@@ -56,6 +56,8 @@
 //      RUSSIAN_PACKS, and its manifest and pin row follow its kind: one meaning language per pack (a
 //      language-only pack has no "glossLanguage" and pins gloss "-"; a German one has "de" in both), its licence
 //      keeps the source's licence, and a local-only pack is never pinned.
+//   n. a pack built from another bundled pack (DERIVED_PACKS: zh-sentences-tatoeba-chars) carries its source's
+//      version (derivedProblems).
 //   m. the Portuguese packs (#732, PORTUGUESE_PACKS): rule l for "language": "pt" (docs/sources.md, "Portuguese
 //      (European)").
 //   n. the Malay packs (#210, MALAY_PACKS): rule l for "language": "ms" (docs/sources.md, "Malay (#210)").
@@ -440,6 +442,26 @@ export const RUSSIAN_PACKS = {
 const licenceWords = (s) => s.toUpperCase().replace(/[-_\s]+/g, ' ');
 
 /** remoteRows reads remote-packs.tsv rows as [id, language, gloss]; none without the file. */
+/**
+ * Packs built from another bundled pack, with no source of their own: { derived: source }. The derived pack carries
+ * its source's version, so a new source (a re-pinned Tatoeba export) is caught until the derived one is rebuilt.
+ */
+export const DERIVED_PACKS = { 'zh-sentences-tatoeba-chars': 'zh-sentences-tatoeba' };
+
+/** derivedProblems: a derived pack whose version is not its source's (`versions`: pack id → manifest version). */
+export function derivedProblems(versions) {
+	const problems = [];
+	for (const [id, source] of Object.entries(DERIVED_PACKS)) {
+		if (!versions.has(id) || !versions.has(source)) continue;
+		if (versions.get(id) !== versions.get(source)) {
+			problems.push(
+				`${id}: version ${versions.get(id)} is not its source ${source}'s ${versions.get(source)}; rebuild it (go run ./tools/tatoeba chars, from server/)`
+			);
+		}
+	}
+	return problems;
+}
+
 function remoteRows(root) {
 	const file = join(root, 'plugins/data/remote-packs.tsv');
 	if (!existsSync(file)) return [];
@@ -537,7 +559,6 @@ export const KOREAN_PACKS = {
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
-
 // ---- Rule q: the Lithuanian packs (#206) ----
 
 /**
@@ -572,7 +593,13 @@ const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ms', name: 'Malay', table: MALAY_PACKS, tableName: 'MALAY_PACKS', section: 'Malay (#210)' },
 	{ lang: 'ko', name: 'Korean', table: KOREAN_PACKS, tableName: 'KOREAN_PACKS', section: 'Korean' },
 	{ lang: 'es', name: 'Spanish', table: SPANISH_PACKS, tableName: 'SPANISH_PACKS', section: 'Spanish (#207)' },
-	{ lang: 'lt', name: 'Lithuanian', table: LITHUANIAN_PACKS, tableName: 'LITHUANIAN_PACKS', section: 'Lithuanian (#206)' }
+	{
+		lang: 'lt',
+		name: 'Lithuanian',
+		table: LITHUANIAN_PACKS,
+		tableName: 'LITHUANIAN_PACKS',
+		section: 'Lithuanian (#206)'
+	}
 ];
 
 /**
@@ -1003,6 +1030,7 @@ export function checkSources(root) {
 	}
 
 	problems.push(...generatedProblems(root, versions));
+	problems.push(...derivedProblems(versions));
 
 	const docFile = join(root, 'docs/sources.md');
 	if (!existsSync(docFile)) {
