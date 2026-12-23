@@ -76,7 +76,7 @@ time.
 - **New words:** each word with its reading (unless you hide that romanisation, Settings → Reading aids), its meaning and
   the device voice (a single character also shows its [origin and historical forms](Searching-and-entries#entries) where the server has them), then a short check: what each word means, and which word means what. A wrong answer is asked once
   more at the end.
-- **Script:** the unit's hanzi or kanji, and a link to the [Scripts trainer](Scripts-trainer) for kana.
+- **Script:** the unit's hanzi or kanji; for a writing system (kana, Cyrillic, zhuyin) one round of the [Scripts trainer](Scripts-trainer) inside the lesson (ten questions, its answers count in the trainer too) before **Continue**, with a link to the trainer for more.
 - **Grammar:** a [grammar lesson](Grammar-lessons) and its fill-the-gap exercises; it counts as a grammar run too.
 - **Practice:** a mixed round over the unit's words (meaning, word, and listening when your device has a voice).
 - **Listening** and **speaking:** hear a word and pick it; hear it and say it. A listening lesson needs a voice for
