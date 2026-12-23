@@ -70,14 +70,16 @@ through their RSS or Atom feeds, in Chinese, Japanese, German, Russian and Portu
   is read for the feed it links to) and keeps the feed's own address, so "This address is not a news feed, and the
   page does not link to one." means neither worked.
 - **A feed's page** lists its articles (at most 100) with their date and summary, **Full text** when the feed carries
-  the whole article, **Visit the site**, **Refresh** and **Add to your feeds**. The server fetches a feed only when you
-  open it and keeps it for half an hour for you alone; **Refresh** fetches it again once it is a minute old. Nothing
-  is fetched in the background and there are no unread counts.
-- **Read** adds the article to the library as a one-chapter text (source "feed", the feed's name as its author, a
-  link to the article) and opens it, with lookups, highlights, Read next and the rest. A **Full text** article is
-  read from the feed; another is read from its page as a [web page import](#importing-books) is, and from the feed's
-  short text when the page cannot be read (a paywall, a page that is gone). An article already read shows **Open it**;
-  one that has left the feed since says so.
+  the whole article (at least 400 Chinese or Japanese characters, or 80 words in a language written with words such as
+  German, Russian or Portuguese, and not cut off with "…" or a "Read more" link), **Visit the site**, **Refresh** and
+  **Add to your feeds**. The server fetches a feed only when you open it and keeps it for half an hour for you alone;
+  **Refresh** fetches it again once it is a minute old. Nothing is fetched in the background and there are no unread
+  counts.
+- **Read** adds the article to the library as a one-chapter text (source "feed", the feed's name as its author, a link
+  to the article) and opens it, with lookups, highlights, Read next and the rest. A **Full text** article is read from
+  the feed, without the lists of links to other articles some feeds put in it; another is read from its page as a [web
+  page import](#importing-books) is, and from the feed's short text when the page cannot be read (a paywall, a page that
+  is gone). An article already read shows **Open it**; one that has left the feed since says so.
 - Every fetch goes through the server's network guard like the web page import (no private addresses unless the
   administrator allows them with `QINQIN_IMPORT_ALLOW_PRIVATE`, at most 4 MB a feed, one fetch at a time per person).
   Reading feeds needs the group permission **Upload books and texts**.
