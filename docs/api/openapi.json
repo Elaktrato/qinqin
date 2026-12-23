@@ -3176,7 +3176,7 @@
 					},
 					"questions": {
 						"items": {
-							"$ref": "#/components/schemas/Question"
+							"$ref": "#/components/schemas/ComprehensionQuestion"
 						},
 						"type": "array"
 					}
@@ -3185,6 +3185,47 @@
 					"provider",
 					"model",
 					"questions"
+				],
+				"type": "object"
+			},
+			"ComprehensionQuestion": {
+				"properties": {
+					"kind": {
+						"type": "string"
+					},
+					"question": {
+						"type": "string"
+					},
+					"translation": {
+						"type": "string"
+					},
+					"options": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"correct": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"answer": {
+						"type": "string"
+					},
+					"quote": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"kind",
+					"question",
+					"translation",
+					"options",
+					"correct",
+					"answer",
+					"quote"
 				],
 				"type": "object"
 			},
@@ -5279,6 +5320,331 @@
 					"events",
 					"more",
 					"next"
+				],
+				"type": "object"
+			},
+			"ExamPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"level": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"hash": {
+						"type": "string"
+					},
+					"minutes": {
+						"type": "number"
+					},
+					"shortMinutes": {
+						"type": "number"
+					},
+					"types": {
+						"items": {
+							"$ref": "#/components/schemas/ExamPaperTypeBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"level",
+					"license",
+					"attribution",
+					"notice",
+					"hash",
+					"minutes",
+					"shortMinutes",
+					"types"
+				],
+				"type": "object"
+			},
+			"ExamPackItemsBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"level": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"hash": {
+						"type": "string"
+					},
+					"minutes": {
+						"type": "number"
+					},
+					"shortMinutes": {
+						"type": "number"
+					},
+					"types": {
+						"items": {
+							"$ref": "#/components/schemas/ExamPaperTypeBody"
+						},
+						"type": "array"
+					},
+					"items": {
+						"items": {
+							"$ref": "#/components/schemas/ExampacksItem"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"level",
+					"license",
+					"attribution",
+					"notice",
+					"hash",
+					"minutes",
+					"shortMinutes",
+					"types",
+					"items"
+				],
+				"type": "object"
+			},
+			"ExamPaperTypeBody": {
+				"properties": {
+					"type": {
+						"type": "string"
+					},
+					"section": {
+						"type": "string"
+					},
+					"items": {
+						"type": "number"
+					},
+					"short": {
+						"type": "number"
+					},
+					"instruction": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"available": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"type",
+					"section",
+					"items",
+					"short",
+					"instruction",
+					"available"
+				],
+				"type": "object"
+			},
+			"ExamTutorAnswer": {
+				"properties": {
+					"provider": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"text": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"provider",
+					"model",
+					"text"
+				],
+				"type": "object"
+			},
+			"ExamWordsBody": {
+				"properties": {
+					"entries": {
+						"items": {
+							"anyOf": [
+								{
+									"$ref": "#/components/schemas/DeckEntryBody"
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"entries"
+				],
+				"type": "object"
+			},
+			"ExampacksItem": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"section": {
+						"type": "string"
+					},
+					"type": {
+						"type": "string"
+					},
+					"stem": {
+						"type": "string"
+					},
+					"choices": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"answer": {
+						"type": "number"
+					},
+					"order": {
+						"items": {
+							"type": "number"
+						},
+						"type": "array"
+					},
+					"explanation": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"tests": {
+						"$ref": "#/components/schemas/Tests"
+					},
+					"passage": {
+						"$ref": "#/components/schemas/Passage"
+					},
+					"questions": {
+						"items": {
+							"$ref": "#/components/schemas/ExampacksQuestion"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"section",
+					"type"
+				],
+				"type": "object"
+			},
+			"ExampacksQuestion": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"stem": {
+						"type": "string"
+					},
+					"choices": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"answer": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"order": {
+						"items": {
+							"type": "number"
+						},
+						"type": "array"
+					},
+					"explanation": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"tests": {
+						"$ref": "#/components/schemas/Tests"
+					}
+				},
+				"required": [
+					"id",
+					"stem",
+					"choices",
+					"answer",
+					"explanation"
+				],
+				"type": "object"
+			},
+			"ExampacksText": {
+				"properties": {
+					"label": {
+						"type": "string"
+					},
+					"text": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text"
+				],
+				"type": "object"
+			},
+			"ExampacksWord": {
+				"properties": {
+					"form": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"form"
 				],
 				"type": "object"
 			},
@@ -10406,6 +10772,20 @@
 				],
 				"type": "object"
 			},
+			"Passage": {
+				"properties": {
+					"texts": {
+						"items": {
+							"$ref": "#/components/schemas/ExampacksText"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"texts"
+				],
+				"type": "object"
+			},
 			"Passkey": {
 				"properties": {
 					"id": {
@@ -11671,47 +12051,6 @@
 					"dataSkipped",
 					"dataRefused",
 					"skipped"
-				],
-				"type": "object"
-			},
-			"Question": {
-				"properties": {
-					"kind": {
-						"type": "string"
-					},
-					"question": {
-						"type": "string"
-					},
-					"translation": {
-						"type": "string"
-					},
-					"options": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array"
-					},
-					"correct": {
-						"type": [
-							"number",
-							"null"
-						]
-					},
-					"answer": {
-						"type": "string"
-					},
-					"quote": {
-						"type": "string"
-					}
-				},
-				"required": [
-					"kind",
-					"question",
-					"translation",
-					"options",
-					"correct",
-					"answer",
-					"quote"
 				],
 				"type": "object"
 			},
@@ -15725,6 +16064,17 @@
 					"version",
 					"tag"
 				],
+				"type": "object"
+			},
+			"Tests": {
+				"properties": {
+					"word": {
+						"$ref": "#/components/schemas/ExampacksWord"
+					},
+					"grammar": {
+						"type": "string"
+					}
+				},
 				"type": "object"
 			},
 			"ThemeBody": {
@@ -33243,6 +33593,226 @@
 				"x-qinqin-owner": "workspace"
 			}
 		},
+		"/api/exam-packs": {
+			"get": {
+				"description": "Serves GET /api/exam-packs?language=: the installed exam packs (#659) of the language, or of every language without one, by pack id, each with its credits, level, minutes and paper (question types with their counts). Public, like the other pack lists: the Sources page credits them.",
+				"operationId": "get_api_exam_packs",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"packs": {
+											"items": {
+												"$ref": "#/components/schemas/ExamPackBody"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"packs"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "The installed exam packs (#659) of the language, or of every language without one, by pack id, each…",
+				"tags": [
+					"exam-packs"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/exam-packs/words": {
+			"post": {
+				"description": "Serves POST /api/exam-packs/words {language, words: [{form, reading?}]}: the dictionary entry each word of a practice exam's report resolves to (the words the missed questions tested, docs/contracts/exam-packs/README.md, Reports), in order, null for a word no installed dictionary has; resolved as a deck pack's word without a key (deckpacks.Resolve). Signed in.",
+				"operationId": "post_api_exam_packs_words",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"language": {
+										"type": "string"
+									},
+									"words": {
+										"items": {
+											"properties": {
+												"form": {
+													"type": "string"
+												},
+												"reading": {
+													"type": "string"
+												}
+											},
+											"type": "object"
+										},
+										"type": "array"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ExamWordsBody"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The dictionary entry each word of a practice exam's report resolves to…",
+				"tags": [
+					"exam-packs"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/exam-packs/{id}": {
+			"get": {
+				"description": "Serves GET /api/exam-packs/{id}: the exam pack with the manifest id `id` and all its items, with answers and explanations: a practice exam is drawn, timed and graded on the device, and its result is an `exam` event (docs/contracts/exam-packs/README.md, Exams). Signed in. A pack whose stored file this server cannot read answers with no items.",
+				"operationId": "get_api_exam_packs_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ExamPackItemsBody"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The exam pack with the manifest id `id` and all its items, with answers and explanations: a…",
+				"tags": [
+					"exam-packs"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/exams/tutor": {
+			"post": {
+				"description": "Serves POST /api/exams/tutor {language, level, facts, explanationLanguage?}: a practice exam's facts (its scores, then each missed question) written up by the AI as a short note on what to work on next, in the explanation language (English without one), with the provider and model that wrote it. 422 empty without facts, too_long past ai.MaxExamTutorFacts facts or one over ai.MaxExamTutorFactRunes.",
+				"operationId": "post_api_exams_tutor",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"language": {
+										"type": "string"
+									},
+									"level": {
+										"type": "string"
+									},
+									"facts": {
+										"items": {
+											"type": "string"
+										},
+										"type": "array"
+									},
+									"explanationLanguage": {
+										"type": "string"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ExamTutorAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A practice exam's facts (its scores, then each missed question) written up by the AI as a short…",
+				"tags": [
+					"exams"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			}
+		},
 		"/api/export/cards": {
 			"post": {
 				"description": "Serves POST /api/export/cards (docs/contracts/export/README.md): it checks the request and that some of its cards are the caller's live cards in the caller's workspace, and issues a 60 s single-use download ticket that carries the request.",
@@ -47951,6 +48521,12 @@
 		},
 		{
 			"name": "events"
+		},
+		{
+			"name": "exam-packs"
+		},
+		{
+			"name": "exams"
 		},
 		{
 			"name": "export"

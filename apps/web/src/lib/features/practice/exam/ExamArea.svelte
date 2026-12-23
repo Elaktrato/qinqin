@@ -1,0 +1,231 @@
+<script lang="ts">
+	// The practice exams (#659) under Practice: loads the language's exam packs, the learner's handed-in exams (their
+	// `exam` events) and the exam being taken, and shows the screen the address names (route.ts). Exams are drawn,
+	// timed and graded here; handing one in writes its `exam` event through the outbox.
+	import { goto } from '$app/navigation';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import type { Workspace } from '#lib/api/types.ts';
+	import { loadStudyHistory } from '#lib/studycore/data.ts';
+	import { PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
+	import { practiceHref, type PracticeRoute } from '../route';
+	import { getExamPack, listExamPacks } from './api';
+	import {
+		drawExam,
+		examEvent,
+		examHistory,
+		examNoteEvent,
+		planMinutes,
+		seenItems,
+		type ExamHistory,
+		type ExamNote,
+		type ExamPlan
+	} from './exam';
+	import type { ExamPack, ExamPackInfo } from './pack';
+	import { clearRunning, examStorage, loadRunning, saveRunning, type RunningExam } from './running';
+	import ExamHome from './ExamHome.svelte';
+	import ExamStart from './ExamStart.svelte';
+	import ExamRun from './ExamRun.svelte';
+	import ExamReport from './ExamReport.svelte';
+	import ExamReports from './ExamReports.svelte';
+	import ExamPrint from './ExamPrint.svelte';
+
+	let { workspace, route }: { workspace: Workspace; route: PracticeRoute } = $props();
+
+	const session = useSession();
+	const storage = examStorage();
+
+	let packs = $state.raw<ExamPackInfo[] | null>(null);
+	let history = $state.raw<ExamHistory | null>(null);
+	let running = $state.raw<RunningExam | null>(null);
+	let full = $state.raw<ReadonlyMap<string, ExamPack>>(new Map());
+	let error = $state('');
+	let seq = 0;
+
+	$effect(() => {
+		const ws = workspace;
+		const mine = ++seq;
+		packs = null;
+		history = null;
+		error = '';
+		running = loadRunning(storage, ws.id);
+		Promise.all([listExamPacks(ws.language), loadStudyHistory(session.study, ws.id)]).then(
+			([list, h]) => {
+				if (mine !== seq) return;
+				packs = list;
+				history = examHistory(h.examEvents ?? []);
+			},
+			(err) => {
+				if (mine === seq) error = errorText(err, t('practice.exam.loadFailed'));
+			}
+		);
+	});
+
+	// The level the home shows (a tab per pack), the first by default.
+	let selected = $state<string | null>(null);
+	const homePack = $derived(packs?.find((p) => p.packId === selected) ?? packs?.[0] ?? null);
+	// The pack a screen needs in full (its items): the start screen's, else the home's for its counts.
+	const wanted = $derived(
+		route.view === 'examStart' ? route.pack : route.view === 'exam' ? (homePack?.packId ?? null) : null
+	);
+	let packError = $state('');
+	$effect(() => {
+		const id = wanted;
+		if (id === null || full.has(id)) return;
+		packError = '';
+		getExamPack(id).then(
+			(p) => {
+				if (p !== null) full = new Map([...full, [id, p]]);
+				else packError = t('practice.exam.packUnreadable');
+			},
+			(err) => (packError = errorText(err, t('practice.exam.loadFailed')))
+		);
+	});
+
+	function start(pack: ExamPack, plan: ExamPlan, translated: boolean) {
+		const items = drawExam(pack, plan, seenItems(history?.exams ?? [], pack.packId));
+		const exam: RunningExam = {
+			pack: pack.packId,
+			version: pack.version,
+			level: pack.level,
+			mode: plan.mode,
+			...(plan.part !== undefined ? { part: plan.part } : {}),
+			minutes: planMinutes(pack, plan),
+			startedAt: Date.now(),
+			items,
+			answers: {},
+			flagged: [],
+			translated,
+			instructions: Object.fromEntries(pack.types.map((x) => [x.type, x.instruction]))
+		};
+		running = exam;
+		saveRunning(storage, workspace.id, exam);
+		void goto(practiceHref({ view: 'examRun' }));
+	}
+
+	function change(exam: RunningExam) {
+		running = exam;
+		saveRunning(storage, workspace.id, exam);
+	}
+
+	function discard() {
+		running = null;
+		clearRunning(storage, workspace.id);
+		void goto(practiceHref({ view: 'exam' }));
+	}
+
+	let handingIn = $state(false);
+	let handInError = $state('');
+	async function handIn(exam: RunningExam) {
+		if (handingIn) return;
+		handingIn = true;
+		handInError = '';
+		const now = Date.now();
+		const seconds = Math.min(exam.minutes * 60, Math.max(0, Math.round((now - exam.startedAt) / 1000)));
+		const {
+			flagged: _flagged,
+			startedAt: _startedAt,
+			translated: _translated,
+			instructions: _instructions,
+			...rest
+		} = exam;
+		const event = examEvent(workspace.id, { ...rest, seconds }, now);
+		const kept = await session.outbox.recordEvent(event);
+		handingIn = false;
+		if (kept === null) {
+			handInError = t('practice.exam.run.handInFailed');
+			return;
+		}
+		running = null;
+		clearRunning(storage, workspace.id);
+		history = examHistory([...((await loadStudyHistory(session.study, workspace.id)).examEvents ?? []), kept]);
+		void goto(practiceHref({ view: 'examReport', id: kept.id }));
+	}
+
+	async function saveNote(note: Omit<ExamNote, 'ts'>): Promise<boolean> {
+		const kept = await session.outbox.recordEvent(examNoteEvent(workspace.id, note));
+		if (kept === null || history === null) return false;
+		const notes = new Map(history.notes);
+		notes.set(note.exam, { ...note, ts: kept.ts });
+		history = { exams: history.exams, notes };
+		return true;
+	}
+
+	const record = $derived(
+		route.view === 'examReport' || route.view === 'examPrint'
+			? (history?.exams.find((e) => e.id === route.id) ?? null)
+			: null
+	);
+	const startPack = $derived(route.view === 'examStart' ? (full.get(route.pack) ?? null) : null);
+</script>
+
+{#if error}
+	<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'list' })} />
+	<StateNote kind="error" text={error} />
+{:else if route.view === 'examRun'}
+	{#if running === null}
+		<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'exam' })} />
+		<StateNote
+			kind="empty"
+			layout="inline"
+			icon="test"
+			title={t('practice.exam.run.noneTitle')}
+			text={t('practice.exam.run.none')}
+		/>
+	{:else}
+		<ExamRun
+			exam={running}
+			lang={workspace.language}
+			busy={handingIn}
+			error={handInError}
+			onchange={change}
+			onhandin={handIn}
+			onleave={() => void goto(practiceHref({ view: 'exam' }))}
+		/>
+	{/if}
+{:else if packs === null || history === null}
+	<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'list' })} />
+	<Skeleton count={4} />
+{:else if route.view === 'examStart'}
+	{#if startPack !== null}
+		<ExamStart
+			pack={startPack}
+			plan={route.plan}
+			{running}
+			onstart={(plan, translated) => start(startPack, plan, translated)}
+			ondiscard={discard}
+		/>
+	{:else}
+		<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'exam' })} />
+		{#if packError}<StateNote kind="error" text={packError} />{:else}<Skeleton count={4} />{/if}
+	{/if}
+{:else if route.view === 'examReports'}
+	<ExamReports {history} />
+{:else if route.view === 'examReport' || route.view === 'examPrint'}
+	{#if record === null}
+		<PageHead title={t('practice.exam.report.title')} back={practiceHref({ view: 'exam' })} />
+		<StateNote
+			kind="not-found"
+			layout="inline"
+			icon="test"
+			title={t('practice.exam.report.missingTitle')}
+			text={t('practice.exam.report.missing')}
+		/>
+	{:else if route.view === 'examPrint'}
+		<ExamPrint {record} lang={workspace.language} />
+	{:else}
+		<ExamReport {record} note={history.notes.get(record.id) ?? null} lang={workspace.language} onnote={saveNote} />
+	{/if}
+{:else}
+	<ExamHome
+		{packs}
+		selected={homePack?.packId ?? ''}
+		onselect={(id) => (selected = id)}
+		pack={homePack === null ? null : (full.get(homePack.packId) ?? null)}
+		{packError}
+		{history}
+		{running}
+		onresume={() => void goto(practiceHref({ view: 'examRun' }))}
+	/>
+{/if}

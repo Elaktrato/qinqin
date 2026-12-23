@@ -279,5 +279,19 @@
 		"text": "border-top: 2px dashed transparent",
 		"count": 1,
 		"reason": "The hear-the-pitch choices (contract 211) draw each pattern as the pitch-accent lines do (#281): the 2px line over the high morae, the drop hook and the dashed particle slot are the drawing itself, not a box edge."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/features/practice/exam/ExamPrint.svelte",
+		"text": "Canvas",
+		"count": 1,
+		"reason": "The printed exam report (@media print only): paper is white with dark text whatever the theme, so it uses the system colours of a light page."
+	},
+	{
+		"rule": "colour",
+		"file": "lib/features/practice/exam/ExamPrint.svelte",
+		"text": "CanvasText",
+		"count": 1,
+		"reason": "The printed exam report (@media print only): paper is white with dark text whatever the theme, so it uses the system colours of a light page."
 	}
 ]
