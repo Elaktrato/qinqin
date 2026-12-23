@@ -25,6 +25,7 @@ func TestDropRelatedLinksOnlyParsesCheapItems(t *testing.T) {
 		"self-closing formatting tags":  "<p>" + strings.Repeat(`<b id="k"/>`, 480) + strings.Repeat("<p>x", 400) + related,
 		"stray end tags":                "<p>" + strings.Repeat("<b id=k>"+"</a>", 480) + strings.Repeat("<p>x", 400) + related,
 		"tags hidden in raw text":       "<p><svg><style>" + strings.Repeat("<b id=k>", 480) + strings.Repeat("<p>x", 1000) + related,
+		"CDATA in svg":                  "<svg><![CDATA[><!--]]><p>" + strings.Repeat("<b id=k>", 480) + strings.Repeat("<p>x", 800) + related,
 		"attributes beside raw text":    "<style></style><p><b" + attrs.String() + "></p>" + strings.Repeat("<p>x", 150) + related,
 		"many tags":                     strings.Repeat("<p>x</p>", fragmentMaxTags) + related,
 		"many attributes":               "<p" + attrs.String() + ">x</p>" + related,

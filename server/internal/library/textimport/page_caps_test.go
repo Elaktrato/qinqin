@@ -278,6 +278,8 @@ func TestCleanPageKeepsTheText(t *testing.T) {
 		`<p>前置き</p><svg><style><path/></svg><p>様式の後の本文。</p>`:                                                                                                 {"前置き", "様式の後の本文。"},
 		`<p>前置き</p><svg><font color=red>赤い本文。</font></svg>`:                                                                                                  {"前置き", "赤い本文。"},
 		`<h2>見出し<a aria-hidden="true">¶</a></h2><p>本文です<i class="icon" aria-hidden="true">chevron_right</i>続き<b hidden>隠し</b><a role=navigation>次へ</a>。</p>`: {"本文です続き。"},
+		`<article><p>本文第一段。</p><p>图标<a class="anchor" aria-hidden="true" href="#x">¶</p><p>第二段文字。<a href="/y">链接</a></p><p>第三段文字。</p></article>`:             {"本文第一段。", "第二段文字。", "第三段文字。"},
+		`<article><table><tr><td><a hidden href="#">图</td><td>表格里的正文内容。</td></tr></table><p>表格后的正文。</p></article>`:                                           {"表格里的正文内容。", "表格后的正文。"},
 	} {
 		got := text(page)
 		for _, w := range want {
@@ -287,6 +289,14 @@ func TestCleanPageKeepsTheText(t *testing.T) {
 		}
 		if strings.Contains(got, "script") || strings.Contains(got, "<") || strings.ContainsAny(got, "¶隠") {
 			t.Errorf("%.60q: markup in the text: %q", page, got)
+		}
+	}
+	for _, page := range []string{
+		`<p>本文。</p><svg><foreignObject><div>图里的标签</div></foreignObject><text>坐标轴</text></svg><p>结尾。</p>`,
+		`<p>本文。</p><math><mi><b>x</b></mi><mtext>数学注释</mtext></math><p>结尾。</p>`,
+	} {
+		if got := text(page); strings.ContainsAny(got, "图坐数x") || !strings.Contains(got, "结尾。") {
+			t.Errorf("%.60q: %q", page, got)
 		}
 	}
 	if n := strings.Count(text(`<table>`+strings.Repeat("<tr><td>行<td>文", 450)+`</table>`), "|"); n < 450 {

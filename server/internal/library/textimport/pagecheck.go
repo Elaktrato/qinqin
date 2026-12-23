@@ -22,7 +22,9 @@ const (
 	PageMaxAttrs = 64
 	// PageMaxElements caps the tags of a page (start and end tags: the
 	// parser makes an element of a stray </p> or </br>), and also the
-	// attributes kept in all of them.
+	// attributes kept in all of them. It bounds the parse of the cleaned
+	// page at about 100 MiB however small the page is (a tag can imply up
+	// to three elements, as <td> does in a bare <table>).
 	PageMaxElements = 200_000
 )
 
@@ -52,6 +54,13 @@ var breakout = map[string]bool{
 	"li": true, "listing": true, "menu": true, "meta": true, "nobr": true, "ol": true, "p": true, "pre": true,
 	"ruby": true, "s": true, "small": true, "span": true, "strong": true, "strike": true, "sub": true,
 	"sup": true, "table": true, "tt": true, "u": true, "ul": true, "var": true,
+}
+
+// integrationPoints are the svg and math elements whose content the parser
+// reads as HTML: no tag in them leaves the foreign content.
+var integrationPoints = map[string]map[string]bool{
+	"svg":  {"foreignobject": true, "desc": true, "title": true},
+	"math": {"mi": true, "mo": true, "mn": true, "ms": true, "mtext": true, "annotation-xml": true},
 }
 
 // unwrapped are the inline formatting elements: cleanPage keeps their text
@@ -88,6 +97,8 @@ func cleanPage(r io.Reader) ([]byte, error) {
 	var out bytes.Buffer
 	out.WriteString("<!DOCTYPE html>")
 	read, tags, kept := 0, 0, 0
+	integration := 0 // integration points open in a skipped svg or math
+	hiddenOpen := map[string]int{}
 	skip, skipDepth := "", 0
 	for {
 		tt := z.Next()
@@ -145,16 +156,22 @@ func cleanPage(r io.Reader) ([]byte, error) {
 					fontBreakout = true
 				}
 			}
-			foreign := skip == "svg" || skip == "math"
+			// In foreign content outside an integration point the parser
+			// reads no raw text (a <style> or <title> there holds tags) and
+			// leaves at a breakout tag; inside one it reads HTML.
+			foreign := (skip == "svg" || skip == "math") && integration == 0
 			if foreign {
-				// The parser reads no raw text in foreign content (a <style>
-				// or <title> there holds tags), and neither does cleanPage.
 				z.NextIsNotRawText()
+			}
+			if skip == "svg" || skip == "math" {
+				if integrationPoints[skip][name] && tt == html.StartTagToken {
+					integration++
+				}
 			}
 			if skip != "" {
 				switch {
 				case foreign && (breakout[name] || fontBreakout):
-					skip, skipDepth = "", 0 // the parser leaves foreign content here
+					skip, skipDepth, integration = "", 0, 0 // the parser leaves foreign content here
 				case name == skip && tt == html.StartTagToken:
 					skipDepth++
 					continue
@@ -169,10 +186,14 @@ func cleanPage(r io.Reader) ([]byte, error) {
 					skip, skipDepth = name, 1
 				}
 			case unwrapped[name]:
-				// prune would drop a hidden one with its text; without the
-				// tag it cannot, so it goes here.
+				if name == "a" || name == "nobr" {
+					hiddenOpen[name] = 0 // the parser closes an open one here
+				}
+				// prune drops a hidden one with its text: it is written as a
+				// hidden span, which the parser ends with its block.
 				if hidden && tt == html.StartTagToken {
-					skip, skipDepth = name, 1
+					hiddenOpen[name]++
+					out.WriteString(`<span hidden>`)
 				}
 			default:
 				// The parser ignores the slash of a self-closing tag that is
@@ -183,15 +204,22 @@ func cleanPage(r io.Reader) ([]byte, error) {
 			raw, _ := z.TagName()
 			name := string(raw)
 			if skip != "" {
+				if (skip == "svg" || skip == "math") && integrationPoints[skip][name] && integration > 0 {
+					integration--
+				}
 				if name == skip {
 					if skipDepth--; skipDepth == 0 {
-						skip = ""
+						skip, integration = "", 0
 					}
 				}
 				continue
 			}
 			if unwrapped[name] {
-				continue
+				if hiddenOpen[name] == 0 {
+					continue
+				}
+				hiddenOpen[name]--
+				name = "span"
 			}
 			if tags++; tags > PageMaxElements {
 				return nil, ErrTooLarge
