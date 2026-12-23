@@ -473,11 +473,13 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
   entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase; homographs apart: 사과 the apple and the apology) and
   labelled as a whole word. Most topics come from krdict's own semantic category of the entry (on 10,634 of them)
-  through the project's table `scripts/topics/ko-categories.tsv` (category, optionally part of speech → topics), and
-  for a word without one from its krdict topic through `scripts/topics/ko-krdict-topics.tsv`; an agent
-  (`ko-labeller`, reading the `krdict-en` meanings) labelled the 958 words the tables leave bare (affixes, auxiliaries,
-  phrases) and overrode the tables on 765 words, nearly all of the beginner ones it found wrong (krdict gives one
-  category per entry, so a word with many senses can take that of a minor one: 듣다 "hear" has the weather's). The
+  through the project's table `scripts/topics/ko-categories.tsv` (category, optionally part of speech or a list of
+  words → topics; a category too mixed for one answer gives none), and for a word without one from its krdict topic
+  through `scripts/topics/ko-krdict-topics.tsv`; an agent (`ko-labeller`, reading the `krdict-en` meanings) labelled
+  the 1,992 words the tables leave bare (affixes, auxiliaries, phrases and the mixed categories such as 사회 활동) and
+  overrode the tables on 1,305 words (krdict gives one category per entry, so a word with many senses can take that of
+  a minor one: 듣다 "hear" has the weather's). A first sample review by an independent teacher agent (round 1,
+  2026-12-23) led to these table rows and corrections; the labels stay suggestions. The
   batches keep the words, krdict's category and topic of each, and the labeller's answers. **Not yet reviewed by
   teacher agents or by a person**: every label has review state `suggested` (`scripts/topics/ko/REVIEW.md`). Because
   they are adapted from krdict, the Korean labels, their batches and the two tables are under **CC BY-SA 2.0 KR**, the

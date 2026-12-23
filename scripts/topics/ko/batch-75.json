@@ -157,14 +157,25 @@
   {"i":11250,"key":"krdict:85945","form":"항의","pos":"noun","category":"사회 생활 > 언어 행위","topic":"공공기관 이용하기"}
  ],
  "suggest": [
+  {"i":11108,"t":["actions","movement"],"n":"the tables give actions"},
   {"i":11133,"t":["function"]},
   {"i":11134,"t":["function"]},
   {"i":11137,"t":["nature","hobbies"]},
+  {"i":11138,"t":["movement","hobbies"],"n":"the tables give hobbies"},
   {"i":11139,"t":["city","home"]},
   {"i":11140,"t":["city","home"]},
   {"i":11148,"t":["media"]},
   {"i":11159,"t":["school"]},
+  {"i":11193,"t":["body","actions"],"n":"the tables give thinking"},
+  {"i":11201,"t":["relationships","feelings"]},
   {"i":11207,"t":["food","culture"]},
+  {"i":11227,"t":["money","transport"],"n":"the tables give money, business"},
+  {"i":11228,"t":["function","character"]},
+  {"i":11239,"t":["communication","business"]},
+  {"i":11240,"t":["communication","business"]},
+  {"i":11241,"t":["communication"]},
+  {"i":11242,"t":["communication","business"]},
+  {"i":11243,"t":["communication"]},
   {"i":11248,"t":["communication"]}
  ]
 }

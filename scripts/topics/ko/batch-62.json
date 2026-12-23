@@ -157,9 +157,36 @@
   {"i":9300,"key":"krdict:73676","form":"일시불","pos":"noun","category":"경제 생활 > 경제 수단","topic":"물건 사기"}
  ],
  "suggest": [
+  {"i":9153,"t":["function"],"n":"the tables give time"},
+  {"i":9164,"t":["festivals","hobbies"]},
+  {"i":9165,"t":["relationships","greetings"]},
+  {"i":9170,"t":["home","business"],"n":"the tables give home"},
+  {"i":9180,"t":["time","function"]},
+  {"i":9181,"t":["actions","time"]},
+  {"i":9182,"t":["time","function"]},
+  {"i":9196,"t":["numbers","function"],"n":"the tables give time"},
+  {"i":9198,"t":["money"],"n":"the tables give money, business"},
+  {"i":9199,"t":["money"],"n":"the tables give money, business"},
+  {"i":9211,"t":["family"],"n":"the tables give actions"},
+  {"i":9220,"t":["character","people"]},
+  {"i":9221,"t":["character","people"]},
   {"i":9227,"t":["people","society"]},
+  {"i":9232,"t":["money","numbers"],"n":"the tables give money, business"},
+  {"i":9234,"t":["money","numbers"],"n":"the tables give money, business"},
+  {"i":9237,"t":["money","numbers"],"n":"the tables give money, business"},
+  {"i":9238,"t":["people","time"]},
   {"i":9241,"t":["media","business"]},
+  {"i":9260,"t":["work","relationships"]},
   {"i":9263,"t":["money","technology"]},
-  {"i":9285,"t":["qualities"]}
+  {"i":9268,"t":["money","numbers"],"n":"the tables give money, business"},
+  {"i":9283,"t":["numbers","sports"]},
+  {"i":9284,"t":["travel","time"],"n":"the tables give time"},
+  {"i":9285,"t":["qualities"]},
+  {"i":9290,"t":["function"]},
+  {"i":9292,"t":["routine"]},
+  {"i":9294,"t":["routine","qualities"]},
+  {"i":9295,"t":["routine","qualities"]},
+  {"i":9296,"t":["time","people"]},
+  {"i":9298,"t":["work","people"],"n":"the tables give business, work"}
  ]
 }

@@ -157,13 +157,33 @@
   {"i":8400,"key":"krdict:70965","form":"엔","pos":"bound noun","category":"개념 > 세는 말"}
  ],
  "suggest": [
+  {"i":8251,"t":["relationships","transport"]},
+  {"i":8269,"t":["communication","people"],"n":"the tables give communication"},
   {"i":8271,"t":["language"]},
+  {"i":8280,"t":["feelings","relationships"]},
+  {"i":8289,"t":["feelings","qualities"],"n":"the tables give character"},
   {"i":8312,"t":["actions"]},
+  {"i":8318,"t":["animals","home"],"n":"the tables give hobbies"},
+  {"i":8319,"t":["city"],"n":"the tables give geography, city"},
+  {"i":8325,"t":["function"]},
   {"i":8331,"t":["media"]},
   {"i":8332,"t":["language"]},
   {"i":8334,"t":["arts","language"]},
   {"i":8335,"t":["health","language"]},
   {"i":8339,"t":["actions"]},
-  {"i":8374,"t":["qualities"]}
+  {"i":8345,"t":["time","function"]},
+  {"i":8354,"t":["character"]},
+  {"i":8361,"t":["actions","family"],"n":"the tables give actions"},
+  {"i":8365,"t":["qualities","work"],"n":"the tables give qualities"},
+  {"i":8366,"t":["work"]},
+  {"i":8369,"t":["actions"]},
+  {"i":8370,"t":["actions","qualities"]},
+  {"i":8371,"t":["function"]},
+  {"i":8374,"t":["qualities"]},
+  {"i":8380,"t":["function","communication"],"n":"the tables give communication"},
+  {"i":8385,"t":["law","communication"],"n":"the tables give communication"},
+  {"i":8387,"t":["relationships","movement"]},
+  {"i":8395,"t":["greetings","culture"]},
+  {"i":8399,"t":["festivals","business"],"n":"the tables give festivals"}
  ]
 }

@@ -159,18 +159,31 @@
  "suggest": [
   {"i":10652,"t":["function"]},
   {"i":10669,"t":["transport"]},
+  {"i":10673,"t":["communication"]},
+  {"i":10678,"t":["money","business"],"n":"the tables give business, work"},
+  {"i":10690,"t":["society"]},
+  {"i":10693,"t":["travel","transport"],"n":"the tables give hobbies, city"},
   {"i":10698,"t":["actions"]},
   {"i":10702,"t":["drink","technology"]},
   {"i":10708,"t":["technology","arts"]},
   {"i":10709,"t":["technology"]},
   {"i":10716,"t":["technology"]},
+  {"i":10719,"t":["arts","media"],"n":"the tables give media"},
   {"i":10723,"t":["hobbies","arts"]},
+  {"i":10742,"t":["feelings","body"]},
   {"i":10744,"t":["communication"]},
   {"i":10747,"t":["communication"]},
   {"i":10748,"t":["communication"]},
   {"i":10752,"t":["communication"]},
   {"i":10753,"t":["communication"]},
   {"i":10760,"t":["festivals","arts"]},
-  {"i":10778,"t":["hobbies"]}
+  {"i":10778,"t":["hobbies"]},
+  {"i":10780,"t":["transport","hobbies"],"n":"the tables give hobbies"},
+  {"i":10782,"t":["actions"]},
+  {"i":10784,"t":["nature","feelings"],"n":"the tables give qualities"},
+  {"i":10796,"t":["family","time"],"n":"the tables give actions"},
+  {"i":10797,"t":["family","time"]},
+  {"i":10798,"t":["family","time"],"n":"the tables give actions"},
+  {"i":10799,"t":["family","time"]}
  ]
 }

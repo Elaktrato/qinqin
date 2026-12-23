@@ -551,7 +551,7 @@ export function msTargets(placements, senses, levelNames) {
 
 // ---- Korean (#209)
 
-export const KO_CATEGORIES_HEADER = ['category', 'pos', 'topics'];
+export const KO_CATEGORIES_HEADER = ['category', 'pos', 'words', 'topics'];
 export const KO_TOPICS_HEADER = ['topic', 'topics'];
 export const KO_LEVELS = ['beginner', 'intermediate'];
 
@@ -574,10 +574,12 @@ export function koTargets(entries, glosses, levelNames = KO_LEVELS) {
 
 /**
  * The project's tables from the Basic Korean Dictionary's classification to topics (scripts/topics/ko-categories.tsv and
- * ko-krdict-topics.tsv) as a function of a batch item: the topics of its semantic category (a row for its part of
- * speech wins over the category's `*` row); for a word without a category, those of its krdict topic (a situation
- * such as "ordering food", given to fewer words and often loosely); [] when it has neither. A category or krdict topic
- * the tables lack is an error, so a new one is never labelled by accident.
+ * ko-krdict-topics.tsv) as a function of a batch item: the topics of its semantic category, where a row naming the
+ * word (`words`, a comma-separated list of forms) wins over a row for its part of speech, and that over the category's
+ * `*` row; for a word without a category, those of its krdict topic (a situation such as "ordering food", given to
+ * fewer words and often loosely); [] when it has neither. A row with no topics gives its words none: the labeller
+ * labels them (a category too mixed for one answer). A category or krdict topic the tables lack is an error, so a new
+ * one is never labelled by accident.
  */
 export function koTopics(categories, krdictTopics, ids) {
 	const listOf = (r, what) => {
@@ -587,9 +589,12 @@ export function koTopics(categories, krdictTopics, ids) {
 	};
 	const cat = new Map();
 	for (const r of categories) {
-		const k = `${r.category}\t${r.pos}`;
-		if (cat.has(k)) throw new Error(`ko-categories.tsv: ${r.category} (${r.pos}) twice`);
-		cat.set(k, listOf(r, `ko-categories.tsv ${r.category}`));
+		const words = (r.words ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+		for (const w of words.length ? words : ['']) {
+			const k = `${r.category}\t${r.pos}\t${w}`;
+			if (cat.has(k)) throw new Error(`ko-categories.tsv: ${r.category} (${r.pos}${w ? `, ${w}` : ''}) twice`);
+			cat.set(k, listOf(r, `ko-categories.tsv ${r.category}`));
+		}
 	}
 	const top = new Map();
 	for (const r of krdictTopics) {
@@ -597,11 +602,15 @@ export function koTopics(categories, krdictTopics, ids) {
 		top.set(r.topic, listOf(r, `ko-krdict-topics.tsv ${r.topic}`));
 	}
 	return (item) => {
-		const fromCategory = item.category ? (cat.get(`${item.category}\t${item.pos ?? ''}`) ?? cat.get(`${item.category}\t*`)) : [];
-		if (!fromCategory) throw new Error(`${item.form} (${item.key}): category ${item.category} is not in ko-categories.tsv`);
+		const c = item.category;
+		const pos = item.pos ?? '';
+		const fromCategory = c
+			? (cat.get(`${c}\t${pos}\t${item.form}`) ?? cat.get(`${c}\t*\t${item.form}`) ?? cat.get(`${c}\t${pos}\t`) ?? cat.get(`${c}\t*\t`))
+			: [];
+		if (!fromCategory) throw new Error(`${item.form} (${item.key}): category ${c} is not in ko-categories.tsv`);
 		const fromTopic = item.topic ? top.get(item.topic) : [];
 		if (!fromTopic) throw new Error(`${item.form} (${item.key}): krdict topic ${item.topic} is not in ko-krdict-topics.tsv`);
-		return (item.category ? fromCategory : fromTopic).slice(0, MAX_TOPICS);
+		return (c ? fromCategory : fromTopic).slice(0, MAX_TOPICS);
 	};
 }
 

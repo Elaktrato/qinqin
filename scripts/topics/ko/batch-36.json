@@ -157,21 +157,34 @@
   {"i":5400,"key":"krdict:51707","form":"말대답","pos":"noun","category":"사회 생활 > 언어 행위"}
  ],
  "suggest": [
+  {"i":5253,"t":["transport","time"],"n":"the tables give time"},
+  {"i":5259,"t":["numbers","qualities"]},
   {"i":5264,"t":["sports","hobbies"]},
+  {"i":5267,"t":["technology","arts"],"n":"the tables give hobbies"},
   {"i":5270,"t":["qualities"]},
   {"i":5280,"t":["function"]},
   {"i":5284,"t":["function"]},
   {"i":5292,"t":["sports","clothing"]},
   {"i":5301,"t":["shopping","clothing"]},
   {"i":5309,"t":["function"]},
+  {"i":5313,"t":["time","actions"]},
   {"i":5316,"t":["culture","hobbies"]},
   {"i":5320,"t":["hobbies"]},
   {"i":5324,"t":["law","health"]},
+  {"i":5325,"t":["technology"],"n":"the tables give communication, technology"},
+  {"i":5334,"t":["technology","arts"],"n":"the tables give communication, technology"},
   {"i":5338,"t":["qualities"]},
   {"i":5342,"t":["function"]},
+  {"i":5344,"t":["time","function"]},
   {"i":5348,"t":["qualities"]},
+  {"i":5349,"t":["function","character"]},
+  {"i":5360,"t":["relationships"]},
+  {"i":5366,"t":["qualities","character"],"n":"the tables give character"},
   {"i":5367,"t":["function"]},
   {"i":5370,"t":["function"]},
-  {"i":5379,"t":["function"]}
+  {"i":5376,"t":["feelings","relationships"]},
+  {"i":5379,"t":["function"]},
+  {"i":5381,"t":["hobbies","arts"],"n":"the tables give hobbies, city"},
+  {"i":5397,"t":["communication","relationships"],"n":"the tables give communication"}
  ]
 }

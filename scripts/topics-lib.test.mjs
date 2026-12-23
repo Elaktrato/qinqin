@@ -562,6 +562,31 @@ test('koTopics: the category row for the part of speech wins over `*`; the krdic
 	assert.throws(() => koTopics([{ category: 'a', pos: '*', topics: 'sports' }], [], ids), /unknown topic sports/);
 });
 
+test('koTopics: a row naming the word wins over the part of speech and `*`; a row with no topics leaves its words to the labeller', () => {
+	const ids = ['money', 'business', 'shopping', 'actions', 'numbers', 'time', 'character'];
+	const of = koTopics(
+		[
+			{ category: '경제 행위', pos: '*', words: '', topics: 'money,business' },
+			{ category: '경제 행위', pos: '*', words: '사다, 팔다', topics: 'shopping,money' },
+			{ category: '경제 행위', pos: 'verb', words: '빌리다', topics: 'money,actions' },
+			{ category: '태도', pos: '*', words: '', topics: '' },
+			{ category: '태도', pos: 'adjective', words: '', topics: 'character' }
+		],
+		[],
+		ids
+	);
+	assert.deepEqual(of({ form: '투자', category: '경제 행위', pos: 'noun' }), ['money', 'business']);
+	assert.deepEqual(of({ form: '팔다', category: '경제 행위', pos: 'verb' }), ['shopping', 'money']);
+	assert.deepEqual(of({ form: '빌리다', category: '경제 행위', pos: 'verb' }), ['money', 'actions']);
+	assert.deepEqual(of({ form: '빌리다', category: '경제 행위', pos: 'noun' }), ['money', 'business'], 'the word row is for its part of speech only');
+	assert.deepEqual(of({ form: '착하다', category: '태도', pos: 'adjective' }), ['character']);
+	assert.deepEqual(of({ form: '함부로', category: '태도', pos: 'adverb' }), [], 'the labeller labels it');
+	assert.throws(
+		() => koTopics([{ category: 'a', pos: '*', words: 'x', topics: 'money' }, { category: 'a', pos: '*', words: 'y,x', topics: 'time' }], [], ids),
+		/a \(\*, x\) twice/
+	);
+});
+
 test('koSuggest: the labeller\'s own answers stand; the tables suggest for the other items; a word they leave bare has none', () => {
 	const batch = {
 		language: 'ko',

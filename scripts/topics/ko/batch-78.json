@@ -70,14 +70,27 @@
   {"i":11613,"key":"krdict:92098","form":"-ㅁ","pos":"affix"}
  ],
  "suggest": [
+  {"i":11552,"t":["business","shopping"],"n":"the tables give money, business"},
   {"i":11556,"t":["actions"]},
   {"i":11560,"t":["arts"]},
+  {"i":11563,"t":["movement"],"n":"the tables give qualities"},
   {"i":11564,"t":["qualities"]},
+  {"i":11568,"t":["movement","nature"],"n":"the tables give qualities"},
+  {"i":11569,"t":["movement","nature"],"n":"the tables give qualities"},
   {"i":11570,"t":["thinking"]},
+  {"i":11575,"t":["function","communication"],"n":"the tables give communication"},
   {"i":11577,"t":["science"]},
   {"i":11581,"t":["health"]},
+  {"i":11583,"t":["feelings","hobbies"]},
+  {"i":11590,"t":["movement"],"n":"the tables give qualities"},
+  {"i":11594,"t":["feelings","thinking"]},
+  {"i":11596,"t":["society","relationships"]},
+  {"i":11597,"t":["society","relationships"]},
+  {"i":11599,"t":["society","relationships"]},
   {"i":11600,"t":["function"]},
   {"i":11601,"t":["function"]},
+  {"i":11603,"t":["media","sports"]},
+  {"i":11607,"t":["function","actions"]},
   {"i":11613,"t":["function"]}
  ]
 }

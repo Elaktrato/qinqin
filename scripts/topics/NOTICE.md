@@ -17,7 +17,7 @@
   "Topic labels", and `LICENSING.md`). Legal code: <https://creativecommons.org/licenses/by-sa/4.0/legalcode>, the
   same text as `plugins/data/cedict/LICENSE`.
 - **Korean** (#209): `ko-categories.tsv` (the Basic Korean Dictionary's semantic categories, optionally by part of
-  speech → topics), `ko-krdict-topics.tsv` (its topics → topics), the batch files `ko/` (the beginner and intermediate
+  speech or for listed words → topics), `ko-krdict-topics.tsv` (its topics → topics), the batch files `ko/` (the beginner and intermediate
   entries of `ko-words` with their `krdict:<id>` keys, written forms, parts of speech, semantic categories and krdict
   topics, and the labeller's answers; no glosses) and the labels file built from them, `labels/ko.json`, are written
   for qinqin (qinqin contributors) and adapted from the **Basic Korean Dictionary** (한국어기초사전, National Institute

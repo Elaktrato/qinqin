@@ -157,10 +157,25 @@
   {"i":2850,"key":"krdict:19640","form":"강제하다","pos":"verb","category":"정치와 행정 > 정치 및 행정 행위"}
  ],
  "suggest": [
+  {"i":2703,"t":["relationships"]},
+  {"i":2704,"t":["relationships"]},
+  {"i":2706,"t":["function"]},
   {"i":2712,"t":["thinking"]},
   {"i":2727,"t":["school","health"]},
+  {"i":2754,"t":["communication","relationships"]},
+  {"i":2762,"t":["work"]},
+  {"i":2764,"t":["feelings"]},
+  {"i":2776,"t":["arts"],"n":"the tables give hobbies"},
   {"i":2787,"t":["technology","law"]},
   {"i":2788,"t":["technology","law"]},
-  {"i":2814,"t":["qualities"]}
+  {"i":2806,"t":["qualities","time"],"n":"the tables give time"},
+  {"i":2807,"t":["time","function"]},
+  {"i":2814,"t":["qualities"]},
+  {"i":2836,"t":["relationships"]},
+  {"i":2837,"t":["relationships"]},
+  {"i":2838,"t":["relationships"]},
+  {"i":2839,"t":["relationships"]},
+  {"i":2840,"t":["relationships","communication"]},
+  {"i":2850,"t":["law"],"n":"the tables give society"}
  ]
 }

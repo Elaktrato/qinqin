@@ -157,13 +157,28 @@
   {"i":8100,"key":"krdict:66415","form":"안색","pos":"noun","category":"인간 > 용모","topic":"건강"}
  ],
  "suggest": [
+  {"i":7959,"t":["feelings","character"],"n":"the tables give character"},
+  {"i":7962,"t":["health","movement"],"n":"the tables give health"},
   {"i":7966,"t":["clothing"]},
   {"i":7970,"t":["qualities"]},
   {"i":7973,"t":["actions"]},
+  {"i":7975,"t":["feelings"]},
   {"i":7977,"t":["people"]},
   {"i":7982,"t":["numbers"]},
+  {"i":7990,"t":["money","feelings"],"n":"the tables give money, business"},
+  {"i":8017,"t":["people","hobbies"],"n":"the tables give media, arts"},
+  {"i":8023,"t":["feelings","communication"],"n":"the tables give communication"},
   {"i":8029,"t":["city"]},
   {"i":8035,"t":["shopping"]},
-  {"i":8040,"t":["arts","media"]}
+  {"i":8040,"t":["arts","media"]},
+  {"i":8066,"t":["feelings"],"n":"the tables give feelings, communication"},
+  {"i":8070,"t":["greetings","body"]},
+  {"i":8071,"t":["greetings","body"],"n":"the tables give actions"},
+  {"i":8075,"t":["qualities","health"]},
+  {"i":8076,"t":["qualities"]},
+  {"i":8077,"t":["qualities","health"],"n":"the tables give actions"},
+  {"i":8089,"t":["travel","city"]},
+  {"i":8091,"t":["communication"],"n":"the tables give media"},
+  {"i":8099,"t":["greetings","communication"]}
  ]
 }
