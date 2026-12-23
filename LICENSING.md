@@ -385,7 +385,8 @@ read on 2026-12-22, to be read again at every pin:
 | `commons-audio-ko` | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release |
 
 Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
-APK.
+APK. The Korean topic labels (`server/internal/topics/labels/ko.json`, CC BY-SA 2.0 KR) are not a pack and are
+embedded in the server, as the owner confirmed on 2026-12-23 (see the topic labels above).
 
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 

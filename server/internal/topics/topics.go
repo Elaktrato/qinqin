@@ -88,7 +88,8 @@ type Reviewer struct {
 // Label gives a word, or one sense of it, its topics, best first.
 type Label struct {
 	// Key is the dictionary entry key (zh: the simplified form; ja: `j:<ent_seq>`; ru: the ru-words key
-	// `<stressed form>|<part of speech>`; ko: the ko-words key `krdict:<id>`, `krdict:<id>/<written>` for a phrase).
+	// `<stressed form>|<part of speech>`; ko: the ko-words key `krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>`
+	// past the 100-character key limit).
 	Key string `json:"key"`
 	// Form and Reading are the word as a level list writes it; Reading is optional.
 	Form    string `json:"form"`

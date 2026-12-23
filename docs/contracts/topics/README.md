@@ -44,7 +44,7 @@ is set; reviewer ids are `[a-z0-9][a-z0-9-]{0,39}` and distinct; there are 1–5
 
 - `key` — the dictionary entry key (zh: the simplified form; ja: `j:<ent_seq>`; ru: the `ru-words` key `<stressed
   form>|<part of speech>`, #723; pt: the `pt-words` key `<headword>|<part of speech>`, with `|<n>` for a numbered
-  homograph, #747; ko: the `ko-words` key `krdict:<id>`, `krdict:<id>/<written>` for a phrase, one Basic Korean
+  homograph, #747; ko: the `ko-words` key `krdict:<id>`, `krdict:<id>/<written>` for a phrase (`krdict:<id>/<n>` past the 100-character key limit), one Basic Korean
   Dictionary entry, so homographs are labelled apart, #209), and `form` — the word as a level list writes it, both 1–100 bytes; `reading` optional (the list's
   reading, ≤ 100 bytes; Chinese labels carry none, a label is the whole simplified-form entry with all its readings;
   Russian labels carry the stressed form; Portuguese and Korean labels carry none);

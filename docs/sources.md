@@ -471,7 +471,7 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   (`scripts/topics/reviewers.json`; `scripts/topics/ms/REVIEW.md`).
 - **Korean** (#209, read 2026-12-23): the 11,613 beginner and intermediate entries of `ko-words` (the Basic Korean
   Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
-  entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase; homographs apart: 사과 the apple and the apology) and
+  entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>` past the 100-character key limit; homographs apart: 사과 the apple and the apology) and
   labelled as a whole word. Most topics come from krdict's own semantic category of the entry (on 10,634 of them)
   through the project's table `scripts/topics/ko-categories.tsv` (category, optionally part of speech or a list of
   words → topics; a category too mixed for one answer gives none), and for a word without one from its krdict topic

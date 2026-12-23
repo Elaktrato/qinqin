@@ -444,7 +444,7 @@ of it. **A review by a person is still owed** before `humanReviewed` changes.
 ### Follow-ups for the meaning packs
 
 The card shows `krdict-en`'s meaning, not the set's gloss. Its other meanings include a slur for 개 ("son of a
-bitch"), "pretty woman" for 꽃 and "sleep with, have sex" for 자다 (its fifth sense); 커피 starts with "coffee fruit,
+bitch"), "pretty woman" for 꽃 and "sleep with, have sex" for 자다 (krdict's fifth sense); 커피 starts with "coffee fruit,
 coffee powder"; 바지 is "pants" (US). 개's insult sense is now labelled "(derogatory)" (so it is marked rude and
 never a plain meaning) and 커피's first sense reads "coffee, coffee beans, ground coffee" (since the ko-decks review, round 1; `server/tools/koreanpacks/overrides.tsv`,
 from the next Korean data build). The others are worth an override or a reordering in the pack build before Korean Starter mode is offered to children. There is no German
