@@ -311,7 +311,7 @@
 							"Petrą",
 							"Petru"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1487,7 +1487,7 @@
 						"focus": "Jonai",
 						"distractors": [
 							"Jonas",
-							"Jone",
+							"Jonui",
 							"Joną"
 						],
 						"noOrder": true,
@@ -2158,7 +2158,7 @@
 						"distractors": [
 							"tavęs",
 							"save",
-							"sau"
+							"savimi"
 						],
 						"noOrder": true,
 						"contrast": false,

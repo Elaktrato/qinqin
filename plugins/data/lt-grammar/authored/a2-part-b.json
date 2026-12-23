@@ -2177,9 +2177,9 @@
 						"translation": "It's very cold outside today.",
 						"focus": "šalta",
 						"distractors": [
-							"šaltas",
+							"šaltą",
 							"šaltai",
-							"šalti"
+							"šaltų"
 						],
 						"contrast": false,
 						"noOrder": true,

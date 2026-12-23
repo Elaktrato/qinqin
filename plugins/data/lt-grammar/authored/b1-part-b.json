@@ -82,7 +82,7 @@
 						"distractors": [
 							"Bet kas",
 							"Niekada",
-							"Kada"
+							"Kažkam"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -444,7 +444,7 @@
 						"focus": "savęs",
 						"distractors": [
 							"save",
-							"sau",
+							"savyje",
 							"savimi"
 						],
 						"noOrder": true,
@@ -1631,7 +1631,7 @@
 						"translation": "I fell asleep and missed my stop.",
 						"focus": "pravažiavau",
 						"distractors": [
-							"pervažiavau",
+							"pravažiuoti",
 							"užvažiavau",
 							"apvažiavau"
 						],
@@ -1716,7 +1716,7 @@
 						"translation": "Today I overslept and was late for work.",
 						"focus": "pramiegojau",
 						"distractors": [
-							"permiegojau",
+							"pramiegoti",
 							"užmiegojau",
 							"apmiegojau"
 						],

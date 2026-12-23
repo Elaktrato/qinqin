@@ -214,7 +214,7 @@
 						"text": "Jei turėčiau daugiau laiko, važiuočiau į kalnus.",
 						"translation": "If I had more time, I would go to the mountains.",
 						"focus": "važiuočiau",
-						"distractors": ["važiuosiu", "važiuotų", "važiuoju"],
+						"distractors": ["važiuosiu", "važiuoti", "važiuoju"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -348,7 +348,7 @@
 						"text": "Pasakyk jam, kad man paskambintų.",
 						"translation": "Tell him to call me.",
 						"focus": "paskambintų",
-						"distractors": ["paskambinti", "paskambinčiau", "paskambina"],
+						"distractors": ["paskambinti", "paskambinčiau", "paskambinus"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -462,7 +462,7 @@
 						"text": "Jis pasakė, jog vėluos dešimt minučių.",
 						"translation": "He said he would be ten minutes late.",
 						"focus": "vėluos",
-						"distractors": ["vėluodamas", "vėluoti", "vėluotum"],
+						"distractors": ["vėluodamas", "vėluoti", "vėluojant"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
