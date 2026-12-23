@@ -20,7 +20,7 @@ export type PracticeMode = 'decks' | 'levels' | 'characterMap';
  * docs/contracts/languages/hangul.json): `hangul` (search in NFC, a form also found by its Revised Romanization and by
  * its initial consonants: saram and ㅅㄹ find 사람; hangul.ts).
  */
-export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918' | 'hangul';
+export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918' | 'accents' | 'hangul';
 /**
  * Where a noun's gender comes from for the gender aids: `article` (German's article reading), `grammar` (the entry's
  * `grammar` attr, Russian, #721, and Portuguese, #745), or none.
@@ -399,6 +399,30 @@ export const PROFILES: readonly LanguageProfile[] = [
 		grammarDrills: ['genders', 'plurals', 'verb-forms'],
 		clitics: PT_CLITICS,
 		ipa: true,
+		hanja: false,
+		separableParticles: []
+	},
+	{
+		code: 'lt',
+		script: 'latin',
+		readings: ['stress'],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: [],
+		folding: ['accents', 'diacritics'],
+		genderAid: 'grammar',
+		wordCounts: true,
+		translation: true,
+		compounds: false,
+		grammarDrills: [],
+		clitics: {},
+		ipa: false,
 		hanja: false,
 		separableParticles: []
 	},

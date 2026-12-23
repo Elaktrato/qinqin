@@ -22,6 +22,8 @@ export interface PlanSeg extends RunPiece {
 	upright?: boolean;
 	/** A Russian stress mark over this piece, one vowel (#719); `concealed` as for a reading. */
 	stress?: boolean;
+	/** The Lithuanian accent of that mark when not the acute (#206). */
+	accent?: 'grave' | 'tilde';
 }
 
 export interface PlanRun {
@@ -85,6 +87,7 @@ export function planParagraph(
 		if (mark) {
 			out.stress = true;
 			out.concealed = mark.concealed;
+			if (mark.accent) out.accent = mark.accent;
 		}
 		if (marked.length > 0 && seg.highlight === null && pos > start) {
 			while (wi < marked.length && marked[wi].end <= start) wi++;

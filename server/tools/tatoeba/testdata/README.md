@@ -21,3 +21,4 @@ hand-written samples.
   translations, their links and owners, and a 16-entry dictionary in the shape of `ko-words` (invented `krdict:fx-*`
   keys, not copied from the Basic Korean Dictionary). The test leads the words with the shipped
   `plugins/data/ko-lemma` rules.
+- `spanish/`: the hand-made files of the Spanish packs (#207); its own README says what is there.

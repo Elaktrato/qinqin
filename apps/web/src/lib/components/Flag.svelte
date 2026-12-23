@@ -75,6 +75,11 @@
 		<rect width="12" height="20" fill="#046a38" />
 		<circle cx="12" cy="10" r="4.6" fill="none" stroke="#ffe900" stroke-width="1.5" />
 		<path d="M10 7.6H14V10.6A2 2 0 0 1 10 10.6Z" fill="#ffffff" stroke="#da291c" stroke-width="0.9" />
+	{:else if kind === 'lt'}
+		<!-- Lithuania (#206): yellow, green and red bands of equal height. -->
+		<rect width="30" height="6.67" fill="#fdb913" />
+		<rect y="6.67" width="30" height="6.67" fill="#006a44" />
+		<rect y="13.33" width="30" height="6.67" fill="#c1272d" />
 	{:else if kind === 'ya'}
 		<!-- A letter badge, drawn as strokes (no font needed): the letter Я in an outline, in the text colour. -->
 		<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">

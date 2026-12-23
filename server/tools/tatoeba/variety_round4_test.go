@@ -54,7 +54,7 @@ func round4Filter(t *testing.T) *varietyFilter {
 		"espectadores": {row("espectadores", "espectador", "noun", "NOUN,plur")},
 	}}
 	l := &wordLinker{forms: forms, words: words, names: newNameCounts(), rules: r.Portuguese, headwords: true}
-	return newVarietyFilter(r.Portuguese.Variety, l)
+	return newVarietyFilter(r.Portuguese.Variety, portugueseVariety, l)
 }
 
 // TestVarietyNames: a name is no marker by pt-words' labels (rules round

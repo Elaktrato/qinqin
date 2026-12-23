@@ -114,6 +114,11 @@ const (
 	// ѵ, a final ъ, endings such as -аго and -ыя) is looked up as today's
 	// (хлѣбъ is хлеб, новаго нового; OlderSpellings).
 	FoldPre1918 = "pre1918"
+	// FoldAccents: the Lithuanian accent marks (acute, grave and tilde on a
+	// Latin letter, and the dot a source keeps on i under one: vaĩkas,
+	// rankà, i̇̃) are ignored, as FoldStress ignores Russian stress (#206,
+	// StripAccents).
+	FoldAccents = "accents"
 	// FoldHangul: Korean search (#209, hangul.json): queries and forms in
 	// NFC, a written form also found by its Revised Romanization (saram
 	// finds 사람: HangulSearchKey in forms.fold) and by its initial
@@ -127,7 +132,8 @@ const ReadingPron = "pron"
 
 // ReadingStress is the reading type of Russian stress (#709): the word
 // itself with U+0301 after its stressed vowel, written in the word, not
-// over it.
+// over it. Lithuanian's accented spelling (vaĩkas, #206) is the same type:
+// its acute, grave or tilde written in the word (StressMarks).
 const ReadingStress = "stress"
 
 // StressReading reports whether the profile's reading is stress (#719): a
@@ -183,6 +189,7 @@ var Profiles = []Profile{
 	{Code: "ko", Script: ScriptOther, Readings: []string{ReadingPron}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: []string{FoldHangul}, Hanja: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "ru", Script: ScriptOther, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo, FoldPre1918}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: []string{"genders", "aspect-pairs", "case-endings"}, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "pt", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics, FoldAO1990}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: []string{"genders", "plurals", "verb-forms"}, Clitics: ptClitics, IPA: true, SeparableParticles: noParticles},
+	{Code: "lt", Script: ScriptLatin, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldAccents, FoldDiacritics}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "ms", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, WordCounts: true, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 }

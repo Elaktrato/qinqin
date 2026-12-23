@@ -46,6 +46,7 @@ const usage = `usage (from server/):
   go run ./tools/tatoeba build [--lang zh,ja] [--max-per-word N] [--workers N] [--allow-size]
 ` + russianUsage + `
 ` + portugueseUsage + `
+` + spanishUsage + `
 ` + malayUsage + `
 ` + koreanUsage + `
 common flags: --root (repository root, default ..), --pin, --export, --rules, --out, --reports`
@@ -60,6 +61,8 @@ func run(ctx context.Context, args []string, log io.Writer) error {
 		return runRussian(rest, log)
 	case "portuguese":
 		return runPortuguese(rest, log)
+	case "spanish":
+		return runSpanish(rest, log)
 	case "malay":
 		return runMalay(rest, log)
 	case "korean":

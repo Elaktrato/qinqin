@@ -25,6 +25,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (學校) and a loanword's source form under the headword; the Basic Korean Dictionary's own learner level as a tag (not
   TOPIK); the dictionary's sample forms folded under Forms, its related words as links, and grammar expressions
   (-거든요) marked as such.
+- **Lithuanian, first step** (#206): the language itself. A Lithuanian word's accented spelling (vaĩkas, rankà) is
+  drawn in the word, search and typed answers ignore the accents, and search finds a word typed without the Lithuanian
+  letters (zmogus finds žmogus). Lithuania's flag marks Lithuanian workspaces. The dictionaries follow.
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds
   niño, after the words written exactly as typed (`ano` shows ano first, then año), on the server and in the offline
   dictionary. Typed answers on cards accept a missing accent with a correction unless it spells another word (ano for

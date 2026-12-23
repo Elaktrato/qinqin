@@ -109,7 +109,9 @@ func TestSpeakJaHitWithoutTheModel(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := sc.events(t); got != "start,load:dict,njd,load:model,synth" {
+	// The 150 ms idle unload can already have run by now (a slow -race run),
+	// so the miss is read without it; the wait below insists on it.
+	if got := strings.TrimSuffix(sc.events(t), ",unload"); got != "start,load:dict,njd,load:model,synth" {
 		t.Fatalf("the miss: %s", got)
 	}
 	waitFor(t, func() bool { return !sc.mgr.Running("ja") })
