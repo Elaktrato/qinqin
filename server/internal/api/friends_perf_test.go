@@ -55,10 +55,11 @@ func friendsListStatements(t *testing.T, n int) int64 {
 // person's learner days are read once, the permission defaults once per
 // request, the plain count rules in one statement, and "new cards today"
 // probes an index instead of the whole history (#589). Before: 32 per
-// friend (41, 169 and 649 for 1, 5 and 20 friends); now 23.
+// friend (41, 169 and 649 for 1, 5 and 20 friends); then 23, and 24 since
+// the week's study time adds the person's finished course lessons (one read).
 func TestFriendsListStatements(t *testing.T) {
 	five, twenty := friendsListStatements(t, 5), friendsListStatements(t, 20)
-	if per := (twenty - five) / 15; per > 23 {
-		t.Errorf("%d statements per friend (5 friends: %d, 20 friends: %d), want at most 23", per, five, twenty)
+	if per := (twenty - five) / 15; per > 24 {
+		t.Errorf("%d statements per friend (5 friends: %d, 20 friends: %d), want at most 24", per, five, twenty)
 	}
 }

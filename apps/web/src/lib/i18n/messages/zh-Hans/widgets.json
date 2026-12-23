@@ -14,7 +14,7 @@
 	"widgets.activity.title": "活动",
 	"widgets.activity.today": "今天",
 	"widgets.activity.week.link": "本周——打开“统计”中的“你的一周”",
-	"widgets.activity.week.minutesToGo": "{count, plural, other {今天还需学习记忆卡片 # 分钟}}",
+	"widgets.activity.week.minutesToGo": "{count, plural, other {今天还需学习 # 分钟}}",
 	"widgets.activity.week.newCardsToGo": "{count, plural, other {今天还差 # 张新卡片}}",
 	"widgets.activity.week.points": "{count, plural, other {本周 # 分}}",
 	"widgets.activity.week.toGo": "今天还差 {amount}",

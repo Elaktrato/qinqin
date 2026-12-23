@@ -5,6 +5,8 @@
 	// answer, so the phone keyboard stays up and Enter moves on. Pinyin, bopomofo and romaji show only through the
 	// romanisation setting (#284); kana always shows.
 	import { tick } from 'svelte';
+	import { useSession } from '#lib/context/context.ts';
+	import { HanDisplay } from '../hanDisplay.svelte.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { Button, ChoiceGrid, Field } from '#lib/ui/index.ts';
@@ -21,6 +23,10 @@
 	const noun = $derived(data.noun);
 	const chinese = $derived(noun.language !== 'ja');
 	const lang = $derived(studyLang(noun.language));
+	// The noun and the choices in the learner's script (traditional where chosen); a choice's value stays as stored,
+	// and a typed traditional measure word counts through its variants.
+	const session = useSession();
+	const han = new HanDisplay(() => session.workspaces.current);
 	const nounReading = $derived(
 		chinese
 			? (roman.shown(noun.readings)[0]?.value ?? '')
@@ -99,9 +105,9 @@
 
 <div class="noun" {lang}>
 	{#if chinese}
-		<p class="prompt">一 <span class="gap">＿</span> {noun.written}</p>
+		<p class="prompt">一 <span class="gap">＿</span> {han.text(noun.written)}</p>
 	{:else}
-		<p class="prompt">{noun.written}</p>
+		<p class="prompt">{han.text(noun.written)}</p>
 	{/if}
 	{#if nounReading}<p class="reading">{nounReading}</p>{/if}
 	{#if nounRomaji}<p class="reading">{nounRomaji}</p>{/if}
@@ -112,7 +118,7 @@
 {#if choosing}
 	<ChoiceGrid
 		label={chinese ? t('practice.measureWords.choicesLabel') : t('practice.counters.choicesLabel')}
-		choices={options.map((option) => ({ value: option }))}
+		choices={options.map((option) => ({ value: option, label: han.text(option) }))}
 		{answered}
 		right={verdict !== null && verdict !== 'wrong' ? picked : right.written}
 		{picked}

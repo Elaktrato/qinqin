@@ -10,7 +10,7 @@ Goals live on **Progress → Goals** (`/stats/goals`); Settings → Study → **
 |---|---|---|
 | Flashcard reviews | every review you grade, learning steps included (the same count as the heatmap) | 1 to 9999 |
 | New cards | cards reviewed for the first time that day | 1 to 9999 |
-| Flashcard study time | the time spent answering cards, at most 60 seconds per card, so an open tab does not count as study | 1 to 1440 minutes |
+| Study time (cards and course lessons) | the time spent answering cards, at most 60 seconds per card, so an open tab does not count as study, plus the time of each finished course lesson from its start, at most 30 minutes a lesson | 1 to 1440 minutes |
 | Reading, Journal entries, Grammar lessons, Course lessons, drill answers and other activity | whatever the activity statistics count for that source (reading in minutes, journal entries as a count, grammar lessons finished, each lesson once a day; course lessons, unit tests and section exams, each once a day) | 1 to 9999, or 1 to 1440 minutes |
 
 A workspace can have up to five goals at a time, each counting something different ("Another goal already counts this; choose something else"). One of them is the **main goal**: it alone drives the ring, the goal streak, the heatmap flower and the weekly summary's goal line. The other goals show their own progress under **Also today** and keep their own history, but have no streak and no flower. Tapping a goal opens the sheet again: **Make main goal** swaps it with the main goal from today, and **Remove goal** ends it (removing the main goal makes the next goal the main one). If your new-card goal is above the workspace's daily new-card limit, Settings says so ("Your daily new-card limit is 20; raise it to reach this goal"); nothing is changed for you.
@@ -46,7 +46,7 @@ The ring is read out by screen readers with its numbers ("Goal reached: 62 of 50
 
 ## Offline
 
-New cards and flashcard study time count reviews waiting in this device's offline outbox at once. Reviews, reading and other activity are counted by the server, so a review recorded offline counts there once it has been sent ([Install and offline](Install-and-offline)). A goal on new cards or flashcard study time works fully offline; a goal on reviews, reading or other activity shows "Could not load" with **Try again** until the server can be reached.
+New cards and study time count reviews waiting in this device's offline outbox at once. Reviews, reading and other activity are counted by the server, so a review recorded offline counts there once it has been sent ([Install and offline](Install-and-offline)). A goal on new cards or study time works fully offline; a goal on reviews, reading or other activity shows "Could not load" with **Try again** until the server can be reached.
 
 ## For client implementers
 

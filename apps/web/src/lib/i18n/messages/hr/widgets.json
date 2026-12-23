@@ -14,7 +14,7 @@
 	"widgets.activity.title": "Aktivnost",
 	"widgets.activity.today": "danas",
 	"widgets.activity.week.link": "Ovaj tjedan – otvori Napredak, Tjedan",
-	"widgets.activity.week.minutesToGo": "{count, plural, one {Danas još # minuta učenja kartica} few {Danas još # minute učenja kartica} other {Danas još # minuta učenja kartica}}",
+	"widgets.activity.week.minutesToGo": "{count, plural, one {Danas još # minuta učenja} few {Danas još # minute učenja} other {Danas još # minuta učenja}}",
 	"widgets.activity.week.newCardsToGo": "{count, plural, one {Danas još # nova kartica} few {Danas još # nove kartice} other {Danas još # novih kartica}}",
 	"widgets.activity.week.points": "{count, plural, one {# bod ovaj tjedan} few {# boda ovaj tjedan} other {# bodova ovaj tjedan}}",
 	"widgets.activity.week.toGo": "Danas još: {amount}",

@@ -10,7 +10,7 @@ For each person on the board, their week so far (or last week):
 |---|---|
 | Days | days with any study |
 | Reviews | flashcard reviews (a replaced grade is not counted twice) |
-| Minutes | flashcard study time, each review counted for at most 60 seconds |
+| Minutes | study time: each review counted for at most 60 seconds, each finished course lesson for at most 30 minutes |
 
 Pick what the list is ranked by (**Days**, **Reviews** or **Minutes**) and the week (**This week** or **Last week**).
 Ties share a place; someone with nothing yet in a measure has no place in it. Each person's week runs Monday to Sunday

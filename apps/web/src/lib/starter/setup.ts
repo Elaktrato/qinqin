@@ -59,6 +59,8 @@ export type SetupWrite =
 	| { kind: 'workspace'; language: string }
 	| { kind: 'appLanguage'; language: string }
 	| { kind: 'known'; workspace: number; upTo: number }
+	/** Step 2 answered where this workspace starts: Home's start offer no longer asks it again (startOffer.ts). */
+	| { kind: 'startAsked'; workspace: number }
 	| { kind: 'goal'; workspace: number; minutes: number }
 	| { kind: 'reminder' }
 	| { kind: 'feature'; id: string; enabled: boolean }
@@ -115,6 +117,7 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 			const out: SetupWrite[] = input.starts
 				.filter((s) => s.choice === 'some' && s.upTo > 0)
 				.map((s) => ({ kind: 'known', workspace: s.workspace, upTo: s.upTo }));
+			for (const s of input.starts) out.push({ kind: 'startAsked', workspace: s.workspace });
 			for (const m of input.meanings ?? [])
 				if (m.order.length > 0 || m.reset === true)
 					out.push({ kind: 'dictionaryOrder', workspace: m.workspace, order: [...m.order] });
@@ -145,6 +148,25 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 				? []
 				: [{ kind: 'appearance', change: input.change }];
 	}
+}
+
+/** A workspace as unpickedDefaults reads it. */
+export interface SetupWorkspace {
+	id: number;
+	name: string;
+	settings?: Record<string, unknown>;
+}
+
+/**
+ * unpickedDefaults: the workspaces step 1 may take away once the languages are picked. The server gives a new account
+ * an unnamed workspace for every installed language; the ones of languages not picked, never renamed and with no
+ * settings of their own are offered for removal (SetupScreen also checks that each holds nothing before it deletes it).
+ * A picked workspace, a named one or one with settings stays.
+ */
+export function unpickedDefaults<W extends SetupWorkspace>(list: readonly W[], picked: readonly number[]): W[] {
+	const keep = new Set(picked);
+	if (keep.size === 0) return [];
+	return list.filter((w) => !keep.has(w.id) && w.name === '' && Object.keys(w.settings ?? {}).length === 0);
 }
 
 /** endTarget: where "Start studying" leads: the placement test of the first workspace to check, else Home. */
