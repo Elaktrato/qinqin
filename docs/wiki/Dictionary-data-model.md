@@ -19,7 +19,7 @@ Per language:
 - **Word lists** (levels, sentence packs, starter decks, the Starter sets) name a word by its written form and an
   optional reading. A form that an entry keeps only for searching (JMdict `sK`) never wins over an entry where it is a
   real written form: 虹 (にじ) is the rainbow, not 二次 (#347).
-- **Chinese**: one entry per simplified written form; its traditional forms are forms of the same entry (flag `trad`), so 學習 finds 学习. Homograph lines (行 xíng / háng) merge into one entry carrying all readings, with one sense per CC-CEDICT line.
+- **Chinese**: one entry per simplified written form; its traditional forms are forms of the same entry (flag `trad`), so 學習 finds 学习. Homograph lines (行 xíng / háng) merge into one entry carrying all readings, with one sense per CC-CEDICT line. Lines that are no everyday meaning (a proper noun, whose pinyin starts with a capital, or a first gloss such as "used in", "surname" or "variant of") come after the others, and so do the readings that have only such lines: 上 reads shàng "up" first, not shǎng ("used in 上聲"), and 中 means "middle" first, not "(bound form) China".
 - **Characters** (kanji and hanzi) are `character` entries with `radical` and `variant` links.
 
 Entry ids are stable per server, so user data that names an entry (cards, edits, notes) needs no re-keying when packages get new revisions. A personal backup matches words by dictionary identity, not by id, so it restores onto another server.

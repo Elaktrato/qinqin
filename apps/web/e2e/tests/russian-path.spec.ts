@@ -115,7 +115,7 @@ test('a new learner goes from a new Russian workspace through the trainer, the c
 	await page.getByRole('link', { name: msg('courses.player.backToCourse') }).click();
 
 	// 3. The first letters unit opens with a script lesson that sends the learner to the Cyrillic trainer.
-	await page.getByRole('link', { name: 'Continue: Script' }).click();
+	await page.getByRole('link', { name: /^Continue: .+ · Script$/ }).click();
 	await page.getByRole('button', { name: msg('courses.start.begin') }).click();
 	await expect(page.getByText(msg('courses.player.scripts'))).toBeVisible();
 	await page.getByRole('link', { name: 'Cyrillic', exact: true }).click();

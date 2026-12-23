@@ -61,6 +61,8 @@
 //   n. the Malay packs (#210, MALAY_PACKS): rule l for "language": "ms" (docs/sources.md, "Malay (#210)").
 //   o. the Korean packs (#209, KOREAN_PACKS): rule l for "language": "ko" (docs/sources.md, "Korean").
 //   p. the Spanish packs (#207, SPANISH_PACKS): rule l for "language": "es" (docs/sources.md, "Spanish (#207)").
+//   q. the Lithuanian packs (#206, LITHUANIAN_PACKS): rule l for "language": "lt" (docs/sources.md, "Lithuanian
+//      (#206)").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -86,6 +88,7 @@ export const PROJECT_PACKS = [
 	'ms-decks',
 	'es-grammar',
 	'es-grammar-de',
+	'es-decks',
 	'ja-lemma',
 	'zh-course',
 	'ja-course',
@@ -93,6 +96,7 @@ export const PROJECT_PACKS = [
 	'ru-course',
 	'de-course',
 	'pt-course',
+	'es-course',
 	'qinqin',
 	'qinqin-extras'
 ];
@@ -204,8 +208,8 @@ const EMBEDDED_PROJECT_DATA = [
 	['server/internal/counters/table', true],
 	// The look-alike character sets (#228), bundled in the web app.
 	['apps/web/src/lib/features/practice/lookAlikes/data', true],
-	// The Russian grammar drills' aspect pairs, sentence frames and skip list (#722) and the Portuguese ones' articles,
-	// person cues and skip lists (#746), bundled in the web app.
+	// The Russian grammar drills' aspect pairs, sentence frames and skip list (#722) and the Portuguese and Spanish ones'
+	// articles, person cues and skip lists (#746, #207), bundled in the web app.
 	['apps/web/src/lib/features/practice/grammarData', true],
 	// The estimated JLPT word list's project lists (#219): TSV files, so only their NOTICE is checked.
 	['scripts/jlpt-words', false]
@@ -485,7 +489,9 @@ export const SPANISH_PACKS = {
 	'es-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'es-demo': { kind: 'project', gloss: 'en', licence: 'CC0 1.0' },
 	'es-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'es-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' }
+	'es-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
+	'es-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'es-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
 };
 
 /** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */
@@ -530,7 +536,29 @@ export const KOREAN_PACKS = {
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o and p). */
+
+// ---- Rule q: the Lithuanian packs (#206) ----
+
+/**
+ * The Lithuanian packs server/tools/lithuanianpacks builds (#206; docs/sources.md, "Lithuanian (#206)"), with the
+ * kinds, meaning languages and licences of rule l.
+ */
+export const LITHUANIAN_PACKS = {
+	'lt-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-lt-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-lt-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'lt-words-ai': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-forms-ai': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-de-ai': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'lt-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'lt-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'lt-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+};
+
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p and q). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{
@@ -542,7 +570,8 @@ const ONE_PAIR_LANGUAGES = [
 	},
 	{ lang: 'ms', name: 'Malay', table: MALAY_PACKS, tableName: 'MALAY_PACKS', section: 'Malay (#210)' },
 	{ lang: 'ko', name: 'Korean', table: KOREAN_PACKS, tableName: 'KOREAN_PACKS', section: 'Korean' },
-	{ lang: 'es', name: 'Spanish', table: SPANISH_PACKS, tableName: 'SPANISH_PACKS', section: 'Spanish (#207)' }
+	{ lang: 'es', name: 'Spanish', table: SPANISH_PACKS, tableName: 'SPANISH_PACKS', section: 'Spanish (#207)' },
+	{ lang: 'lt', name: 'Lithuanian', table: LITHUANIAN_PACKS, tableName: 'LITHUANIAN_PACKS', section: 'Lithuanian (#206)' }
 ];
 
 /**
@@ -890,7 +919,8 @@ export function checkSources(root) {
 		...Object.keys(PORTUGUESE_PACKS),
 		...Object.keys(MALAY_PACKS),
 		...Object.keys(KOREAN_PACKS),
-		...Object.keys(SPANISH_PACKS)
+		...Object.keys(SPANISH_PACKS),
+		...Object.keys(LITHUANIAN_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 

@@ -1,18 +1,18 @@
 <script lang="ts">
-	// One question of the verb-form drill (#746): the Portuguese verb with its meaning, the tense's name and the person's
+	// One question of the verb-form drill (#746): the Portuguese or Spanish (#207) verb with its meaning, the tense's name and the person's
 	// cue with a gap (tu ___), and the tense's forms to choose from. After the answer the form is shown in the gap. The
 	// component stays mounted across items; a pick counts only for its own item.
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { ChoiceGrid } from '#lib/ui/index.ts';
-	import type { PtTense } from '../grammarData/portuguese';
+	import type { RomanceTense } from '../grammarData/romance';
 	import type { DrillQuestionProps } from '../types';
 	import { isRight, type VerbFormItemData } from './items';
 
 	let { item, answered, onAnswer }: DrillQuestionProps = $props();
 
 	const data = $derived(item.data as VerbFormItemData);
-	const lang = studyLang('pt');
+	const lang = $derived(studyLang(data.language));
 	let chosen = $state<{ key: string; choice: string } | null>(null);
 	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
 
@@ -23,12 +23,19 @@
 	}
 
 	const done = $derived(answered || picked !== null);
-	// The tense's name with its Portuguese name (teacher review: Pretérito perfeito is not German's Perfekt).
-	const TENSE_NAME: Record<PtTense, MessageKey> = {
+	// The tense's name with its name in the studied language (teacher review: Pretérito perfeito is not German's
+	// Perfekt; Spain's pretérito indefinido is not its pretérito perfecto).
+	const TENSE_NAME: Record<RomanceTense, MessageKey> = {
 		present: 'practice.verbForms.tense.present',
 		preterite: 'practice.verbForms.tense.preterite',
 		imperfect: 'practice.verbForms.tense.imperfect'
 	};
+	const TENSE_NAME_ES: Record<RomanceTense, MessageKey> = {
+		present: 'practice.verbForms.tenseEs.present',
+		preterite: 'practice.verbForms.tenseEs.preterite',
+		imperfect: 'practice.verbForms.tenseEs.imperfect'
+	};
+	const tenseName = $derived((data.language === 'es' ? TENSE_NAME_ES : TENSE_NAME)[data.tense]);
 	const choices = $derived(data.choices.map((value) => ({ value })));
 	const right = $derived(data.choices.filter((c) => isRight(data, c)));
 </script>
@@ -36,7 +43,7 @@
 <div class="question">
 	<p class="prompt" {lang}>{data.written}</p>
 	{#if data.gloss}<p class="gloss">{data.gloss}</p>{/if}
-	<p class="tense">{t(TENSE_NAME[data.tense])}</p>
+	<p class="tense">{t(tenseName)}</p>
 	<p class="frame" {lang} data-testid="verb-frame">
 		{data.frame.before}{#if done}<strong>{data.answer}</strong>{:else}<span
 				class="gap"

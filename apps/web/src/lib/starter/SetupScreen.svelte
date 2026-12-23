@@ -68,6 +68,7 @@
 		endTarget,
 		glossChoices,
 		meaningStep,
+		pickedFirst,
 		parseSetupUrl,
 		setupHref,
 		stepWrites,
@@ -347,6 +348,12 @@
 					)
 					.filter((id): id is number => id !== undefined);
 				if (ids[0] !== undefined) session.workspaces.select(ids[0]);
+				const order = pickedFirst(
+					session.workspaces.list.map((w) => w.id),
+					ids
+				);
+				// Best effort: the order only decides what another device opens first.
+				if (order !== null) await session.workspaces.setOrder(order).catch(() => {});
 				await goto(setupHref({ step: 2, workspaces: ids, check: [] }), { replace: true });
 				const language = writes.find((w) => w.kind === 'appLanguage');
 				// The app reloads in the new language and opens step 2 again.

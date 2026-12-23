@@ -6,7 +6,8 @@ import (
 )
 
 // reflexiveReasons are the clitic reasons of the reflexive pronoun se
-// (plugins/data/pt-lemma: chama-se, chamar-se-á).
+// (plugins/data/pt-lemma: chama-se, chamar-se-á; Spanish encliticProbes:
+// levantarse).
 var reflexiveReasons = []string{"pronoun se", "pronoun se (inside the verb)"}
 
 // reflexiveLabels are the labels a dictionary gives a sense of a verb used
