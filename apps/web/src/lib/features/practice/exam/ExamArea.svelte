@@ -52,9 +52,6 @@
 		packs = null;
 		history = null;
 		error = '';
-		// A hand-in still saving for the last workspace neither blocks nor answers for this one's.
-		pending = null;
-		handingIn = false;
 		handInError = '';
 		// A local, so the effect depends on the workspace only (reading `running` back would loop).
 		const kept = loadRunning(storage, ws.id);
@@ -122,8 +119,8 @@
 	});
 
 	async function start(pack: ExamPack, plan: ExamPlan, translated: boolean) {
-		// An open exam whose time is up is handed in, not replaced.
-		if (running !== null && secondsLeft(running, Date.now()) === 0) {
+		// An open exam whose time is up, or that is being handed in, is handed in, not replaced.
+		if (running !== null && (secondsLeft(running, Date.now()) === 0 || saving(running))) {
 			// False and still running: it could not be kept (the error shows); gone: another tab handed it in.
 			if (!(await handIn(running, false)) && running !== null) return;
 		}
@@ -170,8 +167,8 @@
 	}
 
 	async function discard() {
-		// An exam whose time is up is handed in as it stands, never dropped.
-		if (running !== null && secondsLeft(running, Date.now()) === 0) {
+		// An exam whose time is up, or that is being handed in, is handed in as it stands, never dropped.
+		if (running !== null && (secondsLeft(running, Date.now()) === 0 || saving(running))) {
 			if (!(await handIn(running, false)) && running !== null) return;
 		} else {
 			running = null;
@@ -180,21 +177,31 @@
 		void goto(practiceHref({ view: 'exam' }));
 	}
 
-	let handingIn = $state(false);
 	let handInError = $state('');
-	// The hand-in in flight: a second call (button, clock, Start, Discard) waits for its answer instead of starting one.
-	let pending: Promise<boolean> | null = null;
+	// Hand-ins in flight by exam (workspace, pack, start): a second call for the same exam (button, clock, Start,
+	// Discard, or the same workspace opened again while it saves) waits for its answer instead of keeping it twice.
+	const pending = new Map<string, Promise<boolean>>();
+	let flying = $state.raw<ReadonlySet<string>>(new Set());
+	const examKey = (ws: number, exam: RunningExam) => `${ws}:${exam.pack}:${exam.startedAt}`;
+	const saving = (exam: RunningExam) => flying.has(examKey(workspace.id, exam));
+	const handingIn = $derived(running !== null && saving(running));
+
 	/** handIn writes the exam's event and opens its report when `open`; false when it could not be kept or was gone. */
 	function handIn(exam: RunningExam, open = true): Promise<boolean> {
-		if (pending !== null) return pending;
+		const key = examKey(workspace.id, exam);
+		const inFlight = pending.get(key);
+		if (inFlight !== undefined) return inFlight;
 		if (gone(exam)) return Promise.resolve(false);
-		const me = save(exam, open);
-		pending = me;
+		const me = save(exam, open).finally(() => {
+			pending.delete(key);
+			flying = new Set(pending.keys());
+		});
+		pending.set(key, me);
+		flying = new Set(pending.keys());
 		return me;
 	}
 
 	async function save(exam: RunningExam, open: boolean): Promise<boolean> {
-		handingIn = true;
 		handInError = '';
 		// The exam's own workspace: a switch while it saves must not touch the next workspace's exam or history.
 		const wsId = workspace.id;
@@ -209,16 +216,8 @@
 			...rest
 		} = exam;
 		const event = examEvent(wsId, { ...rest, seconds }, now, ['en', getLanguage()]);
-		// Busy until the exam is cleared, so neither the button nor the clock hands it in twice meanwhile.
-		try {
-			return await keep(event, exam, wsId, mine, open);
-		} finally {
-			// Not after a workspace switch: the load effect already reset both for the next workspace.
-			if (mine === seq) {
-				pending = null;
-				handingIn = false;
-			}
-		}
+		// In flight until the exam is cleared, so neither the button nor the clock hands it in twice meanwhile.
+		return keep(event, exam, wsId, mine, open);
 	}
 
 	async function keep(
@@ -249,8 +248,9 @@
 			const exam = examHistory([kept]).exams;
 			history = { exams: [...exam, ...(before?.exams ?? [])], notes: before?.notes ?? new Map() };
 		}
-		// Cleared last, so the exam screen does not flash its "no exam" state before the report opens.
-		running = null;
+		// Cleared last, so the exam screen does not flash its "no exam" state before the report opens; only while it is
+		// still this exam (a new one may not be started meanwhile, but never lose one).
+		if (running !== null && running.startedAt === exam.startedAt && running.pack === exam.pack) running = null;
 		if (open) void goto(practiceHref({ view: 'examReport', id: kept.id }));
 		return true;
 	}

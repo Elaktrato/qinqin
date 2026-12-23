@@ -138,4 +138,25 @@ describe('the practice exam area', () => {
 		expect(recorded).toHaveLength(1);
 		expect(vi.mocked(goto)).toHaveBeenCalledTimes(1);
 	});
+
+	it('keeps a time-up exam once when its workspace reloads while it saves', async () => {
+		localStorage.setItem(KEY, JSON.stringify(exam(NOW - 11 * 60_000)));
+		let release = (): void => {};
+		vi.mocked(ctx.session.outbox.recordEvent).mockImplementation(
+			(event) =>
+				new Promise((done) => {
+					recorded.push(event);
+					release = () => done({ ...event, seq: 1 } as never);
+				})
+		);
+		const view = render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		await waitFor(() => expect(recorded).toHaveLength(1));
+		// The same workspace as a new object (a reload of the list): the exam is still stored while it saves.
+		await view.rerender({ workspace: { ...(workspace as object) } as never, route: { view: 'exam' } });
+		await waitFor(() => expect(vi.mocked(loadStudyHistory)).toHaveBeenCalledTimes(2));
+		release();
+		await waitFor(() => expect(localStorage.getItem(KEY)).toBeNull());
+		await Promise.resolve();
+		expect(recorded).toHaveLength(1);
+	});
 });
