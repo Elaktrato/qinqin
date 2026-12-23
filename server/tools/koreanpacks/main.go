@@ -22,10 +22,17 @@
 //     word}]). Grammar expressions (문법‧표현) are entries of part of speech
 //     grammar; phrases, idioms and proverbs keep krdict's headword as
 //     written. The dictionary's media are never read into a pack;
+//
 //   - krdict-en and krdict-es: one meaning pack per language pair (format
 //     glosses-json), each sense's equivalent split into short meanings
 //     (meanings in words.go has the rule), corrected by overrides.tsv;
+//
 //   - REPORT.md: the counts.
+//
+//     go run ./tools/koreanpacks lemma-rules [--out ../plugins/data/ko-lemma/rules.json]
+//
+// lemma-rules writes the rule table of the ko-lemma pack (lemma.go): the rules that lead
+// 학교에서는, 갔어요 and 추워서 back to 학교, 가다 and 춥다.
 package main
 
 import (
@@ -44,8 +51,17 @@ func main() {
 }
 
 func run(args []string, stdout, stderr io.Writer) error {
+	if len(args) > 0 && args[0] == "lemma-rules" {
+		fs := flag.NewFlagSet("lemma-rules", flag.ContinueOnError)
+		fs.SetOutput(stderr)
+		path := fs.String("out", "../plugins/data/ko-lemma/rules.json", "the rule table to write")
+		if err := fs.Parse(args[1:]); err != nil {
+			return err
+		}
+		return writeLemmaRules(*path)
+	}
 	if len(args) == 0 || args[0] != "build" {
-		return errors.New("usage: koreanpacks build --krdict <dir> --version <version> --out <dir> [--pin <pin.json>]")
+		return errors.New("usage: koreanpacks build --krdict <dir> --version <version> --out <dir> [--pin <pin.json>]\n       koreanpacks lemma-rules [--out <rules.json>]")
 	}
 	fs := flag.NewFlagSet("build", flag.ContinueOnError)
 	fs.SetOutput(stderr)

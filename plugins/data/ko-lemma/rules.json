@@ -1,0 +1,3608 @@
+{
+ "format": 3,
+ "language": "ko",
+ "version": "2026-12-23",
+ "maxDepth": 6,
+ "classes": {
+  "e": {},
+  "inf": {},
+  "n": {
+   "tags": [
+    "noun",
+    "bound noun",
+    "pronoun",
+    "numeral"
+   ]
+  },
+  "v": {
+   "tags": [
+    "verb",
+    "adjective",
+    "auxiliary verb",
+    "auxiliary adjective"
+   ]
+  }
+ },
+ "hints": {},
+ "rules": [
+  {
+   "from": "이",
+   "to": "",
+   "reason": "subject",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "가",
+   "to": "",
+   "reason": "subject",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "을",
+   "to": "",
+   "reason": "object",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "를",
+   "to": "",
+   "reason": "object",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "은",
+   "to": "",
+   "reason": "topic",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "는",
+   "to": "",
+   "reason": "topic",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "과",
+   "to": "",
+   "reason": "and, with",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "와",
+   "to": "",
+   "reason": "and, with",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이랑",
+   "to": "",
+   "reason": "and, with",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "랑",
+   "to": "",
+   "reason": "and, with",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "으로",
+   "to": "",
+   "reason": "to, by means of",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "로",
+   "to": "",
+   "reason": "to, by means of",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "anyOf": [
+     {
+      "lastIn": "jamo-vowel"
+     },
+     {
+      "lastIn": "jamo-final",
+      "notSuffix": [
+       "ᆨ",
+       "ᆩ",
+       "ᆪ",
+       "ᆫ",
+       "ᆬ",
+       "ᆭ",
+       "ᆮ",
+       "ᆰ",
+       "ᆱ",
+       "ᆲ",
+       "ᆳ",
+       "ᆴ",
+       "ᆵ",
+       "ᆶ",
+       "ᆷ",
+       "ᆸ",
+       "ᆹ",
+       "ᆺ",
+       "ᆻ",
+       "ᆼ",
+       "ᆽ",
+       "ᆾ",
+       "ᆿ",
+       "ᇀ",
+       "ᇁ",
+       "ᇂ"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "으로서",
+   "to": "",
+   "reason": "as",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "로서",
+   "to": "",
+   "reason": "as",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "anyOf": [
+     {
+      "lastIn": "jamo-vowel"
+     },
+     {
+      "lastIn": "jamo-final",
+      "notSuffix": [
+       "ᆨ",
+       "ᆩ",
+       "ᆪ",
+       "ᆫ",
+       "ᆬ",
+       "ᆭ",
+       "ᆮ",
+       "ᆰ",
+       "ᆱ",
+       "ᆲ",
+       "ᆳ",
+       "ᆴ",
+       "ᆵ",
+       "ᆶ",
+       "ᆷ",
+       "ᆸ",
+       "ᆹ",
+       "ᆺ",
+       "ᆻ",
+       "ᆼ",
+       "ᆽ",
+       "ᆾ",
+       "ᆿ",
+       "ᇀ",
+       "ᇁ",
+       "ᇂ"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "으로써",
+   "to": "",
+   "reason": "with, by",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "로써",
+   "to": "",
+   "reason": "with, by",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "anyOf": [
+     {
+      "lastIn": "jamo-vowel"
+     },
+     {
+      "lastIn": "jamo-final",
+      "notSuffix": [
+       "ᆨ",
+       "ᆩ",
+       "ᆪ",
+       "ᆫ",
+       "ᆬ",
+       "ᆭ",
+       "ᆮ",
+       "ᆰ",
+       "ᆱ",
+       "ᆲ",
+       "ᆳ",
+       "ᆴ",
+       "ᆵ",
+       "ᆶ",
+       "ᆷ",
+       "ᆸ",
+       "ᆹ",
+       "ᆺ",
+       "ᆻ",
+       "ᆼ",
+       "ᆽ",
+       "ᆾ",
+       "ᆿ",
+       "ᇀ",
+       "ᇁ",
+       "ᇂ"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "으로부터",
+   "to": "",
+   "reason": "from",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "로부터",
+   "to": "",
+   "reason": "from",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "anyOf": [
+     {
+      "lastIn": "jamo-vowel"
+     },
+     {
+      "lastIn": "jamo-final",
+      "notSuffix": [
+       "ᆨ",
+       "ᆩ",
+       "ᆪ",
+       "ᆫ",
+       "ᆬ",
+       "ᆭ",
+       "ᆮ",
+       "ᆰ",
+       "ᆱ",
+       "ᆲ",
+       "ᆳ",
+       "ᆴ",
+       "ᆵ",
+       "ᆶ",
+       "ᆷ",
+       "ᆸ",
+       "ᆹ",
+       "ᆺ",
+       "ᆻ",
+       "ᆼ",
+       "ᆽ",
+       "ᆾ",
+       "ᆿ",
+       "ᇀ",
+       "ᇁ",
+       "ᇂ"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "from": "이나",
+   "to": "",
+   "reason": "or",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "나",
+   "to": "",
+   "reason": "or",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이라도",
+   "to": "",
+   "reason": "even, at least",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "라도",
+   "to": "",
+   "reason": "even, at least",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이든지",
+   "to": "",
+   "reason": "any, whether",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "든지",
+   "to": "",
+   "reason": "any, whether",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이야",
+   "to": "",
+   "reason": "only, vocative",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "야",
+   "to": "",
+   "reason": "only, vocative",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "아",
+   "to": "",
+   "reason": "vocative",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "야",
+   "to": "",
+   "reason": "vocative",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이며",
+   "to": "",
+   "reason": "and",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "며",
+   "to": "",
+   "reason": "and",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이란",
+   "to": "",
+   "reason": "as for",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "란",
+   "to": "",
+   "reason": "as for",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이라고",
+   "to": "",
+   "reason": "quoting",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "라고",
+   "to": "",
+   "reason": "quoting",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "에",
+   "to": "",
+   "reason": "at, to",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "에서",
+   "to": "",
+   "reason": "at, from",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "에게",
+   "to": "",
+   "reason": "to",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "에게서",
+   "to": "",
+   "reason": "from",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "한테",
+   "to": "",
+   "reason": "to",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "한테서",
+   "to": "",
+   "reason": "from",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "께",
+   "to": "",
+   "reason": "to (honorific)",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "께서",
+   "to": "",
+   "reason": "subject (honorific)",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "의",
+   "to": "",
+   "reason": "possessive",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "도",
+   "to": "",
+   "reason": "also",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "만",
+   "to": "",
+   "reason": "only",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "부터",
+   "to": "",
+   "reason": "from",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "까지",
+   "to": "",
+   "reason": "until",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "보다",
+   "to": "",
+   "reason": "than",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "처럼",
+   "to": "",
+   "reason": "like",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "같이",
+   "to": "",
+   "reason": "like",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "마다",
+   "to": "",
+   "reason": "every",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "하고",
+   "to": "",
+   "reason": "and, with",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "밖에",
+   "to": "",
+   "reason": "only",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "조차",
+   "to": "",
+   "reason": "even",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "마저",
+   "to": "",
+   "reason": "even",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "뿐",
+   "to": "",
+   "reason": "only",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "대로",
+   "to": "",
+   "reason": "as, according to",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "만큼",
+   "to": "",
+   "reason": "as much as",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "끼리",
+   "to": "",
+   "reason": "among",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "씩",
+   "to": "",
+   "reason": "each",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "쯤",
+   "to": "",
+   "reason": "about",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "들",
+   "to": "",
+   "reason": "plural",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "에다",
+   "to": "",
+   "reason": "onto",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "에다가",
+   "to": "",
+   "reason": "onto",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "요",
+   "to": "",
+   "reason": "polite",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "이에요",
+   "to": "",
+   "reason": "is (polite)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "예요",
+   "to": "",
+   "reason": "is (polite)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이었어요",
+   "to": "",
+   "reason": "was (polite)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "였어요",
+   "to": "",
+   "reason": "was (polite)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이었습니다",
+   "to": "",
+   "reason": "was (formal)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "였습니다",
+   "to": "",
+   "reason": "was (formal)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이었다",
+   "to": "",
+   "reason": "was",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "였다",
+   "to": "",
+   "reason": "was",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이야",
+   "to": "",
+   "reason": "is (informal)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "야",
+   "to": "",
+   "reason": "is (informal)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이었어",
+   "to": "",
+   "reason": "was (informal)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "였어",
+   "to": "",
+   "reason": "was (informal)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이라서",
+   "to": "",
+   "reason": "because it is",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "라서",
+   "to": "",
+   "reason": "because it is",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이라고",
+   "to": "",
+   "reason": "quoting",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "라고",
+   "to": "",
+   "reason": "quoting",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이라는",
+   "to": "",
+   "reason": "called, that is",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "라는",
+   "to": "",
+   "reason": "called, that is",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이지만",
+   "to": "",
+   "reason": "is, but",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "지만",
+   "to": "",
+   "reason": "is, but",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이고",
+   "to": "",
+   "reason": "is, and",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "고",
+   "to": "",
+   "reason": "is, and",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이죠",
+   "to": "",
+   "reason": "is, right?",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "죠",
+   "to": "",
+   "reason": "is, right?",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이니까",
+   "to": "",
+   "reason": "because it is",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "니까",
+   "to": "",
+   "reason": "because it is",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이면",
+   "to": "",
+   "reason": "if it is",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "면",
+   "to": "",
+   "reason": "if it is",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이네요",
+   "to": "",
+   "reason": "is (exclamation)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "네요",
+   "to": "",
+   "reason": "is (exclamation)",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "이다",
+   "to": "",
+   "reason": "is",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-final"
+   }
+  },
+  {
+   "from": "다",
+   "to": "",
+   "reason": "is",
+   "in": [
+    "n"
+   ],
+   "out": "n",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "입니다",
+   "to": "",
+   "reason": "is (formal)",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "입니까",
+   "to": "",
+   "reason": "is? (formal)",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "이세요",
+   "to": "",
+   "reason": "is (honorific)",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "인데",
+   "to": "",
+   "reason": "is, and",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "인데요",
+   "to": "",
+   "reason": "is (polite)",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "인",
+   "to": "",
+   "reason": "who is, being",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "일",
+   "to": "",
+   "reason": "who will be",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "이지요",
+   "to": "",
+   "reason": "is, right?",
+   "in": [
+    "n"
+   ],
+   "out": "n"
+  },
+  {
+   "from": "난",
+   "to": "나",
+   "reason": "topic",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "넌",
+   "to": "너",
+   "reason": "topic",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "전",
+   "to": "저",
+   "reason": "topic",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "날",
+   "to": "나",
+   "reason": "object",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "널",
+   "to": "너",
+   "reason": "object",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "절",
+   "to": "저",
+   "reason": "object",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "내가",
+   "to": "나",
+   "reason": "subject",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "네가",
+   "to": "너",
+   "reason": "subject",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "제가",
+   "to": "저",
+   "reason": "subject",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "내",
+   "to": "나",
+   "reason": "possessive",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "네",
+   "to": "너",
+   "reason": "possessive",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "제",
+   "to": "저",
+   "reason": "possessive",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "누가",
+   "to": "누구",
+   "reason": "subject",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "뭘",
+   "to": "뭐",
+   "reason": "object",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "누굴",
+   "to": "누구",
+   "reason": "object",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "이건",
+   "to": "이것",
+   "reason": "topic",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "그건",
+   "to": "그것",
+   "reason": "topic",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "저건",
+   "to": "저것",
+   "reason": "topic",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "이걸",
+   "to": "이것",
+   "reason": "object",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "그걸",
+   "to": "그것",
+   "reason": "object",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "저걸",
+   "to": "저것",
+   "reason": "object",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "이게",
+   "to": "이것",
+   "reason": "subject",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "그게",
+   "to": "그것",
+   "reason": "subject",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "저게",
+   "to": "저것",
+   "reason": "subject",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "이게",
+   "to": "이거",
+   "reason": "subject",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "그게",
+   "to": "그거",
+   "reason": "subject",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "저게",
+   "to": "저거",
+   "reason": "subject",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "내게",
+   "to": "나",
+   "reason": "to",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "네게",
+   "to": "너",
+   "reason": "to",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "제게",
+   "to": "저",
+   "reason": "to",
+   "out": "n",
+   "match": "whole"
+  },
+  {
+   "from": "요",
+   "to": "",
+   "reason": "polite",
+   "out": "e"
+  },
+  {
+   "from": "요",
+   "to": "",
+   "reason": "polite",
+   "out": "inf"
+  },
+  {
+   "from": "ᆻ다",
+   "to": "",
+   "reason": "past",
+   "in": [
+    "v"
+   ],
+   "out": "inf"
+  },
+  {
+   "from": "ᆻ어요",
+   "to": "",
+   "reason": "polite past",
+   "out": "inf"
+  },
+  {
+   "from": "ᆻ어",
+   "to": "",
+   "reason": "informal past",
+   "out": "inf"
+  },
+  {
+   "from": "ᆻ습니다",
+   "to": "",
+   "reason": "formal past",
+   "out": "inf"
+  },
+  {
+   "from": "서",
+   "to": "",
+   "reason": "and so (-아서/-어서)",
+   "out": "inf"
+  },
+  {
+   "from": "도",
+   "to": "",
+   "reason": "even if (-아도/-어도)",
+   "out": "inf"
+  },
+  {
+   "from": "야",
+   "to": "",
+   "reason": "must, only if (-아야/-어야)",
+   "out": "inf"
+  },
+  {
+   "from": "라",
+   "to": "",
+   "reason": "command (-아라/-어라)",
+   "out": "inf"
+  },
+  {
+   "from": "지다",
+   "to": "",
+   "reason": "become (-아지다/-어지다)",
+   "in": [
+    "v"
+   ],
+   "out": "inf"
+  },
+  {
+   "from": "어",
+   "to": "다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "아",
+   "to": "다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "하여",
+   "to": "하다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v",
+   "match": "suffix-or-whole"
+  },
+  {
+   "from": "ᅡ",
+   "to": "ᅡ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅥ",
+   "to": "ᅥ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅢ",
+   "to": "ᅢ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅦ",
+   "to": "ᅦ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅧ",
+   "to": "ᅧ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅪ",
+   "to": "ᅩ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅯ",
+   "to": "ᅮ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅧ",
+   "to": "ᅵ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅫ",
+   "to": "ᅬ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "해",
+   "to": "하다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v",
+   "match": "suffix-or-whole"
+  },
+  {
+   "from": "ᅥ",
+   "to": "ᅳ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅡ",
+   "to": "ᅳ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᆯ라",
+   "to": "르다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᆯ러",
+   "to": "르다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "르러",
+   "to": "르다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "퍼",
+   "to": "푸다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v",
+   "match": "suffix-or-whole"
+  },
+  {
+   "from": "ᆯ어",
+   "to": "ᆮ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᆯ아",
+   "to": "ᆮ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "워",
+   "to": "ᆸ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "와",
+   "to": "ᆸ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "어",
+   "to": "ᆺ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "아",
+   "to": "ᆺ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅢ",
+   "to": "ᅥᇂ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅢ",
+   "to": "ᅡᇂ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅤ",
+   "to": "ᅣᇂ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅦ",
+   "to": "ᅥᇂ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅨ",
+   "to": "ᅧᇂ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅪ",
+   "to": "ᅩᇂ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅢ",
+   "to": "ᅥ다",
+   "reason": "-아/-어 form",
+   "in": [
+    "inf"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "고",
+   "to": "다",
+   "reason": "and (-고)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "지",
+   "to": "다",
+   "reason": "right? (-지)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "죠",
+   "to": "다",
+   "reason": "right? (-죠)",
+   "out": "v"
+  },
+  {
+   "from": "지만",
+   "to": "다",
+   "reason": "but (-지만)",
+   "out": "v"
+  },
+  {
+   "from": "게",
+   "to": "다",
+   "reason": "so that, -ly (-게)",
+   "out": "v"
+  },
+  {
+   "from": "기",
+   "to": "다",
+   "reason": "noun (-기)",
+   "out": "v"
+  },
+  {
+   "from": "네",
+   "to": "다",
+   "reason": "exclamation (-네)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "네",
+   "to": "ᆯ다",
+   "reason": "exclamation (-네)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "군",
+   "to": "다",
+   "reason": "exclamation (-군)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "거든",
+   "to": "다",
+   "reason": "you see (-거든)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "거나",
+   "to": "다",
+   "reason": "or (-거나)",
+   "out": "v"
+  },
+  {
+   "from": "든지",
+   "to": "다",
+   "reason": "whether (-든지)",
+   "out": "v"
+  },
+  {
+   "from": "도록",
+   "to": "다",
+   "reason": "so that (-도록)",
+   "out": "v"
+  },
+  {
+   "from": "다가",
+   "to": "다",
+   "reason": "while (-다가)",
+   "out": "v"
+  },
+  {
+   "from": "자",
+   "to": "다",
+   "reason": "let's (-자)",
+   "out": "v"
+  },
+  {
+   "from": "거라",
+   "to": "다",
+   "reason": "command (-거라)",
+   "out": "v"
+  },
+  {
+   "from": "너라",
+   "to": "다",
+   "reason": "command (-너라)",
+   "out": "v"
+  },
+  {
+   "from": "냐",
+   "to": "다",
+   "reason": "question (-냐)",
+   "out": "v"
+  },
+  {
+   "from": "나",
+   "to": "다",
+   "reason": "question (-나)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "나",
+   "to": "ᆯ다",
+   "reason": "question (-나)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "더라",
+   "to": "다",
+   "reason": "I saw (-더라)",
+   "out": "v"
+  },
+  {
+   "from": "던",
+   "to": "다",
+   "reason": "used to (-던)",
+   "out": "v"
+  },
+  {
+   "from": "습니다",
+   "to": "다",
+   "reason": "formal polite (-습니다)",
+   "out": "v"
+  },
+  {
+   "from": "습니까",
+   "to": "다",
+   "reason": "formal question (-습니까)",
+   "out": "v"
+  },
+  {
+   "from": "ᆸ니다",
+   "to": "다",
+   "reason": "formal polite (-습니다)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆸ니다",
+   "to": "ᆯ다",
+   "reason": "formal polite (-습니다)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆸ니까",
+   "to": "다",
+   "reason": "formal question (-습니까)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆸ니까",
+   "to": "ᆯ다",
+   "reason": "formal question (-습니까)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "는다",
+   "to": "다",
+   "reason": "plain present (-는다)",
+   "out": "v"
+  },
+  {
+   "from": "ᆫ다",
+   "to": "다",
+   "reason": "plain present (-는다)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆫ다",
+   "to": "ᆯ다",
+   "reason": "plain present (-는다)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "는",
+   "to": "다",
+   "reason": "present (-는)",
+   "out": "v"
+  },
+  {
+   "from": "는",
+   "to": "ᆯ다",
+   "reason": "present (-는)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "는데",
+   "to": "다",
+   "reason": "and, but (-는데)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "는데",
+   "to": "ᆯ다",
+   "reason": "and, but (-는데)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "는군",
+   "to": "다",
+   "reason": "exclamation (-는군)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "는군",
+   "to": "ᆯ다",
+   "reason": "exclamation (-는군)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "니",
+   "to": "다",
+   "reason": "question (-니)",
+   "out": "v"
+  },
+  {
+   "from": "으니",
+   "to": "다",
+   "reason": "question (-니)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ으니",
+   "to": "ᆮ다",
+   "reason": "question (-니)",
+   "out": "v"
+  },
+  {
+   "from": "우니",
+   "to": "ᆸ다",
+   "reason": "question (-니)",
+   "out": "v"
+  },
+  {
+   "from": "으니",
+   "to": "ᆺ다",
+   "reason": "question (-니)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥ니",
+   "to": "ᅥᇂ다",
+   "reason": "question (-니)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡ니",
+   "to": "ᅡᇂ다",
+   "reason": "question (-니)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣ니",
+   "to": "ᅣᇂ다",
+   "reason": "question (-니)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧ니",
+   "to": "ᅧᇂ다",
+   "reason": "question (-니)",
+   "out": "v"
+  },
+  {
+   "from": "니",
+   "to": "ᆯ다",
+   "reason": "question (-니)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "면",
+   "to": "다",
+   "reason": "if (-(으)면)",
+   "out": "v"
+  },
+  {
+   "from": "으면",
+   "to": "다",
+   "reason": "if (-(으)면)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ으면",
+   "to": "ᆮ다",
+   "reason": "if (-(으)면)",
+   "out": "v"
+  },
+  {
+   "from": "우면",
+   "to": "ᆸ다",
+   "reason": "if (-(으)면)",
+   "out": "v"
+  },
+  {
+   "from": "으면",
+   "to": "ᆺ다",
+   "reason": "if (-(으)면)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥ면",
+   "to": "ᅥᇂ다",
+   "reason": "if (-(으)면)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡ면",
+   "to": "ᅡᇂ다",
+   "reason": "if (-(으)면)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣ면",
+   "to": "ᅣᇂ다",
+   "reason": "if (-(으)면)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧ면",
+   "to": "ᅧᇂ다",
+   "reason": "if (-(으)면)",
+   "out": "v"
+  },
+  {
+   "from": "면서",
+   "to": "다",
+   "reason": "while (-(으)면서)",
+   "out": "v"
+  },
+  {
+   "from": "으면서",
+   "to": "다",
+   "reason": "while (-(으)면서)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ으면서",
+   "to": "ᆮ다",
+   "reason": "while (-(으)면서)",
+   "out": "v"
+  },
+  {
+   "from": "우면서",
+   "to": "ᆸ다",
+   "reason": "while (-(으)면서)",
+   "out": "v"
+  },
+  {
+   "from": "으면서",
+   "to": "ᆺ다",
+   "reason": "while (-(으)면서)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥ면서",
+   "to": "ᅥᇂ다",
+   "reason": "while (-(으)면서)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡ면서",
+   "to": "ᅡᇂ다",
+   "reason": "while (-(으)면서)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣ면서",
+   "to": "ᅣᇂ다",
+   "reason": "while (-(으)면서)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧ면서",
+   "to": "ᅧᇂ다",
+   "reason": "while (-(으)면서)",
+   "out": "v"
+  },
+  {
+   "from": "니까",
+   "to": "다",
+   "reason": "because (-(으)니까)",
+   "out": "v"
+  },
+  {
+   "from": "으니까",
+   "to": "다",
+   "reason": "because (-(으)니까)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ으니까",
+   "to": "ᆮ다",
+   "reason": "because (-(으)니까)",
+   "out": "v"
+  },
+  {
+   "from": "우니까",
+   "to": "ᆸ다",
+   "reason": "because (-(으)니까)",
+   "out": "v"
+  },
+  {
+   "from": "으니까",
+   "to": "ᆺ다",
+   "reason": "because (-(으)니까)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥ니까",
+   "to": "ᅥᇂ다",
+   "reason": "because (-(으)니까)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡ니까",
+   "to": "ᅡᇂ다",
+   "reason": "because (-(으)니까)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣ니까",
+   "to": "ᅣᇂ다",
+   "reason": "because (-(으)니까)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧ니까",
+   "to": "ᅧᇂ다",
+   "reason": "because (-(으)니까)",
+   "out": "v"
+  },
+  {
+   "from": "니까",
+   "to": "ᆯ다",
+   "reason": "because (-(으)니까)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "러",
+   "to": "다",
+   "reason": "in order to (-(으)러)",
+   "out": "v"
+  },
+  {
+   "from": "으러",
+   "to": "다",
+   "reason": "in order to (-(으)러)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ으러",
+   "to": "ᆮ다",
+   "reason": "in order to (-(으)러)",
+   "out": "v"
+  },
+  {
+   "from": "우러",
+   "to": "ᆸ다",
+   "reason": "in order to (-(으)러)",
+   "out": "v"
+  },
+  {
+   "from": "으러",
+   "to": "ᆺ다",
+   "reason": "in order to (-(으)러)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥ러",
+   "to": "ᅥᇂ다",
+   "reason": "in order to (-(으)러)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡ러",
+   "to": "ᅡᇂ다",
+   "reason": "in order to (-(으)러)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣ러",
+   "to": "ᅣᇂ다",
+   "reason": "in order to (-(으)러)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧ러",
+   "to": "ᅧᇂ다",
+   "reason": "in order to (-(으)러)",
+   "out": "v"
+  },
+  {
+   "from": "려고",
+   "to": "다",
+   "reason": "intending to (-(으)려고)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "으려고",
+   "to": "다",
+   "reason": "intending to (-(으)려고)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ으려고",
+   "to": "ᆮ다",
+   "reason": "intending to (-(으)려고)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "우려고",
+   "to": "ᆸ다",
+   "reason": "intending to (-(으)려고)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "으려고",
+   "to": "ᆺ다",
+   "reason": "intending to (-(으)려고)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥ려고",
+   "to": "ᅥᇂ다",
+   "reason": "intending to (-(으)려고)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅡ려고",
+   "to": "ᅡᇂ다",
+   "reason": "intending to (-(으)려고)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅣ려고",
+   "to": "ᅣᇂ다",
+   "reason": "intending to (-(으)려고)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅧ려고",
+   "to": "ᅧᇂ다",
+   "reason": "intending to (-(으)려고)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "려면",
+   "to": "다",
+   "reason": "if you want to (-(으)려면)",
+   "out": "v"
+  },
+  {
+   "from": "으려면",
+   "to": "다",
+   "reason": "if you want to (-(으)려면)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ으려면",
+   "to": "ᆮ다",
+   "reason": "if you want to (-(으)려면)",
+   "out": "v"
+  },
+  {
+   "from": "우려면",
+   "to": "ᆸ다",
+   "reason": "if you want to (-(으)려면)",
+   "out": "v"
+  },
+  {
+   "from": "으려면",
+   "to": "ᆺ다",
+   "reason": "if you want to (-(으)려면)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥ려면",
+   "to": "ᅥᇂ다",
+   "reason": "if you want to (-(으)려면)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡ려면",
+   "to": "ᅡᇂ다",
+   "reason": "if you want to (-(으)려면)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣ려면",
+   "to": "ᅣᇂ다",
+   "reason": "if you want to (-(으)려면)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧ려면",
+   "to": "ᅧᇂ다",
+   "reason": "if you want to (-(으)려면)",
+   "out": "v"
+  },
+  {
+   "from": "ᆫ",
+   "to": "다",
+   "reason": "past, state (-(으)ㄴ)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "은",
+   "to": "다",
+   "reason": "past, state (-(으)ㄴ)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ은",
+   "to": "ᆮ다",
+   "reason": "past, state (-(으)ㄴ)",
+   "out": "v"
+  },
+  {
+   "from": "운",
+   "to": "ᆸ다",
+   "reason": "past, state (-(으)ㄴ)",
+   "out": "v"
+  },
+  {
+   "from": "은",
+   "to": "ᆺ다",
+   "reason": "past, state (-(으)ㄴ)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥᆫ",
+   "to": "ᅥᇂ다",
+   "reason": "past, state (-(으)ㄴ)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡᆫ",
+   "to": "ᅡᇂ다",
+   "reason": "past, state (-(으)ㄴ)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣᆫ",
+   "to": "ᅣᇂ다",
+   "reason": "past, state (-(으)ㄴ)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧᆫ",
+   "to": "ᅧᇂ다",
+   "reason": "past, state (-(으)ㄴ)",
+   "out": "v"
+  },
+  {
+   "from": "ᆫ",
+   "to": "ᆯ다",
+   "reason": "past, state (-(으)ㄴ)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆯ",
+   "to": "다",
+   "reason": "future (-(으)ㄹ)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "을",
+   "to": "다",
+   "reason": "future (-(으)ㄹ)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ을",
+   "to": "ᆮ다",
+   "reason": "future (-(으)ㄹ)",
+   "out": "v"
+  },
+  {
+   "from": "울",
+   "to": "ᆸ다",
+   "reason": "future (-(으)ㄹ)",
+   "out": "v"
+  },
+  {
+   "from": "을",
+   "to": "ᆺ다",
+   "reason": "future (-(으)ㄹ)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥᆯ",
+   "to": "ᅥᇂ다",
+   "reason": "future (-(으)ㄹ)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡᆯ",
+   "to": "ᅡᇂ다",
+   "reason": "future (-(으)ㄹ)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣᆯ",
+   "to": "ᅣᇂ다",
+   "reason": "future (-(으)ㄹ)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧᆯ",
+   "to": "ᅧᇂ다",
+   "reason": "future (-(으)ㄹ)",
+   "out": "v"
+  },
+  {
+   "from": "ᆯ",
+   "to": "ᆯ다",
+   "reason": "future (-(으)ㄹ)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆫ데",
+   "to": "다",
+   "reason": "and, but (-(으)ㄴ데)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "은데",
+   "to": "다",
+   "reason": "and, but (-(으)ㄴ데)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ은데",
+   "to": "ᆮ다",
+   "reason": "and, but (-(으)ㄴ데)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "운데",
+   "to": "ᆸ다",
+   "reason": "and, but (-(으)ㄴ데)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "은데",
+   "to": "ᆺ다",
+   "reason": "and, but (-(으)ㄴ데)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥᆫ데",
+   "to": "ᅥᇂ다",
+   "reason": "and, but (-(으)ㄴ데)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅡᆫ데",
+   "to": "ᅡᇂ다",
+   "reason": "and, but (-(으)ㄴ데)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅣᆫ데",
+   "to": "ᅣᇂ다",
+   "reason": "and, but (-(으)ㄴ데)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅧᆫ데",
+   "to": "ᅧᇂ다",
+   "reason": "and, but (-(으)ㄴ데)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᆫ데",
+   "to": "ᆯ다",
+   "reason": "and, but (-(으)ㄴ데)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆯ게",
+   "to": "다",
+   "reason": "I will (-(으)ㄹ게)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "을게",
+   "to": "다",
+   "reason": "I will (-(으)ㄹ게)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ을게",
+   "to": "ᆮ다",
+   "reason": "I will (-(으)ㄹ게)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "울게",
+   "to": "ᆸ다",
+   "reason": "I will (-(으)ㄹ게)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "을게",
+   "to": "ᆺ다",
+   "reason": "I will (-(으)ㄹ게)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥᆯ게",
+   "to": "ᅥᇂ다",
+   "reason": "I will (-(으)ㄹ게)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅡᆯ게",
+   "to": "ᅡᇂ다",
+   "reason": "I will (-(으)ㄹ게)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅣᆯ게",
+   "to": "ᅣᇂ다",
+   "reason": "I will (-(으)ㄹ게)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅧᆯ게",
+   "to": "ᅧᇂ다",
+   "reason": "I will (-(으)ㄹ게)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᆯ게",
+   "to": "ᆯ다",
+   "reason": "I will (-(으)ㄹ게)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆯ까",
+   "to": "다",
+   "reason": "shall we? (-(으)ㄹ까)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "을까",
+   "to": "다",
+   "reason": "shall we? (-(으)ㄹ까)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ을까",
+   "to": "ᆮ다",
+   "reason": "shall we? (-(으)ㄹ까)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "울까",
+   "to": "ᆸ다",
+   "reason": "shall we? (-(으)ㄹ까)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "을까",
+   "to": "ᆺ다",
+   "reason": "shall we? (-(으)ㄹ까)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥᆯ까",
+   "to": "ᅥᇂ다",
+   "reason": "shall we? (-(으)ㄹ까)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅡᆯ까",
+   "to": "ᅡᇂ다",
+   "reason": "shall we? (-(으)ㄹ까)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅣᆯ까",
+   "to": "ᅣᇂ다",
+   "reason": "shall we? (-(으)ㄹ까)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅧᆯ까",
+   "to": "ᅧᇂ다",
+   "reason": "shall we? (-(으)ㄹ까)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᆯ까",
+   "to": "ᆯ다",
+   "reason": "shall we? (-(으)ㄹ까)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆯ래",
+   "to": "다",
+   "reason": "want to (-(으)ㄹ래)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "을래",
+   "to": "다",
+   "reason": "want to (-(으)ㄹ래)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ을래",
+   "to": "ᆮ다",
+   "reason": "want to (-(으)ㄹ래)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "울래",
+   "to": "ᆸ다",
+   "reason": "want to (-(으)ㄹ래)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "을래",
+   "to": "ᆺ다",
+   "reason": "want to (-(으)ㄹ래)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥᆯ래",
+   "to": "ᅥᇂ다",
+   "reason": "want to (-(으)ㄹ래)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅡᆯ래",
+   "to": "ᅡᇂ다",
+   "reason": "want to (-(으)ㄹ래)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅣᆯ래",
+   "to": "ᅣᇂ다",
+   "reason": "want to (-(으)ㄹ래)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᅧᆯ래",
+   "to": "ᅧᇂ다",
+   "reason": "want to (-(으)ㄹ래)",
+   "in": [
+    "e"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ᆯ래",
+   "to": "ᆯ다",
+   "reason": "want to (-(으)ㄹ래)",
+   "in": [
+    "e"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆯ지",
+   "to": "다",
+   "reason": "whether (-(으)ㄹ지)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "을지",
+   "to": "다",
+   "reason": "whether (-(으)ㄹ지)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ을지",
+   "to": "ᆮ다",
+   "reason": "whether (-(으)ㄹ지)",
+   "out": "v"
+  },
+  {
+   "from": "울지",
+   "to": "ᆸ다",
+   "reason": "whether (-(으)ㄹ지)",
+   "out": "v"
+  },
+  {
+   "from": "을지",
+   "to": "ᆺ다",
+   "reason": "whether (-(으)ㄹ지)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥᆯ지",
+   "to": "ᅥᇂ다",
+   "reason": "whether (-(으)ㄹ지)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡᆯ지",
+   "to": "ᅡᇂ다",
+   "reason": "whether (-(으)ㄹ지)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣᆯ지",
+   "to": "ᅣᇂ다",
+   "reason": "whether (-(으)ㄹ지)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧᆯ지",
+   "to": "ᅧᇂ다",
+   "reason": "whether (-(으)ㄹ지)",
+   "out": "v"
+  },
+  {
+   "from": "ᆯ지",
+   "to": "ᆯ다",
+   "reason": "whether (-(으)ㄹ지)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆸ시다",
+   "to": "다",
+   "reason": "let's (-(으)ㅂ시다)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "읍시다",
+   "to": "다",
+   "reason": "let's (-(으)ㅂ시다)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ읍시다",
+   "to": "ᆮ다",
+   "reason": "let's (-(으)ㅂ시다)",
+   "out": "v"
+  },
+  {
+   "from": "웁시다",
+   "to": "ᆸ다",
+   "reason": "let's (-(으)ㅂ시다)",
+   "out": "v"
+  },
+  {
+   "from": "읍시다",
+   "to": "ᆺ다",
+   "reason": "let's (-(으)ㅂ시다)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥᆸ시다",
+   "to": "ᅥᇂ다",
+   "reason": "let's (-(으)ㅂ시다)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡᆸ시다",
+   "to": "ᅡᇂ다",
+   "reason": "let's (-(으)ㅂ시다)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣᆸ시다",
+   "to": "ᅣᇂ다",
+   "reason": "let's (-(으)ㅂ시다)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧᆸ시다",
+   "to": "ᅧᇂ다",
+   "reason": "let's (-(으)ㅂ시다)",
+   "out": "v"
+  },
+  {
+   "from": "ᆸ시다",
+   "to": "ᆯ다",
+   "reason": "let's (-(으)ㅂ시다)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᆷ",
+   "to": "다",
+   "reason": "noun (-(으)ㅁ)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "음",
+   "to": "다",
+   "reason": "noun (-(으)ㅁ)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ음",
+   "to": "ᆮ다",
+   "reason": "noun (-(으)ㅁ)",
+   "out": "v"
+  },
+  {
+   "from": "움",
+   "to": "ᆸ다",
+   "reason": "noun (-(으)ㅁ)",
+   "out": "v"
+  },
+  {
+   "from": "음",
+   "to": "ᆺ다",
+   "reason": "noun (-(으)ㅁ)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥᆷ",
+   "to": "ᅥᇂ다",
+   "reason": "noun (-(으)ㅁ)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡᆷ",
+   "to": "ᅡᇂ다",
+   "reason": "noun (-(으)ㅁ)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣᆷ",
+   "to": "ᅣᇂ다",
+   "reason": "noun (-(으)ㅁ)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧᆷ",
+   "to": "ᅧᇂ다",
+   "reason": "noun (-(으)ㅁ)",
+   "out": "v"
+  },
+  {
+   "from": "십시오",
+   "to": "다",
+   "reason": "please (-(으)십시오)",
+   "out": "v"
+  },
+  {
+   "from": "으십시오",
+   "to": "다",
+   "reason": "please (-(으)십시오)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ으십시오",
+   "to": "ᆮ다",
+   "reason": "please (-(으)십시오)",
+   "out": "v"
+  },
+  {
+   "from": "우십시오",
+   "to": "ᆸ다",
+   "reason": "please (-(으)십시오)",
+   "out": "v"
+  },
+  {
+   "from": "으십시오",
+   "to": "ᆺ다",
+   "reason": "please (-(으)십시오)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "ᅥ십시오",
+   "to": "ᅥᇂ다",
+   "reason": "please (-(으)십시오)",
+   "out": "v"
+  },
+  {
+   "from": "ᅡ십시오",
+   "to": "ᅡᇂ다",
+   "reason": "please (-(으)십시오)",
+   "out": "v"
+  },
+  {
+   "from": "ᅣ십시오",
+   "to": "ᅣᇂ다",
+   "reason": "please (-(으)십시오)",
+   "out": "v"
+  },
+  {
+   "from": "ᅧ십시오",
+   "to": "ᅧᇂ다",
+   "reason": "please (-(으)십시오)",
+   "out": "v"
+  },
+  {
+   "from": "십시오",
+   "to": "ᆯ다",
+   "reason": "please (-(으)십시오)",
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "세요",
+   "to": "시다",
+   "reason": "polite",
+   "out": "v"
+  },
+  {
+   "from": "시다",
+   "to": "다",
+   "reason": "honorific",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "으시다",
+   "to": "다",
+   "reason": "honorific",
+   "in": [
+    "v"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-final",
+    "notSuffix": [
+     "ᆯ"
+    ]
+   }
+  },
+  {
+   "from": "ᆯ으시다",
+   "to": "ᆮ다",
+   "reason": "honorific",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "우시다",
+   "to": "ᆸ다",
+   "reason": "honorific",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "으시다",
+   "to": "ᆺ다",
+   "reason": "honorific",
+   "in": [
+    "v"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "시다",
+   "to": "ᆯ다",
+   "reason": "honorific",
+   "in": [
+    "v"
+   ],
+   "out": "v",
+   "stem": {
+    "lastIn": "jamo-vowel"
+   }
+  },
+  {
+   "from": "겠다",
+   "to": "다",
+   "reason": "future, guess (-겠-)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  }
+ ],
+ "jamo": true
+}

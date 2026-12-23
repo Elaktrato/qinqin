@@ -1,0 +1,537 @@
+{
+ "version": 1,
+ "rule": "lemma/ko",
+ "_doc": "Korean (#209; README.md, \"Jamo tables\" and \"Korean table\"). decompose: lemma.Decompose(text), every precomposed Hangul syllable taken apart into its conjoining jamo (the Unicode canonical decomposition, NFD). compose: lemma.Compose(jamo), every leading consonant and vowel, and a trailing consonant after them, joined into a syllable; a jamo that starts no such sequence stays. deinflect: Deinflect with the table (plugins/data/ko-lemma/rules.json): each expect candidate (form, class, reasons in application order) must be among the candidates, no candidate may have a form in reject. The expected forms are the dictionary forms Korean grammar gives (the particle chosen by the noun's last sound: 이/가, 을/를, 은/는, 으로/로 after a vowel or ㄹ; the 아/어 form and its contractions; the irregular classes; the pre-final endings), not the engine's output. budget: the candidates' forms in output order and the work units spent (README \"Bound\"), for any engine that runs the table.",
+ "table": "../../../plugins/data/ko-lemma/rules.json",
+ "decompose": [
+  {
+   "text": "갔어요",
+   "jamo": "갔어요"
+  },
+  {
+   "text": "한국어 abc",
+   "jamo": "한국어 abc"
+  },
+  {
+   "text": "ㄱ",
+   "jamo": "ㄱ"
+  }
+ ],
+ "compose": [
+  {
+   "jamo": "갔어요",
+   "text": "갔어요"
+  },
+  {
+   "jamo": "ᄀ",
+   "text": "ᄀ"
+  },
+  {
+   "jamo": "갔ᆻ",
+   "text": "갔ᆻ"
+  },
+  {
+   "jamo": "ᆻ가",
+   "text": "ᆻ가"
+  }
+ ],
+ "deinflect": [
+  {
+   "surface": "갔어요",
+   "expect": [
+    {
+     "form": "가다",
+     "class": "v",
+     "reasons": [
+      "polite past",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "먹었어요",
+   "expect": [
+    {
+     "form": "먹다",
+     "class": "v",
+     "reasons": [
+      "polite past",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "가셨어요",
+   "expect": [
+    {
+     "form": "가다",
+     "class": "v",
+     "reasons": [
+      "polite past",
+      "-아/-어 form",
+      "honorific"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "와요",
+   "expect": [
+    {
+     "form": "오다",
+     "class": "v",
+     "reasons": [
+      "polite",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "마셔요",
+   "expect": [
+    {
+     "form": "마시다",
+     "class": "v",
+     "reasons": [
+      "polite",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "돼요",
+   "expect": [
+    {
+     "form": "되다",
+     "class": "v",
+     "reasons": [
+      "polite",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "해",
+   "expect": [
+    {
+     "form": "하다",
+     "class": "v",
+     "reasons": [
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "공부했습니다",
+   "expect": [
+    {
+     "form": "공부하다",
+     "class": "v",
+     "reasons": [
+      "formal past",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "들어요",
+   "expect": [
+    {
+     "form": "듣다",
+     "class": "v",
+     "reasons": [
+      "polite",
+      "-아/-어 form"
+     ]
+    },
+    {
+     "form": "들다",
+     "class": "v",
+     "reasons": [
+      "polite",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "추워서",
+   "expect": [
+    {
+     "form": "춥다",
+     "class": "v",
+     "reasons": [
+      "and so (-아서/-어서)",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "지었다",
+   "expect": [
+    {
+     "form": "짓다",
+     "class": "v",
+     "reasons": [
+      "past",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "그래요",
+   "expect": [
+    {
+     "form": "그렇다",
+     "class": "v",
+     "reasons": [
+      "polite",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "몰라요",
+   "expect": [
+    {
+     "form": "모르다",
+     "class": "v",
+     "reasons": [
+      "polite",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "써요",
+   "expect": [
+    {
+     "form": "쓰다",
+     "class": "v",
+     "reasons": [
+      "polite",
+      "-아/-어 form"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "사는",
+   "expect": [
+    {
+     "form": "살다",
+     "class": "v",
+     "reasons": [
+      "present (-는)"
+     ]
+    },
+    {
+     "form": "사다",
+     "class": "v",
+     "reasons": [
+      "present (-는)"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "먹으면",
+   "expect": [
+    {
+     "form": "먹다",
+     "class": "v",
+     "reasons": [
+      "if (-(으)면)"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "들으면",
+   "expect": [
+    {
+     "form": "듣다",
+     "class": "v",
+     "reasons": [
+      "if (-(으)면)"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "추운",
+   "expect": [
+    {
+     "form": "춥다",
+     "class": "v",
+     "reasons": [
+      "past, state (-(으)ㄴ)"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "그런",
+   "expect": [
+    {
+     "form": "그렇다",
+     "class": "v",
+     "reasons": [
+      "past, state (-(으)ㄴ)"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "읽으세요",
+   "expect": [
+    {
+     "form": "읽다",
+     "class": "v",
+     "reasons": [
+      "polite",
+      "honorific"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "사세요",
+   "expect": [
+    {
+     "form": "살다",
+     "class": "v",
+     "reasons": [
+      "polite",
+      "honorific"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "먹겠습니다",
+   "expect": [
+    {
+     "form": "먹다",
+     "class": "v",
+     "reasons": [
+      "formal polite (-습니다)",
+      "future, guess (-겠-)"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "먹지요",
+   "expect": [
+    {
+     "form": "먹다",
+     "class": "v",
+     "reasons": [
+      "polite",
+      "right? (-지)"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "갑니다",
+   "expect": [
+    {
+     "form": "가다",
+     "class": "v",
+     "reasons": [
+      "formal polite (-습니다)"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "학교에서는",
+   "expect": [
+    {
+     "form": "학교",
+     "class": "n",
+     "reasons": [
+      "topic",
+      "at, from"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "서울로",
+   "expect": [
+    {
+     "form": "서울",
+     "class": "n",
+     "reasons": [
+      "to, by means of"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "친구가",
+   "expect": [
+    {
+     "form": "친구",
+     "class": "n",
+     "reasons": [
+      "subject"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "책을",
+   "expect": [
+    {
+     "form": "책",
+     "class": "n",
+     "reasons": [
+      "object"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "학생이에요",
+   "expect": [
+    {
+     "form": "학생",
+     "class": "n",
+     "reasons": [
+      "is (polite)"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "의사예요",
+   "expect": [
+    {
+     "form": "의사",
+     "class": "n",
+     "reasons": [
+      "is (polite)"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "내가",
+   "expect": [
+    {
+     "form": "나",
+     "class": "n",
+     "reasons": [
+      "subject"
+     ]
+    }
+   ]
+  },
+  {
+   "surface": "아이",
+   "expect": [],
+   "reject": [
+    "아"
+   ]
+  },
+  {
+   "surface": "학교이",
+   "expect": [],
+   "reject": [
+    "학교"
+   ]
+  },
+  {
+   "surface": "책가",
+   "expect": [],
+   "reject": [
+    "책"
+   ]
+  }
+ ],
+ "budget": [
+  {
+   "forms": [
+    "먹었어",
+    "먹었어",
+    "먹었어",
+    "먹어",
+    "먹었다",
+    "먹었어다",
+    "먹었으다",
+    "먹다",
+    "먹어다",
+    "먹으다"
+   ],
+   "surface": "먹었어요",
+   "work": 823
+  },
+  {
+   "forms": [
+    "학교에서",
+    "학교에서다",
+    "학교에설다",
+    "학교에서느다",
+    "학교에서늘다",
+    "학교"
+   ],
+   "surface": "학교에서는",
+   "work": 592
+  },
+  {
+   "forms": [
+    "공부했습니",
+    "공부해",
+    "공부했습니다다",
+    "공부했습니드다",
+    "공부했다",
+    "공부했스다",
+    "공부했슬다",
+    "공부해다",
+    "공부하다",
+    "공부헣다",
+    "공부핳다",
+    "공부허다"
+   ],
+   "surface": "공부했습니다",
+   "work": 1198
+  },
+  {
+   "forms": [
+    "읽으셨겠습니",
+    "읽으셨게",
+    "읽으셨겠습니다다",
+    "읽으셨겠습니드다",
+    "읽으셨겠다",
+    "읽으셨겠스다",
+    "읽으셨겠슬다",
+    "읽으셨게다",
+    "읽으셨겋다",
+    "읽으셨다",
+    "읽으셔",
+    "읽으셔다",
+    "읽으시다",
+    "읽으다",
+    "읽다",
+    "읽을다"
+   ],
+   "surface": "읽으셨겠습니다",
+   "work": 1527
+  }
+ ]
+}

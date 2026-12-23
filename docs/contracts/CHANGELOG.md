@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Korean word forms: lemma engine format 3, jamo tables (contract 263)
+
+- **`lemma/` engine format 3** (`lemma/README.md`, "Jamo tables"): a table may set `jamo: true` (the surface and every
+  rule's `from`, `to` and stem `notSuffix` entries are read as conjoining jamo, each candidate is composed back into
+  syllables), the stem predicate `lastIn` (the stem's last code point is in a script) and the scripts `jamo-vowel` and
+  `jamo-final`. A format-2 table that uses any of them is refused; an engine of format 2 keeps its bundled copy of a
+  format-3 table (`parse.json` and `budget.json` gain cases).
+- **New `lemma/ko.json`**: decomposition and composition cases and Korean deinflections derived from the grammar
+  (particles, the polite, past and formal endings, honorific 시, the -아/-어 form of irregular verbs), with the work and
+  candidates of the table on hard words. The table is the bundled `ko-lemma` pack (`plugins/data/ko-lemma/rules.json`,
+  #209, Korean plan K3); Go and the web engine run it unit for unit.
+
 ## Korean: Hangul search keys, the pronunciation reading, Hanja as Korean (contract 262)
 
 - **`languages/profiles.json`, `ko`**: `readings` `["pron"]` (the standard pronunciation in Hangul, not a
