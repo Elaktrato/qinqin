@@ -56,8 +56,6 @@
 //      RUSSIAN_PACKS, and its manifest and pin row follow its kind: one meaning language per pack (a
 //      language-only pack has no "glossLanguage" and pins gloss "-"; a German one has "de" in both), its licence
 //      keeps the source's licence, and a local-only pack is never pinned.
-//   n. a pack built from another bundled pack (DERIVED_PACKS: zh-sentences-tatoeba-chars) carries its source's
-//      version (derivedProblems).
 //   m. the Portuguese packs (#732, PORTUGUESE_PACKS): rule l for "language": "pt" (docs/sources.md, "Portuguese
 //      (European)").
 //   n. the Malay packs (#210, MALAY_PACKS): rule l for "language": "ms" (docs/sources.md, "Malay (#210)").
@@ -65,6 +63,8 @@
 //   p. the Spanish packs (#207, SPANISH_PACKS): rule l for "language": "es" (docs/sources.md, "Spanish (#207)").
 //   q. the Lithuanian packs (#206, LITHUANIAN_PACKS): rule l for "language": "lt" (docs/sources.md, "Lithuanian
 //      (#206)").
+//   r. a pack built from another bundled pack (DERIVED_PACKS: zh-sentences-tatoeba-chars) carries its source's
+//      version (derivedProblems).
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -445,7 +445,6 @@ export const RUSSIAN_PACKS = {
 /** A licence written as SPDX or in words compares alike: "CC-BY-SA-4.0" and "CC BY-SA 4.0". */
 const licenceWords = (s) => s.toUpperCase().replace(/[-_\s]+/g, ' ');
 
-/** remoteRows reads remote-packs.tsv rows as [id, language, gloss]; none without the file. */
 /**
  * Packs built from another bundled pack, with no source of their own: { derived: source }. The derived pack carries
  * its source's version, so a new source (a re-pinned Tatoeba export) is caught until the derived one is rebuilt.
@@ -466,6 +465,7 @@ export function derivedProblems(versions) {
 	return problems;
 }
 
+/** remoteRows reads remote-packs.tsv rows as [id, language, gloss]; none without the file. */
 function remoteRows(root) {
 	const file = join(root, 'plugins/data/remote-packs.tsv');
 	if (!existsSync(file)) return [];
