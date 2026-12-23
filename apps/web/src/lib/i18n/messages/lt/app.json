@@ -107,7 +107,7 @@
 	"app.maintenance.readingUntil": "Numatoma pabaiga apie {time}. Galite toliau skaityti ir ieškoti žodžių; dabar atlikti kartojimai bus išsiųsti vėliau.",
 	"app.maintenance.title": "Techninė priežiūra: pakeitimai sustabdyti",
 	"app.maintenance.updateHeld": "Atnaujinimas nebaigtas. Pakeitimai lieka sustabdyti, kol administratorius patikrins serverį ir užbaigs techninę priežiūrą.",
-	"app.maintenance.updating": "Atnaujinama į versiją {version}. Pakeitimai kelioms minutėms sustabdyti.",
+	"app.maintenance.updating": "Atnaujinama iki versijos {version}. Pakeitimai kelioms minutėms sustabdyti.",
 	"app.name": "qinqin",
 	"app.notice.dismiss": "Paslėpti",
 	"app.setup.failed": "Nepavyko. Patikrinkite ryšį ir bandykite dar kartą.",

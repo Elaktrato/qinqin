@@ -19,6 +19,10 @@ language, and the owner asked for a Lithuanian interface with it; a native reade
   simboliai, an exercise gap as "tuščia vieta", "dviejų veiksnių prisijungimas", "naudojant" instead of "su" for a
   means, `{language}` never after a case-bearing noun, the report tabs, the visual aids screen name) were then applied
   everywhere.
+- **Code review rounds.** Three further agent reviews of the whole change read the mails, the Android widget strings
+  and samples of the catalogue; their fixes: "unsuspend" is "grąžinti į kartojimą" (not "atnaujinti", which means
+  update), `{site}` and `{language}` always follow a noun that carries the case ("serveryje {site}", "(kalba:
+  {language})"), a signed-in session is "seansas", a browser tab "skirtukas", the app "programėlė".
 - **Known limits.** Some English strings name a screen by an older label ("Settings, Data packs"); the Lithuanian
   names the screen's current label. Product names (Anki, Android, qinqin) and the literal tag value "leech" stay as
   they are.

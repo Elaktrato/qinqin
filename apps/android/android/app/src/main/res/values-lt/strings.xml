@@ -3,7 +3,7 @@
     <!-- Lithuanian. app_name comes from identity.json (app/build.gradle resValue). -->
     <string name="title_activity_main">qinqin</string>
     <string name="shortcut_change_server">Keisti serverį</string>
-    <string name="lookup_in_qinqin">Ieškoti programoje qinqin</string>
+    <string name="lookup_in_qinqin">Ieškoti programėlėje qinqin</string>
     <!-- The home-screen widget and the app shortcuts (#468). -->
     <string name="shortcut_study">Mokytis</string>
     <string name="shortcut_look_up">Ieškoti</string>

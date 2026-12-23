@@ -104,7 +104,7 @@
 	"packs.progress.sizes": "{loaded} iš {total} ({percent} %)",
 	"packs.removeDialog.failed": "Pašalinti nepavyko. Bandykite dar kartą.",
 	"packs.removeDialog.inUse": "Mokomasi šios kalbos ({language}): {workspaces}, {cards}. Darbo sritys išlaiko savo korteles ir pažangą, bet prie žodžių nebus rodomos reikšmės, sakiniai ir lygiai, kol vėl neįdiegsite šios kalbos.",
-	"packs.removeDialog.title": "Pašalinti kalbą? ({language})",
+	"packs.removeDialog.title": "Pašalinti kalbą ({language})?",
 	"packs.removeDialog.unused": "Jos žodynai ir duomenys išdiegiami. Bet kada galėsite ją vėl įdiegti čia.",
 	"packs.replace.attribution": "Autorystė keičiasi iš „{old}“ į „{new}“",
 	"packs.replace.licenceChanged": "Licencija keičiasi iš {old} į {new}",

@@ -13,7 +13,7 @@
 	"mail.emailRemoved.subject": "Jūsų qinqin el. pašto adresas pašalintas",
 	"mail.inactiveDeleteOn.body": "{date} jūsų paskyra ir visi jos duomenys bus ištrinti.",
 	"mail.inactiveDisableOn.body": "{date} jūsų paskyra bus išjungta.",
-	"mail.inactiveDisabled.body": "Sveiki, {user},\n\nJūsų paskyra serveryje {site} išjungta, nes ilgai nebuvo naudojama. Nebegalite su ja prisijungti.\n\n{lines}\n\nNorėdami ją vėl naudoti, paprašykite serverio {site} administratoriaus ją įjungti.\n",
+	"mail.inactiveDisabled.body": "Sveiki, {user},\n\nJūsų paskyra serveryje {site} išjungta, nes ilgai nebuvo naudojama. Nebegalite ja prisijungti.\n\n{lines}\n\nNorėdami ją vėl naudoti, paprašykite serverio {site} administratoriaus ją įjungti.\n",
 	"mail.inactiveDisabled.subject": "Jūsų paskyra serveryje {site} išjungta",
 	"mail.inactiveKept.body": "Kol kas jūsų duomenys saugomi.",
 	"mail.inactiveWarning.body": "Sveiki, {user},\n\nJūsų paskyra serveryje {site} ilgai nebuvo naudojama. Serverio {site} administratoriai šalina nenaudojamas paskyras.\n\n{lines}\n\nNorėdami išsaugoti paskyrą, prisijunkite iki tos datos: {link}\nPakanka prisijungti vieną kartą.\n\nJei paskyros nebereikia, nieko daryti nereikia.\n",
@@ -52,7 +52,7 @@
 	"mail.signedOut.subject": "Buvote atjungti nuo qinqin",
 	"mail.signedOutTokens.body": "Serverio {site} administratorius atjungė jus visuose įrenginiuose.\n\nJūsų prieigos žetonai taip pat panaikinti: scenarijams ir įrankiams, kurie juos naudojo, reikės naujo žetono („Nustatymai → Paskyra“).\n\nNorėdami tęsti, prisijunkite iš naujo. Jūsų slaptažodis ir prieigos raktai nepasikeitė.\n\nJei to nesitikėjote, kreipkitės į administratorių.\n",
 	"mail.signedOutTokens.subject": "Buvote atjungti nuo qinqin",
-	"mail.test.body": "Tai bandomasis laiškas iš serverio {site}. El. laiškų siuntimas veikia.\n\nJei tai buvote ne jūs, nepaisykite šio laiško: jį išsiuntė svetainės administratorius.\n",
+	"mail.test.body": "Tai bandomasis laiškas iš serverio {site}. El. laiškų siuntimas veikia.\n\nJei tai buvote ne jūs, nepaisykite šio laiško: jį išsiuntė serverio administratorius.\n",
 	"mail.test.subject": "qinqin bandomasis laiškas",
 	"mail.verifyEmail.body": "Patvirtinkite šį el. pašto adresą savo paskyrai serveryje {site} šiuo kodu:\n\n{code}\n\nKodas galioja {minutes} min.\n\nJei tai buvote ne jūs, nepaisykite šio laiško: adresas liks nepatvirtintas.\n",
 	"mail.verifyEmail.subject": "Patvirtinkite savo qinqin el. pašto adresą"

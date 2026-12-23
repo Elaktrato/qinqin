@@ -63,7 +63,7 @@
 	"stats.forecast.vacation": "Atostogos",
 	"stats.forecast.whatIf.note": "Išbandykite skaičių: jūsų dienos limitas nesikeičia.",
 	"stats.forecast.whatIf.reviews": "Kasdien pridedant naujų kortelių ({perDay}), kartojimų skaičius nusistovės apie {reviews} per dieną.",
-	"stats.forecast.whatIf.reviewsMinutes": "Po {perDay} naujų per dieną kartojimų skaičius nusistovės apie {reviews} per dieną (apie {minutes} min).",
+	"stats.forecast.whatIf.reviewsMinutes": "Kasdien pridedant naujų kortelių ({perDay}), kartojimų skaičius nusistovės apie {reviews} per dieną (apie {minutes} min).",
 	"stats.forecast.whatIf.waiting": "{count, plural, one {Laukia # nauja kortelė.} few {Laukia # naujos kortelės.} many {Laukia # naujos kortelės.} other {Laukia # naujų kortelių.}}",
 	"stats.forecast.whatIf.waitingDays": "{count, plural, one {Tokiu tempu visos bus pradėtos per # dieną.} few {Tokiu tempu visos bus pradėtos per # dienas.} many {Tokiu tempu visos bus pradėtos per # dienos.} other {Tokiu tempu visos bus pradėtos per # dienų.}}",
 	"stats.map.allCharacters": "Visi rašmenys",
