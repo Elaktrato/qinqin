@@ -1,6 +1,8 @@
 package lookup_test
 
 import (
+	"context"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -29,7 +31,13 @@ const esFormsRows = "dar\tdar\tverb\tINFN\n" +
 	"ve\tver\tverb\tVERB,impr,2per,sing\n" +
 	"hablase\thablar\tverb\tVERB,impf,subj,1per,sing\nhabla\thablar\tverb\tVERB,impr,2per,sing\n" +
 	"dimes\tdime\tnoun\tNOUN,plur\n" +
-	"os\tvosotros\tpronoun\t\n"
+	"os\tvosotros\tpronoun\t\n" +
+	"dé\tdar\tverb\tVERB,impr,3per,sing\nden\tdar\tverb\tVERB,impr,3per,plur\n" +
+	"demos\tdar\tverb\tVERB,impr,1per,plur\ndad\tdar\tverb\tVERB,impr,2per,plur\n" +
+	"digamos\tdecir\tverb\tVERB,impr,1per,plur\nvendamos\tvender\tverb\tVERB,impr,1per,plur\n" +
+	"estad\testar\tverb\tVERB,impr,2per,plur\nestados\testar\tverb\tPCP,masc,plur\nestados\testado\tnoun\tNOUN,plur\n" +
+	"dados\tdar\tverb\tPCP,masc,plur\n" +
+	"vestid\tvestir\tverb\tVERB,impr,2per,plur\nreíd\treír\tverb\tVERB,impr,2per,plur\n"
 
 // esService is a Spanish workspace with es-words-like entries, meanings and
 // the form index.
@@ -60,7 +68,14 @@ func esService(t *testing.T) lookup.Service {
 		`{"written":"lo","key":"lo|article","kind":"word","pos":["article"],"glosses":["the (neuter)"]},`+
 		`{"written":"lo","key":"lo|pronoun","kind":"word","pos":["pronoun"],"glosses":["him, it"]},`+
 		`{"written":"os","key":"os|interjection","kind":"word","pos":["interjection"],"glosses":["shoo"]},`+
-		`{"written":"vosotros","key":"vosotros|pronoun","kind":"word","pos":["pronoun"],"glosses":["you (plural)"]}`+
+		`{"written":"vosotros","key":"vosotros|pronoun","kind":"word","pos":["pronoun"],"glosses":["you (plural)"]},`+
+		`{"written":"nos","key":"nos|pronoun","kind":"word","pos":["pronoun"],"glosses":["us"]},`+
+		`{"written":"estar","key":"estar|verb","kind":"word","pos":["verb"],"glosses":["to be"]},`+
+		`{"written":"estado","key":"estado|noun","kind":"word","pos":["noun"],"glosses":["state"]},`+
+		`{"written":"vender","key":"vender|verb","kind":"word","pos":["verb"],"glosses":["to sell"]},`+
+		`{"written":"vestir","key":"vestir|verb","kind":"word","pos":["verb"],"glosses":["to dress"]},`+
+		`{"written":"reír","key":"reír|verb","kind":"word","pos":["verb"],"glosses":["to laugh"]},`+
+		`{"written":"dios","key":"dios|noun","kind":"word","pos":["noun"],"glosses":["god"]}`+
 		`]}`)
 	importPack(t, sqlDB, pack.Manifest{ID: "xe-en", Name: "meanings", Version: "1", Type: "dictionary", Language: "es",
 		License: "CC BY-SA 4.0", Attribution: "test", Format: "glosses-json"}, "glosses.json",
@@ -92,6 +107,24 @@ func TestSpanishEncliticPronouns(t *testing.T) {
 		"hola":       {"hola (hello) []"},
 		"hablase":    {"hablar (to speak) [subjunctive 1st person singular]"},
 		"desme":      nil,
+		// A participle or a noun the index knows is no verb with os after
+		// it (estados is no estad + os), and the os of an imperative is a
+		// vosotros' (dios is no di + os; the dictionary has it as a noun).
+		"estados": {"estado (state) [plural]", "estar (to be) [past participle masculine plural]"},
+		"dados":   {"dar (to give) [past participle masculine plural]"},
+		"dios":    {"dios (god) []"},
+		"hazos":   nil,
+		// nos joins every person: dé + nos + lo (not den + os + lo), di +
+		// nos, dad + nos; a first person plural drops its s before se.
+		"dénoslo":     {"dar (to give) [pronoun nos; pronoun lo; imperative 3rd person singular]", "nos (us) [attached pronoun]", "lo (him, it) [attached pronoun]"},
+		"dinos":       {"decir (to say) [pronoun nos; imperative 2nd person singular]", "nos (us) [attached pronoun]"},
+		"dadnos":      {"dar (to give) [pronoun nos; imperative 2nd person plural]", "nos (us) [attached pronoun]"},
+		"démoselo":    {"dar (to give) [pronoun se; pronoun lo; imperative 1st person plural]", "se (oneself) [attached pronoun]", "lo (him, it) [attached pronoun]"},
+		"digámoselo":  {"decir (to say) [pronoun se; pronoun lo; imperative 1st person plural]", "se (oneself) [attached pronoun]", "lo (him, it) [attached pronoun]"},
+		"vendámoselo": {"vender (to sell) [pronoun se; pronoun lo; imperative 1st person plural]", "se (oneself) [attached pronoun]", "lo (him, it) [attached pronoun]"},
+		// An -ir verb's vosotros imperative keeps the accent on its i.
+		"vestíos": {"vestir (to dress) [pronoun os; imperative 2nd person plural]", "vosotros (you (plural)) [attached pronoun]"},
+		"reíos":   {"reír (to laugh) [pronoun os; imperative 2nd person plural]", "vosotros (you (plural)) [attached pronoun]"},
 	} {
 		got := describe(run(t, s, "es", word, 0))
 		if !sameSet(got, want) {
@@ -128,4 +161,28 @@ func sameSet(a, b []string) bool {
 	slices.Sort(a)
 	slices.Sort(b)
 	return slices.Equal(a, b)
+}
+
+// Prefetch reads the form index rows of the verb forms and pronouns a
+// Spanish word may be with its pronouns joined, in its batched reads, so
+// segmentation reads none of them word by word; the lookups are the same
+// with it as without.
+func TestPrefetchReadsEncliticStems(t *testing.T) {
+	s := esService(t)
+	text := "Dámelo, hazlo, sentaos, diciéndole, comérselo."
+	l := lookup.LangOf("es")
+	l.Cache = lookup.NewCache()
+	if err := s.Prefetch(context.Background(), l, text); err != nil {
+		t.Fatal(err)
+	}
+	for _, key := range []string{"da", "haz", "sentad", "diciendo", "comer", "me", "lo", "os", "le", "se"} {
+		if !lookup.FormsRead(l.Cache, key) {
+			t.Errorf("%s: not read by Prefetch", key)
+		}
+	}
+	want, _ := lookupEach(t, s, "es", text, -1, false)
+	got, _ := lookupEach(t, s, "es", text, -1, true)
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("the prefetched lookups differ")
+	}
 }

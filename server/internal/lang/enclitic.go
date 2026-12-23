@@ -49,11 +49,12 @@ type Enclitic struct {
 // as the form index writes the verb form: without the accent the pronouns
 // made it take (dámelo is da + me + lo, diciéndole diciendo + le), with an
 // accent it writes anyway (oírlo is oír + lo), with the s a first person
-// plural drops before nos (vámonos is vamos + nos) and the d a second person
-// plural drops before os (sentaos is sentad + os, idos id + os). A reading
-// whose accent breaks the spelling rules is left out: hablase is no habla +
-// se (that is háblase), and comérse no comer + se. Nil in other languages,
-// and when no reading fits.
+// plural drops before nos and se (vámonos is vamos + nos, démoselo demos +
+// se + lo) and the d a second person plural drops before os (sentaos is
+// sentad + os, idos id + os, vestíos vestid + os). A reading whose accent
+// breaks the spelling rules is left out: hablase is no habla + se (that is
+// háblase), and comérse no comer + se; so is a d before os (estados is no
+// estad + os). Nil in other languages, and when no reading fits.
 func EncliticReadings(language, word string) []Enclitic {
 	if primary, _, _ := strings.Cut(strings.ToLower(language), "-"); primary != "es" {
 		return nil
@@ -97,6 +98,12 @@ func EncliticReadings(language, word string) []Enclitic {
 func encliticStems(written string, pronouns []string) []string {
 	accented := strings.ContainsAny(written, "áéíóú")
 	plain := stripAcute(written)
+	// A second person plural drops its d before os (sentaos is sentad + os):
+	// a word written with it is a participle or a noun (estados, dados), id
+	// + os (idos) aside.
+	if pronouns[0] == "os" && strings.HasSuffix(written, "d") && written != "id" {
+		return nil
+	}
 	var out []string
 	// An accent the verb form writes alone (oír, reír): kept with the pronouns.
 	if accented {
@@ -112,8 +119,23 @@ func encliticStems(written string, pronouns []string) []string {
 				cands = append(cands, plain+"s")
 			}
 		case "os":
-			// The d of a second person plural is dropped before os (sentaos, idos).
+			// The d of a second person plural is dropped before os (sentaos,
+			// idos); an -ir verb's i takes the accent that keeps it a syllable
+			// of its own (vestíos is vestid + os, reíos reíd + os).
+			if strings.HasSuffix(written, "í") {
+				for _, c := range []string{written + "d", plain + "d"} {
+					if !slices.Contains(out, c) {
+						out = append(out, c)
+					}
+				}
+			}
 			cands = append(cands, plain+"d")
+		case "se":
+			// The s of a first person plural is dropped before se too
+			// (démoselo is demos + se + lo).
+			if strings.HasSuffix(plain, "mo") {
+				cands = append(cands, plain+"s")
+			}
 		}
 		cands = append(cands, plain)
 		for _, c := range cands {

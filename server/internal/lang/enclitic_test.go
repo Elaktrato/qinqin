@@ -36,6 +36,15 @@ func TestEncliticReadings(t *testing.T) {
 		"síguelo":    "sigue+lo",
 		"léelo":      "lee+lo",
 		"dándoselas": "dando+se+las",
+		// A first person plural drops its s before se as before nos.
+		"démoselo":    "demos+se+lo",
+		"digámoselo":  "digamos+se+lo",
+		"vendámoselo": "vendamos+se+lo",
+		"dénoslo":     "dé+nos+lo",
+		// An -ir verb's i keeps its accent before os.
+		"vestíos":   "vestid+os",
+		"divertíos": "divertid+os",
+		"reíos":     "reíd+os",
 	} {
 		if got := readingsOf("es", word); !slices.Contains(got, want) {
 			t.Errorf("%s: %q, want %s among them", word, got, want)
@@ -49,6 +58,12 @@ func TestEncliticReadings(t *testing.T) {
 		"comérse":    "comer+se",
 		"dáme":       "da+me",
 		"diciendole": "diciendo+le",
+		// A d stays only in id + os: estados and dados are participles,
+		// not estad + os and dad + os.
+		"estados":   "estad+os",
+		"dados":     "dad+os",
+		"unidos":    "unid+os",
+		"empleados": "emplead+os",
 	} {
 		if got := readingsOf("es", word); slices.Contains(got, not) {
 			t.Errorf("%s: %q holds %s", word, got, not)
