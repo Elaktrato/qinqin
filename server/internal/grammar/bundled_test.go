@@ -663,6 +663,11 @@ func TestBundledLithuanianGrammar(t *testing.T) {
 	if len(data.Levels) != 3 || data.Levels[0].ID != "a1" || len(data.Lessons) < 80 {
 		t.Fatalf("%d levels (first %q), %d lessons", len(data.Levels), data.Levels[0].ID, len(data.Lessons))
 	}
+	for _, lv := range data.Levels {
+		if len(lv.SchemeLevels) != 0 {
+			t.Errorf("level %s has a badge: %+v", lv.ID, lv.SchemeLevels)
+		}
+	}
 	accented := func(s string) bool { return strings.ContainsAny(norm.NFD.String(s), "\u0300\u0301\u0303") }
 	for _, l := range data.Lessons {
 		plain := append(append([]string{}, l.Pattern...), l.Words...)
