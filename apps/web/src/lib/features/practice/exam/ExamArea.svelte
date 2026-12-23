@@ -108,13 +108,16 @@
 		const view = route.view;
 		const exam = running;
 		if (exam !== null && secondsLeft(exam, Date.now()) === 0) {
-			queueMicrotask(() => void handIn(exam, view === 'examRun'));
+			queueMicrotask(() => void handIn(exam, view === 'examRun', true));
 		}
 	});
 
 	async function start(pack: ExamPack, plan: ExamPlan, translated: boolean) {
 		// An open exam whose time is up is handed in, not replaced.
-		if (running !== null && secondsLeft(running, Date.now()) === 0 && !(await handIn(running, false))) return;
+		if (running !== null && secondsLeft(running, Date.now()) === 0) {
+			// False and still running: it could not be kept (the error shows); gone: another tab handed it in.
+			if (!(await handIn(running, false, true)) && running !== null) return;
+		}
 		const items = drawExam(pack, plan, seenItems(history?.exams ?? [], pack.packId));
 		const exam: RunningExam = {
 			pack: pack.packId,
@@ -140,17 +143,34 @@
 		saveRunning(storage, workspace.id, exam);
 	}
 
-	function discard() {
-		running = null;
-		clearRunning(storage, workspace.id);
+	async function discard() {
+		// An exam whose time is up is handed in as it stands, never dropped.
+		if (running !== null && secondsLeft(running, Date.now()) === 0) {
+			if (!(await handIn(running, false, true)) && running !== null) return;
+		} else {
+			running = null;
+			clearRunning(storage, workspace.id);
+		}
 		void goto(practiceHref({ view: 'exam' }));
 	}
 
 	let handingIn = $state(false);
 	let handInError = $state('');
-	/** handIn writes the exam's event and opens its report when `open`; false when it could not be kept. */
-	async function handIn(exam: RunningExam, open = true): Promise<boolean> {
+	/**
+	 * handIn writes the exam's event and opens its report when `open`; false when it could not be kept. `auto`: a time-up
+	 * hand-in not asked for on this screen.
+	 */
+	async function handIn(exam: RunningExam, open = true, auto = false): Promise<boolean> {
 		if (handingIn) return false;
+		// Handed in or dropped meanwhile (another tab): only the exam still kept on the device is handed in.
+		// Without storage (blocked) there is no other tab to ask; a manual hand-in goes ahead even if a full storage
+		// never kept the exam.
+		const stored = loadRunning(storage, workspace.id);
+		const other = stored !== null && (stored.startedAt !== exam.startedAt || stored.pack !== exam.pack);
+		if (storage !== null && (other || (auto && stored === null))) {
+			running = stored;
+			return false;
+		}
 		handingIn = true;
 		handInError = '';
 		// The exam's own workspace: a switch while it saves must not touch the next workspace's exam or history.
@@ -247,7 +267,7 @@
 			plan={route.plan}
 			{running}
 			onstart={(plan, translated) => void start(startPack, plan, translated)}
-			ondiscard={discard}
+			ondiscard={() => void discard()}
 		/>
 	{:else}
 		<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'exam' })} />
