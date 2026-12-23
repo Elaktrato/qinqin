@@ -27,7 +27,7 @@ func buildLtFixture(t *testing.T) filedConfig {
 		Sentences: []string{f("lit_sentences_detailed.tsv"), f("eng_sentences_detailed.tsv"), f("deu_sentences_detailed.tsv")},
 		CC0:       []string{f("sentences_CC0.tsv")}, Links: []string{f("links.tsv")}, Tags: f("tags.tsv"),
 		UserLanguages: f("user_languages.tsv"), Reviews: f("users_sentences.tsv"),
-		Forms: []string{f("lt-forms")}, Words: []string{f("lt-words")}, Skip: f("skip-lt.tsv"),
+		Forms: []string{f("lt-forms"), f("lt-forms-ai")}, Words: []string{f("lt-words"), f("lt-words-ai")}, Skip: f("skip-lt.tsv"),
 		LicencePage: f("downloads.html"), ExportDate: "2026-12-23", Version: "tatoeba@2026-12-23+qinqin@fixture",
 		OutDir: t.TempDir(), ReportDir: t.TempDir(), Log: io.Discard,
 	}
@@ -71,7 +71,8 @@ func TestLithuanianMatchesGolden(t *testing.T) {
 func TestLithuanianFiling(t *testing.T) {
 	c := buildLtFixture(t)
 	en := ruGroups(t, filepath.Join(c.OutDir, "lt-sentences-tatoeba-en"))
-	for key, id := range map[string]int64{"knyga|noun": 9000001, "skaityti|verb": 9000002, "būti|verb": 9000003, "namas|noun": 9000003, "didelis|adjective": 9000006, "aš|pronoun": 9000001} {
+	// pamiršau is only in lt-forms-ai, na only an lt-words-ai headword; Vaĩkas skaĩto knỹgą is written with accents.
+	for key, id := range map[string]int64{"pamiršti|verb": 9000009, "na|particle": 9000009, "vaikas|noun": 9000010, "knyga|noun": 9000001, "skaityti|verb": 9000002, "būti|verb": 9000003, "namas|noun": 9000003, "didelis|adjective": 9000006, "aš|pronoun": 9000001} {
 		if !slices.Contains(en[key], id) {
 			t.Errorf("%s: sentences %v, want %d among them", key, en[key], id)
 		}

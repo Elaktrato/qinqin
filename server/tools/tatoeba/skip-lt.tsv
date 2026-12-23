@@ -2,4 +2,4 @@
 # <Tatoeba id>\t<the lt-words entry key it is filed under, or * for every word>\t<en, de or * for both
 # packs>\t<why>. Empty until the first review of the sentences shown for the most frequent words (review-lt.tsv of a
 # lithuanian-packs run); a line may also be added by hand, with its reason. The report lists the lines that matched no
-# sentence.
+# sentence. With the first review, lithuanian.go's notice says that one was made.

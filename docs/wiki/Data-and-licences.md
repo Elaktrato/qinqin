@@ -535,21 +535,26 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
   tool (`ai-gaps.jsonl.gz`, `ai-de.jsonl.gz`), and `frequency` writes `unmatched.tsv`, the next round's input. Nobody
   has checked them line by line. `lt-frequency` counts their words too.
 - `lt-sentences-tatoeba-en` and `lt-sentences-tatoeba-de`: Tatoeba's Lithuanian sentences (CC BY 2.0 FR, some CC0
-  1.0) with an English or a German translation, filed under the words their words are forms of through `lt-forms`
-  (`server/tools/tatoeba lithuanian`, the same filter and licence check as the Russian packs).
+  1.0) with an English or a German translation, filed under the words their words are forms of through `lt-forms` and
+  `lt-forms-ai` (`server/tools/tatoeba lithuanian`, the same filter and licence check as the Russian packs). Without
+  the AI packs installed, the groups of their words are skipped.
 
 **Building them** (maintainers): label a pull request `lithuanian-packs` (or run the `lithuanian-packs` workflow by
 hand). It downloads the two extracts, reads each Wiktionary's licence page (it stops unless it names CC BY-SA), builds
 the packs and `lt-frequency`, downloads Tatoeba's files and builds the sentence packs (it stops unless Tatoeba's
 downloads page states CC BY 2.0 FR), writes `REPORT.md`, `REPORT-frequency.md`, `report-lt.txt` and the pin lines into
-its summary, and
-uploads the pack folders (`lithuanian-packs`), the reports (`lithuanian-packs-report`) and the zips
+its summary, and uploads the pack folders (`lithuanian-packs`), the reports (`lithuanian-packs-report`) and the zips
 (`lithuanian-packs-release`). Locally, from `server/`:
 
 ```sh
 go run ./tools/lithuanianpacks build --enwikt kaikki.org-dictionary-Lithuanian.jsonl \
   --dewikt kaikki.org-dictionary-Litauisch.jsonl --version <version> --out <dir>
 go run ./tools/lithuanianpacks frequency --packs <dir> --list lt_full.txt --version <version> --out <dir>
+go run ./tools/tatoeba lithuanian --sentences lit_sentences_detailed.tsv --sentences eng_sentences_detailed.tsv \
+  --sentences deu_sentences_detailed.tsv --links lit-eng_links.tsv --links lit-deu_links.tsv --tags tags.csv \
+  --user-languages user_languages.csv --reviews users_sentences.csv --forms <dir>/lt-forms --forms <dir>/lt-forms-ai \
+  --words <dir>/lt-words --words <dir>/lt-words-ai --licence-page downloads.html --export-date <YYYY-MM-DD> \
+  --version <version> --out <dir> --reports <dir>
 ```
 
 **Publishing.** None is pinned yet: they reach a server once their zips are uploaded to a `data-*` pre-release and their

@@ -14,9 +14,10 @@ its contributors.
   credits.tsv lists every sentence of this pack with its Tatoeba id, page
   (https://tatoeba.org/en/sentences/show/<id>), licence and owner (the Tatoeba
   username listed for it), and the same for its translation.
-- Filing: the sentences are filed under the words of lt-words fixture
-  through the form index lt-forms fixture (English and German Wiktionary via
-  kaikki.org, and the AI-written lt-forms-ai and lt-words-ai, CC BY-SA 4.0,
+- Filing: the sentences are filed under the words of lt-words fixture and lt-words-ai fixture
+  through the form index lt-forms fixture and lt-forms-ai fixture (lt-words and lt-forms: English and German
+  Wiktionary via kaikki.org; lt-words-ai and lt-forms-ai, when given: written
+  by an AI model for qinqin; all CC BY-SA 4.0,
   https://creativecommons.org/licenses/by-sa/4.0/), by each entry's key; a
   group's reading is its entry's accented form.
 - Source: Tatoeba's files downloaded on 2026-12-23 by the
@@ -35,6 +36,6 @@ its contributors.
   (server/tools/tatoeba/skip-lt.tsv, SHA-256 82771881a1b674df19d5c6be8731ef8673cae7998a84f43babcdaabdaa29ce3d, 1 lines),
   which a review by agents acting as native-speaker teachers of Lithuanian
   found unnatural, wrong or unsuitable, are left out; no person has reviewed
-  them yet. The selection and the filing were made by a program and may
-  contain errors.
+  them yet. The selection and
+  the filing were made by a program and may contain errors.
 - Contents: 3 sentences under 7 words.

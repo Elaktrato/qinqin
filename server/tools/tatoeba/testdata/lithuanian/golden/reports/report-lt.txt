@@ -1,10 +1,10 @@
 Tatoeba Lithuanian sentences (#206), downloaded 2026-12-23, version tatoeba@2026-12-23+qinqin@fixture
 rules SHA-256 5da4f4a130ca03904b672e2ad3ca7311e68745cb694950b281cfe0314014bfdf, max 5 per word, 4 to 200 characters
-words: lt-words fixture; form index: lt-forms fixture (13 rows read)
+words: lt-words fixture, lt-words-ai fixture; form index: lt-forms fixture, lt-forms-ai fixture (15 rows read)
 licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 
 lt-sentences-tatoeba-en (translations: eng)
-  sentences read (lit): 8, past the text filters: 7
+  sentences read (lit): 10, past the text filters: 9
   dropped:
     orphan (no owner): 0
     owner not native (nativeOnly): 0
@@ -19,10 +19,10 @@ lt-sentences-tatoeba-en (translations: eng)
     words the form index does not know: 1
     no word that files: 0
     skip list (teacher review): 0
-  bundled: 6 sentences under 10 words (17 sentence rows after import)
+  bundled: 8 sentences under 13 words (24 sentence rows after import)
 
 lt-sentences-tatoeba-de (translations: deu)
-  sentences read (lit): 8, past the text filters: 3
+  sentences read (lit): 10, past the text filters: 3
   dropped:
     orphan (no owner): 0
     owner not native (nativeOnly): 0
@@ -32,7 +32,7 @@ lt-sentences-tatoeba-de (translations: deu)
     control characters in the text: 0
     length out of bounds: 0
     deny word: 0
-    no usable translation: 4
+    no usable translation: 6
     near duplicate: 0
     words the form index does not know: 0
     no word that files: 0
@@ -40,13 +40,13 @@ lt-sentences-tatoeba-de (translations: deu)
   bundled: 3 sentences under 7 words (10 sentence rows after import)
 
 filing (each word of the sentences past the text filters):
-  filed under one word: 20 (87.0%)
-  names (not filed): 1 (4.3%)
+  filed under one word: 27 (90.0%)
+  names (not filed): 1 (3.3%)
   forms of several words (not filed): 0 (0.0%)
-  lemmas with several entries of their part of speech (not filed): 1 (4.3%)
+  lemmas with several entries of their part of speech (not filed): 1 (3.3%)
   lemmas without a lt-words entry (not filed): 0 (0.0%)
   skipWords (not filed): 0 (0.0%)
-  not in the form index: 1 (4.3%)
+  not in the form index: 1 (3.3%)
 
 most frequent ambiguous words:
 

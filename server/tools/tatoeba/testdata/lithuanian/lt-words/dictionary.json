@@ -12,5 +12,6 @@
 {"written": "ir", "key": "ir|conjunction", "kind": "word", "pos": ["conjunction"], "readings": [{"type": "stress", "value": "ir̃"}]},
 {"written": "namas", "key": "namas|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "nãmas"}]},
 {"written": "didelis", "key": "didelis|adjective", "kind": "word", "pos": ["adjective"], "readings": [{"type": "stress", "value": "dìdelis"}]},
-{"written": "antis", "key": "antis|noun|2", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "añtis"}]}
+{"written": "antis", "key": "antis|noun|2", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "añtis"}]},
+{"written": "vaikas", "key": "vaikas|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "vaĩkas"}]}
 ]}

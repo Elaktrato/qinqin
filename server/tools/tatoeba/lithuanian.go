@@ -13,8 +13,9 @@ import (
 // entries their words are forms of, through the lt-forms (and lt-forms-ai)
 // index, as the russian command files the Russian ones. The lithuanian-packs
 // workflow downloads the files on the day it builds. A word spelled like a
-// headword is a form of it (lt-forms has no row for the lemma itself), and a
-// group carries its entry's accented form as its reading (rañką: ranka).
+// headword is a form of it (lt-forms has no row for a word that does not
+// inflect, ir, labai, nor for an AI-written word), and a group carries its
+// entry's accented form as its reading (rankà).
 
 const lithuanianUsage = `  go run ./tools/tatoeba lithuanian --sentences lit.tsv --sentences eng.tsv --sentences deu.tsv
       [--cc0 lit_cc0.tsv ...] --links lit-eng_links.tsv [--links lit-deu_links.tsv] --tags tags.tsv --user-languages user_languages.tsv --reviews users_sentences.tsv
@@ -52,8 +53,8 @@ const ltLicence = "CC BY 2.0 FR (some sentences CC0 1.0); filing under words fro
 
 func ltAttribution() string {
 	return "Tatoeba (https://tatoeba.org) and its contributors; each sentence shows its owner and links to its Tatoeba page (full list: the pack's credits.tsv)" +
-		"; filed under words with the lt-forms index (English and German Wiktionary contributors via kaikki.org, CC BY-SA 4.0; " +
-		"lt-forms-ai, written by an AI model for qinqin, CC BY-SA 4.0)"
+		"; filed under the words of lt-words with the lt-forms index (English and German Wiktionary contributors via kaikki.org, CC BY-SA 4.0) " +
+		"and of lt-words-ai with lt-forms-ai (written by an AI model for qinqin, CC BY-SA 4.0)"
 }
 
 func ltNotice(p FiledPack, date string, perWord int) string {
@@ -65,11 +66,10 @@ func ltNotice(p FiledPack, date string, perWord int) string {
 		"all of them are also listed in the pack's credits.tsv.\n\n" +
 		"qinqin chose these sentences with a program: it kept sentences with a " + tr + " translation, dropped flagged, " +
 		"negatively reviewed, duplicate and unsuitable ones and those with words its form index does not know, and filed each " +
-		"under the dictionary words its words are forms of, through the lt-forms index (Wiktionary, [CC BY-SA 4.0](" + bySAURI + ")) " +
-		"and lt-forms-ai (written by an AI model), at most " + fmt.Sprint(perWord) + " a word, shortest first; a word that could be a form of " +
-		"several words is not filed. Sentences that a review by agents acting as native-speaker teachers of Lithuanian found " +
-		"unnatural, wrong or unsuitable are left out; no person has reviewed them yet. The selection and the filing were " +
-		"made automatically and may contain errors."
+		"under the dictionary words its words are forms of (lt-words, through the lt-forms index: Wiktionary, [CC BY-SA 4.0](" + bySAURI + "); " +
+		"lt-words-ai, through lt-forms-ai: written by an AI model), at most " + fmt.Sprint(perWord) + " a word, shortest first; a word that could be a form of " +
+		"several words is not filed. No person has reviewed the sentences, and no review by agents acting as teachers has been " +
+		"made yet. The selection and the filing were made automatically and may contain errors."
 }
 
 func ltLicenceText(tr string) string {
@@ -121,8 +121,9 @@ its contributors.
   (https://tatoeba.org/en/sentences/show/<id>), licence and owner (the Tatoeba
   username listed for it), and the same for its translation.
 - Filing: the sentences are filed under the words of {{.Words}}
-  through the form index {{.Forms}} (English and German Wiktionary via
-  kaikki.org, and the AI-written lt-forms-ai and lt-words-ai, CC BY-SA 4.0,
+  through the form index {{.Forms}} (lt-words and lt-forms: English and German
+  Wiktionary via kaikki.org; lt-words-ai and lt-forms-ai, when given: written
+  by an AI model for qinqin; all CC BY-SA 4.0,
   https://creativecommons.org/licenses/by-sa/4.0/), by each entry's key; a
   group's reading is its entry's accented form.
 - Source: Tatoeba's files downloaded on {{.ExportDate}} by the
@@ -137,11 +138,13 @@ its contributors.
   sentences dropped, and those with a word the form index does not know; at
   most {{.MaxPerWord}} sentences per word, shortest first. A word that could be
   a form of several dictionary words, or of a word with several entries of
-  its part of speech, is not filed. The sentences of the skip list
+  its part of speech, is not filed. {{if .SkipLines}}The sentences of the skip list
   (server/tools/tatoeba/skip-lt.tsv, SHA-256 {{.SkipSum}}, {{.SkipLines}} lines),
   which a review by agents acting as native-speaker teachers of Lithuanian
   found unnatural, wrong or unsuitable, are left out; no person has reviewed
-  them yet. The selection and the filing were made by a program and may
-  contain errors.
+  them yet.{{else}}No review by agents acting as teachers has been made yet
+  (the skip list server/tools/tatoeba/skip-lt.tsv, SHA-256 {{.SkipSum}}, is
+  empty), and no person has reviewed the sentences.{{end}} The selection and
+  the filing were made by a program and may contain errors.
 - Contents: {{.Sentences}} sentences under {{.Groups}} words.
 `))
