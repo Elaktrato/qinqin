@@ -210,6 +210,9 @@ func conjugation(e kEntry) (map[string]any, []cell) {
 		}
 	}
 	if t == nil {
+		t = conjugationForms(e)
+	}
+	if t == nil {
 		return nil, nil
 	}
 	forms := func(n int) []string {
@@ -279,4 +282,26 @@ func comparison(e kEntry) (map[string][]string, []cell) {
 		return nil, nil
 	}
 	return out, cells
+}
+
+// conjugationForms is the conjugation of a verb whose page writes its table by hand (būti, pūsti): the extract lists
+// its 36 cells in the lt-conj order, with the imperative's 1st person singular (a dash) before the other five; they
+// are returned as an lt-conj template. nil unless there are exactly 36 (rišti's table misses one, so its cells cannot
+// be placed).
+func conjugationForms(e kEntry) *kTemplate {
+	var fs []string
+	for _, f := range e.Forms {
+		if f.Source == "conjugation" && hasTag(f.Tags, "error-unrecognized-form") {
+			fs = append(fs, f.Form)
+		}
+	}
+	if len(fs) != 36 {
+		return nil
+	}
+	fs = slices.Delete(fs, 30, 31)
+	t := &kTemplate{Name: "lt-conj", Args: map[string]any{}}
+	for i, f := range fs {
+		t.Args[strconv.Itoa(i+1)] = f
+	}
+	return t
 }

@@ -297,3 +297,60 @@ func TestBuildAI(t *testing.T) {
 		t.Errorf("lt-forms-ai %v", got)
 	}
 }
+
+func TestPageGrams(t *testing.T) {
+	for _, c := range []struct {
+		tags []string
+		want string
+	}{
+		{[]string{"form-of", "first-person", "singular", "subjunctive"}, "cond,1per,sing"},
+		{[]string{"form-of", "past", "frequentative", "third-person", "singular"}, "freq,3per,sing"},
+		{[]string{"active", "form-of", "imperative", "present", "singular", "second-person"}, "impr,2per,sing"},
+		{[]string{"form-of", "future", "third-person", "singular", "plural"}, "futr,3per"},
+		{[]string{"form-of", "negative", "third-person"}, "neg,3per"},
+		{[]string{"participle", "past", "frequentative", "active"}, "PRTF,freq,actv"},
+	} {
+		if got := strings.Join(pageGrams(c.tags), ","); got != c.want {
+			t.Errorf("pageGrams(%v) = %q, want %q", c.tags, got, c.want)
+		}
+	}
+}
+
+func TestGermanCaseFormGlosses(t *testing.T) {
+	for g, want := range map[string]bool{
+		"Personalpronomen 2. Person Singular Dativ":                  true,
+		"Dativ Singular des Pronomens aš":                            true,
+		"[1] Singular Maskulinum Genitiv des Personalpronomens jis":  true,
+		"Personalpronomen 3. Person Plural Femininum Nominativ: sie": false,
+		"Haus": false,
+	} {
+		if got := deCaseForm.MatchString(g); got != want {
+			t.Errorf("deCaseForm(%q) = %v, want %v", g, got, want)
+		}
+	}
+	if _, _, ok := gloss(kSense{Glosses: []string{"mit Genitiv:"}}, "de"); ok {
+		t.Error(`"mit Genitiv:" kept as a German sense`)
+	}
+	if got := dePerson("2. Person Singular Imperativ Präsens Aktiv des Verbs eiti"); !slices.Equal(got, []string{"second-person"}) {
+		t.Errorf("dePerson = %v", got)
+	}
+}
+
+func TestConjugationForms(t *testing.T) {
+	var e kEntry
+	for i := range 36 {
+		f := "f" + strconv.Itoa(i)
+		if i == 30 {
+			f = "-"
+		}
+		e.Forms = append(e.Forms, kForm{Form: f, Tags: []string{"error-unrecognized-form"}, Source: "conjugation"})
+	}
+	tpl := conjugationForms(e)
+	if tpl == nil || tpl.arg("30") != "f29" || tpl.arg("31") != "f31" || tpl.arg("35") != "f35" {
+		t.Fatalf("conjugationForms = %v", tpl)
+	}
+	e.Forms = e.Forms[:35]
+	if conjugationForms(e) != nil {
+		t.Error("a table of 35 cells placed")
+	}
+}

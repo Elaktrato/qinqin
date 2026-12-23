@@ -96,7 +96,10 @@ type freqIndex struct {
 	byKey map[string]int   // word|pos -> index (the first homograph's)
 	forms map[string][]int // form key -> words
 	verb  map[int]bool     // the words that are verbs
-	heads map[string][]int // headword key -> words
+	// function is the words with a part of speech other than noun, adjective or verb (kas, tai, jo): their
+	// headword's count stays theirs.
+	function map[int]bool
+	heads    map[string][]int // headword key -> words
 	// accented is the first accented spelling of each written word.
 	accented map[string]string
 }
@@ -148,6 +151,9 @@ func (ix *freqIndex) readWords(path string) error {
 		}
 		if len(e.POS) > 0 && e.POS[0] == "verb" {
 			ix.verb[i] = true
+		}
+		if len(e.POS) > 0 && !slices.Contains([]string{"noun", "adjective", "verb"}, e.POS[0]) {
+			ix.function[i] = true
 		}
 		if len(e.POS) > 0 {
 			if _, ok := ix.byKey[e.Written+"|"+e.POS[0]]; !ok {
@@ -220,8 +226,9 @@ func negatedRests(k string) []string {
 	return out
 }
 
-// count shares each listed form's count among its words: the words whose headword it is, else every word it is a form
-// of (kas counts for the pronoun kas, not for kasti, whose future it also is; tai for tai, not for tas), else the
+// count shares each listed form's count among its words: the words whose headword it is when one of them is no noun,
+// adjective or verb (kas counts for the pronoun kas, not for kasti, whose future it also is; tai for tai, not for
+// tas), else every word it is a form of, the headwords among them (kelis: kẽlis "knee" and keli "several"), else the
 // verbs of its form without ne-. A form of one word gives it the whole count, and that count is the word's evidence;
 // a form of several words is shared in proportion to their evidence (yra counts for būti, whose other forms are
 // common, not for irti, whose present it also is), evenly when none has any. Keys keep their letter case: the list is
@@ -249,8 +256,8 @@ func (ix *freqIndex) count(r io.Reader, st *freqStats) error {
 		st.all += n
 		k := formKey(f[0])
 		ws := ix.heads[k]
-		if len(ws) == 0 {
-			ws = ix.forms[k]
+		if len(ws) == 0 || !slices.ContainsFunc(ws, func(i int) bool { return ix.function[i] }) {
+			ws = ix.forms[k] // the headwords and every word it is a form of
 		}
 		if len(ws) == 0 {
 			ws = ix.negated(k)
@@ -336,7 +343,7 @@ func frequency(c freqConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	ix := &freqIndex{byRow: map[string]int{}, byKey: map[string]int{}, forms: map[string][]int{}, verb: map[int]bool{}, heads: map[string][]int{}, accented: map[string]string{}}
+	ix := &freqIndex{byRow: map[string]int{}, byKey: map[string]int{}, forms: map[string][]int{}, verb: map[int]bool{}, function: map[int]bool{}, heads: map[string][]int{}, accented: map[string]string{}}
 	if err := ix.readWords(filepath.Join(c.packs, idWords, "dictionary.json")); err != nil {
 		return err
 	}

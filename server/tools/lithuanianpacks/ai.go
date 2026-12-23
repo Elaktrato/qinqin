@@ -16,7 +16,8 @@ import (
 // to leave out or undo). An AI model (Claude) wrote, for qinqin:
 //
 //   - ai-gaps.jsonl.gz: for the most frequent subtitle forms no Wiktionary word or form explained (two rounds: 3,000
-//     forms, then the 2,000 most frequent of unmatched.tsv that the first round lacked), the form's dictionary form,
+//     forms, then the 2,000 most frequent of unmatched.tsv that the first round lacked; a third, 12 lines, for
+//     frequent forms Wiktionary gives only to a wrong word: tiek, tarsi and keli's case forms), the form's dictionary form,
 //     part of speech, gender and its English and German meanings (or a note: a name, a foreign word, an error);
 //   - ai-de.jsonl.gz: German meanings for the Wiktionary words with English meanings and no German ones, from their
 //     English Wiktionary meanings.
@@ -120,7 +121,18 @@ func readAI(lx *lexicon, gapsPath, dePath string) (*aiPacks, error) {
 		target := lemma + "|" + pos
 		if l := lx.find(lemma, pos); l != nil {
 			ap.st.wiktLemma++
-			if len(l.de) == 0 {
+			// The line names a word and part of speech; of several homographs (smagus "heavy", smagus "pleasant")
+			// its German could be either's, so it goes to none.
+			same := 0
+			for _, h := range lx.byWord[lemma] {
+				if h.pos == pos {
+					same++
+				}
+			}
+			switch {
+			case same > 1:
+				ap.st.deHomographs++
+			case len(l.de) == 0:
 				ap.addDE(l.key, l.word, l.pos, aiSenses(g.DE))
 			}
 		} else if ap.byKey[target] == nil {

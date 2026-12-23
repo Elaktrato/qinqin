@@ -59,14 +59,15 @@ func formWordOK(s string) bool {
 var pageTags = map[string]string{
 	"nominative": "nomn", "genitive": "gent", "dative": "datv", "accusative": "accs", "instrumental": "ablt",
 	"locative": "loc2", "vocative": "voct", "singular": "sing", "plural": "plur", "masculine": "masc", "feminine": "femn",
-	"neuter": "neut", "present": "pres", "past": "past", "future": "futr", "conditional": "cond", "imperative": "impr",
+	"neuter": "neut", "present": "pres", "past": "past", "future": "futr", "conditional": "cond", "subjunctive": "cond",
+	"imperative": "impr", "negative": "neg",
 	"frequentative": "freq", "first-person": "1per", "second-person": "2per", "third-person": "3per",
 	"comparative": "COMP", "superlative": "Supr", "participle": "PRTF", "infinitive": "INFN",
 	"active": "actv", "passive": "pssv",
 }
 
 // gramOrder is the order the grammemes of a form page are written in (labelGroups' order).
-var gramOrder = []string{"INFN", "PRTF", "COMP", "Supr", "pres", "past", "freq", "futr", "cond", "impr", "actv", "pssv",
+var gramOrder = []string{"INFN", "PRTF", "neg", "COMP", "Supr", "pres", "past", "freq", "futr", "cond", "impr", "actv", "pssv",
 	"1per", "2per", "3per", "nomn", "gent", "datv", "accs", "ablt", "loc2", "voct", "masc", "femn", "neut", "sing", "plur"}
 
 func pageGrams(tags []string) []string {
@@ -77,6 +78,17 @@ func pageGrams(tags []string) []string {
 		}
 	}
 	slices.SortFunc(out, func(a, b string) int { return slices.Index(gramOrder, a) - slices.Index(gramOrder, b) })
+	// A finite form names no voice, and an imperative no tense (German Wiktionary: "Imperativ Präsens Aktiv").
+	if !slices.Contains(out, "PRTF") {
+		out = slices.DeleteFunc(out, func(g string) bool { return g == "actv" || g == "pssv" })
+	}
+	if slices.Contains(out, "impr") {
+		out = slices.DeleteFunc(out, func(g string) bool { return g == "pres" })
+	}
+	// The past frequentative is its own tense (freq), not a kind of past: table cells write it alone.
+	if slices.Contains(out, "freq") {
+		out = slices.DeleteFunc(out, func(g string) bool { return g == "past" })
+	}
 	// A page of several forms at once (lies: 3rd person future, singular and plural) names no number.
 	if slices.Contains(out, "sing") && slices.Contains(out, "plur") {
 		out = slices.DeleteFunc(out, func(g string) bool { return g == "sing" || g == "plur" })
@@ -86,7 +98,7 @@ func pageGrams(tags []string) []string {
 
 // formsStats counts lt-forms.
 type formsStats struct {
-	rows, fromTables, fromPages, pageNoTarget, notWord int
+	rows, fromTables, fromPages, pageNoTarget, notWord, derived int
 }
 
 // formsFile is forms.tsv: per entry in order, its tables' forms; then the form pages whose word is an entry.
@@ -134,6 +146,12 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 		grams := pageGrams(p.tags)
 		if t.pos == "noun" {
 			grams = slices.DeleteFunc(grams, func(g string) bool { return g == "masc" || g == "femn" || g == "neut" })
+		}
+		if len(grams) == 0 {
+			// A page that names no case, number, person or tense is a word of its own: a diminutive (upelis: upė), a
+			// noun's feminine (azerbaidžanietė: azerbaidžanietis), no form of the word.
+			st.derived++
+			continue
 		}
 		if emit(formRow{form: p.form, lemma: t.word, pos: t.pos, tags: grams}) {
 			st.fromPages++
@@ -183,6 +201,6 @@ func writeForms(dir, version string, lx *lexicon, inputs []string) (string, erro
 		return "", err
 	}
 	return fmt.Sprintf("\n## %s\n\n- lines: %d (from tables %d, from form pages %d); words: %d; grammeme lists: %d\n"+
-		"- left out: form pages whose word is no entry %d; not a single word (a space, an apostrophe, too long) %d\n",
-		filepath.Base(dir), scanned.Rows, st.fromTables, st.fromPages, scanned.Lemmas, scanned.TagSets, st.pageNoTarget, st.notWord), nil
+		"- left out: form pages whose word is no entry %d; naming no grammeme (a diminutive, a feminine: a word of its own) %d; not a single word (a space, an apostrophe, too long) %d\n",
+		filepath.Base(dir), scanned.Rows, st.fromTables, st.fromPages, scanned.Lemmas, scanned.TagSets, st.pageNoTarget, st.derived, st.notWord), nil
 }

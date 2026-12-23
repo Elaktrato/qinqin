@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"encoding/json"
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -94,7 +95,11 @@ func (lx *lexicon) add(e kEntry, edition string) {
 		if isFormSense(s) {
 			for _, f := range s.FormOf {
 				if t := plain(f.Word); isWord(t) && t != word {
-					lx.formPages = append(lx.formPages, formPage{form: word, target: t, targetPos: pos, tags: s.Tags})
+					tags := s.Tags
+					if edition == "de" && len(s.Glosses) > 0 {
+						tags = append(slices.Clone(tags), dePerson(s.Glosses[0])...)
+					}
+					lx.formPages = append(lx.formPages, formPage{form: word, target: t, targetPos: pos, tags: tags})
 					pages++
 				}
 			}
@@ -258,6 +263,22 @@ var coarseTags = []string{"vulgar", "obscene", "derogatory", "pejorative", "offe
 var deLabels = map[string]string{"vulgar": "vulgär", "obscene": "obszön", "derogatory": "abwertend", "pejorative": "abwertend",
 	"offensive": "beleidigend", "slur": "diskriminierend", "slang": "Slang"}
 
+// deCaseForm is a German Wiktionary gloss that only names a pronoun's case form ("Personalpronomen 2. Person Singular
+// Dativ", "Dativ Singular des Pronomens aš"): such a page is a form of the pronoun (lt-forms has it from the table),
+// no word of its own. A nominative names the pronoun itself (jos: "… Plural Femininum Nominativ: sie") and is kept.
+var deCaseForm = regexp.MustCompile(`^(\[\d+\]\s*)?(Personalpronomen\b.*\b(Genitiv|Dativ|Akkusativ|Instrumental|Lokativ|Vokativ)\b|.*\b(Genitiv|Dativ|Akkusativ|Instrumental|Lokativ|Vokativ)\b.*\bdes (Personal)?[Pp]ronomens\b)`)
+
+// dePerson is the person a German Wiktionary form page names only in its gloss ("2. Person Singular Imperativ …"), as
+// English Wiktionary's tag.
+func dePerson(g string) []string {
+	if m := dePersonRe.FindStringSubmatch(g); m != nil {
+		return []string{map[string]string{"1": "first-person", "2": "second-person", "3": "third-person"}[m[1]]}
+	}
+	return nil
+}
+
+var dePersonRe = regexp.MustCompile(`\b([123])\. Person\b`)
+
 // maxGlossRunes is the longest gloss kept; longer ones are left out (not cut).
 const maxGlossRunes = 300
 
@@ -269,6 +290,9 @@ func gloss(s kSense, edition string) (g string, rough, ok bool) {
 		return "", false, false
 	}
 	g = packkit.CleanText(s.Glosses[len(s.Glosses)-1])
+	if edition == "de" && (strings.HasSuffix(g, ":") || deCaseForm.MatchString(g)) {
+		return "", false, false
+	}
 	var labels []string
 	for _, t := range append(slices.Clone(coarseTags), "slang") {
 		if hasTag(s.Tags, t) {

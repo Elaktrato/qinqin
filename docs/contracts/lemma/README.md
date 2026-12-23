@@ -452,7 +452,9 @@ adjective's forms; a noun's carry none); `COMP`, `Supr`. Labels: `freq` past fre
 (acute, grave or tilde: `docs/contracts/languages/accents.json`), which the profile folds out of the key like Russian
 stress; an adjective's definite (pronominal) forms are rows of the adjective (geroji: geras), its comparative and
 superlative forms too, with `COMP` and `Supr` (geresnis: `COMP,nomn,masc,sing`). A page of several forms at once (lies:
-3rd person future singular and plural) is written without a number.
+3rd person future singular and plural) is written without a number; English Wiktionary's "subjunctive" is the
+conditional (`cond`); a page's past frequentative is `freq` alone, as in the tables; a negated form adds `neg` (labelled
+"negative"); a page that names no grammeme (a diminutive, a noun's feminine) is a word of its own and makes no row.
 
 ### Portuguese clitics (#741)
 
