@@ -427,6 +427,16 @@ in the groups above (kind, tense, mood, …): "present subjunctive 1st person pl
 singular", "past participle feminine plural". A Portuguese form keeps its marks in the key (pôde and pode are two keys;
 the profile folds no stress and no ё).
 
+### Spanish grammemes (#207)
+
+`es-forms` (`server/tools/spanishpacks`, from es-words' tables and English Wiktionary's pages of inflected forms)
+writes the Portuguese grammemes above: tense `pres`, `pret`, `imperf`, `futr`, `cond`, mood `subj`, `impr`, `neg`, the
+persons and numbers (`2per,plur` is vosotros; voseo's forms, hablás, are indexed as `2per,sing`), `masc`, `femn`,
+`GER`, `PCP`, `dimin`, `augm`, `CNTR` (del: de + el; al: a + el); and `INFN` (infinitive) for an infinitive with
+pronouns joined (hablarle). A form with pronouns joined carries the grammemes of the form it is built on (dámelo:
+`VERB,impr,2per,sing` of dar; hablándole: `GER`); the lookup's reason names that form. A Spanish form keeps its marks in
+the key (está and esta are two keys).
+
 **Parts.** A lemma all of whose forms under a key carry `CNTR` is a *part* probe: it ranks after the word's own entries
 ("parts last"), and only with one of them (do: the contraction do, then de and o).
 

@@ -13,6 +13,7 @@ import {
 	LOCAL_ONLY_PACKS,
 	PORTUGUESE_PACKS,
 	RUSSIAN_PACKS,
+	SPANISH_PACKS,
 	checkSources,
 	docPackIds,
 	noticeProblems
@@ -933,4 +934,57 @@ test('rule m: remote-packs.tsv pins Portuguese packs with language pt and gloss 
 	const out = checkSources(root).join('\n');
 	assert.match(out, /remote-packs\.tsv: pt-frequency: gloss must be "-", got "de"/);
 	assert.match(out, /remote-packs\.tsv: pt-oops: a Portuguese pack .* not in PORTUGUESE_PACKS/);
+});
+
+// ---- Rule n: the Spanish packs (#207) ----
+
+const esManifest = (id, extra = {}) => ({
+	id,
+	language: 'es',
+	license: 'CC BY-SA 4.0',
+	attribution: 'Wiktionary contributors',
+	...extra
+});
+
+test('rule n: the planned Spanish packs declare a kind, one meaning language and a licence', () => {
+	for (const [id, p] of Object.entries(SPANISH_PACKS)) {
+		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
+		assert.ok(['en', 'de'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
+	}
+	assert.equal(SPANISH_PACKS['dewiktionary-es-de'].gloss, 'de');
+	assert.equal(SPANISH_PACKS['es-words'].kind, 'language');
+	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(SPANISH_PACKS)))), []);
+});
+
+test('rule n: the real docs/sources.md names every planned Spanish pack in its Spanish section, with its licence', () => {
+	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
+	const start = doc.search(/^## Spanish \(#207\)/m);
+	assert.ok(start >= 0, 'docs/sources.md has a "## Spanish (#207)" section');
+	const rest = doc.slice(start + 3);
+	const next = rest.search(/^## /m);
+	const section = next < 0 ? rest : rest.slice(0, next);
+	for (const [id, p] of Object.entries(SPANISH_PACKS)) {
+		const row = section.split('\n').find((l) => l.startsWith('|') && l.includes('`' + id + '`'));
+		assert.ok(row, `the Spanish section has a table row for ${id}`);
+		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
+	}
+});
+
+test('rule n: Spanish packs follow their kind under plugins/data and in remote-packs.tsv', () => {
+	const p = okPacks();
+	p['plugins/data/es-words'] = esManifest('es-words', { glossLanguage: 'en' });
+	p['plugins/data/dewiktionary-es-de'] = esManifest('dewiktionary-es-de', { glossLanguage: 'de' });
+	p['plugins/data/es-other'] = esManifest('es-other');
+	const root = repo(p, ruDoc(['es-words', 'dewiktionary-es-de', 'es-other']));
+	const row = (id, lang, gloss) => [id, '1', '1', 'x', 'y', lang, gloss].join('\t');
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\n' + [row('es-words', 'es', '-'), row('dewiktionary-es-de', 'es', '-')].join('\n') + '\n'
+	);
+	const out = checkSources(root).join('\n');
+	assert.match(out, /es-words: a language-only Spanish pack has no meanings, so no "glossLanguage"/);
+	assert.match(out, /es-other: a Spanish pack .* not in SPANISH_PACKS/);
+	assert.match(out, /remote-packs\.tsv: dewiktionary-es-de: gloss must be "de", got "-"/);
+	assert.doesNotMatch(out, /remote-packs\.tsv: es-words/);
+	assert.doesNotMatch(out, /manifest\.json: dewiktionary-es-de/);
 });

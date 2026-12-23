@@ -1,0 +1,6 @@
+# The fill's check words (Spanish plan S2, the Portuguese rules: portuguesepacks/REVIEW.md "P4", D10): false friends
+# between Spain and Latin America, or between Spanish and German or English. When the fill gives such a word meanings,
+# one of "first" must be among them and comes first, the words of "latam" carry the Latin America label, the words of
+# "drop" are left out; when none of "first" is found, the word is not filled and filled.tsv lists it. Lists are
+# comma-separated German (or English) headwords as the tables write them.
+lang	word	first	latam	drop	reason

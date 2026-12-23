@@ -58,6 +58,7 @@
 //      keeps the source's licence, and a local-only pack is never pinned.
 //   m. the Portuguese packs (#732, PORTUGUESE_PACKS): rule l for "language": "pt" (docs/sources.md, "Portuguese
 //      (European)").
+//   n. the Spanish packs (#207, SPANISH_PACKS): rule l for "language": "es" (docs/sources.md, "Spanish (#207)").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -458,7 +459,24 @@ export const PORTUGUESE_PACKS = {
 	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l and m). */
+/**
+ * The Spanish packs the plan names (docs/superpowers/plans/2026-12-23-spanish-plan.md), with the kinds, meaning
+ * languages and licences of rule l (see docs/sources.md, "Spanish (#207)"). `es-demo` is the hand-written demo
+ * dictionary the real packs retire.
+ */
+export const SPANISH_PACKS = {
+	'es-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-es-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-es-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'es-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'es-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'es-demo': { kind: 'project', gloss: 'en', licence: 'CC0 1.0' }
+};
+
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m and n). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{
@@ -467,11 +485,12 @@ const ONE_PAIR_LANGUAGES = [
 		table: PORTUGUESE_PACKS,
 		tableName: 'PORTUGUESE_PACKS',
 		section: 'Portuguese (European)'
-	}
+	},
+	{ lang: 'es', name: 'Spanish', table: SPANISH_PACKS, tableName: 'SPANISH_PACKS', section: 'Spanish (#207)' }
 ];
 
 /**
- * russianProblems checks rule l, and the same rule for Portuguese (rule m). manifests maps the id of each pack under
+ * russianProblems checks rule l, and the same rule for Portuguese (rule m) and Spanish (rule n). manifests maps the id of each pack under
  * plugins/data to [dir, manifest].
  */
 function russianProblems(root, manifests) {
@@ -812,7 +831,8 @@ export function checkSources(root) {
 		...FETCHED_PACKS,
 		...GENERATED_PACKS,
 		...Object.keys(RUSSIAN_PACKS),
-		...Object.keys(PORTUGUESE_PACKS)
+		...Object.keys(PORTUGUESE_PACKS),
+		...Object.keys(SPANISH_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 
