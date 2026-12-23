@@ -377,7 +377,7 @@ stays `false`. Credited on the Sources page under Practice.
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json` and `pt.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json` and `ms.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
 are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict, OpenRussian, German Wiktionary and
@@ -427,6 +427,13 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   (`scripts/topics/reviewers.json`; `scripts/topics/pt/REVIEW.md`). `pt-words`, `enwiktionary-pt-en` and `pt-levels`
   are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a local `portuguesepacks` build (`--pt <dir>`), and
   `topic-agents.mjs rekey pt` moves the batches to the keys of a later build.
+- **Malay** (#210, read 2026-12-23): the 3,454 words of A1–B1 of the `ms-levels` placements
+  (`server/tools/malaypacks/levels-placements.tsv`, from FrequencyWords' `ms_full.txt`, CC BY-SA 4.0; used only to
+  choose the words), each keyed by its written form, the key of the Malay dictionaries (`enwiktionary-ms-en`, English
+  Wiktionary via kaikki.org, CC BY-SA 4.0; `ms-en-ai`), and labelled as whole words (the two packs number their senses
+  differently). The agents read the packs' English meanings; the batches keep only the words and the answers. No
+  picture hints. Reviewers: `ms-labeller`, two Malaysian teacher agents and an adjudicator
+  (`scripts/topics/reviewers.json`; `scripts/topics/ms/REVIEW.md`).
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under
