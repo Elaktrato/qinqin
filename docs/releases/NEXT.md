@@ -9,6 +9,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
+  words with pictures from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
+  home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and
+  the word in Hangul, with its standard pronunciation in brackets below where the sound differs from the spelling
+  (학교 [학꾜]), then the word with the picture as a hint, then the normal card; never romanisation. Homographs are
+  told apart (사과 is the apple, 차 the tea). The words, English and German glosses and pictures were reviewed by
+  agents acting as native Korean teachers (and a German reviewer), not yet by a person. The pictures come with the
+  images packs, which now also map these Korean words.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as

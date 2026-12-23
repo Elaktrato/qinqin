@@ -1,7 +1,7 @@
-# Starter words: review notes (#275, #724, #748)
+# Starter words: review notes (#275, #724, #748, #209)
 
-The Russian set (#724) and the European Portuguese set (#748) have their own sections, "Russian (#724)" and
-"European Portuguese (#748)", at the end.
+The Russian set (#724), the European Portuguese set (#748) and the Korean set (#209) have their own sections,
+"Russian (#724)", "European Portuguese (#748)" and "Korean (#209)", at the end.
 
 `starter-zh.json` (146 words) and `starter-ja.json` (145 words) were chosen for qinqin and **reviewed by agents
 acting as native-speaker teachers, not yet by a person** (`humanReviewed: false`; the `attribution` says so). The owner
@@ -383,3 +383,63 @@ guarda-chuva.
 
 ler (a plain reading picture), paragem (a bus-pictogram stop sign), comer (a person eating), noite and manhã (pictures
 that do not read as sunset), prato (a flat plate).
+
+## Korean (#209)
+
+`starter-ko.json` (153 words) was chosen for qinqin and **reviewed by agents acting as native-speaker teachers, not yet
+by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY 4.0 (`NOTICE`).
+
+**How the review was run, plainly:** the session that built the set had no tool to start separate reviewer agents, so
+both rounds below were done by the building agent itself, acting in turn as each reviewer named, with the list, each
+word's key, standard pronunciation, level, English and German set gloss, the picture and the first two meanings of
+`krdict-en` (what the card shows) in front of it. That is weaker than the independent teacher agents of the earlier
+languages; **a review by independent teacher agents, and by a person, is still owed** before `humanReviewed` changes.
+
+### How it was made
+
+1. **Pool.** Common, picturable words of the Basic Korean Dictionary (`ko-words`), its beginner level (`level` attr)
+   first and by frequency (`ko-frequency`), plus one intermediate word (포크) and none of the advanced level.
+   Homographs are common, so every word names its `ko-words` entry by key (`krdict:66371`, 사과 the apple, not
+   `krdict:15830` the apology; 차 the tea `krdict:61117`, not the car; 눈 the eye, 배 the ship, 말 the horse, 이 the
+   tooth, 다리 the leg, 달리다 to run, 쓰다 to write, 듣다 to hear, 기타 the guitar). A set may hold one word per written
+   form, so of 눈 (eye, snow) only the eye is in. The numbers are the native ones (하나 to 열) by their numeral entries,
+   the colours the -색 nouns (빨간색, 파란색). No reading is named: the key tells the homographs apart, and the front
+   takes the entry's standard pronunciation (`pron`) itself, in brackets where it differs from the spelling (학교 [학꾜]).
+2. **Draft (the builder, 2026-12-23).** 212 words, cut to 153 (the intermediate animals, the bathroom things, most
+   buildings, the less common clothes and foods out). Pictures from `images-openmoji` and `images-mulberry` only, each
+   concept one already in the committed maps (most of them the pictures the Russian and Portuguese reviews passed);
+   hand-made map rows keyed by the `ko-words` key (`scripts/images/<pack>/manual.tsv`, 105 OpenMoji and 48 Mulberry);
+   the matcher does not run for Korean.
+3. **Round 1:** `ko-teacher-1` (a Seoul teacher of Korean to adult beginners) and `de-reviewer-1` (a German editor of
+   picture dictionaries) on the 153 words.
+4. **Round 2:** `ko-teacher-2` (a maker of Korean picture materials for children, strict about how a Korean child reads
+   a picture) on the reordered list, then the same German reviewer.
+5. **Checked by the tests**: every word resolves to its key in a cut of the real packs (`../testdata/ko`), writes the
+   form the key gives, is not an advanced word, has a meaning in `krdict-en`, gets the picture the set names, and no
+   English gloss, German gloss or picture is used twice (`dictionaries_test.go`, `kofixture_test.go`, `starter_test.go`).
+
+### What the review changed
+
+- **Round 1:** 휴대폰 → 핸드폰 (`krdict:58170`; both beginner words, 핸드폰 the one people say, more frequent in the
+  frequency list). The Mulberry family diagrams (할머니, 할아버지, 아들, 딸, 남편, 아내, which differ only by the
+  highlighted face) were six in a row; now at least 15 places apart. The colour swatches in two groups (검은색, 흰색,
+  분홍색 after 밤). 자동차 moved away from 차 (the tea at 13: a learner who meets 차 as tea next to 자동차 as car is
+  confused, as 차 alone also means car).
+- **Round 2:** 경찰 en "police", de "Polizei" (the word is the police; the picture of an officer still fits).
+- **Kept against a reviewer:** 먹다 with OpenMoji 1F37D (fork and knife with plate; Korean meals use spoon and
+  chopsticks, but no plain picture of a person eating exists, as the Portuguese review found) and 20 places from 포크;
+  하나 to 열 with Mulberry's digits (a Korean reads the digit 1 as 일, but the native numbers are the counting words a
+  beginner needs and no picture of a quantity exists); 대학생 with the graduation cap (reads as a graduate too; the
+  Russian set has the same picture); 이 for tooth (standard; 이빨 is the children's and slightly coarse word).
+
+### Follow-ups for the meaning packs
+
+The card shows `krdict-en`'s meaning, not the set's gloss. Its second meanings include a slur for 개 ("son of a
+bitch") and "pretty woman" for 꽃; 커피 starts with "coffee fruit, coffee powder"; 바지 is "pants" (US). Worth an
+override or a reordering in the pack build before Korean Starter mode is offered to children. There is no German
+meaning pack for Korean yet; the set's German glosses are review notes only.
+
+### Wanted
+
+A picture of a person eating (먹다), a snow picture for a second set (눈 the snow cannot share a form with the eye), a
+Korean-style pear (배 the fruit; OpenMoji's pear is the European shape), a picture of a quantity for the native numbers.

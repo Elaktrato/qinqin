@@ -38,11 +38,12 @@ time order (a stable sort on the time; a review with an unreadable time or a gra
 | `zh` | 0, 1, 2, 4, 6 | 5 |
 | `ru` | 0, 2, 4 | 3 |
 | `pt` | 0, 2, 4 | 3 |
+| `ko` | 0, 2, 4 | 3 |
 
 `justAdvanced` is true when the stage after the card's last review is higher than the stage before it: the card shows
 a one-time "New: now with hiragana" note (derived, nothing stored: the next review clears it).
 
-The profile of a language is `ja`, `zh`, `ru` or `pt` (a language tag's first subtag); a language without one has no Starter
+The profile of a language is `ja`, `zh`, `ru`, `pt` or `ko` (a language tag's first subtag); a language without one has no Starter
 mode until its language profile (#199) defines stages.
 
 ## What the front shows
@@ -62,7 +63,11 @@ romanisation on cards, the Russian plan's owner answer 9.2). The picture stays o
 256) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (o gato, a
 casa, os óculos and as calças for a plural-only noun; `ptArticles` in `stages.json`): a noun of common gender (estudante)
 or with no gender in the data (capital) and every other word stay bare. IPA is never on a front (the Portuguese plan's
-P8.5).
+P8.5). Korean (#209, contract 271) has Russian's thresholds: 1 picture + the written word, 2 the written word
+(picture a hint), 3 the normal card. Hangul is the only script, so the stages let go of the picture; below the word
+stands its standard pronunciation (the entry's `pron` reading) in brackets where the sound differs from the spelling
+(학교 [학꾜]; `koFronts` in `stages.json`), never as ruby over it, and a word that sounds as written (나무) or has no
+pronunciation (a loanword such as 버스) shows alone. There is no romanisation (the Korean plan's ruling 8.4).
 
 - **Kana are shown as the dictionary stores them.** A loanword's reading is katakana (コーヒー) and stays katakana: the
   "hiragana" stages show the entry's first `kana` reading, never a conversion.
@@ -90,7 +95,7 @@ apart): the server takes the live word entry with that key first; without a key,
 it, it resolves the form and reading with the starter-deck rule (a kana row takes the kana-only word first), falls back to the
 **character entry** of a single hanzi (CC-CEDICT's one-character lines are character entries), leaves out a word no
 installed dictionary has and an entry an earlier word already took. `picture` is the picture the word is expected to
-have in an images pack (`target` is the mapping's target when it is not the form: a Japanese `j:<ent_seq>` key, or a ru-words or pt-words key); a Go
+have in an images pack (`target` is the mapping's target when it is not the form: a Japanese `j:<ent_seq>` key, or a ru-words, pt-words or ko-words key such as `krdict:18779`); a Go
 test checks every promise against the committed mapping in `scripts/images/<pack>/map.tsv`. `humanReviewed: false`
 says no person has read the set yet; a shipped set with `false` names its review in `attribution` (the shipped ones:
 "reviewed by agents acting as native-speaker teachers, not yet by a person", #275, checked by `TestShippedSets`), and the
