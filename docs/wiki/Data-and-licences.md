@@ -537,7 +537,7 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
 - `lt-sentences-tatoeba-en` and `lt-sentences-tatoeba-de`: Tatoeba's Lithuanian sentences (CC BY 2.0 FR, some CC0
   1.0) with an English or a German translation, filed under the words their words are forms of through `lt-forms` and
   `lt-forms-ai` (`server/tools/tatoeba lithuanian`, the same filter and licence check as the Russian packs). Without
-  the AI packs installed, the groups of their words are skipped.
+  the AI packs installed, the groups of their words are usually skipped.
 
 **Building them** (maintainers): label a pull request `lithuanian-packs` (or run the `lithuanian-packs` workflow by
 hand). It downloads the two extracts, reads each Wiktionary's licence page (it stops unless it names CC BY-SA), builds

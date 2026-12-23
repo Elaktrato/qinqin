@@ -1215,7 +1215,8 @@ filter of `rules.json`, only sentences every word of which `lt-forms`, `lt-forms
 filed under its entry, a group carrying the entry's accented form as its reading; a word that leads to several lemmas,
 or a lemma with several entries of its part of speech (*antis*), is not filed. `skip-lt.tsv` beside the tool holds the
 sentences a teacher review leaves out (empty until the first review of a run's `review-lt.tsv`). A server that leaves
-the AI packs out still imports the sentence packs; the groups filed under AI-written words are skipped.
+the AI packs out still imports the sentence packs; the groups filed under AI-written words are usually skipped. Neither sentence pack
+is pinned yet.
 
 ## Spanish (#207)
 

@@ -33,9 +33,7 @@ its contributors.
   most 5 sentences per word, shortest first. A word that could be
   a form of several dictionary words, or of a word with several entries of
   its part of speech, is not filed. The sentences of the skip list
-  (server/tools/tatoeba/skip-lt.tsv, SHA-256 82771881a1b674df19d5c6be8731ef8673cae7998a84f43babcdaabdaa29ce3d, 1 lines),
-  which a review by agents acting as native-speaker teachers of Lithuanian
-  found unnatural, wrong or unsuitable, are left out; no person has reviewed
-  them yet. The selection and
+  (server/tools/tatoeba/skip-lt.tsv, SHA-256 82771881a1b674df19d5c6be8731ef8673cae7998a84f43babcdaabdaa29ce3d, 1 lines,
+  each with its reason) are left out; no person has reviewed the sentences. The selection and
   the filing were made by a program and may contain errors.
 - Contents: 8 sentences under 13 words.
