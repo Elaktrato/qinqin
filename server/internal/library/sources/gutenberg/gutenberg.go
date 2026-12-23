@@ -138,8 +138,19 @@ func languageOf(field string) string {
 	return ""
 }
 
-// browseLanguages are the catalog languages Gutenberg offers: the study languages whose reader reads words.
-var browseLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true, "pt": true, "es": true, "lt": true}
+// languages are the catalog languages the Gutenberg source serves, in the order the sources list shows them.
+var languages = []string{"zh", "ja", "de", "ru", "pt", "es", "lt"}
+
+var browseLanguages = func() map[string]bool {
+	m := map[string]bool{}
+	for _, l := range languages {
+		m[l] = true
+	}
+	return m
+}()
+
+// Languages returns the catalog languages the Gutenberg source serves (a copy).
+func Languages() []string { return slices.Clone(languages) }
 
 var requiredColumns = []string{"Text#", "Type", "Title", "Language", "Authors"}
 

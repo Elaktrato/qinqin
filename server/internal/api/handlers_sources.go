@@ -14,6 +14,7 @@ import (
 	"qinqin/internal/library/epub"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/library/sources/graded"
+	"qinqin/internal/library/sources/gutenberg"
 	"qinqin/internal/storage"
 	"qinqin/internal/studyday"
 )
@@ -43,7 +44,7 @@ var sourceInfo = map[string]struct {
 }{
 	graded.SourceID: {"Graded readers", graded.Languages()},
 	"aozora":        {"Aozora Bunko", []string{"ja"}},
-	"gutenberg":     {"Project Gutenberg", []string{"zh", "ja", "de", "ru", "pt", "es", "lt"}},
+	"gutenberg":     {"Project Gutenberg", gutenberg.Languages()},
 }
 
 // source returns the source named by the {source} path value, or answers

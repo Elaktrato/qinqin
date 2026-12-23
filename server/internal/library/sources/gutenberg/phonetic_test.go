@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"reflect"
+	"slices"
 	"sync/atomic"
 	"testing"
 
@@ -183,6 +184,34 @@ func TestGutenbergBrowse(t *testing.T) {
 	}
 	if es, err := b.Browse(ctx, "es", "s", 12); err != nil || es == nil || len(es) != 0 {
 		t.Errorf("es browse = %#v, %v", es, err)
+	}
+}
+
+// Lithuanian works (#206) are offered, also under a catalog value that names English first.
+func TestGutenbergBrowseLithuanian(t *testing.T) {
+	rows := [][]string{
+		{"3001", "Text", "2000-01-01", "Pasakos", "lt", "A", "", "", ""},
+		{"3002", "Text", "2000-01-01", "Žodynas", "en; lt", "B", "", "", ""},
+		{"3003", "Text", "2000-01-01", "Other", "en", "C", "", "", ""},
+	}
+	f := newFixtureWith(t, header, rows)
+	b := sources.Source(f.ad).(sources.Browser)
+	lt, err := b.Browse(context.Background(), "lt", "s", 12)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := ids(lt)
+	slices.Sort(got)
+	if !reflect.DeepEqual(got, []string{"3001", "3002"}) {
+		t.Errorf("lt works = %v", got)
+	}
+	for _, r := range lt {
+		if r.Language != "lt" {
+			t.Errorf("language of %s = %q", r.SourceID, r.Language)
+		}
+	}
+	if !slices.Contains(Languages(), "lt") {
+		t.Errorf("Languages() = %v", Languages())
 	}
 }
 
