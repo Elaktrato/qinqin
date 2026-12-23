@@ -80,7 +80,11 @@
 		const inFlight = fetching.get(id);
 		if (inFlight !== undefined) return inFlight;
 		const p = getExamPack(id).then((pack) => {
-			if (pack !== null) full = new Map([...full, [id, pack]]);
+			if (pack !== null) {
+				full = new Map([...full, [id, pack]]);
+				// An earlier failure of this pack no longer stands (keepPacks may load it after the screen's fetch failed).
+				if (packErrors.has(id)) setPackError(id, '');
+			}
 			return pack;
 		});
 		const done = () => fetching.delete(id);
