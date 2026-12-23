@@ -127,7 +127,8 @@
 	};
 	$effect(() => {
 		const id = wanted;
-		if (id === null || full.has(id)) return;
+		// Untracked: keepPacks adds other levels, which must not refetch (and re-announce) a pack that failed.
+		if (id === null || untrack(() => full.has(id))) return;
 		untrack(() => setPackError(id, ''));
 		fetchPack(id).then(
 			(p) => {

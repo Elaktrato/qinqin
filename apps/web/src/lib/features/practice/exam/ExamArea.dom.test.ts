@@ -230,4 +230,29 @@ describe('the practice exam area', () => {
 		await Promise.resolve();
 		expect(vi.mocked(getExamPack).mock.calls.map(([id]) => id)).toEqual(['ja-exam-n1', 'ja-exam-n2']);
 	});
+
+	it('keeps the other levels without fetching an unreadable home pack again', async () => {
+		const info = (packId: string): ExamPackInfo => ({
+			packId,
+			name: packId,
+			version: '1',
+			language: 'ja',
+			level: packId.slice(-2),
+			license: 'CC-BY-4.0',
+			attribution: '',
+			notice: '',
+			minutes: 110,
+			shortMinutes: 30,
+			types: []
+		});
+		vi.mocked(listExamPacks).mockResolvedValue([info('ja-exam-n1'), info('ja-exam-n2'), info('ja-exam-n3')]);
+		vi.mocked(getExamPack).mockImplementation(async (id) =>
+			id === 'ja-exam-n1' ? null : ({ ...info(id), hash: '', items: [] } as never)
+		);
+		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });
+		await waitFor(() => expect(vi.mocked(getExamPack)).toHaveBeenCalledWith('ja-exam-n3'));
+		expect(await screen.findByText(/could not be read/)).toBeTruthy();
+		await Promise.resolve();
+		expect(vi.mocked(getExamPack).mock.calls.filter(([id]) => id === 'ja-exam-n1')).toHaveLength(1);
+	});
 });
