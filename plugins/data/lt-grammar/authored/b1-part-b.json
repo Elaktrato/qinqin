@@ -229,7 +229,7 @@
 						"distractors": [
 							"buvau",
 							"būsiu",
-							"nebūti"
+							"nebūdamas"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -312,7 +312,7 @@
 						"translation": "Who called? Nobody.",
 						"focus": "Niekas",
 						"distractors": [
-							"Nieko",
+							"Nieką",
 							"Niekam",
 							"Niekuo"
 						],
@@ -818,7 +818,7 @@
 						"distractors": [
 							"grįžtu",
 							"grįžau",
-							"grįžti"
+							"grįžęs"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1484,7 +1484,7 @@
 						"focus": "Net",
 						"distractors": [
 							"Bei",
-							"Dar",
+							"Nė",
 							"Nei"
 						],
 						"noOrder": true,
@@ -1517,7 +1517,7 @@
 						"distractors": [
 							"baigiau",
 							"baigsiu",
-							"nebaigti"
+							"nebaigdamas"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -1650,7 +1650,7 @@
 						"distractors": [
 							"Aprašyk",
 							"Prarašyk",
-							"Užrašyti"
+							"Užrašytas"
 						],
 						"noOrder": true,
 						"contrast": false,
