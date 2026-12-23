@@ -115,4 +115,33 @@ describe('ScreenKeyboard', () => {
 		await fireEvent.click(key('Search'));
 		expect(run).toHaveBeenCalledOnce();
 	});
+
+	it('joins letter keys through a composer while they follow each other at the caret (Hangul 2-set)', async () => {
+		// A toy composer: x after x is X; Backspace on X leaves x. Hangul's is lib/languages/hangulInput.ts.
+		const compose = {
+			add: (last: string | null, k: string) => (k !== 'x' ? null : last === 'x' ? 'X' : (last ?? '') + 'x'),
+			back: (last: string) => (last === 'X' ? 'x' : '')
+		};
+		const onchar = vi.fn();
+		render(ScreenKeyboardHarness, { rows: [['x', 'y']], compose, onchar });
+		await fireEvent.click(key('x'));
+		await fireEvent.click(key('x'));
+		expect(value()).toBe('X');
+		expect(onchar).toHaveBeenCalledTimes(2);
+		await fireEvent.click(key('Backspace'));
+		expect(value()).toBe('x');
+		await fireEvent.click(key('Backspace'));
+		expect(value()).toBe('');
+		await fireEvent.click(key('x'));
+		await fireEvent.click(key('y'));
+		await fireEvent.click(key('x'));
+		expect(value()).toBe('xyx');
+		// The caret moved away: the next x starts a new block, and Backspace deletes a whole letter.
+		field().setSelectionRange(1, 1);
+		await fireEvent.click(key('x'));
+		expect(value()).toBe('xxyx');
+		field().setSelectionRange(4, 4);
+		await fireEvent.click(key('Backspace'));
+		expect(value()).toBe('xxy');
+	});
 });

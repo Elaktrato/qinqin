@@ -20,3 +20,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Korean word forms** (#209): the Reader and the lookup take Korean particles and endings off a word (학교에서는 →
   학교, 먹었어요 → 먹다, 공부했습니다 → 공부하다), irregular verbs included, and say which endings they took off. A rule
   table of the bundled `ko-lemma` pack, not yet reviewed by native-speaker teachers.
+- **Learning Hangul, further.** The Scripts trainer adds the eleven double final consonants (값 [갑], 닭 [닥]), shows
+  in Build a syllable how a block is said when its final changes ([갑] for 값), practises the sound changes in Read
+  (음악 [으막], 한국말 [한궁말], 학교 [학꾜], 좋다 [조타]) with a short note on each rule, gives every word an English
+  and a German meaning, and gains a Write mode: draw each jamo stroke by stroke, with stroke data drawn for qinqin.
+  Not yet reviewed by a Korean teacher.
+- **On-screen Hangul keys.** Without a Korean keyboard, the keyboard button of an answer field or of search opens the
+  2-set (두벌식) layout; the jamo join into syllable blocks as a Korean input method does (ㅎ ㅏ ㄴ → 한, then ㅏ → 하나),
+  Shift gives the tense consonants and ㅒ ㅖ, and Backspace takes back one jamo.
