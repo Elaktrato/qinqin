@@ -368,7 +368,7 @@
 						"text": "Kad tik rytoj nelytų!",
 						"translation": "I do hope it doesn't rain tomorrow!",
 						"focus": "nelytų",
-						"distractors": ["nelyti", "nelyja", "nelijo"],
+						"distractors": ["nelyti", "nelyjant", "nelijo"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -452,7 +452,7 @@
 						"text": "Per radiją pranešė, kad rytoj snigs.",
 						"translation": "They said on the radio that it would snow tomorrow.",
 						"focus": "snigs",
-						"distractors": ["snigo", "snigtų", "snigti"],
+						"distractors": ["snigo", "sningant", "snigti"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
