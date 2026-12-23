@@ -5,12 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Conjugation in the table languages (contract 279)
+## Conjugation in the table languages (contract 281)
 
 - **Conjugation drill** (`conjugation/README.md` "Table languages", new fixture `conjugation/tables.json`): the drill
   `conjugation` also applies to German, Spanish, Portuguese, Russian and Lithuanian, from the studied verbs'
   `conjugation` tables; its item key `<entryId>:<family>` takes a tense as the family there (`5678:preterite`), and
   the workspace-settings key `conjugation.families` names that language's tenses, with their own defaults.
+## Lithuanian in the Reader (contract 276)
+
+- **Sources** (#206): `GET /api/library/sources` lists `lt` among Project Gutenberg's languages, and Gutenberg's
+  browse and import serve Lithuanian works to a Lithuanian workspace.
+- The suggested feeds may be Lithuanian (15min, Bernardinai.lt); the AI prompts name `lt` Lithuanian.
 
 ## Learner-test choices (contract 275)
 

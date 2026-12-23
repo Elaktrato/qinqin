@@ -1,53 +1,1184 @@
 [
 	{
-		"id": "n1-text-grammar-0001",
+		"id": "n1-text-grammar-0002",
 		"section": "grammar",
 		"type": "text-grammar",
 		"passage": {
 			"texts": [
 				{
-					"text": "最近、紙の手帳を使う人が再び増えているという。スマートフォンがあれば予定の管理は十分にできる[1]、わざわざ手で書くのはなぜだろうか。ある利用者は、書くことで頭が整理されるのだと話す。画面の上では次々に流れていく情報も、紙に書けば手元に残る。[2]、書いたものを後から読み返すことで、自分の考えの変化にも気づけるという。\n\n便利さだけを基準にすれば、紙の手帳は時代遅れに見える[3]。しかし、人がものを書くのは、記録のためだけではないのである。"
+					"text": "以下は、ある翻訳家が書いた文章である。\n\n長年使ってきた辞書の表紙が、とうとう外れてしまった。大学に入った年に買ったものだから、三十年近く手元に置いていたことになる。電子辞書もインターネットもあるのだから、もう必要ないだろう。妻にそう言われ、私も一度はうなずいた。[1]、いざ捨てようとすると、手が止まるのである。\n\nページをめくると、至るところに線が引いてある。若いころの私が引いたものだ。なぜこんな易しい単語に、と首をかしげたくなるものもあれば、今見ても意味のつかみにくい言葉もある。線の一本一本が、かつて私がどこでつまずいたのかを[2]。\n\n電子辞書にも、調べた言葉の履歴は残る。しかし、新しい言葉を調べるたびに、古いものから順に消えていく。便利な道具は、私の失敗をいつまでも覚えていて[3]。そう思うと、この古い辞書が急にいとおしくなった。\n\n結局、近所の製本店に修理を頼むことにした。費用を聞いて、妻はあきれていた。新しい辞書が二冊は買える値段だったからだ。それでも、戻ってきた辞書を開いたとき、私は少しも惜しいとは思わなかった。直してもらったのは、辞書というより、[4]。"
 				}
 			]
 		},
 		"questions": [
 			{
-				"id": "n1-text-grammar-0001-1",
+				"id": "n1-text-grammar-0002-1",
+				"stem": "[1]",
 				"choices": [
-					"にもかかわらず",
-					"ばかりか",
-					"からには",
-					"とたん"
-				],
-				"answer": 0,
-				"explanation": {
-					"en": "にもかかわらず: even though. A phone is enough, and yet people write by hand."
-				}
-			},
-			{
-				"id": "n1-text-grammar-0001-2",
-				"choices": [
+					"したがって",
 					"ところが",
-					"つまり",
-					"さらに",
-					"それなら"
-				],
-				"answer": 2,
-				"explanation": {
-					"en": "さらに adds a second benefit (reading it back later) to the first (it stays on paper)."
-				}
-			},
-			{
-				"id": "n1-text-grammar-0001-3",
-				"choices": [
-					"ことはない",
-					"かもしれない",
-					"はずがない",
-					"ものか"
+					"ちなみに",
+					"それどころか"
 				],
 				"answer": 1,
 				"explanation": {
-					"en": "かもしれない concedes a point that しかし then answers. The other three deny it, which clashes with しかし."
+					"en": "The writer agreed to throw it away, but then could not: ところが marks a turn against what was expected. したがって (therefore) gives a consequence, それどころか (far from it; what is more) introduces something that goes well beyond what was just said, and ちなみに adds a side remark.",
+					"ja": "一度は捨てることに納得したのに、いざとなると捨てられないという、予想に反する展開なので「ところが」が入る。「したがって」は当然の結果、「それどころか」は前の内容を超える事柄、「ちなみに」は補足を導く。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0002-2",
+				"stem": "[2]",
+				"choices": [
+					"教えてくれるのだ",
+					"教えてもらうのだ",
+					"教わったのだ",
+					"教えてやるのだ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The lines (線の一本一本が) are the subject and the writer benefits, so くれる is right. やる would have the writer's side do the favour, and もらう and 教わる would make the lines the ones being taught.",
+					"ja": "主語は「線の一本一本」で、恩恵を受けるのは筆者なので、「教えてくれる」が正しい。「教えてやる」では恩恵の向きが逆になる。「教えてもらう」「教わる」では、線のほうが教えられる側になってしまう。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0002-3",
+				"stem": "[3]",
+				"choices": [
+					"やるほかはない",
+					"しまわないとも限らない",
+					"もらうわけにはいかない",
+					"くれるわけではない"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The tool (便利な道具は) does not do the writer the favour of remembering, as the history disappears: 覚えていてくれるわけではない. もらう does not fit with the tool as the subject, やるほかはない (has no choice but to) would give the tool a will of its own, and しまわないとも限らない (might end up doing) contradicts the vanishing history.",
+					"ja": "履歴は消えていくので、道具は筆者のために失敗を覚えてはくれない、という意味になる。主語は「便利な道具」なので「もらう」は合わず、「やるほかはない」では道具の意志になってしまう。「しまわないとも限らない」は、覚えている可能性を述べることになり、履歴が消えるという内容と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0002-4",
+				"stem": "[4]",
+				"choices": [
+					"妻と過ごしてきた年月だったのかもしれない",
+					"便利な道具に頼りすぎる生活だったのかもしれない",
+					"私が言葉と格闘してきた時間だったのかもしれない",
+					"翻訳という仕事への自信だったのかもしれない"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The dictionary matters because its lines record where the writer struggled with words, so what was repaired is that time. The years with the wife, confidence in the work of translating and a life too dependent on tools are not what the text says the dictionary holds.",
+					"ja": "線の一本一本は、筆者が言葉につまずいた跡である。だから直したのは、言葉と格闘してきた時間だと言える。妻との年月、仕事への自信、便利な道具に頼る生活は、この辞書に残っているものとして述べられていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、あるエッセイストが書いた文章である。\n\n子どものころ、近所の銭湯の番台（注）には、いつも同じおばあさんが座っていた。愛想のよい人ではなかった。客が来ても、聞こえるか聞こえないかの声で「はい」と言うだけである。[1]、気にする客は一人もいないようだった。\n\nある晩、父と銭湯に行くと、おばあさんが珍しく自分から口を開いた。「角の山田さん、三日見えないね」。それを聞いた父は、湯にも入らずに山田さんの家へ走った。一人で暮らしていた山田さんは、高い熱を出して動けなくなっていたところを、父に[2]。\n\nおばあさんは、客の顔も、来る時刻も、連れ立って来る相手も、残らず知っていたのだろう。それでいて、本人に向かって「昨日はどうしたの」などと尋ねることは決してなかった。だとすれば、あの無愛想は、[3]。人が裸になる場所を預かる者として、見ていることを相手に感じさせまいとしていたのだ。\n\n数年前にその銭湯は改装され、番台は券売機に替わった。誰とも顔を合わせずに済むのだから、確かに気は楽である。だが、券売機は、三日続けて来ない客がいても、誰かにそれを[4]。湯につかりながら、今この町で、来ない人に気づくのはいったい誰なのだろうと、私は考えていた。\n\n（注）番台：銭湯の入り口にある、料金を受け取り、脱衣所を見守る人が座る高い台"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0003-1",
+				"stem": "[1]",
+				"choices": [
+					"そのうえ",
+					"それでも",
+					"そのため",
+					"すなわち"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "One would expect customers to mind such an unfriendly woman, but none did, so それでも (even so) is right. そのため (for that reason) would make her unfriendliness the cause of their not minding, そのうえ (on top of that) adds a further point in the same direction, and すなわち (that is) says the same thing in other words.",
+					"ja": "愛想がなければ客は気にしそうなものだが、実際には誰も気にしていなかった、という流れなので、「それでも」が入る。「そのため」では、愛想がないことが、気にしない原因になってしまう。「そのうえ」は同じ方向の事柄を付け加える言葉、「すなわち」は前の内容を言い換える言葉で、予想に反する内容にはつながらない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0003-2",
+				"stem": "[2]",
+				"choices": [
+					"助けられたのだった",
+					"助けさせたのだった",
+					"助けてくれたのだった",
+					"助けてやったのだった"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is 山田さん and the helper is marked with に (父に), so the passive 助けられた is right. 助けてくれた and 助けてやった would make 山田さん the one who helped, and 助けさせた would mean that 山田さん made the father help.",
+					"ja": "主語は「山田さん」で、助けた人が「父に」で示されているため、受け身の「助けられた」が正しい。「助けてくれた」「助けてやった」では、山田さんが助けた側になってしまう。「助けさせた」は、山田さんが父に命じて助けさせたという意味になり、動けなくなっていたという状況に合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0003-3",
+				"stem": "[3]",
+				"choices": [
+					"客に嫌われていたからにほかならない",
+					"客の顔を覚えられなかったからだろう",
+					"客が減って困っていたからかもしれない",
+					"客に関心がなかったからではあるまい"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "She knew all about her customers but did not show it, and the next sentence explains that she did not want them to feel watched. So her manner did not come from a lack of interest. Not being able to remember faces contradicts 客の顔も…残らず知っていた, no customer minded her manner, so she was not disliked, and falling numbers are not mentioned.",
+					"ja": "おばあさんは客のことを残らず知っていながら、それを口にしなかった。次の文でも、見ていることを感じさせまいとしていたと説明しているので、無愛想は関心のなさから来たものではないと言える。顔を覚えられなかったというのは「残らず知っていた」と矛盾する。無愛想を気にする客はいなかったので、嫌われていたとも言えない。客が減っていたことは述べられていない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0003-4",
+				"stem": "[4]",
+				"choices": [
+					"知らせるに越したことはない",
+					"知らせないとも限らない",
+					"知らせてはくれない",
+					"知らせずにはおかない"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "だが contrasts the ease of the machine with what has been lost: it does not tell anyone that a customer has stopped coming. 知らせずにはおかない (is bound to tell) and 知らせないとも限らない (might tell) credit the machine with what the old woman did, and then the question in the last sentence would make no sense. に越したことはない (it would be best to) gives advice.",
+					"ja": "「だが」の後なので、気楽になった一方で失われたものが述べられる。券売機は、おばあさんのように、来ない客がいることを誰かに教えてはくれないのである。「知らせずにはおかない」は必ず知らせること、「知らせないとも限らない」は知らせるかもしれないことを表し、来ない人に気づくのは誰なのかという最後の問いにつながらない。「知らせるに越したことはない」は、知らせるほうがよいという意味で、券売機の説明にならない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある会社員が書いた文章である。\n\n急な雨に降られ、たまたま目に入った喫茶店に駆け込んだ。ところが、閉店の時刻になっても雨はいっこうにやまない。覚悟を決めて外へ出ようとすると、店主が奥から傘を一本持ってきて、「必ず返しに来てくださいね」と念を押した。見れば、どこにでも売っているビニール傘である。\n\n少し意外だった。こういうとき、たいていの人は「返さなくていいですよ」と言って[1]。相手に気を遣わせまいとする、ありがたい心遣いだ。[2]、そう言われて受け取った傘が、誰にもらったのかもわからないまま、わが家の玄関に何本もたまっているのも事実である。\n\n一週間後、私は傘を返すためだけに電車を途中で降りた。コーヒーを頼み、先日の礼を言うと、店主は「そろそろ来るころだと思っていました」と笑った。以来、その店には月に二、三度は足を運んでいる。返さなくてもいい傘だったら、[3]。\n\n人から何かを借りたままでいるのは、落ち着かないものだ。だが、その落ち着かなさがあるからこそ、人はもう一度会いに行く。「返しに来て」という店主の一言は、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0004-1",
+				"stem": "[1]",
+				"choices": [
+					"もらうものだ",
+					"くれるものだ",
+					"くれないものだ",
+					"やるものだ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "たいていの人 is the subject and people like the writer receive the kindness, so くれる is right, and ものだ states how things usually are. もらう would make the lender the receiver, やる would look at it from the giver's side, and くれない would clash with ありがたい心遣いだ right after it.",
+					"ja": "主語は「たいていの人」で、親切を受けるのは筆者の側なので、「くれるものだ」が入る。「ものだ」は、一般にそうであることを表す。「もらうものだ」では、貸す側が恩恵を受けることになる。「やるものだ」は与える側からの言い方で、視点が合わない。「くれないものだ」では、直後の「ありがたい心遣いだ」とつながらない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0004-2",
+				"stem": "[2]",
+				"choices": [
+					"とはいえ",
+					"だからこそ",
+					"つまり",
+					"そのうえ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer calls the words a kind thought, but then admits that such umbrellas only pile up: とはいえ (even so) goes with 〜のも事実である to set a reservation against the praise. そのうえ would add another good point, つまり would restate it, and だからこそ (for that very reason) would make the pile of umbrellas a result to be stressed.",
+					"ja": "ありがたい心遣いだと認めたうえで、もらった傘がたまっているという、好ましくない面を付け加えている。前の内容を認めながら反対の面を述べる「とはいえ」が合い、「〜のも事実である」とも呼応する。「そのうえ」は同じ方向の事柄を加える場合、「つまり」は言い換える場合に使う。「だからこそ」は、前の事柄をまさにその理由として強調する言い方で、評価が変わるこの流れに合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0004-3",
+				"stem": "[3]",
+				"choices": [
+					"店主に礼を言わずには帰れなかったに違いない",
+					"何度でも借りに行っていたに違いない",
+					"二度と訪ねることはなかったに違いない",
+					"もっと早く返しに行っていたに違いない"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer became a regular because the umbrella had to be returned; without that duty there would have been no second visit. An umbrella that need not be returned would not have been returned sooner, thanking the owner does not depend on it, and going back again and again to borrow runs against the idea that the duty to return is what brought the writer back.",
+					"ja": "傘を返しに行ったことがきっかけで、店に通うようになった。返す必要がなければ、「二度と訪ねることはなかった」はずである。返さなくてもいい傘なら、「もっと早く返しに行っていた」とは言えない。「店主に礼を言わずには帰れなかった」かどうかは、返す必要の有無とは関係がない。「何度でも借りに行っていた」では、返す約束が再び足を運ばせたという話の流れに合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0004-4",
+				"stem": "[4]",
+				"choices": [
+					"傘をなくされたくないという気持ちの表れだったのだろう",
+					"借りた側の負担を軽くするための配慮だったのだろう",
+					"物を大切に使うよう促す忠告だったのだろう",
+					"また会うための約束を手渡してくれるものだったのだろう"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The paragraph says that being in someone's debt makes one go and see them again, so the owner's words were a promise to meet once more. The umbrella is a cheap one, so fear of losing it is not the point. Lightening the burden is what 返さなくていい does, not 返しに来て, and care for things is not discussed.",
+					"ja": "借りたままの落ち着かなさが人をもう一度会いに行かせる、という前の文を受けて、店主の言葉を「また会うための約束」だとまとめている。どこにでも売っている傘なので、「なくされたくない」という気持ちは話の中心にならない。「借りた側の負担を軽くする」のは「返さなくていい」という言葉のほうである。「物を大切に使う」ことについては述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、あるエッセイストが書いた文章である。\n\n十九の夏、初めて一人で旅に出た。行き先は、日本海に面した小さな港町である。失敗したくない一心で、私は乗る列車の時刻から昼食をとる店に至るまで、分刻みの予定表を作り上げた。だが、その予定表は、初日の昼前にはもう役に立たなくなっていた。\n\n列車を一本乗り間違えたのである。慌てて降りたのは売店もない無人駅で、[1]、次の列車までは二時間以上もあった。予定表をにらんで何度も計算し直したが、その日に訪ねるはずだった場所のほとんどは、もう[2]。私は待合室の硬いいすに座り込み、情けない気持ちで時計ばかり見ていた。\n\nそこへ、掃除に来たという年配の女性が声をかけて[3]。事情を話すと、慰めるでもなく、「じゃあ、暇なんだね」と笑い、近くの川へ案内してくれた。土地の子どもしか泳がないという浅瀬で、私は靴を脱ぎ、次の列車の時刻が近づくまで、ずっと足を水に浸していた。\n\n今、あの旅について鮮やかに思い出せるのは、その川の冷たさくらいのものである。翌日からは予定どおりに名所を巡ったはずなのだが、写真を見返しても、どこで何を感じたのか、はっきりしない。予定表は、失敗を防ぐために作ったものだった。しかし、あの紙が本当に防いでいたのは、失敗というより、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0005-1",
+				"stem": "[1]",
+				"choices": [
+					"すなわち",
+					"それでも",
+					"さもなければ",
+					"しかも"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The station has no shop, and on top of that the wait is over two hours: しかも adds a second, worse fact. それでも (even so) needs a contrast, すなわち (that is) restates the same thing in other words, and さもなければ (or else) says what happens if a condition is not met.",
+					"ja": "売店もない駅だったうえに、次の列車まで二時間以上あるという、困ったことが重なる場面なので、「しかも」が入る。「それでも」は前の内容から予想されることに反する事柄を、「すなわち」は前の内容の言い換えを、「さもなければ」はそうしない場合の結果を導くので、いずれも合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0005-2",
+				"stem": "[2]",
+				"choices": [
+					"回るまでもなかった",
+					"回らずに済んだ",
+					"回れそうになかった",
+					"回りかねなかった"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Having lost more than two hours, the writer sees that most of the places can no longer be visited: 回れそうになかった. 回らずに済んだ (got by without having to) sounds relieved, 回るまでもなかった means there was no need to go, and 回りかねなかった means there was a danger of ending up going. None of these matches the writer's misery.",
+					"ja": "二時間以上を失い、予定していた場所を訪ねるのは無理だとわかった場面なので、「回れそうになかった」が入る。「回らずに済んだ」は回らなくてよかったという安心、「回るまでもなかった」は回る必要がないこと、「回りかねなかった」は回ってしまうおそれがあったことを表し、後の「情けない気持ち」と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0005-3",
+				"stem": "[3]",
+				"choices": [
+					"きた",
+					"みた",
+					"おいた",
+					"いった"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The action comes towards the writer, who is sitting in the waiting room: 声をかけてきた. いった would have her speak and then go away, but she stays and talks. みた (tried speaking) and おいた (spoke in advance) describe the act from the woman's side, while the scene is told from where the writer sits.",
+					"ja": "待合室にいる筆者に向かって女性が働きかける場面なので、「声をかけてきた」となる。「いった」では声をかけて立ち去ったことになり、その後の会話につながらない。「みた」は試しにすること、「おいた」は前もってすることを表し、どちらも女性の側から見た言い方になるので、筆者の目で語っている流れに合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0005-4",
+				"stem": "[4]",
+				"choices": [
+					"旅の思い出を写真だけに頼ることだったのかもしれない",
+					"予定になかったものと出会うことだったのかもしれない",
+					"見知らぬ人に迷惑をかけることだったのかもしれない",
+					"楽しみにしていた名所を見逃すことだったのかもしれない"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The only vivid memory is of the river, found when the plan had collapsed, while the days that went to plan are a blur. So what the plan kept away was the unplanned encounter. Troubling strangers is never raised, missing the sights is just the kind of failure the plan was meant to prevent, so it cannot stand in contrast to 失敗, and relying on photographs is what happened on the days that followed the plan.",
+					"ja": "鮮やかに残っているのは予定が崩れたときに出会った川の記憶で、予定どおりの日のことははっきりしない。つまり、予定表が遠ざけていたのは、予定外の出会いだったと言える。人に迷惑をかけることは話題になっていない。名所を見逃すことは、予定表で防ごうとした失敗そのものなので、「失敗というより」の後には来ない。写真を見返してもはっきりしないのは予定どおりに過ごした日のことで、予定表が防いだものではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある編集者が書いた文章である。\n\n暮れが近づくたびに、もう年賀状はやめようかと考える。宛名も文面も印刷で済ませるようになって久しい。空いた隅に一言だけ手で書き添えるのだが、その一言がなかなか出てこないのだ。[1]、学生時代の友人の松井に書く言葉だけは、二十年前から決まっている。「今年こそ会いましょう」。松井からも、判で押したように同じ一言が届く。\n\nそれでいて、私たちはこの二十年、一度も会っていない。どちらも本気で日取りを決める気などないことは、お互いに[2]。守るつもりのない約束を年に一度交わすのは、考えてみれば不誠実な話である。去年の暮れ、私はその一言を書かずに出した。\n\n正月休みの最後の日に、電話が鳴った。松井だった。「何かあったのか」と言う。いつもの言葉がないので、病気でもしたのではないかと[3]。二十年ぶりに聞く声は少しかすれていたが、話し始めると、すぐに昔の調子に戻り、気づけば一時間がたっていた。\n\nあの一言は、会うための約束などではなかったのだ。変わりなくやっている、という知らせを、私たちは約束の形を借りて送り合っていたのである。空いた隅を前に悩む時間は、今年もやって来るだろう。だが、松井に出す一枚には、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0006-1",
+				"stem": "[1]",
+				"choices": [
+					"したがって",
+					"しかも",
+					"もっとも",
+					"要するに"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer can seldom think of a handwritten line; the one for 松井 is an exception. もっとも adds a reservation to what was just said. したがって (therefore) gives a result, しかも (moreover) adds something in the same direction, and 要するに (in short) sums up; none introduces an exception.",
+					"ja": "手書きの一言はなかなか出てこないが、松井に書く言葉だけは決まっているという例外を付け加えているので、「もっとも」が入る。「したがって」は当然の結果を、「しかも」は同じ方向の内容を加えることを、「要するに」はまとめを表し、いずれも例外を示すことにならない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0006-2",
+				"stem": "[2]",
+				"choices": [
+					"わかっていたのだと思う",
+					"わからずじまいだったのだと思う",
+					"わかってもらいたかったのだと思う",
+					"わかりようがなかったのだと思う"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Neither tried to meet in twenty years, and the next sentence calls it 守るつもりのない約束, so both knew it was not meant seriously. わかってもらいたかった would be a wish to be understood, わからずじまい never having found out, and わかりようがなかった having had no way to know; in the last two cases the writer could hardly call the exchange insincere.",
+					"ja": "二十年間一度も会おうとせず、次の文で「守るつもりのない約束」と言っているので、二人とも本気でないことを知っていたことになる。「わかってもらいたかった」では、相手に理解を求めていたことになる。「わからずじまい」は最後まで知らなかったこと、「わかりようがなかった」は知る方法がなかったことを表し、不誠実な話だという反省につながらない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0006-3",
+				"stem": "[3]",
+				"choices": [
+					"心配してやったらしい",
+					"心配させてくれたらしい",
+					"心配してもらったらしい",
+					"心配してくれたらしい"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "松井 is the one who worried, and it was the writer he worried about, so くれる fits. やる would be a favour done by the writer's side for someone else. The sentence is still about what 松井 did, so もらう would make 松井 the one who was worried about, and 心配させてくれた would mean that he let the writer worry.",
+					"ja": "心配したのは松井で、心配されたのは筆者なので、筆者に向けられた行為を表す「くれる」が合う。「やる」は、筆者の側からほかの人へ向けられた行為を表す。この文は前の文に続いて松井のことを述べているので、「もらう」では、松井のほうが心配されたことになる。「心配させてくれた」では、筆者が心配することを松井が許したという意味になってしまう。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0006-4",
+				"stem": "[4]",
+				"choices": [
+					"言葉を選び直し、別の挨拶を書くつもりだ",
+					"迷わず、いつもの言葉を書くつもりだ",
+					"約束どおり、会う日取りを書くつもりだ",
+					"思い切って、何も書かずに出すつもりだ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer now sees the yearly line as a sign that all is well, so it will be written again; だが contrasts this with the trouble over the other cards. Fixing a date takes the line as a real promise, which the writer has just denied. Writing nothing is what made 松井 worry, and searching for other words ignores what the familiar line does.",
+					"ja": "いつもの一言は、変わりなくやっているという知らせだったと気づいたのだから、また同じ言葉を書くという結びになる。「だが」は、ほかの年賀状では言葉に悩むこととの対比である。日取りを書くのでは、会うための約束ではなかったという気づきに反する。何も書かなければ、また心配をかける。別の挨拶に変えることは、いつもの言葉が果たしていた役目を無視することになる。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、雑誌に載ったエッセイである。\n\n祖父が腰を痛めて入院し、その間、私が畑を預かることになった。家族の食べる分を作るだけの小さな畑である。久しぶりに足を踏み入れて、まず目についたのは、うね（注）が曲がっていることだった。どのうねも、真ん中のあたりで川のようにゆるく蛇行している。年を取って、まっすぐに土を盛ることも[1]。そう思うと、少し胸が痛んだ。\n\n種をまく前に、私はすべてのうねを作り直した。端から端までひもを張り、それに沿って土を寄せていく。二日がかりの作業だったが、定規で引いたような列が並ぶと、我ながら見事な出来栄えだった。退院したら祖父に[2]つもりで、写真まで撮っておいた。\n\nところが、梅雨に入って最初の大雨が降った翌朝、畑は半分が水につかっていた。[3]。水は、私の作ったまっすぐなうねにせき止められ、行き場を失っていたのだ。祖父のうねは、目ではわからないほどのわずかな傾きに沿って、水を外へ逃がすように曲げられていたのである。\n\n病室でそのことを打ち明けると、祖父は怒りもせず、「おれも最初の年にやった」と笑った。六十年前、祖父もやはりまっすぐなうねを自慢に思い、水につかった畑の前で立ち尽くしたのだという。私が年のせいだと思い込んでいたあの曲線は、[4]。\n\n（注）うね：作物を植えるために、畑の土を細長く盛り上げた所"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0007-1",
+				"stem": "[1]",
+				"choices": [
+					"できなくなったのだろう",
+					"できなくてもかまわない",
+					"できないはずがない",
+					"できなかったわけではない"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer sees the crooked ridges, puts them down to age and feels a pang: できなくなったのだろう, a guess that something once possible no longer is. できないはずがない (there is no way he can't) and できなかったわけではない (it is not that he couldn't) say that he could do it, which would not hurt, and できなくてもかまわない (it doesn't matter if he can't) does not fit 胸が痛んだ either.",
+					"ja": "曲がったうねを見て、年を取ったせいだと推測し、胸を痛めている場面なので、以前はできたことが今はできないと推し量る「できなくなったのだろう」が入る。「できないはずがない」は「できる」、「できなかったわけではない」は「できた」と述べることになり、どちらも胸が痛む理由にならない。「できなくてもかまわない」は問題にしない態度を表し、「胸が痛んだ」と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0007-2",
+				"stem": "[2]",
+				"choices": [
+					"感心させられる",
+					"感心してもらう",
+					"感心してくれる",
+					"感心してあげる"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer (私) hopes to have the grandfather admire the ridges: 祖父に感心してもらう. With くれる the grandfather would have to be the subject (祖父が), and it does not go with the writer's own intention, つもり. あげる would make the writer the one who admires, and 感心させられる would mean that the writer is impressed by the grandfather.",
+					"ja": "「つもり」の主語は「私」で、「祖父に」に続くので、祖父に見て褒めてほしいという意味の「感心してもらう」が入る。「感心してくれる」は「祖父が」を主語にする言い方で、「私」の意図を表す「つもり」とは合わない。「感心してあげる」では「私」が感心することになり、「感心させられる」では「私」が祖父の行いに感心することになる。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0007-3",
+				"stem": "[3]",
+				"choices": [
+					"それならそれでよい",
+					"それはさておくとしよう",
+					"それに越したことはない",
+					"それもそのはずである"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The next sentence explains why the field was flooded: the straight ridges held the water back. それもそのはずである (and no wonder) leads into such an explanation. それに越したことはない is nothing could be better, それならそれでよい is that is fine too, and それはさておくとしよう (let us leave that aside) would drop the subject, which the text goes on to discuss.",
+					"ja": "すぐ後で、水がまっすぐなうねにせき止められたという、畑が水につかった理由が説明されている。当然の結果だと述べて理由の説明につなげる「それもそのはずである」が入る。「それに越したことはない」はそれが最もよいこと、「それならそれでよい」はそうなっても構わないことを表し、水につかった畑には合わない。「それはさておくとしよう」は話題を変える言い方だが、後もこの話が続いている。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0007-4",
+				"stem": "[4]",
+				"choices": [
+					"私の失敗を見越して作られたものだったのである",
+					"まっすぐなうねに飽きて試したものだったのである",
+					"若い日の失敗から生まれたものだったのである",
+					"体への負担を減らすためのものだったのである"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The grandfather had made straight ridges in his first year, seen the field flooded and learned from it, so the curve is what came out of that failure and not a sign of age. He did not foresee the writer's mistake. The curve was for draining water, not for sparing his body, and he gave up straight ridges because of the flood, not because he was tired of them.",
+					"ja": "祖父も最初の年にまっすぐなうねを作り、畑を水につからせた。その経験から曲がったうねが生まれたのであり、年のせいではなかったとまとめるのが、文章の流れに合う。「私」の失敗を予想していたという話はない。曲げたのは水を逃がすためで、体の負担を減らすためではない。まっすぐなうねをやめたのも、飽きたからではなく、失敗したからである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある編集者が書いた文章である。\n\n電車の中でなら、本が読める。休みの日に家で開くと十ページも進まないうちに眠くなるくせに、片道二十五分の通勤電車では、面白いように読み進められるのである。[1]、去年の春に職場の近くへ引っ越したときは、少し困ったことになった。歩いて通えるようになった代わりに、本を読む場所を失ってしまったのだ。\n\n浮いた時間を読書に充てればよい。初めはそう考えた。ところが、机に向かって本を開いても、いっこうに身が入らない。いつまででも読んでいられると思うと、かえって、今読まなくてもいいような気がしてくる。そこで気がついた。電車の中の私は、暇だったから読んでいたのではない。次の駅までにこの章を終えたい。降りる前に犯人の見当だけでもつけておきたい。そうやって、終わりに[2]読んでいたのだ。\n\nとはいえ、本を読むためだけに毎日電車に[3]。考えた末に、朝、会社の手前の喫茶店に寄り、二十五分だけ読んで席を立つことにした。続きがどんなに気になっても、時間が来たら本を閉じる。すると、仕事の合間にも物語の先が気にかかり、翌朝が待ち遠しくなった。\n\n読書にはまとまった時間が必要だと言われる。だが、私に必要だったのは、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0008-1",
+				"stem": "[1]",
+				"choices": [
+					"にもかかわらず",
+					"それだけに",
+					"さもなければ",
+					"それにしても"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "それだけに: for that very reason, all the more. Because the train was where the writer could read, losing the commute was a problem. それにしても (even so) sets the previous point aside, にもかかわらず (in spite of that) needs a result one would not expect, and さもなければ (otherwise) needs a condition; being troubled by the loss follows naturally from what was said.",
+					"ja": "「それだけに」は、前に述べた事情があるからこそ、いっそう、という意味。電車の中でなら本が読めたからこそ、電車に乗らなくなって困ったのである。「それにしても」は、前の事柄を一応認めて話を転じる語、「にもかかわらず」は予想に反する結果を導く語で、困ったことは予想どおりの結果なので合わない。「さもなければ」は「そうでなければ」という意味で、条件となる内容が前にない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0008-2",
+				"stem": "[2]",
+				"choices": [
+					"追い立てられるように",
+					"追い立てるように",
+					"追い立ててやるように",
+					"追い立てさせるように"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The end of the ride presses on the writer, so the passive with に is needed: 終わりに追い立てられるように, as if driven on by the end. 追い立てるように and 追い立ててやるように make the writer the one who drives something on, and 追い立てさせるように would have the writer make someone else do the driving.",
+					"ja": "次の駅や降りる時刻という「終わり」が筆者をせかすので、受け身を使って「終わりに追い立てられるように」となる。「追い立てるように」「追い立ててやるように」では、筆者のほうが何かを追い立てることになる。「追い立てさせるように」では、筆者が誰かに命じて追い立てさせる意味になり、時間に迫られて読んでいたという内容に合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0008-3",
+				"stem": "[3]",
+				"choices": [
+					"乗るよりほかはない",
+					"乗るに越したことはない",
+					"乗るに違いない",
+					"乗るわけにもいかない"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "とはいえ turns away from the idea that the train is needed: one cannot very well ride it daily just to read, so the writer found the café. 乗るよりほかはない (there is no choice but to ride) and 乗るに越したことはない (it is best to ride) would both lead to riding, not to another solution, and 乗るに違いない (must surely ride) is a guess about something the writer decides.",
+					"ja": "「とはいえ」の後なので、電車が読書に向いているとわかっても、そのためだけに乗ることはできない、という内容になる。だから喫茶店という別の方法を考えたのである。「乗るよりほかはない」「乗るに越したことはない」では、電車に乗るという結論になり、後の内容につながらない。「乗るに違いない」は推量で、自分で決める行動には合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0008-4",
+				"stem": "[4]",
+				"choices": [
+					"誰にも邪魔されない静けさだったようだ",
+					"続きが気になるような本だったようだ",
+					"終わりの決まった短い時間だったようだ",
+					"早起きをする習慣だったようだ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "At home, with no end in sight, the writer could not read; on the train and in the café, with twenty-five minutes, reading went well. So what was needed was a short time with a fixed end, in contrast to まとまった時間. Quiet is not mentioned as the difference, wanting to read on is a result of stopping on time, and the morning is simply when the café visit takes place.",
+					"ja": "いつまでも読める家では身が入らず、二十五分と決まった電車や喫茶店では読めた。だから、「まとまった時間」と対比されるのは「終わりの決まった短い時間」である。静けさの違いについては述べていない。続きが気になるのは、時間が来たら閉じるようにした結果であって、本の選び方の話ではない。朝は喫茶店に寄る時間帯にすぎず、早起きが読書に必要だとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、新聞の投稿欄に載った文章である。\n\n豆を煮ていた鍋を焦がした。電話に出るため、ほんの少し台所を離れただけのつもりだった。だが、戻ってみると、部屋には煙が立ち込め、底の豆は炭のようになっている。[1]、時計を見れば、話し始めてから四十分もたっていたのである。\n\n電話は妹からだった。庭の柿が今年はたくさん実をつけたとか、膝が痛むとか、とりとめのない話が続いた。「そうそう、お父さんの家、売ることにしたから」。妹がそう言ったのは、そろそろ切ろうかと言い合った後である。昔から、大事なことほど[2]話す人なのだ。相談ではなく、報告だった。私は「そう」とだけ答えた。\n\n焦げた鍋は、水につけても、重曹（注）を入れて煮ても、元には戻らなかった。夫は、買い替えればいいと言う。確かに安物で、惜しむ[3]。けれども、底に残った黒い輪を見ると、あの日の妹の声がよみがえってくる。平気そうに話しながら、一度だけ、言葉が途切れたことも。あのとき私は、どうして何も聞かなかったのだろう。\n\n鍋は今も使っている。豆を煮る間、もう台所を離れることはない。その代わり、火のそばに椅子を置き、電話を手に取る。そして、豆が柔らかくなるまで、[4]。\n\n（注）重曹：料理や掃除に使う白い粉"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0009-1",
+				"stem": "[1]",
+				"choices": [
+					"それもそのはず",
+					"それはさておき",
+					"それとは裏腹に",
+					"それにもかかわらず"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The forty minutes explain why the beans were burnt black, so それもそのはず (and no wonder) fits. それはさておき (leaving that aside) changes the subject, while それにもかかわらず (in spite of that) and それとは裏腹に (contrary to that) set up a contrast, but a long absence and a burnt pot go together.",
+					"ja": "四十分もたっていたことは、豆が炭のようになっていた理由に当たるので、当然だと納得する「それもそのはず」が入る。「それはさておき」は話題を変えるとき、「それにもかかわらず」「それとは裏腹に」は前の内容と対立することを述べるときに使うが、長く離れていたことと鍋が焦げたことは対立しない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0009-2",
+				"stem": "[2]",
+				"choices": [
+					"もったいをつけて",
+					"何度も念を押して",
+					"ついでのように",
+					"真っ先に"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sister brought up the house with a light そうそう, just when the call was about to end, so she tells important things ついでのように, as if in passing. 真っ先に (first of all) contradicts the order of the call, もったいをつけて is making a show of how important something is, and she said it once, not 何度も念を押して (making sure again and again).",
+					"ja": "妹は、電話を切ろうかというときになって、「そうそう」と軽い調子で家のことを言い出した。大事なことを「ついでのように」話すのである。「真っ先に」は、最後に話したことと合わない。「もったいをつけて」は、わざと重大そうに見せる様子で、軽い調子と反対である。一度言っただけなので、「何度も念を押して」も合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0009-3",
+				"stem": "[3]",
+				"choices": [
+					"よりほかはない",
+					"ほどのものではない",
+					"のも無理はない",
+					"だけのことはある"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "確かに admits the husband's point: the pot was cheap and not worth regretting (惜しむほどのものではない), and けれども then turns against it. 惜しむだけのことはある (well worth regretting), 惜しむよりほかはない (nothing to do but regret it) and 惜しむのも無理はない (small wonder one regrets it) all speak for being sorry about the pot, which does not follow from 安物 and leaves nothing for けれども to turn against.",
+					"ja": "「確かに」で、買い替えればいいという夫の言葉を認めているので、安物だから惜しむほどの価値はない、という意味になる。それを「けれども」で受けて、捨てられない理由を述べている。「だけのことはある」「よりほかはない」「のも無理はない」では、惜しむのが当然だという内容になり、「安物で」とも「けれども」とも合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0009-4",
+				"stem": "[4]",
+				"choices": [
+					"二度と焦がすまいと、火だけを見つめるのである",
+					"妹から電話が来ないことを、そっと願うのである",
+					"夫に教わりながら、豆の煮方を覚えるのである",
+					"今度は私のほうから尋ねて、妹の話を聞くのである"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer regrets not having asked anything that day. Now the phone is picked up beside the stove, so it is the writer who calls and listens to the sister. Hoping that she does not ring goes against that regret, learning how to cook beans from the husband has no basis in the text, and someone who has picked up the phone is not just staring at the flame.",
+					"ja": "筆者は、あの日妹に何も聞かなかったことを悔やんでいる。火のそばで電話を手に取るのだから、自分からかけて妹の話を聞く、という結びになる。電話が来ないことを願うのは、悔やむ気持ちと合わない。夫に煮方を教わるという話はどこにもない。電話を手にしている以上、火だけを見つめているのでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、古い団地に住む人が書いた文章である。\n\n四階建ての団地の四階に住んでいる。エレベーターはない。越してきたころは、買い物袋を提げて帰るたびに、階段が恨めしかった。踊り場に至っては、上りもしなければ下りもしない、無駄な空間[1]。\n\nある夕方、三階の手前の踊り場で、三階に住む老婦人が窓の外を眺めていた。「ここから川が見えるのよ」と言う。なるほど、屋根と屋根の間に、水面が細く光っている。二年も上り下りしていながら、私は少しも気づかなかった。毎日ご覧になるんですかと尋ねると、彼女は声を潜めた。「本当はね、膝が痛むから休んでいるだけ。でも、ただ立っていると、年寄りが困っているみたいでしょう」。川は、[2]足を止めるための口実だったのである。\n\n考えてみれば、踊り場は、とどまるための場所ではない。何もせずに立っている人は、周りから、どうかしたのかと[3]。だが、窓が一つあれば、休んでいる人は、景色を眺めている人になれる。\n\nそれからは、私も同じ窓の前で荷物を下ろすようになった。老婦人と一緒になることもある。そんなとき、私たちは膝のことにも息切れのことにも触れず、今日は水が多いですね、などと言い合う。設計した人は、階段の向きを変えるためにここを作ったのだろう。けれども、私たちにとって、ここは[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0010-1",
+				"stem": "[1]",
+				"choices": [
+					"とは言い切れなかった",
+					"のはずがなかった",
+					"であってほしかった",
+					"にしか見えなかった"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer resented the stairs, and 踊り場に至っては adds the landing as the worst case, so it looked like nothing but wasted space: にしか見えなかった. とは言い切れなかった (could not say for sure that it was) and のはずがなかった (could not possibly be) would defend the landing, and であってほしかった (wanted it to be) makes it a wish.",
+					"ja": "階段を恨めしく思っていた筆者が、「踊り場に至っては」と、さらに不満な例を挙げているので、「無駄な空間にしか見えなかった」となる。「とは言い切れなかった」「のはずがなかった」では、踊り場の価値を認めることになり、不満を述べる流れに合わない。「であってほしかった」では、無駄であることを望んでいたことになる。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0010-2",
+				"stem": "[2]",
+				"choices": [
+					"とかく",
+					"いわば",
+					"あいにく",
+					"せめて"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "いわば (so to speak) introduces a fitting way of putting it: the river was, as it were, an excuse for stopping. あいにく is unfortunately, せめて at least (a minimum one hopes for), and とかく is used of what tends to happen; none of them leads into such a rewording.",
+					"ja": "老婦人の話を受けて、川を「口実」という言葉で言い表しているので、たとえて言えばという意味の「いわば」が合う。「あいにく」は都合の悪いことに、「せめて」は少なくともそれだけはという願い、「とかく」はそうなりがちなことを表し、言い表し方を示すことはできない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0010-3",
+				"stem": "[3]",
+				"choices": [
+					"思われかねない",
+					"思われるはずもない",
+					"思うまでもない",
+					"思わずにはいられない"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "周りから (by those around) calls for a passive: the person standing there may well be thought to have some trouble (思われかねない). This is what the old lady worried about. 思うまでもない (no need to think) and 思わずにはいられない (cannot help thinking) are not passive and do not follow 周りから, and 思われるはずもない (could not be thought) contradicts her worry.",
+					"ja": "「周りから」とあるので、受け身の形が必要である。周りの人に心配されるおそれがあるという意味で、「思われかねない」が合う。「困っているみたいでしょう」という老婦人の言葉とも合う。受け身でない「思うまでもない」「思わずにはいられない」は、「周りから」に続かない。「思われるはずもない」は、老婦人の心配と矛盾する。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0010-4",
+				"stem": "[4]",
+				"choices": [
+					"川を眺めるためだけに、わざわざ通う場所なのだ",
+					"悩みを打ち明け合い、互いに励まし合える場所なのだ",
+					"疲れたと口に出さずに、体を休められる場所なのだ",
+					"できることなら、立ち止まらずに通り過ぎたい場所なのだ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The two rest there while talking about the river and never mention knees or being out of breath, so it is a place to rest without having to say one is tired. They do not confide in each other, the river is an excuse rather than the purpose, and the writer now puts the bags down there on purpose instead of wanting to pass by.",
+					"ja": "二人は、膝や息切れのことには触れず、川の話をしながら休んでいる。つまり、疲れたと言わずに休める場所なのである。悩みを打ち明け合ってはいない。川は休むための口実であって、それを見ることだけが目的ではない。筆者は自分から荷物を下ろすようになったので、通り過ぎたい場所というのも合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある会社員が書いた文章である。\n\n二年前の冬、手袋の右手をなくした。電車を降りてから気づき、駅の窓口にも問い合わせたが、とうとう出てこなかった。残った左手をどうするか。片方だけでは使い道がない。[1]、捨てるのもためらわれて、引き出しの奥にしまい込んだ。\n\n翌年、新しい手袋を買った。すると今度は、ひと月もたたないうちに左手のほうをなくしてしまった。我ながらあきれたが、そのときふと、引き出しの中の左手を思い出した。はめてみると、右は茶色、左は紺で、毛糸の太さも違う。人に見られるのが恥ずかしかったのは初めの数日だけで、[2]。\n\n一組で売られているものは、そろっていなければ意味がない。私はそう決めてかかっていた。しかし、[3]、二つが同じ色でなければならないのは、店の棚に並んでいる間だけのことだ。寒い朝に必要なのは、右手と左手がどちらも温かいことであって、色がそろっているかどうかは、手には関係がない。\n\n今では、片方をなくしても、以前ほど慌てなくなった。残ったほうを引き出しに入れながら、次に組む相手はどんな色だろうと、楽しみにさえしている。引き出しの中の片方は、もう[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0011-1",
+				"stem": "[1]",
+				"choices": [
+					"かといって",
+					"それゆえに",
+					"言い換えれば",
+					"そればかりか"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The single glove is of no use, which would suggest throwing it away, but the writer hesitates to do that too: かといって (but even so) introduces the other option that is not acceptable either. それゆえに (therefore) would lead to throwing it away, 言い換えれば says the same thing in other words, and そればかりか (not only that) adds something that goes further.",
+					"ja": "片方では使い道がないが、だからといって捨てる気にもなれない、という流れなので「かといって」が入る。前の内容から考えられるもう一方の選択も受け入れられないことを示す。「それゆえに」では「だから捨てる」という結論が来るはずである。「言い換えれば」は同じ内容を別の言葉で述べるとき、「そればかりか」はさらに程度の進んだ事柄を加えるときに使う。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0011-2",
+				"stem": "[2]",
+				"choices": [
+					"そのうち気に留めてもらえなくなった",
+					"そのうち気にも留めなくなった",
+					"今でも気に留めずにはいられない",
+					"かえって気に留めるようになった"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "初めの数日だけで says that the embarrassment did not last, so the writer stopped minding. 気に留めてもらえなくなった would mean that the writer wanted others to notice and they no longer did. かえって気に留めるようになった and 今でも気に留めずにはいられない both say that the writer minds more, or still does, which contradicts だけで.",
+					"ja": "「恥ずかしかったのは初めの数日だけで」とあるので、その後は自分が気にしなくなったという内容が続く。「そのうち気に留めてもらえなくなった」では、人に注目してほしかったのにしてもらえなくなったという意味になり、視点が合わない。「かえって気に留めるようになった」「今でも気に留めずにはいられない」は、恥ずかしさが強まった、または続いているという意味になり、「だけで」と矛盾する。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0011-3",
+				"stem": "[3]",
+				"choices": [
+					"欲を言えば",
+					"どちらかといえば",
+					"考えてみれば",
+					"ともすれば"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After しかし the writer corrects an assumption on thinking it over: 考えてみれば. ともすれば is being apt to do something (usually bad), どちらかといえば is if I had to say which, for a mild preference, and 欲を言えば is if I may ask for more; none introduces a realisation.",
+					"ja": "「決めてかかっていた。しかし、」の後なので、改めて考えて気づいたことを述べる「考えてみれば」が入る。「ともすれば」は、とかくそうなりやすいという意味で、「〜がちだ」などと一緒に使うことが多い。「どちらかといえば」は、二つのうち一方を控えめに選ぶとき、「欲を言えば」は、満足したうえでさらに望むことを述べるときに使い、気づきを導く働きはない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0011-4",
+				"stem": "[4]",
+				"choices": [
+					"捨ててしまっても惜しくはないのである",
+					"元の相手を待っているだけなのである",
+					"新しい手袋の代わりにはならないのである",
+					"半端な残り物などではないのである"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer looks forward to the next partner, so the single glove is no longer an odd leftover, unlike at the start, when it had no use. One did serve in place of a lost glove, so saying that it cannot is wrong. It waits for a new partner of unknown colour, not for its old one, and a glove kept with pleasure is not one the writer would gladly throw away.",
+					"ja": "次の相手を楽しみにしているのだから、使い道がないと思っていた初めとは違い、もう半端な残り物ではないとまとめるのが合う。実際に、しまっておいた片方が新しい手袋と組んで役立ったので、「新しい手袋の代わりにはならない」は合わない。待っているのは「次に組む相手」で、元の相手ではない。楽しみにしながらしまっているのだから、「捨ててしまっても惜しくはない」という気持ちでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、かつて駅員だった人が書いた文章である。\n\n携帯電話のなかった時代、駅の改札の脇にはたいてい伝言板があった。「先に行く」「いつもの店で」。待ち合わせの相手に会えなかった人は、備え付けのチョークで短い言葉を残し、先に電車に乗っていった。私のいた駅では、書かれてから数時間たった伝言は消すのが決まりで、それが新米の私の仕事の一つだった。\n\n消す前に、つい読んでしまう。読めば、書いた人のことが気になる。[1]、初めの頃は、板を一枚きれいにするのにもひどく手間取った。\n\nある晩、「ごめん、やっぱり行けない　ユキ」という一行が、時間を過ぎても残っていた。返事らしいものはない。規則どおりなら[2]、私は周りだけを拭き、その一行を残して帰った。\n\n翌朝、板の前に立って驚いた。「ユキ」の下に、別の人の字で「わかった」と書き足されていたのである。いつ来て、どんな思いで読んだのか、私には[3]。それでも、残しておいてよかったと思った。\n\n今は、送った言葉が読まれたかどうか、すぐに画面で確かめられる。だが、伝言板に書いた人は、読まれたかどうかもわからないまま、改札を通っていったのだ。あの小さな板を支えていたのは、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0012-1",
+				"stem": "[1]",
+				"choices": [
+					"もっとも",
+					"おかげで",
+					"それなのに",
+					"あるいは"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Reading the messages and wondering about the writers is the reason the wiping took so long: おかげで, used ironically for an unwelcome result. それなのに (and yet) would need a result against expectation, もっとも (though, admittedly) adds a restriction, and あるいは (or perhaps) offers an alternative.",
+					"ja": "読んでしまい、書いた人のことが気になったために、消すのに時間がかかったのである。「おかげで」は、このように困った結果を皮肉な調子で述べるときにも使う。「それなのに」は予想に反する結果を、「もっとも」は前の内容への補足や条件を、「あるいは」は別の可能性を導く。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0012-2",
+				"stem": "[2]",
+				"choices": [
+					"消すわけもないが",
+					"消したばかりだが",
+					"消すところだが",
+					"消すまでもないが"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "By the rule it should be wiped off, but the writer did not do so: 〜なら…ところだが states what would normally be done and then departs from it. 消したばかりだが would mean it had just been wiped, 消すまでもないが that there was no need to wipe it, and 消すわけもないが that it would certainly not be wiped; none of them agrees with the rule that old messages are wiped off.",
+					"ja": "「規則どおりなら消すところだが」は、本来ならそうするはずだが、今回は違ったという意味で、一行を残して帰ったことにつながる。「消したばかりだが」では、もう消した後になる。「消すまでもないが」は消す必要がない、「消すわけもないが」は消すはずがないという意味で、数時間たった伝言は消すという規則と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0012-3",
+				"stem": "[3]",
+				"choices": [
+					"知りようもない",
+					"知らないはずもない",
+					"知られたくもない",
+					"知るまでもない"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer was not there when the person came, so there was no way to know: 知りようもない. 知るまでもない (no need to find out) would mean that it was obvious, 知られたくもない is not wanting others to know, and 知らないはずもない says that the writer must have known.",
+					"ja": "相手が来たとき、筆者はその場にいなかったので、知る方法がない。それを「知りようもない」と言う。「知るまでもない」は、わかりきっていて知る必要がないという意味、「知られたくもない」は人に知られるのが嫌だという意味になる。「知らないはずもない」では、筆者が知っていたことになってしまう。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0012-4",
+				"stem": "[4]",
+				"choices": [
+					"読んだことをその場で知らせる仕組みの確かさだったのだろう",
+					"規則どおりに文字を消していく駅員の几帳面さだったのだろう",
+					"通りかかった人が伝えてくれるという、他人への期待だったのだろう",
+					"相手はきっと見に来るという、書いた人の思いだったのだろう"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "People wrote and left without knowing whether the message would be read, so the board rested on their trust that the other would come and look. The message got through because the writer broke the rule, so strict wiping is not it. Letting the sender know at once is what today's screens do, and nothing is said about passers-by handing messages on.",
+					"ja": "書いた人は、読まれたかどうかもわからないまま立ち去ったのだから、伝言板は、相手が見に来ると信じる気持ちの上に成り立っていたと言える。伝言が届いたのは、筆者が規則に反して残したからで、几帳面に消すことではない。読んだことをその場で知らせるのは今の画面の話である。通りかかった人が伝えるという話は出てこない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、あるエッセイストが書いた文章である。\n\n眠れない夜が続いた時期がある。布団の中で時計ばかり見ていても仕方がないので、枕元のラジオを小さな音でつけておくことにした。深夜の番組は地味なものだ。古い歌が流れ、その合間に、司会者が落ち着いた声で便りを読む。夜勤の休憩中だという警備員。赤ん坊がやっと寝ついたという母親。取り立てて珍しい話では[1]、不思議と聞き入ってしまった。\n\nやがて眠れるようになると、ラジオのことは忘れていた。ところが先日、あの番組が配信され、好きな時間に聞けるようになったと知った。懐かしくなって、昼休みに公園のベンチで再生してみた。音は昔よりはるかに良く、曲も便りの雰囲気も変わっていない。[2]、どうも胸に響いてこないのである。首をかしげていると、司会者が言った。「ただいま、二時十五分です」。\n\n日の当たるベンチで聞けば、何の役にも立たない一言である。だが、布団の中にいた頃の私は、その一言を[3]。時刻なら、目の前の時計を見ればわかる。私が受け取っていたのは、時刻ではない。[4]。\n\n配信の番組は、いつ再生しても同じように始まる。便利になったものだ。しかし、昼のベンチで私が聞いた「二時十五分」は、もう誰の二時十五分とも重なっていなかった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0013-1",
+				"stem": "[1]",
+				"choices": [
+					"ないばかりに",
+					"ないのに",
+					"ないからには",
+					"ないだけに"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The letters are nothing special, and yet the writer listened closely: 不思議と (strangely) shows a contrast, so ないのに. ないだけに (all the more because), ないばかりに (just because, with a bad result) and ないからには (now that it is not) would all make the ordinary content the reason.",
+					"ja": "珍しい話でもないのに聞き入ったのだから、「不思議と」に合う逆接の「ないのに」が入る。「ないだけに」は「ないので、なおさら」、「ないばかりに」は「ないことだけが原因で悪い結果になって」、「ないからには」は「ない以上は」という意味で、いずれも珍しくないことが理由になってしまう。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0013-2",
+				"stem": "[2]",
+				"choices": [
+					"というのも",
+					"それゆえ",
+					"それどころか",
+					"それなのに"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Better sound and the same content should have pleased the writer, but it did not: それなのに. それゆえ (therefore) makes this the expected result, それどころか (far from it) would first need something to be denied or outdone, and というのも (that is because) introduces a reason.",
+					"ja": "音も内容も申し分ないのに胸に響かないという、予想に反する流れなので「それなのに」が入る。「それゆえ」では当然の結果になってしまう。「それどころか」は、前の内容を打ち消して、もっと程度の大きいことを述べる言い方、「というのも」は、前に述べたことの理由を後から説明する言い方である。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0013-3",
+				"stem": "[3]",
+				"choices": [
+					"待つはめになった",
+					"待ってはいられなかった",
+					"待っていたように思う",
+					"待つまでもなかった"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "だが sets the past against the useless remark at noon: back then the writer looked forward to it. 待つまでもなかった (no need to wait) and 待ってはいられなかった (could not afford to wait) would not form that contrast, and 待つはめになった (ended up having to wait) treats it as a nuisance, though the writer goes on to say what was gained from it.",
+					"ja": "昼に聞けば役に立たない一言が、眠れない頃の自分には意味を持っていたという対比なので、「待っていたように思う」が入る。「待つまでもなかった」は待つ必要がなかったこと、「待ってはいられなかった」は待つ余裕がなかったことを表し、「だが」による対比にならない。「待つはめになった」は迷惑な結果を表すので、その一言から何かを受け取っていたという後の内容と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0013-4",
+				"stem": "[4]",
+				"choices": [
+					"起きているのは自分だけではないという知らせだったのだ",
+					"同じように眠れずに悩む人がいるという発見だったのだ",
+					"もうすぐ長い夜が明けて、朝が来るという励ましだったのだ",
+					"昔の歌を今も愛する人がいるという喜びだったのだ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The guard and the mother were awake at the same hour, and the last line says that 'two fifteen' no longer overlapped with anyone else's. So what the writer received was the news of not being the only one awake. The coming of morning is not mentioned. The people in the letters are at work or looking after a baby, not suffering from sleeplessness, and the songs are only part of the description of the programme.",
+					"ja": "便りを寄せる警備員や母親は、同じ夜に起きている人たちである。最後の「もう誰の二時十五分とも重なっていなかった」という文からも、同じ時刻に起きている人の存在を受け取っていたことがわかる。夜明けが近いという話はない。便りの人たちは仕事や育児で起きているのであって、眠れずに悩んでいるとは書かれていない。古い歌は番組の様子として挙げられているだけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある金物店の店主が書いた文章である。\n\nうちの商店街には屋根がない。雨が降れば、人通りはうそのように途絶え、売り上げは晴れた日の三分の一にも届かない。先月の会合で、いっそ雨の日は休みにしてはどうかという案が出たとき、私は真っ先に賛成した。電気代を考えれば、店を開けているほうが損になる日[1]。\n\nその翌週、朝からどしゃ降りになった。昼を過ぎても誰も来ない。もう閉めようと看板に手をかけたところへ、長靴を履いた年配の女性が入ってきた。台所の蛇口から水が漏れて止まらないので、中のパッキン（注）を[2]という。一個八十円の、親指の爪ほどのゴムの輪である。古いものを見せてもらい、同じ大きさのものを探して渡すと、女性はほっとした顔で、また雨の中へ出ていった。\n\n考えてみれば、晴れた日の客の多くは、商店街を歩くついでにうちをのぞいていく。何も買わずに出ていく人も珍しくない。[3]、こんな日に靴をぬらしてまで来る人は、今日それが手に入らなければ本当に困るのである。\n\n帳簿の上では、雨の日の客は「少ない客」でしかない。私も長い間、そう片づけてきた。だが、あの人たちは、[4]。次の会合では、賛成を取り消すつもりだ。もちろん、八十円の売り上げでは、電気代にもならないのだが。\n\n（注）パッキン：水などが漏れないように、つなぎ目に挟む部品"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0014-1",
+				"stem": "[1]",
+				"choices": [
+					"などあるものか",
+					"さえなかったからだ",
+					"とは限らないからだ",
+					"さえあるからだ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer explains why he agreed to close on rainy days: there are even days when opening costs more than it brings in. さえ gives the extreme case and からだ the reason. などあるものか (there are no such days) and とは限らないからだ (because it is not always such a day) would speak against closing, and さえなかったからだ (because there were not even such days) would take away the reason for it.",
+					"ja": "休みにする案に賛成した理由を述べる文なので、開けていると損になる日まであるという意味の「さえあるからだ」が入る。「などあるものか」はそんな日はないと強く否定し、「とは限らないからだ」は損になるとは決まっていないと述べるので、どちらも賛成の理由にならない。「さえなかったからだ」では、損になる日は一日もなかったことになり、休みにする理由がなくなる。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0014-2",
+				"stem": "[2]",
+				"choices": [
+					"売らせてほしい",
+					"売ってほしい",
+					"買ってほしい",
+					"買ってあげたい"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The customer is speaking and wants the shop to sell her the part: 売ってほしい. 買ってほしい would ask the shop to buy it, 売らせてほしい would ask to be allowed to sell it, and 買ってあげたい would mean buying it as a favour to somebody else, although it is her own tap that leaks.",
+					"ja": "話しているのは客で、店の人に部品を売ることを求めているので「売ってほしい」が正しい。「買ってほしい」では店の人が買うことに、「売らせてほしい」では客が売ることになってしまう。「買ってあげたい」は、誰かのために買うという意味になるが、水が漏れているのは自分の家の蛇口である。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0014-3",
+				"stem": "[3]",
+				"choices": [
+					"それにひきかえ",
+					"そればかりか",
+					"それもそのはず",
+					"それはそうと"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "People who just look in on fine days are set against those who come through the rain because they need something: それにひきかえ (in contrast). それはそうと changes the subject, そればかりか (not only that) adds a further point in the same direction, and それもそのはず (no wonder) gives the reason for what was just said.",
+					"ja": "ついでにのぞくだけの晴れた日の客と、必要があって雨の中を来る客とを対比しているので「それにひきかえ」が入る。「それはそうと」は話題を変えるとき、「そればかりか」は同じ方向の内容をさらに加えるとき、「それもそのはず」は前に述べたことの理由を示すときに用いる。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0014-4",
+				"stem": "[4]",
+				"choices": [
+					"商店街を歩くのが好きな客だったのかもしれない",
+					"晴れた日にも来てくれる客だったのかもしれない",
+					"店をいちばん必要としている客だったのかもしれない",
+					"売り上げをいちばん伸ばしてくれる客だったのかもしれない"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Few as they are, those who come in the rain would really be in trouble without the shop; that is why the writer changes his mind. Whether they also come on fine days is not mentioned. They bring in very little money, as the 80 yen and the last sentence show, and walking about the shopping street is what the fine-day customers do.",
+					"ja": "雨の日の客は、数は少なくても、その日に品物が手に入らなければ本当に困る人たちである。だから筆者は賛成を取り消そうとしている。晴れた日にも来るかどうかは述べていない。八十円では電気代にもならないとあるので、売り上げを伸ばす客とは言えない。商店街を歩くついでに寄るのは、晴れた日の客である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある会社員が書いた文章である。\n\n祖母の家を片付けていたら、菓子の空き缶から古い写真が三十枚ほど出てきた。どれも白黒で、知らない顔ばかりが並んでいる。祖母も、祖母をよく知る人たちも、もうこの世にいない。今となっては、写っているのが誰なのかを[1]。\n\n諦めて缶に戻しかけたとき、一枚の裏に、鉛筆で書いた祖母の字を見つけた。若い女の人が五人、海辺で肩を寄せ合って笑っている写真である。裏にはこうあった。「この後、大雨。みんなで駅まで走った」。それだけで、日付も名前もない。記録としては、何の役にも立たない一行だ。[2]、もう一度表に返してみると、写真はさっきとは違って見えた。五人の頭の上に広がる空が、急に重くなった気がしたのである。\n\n私の携帯電話には、一万枚を超える写真が入っている。撮った日時も場所も、頼みもしないのに一枚ずつ記録されている。祖母の写真に欠けていた日付や場所の情報が、そこには[3]。ところが、シャッターを切った後に何があったのかを知る手がかりは、どの写真にも付いていない。\n\n考えてみれば、いつどこで撮ったのかは、写真をよく見て調べれば、後からわかることもある。だが、あの笑顔のすぐ後に、五人が雨の中を走ったことは、[4]。祖母が裏に書き留めておいたのは、写真が写し損ねたものだったのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0015-1",
+				"stem": "[1]",
+				"choices": [
+					"尋ねずには済まされない",
+					"尋ねてみるまでもない",
+					"尋ねれば済むことだ",
+					"尋ねようにも相手がいない"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Everyone who could have known is dead, so 尋ねようにも相手がいない: even if one wants to ask, there is nobody to ask. 尋ねてみるまでもない would mean the answer is clear without asking, 尋ねずには済まされない that one is obliged to ask, and 尋ねれば済むことだ that asking would settle it. The next paragraph begins with 諦めて, so there must be no way to find out.",
+					"ja": "事情を知っていそうな人はみな亡くなっているので、尋ねたくても尋ねられないという「尋ねようにも相手がいない」が入る。「尋ねてみるまでもない」は、尋ねなくてもわかること、「尋ねずには済まされない」は、必ず尋ねなければならないこと、「尋ねれば済むことだ」は、尋ねれば解決することを表す。いずれも、次の段落の「諦めて」につながらない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0015-2",
+				"stem": "[2]",
+				"choices": [
+					"それなのに",
+					"そのため",
+					"あるいは",
+					"ましてや"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The line is useless as a record, and yet it changed how the photo looked: a contrast, so それなのに. そのため would make the uselessness the cause of the change, ましてや (still less) builds on an earlier example, and あるいは offers an alternative.",
+					"ja": "記録としては役に立たない一行なのに、それを読んだ後では写真が違って見えた、という食い違いを表すので「それなのに」が入る。「そのため」では、役に立たないことが原因で見え方が変わったことになる。「ましてや」はなおさらという意味、「あるいは」は別の可能性を示すもので、どちらも前後の関係に合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0015-3",
+				"stem": "[3]",
+				"choices": [
+					"そろえておくべきだった",
+					"やはり欠けているわけだ",
+					"残らずそろっているわけだ",
+					"そろっているとは限らない"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The phone records date and place for every photo, so the date and place missing on the grandmother's photo are all there: 残らずそろっているわけだ. やはり欠けているわけだ and そろっているとは限らない contradict 一枚ずつ記録されている, and そろえておくべきだった regrets not having collected them. ところが then turns to what is still missing.",
+					"ja": "撮った日時も場所も一枚ずつ記録されているのだから、祖母の写真になかった日付や場所の情報は「残らずそろっているわけだ」となる。「やはり欠けているわけだ」「そろっているとは限らない」は、記録されているという前の文と合わない。「そろえておくべきだった」は、そろえなかったことを悔やむ言い方である。次の「ところが」以下で、それでも足りないものへと話が移る。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0015-4",
+				"stem": "[4]",
+				"choices": [
+					"書いた本人も覚えていなかった",
+					"その場にいた人にしか書けない",
+					"調べればいずれ明らかになる",
+					"写真を見た人になら想像がつく"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The sentence is set against what can be found out later by looking at the photo and searching. What happened next can be told by those who were there: その場にいた人にしか書けない. 想像がつく and いずれ明らかになる go against this contrast, as neither the photo nor a search shows the rain. That the grandmother had forgotten is not in the text; she wrote it down.",
+					"ja": "「だが」によって、後から調べてわかることと対比されているので、写真を見ても調べてもわからない、「その場にいた人にしか書けない」が入る。「写真を見た人になら想像がつく」「調べればいずれ明らかになる」では、前の文との対比が成り立たない。「書いた本人も覚えていなかった」ということは文章からは読み取れず、祖母はそのことを書き留めている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある会社員が書いた文章である。\n\nうちの庭を通り道にしている灰色の猫がいる。飼い主はいないらしく、声をかけても振り向きもしない。ある朝、その猫が塀の上で、珍しくこちらに横顔を向けた。見れば、右の耳の先が、桜の花びらのようなV字形に欠けている。けんかで食いちぎられたにしては、切り口が[1]。誰かがはさみを入れたとしか思えない。ひどいことをする人がいるものだと、私は腹を立てた。\n\n数日後、ごみを出しに行った折に、向かいの家の奥さんにその話をした。一緒に怒ってくれるものと[2]、奥さんは少し困ったように笑い、「あれは印なんですよ」と言った。野良猫がこれ以上増えないように、町内の何人かがお金を出し合い、動物病院で手術を受けさせている。手術の済んだ猫をまた捕まえてしまわないよう、麻酔が効いているうちに、耳の先を小さく切っておくのだという。\n\nその日から、猫の見え方が変わった。もちろん、[3]。朝は日なたで丸くなり、声をかければ、やはり知らん顔で行ってしまう。ただ、誰のものでもないと思っていたその後ろ姿に、名前も知らない何人もの人の手が重なって見えるようになったのだ。\n\n私は耳の傷を見て、そこに悪意を読み取った。けれども、あの傷が語っていたのは、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0016-1",
+				"stem": "[1]",
+				"choices": [
+					"きれいとは言いがたい",
+					"目立たないとも言える",
+					"痛々しすぎる",
+					"きれいすぎる"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer concludes that someone must have used scissors, so the cut has to look too neat for a bite: きれいすぎる. 痛々しすぎる (too painful to look at) would suit a wound from a fight just as well, and きれいとは言いがたい (hardly neat) would support the fight. 目立たないとも言える (could be called inconspicuous) gives no reason to think of scissors.",
+					"ja": "次の文で「はさみを入れたとしか思えない」と述べているので、けんかの傷にしては切り口が整いすぎている、という内容になる。「痛々しすぎる」は、けんかの傷でもそう見えるはずなので、はさみだと考える根拠にならない。「きれいとは言いがたい」では、かえってけんかの傷だという見方に合ってしまう。「目立たないとも言える」も、はさみを入れたと考える理由にならない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0016-2",
+				"stem": "[2]",
+				"choices": [
+					"思えばこそ",
+					"ばかり思っていたのに",
+					"ばかりは思えないので",
+					"思ったとおり"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer expected the neighbour to be angry too, but she smiled: ものとばかり思っていたのに (I had felt sure that, and yet). ばかりは思えないので would mean the writer did not expect it. 思ったとおり (just as I thought) contradicts the smile, and 思えばこそ (precisely because I think) gives a reason, not a contrast.",
+					"ja": "一緒に怒ってくれると予想していたのに、奥さんは笑ったという、予想と違う展開なので、「ものとばかり思っていたのに」となる。「ばかりは思えないので」では、怒ってくれると予想していなかったことになる。「思ったとおり」は予想が当たったこと、「思えばこそ」はそう思うからこそという理由を表し、笑ったという結果と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0016-3",
+				"stem": "[3]",
+				"choices": [
+					"猫のほうは何も変わっていない",
+					"猫が変わってしまうおそれはある",
+					"猫のほうも変わらざるを得ない",
+					"猫が変わったからにほかならない"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "What follows describes the cat behaving as always, ignoring the writer, so only the writer's view has changed: 猫のほうは何も変わっていない. The others have the cat change: it cannot but change, the reason is that it changed, or it may change. やはり知らん顔で contradicts them.",
+					"ja": "後に続くのは、相変わらず知らん顔で行ってしまうという、いつもどおりの猫の様子である。変わったのは筆者の見方だけなので、「猫のほうは何も変わっていない」が入る。「変わらざるを得ない」「変わったからにほかならない」「変わってしまうおそれはある」は、いずれも猫が変わったり、変わりそうだったりする内容で、「やはり知らん顔で」と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0016-4",
+				"stem": "[4]",
+				"choices": [
+					"猫が、けんかを重ねながら一匹で生き抜いてきたということだった",
+					"猫が、かつては誰かの家で大切に飼われていたということだった",
+					"この町に、猫のことを気にかけている人たちがいるということだった",
+					"この町に、猫をいじめて喜ぶ人たちがいるということだった"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "けれども sets the truth against the malice the writer first read into the wound: the cut is the mark of neighbours who care about the cats enough to share the cost of the operation. That someone is cruel to cats is the first mistake itself, a fight is ruled out by the cut, and nothing in the text says that the cat once had an owner.",
+					"ja": "「けれども」は、最初に悪意を読み取ったことと対比して、傷の本当の意味を述べている。傷は、町内の人たちが金を出し合って猫に手術を受けさせた印なのだから、気にかけている人たちがいることを示している。いじめる人がいるというのは初めの誤解そのものである。けんかの傷ではないことは切り口からわかり、かつて飼われていたという話は出てこない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-text-grammar-0017",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある会社員が書いた文章である。\n\n一人暮らしを始めるとき、母が古い裁縫箱を持たせてくれた。ふたを開けると、針や糸のほかに、ボタンがぎっしり詰まった缶が入っていた。着られなくなった服を捨てる前に、母が外しておいたものだ。大きさも色もばらばらで、こんな半端なものが何の役に立つのかと思った。[1]、私は箱を押し入れにしまい込み、三年の間、一度も開けることがなかった。\n\nある冬の朝、出がけに、コートのボタンが一つなくなっていることに気づいた。それも胸元の、最も目立つ場所である。缶の中身を机に広げてみたが、似たものはあっても、[2]。困って電話をかけると、母はこともなげに言った。「いちばん下のボタンを外して、胸に付けなさい。下には似たのを付けておけばいいの。そんなところ、誰も見ないんだから」。\n\n言われたとおりにすると、確かに、自分でも忘れてしまうほど目立たない。感心しながら鏡をのぞいているうちに、ふと、母がよく着ていた紺の上着を思い出した。幼い私の目の高さには、いつもその上着のいちばん下のボタンがあった。それだけがほかと少し色が違うのを、私は長い間、そういう飾りなのだと[3]。\n\n誰も見ない、と母は言った。だが、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0017-1",
+				"stem": "[1]",
+				"choices": [
+					"そう思ったきり",
+					"そう思ったにもかかわらず",
+					"そう思ったかわりに",
+					"そう思うまでもなく"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "そう思ったきり: having thought so once, with nothing after it; the writer put the box away and never opened it. そう思うまでもなく (without even needing to think so) clashes with the sentence before, where the writer did think so. そう思ったにもかかわらず (although I thought so) needs a result one would not expect, and そう思ったかわりに (in return for thinking so) needs something that makes up for it. Putting away a useless-looking box is just what one would expect.",
+					"ja": "「そう思ったきり」は、そう思ったのを最後に、その後は何もしないままだという意味で、三年間開けなかったことにつながる。「そう思うまでもなく」は、思う必要もないほど明らかだという意味で、実際にそう思ったという直前の内容と合わない。「そう思ったにもかかわらず」の後には予想に反する結果が来るはずだが、役に立たないと思った箱をしまい込むのは自然な成り行きである。「そう思ったかわりに」は、代わりになる別の事柄を必要とする。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0017-2",
+				"stem": "[2]",
+				"choices": [
+					"同じものがないとも限らない",
+					"同じものがあるはずもない",
+					"同じものがないはずもない",
+					"同じものがあるに越したことはない"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The buttons were all different, so of course none was identical: あるはずもない. ないはずもない (there surely must be one) and ないとも限らない (there might be one) both suggest one could be found, which clashes with 似たものはあっても and with 困って. あるに越したことはない (it would be best to have one) is true but does not say what the search showed.",
+					"ja": "ばらばらのボタンを集めた缶なので、似たものはあっても、同じものは当然見つからない。だから困って電話をかけたのである。「ないはずもない」はきっとあるという意味、「ないとも限らない」はあるかもしれないという意味で、「似たものはあっても」や「困って」とつながらない。「あるに越したことはない」は、あるのがいちばんよいという一般的な判断で、探した結果を述べる文にならない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0017-3",
+				"stem": "[3]",
+				"choices": [
+					"思い込まれていたのだった",
+					"思い込ませていたのだった",
+					"思い込んでいたのだった",
+					"思い込んでくれたのだった"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is 私は: the writer, as a child, had wrongly believed that it was a decoration, so 思い込んでいたのだった. 思い込ませていた would mean that the writer led someone else to believe it, 思い込まれていた that someone believed it to the writer's cost, and 思い込んでくれた is used for a favour done by another person.",
+					"ja": "主語は「私は」で、色の違うボタンを飾りだと誤って信じていたのは幼い筆者自身である。「思い込ませていた」では、筆者がほかの人にそう信じさせたことになる。「思い込まれていた」では、筆者のほうが誰かに誤解されていたことになる。「思い込んでくれた」は、ほかの人が筆者のためにした行為を述べる言い方で、「私は」とは合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0017-4",
+				"stem": "[4]",
+				"choices": [
+					"あの頃の私は、代わりのボタンだと見抜いていたのである",
+					"私のコートのボタンには、誰もが気づいたのである",
+					"母自身は、人の目を気にしてばかりいたのである",
+					"いちばん近くにいた私は、ちゃんと見ていたのである"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "だが turns against 誰も見ない: the child standing at the height of that button had been looking at it. The child took it for a decoration, so 見抜いていた is wrong. The mother says lightly that nobody looks, which is not worrying about people's eyes, and the writer's own repair is said to be hard to notice.",
+					"ja": "「だが」で母の「誰も見ない」という言葉を受け、実際には、幼い筆者の目の高さにそのボタンがあり、見ていたのだと結ぶ。当時は「飾りなのだ」と思っていたので、代わりのボタンだと見抜いていたのではない。母は「誰も見ない」とこともなげに言っており、人の目を気にしてばかりいたとは言えない。筆者のコートについては、自分でも忘れるほど目立たないと述べている。"
 				}
 			}
 		]
