@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
@@ -21,7 +21,6 @@ import { course, courses, type CourseInfo } from '#lib/api/courses.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { history } from '#lib/testing/study.ts';
-import { chosenCourse } from './courseData';
 import CoursesOverview from './CoursesOverview.svelte';
 import { testCourse } from './testing/course';
 
@@ -94,11 +93,11 @@ describe('the courses overview', () => {
 		await waitFor(() => expect(screen.getAllByText('Start')).toHaveLength(2));
 	});
 
-	it('opening a card makes it the workspace course on this device', async () => {
+	it('names each card by its title, a heading, and links it to the roadmap', async () => {
 		render(CoursesOverview, { context: ctx.context });
-		const card = await screen.findByRole('link', { name: /Business Chinese/ });
-		await fireEvent.click(card);
-		expect(chosenCourse(ctx.session, 7, [base, special])?.id).toBe('zh-business');
+		const card = await screen.findByRole('link', { name: 'Business Chinese' });
+		expect(card.getAttribute('href')).toBe('/courses/zh-business');
+		expect(screen.getByRole('heading', { level: 3, name: 'Business Chinese' })).toBeTruthy();
 	});
 
 	it('says so when the language has no course', async () => {

@@ -1,4 +1,4 @@
-// Courses (#222, #224) on a phone: the roadmap of the workspace's course, a word lesson in the full-screen player (no
+// Courses (#222, #224) on a phone: the overview's card for the workspace's course, its roadmap of the workspace's course, a word lesson in the full-screen player (no
 // bottom bar), its check and summary, then the path moves on and the words have cards in the course's deck; placement
 // through the section exams, and a failed unit test that shows what to review.
 
@@ -58,9 +58,14 @@ async function switchToChinese(page: Page): Promise<void> {
 test('a learner finishes the first word lesson of the course and the path moves on', async ({ page }) => {
 	await switchToChinese(page);
 	await page.goto('/courses');
+	// The overview: one card per course, the card opens the course's roadmap.
+	await expect(page.getByRole('heading', { level: 1, name: 'Courses' })).toBeVisible();
+	await expectNoSidewaysScroll(page, 'the courses overview');
+	await page.getByRole('link', { name: 'End-to-end course' }).click();
+	await expect(page).toHaveURL(/\/courses\/e2e-zh-course$/);
 	await expect(page.getByRole('heading', { level: 1, name: 'End-to-end course' })).toBeVisible();
 	await expect(page.getByText('0 of 3 words met')).toBeVisible();
-	await expectNoSidewaysScroll(page, '/courses');
+	await expectNoSidewaysScroll(page, 'the roadmap');
 
 	await page.getByRole('link', { name: 'Continue: New words 1' }).click();
 	await expect(page).toHaveURL(/\/courses\/play\/e2e-zh-course\/first\/words-1$/);
@@ -105,7 +110,7 @@ test('a learner finishes the first word lesson of the course and the path moves 
 
 test('a learner who knows some finds their place through the section exams (#224)', async ({ page }) => {
 	await switchToChinese(page);
-	await page.goto('/courses');
+	await page.goto('/courses/e2e-zh-course');
 	await page.getByRole('link', { name: 'Already know some? Find your place' }).click();
 	await expect(page).toHaveURL(/\/courses\/play\/e2e-zh-course\/section\/level-1\/placement$/);
 	await expect(page.getByText(/Placement asks the section exams/)).toBeVisible();

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 
 	"qinqin/internal/lang"
@@ -55,7 +56,8 @@ func (c *Course) checkSpecial() error {
 			return fmt.Errorf("about: %w", err)
 		}
 	}
-	if c.Mark != strings.TrimSpace(c.Mark) || len(c.Mark) > maxMarkBytes || !utf8.ValidString(c.Mark) {
+	if c.Mark != strings.TrimSpace(c.Mark) || len(c.Mark) > maxMarkBytes || !utf8.ValidString(c.Mark) ||
+		strings.ContainsFunc(c.Mark, unicode.IsControl) {
 		return fmt.Errorf("mark %q: a short word of at most %d bytes", c.Mark, maxMarkBytes)
 	}
 	if c.IsSpecial() && c.Levels != nil {
@@ -207,9 +209,16 @@ func resolveListed(ctx context.Context, store lexicon.Store, c *Course, in *Inpu
 		byID[e.ID] = e
 	}
 	for w, id := range idOf {
-		if e, ok := byID[id]; ok {
-			in.Listed[w] = listedWord(e, w)
+		e, ok := byID[id]
+		if !ok {
+			continue
 		}
+		// A named reading must be the entry's: BestWordReadingID falls back to the form's best entry when no entry
+		// has it, and a mistyped reading (方|かだ) is then not in the dictionary rather than another word.
+		if _, reading := SplitWord(w); reading != "" && !hasReading(e, c.Language, reading) {
+			continue
+		}
+		in.Listed[w] = listedWord(e, w)
 	}
 	return es, nil
 }
@@ -220,20 +229,28 @@ func resolveListed(ctx context.Context, store lexicon.Store, c *Course, in *Inpu
 func listedWord(e lexicon.Entry, w string) ListWord {
 	lw := wordOf(e)
 	form, reading := SplitWord(w)
-	hasReading := func(v string) bool {
+	has := func(v string) bool {
 		return slices.ContainsFunc(e.Readings, func(r lexicon.Reading) bool { return r.Value == v })
 	}
 	switch {
 	case form == lw.Form:
 	case slices.ContainsFunc(e.Forms, func(f lexicon.Form) bool { return f.Text == form }):
 		lw.Form = form
-	case hasReading(form):
+	case has(form):
 		lw.Form, lw.Reading = form, form
 	}
-	if reading != "" && hasReading(reading) {
+	if reading != "" && has(reading) {
 		lw.Reading = reading
 	}
 	return lw
+}
+
+// hasReading reports whether entry e has the reading v, as written or in its plain search form.
+func hasReading(e lexicon.Entry, language, v string) bool {
+	plain := lang.For(language).NormalizeReading("kana", v)
+	return slices.ContainsFunc(e.Readings, func(r lexicon.Reading) bool {
+		return r.Value == v || (r.Plain != "" && r.Plain == plain)
+	})
 }
 
 // kanaWordID finds a word written in kana by its first kana reading when BestWord does not (いらっしゃる: JMdict

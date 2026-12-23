@@ -1,23 +1,34 @@
 <script lang="ts">
 	// One course on the courses overview (overview.ts): its picture — or, until it has one, its mark in large type on
-	// a tinted band —, its title, its one line and where the learner is. The whole card is one link to the roadmap;
-	// `onopen` runs as it is followed (the overview remembers the course as the workspace's).
+	// a tinted band —, its title, its one line and where the learner is. The whole card is one link to the roadmap,
+	// named by the title (a heading, so a screen reader can jump between courses) and described by the rest. Until the
+	// learner's place is known (loading, or offline with nothing held) the card names no action.
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import type { CourseCardModel } from './overview';
 
-	let { card, onopen }: { card: CourseCardModel; onopen?: () => void } = $props();
+	let { card }: { card: CourseCardModel } = $props();
 
+	const uid = $props.id();
 	const action = $derived(
 		card.status === 'continue'
 			? t('courses.overview.continue')
 			: card.status === 'done'
 				? t('courses.overview.done')
-				: t('courses.overview.start')
+				: card.status === 'start'
+					? t('courses.overview.start')
+					: ''
 	);
 </script>
 
-<a class="card" class:base={card.kind === 'base'} href={card.href} onclick={() => onopen?.()} data-testid="course-card">
+<a
+	class="card"
+	class:base={card.kind === 'base'}
+	href={card.href}
+	aria-labelledby="{uid}-title"
+	aria-describedby="{uid}-more"
+	data-testid="course-card"
+>
 	<span class="art" aria-hidden="true">
 		{#if card.picture !== null}
 			<img src={card.picture} alt="" loading="lazy" />
@@ -25,24 +36,27 @@
 			<span class="mark" lang={card.markLang}>{card.mark}</span>
 		{/if}
 	</span>
-	<span class="body">
-		<span class="title">{card.title}</span>
-		{#if card.about}<span class="about">{card.about}</span>{/if}
-		{#if card.units !== null && card.status === 'continue'}
-			<span class="progress">
-				<span class="units">
-					{t('courses.overview.progress', {
-						done: formatNumber(card.units.done),
-						total: card.units.total
-					})}
+	<div class="body">
+		<h3 class="title" id="{uid}-title">{card.title}</h3>
+		<span class="more" id="{uid}-more">
+			{#if card.about}<span class="about">{card.about}</span>{/if}
+			{#if card.units !== null && card.status === 'continue'}
+				<span class="progress">
+					<span class="units">
+						{t('courses.overview.progress', {
+							done: formatNumber(card.units.done),
+							total: card.units.total
+						})}
+					</span>
+					<span class="bar" aria-hidden="true">
+						<span style:width="{card.units.total > 0 ? (card.units.done / card.units.total) * 100 : 0}%"
+						></span>
+					</span>
 				</span>
-				<span class="bar" aria-hidden="true">
-					<span style:width="{card.units.total > 0 ? (card.units.done / card.units.total) * 100 : 0}%"></span>
-				</span>
-			</span>
-		{/if}
-		<span class="action">{action}</span>
-	</span>
+			{/if}
+			{#if action}<span class="action">{action}</span>{/if}
+		</span>
+	</div>
 </a>
 
 <style>
@@ -93,7 +107,13 @@
 		gap: var(--space-1);
 		padding: var(--space-3);
 	}
+	.more {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+	}
 	.title {
+		margin: 0;
 		font-size: var(--font-size-l);
 		font-weight: var(--weight-bold);
 	}

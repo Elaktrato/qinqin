@@ -17,7 +17,8 @@ A card shows the course's picture, its title, its one line and where you are (ho
 Until a course has a picture, its card shows a word for it in large type (敬語, or the language's own name) on a soft
 band. Pictures are files in the web app, `static/course-art/<course id>.webp` (16:9), listed in `COURSE_PICTURES`
 (`lib/features/courses/overview.ts`). Opening a card opens that course's roadmap and makes it your workspace's course on
-this device, so **Continue course** on Home follows the course you opened last. Each course keeps its own progress, and
+this device, so **Continue course** on Home follows the course you opened last; before you open one, it is the base
+course, never a specialised one. Each course keeps its own progress, and
 a word you already have a card for gets no second one.
 
 ## The bundled courses

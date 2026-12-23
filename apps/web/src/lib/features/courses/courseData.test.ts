@@ -168,4 +168,12 @@ describe('the course data held for the session and the device (#222)', () => {
 		expect(chosenCourse(ctx.session, 5, [info('zh-a')])?.id).toBe('zh-a');
 		expect(chosenCourse(ctx.session, 5, [])).toBeNull();
 	});
+
+	it('chosenCourse: with no pick, the base course before a specialised one that sorts first', () => {
+		const special = { ...info('zh-business'), kind: 'special' as const };
+		expect(chosenCourse(ctx.session, 7, [info('zh-course'), special])?.id).toBe('zh-course');
+		expect(chosenCourse(ctx.session, 7, [special])?.id).toBe('zh-business');
+		pickCourse(ctx.session, 7, 'zh-business');
+		expect(chosenCourse(ctx.session, 7, [info('zh-course'), special])?.id).toBe('zh-business');
+	});
 });

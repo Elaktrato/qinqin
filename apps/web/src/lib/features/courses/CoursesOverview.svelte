@@ -1,8 +1,8 @@
 <script lang="ts">
 	// The courses overview (/courses): the base course of the workspace's language and its specialised courses as
 	// cards (overview.ts), each with where the learner is. What the session or the device holds shows at once; the
-	// list and each course are refreshed behind (courseData). Opening a card makes that course the workspace's on this
-	// device, so Home's "Continue course" follows the course opened last.
+	// list and each course are refreshed behind (courseData). The roadmap a card opens makes that course the workspace's on
+	// this device, so Home's "Continue course" follows the course opened last.
 	import { onMount } from 'svelte';
 	import type { CourseInfo } from '#lib/api/courses.ts';
 	import { useSession } from '#lib/context/context.ts';
@@ -12,7 +12,7 @@
 	import { loadStudyHistory } from '#lib/studycore/data.ts';
 	import { PageHead, SectionHeading, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import CourseCard from './CourseCard.svelte';
-	import { heldCourse, heldCourseList, pickCourse, refreshCourse, refreshCourseList } from './courseData';
+	import { heldCourse, heldCourseList, refreshCourse, refreshCourseList } from './courseData';
 	import { courseHome, type CourseHomeModel } from './home';
 	import { courseOverview } from './overview';
 	import { courseState } from './progress';
@@ -25,8 +25,11 @@
 	let list = $state.raw<CourseInfo[]>([]);
 	let progress = $state.raw<ReadonlyMap<string, CourseHomeModel>>(new Map());
 	const overview = $derived(courseOverview(list, progress, language));
+	// The held list and then the fresh one each start a progress load; only the latest may answer.
+	let loads = 0;
 
 	async function loadProgress(ws: { id: number; language: string; settings: unknown }, courses: CourseInfo[]) {
+		const load = ++loads;
 		const [history, voice] = await Promise.all([
 			loadStudyHistory(session.study, ws.id),
 			courseVoice(session, ws.language).catch(() => false)
@@ -41,7 +44,7 @@
 				out.set(c.id, courseHome(shown, courseState(shown, history)));
 			})
 		);
-		if (session.alive) progress = out;
+		if (session.alive && load === loads) progress = out;
 	}
 
 	onMount(() => {
@@ -88,7 +91,7 @@
 				<SectionHeading id="courses-base" text={t('courses.overview.base')} />
 				<ul class="cards base">
 					{#each overview.base as card (card.id)}
-						<li><CourseCard {card} onopen={() => pickCourse(session, workspace.id, card.id)} /></li>
+						<li><CourseCard {card} /></li>
 					{/each}
 				</ul>
 			</section>
@@ -98,7 +101,7 @@
 				<SectionHeading id="courses-special" text={t('courses.overview.special')} />
 				<ul class="cards">
 					{#each overview.special as card (card.id)}
-						<li><CourseCard {card} onopen={() => pickCourse(session, workspace.id, card.id)} /></li>
+						<li><CourseCard {card} /></li>
 					{/each}
 				</ul>
 			</section>

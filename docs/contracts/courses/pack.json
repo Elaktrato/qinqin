@@ -2014,6 +2014,55 @@
    "error": "a short word of at most 24 bytes"
   },
   {
+   "name": "a mark has no control characters",
+   "course": {
+    "version": 1,
+    "language": "ja",
+    "title": {
+     "en": "Keigo"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Polite Japanese for work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "respect",
+      "level": null,
+      "title": {
+       "en": "Respect"
+      },
+      "units": [
+       {
+        "id": "special-verbs",
+        "title": {
+         "en": "Special verbs"
+        },
+        "grammar": [
+         "ja-grammar:n3-sonkeigo"
+        ],
+        "words": [
+         "いらっしゃる",
+         "召し上がる",
+         "方|かた"
+        ]
+       }
+      ]
+     }
+    ],
+    "mark": "敬\n語"
+   },
+   "error": "a short word of at most 24 bytes"
+  },
+  {
    "name": "a specialised course has no levelled section",
    "course": {
     "version": 1,
