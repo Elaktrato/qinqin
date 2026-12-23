@@ -6,7 +6,7 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ms] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
@@ -16,7 +16,8 @@
 // ru-de: plugins/data/ru-grammar-de, Russian explained in German, the same
 // lessons as ru-grammar, built first; pt: plugins/data/pt-grammar, European
 // Portuguese explained in English; pt-de: plugins/data/pt-grammar-de, the same
-// lessons explained in German, built after pt-grammar). Defaults: --authored <pack dir>/authored and
+// lessons explained in German, built after pt-grammar; ms: plugins/data/ms-grammar,
+// Malay explained in English). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -159,6 +160,23 @@ const RU_SOURCE_TAIL =
 const RU_SOURCE = 'Russian grammar explained in English. ' + RU_SOURCE_TAIL;
 const RU_DE_SOURCE = 'Russian grammar explained in German, for German speakers. ' + RU_SOURCE_TAIL;
 
+// The Malay pack's levels (#210): estimates, without a badge (ms-levels names A1–B2 words, not grammar). The first,
+// sounds, holds the sounds-and-spelling lessons that open the course.
+export const MS_LEVELS = [
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 6 },
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 28 },
+	{ id: 'a2', name: 'Level A2 · Everyday Malay', schemeLevel: 'A2', rows: 26 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 22 }
+];
+
+const MS_SOURCE =
+	'Malay grammar explained in English. The variety taught is Standard Malay of Malaysia (bahasa Melayu) in Rumi\n' +
+	'(Latin) script; Indonesian forms are named as Indonesian, never taught as the norm. The CEFR describes what a\n' +
+	'learner can do, not which grammar to teach, and no Dewan Bahasa dan Pustaka text is reproduced: the selection\n' +
+	'and order of grammar points per level are qinqin\u2019s own, and the levels are estimates. Explanations, examples,\n' +
+	'IPA, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as\n' +
+	'native-speaker teachers, not yet by a person (REVIEW.md).';
+
 const PT_SOURCE_TAIL =
 	'The variety taught is European Portuguese (Portugal), in the spelling of the 1990 agreement as Portugal applies\n' +
 	'it; Brazilian forms are named as Brazilian, never taught as the norm. The CEFR describes what a learner can do,\n' +
@@ -196,7 +214,8 @@ const PT_DE_SOURCE = 'European Portuguese grammar explained in German, for Germa
 // noOrder, true when the sentence has a second correct word order, so the
 // review decides each word-order exercise) and soundsLevel (#738: the level
 // of the pronunciation lessons; each is tagged pronunciation and every example
-// has its IPA, and no lesson of another level carries that tag). Any pack's
+// has its IPA, and no lesson of another level carries that tag). The Malay pack
+// takes the same members, with ipaCheck (its own IPA symbols, checkMsIpa). Any pack's
 // lesson may carry topic tags (the contract's lowercase ids). The twins do not name each other
 // as sameAs: the Grammar page shows a lesson whose sameAs names a row of
 // the same level only inside that row, which would hide the German pack.
@@ -340,6 +359,22 @@ export const PACKS = {
 		statedOrder: true,
 		soundsLevel: 'sounds',
 		twin: 'es-grammar'
+	},
+	ms: {
+		dir: 'ms-grammar',
+		levels: MS_LEVELS,
+		scheme: null,
+		heading: '# Malay grammar — coverage',
+		source: MS_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 70,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		ipaCheck: checkMsIpa,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
 	}
 };
 
@@ -413,6 +448,20 @@ export function checkStress(text, reading) {
 	}
 	return '';
 }
+// The IPA of the Malay pack (#210): a broad transcription of Standard Malay of Malaysia, as English Wiktionary's
+// Malay entries write it, between slashes: the letters below, the tie bar (U+0361) of t͡ʃ and d͡ʒ, the stress marks ˈ
+// and ˌ, the syllable dot and spaces between words. Spelling letters that are not IPA (c, y, q) are refused.
+const MS_IPA = new Set([...'aeiouəɛɔbdfɡhjklmnŋɲprstvwxzʃʒɣʔ\u0361ˈˌ. ']);
+
+// checkMsIpa returns '' when reading is a Malay IPA transcription by the rule above, else the first problem.
+export function checkMsIpa(reading) {
+	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /saja ˈmakan nasi/';
+	for (const ch of Array.from(reading.slice(1, -1).normalize('NFD'))) {
+		if (!MS_IPA.has(ch)) return `${JSON.stringify(ch)} is not a symbol of the Malay IPA (spelling letters, capitals and punctuation are refused)`;
+	}
+	return '';
+}
+
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 // A topic tag (docs/contracts/grammar: the server's tagPattern and limits).
 const TAG = /^[a-z]+(-[a-z]+)*$/;
@@ -506,7 +555,7 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 		if (pack.readings) checkText(`${ep}.reading`, ex.reading, true, 500);
 		else if (pack.ipa && (ex.reading !== undefined || sounds)) {
 			checkText(`${ep}.reading`, ex.reading, true, 500);
-			const problem = checkIpa(ex.reading, pack.ipa === 'es' ? 'es' : 'pt');
+			const problem = pack.ipaCheck ? pack.ipaCheck(ex.reading) : checkIpa(ex.reading, pack.ipa === 'es' ? 'es' : 'pt');
 			if (problem) fail(`${ep}.reading: ${problem}`);
 		} else if (ex.reading !== undefined) fail(`${ep}.reading: this pack has no readings (leave the member out)`);
 		if (pack.stress && typeof ex.text === 'string') {
@@ -838,7 +887,7 @@ async function main(argv) {
 	const complete = args.includes('--complete');
 	if (args.some((a) => a !== '--check' && a !== '--complete')) {
 		fail(
-			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de] [--check] [--complete] [--authored <dir>] [--out <dir>]'
+			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|ms] [--check] [--complete] [--authored <dir>] [--out <dir>]'
 		);
 	}
 	const root = fileURLToPath(new URL('..', import.meta.url));
