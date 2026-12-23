@@ -66,7 +66,8 @@ export interface LanguageProfile {
 	 * The Practice drills of the language's grammar that read its own drill data (#722): `genders` (a noun's masculine,
 	 * feminine or neuter gender), `aspect-pairs` (a verb's aspect partner) and `case-endings` (a noun's case in a short
 	 * sentence), Russian's; `genders` (by the article o or a, el or la), `plurals` (a noun's plural that is not just -s) and
-	 * `verb-forms` (a verb's form for a person and tense), Portuguese's (#746) and Spanish's (#207).
+	 * `verb-forms` (a verb's form for a person and tense), Portuguese's (#746) and Spanish's (#207); `affixes` (a verb's
+	 * prefixed form, meN-, di- or ber-, in a sentence) and `classifiers` (a noun's counting word), Malay's.
 	 */
 	grammarDrills: readonly GrammarDrill[];
 	/**

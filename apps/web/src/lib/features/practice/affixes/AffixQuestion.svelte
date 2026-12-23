@@ -12,7 +12,7 @@
 
 	const data = $derived(item.data as AffixItemData);
 	const lang = studyLang('ms');
-	// The meanings, the sentence's translation and what a counting word counts are written in English.
+	// The meaning and the sentence's translation are written in English.
 	const english = glossLang('en');
 	let chosen = $state<{ key: string; choice: string } | null>(null);
 	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);

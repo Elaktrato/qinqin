@@ -99,4 +99,12 @@ describe('the drill registry', () => {
 		}
 		expect(DRILL_LANGUAGES.articles('pt')).toBe(false);
 	});
+
+	it('offers Malay its prefix and counting-word drills by its profile, and no other language', () => {
+		expect(availableDrillIds('ms', null)).toEqual(['translation', 'sentence-dictation', 'affixes', 'classifiers']);
+		expect(availableDrillIds('ms-MY', null)).toContain('classifiers');
+		for (const id of ['affixes', 'classifiers']) {
+			for (const language of ['ru', 'pt', 'zh', 'ja', 'id']) expect(DRILL_LANGUAGES[id](language)).toBe(false);
+		}
+	});
 });

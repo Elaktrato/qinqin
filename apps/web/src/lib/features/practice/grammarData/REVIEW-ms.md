@@ -29,4 +29,4 @@ the usual one first. Licence: CC BY 4.0 (`NOTICE`).
 Result: 100 roots, 183 sentences; 18 counting words, 157 nouns. The app never offers as wrong a counting word the
 noun's list names, and never buah for a noun counted with neither orang nor ekor (buah counts things in general).
 
-Review inputs and answers: the project's working files, `malay/drills/`.
+Review inputs and answers are kept outside the repository (the project's working files).
