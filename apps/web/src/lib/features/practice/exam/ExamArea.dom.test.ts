@@ -5,9 +5,14 @@ import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
+}));
+vi.mock('./running', async (importOriginal) => ({
+	...(await importOriginal<typeof import('./running')>()),
+	examStorage: vi.fn()
 }));
 vi.mock('./api', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./api')>()),
@@ -17,9 +22,10 @@ vi.mock('./api', async (importOriginal) => ({
 
 import type { StudyEventBody } from '#lib/api/types.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { goto } from '$app/navigation';
 import { listExamPacks } from './api';
 import ExamArea from './ExamArea.svelte';
-import type { RunningExam } from './running';
+import { examStorage, type RunningExam } from './running';
 
 const NOW = Date.parse('2026-12-23T09:00:00Z');
 let ctx: TestContext = testContext();
@@ -66,6 +72,7 @@ beforeEach(() => {
 	recorded = [];
 	vi.mocked(loadStudyHistory).mockResolvedValue({ examEvents: [] } as never);
 	vi.mocked(listExamPacks).mockResolvedValue([]);
+	vi.mocked(examStorage).mockReturnValue(localStorage);
 	vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => {
 		recorded.push(event);
 		return { ...event, seq: 1 } as never;
@@ -104,5 +111,31 @@ describe('the practice exam area', () => {
 		expect(localStorage.getItem(KEY)).toBeNull();
 		await Promise.resolve();
 		expect(recorded).toHaveLength(1);
+	});
+
+	it('stays busy until the report opens, so a second press hands nothing in', async () => {
+		localStorage.setItem(KEY, JSON.stringify({ ...exam(NOW - 60_000), answers: { 'n1-context-0001': 0 } }));
+		let release = (): void => {};
+		// A storage that cannot forget: the stored copy alone would not stop a second hand-in, only the busy state.
+		vi.mocked(examStorage).mockReturnValue({
+			getItem: (k) => localStorage.getItem(k),
+			setItem: (k, v) => localStorage.setItem(k, v),
+			removeItem: () => {}
+		});
+		render(ExamArea, { props: { workspace, route: { view: 'examRun' } }, context: ctx.context });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Check answers' }));
+		const button = await screen.findByRole('button', { name: 'Hand in' });
+		await waitFor(() => expect(vi.mocked(loadStudyHistory)).toHaveBeenCalledTimes(1));
+		vi.mocked(loadStudyHistory).mockImplementationOnce(
+			() => new Promise((done) => (release = () => done({ examEvents: [] } as never)))
+		);
+		await fireEvent.click(button);
+		await waitFor(() => expect(recorded).toHaveLength(1));
+		await fireEvent.click(button);
+		release();
+		await waitFor(() => expect(vi.mocked(goto)).toHaveBeenCalled());
+		await Promise.resolve();
+		expect(recorded).toHaveLength(1);
+		expect(vi.mocked(goto)).toHaveBeenCalledTimes(1);
 	});
 });

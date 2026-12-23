@@ -7,7 +7,7 @@
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useSession } from '#lib/context/context.ts';
-	import type { Workspace } from '#lib/api/types.ts';
+	import type { StudyEventBody, Workspace } from '#lib/api/types.ts';
 	import { loadStudyHistory } from '#lib/studycore/data.ts';
 	import { PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { practiceHref, type PracticeRoute } from '../route';
@@ -196,8 +196,22 @@
 			...rest
 		} = exam;
 		const event = examEvent(wsId, { ...rest, seconds }, now, ['en', getLanguage()]);
+		// Busy until the exam is cleared, so neither the button nor the clock hands it in twice meanwhile.
+		try {
+			return await keep(event, exam, wsId, mine, open);
+		} finally {
+			handingIn = false;
+		}
+	}
+
+	async function keep(
+		event: StudyEventBody,
+		exam: RunningExam,
+		wsId: number,
+		mine: number,
+		open: boolean
+	): Promise<boolean> {
 		const kept = await session.outbox.recordEvent(event);
-		handingIn = false;
 		if (kept === null) {
 			if (mine === seq) handInError = t('practice.exam.run.handInFailed');
 			return false;
@@ -270,7 +284,9 @@
 {:else if record !== null && route.view === 'examPrint'}
 	<ExamPrint {record} lang={workspace.language} />
 {:else if record !== null}
-	<ExamReport {record} note={history?.notes.get(record.id) ?? null} lang={workspace.language} onnote={saveNote} />
+	{#key record.id}
+		<ExamReport {record} note={history?.notes.get(record.id) ?? null} lang={workspace.language} onnote={saveNote} />
+	{/key}
 {:else if route.view === 'examReports' && history !== null}
 	<ExamReports {history} />
 {:else if error}
