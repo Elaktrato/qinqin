@@ -137,6 +137,8 @@
 			instructions: Object.fromEntries(pack.types.map((x) => [x.type, x.instruction]))
 		};
 		running = exam;
+		// The replaced exam goes from storage first, so a failed write cannot leave it behind.
+		clearRunning(storage, workspace.id);
 		persisted = saveRunning(storage, workspace.id, exam);
 		void goto(practiceHref({ view: 'examRun' }));
 	}
