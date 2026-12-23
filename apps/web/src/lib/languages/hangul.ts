@@ -326,10 +326,15 @@ export interface InitialRange {
  * word being typed (사ㄹ); one range per character. Null unless every character is a syllable block or one of the 19
  * initial consonants and at least one is a consonant.
  */
+/** The longest initial-consonant query (the server reads one condition per character); longer is none. */
+export const MAX_INITIAL_QUERY = 32;
+
 export function hangulInitialQuery(query: string): InitialRange[] | null {
 	const out: InitialRange[] = [];
 	let consonant = false;
-	for (const ch of normalizeHangul(query.trim())) {
+	const chars = [...normalizeHangul(query.trim())];
+	if (chars.length > MAX_INITIAL_QUERY) return null;
+	for (const ch of chars) {
 		if (isHangulSyllable(ch)) {
 			const c = ch.codePointAt(0)!;
 			out.push({ from: c, to: c });

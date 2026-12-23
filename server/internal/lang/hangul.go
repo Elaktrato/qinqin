@@ -427,6 +427,9 @@ type InitialRange struct{ From, To rune }
 // one of the 19 initial consonants and at least one is a consonant.
 func HangulInitialQuery(query string) []InitialRange {
 	query = NormalizeHangul(strings.TrimSpace(query))
+	if utf8.RuneCountInString(query) > MaxInitialQueryRunes {
+		return nil
+	}
 	var out []InitialRange
 	consonant := false
 	for _, r := range query {
@@ -448,6 +451,10 @@ func HangulInitialQuery(query string) []InitialRange {
 	}
 	return out
 }
+
+// MaxInitialQueryRunes bounds an initial-consonant query (one SQL condition
+// per character on the server): a longer query is no initial query.
+const MaxInitialQueryRunes = 32
 
 // MatchesInitialQuery reports whether form begins with the syllables q
 // stands for.

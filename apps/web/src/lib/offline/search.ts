@@ -248,7 +248,8 @@ async function prefixTier(
 /**
  * initialTier: in Korean, the entries with a written form an initial-consonant query stands for (hangulInitialQuery:
  * ㅅㄹ finds 사랑 and 사람, 사ㄹ 사랑), read through the forms' initials kept in the form index (chunks.ts); the forms as
- * long as the query first, then by rank, then the shortest, then id (the server's initialTier).
+ * long as the query first, then by rank, then the shortest, then id  (the server's initialTier). Like prefixTier it ranks at most TIER_CAP index hits, so a lone consonant in a
+ * large dictionary may rank its longer words apart from the server.
  */
 async function initialTier(
 	db: OfflineDB,
