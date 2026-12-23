@@ -5,8 +5,11 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels and theme decks (contract 269)
+## Spanish: the word page, IPA on cards, the gender, plural and verb-form drills, Starter words, topic labels, theme decks and the course (contract 269)
 
+- **A bundled `es-course`** (#207, Spanish plan S7): the course list (`GET /api/courses`) can now hold a Spanish course,
+  with a start section whose units open `es-grammar`'s sounds lessons and level sections filled from `es-levels`. The
+  course format and the answers are unchanged; a client shows it as any other course.
 - **`languages/profiles.json`, `es`**: `genderAid` `grammar` (a noun's gender from es-words' `grammar` attr), `ipa`
   true (its IPA readings follow Show IPA on cards, `settings/ipa-cards.json` gains Spanish cases) and `grammarDrills`
   `["genders", "plurals", "verb-forms"]`; `wordCounts` stays false (#207, Spanish plan S6).
