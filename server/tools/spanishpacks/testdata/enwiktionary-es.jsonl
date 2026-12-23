@@ -45,3 +45,4 @@
 {"word": "ñ", "lang": "Spanish", "lang_code": "es", "pos": "character", "senses": [{"glosses": ["the letter ñ"]}]}
 {"word": "house", "lang": "English", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["house"]}]}
 {"word": "roto", "lang_code": "es"
+{"word": "me", "lang": "Spanish", "lang_code": "es", "pos": "pron", "senses": [{"glosses": ["accusative of yo: me"], "tags": ["accusative", "form-of"], "form_of": [{"word": "yo"}]}, {"glosses": ["Used as an emphatic pronoun or as an expletive."], "tags": ["Latin-America", "colloquial"]}], "sounds": [{"ipa": "/me/"}]}

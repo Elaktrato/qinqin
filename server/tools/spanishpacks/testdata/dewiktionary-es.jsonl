@@ -4,3 +4,4 @@
 {"word": "capital", "lang": "Spanisch", "lang_code": "es", "pos": "noun", "senses": [{"glosses": ["Hauptstadt"]}], "sounds": [{"ipa": "kapiˈtal"}], "tags": ["feminine"]}
 {"word": "zebra", "lang": "Spanisch", "lang_code": "es", "pos": "noun", "senses": [{"glosses": ["Zebra"]}], "tags": ["feminine"]}
 {"word": "tortilla", "lang": "Spanisch", "lang_code": "es", "pos": "noun", "senses": [{"glosses": ["Kartoffelomelett"]}, {"glosses": ["Maisfladen"], "raw_tags": ["Mexiko"]}], "sounds": [{"ipa": "torˈtiʎa"}], "tags": ["feminine"], "forms": [{"form": "tortillas", "tags": ["plural"]}]}
+{"word": "estás", "pos": "unknown", "pos_title": "Konjugierte Form", "lang_code": "es", "lang": "Spanisch", "tags": ["form-of"], "senses": [{"glosses": ["2. Person Singular Indikativ Präsens Aktiv des Verbs estar"]}]}

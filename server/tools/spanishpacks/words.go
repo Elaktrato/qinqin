@@ -369,6 +369,19 @@ func sensesVariety(ss []sense) string {
 	return v
 }
 
+// formSensesAre reports whether every sense of the page that englishSenses leaves out as another word's form carries
+// the label v too: a word whose only kept sense is Latin American is still common Spanish when a form sense is not.
+func formSensesAre(e kEntry, v string) bool {
+	for _, s := range e.Senses {
+		if len(s.FormOf) > 0 && len(s.AltOf) == 0 {
+			if sv, _ := englishVariety(s, glossOf(s)); sv != v {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 // finish gives every full entry its variety from its senses, its senses in order (Spain and common ones before Latin
 // American ones: the Spanish of Spain is taught) and its tables and form rows from its page.
 func (lx *lexicon) finish() {
@@ -378,6 +391,9 @@ func (lx *lexicon) finish() {
 		}
 		if l.variety == "" {
 			l.variety = sensesVariety(append(slices.Clone(l.en), l.de...))
+			if !formSensesAre(l.entry, l.variety) {
+				l.variety = "" // me: "accusative of yo" is common Spanish beside a Latin American sense
+			}
 		}
 		l.en = latAmLast(l.en)
 		l.de = latAmLast(l.de)
@@ -461,7 +477,7 @@ func (lx *lexicon) assignKeys() {
 // speech (the one whose IPA matches, for homographs; the headword, for another spelling), or make an entry of their
 // own for a word English Wiktionary lacks. A form page is counted.
 func (lx *lexicon) addGerman(e kEntry) {
-	if isFormPage(e) || isAltPage(e) {
+	if isFormPage(e) || isAltPage(e) || slices.Contains(e.Tags, "form-of") { // "Konjugierte Form" pages tag the entry
 		lx.st.formPages++
 		return
 	}

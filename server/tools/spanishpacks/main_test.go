@@ -215,6 +215,7 @@ func TestWordsAndTables(t *testing.T) {
 		"gafas|noun":        {varietyES, ""},
 		"vale|interjection": {varietyES, ""},
 		"jugo|noun":         {varietyLatAm, ""}, // the Canaries and Latin America
+		"me|pronoun":        {"", ""},           // "accusative of yo" is common Spanish beside a Latin American sense
 		"carro|noun":        {"", ""},
 		"zebra|noun":        {varietyOld, "cebra"},
 		"Iraq|name":         {varietyOld, "Irak"},
@@ -225,7 +226,7 @@ func TestWordsAndTables(t *testing.T) {
 			t.Errorf("%s: variety %q spelling %q, want %q %q", key, l.Attrs["variety"], l.Attrs["spelling"], want[0], want[1])
 		}
 	}
-	for _, key := range []string{"Qatar|name", "bonita|adjective", "casas|noun", "dámelo|verb", "dímelo|verb"} {
+	for _, key := range []string{"Qatar|name", "bonita|adjective", "casas|noun", "dámelo|verb", "dímelo|verb", "estás|unknown"} {
 		if _, ok := ws[key]; ok {
 			t.Errorf("%s is an entry: misspellings and form pages make none", key)
 		}

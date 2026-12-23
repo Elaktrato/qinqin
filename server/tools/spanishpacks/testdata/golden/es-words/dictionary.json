@@ -39,6 +39,7 @@
     {"written":"al","key":"al|contraction","kind":"word","pos":["contraction"],"readings":[{"type":"ipa","value":"/al/"}],"attrs":{"grammar":"{\"pos\":\"other\",\"parts\":[\"a\",\"el\"]}"}},
     {"written":"dímelo","key":"dímelo|interjection","kind":"word","pos":["interjection"],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"banco","key":"banco|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"/ˈbanko/"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"bancos\"]}"}},
+    {"written":"me","key":"me|pronoun","kind":"word","pos":["pronoun"],"readings":[{"type":"ipa","value":"/me/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"tortilla","key":"tortilla|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"torˈtiʎa"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"tortillas\"]}"}}
   ]
 }
