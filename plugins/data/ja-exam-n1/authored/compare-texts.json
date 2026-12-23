@@ -441,6 +441,55 @@
 		]
 	},
 	{
+		"id": "n1-compare-texts-0012",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "動物を狭い所に閉じ込めて見せ物にしている、と動物園を批判する人がいる。しかし、数の減った動物を繁殖させ、そこで得た知識を保護に生かす仕事は、動物園が長年積み重ねてきたものだ。子どもが本物のゾウの前に立ち、その大きさやにおいに圧倒される経験も、映像では味わえない。動物について知りたいという気持ちは、そうした驚きから生まれる。もちろん、珍しい動物を何種類もそろえて競い合う時代は終わった。これからは飼う種類を絞り、一頭一頭に十分な広さと、退屈させない工夫を用意しなければならない。そのために入園料が多少上がるとしても、訪れる人は納得してくれるだろう。"
+				},
+				{
+					"label": "B",
+					"text": "動物園は動物の保護に役立っていると言われる。だが、飼われている動物がすべて絶滅の危機にあるわけではないし、増やした動物を野生に返すことは容易ではない。保護を掲げるのなら、すみかである森や海を守ることに、もっと力を注ぐのが筋だろう。檻の前で子どもが目にするのも、本来の暮らしから切り離された姿でしかない。今いる動物を放り出すことはできないので、すぐに閉園せよとは言わない。まずは種類を減らし、残った動物が少しでも快適に過ごせるようにする。そのうえで、将来は、その土地にすむ生き物を野外で観察するための施設へと、役割を変えていくべきではないか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-compare-texts-0012-1",
+				"stem": "動物園のこれからについて、AとBが共通して述べていることは何か。",
+				"choices": [
+					"その土地にすむ生き物を、中心に見せるようにする必要がある。",
+					"飼育する動物の種類を減らし、飼育環境をよくする必要がある。",
+					"繁殖させた動物を、これまで以上に積極的に野生に返す必要がある。",
+					"飼育にかかる費用を、利用者にも負担してもらう必要がある。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A wants fewer kinds of animals with enough space and stimulation for each; B wants fewer kinds and more comfort for those that remain. Returning animals to the wild is mentioned only by B, and as something difficult. A higher entrance fee appears only in A, and a facility for local wildlife only in B.",
+					"ja": "Aは「飼う種類を絞り、一頭一頭に十分な広さ」と工夫を用意するべきだと述べ、Bも種類を減らし、残った動物が快適に過ごせるようにすると述べている。野生に返すことに触れているのはBだけで、それも容易ではないとしている。入園料が上がることに触れているのはAだけ、その土地の生き物を観察する施設を提案しているのはBだけである。"
+				}
+			},
+			{
+				"id": "n1-compare-texts-0012-2",
+				"stem": "子どもが動物園で動物を見ることについて、AとBはどのように述べているか。",
+				"choices": [
+					"AもBも、広い場所で飼われている動物を見るのであれば、よい経験になると述べている。",
+					"Aは動物を保護する大切さが学べると述べ、Bは動物を怖がるようになるおそれがあると述べている。",
+					"Aは映像よりも正確な知識が得られると述べ、Bは映像で見るだけでも十分だと述べている。",
+					"Aは動物に興味を持つきっかけになると述べ、Bは本来の姿を見たことにはならないと述べている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A says that the wish to know about animals grows out of the amazement in front of a real elephant; B says that what children see is cut off from the animals' real life. A contrasts the experience with films for its force, not for accurate knowledge, and B does not mention films. A links protection to the zoo's breeding work, not to what children learn, and B says nothing about fear. Neither makes the value of the visit depend on the space the animals have.",
+					"ja": "Aは、本物のゾウを前にした驚きから、知りたいという気持ちが生まれると述べている。Bは、子どもが目にするのは「本来の暮らしから切り離された姿でしかない」と述べている。Aが映像と比べているのは経験の迫力で、知識の正確さではなく、Bは映像に触れていない。Aが保護について述べているのは動物園の仕事のことで、子どもが学ぶ内容ではない。Bは動物を怖がることにも触れていない。広い場所で飼われていればよい経験になるという条件は、どちらも述べていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-compare-texts-0013",
 		"section": "reading",
 		"type": "compare-texts",

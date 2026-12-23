@@ -531,6 +531,65 @@
 		]
 	},
 	{
+		"id": "n1-opinion-text-0012",
+		"section": "reading",
+		"type": "opinion-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ある奨学金の選考委員を、もう十年以上務めている。毎年二百人近い応募者から、五人を選ぶ。書類で絞り、面接をして点をつけると、上の三人はたいてい誰の目にも明らかだ。難しいのはその下で、五番目と六番目の差は、百点満点で一点にも満たない。面接の順番が違っていれば入れ替わったかもしれない。正直に言えば、その程度の差である。\n\n一昨年、かつての奨学生から手紙が届いた。研究者として就職が決まったという。うれしく読み進めるうちに、「努力は必ず報われると、あのとき知りました」という一文で目が止まった。彼は、五番目に選ばれた人だった。並外れた努力をしてきたことは、私もよく知っている。だが、私は六番目の人の顔も覚えていた。同じ日に、__あの人は何を知ったことになるのだろうか__。\n\n努力が報われたと喜ぶのは、少しも悪いことではない。ただ、その言葉は、裏を返せば、報われなかった人は努力が足りなかったのだという意味にもなる。言った本人に、そのつもりがなくてもである。\n\nこの話をすると、同僚の委員は顔をしかめた。「運で決まるなどと言ったら、誰も努力しなくなりますよ」。もっともな心配だが、私はそうは思わない。二百人の中で六番目までに残るのは、運だけではとうてい無理だ。努力は、いわば、くじを引ける場所まで人を連れていってくれる。しかし、当たり外れまでは決められない。この二つを分けて考えれば、努力の値打ちは少しも下がらない。むしろ、外れを引いた人が、自分の努力まで外れだったと思わずに済む。\n\nそこで、昨年の選考から、最後まで残って選ばれなかった人への通知を改めた。「慎重に審査した結果」という決まり文句をやめ、選ばれた人との間に確かな差は見いだせなかったと、はっきり書くことにしたのである。選考の権威に傷が付くという反対もあったが、事実なのだからと押し切った。\n\nその通知を受け取った一人が、今年、再び応募してきた。面接で理由を尋ねると、「差はなかったと書いてありましたから」と答えた。運の働きを認めることは、人を投げやりにさせるとは限らない。もう一度引いてみよう、という気にさせることもあるのだ。努力の力だけを語る言葉は、勝った人の耳には心地よい。だが、負けた人に次の一歩を促すことは、それだけでは難しいのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-opinion-text-0012-1",
+				"stem": "__あの人は何を知ったことになるのだろうか__とあるが、筆者はどのようなことを心配しているのか。",
+				"choices": [
+					"努力では上回っていたのに選ばれず、五番目の人を恨んだのではないかということ",
+					"差がほとんどなかったのに、努力が足りなかったと受け止めたのではないかということ",
+					"面接の順番のせいで落とされたと知って、選考に不信感を抱いたのではないかということ",
+					"選ばれなかった理由を知らされず、次に何をすればよいか迷ったのではないかということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "If the chosen one learned that effort is always rewarded, the one who just missed out would have to conclude that their effort was too small, although the two were nearly equal. That the order of interviews may have mattered is the writer's own reflection, not something the applicant was told. The text does not say that the sixth put in more effort or bore a grudge, and the trouble lies in the lesson drawn from the result, not in a missing explanation of what to do next.",
+					"ja": "五番目の人が「努力は必ず報われる」と知ったのなら、差のほとんどなかった六番目の人は、自分の努力が足りなかったと知ったことになってしまう。次の段落でも、このことを説明している。面接の順番の話は筆者自身の考えで、本人が知らされたわけではない。六番目の人の努力が上回っていたとも、五番目の人を恨んだとも述べていない。問題にしているのは結果から引き出される教訓で、次に何をすればよいかの説明がなかったことではない。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0012-2",
+				"stem": "同僚の心配に対して、筆者はどのように考えているか。",
+				"choices": [
+					"努力の結果は運で決まってしまうので、努力を勧めすぎないほうがよい。",
+					"努力を続けていれば、いつかは運も味方してくれるので、必ず報われる。",
+					"努力しなければ運が働くところまで行けないので、努力の価値は変わらない。",
+					"努力する人は運を気にしないので、事実を話しても影響はない。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Effort takes a person to the place where the lot is drawn, so it keeps its worth even though it cannot decide the draw. The writer does not advise against effort. That effort will surely be rewarded in the end is the idea in the letter which the writer questions. Nothing is said about hard-working people not caring about luck; the writer's point is that effort and luck should be kept apart.",
+					"ja": "努力は「くじを引ける場所まで」人を連れていくもので、当たり外れは決められなくても、その値打ちは下がらないと述べている。努力を勧めないほうがよいとは述べていない。努力すれば必ず報われるというのは、筆者が疑問を感じた手紙の言葉に近い。努力する人が運を気にしないという話はなく、筆者は努力と運を分けて考えようと言っているのである。"
+				}
+			},
+			{
+				"id": "n1-opinion-text-0012-3",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"結果には運も関わると認めることが、報われなかった人の力になる。",
+					"結果が運に左右されることのないように、選考の方法を改めるべきだ。",
+					"努力は報われると伝えることが、人に次の挑戦を促す。",
+					"成功した人は、努力ではなく運のおかげだったと考えるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The new notice, which admitted that there was no clear difference, led one person to try again; recognising luck can encourage those who lost. The writer changed the wording of the notice, not the way of choosing. The effort of the successful is fully acknowledged, so it is not replaced by luck. That words about effort alone encourage a next step is what the last sentences doubt.",
+					"ja": "差がなかったと認めた通知をきっかけに、再び応募した人がいる。運の働きを認めることが、もう一度挑もうという気にさせるというのである。筆者が改めたのは通知の文面で、選考の方法ではない。成功した人の努力は十分に認めており、努力ではなく運だとは述べていない。努力の力だけを語る言葉では、負けた人に次の一歩を促すのは難しいとしている。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-opinion-text-0013",
 		"section": "reading",
 		"type": "opinion-text",

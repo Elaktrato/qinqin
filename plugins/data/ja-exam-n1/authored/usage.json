@@ -1242,6 +1242,144 @@
 		}
 	},
 	{
+		"id": "n1-usage-0063",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "食い止める",
+		"choices": [
+			"健康のことを考えて、父は先月から酒を食い止めている。",
+			"道を尋ねようと、前を歩いていた人を食い止めた。",
+			"土地の言葉が失われていくのを食い止めようと、住民たちは年寄りの昔話を録音している。",
+			"忘れないように、先生の話の要点を手帳に食い止めた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "食い止める: to keep something harmful from spreading or going further, here the loss of a local dialect. Stopping a passer-by to speak to them is 呼び止める, giving up drink is やめる or 断つ, and writing something down so as not to forget it is 書き留める.",
+			"ja": "「食い止める」は、被害や悪い変化がそれ以上進むのを防ぐこと。話しかけるために人を止めるのは「呼び止める」、酒を飲む習慣をなくすのは「やめる・断つ」、忘れないように書いておくのは「書き留める」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "食い止める",
+				"reading": "くいとめる"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0064",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "失脚",
+		"choices": [
+			"凍った坂道で失脚し、腰を強く打ってしまった。",
+			"売れ行きの伸びなかったその菓子は、発売から半年で失脚した。",
+			"二年の任期を終えた委員長は、先月、円満に失脚した。",
+			"改革を急いで味方まで敵に回したその宰相は、わずか一年で失脚した。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "失脚: being forced out of a position of power. Losing one's footing on ice is 足を滑らせる or 転倒する. A chair who leaves in good order at the end of the term is 退任する, as nobody has forced them out. A product that is no longer sold is 店頭から姿を消す or 販売中止になる.",
+			"ja": "「失脚」は、失敗や政争などのために、権力のある地位を追われること。「脚」という字が入っているが、坂道で転ぶのは「足を滑らせる・転倒する」と言う。任期を終えて円満に地位を離れるのは、追われたのではないので「退任する」、商品が売られなくなるのは「店頭から姿を消す・販売中止になる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "失脚",
+				"reading": "しっきゃく"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0065",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "仲裁",
+		"choices": [
+			"仕事と育児を仲裁するために、勤務時間を短くしてもらった。",
+			"外国人の客と店員の間に入って、二人の会話を仲裁した。",
+			"漁場の境をめぐる二つの村の争いは、寺の住職の仲裁でようやく収まった。",
+			"不動産会社の仲裁で、駅から近い部屋を借りることができた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "仲裁: stepping in between two sides in a dispute to settle it. An agency bringing tenant and landlord together is 仲介, putting what two people say into each other's language is 通訳, and combining work and childcare is 両立させる.",
+			"ja": "「仲裁」は、争っている両者の間に入って、争いをやめさせること。部屋の貸し借りの間に立つのは「仲介」、言葉のわからない二人の会話を助けるのは「通訳」、仕事と育児のどちらも成り立たせるのは「両立」と言い、いずれも争いを収めることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "仲裁",
+				"reading": "ちゅうさい"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0066",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "なつく",
+		"choices": [
+			"汗でぬれたシャツが背中になついて、気持ちが悪い。",
+			"けがの手当てをしたカラスがすっかりなつき、庭に出ると肩に止まるようになった。",
+			"弟子たちは師匠の教えに忠実になつき、毎朝五時に起きて稽古をした。",
+			"昨日聞いた曲が耳になついて、仕事中も頭から離れない。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "なつく: (of an animal or a child) to become attached to a person. A wet shirt sticking to one's back is 張り付く, following a master's teaching is 従う, and a tune that stays in one's ear is 耳に残る or 耳につく.",
+			"ja": "「なつく」は、動物や子どもなどが人に慣れて親しむこと。ぬれたシャツが背中から離れないのは「張り付く」と言い、師匠の教えには「従う」を使う。曲が頭から離れないのは「耳に残る・耳につく」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "なつく",
+				"reading": "なつく"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0067",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "軽率",
+		"choices": [
+			"旅先で知り合ったばかりの人に、家の鍵の隠し場所まで話すとは軽率だ。",
+			"大した失敗ではないのだから、そう落ち込まずに軽率に考えればいい。",
+			"お困りのことがございましたら、どうぞ軽率にご相談ください。",
+			"この調理器具は扱いが軽率で、料理の苦手な人にも人気がある。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "軽率: rash, acting without enough thought, always as a criticism. Inviting someone to ask without hesitation is 気軽に, not taking a failure too hard is 気楽に, and a tool that is simple to use is 手軽 or 簡単.",
+			"ja": "「軽率」は、よく考えずに行動する様子を批判して言う語である。遠慮せずに相談してほしいときは「気軽に」、失敗を深刻に受け止めないようにと励ますときは「気楽に」、扱いやすい道具については「手軽・簡単」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "軽率",
+				"reading": "けいそつ"
+			}
+		}
+	},
+	{
+		"id": "n1-usage-0068",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "いかにも",
+		"choices": [
+			"妹は、いかにも興味がなさそうな顔をしながら、横目でこちらの様子をうかがっていた。",
+			"いかにも値段が安くても、使わない物なら買うべきではない。",
+			"三年にわたる失敗の末に、いかにも実験が成功した。",
+			"急ぎの荷物ですので、いかにも今日中に届けてください。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "いかにも with そうな: looking for all the world as if, here pretending to have no interest. However cheap something is needs いくら or いかに with ても, a strong request is 必ず or 何としても, and success after long effort is ついに or とうとう.",
+			"ja": "「いかにも」は、多く「いかにも〜そうだ」「いかにも〜らしい」の形で、誰が見てもそう見える様子を強めて言う。「どんなに安くても」という意味なら「いくら・いかに」、強く頼むときは「必ず・何としても」、長い努力の末の成功には「ついに・とうとう」を使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "いかにも",
+				"reading": "いかにも"
+			}
+		}
+	},
+	{
 		"id": "n1-usage-0069",
 		"section": "vocab",
 		"type": "usage",

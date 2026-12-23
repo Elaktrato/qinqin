@@ -1584,6 +1584,182 @@
 		]
 	},
 	{
+		"id": "n1-medium-text-0042",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "市民オーケストラでビオラを弾いている。曲によっては、出版社から楽譜を借りて演奏する。届いた楽譜には、たいてい前に使った人の鉛筆の跡が残っている。返すときに消す決まりなのだが、消し残しがあるのだ。\n\n以前の私は、練習を始める前にまず消しゴムを手にした。他人の解釈に惑わされず、作曲家の書いたものとだけ向き合いたかったからである。ある曲では、何でもなさそうな小節の上に、小さな眼鏡の絵が描いてあった。ばかばかしいと思って消した。ところが、全員で合わせてみると、その小節で私だけが飛び出してしまった。テンポが緩むところなのに、楽譜から目を上げていなかったのだ。眼鏡は、「ここで指揮者を見よ」という印だったのである。\n\nそれ以来、鉛筆の跡を丁寧に見るようになった。印が付いているのは、華やかな聞かせどころとは限らない。むしろ、易しそうで油断しやすい箇所に多い。印刷された音符が伝えるのは、作曲家の望んだ音である。それに対して鉛筆の跡が伝えるのは、その音を出そうとした人が、どこで失敗したかだ。会ったこともない誰かのつまずきに、私は何度も助けられてきた。\n\n今使っている楽譜も、来月には返さなければならない。決まりだから、自分の書き込みは消すつもりだ。ただ、一か所だけ、__消しゴムの力を少し緩めよう__と思っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0042-1",
+				"stem": "以前の筆者が、練習の前に書き込みを消していたのはなぜか。",
+				"choices": [
+					"書き込みがあると、印刷された音符が読みにくかったから",
+					"書き込みの多くが、易しい箇所に付けられたものだったから",
+					"前の奏者の考えに影響されずに、曲を理解したかったから",
+					"使う前に消しておくように、出版社から求められていたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer wanted to face what the composer wrote, without being misled by another player's interpretation. The rule about erasing applies on returning the music, not before using it. Marks making the notes hard to read are not mentioned, and that the marks tend to be at easy-looking places was noticed only later.",
+					"ja": "「他人の解釈に惑わされず、作曲家の書いたものとだけ向き合いたかった」とある。消す決まりがあるのは返すときで、使う前ではない。音符が読みにくいという話は出てこない。印が易しそうな箇所に多いことは、後になって気づいたことで、消していた理由ではない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0042-2",
+				"stem": "__消しゴムの力を少し緩めよう__とあるが、筆者はなぜそう思っているのか。",
+				"choices": [
+					"作曲家の意図を、次に使う人に正しく理解してほしいから",
+					"自分がつまずいた箇所を、次に使う人に伝えたいから",
+					"強くこすって楽譜を傷めると、返すときに困るから",
+					"前の奏者が残した印を、そのまま保存しておきたいから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The marks tell where someone went wrong, and the writer has often been helped by them, so one of the writer's own marks is to stay faintly visible for the next player. The marks in question are 自分の書き込み, not those of earlier players. The composer's wishes are conveyed by the printed notes, and damage to the paper is not mentioned.",
+					"ja": "鉛筆の跡は失敗した箇所を伝えるもので、筆者はそれに助けられてきた。そこで、自分の印も一か所だけ、かすかに残して次の人に伝えようとしている。消すのは「自分の書き込み」で、前の奏者の印ではない。作曲家の望んだ音を伝えるのは、印刷された音符のほうである。楽譜を傷める心配については述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0043",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "深い海の生き物が光ると聞けば、暗い所で周りを照らすためだろうと考えたくなる。確かに、光で餌をおびき寄せるものや、仲間に合図を送るものもいる。だが、水深数百メートルの辺りにすむ小魚やイカには、腹の側に発光器を並べたものが少なくない。下のほうばかり照らして、何の役に立つのだろうか。\n\nこの深さは、実は完全な暗闇ではない。昼間なら、海面からごくわずかな光が届いている。下にいる敵が見上げると、その薄明かりを背にして、小魚の体は黒い影となって浮かび上がる。そこで小魚は、上から来る光と同じくらいの明るさで腹を光らせる。すると、影は背景に溶け込み、下からは見えにくくなる。__光ることで姿を消している__わけだ。\n\nおもしろいのは、明るければよいというものではないことだ。弱すぎれば影が残り、強すぎれば自分が目立ってしまう。しかも、海面から届く光は、時刻や天気によって変わる。そのため、周りの明るさに合わせて腹の光を加減する種類もいる。\n\n隠れるというと、私たちは暗がりで息を潜める姿を思い浮かべる。しかし、周りが少しでも明るければ、暗いままでいるものがかえって目を引く。会議で最後まで一言も話さなかった人が、妙に皆の記憶に残ってしまうのも、これと似ているのかもしれない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0043-1",
+				"stem": "__光ることで姿を消している__とは、どういうことか。",
+				"choices": [
+					"強い光を急に放って、下にいる敵の目をくらませているということ",
+					"体の一部だけを強く光らせて、敵の注意をほかの魚へ向けさせているということ",
+					"仲間と一斉に光って、一匹だけが狙われるのを防いでいるということ",
+					"上からの光と明るさをそろえて、体の影を目立たなくしているということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The small fish gives off about as much light as comes from above, so its dark outline melts into the background. Light that is too strong would make it stand out, so it does not dazzle the enemy. Drawing attention elsewhere is not mentioned, and signals to companions belong to other uses of light named in the first paragraph; glowing as a group is not described.",
+					"ja": "上から来る光と同じくらいの明るさで腹を光らせ、黒い影を背景に溶け込ませるという意味である。強すぎれば自分が目立つとあるので、敵の目をくらませるのではない。敵の注意をほかへ向けるという話はない。仲間への合図は、第一段落で光の別の使い方として挙げられているだけで、一斉に光るとは述べていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0043-2",
+				"stem": "この文章で筆者が述べていることは何か。",
+				"choices": [
+					"身を隠すためにどうすべきかは、周囲の状態によって変わる。",
+					"身を隠すには、できるだけ暗い場所を選んで動かずにいるのがよい。",
+					"明るく光る生き物ほど、敵に見つかりにくくなる。",
+					"深海の生き物が光るのは、いずれも敵から身を守るためだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In a place with even a little light, staying dark attracts attention, and the fish has to match the light around it. Hiding in the dark is the common idea that the writer corrects. Some deep-sea creatures use light to attract prey or to signal, so not all of it is for defence, and light that is too strong makes the animal stand out.",
+					"ja": "周りが少しでも明るければ暗いままのものが目を引くとあり、魚も周囲の明るさに合わせて光を加減する。暗がりに隠れるのがよいというのは、筆者が見直している一般的な考えである。餌をおびき寄せたり合図を送ったりする光もあるので、いずれも身を守るためだとは言えない。強すぎれば自分が目立つとあるので、明るいほど見つかりにくいというのも誤り。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0044",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "洋服の直しを仕事にしている。服を預かると、私はまず裏返して、縫い代を確かめる。縫い目の内側に隠れた、布の余りのことだ。表からは見えないが、これがどれだけ残っているかで、どこまで直せるかがほぼ決まってしまう。\n\n先日、三十年前に仕立てた背広を息子に着せたい、という客が来た。息子は胸も腰回りも一回り大きい。無理だろうと思いながら裏を返すと、縫い代が指二本分もあった。それを使って幅を広げ、背広は無事、息子の体に収まった。同じ日に持ち込まれた新しい上着のほうは、ほんの一センチ広げてほしいという注文だったのに、断るしかなかった。縫い代が、ぎりぎりまで切り詰められていたのである。\n\n布を無駄にしないという点では、新しい上着のほうがよくできている。軽いし、着た姿もすっきりする。私も若い頃は、客の体に寸分の狂いもなく合わせることだけを考え、余った布は惜しげもなく切り落としていた。だが、それは__服を今日の体に縛りつけること__でもあった。人は太りもすれば痩せもする。着る人が替わることさえある。\n\n背広を受け取りに来た客に、「仕立てた人は、息子のことまで考えていたんでしょうか」と聞かれた。そうではないと思う。先のことはわからない、ということだけを、よくわかっていたのだろう。だからこそ、誰も見ない所に布を残しておいたのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0044-1",
+				"stem": "__服を今日の体に縛りつけること__とは、どういうことか。",
+				"choices": [
+					"着る人の希望を聞かずに、作る側の好みの形に仕上げること",
+					"余った布を切り落として、服をできるだけ軽く仕上げること",
+					"今の体にだけ合わせて、後から直せない服にしてしまうこと",
+					"体に合う服を着続けられるように、体型を保つよう客に求めること"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer used to fit the customer's present body exactly and cut the spare cloth away, so nothing was left to let out when the body or the wearer changed. Bodies are said to change, but customers are not asked to keep their shape. Cutting the cloth off does make a garment lighter, but that is named as an advantage, not as what binds it to today's body. The writer did fit the customer; ignoring the wearer's wishes is not mentioned.",
+					"ja": "今の体に寸分の狂いもなく合わせ、余った布を切り落としてしまうと、体型や着る人が変わったときに直すことができない、という意味である。人の体は変わると述べているだけで、体型を保つよう客に求めたとは書かれていない。軽く仕上がることは、縫い代の少ない服の長所として挙げたもので、「今日の体に縛りつける」ことの説明にはならない。客の体に合わせていたのであって、作る側の好みで仕上げたという話もない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0044-2",
+				"stem": "この文章で筆者が述べていることは何か。",
+				"choices": [
+					"昔の服は今の服より丈夫なので、直して着続けるほうがよい。",
+					"先の変化を正確に見通したうえで、それに合う物を作るべきだ。",
+					"材料を無駄なく使うことが、長く使える物を作ることにつながる。",
+					"先のことがわからないからこそ、余りを残しておくことに意味がある。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The tailor of the old suit did not foresee the son; knowing that the future cannot be known, they left cloth where nobody would see it. Foreseeing the change exactly is what the writer says did not happen. Using the cloth without waste made the new jacket impossible to alter. The two garments differ in the spare cloth inside, and how strong they are is not compared.",
+					"ja": "背広を仕立てた人は、息子のことを予想していたのではなく、先のことはわからないと知っていたから布を残したのだ、と述べている。変化を正確に見通すというのは、「そうではないと思う」と退けた考えである。布を無駄なく使った新しい上着は、かえって直すことができなかった。二つの服の違いは縫い代の量で、どちらが丈夫かは比べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-medium-text-0045",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "小学校で栄養士をしている。保護者と子どもの講習会で、苦味を調べる試験紙を配ったことがある。ある物質を染み込ませた紙で、舌に載せると、強い苦味を感じる人もいれば、ほとんど何も感じない人もいる。その違いには、生まれつきの体質が大きく関わっている。\n\nある母親は、日頃から息子の野菜嫌いを「わがまま」だと嘆いていた。試験紙を口に入れた息子は、顔をゆがめてすぐに吐き出した。母親のほうは、何の味もしないと言う。もう一枚、今度は念入りに舌に載せたが、やはり何も感じない。しばらく黙っていた彼女は、やがて、「__同じものを食べていたんじゃなかったのね__」とつぶやいた。\n\n体質だから仕方がない、と言いたいのではない。苦味を強く感じる子でも、調理の工夫や慣れによって、食べられるようになることは多い。ただ、苦味を感じない人が「それくらい我慢しなさい」と言うのは、平らな道を行く人が、坂を上る人に「遅い」と言うようなものだ。あの母親は、息子が一口しか食べなかった日にも、「一口食べたね」と声をかけるようになったという。\n\n「おいしいね」と言い合うとき、私たちは同じ味を分かち合っているつもりでいる。だが、隣の人の舌が何を感じているのか、本当のところはわからない。それを忘れずにいるだけで、食卓でかける言葉はずいぶん変わるはずだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-medium-text-0045-1",
+				"stem": "__同じものを食べていたんじゃなかったのね__とあるが、母親は何に気づいたのか。",
+				"choices": [
+					"息子は、野菜の味を何とか好きになろうと努めていたこと",
+					"息子は、自分にはわからない苦味を感じていたこと",
+					"息子は、自分に隠れて野菜を残していたこと",
+					"息子に配られた紙だけが、特に苦いものだったこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The same paper was bitter to the son and tasteless to the mother, so the vegetables they shared must have tasted different to him. Hiding leftovers is not mentioned. The difference comes from the people, not from the paper: she tried a second one with the same result. That the son was trying to like vegetables is not said; the mother had thought him selfish.",
+					"ja": "同じ紙でも、息子は強い苦味を感じ、母親は何も感じなかった。そのことから、同じ野菜を食べても、息子は自分とは違う味を感じていたのだと気づいたのである。隠れて残していたという話はない。違いは体質によるもので、息子の紙だけが苦かったのではない。息子が野菜を好きになろうと努めていたとも書かれていない。"
+				}
+			},
+			{
+				"id": "n1-medium-text-0045-2",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"感じ方は人によって違うと意識して、相手に声をかけるべきだ。",
+					"野菜嫌いは体質によるので、大人になるまで直らない。",
+					"苦味を強く感じる子には、苦い野菜を食べさせる必要はない。",
+					"家族で味の感想を言い合えば、互いの味覚が似てくる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last paragraph says that remembering the difference changes what one says at the table. The writer does not want to give up on bitter vegetables: with cooking and habit, many children come to eat them, which also contradicts the idea that the dislike cannot change. Exchanging おいしいね is only an example of believing that a taste is shared.",
+					"ja": "隣の人が何を感じているかはわからないと忘れずにいれば、かける言葉が変わると述べている。「体質だから仕方がない、と言いたいのではない」とあり、工夫や慣れで食べられるようになることは多いとしているので、食べさせる必要はないという考えも、直らないという考えも合わない。「おいしいね」と言い合うことは、同じ味だと思い込んでいる例として挙げただけである。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-medium-text-0046",
 		"section": "reading",
 		"type": "medium-text",

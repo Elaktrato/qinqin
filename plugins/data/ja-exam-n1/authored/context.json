@@ -1472,6 +1472,167 @@
 		}
 	},
 	{
+		"id": "n1-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ひとたび太鼓の前に立つと、小柄な彼女は、見る者を圧倒するほどの熱気を全身から（　　）する。",
+		"choices": [
+			"分散",
+			"発揮",
+			"発散",
+			"発信"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "熱気を発散する: to give off heat or energy, here from her whole body. 発揮 is showing an ability to the full (実力を発揮する), 発信 is sending out information, and 分散 is splitting something up among several places; none of them goes with 熱気 coming off a body.",
+			"ja": "「発散」は、内にこもった熱や力、感情などを外へ放つことで、「全身から熱気を発散する」と言う。「発揮」は「実力を発揮する」のように能力を十分に表すこと、「発信」は情報などを外へ送り出すこと、「分散」は一か所にあるものを分けて散らすことを表し、体から熱気が出る様子には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "発散",
+				"reading": "はっさん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ひびの入った仏像の状態を確かめるため、博物館は熟練の修復技師を山寺に（　　）した。",
+		"choices": [
+			"派遣",
+			"委託",
+			"配属",
+			"発送"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "派遣する: to send a person somewhere for a particular task. 配属 is assigning an employee to a department of the organisation, 発送 is sending off goods, and 委託 is entrusting work to someone (専門家に調査を委託する), so a person is not its object.",
+			"ja": "「派遣」は、ある任務のために人を送ること。「配属」は社員などを組織の中の部署に割り当てること、「発送」は荷物などの品物を送り出すことを表す。「委託」は「専門家に調査を委託する」のように、仕事を人に任せることなので、「修復技師を山寺に」という形には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "派遣",
+				"reading": "はけん"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "三十年間照明係一筋だった彼を、劇場は次の支配人に（　　）し、周囲を驚かせた。",
+		"choices": [
+			"抽出",
+			"採択",
+			"発掘",
+			"抜擢"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "人を〜に抜擢する: to pick someone out for an important post, often unexpectedly. 採択 is adopting a proposal or resolution, 抽出 is extracting a sample or component, and 発掘 is digging up, or discovering hidden talent; one can 発掘する a talented person, but not 支配人に発掘する, that is, put them in a post by it.",
+			"ja": "「抜擢」は、多くの人の中から特に選び出して、重要な役目に就かせること。「採択」は提案や決議などを選んで取り上げること、「抽出」は全体から一部の資料や成分を抜き出すことを表す。「発掘」は隠れた人材を見つけ出すという意味でも使うが、「支配人に」のように、ある地位に就かせることは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "抜擢",
+				"reading": "ばってき"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "似顔絵の面白さは、眉の濃さや鼻の形といった特徴を、本人が苦笑するほど（　　）して描くところにある。",
+		"choices": [
+			"誇張",
+			"増強",
+			"誇示",
+			"拡張"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "特徴を誇張する: to exaggerate features, which is what makes the sitter smile wryly. 誇示 is showing off one's own power or wealth, 拡張 is enlarging a road, a building or a business, and 増強 is reinforcing strength or capacity.",
+			"ja": "「誇張」は、実際よりも大げさに表すこと。似顔絵では、特徴を大げさに描くことで面白さが生まれる。「誇示」は自分の力や富などを得意げに見せること、「拡張」は道路や事業などの範囲を広げること、「増強」は設備や兵力などを増やして強くすることを表し、いずれも絵の描き方には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "誇張",
+				"reading": "こちょう"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "曽祖母の日記には近所の人の悪口も多く、人に見せても（　　）箇所だけを選んで冊子にまとめた。",
+		"choices": [
+			"心もとない",
+			"抜け目ない",
+			"差し支えない",
+			"かけがえのない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜ても差し支えない: it does no harm to do so. Only passages that could safely be shown went into the booklet. 抜け目ない is shrewd, never missing a chance, かけがえのない is irreplaceable, and 心もとない is uncertain, not to be relied on; none of them follows 見せても in this way.",
+			"ja": "「〜ても差し支えない」は、そうしても不都合がないという意味。悪口の多い日記から、見せても問題のない箇所だけを選んだのである。「抜け目ない」は自分の得になる機会を逃さない様子、「かけがえのない」はほかに代わるものがないほど大切な様子、「心もとない」は頼りなくて不安な様子を表し、「見せても」という条件につながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "差し支える",
+				"reading": "さしつかえる"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "家族だけを招き、花も庭で摘んできたもので済ませた二人の結婚式は、（　　）ながら心に残るものだった。",
+		"choices": [
+			"手薄",
+			"質素",
+			"希薄",
+			"簡潔"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "質素: plain and without luxury, as a wedding with garden flowers and only the family is. 簡潔 is concise and is said of texts or explanations, 手薄 means too few people or goods on hand (警備が手薄), and 希薄 is thin or weak (人間関係が希薄).",
+			"ja": "「質素」は、ぜいたくをせず、飾り気がないこと。家族だけを招き、庭の花を使った式の様子に合う。「簡潔」は文章や説明が短く要領を得ていること、「手薄」は「警備が手薄だ」のように人手や手持ちの品が少ないこと、「希薄」は「人間関係が希薄だ」のように濃度や気持ちなどが薄いことを表し、式の様子を表すのには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "質素",
+				"reading": "しっそ"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "最後の客を見送って店の明かりを消したとたん、閉店の寂しさが一気に（　　）きた。",
+		"choices": [
+			"駆け寄って",
+			"持ち寄って",
+			"押し寄せて",
+			"詰め寄って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "寂しさが押し寄せてくる: a feeling comes over one like a wave. 詰め寄る is stepping up to someone to press them for an answer, 駆け寄る is running up to someone, and 持ち寄る is each person bringing something along; their subjects are people (or, for 駆け寄る, also animals), not feelings.",
+			"ja": "「押し寄せる」は、波や大勢の人のほか、感情などが激しい勢いで迫ってくることも表す。「詰め寄る」は返事などを求めて相手に迫ること、「駆け寄る」は走って近づくこと、「持ち寄る」はそれぞれが物を持って集まることで、いずれも人や動物の動作を表し、「寂しさが」とは結び付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "押し寄せる",
+				"reading": "おしよせる"
+			}
+		}
+	},
+	{
 		"id": "n1-context-0081",
 		"section": "vocab",
 		"type": "context",

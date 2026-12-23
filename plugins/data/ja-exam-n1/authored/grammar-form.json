@@ -1674,6 +1674,191 @@
 		}
 	},
 	{
+		"id": "n1-grammar-form-0104",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "染め物師（　　）者、人の目に触れない裏地の染めにこそ、手を抜いてはならない。",
+		"choices": [
+			"めいた",
+			"ともあろう",
+			"たる",
+			"まがいの"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nたる者: one who holds the position of N, followed by what such a person must do. ともあろう者 also names a position, but it goes with surprise or criticism at unworthy behaviour (染め物師ともあろう者が…とは). めいた means having an air of N (冗談めいた話), and まがいの an imitation close to N (詐欺まがいの商売); neither presents someone as a true dyer with a duty to live up to.",
+			"ja": "「Nたる者」は、Nという立場にある者はという意味で、後には、その立場にふさわしい義務や心構えが来る。「ともあろう者」も立場を取り上げるが、「染め物師ともあろう者が色を間違えるとは」のように、ふさわしくない行いへの驚きや非難を表す。「めいた」は「冗談めいた話」のように、それらしい感じがすること、「まがいの」は「詐欺まがいの商売」のように、それとよく似ていることを表し、本物の染め物師としての心構えを述べるこの文には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-taru"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0105",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "弟は、一度へそを（　　）、こちらが何を言おうと三日は口を利いてくれない。",
+		"choices": [
+			"曲げたところで",
+			"曲げたが最後",
+			"曲げつつも",
+			"曲げるまでもなく"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Vたが最後: once that has happened, there is no way back; once he sulks, he stays silent for three days. Vたところで means that doing it would be no use, つつも is although, and までもなく is without needing to; none of them presents the silence as the unavoidable result of his sulking.",
+			"ja": "「Vたが最後」は、一度そうなったら、もうどうにもならないという意味で、機嫌を損ねると三日は口を利かないという結果につながる。「Vたところで」は、そうしても無駄だという意味。「曲げつつも」の「つつも」は「〜ながらも」という逆接、「までもなく」はその必要がないことを表し、機嫌を損ねた結果を述べるこの文には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-taga-saigo"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0106",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "二十歳の頃、有名な作家に「あなたの新作は退屈だ」と手紙を送りつけたことがある。今思えば若気の（　　）で、顔から火が出そうだ。",
+		"choices": [
+			"限り",
+			"果て",
+			"極み",
+			"至り"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "若気の至り is a set phrase: something rash done because one was young. の極み is the very height of something (痛恨の極み), の限り follows words such as 贅沢 or 力 (as much as possible), and の果て is the end of a long process; none of them is normally combined with 若気.",
+			"ja": "「若気の至り」は、若さに任せて分別のないことをしてしまったという意味の決まった言い方である。「極み」は「痛恨の極み」のように、これ以上ない程度に達していること、「限り」は「贅沢の限り」のように、できるだけ全部という意味、「果て」は「議論の果て」のように、続いた末の結果を表す。いずれも、普通「若気の」には付かない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n1-no-itari"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0107",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "評判につられて買ったその小説は、最初の三十ページを（　　）、机の隅で埃をかぶっている。",
+		"choices": [
+			"読んだきり",
+			"読むなり",
+			"読んだとたん",
+			"読むそばから"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vたきり: that was the last time, and what should follow has not happened; the book has been left lying since. 読むなり and 読んだとたん both mean the moment one has read, so they need something that happens at once, not a book gathering dust. 読むそばから is said of something that is undone as fast as one does it.",
+			"ja": "「Vたきり」は、それを最後に、続くはずのことが起こっていないという意味で、続きを読まずに放ってあることを表す。「読むなり」「読んだとたん」は、読むのとほとんど同時に何かが起こることを表すので、埃をかぶっているという長く続く状態には合わない。「読むそばから」は「読むそばから忘れる」のように、しても、すぐにその効果がなくなることを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kiri"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0108",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "一人で店を切り盛りするのは、何もかも自分で決められて気楽な（　　）、失敗しても誰のせいにもできない厳しさがある。",
+		"choices": [
+			"うえに",
+			"くせに",
+			"あまり",
+			"反面"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "反面: on the other hand, for two opposite sides of one thing, 気楽 and 厳しさ. うえに adds a further point in the same direction, あまり says that something was so strong that it led to a result, and くせに blames someone for acting against what is expected of them.",
+			"ja": "「反面」は、一つの物事が反対の性質をあわせ持つことを表し、「気楽」と「厳しさ」を対比している。「うえに」は同じ方向の事柄を付け加える言い方なので、良い点に厳しい点を続けるのには合わない。「あまり」は、程度が激しすぎてある結果になること、「くせに」は、当然の期待に反する人などを非難する気持ちを表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-hanmen"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0109",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A「移転の計画には賛成ですか。」\nB「賛成（　　）、そんな計画があること自体、今初めて知りましたよ。」",
+		"choices": [
+			"なりに",
+			"とあれば",
+			"も何も",
+			"といえども"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nも何も: it is not even a question of N, picking up the other person's word to say that it does not apply; B has only just heard of the plan. といえども is even if it is N, とあれば is if it is a case of N, and なりに is in a way that suits N; all of them would take B's approval for granted.",
+			"ja": "「Nも何も」は、相手の言葉を取り上げて、それを問題にする以前の状態だと打ち消す言い方。Bは計画の存在すら知らなかったので、賛成か反対かを答えようがない。「といえども」は「〜であっても」、「とあれば」は「〜ということなら」、「なりに」は「それに応じたやり方で」という意味で、いずれも賛成していることが前提になってしまう。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0110",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "初めて入った食堂なのに、どこか懐かしい味がした。（　　）、店主は昔、私の通った小学校で給食を作っていた人だったのだ。",
+		"choices": [
+			"それにひきかえ",
+			"それもそのはず",
+			"それはさておき",
+			"そうかといって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "それもそのはず: and no wonder, followed by the fact that explains it; the cook used to make the writer's school lunches. それはさておき changes the subject, そうかといって (but even so) introduces a reservation, and それにひきかえ (in contrast) sets up an opposite.",
+			"ja": "「それもそのはず」は、前に述べたことが当然だとわかる理由を導く。懐かしい味がしたのは、店主が給食を作っていた人だったからである。「それはさておき」は話題を変えるとき、「そうかといって」は前の内容から当然予想されることを打ち消すとき、「それにひきかえ」は前と対照的な事柄を述べるときに使う。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0111",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（ホテルの受付で、係員が客に）\n「恐れ入りますが、こちらの用紙にお名前とご住所を（　　）か。」",
+		"choices": [
+			"ご記入いたします",
+			"記入させていただけます",
+			"記入してさしあげます",
+			"ご記入願えます"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "The guest is to write, and the clerk asks for it: ご記入願えますか. ご記入いたします is a humble form, so the clerk would be the one who writes. 記入してさしあげます also has the clerk write, as a favour, and 記入させていただけます asks the guest for permission to write.",
+			"ja": "書くのは客で、係員はそれを頼んでいるので、「ご記入願えますか」が合う。「ご記入いたします」は自分の動作をへりくだって言う形で、係員が書くことになる。「記入してさしあげます」も、係員が客のために書くという意味になる。「記入させていただけます」では、係員が自分で書く許しを求める言い方になってしまう。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0112",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "少し疲れただけで、わざわざ医者に診てもらう（　　）と思っていたが、検査の結果を聞いて青くなった。",
+		"choices": [
+			"だけのことはある",
+			"よりほかはない",
+			"ほどのことでもない",
+			"に越したことはない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Vるほどのことでもない: it is not serious enough for that. It fits 少し疲れただけで and わざわざ. だけのことはある means it is worthy of its reputation or effort, に越したことはない that it would be best to do so, and よりほかはない that there is no other way; the last two would lead to a visit to the doctor.",
+			"ja": "「〜ほどのことでもない」は、そうする必要があるほど重大ではないという意味で、「少し疲れただけで」「わざわざ」と合う。「だけのことはある」は、評判や努力にふさわしい価値があるという評価を表す。「に越したことはない」はそうするのが一番よい、「よりほかはない」はそうする以外に方法がないという意味で、どちらも医者に行くべきだという内容になってしまう。"
+		}
+	},
+	{
+		"id": "n1-grammar-form-0113",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "行列を短くするためとはいえ、手順を省いて肝心の味が（　　）。",
+		"choices": [
+			"落ちてしまっては元も子もない",
+			"落ちるまでのことだ",
+			"落ちるには及ばない",
+			"落ちたところで始まらない"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "〜ては元も子もない: if that happens, everything is lost, including what one was trying to gain. A shorter queue is worth nothing if the food gets worse. までのことだ says that one will simply do that if there is no other way, には及ばない that there is no need to go so far, and たところで始まらない says that doing something would be no use.",
+			"ja": "「〜ては元も子もない」は、そうなったら、得ようとしたものも含めてすべてが無駄になるという意味。行列が短くなっても、味が落ちれば意味がない。「までのことだ」はほかに方法がなければそうするだけだという覚悟、「には及ばない」はそうする必要はないということ、「たところで始まらない」はそうしても何の役にも立たないという意味で、味が落ちることへの心配は表せない。"
+		}
+	},
+	{
 		"id": "n1-grammar-form-0114",
 		"section": "grammar",
 		"type": "grammar-form",

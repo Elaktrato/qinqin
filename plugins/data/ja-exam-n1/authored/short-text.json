@@ -1044,6 +1044,122 @@
 		]
 	},
 	{
+		"id": "n1-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "休みの日に緑色の上着で書店に行くと、知らない人から次々に本の場所を尋ねられた。店員の制服とよく似ていたらしい。戸惑いながらも棚まで案内すると、丁寧に礼を言われた。考えてみれば、見知らぬ人に声をかけられることなど、普段はまずない。制服は、着る人の立場を示すためのものだと思われている。だが、本当に助けられているのは、むしろ尋ねる側かもしれない。迷惑ではないか、怪しまれないか。そんなためらいを、服の色が取り払ってくれるのだから。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0043-1",
+				"stem": "制服について、筆者はどのように考えているか。",
+				"choices": [
+					"知らない人にも声をかけやすくする働きがある。",
+					"着る人に、困っている人を助けようと思わせる働きがある。",
+					"客が店員と間違えられないように、目立つ色にする必要がある。",
+					"着る人の立場を示すことに、最も大きな意味がある。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Because of the colour, people asked a stranger without hesitating; the writer concludes that a uniform helps the person who asks. Showing the wearer's position is the usual view, which the writer turns around with だが. The writer did help, but because people asked, not because the jacket awakened a wish to help. Being mistaken for staff is only the event that set off the thought; no change to uniforms is demanded.",
+					"ja": "服の色が、見知らぬ人に尋ねるときのためらいを取り払ってくれると述べている。着る人の立場を示すというのは一般的な見方で、筆者は「だが」以下で、助けられているのは尋ねる側だと言い直している。筆者が案内したのは尋ねられたからで、上着によって助けたい気持ちになったのではない。店員と間違えられたことは考えるきっかけにすぎず、色を変えるべきだとは述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "部屋の壁を塗り替えようと見本帳を開いたら、白だけで四十種類もあった。並べると、確かにどれも違う。青みを帯びた白、かすかに黄色い白。三日迷って、これしかないという一つを選んだ。ところが、塗り上がった壁は、ただの白だった。隣に比べる白がないのだから、当然である。あれほど私を悩ませた違いは、見本帳の上にしかなかったのだ。選択肢が多いと迷うのは、欲が深いせいとは限らない。使い始めれば消えてしまう違いまで、並べられると見えてしまうからだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0044-1",
+				"stem": "筆者によると、選択肢が多いと迷うのはなぜか。",
+				"choices": [
+					"少しでもよいものを手に入れたいという欲が、強くなるから",
+					"どれもほとんど同じに見えて、違いを見分けられないから",
+					"選んだ後になって、ほかのもののほうがよかったと悔やみたくないから",
+					"実際に使うときには気にならない差まで、目についてしまうから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Side by side one sees differences that vanish once the thing is in use, like the whites in the sample book. Greed is the explanation the writer calls not necessarily right. The whites did look different when lined up, so the trouble is not that they could not be told apart. Fear of regret is not mentioned; the painted wall simply looked white.",
+					"ja": "並べられると、使い始めれば消えてしまう違いまで見えてしまうからだと述べている。欲が深いせいだという説明は、「とは限らない」と退けている。並べると「確かにどれも違う」とあるので、違いを見分けられないのではない。後で悔やむことを恐れたという話は出てこない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "定期利用者の皆様\n\n現在の定期利用の契約は、3月31日で終了します。4月以降も続けて利用される方は、3月20日までに管理事務所で更新の手続きをお済ませください。期限を過ぎますと、空きをお待ちの方に場所をお譲りします。\n更新された方には、その場で黄色の新しいシールをお渡しします。3月中は現在の青いシールで確認を行いますので、剥がさずにお使いになり、4月1日以降に貼り替えてください。\n続けて利用されない方は、3月31日までに自転車をお引き取りください。\n\n駅前第二駐輪場　管理事務所"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0045-1",
+				"stem": "4月以降も駐輪場を利用したい人は、どうしなければならないか。",
+				"choices": [
+					"3月20日までに更新の手続きをし、受け取った黄色のシールをその日に貼る。",
+					"3月31日までに自転車を引き取り、4月に改めて契約を申し込む。",
+					"3月20日までに更新の手続きをし、4月になってからシールを貼り替える。",
+					"3月31日までに更新の手続きをし、青いシールを事務所に返す。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The renewal has to be done by 20 March, and the new sticker goes on from 1 April, since the blue one is checked until the end of March. Putting the yellow one on at once would go against that. 31 March is the end of the contract, not the deadline for renewing, and nothing is said about returning the blue sticker. Removing the bicycle by 31 March is for those who do not go on.",
+					"ja": "更新の手続きは3月20日までで、3月中は青いシールで確認を行うため、貼り替えるのは4月1日以降である。受け取った日に貼ると、この指示に反する。3月31日は契約が終わる日で、更新の期限ではない。青いシールを返すとも書かれていない。3月31日までに自転車を引き取るのは、続けて利用しない人である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n1-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "町の天文台で、月に一度の観望会（注）を手伝っている。曇れば望遠鏡は役に立たないが、会は中止にせず、雲の切れ間を待ちながら星の話をする。よく晴れた晩の客は、望遠鏡をのぞき、「きれいですね」と言って十分ほどで帰っていく。ところが曇りの晩の客は、いつまでも空を見上げ、あの辺りには何が見えるはずなのかと尋ねてくる。来月も来ますと言うのも、決まって見られなかった人たちだ。見せることが、かえって興味を終わらせてしまう場合もあるらしい。\n\n（注）観望会：望遠鏡などで星を見る集まり"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-short-text-0046-1",
+				"stem": "筆者が、曇りの晩の客の様子から気づいたことは何か。",
+				"choices": [
+					"実際に星を見せなければ、また来てもらうことは難しい。",
+					"見られなかったために、星への関心が深まることもある。",
+					"雲の切れ間に短時間だけ見る星のほうが、美しく感じられる。",
+					"星の話を聞かせるほうが、望遠鏡で見せるより喜ばれる。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Those who saw nothing keep asking and promise to return, while those who saw the stars soon leave satisfied. Talks are held on cloudy nights, but the writer does not compare how much the two are enjoyed; what counts is that something remained unseen. That people must be shown stars to come again is the opposite of what happens, and how stars look between clouds is not described.",
+					"ja": "見られた客は満足してすぐに帰り、見られなかった客は熱心に尋ねて、また来ると言う。見せないことが関心を深める場合もあるというのである。星の話は曇りの晩にするとあるだけで、望遠鏡で見せるより喜ばれるとは述べていない。見せなければまた来てもらえないというのは、実際の様子と反対である。雲の切れ間から見る星の美しさについては書かれていない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-short-text-0047",
 		"section": "reading",
 		"type": "short-text",

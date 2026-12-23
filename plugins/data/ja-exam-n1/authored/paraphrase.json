@@ -1242,6 +1242,144 @@
 		}
 	},
 	{
+		"id": "n1-paraphrase-0063",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "窓の位置を変えることは、家主にもすでに__了承して__もらっている。",
+		"choices": [
+			"手伝って",
+			"調べて",
+			"見比べて",
+			"認めて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "了承する: to understand the circumstances and accept them, so 認めて. 調べて (look into it), 手伝って (help with it) and 見比べて (compare) could all be asked of the landlord, but none of them says that the landlord agreed.",
+			"ja": "「了承する」は、事情を理解して受け入れること、つまり「認める」こと。「調べて」「手伝って」「見比べて」も、家主にしてもらうこととして文には入るが、変更に同意したという意味は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "了承",
+				"reading": "りょうしょう"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0064",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "判定をめぐる騒ぎの後、出場者の半数が閉会式を__ボイコットした__。",
+		"choices": [
+			"中止に追い込んだ",
+			"抗議して欠席した",
+			"黙って見守った",
+			"途中で抜け出した"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ボイコットする: to refuse, as a protest, to take part in or buy something; here 抗議して欠席した (stayed away in protest). 途中で抜け出した means they were there and slipped out, 中止に追い込んだ that they forced it to be called off, and 黙って見守った that they attended in silence.",
+			"ja": "「ボイコットする」は、抗議のために、参加や購入などを拒むこと。ここでは、判定に「抗議して欠席した」という意味になる。「途中で抜け出した」では一度は出席したことになり、「中止に追い込んだ」では式そのものが行われなかったことになる。「黙って見守った」では式に出ていたことになる。"
+		},
+		"tests": {
+			"word": {
+				"form": "ボイコット",
+				"reading": "ぼいこっと"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0065",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "最後の一針で__しくじって__しまい、縫い目をすべてほどくはめになった。",
+		"choices": [
+			"やり損なって",
+			"気が散って",
+			"手を抜いて",
+			"力を入れすぎて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "しくじる: to blunder, to fail at something, so やり損なって. 手を抜いて (cutting corners), 力を入れすぎて (using too much force) and 気が散って (getting distracted) are possible causes of the failure, but しくじる does not say why something went wrong.",
+			"ja": "「しくじる」は、失敗すること、つまり「やり損なう」こと。「手を抜いて」「力を入れすぎて」「気が散って」は、失敗の原因としては考えられるが、「しくじる」自体は、いい加減にした、力が強すぎた、集中できなかったなどという原因までは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "しくじる",
+				"reading": "しくじる"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0066",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "展示品の箱詰めは、昨日までに__おおむね__終わっている。",
+		"choices": [
+			"残らず",
+			"予定どおり",
+			"無事に",
+			"ほぼ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "おおむね: for the most part, so ほぼ. 無事に (without trouble) says how it went, 予定どおり (as planned) compares it with the schedule, and 残らず (all without exception) would mean that nothing is left to pack.",
+			"ja": "「おおむね」は、細かい部分を除けば大体そうだという意味で、「ほぼ」が最も近い。「無事に」は問題が起こらなかったこと、「予定どおり」は計画と違わないことを表し、どこまで終わったかは表さない。「残らず」は一つも残さず全部という意味で、少し残っている可能性のある「おおむね」とは程度が異なる。"
+		},
+		"tests": {
+			"word": {
+				"form": "おおむね",
+				"reading": "おおむね"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0067",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "失われた古代の音楽をよみがえらせようとする彼女の__アプローチ__は、実に独特だ。",
+		"choices": [
+			"取り組み方",
+			"歌い方",
+			"教え方",
+			"話し方"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "アプローチ: the way one goes about a problem, so 取り組み方. 話し方 (way of speaking), 教え方 (way of teaching) and 歌い方 (way of singing) can also be 独特, and a researcher of music may have all of them, but they name one particular action, not how the problem is tackled.",
+			"ja": "「アプローチ」は、問題や課題に近づいていく方法、つまり「取り組み方」のこと。「話し方」「教え方」「歌い方」も「独特だ」と言えるので文には入るが、それぞれ話す、教える、歌うという一つの動作のしかたであって、課題にどう取り組むかを表すものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "アプローチ",
+				"reading": "あぷろーち"
+			}
+		}
+	},
+	{
+		"id": "n1-paraphrase-0068",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "叔父は、人の撮った写真を__けなす__くせに、自分の写真は決して見せようとしない。",
+		"choices": [
+			"見たがる",
+			"悪く言う",
+			"欲しがる",
+			"まねる"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "けなす: to run something down, so 悪く言う. 見たがる (want to see), まねる (imitate) and 欲しがる (want to have) all make sense with the uncle hiding his own photographs, but none of them is a negative judgement in words.",
+			"ja": "「けなす」は、欠点を取り上げて「悪く言う」こと。「見たがる」「まねる」「欲しがる」も、自分の写真を見せないという後の部分にはつながるが、言葉で低く評価するという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "けなす",
+				"reading": "けなす"
+			}
+		}
+	},
+	{
 		"id": "n1-paraphrase-0069",
 		"section": "vocab",
 		"type": "paraphrase",

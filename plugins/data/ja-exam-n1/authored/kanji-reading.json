@@ -1242,6 +1242,144 @@
 		}
 	},
 	{
+		"id": "n1-kanji-reading-0064",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "長年の航海で__培った__勘を頼りに、船長は霧の中を慎重に進んだ。",
+		"choices": [
+			"おぎなった",
+			"つちかった",
+			"やしなった",
+			"まかなった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "培う is read つちかう: to build up an ability or quality over a long time. やしなう is written 養う; 勘を養う is close in meaning, but it is a different word and not the reading of 培う. まかなう is 賄う (to cover costs or needs) and おぎなう is 補う (to make up for what is missing).",
+			"ja": "「培う」は「つちかう」と読み、長い時間をかけて能力や性質を育てることを表す。「やしなう」は「養う」と書く。「勘を養う」とも言えるので意味は近いが、「培う」の読み方ではない。「まかなう」は「賄う」で、費用や必要なものを用意すること、「おぎなう」は「補う」で、足りない分を付け足すことを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "培う",
+				"reading": "つちかう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0065",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "見習いという名目で、若者の労働力を__搾取__する工房が後を絶たない。",
+		"choices": [
+			"さしゅ",
+			"さくしゅう",
+			"せっしゅ",
+			"さくしゅ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "搾取 is read さくしゅ: exploitation, taking the profit of someone's labour. さしゅ is 詐取 (obtaining something by fraud) and せっしゅ is 摂取 (taking in nutrition); both end in 取 but begin with another character. さくしゅう lengthens the vowel, but 取 is しゅ here, with a short vowel.",
+			"ja": "「搾取」は「さくしゅ」と読み、働く人に正当な報酬を払わず、利益を取り上げることを表す。「さしゅ」は「詐取」で、だまして金品を取ること、「せっしゅ」は「摂取」で、栄養などを取り入れることを表し、いずれも一字目が違う別の語である。「さくしゅう」は「しゅ」を延ばしているが、この語の「取」は短く「しゅ」と読む。"
+		},
+		"tests": {
+			"word": {
+				"form": "搾取",
+				"reading": "さくしゅ"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0066",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "地方の小さな酒蔵が__躍進__を遂げた陰には、一人の若い職人の工夫があった。",
+		"choices": [
+			"やくしん",
+			"はくしん",
+			"とっしん",
+			"ちょうしん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "躍進 is read やくしん: making rapid progress. 躍 is やく, as in 活躍 (かつやく). はくしん is 迫真 (true to life, as in 迫真の演技) and とっしん is 突進 (rushing forward). ちょうしん mixes 躍 up with 跳 (ちょう), its partner in 跳躍 (ちょうやく).",
+			"ja": "「躍進」は「やくしん」と読み、目立って進歩、発展することを表す。「躍」は「活躍（かつやく）」と同じく「やく」と読む。「はくしん」は「迫真」で、「迫真の演技」のように、本物のように真に迫っていること、「とっしん」は「突進」で、勢いよく突き進むことを表す別の語である。「ちょうしん」は、「跳躍（ちょうやく）」の「跳」と取り違えたものである。"
+		},
+		"tests": {
+			"word": {
+				"form": "躍進",
+				"reading": "やくしん"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0067",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "雨の日になると、祖父は納屋にこもって破れた網を__繕って__いた。",
+		"choices": [
+			"おおって",
+			"ぬって",
+			"つくろって",
+			"よそおって"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "繕う is read つくろう: to mend something torn. ぬう is 縫う (to sew); it looks similar and is close in meaning, but it is a different character. おおう is 覆う (to cover) and よそおう is 装う (to dress up; to pretend).",
+			"ja": "「繕う」は「つくろう」と読み、破れたり壊れたりした所を直すことを表す。「ぬう」は「縫う」と書き、字の形も意味も近いが別の語である。「おおう」は「覆う」で、かぶせて隠すこと、「よそおう」は「装う」で、身なりを整えることや、ふりをすることを表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "繕う",
+				"reading": "つくろう"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0068",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "裁判長は、傍聴に来た生徒にもわかるように、判決の__趣旨__をかみ砕いて説明した。",
+		"choices": [
+			"しゅこう",
+			"しゅし",
+			"ようし",
+			"しゅい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "趣旨 is read しゅし: the main point or purpose of something. ようし is 要旨 (a summary of the main points), しゅい 趣意 (the intention behind something) and しゅこう 趣向 (an inventive idea or design); each shares one character with 趣旨, but the other one differs. 趣意 is close in meaning, yet it is a different word.",
+			"ja": "「趣旨」は「しゅし」と読み、物事の中心となる考えやねらいを表す。「ようし」は「要旨」で、文章や話の主な内容を短くまとめたもの、「しゅい」は「趣意」で、物事をしようとする考えや目的、「しゅこう」は「趣向」で、おもしろくするための工夫を表す。いずれも一字が同じで、特に「趣意」は意味も近いが、別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "趣旨",
+				"reading": "しゅし"
+			}
+		}
+	},
+	{
+		"id": "n1-kanji-reading-0069",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "大口の注文が続き、町外れの小さな印刷所の懐は久しぶりに__潤った__。",
+		"choices": [
+			"ただよった",
+			"にぎわった",
+			"ととのった",
+			"うるおった"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "潤う is read うるおう: to be moistened, and by extension to profit; 懐が潤う is to have more money in one's pocket. にぎわう is 賑わう (to be crowded and lively), ただよう is 漂う (to drift), which shares the water radical with 潤, and ととのう is 整う (to be in order).",
+			"ja": "「潤う」は「うるおう」と読み、水分を含むことのほか、「懐が潤う」のように、利益を得て豊かになることも表す。「にぎわう」は「賑わう」と書き、人が集まって活気があることを表す。「ただよう」は「漂う」で、浮かんで揺れ動くこと、「ととのう」は「整う」で、きちんとそろうことを表す。「漂」は「潤」と同じ部首だが、別の字である。"
+		},
+		"tests": {
+			"word": {
+				"form": "潤う",
+				"reading": "うるおう"
+			}
+		}
+	},
+	{
 		"id": "n1-kanji-reading-0070",
 		"section": "vocab",
 		"type": "kanji-reading",

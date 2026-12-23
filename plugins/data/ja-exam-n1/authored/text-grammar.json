@@ -666,6 +666,80 @@
 		]
 	},
 	{
+		"id": "n1-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、かつて駅員だった人が書いた文章である。\n\n携帯電話のなかった時代、駅の改札の脇にはたいてい伝言板があった。「先に行く」「いつもの店で」。待ち合わせの相手に会えなかった人は、備え付けのチョークで短い言葉を残し、先に電車に乗っていった。私のいた駅では、書かれてから数時間たった伝言は消すのが決まりで、それが新米の私の仕事の一つだった。\n\n消す前に、つい読んでしまう。読めば、書いた人のことが気になる。[1]、初めの頃は、板を一枚きれいにするのにもひどく手間取った。\n\nある晩、「ごめん、やっぱり行けない　ユキ」という一行が、時間を過ぎても残っていた。返事らしいものはない。規則どおりなら[2]、私は周りだけを拭き、その一行を残して帰った。\n\n翌朝、板の前に立って驚いた。「ユキ」の下に、別の人の字で「わかった」と書き足されていたのである。いつ来て、どんな思いで読んだのか、私には[3]。それでも、残しておいてよかったと思った。\n\n今は、送った言葉が読まれたかどうか、すぐに画面で確かめられる。だが、伝言板に書いた人は、読まれたかどうかもわからないまま、改札を通っていったのだ。あの小さな板を支えていたのは、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-text-grammar-0012-1",
+				"stem": "[1]",
+				"choices": [
+					"もっとも",
+					"おかげで",
+					"それなのに",
+					"あるいは"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Reading the messages and wondering about the writers is the reason the wiping took so long: おかげで, used ironically for an unwelcome result. それなのに (and yet) would need a result against expectation, もっとも (though, admittedly) adds a restriction, and あるいは (or perhaps) offers an alternative.",
+					"ja": "読んでしまい、書いた人のことが気になったために、消すのに時間がかかったのである。「おかげで」は、このように困った結果を皮肉な調子で述べるときにも使う。「それなのに」は予想に反する結果を、「もっとも」は前の内容への補足や条件を、「あるいは」は別の可能性を導く。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0012-2",
+				"stem": "[2]",
+				"choices": [
+					"消すわけもないが",
+					"消したばかりだが",
+					"消すところだが",
+					"消すまでもないが"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "By the rule it should be wiped off, but the writer did not do so: 〜なら…ところだが states what would normally be done and then departs from it. 消したばかりだが would mean it had just been wiped, 消すまでもないが that there was no need to wipe it, and 消すわけもないが that it would certainly not be wiped; none of them agrees with the rule that old messages are wiped off.",
+					"ja": "「規則どおりなら消すところだが」は、本来ならそうするはずだが、今回は違ったという意味で、一行を残して帰ったことにつながる。「消したばかりだが」では、もう消した後になる。「消すまでもないが」は消す必要がない、「消すわけもないが」は消すはずがないという意味で、数時間たった伝言は消すという規則と合わない。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0012-3",
+				"stem": "[3]",
+				"choices": [
+					"知りようもない",
+					"知らないはずもない",
+					"知られたくもない",
+					"知るまでもない"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer was not there when the person came, so there was no way to know: 知りようもない. 知るまでもない (no need to find out) would mean that it was obvious, 知られたくもない is not wanting others to know, and 知らないはずもない says that the writer must have known.",
+					"ja": "相手が来たとき、筆者はその場にいなかったので、知る方法がない。それを「知りようもない」と言う。「知るまでもない」は、わかりきっていて知る必要がないという意味、「知られたくもない」は人に知られるのが嫌だという意味になる。「知らないはずもない」では、筆者が知っていたことになってしまう。"
+				}
+			},
+			{
+				"id": "n1-text-grammar-0012-4",
+				"stem": "[4]",
+				"choices": [
+					"読んだことをその場で知らせる仕組みの確かさだったのだろう",
+					"規則どおりに文字を消していく駅員の几帳面さだったのだろう",
+					"通りかかった人が伝えてくれるという、他人への期待だったのだろう",
+					"相手はきっと見に来るという、書いた人の思いだったのだろう"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "People wrote and left without knowing whether the message would be read, so the board rested on their trust that the other would come and look. The message got through because the writer broke the rule, so strict wiping is not it. Letting the sender know at once is what today's screens do, and nothing is said about passers-by handing messages on.",
+					"ja": "書いた人は、読まれたかどうかもわからないまま立ち去ったのだから、伝言板は、相手が見に来ると信じる気持ちの上に成り立っていたと言える。伝言が届いたのは、筆者が規則に反して残したからで、几帳面に消すことではない。読んだことをその場で知らせるのは今の画面の話である。通りかかった人が伝えるという話は出てこない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-text-grammar-0013",
 		"section": "grammar",
 		"type": "text-grammar",

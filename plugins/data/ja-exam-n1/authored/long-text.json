@@ -531,6 +531,65 @@
 		]
 	},
 	{
+		"id": "n1-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、盲導犬の訓練士が書いた文章である。\n\n盲導犬は、行き先を告げればそこへ連れていってくれる犬だと思われていることがある。実際には、道順を考えるのは使う人のほうで、犬は段差や曲がり角で止まり、障害物をよけて、安全に歩けるように助ける。信号の色も、犬が見分けて教えるわけではない。いわば、頭の中の地図と足元を見る目とを、人と犬とで分け持っているのである。\n\n私が初めて一頭を任されたのは、この仕事に就いて三年目のことだ。ハルという、覚えの早い犬だった。ふた月もすると、段差の前では必ず止まり、指示にもすぐに従うようになった。得意になって、先輩に歩くところを見てもらった。褒められるものと思っていたら、先輩は首を振って、「ハルは段差を見ていない。__君を見ている__」と言った。\n\n試しに、アイマスクを着けて歩いてみた。すると、あれほど正確だったハルが、段差を一つ、また一つと通り過ぎる。私は、段差が近づくたびに、自分でも気づかないまま歩幅を縮め、足元に目をやっていたらしい。ハルはその小さな変化を読み取って、止まっていただけだったのだ。目の見えない人と歩けば、そんな合図は来ない。賢い犬ほど、教える側がうっかり出した手がかりを見逃さないのである。\n\nそれからの訓練は、__自分を消していく作業__になった。視線を動かさない。歩調を変えない。ハルが自分で段差を見つけて止まったときに、初めて声をかけて褒める。慣れるまでは何度も段差につまずき、私の膝にはあざが絶えなかった。\n\nもう一つ、教えなければならないことがあった。従わないことである。進むように指示されても、目の前に車が来ていれば、犬は動いてはならない。指示に従うよう教え込んだ犬に、従ってはならない場合を教えるのは、矛盾しているように見えるだろう。だが、ただ従うだけの犬なら、人は結局、自分の判断だけを頼りに歩いているのと変わらない。使う人の気づいていない危険を伝えてこそ、隣に犬のいる意味がある。\n\nやがてハルは、六十代の女性のもとへ行くことになった。最後の訓練の日、私は少し離れて、後ろから見守った。角まで来たとき、ハルは止まり、女性が進むように促しても動かなかった。その前を、一台の自転車が音もなく横切っていった。女性は笑って、ハルの首をなでた。ハルは、一度も私のほうを振り返らなかった。寂しくなかったと言えばうそになる。けれども、あれほど誇らしい思いで犬の後ろ姿を見たことは、それまでになかった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n1-long-text-0012-1",
+				"stem": "__君を見ている__とあるが、先輩はなぜそう言ったのか。",
+				"choices": [
+					"犬が筆者に褒められることばかりを考え、落ち着いて歩けなくなっていたから",
+					"犬が段差に気づいていても、筆者の指示があるまで止まろうとはしなかったから",
+					"犬が筆者に慣れすぎて、ほかの人の指示には従わなくなっていたから",
+					"犬が段差そのものではなく、筆者の動きの変化を手がかりに止まっていたから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "With the eye mask on, the writer no longer shortened the steps or looked down, and the dog walked past the kerbs: it had been reading those small changes. The dog was accurate, not restless. Whether it obeyed other people is not discussed. It stopped at every step without being told, so it was not waiting for an instruction; the cue was one the writer gave without knowing.",
+					"ja": "アイマスクを着けると、筆者の歩幅や視線の変化がなくなり、ハルは段差を通り過ぎた。段差ではなく、その小さな変化を読み取って止まっていたのである。歩き方は正確だったので、落ち着きがなくなっていたのではない。ほかの人の指示に従うかどうかは述べられていない。ハルは段差の前で必ず止まっていたのだから、指示を待っていたわけでもない。手がかりは、筆者が気づかないうちに出していたものである。"
+				}
+			},
+			{
+				"id": "n1-long-text-0012-2",
+				"stem": "__自分を消していく作業__とは、どうすることか。",
+				"choices": [
+					"目の見えない人の不安を知るために、アイマスクを着けて生活すること",
+					"訓練を少しずつ使う人に任せ、訓練士が犬と過ごす時間を減らしていくこと",
+					"合図になるような動きをなくし、犬が自分で段差を見つけるようにすること",
+					"感情を表に出さないようにし、犬がうまくできても声をかけずにいること"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer keeps eyes and pace steady so that the dog has nothing to read but the step itself. The training is still done by the writer; the user comes in only at the end. The writer does praise the dog when it finds a step on its own. The eye mask was used to test the dog, not to live in or to learn how blind people feel.",
+					"ja": "視線や歩調を変えないようにして、犬が筆者の動きに頼らず、自分で段差を見つけるようにすることである。訓練は筆者が続けており、使う人が加わるのは最後のほうである。ハルが自分で止まったときには声をかけて褒めているので、声をかけずにいるのではない。アイマスクは犬の様子を確かめるために着けたもので、着けたまま生活したとは書かれていない。"
+				}
+			},
+			{
+				"id": "n1-long-text-0012-3",
+				"stem": "盲導犬の訓練について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"犬が訓練士に頼らず、自分で危険を見つけて伝えられるように育てるべきだ。",
+					"犬がどのような場合でも、使う人の指示に正確に従うように育てるべきだ。",
+					"犬が訓練士との信頼関係を、使う人と暮らし始めても保てるように育てるべきだ。",
+					"犬が道順を覚えて、使う人を目的地まで連れていけるように育てるべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The dog must find steps without the trainer's cues and must refuse an order when there is a danger the user has not noticed. Obeying in every case is what the writer rejects. Planning the route is the user's part, as the first paragraph explains. That the dog did not look back at the trainer is described with pride, so keeping up the bond with the trainer is not the aim.",
+					"ja": "訓練士の合図に頼らずに段差を見つけ、使う人の気づいていない危険を伝えることに、犬のいる意味があると述べている。どのような場合でも指示に従うというのは、「従わないこと」も教えるという筆者の考えに反する。道順を考えるのは使う人だと、第一段落にある。ハルが振り返らなかったことを誇らしく思っているので、訓練士との関係を保つことが目的ではない。"
+				}
+			}
+		]
+	},
+	{
 		"id": "n1-long-text-0013",
 		"section": "reading",
 		"type": "long-text",
