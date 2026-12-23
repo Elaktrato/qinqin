@@ -6,6 +6,7 @@
 //	    [--wordnet wn-data-zsm.tab --wordnet-en <WordNet 3.0 dict dir>] [--answered ai-glosses.jsonl.gz]
 //	    [--tokens <Tatoeba zsm sentences>]
 //	go run ./tools/malaypacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl.gz --version <version> --out <dir>
+//	go run ./tools/malaypacks levels --frequency <ms-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir>
 //
 // build reads kaikki.org's extract of English Wiktionary's Malay entries
 // (wiktextract JSONL, plain or .gz) and Hermit Dave's FrequencyWords list
@@ -33,6 +34,11 @@
 // are kept apart: Indonesian-only meanings keep Wiktionary's "(Indonesia)"
 // label, words with only such meanings take no frequency count, and Wordnet
 // Bahasa is read only for its Malay (zsm) lemmas.
+//
+// levels (levels.go) turns levels-placements.tsv into ms-levels, the
+// estimated A1–B2 word levels, bundled in plugins/data/ms-levels: it checks
+// every placed word against the dictionary packs and orders each level by
+// ms-frequency's ranks (REVIEW-levels.md).
 package main
 
 import (
@@ -55,7 +61,10 @@ const usage = `usage (from server/):
   go run ./tools/malaypacks build --extract <kaikki Malay extract> --freq <ms_full.txt> --version <version> --out <dir>
       [--wordnet wn-data-zsm.tab --wordnet-en <WordNet 3.0 dict dir>] [--answered <ai-glosses.jsonl.gz>] [--tokens <zsm sentences tsv>]
       [--gap-limit N]
-  go run ./tools/malaypacks aipack --gaps gaps.tsv --glosses <ai-glosses.jsonl.gz> --version <version> --out <dir>`
+  go run ./tools/malaypacks aipack --gaps gaps.tsv --glosses <ai-glosses.jsonl.gz> --version <version> --out <dir>
+  go run ./tools/malaypacks levels --frequency <ms-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir> [--placements <tsv>]`
+
+var dateRe = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 
 var versionRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9.+@_-]{0,127}$`)
 
@@ -99,6 +108,20 @@ func run(args []string, out io.Writer) error {
 			return errors.New(usage)
 		}
 		return buildAI(*gaps, *glosses, *version, *dir, out)
+	case "levels":
+		var c levelsConfig
+		var dicts stringList
+		fs.StringVar(&c.frequency, "frequency", "", "the ms-frequency pack (a directory with manifest.json and freq.csv)")
+		fs.Var(&dicts, "dict", "a Malay dictionary pack (a directory with dictionary.json): enwiktionary-ms-en, ms-en-ai; repeat the flag")
+		fs.StringVar(&c.placements, "placements", "tools/malaypacks/levels-placements.tsv", "the teachers' level placements (REVIEW-levels.md)")
+		if err := fs.Parse(rest); err != nil {
+			return err
+		}
+		if c.frequency == "" || len(dicts) == 0 || c.placements == "" || *dir == "" || !dateRe.MatchString(*version) || fs.NArg() > 0 {
+			return errors.New(levelsUsage)
+		}
+		c.dicts, c.version, c.out = dicts, *version, *dir
+		return buildLevels(c, out)
 	}
 	return errors.New(usage)
 }
