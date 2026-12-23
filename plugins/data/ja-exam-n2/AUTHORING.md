@@ -35,7 +35,11 @@ with the same stem), not an error.
   less natural. Read every choice in the sentence before saving.
 - **Believable wrong choices.** Same part of speech and length as the answer; similar readings (kanji-reading),
   similar meanings or kanji (context, paraphrase), similar forms (grammar-form). No joke choices.
-- **The right answer's position varies.** Spread `answer` over 0 to 3 across a file.
+- **The right answer's position varies.** Spread `answer` over 0 to 3 across a file, in no repeating pattern, and
+  never name a choice by its position in an explanation.
+- **One word, one question.** A full exam draws from every type, so a word tested in one vocabulary type
+  (`tests.word`) is not tested in another, and an `orthography` answer never appears in kanji in another vocabulary
+  question.
 - **Natural Japanese at N2.** Everyday and written style for reading texts (news, essays, notices, emails, opinion
   pieces), N2 vocabulary and grammar in the asked part, easier language (N3 and below) around it. Never N1-only
   words or grammar in an answer or a wrong choice.

@@ -1,0 +1,354 @@
+[
+	{
+		"id": "n3-info-search-0001",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みなみ市立美術館　特別展「世界の絵本」\n\n【期間】2027年7月10日（土）〜8月29日（日）\n【開館時間】9:30〜17:00（入館は16:30まで）。金曜日は20:00まで開館します（入館は19:30まで）。\n【休館日】月曜日（祝日の場合は開館し、次の日が休館）\n\n【入館料】\n| 区分 | 当日券 | 前売り券 |\n| 一般 | 1,200円 | 1,000円 |\n| 大学生・高校生 | 800円 | 600円 |\n| 中学生以下 | 無料 | − |\n\n・前売り券は、7月9日（金）まで、美術館の受付とホームページで売っています。\n・65歳以上の方は、当日券の一般料金から200円引きになります。年齢がわかるものを受付で見せてください。\n・20人以上の団体は、当日券の料金から100円引きになります。\n・入館券があれば、同じ日にかぎり、2階の常設展も見ることができます。\n\n【イベント】\n・絵本の読み聞かせ：毎週土曜日 11:00〜11:30（子ども向け、申し込みはいりません）\n・絵本作家のサイン会：8月7日（土）14:00〜（当日10:00から、受付で整理券を配ります。先着50人）"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0001-1",
+				"stem": "70歳の田中さんは、高校生の孫と二人で、7月24日（土）に美術館へ行く。前売り券は買っていない。二人の入館料は合わせていくらか。",
+				"choices": [
+					"1,600円",
+					"1,800円",
+					"2,000円",
+					"1,400円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Tanaka, as someone over 65, pays 1,200 − 200 = 1,000 yen, and the high-school grandchild pays the same-day price of 800 yen, so 1,800 yen. 2,000 yen forgets the senior discount, and 1,600 yen uses advance prices they did not buy. 1,400 yen takes the senior discount off the advance price (800 yen) and gives the grandchild the advance price of 600 yen, though the discount is only for same-day tickets and they bought none in advance.",
+					"ja": "田中さんは65歳以上なので、一般の当日券1,200円から200円引きの1,000円、高校生の孫は当日券の800円で、合わせて1,800円になる。2,000円は65歳以上の割引を忘れた金額である。1,600円は、買っていない前売り券の料金で計算している。1,400円は、前売り券の1,000円から200円引いた800円と、孫の前売り券600円で計算しているが、割引は当日券からで、前売り券も買っていない。"
+				}
+			},
+			{
+				"id": "n3-info-search-0001-2",
+				"stem": "会社員の木村さんは、平日は18時まで仕事がある。7月のある平日、仕事のあとで特別展を見たい。木村さんが入館できるのはどれか。",
+				"choices": [
+					"月曜日の18時半ごろ",
+					"水曜日の18時半ごろ",
+					"金曜日の19時45分ごろ",
+					"金曜日の19時ごろ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Only on Fridays is the museum open after 17:00, until 20:00, with last entry at 19:30, so around 19:00 on a Friday works. On Wednesdays it closes at 17:00, and Mondays are closing days. 19:45 on a Friday is after last entry.",
+					"ja": "17時より後も開いているのは金曜日だけで、20時まで開館し、入館は19時30分までである。そのため、金曜日の19時ごろなら入館できる。水曜日は17時に閉まり、月曜日は休館日である。金曜日の19時45分は、入館できる時間を過ぎている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0002",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "ひまわり市　まちなか循環バス「ひまわり号」のご案内\n\n市役所、市民病院、図書館、駅前を回る小さいバスです。\n\n【運賃】\n| 区分 | 1回 | 1日乗車券 |\n| 大人（中学生以上） | 150円 | 400円 |\n| 小学生 | 70円 | 200円 |\n| 小学生未満 | 無料 | − |\n\n・1日乗車券は、バスの中で運転手から買えます。その日のうちなら、何回でも乗れます。\n・70歳以上の方は、「ひまわりパス」（市役所で作れます。無料）を見せると、1回100円になります。\n\n【時刻表】（月曜日〜金曜日。土曜日・日曜日・祝日は運休）\n| 駅前 | 市役所 | 市民病院 | 図書館 | 駅前 |\n| 8:00 | 8:10 | 8:20 | 8:30 | 8:40 |\n| 10:00 | 10:10 | 10:20 | 10:30 | 10:40 |\n| 13:00 | 13:10 | 13:20 | 13:30 | 13:40 |\n| 15:00 | 15:10 | 15:20 | 15:30 | 15:40 |\n| 17:00 | 17:10 | 17:20 | 17:30 | 17:40 |\n\n・スーツケースなどの大きい荷物を持って乗ることは、ご遠慮ください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0002-1",
+				"stem": "75歳の山本さんは、ひまわりパスを持っている。ある平日、市役所から市民病院へ行き、そのあと図書館に寄って、最後に駅前で買い物をする。バスに3回乗るとき、いちばん安いのはどれか。",
+				"choices": [
+					"1回ずつ払って、合わせて300円",
+					"1日乗車券を買って、400円",
+					"1回ずつ払って、合わせて450円",
+					"ひまわりパスを見せて、無料"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With the pass, each ride costs 100 yen, so three rides cost 300 yen, which is cheaper than the 400-yen day ticket. 450 yen is three rides at the normal 150 yen without the pass. The pass makes rides cheaper, not free.",
+					"ja": "ひまわりパスを見せると1回100円になるので、3回で300円になり、400円の1日乗車券より安い。450円は、パスを使わずに150円を3回払った金額である。パスは1回100円になるもので、無料にはならない。"
+				}
+			},
+			{
+				"id": "n3-info-search-0002-2",
+				"stem": "駅の近くに住む石井さんは、土曜日の午前10時30分に、市民病院の予約がある。石井さんはどうすればいいか。",
+				"choices": [
+					"駅前を8時に出るバスに乗る。",
+					"駅前を10時に出るバスに乗る。",
+					"土曜日はバスが走っていないので、ほかの方法で行く。",
+					"市役所を10時10分に出るバスに乗る。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The timetable is for Monday to Friday only, and the bus does not run on Saturdays, Sundays or holidays, so Ishii must go another way. The 8:00 and 10:00 buses from the station, and the 10:10 bus from the city office (the same bus as the 10:00), run only on weekdays.",
+					"ja": "時刻表は月曜日から金曜日のもので、土曜日・日曜日・祝日は運休なので、石井さんはバス以外の方法で行くしかない。駅前を8時や10時に出るバス、市役所を10時10分に出るバスは、平日にしか走らない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0003",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "あおい町　資源ごみの出し方（2027年4月から）\n\n資源ごみは、決められた日の朝8時30分までに、地区のごみ置き場に出してください。\n\n| 種類 | 出す日 | 出し方 |\n| 缶・びん | 毎週水曜日 | 中を水で洗って、青いかごに入れる |\n| ペットボトル | 第1・第3金曜日 | キャップとラベルを取り、つぶして透明な袋に入れる |\n| 古紙（新聞・雑誌・段ボール） | 第2・第4金曜日 | 種類ごとにひもでしばる |\n| 古着 | 毎月最後の土曜日 | 透明な袋に入れる（雨の日は出さないでください） |\n\n・ペットボトルのキャップとラベルは、プラスチックごみ（毎週月曜日）に出してください。\n・祝日も、いつもどおり集めます。ただし、12月29日から1月3日までは集めません。\n・洗っても汚れが落ちないものは、燃えるごみに出してください。\n・引っ越しなどで一度にたくさん出したいときは、町役場の環境課（電話 0123-45-6789）に連絡してください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0003-1",
+				"stem": "佐藤さんは、2027年4月10日（土）に、あおい町に引っ越してきた。ペットボトルと古新聞を、それぞれできるだけ早く出したい。いつ出せばいいか。",
+				"choices": [
+					"ペットボトルは4月14日（水）、新聞は4月16日（金）",
+					"ペットボトルは4月23日（金）、新聞は4月16日（金）",
+					"ペットボトルは4月16日（金）、新聞は4月30日（金）",
+					"ペットボトルは4月16日（金）、新聞は4月23日（金）"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "In April 2027 the Fridays are the 2nd, 9th, 16th, 23rd and 30th. After the 10th, the first PET-bottle day (1st and 3rd Fridays) is the 16th, and the first paper day (2nd and 4th Fridays) is the 23rd. Wednesday the 14th is for cans and bottles, the swapped pair mixes up the two kinds, and the 30th is a fifth Friday with no paper collection.",
+					"ja": "2027年4月の金曜日は2日、9日、16日、23日、30日である。10日より後で、ペットボトル（第1・第3金曜日）を出せる最初の日は第3金曜日の16日、古紙（第2・第4金曜日）は第4金曜日の23日になる。14日の水曜日は缶・びんの日である。16日と23日を逆にしたものは、出す日を取り違えている。30日は第5金曜日で、古紙は集めない。"
+				}
+			},
+			{
+				"id": "n3-info-search-0003-2",
+				"stem": "鈴木さんは、ジュースのペットボトルを資源ごみに出したい。鈴木さんがすることとして、正しいものはどれか。",
+				"choices": [
+					"キャップとラベルを取って、それらは月曜日に出す。",
+					"キャップをつけたまま、青いかごに入れる。",
+					"水で洗ったあと、ひもでしばって出す。",
+					"ラベルを取って、燃えるごみの日に出す。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Caps and labels must come off, and they go out with plastic waste on Mondays. The blue basket is for cans and glass bottles, and tying with string is for paper. Labels are plastic waste, not burnable waste.",
+					"ja": "ペットボトルはキャップとラベルを取り、それらは毎週月曜日のプラスチックごみに出す。青いかごは缶・びんの出し方で、ひもでしばるのは古紙の出し方である。ラベルはプラスチックごみで、燃えるごみではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0004",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みどり台国際交流センター　日本語教室　受講者募集（2027年秋）\n\n| クラス | 曜日・時間 | レベル | 定員 |\n| はじめて | 火曜 10:00〜11:30 | ひらがなから勉強したい方 | 10人 |\n| 初級 | 木曜 19:00〜20:30 | 簡単な会話ができる方 | 15人 |\n| 中級 | 土曜 14:00〜15:30 | 新聞やニュースを読みたい方 | 15人 |\n| 親子 | 土曜 10:00〜11:00 | 小学生とその保護者 | 8組 |\n\n【期間】10月から12月まで（どのクラスも全10回）\n【受講料】1クラス2,000円（10回分、教科書代を含む）。センターの会員は1クラス1,000円。親子クラスは1組2,000円。\n\n・市内に住んでいるか、市内で働いている、16歳以上の外国籍の方が対象です。親子クラスでは、保護者がこの条件に合えば、小学生の子どもと一緒に参加できます。\n・1人2クラスまで申し込めます。\n・「はじめて」クラスに参加する方は、1歳以上の子どもを無料で預けることができます（申し込みのときに予約してください）。\n\n【申し込み】9月1日から9月20日まで、センターの受付で受け付けます。電話やメールでは受け付けません。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0004-1",
+				"stem": "ベトナム出身で、市内の工場で働くグエンさん（28歳）は、簡単な会話はできるが、新聞やニュースも読めるようになりたい。平日は18時まで仕事がある。センターの会員ではない。自分のレベルと希望に合うクラスにできるだけ多く申し込むとき、クラスと受講料はどれか。",
+				"choices": [
+					"初級と中級で、2,000円",
+					"はじめてと初級で、4,000円",
+					"初級と中級で、4,000円",
+					"中級だけで、1,000円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Nguyen can hold simple conversations (beginner, Thursday 19:00) and wants to read news (intermediate, Saturday), both outside working hours, and two classes is the limit, so 2,000 yen × 2 = 4,000 yen. 2,000 yen counts only one class fee. The \"first time\" class is for learners starting from hiragana and meets on weekday mornings, and 1,000 yen is the members' price.",
+					"ja": "簡単な会話ができるので初級（木曜19時から）、ニュースを読みたいので中級（土曜）が合い、どちらも仕事のない時間である。1人2クラスまで申し込めるので、2,000円×2で4,000円になる。2,000円は1クラス分の料金である。「はじめて」はひらがなから勉強する人のクラスで、平日の午前にある。1,000円は会員の料金である。"
+				}
+			},
+			{
+				"id": "n3-info-search-0004-2",
+				"stem": "市内に住むリーさんは、ひらがなから日本語を勉強したい。2歳の子どもがいる。リーさんがすることとして、正しいものはどれか。",
+				"choices": [
+					"子どもと一緒に、親子クラスに申し込む。",
+					"9月20日までに受付で申し込み、そのときに子どもを預ける予約もする。",
+					"9月20日までに、電話で申し込む。",
+					"子どもを預ける料金を、受講料と一緒に払う。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Lee should join the \"first time\" class, applying at the front desk by 20 September and booking free childcare for her two-year-old at the same time. The parent-and-child class is for primary-school children, so a two-year-old cannot join. Phone and email applications are not accepted, and the childcare is free.",
+					"ja": "ひらがなから勉強したいリーさんは「はじめて」クラスに合い、9月20日までにセンターの受付で申し込み、そのときに子どもを預ける予約をする。親子クラスは小学生の子どもと参加するクラスで、2歳の子どもは参加できない。電話では申し込めない。子どもを預けるのは無料である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0005",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "こもれび動物園　夏休みイベントのご案内（7月20日〜8月31日）\n\n【えさやりタイム】（毎日・申し込みはいりません）\n| 動物 | 時間 | 場所 |\n| ペンギン | 11:00 / 15:00 | ペンギン池 |\n| ゾウ | 13:30 | ゾウ広場 |\n| ライオン | 14:00 | ライオン舎 |\n\n【ふれあい体験】（ウサギやヤギにさわることができます）\n| 項目 | 内容 |\n| 時間 | 10:30〜11:30、13:00〜14:00 |\n| 対象 | 小学生以下（小学生になる前の子どもは、大人と一緒に） |\n| 料金 | 1人300円 |\n| 申し込み | 当日、正門の受付で整理券をもらってください（各回30人まで） |\n\n【夜の動物園】8月の土曜日は、21:00まで開園します（入園は20:00まで）。ふだんの開園時間は9:00〜17:00です。\n\n【入園料】大人600円、中学生200円、小学生以下は無料\n・8月11日（水・祝）は、動物の健康のため、ふれあい体験は休みです。\n・雨の日は、えさやりタイムとふれあい体験が中止になることがあります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0005-1",
+				"stem": "中川さんは、夫と、小学2年生の娘、4歳の息子の4人で、8月のある日に動物園へ行く。子ども2人はふれあい体験に参加する。入園料と体験の料金は、全部でいくらか。",
+				"choices": [
+					"1,800円",
+					"1,500円",
+					"2,400円",
+					"1,200円"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Two adults pay 600 yen each (1,200 yen), the children enter free, and both children pay 300 yen for the petting session (600 yen), so 1,800 yen. 1,500 yen counts the session for only one child. 2,400 yen charges all four the adult entry fee, and 1,200 yen forgets the session fees.",
+					"ja": "大人2人の入園料が600円×2で1,200円、子どもは小学生以下なので無料で、ふれあい体験が300円×2で600円、合わせて1,800円になる。1,500円は、体験の料金を1人分しか数えていない。2,400円は、4人全員に大人の入園料をかけている。1,200円は体験の料金を忘れている。"
+				}
+			},
+			{
+				"id": "n3-info-search-0005-2",
+				"stem": "会社員の西田さんは、8月のある土曜日、仕事が終わってから一人で動物園に行く。動物園に着くのは19時半ごろになる。西田さんについて、正しいものはどれか。",
+				"choices": [
+					"ペンギンのえさやりを見ることができる。",
+					"ふれあい体験で、ヤギにさわることができる。",
+					"入園できないので、別の日に行くしかない。",
+					"入園して、21時まで動物を見ることができる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "On Saturdays in August the zoo is open until 21:00 with entry until 20:00, so arriving at 19:30 is fine. The last penguin feeding is at 15:00. The petting session ends at 14:00 and is only for children of primary-school age or younger, and he can still get in before 20:00.",
+					"ja": "8月の土曜日は21時まで開園し、入園は20時までなので、19時半に着いても入園できる。ペンギンのえさやりは15時が最後である。ふれあい体験は14時までで、小学生以下が対象である。20時までに着くので、入園できないわけではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0006",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "しおかぜフェリー　みなと港 ⇔ かもめ島　時刻表と運賃（2027年4月1日から）\n\n【時刻表】\n| 便 | みなと港 発 | かもめ島 着 | かもめ島 発 | みなと港 着 |\n| 1便 | 7:30 | 8:20 | 8:40 | 9:30 |\n| 2便 | 10:00 | 10:50 | 11:30 | 12:20 |\n| 3便 | 13:30 | 14:20 | 15:00 | 15:50 |\n| 4便 | 16:30 | 17:20 | 17:40 | 18:30 |\n\n・4便は、土曜日・日曜日・祝日だけ運航します。\n・天気が悪いときは、運休することがあります。当日の朝6時に、ホームページでお知らせします。\n\n【運賃】（片道）\n| 区分 | 運賃 |\n| 大人（中学生以上） | 1,500円 |\n| 子ども（小学生） | 750円 |\n| 小学生になる前の子ども | 無料（大人1人につき1人まで） |\n| 自転車 | 500円 |\n\n・往復で買うと、大人2,800円、子ども1,400円になります（自転車は往復でも割引はありません）。\n・乗船券は、出発の10分前まで、港の窓口で買えます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0006-1",
+				"stem": "大学生の森さんは、ある平日に、自転車を持ってかもめ島へ日帰りで行く。1便で行って、島でできるだけ長く過ごしたい。乗船券は往復で買う。森さんが島を出る船と、運賃の合計はどれか。",
+				"choices": [
+					"17:40の船で、3,800円",
+					"15:00の船で、3,800円",
+					"15:00の船で、3,300円",
+					"17:40の船で、4,000円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Run 4 sails only at weekends and on holidays, so on a weekday the last boat back leaves at 15:00. The fare is the adult return 2,800 yen plus 500 yen for the bicycle each way, 3,800 yen. 3,300 yen pays for the bicycle only one way, and 4,000 yen uses two single adult fares.",
+					"ja": "4便は土曜日・日曜日・祝日だけなので、平日に島を出る最後の船は15:00である。運賃は大人の往復2,800円に、自転車の片道500円が2回分で、3,800円になる。3,300円は自転車を片道分しか払っていない。4,000円は、大人を往復割引なしで計算している。"
+				}
+			},
+			{
+				"id": "n3-info-search-0006-2",
+				"stem": "林さんは、日曜日に夫と小学4年生の息子の3人で、かもめ島へ日帰りで行く。乗船券を往復で買うと、3人で合わせていくらか。",
+				"choices": [
+					"7,500円",
+					"8,400円",
+					"7,000円",
+					"5,600円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Two adult returns are 2,800 yen × 2 = 5,600 yen and a child return is 1,400 yen, so 7,000 yen. 7,500 yen adds up single fares without the return discount. 8,400 yen charges the son as an adult, and 5,600 yen leaves the son out.",
+					"ja": "大人の往復2,800円が2人で5,600円、小学生の往復1,400円を足して7,000円になる。7,500円は、往復割引のない片道運賃で計算した金額である。8,400円は息子も大人の料金にしている。5,600円は息子の分が入っていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0007",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "あさひ大学　夏のオープンキャンパス2027\n\n【日にち】8月1日（日）・8月22日（日）　10:00〜15:30\n【会場】あさひ大学　北キャンパス\n\n【プログラム】\n| 時間 | 内容 | 場所 |\n| 10:00〜10:40 | 大学の説明（両日とも同じ内容） | 大ホール |\n| 11:00〜12:00 | 体験授業（8月1日：経済学部・文学部、8月22日：理学部・看護学部） | 各教室 |\n| 12:00〜13:00 | 学生食堂で昼ごはん（無料、先着300人） | 学生食堂 |\n| 13:00〜15:00 | 入学試験の相談 | 図書館2階 |\n| 13:30〜15:30 | キャンパスツアー（大学生が案内します） | 正門前に集合 |\n\n・参加には、ホームページからの予約が必要です。8月1日は7月25日まで、8月22日は8月15日まで予約できます。\n・体験授業は、1人一つだけ選べます。予約のときに選んでください。\n・保護者の方も参加できます（高校生1人につき2人まで）。\n・駐車場はありません。駅から無料のバスが出ます（9:00から30分ごと）。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0007-1",
+				"stem": "高校3年生の大野さんは、看護学部の体験授業を受けたいと思っている。8月1日は部活の試合がある。大野さんはどうすればいいか。",
+				"choices": [
+					"8月1日に参加して、看護学部の体験授業を受ける。",
+					"予約をしないで、8月22日の10時までに大ホールへ行く。",
+					"8月15日までに予約して、8月22日に参加する。",
+					"8月22日に参加して、看護学部と理学部の体験授業を両方受ける。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The nursing class is held on 22 August, booked online by 15 August. On 1 August only economics and literature are offered, and Ono has a match that day anyway. Booking is required, and each person may choose only one trial class.",
+					"ja": "看護学部の体験授業は8月22日にあり、その日の予約は8月15日までである。8月1日は経済学部と文学部の授業で、試合もある。参加には予約が必要である。体験授業は1人一つだけしか選べない。"
+				}
+			},
+			{
+				"id": "n3-info-search-0007-2",
+				"stem": "高校2年生の村田さんは、母親と一緒に、8月22日のオープンキャンパスに参加する予定だ。村田さんたちについて、正しいものはどれか。",
+				"choices": [
+					"大学に駐車場がないので、駅から無料のバスに乗って行く。",
+					"母親は参加できないので、駅で待ってもらう。",
+					"昼ごはんは、学生食堂で1人500円払って食べる。",
+					"キャンパスツアーに参加するには、10時に正門前に集まる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "There is no car park, so they should take the free bus from the station. Parents may take part, up to two per student. Lunch in the cafeteria is free, and the campus tour meets at the main gate at 13:30, not 10:00.",
+					"ja": "大学には駐車場がないので、駅から出る無料のバスで行く。保護者は高校生1人につき2人まで参加できる。学生食堂の昼ごはんは無料である。キャンパスツアーの集合は13時30分で、10時ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0008",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "さくら通り歯科クリニック　診療のご案内\n\n【診療時間】\n| 時間 | 月 | 火 | 水 | 木 | 金 | 土 |\n| 9:00〜12:30 | ○ | ○ | ○ | ○ | ○ | ○ |\n| 14:30〜19:00 | ○ | ○ | − | ○ | ○ | − |\n※日曜日・祝日は休みです。\n\n・診療は予約制です。電話（03-1234-5678）か、ホームページから予約してください。\n・ホームページからの予約は、前の日の18時まで受け付けます。当日の予約は電話でお願いします。\n・急に歯が痛くなった方は、予約がなくても診ます。ただし、お待たせすることがあります。\n・予約の時間に15分以上遅れたときは、別の日に変えていただくことがあります。\n・予約をやめるときは、前の日までに連絡してください。\n\n【はじめての方へ】\n保険証と、薬を飲んでいる方はお薬手帳を持ってきてください。予約時間の10分前までに、受付をお願いします。\n\n【子どもの歯の検診】\n毎月第2土曜日の午前（小学生以下、無料、予約が必要です）"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0008-1",
+				"stem": "会社員の小川さんは、仕事のあとで、初めてこの歯医者に行きたい。仕事は平日の18時に終わり、歯医者まで20分かかる。小川さんが予約できるのはどれか。",
+				"choices": [
+					"水曜日の18時30分",
+					"金曜日の18時",
+					"土曜日の18時30分",
+					"木曜日の18時30分"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Ogawa can reach the clinic around 18:20, and as a first-time patient must check in 10 minutes early, so an 18:30 booking on Thursday works. There are no afternoon hours on Wednesdays or Saturdays. An 18:00 booking on Friday is impossible, since work ends at 18:00.",
+					"ja": "小川さんが歯医者に着くのは18時20分ごろで、初めての人は予約の10分前までに受付をするので、木曜日の18時30分なら間に合う。水曜日と土曜日は午後の診療がない。金曜日の18時は、仕事が終わる時間なので間に合わない。"
+				}
+			},
+			{
+				"id": "n3-info-search-0008-2",
+				"stem": "高橋さんは、小学1年生の娘に、2027年3月の子どもの歯の検診を受けさせたい。3月6日と3月13日は土曜日である。高橋さんはどうすればいいか。",
+				"choices": [
+					"予約をして、3月6日の午前に行く。",
+					"予約をして、3月13日の午前に行く。",
+					"予約をしないで、3月13日の午後に行く。",
+					"予約をして、3月14日の午前に行く。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The check-up is on the morning of the second Saturday; in March 2027 the Saturdays are the 6th and the 13th, so it is the 13th, and booking is required. The 6th is the first Saturday. Going without booking, or in the afternoon, is wrong, and the 14th is a Sunday, when the clinic is closed.",
+					"ja": "検診は毎月第2土曜日の午前で、予約が必要である。3月の第1土曜日が6日なので、第2土曜日は13日になる。6日は第1土曜日である。予約なしでは受けられず、午後でもない。14日は日曜日で、休みである。"
+				}
+			}
+		]
+	}
+]

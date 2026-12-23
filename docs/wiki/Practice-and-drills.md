@@ -289,7 +289,7 @@ Spanish dictionary (`es-words`).
 ## Practice exams (Japanese and Chinese)
 
 **Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
-the workspace's language (bundled: JLPT N1 and N2, `ja-exam-n1` and `ja-exam-n2`; HSK 3, `zh-exam-hsk3`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2),
+the workspace's language (bundled: JLPT N1, N2 and N3, `ja-exam-n1` to `ja-exam-n3`; HSK 3, `zh-exam-hsk3`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A

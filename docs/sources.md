@@ -156,6 +156,15 @@ unverified facts marked unverified) must stay the same in both places.
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
   scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
   takers: two blind solvers matched the key on every question. Version 1.0 holds 568 questions of 14 types, about eight full exams. It **has not been reviewed by a native speaker**.
+- **Japanese practice exam (≈ JLPT N3)** (`ja-exam-n3`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N3 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n3`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N3 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
+  takers: two blind solvers matched the key on every question. Version 1.0 holds 584 questions of 12 types, about eight full exams. It **has not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 3)** (`zh-exam-hsk3`, type `exam`; bundled): practice-exam questions for reading
   and for writing characters from pinyin at about level 3 of the new HSK (HSK 3.0, #659), and the exam's layout
   (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,

@@ -1,6 +1,6 @@
 # Exam packs
 
-Practice exams for one level of one language (#659): `ja-exam-n1` and `ja-exam-n2` hold questions at about JLPT N1 and N2, `zh-exam-hsk3`
+Practice exams for one level of one language (#659): `ja-exam-n1`, `ja-exam-n2` and `ja-exam-n3` hold questions at about JLPT N1, N2 and N3, `zh-exam-hsk3`
 questions at about HSK 3 (the new HSK, in force from July 2026). An exam pack
 is a collection of questions, each tagged with its section, its question type and, optionally, the dictionary word
 or grammar lesson it tests, and the paper the level's exam follows. A practice exam draws its questions from the
@@ -8,7 +8,7 @@ collection at random, type by type, as many as the paper asks; a reading text an
 they are always drawn together and shown on one screen. There is no listening part.
 
 Nothing in a pack is taken from a JLPT or HSK paper, a preparation book or other published material
-(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/zh-exam-hsk3/AUTHORING.md`).
+(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/ja-exam-n3/AUTHORING.md`, `plugins/data/zh-exam-hsk3/AUTHORING.md`).
 
 ## Authored files and the build
 

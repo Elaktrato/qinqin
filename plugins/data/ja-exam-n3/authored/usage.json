@@ -1,0 +1,922 @@
+[
+	{
+		"id": "n3-usage-0001",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "似合う",
+		"choices": [
+			"このかぎはドアに似合わないので、開けられない。",
+			"二人の意見が似合って、すぐに計画が決まった。",
+			"その青いシャツは、あなたによく似合っていますね。",
+			"約束の時間に似合うように、早く家を出た。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "似合う: to suit, to look good on someone (clothes, a hairstyle). A key that fits a door is 合う, opinions that agree are 合う or 一致する, and being on time is 間に合う.",
+			"ja": "「似合う」は、服や髪型などがその人によく合って見えることである。かぎがドアに合うのは「合う」、意見が同じになるのは「合う・一致する」、時間に遅れないのは「間に合う」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "似合う",
+				"reading": "にあう"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0002",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "磨く",
+		"choices": [
+			"汚れたシャツを、洗濯機で磨いた。",
+			"髪が長くなったので、美容院で短く磨いてもらった。",
+			"寝る前には、必ず歯を磨くようにしている。",
+			"庭の木に、毎朝水を磨いている。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "磨く: to brush or polish something to make it clean and shiny (teeth, shoes). A shirt is washed (洗う), hair is cut (切る), and a tree is watered (水をやる).",
+			"ja": "「磨く」は、歯やくつなどをこすってきれいにすることである。シャツは「洗う」、髪を短くするのは「切る」、木に水を与えるのは「水をやる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "磨く",
+				"reading": "みがく"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0003",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "結ぶ",
+		"choices": [
+			"雨の日は、窓をきちんと結んでおく。",
+			"封筒に切手を結んで、ポストに入れた。",
+			"お湯に砂糖を入れて、よく結んだ。",
+			"走る前に、くつのひもをしっかり結んだ。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "結ぶ: to tie (a string, a ribbon, laces). A window is closed (閉める), a stamp is stuck on (はる), and sugar is stirred in (混ぜる) or dissolved (溶かす).",
+			"ja": "「結ぶ」は、ひもなどの両方の端をつないで、ほどけないようにすることである。窓は「閉める」、切手は「はる」、砂糖をお湯に入れて回すのは「混ぜる・溶かす」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "結ぶ",
+				"reading": "むすぶ"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0004",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "掘る",
+		"choices": [
+			"毎朝、ベランダの花に水を掘っている。",
+			"木の板に、自分の名前を掘った。",
+			"公園で、子どもたちが大きな穴を掘っている。",
+			"ご飯の上に、のりを掘って食べた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "掘る: to dig (a hole, the ground). Carving a name into wood is 彫る (also read ほる), flowers are watered (水をやる), and nori is put on rice (のせる).",
+			"ja": "「掘る」は、土などに穴をあけることである。木や石に字や絵をきざむのは同じ読みの「彫る」、花に水を与えるのは「水をやる」、ご飯の上に置くのは「のせる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "掘る",
+				"reading": "ほる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0005",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "済む",
+		"choices": [
+			"思ったより早く用事が済んだので、映画を見て帰った。",
+			"この町に済んで、もう十年になる。",
+			"空がきれいに済んで、遠くの山がよく見える。",
+			"雨が済んだら、散歩に行こう。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "済む: to be finished, to be over (a task or errand). Living in a town is 住む and a clear sky is 澄む (both also read すむ); rain stops (やむ).",
+			"ja": "「済む」は、用事や仕事が終わることである。同じ読みでも、ある場所で暮らすのは「住む」、空や水がきれいなのは「澄む」と書く。雨が終わるのは「やむ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "済む",
+				"reading": "すむ"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0006",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "守る",
+		"choices": [
+			"バスが来るまで、駅の前で三十分守った。",
+			"彼はどんなに忙しくても、約束の時間を必ず守る。",
+			"大切な写真は、箱に入れて引き出しに守ってある。",
+			"風邪をひかないように、暖かいセーターを守って出かけた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "守る: to keep a promise or a rule, to protect. Waiting for a bus is 待つ, putting photos away is しまう, and a sweater is worn (着る).",
+			"ja": "「守る」は、約束や決まりの通りにすること、また大切なものを危険から防ぐことである。バスを待つのは「待つ」、物を入れておくのは「しまう」、セーターは「着る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "守る",
+				"reading": "まもる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0007",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "渡す",
+		"choices": [
+			"昨日、近くの川を泳いで渡した。",
+			"会議の前に、作った資料を部長に渡した。",
+			"道で転んだ子どもを、やさしく渡してあげた。",
+			"雨がひどいので、今日の試合は来週に渡すことになった。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "渡す: to hand something to someone (人に〜を渡す). Crossing a river yourself is 渡る, helping a fallen child up is 起こす, and putting a match off is 延期する.",
+			"ja": "「渡す」は、物を人の手に移すことで、「人に〜を渡す」の形で使う。自分が川の向こうへ行くのは「渡る」、転んだ子どもを立たせるのは「起こす」、試合を後の日にするのは「延期する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "渡す",
+				"reading": "わたす"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0008",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "畳む",
+		"choices": [
+			"寒いので、窓をしっかり畳んだ。",
+			"大事な書類を、なくさないように机に畳んだ。",
+			"ベランダから入れた洗濯物を畳んで、たんすにしまった。",
+			"髪が長くなったので、後ろで畳んでいる。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "畳む: to fold (clothes, an umbrella, a futon). A window is closed (閉める), papers are put away (しまう), and long hair is tied (結ぶ).",
+			"ja": "「畳む」は、服や布団、かさなどを折って小さくすることである。窓は「閉める」、書類を入れておくのは「しまう」、長い髪は「結ぶ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "畳む",
+				"reading": "たたむ"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0009",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "記録",
+		"choices": [
+			"彼は百メートル走で、学校の新しい記録を作った。",
+			"台風の記録で、電車が止まった。",
+			"先生の記録で、毎朝運動するようにした。",
+			"この服の記録は、一万円です。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "記録: a record (a best result, or something written down to keep). A typhoon's effect is 影響, a teacher's advice is すすめ, and what clothes cost is 値段.",
+			"ja": "「記録」は、一番よい成績や、後に残すために書いておいたものである。台風のせいで起きることは「影響」、先生が言ったよいことは「すすめ」、服のお金は「値段」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "記録",
+				"reading": "きろく"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0010",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "外す",
+		"choices": [
+			"天気がいいので、布団をベランダに外して干した。",
+			"寝る前に、テレビを外した。",
+			"顔を洗う前に、眼鏡を外した。",
+			"この町は駅から外していて、買い物に不便だ。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "外す: to take off something attached (glasses, a watch, a button). A futon is put out on the balcony (出す), a TV is turned off (消す), and a town far from the station is 離れている.",
+			"ja": "「外す」は、眼鏡や時計など、付いている物を取ることである。布団をベランダに置くのは「出す」、テレビは「消す」、町が駅から遠いのは「離れている」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "外す",
+				"reading": "はずす"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0011",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "冷める",
+		"choices": [
+			"氷を入れて、ジュースをよく冷めてから飲んだ。",
+			"スープが冷めないうちに、早く飲んでください。",
+			"大きな音で、夜中に目が冷めた。",
+			"朝晩はだいぶ冷めてきたので、コートを出した。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "冷める: (something hot) cools down; it takes no object. Chilling juice is 冷やす, waking up is 目が覚める (also read さめる), and the weather getting cold is 冷える or 寒くなる.",
+			"ja": "「冷める」は、熱かった物の温度が下がることで、「〜を」はとらない。ジュースを冷たくするのは「冷やす」、眠りから起きるのは「目が覚める」、気温が下がるのは「冷える・寒くなる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "冷める",
+				"reading": "さめる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0012",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "重ねる",
+		"choices": [
+			"銀行にお金を重ねて、旅行に行くつもりだ。",
+			"眠かったので、目を重ねて少し休んだ。",
+			"テレビの音を少し重ねてください。",
+			"使わない椅子は、重ねて部屋の後ろに置いてください。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "重ねる: to stack or pile things on top of each other. Saving money is ためる, shutting your eyes is 閉じる, and turning up the TV is 音を大きくする.",
+			"ja": "「重ねる」は、物の上に同じような物をのせることである。お金を少しずつ残すのは「ためる」、目は「閉じる」、テレビの音を上げるのは「大きくする」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "重ねる",
+				"reading": "かさねる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0013",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "誘う",
+		"choices": [
+			"週末、友達をコンサートに誘ったが、忙しいと断られた。",
+			"分からない問題があったので、先生に誘った。",
+			"子どもが道に飛び出さないように、手を誘って歩いた。",
+			"来月の旅行のために、ホテルを誘っておいた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "誘う: to invite someone to come along, used as 人を〜に誘う. Asking a teacher is 聞く or 質問する, holding a child's hand is 手をつなぐ, and booking a hotel is 予約する.",
+			"ja": "「誘う」は、一緒に何かをしようと人に声をかけることで、「人を〜に誘う」の形で使う。先生に質問するのは「聞く」、子どもと手を合わせて歩くのは「手をつなぐ」、ホテルは「予約する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "誘う",
+				"reading": "さそう"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0014",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "任せる",
+		"choices": [
+			"毎晩、寝る前に日記を任せている。",
+			"先生の話をよく任せて、メモを取った。",
+			"長い時間歩いたので、足が任せてしまった。",
+			"この仕事は、経験のある山田さんに任せることにした。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "任せる: to leave a job to someone, used as 人に〜を任せる. A diary is written (書く, つける), you listen to a talk (聞く), and tired legs are 疲れる.",
+			"ja": "「任せる」は、仕事などを他の人にやってもらうことで、「人に〜を任せる」の形で使う。日記は「書く・つける」、話は「聞く」、足が痛くなるのは「疲れる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "任せる",
+				"reading": "まかせる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0015",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "確かめる",
+		"choices": [
+			"試験に合格したことを、両親はとても確かめてくれた。",
+			"交通事故でけがをした人が、病院に確かめられた。",
+			"毎日練習して、テニスがだいぶ確かめてきた。",
+			"出かける前に、窓が閉まっているかどうか確かめた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "確かめる: to check, to make sure (often 〜かどうか確かめる). Parents who are pleased are 喜ぶ, an injured person is taken to hospital (運ばれる), and getting better at tennis is 上手になる.",
+			"ja": "「確かめる」は、本当にそうかどうかを調べてはっきりさせることである。うれしく思うのは「喜ぶ」、けが人が病院に行くのは「運ばれる」、テニスがうまくなるのは「上手になる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "確かめる",
+				"reading": "たしかめる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0016",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "感想",
+		"choices": [
+			"映画を見たあとで、友達と感想を話し合った。",
+			"冬は空気の感想がひどいので、肌が荒れやすい。",
+			"数学の試験の感想は、八十五点だった。",
+			"この薬の感想は、一日三回です。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "感想: what you thought or felt about something you saw or read. Dry air is 乾燥 (also read かんそう: 空気の乾燥がひどい), exam results are 結果, and how often to take a medicine is 飲み方.",
+			"ja": "「感想」は、見たり読んだりして思ったことや感じたことである。空気がかわいていることは同じ読みの「乾燥」（空気の乾燥がひどい）、試験の点などは「結果」、薬を飲む回数は「飲み方」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "感想",
+				"reading": "かんそう"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0017",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "乾く",
+		"choices": [
+			"たくさん歩いたので、おなかが乾いた。",
+			"冷たい風で、池の水が乾いて氷になった。",
+			"ぬれたタオルを、ストーブで乾いた。",
+			"晴れていたので、洗濯物がすぐに乾いた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "乾く: (something wet) dries; it takes no object. Being hungry is おなかがすく, water turning to ice is 凍る, and drying a towel yourself is 乾かす.",
+			"ja": "「乾く」は、ぬれた物から水がなくなることで、「〜を」はとらない。おなかが何か食べたくなるのは「すく」、水が氷になるのは「凍る」、タオルの水をなくすのは「乾かす」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "乾く",
+				"reading": "かわく"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0018",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "返事",
+		"choices": [
+			"先週送ったメールの返事が、まだ来ない。",
+			"借りた本を、図書館に返事した。",
+			"宿題の返事を、友達に見せてもらった。",
+			"店で買った服が小さかったので、返事してもらった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "返事: a reply to a letter, a message or a call. A book is returned (返す), the answers to homework are 答え, and a shop exchanges clothes (交換する).",
+			"ja": "「返事」は、手紙やメール、呼ばれたことなどに答えることである。本を元のところに戻すのは「返す」、宿題の正しい内容は「答え」、服を別の物にかえてもらうのは「交換してもらう」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "返事",
+				"reading": "へんじ"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0019",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "慣れる",
+		"choices": [
+			"おなかがいっぱいになったので、少し慣れてから出かけよう。",
+			"急いで走ったので、息が慣れてしまった。",
+			"引っ越して三か月たって、新しい町の生活にも慣れてきた。",
+			"この服は長い間着たので、色が慣れてしまった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "慣れる: to get used to something, used as 〜に慣れる. Resting after a meal is 休む, being out of breath is 息が切れる, and a faded colour is 色が落ちる or 薄くなる.",
+			"ja": "「慣れる」は、何度も経験して特別に感じなくなることで、「〜に慣れる」の形で使う。少し体を楽にするのは「休む」、走って苦しくなるのは「息が切れる」、服の色が弱くなるのは「色が落ちる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "慣れる",
+				"reading": "なれる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0020",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "枯れる",
+		"choices": [
+			"水をやるのを忘れていたら、ベランダの花が枯れてしまった。",
+			"テーブルに置いたままの牛乳が枯れて、すっぱくなった。",
+			"落としたコップが枯れてしまった。",
+			"ろうそくの火が風で枯れて、部屋が暗くなった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "枯れる: (a plant) withers and dies. Milk that goes sour 腐る, a dropped glass breaks (割れる), and a candle flame goes out (消える).",
+			"ja": "「枯れる」は、草や木、花が水がなくなって死ぬことである。牛乳が悪くなるのは「腐る」、コップが壊れるのは「割れる」、火がなくなるのは「消える」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "枯れる",
+				"reading": "かれる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0021",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "沈む",
+		"choices": [
+			"テストの点が、先月より二十点も沈んだ。",
+			"エレベーターで一階まで沈んで、外に出た。",
+			"暑かったので、プールに沈んで泳いだ。",
+			"夕日が西の山に沈んで、だんだん暗くなってきた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "沈む: to sink below a surface (in water, or the sun below the horizon). A score falls (下がる), you go down in a lift (下りる), and you get into a pool (入る) to swim.",
+			"ja": "「沈む」は、水の中や山の向こうなど、下の方へ見えなくなることである。点数が低くなるのは「下がる」、エレベーターで下の階へ行くのは「下りる」、プールで泳ぐときは「入る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "沈む",
+				"reading": "しずむ"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0022",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "離れる",
+		"choices": [
+			"大学に入ってから、家族と離れて一人で暮らしている。",
+			"電車のドアが離れて、乗客が降りてきた。",
+			"この荷物は重いので、二つに離れて運ぼう。",
+			"去年より体重が三キロ離れた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "離れる: to be apart from, to move away from (〜と離れる, 〜から離れる). Train doors open (開く), a load is divided (分ける), and weight goes down (減る).",
+			"ja": "「離れる」は、人や物との間が遠くなることである。電車のドアは「開く」、荷物をいくつかにするのは「分ける」、体重が少なくなるのは「減る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "離れる",
+				"reading": "はなれる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0023",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "伸びる",
+		"choices": [
+			"天気がいいので、窓を開けて布団を伸びた。",
+			"春休みの間に、息子の背がずいぶん伸びた。",
+			"急に雨が伸びてきたので、走って家に帰った。",
+			"夜の十二時を伸びても、父はまだ帰ってこない。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "伸びる: (height, hair, a plant) grows longer; it takes no object. Airing a futon is 干す, rain starts to fall (降る), and a time that has passed is 過ぎる.",
+			"ja": "「伸びる」は、背や髪、草などが長くなることで、「〜を」はとらない。布団を外に出すのは「干す」、雨が空から落ちてくるのは「降る」、ある時間より後になるのは「過ぎる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "伸びる",
+				"reading": "のびる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0024",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "混ぜる",
+		"choices": [
+			"朝の電車は、いつも人で混ぜている。",
+			"外から帰ったら、石けんで手を混ぜましょう。",
+			"日本語の作文を、先生に混ぜてもらった。",
+			"卵と砂糖をよく混ぜてから、牛乳を入れてください。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "混ぜる: to mix things together. A crowded train is 混んでいる, hands are washed (洗う), and a teacher corrects an essay (直す).",
+			"ja": "「混ぜる」は、いくつかの物を一つに合わせることである。電車に人が多いのは「混んでいる」、手は「洗う」、作文の間違いを正しくするのは「直す」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "混ぜる",
+				"reading": "まぜる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0025",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "機会",
+		"choices": [
+			"工場の機会が古くなったので、新しいものに替えた。",
+			"留学したおかげで、いろいろな国の人と話す機会が増えた。",
+			"天気予報によると、明日は雨が降る機会が高い。",
+			"今日はちょっと機会が悪いので、また明日来てください。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "機会: an opportunity, a chance to do something. A factory's machines are 機械 (also read きかい), the chance of rain is 確率, and a bad time for someone is 都合が悪い.",
+			"ja": "「機会」は、何かをするのにちょうどいい時、チャンスのことである。工場で動く物は同じ読みの「機械」、雨が降るかもしれない程度は「確率」、時間がないのは「都合が悪い」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "機会",
+				"reading": "きかい"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0026",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "都合",
+		"choices": [
+			"彼は都合が明るくて、誰とでもすぐ仲良くなる。",
+			"最近、体の都合がよくないので、病院に行くつもりだ。",
+			"来週の会議は、皆さんの都合のいい日に決めましょう。",
+			"旅行の都合を立てるのは、とても楽しい。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "都合: whether a time or situation suits someone (都合がいい, 都合が悪い). A cheerful person has a bright 性格, poor health is 体の調子 or 具合, and planning a trip is 計画を立てる.",
+			"ja": "「都合」は、ある時間や事がその人にとって合うかどうかのことで、「都合がいい・悪い」と使う。人の明るさは「性格」、体の様子は「調子・具合」、旅行の予定を考えるのは「計画を立てる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "都合",
+				"reading": "つごう"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0027",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "目標",
+		"choices": [
+			"先週のテストの目標が発表されて、九十点だった。",
+			"今年の目標は、毎日三十分ジョギングすることだ。",
+			"駅の目標に、新しいスーパーができた。",
+			"この映画の目標は、とても面白かった。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "目標: a goal you aim to reach. A test score that is announced is the 結果 or 点数, a shop by the station is 駅の前 or 近く, and what a film is about is 内容 or 話.",
+			"ja": "「目標」は、これから頑張ってできるようにしたいと決めたことである。発表されたテストの点は「結果・点数」、駅のそばは「駅の前・近く」、映画の話は「内容・ストーリー」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "目標",
+				"reading": "もくひょう"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0028",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "破る",
+		"choices": [
+			"彼は、約束を破ったことが一度もない。",
+			"古いズボンが破って、穴があいた。",
+			"友達に借りたお金を、まだ破っていない。",
+			"先生の質問に、すぐ破ることができなかった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "破る: to tear (paper), or to break a promise or a rule; it takes an object. Trousers that tear by themselves 破れる, borrowed money is paid back (返す), and you answer a question (答える).",
+			"ja": "「破る」は、紙などを裂くこと、また約束や決まりを守らないことで、「〜を」をとる。ズボンに穴があくのは「破れる」、借りたお金は「返す」、質問には「答える」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "破る",
+				"reading": "やぶる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0029",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "溶ける",
+		"choices": [
+			"この問題は難しくて、なかなか溶けない。",
+			"お風呂のお湯が溶けて、ちょうどいい温度になった。",
+			"熱がやっと溶けて、元気になった。",
+			"暖かくなって、山の雪がだんだん溶けてきた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "溶ける: (snow, ice, sugar) melts or dissolves. A problem that can be solved is 解ける (also read とける), bath water heats up (沸く), and a fever goes down (下がる).",
+			"ja": "「溶ける」は、雪や氷が水になること、砂糖などが水の中に入って見えなくなることである。問題の答えが出るのは同じ読みの「解ける」、お風呂が熱くなるのは「沸く」、熱が低くなるのは「下がる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "溶ける",
+				"reading": "とける"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0030",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "様子",
+		"choices": [
+			"この料理の様子は、少し辛すぎる。",
+			"窓から外の様子を見ると、雪がたくさん積もっていた。",
+			"駅までの様子は、歩いて十分ぐらいです。",
+			"今度の日曜日の様子は空いていますか。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "様子: how things look, the state of a place or person. How food tastes is 味, how far the station is is 距離 or 道のり, and free time on Sunday is 予定.",
+			"ja": "「様子」は、見て分かる物事や人の状態のことである。料理の辛さは「味」、駅までの遠さは「距離」、日曜日に何かあるかは「予定」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "様子",
+				"reading": "ようす"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0031",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "調子",
+		"choices": [
+			"このスープは調子が薄いので、塩を入れよう。",
+			"会議の調子は、来月の予定についてです。",
+			"最近、パソコンの調子が悪くて、よく止まってしまう。",
+			"レストランの調子を見て、料理を注文した。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "調子: how well a body or machine is working (調子がいい, 調子が悪い). A weak-tasting soup is 味が薄い, what a meeting is about is 内容, and you order from a メニュー.",
+			"ja": "「調子」は、体や機械などがうまく動いているかどうかのことである。スープの塩が足りないのは「味が薄い」、会議で話すことは「内容」、料理を選ぶ紙は「メニュー」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "調子",
+				"reading": "ちょうし"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0032",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "遠慮",
+		"choices": [
+			"欲しいものがあったら、遠慮しないで言ってくださいね。",
+			"駅から家まで遠慮があるので、バスで帰る。",
+			"約束の時間に遅れて、友達に何度も遠慮した。",
+			"雨が降りそうなので、明日のピクニックは遠慮になった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "遠慮: holding back out of politeness. The distance home is 距離, saying sorry to a friend is 謝る, and a picnic that is called off is 中止になる.",
+			"ja": "「遠慮」は、人のことを考えて、したいことをしなかったり、言いたいことを言わなかったりすることである。家までの遠さは「距離」、悪かったと言うのは「謝る」、ピクニックをやめるのは「中止になる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "遠慮",
+				"reading": "えんりょ"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0033",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "交換",
+		"choices": [
+			"この道は車の交換が多いので、気をつけてください。",
+			"買ったシャツのサイズが合わなかったので、店で交換してもらった。",
+			"駅の前で友達と交換して、一緒に映画を見に行った。",
+			"来月から、会社の場所が大阪に交換する。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "交換: exchanging one thing for another. 車の交換が多い should be 交通量が多い or 車の通りが多い (heavy traffic), meeting a friend at a set place is 待ち合わせる, and a company that moves somewhere is 移る or 変わる.",
+			"ja": "「交換」は、ある物を別の物と取りかえることである。道を通る車が多いことは「交通量が多い」「車の通りが多い」、決めた場所で友達と会うのは「待ち合わせる」、会社の場所がかわるのは「移る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "交換",
+				"reading": "こうかん"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0034",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "解決",
+		"choices": [
+			"テストの解決を見て、間違えたところを直した。",
+			"三年間付き合って、二人は来月解決することになった。",
+			"みんなで話し合った結果、問題はすぐに解決した。",
+			"この町の解決は、きれいな川と古いお寺です。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "解決: settling a problem or trouble. The answers to a test are 答え, a couple who marry 結婚する, and what a town is proud of is its 自慢 or 特徴.",
+			"ja": "「解決」は、問題や事件などがうまく片付くことである。テストの正しい答えは「答え」、二人が夫婦になるのは「結婚する」、町のよいところは「自慢・特徴」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "解決",
+				"reading": "かいけつ"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0035",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "参加",
+		"choices": [
+			"町の祭りに、家族と一緒に参加した。",
+			"大学の試験に参加して、四月から学生になる。",
+			"先生の意見に参加します。",
+			"友達の家に参加して、一緒にゲームをした。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "参加: taking part in an event or activity (〜に参加する). Passing an entrance exam is 合格する, agreeing with an opinion is 賛成する, and visiting a friend's house is 遊びに行く.",
+			"ja": "「参加」は、行事や活動などに加わることで、「〜に参加する」の形で使う。試験に通るのは「合格する」、意見に同じ考えを持つのは「賛成する」、友達の家に行くのは「遊びに行く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "参加",
+				"reading": "さんか"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0036",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "変更",
+		"choices": [
+			"子どものころと比べて、町の様子はずいぶん変更した。",
+			"部屋の空気を変更するために、窓を開けた。",
+			"雨のため、運動会の場所が体育館に変更された。",
+			"病気が変更して、すっかり元気になった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "変更: changing something decided, such as a plan, a place or a time. A town that changes over the years 変わる, airing a room is 空気を入れかえる, and getting well is 治る.",
+			"ja": "「変更」は、決まっていた予定や場所などを変えることである。町が自然に違ってくるのは「変わる」、部屋に新しい空気を入れるのは「空気を入れかえる」、病気がよくなるのは「治る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "変更",
+				"reading": "へんこう"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0037",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "予算",
+		"choices": [
+			"天気の予算によると、明日は雪だそうだ。",
+			"旅行の予算は、一人三万円ぐらいにしよう。",
+			"レストランの予算をしたので、待たずに座れた。",
+			"来年のことを予算するのは難しい。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "予算: a budget, the money planned for something. A weather forecast is 予報, booking a table is 予約, and guessing the future is 予想.",
+			"ja": "「予算」は、何かに使うと前もって決めておくお金のことである。天気についての知らせは「予報」、席を取っておくのは「予約」、先のことを考えるのは「予想」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "予算",
+				"reading": "よさん"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0038",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "移動",
+		"choices": [
+			"留学している間に、日本語がだいぶ移動した。",
+			"エアコンの温度を二十五度に移動した。",
+			"彼の意見を聞いて、考えが少し移動した。",
+			"会議室が狭いので、隣の大きい部屋に移動しましょう。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "移動: moving from one place to another. Getting better at Japanese is 上手になる, setting an air conditioner is 温度を変える or 合わせる, and an opinion that changes 変わる.",
+			"ja": "「移動」は、人や物がある場所から別の場所へ動くことである。日本語がうまくなるのは「上手になる」、エアコンの温度は「変える・合わせる」、考えが違ってくるのは「変わる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "移動",
+				"reading": "いどう"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0039",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "担当",
+		"choices": [
+			"荷物が重そうだったので、担当してあげた。",
+			"彼の担当が当たって、本当に雨になった。",
+			"熱があるので、病院で担当してもらった。",
+			"わたしは、このクラスの英語を担当しています。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "担当: being in charge of a job or a class. Carrying someone's bag is 持ってあげる, a guess that comes true is 予想が当たる, and seeing a doctor is 診てもらう.",
+			"ja": "「担当」は、ある仕事やクラスの責任を持つことである。人の荷物を持つのは「持ってあげる」、考えた通りになるのは「予想が当たる」、医者に体を見せるのは「診てもらう」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "担当",
+				"reading": "たんとう"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0040",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "延期",
+		"choices": [
+			"仕事が終わらなくて、会社に二時間延期した。",
+			"台風が近づいているため、明日の試合は来週に延期された。",
+			"この道を延期すると、隣の町まで行ける。",
+			"休みの間に、髪が長く延期した。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "延期: putting an event off to a later date. Staying late at work is 残る or 残業する, a road that is made longer is 延ばす, and hair grows (伸びる).",
+			"ja": "「延期」は、決まっていた日を後の日にかえることである。仕事で会社にいるのは「残る・残業する」、道を長くするのは「延ばす」、髪が長くなるのは「伸びる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "延期",
+				"reading": "えんき"
+			}
+		}
+	}
+]

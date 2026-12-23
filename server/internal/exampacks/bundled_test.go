@@ -73,6 +73,36 @@ func TestBundledJapaneseN2Import(t *testing.T) {
 	}
 }
 
+// The committed ja-exam-n3 pack imports: a JLPT N3 paper of 12 question types (with orthography, without word
+// formation, comparing texts and the opinion text), every type with items.
+func TestBundledJapaneseN3Import(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/ja-exam-n3")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	if _, err := exampacks.Import(ctx, sqlDB, p); err != nil {
+		t.Fatal(err)
+	}
+	got, err := exampacks.Get(ctx, sqlDB, "ja-exam-n3")
+	if err != nil || got.File == nil || got.Level != "n3" || got.Language != "ja" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	count := map[string]int{}
+	for _, it := range got.File.Items {
+		count[it.Type]++
+	}
+	if len(got.File.Paper.Types) != 12 {
+		t.Errorf("paper has %d question types, want the 12 of the JLPT N3", len(got.File.Paper.Types))
+	}
+	for _, pt := range got.File.Paper.Types {
+		if count[pt.Type] == 0 {
+			t.Errorf("%s: no items", pt.Type)
+		}
+	}
+}
+
 // The committed zh-exam-hsk3 pack imports: an HSK-scored, three-choice paper whose every question type has items,
 // with bank items and typed-character questions.
 func TestBundledChineseHSK3Import(t *testing.T) {
