@@ -61,8 +61,8 @@
 		color: var(--accent);
 	}
 	.card:focus-visible {
-		outline: 2px solid var(--accent);
-		outline-offset: 2px;
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 	.base {
 		border-color: var(--accent);
@@ -110,7 +110,8 @@
 	}
 	.bar {
 		height: 6px;
-		border-radius: 3px;
+		/* a token larger than half the height: the line's ends stay round */
+		border-radius: var(--radius);
 		background: var(--hair);
 		overflow: hidden;
 	}
