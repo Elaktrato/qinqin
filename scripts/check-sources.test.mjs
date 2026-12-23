@@ -12,6 +12,7 @@ import {
 	GENERATED_PACKS,
 	LOCAL_ONLY_PACKS,
 	PORTUGUESE_PACKS,
+	MALAY_PACKS,
 	RUSSIAN_PACKS,
 	checkSources,
 	docPackIds,
@@ -933,4 +934,12 @@ test('rule m: remote-packs.tsv pins Portuguese packs with language pt and gloss 
 	const out = checkSources(root).join('\n');
 	assert.match(out, /remote-packs\.tsv: pt-frequency: gloss must be "-", got "de"/);
 	assert.match(out, /remote-packs\.tsv: pt-oops: a Portuguese pack .* not in PORTUGUESE_PACKS/);
+});
+
+test('rule n: the planned Malay packs declare a kind, English meanings and a licence', () => {
+	for (const [id, p] of Object.entries(MALAY_PACKS)) {
+		assert.ok(['language', 'meanings', 'sentences'].includes(p.kind), `${id}: kind ${p.kind}`);
+		assert.equal(p.gloss, 'en', `${id}: gloss ${p.gloss}`);
+	}
+	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(MALAY_PACKS)))), []);
 });

@@ -151,3 +151,27 @@ func TestAIPack(t *testing.T) {
 		t.Error("an unknown part of speech is accepted")
 	}
 }
+
+// A build given the AI's answers still lists the gap words they fill, so
+// aipack run on that build's gaps.tsv writes them (CI passes both).
+func TestBuildAnsweredKeepsGaps(t *testing.T) {
+	dir := t.TempDir()
+	answers := filepath.Join(dir, "ai-glosses.jsonl")
+	if err := os.WriteFile(answers, []byte(`{"word":"menulis","pos":"verb","senses":["to write"]}`+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	out := filepath.Join(dir, "packs")
+	var log bytes.Buffer
+	if err := run([]string{"build", "--extract", "testdata/extract.jsonl", "--freq", "testdata/ms_full.txt", "--answered", answers, "--version", "2026-12-23", "--out", out}, &log); err != nil {
+		t.Fatalf("%v\n%s", err, log.String())
+	}
+	if gaps := readFile(t, filepath.Join(out, "gaps.tsv")); !strings.Contains(gaps, "\nmenulis\t") {
+		t.Fatalf("gaps.tsv lacks the answered word:\n%s", gaps)
+	}
+	if err := run([]string{"aipack", "--gaps", filepath.Join(out, "gaps.tsv"), "--glosses", answers, "--version", "2026-12-23", "--out", filepath.Join(dir, "ai")}, &log); err != nil {
+		t.Fatalf("%v\n%s", err, log.String())
+	}
+	if !strings.Contains(readFile(t, filepath.Join(dir, "ai", "dictionary.json")), `"written":"menulis"`) {
+		t.Error("ms-en-ai lacks menulis")
+	}
+}

@@ -165,7 +165,11 @@ func build(c buildConfig, out io.Writer) error {
 		return err
 	}
 
-	gaps := findGaps(lx, listed, c.gapLimit, known, idx, wn)
+	// Gaps leave the AI's answers out of what is known, so a build given
+	// --answered still lists the words those answers fill and aipack, run
+	// on its gaps.tsv, finds them.
+	wiktKnown := func(k string) bool { w := lx.words[k]; return w != nil && w.own() }
+	gaps := findGaps(lx, listed, c.gapLimit, wiktKnown, idx, wn, ai)
 	rep.line("- gaps.tsv: %d of the %d most frequent listed words have no meaning in any dictionary and are Malay by Wordnet Bahasa or the affix rules", len(gaps), c.gapLimit)
 	if err := writeFile(filepath.Join(c.out, "gaps.tsv"), gapsFile(gaps)); err != nil {
 		return err

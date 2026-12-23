@@ -112,8 +112,9 @@ type gap struct {
 
 // findGaps lists the frequent listed words without a meaning of their own
 // that are Malay by Wordnet Bahasa or by the affix rules (the rest are
-// names, English words and subtitle junk), most frequent first.
-func findGaps(lx *lexicon, listed []listedWord, limit int, known func(string) bool, idx map[string][]string, wn *wordnet) []gap {
+// names, English words and subtitle junk), most frequent first. A word the
+// AI has answered stays a gap: it was one when it was asked.
+func findGaps(lx *lexicon, listed []listedWord, limit int, known func(string) bool, idx map[string][]string, wn *wordnet, ai map[string]aiWord) []gap {
 	var out []gap
 	for i, l := range listed {
 		if i == limit {
@@ -123,7 +124,7 @@ func findGaps(lx *lexicon, listed []listedWord, limit int, known func(string) bo
 			continue
 		}
 		hint := wn.hint(l.word)
-		if hint == "" && len(idx[l.word]) == 0 {
+		if _, asked := ai[l.word]; !asked && hint == "" && len(idx[l.word]) == 0 {
 			continue
 		}
 		var roots []string

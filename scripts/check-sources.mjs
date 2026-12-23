@@ -58,6 +58,7 @@
 //      keeps the source's licence, and a local-only pack is never pinned.
 //   m. the Portuguese packs (#732, PORTUGUESE_PACKS): rule l for "language": "pt" (docs/sources.md, "Portuguese
 //      (European)").
+//   n. the Malay packs (#210, MALAY_PACKS): rule l for "language": "ms" (docs/sources.md, "Malay (#210)").
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -458,6 +459,16 @@ export const PORTUGUESE_PACKS = {
 	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
+/** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */
+export const MALAY_PACKS = {
+	'enwiktionary-ms-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' }
+};
+
 /** The languages whose packs follow the one-pair rule, each with its table (rules l and m). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
@@ -467,7 +478,8 @@ const ONE_PAIR_LANGUAGES = [
 		table: PORTUGUESE_PACKS,
 		tableName: 'PORTUGUESE_PACKS',
 		section: 'Portuguese (European)'
-	}
+	},
+	{ lang: 'ms', name: 'Malay', table: MALAY_PACKS, tableName: 'MALAY_PACKS', section: 'Malay (#210)' }
 ];
 
 /**
@@ -812,7 +824,8 @@ export function checkSources(root) {
 		...FETCHED_PACKS,
 		...GENERATED_PACKS,
 		...Object.keys(RUSSIAN_PACKS),
-		...Object.keys(PORTUGUESE_PACKS)
+		...Object.keys(PORTUGUESE_PACKS),
+		...Object.keys(MALAY_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 
