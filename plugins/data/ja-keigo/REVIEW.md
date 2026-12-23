@@ -38,6 +38,12 @@ attribution and notice say so. The owner reviews and corrects it later, in use. 
 
 ## Left for the owner
 
-Larger additions, with the adjudicator's recommendation: 差し上げる and the 〜てさしあげる warning (yes); 申し伝える on the
-phone (yes); 御中 in email (yes); kana versus kanji in business writing (yes); the five-way 敬語の指針 classification
-(later); internal email and chat (later); a new unit on 報連相 and seating, 上座/下座 (later).
+Added after the review (the adjudicator's four "yes" items): 差し上げる in Unit 7's humble list, with the 〜てさしあげる
+caution (offer お〜しましょうか / お〜いたしましょうか instead), an example, a check and a 差し上げる card; 申し伝える on
+the phone (戻りましたら、山本に申し伝えます in the kg-phone note and text, and a card); 御中 in kg-email page 1 (株式会社みどり電機
+営業部 御中, never with 様; a check and a card); and a short kg-email page on kana versus kanji in business writing
+(ください, いたします, いただく in kana as auxiliaries; 下さい / 致します best avoided), with one check. The course
+now has 147 words, all found in JMdict.
+
+Still left for later: the five-way 敬語の指針 classification; internal email and chat; a new unit on 報連相 and
+seating, 上座/下座.

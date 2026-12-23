@@ -1368,7 +1368,7 @@
        "pages": [
         {
          "body": {
-          "en": "Like the respectful verbs, the common humble verbs have their own forms, in two kinds.\n\nMost lower you toward the person your action goes to, so there must be such a person:\n行く・訪ねる → 伺う (御社に伺います)\n聞く → 伺う, 承る\n言う → 申し上げる (部長に申し上げます)\n食べる・飲む・もらう → いただく\n見る → 拝見する\n会う → お目にかかる\n借りる → 拝借する\n知っている (a person) → 存じ上げております\n\nOthers (丁重語) are simply formal toward the listener; no one needs to receive the action:\n行く・来る → 参る\nいる → おる\n言う → 申す (山田と申します)\nする → いたす\n知っている・思う → 存じる (存じております, 〜と存じます)"
+          "en": "Like the respectful verbs, the common humble verbs have their own forms, in two kinds.\n\nMost lower you toward the person your action goes to, so there must be such a person:\n行く・訪ねる → 伺う (御社に伺います)\n聞く → 伺う, 承る\n言う → 申し上げる (部長に申し上げます)\n食べる・飲む・もらう → いただく\nあげる → 差し上げる (資料を差し上げます)\n見る → 拝見する\n会う → お目にかかる\n借りる → 拝借する\n知っている (a person) → 存じ上げております\n\nOthers (丁重語) are simply formal toward the listener; no one needs to receive the action:\n行く・来る → 参る\nいる → おる\n言う → 申す (山田と申します)\nする → いたす\n知っている・思う → 存じる (存じております, 〜と存じます)"
          },
          "examples": [
           {
@@ -1403,7 +1403,7 @@
         },
         {
          "body": {
-          "en": "Because 丁重語 only shows politeness to the listener, it can describe things too: 電車が参ります on a platform. And because 申し上げる needs someone to raise, 山田と申し上げます is wrong: say 山田と申します. For a client's office, 伺います is better than 参ります: 伺う raises the place you visit.\n\nおる also replaces いる in 〜ている for your own side: 外出しております, お世話になっております. For the other side, use 〜ていらっしゃる: 部長が待っていらっしゃいます.\n\n存じる has two uses: 存じております (I know a thing or a fact) and 存じ上げております (I know a person, someone above you): お名前は存じ上げております."
+          "en": "Because 丁重語 only shows politeness to the listener, it can describe things too: 電車が参ります on a platform. And because 申し上げる needs someone to raise, 山田と申し上げます is wrong: say 山田と申します. For a client's office, 伺います is better than 参ります: 伺う raises the place you visit.\n\nおる also replaces いる in 〜ている for your own side: 外出しております, お世話になっております. For the other side, use 〜ていらっしゃる: 部長が待っていらっしゃいます.\n\n存じる has two uses: 存じております (I know a thing or a fact) and 存じ上げております (I know a person, someone above you): お名前は存じ上げております.\n\n差し上げる is for handing over a thing. Do not offer help with 〜てさしあげます to the person you help (持ってさしあげます sounds condescending): say お持ちしましょうか or お持ちいたしましょうか."
          },
          "examples": [
           {
@@ -1432,6 +1432,13 @@
            "reading": "mamonaku densha ga mairimasu.",
            "translation": {
             "en": "A train is arriving shortly."
+           }
+          },
+          {
+           "text": "こちらのパンフレットを差し上げます。",
+           "reading": "kochira no panfuretto o sashiagemasu.",
+           "translation": {
+            "en": "Please take this brochure (I humbly give it to you)."
            }
           }
          ]
@@ -1501,6 +1508,22 @@
            "en": "知っていらっしゃいます。"
           }
          ]
+        },
+        {
+         "prompt": {
+          "en": "You offer to carry a client's bag. What do you say?"
+         },
+         "answer": {
+          "en": "お持ちしましょうか。"
+         },
+         "wrong": [
+          {
+           "en": "持ってさしあげます。"
+          },
+          {
+           "en": "お持ちになりましょうか。"
+          }
+         ]
         }
        ]
       }
@@ -1562,7 +1585,8 @@
       "存じ上げる",
       "お目にかかる",
       "拝借",
-      "先方"
+      "先方",
+      "差し上げる"
      ]
     },
     {
@@ -2067,9 +2091,9 @@
      },
      "text": {
       "title": "電話の伝言",
-      "body": "私：お電話ありがとうございます。さくら商事営業部、鈴木でございます。\n客：みどり電機の林と申します。いつもお世話になっております。山本様はいらっしゃいますか。\n私：林様、いつもお世話になっております。申し訳ございません。あいにく山本は外出しております。三時には戻る予定ですが、戻りましたら折り返しお電話いたしましょうか。\n客：はい、お願いします。\n私：念のため、お電話番号を伺ってもよろしいでしょうか。\n客：〇三の一二三四の五六七八です。\n私：復唱いたします。〇三の一二三四の五六七八、みどり電機の林様ですね。わたくし、鈴木が承りました。失礼いたします。",
+      "body": "私：お電話ありがとうございます。さくら商事営業部、鈴木でございます。\n客：みどり電機の林と申します。いつもお世話になっております。山本様はいらっしゃいますか。\n私：林様、いつもお世話になっております。申し訳ございません。あいにく山本は外出しております。三時には戻る予定ですが、戻りましたら折り返しお電話いたしましょうか。\n客：はい、お願いします。見積書の件だとお伝えください。\n私：かしこまりました。見積書の件ですね。戻りましたら、山本に申し伝えます。\n私：念のため、お電話番号を伺ってもよろしいでしょうか。\n客：〇三の一二三四の五六七八です。\n私：復唱いたします。〇三の一二三四の五六七八、みどり電機の林様ですね。わたくし、鈴木が承りました。失礼いたします。",
       "translation": {
-       "en": "Me: Thank you for calling Sakura Trading, sales department. Suzuki speaking.\nCaller: This is Hayashi from Midori Electric. Thank you for your continued support. Is Mr/Ms Yamamoto there?\nMe: Mr/Ms Hayashi, thank you for your support. I'm very sorry, Yamamoto is out at the moment. They should be back by three; shall I have them call you back?\nCaller: Yes, please.\nMe: Just in case, may I have your phone number?\nCaller: It's 03-1234-5678.\nMe: Let me repeat: 03-1234-5678, Mr/Ms Hayashi of Midori Electric. This is Suzuki; I have taken your details. Goodbye."
+       "en": "Me: Thank you for calling Sakura Trading, sales department. Suzuki speaking.\nCaller: This is Hayashi from Midori Electric. Thank you for your continued support. Is Mr/Ms Yamamoto there?\nMe: Mr/Ms Hayashi, thank you for your support. I'm very sorry, Yamamoto is out at the moment. They should be back by three; shall I have them call you back?\nCaller: Yes, please. Please tell them it's about the quotation.\nMe: Certainly. The quotation. When Yamamoto is back, I will pass that on.\nMe: Just in case, may I have your phone number?\nCaller: It's 03-1234-5678.\nMe: Let me repeat: 03-1234-5678, Mr/Ms Hayashi of Midori Electric. This is Suzuki; I have taken your details. Goodbye."
       }
      },
      "notes": [
@@ -2116,7 +2140,7 @@
         },
         {
          "body": {
-          "en": "When the person is out: say why briefly, then offer a callback (折り返し) or to take a message (伝言). Check the caller's number and name back.\n\nCall back: 折り返しお電話いたしましょうか. Message: ご伝言を承りましょうか. 承る is the humble form of 受ける and 聞く (I humbly receive your message)."
+          "en": "When the person is out: say why briefly, then offer a callback (折り返し) or to take a message (伝言). Check the caller's number and name back.\n\nCall back: 折り返しお電話いたしましょうか. Message: ご伝言を承りましょうか. 承る is the humble form of 受ける and 聞く (I humbly receive your message). To promise you will pass the message on to your colleague, use 申し伝える, the humble form of 伝える: 戻りましたら、山本に申し伝えます."
          },
          "examples": [
           {
@@ -2138,6 +2162,13 @@
            "reading": "godengon o uketamawarimashō ka.",
            "translation": {
             "en": "Shall I take a message?"
+           }
+          },
+          {
+           "text": "戻りましたら、山本に申し伝えます。",
+           "reading": "modorimashitara, yamamoto ni mōshitsutaemasu.",
+           "translation": {
+            "en": "When Yamamoto is back, I will pass that on."
            }
           }
          ]
@@ -2251,7 +2282,8 @@
       "お世話になっております",
       "失礼",
       "戻る",
-      "あいにく"
+      "あいにく",
+      "申し伝える"
      ]
     },
     {
@@ -2436,7 +2468,7 @@
        "pages": [
         {
          "body": {
-          "en": "A Japanese business email follows a fixed order: the recipient (company, department, name + 様), a greeting (いつもお世話になっております。), who you are (〇〇社の△△です。), the business, a closing phrase (よろしくお願いいたします。) and your signature. To a colleague inside the company, start with お疲れ様です instead; to someone you write to for the first time, with 初めてご連絡いたします.\n\nThe subject line (件名) says the business plainly: 【ご確認のお願い】見積書の件."
+          "en": "A Japanese business email follows a fixed order: the recipient (company, department, name + 様), a greeting (いつもお世話になっております。), who you are (〇〇社の△△です。), the business, a closing phrase (よろしくお願いいたします。) and your signature. To a colleague inside the company, start with お疲れ様です instead; to someone you write to for the first time, with 初めてご連絡いたします.\n\nThe subject line (件名) says the business plainly: 【ご確認のお願い】見積書の件.\n\nTo a company or a department with no person's name, write 御中 after it: 株式会社みどり電機 営業部 御中. Never put 御中 and 様 together: 御中 with no name, 様 after a name."
          },
          "examples": [
           {
@@ -2444,6 +2476,13 @@
            "reading": "kabushiki-gaisha midori denki eigyōbu hayashi-sama",
            "translation": {
             "en": "Mr/Ms Hayashi, Sales Department, Midori Electric Co., Ltd."
+           }
+          },
+          {
+           "text": "株式会社みどり電機 営業部 御中",
+           "reading": "kabushiki-gaisha midori denki eigyōbu onchū",
+           "translation": {
+            "en": "To the Sales Department, Midori Electric Co., Ltd."
            }
           },
           {
@@ -2493,6 +2532,34 @@
            "reading": "gohenshin itadakemasu to saiwai desu.",
            "translation": {
             "en": "I would be grateful for a reply."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Kana or kanji? When ください, いたします and いただく follow another word as auxiliaries (ご確認ください, 〜てください, お送りいたします, ご連絡いただく), business writing keeps them in kana. You will see 下さい and 致します too, but as auxiliaries they are best avoided. Kana is never wrong, and this course writes them in kana throughout."
+         },
+         "examples": [
+          {
+           "text": "ご確認ください。",
+           "reading": "gokakunin kudasai.",
+           "translation": {
+            "en": "Please check it (ください in kana)."
+           }
+          },
+          {
+           "text": "明日、お送りいたします。",
+           "reading": "ashita, ookuri itashimasu.",
+           "translation": {
+            "en": "I will send it tomorrow (いたします in kana)."
+           }
+          },
+          {
+           "text": "ご連絡いただき、ありがとうございます。",
+           "reading": "gorenraku itadaki, arigatō gozaimasu.",
+           "translation": {
+            "en": "Thank you for contacting us (いただく in kana)."
            }
           }
          ]
@@ -2546,6 +2613,38 @@
            "en": "Please call back"
           }
          ]
+        },
+        {
+         "prompt": {
+          "en": "You write to a department, not a person. What goes after 営業部?"
+         },
+         "answer": {
+          "en": "御中"
+         },
+         "wrong": [
+          {
+           "en": "様"
+          },
+          {
+           "en": "御中様"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which spelling is best in a business email?"
+         },
+         "answer": {
+          "en": "ご確認ください"
+         },
+         "wrong": [
+          {
+           "en": "ご確認下さい"
+          },
+          {
+           "en": "御確認下さい"
+          }
+         ]
         }
        ]
       }
@@ -2596,7 +2695,8 @@
       "返信",
       "幸い",
       "引き続き",
-      "株式会社"
+      "株式会社",
+      "御中|おんちゅう"
      ]
     },
     {
