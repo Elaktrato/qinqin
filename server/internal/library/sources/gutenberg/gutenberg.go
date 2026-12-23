@@ -145,6 +145,16 @@ var browseLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": 
 // Serves reports whether the source serves works in language.
 func Serves(language string) bool { return browseLanguages[language] }
 
+// Languages returns the languages the source serves, sorted.
+func Languages() []string {
+	out := make([]string, 0, len(browseLanguages))
+	for l := range browseLanguages {
+		out = append(out, l)
+	}
+	slices.Sort(out)
+	return out
+}
+
 var requiredColumns = []string{"Text#", "Type", "Title", "Language", "Authors"}
 
 func parseCatalog(raw []byte) (*catalog, error) {
