@@ -150,6 +150,27 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 	}
 }
 
+/** A workspace as unpickedDefaults reads it. */
+export interface SetupWorkspace {
+	id: number;
+	name: string;
+	settings?: Record<string, unknown>;
+}
+
+/**
+ * unpickedDefaults: the workspaces step 1 may take away once the languages are picked. The server gives a new account
+ * an unnamed workspace for every installed language; the ones of languages not picked, never renamed and with no
+ * settings of their own are offered for removal (SetupScreen also checks that each holds nothing before it deletes it).
+ * A picked workspace, a named one or one with settings stays.
+ */
+export function unpickedDefaults<W extends SetupWorkspace>(list: readonly W[], picked: readonly number[]): W[] {
+	const keep = new Set(picked);
+	if (keep.size === 0) return [];
+	return list.filter(
+		(w) => !keep.has(w.id) && w.name === '' && Object.keys(w.settings ?? {}).length === 0
+	);
+}
+
 /** endTarget: where "Start studying" leads: the placement test of the first workspace to check, else Home. */
 export function endTarget(s: SetupState): { href: string; workspace: number | null } {
 	const first = s.check[0];

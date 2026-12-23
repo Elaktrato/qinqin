@@ -17,6 +17,7 @@ import {
 	pickedFirst,
 	setupHref,
 	stepWrites,
+	unpickedDefaults,
 	type SetupState
 } from './setup';
 
@@ -300,5 +301,23 @@ describe('pickedFirst', () => {
 	it('changes nothing when the order already starts with them', () => {
 		expect(pickedFirst([2, 1, 3], [2])).toBeNull();
 		expect(pickedFirst([1, 2], [])).toBeNull();
+	});
+});
+
+describe('the languages not picked (step 1)', () => {
+	const list = [
+		{ id: 1, name: '', settings: {} },
+		{ id: 2, name: '', settings: {} },
+		{ id: 3, name: 'Travel', settings: {} },
+		{ id: 4, name: '', settings: { dictionaryOrder: [1] } },
+		{ id: 5, name: '' }
+	];
+
+	it('offers the unnamed default workspaces of other languages, without settings of their own', () => {
+		expect(unpickedDefaults(list, [1]).map((w) => w.id)).toEqual([2, 5]);
+	});
+
+	it('takes nothing away while nothing is picked', () => {
+		expect(unpickedDefaults(list, [])).toEqual([]);
 	});
 });

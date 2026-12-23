@@ -49,7 +49,7 @@
 	import { notifyRemindersChanged } from '#lib/reminders/runtime.ts';
 	import { DEFAULT_TIME, saveReminderSettings } from '#lib/reminders/settings.ts';
 	import { saveGoals, setKnownMarks } from '#lib/studycore/commands/keyed.ts';
-	import { getStudyData } from '#lib/studycore/data.ts';
+	import { getStudyData, loadStudyHistory } from '#lib/studycore/data.ts';
 	import {
 		Button,
 		CheckTile,
@@ -69,6 +69,7 @@
 		glossChoices,
 		meaningStep,
 		pickedFirst,
+		unpickedDefaults,
 		parseSetupUrl,
 		setupHref,
 		stepWrites,
@@ -78,6 +79,7 @@
 	import { firstSchemeLevels, loadSchemeLevels, runWrites, type SetupDeps } from './setupRun';
 	import { START_ASKED_KEY } from './startOffer';
 	import { getSchemes } from '#lib/api/schemes.ts';
+	import { fetchWorkspaceContents } from '#lib/api/workspaceContents.ts';
 
 	const session = useSession();
 	const app = useApp();
@@ -94,6 +96,21 @@
 
 	const deps: SetupDeps = $derived({
 		createWorkspace: (language) => session.workspaces.create(language, ''),
+		async workspaceUnused(ws) {
+			const [contents, history] = await Promise.all([
+				fetchWorkspaceContents(session.study, ws),
+				loadStudyHistory(session.study, ws, { force: true })
+			]);
+			return (
+				contents.books === 0 &&
+				contents.cards === 0 &&
+				contents.decks === 0 &&
+				contents.reviews === 0 &&
+				(history.known?.length ?? 0) === 0 &&
+				history.courseEvents.length === 0
+			);
+		},
+		deleteWorkspace: (ws) => session.workspaces.delete(ws),
 		async setAppLanguage(language) {
 			const res = await putInterfaceLanguage(language);
 			let storage: Storage | null;
@@ -167,7 +184,8 @@
 	const appLanguages = SUPPORTED_LANGUAGES.map((code) => ({ value: code, label: autonym(code) }));
 	let appLanguage = $state(getLanguage());
 	// Every language of the server: a new account already has a workspace for each (the server's defaults); the
-	// ones picked here are the ones Setup sets up, a missing one is made. Setup never deletes a workspace.
+	// ones picked here are the ones Setup sets up, a missing one is made. The default workspaces of languages not
+	// picked go while they hold nothing (unpickedDefaults); Setup never deletes one with anything in it.
 	const languages = $derived(installed === null ? [] : languageOptions(installed, session.workspaces.list));
 
 	// Step 2: where each new workspace starts.
@@ -354,6 +372,15 @@
 					)
 					.filter((id): id is number => id !== undefined);
 				if (ids[0] !== undefined) session.workspaces.select(ids[0]);
+				// The languages not picked go from the switcher: the server's default workspace of each, while it
+				// holds nothing. Best effort: one that cannot be checked or deleted stays (Settings deletes it).
+				for (const w of unpickedDefaults(session.workspaces.list, ids)) {
+					try {
+						if (await deps.workspaceUnused(w.id)) await deps.deleteWorkspace(w.id);
+					} catch {
+						// Kept.
+					}
+				}
 				const order = pickedFirst(
 					session.workspaces.list.map((w) => w.id),
 					ids

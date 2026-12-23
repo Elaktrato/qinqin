@@ -37,6 +37,10 @@ beforeEach(() => {
 			return made;
 		}),
 		setAppLanguage: vi.fn(async () => true),
+		workspaceUnused: vi.fn(async () => true),
+		deleteWorkspace: vi.fn(async (id: number) => {
+			updateWorkspaces(ctx.session.workspaces, (s) => ({ ...s, list: s.list.filter((w) => w.id !== id) }));
+		}),
 		levelsOf: vi.fn(async () => ({
 			scheme: { id: 1, name: 'HSK' },
 			data: { levels: [1, 2, 3].map((n) => ({ id: n, name: `HSK ${n}`, entryIds: [n * 10, n * 10 + 1] })) }
@@ -111,6 +115,24 @@ describe('Setup', () => {
 		expect(deps.createWorkspace.mock.calls.map((c) => c[0])).toEqual(['zh', 'ja']);
 		// The app language was left as it is: nothing written, no reload.
 		expect(deps.setAppLanguage).not.toHaveBeenCalled();
+	});
+
+	it('step 1: the default workspaces of languages not picked go while they hold nothing', async () => {
+		const de = { ...ws(20, 'de'), settings: {} } as Workspace;
+		const pt = { ...ws(21, 'pt'), settings: {} } as Workspace;
+		const ru = { ...ws(22, 'ru'), settings: {} } as Workspace;
+		const zh = { ...ws(12, 'zh'), settings: {} } as Workspace;
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [de, pt, ru, zh], current: de }));
+		deps.workspaceUnused = vi.fn(async (id: number) => id !== 21);
+		setUrl('/setup');
+		show();
+		await fireEvent.click(await screen.findByRole('checkbox', { name: 'Chinese' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=2&ws=12', { replace: true }));
+		expect(deps.createWorkspace).not.toHaveBeenCalled();
+		// Portuguese holds something: it stays.
+		expect(deps.deleteWorkspace.mock.calls.map((c) => c[0])).toEqual([20, 22]);
+		expect(ctx.session.workspaces.list.map((w) => w.id)).toEqual([21, 12]);
 	});
 
 	it('step 1: a new app language is written after the address moved on (the reload lands on step 2)', async () => {
