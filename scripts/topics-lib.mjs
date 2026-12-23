@@ -177,10 +177,10 @@ export function jaTargets(levels, jmdict, picture, levelNames) {
  * senses come from the meaning pack (openrussian-en or openrussian-de; enwiktionary-pt-en or dewiktionary-pt-de), so a
  * sense number would name another meaning in an English and a German workspace. German labels are whole words too: its
  * meanings come from two packs (dewiktionary-hr, de-hr-ai) that number their senses differently, and so do Malay's
- * (enwiktionary-ms-en, ms-en-ai, #210).
+ * (enwiktionary-ms-en, ms-en-ai, #210). Spanish (#207) is as Portuguese (enwiktionary-es-en or dewiktionary-es-de).
  */
 export function senseRows(language) {
-	return language !== 'ru' && language !== 'de' && language !== 'pt' && language !== 'ms';
+	return !['ru', 'de', 'pt', 'es', 'ms'].includes(language);
 }
 
 const stressOf = (w) => w.readings?.find((r) => r.type === 'stress')?.value ?? w.written;
@@ -223,7 +223,7 @@ export function ruTargets(levels, words, glosses, picture, levelNames) {
 /**
  * Portuguese (#747), from a built pt-words and English Wiktionary's meanings (enwiktionary-pt-en: key -> senses): written
  * form -> {key, pos, senses} of the form's first entry, the entry the server resolves a level row to (no priorities, so
- * the first in dictionary order).
+ * the first in dictionary order). Spanish (#207) uses it as it is, with es-words and enwiktionary-es-en.
  */
 export function ptWordInfo(words, glosses) {
 	const out = new Map();
@@ -237,7 +237,8 @@ export function ptWordInfo(words, glosses) {
 /**
  * The Portuguese words to label (#747): the forms of the levels named (≈ A1-≈ B1 of pt-levels), then the forms of the
  * other levels whose word has a picture, in list order, once each. `info` (ptWordInfo) gives each form's
- * key; a form it lacks is left out. `picture`: form -> the picture matcher's rows ({sense, topics}).
+ * key; a form it lacks is left out. `picture`: form -> the picture matcher's rows ({sense, topics}). Spanish (#207):
+ * ≈ A1-≈ B1 of es-levels, with no pictures (an empty map).
  */
 export function ptTargets(levels, info, picture, levelNames) {
 	const out = [];
@@ -415,7 +416,10 @@ export function buildLabels(language, batches, picture, ids, meta) {
 			const s = suggest.get(item.i);
 			if (!s || s.ok) continue;
 			const d = decide(s, { a: a.get(item.i), b: b.get(item.i), c: c.get(item.i) });
-			const by = [r.a, r.b, ...(c.has(item.i) && d.review === 'adjudicated' ? [r.c] : [])];
+			// `by` names who decided: the teachers who answered (and the adjudicator); a word no teacher has read yet
+			// (a batch waiting for its review, #207) is the labeller's suggestion alone, review `disputed`
+			const read = [...(a.has(item.i) ? [r.a] : []), ...(b.has(item.i) ? [r.b] : [])];
+			const by = [...(read.length ? read : [r.suggest]), ...(c.has(item.i) && d.review === 'adjudicated' ? [r.c] : [])];
 			// round 2 (the whole result read again): a point both teachers named, or one the adjudicator decided,
 			// replaces the label; no topics leaves the word out
 			const second = round2.get(item.i);

@@ -6,7 +6,7 @@
 	import { profileOf } from '#lib/languages/profiles.ts';
 	import Section from '#lib/ui/Section.svelte';
 
-	// Settings > Reading aids > IPA on cards (#745): a Portuguese word's IPA on its cards, with the answer (the default)
+	// Settings > Reading aids > IPA on cards (#745): a Portuguese or Spanish (#207) word's IPA on its cards, with the answer (the default)
 	// or never. Only for a language whose profile has `ipa`. Stored in the workspace's settings (synced, part of a
 	// backup); the one rule is lib/languages/ipaCards.ts.
 	const session = useSession();

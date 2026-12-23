@@ -20,6 +20,7 @@ type buildConfig struct {
 	// The fill-in from translation tables (fill.go): German Wiktionary's German entries and English Wiktionary's
 	// English entries; each is optional.
 	dewiktDE, enwiktEN, deDEURL, enENURL, fillChecks string
+	glossOverrides                                   string // gloss-overrides.tsv (the teacher review's meaning fixes, #207)
 	sample                                           int
 }
 
@@ -97,7 +98,18 @@ func build(c buildConfig, out io.Writer) error {
 	var en, de meaningStats
 	enLines := meanings(lx, "en", &en)
 	deLines := meanings(lx, "de", &de)
-	report := buildReport(c, lx, enSrc, deSrc, enSt, deSt, en, de) + fillText
+	govs, err := packkit.ReadGlossOverrides(c.glossOverrides)
+	if err != nil {
+		return err
+	}
+	keys := map[string]string{}
+	for _, l := range lines {
+		keys[l.Key] = l.Written
+	}
+	enLines, enApplied, enMissed := packkit.ApplyGlossOverrides(enLines, "en", govs, keys)
+	deLines, deApplied, deMissed := packkit.ApplyGlossOverrides(deLines, "de", govs, keys)
+	report := buildReport(c, lx, enSrc, deSrc, enSt, deSt, en, de) + fillText +
+		packkit.GlossOverridesReport("#207", map[string]int{"en": enApplied, "de": deApplied}, append(enMissed, deMissed...))
 	fmt.Fprint(out, report)
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
 		return err

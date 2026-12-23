@@ -43,6 +43,10 @@ var bundledCourseList = []bundledCourse{
 	// ≈ B1 has its reading texts too.
 	{id: "pt-course", language: "pt", grammarPack: "pt-grammar", wordScheme: "pt-levels", written: []string{"a1", "a2", "b1"},
 		languages: []string{"en", "de"}, latin: true},
+	// Spanish of Spain (#207): as Portuguese, a sounds-and-spelling start that opens es-grammar's sounds lessons and a
+	// reading text in every unit of ≈ A1–B1.
+	{id: "es-course", language: "es", grammarPack: "es-grammar", wordScheme: "es-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en", "de"}, latin: true},
 }
 
 // TestBundledCourses checks the shipped course packs without a database: each loads and passes the import check, is

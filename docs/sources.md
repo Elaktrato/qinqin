@@ -282,6 +282,20 @@ unverified facts marked unverified) must stay the same in both places.
   copy of the list. The grammar points name `pt-grammar` and, for a German interface, `pt-grammar-de`. The content
   was **reviewed by agents acting as native-speaker teachers of European Portuguese, and its German by agents acting
   as native German editors, not yet by a person** (`REVIEW.md`); errors are possible.
+- **Spanish course (Spain, ≈ A1–B1)** (`es-course`, type `course`; bundled, #207): the course skeleton (a start section
+  "Sounds and spelling" that opens the `es-grammar` pronunciation lessons, with first phrases and numbers; sections
+  ≈ A1–B1, units, themes, the placement of the `es-grammar` lessons, checkpoints), the start section's notes and checks
+  and the reading texts of ≈ A1–B1 with their English and German translations, **written for qinqin by the project and
+  released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/es-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's own,
+  not taken from a textbook, the Instituto Cervantes *Plan curricular* or a published list. The pack contains **no
+  level-list words** for its units: each server fills them from its installed `es-levels` (estimated levels, CC BY-SA
+  4.0, "Spanish (#207)" below), the Spanish topic labels and `es-frequency`. Its `skip` list names the written forms
+  of 128 words the fill leaves out (forms of *un*; vulgar, fantasy, war and crime genre words, Latin American words and
+  religions of a band that is partly the next most frequent subtitle words); that is the project's choice, not a
+  copy of the list. The grammar points name `es-grammar` and, for a German interface, `es-grammar-de`. An AI model
+  wrote it; it was **reviewed by two agents acting as native-speaker teachers of the Spanish of Spain and an
+  adjudicator, and it is not yet reviewed by a person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -332,8 +346,8 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json` and `starter-ms.json` (embedded in
-the server) are short word lists for Starter mode: a written form, an optional
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json` and `starter-es.json`
+(embedded in the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
 images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
 gloss beside the English one; its 150 words come from the A1–A2 words of `ru-levels`, and the card shows the meaning
@@ -343,17 +357,23 @@ are pt-PT words of `pt-levels` (A1–A2 but one), never a Brazilian word, and th
 `enwiktionary-pt-en` or `dewiktionary-pt-de` and the article the noun's `pt-words` grammar gives. The Malay list (#210) names each word's `enwiktionary-ms-en`
 entry by its key (the word itself), with an English gloss only (no Malay pack has German meanings); its 158 words are
 everyday Malaysian words, with local ones (masjid, kelapa, nanas, tembikai, orang utan), and
-the card shows the meaning of `enwiktionary-ms-en` (four words, matahari, sup, tiket and sofa, of `ms-en-ai`). The **project wrote them**: the choice and order of words, the
+the card shows the meaning of `enwiktionary-ms-en` (four words, matahari, sup, tiket and sofa, of `ms-en-ai`). The Spanish list (#207)
+names each word's `es-words` entry by its key the same way as the Portuguese one, with an English and a German gloss; its 151 words are words
+of the Spanish of Spain (coche, zumo, móvil, ordenador, patata), never one `es-words` labels Latin American, and it
+reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-words` key); Spanish has no Starter mode
+yet. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748) and 158 (Malay, #210) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210) and 151 (Spanish, #207) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator read every word, its dictionary entry
 and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Malay a teacher agent of Malaysian Malay, and two German
 reviewer agents the German glosses) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
-`false` until the owner has read them, and each file's `attribution` says so.
+`false` until the owner has read them, and each file's `attribution` says so. The Spanish list was chosen by one agent
+acting as a native-speaker teacher of the Spanish of Spain, then reviewed the same way (two teacher agents, one of them
+German-speaking, and an adjudicator); its `attribution` says so.
 Licence confirmed by the owner on 2026-11-26.
 
 ## Counters and measure words (Practice, #179)
@@ -408,9 +428,22 @@ kaikki.org, CC BY-SA 4.0), which keep their own licence. **Reviewed by agents ac
 teachers, not yet by a person** (two teachers and an adjudicator; notes: `grammarData/REVIEW-pt.md`); `humanReviewed`
 stays `false`. Credited on the Sources page under Practice.
 
+## Practice: the Spanish grammar drills (#207)
+
+`apps/web/src/lib/features/practice/grammarData/es.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the Spanish grammar drills (the Spanish of Spain): the definite articles of the gender and plural drills (el,
+los; la, las), the tenses and person cues of the verb drill (yo ___, tú ___ … vosotros ___) and the words the drills
+leave out (plural forms and nominalised infinitives the dictionary lists as nouns, letters, numerals, function words,
+feminine nouns that take el, loanword plurals, verbs said of no person, verbs like gustar and verbs used only with a
+pronoun). The **project chose and wrote it** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"); it holds no meaning,
+gender, plural or table of any dictionary: the drills read those at run time from the installed `es-words` and meaning
+packs (Wiktionary via kaikki.org, CC BY-SA 4.0), which keep their own licence. **Awaiting review by agents acting as
+native teachers of the Spanish of Spain, and not yet reviewed by a person** (notes: `grammarData/REVIEW-es.md`);
+`humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json` and `ms.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json` and `ms.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
 are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict, OpenRussian, German Wiktionary and
@@ -460,6 +493,14 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   (`scripts/topics/reviewers.json`; `scripts/topics/pt/REVIEW.md`). `pt-words`, `enwiktionary-pt-en` and `pt-levels`
   are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a local `portuguesepacks` build (`--pt <dir>`), and
   `topic-agents.mjs rekey pt` moves the batches to the keys of a later build.
+- **Spanish** (#207, read 2026-12-23): the 2,662 words of ≈ A1–≈ B1 of `es-levels` (the teachers' placements,
+  `server/tools/ptfrequency/es/levels-placements.tsv`, and FrequencyWords' `es_full.txt` at commit `525f9b5`, CC BY-SA
+  4.0; used only to choose the words), each keyed to the `es-words` entry its form resolves to (`<headword>|<part of
+  speech>`, `|<n>` for a numbered homograph; English Wiktionary via kaikki.org, CC BY-SA 4.0) and labelled as a whole
+  word for the Spanish of Spain (no sense rows, no reading, no picture hint). Suggested by `es-labeller`, an agent acting
+  as a native-speaker teacher of the Spanish of Spain, then reviewed by two teacher agents and an adjudicator
+  (`scripts/topics/reviewers.json`; `scripts/topics/es/REVIEW.md`), not yet by a person. `es-words`, `enwiktionary-es-en` and `es-levels` are not in git;
+  `topic-agents.mjs` and `topic-coverage.mjs` read a local build or the release packs (`--es <dir>`).
 - **Malay** (#210, read 2026-12-23): the 3,454 words of A1–B1 of the `ms-levels` placements
   (`server/tools/malaypacks/levels-placements.tsv`, from FrequencyWords' `ms_full.txt`, CC BY-SA 4.0; used only to
   choose the words), each keyed by its written form, the key of the Malay dictionaries (`enwiktionary-ms-en`, English
@@ -1439,6 +1480,8 @@ kept)
 | `es-demo` | the hand-written demo dictionary, retired once the packs above are pinned | CC0 1.0 | hand-written |
 | `es-grammar` | grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English (plan S5; bundled: `plugins/data/es-grammar`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es` |
 | `es-grammar-de` | the same explained in German (plan S5; bundled: `plugins/data/es-grammar-de`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es-de` |
+| `es-decks` | eight theme decks of `es-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America (55 pairs, the word of Spain first), forms of address, false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/es-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/spanishpacks/gloss-overrides.tsv`) | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/spanishpacks decks` from `server/tools/spanishpacks/theme-decks.json` |
+| `es-course` | the course from the first sounds to ≈ B1 (plan S7; bundled: `plugins/data/es-course`, `REVIEW.md`): a sounds-and-spelling start that opens the `es-grammar` sounds lessons, 42 units in ≈ A1–B1 with themes, the `es-grammar` lessons and a reading text set in Spain with English and German translations, and a skip list of 128 forms; no level-list words (each server fills the units from `es-levels`); drafted by an AI model, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY 4.0 (qinqin contributors) | written for qinqin |
 
 ## Pitch accent (#182)
 

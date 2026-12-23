@@ -87,6 +87,7 @@ export const PROJECT_PACKS = [
 	'ms-decks',
 	'es-grammar',
 	'es-grammar-de',
+	'es-decks',
 	'ja-lemma',
 	'zh-course',
 	'ja-course',
@@ -94,6 +95,7 @@ export const PROJECT_PACKS = [
 	'ru-course',
 	'de-course',
 	'pt-course',
+	'es-course',
 	'qinqin',
 	'qinqin-extras'
 ];
@@ -205,8 +207,8 @@ const EMBEDDED_PROJECT_DATA = [
 	['server/internal/counters/table', true],
 	// The look-alike character sets (#228), bundled in the web app.
 	['apps/web/src/lib/features/practice/lookAlikes/data', true],
-	// The Russian grammar drills' aspect pairs, sentence frames and skip list (#722) and the Portuguese ones' articles,
-	// person cues and skip lists (#746), bundled in the web app.
+	// The Russian grammar drills' aspect pairs, sentence frames and skip list (#722) and the Portuguese and Spanish ones'
+	// articles, person cues and skip lists (#746, #207), bundled in the web app.
 	['apps/web/src/lib/features/practice/grammarData', true],
 	// The estimated JLPT word list's project lists (#219): TSV files, so only their NOTICE is checked.
 	['scripts/jlpt-words', false]
@@ -486,7 +488,9 @@ export const SPANISH_PACKS = {
 	'es-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'es-demo': { kind: 'project', gloss: 'en', licence: 'CC0 1.0' },
 	'es-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'es-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' }
+	'es-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
+	'es-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'es-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
 };
 
 /** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */

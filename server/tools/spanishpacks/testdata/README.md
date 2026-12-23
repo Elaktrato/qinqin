@@ -19,6 +19,8 @@
 - `dewiktionary-de.jsonl` and `enwiktionary-en.jsonl`: German and English entries whose translation tables fill the
   meanings of words with none in that language (estudiante, ordenador with Spain's label, computadora with Latin
   America's, hablar; tortilla).
+- `gloss-overrides-sample.tsv`: lines of each kind of gloss override (replaced, removed, added first and last, one
+  finding no gloss) for the sample build.
 - `golden/`: the build of these files (`go test ./tools/spanishpacks/ -run TestGolden -update` rewrites it).
 
 The generator these lines were written with is not kept; edit the files by hand.

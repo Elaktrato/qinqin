@@ -71,6 +71,44 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Starter words for Malay.** A Malay workspace gets the Starter set: 158 everyday Malaysian words with pictures
   (kucing, nasi, masjid, kelapa, orang utan...), each shown first with its picture, then with the picture as a hint,
   then as a normal card. Chosen for qinqin and reviewed by an agent acting as a teacher of Malaysian Malay.
+- **Spanish word page and drills (#207).** A Spanish word's page names its gender, plural and feminine, labels words
+  and spellings of Latin America and old spellings with the word of Spain linked, and shows verb tables with
+  vosotros and Spain's names of the tenses; its IPA shows on cards with the answer (Settings → Reading aids → IPA on
+  cards). Practice gains three Spanish drills: noun gender (el or la, never la agua), plurals that change a letter or
+  an accent (luz, luces; examen, exámenes) and verb forms in the present, preterite and imperfect for all six persons.
+  Two AI agents acting as native teachers of the Spanish of Spain reviewed the drills (months, nouns that take both
+  articles and Latin American or archaic first meanings are no longer asked or shown); no person has reviewed them yet.
+- **Spanish theme decks (#207).** The bundled `es-decks` pack gives a Spanish workspace eight decks under Ready-made
+  decks, in the Spanish of Spain: survival words and phrases (*vale*, *perdone*), numbers and time, family, food and
+  drink and the bar (*caña*, *cortado*, *tapas*, *raciones*), Spain and Latin America (55 pairs, the word of Spain
+  first and the Latin American one to recognise: *coche*/*carro*, *ordenador*/*computadora*, *móvil*/*celular*), forms
+  of address (*tú*, *usted*, *vosotros*), and false friends for English speakers (*embarazada*, *constipado*, *éxito*)
+  and for German speakers (*regalo*, *mantel*, *gimnasio*). Drafted by an AI model and reviewed by AI agents acting as
+  native teachers of the Spanish of Spain and an adjudicator; no person has reviewed them yet.
+- **Spanish topic labels and Starter words (#207).** The 2,662 words of ≈ A1–≈ B1 of the Spanish levels now have
+  topics (food, family, travel …) for the coming Spanish course, and the server ships 151 Starter words of the Spanish
+  of Spain with pictures (coche, zumo, móvil, ordenador, patata; never the Latin American word), for the Starter mode
+  Spanish gets later. Chosen by an AI agent acting as a native teacher of the Spanish of Spain and reviewed by AI
+  teacher agents and an adjudicator; no person has reviewed them yet. The images packs now also map these Spanish
+  words.
+- **Better Spanish meanings for the first words (#207).** The teacher review of the Starter words and theme decks
+  corrected the English and German meanings their cards show: vulgar or regional slang senses of beginner words removed
+  or labelled (*perro*, *pelota*, *leche*), the meaning of Spain first (*carta* is a letter, a menu or a playing card,
+  *hombre* „Mann“), dictionary definitions replaced by the word (*silla* „Stuhl“), and German meanings added where the
+  dictionary had none (*carro*, *jugo*, *ustedes*). They take effect with the next build of the Spanish meaning packs.
+- **A Spanish course (#207).** The Course page of a Spanish workspace has a course in the Spanish of Spain, from the
+  first sounds to ≈ B1: a start section on sounds and spelling (the vowels, the stress and the written accent, the
+  /θ/ of *cerveza* and the jota of *jamón*, greetings, *tú*, *vosotros* and *usted*, numbers to 20), then 11 units at
+  ≈ A1, 16 at ≈ A2 and 15 at ≈ B1, each with a theme, the grammar lessons of its level, the words your server's
+  Spanish levels place there and a short reading text set in Spain (a bar in Madrid, the Rastro, Toledo, the Picos de
+  Europa, a letter home for Reyes) with English and German translations. Written by an AI model acting as a native
+  teacher of the Spanish of Spain and reviewed by AI teacher agents; no person has reviewed it yet.
+- **Spanish in the Reader and the browser add-on (#207).** A Spanish workspace reads books, pages and Project
+  Gutenberg's Spanish works with word counts, word states and the Words tab: pointing at an inflected word opens its
+  dictionary form (hablamos is hablar, fui is ser and ir) once the `es-forms` data pack is installed, and a verb with
+  its pronouns written joined to it opens the verb, then each pronoun: *dámelo* is dar, me and lo, *levantarse* is
+  levantar and se (its reflexive meaning first), *diciéndole* is decir and le. Words that only look like it stay
+  themselves (*pelo*, *hola*). No Spanish news feeds are suggested yet.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.

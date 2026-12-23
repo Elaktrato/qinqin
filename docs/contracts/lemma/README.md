@@ -559,6 +559,31 @@ lo, inside the verb)`.
   first (a tag, or a first gloss starting with such a label in parentheses: "(pronominal, transitive) to be called";
   German Wiktionary's "reflexiv"), the others after them in their order. Another pronoun (chama-me) changes nothing.
 
+### Spanish enclitic pronouns (#207)
+
+Spanish writes the object pronouns of an infinitive, a gerund or an affirmative imperative joined to the verb, without
+a hyphen: dámelo (da + me + lo), levantarse, diciéndole, hazlo, comérselo, vámonos (vamos, its s dropped before nos),
+sentaos (sentad, its d dropped before os). No rule table reads them: `es-forms` already lists most such forms under
+their verb (dámelo: `VERB,impr,2per,sing` of dar), and `lang.EncliticReadings` (`server/internal/lang/enclitic.go`)
+splits a word into a verb form and one or two pronouns of the profile's `clitics` (me, te, se, nos, os, lo, la, los,
+las, le, les; a pair is me, te, se, nos or os before another), the most pronouns first. The stem is written without
+the accent the pronouns made the word take, or with one the form writes alone (oírlo: oír); a reading whose accent
+breaks the spelling rules is left out (each pronoun adds a syllable after the stressed one, and a word stressed on its
+third syllable from the end or earlier writes the accent: hablase is no habla + se, which is háblase).
+
+- **Through the index** (`lookup.encliticProbes`). The first reading whose stem the index lists as an infinitive
+  (`INFN`), a gerund (`GER`) or an affirmative imperative (`impr` without `neg`) of a verb gives that verb, held to
+  verbs, with the chain `pronoun me`, `pronoun lo` and then the form's reason (dámelo → dar [pronoun me, pronoun lo,
+  imperative 2nd person singular]); a verb the index already gives the word itself has the chain put before its
+  reasons. A word the index gives other verbs only is no clitic form (sale is salir's, not sa + le); a word with no
+  such reading stays as it is (pelo, hola, dimes).
+- **The pronouns** become **part** probes of the whole word, in the word's order, held to `pronoun`, with the reason
+  `attached pronoun`, each followed by the pronoun the index leads it to (os: vosotros; les: ustedes). As for
+  Portuguese, a pronoun alone is no result, and parts rank after the verb.
+- **Reflexive senses first**, as for Portuguese, for a reason `pronoun se` (levantarse lists "(reflexive) to get up"
+  first).
+- **Bound.** At most two pronouns; each index probe costs 16 units and counts against the 128 probes.
+
 ### Older Portuguese spellings (#752)
 
 Most Portuguese books on Project Gutenberg predate the 1911, 1945 or 1990 reforms. A word no entry matches whole, in a
