@@ -51,15 +51,15 @@
 		"type": "kanji-reading",
 		"stem": "雪に包まれた古い町並みには、何とも言えない__風情__がある。",
 		"choices": [
-			"ふうじょう",
+			"ふうせい",
 			"ふうぜい",
 			"ふぜい",
 			"ふじょう"
 		],
 		"answer": 2,
 		"explanation": {
-			"en": "風情 is read ふぜい: a tasteful, evocative charm. 風 is ふ here, not the usual ふう, and 情 is ぜい, not the usual じょう. The other choices use one or both of the usual readings, which this word does not follow.",
-			"ja": "「風情」は「ふぜい」と読み、しみじみとした味わいや趣を表す。「風」は「ふう」、「情」は「じょう」と読むことが多いが、この語では「ふ」「ぜい」という特別な読み方をする。「ふうぜい」「ふじょう」「ふうじょう」は、一般的な読み方につられた誤りである。"
+			"en": "風情 is read ふぜい: a tasteful, evocative charm. 風 is ふ here, not the usual ふう, and 情 is ぜい, not the usual じょう. ふじょう keeps the usual じょう and ふうぜい the usual ふう; ふうせい also leaves the second character unvoiced.",
+			"ja": "「風情」は「ふぜい」と読み、しみじみとした味わいや趣を表す。「風」は「ふう」、「情」は「じょう」と読むことが多いが、この語では「ふ」「ぜい」という特別な読み方をする。「ふうぜい」は「風」を、「ふじょう」は「情」を一般的な読み方で読んだ誤りである。「ふうせい」は「風」の読みが違ううえ、「情」も濁っていない。"
 		},
 		"tests": {
 			"word": {
@@ -259,14 +259,14 @@
 		"stem": "この小説は実際の事件を基にしているが、結末には大胆な__脚色__が加えられている。",
 		"choices": [
 			"きゃしょく",
-			"きゃくしき",
+			"かくしょく",
 			"きゃくしょく",
 			"じゅんしょく"
 		],
 		"answer": 2,
 		"explanation": {
-			"en": "脚色 is read きゃくしょく: adding changes to a true story to make it more interesting, or turning a story into a script. 色 has the reading しき in words such as 色彩 (しきさい), but it is しょく here. 脚 is きゃ in 脚立 (きゃたつ), but きゃく in this word. じゅんしょく is 潤色, which also means embellishing a story, but it is a different word.",
-			"ja": "「脚色」は「きゃくしょく」と読み、事実に手を加えて話を面白くすることや、物語を劇や映画の脚本にすることを表す。「色」には「色彩（しきさい）」のような「しき」という読み方もあるが、ここでは「しょく」と読む。「脚」を「きゃ」と読むのは「脚立（きゃたつ）」などで、この語では「きゃく」である。「じゅんしょく」は「潤色」で、話を飾って面白くするという近い意味を持つが、別の語である。"
+			"en": "脚色 is read きゃくしょく: adding changes to a true story to make it more interesting, or turning a story into a script. 脚 is きゃ in 脚立 (きゃたつ) and かっ in 脚気 (かっけ), but it is きゃく in this word, so neither きゃしょく nor かくしょく is right. じゅんしょく is 潤色, which also means embellishing a story, but it is a different word.",
+			"ja": "「脚色」は「きゃくしょく」と読み、事実に手を加えて話を面白くすることや、物語を劇や映画の脚本にすることを表す。「脚」は「脚立（きゃたつ）」では「きゃ」、「脚気（かっけ）」では「かっ」と読むが、この語では「きゃく」と読むので、「きゃしょく」「かくしょく」は合わない。「じゅんしょく」は「潤色」で、話を飾って面白くするという近い意味を持つが、別の語である。"
 		},
 		"tests": {
 			"word": {
@@ -350,15 +350,15 @@
 		"type": "kanji-reading",
 		"stem": "山あいの寺は、時折聞こえる鳥の声のほかは、深い__静寂__に包まれていた。",
 		"choices": [
-			"じょうじゃく",
+			"せいしゃく",
 			"せいしゅく",
 			"せいじゅく",
 			"せいじゃく"
 		],
 		"answer": 3,
 		"explanation": {
-			"en": "静寂 is read せいじゃく: stillness. 寂 is じゃく here. せいしゅく is 静粛 (keeping quiet, as in 静粛に願います) and せいじゅく is 成熟 (maturity). 静 is read じょう in a few words such as 静脈 (じょうみゃく), but not in this one.",
-			"ja": "「静寂」は「せいじゃく」と読み、物音がせず、ひっそりとしていることを表す。「寂」はここでは「じゃく」と読む。「せいしゅく」は「静粛」で、声や音を立てずに慎むこと、「せいじゅく」は「成熟」で、十分に成長することである。「静」を「じょう」と読むのは「静脈（じょうみゃく）」などで、「じょうじゃく」とは読まない。"
+			"en": "静寂 is read せいじゃく: stillness. 寂 is じゃく here. せいしゅく is 静粛 (keeping quiet, as in 静粛に願います) and せいじゅく is 成熟 (maturity). せいしゃく leaves 寂 unvoiced, but it is always じゃく in this word.",
+			"ja": "「静寂」は「せいじゃく」と読み、物音がせず、ひっそりとしていることを表す。「寂」はここでは「じゃく」と読む。「せいしゅく」は「静粛」で、声や音を立てずに慎むこと、「せいじゅく」は「成熟」で、十分に成長することである。この語の「寂」は必ず濁って「じゃく」と読むので、「せいしゃく」とは読まない。"
 		},
 		"tests": {
 			"word": {
@@ -833,15 +833,15 @@
 		"type": "kanji-reading",
 		"stem": "大きなくしゃみをした__拍子__に、眼鏡が外れて床に落ちた。",
 		"choices": [
-			"はくし",
+			"はくじ",
 			"ひょうじ",
 			"はくしゅ",
 			"ひょうし"
 		],
 		"answer": 3,
 		"explanation": {
-			"en": "拍子 is read ひょうし. It means a beat in music, and in the form 〜た拍子に 'just as, at the moment of doing'. 拍 is はく in 拍手 (はくしゅ, applause), which is where はくし and はくしゅ come from, but it is ひょう in 拍子. ひょうじ is 表示 (display); 子 is not voiced in this word.",
-			"ja": "「拍子」は「ひょうし」と読む。音楽のリズムのほか、「〜た拍子に」の形で「〜したはずみに」という意味を表す。「拍」は「拍手（はくしゅ）」では「はく」と読むが、この語では「ひょう」となるので、「はくし」「はくしゅ」は合わない。「ひょうじ」は「表示」で、この語の「子」は濁らない。"
+			"en": "拍子 is read ひょうし. It means a beat in music, and in the form 〜た拍子に 'just as, at the moment of doing'. 拍 is はく in 拍手 (はくしゅ, applause), which is where はくじ and はくしゅ come from, but it is ひょう in 拍子. ひょうじ is 表示 (display); 子 is not voiced in this word.",
+			"ja": "「拍子」は「ひょうし」と読む。音楽のリズムのほか、「〜た拍子に」の形で「〜したはずみに」という意味を表す。「拍」は「拍手（はくしゅ）」では「はく」と読むが、この語では「ひょう」となるので、「はくじ」「はくしゅ」は合わない。「ひょうじ」は「表示」である。この語の「子」は「し」と読み、濁らない。"
 		},
 		"tests": {
 			"word": {
