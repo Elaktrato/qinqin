@@ -85,7 +85,7 @@
 	{:else if list.length === 0}
 		<StateNote kind="empty" title={t('courses.roadmap.noneTitle')} text={t('courses.roadmap.none')} />
 	{:else}
-		<p class="lead">{t('courses.overview.lead')}</p>
+		{#if overview.special.length > 0}<p class="lead">{t('courses.overview.lead')}</p>{/if}
 		{#if overview.base.length > 0}
 			<section aria-labelledby="courses-base">
 				<SectionHeading id="courses-base" text={t('courses.overview.base')} />

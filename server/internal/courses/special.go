@@ -218,7 +218,7 @@ func resolveListed(ctx context.Context, store lexicon.Store, c *Course, in *Inpu
 		if _, reading := SplitWord(w); reading != "" && !hasReading(e, c.Language, reading) {
 			continue
 		}
-		in.Listed[w] = listedWord(e, w)
+		in.Listed[w] = listedWord(e, c.Language, w)
 	}
 	return es, nil
 }
@@ -226,7 +226,7 @@ func resolveListed(ctx context.Context, store lexicon.Store, c *Course, in *Inpu
 // listedWord is the course word of entry e for the listed spelling w: shown as the course writes it (お茶 rather than
 // 御茶, いらっしゃる rather than 居らっしゃる) when the entry has that form or that kana reading, with the reading
 // the course names when the entry has it (明日|あす, not its first reading あした).
-func listedWord(e lexicon.Entry, w string) ListWord {
+func listedWord(e lexicon.Entry, language, w string) ListWord {
 	lw := wordOf(e)
 	form, reading := SplitWord(w)
 	has := func(v string) bool {
@@ -239,18 +239,30 @@ func listedWord(e lexicon.Entry, w string) ListWord {
 	case has(form):
 		lw.Form, lw.Reading = form, form
 	}
-	if reading != "" && has(reading) {
-		lw.Reading = reading
+	if reading != "" {
+		if r, ok := matchReading(e, language, reading); ok {
+			lw.Reading = r
+		}
 	}
 	return lw
 }
 
-// hasReading reports whether entry e has the reading v, as written or in its plain search form.
+// hasReading reports whether entry e has the reading v, as written or in its plain search form of the reading's type
+// (a toneless or numbered pinyin, katakana for a hiragana reading).
 func hasReading(e lexicon.Entry, language, v string) bool {
-	plain := lang.For(language).NormalizeReading("kana", v)
-	return slices.ContainsFunc(e.Readings, func(r lexicon.Reading) bool {
-		return r.Value == v || (r.Plain != "" && r.Plain == plain)
-	})
+	_, ok := matchReading(e, language, v)
+	return ok
+}
+
+// matchReading is the entry's reading that v names, as written or in its plain search form.
+func matchReading(e lexicon.Entry, language, v string) (string, bool) {
+	l := lang.For(language)
+	for _, r := range e.Readings {
+		if r.Value == v || (r.Plain != "" && r.Plain == l.NormalizeReading(r.Type, v)) {
+			return r.Value, true
+		}
+	}
+	return "", false
 }
 
 // kanaWordID finds a word written in kana by its first kana reading when BestWord does not (いらっしゃる: JMdict

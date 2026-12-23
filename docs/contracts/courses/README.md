@@ -53,7 +53,7 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
   and units, **never reused**: progress is kept by unit id. A unit renamed is a new unit.
 - **Titles**: `{language code: text}`, `en` required, at most 200 bytes each.
 - **`level`**: the 1-based position of a level in the scheme's level order (HSK 1 is 1; ≈ N5 is 1); `null` for a
-  start section, which gets no words. Levels rise strictly from section to section.
+  start section, which gets no level words (only the words its units list). Levels rise strictly from section to section.
 - **`levels.scheme`** names the levels pack the words come from; **`estimate`** the rank cut-offs of the frequency
   fallback (rising). Both optional.
 - **`topics`**: ids of `topics/topics.json`, at most 8. **`grammar`**: at most 6 grammar points (`grammar/README.md`),

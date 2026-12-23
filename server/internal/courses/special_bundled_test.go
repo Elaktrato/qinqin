@@ -18,7 +18,7 @@ type bundledSpecial struct {
 }
 
 var bundledSpecialList = []bundledSpecial{
-	{id: "ja-keigo", language: "ja", grammarPack: "ja-grammar"},
+	{id: "ja-keigo", language: "ja", grammarPack: "ja-grammar", languages: []string{"en"}},
 }
 
 // TestBundledSpecialCourses checks the shipped specialised courses without a database: each loads and passes the

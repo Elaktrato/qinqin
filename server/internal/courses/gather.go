@@ -227,6 +227,14 @@ func gather(ctx context.Context, sqlDB *sql.DB, p Pack, c *Course) (gathered, er
 				fi.Rows = append(fi.Rows, RankedWord{ListWord: w, Rank: t.Rank})
 			}
 		}
+		if len(listedEntries) > 0 {
+			// The listed words' ranks too, as the other cases give them.
+			listed, err := ranksOf(ctx, fs, *fpack, listedEntries)
+			if err != nil {
+				return gathered{}, err
+			}
+			fi.Rows = append(fi.Rows, listed.Rows...)
+		}
 		g.in.Frequency = fi
 	case fpack != nil && len(listedEntries) > 0:
 		// No level words: the ranks of the listed words alone.

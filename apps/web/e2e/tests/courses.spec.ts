@@ -124,7 +124,7 @@ test('a learner who knows some finds their place through the section exams (#224
 	await page.getByRole('button', { name: /^Start at .+ instead$/ }).click();
 
 	// Back on the roadmap: level 1 is skipped (its words marked known), the learner starts in level 2.
-	await expect(page).toHaveURL(/\/courses$/);
+	await expect(page).toHaveURL(/\/courses\/e2e-zh-course$/);
 	await expect(page.getByRole('link', { name: 'Continue: New words 1' })).toHaveAttribute(
 		'href',
 		'/courses/play/e2e-zh-course/second/words-1'
@@ -194,8 +194,8 @@ test('with no voice, a unit shows no listening lesson and can still be finished 
 	// The unit is done without its listening lesson, and so is the course.
 	await expect(page.getByTestId('course-graduation')).toBeVisible();
 	await expect(page.getByRole('button', { name: /^A country/ })).toContainText('Done');
-	// An old link to the listening lesson never shows an empty lesson: it goes on, here back to the course.
+	// An old link to the listening lesson never shows an empty lesson: it goes on, here back to the course's roadmap.
 	await page.goto('/courses/play/e2e-zh-course/second/listening');
-	await expect(page).toHaveURL(/\/courses$/);
+	await expect(page).toHaveURL(/\/courses\/e2e-zh-course$/);
 	await expect(page.getByText(/nothing to practise/i)).toHaveCount(0);
 });
