@@ -15,7 +15,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   entry of its word; another kind is refused. The bundled `zh-sentences-tatoeba-chars` uses it.
 - **Text import headings** (`library/import.json`): besides 第…章, "Chapter n" and Markdown headings, a line that is
   only "Kapitel", "Capítulo", "Глава", "Bab", "Skyrius" or "Poglavlje" with a number (Roman numerals in capitals),
-  optionally followed by a colon, "n skyrius", or 제n장, starts a chapter.
+  optionally followed by a colon and a title ("Kapitel 7: Der Anfang"), "n skyrius", or 제n장, starts a chapter;
+  the whole line is its title. New fixture cases.
 
 ## Conjugation in the table languages (contract 281)
 

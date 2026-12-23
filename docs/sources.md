@@ -635,8 +635,8 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
   that links are dropped; sentences by self-declared native speakers rank first;
   each word keeps at most `maxPerWord` sentences. Chinese single-character words
   are character entries, which this pack leaves out; `zh-sentences-tatoeba-chars`
-  files its simplified sentences of 5 to 20 characters under them (lowest HSK
-  character level first, up to 5 per character, only where the segmenter reads
+  files its simplified sentences of 5 to 20 characters under them (sentences with
+  pinyin first, then the lowest HSK character level, up to 5 per character, only where the segmenter reads
   the character as a word of its own; a group with `"kind": "character"`).
 - **How to produce the packs** (from `server/`, with access to
   downloads.tatoeba.org):

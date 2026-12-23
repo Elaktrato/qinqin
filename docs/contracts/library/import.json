@@ -215,6 +215,30 @@
    ]
   },
   {
+   "name": "A study-language heading with a title after a colon",
+   "input": "Kapitel 7: Der Anfang\nIch esse.\n제8장: 시작\n먹어요.\nBab 9:\nSaya makan.",
+   "want": [
+    {
+     "title": "Kapitel 7: Der Anfang",
+     "paragraphs": [
+      "Ich esse."
+     ]
+    },
+    {
+     "title": "제8장: 시작",
+     "paragraphs": [
+      "먹어요."
+     ]
+    },
+    {
+     "title": "Bab 9:",
+     "paragraphs": [
+      "Saya makan."
+     ]
+    }
+   ]
+  },
+  {
    "name": "control characters go, a tab is a space",
    "input": "水\u0007を\t飲む。",
    "want": [
