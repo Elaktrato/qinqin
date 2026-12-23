@@ -2,11 +2,14 @@ package deckpacks_test
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"qinqin/internal/dbtest"
 	"qinqin/internal/deckpacks"
 	"qinqin/internal/pack"
+
+	"golang.org/x/text/unicode/norm"
 )
 
 // The committed ru-decks pack (R17, #726) imports: its eight theme decks, the
@@ -143,6 +146,45 @@ func TestBundledSpanishDecksImport(t *testing.T) {
 		}
 		if d.ID == "es-latam" && len(d.Entries)%2 != 0 {
 			t.Errorf("es-latam deck: %d words, want pairs", len(d.Entries))
+		}
+	}
+}
+
+// The committed lt-decks pack (#206) imports: its seven theme decks, each
+// titled and noted in English and German, every word keyed
+// "<word>|<part of speech>" with that word as its form and, when it has one,
+// a reading that is the form with accent marks.
+func TestBundledLithuanianDecksImport(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/lt-decks")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	r, err := deckpacks.Import(ctx, sqlDB, p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Decks != 7 {
+		t.Fatalf("%d decks, want 7", r.Decks)
+	}
+	got, err := deckpacks.Get(ctx, sqlDB, "lt-decks")
+	if err != nil || got.File == nil || got.License != "CC-BY-4.0" || got.Language != "lt" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	unaccent := strings.NewReplacer("\u0300", "", "\u0301", "", "\u0303", "")
+	for _, d := range got.File.Decks {
+		if d.Title["en"] == "" || d.Title["de"] == "" || d.Note["en"] == "" || d.Note["de"] == "" {
+			t.Errorf("deck %s: titles %v, notes %d", d.ID, d.Title, len(d.Note))
+		}
+		for _, e := range d.Entries {
+			word, _, ok := strings.Cut(e.Key, "|")
+			if !ok || word != e.Form {
+				t.Errorf("deck %s: %+v: key is not <form>|<part of speech>", d.ID, e)
+			}
+			if e.Reading != "" && norm.NFC.String(unaccent.Replace(norm.NFD.String(e.Reading))) != e.Form {
+				t.Errorf("deck %s: %+v: reading is not the form with accent marks", d.ID, e)
+			}
 		}
 	}
 }
