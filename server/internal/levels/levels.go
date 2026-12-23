@@ -434,8 +434,8 @@ type packLevel struct {
 // reading picks, among the words written with the form, the one read so
 // (see lexicon.Store.BestWordReading). An optional key names the word
 // entry with that dictionary key first (lexicon.Store.KeyedWord), as a
-// deck pack's does: Lithuanian's adverb labaĩ and adjective lãbai fold
-// to one plain reading, so only the key tells them apart (lt-levels).
+// deck pack's does: Lithuanian's verb and adverb matýti share form and
+// stress, so only the key tells them apart (lt-levels).
 // Without a live word of that key the form and reading resolve.
 type packEntry struct {
 	Form    string `json:"form"`

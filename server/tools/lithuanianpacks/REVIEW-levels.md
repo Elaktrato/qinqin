@@ -1,13 +1,13 @@
 # lt-levels: how the levels were placed
 
-`levels-placements.tsv` gives 4,730 Lithuanian words an estimated level, A1 to B2. It is qinqin's own estimate, not
+`levels-placements.tsv` gives 4,764 Lithuanian words (4,730 placements, 34 of them placed under two or three entries) an estimated level, A1 to B2. It is qinqin's own estimate, not
 official levels: no openly licensed Lithuanian CEFR word list exists (`docs/sources.md`, "Lithuanian (#206)"), and the
 VDU learner corpus, its CEFR database and the course books' word lists were not consulted or reproduced. The placements
 were made and reviewed by agents acting as native-speaker teachers of Lithuanian as a foreign language (2026-12-23),
 not yet by a person.
 
-A placement names the word, its accented spelling as `lt-words` writes it (the word itself for an `lt-words-ai` word,
-which has no accent marks) and its entry key (`matyti|verb`, not the adverb `matyti|adverb` spelt and accented alike),
+A placement names the word, its accented spelling where the dictionary gives one (else the word itself, as for every
+`lt-words-ai` word) and its entry key (`matyti|verb`, not the adverb `matyti|adverb` spelt and accented alike),
 so of two words spelt alike only the placed one gets the level.
 
 ## Candidates
@@ -38,7 +38,19 @@ member of a doublet: šmėkla beside vaiduoklis, ola beside urvas), and 21 to `-
 ginkluotas, duplicate entries, the abbreviations JT and DNR). B2 ended below its target: the list's rarer half is
 mostly words of film genres, not of a course.
 
-Final: A1 653, A2 860, B1 1,398, B2 1,819.
+After round 3: A1 653, A2 860, B1 1,398, B2 1,819 placements.
+
+## Round 4: choosing the entry
+
+The rounds placed a word with its accented spelling. 63 of those spellings are shared by two or three entries of
+`lt-words` (a conjunction and a particle *ir̃*, the verb and the adverb *matýti*, the boat and the oat panicle
+*váltis*), and the build at first took one of them blindly. Each was chosen by its meanings instead: the meaning
+placed keeps the level (*matyti* the verb, *valtis* the boat, *plonas* the adjective, *takas* the path, *gaidys* the
+rooster, *kasa* the cash register), and where the entries are one word under several parts of speech, all of them take
+the level (*ir*, *tai*, *kada*, *iki*, *vienas*, *labas* the greeting and the adjective). *liū́tas* "rainy", placed
+by mistake beside the lion *liū̃tas*, was dropped.
+
+Final: A1 671, A2 864, B1 1,406, B2 1,823 entries.
 
 ## Known gaps
 

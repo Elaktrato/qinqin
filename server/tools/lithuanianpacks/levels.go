@@ -4,9 +4,9 @@ package main
 // CEFR word list exists (the VDU learner corpus and its CEFR database name no licence that allows reuse), so, as
 // de-levels does for German, the levels are qinqin's own: every word of levels-placements.tsv was placed by agents
 // acting as native-speaker teachers of Lithuanian, from the most frequent words of lt-frequency that lt-words and
-// lt-words-ai have (REVIEW-levels.md). A placement names the word's entry key, so of two words spelt alike (the adverb
-// labaĩ and the adjective lãbai, whose readings fold alike) only the placed one gets the level. lt-frequency only
-// orders each level, most frequent first. The pack is bundled (plugins/data/lt-levels): a Lithuanian workspace then has level decks under Ready-made
+// lt-words-ai have (REVIEW-levels.md). A placement names the word's entry key, so of two words spelt alike (the verb
+// and the adverb matýti) only the placed one gets the level. lt-frequency only orders each level, most frequent
+// first. The pack is bundled (plugins/data/lt-levels): a Lithuanian workspace then has level decks under Ready-made
 // decks.
 
 import (

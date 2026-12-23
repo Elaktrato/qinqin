@@ -538,7 +538,7 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
   1.0) with an English or a German translation, filed under the words their words are forms of through `lt-forms` and
   `lt-forms-ai` (`server/tools/tatoeba lithuanian`, the same filter and licence check as the Russian packs). Without
   the AI packs installed, the groups of their words are usually skipped.
-- `lt-levels` (committed): estimated A1–B2 word levels (not official levels), 4,730 words placed by entry key
+- `lt-levels` (committed): estimated A1–B2 word levels (not official levels), 4,764 words placed by entry key
   (with their accent marks where the dictionary gives them) by agents acting as native-speaker teachers of Lithuanian,
   each level in `lt-frequency` order; CC BY-SA 4.0.
   Rebuild it after editing `server/tools/lithuanianpacks/levels-placements.tsv`: remove `../plugins/data/lt-levels`

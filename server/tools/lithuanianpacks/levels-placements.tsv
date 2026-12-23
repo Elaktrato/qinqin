@@ -3,7 +3,10 @@ aš	àš	aš|pronoun	A1
 tu	tù	tu|pronoun	A1
 būti	bū́ti	būti|verb	A1
 kas	kàs	kas|pronoun	A1
+ir	ir̃	ir|conjunction	A1
 ir	ir̃	ir|particle	A1
+tai	taĩ	tai|conjunction	A1
+tai	taĩ	tai|particle	A1
 tai	taĩ	tai|pronoun	A1
 jis	jìs	jis|pronoun	A1
 kad	kàd	kad|conjunction	A1
@@ -15,6 +18,7 @@ mes	mẽs	mes|pronoun	A1
 į	į̃	į|preposition	A1
 kaip	kaĩp	kaip|adverb	A1
 su	sù	su|preposition	A1
+ar	ar̃	ar|conjunction	A1
 ar	ar̃	ar|particle	A1
 gerai	geraĩ	gerai|adverb	A1
 o	õ	o|conjunction	A1
@@ -28,6 +32,7 @@ bet	bèt	bet|conjunction	A1
 jie	jie	jie|pronoun	A1
 iš	ìš	iš|preposition	A1
 tas	tàs	tas|pronoun	A1
+visas	vìsas	visas|determiner	A1
 visas	vìsas	visas|pronoun	A1
 tik	tìk	tik|interjection	A1
 viskas	vìskas	viskas|pronoun	A1
@@ -37,6 +42,7 @@ jei	jéi	jei|conjunction	A1
 tavo	tàvo	tavo|pronoun	A1
 savo	sàvo	savo|pronoun	A1
 niekas	niẽkas	niekas|pronoun	A1
+kur	kur̃	kur|adverb	A1
 kur	kur̃	kur|pronoun	A1
 kuris	kurìs	kuris|pronoun	A1
 kai	kaĩ	kai|conjunction	A1
@@ -45,29 +51,36 @@ dar	dár	dar|adverb	A1
 sakyti	sakýti	sakyti|verb	A1
 dabar	dabar̃	dabar|adverb	A1
 vienas	víenas	vienas|numeral	A1
+vienas	víenas	vienas|adjective	A1
+vienas	víenas	vienas|determiner	A1
 manyti	manýti	manyti|verb	A1
 apie	apiẽ	apie|preposition	A1
 žmogus	žmogùs	žmogus|noun	A1
 toks	tóks	toks|pronoun	A1
+toks	tóks	toks|adjective	A1
 labai	labaĩ	labai|adverb	A1
 pasakyti	pasakýti	pasakyti|verb	A1
 jau	jaũ	jau|adverb	A1
 daryti	darýti	daryti|verb	A1
 suprasti	supràsti	suprasti|verb	A1
 koks	kóks	koks|pronoun	A1
+koks	kóks	koks|adjective	A1
 ten	ten	ten|adverb	A1
 daug	daũg	daug|adverb	A1
 matyti	matýti	matyti|verb	A1
 geras	gẽras	geras|adjective	A1
+už	ùž	už|preposition	A1
 už	ùž	už|preposition|2	A1
 kodėl	kodė̃l	kodėl|adverb	A1
 po	põ	po|preposition	A1
+tikrai	tikraĩ	tikrai|adverb	A1
 tikrai	tikraĩ	tikrai|interjection	A1
 dėl	dė̃l	dėl|preposition	A1
 mūsų	mū́sų	mūsų|pronoun	A1
 padaryti	padarýti	padaryti|verb	A1
 per	per̃	per|preposition	A1
 kitas	kìtas	kitas|pronoun	A1
+nors	nórs	nors|conjunction	A2
 nors	nórs	nors|particle	A2
 gal	gál	gal|conjunction	A1
 na	na	na|particle	A1
@@ -83,7 +96,8 @@ dievas	diẽvas	dievas|noun	B1
 kalbėti	kalbė́ti	kalbėti|verb	A1
 ateiti	ateĩti	ateiti|verb	A1
 nes	nès	nes|conjunction	A1
-labas	lãbas	labas|noun	A1
+labas	lãbas	labas|interjection	A1
+labas	lãbas	labas|adjective	A1
 juk	jùk	juk|particle	B1
 atleisti	atléisti	atleisti|verb	A2
 jo	jõ	jo|determiner	A1
@@ -100,6 +114,8 @@ tada	tadà	tada|adverb	A1
 tikras	tìkras	tikras|adjective	A2
 prie	priẽ	prie|preposition	A1
 iki	iki	iki|preposition	A1
+iki	iki	iki|conjunction	A1
+iki	iki	iki|interjection	A1
 jų	jų̃	jų|pronoun	A1
 darbas	dárbas	darbas|noun	A1
 metai	mẽtai	metai|noun	A1
@@ -112,6 +128,7 @@ leisti	léisti	leisti|verb	A2
 duoti	dúoti	duoti|verb	A1
 tiesa	tiesà	tiesa|noun	A1
 velnias	vélnias	velnias|noun	B1
+velnias	vélnias	velnias|interjection	B1
 kažkas	kažkàs	kažkas|pronoun	A1
 draugas	draũgas	draugas|noun	A1
 palaukti	paláukti	palaukti|verb	A1
@@ -140,6 +157,7 @@ net	nèt	net|particle	A1
 be	bè	be|preposition	A1
 palikti	palìkti	palikti|verb	A2
 kol	kõl	kol|conjunction	A1
+žinoma	žìnoma	žinoma|adverb	A1
 žinoma	žìnoma	žinoma|interjection	A1
 kiek	kíek	kiek|determiner	A1
 mirti	mir̃ti	mirti|verb	A2
@@ -157,6 +175,7 @@ baigti	baĩgti	baigti|verb	A1
 pažiūrėti	pažiūrėti	pažiūrėti|verb	A1
 vardas	var̃das	vardas|noun	A1
 joks	jóks	joks|pronoun	A2
+joks	jóks	joks|adjective	A2
 gyventi	gyvénti	gyventi|verb	A1
 niekada	niekadà	niekada|adverb	A1
 galvoti	galvóti	galvoti|verb	A1
@@ -164,7 +183,8 @@ ranka	rankà	ranka|noun	A1
 važiuoti	važiúoti	važiuoti|verb	A1
 sveikas	sveĩkas	sveikas|adjective	A1
 jog	jóg	jog|conjunction	B2
-kada	kadà	kada|pronoun	A1
+kada	kadà	kada|adverb	A1
+kada	kadà	kada|conjunction	A1
 šiandien	šiandien	šiandien|adverb	A1
 atsiprašau	atsiprašaũ	atsiprašau|interjection	A1
 laikyti	laikýti	laikyti|verb	B1
@@ -331,6 +351,8 @@ koja	kója	koja|noun	A1
 širdis	širdìs	širdis|noun	A1
 sėdėti	sėdė́ti	sėdėti|verb	A1
 knyga	knygà	knyga|noun	A1
+tuomet	tuomèt	tuomet|adverb	B1
+tuomet	tuomèt	tuomet|conjunction	B1
 tuomet	tuomèt	tuomet|particle	B1
 rytoj	rytój	rytoj|adverb	A1
 mergaitė	mergáitė	mergaitė|noun	A1
@@ -353,6 +375,7 @@ kartais	kar̃tais	kartais|adverb	A1
 laimingas	laimìngas	laimingas|adjective	A1
 papasakoti	papasakoti	papasakoti|verb	A2
 motina	mótina	motina|noun	A2
+gana	ganà	gana|adverb	B1
 gana	ganà	gana|interjection	B1
 įdomus	įdomùs	įdomus|adjective	A1
 oras	óras	oras|noun	A1
@@ -418,7 +441,7 @@ mėnuo	mė́nuo	mėnuo|noun	A1
 vos	võs	vos|adverb	B1
 nuotrauka	nuotrauka	nuotrauka|noun	A1
 stiprus	stiprùs	stiprus|adjective	A2
-sekti	sèkti	sekti|verb|3	B1
+sekti	sèkti	sekti|verb	B1
 jėga	jėgà	jėga|noun	B1
 lova	lóva	lova|noun	A1
 stebėti	stebė́ti	stebėti|verb	B1
@@ -701,6 +724,7 @@ reikalingas	reikalìngas	reikalingas|adjective	A2
 įeiti	įeĩti	įeiti|verb	A1
 abejoti	abejóti	abejoti|verb	B1
 aplink	aplink	aplink|preposition	A2
+žiedas	žíedas	žiedas|noun	B1
 žiedas	žíedas	žiedas|noun|2	B1
 dangus	dangùs	dangus|noun	A1
 klysti	klýsti	klysti|verb	B1
@@ -819,6 +843,7 @@ groti	gróti	groti|verb	A1
 gabalas	gãbalas	gabalas|noun	A2
 nusikaltimas	nusikaltìmas	nusikaltimas|noun	B1
 pykti	pykti	pykti|verb	A2
+artimas	ar̃timas	artimas|adjective	B1
 artimas	ar̃timas	artimas|noun	B1
 pažadėti	pažadėti	pažadėti|verb	A2
 mažai	mažaĩ	mažai|adverb	A1
@@ -883,6 +908,7 @@ nuolat	nuõlat	nuolat|adverb	B1
 išduoti	išdúoti	išduoti|verb	B2
 vidun	vidun	vidun|adverb	B2
 svajonė	svajõnė	svajonė|noun	A2
+deja	dejà	deja|adverb	A2
 deja	dejà	deja|interjection	A2
 idiotas	idiotas	idiotas|noun	B2
 kabinetas	kabinetas	kabinetas|noun	B1
@@ -906,7 +932,7 @@ vėlus	vėlùs	vėlus|adjective	A2
 šokis	šõkis	šokis|noun	A2
 lengvai	lengvaĩ	lengvai|adverb	A2
 išskyrus	išskýrus	išskyrus|adverb	B1
-netrukus	netrùkus	netrukus|verb	B1
+netrukus	netrùkus	netrukus|adverb	B1
 pragaras	prãgaras	pragaras|noun	B1
 tęsti	tęsti	tęsti|verb	B1
 sirgti	sir̃gti	sirgti|verb	A2
@@ -1015,7 +1041,7 @@ tarti	tar̃ti	tarti|verb	B2
 išties	išties	išties|adverb	B2
 nebent	nebent	nebent|conjunction	B1
 silpnas	sil̃pnas	silpnas|adjective	A2
-va	va	va|verb	A2
+va	va	va|interjection	A2
 vyriausybė	vyriausýbė	vyriausybė|noun	B1
 beprotis	beprõtis	beprotis|noun	B2
 parkas	párkas	parkas|noun	A1
@@ -1101,6 +1127,7 @@ stovykla	stovyklà	stovykla|noun	B1
 ketvirtas	ketvir̃tas	ketvirtas|adjective	A1
 planuoti	planúoti	planuoti|verb	A2
 suaugęs	suáugęs	suaugęs|noun	B1
+suaugęs	suáugęs	suaugęs|adjective	B1
 tėvelis	tėvelis	tėvelis|noun	A2
 asmuo	asmuõ	asmuo|noun	A2
 pristatyti	pristatyti	pristatyti|verb	B1
@@ -1208,7 +1235,7 @@ detektyvas	detektỹvas	detektyvas|noun	B2
 sūnelis	sūnelis	sūnelis|noun	B1
 ties	tiẽs	ties|preposition	B2
 trokšti	trókšti	trokšti|verb	B2
-valtis	váltis	valtis|noun|2	A2
+valtis	váltis	valtis|noun	A2
 gyventojas	gyvéntojas	gyventojas|noun	A2
 išmokyti	išmokyti	išmokyti|verb	B1
 netoli	netoli	netoli|adverb	A1
@@ -1310,6 +1337,7 @@ korta	korta	korta|noun	B2
 priemonė	príemonė	priemonė|noun	B1
 aptarti	aptar̃ti	aptarti|verb	B1
 įsakyti	įsakýti	įsakyti|verb	B2
+arti	artì	arti|adverb	A2
 arti	artì	arti|preposition	A2
 nusispjauti	nusispjauti	nusispjauti|verb	B2
 pajėgos	pajėgos	pajėgos|noun	B2
@@ -1473,7 +1501,7 @@ viešas	viẽšas	viešas|adjective	B1
 atsakomybė	atsakomýbė	atsakomybė|noun	B1
 aptikti	aptìkti	aptikti|verb	B2
 prieštarauti	prieštarauti	prieštarauti|verb	B2
-takas	tãkas	takas|noun|2	B1
+takas	tãkas	takas|noun	B1
 talentas	tãlentas	talentas|noun	B1
 mergytė	mergytė	mergytė|noun	B1
 kaukė	káukė	kaukė|noun	B1
@@ -1584,6 +1612,7 @@ erdvė	erdvė̃	erdvė|noun	B2
 pasas	pãsas	pasas|noun	A1
 pasižiūrėti	pasižiūrėti	pasižiūrėti|verb	A2
 teroristas	terorìstas	teroristas|noun	B2
+aukščiau	aukščiaũ	aukščiau|adverb	B1
 aukščiau	aukščiaũ	aukščiau|preposition	B1
 kolega	kolegà	kolega|noun	A2
 treniruotė	treniruõtė	treniruotė|noun	A2
@@ -1609,7 +1638,7 @@ padėkoti	padėkoti	padėkoti|verb	A2
 mokslininkas	mókslininkas	mokslininkas|noun	B1
 uodega	uodegà	uodega|noun	B1
 lapas	lãpas	lapas|noun	A2
-bukas	bùkas	bukas|noun	B2
+bukas	bùkas	bukas|adjective	B2
 krantas	krañtas	krantas|noun	A2
 nagas	nãgas	nagas|noun	A2
 savininkas	saviniñkas	savininkas|noun	B1
@@ -1628,7 +1657,7 @@ angliškai	ángliškai	angliškai|adverb	A1
 aparatas	aparãtas	aparatas|noun	B2
 kilogramas	kilogrãmas	kilogramas|noun	A2
 lazda	lazdà	lazda|noun	B1
-rankinis	rañkinis	rankinis|noun	B2
+rankinis	rañkinis	rankinis|adjective	B2
 užmiršti	užmir̃šti	užmiršti|verb	B1
 įspėti	įspėti	įspėti|verb	B1
 būklė	bū́klė	būklė|noun	B1
@@ -1649,7 +1678,7 @@ sparnas	spar̃nas	sparnas|noun	B1
 gaisras	gaĩsras	gaisras|noun	A2
 šlovė	šlovė̃	šlovė|noun	B2
 interviu	interviù	interviu|noun	B1
-naktinis	naktìnis	naktinis|noun	B1
+naktinis	naktìnis	naktinis|adjective	B1
 indas	iñdas	indas|noun	A2
 aiškinti	áiškinti	aiškinti|verb	A2
 karta	karta	karta|noun	B1
@@ -1792,6 +1821,7 @@ pakvaišti	pakvaišti	pakvaišti|verb	B2
 pati	patì	pati|noun	A1
 ištarti	ištar̃ti	ištarti|verb	B2
 procesas	procesas	procesas|noun	B2
+žemiau	žemiaũ	žemiau|adverb	B1
 žemiau	žemiaũ	žemiau|preposition	B1
 alga	algà	alga|noun	A2
 atsisiųsti	atsisiųsti	atsisiųsti|verb	B1
@@ -1803,6 +1833,7 @@ tatuiruotė	tatuiruõtė	tatuiruotė|noun	B1
 šaldytuvas	šaldytùvas	šaldytuvas|noun	A1
 kepurė	kepùrė	kepurė|noun	A1
 nulis	nùlis	nulis|numeral	A1
+nulis	nùlis	nulis|noun	A1
 reklama	reklama	reklama|noun	A2
 tarnauti	tarnáuti	tarnauti|verb	B2
 voras	vóras	voras|noun	B1
@@ -2437,7 +2468,7 @@ taisyti	taisýti	taisyti|verb	A2
 autorius	áutorius	autorius|noun	A2
 bendradarbiauti	bendradarbiáuti	bendradarbiauti|verb	B2
 benzinas	benzìnas	benzinas|noun	A2
-gaidys	gaidỹs	gaidys|noun|2	B1
+gaidys	gaidỹs	gaidys|noun	B1
 judėjimas	judėjimas	judėjimas|noun	B2
 lankytojas	lankýtojas	lankytojas|noun	B1
 nepatogus	nepatogus	nepatogus|adjective	A2
@@ -2571,7 +2602,7 @@ tikimybė	tikimybė	tikimybė|noun	B2
 užrašas	užrašas	užrašas|noun	B1
 užčiaupti	užčiaupti	užčiaupti|verb	B2
 airis	aĩris	airis|noun	B1
-golfas	gòlfas	golfas|noun|2	B2
+golfas	gòlfas	golfas|noun	B2
 laukan	laukañ	laukan|adverb	B2
 ministerija	ministèrija	ministerija|noun	B1
 nekaip	nekaip	nekaip|adverb	B2
@@ -2795,6 +2826,7 @@ valstybinis	valstýbinis	valstybinis|adjective	B2
 archyvas	archỹvas	archyvas|noun	B2
 atspaudas	atspaudas	atspaudas|noun	B2
 charakteris	charãkteris	charakteris|noun	B1
+greta	gretà	greta|adverb	B2
 greta	gretà	greta|preposition	B2
 hobis	hòbis	hobis|noun	A2
 liūdesys	liūdesỹs	liūdesys|noun	B1
@@ -2963,7 +2995,7 @@ gruodis	grúodis	gruodis|noun	A1
 išvysti	išvysti	išvysti|verb	B2
 monstras	monstras	monstras|noun	B2
 nemalonumas	nemalonumas	nemalonumas|noun	B2
-plonas	plónas	plonas|noun	A2
+plonas	plónas	plonas|adjective	A2
 plotas	plótas	plotas|noun	B2
 pravardė	pravardė	pravardė|noun	B1
 trūkumas	trūkumas	trūkumas|noun	B1
@@ -3086,7 +3118,7 @@ nekilnojamas	nekilnojamas	nekilnojamas|adjective	B2
 nustebti	nustebti	nustebti|verb	B1
 pjūklas	pjū́klas	pjūklas|noun	B2
 rugpjūtis	rugpjū́tis	rugpjūtis|noun	A1
-saga	sagà	saga|noun|2	B2
+saga	sagà	saga|noun	B2
 užuot	užuot	užuot|conjunction	B2
 žvejys	žvejỹs	žvejys|noun	B2
 maišyti	maišýti	maišyti|verb	B1
@@ -3130,6 +3162,7 @@ mainai	mainai	mainai|noun	B2
 miltas	mìltas	miltas|noun	A2
 morka	morkà	morka|noun	A1
 pareikšti	pareikšti	pareikšti|verb	B2
+pašalinis	pašalìnis	pašalinis|adjective	B2
 pašalinis	pašalìnis	pašalinis|noun	B2
 priepuolis	priepuolis	priepuolis|noun	B2
 pykinti	pykinti	pykinti|verb	B2
@@ -3272,6 +3305,7 @@ vizija	vizija	vizija|noun	B2
 barti	bárti	barti|verb	B1
 atstatyti	atstatyti	atstatyti|verb	B2
 blondinė	blondinė	blondinė|noun	B1
+gesti	gèsti	gesti|verb	B2
 gesti	gèsti	gesti|verb|2	B2
 išlaidos	išlaidos	išlaidos|noun	A2
 jungiklis	jungìklis	jungiklis|noun	B1
@@ -3285,7 +3319,7 @@ pranašumas	pranašumas	pranašumas|noun	B2
 sandėlis	sandėlis	sandėlis|noun	B2
 teisinis	téisinis	teisinis|adjective	B2
 tuoktis	tuoktis	tuoktis|verb	B2
-vyriausiasis	vyriáusiasis	vyriausiasis|noun	B2
+vyriausiasis	vyriáusiasis	vyriausiasis|adjective	B2
 įmesti	įmesti	įmesti|verb	B1
 žygis	žygis	žygis|noun	B1
 apsauginis	apsauginis	apsauginis|noun	B2
@@ -3652,6 +3686,7 @@ jubiliejus	jubiliẽjus	jubiliejus|noun	B2
 komentaras	komentãras	komentaras|noun	B1
 sunerimti	sunerimti	sunerimti|verb	B2
 te	tè	te|particle	B2
+te	tè	te|interjection	B2
 užkandis	užkandis	užkandis|noun	B1
 užsienietis	užsieniẽtis	užsienietis|noun	A2
 žvejyba	žvejýba	žvejyba|noun	B2
@@ -3904,7 +3939,7 @@ vaizdelis	vaizdelis	vaizdelis|noun	B2
 visaip	visaip	visaip|adverb	B2
 šalikas	šãlikas	šalikas|noun	A2
 agresyvus	agresyvus	agresyvus|adjective	B1
-beširdis	bešir̃dis	beširdis|noun	B2
+beširdis	bešir̃dis	beširdis|adjective	B2
 būsena	būsena	būsena|noun	B2
 imtynės	imtỹnės	imtynės|noun	B2
 kaminas	kãminas	kaminas|noun	B2
@@ -4183,7 +4218,6 @@ skenuoti	skenúoti	skenuoti|verb	B2
 slėnis	slėnis	slėnis|noun	B2
 šešetas	šẽšetas	šešetas|noun	B2
 žilas	žìlas	žilas|adjective	B2
-liūtas	liū́tas	liūtas|noun|2	B1
 giminaitė	gimináitė	giminaitė|noun	B2
 alkoholinis	alkohòlinis	alkoholinis|adjective	B2
 apkeliauti	apkeliáuti	apkeliauti|verb	B2
@@ -4301,7 +4335,7 @@ spirti	spìrti	spirti|verb	B2
 titulas	titulas	titulas|noun	B2
 tolerancija	tolerãncija	tolerancija|noun	B2
 varškė	varškė̃	varškė|noun	A2
-vata	vata	vata|noun|2	B2
+vata	vata	vata|noun	B2
 šablonas	šablònas	šablonas|noun	B2
 švediškas	švèdiškas	švediškas|adjective	B2
 maudyti	máudyti	maudyti|verb	B1
@@ -4387,7 +4421,7 @@ gręžti	grę̃žti	gręžti|verb	B2
 karpis	kárpis	karpis|noun	B2
 kibiras	kibiras	kibiras|noun	B1
 kosulys	kosulỹs	kosulys|verb	B1
-krapas	krãpas	krapas|noun|2	B2
+krapas	krãpas	krapas|noun	B2
 krauti	kráuti	krauti|verb	B2
 motoras	motoras	motoras|noun	B2
 perlaikyti	pérlaikyti	perlaikyti|verb	B2
@@ -4598,7 +4632,7 @@ laiškanešys	laiškanešỹs	laiškanešys|noun	B2
 laužti	láužti	laužti|verb	B1
 lentyna	lentyna	lentyna|noun	A2
 liūtukas	liūtùkas	liūtukas|noun	B2
-naršyklė	naršỹklė	naršyklė|noun|2	B2
+naršyklė	naršỹklė	naršyklė|noun	B2
 pastraipa	pastraipa	pastraipa|noun	B2
 riekė	riekė̃	riekė|noun	B2
 rudeninis	rudenìnis	rudeninis|adjective	B1

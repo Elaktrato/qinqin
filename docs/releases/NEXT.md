@@ -21,7 +21,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (lt-sentences-tatoeba-en, lt-sentences-tatoeba-de). A word page shows the Lithuanian tables: seven cases (the locative and the vocative
   are new rows), an adjective's genders in the singular and the plural, and the past frequentative (eidavau). The zips
   are uploaded and pinned in a later step. Estimated levels (#203, lt-levels, "not official") give a Lithuanian
-  workspace ≈ A1 to ≈ B2 level decks: 4,730 words placed by agents acting as teachers of Lithuanian.
+  workspace ≈ A1 to ≈ B2 level decks: 4,764 words placed by agents acting as teachers of Lithuanian.
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds
   niño, after the words written exactly as typed (`ano` shows ano first, then año), on the server and in the offline
   dictionary. Typed answers on cards accept a missing accent with a correction unless it spells another word (ano for
