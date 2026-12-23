@@ -201,7 +201,7 @@
             "translation": "There is no coffee here.",
             "focus": "kavos",
             "distractors": [
-              "kava",
+              "kavai",
               "kavą"
             ],
             "noOrder": true,
@@ -1349,7 +1349,7 @@
             "translation": "There will be no lesson tomorrow.",
             "focus": "pamokos",
             "distractors": [
-              "pamoka",
+              "pamokai",
               "pamoką"
             ],
             "noOrder": true,
@@ -2193,7 +2193,7 @@
               "kodėl",
               "nei"
             ],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": false,
             "kinds": [
               "similar",
@@ -2241,7 +2241,7 @@
               "nes sesuo",
               "todėl sesuo"
             ],
-            "noOrder": false,
+            "noOrder": true,
             "contrast": false,
             "kinds": [
               "similar",

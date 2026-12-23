@@ -222,7 +222,7 @@
 						"translation": "Whose phone is this?",
 						"focus": "Kieno",
 						"distractors": [
-							"Kas",
+							"Kurį",
 							"Kuo",
 							"Ką"
 						],
@@ -1697,7 +1697,7 @@
 						"focus": "jam",
 						"distractors": [
 							"jį",
-							"jis",
+							"jame",
 							"juo"
 						],
 						"noOrder": true,
@@ -2285,8 +2285,8 @@
 						"focus": "Rašyk",
 						"distractors": [
 							"Rašau",
-							"Rašė",
-							"Rašys"
+							"Rašiau",
+							"Rašytk"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -2318,9 +2318,9 @@
 						"translation": "Take an apple, they're really tasty.",
 						"focus": "Imk",
 						"distractors": [
-							"Imu",
-							"Ima",
-							"Ėmė"
+							"Imtk",
+							"Imkis",
+							"Imti"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -2353,8 +2353,7 @@
 						"focus": "Eikime",
 						"distractors": [
 							"Eitkime",
-							"Eitų",
-							"Eis"
+							"Eikimės"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -2387,8 +2386,7 @@
 						"focus": "Bėk",
 						"distractors": [
 							"Bėgk",
-							"Bėga",
-							"Bėgo"
+							"Bėgkite"
 						],
 						"noOrder": true,
 						"contrast": true,

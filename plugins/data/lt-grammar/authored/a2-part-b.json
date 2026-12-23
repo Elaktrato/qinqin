@@ -374,7 +374,7 @@
 						"focus": "einu",
 						"distractors": [
 							"važiuoju",
-							"eina",
+							"važiuoja",
 							"eiti"
 						],
 						"contrast": false,
@@ -1041,7 +1041,7 @@
 						"translation": "Vilnius is the largest city in Lithuania.",
 						"focus": "didžiausias",
 						"distractors": [
-							"didesnis",
+							"didelesnis",
 							"didiausias",
 							"didžiausia"
 						],
@@ -1433,7 +1433,7 @@
 						"focus": "Kelinta",
 						"distractors": [
 							"Kelintas",
-							"Kiek",
+							"Kelintą",
 							"Kuri"
 						],
 						"contrast": false,
@@ -2213,7 +2213,7 @@
 						"distractors": [
 							"gražus",
 							"graži",
-							"gražiai"
+							"gražūs"
 						],
 						"contrast": false,
 						"noOrder": true,

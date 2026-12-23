@@ -199,7 +199,7 @@
             "focus": "ranką",
             "distractors": [
               "rankai",
-              "rankos"
+              "rankomis"
             ],
             "contrast": false,
             "noOrder": true,
@@ -793,7 +793,7 @@
               "Kas"
             ],
             "contrast": false,
-            "noOrder": false,
+            "noOrder": true,
             "kinds": [
               "similar",
               "clearly-wrong"
@@ -841,7 +841,7 @@
               "Kur"
             ],
             "contrast": false,
-            "noOrder": false,
+            "noOrder": true,
             "kinds": [
               "similar",
               "clearly-wrong"
@@ -1415,7 +1415,7 @@
               "tu"
             ],
             "contrast": false,
-            "noOrder": false,
+            "noOrder": true,
             "kinds": [
               "similar",
               "clearly-wrong"
@@ -1917,7 +1917,7 @@
               "žiūrime"
             ],
             "contrast": false,
-            "noOrder": false,
+            "noOrder": true,
             "kinds": [
               "similar",
               "clearly-wrong"
@@ -2044,7 +2044,7 @@
               "daro"
             ],
             "contrast": false,
-            "noOrder": false,
+            "noOrder": true,
             "kinds": [
               "similar",
               "clearly-wrong"
@@ -2312,7 +2312,7 @@
         ],
         "body": [
           "Lithuanian nouns change their endings to show their role in the sentence. These forms are called cases, and the seven cases have a lesson of their own. The first one to learn after the nominative is the accusative, the case of the direct object: the person or thing the action is done to. In Skaitau knygą (I am reading a book), knyga (book) is the object and takes the accusative ending -ą. Because the ending marks the object, the order is free: Knygą skaitau also means I am reading a book, with a little more weight on the book.",
-          "The singular endings are simple and regular. Nouns in -as and -a both end in -ą: vaikas (child) becomes vaiką, knyga becomes knygą. Nouns in -is and -ys end in -į: brolis (brother) becomes brolį, obuolys (apple) becomes obuolį, and so do the feminine nouns in -is: naktis (night) becomes naktį. Nouns in -us end in -ų: sūnus (son) becomes sūnų. Nouns in -ė end in -ę: upė (river) becomes upę. The hooked letters are long vowels, as the lesson on reading showed, so knygą sounds like knyga with a longer final vowel.",
+          "The singular endings are simple and regular. Nouns in -as and -a both end in -ą: vaikas (child) becomes vaiką, knyga becomes knygą. Nouns in -is and -ys end in -į: brolis (brother) becomes brolį, obuolys (apple) becomes obuolį, and so do the feminine nouns in -is: naktis (night) becomes naktį. Nouns in -us end in -ų: sūnus (son) becomes sūnų. Nouns in -ė end in -ę: upė (river) becomes upę. The hooked letters are long vowels, as the lesson on reading showed, so the final ą of knygą is longer than the final a of knyga; in this word the stress moves as well, as the accent marks in the app show.",
           "Adjectives and the words šis and tas take the same kind of ending: Perku naują knygą (I am buying a new book), Matau tą namą (I can see that house). Two points come later. After a negative verb the object goes into another case, the genitive: Skaitau knygą, but Neskaitau knygos (I am not reading the book); that rule has a lesson of its own. And the plural has its own accusative forms, which you will learn with the other plural cases."
         ],
         "examples": [
@@ -2370,7 +2370,7 @@
             "translation": "They have a son and a daughter.",
             "focus": "sūnų",
             "distractors": [
-              "sūnus",
+              "sūną",
               "sūnį"
             ],
             "contrast": false,

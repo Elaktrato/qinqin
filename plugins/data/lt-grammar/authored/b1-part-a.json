@@ -328,7 +328,7 @@
 						"text": "Atėjau, kad padėčiau tau.",
 						"translation": "I came to help you.",
 						"focus": "padėčiau",
-						"distractors": ["padėsiu", "padėjau", "padėtų"],
+						"distractors": ["padėsiu", "padėjau", "padedu"],
 						"contrast": false,
 						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
@@ -818,7 +818,7 @@
 						"focus": "mėgstamas",
 						"distractors": ["mėgstama", "mėgstantis", "mėgstamą"],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": ["similar", "clearly-wrong"]
 					},
 					{

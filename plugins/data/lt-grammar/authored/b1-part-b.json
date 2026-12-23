@@ -63,7 +63,7 @@
 						"translation": "Would you like something to drink?",
 						"focus": "ko nors",
 						"distractors": [
-							"kas nors",
+							"kuo nors",
 							"kam nors",
 							"bet kas"
 						],
@@ -834,7 +834,7 @@
 						"focus": "kol",
 						"distractors": [
 							"kai",
-							"nes",
+							"kuris",
 							"kad"
 						],
 						"noOrder": false,
@@ -850,7 +850,7 @@
 						"translation": "While you rest, I'll make dinner.",
 						"focus": "Kol",
 						"distractors": [
-							"Kada",
+							"Ar",
 							"Nes",
 							"Kad"
 						],
@@ -868,7 +868,7 @@
 						"focus": "Kai tik",
 						"distractors": [
 							"Kol tik",
-							"Kada tik",
+							"Nors tik",
 							"Kad tik"
 						],
 						"noOrder": true,
@@ -2046,7 +2046,7 @@
 							"gražų",
 							"gražiai"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
