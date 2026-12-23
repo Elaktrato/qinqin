@@ -55,7 +55,7 @@ func levelList(t *testing.T, path string) (map[string][][2]string, []string) {
 
 // TestShippedFilesParse loads the embedded labels of every language that has them.
 func TestShippedFilesParse(t *testing.T) {
-	for _, language := range []string{"zh", "ja", "ru", "pt", "es", "ms"} {
+	for _, language := range []string{"zh", "ja", "ru", "pt", "es", "ms", "ko"} {
 		f, err := topics.Load(language)
 		if err != nil {
 			t.Fatalf("%s: %v", language, err)
@@ -64,8 +64,8 @@ func TestShippedFilesParse(t *testing.T) {
 			t.Fatalf("%s: %+v", language, f)
 		}
 	}
-	if f, err := topics.Load("ko"); f != nil || err != nil {
-		t.Fatalf("ko: %v %v", f, err)
+	if f, err := topics.Load("lt"); f != nil || err != nil {
+		t.Fatalf("lt: %v %v", f, err)
 	}
 }
 
@@ -193,5 +193,41 @@ func TestMalayLabels(t *testing.T) {
 	}
 	if got := f.TopicsFor("bas", ""); !slices.Contains(got, "transport") {
 		t.Errorf("bas by form: %v, want transport", got)
+	}
+}
+
+// TestKoreanLabels: the Korean labels (#209) are keyed by the ko-words entry key (`krdict:<id>`, `krdict:<id>/<written>`
+// for a phrase, the key the course fill passes to TopicsForKey), so homographs are labelled apart; they carry no reading and no sense rows, keep the
+// Basic Korean Dictionary's licence, and are suggestions no teacher has reviewed yet.
+func TestKoreanLabels(t *testing.T) {
+	f, err := topics.Load("ko")
+	if err != nil || f == nil {
+		t.Fatalf("ko: %v %v", f, err)
+	}
+	if f.License != "CC-BY-SA-2.0-KR" || f.HumanReviewed {
+		t.Fatalf("license %q, humanReviewed %v", f.License, f.HumanReviewed)
+	}
+	key := regexp.MustCompile(`^krdict:[0-9]+(/.+)?$`)
+	for _, l := range f.Labels {
+		if !key.MatchString(l.Key) || l.Reading != "" || l.Sense != 0 {
+			t.Fatalf("label %+v: want a krdict key, no reading and no sense", l)
+		}
+		if l.Review != "suggested" && l.Review != "confirmed" && l.Review != "changed" && l.Review != "adjudicated" {
+			t.Fatalf("label %+v: review %q", l, l.Review)
+		}
+	}
+	for _, c := range []struct{ key, form, topic string }{
+		{"krdict:66371", "사과 (apple)", "food"},
+		{"krdict:15830", "사과 (apology)", "greetings"},
+		{"krdict:61117", "차 (tea)", "drink"},
+		{"krdict:62525", "차 (car)", "transport"},
+		{"krdict:73276", "학교", "school"},
+	} {
+		if got := f.TopicsForKey(c.key); !slices.Contains(got, c.topic) {
+			t.Errorf("%s (%s): %v, want %s among its topics", c.form, c.key, got, c.topic)
+		}
+	}
+	if got := f.TopicsForKey("krdict:66371"); slices.Contains(got, "greetings") {
+		t.Errorf("사과 (apple) takes the apology's topics: %v", got)
 	}
 }

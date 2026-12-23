@@ -8,9 +8,14 @@
 	import { practiceHref } from '../route';
 	import { reportDate } from './dates';
 	import type { ExamRecord } from './exam';
+	import type { ExamQuestion } from './pack';
 	import ExamReport from './ExamReport.svelte';
 
-	let { record, lang }: { record: ExamRecord; lang: string } = $props();
+	let {
+		record,
+		lang,
+		installed
+	}: { record: ExamRecord; lang: string; installed: ReadonlyMap<string, ExamQuestion> } = $props();
 </script>
 
 <div class="tools no-print">
@@ -28,7 +33,7 @@
 		<span class="brand">{APP_NAME}</span>
 		<span class="meta">{t('practice.exam.print.meta', { date: reportDate(record.ts) })}</span>
 	</header>
-	<ExamReport {record} note={null} {lang} paper />
+	<ExamReport {record} note={null} {lang} {installed} paper />
 	<footer>{t('practice.exam.print.foot')}</footer>
 </div>
 

@@ -19,6 +19,11 @@
    "file": { "version": 1, "language": "zh", "license": "CC-BY-SA-4.0", "attribution": "A", "humanReviewed": false, "reviewers": [], "labels": [{ "key": "茶", "form": "茶", "topics": ["drink", "culture"], "confidence": 1, "basis": "owner", "review": "owner" }] }
   },
   {
+   "name": "a Korean file keeps the Basic Korean Dictionary's licence; a suggestion no teacher has reviewed yet names its labeller",
+   "valid": true,
+   "file": { "version": 1, "language": "ko", "license": "CC-BY-SA-2.0-KR", "attribution": "A", "humanReviewed": false, "reviewers": [{ "id": "ko-labeller", "kind": "agent", "stage": "suggest", "role": "R" }], "labels": [{ "key": "krdict:66371", "form": "사과", "topics": ["food"], "confidence": 0.4, "basis": "agent", "review": "suggested", "by": ["ko-labeller"] }, { "key": "krdict:15830", "form": "사과", "topics": ["greetings", "relationships"], "confidence": 0.4, "basis": "agent", "review": "suggested", "by": ["ko-labeller"], "note": "the tables give communication" }] }
+  },
+  {
    "name": "version 2 is refused",
    "valid": false,
    "file": { "version": 2, "language": "zh", "license": "CC-BY-SA-4.0", "attribution": "A", "humanReviewed": false, "reviewers": [], "labels": [{ "key": "茶", "form": "茶", "topics": ["drink"], "confidence": 0.6, "basis": "picture", "review": "picture" }] }

@@ -67,12 +67,12 @@ func TestStalePackTermsWarnsPerDifferingPack(t *testing.T) {
 	// upgrade case: migration 024 left the stored notice ''), and a
 	// dictionary whose licence changed.
 	editManifest(t, filepath.Join(root, "hsk-mini"), "notice", "Compiled by hand.")
-	editManifest(t, filepath.Join(root, "es-demo"), "license", "CC BY 4.0")
+	editManifest(t, filepath.Join(root, "es-mini"), "license", "CC BY 4.0")
 
 	var rec logRecorder
 	warnStalePackTerms(context.Background(), sqlDB, []string{root}, rec.logf)
 	want := []string{
-		fmt.Sprintf(`pack es-demo: stored license/attribution/notice differs from %s; run "qinqin seed" to refresh`, filepath.Join(root, "es-demo", "manifest.json")),
+		fmt.Sprintf(`pack es-mini: stored license/attribution/notice differs from %s; run "qinqin seed" to refresh`, filepath.Join(root, "es-mini", "manifest.json")),
 		fmt.Sprintf(`pack hsk-mini: stored license/attribution/notice differs from %s; run "qinqin seed" to refresh`, filepath.Join(root, "hsk-mini", "manifest.json")),
 	}
 	sort.Strings(rec.lines) // List order (type, name); the set is what matters
@@ -203,7 +203,7 @@ func TestStalePackTermsChecksSentencePacks(t *testing.T) {
 }
 
 // A freshly seeded database has every pack's licence texts collected
-// (es-demo and the samples ship none: still collected), so nothing is said.
+// (the samples ship none: still collected), so nothing is said.
 func TestMissingPackTextsSilentAfterSeed(t *testing.T) {
 	sqlDB, _ := seededPacks(t)
 	var rec logRecorder
@@ -217,13 +217,13 @@ func TestMissingPackTextsSilentAfterSeed(t *testing.T) {
 // line per start, naming the pack and the fix.
 func TestMissingPackTextsWarnsOncePerPack(t *testing.T) {
 	sqlDB, _ := seededPacks(t)
-	if _, err := sqlDB.Exec(`DELETE FROM pack_texts WHERE pack_id IN ('es-demo', 'zh-mini')`); err != nil {
+	if _, err := sqlDB.Exec(`DELETE FROM pack_texts WHERE pack_id IN ('es-mini', 'zh-mini')`); err != nil {
 		t.Fatal(err)
 	}
 	var rec logRecorder
 	warnMissingPackTexts(context.Background(), sqlDB, rec.logf)
 	want := []string{
-		`pack es-demo: no licence texts stored; run "qinqin seed"`,
+		`pack es-mini: no licence texts stored; run "qinqin seed"`,
 		`pack zh-mini: no licence texts stored; run "qinqin seed"`,
 	}
 	sort.Strings(rec.lines) // List order (type, name); the set is what matters

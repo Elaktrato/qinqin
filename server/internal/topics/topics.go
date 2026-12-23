@@ -1,8 +1,10 @@
 // Package topics holds the fixed topic list and the topic labels of words (#220): which themes (food, family,
 // travel …) a word belongs to, so a course can fill its units by theme (#221). The labels are written for this
 // project and released under CC BY-SA 4.0 (LICENSING.md: they draw on OpenMoji's groups and are keyed to CC-CEDICT,
-// JMdict, OpenRussian and English Wiktionary, all CC BY-SA 4.0): suggested by an agent, reviewed by agents acting as
-// native-language teachers, or taken from the group of the word's OpenMoji picture; the owner reviews them later
+// JMdict, OpenRussian and English Wiktionary, all CC BY-SA 4.0), the Korean ones under CC BY-SA 2.0 KR, the licence of
+// the Basic Korean Dictionary they are adapted from: suggested by an agent, reviewed by agents acting as
+// native-language teachers (the Korean ones only checked in samples), or taken from the group of the word's OpenMoji
+// picture; the owner reviews them later
 // (`humanReviewed`). The files are built by scripts/build-topic-labels.mjs and embedded here.
 //
 // Format and rules: docs/contracts/topics/README.md; fixtures topics.json and labels.json.
@@ -41,7 +43,10 @@ var (
 	languagePattern = regexp.MustCompile(`^[a-z]{2,3}$`)
 	reviewerPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,39}$`)
 	bases           = []string{"agent", "picture", "owner"}
-	reviews         = []string{"confirmed", "changed", "adjudicated", "disputed", "picture", "owner"}
+	reviews         = []string{"confirmed", "changed", "adjudicated", "disputed", "suggested", "picture", "owner"}
+	// licenses: CC BY-SA 4.0, or CC BY-SA 2.0 KR for labels adapted from the Basic Korean Dictionary (#209), which
+	// keep its licence.
+	licenses = []string{"CC-BY-SA-4.0", "CC-BY-SA-2.0-KR"}
 )
 
 // Topic is one entry of the topic list. Scope says in English what belongs to it, for the people and agents who
@@ -83,7 +88,8 @@ type Reviewer struct {
 // Label gives a word, or one sense of it, its topics, best first.
 type Label struct {
 	// Key is the dictionary entry key (zh: the simplified form; ja: `j:<ent_seq>`; ru: the ru-words key
-	// `<stressed form>|<part of speech>`).
+	// `<stressed form>|<part of speech>`; ko: the ko-words key `krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>`
+	// past the 100-character key limit).
 	Key string `json:"key"`
 	// Form and Reading are the word as a level list writes it; Reading is optional.
 	Form    string `json:"form"`
@@ -92,7 +98,8 @@ type Label struct {
 	Sense      int      `json:"sense,omitempty"`
 	Topics     []string `json:"topics"`
 	Confidence float64  `json:"confidence"`
-	// Basis: agent, picture or owner. Review: confirmed, changed, adjudicated, disputed (agent labels), picture, owner.
+	// Basis: agent, picture or owner. Review: confirmed, changed, adjudicated, disputed, suggested (agent labels: suggested
+	// is a suggestion no teacher has reviewed yet), picture, owner.
 	Basis  string   `json:"basis"`
 	Review string   `json:"review"`
 	By     []string `json:"by,omitempty"`
@@ -122,8 +129,8 @@ func Parse(data []byte) (*File, error) {
 	if !languagePattern.MatchString(f.Language) {
 		return nil, fmt.Errorf("topic labels: language %q", f.Language)
 	}
-	if f.License != "CC-BY-SA-4.0" {
-		return nil, fmt.Errorf("topic labels: license %q, want CC-BY-SA-4.0", f.License)
+	if !slices.Contains(licenses, f.License) {
+		return nil, fmt.Errorf("topic labels: license %q, want CC-BY-SA-4.0 or CC-BY-SA-2.0-KR", f.License)
 	}
 	if f.Attribution == "" {
 		return nil, errors.New("topic labels: no attribution")
@@ -241,7 +248,7 @@ func (f *File) TopicsFor(form, reading string) []string {
 }
 
 // TopicsForKey returns the topics of a dictionary entry by its key (zh: the simplified form; ja: `j:<ent_seq>`; ru:
-// `<stressed form>|<part of speech>`; pt and es: `<headword>|<part of speech>`, `|<n>` for a numbered homograph; ms: the written word): every label row of the key, the word row first, then the sense rows in sense
+// `<stressed form>|<part of speech>`; pt and es: `<headword>|<part of speech>`, `|<n>` for a numbered homograph; ms: the written word; ko: `krdict:<id>`, one Basic Korean Dictionary entry): every label row of the key, the word row first, then the sense rows in sense
 // order; each topic once. The course fill rule (#221) reads the labels this way, since it starts from entries, not
 // from a list's forms. Nil when no row matches.
 func (f *File) TopicsForKey(key string) []string {
