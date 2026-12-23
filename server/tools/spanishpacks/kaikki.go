@@ -114,6 +114,7 @@ func readExtract(r io.Reader, fn func(kEntry), st *readStats) error {
 			return nil
 		}
 		st.entries++
+		dropPreferenceLabels(&e)
 		fn(e)
 		return nil
 	})
@@ -190,4 +191,31 @@ func regionNamed(gloss string) bool {
 	}
 	l := strings.ToLower(m[1])
 	return slices.ContainsFunc(slices.Concat(spainWords, americasWords, []string{"canar"}), func(w string) bool { return strings.Contains(l, w) })
+}
+
+// preferenceRe is a head label's word that makes a region a preference, not a limit: "colloquially chiefly Latam",
+// "Latin America or formal", "in colloquial usage more common in Latin America" (herir, arrojar, cabello).
+var preferenceRe = regexp.MustCompile(`(?i)\b(chiefly|more common|mainly|especially)\b|^or$`)
+
+// dropPreferenceLabels takes the Americas tags off the senses of an entry whose head label ({{tlb}}) names the
+// Americas only as a preference: wiktextract copies the head label's region onto every sense, which would make
+// herir and arrojar Latin American words.
+func dropPreferenceLabels(e *kEntry) {
+	pref := false
+	for _, h := range e.HeadTemplates {
+		if h.Name != "tlb" {
+			continue
+		}
+		for _, v := range h.Args {
+			if s, ok := v.(string); ok && preferenceRe.MatchString(strings.TrimSpace(s)) {
+				pref = true
+			}
+		}
+	}
+	if !pref {
+		return
+	}
+	for i := range e.Senses {
+		e.Senses[i].Tags = slices.DeleteFunc(slices.Clone(e.Senses[i].Tags), func(t string) bool { return slices.Contains(americasTags, t) })
+	}
 }

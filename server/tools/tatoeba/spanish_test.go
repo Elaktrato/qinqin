@@ -32,7 +32,8 @@ func esFixtureConfig(t *testing.T) filedConfig {
 
 // TestSpanishVarietyFilter: a sentence with a Latin American word (es-words' variety LatAm) or tagged Latin American
 // Spanish is dropped from both packs and listed in variety-es.tsv; a sentence tagged Spanish of Spain and the neutral
-// ones are filed, the verb with its pronouns joined under its verb (#207, plan S4).
+// ones are filed, the verb with its pronouns joined under its verb, and a lemma with two entries of its part of speech
+// under the first (firstHomograph) (#207, plan S4).
 func TestSpanishVarietyFilter(t *testing.T) {
 	c := esFixtureConfig(t)
 	if err := buildSpanish(c); err != nil {
@@ -60,7 +61,7 @@ func TestSpanishVarietyFilter(t *testing.T) {
 	}
 	for _, pack := range []string{"es-sentences-tatoeba-en", "es-sentences-tatoeba-de"} {
 		groups := ruGroups(t, filepath.Join(c.OutDir, pack))
-		for key, ids := range map[string][]int64{"hablar|verb": {9800001}, "dar|verb": {9800003}, "ordenador|noun": {9800005}, "feliz|adjective": {9800008}} {
+		for key, ids := range map[string][]int64{"hablar|verb": {9800001}, "dar|verb": {9800003}, "ordenador|noun": {9800005}, "feliz|adjective": {9800008}, "capital|noun": {9800009}} {
 			if !sameIDs(groups[key], ids) {
 				t.Errorf("%s: %s = %v, want %v", pack, key, groups[key], ids)
 			}
@@ -121,5 +122,21 @@ func TestSpanishRulesCheck(t *testing.T) {
 	es.Context = &ContextRules{}
 	if err := es.checkSpanish(); err == nil {
 		t.Error("context rules are Portuguese only")
+	}
+}
+
+// TestPreferPOS: of several readings the one whose part of speech comes first wins, unless two share it.
+func TestPreferPOS(t *testing.T) {
+	order := []string{"conjunction", "preposition", "verb", "noun"}
+	id := func(s string) string { return strings.SplitN(s, " ", 2)[1] }
+	got := preferPOS([]string{"de noun", "de preposition"}, order, id)
+	if len(got) != 1 || got[0] != "de preposition" {
+		t.Errorf("de: %v", got)
+	}
+	if got := preferPOS([]string{"ir verb", "ser verb"}, order, id); len(got) != 2 {
+		t.Errorf("fue: two verbs stay ambiguous: %v", got)
+	}
+	if got := preferPOS([]string{"x interjection", "y numeral"}, order, id); len(got) != 2 {
+		t.Errorf("no listed part of speech: %v", got)
 	}
 }

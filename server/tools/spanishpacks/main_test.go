@@ -215,6 +215,7 @@ func TestWordsAndTables(t *testing.T) {
 		"gafas|noun":        {varietyES, ""},
 		"vale|interjection": {varietyES, ""},
 		"jugo|noun":         {varietyLatAm, ""}, // the Canaries and Latin America
+		"herir|verb":        {"", ""},           // "colloquially chiefly Latam": a preference, not a limit
 		"me|pronoun":        {"", ""},           // "accusative of yo" is common Spanish beside a Latin American sense
 		"carro|noun":        {"", ""},
 		"zebra|noun":        {varietyOld, "cebra"},
@@ -269,6 +270,7 @@ func TestMeanings(t *testing.T) {
 		"tortilla|noun":    {"tortilla"}, // filled from English Wiktionary's English entries
 		"computadora|noun": {"(Latin America) computer"},
 		"eso|pronoun":      {"neuter singular of ése; that"}, // a pronoun's form page is an entry too
+		"herir|verb":       {"to wound, injure"},             // no Latin America label from a preference head label
 		"sobrina|noun":     {"female equivalent of sobrino: niece"},
 	} {
 		var got []string

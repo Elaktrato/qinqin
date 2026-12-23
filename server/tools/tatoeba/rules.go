@@ -114,6 +114,17 @@ type FiledRules struct {
 	// "volume"; настоящее: the adjective настоящий, not the noun "the
 	// present"; #842). A word with one reading is filed as before.
 	PreferLemmas map[string]string `json:"preferLemmas,omitempty"`
+	// PreferPOS breaks a tie that is left after the lemma spelled like the
+	// word wins: the reading whose part of speech comes first here, when it
+	// is the only one of that part of speech (Spanish de: the preposition,
+	// not the letter's name; es: ser, not the letter e). Empty: no tie is
+	// broken so (Russian, Portuguese).
+	PreferPOS []string `json:"preferPos,omitempty"`
+	// FirstHomograph: a lemma with several entries of its part of speech
+	// (gato|noun, gato|noun|2) is filed under the first, the one whose key
+	// has no number (Spanish: the etymologies after the first are rarer
+	// words). False: such a word is not filed.
+	FirstHomograph bool `json:"firstHomograph,omitempty"`
 	// ReviewWords is how many of the most frequent words the teacher
 	// review sample covers (review-<lang>.tsv).
 	ReviewWords int         `json:"reviewWords"`

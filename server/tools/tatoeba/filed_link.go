@@ -406,6 +406,9 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 			pairs = same
 		}
 	}
+	if len(pairs) > 1 && len(l.rules.PreferPOS) > 0 {
+		pairs = preferPOS(pairs, l.rules.PreferPOS, func(p pair) string { return p.pos })
+	}
 	if len(pairs) > 1 {
 		return ambiguous()
 	}
@@ -422,10 +425,41 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 		}
 		return ws[0], linkFiled, nil
 	default:
+		if l.rules.FirstHomograph {
+			if i := slices.IndexFunc(ws, func(w entryWord) bool { return w.key == p.lemma+"|"+p.pos }); i >= 0 {
+				if l.held[p.lemma] {
+					return ws[i], linkHeld, nil
+				}
+				return ws[i], linkFiled, nil
+			}
+		}
 		var keys []string
 		for _, w := range ws {
 			keys = append(keys, w.key)
 		}
 		return entryWord{}, linkHomograph, keys
 	}
+}
+
+// preferPOS keeps, of several readings, the one whose part of speech comes
+// first in order, when no other reading has that part of speech; else it
+// returns them all.
+func preferPOS[T any](xs []T, order []string, pos func(T) string) []T {
+	for _, want := range order {
+		var hit []T
+		for _, x := range xs {
+			if pos(x) == want {
+				hit = append(hit, x)
+			}
+		}
+		switch len(hit) {
+		case 0:
+			continue
+		case 1:
+			return hit
+		default:
+			return xs
+		}
+	}
+	return xs
 }

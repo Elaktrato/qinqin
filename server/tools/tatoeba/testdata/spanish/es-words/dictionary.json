@@ -42,6 +42,7 @@
     {"written":"me","key":"me|pronoun","kind":"word","pos":["pronoun"],"readings":[{"type":"ipa","value":"/me/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"eso","key":"eso|pronoun","kind":"word","pos":["pronoun"],"readings":[{"type":"ipa","value":"/ˈeso/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"sobrina","key":"sobrina|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"/soˈbɾina/"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"sobrinas\"]}"}},
+    {"written":"herir","key":"herir|verb","kind":"word","pos":["verb"],"readings":[{"type":"ipa","value":"/eˈɾiɾ/"}],"attrs":{"grammar":"{\"pos\":\"verb\"}"}},
     {"written":"tortilla","key":"tortilla|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"torˈtiʎa"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"tortillas\"]}"}}
   ]
 }

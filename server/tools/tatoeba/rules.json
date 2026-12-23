@@ -472,6 +472,8 @@
       "@change hidden characters"
     ],
     "skipWords": [],
+    "preferPos": ["conjunction", "preposition", "article", "pronoun", "determiner", "verb", "adverb", "adjective", "noun", "numeral", "interjection"],
+    "firstHomograph": true,
     "reviewWords": 1500,
     "packs": [
       {
@@ -580,7 +582,7 @@
         "estacionar",
         "apurarse"
       ],
-      "neverMarkers": []
+      "neverMarkers": ["sólo", "éste", "ésta", "éstos", "éstas", "ése", "ésa", "ésos", "ésas", "aquél", "aquélla", "aquéllos", "aquéllas"]
     }
   },
   "languages": {

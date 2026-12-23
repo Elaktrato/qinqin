@@ -23,3 +23,23 @@ variety-es.tsv to check the filter is not too strict. The report lists the tags 
 First lists by the builder, before any review: the tags of the main Latin American varieties and of Spain as Tatoeba
 users write them in English and Spanish, twelve words, three phrases and *ustedes*. *manejar*, *pararse*, *lindo* and
 *plata* were left off `brazilianWords` (each has a common meaning in Spain).
+
+## Builder pass (2026-12-23): the first CI build (run 51307770850)
+
+45,086 sentences under 15,960 words (English) and 26,084 under 10,567 (German). The filter dropped 961 tagged Latin
+American (voseo 841, Mexican Spanish 170), 1,774 with a Latin American word (vos, carro, jugo, celular, boleto) and 925
+for a spelling no longer used, almost all *sólo*. Changes:
+
+- *sólo* and the accented demonstratives (*éste*, *ése*, *aquél*...) are `neverMarkers`: Spain still writes them, and
+  they are no sign of Latin American Spanish.
+- *herir*, *arrojar*, *cabello*, *demorar* were Latin American in es-words: wiktextract copies a head label such as
+  "colloquially chiefly Latam" or "Latin America or formal" onto every sense. spanishpacks now drops the Americas tags
+  when the head label names them only as a preference.
+- 41% of the words were not filed as forms of several words: mostly function words with a letter's name or an
+  interjection beside them (*de*, *a*, *la*, *que*, *es*: *e* or *ser*). `preferPos` breaks such a tie by part of
+  speech (conjunction, preposition, article, pronoun, determiner, verb, adverb, adjective, noun, numeral,
+  interjection) when one reading alone has the first. Two verbs (*fue*: *ir*, *ser*) stay unfiled.
+- Words with two entries of one part of speech (*gato*, *mano*, *parte*, *cabeza*: other etymologies) were not filed:
+  `firstHomograph` files them under the first entry.
+
+Still to do: the teacher review of review-es.tsv (the sentences of the 1,500 most frequent words) on the next build.
