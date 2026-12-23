@@ -17,6 +17,8 @@ describe('studyLang', () => {
 		expect(studyLang('PT')).toBe('pt-PT');
 		expect(studyLang('pt-PT')).toBe('pt-PT');
 		expect(studyLang('pt-BR')).toBe('pt-BR');
+		expect(studyLang('es')).toBe('es-ES');
+		expect(studyLang('es-MX')).toBe('es-MX');
 	});
 	it('follows a script variant: converted text names its script, the original keeps the stored language', () => {
 		expect(studyLang('zh', { variant: 'simplified' })).toBe('zh-Hans');

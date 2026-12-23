@@ -164,6 +164,12 @@ var searchQueries = []searchCase{
 	{Name: "pt: a plural no entry has finds no contato", Lang: "pt", Query: "contactos"},
 	{Name: "pt: a plural no entry has finds no rato", Lang: "pt", Query: "raptos"},
 	{Name: "pt: a gloss word", Lang: "pt", Query: "coffee"},
+	{Name: "es: no accent finds the accented form", Lang: "es", Query: "arbol"},
+	{Name: "es: n finds ñ", Lang: "es", Query: "nino"},
+	{Name: "es: ano before año", Lang: "es", Query: "ano"},
+	{Name: "es: año as typed before ano", Lang: "es", Query: "año"},
+	{Name: "es: si before sí", Lang: "es", Query: "si"},
+	{Name: "es: ü typed u", Lang: "es", Query: "pinguino"},
 }
 
 // offlineDiffers are the device answers of the cases its gloss tier answers differently (owner ruling 4).
@@ -183,6 +189,7 @@ func TestSearchFixture(t *testing.T) {
 	addPortugueseFixture(t, w, lines)
 	addRudeFixture(t, w, lines)
 	addPreReformFixture(t, w, lines)
+	addSpanishFixture(t, w, lines)
 	store := lexicon.Store{DB: w.db}
 	var plains []map[string]string
 	for _, l := range []string{"zh", "ja", "es", "de", "ru", "pt"} {
@@ -252,7 +259,7 @@ func TestSearchFixture(t *testing.T) {
 			"marks and each е also as ё and ё as е) and the spellings whose " +
 			"forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Portuguese (#735, " +
 			"languages/diacritics.json): after the spellings, the forms whose key (lower case without accents, tilde or cedilla: " +
-			"lang.FormFold) is the query's, and with the prefixes the forms whose key the query's begins; then, only when no tier so far " +
+			"lang.FormFold) is the query's (Spanish too since #207, the tilde of ñ included: nino finds niño, ano finds ano before año), and with the prefixes the forms whose key the query's begins; then, only when no tier so far " +
 			"found a word, the forms whose key is that of a current spelling of the query as one from before 1990 (lang.CurrentSpellings: " +
 			"acção finds ação, pacto never pato). Russian: then, only when no tier so far found a word, the forms written as a spelling of " +
 			"today of the query as one printed before the 1918 reform (preReform: lang.PreReformSearchSpellings, the query without stress " +
@@ -266,7 +273,8 @@ func TestSearchFixture(t *testing.T) {
 			map[string]any{"id": fixtureRuDict, "language": "ru", "lines": lines[dictionarySubject(fixtureRuDict).String()]},
 			map[string]any{"id": fixturePtDict, "language": "pt", "lines": lines[dictionarySubject(fixturePtDict).String()]},
 			map[string]any{"id": fixtureRudeDict, "language": "ru", "lines": lines[dictionarySubject(fixtureRudeDict).String()]},
-			map[string]any{"id": fixturePreReformDict, "language": "ru", "lines": lines[dictionarySubject(fixturePreReformDict).String()]}),
+			map[string]any{"id": fixturePreReformDict, "language": "ru", "lines": lines[dictionarySubject(fixturePreReformDict).String()]},
+			map[string]any{"id": fixtureEsDict, "language": "es", "lines": lines[dictionarySubject(fixtureEsDict).String()]}),
 		"cases": cases,
 	})
 }
@@ -448,6 +456,38 @@ func addPreReformFixture(t *testing.T, w *world, lines map[string][]string) {
 		}
 	}
 	sub := dictionarySubject(fixturePreReformDict)
+	w.build(sub)
+	lines[sub.String()] = w.lines(sub, 1)
+}
+
+// fixtureEsDict is the Spanish dictionary of the search fixture (#207): words a learner types without their marks
+// (árbol, niño, pingüino) and pairs the marks tell apart (año/ano, sí/si).
+const fixtureEsDict = 8
+
+func addSpanishFixture(t *testing.T, w *world, lines map[string][]string) {
+	t.Helper()
+	w.dictionary(fixtureEsDict, "es-fixture", "es", "server", 0)
+	store := lexicon.Store{DB: w.db}
+	words := []struct {
+		form, gloss string
+		pri         int
+	}{
+		{"árbol", "tree", 0},
+		{"niño", "child; boy", 20},
+		{"año", "year", 40},
+		{"ano", "anus", 0},
+		{"sí", "yes", 50},
+		{"si", "if", 40},
+		{"pingüino", "penguin", 0},
+	}
+	for _, wd := range words {
+		le := &lexicon.Entry{Language: "es", Kind: "word", Key: "w:" + wd.form, Pri: wd.pri, Forms: []lexicon.Form{{Text: wd.form}},
+			Senses: []lexicon.Sense{{Glosses: []string{wd.gloss}}}}
+		if _, err := store.Put(context.Background(), le, fixtureEsDict); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sub := dictionarySubject(fixtureEsDict)
 	w.build(sub)
 	lines[sub.String()] = w.lines(sub, 1)
 }
