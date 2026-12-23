@@ -330,6 +330,7 @@
 	"settings.audio.natural.unavailableNow": "The natural voice is not available right now, so your device's voice speaks until it is back.",
 	"settings.audio.title": "Audio",
 	"settings.audio.voiceBrazilianOnly": "No European Portuguese voice on this device, so a Brazilian Portuguese voice is used.",
+	"settings.audio.voiceLatinAmericanOnly": "No voice from Spain on this device, so a Latin American Spanish voice is used.",
 	"settings.audio.voiceMissing": "No {language} voice is installed on this phone, so the device voice stays silent for it. Install a voice pack in Android's text-to-speech settings (your engine, then Install voice data).",
 	"settings.audio.voiceSettings": "Open voice settings",
 	"settings.conjugation.intro": "The forms the conjugation drill in Practice asks about the verbs and adjectives you study. Each form you switch on is practised word by word, on its own schedule.",

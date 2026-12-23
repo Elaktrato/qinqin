@@ -1,0 +1,68 @@
+[
+	{
+		"id": "n1-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "会議の結論は先送りされ、問題は（　　）なまま残された。",
+		"choices": [
+			"まちまち",
+			"ちぐはぐ",
+			"うやむや",
+			"さんざん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "うやむや: left vague and unsettled, which fits a question that was put off. まちまち is \"varied\", ちぐはぐ \"mismatched\", さんざん \"terrible\"."
+		},
+		"tests": {
+			"word": {
+				"form": "うやむや",
+				"reading": "うやむや"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "試合終了間際に、（　　）の逆転ゴールが決まった。",
+		"choices": [
+			"一石二鳥",
+			"起死回生",
+			"自業自得",
+			"試行錯誤"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "起死回生: a dramatic turnaround from a hopeless position. The others mean two birds with one stone, you reap what you sow, and trial and error."
+		},
+		"tests": {
+			"word": {
+				"form": "起死回生",
+				"reading": "きしかいせい"
+			}
+		}
+	},
+	{
+		"id": "n1-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "景気の先行きが（　　）なため、企業は設備投資に慎重になっている。",
+		"choices": [
+			"不本意",
+			"不手際",
+			"不用意",
+			"不透明"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "不透明: unclear, hard to foresee, said of the economy's outlook. 不本意 is \"unwilling\", 不手際 \"a blunder\", 不用意 \"careless\"."
+		},
+		"tests": {
+			"word": {
+				"form": "不透明",
+				"reading": "ふとうめい"
+			}
+		}
+	}
+]

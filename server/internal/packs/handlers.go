@@ -11,6 +11,7 @@ import (
 	"qinqin/internal/courses"
 	"qinqin/internal/deckpacks"
 	"qinqin/internal/dict"
+	"qinqin/internal/exampacks"
 	"qinqin/internal/fonts"
 	"qinqin/internal/freq"
 	"qinqin/internal/glyphforms"
@@ -364,6 +365,19 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return deckpacks.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeExam,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := exampacks.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d exam items, %d questions", r.Items, r.Questions), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return exampacks.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }

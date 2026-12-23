@@ -138,6 +138,14 @@ unverified facts marked unverified) must stay the same in both places.
   Its N5 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
   the sentence's parts and their roles, also CC BY 4.0, reviewed by agents acting as
   Japanese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
+- **Japanese practice exam (≈ JLPT N1)** (`ja-exam-n1`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N1 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n1`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N1 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Version 0.1 holds sample questions only. It **has not been reviewed by a native speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
@@ -1248,6 +1256,25 @@ pinned.
 | Sejong corpus | restricted |
 | Kokoro (natural voice) | no Korean voice; the device voice (ko-KR) speaks |
 | Noto Sans KR / Noto Serif KR (SIL OFL 1.1) | licence fine, not needed now: every device ships a Korean font (owner answer Q8) |
+
+## Spanish (#207)
+
+Spanish as a study language with English and German meanings: the plan is
+`docs/superpowers/plans/2026-12-23-spanish-plan.md` (its §3 is the survey this section records). The variety taught is
+**Spain's** (Castilian: *vosotros*, Spain's words, the IPA of Madrid; owner, 2026-12-23); Latin American words and senses
+are shown and labelled, never taught as the norm. The Portuguese rules apply: one language pair per dictionary pack
+(es→en or es→de), shared data in language-only `es-*` packs, every licence read again from the source's own page when it
+is pinned. The hand-written `es-demo` pack (CC0 1.0) is retired once the packs below are pinned.
+
+**Sources surveyed (2026-12-23)**
+
+| Source | Use | Licence (as read; read again at pin time) | Notes |
+|---|---|---|---|
+| English Wiktionary via kaikki.org (`kaikki.org/dictionary/Spanish/`) | `es-words`, `enwiktionary-es-en`, `es-forms` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 814,137 lines, 124,625 entries that are no form-of page; senses labelled `Spain` and `Latin-America` (and countries); verb tables with the combined clitic forms (*háblame*); IPA lines tagged Spain or Latin America where they differ |
+| German Wiktionary via kaikki.org (`kaikki.org/dewiktionary/Spanisch/`) | `dewiktionary-es-de` | CC BY-SA 4.0 / GFDL | 6,961 entries: German meanings are filled from the translation tables of German Wiktionary's German entries, as for Portuguese |
+| FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/es/es_full.txt`) | `es-frequency`, `es-levels` | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018, Spain and Latin American subtitles mixed |
+| Tatoeba (`spa`, `eng`, `deu`, links) | sentence packs | CC BY 2.0 FR (some CC0 1.0) | both varieties: filtered for Spain's |
+| Instituto Cervantes, *Plan curricular* / *Niveles de referencia* | not used | copyrighted, no open licence | levels are estimates, labelled "≈ A1" and so on, never official |
 
 ## Pitch accent (#182)
 

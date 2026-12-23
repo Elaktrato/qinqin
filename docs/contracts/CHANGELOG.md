@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 263)
+## Korean: Hangul search keys, word forms (lemma format 3), the Korean interface (contract 265)
 
 - **`lemma/` engine format 3** (`lemma/README.md`, "Jamo tables"): a table may set `jamo: true` (the surface and every
   rule's `from`, `to` and stem `notSuffix` entries are read as conjoining jamo, each candidate is composed back into
@@ -30,6 +30,23 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   these ways (no Korean dictionary has shipped yet).
 - **`cards/typed-answers.json`**: Korean cases (conjoining jamo are the syllable, spaces are not judged, a
   romanization is never an answer). The journal's and the AI's script check takes Hanja in Korean text as Korean.
+
+## Exam packs (contract 264)
+
+- **A new pack type `exam`** (format `exam-json`, registry `exam_packs`; `exam-packs/README.md`, fixture
+  `exam-packs/items.json`; `packages/pack-types.json` gains the row): practice-exam questions for one level of one
+  language (#659, bundled `ja-exam-n1`), single questions and texts with their questions, each tagged with its question
+  type and optionally the word or grammar lesson it tests, and the paper the level's exam follows. An administrator
+  may upload one; the pack lists and the licence pages show it like any other. No route reads it yet.
+
+## Spanish search ignores accents (contract 263)
+
+- **Spanish's profile** (`languages/profiles.json`, #207): `folding` is `["diacritics"]`, `translation` true and
+  `compounds` false. Search ignores accents, the diaeresis and the tilde of ñ (`languages/diacritics.json`: árbol is
+  `arbol`, niño `nino`), after the forms as typed (`offline/search.json`: `ano` lists *ano* before *año*); migration
+  147 gives the Spanish forms already stored their key. Typed answers take a slip of marks as right with a correction
+  unless the typed form is another word (`cards/typed-answers.json`: *nino* for *niño* is right, *ano* for *año*
+  wrong). The answers' shapes are unchanged.
 
 ## A Malay language profile (contract 262)
 
