@@ -2,7 +2,7 @@
 	// Settings -> Admin -> Health (#309, docs/contracts/health/): the quick checks of `qinqin doctor`, what needs
 	// attention with its fix, and the safe repairs. The fast checks show at once (?fast=1), the slow ones (seconds on
 	// a large server) when their full run answers.
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		getHealth,
@@ -19,6 +19,10 @@
 	let error = $state('');
 	let loading = $state(false);
 	let runs = 0; // the latest load: an older one's answers are dropped
+	// Leaving the page cancels its runs: the server runs one at a time, so a run nobody waits for would hold up the
+	// next page's.
+	const stop = new AbortController();
+	onDestroy(() => stop.abort());
 	let busy = $state(false);
 	let notice = $state('');
 
@@ -30,15 +34,15 @@
 		const run = ++runs;
 		loading = true;
 		try {
-			const fast = await getHealth(true);
+			const fast = await getHealth(true, stop.signal);
 			if (run !== runs) return;
 			answer = fast;
 			error = '';
-			const full = await getHealth();
+			const full = await getHealth(false, stop.signal);
 			if (run !== runs) return;
 			answer = full;
 		} catch (err) {
-			if (run === runs) error = errorText(err, t('admin.health.loadError'));
+			if (run === runs && !stop.signal.aborted) error = errorText(err, t('admin.health.loadError'));
 		} finally {
 			if (run === runs) loading = false;
 		}

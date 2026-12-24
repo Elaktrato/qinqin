@@ -72,8 +72,7 @@ is logged and audited as `health_repair` with `detail.scope` = the repair and `d
 ## Routes (administrators: anonymous 401, others 403 `forbidden`; never an access token; never cached offline)
 
 - `GET /api/admin/health` → 200 `{"report": <quick report>, "repairing": ["reindexSearch"], "pending": []}`: the
-  checks run now (one run at a time on the server; a request that waited for another's run answers that run's report
-  when it was kept for the dashboard, see `../dashboard/`), with the request's view; `repairing` lists the repairs still
+  checks run now (one run at a time on the server; a cancelled request ends its run), with the request's view; `repairing` lists the repairs still
   running. `?fast=1` leaves out the slow checks (`report.json` `slowChecks`: `database.integrity`,
   `database.foreignKeys`, `packs.orphans`, which read the whole database) and names them in `pending`; its report and
   summary hold only the checks that ran, it does not wait for a full run, and the dashboard does not reuse its

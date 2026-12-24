@@ -70,7 +70,7 @@ describe('HealthAdmin', () => {
 			expect.stringContaining('3 slower checks are still running')
 		);
 		expect(screen.getByTestId('health-summary').textContent).toBe('2 checks passed, 0 warnings, 0 problems');
-		expect(api.getHealth).toHaveBeenCalledWith(true);
+		expect(api.getHealth).toHaveBeenCalledWith(true, expect.any(AbortSignal));
 		finish(answer);
 		await waitFor(() =>
 			expect(screen.getByTestId('health-summary').textContent).toBe('18 checks passed, 3 warnings, 1 problem')
@@ -86,6 +86,18 @@ describe('HealthAdmin', () => {
 		render(HealthAdmin, { context: testContext().context });
 		expect(await screen.findByRole('alert')).toBeTruthy();
 		expect(screen.getByTestId('health-pending').textContent).toContain('2 slower checks could not run');
+	});
+
+	it('cancels its run when the page is left', async () => {
+		vi.mocked(api.getHealth).mockImplementation((isFast) =>
+			isFast ? Promise.resolve(answer) : new Promise(() => {})
+		);
+		const { unmount } = render(HealthAdmin, { context: testContext().context });
+		await vi.waitFor(() => expect(api.getHealth).toHaveBeenCalledTimes(2));
+		const signal = vi.mocked(api.getHealth).mock.calls[1][1];
+		expect(signal?.aborted).toBe(false);
+		unmount();
+		expect(signal?.aborted).toBe(true);
 	});
 
 	it('says when the checks cannot run', async () => {
