@@ -852,6 +852,7 @@ export interface ApiAnswers {
 	'POST /api/entries/{id}/examples': GenerationResult;
 	'DELETE /api/entries/{id}/examples/{draftId}': void;
 	'POST /api/entries/{id}/examples/{draftId}/keep': Sentence;
+	'GET /api/entries/{id}/families': FamiliesAnswer;
 	'GET /api/entries/{id}/glyph-forms': GlyphFormsAnswer;
 	'GET /api/entries/{id}/homophones': {
 		homophones: CompoundWord[];
@@ -887,6 +888,7 @@ export interface ApiAnswers {
 		cards: number;
 		csvOnly: number;
 	};
+	'GET /api/family-packs': FamilyPackBody[];
 	'GET /api/features': Switch[];
 	'PUT /api/features/{id}': Switch;
 	'GET /api/fonts': FontsBody;
@@ -3832,6 +3834,39 @@ export interface Facts {
 	goal: GoalFacts;
 	streak: StreakFacts;
 	vacation: string[];
+}
+
+export interface FamiliesAnswer {
+	families: FamilyBody[];
+}
+
+export interface FamilyBody {
+	root: FamilyWord;
+	words: FamilyWord[];
+	total: number;
+	source: FamilySource;
+}
+
+export interface FamilyPackBody {
+	packId: string;
+	name: string;
+	version: string;
+	language: string;
+	license: string;
+	attribution: string;
+	notice: string;
+}
+
+export interface FamilySource {
+	packId: string;
+	name: string;
+	license: string;
+}
+
+export interface FamilyWord {
+	word: string;
+	from: string;
+	entry: CompoundWord | null;
 }
 
 export interface FeedAnswer {

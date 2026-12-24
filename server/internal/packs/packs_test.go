@@ -89,6 +89,11 @@ func pitchPack(t *testing.T) pack.Pack {
 	return buildPack(t, "pitch", "es-pitch", "Pitch accents", "CC0-1.0", "pitch-tsv", map[string]string{"pitch.tsv": esPitch})
 }
 
+func familiesPack(t *testing.T) pack.Pack {
+	return buildPack(t, "families", "es-families", "Word families", "CC BY-SA 4.0", "families-tsv",
+		map[string]string{"families.tsv": "panadero\tpan\npanadería\tpan\n"})
+}
+
 func dictPack(t *testing.T) pack.Pack {
 	return buildPack(t, "dictionary", "es-test", "Zeta dictionary", "CC0-1.0", "json", map[string]string{"dictionary.json": esDict})
 }

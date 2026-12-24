@@ -1087,6 +1087,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/families",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/glyph-forms",
 			"access": "user",
 			"token": null,
@@ -1145,6 +1151,12 @@
 			"access": "public",
 			"token": null,
 			"owner": "ticket"
+		},
+		{
+			"pattern": "GET /api/family-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "GET /api/features",
