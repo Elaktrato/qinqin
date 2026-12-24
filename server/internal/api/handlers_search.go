@@ -99,7 +99,7 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 // inflected form of (its lemma rules or form index: comí → comer, valgiau →
 // valgyti, 먹었어요 → 먹다, детей → ребёнок) into a search's hits, in the
 // lookup's order and with Source lexicon.SourceForm: after the leading hits
-// written exactly as typed and those #835 already put there (lemmasFirst),
+// written as typed (typedSpellings) and those #835 already put there (lemmasFirst),
 // before every other hit (a prefix match such as cómic for comí, or the word
 // itself found as a prefix: habla moves hablar up), within the search's
 // limit. Only an inflection counts (lookup.Inflected): a word the lookup
@@ -122,8 +122,9 @@ func (s *dictAPI) withFormHits(r *http.Request, store lexicon.Store, q lexicon.S
 	}
 	n := utf8.RuneCountInString(text)
 	limit := lexicon.SearchLimit(q.Limit)
+	typed := typedSpellings(language, text)
 	head := 0
-	for head < len(hits) && (hits[head].Source == lexicon.SourceForm || writtenAs(hits[head], text)) {
+	for head < len(hits) && (hits[head].Source == lexicon.SourceForm || writtenAs(hits[head], typed)) {
 		head++
 	}
 	if q.Kind == "character" || q.SchemeID != "" || n == 0 || n > maxLookupRunes || head >= limit ||
@@ -174,11 +175,35 @@ func (s *dictAPI) withFormHits(r *http.Request, store lexicon.Store, q lexicon.S
 	return out[:min(len(out), limit)]
 }
 
-// writtenAs reports whether a search hit is an entry written exactly as
-// text, capitals included (casas is not the surname Casas), not a prefix,
-// case-folded or meaning match.
-func writtenAs(h lexicon.SearchHit, text string) bool {
-	return h.Source == "written" && slices.ContainsFunc(h.Entry.Forms, func(f lexicon.Form) bool { return f.Text == text })
+// writtenAs reports whether a search hit is an entry written as one of
+// typed (typedSpellings), not a prefix, capitalised or meaning match.
+func writtenAs(h lexicon.SearchHit, typed []string) bool {
+	return h.Source == "written" && slices.ContainsFunc(h.Entry.Forms, func(f lexicon.Form) bool { return slices.Contains(typed, f.Text) })
+}
+
+// typedSpellings are the spellings a query counts as written exactly as:
+// itself, and without the capitals or the stress and accent marks a learner
+// may add that the written forms leave out (Como is como, мáма is мама,
+// vaĩkas is vaikas), never with capitals the query lacks (casas is not the
+// surname Casas).
+func typedSpellings(language, text string) []string {
+	out := []string{text}
+	add := func(s string) {
+		if !slices.Contains(out, s) {
+			out = append(out, s)
+		}
+	}
+	p := lang.ProfileOf(language)
+	for _, s := range []string{text, strings.ToLower(text)} {
+		add(s)
+		if p.Folds(lang.FoldStress) {
+			add(lang.StripStress(s))
+		}
+		if p.Folds(lang.FoldAccents) {
+			add(lang.StripAccents(s))
+		}
+	}
+	return out
 }
 
 // firstGlosses is the first gloss of each dictionary in the display order

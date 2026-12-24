@@ -29,7 +29,8 @@ func TestSearchFindsTheWordOfAnInflectedForm(t *testing.T) {
 	es, err := lemma.Parse([]byte(`{"format": 1, "language": "es", "version": "1", "maxDepth": 1,
  "classes": {"n": {"tags": ["noun"]}, "v": {"tags": ["verb"]}},
  "rules": [{"from": "s", "to": "", "reason": "plural", "out": "n"},
-  {"from": "a", "to": "ar", "reason": "present 3rd person singular", "out": "v"}]}`))
+  {"from": "a", "to": "ar", "reason": "present 3rd person singular", "out": "v"},
+  {"from": "o", "to": "er", "reason": "present 1st person singular", "out": "v"}]}`))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -50,7 +51,9 @@ func TestSearchFindsTheWordOfAnInflectedForm(t *testing.T) {
  {"written": "casa", "kind": "word", "pos": ["noun"], "glosses": ["house"]},
  {"written": "Casas", "kind": "word", "pos": ["name"], "glosses": ["a surname"]},
  {"written": "hablar", "kind": "word", "pos": ["verb"], "glosses": ["speak"]},
- {"written": "hablador", "kind": "word", "pos": ["adj"], "glosses": ["talkative"]}
+ {"written": "hablador", "kind": "word", "pos": ["adj"], "glosses": ["talkative"]},
+ {"written": "como", "kind": "word", "pos": ["adv"], "glosses": ["how"]},
+ {"written": "comer", "kind": "word", "pos": ["verb"], "glosses": ["eat"]}
 ]}`)
 	token := readerToken(t, ts.URL)
 	searchIn := func(language, text string, more ...string) []string {
@@ -76,6 +79,12 @@ func TestSearchFindsTheWordOfAnInflectedForm(t *testing.T) {
 	// The lang parameter's case does not matter.
 	if got := searchIn("ES", "casas"); len(got) == 0 || got[0] != "casa:form" {
 		t.Errorf("casas = %v, want casa:form first", got)
+	}
+	// An entry written as typed keeps its place before the form's word, also typed with a capital.
+	for _, text := range []string{"como", "Como"} {
+		if got := searchIn("es", text); !slices.Equal(got, []string{"como:written", "comer:form"}) {
+			t.Errorf("%s = %v, want [como:written comer:form]", text, got)
+		}
 	}
 	// A word the search found as a prefix moves up as the form's word, once: habla finds hablar, then hablador.
 	if got := searchIn("es", "habla"); !slices.Equal(got, []string{"hablar:form", "hablador:written"}) {
