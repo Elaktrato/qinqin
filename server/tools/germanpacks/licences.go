@@ -20,12 +20,14 @@ func dictionaryManifest(version string) manifest {
 	return manifest{
 		ID: idDictionary, Name: "Wiktionary German–Croatian", Version: version, Type: "dictionary",
 		Language: "de", GlossLanguage: "hr", License: "CC BY-SA 4.0", Format: "json",
-		Attribution: "German Wiktionary contributors (" + wiktURL + "), extracted by wiktextract via kaikki.org (" + kaikkiURL + ")",
+		Attribution: "German Wiktionary contributors (" + wiktURL + "), extracted by wiktextract via kaikki.org (" + kaikkiURL + "); corrections by qinqin contributors",
 		Notice: "The Croatian translations that [German Wiktionary](" + wiktURL + ") lists for German words, with the article and plural of nouns " +
 			"and the IPA pronunciation, from the [kaikki.org](" + kaikkiURL + ") extract of " + version + ", shared under [CC BY-SA 4.0](" + bySA4URI + "). " +
 			"Irregular forms (ging, gegangen, Häuser, besser) have short entries in Croatian that point to the dictionary form; qinqin wrote those from " +
-			"Wiktionary's inflection tables, which the word pages also show (declension, conjugation, comparison). The selection and grouping were made " +
-			"automatically and may contain errors.",
+			"Wiktionary's inflection tables, which the word pages also show (declension, conjugation, comparison). For common words (about A1 to B1) " +
+			"qinqin's reviewed corrections put the everyday meaning first, add it where Wiktionary lists none (Fuß: stopalo) and write standard " +
+			"Croatian for a misspelt or non-standard translation; agents acting as teachers made them, nobody has checked them one by one yet. " +
+			"The selection and grouping were made automatically and may contain errors.",
 	}
 }
 
@@ -64,7 +66,8 @@ func aiManifest(version string) manifest {
 		Attribution: "Croatian meanings written by an AI model (Claude, Anthropic) for qinqin from German Wiktionary's definitions (" + wiktURL + "); qinqin contributors",
 		Notice: "Croatian meanings for frequent German words that [German Wiktionary](" + wiktURL + ") gives no Croatian translation for. " +
 			"An AI model (Claude, by Anthropic) wrote them for qinqin, working from Wiktionary's German definitions; nobody has checked them " +
-			"one by one, so a meaning can be wrong or too narrow. Because they were made from Wiktionary's text, they are shared under the same " +
+			"one by one, so a meaning can be wrong or too narrow. For common words (about A1 to B1) agents acting as teachers put the " +
+			"everyday meaning first and corrected misspelt or non-standard Croatian. Because they were made from Wiktionary's text, they are shared under the same " +
 			"licence, [CC BY-SA 4.0](" + bySA4URI + "). The words' article, IPA and inflection tables come from German Wiktionary. " +
 			"Report a wrong meaning with the entry's correction button.",
 	}

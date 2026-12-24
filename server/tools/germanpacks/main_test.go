@@ -20,7 +20,7 @@ func buildSample(t *testing.T) string {
 	err := run([]string{"build", "--wiktionary", "testdata/dewiktionary-sample.jsonl", "--version", "2026-12-18", "--out", out,
 		"--rules", rulesPath, "--freq", "testdata/freq.txt",
 		"--tatoeba-de", "testdata/deu.tsv", "--tatoeba-hr", "testdata/hrv.tsv", "--tatoeba-links", "testdata/links.tsv", "--tatoeba-version", "2026-12-17",
-		"--tatoeba-en", "testdata/eng.tsv", "--tatoeba-links-en", "testdata/links-en.tsv"}, &log)
+		"--tatoeba-en", "testdata/eng.tsv", "--tatoeba-links-en", "testdata/links-en.tsv", "--fixes", "none"}, &log)
 	if err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
@@ -145,7 +145,7 @@ func TestAIPack(t *testing.T) {
 	}
 	dir := filepath.Join(t.TempDir(), idAI)
 	var log bytes.Buffer
-	if err := run([]string{"aipack", "--gaps", filepath.Join(out, "gaps.tsv"), "--glosses", answers, "--version", "2026-12-18", "--out", dir}, &log); err != nil {
+	if err := run([]string{"aipack", "--gaps", filepath.Join(out, "gaps.tsv"), "--glosses", answers, "--version", "2026-12-18", "--out", dir, "--fixes", "none"}, &log); err != nil {
 		t.Fatal(err)
 	}
 	lines := readEntries[dictLine](t, filepath.Join(dir, "dictionary.json"))

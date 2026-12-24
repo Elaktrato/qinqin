@@ -1,5 +1,5 @@
-# Reviewed first meanings for enwiktionary-de-en (germanpacks english).
-# word<TAB>a piece of the meaning that comes first. The build fails if the
+# Reviewed first meanings for enwiktionary-de-en (germanpacks english, REVIEW-meanings.md).
+# word<TAB>a piece of the meaning that comes first<TAB>the reviewers' reason (optional). The build fails if the
 # word or the meaning is missing from the extract.
 sein	(with a predicate adjective or predicate
 haben	to have; to own
@@ -25,7 +25,6 @@ also	so, therefore
 euer	your (addressing two or more people informally)
 Ordnung	tidiness, orderliness
 schnell	quick, fast
-weiß	first-person singular present of wissen
 bitte	please, if you please
 wie	how
 denn	for; because; since
@@ -34,3 +33,122 @@ gleich	in a moment
 Herr	Mr., mister, sir
 Sache	thing, object
 um	around, about
+# 2026-12-24: A1–B1 words (teacher agents and an adjudicator).
+weiß	white	Learners looking up the spelling weiß expect the adjective white, not the wissen form
+Uhr	clock, watch (instrument used to measure or keep track of ti	clock, watch is the core noun meaning; o'clock is a special time-telling use
+Essen	food	Everyday noun meaning is food (or meal), not the gerund eating
+Film	motion picture	Everyday meaning is a movie; thin layer is technical
+Wohnung	(especially) flat; apartment (such a place when it occupies 	Learners meet Wohnung as flat/apartment; domicile/abode is formal and abstract
+Messer	knife	das Messer "knife" is the everyday word; "measurer" (der Messer) is rare
+Eis	(uncountable) ice	"ice" is the everyday noun; genitive of Ei is a form-of meaning
+billig	cheap (low-priced)	"cheap" is the everyday meaning; "appropriate, fair" is formal/legal
+Viertel	(fractional number) quarter, fourth	"quarter" (Viertel nach drei) is the core meaning; quarter-litre is regional
+Stift	pencil, pen, stylus (includes all rod-shaped writing impleme	der Stift "pen, pencil" is the A1 word; das Stift (monastery) is specialist
+achte	(ordinal number) eighth	the written form is met as the ordinal "eighth" (der achte); same as weiß
+Bahn	(rail transport) railway/railroad or rail transport	"railway, rail transport" (mit der Bahn fahren) is the everyday sense; "route, trail" misleads
+Kurs	course (learning program), class	"course, class" (Deutschkurs) is what learners meet; direction sense is less common
+Wiederhören	alternative form of auf Wiederhören	learners meet it only in "auf Wiederhören"; literal "hearing again" surprises
+Fleisch	meat	"meat" is the everyday A1 meaning; "flesh" is less common for learners
+hin	there, thither; denotes direction towards a place that is no	direction "there, thither" (hin und zurück) is the core meaning; "gone" is colloquial
+Termin	appointment, engagement (pre-arranged meeting or call betwee	"appointment" (Termin beim Arzt) is the everyday sense; "date" confuses with Datum
+freuen	(reflexive) to be glad, pleased, or happy about something [w	"to gladden" is literary-sounding; learners meet reflexive sich freuen (to be glad) first
+endlich	eventually, at last, finally	"finite, limited" is technical; the everyday word means "finally, at last"
+Plan	plan (way of procedure)	"project" is surprising; the everyday meaning is "plan"
+früher	formerly, in the past (often years ago, in contrast to nowad	learners look up früher as "formerly, in the past", not as the comparative of früh
+fehlen	to be absent, to be missing [with dative ‘to someone’] (idio	the impersonal "lack" sense is awkward; "to be absent, to be missing" is the everyday use
+komisch	(now predominant, informal) weird, strange, peculiar, funny	"weird, strange, funny" is the predominant modern sense, not "comedic"
+Punkt	(also figuratively) point	"point" is the everyday sense; "dot marking an abbreviation" is narrow
+unterschreiben	(transitive or intransitive) to sign (write one’s signature)	meaning 1 is marked rare; the everyday meaning is "to sign"
+Anzug	suit (of clothes), outfit	a verbal-noun line leads; learners need "suit (of clothes)"
+Stock	floor, storey, level	A1-B1 learners meet Stock as "floor, storey" (im ersten Stock)
+See	lake	der See "lake" is the everyday meaning learners meet first
+faul	lazy	"lazy" is the everyday A2 meaning; "rotten" is secondary
+Note	(education) grade, mark	for learners Note is a school grade; music note is specialised
+Aufzug	Clipping of Aufzugsanlage: lift, elevator	everyday meaning is lift/elevator, not the verbal noun of aufziehen
+Gehalt	salary	learners meet das Gehalt "salary"; der Gehalt "content" is technical
+Kuli	(colloquial) clipping of Kugelschreiber; (ballpoint) pen	everyday colloquial word for ballpoint pen; "coolie" is dated and offensive
+ausfallen	(intransitive) to be canceled	"to be cancelled" (Unterricht fällt aus) is the everyday use; military sortie is rare
+Eintritt	(chiefly uncountable) entrance, access (right to go in, also	entrance/admission (fee) is the everyday meaning; "occurrence" is formal
+Hähnchen	(Germany, uncountable) chicken (meat)	learners meet Hähnchen as chicken (meat), not "little rooster"
+Haustier	A pet; sometimes called Heimtier.	everyday meaning is pet; livestock sense is rare in speech
+Toast	toast (toasted bread)	everyday meaning is toasted bread; the drinking salutation is less common
+Verkehr	ellipsis of Straßenverkehr (“road traffic”)	road traffic is the everyday meaning; abstract correspondence sense first is confusing
+Stau	(especially) ellipsis of Verkehrsstau (“traffic jam”)	Stau is everyday "traffic jam"; water congestion is technical
+Drucker	printer (device)	learners expect the device; the person sense is rare
+Tafel	blackboard, chalkboard	in class Tafel is the blackboard; "panel, board" is vague
+Limo	(colloquial) clipping of Limonade	Limo is colloquial for lemonade/soft drink far more than limousine
+günstig	good value, cheap, inexpensive	at A2 günstig means cheap/good value; "propitious" is formal
+anmelden	to enroll, to sign up [with zu or für ‘for something’]	everyday use is to sign up/register; "announce, declare" is formal
+Fall	case (actual event, situation, or fact)	"case" (auf jeden Fall) is the everyday meaning; "fall, drop" is rarer
+Dose	tin, can (air-tight container for food)	everyday meaning is tin/can
+Scheibe	slice (e.g. of bread)	learners meet Scheibe as a slice (of bread, cheese); "disc" surprises
+Pflaster	clipping of Heftpflaster (“band-aid, sticking plaster”)	A2 health vocabulary: plaster/band-aid; pavement is less basic
+Zeugnis	certificate, affidavit, report card	learners meet Zeugnis as school report/certificate; "testimony" is legal
+darauf	on it	"on it" is the basic meaning; "after" alone misleads
+Möbel	(in the plural) furniture	the word is used almost always in the plural "furniture"; singular is marked rare
+Werbung	advertising	everyday meaning is advertising; "solicitation, recruitment" is secondary
+hinfahren	(intransitive) to drive [auxiliary sein] (to drive to a spec	basic meaning is to drive/go there; "give a ride" is the narrower transitive use
+Auskunft	information	everyday meaning is information; "enquiry" misleads
+Ahnung	clue, idea, notion	"keine Ahnung" = no idea; "anticipation" misleads beginners
+Grund	(figurative) reason; motive, cause [with für (+ accusative) 	everyday sense is reason (aus diesem Grund), not land/property
+darum	therefore, for that reason	learners meet darum as "therefore"; "around it" is the rarer use
+reichen	(intransitive) to suffice, to be enough, to do (for a certai	"Das reicht" (to be enough) is the everyday sense
+klingen	(copulative, intransitive, also figuratively) to sound	"Das klingt gut" - to sound is the everyday sense, not to ring
+halt	stop!, wait!	lookup of halt expects "stop!"/particle, not the imperative form of halten
+Sorge	concern, worry, apprehension, trouble, distress	"sich Sorgen machen" - worry is the everyday sense
+überlegen	(transitive, dative reflexive) to think about, to think over	everyday sense is to think about/over, not to lay something over
+Verzeihung	Used to get someone's attention. excuse me, pardon me	beginners use Verzeihung as "excuse me"
+besorgen	to find and obtain (something), to procure with some effort 	everyday sense is to get/obtain something; meaning 1 is marked formal/dated
+Rolle	(drama, cinematography) role, part	"eine Rolle spielen" - role is the everyday sense, not roll/reel
+lösen	(transitive, of a problem, puzzle, question, conflict, figur	"ein Problem lösen" - to solve is the everyday sense
+Raum	room, chamber	everyday sense is room, not physics space
+unbedingt	absolutely, definitely	used everyday as the adverb absolutely/definitely
+klappen	(intransitive, chiefly colloquial) to work out, to succeed, 	"Das klappt" - to work out is the everyday sense, not to clap
+sowieso	anyway, anyhow, in any case	everyday sense is anyway; "Herr Sowieso" placeholder is rare
+besorgt	worried (thinking about unpleasant things that have happened	lookup of besorgt expects the adjective worried, not a form of besorgen
+schick	elegant, dressy	lookup of schick expects the adjective elegant, not the imperative of schicken
+entlang	along	meaning 1 is only a grammar note with no English; along is the meaning
+erwachsen	adult, grown-up, grown, full-grown	learners look up erwachsen as the adjective adult/grown-up
+unterhalten	(reflexive) to converse [with mit (+ dative) ‘with’ and über	"sich unterhalten" (to converse) is the everyday sense, not to maintain
+daher	(figuratively) therefore; because of that; hence; thus	daher is mostly met as "therefore/that's why"
+überhaupt	at all; used to move specifically to an existential question	"überhaupt nicht" - at all is the everyday sense
+Folge	consequence	"consequence" is the everyday meaning; "sequence" is mathematical/technical
+peinlich	(now most common meaning) embarrassing, cringeworthy, or oth	"embarrassing" is the common modern meaning; "woeful, hurtful" misleads
+Pech	(uncountable) bad luck, misfortune	"bad luck" is the everyday meaning; "pitch" (substance) is rare
+Strom	(uncountable) electricity (electric power)	learners meet Strom as "electricity"; "a large river" is literary/geographic
+Abschluss	graduation (the act or process of graduating)	"graduation/qualification" is the everyday use; "exclusion" misleads
+Methode	method (process by which a task is completed)	"method" is the direct everyday equivalent; "manner" misleads
+Mittel	means	"means" is the core everyday meaning; "agent, appliance" is odd first
+Presse	(uncountable) press (printed media)	"the press (media)" is what learners meet; the device is rare
+Scheidung	divorce	"divorce" is the everyday meaning; "separation" is technical
+ausdrücken	(usually transitive) to express	"to express" is the textbook meaning (sich ausdrücken); "squeeze" is secondary
+Handel	trade, trading	"trade" is the everyday sense; "deal" first misleads
+Mannschaft	team (group of people)	learners meet Mannschaft as "team" (sports), not ship's crew
+Batterie	(electronics) battery	everyday meaning is the electric battery, not the artillery unit
+Steuer	tax	"tax" (die Steuer) is the common B1 word; helm/rudder is nautical
+Ansicht	view; opinion	"meiner Ansicht nach" - opinion is the everyday sense
+einrichten	to furnish	B1 use is furnishing a flat ("die Wohnung einrichten")
+Muster	pattern	"pattern" is the everyday meaning
+Entwicklung	development	"development" is the everyday sense, "evolution" is narrower
+Kaution	(renting) security deposit, damage deposit	learners meet Kaution as the rental security deposit, not legal bail
+Golf	(sports) golf	learners expect the sport; gulf/bay is geographic
+Zehe	(regional) alternative form of Zeh (“toe”)	die Zehe is everyday "toe"; garlic clove is secondary
+Lehre	apprenticeship	"eine Lehre machen" - apprenticeship is the everyday B1 sense
+Hamburger	hamburger (food)	relational adjective sense first surprises; the food is what learners expect
+Funktion	(computing, logic, mathematics) function	"function" is the general meaning; "role" first misleads
+Fach	subject	school "subject" (Lieblingsfach) is the common learner sense
+eintragen	to enter, to record	"to enter, to record" is the everyday sense, "endorse" misleads
+Anlage	attachment of a letter, document or email,	"attachment" (letters, email) is the common B1 sense; green area first surprises
+Betrieb	(countable) the organizational unit of a company wherewith t	learners meet Betrieb as a company/firm; first gloss is technical
+Krach	loud noise, ruckus	"loud noise" is the everyday sense
+Abwechslung	diversion, change	"zur Abwechslung" - change/diversion is the everyday sense
+belegt	occupied, taken	form-of lines lead; "occupied, taken" is what a learner looking up belegt expects
+Gegensatz	opposite	"im Gegensatz zu" - opposite/contrast is the everyday sense
+Zusammenhang	interrelation, correlation, connection, connectivity, relati	"connection, link" is the everyday sense, "coherence" is abstract
+beraten	(transitive) to advise	"to advise" (Beratung) is the common learner sense
+durchfallen	(intransitive) to fail, to not pass [with bei (+ dative) or 	For learners durchfallen means failing an exam; the literal "fall through" is the rarer use
+Plätzchen	(Germany) cookie (US), biscuit (UK)	Everyday meaning is cookie/biscuit; the diminutive of Platz is rare
+Besserung	improvement	"Improvement" (Gute Besserung) is the everyday sense; the medical "amelioration" is technical
+werben	(intransitive) to promote, advertise [with für]	Everyday meaning is to advertise/promote (werben für); "recruit" is less common
+Handwerk	trade (skilled practice)	Handwerk is a skilled trade/craft; "labour" misleads
+Beratung	advice	Everyday Beratung is advice/counselling, not "discussion"

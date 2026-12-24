@@ -6,15 +6,15 @@
 # id	version	bytes	sha256	url	language	gloss
 cedict	2026-11-11	3991846	d966dd56e159365476b3ce14d55c5dc8b3edf50e9d9e7eb6d99040e24872c8a2	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/cedict.zip	zh	-
 de-frequency	2026-12-22	822790	30e0fb492e343b18561a795a2ac6731dbbc6b863743e9fa69070b85ea2771583	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/de-frequency.zip	de	-
-de-hr-ai	2026-12-24	1883675	a42f700a656f00299767c5a57418522d6331fe59810008db429f47dde9d998eb	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.3/de-hr-ai.zip	de	hr
+de-hr-ai	2026-12-24	1883953	9a13a7c23aaf8eab396ad39b1f129efc4608d1cfda12c29645653774679915a4	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.4/de-hr-ai.zip	de	hr
 de-sentences-tatoeba-en	2026-12-23	5900337	dc2973b8dc9d4261bbf1b930a0c1e57585a0046729c0d43060c2401782206b12	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/de-sentences-tatoeba-en.zip	de	-
 de-sentences-tatoeba-hr	2026-12-23	120550	4ecb0dbcc9f6e43a81b93c93043048c1b24e9c9105a2f64ce7e52e9c80662b16	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/de-sentences-tatoeba-hr.zip	de	hr
 dewiktionary-es-de	kaikki-2026-12-24+qinqin@fcc59b487	581826	381d33742831e2054ed5c28406930e4c6f5bf54cb86c17a929929ae68dede565	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/dewiktionary-es-de.zip	es	de
-dewiktionary-hr	2026-12-24	605115	a57d7395a587b70c13080b09f24e5930c793ac40b30acca49654528e750e88c2	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.3/dewiktionary-hr.zip	de	hr
+dewiktionary-hr	2026-12-24	605698	93b420c8d6f4a42174d38251c8fc8d7a4b52d579f57e11d542ed923118699d25	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.4/dewiktionary-hr.zip	de	hr
 dewiktionary-lt-de	kaikki-2026-12-24+qinqin@bc3127930	31991	0adcf71c4ed6542002103e617ffa4ebf0cb275bbacf37bbef02795acd6e0ae75	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/dewiktionary-lt-de.zip	lt	de
 dewiktionary-pt-de	kaikki-2026-12-22+qinqin@194b924d5	417183	b5559bdce3c2ef508acf3ae572ef035306603a8f2d4f5b8e01804f213c6f94ba	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/dewiktionary-pt-de.zip	pt	de
 dewiktionary-ru-de	openrussian@50e210c+kaikki@2026-12-23+qinqin@b25ee3730	11474	a4d6a4f0a7a92a34ed45e13ed4ec564c111c9d3d5b1c2d8c98430e2d42e8ab54	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/dewiktionary-ru-de.zip	ru	de
-enwiktionary-de-en	2026-12-24	4443065	de47433cc44555a0c25d171e7f49998d0a1ddb0bcc2f015df991995000428e05	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.3/enwiktionary-de-en.zip	de	-
+enwiktionary-de-en	2026-12-24	4443416	683869e3548b3bdc8bb094774999eb74ccafc50ae7a71988b186d0c1c2b750b1	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.4/enwiktionary-de-en.zip	de	-
 enwiktionary-es-en	kaikki-2026-12-24+qinqin@fcc59b487	3130317	1526f91e3a680320ef5256b8877faf4e48cb45136e8c9a90fef43c2be65731bf	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/enwiktionary-es-en.zip	es	-
 enwiktionary-ko-en	kaikki@2026-12-23+qinqin@f7fec5318	386010	90225aab49eb94758c6e44a3a9e63f5174d6a5fe7fc1f1a3348e537de5d47f96	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/enwiktionary-ko-en.zip	ko	-
 enwiktionary-lt-en	kaikki-2026-12-24+qinqin@bc3127930	162798	2abfda8b9c821abca1678119f5bd9be77671e3e7a7c136fce7c48ff4a4cfd397	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/enwiktionary-lt-en.zip	lt	-
@@ -40,7 +40,7 @@ kanjidic2	2026-11-11	1495767	2a905392dee3fcd3a769b6928fbe9f63f4bad69e417e584a2cf
 kanjivg-components	r20260714	63031	1644dd339ed50e3cf7b9209d4aac925370ff8a71b5e728ee8b0ff7771ca03a31	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/kanjivg-components.zip	ja	-
 ko-de-ai	krdict@42c0d01+qinqin@27660b912	332913	4c7837f878380d2d089cac019bfc8d707585e0a552fc9f27fdaf778485179cc3	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/ko-de-ai.zip	ko	de
 ko-frequency	FrequencyWords@525f9b5+qinqin@f7fec5318	337838	ad3ec16be6879c94c82c064d467e53d405c82b10cda7f7387acfcf676d50d24f	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/ko-frequency.zip	ko	-
-ko-levels	krdict@42c0d01+qinqin@24177a50e	571857	d6cedbfadd509a241217498da7b1210138619c73bb7fbc05bf2e1a8a8321a111	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.2/ko-levels.zip	ko	-
+ko-levels	krdict@42c0d01+qinqin@daddf870e	571922	48e30a26c2f9a50ee904b1349d19cc017904512acf9e6ba2ae0b6078f0f6cae4	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.1/ko-levels.zip	ko	-
 ko-sentences-tatoeba-de	tatoeba@2026-12-23+qinqin@15cec56c0	219963	de790a435d15884f52e55884f16646852e05de3c04824c998d05b9584ce828f4	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/ko-sentences-tatoeba-de.zip	ko	de
 ko-sentences-tatoeba-en	tatoeba@2026-12-23+qinqin@15cec56c0	449426	b772792b2fcaf6406a72d6191ff1a2843b458e3755c14337b0ee2ebae36f38e4	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/ko-sentences-tatoeba-en.zip	ko	-
 ko-words	krdict@42c0d01+qinqin@f7fec5318	1953999	d7836566e61dd7016f06d67a051c163f1f6832143021754d7c3dc27c0c17a00d	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/ko-words.zip	ko	-

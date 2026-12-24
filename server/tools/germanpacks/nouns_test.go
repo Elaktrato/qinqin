@@ -51,7 +51,7 @@ func TestNounEntriesKeepTheirArticle(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ai, _, err := aiLines(gaps, strings.NewReader(`{"word":"Gehalt","senses":[["udio"],["plaća"]]}`+"\n"))
+	ai, _, err := aiLines(gaps, strings.NewReader(`{"word":"Gehalt","senses":[["udio"],["plaća"]]}`+"\n"), nil)
 	// The plural's form line names the meaning of its own entry.
 	if err != nil || len(ai) != 4 || articleOfLine(ai[0]) != "der Gehalt, die Gehalte" || articleOfLine(ai[1]) != "das/der Gehalt, die Gehälter" ||
 		ai[3].Written != "Gehälter" || ai[3].Glosses[0] != "množina imenice „Gehalt“ – plaća" {
