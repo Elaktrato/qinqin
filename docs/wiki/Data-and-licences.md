@@ -572,8 +572,10 @@ export as mirrored at `github.com/spellcheck-ko/korean-dict-nikl` (the commit an
   go into `server/tools/koreanpacks/overrides.tsv`, numbered by krdict's senses; after them the build leaves out a
   later sense that gives only the headword's romanization ("eun", "beon"; never the first sense, a loanword's English or a
   capitalised name) and any sense of only "(no equivalent expression)", when another sense of the word is a meaning (a
-  first sense of only the romanization stays and counts as one: 씨름 "ssireum", -아서 "-aseo"), and a sense equal to an
-  earlier one of the same word. `REPORT.md` counts all three.
+  first sense of only the romanization stays and counts as one: 씨름 "ssireum", -아서 "-aseo"), a sense equal to an
+  earlier one of the same word, and a sense whose short meanings an earlier sense of the word all gives (커피's "coffee"
+  after "coffee, coffee beans, ground coffee"). `REPORT.md` counts all four; the packs served carry this from their next
+  data build.
 
 ```sh
 git clone https://github.com/spellcheck-ko/korean-dict-nikl && git -C korean-dict-nikl checkout 42c0d01889f3

@@ -64,4 +64,11 @@ describe('declarableSchemes', () => {
 		const empty: Scheme = { ...hsk, id: 4, levels: [] };
 		expect(declarableSchemes('zh-Hans', [hsk, sample, ja, empty]).map((s) => s.id)).toEqual([1]);
 	});
+
+	it('puts word schemes before character schemes and keeps the install order otherwise', () => {
+		const hanja: Scheme = { ...hsk, id: 5, language: 'ko', unit: 'character', packId: 'ko-hanja' };
+		const words: Scheme = { ...hsk, id: 6, language: 'ko', packId: 'ko-levels' };
+		const more: Scheme = { ...hsk, id: 7, language: 'ko', packId: 'ko-more' };
+		expect(declarableSchemes('ko', [hanja, words, more]).map((s) => s.id)).toEqual([6, 7, 5]);
+	});
 });

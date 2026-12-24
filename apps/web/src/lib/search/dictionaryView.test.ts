@@ -175,6 +175,11 @@ describe('hitTags', () => {
 	it('leaves out what is not known', () => {
 		expect(hitTags(hit('鼓', 'word', 'gǔ'), {})).toEqual([]);
 	});
+
+	it('shows a level pack with a long name by its short name (ko-levels, #209)', () => {
+		const levels = [{ scheme: 'Korean levels (Basic Korean Dictionary, not TOPIK)', level: 'Beginner' }];
+		expect(hitTags(hit('학교', 'word', '학꾜', { levels }), {})[0].label).toBe('Korean Beginner');
+	});
 });
 
 describe('builtWith', () => {

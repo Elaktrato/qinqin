@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Search finds the word of an inflected form (contract 291)
+## Search finds the word of an inflected form (contract 290)
 
 - **`dictionary/search.json`, `GET /api/search`**: a query the lookup reads whole as an inflected form (its lemma rules
   or form index: `comí` → comer, `먹었어요` → 먹다, `valgiau` → valgyti) also finds the words it is a form of, with
@@ -16,8 +16,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   contraction's part (`al` does not find a, el), nor a variant-only entry; not for `kind=character`, a `scheme` filter,
   a query with a space, or Chinese and Japanese (their readings rank in the search). The step spends a token of the
   `lookup` rate limit; with none left, or when the lookup fails, the search answers its hits without the lookup's form
-  words (#835's stay). The answer's shape is unchanged. The device's search does not do this. (Contract 290 is taken by
-  a branch ahead in the merge queue.)
+  words (#835's stay). The answer's shape is unchanged. The device's search does not do this.
 
 ## Spanish Starter mode (contract 289)
 
