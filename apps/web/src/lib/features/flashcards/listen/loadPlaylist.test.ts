@@ -11,7 +11,7 @@ function session(settings: Record<string, unknown>): Session {
 		player: {},
 		workspaces: { current: { id: 1, language: 'zh', settings } },
 		aiVoice: { on: false },
-		naturalVoice: { usable: (lang: string) => lang === 'zh' }
+		naturalVoice: { usable: (lang: string) => lang === 'zh', mayTry: () => false }
 	} as unknown as Session;
 }
 
@@ -26,6 +26,14 @@ describe('sayWith', () => {
 			['zh', false, true],
 			['en', true, false]
 		]);
+	});
+
+	it('lets the player try the natural voice before the server has answered', async () => {
+		vi.mocked(activate).mockClear();
+		const s = session({ audioDeviceVoice: false });
+		(s as unknown as { naturalVoice: unknown }).naturalVoice = { usable: () => false, mayTry: () => true };
+		await sayWith(s, true, { text: '猫', lang: 'zh' });
+		expect(vi.mocked(activate).mock.calls[0][1]).toMatchObject({ natural: true, deviceVoice: false });
 	});
 
 	it('plays recordings only online and uses the AI voice only online', async () => {

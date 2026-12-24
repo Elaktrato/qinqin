@@ -123,6 +123,8 @@ export class ListenRunner {
 	}
 
 	#move(to: number): void {
+		// A finished session starts again only from Listen again (play), never from a headset's next or previous.
+		if (this.status === 'done') return;
 		const wasPlaying = this.status === 'playing' || this.status === 'loading';
 		this.#halt();
 		if (to >= this.items.length) {
@@ -133,7 +135,7 @@ export class ListenRunner {
 		this.index = to;
 		this.current = null;
 		this.phase = 'word';
-		if (wasPlaying || this.status === 'done') this.#start();
+		if (wasPlaying) this.#start();
 		else {
 			this.status = 'paused';
 			void this.#ready(to).then((word) => {

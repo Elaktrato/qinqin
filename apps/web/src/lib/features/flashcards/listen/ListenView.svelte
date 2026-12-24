@@ -116,9 +116,10 @@
 			},
 			() => prefs
 		);
+		runner.play();
+		// After play: starting the runner stops the player, which would cancel the unlocking utterance.
 		unlockSpeech();
 		void checkVoice(ws.language, readAudioSettings(ws.settings).deviceVoice);
-		runner.play();
 	}
 
 	const playing = $derived(runner?.status === 'playing' || runner?.status === 'loading');

@@ -110,7 +110,8 @@ export function sayWith(session: Session, online: boolean, request: SayRequest):
 			speakText: request.text,
 			deviceVoice,
 			ai: session.aiVoice.on && online,
-			natural: session.naturalVoice.usable(request.lang),
+			// Before the server's answer is known the player may still try its natural voice.
+			natural: session.naturalVoice.usable(request.lang) || session.naturalVoice.mayTry(request.lang),
 			...(request.reading ? { reading: request.reading } : {})
 		},
 		request.lang

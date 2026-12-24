@@ -229,6 +229,19 @@ describe('ListenRunner', () => {
 		expect(r.heard).toBe(1);
 	});
 
+	it('ignores next and previous once done (a headset button)', async () => {
+		const f = fakeDeps({ 1: word(1), 2: word(2) });
+		const r = new ListenRunner([item(1), item(2)], f.deps, options());
+		r.play();
+		await settle();
+		expect(r.status).toBe('done');
+		r.previous();
+		r.next();
+		await settle();
+		expect(r.status).toBe('done');
+		expect(r.heard).toBe(2);
+	});
+
 	it('ignores play while already playing (a headset button)', async () => {
 		const f = fakeDeps({ 1: word(1) }, false);
 		const r = new ListenRunner([item(1)], f.deps, options());
