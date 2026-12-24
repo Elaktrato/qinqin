@@ -117,7 +117,10 @@ export async function runWrites(writes: readonly SetupWrite[], deps: SetupDeps):
 	return out;
 }
 
-/** The first declarable scheme of a language and its levels (Settings → What you already know offers the same first). */
+/**
+ * The first declarable scheme of a language (a word scheme before a character one) and its levels (Settings → What
+ * you already know offers the same first).
+ */
 export async function firstSchemeLevels(
 	language: string,
 	load: (scheme: Scheme) => Promise<SchemeLevels>,

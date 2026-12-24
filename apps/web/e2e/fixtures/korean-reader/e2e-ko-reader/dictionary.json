@@ -1,0 +1,7 @@
+{
+  "entries": [
+    {"written": "학교", "key": "krdict:73276", "kind": "word", "pos": ["noun"], "readings": [{"type": "pron", "value": "학꾜"}], "glosses": ["school"]},
+    {"written": "교", "key": "e2e:gyo", "kind": "word", "pos": ["noun"], "readings": [], "glosses": ["teaching (test only)"]},
+    {"written": "먹다", "key": "krdict:16935", "kind": "word", "pos": ["verb"], "readings": [{"type": "pron", "value": "먹따"}], "glosses": ["eat"]}
+  ]
+}

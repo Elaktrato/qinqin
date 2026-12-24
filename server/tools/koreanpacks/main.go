@@ -26,7 +26,7 @@
 //   - krdict-en and krdict-es: one meaning pack per language pair (format
 //     glosses-json), each sense's equivalent split into short meanings
 //     (meanings in words.go has the rule), corrected by overrides.tsv,
-//     then cleared of placeholder and repeated senses (senses.go);
+//     then cleared of placeholder, repeated and covered senses (senses.go);
 //
 //   - REPORT.md: the counts.
 //

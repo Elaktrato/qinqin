@@ -7,6 +7,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - Chinese characters take their everyday reading first only once the Chinese dictionary is imported again:
   reinstall CC-CEDICT under Packs (or run `qinqin seed`) after the update.
+- The pictures of the Korean Starter words come with the picture packs built into the image (`images-openmoji`,
+  `images-mulberry`), which a server installs on its first start and never refreshes by itself: on a server that was
+  running before the update, run `qinqin seed` (Docker: `docker compose exec qinqin qinqin seed`) so the Korean words
+  get their pictures.
 
 ## New
 
@@ -295,6 +299,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Testing Korean as a new learner: Setup's "I know some already", Settings → What you already know, the level check
+  and a study plan now start on a language's word levels, not on its characters (a Korean learner was offered only
+  the education Hanja); Korean has the South Korean flag instead of a globe; and pointing inside a Korean word in the Reader or the browser add-on looks up the whole word (교 of
+  학교에서 showed 교, 었 of 먹었습니다 nothing; now 학교 and 먹다). The Korean word levels' chip on cards, in search, in
+  the popup and on the word page is short ("Korean Beginner"), no longer the whole "Korean levels (Basic Korean
+  Dictionary, not TOPIK)", which still names the list in Settings and on the Sources page. From the next build of the
+  Korean meaning packs (`krdict-en`, `krdict-es`), a sense that only repeats meanings an earlier one gives is left out
+  (커피 showed "coffee" twice).
 - Testing Malay as a new learner: Setup no longer offers Chinese and Japanese "(no dictionary installed)" on a server
   where the administrator installed neither; Malay has the Malaysian flag; a pasted text starts a new chapter at
   "Bab 1", "Kapitel 1", "Глава 1", "Capítulo 1", "1 skyrius", "Poglavlje 1" and "제1장" too (the hint no longer shows

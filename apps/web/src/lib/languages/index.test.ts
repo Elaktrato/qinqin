@@ -51,6 +51,7 @@ describe('flagFor', () => {
 		expect(flagFor('es')).toBe('es');
 		expect(flagFor('de')).toBe('de');
 		expect(flagFor('ms')).toBe('my');
+		expect(flagFor('ko')).toBe('kr');
 	});
 
 	it('uses the primary subtag, case-insensitively', () => {

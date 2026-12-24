@@ -188,6 +188,6 @@ func meaningReport(id string, ms meaningStats, applied int) string {
 	fmt.Fprintf(&b, "- meanings left out (over 300 characters or a control character): %d; cut past the limits: %d\n", ms.dropped, ms.cut)
 	fmt.Fprintf(&b, "- words over 100 characters left out: %d\n", ms.longWord)
 	fmt.Fprintf(&b, "- overrides applied: %d\n", applied)
-	fmt.Fprintf(&b, "- senses left out, after the overrides: only the headword's romanization %d, only \"no equivalent expression\" %d, the same as an earlier sense %d\n\n", ms.romanized, ms.noEquivalent, ms.repeated)
+	fmt.Fprintf(&b, "- senses left out, after the overrides: only the headword's romanization %d, only \"no equivalent expression\" %d, the same as an earlier sense %d, only glosses an earlier sense gives %d\n\n", ms.romanized, ms.noEquivalent, ms.repeated, ms.covered)
 	return b.String()
 }

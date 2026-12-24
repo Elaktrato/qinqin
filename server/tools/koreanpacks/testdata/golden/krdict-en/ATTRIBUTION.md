@@ -5,5 +5,5 @@ The English equivalents of the Korean words' senses from the National Institute 
 - Licence: CC BY-SA 2.0 KR (see LICENSE)
 - Credit: National Institute of Korean Language (국립국어원), Basic Korean Dictionary (한국어기초사전, https://krdict.korean.go.kr); the full XML export of 2026-06-19 as mirrored at https://github.com/spellcheck-ko/korean-dict-nikl (commit 42c0d01)
 - Input: https://github.com/spellcheck-ko/korean-dict-nikl at commit 42c0d01889f34536e9cf94fe57f62bd2055b1bde (krdict export of 2026-06-19), every file checked against its SHA-256 in server/tools/koreanpacks/pin.json
-- 31 words with 103 senses
+- 31 words with 100 senses
 - Built by server/tools/koreanpacks (docs/wiki/Data-and-licences.md).
