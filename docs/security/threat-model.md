@@ -103,7 +103,7 @@ header and passed to the chosen AI provider, never parsed further and run throug
    speech engine talks over capped stdin/stdout frames only (`server/internal/speech/engine`). Both run as their own
    user (uid 10002) through a launcher, with no access to `/data` or the server's process; the speech engine reads its
    pack through descriptors the server hands it. Both share the container's network. The speech engine also hands
-   that text to espeak-ng (a C library, loaded at run time for the German and English Piper voices), and a Piper
+   that text to espeak-ng (a C library, loaded at run time for the Piper voices of German, English, Spanish, Portuguese and Russian), and a Piper
    voice's model and config come from a fetched pack (pinned by SHA-256; the config is parsed and capped by the Go
    server, `server/internal/speech/piper`, before any id reaches the engine).
 10. **Server ↔ AI providers as content.** A provider's answer is untrusted data, and the text that goes into a prompt

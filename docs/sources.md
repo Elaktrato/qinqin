@@ -2617,7 +2617,7 @@ and
   the image already through Tesseract. Alpine's packages install no licence files, so the texts are committed in
   `speech-engine/licences/alpine/` and copied to `/usr/share/licenses/qinqin-speech/` in the image, with
   `protoc --notices` as `alpine/protobuf-NOTICES.txt`. For the Piper voices: `espeak-ng` 1.52.0
-  (GPL-3.0-or-later, Jonathan Duddington, Reece H. Dunn and contributors; its phonemes for German and English, loaded
+  (GPL-3.0-or-later, Jonathan Duddington, Reece H. Dunn and contributors; its phonemes for the Piper languages, loaded
   by the sidecar at run time) with `pcaudiolib` 1.3 (GPL-3.0-or-later) and `alsa-lib` 1.2.16.1 (LGPL-2.1-or-later).
   The phoneme-to-id step (`server/internal/speech/piper/`) is qinqin's own Go, written from Piper's documented format
   and checked against piper-tts 1.9.2's output.
