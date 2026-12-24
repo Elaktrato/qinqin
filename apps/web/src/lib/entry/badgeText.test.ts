@@ -42,6 +42,7 @@ describe('shortScheme', () => {
 	it('gives a level pack with a long manifest name its short name, and keeps every other name', () => {
 		expect(shortScheme('Korean levels (Basic Korean Dictionary, not TOPIK)')).toBe('Korean');
 		expect(badgeScheme('Korean levels (Basic Korean Dictionary, not TOPIK) ')).toBe('Korean');
+		expect(shortScheme('Lithuanian levels, estimated (not official)')).toBe('Lithuanian');
 		expect(shortScheme('HSK 3.0 (words)')).toBe('HSK 3.0 (words)');
 		expect(shortScheme('OpenRussian levels (not official ТРКИ levels)')).toBe(
 			'OpenRussian levels (not official ТРКИ levels)'

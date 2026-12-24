@@ -309,6 +309,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- A Starter card's word shows its grammar mark beside it, as the normal card does, in the languages whose cards mark
+  it: a noun's gender (m, f, n) in Lithuanian, Russian, Portuguese and Spanish, a Russian verb's aspect.
+- Lithuanian lookups find far more words (#206): the negated verb forms (nežinau, nebuvo, nėra, nesijaučiu, nebegaliu),
+  the participles and gerunds in all their cases (žinantis, mirusių, žinodamas), the forms of prefixed and reflexive
+  verbs that had none (nuėjo, tikiuosi), and diminutives, feminines and verbal nouns as words of their own (berniukas,
+  aktorė, švietimas); šalti is a verb, Velykos is capitalised, and wrong or missing meanings of atsiprašau, berniukas,
+  anūkė, manyti, sveiki, aikštė, švarus, miltai, šokti, narys, ryšys, tirpti, kinietis and tik are fixed.
+- The Lithuanian word levels' chip on cards, in search and in the popup is short ("Lithuanian A1"), no longer cut off
+  as "Lithuanian levels, estimated (not official)", which still names the list in Settings and on the Sources page.
 - Search finds a word from its inflected forms, as the Reader does: `comí` finds comer, `valgiau` valgyti, `먹었어요`
   먹다 and `детей` ребёнок, listed before the words that only start the same way. Before, these found nothing or only
   look-alikes such as cómic.
