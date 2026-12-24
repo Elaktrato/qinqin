@@ -25,6 +25,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   medicine and 약 "about", not only 약 anger), and the Portuguese and Spanish ones name the word they mean where a
   spelling has several (*sumo* juice, not "highest"; *vale* "okay", not "voucher"; *de* the preposition, not the
   letter): 78 Portuguese and 136 Spanish words. Needs the new `ko-levels`, `pt-levels` and `es-levels` data.
+- **Business and work courses.** Three new specialised courses (A2–B1): **Business Chinese** (meetings, WeChat and
+  email, figures, negotiating, business dinners, trade fairs, the job interview), **German for work and daily life**
+  (applying, the work contract, emails, being ill, the Bürgeramt, renting, money and family paperwork; explained in
+  English and Croatian) and **Portuguese forms of address and paperwork** (tu, você and o senhor, letters, the NIF,
+  the SNS, residence papers, renting, the bank and bills; explained in English and German). The keigo course gains
+  two units: internal email and chat, and 報連相 with seating order (上座・下座). Reviewed by agents acting as native
+  teachers, not yet by a person.
 - **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
   each get a specialised travel course beside the base course: 12 units from the airport and tickets to the café,
   shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences
@@ -154,7 +161,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (N3); in German a night train to Vienna (A2), the Cologne carnival (B1) and a new start in Leipzig (B1); in Russian
   white nights in St Petersburg, Maslenitsa at grandma's and a summer at a newspaper in Kazan (B1); in Portuguese a week
   in the Azores (A2), a young fado singer in Alfama and a summer job in the Algarve (B1); in Spanish a trip through
-  Asturias (A2), the Fallas of Valencia and an Erasmus year in Salamanca (B1). Each chapter
+  Asturias (A2), the Fallas of Valencia and an Erasmus year in Salamanca (B1); in Lithuanian a day in Trakai (A2),
+  Christmas Eve (Kūčios) in a village and coming home to Vilnius (B1); in Malay a holiday in Melaka (A2), a Deepavali
+  open house and a new teacher in Sabah (B1); in Korean a trip to Busan (Beginner) and Seollal at grandma's
+  (Intermediate). Each chapter
   is checked against the level on its own and explains its few harder words; a story opens in the Reader with one
   chapter after another. Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now
