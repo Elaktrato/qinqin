@@ -337,7 +337,7 @@ func (s Service) gradedJobs(language, fp string, books []library.Book) ([]job, e
 				j.counted, j.tally, j.cand.Sampled = true, e.tally, e.sampled
 			}
 			j.count = func(ctx context.Context, _ func() bool) (Tally, bool, bool, error) {
-				tally, sampled, err := s.countText(ctx, language, t.Paragraphs, t.Names)
+				tally, sampled, err := s.countText(ctx, language, t.AllParagraphs(), t.Names)
 				if err == nil {
 					s.Memory.put(key, memEntry{fp: fp, tally: tally, sampled: sampled})
 				}

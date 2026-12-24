@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "graded/catalogue",
- "doc": "The answer of GET /api/library/graded (README, Catalogue), cut to six texts (a German and a Russian one: a word language's length counts words): each is the route's entry for that id, key for key. Go: server/internal/api/handlers_graded_test.go; web: apps/web/src/lib/features/reader/graded/catalogue.contract.test.ts.",
+ "doc": "The answer of GET /api/library/graded (README, Catalogue), cut to seven texts (a German and a Russian one: a word language's length counts words; and a Chinese story in chapters, its length and glosses all its chapters'): each is the route's entry for that id, key for key. Go: server/internal/api/handlers_graded_test.go; web: apps/web/src/lib/features/reader/graded/catalogue.contract.test.ts.",
  "answer": {
   "texts": [
    {
@@ -20,6 +20,59 @@
      "张文文"
     ],
     "glosses": [],
+    "humanReviewed": false
+   },
+   {
+    "id": "zh-hsk2-xian-trip",
+    "language": "zh",
+    "scheme": "hsk-words",
+    "level": 1,
+    "levelName": "HSK 2",
+    "levels": 4,
+    "kind": "story",
+    "title": "去西安旅游",
+    "length": 586,
+    "chapters": 5,
+    "names": [
+     "李华",
+     "王丽",
+     "西安",
+     "兵马俑",
+     "大雁塔",
+     "回民街"
+    ],
+    "glosses": [
+     {
+      "word": "司机",
+      "reading": "sījī",
+      "meaning": "driver"
+     },
+     {
+      "word": "羊肉",
+      "reading": "yángròu",
+      "meaning": "mutton, lamb"
+     },
+     {
+      "word": "照片",
+      "reading": "zhàopiàn",
+      "meaning": "photo"
+     },
+     {
+      "word": "拍",
+      "reading": "pāi",
+      "meaning": "to take (a photo)"
+     },
+     {
+      "word": "跪",
+      "reading": "guì",
+      "meaning": "to kneel"
+     },
+     {
+      "word": "伞",
+      "reading": "sǎn",
+      "meaning": "umbrella"
+     }
+    ],
     "humanReviewed": false
    },
    {

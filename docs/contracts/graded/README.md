@@ -26,7 +26,7 @@ the levels belong to), `levels` (the scheme's level names as its pack writes the
 | --- | --- |
 | `id` | `<language>-` then lowercase letters, digits and single hyphens, at most 40; unique in the file; stable (the book's `sourceId`) |
 | `level` | index into `levels` |
-| `kind` | `story`, `dialogue` or `info` |
+| `kind` | `story`, `dialogue` or `info` (a text with `chapters` is a `story`) |
 | `title` | 1–40 characters |
 | `paragraphs` | 1–80, each 1–600 characters, not padded; no control characters. Chinese and Japanese: **no ASCII letters or digits** (numbers are written in Han or kana numerals; a dialogue line is a paragraph in “…” or 「…」 without a speaker label). A **word language** (one written with spaces between words, `segmentation` `spaces` in the language profiles: German, Russian, Portuguese): **no digits** (numbers are written as words) and every letter in the language's script (`FitsScript`: Latin for German and Portuguese, Cyrillic for Russian); a dialogue line is a paragraph in „…“ or after a dash (—) |
 | `chapters` | instead of `paragraphs` and `glosses`, a **story in chapters**: 2–12 `{title, paragraphs, glosses}`; each `title` 1–40 characters, distinct in the story; each chapter's `paragraphs` and `glosses` follow the rules of a short text's (the text's own `paragraphs` and `glosses` are then empty or left out) |

@@ -212,6 +212,9 @@ func (f *File) checkText(t *Text) error {
 		return fmt.Errorf("title must be 1 to %d characters without control characters", maxTitleRunes)
 	}
 	if t.Story() {
+		if t.Kind != KindStory {
+			return fmt.Errorf("kind %q: only a story has chapters", t.Kind)
+		}
 		if len(t.Paragraphs) > 0 || len(t.Glosses) > 0 {
 			return errors.New("a story keeps its paragraphs and glosses in its chapters")
 		}

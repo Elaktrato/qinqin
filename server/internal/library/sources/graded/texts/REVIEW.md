@@ -200,7 +200,7 @@ Findings for others:
 
 ## Stories in chapters: Chinese, Japanese and German (2026-12-24)
 
-Nine longer stories, three a language, four or five chapters each, a step up from the short texts: travel, a festival
+Nine longer stories, three a language, five chapters each, a step up from the short texts: travel, a festival
 and a new start. Chinese: a trip to Xi'an (HSK 2), Spring Festival at grandma's in the south (HSK 3), a teahouse by
 West Lake (HSK 4). Japanese: a first trip to Kyoto (≈ N5), Obon in the hometown (≈ N4), a spring job at a ryokan in a
 Hokkaido hot-spring town (≈ N3). German: the night train to Vienna (≈ A2), the Cologne carnival (≈ B1), a new start in

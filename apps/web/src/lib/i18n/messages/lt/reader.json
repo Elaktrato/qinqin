@@ -299,7 +299,7 @@
 	"reader.graded.adding": "Pridedama…",
 	"reader.graded.allLevels": "Visi lygiai",
 	"reader.graded.chapters": "{count, plural, one {# skyrius} few {# skyriai} many {# skyriaus} other {# skyrių}}",
-	"reader.graded.intro": "Trumpi pasakojimai, dialogai ir tekstai, parašyti qinqin, po penkis kiekvienam lygiui. Kiekvienas neišeina už savo lygio žodžių ribų; keli aukštesnio lygio žodžiai išvardyti prie kiekvieno teksto.",
+	"reader.graded.intro": "Trumpi pasakojimai, dialogai ir tekstai, parašyti qinqin, po penkis kiekvienam lygiui, ir ilgesni pasakojimai skyriais. Kiekvienas neišeina už savo lygio žodžių ribų; keli aukštesnio lygio žodžiai išvardyti prie kiekvieno teksto.",
 	"reader.graded.kind.dialogue": "Dialogas",
 	"reader.graded.kind.info": "Informacija",
 	"reader.graded.kind.story": "Pasakojimas",

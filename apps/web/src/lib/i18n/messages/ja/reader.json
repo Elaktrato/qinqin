@@ -299,7 +299,7 @@
 	"reader.graded.adding": "追加中…",
 	"reader.graded.allLevels": "すべての級",
 	"reader.graded.chapters": "{count, plural, other {#章}}",
-	"reader.graded.intro": "qinqinのために書かれた短い物語・会話・文章で、級ごとに5編あります。どれもその級の語彙の範囲内で書かれており、級を超える少数の単語は文章ごとに示しています。",
+	"reader.graded.intro": "qinqinのために書かれた短い物語・会話・文章で、級ごとに5編あります。章に分かれた長めの物語もあります。どれもその級の語彙の範囲内で書かれており、級を超える少数の単語は文章ごとに示しています。",
 	"reader.graded.kind.dialogue": "会話",
 	"reader.graded.kind.info": "説明文",
 	"reader.graded.kind.story": "物語",

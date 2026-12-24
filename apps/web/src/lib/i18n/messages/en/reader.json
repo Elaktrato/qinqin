@@ -299,7 +299,7 @@
 	"reader.graded.adding": "Adding…",
 	"reader.graded.allLevels": "All levels",
 	"reader.graded.chapters": "{count, plural, one {# chapter} other {# chapters}}",
-	"reader.graded.intro": "Short stories, dialogues and texts written for qinqin, five for each level. Each one stays within its level's words; the few words above it are listed with each text.",
+	"reader.graded.intro": "Short stories, dialogues and texts written for qinqin, five for each level, and longer stories in chapters. Each one stays within its level's words; the few words above it are listed with each text.",
 	"reader.graded.kind.dialogue": "Dialogue",
 	"reader.graded.kind.info": "Information",
 	"reader.graded.kind.story": "Story",
