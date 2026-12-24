@@ -28,7 +28,8 @@ node scripts/build-exam-pack.mjs --pack plugins/data/zh-exam-hsk5   # also write
 - **Simplified characters.** The pack is written in simplified Chinese, as the HSK is. A learner whose workspace
   reads traditional gets each drawn exam converted when it starts.
 - **Level 5 words.** The language stays within HSK levels 1–5 of the app's word list (`hsk-words`, the 2025
-  syllabus); a higher word only where nothing simpler fits, and never as a tested word or a choice.
+  syllabus); a higher word only where nothing simpler fits, and never as a tested word or a choice. A plain compound
+  of listed words that the list happens to lack (而是, 变得, 慢慢) counts as in level.
 - **Exactly one right answer.** Read every choice into its gap or place. Cloze distractors are real words of the
   same kind that fail in this sentence (meaning, collocation or grammar), never non-words or loose phrases.
 - **Four choices** for `cloze` and `long-text` questions (the paper's `choices`). Wrong choices in long texts are

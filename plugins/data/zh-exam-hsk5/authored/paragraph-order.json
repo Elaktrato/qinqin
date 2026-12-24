@@ -3,7 +3,7 @@
 		"id": "hsk5-paragraph-order-0001",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["到的第一天晚上，我在外面一直玩到十一点，抬头一看，太阳还挂在天上，街上的人也一点儿不少。", "去年六月，我去欧洲北部的一个小城旅行。出发前，朋友提醒我那里夏天几乎没有黑夜，我却没有放在心上。", "回到旅馆，我关了灯躺下，可是窗户很大，外面的光一直照进来，房间里亮得像下午一样。我在床上躺了半天也睡不着，一直到三点多才睡着。", "贴上以后，房间一下子暗了下来，我终于睡了个好觉。后来我才知道，当地很多人夏天都会在窗户上贴这样的黑纸。", "第二天早上，我把这件事告诉了旅馆老板。她笑着从柜子里拿出几张厚厚的黑纸，帮我贴在了窗户上。"],
+		"bank": ["到的第一天晚上，我在外面一直玩到十一点，抬头一看，太阳还挂在天上，街上的人一点儿也不少。", "去年六月，我去欧洲北部的一个小城旅行。出发前，朋友提醒我那里夏天几乎没有黑夜，我却没有放在心上。", "回到旅馆，我关了灯躺下，可是窗户很大，外面的光一直照进来，房间里亮得像下午一样。我在床上躺了半天也睡不着，一直到三点多才睡着。", "贴上以后，房间一下子暗了下来，我终于睡了个好觉。后来我才知道，当地很多人夏天都会在窗户上贴这样的黑纸。", "第二天早上，我把这件事告诉了旅馆老板。她笑着从柜子里拿出几张厚厚的黑纸，帮我贴在了窗户上。"],
 		"questions": [
 			{"id": "hsk5-paragraph-order-0001-1", "answer": 1, "explanation": {"en": "It opens the story: the trip to a town in northern Europe, and the friend's warning that summer nights there are hardly dark."}},
 			{"id": "hsk5-paragraph-order-0001-2", "answer": 0, "explanation": {"en": "到的第一天晚上 follows the arrival: at eleven at night the sun is still in the sky."}},
