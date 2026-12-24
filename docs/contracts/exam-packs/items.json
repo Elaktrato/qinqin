@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "exam-packs/items",
- "note": "Items an exam pack may hold (valid: true) or that its checks refuse (valid: false), for a pack of the given level whose paper offers the given number of choices (absent: 4). Rules: README.md, Items and Question types. The Go importer (CheckItem after a strict decode) and the Node build (checkItem) must agree on every case.",
+ "note": "Items an exam pack may hold (valid: true) or that its checks refuse (valid: false), for a pack of the given level whose paper offers the given number of choices (absent: 4) and, with pinyin: true, writes pinyin over every word (README.md, Pinyin). Rules: README.md, Items and Question types. The Go importer (CheckItem and CheckPinyin after a strict decode) and the Node build (checkItem and checkPinyin) must agree on every case.",
  "cases": [
   {
    "name": "kanji-reading with a word",
@@ -2854,6 +2854,297 @@
       "answer": 2,
       "explanation": {
        "en": "After coming down they eat."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a short-text item on a pinyin paper: every word written {word|reading}",
+   "valid": true,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|tā}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a write-character question on a pinyin paper: the pinyin gap stays outside the groups",
+   "valid": true,
+   "level": "hsk2",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk2-write-character-0001",
+    "section": "writing",
+    "type": "write-character",
+    "stem": "{你|nǐ}{想|xiǎng}{喝|hē}（chá）{还是|háishi}{咖啡|kāfēi}？",
+    "accept": [
+     "茶"
+    ],
+    "explanation": {
+     "en": "茶 tea."
+    }
+   }
+  },
+  {
+   "name": "a pinyin paper's text with a Han character outside a group",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}今天{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|tā}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a pinyin paper's choice with a Han character outside a group",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|tā}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "在学校"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a pinyin group whose reading is not pinyin",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|他}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a pinyin group whose word is not Han characters",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{A|ēi}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a pinyin group with an empty reading",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a pinyin paper's stem with a brace outside a group",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": true,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|tā}{今天|jīntiān：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a {word|reading} group on a paper without pinyin",
+   "valid": false,
+   "level": "hsk1",
+   "choices": 3,
+   "pinyin": false,
+   "item": {
+    "id": "hsk1-short-text-0001",
+    "section": "reading",
+    "type": "short-text",
+    "passage": {
+     "texts": [
+      {
+       "text": "{我|wǒ}{今天|jīntiān}{不|bú}{去|qù}{学校|xuéxiào}。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk1-short-text-0001-1",
+      "stem": "{他|tā}{今天|jīntiān}：",
+      "choices": [
+       "{去|qù}{学校|xuéxiào}",
+       "{不|bú}{去|qù}{学校|xuéxiào}",
+       "{在|zài}{学校|xuéxiào}"
+      ],
+      "answer": 1,
+      "explanation": {
+       "en": "不去学校: not going to school."
       }
      }
     ]

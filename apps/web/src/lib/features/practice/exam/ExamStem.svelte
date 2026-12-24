@@ -1,6 +1,7 @@
 <script lang="ts">
 	// A question's stem or a line of a text in the study font: underlined parts, the blanks of a sentence-order
-	// question (the starred one stands out) and a text's numbered blanks drawn as the paper does (stem.ts).
+	// question (the starred one stands out), a text's numbered blanks drawn as the paper does, and the pinyin over
+	// each word of a low HSK paper (stem.ts).
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { stemPieces } from './stem';
 
@@ -13,7 +14,12 @@
 		{#if p.kind === 'underline'}<u>
 				<span class="visually-hidden" lang={getLanguage()}>
 					{t('practice.exam.run.underlined')}
-				</span>{p.text}<span class="visually-hidden" lang={getLanguage()}>
+				</span>{#each stemPieces(p.text) as q, k (k)}{#if q.kind === 'ruby'}<ruby>
+							{q.text}<rt>{q.reading}</rt>
+						</ruby>{:else if q.kind === 'text'}{q.text}{/if}{/each}<span
+					class="visually-hidden"
+					lang={getLanguage()}
+				>
 					{t('practice.exam.run.underlinedEnd')}
 				</span>
 			</u>{:else if p.kind === 'blank'}<span class="blank" class:star={p.star}>
@@ -24,7 +30,7 @@
 				<span class="visually-hidden" lang={getLanguage()}>
 					{t('practice.exam.run.blankN', { n: p.n })}
 				</span><span aria-hidden="true">{p.n}</span>
-			</span>{:else}{p.text}{/if}
+			</span>{:else if p.kind === 'ruby'}<ruby>{p.text}<rt>{p.reading}</rt></ruby>{:else}{p.text}{/if}
 	{/each}
 {/snippet}
 
@@ -49,6 +55,11 @@
 	}
 	.m {
 		font-size: var(--font-size-m);
+	}
+	rt {
+		font-family: var(--font-ui);
+		font-size: 0.5em;
+		color: var(--text-secondary);
 	}
 	u {
 		text-decoration-thickness: 2px;

@@ -429,7 +429,7 @@
 												class:wrong={i === m.chosen && i !== m.q.answer}
 											>
 												<span class="n">{mark(i)}</span>
-												<span class="c">{c}</span>
+												<span class="c"><ExamStem text={c} {lang} size="inline" /></span>
 												{#if i === m.q.answer}<Tag>
 														{t('practice.exam.report.answer')}
 													</Tag>{:else if i === m.chosen}<Tag>

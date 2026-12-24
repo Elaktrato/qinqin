@@ -289,7 +289,7 @@ Spanish dictionary (`es-words`).
 ## Practice exams (Japanese and Chinese)
 
 **Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
-the workspace's language (bundled: JLPT N1, `ja-exam-n1`; HSK 3 and 4, `zh-exam-hsk3` and `zh-exam-hsk4`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading, 110 minutes),
+the workspace's language (bundled: JLPT N1, `ja-exam-n1`; HSK 1 to 4, `zh-exam-hsk1` to `zh-exam-hsk4`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading, 110 minutes),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -311,7 +311,8 @@ For Chinese, the exams follow the new HSK (in force from July 2026, the levels o
 **full exam** has reading (matching replies, words for the gaps, short and mid-length texts, three choices each) and
 writing (the character for the pinyin in brackets, typed), 40 minutes at HSK 3. HSK 4 is reading only (its writing
 is free writing): words for the gaps, short and mid-length texts with four choices, and sentences to put into the
-numbered gaps of a text, 30 minutes. In the matching parts the options stand beside the questions and each is used
+numbered gaps of a text, 30 minutes. HSK 1 (15 minutes) and HSK 2 (25 minutes, with characters from pinyin) print
+the pinyin over every word, as the papers do. In the matching parts the options stand beside the questions and each is used
 once at most. There is no listening and no free writing. The pack is
 written in simplified characters; a workspace that reads traditional sees each exam converted, and a typed character
 counts in either script. The **report** scores each section taken out of 100 and estimates a pass at 60% of their

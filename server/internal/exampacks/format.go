@@ -1,5 +1,5 @@
 // Package exampacks stores exam packs (#659): a collection of practice-exam questions for one level of one
-// language (ja-exam-n1: JLPT N1, zh-exam-hsk3 and zh-exam-hsk4: HSK 3 and 4), each tagged with its section, question type and the word or grammar lesson it
+// language (ja-exam-n1: JLPT N1, zh-exam-hsk1 to zh-exam-hsk4: HSK 1 to 4), each tagged with its section, question type and the word or grammar lesson it
 // tests, and the paper the level's exam follows (minutes, items per question type). The pack's exam.json is stored
 // as imported, like a deck pack; an exam is drawn from it when one is started. A reading text and its questions are
 // one item, so they are always drawn together. Format: docs/contracts/exam-packs/README.md.
@@ -224,6 +224,7 @@ type PaperType struct {
 type Paper struct {
 	Scoring      *string     `json:"scoring,omitempty"`
 	Choices      *int        `json:"choices,omitempty"`
+	Pinyin       *bool       `json:"pinyin,omitempty"`
 	Minutes      int         `json:"minutes"`
 	ShortMinutes int         `json:"shortMinutes"`
 	Types        []PaperType `json:"types"`
@@ -287,6 +288,9 @@ func (f *File) check() error {
 		if err := CheckItem(*it, f.Level, f.Paper.ChoicesOf()); err != nil {
 			return fmt.Errorf("item %d (%s): %w", i+1, it.ID, err)
 		}
+		if err := CheckPinyin(*it, f.Paper.PinyinOf()); err != nil {
+			return fmt.Errorf("item %d (%s): %w", i+1, it.ID, err)
+		}
 		for _, id := range append([]string{it.ID}, questionIDs(*it)...) {
 			if seen[id] {
 				return fmt.Errorf("id %s twice", id)
@@ -336,6 +340,9 @@ func (p Paper) check(language string) error {
 	}
 	if c := p.ChoicesOf(); c != 3 && c != 4 {
 		return fmt.Errorf("choices %d, want 3 or 4", c)
+	}
+	if p.PinyinOf() && p.ScoringOf() != ScoringHSK {
+		return errors.New("pinyin belongs to an hsk paper")
 	}
 	if len(p.Types) == 0 {
 		return errors.New("no question types")
