@@ -288,6 +288,7 @@
 	"reader.feeds.yours": "Tus feeds",
 	"reader.graded.adding": "Añadiendo…",
 	"reader.graded.allLevels": "Todos los niveles",
+	"reader.graded.chapters": "{count, plural, one {# capítulo} many {# de capítulos} other {# capítulos}}",
 	"reader.graded.intro": "Cuentos, diálogos y textos escritos para qinqin, cinco por nivel. Cada uno se ciñe al vocabulario de su nivel; las pocas palabras que lo superan aparecen junto a cada texto.",
 	"reader.graded.kind.dialogue": "Diálogo",
 	"reader.graded.kind.info": "Información",

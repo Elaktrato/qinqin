@@ -6896,6 +6896,9 @@
 					"length": {
 						"type": "number"
 					},
+					"chapters": {
+						"type": "number"
+					},
 					"names": {
 						"items": {
 							"type": "string"
@@ -6922,6 +6925,7 @@
 					"kind",
 					"title",
 					"length",
+					"chapters",
 					"names",
 					"glosses",
 					"humanReviewed"

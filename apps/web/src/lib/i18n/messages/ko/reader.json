@@ -298,6 +298,7 @@
 	"reader.feeds.yours": "내 피드",
 	"reader.graded.adding": "추가하는 중…",
 	"reader.graded.allLevels": "모든 급",
+	"reader.graded.chapters": "{count, plural, other {#장}}",
 	"reader.graded.intro": "qinqin을 위해 쓴 짧은 이야기, 대화, 글을 급마다 다섯 편씩 준비했어요. 각 글은 해당 급의 단어 안에서 쓰였고, 급을 넘는 몇몇 단어는 글마다 따로 정리되어 있어요.",
 	"reader.graded.kind.dialogue": "대화",
 	"reader.graded.kind.info": "정보",

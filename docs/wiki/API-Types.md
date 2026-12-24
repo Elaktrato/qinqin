@@ -2828,6 +2828,7 @@ interface GradedEntry {
 	kind: string;
 	title: string;
 	length: number;
+	chapters: number;
 	names: string[];
 	glosses: Gloss[];
 	humanReviewed: boolean;

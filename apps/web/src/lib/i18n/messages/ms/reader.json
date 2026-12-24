@@ -298,6 +298,7 @@
 	"reader.feeds.yours": "Suapan anda",
 	"reader.graded.adding": "Menambah…",
 	"reader.graded.allLevels": "Semua tahap",
+	"reader.graded.chapters": "{count, plural, other {# bab}}",
 	"reader.graded.intro": "Cerita pendek, dialog dan teks yang ditulis untuk qinqin, lima bagi setiap tahap. Setiap satu kekal dalam perkataan tahapnya; beberapa perkataan di atas tahap itu disenaraikan bersama setiap teks.",
 	"reader.graded.kind.dialogue": "Dialog",
 	"reader.graded.kind.info": "Maklumat",

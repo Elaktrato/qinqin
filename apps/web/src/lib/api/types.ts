@@ -611,6 +611,8 @@ export interface GradedText {
 	kind: 'story' | 'dialogue' | 'info';
 	title: string;
 	length: number;
+	/** 1 for a short text, more for a story in chapters. */
+	chapters: number;
 	names: string[];
 	glosses: GradedGloss[];
 	humanReviewed: boolean;

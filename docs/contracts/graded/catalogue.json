@@ -14,6 +14,7 @@
     "kind": "dialogue",
     "title": "新朋友",
     "length": 82,
+    "chapters": 1,
     "names": [
      "王明",
      "张文文"
@@ -31,6 +32,7 @@
     "kind": "dialogue",
     "title": "在宾馆",
     "length": 207,
+    "chapters": 1,
     "names": [
      "李文",
      "李先生",
@@ -65,6 +67,7 @@
     "kind": "dialogue",
     "title": "パン屋で",
     "length": 183,
+    "chapters": 1,
     "names": [],
     "glosses": [
      {
@@ -90,6 +93,7 @@
     "kind": "dialogue",
     "title": "パーティーにさそう",
     "length": 239,
+    "chapters": 1,
     "names": [
      "山田"
     ],
@@ -117,6 +121,7 @@
     "kind": "story",
     "title": "Die neue Wohnung",
     "length": 71,
+    "chapters": 1,
     "names": [
      "Anna",
      "Lena"
@@ -140,6 +145,7 @@
     "kind": "dialogue",
     "title": "Привет!",
     "length": 62,
+    "chapters": 1,
     "names": [
      "Анна",
      "Иван",
