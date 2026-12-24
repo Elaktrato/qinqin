@@ -1,8 +1,8 @@
 package api
 
 import (
-	"context"
 	"errors"
+	"log"
 	"net/http"
 	"slices"
 	"strconv"
@@ -47,7 +47,7 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err == nil {
-		hits, err = s.withFormHits(r.Context(), store, q, hits)
+		hits = s.withFormHits(r, store, q, hits)
 	}
 	if err != nil {
 		writeInternal(w, r, err)
@@ -101,16 +101,20 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 // lookup's order and with Source lexicon.SourceForm: after the leading hits
 // written exactly as typed and those #835 already put there (lemmasFirst),
 // before every other hit (a prefix match such as cómic for comí, or the word
-// itself found as a prefix: geh finds gehen first), within the search's
+// itself found as a prefix: habla moves hablar up), within the search's
 // limit. Only an inflection counts (lookup.Inflected): a word the lookup
 // reaches only by another spelling or accents, a clitic's pronoun, a
 // contraction's part (al → a, el) and an entry that only points at another
 // word (lexicon.VariantOnly, which keeps its own place among the hits) are
-// left out; a verb with an attached pronoun counts (comerlo → comer). A character search, one narrowed to a
-// level list, a query with a space, a language with a code pack (Chinese,
-// Japanese: their readings rank in the search itself) and a query the lookup
-// matches only in part or as written keep their hits.
-func (s *dictAPI) withFormHits(ctx context.Context, store lexicon.Store, q lexicon.SearchQuery, hits []lexicon.SearchHit) ([]lexicon.SearchHit, error) {
+// left out; a verb with an attached pronoun counts (comerlo → comer). A
+// character search, one narrowed to a level list, a query with a space, a
+// language with a code pack (Chinese, Japanese: their readings rank in the
+// search itself) and a query the lookup matches only in part or as written
+// keep their hits. The lookup spends a token of the client's "lookup"
+// bucket, as GET /api/lookup does; with none left, or when the lookup
+// fails, the search answers its own hits.
+func (s *dictAPI) withFormHits(r *http.Request, store lexicon.Store, q lexicon.SearchQuery, hits []lexicon.SearchHit) []lexicon.SearchHit {
+	ctx := r.Context()
 	language := strings.ToLower(q.Lang)
 	text := strings.TrimSpace(q.Text)
 	if lang.ProfileOf(language).Folds(lang.FoldHangul) {
@@ -124,15 +128,19 @@ func (s *dictAPI) withFormHits(ctx context.Context, store lexicon.Store, q lexic
 	}
 	if q.Kind == "character" || q.SchemeID != "" || n == 0 || n > maxLookupRunes || head >= limit ||
 		strings.ContainsFunc(text, unicode.IsSpace) || lang.Registered(language) || !segmentable(language) {
-		return hits, nil
+		return hits
 	}
 	var kinds []string
 	if q.Kind != "" {
 		kinds = []string{q.Kind}
 	}
+	if ok, _ := s.authLimiter("lookup").Allow(clientKeyString(s.clientIP(r))); !ok {
+		return hits
+	}
 	found, err := s.lookupService().Lookup(ctx, language, text, 0, kinds)
 	if err != nil {
-		return nil, err
+		log.Printf("search forms %s: %v", language, err)
+		return hits
 	}
 	var ids []int64
 	for _, f := range found {
@@ -142,15 +150,16 @@ func (s *dictAPI) withFormHits(ctx context.Context, store lexicon.Store, q lexic
 		}
 	}
 	if len(ids) == 0 {
-		return hits, nil
+		return hits
 	}
 	entries, err := store.GetMany(ctx, ids)
 	if err != nil {
-		return nil, err
+		log.Printf("search forms %s: %v", language, err)
+		return hits
 	}
 	entries = slices.DeleteFunc(entries, lexicon.VariantOnly)
 	if len(entries) == 0 {
-		return hits, nil
+		return hits
 	}
 	out := make([]lexicon.SearchHit, 0, len(hits)+len(entries))
 	out = append(out, hits[:head]...)
@@ -162,7 +171,7 @@ func (s *dictAPI) withFormHits(ctx context.Context, store lexicon.Store, q lexic
 			out = append(out, h)
 		}
 	}
-	return out[:min(len(out), limit)], nil
+	return out[:min(len(out), limit)]
 }
 
 // writtenAs reports whether a search hit is an entry written exactly as
