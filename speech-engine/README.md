@@ -44,7 +44,8 @@ qinqin-speech --version   # the hello answer as one JSON line, e.g.
 ```
 
 `ortVersion` is `null` when ONNX Runtime cannot be loaded; the server then hides the natural voice. `espeak` is `null`
-when espeak-ng cannot be loaded; the server then hides the Piper languages (German, English).
+when espeak-ng cannot be loaded; the server then hides the Piper languages (German, English, Spanish, Portuguese,
+Russian).
 
 ## Build
 

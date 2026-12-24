@@ -34,8 +34,8 @@ embedded in the binary, with an Android app and a browser add-on.
   you can answer out loud, using your own key for the provider you choose (Anthropic, OpenAI, Gemini, DeepSeek, Mistral,
   xAI, Groq, OpenRouter or a custom endpoint) or one your administrator provides with a monthly budget, and photo import
   read offline (Tesseract) or by AI.
-- **Speaking and sound**: a natural voice the server runs itself (Kokoro, for Japanese and Chinese), recorded audio,
-  pitch accent, and a check whether your spoken take was understood.
+- **Speaking and sound**: a natural voice the server runs itself (Kokoro for Japanese and Chinese, Piper for German,
+  English, Spanish, Portuguese and Russian), recorded audio, pitch accent, and a check whether your spoken take was understood.
 - **Progress**: an activity heatmap, daily goals, an exam target with a study plan, recall by card type, words known
   over time, a weekly summary with a coach for next week, a character mastery map and a full list of achievements.
 - **Together**: friends and profiles, groups with a weekly board, challenges, shared decks, books, journals and

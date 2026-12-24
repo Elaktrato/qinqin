@@ -152,7 +152,7 @@ Rules behind it:
 
 **Offer the natural voice** switches it on or off for everyone (on by default once a pack and the engine are there). The page shows each language (installed or not, engine present or missing, running or idle), the engine found (its protocol, ONNX Runtime, jpreprocess and espeak-ng versions; without espeak-ng the Piper voices (German, English, Spanish, Portuguese, Russian) show "engine unusable") or why there is none, whether `QINQIN_SECRET` is usable (the clip cache's keys come from it; without it the voice is off), and the clip cache's size with **Empty cache**.
 
-- **Memory:** each Kokoro language uses about 400 MB while it is loaded, each Piper voice about 160 MB (two German voices run side by side); it unloads after 10 minutes without use (`QINQIN_SPEECH_IDLE`).
+- **Memory:** each Kokoro language uses about 400 MB while it is loaded, each Piper voice about 160 MB (two German or two Russian voices run side by side); it unloads after 10 minutes without use (`QINQIN_SPEECH_IDLE`).
 - **CPU:** a new word takes about a second of CPU; after that it comes from the cache. One word is made at a time per language, each learner has one request in flight, at most 16 wait (15 seconds each), and each learner may make 120 new clips and 1,200 requests an hour.
 - **Clip cache:** shared by everyone, up to 500 MB by default (`QINQIN_SPEECH_CACHE_MB`), least recently played first out. It holds no text and no account, and is not backed up.
 - Learners choose the voice (Female, Male, Device voice only) in Settings → Sound and speaking ([Settings tour](Settings-tour#sound-and-speaking)). The natural voice needs the connection to the server: offline the device voice speaks.

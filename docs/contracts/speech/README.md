@@ -161,8 +161,9 @@ is read, capped and logged only as a line count and error codes.
 
 ## Packs and fetching (`fetch.json`, `manifest.json`)
 
-`kokoro-ja` and `kokoro-zh` (format `kokoro-onnx-1`) and the Piper voices `piper-de-kerstin`, `piper-de-thorsten`
-and `piper-en-cori` (format `piper-onnx-1`, one pack per voice) are packs of type `speech` that build no data package (clients
+`kokoro-ja` and `kokoro-zh` (format `kokoro-onnx-1`) and the Piper voices `piper-de-kerstin`, `piper-de-thorsten`,
+`piper-en-cori`, `piper-es-davefx`, `piper-pt-tugao`, `piper-ru-denis` and `piper-ru-natasha` (format `piper-onnx-1`,
+one pack per voice) are packs of type `speech` that build no data package (clients
 download nothing). They are not uploadable: an administrator installs them from Server admin → Packs → **Available to
 install**, which makes the server fetch every file from a pinned recipe embedded in the binary (HTTPS URL at a commit
 or tag, exact size, SHA-256; archive members likewise), or with `qinqin packs fetch <id> --out <dir>` followed by
