@@ -294,10 +294,15 @@ func TestBundledChineseHSK5And6Import(t *testing.T) {
 				}
 			}
 		}
+		hasCloze := false
 		for _, pt := range paper.Types {
+			hasCloze = hasCloze || pt.Type == "cloze"
 			if count[pt.Type] < pt.Items {
 				t.Errorf("%s %s: %d items, a full exam draws %d", level, pt.Type, count[pt.Type], pt.Items)
 			}
+		}
+		if !hasCloze {
+			t.Errorf("%s: the paper has no cloze texts", level)
 		}
 	}
 }

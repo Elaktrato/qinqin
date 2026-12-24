@@ -45,14 +45,14 @@
 		"id": "hsk6-passage-sentences-0004",
 		"section": "reading",
 		"type": "passage-sentences",
-		"passage": {"texts": [{"text": "十年前，在路边打车常常要靠运气：下雨天在路边站了半天，也不一定能等到一辆空车。网约车出现以后，情况发生了很大的变化。乘客在手机上输入目的地，[1]，还能看到车辆的位置和大概的价格。\n对司机来说，网约车同样带来了方便。过去，出租车司机开着空车满街找乘客，[2]。现在，系统会把附近的订单直接发给司机，空车跑的路少了，收入也稳定了。\n不过，网约车也让一些人感到不便。[3]。他们中有的人不会用手机叫车，只能站在路边招手，可是路过的车大多已经被别人在网上叫走了。\n为了解决这个问题，一些城市想了不少办法。有的在医院、车站门口安装了“一键叫车”的机器，[4]；有的网约车平台推出了“老年人模式”，字更大，步骤更少；[5]，家人在自己的手机上就能替老人叫车。\n可见，在技术进步的同时，不能把任何一部分人落在后面。"}]},
-		"bank": ["乘客也可以在车上直接用现金付款", "还有的平台增加了“替家人叫车”的功能", "老人不用手机也能叫到车", "既浪费时间，又浪费油钱", "受影响最大的是不习惯用手机的老年人", "不但不用再站在路边苦等"],
+		"passage": {"texts": [{"text": "今天，红绿灯在城市里到处都能看到，可是很少有人知道，[1]。一百五十多年前，英国伦敦的街道上挤满了马车，行人过马路非常危险。一位铁路工程师想到，火车站用不同颜色的信号灯指挥火车，[2]？\n于是，1868年，世界上第一个交通信号灯出现在伦敦的一个路口。它只有红、绿两种颜色，靠燃烧一种气体发光，需要警察站在旁边用手操作。可惜的是，[3]，站在旁边的警察因此受了伤，这个灯很快就被拆掉了。\n几十年以后，电灯开始普及，[4]。可是人们发现，只有红、绿两种颜色还不够：灯一下子从绿变红，司机常常来不及停车。[5]，提醒司机灯马上就要变了。\n从那以后，“红灯停，绿灯行，黄灯亮了等一等”的规则慢慢传遍了全世界。"}]},
+		"bank": ["红绿灯的颜色也变得越来越多", "于是，有人在红灯和绿灯中间加了一个黄灯", "红绿灯也开始用电，不再靠燃烧气体发光了", "那么街道上为什么不能也用这个办法呢", "没过多久，灯里的气体就发生了爆炸", "它的历史比汽车还要长"],
 		"questions": [
-			{"id": "hsk6-passage-sentences-0004-1", "answer": 5, "explanation": {"en": "[1] 不但不用再站在路边苦等 pairs with the following 还能看到……."}},
-			{"id": "hsk6-passage-sentences-0004-2", "answer": 3, "explanation": {"en": "[2] 既浪费时间，又浪费油钱 is what driving around empty 满街找乘客 costs."}},
-			{"id": "hsk6-passage-sentences-0004-3", "answer": 4, "explanation": {"en": "[3] 受影响最大的是……老年人 names the group that 他们 refers to in the next sentence."}},
-			{"id": "hsk6-passage-sentences-0004-4", "answer": 2, "explanation": {"en": "[4] 老人不用手机也能叫到车 says what the 一键叫车 machine is for."}},
-			{"id": "hsk6-passage-sentences-0004-5", "answer": 1, "explanation": {"en": "[5] 还有的平台 continues the series 有的……有的……, and 替家人叫车 is explained by 家人……替老人叫车."}}
+			{"id": "hsk6-passage-sentences-0004-1", "answer": 5, "explanation": {"en": "[1] 它的历史比汽车还要长 is what 很少有人知道 introduces, and the next sentence (1868, streets full of 马车, no cars yet) bears it out."}},
+			{"id": "hsk6-passage-sentences-0004-2", "answer": 3, "explanation": {"en": "[2] 那么街道上为什么不能也用这个办法呢 is the engineer's idea: borrowing the train signal for streets; the blank ends in a question mark."}},
+			{"id": "hsk6-passage-sentences-0004-3", "answer": 4, "explanation": {"en": "[3] 气体……发生了爆炸 is the 可惜 event that injured the policeman and got the light taken down."}},
+			{"id": "hsk6-passage-sentences-0004-4", "answer": 2, "explanation": {"en": "[4] 红绿灯也开始用电 follows 电灯开始普及 and picks up 燃烧一种气体; the colour sentence fails, as the next sentence says there were still only red and green."}},
+			{"id": "hsk6-passage-sentences-0004-5", "answer": 1, "explanation": {"en": "[5] 加了一个黄灯 solves the problem of the sudden green-to-red change, and 提醒司机灯马上就要变了 says what the yellow light is for."}}
 		]
 	},
 	{
@@ -129,14 +129,14 @@
 		"id": "hsk6-passage-sentences-0010",
 		"section": "reading",
 		"type": "passage-sentences",
-		"passage": {"texts": [{"text": "在城南的老街上，有一家开了八十多年的点心店。店里的月饼和各种小点心，[1]。可是这几年，来买点心的大多是老顾客，年轻人很少进门。店里的生意一年不如一年，[2]。\n三年前，老板的女儿小冯开始管理这家店。她发现，问题不在点心的味道，[3]：包装还是几十年前的老样子，买东西只能到店里来，很多年轻人根本不知道有这家店。\n于是，小冯做了几件事。她请人重新设计了包装，[4]；她在网上开了店，让外地的顾客也能买到；她还根据年轻人的口味，推出了几种低糖的新点心。\n不过，有一样东西她坚决不改，那就是做点心的老方法。[5]，每一块点心都还是按照爷爷那一代人的标准，用手一个一个做出来的。\n现在，店门口又排起了长队，排队的人里，年轻人占了一大半。"}]},
-		"bank": ["原料还是那几样，步骤一步也不少", "是附近好几代人共同的记忆", "老员工也一个接一个地离开了", "既保留了传统的图案，又显得年轻、时尚", "所以老顾客都不愿意再来了", "而在于它和年轻人之间的距离"],
+		"passage": {"texts": [{"text": "每到重要比赛前，不少长跑运动员都会离开城市，到海拔两千米左右的高原上去训练。[1]？\n原来，高原上的空气没有平地上那么多，人每吸一口气，得到的氧气都比在平地上少。刚到高原时，运动员跑不了多远就会感到呼吸困难，[2]。不过，人的身体很会适应环境。在高原上住上几个星期，[3]，把更多的氧气送到肌肉里去。\n等运动员回到平地，这种变化还能保持一段时间。[4]，跑起来自然会觉得比以前轻松，成绩也往往会有所提高。\n可是，高原训练也不是越久越好、越高越好。[5]，训练的强度不得不降低，效果反而不好。因此，现在很多运动员采用一种新办法：住在高处，练在低处。这样既能让身体适应缺少氧气的环境，又不影响训练的质量。"}]},
+		"bank": ["如果地方太高，或者在高原上待得太久，身体会一直处于疲劳状态", "平地上的条件明明更好，他们为什么还要去那里辛苦训练呢", "原来轻轻松松就能完成的训练，这时也变得非常困难", "身体运送氧气的能力增强了，平地上的氧气又很充足", "因此，在高原上长大的人都适合练长跑", "血液运送氧气的能力就会慢慢变强"],
 		"questions": [
-			{"id": "hsk6-passage-sentences-0010-1", "answer": 1, "explanation": {"en": "[1] 是附近好几代人共同的记忆 is the predicate of 店里的月饼和各种小点心."}},
-			{"id": "hsk6-passage-sentences-0010-2", "answer": 2, "explanation": {"en": "[2] 老员工也一个接一个地离开了 adds to 生意一年不如一年."}},
-			{"id": "hsk6-passage-sentences-0010-3", "answer": 5, "explanation": {"en": "[3] 而在于 pairs with 不在点心的味道, and the colon lists that distance."}},
-			{"id": "hsk6-passage-sentences-0010-4", "answer": 3, "explanation": {"en": "[4] 既保留了传统的图案…… describes the new 包装."}},
-			{"id": "hsk6-passage-sentences-0010-5", "answer": 0, "explanation": {"en": "[5] 原料还是那几样，步骤一步也不少 shows 老方法 kept unchanged, before 每一块点心都还是按照……标准."}}
+			{"id": "hsk6-passage-sentences-0010-1", "answer": 1, "explanation": {"en": "[1] 他们为什么要去那里辛苦训练呢 asks the question the blank's question mark needs, and 原来 answers it."}},
+			{"id": "hsk6-passage-sentences-0010-2", "answer": 2, "explanation": {"en": "[2] 原来轻轻松松就能完成的训练……非常困难 goes on from 呼吸困难 on arrival."}},
+			{"id": "hsk6-passage-sentences-0010-3", "answer": 5, "explanation": {"en": "[3] 血液运送氧气的能力就会慢慢变强 is the adaptation after weeks, and 把更多的氧气送到肌肉里去 continues it."}},
+			{"id": "hsk6-passage-sentences-0010-4", "answer": 3, "explanation": {"en": "[4] 运送氧气的能力增强了，平地上的氧气又很充足 is why running back on the plain 自然 feels easier."}},
+			{"id": "hsk6-passage-sentences-0010-5", "answer": 0, "explanation": {"en": "[5] 太高……太久……一直处于疲劳状态 explains 不是越久越好、越高越好 and why 训练的强度不得不降低."}}
 		]
 	},
 	{
@@ -269,14 +269,14 @@
 		"id": "hsk6-passage-sentences-0020",
 		"section": "reading",
 		"type": "passage-sentences",
-		"passage": {"texts": [{"text": "夏天的夜晚，在农村的草地上，常常能看到一闪一闪的萤火虫。可是在城市附近，[1]。研究人员认为，除了环境污染等原因以外，夜里过亮的灯光也是一个重要的原因。\n萤火虫发光，并不只是为了好看。[2]。不同种类的萤火虫，发光的颜色、快慢都不一样，它们就靠这些“暗号”认出同类，找到另一半。可是，在路灯、广告牌的强光下，[3]，就像在一个很吵的房间里听不清别人说话一样。找不到另一半，自然也就没有下一代了。\n受灯光影响的并不只是萤火虫。[4]，被城市的灯光吸引过来以后，会在楼房之间找不到方向，有的甚至撞到玻璃上死去。\n为此，一些城市开始想办法减少不必要的灯光。比如，深夜关掉部分广告牌的灯，把路灯改成只往下照，[5]。这样做不但保护了动物，还能节约不少电。"}]},
-		"bank": ["比如，很多习惯在夜里长途飞行的鸟", "萤火虫发出的光就很难被同伴看到", "很多萤火虫喜欢生活在干净的水边", "尽量不让光照到天上和草地里", "其实，它们是在用光跟同伴“说话”", "这种小虫子已经越来越少见了"],
+		"passage": {"texts": [{"text": "你有没有过这样的经历：早上在路上听到一首歌，[1]，甚至晚上躺在床上，脑子里还在不停地播放。心理学家把这种现象叫作“耳朵里的虫子”。调查发现，[2]，只是有的人几分钟就过去了，有的人却要持续好几天。\n什么样的歌最容易“钻”进耳朵里呢？研究人员发现，这些歌往往节奏比较快，曲子简单，而且有一些不断重复的部分。[3]，大脑处理起来非常轻松，于是就会自动地一遍又一遍地播放。\n有意思的是，大脑播放的往往不是整首歌，[4]。有人认为，这正是大脑停不下来的原因：一件事没有做完，人就容易一直想着它。\n那么，怎样才能把这只“虫子”赶走呢？[5]，比如认真地做几道数学题，或者读一读需要动脑子的书。也有人建议，干脆把这首歌完完整整地听一遍，让大脑觉得这件事已经结束了。"}]},
+		"bank": ["而只是其中反复出现的那一小段", "这样的曲子好学又好记", "因此，越复杂的歌越容易让人记住", "专家认为，最好的办法是找一件需要集中注意力的事情来做", "几乎每个人都遇到过这种情况", "之后一整天它都在脑子里转来转去"],
 		"questions": [
-			{"id": "hsk6-passage-sentences-0020-1", "answer": 5, "explanation": {"en": "可是在城市附近 contrasts with the countryside, and 这种小虫子 refers to the 萤火虫."}},
-			{"id": "hsk6-passage-sentences-0020-2", "answer": 4, "explanation": {"en": "并不只是为了好看 is followed by 其实 and the real reason, which 这些“暗号” then picks up."}},
-			{"id": "hsk6-passage-sentences-0020-3", "answer": 1, "explanation": {"en": "Under 路灯、广告牌 the flashes are drowned out, as in 听不清别人说话 in a noisy room."}},
-			{"id": "hsk6-passage-sentences-0020-4", "answer": 0, "explanation": {"en": "受灯光影响的并不只是萤火虫 is followed by another example (比如), whose subject the next clause 被城市的灯光吸引过来 needs."}},
-			{"id": "hsk6-passage-sentences-0020-5", "answer": 3, "explanation": {"en": "This is one more measure in the list (关掉…灯，把路灯改成只往下照), keeping light from the sky and grass."}}
+			{"id": "hsk6-passage-sentences-0020-1", "answer": 5, "explanation": {"en": "[1] 之后一整天它都在脑子里转来转去 continues the morning song and leads to 甚至晚上……还在不停地播放."}},
+			{"id": "hsk6-passage-sentences-0020-2", "answer": 4, "explanation": {"en": "[2] 几乎每个人都遇到过这种情况 is the survey finding that 只是有的人……有的人…… then qualifies."}},
+			{"id": "hsk6-passage-sentences-0020-3", "answer": 1, "explanation": {"en": "[3] 这样的曲子好学又好记 sums up 节奏快、曲子简单、重复, and leads to 处理起来非常轻松; 越复杂的歌 contradicts 曲子简单."}},
+			{"id": "hsk6-passage-sentences-0020-4", "answer": 0, "explanation": {"en": "[4] 而只是其中……那一小段 pairs with 不是整首歌, and the unfinished song is why 一件事没有做完."}},
+			{"id": "hsk6-passage-sentences-0020-5", "answer": 3, "explanation": {"en": "[5] 找一件需要集中注意力的事情来做 answers 怎样才能……赶走, and 比如 gives examples of it."}}
 		]
 	},
 	{
@@ -339,14 +339,14 @@
 		"id": "hsk6-passage-sentences-0025",
 		"section": "reading",
 		"type": "passage-sentences",
-		"passage": {"texts": [{"text": "老街拐角有一家很小的修表店，店主姓周，今年六十八岁。他十六岁跟着师傅学修表，[1]。年轻的时候，来修表的人排着队，他常常从早忙到晚。后来，手机越来越普及，戴手表的人少了，店里的生意也一天比一天冷清。[2]，劝他早点儿关门，回家休息。周师傅却不这么想。他说：“[3]，可总有人需要。”\n果然，来店里的客人虽然不多，却都带着特别的故事。有一位姑娘拿来一块停了二十年的旧表，说那是父亲留下的唯一纪念。周师傅花了整整一个星期，把表一点儿一点儿拆开，清洗、修理。[4]，姑娘一下子哭了。\n现在，周师傅收了一个年轻徒弟。有人问他为什么还要教这门“过时”的技术，他笑着说：“表修好了，走的是时间；[5]。”"}]},
-		"bank": ["可留下来的，是人心里的那份记忆", "因此他决定把店搬到热闹的商场里去", "来修表的人是少了", "这一干就是五十多年", "儿女们看他一个月挣不了多少钱", "当手表的指针重新走起来的时候"],
+		"passage": {"texts": [{"text": "两个人见面，总要先打个招呼。可是，[1]。\n在中国，熟人见面常常问一句“吃了吗”，[2]，只是一种表示关心的方式，回答“吃了”或者“还没呢”就可以了。在很多西方国家，正式场合见面一般要握手，握手时要看着对方的眼睛，[3]。在法国等一些国家，朋友见面会在对方脸上左右各轻轻碰一下，有的地方要碰三下，甚至四下。\n日本人见面习惯向对方弯腰，[4]：一般打招呼时弯十五度左右，向客人表示感谢时要弯得更深一些。而在新西兰，当地的毛利人有一种更特别的方式——两个人把鼻子轻轻地贴在一起，[5]。\n这些方式看起来各不相同，表达的意思却是一样的：见到你，我很高兴。了解这些习惯，出国时就能避免不少误会。"}]},
+		"bank": ["表示两个人呼吸着同一口空气，像一家人一样亲密", "回答时一定要说出自己吃了什么", "否则会被认为不够真诚", "不同的国家和地区，打招呼的方式却很不一样", "这并不是真的要请对方吃饭", "而且弯腰的深浅很有讲究"],
 		"questions": [
-			{"id": "hsk6-passage-sentences-0025-1", "answer": 3, "explanation": {"en": "“这一干” sums up the trade he began at sixteen: “学修表，这一干就是五十多年”."}},
-			{"id": "hsk6-passage-sentences-0025-2", "answer": 4, "explanation": {"en": "The children who see his small income are the subject of “劝他早点儿关门”."}},
-			{"id": "hsk6-passage-sentences-0025-3", "answer": 2, "explanation": {"en": "Inside his own words, “来修表的人是少了” is conceded before “可总有人需要”."}},
-			{"id": "hsk6-passage-sentences-0025-4", "answer": 5, "explanation": {"en": "The hands of the repaired watch moving again is the moment that makes the girl cry: “……的时候，姑娘一下子哭了”."}},
-			{"id": "hsk6-passage-sentences-0025-5", "answer": 0, "explanation": {"en": "“可留下来的……记忆” answers “走的是时间” in the same sentence."}}
+			{"id": "hsk6-passage-sentences-0025-1", "answer": 3, "explanation": {"en": "[1] 不同的国家和地区……很不一样 follows 可是 and announces the examples that follow."}},
+			{"id": "hsk6-passage-sentences-0025-2", "answer": 4, "explanation": {"en": "[2] 这并不是真的要请对方吃饭 is set against 只是一种表示关心的方式; 一定要说出自己吃了什么 contradicts 回答“吃了”……就可以了."}},
+			{"id": "hsk6-passage-sentences-0025-3", "answer": 2, "explanation": {"en": "[3] 否则会被认为不够真诚 says why you must look the other person in the eye."}},
+			{"id": "hsk6-passage-sentences-0025-4", "answer": 5, "explanation": {"en": "[4] 弯腰的深浅很有讲究 is what the colon then details (十五度, 更深一些)."}},
+			{"id": "hsk6-passage-sentences-0025-5", "answer": 0, "explanation": {"en": "[5] 表示……像一家人一样亲密 gives the meaning of pressing noses together."}}
 		]
 	},
 	{
@@ -465,14 +465,14 @@
 		"id": "hsk6-passage-sentences-0034",
 		"section": "reading",
 		"type": "passage-sentences",
-		"passage": {"texts": [{"text": "阿杰做了八年程序员，收入不错，[1]。每天对着电脑写程序，他常常觉得自己做的东西看不见也摸不着。\n三十二岁那年，他做了一个让所有人吃惊的决定：辞职去学做面包。[2]，他报了一个面包培训班，和一群二十岁左右的年轻人一起，从和面开始学起。一年后，他在家附近开了一家小面包店。\n开店的第一年非常辛苦。为了让客人早上能买到新鲜面包，[3]。最难的时候，一天只卖出去十几个面包，剩下的只好送给邻居。\n不过，阿杰并没有放弃。[4]：哪种面包卖得最快，客人什么时间来得最多，下雨天大家更喜欢买什么。根据这些数据，他不断调整面包的种类和数量。慢慢地，浪费少了，回头客多了。\n现在，阿杰的小店在附近已经很有名了。他说，[5]，但能看到客人吃到面包时满足的样子，这种快乐是以前从来没有过的。"}]},
-		"bank": ["他每天凌晨三点就要起床", "可他心里一直觉得少了点儿什么", "为了系统地学习做面包的方法", "他把以前写程序的习惯用在了店里，每天记录各种数据", "于是他把店交给了别人来管理", "现在挣的钱比以前少了一半"],
+		"passage": {"texts": [{"text": "坐飞机的时候，你有没有注意过，飞机上的窗户几乎都是圆的，或者至少四个角是圆的。[1]？其实，这背后有一段让人难过的历史。\n上个世纪五十年代，英国推出了一种新型飞机，它比以前的飞机飞得更高、更快，窗户是方的，和普通房子的窗户差不多。可是，[2]，其中有的飞机在空中突然断成了几块，飞机上的人全部死亡。\n工程师们经过反复调查才发现，问题就出在这些方窗户上。飞机飞到很高的地方时，为了让乘客能正常呼吸，[3]，而外面的空气却非常少，整个飞机就像一个吹满了气的气球。[4]，飞的次数多了，那里的金属就会慢慢出现损坏，并且越来越严重，最后再也承受不住。\n后来，工程师们找到了解决的办法：[5]，压力就能均匀地分散开，不会集中在某一个地方。从那以后，飞机的窗户就都变成了圆的。一个小小的设计，背后却是用生命换来的教训。"}]},
+		"bank": ["飞机里面要保持足够多的空气", "为什么不做成方的呢", "没过两年，这种飞机就接连发生了好几次事故", "这时，方窗户的四个角受到的压力特别大", "因此，后来的飞机都把窗户做得更大一些", "把窗户的四个角做成圆的"],
 		"questions": [
-			{"id": "hsk6-passage-sentences-0034-1", "answer": 1, "explanation": {"en": "“收入不错” is followed by the turn “可他心里……少了点儿什么”, explained by the next sentence."}},
-			{"id": "hsk6-passage-sentences-0034-2", "answer": 2, "explanation": {"en": "Starting from scratch in a class is done “为了系统地学习做面包的方法”."}},
-			{"id": "hsk6-passage-sentences-0034-3", "answer": 0, "explanation": {"en": "Fresh bread in the morning requires getting up “凌晨三点”."}},
-			{"id": "hsk6-passage-sentences-0034-4", "answer": 3, "explanation": {"en": "The colon lists the data he records, and “根据这些数据” refers back to it."}},
-			{"id": "hsk6-passage-sentences-0034-5", "answer": 5, "explanation": {"en": "“少了一半” is set against “但……这种快乐是以前从来没有过的”."}}
+			{"id": "hsk6-passage-sentences-0034-1", "answer": 1, "explanation": {"en": "[1] 为什么不做成方的呢 asks the question the blank's question mark needs, and 其实 answers with the history."}},
+			{"id": "hsk6-passage-sentences-0034-2", "answer": 2, "explanation": {"en": "[2] 没过两年……接连发生了好几次事故 is the 可是 turn, and the next clause describes those accidents."}},
+			{"id": "hsk6-passage-sentences-0034-3", "answer": 0, "explanation": {"en": "[3] 飞机里面要保持足够多的空气 is what lets passengers breathe and is set against 而外面的空气却非常少."}},
+			{"id": "hsk6-passage-sentences-0034-4", "answer": 3, "explanation": {"en": "[4] 这时，方窗户的四个角……压力特别大 names the place (那里) where the metal gets damaged."}},
+			{"id": "hsk6-passage-sentences-0034-5", "answer": 5, "explanation": {"en": "[5] 把……四个角做成圆的 is the 办法 after the colon, which spreads the pressure evenly; 因此 cannot follow 办法：, and bigger windows would not spread the pressure."}}
 		]
 	},
 	{

@@ -445,13 +445,13 @@
 		"id": "hsk5-cloze-0035",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "爸爸以前从来不做饭，家里的饭一直是妈妈做的。去年妈妈的腰受了伤，医生让她[1]休息两个月，爸爸只好走进了厨房。第一次做西红柿炒鸡蛋，他把糖[2]了盐，我们吃了一口就笑了。可是爸爸没有放弃，他每天晚上看做菜的书，还打电话向奶奶[3]。一个月后，他做的菜已经很有[4]了，连妈妈都说好吃。妈妈的伤好了以后，爸爸并没有离开厨房，[5]每个周末都主动给全家做饭。他说，看着家人把自己做的菜全部吃完，是一件很幸福的事。"}]},
+		"passage": {"texts": [{"text": "很多去过新疆的游客都说，那里的葡萄和西瓜特别甜。这是为什么呢？专家说，这跟当地的气候有关，其中最主要的[1]，是白天和晚上的温度差别很大。新疆很多地方离海很远，空气很干，天上[2]有云。白天阳光很强，气温能到三十多度，葡萄的叶子在阳光下[3]地制造糖；到了晚上，气温一下子降到十几度，水果的“呼吸”变慢，用掉的糖很少。这样，糖一天天[4]下来，水果自然就越来越甜。当地人常开玩笑说，在这里一天就能过完四个季节：早上要穿毛衣，中午只穿一件薄衬衫，晚上又得穿上外套。这句话[5]说明了那里一天之内温度变化有多大。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0035-1", "choices": ["好好", "好处", "好像", "只好"], "answer": 0, "explanation": {"en": "让她好好休息: the doctor told her to rest properly."}},
-			{"id": "hsk5-cloze-0035-2", "choices": ["当成", "形成", "变成", "完成"], "answer": 0, "explanation": {"en": "把糖当成了盐: he mistook sugar for salt."}},
-			{"id": "hsk5-cloze-0035-3", "choices": ["介绍", "讨论", "请教", "教育"], "answer": 2, "explanation": {"en": "向奶奶请教: he phoned grandma to ask for advice."}},
-			{"id": "hsk5-cloze-0035-4", "choices": ["平时", "水果", "水平", "平安"], "answer": 2, "explanation": {"en": "很有水平: his cooking became quite skilled."}},
-			{"id": "hsk5-cloze-0035-5", "choices": ["反对", "反而", "反正", "反复"], "answer": 1, "explanation": {"en": "没有离开厨房，反而……: instead of stopping, he now cooks every weekend."}}
+			{"id": "hsk5-cloze-0035-1", "choices": ["原因", "结果", "目的", "印象"], "answer": 0, "explanation": {"en": "其中最主要的原因是…: the main reason is the big day-night temperature difference."}},
+			{"id": "hsk5-cloze-0035-2", "choices": ["很少", "少数", "缺少", "减少"], "answer": 0, "explanation": {"en": "天上很少有云: there are seldom clouds; 缺少/减少 cannot take 有云 after them."}},
+			{"id": "hsk5-cloze-0035-3", "choices": ["往往", "稍微", "不停", "曾经"], "answer": 2, "explanation": {"en": "不停地制造糖: the leaves keep making sugar all day; the others cannot take 地 before a verb like this."}},
+			{"id": "hsk5-cloze-0035-4", "choices": ["发生", "表达", "积累", "组织"], "answer": 2, "explanation": {"en": "糖一天天积累下来: the sugar builds up day by day."}},
+			{"id": "hsk5-cloze-0035-5", "choices": ["正在", "正好", "正式", "正常"], "answer": 1, "explanation": {"en": "这句话正好说明了…: the saying shows exactly how much the temperature changes."}}
 		]
 	},
 	{

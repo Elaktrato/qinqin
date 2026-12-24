@@ -29,13 +29,13 @@
 		"id": "hsk6-cloze-0003",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "城市东边有一片老工厂，上世纪六十年代建成，曾经是全市最重要的机器厂之一。后来工厂搬走了，留下一排排空空的厂房，一空就是十几年。有人[1]把它们全部拆除，在原地盖新的住宅楼；也有人认为，这些建筑记录着一座城市的工业历史，[2]拆了，就再也找不回来了。经过多次讨论，政府最终[3]了第二种意见。设计师保留了厂房原来的红砖墙和高大的窗户，在里面开设了书店、咖啡馆、展览馆和小剧场。如今，这里成了年轻人周末最爱去的地方之一，不少老工人也会带着孙子来[4]自己当年工作过的地方。这个例子给了很多城市一个[5]：发展不一定要“推倒重来”，新与旧完全可以和谐地共存。"}]},
+		"passage": {"texts": [{"text": "从今年三月起，本市开始实行新的控烟规定：餐厅、商场、办公楼等室内公共场所全面禁止吸烟，违反规定的人最高可罚款两百元。规定公布前，不少饭店老板都[1]政府缩小禁烟范围。他们担心，很多客人吃饭时习惯抽烟，[2]不许抽，生意就会受到影响。不过，政府还是[3]了原来的决定。半年过去了，调查结果显示，大多数饭店的生意并没有变差，有的反而更好了，因为带孩子的家庭更愿意来吃饭了。最高兴的是不抽烟的人。过去，旁边有人抽烟，他们往往只能默默[4]；现在，他们可以大大方方地提醒对方：“这里不能抽烟。”有人说，这项规定真正的作用，并不在于罚了多少钱，而在于慢慢[5]了人们的观念：在公共场所抽烟，是一件不礼貌的事。"}]},
 		"questions": [
-			{"id": "hsk6-cloze-0003-1", "choices": ["主管", "主持", "主张", "主导"], "answer": 2, "explanation": {"en": "主张 + clause means 'to advocate': some advocated tearing the buildings down."}},
-			{"id": "hsk6-cloze-0003-2", "choices": ["一致", "一旦", "一向", "一再"], "answer": 1, "explanation": {"en": "一旦……就: once they are torn down, '就再也找不回来了'."}},
-			{"id": "hsk6-cloze-0003-3", "choices": ["采纳", "采购", "采集", "采取"], "answer": 0, "explanation": {"en": "采纳意见 is the collocation 'adopt an opinion'; 采取 goes with 措施, not 意见."}},
-			{"id": "hsk6-cloze-0003-4", "choices": ["参考", "参观", "参加", "参与"], "answer": 1, "explanation": {"en": "来参观自己当年工作过的地方: to come and visit a place."}},
-			{"id": "hsk6-cloze-0003-5", "choices": ["启示", "指示", "启事", "公告"], "answer": 0, "explanation": {"en": "给了……一个启示: the example taught cities a lesson; 启事 and 公告 are notices, 指示 an order."}}
+			{"id": "hsk6-cloze-0003-1", "choices": ["宣布", "批准", "要求", "命令"], "answer": 2, "explanation": {"en": "要求政府 + verb: the owners asked the government to narrow the ban. As business owners they could not 宣布, 批准 or 命令 anything for the government."}},
+			{"id": "hsk6-cloze-0003-2", "choices": ["一致", "一旦", "一向", "一再"], "answer": 1, "explanation": {"en": "一旦……就: once smoking is not allowed, business will suffer. 一向 'always' clashes with a new rule."}},
+			{"id": "hsk6-cloze-0003-3", "choices": ["坚持", "坚定", "坚强", "坚固"], "answer": 0, "explanation": {"en": "坚持了原来的决定: the government stuck to its decision. 坚定, 坚强 and 坚固 are adjectives that do not take 决定 this way."}},
+			{"id": "hsk6-cloze-0003-4", "choices": ["感受", "忍受", "享受", "遭受"], "answer": 1, "explanation": {"en": "只能默默忍受: they could only put up with the smoke in silence. 遭受 needs an object such as 损失; 享受 means to enjoy."}},
+			{"id": "hsk6-cloze-0003-5", "choices": ["改变", "改正", "改善", "改进"], "answer": 0, "explanation": {"en": "改变观念: to change people's way of thinking. 改正 goes with mistakes, 改善 with conditions, 改进 with methods."}}
 		]
 	},
 	{

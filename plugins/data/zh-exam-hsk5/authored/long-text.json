@@ -483,12 +483,12 @@
 		"id": "hsk5-long-text-0041",
 		"section": "reading",
 		"type": "long-text",
-		"passage": {"texts": [{"text": "小陈在银行工作了五年，收入稳定，家里人都觉得这是一份好工作。可是他自己越来越没有热情，每天面对的都是数字和表格。他唯一的爱好是周末在家做面包，送给朋友们吃。\n去年春天，他做了一个让大家吃惊的决定：辞职去学做面包。父母很不理解，说他把好好的工作扔了，去干“小孩子玩的事”。小陈没有多解释，只是请父母给他一年的时间。\n学习的过程比他想的辛苦得多。面包店的师傅每天早上四点就开始工作，他也跟着起床，手上经常受伤。最难的时候，他也怀疑过自己是不是做错了。但每当看到顾客买到刚做好的面包时高兴的样子，他又觉得一切都值得。\n今年，小陈在家附近开了一家小面包店。收入虽然还比不上在银行的时候，但他每天都过得很开心。店里的面包种类不多，可每一种都是他反复试过很多次才定下来的，附近不少邻居成了这里的老顾客。上个月，父亲第一次来店里，买了两个面包，走的时候说了一句：“味道不错。”"}]},
+		"passage": {"texts": [{"text": "在非洲，研究人员常常看到这样的现象：一群大象正在安静地吃草，突然，它们都停了下来，站着不动，有的还把一只脚轻轻抬起来，好像在认真听什么。可是周围什么声音也没有。它们到底在听什么呢？\n原来，大象之间有一种特别的“说话”方式。除了我们熟悉的那种又高又响的叫声以外，大象还能发出一种很低很低的声音，低到人的耳朵根本听不见。这种声音不但能在空气中传得很远，还能顺着地面传出去好几公里。\n更有意思的是，大象不光用耳朵听，还用脚“听”。大象的脚底很厚，里面有不少对地面上非常小的变化都特别敏感的部分。远处其他大象的声音顺着地面传过来，脚就能感觉到。大象停下来、抬起一只脚，是为了让身体的重量压在另外几只脚上，让它们更紧地贴着地面，把声音“听”得更清楚。\n靠着这种本领，和家人分开的大象能重新找到家人；遇到危险时，一只大象发出提醒，几公里外的大象也能及时做好准备。研究人员做过一个实验：他们把录下来的大象提醒声通过地面放出去，结果附近的大象马上紧紧地站到了一起，把年纪小的大象围在了中间。"}]},
 		"questions": [
-			{"id": "hsk5-long-text-0041-1", "stem": "小陈为什么想离开银行？", "choices": ["和同事关系不好", "银行的收入太低", "每天下班太晚", "对工作没有了热情"], "answer": 3, "explanation": {"en": "He 越来越没有热情 for work that was all 数字和表格; the pay was 稳定."}},
-			{"id": "hsk5-long-text-0041-2", "stem": "父母对小陈辞职是什么态度？", "choices": ["不理解", "很支持", "不关心", "很羡慕"], "answer": 0, "explanation": {"en": "The text says 父母很不理解."}},
-			{"id": "hsk5-long-text-0041-3", "stem": "学做面包时，什么让小陈觉得辛苦是值得的？", "choices": ["父母的支持", "更高的收入", "师傅的表扬", "顾客满意的样子"], "answer": 3, "explanation": {"en": "Seeing 顾客…高兴的样子 made him feel 一切都值得."}},
-			{"id": "hsk5-long-text-0041-4", "stem": "父亲最后的那句话说明了什么？", "choices": ["父亲想跟他学做面包", "父亲开始接受他的选择", "父亲觉得面包太贵", "父亲希望他回银行"], "answer": 1, "explanation": {"en": "Coming to the shop and saying 味道不错 shows the once-doubtful father now accepts his choice."}}
+			{"id": "hsk5-long-text-0041-1", "stem": "第一段中，大象为什么突然停下来？", "choices": ["周围出现了危险的动物", "它们吃饱了想休息", "它们听到了很响的叫声", "它们在感觉远处传来的声音"], "answer": 3, "explanation": {"en": "They stop because they are sensing low calls from far away; the text says no audible sound was around, so not 很响的叫声."}},
+			{"id": "hsk5-long-text-0041-2", "stem": "关于大象发出的那种很低的声音，可以知道什么？", "choices": ["人的耳朵听不到", "只能在空气中传播", "比平时的叫声更响", "只在遇到危险时发出"], "answer": 0, "explanation": {"en": "The low call is 低到人的耳朵根本听不见; it travels through both air and ground."}},
+			{"id": "hsk5-long-text-0041-3", "stem": "大象抬起一只脚，是为了什么？", "choices": ["让那只脚休息一下", "提醒其他大象注意", "把自己的声音传得更远", "让其他几只脚更好地感觉地面"], "answer": 3, "explanation": {"en": "Lifting one foot puts the weight on the other feet so they press closer to the ground and 'hear' better."}},
+			{"id": "hsk5-long-text-0041-4", "stem": "实验中，附近的大象听到提醒声后有什么反应？", "choices": ["马上向远处跑去", "站在一起保护小大象", "发出更大的叫声", "继续安静地吃草"], "answer": 1, "explanation": {"en": "In the experiment the elephants 紧紧地站到了一起 with the young ones in the middle."}}
 		]
 	},
 	{
