@@ -82,3 +82,19 @@ Menü, Phrase, Internist). I checked the other pack hits: 금값 "der Goldpreis"
 (linguistics), 근대 "die Neuzeit" and 오락실 "die Spielhalle" are correct or acceptable. False friends cannot be
 detected reliably by machine beyond a list, so a second sample (for example 200 intermediate entries, batches 15–28)
 after release would be the sensible next check.
+
+
+## Full review (every word)
+
+After the sample, seven agents acting as German teachers of Korean read all 11,094 words, sense by sense against
+krdict's Korean definition, beginner batches first. They changed 253 senses, 36 of them blocking (wrong meaning,
+false friend, wrong gender or a historically loaded word); all changes are applied. Per batch (changes / blocking):
+01 16/2, 02 6/1, 03 7/1, 04 7/1, 05 11/2, 06 5/3, 07 10/0, 08 7/0, 09 8/0, 10 11/1, 11 4/0, 12 4/0, 13 9/2, 14 5/0, 15 7/1, 16 7/2, 17 8/2, 18 6/1, 19 3/1, 20 7/2, 21 13/1, 22 10/0, 23 13/4, 24 18/0, 25 9/2, 26 19/4, 27 16/3, 28 7/0.
+
+What they fixed most: German false friends (Spielhalle for 게임방 and 오락실, Veranda for 베란다, Orient for 동양,
+Phrase for 글귀, Goldpreis and Silberpreis for 금상 and 은상, Hauptschule for 본교, Ausverkauf for 매진, Leiterwagen,
+Kunsthalle, Dessin, Volksgenosse for 동포), wrong genders of less common nouns (Tempura, Puffmais, Luffa, Stoppel,
+Brikett, Purpur, Popsong), glosses from a neighbouring sense, reflexive verbs without "sich", nouns without an
+article, plurals given as dictionary forms, and register notes on the wrong gloss. Two more were fixed by hand after
+a search over the whole list (고교 "Gymnasium", 동방 "Orient"). The answers and the per-batch review files are kept
+outside the repository with the project's working files.
