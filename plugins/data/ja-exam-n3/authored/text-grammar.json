@@ -590,5 +590,597 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n3-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、大学生が書いた作文である。\n\n大学に入って、初めて一人暮らしを始めた。料理をしたことがほとんどなかったので、最初のころは毎日コンビニで弁当を買って食べていた。\n\n一か月ほどたつと、体の調子が悪くなってきた。朝起きるのがつらく、授業中もすぐ眠くなる。母に電話で話すと、「野菜が足りないんじゃない？」と言われた。[1]、簡単な料理から始めてみることにした。\n\n最初に作ったのは、野菜をたくさん入れたスープだ。インターネットで見つけたレシピ[2]作ったら、思ったよりおいしくできた。それからは、時間がある日はなるべく自分で作っている。\n\n自分で料理をして[3]、毎日ご飯を作ってくれていた母の大変さが分かった。料理は面倒だと思っていたが、今では毎日の楽しみの一つだ。[4]、外で食べるより安いので、お金も少しずつたまってきた。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0009-1",
+				"stem": "[1]",
+				"choices": [
+					"それとも",
+					"それで",
+					"たとえば",
+					"ところで"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "それで: and so; the mother's remark about vegetables is the reason the writer started cooking. それとも (or) offers a choice, ところで (by the way) changes the topic, and たとえば (for example) introduces an example; none links a cause to what followed.",
+					"ja": "「それで」は、前のことが理由になって後のことが起きたことを表す。母に野菜が足りないと言われたことが、料理を始めた理由になっている。「それとも」は選ぶとき、「ところで」は話題を変えるとき、「たとえば」は例を挙げるときに使う。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0009-2",
+				"stem": "[2]",
+				"choices": [
+					"が見えて",
+					"を見せて",
+					"に見えて",
+					"を見て"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Nを見て: looking at N; the writer cooked by looking at a recipe found online. レシピを見せて would mean showing the recipe to someone, and レシピに見えて and レシピが見えて (the recipe looked like, could be seen) do not describe using a recipe to cook.",
+					"ja": "「レシピを見て作る」は、レシピを読みながら、そのとおりに作るという意味になる。「を見せて」は人にレシピを見せること、「に見えて」は「〜のように見える」、「が見えて」は自然に目に入ることを表すので、レシピを使って作るという意味にならない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0009-3",
+				"stem": "[3]",
+				"choices": [
+					"おいて",
+					"ばかりで",
+					"あって",
+					"みて"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Vてみて: having tried V (and found out); by actually cooking for herself, the writer understood how hard her mother had worked. してあって is not used of one's own action like this, ておいて means doing it in advance, and てばかりで (doing nothing but) does not lead to understanding.",
+					"ja": "「Vてみて」は、実際にしてみた結果、何かが分かったことを表し、「分かった」とよく合う。自分で料理をしてみて、母の大変さが分かったという意味になる。「てあって」は自分の行動にこの形で使わない。「ておいて」は準備、「てばかりで」は同じことばかりすることを表し、分かったことにつながらない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0009-4",
+				"stem": "[4]",
+				"choices": [
+					"そのうえ",
+					"それなのに",
+					"ただし",
+					"それとも"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "そのうえ: on top of that, what is more; cooking at home is enjoyable and it also saves money. それなのに (and yet) and ただし (however, with an exception) set up a contrast, and それとも (or) offers a choice; the two good points are simply added.",
+					"ja": "「そのうえ」は、前のことに同じ方向のことを付け加えるときに使う。料理が楽しいことに加えて、お金もたまるというよい点を足している。「それなのに」「ただし」は前と反対のことや条件を言うとき、「それとも」は選ぶときに使うので合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、日本に住む外国人が書いた文章である。\n\n先月、駅のトイレに財布を忘れてしまった。気がついたのは、家に着いてからだった。財布の中には、お金やカード、家族の写真が入っていた。もう[1]と思って、とても落ち込んだ。\n\n次の日、だめでもいいと思いながら、駅に行ってみた。[2]、駅員さんが「これですか」と言って、私の財布を出してくれた。だれかが届けてくれたそうだ。\n\n中を確かめると、お金もカードも、一つも[3]。私の国では、なくした財布が戻ってくることは、ほとんどない。\n\n届けてくれた人に直接お礼を言いたかったが、名前は分からなかった。[4]、今度は私が、困っている人を見たら必ず助けようと決めた。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0010-1",
+				"stem": "[1]",
+				"choices": [
+					"戻ってくるかもしれない",
+					"戻ってこないだろう",
+					"戻ってくるはずだ",
+					"戻ってきたらしい"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "〜ないだろう: probably will not; the writer guessed the wallet would never come back and felt down. 戻ってくるはずだ (should come back), 戻ってくるかもしれない (might come back) and 戻ってきたらしい (seems to have come back) all leave hope that it will return, which clashes with 落ち込んだ.",
+					"ja": "「もう戻ってこないだろう」は、財布は戻らないと思った話し手の推量を表し、「落ち込んだ」とよく合う。「戻ってくるはずだ」「戻ってくるかもしれない」「戻ってきたらしい」は、戻る可能性があると考える言い方なので、落ち込む理由にならない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0010-2",
+				"stem": "[2]",
+				"choices": [
+					"それとも",
+					"すると",
+					"なぜなら",
+					"つまり"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "すると: and then (what happened next); the writer went to the station, and the station staff brought out the wallet. なぜなら (because) gives a reason, つまり (in other words) restates, and それとも (or) offers a choice.",
+					"ja": "「すると」は、何かをしたら、その後に次のことが起きたことを表す。駅に行ってみたら、駅員さんが財布を出してくれたという流れになる。「なぜなら」は理由、「つまり」は言いかえ、「それとも」は選ぶときに使うので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0010-3",
+				"stem": "[3]",
+				"choices": [
+					"なくなっていなかった",
+					"なくなっていた",
+					"なくしてしまった",
+					"なくなりそうだった"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "一つも〜ない: not a single one; nothing at all was missing from the wallet. 一つも needs a negative, so なくなっていた, なくしてしまった and なくなりそうだった do not fit; they would also say things were lost, against the surprise in the next sentence.",
+					"ja": "「一つも〜ない」は「全部そのままだった」という強い否定を表し、後ろに否定の形が必要である。お金もカードも、なくなったものはなかったという意味になる。「なくなっていた」「なくしてしまった」「なくなりそうだった」は肯定の形で、次の文の驚きとも合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0010-4",
+				"stem": "[4]",
+				"choices": [
+					"たとえば",
+					"そのかわり",
+					"なぜなら",
+					"そのうえ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "そのかわり: instead; the writer could not thank the finder directly, so instead decided to help others in need. そのうえ (on top of that) adds a similar point, なぜなら (because) gives a reason, and たとえば (for example) gives an example; none replaces the thanks that could not be given.",
+					"ja": "「そのかわり」は、前のことができない代わりに、別のことをするときに使う。直接お礼が言えなかった代わりに、困っている人を助けようと決めたという意味になる。「そのうえ」は付け加え、「なぜなら」は理由、「たとえば」は例を表すので合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある女性が町の情報誌に書いた文章である。\n\n去年の春から、マンションのベランダでトマトやきゅうりを育てている。始めたのは、小学生の息子に、野菜がどうやって育つのかを見せたかった[1]。\n\n最初は毎日たっぷり水をやっていたのに、葉が黄色くなってしまった。近くの花屋さんで聞くと、水のやりすぎだと言われた。野菜の中には、水が[2]ものもあるのだそうだ。\n\n二年目の今年は、たくさんの実がなった。息子は毎朝ベランダに出て、トマトが赤くなったかどうか確かめている。[3]、あれほど嫌いだったトマトも、自分で育てたものは喜んで食べるようになった。\n\n野菜を育てるのは手間がかかるが、子どもにとってはいい勉強になる。小さなベランダ[4]できることなので、ぜひ試してみてほしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0011-1",
+				"stem": "[1]",
+				"choices": [
+					"ところだ",
+					"からだ",
+					"ばかりだ",
+					"はずだ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "〜のは…からだ: the reason why ~ is that …; the writer started growing vegetables because she wanted to show her son how they grow. ところだ and ばかりだ describe timing, and はずだ (should be) makes a guess; none gives the reason after 始めたのは.",
+					"ja": "「〜のは…からだ」は、前に言ったことの理由を後で説明する形である。野菜を育て始めた理由が、息子に見せたかったことだと言っている。「ところだ」「ばかりだ」は時を表し、「はずだ」は予想を表すので、「始めたのは」の後で理由を言う形にならない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0011-2",
+				"stem": "[2]",
+				"choices": [
+					"とてもいらない",
+					"ほとんどいる",
+					"あまりいらない",
+					"あまりいる"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "あまり〜ない: not much; some vegetables do not need much water, which is why too much water hurt the plants. あまり with this meaning needs a negative, and とても and ほとんど do not pair with いらない and いる in this way.",
+					"ja": "「あまり〜ない」は、程度が高くないことを表し、後ろに否定の形が必要である。水をやりすぎて葉が黄色くなったので、水を少ししか必要としない野菜もあるという意味になる。「あまりいる」は否定がなく、「とてもいらない」「ほとんどいる」は言い方として正しくない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0011-3",
+				"stem": "[3]",
+				"choices": [
+					"さらに",
+					"それとも",
+					"ただし",
+					"ところで"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "さらに: moreover, what is more; besides checking the tomatoes every morning, the son now happily eats them. ところで (by the way) changes the topic, それとも (or) offers a choice, and ただし (however) adds a condition; the sentence adds one more good result.",
+					"ja": "「さらに」は、前のことに加えて、もっと進んだことを言うときに使う。毎朝トマトを確かめるだけでなく、嫌いだったトマトも食べるようになったという、よい変化を付け加えている。「ところで」は話題を変えるとき、「それとも」は選ぶとき、「ただし」は条件を付けるときに使う。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0011-4",
+				"stem": "[4]",
+				"choices": [
+					"こそ",
+					"さえ",
+					"でも",
+					"しか"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Nでも: even N; it can be done even on a small balcony, so the writer hopes others will try. しか needs a negative verb, こそ (precisely N) would say only a small balcony is right, and さえ after a place needs で (ベランダでさえ).",
+					"ja": "「Nでも」は「Nのような場所でも」という意味で、小さいベランダでもできるから試してほしいという気持ちを表す。「しか」は後ろに否定が必要である。「こそ」は「ほかではなくN」という意味になり、「さえ」は場所の後では「ベランダでさえ」の形になる。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、留学生が書いた作文である。\n\n日本に来てから、毎日日本語で日記を書いている。日本語学校の先生に「書く力をつけたいなら、日記がいちばんですよ」と言われたからだ。\n\n最初は、三行書くのに一時間もかかった。知っている言葉が少なくて、言いたいことが[1]書けなかったのだ。毎晩辞書を引きながら書いて、次の日に先生に見てもらった。先生は間違いを直すだけでなく、「この言い方のほうが自然ですよ」と教えてくれた。[2]、少しずつ自然な文が書けるようになってきた。\n\n半年たった今では、一ページ書くのも難しくない。日記は、日本語の勉強になる[3]、自分の生活の記録にもなる。読み返すと、来たばかりのころのことがよく分かって、おもしろい。\n\nこれからも、国に[4]、日本語で日記を続けていきたいと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0012-1",
+				"stem": "[1]",
+				"choices": [
+					"ほとんど",
+					"ずいぶん",
+					"かなり",
+					"たいへん"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "ほとんど〜ない: hardly, almost not at all; with so few words, the writer could hardly write what she wanted to say. かなり, ずいぶん and たいへん (quite, very) go with positive statements and do not pair with 書けなかった this way.",
+					"ja": "「ほとんど〜ない」は「少ししか〜ない」という意味で、後ろに否定の形が必要である。知っている言葉が少なくて、言いたいことが少ししか書けなかったという意味になる。「かなり」「ずいぶん」「たいへん」は普通、肯定の文で程度を表すので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0012-2",
+				"stem": "[2]",
+				"choices": [
+					"それとも",
+					"ところが",
+					"こうして",
+					"なぜなら"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "こうして: in this way, as a result of all that; by writing every night and getting corrections, the writer gradually wrote more natural sentences. それとも (or) offers a choice, ところが (however) brings an unexpected turn, and なぜなら (because) gives a reason.",
+					"ja": "「こうして」は「このようにして」という意味で、前に書いた努力の結果を言うときに使う。毎晩書いて先生に直してもらった結果、自然な文が書けるようになったという流れになる。「それとも」は選ぶとき、「ところが」は予想と違うことが起きたとき、「なぜなら」は理由を言うときに使う。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0012-3",
+				"stem": "[3]",
+				"choices": [
+					"わりに",
+					"かわりに",
+					"くせに",
+					"だけでなく"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Aだけでなく、Bも: not only A but also B; a diary helps with Japanese and also becomes a record of one's life. かわりに (instead) and わりに (considering) set the two points against each other, and くせに criticises someone; the sentence adds a second good point with も.",
+					"ja": "「Aだけでなく、Bも」は、Aに加えてBもあることを表し、後ろの「記録にもなる」とよく合う。「かわりに」は代わりや交換、「わりに」は予想と違うこと、「くせに」は非難の気持ちを表すので、よい点を二つ並べる文にならない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0012-4",
+				"stem": "[4]",
+				"choices": [
+					"帰ったとたん",
+					"帰ったばかりに",
+					"帰るまでに",
+					"帰ってからも"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Vてからも: even after V; the writer wants to keep the diary in Japanese even after going home. 帰ったばかりに (just because one went home) gives a bad cause, 帰るまでに (by the time one goes home) sets a deadline that clashes with これからも and 続けていきたい, and 帰ったとたん (the moment one goes home) describes a sudden event.",
+					"ja": "「Vてからも」は、Vした後も同じことを続けることを表し、「これからも」「続けていきたい」とよく合う。「帰ったばかりに」は悪い結果の原因、「帰るまでに」は期限を表し、続けたいという気持ちと合わない。「帰ったとたん」は、その瞬間に何かが起きることを表す。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、会社員の男性が書いた文章である。\n\n半年前、飼い主のいない猫を一匹、家に迎えた。名前はミケという。\n\n家に来たばかりのころ、ミケはソファーの後ろに隠れて、一日中出てこなかった。前の家でつらい思いをしたのか、人を[1]いるようだった。猫の本を読むと、新しい家に慣れる[2]時間がかかる猫も多いと書いてあった。それで、無理に近づかないで、ミケが自分から来るのを待つことにした。\n\n一か月ほどたったある夜、ソファーでテレビを見ていると、ミケがそっと私のひざの上に乗ってきた。[3]、ミケが心を開いてくれたのだ。うれしくて、しばらく動けなかった。\n\n今では、私が会社から帰ると、玄関まで迎えに来てくれる。動物と暮らすのは大変なこともあるが、[4]分からない喜びもあると思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0013-1",
+				"stem": "[1]",
+				"choices": [
+					"こわそうで",
+					"こわくて",
+					"こわがって",
+					"こわいので"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Aがる: shows signs of feeling A, used for another's feelings, and it takes its object with を; the cat seemed to be afraid of people. こわくて, こわそうで and こわいので keep the adjective, which cannot take 人を.",
+					"ja": "「Aがる」は、ほかの人や動物の気持ちが様子に表れていることを言い、「人をこわがる」のように「を」を使う。「こわくて」「こわそうで」「こわいので」は形容詞のままなので、「人を」と合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0013-2",
+				"stem": "[2]",
+				"choices": [
+					"ので",
+					"には",
+					"けど",
+					"から"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Vには: for V-ing, to V (with a judgement such as 時間がかかる); many cats need time to get used to a new home. ので and から give a reason and けど a contrast, which would cut the sentence in two and leave 時間がかかる without its purpose.",
+					"ja": "「Vには」は「Vするためには」という意味で、後ろに「時間がかかる」「必要だ」などが来る。新しい家に慣れるためには時間がかかるという意味になる。「ので」「から」は理由、「けど」は反対の関係を表し、「慣れる」と「時間がかかる」が別の文に分かれてしまう。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0013-3",
+				"stem": "[3]",
+				"choices": [
+					"やっと",
+					"ついでに",
+					"まだ",
+					"もうすぐ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "やっと: at last, after a long wait; after a month, the cat finally opened up to the writer. もうすぐ (soon) points to the future, まだ (still, not yet) does not fit a change that has happened, and ついでに (while at it) does not fit.",
+					"ja": "「やっと」は、長い間待っていたことが、ついに実現したことを表す。一か月待って、ミケがついに心を開いてくれたという気持ちに合う。「もうすぐ」は近い未来、「まだ」は変化がないこと、「ついでに」は何かをする機会にほかのこともすることを表すので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0013-4",
+				"stem": "[4]",
+				"choices": [
+					"一緒に暮らしてみるので",
+					"一緒に暮らしてみたら",
+					"一緒に暮らしてみても",
+					"一緒に暮らしてみなければ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "〜てみなければ分からない: one cannot know unless one tries; some joys are known only by living with an animal. てみても (even if one tries) would say living together does not show the joy, and てみたら and てみるので do not lead naturally to 分からない.",
+					"ja": "「〜てみなければ分からない」は、実際にしてみないと知ることができないという意味である。動物と一緒に暮らした人だけが知る喜びがあるという、筆者の考えに合う。「てみても」では暮らしても分からないことになり、「てみたら」「てみるので」は「分からない」と自然につながらない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、会社員が書いた文章である。\n\n今年の春から、自転車で会社に通っている。以前は電車を使っていたが、毎朝とても込んでいて、会社に着く前に疲れてしまうことが多かった。\n\n自転車にすると、片道四十分かかる。電車より時間はかかる[1]、満員電車に乗らずに済むので、気持ちはずっと楽だ。\n\n体にもいい変化があった。自転車に乗り始めて三か月で、体重が三キロ減った。[2]、夜もよく眠れるようになった。\n\nもちろん、困ることもある。夏は会社に着くころには、たくさん汗をかいている。ただ、うちの会社にはシャワー室があって、社員ならだれでも使える[3]。\n\n自転車で通うようになって、[4]ことにも気がついた。朝の空気は気持ちがいいし、町の様子が毎日少しずつ変わっていくのを見るのも楽しい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0014-1",
+				"stem": "[1]",
+				"choices": [
+					"ので",
+					"し",
+					"が",
+					"から"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "〜が: but, joining two clauses that contrast; cycling takes longer, but it spares the writer the crowded train. ので and から would make the longer time the reason for feeling better, and し would list it as one more good point; neither fits.",
+					"ja": "「〜が」は、前と後が反対の関係になるときに使う。時間はかかるが、満員電車に乗らなくていいので楽だという意味になる。「ので」「から」では時間がかかることが楽な理由になり、「し」ではよい点を並べることになって、意味が合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0014-2",
+				"stem": "[2]",
+				"choices": [
+					"それとも",
+					"つまり",
+					"または",
+					"また"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "また: also, in addition; besides losing weight, the writer now sleeps well at night. または and それとも (or) offer a choice between two things, and つまり (in other words) restates the same thing.",
+					"ja": "「また」は、前のことに同じようなことを付け加えるときに使う。体重が減ったことに加えて、よく眠れるようになったという、もう一つのいい変化を言っている。「または」「それとも」はどちらかを選ぶとき、「つまり」は言いかえるときに使う。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0014-3",
+				"stem": "[3]",
+				"choices": [
+					"ことにしている",
+					"ようになっている",
+					"ようにしている",
+					"ばかりだ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Vようになっている: things are set up so that V; the company has a shower room arranged so that any employee can use it. ようにしている and ことにしている describe one person's own effort or rule, and ばかりだ describes something steadily getting worse.",
+					"ja": "「Vようになっている」は、場所や仕組みがそうなるように作られていることを表す。会社のシャワー室が、社員ならだれでも使える仕組みだという意味になる。「ようにしている」「ことにしている」は人が自分で決めた努力や習慣を表し、「ばかりだ」は悪い方へ変わり続けることを表す。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0014-4",
+				"stem": "[4]",
+				"choices": [
+					"電車に乗ったから分かった",
+					"電車に乗っていれば分かった",
+					"電車に乗っていたときには分からなかった",
+					"電車に乗るたびに分かった"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer noticed things that could not be seen from the train: the fresh morning air and the town changing day by day. The other choices say the writer learned these things on the train, which goes against 自転車で通うようになって and the next sentence.",
+					"ja": "自転車で通うようになって初めて気がついたことなので、「電車に乗っていたときには分からなかった」が合う。朝の空気や町の様子は、自転車だから分かることである。ほかの選択肢はどれも電車で分かったという意味になり、前後の文と合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、くらしの雑誌にのった文章である。\n\nまだ食べられるのに捨てられてしまう食べ物を「食品ロス」という。日本では、一年間に一人あたり、およそ四十キロの食べ物が捨てられているそうだ。これは、毎日一人が茶わん一杯分のご飯を捨てている[1]。\n\n食品ロスの半分ぐらいは、家庭から出ている。[2]、買いすぎて使い切れなかった野菜や、冷蔵庫の奥で忘れられていた食べ物などだ。\n\n家庭でできることは、それほど難しくない。買い物に行く前に、冷蔵庫の中を確かめる。必要な物だけを買う。[3]、作りすぎた料理は、次の日のお弁当に使えばいい。\n\n食品ロスを減らすことは、食費を減らすことになる[4]、ごみを減らすことにもつながる。今日から、できることを始めてみてはどうだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0015-1",
+				"stem": "[1]",
+				"choices": [
+					"ということだ",
+					"ことにしている",
+					"ばかりだ",
+					"ところだ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "〜ということだ: that means; the figure of 40 kg a year comes to the same as throwing away a bowl of rice every day. ことにしている describes a personal rule, and ところだ and ばかりだ describe timing; none restates a figure in other words.",
+					"ja": "「〜ということだ」は、前に言ったことを言いかえて、「つまりそういう意味だ」と説明するときに使う。一年に四十キロは、毎日ご飯を一杯捨てているのと同じだという意味になる。「ことにしている」は自分の習慣、「ところだ」「ばかりだ」は時を表すので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0015-2",
+				"stem": "[2]",
+				"choices": [
+					"ただし",
+					"たとえば",
+					"それとも",
+					"なぜなら"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "たとえば: for example; the sentence lists examples of the food that homes throw away. なぜなら (because) gives a reason, ただし (however) adds a condition, and それとも (or) offers a choice; the sentence ending 〜などだ shows it gives examples.",
+					"ja": "「たとえば」は、前に言ったことの例を挙げるときに使い、文の終わりの「〜などだ」とよく合う。家庭から出る食品ロスの例として、使い切れなかった野菜などを挙げている。「なぜなら」は理由、「ただし」は条件、「それとも」は選ぶときに使う。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0015-3",
+				"stem": "[3]",
+				"choices": [
+					"なぜなら",
+					"それとも",
+					"ところで",
+					"そして"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "そして: and then, and also; after checking the fridge and buying only what is needed, the writer adds one more tip. ところで (by the way) changes the topic, それとも (or) offers a choice, and なぜなら (because) gives a reason.",
+					"ja": "「そして」は、前のことに続けて、同じようなことを並べるときに使う。冷蔵庫を確かめる、必要な物だけ買うという工夫に、もう一つの工夫を加えている。「ところで」は話題を変えるとき、「それとも」は選ぶとき、「なぜなら」は理由を言うときに使う。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0015-4",
+				"stem": "[4]",
+				"choices": [
+					"ても",
+					"のに",
+					"ので",
+					"し"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "〜し: and also, listing points; reducing food waste saves money and also cuts down rubbish. のに (although) and ても (even if) set up a contrast, and ので would make saving money the cause of less rubbish, which it is not.",
+					"ja": "「〜し」は、いくつかのことを並べるときに使い、後ろの「〜にも」とよく合う。食費が減ることと、ごみが減ることの二つのよい点を並べている。「のに」「ても」は前と後が反対の関係になり、「ので」では食費が減ることがごみが減る原因になってしまう。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、高校生が学校の新聞に書いた文章である。\n\n夏休みに、学校の行事で、山の村の農家に三日間泊まった。\n\n朝は五時に起きて、家の人と一緒に畑に行った。トマトをとったり、草を[1]したが、慣れない仕事で、すぐに腰が痛くなった。\n\n昼ご飯は、とったばかりの野菜を使った料理だった。スーパーで買う野菜と[2]、味が濃くて、とてもおいしかった。\n\n夜、家のおじいさんが「野菜を作るのは大変だけど、おいしいと言ってもらえるのがいちばんうれしい」と話してくれた。[3]、私は今まで、食べ物を作る人のことを考えたことが一度もなかった。\n\nこれからは、作ってくれた人に感謝の気持ちを[4]、「いただきます」と言いたい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0016-1",
+				"stem": "[1]",
+				"choices": [
+					"取っても",
+					"取って",
+					"取ったり",
+					"取るのに"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Vたり、Vたりする: doing things such as V and V; the student picked tomatoes and pulled weeds. The first part とったり needs a matching たり form before した; 取って, 取っても and 取るのに do not pair with it.",
+					"ja": "「Vたり、Vたりする」は、いくつかの行動から例を挙げるときに使う。前に「トマトをとったり」があるので、後も「草を取ったりした」となる。「取って」「取っても」「取るのに」は「とったり」と組み合わせて「した」につなげる形ではない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0016-2",
+				"stem": "[2]",
+				"choices": [
+					"違って",
+					"一緒に",
+					"ともに",
+					"同じで"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Nと違って: unlike N; unlike vegetables from the supermarket, the fresh ones tasted rich. と同じで (the same as) would say the supermarket ones taste just as good, and と一緒に and とともに (together with) do not compare tastes.",
+					"ja": "「Nと違って」は、Nとは違う点を言うときに使う。とったばかりの野菜は、スーパーで買う野菜とは違い、味が濃かったという意味になる。「と同じで」では違いがなくなる。「と一緒に」「とともに」は「いっしょに」という意味で、比べる文にならない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0016-3",
+				"stem": "[3]",
+				"choices": [
+					"たとえば",
+					"そのうえ",
+					"考えてみれば",
+					"それとも"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "考えてみれば: when I think about it; hearing the grandfather's words, the student looks back and realises she had never thought about the people who grow food. それとも (or) offers a choice, そのうえ (on top of that) adds a similar point, and たとえば (for example) gives an example; none introduces this realisation.",
+					"ja": "「考えてみれば」は、あらためて考えて、今まで気づかなかったことに気づいたときに使う。おじいさんの話を聞いて、食べ物を作る人のことを考えたことがなかったと気づいている。「それとも」は選ぶとき、「そのうえ」は付け加えるとき、「たとえば」は例を挙げるときに使うので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0016-4",
+				"stem": "[4]",
+				"choices": [
+					"持って",
+					"持たれて",
+					"持っては",
+					"持たせて"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "気持ちを持って: with a feeling of thanks; the student wants to say itadakimasu feeling grateful to the growers. 持たせて (making someone hold) and 持たれて (being held) change who has the feeling, and 持っては sets up a condition that does not lead to 言いたい.",
+					"ja": "「感謝の気持ちを持って」は、感謝の気持ちを心に持ちながら、という意味で、自分の気持ちを言う文に合う。「持たせて」は人に持たせる使役、「持たれて」は受身で、気持ちを持つ人が変わってしまう。「持っては」は後ろに「いけない」などが来る形で、「言いたい」とつながらない。"
+				}
+			}
+		]
 	}
 ]

@@ -147,7 +147,7 @@ unverified facts marked unverified) must stay the same in both places.
   of the JLPT N2 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
   scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
-  takers: two blind solvers matched the key on every question. Version 1.0 holds 568 questions of 14 types, about eight full exams. It **has not been reviewed by a native speaker**.
+  takers: two blind solvers matched the key on every question. Version 1.1 holds 1,136 questions of 14 types, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **Japanese practice exam (≈ JLPT N3)** (`ja-exam-n3`, type `exam`; bundled): practice-exam questions for
   vocabulary, grammar and reading at about JLPT N3 (#659), each tagged with its question type and the word or
   grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
@@ -156,7 +156,7 @@ unverified facts marked unverified) must stay the same in both places.
   of the JLPT N3 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
   scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
-  takers: two blind solvers matched the key on every question. Version 1.0 holds 584 questions of 12 types, about eight full exams. It **has not been reviewed by a native speaker**.
+  takers: two blind solvers matched the key on every question. Version 1.1 holds 1,168 questions of 12 types, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **Japanese practice exam (≈ JLPT N4)** (`ja-exam-n4`, type `exam`; bundled): practice-exam questions for
   vocabulary, grammar and reading at about JLPT N4 (#659), each tagged with its question type and the word or
   grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
@@ -165,7 +165,7 @@ unverified facts marked unverified) must stay the same in both places.
   of the JLPT N4 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
   scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
-  takers: two blind solvers matched the key on every question. Version 1.0 holds 456 questions of 11 types, about eight full exams. It **has not been reviewed by a native speaker**.
+  takers: two blind solvers matched the key on every question. Version 1.1 holds 912 questions of 11 types, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **Japanese practice exam (≈ JLPT N5)** (`ja-exam-n5`, type `exam`; bundled): practice-exam questions for
   vocabulary, grammar and reading at about JLPT N5 (#659), each tagged with its question type and the word or
   grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
@@ -174,7 +174,7 @@ unverified facts marked unverified) must stay the same in both places.
   of the JLPT N5 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
   scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
-  takers: two blind solvers matched the key on every question. Version 1.0 holds 344 questions of 10 types, about eight full exams. It **has not been reviewed by a native speaker**.
+  takers: two blind solvers matched the key on every question. Version 1.1 holds 688 questions of 10 types, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 1)** (`zh-exam-hsk1`, type `exam`; bundled): practice-exam questions for reading at
   level 1 of the new HSK (HSK 3.0, #659), with pinyin over every word as on the paper, and the exam's layout
   (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,

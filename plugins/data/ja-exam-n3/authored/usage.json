@@ -918,5 +918,925 @@
 				"reading": "えんき"
 			}
 		}
+	},
+	{
+		"id": "n3-usage-0041",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "届く",
+		"choices": [
+			"母に手紙を届いた。",
+			"毎朝七時に会社に届く。",
+			"彼の意見に、私も届いた。",
+			"昨日注文した本が、今朝家に届いた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "届く: (something sent) to arrive at its address, like a book one ordered. Arriving at work oneself is 着く, sending a letter needs the transitive 届ける or 送る, and agreeing with an opinion is 賛成する.",
+			"ja": "「届く」は送った物が相手の所に着くことで、注文した本に合う。自分が会社に行くのは「着く」、手紙を送るのは「届ける・送る」、意見に同じ考えを持つのは「賛成する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "届く",
+				"reading": "とどく"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0042",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "当たる",
+		"choices": [
+			"投げたボールが窓に当たって、ガラスが割れた。",
+			"部屋に入ると、電気が急に当たった。",
+			"駅で、昔の友だちに偶然当たった。",
+			"この服は、私の体にぴったり当たる。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "当たる: (something moving) to hit something, like a ball hitting a window. Meeting a friend by chance is 会う, clothes that fit are 合う, and a light coming on is つく.",
+			"ja": "「当たる」は動いている物がほかの物にぶつかることで、ボールが窓にぶつかる文に合う。友だちに偶然会うのは「会う」、服が体に合うのは「合う」、電気がつくのは「つく」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "当たる",
+				"reading": "あたる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0043",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "通じる",
+		"choices": [
+			"この道は狭いので、車は通じることができない。",
+			"試験に通じて、大学に入れた。",
+			"私の英語が外国の店員に通じて、うれしかった。",
+			"毎日バスで学校に通じている。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "通じる: (words, meaning) to get across, to be understood, like one's English to a shop assistant. Going to school regularly is 通う, cars passing along a road is 通る, and passing an exam is 合格する or 受かる.",
+			"ja": "「通じる」は言ったことが相手にわかることで、英語が店員にわかった文に合う。毎日学校へ行くのは「通う」、車が道を進むのは「通る」、試験にうかるのは「合格する・受かる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "通じる",
+				"reading": "つうじる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0044",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "効く",
+		"choices": [
+			"このかばんは大きくて、物がたくさん効く。",
+			"この薬はよく効くので、すぐに頭の痛みがなくなった。",
+			"先生の話をよく効いてください。",
+			"毎日運動したら、体重が五キロ効いた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "効く: (a medicine, a remedy) to work, to have an effect, like medicine stopping a headache. Listening to a teacher is 聞く, weight going down is 減る, and a bag holding many things is 入る.",
+			"ja": "「効く」は薬などがよい結果を出すことで、頭の痛みがなくなった文に合う。話を耳で受け取るのは「聞く」、体重が少なくなるのは「減る」、かばんに物が入るのは「入る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "効く",
+				"reading": "きく"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0045",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "経つ",
+		"choices": [
+			"この店の料理は、値段がどんどん経っている。",
+			"日本に来てから、もう三年が経った。",
+			"お湯が経ったら、お茶を入れてください。",
+			"薬を飲んだら、熱が経った。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "経つ: (time) to pass, like three years since coming to Japan. Water coming to the boil is 沸く, prices rising is 上がる, and a fever going down is 下がる.",
+			"ja": "「経つ」は時間が過ぎることで、日本に来てから三年という文に合う。お湯が熱くなるのは「沸く」、値段が高くなるのは「上がる」、熱が低くなるのは「下がる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "経つ",
+				"reading": "たつ"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0046",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "回す",
+		"choices": [
+			"かぎを右に回すと、ドアが開く。",
+			"子どもたちが、公園の中を走って回した。",
+			"天気がいいので、洗濯物を外に回した。",
+			"夜十時になったので、テレビを回した。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "回す: to turn something round, like a key in a lock. Turning off the TV is 消す, children running around is the intransitive 回る (走り回る), and hanging washing outside is 干す.",
+			"ja": "「回す」は物をくるくると動かすことで、かぎを回してドアを開ける文に合う。テレビを止めるのは「消す」、子どもが走って動き回るのは自動詞の「回る」、洗濯物を外に出してかわかすのは「干す」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "回す",
+				"reading": "まわす"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0047",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "戻す",
+		"choices": [
+			"部屋が暑いので、エアコンを戻した。",
+			"読み終わった本を、元の棚に戻してください。",
+			"風邪が戻って、また学校に行けるようになった。",
+			"夏休みが終わって、学生が国から戻した。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "戻す: to put something back where it was, like a book on its shelf. Students coming back is the intransitive 戻る, getting over a cold is 治る, and turning on the air conditioner is つける.",
+			"ja": "「戻す」は物を元の場所や状態にかえすことで、本を棚にかえす文に合う。人が帰ってくるのは自動詞の「戻る」、風邪がよくなるのは「治る」、エアコンを動かすのは「つける」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "戻す",
+				"reading": "もどす"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0048",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "抜ける",
+		"choices": [
+			"コップの水が抜けて、床がぬれた。",
+			"毎朝、七時に家を抜ける。",
+			"試験に抜けて、とてもうれしかった。",
+			"歯が一本抜けたので、歯医者に行った。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "抜ける: (a tooth, hair) to come out, to fall out. Leaving home in the morning is 出る, passing an exam is 合格する or 受かる, and water spilling from a glass is こぼれる.",
+			"ja": "「抜ける」は歯や髪などが取れて落ちることで、歯が一本取れた文に合う。朝家を出かけるのは「出る」、試験にうかるのは「合格する・受かる」、コップの水が外に出るのは「こぼれる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "抜ける",
+				"reading": "ぬける"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0049",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "減る",
+		"choices": [
+			"子どもの数が減って、町の小学校が一つなくなった。",
+			"毎日運動して、体重を五キロ減った。",
+			"母の病気が減って、病院から家に帰れた。",
+			"夕方になって、気温が減ってきた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "減る: (a number, an amount) to decrease, like the number of children. 減る is intransitive, so with 体重を one needs 減らす; temperature goes 下がる, and an illness gets better (よくなる, 治る).",
+			"ja": "「減る」は数や量が少なくなることで、子どもの数が少なくなった文に合う。「体重を」と言うときは他動詞の「減らす」、気温は「下がる」、病気は「よくなる・治る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "減る",
+				"reading": "へる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0050",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "配る",
+		"choices": [
+			"庭の木に、毎朝水を配っている。",
+			"毎月、給料の半分を銀行に配っている。",
+			"会議の前に、資料を一人に一枚ずつ配った。",
+			"大きな箱を、二人で二階まで配った。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "配る: to hand things out to each person, like papers before a meeting. Watering a tree is 水をやる, putting money in the bank is 入れる, and carrying a box upstairs is 運ぶ.",
+			"ja": "「配る」は一人一人に物をわたすことで、資料を一枚ずつわたす文に合う。木に水をかけるのは「水をやる」、お金を銀行にあずけるのは「入れる」、箱を持って動かすのは「運ぶ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "配る",
+				"reading": "くばる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0051",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "通す",
+		"choices": [
+			"熱いお茶を少し通してから飲んだ。",
+			"毎日バスで会社に通している。",
+			"針に糸を通すのは、目が悪いと難しい。",
+			"一生懸命勉強して、試験に通した。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "通す: to pass something through an opening, like thread through a needle. Going to work every day is 通う, passing an exam is the intransitive 通る (or 合格する), and letting hot tea cool is 冷ます.",
+			"ja": "「通す」は穴などの中を通らせることで、針の穴に糸を入れる文に合う。毎日会社へ行くのは「通う」、試験にうかるのは自動詞の「通る」や「合格する」、熱いお茶をぬるくするのは「冷ます」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "通す",
+				"reading": "とおす"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0052",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "下ろす",
+		"choices": [
+			"一週間降り続いた雨が、やっと下ろした。",
+			"銀行でお金を三万円下ろした。",
+			"階段を下ろして、一階へ行った。",
+			"薬を飲んだら、熱が下ろしてきた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "下ろす: to take something down, and in particular to withdraw money from the bank. Rain stopping is やむ, a fever going down is the intransitive 下がる, and going downstairs is 下りる.",
+			"ja": "「下ろす」は物を下に移すことで、銀行からお金を出すときにも使う。雨が終わるのは「やむ」、熱が低くなるのは自動詞の「下がる」、階段で下の階へ行くのは「下りる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "下ろす",
+				"reading": "おろす"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0053",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "割る",
+		"choices": [
+			"紙をはさみで、半分に割った。",
+			"強い風で、窓ガラスが割ってしまった。",
+			"古い木が台風で割った。",
+			"皿を落として、割ってしまった。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "割る: to break something hard into pieces (a dish, glass). With ガラスが as subject one needs the intransitive 割れる, a tree in a typhoon falls (倒れる) or snaps (折れる), and paper is cut (切る) with scissors.",
+			"ja": "「割る」はかたい物を落としたり打ったりしてこわすことで、皿を落としてこわした文に合う。「ガラスが」のときは自動詞の「割れる」、木は「倒れる・折れる」、紙をはさみで分けるのは「切る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "割る",
+				"reading": "わる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0054",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "詰める",
+		"choices": [
+			"庭に花の種を詰めた。",
+			"箱にりんごを詰めて、祖母に送った。",
+			"寒くなってきたので、窓を詰めた。",
+			"取れたボタンをシャツに詰めた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "詰める: to pack things tightly into a container, like apples into a box. Closing a window is 閉める, sowing seeds is まく or 植える, and sewing a button back on is 付ける.",
+			"ja": "「詰める」は入れ物の中に物をすきまなく入れることで、箱にりんごを入れる文に合う。窓は「閉める」、種は「まく・植える」、ボタンは「付ける」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "詰める",
+				"reading": "つめる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0055",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "移す",
+		"choices": [
+			"会議の場所を、三階の部屋に移した。",
+			"引っ越しをして、新しいアパートに移した。",
+			"暑かったので、上着を移した。",
+			"電車で、お年寄りに席を移した。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "移す: to move something to another place, like a meeting to a room on the third floor. Moving house oneself is the intransitive 移る or 引っ越す, giving one's seat is 代わる, and taking off a jacket is 脱ぐ.",
+			"ja": "「移す」は物や場所を別の所に動かすことで、会議の場所を別の部屋にかえる文に合う。自分が新しい家に行くのは自動詞の「移る」や「引っ越す」、席をゆずるのは「代わる」、上着を取るのは「脱ぐ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "移す",
+				"reading": "うつす"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0056",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "加える",
+		"choices": [
+			"スープに塩を少し加えると、もっとおいしくなる。",
+			"冬になって、寒さが加えてきた。",
+			"手紙に切手を加えて、ポストに入れた。",
+			"新しいメンバーが、チームに加えた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "加える: to add something to something else, like salt to soup. A new member joining a team is the intransitive 加わる, putting a stamp on a letter is はる, and the cold getting worse is 厳しくなる.",
+			"ja": "「加える」はある物にほかの物を足すことで、スープに塩を入れる文に合う。人がチームに入るのは自動詞の「加わる」、切手は「はる」、寒さが強くなるのは「厳しくなる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "加える",
+				"reading": "くわえる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0057",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "含む",
+		"choices": [
+			"雨の日は、かさを含んで出かける。",
+			"箱にお菓子を含んで、友だちに送った。",
+			"このツアーの値段には、ホテル代も含まれている。",
+			"今日の会議に、新しい人も含んだ。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "含む: to include, to have as part of the whole, like hotel costs included in the price of a tour. Putting sweets in a box is 入れる, taking an umbrella is 持つ, and someone new joining a meeting is 参加する or 加わる.",
+			"ja": "「含む」はある物の中に別の物が一緒に入っていることで、ツアーの値段の中にホテル代が入っている文に合う。お菓子を箱にしまうのは「入れる」、かさは「持つ」、新しい人が会議に出るのは「参加する・加わる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "含む",
+				"reading": "ふくむ"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0058",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "支える",
+		"choices": [
+			"雨が降ってきたので、かさを支えて駅まで歩いた。",
+			"読み終わった本を、棚にきれいに支えた。",
+			"約束の時間を支えて、五分前に着いた。",
+			"足をけがした友だちの体を支えながら、ゆっくり歩いた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "支える: to hold someone or something up so that it does not fall, like a friend with a hurt leg. Holding up an umbrella is さす, being on time is 守る, and putting books in a row is 並べる.",
+			"ja": "「支える」は倒れないように下や横から力を入れて持つことで、けがをした友だちの体を持つ文に合う。かさは「さす」、約束の時間は「守る」、本を棚に順番に置くのは「並べる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "支える",
+				"reading": "ささえる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0059",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "囲む",
+		"choices": [
+			"プレゼントを、きれいな紙で囲んだ。",
+			"家族みんなでテーブルを囲んで、夕食を食べた。",
+			"古い新聞を、ひもで囲んで出した。",
+			"寒いので、首にマフラーを囲んだ。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "囲む: to surround something on all sides, like a family sitting around a table. Putting a scarf round one's neck is 巻く, wrapping a present is 包む, and tying newspapers with string is しばる or 結ぶ.",
+			"ja": "「囲む」はまわりを取りまくことで、家族がテーブルのまわりにすわる文に合う。マフラーは「巻く」、プレゼントを紙でおおうのは「包む」、新聞をひもでまとめるのは「しばる・結ぶ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "囲む",
+				"reading": "かこむ"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0060",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "連絡",
+		"choices": [
+			"新しい言葉を、ノートに何度も書いて連絡した。",
+			"この服は、私の体によく連絡する。",
+			"先生の質問に、手を挙げて連絡した。",
+			"遅れるときは、必ず電話で連絡してください。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "連絡: letting someone know something by phone, email and so on, like calling when you will be late. Answering a teacher's question is 答える, writing new words many times is 覚える or 練習する, and clothes that fit are 合う.",
+			"ja": "「連絡」は電話やメールなどで人に知らせることで、遅れることを電話で知らせる文に合う。質問には「答える」、言葉を何度も書くのは「覚える・練習する」、服が体にちょうどいいのは「合う」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "連絡",
+				"reading": "れんらく"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0061",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "修理",
+		"choices": [
+			"夜遅く寝る悪い習慣を修理したい。",
+			"医者の薬を飲んで、風邪が修理した。",
+			"間違えた答えを、消しゴムで消して修理した。",
+			"壊れた自転車を、店で修理してもらった。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "修理: repairing a machine or object that is broken, like a bicycle. A cold getting better is 治る, and correcting a wrong answer or a bad habit is 直す.",
+			"ja": "「修理」は壊れた機械や物を使えるようにすることで、自転車の文に合う。風邪がよくなるのは「治る」、答えのまちがいや悪い習慣をよくするのは「直す」と言い、「修理」は使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "修理",
+				"reading": "しゅうり"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0062",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "注ぐ",
+		"choices": [
+			"温かいお茶をカップに注いで、客に出した。",
+			"顔に、クリームを注いだ。",
+			"焼いた魚に、塩を少し注いだ。",
+			"書いた手紙を、封筒に注いだ。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "注ぐ: to pour a liquid into a container, like tea into a cup. A letter goes into an envelope with 入れる, cream is put on the face with ぬる, and salt is sprinkled with かける or ふる.",
+			"ja": "「注ぐ」は水やお茶などを入れ物に流し入れることで、お茶をカップに入れる文に合う。手紙は「入れる」、クリームは「ぬる」、塩は「かける・ふる」と言い、どれも液体ではないので「注ぐ」は使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "注ぐ",
+				"reading": "そそぐ"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0063",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "かぶる",
+		"choices": [
+			"朝起きて、すぐに靴下をかぶった。",
+			"寒いので、手袋をかぶった。",
+			"日差しが強いので、帽子をかぶって出かけた。",
+			"本を読むときは、めがねをかぶる。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "かぶる: to put something on one's head, like a hat. Gloves are put on with はめる, socks with はく, and glasses with かける.",
+			"ja": "「かぶる」は帽子などを頭にのせることで、帽子の文に合う。手袋は「はめる」、靴下は「はく」、めがねは「かける」と言い、身につける物によって動詞が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "被る",
+				"reading": "かぶる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0064",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "振る",
+		"choices": [
+			"サッカーの試合で、ボールを足で強く振った。",
+			"強い風で、家の窓ががたがた振った。",
+			"駅で別れるとき、友だちに手を振った。",
+			"自転車のベルを振って、前の人に知らせた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "振る: to wave or shake something held in one's hand, like waving goodbye. Kicking a ball is ける, windows rattling in the wind is 揺れる, and ringing a bicycle bell is 鳴らす.",
+			"ja": "「振る」は手や手に持った物を左右や前後に動かすことで、別れるときに手を動かす文に合う。ボールを足で飛ばすのは「ける」、窓が動くのは「揺れる」、ベルの音を出すのは「鳴らす」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "振る",
+				"reading": "ふる"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0065",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "雇う",
+		"choices": [
+			"うちでは、小さな犬を雇っている。",
+			"店が忙しくなったので、アルバイトを二人雇った。",
+			"この会社に雇って、もう五年になる。",
+			"友だちを、家での夕食に雇った。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "雇う: to employ, to hire someone to work for pay, like a shop taking on part-time staff. Keeping a dog is 飼う, inviting a friend to dinner is 招く or 誘う, and having worked at a company is 勤める (or the passive 雇われる).",
+			"ja": "「雇う」はお金を払って人に働いてもらうことで、店がアルバイトを入れた文に合う。犬は「飼う」、友だちを夕食に呼ぶのは「招く・誘う」、会社で働いているのは「勤める」か、受け身の「雇われる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "雇う",
+				"reading": "やとう"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0066",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "案内",
+		"choices": [
+			"母に、今日は帰りが遅くなると案内した。",
+			"毎朝、犬を公園に案内している。",
+			"先生が学生に、試験の答えを案内した。",
+			"駅で道を聞かれたので、近くの美術館まで案内した。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "案内: showing someone the way, leading them to a place, like taking a person to a museum. A teacher telling students the answers is 教える, letting one's mother know one will be late is 連絡する or 伝える, and taking a dog to the park is 連れて行く.",
+			"ja": "「案内」は道や場所を知らない人をそこまで連れて行くことで、美術館までの道を教えて一緒に行く文に合う。答えは「教える」、帰りが遅くなることは「連絡する・伝える」、犬を公園に行かせるのは「連れて行く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "案内",
+				"reading": "あんない"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0067",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "相談",
+		"choices": [
+			"毎日、ピアノを一時間相談している。",
+			"わからない言葉を、辞書で相談した。",
+			"将来のことで悩んで、先生に相談した。",
+			"先生の話を相談しながら、ノートを取った。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "相談: asking someone for advice or talking a problem over, like going to a teacher when worried about the future. Looking up a word in the dictionary is 調べる, practising the piano is 練習する, and listening to a teacher is 聞く.",
+			"ja": "「相談」は困っていることを人に話して、意見を聞くことで、将来のことを先生に話す文に合う。辞書で言葉を見るのは「調べる」、ピアノをくり返しひくのは「練習する」、先生の話は「聞く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "相談",
+				"reading": "そうだん"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0068",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "整理",
+		"choices": [
+			"長い髪を、美容院で短く整理した。",
+			"引き出しの中の書類を整理して、いらない物を捨てた。",
+			"毎朝走って、体の調子を整理している。",
+			"壊れた時計を、店で整理してもらった。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "整理: putting things in order, sorting what is needed from what is not, like papers in a drawer. Mending a watch is 修理, cutting hair is 切る, and keeping one's body in good shape is 整える.",
+			"ja": "「整理」は散らかった物を分けてきちんとすることで、書類を分けていらない物を捨てる文に合う。時計を直すのは「修理」、髪を短くするのは「切る」、体の調子をよくするのは「整える」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "整理",
+				"reading": "せいり"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0069",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "発見",
+		"choices": [
+			"毎日練習して、テニスが発見した。",
+			"新しい星が発見されたというニュースを見た。",
+			"電話は、百年以上前に発見された。",
+			"来月の旅行の計画を発見した。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "発見: discovering something that existed but was not known, like a new star. Getting better at tennis is 上手になる, the telephone was invented (発明), and a travel plan is made (立てる).",
+			"ja": "「発見」は今まであったがだれも知らなかった物を見つけることで、新しい星の文に合う。テニスがうまくなるのは「上手になる」、電話のように新しく作り出すのは「発明」、計画は「立てる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "発見",
+				"reading": "はっけん"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0070",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "提案",
+		"choices": [
+			"会議で、週に一日は家で仕事をしようと提案した。",
+			"母は毎朝、家族の弁当を提案している。",
+			"彼が本当のことを言っていると提案した。",
+			"父は、合格のお祝いに時計を提案してくれた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "提案: proposing an idea or plan for others to consider, like working from home one day a week. A father giving a watch is くれる or プレゼントする, believing someone is 信じる, and making lunch boxes is 作る.",
+			"ja": "「提案」はみんなに考えや計画を出して、こうしようと言うことで、会議の文に合う。お祝いに物をあげるのは「くれる・プレゼントする」、本当だと思うのは「信じる」、弁当は「作る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "提案",
+				"reading": "ていあん"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0071",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "許可",
+		"choices": [
+			"彼のうそを、許可することはできない。",
+			"この部屋で写真を撮るには、係の人の許可が必要だ。",
+			"試験に許可して、車を運転できるようになった。",
+			"先生に許可して、早く家に帰った。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "許可: permission from someone in charge, like a staff member letting one take photos. Leaving early with the teacher's permission is 許可をもらう, not forgiving a lie is 許す, and passing a test is 合格する.",
+			"ja": "「許可」はしてもいいと認めることで、係の人がいいと言うことが必要だという文に合う。先生にいいと言われたのは「許可をもらう」、うそを責めないのは「許す」、試験にうかるのは「合格する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "許可",
+				"reading": "きょか"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0072",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "到着",
+		"choices": [
+			"子どもが二十歳に到着して、お祝いをした。",
+			"話し合いの結果、二人の意見が到着した。",
+			"飛行機は予定より三十分遅れて、空港に到着した。",
+			"十二月になって、冬が到着した。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "到着: (a person, a vehicle) arriving at a place, like a plane at an airport. Opinions that agree is 一致する, a child turning twenty is 二十歳になる, and winter coming is 冬が来る.",
+			"ja": "「到着」は人や乗り物が目的の場所に着くことで、飛行機が空港に着く文に合う。意見が同じになるのは「一致する」、年は「〜歳になる」、冬は「来る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "到着",
+				"reading": "とうちゃく"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0073",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "完成",
+		"choices": [
+			"子どものころからの夢が完成して、医者になった。",
+			"医者の薬のおかげで、病気が完成した。",
+			"会議は、予定どおり五時に完成した。",
+			"三年かかって、新しい橋がやっと完成した。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "完成: (something being built or made) to be finished, like a new bridge. An illness getting better is 治る, a dream coming true is かなう or 実現する, and a meeting ending is 終わる.",
+			"ja": "「完成」は作っていた物ができあがることで、橋ができあがった文に合う。病気がよくなるのは「治る」、夢が本当になるのは「かなう・実現する」、会議が終わるのは「終わる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "完成",
+				"reading": "かんせい"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0074",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "中止",
+		"choices": [
+			"駅の前で、車が中止した。",
+			"この店は、日曜日が中止です。",
+			"泣いていた子どもが、やっと泣くのを中止した。",
+			"雨のため、明日の運動会は中止になった。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "中止: calling off a planned event, like a sports day because of rain. A car stopping is 止まる, a child stopping crying is やめる, and a shop being closed on Sundays is 休み.",
+			"ja": "「中止」は予定していた行事などをやめることで、運動会がなくなった文に合う。車が動かなくなるのは「止まる」、泣くのを終えるのは「やめる」、店が開いていないのは「休み」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "中止",
+				"reading": "ちゅうし"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0075",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "協力",
+		"choices": [
+			"町の人たちが協力して、川のごみを拾った。",
+			"薬が協力して、熱が下がった。",
+			"道に迷ったおばあさんを協力した。",
+			"この色とあの色は、よく協力している。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "協力: working together toward a shared goal, like townspeople cleaning a river. Helping an old woman who is lost is 助ける, medicine working is 効く, and two colours going well together is 合う.",
+			"ja": "「協力」はみんなで力を合わせて一つのことをすることで、町の人がごみを拾う文に合う。困っている人を手伝うのは「助ける」、薬がよい結果を出すのは「効く」、色が合うのは「合う」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "協力",
+				"reading": "きょうりょく"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0076",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "普段",
+		"choices": [
+			"普段は自転車で通勤しているが、雨の日はバスに乗る。",
+			"部屋をいつも普段にしておく。",
+			"彼女は普段な人で、あまり目立たない。",
+			"長い間会わなかった友だちと、普段に会った。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "普段: usually, on ordinary days, contrasted here with rainy days. An ordinary person is 普通の人, keeping a room tidy is きれいにしておく, and meeting someone after a long time is 久しぶりに会う.",
+			"ja": "「普段」はいつも、特別でない日には、という意味で、雨の日と比べる文に合う。目立たない人は「普通の人」、部屋は「きれいにしておく」、長い間会わなかった人には「久しぶりに会う」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "普段",
+				"reading": "ふだん"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0077",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "印象",
+		"choices": [
+			"試験の印象が、来週発表される。",
+			"先生の話に印象して、泣いてしまった。",
+			"旅行の印象を、たくさん写真に撮った。",
+			"初めて会ったとき、彼にはまじめな人という印象を持った。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "印象: the impression someone or something leaves on you, like the first time you meet a person. One takes photos of scenery (風景), being moved to tears is 感動する, and exam results (結果) are announced.",
+			"ja": "「印象」は見たり会ったりしたときに心に残る感じで、初めて会った人をまじめだと感じる文に合う。写真に撮るのは「風景」など、話に強く心を動かされるのは「感動する」、試験で発表されるのは「結果」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "印象",
+				"reading": "いんしょう"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0078",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "内容",
+		"choices": [
+			"会議の内容を、来られなかった人にメールで伝えた。",
+			"彼は内容がやさしい人だ。",
+			"この箱の内容は、全部おもちゃだ。",
+			"この花は、内容がとてもいい。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "内容: the content of what is said or written, like what was discussed at a meeting. What is inside a box is 中身, a kind person has a gentle 性格, and a flower that is nice has a good smell (におい) or colour (色).",
+			"ja": "「内容」は話や文章などに入っていることがらで、会議で話したことを伝える文に合う。箱の中にある物は「中身」、人のやさしさは「性格」、花のよさは「におい」や「色」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "内容",
+				"reading": "ないよう"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0079",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "順番",
+		"choices": [
+			"道に迷って、駅への順番を人に聞いた。",
+			"試験の順番は、たった三十分だった。",
+			"病院の待合室で、自分の順番が来るのを待った。",
+			"彼は、クラスで一番の順番だ。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "順番: one's turn in an order, like waiting for one's name at a hospital. Being top of the class is about marks (成績), the length of an exam is its time (時間), and directions to the station are 行き方 or 道順.",
+			"ja": "「順番」は決まった並び方の中で自分の番が来ることで、病院で待つ文に合う。クラスで一番なのは「成績」、試験の長さは「時間」、駅への行き方は「行き方・道順」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "順番",
+				"reading": "じゅんばん"
+			}
+		}
+	},
+	{
+		"id": "n3-usage-0080",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "歓迎",
+		"choices": [
+			"友だちを、駅まで歓迎に行った。",
+			"彼の意見に歓迎して、計画が決まった。",
+			"新入生を歓迎するパーティーが、来週開かれる。",
+			"誕生日に、友だちから歓迎をもらった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "歓迎: welcoming someone warmly as a new member or guest, like a party for new students. Going to meet a friend at the station is 迎えに行く, a birthday gift is プレゼント or お祝い, and agreeing with an opinion is 賛成する.",
+			"ja": "「歓迎」は来た人を喜んで迎えることで、新入生のためのパーティーの文に合う。駅に人を迎えに行くのは「迎えに行く」、誕生日にもらうのは「プレゼント・お祝い」、意見に同じ考えを持つのは「賛成する」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "歓迎",
+				"reading": "かんげい"
+			}
+		}
 	}
 ]

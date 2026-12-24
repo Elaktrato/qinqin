@@ -350,5 +350,357 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n4-info-search-0009",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みどり駅 → みなみくうこう　バスの時間\n\n| みどり駅を出る時間 | くうこうに着く時間 | とちゅうでとまる所 |\n| 6:30 | 7:40 | ホテル前・大学前 |\n| 7:15 | 8:05 | とまりません |\n| 8:00 | 9:10 | ホテル前・大学前 |\n| 8:45 | 9:35 | とまりません |\n| 9:30 | 10:40 | ホテル前・大学前 |\n\n【お金】（どこからのっても同じです）\n・大人 1,500円　子ども（小学生）750円\n・小学生より小さい子どもは、大人一人といっしょなら、一人までお金はいりません。\n・行きと帰りのきっぷをいっしょに買うと、大人2,700円、子ども1,350円です。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-info-search-0009-1",
+				"stem": "ホテルにとまっている田中さんは、ホテル前からバスにのって、9時30分までにくうこうに着きたいです。できるだけおそいバスにのりたいです。みどり駅を何時に出るバスにのりますか。",
+				"choices": [
+					"8時",
+					"6時30分",
+					"7時15分",
+					"8時45分"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Only the 6:30, 8:00 and 9:30 buses stop at the hotel. Of these, the 6:30 and 8:00 arrive by 9:30, and the later one is the 8:00 (arriving 9:10). The 6:30 is earlier than needed, and the 7:15 and 8:45 buses do not stop at the hotel.",
+					"ja": "ホテル前にとまるのは、6時30分、8時、9時30分のバスである。その中で9時30分までに着くのは6時30分と8時で、おそいほうは8時のバス（9時10分着）である。6時30分は早すぎる。7時15分と8時45分のバスは、ホテル前にとまらない。"
+				}
+			},
+			{
+				"id": "n4-info-search-0009-2",
+				"stem": "大人二人と、小学生一人と、3さいの子ども一人で、行きと帰りのきっぷをいっしょに買います。ぜんぶでいくらですか。",
+				"choices": [
+					"7,500円",
+					"6,750円",
+					"8,100円",
+					"5,400円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Two adults' return tickets are 2,700 × 2 = 5,400 yen and the schoolchild's is 1,350 yen; the three-year-old travels free with an adult, so 6,750 yen. 7,500 yen uses single fares twice, 8,100 yen also charges the small child, and 5,400 yen leaves out the schoolchild.",
+					"ja": "大人の行きと帰りのきっぷは2,700円が二人で5,400円、小学生は1,350円である。3さいの子どもは大人といっしょなのでお金はいらず、ぜんぶで6,750円になる。7,500円は行きだけのねだんを二回で計算している。8,100円は3さいの子どももお金をはらっている。5,400円は小学生の分を入れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-info-search-0010",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みなとはくぶつかん\n\n【開いている時間】午前9時30分〜午後5時（入れるのは午後4時30分まで）\n【休み】毎週月曜日\n\n| | 一人で来たとき | 20人以上のグループ（一人） |\n| 大人 | 800円 | 600円 |\n| 高校生・大学生 | 500円 | 400円 |\n| 中学生まで | お金はいりません | お金はいりません |\n\n・65さい以上の方は、500円です（グループのときは400円）。\n・毎月さいごの日曜日は「家族の日」です。中学生までの子どもといっしょに来た大人は、半分のねだんになります。\n・高校生と大学生の方は、学生しょうを見せてください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-info-search-0010-1",
+				"stem": "大学生のリーさんは、ふつうの土曜日に、大学生の友だち二人と、三人で行きます。三人でぜんぶでいくらですか。",
+				"choices": [
+					"1,200円",
+					"2,400円",
+					"1,500円",
+					"750円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Three university students each pay 500 yen, so 1,500 yen. 1,200 yen uses the group price, which needs 20 or more people, 2,400 yen is the adult price, and 750 yen takes half off, which only applies on Family Day to adults with children.",
+					"ja": "大学生は一人500円なので、三人で1,500円になる。1,200円はグループのねだんだが、グループは20人以上である。2,400円は大人のねだんである。750円は半分にしているが、それは「家族の日」に子どもと来た大人だけである。"
+				}
+			},
+			{
+				"id": "n4-info-search-0010-2",
+				"stem": "山田さんは、おくさんと小学生の子どもの三人で、5月のさいごの日曜日に行きます。三人でぜんぶでいくらですか。",
+				"choices": [
+					"800円",
+					"1,600円",
+					"1,200円",
+					"400円"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "On the last Sunday of the month adults coming with a child pay half, 400 yen each, and the child is free, so 800 yen. 1,600 yen forgets the Family Day discount, 1,200 yen uses the group price, and 400 yen counts only one adult.",
+					"ja": "毎月さいごの日曜日は「家族の日」なので、子どもと来た大人は半分の400円になる。大人二人で800円、小学生はお金がいらないので、ぜんぶで800円である。1,600円は半分にしていない。1,200円はグループのねだんである。400円は大人を一人しか入れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-info-search-0011",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "やさしい料理教室　6月のクラス\n\n| クラス | 日 | 時間 | 作る料理 | お金 |\n| A | 6月7日（土） | 10:00〜12:00 | カレーとサラダ | 1,500円 |\n| B | 6月11日（水） | 18:30〜20:30 | 魚料理 | 2,000円 |\n| C | 6月15日（日） | 13:00〜15:00 | ケーキ | 1,800円 |\n| D | 6月21日（土） | 10:00〜12:30 | パンとスープ | 1,800円 |\n\n・一つのクラスは12人までです。\n・もうしこみは、クラスの日の5日前までに、電話でしてください。\n・エプロンを持ってきてください。かりるときは、一回100円です。\n・二つ以上のクラスにもうしこむと、二つ目のクラスから300円安くなります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-info-search-0011-1",
+				"stem": "林さんは、パンを作ってみたいです。いつまでに、もうしこまなければなりませんか。",
+				"choices": [
+					"6月16日",
+					"6月20日",
+					"6月14日",
+					"6月10日"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Bread is made in class D on 21 June, and applications close five days before the class, on 16 June. 20 June is only one day before, 14 June is a week before, and 10 June is five days before the cake class C.",
+					"ja": "パンを作るのはDのクラスで、6月21日である。もうしこみはクラスの日の5日前までなので、6月16日までになる。6月20日は1日前、6月14日は1週間前である。6月10日は、Cのクラスの5日前である。"
+				}
+			},
+			{
+				"id": "n4-info-search-0011-2",
+				"stem": "中川さんは、AとCのクラスにもうしこみます。エプロンは持っていないので、二回ともかります。ぜんぶでいくらですか。",
+				"choices": [
+					"3,500円",
+					"3,000円",
+					"3,200円",
+					"2,900円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Class A is 1,500 yen and class C, the second class, is 1,800 − 300 = 1,500 yen, plus 100 yen twice for the apron: 3,200 yen. 3,500 yen forgets the discount, 3,000 yen forgets the aprons, and 2,900 yen takes 300 yen off both classes.",
+					"ja": "Aは1,500円、二つ目のCは1,800円から300円安くなって1,500円である。エプロンを二回かりるので200円を足して、ぜんぶで3,200円になる。3,500円は安くなる分を入れていない。3,000円はエプロンのお金を入れていない。2,900円は二つのクラスとも300円安くしている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-info-search-0012",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "ひがし町からにもつを送るときのねだん\n\n| サイズ | たて・よこ・高さを足した長さ | おもさ | ちかくの町へ | とおくの町へ |\n| 60 | 60cmまで | 2kgまで | 800円 | 1,200円 |\n| 80 | 80cmまで | 5kgまで | 1,000円 | 1,500円 |\n| 100 | 100cmまで | 10kgまで | 1,300円 | 1,900円 |\n| 120 | 120cmまで | 15kgまで | 1,600円 | 2,300円 |\n\n・長さとおもさのサイズがちがうときは、大きいほうのサイズのねだんになります。\n・にもつを店に持ってくると、一つ100円安くなります。\n・家までにもつをとりに行くときは、ねだんはかわりません。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-info-search-0012-1",
+				"stem": "長さを足すと75cmで、おもさが7kgのにもつを、とおくの町へ送ります。にもつは店に持っていきます。いくらですか。",
+				"choices": [
+					"1,400円",
+					"1,900円",
+					"1,200円",
+					"1,800円"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "75 cm is size 80, but 7 kg is size 100, and the larger size counts: 1,900 yen to a distant town, minus 100 yen for bringing it to the shop, makes 1,800 yen. 1,400 yen uses size 80, 1,900 yen forgets the discount, and 1,200 yen is the size-100 price to a nearby town minus 100 yen.",
+					"ja": "長さは80のサイズだが、7kgは100のサイズなので、大きいほうの100になる。とおくの町へは1,900円で、店に持っていくので100円安くなり、1,800円である。1,400円は80のサイズで計算している。1,900円は100円安くなる分を入れていない。1,200円は、ちかくの町へのねだんから100円引いている。"
+				}
+			},
+			{
+				"id": "n4-info-search-0012-2",
+				"stem": "長さを足すと50cmで、おもさが4kgのにもつを、ちかくの町へ送ります。家までとりに来てもらいます。いくらですか。",
+				"choices": [
+					"800円",
+					"900円",
+					"1,000円",
+					"1,500円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "50 cm is size 60, but 4 kg is size 80, so the size-80 price to a nearby town, 1,000 yen, applies; collection from home does not change the price. 800 yen goes by length only, 900 yen takes off the shop discount, and 1,500 yen is the price to a distant town.",
+					"ja": "長さは60のサイズだが、4kgは80のサイズなので、80のサイズのねだんになる。ちかくの町へは1,000円で、家にとりに来てもらっても、ねだんはかわらない。800円は長さだけで考えている。900円は、店に持っていくときの100円を引いている。1,500円は、とおくの町へのねだんである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-info-search-0013",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みどり駅の近くのアパート　へやのしょうかい\n\n| へや | やちん（1か月） | 駅から歩いて | へやの数 | そのほか |\n| A | 52,000円 | 5分 | 1 | 2かい・ペットはだめ |\n| B | 45,000円 | 15分 | 1 | 1かい・ペットとすめる |\n| C | 60,000円 | 8分 | 2 | 3かい・ペットとすめる |\n| D | 48,000円 | 10分 | 1 | 2かい・ペットはだめ |\n\n・毎月、やちんのほかに、3,000円かかります。（Cのへやだけは、かかりません）\n・どのへやも、すむ前に一度見ることができます。電話でよやくしてください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-info-search-0013-1",
+				"stem": "リサさんは、ねこといっしょにすみたいです。駅から歩いて10分以内のへやがいいです。どのへやがいいですか。",
+				"choices": [
+					"Aのへや",
+					"Cのへや",
+					"Bのへや",
+					"Dのへや"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Only rooms B and C allow pets, and of these only C is within ten minutes of the station (8 minutes). B is 15 minutes away, and A and D do not allow pets.",
+					"ja": "ペットとすめるのはBとCのへやで、その中で駅から10分以内なのは、8分のCだけである。Bは駅から15分かかる。AとDは、ペットとすむことができない。"
+				}
+			},
+			{
+				"id": "n4-info-search-0013-2",
+				"stem": "駅から歩いて10分以内のへやで、毎月はらうお金がいちばん安いのはどれですか。",
+				"choices": [
+					"Bのへやで、1か月48,000円",
+					"Dのへやで、1か月48,000円",
+					"Dのへやで、1か月51,000円",
+					"Aのへやで、1か月55,000円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Rooms A, C and D are within ten minutes. Adding the 3,000-yen monthly charge, A is 55,000, C is 60,000 (no charge) and D is 51,000 yen, so D is cheapest. B is 15 minutes away, 48,000 yen for D forgets the monthly charge, and A costs more than D.",
+					"ja": "駅から10分以内のへやはA、C、Dである。毎月の3,000円を足すと、Aは55,000円、Cは60,000円（3,000円はかからない）、Dは51,000円なので、Dがいちばん安い。Bは駅から15分なので合わない。Dの48,000円は3,000円を足していない。AはDより高い。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-info-search-0014",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "いちごがり　あおぞらのうえん（1月5日〜5月6日）\n\n| | 1月〜3月 | 4月〜5月 |\n| 大人（中学生から） | 2,000円 | 1,600円 |\n| 子ども（小学生） | 1,500円 | 1,200円 |\n| 3さいから、小学生より小さい子ども | 800円 | 600円 |\n\n・2さいまでの子どもは、お金はいりません。\n・時間は30分です。その間は、いちごをすきなだけ食べられます。\n・いちごを持って帰りたいときは、1パック500円で買えます。\n・土曜日と日曜日は、電話でよやくをしてください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-info-search-0014-1",
+				"stem": "3月に、大人二人と、小学生一人と、4さいの子ども一人で行きます。いちごは買いません。ぜんぶでいくらですか。",
+				"choices": [
+					"5,000円",
+					"6,300円",
+					"5,500円",
+					"7,000円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In March adults pay 2,000 yen each, the schoolchild 1,500 yen and the four-year-old 800 yen: 6,300 yen. 5,000 yen uses the April–May prices, 5,500 yen leaves out the four-year-old, and 7,000 yen charges the four-year-old the schoolchild price.",
+					"ja": "3月は、大人2,000円が二人で4,000円、小学生1,500円、4さいの子ども800円なので、ぜんぶで6,300円になる。5,000円は4月〜5月のねだんで計算している。5,500円は4さいの子どもの分を入れていない。7,000円は4さいの子どもを小学生のねだんで計算している。"
+				}
+			},
+			{
+				"id": "n4-info-search-0014-2",
+				"stem": "4月の日曜日に、中学生のけんじさんがお母さんと二人で行って、いちごを1パック買って帰ります。ぜんぶでいくらですか。",
+				"choices": [
+					"3,700円",
+					"4,500円",
+					"3,200円",
+					"3,300円"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In April both a junior-high student and an adult pay the adult price, 1,600 yen each, plus 500 yen for one pack: 3,700 yen. 4,500 yen uses the January–March price, 3,200 yen forgets the pack, and 3,300 yen charges Kenji the schoolchild price.",
+					"ja": "中学生からは大人のねだんなので、4月は二人とも1,600円で3,200円、それに1パック500円を足して3,700円になる。4,500円は1月〜3月のねだんで計算している。3,200円はパックのお金を入れていない。3,300円は、けんじさんを小学生のねだんで計算している。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-info-search-0015",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みどり町図書館　かりられるもの\n\n| かりられるもの | 一人何こまで | かりられる長さ |\n| 本 | 10さつ | 2週間 |\n| ざっし | 5さつ | 1週間 |\n| CD・DVD | 合わせて3まい | 1週間 |\n\n・今月出たざっしは、かりられません。図書館の中で読んでください。\n・かりたものは、1回だけ、もう1週間かりることができます。ほかの人がよやくしているときは、できません。\n・かえすのがおくれると、おくれた日の数と同じ日の間、何もかりることができません。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-info-search-0015-1",
+				"stem": "5月1日に、本を3さつとDVDを1まいかりました。どちらも、もう1週間かりることにしました。だれもよやくしていません。いつまでにかえせばいいですか。",
+				"choices": [
+					"本もDVDも、5月15日",
+					"本は5月15日、DVDは5月8日",
+					"本もDVDも、5月22日",
+					"本は5月22日、DVDは5月15日"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Books are lent for two weeks (to 15 May) and DVDs for one week (to 8 May); one extra week makes 22 May for the books and 15 May for the DVD. Giving both the same date ignores the different periods, and 15 and 8 May forget the extension.",
+					"ja": "本は2週間なので5月15日まで、DVDは1週間なので5月8日までである。どちらももう1週間かりるので、本は5月22日、DVDは5月15日になる。本とDVDを同じ日にするのは、かりられる長さのちがいを考えていない。5月15日と5月8日は、もう1週間かりる分を入れていない。"
+				}
+			},
+			{
+				"id": "n4-info-search-0015-2",
+				"stem": "つぎのうち、一人でかりることができないのはどれですか。",
+				"choices": [
+					"先月出たざっしを、3さつ",
+					"本を、10さつ",
+					"CDを2まいと、DVDを1まい",
+					"今月出たざっしを、1さつ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "This month's magazines cannot be borrowed and must be read in the library. Three back issues are within the limit of five, ten books is exactly the limit, and two CDs plus one DVD make three, the allowed total.",
+					"ja": "今月出たざっしはかりられないので、図書館の中で読まなければならない。先月のざっしは5さつまでなので、3さつかりられる。本は10さつまでかりられる。CDとDVDは合わせて3まいまでなので、2まいと1まいはかりられる。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-info-search-0016",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "あおばこうえん　フリーマーケット\nお店を出したい方へ\n\n【日】10月12日（日）9:00〜15:00（雨のときは、10月19日（日）にします）\n\n| 場所の大きさ | お金 | 車 |\n| 小（2m×2m） | 1,000円 | とめられません |\n| 中（3m×3m） | 1,500円 | とめられません |\n| 大（4m×4m） | 2,500円 | 1台とめられます |\n\n・食べ物や飲み物は、売ることができません。\n・テーブルは、一つ300円でかりられます。\n・もうしこみは、9月30日までに、メールでしてください。\n・一つの家族がかりられる場所は、一つだけです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-info-search-0016-1",
+				"stem": "木村さんは、車で行って、場所の近くに車をとめたいです。テーブルも二つかりたいです。いくらはらいますか。",
+				"choices": [
+					"2,800円",
+					"3,100円",
+					"2,100円",
+					"2,500円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Only the large space comes with parking, 2,500 yen, and two tables cost 600 yen: 3,100 yen. 2,800 yen counts only one table, 2,100 yen uses the medium space, which has no parking, and 2,500 yen forgets the tables.",
+					"ja": "車をとめられるのは「大」の場所だけで、2,500円である。テーブル二つで600円を足して、3,100円になる。2,800円はテーブルを一つしか入れていない。2,100円は「中」の場所だが、車をとめられない。2,500円はテーブルのお金を入れていない。"
+				}
+			},
+			{
+				"id": "n4-info-search-0016-2",
+				"stem": "このフリーマーケットについて、正しいのはどれですか。",
+				"choices": [
+					"手作りのケーキを売ってもいい。",
+					"電話でもうしこむことができる。",
+					"一つの家族が、場所を二つかりてもいい。",
+					"雨がふったら、つぎの週の日曜日にする。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "If it rains the market moves to the following Sunday, 19 October. Food cannot be sold, applications are by email only, and each family may rent only one space.",
+					"ja": "雨のときは、つぎの週の日曜日の10月19日にすると書いてある。食べ物は売ることができない。もうしこみはメールでする。一つの家族がかりられる場所は一つだけである。"
+				}
+			}
+		]
 	}
 ]

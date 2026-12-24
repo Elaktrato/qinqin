@@ -797,5 +797,741 @@
 			"en": "シャワーを あびて から ばんごはんを 食べます: I take a shower and then eat dinner. てから follows the て form あびて, whose object シャワーを is already given, and ばんごはんを is the object of 食べます at the end. The ★ part is あびて.",
 			"ja": "「シャワーを あびて から ばんごはんを 食べます」の順になる。「てから」はて形の「あびて」に付く。「ばんごはんを」は最後の「食べます」の目的語。★に入るのは「あびて」。"
 		}
+	},
+	{
+		"id": "n5-sentence-order-0033",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "あしたは ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 行きます。",
+		"choices": [
+			"雨が",
+			"かさを",
+			"ふるから",
+			"もって"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			2,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "雨が ふるから かさを もって 行きます: it will rain, so I will take an umbrella. 雨がふるから gives the reason, and かさをもって goes right before 行きます (go taking an umbrella). The ★ part is かさを.",
+			"ja": "「雨が ふるから かさを もって 行きます」の順になる。「雨がふるから」が理由で、「かさをもって」は「行きます」のすぐ前に来る。★に入るのは「かさを」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0034",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "わたしは きのう ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 。",
+		"choices": [
+			"父が",
+			"ケーキを",
+			"買った",
+			"食べました"
+		],
+		"answer": 2,
+		"order": [
+			0,
+			2,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "父が 買った ケーキを 食べました: I ate the cake my father bought. 父が買った describes ケーキ, so it comes right before it, and 食べました ends the sentence. The ★ part is 買った.",
+			"ja": "「父が 買った ケーキを 食べました」の順になる。「父が買った」が「ケーキ」を説明するので、そのすぐ前に来る。文の終わりは「食べました」。★に入るのは「買った」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0035",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "日本語の ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ あります。",
+		"choices": [
+			"月よう日",
+			"と",
+			"クラスは",
+			"木よう日に"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "日本語の クラスは 月よう日 と 木よう日に あります: the Japanese class is on Mondays and Thursdays. クラスは follows 日本語の, と joins the two days, and only the second day carries に. The ★ part is 月よう日.",
+			"ja": "「日本語の クラスは 月よう日 と 木よう日に あります」の順になる。「日本語の」のあとに「クラスは」が来て、「と」が二つの曜日をつなぎ、「に」はあとの曜日だけにつく。★に入るのは「月よう日」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0036",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "テーブルの ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 。",
+		"choices": [
+			"みかんが",
+			"上に",
+			"あります",
+			"りんごと"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "テーブルの 上に りんごと みかんが あります: there are apples and mandarins on the table. 上に follows テーブルの, りんごと joins the two fruits before みかんが, and あります ends the sentence. The ★ part is あります.",
+			"ja": "「テーブルの 上に りんごと みかんが あります」の順になる。「テーブルの」のあとに「上に」が来て、「りんごと」が「みかんが」の前で二つをつなぎ、文の終わりは「あります」。★に入るのは「あります」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0037",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：田中さんは どの 人ですか。\nB：あの ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ です。",
+		"choices": [
+			"かみが",
+			"高くて",
+			"せが",
+			"長い 人"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "あの せが 高くて かみが 長い 人 です: that person who is tall and has long hair. せがたかい and かみがながい both describe 人, the て-form 高くて links them, and 長い人 must come last. The ★ part is 高くて.",
+			"ja": "「あの せが 高くて かみが 長い 人 です」の順になる。「せが高い」と「かみが長い」が「人」を説明し、て形の「高くて」で二つをつなぐので、「長い人」が最後に来る。★に入るのは「高くて」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0038",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ よ。",
+		"choices": [
+			"前の",
+			"パンやは",
+			"駅の",
+			"おいしいです"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "この 駅の 前の パンやは おいしいです よ: the bakery in front of this station is good. この駅の前の describes パンや, and おいしいです comes before よ. The ★ part is おいしいです.",
+			"ja": "「この 駅の 前の パンやは おいしいです よ」の順になる。「この駅の前の」が「パンや」を説明し、「おいしいです」が「よ」の前に来る。★に入るのは「おいしいです」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0039",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：いっしょに ひるごはんを 食べませんか。\nB：すみません、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 。",
+		"choices": [
+			"わたしは",
+			"ました",
+			"もう",
+			"食べ"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			2,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "わたしは もう 食べ ました: I have already eaten. もう comes before the verb, and the stem 食べ and the ending ました together make 食べました. The ★ part is 食べ.",
+			"ja": "「わたしは もう 食べ ました」の順になる。「もう」は動詞の前に来て、「食べ」と「ました」で「食べました」になる。★に入るのは「食べ」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0040",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "わたしは ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 。",
+		"choices": [
+			"あまり",
+			"ものが",
+			"すきじゃありません",
+			"あまい"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "あまい ものが あまり すきじゃありません: I don't like sweet things much. あまい describes もの, and あまり goes with the negative すきじゃありません, which ends the sentence. The ★ part is すきじゃありません.",
+			"ja": "「あまい ものが あまり すきじゃありません」の順になる。「あまい」が「もの」を説明し、「あまり」は否定の「すきじゃありません」といっしょに使い、それが文の終わりに来る。★に入るのは「すきじゃありません」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0041",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "わたしの ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ です。",
+		"choices": [
+			"とる",
+			"しゃしんを",
+			"しゅみは",
+			"こと"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "わたしの しゅみは しゃしんを とる こと です: my hobby is taking photos. しゅみは follows わたしの, and しゃしんをとる describes こと, which comes before です. The ★ part is しゃしんを.",
+			"ja": "「わたしの しゅみは しゃしんを とる こと です」の順になる。「わたしの」のあとに「しゅみは」が来て、「しゃしんをとる」が「こと」を説明する。★に入るのは「しゃしんを」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0042",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：すみません、＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ か。\nB：あの かどを 右へ まがって ください。",
+		"choices": [
+			"ありません",
+			"ちかくに",
+			"この",
+			"ゆうびんきょくは"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			1,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "この ちかくに ゆうびんきょくは ありません か: isn't there a post office near here? このちかくに gives the place, and ありませんか asks politely. The ★ part is ありません.",
+			"ja": "「この ちかくに ゆうびんきょくは ありません か」の順になる。「このちかくに」が場所を表し、「ありませんか」でていねいにたずねる。★に入るのは「ありません」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0043",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "母は ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 。",
+		"choices": [
+			"六時に",
+			"そうじを します",
+			"おきて",
+			"毎あさ"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "毎あさ 六時に おきて そうじを します: every morning she gets up at six and cleans. The time words come first, and the て-form おきて joins the first action to the next one. The ★ part is そうじを します.",
+			"ja": "「毎あさ 六時に おきて そうじを します」の順になる。時を表すことばが先に来て、て形の「おきて」が次の動作につなぐ。★に入るのは「そうじを します」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0044",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "これは ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ です。",
+		"choices": [
+			"かりた",
+			"きのう",
+			"本",
+			"としょかんで"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "きのう としょかんで かりた 本 です: this is the book I borrowed from the library yesterday. きのう and としょかんで go with かりた, which describes 本. The ★ part is かりた.",
+			"ja": "「きのう としょかんで かりた 本 です」の順になる。「きのう」「としょかんで」は「かりた」にかかり、「かりた」が「本」を説明する。★に入るのは「かりた」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0045",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "きょうは ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 。",
+		"choices": [
+			"ないです",
+			"さむく",
+			"きのう",
+			"より"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "きのう より さむく ないです: today is not colder than yesterday. より follows what is compared, きのう, and さむくないです is the negative of さむい. The ★ part is より.",
+			"ja": "「きのう より さむく ないです」の順になる。「より」はくらべるもの「きのう」のあとに来て、「さむくないです」は「さむい」の否定。★に入るのは「より」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0046",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "わたしの へやには ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 、つくえは ありません。",
+		"choices": [
+			"ベッドも",
+			"が",
+			"あります",
+			"テレビも"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "テレビも ベッドも あります が、つくえは ありません: there is a TV and a bed, but no desk. The two nouns with も come first, あります follows, and が (but) leads to the contrast. The ★ part is あります.",
+			"ja": "「テレビも ベッドも あります が、つくえは ありません」の順になる。「も」のついた二つの名詞が先に来て、「あります」のあとに「が」が来て反対のことにつなぐ。★に入るのは「あります」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0047",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：どこで ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ か。\nB：駅の 前の 店で 買いました。",
+		"choices": [
+			"買いました",
+			"ぼうしを",
+			"きれいな",
+			"その"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "その きれいな ぼうしを 買いました か: where did you buy that pretty hat? その and きれいな both describe ぼうし, and 買いました comes before か. The ★ part is ぼうしを.",
+			"ja": "「その きれいな ぼうしを 買いました か」の順になる。「その」と「きれいな」が「ぼうし」を説明し、「買いました」が「か」の前に来る。★に入るのは「ぼうしを」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0048",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：田中さんは ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ か。\nB：テニスです。",
+		"choices": [
+			"どんな",
+			"すき",
+			"です",
+			"スポーツが"
+		],
+		"answer": 0,
+		"order": [
+			0,
+			3,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "田中さんは どんな スポーツが すき です か: what kind of sport does Tanaka like? どんな goes right before a noun, スポーツ, and すきです comes before か. The ★ part is どんな.",
+			"ja": "「田中さんは どんな スポーツが すき です か」の順になる。「どんな」は名詞「スポーツ」のすぐ前に来て、「すきです」が「か」の前に来る。★に入るのは「どんな」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0049",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ください。",
+		"choices": [
+			"電話ばんごうを",
+			"書いて",
+			"名前と",
+			"かみに"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "この かみに 名前と 電話ばんごうを 書いて ください: please write your name and phone number on this paper. かみに follows この, 名前と joins the two things to write, and 書いて comes before ください. The ★ part is 名前と.",
+			"ja": "「この かみに 名前と 電話ばんごうを 書いて ください」の順になる。「この」のあとに「かみに」が来て、「名前と」が書く二つのものをつなぎ、「書いて」が「ください」の前に来る。★に入るのは「名前と」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0050",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "きのうは ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ から、学校を 休みました。",
+		"choices": [
+			"あたまも",
+			"あって",
+			"いたかった",
+			"ねつが"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "ねつが あって あたまも いたかった から: I had a fever and my head hurt too, so I stayed away from school. ねつがあって is joined by the て-form to あたまもいたかった, which comes right before から. The ★ part is あって.",
+			"ja": "「ねつが あって あたまも いたかった から」の順になる。「ねつがあって」がて形で「あたまもいたかった」につながり、それが「から」のすぐ前に来る。★に入るのは「あって」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0051",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "あの ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ は 何ですか。",
+		"choices": [
+			"となりに",
+			"たてものの",
+			"ある 店",
+			"高い"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "あの 高い たてものの となりに ある 店 は 何ですか: what is the shop next to that tall building? 高い describes たてもの, and たてもののとなりにある describes 店. The ★ part is たてものの.",
+			"ja": "「あの 高い たてものの となりに ある 店 は 何ですか」の順になる。「高い」が「たてもの」を説明し、「たてもののとなりにある」が「店」を説明する。★に入るのは「たてものの」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0052",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "あしたの あさは ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ でしょう。",
+		"choices": [
+			"山の",
+			"ふる",
+			"ゆきが",
+			"ほうで"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			3,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "あしたの あさは 山の ほうで ゆきが ふる でしょう: tomorrow morning it will probably snow in the mountains. 山のほうで gives the place, and ゆきがふる comes before でしょう. The ★ part is ほうで.",
+			"ja": "「あしたの あさは 山の ほうで ゆきが ふる でしょう」の順になる。「山のほうで」が場所を表し、「ゆきがふる」が「でしょう」の前に来る。★に入るのは「ほうで」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0053",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "わたしの あには ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ です。",
+		"choices": [
+			"先生",
+			"えいごを",
+			"おしえて いる",
+			"大学で"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "わたしの あには 大学で えいごを おしえて いる 先生 です: my older brother is a teacher who teaches English at a university. 大学でえいごをおしえている describes 先生, which comes before です. The ★ part is 先生.",
+			"ja": "「わたしの あには 大学で えいごを おしえて いる 先生 です」の順になる。「大学でえいごをおしえている」が「先生」を説明し、「先生」が「です」の前に来る。★に入るのは「先生」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0054",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：駅は どこですか。\nB：この 道を ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ です。",
+		"choices": [
+			"五分ぐらい",
+			"ところ",
+			"まっすぐ",
+			"行った"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			0,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "この 道を まっすぐ 五分ぐらい 行った ところ です: it is about five minutes straight along this road. まっすぐ and 五分ぐらい go with 行った, which describes ところ. The ★ part is 行った.",
+			"ja": "「この 道を まっすぐ 五分ぐらい 行った ところ です」の順になる。「まっすぐ」「五分ぐらい」は「行った」にかかり、「行った」が「ところ」を説明する。★に入るのは「行った」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0055",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：あしたの ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ か。\nB：朝の 九時です。",
+		"choices": [
+			"です",
+			"しごとは",
+			"から",
+			"何時"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "あしたの しごとは 何時 から です か: what time does your work start tomorrow? あしたの must be followed by a noun, so しごとは comes next as the topic. 何時 から (from what time) is the question part, and です goes right before か. No other order makes a sentence, so the ★ part is です.",
+			"ja": "「あしたの しごとは 何時 から です か」の順になる。「あしたの」のあとには名詞が来るので、話題の「しごとは」が続く。「何時から」が聞きたいことで、「です」は「か」のすぐ前に来る。ほかの順では文にならないので、★に入るのは「です」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0056",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "これは ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ しゃしんです。",
+		"choices": [
+			"うみで",
+			"とった",
+			"なつ休みに",
+			"行った"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "これは なつ休みに 行った うみで とった しゃしんです: this is a photo I took at the sea I went to in the summer holidays. なつ休みに goes with 行った, 行った describes うみ, うみで goes with とった, and とった describes しゃしん, so it comes right before it. Each part fits only one place, so the ★ part is とった.",
+			"ja": "「これは なつ休みに 行った うみで とった しゃしんです」の順になる。「なつ休みに」は「行った」にかかり、「行った」が「うみ」を説明する。「うみで」は「とった」にかかり、「とった」が「しゃしん」を説明するので、そのすぐ前に来る。どの部分も入る場所は一つだけなので、★に入るのは「とった」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0057",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：ひるごはんは ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ か。\nB：ラーメンが いいです。",
+		"choices": [
+			"食べ",
+			"です",
+			"何を",
+			"たい"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "ひるごはんは 何を 食べ たい です か: what do you want to eat for lunch? 何を is the object, the stem 食べ takes たい, and です comes before か. The ★ part is 食べ.",
+			"ja": "「ひるごはんは 何を 食べ たい です か」の順になる。「何を」が目的語で、「食べ」に「たい」がつき、「です」が「か」の前に来る。★に入るのは「食べ」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0058",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "わたしの ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 、とても 小さいです。",
+		"choices": [
+			"中に あって",
+			"山の",
+			"生まれた",
+			"まちは"
+		],
+		"answer": 2,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "わたしの 生まれた まちは 山の 中に あって、とても 小さいです: the town where I was born is in the mountains and is very small. 生まれた describes まち, and 山の中にあって links to the end of the sentence. The ★ part is 生まれた.",
+			"ja": "「わたしの 生まれた まちは 山の 中に あって、とても 小さいです」の順になる。「生まれた」が「まち」を説明し、「山の中にあって」が文の後ろにつながる。★に入るのは「生まれた」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0059",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：この ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ か。\nB：はい、わたしのです。ありがとう ございます。",
+		"choices": [
+			"です",
+			"あなたの",
+			"あおい",
+			"かさは"
+		],
+		"answer": 2,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "この あおい かさは あなたの です か: is this blue umbrella yours? この and あおい describe かさ, and あなたの comes before です. The ★ part is あおい.",
+			"ja": "「この あおい かさは あなたの です か」の順になる。「この」と「あおい」が「かさ」を説明し、「あなたの」が「です」の前に来る。★に入るのは「あおい」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0060",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "子どもたちが ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 。",
+		"choices": [
+			"下で あそんで います",
+			"こうえんの",
+			"大きな",
+			"木の"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "こうえんの 大きな 木の 下で あそんで います: the children are playing under the big tree in the park. 大きな describes 木, and 木の下で gives the place of あそんでいます. The ★ part is 木の.",
+			"ja": "「こうえんの 大きな 木の 下で あそんで います」の順になる。「大きな」が「木」を説明し、「木の下で」があそんでいる場所を表す。★に入るのは「木の」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0061",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：きのう ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ か。\nB：いいえ、うちで 本を 読んで いました。",
+		"choices": [
+			"は",
+			"行き",
+			"ました",
+			"どこかへ"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			3,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "きのう は どこかへ 行き ました か: did you go anywhere yesterday? は follows きのう, どこかへ comes before the verb, and the stem 行き and the ending ました together make 行きました. The ★ part is どこかへ.",
+			"ja": "「きのう は どこかへ 行き ました か」の順になる。「きのう」のあとに「は」が来て、「どこかへ」が動詞の前に来て、「行き」と「ました」で「行きました」になる。★に入るのは「どこかへ」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0062",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：お国は どちらですか。\nB：＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 。",
+		"choices": [
+			"来ました",
+			"から",
+			"タイ",
+			"わたしは"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "わたしは タイ から 来ました: I come from Thailand. から follows the country, タイ, and 来ました ends the sentence. The ★ part is タイ.",
+			"ja": "「わたしは タイ から 来ました」の順になる。「から」は国の名前「タイ」のあとに来て、「来ました」で文が終わる。★に入るのは「タイ」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0063",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "これは ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ りょうりです。",
+		"choices": [
+			"母が",
+			"上手に",
+			"いちばん",
+			"つくる"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			2,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "これは 母が いちばん 上手に つくる りょうりです: this is the dish my mother makes best. 母がいちばん上手につくる describes りょうり, and 上手に goes right before the verb つくる. The ★ part is つくる.",
+			"ja": "「これは 母が いちばん 上手に つくる りょうりです」の順になる。「母がいちばん上手につくる」が「りょうり」を説明し、「上手に」は動詞「つくる」のすぐ前に来る。★に入るのは「つくる」。"
+		}
+	},
+	{
+		"id": "n5-sentence-order-0064",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "A：すみません、トイレは ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ か。\nB：二かいです。",
+		"choices": [
+			"何かいに",
+			"この",
+			"あります",
+			"たてものの"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "トイレは この たてものの 何かいに あります か: on which floor of this building is the toilet? このたてものの comes before 何かいに, and ありますか ends the question. The ★ part is 何かいに.",
+			"ja": "「トイレは この たてものの 何かいに あります か」の順になる。「このたてものの」が「何かいに」の前に来て、「ありますか」で終わる。★に入るのは「何かいに」。"
+		}
 	}
 ]

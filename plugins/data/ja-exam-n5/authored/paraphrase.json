@@ -550,5 +550,557 @@
 				"reading": "おなか"
 			}
 		}
+	},
+	{
+		"id": "n5-paraphrase-0025",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あには　__いつも__　七時に　おきます。",
+		"choices": [
+			"あには　ときどき　七時に　おきます。",
+			"あには　にちようびだけ　七時に　おきます。",
+			"あには　七時に　おきた　ことが　ありません。",
+			"あには　毎日　七時に　おきます。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "いつも means always, so my brother gets up at seven every day (毎日). ときどき is only sometimes, にちようびだけ is only on Sundays, and おきた　ことが　ありません says he has never done it.",
+			"ja": "「いつも」はどんなときも同じということで、「毎日七時におきる」と同じ意味になる。「ときどき」は時々だけ、「にちようびだけ」は日曜日だけで、「おきたことがありません」は一度もないという意味である。"
+		},
+		"tests": {
+			"word": {
+				"form": "いつも",
+				"reading": "いつも"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0026",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "わたしは　__ときどき__　テニスを　します。",
+		"choices": [
+			"わたしは　毎日　テニスを　します。",
+			"わたしは　テニスを　する　日も　しない　日も　あります。",
+			"わたしは　テニスを　ぜんぜん　しません。",
+			"わたしは　テニスを　した　ことが　ありません。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ときどき means sometimes: there are days I play tennis and days I do not. 毎日 is every day, and ぜんぜん　しません and した　ことが　ありません both mean not at all.",
+			"ja": "「ときどき」は時々という意味で、テニスをする日もしない日もあるということである。「毎日」はいつもすることで、「ぜんぜんしません」「したことがありません」は全然しないという意味になる。"
+		},
+		"tests": {
+			"word": {
+				"form": "時々",
+				"reading": "ときどき"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0027",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__すぐ__　かえって　きて　ください。",
+		"choices": [
+			"ゆっくり　かえって　きて　ください。",
+			"あした　かえって　きて　ください。",
+			"はやく　かえって　きて　ください。",
+			"あとで　かえって　きて　ください。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "すぐ means right away, so it is close to はやく (soon, quickly). ゆっくり means taking your time, and あした and あとで put the return later, not right away.",
+			"ja": "「すぐ」は時間をおかないでという意味で、「はやく」と同じ意味になる。「ゆっくり」は時間をかけること、「あした」「あとで」は後になってからで、すぐではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "直ぐ",
+				"reading": "すぐ"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0028",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この　くつは　__すこし__　高いです。",
+		"choices": [
+			"この　くつは　とても　高いです。",
+			"この　くつは　ぜんぜん　高くないです。",
+			"この　くつは　いちばん　高いです。",
+			"この　くつは　ちょっと　高いです。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "すこし means a little, the same as ちょっと. とても means very, ぜんぜん　高くない means not expensive at all, and いちばん means the most expensive of all.",
+			"ja": "「すこし」は少しという意味で、「ちょっと」と同じである。「とても」は程度が大きいこと、「ぜんぜん高くない」は全く高くないこと、「いちばん」は一番高いことで、意味がちがう。"
+		},
+		"tests": {
+			"word": {
+				"form": "少し",
+				"reading": "すこし"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0029",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "ケーキを　__ぜんぶ__　食べました。",
+		"choices": [
+			"ケーキは　まだ　たくさん　あります。",
+			"ケーキを　はんぶん　食べました。",
+			"ケーキは　もう　ありません。",
+			"ケーキは　一つも　食べませんでした。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ぜんぶ means all of it, so after eating the whole cake there is none left. If there is still a lot, or only half was eaten, not all of it was eaten, and 一つも　食べませんでした means none was eaten.",
+			"ja": "「ぜんぶ」は全部という意味で、全部食べたのでケーキはもうない。「まだたくさんあります」「はんぶん食べました」では全部ではなく、「一つも食べませんでした」は全く食べていないことになる。"
+		},
+		"tests": {
+			"word": {
+				"form": "全部",
+				"reading": "ぜんぶ"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0030",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あねと　__いっしょに__　かいものに　行きました。",
+		"choices": [
+			"わたしは　ひとりで　かいものに　行きました。",
+			"わたしは　あねと　ふたりで　かいものに　行きました。",
+			"あねは　ひとりで　かいものに　行きました。",
+			"あねは　わたしと　かいものに　行きませんでした。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "いっしょに means together: my sister and I went shopping as a pair (ふたりで). ひとりで means alone, which says one of us did not go along, and あねは　わたしと　かいものに　行きませんでした says she did not go with me at all.",
+			"ja": "「いっしょに」は同じ時に同じことをするという意味で、姉とふたりで買い物に行ったことになる。「ひとりで」はどちらか一人だけで行ったことで、「行きませんでした」は一緒に行かなかったという意味である。"
+		},
+		"tests": {
+			"word": {
+				"form": "一緒に",
+				"reading": "いっしょに"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0031",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "きのう　__はじめて__　すしを　食べました。",
+		"choices": [
+			"わたしは　すしを　よく　食べます。",
+			"きのうは　すしを　食べませんでした。",
+			"すしを　食べたのは　二かいめでした。",
+			"きのうまで　すしを　食べた　ことが　ありませんでした。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "はじめて means for the first time, so before yesterday I had never eaten sushi. よく　食べます says I eat it often, きのうは　すしを　食べませんでした says I did not eat it, and 二かいめ is the second time.",
+			"ja": "「はじめて」は一回目という意味で、きのうまで食べたことがなかったことになる。「よく食べます」はよく食べること、「食べませんでした」は食べていないこと、「二かいめ」は二回目で、どれもちがう。"
+		},
+		"tests": {
+			"word": {
+				"form": "初めて",
+				"reading": "はじめて"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0032",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あには　__ひとりで__　すんで　います。",
+		"choices": [
+			"あには　だれとも　いっしょに　すんで　いません。",
+			"あには　かぞくと　すんで　います。",
+			"あには　ともだちと　すんで　います。",
+			"あには　ふたりで　すんで　います。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ひとりで means alone, so my brother lives with nobody. Living with family, with a friend or as two people all mean he does not live alone.",
+			"ja": "「ひとりで」はほかの人がいないということで、だれとも一緒に住んでいないと同じ意味になる。「かぞくと」「ともだちと」「ふたりで」は、ほかの人と住んでいることになる。"
+		},
+		"tests": {
+			"word": {
+				"form": "一人",
+				"reading": "ひとり"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0033",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "クラスで　すずきさんが　__いちばん__　せが　高いです。",
+		"choices": [
+			"クラスに　すずきさんより　せが　高い　人が　います。",
+			"クラスに　すずきさんより　せが　高い　人は　いません。",
+			"クラスに　すずきさんより　せが　ひくい　人は　いません。",
+			"すずきさんは　クラスの　みんなと　おなじ　ぐらいの　せです。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "いちばん　せが　高い means the tallest, so nobody in the class is taller than Suzuki. If someone is taller, he is not the tallest; if nobody is shorter, he is the shortest; and おなじ　ぐらい means about the same height as everyone.",
+			"ja": "「いちばんせが高い」は一番背が高いということで、すずきさんより背が高い人はいない。背が高い人が「います」なら一番ではなく、背が低い人が「いません」なら一番低いことになり、「おなじぐらい」はみんなと同じという意味である。"
+		},
+		"tests": {
+			"word": {
+				"form": "一番",
+				"reading": "いちばん"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0034",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "ひるごはんは　__まだ__　食べて　いません。",
+		"choices": [
+			"ひるごはんは　もう　食べました。",
+			"ひるごはんは　これから　食べます。",
+			"ひるごはんは　いま　食べて　います。",
+			"ひるごはんは　毎日　食べません。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "まだ　食べて　いません means I have not eaten yet, so lunch is still to come: これから　食べます. もう　食べました is the opposite, いま　食べて　います says I am eating now, and 毎日　食べません is a habit, not 'not yet'.",
+			"ja": "「まだ食べていません」は今の時点で食べていないということで、「これから食べます」と同じ意味になる。「もう食べました」は反対で、「いま食べています」は食べている最中、「毎日食べません」は習慣のことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "未だ",
+				"reading": "まだ"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0035",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "えきの　前に　人が　__たくさん__　います。",
+		"choices": [
+			"えきの　前は　人が　すくないです。",
+			"えきの　前には　だれも　いません。",
+			"えきの　前は　人が　おおいです。",
+			"えきの　前に　人が　ひとり　います。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "たくさん means many, so there are a lot of people (人が　おおい). すくない means few, だれも　いません means nobody, and ひとり is only one person.",
+			"ja": "「たくさん」は数が多いということで、「人がおおい」と同じ意味になる。「すくない」は少ないこと、「だれもいません」は一人もいないこと、「ひとり」は一人だけで、どれもちがう。"
+		},
+		"tests": {
+			"word": {
+				"form": "沢山",
+				"reading": "たくさん"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0036",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__けさ__、こうえんを　はしりました。",
+		"choices": [
+			"きょうの　あさ、こうえんを　はしりました。",
+			"きのうの　あさ、こうえんを　はしりました。",
+			"きょうの　よる、こうえんを　はしりました。",
+			"きのうの　よる、こうえんを　はしりました。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "けさ means this morning, きょうの　あさ. きのうの　あさ is yesterday morning, and きょうの　よる and きのうの　よる are this evening and last night.",
+			"ja": "「けさ」は「きょうのあさ」という意味である。「きのうのあさ」は前の日の朝、「きょうのよる」「きのうのよる」は夜のことで、どれも「けさ」ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "今朝",
+				"reading": "けさ"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0037",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__こんばん__、ともだちと　ごはんを　食べます。",
+		"choices": [
+			"あしたの　よる、ともだちと　ごはんを　食べます。",
+			"きょうの　あさ、ともだちと　ごはんを　食べます。",
+			"きょうの　よる、ともだちと　ごはんを　食べます。",
+			"あしたの　あさ、ともだちと　ごはんを　食べます。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "こんばん means this evening, きょうの　よる. あしたの　よる is tomorrow evening, and the two あさ sentences are about a morning, not the evening.",
+			"ja": "「こんばん」は「きょうのよる」という意味である。「あしたのよる」は次の日の夜で、「きょうのあさ」「あしたのあさ」は朝のことなので、「こんばん」ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "今晩",
+				"reading": "こんばん"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0038",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "いまは　六月です。__せんげつ__、りょこうに　行きました。",
+		"choices": [
+			"五月に　りょこうに　行きました。",
+			"七月に　りょこうに　行きました。",
+			"四月に　りょこうに　行きました。",
+			"六月の　はじめに　りょこうに　行きました。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "せんげつ is last month. It is June now, so last month was May. July is next month, April is two months ago, and the beginning of June is still this month.",
+			"ja": "「せんげつ」は今月の前の月である。今は六月なので五月になる。「七月」は来月、「四月」は二か月前、「六月のはじめ」は今月なので、どれも「せんげつ」ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "先月",
+				"reading": "せんげつ"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0039",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "わたしは　__まいばん__　にっきを　書きます。",
+		"choices": [
+			"わたしは　よるは　いつも　にっきを　書きます。",
+			"わたしは　あさは　いつも　にっきを　書きます。",
+			"わたしは　ときどき　よる　にっきを　書きます。",
+			"わたしは　にちようびの　よるだけ　にっきを　書きます。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "まいばん means every evening, so I always write my diary at night. The morning sentence has the wrong time of day, ときどき is only sometimes, and にちようびの　よるだけ is only on Sunday evenings.",
+			"ja": "「まいばん」は毎日の夜ということで、「よるはいつも」と同じ意味になる。「あさはいつも」は時間がちがい、「ときどき」は時々だけ、「にちようびのよるだけ」は日曜日の夜だけである。"
+		},
+		"tests": {
+			"word": {
+				"form": "毎晩",
+				"reading": "まいばん"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0040",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "らいげつの　__ついたち__に　りょこうに　行きます。",
+		"choices": [
+			"らいげつの　いちばん　おわりの　日に　りょこうに　行きます。",
+			"らいげつの　十日に　りょこうに　行きます。",
+			"らいげつの　はじめの　しゅうに　りょこうに　行きます。",
+			"らいげつの　いちばん　はじめの　日に　りょこうに　行きます。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ついたち is the first day of a month, the very first day. The last day of the month and the tenth are other dates, and はじめの　しゅう is the whole first week, not one day.",
+			"ja": "「ついたち」は月の一日目、つまり一番はじめの日である。「いちばんおわりの日」「十日」はちがう日で、「はじめのしゅう」は一週間のことで一日ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "一日",
+				"reading": "ついたち"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0041",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "きのう、えきの　ちかくの　__レストラン__で　ばんごはんを　食べました。",
+		"choices": [
+			"きのう、えきの　ちかくの　本を　うる　店で　ばんごはんを　食べました。",
+			"きのう、えきの　ちかくの　くすりを　うる　店で　ばんごはんを　食べました。",
+			"きのう、えきの　ちかくの　ともだちの　いえで　ばんごはんを　食べました。",
+			"きのう、えきの　ちかくの　りょうりを　出す　店で　ばんごはんを　食べました。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "A レストラン is a shop that serves meals. A bookshop and a chemist sell books and medicine, not dinners, and a friend's house is not a restaurant.",
+			"ja": "「レストラン」は料理を出す店である。「本をうる店」「くすりをうる店」は食事をする所ではなく、「ともだちのいえ」も店ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "レストラン",
+				"reading": "レストラン"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0042",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__デパート__で　くつと　ぼうしを　買いました。",
+		"choices": [
+			"いろいろな　ものを　うって　いる　おおきい　店で　くつと　ぼうしを　買いました。",
+			"くすりだけを　うって　いる　店で　くつと　ぼうしを　買いました。",
+			"本だけを　うって　いる　店で　くつと　ぼうしを　買いました。",
+			"やさいだけを　うって　いる　店で　くつと　ぼうしを　買いました。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A デパート is a big store that sells many kinds of things, so you can buy shoes and a hat there. A shop that sells only medicine, only books or only vegetables cannot be where I bought shoes and a hat.",
+			"ja": "「デパート」はいろいろな物を売っている大きい店である。くすりだけ、本だけ、やさいだけを売っている店では、くつとぼうしは買えない。"
+		},
+		"tests": {
+			"word": {
+				"form": "デパート",
+				"reading": "デパート"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0043",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "わたしは　__スポーツ__が　すきです。",
+		"choices": [
+			"わたしは　えいがや　おんがくが　すきです。",
+			"わたしは　テニスや　サッカーが　すきです。",
+			"わたしは　ピアノや　ギターが　すきです。",
+			"わたしは　りょうりや　そうじが　すきです。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "スポーツ means sports, such as tennis and football. Films and music, the piano and the guitar, and cooking and cleaning are other hobbies or housework, not sports.",
+			"ja": "「スポーツ」はテニスやサッカーのような運動である。「えいがやおんがく」「ピアノやギター」「りょうりやそうじ」はスポーツではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "スポーツ",
+				"reading": "スポーツ"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0044",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "わたしの　へやには　__ベッド__が　あります。",
+		"choices": [
+			"わたしの　へやには　すわる　ときに　つかう　ものが　あります。",
+			"わたしの　へやには　ねる　ときに　つかう　ものが　あります。",
+			"わたしの　へやには　ふくを　入れる　ものが　あります。",
+			"わたしの　へやには　かおを　あらう　ところが　あります。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A ベッド is the piece of furniture you sleep on, so it is a thing used when you sleep. Something used when you sit is a chair (いす), something to put clothes in is a wardrobe or a box, and a place to wash your face is a sink; none of them is a bed.",
+			"ja": "「ベッド」はねるときにつかう物なので、「ねるときにつかうもの」と同じ意味になる。「すわるときにつかうもの」はいす、「ふくを入れるもの」はたんすなど、「かおをあらうところ」は洗面所で、どれもベッドではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ベッド",
+				"reading": "ベッド"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0045",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あねに　__カメラ__を　かりました。",
+		"choices": [
+			"あねに　おんがくを　きく　ものを　かりました。",
+			"あねに　じを　書く　ものを　かりました。",
+			"あねに　しゃしんを　とる　ものを　かりました。",
+			"あねに　じかんを　見る　ものを　かりました。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A カメラ is a thing for taking photos. Something to listen to music with is a radio or a player, something to write with is a pen, and something to check the time with is a clock or watch.",
+			"ja": "「カメラ」は写真をとる物である。「おんがくをきくもの」はラジオなど、「じを書くもの」はペンなど、「じかんを見るもの」は時計で、カメラではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "カメラ",
+				"reading": "カメラ"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0046",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "おとうとは「__ただいま__」と　言いました。",
+		"choices": [
+			"おとうとは　これから　学校へ　行きます。",
+			"おとうとは　いま　おきました。",
+			"おとうとは　いま　いえに　かえって　きました。",
+			"おとうとは　ごはんを　食べおわりました。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ただいま is what you say when you come back home, so my brother has just got home. Leaving for school calls for いってきます, getting up for おはよう, and finishing a meal for ごちそうさまでした.",
+			"ja": "「ただいま」は家に帰ってきたときのあいさつである。学校へ行くときは「いってきます」、起きたときは「おはよう」、食べおわったときは「ごちそうさまでした」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ただいま",
+				"reading": "ただいま"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0047",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "いもうとは「__おやすみなさい__」と　言いました。",
+		"choices": [
+			"いもうとは　これから　ねます。",
+			"いもうとは　いま　おきました。",
+			"いもうとは　これから　出かけます。",
+			"いもうとは　いま　かえって　きました。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "おやすみなさい is said before going to bed, so my sister is going to sleep now. Getting up, going out and coming home have their own greetings: おはよう, いってきます and ただいま.",
+			"ja": "「おやすみなさい」は寝る前のあいさつで、妹はこれから寝ることになる。起きたときは「おはよう」、出かけるときは「いってきます」、帰ったときは「ただいま」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "お休みなさい",
+				"reading": "おやすみなさい"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0048",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "やまださんは　わたしに「__はじめまして__」と　言いました。",
+		"choices": [
+			"やまださんと　わたしは　まえから　ともだちです。",
+			"やまださんは　これから　かえります。",
+			"やまださんは　わたしに　ものを　たのみました。",
+			"やまださんと　わたしは　きょう　はじめて　会いました。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "はじめまして is said when you meet someone for the first time, so Yamada and I met today for the first time. Old friends do not say it, and leaving or asking for something uses other words, such as さようなら or おねがいします.",
+			"ja": "「はじめまして」は初めて会った人に言うあいさつで、山田さんと今日初めて会ったことになる。前から友達なら言わない。帰るときは「さようなら」、ものをたのむときは「おねがいします」などと言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "初めまして",
+				"reading": "はじめまして"
+			}
+		}
 	}
 ]

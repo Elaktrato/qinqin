@@ -590,5 +590,597 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n4-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、りゅうがくせいが書いた作文です。\n\nパン屋のアルバイト\n\n私は先月から、駅の近くのパン屋でアルバイトをしています。店は朝七時に開くので、私は六時半までに店に行かなければなりません。はじめは、朝早く起きるのがとてもたいへんでした。\n\nアルバイトを始めたばかりのころは、パンの名前が[1]おぼえられませんでした。店にはパンが五十しゅるいぐらいあるからです。店長は「まちがえて[2]だいじょうぶですよ」と言って、パンの名前とねだんを書いた紙を作ってくれました。私はその紙を毎日読んで、一か月でぜんぶおぼえました。\n\nこの店には、毎朝来るおじいさんがいます。いつもメロンパンを一つ買います。先週、そのおじいさんが三日も来なかった[3]、店長も私もしんぱいしました。でも、四日目に、おじいさんはげんきな顔で来て、「かぜをひいていたんだよ」と言いました。\n\n仕事はたいへんですが、店の人もおきゃくさんもやさしいです。これからも、この店で[4]と思っています。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0009-1",
+				"stem": "[1]",
+				"choices": [
+					"きっと",
+					"だんだん",
+					"なかなか",
+					"もっと"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "なかなか + a negative means 'not easily, only with difficulty': with about fifty kinds of bread, the names were hard to learn. きっと (surely) and もっと (more) do not go with this negative, and だんだん (gradually) describes a slow change, not difficulty.",
+					"ja": "「なかなか〜ない」は、かんたんにはできない、時間がかかるという意味。パンが五十しゅるいもあるので、名前を「なかなかおぼえられませんでした」が合う。「きっと」「もっと」はこの否定の文に合わない。「だんだん」は少しずつ変わることを表す。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0009-2",
+				"stem": "[2]",
+				"choices": [
+					"は",
+					"が",
+					"を",
+					"も"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "V-てもだいじょうぶ means 'it is all right even if you...': the manager said it was fine to make mistakes. てはだいじょうぶ, てがだいじょうぶ and てをだいじょうぶ are not correct.",
+					"ja": "「Vてもだいじょうぶ」は「Vてもいい」と同じように、そうしても問題がないことを表す。「まちがえてもだいじょうぶ」が正しい。「ては」「てが」「てを」は「だいじょうぶ」と使わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0009-3",
+				"stem": "[3]",
+				"choices": [
+					"ので",
+					"のに",
+					"ても",
+					"けど"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The old man not coming is the reason why the staff were worried, so ので fits. のに and けど would set the two facts against each other, and ても (even if) makes no sense here.",
+					"ja": "おじいさんが来なかったことが、心配した理由なので「ので」が入る。「のに」「けど」では前と後ろが反対の意味になってしまう。「ても」も意味が通らない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0009-4",
+				"stem": "[4]",
+				"choices": [
+					"がんばりたがる",
+					"がんばってほしい",
+					"がんばりたい",
+					"がんばられる"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer is stating their own wish, so がんばりたい fits before と思っています. がんばりたがる describes another person's wish, がんばってほしい is a wish for someone else to try hard, and がんばられる is passive or respectful.",
+					"ja": "自分の気持ちを言っているので「がんばりたい」が入る。「がんばりたがる」はほかの人の気持ちを言うときに使う。「がんばってほしい」はほかの人にしてもらいたいときの言い方。「がんばられる」は受け身や尊敬の形で合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ジョンさんが友だちに書いたメールです。\n\nけんたさん\n\nこんにちは。げんきですか。\n\n私は先月から、日曜日の朝、近くの料理教室に通っています。先週は、すしの作り方を習いました。すしは[1]作れると思っていましたが、ご飯の作り方がとてもむずかしかったです。先生は、ご飯の作り方を、ていねいに教えてくださいました。\n\n教室で習ったすしがおいしかったので、家[2]作ってみました。でも、先生のすしのようにきれいにできませんでした。味は悪くなかったですが、かたちがよくなかったです。\n\n来週は、てんぷらを習います。てんぷらが上手に[3]、けんたさんにも作ってあげますね。\n\nけんたさんも、料理が好きでしょう？　[4]、いっしょに教室に行きませんか。\n\nジョン"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0010-1",
+				"stem": "[1]",
+				"choices": [
+					"かんたんな",
+					"かんたんで",
+					"かんたんだ",
+					"かんたんに"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "An adverb is needed before the verb 作れる, so the な-adjective takes に: かんたんに作れる, can make easily. かんたんな goes before a noun, かんたんで links to more words, and かんたんだ ends a clause.",
+					"ja": "動詞「作れる」を説明するので、な形容詞は「かんたんに」の形になる。「かんたんな」は名詞の前、「かんたんで」はほかの言葉とつなぐとき、「かんたんだ」は文の終わりに使う。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0010-2",
+				"stem": "[2]",
+				"choices": [
+					"には",
+					"でも",
+					"しか",
+					"へも"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "でも here is で (place of the action) + も (also): I tried making sushi at home too, not only in class. 家には and 家へも cannot mark where an action happens, and しか needs a negative.",
+					"ja": "ここの「でも」は、場所の「で」と「も」が合わさったもので、教室だけでなく家でもという意味。「家には」「家へも」は作る場所を表さない。「しか」は否定の形と使う。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0010-3",
+				"stem": "[3]",
+				"choices": [
+					"できたら",
+					"できても",
+					"できるのに",
+					"できるので"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "できたら sets a future condition: when I can make tempura well, I will make some for Kenta. できても (even if), できるのに (although) and できるので (because) do not set up this condition.",
+					"ja": "「できたら」は、上手に作れるようになったらという条件を表す。そのときにけんたさんにも作ってあげるという意味になる。「できても」「できるのに」「できるので」では、このような条件にならない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0010-4",
+				"stem": "[4]",
+				"choices": [
+					"この前",
+					"さっき",
+					"今度",
+					"先週"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "今度 means 'next time, some time soon', which fits an invitation: why don't you come to the class with me next time? この前, さっき and 先週 all refer to the past and cannot go with an invitation.",
+					"ja": "「今度」は「次の時」という意味で、これからのことをさそうときに使う。「この前」「さっき」「先週」は過去のことを表すので、さそいの文には合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、高校生が書いた作文です。\n\n図書館\n\n私は、本を読むのが大好きです。でも、本はけっこう高いので、たくさんは買えません。[1]、毎週土曜日に、家の近くの図書館に行きます。\n\nこの図書館の本は、借りた日から二週間あとの土曜日[2]返さなければなりません。私はいつも八さつぐらい借りて、ねる前に少しずつ読んでいます。\n\n先月、図書館の人に「高校生におすすめの本をならべたので、見てみてください」と言われました。そこには、私が知らない作家の本がたくさんありました。その中の一さつを読んでみると、[3]おもしろくて、一日で読んでしまいました。\n\n図書館には、まだ読んだことがない本がたくさんあります。これからも、いろいろな本を[4]と思います。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0011-1",
+				"stem": "[1]",
+				"choices": [
+					"でも",
+					"だから",
+					"それに",
+					"たとえば"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Books are expensive and the writer cannot buy many, and as a result they go to the library: だから. でも would need a contrast, それに adds another point, and たとえば introduces an example.",
+					"ja": "本が高くてたくさん買えないことが理由で、図書館に行くので「だから」が入る。「でも」は反対のこと、「それに」は加えること、「たとえば」は例を言うときに使う。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0011-2",
+				"stem": "[2]",
+				"choices": [
+					"まで",
+					"から",
+					"ずつ",
+					"までに"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "までに marks a deadline: the books must be returned by the Saturday two weeks after borrowing them. まで marks how long an action continues and does not fit a one-time action like 返す, から marks a starting point, and ずつ means 'each'.",
+					"ja": "「までに」は、その時より前に何かをするというしめきりを表す。本を返すのは一回の動作なので「土曜日までに返す」が正しい。「まで」は動作がその時まで続くときに使うので「返す」には合わない。「から」は始まる時、「ずつ」は同じ数を分けるときに使う。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0011-3",
+				"stem": "[3]",
+				"choices": [
+					"とても",
+					"あまり",
+					"ぜんぜん",
+					"もう"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "とても is the only one that fits a positive adjective: the book was very interesting. あまり and ぜんぜん need a negative, and もう (already) does not say how interesting something is.",
+					"ja": "「おもしろくて」は肯定の形なので、「とても」が入る。「あまり」「ぜんぜん」は否定の形と使う。「もう」はどのくらいおもしろいかを表さない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0011-4",
+				"stem": "[4]",
+				"choices": [
+					"読んできた",
+					"読んでいた",
+					"読んでいきたい",
+					"読んだ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "これからも (from now on as well) points to the future, and ていきたい expresses wanting to keep doing something: I want to go on reading many kinds of books. 読んできた, 読んでいた and 読んだ all describe the past.",
+					"ja": "「これからも」とあるので、これから先のことを言う形が必要。「読んでいきたい」は、これからも続けて読みたいという気持ちを表す。「読んできた」「読んでいた」「読んだ」はどれも過去のことなので合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、りゅうがくせいが書いた作文です。\n\n夏まつり\n\n八月のはじめに、アパートの近くのじんじゃで夏まつりがありました。私は日本のおまつりに行ったことがなかったので、とても楽しみにしていました。\n\nまつりの日、となりの部屋の木村さんが、[1]ゆかたを貸してくれました。でも、ゆかたは一人で着るのがむずかしいので、木村さんのお母さんが[2]くれました。\n\nじんじゃには、店がたくさんならんでいて、とてもにぎやかでした。私は、やきそばやかきごおりを食べたり、小さい子どもたちといっしょにおどったりしました。夜八時になると、はなびも上がりました。[3]きれいなはなびを見たのは、生まれてはじめてです。\n\nまつりは、思っていたよりずっと楽しかったです。来年の夏は、国の家族を日本に[4]、いっしょにまつりに行きたいです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0012-1",
+				"stem": "[1]",
+				"choices": [
+					"自分で",
+					"自分が",
+					"自分に",
+					"自分の"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "自分の ゆかた means Kimura's own yukata, which she lent to the writer. 自分で (by herself) and 自分が do not describe ゆかた, and 自分に would mark someone who receives something.",
+					"ja": "「自分のゆかた」は木村さんが持っているゆかたという意味で、それを貸してくれた。「自分で」「自分が」は「ゆかた」を説明しない。「自分に」は何かを受ける人を表すので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0012-2",
+				"stem": "[2]",
+				"choices": [
+					"着て",
+					"着られて",
+					"着せて",
+					"着せられて"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "着せる means 'put clothes on someone else': Kimura's mother dressed the writer in the yukata. 着て would mean the mother wore it herself, 着られて is passive or potential, and 着せられて is the passive of 着せる.",
+					"ja": "「着せる」は、ほかの人に服を着させるという意味。お母さんが私にゆかたを着せてくれたので「着せて」が入る。「着て」ではお母さんが自分で着ることになる。「着られて」「着せられて」は受け身などの形で合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0012-3",
+				"stem": "[3]",
+				"choices": [
+					"あんなに",
+					"もっと",
+					"どんなに",
+					"あまり"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "あんなに (so, like that) points to the fireworks the writer saw and now remembers: I had never seen such beautiful fireworks. もっと (more) needs something to compare with, どんなに does not make a statement like this, and あまり needs a negative.",
+					"ja": "「あんなに」は、自分が見て、今思い出しているはなびをさして「とても」という気持ちを表す。「あんなにきれいなはなびを見たのは、はじめて」という意味になる。「もっと」はくらべるものがないと使えない。「どんなに」はこのような文には使わず、「あまり」は否定の形と使う。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0012-4",
+				"stem": "[4]",
+				"choices": [
+					"よんで",
+					"よばれて",
+					"よばせて",
+					"よびに"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "よぶ here means 'invite someone to come': next summer I want to invite my family to Japan and go together. よばれて is passive (be invited), よばせて is causative, and よびに (to go and call) does not connect to the rest of the sentence.",
+					"ja": "「よぶ」はここでは「来てもらう」という意味で、「家族を日本によんで」となる。「よばれて」は受け身、「よばせて」は使役の形。「よびに」では文がつながらない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、学生が先生に書いたメールです。\n\n山本先生\n\nこんにちは。二年のリーです。\n\n先週のじゅぎょうのあとで、レポートのテーマのことでごそうだんしたいともうしました。そのとき、先生が「メールで送ってください」と[1]ので、メールでお送りします。\n\n私は、日本と私の国の食事のマナーのちがいを書きたいと思っています。たとえば、日本では、ご飯を食べるとき、ちゃわんを手に持ちますが、私の国では、ちゃわんを[2]食べるのがふつうです。このようなちがいを、友だちに聞いて、まとめるつもりです。\n\nこのテーマで[3]か。もしだめなら、べつのテーマを考えます。\n\nおいそがしいところすみませんが、お返事を[4]。\n\nリー"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0013-1",
+				"stem": "[1]",
+				"choices": [
+					"もうした",
+					"おっしゃった",
+					"うかがった",
+					"いただいた"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The teacher's saying is described with the respectful verb おっしゃる: you said 'please send it by e-mail'. もうした is humble (for one's own saying), うかがった humbly means 'visited' or 'asked', and いただいた means 'received'.",
+					"ja": "先生が言ったことなので、尊敬語の「おっしゃった」が入る。「もうした」は自分が言うときのけんじょう語。「うかがった」は「行く・聞く」、「いただいた」は「もらう」のけんじょう語なので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0013-2",
+				"stem": "[2]",
+				"choices": [
+					"持たなくて",
+					"持たなければ",
+					"持たないで",
+					"持たないと"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "V-ないで + V means doing one thing without doing the other: in my country people eat without holding the bowl. 持たなくて gives a reason, and 持たなければ and 持たないと set up conditions, none of which fits.",
+					"ja": "「VないでV」は、あることをしない状態で別のことをするという意味。「ちゃわんを持たないで食べる」が正しい。「持たなくて」は理由、「持たなければ」「持たないと」は条件を表すので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0013-3",
+				"stem": "[3]",
+				"choices": [
+					"よろしくでしょう",
+					"よろしいましょう",
+					"よろしくて",
+					"よろしいでしょう"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "よろしいでしょうか is a very polite way to ask 'is it all right?': is this topic all right? よろしくでしょう, よろしいましょう and よろしくてか are not correct forms.",
+					"ja": "「よろしいでしょうか」は「いいですか」をとてもていねいに言う言い方である。「このテーマでよろしいでしょうか」が正しい。「よろしくでしょう」「よろしいましょう」「よろしくてか」という形はない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0013-4",
+				"stem": "[4]",
+				"choices": [
+					"お待ちしています",
+					"お待ちになります",
+					"お待ちください",
+					"お待たせします"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "お待ちしています is the humble form of 待っています for the writer's own waiting: I look forward to your reply. お待ちになります is respectful and cannot describe the writer, お待ちください asks the teacher to wait, and お待たせします means 'I will keep you waiting'.",
+					"ja": "自分が先生の返事を待つので、けんじょうの「お待ちしています」が入る。「お待ちになります」は尊敬の形で、自分には使わない。「お待ちください」は先生に待ってもらう言い方。「お待たせします」は相手を待たせるという意味になる。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、中学生が書いた作文です。\n\nおばあちゃんのはたけ\n\n私のおばあちゃんは、いなかに一人で住んでいます。家の後ろに小さいはたけがあって、いろいろな野菜を作っています。\n\n夏休みに、おばあちゃんの家に一週間とまりました。毎朝、おばあちゃんといっしょにはたけに行って、トマトやきゅうりをとりました。はたけでとったばかりのトマトは、店で買うトマトより[1]、とてもおいしかったです。\n\nある日、おばあちゃんが「野菜を作るのは、子どもをそだてるのと同じだよ」と言いました。毎日水をやったり、くさをとったりしなければならないからです。雨が[2]日も、おばあちゃんははたけを見に行きます。\n\n家に帰るとき、おばあちゃんが野菜をたくさんくれたので、家族みんなで[3]食べました。\n\n来年の夏も、[4]おばあちゃんの家に行って、はたけの仕事を手伝いたいです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0014-1",
+				"stem": "[1]",
+				"choices": [
+					"あまいのに",
+					"あまければ",
+					"あまくて",
+					"あまくても"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The tomatoes were sweeter than ones from a shop, and that is why they were so good, so the て-form あまくて (sweet, and so) fits. あまいのに (although) and あまくても (even if) set the facts against each other, and あまければ is a condition.",
+					"ja": "店のトマトよりあまいことが、おいしかった理由なので「あまくて」が入る。「あまいのに」「あまくても」では前と後ろが反対の意味になる。「あまければ」は条件を表すので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0014-2",
+				"stem": "[2]",
+				"choices": [
+					"ふり",
+					"ふって",
+					"ふろう",
+					"ふる"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A verb that describes a noun is in the plain form: 雨がふる日, a day when it rains. ふり, ふって and ふろう cannot come directly before a noun such as 日.",
+					"ja": "名詞「日」を説明するので、動詞はふつう形にする。「雨がふる日」が正しい。「ふり」「ふって」「ふろう」は名詞の前にそのまま来ない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0014-3",
+				"stem": "[3]",
+				"choices": [
+					"分かれて",
+					"分けて",
+					"分けられて",
+					"分からせて"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "分ける (share out, transitive) takes the vegetables as its object: the family shared them and ate them together. 分かれて is the intransitive verb (separate), 分けられて is passive, and 分からせて is the causative of 分かる (understand).",
+					"ja": "野菜をみんなで分けたので、他動詞の「分けて」が入る。「分かれて」は自動詞で、人やものが別々になること。「分けられて」は受け身、「分からせて」は「分かる」の使役なので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0014-4",
+				"stem": "[4]",
+				"choices": [
+					"まだ",
+					"また",
+					"もう",
+					"まず"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "また means 'again': next summer too, I want to visit my grandmother again. まだ (still), もう (already) and まず (first of all) do not fit a wish to repeat the visit.",
+					"ja": "「また」は「もう一度」という意味で、来年も行きたい気持ちに合う。「まだ」「もう」「まず」はここでは意味が通らない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、大学生が書いた作文です。\n\nギター\n\n私は、高校生のときからずっと、ギターをひいてみたいと思っていました。でも、なかなか始められませんでした。去年、大学に入って、ギターのサークルに入りました。\n\nはじめは、ゆびがいたくて、ギターを[1]ひけませんでした。先ぱいに聞くと、「毎日少しずつれんしゅうすれば、いたくなくなるよ」と言われました。それで、毎日三十分ずつれんしゅうすることにしました。\n\n一か月ぐらい[2]と、ゆびはあまりいたくなくなりました。今では、かんたんな歌なら、ひきながら歌えます。\n\n来月、サークルのコンサートがあります。私は、一年生の友だちと二人で一きょくひきます。人の前でひくのははじめてなので、少し[3]です。[4]、とても楽しみでもあります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0015-1",
+				"stem": "[1]",
+				"choices": [
+					"長く",
+					"長い",
+					"長さ",
+					"長くて"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "To describe the verb ひけませんでした, the い-adjective takes its adverb form 長く: I could not play for long. 長い goes before nouns, 長さ is a noun (length), and 長くて links clauses.",
+					"ja": "動詞「ひけませんでした」を説明するので、い形容詞は「長く」の形になる。「長い」は名詞の前、「長さ」は名詞、「長くて」は文をつなぐ形なので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0015-2",
+				"stem": "[2]",
+				"choices": [
+					"たつ",
+					"たった",
+					"たって",
+					"たち"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The と conditional follows the dictionary form: 一か月ぐらいたつと, when about a month had passed. たった, たって and たち cannot come before と in this meaning.",
+					"ja": "「と」の前は辞書形になる。「一か月ぐらいたつと」で、一か月ぐらいたったときという意味。「たったと」「たってと」「たちと」とは言わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0015-3",
+				"stem": "[3]",
+				"choices": [
+					"しんぱいな",
+					"しんぱいに",
+					"しんぱいで",
+					"しんぱい"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A な-adjective comes in its plain stem before です: 少ししんぱいです, I am a little worried. しんぱいなです, しんぱいにです and しんぱいでです are not correct.",
+					"ja": "な形容詞は「です」の前ではそのままの形になる。「少ししんぱいです」が正しい。「しんぱいなです」「しんぱいにです」「しんぱいでです」とは言わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0015-4",
+				"stem": "[4]",
+				"choices": [
+					"だから",
+					"それで",
+					"けれども",
+					"それとも"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer is worried but also looking forward to it, two feelings that go against each other, so けれども (however) fits. だから and それで would make the worry the reason for looking forward to it, and それとも offers a choice in a question.",
+					"ja": "心配だという気持ちと、楽しみだという反対の気持ちをつなぐので「けれども」が入る。「だから」「それで」では心配なことが楽しみの理由になってしまう。「それとも」は質問でえらぶときに使う。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、りゅうがくせいが書いた作文です。\n\nわすれもの\n\n先週の金曜日、学校の帰りに、バスにさいふをわすれてしまいました。家に着いて、かばんの中を見たとき、さいふがないことに気がつきました。さいふの中には、お金や学生しょうが入っていたので、とても[1]。\n\n急いでバスの会社に電話をかけて、さいふの色やかたちをせつめいしました。会社の人は、「わかりました。見つかったら、[2]れんらくします」と言いました。\n\nつぎの日の朝、バスの会社から電話がありました。うんてんしゅさんが、バスの中でさいふを見つけて、会社に[3]そうです。私はとりに行きました。お金も学生しょうも、ぜんぶ入っていました。\n\nこれからは、バスをおりるとき、[4]わすれものがないか、たしかめようと思います。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0016-1",
+				"stem": "[1]",
+				"choices": [
+					"よろこびました",
+					"こまりました",
+					"あんしんしました",
+					"わらいました"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The wallet held money and a student card, so losing it was a real problem: こまりました (I was at a loss). よろこびました (was glad), あんしんしました (was relieved) and わらいました (laughed) do not match losing a wallet.",
+					"ja": "お金や学生しょうが入ったさいふをなくしたので、「こまりました」が入る。「よろこびました」「あんしんしました」「わらいました」は、さいふをなくしたときの気持ちに合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0016-2",
+				"stem": "[2]",
+				"choices": [
+					"やっと",
+					"だんだん",
+					"ずっと",
+					"すぐに"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "すぐに (right away) fits a promise to call once the wallet is found. やっと (at last) describes something that happens after a long wait, だんだん (gradually) a slow change, and ずっと (all the time) a continuing state.",
+					"ja": "見つかったらすぐに連絡するという約束なので「すぐに」が入る。「やっと」は長く待ったあとにできたこと、「だんだん」は少しずつ変わること、「ずっと」は長く続くことを表すので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0016-3",
+				"stem": "[3]",
+				"choices": [
+					"とどけてもらった",
+					"とどけてくれた",
+					"とどけてあげた",
+					"とどけられた"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The driver did the writer a favour by handing the wallet in, so てくれた fits. With うんてんしゅさんが as the subject, とどけてもらった would mean the driver received a favour, とどけてあげた is not used for a favour to the speaker, and とどけられた is passive.",
+					"ja": "うんてんしゅさんが私のためにさいふをとどけたので、「とどけてくれた」が入る。「うんてんしゅさんが」が主語なので、「とどけてもらった」ではうんてんしゅさんが何かをしてもらったことになる。「とどけてあげた」は自分のためにしてもらったときには使わない。「とどけられた」は受け身である。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0016-4",
+				"stem": "[4]",
+				"choices": [
+					"けっして",
+					"かならず",
+					"ぜんぜん",
+					"たぶん"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "かならず (without fail) fits a resolution to check every time: from now on I will be sure to check for anything left behind. けっして and ぜんぜん go with negatives, and たぶん (probably) does not fit a firm decision made with ようと思います.",
+					"ja": "これからはいつもたしかめるという気持ちなので「かならず」が入る。「けっして」「ぜんぜん」は否定の形と使う。「たぶん」は「〜でしょう」などと使い、自分で決めたことには合わない。"
+				}
+			}
+		]
 	}
 ]

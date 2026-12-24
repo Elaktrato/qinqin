@@ -1102,5 +1102,1109 @@
 				"reading": "なつやすみ"
 			}
 		}
+	},
+	{
+		"id": "n5-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎あさ　六時に（　　）、さんぽを　します。",
+		"choices": [
+			"おきて",
+			"ねて",
+			"あびて",
+			"みがいて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "おきる means to get up. Getting up at six and then taking a walk is a normal morning. ねる (go to bed) cannot come before a morning walk, and あびる and みがく need an object such as シャワーを or はを.",
+			"ja": "「おきる」はねむりからさめて床から出ることで、朝六時に起きて散歩をするという流れに合う。「ねる」では朝の散歩につながらない。「あびる」「みがく」は「シャワーを」「はを」のような目的語がないと使えない。"
+		},
+		"tests": {
+			"word": {
+				"form": "起きる",
+				"reading": "おきる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きのうは　とても　つかれたので、よる　九時に（　　）。",
+		"choices": [
+			"ねました",
+			"おきました",
+			"はたらきました",
+			"あそびました"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ねる means to go to bed. Being very tired is a reason to go to bed early, at nine in the evening. Getting up (おきる) at nine p.m., or working or playing because you are tired, does not follow from ので.",
+			"ja": "「ねる」は寝ること。とても疲れたので夜九時に寝た、という理由と結果がつながる。夜九時に「おきました」は不自然で、疲れたから「はたらきました」「あそびました」も理由に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "寝る",
+				"reading": "ねる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ごはんを　食べた　あとで、はを（　　）。",
+		"choices": [
+			"ぬぎます",
+			"しめます",
+			"みがきます",
+			"かけます"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "はを　みがく is to brush one's teeth, which people do after a meal. ぬぐ is for taking off clothes or shoes, しめる for closing or tying, and かける for glasses or hanging things; none of them goes with は (teeth).",
+			"ja": "「はをみがく」は歯をきれいにすることで、食事のあとにする。「ぬぐ」は服やくつ、「しめる」はドアやネクタイ、「かける」はめがねなどに使い、「は」とはいっしょに使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "磨く",
+				"reading": "みがく"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ねる　前に　シャワーを（　　）。",
+		"choices": [
+			"あびます",
+			"はいります",
+			"いれます",
+			"のります"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "シャワーを　あびる is the set way to say 'take a shower'. はいる is used with に (おふろに　はいる), not with を. いれる (put in) and のる (ride) do not go with a shower.",
+			"ja": "「シャワーをあびる」が決まった言い方である。「はいる」は「おふろにはいる」のように「に」を使い、「シャワーを」とは言わない。「いれる」「のる」もシャワーには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "浴びる",
+				"reading": "あびる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ごはんの　前に、手を（　　）　ください。",
+		"choices": [
+			"ぬいで",
+			"みがいて",
+			"けして",
+			"あらって"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "手を　あらう means to wash your hands, which you do before a meal. ぬぐ is for clothes and shoes, みがく is used for teeth or shoes, and けす is for lights or fire, so none of them fits hands.",
+			"ja": "「手をあらう」は手をきれいにすることで、食事の前にすることに合う。「ぬぐ」は服やくつ、「みがく」は歯やくつ、「けす」は電気や火に使うので、手には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "洗う",
+				"reading": "あらう"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "さむいので、セーターを（　　）　出かけました。",
+		"choices": [
+			"はいて",
+			"きて",
+			"しめて",
+			"ぬいで"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Clothes worn on the upper body, such as a sweater, take きる. はく is for shoes, socks and trousers, and しめる for a tie or a belt. ぬぐ (take off) is the opposite of what you do when it is cold.",
+			"ja": "セーターのように上半身に着る服には「きる」を使う。「はく」はくつやズボン、「しめる」はネクタイやベルトに使う。「ぬぐ」は反対の意味で、寒いときにすることと合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "着る",
+				"reading": "きる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "日本の　いえでは、へやに　入る　前に　くつを（　　）。",
+		"choices": [
+			"はきます",
+			"きます",
+			"ぬぎます",
+			"かけます"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In a Japanese home you take off (ぬぐ) your shoes before going into a room. はく is putting shoes on, the opposite. きる is for clothes and かける for glasses, so they do not go with くつ.",
+			"ja": "日本の家では部屋に入る前にくつを「ぬぐ」。「はく」はくつを足につけることで反対の意味になる。「きる」は服、「かける」はめがねに使い、くつには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "脱ぐ",
+				"reading": "ぬぐ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ともだちが　かさを　もって　いなかったので、わたしの　かさを（　　）。",
+		"choices": [
+			"かりました",
+			"かえしました",
+			"もらいました",
+			"かしました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "かす is to lend: I let my friend use my umbrella. かりる (borrow) and もらう (receive) would mean I got something, but it is already my own umbrella. かえす (give back) would mean the umbrella was the friend's to begin with.",
+			"ja": "「かす」は自分の物を人に使わせること。自分のかさを友達に貸したので合う。「かりる」「もらう」は自分が受け取ることで、自分のかさには使えない。「かえす」は借りた物を戻すことで、場面に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "貸す",
+				"reading": "かす"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "さいふを　わすれたので、あにから　おかねを（　　）。",
+		"choices": [
+			"かしました",
+			"かえしました",
+			"おくりました",
+			"かりました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "かりる is to borrow. I forgot my wallet, so I got money from my brother for a while; から marks the person you borrow from. かす (lend) and かえす (give back) would mean I gave him money, which does not follow from forgetting my wallet, and おくる (send) is something I do to another person, so あにから does not fit it.",
+			"ja": "「かりる」は人の物をしばらく使わせてもらうことで、「〜から」と使う。さいふを忘れたので兄からお金を借りた、とつながる。「かす」「かえす」は自分が渡すことで、さいふを忘れた理由と合わない。「おくる」は自分が人に送ることなので、「あにから」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "借りる",
+				"reading": "かりる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "先しゅう　かりた　本を、きょう　としょかんに（　　）。",
+		"choices": [
+			"かりました",
+			"かしました",
+			"かえしました",
+			"ならびました"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "かえす is to give back something you borrowed. A book borrowed last week is returned to the library. You cannot borrow (かりる) the same book again 'to' the library, a library is not lent to (かす), and ならぶ (line up) has no object.",
+			"ja": "「かえす」は借りた物を戻すこと。先週借りた本を図書館に返したので合う。「かりました」は「としょかんに」と合わず、「かしました」は図書館に貸すことになって不自然である。「ならぶ」は「本を」をとらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "返す",
+				"reading": "かえす"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あの　ラーメンやの　前に、人が　たくさん（　　）　います。",
+		"choices": [
+			"ならべて",
+			"ならって",
+			"ならんで",
+			"ねて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ならぶ means to stand in a line; people line up in front of a popular shop. ならべる is the transitive verb (to line things up) and needs を, not が. ならう (learn) needs something to learn with を, and people do not sleep in a line in front of a shop.",
+			"ja": "「ならぶ」は人や物が列を作ることで、「人がならんでいます」と言える。「ならべる」は「〜をならべる」と使う他動詞なので「人が」と合わない。「ならう」は「〜をならう」と習う物が必要で、「ねる」も店の前で人がすることとして合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "並ぶ",
+				"reading": "ならぶ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "父は　毎日　ぎんこうで（　　）　います。",
+		"choices": [
+			"すんで",
+			"ねて",
+			"およいで",
+			"はたらいて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "はたらく means to work; going to the bank every day to work is a job. すむ (live) takes に, not で, and sleeping or swimming in a bank every day makes no sense.",
+			"ja": "「はたらく」は仕事をすることで、毎日銀行で働いているとなる。「すむ」は「〜にすむ」と使うので「ぎんこうで」と合わない。毎日銀行で「ねて」「およいで」いるのは意味がおかしい。"
+		},
+		"tests": {
+			"word": {
+				"form": "働く",
+				"reading": "はたらく"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "わたしは　きょねんから　おおさかに（　　）　います。",
+		"choices": [
+			"はたらいて",
+			"すんで",
+			"あそんで",
+			"まって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "すむ means to live somewhere and takes に for the place, so おおさかに　すんで　います is 'I live in Osaka'. はたらく and あそぶ take で for the place, and まつ (wait) does not fit 'since last year in Osaka'.",
+			"ja": "「すむ」は「〜にすむ」と場所を「に」で表し、去年から大阪に住んでいるとなる。「はたらく」「あそぶ」は場所を「で」で表すので「おおさかに」と合わない。「まつ」は意味が合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "住む",
+				"reading": "すむ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きょうは　プールで　五百メートル（　　）。",
+		"choices": [
+			"のぼりました",
+			"およぎました",
+			"とびました",
+			"わたりました"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In a pool you swim (およぐ) a distance such as 500 metres. You do not climb (のぼる), fly (とぶ) or cross (わたる) 500 metres in a pool.",
+			"ja": "プールでは「およぐ」ので、五百メートル泳いだとなる。プールで五百メートル「のぼる」「とぶ」「わたる」ことはしない。"
+		},
+		"tests": {
+			"word": {
+				"form": "泳ぐ",
+				"reading": "およぐ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "たんじょうびの　パーティーで、みんなで　うたを（　　）。",
+		"choices": [
+			"おどりました",
+			"あそびました",
+			"うたいました",
+			"なきました"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "うたを　うたう is to sing a song. You dance (おどる) to a song, not 'dance a song' with を, and あそぶ and なく do not take うた as an object.",
+			"ja": "「うたをうたう」が正しい組み合わせである。「おどる」は歌に合わせてすることで「うたをおどる」とは言わない。「あそぶ」「なく」も「うたを」とは使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "歌う",
+				"reading": "うたう"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きのうの　よるから　ゆきが（　　）　います。",
+		"choices": [
+			"ふいて",
+			"さいて",
+			"なって",
+			"ふって"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Rain and snow ふる (fall). ふく is for wind, さく for flowers, and なる does not go with ゆき on its own, so only ふって fits.",
+			"ja": "雪や雨は「ふる」と言う。「ふく」は風、「さく」は花に使い、「ゆきがなっています」とも言わないので、「ふって」だけが合う。"
+		},
+		"tests": {
+			"word": {
+				"form": "降る",
+				"reading": "ふる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きょうは　よく（　　）　いて、空が　とても　あおいです。",
+		"choices": [
+			"くもって",
+			"はれて",
+			"ふって",
+			"ふいて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A very blue sky means the weather is clear: はれる. くもる (get cloudy) would make the sky grey, and ふる and ふく need rain or wind as the subject.",
+			"ja": "空がとても青いのは「はれている」からである。「くもる」なら空は灰色になる。「ふる」「ふく」は雨や風が主語になる言葉で、ここでは使えない。"
+		},
+		"tests": {
+			"word": {
+				"form": "晴れる",
+				"reading": "はれる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あの　はしを（　　）、むこうの　こうえんへ　行きます。",
+		"choices": [
+			"わたって",
+			"すわって",
+			"のって",
+			"とまって"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "はしを　わたる is to cross a bridge, which gets you to the park on the other side. すわる and のる take に, not を, and とまる (stop) does not get you across.",
+			"ja": "「はしをわたる」は橋の向こう側へ行くことで、向こうの公園へ行く道に合う。「すわる」「のる」は「〜に」と使い、「とまる」では向こうへ行けない。"
+		},
+		"tests": {
+			"word": {
+				"form": "渡る",
+				"reading": "わたる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎あさ　八時の　バスに（　　）、会社へ　行きます。",
+		"choices": [
+			"のって",
+			"すわって",
+			"まって",
+			"のぼって"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "バスに　のる is to get on a bus, the way to get to work. You wait for a bus with を (バスを　まつ), you do not sit 'onto a bus' or climb (のぼる) a bus.",
+			"ja": "「バスにのる」はバスに乗ること。八時のバスに乗って会社へ行くとなる。「まつ」は「バスをまつ」と「を」を使う。「すわる」「のぼる」はバスには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "乗る",
+				"reading": "のる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "どうぞ、こちらの　いすに（　　）　ください。",
+		"choices": [
+			"たって",
+			"まって",
+			"あそんで",
+			"すわって"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "いすに　すわる is to sit on a chair, and どうぞ invites the guest to do so. たつ (stand) is not what you do on a chair, まつ takes を, not に, and あそぶ does not fit a chair.",
+			"ja": "「いすにすわる」は椅子に腰をおろすことで、「どうぞ」と人にすすめる場面に合う。「たつ」は椅子ですることではなく、「まつ」は「〜をまつ」と使い、「あそぶ」も合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "座る",
+				"reading": "すわる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あした　かんじの　テストが　あるので、いま　あたらしい　かんじを（　　）　います。",
+		"choices": [
+			"おぼえて",
+			"わすれて",
+			"こたえて",
+			"かえして"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With a kanji test tomorrow, you are now learning (おぼえる) new kanji by heart. Forgetting (わすれる) them is not something you do on purpose, こたえる needs a question, and かえす (give back) does not go with kanji.",
+			"ja": "あしたテストがあるので、今新しい漢字を「おぼえて」いるとつながる。「わすれる」はわざとすることではない。「こたえる」は質問に対してすることで、「かえす」も漢字には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "覚える",
+				"reading": "おぼえる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "学校は　毎あさ　八時半に（　　）。",
+		"choices": [
+			"はじまります",
+			"はじめます",
+			"おわります",
+			"かかります"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "はじまる is intransitive: school starts at 8:30, with 学校は as the subject. はじめる is transitive and needs an object (〜を　はじめる). School does not end (おわる) at 8:30 in the morning, and かかる is for time or money spent.",
+			"ja": "「はじまる」は自動詞で、「学校は八時半にはじまる」と言える。「はじめる」は「〜をはじめる」と目的語がいる他動詞である。毎朝八時半に「おわる」のは朝なのでおかしく、「かかる」は時間やお金に使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "始まる",
+				"reading": "はじまる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "しごとが（　　）から、いっしょに　ごはんを　食べに　行きましょう。",
+		"choices": [
+			"はじまった",
+			"おわった",
+			"やすんだ",
+			"つかれた"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Work is over (おわる), so now we can go and eat together. If work has just started (はじまる) you cannot leave, and the work itself cannot rest or get tired; only a person does that.",
+			"ja": "仕事が「おわった」から食事に行こう、と理由がつながる。仕事が「はじまった」なら出かけられない。「やすむ」「つかれる」は人がすることで、「しごとが」の後には使えない。"
+		},
+		"tests": {
+			"word": {
+				"form": "終わる",
+				"reading": "おわる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "母は　毎ばん　おいしい　りょうりを（　　）。",
+		"choices": [
+			"あらいます",
+			"みがきます",
+			"ぬぎます",
+			"つくります"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "りょうりを　つくる is to cook a meal. You wash dishes or vegetables, not りょうり; みがく is for teeth and ぬぐ for clothes, so they do not fit a meal.",
+			"ja": "「りょうりをつくる」は料理をすること。「あらう」は皿や野菜に使い、「みがく」は歯、「ぬぐ」は服に使うので、料理には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "作る",
+				"reading": "つくる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎あさ　へやを（　　）して、きれいに　します。",
+		"choices": [
+			"りょうり",
+			"そうじ",
+			"けっこん",
+			"さんぽ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "へやを　そうじする is to clean a room, which makes it きれい. りょうりする is cooking, けっこんする is marrying, and さんぽする is taking a walk; none of them takes へや as the object.",
+			"ja": "「へやをそうじする」は部屋をきれいにすること。「りょうり」は食べ物を作ること、「けっこん」は結婚すること、「さんぽ」は歩くことで、どれも「へやを」とは使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "掃除",
+				"reading": "そうじ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎ばん　ごはんの　あとで、いぬと（　　）に　行きます。",
+		"choices": [
+			"そうじ",
+			"しゅくだい",
+			"りょこう",
+			"さんぽ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "さんぽ is a short walk for pleasure, and walking the dog every evening after dinner is a common habit. You do not go 'to cleaning' or 'to homework' with a dog, and a trip (りょこう) is not something you take every evening.",
+			"ja": "「さんぽ」は気分よく歩くことで、毎晩夕食のあとに犬と散歩に行くのは自然である。犬と「そうじ」「しゅくだい」に行くとは言わない。「りょこう」は毎晩行くものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "散歩",
+				"reading": "さんぽ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "なつやすみに　かぞくで　ほっかいどうへ（　　）に　行きます。",
+		"choices": [
+			"けっこん",
+			"びょうき",
+			"りょこう",
+			"そうじ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "りょこう is a trip: the family goes to Hokkaido for the summer holidays. You cannot 'go to' marrying, being ill or cleaning in Hokkaido as a family plan.",
+			"ja": "「りょこう」は遠くへ出かけて楽しむことで、夏休みに家族で北海道へ旅行に行くとなる。「けっこん」「びょうき」「そうじ」に行くとは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "旅行",
+				"reading": "りょこう"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "おばあさんは（　　）で、いま　びょういんに　入って　います。",
+		"choices": [
+			"げんき",
+			"びょうき",
+			"じょうぶ",
+			"ひま"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Being in hospital is because of an illness: びょうき. げんき (well) and じょうぶ (healthy, strong) are the opposite, and ひま (free) is no reason to be in hospital.",
+			"ja": "病院に入っているのは「びょうき」だからである。「げんき」「じょうぶ」は反対の意味で、「ひま」も入院の理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "病気",
+				"reading": "びょうき"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　）を　ひいたので、きょうは　学校を　やすみました。",
+		"choices": [
+			"くすり",
+			"びょうき",
+			"かぜ",
+			"おふろ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "かぜを　ひく is the set phrase for catching a cold, a reason to stay home from school. びょうき does not take ひく (you say びょうきに　なる), and you do not 'catch' medicine or a bath.",
+			"ja": "「かぜをひく」が決まった言い方で、学校を休む理由になる。「びょうき」は「びょうきになる」と言い、「ひく」とは使わない。「くすり」「おふろ」も「ひく」とは使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "風邪",
+				"reading": "かぜ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "父は　いつも（　　）を　かけて、しんぶんを　読みます。",
+		"choices": [
+			"めがね",
+			"ぼうし",
+			"くつした",
+			"ネクタイ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "めがねを　かける is to put on glasses, which helps to read a newspaper. A hat takes かぶる, socks はく and a tie しめる, so they do not go with かける.",
+			"ja": "「めがねをかける」が正しい組み合わせで、新聞を読むために使う。「ぼうし」は「かぶる」、「くつした」は「はく」、「ネクタイ」は「しめる」を使うので、「かける」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "眼鏡",
+				"reading": "めがね"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　）を　いえに　わすれたので、何も　買えませんでした。",
+		"choices": [
+			"めがね",
+			"ぼうし",
+			"ハンカチ",
+			"さいふ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "You keep money in a さいふ, so without it you cannot buy anything. Forgetting glasses, a hat or a handkerchief does not stop you from buying.",
+			"ja": "お金は「さいふ」に入れるので、さいふを忘れると何も買えない。「めがね」「ぼうし」「ハンカチ」を忘れても、買い物ができない理由にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "財布",
+				"reading": "さいふ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "でんしゃに　のる　前に、えきで（　　）を　買います。",
+		"choices": [
+			"きって",
+			"きっぷ",
+			"はがき",
+			"ふうとう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A きっぷ is a ticket, which you buy at the station before taking the train. きって (a stamp), はがき (a postcard) and ふうとう (an envelope) are bought for letters, not for the train.",
+			"ja": "「きっぷ」は電車に乗るために駅で買う物である。「きって」「はがき」「ふうとう」は手紙を出すときに使う物で、電車には関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "切符",
+				"reading": "きっぷ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "エレベーターが　ないので、（　　）で　五かいまで　あがりました。",
+		"choices": [
+			"ろうか",
+			"げんかん",
+			"かいだん",
+			"もん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Without a lift, you go up to the fifth floor by the stairs: かいだん. A corridor (ろうか), an entrance hall (げんかん) and a gate (もん) do not take you up floors.",
+			"ja": "エレベーターがないときは「かいだん」で上の階へ行く。「ろうか」「げんかん」「もん」では五階まで上がれない。"
+		},
+		"tests": {
+			"word": {
+				"form": "階段",
+				"reading": "かいだん"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きのう　ともだちと（　　）を　見に　行きました。とても　おもしろかったです。",
+		"choices": [
+			"おんがく",
+			"えいが",
+			"てがみ",
+			"ラジオ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You go out to see (見に　行く) a film: えいが. Music and the radio are listened to, not seen, and you do not go out to see a letter.",
+			"ja": "「えいがを見に行く」が自然な言い方である。「おんがく」「ラジオ」は「聞く」もので、「てがみ」を見に出かけることもない。"
+		},
+		"tests": {
+			"word": {
+				"form": "映画",
+				"reading": "えいが"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "いぬや　ねこなどの（　　）が　大すきです。",
+		"choices": [
+			"くだもの",
+			"やさい",
+			"のみもの",
+			"どうぶつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Dogs and cats are animals: どうぶつ. くだもの (fruit), やさい (vegetables) and のみもの (drinks) are food and drink, not a group dogs and cats belong to.",
+			"ja": "犬や猫は「どうぶつ」である。「くだもの」「やさい」「のみもの」は食べ物や飲み物で、犬や猫の仲間ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "動物",
+				"reading": "どうぶつ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "いえを　出る　ときは、いつも　ドアに（　　）を　かけます。",
+		"choices": [
+			"まど",
+			"ボタン",
+			"かぎ",
+			"でんき"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "かぎを　かける is to lock a door with a key, which you do when you leave home. A window, a button and the light are not 'put on' a door with かける.",
+			"ja": "「ドアにかぎをかける」は鍵をしめることで、家を出るときにする。「まど」「ボタン」「でんき」はドアに「かける」ものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "鍵",
+				"reading": "かぎ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あめが　ふって　いるので、（　　）を　さして　行きます。",
+		"choices": [
+			"かさ",
+			"くつ",
+			"ぼうし",
+			"めがね"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When it rains you open and hold up (さす) an umbrella: かさ. Shoes are worn with はく, a hat with かぶる and glasses with かける, never with さす.",
+			"ja": "雨の日には「かさをさす」。「くつ」は「はく」、「ぼうし」は「かぶる」、「めがね」は「かける」を使い、「さす」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "傘",
+				"reading": "かさ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きのうの　パーティーは　とても（　　）です。また　行きたいです。",
+		"choices": [
+			"つまらなかった",
+			"いそがしかった",
+			"たのしかった",
+			"いたかった"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Wanting to go again means the party was fun: たのしい. A boring party (つまらない) is one you would not want to go back to, and a party itself is not 'busy' or 'painful'.",
+			"ja": "「また行きたい」のはパーティーが「たのしかった」からである。「つまらなかった」なら行きたくならない。パーティーが「いそがしい」「いたい」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "楽しい",
+				"reading": "たのしい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この　本は（　　）ので、なんかいも　読みました。",
+		"choices": [
+			"つまらない",
+			"おもしろい",
+			"いたい",
+			"おもい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You read a book many times because it is interesting: おもしろい. A boring book (つまらない) is not reread, and a book being painful or heavy is no reason to read it again.",
+			"ja": "何回も読んだのは本が「おもしろい」からである。「つまらない」本は何回も読まない。「いたい」「おもい」は読む理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "面白い",
+				"reading": "おもしろい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "今しゅうは　しごとが　たくさん　あって、とても（　　）です。",
+		"choices": [
+			"いそがしい",
+			"やすい",
+			"ひくい",
+			"わかい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A lot of work makes you busy: いそがしい. やすい (cheap), ひくい (low) and わかい (young) have nothing to do with having much work.",
+			"ja": "仕事がたくさんあると「いそがしい」。「やすい」「ひくい」「わかい」は仕事が多いこととは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "忙しい",
+				"reading": "いそがしい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "八月は　とても（　　）ので、毎日　アイスクリームを　食べます。",
+		"choices": [
+			"あつい",
+			"さむい",
+			"すずしい",
+			"つめたい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "August is hot (あつい) in Japan, so eating ice cream every day fits. さむい and すずしい are cold and cool weather, and つめたい is for things you touch, not the weather of a month.",
+			"ja": "八月は「あつい」ので毎日アイスクリームを食べる、とつながる。「さむい」「すずしい」は八月の天気に合わず、「つめたい」は物にさわったときに使う言葉で、月の天気には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "暑い",
+				"reading": "あつい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きょうは　とても（　　）ので、コートを　きて　行きます。",
+		"choices": [
+			"あつい",
+			"さむい",
+			"あかるい",
+			"ひろい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You wear a coat because it is cold: さむい. In hot weather (あつい) you would not, and あかるい (bright) and ひろい (wide) are no reason to wear a coat.",
+			"ja": "コートを着るのは「さむい」からである。「あつい」日には着ない。「あかるい」「ひろい」はコートを着る理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "寒い",
+				"reading": "さむい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この　はこは　とても（　　）ので、ふたりで　もちましょう。",
+		"choices": [
+			"かるい",
+			"ひくい",
+			"おもい",
+			"ほそい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Two people carry a box together because it is heavy: おもい. A light box (かるい) is easy for one person, and ひくい (low) and ほそい (thin) are no reason to carry it together.",
+			"ja": "ふたりで持つのは箱が「おもい」からである。「かるい」なら一人で持てる。「ひくい」「ほそい」はふたりで持つ理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "重い",
+				"reading": "おもい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "学校は　えきから（　　）ので、毎日　バスで　行きます。",
+		"choices": [
+			"ちかい",
+			"はやい",
+			"とおい",
+			"ひろい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Taking the bus every day means the school is far from the station: とおい. If it were near (ちかい) you would walk, and はやい and ひろい do not describe a distance from the station.",
+			"ja": "毎日バスで行くのは学校が駅から「とおい」からである。「ちかい」なら歩いて行ける。「はやい」「ひろい」は駅からの距離を言う言葉ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "遠い",
+				"reading": "とおい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この　へやは　まどが　たくさん　あるので、とても（　　）です。",
+		"choices": [
+			"くらい",
+			"せまい",
+			"しずか",
+			"あかるい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Many windows let in a lot of light, so the room is bright: あかるい. くらい (dark) is the opposite, and having many windows makes a room neither small nor quiet.",
+			"ja": "窓がたくさんあると光が入るので部屋は「あかるい」。「くらい」は反対の意味である。窓が多いことは「せまい」「しずか」の理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "明るい",
+				"reading": "あかるい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "としょかんでは（　　）に　して　ください。",
+		"choices": [
+			"にぎやか",
+			"しずか",
+			"げんき",
+			"じょうず"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In a library you are asked to be quiet: しずかに　する. にぎやか (lively, noisy) is the opposite, and げんきに and じょうずに are not what a library asks of you.",
+			"ja": "図書館では「しずかにする」ように言われる。「にぎやか」は反対の意味で、「げんきに」「じょうずに」も図書館で言われることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "静か",
+				"reading": "しずか"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "いえの　ちかくに　スーパーと　えきが　あって、とても（　　）です。",
+		"choices": [
+			"ひま",
+			"へた",
+			"きらい",
+			"べんり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "A supermarket and a station near home make life convenient: べんり. ひま (free), へた (bad at) and きらい (dislike) do not describe a place with useful shops nearby.",
+			"ja": "家の近くにスーパーと駅があると「べんり」である。「ひま」「へた」「きらい」は場所の様子を言う言葉ではなく、意味が合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "便利",
+				"reading": "べんり"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この　かばんは（　　）なので、十年も　つかって　います。",
+		"choices": [
+			"じょうぶ",
+			"へた",
+			"ひま",
+			"しずか"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "じょうぶ means strong and hard to break, so the bag has lasted ten years. へた (bad at) and ひま (free) describe people, and a bag being quiet is no reason to use it for ten years.",
+			"ja": "「じょうぶ」はこわれにくいことで、十年も使っている理由になる。「へた」「ひま」は人について言う言葉で、「しずか」も長く使う理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "丈夫",
+				"reading": "じょうぶ"
+			}
+		}
 	}
 ]
