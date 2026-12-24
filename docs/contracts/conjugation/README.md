@@ -170,6 +170,6 @@ uncontracted spelling is accepted when typed (answered as plainly right, since i
 ㅗ but not 오, ㅜ, ㅚ or ㅣ, and 하 as 하여). The choices after a hint are the right form, the other slot's and the
 polite-form drill's learner mistakes less a real form of another verb (`otherVerbs`: 나요 of 나다 is never offered for
 낫다), with the formal past's and -아서/-어서's built from the polite past's and present's (덥었습니다, 덥어서), up to four in
-all; with fewer than three (the formal present, a -하다 word's formal past, -고) the drill offers no choices, as two would give the answer away. A typed answer is compared as jamo, a compound vowel or final cluster as the two keys that type it (ㅘ as ㅗㅏ,
+all; with fewer than three (always the formal present and -고, often the formal past: 공부했습니다, 봤습니다) the drill offers no choices, as two would give the answer away. A typed answer is compared as jamo, a compound vowel or final cluster as the two keys that type it (ㅘ as ㅗㅏ,
 ㄵ as ㄴㅈ), without spaces and a final `.` or `!`, so letters typed one by one (ㅁㅓㄱㅇㅓㅇㅛ, ㅇㅗㅏㅇㅛ) count as the
 syllables they spell.
