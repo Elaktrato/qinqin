@@ -207,6 +207,24 @@ unverified facts marked unverified) must stay the same in both places.
   question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
   official HSK exam: scores are estimates. Version 0.1 holds 155 questions, about five full exams. It **has not been
   reviewed by a native speaker**.
+- **Chinese practice exam (≈ HSK 5)** (`zh-exam-hsk5`, type `exam`; bundled): practice-exam questions for the
+  reading part of level 5 of the new HSK (HSK 3.0, #659; cloze texts, parts of a text to put in order and long texts), and the exam's layout (`paper.json`),
+  **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk5`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the parts of the new HSK 5 paper as Chinese Testing International describes them; no
+  question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
+  official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker
+  teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 648 questions,
+  about 18 full exams. It **has not been reviewed by a native speaker**.
+- **Chinese practice exam (≈ HSK 6)** (`zh-exam-hsk6`, type `exam`; bundled): practice-exam questions for the
+  reading part of level 6 of the new HSK (HSK 3.0, #659; cloze texts, sentences to put into a text and long texts), and the exam's layout (`paper.json`),
+  **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk6`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the parts of the new HSK 6 paper as Chinese Testing International describes them; no
+  question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
+  official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker
+  teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 712 questions,
+  about 17 full exams. It **has not been reviewed by a native speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,

@@ -45,7 +45,7 @@ for (const dir of [
 	join(root, 'plugins/data/ja-exam-n3'),
 	join(root, 'plugins/data/ja-exam-n4'),
 	join(root, 'plugins/data/ja-exam-n5'),
-	...['hsk1', 'hsk2', 'hsk3', 'hsk4'].map((l) => join(root, `plugins/data/zh-exam-${l}`))
+	...['hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6'].map((l) => join(root, `plugins/data/zh-exam-${l}`))
 ]) {
 	test(`the committed exam.json of ${dir.split('/').at(-1)} is what the build writes`, () => {
 		const { text, warnings } = buildExam(dir, grammarIndex(root));

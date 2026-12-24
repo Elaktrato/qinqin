@@ -1,0 +1,54 @@
+{
+	"level": "hsk6",
+	"scoring": "hsk",
+	"choices": 4,
+	"minutes": 40,
+	"shortMinutes": 15,
+	"types": [
+		{
+			"type": "cloze",
+			"items": 2,
+			"short": 1,
+			"instruction": {
+				"zh": "阅读短文，为每个空选出最合适的词语。",
+				"en": "Read the text and choose the best word for each gap.",
+				"de": "Lies den Text und wähle für jede Lücke das passende Wort.",
+				"es": "Lee el texto y elige la palabra más adecuada para cada hueco.",
+				"hr": "Pročitaj tekst i za svaku prazninu odaberi najprikladniju riječ.",
+				"ja": "文章を読んで、それぞれの空欄に最も合う言葉を選んでください。",
+				"ko": "글을 읽고 각 빈칸에 가장 알맞은 단어를 고르세요.",
+				"ms": "Baca teks itu dan pilih perkataan yang paling sesuai bagi setiap tempat kosong."
+			}
+		},
+		{
+			"type": "passage-sentences",
+			"items": 2,
+			"short": 1,
+			"instruction": {
+				"zh": "把句子放进短文中合适的位置。每个句子只用一次。",
+				"en": "Put each sentence into the right gap in the text. Each sentence is used once.",
+				"de": "Setze jeden Satz in die passende Lücke im Text. Jeder Satz wird einmal verwendet.",
+				"es": "Coloca cada frase en el hueco adecuado del texto. Cada frase se usa una vez.",
+				"hr": "Stavi svaku rečenicu u odgovarajuću prazninu u tekstu. Svaka se rečenica koristi jednom.",
+				"ja": "それぞれの文を本文の合う空欄に入れてください。どの文も一回ずつ使います。",
+				"ko": "각 문장을 글의 알맞은 빈칸에 넣으세요. 각 문장은 한 번씩 씁니다.",
+				"ms": "Letakkan setiap ayat di tempat kosong yang sesuai dalam teks. Setiap ayat digunakan sekali."
+			}
+		},
+		{
+			"type": "long-text",
+			"items": 5,
+			"short": 1,
+			"instruction": {
+				"zh": "阅读短文，选出正确答案。",
+				"en": "Read the text and choose the right answer to each question.",
+				"de": "Lies den Text und wähle zu jeder Frage die richtige Antwort.",
+				"es": "Lee el texto y elige la respuesta correcta a cada pregunta.",
+				"hr": "Pročitaj tekst i odaberi točan odgovor na svako pitanje.",
+				"ja": "文章を読んで、それぞれの質問の正しい答えを選んでください。",
+				"ko": "글을 읽고 각 질문에 알맞은 답을 고르세요.",
+				"ms": "Baca teks itu dan pilih jawapan yang betul bagi setiap soalan."
+			}
+		}
+	]
+}
