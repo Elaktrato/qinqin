@@ -307,6 +307,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   aktorė, švietimas); šalti is a verb, Velykos is capitalised, and wrong or missing meanings of atsiprašau, berniukas,
   anūkė, manyti, sveiki, aikštė, švarus, miltai, šokti, narys, ryšys, tirpti, kinietis and tik are fixed. Needs the
   rebuilt Lithuanian packs.
+- The Lithuanian word levels' chip on cards, in search and in the popup is short ("Lithuanian A1"), no longer cut off
+  as "Lithuanian levels, estimated (not official)", which still names the list in Settings and on the Sources page.
 - Testing Korean as a new learner: Setup's "I know some already", Settings → What you already know, the level check
   and a study plan now start on a language's word levels, not on its characters (a Korean learner was offered only
   the education Hanja); Korean has the South Korean flag instead of a globe; and pointing inside a Korean word in the Reader or the browser add-on looks up the whole word (교 of
