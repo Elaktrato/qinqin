@@ -470,5 +470,477 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n4-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私のおばあさんは、料理がとても上手でした。三年前におばあさんがなくなったあと、母は、おばあさんの台所で古いノートを見つけました。ノートには、おばあさんが作っていた料理の作り方が、たくさん書いてありました。\n\n私は、その中の「にくじゃが」を作ってみることにしました。子どものころ、おばあさんの家に行くと、いつも作ってくれた料理です。でも、ノートには「さとうを少し」「しょうゆを少し」としか書いてありません。何ども作りましたが、なかなか同じ味になりませんでした。\n\nある日、母に食べてもらうと、「もう少しあまかったよ」と言われました。それで、さとうを少しずつ多くしていくと、とうとう、__あの味__になりました。一口食べた母は、なきそうな顔で「おばあちゃんの味だね」と言いました。今度は、ノートのほかの料理も作ってみたいと思っています。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0009-1",
+				"stem": "この人が、にくじゃがを作るのがむずかしかったのはなぜですか。",
+				"choices": [
+					"ノートに、にくじゃがの作り方が書いていなかったから",
+					"おばあさんの台所が、使いにくかったから",
+					"ノートに、さとうやしょうゆをどのぐらい入れるか、はっきり書いていなかったから",
+					"子どものころに、にくじゃがを食べたことがなかったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The notebook only said \"a little sugar\" and \"a little soy sauce\", so the writer could not get the same taste. The recipe was in the notebook, nothing is said about the kitchen, and the writer often ate the dish as a child.",
+					"ja": "ノートには「さとうを少し」「しょうゆを少し」としか書いていなかったので、同じ味にならなかった。にくじゃがの作り方はノートにあった。台所が使いにくいとは書いていない。子どものころ、おばあさんがいつも作ってくれていた。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0009-2",
+				"stem": "__あの味__とは、どんな味ですか。",
+				"choices": [
+					"母が作ってくれた、にくじゃがの味",
+					"さとうを入れない、にくじゃがの味",
+					"ノートを見ないで作った、にくじゃがの味",
+					"おばあさんが作ってくれた、にくじゃがの味"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The mother's words \"it's grandma's taste\" show that the taste is that of the nikujaga the grandmother used to make. The mother did not make it, the writer added more sugar rather than none, and the writer cooked from the notebook.",
+					"ja": "母が「おばあちゃんの味だね」と言っているので、おばあさんが作ってくれたにくじゃがの味である。母が作った味ではない。さとうは入れないのではなく、多くしていった。この人はノートを見て作っている。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0009-3",
+				"stem": "この人について、正しいのはどれですか。",
+				"choices": [
+					"母のことばを聞いて、さとうを多くした。",
+					"一回作っただけで、おばあさんの味になった。",
+					"ノートの料理を、もうぜんぶ作った。",
+					"母といっしょに、おばあさんのノートを書いた。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After the mother said it used to be a little sweeter, the writer added more sugar bit by bit. It took many tries, the writer only plans to cook the other dishes, and the notebook was written by the grandmother.",
+					"ja": "母に「もう少しあまかった」と言われて、さとうを少しずつ多くしていった。何ども作って、やっと同じ味になった。ほかの料理は、これから作ってみたいと思っている。ノートを書いたのはおばあさんである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私は会社まで、毎日電車で通っていました。でも、朝の電車はいつもこんでいて、会社に着くころには、もうつかれていました。それで、去年の秋から、自転車で通うことにしました。家から会社までは、自転車で四十分ぐらいです。\n\n自転車にかえてから、いいことがたくさんありました。朝、すずしい風の中を走ると、気持ちがいいです。体も前よりじょうぶになりましたし、電車のお金もかからなくなりました。\n\nでも、こまることもあります。雨の日です。雨の日に自転車にのると、服がぬれてしまうので、その日は電車で行きます。はじめは、雨の日がいやでした。でも、今は、__雨の日もそんなにきらいではありません__。電車の中で、ゆっくり本が読めるからです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0010-1",
+				"stem": "この人が自転車で通うことにしたのは、なぜですか。",
+				"choices": [
+					"電車のお金が、高かったから",
+					"こんでいる電車で、つかれてしまうから",
+					"体を、じょうぶにしたかったから",
+					"家から会社まで、近いから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The crowded morning trains left the writer tired before arriving at work, and \"so\" introduces the decision to cycle. Saving the fare and getting fitter are good results that came afterwards, and forty minutes by bicycle is not described as close.",
+					"ja": "朝の電車がこんでいて、会社に着くころにはつかれていたので、「それで」自転車で通うことにした。電車のお金がかからないことと体がじょうぶになったことは、自転車にかえてからわかった、いいことである。自転車で四十分なので、近いとは言えない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0010-2",
+				"stem": "雨の日、この人はどうしますか。",
+				"choices": [
+					"ぬれてもいい服を着て、自転車で行く。",
+					"電車で会社に行く。",
+					"会社を休む。",
+					"いつもより早く家を出て、自転車で行く。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On rainy days the writer's clothes would get wet on the bicycle, so the writer takes the train. Cycling in the rain is what the writer avoids, and the writer does not take the day off.",
+					"ja": "雨の日は服がぬれてしまうので、電車で行くと書いてある。雨の日に自転車にはのらない。会社を休むとは書いていない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0010-3",
+				"stem": "__雨の日もそんなにきらいではありません__とありますが、なぜですか。",
+				"choices": [
+					"電車の中で、ゆっくり本を読むことができるから",
+					"雨の日は、電車がこんでいないから",
+					"雨の中を自転車で走るのが、楽しいから",
+					"雨の日は、会社に早く着けるから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The next sentence gives the reason: the writer can read a book in peace on the train. Nothing says rainy-day trains are empty, the writer does not cycle in the rain, and arriving early is not mentioned.",
+					"ja": "すぐあとに「電車の中で、ゆっくり本が読めるから」と理由が書いてある。雨の日の電車がすいているとは書いていない。雨の日は自転車にのらない。会社に早く着くとも書いていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "大学一年生のときから、駅の近くのパン屋でアルバイトをしています。はじめは、レジの仕事しかできませんでした。パンの名前もねだんもなかなかおぼえられなくて、おきゃくさんを待たせてばかりいました。店長には「あわてなくていいよ」と言われましたが、自分がいやになりました。\n\nそれで、家でパンの名前とねだんを紙に書いて、毎ばんおぼえることにしました。二週間ぐらいで、ほとんどおぼえることができました。\n\n先月、いつも来るおばあさんに、「あなたはいつもえがおで、気持ちがいいわね」と言われました。とてもうれしかったです。今は、パンを作る仕事も、少しずつ教えてもらっています。いつか、私が作ったパンを、あのおばあさんに食べてもらいたいです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0011-1",
+				"stem": "アルバイトをはじめたころ、この人がこまったことは何ですか。",
+				"choices": [
+					"店長が、とてもきびしかったこと",
+					"パンの名前やねだんが、おぼえられなかったこと",
+					"レジの仕事を、させてもらえなかったこと",
+					"パンを作るのが、むずかしかったこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "At first the writer could not remember the names and prices of the bread and kept customers waiting. The manager was kind and told the writer not to rush, the writer did work at the till, and bread-making is something being learnt only now.",
+					"ja": "はじめは、パンの名前もねだんもおぼえられなくて、おきゃくさんを待たせてばかりいた。店長は「あわてなくていいよ」と言ってくれたので、きびしくはない。はじめはレジの仕事しかできなかったのであって、させてもらえなかったのではない。パンを作る仕事は、今教えてもらっているところである。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0011-2",
+				"stem": "この人は、こまったことをどうしましたか。",
+				"choices": [
+					"店長に、名前とねだんを紙に書いてもらった。",
+					"おきゃくさんに、パンの名前を聞いた。",
+					"レジの近くに、ねだんを書いた紙をはった。",
+					"家で毎ばん、紙に書いておぼえた。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer wrote the names and prices on paper at home and memorised them every night. The writer made the list alone, did not ask customers, and did not put a list up by the till.",
+					"ja": "家でパンの名前とねだんを紙に書いて、毎ばんおぼえた。紙に書いたのは店長ではなく、この人である。おきゃくさんに聞いたり、レジの近くに紙をはったりしたとは書いていない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0011-3",
+				"stem": "この人は、これからどうしたいと思っていますか。",
+				"choices": [
+					"レジの仕事だけを、つづけたい。",
+					"おばあさんに、パンの作り方を教えたい。",
+					"自分が作ったパンを、おばあさんに食べてもらいたい。",
+					"大学をやめて、パン屋ではたらきたい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The last sentence says the writer hopes one day to have the old woman eat bread the writer made. The writer is already learning to bake, wants the woman to eat the bread rather than learn to make it, and says nothing about leaving university.",
+					"ja": "さいごに「私が作ったパンを、あのおばあさんに食べてもらいたい」と書いてある。今はパンを作る仕事も教えてもらっているので、レジだけをつづけたいのではない。おばあさんに作り方を教えたいのではない。大学をやめるとは書いていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "去年の夏、日本でホームステイをしました。ホストファミリーは、お父さん、お母さん、小学生の男の子の三人家族でした。みんなとてもやさしくて、すぐに本当の家族のようになりました。\n\nさいしょの夜、私はおふろに入りました。私の国では、ふだんはシャワーだけですが、おふろに入るときは、おゆを一人ずつかえます。それで、体をあらったあと、おふろのおゆをぬいてしまいました。あとで、お母さんが「あれ、おゆがない」と言っているのを聞いて、私は顔が赤くなりました。日本では、家族みんなが同じおゆに入るのだと、そのときはじめて知りました。\n\nお母さんは、「だいじょうぶ、もう一ど入れればいいから」とわらってくれました。そして、日本の生活のことを、いろいろ教えてくれました。あの夜のことは、今でもときどき思い出して、一人でわらってしまいます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0012-1",
+				"stem": "さいしょの夜、この人は何をしてしまいましたか。",
+				"choices": [
+					"おふろのおゆを、ぬいてしまった。",
+					"お母さんより先に、ねてしまった。",
+					"シャワーを、こわしてしまった。",
+					"おふろに入るのを、わすれてしまった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After washing, the writer let the bath water out, not knowing that the whole family shares it. Going to bed early and breaking the shower are not mentioned, and the writer did take a bath.",
+					"ja": "体をあらったあと、おふろのおゆをぬいてしまったと書いてある。先にねたことや、シャワーをこわしたことは書いていない。この人はおふろに入っている。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0012-2",
+				"stem": "この人の国のおふろについて、正しいのはどれですか。",
+				"choices": [
+					"家族みんなが、同じおゆに入る。",
+					"シャワーは、あまり使わない。",
+					"おふろに入るときは、おゆを一人ずつかえる。",
+					"おゆは、一日に一回だけ入れる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In the writer's country people usually just shower, and when they do take a bath the water is changed for each person. Sharing the same water is the Japanese custom, showers are the usual thing there, and the water is not filled only once a day.",
+					"ja": "この人の国では、ふだんはシャワーだけで、おふろに入るときは、おゆを一人ずつかえる。家族みんなが同じおゆに入るのは日本のほうである。ふだんはシャワーを使っている。おゆを一日に一回だけ入れるのではない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0012-3",
+				"stem": "お母さんは、この人に何をしてくれましたか。",
+				"choices": [
+					"おこって、日本のおふろの入り方を教えた。",
+					"わらって、日本の生活のことを教えてくれた。",
+					"この人の国のおふろの入り方を、聞いてくれた。",
+					"男の子に、おふろの入り方を教えさせた。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The host mother laughed, said it was fine, and then taught the writer many things about life in Japan. She was not angry, she did not ask about baths in the writer's country, and the boy is not mentioned here.",
+					"ja": "お母さんは「だいじょうぶ」とわらって、日本の生活のことをいろいろ教えてくれた。おこってはいない。この人の国のおふろについて聞いたとは書いていない。男の子に教えさせたとも書いていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "父は去年の三月に、四十年はたらいた会社をやめました。はじめのころは、毎日、家でテレビを見てばかりいて、あまり楽しそうではありませんでした。母も私も、少し心配していました。\n\nそんなとき、近所の人が、使っていないはたけをかしてくれることになりました。父は、本を読んだり、近所の人に聞いたりして、やさいの作り方を勉強しはじめました。今では、朝早くはたけに行って、夕方まで帰ってきません。\n\n先週の日曜日、私もはじめて、はたけの仕事を手つだいました。父は、なすやきゅうりの名前だけでなく、水をやる時間や、虫のとり方まで、楽しそうに教えてくれました。会社にいたころの父は、いつもつかれた顔をしていましたが、__今の父__は、そのころよりずっとわかく見えます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0013-1",
+				"stem": "会社をやめたばかりのころ、父はどうでしたか。",
+				"choices": [
+					"家でテレビを見てばかりいた。",
+					"毎日、はたけに行っていた。",
+					"いつもつかれた顔で、会社に行っていた。",
+					"近所の人に、やさいの作り方を聞いていた。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Just after retiring, the father spent his days watching TV at home and did not seem happy. Going to the field and asking neighbours about vegetables came later, and the tired face belongs to his working years.",
+					"ja": "会社をやめたはじめのころ、父は毎日家でテレビを見てばかりいた。はたけに行ったり、近所の人にやさいの作り方を聞いたりするのは、そのあとのことである。つかれた顔をしていたのは、会社にいたころである。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0013-2",
+				"stem": "父は、どうやってやさいの作り方をおぼえましたか。",
+				"choices": [
+					"この人に、教えてもらった。",
+					"会社で、教えてもらった。",
+					"本を読んだり、近所の人に聞いたりした。",
+					"母といっしょに、教室に通った。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The father studied by reading books and asking his neighbours. It is the father who teaches the writer, he learnt nothing about vegetables at his company, and no class is mentioned.",
+					"ja": "父は、本を読んだり近所の人に聞いたりして勉強した。教えたのは父のほうで、この人が父に教えたのではない。会社で習ったとも、教室に通ったとも書いていない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0013-3",
+				"stem": "__今の父__について、正しいのはどれですか。",
+				"choices": [
+					"会社にいたころより、つかれている。",
+					"はたけの仕事を、楽しんでいる。",
+					"やさいの名前を、まだよくおぼえていない。",
+					"夕方まで、家でテレビを見ている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The father now spends the whole day in the field, explains things cheerfully and looks much younger. He looked tired at the company, not now, he knows the vegetables' names well, and the TV watching was only at the start.",
+					"ja": "父は、朝から夕方まではたけに行き、楽しそうに教えてくれて、ずっとわかく見える。つかれた顔をしていたのは会社にいたころである。やさいの名前も教えてくれるので、よくおぼえている。テレビを見てばかりいたのは、はじめのころである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "去年の六月、学校から帰ろうとしたとき、きゅうに強い雨がふってきました。かさを持っていなかったので、駅の入り口で、雨がやむのを待っていました。\n\nすると、知らない女の人が、「これ、使ってください」と言って、かさをわたしてくれました。私が「でも、あなたは？」と聞くと、その人は「もう一本持っているから」と言って、かばんから小さいかさを出しました。私はお礼を言いましたが、名前も聞かないまま、わかれてしまいました。\n\nかさをかえすことはできませんでした。でも、その日から、私もあの人のように、こまっている人をたすけたいと思って、かばんにいつも小さいかさを入れています。そして先週、雨の中でこまっていた小学生に、そのかさをあげました。あの女の人に、少しだけ近づけたような気がしました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0014-1",
+				"stem": "駅の入り口で、この人は何をしていましたか。",
+				"choices": [
+					"友だちが来るのを、待っていた。",
+					"かさを、買おうとしていた。",
+					"雨がやむのを、待っていた。",
+					"女の人に、かさをかえそうとしていた。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With no umbrella, the writer was waiting at the station entrance for the rain to stop. No friend is mentioned, the writer was not buying an umbrella, and the woman was a stranger met there for the first time.",
+					"ja": "かさを持っていなかったので、駅の入り口で雨がやむのを待っていた。友だちを待っていたとも、かさを買おうとしていたとも書いていない。女の人とは、そこではじめて会った。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0014-2",
+				"stem": "女の人について、正しいのはどれですか。",
+				"choices": [
+					"この人に、名前を教えた。",
+					"かさを、あとでかえしてほしいと言った。",
+					"かさを、二本持っていた。",
+					"かさをささないで、雨の中を帰った。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The woman said she had another one and took a small umbrella out of her bag, so she had two. They parted without exchanging names, she did not ask for it back, and she used her second umbrella.",
+					"ja": "女の人は「もう一本持っているから」と言って、かばんから小さいかさを出したので、二本持っていた。名前は聞かないままわかれた。かえしてほしいとは言っていない。もう一本のかさがあるので、ぬれて帰ったのではない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0014-3",
+				"stem": "この人がかばんに小さいかさを入れるようになったのは、なぜですか。",
+				"choices": [
+					"女の人に、かさをかえしたいと思ったから",
+					"自分がまた雨にぬれないようにしたいと思ったから",
+					"小学生に、かさをあげるやくそくをしたから",
+					"女の人のように、こまっている人をたすけたいと思ったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer says that from that day on they wanted to help people in trouble like the woman did, and so carry a small umbrella. The writer could not return the umbrella, staying dry is not the stated reason, and the schoolchild was met by chance last week.",
+					"ja": "あの人のように、こまっている人をたすけたいと思って、かさを入れていると書いてある。かさは、かえすことができなかった。自分がぬれないためとは書いていない。小学生には、先週たまたま会ってかさをあげたのであって、やくそくはしていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "先月、姉がけっこんしました。けっこんしきで、家族からは私がスピーチをすることになりました。人の前で話すのがにがてな私は、とても心配でした。\n\nそれで、一か月前から、毎ばん自分のへやでれんしゅうしました。スピーチには、子どものころ、姉がいつも私のしゅくだいを見てくれたことや、私がこまっているとき、いつも話を聞いてくれたことを書きました。母に聞いてもらうと、「いいスピーチね」と言ってくれました。\n\nけっこんしきの日、マイクの前に立つと、紙を持つ手がふるえて、字がよく読めませんでした。でも、姉の顔を見ると、なみだをながしながらわらっていました。それを見て、私は紙を見るのをやめて、自分のことばで話しました。スピーチはれんしゅうのときより少しみじかくなりましたが、いちばんつたえたいことは、つたえられたと思います。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0015-1",
+				"stem": "この人は、スピーチのためにどんなことをしましたか。",
+				"choices": [
+					"一か月前から、毎ばんれんしゅうした。",
+					"姉に、スピーチを聞いてもらった。",
+					"母に、スピーチを書いてもらった。",
+					"スピーチの教室に通った。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer practised every night in her room for a month. She had her mother, not her sister, listen to it, she wrote the speech herself, and no class is mentioned.",
+					"ja": "一か月前から、毎ばん自分のへやでれんしゅうしたと書いてある。スピーチを聞いてもらったのは姉ではなく母である。スピーチを書いたのはこの人自身である。教室に通ったとは書いていない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0015-2",
+				"stem": "けっこんしきの日、この人はどうしましたか。",
+				"choices": [
+					"紙を見ながら、ゆっくり読んだ。",
+					"手がふるえたので、スピーチをやめた。",
+					"母といっしょに、スピーチをした。",
+					"紙を見ないで、自分のことばで話した。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Seeing her sister smiling through tears, the writer stopped looking at the paper and spoke in her own words. Her shaking hands made the paper hard to read, but she did not give up, and she spoke alone.",
+					"ja": "姉の顔を見て、紙を見るのをやめて、自分のことばで話した。手がふるえて紙の字が読めなかったので、紙を見ながら読んだのではない。スピーチはやめないで、さいごまでした。母といっしょに話したとは書いていない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0015-3",
+				"stem": "この人について、正しいのはどれですか。",
+				"choices": [
+					"スピーチは、れんしゅうのときより長くなった。",
+					"人の前で話すのが、とくいではない。",
+					"子どものころ、姉のしゅくだいを見てあげた。",
+					"けっこんしきの日は、少しも心配ではなかった。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer says she is not good at speaking in front of people. The speech became a little shorter, it was the sister who checked the writer's homework, and the writer was so nervous that her hands shook.",
+					"ja": "この人は「人の前で話すのがにがて」だと書いている。スピーチは長くではなく、少しみじかくなった。しゅくだいを見てくれたのは姉のほうである。けっこんしきの日は手がふるえるほど心配していた。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私の家では、去年まで、ばんごはんのときも、みんながスマートフォンを見ていました。父はニュース、母は料理のサイト、弟はゲームです。同じテーブルにいるのに、ほとんど話をしませんでした。\n\nある日、おばあさんが家に来て、いっしょにばんごはんを食べました。おばあさんは、だれも話さないのを見て、「みんなで食べているのに、さびしいね」と言いました。そのことばを聞いて、私は少しはずかしくなりました。\n\nそのあと、家族で話し合って、ばんごはんの間は、スマートフォンをリビングのはこに入れることにしました。さいしょは、弟がとてもいやがりました。でも、今では、弟がいちばんよく話します。学校であったことや、友だちのことを話してくれるので、弟のことが前よりよくわかるようになりました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0016-1",
+				"stem": "去年まで、この家のばんごはんは、どうでしたか。",
+				"choices": [
+					"みんながスマートフォンを見ていて、あまり話さなかった。",
+					"おばあさんといっしょに、毎ばん食べていた。",
+					"家族が、ばらばらの時間に食べていた。",
+					"弟だけが、スマートフォンでゲームをしていた。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Until last year everyone looked at their smartphones at dinner and hardly talked. The grandmother came only one day, the family sat at the same table, and the father and mother were on their phones too.",
+					"ja": "去年までは、みんながスマートフォンを見ていて、ほとんど話をしなかった。おばあさんが来たのは、ある日のことである。家族は同じテーブルで食べていた。父も母もスマートフォンを見ていたので、弟だけではない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0016-2",
+				"stem": "ばんごはんの間、スマートフォンをはこに入れることにしたのは、なぜですか。",
+				"choices": [
+					"弟が、ゲームばかりしていたから",
+					"父が、ニュースを見たくなかったから",
+					"スマートフォンが、こわれたから",
+					"おばあさんに、「さびしいね」と言われたから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The grandmother's comment that it was lonely made the writer feel ashamed, and after that the family talked and made the rule. The brother's games were part of the problem but not the trigger, and the father's wishes and broken phones are not mentioned.",
+					"ja": "おばあさんの「さびしいね」ということばを聞いて、はずかしくなり、そのあと家族で話し合ってきめた。弟のゲームは、それだけがりゆうではない。父がニュースを見たくなかったとも、スマートフォンがこわれたとも書いていない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0016-3",
+				"stem": "今の弟について、正しいのはどれですか。",
+				"choices": [
+					"今も、ばんごはんのときにゲームをしている。",
+					"スマートフォンをはこに入れるのを、まだいやがっている。",
+					"学校のことは、あまり話さない。",
+					"ばんごはんのとき、家族の中でいちばんよく話す。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Now the younger brother talks the most of anyone at dinner. Phones go in the box during dinner, his dislike of the rule was only at first, and he tells the family about school and his friends.",
+					"ja": "今では、弟がいちばんよく話すと書いてある。ばんごはんの間はスマートフォンをはこに入れるので、ゲームはしていない。いやがったのは、さいしょだけである。学校であったことを話してくれる。"
+				}
+			}
+		]
 	}
 ]

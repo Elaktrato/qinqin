@@ -590,5 +590,597 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n2-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある女性が新聞に寄せた文章である。\n\n先月、高校時代の恩師から一通のはがきが届いた。年賀状以外で手書きの便りを受け取るのは、何年ぶりだろうか。そこには、私が新聞に書いた小さな記事を読んだこと、そして「元気そうで安心した」ということが、少し震えた字で書かれていた。\n\n最近は、用事があればメールやメッセージで連絡するのが普通になった。早くて便利なので、私も毎日のように使っている。[1]、手書きの文字には、画面の文字にはない温かさがある。字の形や大きさから、書いた人のその日の様子まで[2]からだ。\n\n私はすぐに返事を書くことにした。ところが、いざペンを持つと、簡単な漢字が思い出せない。何度も書き直して、はがき一枚を書くのに一時間もかかってしまった。[3]、書き終えたときには、不思議と気持ちが落ち着いていた。\n\n手紙を書くには時間がかかる。しかし、その時間は、相手のことをゆっくり思う時間[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-text-grammar-0009-1",
+				"stem": "[1]",
+				"choices": [
+					"そのうえ",
+					"ただ",
+					"つまり",
+					"だから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer first admits e-mail is quick and handy, then adds a reservation: handwriting has a warmth the screen lacks. ただ introduces such a reservation. だから would make the warmth a result of e-mail being convenient, つまり restates, and そのうえ adds a point in the same direction.",
+					"ja": "メールは早くて便利だと認めたうえで、手書きの文字には温かさがあると付け加えているので、前の内容に条件や反対の考えを補う「ただ」が入る。「だから」では便利さが温かさの理由になり、「つまり」は言い換え、「そのうえ」は同じ方向の内容を加える言葉なので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0009-2",
+				"stem": "[2]",
+				"choices": [
+					"思い浮かべようとしない",
+					"思い浮かべたことがない",
+					"思い浮かべるわけがない",
+					"思い浮かべられる"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The sentence explains (からだ) why handwriting feels warm: from the shape and size of the letters one can picture the writer's state that day, so the potential 思い浮かべられる fits. わけがない, たことがない and ようとしない all deny it, so they could not explain the warmth just claimed.",
+					"ja": "手書きの文字に温かさがある理由を「からだ」で説明している文である。字の形や大きさから書いた人の様子まで思い浮かべることができる、という意味の「思い浮かべられる」が入る。「わけがない」「たことがない」「ようとしない」はどれも否定で、温かさがあることの理由にならない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0009-3",
+				"stem": "[3]",
+				"choices": [
+					"つまり",
+					"たとえば",
+					"なぜなら",
+					"それでも"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Writing took a whole hour and was hard, yet the writer felt calm when it was done: それでも introduces a result that holds in spite of what came before. なぜなら gives a reason, つまり restates, and たとえば gives an example; none links the trouble with the calm feeling that came anyway.",
+					"ja": "はがき一枚に一時間もかかって大変だったが、それにもかかわらず書き終えたときには気持ちが落ち着いていたので、逆接の「それでも」が入る。「なぜなら」は理由、「つまり」は言い換え、「たとえば」は例を示す言葉なので、前後の関係に合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0009-4",
+				"stem": "[4]",
+				"choices": [
+					"をうばってしまうのだと思う",
+					"にすぎないのだと思う",
+					"でもあるのだと思う",
+					"とは言えないのだと思う"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "しかし turns from the cost of the time to its value: the time spent writing is also time spent thinking of the other person. Calling it merely that time, denying it is that time, or saying it takes that time away would all undo the turn made by しかし and the calm feeling described earlier.",
+					"ja": "「しかし」で、時間がかかるという短所から、その時間の価値へと話が変わる。手紙を書く時間は相手を思う時間でもある、という意味の「でもあるのだと思う」が入る。「にすぎない」「とは言えない」「を奪ってしまう」では、前の段落の落ち着いた気持ちや「しかし」の流れと合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、市の広報誌に載った、図書館の館長の文章である。\n\n図書館というと、静かに本を読む場所だと考える人が多いだろう。確かに、以前の当館では、館内で声を出して話すことは禁止されていた。\n\nしかし、三年前に建物を新しくしたのを機に、一階を「話してもいいフロア」にした。グループで勉強したり、子どもに絵本を読み聞かせたりできる場所である。[1]、二階と三階は、これまでと同じように静かに過ごす場所として残した。\n\n始めた当初は、「図書館がうるさくなる」という声も多く[2]。しかし実際には、一階の利用者が増えただけでなく、二階や三階で本を借りる人も増えている。一階で友だちと勉強していた高校生が、二階で静かに本を探す姿も見かけるようになった。\n\n[3]、利用者の求めるものは一つではないということだ。静かな場所がほしい人がいる。人と話しながら学びたい人もいる。これからの図書館には、そうしたさまざまな求めに[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-text-grammar-0010-1",
+				"stem": "[1]",
+				"choices": [
+					"それどころか",
+					"なお",
+					"そのため",
+					"すると"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After describing the new talking floor, the writer adds a supplementary point: the upper floors stayed quiet. なお introduces such extra information. すると would make keeping quiet floors a reaction to the first floor, そのため a result of it, and それどころか needs something stronger that goes beyond the first statement.",
+					"ja": "一階を話してもいい場所にしたことを述べた後で、二階と三階は静かな場所として残したと補足しているので「なお」が入る。「すると」は前のことに続いて起きたこと、「そのため」は結果を表し、「それどころか」は前の内容を超える程度のことを述べるときに使うので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0010-2",
+				"stem": "[2]",
+				"choices": [
+					"寄せてもらった",
+					"寄せられた",
+					"寄せた",
+					"寄せさせた"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The complaints (声) were sent in to the library by users, so the passive 寄せられた fits with 声も as the subject. 寄せた would make the library the sender, 寄せさせた means the library made someone send them, and 寄せてもらった treats complaints as a favour the library asked for.",
+					"ja": "利用者から図書館に意見が送られてきた、という意味なので、「声も」を主語にした受身の「寄せられた」が入る。「寄せた」では図書館が意見を出したことになり、「寄せさせた」は図書館が無理に出させたこと、「寄せてもらった」は図書館が頼んで意見をもらったことになるので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0010-3",
+				"stem": "[3]",
+				"choices": [
+					"このことからわかるのは",
+					"このことのほかに",
+					"このことに比べて",
+					"このことにもかかわらず"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The paragraph draws a conclusion from the results just described, and the sentence ends in ということだ, matching このことからわかるのは (what this shows is). にもかかわらず would set the conclusion against the results, に比べて compares, and のほかに adds something unrelated.",
+					"ja": "前の段落の結果から結論を引き出していて、文の終わりが「ということだ」なので、「このことからわかるのは」が入る。「このことにもかかわらず」では結果と結論が逆の関係になり、「このことに比べて」は比較、「このことのほかに」は別のことを加える表現なので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0010-4",
+				"stem": "[4]",
+				"choices": [
+					"こたえる前に静けさを守るべきだと思う",
+					"こたえる必要はないのだと思う",
+					"こたえる力が求められているのだと思う",
+					"こたえることはできないのだと思う"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The whole text argues that users want different things and that the library succeeded by offering both, so the conclusion is that libraries need the power to meet those varied needs. Saying there is no need, that it is impossible, or that quiet should come first all contradict the success described.",
+					"ja": "利用者の求めはさまざまであり、図書館がそれに対応してうまくいったという内容なので、さまざまな求めにこたえる力が必要だという「こたえる力が求められているのだと思う」が入る。「必要はない」「できない」「静けさを守るべきだ」では、前に述べた成功の例と矛盾する。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、博物館でボランティアをしている男性が書いた文章である。\n\n会社を定年で辞めてから、地元の歴史博物館でボランティアのガイドをしている。週に二回、来館者に展示の説明をするのが私の役目だ。\n\n始めたころは、覚えた説明をそのまま話すことに必死だった。年号や人の名前を間違え[1]、前の晩は何度も原稿を読み返した。ところが、ある日、小学生のグループを案内したとき、子どもたちはほとんど私の話を聞いていなかった。退屈そうにあくびをする子までいた。[2]、私は自分が話したいことを話していただけで、子どもたちが何を知りたいのかを考えていなかったのだ。\n\nそこで、説明のやり方を変えてみた。展示の前で、まず子どもたちに質問するのである。「この道具は何に使ったと思う？」と聞くと、子どもたちは次々に自分の考えを言い始める。正解を教えるのはそのあとだ。この方法にしてから、大人の来館者も熱心に話を聞いてくれるようになった。説明する時間は前より短くなったのに、来館者が展示の前にいる時間は[3]長くなった。\n\nガイドの仕事は、知識を伝えることだと思っていた。しかし今では、来館者が自分で考える[4]だと考えている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-text-grammar-0011-1",
+				"stem": "[1]",
+				"choices": [
+					"ないことには",
+					"ないように",
+					"ないばかりに",
+					"ないうちに"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer reread the script the night before so as not to get dates and names wrong: 〜ないように gives the aim of an effort. ないうちに means before something changes, ないことには needs a result that cannot happen without it, and ないばかりに gives the cause of a bad result.",
+					"ja": "年号や名前を間違えないことを目的として、前の晩に原稿を読み返したので「ないように」が入る。「ないうちに」は状態が変わる前に、「ないことには」は「〜しなければ〜できない」、「ないばかりに」は悪い結果の原因を表すので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0011-2",
+				"stem": "[2]",
+				"choices": [
+					"考えてみれば",
+					"例えば",
+					"それなのに",
+					"そのうえ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After the bored children, the writer looks back and realises his own mistake: 考えてみれば (now that I think about it) introduces that realisation, which ends in のだ. 例えば would make the next sentence an example of the children's boredom, which it is not, それなのに sets up an unexpected contrast, and そのうえ adds another fact.",
+					"ja": "子どもたちが話を聞いていなかったことを振り返って、自分の問題に気づいたので「考えてみれば」が入り、文末の「のだ」と合う。「例えば」では次の文が子どもが退屈していた様子の例になってしまうが、そうではない。「それなのに」は予想と反対の結果、「そのうえ」は付け加えを表すので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0011-3",
+				"stem": "[3]",
+				"choices": [
+					"せめて",
+					"まさか",
+					"いったい",
+					"かえって"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Shorter explanations would be expected to shorten visits, but visitors stay longer: かえって marks a result opposite to what one would expect, matching のに. せめて means at least, いったい goes with questions, and まさか goes with disbelief or a negative.",
+					"ja": "説明の時間が短くなれば、展示の前にいる時間も短くなると考えられるが、実際には逆に長くなったので「かえって」が入り、前の「のに」と合う。「せめて」は「少なくとも」、「いったい」は疑問の文、「まさか」は否定や驚きの文に使うので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0011-4",
+				"stem": "[4]",
+				"choices": [
+					"きっかけを作ること",
+					"答えを早く教えること",
+					"時間を減らすこと",
+					"知識を覚えること"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer now asks questions first and lets visitors think, so the job is to give them the chance to think for themselves. Cutting their time, giving the answer quickly or memorising facts are what his new method moved away from, and しかし marks the change from the old view.",
+					"ja": "筆者は質問をして来館者に考えさせる方法に変えたので、ガイドの仕事は来館者が自分で考えるきっかけを作ることだ、という意味になる。「時間を減らすこと」「答えを早く教えること」「知識を覚えること」は、新しい方法や「しかし」の後の考えと合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、雑誌に載ったエッセイである。\n\n子どものころ、祖父の家には何でも直す小さな作業台があった。壊れたおもちゃを持っていくと、祖父は眼鏡をかけて、黙ってドライバーを[1]。三十分もすると、おもちゃは元のように動くようになっていた。\n\n今は、物が壊れたら新しいものを買うのが当たり前になった。修理を頼むと、新品を買うより高くつくことさえある。[2]、修理という考えそのものが、私たちの頭から消えてしまったのかもしれない。\n\n先日、十年使っている掃除機が動かなくなった。新しいものを買おうかと迷ったが、ふと祖父の作業台を思い出し、インターネットで調べて自分で[3]。原因は小さな部品の故障で、部品代は五百円ほどだった。\n\n直った掃除機の音を聞きながら、私は思った。物を直すということは、その物と過ごす時間を[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-text-grammar-0012-1",
+				"stem": "[1]",
+				"choices": [
+					"手に取るのだった",
+					"手に取るわけにはいかなかった",
+					"手に取るはずだった",
+					"手に取ったことがない"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer recalls what the grandfather always did when a broken toy was brought: V + のだった narrates a scene or habit from the past. はずだった means it was expected but did not happen, ことがない denies ever doing it, and わけにはいかなかった means he could not; all clash with the toys being fixed thirty minutes later.",
+					"ja": "おもちゃを持っていくといつも祖父がドライバーを手に取った、という過去の場面を思い出して語っているので「手に取るのだった」が入る。「はずだった」は予定が実現しなかったこと、「ことがない」はしたことがないこと、「わけにはいかなかった」はできなかったことを表し、三十分後に直っていたという次の文と合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0012-2",
+				"stem": "[2]",
+				"choices": [
+					"必ず",
+					"決して",
+					"まさか",
+					"もしかすると"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The sentence ends in かもしれない, a guess, and もしかすると is the adverb that goes with it. 必ず states certainty, 決して needs a negative, and まさか expresses disbelief, so none fits かもしれない here.",
+					"ja": "文末が「かもしれない」という推量なので、それと一緒に使う「もしかすると」が入る。「必ず」は確実なこと、「決して」は否定の文、「まさか」は信じられない気持ちを表すので、「かもしれない」と合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0012-3",
+				"stem": "[3]",
+				"choices": [
+					"分解してみることになっていた",
+					"分解してみることにした",
+					"分解させてみた",
+					"分解してもらうことにした"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer chose, on his own, to take the cleaner apart himself (自分で): 〜ことにした shows a personal decision. ことになっていた is a rule or a plan made by others, and 分解させてみた and 分解してもらうことにした have someone else do the work, which contradicts 自分で.",
+					"ja": "迷った末に、自分で掃除機を分解しようと決めたので、自分の決定を表す「分解してみることにした」が入る。「ことになっていた」は他人が決めた予定や決まり、「分解させてみた」「分解してもらうことにした」は他の人にさせることになり、「自分で」と合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0012-4",
+				"stem": "[4]",
+				"choices": [
+					"お金に換えることなのだろう",
+					"終わらせることなのだろう",
+					"忘れることなのだろう",
+					"もう少し延ばすことなのだろう"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Repairing the ten-year-old cleaner lets the writer keep using it, so mending a thing means extending the time spent with it. Ending, forgetting or turning that time into money are the opposite of what the repair achieved and of the warm memory of the grandfather.",
+					"ja": "十年使った掃除機を直して、また使えるようになったので、物を直すことはその物と過ごす時間を延ばすことだ、という意味になる。「終わらせる」「忘れる」「お金に換える」は、修理してまだ使い続けるという内容や、祖父の思い出と合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、鳥の研究者が書いた文章である。\n\n都会でよく見かける鳥の一つに、カラスがいる。ごみをあさったり、朝早くから大きな声で鳴いたりするので、人に嫌われる[1]。しかし、カラスはとても頭のいい鳥としても知られている。\n\nある町のカラスは、車が通る道路にクルミを置き、車にひかせて割る。さらに、信号で車が止まるのを待ってから、割れたクルミを拾いに行く[2]。偶然そうなったのではなく、人や車の動きを何度も見て覚えたのだと考えられている。\n\nカラスの頭のよさは、人間にとって困ることにもつながる。ごみ袋の結び方を変えても、カラスはすぐに開け方を覚えてしまう。[3]、ネットをかけるだけでは十分でなく、決められた時間にごみを出すことが大切になる。\n\nカラスを追い払うことだけを考えるのではなく、カラスがどのように考えて行動しているのかを知ること。それが、カラスと[4]第一歩になるはずだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-text-grammar-0013-1",
+				"stem": "[1]",
+				"choices": [
+					"ことはない",
+					"ことが多い",
+					"ことにしている",
+					"ことになっている"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Because crows pick through rubbish and caw early, people often dislike them: 〜ことが多い states what usually happens. ことにしている is a personal rule, ことはない denies it ever happens or means there is no need, and ことになっている is a rule set by others; none fits a general tendency, and しかし after it needs a negative image first.",
+					"ja": "ごみをあさったり大きな声で鳴いたりするので、人に嫌われる場合が多い、という意味で「ことが多い」が入る。次の文が「しかし」で頭のよさを述べているので、前は悪い印象でなければならない。「ことにしている」は自分の習慣、「ことはない」は否定、「ことになっている」は決まりを表すので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0013-2",
+				"stem": "[2]",
+				"choices": [
+					"というわけではない",
+					"というから残念だ",
+					"ということはない",
+					"というから驚きだ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Waiting for the lights before picking up the nuts is remarkable, and the next sentence stresses it was learnt, not chance: というから驚きだ (I am amazed to hear). 残念だ does not match the admiring tone, and というわけではない and ということはない deny the behaviour that the next sentence explains.",
+					"ja": "信号で車が止まるのを待ってからクルミを拾うというのは、すばらしいことであり、次の文も偶然ではないと説明しているので、「というから驚きだ」が入る。「残念だ」は頭のよさを紹介する流れに合わず、「というわけではない」「ということはない」では次の文が説明している行動そのものを否定してしまう。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0013-3",
+				"stem": "[3]",
+				"choices": [
+					"それとも",
+					"ところで",
+					"したがって",
+					"なぜなら"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Because crows soon learn new knots, nets alone are not enough and timing matters: したがって introduces the consequence. ところで changes the subject, それとも offers an alternative in a question, and なぜなら gives a reason, but the sentence is a result, not a reason.",
+					"ja": "カラスはすぐに開け方を覚えてしまうので、その結果としてネットだけでは足りず、時間を守ることが大切になる。前の文が理由、後の文が結論なので「したがって」が入る。「ところで」は話題を変える言葉、「それとも」は疑問文で選択を表し、「なぜなら」は理由を後に述べるときに使うので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0013-4",
+				"stem": "[4]",
+				"choices": [
+					"うまく付き合っていくための",
+					"戦って勝つための",
+					"数を減らしていくための",
+					"完全に追い払うための"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer says we should not think only about driving crows away but try to understand them, so understanding is the first step toward living well alongside them. Fighting and winning, driving them away completely or cutting their numbers all go back to the attitude the writer has just rejected.",
+					"ja": "追い払うことだけを考えるのではなく、カラスの考え方を知ることが大切だと述べているので、カラスとうまく付き合っていくための第一歩、という意味になる。「戦って勝つ」「完全に追い払う」「数を減らしていく」は、筆者がその前に否定した考え方と同じになるので合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある男性がブログに書いた文章である。\n\n三十五歳になるまで、料理はほとんどしたことがなかった。食事は外食かコンビニの弁当で十分だと思っていた。\n\nところが、去年の健康診断で、医者から「このままでは病気になりますよ」と注意された。さすがに不安になり、近所の料理教室に通い始めた。最初の授業では、野菜の切り方から教わった。包丁を持つ手が震えて、隣の席の小学生のほうがずっと上手だった。[1]、恥ずかしくて、もう行くのをやめようかと思ったほどだ。\n\nやめずに通い続けると、少しずつ作れるものが増えていった。[2]、自分で作った料理は、味が多少悪くても不思議とおいしく感じる。今では、週末に家族の夕食を作るのが楽しみになった。妻に「お店の料理よりおいしい」と言われると、[3]、また次の週末も作りたくなる。\n\n料理を始めたのは健康のためだったが、今では、それ以上のものを[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-text-grammar-0014-1",
+				"stem": "[1]",
+				"choices": [
+					"簡単に言えば",
+					"例を挙げれば",
+					"逆に言えば",
+					"正直に言えば"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer confesses how he really felt: he was so embarrassed he nearly quit. 正直に言えば (to be honest) introduces such a confession. 例を挙げれば gives an example, 逆に言えば turns the previous point around, and 簡単に言えば sums it up; the sentence does none of these.",
+					"ja": "小学生より下手で恥ずかしく、やめようと思ったという本当の気持ちを打ち明けているので「正直に言えば」が入る。「例を挙げれば」は例、「逆に言えば」は反対の見方、「簡単に言えば」はまとめを表すが、この文はそのどれでもない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0014-2",
+				"stem": "[2]",
+				"choices": [
+					"それとも",
+					"それなのに",
+					"それなら",
+					"それに"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer adds a second good point to being able to cook more dishes: home-made food tastes good to him. それに adds such a point. それとも offers a choice in a question, それなら draws a conclusion from what someone said, and それなのに marks an unexpected contrast.",
+					"ja": "作れるものが増えたというよい点に、自分で作った料理はおいしく感じるというもう一つのよい点を加えているので「それに」が入る。「それとも」は疑問文での選択、「それなら」は相手の話を受けた判断、「それなのに」は予想に反することを表すので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0014-3",
+				"stem": "[3]",
+				"choices": [
+					"お世辞だとわかるまで",
+					"お世辞だとわかったとたん",
+					"お世辞だとわかっていても",
+					"お世辞だとわかっているので"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He knows his wife is probably just being kind, yet the praise still makes him want to cook again: 〜ても gives the concession. Knowing it is flattery cannot be the reason he wants to cook (ので), the moment of realising it (とたん) would not lead to wanting to cook again, and まで limits it to a time before he knows.",
+					"ja": "妻の言葉がお世辞だと知っていても、それでもまた作りたくなる、という逆接の意味なので「お世辞だとわかっていても」が入る。「わかっているので」ではお世辞であることが作りたくなる理由になり、「わかったとたん」「わかるまで」も、ほめられてうれしいという流れと合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0014-4",
+				"stem": "[4]",
+				"choices": [
+					"求めてはいけないと思う",
+					"得たと感じている",
+					"失ったと感じている",
+					"得ることはできないと思う"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He started for his health, but cooking now brings him enjoyment and time with his family, more than he expected: 得たと感じている. Losing something, being wrong to seek more, or being unable to gain more all contradict the happy weekends just described.",
+					"ja": "健康のために始めた料理が、今では週末の楽しみや家族との時間にもなっているので、健康以上のものを得たと感じている、という意味になる。「失った」「求めてはいけない」「得ることはできない」は、前の段落の楽しそうな内容と合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、大学生が書いた作文である。\n\n先日、電車の中でこんなことがあった。混んだ車内で座っていると、つえをついた年配の男性が乗ってきた。席を譲ろうと思ったが、声をかけるのをためらってしまった。以前、別のお年寄りに席を譲ろうとしたら、「年寄り扱いしないでくれ」と断られたことがあったからだ。\n\n迷っていると、向かいに座っていた高校生がさっと立ち上がり、「どうぞ」と言った。男性は少し驚いた様子だったが、笑顔で座った。[1]、私は何もできなかった自分が恥ずかしくなった。\n\nあとで考えてみると、私がためらったのは、相手のことを考えたからではなく、自分が断られて恥ずかしい思いをしたくなかったからだ[2]。\n\n確かに、断られる[3]、声をかけてみなければ、相手が助けを必要としているかどうかはわからない。これからは、迷ったときほど、まず[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-text-grammar-0015-1",
+				"stem": "[1]",
+				"choices": [
+					"その様子のおかげで",
+					"その様子に反して",
+					"その様子を見て",
+					"その様子に比べて"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Watching the student give up his seat and the man sit down smiling, the writer felt ashamed of doing nothing. その様子を見て gives what triggered the feeling. に反して means contrary to, に比べて compares two things, and のおかげで credits a good result, but shame is not a good result.",
+					"ja": "高校生が席を譲り、男性が笑顔で座った様子を見て、何もできなかった自分を恥ずかしく思ったので「その様子を見て」が入る。「に反して」は「〜とは逆に」、「に比べて」は比較を表し、「のおかげで」はよい結果に使うので、恥ずかしくなったという内容と合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0015-2",
+				"stem": "[2]",
+				"choices": [
+					"と気づいた",
+					"とは限らない",
+					"と言い張った",
+					"とは気づかなかった"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "あとで考えてみると shows the writer later realised the true reason for hesitating: と気づいた. とは気づかなかった contradicts thinking it over, とは限らない makes a general statement that does not fit a personal reason, and と言い張った means insisting to others, which nobody is arguing about here.",
+					"ja": "「あとで考えてみると」とあるので、ためらった本当の理由にあとから気がついた、という「と気づいた」が入る。「とは気づかなかった」は考えてみたことと矛盾し、「とは限らない」は一般的な判断を表す。「と言い張った」は人に対して自分の意見を強く言い張ることなので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0015-3",
+				"stem": "[3]",
+				"choices": [
+					"に違いないので",
+					"ことはないので",
+					"かもしれないが",
+					"はずがないから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "確かに concedes a point that is then outweighed: one may be turned down, but unless one asks one cannot know. かもしれないが gives that concession. Certainty (に違いないので) or denial (はずがないから, ことはないので) would not lead to the following but-you-cannot-know-unless-you-ask.",
+					"ja": "「確かに」で、断られる可能性を一度認めてから、それでも声をかけなければわからないと続けているので、逆接の「かもしれないが」が入る。「に違いないので」は確信、「はずがないから」「ことはないので」は否定を表し、後の文との逆接の関係ができない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0015-4",
+				"stem": "[4]",
+				"choices": [
+					"黙って見ていようと思う",
+					"誰かが動くのを待とうと思う",
+					"声をかけてみようと思う",
+					"断られないように席を立たずにいようと思う"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer has just said one cannot know without asking, so the resolution is to speak up first when in doubt; 迷ったときほど (all the more when unsure) fits a positive resolve. Staying silent, waiting for someone else, or keeping one's seat to avoid refusal repeat the hesitation the writer regrets.",
+					"ja": "声をかけてみなければ相手の気持ちはわからないと述べているので、迷ったときほどまず声をかけてみよう、という決意になる。「黙って見ていよう」「誰かが動くのを待とう」「席を立たずにいよう」は、筆者が恥ずかしいと感じた行動をくり返すことになるので合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、IT企業で働く女性が雑誌に寄せた文章である。\n\n私の会社では、三年前から、自宅で働く「在宅勤務」が認められている。通勤の時間がなくなり、朝の時間に余裕ができた。満員電車に乗らなくて[1]だけでも、ずいぶん体が楽になった。\n\n[2]。同僚とちょっとした相談がしにくくなったのだ。会社にいれば、隣の席の人に「これ、どう思う？」と気軽に聞ける。在宅では、わざわざメッセージを送ったり、オンライン会議の時間を決めたりしなければならない。そのため、小さな問題を一人で抱えこんでしまうことが増えた。\n\nそこで私のチームでは、毎朝十五分だけ、全員でオンラインで話す時間を作ることにした。仕事の話でなくてもかまわない。昨日見たテレビの話でもいいのだ。[3]、その十五分があるだけで、困ったときに声をかけやすくなった。\n\n在宅勤務は便利な働き方だ。しかし、人と人とのつながりは、[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-text-grammar-0016-1",
+				"stem": "[1]",
+				"choices": [
+					"よくなった",
+					"ならなくなった",
+					"たまらなくなった",
+					"いけなくなった"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "〜なくてよくなった: one no longer has to. No longer having to ride packed trains made her feel much better. 乗らなくていけなくなった and 乗らなくてならなくなった are not correct forms (duty is なければならない), and 乗らなくてたまらなくなった makes no sense here.",
+					"ja": "「〜なくてよくなった」は、もうしなくてもよくなったという意味を表し、満員電車に乗る必要がなくなって体が楽になった、という文になる。義務は「乗らなければならない」と言うので「乗らなくていけなくなった」「乗らなくてならなくなった」という形はなく、「乗らなくてたまらなくなった」も意味が通らない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0016-2",
+				"stem": "[2]",
+				"choices": [
+					"例えば、通勤はやはり必要だ",
+					"もちろん、よいことばかりではない",
+					"つまり、在宅勤務は失敗だった",
+					"そのため、困ったことは何もない"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The paragraph moves from the benefits to a problem (相談がしにくくなった), so the blank must admit that not everything is good. Saying there are no problems contradicts what follows, calling the system a failure goes too far given the solution later, and 例えば cannot introduce a general claim before the example.",
+					"ja": "在宅勤務のよい点の後で、相談がしにくくなったという問題を述べているので、「もちろん、よいことばかりではない」が入る。「困ったことは何もない」は後の内容と矛盾し、「在宅勤務は失敗だった」は後で工夫して解決している内容と合わない。「例えば」の後に一般的な考えが来るのもおかしい。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0016-3",
+				"stem": "[3]",
+				"choices": [
+					"わざわざ",
+					"相変わらず",
+					"意外にも",
+					"あいにく"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Small talk about television might seem useless, yet it made it easier to ask for help: 意外にも (surprisingly) marks that unexpected effect. あいにく marks bad luck, 相変わらず means as always, and わざわざ means going out of one's way, none of which fits a pleasant surprise.",
+					"ja": "仕事と関係ない話をするだけの十五分で、困ったときに声をかけやすくなったという予想外のよい結果なので「意外にも」が入る。「あいにく」は都合が悪いこと、「相変わらず」は前と変わらないこと、「わざわざ」は手間をかけてすることを表すので合わない。"
+				}
+			},
+			{
+				"id": "n2-text-grammar-0016-4",
+				"stem": "[4]",
+				"choices": [
+					"意識して作らなければ、簡単に薄れてしまう",
+					"メッセージだけで十分に保てる",
+					"在宅勤務には必要のないものだ",
+					"何もしなくても、自然に強くなる"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "しかし turns from convenience to the need the text described: without the office, casual contact disappeared until the team made time for it, so ties fade unless built on purpose. The other three say nothing needs doing, ties are unnecessary, or messages are enough, all against the problem described.",
+					"ja": "「しかし」の後で、在宅勤務の問題点をまとめている。会社にいれば自然にできた相談が在宅ではしにくくなり、わざわざ話す時間を作って解決したので、「意識して作らなければ、簡単に薄れてしまう」が入る。ほかの三つは、何もしなくてよい、必要ない、メッセージで十分だという意味になり、本文の内容と合わない。"
+				}
+			}
+		]
 	}
 ]
