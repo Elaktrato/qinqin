@@ -73,6 +73,11 @@ var Checks = []string{
 	CheckSeedMissing, CheckSeedPins,
 }
 
+// SlowChecks are the checks that read the whole database (on a server with
+// every language installed, seconds each): Env.Fast leaves them out, so a
+// page can show the rest at once and these when they are done.
+var SlowChecks = []string{CheckDBIntegrity, CheckDBForeignKeys, CheckPacksOrphans}
+
 // The safe repairs (Repair): none deletes user data.
 const (
 	RepairCheckpoint      = "checkpoint"
@@ -122,7 +127,8 @@ type Report struct {
 	Findings   []Finding `json:"findings"`
 	// SchemaMatches: the database's migrations are the binary's, so a repair
 	// may write to it.
-	SchemaMatches bool `json:"-"`
+	SchemaMatches bool            `json:"-"`
+	skip          map[string]bool // the checks left out (Env.Fast)
 }
 
 // Repairable lists the distinct repairs the findings ask for, in Repairs
@@ -177,6 +183,8 @@ type Env struct {
 	// the certificate; nil: the system's.
 	Dial    func(ctx context.Context, network, addr string) (net.Conn, error)
 	RootCAs *x509.CertPool
+	// Fast leaves out SlowChecks: their findings are missing from the report.
+	Fast bool
 }
 
 // Settings are the configuration values the checks read, as the operator
@@ -245,6 +253,9 @@ func rank(l Level) int {
 // check runs one check; an error of the check itself is a problem finding
 // ("error"), and a check that found nothing gets its ok finding.
 func check(r *Report, name string, okMsg string, okParams map[string]any, fn func(c *collector) error) {
+	if r.skip[name] {
+		return
+	}
 	c := &collector{check: name}
 	if err := fn(c); err != nil {
 		c.add("error", Problem, map[string]any{"error": short(err.Error())}, nil, "The check could not run: %v", err)
@@ -281,6 +292,12 @@ func Run(ctx context.Context, env Env) *Report {
 		env.Mode = Full
 	}
 	r := &Report{Mode: env.Mode, StartedAt: env.now().Format(time.RFC3339)}
+	if env.Fast {
+		r.skip = map[string]bool{}
+		for _, c := range SlowChecks {
+			r.skip[c] = true
+		}
+	}
 	checkDatabase(ctx, env, r)
 	checkPacks(ctx, env, r)
 	checkPackages(ctx, env, r)
