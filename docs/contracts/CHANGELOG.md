@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## HSK 4 sentences into a passage (contract 279)
+
+- **Exam packs** (`exam-packs/README.md`): new reading type `passage-sentences`, a bank item with a `passage` whose
+  texts number their blanks `[1]` … `[n]`, one question per blank in order, each answering with a different bank
+  option; its questions' stems may be empty. `items.json` gains its valid and refused cases. The `exam` event keeps
+  such an item's texts and bank as it keeps the others'.
+
 ## German grammar explained in English: a course lesson's own explanation language (contract 278)
 
 - **`courses/fill.json`**: a grammar lesson of the filled course carries `explained`, the language the named lesson is

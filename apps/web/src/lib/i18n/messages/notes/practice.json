@@ -68,6 +68,7 @@
 	"practice.exam.type.infoSearch": "Question type of the Japanese exam (JLPT 情報検索): find facts in a notice or table.",
 	"practice.exam.type.kanjiReading": "Question type of the Japanese exam (JLPT 漢字読み). Use the usual name for the type in your language's JLPT materials if there is one.",
 	"practice.exam.type.matchReply": "Question type of a Chinese practice exam: match each sentence to the right reply from a list.",
+	"practice.exam.type.passageSentences": "HSK question type: a text with numbered gaps and a list of sentences (or parts of sentences); the learner puts each sentence into its gap.",
 	"practice.exam.type.sentenceOrder": "Question type of the Japanese exam (JLPT 文の組み立て): put four pieces in order and say which goes in the starred blank.",
 	"practice.exam.type.wordBank": "Question type: fill each gap with a word from a list.",
 	"practice.exam.type.writeCharacter": "Question type of a Chinese practice exam: write the character whose pinyin is given.",
