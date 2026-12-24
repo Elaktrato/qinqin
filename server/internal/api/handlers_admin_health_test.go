@@ -7,12 +7,14 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
 	"slices"
 	"sync"
 	"testing"
 	"time"
 
 	"qinqin/internal/api"
+	"qinqin/internal/datapkg"
 	"qinqin/internal/dbtest"
 	"qinqin/internal/doctor"
 )
@@ -242,5 +244,40 @@ func TestDashboardReusesRecentHealthCounts(t *testing.T) {
 	r.Body.Close()
 	if got := counts(); got != first {
 		t.Errorf("after the Health page ran the checks: %+v, want %+v", got, first)
+	}
+}
+
+// A pack change (the package builder's kick) ends the reuse: while the builder has work, and after it, the dashboard
+// runs the checks again.
+func TestDashboardHealthCountsFollowPackChanges(t *testing.T) {
+	db := dbtest.Open(t)
+	b := datapkg.NewBuilder(datapkg.Registry{DB: db, Dir: filepath.Join(t.TempDir(), "packages")}, t.Logf)
+	ts := newTestServer(db, api.New(db, t.TempDir(), nil, api.WithPackages(b), api.WithHealthDial(offlineDial), api.WithPackRoots([]string{t.TempDir()})))
+	t.Cleanup(ts.Close)
+	owner := registerUser(t, ts.URL, "owner", "")
+	counts := func() doctor.Summary {
+		t.Helper()
+		r := doJSON(t, "GET", ts.URL, "/api/admin/dashboard", owner, nil)
+		var out struct {
+			Health doctor.Summary `json:"health"`
+		}
+		if r.StatusCode != 200 {
+			t.Fatalf("dashboard = %d", r.StatusCode)
+		}
+		decodeJSON(t, r, &out)
+		return out.Health
+	}
+	first := counts()
+	if _, err := db.Exec(`INSERT INTO smtp_settings (id, host, port, tls_mode, from_address, public_url, updated_at)
+		VALUES (1, 'smtp.example.org', 587, 'starttls', 'qq@example.org', 'https://qq.example.org', 't')`); err != nil {
+		t.Fatal(err)
+	}
+	if got := counts(); got != first {
+		t.Fatalf("no pack changed: %+v, want the kept %+v", got, first)
+	}
+	// The builder is not running here, so the kicked reconcile stays queued: the builder is busy.
+	b.KickReconcile()
+	if got := counts(); got == first {
+		t.Errorf("after a pack change: still the kept %+v", got)
 	}
 }

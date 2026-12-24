@@ -35,6 +35,7 @@ type healthCounts struct {
 	at      time.Time
 	view    doctor.RequestView
 	summary doctor.Summary
+	kicks   uint64 // the package builder's Kicks when it ran
 }
 
 // dashboardHealthFresh is how long the dashboard shows the counts of the
@@ -52,15 +53,15 @@ func (s *adminAPI) quickHealth(r *http.Request, dial func(ctx context.Context, n
 	st.mu.Lock()
 	gen := st.gen
 	st.mu.Unlock()
-	building := s.packagesBusy()
+	building, kicks := s.packagesBusy(), s.packageKicks()
 	rep := doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
 		Now: s.now, Mode: doctor.Quick, Request: view, Dial: dial})
 	// Counts taken while the package builder works (a rebuild repair returns
 	// before its builds end) are not kept: they change when it is done.
-	if r.Context().Err() == nil && !building && !s.packagesBusy() {
+	if r.Context().Err() == nil && !building && !s.packagesBusy() && s.packageKicks() == kicks {
 		st.mu.Lock()
 		if st.gen == gen {
-			st.last = healthCounts{at: s.now(), view: *view, summary: rep.Summary}
+			st.last = healthCounts{at: s.now(), view: *view, summary: rep.Summary, kicks: kicks}
 		}
 		st.mu.Unlock()
 	}
@@ -71,13 +72,27 @@ func (s *adminAPI) quickHealth(r *http.Request, dial func(ctx context.Context, n
 // running.
 func (s *adminAPI) packagesBusy() bool { return s.packages != nil && s.packages.Busy() }
 
+// packageKicks is the package builder's Kicks (0 without a builder).
+func (s *adminAPI) packageKicks() uint64 {
+	if s.packages == nil {
+		return 0
+	}
+	return s.packages.Kicks()
+}
+
 // recentCounts returns the counts of a quick run for the same view within
-// dashboardHealthFresh of now.
-func (st *healthState) recentCounts(view doctor.RequestView, now time.Time) (doctor.Summary, bool) {
+// dashboardHealthFresh of now, when no pack changed since (the builder's
+// kicks) and the builder is idle.
+func (s *adminAPI) recentCounts(view doctor.RequestView, now time.Time) (doctor.Summary, bool) {
+	if s.packagesBusy() {
+		return doctor.Summary{}, false
+	}
+	kicks := s.packageKicks()
+	st := &s.health
 	st.mu.Lock()
 	defer st.mu.Unlock()
 	l := st.last
-	if l.at.IsZero() || l.view != view || now.Sub(l.at) >= dashboardHealthFresh || now.Before(l.at) {
+	if l.at.IsZero() || l.view != view || l.kicks != kicks || now.Sub(l.at) >= dashboardHealthFresh || now.Before(l.at) {
 		return doctor.Summary{}, false
 	}
 	return l.summary, true

@@ -121,7 +121,7 @@ func (s *adminAPI) handleAdminDashboard(w http.ResponseWriter, r *http.Request) 
 
 	// The Health section's quick checks: their counts only, those of a run of
 	// the last few minutes when there is one (dashboardHealthFresh).
-	if sum, ok := s.health.recentCounts(*s.requestView(r), s.now()); ok {
+	if sum, ok := s.recentCounts(*s.requestView(r), s.now()); ok {
 		out.Health = sum
 	} else {
 		hr := s.quickHealth(r, nil)
