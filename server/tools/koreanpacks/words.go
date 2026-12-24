@@ -7,6 +7,8 @@ import (
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"qinqin/tools/internal/packkit"
 )
 
 // dictLine is one line of ko-words' dictionary.json (format json,
@@ -125,7 +127,7 @@ type form struct {
 }
 
 func encodeJSON(v any) string {
-	b, err := marshal(v, "")
+	b, err := packkit.Marshal(v, "")
 	if err != nil {
 		panic(err) // plain structs of strings
 	}

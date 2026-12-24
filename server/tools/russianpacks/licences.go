@@ -1,6 +1,10 @@
 package main
 
-import "strings"
+import (
+	"strings"
+
+	"qinqin/tools/internal/packkit"
+)
 
 // The packs this tool writes, their ids and their texts.
 const (
@@ -31,12 +35,12 @@ func short(commit string) string {
 	return commit
 }
 
-func wordsManifest(version string, src source, reviewed bool) manifest {
+func wordsManifest(version string, src source, reviewed bool) packkit.Manifest {
 	note := ""
 	if reviewed {
 		note = " " + reviewNote
 	}
-	return manifest{
+	return packkit.Manifest{
 		ID: idWords, Name: "Russian words (OpenRussian)", Version: version, Type: "dictionary",
 		Language: "ru", License: "CC BY-SA 4.0", Format: "json",
 		Attribution: src.credit(),
@@ -49,11 +53,11 @@ func wordsManifest(version string, src source, reviewed bool) manifest {
 }
 
 // meaningManifest: an English pack states no glossLanguage (English is the default; the Russian packs' rule l).
-func meaningManifest(id, gloss, language, version string, src source) manifest {
+func meaningManifest(id, gloss, language, version string, src source) packkit.Manifest {
 	if gloss == "en" {
 		gloss = ""
 	}
-	return manifest{
+	return packkit.Manifest{
 		ID: id, Name: "OpenRussian Russian–" + language, Version: version, Type: "dictionary",
 		Language: "ru", GlossLanguage: gloss, License: "CC BY-SA 4.0", Format: "glosses-json",
 		Attribution: src.credit(),
@@ -66,10 +70,10 @@ func meaningManifest(id, gloss, language, version string, src source) manifest {
 
 func bySALicence(applies string) string {
 	return "Applies to: " + applies + "\n\nCreative Commons Attribution-ShareAlike 4.0 International, verbatim from\n" +
-		"https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt\n\n" + ccBySA4
+		"https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt\n\n" + packkit.CCBySA4
 }
 
-func attribution(m manifest, extra ...string) string {
+func attribution(m packkit.Manifest, extra ...string) string {
 	var b strings.Builder
 	b.WriteString("# " + m.Name + "\n\n")
 	b.WriteString(strings.ReplaceAll(m.Notice, "\n", " ") + "\n\n")

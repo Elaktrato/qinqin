@@ -11,6 +11,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"qinqin/tools/internal/packkit"
 )
 
 type buildConfig struct {
@@ -109,12 +111,12 @@ func build(c buildConfig, out io.Writer) error {
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
 		return err
 	}
-	data, err := entriesFile(lines)
+	data, err := packkit.EntriesFile(lines)
 	if err != nil {
 		return err
 	}
 	wm := wordsManifest(c.version, src)
-	if err := writePack(filepath.Join(c.out, idWords), wm, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idWords), wm, map[string][]byte{
 		"dictionary.json": data,
 		"LICENSE":         []byte(licenceText("the Korean words, pronunciations, origins, forms and related words in this directory (dictionary.json), from the Basic Korean Dictionary (" + krdictURL + ").")),
 		"ATTRIBUTION.md":  []byte(attribution(wm, inputs, fmt.Sprintf("%d entries", st.kept))),
@@ -130,11 +132,11 @@ func build(c buildConfig, out io.Writer) error {
 		tally(gl, &ms)
 		report += meaningReport(p.id, ms, applied)
 		m := meaningManifest(p.id, p.gloss, p.language, c.version, src)
-		data, err := entriesFile(gl)
+		data, err := packkit.EntriesFile(gl)
 		if err != nil {
 			return err
 		}
-		if err := writePack(filepath.Join(c.out, p.id), m, map[string][]byte{
+		if err := packkit.WritePack(filepath.Join(c.out, p.id), m, map[string][]byte{
 			"glosses.json":   data,
 			"LICENSE":        []byte(licenceText("the " + p.language + " meanings of Korean words in this directory (glosses.json), from the Basic Korean Dictionary (" + krdictURL + ").")),
 			"ATTRIBUTION.md": []byte(attribution(m, inputs, fmt.Sprintf("%d words with %d senses", ms.words, ms.senses))),

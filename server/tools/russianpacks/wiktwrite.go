@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"qinqin/tools/internal/packkit"
 )
 
 // The Wiktionary packs (#717).
@@ -42,7 +44,7 @@ func wiktLink(ed string) string {
 
 // withStressCredit adds the Wiktionary credit to ru-words' manifest when its
 // stress was filled in from there.
-func (wk *wikt) withStressCredit(m manifest) manifest {
+func (wk *wikt) withStressCredit(m packkit.Manifest) packkit.Manifest {
 	n := wk.fill.fromEN + wk.fill.fromDE
 	if n == 0 {
 		return m
@@ -61,8 +63,8 @@ func (wk *wikt) inputs() []string {
 	return out
 }
 
-func wordsWiktManifest(version string) manifest {
-	return manifest{
+func wordsWiktManifest(version string) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idWordsWikt, Name: "Russian words (Wiktionary)", Version: version, Type: "dictionary",
 		Language: "ru", License: "CC BY-SA 4.0", Format: "json", Attribution: wiktCredit,
 		Notice: "Russian words that ru-words lacks, with their stress, part of speech, gender, animacy, aspect and aspect partners and their " +
@@ -72,12 +74,12 @@ func wordsWiktManifest(version string) manifest {
 	}
 }
 
-func wiktMeaningManifest(id, gloss, version string) manifest {
+func wiktMeaningManifest(id, gloss, version string) packkit.Manifest {
 	language, from := "English", wiktLink("en")
 	if gloss == "de" {
 		language, from = "German", wiktLink("de")
 	}
-	m := manifest{
+	m := packkit.Manifest{
 		ID: id, Name: "Wiktionary Russian–" + language, Version: version, Type: "dictionary",
 		Language: "ru", RudeLabels: true, License: "CC BY-SA 4.0", Format: "glosses-json", Attribution: editionCredit(gloss),
 		Notice: "The " + language + " meanings " + from + " gives Russian words that have none in openrussian-" + gloss + ", via " +
@@ -95,11 +97,11 @@ func wiktMeaningManifest(id, gloss, version string) manifest {
 func (wk *wikt) write(c buildConfig) error {
 	inputs := wk.inputs()
 	m := wordsWiktManifest(c.version)
-	data, err := entriesFile(wk.newWords)
+	data, err := packkit.EntriesFile(wk.newWords)
 	if err != nil {
 		return err
 	}
-	if err := writePack(filepath.Join(c.out, idWordsWikt), m, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idWordsWikt), m, map[string][]byte{
 		"dictionary.json": data,
 		"LICENSE":         []byte(bySALicence("the Russian words, stress marks, grammar and inflection tables in this directory (dictionary.json), from English and German Wiktionary via kaikki.org.")),
 		"ATTRIBUTION.md":  []byte(attribution(m, append(inputs, fmt.Sprintf("%d words", wk.newSt.words))...)),
@@ -122,12 +124,12 @@ func (wk *wikt) write(c buildConfig) error {
 		if wk.reviewed[p.wikt] {
 			m.Notice = reviewedNotice(m.Notice)
 		}
-		data, err := entriesFile(lines)
+		data, err := packkit.EntriesFile(lines)
 		if err != nil {
 			return err
 		}
 		st := wk.meanSt[p.gloss]
-		if err := writePack(filepath.Join(c.out, p.wikt), m, map[string][]byte{
+		if err := packkit.WritePack(filepath.Join(c.out, p.wikt), m, map[string][]byte{
 			"glosses.json":   data,
 			"LICENSE":        []byte(bySALicence("the meanings of Russian words in this directory (glosses.json), from " + x.label + " via kaikki.org.")),
 			"ATTRIBUTION.md": []byte(attribution(m, x.inputLine(), fmt.Sprintf("%d words with %d senses", len(lines), st.senses))),

@@ -21,6 +21,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"qinqin/tools/internal/packkit"
 )
 
 const (
@@ -208,13 +210,13 @@ func levelsJSON(levels [][]levelWord) ([]byte, error) {
 	var b bytes.Buffer
 	b.WriteString("{\n\t\"unit\": \"word\",\n\t\"levels\": [\n")
 	for i, lv := range levels {
-		name, err := marshal(levelNames[i], "")
+		name, err := packkit.Marshal(levelNames[i], "")
 		if err != nil {
 			return nil, err
 		}
 		fmt.Fprintf(&b, "\t\t{\n\t\t\t\"name\": %s,\n\t\t\t\"entries\": [\n", bytes.TrimSpace(name))
 		for j, w := range lv {
-			e, err := marshal(w.levelEntry, "")
+			e, err := packkit.Marshal(w.levelEntry, "")
 			if err != nil {
 				return nil, err
 			}
@@ -235,8 +237,8 @@ func levelsJSON(levels [][]levelWord) ([]byte, error) {
 	return b.Bytes(), nil
 }
 
-func levelsManifest(version string, src source) manifest {
-	return manifest{
+func levelsManifest(version string, src source) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idLevels, Name: "Korean levels (Basic Korean Dictionary, not TOPIK)", Version: version, Type: "levels",
 		Language: "ko", License: licence, Format: "json",
 		Attribution: src.credit() + "; the order within each level and the split of the advanced level from the ko-frequency pack " +
@@ -277,7 +279,7 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	for i, n := range st.perLevel {
 		counts = append(counts, fmt.Sprintf("%s %d", levelNames[i], n))
 	}
-	if err := writePack(filepath.Join(c.out, idLevels), m, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idLevels), m, map[string][]byte{
 		"levels.json":    data,
 		"LICENSE":        []byte(licenceText("the Korean word levels in this directory (levels.json), from the Basic Korean Dictionary (" + krdictURL + ").")),
 		"ATTRIBUTION.md": []byte(attribution(m, "Input: ko-words and ko-frequency as built by server/tools/koreanpacks", strings.Join(counts, ", "))),

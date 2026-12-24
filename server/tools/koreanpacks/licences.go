@@ -1,6 +1,10 @@
 package main
 
-import "strings"
+import (
+	"strings"
+
+	"qinqin/tools/internal/packkit"
+)
 
 // The packs this tool writes, their ids and their texts.
 const (
@@ -32,8 +36,8 @@ func short(commit string) string {
 	return commit
 }
 
-func wordsManifest(version string, src source) manifest {
-	return manifest{
+func wordsManifest(version string, src source) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idWords, Name: "Korean words (Basic Korean Dictionary)", Version: version, Type: "dictionary",
 		Language: "ko", License: licence, Format: "json",
 		Attribution: src.credit(),
@@ -48,11 +52,11 @@ func wordsManifest(version string, src source) manifest {
 }
 
 // meaningManifest: an English pack states no glossLanguage (English is the default; the one-pair rule).
-func meaningManifest(id, gloss, language, version string, src source) manifest {
+func meaningManifest(id, gloss, language, version string, src source) packkit.Manifest {
 	if gloss == "en" {
 		gloss = ""
 	}
-	return manifest{
+	return packkit.Manifest{
 		ID: id, Name: "Basic Korean Dictionary Korean–" + language, Version: version, Type: "dictionary",
 		Language: "ko", GlossLanguage: gloss, License: licence, Format: "glosses-json",
 		Attribution: src.credit(),
@@ -75,10 +79,10 @@ func licenceText(applies string) string {
 
 func bySA4Licence(applies string) string {
 	return "Applies to: " + applies + "\n\nCreative Commons Attribution-ShareAlike 4.0 International, verbatim from\n" +
-		"https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt\n\n" + ccBySA4
+		"https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt\n\n" + packkit.CCBySA4
 }
 
-func attribution(m manifest, extra ...string) string {
+func attribution(m packkit.Manifest, extra ...string) string {
 	var b strings.Builder
 	b.WriteString("# " + m.Name + "\n\n")
 	b.WriteString(strings.ReplaceAll(m.Notice, "\n", " ") + "\n\n")

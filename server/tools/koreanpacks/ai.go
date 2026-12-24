@@ -26,6 +26,8 @@ import (
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"qinqin/tools/internal/packkit"
 )
 
 const idMeaningDEAI = "ko-de-ai"
@@ -102,13 +104,13 @@ func buildAIPack(c aiPackConfig, out io.Writer) error {
 	if len(lines) == 0 {
 		return errors.New("aipack: no answer names a ko-words entry")
 	}
-	data, err := entriesFile(lines)
+	data, err := packkit.EntriesFile(lines)
 	if err != nil {
 		return err
 	}
 	report := aiPackReport(c.version, st)
 	m := aiMeaningManifest(c.version, src)
-	if err := writePack(filepath.Join(c.out, idMeaningDEAI), m, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idMeaningDEAI), m, map[string][]byte{
 		"glosses.json": data,
 		"LICENSE": []byte(licenceText("the German meanings of Korean words in this directory (glosses.json), written by an AI model for qinqin " +
 			"from the Basic Korean Dictionary's equivalents and definitions (" + krdictURL + ").")),
@@ -265,8 +267,8 @@ func aiPackReport(version string, st aiPackStats) string {
 	return b.String()
 }
 
-func aiMeaningManifest(version string, src source) manifest {
-	return manifest{
+func aiMeaningManifest(version string, src source) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idMeaningDEAI, Name: "AI Korean–German meanings", Version: version, Type: "dictionary",
 		Language: "ko", GlossLanguage: "de", License: licence, Format: "glosses-json",
 		Attribution: "German meanings written by an AI model (Claude, Anthropic) for qinqin from the equivalents and definitions of the " + src.credit() + "; qinqin contributors",
