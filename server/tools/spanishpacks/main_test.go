@@ -249,6 +249,22 @@ func TestWordsAndTables(t *testing.T) {
 			t.Errorf("hablar %s = %s, want %s", slot, got, want)
 		}
 	}
+	// A participle of the Americas only (escripto: Argentina, Uruguay) and an archaic one (scripto) stay out of the
+	// table; the form index keeps escripto, which a reader of Argentine text meets.
+	var escribir map[string]json.RawMessage
+	if err := json.Unmarshal([]byte(ws["escribir|verb"].Attrs["conjugation"]), &escribir); err != nil {
+		t.Fatal(err)
+	}
+	if got := string(escribir[slotParticiple]); got != `["escrito"]` {
+		t.Errorf("escribir participle = %s, want only escrito", got)
+	}
+	fz, err := os.ReadFile(filepath.Join(out, idForms, "forms.tsv.gz"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if forms := string(gunzip(t, fz)); !strings.Contains(forms, "\nescripto\tescribir\t") || strings.Contains(forms, "\nscripto\t") {
+		t.Errorf("es-forms: want escripto indexed and the archaic scripto not")
+	}
 	var llover map[string]map[string][]string
 	_ = json.Unmarshal([]byte(ws["llover|verb"].Attrs["conjugation"]), &llover)
 	if got := llover[tensePresent]; len(got) != 1 || got["3s"][0] != "llueve" {
@@ -273,6 +289,11 @@ func TestMeanings(t *testing.T) {
 		"eso|pronoun":      {"neuter singular of ése; that"}, // a pronoun's form page is an entry too
 		"herir|verb":       {"to wound, injure"},             // no Latin America label from a preference head label
 		"sobrina|noun":     {"female equivalent of sobrino: niece"},
+		// An object pronoun's page names it a form of the subject pronoun: an entry of its own (lo), its case senses
+		// kept beside the others (me).
+		"lo|pronoun": {"accusative of él and usted; him, it, you (formal)"},
+		"lo|article": {"neuter definite article before an adjective used as a noun: the, what is"},
+		"me|pronoun": {"(personal) accusative of yo: me", "dative of yo: to me, for me", "(Latin America) Used as an emphatic pronoun or as an expletive."},
 	} {
 		var got []string
 		for _, s := range en[key] {
@@ -357,8 +378,8 @@ func TestFormsInstallAndLookup(t *testing.T) {
 		want   []string // term: reasons
 	}{
 		{"Yo fui allí.", 3, []string{"ir: preterite 1st person singular", "ser: preterite 1st person singular"}},
-		// The pronouns joined to the verb (lookup encliticProbes): dar, then me (the fixture has no lo).
-		{"¡Dámelo!", 2, []string{"dar: pronoun me; pronoun lo; imperative 2nd person singular", "me: attached pronoun"}},
+		// The pronouns joined to the verb (lookup encliticProbes): dar, then me and lo.
+		{"¡Dámelo!", 2, []string{"dar: pronoun me; pronoun lo; imperative 2nd person singular", "me: attached pronoun", "lo: attached pronoun"}},
 		{"Vos hablás.", 4, []string{"hablar: present 2nd person singular"}},
 		{"la casa del pueblo", 8, []string{"del: ", "de: part of a contraction", "el: part of a contraction"}},
 		{"las casas", 4, []string{"casa: plural", "casar: present 2nd person singular"}},

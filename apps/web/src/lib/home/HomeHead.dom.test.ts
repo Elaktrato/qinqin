@@ -25,13 +25,19 @@ beforeEach(() => {
 	ctx = testContext();
 	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'ja', name: 'ja' } as never });
 	ctx.session.features.set({ list: [{ id: 'flashcards', enabled: true }], status: 'ready' });
+	// The day the tests stamp their reviews with is the day the component counts as today, even when a run
+	// crosses midnight: the clock starts at noon of the day the file loaded.
+	vi.useFakeTimers({ toFake: ['Date'], shouldAdvanceTime: true });
+	vi.setSystemTime(now);
 });
 afterEach(() => {
 	cleanup();
 	vi.restoreAllMocks();
+	vi.useRealTimers();
 });
 
 const now = new Date();
+now.setHours(12, 0, 0, 0);
 const iso = (daysAgo: number): string => new Date(now.getTime() - daysAgo * 86_400_000).toISOString();
 
 describe('HomeHead', () => {

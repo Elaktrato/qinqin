@@ -157,6 +157,40 @@ unverified facts marked unverified) must stay the same in both places.
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
   scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
   takers: two blind solvers matched the key on every question. Version 1.0 holds 584 questions of 12 types, about eight full exams. It **has not been reviewed by a native speaker**.
+- **Japanese practice exam (≈ JLPT N4)** (`ja-exam-n4`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N4 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n4`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N4 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
+  takers: two blind solvers matched the key on every question. Version 1.0 holds 456 questions of 11 types, about eight full exams. It **has not been reviewed by a native speaker**.
+- **Japanese practice exam (≈ JLPT N5)** (`ja-exam-n5`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N5 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n5`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N5 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
+  takers: two blind solvers matched the key on every question. Version 1.0 holds 344 questions of 10 types, about eight full exams. It **has not been reviewed by a native speaker**.
+- **Chinese practice exam (≈ HSK 1)** (`zh-exam-hsk1`, type `exam`; bundled): practice-exam questions for reading at
+  level 1 of the new HSK (HSK 3.0, #659), with pinyin over every word as on the paper, and the exam's layout
+  (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
+  CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk1`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the parts of the new HSK 1 paper as Chinese Testing International describes them; no
+  question, text or instruction is taken from an HSK paper, a preparation book or other published material. The pinyin
+  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Version 0.1 holds
+  75 questions, about five full exams. It **has not been reviewed by a native speaker**.
+- **Chinese practice exam (≈ HSK 2)** (`zh-exam-hsk2`, type `exam`; bundled): practice-exam questions for reading and for writing characters from pinyin at
+  level 2 of the new HSK (HSK 3.0, #659), with pinyin over every word as on the paper, and the exam's layout
+  (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
+  CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk2`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the parts of the new HSK 2 paper as Chinese Testing International describes them; no
+  question, text or instruction is taken from an HSK paper, a preparation book or other published material. The pinyin
+  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Version 0.1 holds
+  100 questions, about four full exams. It **has not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 3)** (`zh-exam-hsk3`, type `exam`; bundled): practice-exam questions for reading
   and for writing characters from pinyin at about level 3 of the new HSK (HSK 3.0, #659), and the exam's layout
   (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
@@ -438,8 +472,9 @@ everyday Malaysian words, with local ones (masjid, kelapa, nanas, tembikai, oran
 the card shows the meaning of `enwiktionary-ms-en` (four words, matahari, sup, tiket and sofa, of `ms-en-ai`). The Spanish list (#207)
 names each word's `es-words` entry by its key the same way as the Portuguese one, with an English and a German gloss; its 151 words are words
 of the Spanish of Spain (coche, zumo, móvil, ordenador, patata), never one `es-words` labels Latin American, and it
-reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-words` key); Spanish has no Starter mode
-yet. The Korean list (#209) names each word's `ko-words` entry by its
+reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-words` key); the card shows the meaning of
+`enwiktionary-es-en` or `dewiktionary-es-de` and the article the noun's `es-words` grammar gives (el agua for a feminine
+noun with a stressed initial a). The Korean list (#209) names each word's `ko-words` entry by its
 key (`krdict:<id>`, so 사과 is the apple, not the apology), with an English and a German gloss; its 153 words are
 beginner words of the Basic Korean Dictionary but one intermediate word (포크), and the card shows the meaning of `krdict-en`
 and the word's standard pronunciation (`pron`) where it differs from the spelling. The Lithuanian list (#206)
@@ -2517,16 +2552,18 @@ pack (Settings → Data), whose review shows the measured contrast.
 
 ## Graded readers (Reader, #231)
 
-`server/internal/library/sources/graded/texts/zh.json`, `ja.json`, `de.json`, `ru.json`, `pt.json` and `ms.json` (embedded in the
+`server/internal/library/sources/graded/texts/zh.json`, `ja.json`, `de.json`, `ru.json`, `pt.json`, `ms.json`, `es.json`, `lt.json` and `ko.json` (embedded in the
 server) are the Reader's graded readers: 20 Chinese texts (≈ HSK 1–4), 15 Japanese texts (≈ N5–N3) and 15 each in
-German, Russian, European Portuguese and Malay (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`), five a level, stories, dialogues and
+German, Russian, European Portuguese, Malay, Spanish and Lithuanian (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`, `es-levels`,
+`lt-levels`) and 10 Korean texts (Beginner and Intermediate of `ko-levels`), five a level, stories, dialogues and
 informational texts, each with its proper names and the glossed words above its level (a reading and a short English
 meaning). The **project wrote them** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"; `NOTICE`); no third-party
 text was copied. They are checked against the word level lists (`hsk-words`, `jlpt-words`, `de-levels`, `ru-levels`,
-`pt-levels`, `ms-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,
-pt-words with pt-forms, English Wiktionary's Malay and ms-en-ai with ms-forms), which are not part of the files. They were **reviewed by agents acting as teachers,
+`pt-levels`, `ms-levels`, `es-levels`, `lt-levels`, `ko-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,
+pt-words with pt-forms, English Wiktionary's Malay and ms-en-ai with ms-forms, es-words with es-forms,
+lt-words and lt-words-ai with lt-forms and lt-forms-ai, ko-words with the ko-lemma rules), which are not part of the files. They were **reviewed by agents acting as teachers,
 not yet by a person** (two teachers and an adjudicator per language, a third teacher for the German, Russian,
-Portuguese and Malay texts after the fixes; notes: `texts/REVIEW.md`); `humanReviewed` stays
+Portuguese, Malay, Spanish, Lithuanian and Korean texts after the fixes; notes: `texts/REVIEW.md`); `humanReviewed` stays
 `false`. A text added to a library keeps the credit as the book's attribution and licence note; the Sources page credits
 them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). Format: `docs/contracts/graded/README.md`. No pack type (record 0008; plan Ruling 2).
 

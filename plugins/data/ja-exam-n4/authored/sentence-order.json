@@ -1,0 +1,834 @@
+[
+	{
+		"id": "n4-sentence-order-0001",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "夏休みは、おじの ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ です。",
+		"choices": [
+			"住んでいる",
+			"つもり",
+			"町へ",
+			"行く"
+		],
+		"answer": 2,
+		"order": [
+			0,
+			2,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "住んでいる 町へ 行く つもり: this summer I intend to go to the town where my uncle lives. つもり follows the dictionary form 行く and states an intention; おじの 住んでいる modifies 町, so 町へ comes right after it. The ★ part is 町へ.",
+			"ja": "「住んでいる 町へ 行く つもり」の順になる。「つもり」は動詞の辞書形に付き、「行くつもりです」で予定している気持ちを表す。「おじの住んでいる」が「町」を説明するので、「町へ」がその後に来る。★に入るのは「町へ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-tsumori-yotei"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0002",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "父は来月から ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ なりました。",
+		"choices": [
+			"ことに",
+			"東京の",
+			"会社で",
+			"働く"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "東京の 会社で 働く ことに: from next month my father is to work at a company in Tokyo. ことになる follows the dictionary form 働く and says that something has been decided, not by the speaker alone; 東京の modifies 会社. The ★ part is 働く.",
+			"ja": "「東京の 会社で 働く ことに」の順になる。「ことになる」は動詞の辞書形に付き、自分だけでなく周りの事情で決まったことを表す。「東京の」は「会社」を説明する。★に入るのは「働く」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-koto-ni-suru-naru"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0003",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "日本に来て半年がたち、＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ なりました。",
+		"choices": [
+			"ように",
+			"漢字が",
+			"読める",
+			"新聞の"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "新聞の 漢字が 読める ように: six months after coming to Japan, I have become able to read the kanji in the newspaper. ようになる follows the potential form 読める and shows a change in ability; 新聞の modifies 漢字. The ★ part is ように.",
+			"ja": "「新聞の 漢字が 読める ように」の順になる。「ようになる」は可能形などに付き、前はできなかったことができるようになった変化を表す。「新聞の」は「漢字」を説明する。★に入るのは「ように」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-you-ni-naru"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0004",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "かぜをひかないように、＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ しています。",
+		"choices": [
+			"外から",
+			"手を洗う",
+			"ように",
+			"帰ったら"
+		],
+		"answer": 2,
+		"order": [
+			0,
+			3,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "外から 帰ったら 手を洗う ように: so as not to catch a cold, I make a point of washing my hands when I come home. ようにする follows the dictionary form 手を洗う and means making an effort to do something as a habit; 外から goes with 帰ったら. The ★ part is ように.",
+			"ja": "「外から 帰ったら 手を洗う ように」の順になる。「ようにする」は動詞の辞書形に付き、いつもそうするように気をつけることを表す。「外から」は「帰ったら」とまとまる。★に入るのは「ように」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-you-ni-suru"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0005",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "後ろのせきの ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 大きな声で話してください。",
+		"choices": [
+			"聞こえる",
+			"にも",
+			"ように",
+			"人"
+		],
+		"answer": 3,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "人 にも 聞こえる ように: please speak loudly so that the people in the back seats can hear too. ように after 聞こえる gives the aim of speaking loudly; 後ろのせきの modifies 人, and にも follows 人. The ★ part is 人.",
+			"ja": "「人 にも 聞こえる ように」の順になる。「聞こえるように」は「大きな声で話す」目的を表す。「後ろのせきの」は「人」を説明し、「人にも」で「その人たちも」という意味になる。★に入るのは「人」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-you-ni-purpose"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0006",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "＿★＿ ＿＿＿ ＿＿＿ ＿＿＿、毎日アルバイトをしています。",
+		"choices": [
+			"ために",
+			"新しい",
+			"パソコンを",
+			"買う"
+		],
+		"answer": 1,
+		"order": [
+			1,
+			2,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "新しい パソコンを 買う ために: I work part-time every day in order to buy a new computer. ために follows the dictionary form 買う and gives the purpose; 新しい modifies パソコン. The ★ part is 新しい.",
+			"ja": "「新しい パソコンを 買う ために」の順になる。「ために」は動詞の辞書形に付き、何のためにするかという目的を表す。「新しい」は「パソコン」を説明する。★に入るのは「新しい」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-tame-ni"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0007",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 右に駅があります。",
+		"choices": [
+			"まっすぐ",
+			"道を",
+			"行く",
+			"と"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "道を まっすぐ 行く と: if you go straight along this road, the station is on the right. と after the dictionary form 行く says that whenever the first thing happens, the second follows; この needs a noun, so 道を comes first. The ★ part is まっすぐ.",
+			"ja": "「道を まっすぐ 行く と」の順になる。「と」は動詞の辞書形に付き、前のことをすると必ず後のことになることを表す。「この」の後には名詞が必要なので、「道を」が最初に来る。★に入るのは「まっすぐ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-to-conditional"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0008",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "分からない ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ ください。",
+		"choices": [
+			"聞いて",
+			"先生に",
+			"ことが",
+			"あれば"
+		],
+		"answer": 2,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "ことが あれば 先生に 聞いて: if there is anything you do not understand, please ask the teacher. あれば is the ば conditional of ある; 分からない modifies こと, and 聞いてください needs 先生に before it. The ★ part is ことが.",
+			"ja": "「ことが あれば 先生に 聞いて」の順になる。「あれば」は「ある」のば形で、「もし〜なら」という条件を表す。「分からない」は「こと」を説明し、「先生に聞いてください」とまとまる。★に入るのは「ことが」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-ba-conditional"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0009",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "宿題が ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 食べましょう。",
+		"choices": [
+			"終わったら",
+			"ケーキを",
+			"母が",
+			"作った"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			2,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "終わったら 母が 作った ケーキを: when the homework is done, let's eat the cake my mother made. たら after 終わる says what happens after the first thing is finished; 宿題が goes with 終わったら, and 母が 作った modifies ケーキ. The ★ part is ケーキを.",
+			"ja": "「終わったら 母が 作った ケーキを」の順になる。「たら」は「〜が終わった後で」という意味で、「宿題が終わったら」とまとまる。「母が作った」は「ケーキ」を説明する。★に入るのは「ケーキを」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-tara"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0010",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "「京都へ行きたいんですが。」「京都へ ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 速くてべんりですよ。」",
+		"choices": [
+			"しんかんせん",
+			"が",
+			"行く",
+			"なら"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "行く なら しんかんせん が: if you are going to Kyoto, the shinkansen is fast and convenient. なら takes up what the other person said and gives advice about it; 京都へ goes with 行く, and が marks しんかんせん as the subject of 速くてべんり. The ★ part is なら.",
+			"ja": "「行く なら しんかんせん が」の順になる。「なら」は相手の話を受けて、「それなら〜がいい」とアドバイスするときに使う。「京都へ行く」とまとまり、「しんかんせんが速くてべんりです」となる。★に入るのは「なら」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-nara"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0011",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "雨が ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 中止になりません。",
+		"choices": [
+			"しあいは",
+			"も",
+			"明日の",
+			"ふって"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "ふって も 明日の しあいは: even if it rains, tomorrow's match will not be called off. ても follows the te-form ふって and means even if; 雨が goes with ふって, and 明日の modifies しあい, the topic of 中止になりません. The ★ part is しあいは.",
+			"ja": "「ふって も 明日の しあいは」の順になる。「ても」はて形に付き、「もし〜ても」という意味になる。「雨がふっても」とまとまり、「明日の」は「しあい」を説明する。★に入るのは「しあいは」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-temo"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0012",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "大切な ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ しまいました。",
+		"choices": [
+			"本を",
+			"なくして",
+			"借りた",
+			"友だちに"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "友だちに 借りた 本を なくして: I lost the important book I had borrowed from a friend. てしまう after なくして expresses regret about something that went wrong; 友だちに 借りた modifies 本. The ★ part is 借りた.",
+			"ja": "「友だちに 借りた 本を なくして」の順になる。「てしまう」は、困ったことや残念なことが起きたという気持ちを表す。「友だちに借りた」が「本」を説明する。★に入るのは「借りた」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-shimau"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0013",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "旅行の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ おきました。",
+		"choices": [
+			"ホテルを",
+			"前に",
+			"して",
+			"よやく"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "前に ホテルを よやく して: I booked a hotel before the trip. ておく after して means doing something in advance to be ready; 旅行の goes with 前に, and ホテルを is the object of よやくする. The ★ part is よやく.",
+			"ja": "「前に ホテルを よやく して」の順になる。「ておく」は、後のために前もって何かをしておくことを表す。「旅行の前に」とまとまり、「ホテルをよやくして」が続く。★に入るのは「よやく」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-oku"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0014",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "「すみません。この服、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ いいですか。」",
+		"choices": [
+			"着て",
+			"ちょっと",
+			"みて",
+			"も"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "ちょっと 着て みて も: excuse me, may I try this on? てみる after 着て means trying something to see what it is like, and てもいいですか asks for permission; ちょっと goes before the verb. The ★ part is みて.",
+			"ja": "「ちょっと 着て みて も」の順になる。「てみる」は「着る」のて形に付き、ためしにしてみることを表す。「〜てもいいですか」で許可を聞く。「ちょっと」は動詞の前に置く。★に入るのは「みて」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-miru"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0015",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "つくえの上に、＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ あります。",
+		"choices": [
+			"おいて",
+			"メモが",
+			"母が",
+			"書いた"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "母が 書いた メモが おいて: on the desk there is a note my mother left. てある after おいて describes a state someone left on purpose; 母が 書いた modifies メモ, which is the subject of おいてある. The ★ part is おいて.",
+			"ja": "「母が 書いた メモが おいて」の順になる。「てある」は、だれかがわざとした後の様子を表す。「母が書いた」が「メモ」を説明し、「メモがおいてあります」となる。★に入るのは「おいて」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-aru"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0016",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "飲み物がないので、ちょっと ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿。",
+		"choices": [
+			"買って",
+			"コンビニで",
+			"駅前の",
+			"きます"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "駅前の コンビニで 買って きます: we have nothing to drink, so I will go and buy something at the convenience store in front of the station. てくる after 買って means going somewhere, doing something and coming back; 駅前の modifies コンビニ. The ★ part is 買って.",
+			"ja": "「駅前の コンビニで 買って きます」の順になる。「てくる」は、どこかへ行って何かをして、また戻ってくることを表す。「駅前の」は「コンビニ」を説明する。★に入るのは「買って」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-iku-kuru"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0017",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "弟はいつも ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ので、母におこられます。",
+		"choices": [
+			"テレビを",
+			"ながら",
+			"見",
+			"食べる"
+		],
+		"answer": 1,
+		"order": [
+			0,
+			2,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "テレビを 見 ながら 食べる: my little brother always eats while watching TV, so our mother scolds him. ながら follows the masu-stem 見 and joins two actions done at the same time; the main action 食べる comes last, before ので. The ★ part is ながら.",
+			"ja": "「テレビを 見 ながら 食べる」の順になる。「ながら」は「見ます」の「見」に付き、二つのことを同時にすることを表す。主な動作の「食べる」が最後に来て、「ので」に続く。★に入るのは「ながら」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-nagara"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0018",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この店は ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ ので、よく来ます。",
+		"choices": [
+			"親切な",
+			"店員も",
+			"ねだんも",
+			"安いし"
+		],
+		"answer": 2,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "ねだんも 安いし 店員も 親切な: this shop is cheap and the staff are kind, so I come here often. し lists reasons one after another; ねだんも goes with 安い and 店員も with 親切, and 親切な must come right before ので. The ★ part is ねだんも.",
+			"ja": "「ねだんも 安いし 店員も 親切な」の順になる。「し」は理由をいくつか並べるときに使う。「ねだんも安い」「店員も親切」がそれぞれまとまり、「親切な」が「ので」の前に来る。★に入るのは「ねだんも」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-shi"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0019",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "すみません、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿、今日は早く帰ってもいいですか。",
+		"choices": [
+			"ので",
+			"用事が",
+			"病院に行く",
+			"ある"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			1,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "病院に行く 用事が ある ので: excuse me, I have to go to the hospital, so may I leave early today? ので follows ある and gives the reason politely; 病院に行く modifies 用事. The ★ part is ある.",
+			"ja": "「病院に行く 用事が ある ので」の順になる。「ので」は理由をていねいに言うときに使う。「病院に行く」が「用事」を説明し、「用事がある」とまとまる。★に入るのは「ある」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-node"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0020",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "＿＿＿ ＿★＿ ＿＿＿ ＿＿＿、ぜんぜんすずしくなかった。",
+		"choices": [
+			"開けて",
+			"まどを",
+			"のに",
+			"寝た"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "まどを 開けて 寝た のに: although I slept with the window open, it was not cool at all. のに follows the plain past 寝た and shows that the result was not what one expected; まどを is the object of 開けて. The ★ part is 開けて.",
+			"ja": "「まどを 開けて 寝た のに」の順になる。「のに」は普通形に付き、思ったとおりにならなかった残念な気持ちを表す。「まどを開けて」とまとまり、「寝たのに」が続く。★に入るのは「開けて」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-noni"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0021",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "空が急に暗くなってきました。＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ね。",
+		"choices": [
+			"ふり",
+			"です",
+			"そう",
+			"雨が"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "雨が ふり そう です: the sky has suddenly got dark; it looks like it is going to rain. そうだ (appearance) follows the masu-stem ふり and says something looks about to happen. The ★ part is そう.",
+			"ja": "「雨が ふり そう です」の順になる。様子の「そうだ」は「ふります」の「ふり」に付き、今にもそうなりそうな様子を表す。★に入るのは「そう」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-sou-appearance"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0022",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "ラジオのニュースによると、明日は ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ そうです。",
+		"choices": [
+			"寒さに",
+			"一番の",
+			"なる",
+			"今年"
+		],
+		"answer": 3,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "今年 一番の 寒さに なる: according to the radio news, tomorrow will be the coldest day of the year. そうだ (hearsay) follows the plain form なる and passes on what one heard; 今年 一番の modifies 寒さ. The ★ part is 今年.",
+			"ja": "「今年 一番の 寒さに なる」の順になる。伝聞の「そうだ」は普通形に付き、ニュースなどで聞いたことを伝える。「今年一番の」が「寒さ」を説明し、「寒さになる」とまとまる。★に入るのは「今年」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-sou-hearsay"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0023",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "田中さんのへやはあかりが消えています。＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ です。",
+		"choices": [
+			"いる",
+			"よう",
+			"もう",
+			"寝て"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "もう 寝て いる よう: the light in Tanaka's room is off; it seems he is already asleep. ようだ follows the plain form 寝ている and gives a guess based on what one sees; もう goes before the verb. The ★ part is よう.",
+			"ja": "「もう 寝て いる よう」の順になる。「ようだ」は普通形に付き、見たことから考えて「たぶんそうだ」と言うときに使う。「もう」は動詞の前に置く。★に入るのは「よう」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-you-mitai"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0024",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "うわさでは、駅の ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ らしいですよ。",
+		"choices": [
+			"パン屋は",
+			"前の",
+			"なくなる",
+			"来月"
+		],
+		"answer": 1,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "前の パン屋は 来月 なくなる: rumour has it that the bakery in front of the station is closing next month. らしい follows the plain form なくなる and passes on something one has heard; 駅の 前の modifies パン屋, and 来月 tells when. The ★ part is 前の.",
+			"ja": "「前の パン屋は 来月 なくなる」の順になる。「らしい」は普通形に付き、うわさなどで聞いたことを伝える。「駅の前の」が「パン屋」を説明し、「来月なくなる」とまとまる。★に入るのは「前の」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-rashii"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0025",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "道がこんでいるので、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿。",
+		"choices": [
+			"時間に",
+			"間に合わない",
+			"かもしれません",
+			"やくそくの"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			0,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "やくそくの 時間に 間に合わない かもしれません: the roads are busy, so I might not make it by the time we agreed. かもしれない follows the plain form 間に合わない and says something is possible; やくそくの modifies 時間. The ★ part is 時間に.",
+			"ja": "「やくそくの 時間に 間に合わない かもしれません」の順になる。「かもしれない」は普通形に付き、そうなる可能性があることを表す。「やくそくの」は「時間」を説明し、「時間に間に合わない」とまとまる。★に入るのは「時間に」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-kamoshirenai"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0026",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "にもつは昨日送ったので、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ です。",
+		"choices": [
+			"とどく",
+			"はず",
+			"午後には",
+			"今日の"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "今日の 午後には とどく はず: I sent the parcel yesterday, so it should arrive this afternoon. はずだ follows the dictionary form とどく and says what one expects for a good reason; 今日の modifies 午後. The ★ part is とどく.",
+			"ja": "「今日の 午後には とどく はず」の順になる。「はずだ」は辞書形に付き、理由があって「きっとそうなる」と思うことを表す。「今日の」は「午後」を説明する。★に入るのは「とどく」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-hazu"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0027",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "明日は ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ なりません。",
+		"choices": [
+			"電車に",
+			"朝六時の",
+			"乗ら",
+			"なければ"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "朝六時の 電車に 乗ら なければ: tomorrow I have to take the six o'clock train in the morning. なければならない follows the nai-stem 乗ら and means must; 朝六時の modifies 電車. The ★ part is なければ.",
+			"ja": "「朝六時の 電車に 乗ら なければ」の順になる。「なければならない」は「乗らない」の「乗ら」に付き、「しなくてはいけない」という意味になる。「朝六時の」は「電車」を説明する。★に入るのは「なければ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-nakereba-naranai"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0028",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "熱があるときは、＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ いいですよ。",
+		"choices": [
+			"ない",
+			"入ら",
+			"おふろに",
+			"ほうが"
+		],
+		"answer": 2,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "おふろに 入ら ない ほうが: when you have a fever, you had better not take a bath. ないほうがいい after the nai-form 入らない gives advice not to do something; おふろに goes with 入る. The ★ part is おふろに.",
+			"ja": "「おふろに 入ら ない ほうが」の順になる。「ないほうがいい」はない形に付き、「しないでください」とやさしくアドバイスするときに使う。「おふろに入る」とまとまる。★に入るのは「おふろに」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-hougaii"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0029",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "昨日の夜、＿★＿ ＿＿＿ ＿＿＿ ＿＿＿、今朝はおなかがいたいです。",
+		"choices": [
+			"すぎた",
+			"ケーキを",
+			"ので",
+			"食べ"
+		],
+		"answer": 1,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "ケーキを 食べ すぎた ので: I ate too much cake last night, so my stomach hurts this morning. すぎる follows the masu-stem 食べ and means too much; ので after すぎた gives the reason. The ★ part is ケーキを.",
+			"ja": "「ケーキを 食べ すぎた ので」の順になる。「すぎる」は「食べます」の「食べ」に付き、「多くしすぎた」という意味になる。「すぎたので」で、おなかがいたい理由を表す。★に入るのは「ケーキを」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-sugiru"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0030",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ です。",
+		"choices": [
+			"べんり",
+			"やすくて",
+			"ペンは",
+			"書き"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "ペンは 書き やすくて べんり: this pen is easy to write with and handy. やすい follows the masu-stem 書き and means easy to do; この needs a noun, so ペンは comes first. The ★ part is 書き.",
+			"ja": "「ペンは 書き やすくて べんり」の順になる。「やすい」は「書きます」の「書き」に付き、「簡単に〜できる」という意味になる。「この」の後には名詞が必要なので、「ペンは」が最初に来る。★に入るのは「書き」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-yasui-nikui"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0031",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "明日の ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ まだ分かりません。",
+		"choices": [
+			"行ける",
+			"どうか",
+			"か",
+			"パーティーに"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "パーティーに 行ける か どうか: I do not know yet whether I can go to tomorrow's party. かどうか follows the plain form 行ける and means whether or not; 明日の modifies パーティー. The ★ part is どうか.",
+			"ja": "「パーティーに 行ける か どうか」の順になる。「かどうか」は普通形に付き、「〜か、〜ないか」という意味になる。「明日の」は「パーティー」を説明する。★に入るのは「どうか」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-ka-douka"
+		}
+	},
+	{
+		"id": "n4-sentence-order-0032",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "これは、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ です。",
+		"choices": [
+			"くれた",
+			"買って",
+			"時計",
+			"父が"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "父が 買って くれた 時計: this is a watch my father bought for me. てくれる after 買って says that someone did something for the speaker; 父が 買って くれた modifies 時計, which comes last before です. The ★ part is 買って.",
+			"ja": "「父が 買って くれた 時計」の順になる。「てくれる」は、ほかの人が自分のために何かをしてくれることを表す。「父が買ってくれた」が「時計」を説明し、「時計です」となる。★に入るのは「買って」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-ageru-kureru-morau"
+		}
+	}
+]

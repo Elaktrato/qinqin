@@ -14,6 +14,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Starter mode for Spanish (#207).** A Spanish workspace now gets Starter mode and its offer on Home: the 151
+  everyday words of the Spanish of Spain with pictures (coche, zumo, móvil, patata …). Each card shows the picture and
+  the noun with its article, so you learn its gender with it (el gato, la casa, las gafas, and el agua, as Spanish says
+  it), then the word with the picture as a hint, then the normal card; the IPA stays on the back. The words come from
+  the Spanish dictionary packs (`es-words` with `enwiktionary-es-en` or `dewiktionary-es-de`).
 - **Specialised courses and a courses overview.** **Courses** now opens an overview with one card per course of your
   workspace's language: the base course (the course you had) first, then specialised courses for one situation or
   use, which mix words, grammar, notes and dialogues. Your progress in the base course stays as it was. Cards have room
@@ -25,9 +30,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian stress marks, ё and Lithuanian accent marks are optional; Spanish and Portuguese accents count. Choose the
   tenses in Settings → Study → More study options → Conjugation (present and the common past are on at the start, and the future too in Russian and Lithuanian).
   German verbs have tables only in the German Wiktionary dictionary (Croatian meanings) for now.
-- **Easy reading in German, Russian, Portuguese and Malay.** The Reader's graded readers now have fifteen short texts in
-  each of these languages, five at each of A1, A2 and B1: stories, dialogues and simple texts about everyday life
-  (a bakery, the doctor, sorting rubbish, the Moscow metro, a dacha weekend, a Lisbon café, the Santos Populares, Hari Raya, durian),
+- **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now
+  have fifteen short texts in each of these languages, five at each of A1, A2 and B1 (Korean: ten, at the Beginner and
+  Intermediate levels): stories, dialogues and simple texts about everyday life
+  (a bakery, the doctor, sorting rubbish, the Moscow metro, a dacha weekend, a Lisbon café, the Santos Populares, Hari Raya, durian, free tapas in Granada, the Camino de Santiago, Joninės, the Curonian Spit, kimjang, Chuseok),
   each checked against the language's word levels, with the few harder words explained. Open them from the **Graded**
   tile. Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **German grammar explained in English.** The 109 German grammar lessons (≈ A1–B2), until now explained only in
@@ -260,7 +266,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   your interface language where the pack has it, otherwise in English.
   **N2 and N3 exams** come from two more packs: `ja-exam-n2`, 568 questions of the 14 types of the N2 paper (with
   spelling in kanji and word formation, 105 minutes), and `ja-exam-n3`, 584 questions of the 12 types of the N3 paper
-  (100 minutes), each about eight full exams, written and checked the same way. The report scores
+  (100 minutes), each about eight full exams, written and checked the same way. **N4 and N5** follow in `ja-exam-n4`
+  (456 questions, 80 minutes) and `ja-exam-n5` (344 questions, 60 minutes), also about eight full exams each. The report scores
   each level against its own pass mark, and N4 and N5 count language knowledge and reading as one section, as the JLPT
   does.
 - **A smoother start for new learners.** Setup asks where you're starting once; Home no longer asks again. The
@@ -281,7 +288,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
   HSK 3 (`zh-exam-hsk3`, 181 questions, about five full exams): matching replies, words for the gaps, short texts with
   three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 155 questions, reading only), which
-  adds a new kind of question: sentences to put into the gaps of a text. The report scores each section out of 100 with an estimated pass at 60%. Exams are
+  adds a new kind of question: sentences to put into the gaps of a text; and HSK 1 and 2 (`zh-exam-hsk1`, 75
+  questions; `zh-exam-hsk2`, 100), with the pinyin over every word as on the papers. The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
 - **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character
@@ -307,6 +315,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   against a short stroke more than against a long one, so a stroke like the second of 着 is accepted about 19 times in
   20 instead of 8 in 10. A stroke drawn backwards or out of order is still not accepted, and two dots drawn in one
   motion (兴, 学) are still not taken for one. This holds for Chinese, Japanese and Korean Hanja writing alike.
+- **Spanish dictionary (#207).** The object pronouns *lo*, *les* and *os* are words of the dictionary, and *me*, *te*,
+  *nos*, *la*, *los* and *las* show their object meanings (*me*: "me (direct/indirect object), myself", „mich, mir“);
+  escribir's table no longer offers Argentina's *escripto* (nor the other forms of the Americas only, such as
+  *descripto*); every ≈ A1–A2 word has a German meaning (*en* „in, an, auf“, *muy* „sehr“, *olvidar* „vergessen“,
+  *quién* „wer?“ and some eighty others); the sentence packs say "an English translation". Words take Madrid's
+  pronunciation, not Andalusia's (*el* /el/, *estar* /esˈtaɾ/), and the ≈ A1–A2 words lose about 470 rare meanings
+  that crowded their cards (*mayo* "maypole", *abuelo* "loose tufts of hair"). The level list is called "Spanish
+  levels (estimated)". The Spanish packs need a rebuild.
+- **Search and lookup order.** Searching a meaning lists the words with that meaning on its own first: `hello` finds
+  Spanish *hola* before *ese* "(Mexico, informal) hello". A search for an inflected form finds its word first (`comí`:
+  *comer*, `hablábamos`: *hablar*), and the Reader shows *hermana* "sister" before *hermano*'s feminine. The course
+  widget on Home writes its numbers with thousands separators.
 - The Reader's Deck button offers every deck even when the decks arrive a moment after the word's popup opens (a course
   lesson's deck just before you opened the Reader); before, it could add the word straight to General.
 - **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning

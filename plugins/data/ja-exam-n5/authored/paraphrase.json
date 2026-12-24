@@ -1,0 +1,554 @@
+[
+	{
+		"id": "n5-paraphrase-0001",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "きょうは　十日です。__おととい__、ともだちに　会いました。",
+		"choices": [
+			"九日に　ともだちに　会いました。",
+			"八日に　ともだちに　会いました。",
+			"十一日に　ともだちに　会いました。",
+			"十二日に　ともだちに　会いました。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "おととい is the day before yesterday. Today is the tenth, so that is the eighth. The ninth is yesterday (きのう), and the eleventh and twelfth are tomorrow and the day after, which cannot go with a past verb.",
+			"ja": "「おととい」はきのうの前の日である。きょうが十日なので八日になる。九日は「きのう」で、十一日と十二日はこれからの日なので「会いました」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "一昨日",
+				"reading": "おととい"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0002",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__あさって__、えいがを　見に　行きます。",
+		"choices": [
+			"きょうの　つぎの　日に　えいがを　見に　行きます。",
+			"きのうの　前の　日に　えいがを　見に　行きます。",
+			"あしたの　あさ　えいがを　見に　行きます。",
+			"あしたの　つぎの　日に　えいがを　見に　行きます。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "あさって is the day after tomorrow, あしたの　つぎの　日. きょうの　つぎの　日 is just tomorrow, きのうの　前の　日 is the day before yesterday, and あしたの　あさ is tomorrow morning.",
+			"ja": "「あさって」は「あしたのつぎの日」である。「きょうのつぎの日」は「あした」、「きのうの前の日」は「おととい」、「あしたのあさ」はあしたの朝のことで、どれも「あさって」ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "明後日",
+				"reading": "あさって"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0003",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__ゆうべ__　テレビを　見ました。",
+		"choices": [
+			"きのうの　よる　テレビを　見ました。",
+			"きのうの　あさ　テレビを　見ました。",
+			"きょうの　あさ　テレビを　見ました。",
+			"おとといの　よる　テレビを　見ました。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ゆうべ means last night, the evening or night of yesterday: きのうの　よる. きのうの　あさ and きょうの　あさ are mornings, and おとといの　よる is one night earlier.",
+			"ja": "「ゆうべ」は「きのうのよる」のことである。「きのうのあさ」「きょうのあさ」は朝で夜ではない。「おとといのよる」は一日前の夜である。"
+		},
+		"tests": {
+			"word": {
+				"form": "夕べ",
+				"reading": "ゆうべ"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0004",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "よるの　こうえんは　__くらい__です。",
+		"choices": [
+			"よるの　こうえんは　あたたかく　ないです。",
+			"よるの　こうえんは　ひろく　ないです。",
+			"よるの　こうえんは　あたらしく　ないです。",
+			"よるの　こうえんは　あかるく　ないです。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "くらい (dark) means the same as あかるく　ない (not bright). あたたかく　ない is about temperature, ひろく　ない about size and あたらしく　ない about age, not about light.",
+			"ja": "「くらい」は「あかるくない」と同じ意味である。「あたたかくない」は温度、「ひろくない」は大きさ、「あたらしくない」は古さのことで、明るさを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "暗い",
+				"reading": "くらい"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0005",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "となりの　へやは　__うるさい__です。",
+		"choices": [
+			"となりの　へやは　ひろく　ありません。",
+			"となりの　へやは　あかるく　ありません。",
+			"となりの　へやは　しずかでは　ありません。",
+			"となりの　へやは　きれいでは　ありません。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "うるさい (noisy) means the same as しずかでは　ない (not quiet). ひろく　ない is about size, あかるく　ない about light and きれいでは　ない about how clean the room is, not about noise.",
+			"ja": "「うるさい」は「しずかではない」と同じ意味である。「ひろくない」は大きさ、「あかるくない」は明るさ、「きれいではない」は汚れていることで、音を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "煩い",
+				"reading": "うるさい"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0006",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "きのう　見た　えいがは　__つまらなかった__です。",
+		"choices": [
+			"きのう　見た　えいがは　おもしろく　なかったです。",
+			"きのう　見た　えいがは　ながく　なかったです。",
+			"きのう　見た　えいがは　むずかしく　なかったです。",
+			"きのう　見た　えいがは　たかく　なかったです。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "つまらない (boring) means the same as おもしろく　ない (not interesting). ながく　ない is about length, むずかしく　ない about how hard it was to understand and たかく　ない about the price.",
+			"ja": "「つまらない」は「おもしろくない」と同じ意味である。「ながくない」は時間の長さ、「むずかしくない」はわかりやすさ、「たかくない」は値段のことで、意味が違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "詰まらない",
+				"reading": "つまらない"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0007",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この　もんだいは　__やさしい__です。",
+		"choices": [
+			"この　もんだいは　むずかしく　ありません。",
+			"この　もんだいは　おもしろく　ありません。",
+			"この　もんだいは　ながく　ありません。",
+			"この　もんだいは　あたらしく　ありません。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Said of a question, やさしい means easy, the same as むずかしく　ない. おもしろく　ない (not interesting), ながく　ない (not long) and あたらしく　ない (not new) say something else about the question.",
+			"ja": "問題について言う「やさしい」は「むずかしくない」と同じ意味である。「おもしろくない」「ながくない」「あたらしくない」は問題の別の様子を表し、やさしいという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "易しい",
+				"reading": "やさしい"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0008",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あには　りょうりが　__へた__です。",
+		"choices": [
+			"あには　りょうりが　すきでは　ありません。",
+			"あには　りょうりを　しません。",
+			"あには　りょうりが　とても　じょうずです。",
+			"あには　りょうりが　じょうずでは　ありません。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "へた (poor at) means the same as じょうずでは　ない (not good at). すきでは　ない is about liking, りょうりを　しない means he never cooks, and とても　じょうず is the opposite.",
+			"ja": "「へた」は「じょうずではない」と同じ意味である。「すきではない」は好きかどうか、「りょうりをしません」は料理をするかどうかのことで、うまさを表さない。「とてもじょうず」は反対の意味である。"
+		},
+		"tests": {
+			"word": {
+				"form": "下手",
+				"reading": "へた"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0009",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "きょうの　ごごは　__ひま__です。",
+		"choices": [
+			"きょうの　ごごは　いそがしく　ありません。",
+			"きょうの　ごごは　いそがしいです。",
+			"きょうの　ごごは　げんきでは　ありません。",
+			"きょうの　ごごは　やすみでは　ありません。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ひま (free, with nothing to do) means the same as いそがしく　ない (not busy). いそがしい is the opposite, げんきでは　ない means not feeling well, and やすみでは　ない (not a day off) does not say you are free.",
+			"ja": "「ひま」は「いそがしくない」と同じ意味である。「いそがしい」は反対の意味、「げんきではない」は体の調子のこと、「やすみではない」は仕事や学校がある日ということで、時間があるという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "暇",
+				"reading": "ひま"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0010",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あには　中学校で　__えいごを　おしえて__　います。",
+		"choices": [
+			"あには　えいごの　学生です。",
+			"あには　えいごを　ならって　います。",
+			"あには　えいごが　きらいです。",
+			"あには　えいごの　先生です。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Someone who teaches English at a school is an English teacher, えいごの　先生. えいごの　学生 and えいごを　ならって　いる describe someone who learns, the opposite side, and えいごが　きらい is about his feelings, not his job.",
+			"ja": "学校で英語を「おしえている」人は「えいごの先生」である。「えいごの学生」と「えいごをならっています」は教えてもらう側のことで、反対である。「えいごがきらい」は気持ちのことで、仕事を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "教える",
+				"reading": "おしえる"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0011",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "わたしは　毎あさ　__せんたくします__。",
+		"choices": [
+			"わたしは　毎あさ　へやを　きれいに　します。",
+			"わたしは　毎あさ　ふくを　あらいます。",
+			"わたしは　毎あさ　ごはんを　つくります。",
+			"わたしは　毎あさ　ふくを　買います。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "せんたく is washing clothes, ふくを　あらう. へやを　きれいに　する is cleaning the room (そうじ), ごはんを　つくる is cooking, and ふくを　買う is buying clothes.",
+			"ja": "「せんたく」は「ふくをあらう」ことである。「へやをきれいにする」は「そうじ」、「ごはんをつくる」は「りょうり」、「ふくを買う」は買い物で、せんたくではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "洗濯",
+				"reading": "せんたく"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0012",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__りょうしん__は　とても　げんきです。",
+		"choices": [
+			"あにと　あねは　とても　げんきです。",
+			"父と　あには　とても　げんきです。",
+			"父と　母は　とても　げんきです。",
+			"母と　あねは　とても　げんきです。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "りょうしん means one's parents, father and mother: 父と　母. あにと　あね are an older brother and sister, and 父と　あに and 母と　あね each pair a parent with a sibling.",
+			"ja": "「りょうしん」は「父と母」のことである。「あにとあね」はきょうだいで、「父とあに」「母とあね」は親ときょうだいを一人ずつ言っているので、りょうしんではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "両親",
+				"reading": "りょうしん"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0013",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "わたしは　__きょうだい__が　いません。",
+		"choices": [
+			"わたしは　あにも　あねも　おとうとも　いもうとも　いません。",
+			"わたしは　父も　母も　いません。",
+			"わたしは　ともだちが　いません。",
+			"わたしは　子どもが　いません。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "きょうだい means brothers and sisters, so having none means no older or younger brother and no older or younger sister. 父も　母も is about parents, ともだち about friends and 子ども about children.",
+			"ja": "「きょうだい」は兄・姉・弟・妹のことなので、「あにもあねもおとうともいもうともいません」と同じ意味になる。「父も母も」は親、「ともだち」「子ども」もきょうだいではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "兄弟",
+				"reading": "きょうだい"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0014",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__おば__に　手がみを　書きました。",
+		"choices": [
+			"母の　あにに　手がみを　書きました。",
+			"母の　いもうとに　手がみを　書きました。",
+			"母の　母に　手がみを　書きました。",
+			"父の　父に　手がみを　書きました。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "おば is an aunt, a sister of one's father or mother, such as 母の　いもうと. 母の　あに is an uncle (おじ), 母の　母 is a grandmother (そぼ) and 父の　父 a grandfather (そふ).",
+			"ja": "「おば」は父や母の姉妹のことで、「母のいもうと」がそれに当たる。「母のあに」は「おじ」、「母の母」は「そぼ」、「父の父」は「そふ」で、おばではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "叔母",
+				"reading": "おば"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0015",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あねは　__はたち__です。",
+		"choices": [
+			"あねは　十八さいです。",
+			"あねは　十二さいです。",
+			"あねは　二十さいです。",
+			"あねは　二十八さいです。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "はたち is a special word for twenty years old, 二十さい. 十八さい, 十二さい and 二十八さい are other ages; note that 十二 and 二十八 use the same numbers in a different order.",
+			"ja": "「はたち」は「二十さい」のことである。「十八さい」「十二さい」「二十八さい」は別の年で、とくに「十二」と「二十八」は数字が似ているので注意する。"
+		},
+		"tests": {
+			"word": {
+				"form": "二十歳",
+				"reading": "はたち"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0016",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "すみません、__トイレ__は　どこですか。",
+		"choices": [
+			"すみません、だいどころは　どこですか。",
+			"すみません、げんかんは　どこですか。",
+			"すみません、おふろは　どこですか。",
+			"すみません、おてあらいは　どこですか。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "トイレ and おてあらい both mean the toilet. だいどころ is the kitchen, げんかん the entrance where you take off your shoes, and おふろ the bath, all different rooms.",
+			"ja": "「トイレ」と「おてあらい」は同じ場所である。「だいどころ」は料理をする所、「げんかん」は家の入口、「おふろ」は体を洗う所で、トイレではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "トイレ",
+				"reading": "トイレ"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0017",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "さむいので、__ストーブ__を　つけました。",
+		"choices": [
+			"さむいので、へやを　すずしく　しました。",
+			"さむいので、へやを　あたたかく　しました。",
+			"さむいので、へやを　あかるく　しました。",
+			"さむいので、へやを　しずかに　しました。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A ストーブ is a heater, so turning it on makes the room warm, あたたかく　する. Making it すずしく (cool) is the opposite, あかるく (bright) is what a light does, and しずかに (quiet) has nothing to do with a heater.",
+			"ja": "「ストーブ」は部屋をあたためる物なので、つけると「へやをあたたかくしました」と同じ意味になる。「すずしく」は反対、「あかるく」は電気をつけたとき、「しずかに」は音のことで、ストーブとは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ストーブ",
+				"reading": "ストーブ"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0018",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__ポスト__に　手がみを　入れました。",
+		"choices": [
+			"手がみを　もらいました。",
+			"手がみを　読みました。",
+			"手がみを　出しました。",
+			"手がみを　書きました。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Putting a letter into a ポスト (postbox) is sending it, 手がみを　出す. もらう is receiving a letter, 読む reading it and 書く writing it, which happen at other times.",
+			"ja": "「ポスト」に手紙を入れるのは、手紙を「出す」ことである。「もらう」は手紙を受け取ること、「読む」「書く」はポストに入れることとは違う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ポスト",
+				"reading": "ポスト"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0019",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "父は「__ごちそうさまでした__」と　言いました。",
+		"choices": [
+			"父は　これから　ごはんを　食べます。",
+			"父は　これから　ねます。",
+			"父は　もう　ごはんを　食べました。",
+			"父は　いま　かえって　きました。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ごちそうさまでした is said after finishing a meal, so father has finished eating. Before eating you say いただきます, before sleeping おやすみなさい, and on coming home ただいま.",
+			"ja": "「ごちそうさまでした」は食べ終わったときに言うあいさつである。食べる前は「いただきます」、寝る前は「おやすみなさい」、帰ったときは「ただいま」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ご馳走様",
+				"reading": "ごちそうさま"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0020",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あには「__いってきます__」と　言いました。",
+		"choices": [
+			"あには　これから　出かけます。",
+			"あには　いま　かえって　きました。",
+			"あには　これから　ねます。",
+			"あには　これから　ごはんを　食べます。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "いってきます is said when leaving the house, so the brother is about to go out. On coming home you say ただいま, before sleeping おやすみなさい, and before eating いただきます.",
+			"ja": "「いってきます」は家を出るときのあいさつなので、「これから出かけます」と同じ意味になる。帰ったときは「ただいま」、寝る前は「おやすみなさい」、食べる前は「いただきます」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "行ってきます",
+				"reading": "いってきます"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0021",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あねは　あさごはんを　__あまり__　食べません。",
+		"choices": [
+			"あねは　あさごはんを　ぜんぜん　食べません。",
+			"あねは　あさごはんを　少ししか　食べません。",
+			"あねは　あさごはんを　たくさん　食べます。",
+			"あねは　あさごはんを　毎日　食べます。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "あまり with a negative verb means not much, the same as 少ししか　食べない (eats only a little). ぜんぜん　食べない means not at all, たくさん　食べる is the opposite, and 毎日　食べる is about how often, not how much.",
+			"ja": "「あまり食べません」は少しだけ食べるという意味で、「少ししか食べません」と同じである。「ぜんぜん食べません」はまったく食べないこと、「たくさん食べます」は反対の意味、「毎日食べます」は回数のことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "余り",
+				"reading": "あまり"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0022",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "わたしは　__おととし__　日本に　来ました。",
+		"choices": [
+			"わたしは　一年前に　日本に　来ました。",
+			"わたしは　三年前に　日本に　来ました。",
+			"わたしは　二か月前に　日本に　来ました。",
+			"わたしは　二年前に　日本に　来ました。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "おととし is the year before last, so two years ago, 二年前. 一年前 is last year (きょねん), 三年前 is one year earlier still, and 二か月前 is two months, not two years, ago.",
+			"ja": "「おととし」は去年の前の年なので「二年前」である。「一年前」は「きょねん」、「三年前」はさらに一年前、「二か月前」は年ではなく月のことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "一昨年",
+				"reading": "おととし"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0023",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この　店は　とても　__ゆうめい__です。",
+		"choices": [
+			"この　店は　だれも　しりません。",
+			"この　店は　みんなが　しって　います。",
+			"この　店は　とても　ふるいです。",
+			"この　店は　とても　高いです。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ゆうめい (famous) means that everyone knows the shop, みんなが　しって　いる. だれも　しらない is the opposite, and ふるい (old) and 高い (expensive) describe the shop in other ways; an old or expensive shop is not always famous.",
+			"ja": "「ゆうめい」は「みんなが知っている」という意味である。「だれもしりません」は反対の意味である。「ふるい」「高い」は店の別の様子で、ゆうめいという意味ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "有名",
+				"reading": "ゆうめい"
+			}
+		}
+	},
+	{
+		"id": "n5-paraphrase-0024",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "もう　一時なので、__おなかが　すきました__。",
+		"choices": [
+			"もう　一時なので、何か　飲みたいです。",
+			"もう　一時なので、少し　ねたいです。",
+			"もう　一時なので、何か　食べたいです。",
+			"もう　一時なので、はやく　かえりたいです。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "おなかが　すく means to be hungry, so you want to eat something, 何か　食べたい. Wanting a drink is being thirsty, and wanting to sleep or to go home does not mean being hungry.",
+			"ja": "「おなかがすきました」は「何か食べたい」という意味である。「何か飲みたい」はのどがかわいたとき、「ねたい」「かえりたい」はおなかがすいたこととは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "お腹",
+				"reading": "おなか"
+			}
+		}
+	}
+]

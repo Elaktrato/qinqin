@@ -1,0 +1,698 @@
+[
+	{
+		"id": "n4-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "たけしへ\n\nお母さんは、おばあちゃんの家に行ってきます。帰りは夜九時ごろになります。ばんごはんのカレーは、れいぞうこに入っています。食べるときは、電子レンジで三分あたためてください。それから、夕方から雨がふるそうなので、外にほしてあるせんたく物を、五時までに家の中に入れておいてね。\n\n母より"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0001-1",
+				"stem": "たけしさんは、五時までに何をしなければなりませんか。",
+				"choices": [
+					"カレーを、電子レンジであたためる。",
+					"おばあちゃんの家に、行く。",
+					"外のせんたく物を、家の中に入れる。",
+					"せんたく物を、外にほす。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The mother asks Takeshi to bring the washing in from outside by five because rain is expected. Warming the curry is for when he eats, and it is the mother who is going to grandmother's house. The washing is already hanging outside, so there is nothing to hang out.",
+					"ja": "母は、夕方から雨がふるので、外のせんたく物を五時までに家の中に入れるように書いている。カレーをあたためるのは食べるときのことで、おばあちゃんの家に行くのは母である。せんたく物はもう外にほしてあるので、ほす必要はない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "キムさん\n\nあしたの勉強会のことです。駅前のきっさ店でするよていでしたが、あしたは店が休みだそうです。それで、大学の三かいの小さい教室ですることにしました。時間は同じで、午後二時からです。きょうかしょと、先週もらったプリントを持ってきてください。\n\n山本"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0002-1",
+				"stem": "あしたの勉強会について、正しいのはどれですか。",
+				"choices": [
+					"時間はかわらないが、ばしょが大学の教室になった。",
+					"ばしょはかわらないが、時間が午後二時になった。",
+					"きっさ店が休みなので、勉強会も休みになった。",
+					"教室で、先週のプリントをもらうことになった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Because the café is closed, the meeting moves to a classroom on the third floor, but the time stays the same (時間は同じ), 2 p.m. The time did not change, and the meeting is not cancelled. The handouts were received last week and must be brought, not handed out.",
+					"ja": "きっさ店が休みなので、場所を大学の教室にかえたが、時間は同じ午後二時である。時間がかわったのではなく、勉強会が休みになったのでもない。プリントは先週もらったもので、あした持ってくるものである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "マンションのみなさまへ\n\n三月八日（月）の午前十時から午後二時まで、水道の工事をします。工事の間は、水が出ません。トイレも使えませんので、ご注意ください。水がひつような方は、前の日までに、ペットボトルなどに水を入れておいてください。\n\nかんりにん"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0003-1",
+				"stem": "工事の日に水を使いたい人は、どうすればいいですか。",
+				"choices": [
+					"三月八日の午前十時から、トイレの水を使う。",
+					"三月七日までに、ペットボトルに水を入れておく。",
+					"三月八日の午前中に、かんりにんに水をもらう。",
+					"三月七日に、水道の工事をしてもらう。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The notice asks people who need water to fill bottles by the day before (前の日までに), that is by 7 March. Water and toilets cannot be used from 10:00, and nothing is said about the caretaker handing out water. The work itself takes place on the 8th.",
+					"ja": "水がひつような人は、前の日、つまり三月七日までに、ペットボトルなどに水を入れておくように書いてある。十時からは水もトイレも使えない。かんりにんが水をくれるとは書いていないし、工事は八日に行われる。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "七月十八日（日）　はれ\n\n今日は、家族で水族館に行きました。弟はペンギンが気に入って、ずっと見ていました。私はイルカのショーがいちばん楽しかったです。前のせきにすわっていたので、水がかかって、服がぬれてしまいました。でも、すずしくて気持ちがよかったです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0004-1",
+				"stem": "この人について、正しいのはどれですか。",
+				"choices": [
+					"イルカのショーを見ていて、服がぬれた。",
+					"ペンギンがいちばん気に入って、ずっと見ていた。",
+					"前のせきにすわったので、イルカがよく見えなかった。",
+					"服がぬれて、とても気持ちが悪かった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer sat in the front row at the dolphin show and got wet. It was the younger brother who liked the penguins. Nothing is said about not seeing well, and the writer says getting wet felt cool and pleasant, not unpleasant.",
+					"ja": "イルカのショーで前のせきにすわっていたので、水がかかって服がぬれた。ペンギンが気に入ったのは弟である。よく見えなかったとは書いていない。服がぬれたが、すずしくて気持ちがよかったと書いているので、気持ちが悪かったのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "店長\n\n来週の土曜日のアルバイトですが、大学の試験があるので、休んでもいいでしょうか。中川さんに話したら、土曜日は中川さんが代わってくれることになりました。そのかわり、中川さんが出るよていだった日曜日の夕方は、私が出ます。よろしくおねがいします。\n\nリー"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0005-1",
+				"stem": "来週の日曜日の夕方、アルバイトに出るのはだれですか。",
+				"choices": [
+					"中川さん",
+					"リーさん",
+					"店長",
+					"リーさんと中川さん"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Nakagawa will work Lee's Saturday, and in return Lee will work Nakagawa's Sunday evening, so Lee works on Sunday evening. Nakagawa was originally down for Sunday but swapped, and the manager and a shift for both are not mentioned.",
+					"ja": "土曜日は中川さんがリーさんの代わりに出て、そのかわりに、中川さんが出るよていだった日曜日の夕方はリーさんが出る。中川さんは日曜日に出なくなった。店長が出ることや、二人で出ることは書いていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "三年生のみなさんへ\n\n五月十四日（金）のえんそくは、雨がふっても行きます。雨のときは、山にはのぼらないで、はくぶつかんを見学します。どちらのばあいも、八時半までに学校に集まってください。おべんとうと飲み物を持ってきてください。雨の日は、かさもわすれないでください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0006-1",
+				"stem": "雨の日のえんそくについて、正しいのはどれですか。",
+				"choices": [
+					"えんそくは休みになって、学校で勉強する。",
+					"山にのぼるので、かさを持っていく。",
+					"八時半までに学校に集まって、はくぶつかんに行く。",
+					"八時半までに、はくぶつかんの前に集まる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On a rainy day the class still goes, visiting a museum instead of climbing the mountain, and in both cases meets at school by 8:30. The trip is not cancelled, the mountain is skipped when it rains, and the meeting place is the school, not the museum.",
+					"ja": "雨でもえんそくには行き、山にはのぼらないで、はくぶつかんを見学する。どちらのばあいも八時半までに学校に集まる。えんそくが休みになるのではなく、雨の日は山にのぼらない。集まる場所は、はくぶつかんではなく学校である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "みなさん\n\n来月から、田中さんがおおさかの会社ではたらくことになりました。それで、十一月二十六日（金）の夜七時から、駅前のレストランで、田中さんの送別会をします。お金は一人四千円です。出られる人は、十一月十九日までに、私にメールで知らせてください。\n\n山田"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0007-1",
+				"stem": "送別会に出たい人は、どうしなければなりませんか。",
+				"choices": [
+					"十一月二十六日までに、山田さんにメールで知らせる。",
+					"十一月十九日までに、田中さんに四千円をはらう。",
+					"十一月十九日に、レストランに電話する。",
+					"十一月十九日までに、山田さんにメールで知らせる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Those who can come must tell Yamada by email by 19 November. 26 November is the day of the party itself, not the deadline. The fee is not paid to Tanaka, who is the guest, and nobody is asked to phone the restaurant.",
+					"ja": "出られる人は、十一月十九日までに山田さんにメールで知らせることになっている。十一月二十六日は送別会の日で、しめきりではない。田中さんは送別会でおくられる人で、お金をはらう相手ではない。レストランに電話するとは書いていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "一月二十日（水）　ゆき\n\n朝起きたら、外がまっ白でした。電車が止まったので、学校は休みになりました。午前中は、弟と家の前で大きなゆきだるまを作りました。午後は、となりのおじいさんの家の前のゆきを、弟と二人でかたづけました。おじいさんは、とてもよろこんでくれました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0008-1",
+				"stem": "この人は、午後、何をしましたか。",
+				"choices": [
+					"弟と、家の前でゆきだるまを作った。",
+					"電車にのって、学校に行った。",
+					"となりの家の前のゆきを、かたづけた。",
+					"となりのおじいさんと、ゆきだるまを作った。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In the afternoon the writer and the brother cleared the snow in front of the neighbour's house. The snowman was made in the morning with the brother, not with the neighbour. Trains had stopped and school was closed.",
+					"ja": "午後は、弟と二人で、となりのおじいさんの家の前のゆきをかたづけた。ゆきだるまを作ったのは午前中で、いっしょに作ったのは弟である。電車が止まって学校は休みになったので、学校には行っていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "さとしさんへ\n\nかりていたゲームをかえしに来ましたが、るすだったので、お母さんにわたしておきました。とてもおもしろかったです。ありがとう。それから、この前話したマンガも、お母さんにわたしてあります。よかったら読んでください。読み終わったら、来週のれんしゅうのときに持ってきてください。\n\nけん"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0009-1",
+				"stem": "さとしさんは、来週のれんしゅうのとき、何を持っていきますか。",
+				"choices": [
+					"さとしさんのゲーム",
+					"けんさんのマンガ",
+					"けんさんのゲーム",
+					"さとしさんのマンガ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ken returned the game he had borrowed from Satoshi and also left his own manga, asking for it back at next week's practice. The game is Satoshi's and has already been returned, Ken lent no game, and the manga belongs to Ken, not Satoshi.",
+					"ja": "けんさんは、かりていたゲームをかえし、自分のマンガをかしている。読み終わったら来週のれんしゅうに持ってくるように言っているので、けんさんのマンガを持っていく。ゲームはさとしさんの物で、もうかえしてある。マンガはさとしさんの物ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "おきゃくさまへ\n\nいつもありがとうございます。この店は、十二月三十日（木）から一月三日（月）まで、お休みします。新しい年は、一月四日（火）の朝十時から開けます。一月四日から一月十日までは、店の中の品物がすべて二わりびきになります。みなさまのおこしをお待ちしています。\n\nくつの店　あさひ"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0010-1",
+				"stem": "一月五日にこの店でくつを買うと、どうなりますか。",
+				"choices": [
+					"店が休みなので、買えない。",
+					"いつもより二わり安く買える。",
+					"朝十時より前に、買うことができる。",
+					"いつもと同じねだんで買える。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "5 January falls inside the sale period (4 to 10 January), when everything is 20 percent off. The shop is closed only until 3 January, it opens at 10:00, and the price is not the usual one during the sale.",
+					"ja": "一月五日は、一月四日から十日までの二わりびきの間なので、いつもより二わり安く買える。休みは一月三日までである。店は朝十時から開くので、それより前には買えない。この期間は、いつもと同じねだんではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "マリアさん\n\n来週の土曜日、私の家でアナのたんじょう日パーティーをします。アナにはひみつなので、言わないでくださいね。夕方六時に来てください。食べ物は私が作るので、マリアさんは飲み物を持ってきてくれませんか。プレゼントの花は私が買っておきます。一人五百円ずつ、パーティーの日に持ってきてください。\n\nゆい"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0011-1",
+				"stem": "マリアさんがパーティーに持っていくものは何ですか。",
+				"choices": [
+					"飲み物と花",
+					"食べ物と五百円",
+					"花と五百円",
+					"飲み物と五百円"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Yui asks Maria to bring drinks and also asks everyone to bring 500 yen for the flowers. Yui herself makes the food and buys the flowers, so Maria brings neither.",
+					"ja": "ゆいさんは、マリアさんに飲み物を持ってくるようにたのみ、みんなに五百円ずつ持ってくるように書いている。食べ物はゆいさんが作り、花もゆいさんが買っておくので、マリアさんは持っていかない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "十月九日（土）\n\n今日、はじめてきんじょのしょどう教室に行きました。先生に教えてもらって、大きな紙に「山」という字を書きました。かんたんな字だと思っていましたが、きれいに書くのはとてもむずかしかったです。十かいぐらい書いて、さいごに書いた字を、先生がほめてくださいました。来週は「川」を書くよていです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0012-1",
+				"stem": "この人について、正しいのはどれですか。",
+				"choices": [
+					"何かいも書いて、さいごの字をほめてもらった。",
+					"「山」はかんたんな字なので、すぐにきれいに書けた。",
+					"先生に「川」という字を書いてもらった。",
+					"はじめに書いた字を、先生にほめてもらった。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer wrote the character about ten times, and the teacher praised the last one. Writing 山 beautifully turned out to be hard, 川 is next week's task for the writer, and it was the last attempt, not the first, that was praised.",
+					"ja": "十かいぐらい書いて、さいごに書いた字を先生がほめてくれた。「山」はかんたんだと思っていたが、きれいに書くのはむずかしかった。「川」は来週この人が書くよていの字で、ほめられたのは、はじめではなくさいごの字である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "みなみ町テニスコートを使う方へ\n\n四月から、コートのよやくのしかたがかわります。今までは電話でよやくできましたが、四月からは、インターネットでしかよやくできません。よやくは、使う日の二週間前から、前の日までできます。その日にコートが空いていれば、うけつけで使うこともできます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0013-1",
+				"stem": "四月十五日にコートを使いたい人は、四月十日にどうすればいいですか。",
+				"choices": [
+					"電話でよやくする。",
+					"うけつけに行って、よやくする。",
+					"まだよやくできないので、もう少し待つ。",
+					"インターネットでよやくする。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "From April bookings can be made only online, from two weeks before to the day before, so on 10 April an online booking for the 15th is possible. Phone bookings have ended, the desk is only for courts free on the day itself, and booking opens two weeks ahead, on 1 April, so there is no need to wait.",
+					"ja": "四月からは、インターネットでしかよやくできない。使う日の二週間前から前の日までよやくできるので、四月十日に十五日のよやくができる。電話のよやくはもうできない。うけつけで使えるのは当日空いているときだけで、二週間前の四月一日からよやくできるので、待つひつようもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ミンさんへ\n\nちょっと出かけてきます。帰りは七時ごろです。三時から五時の間に、私のにもつがとどくので、うけとっておいてもらえませんか。お金はもうはらってあるので、はらわなくてもいいです。サインをするだけです。よろしくね。\n\nあや"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0014-1",
+				"stem": "ミンさんは、何をすればいいですか。",
+				"choices": [
+					"にもつのお金をはらって、うけとる。",
+					"七時ごろ、あやさんににもつをとどけに行く。",
+					"三時までに、にもつを送りに行く。",
+					"にもつがとどいたら、サインをしてうけとる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Aya asks Min to receive a parcel arriving between three and five; it is already paid for, so Min only signs. Paying is not needed, seven is when Aya comes home herself, and nothing is to be sent.",
+					"ja": "あやさんは、三時から五時の間にとどくにもつをうけとってほしいとたのんでいる。お金はもうはらってあるので、サインをするだけでいい。七時ごろはあやさんが帰ってくる時間で、にもつを送るとは書いていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "山川さま\n\nびよういん「ハナ」です。十一月六日（土）午前十一時にごよやくをいただいていますが、その日は、いつも山川さまのかみを切っている田中が休みになってしまいました。田中をごきぼうでしたら、七日（日）の同じ時間はいかがでしょうか。六日のままでしたら、ほかの者が切ります。おへんじをお待ちしています。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0015-1",
+				"stem": "山川さんが、いつものように田中さんにかみを切ってもらいたいばあい、いつ行けばいいですか。",
+				"choices": [
+					"十一月六日の午前十一時",
+					"十一月七日の午後",
+					"十一月七日の午前十一時",
+					"十一月六日の午後"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Tanaka is off on the 6th, and the salon offers the same time, 11 a.m., on the 7th for a customer who wants Tanaka. Keeping the 6th means another stylist, and no afternoon slot is offered on either day.",
+					"ja": "六日は田中さんが休みなので、田中さんをきぼうする場合は、七日の同じ時間、つまり午前十一時に行く。六日のままだと、ほかの人が切ることになる。午後の時間については書いていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "先週、かぜをひいて、三日間学校を休みました。ねつが高くて、ずっとねていました。四日目に学校に行くと、となりのせきのリサさんが、休んでいた間のノートを見せてくれました。リサさんの字はとてもきれいで、わかりやすかったです。今度、おれいに、駅前の店でケーキをごちそうしようと思っています。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0016-1",
+				"stem": "この人は、これから何をしようと思っていますか。",
+				"choices": [
+					"リサさんに、自分のノートを見せる。",
+					"リサさんといっしょに、ケーキを作る。",
+					"リサさんに、かぜのくすりをあげる。",
+					"リサさんに、ケーキをごちそうする。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "To thank Lisa for showing her notes, the writer plans to treat her to cake at a shop near the station. It was Lisa who showed her notes, the cake is bought at a shop, not made together, and medicine is never mentioned.",
+					"ja": "ノートを見せてくれたおれいに、駅前の店でリサさんにケーキをごちそうしようと思っている。ノートを見せたのはリサさんのほうである。ケーキはいっしょに作るのではなく、店でごちそうする。くすりの話は書いていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ごりようのみなさまへ\n\nせんろの工事のため、二月二十日（土）と二十一日（日）は、みどり駅とあおば駅の間で、電車が止まります。この二日間は、二つの駅の間をバスが走ります。バスは二十分に一本です。バスをごりようの方は、駅の東口のバスのりばへ行ってください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0017-1",
+				"stem": "二月二十日に、みどり駅からあおば駅まで行きたい人は、どうすればいいですか。",
+				"choices": [
+					"みどり駅の東口から、バスにのる。",
+					"みどり駅から、いつものように電車にのる。",
+					"みどり駅から、あおば駅の東口まで歩く。",
+					"二十分待って、みどり駅から電車にのる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "On 20 and 21 February trains do not run between the two stations, and a bus leaves every twenty minutes from the east exit. Taking the train is impossible on those days, walking is not suggested, and the twenty minutes refers to the bus, not the train.",
+					"ja": "二月二十日と二十一日は、二つの駅の間で電車が止まり、バスが走る。バスは駅の東口ののりばから出る。この日は電車にはのれない。歩くことは書いておらず、二十分に一本なのは電車ではなくバスである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "大川さん\n\nとなりの西田です。あしたから一週間、旅行で家にいません。その間、新聞を止めるのをわすれてしまいました。もしよかったら、毎朝、ドアの前にある新聞を、大川さんの家に入れておいていただけませんか。帰ってきたら、もらいに行きます。旅行のおみやげも持っていきますね。\n\n西田"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0018-1",
+				"stem": "西田さんは、大川さんに何をたのんでいますか。",
+				"choices": [
+					"毎朝、西田さんのドアの前にある新聞を、大川さんの家に入れておいてもらうこと",
+					"一週間、新聞を止めてもらうこと",
+					"毎朝、西田さんの家の中に、新聞を入れてもらうこと",
+					"旅行のおみやげを、買ってきてもらうこと"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Nishida forgot to stop the newspaper, so she asks Okawa to take the paper from her door each morning and keep it in Okawa's house until she collects it. She does not ask Okawa to stop the delivery, the paper goes into Okawa's house, not Nishida's, and Nishida is the one bringing a souvenir.",
+					"ja": "西田さんは、新聞を止めるのをわすれたので、ドアの前の新聞を毎朝大川さんの家に入れておいてほしいとたのんでいる。新聞を止めてほしいとはたのんでいない。入れるのは西田さんの家ではなく大川さんの家で、おみやげは西田さんが持っていくものである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "サッカーぶのみなさん\n\n来週のれんしゅうについて、お知らせです。グラウンドが工事で使えないので、月曜日と水曜日のれんしゅうは休みになります。金曜日は、たいいくかんで四時から六時までれんしゅうします。いつもは五時半までですが、三十分長くなります。\n\nキャプテン　山本"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0019-1",
+				"stem": "来週のれんしゅうについて、正しいのはどれですか。",
+				"choices": [
+					"月曜日と水曜日は、たいいくかんでれんしゅうする。",
+					"れんしゅうは金曜日だけで、いつもより長い。",
+					"金曜日のれんしゅうは、五時半に終わる。",
+					"金曜日は、グラウンドで四時かられんしゅうする。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Monday and Wednesday are cancelled, so only Friday remains, and it runs until six, thirty minutes longer than usual. There is no practice in the gym on Monday or Wednesday, 5:30 is the usual end, and Friday's practice is in the gym because the ground is closed.",
+					"ja": "月曜日と水曜日は休みなので、れんしゅうは金曜日だけで、いつもより三十分長い六時までである。月曜日と水曜日にたいいくかんでれんしゅうするのではない。五時半はいつもの終わる時間で、グラウンドは工事で使えない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "日曜日、高校のときの友だちのさきさんの家に行きました。先月、さきさんに赤ちゃんが生まれたので、会いに行ったのです。赤ちゃんはとても小さくて、手は私のゆびぐらいの大きさでした。さきさんに「だっこしてみる？」と言われましたが、こわくて、できませんでした。今度行くときは、だっこしてみたいです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0020-1",
+				"stem": "この人について、正しいのはどれですか。",
+				"choices": [
+					"赤ちゃんを、だっこさせてもらった。",
+					"さきさんに、赤ちゃんの手が小さいと言われた。",
+					"先月、さきさんの家で赤ちゃんに会った。",
+					"赤ちゃんをだっこするのが、こわかった。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer was too scared to hold the baby when offered. So the writer did not hold it, the small hand is the writer's own observation, and the visit was on Sunday; last month is when the baby was born.",
+					"ja": "「だっこしてみる？」と言われたが、こわくてできなかったと書いてある。だから、だっこはしていない。手が小さいと思ったのはこの人で、さきさんが言ったのではない。先月は赤ちゃんが生まれた時で、会いに行ったのは日曜日である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "夏休みのラジオたいそうのお知らせ\n\n七月二十六日（月）から八月六日（金）まで、毎朝六時半から、みなみこうえんでラジオたいそうをします。土曜日と日曜日は休みです。来た日には、カードにはんこをおします。はんこが八こ以上ある子どもには、さいごの日に、おかしをプレゼントします。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0021-1",
+				"stem": "おかしをもらうためには、どうしなければなりませんか。",
+				"choices": [
+					"土曜日と日曜日も、毎朝こうえんに来る。",
+					"十日間、一日も休まないで来る。",
+					"ラジオたいそうに八日以上来て、はんこをもらう。",
+					"八月六日だけ、カードを持ってこうえんに来る。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The exercises run on ten weekdays (26 to 30 July and 2 to 6 August), and children with eight or more stamps get sweets. There are no sessions at weekends, attending all ten days is not required, and coming only on the last day gives one stamp.",
+					"ja": "ラジオたいそうは平日の十日間（七月二十六日から三十日と、八月二日から六日）で、はんこが八こ以上あればおかしがもらえる。土曜日と日曜日は休みで、十日全部来るひつようはない。さいごの日だけ来ても、はんこは一こである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "すずきさん\n\nあしたの会ぎには、おきゃくさまが五人来るので、会ぎ室のいすがたりません。すみませんが、三かいの会ぎ室から、いすを三つ持ってきておいてくれませんか。私は朝、駅前でお茶を買ってから行くので、会社に着くのは九時半ごろになります。会ぎは十時からです。\n\n木下"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0022-1",
+				"stem": "すずきさんは、何をたのまれましたか。",
+				"choices": [
+					"三かいの会ぎ室から、いすを三つ持ってくること",
+					"駅前で、お茶を買ってくること",
+					"九時半までに、おきゃくさまを駅にむかえに行くこと",
+					"会ぎ室に、いすを五つならべること"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Kinoshita asks Suzuki to bring three chairs from the meeting room on the third floor. Kinoshita will buy the tea himself, nobody is asked to meet the guests, and five is the number of guests, not of chairs to set out.",
+					"ja": "木下さんは、すずきさんに、三かいの会ぎ室からいすを三つ持ってきてほしいとたのんでいる。お茶は木下さんが自分で買う。おきゃくさまをむかえに行くことは書いていない。五人はおきゃくさまの数で、ならべるいすの数ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "九月十二日（日）\n\n父と、やきゅうのしあいを見に行きました。私たちがおうえんしているチームは、八かいまで二てんまけていました。父は「もう帰ろうか」と言いましたが、私はさいごまで見たかったです。すると、九かいに三てん入って、かちました。帰りの電車で、父は「帰らなくてよかったね」とうれしそうに言いました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0023-1",
+				"stem": "しあいについて、正しいのはどれですか。",
+				"choices": [
+					"父と私は、八かいで帰った。",
+					"おうえんしているチームが、二てん多くとられて、まけた。",
+					"おうえんしているチームが、さいごにかった。",
+					"九かいに、あいてのチームが三てん入れた。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The team was two runs behind until the eighth inning, scored three in the ninth and won. They stayed to the end (帰らなくてよかった), the team did not lose, and the three runs were scored by the team they support, not the other side.",
+					"ja": "おうえんしているチームは八かいまで二てんまけていたが、九かいに三てん入れてかった。父は帰ろうと言ったが、さいごまで見ている。チームはまけていないし、三てん入れたのはあいてのチームではなく、おうえんしているチームである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "おうちの方へ\n\n運動会の写真を、二年生の教室の前にはってあります。ほしい写真があったら、ふうとうに写真のばんごうとまいすうを書いて、お金といっしょに、十月八日（金）までに先生に出してください。写真は一まい百円です。写真は、十月二十日ごろにわたします。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-short-text-0024-1",
+				"stem": "三ばんの写真を二まい、七ばんの写真を一まいほしい人は、どうすればいいですか。",
+				"choices": [
+					"ふうとうにばんごうを書いて、二百円といっしょに出す。",
+					"ふうとうにばんごうとまいすうを書いて、三百円といっしょに出す。",
+					"十月八日に、教室の前で写真を買う。",
+					"ふうとうにばんごうとまいすうを書いて、十月二十日に三百円をはらう。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Three prints at 100 yen each cost 300 yen, which must go in the envelope with the numbers and quantities by 8 October. Two hundred yen counts only two photos, photos are not sold in front of the classroom, and the money is paid with the order, not when the photos arrive around 20 October.",
+					"ja": "写真は全部で三まいなので、三百円になる。ばんごうとまいすうを書いたふうとうに、お金をいっしょに入れて、十月八日までに出す。二百円では二まい分しかない。教室の前で写真を買うのではなく、お金は写真をもらう二十日ごろではなく、注文のときにはらう。"
+				}
+			}
+		]
+	}
+]

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { examPayload, parseExamEvent, type ExamRecord } from './exam';
-import { scriptedExam, scriptedItems } from './examScript';
+import { rubyAware, scriptedExam, scriptedItems } from './examScript';
 import { choiceMark, instructionOf, levelLabel, speaksPackLanguage } from './labels';
 import { isRightAnswer, parseItem, parsePackInfo, type ExamItem } from './pack';
 import { scoreExam, wholeExam } from './report';
@@ -193,6 +193,36 @@ describe('HSK scores', () => {
 			'Scores: reading 0 of 2 right; writing (characters from pinyin) 0 of 1 right; 3 questions in all.'
 		);
 		expect(facts.at(-1)).toContain('wrote "开", right "关"');
+	});
+
+	it('tells the tutor a pinyin paper’s words without their pinyin', () => {
+		const item = parseItem({
+			id: 'hsk1-word-bank-0001',
+			section: 'reading',
+			type: 'word-bank',
+			bank: ['{叫|jiào}', '{喝|hē}', '{本|běn}'],
+			questions: [
+				{
+					id: 'hsk1-word-bank-0001-1',
+					stem: '{你|nǐ}（　　）{什么|shénme}{名字|míngzi}？',
+					answer: 0,
+					explanation: { en: 'Called.' }
+				}
+			]
+		})!;
+		const facts = tutorFacts(rec([item], { 'hsk1-word-bank-0001-1': 1 }));
+		expect(facts.at(-1)).toContain('你（ ）什么名字？');
+		expect(facts.at(-1)).toContain('chose "喝", right "叫"');
+	});
+});
+
+describe('pinyin papers in traditional', () => {
+	it('converts across the groups, so a phrase reads right, and keeps the pinyin', () => {
+		const to = (t: string) => t.replace(/一只/g, '一隻').replace(/学/g, '學');
+		const conv = rubyAware(to);
+		expect(conv('{一|yì}{只|zhī}{狗|gǒu}')).toBe('{一|yì}{隻|zhī}{狗|gǒu}');
+		expect(conv('{学校|xuéxiào}。')).toBe('{學校|xuéxiào}。');
+		expect(conv('学校')).toBe('學校');
 	});
 });
 

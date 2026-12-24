@@ -1,8 +1,9 @@
 // Package graded holds the graded readers (#231): short stories, dialogues and informational texts written for
-// qinqin at each level of a word level list (≈ HSK 1–4, ≈ N5–N3, A1–B1 for German, Russian, Portuguese and Malay),
-// five a level, CC BY 4.0, reviewed by agents acting as teachers. They are embedded project data (texts/*.json, the
-// format in docs/contracts/graded/), served as the library source "graded": a text is added to a workspace's library
-// as a one-chapter book. The level rule (rule.go) is what the level check (level_test.go) holds every text to.
+// qinqin at each level of a word level list (≈ HSK 1–4, ≈ N5–N3, A1–B1 for German, Russian, Portuguese, Malay,
+// Spanish and Lithuanian, Beginner and Intermediate for Korean), five a level, CC BY 4.0, reviewed by agents acting
+// as teachers. They are embedded project data (texts/*.json, the format in docs/contracts/graded/), served as the
+// library source "graded": a text is added to a workspace's library as a one-chapter book. The level rule (rule.go)
+// is what the level check (level_test.go) holds every text to.
 package graded
 
 import (
@@ -267,7 +268,7 @@ var (
 	loadErr  error
 )
 
-// Files returns the embedded text files, in language code order (de, ja, ms, pt, ru, zh). A file that does not parse is a build bug;
+// Files returns the embedded text files, in language code order (de, es, ja, ko, lt, ms, pt, ru, zh). A file that does not parse is a build bug;
 // the tests parse every one.
 func Files() ([]File, error) {
 	loadOnce.Do(func() {
