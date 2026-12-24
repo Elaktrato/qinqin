@@ -42,6 +42,7 @@ import {
 	originsSection,
 	glyphFormsSection,
 	pitchSection,
+	familiesSection,
 	packTable,
 	featureCredits,
 	sentencePackSources,
@@ -730,6 +731,29 @@ describe('pitchSection (#182)', () => {
 			['UniDic accent types', 'ja', '2.1.2', 'BSD-3-Clause', 'UniDic 2.1.2, © The UniDic Consortium (NINJAL)']
 		]);
 		expect(s.table.notes[0].id).toBe('note-pitch-0');
+	});
+});
+
+describe('familiesSection', () => {
+	const pack = {
+		packId: 'de-families',
+		name: 'German word families (Wiktionary)',
+		version: '2026-12-24',
+		language: 'de',
+		license: 'CC BY-SA 4.0',
+		attribution: 'English Wiktionary contributors',
+		notice: 'Which German word is made from which, from [English Wiktionary](https://en.wiktionary.org).'
+	};
+	it('is hidden without packs and without an error, and shown on an error', () => {
+		expect(familiesSection([], '').show).toBe(false);
+		expect(familiesSection([], 'Could not load.').show).toBe(true);
+	});
+	it("shows each pack's credits and its notice", () => {
+		const s = familiesSection([pack], '');
+		expect(s.table.rows.map((r) => [r.name, r.language, r.version, r.license, r.attribution])).toEqual([
+			['German word families (Wiktionary)', 'de', '2026-12-24', 'CC BY-SA 4.0', 'English Wiktionary contributors']
+		]);
+		expect(s.table.notes[0].id).toBe('note-families-0');
 	});
 });
 

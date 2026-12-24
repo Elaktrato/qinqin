@@ -15,6 +15,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Word families on the entry page.** German, Russian, Spanish and Portuguese words show the words made from the
+  same root (*Fahrer*: *fahren*, *Fahrt*, *Abfahrt*, *Fahrzeug*...), the most frequent first, each with its meaning
+  and a link, so one word helps you learn several. The links come from English Wiktionary (CC BY-SA 4.0). Run
+  `qinqin seed` once after the update (Docker: `docker compose exec qinqin qinqin seed`) to install the word family
+  packs.
 - **Listen hands-free.** Flashcards → **Listen hands-free** reads your words out one after the other, the due
   ones first: the word, a pause to answer in your head, then its meaning, read in the language it is written in,
   optionally the word again and an example sentence with its translation. Play, pause and skip from the page or the

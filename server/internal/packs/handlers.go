@@ -12,6 +12,7 @@ import (
 	"qinqin/internal/deckpacks"
 	"qinqin/internal/dict"
 	"qinqin/internal/exampacks"
+	"qinqin/internal/families"
 	"qinqin/internal/fonts"
 	"qinqin/internal/freq"
 	"qinqin/internal/glyphforms"
@@ -378,6 +379,19 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return exampacks.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeFamilies,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := families.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d word family links", r.Links), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return families.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }

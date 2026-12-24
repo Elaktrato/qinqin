@@ -1,0 +1,47 @@
+{
+ "version": 1,
+ "rule": "families/pack",
+ "note": "Reading a families-tsv file (README, The pack): lines are joined with \\n; links are [word, from] in file order with repeats dropped; error names what refuses the file (a substring of the message).",
+ "cases": [
+  {
+   "name": "links in file order, comments and blank lines skipped",
+   "lines": ["# word\tfrom", "Fahrer\tfahren", "", "Kindergarten\tKind", "Kindergarten\tGarten"],
+   "links": [["Fahrer", "fahren"], ["Kindergarten", "Kind"], ["Kindergarten", "Garten"]]
+  },
+  {
+   "name": "a repeated line counts once",
+   "lines": ["Fahrer\tfahren", "Fahrer\tfahren", "Fahrt\tfahren"],
+   "links": [["Fahrer", "fahren"], ["Fahrt", "fahren"]]
+  },
+  {
+   "name": "a byte order mark and CRLF line ends are read",
+   "lines": ["\ufeffучительница\tучитель\r", "учитель\tучить\r"],
+   "links": [["учительница", "учитель"], ["учитель", "учить"]]
+  },
+  {
+   "name": "a line without two columns refuses the file",
+   "lines": ["Fahrer\tfahren", "Fahrt"],
+   "error": "line 2: want 2 tab-separated columns"
+  },
+  {
+   "name": "a word made from itself refuses the file",
+   "lines": ["fahren\tfahren"],
+   "error": "made from itself"
+  },
+  {
+   "name": "an empty word refuses the file",
+   "lines": ["\tfahren"],
+   "error": "line 1: bad word"
+  },
+  {
+   "name": "a word with surrounding space refuses the file",
+   "lines": ["Fahrer \tfahren"],
+   "error": "line 1: bad word"
+  },
+  {
+   "name": "a file without links refuses the pack",
+   "lines": ["# only a comment"],
+   "error": "no rows"
+  }
+ ]
+}

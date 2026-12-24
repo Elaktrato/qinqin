@@ -1,0 +1,20 @@
+{"word":"fahren","lang_code":"de","pos":"verb","senses":[{"glosses":["to drive"]}],"derived":[{"word":"Fahrt"},{"word":"einen fahren lassen"}]}
+{"word":"Fahrer","lang_code":"de","pos":"noun","senses":[{"glosses":["driver"]}],"etymology_templates":[{"name":"ety","args":{"1":"de","2":":af","3":"fahren<t:to drive>","4":"-er"}}]}
+{"word":"Fahrerin","lang_code":"de","pos":"noun","senses":[{"glosses":["female equivalent of Fahrer"],"tags":["form-of"],"form_of":[{"word":"Fahrer"}]}]}
+{"word":"Fahrern","lang_code":"de","pos":"noun","senses":[{"glosses":["dative plural of Fahrer"],"tags":["form-of","plural"],"form_of":[{"word":"Fahrer"}]}],"etymology_templates":[{"name":"af","args":{"1":"de","2":"fahren","3":"-ern"}}]}
+{"word":"Fahrt","lang_code":"de","pos":"noun","senses":[{"glosses":["journey"]}]}
+{"word":"weit","lang_code":"de","pos":"adj","senses":[{"glosses":["far"]}]}
+{"word":"Weite","lang_code":"de","pos":"noun","senses":[{"glosses":["width"]}],"etymology_templates":[{"name":"suffix","args":{"1":"de","2":"weit","3":"e"}}]}
+{"word":"stehen","lang_code":"de","pos":"verb","senses":[{"glosses":["to stand"]}]}
+{"word":"verstehen","lang_code":"de","pos":"verb","senses":[{"glosses":["to understand"]}],"etymology_templates":[{"name":"prefix","args":{"1":"de","2":"ver","3":"stehen"}}]}
+{"word":"über","lang_code":"de","pos":"prep","senses":[{"glosses":["over"]}]}
+{"word":"überfahren","lang_code":"de","pos":"verb","senses":[{"glosses":["to run over"]}],"etymology_templates":[{"name":"compound","args":{"1":"de","2":"über","3":"fahren"}}]}
+{"word":"zurück","lang_code":"de","pos":"adv","senses":[{"glosses":["back"]}]}
+{"word":"zurückfahren","lang_code":"de","pos":"verb","senses":[{"glosses":["to drive back"]}],"etymology_templates":[{"name":"af","args":{"1":"de","2":"zurück","3":"fahren"}}]}
+{"word":"Basel","lang_code":"de","pos":"name","senses":[{"glosses":["Basel"]}]}
+{"word":"Kindergarten","lang_code":"de","pos":"noun","senses":[{"glosses":["kindergarten"]}],"etymology_templates":[{"name":"compound","args":{"1":"de","2":"Kind","3":"Garten"}},{"name":"ety","args":{"1":"de","2":":af","3":"la:hortus"}}]}
+{"word":"Kind","lang_code":"de","pos":"noun","senses":[{"glosses":["child"]}]}
+{"word":"Garten","lang_code":"de","pos":"noun","senses":[{"glosses":["garden"]}]}
+{"word":"учи́тель","lang_code":"ru","pos":"noun","senses":[{"glosses":["teacher"]}]}
+{"word":"Fahrstuhl","lang_code":"nl","pos":"noun","senses":[{"glosses":["lift"]}],"etymology_templates":[{"name":"af","args":{"1":"nl","2":"fahren","3":"Stuhl"}}]}
+not json

@@ -16,6 +16,15 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `load` with `vits` and `synth` with `scales`). New fixture **`speech/piper.json`** (espeak-ng clauses → Piper ids).
 - **`speech/api.json`** status: a Piper language lists the voices of its installed packs (one or both); a client
   asks for the learner's voice and the server speaks with the language's first pack when that voice is not installed.
+## Word families (contract 303)
+
+- **New `docs/contracts/families/`**: the `families` pack type (format `families-tsv`: `families.tsv` or
+  `families.tsv.gz`, one link "word, a word it is made from" per line; `pack.json`), how a word's families are found
+  (`lookup.json`: up the links to the roots, down to every member, each once at its least depth, at most 3 families,
+  the largest first) and `GET /api/entries/{id}/families` (`answer.json`: per family its root, up to 24 words a
+  dictionary has, ranked by the installed frequency packs, the entry itself and rude-only words left out, the total
+  and the source; a client's lenient decode). `GET /api/family-packs` lists the packs' credits (public).
+- **`packages/pack-types.json`**: the `families` row (registry `family_packs`, one language, uploadable, no package).
 
 ## Sound-pair drill (contract 302)
 

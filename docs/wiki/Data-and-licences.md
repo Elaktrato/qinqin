@@ -925,6 +925,24 @@ Read the report (records by kind, entries without a recognised glyph origin and 
 
 **Any language:** `go run ./tools/wiktionary dictionary --extract <name> --id <pack-id> --name <title>` converts another pinned extract (add it to `pin.json` with its kaikki.org name, language code and URL, then `pin --extract <name>`) into a dictionary pack in the `json` format under `plugins/upstream/wiktionary/packs/`, which `qinqin seed --packs` or an upload installs. Nothing of it is bundled in v0.10.0 (#201).
 
+## Word families (Wiktionary)
+
+The word families on the entry page (*Fahrer*, *Fahrt*, *Abfahrt* from *fahren*; `docs/contracts/families/`) come from
+the word family packs `de-families`, `ru-families`, `es-families` and `pt-families` (remote packs, CC BY-SA 4.0). The
+`family-packs` workflow builds them with `go run ./tools/familypacks build --language <code>` from kaikki.org's
+extract of English Wiktionary's entries of each language (https://kaikki.org/dictionary/German/ and the like): a link
+"word from source" is taken from the word's etymology templates that split it into words ({{af}}, {{compound}}, the
+base of {{suffix}} and {{prefix}}, {{ety|…|:af|…}}), from its meanings that name a derivation ("agent noun of",
+"female equivalent of") and from the source's "Derived terms". Both words must be dictionary words of the extract, the
+source no function word, and a particle verb is not linked to its particle. The build of 2026-12-24 kept about 82,000
+German links, 34,000 Russian, 34,000 Spanish and 19,000 Portuguese; Lithuanian and Malay gave under 2,000 each and get
+no pack. Each pack's report (in the workflow's summary) lists the largest families and sample words. The server walks
+the links per entry (`GET /api/entries/{id}/families`) and ranks a family's words by the installed frequency pack.
+
+To refresh them: run the workflow (Actions, or label a pull request `family-packs`), read the reports, upload the zips
+of `family-packs-release` to the data release it names and commit its pin lines ([Refreshing a remote
+pack](#refreshing-a-remote-pack)).
+
 ## Historical character forms (Wikimedia Commons)
 
 The oracle bone, bronze, seal and clerical script drawings under a character's origin (#312) come from Wikimedia Commons' [Ancient Chinese characters project](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project). The licence of each Commons file is its own, so it is read from the file's own page when a snapshot is taken: only public domain, CC0, CC BY and CC BY-SA 2.0-4.0 files are kept, each with its author, licence and file page in `forms.tsv`, and the app shows that credit with the drawing. The pack `glyph-forms` is a remote pack, versioned by the snapshot date; its `ATTRIBUTION.md` counts the drawings by licence and lists what was left out and why, and `REPORT.md` gives the coverage of HSK 1-4 and JLPT N5-N3. Format and route: `docs/contracts/glyph-forms/`. Details: `docs/sources.md`, "Historical character forms".

@@ -68,6 +68,7 @@
 	import EntryInflection from './EntryInflection.svelte';
 	import WordFacts from './WordFacts.svelte';
 	import EntryRelated from './EntryRelated.svelte';
+	import EntryFamilies from './EntryFamilies.svelte';
 	import KoreanFacts from './KoreanFacts.svelte';
 	import KoreanSections from './KoreanSections.svelte';
 	import EntryGrammar from './EntryGrammar.svelte';
@@ -531,6 +532,7 @@
 							hant={chineseScript(session.workspaces.current?.language ?? entry.language) === 'Hant'}
 						/>{/key}
 					{#if related.length > 0}<EntryRelated words={related} language={entry.language} />{/if}
+					{#key entry.id}<EntryFamilies entryId={entry.id} language={entry.language} />{/key}
 					{#if grammarOn && entry.grammar && entry.grammar.length > 0}<EntryGrammar
 							lessons={entry.grammar}
 							language={entry.language}
