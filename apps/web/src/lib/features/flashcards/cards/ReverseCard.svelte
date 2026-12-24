@@ -63,7 +63,7 @@
 	);
 	const front = $derived(buildReverseFront(entry, item.card?.reading, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, item.card?.reading, prefs).back);
-	const accepted = $derived(acceptedReverseAnswers(entry));
+	const accepted = $derived(acceptedReverseAnswers(entry, item.card?.reading));
 	// Show IPA on cards (#745): a Portuguese word's IPA shows with the answer unless the workspace says never.
 	const ipa = useIpaCards();
 	const answerReadings = $derived(ipa.on(faces.readings, entry.language, 'back'));

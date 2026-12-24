@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## A course word pins its reading; a German noun's article per meaning (contract 297)
+
+- **`courses/fill.json`, `GET /api/courses/{id}`**: a unit word gains an optional `pin`, the reading a `form|reading`
+  word names (as the entry writes it). A client pins the word's card to it and glosses the word in lessons with that
+  reading's first meaning. A German article line (`Gehalt|das Gehalt, die Gehälter`) also matches the entry's one
+  article line with that plural. New fill case.
+- **`aids/README.md`, "Gender colours"**: a German noun with several article lines (one per noun entry, each sense
+  tagged with its line) has the genders of all of them, or of the card's pinned line alone; a reverse card accepts
+  the articles the same way; the popup names each meaning's line.
+
 ## A whole word before a substring in a meaning search (contract 296)
 
 - **`offline/search.json`**, `GET /api/search`: among the words a meaning search finds by plain meanings, one whose

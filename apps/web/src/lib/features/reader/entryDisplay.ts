@@ -5,6 +5,7 @@ import { shortScheme } from '#lib/entry/badgeText.ts';
 import { parseSenseRich, richGlossesFor, type RichInfo, type RichNode } from '#lib/entry/richGloss.ts';
 import { formatNumber } from '#lib/i18n/format.ts';
 import type { LookupResult } from '#lib/api/types.ts';
+import { articleLines } from '#lib/aids/genders.ts';
 import { formatReading } from '#lib/languages/format.ts';
 import { hasInWordReadings, isBracketReading, profileOf, soundsAsWritten } from '#lib/languages/profiles.ts';
 import { stressedSpellings, stressedVowels } from '#lib/languages/stress.ts';
@@ -146,6 +147,25 @@ export interface PopupSense extends Sense {
 	scopeKey: ReturnType<typeof scopeLabelKey>;
 	/** On the first unit of a corrected sense: its label (#381); null otherwise. */
 	correctedKey: 'entry.corrections.server' | 'entry.corrections.correctedGroup' | null;
+	/** The article line of the sense's noun entry when the word has several (Gehalt: der Gehalt, die Gehalte for the
+	 * content, das Gehalt, die Gehälter for the salary); null otherwise. */
+	article: string | null;
+}
+
+/** senseArticle: the article line a sense is tagged with (`reading:das Gehalt, die Gehälter`) among `lines`, or null. */
+function senseArticle(tags: readonly string[], lines: readonly string[]): string | null {
+	if (lines.length < 2) return null;
+	for (const t of tags) {
+		const v = t.startsWith(TAG_READING) ? t.slice(TAG_READING.length).trim() : '';
+		if (lines.includes(v)) return v;
+	}
+	return null;
+}
+
+/** articleShown: whether a sense starts with its article line: it has one and the sense before it another. */
+export function articleShown(shown: readonly PopupSense[], index: number): boolean {
+	const sense = shown[index];
+	return sense !== undefined && sense.article !== null && (index === 0 || shown[index - 1].article !== sense.article);
 }
 
 function correctedKeyOf(corrected: Sense['corrected']): PopupSense['correctedKey'] {
@@ -158,6 +178,7 @@ function correctedKeyOf(corrected: Sense['corrected']): PopupSense['correctedKey
  * (the person's, #503; a short meaning sits where its dictionary is), vulgar and derogatory units last (slang keeps its place, #789).
  */
 export function shownSenses(r: LookupResult): PopupSense[] {
+	const lines = articleLines(r.readings);
 	return unitsOf(r.senses).map((u, i, all) => {
 		const dictionaryStart = i === 0 || all[i - 1].of.dictionaryId !== u.of.dictionaryId;
 		return {
@@ -170,7 +191,8 @@ export function shownSenses(r: LookupResult): PopupSense[] {
 			info: u.firstOfSense ? parseSenseRich(u.of.rich).info : [],
 			dictionaryStart,
 			scopeKey: dictionaryStart ? scopeLabelKey(u.of.scope) : null,
-			correctedKey: u.firstOfSense ? correctedKeyOf(u.of.corrected) : null
+			correctedKey: u.firstOfSense ? correctedKeyOf(u.of.corrected) : null,
+			article: senseArticle(u.of.tags, lines)
 		};
 	});
 }

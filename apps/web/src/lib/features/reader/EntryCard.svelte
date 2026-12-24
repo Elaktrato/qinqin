@@ -1,5 +1,6 @@
 <script lang="ts">
 	import GenderWord from '#lib/aids/GenderWord.svelte';
+	import ToneText from '#lib/aids/ToneText.svelte';
 	import { genderOf } from '#lib/aids/genders.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { languageName } from '#lib/i18n/format.ts';
@@ -33,7 +34,8 @@
 		readingLine,
 		rubyReading,
 		senseChips,
-		shownSenses
+		shownSenses,
+		articleShown
 	} from './entryDisplay';
 	import { SENSES_VISIBLE, visibleCount } from './showMore';
 	import { foldedMark, markLabel, senseGlossLanguage } from '#lib/entry/entrySenses.ts';
@@ -228,6 +230,10 @@
 				<li>
 					<!-- Once senses of several dictionaries show, each dictionary's first one names it (#503). -->
 					{#if dictionaryLabelShown(shown, i)}<span class="pos dictionary">{sense.dictionaryName}</span>{/if}
+					<!-- A noun whose meanings differ in gender or plural names each meaning's article line (Gehalt). -->
+					{#if articleShown(shown, i) && sense.article}<span class="article" lang={textLang}>
+							<ToneText type="article" value={sense.article} />
+						</span>{/if}
 					{#if sense.scopeKey}<span class="pos scope">{t(sense.scopeKey)}</span>{/if}
 					{#if sense.correctedKey}<span class="pos corrected">{t(sense.correctedKey)}</span>{/if}
 					{#if sense.mark}<span class="pos mark">{markLabel(sense.mark)}</span>{/if}
@@ -360,6 +366,11 @@
 		font-size: var(--font-size-m);
 	}
 
+	/* A meaning's own article line, set apart from the chips: it is part of the word, not a tag. */
+	.article {
+		margin-inline-end: var(--space-2);
+		font-weight: 600;
+	}
 	.pos {
 		margin-inline-end: var(--space-1);
 		color: var(--readable-muted);

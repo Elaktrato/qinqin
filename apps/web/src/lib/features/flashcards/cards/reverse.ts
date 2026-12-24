@@ -49,17 +49,20 @@ export function buildReverseFront(entry: Entry, pinned?: string, dicts?: CardDic
 /**
  * The accepted typed answers (answerKey in the entry's language: in German ae oe ue ss for ä ö ü ß, in Russian no
  * stress marks and е for ё): written, forms and variants; in a language whose gender aid is the article (German) a
- * noun also with its article (`das Haus`), so the gender can be typed, and only the right article is accepted.
+ * noun also with its article (`das Haus`), so the gender can be typed, and only the right article is accepted: of the
+ * card's pinned article line when it has one (`pinned`, Gehalt the salary: das), else of each of the noun's lines.
  */
 export function acceptedReverseAnswers(
-	entry: Pick<Entry, 'written' | 'forms' | 'variants'> & Partial<Pick<Entry, 'language' | 'readings'>>
+	entry: Pick<Entry, 'written' | 'forms' | 'variants'> & Partial<Pick<Entry, 'language' | 'readings'>>,
+	pinned?: string
 ): Set<string> {
 	const written = [
 		entry.written,
 		...(entry.forms ?? []).map((f) => f.text),
 		...(entry.variants ?? []).map((v) => v.written)
 	];
-	const articles = profileOf(entry.language ?? '').genderAid === 'article' ? nounArticles(entry.readings ?? []) : [];
+	const articles =
+		profileOf(entry.language ?? '').genderAid === 'article' ? nounArticles(entry.readings ?? [], pinned) : [];
 	const all = [...written, ...articles.flatMap((article) => written.map((w) => `${article} ${w}`))]
 		.map((text) => answerKey(text, entry.language))
 		.filter((text) => text !== '');

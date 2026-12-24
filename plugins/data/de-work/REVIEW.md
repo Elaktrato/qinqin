@@ -87,7 +87,8 @@ say so. The owner reviews and corrects it later, in use. Licence: CC BY-SA 4.0 (
   to make room; no unit goes over 20, so they stay.
 - "U trenutku pisanja" for "U vrijeme pisanja": both are correct Croatian; kept.
 - *Gehalt* on the list (teacher 2): the dictionary has only *der Gehalt, die Gehalte*; a meaning can fix the gloss
-  but not the article and plural, and teacher 1 asked never to show "der Gehalt" with "salary". Left for the owner.
+  but not the article and plural, and teacher 1 asked never to show "der Gehalt" with "salary". Left for the owner;
+  done since (see "Dictionary data").
 - *Kirchensteuer* went to wk-register (where it is now explained), not wk-contract; *Miete* to wk-money, where the
   bare word is used, not wk-flat (each word once in the course).
 - The email example "Sehr geehrte Frau Weber, vielen Dank …" stays on one line (an example is a single line); the
@@ -142,10 +143,12 @@ Added by the review:
 
 ## Left for the owner
 
-- **Dictionary data.** *Gehalt* has only the entry *der Gehalt, die Gehalte* (the "content" sense); salary is *das
-  Gehalt, die Gehälter*. *Bruttogehalt* and *Nettogehalt* have the plural *-gehalter*. *Bank* has only the bench
-  (*die Bänke*). Fix the entries; then list *Gehalt* in wk-contract (with a meaning if the salary sense is not
-  first). Not in the dictionary, so used only in lines and notes: *Probezeit*, *Gehaltsabrechnung*, *Steuerklasse*,
+- **Dictionary data.** Fixed: each meaning now carries its own noun entry's article and plural, so *Gehalt* the salary
+  is *das Gehalt, die Gehälter* and *Bank* the bank *die Bank, die Banken*. Both are listed now, pinned to that line
+  with a meaning (`Gehalt|das Gehalt, die Gehälter` in wk-contract, `Bank|die Bank, die Banken` in wk-money), so
+  their cards show only that line, its article and its meanings. Still open: *Bruttogehalt* and *Nettogehalt* have the
+  plural *-gehalter* in English Wiktionary itself.
+  Not in the dictionary, so used only in lines and notes: *Probezeit*, *Gehaltsabrechnung*, *Steuerklasse*,
   *Arbeitszeugnis*, *Abwesenheitsnotiz*, *Krankengeld*, *Krankschreibung*, *Gesundheitskarte*,
   *Meldebescheinigung*, *Steuer-ID*, *Steuernummer*, *Wohnungsgeberbestätigung*, *Wohnungsanzeige*,
   *Rundfunkbeitrag*, *Elterngeld*, *Familienkasse*, *IBAN*, *Urlaubsantrag*, *Überstunden* (the singular is listed),

@@ -420,3 +420,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   readers (Chinese and Japanese); level badges keep a long note in parentheses ("OpenRussian levels (not official ТРКИ
   levels)"); Setup lists the server's languages by name and opens another device on the language picked; and the
   skip link no longer leaves a grey smudge in the top-left corner.
+- A German noun whose meanings differ in gender shows them apart: the reader popup names each meaning's article and
+  plural (*der Gehalt, die Gehalte* · *das Gehalt, die Gehälter*), a card accepts either article and is not coloured
+  by one, and a course word that names its article line (Gehalt the salary) gets a card with only that line, its
+  meanings and its article. Before, the first entry's article stood for all of them.

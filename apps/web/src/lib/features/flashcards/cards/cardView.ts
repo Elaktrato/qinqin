@@ -18,6 +18,7 @@ import {
 	type GlossView
 } from '#lib/workspace/dictionaryPrefs.ts';
 import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
+import { articleLines } from '#lib/aids/genders.ts';
 import { isInWordReading, soundsAsWritten } from '#lib/languages/profiles.ts';
 import { wordStress } from '#lib/languages/stress.ts';
 import { storedWritten } from '#lib/languages/hanScript.ts';
@@ -232,8 +233,11 @@ export function buildVocabFaces(
 	void language;
 
 	// A Korean pronunciation that sounds as written (나무 [나무]) is shown on no card (plan ruling 8.4).
+	// A card pinned to one of a German noun's article lines (Gehalt the salary) shows that line alone.
+	const lines = articleLines(entry.readings, pinned);
 	const readings = entry.readings
 		.filter((r) => !isInWordReading(r.type) && !soundsAsWritten(r, entry.written))
+		.filter((r) => r.type !== 'article' || lines.includes(r.value.trim()))
 		.map(({ type, value }): VocabReading => ({ type, value }));
 	const stressed = wordStress(entry.written, entry.readings);
 	if (entry.kind === 'character') {
