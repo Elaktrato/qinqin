@@ -30,9 +30,8 @@ import (
 	"qinqin/tools/internal/packkit"
 )
 
-const usage = `usage:
-  go run ./tools/familypacks build --extract <kaikki.org extract of English Wiktionary> --language <code> --version YYYY-MM-DD --out <dir>
-`
+const usage = "usage: go run ./tools/familypacks build --extract <kaikki.org extract of English Wiktionary> " +
+	"--language <code> --version YYYY-MM-DD --out <dir>"
 
 func main() {
 	if err := run(os.Args[1:], os.Stdout); err != nil {

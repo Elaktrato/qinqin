@@ -169,6 +169,19 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **AI examples**: when a word has fewer than three example sentences, the entry offers [**Generate examples**](#ai-examples) written by your own AI provider.
 - **Audio**: where an audio pack covers a word, a play button appears. Clips are credited on the Sources page.
 
+### Word family
+
+For German, Russian, Spanish and Portuguese words the entry page shows the word's **family**: the words made from the
+same root, so one word helps you learn several (*Fahrer* shows *fahren*, *Fahrt*, *Abfahrt*, *Fahrzeug*...;
+*учительница* shows *учить*, *учитель*, *учёный*...). Each family names its root ("From fahren", a link) and lists its
+most frequent words that the dictionary has, eight at first and up to 24 behind **Show n more**, each with its first
+meaning and a link to its page, with the family's size ("324 words in this family") and the credit of its data. A
+compound has a family for each part (*Kindergarten*: *Kind* and *Garten*). Words whose only meanings are rude are left
+out. The families come from English Wiktionary's etymologies and "Derived terms" lists (the word family packs,
+[Data and licences](Data-and-licences#word-families-wiktionary)); they were joined by a program and can contain a
+surprise (*Zeitung* sits in the family of *Zeit*, which is right, if not obvious). The section needs a connection and a
+signed-in account, and shows nothing when the server has no word family pack for the language.
+
 ## AI examples
 
 A word with fewer than three example sentences (or with AI examples waiting for you) shows **AI examples** under its examples. Pick **Your level** (Beginner, Elementary, Intermediate or Advanced; it starts at the level you used last) and press **Generate examples**: your AI provider writes up to five sentences at that level, each with a reading (pinyin or kana) and an English translation. It uses the key and provider you set in [Settings → AI](Journal-and-AI#setting-up-a-provider), with the journal's limits (30 calls an hour, one at a time); without a key the panel links to Settings → AI. Only the word, its meanings and the examples it already has (sentences you saved yourself among them) are sent.

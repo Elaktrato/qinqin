@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Word families (contract 300)
+
+- **New `docs/contracts/families/`**: the `families` pack type (format `families-tsv`: `families.tsv` or
+  `families.tsv.gz`, one link "word, a word it is made from" per line; `pack.json`), how a word's families are found
+  (`lookup.json`: up the links to the roots, down to every member, each once at its least depth, at most 3 families,
+  the largest first) and `GET /api/entries/{id}/families` (`answer.json`: per family its root, up to 24 words a
+  dictionary has, ranked by the installed frequency packs, the entry itself and rude-only words left out, the total
+  and the source; a client's lenient decode). `GET /api/family-packs` lists the packs' credits (public).
+- **`packages/pack-types.json`**: the `families` row (registry `family_packs`, one language, uploadable, no package).
+
 ## Corrections of a non-share-alike dictionary are CC BY-SA 4.0 (contract 299)
 
 - **`docs/contracts/corrections/rules.json`** `license`: a correction of a dictionary that is not share-alike (CC BY,

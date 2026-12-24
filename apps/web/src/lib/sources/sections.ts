@@ -6,6 +6,7 @@ import type { SentencePack } from '#lib/api/packs.ts';
 import type { ThemePack } from '#lib/api/themes.ts';
 import type { ComponentPack, LemmaPack, StrokePack } from '#lib/api/types.ts';
 import type { GlyphFormPack, OriginPack } from '#lib/api/origins.ts';
+import type { FamilyPack } from '#lib/api/families.ts';
 import type { PitchPack } from '#lib/api/pitch.ts';
 import type { FontList } from '#lib/api/fonts.ts';
 import type { SpeechStatus } from '#lib/api/speech.ts';
@@ -87,6 +88,27 @@ export function lemmaSection(list: LemmaPack[], error: string): { show: boolean;
 export function pitchSection(list: PitchPack[], error: string): { show: boolean; table: PackTable } {
 	const table = packTable(
 		'pitch',
+		list.map((p, i) => ({
+			id: i,
+			name: p.name,
+			language: p.language,
+			version: p.version,
+			license: p.license,
+			attribution: p.attribution,
+			notice: p.notice
+		}))
+	);
+	return { show: error !== '' || list.length > 0, table };
+}
+
+/**
+ * familiesSection is the Sources page's "Word families" block (docs/contracts/families/): the table of GET
+ * /api/family-packs with each pack's notice. It shows only while a pack is installed, or on a load error (so the retry
+ * is reachable).
+ */
+export function familiesSection(list: FamilyPack[], error: string): { show: boolean; table: PackTable } {
+	const table = packTable(
+		'families',
 		list.map((p, i) => ({
 			id: i,
 			name: p.name,
