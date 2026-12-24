@@ -10,8 +10,8 @@ import (
 	"qinqin/tools/internal/packkit"
 )
 
-// The entry attr variety (English plan §2, owner 2026-12-24: British English is taught): a word or spelling of the
-// United States only. No value: British, or common to both.
+// The entry attr variety (English plan §2, owner 2026-12-24: British English is taught): an American spelling, or a
+// word of North America only (the United States, Canada). No value: British, or common to both.
 const varietyUS = "US"
 
 // Limits: a meaning line's key, the senses of a line, a gloss (the importers').
@@ -96,6 +96,18 @@ var (
 		"Estuary-English", "Standard-Southern-British"}
 )
 
+// offStandard are the tags of a pronunciation or spelling that is no standard British or American English: a dialect,
+// a regional accent, a non-standard or slang form.
+var offStandard = []string{"dialectal", "nonstandard", "slang", "Northumbria", "Geordie", "Cockney", "Scotland", "Scottish",
+	"Northern-England", "Northern-Ireland", "Ireland", "Irish", "Wales", "Welsh", "Australia", "New-Zealand", "South-Africa",
+	"India", "Canada", "Southern-US", "New-York", "Yorkshire", "Lancashire", "Estuary-English", "West-Country",
+	"Multicultural-London-English", "Scouse", "Northern", "Appalachia", "African-American-Vernacular"}
+
+// dialectTags are the tags of a spelling of a dialect or of a form no standard English writes; the other countries
+// (Canada, Ireland...) are no such tag for a spelling: Commonwealth spellings name them.
+var dialectTags = []string{"dialectal", "nonstandard", "slang", "Northumbria", "Geordie", "Cockney", "Scotland", "Scottish",
+	"Northern-England", "Yorkshire", "Lancashire", "West-Country", "Scouse", "Northern"}
+
 func hasAny(tags, want []string) bool {
 	return slices.ContainsFunc(tags, func(t string) bool { return slices.Contains(want, t) })
 }
@@ -120,6 +132,7 @@ var (
 type spelling struct {
 	target, sense   string
 	british, shared bool
+	alt             bool // Wiktionary's "Alternative spelling/form of": the page keeps its own IPA
 }
 
 // spellingSense reads one sense as a British or American spelling of a headword: "Commonwealth standard spelling of
@@ -144,8 +157,13 @@ func spellingSense(s kSense) (sp spelling, ok bool) {
 		sp = spelling{target: strings.TrimSpace(m[2]), sense: strings.TrimSpace(m[3] + m[4]), british: b, shared: slices.Contains(words, "Non-Oxford")}
 	} else if len(s.AltOf) > 0 && slices.Contains(s.Tags, "alt-of") && (strings.HasPrefix(g, "Alternative spelling of ") || strings.HasPrefix(g, "Alternative form of ")) {
 		b, u := hasAny(s.Tags, []string{"UK", "British"}), hasAny(s.Tags, []string{"US"})
-		if b == u {
+		// A dialect, old or slang form (strang for strong, licenced) is no British spelling.
+		if b == u || dated(s.Tags) || hasAny(s.Tags, dialectTags) {
 			return spelling{}, false
+		}
+		sp.alt = true
+		if m != nil {
+			sp.sense = strings.TrimSpace(m[3] + m[4])
 		}
 		// "Alternative spelling" says both spellings are used there (kerb, curb): the headword keeps its meanings.
 		sp.british, sp.shared = b, true
@@ -222,8 +240,10 @@ func pickIPA(sounds []kSound) (rp, us string) {
 		switch {
 		case british && slices.Contains(s.Tags, "Received-Pronunciation"), !british && slices.Contains(s.Tags, "General-American"):
 			return 4
-		case hasAny(s.Tags, main):
+		case hasAny(s.Tags, main) && !hasAny(s.Tags, offStandard):
 			return 3
+		case hasAny(s.Tags, offStandard):
+			return 0
 		case british && len(s.Tags) == 0 && !strings.ContainsAny(s.IPA, "ɚɝ"), // ɚ, ɝ: an American line untagged
 			!british && len(s.Tags) == 0 && strings.ContainsAny(s.IPA, "ɚɝ"):
 			return 2
@@ -274,7 +294,7 @@ func (lx *lexicon) addExtra(a altPage) {
 // respelling (/di-ˈbär-mənt/), whose letters with diacritics IPA does not use.
 func wholeIPA(ipa string) bool {
 	t := strings.Trim(ipa, "/[]")
-	return !strings.HasPrefix(t, "-") && !strings.HasSuffix(t, "-") && !strings.Contains(t, " -") && !strings.ContainsAny(t, "äôēīāōūᵊ")
+	return !strings.Contains(t, "-") && !strings.ContainsAny(t, "ôēīāōūᵊ")
 }
 
 // add reads one English Wiktionary page: a form page, a spelling page or (when keep says so) an entry.
@@ -400,7 +420,11 @@ func (lx *lexicon) finish() {
 			if a.sense != "" {
 				senses, trs = senseOf(o, a.sense)
 			}
-			l := &lemma{word: a.word, pos: a.pos, ipa: cmp.Or(a.ipa, target.ipa), ipaUS: cmp.Or(a.ipaUS, target.ipaUS),
+			ipa, ipaUS := a.ipa, a.ipaUS
+			if !a.alt && ipa == "" && ipaUS == "" {
+				ipa, ipaUS = target.ipa, target.ipaUS // colour sounds like color
+			}
+			l := &lemma{word: a.word, pos: a.pos, ipa: ipa, ipaUS: ipaUS,
 				senses: append(britishSenses(senses), a.extra...), translations: slices.Clone(trs), forms: a.forms, fromBritish: true}
 			lx.byKey[wpKey(a.word, a.pos)] = l
 			lx.lemmas = append(lx.lemmas, l)
@@ -432,7 +456,11 @@ func (lx *lexicon) finish() {
 		line := enSense{gloss: "US spelling of " + a.target + "."}
 		if l, ok := lx.byKey[wpKey(a.word, a.pos)]; ok {
 			// tire: the page of another etymology ("a tier") is the entry; the spelling line goes first.
-			if l.spelling == "" {
+			switch {
+			case a.sense != "":
+				// luster: "Alternative form of lustrum: a five-year period" is one sense beside the entry's own.
+				l.senses = append(append(l.senses, enSense{gloss: "US spelling of " + a.target + " (" + a.sense + ")."}), a.extra...)
+			case l.spelling == "":
 				l.senses = append(append([]enSense{line}, l.senses...), a.extra...)
 				l.spelling, l.joined = a.target, true
 				lx.st.spellingJoined++
@@ -519,8 +547,6 @@ func (lx *lexicon) finish() {
 	lx.resolvePages()
 }
 
-// usOnly: every sense is labelled for North America and none for Britain (sidewalk, apartment's "flat" sense alone is
-// not enough: the word has others).
 // britishSenses are a US headword's senses for its British spelling: the labels that only say where the US spelling
 // is used ("(Canada, US) The point in the interior of a circle...") are dropped from the text and the tags.
 func britishSenses(ss []enSense) []enSense {
@@ -597,6 +623,8 @@ func senseOf(o meanings, sense string) ([]enSense, []kTranslation) {
 	return ss, ts
 }
 
+// usOnly: every sense is labelled for North America and none for Britain (sidewalk, apartment's "flat" sense alone is
+// not enough: the word has others).
 func usOnly(ss []enSense) bool {
 	for _, s := range ss {
 		if !hasAny(s.tags, usTags) || hasAny(s.tags, ukTags) {

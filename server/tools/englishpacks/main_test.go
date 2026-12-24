@@ -228,6 +228,8 @@ func TestPickIPA(t *testing.T) {
 		{"regional only and Standard Southern British skipped", []kSound{s("/sawˈθɪjst/", "British", "Southern", "Standard"), s("/lʉk/", "Scotland")}, "", ""},
 		{"RP also tagged Standard Southern British", []kSound{s("/ˌsʌʊθ.ˈɪjst/", "British", "Southern", "Standard"), s("/bəˈnɑːnə/", "British", "Received-Pronunciation", "Southern", "Standard"), s("/bəˈnænə/", "General-American")}, "/bəˈnɑːnə/", "/bəˈnænə/"},
 		{"an untagged American line is no British reading", []kSound{s("/ˈbɹiːdɚ/")}, "", "/ˈbɹiːdɚ/"},
+		{"dialect and regional lines are never picked", []kSound{s("/sɪn/", "UK", "dialectal"), s("/ˈuːt/", "Northumbria", "UK"), s("/siːn/"), s("/dɹiːn/", "US", "dialectal")}, "/siːn/", ""},
+		{"ä is IPA", []kSound{s("/ˈäʊ̯t/", "Received-Pronunciation")}, "/ˈäʊ̯t/", ""},
 		{"UK and US line is both", []kSound{s("/ˈɛv.ɪ.dəns/", "UK", "US"), s("[ˈɛv.ɪ.ɾɪns]", "US")}, "/ˈɛv.ɪ.dəns/", ""},
 	} {
 		rp, us := pickIPA(c.sounds)
@@ -256,6 +258,11 @@ func TestSpellingSense(t *testing.T) {
 		{alt, "center", true, true},
 		{g("Alternative spelling of judgement."), "", false, false},
 		{g("UK standard form of pajamas."), "pajamas", true, true},
+		{func() kSense {
+			k := g("Alternative form of strong.", "UK", "Northern-England", "dialectal", "alt-of")
+			k.AltOf = []kLink{{Word: "strong"}}
+			return k
+		}(), "", false, false},
 		{g("UK and US spelling of whatever."), "", false, false},
 		{g("To move from one place to another."), "", false, false},
 	} {
