@@ -119,6 +119,16 @@ describe('HealthAdmin', () => {
 		expect(first?.aborted).toBe(true);
 	});
 
+	it('checks again after a repair that fails, and keeps its error', async () => {
+		vi.mocked(api.getHealth).mockResolvedValue(answer);
+		vi.mocked(api.runRepair).mockRejectedValue(new Error('busy'));
+		render(HealthAdmin, { context: testContext().context });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Rebuild download packages' }));
+		await vi.waitFor(() => expect(api.getHealth).toHaveBeenCalledTimes(4));
+		expect(await screen.findByRole('alert')).toBeTruthy();
+		await vi.waitFor(() => expect(screen.getByRole('button', { name: 'Check again' })).toBeTruthy());
+	});
+
 	it('says when the checks cannot run', async () => {
 		vi.mocked(api.getHealth).mockRejectedValue(new Error('offline'));
 		render(HealthAdmin, { context: testContext().context });

@@ -55,18 +55,20 @@
 		busy = true;
 		notice = '';
 		// The slow checks of a load still running hold a read on the database, which a checkpoint would wait for
-		// until it gives up: end them first (load() checks again after the repair).
+		// until it gives up: end them first (load() checks again after the repair, whether it worked or not).
 		runs++;
 		stop?.abort();
+		let failed = '';
 		try {
 			const r = await runRepair(name);
 			notice = r.running ? t('admin.health.repairStarted') : t('admin.health.repairDone');
-			await load();
 		} catch (err) {
-			error = errorText(err, t('admin.health.actionError'));
-		} finally {
-			busy = false;
+			failed = errorText(err, t('admin.health.actionError'));
 		}
+		// Check again either way: the cancelled load's checks are run anew.
+		await load();
+		if (failed) error = failed;
+		busy = false;
 	}
 
 	/** One repair button per repair, on its first finding. */
