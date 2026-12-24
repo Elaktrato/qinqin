@@ -260,7 +260,7 @@
 	"practice.exam.run.none": "请从模拟考试页面开始一场。",
 	"practice.exam.run.noneTitle": "没有进行中的考试",
 	"practice.exam.run.openLine": "未答 {open} · 已标记 {flagged}",
-	"practice.exam.run.place": "第{n}部分",
+	"practice.exam.run.place": "第{n}个位置",
 	"practice.exam.run.progress": "已答 {answered} / {total}",
 	"practice.exam.run.question": "第 {n} 题",
 	"practice.exam.run.starBlank": "星号空格",

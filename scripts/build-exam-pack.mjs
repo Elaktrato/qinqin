@@ -474,7 +474,7 @@ export function buildExam(dir, grammarLessons = null) {
 				ids.add(id);
 			}
 			for (const q of qs) {
-				const key = `${type}\u0000${(q.stem ?? '').trim()}\u0000${(item.passage?.texts ?? []).map((t) => t.text).join('\u0000')}`;
+				const key = `${type}\u0000${(q.stem ?? '').trim()}\u0000${(item.passage?.texts ?? []).map((t) => t.text).join('\u0000')}\u0000${(item.bank ?? []).join('\u0000')}`;
 				if (q.stem && stems.has(key)) warnings.push(`${q.id}: the same stem as ${stems.get(key)}`);
 				else stems.set(key, q.id);
 			}

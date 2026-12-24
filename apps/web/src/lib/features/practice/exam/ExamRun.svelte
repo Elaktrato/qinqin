@@ -228,7 +228,7 @@
 								/>
 							</div>
 						{/if}
-						{#if q.stem}
+						{#if q.stem.trim()}
 							<ExamStem text={q.stem} {lang} size={hasText ? 'm' : 'l'} />
 						{:else if screen.item.type === 'paragraph-order'}
 							<p class="place">{t('practice.exam.run.place', { n: i + 1 })}</p>
