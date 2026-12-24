@@ -14,6 +14,13 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`courses/fill.json`, `GET /api/courses/{id}`**: a unit word gains an optional `meaning` (a title), the meaning the
   course names for it; a client shows it, in the interface language or English, instead of the entry's first sense.
 
+## A session event keeps no workspace from Setup's delete (contract 294)
+
+- **`DELETE /api/workspaces/{id}?ifEmpty=1`** (contract 275; `auth/errors.json` `not_empty`): a `session` study event,
+  which the web app records on the active workspace when it opens, no longer counts as something the workspace holds.
+  A workspace whose only rows are session events is deleted (204, its events with it) instead of answering 409
+  `not_empty`, so Setup removes the default workspace the app opened in before the learner picked another language.
+
 ## Graded stories in chapters (contract 293)
 
 - **`graded/format.json`**: a graded text may be a story in chapters: `chapters` (2–12 `{title, paragraphs,

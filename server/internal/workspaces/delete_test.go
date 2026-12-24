@@ -376,4 +376,16 @@ func TestDeleteIfEmptyKeepsEveryLearnerTable(t *testing.T) {
 	if _, err := workspaces.DeleteIfEmpty(ctx, db, bob, empty); err != nil {
 		t.Fatalf("empty workspace: %v", err)
 	}
+	// The app opened in a workspace (a "session" event) is not work in it: it goes, its events with it.
+	opened := dbtest.Workspace(t, db, bob, "ko")
+	if _, err := db.Exec(`INSERT INTO study_events (id, user_id, workspace_id, device, ts, type, payload, updated_at) VALUES ('opened', ?, ?, 'web', 't', 'session', 'null', 't')`, bob, opened); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := workspaces.DeleteIfEmpty(ctx, db, bob, opened); err != nil {
+		t.Fatalf("workspace with only a session event: %v", err)
+	}
+	var left int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM study_events WHERE workspace_id = ?`, opened).Scan(&left); err != nil || left != 0 {
+		t.Errorf("%d study events of the deleted workspace left (err=%v)", left, err)
+	}
 }
