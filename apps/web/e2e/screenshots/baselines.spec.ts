@@ -23,6 +23,8 @@ interface Screen {
 	workspace?: 'zh' | 'ja';
 	/** Parts that change from run to run and are left out of the comparison. */
 	mask?: (page: Page) => Locator[];
+	/** Runs before the page opens, e.g. to hold an answer that moves from run to run to one value. */
+	before?: (page: Page) => Promise<void>;
 }
 
 /** The core screens: the main routes of the five places and Settings. */
@@ -50,7 +52,15 @@ const SCREENS: Screen[] = [
 		path: async () => '/settings?tab=admin',
 		admin: true,
 		// The database's size on disk moves with the run's writes.
-		mask: (page) => [page.getByRole('region', { name: msg('admin.home.totals') })]
+		mask: (page) => [page.getByRole('region', { name: msg('admin.home.totals') })],
+		// A mask hides the storage total but not its size: it is "–" until the server's first storage report and then
+		// a size such as "2.3 MB", which wraps in its phone tile and makes the totals taller. Which one a run sees
+		// depends on when that report comes, so the answer is held at "no report yet".
+		before: (page) =>
+			page.route('**/api/admin/dashboard?*', async (route) => {
+				const response = await route.fetch();
+				await route.fulfill({ response, json: { ...(await response.json()), storage: null } });
+			})
 	}
 ];
 
@@ -76,6 +86,7 @@ async function shoot(page: Page, learner: Learner, admin: Api, t: Theme, screen:
 	}
 	await page.clock.setSystemTime(NOW);
 	await seedRandom(page, SEED);
+	await screen.before?.(page);
 	await page.goto(await screen.path(learner));
 	await capture(page, t, screen.name, width, screen.mask?.(page));
 }
