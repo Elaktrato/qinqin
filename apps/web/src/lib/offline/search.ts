@@ -345,13 +345,15 @@ function glossRanked(
 /** How well a gloss fits the query (glossFit), best first, as the server's lexicon.glossFit. */
 const FIT_WHOLE = 0;
 const FIT_LABELLED = 1;
-const FIT_PARTIAL = 2;
+const FIT_WORD = 2;
+const FIT_PARTIAL = 3;
 
 /**
  * glossFit: whether one of a gloss's meanings, the parts between commas and semicolons, is the query (lowercased),
- * with or without a leading label in brackets. A whole meaning ranks before a labelled one before a mere substring
- * (hola, "hello, hi, hey", before ese, "(Mexico, informal) hello", before sí, "hello? (used when answering a phone
- * call)"; #207).
+ * with or without a leading label in brackets, else whether the gloss holds the query as whole words. A whole meaning
+ * ranks before a labelled one before whole words before a mere substring (hola, "hello, hi, hey", before ese,
+ * "(Mexico, informal) hello", before sí, "hello? (used when answering a phone call)"; #207; for "eat", 먹다 before
+ * 외식하다 "eat out" before 가열하다 "heat"; #209).
  */
 export function glossFit(gloss: string, lower: string): number {
 	let g = gloss.trim().toLowerCase();
@@ -361,7 +363,21 @@ export function glossFit(gloss: string, lower: string): number {
 		g = g.slice(label[0].length);
 		fit = FIT_LABELLED;
 	}
-	return g.split(/[,;]/).some((part) => part.trim() === lower.trim()) ? fit : FIT_PARTIAL;
+	const want = lower.trim();
+	if (g.split(/[,;]/).some((part) => part.trim() === want)) return fit;
+	return holdsWord(g, want) ? FIT_WORD : FIT_PARTIAL;
+}
+
+const WORD_END = /[\p{L}\p{N}]$/u;
+const WORD_START = /^[\p{L}\p{N}]/u;
+
+/** holdsWord: whether g holds want with no letter or digit right before or after it. */
+function holdsWord(g: string, want: string): boolean {
+	if (want === '') return false;
+	for (let i = g.indexOf(want); i >= 0; i = g.indexOf(want, i + 1)) {
+		if (!WORD_END.test(g.slice(0, i)) && !WORD_START.test(g.slice(i + want.length))) return true;
+	}
+	return false;
 }
 
 /**
