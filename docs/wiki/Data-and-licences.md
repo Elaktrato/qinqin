@@ -602,6 +602,23 @@ From those and two more sources the same tool builds:
   Intermediate, and the advanced level split into its 2,000 words most frequent in `ko-frequency` and the rest; each
   level lists its words most frequent first. Words only (no phrases, idioms, affixes, endings or grammar expressions).
 
+`ko-de-ai` (CC BY-SA 2.0 KR, `koreanpacks aipack`): German meanings for the beginner and intermediate words (krdict
+has no German, German Wiktionary almost no Korean), **written by an AI model** (Claude) for qinqin and labelled so in
+the pack's name and notice, like `de-hr-ai`; nobody has checked them one by one. `koreanpacks ai-input --krdict
+<export> --order <ko-levels> --out <dir>` writes the writers' input batches (≈ 11,100 words in JSON Lines of 400, the
+words `ko-levels` places at Beginner and Intermediate, by key): per sense of the word's `krdict-en` line, in its order,
+the English meanings, krdict's English and Korean definitions and usage note, and the Spanish meanings of the same
+krdict sense. The answers, one line per word with one German sense per input sense (`{"key", "word", "senses":
+[[...], ...]}`, an optional `note` never shipped), are committed as `server/tools/koreanpacks/ai-glosses-de.jsonl.gz`;
+`aipack` checks each against the build's `ko-words` (key and headword), leaves out glosses in Hangul, and its report
+counts the answers whose sense count differs from `krdict-en`'s. Made from krdict's text, the meanings keep its licence.
+
+```sh
+go run ./tools/koreanpacks ai-input --krdict korean-dict-nikl/krdict --order ../plugins/data/ko-levels --out /tmp/ko-de-ai-batches
+go run ./tools/koreanpacks aipack --words /tmp/ko-packs/ko-words --meanings /tmp/ko-packs/krdict-en \
+  --glosses tools/koreanpacks/ai-glosses-de.jsonl.gz --version v --out /tmp/ko-packs
+```
+
 `ko-decks` (project, `decks`, K17; committed in `plugins/data/ko-decks`, CC BY 4.0) holds eight theme decks under
 Ready-made decks: survival words and phrases, numbers and counters, family and forms of address, food and the
 restaurant, 57 irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers,
@@ -645,8 +662,8 @@ pack by `go run ./tools/koreanpacks hanja --unihan ../plugins/data/unihan/Unihan
 **Building them** (maintainers): label a pull request `korean-packs` (or run the `korean-packs` workflow by hand). It
 clones the export at the pin, downloads the Wiktionary extract, the FrequencyWords list and Tatoeba's Korean, English
 and German exports (their URL, size and SHA-256 and the licence statements read on the day go into the summary; the
-build stops when Tatoeba's downloads page does not state CC BY 2.0 FR), builds every pack above (the teacher review's
-sample `review-ko.tsv` is also in the log), and uploads the pack folders
+build stops when Tatoeba's downloads page does not state CC BY 2.0 FR), builds every pack above (`ko-de-ai` once its
+answers are committed; the teacher review's sample `review-ko.tsv` is also in the log), and uploads the pack folders
 as `korean-packs`, the reports, `gaps.tsv` and the licence texts as `korean-packs-report`, and the zips as
 `korean-packs-release`, with the lines that pin them in `plugins/data/remote-packs.tsv` in its summary. A maintainer
 uploads the zips to the data release and commits the pins.
