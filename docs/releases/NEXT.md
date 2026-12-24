@@ -372,6 +372,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   *die Bänke* the bench, *der See* the lake and *die See* the sea. Before, every meaning took the first entry's
   (Gehalt the salary showed as masculine with the plural Gehalte). This affects 541 words in the English dictionary
   and 198 in the Croatian ones; needs the new `dewiktionary-hr`, `de-hr-ai` and `enwiktionary-de-en` data.
+- Common German words (A1 to B1) show their everyday meaning first: *Messer* "knife" (not "measurer"), *weiß*
+  "white" (not "I know"), *Uhr* "clock"; in Croatian *Fuß* stopalo before noga and *Glas* čaša before staklo, and
+  standard Croatian where a meaning was Serbian or misspelt (*Kino* kino, not bioskop). 118 English and 255 Croatian
+  corrections, reviewed by agents acting as teachers, not yet by a person; needs the new `dewiktionary-hr`, `de-hr-ai`
+  and `enwiktionary-de-en` data.
 - Setup removes the workspaces of the languages you did not pick also when the app had opened in one before Setup
   (a server with Chinese and Japanese installed kept an empty Japanese workspace beside the Spanish one picked).
 - A Starter card's word shows its grammar mark beside it, as the normal card does, in the languages whose cards mark
