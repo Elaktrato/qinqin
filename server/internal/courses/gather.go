@@ -24,9 +24,10 @@ import (
 	"qinqin/internal/topics"
 )
 
-// fillFormat changes whenever the filled course gains or changes a member (contract 247: stressed texts, a grammar
-// lesson's languages; 178: Taiwan readings, a word's bopomofo).
-const fillFormat = "fill:247"
+// fillFormat changes whenever the filled course gains or changes a member (contract 284: the "listed" source and the
+// not-in-dictionary reason of specialised courses; 278: a grammar lesson's own explanation language; 247: stressed
+// texts, a grammar lesson's languages; 178: Taiwan readings, a word's bopomofo).
+const fillFormat = "fill:284"
 
 // maxEstimateWords caps the frequency rows a level estimate resolves (the last cut-off, at most this many).
 const maxEstimateWords = 20000
@@ -164,6 +165,10 @@ func gather(ctx context.Context, sqlDB *sql.DB, p Pack, c *Course) (gathered, er
 	if c.Levels != nil {
 		scheme = c.Levels.Scheme
 	}
+	listedEntries, err := resolveListed(ctx, store, c, &g.in)
+	if err != nil {
+		return gathered{}, err
+	}
 	var words levels.Words
 	if scheme != "" {
 		words, err = levels.SchemeWords(ctx, sqlDB, scheme, c.Language)
@@ -192,7 +197,7 @@ func gather(ctx context.Context, sqlDB *sql.DB, p Pack, c *Course) (gathered, er
 		}
 		g.in.Levels = li
 		if fpack != nil {
-			if g.in.Frequency, err = ranksOf(ctx, fs, *fpack, all); err != nil {
+			if g.in.Frequency, err = ranksOf(ctx, fs, *fpack, append(all, listedEntries...)); err != nil {
 				return gathered{}, err
 			}
 		}
@@ -222,7 +227,20 @@ func gather(ctx context.Context, sqlDB *sql.DB, p Pack, c *Course) (gathered, er
 				fi.Rows = append(fi.Rows, RankedWord{ListWord: w, Rank: t.Rank})
 			}
 		}
+		if len(listedEntries) > 0 {
+			// The listed words' ranks too, as the other cases give them.
+			listed, err := ranksOf(ctx, fs, *fpack, listedEntries)
+			if err != nil {
+				return gathered{}, err
+			}
+			fi.Rows = append(fi.Rows, listed.Rows...)
+		}
 		g.in.Frequency = fi
+	case fpack != nil && len(listedEntries) > 0:
+		// No level words: the ranks of the listed words alone.
+		if g.in.Frequency, err = ranksOf(ctx, fs, *fpack, listedEntries); err != nil {
+			return gathered{}, err
+		}
 	}
 
 	if labels, err := topics.Load(c.Language); err != nil {
@@ -237,6 +255,12 @@ func gather(ctx context.Context, sqlDB *sql.DB, p Pack, c *Course) (gathered, er
 	}
 	g.in.Grammar = map[string]bool{}
 	for _, gp := range gps {
+		if gl := gp.GlossLanguage; gl != "" && gl != "en" {
+			if g.in.Explained == nil {
+				g.in.Explained = map[string]string{}
+			}
+			g.in.Explained[gp.PackID] = gl
+		}
 		for _, l := range gp.Lessons {
 			g.in.Grammar[gp.PackID+":"+l.ID] = true
 		}
@@ -418,9 +442,9 @@ func (c *Cache) Get(ctx context.Context, sqlDB *sql.DB, packID string) (Served, 
 	if n := len(filled.Unplaced); n > 0 {
 		keys := make([]string, 0, min(n, 20))
 		for _, u := range filled.Unplaced[:min(n, 20)] {
-			keys = append(keys, u.Form)
+			keys = append(keys, u.Form+" ("+u.Reason+")")
 		}
-		log.Printf("courses: %s: %d of %d words could not be placed (%s): %s", packID, n, filled.Counts.Candidates, ReasonCharacterLater, strings.Join(keys, " "))
+		log.Printf("courses: %s: %d of %d words could not be placed: %s", packID, n, filled.Counts.Candidates, strings.Join(keys, ", "))
 	}
 	if c.entries == nil {
 		c.entries = map[string]cacheEntry{}

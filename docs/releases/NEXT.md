@@ -15,6 +15,31 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the noun with its article, so you learn its gender with it (el gato, la casa, las gafas, and el agua, as Spanish says
   it), then the word with the picture as a hint, then the normal card; the IPA stays on the back. The words come from
   the Spanish dictionary packs (`es-words` with `enwiktionary-es-en` or `dewiktionary-es-de`).
+- **Specialised courses and a courses overview.** **Courses** now opens an overview with one card per course of your
+  workspace's language: the base course (the course you had) first, then specialised courses for one situation or
+  use, which mix words, grammar, notes and dialogues. Your progress in the base course stays as it was. Cards have room
+  for a picture; until a course has one, the card shows a word for it. The course you open last is the one **Continue
+  course** on Home follows. The roadmap's course picker is gone.
+- **Conjugation trainer for German, Spanish, Portuguese, Russian and Lithuanian.** Practice → Conjugation, so far
+  Japanese only, now drills the verbs you study in these languages too: it names a tense and a person (hablar,
+  pretérito indefinido, tú ___) and you type the form, or, for a new verb, it shows a form and you pick whose it is.
+  Russian stress marks, ё and Lithuanian accent marks are optional; Spanish and Portuguese accents count. Choose the
+  tenses in Settings → Study → More study options → Conjugation (present and the common past are on at the start, and the future too in Russian and Lithuanian).
+  German verbs have tables only in the German Wiktionary dictionary (Croatian meanings) for now.
+- **Easy reading in German, Russian, Portuguese and Malay.** The Reader's graded readers now have fifteen short texts in
+  each of these languages, five at each of A1, A2 and B1: stories, dialogues and simple texts about everyday life
+  (a bakery, the doctor, sorting rubbish, the Moscow metro, a dacha weekend, a Lisbon café, the Santos Populares, Hari Raya, durian),
+  each checked against the language's word levels, with the few harder words explained. Open them from the **Graded**
+  tile. Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
+- **German grammar explained in English.** The 109 German grammar lessons (≈ A1–B2), until now explained only in
+  Croatian, have an English edition (`de-grammar-en`) written for English speakers: it compares German with English
+  (cases through he/him, verb-second against do-questions, seit against the English present perfect, false friends)
+  instead of Croatian. A workspace shows the lessons in its explanation language (Settings, else the meaning
+  language, else the interface language), progress is shared, and the German course's grammar steps follow it. The
+  course's start section on German sounds and spelling is now written for English speakers in English. Reviewed by
+  AI agents acting as English-speaking teachers of German, not yet by a person; their review also fixed a few German
+  exercises in the Croatian lessons. German example sentences now come with English translations for learners with
+  English meanings (`de-sentences-tatoeba-en`, from Tatoeba); the Croatian ones come only with Croatian meanings.
 - **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
   words with pictures, all but one (포크) from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
   home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and
@@ -198,6 +223,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in Japanese and English that says why the other choices are wrong. They were written by an AI model and checked by AI
   agents acting as test takers and teachers; no native speaker has reviewed them yet. A report shows the explanations in
   your interface language where the pack has it, otherwise in English.
+  **N2 and N3 exams** come from two more packs: `ja-exam-n2`, 568 questions of the 14 types of the N2 paper (with
+  spelling in kanji and word formation, 105 minutes), and `ja-exam-n3`, 584 questions of the 12 types of the N3 paper
+  (100 minutes), each about eight full exams, written and checked the same way. The report scores
+  each level against its own pass mark, and N4 and N5 count language knowledge and reading as one section, as the JLPT
+  does.
 - **A smoother start for new learners.** Setup asks where you're starting once; Home no longer asks again. The
   languages you didn't pick leave the switcher (only their untouched default workspaces; the server keeps any workspace
   that holds something). Accounts made by an administrator, by invitation or through single sign-on get Setup at
@@ -215,12 +245,21 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - Study all says so when the selected Chinese words are single characters, which have fewer exercises.
 - **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
   HSK 3 (`zh-exam-hsk3`, 181 questions, about five full exams): matching replies, words for the gaps, short texts with
-  three choices, and characters typed from pinyin. The report scores each section out of 100 with an estimated pass at 60%. Exams are
+  three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 155 questions, reading only), which
+  adds a new kind of question: sentences to put into the gaps of a text. The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
+- **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character
+  (the course's first units) now get Word Salad, Tone and Cloze cards in Study all, with example sentences from the new
+  bundled pack `zh-sentences-tatoeba-chars` (Tatoeba sentences of `zh-sentences-tatoeba` filed under 1,390 characters).
+  They still get one Writing card each, and no Reverse, Listening, Dictation or Speaking card.
 
 ## Fixes
 
+- Testing Malay as a new learner: Setup no longer offers Chinese and Japanese "(no dictionary installed)" on a server
+  where the administrator installed neither; Malay has the Malaysian flag; a pasted text starts a new chapter at
+  "Bab 1", "Kapitel 1", "Глава 1", "Capítulo 1", "1 skyrius", "Poglavlje 1" and "제1장" too (the hint no longer shows
+  only 第一章); and Home's level check no longer names only HSK and JLPT.
 - Writing characters is more forgiving of short strokes drawn with a finger: the wobble of a hand no longer counts
   against a short stroke more than against a long one, so a stroke like the second of 着 is accepted about 19 times in
   20 instead of 8 in 10. A stroke drawn backwards or out of order is still not accepted, and two dots drawn in one

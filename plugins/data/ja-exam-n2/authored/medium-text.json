@@ -1,0 +1,1410 @@
+[
+	{
+		"id": "n2-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "駅の忘れ物センターで働き始めて三年になる。毎日届く忘れ物の数は、多い日には五百を超える。傘や財布、スマートフォンはもちろん、楽器や自転車の部品まで届くことがある。\n\n仕事の中心は、届いた品物を記録し、持ち主からの問い合わせに答えることだ。電話で「黒いかばんをなくした」と言われても、黒いかばんは棚にいくつも並んでいる。そこで、中に何が入っていたか、どの電車に乗ったかなど、細かく質問していく。持ち主にとっては面倒かもしれないが、別の人に渡してしまうわけにはいかない。\n\n不思議なことに、高価な品物ほど持ち主がすぐに現れるとは限らない。一方で、子どもが描いた絵や古いお守りのように、お金にすれば価値のないものを、何日も続けて探しに来る人がいる。先日も、色のさめたハンカチを受け取った年配の女性が、何度も頭を下げて帰っていった。亡くなったご主人からもらったものだったそうだ。\n\nこの仕事を始めてから、__物の値段と物の重さは別だ__と考えるようになった。棚に並ぶ品物の一つ一つに、それを待っている誰かがいるかもしれない。そう思うと、安い傘一本でも雑には扱えないのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0001-1",
+				"stem": "__物の値段と物の重さは別だ__とは、どういうことか。",
+				"choices": [
+					"値段の高い物ほど、なくした人がすぐに探しに来るということ",
+					"重い物は値段に関係なく、棚に置く場所に困るということ",
+					"安い物でも、持ち主にとっては大切な意味を持つことがあるということ",
+					"値段の安い物は、持ち主が探しに来ないことが多いということ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Here 重さ means how much a thing matters to someone: the faded handkerchief worth nothing in money meant a great deal to its owner. The text says expensive things are not always claimed quickly, and that people come back for days for cheap things. Physical weight and shelf space are not the point.",
+					"ja": "「重さ」は持ち主にとっての大切さのことで、お金にすれば価値のないハンカチの例がそれを示している。高価な物ほど持ち主がすぐに現れるとは限らないとあり、安い物を何日も探しに来る人もいるので、ほかの選択肢は本文と合わない。物理的な重さや置き場所の話ではない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0001-2",
+				"stem": "筆者がこの仕事で大切にしていることは何か。",
+				"choices": [
+					"問い合わせの時間を短くするため、質問をできるだけ少なくすること",
+					"どの忘れ物にも待っている人がいると考えて、丁寧に扱うこと",
+					"高価な品物を優先して、早く持ち主に返すこと",
+					"持ち主が見つからない品物を、早めに処分すること"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The last paragraph says every item may have someone waiting for it, so even a cheap umbrella is handled with care. The writer asks owners detailed questions rather than as few as possible. Putting expensive items first or disposing of unclaimed ones is never mentioned.",
+					"ja": "最後の段落に、品物の一つ一つに待っている誰かがいるかもしれず、安い傘一本でも雑には扱えないとある。持ち主には細かく質問しているので、質問を少なくするのは逆である。高価な品物の優先や処分については述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "先月、引っ越しの準備をしていたら、学生時代に友人からもらった手紙の束が出てきた。読み返してみると、内容はたいしたことではない。試験が大変だとか、新しい店ができたとか、その程度である。それなのに、なぜか一通ずつ最後まで読んでしまった。\n\n理由を考えてみて、思い当たったことがある。手紙には、内容以外の情報がたくさん詰まっているのだ。急いで書いたらしい乱れた字、書き間違いを線で消した跡、便せんの選び方。そうしたものから、書いた時の友人の様子が浮かんでくる。メールやメッセージでは、文字はいつも同じ形で表示されるので、こうした情報はほとんど伝わらない。\n\nとはいえ、私は手紙のほうが優れていると言いたいわけではない。すぐに届き、すぐに返事ができるメッセージの便利さは、手紙には代えられない。実際、今その友人とやり取りするのは、ほとんどがスマートフォンである。\n\nただ、年に一度くらいは、ペンを持つのも悪くないと思う。届くまでに時間がかかるからこそ、相手は封を開けるまでの間、誰からだろうと考える。その時間も含めて、手紙というものなのだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0002-1",
+				"stem": "筆者が古い手紙を一通ずつ最後まで読んでしまったのはなぜか。",
+				"choices": [
+					"字の様子などから、書いた時の友人の様子が感じられたから",
+					"試験や新しい店のことなど、内容がおもしろかったから",
+					"メールでは伝わらない、大切な知らせが書かれていたから",
+					"引っ越しの前に、残しておく手紙を選ぶ必要があったから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer explains it by the information beyond the content: hurried handwriting, crossed-out mistakes and the choice of paper bring back how the friend was. The content itself is called unimportant (たいしたことではない). No important news is mentioned, and the move only explains how the letters were found.",
+					"ja": "手紙には内容以外の情報があり、乱れた字や消した跡などから友人の様子が浮かぶからだと述べている。内容は「たいしたことではない」とあるので、内容がおもしろかったからではない。大切な知らせについては書かれておらず、引っ越しは手紙が見つかったきっかけにすぎない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0002-2",
+				"stem": "手紙について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"メッセージは便利さに欠けるので、できるだけ手紙を使うべきだ。",
+					"手紙は届くのに時間がかかるので、今の時代にはもう必要ない。",
+					"手紙を書くときは、字の乱れや書き間違いがないようにするべきだ。",
+					"普段のやり取りはメッセージで十分だが、時には手紙を書くのもよい。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer praises the speed of messages and uses them with the friend, yet thinks writing a letter once a year is nice. The writer does not call messages inconvenient or letters unnecessary; the waiting time is even part of a letter's value. Messy handwriting and corrections are what make letters rich in information, not faults to avoid.",
+					"ja": "筆者はメッセージの便利さを認めて普段は使っているが、年に一度くらいはペンを持つのも悪くないと述べている。メッセージを不便とも、手紙を不要とも言っておらず、届くまでの時間も手紙の良さとしている。字の乱れや消した跡は、むしろ手紙の情報として評価されている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "昼食のあと、午後の会議中に眠くなって困った経験のある人は多いだろう。眠気は気持ちが緩んでいる証拠だと考えられがちだが、実は、人の体はもともと午後の早い時間に一度眠くなるようにできているという。夜の睡眠が足りていても、この眠気はある程度やってくる。\n\nそこで最近、短い昼寝を勧める会社が増えている。ある会社では、昼休みに十五分ほど机で目を閉じる時間を設けたところ、午後の仕事のミスが減ったそうだ。社員からも「午後の頭がすっきりする」と好評だという。ただし、長く眠りすぎるのはよくない。三十分を超えると深い眠りに入ってしまい、起きた後かえって頭がぼんやりするうえ、夜に眠れなくなることもある。\n\nこうした話をすると、「昼間から寝るなんて、怠けているようで気が引ける」と言う人がいる。その気持ちはわかる。私たちは、眠気を我慢して働くことを、まじめさの表れのように考えてきたからだ。しかし、ぼんやりした頭で何時間も机に向かうより、少し休んでから集中したほうが、仕事は確実に進む。\n\n__眠気と戦うのではなく、上手に付き合う__。昼寝は、そのための一つの方法なのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0003-1",
+				"stem": "筆者によると、午後に眠くなるのはなぜか。",
+				"choices": [
+					"人の体が、もともと午後の早い時間に眠くなるようにできているから",
+					"前の夜の睡眠が足りていないから",
+					"昼食を食べて、気持ちが緩んでいるから",
+					"会議が長く、集中が続かないから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The first paragraph says the body is built to get sleepy once in the early afternoon. The sleepiness comes even after enough sleep at night, and the idea that it shows a relaxed mood is presented as a common but mistaken view (考えられがちだが、実は). Long meetings are not given as a cause.",
+					"ja": "第一段落に、人の体はもともと午後の早い時間に一度眠くなるようにできているとある。夜の睡眠が足りていても眠くなるとあり、気持ちが緩んでいるという考えは「考えられがちだが、実は」と否定されている。会議の長さは原因として挙げられていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0003-2",
+				"stem": "__眠気と戦うのではなく、上手に付き合う__とは、どういうことか。",
+				"choices": [
+					"眠くならないように、夜の睡眠時間を十分にとるということ",
+					"眠気を無理に我慢せず、短く休んでその後の仕事の効率を上げるということ",
+					"眠くなったら、仕事を休んで家に帰るということ",
+					"眠気が消えるまで、三十分以上ゆっくり眠るということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Fighting sleepiness means forcing yourself to work through it; living with it well means a short nap so that you can concentrate afterwards. More sleep at night does not stop this afternoon dip, according to the text. Going home is never suggested, and naps over thirty minutes are said to backfire.",
+					"ja": "眠気と戦うとは我慢して働くことで、上手に付き合うとは短い昼寝をしてから集中することである。夜の睡眠が足りていても午後の眠気は来るとあるので、夜の睡眠では解決しない。家に帰ることは述べておらず、三十分を超える昼寝はかえってよくないとある。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私の住む町の商店街は、二十年ほど前から少しずつ店が減り、今では半分近くがシャッターを下ろしている。郊外に大きなショッピングセンターができ、車で買い物に行く人が増えたのが主な原因だ。\n\n数年前、商店街の若手が中心になって、月に一度の朝市を始めた。近くの農家が野菜を持ち寄り、空き店舗では手作りのパンや雑貨を売る。最初は客もまばらだったが、今では毎回千人以上が訪れるようになった。テレビで紹介されたこともある。\n\nところが、朝市の日以外は、相変わらず人通りが少ない。朝市を目当てに来た人も、ほかの日に商店街で買い物をするわけではないのだ。関係者の中には「__にぎわいは一日だけのお祭りで終わっている__」と言う人もいる。\n\n確かに、朝市だけで商店街がよみがえるわけではないだろう。しかし、私は朝市に意味がないとは思わない。朝市をきっかけに、空き店舗を借りて店を開いた若い人が、すでに三人いる。人が集まる場所には、新しいことを始めたい人も集まってくる。一日のにぎわいは、すぐに結果が出なくても、商店街の未来につながる種をまいているのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0004-1",
+				"stem": "__にぎわいは一日だけのお祭りで終わっている__とは、どういうことか。",
+				"choices": [
+					"朝市は年に一度しか開かれないので、効果が小さいということ",
+					"朝市が祭りのように騒がしく、近所の人が困っているということ",
+					"朝市の日も客がまばらで、あまり盛り上がらないということ",
+					"朝市の日には人が集まるが、普段の商店街の客は増えていないということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The sentence before it says that on other days the street is still empty, because market visitors do not come back to shop. The market is held monthly, not once a year, and now draws over a thousand people each time. Noise and complaints are not mentioned; お祭り is a figure for a one-off event.",
+					"ja": "直前に、朝市の日以外は人通りが少なく、朝市の客もほかの日には買い物に来ないとある。朝市は月に一度で、今では毎回千人以上が訪れるので、年に一度や客がまばらというのは合わない。「お祭り」は一時的なにぎわいのたとえで、騒がしさの話ではない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0004-2",
+				"stem": "朝市について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"テレビで紹介されたことで、商店街はすでによみがえった。",
+					"すぐに商店街を立て直すことはできなくても、将来につながる意味がある。",
+					"普段の客が増えないので、やめてほかの方法を考えるべきだ。",
+					"毎日開くようにすれば、商店街に客が戻ってくるはずだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer admits the market alone will not revive the street but says it is sowing seeds, pointing to three new shops opened by young people. The street has clearly not revived yet, and the writer argues against calling the market pointless. Holding it daily is never proposed.",
+					"ja": "筆者は、朝市だけで商店街がよみがえるわけではないと認めつつ、若い人が三人店を開いた例を挙げ、未来につながる種をまいていると述べている。商店街はまだよみがえっておらず、筆者は朝市に意味がないとは思わないと言っている。毎日開くという案は出ていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "東京の大学に入ったばかりの頃、私は自分の話し方が気になって仕方がなかった。九州の田舎で育った私の言葉には、強いなまりがある。授業で発言したとき、何人かが笑ったように見えて、それからは人前でなるべく話さないようにしていた。\n\n__その考え__が変わったのは、二年生の夏だった。サークルの合宿で、北海道出身の先輩が、地元の言葉で昔話を聞かせてくれたのだ。標準語に直せば同じ内容のはずなのに、その話し方には独特の温かさがあり、みんな夢中になって聞いていた。先輩は話し終わると、「この言葉でしか出せない味があるんだよ」と笑った。\n\nそれ以来、私は無理に標準語で話そうとするのをやめた。もちろん、就職の面接のように、相手に誤解なく伝えることが大事な場面では、標準語を使うこともある。だが、友人と話すときまで自分の言葉を隠す必要はないと思うようになった。\n\n方言は、ただの「なまり」ではない。育った土地の暮らしや人とのつながりが、言葉の中に生きている。それを恥ずかしいと感じていた頃の自分に、もったいないことをしていたと教えてあげたい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0005-1",
+				"stem": "__その考え__とは、どのような考えか。",
+				"choices": [
+					"方言には温かさがあるので、どんな場面でも方言で話すべきだという考え",
+					"北海道の言葉より九州の言葉のほうが、聞く人を夢中にさせるという考え",
+					"なまりのある話し方は恥ずかしいので、人前ではあまり話さないほうがいいという考え",
+					"面接のような場面では、誤解がないように標準語を使うべきだという考え"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "その考え points back to the first paragraph: ashamed of the accent, the writer avoided speaking in front of others. The warmth of dialect is what the writer learned afterwards, and even then not for every situation. Using standard Japanese in interviews is a view the writer still holds, so it is not what changed; Hokkaido and Kyushu speech are never ranked.",
+					"ja": "「その考え」は第一段落の、なまりが気になって人前でなるべく話さないようにしていた考えを指す。方言の温かさは考えが変わった後に気づいたことで、どんな場面でもとは言っていない。面接で標準語を使うのは今も持っている考えなので、変わった考えではない。北海道と九州の言葉の比較もしていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0005-2",
+				"stem": "方言について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"誤解を避けるため、どんな場面でも標準語で話すほうがよい。",
+					"面接のような大事な場面でこそ、方言で話して個性を見せるべきだ。",
+					"方言を話す人が減っているので、学校で教えるべきだ。",
+					"場面によって標準語も使うが、普段は自分の言葉を隠す必要はない。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer uses standard Japanese where clear communication matters, such as interviews, but no longer hides the dialect with friends. Standard Japanese in every situation is the old habit the writer dropped, and the interview is exactly where the writer does use it. Teaching dialect at school is not discussed.",
+					"ja": "筆者は、面接のように誤解なく伝えることが大事な場面では標準語を使うが、友人と話すときまで自分の言葉を隠す必要はないと述べている。いつも標準語というのはやめた考え方で、面接ではむしろ標準語を使うとある。学校で教えることには触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "毎月第一日曜日の朝、近くの海岸でごみ拾いのボランティアに参加している。始めたきっかけは、子どもと浜辺を歩いたとき、プラスチックの破片があまりに多いのに驚いたことだった。\n\n参加して最初に感じたのは、拾っても拾ってもきりがないということだ。二時間かけてきれいにした浜辺も、翌月にはまた同じようにごみが打ち上げられている。中には外国の文字が書かれたペットボトルもあり、遠くの国から流れてきたことがわかる。自分たちの力でどうにかなる問題なのか、正直なところ、__むなしくなることもある__。\n\nそれでも続けているのは、ごみを拾うことで見えてくるものがあるからだ。浜辺のごみを分けてみると、多いのは食品の袋やペットボトルのふたなど、私たちが毎日使っている物ばかりである。拾うたびに、自分の生活がこの浜辺とつながっていることを思い知らされる。実際、私は参加し始めてから、飲み物を持ち歩くための水筒を使うようになった。\n\n海のごみを減らすには、拾うことと同じくらい、出さないことが大切だ。浜辺は、そのことを毎月私に教えてくれる教室のようなものである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0006-1",
+				"stem": "__むなしくなることもある__とあるが、なぜか。",
+				"choices": [
+					"いくら拾っても、またごみが流れ着いてなくならないから",
+					"参加する人が少なく、二時間では浜辺がきれいにならないから",
+					"外国から来たごみは、拾ってはいけないことになっているから",
+					"拾ったごみを分けても、リサイクルされないから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The paragraph says there is no end to it: the beach cleaned for two hours is covered again a month later, some of it from abroad. The beach does get clean in two hours, and nothing says foreign rubbish may not be picked up. Recycling is never mentioned.",
+					"ja": "同じ段落に、拾ってもきりがなく、きれいにした浜辺にも翌月にはまたごみが打ち上げられているとある。二時間かけて浜辺はきれいになっており、外国のごみを拾ってはいけないとも書かれていない。リサイクルについては述べていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0006-2",
+				"stem": "海のごみについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"外国から流れてくるごみが多いので、自分たちにできることはない。",
+					"ごみを拾う人を増やせば、海のごみの問題は解決できる。",
+					"拾うだけでなく、日々の生活でごみを出さないようにすることも大切だ。",
+					"食品の袋などは、海岸で拾って種類ごとに分けるべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer concludes that not producing rubbish matters as much as picking it up, and has started carrying a water bottle. Despite moments of futility the writer keeps going and says most rubbish comes from everyday things we use, so it is not hopeless. More volunteers alone would not solve it, and sorting is how the writer learned, not the advice given.",
+					"ja": "最後の段落で、拾うことと同じくらい出さないことが大切だと述べ、筆者自身も水筒を使い始めた。外国のごみもあるが、多いのは私たちが毎日使う物だとしており、できることはないとは言っていない。拾う人を増やせば解決するとは述べておらず、ごみを分けるのは気づきのきっかけにすぎない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "四歳の娘は、最近「なんで？」が口癖だ。なんで空は青いの、なんで犬はしゃべらないの、なんでお父さんはひげが生えるの。一日に何十回も聞かれるので、忙しい時にはつい「そういうものなの」と答えてしまう。\n\nある日、同じように聞かれて、試しに「なんでだと思う？」と聞き返してみた。すると娘は少し考えて、「空が海をまねしてるから」と答えた。もちろん、科学的には正しくない。けれども、私は思わず笑ってしまったし、娘もうれしそうだった。自分の考えを笑わずに聞いてもらえたことが、うれしかったのだろう。それから二人で図鑑を開き、本当の理由を調べてみた。\n\nこの経験から、私は子どもの質問への向き合い方を考え直した。親はつい、すぐに正しい答えを教えなければならないと思ってしまう。しかし、子どもが本当に求めているのは、答えそのものより、自分の疑問を一緒に面白がってくれる相手なのかもしれない。答えを先に与えてしまうと、子どもが自分で考える機会も失われる。\n\nもちろん、毎回こうした対応ができるわけではない。それでも、__「そういうものなの」で終わらせるのは、なるべくやめよう__と決めた。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0007-1",
+				"stem": "筆者が__「そういうものなの」で終わらせるのは、なるべくやめよう__と決めたのはなぜか。",
+				"choices": [
+					"正しくない答えを教えると、子どもが間違ったまま覚えてしまうから",
+					"子どもが自分で考えたり、疑問を楽しんだりする機会をなくしてしまうから",
+					"子どもの質問が多すぎて、一つ一つに答える時間がないから",
+					"図鑑で調べたほうが、親が説明するより正確だから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The third paragraph says a child wants someone to enjoy the question with, and that handing over an answer takes away the chance to think. そういうものなの gives no answer at all, so the worry about teaching wrong answers does not apply. Lack of time is why the writer used the phrase, not why the writer stops, and the picture book is not compared with parents' explanations.",
+					"ja": "第三段落に、子どもは疑問を一緒に面白がってくれる相手を求めており、答えを先に与えると考える機会が失われるとある。「そういうものなの」は答えを教えていないので、間違って覚えるという理由は合わない。時間がないのはこの言葉を使ってしまう理由で、図鑑の正確さも比べていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0007-2",
+				"stem": "子どもの質問について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"すぐに答えを教えるより、一緒に考えて面白がることが大切だ。",
+					"子どもが間違った答えを言ったときは、すぐに正しく直すべきだ。",
+					"親は子どもに聞かれる前に、正しい知識を教えておくべきだ。",
+					"忙しい時は答えなくてもいいので、子どもに図鑑を渡すとよい。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer laughed with the daughter at her wrong answer and then looked up the real reason together, and sees sharing the question as what matters. Correcting at once or teaching ahead goes against the idea that giving answers first removes the chance to think. Handing over a picture book alone is not suggested; they read it together.",
+					"ja": "筆者は娘の間違った答えを一緒に笑い、そのあと二人で図鑑を調べており、疑問を一緒に面白がることを大切にしている。すぐに直すことや先に教えておくことは、答えを先に与えると考える機会が失われるという考えに反する。図鑑を渡すだけとは述べておらず、一緒に開いている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "料理を習い始めた頃、私はレシピを一字一句守ることにこだわっていた。塩は小さじ半分、煮る時間は十二分。書いてある通りに作れば失敗しないと信じていたからだ。\n\nところが、同じレシピで作っても、味が毎回違う。不思議に思って料理教室の先生に聞くと、先生は「__レシピは地図のようなもの__」と言った。野菜の大きさや水分、鍋の厚さ、火の強さは家庭によって違う。だから、数字はあくまで目安にすぎず、最後は味見をして自分で決めるしかないのだという。\n\nそれからは、作りながら何度も味見をするようになった。少し薄いと思えば塩を足し、煮えていなければ時間を延ばす。最初は不安だったが、繰り返すうちに、どの段階でどんな味になっていればいいのかが、少しずつわかってきた。\n\n考えてみれば、仕事や勉強でも同じことが言えるだろう。マニュアルは大切だが、目の前の状況はいつもマニュアルの想定と同じとは限らない。書かれた手順をなぞるだけでなく、自分の目で確かめながら進める力が必要なのだ。__レシピが教えてくれたのは、料理の作り方だけではなかった__。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0008-1",
+				"stem": "先生が__レシピは地図のようなもの__と言ったのは、どういう意味か。",
+				"choices": [
+					"レシピの通りに進めば、必ず目的の味にたどり着けるという意味",
+					"レシピは、慣れてくれば見なくても作れるようになるという意味",
+					"レシピは進む方向を示すが、実際の状況に合わせて自分で判断する必要があるという意味",
+					"レシピは家庭ごとに違うので、自分の家のレシピを作るべきだという意味"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The teacher goes on to say the numbers are only a guide and that you must taste and decide yourself, because ingredients and stoves differ. Following it exactly does not guarantee the taste; that was the writer's mistaken belief. What differs between homes is the vegetables, pots and heat, not the recipes, and cooking without a recipe is not the point.",
+					"ja": "先生は続けて、数字は目安にすぎず、最後は味見をして自分で決めるしかないと説明している。通りに作れば必ずうまくいくというのは、筆者が以前持っていた誤った考えである。家庭ごとに違うのは野菜や鍋や火で、レシピではない。見ずに作れるようになるという話もしていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0008-2",
+				"stem": "__レシピが教えてくれたのは、料理の作り方だけではなかった__とあるが、ほかに何を教えてくれたのか。",
+				"choices": [
+					"マニュアルは役に立たないので、自分のやり方で進めることの大切さ",
+					"失敗しないために、決められた手順を正確に守ることの大切さ",
+					"分からないことがあれば、すぐに先生に聞くことの大切さ",
+					"手順に従うだけでなく、状況を確かめながら自分で判断することの大切さ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The paragraph before applies the lesson to work and study: do not just trace written steps, check things with your own eyes as you go. The writer calls manuals important, so they are not useless. Keeping strictly to the steps is the attitude the writer moved away from, and asking the teacher is only how the story began.",
+					"ja": "直前の段落で、仕事や勉強でも、手順をなぞるだけでなく自分の目で確かめながら進める力が必要だと述べている。マニュアルは大切だとしているので、役に立たないとは言っていない。手順を正確に守ることは筆者が改めた考えで、先生に聞いたことは話のきっかけにすぎない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "天気予報で「降水確率三十パーセント」と聞いて、傘を持っていくかどうか迷った経験はないだろうか。この数字は、意外と誤解されやすい。\n\nよくあるのは、予報の地域の三十パーセントの範囲で雨が降る、あるいは一日のうち三十パーセントの時間雨が降る、という理解である。しかし実際には、同じような予報が出た日が百回あれば、そのうち約三十回は一ミリ以上の雨が降る、という意味だ。つまり、雨の強さや降る時間の長さは、この数字からはわからない。降水確率が低くても激しい雨が降ることはあるし、九十パーセントでも小雨ですぐにやむこともある。\n\nでは、この数字をどう使えばいいのか。大切なのは、自分にとって雨に降られることがどれほど困るかを考えることだろう。大事な書類を持って出かける日なら、三十パーセントでも傘を持っていくほうが安心だ。逆に、少しぬれても平気な日なら、五十パーセントで持たない選択もありうる。同じ数字でも、人によって、また日によって、取るべき行動は変わるのだ。\n\n__降水確率は、傘を持つかどうかを決めてくれる数字ではない__。決めるのは、数字を受け取った私たち自身なのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0009-1",
+				"stem": "__降水確率は、傘を持つかどうかを決めてくれる数字ではない__とあるが、なぜか。",
+				"choices": [
+					"降水確率は、予報の地域の一部の範囲で雨が降るかどうかしか示さないから",
+					"降水確率が九十パーセントでも、雨が降らない日のほうが多いから",
+					"雨に降られてどれほど困るかは日によって違い、それを考えて自分で判断する必要があるから",
+					"天気予報は外れることが多く、自分で空を見て決めたほうがよいから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The third paragraph says the key is how much getting wet would trouble you that day: with important papers you take an umbrella at 30%, on a carefree day you may skip it at 50%. The 'part of the area' reading is the misunderstanding the text corrects, and 90% means rain on about ninety of a hundred such days. The text never says forecasts are often wrong.",
+					"ja": "第三段落に、大切なのは雨に降られることがどれほど困るかを考えることだとあり、日によって同じ数字でも判断が変わる例が挙げられている。地域の一部で降るという理解は、本文が誤解として退けているものである。九十パーセントなら百回のうち約九十回は降るので、降らない日のほうが多いのではない。予報がよく外れるとは述べていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0009-2",
+				"stem": "降水確率について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"三十パーセント以上なら、いつも傘を持っていくべきだ。",
+					"数字の意味を正しく知ったうえで、自分の事情に合わせて使えばよい。",
+					"雨の強さがわからない数字なので、参考にしないほうがよい。",
+					"天気予報は、降水確率ではなく雨の量を伝えるようにするべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer first explains what the number really means, then says to use it according to how much rain would bother you. A fixed 30% rule is contradicted by the example of not taking an umbrella at 50%. The writer does not reject the number for lacking rain strength, nor ask forecasters to change it.",
+					"ja": "筆者は数字の本当の意味を説明したうえで、自分にとってどれほど困るかを考えて使えばよいと述べている。五十パーセントで持たない選択もありうるとあるので、三十パーセント以上なら必ずとは言っていない。雨の強さがわからないから使うなとも、予報の伝え方を変えるべきだとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "在宅勤務が始まって二年がたつ。通勤の時間がなくなり、自分のペースで仕事ができるようになったことは、本当にありがたい。ただ、最近になって、何か足りないと感じるようになった。それは、同僚との何気ない雑談である。\n\n会社にいた頃は、コーヒーをいれに行ったついでに、隣の部署の人と立ち話をすることがよくあった。話の内容は週末の予定や昼ご飯のことがほとんどだったが、時々そこから仕事のヒントが生まれた。「そういえば、その件なら営業部の田中さんが詳しいよ」といった一言で、何日も悩んでいた問題が片付いたこともある。\n\nオンラインの会議では、こうしたことはまず起こらない。会議は議題に沿って進み、終わればすぐに画面が閉じられる。用件のない会話をするために、わざわざ相手を呼び出すのも気が引ける。\n\n雑談は、一見すると__仕事とは関係のない無駄な時間__に見える。しかし、人と人が気軽につながることで、思いがけない情報が行き来していたのだ。最近、私のチームでは、週に一度、議題を決めない十五分のオンライン雑談の時間を作った。最初はぎこちなかったが、少しずつ会話が続くようになってきている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0010-1",
+				"stem": "__仕事とは関係のない無駄な時間__とあるが、筆者は雑談をどのようなものだと考えているか。",
+				"choices": [
+					"内容が週末の予定などばかりなので、やはり仕事の時間を減らしてしまうもの",
+					"議題に沿って進めれば、会議よりも効率よく仕事が片付くもの",
+					"気軽な会話を通して、仕事に役立つ思いがけない情報が得られることがあるもの",
+					"会社では欠かせないが、在宅勤務では必要のないもの"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer says chat only looks like wasted time; through casual contact, unexpected information was passed around, as with the tip about Tanaka. The writer rejects the 'waste of time' view and says chat has no agenda. The team has started online chat time, so it is not seen as unnecessary at home.",
+					"ja": "筆者は、雑談は無駄に見えるが、気軽なつながりによって思いがけない情報が行き来していたと述べ、田中さんの例を挙げている。仕事の時間を減らすという見方は筆者が否定するものであり、雑談には議題がない。チームでオンライン雑談の時間を作ったので、在宅勤務では不要とは考えていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0010-2",
+				"stem": "筆者のチームが議題を決めない雑談の時間を作ったのはなぜか。",
+				"choices": [
+					"オンラインでは、用件のない会話が自然には生まれにくいから",
+					"オンライン会議が長くなりすぎて、仕事の時間が足りなくなったから",
+					"在宅勤務になって、同僚の週末の予定がわからなくなったから",
+					"営業部の田中さんに、仕事の相談をする必要があったから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The third paragraph explains that online meetings follow the agenda and end at once, and that calling someone just to chat feels awkward, so casual talk does not happen by itself. Meeting length is not a complaint here. Weekend plans and Tanaka are only examples of what chat used to contain.",
+					"ja": "第三段落に、オンライン会議は議題に沿って進んですぐ終わり、用件なしに相手を呼び出すのも気が引けるとあり、雑談が自然に起こらないことがわかる。会議が長すぎるという話はない。週末の予定や田中さんは、以前の雑談の例として出てきただけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "一人暮らしの部屋に、小さな観葉植物を置いて一年になる。店員に「水やりを忘れても枯れにくい」と勧められて買ったもので、部屋の中で一番日当たりのいい窓辺に置いている。\n\n育て始めた頃、私は毎日のように水をやっていた。植物のためにできることは、それくらいしか思いつかなかったからだ。ところが、一か月ほどで葉が黄色くなり、元気がなくなってしまった。調べてみると、原因は水のやりすぎだった。土がいつも湿っていると、根が呼吸できずに傷んでしまうのだという。\n\nそれからは、土の表面が乾いたのを指で確かめてから、水をやるようにした。季節によって乾き方が違うので、夏は三日に一度、冬は十日に一度ということもある。決まった日に水をやるのではなく、植物の様子を見て決める。そうしているうちに、新しい葉が次々と出てくるようになり、葉の色もつやのある濃い緑に戻った。\n\n振り返ってみると、毎日水をやっていた頃の私は、植物を見ていたのではなく、「世話をしている自分」に満足していたのかもしれない。__相手のためを思ってすることが、相手のためになるとは限らない__。これは植物に限った話ではないだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0011-1",
+				"stem": "育て始めた頃、植物の元気がなくなったのはなぜか。",
+				"choices": [
+					"水やりを忘れることが多く、土が乾きすぎたから",
+					"水を与えすぎて、土がいつも湿った状態になったから",
+					"日の当たらない場所に置いていたから",
+					"店で勧められた種類が、部屋の環境に合わなかったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer watered almost every day, and the cause turned out to be overwatering: constantly wet soil damages the roots. Forgetting to water is the opposite of what happened. Sunlight and an unsuitable plant are never given as causes.",
+					"ja": "筆者は毎日のように水をやっており、調べると原因は水のやりすぎで、土がいつも湿っていると根が傷むとある。水やりを忘れたのは逆である。日当たりや植物の種類が合わないことは、原因として述べられていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0011-2",
+				"stem": "__相手のためを思ってすることが、相手のためになるとは限らない__とは、どういうことか。",
+				"choices": [
+					"相手のために何かをするより、自分のことを優先したほうがよいということ",
+					"相手のためにしたことは、すぐには結果が出ないので我慢が必要だということ",
+					"相手のためにしたことでも、相手から感謝されるとは限らないということ",
+					"相手の様子をよく見ないでする世話は、かえって相手に害を与えることがあるということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Daily watering, meant to help, actually harmed the plant, because the writer was not looking at the plant but at 'myself taking care of it'. The point is about the effect of the care, not about gratitude or patience. Putting oneself first is not suggested; the writer keeps caring, but by watching the plant.",
+					"ja": "よかれと思って毎日やった水が植物を弱らせたように、相手を見ずにする世話はかえって害になるという意味である。問題にしているのは世話の結果であり、感謝されるかどうかや、結果を待つ我慢の話ではない。自分を優先せよとは言っておらず、筆者は植物の様子を見ながら世話を続けている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私の職場には、「失敗ノート」と呼ばれる一冊のノートがある。誰かが仕事でミスをしたとき、何が起きたか、なぜそうなったか、次にどうすればよいかを書き込むためのものだ。\n\n導入された当初、このノートは評判がよくなかった。自分の失敗をわざわざ書き残して、みんなに見せるのは恥ずかしい。上司に評価を下げられるのではないかと心配する人もいた。最初の数か月、書き込みはほとんどなかった。\n\n__流れが変わった__のは、部長が自分の失敗を最初のページに書いたことだった。若い頃、大事な取引先の名前を間違えて書類を送ってしまった話である。部長のような立場の人も失敗をするし、それを隠さずに話せるのだとわかって、少しずつ書き込む人が増えていった。\n\n今では、新しく入った社員は、まずこのノートを読むことになっている。そこには、誰もが一度は陥りそうなミスと、それを防ぐ工夫が具体的に書かれている。同じ失敗を繰り返さないためには、失敗を責めるより、失敗について話しやすい雰囲気を作るほうがずっと役に立つ。ノートは、そのことを職場全体に教えてくれたのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0012-1",
+				"stem": "__流れが変わった__とは、どういうことか。",
+				"choices": [
+					"失敗ノートに書き込むことをためらわない人が、増えていったということ",
+					"失敗をした人の評価を、上司が下げないことに決まったということ",
+					"部長が失敗をしたことで、職場の仕事の進め方が変わったということ",
+					"失敗ノートがやめられ、新しい方法が取り入れられたということ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Before, almost nobody wrote in the notebook; after the manager wrote first, more and more people did. No rule about evaluations is mentioned. The manager's mistake was from his youth and is told as an example, and the notebook is still in use.",
+					"ja": "それまでほとんど書き込みがなかったが、部長が最初に書いたことで少しずつ書き込む人が増えた、という変化である。評価を下げない決まりができたとは書かれていない。部長の失敗は若い頃の話を書いたもので、仕事の進め方が変わったのではない。ノートは今も使われている。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0012-2",
+				"stem": "この文章で筆者が最も言いたいことは何か。",
+				"choices": [
+					"失敗をした人には、ノートに書かせて責任を自覚させるべきだ。",
+					"上の立場の人は、部下の前で自分の失敗の話をしないほうがよい。",
+					"失敗を防ぐには、失敗を責めるより、話しやすい雰囲気を作ることが大切だ。",
+					"新しい社員は、仕事を始める前に十分に練習してミスをなくすべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The last paragraph states it: creating an atmosphere where mistakes can be talked about helps far more than blaming. Making people write to feel responsible is close to the blaming the writer rejects. The manager's openness is what turned things around, and new staff read the notebook rather than practise beforehand.",
+					"ja": "最後の段落に、失敗を責めるより、失敗について話しやすい雰囲気を作るほうがずっと役に立つとある。書かせて責任を自覚させるのは、筆者が退ける「責める」考え方に近い。部長が失敗を話したことで流れが変わったので、上の人は話さないほうがよいというのは逆である。新しい社員はノートを読むのであり、事前の練習の話はない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "服を買うとき、最近は古着屋に行くことが多くなった。きっかけは、ある記事で、一着の服を作るのに大量の水やエネルギーが使われていると知ったことだ。新しい服を次々に買っては捨てる生活に、少し後ろめたさを感じたのである。\n\n古着屋に通うようになって気づいたのは、思っていたよりずっと楽しいということだった。新品の店では、同じ服が色やサイズ違いでずらりと並んでいる。一方、古着屋では、どの服も一点しかない。今日見つけた服は、明日にはもうないかもしれない。棚を一つ一つ見て回り、自分に合う一着を探す時間は、宝探しのようでわくわくする。\n\nもちろん、古着には不便な点もある。欲しいサイズが見つかるとは限らないし、多少の傷や汚れがあることも多い。だからといって、私は古着でなければいけないと言うつもりはない。下着や靴のように、新品のほうがいい物もある。\n\n大切なのは、__一着の服とどう付き合うか__を考えることだと思う。新品でも古着でも、気に入った服を長く着れば、それだけ捨てる服は減る。私にとって古着屋は、その考え方を教えてくれた場所なのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0013-1",
+				"stem": "筆者が古着屋での買い物を楽しいと感じるのはなぜか。",
+				"choices": [
+					"新品の店よりも、色やサイズの種類が多いから",
+					"傷や汚れのない服を、安い値段で買えるから",
+					"欲しいサイズの服が、いつでも見つかるから",
+					"一点しかない服の中から、自分に合うものを探す楽しさがあるから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Every item in a second-hand shop is one of a kind, so searching the racks feels like a treasure hunt. Rows of the same item in many colours and sizes describe new-clothes shops. The text says used clothes often have small marks and the right size is not always there; price is not mentioned.",
+					"ja": "古着屋ではどの服も一点しかなく、自分に合う一着を探す時間が宝探しのようだとある。色やサイズ違いが並ぶのは新品の店のことである。古着には傷や汚れがあることも多く、欲しいサイズが見つかるとは限らないとあり、値段には触れていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0013-2",
+				"stem": "服について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"環境のために、服はすべて古着で買うべきだ。",
+					"新品か古着かにかかわらず、気に入った服を長く着ることが大切だ。",
+					"古着は不便なので、下着や靴以外は新品を買うほうがよい。",
+					"服を作るのに使う水やエネルギーを、店がもっと減らすべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The last paragraph says what matters is wearing clothes you like for a long time, new or used. The writer explicitly does not insist on used clothes and names underwear and shoes as better bought new, the reverse of the claim that only underwear and shoes may be bought used. What shops should do is never discussed.",
+					"ja": "最後の段落で、新品でも古着でも気に入った服を長く着ることが大切だと述べている。古着でなければいけないとは言わず、新品のほうがいいのは下着や靴だとしているので、それ以外を新品にというのは逆である。店がすべきことには触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "先日、初めて一人で海外旅行をした。言葉には自信がなかったが、スマートフォンの翻訳アプリがあれば何とかなるだろうと考えていた。実際、アプリはとても役に立った。メニューにカメラを向ければ日本語が表示され、駅で行き方を尋ねるときも、画面を見せれば通じた。道に迷うこともなく、旅は順調だった。\n\nところが、旅の最後に、ある小さな食堂で忘れられない経験をした。店のおばあさんに料理の感想を伝えようとして、私はアプリを使うのをやめた。「とてもおいしかった」を、覚えたばかりの現地の言葉で、たどたどしく言ってみたのだ。発音はおそらくひどいものだったと思う。それでも、おばあさんは顔をくしゃくしゃにして笑い、私の手を握ってくれた。\n\nアプリの訳は正確で、私の下手な言葉よりずっとわかりやすかったはずだ。しかし、__あの笑顔は、アプリでは引き出せなかった__だろう。相手の言葉で話そうとする努力そのものが、気持ちを伝えることもあるのだ。\n\n次の旅行の前には、あいさつとお礼の言葉くらいは覚えていこうと思う。アプリも使いながら、ときどきは自分の声で話してみたい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0014-1",
+				"stem": "筆者が__あの笑顔は、アプリでは引き出せなかった__と考えるのはなぜか。",
+				"choices": [
+					"下手でも相手の言葉で話そうとしたこと自体が、おばあさんに気持ちを伝えたから",
+					"アプリの訳が不正確で、おばあさんに意味が伝わらないから",
+					"食堂ではインターネットがつながらず、アプリが使えなかったから",
+					"筆者の発音がとても正確で、おばあさんが驚いたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The next sentence says the very effort to speak the other person's language can carry feelings. The writer calls the app's translation accurate and clearer, and stopped using it by choice, not because it failed. The writer thinks the pronunciation was probably terrible.",
+					"ja": "直後に、相手の言葉で話そうとする努力そのものが気持ちを伝えることもあるとある。アプリの訳は正確でわかりやすかったはずだと述べており、アプリは自分の意思で使わなかったのであって、使えなかったのではない。発音はひどかったと思うと書いている。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0014-2",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"旅行に行く前に、現地の言葉を話せるようになっておくべきだ。",
+					"翻訳アプリの訳はわかりにくいので、使わないほうがよい。",
+					"発音が下手だと失礼なので、アプリに話してもらうほうがよい。",
+					"翻訳アプリは便利だが、自分の言葉で話してみることにも意味がある。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer plans to keep using the app while sometimes speaking in their own voice. Only greetings and thank-yous will be learned, not the whole language. The app is praised as accurate, and the poor pronunciation earned a warm smile rather than offence.",
+					"ja": "筆者はアプリも使いながら、ときどきは自分の声で話してみたいと述べている。覚えるのはあいさつとお礼くらいで、話せるようになるまでとは言っていない。アプリの訳は正確だとしており、下手な発音でもおばあさんは喜んでくれたので、失礼だという考えも合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "博物館で展示の説明文を書く仕事をしている。説明文は短い。一つの展示品につき、長くても二百字ほどだ。この短さが、実は一番難しい。\n\n研究者から届く原稿には、その展示品について分かっていることが、専門用語を交えてびっしり書かれている。どれも正しく、大切な情報だ。しかし、それをすべて載せると、来館者はまず読まない。立ったまま、しかも次々に展示を見て回る人にとって、長い文章は負担でしかないからだ。\n\nそこで私は、原稿の中から「来館者が展示品を見たくなる一言」を探す。たとえば、古い土器なら、作られた年代や形の分類より、「表面の模様は、作った人の指で付けられた跡です」という一文のほうが、人を立ち止まらせる。それを読んだ人は、きっと土器に顔を近づけ、指の跡を探すだろう。知識は、見たいという気持ちが生まれてからのほうが、ずっと頭に入りやすい。\n\n説明文の目的は、知識を伝えることだけではない。__展示品と来館者の間に、会話のきっかけを作る__ことだ。全部を説明しなくてもいい。もっと知りたいと思った人は、自分から調べ始める。短い文章は、その入り口であればいいのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0015-1",
+				"stem": "筆者が研究者の原稿をそのまま説明文に載せないのはなぜか。",
+				"choices": [
+					"研究者の原稿には、間違った情報が多く含まれているから",
+					"専門用語は説明文に使ってはいけない決まりがあるから",
+					"立って見て回る来館者にとって、長い文章は読む負担が大きいから",
+					"来館者は、展示品の年代や分類にはまったく興味がないから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The second paragraph says visitors standing and moving from exhibit to exhibit find long texts a burden, so they would not read them. The writer calls everything in the drafts correct and important. No rule against technical terms is mentioned, and the text only says another sentence stops people better, not that they have no interest at all.",
+					"ja": "第二段落に、立ったまま次々に見て回る人には長い文章は負担でしかなく、すべて載せると読まれないとある。原稿の内容はどれも正しく大切な情報だとしている。専門用語の決まりは書かれておらず、年代や分類よりほかの一文のほうが人を立ち止まらせると言っているだけで、まったく興味がないとは述べていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0015-2",
+				"stem": "__展示品と来館者の間に、会話のきっかけを作る__とは、どういうことか。",
+				"choices": [
+					"来館者が展示品に興味を持ち、自分でよく見たり調べたりするようにすること",
+					"来館者どうしが、展示品について話し合えるようにすること",
+					"来館者が係員に、展示品について質問できるようにすること",
+					"展示品について分かっていることを、すべて分かりやすく伝えること"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "'Conversation' here is between the object and the visitor: a line makes the visitor lean in to look for finger marks, and the curious go on to look things up. It is not talk between visitors or with staff. The writer says there is no need to explain everything.",
+					"ja": "ここでの「会話」は展示品と来館者の間のもので、指の跡を探して土器に顔を近づけたり、自分から調べ始めたりすることを指す。来館者どうしや係員との会話ではない。全部を説明しなくてもいいと述べているので、すべてを伝えるのは逆である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "仕事で行き詰まったとき、私は机を離れて散歩に出る。机の前でいくら考えても浮かばなかったアイデアが、歩いているうちに、ふと出てくることがあるからだ。会社の近くの公園を一周して戻ってくるだけの、二十分ほどの散歩である。\n\n以前は、これを単なる気分転換だと思っていた。しかし、歩くことと考えることの関係を調べた研究があると知って、興味を持った。座っているときより歩いているときのほうが、新しい発想が生まれやすいという結果が出ているそうだ。しかも、景色のいい場所でなくても、室内で同じ所を歩くだけで効果があったという。\n\nただし、どんな考え事にも歩くことが向いているわけではないらしい。細かい計算や、正確さが求められる作業は、やはり机に向かったほうがはかどる。歩くことが役に立つのは、答えが一つに決まらない問題について、可能性を広げたいときなのだ。\n\nこの話を知ってから、私は散歩に__さぼっているような後ろめたさ__を感じなくなった。アイデアを広げる段階では外を歩き、それをまとめる段階では机に戻る。仕事の中身に合わせて、考える場所を変えればいいのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0016-1",
+				"stem": "筆者が散歩に__さぼっているような後ろめたさ__を感じなくなったのはなぜか。",
+				"choices": [
+					"景色のいい場所を歩くと、よい気分転換になると知ったから",
+					"歩きながらでも、細かい計算ができるようになったから",
+					"歩くことが、新しい発想を生むのに役立つと知ったから",
+					"散歩をすると仕事が早く終わると、上司に言われたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer learned of research showing that walking makes new ideas come more easily, so the walks are part of the work. A change of mood is the old view the writer gave up, and scenery was found not to matter. Detailed calculation is said to go better at the desk, and no boss is mentioned.",
+					"ja": "歩いているときのほうが新しい発想が生まれやすいという研究を知り、散歩も仕事の一部だと考えられるようになったからである。気分転換というのは以前の考えで、景色のいい場所でなくても効果があったとある。細かい計算は机に向かったほうがはかどるとあり、上司の話は出てこない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0016-2",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"発想を広げるときは歩き、まとめるときは机に向かうなど、作業によって場所を変えるとよい。",
+					"どんな仕事も、机に向かうより歩きながら考えたほうがはかどる。",
+					"散歩は気分転換にはなるが、アイデアを生むのには役に立たない。",
+					"新しい発想を生むには、景色のいい場所を選んで歩くことが欠かせない。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last paragraph says to change where you think according to the task: walk to widen ideas, return to the desk to pull them together. Walking is not good for every task, such as precise calculation. It does help ideas, and even walking indoors in the same spot worked, so scenery is not essential.",
+					"ja": "最後の段落で、アイデアを広げる段階では歩き、まとめる段階では机に戻るというように、仕事の中身で場所を変えればよいと述べている。正確さが求められる作業には歩くことは向かないので、どんな仕事もというのは誤り。歩くことは発想に役立ち、室内で同じ所を歩くだけでも効果があったので、景色は欠かせないものではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0017",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "高校時代、私はサッカー部の補欠だった。三年間で公式試合に出たのは、ほんの数分だけである。毎週末、ベンチで仲間のプレーを見ながら、自分はこのチームに必要なのだろうかと考えていた。\n\nそんな私に、監督はある役目を与えた。相手チームの試合を見に行き、選手の動きや得意な攻め方をノートにまとめることだ。最初は、試合に出られない者への慰めのように感じて、気が進まなかった。しかし、続けるうちに、相手の特徴が少しずつ見えてくるようになった。ノートは、三年間で十冊を超えた。私のノートをもとに練習の内容が決まり、それが試合で生かされたこともある。\n\n最後の大会で、チームは県で三位になった。表彰式のあと、キャプテンが「お前のノートがなければ、ここまで来られなかった」と言ってくれた。そのとき初めて、__ベンチにいた三年間は無駄ではなかった__と思えた。\n\nチームの中で目立つのは、試合で点を取る選手だ。しかし、チームを支えているのは、目立つ人だけではない。それぞれが自分にできることを見つけて力を尽くしたとき、チームは本当の意味で一つになるのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0017-1",
+				"stem": "筆者が__ベンチにいた三年間は無駄ではなかった__と思えたのはなぜか。",
+				"choices": [
+					"最後の大会で試合に出て、チームの三位に貢献できたから",
+					"ベンチで仲間のプレーを見ているうちに、サッカーが上手になったから",
+					"監督から、次の年もチームを手伝ってほしいと頼まれたから",
+					"自分のまとめたノートが、チームの成績に役立ったとわかったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The feeling came right after the captain said the team could not have got so far without the writer's notes. The writer played only a few minutes in three years and never says they played in the final tournament. Improving at football and a request from the coach are not mentioned.",
+					"ja": "キャプテンに、ノートがなければここまで来られなかったと言われたときに、そう思えたとある。公式試合には三年間で数分しか出ておらず、最後の大会で活躍したとは書かれていない。サッカーが上手になったことや監督からの頼みも述べられていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0017-2",
+				"stem": "チームについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"チームが勝つためには、点を取る選手を中心に練習するべきだ。",
+					"目立たない人も含め、それぞれが自分の役割に力を尽くすことでチームはまとまる。",
+					"補欠の選手にも、試合に出る機会を平等に与えるべきだ。",
+					"試合に出られない選手は、相手チームの研究をするべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The last paragraph says a team is supported not only by stars, and becomes one when each member finds what they can do and gives their all. Practising around the scorers goes against that. Equal playing time is not argued, and scouting was the writer's own role, not a rule for all reserves.",
+					"ja": "最後の段落に、チームを支えているのは目立つ人だけではなく、それぞれが自分にできることに力を尽くしたとき一つになるとある。点を取る選手中心というのはこれに反する。出場機会の平等は主張しておらず、相手の研究は筆者の役目であって、補欠全員がすべきこととは言っていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0018",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "旅行に行くと、つい写真を撮りすぎてしまう。有名な建物の前でも、おいしそうな料理の前でも、まずスマートフォンを取り出す。帰ってから数えてみると、三日間で千枚を超えていたこともある。\n\nところが、ある旅行のあと、友人に旅の話をしようとして、困ったことがあった。写真は山ほどあるのに、その場所で何を感じたのかが、ほとんど思い出せないのだ。写真を撮ることに夢中で、目の前の景色をきちんと見ていなかったのかもしれない。\n\nそこで次の旅行では、自分なりの決まりを作った。写真は一か所につき一枚だけ。撮る前に、まず五分間、何もせずに景色を眺める。最初は物足りなく感じたが、そのうち、風の匂いや人々の話し声、光の変わり方といった、写真には写らないものに気づくようになった。不思議なことに、写真の枚数は減ったのに、旅の記憶は前よりずっと鮮やかに残っている。\n\n写真が悪いと言いたいのではない。あとで見返せば、その時の記憶がよみがえる大切な記録になる。ただ、__記録することが目的になってしまうと、肝心の体験が薄くなる__。旅の思い出は、カメラの中だけでなく、自分の中にも残しておきたいものだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0018-1",
+				"stem": "__記録することが目的になってしまうと、肝心の体験が薄くなる__とは、どういうことか。",
+				"choices": [
+					"写真をたくさん撮ると、あとで見返すのに時間がかかりすぎるということ",
+					"写真に写らないものは、旅の記録として残すことができないということ",
+					"旅行の写真は、見返さなければ記録としての意味がないということ",
+					"写真を撮ることに気を取られると、その場で見たり感じたりすることがおろそかになるということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer, busy taking photos, had not really looked at the scenery and could not recall what they felt there. Time spent looking back at photos is not the issue. Smells and voices that photos miss were noticed and kept 'inside oneself', and the text does not say unviewed photos are worthless.",
+					"ja": "写真を撮ることに夢中で景色をきちんと見ておらず、何を感じたかを思い出せなかった経験を指している。見返す時間の長さは問題にしていない。写真に写らないものは自分の中に残せると述べており、見返さない写真に意味がないとも言っていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0018-2",
+				"stem": "筆者が写真を一か所につき一枚だけにしたのはなぜか。",
+				"choices": [
+					"スマートフォンに保存できる写真の数に、限りがあったから",
+					"友人に写真を見せるとき、枚数が多いと迷惑になるから",
+					"写真を撮る前に、目の前の景色をきちんと味わいたかったから",
+					"有名な建物や料理の写真は、撮っても意味がないと思ったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The rule came after the writer realised they had been too busy photographing to look properly; it goes with spending five minutes just gazing first. Phone storage is never mentioned. The trouble with the friend was not remembering feelings, not too many photos, and the writer says photos are valuable records.",
+					"ja": "写真に夢中で景色を見ていなかったと気づき、撮る前に五分間眺めることと合わせて作った決まりである。保存できる数の話はない。友人との件で困ったのは感じたことを思い出せなかったことで、写真の枚数ではない。写真は大切な記録だとも述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0019",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "子どもの頃、家の近くに銭湯があった。家に風呂はあったが、週に一度、祖父に連れられて通うのが楽しみだった。大きな湯船に足を伸ばしてつかり、壁に描かれた富士山を眺める。上がったあとに飲む冷たい牛乳の味は、今でも覚えている。\n\nその銭湯は、私が中学生の時に閉店した。家庭に風呂があるのが当たり前になり、客が減ったからだ。全国的に見ても、銭湯の数はこの数十年で大きく減っている。\n\nだが最近、銭湯が少し見直されているという。若い人が古い銭湯を受け継ぎ、内装を明るくしたり、音楽のイベントを開いたりして、新しい客を呼び込んでいるのだ。私も先日、近くにできた銭湯に行ってみた。驚いたのは、客の年齢がさまざまだったことだ。仕事帰りの会社員、学生のグループ、そして常連らしいお年寄り。湯船では、見知らぬ人どうしが自然に言葉を交わしていた。\n\n__銭湯は、ただ体を洗う場所ではない__のだと思う。家に風呂がある時代に銭湯が求められているとすれば、それは、知らない人と同じ湯につかり、少しだけ言葉を交わす、そんな緩やかなつながりを人々が求めているからではないだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0019-1",
+				"stem": "__銭湯は、ただ体を洗う場所ではない__とあるが、筆者は銭湯をどのような場所だと考えているか。",
+				"choices": [
+					"家に風呂がない人が、体を清潔に保つための場所",
+					"子どもの頃の思い出を、懐かしむための場所",
+					"若い人が、音楽のイベントを楽しむための場所",
+					"年齢や立場の違う人どうしが、気軽に触れ合える場所"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The last paragraph says people want the loose connection of sharing a bath with strangers and exchanging a few words, as with the mixed ages the writer saw. People today have baths at home, so cleanliness is exactly what 'not just a place to wash' sets aside. The childhood memories are personal background, and music events are only one way new owners draw customers.",
+					"ja": "最後の段落に、知らない人と同じ湯につかり少し言葉を交わす緩やかなつながりが求められているとあり、さまざまな年齢の客の様子がその例である。家に風呂がある時代の話なので、体を清潔にする場所というのは「ただ体を洗う場所」そのものである。子どもの頃の思い出は筆者個人の話で、音楽のイベントは客を呼ぶ工夫の一つにすぎない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0019-2",
+				"stem": "筆者が子どもの頃に通っていた銭湯が閉店したのはなぜか。",
+				"choices": [
+					"家に風呂があるのが普通になり、客が減ったから",
+					"店を受け継ぐ若い人がいなかったから",
+					"建物が古くなり、内装を直す必要があったから",
+					"近くに新しい銭湯ができて、客を取られたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The second paragraph gives the reason: having a bath at home became normal and customers fell away. Young people taking over and redecorating belong to the recent revival, not to the closure. The new bathhouse nearby is one the writer visited recently, long after.",
+					"ja": "第二段落に、家庭に風呂があるのが当たり前になり、客が減ったからとある。若い人が受け継いだり内装を明るくしたりするのは最近の話で、閉店の理由ではない。近くにできた銭湯は最近行ったもので、閉店の原因ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0020",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "近所の池で、見慣れないカメを見かけた。調べてみると、もともとは外国から持ち込まれ、ペットとして売られていた種類だという。飼い主が大きくなって世話をしきれなくなり、池や川に放したものが増えたらしい。\n\nこうした外来種は、各地で問題になっている。もとからいる生き物を食べたり、えさや住む場所を奪ったりして、その土地の自然のバランスを崩してしまうことがあるからだ。一度増えてしまうと、取り除くには長い時間と多くの費用がかかる。\n\nこの話を聞くと、外来種そのものが悪者のように思えるかもしれない。しかし、カメたちは自分の意思で日本に来たわけではない。人間に連れて来られ、人間の都合で放されて、そこで懸命に生きているだけだ。__責められるべきは、カメではない__。\n\n問題を広げないために大切なのは、生き物を飼う前に、その生き物が何年生きるのか、どれほど大きくなるのかを知っておくことだ。そして、飼い始めたら最後まで責任を持つこと。外来種の問題は、遠い自然の話ではなく、私たち一人一人の生き物との付き合い方の問題なのである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0020-1",
+				"stem": "__責められるべきは、カメではない__とは、どういうことか。",
+				"choices": [
+					"カメはもとからいる生き物に害を与えていないので、取り除く必要はないということ",
+					"問題になっているのはカメではなく、ほかの外来種のほうだということ",
+					"カメを放した飼い主を探し出して、罰を与えるべきだということ",
+					"問題の原因は、生き物を持ち込んだり放したりした人間の側にあるということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The turtles were brought by people and released for people's convenience, so the fault lies with humans. The text says such species do harm native wildlife; the writer only refuses to blame the animals for it. Other species are not singled out, and the writer's answer is responsible pet keeping, not punishment.",
+					"ja": "カメは人間に連れて来られ、人間の都合で放されたのだから、原因は人間にあるという意味である。外来種は在来の生き物に害を与えることがあると述べており、害がないとは言っていない。ほかの外来種の話ではなく、筆者が求めるのは罰ではなく、飼う人が責任を持つことである。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0020-2",
+				"stem": "外来種の問題について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"生き物を飼う人が、よく知ったうえで最後まで責任を持つことが大切だ。",
+					"外来種は自然のバランスを崩すので、すべてすぐに取り除くべきだ。",
+					"外来種のペットを売ることを、法律で禁止するべきだ。",
+					"外来種の問題は専門家に任せるべき、遠い自然の話だ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last paragraph asks people to learn how long a pet lives and how big it grows, then take responsibility to the end. Removal is mentioned only as costly and slow, not as the writer's proposal. Laws are not discussed, and the writer says it is not a distant nature issue but about each of us.",
+					"ja": "最後の段落に、飼う前に寿命や大きさを知り、最後まで責任を持つことが大切だとある。取り除くことは時間と費用がかかると述べているだけで、筆者の主張ではない。法律の話はなく、遠い自然の話ではなく一人一人の問題だと述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0021",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "日本の電車は時間に正確なことで知られている。数分遅れただけで、駅では「ご迷惑をおかけして申し訳ございません」という放送が流れる。海外から来た友人は、これを聞いて目を丸くしていた。彼の国では、十分や二十分の遅れは珍しくないそうだ。\n\n時間を守ることは、確かに大切だ。電車が予定通りに来るから、私たちは乗り換えの時間まで細かく計画を立てられる。社会の多くの仕組みが、この正確さを前提に成り立っている。\n\nその一方で、__正確さを求めすぎることの危うさ__も考えておく必要があるだろう。少しの遅れも許されないとなれば、働く人は常に大きな緊張を強いられる。遅れを取り戻そうと急ぐことが、事故につながる可能性もある。また、利用する側も、数分の遅れにいらいらし、駅員に強い言葉をぶつけてしまうことがある。\n\n友人は、「数分遅れても世界は終わらないよ」と笑っていた。もちろん、時間に正確な電車は、日本が誇っていいことだ。ただ、それが当たり前ではなく、多くの人の努力によって支えられていることを忘れずにいたい。そうすれば、たまの遅れにも、もう少しおおらかになれるのではないだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0021-1",
+				"stem": "__正確さを求めすぎることの危うさ__の例として、本文に合うのはどれか。",
+				"choices": [
+					"乗り換えの時間まで細かく計画を立てる人が、減ってしまうこと",
+					"海外から来た人が、日本の電車を利用しにくくなること",
+					"遅れを取り戻そうと急ぐことで、事故が起きるおそれがあること",
+					"電車が遅れたときに、駅で謝罪の放送が流れなくなること"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The paragraph lists strain on workers, the risk of accidents from hurrying to make up time, and passengers taking it out on staff. Planning transfers precisely is a benefit of punctuality, given in the paragraph before. Visitors finding trains hard to use and announcements stopping are not mentioned.",
+					"ja": "同じ段落に、働く人の緊張、遅れを取り戻そうと急ぐことによる事故の可能性、駅員に強い言葉をぶつける利用者が挙げられている。乗り換えの計画が立てられるのは正確さの良い点として前の段落に出ている。海外の人の利用や放送がなくなることは述べていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0021-2",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"日本の電車も、海外のように十分程度の遅れは許されるようにするべきだ。",
+					"電車の正確さは社会を支えているので、少しの遅れも許されるべきではない。",
+					"数分の遅れで謝罪の放送を流すのは、やめたほうがよい。",
+					"電車の正確さは多くの人の努力で支えられていると考え、少しの遅れには寛容になりたい。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The last paragraph says punctual trains are something to be proud of, kept up by many people's efforts, and that remembering this would make us more relaxed about the odd delay. The writer does not call for ten-minute delays to become normal, and warns against allowing no delay at all. The apology announcements are only described, not criticised.",
+					"ja": "最後の段落で、正確な電車は誇っていいが、多くの人の努力で支えられていることを忘れなければ、たまの遅れにもおおらかになれると述べている。十分程度の遅れを当たり前にせよとは言っておらず、少しの遅れも許さないという態度はむしろ危ういとしている。謝罪の放送をやめるべきだとも述べていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0022",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "アルバイト先の後輩に、「敬語がうまく使えなくて、お客さんと話すのが怖い」と相談された。尊敬語と謙譲語の区別があいまいで、間違えたら失礼になると思うと、言葉が出てこなくなるのだという。\n\n気持ちはよくわかる。私も働き始めた頃は同じだった。「おっしゃる」と「申す」を取り違えて、先輩に注意されたこともある。しかし、ある常連のお客さんの言葉で、考え方が変わった。私が緊張しながら言葉を選んでいると、その人は「言葉より、その一生懸命さが伝わってくるよ」と言ってくれたのだ。\n\n敬語は、相手への敬意を表すための道具である。道具を正しく使えるに越したことはないが、大切なのは、それを使って何を伝えるかだ。どれほど正しい敬語を使っても、面倒そうな態度で話せば、相手は不快に感じるだろう。逆に、多少言い間違えても、相手を大切に思う気持ちがあれば、それはきちんと伝わる。\n\n後輩には、__間違いを恐れて黙ってしまうのが一番もったいない__と伝えた。正しい使い方は、働きながら少しずつ覚えていけばいい。まずは、相手の目を見て、気持ちを込めて話すことから始めてほしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0022-1",
+				"stem": "筆者が後輩に__間違いを恐れて黙ってしまうのが一番もったいない__と伝えたのはなぜか。",
+				"choices": [
+					"多少言い間違えても、相手を大切に思う気持ちは伝わると考えているから",
+					"正しい敬語を使えば、どんな態度でも相手に失礼にならないから",
+					"黙っていると、先輩に注意されることが多くなるから",
+					"敬語は難しいので、無理に覚えなくてもいいと考えているから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The third paragraph says that even with some slips, a caring attitude gets through, so staying silent wastes that chance. The text says correct keigo with a bored attitude still offends. Being told off by seniors happened over a mistake, not silence, and the writer still expects the junior to learn the correct forms gradually.",
+					"ja": "第三段落に、多少言い間違えても相手を大切に思う気持ちがあれば伝わるとあり、黙ってしまえばそれも伝わらない。正しい敬語でも面倒そうな態度なら相手は不快に感じるとある。先輩に注意されたのは言い間違えたときで、黙っていたからではない。正しい使い方は少しずつ覚えればいいと述べており、覚えなくてよいとは言っていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0022-2",
+				"stem": "敬語について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"尊敬語と謙譲語の区別を、働き始める前に完全に覚えるべきだ。",
+					"敬語は相手との距離を作るので、親しいお客さんには使わなくてよい。",
+					"正しく使えるほうがよいが、それ以上に相手を思う気持ちが大切だ。",
+					"気持ちさえ伝われば、敬語を覚える必要はない。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer says it is best to use keigo correctly (に越したことはない), but what matters is what you convey with it. Correct forms can be learned on the job, not before starting. Keigo and distance are not discussed, and the writer does want correct use learned over time.",
+					"ja": "「正しく使えるに越したことはないが、大切なのは何を伝えるかだ」と述べている。正しい使い方は働きながら覚えればいいので、働く前に完全にというのは合わない。距離の話は出てこず、少しずつ覚えていけばいいとしているので、覚える必要がないとも言っていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0023",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "月に一度、地域の公民館で「修理カフェ」が開かれている。壊れた家電やおもちゃ、服などを持ち込むと、修理の得意なボランティアが一緒に直してくれるという集まりだ。先日、動かなくなった扇風機を持って参加してみた。\n\n驚いたのは、ボランティアの人が、すぐには直してくれなかったことだ。「まず一緒に中を開けてみましょう」と言われ、私はドライバーを渡された。言われるままにねじを外し、部品を一つずつ確かめていくと、原因はモーターの近くにたまったほこりだとわかった。掃除をして組み立て直すと、扇風機は再び回り始めた。\n\n係の人によると、ここでは修理を代わりにすることより、持ち主が自分の手で直すことを大切にしているそうだ。一度自分で直した経験があれば、次に壊れたとき、すぐに捨てずに中を開けてみようと思える。__直し方を教えることは、物を長く使う習慣を育てること__なのだという。\n\n壊れたらすぐ買い替えるのが当たり前になった今、物の中身を知る機会はほとんどない。扇風機を買い替えていたら、ほこりが原因だったことも知らないままだっただろう。自分で直した扇風機は、以前より少しだけ愛着のある物になった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0023-1",
+				"stem": "ボランティアの人がすぐには直してくれなかったのはなぜか。",
+				"choices": [
+					"扇風機を直すには、特別な部品を取り寄せる必要があったから",
+					"持ち主が自分の手で直す経験をすることを、大切にしているから",
+					"ボランティアの人も、扇風機の直し方を知らなかったから",
+					"修理を頼む人が多く、順番を待たなければならなかったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The organiser explains that the café values owners fixing things with their own hands more than repairing for them. The fan only needed cleaning, so no special part was required. Nothing suggests the volunteer lacked skill or that there was a queue.",
+					"ja": "係の人の説明に、修理を代わりにするより、持ち主が自分の手で直すことを大切にしているとある。原因はほこりで、掃除をしたら直ったので、特別な部品は必要なかった。ボランティアが直し方を知らなかったことや、順番待ちについては書かれていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0023-2",
+				"stem": "__直し方を教えることは、物を長く使う習慣を育てること__とは、どういうことか。",
+				"choices": [
+					"直し方を覚えれば、修理カフェのボランティアとして参加できるということ",
+					"直し方を知っていれば、物が壊れにくくなるということ",
+					"物を長く使うためには、こまめに掃除をすることが必要だということ",
+					"自分で直した経験があると、壊れてもすぐに捨てずに直そうとするようになるということ"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The sentence before says that once you have repaired something yourself, next time it breaks you will open it up instead of throwing it away. Becoming a volunteer is not mentioned. Knowing how to repair does not stop things breaking, and cleaning was only this fan's particular fix.",
+					"ja": "直前に、一度自分で直した経験があれば、次に壊れたときすぐに捨てずに中を開けてみようと思えるとある。ボランティアになる話は出てこない。直し方を知っても物が壊れにくくなるわけではなく、掃除はこの扇風機の場合の直し方にすぎない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0024",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "大人になってからピアノを習い始めた。好きな曲を弾けるようになりたくて教室に通い始めたのだが、先生は最初の数か月、指の練習ばかりをさせた。ドレミファソと順に弾く、単純な練習である。正直、退屈で、早く曲を弾かせてほしいと思っていた。\n\nある日、思い切って先生にそう伝えた。すると先生は、「好きな曲を弾くのは、もちろんいいことです。でも、基礎がないまま難しい曲に挑戦すると、弾けないところで何度もつまずいて、嫌になってしまう人が多いんです」と言った。基礎の練習は、好きな曲を楽しく弾くための準備なのだという。\n\nそれから半年ほどして、ようやく簡単な曲を習い始めた。驚いたことに、思っていたよりずっと楽に指が動いた。退屈だと思っていた練習が、知らないうちに力になっていたのだ。先生も「よく続けましたね」と笑ってくれた。\n\n何かを学ぶとき、私たちはつい、すぐに成果の見えることばかりしたくなる。しかし、__遠回りに見える道が、結局は近道だった__ということは多い。基礎の練習を続けることは、楽しみを先に延ばすことではなく、もっと大きな楽しみに出会うための準備なのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0024-1",
+				"stem": "先生が最初の数か月、指の練習ばかりをさせたのはなぜか。",
+				"choices": [
+					"大人は子どもより指が動きにくく、曲を弾くのは難しいから",
+					"基礎がないまま難しい曲に挑戦すると、つまずいて嫌になる人が多いから",
+					"筆者が弾きたい曲は難しすぎて、教室では教えられないから",
+					"基礎の練習を終えないと曲を習えないという、教室の決まりがあるから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The teacher says that without basics, people trip up again and again on hard passages and come to hate it; the drills prepare you to enjoy songs. Adults' fingers, the difficulty of the writer's chosen song and a school rule are never mentioned.",
+					"ja": "先生は、基礎がないまま難しい曲に挑戦すると何度もつまずいて嫌になってしまう人が多いと言っている。大人の指の動きや、筆者が弾きたい曲の難しさ、教室の決まりについては述べていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0024-2",
+				"stem": "__遠回りに見える道が、結局は近道だった__とは、筆者の場合、どういうことか。",
+				"choices": [
+					"好きな曲を先に練習したことで、基礎も自然に身についたということ",
+					"教室をやめて一人で練習したほうが、早く上達したということ",
+					"退屈な基礎練習を続けたことで、曲を楽に弾けるようになったということ",
+					"基礎練習に時間をかけすぎて、曲を習い始めるのが遅れたということ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The drills that felt like a detour turned out to make the songs easy: the writer's fingers moved far more freely than expected. The writer did the basics first, not songs, and kept going to lessons. Starting songs late is the 'detour' itself, not the shortcut.",
+					"ja": "遠回りに見えた基礎練習が力になり、曲を習い始めると思ったより楽に指が動いたことを指す。筆者は曲より先に基礎を練習しており、教室もやめていない。曲を習い始めるのが遅れたことは「遠回り」の部分で、「近道だった」という意味とは逆である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0025",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "財布の中を整理していたら、ポイントカードが二十枚以上出てきた。スーパー、ドラッグストア、本屋、カフェ。どれも「ポイントがたまってお得ですよ」と言われて作ったものだが、実際に使っているのは三、四枚しかない。\n\nポイントがたまるのは、確かにうれしい。百円で一ポイント、五百ポイントで五百円引き。そう聞くと、同じ物を買うならポイントがつく店で買おうと思う。しかし、よく考えてみると、ポイントのために必要のない物まで買っていることがある。「あと少し買えばポイントが二倍になる」と言われて、予定になかったお菓子をかごに入れたことは、一度や二度ではない。\n\n店がポイントを配るのは、客に何度も来てもらうためである。客にとっての「お得」は、店にとっても売り上げを増やす手段なのだ。__それ自体は悪いことではない__。上手に使えば、節約に役立つのも事実だ。\n\n問題は、ポイントに振り回されてしまうことである。私は、よく使う店のカードだけを残し、ほかは処分することにした。財布が軽くなっただけでなく、買い物のたびに「これは本当に必要か」と考えるようになった。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0025-1",
+				"stem": "__それ自体は悪いことではない__とあるが、何が悪いことではないのか。",
+				"choices": [
+					"客が、ポイントのために予定になかった物を買うこと",
+					"店が、客に何度も来てもらい売り上げを増やすためにポイントを配ること",
+					"客が、使わないポイントカードを何枚も持っていること",
+					"客が、ポイントが二倍になる日を選んで買い物をすること"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "それ points to the sentences just before: shops hand out points to bring customers back and raise sales. Buying unplanned things for points is the very problem the writer goes on to describe. Keeping unused cards and shopping on double-point days are not what the sentence refers to.",
+					"ja": "「それ」は直前の、店が客に何度も来てもらい売り上げを増やすためにポイントを配ることを指す。ポイントのために予定外の物を買うことは、筆者が問題だとしていることである。使わないカードを持つことや、二倍の日を選ぶことを指しているのではない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0025-2",
+				"stem": "ポイントカードについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"店の売り上げを増やすためのものなので、使わないほうがよい。",
+					"ポイントがたまる店で買い物をすれば、必ず節約になる。",
+					"できるだけ多くの店のカードを持って、ポイントをためるとよい。",
+					"上手に使えば役に立つが、ポイントのために不要な物を買わないよう注意が必要だ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer says points help with saving if used well, and the problem is being pushed around by them. Helping shops' sales is called not bad, and the writer keeps the cards of shops used often. Points do not always save money, since they led to buying unneeded snacks, and the writer threw most cards away.",
+					"ja": "上手に使えば節約に役立つが、問題はポイントに振り回されることだと述べている。店の売り上げのためであることは悪くないとし、よく使う店のカードは残している。ポイントのために不要な物を買うこともあるので必ず節約になるとは言えず、カードはむしろ減らしている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0026",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "スーパーに並ぶ野菜は、どれも形や大きさがそろっている。きゅうりはまっすぐで、トマトは丸い。しかし、畑で育つ野菜が、すべてそんなにきれいな形になるわけではない。曲がったきゅうりや、少し傷のあるトマトは「規格外」と呼ばれ、味は変わらないのに、店にはほとんど並ばない。\n\n農家の人に話を聞くと、規格外の野菜は、収穫した量の二、三割にもなることがあるという。その多くは安く加工用に回されるか、畑で捨てられてしまう。手間をかけて育てたのに売り物にならないのは、農家にとってつらいことだ。\n\n最近では、こうした野菜を安く売る直売所や、インターネットで販売する農家も増えてきた。買った人からは「形は悪いけれど、味は濃くておいしい」という声も聞かれる。\n\nなぜ、規格外の野菜は店に並ばないのか。理由の一つは、形がそろっていないと箱に詰めにくく、運びにくいことだという。しかし、それだけではないだろう。きれいな形の野菜を選んできたのは、ほかでもない私たち消費者でもある。__見た目で野菜を選ぶ習慣__を少し見直すだけで、捨てられる野菜を減らすことができるのではないだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0026-1",
+				"stem": "本文によると、規格外の野菜がスーパーにほとんど並ばない理由の一つは何か。",
+				"choices": [
+					"形がそろっていないと、箱に詰めたり運んだりしにくいから",
+					"形が悪い野菜は、味も落ちることが多いから",
+					"規格外の野菜は、収穫できる量がごく少ないから",
+					"農家が、規格外の野菜を直売所でしか売らないから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The last paragraph names packing and transport as one reason. The text says the taste is the same, and buyers even find it richer. Such vegetables can be twenty to thirty percent of the harvest, and selling at farm stands is a recent alternative, not the reason they are missing from shops.",
+					"ja": "最後の段落に、形がそろっていないと箱に詰めにくく運びにくいことが理由の一つとある。味は変わらないとあり、買った人もおいしいと言っている。収穫量の二、三割にもなることがあるので少なくはなく、直売所での販売は最近の取り組みであって、店に並ばない理由ではない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0026-2",
+				"stem": "筆者の考えに合うのはどれか。",
+				"choices": [
+					"農家は、形のそろった野菜を作る技術を高めるべきだ。",
+					"規格外の野菜は、すべて加工用に回すべきだ。",
+					"消費者が見た目にこだわりすぎなければ、捨てられる野菜を減らせる。",
+					"スーパーは、規格外の野菜を高い値段で買い取るべきだ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer points out that consumers have been choosing good-looking vegetables and suggests rethinking that habit to cut waste. The writer asks nothing of farmers' techniques. Processing is where such vegetables already go cheaply, not a proposal, and no demand on supermarket prices is made.",
+					"ja": "筆者は、きれいな野菜を選んできたのは消費者でもあり、見た目で選ぶ習慣を見直せば捨てられる野菜を減らせると述べている。農家の技術については述べていない。加工用に回されるのは現状の説明で、筆者の提案ではない。スーパーの買い取り価格にも触れていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0027",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "遠くに住む祖母と、週に一度、動画通話をしている。始めたのは二年前だ。祖母は機械が苦手で、最初はスマートフォンの持ち方もわからず、画面には天井や祖母のあごばかりが映っていた。\n\nそれでも、祖母は練習をやめなかった。近所の人に教わり、使い方を紙に書いて壁に貼ったという。今では、自分から通話をかけてくるようになり、庭に咲いた花をカメラで見せてくれることもある。\n\n画面越しに顔を見ながら話せるのは、電話とはまったく違う。声だけでは分からない顔色や表情から、元気かどうかがよくわかる。祖母も、私の部屋の様子を見て、「ちゃんと片付けなさい」と笑うようになった。\n\nとはいえ、画面越しの会話には限りもある。先日、久しぶりに祖母の家を訪ねたとき、祖母は私の手を両手で包むように握り、しばらく離さなかった。その手の温かさは、どんなに鮮明な画面でも伝わらないものだった。\n\n__便利な道具は、会えない時間を埋めてはくれるが、会うことの代わりにはならない__。だからこそ、動画通話で日々の様子を伝え合いながら、年に数回は、直接会いに行こうと思っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0027-1",
+				"stem": "__便利な道具は、会えない時間を埋めてはくれるが、会うことの代わりにはならない__とは、どういうことか。",
+				"choices": [
+					"動画通話は使い方が難しいので、お年寄りとは直接会って話すほうがよいということ",
+					"動画通話で離れていてもつながりを保てるが、直接会わなければ伝わらないものがあるということ",
+					"動画通話では顔色や表情がわからないので、相手の様子を知るには会うしかないということ",
+					"会えない時間が長くなると、動画通話をしても関係が薄くなってしまうということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Video calls let them see each other's faces and keep in touch, but the warmth of grandmother's hands could not come through a screen. The grandmother learned the app and now calls herself, so difficulty is not the point. The text says faces and colour show clearly on video, and the relationship is not said to fade.",
+					"ja": "動画通話で日々の様子を伝え合えるが、祖母の手の温かさは画面では伝わらなかったことを受けた言葉である。祖母は練習して自分から通話をかけるようになったので、難しいから会うほうがよいという話ではない。画面越しなら顔色や表情がわかるとあり、関係が薄くなるとも述べていない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0027-2",
+				"stem": "祖母が今では自分から通話をかけてくるようになったのはなぜか。",
+				"choices": [
+					"機械が苦手でもあきらめず、人に教わったりメモを貼ったりして練習したから",
+					"筆者が祖母の家に通って、使い方を丁寧に教えたから",
+					"庭に咲いた花を、どうしても筆者に見せたかったから",
+					"スマートフォンをやめて、もっと使いやすい機械に替えたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The second paragraph says she kept practising, learned from neighbours and stuck written instructions on the wall. Her teachers were neighbours, and the writer's visit was a rare one (久しぶり). Showing flowers is something she does now, not the cause, and no change of device is mentioned.",
+					"ja": "第二段落に、祖母は練習をやめず、近所の人に教わり、使い方を紙に書いて壁に貼ったとある。教えたのは近所の人で、筆者が祖母の家を訪ねたのは久しぶりである。花を見せるのは今できるようになったことで、理由ではない。機械を替えたとも書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0028",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "夏休みの宿題で、最も嫌われているものの一つが読書感想文だろう。私も子どもの頃は苦手だった。本を読むのは好きだったのに、感想文を書かなければならないと思うと、読むこと自体が楽しめなくなった。\n\n今思えば、苦手だった理由ははっきりしている。「立派な感想」を書かなければならないと思い込んでいたのだ。主人公の行動から何を学んだか、自分の生活にどう生かすか。そうした大人が喜びそうな言葉を探しているうちに、自分が本当に感じたことは、どこかへ行ってしまった。\n\n小学校の教師になった今、私は子どもたちに、感想文の最初に「一番心に残った場面」を一つだけ書くように言っている。そして、なぜそこが残ったのかを、自分の言葉で説明してもらう。「主人公がずるいと思った」「よくわからなかった」でもかまわない。正しい感想などというものはないからだ。\n\nそうすると、子どもたちの文章は見違えるように生き生きとしてくる。「よくわからなかった」から始まった文章が、最後には主人公の気持ちを真剣に考える内容になっていたこともある。感想文の目的は、本を読んで自分の心がどう動いたかに気づくことだと思う。立派な言葉は、そのあとからついてくればいい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0028-1",
+				"stem": "筆者が子どもの頃、読書感想文が苦手だったのはなぜか。",
+				"choices": [
+					"本を読むのが嫌いで、最後まで読めなかったから",
+					"一番心に残った場面を、一つに決められなかったから",
+					"大人が喜ぶような立派な感想を書かなければならないと思い込んでいたから",
+					"主人公の行動が、自分の生活と関係がなかったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The second paragraph says the writer believed they had to write an impressive opinion and hunted for words adults would like. The writer liked reading as a child. Choosing one memorable scene is the method the writer now uses as a teacher, and the hero's relevance to daily life was part of the 'impressive' formula, not a problem in itself.",
+					"ja": "第二段落に、「立派な感想」を書かなければならないと思い込み、大人が喜びそうな言葉を探していたとある。本を読むのは好きだったと書かれている。心に残った場面を一つ書くのは、教師になった今の指導の方法である。主人公の行動を生活にどう生かすかは「立派な感想」の例として出ているだけである。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0028-2",
+				"stem": "読書感想文について、筆者の考えに合うのはどれか。",
+				"choices": [
+					"主人公の行動から学んだことと、それを生活にどう生かすかを書くべきだ。",
+					"立派な言葉より、本を読んで自分が感じたことを素直に書くことが大切だ。",
+					"「よくわからなかった」という感想は、読み直してから書き直させるべきだ。",
+					"子どもが嫌がるので、夏休みの宿題からなくすべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer says the aim is to notice how your own heart moved, and that fine words can come later. Lessons from the hero and how to apply them are the 'impressive' answers that crowded out real feelings. 'I didn't understand' is explicitly accepted, and the writer does not call for scrapping the assignment.",
+					"ja": "感想文の目的は自分の心がどう動いたかに気づくことで、立派な言葉はあとからでいいと述べている。主人公から学んだことを書くのは、本当の気持ちを見失わせた「立派な感想」の例である。「よくわからなかった」でもかまわないとあり、宿題をなくせとも言っていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0029",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私の住むマンションでは、年に一度、防災訓練が行われる。ところが、参加する住民は毎年わずかだ。管理組合の担当になった昨年、その理由を何人かに聞いてみた。返ってきた答えで多かったのは、「毎年同じことをするだけだから」というものだった。\n\n確かに、これまでの訓練は、非常ベルが鳴ったら階段で外に出て、消火器の使い方の説明を聞いて終わり、という内容だった。一度参加すれば十分だと感じるのも無理はない。\n\nそこで今年は、内容を変えてみた。「夜中に大きな地震が起き、電気と水道が三日間止まった」という場面を想定し、各家庭で何が困るかを話し合ってもらったのだ。トイレはどうするか、冷蔵庫の食べ物はどうするか、エレベーターが止まったら上の階のお年寄りはどうするか。話し合ううちに、多くの人が自分の家に足りない物に気づいた。\n\n今年の参加者は、去年の三倍になった。終わったあと、「隣に住んでいる人の顔を初めて知った」と言う人もいた。__訓練の本当の目的__は、決められた動きを覚えることだけではない。災害が起きたとき、自分と周りの人に何が必要かを、前もって具体的に考えておくことなのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0029-1",
+				"stem": "以前、防災訓練に参加する住民が少なかったのはなぜか。",
+				"choices": [
+					"毎年同じ内容で、一度参加すれば十分だと思われていたから",
+					"訓練が夜中に行われ、参加しにくかったから",
+					"知らない住民と話し合うのが、面倒だったから",
+					"消火器の使い方の説明が、難しくてわかりにくかったから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Residents most often answered that it was the same every year, and the writer agrees that one visit felt like enough. 'At night' belongs to the scenario of this year's drill, not to when drills were held. Discussion with neighbours was this year's new idea, and nobody said the extinguisher talk was hard.",
+					"ja": "住民の答えで多かったのは「毎年同じことをするだけだから」で、筆者も一度参加すれば十分と感じるのも無理はないと述べている。「夜中」は今年の訓練で想定した場面で、訓練の時間ではない。話し合いは今年から始めたもので、消火器の説明が難しいという声もない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0029-2",
+				"stem": "__訓練の本当の目的__として、筆者の考えに合うのはどれか。",
+				"choices": [
+					"非常ベルが鳴ったときの決められた動きを、確実に覚えること",
+					"災害時に自分や周りの人に何が必要かを、前もって具体的に考えておくこと",
+					"マンションの住民どうしが顔を知り、仲良くなること",
+					"災害に備えて、各家庭で同じ防災用品をそろえること"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The last sentence states it: thinking concretely in advance about what you and those around you will need. Learning set moves is called not the only aim (だけではない), so it is not the real one. Meeting neighbours was a welcome side effect, and identical supplies for every home are not suggested; each home found its own gaps.",
+					"ja": "最後の文に、災害時に自分と周りの人に何が必要かを前もって具体的に考えておくことだとある。決められた動きを覚えることは「だけではない」とされており、本当の目的とは言えない。隣人の顔を知ったのは訓練の副産物で、同じ防災用品をそろえるとも述べておらず、各家庭が自分の足りない物に気づいたのである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0030",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "毎年春になると、近所の古い商店の軒下にツバメがやって来て巣を作る。店の主人は、巣の下に段ボールを置いて、ふんで店先が汚れないようにしている。「掃除は大変だけど、ツバメが来ると春が来たって感じがするからね」と笑う。\n\nツバメが人の家に巣を作るのには、理由があるという。カラスやヘビなど、ひなを狙う動物は、人がよく出入りする場所には近づきにくい。つまりツバメは、人間のそばにいることで、自分たちの子どもを守っているのだ。昔から、日本ではツバメが巣を作る家は縁起がいいと言われ、人々も巣を大切にしてきた。\n\nところが最近、ツバメの数が減っているという調査がある。理由の一つは、巣を作れる場所が少なくなったことだ。軒下のない家が増えたうえ、ふんを嫌って巣を取り除いてしまう人もいる。せっかく巣を作っても、ひなが育つ前に壊されてしまうこともあるという。\n\nツバメは、人間を信じて巣を作る鳥だと言えるかもしれない。その信頼に応えられるかどうかは、私たちにかかっている。少しの汚れや手間を受け入れることは、__ツバメと人間が長い間続けてきた関係__を守ることにつながるのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0030-1",
+				"stem": "本文によると、ツバメが人の家に巣を作るのはなぜか。",
+				"choices": [
+					"人の家の近くには、えさになる虫が多いから",
+					"人がふんを掃除してくれるので、巣が清潔に保たれるから",
+					"縁起がいいと考える人間が、巣を作る場所を用意するから",
+					"ひなを狙う動物が、人の出入りの多い場所には近づきにくいから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The second paragraph says crows and snakes avoid places where people come and go, so nesting near people protects the chicks. Insects are not mentioned. The cardboard and cleaning are the shop owner's choice to protect his shopfront, and 'good luck' explains why people value the nests, not why swallows choose houses.",
+					"ja": "第二段落に、カラスやヘビは人がよく出入りする場所に近づきにくいので、ツバメは人のそばでひなを守っているとある。えさの虫の話はない。掃除は店の主人が店先を汚さないためにしていることで、縁起がいいというのは人が巣を大切にしてきた理由であって、ツバメが人の家を選ぶ理由ではない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0030-2",
+				"stem": "__ツバメと人間が長い間続けてきた関係__とは、どのような関係か。",
+				"choices": [
+					"ツバメが人のそばで子育てをし、人がその巣を大切にしてきた関係",
+					"人がツバメにえさを与え、ツバメが畑の害虫を食べてきた関係",
+					"ツバメが春を知らせ、人がそれに合わせて畑仕事をしてきた関係",
+					"ツバメのふんを嫌って、人が巣を取り除いてきた関係"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The text says swallows raise chicks near people for safety and that people have long treasured the nests as lucky. Feeding and pest control, and farm work timed by swallows, are not in the text; the owner only says they make him feel spring. Removing nests is the recent behaviour that threatens the relationship.",
+					"ja": "ツバメは人のそばでひなを守り、人は昔から縁起がいいとして巣を大切にしてきたとある。えさや害虫、畑仕事の話は本文にない。店の主人はツバメで春を感じると言っているだけである。巣を取り除くのは最近の行動で、関係を壊すものとして書かれている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0031",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私の部署では、半年前から会議の時間を原則三十分までと決めた。それまでは、一時間の予定の会議が二時間近くに延びることも珍しくなかった。\n\n最初は、そんな短い時間で話がまとまるはずがないという声が多かった。ところが、実際にやってみると、案外うまくいった。時間が限られているので、参加者は事前に資料を読んでくるようになり、会議の場では説明を省いて、意見を出し合うことに集中できるようになったのだ。話が本題からそれそうになると、誰かが時計を指さして笑う。それだけで、自然に話が戻る。\n\nもっとも、すべてがうまくいったわけではない。重要な判断が必要な議題では、三十分では議論が足りず、結論を急ぎすぎたこともある。そこで今は、議題によっては例外として一時間を認めている。\n\nこの経験から学んだのは、時間の長さそのものより、限られた時間をどう使うかが大切だということだ。長く話し合えば良い結論が出るとは限らない。一方で、短ければいいというものでもない。決まりを作ったあとも、うまくいっているかを確かめ、必要に応じて変えていく。それが、本当の意味で__会議を見直す__ということなのだろう。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0031-1",
+				"stem": "会議の時間を短くしても、うまくいったのはなぜか。",
+				"choices": [
+					"重要な議題を、すべて別の日に回すようにしたから",
+					"参加者が事前に資料を読み、会議では意見を出し合うことに集中したから",
+					"会議に参加する人の数を、以前より減らしたから",
+					"司会者が時計を見ながら、発言の順番を決めたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The second paragraph explains that with limited time people read the papers beforehand and skipped explanations to focus on exchanging views. Important topics now get an hour as an exception rather than being postponed. Fewer participants are not mentioned, and pointing at the clock is something anyone does with a smile, not a chair setting the order.",
+					"ja": "第二段落に、参加者が事前に資料を読むようになり、会議では意見を出し合うことに集中できたとある。重要な議題は別の日に回すのではなく、例外として一時間を認めている。参加者を減らした話はなく、時計を指さすのは誰かが笑ってすることで、司会者が順番を決めるのではない。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0031-2",
+				"stem": "__会議を見直す__とあるが、筆者はどうすることだと考えているか。",
+				"choices": [
+					"どんな議題でも、会議を三十分以内に終えるようにすること",
+					"重要な議題ほど、時間を気にせずに十分に話し合うこと",
+					"会議の時間をできるだけ短くして、ほかの仕事の時間を増やすこと",
+					"決まりを作ったあとも、うまくいっているかを確かめて、必要に応じて変えていくこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The sentence just before defines it: keep checking whether the rule works and change it as needed, as the team did by allowing an hour for some topics. A strict thirty minutes for everything is what they moved away from. The writer says long talks do not guarantee good results and that shorter is not always better.",
+					"ja": "直前に、決まりを作ったあとも確かめ、必要に応じて変えていくとあり、一部の議題に一時間を認めたのがその例である。すべて三十分以内というのは、改めた点である。長く話せば良い結論が出るとは限らず、短ければいいというものでもないと述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-medium-text-0032",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "今のアパートに引っ越して三か月になるが、隣の部屋に誰が住んでいるのか、まだ知らなかった。都会では珍しくないことだし、特に困ることもないと思っていた。\n\n考えが変わったのは、ある夜の停電がきっかけだった。部屋が真っ暗になり、何が起きたのかわからずに廊下に出ると、隣の部屋の年配の男性も懐中電灯を持って出てきた。男性は、このあたりは時々停電があること、たいてい三十分ほどで直ることを教えてくれた。電気が戻るまで、私たちは廊下で立ち話をした。男性はこのアパートに二十年住んでいて、近くの病院やおいしいパン屋のことまで詳しかった。\n\nそれ以来、廊下で会うとあいさつをするようになった。旅行に行くときには、郵便受けがいっぱいにならないよう、お互いに声をかけ合っている。たいしたことではないが、__隣に知っている人がいるというだけで、部屋に帰るときの気持ちがずいぶん違う__。\n\n近所付き合いというと、面倒なものだと感じる人も多いだろう。私もそうだった。しかし、深い付き合いでなくてもいい。顔を見ればあいさつをする程度の関係が、いざという時に心強い支えになるのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-medium-text-0032-1",
+				"stem": "__隣に知っている人がいるというだけで、部屋に帰るときの気持ちがずいぶん違う__とは、どういうことか。",
+				"choices": [
+					"隣の男性と話すのが楽しみで、早く家に帰りたくなったということ",
+					"隣に顔見知りがいることで、前より安心して暮らせるようになったということ",
+					"隣の男性に気を使って、静かに部屋に帰るようになったということ",
+					"また停電が起きるのではないかと、部屋に帰るのが不安になったということ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Knowing the neighbour, greeting him and watching each other's mailboxes make home feel safer, which leads to the closing idea of reassuring support. Looking forward to talks and being careful to be quiet are not described. The power cut is said to be fixed in about thirty minutes, and the writer's feeling is more at ease, not more anxious.",
+					"ja": "あいさつをし、旅行のときに声をかけ合う相手が隣にいることで安心できるという意味で、最後の「心強い支え」につながる。話すのが楽しみで早く帰りたいとか、気を使って静かにするとかは書かれていない。停電はたいてい三十分ほどで直るとあり、不安になったのではなく安心したのである。"
+				}
+			},
+			{
+				"id": "n2-medium-text-0032-2",
+				"stem": "近所付き合いについて、筆者の考えに合うのはどれか。",
+				"choices": [
+					"都会では、近所の人を知らなくても困ることはない。",
+					"いざという時のために、近所の人とは深く付き合うべきだ。",
+					"深い付き合いでなくても、あいさつをする程度の関係が役に立つ。",
+					"近所付き合いは面倒なので、必要な時だけすればよい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The last paragraph says a relationship of just greeting each other can be a strong support in an emergency. Not needing to know neighbours is the view the writer held before the power cut. Deep ties are explicitly unnecessary, and the writer has moved away from seeing it as a bother.",
+					"ja": "最後の段落に、深い付き合いでなくても、あいさつをする程度の関係がいざという時に心強い支えになるとある。近所の人を知らなくても困らないというのは、停電の前の考えである。深く付き合う必要はないと述べており、面倒だというのも以前の考えである。"
+				}
+			}
+		]
+	}
+]

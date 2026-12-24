@@ -84,6 +84,12 @@ type Input struct {
 	Topics func(key string) []string
 	// Grammar holds the installed grammar points (`<packId>:<lessonId>`).
 	Grammar map[string]bool
+	// Listed resolves the words the course lists (a unit's `words`, as written there) to dictionary words; a word
+	// missing here is in no dictionary of the server.
+	Listed map[string]ListWord
+	// Explained gives the language an installed grammar pack's lessons are explained in, by pack id, for the packs
+	// not explained in English (their glossLanguage); nil: all English.
+	Explained map[string]string
 }
 
 // Filled is a filled course: the skeleton with each unit's words and lessons (docs/contracts/courses/fill.json).
@@ -150,9 +156,12 @@ type LessonSpec struct {
 	Point      string
 	Available  bool
 	// In is the grammar lesson in other explanation languages (the course's grammarLanguages), by language code.
-	In    map[string]GrammarIn
-	Note  *FilledNote
-	Build []FilledBuild
+	In map[string]GrammarIn
+	// Explained is the language the named grammar lesson is explained in when its pack is installed and not
+	// explained in English (de-course names de-grammar-hr, explained in Croatian); "" otherwise.
+	Explained string
+	Note      *FilledNote
+	Build     []FilledBuild
 }
 
 // GrammarIn is a grammar lesson in another explanation language: its point and whether it is installed.
@@ -218,7 +227,8 @@ func (l LessonSpec) MarshalJSON() ([]byte, error) {
 			Point     string               `json:"point"`
 			Available bool                 `json:"available"`
 			In        map[string]GrammarIn `json:"in,omitempty"`
-		}{l.ID, l.Kind, l.Point, l.Available, l.In})
+			Explained string               `json:"explained,omitempty"`
+		}{l.ID, l.Kind, l.Point, l.Available, l.In, l.Explained})
 	case KindNote:
 		n := l.Note
 		if n == nil {
@@ -293,6 +303,7 @@ func Fill(c *Course, in Input) Filled {
 		}
 	}
 
+	listed := listedUnits(c, in)
 	first := 0 // course position of the section's first unit
 	for _, s := range c.Sections {
 		fs := FilledSection{ID: s.ID, Level: s.Level, Title: s.Title, Exam: s.Level != nil, Units: []FilledUnit{}}
@@ -309,6 +320,8 @@ func Fill(c *Course, in Input) Filled {
 			for _, w := range unplaced {
 				f.Unplaced = append(f.Unplaced, Unplaced{Key: w.w.Key, Form: w.w.Form, Reading: w.w.Reading, Level: w.level, Reason: ReasonCharacterLater})
 			}
+		} else {
+			words = listed.units[s.ID]
 		}
 		for i, u := range s.Units {
 			var uw []candidate
@@ -316,7 +329,7 @@ func Fill(c *Course, in Input) Filled {
 				uw = words[i]
 			}
 			f.Counts.Placed += len(uw)
-			fu := fillUnit(u, uw, in.Grammar, c)
+			fu := fillUnit(u, uw, in, c)
 			if len(fu.Lessons) == 0 && !fu.Test {
 				continue // nothing to do in it: not served (#488)
 			}
@@ -328,6 +341,8 @@ func Fill(c *Course, in Input) Filled {
 		}
 		f.Sections = append(f.Sections, fs)
 	}
+	f.Counts.Candidates += listed.count
+	f.Unplaced = append(f.Unplaced, listed.missing...)
 	f.Counts.Unplaced = len(f.Unplaced)
 	return f
 }
@@ -338,23 +353,13 @@ func candidates(c *Course, in Input, src *Source) (map[int][]candidate, map[int]
 	pool := map[int][]candidate{}
 	names := map[int]string{}
 	seen := map[string]bool{}
-	topicsOf := func(key string) []string {
-		if in.Topics == nil {
-			return []string{}
-		}
-		if t := in.Topics(key); t != nil {
-			return t
-		}
-		return []string{}
-	}
-	ranks := map[string]int{}
-	if in.Frequency != nil {
-		for _, r := range in.Frequency.Rows {
-			if old, ok := ranks[r.Key]; !ok || r.Rank < old {
-				ranks[r.Key] = r.Rank
-			}
+	for _, w := range c.listedWords() { // a listed word is taught where the course lists it, never again by level
+		if lw, ok := in.Listed[w]; ok {
+			seen[lw.Key] = true
 		}
 	}
+	topicsOf := in.topicsOf
+	ranks := in.ranks()
 	skip := map[string]bool{}
 	for _, f := range c.Skip {
 		skip[f] = true
@@ -373,6 +378,8 @@ func candidates(c *Course, in Input, src *Source) (map[int][]candidate, map[int]
 		pool[level] = append(pool[level], cd)
 	}
 	switch {
+	case c.IsSpecial():
+		src.Kind = SourceListed
 	case in.Levels != nil:
 		src.Kind = SourceLevels
 		src.Pack = &in.Levels.Pack
@@ -535,7 +542,8 @@ func orEmpty(l []string) []string {
 }
 
 // fillUnit builds a unit's words and lessons in path order (README "Lessons").
-func fillUnit(u Unit, words []candidate, grammar map[string]bool, c *Course) FilledUnit {
+func fillUnit(u Unit, words []candidate, in Input, c *Course) FilledUnit {
+	grammar := in.Grammar
 	language := c.Language
 	fu := FilledUnit{ID: u.ID, Title: u.Title, Topics: orEmpty(u.Topics), Grammar: orEmpty(u.Grammar),
 		Characters: orEmpty(u.Characters), Scripts: orEmpty(u.Scripts), Text: u.Text, Test: u.HasTest(),
@@ -575,6 +583,9 @@ func fillUnit(u Unit, words []candidate, grammar map[string]bool, c *Course) Fil
 	grammarLesson := func(point string) LessonSpec {
 		l := LessonSpec{ID: "grammar-" + grammarLessonID(point), Kind: KindGrammar, Point: point, Available: grammar[point]}
 		id := grammarLessonID(point)
+		if l.Available {
+			l.Explained = in.Explained[strings.TrimSuffix(point, ":"+id)]
+		}
 		for language, alt := range c.GrammarLanguages[strings.TrimSuffix(point, ":"+id)] {
 			if l.In == nil {
 				l.In = map[string]GrammarIn{}

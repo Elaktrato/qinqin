@@ -133,26 +133,50 @@ describe('planCompanions for character cards', () => {
 		payload: { cardId: 'a', mode: 'vocab' as const, grade: 4 as const }
 	});
 
-	it('plans neither sentence nor tone, and no writing before an earlier-day review', () => {
-		expect(planCompanions(base)).toEqual([]);
+	it('plans the word salad and the tone, and no writing before an earlier-day review', () => {
+		expect(planCompanions(base).map((i) => i.cardId)).toEqual(['companion:sentence:1', 'companion:tone:1']);
 		expect(
 			planCompanions({
 				...base,
 				studyDay: day,
 				now: Date.parse('2026-03-01T10:00:00Z'),
 				reviews: [rev('2026-03-01T08:00:00Z')]
-			})
-		).toEqual([]);
+			}).map((i) => i.kind)
+		).toEqual(['sentence', 'tone']);
 	});
 
-	it('plans writing once the vocab card was first reviewed on an earlier day', () => {
+	it('plans one writing card once the vocab card was first reviewed on an earlier day', () => {
 		const items = planCompanions({
 			...base,
 			studyDay: day,
 			now: Date.parse('2026-03-02T00:10:00Z'),
 			reviews: [rev('2026-03-01T23:30:00Z')]
 		});
-		expect(items.map((i) => i.cardId)).toEqual(['companion:writing:1']);
+		expect(items.map((i) => i.cardId)).toEqual(['companion:sentence:1', 'companion:writing:1', 'companion:tone:1']);
+	});
+
+	it('plans the cloze of a deck that has it on, never reverse, listening, dictation or speaking', () => {
+		const items = planCompanions({
+			...base,
+			kinds: ['reverse', 'cloze', 'listening', 'dictation', 'speaking'] as StudyCardKind[],
+			deckSettings: {
+				general: {
+					deckId: 'general',
+					cardTypes: ['reverse', 'cloze', 'listening', 'dictation', 'speaking'],
+					extra: {}
+				}
+			} as never
+		});
+		expect(items.map((i) => i.cardId)).toEqual(['companion:cloze:1']);
+		// A character with no sentence: the eligibility index rules its cloze out.
+		expect(
+			planCompanions({
+				...base,
+				kinds: ['cloze'] as StudyCardKind[],
+				skip: new Set(['cloze:1']),
+				deckSettings: { general: { deckId: 'general', cardTypes: ['cloze'], extra: {} } } as never
+			})
+		).toEqual([]);
 	});
 
 	it('leaves cards without the snapshot as before', () => {

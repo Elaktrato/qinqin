@@ -1,6 +1,7 @@
-# Japanese conjugation (the conjugation trainer, #178)
+# Conjugation (the conjugation trainer, #178)
 
-The engine of the conjugation drill (`drill.conjugation`, `drills/README.md`): which dictionary entries are verbs or
+The engine of the conjugation drill (`drill.conjugation`, `drills/README.md`) in Japanese (German, Spanish,
+Portuguese, Russian and Lithuanian: [Table languages](#table-languages)): which dictionary entries are verbs or
 adjectives it drills, their **form families** (the unit a learner switches on and the drill schedules), and every
 form with its **canonical answer** first and the **accepted** alternatives after it. Plan:
 `docs/superpowers/plans/2026-11-28-178-conjugation-trainer.md`. The forms and the exclusions were reviewed by two
@@ -14,6 +15,7 @@ Owner code: `server/internal/conjugation` (Go). The server conjugates; a client 
 | `families.json` | the families (`id`, `forms`, `default`), the families of each class, the word `exclusions` | Go: `server/internal/conjugation/contract_test.go`; web: `apps/web/src/lib/exercises/conjugationSettings.test.ts` (ids and defaults) |
 | `forms.json` | `classify` (parts of speech → class), `conjugate` (a word → its families and forms), `ineligible`, `lemmaGaps` | Go: `server/internal/conjugation/contract_test.go`, `lemma_test.go` |
 | `settings.json` | the workspace-settings key `conjugation` (`parse`, `patch`) | web: `apps/web/src/lib/exercises/conjugationSettings.test.ts` |
+| `tables.json` | the drill in German, Spanish, Portuguese, Russian and Lithuanian: the tenses per language and their defaults, the typed check, the verbs read from their tables, the next question | web: `apps/web/src/lib/features/practice/conjugation/tables.test.ts` |
 | `words.json` | the route's answer for a few entries | Go: `server/internal/api/handlers_conjugation_test.go`; web: `apps/web/src/lib/features/practice/conjugation/words.test.ts` |
 
 ## Classes
@@ -123,3 +125,24 @@ bodies, empty or more than 500 ids, an id ≤ 0: 400 `bad_request`.
 The workspace-settings key `conjugation: {families: {<family>: boolean}}`: each family alone, a boolean, else its
 default; unknown members ignored. Written one family at a time by merge patch (`{"conjugation": {"families":
 {"passive": true}}}`). With every family off the drill has no items and says so.
+
+## Table languages
+
+In a German, Spanish, Portuguese, Russian or Lithuanian workspace the drill needs no server: the client reads the
+learner's studied verbs from `POST /api/entries/bases` and their `conjugation` attr (`inflection/tables.json`). A
+**family** is a tense, its **forms** the tense's persons (the Russian past's genders and plural), and the item key is
+`<entryId>:<tense>` (`5678:preterite`). The workspace-settings key `conjugation.families` names tenses there, with its
+own defaults per language (`tables.json` `families`); a workspace has one language, so the Japanese family ids never
+mix with them. European Portuguese vós (`2p`) is never asked; a Portuguese or Spanish verb on the verb-form drill's skip lists
+(`grammarData/<language>.json`, `all` and `verb-forms`) is not asked either (a verb with a space or hyphen is, from its
+own table). Left out entirely: the Portuguese simple pluperfect
+and personal infinitive, the Spanish future subjunctive (literary or archaic).
+
+A question asks one person, the next in table order with each answer of the item. It is **recognised** (the form shown,
+the persons to choose from: the person asked and persons whose cells do not hold the form, so the asked person is the
+one right choice; a wrong answer names every person whose cell holds it) first and after a wrong answer, and
+**produced** (typed) otherwise; a tense where every person has the same form is only produced. A typed answer is
+compared after folding both sides (`tables.json` `check`): lower case, white space collapsed, no final `.` or `!`, and
+the in-word marks the language's profile folds removed (Russian stress, ё as е; Lithuanian accents). The cell's first
+form is canonical, its others accepted. The choices after a hint are the person's first form and up to three other
+persons' first forms, one per spelling.

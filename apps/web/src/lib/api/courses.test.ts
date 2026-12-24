@@ -118,11 +118,18 @@ describe('decodeCourse', () => {
 					license: 'CC-BY-4.0',
 					attribution: 'A',
 					notice: '',
-					title: { en: 'T' }
+					title: { en: 'T' },
+					kind: 'special',
+					about: { en: 'For work' },
+					mark: '敬語'
 				}
 			]
 		};
 		expect(decodeCourseList(list)).toEqual(list.courses);
+		// An older server's list: a base course with no line and no mark; a kind this client does not know is special.
+		const [{ kind: _k, about: _a, mark: _m, ...old }] = list.courses;
+		expect(decodeCourseList({ courses: [old] })).toEqual([{ ...old, kind: 'base', about: {}, mark: '' }]);
+		expect(decodeCourseList({ courses: [{ ...old, kind: 'workshop' }] })[0]!.kind).toBe('special');
 		expect(decodeCourseList({ courses: [{ id: 3 }] })).toEqual([]);
 		expect(decodeCourseList(null)).toEqual([]);
 	});

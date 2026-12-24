@@ -81,6 +81,13 @@ type Course struct {
 	// GrammarLanguages names, per grammar pack the units' points name, the same lessons in another explanation
 	// language: pack id → language code → pack id (ru-grammar → de → ru-grammar-de, #725).
 	GrammarLanguages map[string]map[string]string `json:"grammarLanguages,omitempty"`
+	// Kind is "base" (the default) or "special": a specialised course for one scenario beside the base course
+	// (special.go).
+	Kind string `json:"kind,omitempty"`
+	// About is one line on what the course is for, shown on its card.
+	About Title `json:"about,omitempty"`
+	// Mark is a short word in the course's language its card shows while it has no picture (敬語).
+	Mark string `json:"mark,omitempty"`
 }
 
 // Levels names where the words come from: the levels pack (Scheme, a pack id) and, when it is not installed, the
@@ -133,6 +140,9 @@ type Unit struct {
 	Notes []Note `json:"notes,omitempty"`
 	// Build is the unit's sentence-building exercises (one lesson).
 	Build []BuildItem `json:"build,omitempty"`
+	// Words are the words the course chose for the unit, in teaching order, in a section without a level: a written
+	// form, or "form|reading" (special.go).
+	Words []string `json:"words,omitempty"`
 }
 
 // Note is an explanation lesson: pages, then a set-up choice (if any), then quick checks.
@@ -246,6 +256,9 @@ func (c *Course) check() error {
 		return err
 	}
 	if err := c.checkGrammarLanguages(); err != nil {
+		return err
+	}
+	if err := c.checkSpecial(); err != nil {
 		return err
 	}
 	if len(c.Sections) == 0 {

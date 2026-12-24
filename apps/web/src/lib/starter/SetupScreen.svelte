@@ -171,7 +171,15 @@
 	// Every language of the server: a new account already has a workspace for each (the server's defaults); the
 	// ones picked here are the ones Setup sets up, a missing one is made. The default workspaces of languages not
 	// picked go while they hold nothing (unpickedDefaults); Setup never deletes one with anything in it.
-	const languages = $derived(installed === null ? [] : languageOptions(installed, session.workspaces.list));
+	// A language without a dictionary is left out unless the learner has a workspace of it: the code languages (zh,
+	// ja) are always known to the server, also where the administrator installed only Malay.
+	const languages = $derived(
+		installed === null
+			? []
+			: languageOptions(installed, session.workspaces.list).filter(
+					(l) => l.hasDictionary || session.workspaces.list.some((ws) => ws.language === l.code)
+				)
+	);
 
 	// Step 2: where each new workspace starts.
 	type Start = { choice: StartChoice; upTo: string; levels: { value: string; label: string }[] | null };

@@ -1,0 +1,554 @@
+[
+	{
+		"id": "n2-word-formation-0001",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この映画は暴力的な場面が多いため、（　　）成年は見ることができない。",
+		"choices": [
+			"非",
+			"不",
+			"無",
+			"未"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "未成年: a minor, someone who has not yet come of age; 未 marks something that has not happened yet. 非成年, 不成年 and 無成年 are not words: 非 and 不 negate a quality and 無 means that something is absent, none of which fits reaching an age.",
+			"ja": "「未成年」は、まだ成年に達していない人のこと。「未」は「まだ〜ていない」という意味を表す。「非成年」「不成年」「無成年」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "未成年",
+				"reading": "みせいねん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0002",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "最近は政治に（　　）関心な若者が増えていると言われている。",
+		"choices": [
+			"不",
+			"無",
+			"非",
+			"未"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "無関心: having no interest at all; 無 means that something is absent. 不関心, 非関心 and 未関心 are not used; 未 would mean the interest has simply not arisen yet, which is not a word.",
+			"ja": "「無関心」は、関心がまったくないこと。「無」は「〜がない」という意味。「不関心」「非関心」「未関心」という言い方はしない。"
+		},
+		"tests": {
+			"word": {
+				"form": "無関心",
+				"reading": "むかんしん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0003",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "（　　）景気が続き、ボーナスが減った会社も多い。",
+		"choices": [
+			"無",
+			"非",
+			"不",
+			"未"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "不景気: a recession, a bad state of the economy; 不 gives the opposite of 景気 (good business). 無景気, 非景気 and 未景気 are not words.",
+			"ja": "「不景気」は、経済の状態が悪いこと。「不」は後の語を打ち消して、よくない状態を表す。「無景気」「非景気」「未景気」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "不景気",
+				"reading": "ふけいき"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0004",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "飲み終わったペットボトルは、回収されて（　　）利用される。",
+		"choices": [
+			"副",
+			"準",
+			"総",
+			"再"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "再利用: to use again, recycle; 再 means 'again'. 副 (secondary), 準 (semi-, next to) and 総 (total) do not form a word with 利用 that means what happens to collected bottles.",
+			"ja": "「再利用」は、一度使ったものをもう一度使うこと。「再」は「ふたたび」という意味。「副利用」「準利用」「総利用」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "再利用",
+				"reading": "さいりよう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0005",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この薬は、眠くなるという（　　）作用があるので、運転の前には飲まないでください。",
+		"choices": [
+			"再",
+			"準",
+			"副",
+			"諸"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "副作用: a side effect of a medicine; 副 means secondary, besides the main purpose. 再作用, 準作用 and 諸作用 are not words for an unwanted effect such as sleepiness.",
+			"ja": "「副作用」は、薬の本来の目的とは別に現れる作用のこと。「副」は「主なものに付いている、二次的な」という意味。「再作用」「準作用」「諸作用」は、眠くなるような好ましくない作用を表す言葉ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "副作用",
+				"reading": "ふくさよう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0006",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "決勝戦では負けてしまったが、（　　）優勝という結果に選手たちは満足していた。",
+		"choices": [
+			"副",
+			"準",
+			"次",
+			"再"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "準優勝: second place, losing only the final; 準 means 'next in rank to'. 副優勝, 次優勝 and 再優勝 are not words, although 副 and 次 also suggest second place.",
+			"ja": "「準優勝」は、決勝で負けて二位になること。「準」は「それに次ぐ」という意味。「副優勝」「次優勝」「再優勝」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "準優勝",
+				"reading": "じゅんゆうしょう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0007",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この国の（　　）人口は、ここ十年で少しずつ減っている。",
+		"choices": [
+			"諸",
+			"多",
+			"満",
+			"総"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "総人口: the total population of a country; 総 means 'all, total'. 諸人口, 多人口 and 満人口 are not words; 諸 means 'various' and is used with plural things such as 諸問題.",
+			"ja": "「総人口」は、国や地域に住む人の数の合計。「総」は「全部まとめた」という意味。「諸人口」「多人口」「満人口」という言葉はない。「諸」は「いろいろな」という意味で、人口には付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "総人口",
+				"reading": "そうじんこう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0008",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "会議では、気候変動や貧困など、世界が抱える（　　）問題について話し合われた。",
+		"choices": [
+			"諸",
+			"総",
+			"副",
+			"準"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "諸問題: various problems; 諸 means 'many and various', which fits a list such as climate change and poverty. 総問題, 副問題 and 準問題 are not words.",
+			"ja": "「諸問題」は、いろいろな問題のこと。「諸」は「多くの、さまざまな」という意味で、気候変動や貧困などを並べた文に合う。「総問題」「副問題」「準問題」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "諸問題",
+				"reading": "しょもんだい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0009",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "少子高齢（　　）が進み、働く人の数が減っている。",
+		"choices": [
+			"性",
+			"化",
+			"的",
+			"式"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "高齢化: the ageing of society; 化 means 'becoming, turning into', which fits 進む. 高齢性, 高齢的 and 高齢式 are not words.",
+			"ja": "「高齢化」は、社会の中で高齢者の割合が高くなっていくこと。「化」は「そのような状態になる」という意味で、「進む」と合う。「高齢性」「高齢的」「高齢式」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "高齢化",
+				"reading": "こうれいか"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0010",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "電車で通勤するほうが、車を使うより経済（　　）な場合が多い。",
+		"choices": [
+			"性",
+			"的",
+			"式",
+			"風"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "経済的な: economical, costing little; only 的 makes a word that takes な and describes a way of commuting. 経済性 is a noun (economy, cost-effectiveness) and cannot take な; 経済式 and 経済風 are not words.",
+			"ja": "「経済的な」は、お金があまりかからないという意味。後に「な」が続くので、形容動詞を作る「的」が入る。「経済性」は名詞で「な」は付かない。「経済式」「経済風」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "経済的",
+				"reading": "けいざいてき"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0011",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "駅の前で、会社員（　　）の男性に道を聞かれた。",
+		"choices": [
+			"式",
+			"型",
+			"風",
+			"性"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "会社員風: looking like an office worker; 風 after a noun means 'in the style of, looking like'. 会社員式, 会社員型 and 会社員性 are not used to describe how a person looks.",
+			"ja": "「会社員風」は、見た目が会社員のように見えること。「風」は名詞に付いて「〜のような様子」という意味を表す。「会社員式」「会社員型」「会社員性」は、人の見た目を表す言い方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "会社員風",
+				"reading": "かいしゃいんふう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0012",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "折りたたみ（　　）の傘なら、かばんに入れて持ち歩ける。",
+		"choices": [
+			"式",
+			"風",
+			"性",
+			"感"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "折りたたみ式: of the folding type; 式 means 'a way, a system' of how something is made or works. 折りたたみ風, 折りたたみ性 and 折りたたみ感 are not words for a kind of umbrella.",
+			"ja": "「折りたたみ式」は、折りたためる仕組みになっていること。「式」は「やり方、方式」という意味。「折りたたみ風」「折りたたみ性」「折りたたみ感」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "折りたたみ式",
+				"reading": "おりたたみしき"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0013",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "血液（　　）で性格がわかるという話を信じている人もいる。",
+		"choices": [
+			"式",
+			"性",
+			"型",
+			"風"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "血液型: blood type; 型 means a type or pattern into which things are sorted. 血液式, 血液性 and 血液風 are not words.",
+			"ja": "「血液型」は、A型やB型などの血液の種類のこと。「型」は「種類、タイプ」という意味。「血液式」「血液性」「血液風」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "血液型",
+				"reading": "けつえきがた"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0014",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "試合が始まる前、会場は緊張（　　）に包まれていた。",
+		"choices": [
+			"感",
+			"性",
+			"力",
+			"観"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "緊張感: a feeling of tension; 感 means a feeling or atmosphere, which is what fills (包む) a hall. 緊張性 is a medical term, not an atmosphere, and 緊張力 and 緊張観 are not words.",
+			"ja": "「緊張感」は、張りつめた気持ちや雰囲気のこと。「感」は「感じ、気持ち」という意味で、「会場が〜に包まれる」と合う。「緊張性」は雰囲気を表さず、「緊張力」「緊張観」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "緊張感",
+				"reading": "きんちょうかん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0015",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "夜遅くまでゲームをしていたせいか、授業中に集中（　　）が続かない。",
+		"choices": [
+			"力",
+			"性",
+			"感",
+			"観"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "集中力: the ability to concentrate; 力 means a power or ability, which can 続かない (not last). 集中性, 集中感 and 集中観 are not words for this ability.",
+			"ja": "「集中力」は、一つのことに気持ちを集める力のこと。「力」は「能力」という意味で、「続かない」と合う。「集中性」「集中感」「集中観」という言葉は使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "集中力",
+				"reading": "しゅうちゅうりょく"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0016",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "今年の資格試験は問題が難しく、合格（　　）は三十パーセントにとどまった。",
+		"choices": [
+			"度",
+			"量",
+			"数",
+			"率"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "合格率: the pass rate; 率 means a proportion, which is given in per cent. 合格数 is a number of people, not a percentage, and 合格度 and 合格量 are not words.",
+			"ja": "「合格率」は、受けた人のうち合格した人の割合。「率」は「割合」という意味で、パーセントで表される。「合格数」は人数なのでパーセントでは表さず、「合格度」「合格量」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "合格率",
+				"reading": "ごうかくりつ"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0017",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "親と子では、育った時代が違うので価値（　　）も違う。",
+		"choices": [
+			"感",
+			"性",
+			"力",
+			"観"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "価値観: one's sense of values, the way one judges what matters; 観 means a way of seeing things. 価値感 is a common miswriting, not a word, and 価値性 and 価値力 are not used.",
+			"ja": "「価値観」は、何が大切かを判断するときの考え方のこと。「観」は「物の見方」という意味。「価値感」はよくある書き間違いで、「価値性」「価値力」という言葉も使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "価値観",
+				"reading": "かちかん"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0018",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "彼女は高校を卒業してすぐに芸能（　　）に入り、今では人気俳優になった。",
+		"choices": [
+			"界",
+			"層",
+			"街",
+			"圏"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "芸能界: the entertainment world; 界 means a field or world of people with the same work. 芸能層, 芸能街 and 芸能圏 are not words.",
+			"ja": "「芸能界」は、俳優や歌手などが働く世界のこと。「界」は「同じ仕事をする人々の社会」という意味。「芸能層」「芸能街」「芸能圏」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "芸能界",
+				"reading": "げいのうかい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0019",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "このアプリは、主に十代から二十代の若年（　　）に利用されている。",
+		"choices": [
+			"界",
+			"層",
+			"街",
+			"圏"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "若年層: the young age group; 層 means a group of people sorted by age, income and so on. 若年界, 若年街 and 若年圏 are not words.",
+			"ja": "「若年層」は、年齢の若い人々の集まりのこと。「層」は、年齢や収入などで分けた人々のまとまりを表す。「若年界」「若年街」「若年圏」という言葉はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "若年層",
+				"reading": "じゃくねんそう"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0020",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "休日の動物園は、子ども（　　）の家族でにぎわっていた。",
+		"choices": [
+			"向け",
+			"連れ",
+			"付き",
+			"込み"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "子ども連れ: bringing one's children along; 連れ after a noun means 'accompanied by'. 子ども向け means 'meant for children' and describes products, not families; 子ども付き and 子ども込み are not natural.",
+			"ja": "「子ども連れ」は、子どもを連れていること。「連れ」は名詞に付いて「〜と一緒に」という意味を表す。「子ども向け」は「子どものための」という意味で、商品などに使い、家族には使わない。「子ども付き」「子ども込み」は不自然。"
+		},
+		"tests": {
+			"word": {
+				"form": "子ども連れ",
+				"reading": "こどもづれ"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0021",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "この説明書は字が小さくて、とても読み（　　）。",
+		"choices": [
+			"ぎみ",
+			"っぽい",
+			"づらい",
+			"だらけ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "読みづらい: hard to read; づらい after a verb stem means that doing it is difficult, which fits small letters. ぎみ, っぽい and だらけ do not follow a verb stem like 読み.",
+			"ja": "「読みづらい」は、読むのが難しいという意味。「づらい」は動詞のます形に付いて「〜するのが難しい」ことを表し、字が小さいという理由と合う。「ぎみ」「っぽい」「だらけ」は「読み」には付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "読みづらい",
+				"reading": "よみづらい"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0022",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "最近は仕事が忙しくて、少し寝不足（　　）だ。",
+		"choices": [
+			"づらい",
+			"だらけ",
+			"ぎみ",
+			"まみれ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "寝不足ぎみ: a little short of sleep; ぎみ means 'slightly, tending to' and fits 少し. づらい follows verbs, not nouns, and だらけ and まみれ mean 'covered in' something, used for dirt, mistakes and so on.",
+			"ja": "「寝不足ぎみ」は、少し寝不足の傾向があるという意味。「ぎみ」は「少しそういう様子だ」ことを表し、「少し」と合う。「づらい」は名詞に付かず、「だらけ」「まみれ」は泥や間違いなどがたくさん付いている様子を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "寝不足ぎみ",
+				"reading": "ねぶそくぎみ"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0023",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "子どものころは体が弱く、学校を休み（　　）だった。",
+		"choices": [
+			"がち",
+			"づらい",
+			"っぽい",
+			"だらけ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "休みがち: often absent; がち after a verb stem means 'tending to do something often', which fits a weak child. 休みづらい is an i-adjective and cannot take だった directly (休みづらかった), 休みっぽい is not used, and だらけ does not follow a verb stem.",
+			"ja": "「休みがち」は、よく休むという意味。「がち」は動詞のます形に付いて「そうなることが多い」ことを表し、体が弱いという理由と合う。「休みづらい」はイ形容詞なので「だった」は付かず（「休みづらかった」となる）、「休みっぽい」とは言わない。「だらけ」は動詞には付かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "休みがち",
+				"reading": "やすみがち"
+			}
+		}
+	},
+	{
+		"id": "n2-word-formation-0024",
+		"section": "vocab",
+		"type": "word-formation",
+		"stem": "私は忘れ（　　）性格なので、大事なことは何でもメモしておく。",
+		"choices": [
+			"がち",
+			"ぎみ",
+			"づらい",
+			"っぽい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "忘れっぽい: forgetful; っぽい makes an i-adjective that can come straight before 性格. 忘れがち needs な before a noun (忘れがちな), 忘れぎみ would need の before a noun and is not used for a person's character, and 忘れづらい means 'hard to forget', the opposite of a reason to take notes.",
+			"ja": "「忘れっぽい」は、よく物事を忘れるという意味のイ形容詞で、そのまま「性格」に続けられる。「忘れがち」は名詞の前に「な」が必要で、「忘れぎみ」は「の」が必要で、性格を表すのには使わない。「忘れづらい」は「忘れにくい」という意味で、メモをする理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "忘れっぽい",
+				"reading": "わすれっぽい"
+			}
+		}
+	}
+]

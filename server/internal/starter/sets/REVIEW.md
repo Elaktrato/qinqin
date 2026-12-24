@@ -442,7 +442,7 @@ CC BY 4.0 (`NOTICE`).
   frigorífico; tarta for the birthday-cake picture; pelota or balón for the football; camión's gloss "lorry".
 - **Order and look-alikes:** the Portuguese order was kept; check tomate/manzana/fresa, limón/naranja,
   camión/autobús/coche, oso/elefante/león and the Mulberry family diagrams.
-- **Starter mode for Spanish** (`starterProfile`, `docs/contracts/starter/stages.json`, contract 278): added after the
+- **Starter mode for Spanish** (`starterProfile`, `docs/contracts/starter/stages.json`, contract 285): added after the
   review. A Spanish workspace offers the set; the front shows a noun with el, la, los or las from its `es-words`
   grammar, and el before a feminine noun with a stressed initial a (*el agua*: the IPA begins with ˈa; la abuela keeps
   la); in this set that is agua alone, and gafas is the one plural-only noun (las gafas); mar, médico and bebé are of

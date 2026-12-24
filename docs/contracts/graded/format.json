@@ -89,6 +89,188 @@
    }
   },
   {
+   "name": "a word language (German): Latin letters, a gloss without a reading",
+   "file": {
+    "version": 1,
+    "language": "de",
+    "scheme": "de-levels",
+    "levels": [
+     "≈ A1",
+     "≈ A2"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "de-a1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "Tee",
+      "paragraphs": [
+       "„Trinkst du Tee?“",
+       "„Ja, gern. Danke, Anna!“"
+      ],
+      "names": [
+       "Anna"
+      ],
+      "glosses": [
+       {
+        "word": "gern",
+        "reading": "",
+        "meaning": "gladly"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a word language (Russian)",
+   "file": {
+    "version": 1,
+    "language": "ru",
+    "scheme": "ru-levels",
+    "levels": [
+     "A1"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "ru-a1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "Чай",
+      "paragraphs": [
+       "— Ты хочешь чай?",
+       "— Да, спасибо!"
+      ],
+      "names": [],
+      "glosses": [
+       {
+        "word": "чай",
+        "reading": "чай",
+        "meaning": "tea"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a word language paragraph with digits",
+   "file": {
+    "version": 1,
+    "language": "de",
+    "scheme": "de-levels",
+    "levels": [
+     "≈ A1",
+     "≈ A2"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "de-a1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "Tee",
+      "paragraphs": [
+       "„Trinkst du 2 Tassen Tee?“",
+       "„Ja, gern. Danke, Anna!“"
+      ],
+      "names": [
+       "Anna"
+      ],
+      "glosses": [
+       {
+        "word": "gern",
+        "reading": "",
+        "meaning": "gladly"
+       }
+      ]
+     }
+    ]
+   },
+   "error": "digits"
+  },
+  {
+   "name": "a word language paragraph with letters of another script",
+   "file": {
+    "version": 1,
+    "language": "ru",
+    "scheme": "ru-levels",
+    "levels": [
+     "A1"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "ru-a1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "Чай",
+      "paragraphs": [
+       "— Ты хочешь tea?",
+       "— Да, спасибо!"
+      ],
+      "names": [],
+      "glosses": [
+       {
+        "word": "чай",
+        "reading": "чай",
+        "meaning": "tea"
+       }
+      ]
+     }
+    ]
+   },
+   "error": "script"
+  },
+  {
+   "name": "a Latin-script language paragraph with Han characters",
+   "file": {
+    "version": 1,
+    "language": "de",
+    "scheme": "de-levels",
+    "levels": [
+     "≈ A1",
+     "≈ A2"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "de-a1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "Tee",
+      "paragraphs": [
+       "„Trinkst du 茶?“",
+       "„Ja, gern. Danke, Anna!“"
+      ],
+      "names": [
+       "Anna"
+      ],
+      "glosses": [
+       {
+        "word": "gern",
+        "reading": "",
+        "meaning": "gladly"
+       }
+      ]
+     }
+    ]
+   },
+   "error": "script"
+  },
+  {
    "name": "another version",
    "file": {
     "version": 2,
@@ -1028,7 +1210,7 @@
    "error": "gloss"
   },
   {
-   "name": "a gloss without a reading",
+   "name": "a gloss without a reading (Chinese)",
    "file": {
     "version": 1,
     "language": "zh",

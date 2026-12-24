@@ -66,7 +66,7 @@ romanisation on cards, the Russian plan's owner answer 9.2). The picture stays o
 casa, os óculos and as calças for a plural-only noun; `ptArticles` in `stages.json`): a noun of common gender (estudante)
 or with no gender in the data (capital) and every other word stay bare. IPA is never on a front (the Portuguese plan's
 P8.5). Malay (#210) has Russian's stages too; its reading is the word as written (Malay has no readings or
-articles), so the stages only let go of the picture. Spanish (#207, contract 278), the Spanish of Spain, has
+articles), so the stages only let go of the picture. Spanish (#207, contract 285), the Spanish of Spain, has
 Portugal's stages and its rule with el, la, los and las (el gato, la casa, las gafas, los prismáticos; `esArticles` in
 `stages.json`), and a feminine noun that begins with a stressed a takes el in the singular (el agua, el hacha; la
 abuela keeps la): the entry's IPA reading begins with ˈa (the h is silent), or, without IPA, its letters begin with á

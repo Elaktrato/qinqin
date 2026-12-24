@@ -139,6 +139,24 @@ unverified facts marked unverified) must stay the same in both places.
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
   scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
   takers. It **has not been reviewed by a native speaker**.
+- **Japanese practice exam (≈ JLPT N2)** (`ja-exam-n2`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N2 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n2`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N2 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
+  takers: two blind solvers matched the key on every question. Version 1.0 holds 568 questions of 14 types, about eight full exams. It **has not been reviewed by a native speaker**.
+- **Japanese practice exam (≈ JLPT N3)** (`ja-exam-n3`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N3 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n3`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N3 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
+  takers: two blind solvers matched the key on every question. Version 1.0 holds 584 questions of 12 types, about eight full exams. It **has not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 3)** (`zh-exam-hsk3`, type `exam`; bundled): practice-exam questions for reading
   and for writing characters from pinyin at about level 3 of the new HSK (HSK 3.0, #659), and the exam's layout
   (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
@@ -147,6 +165,14 @@ unverified facts marked unverified) must stay the same in both places.
   question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
   official HSK exam: scores are estimates. Version 0.2 holds 181 questions, about five full exams. It **has not been reviewed by a native
   speaker**.
+- **Chinese practice exam (≈ HSK 4)** (`zh-exam-hsk4`, type `exam`; bundled): practice-exam questions for the
+  reading part of level 4 of the new HSK (HSK 3.0, #659), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk4`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the parts of the new HSK 4 paper as Chinese Testing International describes them; no
+  question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
+  official HSK exam: scores are estimates. Version 0.1 holds 155 questions, about five full exams. It **has not been
+  reviewed by a native speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
@@ -155,6 +181,13 @@ unverified facts marked unverified) must stay the same in both places.
   publishes no grammar list; the choice and order of points per level are qinqin's own, nothing is taken from a
   textbook or a published list, and the levels are estimates. A second AI pass checked every lesson; it **has not
   been reviewed by a native speaker or a teacher**; errors are possible.
+- **German grammar (≈ A1–B2)** (`de-grammar-en`, type `grammar`; bundled): the same 109 German grammar points as
+  `de-grammar-hr`, under the same lesson ids and with the same German examples, explained in English for English
+  speakers (`translationOf: de-grammar-hr`), **written for qinqin by an AI model (Claude, Anthropic) and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-grammar-en`, with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The choice and order of points are
+  qinqin's own and the levels are estimates. Every lesson was **reviewed by agents acting as English-speaking teachers
+  of German** in rounds until no blocking point was left; **not yet by a person**; errors are possible.
 - **Russian grammar (≈ A1–B1)** (`ru-grammar`, type `grammar`; bundled) and **Russische Grammatik auf Deutsch
   (≈ A1–B1)** (`ru-grammar-de`, type `grammar`; bundled; #714): the same 91 Russian grammar points in three levels
   (≈ A1, A2, B1), explained in English and in German (one explanation language per pack), each taught with 4–8 example
@@ -244,6 +277,13 @@ unverified facts marked unverified) must stay the same in both places.
   a course or a syllabus. The packs contain **no level-list words**: each server fills the units from its installed
   `hsk-words` or `jlpt-words` list, which keep their own licences (above). The content was **reviewed by agents
   acting as native-speaker teachers, not yet by a person** (`REVIEW.md`); errors are possible.
+- **Keigo and business Japanese** (`ja-keigo`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  `ja-course`: explanation notes, quick checks, the words chosen for each unit, sentences to build and short
+  dialogues, emails and texts with English translations, **written for qinqin by the project and released under CC BY
+  4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ja-keigo` with
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are written forms the course chose itself, looked up in the
+  installed JMdict; no level list is copied. The content was **reviewed by agents acting as native-speaker teachers,
+  not yet by a person** (`REVIEW.md`).
 - **Russian course (≈ A1–B1)** (`ru-course`, type `course`; bundled, #725): the course skeleton (a start section on
   reading Cyrillic, stress, reading rules, hard and soft consonants and first phrases; sections ≈ A1–B1, units,
   themes, the placement of the `ru-grammar` lessons, checkpoints), the start section's notes and checks and the
@@ -258,9 +298,10 @@ unverified facts marked unverified) must stay the same in both places.
   points name `ru-grammar` and, for a German interface, `ru-grammar-de`. The content was **reviewed by agents acting
   as native-speaker teachers of Russian, and its German by agents acting as native German editors, not yet by a
   person** (`REVIEW.md`); errors are possible.
-- **German course (≈ A1–B2)** (`de-course`, type `course`; bundled): the course skeleton for Croatian speakers (a start
+- **German course (≈ A1–B2)** (`de-course`, type `course`; bundled): the course skeleton for Croatian and English speakers (a start
   section on German sounds, spelling, regional words, greetings, numbers and the clock; sections ≈ A1–B2, units,
-  themes, the placement of every `de-grammar-hr` lesson, checkpoints), the start section's notes and checks and the
+  themes, the placement of every `de-grammar-hr` lesson, shown from `de-grammar-en` for English explanations,
+  checkpoints), the start section's notes and checks (in Croatian, and in English written for English speakers) and the
   reading texts of ≈ A1–A2 with their English and Croatian translations, **written for qinqin by the project and
   released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/de-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's
@@ -566,6 +607,7 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
 | **Tatoeba example sentences (Mandarin)** (`zh-sentences-tatoeba`) | Mandarin sentences with an English translation and generated pinyin, filed under the CC-CEDICT words they contain | Sentence text CC BY 2.0 FR; some sentences CC0 1.0 (as stated by Tatoeba; re-checked at every pin); generated readings CC BY-SA 4.0 (CC-CEDICT) | https://tatoeba.org/en/downloads |
+| **Tatoeba example sentences for single characters (Mandarin)** (`zh-sentences-tatoeba-chars`) | Sentences of `zh-sentences-tatoeba` filed under the Chinese words written with one character (是, 我), which CC-CEDICT lists as character entries; committed, built by `go run ./tools/tatoeba chars` from `server/` | Same as `zh-sentences-tatoeba` | https://tatoeba.org/en/downloads |
 | **Tatoeba example sentences (Japanese)** (`ja-sentences-tatoeba`) | Japanese sentences (including the Tanaka corpus) with an English translation and, where certain, generated kana readings, filed under JMdict words | Sentence text CC BY 2.0 FR; some sentences CC0 1.0 (as stated by Tatoeba; re-checked at every pin); generated readings CC BY-SA 4.0 (JMdict, EDRDG) | https://tatoeba.org/en/downloads |
 
 - **Licence.** Tatoeba states that sentence text is CC BY 2.0 FR and that the
@@ -618,7 +660,10 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
   near-duplicates and sentences with too little dictionary coverage or no word
   that links are dropped; sentences by self-declared native speakers rank first;
   each word keeps at most `maxPerWord` sentences. Chinese single-character words
-  are character entries, to which the importer links no sentences.
+  are character entries, which this pack leaves out; `zh-sentences-tatoeba-chars`
+  files its simplified sentences of 5 to 20 characters under them (sentences with
+  pinyin first, then the lowest HSK character level, up to 5 per character, only where the segmenter reads
+  the character as a word of its own; a group with `"kind": "character"`).
 - **How to produce the packs** (from `server/`, with access to
   downloads.tatoeba.org):
   1. Re-read <https://tatoeba.org/en/downloads> and
@@ -640,6 +685,9 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
      `node scripts/check-sources.mjs` and commit `pin.json`, `rules.json` and
      both pack folders together: once `pin.json` is pinned, `check-sources` requires
      both packs at the pinned export date. A build without a pin is refused.
+  5. After a new `zh-sentences-tatoeba`, `go run ./tools/tatoeba chars` (from
+     `server/`, no download) rewrites `plugins/data/zh-sentences-tatoeba-chars`
+     from it; commit both.
 
 ## OpenJLPT word sentences and short meanings (#373)
 
@@ -816,6 +864,7 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
 | **Wiktionary German–English** (`enwiktionary-de-en`) | German words with their English meanings from English Wiktionary (qualifiers such as "(colloquial)" or "(vulgar)" kept in front, rude meanings never first), the article and plural of nouns, IPA, and English entries for irregular forms (ging, wurde, Häuser) the rule table does not lead back to; the first meaning of 33 frequent words (ja "yes", bitte "please") moved to the front by `server/tools/germanpacks/english-first.tsv`, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (English Wiktionary contributors; Wiktionary's text is also under the GFDL, qinqin uses CC BY-SA 4.0 as for `enwiktionary-pt-en`) | https://kaikki.org/dictionary/German/ (wiktextract extract of https://en.wiktionary.org, `kaikki.org-dictionary-German.jsonl.gz`) |
 | **German word frequency (subtitles)** (`de-frequency`) | Frequency ranks of German dictionary forms: each listed form's count added to every word it is a form of | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/de/de_full.txt`; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba German sentences with Croatian translations** (`de-sentences-tatoeba-hr`) | German sentences that have a Croatian translation on Tatoeba, filed under dictionary forms (at most five per word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `hrv`, `deu-hrv_links`) |
+| **Tatoeba German sentences with English translations** (`de-sentences-tatoeba-en`) | German sentences that have an English translation on Tatoeba, filed the same way; comes with English meanings (`glossLanguage: en`), as the Croatian pack comes with Croatian ones | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `eng`, `deu-eng_links`) |
 | **German levels, estimated** (`de-levels`, bundled) | Estimated A1–B2 word levels for German, labelled "not the official Goethe-Institut levels": 5,017 dictionary words placed by hand in four levels, each level in `de-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `de-frequency`; the placements qinqin's own, CC BY 4.0, compatible) | the placements `server/tools/germanpacks/levels-placements.tsv`, `de-frequency` |
 | **AI German–Croatian meanings** (`de-hr-ai`) | Croatian meanings for frequent German words that Wiktionary gives no Croatian translation for, written by an AI model (Claude, Anthropic) from Wiktionary's German definitions; not checked one by one. The words' article, IPA and inflection tables come from German Wiktionary, as in `dewiktionary-hr` | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
 
@@ -1152,7 +1201,8 @@ environment reaches it; the other hosts answer 403 to the cloud sessions and are
    CC BY-SA, R3 ships the OpenRussian forms alone and reports it. Reason: one pack per job (the lemmatiser reads one
    index), and `LICENSING.md`'s "keeps its source's version" read for a pack with two sources.
 3. **Sentence packs follow the one-pair rule too.** `ru-sentences-tatoeba-de` states `"glossLanguage": "de"` (the
-   German translations are its meaning language), unlike `de-sentences-tatoeba-hr`, which predates the rule.
+   German translations are its meaning language); `de-sentences-tatoeba-hr` (`hr`) and `de-sentences-tatoeba-en`
+   (`en`) state theirs since the German pair was split by translation language.
 
 ## Portuguese (European)
 
@@ -2406,13 +2456,16 @@ pack (Settings → Data), whose review shows the measured contrast.
 
 ## Graded readers (Reader, #231)
 
-`server/internal/library/sources/graded/texts/zh.json` and `ja.json` (embedded in the server) are the Reader's graded
-readers: 20 Chinese texts (≈ HSK 1–4) and 15 Japanese texts (≈ N5–N3), five a level, stories, dialogues and
+`server/internal/library/sources/graded/texts/zh.json`, `ja.json`, `de.json`, `ru.json`, `pt.json` and `ms.json` (embedded in the
+server) are the Reader's graded readers: 20 Chinese texts (≈ HSK 1–4), 15 Japanese texts (≈ N5–N3) and 15 each in
+German, Russian, European Portuguese and Malay (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`), five a level, stories, dialogues and
 informational texts, each with its proper names and the glossed words above its level (a reading and a short English
 meaning). The **project wrote them** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"; `NOTICE`); no third-party
-text was copied. They are checked against the bundled word level lists (`hsk-words`, `jlpt-words`) with the shipped
-dictionaries (CC-CEDICT, JMdict), which are not part of the files. They were **reviewed by agents acting as teachers,
-not yet by a person** (two teachers and an adjudicator per language; notes: `texts/REVIEW.md`); `humanReviewed` stays
+text was copied. They are checked against the word level lists (`hsk-words`, `jlpt-words`, `de-levels`, `ru-levels`,
+`pt-levels`, `ms-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,
+pt-words with pt-forms, English Wiktionary's Malay and ms-en-ai with ms-forms), which are not part of the files. They were **reviewed by agents acting as teachers,
+not yet by a person** (two teachers and an adjudicator per language, a third teacher for the German, Russian,
+Portuguese and Malay texts after the fixes; notes: `texts/REVIEW.md`); `humanReviewed` stays
 `false`. A text added to a library keeps the credit as the book's attribution and licence note; the Sources page credits
 them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). Format: `docs/contracts/graded/README.md`. No pack type (record 0008; plan Ruling 2).
 

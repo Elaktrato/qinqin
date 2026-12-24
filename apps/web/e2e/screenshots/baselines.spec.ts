@@ -40,7 +40,7 @@ const SCREENS: Screen[] = [
 	{ name: 'progress-forecast', path: async () => '/stats/forecast' },
 	{ name: 'progress-goals', path: async () => '/stats/goals' },
 	{ name: 'settings', path: async () => '/settings?tab=appearance' },
-	{ name: 'courses', path: async () => '/courses', workspace: 'zh' },
+	{ name: 'courses', path: async () => '/courses/e2e-zh-course', workspace: 'zh' },
 	{ name: 'grammar', path: async () => '/grammar' },
 	{ name: 'practice', path: async () => '/practice' },
 	{ name: 'groups', path: async () => '/groups' },

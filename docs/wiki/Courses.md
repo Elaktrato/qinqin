@@ -2,9 +2,24 @@
 
 **Courses** (`/courses`) is a guided path through a language: sections that follow the levels (≈ HSK 1–4 for
 Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, ≈ A1–B2 for German, plus a start section), units with a theme, and small lessons of a few minutes
-each. The course of your workspace's language is the one the server has installed; a server with more than one
-course for a language lets you pick it at the top of the page (remembered on this device). A server without a course
-for your language says so.
+each. A server without a course for your language says so.
+
+## The overview
+
+**Courses** opens an overview of the courses for your workspace's language, one card each:
+
+- **Base course** first: the language's course along its levels (the courses below).
+- **Specialised courses** after it: shorter courses for one situation or use that mix words, grammar, notes and
+  dialogues, such as keigo and business Japanese. They have units and unit tests but no levelled sections, so no
+  section exams and no placement. Each says on its card what it is for and when to start it.
+
+A card shows the course's picture, its title, its one line and where you are (how many units are done, or **Start**).
+Until a course has a picture, its card shows a word for it in large type (敬語, or the language's own name) on a soft
+band. Pictures are files in the web app, `static/course-art/<course id>.webp` (16:9), listed in `COURSE_PICTURES`
+(`lib/features/courses/overview.ts`). Opening a card opens that course's roadmap and makes it your workspace's course on
+this device, so **Continue course** on Home follows the course you opened last; before you open one, it is the base
+course, never a specialised one. Each course keeps its own progress, and
+a word you already have a card for gets no second one.
 
 ## The bundled courses
 
@@ -30,13 +45,14 @@ qinqin ships seven courses, installed with the other bundled packs (`zh-course`,
   explanations and translations are in English and in German (your interface language), and a German interface opens
   the German grammar lessons (`ru-grammar-de`) when they are installed. Examples and texts carry stress marks over the
   stressed vowel; ordinary Russian text does not.
-- **German (≈ A1–B2), for Croatian speakers:** a start section "Before the words" (Prije riječi): the alphabet and
+- **German (≈ A1–B2), for Croatian and English speakers:** a start section "Before the words" (Prije riječi): the alphabet and
   spelling, long and short vowels, ä ö ü, ei ie eu au, consonants (the two kinds of ch, r, ng, final devoicing),
   stress, words that differ in Austria, Switzerland and the north, du and Sie with first phrases, numbers and the
   clock, with listening checks such as schon or schön; then ≈ A1 (13 units), ≈ A2 (15), ≈ B1 (13) and ≈ B2 (11),
-  with every Croatian-explained grammar lesson (`de-grammar-hr`). The words come from `de-levels` (estimated levels,
-  not the official Goethe levels). Titles, explanations and translations are in Croatian (and in English for an
-  English interface).
+  with every German grammar lesson, explained in Croatian (`de-grammar-hr`) or in English (`de-grammar-en`) by the
+  workspace's explanation language. The words come from `de-levels` (estimated levels, not the official Goethe
+  levels). Titles, explanations and translations are in Croatian for a Croatian interface and in English, written for
+  English speakers, otherwise.
 - **European Portuguese (≈ A1–B1):** the Portuguese of Portugal. A start section "Sounds and spelling": stress and the
   written accents, the weak vowels, open and closed vowels, nasal vowels and the special consonants (the
   pronunciation lessons of the Portuguese grammar, each sound written in IPA), then first phrases (greetings, *tu*
