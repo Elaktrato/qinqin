@@ -123,5 +123,278 @@
 			{"id": "hsk4-passage-sentences-0010-3", "answer": 2, "explanation": {"en": "先……再……: list, then pick the most important."}},
 			{"id": "hsk4-passage-sentences-0010-4", "answer": 1, "explanation": {"en": "不但……也……"}}
 		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0011",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我在这个小区已经住了三年了，[1]。上个星期六，我从超市买了很多东西回来，刚走到楼门口，[2]，东西掉了一地。这时候，对面的邻居正好下楼，[3]，还帮我把东西送到了家里。从那以后，我们见面总会聊几句。"}]},
+		"bank": ["他马上过来帮我一起拿", "可是连对面住的是谁都不知道", "袋子突然破了"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0011-1", "answer": 1, "explanation": {"en": "\"可是\" turns \"住了三年\" into a surprise: the speaker did not even know the neighbour."}},
+			{"id": "hsk4-passage-sentences-0011-2", "answer": 2, "explanation": {"en": "Only \"袋子突然破了\" explains \"东西掉了一地\"."}},
+			{"id": "hsk4-passage-sentences-0011-3", "answer": 0, "explanation": {"en": "The neighbour who \"正好下楼\" is the subject of \"马上过来帮我\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0012",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我爸爸以前在家里什么都不做，[1]。去年妈妈的腿受伤了，在床上躺了两个月，[2]。刚开始他连洗衣机都不会用，[3]。现在妈妈的腿早就好了，可是[4]。妈妈笑着说，这次受伤也不完全是坏事。"}]},
+		"bank": ["爸爸每天做饭、洗衣服的习惯一直没有变", "还把我的白色衬衫洗成了红色", "下班回家就坐在沙发上看电视", "家里的事只好全部由他来做"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0012-1", "answer": 2, "explanation": {"en": "\"坐在沙发上看电视\" shows how he \"什么都不做\"."}},
+			{"id": "hsk4-passage-sentences-0012-2", "answer": 3, "explanation": {"en": "Mother being in bed is why the housework \"只好\" fell to him."}},
+			{"id": "hsk4-passage-sentences-0012-3", "answer": 1, "explanation": {"en": "\"还\" adds another mistake to \"连洗衣机都不会用\"."}},
+			{"id": "hsk4-passage-sentences-0012-4", "answer": 0, "explanation": {"en": "\"可是\" after \"腿早就好了\": he still keeps cooking and washing."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0013",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我妈妈每次去超市以前，[1]。她说，要是不写，[2]，回到家才发现，真正需要的东西却忘了买。我以前觉得她太麻烦，[3]。上个星期我自己去超市，结果买回来一大包饼干和糖，牙膏和米一样也没买。"}]},
+		"bank": ["在超市里看到什么都想买", "现在才知道她说得对", "都要先把要买的东西写在一张纸上"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0013-1", "answer": 2, "explanation": {"en": "Only this part says what she writes, which \"要是不写\" refers to."}},
+			{"id": "hsk4-passage-sentences-0013-2", "answer": 0, "explanation": {"en": "\"看到什么都想买\" is what happens \"要是不写\"."}},
+			{"id": "hsk4-passage-sentences-0013-3", "answer": 1, "explanation": {"en": "\"以前觉得……\" is followed by the change \"现在才知道她说得对\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0014",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我以前很少生病，[1]。可是去年冬天，我感冒了一个多星期，[2]。医生说，我的身体变差，主要是因为缺少运动。从那以后，[3]，我每天都骑自行车上下班。半年过去了，[4]，而且一次也没感冒过。"}]},
+		"bank": ["吃了很多药也没好", "不管刮风还是下雨", "所以一直不太注意身体", "我不但瘦了五公斤"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0014-1", "answer": 2, "explanation": {"en": "\"所以\" follows the cause \"很少生病\"."}},
+			{"id": "hsk4-passage-sentences-0014-2", "answer": 0, "explanation": {"en": "\"吃了很多药也没好\" continues \"感冒了一个多星期\"."}},
+			{"id": "hsk4-passage-sentences-0014-3", "answer": 1, "explanation": {"en": "\"不管……\" needs the following \"每天都骑自行车\"."}},
+			{"id": "hsk4-passage-sentences-0014-4", "answer": 3, "explanation": {"en": "\"不但\" pairs with \"而且一次也没感冒过\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0015",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我儿子从小就很怕水，[1]。今年暑假，我给他报名参加了一个游泳班。第一天上课，[2]，站在水边不敢下去。教练没有批评他，[3]。慢慢地，他不再害怕了，现在已经能游一百米了。"}]},
+		"bank": ["他紧张得一句话也不说", "而是先让他坐着用脚玩儿水", "连洗澡都不太喜欢"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0015-1", "answer": 2, "explanation": {"en": "\"连洗澡都不太喜欢\" shows how much he \"怕水\"."}},
+			{"id": "hsk4-passage-sentences-0015-2", "answer": 0, "explanation": {"en": "On the first day \"紧张得一句话也不说\" goes with \"不敢下去\"."}},
+			{"id": "hsk4-passage-sentences-0015-3", "answer": 1, "explanation": {"en": "\"没有批评他\" is followed by \"而是……\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0016",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我住的城市，春天常常刮大风，[1]。所以每到这个时候，[2]，就是出门也一定要戴上帽子。不过，[3]，空气就会变得特别好，天也特别蓝。"}]},
+		"bank": ["只要下一场雨", "风大的时候连自行车都骑不动", "人们都不太愿意出门"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0016-1", "answer": 1, "explanation": {"en": "\"风大的时候\" describes the \"大风\" just mentioned."}},
+			{"id": "hsk4-passage-sentences-0016-2", "answer": 2, "explanation": {"en": "\"不太愿意出门\" goes with \"就是出门也……\"."}},
+			{"id": "hsk4-passage-sentences-0016-3", "answer": 0, "explanation": {"en": "\"只要\" pairs with \"就会变得特别好\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0017",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我爸爸今年六十五岁，[1]。他每天早上都带着本子去公园，[2]。刚开始，他画得一点儿也不像，[3]。可是他一直坚持练习，今年他的画儿还在小区的比赛中得了第一名。"}]},
+		"bank": ["把看到的花和树画下来", "去年突然对画画儿感兴趣了", "连妈妈都笑他"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0017-1", "answer": 1, "explanation": {"en": "Only this part introduces the hobby: \"对画画儿感兴趣了\"."}},
+			{"id": "hsk4-passage-sentences-0017-2", "answer": 0, "explanation": {"en": "He takes a notebook \"去公园\" to \"把看到的花和树画下来\"."}},
+			{"id": "hsk4-passage-sentences-0017-3", "answer": 2, "explanation": {"en": "\"画得一点儿也不像\" is why \"连妈妈都笑他\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0018",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我住的这个城市这几年变化很大。[1]，现在到处都是高楼。以前附近只有一家小商店，[2]。不过，[3]，房子也越来越贵了。"}]},
+		"bank": ["现在超市、医院、公园什么都有了", "十年前这里还是一个安静的小城", "路上的车越来越多"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0018-1", "answer": 1, "explanation": {"en": "\"十年前\" contrasts with \"现在到处都是高楼\"."}},
+			{"id": "hsk4-passage-sentences-0018-2", "answer": 0, "explanation": {"en": "\"以前只有一家小商店\" contrasts with \"现在……什么都有了\"."}},
+			{"id": "hsk4-passage-sentences-0018-3", "answer": 2, "explanation": {"en": "\"不过\" adds a problem, parallel to \"房子也越来越贵了\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0019",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我奶奶家门口有个小院子，[1]。她每天早上起床后第一件事就是去院子里看看这些菜，[2]。到了夏天，菜多得一家人怎么也吃不完，[3]。所以大家都很喜欢她，见了面都叫她“菜奶奶”。"}]},
+		"bank": ["就像照顾自己的孩子一样细心", "她就拿去送给邻居", "她在里面种了西红柿和好几种别的菜"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0019-1", "answer": 2, "explanation": {"en": "Only this part brings in the vegetables that \"这些菜\" refers to."}},
+			{"id": "hsk4-passage-sentences-0019-2", "answer": 0, "explanation": {"en": "\"就像照顾孩子一样\" describes how she looks after \"这些菜\"."}},
+			{"id": "hsk4-passage-sentences-0019-3", "answer": 1, "explanation": {"en": "Vegetables \"吃不完\" are given to the neighbours, which is why they like her."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0020",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "上个月我们搬了新家。新家虽然不大，[1]。最让我满意的是，[2]，每天早上阳光都能照进来。可是搬家那天，[3]，我们一直忙到晚上十点才把东西收拾好。"}]},
+		"bank": ["搬家公司的车来晚了三个小时", "但是离我上班的地方很近", "房间里有一个很大的窗户"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0020-1", "answer": 1, "explanation": {"en": "\"虽然不大\" pairs with \"但是……很近\"."}},
+			{"id": "hsk4-passage-sentences-0020-2", "answer": 2, "explanation": {"en": "The big \"窗户\" is why \"阳光都能照进来\"."}},
+			{"id": "hsk4-passage-sentences-0020-3", "answer": 0, "explanation": {"en": "The late truck explains \"一直忙到晚上十点\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0021",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我们小区里有个打乒乓球的地方，[1]。我每天吃完晚饭都去打一会儿。刚开始，[2]，常常输给一位七十岁的老爷爷。他不但教了我很多打球的方法，[3]。现在，[4]，有时候还能赢他。"}]},
+		"bank": ["不管白天还是晚上都有很多人在那里打", "还常常给我加油", "我已经打得好多了", "我的水平很一般"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0021-1", "answer": 0, "explanation": {"en": "\"不管白天还是晚上\" describes how busy \"打乒乓球的地方\" is."}},
+			{"id": "hsk4-passage-sentences-0021-2", "answer": 3, "explanation": {"en": "\"水平很一般\" explains \"常常输给\" the old man."}},
+			{"id": "hsk4-passage-sentences-0021-3", "answer": 1, "explanation": {"en": "\"不但\" pairs with \"还常常给我加油\"."}},
+			{"id": "hsk4-passage-sentences-0021-4", "answer": 2, "explanation": {"en": "\"现在……打得好多了\" leads to \"有时候还能赢他\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0022",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "上个月我去西安出差，第一次坐高铁。[1]，所以提前一个小时就到了火车站。没想到进站只用了五分钟，[2]。车上又干净又安静，[3]。以前坐普通火车要十几个小时，[4]。"}]},
+		"bank": ["因为担心找不到上车的地方", "坐了几个小时也一点儿不觉得累", "我只好在里面等了半天", "现在不到五个小时就到了"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0022-1", "answer": 0, "explanation": {"en": "\"所以\" after the blank needs the cause \"因为担心……\"."}},
+			{"id": "hsk4-passage-sentences-0022-2", "answer": 2, "explanation": {"en": "\"没想到……只用了五分钟\" explains why he \"只好……等了半天\"."}},
+			{"id": "hsk4-passage-sentences-0022-3", "answer": 1, "explanation": {"en": "\"车上又干净又安静\" explains why the ride \"一点儿不觉得累\"."}},
+			{"id": "hsk4-passage-sentences-0022-4", "answer": 3, "explanation": {"en": "\"以前……十几个小时\" contrasts with \"现在不到五个小时\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0023",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "去年暑假我坐飞机去成都看朋友。[1]，在机场等了很久也没看到自己的箱子。工作人员查了以后告诉我，[2]，最快明天才能送到。[3]，我只好先在机场附近买了几件衣服。第二天中午，箱子终于送到了宾馆，[4]。"}]},
+		"bank": ["我下了飞机以后", "我的箱子被送到别的城市去了", "里面的东西一样也没少", "因为换洗的衣服都在箱子里"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0023-1", "answer": 0, "explanation": {"en": "The blank needs a subject and a time: \"我下了飞机以后\" sets the scene for waiting for the case."}},
+			{"id": "hsk4-passage-sentences-0023-2", "answer": 1, "explanation": {"en": "\"工作人员……告诉我\" needs the news: the case \"被送到别的城市去了\"."}},
+			{"id": "hsk4-passage-sentences-0023-3", "answer": 3, "explanation": {"en": "\"因为换洗的衣服都在箱子里\" is why he \"只好……买了几件衣服\"."}},
+			{"id": "hsk4-passage-sentences-0023-4", "answer": 2, "explanation": {"en": "When the case finally arrives, the ending is \"东西一样也没少\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0024",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我爷爷喝了四十多年的酒，[1]。去年医生给他检查身体以后，[2]，爷爷这才害怕了。刚开始不喝酒的时候，他特别难受，[3]，他一想喝酒就吃一点儿。现在爷爷不但一口酒也不喝了，[4]。"}]},
+		"bank": ["而且每天早上还去公园跑步", "告诉他身体已经出了问题，必须马上停止喝酒", "奶奶就每天给他准备好几种水果", "家里人说了很多次，他都不听"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0024-1", "answer": 3, "explanation": {"en": "Before the doctor, the family's words had no effect: \"他都不听\"."}},
+			{"id": "hsk4-passage-sentences-0024-2", "answer": 1, "explanation": {"en": "After the check-up the doctor \"告诉他……必须马上停止喝酒\", which scares him."}},
+			{"id": "hsk4-passage-sentences-0024-3", "answer": 2, "explanation": {"en": "\"吃一点儿\" needs the fruit that \"奶奶就每天给他准备好几种水果\" introduces."}},
+			{"id": "hsk4-passage-sentences-0024-4", "answer": 0, "explanation": {"en": "\"不但\" pairs with \"而且每天早上还去公园跑步\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0025",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我们公司在美国也有一个办公室，[1]，所以每次跟那边的同事开电话会议，总有人要很早起床或者很晚睡觉。[2]，就是先把问题写成邮件发过去，第二天早上就能收到他们的回答。这样一来，[3]，大家也不用再那么晚睡觉了。"}]},
+		"bank": ["后来经理想了一个好办法", "需要开会的时候少了很多", "因为两个地方的时间差了十二个小时"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0025-1", "answer": 2, "explanation": {"en": "\"所以……很早起床或者很晚睡觉\" needs the cause: a \"十二个小时\" time difference."}},
+			{"id": "hsk4-passage-sentences-0025-2", "answer": 0, "explanation": {"en": "\"就是……\" explains the \"好办法\" the manager thought of."}},
+			{"id": "hsk4-passage-sentences-0025-3", "answer": 1, "explanation": {"en": "\"这样一来\" gives the result of using e-mail: \"开会的时候少了很多\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0026",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我刚来中国留学的时候，[1]，去饭馆只能指着菜单上的图片点菜。上课的时候老师说得太快，[2]。为了提高汉语水平，我每天下课以后都跟中国同学一起练习说话。[3]，现在我不但能听懂老师上课，还能用汉语写文章了。"}]},
+		"bank": ["只会说“你好”和“谢谢”", "经过一年的努力", "她讲的内容我常常只能听懂一半"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0026-1", "answer": 0, "explanation": {"en": "Knowing only \"你好\" and \"谢谢\" is why he could only point at pictures to order."}},
+			{"id": "hsk4-passage-sentences-0026-2", "answer": 2, "explanation": {"en": "\"她讲的内容\" refers back to the teacher who \"说得太快\"."}},
+			{"id": "hsk4-passage-sentences-0026-3", "answer": 1, "explanation": {"en": "\"经过一年的努力\" links the daily practice to the result \"现在……\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0027",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "为了在山上看太阳出来，我们夜里两点就开始爬山。[1]，大家只好打开手机照着路慢慢地走。爬到一半的时候，[2]，有几个人甚至想放弃。可是当太阳从云里出来的时候，[3]。"}]},
+		"bank": ["大家都累得走不动了", "所有人都觉得这一夜的辛苦是值得的", "山上一点儿光也没有"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0027-1", "answer": 2, "explanation": {"en": "No light at night is why they \"打开手机照着路\"."}},
+			{"id": "hsk4-passage-sentences-0027-2", "answer": 0, "explanation": {"en": "\"累得走不动了\" explains why some \"想放弃\"."}},
+			{"id": "hsk4-passage-sentences-0027-3", "answer": 1, "explanation": {"en": "Seeing the sun come out makes \"这一夜的辛苦\" feel \"值得\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0028",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我们班的数学老师有个特别的习惯：[1]。他说，[2]，比老师讲十遍还有用。刚开始，大家都不愿意到前面去，[3]。现在，[4]，同学们也越来越喜欢上数学课了。"}]},
+		"bank": ["怕讲错了被同学笑", "学生自己把题讲一遍", "每节课都让一个学生到前面给大家讲一道题", "大家都举手要求上去讲"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0028-1", "answer": 2, "explanation": {"en": "The colon after \"特别的习惯\" is followed by the habit itself: a student explains a problem."}},
+			{"id": "hsk4-passage-sentences-0028-2", "answer": 1, "explanation": {"en": "\"比老师讲十遍还有用\" compares with \"学生自己把题讲一遍\"."}},
+			{"id": "hsk4-passage-sentences-0028-3", "answer": 0, "explanation": {"en": "\"不愿意到前面去\" because they \"怕讲错了被同学笑\"."}},
+			{"id": "hsk4-passage-sentences-0028-4", "answer": 3, "explanation": {"en": "\"现在\" contrasts with \"刚开始\": now they \"举手要求上去讲\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0029",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "今年十月，我带父母去南京玩儿了四天。[1]，我提前一个月就订好了火车票和酒店。没想到出发那天，[2]，我们差点儿没赶上火车。[3]，我们在南京玩儿得很开心。回来以后，爸爸妈妈说[4]。"}]},
+		"bank": ["下次还想跟我一起出去玩儿", "去火车站的路上堵车堵了一个多小时", "为了买到便宜一点儿的票", "还好后面几天一切都很顺利"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0029-1", "answer": 2, "explanation": {"en": "\"为了买到便宜一点儿的票\" is the purpose of booking \"提前一个月\"."}},
+			{"id": "hsk4-passage-sentences-0029-2", "answer": 1, "explanation": {"en": "A traffic jam on the way is why they \"差点儿没赶上火车\"."}},
+			{"id": "hsk4-passage-sentences-0029-3", "answer": 3, "explanation": {"en": "\"还好……一切都很顺利\" leads to \"玩儿得很开心\" after the bad start."}},
+			{"id": "hsk4-passage-sentences-0029-4", "answer": 0, "explanation": {"en": "After the happy trip, the parents say they want to travel with him again."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0030",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "大学毕业以后，我在中学当英语老师。第一天上课，[1]，我紧张得连话都说不清楚了。有个学生问了一个问题，[2]，只好说下次再回答。下课以后，一个办公室的张老师来找我聊天，[3]。从那以后，[4]。"}]},
+		"bank": ["说每个人第一次上课都会紧张", "看着下面四十多个学生", "我每次上课以前都准备得特别认真", "我一下子回答不上来"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0030-1", "answer": 1, "explanation": {"en": "\"看着下面四十多个学生\" is what makes her so nervous on the first day."}},
+			{"id": "hsk4-passage-sentences-0030-2", "answer": 3, "explanation": {"en": "She \"只好说下次再回答\" because she \"回答不上来\"."}},
+			{"id": "hsk4-passage-sentences-0030-3", "answer": 0, "explanation": {"en": "\"来找我聊天\" is followed by what 张老师 says: everyone is nervous the first time."}},
+			{"id": "hsk4-passage-sentences-0030-4", "answer": 2, "explanation": {"en": "\"从那以后\" introduces the change: preparing \"特别认真\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0031",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我刚来中国的时候不会用筷子，[1]。我的同学小许看见了，[2]。从那以后，我每顿饭都坚持用筷子，[3]。"}]},
+		"bank": ["每次去餐厅吃饭都只能要一个勺子", "一个月以后就用得跟中国人一样好了", "就送了我一双筷子，还耐心地教我怎么拿"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0031-1", "answer": 0, "explanation": {"en": "Not able to use chopsticks, he \"只能要一个勺子\"."}},
+			{"id": "hsk4-passage-sentences-0031-2", "answer": 2, "explanation": {"en": "Seeing this, Xu \"就送了我一双筷子\" and taught him."}},
+			{"id": "hsk4-passage-sentences-0031-3", "answer": 1, "explanation": {"en": "After practising every meal, \"一个月以后就用得……好了\"."}}
+		]
+	},
+	{
+		"id": "hsk4-passage-sentences-0032",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "儿子今年十岁，[1]，他一直想自己坐公共汽车去学校。上个星期一，我终于同意了。[2]，我还是不放心，就跟着他上了车，坐在最后面。在车上，他不但没坐错站，[3]。到了学校门口，他突然回过头来，笑着说：“妈妈，我早就看见你了。”"}]},
+		"bank": ["虽然他把坐哪路车记得很清楚", "还给一位老人让了座", "因为班里很多同学都是自己上学"],
+		"questions": [
+			{"id": "hsk4-passage-sentences-0032-1", "answer": 2, "explanation": {"en": "\"因为……都是自己上学\" is why he wants to go alone."}},
+			{"id": "hsk4-passage-sentences-0032-2", "answer": 0, "explanation": {"en": "\"虽然\" pairs with \"我还是不放心\"."}},
+			{"id": "hsk4-passage-sentences-0032-3", "answer": 1, "explanation": {"en": "\"不但没坐错站\" pairs with \"还……让了座\"."}}
+		]
 	}
 ]

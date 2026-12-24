@@ -331,11 +331,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in the Reader.
 - Study all says so when the selected Chinese words are single characters, which have fewer exercises.
 - **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
-  HSK 3 (`zh-exam-hsk3`, 181 questions, about five full exams): matching replies, words for the gaps, short texts with
-  three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 155 questions, reading only), which
-  adds a new kind of question: sentences to put into the gaps of a text; and HSK 1 and 2 (`zh-exam-hsk1`, 75
-  questions; `zh-exam-hsk2`, 100), with the pinyin over every word as on the papers; and HSK 5 (`zh-exam-hsk5`, 648
-  questions, about 18 full exams) and HSK 6 (`zh-exam-hsk6`, 712 questions, about 17), reading only, with long texts, sentences
+  HSK 3 (`zh-exam-hsk3`, 561 questions): matching replies, words for the gaps, short texts with
+  three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 494 questions, reading only), which
+  adds a new kind of question: sentences to put into the gaps of a text; and HSK 1 and 2 (`zh-exam-hsk1`, 240
+  questions; `zh-exam-hsk2`, 400), with the pinyin over every word as on the papers; and HSK 5 (`zh-exam-hsk5`, 648
+  questions, about 18 full exams) and HSK 6 (`zh-exam-hsk6`, 712 questions, about 17; HSK 1 to 4 have about 16 each), reading only, with long texts, sentences
   to put into a text (HSK 6) and two new kinds of question: cloze texts (a word for each numbered gap) and parts of a
   text to put in order (HSK 5). The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and

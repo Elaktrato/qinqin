@@ -148,5 +148,335 @@
 			{"id": "hsk4-medium-text-0015-1", "stem": "养狗对养狗的人有什么好处？", "choices": ["更省钱", "不用出门", "能多运动", "家里更安静"], "answer": 2, "explanation": {"en": "带狗出去散步，这样自己也能多运动."}},
 			{"id": "hsk4-medium-text-0015-2", "stem": "关于养猫，可以知道：", "choices": ["猫每天要出门", "猫比较安静", "猫喜欢散步", "养猫比养狗累"], "answer": 1, "explanation": {"en": "猫比较安静，不需要每天出门."}}
 		]
+	},
+	{
+		"id": "hsk4-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我家楼下住着一位姓周的老奶奶，她一个人住，孩子们都在外地工作。我妈妈每次去超市，总会顺便问问周奶奶要不要带什么东西。上个月我们全家出去旅游了一个星期，走之前把家里的钥匙交给了周奶奶，请她帮忙照顾家里的花。回来的时候，我们发现花都长得很好，有的还开花了。妈妈专门从外地给周奶奶带了一件礼物，表示感谢。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0016-1", "stem": "关于周奶奶，可以知道：", "choices": ["她家里养了很多花", "上个月出去旅游了一个星期", "她的孩子们都不在身边", "常常跟说话人的妈妈去超市"], "answer": 2, "explanation": {"en": "She lives alone because her children \"都在外地工作\"."}},
+			{"id": "hsk4-medium-text-0016-2", "stem": "说话人一家出去旅游时，周奶奶帮他们：", "choices": ["照顾家里的小狗", "照顾他们家的花", "去超市买东西", "打扫家里的房间"], "answer": 1, "explanation": {"en": "They asked her \"帮忙照顾家里的花\" while they were away."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0017",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我家附近的超市每天晚上八点以后，面包、蛋糕和做好的菜都打折，价格只有平时的一半。所以很多住在附近的人下班以后，喜欢等到八点再去买。我丈夫也是这样，他说这样每个月能省下不少钱。不过我觉得，有时候为了便宜，他会买很多吃不完的东西，最后只能扔掉，这样不但没省钱，还浪费了。现在我们说好了：打折的东西也只买那天能吃完的。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0017-1", "stem": "那家超市晚上八点以后：", "choices": ["有些食品只要一半的价格", "只卖面包和蛋糕", "买东西的人比较少", "所有的东西都打折"], "answer": 0, "explanation": {"en": "Only bread, cakes and ready dishes are \"价格只有平时的一半\" after eight."}},
+			{"id": "hsk4-medium-text-0017-2", "stem": "说话人觉得丈夫的问题是：", "choices": ["有时候买得太多吃不完", "不愿意去超市买菜", "每天下班回家太晚", "买的东西都不新鲜"], "answer": 0, "explanation": {"en": "She says he \"会买很多吃不完的东西，最后只能扔掉\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0018",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "以前，家里的事都是妈妈一个人做，她每天下班回来还要做饭、洗衣服，非常辛苦。今年春天，爸爸想了一个办法：每个人负责一件事。爸爸负责买菜和做饭，我负责饭后洗碗，弟弟还小，就负责倒垃圾。刚开始，弟弟常常忘记，后来爸爸做了一张表挂在门上，弟弟每天做完就在上面画一个小太阳。现在，妈妈终于有时间在晚上看看书、散散步了。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0018-1", "stem": "有了这个办法以后，说话人每天要：", "choices": ["把垃圾拿到楼下", "吃完饭把碗洗干净", "去超市买菜做饭", "帮妈妈洗衣服"], "answer": 1, "explanation": {"en": "The speaker says \"我负责饭后洗碗\"."}},
+			{"id": "hsk4-medium-text-0018-2", "stem": "爸爸在门上挂一张表，是为了：", "choices": ["记下每个人花了多少钱", "教弟弟学习画画儿", "安排每个人的学习时间", "让弟弟记得做自己的事"], "answer": 3, "explanation": {"en": "The chart was put up because \"弟弟常常忘记\" to take out the rubbish."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0019",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我家的冰箱用了十几年，最近声音越来越大，我决定换一台新的。周末我去了商场，选了一台白色的，价格是四千八。商场的人说，如果把旧冰箱交给他们，可以便宜三百块，而且可以免费送到家里。我觉得很合适，就马上付了钱。第二天上午，两位师傅把新冰箱送了过来，还顺便把旧冰箱搬走了。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0019-1", "stem": "说话人为什么要换冰箱？", "choices": ["商场的冰箱正在打折", "旧冰箱的颜色不好看", "家里的冰箱太小了", "旧冰箱用得太久，声音很大"], "answer": 3, "explanation": {"en": "The old fridge was over ten years old and \"声音越来越大\"."}},
+			{"id": "hsk4-medium-text-0019-2", "stem": "关于新冰箱，可以知道：", "choices": ["是说话人自己搬回家的", "第二天下午送到的", "最后花了四千五百块", "最后花了四千八百块"], "answer": 2, "explanation": {"en": "It cost 4,800, minus 300 for handing in the old fridge, so 4,500."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0020",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "上个月我的自行车坏了，一骑就响。我把它推到附近的修车店，修车的师傅说店里太忙，要等三天才能修。我等不了那么久，就在网上找了一个修自行车的视频，跟着一步一步地做，花了一个小时，竟然修好了。从那以后，我对修东西越来越感兴趣，家里的灯、椅子坏了，都是我自己修。现在邻居们有东西坏了，也常常来找我帮忙。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0020-1", "stem": "说话人为什么自己修自行车？", "choices": ["附近找不到修车店", "修车店要等好几天", "修车店的价格太贵", "师傅说车修不好了"], "answer": 1, "explanation": {"en": "The shop said \"要等三天才能修\" and he could not wait."}},
+			{"id": "hsk4-medium-text-0020-2", "stem": "根据这段话，现在：", "choices": ["他在网上教别人修车", "他买了一辆新自行车", "邻居常请他帮忙修东西", "他开了一家修车店"], "answer": 2, "explanation": {"en": "Now \"邻居们有东西坏了，也常常来找我帮忙\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0021",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "去年，我家楼上搬来了一家人，他们的女儿每天晚上都练钢琴，有时候一直练到十点多。我第二天早上要很早起床上班，所以晚上睡不好，心里很烦。我本来想直接上楼去敲门，但又担心说话不客气，让邻居之间的关系变得紧张。后来我写了一张小纸条，放在他们门口。没想到第二天，女孩儿的妈妈就来道歉了，还说以后九点以前一定练完。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0021-1", "stem": "说话人为什么没有直接去敲门？", "choices": ["跟楼上的人还不认识", "第二天要很早去上班", "觉得晚上去不太方便", "怕影响和邻居的关系"], "answer": 3, "explanation": {"en": "The speaker worried it would make \"邻居之间的关系变得紧张\"."}},
+			{"id": "hsk4-medium-text-0021-2", "stem": "女孩儿的妈妈答应以后：", "choices": ["晚上九点以后不再练琴", "每天只练一个小时", "换到早上练钢琴", "再也不练钢琴了"], "answer": 0, "explanation": {"en": "She promised \"以后九点以前一定练完\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0022",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我最喜欢的一位歌手下个月要来我们城市开音乐会。网上卖票那天，我早早地坐在电脑前等着，可是不到五分钟，票就全卖完了，我难过了好几天。没想到上个周末，一个同事告诉我，她丈夫那天要出差，问我要不要她多出来的那张票，价格跟原来一样。我高兴得马上就答应了。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0022-1", "stem": "网上卖票那天，结果怎么样？", "choices": ["票五分钟以后才开始卖", "说话人没有买到票", "说话人买到了两张票", "票的价格比原来贵"], "answer": 1, "explanation": {"en": "\"不到五分钟，票就全卖完了\", so the speaker got none."}},
+			{"id": "hsk4-medium-text-0022-2", "stem": "说话人后来的票是：", "choices": ["又在网上买到的", "比原来的价格便宜", "同事的丈夫送的", "从同事那儿买的"], "answer": 3, "explanation": {"en": "A colleague offered her spare ticket at \"价格跟原来一样\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0023",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我和大学同学小雨一起租了一个有两个房间的房子。房租每个月四千块，我们一人一半，水费、电费和上网的钱也是两个人一起付。为了以后少些麻烦，我们一开始就商量好了几条规定：厨房和客厅每人打扫一个星期，然后换另一个人；晚上十一点以后不能大声说话。住了一年多，我们一直没有因为这些事生过气。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0023-1", "stem": "关于房租，可以知道：", "choices": ["房租里有水费和电费", "每人每个月付两千块", "由小雨一个人来付", "每人每个月付四千块"], "answer": 1, "explanation": {"en": "The rent is 4,000 a month and they pay \"一人一半\"."}},
+			{"id": "hsk4-medium-text-0023-2", "stem": "两个人商量好的规定是：", "choices": ["每个人只打扫自己的房间", "晚上十点以后不能大声说话", "不能请朋友到家里来玩儿", "两个人换着打扫厨房和客厅"], "answer": 3, "explanation": {"en": "Each cleans the kitchen and living room \"一个星期，然后换另一个人\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0024",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "下个月是爸爸六十岁生日，我和姐姐一直在想送他什么礼物。姐姐想送他一块手表，可是爸爸已经有两块了。我想送他一台新电脑，但他平时很少上网。后来妈妈告诉我们，爸爸最希望的是一家人一起出去玩儿几天，因为我们工作以后，全家人已经很久没有一起旅行了。于是我们决定，生日那天带爸爸妈妈去海南。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0024-1", "stem": "为什么不送爸爸手表？", "choices": ["爸爸已经有手表了", "爸爸不喜欢戴手表", "手表的价格太贵了", "妈妈不同意送手表"], "answer": 0, "explanation": {"en": "Father \"已经有两块了\"."}},
+			{"id": "hsk4-medium-text-0024-2", "stem": "最后他们决定给爸爸的礼物是：", "choices": ["一台新的电脑", "一块新的手表", "全家人一起去旅游", "请爸爸吃顿饭"], "answer": 2, "explanation": {"en": "They decided to \"带爸爸妈妈去海南\", a family trip."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0025",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我们小区每个月的最后一个星期六，都会在楼下举行一次换旧东西的活动。大家把家里不用的东西拿出来，比如孩子穿小了的衣服、看过的书、用过的书包，跟邻居换自己需要的东西。这些东西不能卖钱，只能换。上次我用几本小说换到了一辆儿童自行车，儿子高兴极了。这个活动不但让旧东西又有人用了，也让邻居们互相认识了。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0025-1", "stem": "关于这个活动，下面哪个是对的？", "choices": ["只能换衣服和书", "在小区外面的公园里", "每个星期六都举行", "东西只能换，不能卖"], "answer": 3, "explanation": {"en": "The text says the things \"不能卖钱，只能换\"."}},
+			{"id": "hsk4-medium-text-0025-2", "stem": "说话人上次用什么换了东西？", "choices": ["一辆自行车", "家里的几本小说", "一个旧书包", "儿子的旧衣服"], "answer": 1, "explanation": {"en": "She says \"我用几本小说换到了一辆儿童自行车\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0026",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "儿子上小学以后，我们每个星期给他二十块零花钱。刚开始，他一拿到钱就去学校门口的商店买零食，不到两天就花完了。后来我给了他一个存钱的小盒子，告诉他，如果能把钱存下来，存够一百五十块，就可以买他一直想要的那本故事书。从那以后，他很少再买零食了。两个多月后，他终于用自己存的钱买到了那本故事书。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0026-1", "stem": "儿子刚开始拿到零花钱以后：", "choices": ["很快就把钱用完了", "全部放进了小盒子里", "交给妈妈帮他存起来", "马上去买了那本故事书"], "answer": 0, "explanation": {"en": "He bought snacks and spent it \"不到两天就花完了\"."}},
+			{"id": "hsk4-medium-text-0026-2", "stem": "儿子后来少买零食，是因为：", "choices": ["学校门口的商店关了", "想存钱买自己喜欢的书", "妈妈不让他买零食了", "零花钱比以前少了"], "answer": 1, "explanation": {"en": "If he saved 150 he could buy \"他一直想要的那本故事书\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0027",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "下个月就要期末考试了，学校图书馆决定改一下开门时间。以前图书馆早上八点开门，晚上十点关门；从下个月一号开始，早上七点就开门，晚上要到十二点才关门。另外，三楼会多放一百张桌子，方便大家复习。不过，图书馆也提醒同学们，不要用书包给别人留座位，离开座位超过半个小时，管理人员会把东西拿走。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0027-1", "stem": "下个月图书馆晚上几点关门？", "choices": ["十二点", "十一点", "十点", "七点"], "answer": 0, "explanation": {"en": "The text says the library will close at night '要到十二点才关门'."}},
+			{"id": "hsk4-medium-text-0027-2", "stem": "关于图书馆的座位，可以知道什么？", "choices": ["可以用书包帮朋友留座位", "每个人都要提前订座位", "三楼的座位只给老师用", "离开太久，东西会被拿走"], "answer": 3, "explanation": {"en": "Leaving a seat for '超过半个小时' means staff will '把东西拿走'."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0028",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我经常去上海出差，以前总是坐飞机，现在更愿意坐高铁。虽然坐飞机只要两个小时，但是机场离市区很远，还要提前一个多小时到机场排队检查，加起来比坐高铁还慢。高铁站就在市区里，坐地铁二十分钟就到了。而且高铁上座位很舒服，还可以上网，我可以一边坐车，一边整理会议材料。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0028-1", "stem": "说话人觉得坐飞机为什么不一定快？", "choices": ["飞机票比高铁票贵", "飞机上不能用电脑", "去机场和等的时间太长", "飞机经常推迟起飞"], "answer": 2, "explanation": {"en": "The airport is '离市区很远' and you must arrive '提前一个多小时', so in total it is slower."}},
+			{"id": "hsk4-medium-text-0028-2", "stem": "说话人在高铁上常常做什么？", "choices": ["跟同事打电话聊天", "看窗外的风景", "准备开会要用的东西", "上网看新闻"], "answer": 2, "explanation": {"en": "On the train he can '整理会议材料'."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0029",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我们部门新来的周经理有一个习惯：开会以前，他一定会把要讨论的问题和材料发到每个人的邮箱里，让大家提前看。开会的时候，每个人说话不能超过五分钟，最后一定要决定由谁负责、什么时候完成。以前我们一开会就是两三个小时，现在半个小时就够了。刚开始有的同事不太习惯，后来大家都觉得这样又快又好。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0029-1", "stem": "周经理开会前会做什么？", "choices": ["决定好由谁来负责", "给每个同事打电话", "把材料提前发给大家", "让大家写一份总结"], "answer": 2, "explanation": {"en": "Before meetings he sends '问题和材料发到每个人的邮箱里，让大家提前看'."}},
+			{"id": "hsk4-medium-text-0029-2", "stem": "现在他们部门开会：", "choices": ["大家都不太习惯", "每次要开两三个小时", "每个人至少说五分钟", "比以前短了很多"], "answer": 3, "explanation": {"en": "Meetings used to take '两三个小时', now '半个小时就够了'."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0030",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "去年夏天，我家附近的地铁站门口放了一百多把伞。下雨的时候，没带伞的人可以免费拿一把，用完以后放到任何一个地铁站都可以。刚开始，很多人担心伞借出去就回不来了。没想到一个月以后，工作人员发现大部分伞都被还了回来，有的人还把家里不用的伞也送了过来。现在，即使出门时忘了带伞，我也不着急了。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0030-1", "stem": "关于还伞，可以知道：", "choices": ["还伞的时候要交一点儿钱", "只能还到原来那个地铁站", "要在第二天以前还回去", "可以还到别的地铁站"], "answer": 3, "explanation": {"en": "Umbrellas can be returned \"放到任何一个地铁站都可以\"."}},
+			{"id": "hsk4-medium-text-0030-2", "stem": "一个月以后，工作人员发现：", "choices": ["多数伞都有人还了", "很多伞再也没回来", "伞不够，只好再买", "借伞的人越来越少"], "answer": 0, "explanation": {"en": "After a month \"大部分伞都被还了回来\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0031",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "大学二年级的暑假，我在学校附近的一家咖啡店打工。刚开始，我连最简单的咖啡都做不好，客人一多就特别紧张，经常把东西拿错。经理没有批评我，而是让我先在旁边看其他人怎么做，再一点儿一点儿地练习。两个月下来，我不但会做十几种咖啡了，还知道了怎么跟不同的客人交流。虽然赚的钱不多，但是我觉得学到了很多东西。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0031-1", "stem": "刚开始打工的时候，说话人：", "choices": ["觉得工资太低了", "常常被经理批评", "人一多就容易出错", "已经会做很多种咖啡"], "answer": 2, "explanation": {"en": "At first '客人一多就特别紧张，经常把东西拿错'."}},
+			{"id": "hsk4-medium-text-0031-2", "stem": "说话人认为这次打工：", "choices": ["对学习影响很大", "虽然没赚多少钱，但很有用", "又累又没有意思", "赚了很多钱"], "answer": 1, "explanation": {"en": "He says '赚的钱不多，但是我觉得学到了很多东西'."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0032",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我妹妹今年大学毕业，第一次去一家公司面试就失败了。其实她准备得很认真，把可能会问的问题都练习了好几遍，可是一走进办公室，看到对面坐着三位经理，她就紧张得说不出话来，连自己的名字都说错了。回家以后她难过了好几天。后来她的老师告诉她，面试就像跟人聊天一样，别总想着能不能成功。一个月以后她又去另一家公司面试，这次很顺利，第二天就接到了通知。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0032-1", "stem": "妹妹第一次面试没成功，主要是因为：", "choices": ["经理问的问题太难", "当时太紧张了", "准备得不够认真", "把公司的名字说错了"], "answer": 1, "explanation": {"en": "She was '紧张得说不出话来', although she had prepared '很认真'."}},
+			{"id": "hsk4-medium-text-0032-2", "stem": "老师给妹妹的建议是：", "choices": ["换一家公司试试", "把问题多练习几遍", "面试前好好休息", "少想面试的结果"], "answer": 3, "explanation": {"en": "The teacher said '别总想着能不能成功'."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0033",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "从今年开始，我们公司允许大家每个星期在家工作一天。我选的是星期五，因为那天会议最少。在家工作可以省下路上的两个小时，我可以多睡一会儿，中午还能自己做饭。不过，在家也有不方便的地方：有问题不能马上找同事商量，有时候孩子在旁边玩儿，很难认真工作。所以我觉得一个星期在家一天正合适，太多了也不好。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0033-1", "stem": "说话人为什么选星期五在家工作？", "choices": ["那天路上车最多", "那天孩子不用上学", "那天公司不开门", "那天要开的会比较少"], "answer": 3, "explanation": {"en": "He chose Friday '因为那天会议最少'."}},
+			{"id": "hsk4-medium-text-0033-2", "stem": "下面哪一个是在家工作的缺点？", "choices": ["中午没有地方吃饭", "不能马上和同事讨论问题", "要在路上多花两个小时", "早上要起得特别早"], "answer": 1, "explanation": {"en": "A drawback is '有问题不能马上找同事商量'."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0034",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "同学们，下星期三我们去动物园参观。请大家早上七点半在学校南门见面，七点四十五准时出发，不等迟到的同学。参观大概需要三个小时，中午学校会给每个人准备一份午饭，但是水要自己带。动物园里不能大声说话，也不能给动物吃东西。如果那天有事不能去，请星期一以前跟我说一声。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0034-1", "stem": "学生们需要自己准备什么？", "choices": ["相机", "午饭", "门票", "喝的水"], "answer": 3, "explanation": {"en": "Lunch is provided, '但是水要自己带'."}},
+			{"id": "hsk4-medium-text-0034-2", "stem": "他们几点出发？", "choices": ["七点四十五", "八点", "七点半", "七点"], "answer": 0, "explanation": {"en": "They gather at 7:30 but '七点四十五准时出发'."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0035",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "上个月我去广州参加一个重要的会议，飞机本来晚上八点起飞，可是因为下大雨，我们一直等到晚上十二点，飞机还是没有起飞。最后机场通知航班取消了，还安排我们住进了附近的宾馆。第二天早上我坐了第一班飞机，到广州的时候会议已经开始了。我只好先给同事打电话，请他帮我把前面的内容记下来。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0035-1", "stem": "航班取消以后，机场是怎么做的？", "choices": ["把机票钱还给了乘客", "给乘客安排了住的地方", "给每个人送了一份晚饭", "让乘客改坐火车去广州"], "answer": 1, "explanation": {"en": "The airport \"安排我们住进了附近的宾馆\"."}},
+			{"id": "hsk4-medium-text-0035-2", "stem": "到了广州以后，说话人先做了什么？", "choices": ["打电话请同事来机场接他", "给经理打电话解释原因", "先去宾馆放下行李", "请同事帮忙记下会议内容"], "answer": 3, "explanation": {"en": "The meeting had started, so he \"请他帮我把前面的内容记下来\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0036",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我家离公司很远，每天坐地铁上班，早上要一个小时，晚上回家又要一个小时。以前我在地铁上总是玩手机，下了车却说不出自己看了什么。去年我开始在地铁上看书，每天看三四十页。一年下来，我竟然看完了二十多本书，有小说，也有历史书。现在我觉得坐地铁的时间一点儿也不浪费，而且成了我一天中最喜欢的时候。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0036-1", "stem": "说话人以前在地铁上：", "choices": ["一直站着睡觉", "玩手机，但记不住看了什么", "每天看三四十页书", "常常和别人聊天"], "answer": 1, "explanation": {"en": "He used to play on his phone but '说不出自己看了什么'."}},
+			{"id": "hsk4-medium-text-0036-2", "stem": "现在说话人怎么看坐地铁的时间？", "choices": ["很有意思，很喜欢", "很无聊，想搬家", "太长，很浪费", "很累，想换工作"], "answer": 0, "explanation": {"en": "It has become '我一天中最喜欢的时候'."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0037",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我在大学认识了一个来自法国的留学生，叫马丁。他想提高汉语水平，我想提高法语水平，于是我们决定每个星期见两次面，一次说汉语，一次说法语。马丁很努力，每次都把不懂的词写在本子上，回去认真复习。半年以后，他已经能用汉语和别人聊天了。我的法语水平也提高了不少，下学期我打算去法国留学一年。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0037-1", "stem": "他们为什么每个星期见面？", "choices": ["一起完成老师的作业", "一起去国外旅游", "互相帮助练习语言", "一起准备考试"], "answer": 2, "explanation": {"en": "Martin wants to improve his Chinese and the speaker his French, so they meet '一次说汉语，一次说法语'."}},
+			{"id": "hsk4-medium-text-0037-2", "stem": "关于马丁，可以知道：", "choices": ["已经学了很多年汉语", "下学期要回国", "学习很认真", "汉语比说话人说得好"], "answer": 2, "explanation": {"en": "Martin '很努力', writing down unknown words and '认真复习'."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0038",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "周敏以前一点儿也不爱运动，爬三层楼梯都会累得出汗。去年春天，她们公司鼓励大家参加城市长跑比赛，她就报了名，选的是五公里的那一组。为了准备比赛，她每天下班后先在小区里跑二十分钟，后来慢慢加到四十分钟。比赛那天天气特别热，不少人跑到一半就停下来走路了。周敏虽然跑得不快，但是一步也没停，坚持到了最后。从那以后，她爱上了跑步，每个周末都会约几个同事一起去公园跑。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0038-1", "stem": "周敏为什么会参加长跑比赛？", "choices": ["公司鼓励大家参加", "朋友请她一起去跑", "医生让她多运动", "她从小就喜欢跑步"], "answer": 0, "explanation": {"en": "Her company \"鼓励大家参加城市长跑比赛\"."}},
+			{"id": "hsk4-medium-text-0038-2", "stem": "关于比赛那天，可以知道：", "choices": ["周敏跑得比别人都快", "那天天气比较凉快", "周敏中间停下来走了一段", "周敏一直跑，没有停下来走"], "answer": 3, "explanation": {"en": "She ran slowly but \"一步也没停，坚持到了最后\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0039",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "秋天是很多人最喜欢的季节，不冷也不热，天总是很蓝。不过，秋天也是很容易感冒的季节。这时候，早上和晚上很凉，中午太阳一出来却很热，一天里冷热的区别特别大。很多人中午觉得热，就把外套脱了，到了晚上也忘了穿上，结果第二天就开始咳嗽、发烧。所以医生建议，秋天出门最好多带一件衣服，冷了就穿，热了就脱。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0039-1", "stem": "很多人秋天感冒，是因为：", "choices": ["中午在太阳下待的时间太长", "早上出门的时候穿得太少", "晚上睡觉的时候没关窗户", "中午脱了外套，晚上没再穿"], "answer": 3, "explanation": {"en": "People take off their coat at noon and \"到了晚上也忘了穿上\"."}},
+			{"id": "hsk4-medium-text-0039-2", "stem": "医生给的建议是：", "choices": ["出门时多准备一件衣服", "中午最好不要脱外套", "多喝热水，晚上早点儿睡", "早上出门要多穿一点儿"], "answer": 0, "explanation": {"en": "The doctor says \"出门最好多带一件衣服，冷了就穿，热了就脱\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0040",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我叔叔是一名中学老师，他最大的爱好是给鸟拍照。为了拍到好照片，他常常早上四点多就起床，背着很重的相机去城外的森林。他说，鸟在天刚亮的时候最活泼，太阳一高，它们就不容易看到了。有时候他在树下等了三四个小时，一张满意的照片也没拍到，可他一点儿也不着急。叔叔拍的照片去年还在市里的一个比赛上得了奖。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0040-1", "stem": "叔叔为什么很早就去森林？", "choices": ["那时候森林里人比较少", "早上的阳光最适合拍照", "他上午还要去学校上课", "那时候鸟最活泼，容易拍"], "answer": 3, "explanation": {"en": "He says birds are \"在天刚亮的时候最活泼\"."}},
+			{"id": "hsk4-medium-text-0040-2", "stem": "关于叔叔，下面哪一项是对的？", "choices": ["他的照相机又小又轻", "他是一名专业的记者", "拍不到照片也不会着急", "每次都能拍到满意的照片"], "answer": 2, "explanation": {"en": "Even after waiting hours with nothing, \"他一点儿也不着急\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0041",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我们城市中间有一条河，以前河边又脏又乱，晚上也没有灯，很少有人去。前年，市里在河两边修了一条十几公里长的路，还种了很多树和花。现在，每天早上和晚上都有很多人在那儿散步、跑步、骑自行车。不过，新的问题也出现了：有些人骑车骑得特别快，走路的人常常很害怕，有时候还会发生危险。所以今年市里把路分成了两半，一半给走路的人，一半给骑车的人。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0041-1", "stem": "河边以前很少有人去，是因为：", "choices": ["河边不让骑自行车", "那里不干净，晚上什么也看不见", "那里离住的地方太远", "那里没有地方停车"], "answer": 1, "explanation": {"en": "Before, the riverside was \"又脏又乱，晚上也没有灯\"."}},
+			{"id": "hsk4-medium-text-0041-2", "stem": "今年市里为什么把路分成两半？", "choices": ["来散步的人越来越少", "有人骑车太快，走路的人不安全", "骑车的人比走路的人多", "路两边要多种一些树"], "answer": 1, "explanation": {"en": "Some cyclists ride \"特别快\", so walkers feel afraid and it can be dangerous."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0042",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我的美国同事马克刚来北京工作的时候，发现了一件奇怪的事：每天中午吃完饭，办公室里的灯就关了，很多人都坐在椅子上睡觉。他以为大家是工作太累了。后来同事告诉他，在中国，很多人都有中午睡一会儿的习惯，所以公司下午一点半以前一般不安排会议。马克试了几次，觉得下午工作的时候轻松多了，现在他中午也要睡一会儿。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0042-1", "stem": "马克刚开始以为大家中午睡觉是因为：", "choices": ["工作太累了", "晚上睡得太晚", "办公室里太热", "下午没有会议"], "answer": 0, "explanation": {"en": "At first \"他以为大家是工作太累了\"."}},
+			{"id": "hsk4-medium-text-0042-2", "stem": "关于这家公司，可以知道：", "choices": ["中午不让大家休息", "中午大家可以回家睡觉", "每天下午都要开会", "下午一点半以前一般不开会"], "answer": 3, "explanation": {"en": "\"下午一点半以前一般不安排会议\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0043",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "今年七月，我们城市连着二十多天气温都在三十八度以上，是这几十年来最热的一个夏天。大部分人可以待在有空调的房间里，可是送快递的、打扫街道的工人每天都要在太阳下工作。为了帮助他们，很多商店和银行在门口挂出了“休息点”的牌子，里面提供免费的凉水，还有椅子可以坐。我家楼下的面包店也参加了，店里的刘阿姨说，看到工人们进来喝杯水、休息几分钟，她心里也很高兴。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0043-1", "stem": "关于今年七月，可以知道：", "choices": ["很长一段时间都特别热", "比去年夏天凉快一些", "最高气温只有三十度左右", "很多商店因为太热关门了"], "answer": 0, "explanation": {"en": "It was over 38 degrees \"连着二十多天\"."}},
+			{"id": "hsk4-medium-text-0043-2", "stem": "这些“休息点”主要是为谁准备的？", "choices": ["银行的工作人员", "在外面工作的人", "附近的老人和孩子", "来商店买东西的顾客"], "answer": 1, "explanation": {"en": "They are for workers who \"每天都要在太阳下工作\", like couriers and street cleaners."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0044",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "山上的天气常常说变就变，跟山下很不一样。上个周末，我和同学去爬一座两千多米高的山。出发的时候阳光很好，大家都穿得很少。可是爬到一半，天突然阴了，接着就下起了大雨，一下子变得很冷。还好一个同学带了雨衣和外套，借给了身体比较差的人。下山以后大家都说，以后爬山前一定要先查一下山上的天气，不能只看山下。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0044-1", "stem": "他们爬到一半的时候：", "choices": ["太阳越来越大", "突然下雨，变冷了", "有个同学生病了", "大家决定马上下山"], "answer": 1, "explanation": {"en": "\"天突然阴了，接着就下起了大雨，一下子变得很冷\"."}},
+			{"id": "hsk4-medium-text-0044-2", "stem": "那个同学的雨衣和外套给了谁？", "choices": ["爬得最快的同学", "说话人自己", "身体不太好的同学", "带他们爬山的老师"], "answer": 2, "explanation": {"en": "They were lent to \"身体比较差的人\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0045",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "这两年，很多人喜欢用手机看自己每天走了多少步，还会和朋友比一比。我的同事小冯为了每天都排在朋友里的第一名，下班后不坐车，走路回家，每天要走两万多步。没过多久，他的脚就疼得厉害，只好去看医生。医生告诉他，走路虽然是很好的运动，但是也不是越多越好，一般人一天走六七千步就够了，年龄大的人更要注意。现在小冯的手机上还能看到步数，但是他已经不再和别人比了。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0045-1", "stem": "小冯的脚为什么疼？", "choices": ["每天走路走得太多", "穿的鞋不合适", "坐车的时间太长", "爬楼梯时脚受了伤"], "answer": 0, "explanation": {"en": "He walked \"两万多步\" a day to be first, and his feet began to hurt."}},
+			{"id": "hsk4-medium-text-0045-2", "stem": "医生说，一般人每天走：", "choices": ["一万步左右最合适", "两万步也没有问题", "三四千步就够了", "六七千步就可以了"], "answer": 3, "explanation": {"en": "The doctor says \"一般人一天走六七千步就够了\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0046",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "我的同事小宋小时候就想学钢琴，可是那时候家里条件不好，买不起。工作以后，她用第一年的奖金买了一台旧钢琴，每天晚上跟着手机上的视频自己练。练了半年，她已经能弹好几首歌了，可是手常常很累，弹得快一点儿就会出错。后来她去找了一位钢琴老师，老师一看就发现，她的手从一开始就放得不对。虽然要重新练，但是小宋说，早点儿发现总比以后再改好。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0046-1", "stem": "小宋为什么小时候没学钢琴？", "choices": ["她对钢琴不感兴趣", "父母觉得学钢琴没有用", "家里没有钱买钢琴", "附近找不到钢琴老师"], "answer": 2, "explanation": {"en": "Her family's \"条件不好，买不起\"."}},
+			{"id": "hsk4-medium-text-0046-2", "stem": "钢琴老师发现了什么问题？", "choices": ["小宋弹琴的手一直放错了", "小宋的钢琴太旧了", "小宋每天练习的时间太少", "小宋弹得太慢了"], "answer": 0, "explanation": {"en": "The teacher saw \"她的手从一开始就放得不对\"."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0047",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "很多人一到冬天就不愿意出门运动，觉得天太冷，在外面容易生病。其实，只要方法对，冬天运动对身体很有好处。首先，运动的时间不用太长，每次半个小时左右就够了。其次，出门的时间最好选在太阳出来以后，早上六七点太冷，空气也不太好。另外，冬天人不容易觉得渴，运动以后也要记得多喝点儿温水。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0047-1", "stem": "为什么最好不要早上六七点出门运动？", "choices": ["那时候身体还没醒过来", "那时候太冷，空气也不好", "那时候路上的人太多", "那时候还没有吃早饭"], "answer": 1, "explanation": {"en": "\"早上六七点太冷，空气也不太好\"."}},
+			{"id": "hsk4-medium-text-0047-2", "stem": "冬天运动以后为什么要记得喝水？", "choices": ["冬天喝温水比较舒服", "运动前没有吃早饭", "喝温水可以不感冒", "冬天人不太容易感到渴"], "answer": 3, "explanation": {"en": "\"冬天人不容易觉得渴\", so one must remember to drink."}}
+		]
+	},
+	{
+		"id": "hsk4-medium-text-0048",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {"texts": [{"text": "上个星期六，我们班二十多个同学一起去海边打扫卫生。我本来以为海边很干净，到了以后才发现，地上有很多瓶子、袋子和吃剩的东西，大部分是游客留下的。我们打扫了一整个上午，装满了三十多个大袋子。附近的一位老人告诉我们，这些垃圾不但让海边变得难看，还会被海里的鱼吃下去。这次活动以后，我出去玩儿的时候都会把自己的垃圾带走。"}]},
+		"questions": [
+			{"id": "hsk4-medium-text-0048-1", "stem": "海边的垃圾大部分是谁留下的？", "choices": ["在海边卖东西的人", "来玩儿的人", "说话人的同学", "附近的老人"], "answer": 1, "explanation": {"en": "Most rubbish was \"游客留下的\"."}},
+			{"id": "hsk4-medium-text-0048-2", "stem": "那位老人说，海边的垃圾：", "choices": ["已经比以前少了", "大部分是瓶子", "一个上午就能打扫完", "会对海里的鱼不好"], "answer": 3, "explanation": {"en": "He says the rubbish \"会被海里的鱼吃下去\"."}}
+		]
 	}
 ]

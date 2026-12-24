@@ -41,8 +41,8 @@ node scripts/build-exam-pack.mjs --pack plugins/data/zh-exam-hsk4   # also write
 
 ## Notation per type
 
-- `word-bank`: a `bank` of six words and five sentences with one gap `（　　）` each; in every other set the sentences
-  are two-line dialogues (`A：…\nB：…`).
+- `word-bank`: a `bank` of six words and five sentences with one gap `（　　）` each; some or all of a set's
+  sentences may be two-line dialogues (`A：…\nB：…`).
 - `short-text`: a `passage` with one text of two or three sentences and one question.
 - `medium-text`: a `passage` with one longer text and two questions.
 - `passage-sentences`: a `passage` whose text numbers its blanks `[1]`, `[2]`, … in order, a `bank` with the sentence
