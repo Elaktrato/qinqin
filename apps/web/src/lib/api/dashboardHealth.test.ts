@@ -20,6 +20,12 @@ describe('dashboard health counts', () => {
 		expect(requestOf(fetchMock, 0).url.pathname + requestOf(fetchMock, 0).url.search).toBe('/api/admin/health');
 	});
 
+	it('reads an older answer without pending as one with nothing pending', async () => {
+		const { pending: _, ...older } = health.answer;
+		answerWith(older);
+		expect((await getHealth(true)).pending).toEqual([]);
+	});
+
 	it('asks for the fast checks with fast=1', async () => {
 		const fetchMock = answerWith(health.answer);
 		await getHealth(true);
