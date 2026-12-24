@@ -320,7 +320,7 @@
 			{"id": "hsk6-cloze-0025-1", "choices": ["放松", "播放", "开放", "放大"], "answer": 0, "explanation": {"en": "Drivers must watch the signals all the time, so 一刻也不能放松: they can never relax for a moment."}},
 			{"id": "hsk6-cloze-0025-2", "choices": ["单位", "位置", "座位", "地位"], "answer": 1, "explanation": {"en": "The train must stop at the set spot: 停在规定的位置上, or the doors will not line up."}},
 			{"id": "hsk6-cloze-0025-3", "choices": ["紧张", "严肃", "激烈", "紧密"], "answer": 0, "explanation": {"en": "The morning rush is the most tense time: 最紧张的是早高峰, with crowded cars and people rushing the doors."}},
-			{"id": "hsk6-cloze-0025-4", "choices": ["寒冷", "冷清", "冷静", "激动"], "answer": 2, "explanation": {"en": "She must stay calm and follow the rules: 冷静地按规定处理，不能因为着急…."}},
+			{"id": "hsk6-cloze-0025-4", "choices": ["寒冷", "热情", "冷静", "激动"], "answer": 2, "explanation": {"en": "She must stay calm and follow the rules: 冷静地按规定处理，不能因为着急…."}},
 			{"id": "hsk6-cloze-0025-5", "choices": ["尽管", "既然", "假如", "只要"], "answer": 0, "explanation": {"en": "尽管…但 gives the contrast: passengers do not know who the driver is, 但 a safe, on-time arrival is her greatest achievement."}}
 		]
 	},
@@ -347,7 +347,7 @@
 			{"id": "hsk6-cloze-0027-2", "choices": ["可靠", "可怕", "可惜", "可爱"], "answer": 2, "explanation": {"en": "He finds it a pity that visitors leave so fast, 因为每一座桥背后都有很多有意思的知识: 觉得很可惜."}},
 			{"id": "hsk6-cloze-0027-3", "choices": ["结合", "集合", "结束", "团结"], "answer": 0, "explanation": {"en": "He rewrote the talk drawing on his own career: 结合自己几十年的工作经验."}},
 			{"id": "hsk6-cloze-0027-4", "choices": ["感受", "接受", "承受", "享受"], "answer": 2, "explanation": {"en": "承受…重量 is the collocation for a bridge bearing a load: 什么样的桥能承受更大的重量."}},
-			{"id": "hsk6-cloze-0027-5", "choices": ["产生", "生长", "生产", "出产"], "answer": 0, "explanation": {"en": "产生兴趣 means to become interested: 他们才会真正产生兴趣."}}
+			{"id": "hsk6-cloze-0027-5", "choices": ["产生", "生长", "生产", "出生"], "answer": 0, "explanation": {"en": "产生兴趣 means to become interested: 他们才会真正产生兴趣."}}
 		]
 	},
 	{
