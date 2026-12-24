@@ -1,6 +1,7 @@
 package exampacks_test
 
 import (
+	"encoding/json"
 	"os"
 	"testing"
 
@@ -17,6 +18,7 @@ func FuzzParse(f *testing.F) {
 			f.Add(hsk)
 		}
 	}
+	f.Add(hsk5Seed(f))
 	for _, s := range []string{
 		smallExam,
 		`{"version":1,"language":"ja","level":"n1","paper":{"minutes":1,"shortMinutes":1,"types":[]},"items":[]}`,
@@ -69,4 +71,51 @@ func FuzzParse(f *testing.F) {
 			}
 		}
 	})
+}
+
+// hsk5Seed is an HSK 5 exam holding the valid cloze and paragraph-order items of the contract fixtures, so the
+// fuzzer starts from both types (no pack holds them yet).
+func hsk5Seed(f *testing.F) []byte {
+	raw, err := os.ReadFile("../../../docs/contracts/exam-packs/items.json")
+	if err != nil {
+		f.Fatal(err)
+	}
+	var fixture struct {
+		Cases []struct {
+			Valid bool            `json:"valid"`
+			Item  json.RawMessage `json:"item"`
+		} `json:"cases"`
+	}
+	if err := json.Unmarshal(raw, &fixture); err != nil {
+		f.Fatal(err)
+	}
+	seen := map[string]bool{}
+	var list []json.RawMessage
+	for _, c := range fixture.Cases {
+		var it struct {
+			ID   string `json:"id"`
+			Type string `json:"type"`
+		}
+		if c.Valid && json.Unmarshal(c.Item, &it) == nil && (it.Type == "cloze" || it.Type == "paragraph-order") {
+			if !seen[it.ID] {
+				seen[it.ID] = true
+				list = append(list, c.Item)
+			}
+		}
+	}
+	exam, err := json.Marshal(map[string]any{
+		"version": 1, "language": "zh", "level": "hsk5",
+		"paper": map[string]any{"scoring": "hsk", "minutes": 35, "shortMinutes": 15, "types": []map[string]any{
+			{"type": "cloze", "items": 1, "short": 1, "instruction": map[string]string{"zh": "选词填空。"}},
+			{"type": "paragraph-order", "items": 1, "short": 1, "instruction": map[string]string{"zh": "排列顺序。"}},
+		}},
+		"items": list,
+	})
+	if err != nil {
+		f.Fatal(err)
+	}
+	if _, err := exampacks.Parse(exam); err != nil {
+		f.Fatalf("the HSK 5 seed does not parse: %v", err)
+	}
+	return exam
 }

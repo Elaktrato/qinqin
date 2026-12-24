@@ -269,7 +269,7 @@
 	"practice.exam.run.none": "모의시험에서 시험을 시작하세요.",
 	"practice.exam.run.noneTitle": "진행 중인 시험이 없어요",
 	"practice.exam.run.openLine": "답하지 않음 {open} · 표시함 {flagged}",
-	"practice.exam.run.place": "글의 {n}번째",
+	"practice.exam.run.place": "글의 {n}번째 부분",
 	"practice.exam.run.progress": "{total}문제 중 {answered}문제 답함",
 	"practice.exam.run.question": "{n}번 문제",
 	"practice.exam.run.starBlank": "별표 빈칸",

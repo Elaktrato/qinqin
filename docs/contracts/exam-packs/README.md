@@ -110,10 +110,10 @@ A text item (`label` only when the passage holds several texts, each with its ow
 - A single question has no `passage` or `questions`; a text item has none of the single-question fields (`stem`,
   `choices`, `answer`, `order`, `explanation`, `tests`) at its top. Its questions have the single-question fields
   without `section` and `type`. A text item has 1 to 10 questions and 1 to 4 texts (`compare-texts` at least 2).
-- A bank item (`match-reply`, `word-bank`, `paragraph-order`) has a `bank` of 3 to 7 distinct options and 1 to 10 questions, no more
-  than the bank's options, and nothing else of a text item (no `passage`). Its questions have no `choices`: `answer` is
-  the index of a bank option, and no two questions of the item share one, as on the paper (each option used once at
-  most, the rest are distractors).
+- A bank item (`match-reply`, `word-bank`, `paragraph-order`) has a `bank` of 3 to 7 distinct options and 1 to 10
+  questions, no more than the bank's options, and nothing else of a text item (no `passage`). Its questions have no
+  `choices`: `answer` is the index of a bank option, and no two questions of the item share one, as on the paper (each
+  option used once at most, the rest are distractors).
 
   ```json
   {"id": "hsk3-word-bank-0001", "section": "reading", "type": "word-bank",

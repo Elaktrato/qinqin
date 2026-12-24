@@ -2996,6 +2996,53 @@
    }
   },
   {
+   "name": "a cloze question may have a stem",
+   "valid": true,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-cloze-0001",
+    "section": "reading",
+    "type": "cloze",
+    "passage": {
+     "texts": [
+      {
+       "text": "小区门口新开了一家修车铺，老板姓陈，[1]五十多岁。他修车又快又好，价钱也[2]，所以没过多久，附近的居民都愿意把车送到他那儿去。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk5-cloze-0001-1",
+      "choices": [
+       "大约",
+       "大多",
+       "大量",
+       "大方"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "大约 (about) goes before an age."
+      },
+      "stem": "[1]处应填："
+     },
+     {
+      "id": "hsk5-cloze-0001-2",
+      "choices": [
+       "合理",
+       "合格",
+       "合作",
+       "合同"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "价钱合理: a fair price."
+      }
+     }
+    ]
+   }
+  },
+  {
    "name": "a cloze item with fewer blanks than questions",
    "valid": false,
    "level": "hsk5",
@@ -3167,6 +3214,45 @@
       "answer": 2,
       "explanation": {
        "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item of three parts, the fewest a bank holds",
+   "valid": true,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "后来，他每天都去那里跑步。",
+     "小区旁边新开了一个公园。",
+     "半年以后，他瘦了十公斤。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The park is introduced first."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 0,
+      "explanation": {
+       "en": "后来 follows the opening."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 2,
+      "explanation": {
+       "en": "半年以后 ends the text."
       }
      }
     ]

@@ -507,11 +507,7 @@
 		min-width: 0;
 	}
 	.estimate,
-	.place {
-		margin: 0;
-		font-size: var(--font-size-s);
-		color: var(--readable-muted);
-	}
+	.place,
 	.small {
 		margin: 0;
 		color: var(--readable-muted);

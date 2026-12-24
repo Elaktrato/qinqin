@@ -269,7 +269,7 @@
 	"practice.exam.run.none": "Pradėkite egzaminą skiltyje „Bandomieji egzaminai“.",
 	"practice.exam.run.noneTitle": "Nėra atviro egzamino",
 	"practice.exam.run.openLine": "Neatsakyta: {open} · pažymėta: {flagged}",
-	"practice.exam.run.place": "{n} vieta tekste",
+	"practice.exam.run.place": "Vieta {n} tekste",
 	"practice.exam.run.progress": "Atsakyta {answered} iš {total}",
 	"practice.exam.run.question": "Klausimas {n}",
 	"practice.exam.run.starBlank": "žvaigždute pažymėta tuščia vieta",

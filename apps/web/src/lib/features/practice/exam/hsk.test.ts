@@ -56,6 +56,18 @@ const sentencesItem = parseItem({
 	]
 })!;
 
+const orderItem = parseItem({
+	id: 'hsk5-paragraph-order-0001',
+	section: 'reading',
+	type: 'paragraph-order',
+	bank: ['后来，他每天都去跑步。', '小区旁边新开了一个公园。', '半年以后，他瘦了十公斤。'],
+	questions: [
+		{ id: 'hsk5-paragraph-order-0001-1', answer: 1, explanation: { en: 'Opening.' } },
+		{ id: 'hsk5-paragraph-order-0001-2', stem: '', answer: 0, explanation: { en: '后来.' } },
+		{ id: 'hsk5-paragraph-order-0001-3', answer: 2, explanation: { en: '半年以后.' } }
+	]
+})!;
+
 function rec(items: ExamItem[], answers: ExamRecord['answers'], mode: ExamRecord['mode'] = 'full'): ExamRecord {
 	return {
 		id: 'R',
@@ -91,6 +103,22 @@ describe('reading HSK items', () => {
 		} as never);
 		const back = parseExamEvent({ id: 'R', ts: '2026-12-23T09:00:00Z', type: 'exam', payload: p })!;
 		expect(back.items[0]).toEqual(sentencesItem);
+	});
+
+	it('keeps a paragraph-order item’s parts as each place’s choices, its questions without stems', () => {
+		expect(orderItem.texts).toEqual([]);
+		expect(orderItem.questions.map((q) => [q.stem, q.choices, q.answer])).toEqual([
+			['', orderItem.bank, 1],
+			['', orderItem.bank, 0],
+			['', orderItem.bank, 2]
+		]);
+		const p = examPayload({
+			...rec([orderItem], { 'hsk5-paragraph-order-0001-1': 1 }),
+			id: undefined,
+			ts: undefined
+		} as never);
+		const back = parseExamEvent({ id: 'R', ts: '2026-12-23T09:00:00Z', type: 'exam', payload: p })!;
+		expect(back.items[0]).toEqual(orderItem);
 	});
 
 	it('reads a typed question with its accepted answers and no choices', () => {
