@@ -1,4 +1,57 @@
 language	target	sense	concept	score	basis	note
+de	acht	0	eight	100	manual	German Starter: eight
+de	arbeiten	0	work_to	100	manual	German Starter: to work
+de	Arzt	0	doctor_1a	100	manual	German Starter: doctor
+de	blau	0	blue	100	manual	German Starter: blue
+de	braun	0	brown	100	manual	German Starter: brown
+de	Bruder	0	brother	100	manual	German Starter: brother
+de	drei	0	three	100	manual	German Starter: three
+de	eins	0	one	100	manual	German Starter: one
+de	Frühling	0	spring	100	manual	German Starter: spring
+de	Frühstück	0	breakfast_1	100	manual	German Starter: breakfast
+de	fünf	0	five	100	manual	German Starter: five
+de	Gabel	0	fork	100	manual	German Starter: fork
+de	gelb	0	yellow	100	manual	German Starter: yellow
+de	Geld	0	money	100	manual	German Starter: money
+de	Glas	0	glass_drinking	100	manual	German Starter: glass
+de	grün	0	green	100	manual	German Starter: green
+de	Hemd	0	shirt	100	manual	German Starter: shirt
+de	Herbst	0	autumn	100	manual	German Starter: autumn
+de	hören	0	hear_to	100	manual	German Starter: to hear
+de	Hose	0	trousers	100	manual	German Starter: trousers
+de	Jacke	0	jacket	100	manual	German Starter: jacket
+de	Kaffee	0	coffee	100	manual	German Starter: coffee
+de	kochen	0	cook_to	100	manual	German Starter: to cook
+de	Kopf	0	head	100	manual	German Starter: head
+de	Kühlschrank	0	fridge	100	manual	German Starter: fridge
+de	laufen	0	run_to	100	manual	German Starter: to run, to walk
+de	Milch	0	milk_bottle	100	manual	German Starter: milk
+de	Mutter	0	mum_parent	100	manual	German Starter: mother
+de	Nacht	0	night	100	manual	German Starter: night
+de	neun	0	nine	100	manual	German Starter: nine
+de	null	0	Zero	100	manual	German Starter: zero
+de	Oma	0	grandmother	100	manual	German Starter: grandma
+de	Opa	0	grandfather	100	manual	German Starter: grandpa
+de	rosa	0	pink	100	manual	German Starter: pink
+de	rot	0	red	100	manual	German Starter: red
+de	schwarz	0	black	100	manual	German Starter: black
+de	Schwester	0	sister	100	manual	German Starter: sister
+de	schwimmen	0	swim_to	100	manual	German Starter: to swim
+de	sechs	0	six	100	manual	German Starter: six
+de	sieben	0	seven	100	manual	German Starter: seven
+de	Sohn	0	son	100	manual	German Starter: son
+de	Sommer	0	summer	100	manual	German Starter: summer
+de	Suppe	0	soup	100	manual	German Starter: soup
+de	Tee	0	teapot	100	manual	German Starter: tea
+de	Teller	0	plate_lipped	100	manual	German Starter: plate
+de	Tisch	0	table	100	manual	German Starter: table
+de	Tochter	0	daughter	100	manual	German Starter: daughter
+de	trinken	0	drink_to	100	manual	German Starter: to drink
+de	Vater	0	dad_parent	100	manual	German Starter: father
+de	vier	0	four	100	manual	German Starter: four
+de	Winter	0	winter	100	manual	German Starter: winter
+de	zehn	0	ten	100	manual	German Starter: ten
+de	zwei	0	two	100	manual	German Starter: two
 es	abuela|noun	0	grandmother	100	manual	#207 Starter: grandmother
 es	abuelo|noun	0	grandfather	100	manual	#207 Starter: grandfather
 es	amarillo|adjective	0	yellow	100	manual	#207 Starter: yellow
@@ -1848,6 +1901,54 @@ ja	j:2858813	1	back	75	gloss	裏面
 ja	j:2859936	1	why	75	gloss	何故
 ja	j:2860960	1	cereal	75	gloss	シリアル
 ja	j:2869620	3	smooth	75	gloss	気持ちがいい
+ko	krdict:17204	0	money	100	manual	#209 Starter: money
+ko	krdict:17234	0	yellow	100	manual	#209 Starter: yellow
+ko	krdict:17284	0	eight	100	manual	#209 Starter: eight
+ko	krdict:17287	0	shop	100	manual	#209 Starter: shop
+ko	krdict:20219	0	spring	100	manual	#209 Starter: spring
+ko	krdict:20240	0	son	100	manual	#209 Starter: son
+ko	krdict:20256	0	doctor_1a	100	manual	#209 Starter: doctor
+ko	krdict:20279	0	one	100	manual	#209 Starter: one
+ko	krdict:21130	0	pink	100	manual	#209 Starter: pink
+ko	krdict:25389	0	green	100	manual	#209 Starter: green
+ko	krdict:26148	0	dad_parent	100	manual	#209 Starter: dad
+ko	krdict:26849	0	red	100	manual	#209 Starter: red
+ko	krdict:27368	0	morning	100	manual	#209 Starter: morning
+ko	krdict:27372	0	coffee	100	manual	#209 Starter: coffee
+ko	krdict:27375	0	grandmother	100	manual	#209 Starter: grandmother
+ko	krdict:29602	0	three	100	manual	#209 Starter: three
+ko	krdict:29609	0	nine	100	manual	#209 Starter: nine
+ko	krdict:29614	0	six	100	manual	#209 Starter: six
+ko	krdict:30196	0	wife	100	manual	#209 Starter: wife
+ko	krdict:30210	0	daughter	100	manual	#209 Starter: daughter
+ko	krdict:31502	0	wallet	100	manual	#209 Starter: wallet
+ko	krdict:31505	0	piano	100	manual	#209 Starter: piano
+ko	krdict:31524	0	fridge	100	manual	#209 Starter: fridge
+ko	krdict:31663	0	black	100	manual	#209 Starter: black
+ko	krdict:31919	0	husband	100	manual	#209 Starter: husband
+ko	krdict:32204	0	autumn	100	manual	#209 Starter: autumn
+ko	krdict:34869	0	two	100	manual	#209 Starter: two
+ko	krdict:34873	0	four	100	manual	#209 Starter: four
+ko	krdict:57331	0	skirt	100	manual	#209 Starter: skirt
+ko	krdict:58111	0	five	100	manual	#209 Starter: five
+ko	krdict:62883	0	white	100	manual	#209 Starter: white
+ko	krdict:64367	0	winter	100	manual	#209 Starter: winter
+ko	krdict:64682	0	drink_to	100	manual	#209 Starter: to drink
+ko	krdict:66234	0	head	100	manual	#209 Starter: head
+ko	krdict:66249	0	trousers	100	manual	#209 Starter: trousers
+ko	krdict:66321	0	run_to	100	manual	#209 Starter: to run
+ko	krdict:67098	0	mum_parent	100	manual	#209 Starter: mum
+ko	krdict:67701	0	summer	100	manual	#209 Starter: summer
+ko	krdict:67805	0	ten	100	manual	#209 Starter: ten
+ko	krdict:70778	0	seven	100	manual	#209 Starter: seven
+ko	krdict:70874	0	plate	100	manual	#209 Starter: plate
+ko	krdict:71305	0	blue	100	manual	#209 Starter: blue
+ko	krdict:72039	0	desk	100	manual	#209 Starter: desk
+ko	krdict:74104	0	hear_to	100	manual	#209 Starter: to listen
+ko	krdict:74121	0	grandfather	100	manual	#209 Starter: grandfather
+ko	krdict:74178	0	night	100	manual	#209 Starter: night
+ko	krdict:84716	0	fork	100	manual	#209 Starter: fork
+ko	krdict:9471	0	cook_to	100	manual	#209 Starter: to cook
 lt	arbata|noun	0	teapot	100	manual	#206 Starter: tea
 lt	aštuoni|numeral	0	eight	100	manual	#206 Starter: eight
 lt	baltas|adjective	0	white	100	manual	#206 Starter: white
@@ -1955,54 +2056,6 @@ ms	teh	0	teapot	100	manual	#210 Starter: tea
 ms	tiga	0	three	100	manual	#210 Starter: three
 ms	tujuh	0	seven	100	manual	#210 Starter: seven
 ms	wang	0	money	100	manual	#210 Starter: money
-ko	krdict:17204	0	money	100	manual	#209 Starter: money
-ko	krdict:17234	0	yellow	100	manual	#209 Starter: yellow
-ko	krdict:17284	0	eight	100	manual	#209 Starter: eight
-ko	krdict:17287	0	shop	100	manual	#209 Starter: shop
-ko	krdict:20219	0	spring	100	manual	#209 Starter: spring
-ko	krdict:20240	0	son	100	manual	#209 Starter: son
-ko	krdict:20256	0	doctor_1a	100	manual	#209 Starter: doctor
-ko	krdict:20279	0	one	100	manual	#209 Starter: one
-ko	krdict:21130	0	pink	100	manual	#209 Starter: pink
-ko	krdict:25389	0	green	100	manual	#209 Starter: green
-ko	krdict:26148	0	dad_parent	100	manual	#209 Starter: dad
-ko	krdict:26849	0	red	100	manual	#209 Starter: red
-ko	krdict:27368	0	morning	100	manual	#209 Starter: morning
-ko	krdict:27372	0	coffee	100	manual	#209 Starter: coffee
-ko	krdict:27375	0	grandmother	100	manual	#209 Starter: grandmother
-ko	krdict:29602	0	three	100	manual	#209 Starter: three
-ko	krdict:29609	0	nine	100	manual	#209 Starter: nine
-ko	krdict:29614	0	six	100	manual	#209 Starter: six
-ko	krdict:30196	0	wife	100	manual	#209 Starter: wife
-ko	krdict:30210	0	daughter	100	manual	#209 Starter: daughter
-ko	krdict:31502	0	wallet	100	manual	#209 Starter: wallet
-ko	krdict:31505	0	piano	100	manual	#209 Starter: piano
-ko	krdict:31524	0	fridge	100	manual	#209 Starter: fridge
-ko	krdict:31663	0	black	100	manual	#209 Starter: black
-ko	krdict:31919	0	husband	100	manual	#209 Starter: husband
-ko	krdict:32204	0	autumn	100	manual	#209 Starter: autumn
-ko	krdict:34869	0	two	100	manual	#209 Starter: two
-ko	krdict:34873	0	four	100	manual	#209 Starter: four
-ko	krdict:57331	0	skirt	100	manual	#209 Starter: skirt
-ko	krdict:58111	0	five	100	manual	#209 Starter: five
-ko	krdict:62883	0	white	100	manual	#209 Starter: white
-ko	krdict:64367	0	winter	100	manual	#209 Starter: winter
-ko	krdict:64682	0	drink_to	100	manual	#209 Starter: to drink
-ko	krdict:66234	0	head	100	manual	#209 Starter: head
-ko	krdict:66249	0	trousers	100	manual	#209 Starter: trousers
-ko	krdict:66321	0	run_to	100	manual	#209 Starter: to run
-ko	krdict:67098	0	mum_parent	100	manual	#209 Starter: mum
-ko	krdict:67701	0	summer	100	manual	#209 Starter: summer
-ko	krdict:67805	0	ten	100	manual	#209 Starter: ten
-ko	krdict:70778	0	seven	100	manual	#209 Starter: seven
-ko	krdict:70874	0	plate	100	manual	#209 Starter: plate
-ko	krdict:71305	0	blue	100	manual	#209 Starter: blue
-ko	krdict:72039	0	desk	100	manual	#209 Starter: desk
-ko	krdict:74104	0	hear_to	100	manual	#209 Starter: to listen
-ko	krdict:74121	0	grandfather	100	manual	#209 Starter: grandfather
-ko	krdict:74178	0	night	100	manual	#209 Starter: night
-ko	krdict:84716	0	fork	100	manual	#209 Starter: fork
-ko	krdict:9471	0	cook_to	100	manual	#209 Starter: to cook
 pt	amarelo|adjective	0	yellow	100	manual	#748 Starter: yellow
 pt	avó|noun	0	grandmother	100	manual	#748 Starter: grandmother
 pt	avô|noun	0	grandfather	100	manual	#748 Starter: grandfather

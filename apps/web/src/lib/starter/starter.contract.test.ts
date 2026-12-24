@@ -10,7 +10,8 @@ import {
 	starterFront,
 	type StarterProfile,
 	type StarterReview,
-	withArticle
+	withArticle,
+	withGermanArticle
 } from './starter';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 
@@ -72,6 +73,16 @@ describe('starter contract: a Portuguese noun with its article (#748)', () => {
 		it(row.name, () => {
 			const attrs = 'grammar' in row && row.grammar !== undefined ? { grammar: row.grammar } : undefined;
 			expect(withArticle({ language: 'pt', written: row.written, readings: [], attrs })).toBe(row.reading);
+		});
+	}
+});
+
+describe('starter contract: a German noun with its article', () => {
+	for (const row of fixture.deArticles) {
+		it(row.name, () => {
+			const readings =
+				'article' in row && row.article !== undefined ? [{ type: 'article', value: row.article }] : [];
+			expect(withGermanArticle({ language: 'de', written: row.written, readings })).toBe(row.reading);
 		});
 	}
 });

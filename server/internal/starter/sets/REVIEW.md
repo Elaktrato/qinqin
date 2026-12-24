@@ -570,3 +570,36 @@ cinema, skambinti and telefonas with the receiver and the mobile as in the Russi
 rašiklis, salotos, ledai, šakutė and šventė, so their front shows the word as written; berniukas has no English meaning
 and nulis, sūris, dviratis and lietus no German one; ryžiai, rudas's "red" sense and kinas's "a Chinese" homonym want
 their own rows or notes.
+
+## German (2026-12-24)
+
+`starter-de.json`: 158 everyday German words, each named by its written form, which is the key of every German
+dictionary (`Katze`, `essen`; the noun Essen and the verb essen stay apart), with an English and a Croatian review
+gloss (`glossHr`): German is learnt here with English meanings (`enwiktionary-de-en`) or Croatian ones
+(`dewiktionary-hr`, `de-hr-ai`), and every word has a meaning in both. The pictures reuse the other sets' concepts for
+the same meanings. A noun's Starter front shows the first article of its article line (`dewiktionary-hr` merges
+regional and homograph genders into one line, der/das Teller, der/die Hut, whose first article is the standard one;
+`TestGermanSetNamesItsKeysArticlesAndBothMeanings` checks the first article is the same in every pack).
+
+**How it was made.** The builder drafted 159 words from the Spanish set's order and the German glosses of the other
+sets, kept only words with a meaning in both languages, and left out Bank (bench and bank), See (der See, die See),
+Eis (English Wiktionary leads with "genitive of Ei"), Messer ("measurer" first) and weiß ("I know" first). Two teacher
+agents reviewed it independently: a native German DaF teacher of English-speaking adults, and a bilingual teacher of
+German to Croatian learners who checked the Croatian meanings and false friends. An adjudicator decided every point.
+
+**What the review changed.** People earlier (Mann, Frau, Kind, Junge, Mädchen in the first 45); Fisch/Tisch, Zahn/zehn
+and Kuchen/kochen kept apart; Stuhl kept away from Tisch (Croatian stol is the table); Oma and Opa closer; the food and
+kitchen run at the end broken up; seasons spread out. Pictures: Ball takes the football (OpenMoji 26BD, not the tennis
+racquet), blau the Mulberry blue, Kuchen a plain cake (E0C7; the birthday cake is a Torte), Orange the fruit (1F34A).
+Dropped: Wurst (its second English sense is vulgar), Wassermelone, Traube, Motorrad, Affe, Löwe, Straßenbahn, Gitarre,
+Kugelschreiber. Added: Toilette, Bahnhof, arbeiten, Salz, Frühling, Herbst; the adjudicator's Messer and weiß were
+swapped by the builder for Zeitung and Ente (their first English meanings, above). Kept: Sohn and Tochter (the family
+pictures every set uses), Lehrer, laufen ("to run, to walk"), Bär, Schwein.
+
+**Dictionary follow-ups** (data work, not set changes; full list in the adjudicator's notes): Croatian first meanings
+that name the wrong thing (Fuß noga before stopalo, so it clashes with Bein; Glas staklo before čaša; Tasche džep
+before torba; null nikakav before nula), non-standard Croatian first (braon, muzika, lađa, bioskop, dite), Junge's
+"dјečak" with a Cyrillic ј; English first meanings (Glas the material, Uhr "o'clock", Kuchen "pie", Fleisch "flesh",
+Messer, weiß); slang and political senses on beginner words (Ei, schlafen, Schnee, Wurst, blau "drunk", braun); Reis's
+article line lists the plural die Reise. Wurst, Polizist, Student, Taxi and Zucker are
+candidates for a later round.
