@@ -1,7 +1,7 @@
 {
 	"version": 1,
-	"license": "CC-BY-4.0",
-	"attribution": "Korean grammar drills: the particle frames and their nouns, the verbs and adjectives with their class and polite forms, and the counters with the numbers asked, chosen and written for qinqin and reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW-ko.md). Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Korean grammar drills: the particle frames and their nouns, the verbs and adjectives with their class and polite forms, and the counters with the numbers asked, chosen and written for qinqin and reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW-ko.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
 	"humanReviewed": false,
 	"language": "ko",
 	"particles": [

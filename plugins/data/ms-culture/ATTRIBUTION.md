@@ -14,8 +14,8 @@ Malay, Chinese, Indian, Orang Asli, Sabah and Sarawak communities. Explanations 
   original; nothing was copied or paraphrased from a textbook, a guide, a website or a published word list. The
   proverbs, the idioms and the traditional pantun quoted ("Pulau Pandan jauh ke tengah …") are traditional and in
   the public domain; the customs, holidays and facts described are common knowledge and may change.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers, not yet by a person.
 

@@ -517,7 +517,7 @@
 	"reader.source.results": "{count, plural, other {# hasil}}",
 	"reader.sources.allLanguages": "Tunjukkan semua bahasa",
 	"reader.sources.already": "\"{title}\" sudah ada dalam pustaka ini.",
-	"reader.sources.attribution": "Bacaan bergred ditulis untuk qinqin (CC BY 4.0). Teks daripada Aozora Bunko (karya domain awam sahaja) dan Project Gutenberg (domain awam di Amerika Syarikat).",
+	"reader.sources.attribution": "Bacaan bergred ditulis untuk qinqin (CC BY-SA 4.0). Teks daripada Aozora Bunko (karya domain awam sahaja) dan Project Gutenberg (domain awam di Amerika Syarikat).",
 	"reader.sources.back": "Kembali ke pustaka",
 	"reader.sources.backToSuggestions": "Kembali ke cadangan",
 	"reader.sources.chooseWorkspace": "Pilih ruang kerja untuk melihat cadangan.",

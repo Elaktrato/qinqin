@@ -214,5 +214,5 @@ attribution) and more. The large packs are not in git but zips on `data-*` relea
 font and library, and the app's public **Sources** page (`/sources`) shows the credits of what is installed.
 
 qinqin's own code is under the [GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later). Content the project writes (the grammar packs, the
-lemmatizer rule table and the qinqin themes) is under CC BY 4.0, credited as "qinqin contributors, CC BY 4.0".
+lemmatizer rule table and the qinqin themes) is under CC BY-SA 4.0, credited as "qinqin contributors, CC BY-SA 4.0".
 [`LICENSING.md`](LICENSING.md) explains the split.

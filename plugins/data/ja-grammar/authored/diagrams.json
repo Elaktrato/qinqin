@@ -1,7 +1,7 @@
 {
  "version": 1,
- "license": "CC-BY-4.0",
- "note": "Grammar diagrams (#276): one example per lesson of the first level, each part with its role (docs/contracts/aids/diagrams.json). Written for qinqin, CC BY 4.0; reviewed by agents acting as Japanese teachers (DIAGRAMS-REVIEW.md), not yet by a person.",
+ "license": "CC-BY-SA-4.0",
+ "note": "Grammar diagrams (#276): one example per lesson of the first level, each part with its role (docs/contracts/aids/diagrams.json). Written for qinqin, CC BY-SA 4.0; reviewed by agents acting as Japanese teachers (DIAGRAMS-REVIEW.md), not yet by a person.",
  "diagrams": {
   "n5-desu-1": [["私", "topic"], ["は", "particle"], ["学生", "complement"], ["です", "predicate"]],
   "n5-dewa-arimasen-1": [["私", "topic"], ["は", "particle"], ["先生", "complement"], ["ではありません", "predicate"]],

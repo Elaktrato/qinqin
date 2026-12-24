@@ -12,7 +12,7 @@ import (
 	"qinqin/internal/model"
 )
 
-// The Japanese counters table (table/counters-ja.json, CC BY 4.0, written
+// The Japanese counters table (table/counters-ja.json, CC BY-SA 4.0, written
 // for the project; table/NOTICE, table/REVIEW.md).
 //
 //go:embed table/counters-ja.json

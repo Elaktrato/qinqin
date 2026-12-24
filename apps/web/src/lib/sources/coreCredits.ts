@@ -84,31 +84,31 @@ export const coreCredits: SourceCredit[] = [
 		{
 			name: 'qinqin themes',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0',
-			licenseTexts: [licenceText('CC BY 4.0', '/QINQIN-LICENSE.TXT')]
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0',
+			licenseTexts: [licenceText('CC BY-SA 4.0', '/QINQIN-LICENSE.TXT')]
 		},
 		{ notice: 'sources.core.qinqinThemes' }
 	),
 	// The Starter words (#214, #275): built into the server (server/internal/starter/sets), written for the project
-	// under CC BY 4.0 (the licence text is the themes' one above); reviewed by agents acting as teachers, not yet by a person.
+	// under CC BY-SA 4.0 (the licence text is the themes' one above); reviewed by agents acting as teachers, not yet by a person.
 	credit(
 		{
 			name: 'qinqin Starter words',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0'
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0'
 		},
 		{ notice: 'sources.core.starterWords' }
 	),
 	// The graded readers (#231): built into the server (server/internal/library/sources/graded/texts), written for
-	// the project under CC BY 4.0; reviewed by agents acting as teachers, not yet by a person.
+	// the project under CC BY-SA 4.0; reviewed by agents acting as teachers, not yet by a person.
 	credit(
 		{
 			name: 'qinqin graded readers',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0'
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0'
 		},
 		{ notice: 'sources.core.gradedReaders' }
 	),

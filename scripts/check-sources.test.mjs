@@ -402,7 +402,7 @@ test('built-in theme packs are bundled packs that need a LICENSE and a docs entr
 	assert.doesNotMatch(out, /builtin\/night/);
 });
 
-test('rule g: a project-written pack must be CC BY 4.0 with the qinqin credit and its legal code', () => {
+test('rule g: a project-written pack must be CC BY-SA 4.0 with the qinqin credit and its legal code', () => {
 	const bad = okPacks();
 	bad['plugins/data/ja-grammar'] = {
 		id: 'ja-grammar',
@@ -410,36 +410,36 @@ test('rule g: a project-written pack must be CC BY 4.0 with the qinqin credit an
 		attribution: 'written for qinqin; CC0 1.0'
 	};
 	const out = checkSources(repo(bad, DOC + '- **J** (`ja-grammar`)\n')).join('\n');
-	assert.match(out, /plugins\/data\/ja-grammar\/manifest.json: project-written pack must state license "CC-BY-4.0"/);
+	assert.match(out, /plugins\/data\/ja-grammar\/manifest.json: project-written pack must state license "CC-BY-SA-4.0"/);
 	assert.match(
 		out,
-		/plugins\/data\/ja-grammar\/manifest.json: attribution must carry the credit "qinqin contributors, CC BY 4.0"/
+		/plugins\/data\/ja-grammar\/manifest.json: attribution must carry the credit "qinqin contributors, CC BY-SA 4.0"/
 	);
-	assert.match(out, /plugins\/data\/ja-grammar: LICENSE must be the CC BY 4.0 legal code/);
+	assert.match(out, /plugins\/data\/ja-grammar: LICENSE must be the CC BY-SA 4.0 legal code/);
 
 	const good = okPacks();
 	good['plugins/data/ja-grammar'] = {
 		id: 'ja-grammar',
-		license: 'CC-BY-4.0 (the lessons); the syllabus is referenced',
-		attribution: 'x; qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin)'
+		license: 'CC-BY-SA-4.0 (the lessons); the syllabus is referenced',
+		attribution: 'x; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin)'
 	};
 	const root = repo(good, DOC + '- **J** (`ja-grammar`)\n');
-	writeFileSync(join(root, 'plugins/data/ja-grammar/LICENSE'), 'Attribution 4.0 International\n');
+	writeFileSync(join(root, 'plugins/data/ja-grammar/LICENSE'), 'Attribution-ShareAlike 4.0 International\n');
 	assert.deepEqual(checkSources(root), []);
 });
 
-test('rule g: the licence is exactly CC-BY-4.0, optionally with a parenthesised qualifier', () => {
+test('rule g: the licence is exactly CC-BY-SA-4.0, optionally with a parenthesised qualifier', () => {
 	const make = (license) => {
 		const p = okPacks();
-		p['plugins/data/ja-grammar'] = { id: 'ja-grammar', license, attribution: 'qinqin contributors, CC BY 4.0' };
+		p['plugins/data/ja-grammar'] = { id: 'ja-grammar', license, attribution: 'qinqin contributors, CC BY-SA 4.0' };
 		const root = repo(p, DOC + '- **J** (`ja-grammar`)\n');
-		writeFileSync(join(root, 'plugins/data/ja-grammar/LICENSE'), 'Attribution 4.0 International\n');
+		writeFileSync(join(root, 'plugins/data/ja-grammar/LICENSE'), 'Attribution-ShareAlike 4.0 International\n');
 		return checkSources(root).join('\n');
 	};
-	assert.equal(make('CC-BY-4.0'), '');
-	assert.equal(make('CC-BY-4.0 (the lessons)'), '');
-	for (const bad of ['CC-BY-4.0-or-later', 'CC-BY-4.0X', 'CC-BY-4.01', 'CC-BY-4.0; plus other terms', 'cc-by-4.0'])
-		assert.match(make(bad), /must state license "CC-BY-4\.0"/, bad);
+	assert.equal(make('CC-BY-SA-4.0'), '');
+	assert.equal(make('CC-BY-SA-4.0 (the lessons)'), '');
+	for (const bad of ['CC-BY-SA-4.0-or-later', 'CC-BY-SA-4.0X', 'CC-BY-SA-4.01', 'CC-BY-SA-4.0; plus other terms', 'cc-by-sa-4.0'])
+		assert.match(make(bad), /must state license "CC-BY-SA-4\.0"/, bad);
 });
 
 /** withFont adds a font file (and optionally a licence text) to a temp repository. */
@@ -567,12 +567,12 @@ test('the fetched KanjiVG strokes pack the docs name is accepted', () => {
 	assert.deepEqual(checkSources(repo(okPacks(), doc)), []);
 });
 
-test('rule i: the embedded project data (script charts, Starter lists) is CC BY 4.0 with the credit and a notice', () => {
-	const NOTICE = 'Attribution 4.0 International, plugins/data/ja-lemma/LICENSE\n';
+test('rule i: the embedded project data (script charts, Starter lists) is CC BY-SA 4.0 with the credit and a notice', () => {
+	const NOTICE = 'Attribution-ShareAlike 4.0 International, plugins/data/ja-lemma/LICENSE\n';
 	const withData = ({
-		scriptLicence = 'CC-BY-4.0',
-		starterLicence = 'CC-BY-4.0',
-		credit = 'qinqin contributors, CC BY 4.0',
+		scriptLicence = 'CC-BY-SA-4.0',
+		starterLicence = 'CC-BY-SA-4.0',
+		credit = 'qinqin contributors, CC BY-SA 4.0',
 		notices = true
 	} = {}) => {
 		const root = repo(okPacks());
@@ -595,14 +595,14 @@ test('rule i: the embedded project data (script charts, Starter lists) is CC BY 
 	const bad = checkSources(
 		withData({ scriptLicence: 'CC0-1.0', starterLicence: 'CC0-1.0', credit: 'anyone', notices: false })
 	).join('\n');
-	assert.match(bad, /scripts\/data\/kana\.json: license must be "CC-BY-4\.0", got "CC0-1\.0"/);
-	assert.match(bad, /starter\/sets\/starter-ja\.json: license must be "CC-BY-4\.0", got "CC0-1\.0"/);
+	assert.match(bad, /scripts\/data\/kana\.json: license must be "CC-BY-SA-4\.0", got "CC0-1\.0"/);
+	assert.match(bad, /starter\/sets\/starter-ja\.json: license must be "CC-BY-SA-4\.0", got "CC0-1\.0"/);
 	assert.match(
 		bad,
-		/starter\/sets\/starter-ja\.json: attribution must carry the credit "qinqin contributors, CC BY 4\.0"/
+		/starter\/sets\/starter-ja\.json: attribution must carry the credit "qinqin contributors, CC BY-SA 4\.0"/
 	);
-	assert.match(bad, /scripts\/data\/NOTICE: missing or not the CC BY 4\.0 notice/);
-	assert.match(bad, /starter\/sets\/NOTICE: missing or not the CC BY 4\.0 notice/);
+	assert.match(bad, /scripts\/data\/NOTICE: missing or not the CC BY-SA 4\.0 notice/);
+	assert.match(bad, /starter\/sets\/NOTICE: missing or not the CC BY-SA 4\.0 notice/);
 	assert.deepEqual(checkSources(repo(okPacks())), [], 'without the directories the rule does not apply');
 });
 
@@ -789,7 +789,7 @@ test('rule l: a Russian pack present under plugins/data passes when its manifest
 	p['plugins/data/ru-words'] = ruManifest('ru-words');
 	p['plugins/data/openrussian-en'] = ruManifest('openrussian-en');
 	p['plugins/data/openrussian-de'] = ruManifest('openrussian-de', { glossLanguage: 'de' });
-	p['plugins/data/ru-grammar'] = ruManifest('ru-grammar', { license: 'CC-BY-4.0' });
+	p['plugins/data/ru-grammar'] = ruManifest('ru-grammar', { license: 'CC-BY-SA-4.0' });
 	const out = checkSources(repo(p, ruDoc(['ru-words', 'openrussian-en', 'openrussian-de', 'ru-grammar'])));
 	// Rule g still applies to the project pack (its LICENSE file is missing here); rule l finds nothing.
 	assert.deepEqual(

@@ -10,7 +10,7 @@ const frame = (answer: string, wrong = ['x1', 'x2', 'x3']) => ({
 });
 const file = (over: Record<string, unknown> = {}) => ({
 	version: 1,
-	license: 'CC-BY-4.0',
+	license: 'CC-BY-SA-4.0',
 	attribution: 'a',
 	humanReviewed: false,
 	language: 'ms',

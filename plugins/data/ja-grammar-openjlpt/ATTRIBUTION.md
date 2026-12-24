@@ -44,9 +44,9 @@ and English translations.
     could understand how that person feels." (あの人 has no gender). No fill-the-gap answers are
   added, so the practice of a lesson is word order only.
 - `sameAs` links 328 points to the lesson of qinqin's own `ja-grammar` pack that teaches the same point
-  (`scripts/openjlpt-grammar/overlaps.tsv`, qinqin contributors, CC BY 4.0; curated by agents, not yet reviewed by
+  (`scripts/openjlpt-grammar/overlaps.tsv`, qinqin contributors, CC BY-SA 4.0; curated by agents, not yet reviewed by
   a person). The Grammar page shows such a point with that lesson; `COVERAGE.md` lists them all.
-- `ja-grammar` stays qinqin's own CC BY 4.0 writing: no OpenJLPT text is merged into it.
+- `ja-grammar` stays qinqin's own CC BY-SA 4.0 writing: no OpenJLPT text is merged into it.
 
 ## Levels
 

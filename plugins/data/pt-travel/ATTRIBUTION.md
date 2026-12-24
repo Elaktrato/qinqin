@@ -16,8 +16,8 @@ livro de reclamações, strikes). Format: `docs/contracts/courses/README.md` (`k
   translations are original; nothing was copied or paraphrased from a textbook, a travel guide, a website or a
   published word list. The set phrases taught (Queria uma bica, se faz favor; A conta, se faz favor …) are common
   Portuguese usage.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers, not yet by a person.
 

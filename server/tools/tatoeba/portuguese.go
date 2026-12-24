@@ -124,7 +124,7 @@ under the Creative Commons Attribution-ShareAlike 4.0 International licence
 (CC BY-SA 4.0): ` + bySAURI + `
 The full CC BY-SA 4.0 text ships with those packs. Words joined to their
 pronouns by a hyphen (chama-se, dar-lhe-ei) were led to their verb with
-qinqin's pt-lemma rules (CC BY 4.0).
+qinqin's pt-lemma rules (CC BY-SA 4.0).
 
 CC0 1.0 Universal, verbatim from
 https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt
@@ -152,7 +152,7 @@ written by its contributors.
   through the form index {{.Forms}} (English and German Wiktionary via
   kaikki.org, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/),
   by each entry's key; words joined to pronouns by a hyphen (chama-se) are led
-  to their verb by qinqin's pt-lemma rules (CC BY 4.0).
+  to their verb by qinqin's pt-lemma rules (CC BY-SA 4.0).
 - Source: Tatoeba's files downloaded on {{.ExportDate}} by the
   portuguese-packs workflow (their URLs, sizes and SHA-256 are in that run's
   summary).

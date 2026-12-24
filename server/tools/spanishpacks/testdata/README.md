@@ -2,7 +2,7 @@
 
 - `enwiktionary-es.jsonl`: a hand-written stand-in for kaikki.org's extract of English Wiktionary's Spanish entries, in
   wiktextract's English-edition schema (one JSON object per line). Wording in Wiktionary's style, written for the tests
-  (CC BY 4.0, qinqin contributors), not copied from Wiktionary. It covers the build's rules: a full regular table
+  (CC BY-SA 4.0, qinqin contributors), not copied from Wiktionary. It covers the build's rules: a full regular table
   (hablar, with voseo's forms, the -se imperfect subjunctive, the table of forms with pronouns joined and the pronominal
   table after it, and an obsolete alternative form), irregular verbs sharing a form (ser, ir: fui), an impersonal verb
   (llover), the IPA of Spain listed before seseo's (decir), genders from the es-noun head (casa f, estudiante

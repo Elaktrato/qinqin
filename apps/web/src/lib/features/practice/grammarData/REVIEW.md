@@ -5,7 +5,7 @@ the 100 aspect pairs and the verbs kept out of their wrong choices, one sentence
 с → со, and the skip lists. The words, their stress, gender, tables and meanings are not in it: the drills read them
 from the installed `ru-words` and meaning packs (OpenRussian, CC BY-SA 4.0). The file was written for qinqin and
 **reviewed by agents acting as native Russian teachers, not yet by a person** (`humanReviewed: false`; the
-`attribution` says so). Licence: CC BY 4.0 (`NOTICE`).
+`attribution` says so). Licence: CC BY-SA 4.0 (`NOTICE`).
 
 ## How it was reviewed
 

@@ -3,7 +3,7 @@
 `es.json` holds the project's part of the three Spanish drills of Practice (Noun gender, Plurals, Verb forms) for the
 Spanish of Spain: each gender's definite articles, the tenses the verb drill asks with one person cue per tense and
 person, and the skip lists. The words, their genders, plurals, tables and meanings are not in it: the drills read them
-from the installed `es-words` and meaning packs (Wiktionary via kaikki.org, CC BY-SA 4.0). Licence: CC BY 4.0
+from the installed `es-words` and meaning packs (Wiktionary via kaikki.org, CC BY-SA 4.0). Licence: CC BY-SA 4.0
 (`NOTICE`).
 
 **Status: reviewed by agents, round 1.** The file was written for qinqin, checked against real data and reviewed by

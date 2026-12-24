@@ -23,7 +23,7 @@ node scripts/build-exam-pack.mjs --pack plugins/data/zh-exam-hsk3   # also write
 
 - **Your own words only.** Never copy, translate or lightly reword a question, sentence, text or list of choices from
   an HSK paper, a preparation book, a worksheet, a website or any other published material. The pack is released
-  under CC BY 4.0, so everything in it must be ours to release.
+  under CC BY-SA 4.0, so everything in it must be ours to release.
 - **Simplified characters.** The pack is written in simplified Chinese, as the HSK is. A learner whose workspace
   reads traditional gets each drawn exam converted when it starts, and a typed answer counts in either script.
 - **Level 3 words.** The asked words and the language around them stay within HSK levels 1–3 of the app's word list
