@@ -222,8 +222,11 @@ func (s Store) writeInto(ctx context.Context, sub subject, dir string) (built, e
 	}
 	ended = true // finish ends the stages
 	b.contentHash, b.chunks, b.bytes, err = w.finish()
+	if err != nil {
+		return built{}, err // the estimate may be cut short
+	}
 	b.deviceBytes = w.device.bytes()
-	return b, err
+	return b, nil
 }
 
 // commit moves a built directory into place as revision rev and makes it the subject's current file; every other

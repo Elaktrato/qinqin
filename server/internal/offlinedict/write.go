@@ -214,6 +214,11 @@ func (p *packer) packSafe(b *lineBatch) (err error) {
 	defer func() {
 		if r := recover(); r != nil {
 			err = fmt.Errorf("offline: packing a chunk: %v", r)
+			// The open chunk may be half-written: drop it without its gzip writer, so nothing touches it again.
+			if p.f != nil {
+				_ = p.f.Close() // the build fails with err
+			}
+			p.f, p.cw, p.gz = nil, nil, nil
 		}
 	}()
 	return p.pack(b)
