@@ -18,6 +18,8 @@ describe('studyLang', () => {
 		expect(studyLang('pt-PT')).toBe('pt-PT');
 		expect(studyLang('pt-BR')).toBe('pt-BR');
 		expect(studyLang('es')).toBe('es-ES');
+		expect(studyLang('en')).toBe('en-GB');
+		expect(studyLang('en-US')).toBe('en-US');
 		expect(studyLang('es-MX')).toBe('es-MX');
 	});
 	it('follows a script variant: converted text names its script, the original keeps the stored language', () => {
