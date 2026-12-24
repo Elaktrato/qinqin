@@ -77,6 +77,7 @@ The dictionary files are redistributed **unmodified** (except the gloss packs `j
 | Pack | Provides | Licence |
 |---|---|---|
 | Tatoeba example sentences, Mandarin (`zh-sentences-tatoeba`) | Sentences with an English translation and generated pinyin, filed under CC-CEDICT words | CC BY 2.0 FR; some sentences CC0 1.0; readings CC BY-SA 4.0 (CC-CEDICT) |
+| Tatoeba example sentences for single characters, Mandarin (`zh-sentences-tatoeba-chars`) | The pack above's sentences filed under the words written with one character (是, 我), so they get word salad and fill-the-gap cards | Same as above |
 | Word example sentences (OpenJLPT, Tatoeba) (`ja-sentences-openjlpt`) | 13,714 Tatoeba sentences, up to two per JLPT word as OpenJLPT picked them (4 left out after review), each credited "Tatoeba #<id>" with a link to its page; OpenJLPT's furigana as the reading where it gives one (#373) | CC BY-SA 4.0 (OpenJLPT); the sentences CC BY 2.0 FR |
 | Tatoeba example sentences, Japanese (`ja-sentences-tatoeba`) | Sentences (including the Tanaka corpus) with an English translation and, where certain, generated kana, filed under JMdict words | CC BY 2.0 FR; some sentences CC0 1.0; readings CC BY-SA 4.0 (JMdict, EDRDG) |
 

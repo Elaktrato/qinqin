@@ -63,6 +63,8 @@
 //   p. the Spanish packs (#207, SPANISH_PACKS): rule l for "language": "es" (docs/sources.md, "Spanish (#207)").
 //   q. the Lithuanian packs (#206, LITHUANIAN_PACKS): rule l for "language": "lt" (docs/sources.md, "Lithuanian
 //      (#206)").
+//   r. a pack built from another bundled pack (DERIVED_PACKS: zh-sentences-tatoeba-chars) carries its source's
+//      version (derivedProblems).
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -444,6 +446,26 @@ export const RUSSIAN_PACKS = {
 /** A licence written as SPDX or in words compares alike: "CC-BY-SA-4.0" and "CC BY-SA 4.0". */
 const licenceWords = (s) => s.toUpperCase().replace(/[-_\s]+/g, ' ');
 
+/**
+ * Packs built from another bundled pack, with no source of their own: { derived: source }. The derived pack carries
+ * its source's version, so a new source (a re-pinned Tatoeba export) is caught until the derived one is rebuilt.
+ */
+export const DERIVED_PACKS = { 'zh-sentences-tatoeba-chars': 'zh-sentences-tatoeba' };
+
+/** derivedProblems: a derived pack whose version is not its source's (`versions`: pack id → manifest version). */
+export function derivedProblems(versions) {
+	const problems = [];
+	for (const [id, source] of Object.entries(DERIVED_PACKS)) {
+		if (!versions.has(id) || !versions.has(source)) continue;
+		if (versions.get(id) !== versions.get(source)) {
+			problems.push(
+				`${id}: version ${versions.get(id)} is not its source ${source}'s ${versions.get(source)}; rebuild it (go run ./tools/tatoeba chars, from server/)`
+			);
+		}
+	}
+	return problems;
+}
+
 /** remoteRows reads remote-packs.tsv rows as [id, language, gloss]; none without the file. */
 function remoteRows(root) {
 	const file = join(root, 'plugins/data/remote-packs.tsv');
@@ -540,7 +562,6 @@ export const KOREAN_PACKS = {
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
-
 // ---- Rule q: the Lithuanian packs (#206) ----
 
 /**
@@ -576,7 +597,13 @@ const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ms', name: 'Malay', table: MALAY_PACKS, tableName: 'MALAY_PACKS', section: 'Malay (#210)' },
 	{ lang: 'ko', name: 'Korean', table: KOREAN_PACKS, tableName: 'KOREAN_PACKS', section: 'Korean' },
 	{ lang: 'es', name: 'Spanish', table: SPANISH_PACKS, tableName: 'SPANISH_PACKS', section: 'Spanish (#207)' },
-	{ lang: 'lt', name: 'Lithuanian', table: LITHUANIAN_PACKS, tableName: 'LITHUANIAN_PACKS', section: 'Lithuanian (#206)' }
+	{
+		lang: 'lt',
+		name: 'Lithuanian',
+		table: LITHUANIAN_PACKS,
+		tableName: 'LITHUANIAN_PACKS',
+		section: 'Lithuanian (#206)'
+	}
 ];
 
 /**
@@ -1007,6 +1034,7 @@ export function checkSources(root) {
 	}
 
 	problems.push(...generatedProblems(root, versions));
+	problems.push(...derivedProblems(versions));
 
 	const docFile = join(root, 'docs/sources.md');
 	if (!existsSync(docFile)) {

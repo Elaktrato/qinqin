@@ -70,7 +70,7 @@
 	"app.home.level.toNext": "{xp} XP para el nivel {level}",
 	"app.home.levelCheckAction": "Abrir la comprobación de nivel",
 	"app.home.levelCheckLater": "Ahora no",
-	"app.home.levelCheckText": "¿Quieres saber cuánto te falta para un nivel del HSK o del JLPT? Una breve muestra de autoevaluación lo estima a partir de las palabras que ya estudias. Es una orientación aproximada, no el resultado de un examen.",
+	"app.home.levelCheckText": "¿Quieres saber qué nivel has alcanzado? Una breve muestra de autoevaluación lo estima a partir de las palabras que ya estudias. Es una orientación aproximada, no el resultado de un examen.",
 	"app.home.levelCheckTitle": "Comprueba tu nivel",
 	"app.home.loadFailed": "No se pudo cargar tu historial de estudio.",
 	"app.home.loading": "Cargando tu historial de estudio",

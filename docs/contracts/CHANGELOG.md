@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Single characters and Malay learner test (contract 282)
+
+- **Character companions** (`cards/README.md`, `deck-session.json`): a character vocab card (`entryKind: "character"`,
+  a Chinese word written with one character such as 是) gets sentence, tone and the opt-in cloze companions as a word
+  does; writing still only from the learner day after its first review; never reverse, listening, dictation or
+  speaking. The server's eligibility rules are unchanged (they already allowed these).
+- **Sentence packs** (Data pack format): a group may carry `"kind": "character"` and is then filed under the character
+  entry of its word; another kind is refused. The bundled `zh-sentences-tatoeba-chars` uses it.
+- **Text import headings** (`library/import.json`): besides 第…章, "Chapter n" and Markdown headings, a line that is
+  only "Kapitel", "Capítulo", "Глава", "Bab", "Skyrius" or "Poglavlje" with a number (Roman numerals in capitals),
+  optionally followed by a colon and a title ("Kapitel 7: Der Anfang"), "n skyrius", or 제n장, starts a chapter;
+  the whole line is its title. New fixture cases.
+
 ## Conjugation in the table languages (contract 281)
 
 - **Conjugation drill** (`conjugation/README.md` "Table languages", new fixture `conjugation/tables.json`): the drill

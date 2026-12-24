@@ -234,9 +234,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   adds a new kind of question: sentences to put into the gaps of a text. The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
+- **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character
+  (the course's first units) now get Word Salad, Tone and Cloze cards in Study all, with example sentences from the new
+  bundled pack `zh-sentences-tatoeba-chars` (Tatoeba sentences of `zh-sentences-tatoeba` filed under 1,390 characters).
+  They still get one Writing card each, and no Reverse, Listening, Dictation or Speaking card.
 
 ## Fixes
 
+- Testing Malay as a new learner: Setup no longer offers Chinese and Japanese "(no dictionary installed)" on a server
+  where the administrator installed neither; Malay has the Malaysian flag; a pasted text starts a new chapter at
+  "Bab 1", "Kapitel 1", "Глава 1", "Capítulo 1", "1 skyrius", "Poglavlje 1" and "제1장" too (the hint no longer shows
+  only 第一章); and Home's level check no longer names only HSK and JLPT.
 - Writing characters is more forgiving of short strokes drawn with a finger: the wobble of a hand no longer counts
   against a short stroke more than against a long one, so a stroke like the second of 着 is accepted about 19 times in
   20 instead of 8 in 10. A stroke drawn backwards or out of order is still not accepted, and two dots drawn in one

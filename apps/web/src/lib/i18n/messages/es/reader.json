@@ -377,7 +377,7 @@
 	"reader.import.tab.paste": "Pegar",
 	"reader.import.tab.url": "Dirección web",
 	"reader.import.tabs": "De dónde viene el texto",
-	"reader.import.textHint": "Un título de capítulo como 第一章 en una línea propia empieza un capítulo nuevo.",
+	"reader.import.textHint": "Un título en una línea propia, como «Capítulo 1», «Chapter 1» o 第一章, empieza un capítulo nuevo.",
 	"reader.import.textLabel": "Texto",
 	"reader.import.titleLabel": "Título",
 	"reader.import.urlHint": "El servidor descarga la página y conserva solo el texto del artículo.",
