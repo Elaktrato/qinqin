@@ -68,9 +68,9 @@ const SAMPLES: Record<string, string> = {
 	zh: '你好！很高兴认识你。',
 	ja: 'こんにちは。今日はいい天気ですね。',
 	ko: '안녕하세요. 만나서 반갑습니다.',
-	de: 'Guten Tag! Schön, dich kennenzulernen.',
-	en: 'Hello! It is nice to meet you.',
-	es: '¡Hola! Encantado de conocerte.',
+	de: 'Hallo! Schön, dich kennenzulernen.',
+	en: 'Hello! Nice to meet you.',
+	es: '¡Hola! Mucho gusto en conocerte.',
 	pt: 'Olá! Muito prazer em conhecer-te.',
 	ru: 'Здравствуйте! Очень приятно познакомиться.'
 };

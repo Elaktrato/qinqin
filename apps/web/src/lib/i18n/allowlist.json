@@ -1,12 +1,12 @@
 [
 	{
 		"file": "lib/audio/aiVoice.ts",
-		"text": "Guten Tag! Schön, dich kennenzulernen.",
+		"text": "Hallo! Schön, dich kennenzulernen.",
 		"reason": "Study text: the sample sentence Settings plays in the study language with the AI or natural voice, not interface text."
 	},
 	{
 		"file": "lib/audio/aiVoice.ts",
-		"text": "Hello! It is nice to meet you.",
+		"text": "Hello! Nice to meet you.",
 		"reason": "Study text: the sample sentence Settings plays in the study language with the AI or natural voice, not interface text."
 	},
 	{

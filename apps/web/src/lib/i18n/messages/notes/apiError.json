@@ -48,7 +48,7 @@
 	"apiError.speechFailed": "Error speech_failed: the speech engine crashed, timed out or gave silence.",
 	"apiError.speechNoReading": "Error speech_no_reading: e.g. Chinese text without pinyin the server can find.",
 	"apiError.speechTooLong": "Error speech_too_long: over 200 characters or 400 sound tokens.",
-	"apiError.speechUnavailable": "Error speech_unavailable. \"Natural voice\" is the server-made Kokoro voice (Settings → Audio: \"Natural voice (from the server)\").",
+	"apiError.speechUnavailable": "Error speech_unavailable. \"Natural voice\" is the server-made Kokoro or Piper voice (Settings → Audio: \"Natural voice (from the server)\").",
 	"apiError.termsAcceptanceRequired": "Error terms_acceptance_required.",
 	"apiError.termsChanged": "Error terms_changed.",
 	"apiError.termsMissing": "Error terms_missing.",
