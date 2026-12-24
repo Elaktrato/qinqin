@@ -1,0 +1,4141 @@
+{
+ "version": 1,
+ "language": "ja",
+ "kind": "special",
+ "title": {
+  "en": "Travel Japanese"
+ },
+ "about": {
+  "en": "Airports, trains, hotels, food, shopping and getting help: practical Japanese for a trip. After ≈ N5."
+ },
+ "mark": "旅行",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "sections": [
+  {
+   "id": "tr-arrive",
+   "level": null,
+   "title": {
+    "en": "Getting there"
+   },
+   "units": [
+    {
+     "id": "tr-airport",
+     "title": {
+      "en": "At the airport"
+     },
+     "grammar": [
+      "ja-grammar:n5-ni-arimasu-position"
+     ],
+     "text": {
+      "title": "空港で",
+      "body": "入国審査官：パスポートをお願いします。\n旅行者：はい、どうぞ。\n入国審査官：旅行の目的は何ですか。\n旅行者：観光です。\n入国審査官：何日滞在しますか。\n旅行者：十日間です。\n入国審査官：どこに泊まりますか。\n旅行者：東京駅の近くのホテルです。\n入国審査官：わかりました。どうぞ。\n旅行者：すみません、東京駅に行きたいんですが、電車の乗り場はどこですか。\n案内係：電車の乗り場は地下一階です。あのエスカレーターで下の階に降りてください。\n旅行者：両替所もありますか。\n案内係：はい、両替所はこの階の右にあります。\n旅行者：ありがとうございます。",
+      "translation": {
+       "en": "Immigration officer: Your passport, please.\nTraveller: Here you are.\nImmigration officer: What is the purpose of your trip?\nTraveller: Sightseeing.\nImmigration officer: How many days are you staying?\nTraveller: Ten days.\nImmigration officer: Where are you staying?\nTraveller: At a hotel near Tokyo Station.\nImmigration officer: All right. Go ahead.\nTraveller: Excuse me, I'd like to go to Tokyo Station. Where do the trains leave from?\nInformation desk: The trains leave from the first basement floor. Please take that escalator down a floor.\nTraveller: Is there a currency exchange too?\nInformation desk: Yes, the exchange is on the right on this floor.\nTraveller: Thank you."
+      }
+     },
+     "notes": [
+      {
+       "id": "arrival",
+       "title": {
+        "en": "Arriving in Japan"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "When you land, you first go through immigration (入国審査, nyūkoku shinsa), then pick up your luggage (荷物, nimotsu), then pass customs (税関, zeikan).\n\nThe officers ask only a few questions, and a short polite answer is enough. The purpose of your trip is usually 観光 (kankō), sightseeing; the officer may also say 滞在の目的は (taizai no mokuteki wa, the purpose of your stay?). For how long, give a number of days or weeks and add です or 滞在します (I'm staying)."
+         },
+         "examples": [
+          {
+           "text": "パスポートをお願いします。",
+           "reading": "pasupōto o onegai shimasu.",
+           "translation": {
+            "en": "Your passport, please."
+           }
+          },
+          {
+           "text": "旅行の目的は何ですか。",
+           "reading": "ryokō no mokuteki wa nan desu ka.",
+           "translation": {
+            "en": "What is the purpose of your trip?"
+           }
+          },
+          {
+           "text": "観光です。",
+           "reading": "kankō desu.",
+           "translation": {
+            "en": "Sightseeing."
+           }
+          },
+          {
+           "text": "一週間滞在します。",
+           "reading": "isshūkan taizai shimasu.",
+           "translation": {
+            "en": "I'm staying for a week."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At customs every traveller hands in a declaration (申告, shinkoku), on the paper form or as a code on your phone. The officer may ask whether you have anything to declare; if not, the answer is simply ありません.\n\nLocal tip: keep the address of your first hotel at hand. The forms ask where you are staying, and the officer may ask too."
+         },
+         "examples": [
+          {
+           "text": "申告するものはありますか。",
+           "reading": "shinkoku suru mono wa arimasu ka.",
+           "translation": {
+            "en": "Do you have anything to declare?"
+           }
+          },
+          {
+           "text": "いいえ、ありません。",
+           "reading": "iie, arimasen.",
+           "translation": {
+            "en": "No, I don't."
+           }
+          },
+          {
+           "text": "どこに泊まりますか。",
+           "reading": "doko ni tomarimasu ka.",
+           "translation": {
+            "en": "Where are you staying?"
+           }
+          },
+          {
+           "text": "ホテルは駅の近くです。",
+           "reading": "hoteru wa eki no chikaku desu.",
+           "translation": {
+            "en": "My hotel is near the station."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The officer asks 旅行の目的は何ですか。 Which is a good answer?"
+         },
+         "answer": {
+          "en": "観光です。"
+         },
+         "wrong": [
+          {
+           "en": "一週間です。"
+          },
+          {
+           "en": "パスポートです。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 税関?"
+         },
+         "answer": {
+          "en": "Customs"
+         },
+         "wrong": [
+          {
+           "en": "Immigration"
+          },
+          {
+           "en": "The baggage claim"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "where",
+       "title": {
+        "en": "Where is ...?"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The question you need most: 〜はどこですか (where is ...?). Start with すみません (excuse me) to get someone's attention.\n\nThe answer often tells you where something is with に あります: 両替所はあそこにあります (the exchange is over there). ここ is here, そこ there near you, あそこ over there."
+         },
+         "examples": [
+          {
+           "text": "すみません、出口はどこですか。",
+           "reading": "sumimasen, deguchi wa doko desu ka.",
+           "translation": {
+            "en": "Excuse me, where is the exit?"
+           }
+          },
+          {
+           "text": "両替所はあそこにあります。",
+           "reading": "ryōgaejo wa asoko ni arimasu.",
+           "translation": {
+            "en": "The currency exchange is over there."
+           }
+          },
+          {
+           "text": "案内所は一階にあります。",
+           "reading": "annaijo wa ikkai ni arimasu.",
+           "translation": {
+            "en": "The information desk is on the ground floor."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Signs you will see everywhere: 出口 (exit), 入口 (entrance), 到着 (arrivals), 出発 (departures), 両替 (currency exchange), 案内所 (information).\n\nLocal tip: Japan counts floors from the street, so 一階 is the ground floor and 二階 the floor above it. 地下一階 is the first basement floor, where many airport trains leave from."
+         },
+         "examples": [
+          {
+           "text": "わたしのスーツケースが出てきません。",
+           "reading": "watashi no sūtsukēsu ga dete kimasen.",
+           "translation": {
+            "en": "My suitcase hasn't come out."
+           }
+          },
+          {
+           "text": "荷物はどこで受け取りますか。",
+           "reading": "nimotsu wa doko de uketorimasu ka.",
+           "translation": {
+            "en": "Where do I pick up my luggage?"
+           }
+          },
+          {
+           "text": "この便は何時に到着しますか。",
+           "reading": "kono bin wa nanji ni tōchaku shimasu ka.",
+           "translation": {
+            "en": "What time does this flight arrive?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which sign means 'exit'?"
+         },
+         "answer": {
+          "en": "出口"
+         },
+         "wrong": [
+          {
+           "en": "入口"
+          },
+          {
+           "en": "出発"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A sign says 到着. What is it?"
+         },
+         "answer": {
+          "en": "Arrivals"
+         },
+         "wrong": [
+          {
+           "en": "Departures"
+          },
+          {
+           "en": "Currency exchange"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which floor is 一階 in Japan?"
+         },
+         "answer": {
+          "en": "The ground floor"
+         },
+         "wrong": [
+          {
+           "en": "The floor above the ground floor"
+          },
+          {
+           "en": "The basement"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "すみません、",
+        "出口は",
+        "どこですか。"
+       ],
+       "reading": "sumimasen, deguchi wa doko desu ka.",
+       "translation": {
+        "en": "Excuse me, where is the exit?"
+       }
+      },
+      {
+       "tiles": [
+        "旅行の",
+        "目的は",
+        "観光です。"
+       ],
+       "reading": "ryokō no mokuteki wa kankō desu.",
+       "translation": {
+        "en": "The purpose of my trip is sightseeing."
+       }
+      },
+      {
+       "tiles": [
+        "一週間",
+        "日本に",
+        "滞在します。"
+       ],
+       "reading": "isshūkan nihon ni taizai shimasu.",
+       "translation": {
+        "en": "I'm staying in Japan for a week."
+       }
+      },
+      {
+       "tiles": [
+        "両替所は",
+        "あそこに",
+        "あります。"
+       ],
+       "reading": "ryōgaejo wa asoko ni arimasu.",
+       "translation": {
+        "en": "The currency exchange is over there."
+       }
+      },
+      {
+       "tiles": [
+        "申告するものは",
+        "ありません。"
+       ],
+       "reading": "shinkoku suru mono wa arimasen.",
+       "translation": {
+        "en": "I have nothing to declare."
+       }
+      }
+     ],
+     "words": [
+      "空港",
+      "パスポート",
+      "入国審査",
+      "税関",
+      "荷物",
+      "スーツケース",
+      "目的",
+      "到着",
+      "出発",
+      "出口",
+      "入口|いりぐち",
+      "両替",
+      "両替所",
+      "乗り場",
+      "観光",
+      "滞在",
+      "便|びん",
+      "案内所",
+      "申告"
+     ]
+    },
+    {
+     "id": "tr-tickets",
+     "title": {
+      "en": "Tickets and transport"
+     },
+     "grammar": [
+      "ja-grammar:n5-kara-made"
+     ],
+     "text": {
+      "title": "駅の窓口で",
+      "body": "旅行者：すみません、新大阪まで新幹線の切符を一枚お願いします。\n駅員：片道ですか、往復ですか。\n旅行者：片道です。指定席はありますか。\n駅員：はい。十時の電車に窓側の席があります。\n旅行者：じゃあ、それをお願いします。カードで払えますか。\n駅員：はい、大丈夫です。新幹線は十四番線から出ます。\n旅行者：十四番線ですね。\n駅員：切符は二枚あります。改札に二枚重ねて入れてください。\n旅行者：わかりました。新大阪から大阪駅まで、在来線で何分ぐらいですか。\n駅員：四分ぐらいです。新大阪で乗り換えてください。\n旅行者：ありがとうございます。",
+      "translation": {
+       "en": "Traveller: Excuse me, one shinkansen ticket to Shin-Osaka, please.\nStation staff: One-way or return?\nTraveller: One-way. Are there reserved seats?\nStation staff: Yes. There is a window seat on the ten o'clock train.\nTraveller: Then that one, please. Can I pay by card?\nStation staff: Yes, that's fine. The shinkansen leaves from platform fourteen.\nTraveller: Platform fourteen.\nStation staff: There are two tickets. Please put both into the ticket gate together, one on top of the other.\nTraveller: I see. How many minutes is it from Shin-Osaka to Osaka Station on a regular line?\nStation staff: About four minutes. Please change at Shin-Osaka.\nTraveller: Thank you."
+      }
+     },
+     "notes": [
+      {
+       "id": "trains",
+       "title": {
+        "en": "Trains, tickets and IC cards"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In Japanese cities you travel mostly by train and metro. The easiest way to pay is a rechargeable IC card such as Suica, PASMO or ICOCA, or the same card in your phone. You touch it on the reader of the ticket gate (改札, kaisatsu) when you go in and again when you come out, and the fare is taken off.\n\nYou top it up (チャージ, chāji) with cash at the ticket machines or at a convenience store. Visitors can get a Welcome Suica (also as a phone app), and more and more lines and buses now take a contactless credit card at the gate too."
+         },
+         "examples": [
+          {
+           "text": "改札はどこですか。",
+           "reading": "kaisatsu wa doko desu ka.",
+           "translation": {
+            "en": "Where is the ticket gate?"
+           }
+          },
+          {
+           "text": "千円チャージします。",
+           "reading": "sen'en chāji shimasu.",
+           "translation": {
+            "en": "I'll top up a thousand yen."
+           }
+          },
+          {
+           "text": "チャージをお願いします。",
+           "reading": "chāji o onegai shimasu.",
+           "translation": {
+            "en": "A top-up, please."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "For a paper ticket (切符, kippu) say where to with まで (as far as), and from where with から: 東京から京都まで. 片道 (katamichi) is one-way, 往復 (ōfuku) a return. You buy it at a ticket machine (券売機, kenbaiki) or at the ticket office (窓口, madoguchi).\n\nOn the shinkansen (新幹線) you choose 指定席 (shiteiseki), a reserved seat, or 自由席 (jiyūseki), an unreserved one. Local tip: a paper ticket goes into the slot of the gate and comes out on the other side; take it with you, you need it again to leave. With a shinkansen ticket you may get two tickets: put both in together, one on top of the other. On the Tōkaidō, San'yō and Kyūshū Shinkansen, a suitcase over 160 cm (length, width and height added up) needs a seat booked with the oversized-baggage space; without one you pay a fee on board."
+         },
+         "examples": [
+          {
+           "text": "切符は券売機で買えます。",
+           "reading": "kippu wa kenbaiki de kaemasu.",
+           "translation": {
+            "en": "You can buy tickets at the ticket machine."
+           }
+          },
+          {
+           "text": "京都まで片道一枚お願いします。",
+           "reading": "kyōto made katamichi ichimai onegai shimasu.",
+           "translation": {
+            "en": "One one-way ticket to Kyoto, please."
+           }
+          },
+          {
+           "text": "東京から大阪まで、指定席でお願いします。",
+           "reading": "tōkyō kara ōsaka made, shiteiseki de onegai shimasu.",
+           "translation": {
+            "en": "From Tokyo to Osaka, a reserved seat, please."
+           }
+          },
+          {
+           "text": "往復でいくらですか。",
+           "reading": "ōfuku de ikura desu ka.",
+           "translation": {
+            "en": "How much is a return?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You want a ticket there and back. Which word do you need?"
+         },
+         "answer": {
+          "en": "往復"
+         },
+         "wrong": [
+          {
+           "en": "片道"
+          },
+          {
+           "en": "自由席"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you do with an IC card at the ticket gate?"
+         },
+         "answer": {
+          "en": "Touch it on the reader going in and coming out"
+         },
+         "wrong": [
+          {
+           "en": "Show it to the staff only"
+          },
+          {
+           "en": "Put it in the slot and leave it there"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "東京から京都まで: which word means 'as far as'?"
+         },
+         "answer": {
+          "en": "まで"
+         },
+         "wrong": [
+          {
+           "en": "から"
+          },
+          {
+           "en": "で"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "platforms",
+       "title": {
+        "en": "Platforms, buses and taxis"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Platforms are numbered: 何番線 (nanbansen) asks which platform. The 終電 (shūden), the last train, leaves around midnight in most cities; after it, only taxis are left.\n\n乗り換え (norikae) is changing trains: どこで乗り換えますか."
+         },
+         "examples": [
+          {
+           "text": "新宿行きは何番線ですか。",
+           "reading": "shinjuku yuki wa nanbansen desu ka.",
+           "translation": {
+            "en": "Which platform is the train for Shinjuku?"
+           }
+          },
+          {
+           "text": "三番線です。",
+           "reading": "sanbansen desu.",
+           "translation": {
+            "en": "Platform three."
+           }
+          },
+          {
+           "text": "新幹線のホームはどこですか。",
+           "reading": "shinkansen no hōmu wa doko desu ka.",
+           "translation": {
+            "en": "Where is the shinkansen platform?"
+           }
+          },
+          {
+           "text": "どこで乗り換えますか。",
+           "reading": "doko de norikaemasu ka.",
+           "translation": {
+            "en": "Where do I change trains?"
+           }
+          },
+          {
+           "text": "終電は何時ですか。",
+           "reading": "shūden wa nanji desu ka.",
+           "translation": {
+            "en": "What time is the last train?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Buses: in some cities you get on at the back and pay at the front when you get off, in others you pay as you get on. Watch the people in front of you. Use your IC card, or coins: the fare machine changes a thousand-yen note.\n\nTaxis: the back door opens and closes by itself, so don't touch it. Show the address or say the place and add まで お願いします. There is no tipping in taxis."
+         },
+         "examples": [
+          {
+           "text": "このバスは駅まで行きますか。",
+           "reading": "kono basu wa eki made ikimasu ka.",
+           "translation": {
+            "en": "Does this bus go to the station?"
+           }
+          },
+          {
+           "text": "運賃は降りるときに払います。",
+           "reading": "unchin wa oriru toki ni haraimasu.",
+           "translation": {
+            "en": "You pay the fare when you get off."
+           }
+          },
+          {
+           "text": "このホテルまでお願いします。",
+           "reading": "kono hoteru made onegai shimasu.",
+           "translation": {
+            "en": "To this hotel, please."
+           }
+          },
+          {
+           "text": "ここで止めてください。",
+           "reading": "koko de tomete kudasai.",
+           "translation": {
+            "en": "Please stop here."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 終電?"
+         },
+         "answer": {
+          "en": "The last train of the day"
+         },
+         "wrong": [
+          {
+           "en": "The first train of the day"
+          },
+          {
+           "en": "An express train"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In a Japanese taxi, the back door ..."
+         },
+         "answer": {
+          "en": "opens and closes by itself"
+         },
+         "wrong": [
+          {
+           "en": "must be opened by you"
+          },
+          {
+           "en": "is locked for passengers"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which question asks for the platform?"
+         },
+         "answer": {
+          "en": "何番線ですか。"
+         },
+         "wrong": [
+          {
+           "en": "何時ですか。"
+          },
+          {
+           "en": "いくらですか。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "京都まで",
+        "片道",
+        "一枚",
+        "お願いします。"
+       ],
+       "reading": "kyōto made katamichi ichimai onegai shimasu.",
+       "translation": {
+        "en": "One one-way ticket to Kyoto, please."
+       }
+      },
+      {
+       "tiles": [
+        "次の",
+        "電車は",
+        "何時ですか。"
+       ],
+       "reading": "tsugi no densha wa nanji desu ka.",
+       "translation": {
+        "en": "What time is the next train?"
+       }
+      },
+      {
+       "tiles": [
+        "どこで",
+        "乗り換えますか。"
+       ],
+       "reading": "doko de norikaemasu ka.",
+       "translation": {
+        "en": "Where do I change trains?"
+       }
+      },
+      {
+       "tiles": [
+        "このバスは",
+        "駅まで",
+        "行きますか。"
+       ],
+       "reading": "kono basu wa eki made ikimasu ka.",
+       "translation": {
+        "en": "Does this bus go to the station?"
+       }
+      },
+      {
+       "tiles": [
+        "このホテルまで",
+        "お願いします。"
+       ],
+       "reading": "kono hoteru made onegai shimasu.",
+       "translation": {
+        "en": "To this hotel, please."
+       }
+      },
+      {
+       "tiles": [
+        "東京から",
+        "大阪まで",
+        "いくらですか。"
+       ],
+       "reading": "tōkyō kara ōsaka made ikura desu ka.",
+       "translation": {
+        "en": "How much is it from Tokyo to Osaka?"
+       }
+      }
+     ],
+     "words": [
+      "切符",
+      "駅",
+      "電車",
+      "地下鉄",
+      "新幹線",
+      "ホーム",
+      "改札",
+      "乗り換え",
+      "片道",
+      "往復",
+      "指定席",
+      "自由席",
+      "券売機",
+      "窓口",
+      "終電",
+      "バス停",
+      "タクシー",
+      "運賃",
+      "番線",
+      "チャージ"
+     ]
+    },
+    {
+     "id": "tr-directions",
+     "title": {
+      "en": "Asking the way"
+     },
+     "grammar": [
+      "ja-grammar:n5-te-linking"
+     ],
+     "text": {
+      "title": "道を聞く",
+      "body": "旅行者：すみません、さくら美術館に行きたいんですが、ここから遠いですか。\n女の人：いいえ、近いですよ。歩いて十分ぐらいです。\n旅行者：どう行けばいいですか。\n女の人：この道をまっすぐ行って、二つ目の信号を右に曲がってください。\n旅行者：二つ目の信号を右ですね。\n女の人：はい。それから、橋を渡って、突き当たりを左です。美術館はコンビニの隣にあります。\n旅行者：コンビニの隣ですね。この地図のどこですか。\n女の人：ここです。わからなかったら、橋の近くに交番がありますから、聞いてください。\n旅行者：ありがとうございます。助かりました。",
+      "translation": {
+       "en": "Traveller: Excuse me, I'd like to go to the Sakura Art Museum. Is it far from here?\nWoman: No, it's close. About ten minutes on foot.\nTraveller: How do I get there?\nWoman: Go straight along this street and turn right at the second traffic light.\nTraveller: Right at the second traffic light.\nWoman: Yes. Then cross the bridge, and at the end of the street turn left. The museum is next to the convenience store.\nTraveller: Next to the convenience store. Where is it on this map?\nWoman: Here. If you can't find it, there's a police box near the bridge, so ask there.\nTraveller: Thank you. That really helps."
+      }
+     },
+     "notes": [
+      {
+       "id": "turns",
+       "title": {
+        "en": "Left, right, straight on"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "To ask the way, say where you want to go: 〜に行きたいんですが (I'd like to go to ...), or ask 〜はどこですか. The ending んですが leaves the sentence open and sounds soft, like \"..., if you don't mind\".\n\nShowing a map on your phone helps a lot: この地図のどこですか."
+         },
+         "examples": [
+          {
+           "text": "郵便局に行きたいんですが。",
+           "reading": "yūbinkyoku ni ikitai n desu ga.",
+           "translation": {
+            "en": "I'd like to go to the post office."
+           }
+          },
+          {
+           "text": "この地図のどこですか。",
+           "reading": "kono chizu no doko desu ka.",
+           "translation": {
+            "en": "Where on this map is it?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Directions are a chain of steps, joined with the te form: まっすぐ行って、右に曲がって… (go straight, then turn right, ...). Only the last verb shows the ending: ください or ます.\n\n右 (migi) right, 左 (hidari) left, まっすぐ (massugu) straight on, 角 (kado) corner, 信号 (shingō) traffic light, 交差点 (kōsaten) crossing, 突き当たり (tsukiatari) the end of the street, 渡る (wataru) to cross. 二つ目 (futatsume) is \"the second\"."
+         },
+         "examples": [
+          {
+           "text": "まっすぐ行って、右に曲がってください。",
+           "reading": "massugu itte, migi ni magatte kudasai.",
+           "translation": {
+            "en": "Go straight on and turn right."
+           }
+          },
+          {
+           "text": "二つ目の信号を左に曲がります。",
+           "reading": "futatsume no shingō o hidari ni magarimasu.",
+           "translation": {
+            "en": "You turn left at the second traffic light."
+           }
+          },
+          {
+           "text": "橋を渡って、すぐ左です。",
+           "reading": "hashi o watatte, sugu hidari desu.",
+           "translation": {
+            "en": "Cross the bridge and it's right there on the left."
+           }
+          },
+          {
+           "text": "突き当たりを右です。",
+           "reading": "tsukiatari o migi desu.",
+           "translation": {
+            "en": "At the end of the street, turn right."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "まっすぐ means ..."
+         },
+         "answer": {
+          "en": "straight on"
+         },
+         "wrong": [
+          {
+           "en": "turn back"
+          },
+          {
+           "en": "at the corner"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 信号?"
+         },
+         "answer": {
+          "en": "A traffic light"
+         },
+         "wrong": [
+          {
+           "en": "A bridge"
+          },
+          {
+           "en": "A corner"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is the te form of 曲がる (to turn)?"
+         },
+         "answer": {
+          "en": "曲がって"
+         },
+         "wrong": [
+          {
+           "en": "曲がった"
+          },
+          {
+           "en": "曲がります"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "landmarks",
+       "title": {
+        "en": "Near, far and landmarks"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "近い (chikai) is near, 遠い (tōi) far. 歩いて何分ですか asks how many minutes on foot. For places next to each other: 隣 (tonari) next to, 前 (mae) in front of, 向かい (mukai) opposite."
+         },
+         "examples": [
+          {
+           "text": "ここから遠いですか。",
+           "reading": "koko kara tōi desu ka.",
+           "translation": {
+            "en": "Is it far from here?"
+           }
+          },
+          {
+           "text": "歩いて五分ぐらいです。",
+           "reading": "aruite gofun gurai desu.",
+           "translation": {
+            "en": "About five minutes on foot."
+           }
+          },
+          {
+           "text": "コンビニの隣です。",
+           "reading": "konbini no tonari desu.",
+           "translation": {
+            "en": "It's next to the convenience store."
+           }
+          },
+          {
+           "text": "銀行の向かいにあります。",
+           "reading": "ginkō no mukai ni arimasu.",
+           "translation": {
+            "en": "It's opposite the bank."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: most Japanese streets have no name. Addresses go by district and block, so people give directions with landmarks (目印, mejirushi): a convenience store, a bank, a big crossing. Kyoto and Sapporo are the well-known exceptions, with named streets or a numbered grid.\n\nBig stations have many exits with numbers or names; ask which one first. The police at a 交番 (kōban), the small police box, give directions too, and they are used to it."
+         },
+         "examples": [
+          {
+           "text": "何か目印はありますか。",
+           "reading": "nanika mejirushi wa arimasu ka.",
+           "translation": {
+            "en": "Is there a landmark I can look for?"
+           }
+          },
+          {
+           "text": "何番出口ですか。",
+           "reading": "nanban deguchi desu ka.",
+           "translation": {
+            "en": "Which exit number is it?"
+           }
+          },
+          {
+           "text": "交番で聞いてみます。",
+           "reading": "kōban de kiite mimasu.",
+           "translation": {
+            "en": "I'll ask at the police box."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Most streets in Japan ..."
+         },
+         "answer": {
+          "en": "have no name"
+         },
+         "wrong": [
+          {
+           "en": "are named after people"
+          },
+          {
+           "en": "are numbered in a grid"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "歩いて五分 means ..."
+         },
+         "answer": {
+          "en": "five minutes on foot"
+         },
+         "wrong": [
+          {
+           "en": "five minutes by taxi"
+          },
+          {
+           "en": "five stops away"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "まっすぐ",
+        "行って、",
+        "右に",
+        "曲がってください。"
+       ],
+       "reading": "massugu itte, migi ni magatte kudasai.",
+       "translation": {
+        "en": "Go straight on and turn right."
+       }
+      },
+      {
+       "tiles": [
+        "ここから",
+        "遠いですか。"
+       ],
+       "reading": "koko kara tōi desu ka.",
+       "translation": {
+        "en": "Is it far from here?"
+       }
+      },
+      {
+       "tiles": [
+        "歩いて",
+        "五分",
+        "ぐらいです。"
+       ],
+       "reading": "aruite gofun gurai desu.",
+       "translation": {
+        "en": "About five minutes on foot."
+       }
+      },
+      {
+       "tiles": [
+        "コンビニの",
+        "隣です。"
+       ],
+       "reading": "konbini no tonari desu.",
+       "translation": {
+        "en": "It's next to the convenience store."
+       }
+      },
+      {
+       "tiles": [
+        "橋を",
+        "渡って、",
+        "すぐ",
+        "左です。"
+       ],
+       "reading": "hashi o watatte, sugu hidari desu.",
+       "translation": {
+        "en": "Cross the bridge and it's right there on the left."
+       }
+      }
+     ],
+     "words": [
+      "道",
+      "右",
+      "左",
+      "まっすぐ",
+      "角|かど",
+      "信号",
+      "交差点",
+      "曲がる",
+      "渡る",
+      "近く",
+      "遠い",
+      "地図",
+      "橋|はし",
+      "突き当たり",
+      "向かい",
+      "隣",
+      "目印",
+      "歩く"
+     ]
+    },
+    {
+     "id": "tr-hotel",
+     "title": {
+      "en": "At the hotel"
+     },
+     "grammar": [
+      "ja-grammar:n5-temoii"
+     ],
+     "text": {
+      "title": "ホテルのフロントで",
+      "body": "旅行者：こんにちは。予約したスミスです。チェックインをお願いします。\nフロント：スミス様ですね。三泊、禁煙のお部屋でございます。パスポートを見せていただけますか。\n旅行者：はい、どうぞ。朝食は何時からですか。\nフロント：七時から十時まで、一階のレストランでございます。こちらがお部屋の鍵です。お部屋は八階です。\n旅行者：ありがとうございます。チェックアウトの日に、荷物を預けてもいいですか。\nフロント：はい、大丈夫です。フロントでお預かりします。\n（三十分後）\n旅行者：すみません、八〇五号室ですが、エアコンがつきません。\nフロント：申し訳ございません。すぐに係の者が参ります。",
+      "translation": {
+       "en": "Traveller: Hello. I have a booking; my name is Smith. I'd like to check in, please.\nFront desk: Mr Smith. Three nights in a non-smoking room. May I see your passport?\nTraveller: Here you are. From what time is breakfast?\nFront desk: From seven to ten, in the restaurant on the ground floor. Here is your room key. Your room is on the eighth floor.\nTraveller: Thank you. On the day I check out, may I leave my luggage here?\nFront desk: Yes, of course. We'll keep it at the front desk.\n(Thirty minutes later)\nTraveller: Excuse me, this is room 805. The air conditioner won't turn on.\nFront desk: We're very sorry. Someone will come right away."
+      }
+     },
+     "notes": [
+      {
+       "id": "checkin",
+       "title": {
+        "en": "Checking in and out"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At the front desk (フロント, furonto) say that you have a booking and give your name: 予約した〜です. Check-in is usually from three in the afternoon, check-out at ten or eleven.\n\nLocal tip: hotels must keep a copy of a foreign guest's passport, so have it ready."
+         },
+         "examples": [
+          {
+           "text": "予約したスミスです。",
+           "reading": "yoyaku shita sumisu desu.",
+           "translation": {
+            "en": "I have a booking; my name is Smith."
+           }
+          },
+          {
+           "text": "チェックインをお願いします。",
+           "reading": "chekkuin o onegai shimasu.",
+           "translation": {
+            "en": "I'd like to check in, please."
+           }
+          },
+          {
+           "text": "パスポートを見せてください。",
+           "reading": "pasupōto o misete kudasai.",
+           "translation": {
+            "en": "Please show me your passport."
+           }
+          },
+          {
+           "text": "チェックアウトは何時ですか。",
+           "reading": "chekkuauto wa nanji desu ka.",
+           "translation": {
+            "en": "What time is check-out?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To ask whether you may do something, use the te form and もいいですか: 荷物を預けてもいいですか (may I leave my luggage?). Nearly every hotel keeps your bags before check-in and after check-out, even ryokan.\n\nThe answer is はい、どうぞ or, for no, 申し訳ございません (staff apologise for a no; between friends and in small shops you hear a soft すみません、ちょっと…)."
+         },
+         "examples": [
+          {
+           "text": "荷物を預けてもいいですか。",
+           "reading": "nimotsu o azukete mo ii desu ka.",
+           "translation": {
+            "en": "May I leave my luggage?"
+           }
+          },
+          {
+           "text": "朝食は何時からですか。",
+           "reading": "chōshoku wa nanji kara desu ka.",
+           "translation": {
+            "en": "From what time is breakfast?"
+           }
+          },
+          {
+           "text": "部屋でたばこを吸ってもいいですか。",
+           "reading": "heya de tabako o sutte mo ii desu ka.",
+           "translation": {
+            "en": "May I smoke in the room?"
+           }
+          },
+          {
+           "text": "申し訳ございません、全室禁煙です。",
+           "reading": "mōshiwake gozaimasen, zenshitsu kin'en desu.",
+           "translation": {
+            "en": "I'm very sorry, all the rooms are non-smoking."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you ask 'May I leave my luggage?'"
+         },
+         "answer": {
+          "en": "荷物を預けてもいいですか。"
+         },
+         "wrong": [
+          {
+           "en": "荷物を預けてください。"
+          },
+          {
+           "en": "荷物を預けました。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why does the hotel ask for a foreign guest's passport?"
+         },
+         "answer": {
+          "en": "Hotels must keep a copy of it"
+         },
+         "wrong": [
+          {
+           "en": "To check the price of your booking"
+          },
+          {
+           "en": "To give you a discount"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "room",
+       "title": {
+        "en": "Problems with the room; the ryokan"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "When something doesn't work, say what it is with が and then the problem: 〜がつきません (won't turn on), 〜が出ません (doesn't come out), 〜が壊れています (is broken). For more of something: もう一枚 (one more, for flat things like towels)."
+         },
+         "examples": [
+          {
+           "text": "エアコンがつきません。",
+           "reading": "eakon ga tsukimasen.",
+           "translation": {
+            "en": "The air conditioner won't turn on."
+           }
+          },
+          {
+           "text": "シャワーのお湯が出ません。",
+           "reading": "shawā no oyu ga demasen.",
+           "translation": {
+            "en": "There's no hot water in the shower."
+           }
+          },
+          {
+           "text": "鍵が開きません。",
+           "reading": "kagi ga akimasen.",
+           "translation": {
+            "en": "The key won't open the door."
+           }
+          },
+          {
+           "text": "タオルをもう一枚お願いします。",
+           "reading": "taoru o mō ichimai onegai shimasu.",
+           "translation": {
+            "en": "One more towel, please."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A 旅館 (ryokan) is a Japanese inn. Shoes come off at the entrance; you wear slippers in the corridors, but nothing but socks or bare feet on tatami; the toilet has its own slippers, which stay at its door. The futon is laid out in the evening, and dinner is often at a fixed time.\n\nThe big bath (大浴場, daiyokujō) is shared: you wash and rinse at the taps first and get into the water clean. Many baths still turn away guests with tattoos, so ask first."
+         },
+         "examples": [
+          {
+           "text": "靴はここで脱いでください。",
+           "reading": "kutsu wa koko de nuide kudasai.",
+           "translation": {
+            "en": "Please take your shoes off here."
+           }
+          },
+          {
+           "text": "夕食は何時ですか。",
+           "reading": "yūshoku wa nanji desu ka.",
+           "translation": {
+            "en": "What time is dinner?"
+           }
+          },
+          {
+           "text": "タトゥーがあっても大丈夫ですか。",
+           "reading": "tatū ga atte mo daijōbu desu ka.",
+           "translation": {
+            "en": "Is it all right if I have a tattoo?"
+           }
+          },
+          {
+           "text": "フロントは二十四時間開いています。",
+           "reading": "furonto wa nijūyojikan aite imasu.",
+           "translation": {
+            "en": "The front desk is open 24 hours."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The air conditioner won't turn on. What do you say?"
+         },
+         "answer": {
+          "en": "エアコンがつきません。"
+         },
+         "wrong": [
+          {
+           "en": "エアコンをください。"
+          },
+          {
+           "en": "エアコンが好きです。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In a ryokan, on tatami you walk ..."
+         },
+         "answer": {
+          "en": "in socks or bare feet"
+         },
+         "wrong": [
+          {
+           "en": "in slippers"
+          },
+          {
+           "en": "in your shoes"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "予約した",
+        "スミスです。"
+       ],
+       "reading": "yoyaku shita sumisu desu.",
+       "translation": {
+        "en": "I have a booking; my name is Smith."
+       }
+      },
+      {
+       "tiles": [
+        "荷物を",
+        "預けても",
+        "いいですか。"
+       ],
+       "reading": "nimotsu o azukete mo ii desu ka.",
+       "translation": {
+        "en": "May I leave my luggage?"
+       }
+      },
+      {
+       "tiles": [
+        "朝食は",
+        "何時から",
+        "ですか。"
+       ],
+       "reading": "chōshoku wa nanji kara desu ka.",
+       "translation": {
+        "en": "From what time is breakfast?"
+       }
+      },
+      {
+       "tiles": [
+        "エアコンが",
+        "つきません。"
+       ],
+       "reading": "eakon ga tsukimasen.",
+       "translation": {
+        "en": "The air conditioner won't turn on."
+       }
+      },
+      {
+       "tiles": [
+        "タオルを",
+        "もう一枚",
+        "お願いします。"
+       ],
+       "reading": "taoru o mō ichimai onegai shimasu.",
+       "translation": {
+        "en": "One more towel, please."
+       }
+      }
+     ],
+     "words": [
+      "ホテル",
+      "予約",
+      "チェックイン",
+      "チェックアウト",
+      "部屋",
+      "朝食",
+      "鍵",
+      "フロント",
+      "泊まる",
+      "一泊|いっぱく",
+      "シャワー",
+      "エアコン",
+      "タオル",
+      "禁煙",
+      "預ける",
+      "旅館",
+      "壊れる",
+      "大浴場"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-out",
+   "level": null,
+   "title": {
+    "en": "Out and about"
+   },
+   "units": [
+    {
+     "id": "tr-cafe",
+     "title": {
+      "en": "Café and restaurant"
+     },
+     "grammar": [
+      "ja-grammar:n5-counters"
+     ],
+     "text": {
+      "title": "定食屋で",
+      "body": "店員：いらっしゃいませ。何名様ですか。\n客：二人です。\n店員：こちらへどうぞ。メニューです。お水とおしぼりをどうぞ。\n客：すみません、おすすめは何ですか。\n店員：今日は魚の定食がおすすめです。\n客：じゃあ、それを一つください。それから、この肉の定食を一つお願いします。あの、卵アレルギーがあるんですが、肉の定食に卵は入っていますか。\n店員：少々お待ちください。…お待たせしました。卵は入っていません。大丈夫です。\n客：よかった。じゃあ、お願いします。\n（食事のあとで）\n客：ごちそうさまでした。お会計をお願いします。\n店員：ありがとうございます。お会計はレジでお願いします。二千八百円です。",
+      "translation": {
+       "en": "Staff: Welcome. How many people?\nCustomer: Two.\nStaff: This way, please. Here is the menu. Here's water and a wet towel.\nCustomer: Excuse me, what do you recommend?\nStaff: Today we recommend the fish set meal.\nCustomer: Then one of those, please. And one of this meat set meal. Um, I have an egg allergy. Is there any egg in the meat set meal?\nStaff: One moment, please. ... Sorry to keep you waiting. There's no egg in it. It's fine.\nCustomer: Good. Then that, please.\n(After the meal)\nCustomer: Thank you for the meal. The bill, please.\nStaff: Thank you. Please pay at the register. That's 2,800 yen."
+      }
+     },
+     "notes": [
+      {
+       "id": "order",
+       "title": {
+        "en": "A table and ordering"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "As you come in, the staff call out いらっしゃいませ (welcome). You don't answer it; a nod or a smile is enough. Then they ask 何名様ですか (how many people?): answer with a number of people or just show it with your fingers. People are counted with 人: 一人 (hitori), 二人 (futari), 三人 (sannin); dishes and other things with つ: 一つ (hitotsu), 二つ (futatsu).\n\nSince 2020 most restaurants are non-smoking inside; some bars and small places still allow it (look for a sign at the door).\n\nTo call the staff, say すみません out loud; that is normal and not rude. Many restaurants have a call button on the table."
+         },
+         "examples": [
+          {
+           "text": "何名様ですか。",
+           "reading": "nanmeisama desu ka.",
+           "translation": {
+            "en": "How many people?"
+           }
+          },
+          {
+           "text": "二人です。",
+           "reading": "futari desu.",
+           "translation": {
+            "en": "Two."
+           }
+          },
+          {
+           "text": "テーブル席をお願いします。",
+           "reading": "tēburuseki o onegai shimasu.",
+           "translation": {
+            "en": "A table, please."
+           }
+          },
+          {
+           "text": "すみません、メニューをください。",
+           "reading": "sumimasen, menyū o kudasai.",
+           "translation": {
+            "en": "Excuse me, the menu, please."
+           }
+          },
+          {
+           "text": "すみません、お手洗いはどこですか。",
+           "reading": "sumimasen, otearai wa doko desu ka.",
+           "translation": {
+            "en": "Excuse me, where is the restroom?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To order, name the dish and add をください or をお願いします. Pointing works too: これをください. Ask what the staff recommend with おすすめは何ですか. Water or tea and a wet towel (おしぼり, oshibori) are free. Many chains now take orders on a tablet at the table (タッチパネル) or by a QR code on your phone.\n\nLocal tip: many ramen, curry and set-meal (定食, teishoku) shops have a ticket machine (食券, shokken) by the door. You buy a ticket and hand it to the staff. In a café (喫茶店, kissaten, or カフェ) you are asked whether you eat in (店内, tennai) or take away (持ち帰り, mochikaeri)."
+         },
+         "examples": [
+          {
+           "text": "注文をお願いします。",
+           "reading": "chūmon o onegai shimasu.",
+           "translation": {
+            "en": "I'd like to order, please."
+           }
+          },
+          {
+           "text": "おすすめは何ですか。",
+           "reading": "osusume wa nan desu ka.",
+           "translation": {
+            "en": "What do you recommend?"
+           }
+          },
+          {
+           "text": "これを一つください。",
+           "reading": "kore o hitotsu kudasai.",
+           "translation": {
+            "en": "One of these, please."
+           }
+          },
+          {
+           "text": "店内で食べます。",
+           "reading": "tennai de tabemasu.",
+           "translation": {
+            "en": "I'll eat here."
+           }
+          },
+          {
+           "text": "持ち帰りでお願いします。",
+           "reading": "mochikaeri de onegai shimasu.",
+           "translation": {
+            "en": "To take away, please."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The staff say いらっしゃいませ. What do you do?"
+         },
+         "answer": {
+          "en": "Nod or smile; no answer is needed"
+         },
+         "wrong": [
+          {
+           "en": "Say いらっしゃいませ back"
+          },
+          {
+           "en": "Give your name"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A ramen shop has a 食券 machine. What do you do?"
+         },
+         "answer": {
+          "en": "Buy a ticket and give it to the staff"
+         },
+         "wrong": [
+          {
+           "en": "Order at the table and pay later"
+          },
+          {
+           "en": "Write your order on paper"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say 'to take away'?"
+         },
+         "answer": {
+          "en": "持ち帰り"
+         },
+         "wrong": [
+          {
+           "en": "店内"
+          },
+          {
+           "en": "定食"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "bill",
+       "title": {
+        "en": "Allergies, the bill and no tipping"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "For an allergy, say 〜アレルギーがあります (I have a ... allergy). To ask what is in a dish: 〜が入っていますか. If you don't eat something, 〜は食べられません (I can't eat ...) is clear and polite.\n\nLocal tip: soup stock in Japan is very often made with fish (だし), even in vegetable dishes. Ask if it matters to you."
+         },
+         "examples": [
+          {
+           "text": "卵アレルギーがあります。",
+           "reading": "tamago arerugī ga arimasu.",
+           "translation": {
+            "en": "I'm allergic to eggs."
+           }
+          },
+          {
+           "text": "これに肉が入っていますか。",
+           "reading": "kore ni niku ga haitte imasu ka.",
+           "translation": {
+            "en": "Is there meat in this?"
+           }
+          },
+          {
+           "text": "魚は食べられません。",
+           "reading": "sakana wa taberaremasen.",
+           "translation": {
+            "en": "I can't eat fish."
+           }
+          },
+          {
+           "text": "これは辛いですか。",
+           "reading": "kore wa karai desu ka.",
+           "translation": {
+            "en": "Is this spicy?"
+           }
+          },
+          {
+           "text": "お水をください。",
+           "reading": "omizu o kudasai.",
+           "translation": {
+            "en": "Some water, please."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "For the bill say お会計をお願いします. In most restaurants you take the bill to the register (レジ, reji) by the door and pay there, not at the table. (払えますか and 食べられません are potential forms: learn them as set phrases for now; the phone unit explains the form.)\n\nThere is no tipping in Japan. If you leave money on the table, the staff may run after you to give it back. On the way out, say ごちそうさまでした (thank you for the meal): the staff love to hear it."
+         },
+         "examples": [
+          {
+           "text": "お会計をお願いします。",
+           "reading": "okaikei o onegai shimasu.",
+           "translation": {
+            "en": "The bill, please."
+           }
+          },
+          {
+           "text": "別々でお願いします。",
+           "reading": "betsubetsu de onegai shimasu.",
+           "translation": {
+            "en": "Separate bills, please."
+           }
+          },
+          {
+           "text": "カードで払えますか。",
+           "reading": "kādo de haraemasu ka.",
+           "translation": {
+            "en": "Can I pay by card?"
+           }
+          },
+          {
+           "text": "ごちそうさまでした。",
+           "reading": "gochisōsama deshita.",
+           "translation": {
+            "en": "Thank you for the meal."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How much do you tip in a Japanese restaurant?"
+         },
+         "answer": {
+          "en": "Nothing"
+         },
+         "wrong": [
+          {
+           "en": "Ten percent"
+          },
+          {
+           "en": "A few coins on the table"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do you usually pay?"
+         },
+         "answer": {
+          "en": "At the register by the door"
+         },
+         "wrong": [
+          {
+           "en": "At the table, to the waiter"
+          },
+          {
+           "en": "In the kitchen"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you say as you leave after a meal?"
+         },
+         "answer": {
+          "en": "ごちそうさまでした。"
+         },
+         "wrong": [
+          {
+           "en": "いただきます。"
+          },
+          {
+           "en": "いらっしゃいませ。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "すみません、",
+        "メニューを",
+        "ください。"
+       ],
+       "reading": "sumimasen, menyū o kudasai.",
+       "translation": {
+        "en": "Excuse me, the menu, please."
+       }
+      },
+      {
+       "tiles": [
+        "おすすめは",
+        "何ですか。"
+       ],
+       "reading": "osusume wa nan desu ka.",
+       "translation": {
+        "en": "What do you recommend?"
+       }
+      },
+      {
+       "tiles": [
+        "これを",
+        "一つ",
+        "ください。"
+       ],
+       "reading": "kore o hitotsu kudasai.",
+       "translation": {
+        "en": "One of these, please."
+       }
+      },
+      {
+       "tiles": [
+        "卵",
+        "アレルギーが",
+        "あります。"
+       ],
+       "reading": "tamago arerugī ga arimasu.",
+       "translation": {
+        "en": "I'm allergic to eggs."
+       }
+      },
+      {
+       "tiles": [
+        "お会計を",
+        "お願いします。"
+       ],
+       "reading": "okaikei o onegai shimasu.",
+       "translation": {
+        "en": "The bill, please."
+       }
+      },
+      {
+       "tiles": [
+        "持ち帰りで",
+        "お願いします。"
+       ],
+       "reading": "mochikaeri de onegai shimasu.",
+       "translation": {
+        "en": "To take away, please."
+       }
+      }
+     ],
+     "words": [
+      "喫茶店",
+      "レストラン",
+      "注文",
+      "メニュー",
+      "水",
+      "会計",
+      "お手洗い",
+      "席",
+      "テーブル席",
+      "おすすめ",
+      "定食",
+      "食券",
+      "おしぼり",
+      "レジ",
+      "辛い|からい",
+      "アレルギー",
+      "卵",
+      "肉",
+      "魚|さかな",
+      "持ち帰り",
+      "店内"
+     ]
+    },
+    {
+     "id": "tr-shopping",
+     "title": {
+      "en": "Shopping and paying"
+     },
+     "grammar": [
+      "ja-grammar:n5-kore-kono"
+     ],
+     "text": {
+      "title": "小さい店で",
+      "body": "客：すみません、この湯のみはいくらですか。\n店の人：それは千五百円です。\n客：あの青いのは？\n店の人：あれは二千円です。手作りなんですよ。\n客：きれいですね。じゃあ、あの青いのにします。カードは使えますか。\n店の人：すみません、うちは現金だけなんです。\n客：大丈夫です。じゃあ、現金で。\n店の人：ありがとうございます。三千円お預かりします。千円のお釣りです。袋はいりますか。\n客：いいえ、大丈夫です。かばんに入れます。\n店の人：ありがとうございました。",
+      "translation": {
+       "en": "Customer: Excuse me, how much is this teacup?\nShopkeeper: That one is 1,500 yen.\nCustomer: And that blue one over there?\nShopkeeper: That one is 2,000 yen. It's handmade.\nCustomer: It's beautiful. Then I'll take the blue one. Can I use a card?\nShopkeeper: Sorry, we only take cash.\nCustomer: That's fine. Cash, then.\nShopkeeper: Thank you. Out of 3,000 yen. Here's your 1,000 yen change. Do you need a bag?\nCustomer: No, I'm fine. I'll put it in my bag.\nShopkeeper: Thank you very much."
+      }
+     },
+     "notes": [
+      {
+       "id": "price",
+       "title": {
+        "en": "How much is this?"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "これ, それ, あれ point at things: これ is near you, それ near the other person, あれ far from both. Before a noun they become この, その, あの: このかばん (this bag).\n\nこれはいくらですか is the question for a price. For another size: もっと大きいサイズ (a bigger size), もっと小さいサイズ (a smaller one). Japanese sizes run small."
+         },
+         "examples": [
+          {
+           "text": "これはいくらですか。",
+           "reading": "kore wa ikura desu ka.",
+           "translation": {
+            "en": "How much is this?"
+           }
+          },
+          {
+           "text": "このシャツで、もっと大きいサイズはありますか。",
+           "reading": "kono shatsu de, motto ōkii saizu wa arimasu ka.",
+           "translation": {
+            "en": "Do you have this shirt in a bigger size?"
+           }
+          },
+          {
+           "text": "あの赤いかばんを見せてください。",
+           "reading": "ano akai kaban o misete kudasai.",
+           "translation": {
+            "en": "Please show me that red bag over there."
+           }
+          },
+          {
+           "text": "試着してもいいですか。",
+           "reading": "shichaku shite mo ii desu ka.",
+           "translation": {
+            "en": "May I try it on?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "On price tags, 税込 (zeikomi) means tax included and 税抜 (zeinuki) without tax; the consumption tax is ten percent (eight on food and drink to take away). 割引 (waribiki) is a discount. In a department store each floor has its 売り場 (uriba), sales floors.\n\nShop staff greet you but leave you alone. To leave without buying, ちょっと考えます (I'll think about it) is the polite way out."
+         },
+         "examples": [
+          {
+           "text": "この値段は税込ですか。",
+           "reading": "kono nedan wa zeikomi desu ka.",
+           "translation": {
+            "en": "Does this price include tax?"
+           }
+          },
+          {
+           "text": "靴売り場は何階ですか。",
+           "reading": "kutsu uriba wa nankai desu ka.",
+           "translation": {
+            "en": "Which floor are shoes on?"
+           }
+          },
+          {
+           "text": "見ているだけです。",
+           "reading": "mite iru dake desu.",
+           "translation": {
+            "en": "I'm just looking."
+           }
+          },
+          {
+           "text": "じゃあ、これにします。",
+           "reading": "jā, kore ni shimasu.",
+           "translation": {
+            "en": "Then I'll take this one."
+           }
+          },
+          {
+           "text": "ちょっと考えます。",
+           "reading": "chotto kangaemasu.",
+           "translation": {
+            "en": "I'll think about it."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "この, その, あの: which one points at something far from both of you?"
+         },
+         "answer": {
+          "en": "あの"
+         },
+         "wrong": [
+          {
+           "en": "この"
+          },
+          {
+           "en": "その"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A price tag says 税込. The price ..."
+         },
+         "answer": {
+          "en": "includes tax"
+         },
+         "wrong": [
+          {
+           "en": "is without tax"
+          },
+          {
+           "en": "is a sale price"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say 'I'm just looking'?"
+         },
+         "answer": {
+          "en": "見ているだけです。"
+         },
+         "wrong": [
+          {
+           "en": "これにします。"
+          },
+          {
+           "en": "いくらですか。"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "pay",
+       "title": {
+        "en": "Cash, card, tax-free and the konbini"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Cards and IC cards are taken in more and more places, but small shops, market stalls, temples and some restaurants still take only cash (現金のみ, genkin nomi). Carry some yen. Local tip: the ATMs in convenience stores accept most foreign cards.\n\nAt the register there is a small tray: put your money on it, not in the cashier's hand. Your change (お釣り, otsuri) comes back with the receipt (レシート)."
+         },
+         "examples": [
+          {
+           "text": "カードは使えますか。",
+           "reading": "kādo wa tsukaemasu ka.",
+           "translation": {
+            "en": "Can I use a card?"
+           }
+          },
+          {
+           "text": "すみません、現金のみです。",
+           "reading": "sumimasen, genkin nomi desu.",
+           "translation": {
+            "en": "Sorry, cash only."
+           }
+          },
+          {
+           "text": "お支払いは現金ですか、カードですか。",
+           "reading": "oshiharai wa genkin desu ka, kādo desu ka.",
+           "translation": {
+            "en": "Will you pay in cash or by card?"
+           }
+          },
+          {
+           "text": "お釣りです。",
+           "reading": "otsuri desu.",
+           "translation": {
+            "en": "Here's your change."
+           }
+          },
+          {
+           "text": "レシートをください。",
+           "reading": "reshīto o kudasai.",
+           "translation": {
+            "en": "A receipt, please."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Shops with a 免税 (menzei, tax-free) sign give visitors the consumption tax back on 5,000 yen or more (before tax) bought in one shop on one day. Since November 2026 you pay the full price with tax and show your passport; when you leave Japan (within 90 days), customs checks the goods and the tax is refunded. Keep everything you bought with you, and don't use up food or cosmetics before you fly. Ask in the shop how its refund works.\n\nThe convenience store (コンビニ, konbini) is open day and night. The clerk asks whether you need a bag (bags cost a few yen) and whether to heat up a boxed meal. はい、お願いします or いいえ、大丈夫です answer both."
+         },
+         "examples": [
+          {
+           "text": "免税できますか。",
+           "reading": "menzei dekimasu ka.",
+           "translation": {
+            "en": "Can I buy this tax-free?"
+           }
+          },
+          {
+           "text": "袋はいりますか。",
+           "reading": "fukuro wa irimasu ka.",
+           "translation": {
+            "en": "Do you need a bag?"
+           }
+          },
+          {
+           "text": "いいえ、大丈夫です。",
+           "reading": "iie, daijōbu desu.",
+           "translation": {
+            "en": "No, I'm fine."
+           }
+          },
+          {
+           "text": "お弁当、温めますか。",
+           "reading": "obentō, atatamemasu ka.",
+           "translation": {
+            "en": "Shall I heat up your boxed meal?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where do you put your money at a Japanese register?"
+         },
+         "answer": {
+          "en": "On the small tray"
+         },
+         "wrong": [
+          {
+           "en": "In the cashier's hand"
+          },
+          {
+           "en": "Under the counter"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The konbini clerk asks 袋はいりますか。 You have your own bag. You say ..."
+         },
+         "answer": {
+          "en": "いいえ、大丈夫です。"
+         },
+         "wrong": [
+          {
+           "en": "はい、お願いします。"
+          },
+          {
+           "en": "袋をください。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which places most often take cash only?"
+         },
+         "answer": {
+          "en": "Small shops, stalls and temples"
+         },
+         "wrong": [
+          {
+           "en": "Big department stores"
+          },
+          {
+           "en": "Shops at the airport"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "これは",
+        "いくら",
+        "ですか。"
+       ],
+       "reading": "kore wa ikura desu ka.",
+       "translation": {
+        "en": "How much is this?"
+       }
+      },
+      {
+       "tiles": [
+        "もっと",
+        "大きい",
+        "サイズは",
+        "ありますか。"
+       ],
+       "reading": "motto ōkii saizu wa arimasu ka.",
+       "translation": {
+        "en": "Do you have a bigger size?"
+       }
+      },
+      {
+       "tiles": [
+        "カードは",
+        "使えますか。"
+       ],
+       "reading": "kādo wa tsukaemasu ka.",
+       "translation": {
+        "en": "Can I use a card?"
+       }
+      },
+      {
+       "tiles": [
+        "見ている",
+        "だけです。"
+       ],
+       "reading": "mite iru dake desu.",
+       "translation": {
+        "en": "I'm just looking."
+       }
+      },
+      {
+       "tiles": [
+        "じゃあ、",
+        "これに",
+        "します。"
+       ],
+       "reading": "jā, kore ni shimasu.",
+       "translation": {
+        "en": "Then I'll take this one."
+       }
+      },
+      {
+       "tiles": [
+        "レシートを",
+        "ください。"
+       ],
+       "reading": "reshīto o kudasai.",
+       "translation": {
+        "en": "A receipt, please."
+       }
+      }
+     ],
+     "words": [
+      "値段",
+      "いくら",
+      "安い",
+      "高い",
+      "現金",
+      "クレジットカード",
+      "免税",
+      "税込",
+      "レシート",
+      "袋",
+      "サイズ",
+      "試着",
+      "コンビニ",
+      "円|えん",
+      "お釣り",
+      "割引",
+      "売り場",
+      "支払い",
+      "手作り",
+      "大丈夫"
+     ]
+    },
+    {
+     "id": "tr-sights",
+     "title": {
+      "en": "Sightseeing"
+     },
+     "grammar": [
+      "ja-grammar:n5-kotogadekiru"
+     ],
+     "text": {
+      "title": "みどり城のご案内",
+      "body": "開館時間：午前九時から午後五時まで（入館は午後四時半まで）\n休館日：毎週月曜日（祝日の場合は翌日）\n入場料：大人六百円、子供三百円\n城の中では靴を脱いで、袋に入れてください。\n城の二階から上は撮影禁止です。庭園では自由に写真を撮ることができます。\n日本語と英語のツアーがあります。毎日午前十時と午後二時に入口の前から始まります。予約は必要ありません。\nパンフレットは入口にあります。ゆっくりお楽しみください。",
+      "translation": {
+       "en": "Midori Castle: visitor information\nOpening hours: 9 a.m. to 5 p.m. (last entry 4:30 p.m.)\nClosed: every Monday (the next day when Monday is a public holiday)\nAdmission: adults 600 yen, children 300 yen\nInside the castle, please take off your shoes and put them in a bag.\nPhotography is not allowed from the second floor (2F) up. In the garden you are free to take photos.\nThere are tours in Japanese and English. They start every day at 10 a.m. and 2 p.m., in front of the entrance. No reservation is needed.\nLeaflets are at the entrance. Enjoy your visit."
+      }
+     },
+     "notes": [
+      {
+       "id": "hours",
+       "title": {
+        "en": "Opening hours and tickets"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "何時から何時までですか asks the opening hours. On signs: 開館 (kaikan) opening, 閉館 (heikan) closing, 休館日 (kyūkanbi) the day it is closed. Last entry is often thirty minutes before closing.\n\nLocal tip: many museums, both 美術館 (bijutsukan, art museums) and 博物館 (hakubutsukan, other museums), close on Mondays (on Tuesday when Monday is a public holiday). For tickets, say who and how many: 大人二枚 (two adults), 子供一枚 (one child)."
+         },
+         "examples": [
+          {
+           "text": "何時まで開いていますか。",
+           "reading": "nanji made aite imasu ka.",
+           "translation": {
+            "en": "Until what time are you open?"
+           }
+          },
+          {
+           "text": "月曜日は休館日です。",
+           "reading": "getsuyōbi wa kyūkanbi desu.",
+           "translation": {
+            "en": "We're closed on Mondays."
+           }
+          },
+          {
+           "text": "大人二枚お願いします。",
+           "reading": "otona nimai onegai shimasu.",
+           "translation": {
+            "en": "Two adult tickets, please."
+           }
+          },
+          {
+           "text": "入場料はいくらですか。",
+           "reading": "nyūjōryō wa ikura desu ka.",
+           "translation": {
+            "en": "How much is admission?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A 寺 (tera; politely お寺) is a Buddhist temple, a 神社 (jinja) a Shinto shrine: the shrine is the one with the torii gate. At both, people wash their hands at the water basin by the entrance; at a shrine they also walk at the side of the path, not in the middle.\n\nIn some halls you take off your shoes; there is a shelf or a bag for them."
+         },
+         "examples": [
+          {
+           "text": "このお寺は何時に閉まりますか。",
+           "reading": "kono otera wa nanji ni shimarimasu ka.",
+           "translation": {
+            "en": "What time does this temple close?"
+           }
+          },
+          {
+           "text": "ここで靴を脱ぎますか。",
+           "reading": "koko de kutsu o nugimasu ka.",
+           "translation": {
+            "en": "Do I take my shoes off here?"
+           }
+          },
+          {
+           "text": "英語のパンフレットはありますか。",
+           "reading": "eigo no panfuretto wa arimasu ka.",
+           "translation": {
+            "en": "Is there a leaflet in English?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 休館日?"
+         },
+         "answer": {
+          "en": "The day the museum is closed"
+         },
+         "wrong": [
+          {
+           "en": "The opening time"
+          },
+          {
+           "en": "A holiday discount"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which one has a torii gate?"
+         },
+         "answer": {
+          "en": "神社 (a shrine)"
+         },
+         "wrong": [
+          {
+           "en": "寺 (a temple)"
+          },
+          {
+           "en": "城 (a castle)"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask for two adult tickets?"
+         },
+         "answer": {
+          "en": "大人二枚お願いします。"
+         },
+         "wrong": [
+          {
+           "en": "子供二枚お願いします。"
+          },
+          {
+           "en": "大人は二枚ですか。"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "photos",
+       "title": {
+        "en": "Photos and tours"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "〜ことができます says that something can be done: a verb in its dictionary form, then ことができます. Ask with か: ここで写真を撮ることができますか (can I take photos here?).\n\nIn conversation people more often ask 写真を撮ってもいいですか (see the hotel unit); ことができます is what signs and guides use.\n\nSigns say 撮影禁止 (satsuei kinshi; 撮影 is photography), no photos, inside many temples and museums. To ask someone to take your photo: 写真を撮ってもらえませんか."
+         },
+         "examples": [
+          {
+           "text": "ここで写真を撮ることができますか。",
+           "reading": "koko de shashin o toru koto ga dekimasu ka.",
+           "translation": {
+            "en": "Can I take photos here?"
+           }
+          },
+          {
+           "text": "ここで写真を撮ってもいいですか。",
+           "reading": "koko de shashin o totte mo ii desu ka.",
+           "translation": {
+            "en": "May I take photos here?"
+           }
+          },
+          {
+           "text": "すみません、写真を撮ってもらえませんか。",
+           "reading": "sumimasen, shashin o totte moraemasen ka.",
+           "translation": {
+            "en": "Excuse me, could you take our photo?"
+           }
+          },
+          {
+           "text": "館内は撮影禁止です。",
+           "reading": "kannai wa satsuei kinshi desu.",
+           "translation": {
+            "en": "No photography inside the building."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Many places offer tours (ツアー) or audio guides, some in English. Popular places can need a reservation days ahead: ask 予約が必要ですか."
+         },
+         "examples": [
+          {
+           "text": "英語のツアーはありますか。",
+           "reading": "eigo no tsuā wa arimasu ka.",
+           "translation": {
+            "en": "Is there a tour in English?"
+           }
+          },
+          {
+           "text": "予約が必要ですか。",
+           "reading": "yoyaku ga hitsuyō desu ka.",
+           "translation": {
+            "en": "Do I need a reservation?"
+           }
+          },
+          {
+           "text": "ツアーは何時に始まりますか。",
+           "reading": "tsuā wa nanji ni hajimarimasu ka.",
+           "translation": {
+            "en": "What time does the tour start?"
+           }
+          },
+          {
+           "text": "城の中を見学することができます。",
+           "reading": "shiro no naka o kengaku suru koto ga dekimasu.",
+           "translation": {
+            "en": "You can visit the inside of the castle."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A sign says 撮影禁止. What does it mean?"
+         },
+         "answer": {
+          "en": "No photography"
+         },
+         "wrong": [
+          {
+           "en": "No entry"
+          },
+          {
+           "en": "No food"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which sentence asks 'Can I take photos here?'"
+         },
+         "answer": {
+          "en": "ここで写真を撮ることができますか。"
+         },
+         "wrong": [
+          {
+           "en": "ここで写真を撮りました。"
+          },
+          {
+           "en": "写真が好きです。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "何時まで",
+        "開いて",
+        "いますか。"
+       ],
+       "reading": "nanji made aite imasu ka.",
+       "translation": {
+        "en": "Until what time are you open?"
+       }
+      },
+      {
+       "tiles": [
+        "大人",
+        "二枚",
+        "お願いします。"
+       ],
+       "reading": "otona nimai onegai shimasu.",
+       "translation": {
+        "en": "Two adult tickets, please."
+       }
+      },
+      {
+       "tiles": [
+        "ここで",
+        "写真を",
+        "撮ることが",
+        "できますか。"
+       ],
+       "reading": "koko de shashin o toru koto ga dekimasu ka.",
+       "translation": {
+        "en": "Can I take photos here?"
+       }
+      },
+      {
+       "tiles": [
+        "英語の",
+        "ツアーは",
+        "ありますか。"
+       ],
+       "reading": "eigo no tsuā wa arimasu ka.",
+       "translation": {
+        "en": "Is there a tour in English?"
+       }
+      },
+      {
+       "tiles": [
+        "月曜日は",
+        "休館日です。"
+       ],
+       "reading": "getsuyōbi wa kyūkanbi desu.",
+       "translation": {
+        "en": "We're closed on Mondays."
+       }
+      }
+     ],
+     "words": [
+      "美術館",
+      "博物館",
+      "入場料",
+      "開館",
+      "閉館",
+      "休館日",
+      "写真",
+      "撮る",
+      "撮影",
+      "寺|てら",
+      "神社",
+      "城|しろ",
+      "庭園",
+      "案内",
+      "パンフレット",
+      "大人|おとな",
+      "子供|こども",
+      "見学",
+      "ツアー"
+     ]
+    },
+    {
+     "id": "tr-smalltalk",
+     "title": {
+      "en": "Small talk"
+     },
+     "grammar": [
+      "ja-grammar:n5-ga-suki"
+     ],
+     "text": {
+      "title": "公園で",
+      "body": "おばあさん：こんにちは。いい天気ですね。\n旅行者：こんにちは。そうですね。でも、ちょっと暑いですね。\nおばあさん：あら、日本語が上手ですね。どちらから来ましたか。\n旅行者：いいえ、まだまだです。カナダから来ました。\nおばあさん：カナダですか。日本は初めてですか。\n旅行者：はい、初めてです。二週間旅行しています。\nおばあさん：日本の料理はどうですか。\n旅行者：大好きです。特にお寿司とラーメンが好きです。\nおばあさん：この町は魚がおいしいですよ。駅の前の店がおすすめです。\n旅行者：本当ですか。今晩行ってみます。ありがとうございます。\nおばあさん：楽しい旅行にしてくださいね。お元気で。",
+      "translation": {
+       "en": "Old woman: Hello. Lovely weather, isn't it?\nTraveller: Hello. It is. But it's a little hot.\nOld woman: Oh, your Japanese is good. Where are you from?\nTraveller: No, I still have a long way to go. I'm from Canada.\nOld woman: Canada! Is this your first time in Japan?\nTraveller: Yes, it's my first time. I'm travelling for two weeks.\nOld woman: How do you find Japanese food?\nTraveller: I love it. I especially like sushi and ramen.\nOld woman: The fish in this town is delicious. I recommend the restaurant in front of the station.\nTraveller: Really? I'll try it this evening. Thank you.\nOld woman: Have a wonderful trip. Take care."
+      }
+     },
+     "notes": [
+      {
+       "id": "from",
+       "title": {
+        "en": "Where are you from?"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The first questions are nearly always the same: どちらから来ましたか (where are you from?) and 日本は初めてですか (is this your first time in Japan?). Answer 〜から来ました. A politer question you also hear is ご出身はどちらですか (出身, shusshin: where you come from).\n\nYou will hear 日本語が上手ですね (your Japanese is good) after a few words. Take it modestly: いいえ、まだまだです (no, I still have a long way to go)."
+         },
+         "examples": [
+          {
+           "text": "どちらから来ましたか。",
+           "reading": "dochira kara kimashita ka.",
+           "translation": {
+            "en": "Where are you from?"
+           }
+          },
+          {
+           "text": "ご出身はどちらですか。",
+           "reading": "goshusshin wa dochira desu ka.",
+           "translation": {
+            "en": "Where are you from? (more polite)"
+           }
+          },
+          {
+           "text": "オーストラリアから来ました。",
+           "reading": "ōsutoraria kara kimashita.",
+           "translation": {
+            "en": "I'm from Australia."
+           }
+          },
+          {
+           "text": "日本は初めてですか。",
+           "reading": "nihon wa hajimete desu ka.",
+           "translation": {
+            "en": "Is this your first time in Japan?"
+           }
+          },
+          {
+           "text": "日本語が上手ですね。",
+           "reading": "nihongo ga jōzu desu ne.",
+           "translation": {
+            "en": "Your Japanese is good!"
+           }
+          },
+          {
+           "text": "いいえ、まだまだです。",
+           "reading": "iie, madamada desu.",
+           "translation": {
+            "en": "No, I still have a long way to go."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The weather is the safest topic. Add ね to share the feeling: 今日は暑いですね; the other person agrees with そうですね.\n\nLocal tip: people rarely chat with strangers on trains, and trains are quiet: no phone calls, and talk softly. Small talk happens more in small shops, at a ryokan or in a bar."
+         },
+         "examples": [
+          {
+           "text": "今日は暑いですね。",
+           "reading": "kyō wa atsui desu ne.",
+           "translation": {
+            "en": "It's hot today, isn't it?"
+           }
+          },
+          {
+           "text": "そうですね。",
+           "reading": "sō desu ne.",
+           "translation": {
+            "en": "It is, isn't it."
+           }
+          },
+          {
+           "text": "雨がよく降りますね。",
+           "reading": "ame ga yoku furimasu ne.",
+           "translation": {
+            "en": "It rains a lot, doesn't it?"
+           }
+          },
+          {
+           "text": "わたしの国は今、とても寒いです。",
+           "reading": "watashi no kuni wa ima, totemo samui desu.",
+           "translation": {
+            "en": "It's very cold in my country now."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Someone says 日本語が上手ですね。 A natural answer is ..."
+         },
+         "answer": {
+          "en": "いいえ、まだまだです。"
+         },
+         "wrong": [
+          {
+           "en": "はい、とても上手です。"
+          },
+          {
+           "en": "日本語です。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "On trains in Japan people usually ..."
+         },
+         "answer": {
+          "en": "speak softly and make no phone calls"
+         },
+         "wrong": [
+          {
+           "en": "chat loudly with strangers"
+          },
+          {
+           "en": "make phone calls freely"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "like",
+       "title": {
+        "en": "What you like"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "好き (suki, liked) takes が: 日本の料理が好きです. 大好き is \"love\". 何が好きですか asks what someone likes; 趣味は〜です gives your hobby.\n\nA common mistake is を with 好き: say 料理が好きです, not 料理を好きです."
+         },
+         "examples": [
+          {
+           "text": "日本の料理が大好きです。",
+           "reading": "nihon no ryōri ga daisuki desu.",
+           "translation": {
+            "en": "I love Japanese food."
+           }
+          },
+          {
+           "text": "何が好きですか。",
+           "reading": "nani ga suki desu ka.",
+           "translation": {
+            "en": "What do you like?"
+           }
+          },
+          {
+           "text": "趣味は写真です。",
+           "reading": "shumi wa shashin desu.",
+           "translation": {
+            "en": "My hobby is photography."
+           }
+          },
+          {
+           "text": "お寿司は好きですか。",
+           "reading": "osushi wa suki desu ka.",
+           "translation": {
+            "en": "Do you like sushi?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Compliments make people smile: 景色がきれいですね (what a beautiful view), すてきな町ですね (what a lovely town), とてもおいしいです (it's delicious; おいしい and すてき are usually written in kana). When you say goodbye: とても楽しかったです (I had a great time) and お元気で (take care)."
+         },
+         "examples": [
+          {
+           "text": "景色がきれいですね。",
+           "reading": "keshiki ga kirei desu ne.",
+           "translation": {
+            "en": "The view is beautiful."
+           }
+          },
+          {
+           "text": "すてきな町ですね。",
+           "reading": "suteki na machi desu ne.",
+           "translation": {
+            "en": "What a lovely town."
+           }
+          },
+          {
+           "text": "とても楽しかったです。",
+           "reading": "totemo tanoshikatta desu.",
+           "translation": {
+            "en": "I had a great time."
+           }
+          },
+          {
+           "text": "お元気で。",
+           "reading": "ogenki de.",
+           "translation": {
+            "en": "Take care."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say 'I love Japanese food'?"
+         },
+         "answer": {
+          "en": "日本の料理が大好きです。"
+         },
+         "wrong": [
+          {
+           "en": "日本の料理を大好きです。"
+          },
+          {
+           "en": "日本の料理は好きじゃないです。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which particle goes with 好き?"
+         },
+         "answer": {
+          "en": "が"
+         },
+         "wrong": [
+          {
+           "en": "を"
+          },
+          {
+           "en": "で"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "どちらから",
+        "来ましたか。"
+       ],
+       "reading": "dochira kara kimashita ka.",
+       "translation": {
+        "en": "Where are you from?"
+       }
+      },
+      {
+       "tiles": [
+        "日本は",
+        "初めてですか。"
+       ],
+       "reading": "nihon wa hajimete desu ka.",
+       "translation": {
+        "en": "Is this your first time in Japan?"
+       }
+      },
+      {
+       "tiles": [
+        "日本の",
+        "料理が",
+        "大好きです。"
+       ],
+       "reading": "nihon no ryōri ga daisuki desu.",
+       "translation": {
+        "en": "I love Japanese food."
+       }
+      },
+      {
+       "tiles": [
+        "今日は",
+        "暑いですね。"
+       ],
+       "reading": "kyō wa atsui desu ne.",
+       "translation": {
+        "en": "It's hot today, isn't it?"
+       }
+      },
+      {
+       "tiles": [
+        "趣味は",
+        "写真です。"
+       ],
+       "reading": "shumi wa shashin desu.",
+       "translation": {
+        "en": "My hobby is photography."
+       }
+      },
+      {
+       "tiles": [
+        "とても",
+        "楽しかったです。"
+       ],
+       "reading": "totemo tanoshikatta desu.",
+       "translation": {
+        "en": "I had a great time."
+       }
+      }
+     ],
+     "words": [
+      "出身",
+      "国|くに",
+      "天気",
+      "暑い",
+      "寒い",
+      "雨",
+      "趣味",
+      "日本語",
+      "上手|じょうず",
+      "初めて",
+      "旅行",
+      "楽しい",
+      "料理",
+      "好き",
+      "景色",
+      "素敵",
+      "美味しい"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-help",
+   "level": null,
+   "title": {
+    "en": "When things go wrong"
+   },
+   "units": [
+    {
+     "id": "tr-health",
+     "title": {
+      "en": "The pharmacy and the doctor"
+     },
+     "grammar": [
+      "ja-grammar:n4-hougaii"
+     ],
+     "text": {
+      "title": "薬局で",
+      "body": "薬剤師：いらっしゃいませ。どうされましたか。\n旅行者：昨日の夜から喉が痛くて、少し熱があります。\n薬剤師：せきも出ますか。\n旅行者：はい、少し出ます。\n薬剤師：風邪かもしれませんね。この風邪薬がいいですよ。一日三回、食後に二錠飲んでください。\n旅行者：眠くなりますか。\n薬剤師：少し眠くなるかもしれません。今日は運転しないほうがいいです。\n旅行者：運転はしません。電車で旅行していますから。\n薬剤師：熱が高くなったら、病院に行ったほうがいいですよ。それから、水をたくさん飲んで、ゆっくり休んでください。\n旅行者：わかりました。ありがとうございます。\n薬剤師：お大事に。",
+      "translation": {
+       "en": "Pharmacist: Hello. What seems to be the problem?\nTraveller: Since last night my throat has been sore, and I have a slight fever.\nPharmacist: Do you have a cough too?\nTraveller: Yes, a little.\nPharmacist: It may be a cold. This cold medicine is good. Take two tablets three times a day after meals.\nTraveller: Will it make me sleepy?\nPharmacist: It may make you a little sleepy. You'd better not drive today.\nTraveller: I won't drive. I'm travelling by train.\nPharmacist: If your fever goes up, you should go to a hospital. And drink plenty of water and get a good rest.\nTraveller: I see. Thank you.\nPharmacist: Take care of yourself."
+      }
+     },
+     "notes": [
+      {
+       "id": "pharmacy",
+       "title": {
+        "en": "At the pharmacy"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Visitors buy most everyday medicine at a drugstore (ドラッグストア); a 薬局 (yakkyoku) is often a pharmacy that fills prescriptions (処方箋, shohōsen), and many drugstores have one inside. Say what hurts with が痛いです: 頭が痛いです (I have a headache; on medicine boxes it is 頭痛, zutsū), 喉が痛いです (I have a sore throat). A fever is 熱があります, a cough せきが出ます (咳, usually written in kana)."
+         },
+         "examples": [
+          {
+           "text": "頭が痛いです。",
+           "reading": "atama ga itai desu.",
+           "translation": {
+            "en": "I have a headache."
+           }
+          },
+          {
+           "text": "熱があります。",
+           "reading": "netsu ga arimasu.",
+           "translation": {
+            "en": "I have a fever."
+           }
+          },
+          {
+           "text": "喉が痛いです。",
+           "reading": "nodo ga itai desu.",
+           "translation": {
+            "en": "I have a sore throat."
+           }
+          },
+          {
+           "text": "せきが出ます。",
+           "reading": "seki ga demasu.",
+           "translation": {
+            "en": "I have a cough."
+           }
+          },
+          {
+           "text": "風邪薬はありますか。",
+           "reading": "kazegusuri wa arimasu ka.",
+           "translation": {
+            "en": "Do you have cold medicine?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "In Japanese you \"drink\" medicine: 薬を飲みます, even tablets. The pharmacist tells you how often: 一日三回 (three times a day), 食後 (after meals).\n\nLocal tip: some medicines that are sold freely elsewhere, such as cold and allergy tablets with pseudoephedrine, may not be brought into Japan. Check before you pack your own."
+         },
+         "examples": [
+          {
+           "text": "一日三回、食後に飲んでください。",
+           "reading": "ichinichi sankai, shokugo ni nonde kudasai.",
+           "translation": {
+            "en": "Take it three times a day after meals."
+           }
+          },
+          {
+           "text": "眠くなりますか。",
+           "reading": "nemuku narimasu ka.",
+           "translation": {
+            "en": "Will it make me sleepy?"
+           }
+          },
+          {
+           "text": "子供も飲めますか。",
+           "reading": "kodomo mo nomemasu ka.",
+           "translation": {
+            "en": "Can children take it too?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which verb do you use for taking medicine in Japanese?"
+         },
+         "answer": {
+          "en": "飲む"
+         },
+         "wrong": [
+          {
+           "en": "食べる"
+          },
+          {
+           "en": "取る"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "熱があります means ..."
+         },
+         "answer": {
+          "en": "I have a fever"
+         },
+         "wrong": [
+          {
+           "en": "I have a cough"
+          },
+          {
+           "en": "I have a headache"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "doctor",
+       "title": {
+        "en": "Seeing a doctor"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "For a doctor, go to a clinic or a 病院 (byōin), a hospital; the hotel can tell you one with English-speaking staff. Bring your passport. Visitors pay the full cost on the spot, so have travel insurance (保険, hoken) and keep the receipts. For an ambulance, call 119."
+         },
+         "examples": [
+          {
+           "text": "病院に行きたいです。",
+           "reading": "byōin ni ikitai desu.",
+           "translation": {
+            "en": "I'd like to go to a hospital."
+           }
+          },
+          {
+           "text": "英語ができる医者はいますか。",
+           "reading": "eigo ga dekiru isha wa imasu ka.",
+           "translation": {
+            "en": "Is there a doctor who speaks English?"
+           }
+          },
+          {
+           "text": "旅行保険に入っています。",
+           "reading": "ryokō hoken ni haitte imasu.",
+           "translation": {
+            "en": "I have travel insurance."
+           }
+          },
+          {
+           "text": "昨日から気分が悪いです。",
+           "reading": "kinō kara kibun ga warui desu.",
+           "translation": {
+            "en": "I've been feeling unwell since yesterday."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The doctor's advice comes with ほうがいい: the past form, then ほうがいいです, means \"you'd better\": 休んだほうがいいです (you should rest). With the ない form it means \"you'd better not\": 飲まないほうがいいです.\n\n具合はどうですか asks how you feel; 怪我 (kega) is an injury, 吐き気 (hakike) nausea. As you leave, the staff say お大事に (odaiji ni), take care of yourself."
+         },
+         "examples": [
+          {
+           "text": "今日はホテルで休んだほうがいいですよ。",
+           "reading": "kyō wa hoteru de yasunda hō ga ii desu yo.",
+           "translation": {
+            "en": "You should rest at the hotel today."
+           }
+          },
+          {
+           "text": "お酒は飲まないほうがいいです。",
+           "reading": "osake wa nomanai hō ga ii desu.",
+           "translation": {
+            "en": "You'd better not drink alcohol."
+           }
+          },
+          {
+           "text": "具合はどうですか。",
+           "reading": "guai wa dō desu ka.",
+           "translation": {
+            "en": "How are you feeling?"
+           }
+          },
+          {
+           "text": "足を怪我しました。",
+           "reading": "ashi o kega shimashita.",
+           "translation": {
+            "en": "I've hurt my leg."
+           }
+          },
+          {
+           "text": "お大事に。",
+           "reading": "odaiji ni.",
+           "translation": {
+            "en": "Take care of yourself."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The doctor says 休んだほうがいいです。 What does it mean?"
+         },
+         "answer": {
+          "en": "You should rest."
+         },
+         "wrong": [
+          {
+           "en": "You can go out now."
+          },
+          {
+           "en": "You must take this medicine."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which number calls an ambulance in Japan?"
+         },
+         "answer": {
+          "en": "119"
+         },
+         "wrong": [
+          {
+           "en": "110"
+          },
+          {
+           "en": "911"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say 'I've felt unwell since yesterday'?"
+         },
+         "answer": {
+          "en": "昨日から気分が悪いです。"
+         },
+         "wrong": [
+          {
+           "en": "昨日から気分がいいです。"
+          },
+          {
+           "en": "昨日まで元気です。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "頭が",
+        "痛いです。"
+       ],
+       "reading": "atama ga itai desu.",
+       "translation": {
+        "en": "I have a headache."
+       }
+      },
+      {
+       "tiles": [
+        "昨日から",
+        "熱が",
+        "あります。"
+       ],
+       "reading": "kinō kara netsu ga arimasu.",
+       "translation": {
+        "en": "I've had a fever since yesterday."
+       }
+      },
+      {
+       "tiles": [
+        "風邪薬は",
+        "ありますか。"
+       ],
+       "reading": "kazegusuri wa arimasu ka.",
+       "translation": {
+        "en": "Do you have cold medicine?"
+       }
+      },
+      {
+       "tiles": [
+        "英語ができる",
+        "医者は",
+        "いますか。"
+       ],
+       "reading": "eigo ga dekiru isha wa imasu ka.",
+       "translation": {
+        "en": "Is there a doctor who speaks English?"
+       }
+      },
+      {
+       "tiles": [
+        "今日は",
+        "休んだ",
+        "ほうが",
+        "いいです。"
+       ],
+       "reading": "kyō wa yasunda hō ga ii desu.",
+       "translation": {
+        "en": "You should rest today."
+       }
+      }
+     ],
+     "words": [
+      "薬局",
+      "ドラッグストア",
+      "薬",
+      "病院",
+      "医者",
+      "熱",
+      "頭痛",
+      "喉|のど",
+      "風邪",
+      "咳",
+      "痛い",
+      "お腹",
+      "保険",
+      "処方箋",
+      "気分",
+      "怪我",
+      "吐き気",
+      "具合",
+      "お大事に"
+     ]
+    },
+    {
+     "id": "tr-lost",
+     "title": {
+      "en": "Lost things and emergencies"
+     },
+     "grammar": [
+      "ja-grammar:n4-te-shimau"
+     ],
+     "text": {
+      "title": "交番で",
+      "body": "旅行者：すみません、財布をなくしてしまいました。\n警察官：そうですか。どこでなくしましたか。\n旅行者：わかりません。駅からここまで歩きました。たぶん道で落としたと思います。\n警察官：どんな財布ですか。\n旅行者：黒くて、小さい財布です。中に現金が一万円ぐらいとカードが二枚入っています。\n警察官：わかりました。ちょっと待ってください。…あ、三十分前に、女の人が黒い財布を届けてくれました。これですか。\n旅行者：あっ、それです！よかった！\n警察官：中を確認してください。\n旅行者：全部あります。本当にありがとうございます。\n警察官：では、この紙に名前と連絡先を書いてください。",
+      "translation": {
+       "en": "Traveller: Excuse me, I've lost my wallet.\nPolice officer: I see. Where did you lose it?\nTraveller: I don't know. I walked here from the station. I think I probably dropped it in the street.\nPolice officer: What kind of wallet is it?\nTraveller: A small black wallet. There's about 10,000 yen in cash and two cards in it.\nPolice officer: All right. Wait a moment, please. ... Oh, thirty minutes ago a woman handed in a black wallet. Is this it?\nTraveller: Oh, that's it! Thank goodness!\nPolice officer: Please check what's inside.\nTraveller: Everything is there. Thank you so much.\nPolice officer: Then please write your name and contact details on this form."
+      }
+     },
+     "notes": [
+      {
+       "id": "lost",
+       "title": {
+        "en": "I've lost my ..."
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "てしまいました after the te form says that something happened and you are sorry about it: 財布をなくしてしまいました (I've lost my wallet, oh no). 落とす is to drop, 忘れる to leave something behind.\n\nLocal tip: in Japan lost things are very often handed in (届ける, todokeru). Ask at the nearest 交番 (kōban), the police box, or for something left on a train, at the station's lost-property office. Lost property is 落とし物 (otoshimono); a thing left behind is 忘れ物 (wasuremono)."
+         },
+         "examples": [
+          {
+           "text": "財布をなくしてしまいました。",
+           "reading": "saifu o nakushite shimaimashita.",
+           "translation": {
+            "en": "I've lost my wallet."
+           }
+          },
+          {
+           "text": "電車にかばんを忘れてしまいました。",
+           "reading": "densha ni kaban o wasurete shimaimashita.",
+           "translation": {
+            "en": "I left my bag on the train."
+           }
+          },
+          {
+           "text": "どこで落としたかわかりません。",
+           "reading": "doko de otoshita ka wakarimasen.",
+           "translation": {
+            "en": "I don't know where I dropped it."
+           }
+          },
+          {
+           "text": "スマホをなくしてしまいました。",
+           "reading": "sumaho o nakushite shimaimashita.",
+           "translation": {
+            "en": "I've lost my phone."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Describe the thing (colour and size, what is inside), and say when and where. They write down how to reach you; for a lost phone (携帯電話, keitai denwa, mostly called スマホ), give your hotel. When they find something (見つかる, mitsukaru), they contact (連絡する, renraku suru) you there.\n\nA lost or stolen passport: report it to the police first, then go to your embassy (大使館, taishikan) for a new one."
+         },
+         "examples": [
+          {
+           "text": "黒くて、小さい財布です。",
+           "reading": "kurokute, chiisai saifu desu.",
+           "translation": {
+            "en": "It's a small black wallet."
+           }
+          },
+          {
+           "text": "十時ごろの電車でした。",
+           "reading": "jūji goro no densha deshita.",
+           "translation": {
+            "en": "It was the train around ten o'clock."
+           }
+          },
+          {
+           "text": "見つかったら、ホテルに連絡してください。",
+           "reading": "mitsukattara, hoteru ni renraku shite kudasai.",
+           "translation": {
+            "en": "If you find it, please contact my hotel."
+           }
+          },
+          {
+           "text": "パスポートを盗まれました。",
+           "reading": "pasupōto o nusumaremashita.",
+           "translation": {
+            "en": "My passport has been stolen."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You lost your wallet in the street. Where do you go first?"
+         },
+         "answer": {
+          "en": "交番 (the police box)"
+         },
+         "wrong": [
+          {
+           "en": "大使館 (the embassy)"
+          },
+          {
+           "en": "病院 (the hospital)"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does てしまいました add to なくしました?"
+         },
+         "answer": {
+          "en": "That it happened and it's a pity"
+         },
+         "wrong": [
+          {
+           "en": "Extra politeness to a boss"
+          },
+          {
+           "en": "That you will do it later"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "emergency",
+       "title": {
+        "en": "Emergencies"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The emergency numbers in Japan: 110 for the police (警察, keisatsu), 119 for the fire brigade (消防, shōbō) and ambulance (救急車, kyūkyūsha). Both are free from any phone. On 119 the first question is 火事ですか、救急ですか (a fire or a medical emergency?). Say what happened first, then where: an address, or a landmark you can see."
+         },
+         "examples": [
+          {
+           "text": "助けて！",
+           "reading": "tasukete!",
+           "translation": {
+            "en": "Help!"
+           }
+          },
+          {
+           "text": "救急車を呼んでください。",
+           "reading": "kyūkyūsha o yonde kudasai.",
+           "translation": {
+            "en": "Please call an ambulance."
+           }
+          },
+          {
+           "text": "火事ですか、救急ですか。",
+           "reading": "kaji desu ka, kyūkyū desu ka.",
+           "translation": {
+            "en": "Is it a fire or a medical emergency?"
+           }
+          },
+          {
+           "text": "救急です。",
+           "reading": "kyūkyū desu.",
+           "translation": {
+            "en": "It's a medical emergency."
+           }
+          },
+          {
+           "text": "火事です。",
+           "reading": "kaji desu.",
+           "translation": {
+            "en": "There's a fire."
+           }
+          },
+          {
+           "text": "事故がありました。",
+           "reading": "jiko ga arimashita.",
+           "translation": {
+            "en": "There has been an accident."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Earthquakes (地震, jishin) are common, and most are small. In a strong one, protect your head, get under a table, and follow the staff. Phones get loud alerts. 避難 (hinan) is evacuation, and 避難所 (hinanjo) a shelter; your hotel room has a map with the way out."
+         },
+         "examples": [
+          {
+           "text": "地震です！机の下に入ってください。",
+           "reading": "jishin desu! tsukue no shita ni haitte kudasai.",
+           "translation": {
+            "en": "It's an earthquake! Get under the table."
+           }
+          },
+          {
+           "text": "避難所はどこですか。",
+           "reading": "hinanjo wa doko desu ka.",
+           "translation": {
+            "en": "Where is the shelter?"
+           }
+          },
+          {
+           "text": "大丈夫ですか。",
+           "reading": "daijōbu desu ka.",
+           "translation": {
+            "en": "Are you all right?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which number calls the police in Japan?"
+         },
+         "answer": {
+          "en": "110"
+         },
+         "wrong": [
+          {
+           "en": "119"
+          },
+          {
+           "en": "118"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You need an ambulance. What do you say on the phone?"
+         },
+         "answer": {
+          "en": "救急車をお願いします。"
+         },
+         "wrong": [
+          {
+           "en": "警察をお願いします。"
+          },
+          {
+           "en": "タクシーをお願いします。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 地震?"
+         },
+         "answer": {
+          "en": "An earthquake"
+         },
+         "wrong": [
+          {
+           "en": "A fire"
+          },
+          {
+           "en": "A traffic accident"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "財布を",
+        "なくして",
+        "しまいました。"
+       ],
+       "reading": "saifu o nakushite shimaimashita.",
+       "translation": {
+        "en": "I've lost my wallet."
+       }
+      },
+      {
+       "tiles": [
+        "電車に",
+        "かばんを",
+        "忘れて",
+        "しまいました。"
+       ],
+       "reading": "densha ni kaban o wasurete shimaimashita.",
+       "translation": {
+        "en": "I left my bag on the train."
+       }
+      },
+      {
+       "tiles": [
+        "救急車を",
+        "呼んで",
+        "ください。"
+       ],
+       "reading": "kyūkyūsha o yonde kudasai.",
+       "translation": {
+        "en": "Please call an ambulance."
+       }
+      },
+      {
+       "tiles": [
+        "黒くて、",
+        "小さい",
+        "財布です。"
+       ],
+       "reading": "kurokute, chiisai saifu desu.",
+       "translation": {
+        "en": "It's a small black wallet."
+       }
+      },
+      {
+       "tiles": [
+        "見つかったら、",
+        "ホテルに",
+        "連絡してください。"
+       ],
+       "reading": "mitsukattara, hoteru ni renraku shite kudasai.",
+       "translation": {
+        "en": "If you find it, please contact my hotel."
+       }
+      }
+     ],
+     "words": [
+      "交番",
+      "警察",
+      "落とし物",
+      "忘れ物",
+      "財布",
+      "携帯電話",
+      "盗む",
+      "なくす",
+      "落とす",
+      "救急車",
+      "消防",
+      "火事",
+      "事故",
+      "大使館",
+      "届ける",
+      "助ける",
+      "地震",
+      "避難",
+      "連絡",
+      "見つかる"
+     ]
+    },
+    {
+     "id": "tr-phone",
+     "title": {
+      "en": "Phone and internet"
+     },
+     "grammar": [
+      "ja-grammar:n4-potential"
+     ],
+     "text": {
+      "title": "ホテルに電話する",
+      "body": "旅行者：もしもし、さくらホテルですか。八〇五号室のスミスです。\nフロント：はい、スミス様。どうなさいましたか。\n旅行者：部屋のワイファイにつながりません。パスワードは何ですか。\nフロント：申し訳ございません。パスワードは鍵の袋に書いてあります。\n旅行者：あ、ありました。…今、つながりました。それから、明日の朝六時に、タクシーを呼んでもらえますか。空港に行きます。\nフロント：かしこまりました。六時にタクシーをお呼びします。\n旅行者：あと、スマホの充電器を忘れてしまいました。貸してもらえますか。\nフロント：はい、フロントでお貸しできます。いつでもお越しください。\n旅行者：ありがとうございます。助かります。",
+      "translation": {
+       "en": "Traveller: Hello, is that the Sakura Hotel? This is Smith in room 805.\nFront desk: Yes, Mr Smith. What can we do for you?\nTraveller: I can't connect to the Wi-Fi in my room. What's the password?\nFront desk: We're very sorry. The password is written on the key envelope.\nTraveller: Oh, here it is. ... It's connected now. Also, could you call a taxi for me at six tomorrow morning? I'm going to the airport.\nFront desk: Certainly. We'll call a taxi for six o'clock.\nTraveller: And I've forgotten my phone charger. Could you lend me one?\nFront desk: Yes, we can lend you one at the front desk. Come down any time.\nTraveller: Thank you. That's a great help."
+      }
+     },
+     "notes": [
+      {
+       "id": "net",
+       "title": {
+        "en": "SIM cards and Wi-Fi"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "To get online you can buy a SIM card (シムカード) or an eSIM for data only, or rent a pocket Wi-Fi router at the airport. Many stations, airports, cafés and tourist spots have free Wi-Fi (ワイファイ), but don't count on it everywhere.\n\nThe potential form says what you can do: 使う (to use) becomes 使える (can use), polite 使えます."
+         },
+         "examples": [
+          {
+           "text": "ワイファイはありますか。",
+           "reading": "waifai wa arimasu ka.",
+           "translation": {
+            "en": "Is there Wi-Fi?"
+           }
+          },
+          {
+           "text": "パスワードは何ですか。",
+           "reading": "pasuwādo wa nan desu ka.",
+           "translation": {
+            "en": "What's the password?"
+           }
+          },
+          {
+           "text": "このシムカードはスマホで使えますか。",
+           "reading": "kono shimukādo wa sumaho de tsukaemasu ka.",
+           "translation": {
+            "en": "Can I use this SIM card in my smartphone?"
+           }
+          },
+          {
+           "text": "データだけのプランです。",
+           "reading": "dēta dake no puran desu.",
+           "translation": {
+            "en": "It's a data-only plan."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "When it doesn't work: つながりません (it won't connect; 繋がる is usually written in kana). 圏外 (kengai) on the screen means no signal. For する verbs, the potential is できる: 電話できますか (can I make a call?)."
+         },
+         "examples": [
+          {
+           "text": "インターネットにつながりません。",
+           "reading": "intānetto ni tsunagarimasen.",
+           "translation": {
+            "en": "I can't connect to the internet."
+           }
+          },
+          {
+           "text": "ここで電話できますか。",
+           "reading": "koko de denwa dekimasu ka.",
+           "translation": {
+            "en": "Can I make a phone call here?"
+           }
+          },
+          {
+           "text": "この辺は圏外です。",
+           "reading": "kono hen wa kengai desu.",
+           "translation": {
+            "en": "There's no signal around here."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the potential form of 使う (can use)?"
+         },
+         "answer": {
+          "en": "使える"
+         },
+         "wrong": [
+          {
+           "en": "使わない"
+          },
+          {
+           "en": "使って"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "圏外 on your phone means ..."
+         },
+         "answer": {
+          "en": "no signal"
+         },
+         "wrong": [
+          {
+           "en": "the battery is low"
+          },
+          {
+           "en": "no Wi-Fi password"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask for the Wi-Fi password?"
+         },
+         "answer": {
+          "en": "パスワードは何ですか。"
+         },
+         "wrong": [
+          {
+           "en": "ワイファイをください。"
+          },
+          {
+           "en": "パスワードがありますね。"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "calls",
+       "title": {
+        "en": "Charging and calling"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "To charge your phone: 充電できますか. Japan uses flat two-pin plugs and 100 volts; bring an adapter if your plug is different. A socket is a コンセント, a charger a 充電器 (jūdenki). Local tip: convenience stores rent and sell power banks."
+         },
+         "examples": [
+          {
+           "text": "スマホを充電できますか。",
+           "reading": "sumaho o jūden dekimasu ka.",
+           "translation": {
+            "en": "Can I charge my phone?"
+           }
+          },
+          {
+           "text": "充電器を貸してもらえますか。",
+           "reading": "jūdenki o kashite moraemasu ka.",
+           "translation": {
+            "en": "Could you lend me a charger?"
+           }
+          },
+          {
+           "text": "コンセントはどこですか。",
+           "reading": "konsento wa doko desu ka.",
+           "translation": {
+            "en": "Where is a socket?"
+           }
+          },
+          {
+           "text": "スマホの充電がもうすぐ切れます。",
+           "reading": "sumaho no jūden ga mō sugu kiremasu.",
+           "translation": {
+            "en": "My phone battery is almost dead."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "On the phone, もしもし is \"hello\" (only on the phone). Say who you are and where you stay. If it goes too fast: もう一度お願いします (once more, please) and もう少しゆっくり話してください (please speak a little more slowly). The hotel can call a taxi for you: タクシーを呼んでもらえますか; taxi apps (アプリ) work in the big cities too."
+         },
+         "examples": [
+          {
+           "text": "もしもし、さくらホテルですか。",
+           "reading": "moshimoshi, sakura hoteru desu ka.",
+           "translation": {
+            "en": "Hello, is that the Sakura Hotel?"
+           }
+          },
+          {
+           "text": "タクシーを呼んでもらえますか。",
+           "reading": "takushī o yonde moraemasu ka.",
+           "translation": {
+            "en": "Could you call a taxi for me?"
+           }
+          },
+          {
+           "text": "ホテルの電話番号は何番ですか。",
+           "reading": "hoteru no denwa bangō wa nanban desu ka.",
+           "translation": {
+            "en": "What's the hotel's phone number?"
+           }
+          },
+          {
+           "text": "駅まで迎えに来てもらえますか。",
+           "reading": "eki made mukae ni kite moraemasu ka.",
+           "translation": {
+            "en": "Could you come and pick me up at the station?"
+           }
+          },
+          {
+           "text": "すみません、もう一度お願いします。",
+           "reading": "sumimasen, mō ichido onegai shimasu.",
+           "translation": {
+            "en": "Sorry, once more, please."
+           }
+          },
+          {
+           "text": "もう少しゆっくり話してください。",
+           "reading": "mō sukoshi yukkuri hanashite kudasai.",
+           "translation": {
+            "en": "Please speak a little more slowly."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "When do you say もしもし?"
+         },
+         "answer": {
+          "en": "When you answer or start a phone call"
+         },
+         "wrong": [
+          {
+           "en": "When you meet someone in the street"
+          },
+          {
+           "en": "When you leave a shop"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a コンセント?"
+         },
+         "answer": {
+          "en": "An electric socket"
+         },
+         "wrong": [
+          {
+           "en": "A concert ticket"
+          },
+          {
+           "en": "A phone charger"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "ワイファイは",
+        "ありますか。"
+       ],
+       "reading": "waifai wa arimasu ka.",
+       "translation": {
+        "en": "Is there Wi-Fi?"
+       }
+      },
+      {
+       "tiles": [
+        "パスワードは",
+        "何ですか。"
+       ],
+       "reading": "pasuwādo wa nan desu ka.",
+       "translation": {
+        "en": "What's the password?"
+       }
+      },
+      {
+       "tiles": [
+        "スマホを",
+        "充電",
+        "できますか。"
+       ],
+       "reading": "sumaho o jūden dekimasu ka.",
+       "translation": {
+        "en": "Can I charge my phone?"
+       }
+      },
+      {
+       "tiles": [
+        "インターネットに",
+        "つながりません。"
+       ],
+       "reading": "intānetto ni tsunagarimasen.",
+       "translation": {
+        "en": "I can't connect to the internet."
+       }
+      },
+      {
+       "tiles": [
+        "タクシーを",
+        "呼んで",
+        "もらえますか。"
+       ],
+       "reading": "takushī o yonde moraemasu ka.",
+       "translation": {
+        "en": "Could you call a taxi for me?"
+       }
+      },
+      {
+       "tiles": [
+        "もう少し",
+        "ゆっくり",
+        "話して",
+        "ください。"
+       ],
+       "reading": "mō sukoshi yukkuri hanashite kudasai.",
+       "translation": {
+        "en": "Please speak a little more slowly."
+       }
+      }
+     ],
+     "words": [
+      "電話",
+      "充電",
+      "充電器",
+      "ワイファイ",
+      "パスワード",
+      "スマホ",
+      "アプリ",
+      "電話番号",
+      "繋がる",
+      "圏外",
+      "コンセント",
+      "呼ぶ",
+      "迎え",
+      "シムカード",
+      "データ"
+     ]
+    },
+    {
+     "id": "tr-problems",
+     "title": {
+      "en": "Complaints and changes"
+     },
+     "grammar": [
+      "ja-grammar:n4-node"
+     ],
+     "text": {
+      "title": "空港のカウンターで",
+      "body": "旅行者：すみません、台風で今日の便が欠航になったんですが…。\n係員：申し訳ございません。お名前と便名をお願いします。\n旅行者：ジョンソンです。福岡行きの三時の便です。\n係員：ジョンソン様ですね。明日の朝九時の便に変更できますが、いかがですか。\n旅行者：明日の朝ですか。今晩、福岡のホテルを予約しているので、ちょっと困るんですが…。\n係員：欠航の証明書をお出しできますので、保険会社に見せてください。\n旅行者：わかりました。では、明日の九時の便でお願いします。\n係員：かしこまりました。こちらが新しい搭乗券です。ご迷惑をおかけして、申し訳ございません。\n旅行者：いいえ、台風なので、しかたないですね。ありがとうございました。",
+      "translation": {
+       "en": "Traveller: Excuse me, my flight today has been cancelled because of the typhoon ...\nAirline staff: We're very sorry. Your name and flight number, please.\nTraveller: Johnson. The three o'clock flight to Fukuoka.\nAirline staff: Ms Johnson. We can change you to the nine o'clock flight tomorrow morning. Would that be all right?\nTraveller: Tomorrow morning? I have a hotel booked in Fukuoka tonight, so that's a bit of a problem ...\nAirline staff: We can give you a certificate of the cancellation, so please show it to your insurance company.\nTraveller: I see. Then the nine o'clock flight tomorrow, please.\nAirline staff: Certainly. Here is your new boarding pass. We're very sorry for the trouble.\nTraveller: No, it's a typhoon, so it can't be helped. Thank you very much."
+      }
+     },
+     "notes": [
+      {
+       "id": "delays",
+       "title": {
+        "en": "Delays and cancellations"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Japanese trains are rarely late, but typhoons, snow and accidents can stop them. Announcements say 遅れています (is late), 運休 (unkyū, the train is cancelled) or, for flights, 欠航 (kekkō, the flight is cancelled).\n\nLocal tip: if a shinkansen or limited express arrives two hours or more late, JR refunds the express part of the fare (特急料金) at the station. Staff also hand out delay certificates (遅延証明書, chien shōmeisho), mainly for work or school; a certificate (証明書) also helps with a travel-insurance claim."
+         },
+         "examples": [
+          {
+           "text": "電車が三十分遅れています。",
+           "reading": "densha ga sanjuppun okurete imasu.",
+           "translation": {
+            "en": "The train is thirty minutes late."
+           }
+          },
+          {
+           "text": "台風で飛行機が欠航になりました。",
+           "reading": "taifū de hikōki ga kekkō ni narimashita.",
+           "translation": {
+            "en": "The flight was cancelled because of the typhoon."
+           }
+          },
+          {
+           "text": "今日は全線運休です。",
+           "reading": "kyō wa zensen unkyū desu.",
+           "translation": {
+            "en": "The whole line is suspended today."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To ask for a change, give the reason with ので (because, so) and end softly with んですが: 電車が遅れたので、予約を変更したいんですが. ので sounds calmer and more polite than から. 変更 (henkō) is a change, キャンセル a cancellation, 払い戻し (haraimodoshi) a refund."
+         },
+         "examples": [
+          {
+           "text": "電車が遅れたので、予約を変更したいんですが。",
+           "reading": "densha ga okureta node, yoyaku o henkō shitai n desu ga.",
+           "translation": {
+            "en": "My train was late, so I'd like to change my booking."
+           }
+          },
+          {
+           "text": "切符の払い戻しはできますか。",
+           "reading": "kippu no haraimodoshi wa dekimasu ka.",
+           "translation": {
+            "en": "Can I get a refund for my ticket?"
+           }
+          },
+          {
+           "text": "明日の便に変更できますか。",
+           "reading": "ashita no bin ni henkō dekimasu ka.",
+           "translation": {
+            "en": "Can I change to tomorrow's flight?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "欠航 is used for ..."
+         },
+         "answer": {
+          "en": "a cancelled flight"
+         },
+         "wrong": [
+          {
+           "en": "a late train"
+          },
+          {
+           "en": "a full hotel"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 払い戻し?"
+         },
+         "answer": {
+          "en": "A refund"
+         },
+         "wrong": [
+          {
+           "en": "A change of seat"
+          },
+          {
+           "en": "A delay"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "complain",
+       "title": {
+        "en": "Complaining politely"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Start softly with すみません or あのう, explain with ので or んですが, and finish with a request. For a wrong order: 注文したものと違うんですが (this isn't what I ordered). For a mistake: 〜が間違っていると思います (I think ... is wrong)."
+         },
+         "examples": [
+          {
+           "text": "すみません、これ、注文したものと違うんですが。",
+           "reading": "sumimasen, kore, chūmon shita mono to chigau n desu ga.",
+           "translation": {
+            "en": "Excuse me, this isn't what I ordered."
+           }
+          },
+          {
+           "text": "お釣りが間違っていると思います。",
+           "reading": "otsuri ga machigatte iru to omoimasu.",
+           "translation": {
+            "en": "I think the change is wrong."
+           }
+          },
+          {
+           "text": "サイズが合わないので、交換できますか。",
+           "reading": "saizu ga awanai node, kōkan dekimasu ka.",
+           "translation": {
+            "en": "It doesn't fit, so can I exchange it?"
+           }
+          },
+          {
+           "text": "部屋がうるさいので、ほかの部屋に替えてもらえませんか。",
+           "reading": "heya ga urusai node, hoka no heya ni kaete moraemasen ka.",
+           "translation": {
+            "en": "My room is noisy. Could you move me to another room?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Staff apologise a lot: 申し訳ございません. A calm voice gets the best help; raising it rarely does. Thank them at the end, even if it took time.\n\nLocal tip: shops are strict about returns (返品, henpin). Keep the receipt, and expect sale items not to be taken back."
+         },
+         "examples": [
+          {
+           "text": "申し訳ございません。すぐにお取り替えします。",
+           "reading": "mōshiwake gozaimasen. sugu ni otorikae shimasu.",
+           "translation": {
+            "en": "We're very sorry. We'll replace it right away."
+           }
+          },
+          {
+           "text": "レシートはありますか。",
+           "reading": "reshīto wa arimasu ka.",
+           "translation": {
+            "en": "Do you have the receipt?"
+           }
+          },
+          {
+           "text": "大丈夫です。ありがとうございました。",
+           "reading": "daijōbu desu. arigatō gozaimashita.",
+           "translation": {
+            "en": "That's fine. Thank you very much."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which sounds politest?"
+         },
+         "answer": {
+          "en": "電車が遅れたので、変更したいんですが。"
+         },
+         "wrong": [
+          {
+           "en": "変更してください！"
+          },
+          {
+           "en": "電車が遅れた。変更。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does ので do in a sentence?"
+         },
+         "answer": {
+          "en": "It gives a reason, gently"
+         },
+         "wrong": [
+          {
+           "en": "It asks a question"
+          },
+          {
+           "en": "It puts the verb in the past"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What should you keep if you might return something?"
+         },
+         "answer": {
+          "en": "The receipt"
+         },
+         "wrong": [
+          {
+           "en": "The price tag only"
+          },
+          {
+           "en": "The shopping bag"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "電車が",
+        "三十分",
+        "遅れています。"
+       ],
+       "reading": "densha ga sanjuppun okurete imasu.",
+       "translation": {
+        "en": "The train is thirty minutes late."
+       }
+      },
+      {
+       "tiles": [
+        "明日の",
+        "便に",
+        "変更できますか。"
+       ],
+       "reading": "ashita no bin ni henkō dekimasu ka.",
+       "translation": {
+        "en": "Can I change to tomorrow's flight?"
+       }
+      },
+      {
+       "tiles": [
+        "これ、",
+        "注文したものと",
+        "違うんですが。"
+       ],
+       "reading": "kore, chūmon shita mono to chigau n desu ga.",
+       "translation": {
+        "en": "This isn't what I ordered."
+       }
+      },
+      {
+       "tiles": [
+        "サイズが",
+        "合わないので、",
+        "交換できますか。"
+       ],
+       "reading": "saizu ga awanai node, kōkan dekimasu ka.",
+       "translation": {
+        "en": "It doesn't fit, so can I exchange it?"
+       }
+      },
+      {
+       "tiles": [
+        "切符の",
+        "払い戻しは",
+        "できますか。"
+       ],
+       "reading": "kippu no haraimodoshi wa dekimasu ka.",
+       "translation": {
+        "en": "Can I get a refund for my ticket?"
+       }
+      }
+     ],
+     "words": [
+      "遅れる",
+      "遅延",
+      "欠航",
+      "運休",
+      "変更",
+      "キャンセル",
+      "払い戻し",
+      "間違い",
+      "交換",
+      "返品",
+      "台風",
+      "証明書",
+      "搭乗券",
+      "困る",
+      "申し訳ない",
+      "確認"
+     ]
+    }
+   ]
+  }
+ ]
+}

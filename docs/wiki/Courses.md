@@ -87,9 +87,11 @@ qinqin ships nine courses, installed with the other bundled packs (`zh-course`, 
   without accent marks, as Lithuanian is; the reading shows each word's stress from the dictionary. Titles,
   explanations and translations are in English. Every unit of ≈ A1–B1 has a reading text. It was reviewed by agents
   acting as native-speaker teachers of Lithuanian, not yet by a person.
-- **Korean (beginner to intermediate):** standard Korean of Seoul, written in Hangul only (no romanization). A start
-  section "Before the words": Hangul in groups (the basic vowels, the basic consonants, the aspirated and tense
-  consonants, the compound vowels), each with practice in the Hangul trainer (Scripts), then syllable blocks, final
+- **Korean (beginner to intermediate):** standard Korean of Seoul, written in Hangul only (no romanization); where a
+  word is said differently from how it is spelled, its standard pronunciation shows under it in Hangul (한국어 [한구거]).
+  A start section "Before the words": a note on Hangul, then the letters in groups (the basic vowels, the basic
+  consonants, the aspirated and tense consonants, the compound vowels), each with a Script lesson (a round of the
+  Hangul trainer inside the lesson, whose answers count in [Scripts](Scripts-trainer) too), then syllable blocks, final
   consonants, the main sound changes (linking, nasal sounds, tense sounds, ㅎ) and first phrases (안녕하세요,
   감사합니다, 주세요) with a note on the polite 해요체; then beginner (20 units) and intermediate (30). The texts start in
   해요체, add 합니다체 at work and 반말 among friends. The words come from `ko-levels` (the Basic Korean Dictionary's own
@@ -97,7 +99,8 @@ qinqin ships nine courses, installed with the other bundled packs (`zh-course`, 
   about 270 words. Titles, explanations and translations are in English and in German, and a German interface opens
   the German grammar lessons (`ko-grammar-de`) when they are installed. Every unit of both levels has a reading text.
   The German translations render 해요체 with Sie for strangers, shops and the doctor, with du between acquaintances of
-  a similar age; a note in the start section explains it.
+  a similar age; a note in the start section explains it. Written by an AI model and reviewed by agents acting as
+  native-speaker teachers (a Seoul teacher and a German teacher of Korean), not yet by a person.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
 ≈ N5–N4, ≈ A1–A2 (Russian and German), ≈ A1–B1 (Portuguese, Spanish, Malay and Lithuanian) and beginner to intermediate (Korean) each end with a short reading text written for the course, with a translation; it uses the words you have met

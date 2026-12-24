@@ -69,6 +69,27 @@ func TestSourceFetch(t *testing.T) {
 			t.Fatalf("paragraph %d = %+v", i, p)
 		}
 	}
+	for _, story := range zh.Texts {
+		if !story.Story() {
+			continue
+		}
+		imp, err := src.Fetch(context.Background(), story.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(imp.Chapters) != len(story.Chapters) {
+			t.Fatalf("%s: %d chapters, want %d", story.ID, len(imp.Chapters), len(story.Chapters))
+		}
+		for i, c := range story.Chapters {
+			if imp.Chapters[i].Title != c.Title || len(imp.Chapters[i].Paragraphs) != len(c.Paragraphs) || imp.Chapters[i].Paragraphs[0][0].Text != c.Paragraphs[0] {
+				t.Fatalf("%s chapter %d = %+v", story.ID, i, imp.Chapters[i])
+			}
+		}
+		if e, _ := src.Describe(context.Background(), story.ID); e.Title != story.Title {
+			t.Fatalf("Describe %s = %+v", story.ID, e)
+		}
+		break
+	}
 	if _, err := src.Fetch(context.Background(), "zh-nope"); !errors.Is(err, sources.ErrNotFound) {
 		t.Fatalf("unknown id: %v", err)
 	}
@@ -105,18 +126,26 @@ func TestSourceSearch(t *testing.T) {
 func TestCatalogue(t *testing.T) {
 	all := graded.Catalogue("")
 	zh := graded.Catalogue("zh")
-	ja := graded.Catalogue("ja")
-	words := map[string]int{"de": 15, "ru": 15, "pt": 15, "ms": 15, "es": 15, "lt": 15, "ko": 10}
-	sum := len(zh) + len(ja)
-	for language, want := range words {
-		n := len(graded.Catalogue(language))
-		if n != want {
-			t.Fatalf("catalogue %s: %d texts, want %d", language, n, want)
+	// Short texts (five a level) and stories in chapters, per language.
+	shortTexts := map[string]int{"zh": 20, "ja": 15, "de": 15, "ru": 15, "pt": 15, "ms": 15, "es": 15, "lt": 15, "ko": 10}
+	stories := map[string]int{"zh": 3, "ja": 3, "de": 3}
+	sum := 0
+	for language, want := range shortTexts {
+		short, long := 0, 0
+		for _, e := range graded.Catalogue(language) {
+			if e.Chapters == 1 {
+				short++
+			} else {
+				long++
+			}
 		}
-		sum += n
+		if short != want || long != stories[language] {
+			t.Fatalf("catalogue %s: %d short texts and %d stories, want %d and %d", language, short, long, want, stories[language])
+		}
+		sum += short + long
 	}
-	if len(all) != sum || len(zh) != 20 || len(ja) != 15 {
-		t.Fatalf("catalogue: %d all, %d zh, %d ja", len(all), len(zh), len(ja))
+	if len(all) != sum {
+		t.Fatalf("catalogue: %d all, want %d", len(all), sum)
 	}
 	de := graded.Catalogue("de")
 	if d := de[0]; d.Scheme != "de-levels" || d.LevelName != "≈ A1" || d.Levels != 3 || d.Length <= 0 {
@@ -150,5 +179,23 @@ func TestLength(t *testing.T) {
 	ru := graded.Text{Paragraphs: []string{"Ты хорошо говоришь по-русски!"}}
 	if n := graded.Length("ru", ru); n != 4 {
 		t.Errorf("ru length %d, want 4", n)
+	}
+}
+
+// TestShippedOrder: each shipped file goes level by level, a level's stories after its short texts (graded/README.md,
+// Catalogue).
+func TestShippedOrder(t *testing.T) {
+	files, err := graded.Files()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range files {
+		level, story := 0, false
+		for _, x := range f.Texts {
+			if x.Level < level || (x.Level == level && story && !x.Story()) {
+				t.Errorf("%s: %s is out of order (levels in turn, stories after short texts)", f.Language, x.ID)
+			}
+			level, story = x.Level, x.Story()
+		}
 	}
 }

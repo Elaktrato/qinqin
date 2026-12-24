@@ -62,7 +62,7 @@ func (Source) Search(_ context.Context, q string, limit int) ([]sources.Result, 
 			if len(out) >= limit {
 				return out, nil
 			}
-			if strings.Contains(t.Title, q) || strings.Contains(Body(t.Paragraphs), q) {
+			if strings.Contains(t.Title, q) || strings.Contains(Body(t.AllParagraphs()), q) {
 				out = append(out, result(f, t))
 			}
 		}
@@ -79,16 +79,20 @@ func (Source) Describe(_ context.Context, id string) (sources.Result, error) {
 	return result(f, t), nil
 }
 
-// Fetch returns a text as a one-chapter book (docs/contracts/graded/README.md, Catalogue); an unknown id is
-// sources.ErrNotFound.
+// Fetch returns a text as a book (docs/contracts/graded/README.md, Catalogue): a short text as one chapter, a story
+// chapter by chapter; an unknown id is sources.ErrNotFound.
 func (Source) Fetch(_ context.Context, id string) (sources.Imported, error) {
 	f, t, ok := find(id)
 	if !ok {
 		return sources.Imported{}, sources.ErrNotFound
 	}
-	paragraphs := make([]library.Paragraph, len(t.Paragraphs))
-	for i, p := range t.Paragraphs {
-		paragraphs[i] = library.Paragraph{{Text: p}}
+	chapters := make([]library.Chapter, 0, len(t.Parts()))
+	for _, c := range t.Parts() {
+		paragraphs := make([]library.Paragraph, len(c.Paragraphs))
+		for i, p := range c.Paragraphs {
+			paragraphs[i] = library.Paragraph{{Text: p}}
+		}
+		chapters = append(chapters, library.Chapter{Title: c.Title, Paragraphs: paragraphs})
 	}
 	return sources.Imported{
 		Meta: library.Book{
@@ -97,11 +101,12 @@ func (Source) Fetch(_ context.Context, id string) (sources.Imported, error) {
 				": written for qinqin and reviewed by agents acting as teachers, not yet by a person.",
 			LicenseNote: "CC BY 4.0, qinqin contributors",
 		},
-		Chapters: []library.Chapter{{Title: t.Title, Paragraphs: paragraphs}},
+		Chapters: chapters,
 	}, nil
 }
 
-// Entry is one text of the catalogue (GET /api/library/graded): everything but the paragraphs.
+// Entry is one text of the catalogue (GET /api/library/graded): everything but the paragraphs; chapters is 1 for a
+// short text, glosses are every chapter's.
 type Entry struct {
 	ID            string   `json:"id"`
 	Language      string   `json:"language"`
@@ -112,6 +117,7 @@ type Entry struct {
 	Kind          string   `json:"kind"`
 	Title         string   `json:"title"`
 	Length        int      `json:"length"`
+	Chapters      int      `json:"chapters"`
 	Names         []string `json:"names"`
 	Glosses       []Gloss  `json:"glosses"`
 	HumanReviewed bool     `json:"humanReviewed"`
@@ -131,8 +137,8 @@ func Catalogue(language string) []Entry {
 		for _, t := range f.Texts {
 			out = append(out, Entry{
 				ID: t.ID, Language: f.Language, Scheme: f.Scheme, Level: t.Level, LevelName: f.Levels[t.Level],
-				Levels: len(f.Levels), Kind: t.Kind, Title: t.Title, Length: Length(f.Language, t), Names: t.Names,
-				Glosses: t.Glosses, HumanReviewed: f.HumanReviewed,
+				Levels: len(f.Levels), Kind: t.Kind, Title: t.Title, Length: Length(f.Language, t),
+				Chapters: len(t.Parts()), Names: t.Names, Glosses: t.AllGlosses(), HumanReviewed: f.HumanReviewed,
 			})
 		}
 	}

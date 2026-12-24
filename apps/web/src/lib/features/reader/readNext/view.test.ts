@@ -15,7 +15,7 @@ const answer = (pending: number, keys: string[] = []): ReadNextAnswer => ({
 		percent: 100,
 		newWords: 0,
 		sampled: false,
-		graded: { id: key, level: 0, levelName: 'HSK 1', bookId: null }
+		graded: { id: key, level: 0, levelName: 'HSK 1', bookId: null, chapter: 0 }
 	})),
 	pending,
 	retryAfter: pending > 0 ? 2 : 0

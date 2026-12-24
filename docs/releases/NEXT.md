@@ -18,6 +18,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   others is unchanged; whoever passes on qinqin or runs a changed copy as a service for others must share its source
   under the same licence. Releases up to v0.14.0 keep MIT. The data packs and the content the project writes keep
   their own licences (`LICENSING.md`).
+- **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
+  each get a specialised travel course beside the base course: 12 units from the airport and tickets to the café,
+  shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences
+  to build and a short dialogue. Explained in English (Spanish, Korean, Portuguese and Russian also in German, German
+  also in Croatian). Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **Starter mode for Spanish (#207).** A Spanish workspace now gets Starter mode and its offer on Home: the 151
   everyday words of the Spanish of Spain with pictures (coche, zumo, móvil, patata …). Each card shows the picture and
   the noun with its article, so you learn its gender with it (el gato, la casa, las gafas, and el agua, as Spanish says
@@ -34,10 +39,108 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian stress marks, ё and Lithuanian accent marks are optional; Spanish and Portuguese accents count. Choose the
   tenses in Settings → Study → More study options → Conjugation (present and the common past are on at the start, and the future too in Russian and Lithuanian).
   German verbs have tables only in the German Wiktionary dictionary (Croatian meanings) for now.
+- **Korean, from Hangul to the intermediate level (#209).** Korean is now a study language from its first letter to
+  the intermediate level, and an interface language. A Korean workspace (South Korea's flag) has the Basic Korean
+  Dictionary (한국어기초사전) with English or Spanish meanings and English Wiktionary's words beside it, each word's
+  standard pronunciation in Hangul where it differs from the spelling (never a romanization), the Hangul trainer, a
+  course whose start section teaches Hangul, grammar lessons in English and German, ready-made level, Top 500–2000,
+  theme and Hanja decks, Starter mode, three drills and conjugation, and the Reader and browser add-on with whole-word
+  lookup (학교에서 opens 학교). The Korean taught is the standard language of Seoul; the levels are the dictionary's
+  own, not TOPIK levels. The dictionary, its meanings, the levels, the frequency list and the example sentences are
+  remote packs that `make data` and the image fetch; everything else comes with the server. What was written for
+  qinqin was written by an AI model and reviewed by agents acting as native Korean teachers, not yet by a person. German
+  meanings for Korean words are not there yet (a German interface shows the English ones). In detail:
+- **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
+  shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
+  it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
+  native teachers; no person has reviewed it yet (`docs/i18n/ko/`).
+- **Korean search** (#209): in a Korean workspace, the Revised Romanization finds a word (`saram` finds 사람) and so do
+  its initial consonants (`ㅅㄹ` finds 사랑), as in a Korean dictionary; typed answers on cards do not judge spaces
+  (공부 하다 is right for 공부하다), and Hangul pasted as separate letters is read as the syllables it spells.
+- **The Korean word page** (#209): the standard pronunciation in brackets wherever it differs from the spelling
+  (학교 [학꾜], 값 [갑]; not for 나무), on the word page, in the popup, in search and on cards; a Sino-Korean word's Hanja
+  (學校) and a loanword's source form under the headword; the Basic Korean Dictionary's own learner level as a tag (not
+  TOPIK); the dictionary's sample forms folded under Forms, its related words as links, and grammar expressions
+  (-거든요) marked as such.
+- **Korean word forms** (#209): the Reader and the lookup take Korean particles and endings off a word (학교에서는 →
+  학교, 먹었어요 → 먹다, 공부했습니다 → 공부하다), irregular verbs included, and say which endings they took off. A rule
+  table of the bundled `ko-lemma` pack; its labels were reviewed by AI agents acting as Korean teachers.
+- **Korean in the Reader** (#209): a Korean workspace now takes books, texts, pages and epubs, counts their words by
+  dictionary form in the Words tab (학교에서는 counts for 학교, 먹었어요 for 먹다), and has the translation exercises;
+  the browser add-on looks Korean words up the same way. The lookups need the Korean dictionary packs. No Korean news
+  feeds yet.
+- **Korean levels, frequency and more words** (#209): the Korean data builds now include the Basic Korean Dictionary's
+  own learner levels as level decks (Beginner, Intermediate, and Advanced split into its 2,000 most frequent words and
+  the rest; not TOPIK levels), a word frequency list from film and TV subtitles that gives Korean workspaces their Top
+  500, 1,000 and 2,000 decks, and about 11,600 words from English Wiktionary that the dictionary lacks, with their
+  English meanings. They come as remote packs; the frequency ranks are not yet reviewed by teachers.
+- **Korean example sentences** (#209): the Korean data builds now include Tatoeba's Korean sentences with English or
+  German translations, up to five under each dictionary word, shortest first. Each word of a sentence is led back to
+  its dictionary word by the Korean word-form rules (갔어요 under 가다), and a word that could be several dictionary
+  words goes to the most basic one or is not filed. They come as remote packs; the sentences are not yet reviewed by
+  teachers.
+- **Hanja in Korean** (#209): a Korean workspace has a page for each Hanja, with its Hangul reading (음), English
+  meaning and stroke count, and the words written with it (學 lists 학교 and 학생); searching 學 or 學校 finds those
+  words too. The 1,800 education Hanja (교육용 기초 한자) come as a ready-made deck, fewest strokes first. The data is
+  the Unicode Unihan database, bundled as `ko-hanja-chars` and `ko-hanja`. The Korean meaning (훈) and the middle
+  school / high school split are not shown yet: Unihan has neither.
+- **Learning Hangul, further.** The Scripts trainer adds the eleven double final consonants (값 [갑], 닭 [닥]), shows
+  in Build a syllable how a block is said when its final changes ([갑] for 값), practises the sound changes in Read
+  (음악 [으막], 한국말 [한궁말], 학교 [학꾜], 좋다 [조타]) with a short note on each rule, gives every word an English
+  and a German meaning, and gains a Write mode: draw each jamo stroke by stroke, with stroke data drawn for qinqin.
+  Reviewed by AI agents acting as Korean teachers; no person has reviewed it.
+- **On-screen Hangul keys.** Without a Korean keyboard, the keyboard button of an answer field or of search opens the
+  2-set (두벌식) layout; the jamo join into syllable blocks as a Korean input method does (ㅎ ㅏ ㄴ → 한, then ㅏ → 하나),
+  Shift gives the tense consonants and ㅒ ㅖ, and Backspace takes back one jamo.
+- **A Korean course (#209).** The Course page of a Korean workspace has a course from the first letter of Hangul to
+  the intermediate level: a start section "Before the words" (the letters in groups, each opening the Hangul trainer,
+  syllable blocks, final consonants, the main sound changes and first phrases such as 안녕하세요, 감사합니다 and
+  주세요), then 20 beginner and 30 intermediate units, each with a theme, the Korean grammar lessons of its level, the
+  words your server's Korean levels place there and a short reading text (a café, a market, Chuseok, a trip to Jeju)
+  with English and German translations. Korean appears in Hangul only. Reviewed by AI agents acting as native-speaker
+  teachers of Korean (a Seoul teacher and a German teacher of Korean); no person has reviewed it.
+- **Korean grammar, explained in English and in German** (#209): two new grammar packs, `ko-grammar` (English) and
+  `ko-grammar-de` (German), teach the same 100 points of standard Korean in four levels, from the polite 해요체 and the
+  first particles through the honorific, the irregular verbs and connectives to reported speech, each with 4–8 examples
+  that show the pronunciation in Hangul where it differs from the spelling. Written by an AI model and reviewed in two rounds by AI
+  agents acting as Korean teachers; no person has reviewed it.
+- **Ready-made Korean decks** (#209): a Korean workspace gets eight theme decks under Flashcards → Ready-made decks:
+  survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, 57 irregular
+  verbs, particles, loanwords and Konglish, and false friends for English and German speakers, each with a short note
+  in English or German. Every card is the exact dictionary word (사과 the apple, not the apology), and particles and
+  counters now show an English meaning instead of a romanization. The Korean meanings no longer list a sense that is
+  only a romanization, "(no equivalent expression)" or a repeat of an earlier sense, and words with an apostrophe
+  read whole again (어머니 "ma'am", not "ma&apos, am"). Drafted by an AI model, then reviewed by agents
+  acting as native-speaker teachers, not yet by a person. The words and meanings come from the Korean dictionary packs.
+- **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
+  words with pictures, all but one (포크) from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
+  home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and
+  the word in Hangul, with its standard pronunciation in brackets below where the sound differs from the spelling
+  (학교 [학꾜]), then the word with the picture as a hint, then the normal card; never romanisation. Homographs are
+  told apart (사과 is the apple, 차 the tea). The words, English and German glosses and pictures were reviewed by
+  agents acting as native Korean teachers (and a German reviewer), not yet by a person. The pictures come with the
+  images packs, which now also map these Korean words. The words come from the Korean dictionary packs (`ko-words`,
+  `krdict-en`).
+- **Topics for Korean words (#209).** The 11,613 beginner and intermediate words of the Basic Korean Dictionary now
+  have topics (food, family, transport …), so a Korean course can fill its units by theme; homographs are told apart
+  (사과 the apple is food, the apology greetings). Most topics come from the dictionary's own semantic categories through
+  a table written for qinqin, the rest were suggested by an agent; they are **suggested labels, checked in samples by agents acting as
+  Korean teachers, not yet by a person**. They keep the dictionary's licence, CC BY-SA 2.0 KR, and are credited apart on the Sources page.
+- **Korean drills (#209).** Practice in a Korean workspace now has three drills that need no cards: **Particles**
+  (이/가, 은/는 or 을/를 after a noun in a short sentence), **Polite forms** (the polite present and past of common
+  verbs and adjectives, the ㅂ, ㄷ, ㅅ, 르, ㅎ and 으 irregulars included) and **Korean numbers** (native or
+  Sino-Korean before a counter: 세 개, 삼 층, 유월). Their sentences, verbs and counters were written for qinqin and
+  reviewed by agents acting as native-speaker teachers, not yet by a person.
 - **Conjugation trainer for Korean.** Practice → Conjugation in a Korean workspace drills the verbs and adjectives you
   study (the 68 the polite-form drill knows and every word in -하다): type the polite (해요체) or formal (합니다체)
   present or past, or, switched on in Settings, the connecting forms -고 and -아서/-어서 (먹고, 먹어서). Letters typed
   one by one count as the syllables they spell.
+- **Longer graded stories in chapters.** Beside the short texts, the graded readers now have stories in five
+  chapters: in Chinese a trip to Xi'an (HSK 2), Spring Festival at grandma's (HSK 3) and a teahouse by West Lake
+  (HSK 4); in Japanese a first trip to Kyoto (N5), Obon in the hometown (N4) and a spring job at a ryokan in Hokkaido
+  (N3); in German a night train to Vienna (A2), the Cologne carnival (B1) and a new start in Leipzig (B1). Each chapter
+  is checked against the level on its own and explains its few harder words; a story opens in the Reader with one
+  chapter after another. Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now
   have fifteen short texts in each of these languages, five at each of A1, A2 and B1 (Korean: ten, at the Beginner and
   Intermediate levels): stories, dialogues and simple texts about everyday life
@@ -53,46 +156,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   AI agents acting as English-speaking teachers of German, not yet by a person; their review also fixed a few German
   exercises in the Croatian lessons. German example sentences now come with English translations for learners with
   English meanings (`de-sentences-tatoeba-en`, from Tatoeba); the Croatian ones come only with Croatian meanings.
-- **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
-  words with pictures, all but one (포크) from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
-  home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and
-  the word in Hangul, with its standard pronunciation in brackets below where the sound differs from the spelling
-  (학교 [학꾜]), then the word with the picture as a hint, then the normal card; never romanisation. Homographs are
-  told apart (사과 is the apple, 차 the tea). The words, English and German glosses and pictures were reviewed by
-  agents acting as native Korean teachers (and a German reviewer), not yet by a person. The pictures come with the
-  images packs, which now also map these Korean words. The words come from the Korean dictionary packs (`ko-words`,
-  `krdict-en`), which arrive as remote packs with this release's data.
 - **The interface in Lithuanian.** qinqin now speaks lietuvių kalba: the web app, the server's mails, the Android
   widget and shortcuts, and the Android first-run screen. A browser or phone set to Lithuanian gets it by default;
   anyone can choose it in Settings → Account (Interface language) or per workspace. Lithuanian is also an explanation
   language for the journal's AI. Translated and reviewed by AI agents acting as Lithuanian localisers and teachers; no
   person has reviewed it yet (`docs/i18n/lt/`).
-- **Topics for Korean words (#209).** The 11,613 beginner and intermediate words of the Basic Korean Dictionary now
-  have topics (food, family, transport …), so a Korean course can fill its units by theme; homographs are told apart
-  (사과 the apple is food, the apology greetings). Most topics come from the dictionary's own semantic categories through
-  a table written for qinqin, the rest were suggested by an agent; they are **suggested labels, checked in samples by agents acting as
-  Korean teachers, not yet by a person**. They keep the dictionary's licence, CC BY-SA 2.0 KR, and are credited apart on the Sources page.
-- **Korean drills (#209).** Practice in a Korean workspace now has three drills that need no cards: **Particles**
-  (이/가, 은/는 or 을/를 after a noun in a short sentence), **Polite forms** (the polite present and past of common
-  verbs and adjectives, the ㅂ, ㄷ, ㅅ, 르, ㅎ and 으 irregulars included) and **Korean numbers** (native or
-  Sino-Korean before a counter: 세 개, 삼 층, 유월). Their sentences, verbs and counters were written for qinqin and
-  reviewed by agents acting as native-speaker teachers, not yet by a person.
-- **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
-  shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
-  it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
-  native teachers; no person has reviewed it yet (`docs/i18n/ko/`).
-- **Korean search** (#209): in a Korean workspace, the Revised Romanization finds a word (`saram` finds 사람) and so do
-  its initial consonants (`ㅅㄹ` finds 사랑), as in a Korean dictionary; typed answers on cards do not judge spaces
-  (공부 하다 is right for 공부하다), and Hangul pasted as separate letters is read as the syllables it spells. The Korean
-  dictionary data follows.
-- **Korean word forms** (#209): the Reader and the lookup take Korean particles and endings off a word (학교에서는 →
-  학교, 먹었어요 → 먹다, 공부했습니다 → 공부하다), irregular verbs included, and say which endings they took off. A rule
-  table of the bundled `ko-lemma` pack; its labels were reviewed by AI agents acting as Korean teachers.
-- **The Korean word page** (#209): the standard pronunciation in brackets wherever it differs from the spelling
-  (학교 [학꾜], 값 [갑]; not for 나무), on the word page, in the popup, in search and on cards; a Sino-Korean word's Hanja
-  (學校) and a loanword's source form under the headword; the Basic Korean Dictionary's own learner level as a tag (not
-  TOPIK); the dictionary's sample forms folded under Forms, its related words as links, and grammar expressions
-  (-거든요) marked as such.
 - **Lithuanian, first step** (#206): the language itself. A Lithuanian word's accented spelling (vaĩkas, rankà) is
   drawn in the word, search and typed answers ignore the accents, and search finds a word typed without the Lithuanian
   letters (zmogus finds žmogus). Lithuania's flag marks Lithuanian workspaces. The dictionaries follow.
@@ -121,35 +189,6 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   año is wrong). Spanish text is marked as the Spanish of Spain (`es-ES`), the variety the coming Spanish course
   teaches, so a voice from Spain reads it when the device has one; Settings → Audio says when only a Latin American
   voice is there. Project Gutenberg's Spanish books show up in the Reader's sources.
-- **A Korean course (#209).** The Course page of a Korean workspace has a course from the first letter of Hangul to
-  the intermediate level: a start section "Before the words" (the letters in groups, each opening the Hangul trainer,
-  syllable blocks, final consonants, the main sound changes and first phrases such as 안녕하세요, 감사합니다 and
-  주세요), then 20 beginner and 30 intermediate units, each with a theme, the Korean grammar lessons of its level, the
-  words your server's Korean levels place there and a short reading text (a café, a market, Chuseok, a trip to Jeju)
-  with English and German translations. Korean appears in Hangul only. Reviewed by AI agents acting as native-speaker
-  teachers of Korean (a Seoul teacher and a German teacher of Korean); no person has reviewed it.
-- **Learning Hangul, further.** The Scripts trainer adds the eleven double final consonants (값 [갑], 닭 [닥]), shows
-  in Build a syllable how a block is said when its final changes ([갑] for 값), practises the sound changes in Read
-  (음악 [으막], 한국말 [한궁말], 학교 [학꾜], 좋다 [조타]) with a short note on each rule, gives every word an English
-  and a German meaning, and gains a Write mode: draw each jamo stroke by stroke, with stroke data drawn for qinqin.
-  Reviewed by AI agents acting as Korean teachers; no person has reviewed it.
-- **On-screen Hangul keys.** Without a Korean keyboard, the keyboard button of an answer field or of search opens the
-  2-set (두벌식) layout; the jamo join into syllable blocks as a Korean input method does (ㅎ ㅏ ㄴ → 한, then ㅏ → 하나),
-  Shift gives the tense consonants and ㅒ ㅖ, and Backspace takes back one jamo.
-- **Korean in the Reader** (#209): a Korean workspace now takes books, texts, pages and epubs, counts their words by
-  dictionary form in the Words tab (학교에서는 counts for 학교, 먹었어요 for 먹다), and has the translation exercises;
-  the browser add-on looks Korean words up the same way. The lookups need the Korean dictionary packs. No Korean news
-  feeds yet.
-- **Korean grammar, explained in English and in German** (#209): two new grammar packs, `ko-grammar` (English) and
-  `ko-grammar-de` (German), teach the same 100 points of standard Korean in four levels, from the polite 해요체 and the
-  first particles through the honorific, the irregular verbs and connectives to reported speech, each with 4–8 examples
-  that show the pronunciation in Hangul where it differs from the spelling. Written by an AI model and reviewed in two rounds by AI
-  agents acting as Korean teachers; no person has reviewed it.
-- **Korean levels, frequency and more words** (#209): the Korean data builds now include the Basic Korean Dictionary's
-  own learner levels as level decks (Beginner, Intermediate, and Advanced split into its 2,000 most frequent words and
-  the rest; not TOPIK levels), a word frequency list from film and TV subtitles that gives Korean workspaces their Top
-  500, 1,000 and 2,000 decks, and about 11,600 words from English Wiktionary that the dictionary lacks, with their
-  English meanings. They arrive as remote packs once uploaded; the frequency ranks are not yet reviewed by teachers.
 - **Spanish grammar lessons (#207).** The Grammar page has 102 lessons for the Spanish of Spain, explained in English
   (`es-grammar`) and in German (`es-grammar-de`): 11 on sounds and spelling with IPA, then 33 at ≈ A1, 30 at ≈ A2 and
   28 at ≈ B1, each with example sentences, gap and word-order exercises. Latin American forms are named as such, never
@@ -227,14 +266,6 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words
   that differ from Indonesian, words from English, and counting words, each with a short note in English or Malay.
   Chosen for qinqin and reviewed by an agent acting as a teacher of Malaysian Malay.
-- **Ready-made Korean decks** (#209): a Korean workspace gets eight theme decks under Flashcards → Ready-made decks:
-  survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, 57 irregular
-  verbs, particles, loanwords and Konglish, and false friends for English and German speakers, each with a short note
-  in English or German. Every card is the exact dictionary word (사과 the apple, not the apology), and particles and
-  counters now show an English meaning instead of a romanization. The Korean meanings no longer list a sense that is
-  only a romanization, "(no equivalent expression)" or a repeat of an earlier sense, and words with an apostrophe
-  read whole again (어머니 "ma'am", not "ma&apos, am"). Drafted by an AI model, then reviewed by agents
-  acting as native-speaker teachers, not yet by a person. The words and meanings come from the Korean dictionary packs.
 - **Malay grammar lessons.** A Malay workspace gets 82 grammar lessons explained in English: six on sounds and
   spelling (with IPA), then ≈ A1 to B1, from word order, pronouns and the meN- and ber- verbs to the passive, -kan and
   -i, and formal writing, each with fill-the-gap and word-order practice. The Malay of Malaysia is taught; Indonesian
@@ -248,16 +279,6 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   default (Indonesian keeps English); anyone can choose it in Settings → Account (Interface language) or per
   workspace. Malay is also an explanation language for the journal's AI. Translated and reviewed by AI agents acting as
   Malaysian localisers and teachers; no person has reviewed it yet (`docs/i18n/ms/`).
-- **Korean example sentences** (#209): the Korean data builds now include Tatoeba's Korean sentences with English or
-  German translations, up to five under each dictionary word, shortest first. Each word of a sentence is led back to
-  its dictionary word by the Korean word-form rules (갔어요 under 가다), and a word that could be several dictionary
-  words goes to the most basic one or is not filed. They arrive as remote packs once uploaded; the sentences are not
-  yet reviewed by teachers.
-- **Hanja in Korean** (#209): a Korean workspace has a page for each Hanja, with its Hangul reading (음), English
-  meaning and stroke count, and the words written with it (學 lists 학교 and 학생); searching 學 or 學校 finds those
-  words too. The 1,800 education Hanja (교육용 기초 한자) come as a ready-made deck, fewest strokes first. The data is
-  the Unicode Unihan database, bundled as `ko-hanja-chars` and `ko-hanja`. The Korean meaning (훈) and the middle
-  school / high school split are not shown yet: Unihan has neither.
 - **The lotus opens with your day** (#107): the owner's drawings replace the stand-in lotus. Today's lotus on the home
   page and in This week goes from a lone pad through a small closed flower, a bud and an opening flower to full bloom as
   you reach your daily goal (without a goal, as you study), and rests as a moon on a vacation day. The month calendar

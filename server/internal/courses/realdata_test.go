@@ -27,7 +27,7 @@ import (
 var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course", "lt-course", "ko-course"}
 
 // specialCourses are the bundled specialised courses: their words are their own, each must be in the dictionary.
-var specialCourses = []string{"ja-keigo"}
+var specialCourses = []string{"ja-keigo", "ja-travel", "zh-travel", "es-travel", "de-travel", "ko-travel", "pt-travel", "ru-travel", "lt-travel", "ms-travel"}
 
 // maxNewWords is how many words a unit's reading text may have that the learner has not reached by then: words the
 // segmenter finds whose entry is not among the words of this unit and the units before it (plan #223, ruling 12).
@@ -383,7 +383,7 @@ func tableForms(ctx context.Context, t *testing.T, lx lexicon.Store, id int64) [
 
 // TestSpecialCoursesRealFill fills the bundled specialised courses from a seeded database (QINQIN_COURSE_DB, as
 // TestBundledCoursesRealFill): every word a unit lists is in the dictionary, no unit lists a word another took first,
-// and every grammar point is installed. The texts are logged with their unmet words for review, not judged: a
+// and every grammar point is installed (a course whose language the database lacks is skipped). The texts are logged with their unmet words for review, not judged: a
 // specialised course is taken after the base course, whose words it does not list.
 func TestSpecialCoursesRealFill(t *testing.T) {
 	path := os.Getenv("QINQIN_COURSE_DB")
@@ -395,6 +395,7 @@ func TestSpecialCoursesRealFill(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer db.Close()
+	lang.Register(lang.Zh{})
 	lang.Register(lang.Ja{})
 	root := os.Getenv("QINQIN_COURSE_PACKS")
 	if root == "" {
@@ -411,11 +412,21 @@ func TestSpecialCoursesRealFill(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
+			var n int
+			if err := db.QueryRowContext(ctx, "SELECT count(*) FROM entries WHERE language = ?", c.Language).Scan(&n); err != nil {
+				t.Fatal(err)
+			}
+			if n == 0 {
+				t.Skipf("the database has no %s dictionary", c.Language)
+			}
 			g, err := gather(ctx, db, Pack{}, c)
 			if err != nil {
 				t.Fatal(err)
 			}
 			f := Fill(c, g.in)
+			if os.Getenv("QINQIN_COURSE_GLOSSES") != "" {
+				logGlosses(t, ctx, db, c, g.in.Listed)
+			}
 			t.Logf("%s: %d listed, %d placed, %d unplaced", id, f.Counts.Candidates, f.Counts.Placed, f.Counts.Unplaced)
 			for _, u := range f.Unplaced {
 				t.Errorf("not in the dictionary: %s %s", u.Form, u.Reading)
@@ -438,5 +449,37 @@ func TestSpecialCoursesRealFill(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// logGlosses logs each listed word with the first English gloss of the entry it resolved to (QINQIN_COURSE_GLOSSES),
+// so a reviewer can see that a spelling with several entries (Korean 약: medicine or anger) became the word meant.
+func logGlosses(t *testing.T, ctx context.Context, db *sql.DB, c *Course, listed map[string]ListWord) {
+	t.Helper()
+	ids := []int64{}
+	for _, w := range listed {
+		ids = append(ids, w.EntryID)
+	}
+	es, err := entries(ctx, lexicon.Store{DB: db}, ids)
+	if err != nil {
+		t.Fatal(err)
+	}
+	gloss := map[int64]string{}
+	for _, e := range es {
+		for _, s := range e.Senses {
+			if len(s.Glosses) > 0 && (s.GlossLanguage == "" || s.GlossLanguage == "en") {
+				gloss[e.ID] = strings.Join(s.Glosses, "; ")
+				break
+			}
+		}
+	}
+	for _, s := range c.Sections {
+		for _, u := range s.Units {
+			for _, w := range u.Words {
+				if lw, ok := listed[w]; ok {
+					t.Logf("gloss %s\t%s\t%s", u.ID, w, gloss[lw.EntryID])
+				}
+			}
+		}
 	}
 }
