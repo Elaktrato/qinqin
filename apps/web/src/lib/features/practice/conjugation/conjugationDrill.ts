@@ -4,6 +4,7 @@
 // Russian and Lithuanian: the family is a tense of the entry's conjugation table (./tables.ts, conjugation/tables.json).
 // Korean: a speech level or the connecting forms, conjugated by rule (./korean.ts).
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { loadEntryBases } from '#lib/api/entryBases.ts';
 import { t } from '#lib/i18n/index.ts';
 import { enabledFamilies, isConjugationFamily, tableLanguage } from '#lib/exercises/conjugationSettings.ts';
@@ -66,7 +67,7 @@ async function koreanItems({ session, workspace, history }: DrillContext): Promi
 	return tableItems(ids, words, families, history.drillAnswers ?? []);
 }
 
-const korean = (language: string) => language.trim().toLowerCase().split(/[-_]/)[0] === 'ko';
+const korean = (language: string) => primaryLanguage(language) === 'ko';
 
 export const conjugationDrill: DrillDef = {
 	id: CONJUGATION_DRILL,

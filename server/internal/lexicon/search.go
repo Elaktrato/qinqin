@@ -476,8 +476,16 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 // (IndexGlosses), so the tier reads only senses holding the text instead
 // of every entry of the language. The index finds the senses holding every
 // trigram of the JSON-escaped text (trigramQuery), more than hold the text
-// itself, and the two checks above still decide each match. A shorter text
-// has no trigram to look up and scans as before.
+// itself, and the two checks above still decide each match.
+//
+// A shorter text has no trigram to look up. When it is all caseless letters
+// (Han, kana, Hangul: 好, 中国, 사람), every place it occurs in the stored
+// array begins a trigram, since the closing `"]` always follows, and the
+// index folds none of its letters: the candidates are the senses holding any
+// trigram of the index's vocabulary (sense_glosses_vocab) that begins with
+// it, a few hundred at most. Any other short text (a, de, 1) scans the
+// language's entries best ranked first (idx_entries_rank lets the scan stop
+// at glossScan senses instead of sorting every match).
 func glossTier(filter string, with func(...any) []any, text, local string) searchTier {
 	encoded, _ := json.Marshal(text) // a string always marshals
 	column := string(encoded[1 : len(encoded)-1])
@@ -486,6 +494,22 @@ func glossTier(filter string, with func(...any) []any, text, local string) searc
 	const match = `
 			WHERE s.glosses LIKE ? ESCAPE '\'
 			  AND EXISTS (SELECT 1 FROM json_each(s.glosses) g WHERE g.value LIKE ? ESCAPE '\')`
+	if utf8.RuneCountInString(column) < trigram && caselessLetters(column) {
+		lo, hi := prefixRange(column)
+		return searchTier{
+			query: `SELECT e.id, s.tags, s.glosses FROM (
+				SELECT rowid AS id FROM sense_glosses_fts WHERE sense_glosses_fts MATCH (
+					SELECT coalesce(group_concat('"' || replace(term, '"', '""') || '"', ' OR '), '""')
+					FROM sense_glosses_vocab WHERE term >= ? AND term < ?)
+				UNION ALL SELECT id FROM sense_glosses_pending) x
+			CROSS JOIN senses s ON s.id = x.id AND s.deleted_at IS NULL
+			JOIN entries e ON e.id = s.entry_id
+			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + match + filter +
+				rankOrder + `, s.id`,
+			args:    with(lo, hi, inColumn, inGloss),
+			meaning: text,
+		}
+	}
 	if utf8.RuneCountInString(column) < trigram {
 		return searchTier{
 			query: `SELECT e.id, s.tags, s.glosses FROM entries e
@@ -508,6 +532,19 @@ func glossTier(filter string, with func(...any) []any, text, local string) searc
 		args:    with(trigramQuery(column), inColumn, inGloss),
 		meaning: text,
 	}
+}
+
+// caselessLetters reports whether s is all letters that have no other case
+// (Han, kana, Hangul), the short texts glossTier finds through the index's
+// vocabulary: the index folds case, so a cased letter's trigrams may be
+// stored in another case than the query's.
+func caselessLetters(s string) bool {
+	for _, r := range s {
+		if !unicode.IsLetter(r) || unicode.SimpleFold(r) != r {
+			return false
+		}
+	}
+	return s != ""
 }
 
 // trigramQuery is the FTS5 query that finds the glosses holding a set of

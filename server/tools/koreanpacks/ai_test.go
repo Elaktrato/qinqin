@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"qinqin/internal/dict"
+	"qinqin/tools/internal/packkit"
 )
 
 const sampleAnswers = "testdata/ai/ai-glosses-de.jsonl"
@@ -60,13 +61,13 @@ func TestAIPackGolden(t *testing.T) {
 	}
 }
 
-func readManifest(t *testing.T, dir string) manifest {
+func readManifest(t *testing.T, dir string) packkit.Manifest {
 	t.Helper()
 	b, err := os.ReadFile(filepath.Join(dir, "manifest.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	var m manifest
+	var m packkit.Manifest
 	if err := json.Unmarshal(b, &m); err != nil {
 		t.Fatal(err)
 	}

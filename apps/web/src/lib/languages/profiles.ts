@@ -6,6 +6,7 @@
 // kana, deinflection) stays language code. The Go table is
 // server/internal/lang/profile.go; both are pinned to the fixture.
 
+import { primaryLanguage } from './primary';
 import type { StudyCardKind } from '#lib/studycore/types.ts';
 
 export type Script = 'han' | 'latin' | 'other';
@@ -479,6 +480,30 @@ export const PROFILES: readonly LanguageProfile[] = [
 		separableParticles: []
 	},
 	{
+		code: 'en',
+		script: 'latin',
+		readings: [],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: [],
+		folding: ['diacritics'],
+		genderAid: '',
+		wordCounts: true,
+		translation: false,
+		compounds: false,
+		grammarDrills: [],
+		clitics: {},
+		ipa: true,
+		hanja: false,
+		separableParticles: []
+	},
+	{
 		code: '*',
 		script: 'other',
 		readings: [],
@@ -508,7 +533,7 @@ const FALLBACK = PROFILES[PROFILES.length - 1];
 
 /** profileOf resolves a language code by its primary subtag (`zh-TW` → zh); any other code gets the fallback. */
 export function profileOf(code: string): LanguageProfile {
-	const primary = code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
+	const primary = primaryLanguage(code);
 	return PROFILES.find((p) => p.code === primary && p.code !== '*') ?? FALLBACK;
 }
 

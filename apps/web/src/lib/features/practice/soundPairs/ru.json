@@ -1,0 +1,38 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Sound pairs of the Russian listening drill: the contrasts and their word sets, chosen and written for qinqin and reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "ru",
+	"contrasts": [
+		{
+			"id": "y-i",
+			"name": "ы · и",
+			"sets": [
+				["был", "бил"],
+				["мыл", "мил"],
+				["быть", "бить"],
+				["выть", "вить"],
+				["мышка", "мишка"],
+				["пыл", "пил"],
+				["мыло", "мило"]
+			]
+		},
+		{
+			"id": "hard-soft",
+			"name": "твёрдый · мягкий",
+			"sets": [
+				["брат", "брать"],
+				["угол", "уголь"],
+				["вес", "весь"],
+				["полка", "полька"],
+				["лук", "люк"],
+				["стал", "сталь"],
+				["дал", "даль"],
+				["ел", "ель"],
+				["рад", "ряд"],
+				["нос", "нёс"]
+			]
+		}
+	]
+}

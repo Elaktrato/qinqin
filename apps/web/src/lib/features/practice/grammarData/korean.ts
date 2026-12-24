@@ -7,6 +7,7 @@
 // the counters of the number drill with the system they take (native 한 개, Sino-Korean 삼 층) and the numbers asked.
 // Written for the project (CC BY-SA 4.0), REVIEW-ko.md. A file with a problem is never used: the drills then have no items.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { hasBatchim, isHangulSyllable } from '#lib/languages/hangul.ts';
 import { politeForm, VERB_CLASSES, type VerbClass } from '../politeForms/conjugate';
 
@@ -157,7 +158,7 @@ export function parseKoreanDrillData(raw: unknown): KoreanDrillData | null {
 
 /** loadKoreanDrillData: the Korean drills' data for a workspace language (its primary subtag ko), or null. */
 export async function loadKoreanDrillData(language: string): Promise<KoreanDrillData | null> {
-	const primary = language.trim().toLowerCase().split(/[-_]/)[0];
+	const primary = primaryLanguage(language);
 	if (primary !== 'ko') return null;
 	return parseKoreanDrillData((await import('./ko.json')).default);
 }

@@ -3,6 +3,7 @@
 // per-glyph mastery becomes one state per cell. A cell shares its score
 // with its variant forms (a card written 愛 lights 爱), taking the maximum.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { CharRow, Scheme } from '#lib/api/types.ts';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { MASTERY_THRESHOLD, type CharMastery } from './mastery';
@@ -83,10 +84,6 @@ const SAMPLE_PACK_IDS = new Set(['hsk-mini', 'jlpt-mini']);
  */
 export const HIDDEN_GROUPING_PACK_IDS: ReadonlySet<string> = new Set(['joyo-grades']);
 
-function primarySubtag(code: string): string {
-	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
-
 /**
  * isSampleScheme recognises the bundled samples by pack id. Only a scheme
  * without a pack id falls back to the name (`hsk-mini`, "HSK mini
@@ -115,11 +112,11 @@ function isHiddenScheme(scheme: Scheme): boolean {
  * Languages not written with Han characters have none.
  */
 export function groupOptions(language: string, schemes: readonly Scheme[]): GroupOption[] {
-	const lang = primarySubtag(language);
+	const lang = primaryLanguage(language);
 	const builtIn = lang === 'ja' ? JA_OPTIONS : lang === 'zh' ? ZH_OPTIONS : null;
 	if (builtIn === null) return [];
 	const shown = schemes.filter(
-		(scheme) => primarySubtag(scheme.language) === lang && !isSampleScheme(scheme) && !isHiddenScheme(scheme)
+		(scheme) => primaryLanguage(scheme.language) === lang && !isSampleScheme(scheme) && !isHiddenScheme(scheme)
 	);
 	const named = new Map<string, number>();
 	for (const scheme of shown) named.set(scheme.name, (named.get(scheme.name) ?? 0) + 1);

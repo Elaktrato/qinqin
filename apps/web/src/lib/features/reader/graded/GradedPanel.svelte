@@ -11,7 +11,7 @@
 	import { apiErrorMessage } from '../errors';
 	import { bookHref } from '../route';
 	import { savedChapter } from '../position';
-	import { KIND_KEYS, lengthKey, levelChoices, textsAt } from './catalogue';
+	import { KIND_KEYS, lengthKey, levelChoices, textsAt, withWordOf } from './catalogue';
 
 	let {
 		language,
@@ -109,9 +109,9 @@
 						<span class="meta">
 							{t(KIND_KEYS[text.kind])} · {t(lengthKey(text.language), {
 								count: text.length
-							})}{#if text.chapters > 1}
-								· {t('reader.graded.chapters', { count: text.chapters })}{/if}{#if !text.humanReviewed}
-								· {t('reader.graded.reviewedByAgents')}{/if}
+							})}{#if text.chapters > 1}{' · '}{t('reader.graded.chapters', {
+									count: text.chapters
+								})}{/if}{#if !text.humanReviewed}{' · '}{t('reader.graded.reviewedByAgents')}{/if}
 						</span>
 						{#if text.glosses.length > 0}
 							<details>
@@ -119,12 +119,16 @@
 								<ul class="glosses">
 									{#each text.glosses as gloss (gloss.word)}
 										{@const reading = roman.text(gloss.reading, text.language)}
+										{@const withArticle = withWordOf(reading, gloss.word)}
 										<li>
 											<span lang={text.language}>
-												{gloss.word}
-											</span>{#if reading && reading !== gloss.word}
-												<span class="reading" lang={text.language}> {reading}</span>{/if}
-											<span class="meaning"> — {gloss.meaning}</span>
+												{withArticle ? reading : gloss.word}
+											</span>{#if reading && !withArticle && reading !== gloss.word}{' '}<span
+													class="reading"
+													lang={text.language}
+												>
+													{reading}
+												</span>{/if}{' — '}<span class="meaning">{gloss.meaning}</span>
 										</li>
 									{/each}
 								</ul>

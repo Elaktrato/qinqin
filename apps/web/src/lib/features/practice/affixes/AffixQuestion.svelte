@@ -5,6 +5,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
 	import { ChoiceGrid } from '#lib/ui/index.ts';
+	import { itemChoice } from '../choice.svelte';
 	import type { DrillQuestionProps } from '../types';
 	import { isRight, type AffixItemData } from './items';
 
@@ -14,16 +15,10 @@
 	const lang = studyLang('ms');
 	// The meaning and the sentence's translation are written in English.
 	const english = glossLang('en');
-	let chosen = $state<{ key: string; choice: string } | null>(null);
-	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
-
-	function pick(choice: string): void {
-		if (answered || picked !== null) return;
-		chosen = { key: item.key, choice };
-		onAnswer({ mode: 'choose', grade: isRight(data, choice) ? 3 : 1, extra: { given: choice } });
-	}
-
-	const done = $derived(answered || picked !== null);
+	const answer = itemChoice(
+		() => ({ item, answered, onAnswer }),
+		(c) => isRight(data, c)
+	);
 	const choices = $derived(data.choices.map((value) => ({ value })));
 	const right = $derived(data.choices.filter((c) => isRight(data, c)));
 </script>
@@ -32,24 +27,24 @@
 	<p class="prompt" {lang}>{data.root}</p>
 	<p class="gloss" lang={english}>{data.gloss}</p>
 	<p class="frame" {lang} data-testid="affix-frame">
-		{data.frame.before}{#if done}<strong>{data.answer}</strong>{:else}<span
+		{data.frame.before}{#if answer.done}<strong>{data.answer}</strong>{:else}<span
 				class="gap"
 				aria-label={t('practice.affixes.gap')}
 			>
 				___
 			</span>{/if}{data.frame.after}
 	</p>
-	{#if done}<p class="english" lang={english} data-testid="affix-english">{data.english}</p>{/if}
+	{#if answer.done}<p class="english" lang={english} data-testid="affix-english">{data.english}</p>{/if}
 </div>
 <ChoiceGrid
 	label={t('practice.affixes.choicesLabel')}
 	{choices}
-	answered={done}
+	answered={answer.done}
 	{right}
-	{picked}
+	picked={answer.picked}
 	big
 	{lang}
-	onpick={pick}
+	onpick={answer.pick}
 />
 
 <style>

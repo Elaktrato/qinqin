@@ -33,6 +33,7 @@ import (
 	"unicode/utf8"
 
 	lemmarules "qinqin/internal/lemma"
+	"qinqin/tools/internal/packkit"
 )
 
 const (
@@ -546,8 +547,8 @@ func rowsCSV(rows []freqRow) ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
-func frequencyManifest(version string, pin listPin) manifest {
-	return manifest{
+func frequencyManifest(version string, pin listPin) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idFrequency, Name: "Korean word frequency (subtitles)", Version: version, Type: "frequency",
 		Language: "ko", License: "CC BY-SA 4.0", Format: "freq-csv",
 		Attribution: "FrequencyWords by Hermit Dave (" + freqURL + ", commit " + short(pin.Commit) + "), from the OpenSubtitles 2018 corpus (opus.nlpl.eu); " +
@@ -626,7 +627,7 @@ func frequency(c freqConfig, out io.Writer) error {
 	m := frequencyManifest(c.version, pin)
 	inputs := fmt.Sprintf("Input: %s at commit %s, %s (%d bytes, SHA-256 %s; server/tools/koreanpacks/frequency-pin.json), ko-words and ko-lemma",
 		pin.Repository, pin.Commit, pin.Path, pin.Bytes, pin.SHA256)
-	if err := writePack(filepath.Join(c.out, idFrequency), m, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idFrequency), m, map[string][]byte{
 		"freq.csv":       data,
 		"LICENSE":        []byte(bySA4Licence("the frequency list in this directory (freq.csv), from Hermit Dave's FrequencyWords (" + freqURL + ").")),
 		"ATTRIBUTION.md": []byte(attribution(m, inputs, fmt.Sprintf("%d words ranked; words kept out by server/tools/koreanpacks/frequency-stoplist.tsv: %d", st.rows, len(st.stopped)))),

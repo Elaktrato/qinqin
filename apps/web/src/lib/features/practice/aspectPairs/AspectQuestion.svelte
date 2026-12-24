@@ -7,6 +7,7 @@
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { stripStress } from '#lib/languages/stress.ts';
 	import { ChoiceGrid } from '#lib/ui/index.ts';
+	import { itemChoice } from '../choice.svelte';
 	import type { DrillQuestionProps } from '../types';
 	import { isRight, type AspectItemData } from './items';
 
@@ -14,16 +15,10 @@
 
 	const data = $derived(item.data as AspectItemData);
 	const lang = studyLang('ru');
-	let chosen = $state<{ key: string; choice: string } | null>(null);
-	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
-
-	function pick(choice: string): void {
-		if (answered || picked !== null) return;
-		chosen = { key: item.key, choice };
-		onAnswer({ mode: 'choose', grade: isRight(data, choice) ? 3 : 1, extra: { given: choice } });
-	}
-
-	const done = $derived(answered || picked !== null);
+	const answer = itemChoice(
+		() => ({ item, answered, onAnswer }),
+		(c) => isRight(data, c)
+	);
 	const choices = $derived(data.choices.map((value) => ({ value, label: stripStress(value) })));
 </script>
 
@@ -39,12 +34,12 @@
 <ChoiceGrid
 	label={t('practice.aspectPairs.choicesLabel')}
 	{choices}
-	answered={done}
+	answered={answer.done}
 	right={data.answer}
-	{picked}
+	picked={answer.picked}
 	big
 	{lang}
-	onpick={pick}
+	onpick={answer.pick}
 >
 	{#snippet text(choice)}<StressedText text={choice.label ?? ''} stressed={choice.value} />{/snippet}
 </ChoiceGrid>

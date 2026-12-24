@@ -2,6 +2,7 @@
 // stroke data in a language (contract 69, docs/contracts/handwriting/README.md). Decoded and normalised once per
 // language and kept for the session; concurrent callers share one request; errors are not kept. The browser
 // revalidates by ETag.
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { api } from './client';
 import type { StrokeShapesCache } from '../context/caches';
 import { buildCandidates, type Candidates } from '#lib/handwriting/recognise.ts';
@@ -33,7 +34,7 @@ export function decodeStrokeShapes(body: Partial<StrokeShapesBody> | null): Stro
 
 /** fetchStrokeShapes loads the candidates of a language's primary subtag (`zh-TW` asks for `zh`); it needs a session. */
 export function fetchStrokeShapes(cache: StrokeShapesCache, code: string): Promise<StrokeShapes> {
-	const language = code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
+	const language = primaryLanguage(code);
 	const params = new URLSearchParams({ language });
 	return cache.load(language, () =>
 		api<Partial<StrokeShapesBody> | null>(`/api/stroke-shapes?${params}`).then((body) => {

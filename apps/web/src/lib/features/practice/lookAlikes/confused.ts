@@ -2,6 +2,7 @@
 // Han members of its sets in the workspace's script. Kana and kana look-alikes are left to the drill (a kana word's
 // page would list them on every word).
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { loadSetsFile } from './data';
 import { chineseScript, isKana, type SetsFile } from './sets';
 
@@ -12,7 +13,7 @@ export interface Confusion {
 
 /** confusedWith: the look-alikes of the characters of `written` in a workspace of `language`. */
 export function confusedWith(file: SetsFile, written: string, language: string): Confusion[] {
-	if (language.trim().toLowerCase().split(/[-_]/)[0] !== file.language) return [];
+	if (primaryLanguage(language) !== file.language) return [];
 	const script = chineseScript(language);
 	const sets = file.sets.filter((s) => file.language !== 'zh' || s.script === undefined || s.script === script);
 	const out: Confusion[] = [];
@@ -35,8 +36,7 @@ export function confusedWith(file: SetsFile, written: string, language: string):
  * language (zh-Hant reads traditional), else the entry's.
  */
 export function confusionLanguage(entryLanguage: string, workspaceLanguage: string | undefined): string {
-	const primary = (l: string) => l.trim().toLowerCase().split(/[-_]/)[0];
-	return workspaceLanguage !== undefined && primary(workspaceLanguage) === primary(entryLanguage)
+	return workspaceLanguage !== undefined && primaryLanguage(workspaceLanguage) === primaryLanguage(entryLanguage)
 		? workspaceLanguage
 		: entryLanguage;
 }

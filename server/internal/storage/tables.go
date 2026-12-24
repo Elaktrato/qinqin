@@ -68,7 +68,9 @@ var packTables = []packTable{
 var lexiconTables = []string{"entries", "forms", "readings", "entry_links",
 	// #588: the gloss search index of senses, its FTS5 shadow tables and queue
 	"sense_glosses_fts", "sense_glosses_fts_data", "sense_glosses_fts_idx", "sense_glosses_fts_docsize",
-	"sense_glosses_fts_config", "sense_glosses_pending"}
+	"sense_glosses_fts_config", "sense_glosses_pending",
+	// the index's term list (a view of sense_glosses_fts; it stores nothing)
+	"sense_glosses_vocab"}
 
 // serverTables belong to the server: settings, the audit log, the package
 // registry, the schema's bookkeeping and the tables of no one user.

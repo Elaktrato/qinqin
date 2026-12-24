@@ -629,13 +629,13 @@ shows the meaning of `enwiktionary-lt-en` or `lt-en-ai`, `dewiktionary-lt-de` or
 English meaning yet and nulis, sūris, dviratis and lietus no German one. The German list names each word by its written
 form, which is the key of every German dictionary (`Katze`, `essen`; the noun Essen and the verb essen stay apart), with
 an English and a Croatian review gloss (`glossHr`), because German is learnt here with English meanings
-(`enwiktionary-de-en`) or Croatian ones (`dewiktionary-hr`, `de-hr-ai`); its 158 words reuse the other lists' pictures
+(`enwiktionary-de-en`) or Croatian ones (`dewiktionary-hr`, `de-hr-ai`); its 161 words reuse the other lists' pictures
 for the same meanings, and every word has a meaning in both languages. A noun's card shows the first article of its
 dictionary's article line (der Hund; der/das Tee gives der). The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY-SA 4.0** (credit "qinqin contributors, CC BY-SA 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209), 148 (Lithuanian, #206) and 158 (German) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209), 148 (Lithuanian, #206) and 161 (German) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator (for Malay and Lithuanian one teacher agent) read every word, its dictionary entry
@@ -732,6 +732,18 @@ asked in it, the polite-form drill's common verbs and adjectives with their clas
 and the number drill's counters with the system they take (native or Sino-Korean) and the numbers asked. The
 **project chose and wrote it** (CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); it copies no dictionary or
 textbook: the frames, word lists and forms are written from the rules of Korean grammar. **Reviewed by agents acting as native-speaker teachers, not yet by a person** (two rounds by the authoring agent acting as a Seoul teacher, then an independent teacher agent and an independent code review) (notes: `grammarData/REVIEW-ko.md`); `humanReviewed` stays `false`. Credited on the Sources
+page under Practice.
+
+## Practice: the sound pairs
+
+`apps/web/src/lib/features/practice/soundPairs/{ko,de,ru,es,pt,ja}.json` (bundled in the web app, loaded when the
+drill needs it) is the data of the sound-pair drill: per study language the contrasts a learner has to hear (Korean
+plain, tense and aspirated consonants, German long and short vowels, Russian ы and и, Spanish r and rr, European
+Portuguese l and lh, Japanese long vowels and small っ …) with sets of two or three real words that differ only in that
+sound. The **project chose and wrote it** (CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); it copies no
+dictionary or textbook. **Reviewed by agents acting as native-speaker teachers, not yet by a person** (notes:
+`soundPairs/REVIEW.md`); `humanReviewed` stays `false`. The words are played by the app's usual voices (the AI
+voice, the server's natural voice, the device voice); nothing is recorded for the drill. Credited on the Sources
 page under Practice.
 
 ## Topic labels (courses, #220)
@@ -3031,7 +3043,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
 | `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 1,185 (2.1 MB of SVG) | 6,677 (zh 1,949, ja 1,318, ko 911, ms 533, de 496, lt 464, pt 405, es 394, ru 207) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 782 (5.2 MB of SVG, in colour) | 3,435 (ja 1,159, ko 669, zh 370, lt 258, ms 216, de 213, es 198, pt 193, ru 159) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 782 (5.2 MB of SVG, in colour) | 3,437 (ja 1,159, ko 669, zh 370, lt 258, ms 216, de 215, es 198, pt 193, ru 159) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -3065,8 +3077,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   likewise: the 153 Starter words by their `ko-words` key (`krdict:18779`), 105 OpenMoji and 48 Mulberry rows.
   **Lithuanian** (#206) likewise: the 148 Starter words by their `lt-words` (or `lt-words-ai`) key (`katė|noun`), 88 OpenMoji and 60
   Mulberry rows.
-  **German** likewise: the 158 Starter words by their written form (`Katze`, the key of every German dictionary), 106
-  OpenMoji and 52 Mulberry rows.
+  **German** likewise: the 161 Starter words by their written form (`Katze`, the key of every German dictionary), 107
+  OpenMoji and 54 Mulberry rows (Messer's is the picture review's row).
   **The 2026-12-24 review and expansion** (`scripts/images/review/<lang>-check-NN.json` and `<lang>-expand-NN.json`,
   agents acting as two teachers and an adjudicator per language, `reviewers.json`; not yet by a person): every
   automatic Chinese and Japanese row no earlier batch had reviewed (4,961, Starter words aside) was checked, 1,134

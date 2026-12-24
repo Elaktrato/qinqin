@@ -32,6 +32,8 @@ import (
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"qinqin/tools/internal/packkit"
 )
 
 const (
@@ -338,8 +340,8 @@ func wiktLines(words []*wiktWord) ([]dictLine, []glossLine) {
 	return dl, gl
 }
 
-func wordsWiktManifest(version string) manifest {
-	return manifest{
+func wordsWiktManifest(version string) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idWordsWikt, Name: "Korean words (Wiktionary)", Version: version, Type: "dictionary",
 		Language: "ko", License: "CC BY-SA 4.0", Format: "json", Attribution: wiktCredit,
 		Notice: "Korean words that the Basic Korean Dictionary (ko-words) lacks, with their part of speech, their pronunciation in " +
@@ -350,8 +352,8 @@ func wordsWiktManifest(version string) manifest {
 	}
 }
 
-func wiktMeaningManifest(version string) manifest {
-	return manifest{
+func wiktMeaningManifest(version string) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idMeaningWikt, Name: "Wiktionary Korean–English", Version: version, Type: "dictionary",
 		Language: "ko", RudeLabels: true, License: "CC BY-SA 4.0", Format: "glosses-json", Attribution: wiktCredit,
 		Notice: "The English meanings [English Wiktionary](https://en.wiktionary.org) gives Korean words that the Basic Korean " +
@@ -381,11 +383,11 @@ func buildWiktionary(c wiktConfig, out io.Writer) error {
 	dl, gl := wiktLines(words)
 	inputs := fmt.Sprintf("Input: %s (%s, %d bytes, SHA-256 %s), and ko-words for the words not to repeat", kaikkiURL, filepath.Base(c.extract), size, sum)
 	wm := wordsWiktManifest(c.version)
-	data, err := entriesFile(dl)
+	data, err := packkit.EntriesFile(dl)
 	if err != nil {
 		return err
 	}
-	if err := writePack(filepath.Join(c.out, idWordsWikt), wm, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idWordsWikt), wm, map[string][]byte{
 		"dictionary.json": data,
 		"LICENSE":         []byte(bySA4Licence("the Korean words, pronunciations and Hanja in this directory (dictionary.json), from English Wiktionary via kaikki.org.")),
 		"ATTRIBUTION.md":  []byte(attribution(wm, inputs, fmt.Sprintf("%d words", st.words))),
@@ -393,11 +395,11 @@ func buildWiktionary(c wiktConfig, out io.Writer) error {
 		return err
 	}
 	mm := wiktMeaningManifest(c.version)
-	data, err = entriesFile(gl)
+	data, err = packkit.EntriesFile(gl)
 	if err != nil {
 		return err
 	}
-	if err := writePack(filepath.Join(c.out, idMeaningWikt), mm, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idMeaningWikt), mm, map[string][]byte{
 		"glosses.json":   data,
 		"LICENSE":        []byte(bySA4Licence("the English meanings of Korean words in this directory (glosses.json), from English Wiktionary via kaikki.org.")),
 		"ATTRIBUTION.md": []byte(attribution(mm, inputs, fmt.Sprintf("%d words with %d senses", st.words, st.senses))),

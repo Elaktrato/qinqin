@@ -145,6 +145,24 @@ func TestMalayProfile(t *testing.T) {
 	}
 }
 
+// The English profile: Latin script read word by word, IPA readings that
+// follow the Show IPA on cards setting, accents folded (cafe finds café), no
+// compounds (English writes most compounds apart, and a glued word that no
+// entry matches is rarely two dictionary words), no gender. No translation
+// exercises yet: their prompts are written in the explanation language, which
+// is English by default, and the Tatoeba prompts are English sentences.
+func TestEnglishProfile(t *testing.T) {
+	for _, code := range []string{"en", "en-GB", "EN_us"} {
+		en := ProfileOf(code)
+		if en.Code != "en" || en.Script != ScriptLatin || !en.WordCounts || en.Translation || en.Compounds || en.GenderAid != "" || !en.IPA {
+			t.Errorf("%s: %+v", code, en)
+		}
+		if !slices.Equal(en.Folding, []string{FoldDiacritics}) {
+			t.Errorf("%s folding = %v", code, en.Folding)
+		}
+	}
+}
+
 // Korean alone keeps the Hanja of its words in their origin attr (#209, K9).
 func TestHanjaProfile(t *testing.T) {
 	for _, code := range []string{"zh", "ja", "es", "de", "ru", "pt", "ms", "xx"} {

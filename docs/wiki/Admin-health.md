@@ -5,7 +5,10 @@ oddly. The same checks run in two places:
 
 - **Server admin → Health check** runs the *quick* checks: a summary, then per area what needs attention with its fix
   (a command to run on the server, a link to the right Admin section, or a repair button), and the passed checks
-  folded away. **Check again** runs them once more.
+  folded away. **Check again** runs them once more. Most checks answer at once; the three that read the whole
+  database (its integrity, rows pointing to missing rows, leftover pack data) take seconds on a large server, so the
+  page says they are still running and fills them in when they are done. The admin home and dashboard show the
+  counts of a run of the last five minutes, else start one and show its counts when it ends.
 - **`qinqin doctor`** on the server runs the *full* checks: SQLite's complete `integrity_check`, every audio clip,
   font slice and download package hashed, and the bundled files against their pinned checksums.
 

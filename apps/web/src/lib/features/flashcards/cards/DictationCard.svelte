@@ -4,11 +4,7 @@
 	// word. Every play before the answer beyond the first one and the free replays counts as a hint. The answer
 	// marks the typed characters against the closest written form. Without any sound the card says so and offers Skip
 	// (the listening card's rule); there is then nothing to transcribe, so no field.
-	import StressedText from '#lib/components/StressedText.svelte';
-	import CardGrammar from './CardGrammar.svelte';
 	import { onMount } from 'svelte';
-	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
-	import PlayButton from '#lib/components/PlayButton.svelte';
 	import HandwritingInput from '#lib/components/HandwritingInput.svelte';
 	import { usesHan } from '#lib/languages/index.ts';
 	import Button from '#lib/ui/Button.svelte';
@@ -44,7 +40,7 @@
 		type DictationCheck,
 		type DictationSettings
 	} from './dictation';
-	import AnswerAids from '../face/AnswerAids.svelte';
+	import AnswerWord from './AnswerWord.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
 	import FaceWork from '../face/FaceWork.svelte';
@@ -375,35 +371,14 @@
 				</p>
 			{/if}
 		{/if}
-		<p class="fa-word" lang={studyLang(entry.language)}>
-			<StressedText text={faces.written} stressed={faces.stressed} /><CardGrammar
-				language={entry.language}
-				attrs={entry.attrs}
-			/>
-		</p>
-		<AnswerAids {entry} />
-		{#if hasReadings || (audio && sound !== 'none')}
-			<div class="fa-readings">
-				{#if hasReadings}
-					<ReadingTable
-						readings={answerReadings}
-						language={entry.language}
-						label={t('flashcards.card.readings')}
-					/>
-				{/if}
-				{#if audio && sound !== 'none'}
-					<span class="fa-play">
-						<PlayButton
-							clips={audio.clips}
-							speakText={audio.speakText}
-							lang={audio.lang}
-							deviceVoice={audio.deviceVoice}
-							label={entry.written}
-						/>
-					</span>
-				{/if}
-			</div>
-		{/if}
+		<AnswerWord
+			{entry}
+			written={faces.written}
+			stressed={faces.stressed}
+			readings={answerReadings}
+			showReadings={hasReadings}
+			audio={sound !== 'none' ? audio : null}
+		/>
 		{#if faces.glosses.length > 0}
 			{#key entry.id}<CardGlosses glosses={faces.glosses} folded={faces.folded} />{/key}
 		{/if}

@@ -108,7 +108,8 @@ const AUDITED = [
 	'lib/features/flashcards/browse/BrowseList.svelte',
 	'lib/features/flashcards/cards/ToneCard.svelte',
 	'lib/features/flashcards/cards/VocabCard.svelte',
-	'lib/features/flashcards/cards/ReverseCard.svelte',
+	// ReverseCard's study text is drawn by AnswerWord (with the reverse card's workspace language).
+	'lib/features/flashcards/cards/AnswerWord.svelte',
 	'lib/features/flashcards/cards/WritingCard.svelte',
 	'lib/entry/Readings.svelte',
 	'lib/entry/Senses.svelte',

@@ -111,7 +111,11 @@ func OrphanPackRows(ctx context.Context, db *sql.DB) ([]OrphanRows, error) {
 				}
 			}
 		default:
-			per, err := counts[string](ctx, db, q)
+			// Only the rows of packs that are not installed are orphans.
+			per, err := stringCounts(ctx, db, pt.Table, q, func(id string) bool {
+				_, ok := live[packKey{pt.Type, id}]
+				return !ok
+			})
 			if err != nil {
 				return nil, err
 			}

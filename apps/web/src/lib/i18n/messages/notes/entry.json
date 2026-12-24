@@ -113,6 +113,7 @@
 	"entry.inflection.tense.subjunctive": "Caption of the German Konjunktiv II table; keep the German name in brackets.",
 	"entry.known.failed": "Error after the I know this toggle failed to save.",
 	"entry.known.mark": "Toggle button on an entry: marks the word or character as already known (aria-pressed shows the state).",
+	"entry.known.ring": "Under the mastery ring of an entry the learner marked known but never studied as a card (instead of “Not studied”).",
 	"entry.korean.forms": "Heading of the folded list of a Korean word's sample conjugated or declined forms (활용) on its word page (plan K8: 가객이 [가개기]).",
 	"entry.korean.grammarExpression": "In the line under a Korean headword that is one of the Basic Korean Dictionary's grammar expressions (문법·표현: -거든요), not a word.",
 	"entry.korean.hanja": "Label before the Chinese characters (Hanja) a Sino-Korean word is written with (학교: 學校), in the line under the headword; each character links to its page.",

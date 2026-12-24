@@ -6,6 +6,7 @@
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { ChoiceGrid } from '#lib/ui/index.ts';
 	import type { RomanceTense } from '../grammarData/romance';
+	import { itemChoice } from '../choice.svelte';
 	import type { DrillQuestionProps } from '../types';
 	import { isRight, type VerbFormItemData } from './items';
 
@@ -13,16 +14,10 @@
 
 	const data = $derived(item.data as VerbFormItemData);
 	const lang = $derived(studyLang(data.language));
-	let chosen = $state<{ key: string; choice: string } | null>(null);
-	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
-
-	function pick(choice: string): void {
-		if (answered || picked !== null) return;
-		chosen = { key: item.key, choice };
-		onAnswer({ mode: 'choose', grade: isRight(data, choice) ? 3 : 1, extra: { given: choice } });
-	}
-
-	const done = $derived(answered || picked !== null);
+	const answer = itemChoice(
+		() => ({ item, answered, onAnswer }),
+		(c) => isRight(data, c)
+	);
 	// The tense's name with its name in the studied language (teacher review: Pretérito perfeito is not German's
 	// Perfekt; Spain's pretérito indefinido is not its pretérito perfecto).
 	const TENSE_NAME: Record<RomanceTense, MessageKey> = {
@@ -45,7 +40,7 @@
 	{#if data.gloss}<p class="gloss">{data.gloss}</p>{/if}
 	<p class="tense">{t(tenseName)}</p>
 	<p class="frame" {lang} data-testid="verb-frame">
-		{data.frame.before}{#if done}<strong>{data.answer}</strong>{:else}<span
+		{data.frame.before}{#if answer.done}<strong>{data.answer}</strong>{:else}<span
 				class="gap"
 				aria-label={t('practice.verbForms.gap')}
 			>
@@ -56,12 +51,12 @@
 <ChoiceGrid
 	label={t('practice.verbForms.choicesLabel')}
 	{choices}
-	answered={done}
+	answered={answer.done}
 	{right}
-	{picked}
+	picked={answer.picked}
 	big
 	{lang}
-	onpick={pick}
+	onpick={answer.pick}
 />
 
 <style>

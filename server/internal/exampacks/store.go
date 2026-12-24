@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sync"
 
 	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
@@ -134,45 +135,79 @@ type Pack struct {
 	File *File
 }
 
-const packColumns = `pack_id, name, version, language, level, license, attribution, notice, content_hash, exam_json`
+const (
+	metaColumns = `pack_id, name, version, language, level, license, attribution, notice, content_hash`
+	packColumns = metaColumns + `, exam_json`
+)
 
+func scanMeta(scan func(...any) error) (Pack, error) {
+	var p Pack
+	err := scan(&p.ID, &p.Name, &p.Version, &p.Language, &p.Level, &p.License, &p.Attribution, &p.Notice, &p.Hash)
+	return p, err
+}
+
+// scanPack reads a row of packColumns and parses its exam.json (once per pack and content hash: parsed).
 func scanPack(scan func(...any) error) (Pack, error) {
 	var p Pack
 	var raw string
 	if err := scan(&p.ID, &p.Name, &p.Version, &p.Language, &p.Level, &p.License, &p.Attribution, &p.Notice, &p.Hash, &raw); err != nil {
 		return Pack{}, err
 	}
-	if f, err := Parse([]byte(raw)); err == nil {
-		p.File = f
-	}
+	p.File = parsed.parse(p.ID, p.Hash, raw)
 	return p, nil
 }
 
-// List returns the live exam packs by pack id; language "" lists every language.
+// List returns the live exam packs by pack id; language "" lists every language. A pack's exam.json is read and
+// parsed only when its content hash has not been parsed before.
 func List(ctx context.Context, q dbx.Querier, language string) ([]Pack, error) {
-	rows, err := q.QueryContext(ctx, `SELECT `+packColumns+`
+	rows, err := q.QueryContext(ctx, `SELECT `+metaColumns+`
 		FROM exam_packs WHERE deleted_at IS NULL AND (? = '' OR language = ?) ORDER BY pack_id`, language, language)
 	if err != nil {
 		return nil, fmt.Errorf("exam packs: list: %w", err)
 	}
-	defer rows.Close()
 	out := []Pack{}
+	var unparsed []int
 	for rows.Next() {
-		p, err := scanPack(rows.Scan)
+		p, err := scanMeta(rows.Scan)
+		if err != nil {
+			rows.Close()
+			return nil, fmt.Errorf("exam packs: list: %w", err)
+		}
+		f, ok := parsed.kept(p.ID, p.Hash)
+		if !ok {
+			unparsed = append(unparsed, len(out))
+		}
+		p.File = f
+		out = append(out, p)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("exam packs: list: %w", err)
+	}
+	for _, i := range unparsed {
+		p, err := Get(ctx, q, out[i].ID)
+		if errors.Is(err, ErrNotFound) {
+			continue // uninstalled meanwhile: listed as it was, without an exam
+		}
 		if err != nil {
 			return nil, fmt.Errorf("exam packs: list: %w", err)
 		}
-		out = append(out, p)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, fmt.Errorf("exam packs: list: %w", err)
+		out[i] = p
 	}
 	return out, nil
 }
 
 // Get returns the live exam pack packID; ErrNotFound when it is not installed.
 func Get(ctx context.Context, q dbx.Querier, packID string) (Pack, error) {
-	p, err := scanPack(q.QueryRowContext(ctx, `SELECT `+packColumns+` FROM exam_packs WHERE pack_id = ? AND deleted_at IS NULL`, packID).Scan)
+	p, err := scanMeta(q.QueryRowContext(ctx, `SELECT `+metaColumns+` FROM exam_packs WHERE pack_id = ? AND deleted_at IS NULL`, packID).Scan)
+	if err == nil {
+		if f, ok := parsed.kept(p.ID, p.Hash); ok {
+			p.File = f
+			return p, nil
+		}
+		// Not parsed yet: the row and its exam.json in one read, so a re-import in between cannot pair them wrongly.
+		p, err = scanPack(q.QueryRowContext(ctx, `SELECT `+packColumns+` FROM exam_packs WHERE pack_id = ? AND deleted_at IS NULL`, packID).Scan)
+	}
 	if errors.Is(err, sql.ErrNoRows) {
 		return Pack{}, ErrNotFound
 	}
@@ -180,4 +215,43 @@ func Get(ctx context.Context, q dbx.Querier, packID string) (Pack, error) {
 		return Pack{}, fmt.Errorf("exam packs: %s: %w", packID, err)
 	}
 	return p, nil
+}
+
+// parsedExams keeps the parsed exam.json of each pack and content hash (nil when it does not parse), so an exam is
+// parsed once however many requests read it: the list of eleven JLPT and HSK packs parsed about 10 MB of JSON per
+// request. Import stores the hash of the bytes it stores (Hash), so a re-import with other bytes is a new entry
+// and never served stale. A kept File is shared by every caller and read-only.
+type parsedExams struct {
+	mu   sync.Mutex
+	byID map[string]*File
+}
+
+// maxParsed bounds parsedExams: a server has a few exam packs, and a new version of each adds an entry; past the
+// bound it starts over.
+const maxParsed = 64
+
+var parsed parsedExams
+
+// kept returns the exam parsed for packID at hash, if any.
+func (p *parsedExams) kept(packID, hash string) (*File, bool) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	f, ok := p.byID[packID+"\x00"+hash]
+	return f, ok
+}
+
+// parse parses raw, the exam.json of packID stored with hash, keeps the result and returns it (nil when it does
+// not parse).
+func (p *parsedExams) parse(packID, hash, raw string) *File {
+	f, err := Parse([]byte(raw))
+	if err != nil {
+		f = nil
+	}
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if p.byID == nil || len(p.byID) >= maxParsed {
+		p.byID = map[string]*File{}
+	}
+	p.byID[packID+"\x00"+hash] = f
+	return f
 }

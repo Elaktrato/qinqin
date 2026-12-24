@@ -69,6 +69,9 @@ describe('flagFor', () => {
 		expect([flagFor('lt'), flagFor('lt-LT')]).toEqual(['lt', 'lt']);
 	});
 
+	it('gives English a letter badge too: it is spoken in many states', () => {
+		expect([flagFor('en'), flagFor('en-GB'), flagFor('EN_us')]).toEqual(['en', 'en', 'en']);
+	});
 	it('shows a globe for anything else', () => {
 		expect(flagFor('jp')).toBe('globe');
 		expect(flagFor('fr')).toBe('globe');

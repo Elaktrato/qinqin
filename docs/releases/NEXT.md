@@ -15,7 +15,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
-- **Starter words for German.** A German workspace gets the Starter set: 158 everyday words with pictures (die
+- **Sound pairs.** A new listening drill in Practice for Korean, German, Russian, Spanish, European Portuguese and
+  Japanese: a word plays with no text and you pick it among two or three words that differ in one sound (불 · 뿔 · 풀,
+  Miete · Mitte, был · бил, pero · perro, mala · malha, おばさん · おばあさん). Afterwards you can play the words side
+  by side. It needs no cards.
+- **English as a study language (first step).** An English workspace now has an EN badge and prefers a British voice,
+  and is ready to read words whole, show IPA with the answer and find café when you type cafe once English
+  dictionaries are installed. British
+  English is taught; American spellings and pronunciations will be shown with a US label. The dictionaries, levels,
+  grammar and course follow.
+- **Starter words for German.** A German workspace gets the Starter set: 161 everyday words with pictures (die
   Katze, das Brot, der Bahnhof, schlafen...), each shown first with its picture and, for a noun, its article, then with
   the picture as a hint, then as a normal card. It works with English or Croatian meanings. Chosen for qinqin and
   reviewed by agents acting as teachers of German for English and Croatian speakers, not yet by a person.
@@ -371,6 +380,22 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- A word you marked known (by hand or by declaring a level in Setup) says **Known** under its ring on the word
+  page, not "Not studied". The level check offer on Home waits until you have studied some cards: a Starter set
+  added at once no longer brings it up on the first day. The new words of a graded reader read "der Nachtzug —
+  night train" instead of "Nachtzugder Nachtzug — night train". The business courses name their level (≈ A2–B1) on
+  their course card, and the German travel course teaches Koffer as "suitcase".
+- Faster on a server with every study language installed. A dictionary search of one or two characters (好, 中国,
+  猫, 사람) answers in a few milliseconds instead of 0.5 to 2.5 seconds, and a one-letter search such as `a` in
+  about 0.15 s instead of 2 s. The list of practice exams loads in milliseconds instead of a third of a second at
+  every visit, the admin Health page runs its checks in about 13 s instead of 20 s on a 2 GB database, and the admin
+  dashboard shows the health counts of a check of the last five minutes instead of running every check again (it
+  took 18 to 38 s).
+- The admin Health page shows most of its checks at once instead of after 13 s or more on a large server; the three
+  checks that read the whole database fill in when they are done. The admin home and dashboard open at once too and
+  fill in the health counts afterwards instead of waiting for every check.
+- Offline dictionary files build about twice as fast: compressing a file now runs beside reading the dictionary and
+  measuring the device size, so CEDICT's file takes about 5.5 s instead of 11 s. The files are the same as before.
 - Searching by a meaning ranks a word whose meaning holds what you typed as a whole word before one that only holds
   the letters inside a longer word: `eat` in a Korean workspace finds 먹다 (eat), then 외식하다 (eat out), then 가열하다 (heat);
   the device, which finds no meaning inside a longer word, ranks the rest the same way. The Korean advanced levels are

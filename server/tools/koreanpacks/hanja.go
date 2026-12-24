@@ -31,6 +31,7 @@ import (
 	"strings"
 
 	"qinqin/internal/dict"
+	"qinqin/tools/internal/packkit"
 )
 
 // unicodeLicence is the Unicode License v3, the LICENSE of the Unihan
@@ -183,8 +184,8 @@ func hanjaCredit(version string) string {
 	return "Unicode Consortium, Unihan database " + version + " (" + unihanURL + "): kHangul, kDefinition, kTotalStrokes and kKoreanEducationHanja"
 }
 
-func hanjaCharsManifest(version string) manifest {
-	return manifest{
+func hanjaCharsManifest(version string) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idHanjaChars, Name: "Korean Hanja readings (Unihan)", Version: "unihan@" + version, Type: "dictionary",
 		Language: "ko", License: unicodeName, Format: "json", Attribution: hanjaCredit(version),
 		Notice: "The Hanja (Chinese characters) used in Korean as Korean character entries, from the Unicode Consortium's " +
@@ -195,8 +196,8 @@ func hanjaCharsManifest(version string) manifest {
 	}
 }
 
-func hanjaLevelsManifest(version string) manifest {
-	return manifest{
+func hanjaLevelsManifest(version string) packkit.Manifest {
+	return packkit.Manifest{
 		ID: idHanja, Name: "Korean education Hanja (1,800)", Version: "unihan@" + version, Type: "levels",
 		Language: "ko", License: unicodeName, Format: "json", Attribution: hanjaCredit(version),
 		Notice: "The 1,800 basic Hanja for education (교육용 기초 한자, as revised in 2007) as a ready-made deck, fewest strokes " +
@@ -212,12 +213,12 @@ func unicodeLicenceText(applies string) string {
 
 // writeHanja writes the two packs into c.out.
 func writeHanja(c hanjaConfig, chars []hanjaEntry, deck []string) error {
-	dictJSON, err := entriesFile(chars)
+	dictJSON, err := packkit.EntriesFile(chars)
 	if err != nil {
 		return err
 	}
 	cm := hanjaCharsManifest(c.version)
-	if err := writePack(filepath.Join(c.out, idHanjaChars), cm, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idHanjaChars), cm, map[string][]byte{
 		"dictionary.json": dictJSON,
 		"LICENSE":         []byte(unicodeLicenceText(idHanjaChars)),
 		"ATTRIBUTION.md":  []byte(hanjaAttribution(cm)),
@@ -229,7 +230,7 @@ func writeHanja(c hanjaConfig, chars []hanjaEntry, deck []string) error {
 		return err
 	}
 	lm := hanjaLevelsManifest(c.version)
-	return writePack(filepath.Join(c.out, idHanja), lm, map[string][]byte{
+	return packkit.WritePack(filepath.Join(c.out, idHanja), lm, map[string][]byte{
 		"levels.json":    levelsJSON,
 		"LICENSE":        []byte(unicodeLicenceText(idHanja)),
 		"ATTRIBUTION.md": []byte(hanjaAttribution(lm)),
@@ -240,7 +241,7 @@ func writeHanja(c hanjaConfig, chars []hanjaEntry, deck []string) error {
 func hanjaLevelsFile(deck []string) ([]byte, error) {
 	var b strings.Builder
 	b.WriteString("{\n  \"unit\": \"character\",\n  \"levels\": [\n    {\n      \"name\": ")
-	name, err := marshal(educationLevel, "")
+	name, err := packkit.Marshal(educationLevel, "")
 	if err != nil {
 		return nil, err
 	}
@@ -256,7 +257,7 @@ func hanjaLevelsFile(deck []string) ([]byte, error) {
 	return []byte(b.String()), nil
 }
 
-func hanjaAttribution(m manifest) string {
+func hanjaAttribution(m packkit.Manifest) string {
 	var b strings.Builder
 	b.WriteString("# " + m.Name + "\n\n")
 	b.WriteString(m.Notice + "\n\n")

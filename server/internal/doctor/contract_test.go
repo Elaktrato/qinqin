@@ -14,6 +14,7 @@ import (
 type contract struct {
 	Levels  []string `json:"levels"`
 	Repairs []string `json:"repairs"`
+	Slow    []string `json:"slowChecks"`
 	Checks  []struct {
 		ID    string            `json:"id"`
 		Codes map[string]string `json:"codes"`
@@ -91,6 +92,9 @@ func TestContractListsTheChecksAndRepairs(t *testing.T) {
 	}
 	if !slices.Equal(ids, doctor.Checks) {
 		t.Errorf("checks %v, the server's %v", ids, doctor.Checks)
+	}
+	if !slices.Equal(c.Slow, doctor.SlowChecks) {
+		t.Errorf("slow checks %v, the server's %v", c.Slow, doctor.SlowChecks)
 	}
 	if !slices.Equal(c.Repairs, doctor.Repairs) {
 		t.Errorf("repairs %v, the server's %v", c.Repairs, doctor.Repairs)

@@ -6,6 +6,7 @@
 // tables.json), a Korean workspace's its speech levels and connecting forms; the same key names another family set
 // in each language (a workspace has one language).
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { Tense } from '#lib/entry/inflection.ts';
 
 /** The workspace-settings key (docs/contracts/settings/README.md). */
@@ -97,25 +98,23 @@ export const TABLE_FAMILIES: Readonly<Record<string, { families: readonly Tense[
 export const KOREAN_FAMILIES = ['polite', 'formal', 'connective'] as const;
 export const KOREAN_DEFAULTS: readonly string[] = ['polite', 'formal'];
 
-const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/)[0];
-
 /** tableLanguage: the key of TABLE_FAMILIES a workspace language uses (its primary subtag), or null for another. */
 export function tableLanguage(language: string): string | null {
-	const p = primary(language);
+	const p = primaryLanguage(language);
 	return Object.hasOwn(TABLE_FAMILIES, p) ? p : null;
 }
 
 /** conjugationFamiliesOf: the families a workspace language can switch on, in Settings order; none for another. */
 export function conjugationFamiliesOf(language: string): readonly string[] {
 	if (language === 'ja') return CONJUGATION_FAMILIES;
-	if (primary(language) === 'ko') return KOREAN_FAMILIES;
+	if (primaryLanguage(language) === 'ko') return KOREAN_FAMILIES;
 	const table = tableLanguage(language);
 	return table === null ? [] : TABLE_FAMILIES[table].families;
 }
 
 function defaultFamiliesOf(language: string): readonly string[] {
 	if (language === 'ja') return DEFAULT_CONJUGATION_FAMILIES;
-	if (primary(language) === 'ko') return KOREAN_DEFAULTS;
+	if (primaryLanguage(language) === 'ko') return KOREAN_DEFAULTS;
 	const table = tableLanguage(language);
 	return table === null ? [] : TABLE_FAMILIES[table].defaults;
 }
