@@ -2423,13 +2423,16 @@ pack (Settings → Data), whose review shows the measured contrast.
 
 ## Graded readers (Reader, #231)
 
-`server/internal/library/sources/graded/texts/zh.json` and `ja.json` (embedded in the server) are the Reader's graded
-readers: 20 Chinese texts (≈ HSK 1–4) and 15 Japanese texts (≈ N5–N3), five a level, stories, dialogues and
+`server/internal/library/sources/graded/texts/zh.json`, `ja.json`, `de.json`, `ru.json`, `pt.json` and `ms.json` (embedded in the
+server) are the Reader's graded readers: 20 Chinese texts (≈ HSK 1–4), 15 Japanese texts (≈ N5–N3) and 15 each in
+German, Russian, European Portuguese and Malay (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`), five a level, stories, dialogues and
 informational texts, each with its proper names and the glossed words above its level (a reading and a short English
 meaning). The **project wrote them** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"; `NOTICE`); no third-party
-text was copied. They are checked against the bundled word level lists (`hsk-words`, `jlpt-words`) with the shipped
-dictionaries (CC-CEDICT, JMdict), which are not part of the files. They were **reviewed by agents acting as teachers,
-not yet by a person** (two teachers and an adjudicator per language; notes: `texts/REVIEW.md`); `humanReviewed` stays
+text was copied. They are checked against the word level lists (`hsk-words`, `jlpt-words`, `de-levels`, `ru-levels`,
+`pt-levels`, `ms-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,
+pt-words with pt-forms, English Wiktionary's Malay and ms-en-ai with ms-forms), which are not part of the files. They were **reviewed by agents acting as teachers,
+not yet by a person** (two teachers and an adjudicator per language, a third teacher for the German, Russian,
+Portuguese and Malay texts after the fixes; notes: `texts/REVIEW.md`); `humanReviewed` stays
 `false`. A text added to a library keeps the credit as the book's attribution and licence note; the Sources page credits
 them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). Format: `docs/contracts/graded/README.md`. No pack type (record 0008; plan Ruling 2).
 

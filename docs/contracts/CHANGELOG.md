@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Graded readers in word languages: German, Russian, Portuguese and Malay (contract 280)
+
+- **`graded/format.json`**: a file of a word language (a language whose profile has `segmentation: spaces`) writes its
+  paragraphs in the language's own script: digits and letters outside its script are refused (Chinese and Japanese
+  keep refusing Latin letters and digits); a gloss `reading` may be empty; new cases: a valid German file with an
+  empty reading, a valid Russian file, German digits, Russian Latin letters, German Han characters.
+- **`graded/catalogue.json`**: the catalogue lists `de`, `ms`, `pt` and `ru` texts beside `ja` and `zh`; a word
+  language's `length` counts words (letters for Chinese and Japanese). New entries: `de-a1-new-flat`, `ru-a1-hello`.
+
 ## HSK 4 sentences into a passage (contract 279)
 
 - **Exam packs** (`exam-packs/README.md`): new reading type `passage-sentences`, a bank item with a `passage` whose

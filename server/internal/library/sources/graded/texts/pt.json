@@ -1,0 +1,538 @@
+{
+ "version": 1,
+ "language": "pt",
+ "scheme": "pt-levels",
+ "levels": [
+  "≈ A1",
+  "≈ A2",
+  "≈ B1"
+ ],
+ "license": "CC-BY-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0.",
+ "humanReviewed": false,
+ "texts": [
+  {
+   "id": "pt-a1-cafe",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "No café",
+   "paragraphs": [
+    "— Bom dia! O que vai ser?",
+    "— Bom dia. Queria um café e uma tosta mista.",
+    "— Mais alguma coisa?",
+    "— Sim, um sumo de laranja.",
+    "— Muito bem. É para comer aqui?",
+    "— Sim, é para comer aqui.",
+    "— Aqui está. São cinco euros e cinquenta.",
+    "— Posso pagar com cartão?",
+    "— Claro que sim.",
+    "— Obrigado. Bom dia!",
+    "— De nada. Bom dia!"
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "tosta mista",
+     "reading": "a tosta mista",
+     "meaning": "ham and cheese toastie"
+    }
+   ]
+  },
+  {
+   "id": "pt-a1-my-family",
+   "level": 0,
+   "kind": "story",
+   "title": "A minha família",
+   "paragraphs": [
+    "Olá! Eu chamo-me Rita e moro em Lisboa. Tenho vinte anos e sou estudante.",
+    "A minha família não é grande. O meu pai chama-se Paulo e é médico. A minha mãe chama-se Ana e é professora de inglês.",
+    "Tenho um irmão, o Tiago. Ele tem doze anos e gosta muito de futebol. Também temos um gato preto. Ele dorme o dia todo!",
+    "Ao domingo, almoçamos sempre em casa da minha avó. Ela faz uma sopa muito boa."
+   ],
+   "names": [
+    "Rita",
+    "Lisboa",
+    "Paulo",
+    "Ana",
+    "Tiago"
+   ],
+   "glosses": [
+    {
+     "word": "futebol",
+     "reading": "o futebol",
+     "meaning": "football"
+    },
+    {
+     "word": "gato",
+     "reading": "o gato",
+     "meaning": "cat"
+    }
+   ]
+  },
+  {
+   "id": "pt-a1-new-friend",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "Uma nova amiga",
+   "paragraphs": [
+    "— Olá! Como te chamas?",
+    "— Olá! Chamo-me Sofia. E tu?",
+    "— Eu sou o Miguel. És portuguesa?",
+    "— Não, sou espanhola, mas moro no Porto. Estudo aqui na universidade.",
+    "— Que bom! Eu também estudo lá! O que estudas?",
+    "— Estudo português. E tu?",
+    "— Eu estudo para ser professor. Queres tomar um café?",
+    "— Agora não posso, tenho aula às três. Mas amanhã está bem.",
+    "— Então até amanhã!"
+   ],
+   "names": [
+    "Sofia",
+    "Miguel",
+    "Porto"
+   ],
+   "glosses": [
+    {
+     "word": "universidade",
+     "reading": "a universidade",
+     "meaning": "university"
+    }
+   ]
+  },
+  {
+   "id": "pt-a1-my-day",
+   "level": 0,
+   "kind": "story",
+   "title": "O meu dia",
+   "paragraphs": [
+    "Todos os dias acordo cedo. Às sete horas tomo o pequeno-almoço: pão com manteiga e um café com leite.",
+    "Depois vou para o trabalho de autocarro. Trabalho num escritório no centro da cidade. Ao meio-dia almoço com os meus colegas num restaurante perto do escritório.",
+    "À tarde trabalho até às seis. Depois volto para casa, faço o jantar e vejo televisão. Às onze horas vou dormir."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "acordo",
+     "reading": "",
+     "meaning": "I wake up (acordar: to wake up)"
+    },
+    {
+     "word": "colegas",
+     "reading": "o colega",
+     "meaning": "colleague"
+    },
+    {
+     "word": "televisão",
+     "reading": "a televisão",
+     "meaning": "television"
+    }
+   ]
+  },
+  {
+   "id": "pt-a1-lisbon",
+   "level": 0,
+   "kind": "info",
+   "title": "Lisboa",
+   "paragraphs": [
+    "Lisboa é a capital de Portugal. É uma cidade antiga e muito bonita.",
+    "Em Lisboa há muitos cafés, restaurantes e lojas. As pessoas gostam de beber uma bica: é o nome do café em Lisboa.",
+    "Na cidade há também o elétrico vinte e oito. É amarelo e velho, e muitas pessoas querem andar nele.",
+    "Em Lisboa, há sol muitos dias por ano. No verão, faz muito calor e as pessoas vão à praia."
+   ],
+   "names": [
+    "Lisboa",
+    "Portugal"
+   ],
+   "glosses": [
+    {
+     "word": "capital",
+     "reading": "a capital",
+     "meaning": "capital city"
+    },
+    {
+     "word": "antiga",
+     "reading": "",
+     "meaning": "old"
+    },
+    {
+     "word": "elétrico",
+     "reading": "o elétrico",
+     "meaning": "tram"
+    }
+   ]
+  },
+  {
+   "id": "pt-a2-lost-phone",
+   "level": 1,
+   "kind": "story",
+   "title": "O telemóvel perdido",
+   "paragraphs": [
+    "Ontem foi um dia complicado para o Pedro. De manhã, apanhou o autocarro para o trabalho, como sempre. Quando chegou ao escritório, procurou o telemóvel no bolso, mas não o encontrou.",
+    "Primeiro, pensou que o tinha deixado em casa. Depois lembrou-se: estava a falar ao telemóvel no autocarro! Ficou muito preocupado, porque tinha lá todas as fotografias das férias.",
+    "Uma colega emprestou-lhe o telemóvel dela, e o Pedro ligou para o número dele. Depois de algum tempo, um senhor atendeu.",
+    "— Bom dia! Encontrei este telemóvel no autocarro — disse o senhor. — Estou no café da estação até à hora do almoço.",
+    "O Pedro foi lá à hora do almoço. O senhor estava à espera dele, a sorrir. O Pedro agradeceu-lhe muito e pagou-lhe um café e um pastel de nata."
+   ],
+   "names": [
+    "Pedro"
+   ],
+   "glosses": [
+    {
+     "word": "pastel de nata",
+     "reading": "o pastel de nata",
+     "meaning": "custard tart"
+    }
+   ]
+  },
+  {
+   "id": "pt-a2-doctor",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "No centro de saúde",
+   "paragraphs": [
+    "— Bom dia, senhor Fernandes. Então, o que se passa?",
+    "— Bom dia, senhor doutor. Tenho dores de cabeça e de garganta há três dias.",
+    "— Tem febre?",
+    "— Ontem à noite tinha um pouco de febre.",
+    "— Abra a boca, por favor. Sim, a garganta está vermelha. É uma constipação.",
+    "— É grave?",
+    "— Não, não é nada grave. Vou receitar-lhe um medicamento para a febre. Tome um comprimido três vezes por dia, depois das refeições. E beba bastante água e chá.",
+    "— Posso ir trabalhar amanhã?",
+    "— É melhor ficar em casa dois ou três dias. As melhoras!",
+    "— Muito obrigado, senhor doutor."
+   ],
+   "names": [
+    "Fernandes"
+   ],
+   "glosses": [
+    {
+     "word": "centro de saúde",
+     "reading": "o centro de saúde",
+     "meaning": "health centre"
+    },
+    {
+     "word": "doutor",
+     "reading": "o doutor",
+     "meaning": "doctor (how a doctor is addressed)"
+    },
+    {
+     "word": "grave",
+     "reading": "",
+     "meaning": "serious"
+    },
+    {
+     "word": "receitar",
+     "reading": "",
+     "meaning": "to prescribe"
+    },
+    {
+     "word": "As melhoras",
+     "reading": "",
+     "meaning": "get well soon"
+    }
+   ]
+  },
+  {
+   "id": "pt-a2-birthday",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "A festa surpresa",
+   "paragraphs": [
+    "— Joana, sabes que o Rui faz anos no sábado?",
+    "— Sei, claro! Vamos fazer alguma coisa?",
+    "— Estava a pensar numa festa surpresa. Podemos fazê-la lá em casa.",
+    "— Boa ideia! Eu faço o bolo. O Rui adora bolo de chocolate.",
+    "— Ótimo. Eu compro as bebidas e convido os amigos. Mas ele não pode saber de nada!",
+    "— E como é que ele vai lá a casa sem saber?",
+    "— Eu digo-lhe que vamos ver um filme lá em casa. Ele chega às oito e já estamos todos lá.",
+    "— Perfeito! Espero que ninguém diga nada."
+   ],
+   "names": [
+    "Joana",
+    "Rui"
+   ],
+   "glosses": [
+    {
+     "word": "fazer anos",
+     "reading": "",
+     "meaning": "to have a birthday"
+    }
+   ]
+  },
+  {
+   "id": "pt-a2-train-trip",
+   "level": 1,
+   "kind": "story",
+   "title": "Uma viagem de comboio",
+   "paragraphs": [
+    "No mês passado, a Inês e a irmã fizeram uma viagem de comboio de Lisboa ao Porto. A viagem demorou cerca de três horas.",
+    "No comboio, as duas irmãs conversaram muito, comeram sandes e viram as paisagens pela janela: campos verdes, pequenas aldeias e, perto do Porto, o mar.",
+    "No Porto, ficaram num hotel perto do rio Douro. À noite, comeram numa tasca típica e provaram uma francesinha, um prato muito famoso da cidade.",
+    "No dia seguinte, atravessaram a ponte D. Luís a pé e visitaram as caves do vinho do Porto, em Gaia. Ao fim da tarde, voltaram para Lisboa, cansadas mas muito contentes."
+   ],
+   "names": [
+    "Inês",
+    "Lisboa",
+    "Porto",
+    "Douro",
+    "D. Luís",
+    "Gaia"
+   ],
+   "glosses": [
+    {
+     "word": "paisagens",
+     "reading": "a paisagem",
+     "meaning": "landscape, scenery"
+    },
+    {
+     "word": "tasca",
+     "reading": "a tasca",
+     "meaning": "small traditional tavern"
+    },
+    {
+     "word": "francesinha",
+     "reading": "a francesinha",
+     "meaning": "Porto sandwich with meat, cheese and sauce"
+    }
+   ]
+  },
+  {
+   "id": "pt-a2-sardines",
+   "level": 1,
+   "kind": "info",
+   "title": "Os Santos Populares",
+   "paragraphs": [
+    "Em junho, há festas em muitas cidades de Portugal. Chamam-se Santos Populares. Em Lisboa, a festa mais importante é na noite de doze para treze de junho, a noite de Santo António.",
+    "Nessa noite, as ruas dos bairros antigos estão cheias de gente, de música e de luzes de muitas cores. As pessoas dançam, cantam e comem sardinhas assadas com pão.",
+    "No Porto, a grande festa é a de São João, na noite de vinte e três para vinte e quatro de junho. Aí também se anda pelas ruas até de manhã.",
+    "Para muitos portugueses, os Santos Populares são a melhor altura do ano para estar com os amigos na rua até tarde."
+   ],
+   "names": [
+    "Portugal",
+    "Lisboa",
+    "Santos Populares",
+    "Santo António",
+    "Porto",
+    "São João"
+   ],
+   "glosses": [
+    {
+     "word": "assadas",
+     "reading": "",
+     "meaning": "grilled"
+    }
+   ]
+  },
+  {
+   "id": "pt-b1-new-job",
+   "level": 2,
+   "kind": "story",
+   "title": "O primeiro dia de trabalho",
+   "paragraphs": [
+    "Na segunda-feira, o Hugo começou a trabalhar numa empresa de informática em Braga. Tinha acabado o curso há alguns meses e estava muito nervoso.",
+    "Acordou às seis da manhã, porque não queria chegar atrasado de maneira nenhuma. Estava tão ansioso que mal conseguiu tomar o pequeno-almoço.",
+    "Na empresa, a chefe dele, a engenheira Marta, mostrou-lhe o escritório e apresentou-o aos colegas. Todos foram simpáticos, mas o Hugo não conseguiu fixar os nomes de toda a gente.",
+    "À hora de almoço, foram todos juntos à cantina. Um colega mais velho contou que, no seu primeiro dia, tinha confundido o diretor com um estagiário novo. Toda a gente se riu e o Hugo finalmente conseguiu relaxar.",
+    "À noite, ligou à mãe. — Então, como correu? — perguntou ela. — Foi cansativo — respondeu o Hugo —, mas acho que vou gostar de trabalhar lá."
+   ],
+   "names": [
+    "Hugo",
+    "Braga",
+    "Marta"
+   ],
+   "glosses": [
+    {
+     "word": "informática",
+     "reading": "a informática",
+     "meaning": "computing, IT"
+    },
+    {
+     "word": "fixar",
+     "reading": "",
+     "meaning": "to memorise"
+    },
+    {
+     "word": "cantina",
+     "reading": "a cantina",
+     "meaning": "canteen"
+    },
+    {
+     "word": "confundir",
+     "reading": "",
+     "meaning": "to mistake one thing for another"
+    },
+    {
+     "word": "estagiário",
+     "reading": "o estagiário",
+     "meaning": "intern"
+    },
+    {
+     "word": "cansativo",
+     "reading": "",
+     "meaning": "tiring"
+    }
+   ]
+  },
+  {
+   "id": "pt-b1-flat-share",
+   "level": 2,
+   "kind": "dialogue",
+   "title": "As tarefas da casa",
+   "paragraphs": [
+    "— Malta, temos de falar. A cozinha está horrível. A loiça suja está no lava-loiça há três dias!",
+    "— Não é minha, Beatriz. Esta semana quase não comi em casa.",
+    "— Eu sei, Duarte. Não estou a culpar ninguém, mas assim não pode ser. Proponho que façamos uma escala de limpeza.",
+    "— E como é que isso funciona?",
+    "— É simples: somos três, por isso há três tarefas. Um limpa a cozinha, outro limpa a casa de banho e o terceiro leva o lixo e aspira o corredor. Todas as semanas trocamos.",
+    "— Parece-me justo. Mas o que acontece se alguém se esquecer?",
+    "— Nesse caso, tem de fazer o jantar para todos na semana seguinte — disse a Beatriz, a rir.",
+    "— Está bem, assim ninguém se esquece. Vou já pôr a escala no frigorífico."
+   ],
+   "names": [
+    "Beatriz",
+    "Duarte"
+   ],
+   "glosses": [
+    {
+     "word": "loiça",
+     "reading": "a loiça",
+     "meaning": "dishes"
+    },
+    {
+     "word": "lava-loiça",
+     "reading": "o lava-loiça",
+     "meaning": "kitchen sink"
+    },
+    {
+     "word": "escala de limpeza",
+     "reading": "a escala de limpeza",
+     "meaning": "cleaning rota"
+    },
+    {
+     "word": "aspirar",
+     "reading": "",
+     "meaning": "to vacuum"
+    }
+   ]
+  },
+  {
+   "id": "pt-b1-coffee",
+   "level": 2,
+   "kind": "info",
+   "title": "O café em Portugal",
+   "paragraphs": [
+    "Em Portugal, o café faz parte do dia a dia. Muitas pessoas bebem vários cafés por dia: de manhã, depois do almoço e a meio da tarde.",
+    "O café mais comum é o expresso: em Lisboa chama-se bica e no Porto, às vezes, cimbalino. É um café curto e forte, servido numa chávena pequena. Quem prefere café com leite pede um galão, que vem num copo alto.",
+    "Normalmente, os portugueses bebem o café ao balcão, em pé, e não demoram muito. Mas os cafés são também locais onde as pessoas se juntam, leem o jornal e discutem futebol com os vizinhos.",
+    "Mesmo com os preços mais altos dos últimos anos, um café em Portugal continua a ser bastante barato, sobretudo em comparação com outros países. Por isso, convidar alguém para um café é uma forma simples de passar um bocado com essa pessoa."
+   ],
+   "names": [
+    "Portugal",
+    "Lisboa",
+    "Porto"
+   ],
+   "glosses": [
+    {
+     "word": "comum",
+     "reading": "",
+     "meaning": "common"
+    },
+    {
+     "word": "expresso",
+     "reading": "o expresso",
+     "meaning": "espresso"
+    },
+    {
+     "word": "comparação",
+     "reading": "a comparação",
+     "meaning": "comparison"
+    },
+    {
+     "word": "cimbalino",
+     "reading": "o cimbalino",
+     "meaning": "espresso (Porto word)"
+    },
+    {
+     "word": "balcão",
+     "reading": "o balcão",
+     "meaning": "counter"
+    }
+   ]
+  },
+  {
+   "id": "pt-b1-grandma",
+   "level": 2,
+   "kind": "story",
+   "title": "A avó e o telemóvel",
+   "paragraphs": [
+    "A minha avó tem oitenta e três anos e vive sozinha numa aldeia no Alentejo. No aniversário dela, demos-lhe um telemóvel novo, para ela nos poder ver mais vezes.",
+    "Ao princípio, não ficou nada entusiasmada. — Para que é que eu quero isto? — perguntou. — Eu já tenho telefone, e funciona perfeitamente!",
+    "Por isso, no fim de semana seguinte fui visitá-la e expliquei-lhe tudo com calma: como fazer chamadas, como tirar fotografias e como escrever mensagens. Ao início, ela carregava muitas vezes nos botões errados e ficava irritada, mas não desistiu.",
+    "Duas semanas depois, recebi a primeira mensagem dela. Era curta e tinha muitos erros, mas no fim aparecia uma cara a sorrir.",
+    "Hoje em dia, liga-nos quase todas as noites por videochamada e já resolve sozinha quase todos os problemas com o telemóvel. Há pouco tempo, começou até a mandar fotografias das flores do quintal. Às vezes pergunto-me, sinceramente, quem é que ensinou quem."
+   ],
+   "names": [
+    "Alentejo"
+   ],
+   "glosses": [
+    {
+     "word": "entusiasmada",
+     "reading": "",
+     "meaning": "enthusiastic"
+    },
+    {
+     "word": "carregar",
+     "reading": "",
+     "meaning": "to press (a button)"
+    },
+    {
+     "word": "botões",
+     "reading": "o botão",
+     "meaning": "button"
+    },
+    {
+     "word": "videochamada",
+     "reading": "a videochamada",
+     "meaning": "video call"
+    }
+   ]
+  },
+  {
+   "id": "pt-b1-cork",
+   "level": 2,
+   "kind": "info",
+   "title": "A cortiça",
+   "paragraphs": [
+    "Portugal produz mais cortiça do que qualquer outro país do mundo. Este material vem de uma árvore, o sobreiro, que cresce sobretudo no Alentejo.",
+    "O mais interessante é que não é preciso cortar a árvore. A casca da árvore é tirada à mão, normalmente de nove em nove anos, e depois volta a crescer. Uma árvore destas pode viver mais de duzentos anos.",
+    "A maior parte deste material é usada para fazer rolhas para garrafas de vinho. Mas hoje em dia também se fazem com ele sapatos, malas, chapéus e até materiais para casas.",
+    "Como as árvores não são destruídas, a cortiça é considerada um material amigo do ambiente. Além disso, o sobreiro é a árvore nacional de Portugal e é protegido por lei."
+   ],
+   "names": [
+    "Portugal",
+    "Alentejo"
+   ],
+   "glosses": [
+    {
+     "word": "cortiça",
+     "reading": "a cortiça",
+     "meaning": "cork"
+    },
+    {
+     "word": "sobreiro",
+     "reading": "o sobreiro",
+     "meaning": "cork oak"
+    },
+    {
+     "word": "casca",
+     "reading": "a casca",
+     "meaning": "bark"
+    },
+    {
+     "word": "rolhas",
+     "reading": "a rolha",
+     "meaning": "cork, stopper"
+    }
+   ]
+  }
+ ]
+}

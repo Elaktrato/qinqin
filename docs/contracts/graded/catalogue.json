@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "graded/catalogue",
- "doc": "The answer of GET /api/library/graded (README, Catalogue), cut to four texts: each is the route's entry for that id, key for key. Go: server/internal/api/handlers_graded_test.go; web: apps/web/src/lib/features/reader/graded/catalogue.contract.test.ts.",
+ "doc": "The answer of GET /api/library/graded (README, Catalogue), cut to six texts (a German and a Russian one: a word language's length counts words): each is the route's entry for that id, key for key. Go: server/internal/api/handlers_graded_test.go; web: apps/web/src/lib/features/reader/graded/catalogue.contract.test.ts.",
  "answer": {
   "texts": [
    {
@@ -105,6 +105,48 @@
       "meaning": "to go to meet, to pick up"
      }
     ],
+    "humanReviewed": false
+   },
+   {
+    "id": "de-a1-new-flat",
+    "language": "de",
+    "scheme": "de-levels",
+    "level": 0,
+    "levelName": "≈ A1",
+    "levels": 3,
+    "kind": "story",
+    "title": "Die neue Wohnung",
+    "length": 71,
+    "names": [
+     "Anna",
+     "Lena"
+    ],
+    "glosses": [
+     {
+      "word": "glücklich",
+      "reading": "",
+      "meaning": "happy"
+     }
+    ],
+    "humanReviewed": false
+   },
+   {
+    "id": "ru-a1-hello",
+    "language": "ru",
+    "scheme": "ru-levels",
+    "level": 0,
+    "levelName": "A1",
+    "levels": 3,
+    "kind": "dialogue",
+    "title": "Привет!",
+    "length": 62,
+    "names": [
+     "Анна",
+     "Иван",
+     "Берлина",
+     "Москве"
+    ],
+    "glosses": [],
     "humanReviewed": false
    }
   ]

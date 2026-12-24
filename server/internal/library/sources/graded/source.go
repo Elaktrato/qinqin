@@ -131,7 +131,7 @@ func Catalogue(language string) []Entry {
 		for _, t := range f.Texts {
 			out = append(out, Entry{
 				ID: t.ID, Language: f.Language, Scheme: f.Scheme, Level: t.Level, LevelName: f.Levels[t.Level],
-				Levels: len(f.Levels), Kind: t.Kind, Title: t.Title, Length: Length(t), Names: t.Names,
+				Levels: len(f.Levels), Kind: t.Kind, Title: t.Title, Length: Length(f.Language, t), Names: t.Names,
 				Glosses: t.Glosses, HumanReviewed: f.HumanReviewed,
 			})
 		}

@@ -303,6 +303,7 @@
 	"reader.graded.kind.info": "Maklumat",
 	"reader.graded.kind.story": "Cerita",
 	"reader.graded.length": "{count, plural, other {# aksara}}",
+	"reader.graded.lengthWords": "{count, plural, other {# perkataan}}",
 	"reader.graded.level": "Tahap",
 	"reader.graded.loading": "Memuatkan bacaan bergred…",
 	"reader.graded.newWords": "{count, plural, other {# perkataan di atas tahap}}",
