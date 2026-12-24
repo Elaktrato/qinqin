@@ -259,3 +259,11 @@ jobs:
           name: lithuanian-packs-release
           path: ${{ runner.temp }}/release/*.zip
           retention-days: 30
+      # The committed theme decks (plugins/data/lt-decks) name lt-words and lt-words-ai words with their accents: a build
+      # that drops one or changes its accents fails here. Last, after the uploads, so a failing run still leaves the packs
+      # to rerun the decks command with (the Wiktionary extracts are not pinned: an edited accent shows up here).
+      - name: Check lt-decks against the dictionary packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          go run ./tools/lithuanianpacks decks --packs "$RUNNER_TEMP/packs" --check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"

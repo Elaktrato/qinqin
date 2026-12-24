@@ -54,6 +54,11 @@ var IDs = []string{
 	"case-endings",       // a Russian noun's case in a short sentence (#722)
 	"plurals",            // a Portuguese or Spanish noun's plural (#746, #207)
 	"verb-forms",         // a Portuguese or Spanish verb's form for a person and tense (#746, #207)
+	"affixes",            // a Malay verb's prefix (meN-, di-, ber-) in a sentence
+	"classifiers",        // a Malay noun's counting word (orang, ekor, buah ...)
+	"particles",          // a Korean noun's subject, topic or object particle in a short frame (#209)
+	"polite-forms",       // a Korean verb's polite present or past (#209)
+	"number-readings",    // a Korean number with its counter, native or Sino-Korean (#209)
 }
 
 var idPattern = regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)

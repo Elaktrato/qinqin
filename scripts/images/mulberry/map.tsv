@@ -1848,6 +1848,66 @@ ja	j:2858813	1	back	75	gloss	裏面
 ja	j:2859936	1	why	75	gloss	何故
 ja	j:2860960	1	cereal	75	gloss	シリアル
 ja	j:2869620	3	smooth	75	gloss	気持ちがいい
+lt	arbata|noun	0	teapot	100	manual	#206 Starter: tea
+lt	aštuoni|numeral	0	eight	100	manual	#206 Starter: eight
+lt	baltas|adjective	0	white	100	manual	#206 Starter: white
+lt	brolis|noun	0	brother	100	manual	#206 Starter: brother
+lt	cukrus|noun	0	sugar_white	100	manual	#206 Starter: sugar
+lt	dešimt|numeral	0	ten	100	manual	#206 Starter: ten
+lt	dešra|noun	0	salami_sausage	100	manual	#206 Starter: sausage
+lt	devyni|numeral	0	nine	100	manual	#206 Starter: nine
+lt	dirbti|verb	0	work_to	100	manual	#206 Starter: to work
+lt	du|numeral	0	two	100	manual	#206 Starter: two
+lt	dukra|noun	0	daughter	100	manual	#206 Starter: daughter
+lt	galva|noun	0	head	100	manual	#206 Starter: head
+lt	gaminti|verb	0	cook_to	100	manual	#206 Starter: to cook
+lt	geltonas|adjective	0	yellow	100	manual	#206 Starter: yellow
+lt	gerti|verb	0	drink_to	100	manual	#206 Starter: to drink
+lt	gydytojas|noun	0	doctor_1a	100	manual	#206 Starter: doctor
+lt	juodas|adjective	0	black	100	manual	#206 Starter: black
+lt	kava|noun	0	coffee	100	manual	#206 Starter: coffee
+lt	kavinė|noun	0	cafe	100	manual	#206 Starter: café
+lt	kelnės|noun	0	trousers	100	manual	#206 Starter: trousers
+lt	kepurė|noun	0	bobble_hat	100	manual	#206 Starter: hat, cap
+lt	keturi|numeral	0	four	100	manual	#206 Starter: four
+lt	klausyti|verb	0	hear_to	100	manual	#206 Starter: to listen
+lt	lėkštė|noun	0	plate_lipped	100	manual	#206 Starter: plate
+lt	mama|noun	0	mum_parent	100	manual	#206 Starter: mum
+lt	marškiniai|noun	0	shirt	100	manual	#206 Starter: shirt
+lt	mėlynas|adjective	0	blue_dark	100	manual	#206 Starter: blue
+lt	močiutė|noun	0	grandmother	100	manual	#206 Starter: grandmother
+lt	naktis|noun	0	night	100	manual	#206 Starter: night
+lt	nulis|numeral	0	Zero	100	manual	#206 Starter: zero
+lt	parduotuvė|noun	0	shop	100	manual	#206 Starter: shop
+lt	pasas|noun	0	personal_passport	100	manual	#206 Starter: passport
+lt	pavasaris|noun	0	spring	100	manual	#206 Starter: spring
+lt	penki|numeral	0	five	100	manual	#206 Starter: five
+lt	pienas|noun	0	milk_bottle	100	manual	#206 Starter: milk
+lt	pinigai|noun	0	money	100	manual	#206 Starter: money
+lt	raudonas|adjective	0	red	100	manual	#206 Starter: red
+lt	rudas|adjective	0	brown	100	manual	#206 Starter: brown
+lt	ruduo|noun	0	autumn	100	manual	#206 Starter: autumn
+lt	rytas|noun	0	morning	100	manual	#206 Starter: morning
+lt	šakutė|noun	0	fork	100	manual	#206 Starter: fork
+lt	šaldytuvas|noun	0	fridge	100	manual	#206 Starter: fridge
+lt	senelis|noun	0	grandfather	100	manual	#206 Starter: grandfather
+lt	septyni|numeral	0	seven	100	manual	#206 Starter: seven
+lt	šeši|numeral	0	six	100	manual	#206 Starter: six
+lt	sesuo|noun	0	sister	100	manual	#206 Starter: sister
+lt	sijonas|noun	0	skirt	100	manual	#206 Starter: skirt
+lt	spinta|noun	0	wardrobe	100	manual	#206 Starter: wardrobe
+lt	sriuba|noun	0	soup	100	manual	#206 Starter: soup
+lt	stalas|noun	0	table	100	manual	#206 Starter: table
+lt	stiklinė|noun	0	glass_drinking	100	manual	#206 Starter: glass
+lt	striukė|noun	0	jacket	100	manual	#206 Starter: jacket
+lt	sūnus|noun	0	son	100	manual	#206 Starter: son
+lt	tėtis|noun	0	dad_parent	100	manual	#206 Starter: dad
+lt	trys|numeral	0	three	100	manual	#206 Starter: three
+lt	vasara|noun	0	summer	100	manual	#206 Starter: summer
+lt	vienas|numeral	0	one	100	manual	#206 Starter: one
+lt	žalias|adjective	0	green	100	manual	#206 Starter: green
+lt	žiema|noun	0	winter	100	manual	#206 Starter: winter
+lt	žmona|noun	0	wife	100	manual	#206 Starter: wife
 ms	abang	0	brother	100	manual	#210 Starter: brother
 ms	anak lelaki	0	son	100	manual	#210 Starter: son
 ms	anak perempuan	0	daughter	100	manual	#210 Starter: daughter

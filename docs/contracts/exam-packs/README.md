@@ -1,6 +1,6 @@
 # Exam packs
 
-Practice exams for one level of one language (#659): `ja-exam-n1` holds questions at about JLPT N1, `zh-exam-hsk1` to
+Practice exams for one level of one language (#659): `ja-exam-n1`, `ja-exam-n2` and `ja-exam-n3` hold questions at about JLPT N1, N2 and N3, `zh-exam-hsk1` to
 `zh-exam-hsk4` questions at about HSK 1 to 4 (the new HSK, in force from July 2026). An exam pack
 is a collection of questions, each tagged with its section, its question type and, optionally, the dictionary word
 or grammar lesson it tests, and the paper the level's exam follows. A practice exam draws its questions from the
@@ -8,7 +8,7 @@ collection at random, type by type, as many as the paper asks; a reading text an
 they are always drawn together and shown on one screen. There is no listening part.
 
 Nothing in a pack is taken from a JLPT or HSK paper, a preparation book or other published material
-(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/zh-exam-hsk1/AUTHORING.md` to `plugins/data/zh-exam-hsk4/AUTHORING.md`).
+(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/ja-exam-n3/AUTHORING.md`, `plugins/data/zh-exam-hsk1/AUTHORING.md` to `plugins/data/zh-exam-hsk4/AUTHORING.md`).
 
 ## Authored files and the build
 
@@ -30,6 +30,8 @@ A type's `section` is fixed; the paper sets the order. The JLPT types:
 | Type | Section | Item | Stem |
 |---|---|---|---|
 | `kanji-reading` | `vocab` | one question | the sentence, the asked word underlined once as `__…__` |
+| `orthography` | `vocab` | one question | the sentence, the asked word underlined once as `__…__` (written for qinqin in kana, with spellings in kanji as the choices; the check enforces only the underline) |
+| `word-formation` | `vocab` | one question | the sentence with one gap `（　　）` (written for qinqin for a prefix, suffix or part of a compound) |
 | `context` | `vocab` | one question | the sentence with one gap `（　　）` |
 | `paraphrase` | `vocab` | one question | the sentence, the word to paraphrase underlined once as `__…__` |
 | `usage` | `vocab` | one question | the word whose use is asked; the choices are sentences using it |
@@ -266,10 +268,15 @@ it cannot read, and answers of questions not in `items`.
 
 ## Scores
 
-`jlpt` scoring: as on the JLPT, vocabulary and grammar together are *language knowledge*, and reading is the second scored part. Each
-part is right ÷ questions × 60, rounded. With both parts the score is out of 120 and passes at 67 (the real 100 of 180
-scaled to the two parts taken) with at least 19 in each part; one part alone is out of 60 and is "on track" at 34. A
-report says these are estimates.
+`jlpt` scoring follows the pack's `level`. At N1, N2 and N3, as on the JLPT, vocabulary and grammar together are
+*language knowledge*, and reading is the second scored part. Each part is right ÷ questions × 60, rounded. With both
+parts the score is out of 120 and passes at the level's real pass mark of 180 scaled to the 120 points taken, rounded
+up (N1 100 → 67, N2 90 → 60, N3 95 → 64), with at least 19 in each part; one part alone is out of 60 and is "on track"
+at half that pass mark, rounded up (34, 30, 32). At N4 and N5, as on the JLPT, language knowledge and reading are one
+scored section: right ÷ questions × 120, rounded, every question alike, passing at N4 90 → 60 and N5 80 → 54 (the real
+section minimum, 38 of 120, is below either and so left out); a one-part exam is scored on the same scale and is "on
+track" at the same mark. At every level an exam with no questions in one of the two parts counts as one part, whatever
+its plan, and stays out of score comparisons. An unknown level is scored as N1. A report says these are estimates.
 
 `hsk` scoring: as on the new HSK, each section taken (reading, writing) is right ÷ questions × 100, rounded, and the
 exam passes at 60% of the sections' total (the real HSK 1–4 pass at 60% of the whole paper, listening included). A

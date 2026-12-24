@@ -40,7 +40,10 @@ const info = {
 	license: 'CC-BY-4.0',
 	attribution: 'tests',
 	notice: '',
-	title: { en: 'Test course' }
+	title: { en: 'Test course' },
+	kind: 'base' as const,
+	about: {},
+	mark: ''
 };
 
 beforeEach(() => {

@@ -204,11 +204,12 @@ export const PAGES: PageEntry[] = [
 			'routes/courses/[...rest]/+page.svelte',
 			'lib/features/FeaturePage.svelte',
 			'lib/features/courses/CoursesPage.svelte',
+			'lib/features/courses/CoursesOverview.svelte',
 			'lib/features/courses/Roadmap.svelte',
 			'lib/features/courses/LessonPlayer.svelte'
 		],
 		owner: 'none',
-		views: ['roadmap', 'lesson', 'switched off']
+		views: ['overview', 'roadmap', 'lesson', 'switched off']
 	},
 	{
 		route: '/p/[plugin]/[...rest]',

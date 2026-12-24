@@ -5,9 +5,9 @@ flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and
 and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
-[der, die or das](#der-die-or-das-german) and translation, Russian, with
-[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills) and translation, Spanish, with
-[noun gender, plurals and verb forms](#spanish-grammar-drills) and translation, Korean, Lithuanian and Malay with translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
+[der, die or das](#der-die-or-das-german), [conjugation](#conjugation-in-german-spanish-portuguese-russian-and-lithuanian) and translation, Russian, with
+[noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
+[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean with translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -90,6 +90,32 @@ through its forms.
   a verb does not use are not asked (分かる has no potential, ござる only its polite forms). The word class comes from
   JMdict's part of speech, so a dictionary without parts of speech gives no conjugation items. The forms were reviewed
   by agents acting as Japanese teachers, not yet by a person.
+
+### Conjugation in German, Spanish, Portuguese, Russian and Lithuanian
+
+In these workspaces **Conjugation** drills the verbs you study, read from their conjugation tables (the ones the word
+page shows; a verb without a table is not asked). Each verb has an item per **tense** you switch on in Settings →
+Study → More study options → Conjugation; at the start these are on:
+
+| Language | On at the start | Off until you switch them on |
+| --- | --- | --- |
+| German | present, perfect (Perfekt) | simple past (Präteritum), Konjunktiv II |
+| Spanish | present, preterite (pretérito indefinido) | imperfect, future, conditional, present and imperfect subjunctive |
+| Portuguese | present, preterite (pretérito perfeito) | imperfect, future, conditional, present, imperfect and future subjunctive |
+| Russian | present, future (a perfective verb's), past | |
+| Lithuanian | present, past, future | past frequentative, conditional |
+
+Within a tense the questions take turns through its persons (European Portuguese vós is never asked; Spanish asks
+vosotros). A **new** item, or one you just got wrong, shows a form (hablaste) and asks whose it is: tap the pronoun
+(where two persons share the form, as German wir and sie gehen, only the one asked is among the choices, and a wrong
+answer names both). After that you **type the form** for
+the pronoun shown (tú ___) and press Enter or **Check**; **Show choices** offers up to four forms, one per spelling (Hard when right). Case,
+extra spaces and a final full stop do not count. Russian stress marks are optional and е is right for ё; Lithuanian
+accent marks are optional too. Spanish and Portuguese accents are spelling, so hablo is not habló. Where a cell has
+two forms (Lithuanian einame and einam), the second is right and the answer names the first.
+
+German has tables only for the verbs of the German Wiktionary dictionary (German with Croatian meanings), so a German
+workspace with only English meanings gets few or no items.
 
 ## Measure words (Chinese)
 
@@ -286,10 +312,57 @@ Latin America's (tomar is not shown as "chiefly Latin America"). The articles, p
 of the Spanish of Spain (`REVIEW-es.md`), not yet by a person; the words, their forms and meanings come from your
 Spanish dictionary (`es-words`).
 
+## Malay grammar drills
+
+Two drills for a Malay workspace that need no AI key, built from the words of your cards.
+
+- **Verb prefixes** shows a verb root you study with its meaning (baca, to read) and a short sentence with a gap
+  (Adik sedang ___ buku cerita.), and you choose among four forms: the one that fits and three that do not, such as
+  the other voice (dibaca for an active sentence, membaca for a passive one), a ber- or ter- form, or a wrong sound
+  change of meN- (menbaca for membaca, mentulis for menulis). After the answer the sentence is shown whole with its
+  English. A root is found by any of its listed forms, so a card for membaca practises baca too.
+- **Counting words** shows a noun you study counted with a number and a gap (tiga ___ kucing), and you choose its
+  counting word (penjodoh bilangan) among four: orang for people, ekor for animals, buah for things in general, biji,
+  helai, batang, keping and others. Every counting word a teacher accepts for the noun counts as right, and none of
+  them is offered as a wrong choice; buah is never a wrong choice for a thing. After the answer the phrase is shown
+  whole with what the counting word counts.
+
+The sentences, the counting words and the nouns they count are in
+`apps/web/src/lib/features/practice/grammarData/ms.json` (CC BY 4.0): about 100 frequent verb roots with 183
+sentences, and 157 everyday nouns. They were written for qinqin and reviewed by AI agents acting as teachers of
+Malaysian Malay (`REVIEW-ms.md`), not yet by a person. Only the words that file lists are asked.
+
+## Korean drills
+
+Three drills for a Korean workspace. They do not need your cards: their sentences, verbs and numbers are a list written
+for qinqin, so they are there from the first day. Each question is an item with its own schedule; a right answer is
+Good, a wrong one Again, and missed items go into the [mistake notebook](Mistake-notebook).
+
+- **Particles** shows a short sentence with a noun and a blank (누가 왔어요? — 친구___ 왔어요.) and four choices, each
+  the noun with a particle: the right one, the same particle's other form (친구이: the noun's last sound decides
+  between 이 and 가, 은 and 는, 을 and 를) and the two other particles in the form that fits the noun (친구는, 친구를: the
+  sentence decides). The sentences make one function clear: the answer to a question asking who or what does something
+  (이/가), the answer to a question asking what or whom someone eats, buys or meets (을/를), and a contrast after
+  "X는 …. 그런데" (은/는). Where a sentence also allows 은/는 as a contrast (오늘은 시간은 없어요), 에 is offered in
+  its place.
+- **Polite forms** shows a verb or adjective in its dictionary form (듣다) and asks its polite present (들어요) or
+  polite past (들었어요) among up to four forms: the right one, the mistakes its class invites (듣어요 for an irregular
+  verb conjugated as a regular one, 이워요 for a regular verb treated as irregular, 먹아요 with the other vowel, 되요 and
+  됬어요, 가아요 left uncontracted) and the other tense. Regular verbs, 하다 verbs and the ㅂ, ㄷ, ㅅ, 르, ㅎ and 으
+  irregulars; ㄹ verbs are regular in these forms (살아요).
+- **Korean numbers** shows a number in digits with its counter (사과 3개, 사무실은 3층, 6월) and asks how it is read:
+  native Korean before 개, 명, 살, 시, 마리, 잔, 권 and 시간 (세 개, with 한, 두, 세, 네 and 스무 before a counter, not
+  하나, 둘, 셋, 넷, 스물), Sino-Korean before 분, 원, 층, 월, 일 and 개월 (삼 층; June and October are 유월 and 시월).
+  From 20 up a count of things or people does not offer the Sino-Korean reading as wrong (이십 명 is heard too), and
+  개월 is asked from 6 months up (세 개월 is heard too).
+
+The sentences, verbs with their classes and forms, and counters are in
+`apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY 4.0), reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW-ko.md`).
+
 ## Practice exams (Japanese and Chinese)
 
 **Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
-the workspace's language (bundled: JLPT N1, `ja-exam-n1`; HSK 1 to 4, `zh-exam-hsk1` to `zh-exam-hsk4`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading, 110 minutes),
+the workspace's language (bundled: JLPT N1, N2 and N3, `ja-exam-n1` to `ja-exam-n3`; HSK 1 to 4, `zh-exam-hsk1` to `zh-exam-hsk4`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -298,8 +371,10 @@ a **short exam** (the same parts, fewer questions, 30 minutes) or **one part onl
   back to it, and see what is open in the question list and on the check page before you **hand in**. When the time
   ends, the exam is handed in as it stands. If you leave, the exam waits, but the clock keeps going; if the time runs out while you are away, it is handed in the next time you open Practice exams.
   **Show the instructions in my language** translates the exam's Japanese instructions where the pack has them.
-- The **report** shows language knowledge and reading on the JLPT's 0–60 scale, an estimate of passing (67 of 120,
-  at least 19 in each part; one part alone: 34 of 60), the results by question type, every missed question with its
+- The **report** shows language knowledge and reading on the JLPT's 0–60 scale and an estimate of passing: the
+  level's pass mark scaled to the 120 points of the two parts (N1 67, N2 60, N3 64), at least 19 in each part, and, at
+  N1–N3, half the pass mark for one part alone. At N4 and N5 the JLPT counts both parts as one section, so the report
+  shows one score out of 120 (pass N4 60, N5 54), and a single part is scored on the same 120 scale. Then come the results by question type, every missed question with its
   explanation, the **words to add** as cards (to your general deck) and the **grammar to repeat** with links to its
   lessons. With an AI key, **Ask the tutor** writes a short note on what to work on next. **Print or save as PDF**
   opens a printable report. Earlier reports and a score trend are under **All reports**.

@@ -69,5 +69,14 @@
   "reviewers": [
    { "id": "ko-labeller", "kind": "agent", "stage": "suggest", "role": "A lexicographer and teacher of Korean as a foreign language who wrote the tables from the Basic Korean Dictionary's semantic categories and topics to the topic list, and labels the words the tables leave without a topic (and the ones where they are wrong), using their krdict-en meanings." }
   ]
+ },
+ "lt": {
+  "attribution": "Topic labels for Lithuanian words, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 4.0: topics suggested by an agent and reviewed by agents acting as native-speaker teachers of Lithuanian, not yet by a person. Adapted from: English Wiktionary (Wiktionary contributors, https://en.wiktionary.org, CC BY-SA 4.0), whose Lithuanian entries key the labels (the lt-words pack, via kaikki.org) and whose meanings the agents read (enwiktionary-lt-en), with the AI-written meanings of lt-en-ai; FrequencyWords (Hermit Dave, https://github.com/hermitdave/FrequencyWords, from OpenSubtitles 2018, CC BY-SA 4.0), whose Lithuanian list and the lt-levels placements chose the words. Licence: https://creativecommons.org/licenses/by-sa/4.0/",
+  "reviewers": [
+   { "id": "lt-labeller", "kind": "agent", "stage": "suggest", "role": "An experienced lexicographer and teacher of Lithuanian as a foreign language who labels each word with topics from the list, using its English dictionary meanings." },
+   { "id": "lt-teacher-1", "kind": "agent", "stage": "review", "role": "A native Lithuanian speaker from Vilnius who has taught Lithuanian to adult foreigners at a university language centre for fifteen years, A1 to B1, and builds theme-based course units." },
+   { "id": "lt-teacher-2", "kind": "agent", "stage": "review", "role": "A native Lithuanian speaker from Kaunas who trains teachers of Lithuanian as a foreign language and writes graded readers for beginners and intermediate learners; watches for dictionary senses that are rare or dated in today's Lithuanian." },
+   { "id": "lt-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native Lithuanian speaker who heads the Lithuanian-for-foreigners programme of a Vilnius language school and designs its A1-B1 curriculum; decides where the two teachers disagree." }
+  ]
  }
 }

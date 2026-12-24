@@ -63,6 +63,8 @@
 //   p. the Spanish packs (#207, SPANISH_PACKS): rule l for "language": "es" (docs/sources.md, "Spanish (#207)").
 //   q. the Lithuanian packs (#206, LITHUANIAN_PACKS): rule l for "language": "lt" (docs/sources.md, "Lithuanian
 //      (#206)").
+//   r. a pack built from another bundled pack (DERIVED_PACKS: zh-sentences-tatoeba-chars) carries its source's
+//      version (derivedProblems).
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -84,18 +86,24 @@ export const PROJECT_PACKS = [
 	'ms-grammar',
 	'ms-course',
 	'lt-grammar',
+	'lt-decks',
+	'lt-course',
 	'pt-decks',
 	'ko-grammar',
 	'ko-grammar-de',
 	'ms-decks',
 	'ko-decks',
+	'ko-course',
 	'es-grammar',
 	'es-grammar-de',
 	'es-decks',
 	'ja-lemma',
 	'zh-course',
 	'ja-course',
+	'ja-keigo',
 	'ja-exam-n1',
+	'ja-exam-n2',
+	'ja-exam-n3',
 	'zh-exam-hsk1',
 	'zh-exam-hsk2',
 	'zh-exam-hsk3',
@@ -216,7 +224,8 @@ const EMBEDDED_PROJECT_DATA = [
 	// The look-alike character sets (#228), bundled in the web app.
 	['apps/web/src/lib/features/practice/lookAlikes/data', true],
 	// The Russian grammar drills' aspect pairs, sentence frames and skip list (#722) and the Portuguese and Spanish ones'
-	// articles, person cues and skip lists (#746, #207), bundled in the web app.
+	// articles, person cues and skip lists (#746, #207), and the Korean drills' frames, verbs and counters (#209),
+	// bundled in the web app.
 	['apps/web/src/lib/features/practice/grammarData', true],
 	// The estimated JLPT word list's project lists (#219): TSV files, so only their NOTICE is checked.
 	['scripts/jlpt-words', false]
@@ -446,6 +455,26 @@ export const RUSSIAN_PACKS = {
 /** A licence written as SPDX or in words compares alike: "CC-BY-SA-4.0" and "CC BY-SA 4.0". */
 const licenceWords = (s) => s.toUpperCase().replace(/[-_\s]+/g, ' ');
 
+/**
+ * Packs built from another bundled pack, with no source of their own: { derived: source }. The derived pack carries
+ * its source's version, so a new source (a re-pinned Tatoeba export) is caught until the derived one is rebuilt.
+ */
+export const DERIVED_PACKS = { 'zh-sentences-tatoeba-chars': 'zh-sentences-tatoeba' };
+
+/** derivedProblems: a derived pack whose version is not its source's (`versions`: pack id → manifest version). */
+export function derivedProblems(versions) {
+	const problems = [];
+	for (const [id, source] of Object.entries(DERIVED_PACKS)) {
+		if (!versions.has(id) || !versions.has(source)) continue;
+		if (versions.get(id) !== versions.get(source)) {
+			problems.push(
+				`${id}: version ${versions.get(id)} is not its source ${source}'s ${versions.get(source)}; rebuild it (go run ./tools/tatoeba chars, from server/)`
+			);
+		}
+	}
+	return problems;
+}
+
 /** remoteRows reads remote-packs.tsv rows as [id, language, gloss]; none without the file. */
 function remoteRows(root) {
 	const file = join(root, 'plugins/data/remote-packs.tsv');
@@ -542,7 +571,6 @@ export const KOREAN_PACKS = {
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
-
 // ---- Rule q: the Lithuanian packs (#206) ----
 
 /**
@@ -562,7 +590,9 @@ export const LITHUANIAN_PACKS = {
 	'lt-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
 	'lt-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'lt-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'lt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
+	'lt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'lt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'lt-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p and q). */
@@ -578,7 +608,13 @@ const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ms', name: 'Malay', table: MALAY_PACKS, tableName: 'MALAY_PACKS', section: 'Malay (#210)' },
 	{ lang: 'ko', name: 'Korean', table: KOREAN_PACKS, tableName: 'KOREAN_PACKS', section: 'Korean' },
 	{ lang: 'es', name: 'Spanish', table: SPANISH_PACKS, tableName: 'SPANISH_PACKS', section: 'Spanish (#207)' },
-	{ lang: 'lt', name: 'Lithuanian', table: LITHUANIAN_PACKS, tableName: 'LITHUANIAN_PACKS', section: 'Lithuanian (#206)' }
+	{
+		lang: 'lt',
+		name: 'Lithuanian',
+		table: LITHUANIAN_PACKS,
+		tableName: 'LITHUANIAN_PACKS',
+		section: 'Lithuanian (#206)'
+	}
 ];
 
 /**
@@ -1009,6 +1045,7 @@ export function checkSources(root) {
 	}
 
 	problems.push(...generatedProblems(root, versions));
+	problems.push(...derivedProblems(versions));
 
 	const docFile = join(root, 'docs/sources.md');
 	if (!existsSync(docFile)) {

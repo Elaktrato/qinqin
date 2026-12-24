@@ -31,6 +31,16 @@ const COMPANION_KINDS: readonly CompanionKind[] = [
 	'speaking'
 ];
 
+/**
+ * The kinds a character card (a Chinese word written with one character, 是;
+ * a course's script lesson) gets besides writing: its sentences
+ * (zh-sentences-tatoeba-chars) make the word salad and the cloze, its pinyin
+ * the tone card. A character's meanings are too many and too loose for
+ * reverse, listening, dictation and speaking (the server's eligibility rules
+ * agree), and its one writing card stays the only one.
+ */
+const CHARACTER_KINDS: readonly CompanionKind[] = ['sentence', 'tone', 'cloze'];
+
 /** A not-yet-created card of `kind` for a vocab card's entry. */
 export interface CompanionItem {
 	cardId: string;
@@ -137,9 +147,11 @@ export function planCompanions({
 	const isPlannable = (card: StudyCard, kind: CompanionKind): boolean => {
 		if (card.skipKinds?.includes(kind)) return false;
 		if (card.entryKind !== 'character') return true;
-		if (kind !== 'writing') return false;
-		const first = firstReview.get(card.id);
-		return first !== undefined && day.dayOf(first) < today;
+		if (kind === 'writing') {
+			const first = firstReview.get(card.id);
+			return first !== undefined && day.dayOf(first) < today;
+		}
+		return CHARACTER_KINDS.includes(kind);
 	};
 
 	// Opt-in kinds: which one a word gets (at most one, reverse first).

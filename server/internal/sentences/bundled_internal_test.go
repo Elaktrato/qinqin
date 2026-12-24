@@ -13,7 +13,7 @@ import (
 // packs, carry a valid notice and pass the importer's checks of
 // sentences.json. Until then there is nothing to check.
 func TestBundledTatoebaPacksParse(t *testing.T) {
-	for _, id := range []string{"zh-sentences-tatoeba", "ja-sentences-tatoeba"} {
+	for _, id := range []string{"zh-sentences-tatoeba", "zh-sentences-tatoeba-chars", "ja-sentences-tatoeba"} {
 		dir := filepath.Join("..", "..", "..", "plugins", "data", id)
 		if _, err := os.Stat(dir); os.IsNotExist(err) {
 			t.Logf("%s not generated yet (go run ./tools/tatoeba build)", id)
