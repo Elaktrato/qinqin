@@ -1,0 +1,1106 @@
+[
+	{
+		"id": "n5-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ゆうびんきょくで　きってを　二（　　）　買いました。",
+		"choices": [
+			"まい",
+			"ほん",
+			"ひき",
+			"だい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Thin, flat things such as stamps, paper and shirts are counted with 〜まい (枚). 〜ほん is for long, thin things like pens, 〜ひき for small animals and 〜だい for machines and vehicles, so none of them fits stamps.",
+			"ja": "切手のように薄くて平らな物は「〜まい（枚）」で数える。「〜ほん」はペンなど細長い物、「〜ひき」は小さい動物、「〜だい」は機械や車を数えるときに使うので、切手には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "枚",
+				"reading": "まい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ペンを　五（　　）　もって　います。",
+		"choices": [
+			"ほん",
+			"さつ",
+			"まい",
+			"こ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Long, thin things such as pens, pencils and bottles are counted with 〜ほん (本). 〜さつ counts books, 〜まい flat things like paper, and 〜こ small round things like apples, so they do not fit pens.",
+			"ja": "ペンや鉛筆、瓶のような細長い物は「〜ほん（本）」で数える。「〜さつ」は本やノート、「〜まい」は紙のような平らな物、「〜こ」はりんごのような小さい物を数えるので、ペンには合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "本",
+				"reading": "ほん"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "いえに　ちいさい　ねこが　二（　　）　います。",
+		"choices": [
+			"だい",
+			"ほん",
+			"ひき",
+			"さつ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Small animals such as cats, dogs and fish are counted with 〜ひき (匹). 〜だい is for machines and cars, 〜ほん for long, thin things and 〜さつ for books; none of them is used for animals.",
+			"ja": "猫や犬、魚のような小さい動物は「〜ひき（匹）」で数える。「〜だい」は機械や車、「〜ほん」は細長い物、「〜さつ」は本を数える言葉で、動物には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "匹",
+				"reading": "ひき"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "店の　前に　じてんしゃが　四（　　）　とまって　います。",
+		"choices": [
+			"だい",
+			"ひき",
+			"まい",
+			"こ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Bicycles, cars and machines are counted with 〜だい (台). 〜ひき is for small animals, 〜まい for thin, flat things and 〜こ for small objects such as apples or eggs, so they do not fit bicycles.",
+			"ja": "自転車や車、機械は「〜だい（台）」で数える。「〜ひき」は小さい動物、「〜まい」は薄くて平らな物、「〜こ」はりんごや卵のような小さい物を数えるので、自転車には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "台",
+				"reading": "だい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "としょかんで　本を　二（　　）　かりました。",
+		"choices": [
+			"まい",
+			"ほん",
+			"だい",
+			"さつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Books and notebooks are counted with 〜さつ (冊). Although a book is 本, 〜ほん counts long, thin things, not books; 〜まい counts single sheets and 〜だい machines.",
+			"ja": "本やノートは「〜さつ（冊）」で数える。「本」という字があっても「〜ほん」は細長い物を数える言葉で、本には使わない。「〜まい」は紙一枚一枚、「〜だい」は機械を数える。"
+		},
+		"tests": {
+			"word": {
+				"form": "冊",
+				"reading": "さつ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あさ、コーヒーを　二（　　）　飲みました。",
+		"choices": [
+			"まい",
+			"はい",
+			"さつ",
+			"だい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Cups or glasses of a drink are counted with 〜はい (杯): にはい is two cups. 〜まい counts flat things, 〜さつ books and 〜だい machines; none of them counts drinks.",
+			"ja": "コーヒーやお茶などを何杯飲んだかは「〜はい（杯）」で数える。「〜まい」は平らな物、「〜さつ」は本、「〜だい」は機械を数える言葉なので、飲み物には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "杯",
+				"reading": "はい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "スーパーで　たまごを　十（　　）　買いました。",
+		"choices": [
+			"まい",
+			"だい",
+			"こ",
+			"さつ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Small, roundish objects such as eggs, apples and sweets are counted with 〜こ (個): ten eggs are じゅっこ. 〜まい is for thin, flat things, 〜だい for machines and cars and 〜さつ for books, so none of them fits eggs.",
+			"ja": "卵やりんごのような小さい物は「〜こ（個）」で数え、十個は「じゅっこ」と読む。「〜まい」は薄くて平らな物、「〜だい」は機械や車、「〜さつ」は本を数える言葉で、卵には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "個",
+				"reading": "こ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "とても　あつかったので、（　　）を　あびました。",
+		"choices": [
+			"プール",
+			"ラジオ",
+			"ドア",
+			"シャワー"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "シャワーを　あびる means to take a shower, a natural thing to do on a hot day. あびる (to pour over oneself) is not used with プール (a pool; you swim in it), ラジオ (a radio) or ドア (a door).",
+			"ja": "「シャワーをあびる」は暑い日に体を洗うことで、文に合う。「あびる」は「プール」（中で泳ぐ所）、「ラジオ」、「ドア」とは一緒に使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "シャワー",
+				"reading": "シャワー"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "こんばん　ともだちの　いえで（　　）を　します。みんなで　ごはんを　食べて、うたを　うたいます。",
+		"choices": [
+			"テスト",
+			"デパート",
+			"レストラン",
+			"パーティー"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Eating together and singing at a friend's house is a party, パーティー. テスト is a test, and デパート (a department store) and レストラン (a restaurant) are places, not something you do at a house with する.",
+			"ja": "友だちの家でみんなで食べたり歌ったりするのは「パーティー」である。「テスト」は試験で、ご飯を食べて歌うことではない。「デパート」と「レストラン」は場所なので、「家で〜をします」の形に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "パーティー",
+				"reading": "パーティー"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この　ビルは　高いので、（　　）で　十かいへ　行きます。",
+		"choices": [
+			"ポケット",
+			"テーブル",
+			"エレベーター",
+			"カメラ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In a tall building you go up to the tenth floor by エレベーター, the lift. ポケット (a pocket), テーブル (a table) and カメラ (a camera) cannot take you upstairs.",
+			"ja": "高いビルで十階へ上がるときに乗るのは「エレベーター」である。「ポケット」「テーブル」「カメラ」は人を上の階へ運ぶ物ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "エレベーター",
+				"reading": "エレベーター"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あには　毎ばん　へやで（　　）を　ひいて、うたを　うたいます。",
+		"choices": [
+			"テレビ",
+			"ラジオ",
+			"ギター",
+			"カメラ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ひく here means to play a stringed instrument, and you sing while playing the ギター (guitar). テレビ, ラジオ and カメラ are not instruments, so ひく does not go with them.",
+			"ja": "「ひく」は楽器を演奏することで、歌いながら弾くのは「ギター」である。「テレビ」「ラジオ」「カメラ」は楽器ではないので、「ひく」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ギター",
+				"reading": "ギター"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "かぎは　コートの（　　）に　入れました。",
+		"choices": [
+			"ボタン",
+			"ネクタイ",
+			"スリッパ",
+			"ポケット"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "A key is put into the ポケット (pocket) of a coat. A ボタン (button) has no space to put things in, and ネクタイ (a tie) and スリッパ (slippers) are not parts of a coat.",
+			"ja": "鍵を入れる所はコートの「ポケット」である。「ボタン」には物を入れられない。「ネクタイ」と「スリッパ」はコートの一部ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ポケット",
+				"reading": "ポケット"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎あさ　ラジオで　七時の（　　）を　聞きます。",
+		"choices": [
+			"ノート",
+			"ニュース",
+			"ハンカチ",
+			"テーブル"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "What you listen to on the radio at seven o'clock is the ニュース (news). ノート (a notebook), ハンカチ (a handkerchief) and テーブル (a table) are things, not something you hear on the radio.",
+			"ja": "朝七時にラジオで聞くのは「ニュース」である。「ノート」「ハンカチ」「テーブル」は物で、ラジオで聞くことはできない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ニュース",
+				"reading": "ニュース"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "そとは　日が　つよいので、ぼうしを（　　）　出かけます。",
+		"choices": [
+			"はいて",
+			"かぶって",
+			"きて",
+			"しめて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A hat is put on with かぶる. はく is for shoes and trousers, きる for shirts and coats, and しめる for a tie or a belt; none of them is used with ぼうし.",
+			"ja": "帽子は「かぶる」と言う。「はく」は靴やズボン、「きる」はシャツやコート、「しめる」はネクタイやベルトに使う言葉で、帽子には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "かぶる",
+				"reading": "かぶる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "かさが　なくて、雨の　中で　とても（　　）。",
+		"choices": [
+			"おぼえました",
+			"こたえました",
+			"こまりました",
+			"ならびました"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Having no umbrella in the rain is a problem, so こまりました (I was in trouble) fits. おぼえる (to remember), こたえる (to answer) and ならぶ (to line up) do not describe how you feel without an umbrella.",
+			"ja": "雨なのに傘がないのは困ることなので「こまりました」が合う。「おぼえる」は覚えること、「こたえる」は答えること、「ならぶ」は列を作ることで、傘がないときの気持ちを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "困る",
+				"reading": "こまる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ともだちの　でんわばんごうを（　　）ので、でんわが　できません。",
+		"choices": [
+			"おぼえた",
+			"おしえた",
+			"ならべた",
+			"わすれた"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "You cannot call a friend because you forgot the number, わすれた. If you had remembered it (おぼえた) you could call; おしえた (taught, told someone) and ならべた (lined up) do not explain why you cannot call.",
+			"ja": "電話番号を「わすれた」から電話ができない、という意味になる。「おぼえた」なら電話できるはずである。「おしえた」は人に知らせたこと、「ならべた」は物を並べたことで、電話ができない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "忘れる",
+				"reading": "わすれる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "さむいので、まどを（　　）　ください。",
+		"choices": [
+			"あけて",
+			"しめて",
+			"おして",
+			"かけて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When it is cold you ask someone to close the window, しめる. あける (to open) would make the room colder, and おす (to push) and かける (to hang, to put on) are not used for closing a window.",
+			"ja": "寒いときは窓を「しめる」と頼むのが自然である。「あける」と部屋はもっと寒くなる。「おす」は押すこと、「かける」はかけることで、窓を閉める意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "閉める",
+				"reading": "しめる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "へやを　出る　ときは、でんきを（　　）　ください。",
+		"choices": [
+			"けして",
+			"つけて",
+			"しめて",
+			"ぬいで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When you leave a room you turn the light off, でんきを　けす. つける (to turn on) is the opposite, しめる is for doors and windows, and ぬぐ is for taking off clothes.",
+			"ja": "部屋を出るときは電気を「けす」のが自然である。「つける」は反対の意味、「しめる」はドアや窓に、「ぬぐ」は服や靴に使う言葉である。"
+		},
+		"tests": {
+			"word": {
+				"form": "消す",
+				"reading": "けす"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "えきから　学校まで　あるいて　十五分（　　）。",
+		"choices": [
+			"かかります",
+			"なります",
+			"できます",
+			"つきます"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "かかる is used for the time something takes: it takes fifteen minutes on foot. なる (to become), できる (can) and つく (to arrive) cannot follow a length of time this way.",
+			"ja": "「かかる」は時間がどのくらい必要かを表し、歩いて十五分かかるという意味になる。「なる」「できる」「つく」は「十五分」の後にこの意味では使えない。"
+		},
+		"tests": {
+			"word": {
+				"form": "掛かる",
+				"reading": "かかる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "はるに　なって、こうえんの　花が　たくさん（　　）。",
+		"choices": [
+			"ふりました",
+			"なきました",
+			"ふきました",
+			"さきました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Flowers bloom, さく, in spring. ふる is used for rain and snow, なく for crying or the sounds of birds and animals, and ふく for wind; none of them is what flowers do.",
+			"ja": "春に花が開くことを「さく」と言う。「ふる」は雨や雪、「なく」は人や動物が泣く・鳴くこと、「ふく」は風に使う言葉で、花には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "咲く",
+				"reading": "さく"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "となりの　いえの　あかちゃんが　おおきい　こえで（　　）　います。",
+		"choices": [
+			"ないて",
+			"さいて",
+			"ふいて",
+			"はれて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A baby crying in a loud voice is ないて います. さく is for flowers, ふく for wind and はれる for fine weather; none of them is something a baby does.",
+			"ja": "赤ちゃんが大きい声で「ないて」いる、という意味になる。「さく」は花、「ふく」は風、「はれる」は天気に使う言葉で、赤ちゃんには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "泣く",
+				"reading": "なく"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "店の　人を（　　）、水を　もらいました。",
+		"choices": [
+			"よんで",
+			"あそんで",
+			"のんで",
+			"すんで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To get water in a shop or restaurant you call a staff member over, よぶ. あそぶ (to play), のむ (to drink) and すむ (to live) cannot take 店の人を as their object in this sense.",
+			"ja": "店の人に来てもらうために「よぶ」ので、水をもらえた。「あそぶ」は遊ぶこと、「のむ」は飲むこと、「すむ」は住むことで、「店の人を」と一緒に使えない。"
+		},
+		"tests": {
+			"word": {
+				"form": "呼ぶ",
+				"reading": "よぶ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "先生の　しつもんに　おおきい　こえで（　　）。",
+		"choices": [
+			"ききました",
+			"こたえました",
+			"ならいました",
+			"かえしました"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You answer a question: しつもんに　こたえる. きく is asking, which the teacher did; ならう (to learn) and かえす (to give back) are not used with しつもんに.",
+			"ja": "質問には「こたえる」と言う。「きく」は質問をする側の動作で、先生がしたことである。「ならう」は習うこと、「かえす」は物を返すことで、「質問に」とは使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "答える",
+				"reading": "こたえる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "やすみの　日に、かぞくで　デパートへ（　　）。",
+		"choices": [
+			"かえりました",
+			"はたらきました",
+			"はじまりました",
+			"出かけました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "On a day off the family went out to the department store, 出かけました. You return (かえる) to your home, not to a shop; はたらく (to work) does not go with へ, and はじまる (to begin) is used for events, not people.",
+			"ja": "休みの日に家族でデパートへ「でかけた」という意味になる。「かえる」は家など自分の所に戻ることで、デパートには使わない。「はたらく」は「へ」と使わず、「はじまる」は人ではなく行事などに使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "出かける",
+				"reading": "でかける"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きょうは　一日中　あるいたので、とても（　　）。",
+		"choices": [
+			"おぼえました",
+			"つかれました",
+			"わすれました",
+			"こたえました"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After walking all day you are very tired, つかれました. おぼえる (to remember), わすれる (to forget) and こたえる (to answer) are not a result of walking a lot.",
+			"ja": "一日中歩いたので「つかれた」という意味になる。「おぼえる」「わすれる」「こたえる」は、たくさん歩いた結果として起こることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "疲れる",
+				"reading": "つかれる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "わたしは　毎しゅう　山田先生に　ピアノを（　　）　います。",
+		"choices": [
+			"かして",
+			"かえして",
+			"あらって",
+			"ならって"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Taking piano lessons from a teacher every week is 先生に　ピアノを　ならう. かす (to lend) and かえす (to give back) are used for things you borrow, and あらう (to wash) makes no sense with a piano lesson.",
+			"ja": "毎週先生からピアノを教えてもらうことを「ならう」と言う。「かす」「かえす」は物の貸し借りに使い、「あらう」は洗うことで、先生とのピアノのレッスンに合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "習う",
+				"reading": "ならう"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "つぎの　かどを　右に（　　）　ください。",
+		"choices": [
+			"のぼって",
+			"おりて",
+			"まがって",
+			"すわって"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Turning right at the next corner is 右に　まがる. のぼる (to climb), おりる (to get off, to go down) and すわる (to sit down) are not used for changing direction at a corner.",
+			"ja": "角で右に進む方向を変えることを「まがる」と言う。「のぼる」は上へ行くこと、「おりる」は乗り物から出ることや下へ行くこと、「すわる」は座ることで、角を右へ行く意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "曲がる",
+				"reading": "まがる"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この　おかしは　さとうが　たくさん　入って　いて、とても（　　）です。",
+		"choices": [
+			"からい",
+			"あまい",
+			"まるい",
+			"ほそい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A sweet with a lot of sugar in it is あまい (sweet). からい means hot or salty, the taste of pepper, and まるい (round) and ほそい (thin) describe shape, which sugar does not change.",
+			"ja": "砂糖がたくさん入っているので味は「あまい」。「からい」は唐辛子などの辛い味で、砂糖とは関係がない。「まるい」「ほそい」は形を表す言葉で、砂糖の量とは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "甘い",
+				"reading": "あまい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "車が　おおい　道を　はしって　わたるのは（　　）です。",
+		"choices": [
+			"うるさい",
+			"つまらない",
+			"あぶない",
+			"おもい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Running across a road with many cars is dangerous, あぶない. うるさい (noisy) describes sound, つまらない (boring) and おもい (heavy) do not describe the risk of crossing.",
+			"ja": "車が多い道を走って渡るのは「あぶない」。「うるさい」は音が大きいこと、「つまらない」はおもしろくないこと、「おもい」は重さのことで、道を渡る危険を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "危ない",
+				"reading": "あぶない"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "にちようびの　こうえんは、子どもが　たくさん　いて（　　）です。",
+		"choices": [
+			"にぎやか",
+			"しずか",
+			"ひま",
+			"べんり"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A park full of children is lively, にぎやか. しずか (quiet) is the opposite, ひま (free, not busy) describes a person's time, and べんり (convenient) has nothing to do with many children being there.",
+			"ja": "子どもがたくさんいる公園は「にぎやか」である。「しずか」は反対の意味、「ひま」は人の時間があること、「べんり」は役に立つことで、子どもが多い様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "賑やか",
+				"reading": "にぎやか"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "マリアさんは　日本語が（　　）です。むずかしい　本も　よく　読みます。",
+		"choices": [
+			"へた",
+			"きらい",
+			"ひま",
+			"じょうず"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Someone who often reads difficult books in Japanese is good at it, じょうず. へた (poor at) and きらい (dislike) do not fit someone who reads hard books often, and ひま (free) is not used with 日本語が.",
+			"ja": "難しい本もよく読むので、日本語が「じょうず」である。「へた」や「きらい」なら難しい本をよく読むことと合わない。「ひま」は時間があることで、「日本語が」とは使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "上手",
+				"reading": "じょうず"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あたまが（　　）ので、くすりを　飲みました。",
+		"choices": [
+			"ひくい",
+			"いたい",
+			"ほそい",
+			"かるい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You take medicine because you have a headache: あたまが　いたい. ひくい (low), ほそい (thin) and かるい (light) do not describe an illness, so they give no reason to take medicine.",
+			"ja": "頭が「いたい」から薬を飲んだ、という意味になる。「ひくい」「ほそい」「かるい」は病気の様子を表さないので、薬を飲む理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "痛い",
+				"reading": "いたい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この　かばんは　とても（　　）です。中に　何も　入って　いません。",
+		"choices": [
+			"おもい",
+			"ふとい",
+			"かるい",
+			"くらい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A bag with nothing in it is light, かるい. おもい (heavy) is the opposite, ふとい (thick) is said of things like lines or legs, and くらい (dark) describes light, not weight.",
+			"ja": "中に何も入っていないかばんは「かるい」。「おもい」は反対の意味、「ふとい」は線や足などの太さ、「くらい」は明るさのことで、かばんの重さを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "軽い",
+				"reading": "かるい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あつい　日は（　　）　水が　飲みたいです。",
+		"choices": [
+			"さむい",
+			"つめたい",
+			"すずしい",
+			"ひくい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Cold water is つめたい　水: つめたい is used for things you touch or drink. さむい is used for cold air or weather and すずしい for a pleasantly cool day or wind, never for water; ひくい means low.",
+			"ja": "冷たい水は「つめたい」と言う。「さむい」は気温や天気、「すずしい」は気持ちのいい風や日について言う言葉で、水には使わない。「ひくい」は高さが低いことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "冷たい",
+				"reading": "つめたい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "へやが（　　）ので、そうじを　しました。",
+		"choices": [
+			"きれい",
+			"ひろい",
+			"あかるい",
+			"きたない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "You clean a room because it is dirty, きたない. If it were きれい (clean) there would be no reason to clean it, and ひろい (large) and あかるい (bright) are not reasons for cleaning.",
+			"ja": "部屋が「きたない」から掃除をした、という意味になる。「きれい」なら掃除する理由がない。「ひろい」「あかるい」も掃除をする理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "汚い",
+				"reading": "きたない"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "山田先生は　まだ　二十四さいで、とても（　　）です。",
+		"choices": [
+			"ふるい",
+			"ながい",
+			"わかい",
+			"ひくい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A person who is only twenty-four is young, わかい. ふるい (old) is used for things, not people, ながい means long, and ひくい (low, short) says nothing about age.",
+			"ja": "まだ二十四歳なので「わかい」。「ふるい」は物について言う言葉で人には使わない。「ながい」は長さ、「ひくい」は高さのことで、年を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "若い",
+				"reading": "わかい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "これは　父に　もらった（　　）　とけいです。",
+		"choices": [
+			"たいせつな",
+			"じょうずな",
+			"げんきな",
+			"にぎやかな"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A watch you got from your father is precious to you, たいせつな　とけい. じょうず (skilful) and げんき (healthy, cheerful) describe people, and にぎやか (lively) describes places, so none of them fits a watch.",
+			"ja": "父にもらった時計は自分にとって「たいせつ」な物である。「じょうず」「げんき」は人について、「にぎやか」は場所について言う言葉で、時計には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "大切",
+				"reading": "たいせつ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "わたしの　へやは（　　）ので、ベッドと　つくえしか　ありません。",
+		"choices": [
+			"ひろい",
+			"たかい",
+			"せまい",
+			"ながい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Only a bed and a desk fit because the room is small, せまい. ひろい (spacious) is the opposite, and たかい (expensive, high) and ながい (long) do not explain why there is so little in the room.",
+			"ja": "部屋が「せまい」からベッドと机しか置けない、という意味になる。「ひろい」は反対の意味である。「たかい」「ながい」は物が少ない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "狭い",
+				"reading": "せまい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "わたしは　やさいが（　　）なので、あまり　食べません。",
+		"choices": [
+			"すき",
+			"きらい",
+			"げんき",
+			"ゆうめい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You do not eat much of something because you dislike it, きらい. すき (like) would be a reason to eat more, and げんき (healthy) and ゆうめい (famous) do not explain eating little vegetables.",
+			"ja": "野菜が「きらい」だからあまり食べない、という意味になる。「すき」なら反対にたくさん食べるはずである。「げんき」「ゆうめい」は食べない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "嫌い",
+				"reading": "きらい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "いま、（　　）　十二時です。おひるごはんを　食べましょう。",
+		"choices": [
+			"ちょうど",
+			"たいてい",
+			"だんだん",
+			"もっと"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ちょうど means exactly: it is twelve o'clock on the dot. たいてい (usually) does not fit いま, だんだん (gradually) describes change, and もっと (more) cannot come before a time like this.",
+			"ja": "「ちょうど十二時」は十二時ぴったりという意味である。「たいてい」は「いつもは」という意味で「いま」に合わない。「だんだん」は少しずつ変わる様子、「もっと」は量が増えることで、時刻の前には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "丁度",
+				"reading": "ちょうど"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ひるごはんは（　　）　食べました。おなかが　いっぱいです。",
+		"choices": [
+			"もう",
+			"まだ",
+			"これから",
+			"ずっと"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "もう with a past verb means already: you have already eaten and are full. まだ (still, not yet) goes with a negative, これから (from now) with a future action, and ずっと (all the time) does not fit a single meal.",
+			"ja": "「もう食べました」は食べ終わったという意味で、おなかがいっぱいなことに合う。「まだ」は「まだ食べていません」のように使い、「これから」はこれからすることに使う。「ずっと」は長い間続くことで、一回の食事には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "もう",
+				"reading": "もう"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "十一月に　なって、（　　）　さむく　なりました。",
+		"choices": [
+			"ちょうど",
+			"だんだん",
+			"まっすぐ",
+			"いっしょに"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "だんだん means little by little, the way the weather gets colder in November. ちょうど (exactly), まっすぐ (straight) and いっしょに (together) cannot describe a slow change of the weather.",
+			"ja": "「だんだん」は少しずつ変わる様子で、十一月に寒くなっていくことに合う。「ちょうど」はぴったり、「まっすぐ」は曲がらない様子、「いっしょに」はだれかと一緒にすることで、天気の変化を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "段々",
+				"reading": "だんだん"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この　道を（　　）　行って　ください。",
+		"choices": [
+			"ちょうど",
+			"だんだん",
+			"まっすぐ",
+			"たぶん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When giving directions, まっすぐ　行く means to go straight along the road. ちょうど (exactly), だんだん (gradually) and たぶん (probably) do not say which way to go.",
+			"ja": "道を教えるときの「まっすぐ行く」は曲がらないで進むことである。「ちょうど」「だんだん」「たぶん」は進む方向を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "真っ直ぐ",
+				"reading": "まっすぐ"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あしたは（　　）　雨が　ふるでしょう。",
+		"choices": [
+			"ちょうど",
+			"まっすぐ",
+			"たぶん",
+			"いっしょに"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "たぶん (probably) goes together with でしょう to make a guess about tomorrow's weather. ちょうど (exactly), まっすぐ (straight) and いっしょに (together) do not express a guess.",
+			"ja": "「たぶん〜でしょう」で、はっきりしないことを推量する言い方になる。「ちょうど」「まっすぐ」「いっしょに」は推量の意味を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "多分",
+				"reading": "たぶん"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "つかれたので、きょうは　うちで（　　）　やすみます。",
+		"choices": [
+			"まっすぐ",
+			"ちょうど",
+			"だんだん",
+			"ゆっくり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ゆっくり　休む means to rest well, taking your time, which is what you do when tired. まっすぐ (straight), ちょうど (exactly) and だんだん (gradually) do not describe how you rest.",
+			"ja": "疲れたときは家で「ゆっくり休む」のが自然である。「まっすぐ」は曲がらない様子、「ちょうど」はぴったり、「だんだん」は少しずつ変わる様子で、休み方を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ゆっくり",
+				"reading": "ゆっくり"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あしたまでの（　　）が　たくさん　あるので、こんばんは　あそべません。",
+		"choices": [
+			"じしょ",
+			"しゅくだい",
+			"やすみ",
+			"きっぷ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Homework due tomorrow keeps you from playing tonight: しゅくだい. Having many dictionaries (じしょ) or tickets (きっぷ) does not stop you from playing, and many days off (やすみ) would give you more time to play.",
+			"ja": "明日までの「しゅくだい」がたくさんあるから遊べない、という意味になる。「じしょ」や「きっぷ」がたくさんあっても遊べない理由にならず、「やすみ」が多ければ反対に遊べる。"
+		},
+		"tests": {
+			"word": {
+				"form": "宿題",
+				"reading": "しゅくだい"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "きょうは　母の（　　）なので、花を　買いました。",
+		"choices": [
+			"ばんごはん",
+			"ひるやすみ",
+			"しゅくだい",
+			"たんじょうび"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Buying flowers for your mother's birthday, たんじょうび, is natural. 母のばんごはん (mother's dinner), 母のひるやすみ (her lunch break) and 母のしゅくだい (her homework) are not reasons to buy flowers.",
+			"ja": "母の「たんじょうび」なので花を買った、という意味になる。「ばんごはん」「ひるやすみ」「しゅくだい」は花を買う理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "誕生日",
+				"reading": "たんじょうび"
+			}
+		}
+	},
+	{
+		"id": "n5-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "八月は　学校が（　　）なので、毎日　うみで　およぎます。",
+		"choices": [
+			"なつやすみ",
+			"ふゆやすみ",
+			"はるやすみ",
+			"ひるやすみ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "August is the summer holiday, なつやすみ, a time to swim in the sea every day. ふゆやすみ (winter holiday) and はるやすみ (spring holiday) come at other times of the year, and ひるやすみ is only a lunch break.",
+			"ja": "八月は「なつやすみ」で、毎日海で泳ぐことに合う。「ふゆやすみ」「はるやすみ」は八月ではない。「ひるやすみ」は昼の短い休みで、毎日海で泳ぐ時間にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "夏休み",
+				"reading": "なつやすみ"
+			}
+		}
+	}
+]

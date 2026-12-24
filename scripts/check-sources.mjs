@@ -104,6 +104,8 @@ export const PROJECT_PACKS = [
 	'ja-exam-n1',
 	'ja-exam-n2',
 	'ja-exam-n3',
+	'ja-exam-n4',
+	'ja-exam-n5',
 	'zh-exam-hsk1',
 	'zh-exam-hsk2',
 	'zh-exam-hsk3',
@@ -698,7 +700,7 @@ const hexString = (s) => s.slice(0, 3);
  * there. Returns a message or ''.
  */
 function goUnescapeProblem(s, host) {
-	for (let i = 0; i < s.length;) {
+	for (let i = 0; i < s.length; ) {
 		const c = s[i];
 		if (c === '%') {
 			if (i + 2 >= s.length || !isHex(s[i + 1]) || !isHex(s[i + 2])) {

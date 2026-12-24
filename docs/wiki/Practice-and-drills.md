@@ -362,7 +362,7 @@ The sentences, verbs with their classes and forms, and counters are in
 ## Practice exams (Japanese and Chinese)
 
 **Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
-the workspace's language (bundled: JLPT N1, N2 and N3, `ja-exam-n1` to `ja-exam-n3`; HSK 1 to 4, `zh-exam-hsk1` to `zh-exam-hsk4`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3),
+the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`; HSK 1 to 4, `zh-exam-hsk1` to `zh-exam-hsk4`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
