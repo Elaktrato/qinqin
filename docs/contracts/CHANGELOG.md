@@ -9,9 +9,12 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 
 - **`dictionary/search.json`, `GET /api/search`**: a query the lookup reads whole as an inflected form (its lemma rules
   or form index: `comí` → comer, `먹었어요` → 먹다, `valgiau` → valgyti) also finds the words it is a form of, with
-  `source: "form"`, in the lookup's order, after the hits written exactly as typed and before every other hit (a
-  prefix match), within the limit; not for `kind=character` or a `scheme` filter. The answer's shape is unchanged.
-  The device's search does not do this.
+  `source: "form"`, in the lookup's order, after the hits written exactly as typed (and #835's form words) and before
+  every other hit, a word found as a prefix moving up (`habla` finds hablar first), within the limit. Only an
+  inflection counts, not another spelling, other accents or an attached pronoun alone, nor a variant-only entry; not
+  for `kind=character`, a `scheme` filter, a query with a space, or Chinese and Japanese (their readings rank in the
+  search). The answer's shape is unchanged. The device's search does not do this. (Contracts 287 to 290 are taken by
+  branches ahead in the merge queue.)
 
 ## Lithuanian Starter words, interface and explanation language (contract 286)
 

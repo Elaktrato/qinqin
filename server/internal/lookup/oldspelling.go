@@ -17,6 +17,15 @@ const (
 	otherAccentsReason  = "other accents"
 )
 
+// Inflected reports whether a lookup match's reasons name an inflection,
+// not only another spelling, other accents or an attached pronoun (the
+// clitic probe): what search counts as a word's inflected form.
+func Inflected(reasons []string) bool {
+	return slices.ContainsFunc(reasons, func(r string) bool {
+		return r != olderSpellingReason && r != otherAccentsReason && r != cliticReason
+	})
+}
+
 // MaxOlderWords caps the distinct words one request (a cached segmentation)
 // reads through olderParts.
 const MaxOlderWords = 256

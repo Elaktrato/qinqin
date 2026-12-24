@@ -12,7 +12,9 @@ import (
 )
 
 // SourceForm is the Source of a search hit found because the query is one
-// of its inflected forms (the form index; lemmasFirst).
+// of its inflected forms: the form index's words of a variant-only query
+// (lemmasFirst) and the words the lookup reads the query as a form of, by
+// its lemma rules or form index (the search handler, contract 291).
 const SourceForm = "form"
 
 // lemmasFirst puts first, in a language with a live form index
