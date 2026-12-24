@@ -5,12 +5,12 @@
 	import { getSchemes } from '#lib/api/schemes.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useSession } from '#lib/context/context.ts';
-	import { getStudyData } from '#lib/studycore/data.ts';
+	import { loadStudyHistory } from '#lib/studycore/data.ts';
 	import { Button, Tag } from '#lib/ui/index.ts';
 	import { declarableSchemes } from './levels';
 	import { isLevelCheckSnoozed } from '#lib/home/homePrompts.ts';
 	import { dismissHomePrompt, loadHomePrompts } from '#lib/home/homePromptsStore.ts';
-	import { shouldOfferLevelCheck, takeLegacyLevelCheckDismissal } from './levelCheckOffer';
+	import { reviewedCards, shouldOfferLevelCheck, takeLegacyLevelCheckDismissal } from './levelCheckOffer';
 
 	const session = useSession();
 
@@ -38,15 +38,15 @@
 		// The old per-workspace "Not now" of this device becomes the synced snooze of the language.
 		if (takeLegacyLevelCheckDismissal(storage(), ws.id)) snooze(ws.language);
 		Promise.all([
-			getStudyData(session.study, ws.id),
+			loadStudyHistory(session.study, ws.id),
 			getSchemes(session.caches.schemeList),
 			loadHomePrompts(session)
 		]).then(
-			([data, schemes, prompts]) => {
+			([history, schemes, prompts]) => {
 				if (mine !== seq) return;
 				show = shouldOfferLevelCheck({
-					cards: data.cards.length,
-					marks: data.known?.length ?? 0,
+					cards: reviewedCards(history),
+					marks: history.known?.length ?? 0,
 					schemes: declarableSchemes(ws.language, schemes).length,
 					dismissed: isLevelCheckSnoozed(prompts, ws.language, session.deps.now())
 				});

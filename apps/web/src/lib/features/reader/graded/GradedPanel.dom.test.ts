@@ -60,6 +60,10 @@ describe('GradedPanel (#231)', () => {
 			.getAllByRole('listitem')
 			.filter((li) => li.parentElement === list);
 		expect(items.at(-1)!.textContent).toContain('5 chapters');
+		// The parts of the line are spaced: "491 words · 5 chapters · Reviewed by agents".
+		expect(items.at(-1)!.querySelector('.meta')!.textContent!.replace(/\s+/gu, ' ')).toMatch(
+			/ · 5 chapters · Reviewed by agents/
+		);
 	});
 
 	it('filters by level', async () => {
@@ -96,6 +100,26 @@ describe('GradedPanel (#231)', () => {
 		expect(screen.getByText(g.word)).toBeTruthy();
 		expect(document.body.textContent).not.toContain(g.reading);
 		expect(document.body.textContent).toContain(g.meaning);
+	});
+
+	it('shows a German noun once, with its article, and spaces the meaning off', async () => {
+		const de = {
+			...ZH[0],
+			id: 'de-a2-zug',
+			language: 'de',
+			glosses: [{ word: 'Nachtzug', reading: 'der Nachtzug', meaning: 'night train' }]
+		} as GradedText;
+		vi.mocked(gradedCatalogue).mockResolvedValue([de]);
+		const ctx = testContext();
+		const ws: Workspace = { id: 1, language: 'de', name: '', settings: {}, updatedAt: 't' };
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		render(GradedPanel, {
+			props: { language: 'de', books: {}, busy: null, onread: vi.fn() },
+			context: ctx.context
+		});
+		const list = await screen.findByTestId('graded-texts');
+		const item = list.querySelector('.glosses li')!;
+		expect(item.textContent!.replace(/\s+/gu, ' ').trim()).toBe('der Nachtzug — night train');
 	});
 
 	it('reads a text, and offers Open for one in the library', async () => {

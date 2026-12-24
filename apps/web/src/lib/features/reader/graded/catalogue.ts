@@ -43,3 +43,11 @@ export const KIND_KEYS = {
 export function lengthKey(language: string): 'reader.graded.length' | 'reader.graded.lengthWords' {
 	return profileOf(language).segmentation === 'spaces' ? 'reader.graded.lengthWords' : 'reader.graded.length';
 }
+
+/**
+ * withWordOf: whether a gloss's reading is the word itself with more around it, as a German noun's article line
+ * (der Nachtzug for Nachtzug): the list then shows that line in place of the word, not the word twice.
+ */
+export function withWordOf(reading: string, word: string): boolean {
+	return reading !== word && word !== '' && reading.split(/\s+/u).includes(word);
+}
