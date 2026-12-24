@@ -132,7 +132,7 @@ var (
 type spelling struct {
 	target, sense   string
 	british, shared bool
-	alt             bool // Wiktionary's "Alternative spelling/form of": the page keeps its own IPA
+	alt             bool // Wiktionary's "Alternative form of", which may sound otherwise: the page keeps its own IPA
 }
 
 // spellingSense reads one sense as a British or American spelling of a headword: "Commonwealth standard spelling of
@@ -162,7 +162,7 @@ func spellingSense(s kSense) (sp spelling, ok bool) {
 		if b == u || dated(s.Tags) || hasAny(s.Tags, []string{"dialectal", "nonstandard", "slang"}) || !b && hasAny(s.Tags, dialectTags) {
 			return spelling{}, false
 		}
-		sp.alt = true
+		sp.alt = strings.HasPrefix(g, "Alternative form of ")
 		if m != nil {
 			sp.sense = strings.TrimSpace(m[3] + m[4])
 		}

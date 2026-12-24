@@ -364,3 +364,14 @@ func TestFormTargets(t *testing.T) {
 		}
 	}
 }
+
+func TestReadFormPageNeedsAnInflection(t *testing.T) {
+	agent := kEntry{Word: "drawer", Pos: "noun", Senses: []kSense{{Glosses: []string{"Agent noun of draw."}, Tags: []string{"form-of"}, FormOf: []kLink{{Word: "draw"}}}}}
+	if _, ok := readFormPage(agent, "noun"); ok {
+		t.Error("drawer: an agent noun is no form of draw")
+	}
+	plural := kEntry{Word: "keys", Pos: "noun", Senses: []kSense{{Glosses: []string{"plural of key"}, Tags: []string{"form-of", "plural"}, FormOf: []kLink{{Word: "key"}}}}}
+	if p, ok := readFormPage(plural, "noun"); !ok || p.of[0].lemma != "key" {
+		t.Errorf("keys: %+v %v", p, ok)
+	}
+}

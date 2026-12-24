@@ -83,6 +83,9 @@ func readFormPage(e kEntry, pos string) (formPage, bool) {
 			continue
 		}
 		g := grammemes(s.Tags)
+		if len(g) == 0 {
+			continue // no inflection: an agent noun, a diminutive, a euphemism (beach for bitch)
+		}
 		for _, f := range s.FormOf {
 			if w := packkit.CleanText(f.Word); w != "" {
 				p.of = append(p.of, formOf{lemma: w, tags: g})
