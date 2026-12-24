@@ -98,6 +98,7 @@
 	"sources.sentences.title": "Sakiniai",
 	"sources.shared": "Taip pat taikomi aukščiau esančioje pastaboje apie <link>{name}</link> nurodyti šaltinis ir sąlygos.",
 	"sources.speech.credit.cutlet": "misaki japonų kalbos dalis, perkelta į serverio japonų kalbos priekinę dalį, pritaikyta iš cutlet.",
+	"sources.speech.credit.espeakNg": "Serverio kalbos sintezės variklyje paverčia vokišką ir anglišką tekstą garsais Piper balsams.",
 	"sources.speech.credit.jpreprocess": "Serverio kalbos sintezės variklyje skaito japonišką tekstą (jo žodžius ir jų skaitymus).",
 	"sources.speech.credit.kokoro": "Natūralaus balso kalbos modeliai: Kokoro-82M v1.0 japonų ir v1.1-zh kinų kalbai, onnx-community ONNX konversijose, su jų balsais ir žetonų lentelėmis. Kokoro v1.0 iš dalies apmokytas naudojant CC BY garso įrašus: [Koniwa](https://github.com/koniwa/koniwa) (tnc, CC BY 3.0) ir [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353) (CC BY 4.0). v1.1-zh kinų kalbos duomenis suteikė [LongMaoData](https://www.longmaosoft.com/). Abiejų modelių aprašuose taip pat nurodyti sintetiniai mokymo garso įrašai, sukurti kitais kalbos modeliais.",
 	"sources.speech.credit.misaki": "Priekinės kalbos dalys, paverčiančios japonišką ir kinišką tekstą garsais, kuriuos taria Kokoro, yra misaki perkėlimas į Go. Jos yra serverio dalis ir lieka licencijuotos pagal Apache License 2.0.",

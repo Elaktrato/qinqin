@@ -98,6 +98,7 @@
 	"sources.sentences.title": "例文",
 	"sources.shared": "上の<link>{name}</link>の注記にある出典と条件も適用されます。",
 	"sources.speech.credit.cutlet": "サーバーの日本語の処理に移植したmisakiの日本語の部分は、cutletを基にしています。",
+	"sources.speech.credit.espeakNg": "サーバーの音声エンジンで、Piper の音声のためにドイツ語と英語のテキストを発音記号に変換します。",
 	"sources.speech.credit.jpreprocess": "サーバーの音声エンジンで、日本語のテキスト（単語とその読み）を解析します。",
 	"sources.speech.credit.kokoro": "自然な音声の音声合成モデルです。日本語はKokoro-82M v1.0、中国語はv1.1-zhを、onnx-communityによるONNX変換版で、音声とトークナイザーとともに使います。Kokoro v1.0の学習には、CC BYの音声 [Koniwa](https://github.com/koniwa/koniwa)（tnc、CC BY 3.0）と [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353)（CC BY 4.0）が一部使われています。v1.1-zhの中国語データは [LongMaoData](https://www.longmaosoft.com/) から提供されました。どちらのモデルカードも、ほかの音声合成モデルで作られた合成音声を学習に使ったと記しています。",
 	"sources.speech.credit.misaki": "日本語と中国語のテキストをKokoroが話す音に変換する処理は、misakiをGoに移植したものです。サーバーの一部で、Apache License 2.0のままです。",

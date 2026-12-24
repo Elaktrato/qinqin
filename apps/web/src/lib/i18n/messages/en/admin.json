@@ -1099,7 +1099,7 @@
 	"admin.speech.emptyText": "Every clip is made again the next time it is played. Nothing else is removed.",
 	"admin.speech.emptyTitle": "Empty the clip cache?",
 	"admin.speech.engineFailed": "The speech engine was found but does not start: its ONNX Runtime library is missing or does not work. The natural voice is off.",
-	"admin.speech.engineFound": "Speech engine: protocol {protocol} · ONNX Runtime {ort} · jpreprocess {jpreprocess}",
+	"admin.speech.engineFound": "Speech engine: protocol {protocol} · ONNX Runtime {ort} · jpreprocess {jpreprocess} · espeak-ng {espeak}",
 	"admin.speech.engineMissing": "This server build has no speech engine (build it with <code>WITH_SPEECH=1</code>).",
 	"admin.speech.engineProtocol": "The speech engine speaks another protocol version than this server, so the natural voice is off. Use the engine that comes with this server build.",
 	"admin.speech.intro": "The server can make the audio of play buttons itself with the Kokoro voice models, so learners hear a natural voice where there is no recording. It runs in a separate process on this server; nothing is sent anywhere else.",

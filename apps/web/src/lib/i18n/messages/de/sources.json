@@ -98,6 +98,7 @@
 	"sources.sentences.title": "Sätze",
 	"sources.shared": "Quelle und Bedingungen aus der Anmerkung zu <link>{name}</link> oben gelten ebenfalls.",
 	"sources.speech.credit.cutlet": "Der japanische Teil von misaki, der in die japanische Aufbereitung des Servers portiert wurde, geht auf cutlet zurück.",
+	"sources.speech.credit.espeakNg": "Wandelt deutschen und englischen Text für die Piper-Stimmen in der Sprach-Engine des Servers in Laute um.",
 	"sources.speech.credit.jpreprocess": "Liest japanischen Text (die Wörter und ihre Lesungen) in der Sprach-Engine des Servers.",
 	"sources.speech.credit.kokoro": "Die Sprachmodelle der natürlichen Stimme: Kokoro-82M v1.0 für Japanisch und v1.1-zh für Chinesisch, in den ONNX-Fassungen von onnx-community, mit ihren Stimmen und Tokenizern. Kokoro v1.0 wurde zum Teil mit CC-BY-Audio trainiert: [Koniwa](https://github.com/koniwa/koniwa) (tnc, CC BY 3.0) und [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353) (CC BY 4.0). Die chinesischen Daten von v1.1-zh stellte [LongMaoData](https://www.longmaosoft.com/) zur Verfügung. Beide Modellkarten nennen außerdem synthetisches Trainingsaudio, das mit anderen Sprachmodellen erzeugt wurde.",
 	"sources.speech.credit.misaki": "Die Aufbereitung, die japanischen und chinesischen Text in die Laute umsetzt, die Kokoro spricht, ist eine Go-Portierung von misaki. Sie ist Teil des Servers und bleibt unter der Apache License 2.0.",

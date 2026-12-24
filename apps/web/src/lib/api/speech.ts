@@ -6,7 +6,7 @@ import { api, apiBlob } from './client';
 
 type Api = typeof api;
 
-/** A voice of a language: every pack has one female and one male voice. */
+/** A voice of a language: a Kokoro pack has both; a Piper language has the voices of its installed packs. */
 export type SpeechVoice = 'female' | 'male';
 
 /** The pack behind a language's voice, for the credit (api.json status.packKeys). */
@@ -63,7 +63,7 @@ export function isClipPath(path: unknown): path is string {
 	return typeof path === 'string' && CLIP_PATH.test(path);
 }
 
-const isVoice = (v: unknown): v is SpeechVoice => v === 'female' || v === 'male';
+export const isVoice = (v: unknown): v is SpeechVoice => v === 'female' || v === 'male';
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 
 function readLanguage(raw: unknown): SpeechLanguage | null {

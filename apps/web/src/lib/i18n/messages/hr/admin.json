@@ -1099,7 +1099,7 @@
 	"admin.speech.emptyText": "Svaki se isječak ponovno stvara pri sljedećoj reprodukciji. Ništa se drugo ne uklanja.",
 	"admin.speech.emptyTitle": "Isprazniti predmemoriju isječaka?",
 	"admin.speech.engineFailed": "Govorni mehanizam pronađen je, ali se ne pokreće: njegova biblioteka ONNX Runtime nedostaje ili ne radi. Prirodni glas je isključen.",
-	"admin.speech.engineFound": "Govorni mehanizam: protokol {protocol} · ONNX Runtime {ort} · jpreprocess {jpreprocess}",
+	"admin.speech.engineFound": "Govorni mehanizam: protokol {protocol} · ONNX Runtime {ort} · jpreprocess {jpreprocess} · espeak-ng {espeak}",
 	"admin.speech.engineMissing": "Ova verzija poslužitelja nema govorni mehanizam (izgradi je s <code>WITH_SPEECH=1</code>).",
 	"admin.speech.engineProtocol": "Govorni mehanizam koristi drugu verziju protokola od ovog poslužitelja pa je prirodni glas isključen. Koristi mehanizam koji dolazi s ovom verzijom poslužitelja.",
 	"admin.speech.intro": "Poslužitelj može sam stvarati zvuk za gumbe za reprodukciju pomoću glasovnih modela Kokoro, pa učenici čuju prirodni glas i tamo gdje nema snimke. Radi u zasebnom procesu na ovom poslužitelju; ništa se ne šalje nikamo drugamo.",

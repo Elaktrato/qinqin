@@ -6139,6 +6139,7 @@ interface SpeechEngineBody {
 	protocol: number;
 	ortVersion: string;
 	jpreprocess: string;
+	espeak: string;
 }
 ```
 

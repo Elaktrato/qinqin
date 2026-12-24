@@ -22,6 +22,7 @@
 	"sources.origins.title": "Sources page section heading for the character origin data packs.",
 	"sources.pitch.title": "Sources page section heading for the Japanese pitch-accent data packs.",
 	"sources.speech.credit.cutlet": "Credit of cutlet (Paul O'Leary McCann) on the Sources page: misaki's Japanese path, which the server ports, is adapted from it.",
+	"sources.speech.credit.espeakNg": "Credit of espeak-ng on the Sources page: the library in the server's speech engine that turns German and English text into phonemes (sounds) for the Piper voices. espeak-ng and Piper are product names; keep them.",
 	"sources.speech.credit.jpreprocess": "Credit of jpreprocess on the Sources page: the library in the server's speech engine that splits Japanese text into words and finds their readings.",
 	"sources.speech.credit.kokoro": "Credit of the Kokoro speech models on the Sources page. Keep the dataset names, licences and links exactly; \"synthetic training audio\" is the model cards' provenance note, stated, not hidden. \"tokenizer\" is the model's symbol table.",
 	"sources.speech.credit.misaki": "Credit of misaki (hexgrad) on the Sources page: the server's speech front ends (text → phonemes) are ported from it and keep its Apache-2.0 licence, an exception to qinqin's MIT code.",

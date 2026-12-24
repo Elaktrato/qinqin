@@ -10,6 +10,7 @@ import {
 	fetchSpeechClip,
 	fetchSpeechStatus,
 	requestSpeech,
+	isVoice,
 	SPEECH_MAX_TEXT_RUNES,
 	speechOff,
 	type SpeakBody,
@@ -220,7 +221,9 @@ export class NaturalVoice implements NaturalSpeech {
 		if (!this.online || this.cooling) return null;
 		const status = await this.getSpeechStatus();
 		const language = languageOf(status, req.lang);
-		if (language === null || !language.voices.includes(voice)) return null;
+		// A language without the voice asked for (a Piper language with one voice installed) speaks with the server's
+		// pick, its first voice: the natural voice still beats the device's.
+		if (language === null || language.voices.length === 0 || !isVoice(voice)) return null;
 		if (body.text !== undefined && [...body.text].length > (status?.maxTextRunes ?? SPEECH_MAX_TEXT_RUNES))
 			return null;
 		for (let attempt = 0; attempt < 2; attempt++) {

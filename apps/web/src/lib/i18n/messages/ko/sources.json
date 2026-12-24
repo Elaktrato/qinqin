@@ -98,6 +98,7 @@
 	"sources.sentences.title": "예문",
 	"sources.shared": "위의 <link>{name}</link> 메모에 있는 출처와 조건도 적용돼요.",
 	"sources.speech.credit.cutlet": "서버의 일본어 프런트엔드로 이식한 misaki의 일본어 처리 부분은 cutlet을 바탕으로 해요.",
+	"sources.speech.credit.espeakNg": "서버의 음성 엔진에서 Piper 음성을 위해 독일어와 영어 텍스트를 발음으로 바꿔요.",
 	"sources.speech.credit.jpreprocess": "서버의 음성 엔진에서 일본어 텍스트(단어와 그 읽는 법)를 읽어요.",
 	"sources.speech.credit.kokoro": "자연스러운 음성의 음성 모델이에요. 일본어는 Kokoro-82M v1.0, 중국어는 v1.1-zh를 onnx-community의 ONNX 변환판으로 사용하며, 음성과 토크나이저도 함께 써요. Kokoro v1.0은 일부 CC BY 오디오로 학습되었어요: [Koniwa](https://github.com/koniwa/koniwa)(tnc, CC BY 3.0)와 [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353)(CC BY 4.0). v1.1-zh의 중국어 데이터는 [LongMaoData](https://www.longmaosoft.com/)가 제공했어요. 두 모델 카드 모두 다른 음성 모델로 만든 합성 학습 오디오도 언급해요.",
 	"sources.speech.credit.misaki": "일본어와 중국어 텍스트를 Kokoro가 말하는 소리로 바꾸는 음성 프런트엔드는 misaki를 Go로 이식한 것이에요. 서버의 일부이며 Apache License 2.0을 그대로 따라요.",

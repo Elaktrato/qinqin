@@ -8,12 +8,13 @@ export function engineMissingText(reason: string): string {
 	return reason === 'protocol' ? t('admin.speech.engineProtocol') : t('admin.speech.engineFailed');
 }
 
-/** engineLine: the engine this server found ("protocol 1 · ONNX Runtime 1.30.0 · jpreprocess 0.17.0"). */
+/** engineLine: the engine this server found ("protocol 2 · ONNX Runtime 1.30.0 · jpreprocess 0.17.0 · espeak-ng 1.52.0"). */
 export function engineLine(engine: SpeechEngineInfo): string {
 	return t('admin.speech.engineFound', {
 		protocol: engine.protocol,
 		ort: engine.ortVersion || '–',
-		jpreprocess: engine.jpreprocess || '–'
+		jpreprocess: engine.jpreprocess || '–',
+		espeak: engine.espeak || '–'
 	});
 }
 

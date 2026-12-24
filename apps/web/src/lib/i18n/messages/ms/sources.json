@@ -98,6 +98,7 @@
 	"sources.sentences.title": "Ayat",
 	"sources.shared": "Sumber dan terma dalam nota tentang <link>{name}</link> di atas juga terpakai.",
 	"sources.speech.credit.cutlet": "Laluan bahasa Jepun misaki, yang dipindahkan ke bahagian hadapan bahasa Jepun pelayan, diadaptasi daripada cutlet.",
+	"sources.speech.credit.espeakNg": "Menukar teks bahasa Jerman dan Inggeris kepada bunyi untuk suara Piper dalam enjin pertuturan pelayan.",
 	"sources.speech.credit.jpreprocess": "Membaca teks bahasa Jepun (perkataan dan bacaannya) dalam enjin pertuturan pelayan.",
 	"sources.speech.credit.kokoro": "Model pertuturan suara semula jadi: Kokoro-82M v1.0 untuk bahasa Jepun dan v1.1-zh untuk bahasa Cina, dalam penukaran ONNX oleh onnx-community, bersama suara dan pentokennya. Kokoro v1.0 dilatih sebahagiannya menggunakan audio CC BY: [Koniwa](https://github.com/koniwa/koniwa) (tnc, CC BY 3.0) dan [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353) (CC BY 4.0). Data bahasa Cina v1.1-zh diberikan oleh [LongMaoData](https://www.longmaosoft.com/). Kedua-dua kad model juga menyebut audio latihan sintetik yang dihasilkan dengan model pertuturan lain.",
 	"sources.speech.credit.misaki": "Bahagian hadapan pertuturan yang menukar teks bahasa Jepun dan Cina kepada bunyi yang dituturkan oleh Kokoro ialah port Go bagi misaki. Bahagian ini ialah sebahagian daripada pelayan dan kekal di bawah Apache License 2.0.",

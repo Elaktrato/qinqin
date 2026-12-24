@@ -773,6 +773,7 @@ describe('speechSection (the natural voice)', () => {
 			'cutlet',
 			'jpreprocess',
 			'naist-jdic',
+			'espeak-ng',
 			'ONNX Runtime',
 			'ort'
 		]);

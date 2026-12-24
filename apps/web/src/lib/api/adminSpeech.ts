@@ -44,6 +44,8 @@ export interface SpeechEngineInfo {
 	protocol: number;
 	ortVersion: string;
 	jpreprocess: string;
+	/** The espeak-ng version the engine loaded, "" when it cannot (then the Piper voices are not offered). */
+	espeak: string;
 }
 
 /** One language that has a recipe: its pack installed, the engine usable for it, its process running or idle. */

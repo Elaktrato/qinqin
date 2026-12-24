@@ -253,6 +253,15 @@ export const speechCredits: SourceCredit[] = [
 	),
 	credit(
 		{
+			name: 'espeak-ng',
+			url: 'https://github.com/espeak-ng/espeak-ng',
+			license: 'GPL-3.0-or-later',
+			attribution: 'Copyright (C) 2005 to 2013 by Jonathan Duddington; Copyright (C) 2013-2017 Reece H. Dunn'
+		},
+		{ notice: 'sources.speech.credit.espeakNg' }
+	),
+	credit(
+		{
 			name: 'ONNX Runtime',
 			url: 'https://github.com/microsoft/onnxruntime',
 			license: 'MIT',
