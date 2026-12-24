@@ -12,6 +12,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   level on its own (`graded/README.md`, Level rule). New valid and refused cases.
 - **`graded/catalogue.json`, `GET /api/library/graded`**: every entry gains `chapters` (1 for a short text); a story's
   `length` and `glosses` are all its chapters'. A story is imported as a book with one chapter per story chapter.
+- **`readnext/suggest.json`, `POST /api/library/read-next`**: a graded candidate gains `graded.chapter`, the chapter
+  its book is at (0 without one); it is counted from that chapter on and opens there.
 
 ## HSK 5 and 6: cloze and paragraph order (contract 292)
 

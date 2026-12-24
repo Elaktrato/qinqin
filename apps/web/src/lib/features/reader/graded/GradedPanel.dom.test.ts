@@ -100,13 +100,21 @@ describe('GradedPanel (#231)', () => {
 
 	it('reads a text, and offers Open for one in the library', async () => {
 		const onread = vi.fn();
-		const book = { id: 7 } as Book;
+		const book = { id: 7, position: '', chapterCount: 1 } as Book;
 		open({ onread, books: { [ZH[1].id]: book } });
 		const list = await screen.findByTestId('graded-texts');
 		await fireEvent.click(within(list).getAllByRole('button', { name: 'Read' })[0]);
 		expect(onread).toHaveBeenCalledWith(ZH[0]);
 		const link = within(list).getByRole('link', { name: 'Open it' }) as HTMLAnchorElement;
 		expect(link.getAttribute('href')).toBe('/reader/book/7/0');
+	});
+
+	it('opens a story in the library at the chapter it is at', async () => {
+		const book = { id: 8, position: '2:4', chapterCount: 5 } as Book;
+		open({ books: { [ZH[1].id]: book } });
+		const list = await screen.findByTestId('graded-texts');
+		const link = within(list).getByRole('link', { name: 'Open it' }) as HTMLAnchorElement;
+		expect(link.getAttribute('href')).toBe('/reader/book/8/2');
 	});
 
 	it('disables Read while a text is added and says which', async () => {

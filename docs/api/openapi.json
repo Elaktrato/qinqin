@@ -6948,13 +6948,17 @@
 							"number",
 							"null"
 						]
+					},
+					"chapter": {
+						"type": "number"
 					}
 				},
 				"required": [
 					"id",
 					"level",
 					"levelName",
-					"bookId"
+					"bookId",
+					"chapter"
 				],
 				"type": "object"
 			},

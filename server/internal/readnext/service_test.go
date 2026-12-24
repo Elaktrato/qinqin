@@ -141,6 +141,21 @@ func TestGradedReaders(t *testing.T) {
 	if tea.Tokens != 3 || tea.Known != 0 || tea.NewWords != 3 || tea.Graded.Level != 1 {
 		t.Fatalf("tea %+v", tea)
 	}
+
+	// A story whose book is at chapter 2 is counted from there on and opens there.
+	ctx := context.Background()
+	book := w.addBook(t, w.a, w.wa, graded.SourceID, "zh-hsk2-cats", []string{"我爱猫。"}, []string{"猫爱我。"})
+	if err := w.books.SetPosition(ctx, w.a, book.ID, "1:0"); err != nil {
+		t.Fatal(err)
+	}
+	ans, err = w.service("dev").Suggest(ctx, w.a, w.wa, known("爱猫"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cats := byKey(ans)["graded:zh-hsk2-cats"]
+	if cats.Graded == nil || cats.Graded.BookID == nil || *cats.Graded.BookID != book.ID || cats.Graded.Chapter != 1 || cats.Tokens != 3 {
+		t.Fatalf("story in the library %+v %+v", cats.Graded, cats.Figures)
+	}
 }
 
 // TestBookNextChapter: a book's candidate is the chapter of its position, the next one when the position is on the

@@ -24,7 +24,9 @@ For a workspace (its language and library):
   candidate, and neither is a book of source `graded` (its graded reader is). A chapter is counted on its first
   **20,000 code points** (whole paragraphs, the one crossing the limit included); `sampled` says it was cut.
 - **A graded reader** (`graded/`) of the language is one candidate, with the workspace's book of it (`bookId`, the
-  newest book of source `graded` and that source id) or null. Its names are left out of the count.
+  newest book of source `graded` and that source id) or null, and `chapter`: the chapter of that book's saved position
+  (clamped to its last chapter; 0 without a book or a valid position). It is counted from that chapter on (a story in
+  chapters, `graded/README.md`; a short text has one) and opens there. Its names are left out of the count.
 - **A course reading text** (`courses/`, a unit's `text.body`, split into paragraphs at line breaks) of every installed
   course of the language is one candidate. The client keeps only the units of the workspace's course whose `reading`
   lesson is open and not done (`next` or `unlocked` in the derived state), and none when the courses feature is off.
@@ -50,7 +52,7 @@ Words panel.
 `{"candidates": [Candidate…], "pending": n, "retryAfter": s}`.
 
 - A **Candidate** is `{key, kind, language, title, tokens, known, percent, newWords, sampled}` and, by `kind`, exactly
-  one of `book: {id, chapter, chapters, chapterTitle}`, `graded: {id, level, levelName, bookId}` (level 0-based, the
+  one of `book: {id, chapter, chapters, chapterTitle}`, `graded: {id, level, levelName, bookId, chapter}` (level 0-based, the
   name as the level list writes it) or `course: {id, unit, unitTitle}` (`unitTitle` a title map, `courses/README.md`).
   `title` is the book's, the graded text's or the unit text's title, in the text's language. Only counted candidates
   with tokens are listed: `percent` is never null there.
