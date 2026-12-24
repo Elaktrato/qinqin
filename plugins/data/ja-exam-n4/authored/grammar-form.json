@@ -2042,5 +2042,1938 @@
 			"en": "N の とき: when (I was) N; when I was a child. A noun needs の before とき, so 子どもなとき, 子どもとき and 子どもでとき are wrong.",
 			"ja": "名詞のあとに「とき」をつけるときは「Nのとき」になる。「子どもなとき」「子どもとき」「子どもでとき」は形が間違っている。"
 		}
+	},
+	{
+		"id": "n4-grammar-form-0105",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "日曜日、デパートへ母のたんじょう日のプレゼントを（　　）行きました。",
+		"choices": [
+			"買うに",
+			"買いに",
+			"買いで",
+			"買いを"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "V-ます stem + に + 行く states the purpose of going: I went to buy a present. に attaches to the ます stem 買い, not to the dictionary form, so 買うに is wrong, and で and を cannot mark a purpose.",
+			"ja": "「動詞のます形＋に行く」で、行く目的を表す。「買う」のます形は「買い」なので「買いに行きました」が正しい。「買うに」は辞書形に「に」が付いていて間違い。「で」や「を」は目的を表さない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0106",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "私は一週間（　　）二回、プールでおよいでいます。",
+		"choices": [
+			"を",
+			"が",
+			"に",
+			"と"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "に after a period of time gives a frequency: twice a week, 一週間に二回. を, が and と cannot say how often something happens in a period.",
+			"ja": "「期間＋に＋回数」で、どのくらいの回数かを表す。「一週間に二回」は、七日の中で二回という意味。「を」「が」「と」はこの意味では使わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0107",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このりんごは、三つ（　　）五百円です。",
+		"choices": [
+			"に",
+			"を",
+			"が",
+			"で"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "で after a quantity gives the total that a price covers: three apples together cost 500 yen. に, を and が do not mark a total.",
+			"ja": "「数＋で」は、全部でいくらかを表す。りんご三つ全部で五百円という意味になる。「に」「を」「が」にはこの使い方がない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0108",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "きのうはしゅくだいがとても多くて、終わるまでに五時間（　　）かかりました。",
+		"choices": [
+			"しか",
+			"も",
+			"まで",
+			"ずつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "も after an amount stresses that it is a lot: it took as much as five hours, which fits 'a lot of homework'. しか needs a negative verb, ずつ means 'each', and まで does not go with かかりました here.",
+			"ja": "数や量の後の「も」は、多いと感じる気持ちを表す。宿題がとても多かったので「五時間もかかりました」が合う。「しか」は後ろに否定の形が必要で、「ずつ」は同じ数を分けるときに使う。「まで」もここでは使えない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0109",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "先生は子どもたちに、あめを一人二つ（　　）あげました。",
+		"choices": [
+			"しか",
+			"まで",
+			"より",
+			"ずつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ずつ after a number means the same amount for each: two sweets to each child. しか needs a negative, and まで and より make no sense after 一人二つ.",
+			"ja": "「数＋ずつ」は、一人に同じ数をあげることを表す。「一人二つずつ」で、子ども一人に二つという意味になる。「しか」は否定の形と使い、「まで」「より」はここでは意味が通らない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0110",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "家から駅まで、歩いて十分（　　）です。",
+		"choices": [
+			"ぐらい",
+			"ごろ",
+			"ずつ",
+			"しか"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ぐらい after a length of time means 'about': about ten minutes on foot. ごろ is for a point in time such as 三時ごろ, not a length of time, and ずつ and しか do not fit before です.",
+			"ja": "「ぐらい」は時間の長さや量について「だいたい」という意味を表す。「ごろ」は「三時ごろ」のように時刻に使うので、「十分ごろ」は合わない。「ずつ」「しか」も「です」の前では使えない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0111",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：のどがかわきましたね。（　　）飲みませんか。\nB：ええ、そうしましょう。",
+		"choices": [
+			"何か",
+			"何も",
+			"何でも",
+			"何が"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "何か means 'something': shall we drink something? 何も goes with a negative statement (何も飲みません), 何でも means 'anything at all' and does not fit an invitation, and 何が would make 'what' the one who drinks.",
+			"ja": "「何か」は、はっきり決まっていないものを表し、「何か飲みませんか」と人をさそうときに使う。「何も」は「何も飲みません」のように否定の文で使う。「何でも」は「どんなものでも」という意味で、さそう文には合わない。「何が」では飲む人が「何」になってしまう。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0112",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "日曜日だったので、学校には（　　）いませんでした。",
+		"choices": [
+			"だれか",
+			"だれが",
+			"だれも",
+			"だれでも"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "だれも + a negative verb means 'nobody': there was nobody at school on Sunday. だれか means 'someone' and goes with a positive verb, だれが asks who, and だれでも means 'anyone at all'.",
+			"ja": "「だれも〜ない」で、一人もいないことを表す。日曜日なので学校に人がいなかったという意味になる。「だれか」は「だれかいます」のように使い、「だれが」は質問、「だれでも」は「どんな人でも」という意味なので合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0113",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このはし（　　）わたると、右に図書館があります。",
+		"choices": [
+			"に",
+			"で",
+			"が",
+			"を"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "Verbs of moving across or along a place, such as わたる, take を for the place: はしをわたる, cross the bridge. に would mark a goal, で a place where an action happens, and が a subject, so none fits.",
+			"ja": "「わたる」「通る」「歩く」のような動きの動詞は、通る場所を「を」で表す。「はしをわたる」が正しい。「に」は行く先、「で」は動作をする場所、「が」は主語を表すので合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0114",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "毎朝、駅の前からバス（　　）乗って、会社へ行きます。",
+		"choices": [
+			"を",
+			"で",
+			"に",
+			"が"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "乗る takes に for the vehicle you get on: バスに乗る. バスを乗る is a common mistake; で shows the means (バスで行く) but cannot go with 乗る, and が does not fit.",
+			"ja": "「乗る」は乗り物を「に」で表し、「バスに乗る」と言う。「バスを乗る」は間違い。「で」は「バスで行く」のように方法を表すときに使うが、「乗る」とは使わない。「が」も合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0115",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "姉は来年の春、大学のときの友だち（　　）けっこんします。",
+		"choices": [
+			"に",
+			"を",
+			"と",
+			"で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "けっこんする takes と for the partner: 友だちとけっこんする. に and を are common mistakes with this verb, and で would mark a place or a means.",
+			"ja": "「けっこんする」は相手を「と」で表す。「友だちとけっこんします」が正しい。「に」や「を」はこの動詞には使わない。「で」は場所や方法を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-to"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0116",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "きのうは、たいふう（　　）電車が止まってしまいました。",
+		"choices": [
+			"で",
+			"に",
+			"を",
+			"と"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "で after a noun can give a cause: the trains stopped because of the typhoon. に, を and と cannot give a reason here.",
+			"ja": "名詞の後の「で」は、原因を表すことがある。「たいふうで電車が止まった」は、たいふうが原因で止まったという意味。「に」「を」「と」は原因を表さない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0117",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（レストランで）\nA：何にしますか。\nB：私はカレー（　　）します。",
+		"choices": [
+			"を",
+			"が",
+			"で",
+			"に"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "N にする means 'decide on N, have N' when choosing: I'll have the curry. カレーをします would mean 'do curry', and が and で do not go with this します.",
+			"ja": "「Nにする」は、いくつかの中から一つを決めるときに使う。「何にしますか」と聞かれたので、「カレーにします」と答える。「カレーをします」は意味が通らない。「が」「で」もこの意味では使わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0118",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "だいどころから、カレーのいいにおい（　　）します。",
+		"choices": [
+			"を",
+			"に",
+			"が",
+			"で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "においがする, 音がする and 味がする use が for what is sensed: a nice smell is coming from the kitchen. においをします and においにします are wrong, and で does not fit.",
+			"ja": "「においがする」「音がする」「味がする」のように、感じるものは「が」で表す。「においをします」「においにします」とは言わない。「で」も合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0119",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このはさみは、紙を切る（　　）使います。",
+		"choices": [
+			"のを",
+			"のに",
+			"ながら",
+			"ほど"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "V-dictionary form + のに + 使う says what something is used for: these scissors are for cutting paper. のを would make 'cutting' the thing used, ながら means 'while', and ほど 'to the degree that'; none fits 使います.",
+			"ja": "「辞書形＋のに使う」は、何をするために使うかを表す。「紙を切るのに使います」で、はさみの使い方を説明している。「のを」では「切ること」を使うことになり、「ながら」は二つのことを同時にするとき、「ほど」は程度を表すので合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0120",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：田中さんの新しいでんわばんごうを知っていますか。\nB：いいえ、（　　）。",
+		"choices": [
+			"知りません",
+			"知っていません",
+			"知りましょう",
+			"知られません"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A question with 知っていますか is answered in the negative with 知りません, not 知っていません. 知りましょう (let's know) and 知られません (cannot be known) make no sense as an answer.",
+			"ja": "「知っていますか」に「いいえ」で答えるときは、「知りません」と言う。「知っていません」とは言わないので注意する。「知りましょう」「知られません」は答えとして意味が通らない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-teiru"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0121",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "風が強くて、へやのドアが急に（　　）。",
+		"choices": [
+			"しめました",
+			"しめさせました",
+			"しまえました",
+			"しまりました"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "With が, the intransitive verb しまる is needed: the door shut by itself in the wind. しめる is transitive and needs someone who closes something with を, しめさせました is causative, and しまえました is the potential of しまう (put away), which makes no sense here.",
+			"ja": "「ドアが」と「が」を使っているので、自動詞の「しまる」が合う。「しめる」は他動詞で、「だれかがドアをしめる」のように「を」が必要。「しめさせました」は使役。「しまえました」は「しまう」の可能の形で、意味が合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0122",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "学校から帰るとちゅうで、雨に（　　）、服がぬれてしまいました。",
+		"choices": [
+			"ふられて",
+			"ふって",
+			"ふらせて",
+			"ふれて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "雨にふられる is the 'suffering' passive of an intransitive verb: I was caught in the rain and got wet. ふって would need 雨が, ふらせて is causative, and ふれて is a different verb (ふれる, touch).",
+			"ja": "「雨にふられる」は自動詞の受け身で、こまったことが起きたときに使う。雨のせいで服がぬれたので「ふられて」が合う。「ふって」なら「雨がふって」となるはず。「ふらせて」は使役で、「ふれて」は別の動詞「ふれる」なので合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-passive"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0123",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "高校生のころ、よく夜おそくまで家に帰らなくて、母を（　　）。",
+		"choices": [
+			"しんぱいされました",
+			"しんぱいさせました",
+			"しんぱいしてもらいました",
+			"しんぱいしそうでした"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The causative of a feeling verb says that you made someone feel it: by coming home late I made my mother worry, 母をしんぱいさせました. しんぱいされました is passive and would need 母に, しんぱいしてもらいました is a favour you asked for, and しんぱいしそうでした (looked about to worry) does not fit よく.",
+			"ja": "気持ちを表す動詞の使役は、だれかにその気持ちを持たせることを表す。夜おそくまで帰らなかったので、母が心配した。それで「母をしんぱいさせました」となる。「しんぱいされました」は受け身で、「母に」が必要。「しんぱいしてもらいました」は自分がたのんでしてもらうことになり、「しんぱいしそうでした」も「よく」と合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-causative"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0124",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "毎朝、にわの花に水を（　　）。",
+		"choices": [
+			"くれます",
+			"やります",
+			"もらいます",
+			"いただきます"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "やる is a plain word for giving to plants, animals or someone younger: 花に水をやる. くれます is for giving to the speaker's side, and もらいます and いただきます mean receiving, so the flowers cannot be the receiver.",
+			"ja": "花や動物に何かをあげるときは「やる」を使うことがある。「花に水をやります」が正しい。「くれます」は自分のほうに何かが来るとき、「もらいます」「いただきます」は受け取るときに使うので、花に水をあげる文には合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-ageru-kureru-morau"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0125",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このかばん、とてもいいですね。もう少し（　　）、買うんですが。",
+		"choices": [
+			"安くて",
+			"安くても",
+			"安いのに",
+			"安ければ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "An い-adjective takes ～ければ in the ば conditional: if it were a little cheaper, I would buy it. 安くても means 'even if cheap', 安いのに 'although cheap', and 安くて only links facts, so none states the condition.",
+			"ja": "い形容詞の「ば」の形は「〜ければ」になる。「もう少し安ければ、買うんですが」は、今は高いので買わないという気持ちを表す。「安くても」「安いのに」は前と後ろが反対の意味になり、「安くて」は理由や並べることを表すので、条件にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-ba-conditional"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0126",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "朝、まどを（　　）、外はゆきでまっ白でした。",
+		"choices": [
+			"開けたら",
+			"開けても",
+			"開けるなら",
+			"開けながら"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "V-たら + a past sentence tells what you found when you did something: when I opened the window, everything outside was white with snow. 開けても (even if), 開けるなら (if you are going to open) and 開けながら (while opening) do not describe a discovery.",
+			"ja": "「Vたら、〜た」は、何かをしたときに新しく気がついたことを表す。まどを開けて、外がゆきで白いのを見つけたので「開けたら」が合う。「開けても」「開けるなら」「開けながら」では、この意味にならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-tara"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0127",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "テストの点が（　　）、母はおこりません。",
+		"choices": [
+			"悪いと",
+			"悪いから",
+			"悪くて",
+			"悪くても"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "An い-adjective takes ～くても for 'even if': even if my test score is bad, my mother does not get angry. 悪いと and 悪いから would make the bad score the condition or the reason for not getting angry, which makes no sense, and 悪くて only links facts.",
+			"ja": "い形容詞の「ても」の形は「〜くても」。「点が悪くても、母はおこりません」は、点が悪いときも、ふつうなら起きることが起きないという意味。「悪いと」「悪いから」では、点が悪いことがおこらない条件や理由になってしまい、意味が通らない。「悪くて」も合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-temo"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0128",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：もう六時だね。そろそろ（　　）か。\nB：うん、そうしよう。",
+		"choices": [
+			"帰ろう",
+			"帰れ",
+			"帰って",
+			"帰ら"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The volitional form + か is a casual 'shall we...?': it is six, shall we go home? B answers そうしよう. 帰れ is a rough command, and 帰って and 帰ら cannot be followed by か in this sense.",
+			"ja": "意向形＋「か」は、友だちなどに「〜しようか」とさそうときの言い方。Bも「そうしよう」と答えているので「帰ろうか」が合う。「帰れ」は強い命令の形。「帰ってか」「帰らか」という言い方はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-volitional"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0129",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：田中さん、車を買うんですか。\nB：いいえ、まだ買う（　　）。家が駅に近いですから。",
+		"choices": [
+			"ところです",
+			"つもりはありません",
+			"ことにしました",
+			"ほうがいいです"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "V-dictionary form + つもりはありません says you have no intention of doing it: B does not plan to buy a car yet. 買うところです (about to buy) and 買うことにしました (decided to buy) contradict いいえ, and ほうがいいです is advice, not B's own plan.",
+			"ja": "「辞書形＋つもりはありません」は、そうする気持ちがないことを表す。「いいえ」と答えて、駅に近いからと理由も言っているので、「買うつもりはありません」が合う。「ところです」「ことにしました」は買う方向の意味で「いいえ」と合わない。「ほうがいいです」はアドバイスの言い方である。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-tsumori-yotei"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0130",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "私はたいてい自転車で学校へ行きますが、雨の日はバスに乗る（　　）。",
+		"choices": [
+			"ところです",
+			"ことがあります",
+			"ことです",
+			"ためです"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "V-dictionary form + ことがある means 'sometimes': on rainy days I sometimes take the bus. ところです means 'just about to', and ことです and ためです do not finish this sentence naturally.",
+			"ja": "「辞書形＋ことがある」は、いつもではないが、ときどきそうすることを表す。いつもは自転車だが雨の日はときどきバスに乗る、という意味になる。「ところです」は「今から〜する」という意味。「ことです」「ためです」では文の意味が通らない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0131",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "天気がいい日は、このまどから遠くの山が（　　）。",
+		"choices": [
+			"見えます",
+			"見ます",
+			"見せます",
+			"見させます"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "見える means something is visible without trying: on clear days the far mountains can be seen from this window. 見ます needs a person who looks and を, 見せます means 'show', and 見させます means 'make someone look'.",
+			"ja": "「見える」は、見ようとしなくても目に入ることを表し、「山が見えます」と言う。「見ます」は人が「〜を見る」ときに使う。「見せます」は人に何かを見せること、「見させます」は使役なので合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0132",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（会社のうけつけで）\nすみません、こちらで少しお（　　）ください。",
+		"choices": [
+			"待つ",
+			"待って",
+			"待ち",
+			"待た"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "お + V-ます stem + ください is a polite request: please wait here a moment. The ます stem of 待つ is 待ち; お待つ, お待って and お待た are not forms.",
+			"ja": "「お＋ます形＋ください」は、ていねいにたのむ言い方である。「待つ」のます形は「待ち」なので「お待ちください」となる。「お待つ」「お待って」「お待た」という形はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-o-ninaru-o-suru"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0133",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（先生に）\nあしたの三時ごろ、研究室に（　　）。よろしいでしょうか。",
+		"choices": [
+			"いらっしゃいます",
+			"めしあがります",
+			"おっしゃいます",
+			"うかがいます"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "うかがう is the humble verb for 'visit', used for the speaker's own action: I will come to your office. いらっしゃいます is respectful and used for the teacher's actions, めしあがります means 'eat' and おっしゃいます 'say'.",
+			"ja": "「うかがう」は「行く・たずねる」のけんじょう語で、自分が先生のところへ行くときに使う。「いらっしゃいます」は相手の動作に使う尊敬語なので、自分には使わない。「めしあがります」は「食べる」、「おっしゃいます」は「言う」の尊敬語である。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-kenjougo"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0134",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "先生、国のおかしを持ってきました。どうぞ（　　）ください。",
+		"choices": [
+			"いただいて",
+			"めしあがって",
+			"はいけんして",
+			"まいって"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "めしあがる is the respectful verb for 'eat', used for the teacher's action: please have some. いただく is humble and used only for your own eating, and はいけんする (humbly look at) and まいる (humbly go or come) do not mean 'eat'.",
+			"ja": "「めしあがる」は「食べる」の尊敬語で、先生が食べることに使う。「いただく」は自分が食べるときのけんじょう語なので、先生には使えない。「はいけんする」は「見る」、「まいる」は「行く・来る」のけんじょう語である。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n3-sonkeigo"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0135",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "会場までは、私が（　　）します。こちらへどうぞ。",
+		"choices": [
+			"ごあんないに",
+			"あんないして",
+			"ごあんないで",
+			"ごあんない"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ご + a する-noun + する is the humble form of your own action: I will show you the way. ごあんないにします, あんないしてします and ごあんないでします are not correct forms.",
+			"ja": "「ご＋漢語の名詞＋する」は、自分の動作を低くして言うけんじょうの形である。「ごあんないします」で「私があんないします」をていねいに言っている。「ごあんないにします」「あんないしてします」「ごあんないでします」という形はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-o-ninaru-o-suru"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0136",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "国へ（　　）とき、ひこうきに乗る前に、日本のくうこうで家族へのおみやげを買いました。",
+		"choices": [
+			"帰る",
+			"帰った",
+			"帰って",
+			"帰り"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In A とき B, a dictionary-form A means B happened before A was finished: I bought the souvenirs at the airport in Japan before boarding the plane. 帰ったとき would mean after arriving home, which cannot be at a Japanese airport, and 帰って and 帰り cannot come before とき.",
+			"ja": "「AるときB」は、Aをする前、またはAのとちゅうでBをすることを表す。日本のくうこうで買ったので、まだ国に着いていない。それで「帰るとき」が合う。「帰ったとき」は国に着いたあとになるので、日本のくうこうと合わない。「帰って」「帰り」は「とき」の前に来ない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0137",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "朝、かさを持って出かけました。午後、急に雨がふってきたので、かさを（　　）よかったです。",
+		"choices": [
+			"持ってくれば",
+			"持ってくるので",
+			"持ってきて",
+			"持ってくるのに"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "V-て + よかった says you are glad you did something: I am glad I brought my umbrella. 持ってくればよかった would mean 'I should have brought it', but the speaker did bring it, and ので and のに cannot come before よかった.",
+			"ja": "「Vてよかった」は、したことについて「してよかった」とうれしく思う気持ちを表す。朝かさを持って出かけたので「持ってきてよかったです」が合う。「持ってくればよかった」は持ってこなかったときに残念に思う言い方。「ので」「のに」は「よかった」とこのようにつながらない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0138",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（待ち合わせの場所で）\nおそく（　　）すみません。電車が止まっていたんです。",
+		"choices": [
+			"なり",
+			"なって",
+			"なると",
+			"なるので"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "V-て + すみません apologizes for something you did: sorry for being late, おそくなってすみません. なり, なると and なるので cannot connect to すみません this way.",
+			"ja": "「Vてすみません」は、自分がしたことをあやまる言い方である。「おそくなってすみません」で、おくれたことをあやまっている。「なり」「なると」「なるので」は「すみません」とこのようにつながらない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0139",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：もう八時だよ。早く（　　）。学校におくれるよ。\nB：わかってる。",
+		"choices": [
+			"行かなくて",
+			"行かないで",
+			"行かないのに",
+			"行かないと"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "V-ないと at the end of a casual sentence is short for ないといけない, 'must': you have to go now or you will be late. 行かないで means 'don't go', the opposite, 行かなくて only links a reason, and 行かないのに means 'although you don't go'.",
+			"ja": "話し言葉で文の終わりの「Vないと」は、「Vないといけない」を短くした言い方で、「〜しなければならない」という意味。学校におくれるので「早く行かないと」が合う。「行かないで」は「行かないでください」の意味になり反対。「行かなくて」「行かないのに」は文の終わりに合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0140",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：あれ、どうしたの？\nB：さいふを家に（　　）。お金、少し貸してくれない？",
+		"choices": [
+			"わすれじゃった",
+			"わすれちゃった",
+			"わすれてちゃった",
+			"わすれっちゃった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In casual speech V-てしまった becomes V-ちゃった: わすれてしまった → わすれちゃった. じゃった is used only after verbs whose て-form ends in で (読んじゃった), and わすれてちゃった and わすれっちゃった are not forms.",
+			"ja": "話し言葉では「〜てしまった」が「〜ちゃった」になる。「わすれてしまった」は「わすれちゃった」。「じゃった」は「読んじゃった」のように、て形が「で」になる動詞のときだけ使う。「わすれてちゃった」「わすれっちゃった」という形はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-shimau"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0141",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：どうしたんですか。げんきがないですね。\nB：きのうからちょっと頭がいたい（　　）。",
+		"choices": [
+			"ことです",
+			"んです",
+			"ところです",
+			"ためです"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜んです explains a situation the listener has noticed: A asks what is wrong, and B explains that her head has been hurting since yesterday. ことです, ところです and ためです do not give an explanation after an adjective like this.",
+			"ja": "「〜んです」は、相手が気づいたことの理由や事情を説明するときに使う。Aが「どうしたんですか」と聞いたので、Bは「頭がいたいんです」と説明している。「ことです」「ところです」「ためです」はここでは説明の形にならない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0142",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "すみません、駅へ行きたい（　　）、道を教えていただけませんか。",
+		"choices": [
+			"のに",
+			"ても",
+			"んですが",
+			"ために"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "〜んですが introduces your situation before a request: I would like to go to the station; could you tell me the way? のに (although) and ても (even if) set the two parts against each other, and ために does not follow たい.",
+			"ja": "「〜んですが」は、何かをたのむ前に自分の事情を言うときの言い方である。「駅へ行きたいんですが、道を教えていただけませんか」は自然な文。「のに」「ても」は前と後ろが反対の意味になり、「ために」は「たい」の後に使わないので合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0143",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "私は新しいパソコンが（　　）です。今のは古くて、とてもおそいです。",
+		"choices": [
+			"ほしい",
+			"ほしがる",
+			"ほしがっている",
+			"ほしかって"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "N がほしい expresses the speaker's own wish to have something: I want a new computer. ほしがる and ほしがっている describe another person's wish and cannot come before です like this, and ほしかって is not a form.",
+			"ja": "「Nがほしい」は、自分が何かを手に入れたい気持ちを表す。自分のことなので「ほしいです」が合う。「ほしがる」「ほしがっている」はほかの人の気持ちを言うときに使い、「です」の前にも来ない。「ほしかって」という形はない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0144",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "今日はとてもあたたかくて、春の（　　）天気ですね。まだ二月なのに。",
+		"choices": [
+			"そうな",
+			"ような",
+			"みたい",
+			"ように"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "N + の + ような + noun compares one thing to another: weather like spring, although it is February. 春のそうな is not a form, みたい needs な before a noun (春みたいな), and ように goes before a verb or adjective, not a noun.",
+			"ja": "「Nのような＋名詞」は、ほかのものにたとえる言い方である。二月なのに春のようにあたたかい天気だという意味。「春のそうな」という形はない。「みたい」は名詞の前では「みたいな」になる。「ように」は動詞や形容詞の前で使う。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-you-mitai"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0145",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このかばんは、じょうぶで（　　）ですね。これにします。",
+		"choices": [
+			"いそう",
+			"よそう",
+			"よさそう",
+			"いさそう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The appearance form of いい is irregular: よさそう, looks good. いそう, よそう and いさそう are not appearance forms of いい.",
+			"ja": "「いい」の様子を表す形は「よさそう」になる。ほかのい形容詞と同じように作って「いそう」としたり、「よそう」「いさそう」としたりするのは間違い。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-sou-appearance"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0146",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "弟は、しょうらい医者になりたいと（　　）。",
+		"choices": [
+			"思います",
+			"思いましょう",
+			"思っています",
+			"思えます"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To report another person's thoughts, と思っている is used: my younger brother thinks he wants to become a doctor. と思います states only the speaker's own opinion, 思いましょう is an invitation, and 思えます (can be thought, seems) does not fit.",
+			"ja": "ほかの人の考えを言うときは「と思っています」を使う。「弟は」なので「思っています」が合う。「と思います」は話す人自身の考えに使う。「思いましょう」はさそう言い方、「思えます」は「そう感じられる」という意味で合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-to-omou"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0147",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "弟は小さいとき、大きい犬を（　　）、近くに行きませんでした。",
+		"choices": [
+			"こわくて",
+			"こわがって",
+			"こわそうで",
+			"こわがりて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An い-adjective stem + がる describes how another person shows a feeling, and it takes を: my brother was afraid of big dogs, 犬をこわがって. こわくて would need が (犬がこわくて), こわそうで means 'looked scary', and こわがりて is not a form.",
+			"ja": "「形容詞＋がる」は、ほかの人の気持ちが様子に出ていることを表し、「〜をこわがる」と「を」を使う。「犬をこわくて」は「を」と合わない。「こわそうで」は「こわく見える」という意味になる。「こわがりて」という形はない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0148",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "飲み物は、コーヒーにしますか。（　　）、お茶にしますか。",
+		"choices": [
+			"それとも",
+			"それから",
+			"それに",
+			"それで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "それとも joins two questions to ask which one: coffee, or tea? それから (and then), それに (besides) and それで (so) do not offer a choice.",
+			"ja": "「それとも」は、二つの中からどちらかをえらんでもらうときに、質問と質問をつなぐ。「コーヒーにしますか。それとも、お茶にしますか」が自然。「それから」は順番、「それに」は加えること、「それで」は理由と結果を表す。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0149",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "道に「（　　）」と書いてあるところでは、車は一度止まらなければなりません。",
+		"choices": [
+			"止まる",
+			"止まろ",
+			"止まれ",
+			"止まり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The imperative 止まれ (stop!) is used on road signs: where it says 止まれ, cars must stop once. 止まる is the plain dictionary form and gives no order, and 止まろ and 止まり are not imperatives.",
+			"ja": "道路のかんばんなどでは「止まれ」のような命令形が使われる。「止まれ」と書いてあるところでは、車は止まらなければならない。「止まる」は辞書形で命令ではない。「止まろ」「止まり」は命令形ではない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0150",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "まどは開けて（　　）ください。あとで私がしめますから。",
+		"choices": [
+			"あって",
+			"できて",
+			"なって",
+			"おいて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "V-ておく can mean 'leave something as it is': please leave the window open; I will close it later. てある describes a state and cannot take ください, and 開けてできて and 開けてなって are not correct.",
+			"ja": "「Vておく」には、そのままの状態にしておくという意味がある。「まどは開けておいてください」は、しめないでそのままにしてほしいという意味。「開けてあってください」とは言わない。「開けてできて」「開けてなって」も正しい形ではない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-te-oku"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0151",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "子どもが夜九時になっても（　　）、とてもしんぱいしました。",
+		"choices": [
+			"帰ってこなくて",
+			"帰ってこないで",
+			"帰ってこなければ",
+			"帰ってこないと"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "V-なくて can give the reason for a feeling: I was very worried because my child had not come home. 帰ってこないで means 'without coming home' or 'don't come home', and なければ and ないと make conditions, which do not fit a past feeling.",
+			"ja": "「Vなくて」は、気持ちの理由を表すことがある。子どもが帰ってこなかったことが理由で心配したので「帰ってこなくて」が合う。「帰ってこないで」は「〜しないで、別のことをする」や「〜しないでください」の意味。「なければ」「ないと」は条件の形で、過去の気持ちの理由にならない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0152",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "きのうは、とても（　　）です。朝から夜まで、エアコンをつけていました。",
+		"choices": [
+			"あついでした",
+			"あつかった",
+			"あつかったでした",
+			"あつくでした"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The polite past of an い-adjective is ～かったです: あつかったです. あついでした and あつかったでした are common mistakes, and あつくでした is not a form.",
+			"ja": "い形容詞の過去のていねいな形は「〜かったです」になる。「あつかったです」が正しい。「あついでした」「あつかったでした」はよくある間違い。「あつくでした」という形もない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-i-adjectives"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0153",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この町は、夜になるとあまり（　　）ありません。",
+		"choices": [
+			"にぎやかでは",
+			"にぎやかく",
+			"にぎやかくは",
+			"にぎやかに"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The negative of a な-adjective is ～ではありません (or じゃありません): にぎやかではありません. にぎやかく and にぎやかくは treat it like an い-adjective, and にぎやかに is the adverb form.",
+			"ja": "な形容詞の否定は「〜ではありません」「〜じゃありません」になる。「にぎやかではありません」が正しい。「にぎやかく」「にぎやかくは」はい形容詞の形で間違い。「にぎやかに」は副詞の形である。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-na-adjectives"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0154",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "たんじょう日に、友だちから（　　）花をもらいました。",
+		"choices": [
+			"きれい",
+			"きれいの",
+			"きれいに",
+			"きれいな"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "A な-adjective takes な before a noun: きれいな花. きれい花 and きれいの花 are mistakes, and きれいに is an adverb, which would describe the receiving, not the flowers.",
+			"ja": "な形容詞は名詞の前で「な」を付ける。「きれいな花」が正しい。「きれい花」「きれいの花」は間違い。「きれいに」は動詞を説明する形なので、「花」を説明できない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-adjective-positions"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0155",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "駅の前のホテルは、（　　）、べんりです。",
+		"choices": [
+			"新しいで",
+			"新しくで",
+			"新しいて",
+			"新しくて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "To join an い-adjective to what follows, use ～くて: 新しくて、べんりです, new and convenient. 新しいで, 新しくで and 新しいて are not correct forms.",
+			"ja": "い形容詞を後ろにつなげるときは「〜くて」の形にする。「新しくて、べんりです」が正しい。「新しいで」「新しくで」「新しいて」という形はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-te-linking"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0156",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：きのうのパーティー、行った？\nB：ううん、（　　）。ちょっと用事があったから。",
+		"choices": [
+			"行かないだった",
+			"行かなかった",
+			"行きませんだった",
+			"行かないかった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The plain past negative is ～なかった: 行かなかった, used in casual talk with friends. 行かないだった, 行きませんだった and 行かないかった are not correct forms.",
+			"ja": "動詞のふつう形の過去の否定は「〜なかった」になる。友だちとの話なので「行かなかった」が合う。「行かないだった」「行きませんだった」「行かないかった」という形はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-plain-forms"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0157",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "私は、しょうらい外国で（　　）です。",
+		"choices": [
+			"働くたい",
+			"働いたい",
+			"働きたがる",
+			"働きたい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "たい attaches to the ます stem: 働きたい, I want to work. 働くたい and 働いたい use the wrong form, and 働きたがる describes another person's wish and cannot come before です.",
+			"ja": "「たい」は動詞のます形に付く。「働く」は「働きたい」になる。「働くたい」「働いたい」は形が間違い。「働きたがる」はほかの人の気持ちを言う形で、「私は」の文や「です」の前には使えない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-tai"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0158",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "すみません、もう少しゆっくり（　　）ください。",
+		"choices": [
+			"話し",
+			"話す",
+			"話した",
+			"話して"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "V-て + ください is a request: please speak a little more slowly. ください follows the て-form 話して; 話し, 話す and 話した cannot come directly before ください.",
+			"ja": "「Vてください」は人にたのむ言い方である。「話す」のて形は「話して」なので「話してください」となる。「話しください」「話すください」「話したください」とは言わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-tekudasai"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0159",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（はくぶつかんで）\nここでは、写真を（　　）ください。",
+		"choices": [
+			"とらなくて",
+			"とりないで",
+			"とらないで",
+			"とるないで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "V-ない + で + ください asks someone not to do something: please do not take photos here. とらなくて cannot come before ください, and とりないで and とるないで are wrong forms of とる.",
+			"ja": "「Vないでください」は、しないようにたのむ言い方である。「とる」のない形は「とらない」なので「とらないでください」となる。「とらなくてください」とは言わない。「とりないで」「とるないで」は形が間違い。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-naide"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0160",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "日曜日は、友だちと海へ（　　）、いっしょにおよぎました。",
+		"choices": [
+			"行いて",
+			"行って",
+			"行きて",
+			"行んで"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The て-form of 行く is irregular: 行って, not 行いて as with 書く → 書いて. 行きて and 行んで are not forms.",
+			"ja": "「行く」のて形は「行って」で、ほかの「〜く」の動詞（書く→書いて）とちがう。「行いて」「行きて」「行んで」とは言わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0161",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：きのうはどうして学校を休んだんですか。\nB：ねつがあった（　　）です。",
+		"choices": [
+			"ので",
+			"から",
+			"のに",
+			"し"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "〜からです gives a reason at the end of an answer to どうして: because I had a fever. ので cannot come directly before です this way, のに means 'although', and し lists reasons and cannot end the sentence with です.",
+			"ja": "「どうして」の質問には「〜からです」で理由を答える。「ねつがあったからです」が正しい。「ので」は「〜のでです」とは言わない。「のに」は予想と違うこと、「し」は理由を並べるときに使い、「しです」とは言わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-kara-because"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0162",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この店の料理はおいしい（　　）、ちょっと高いです。",
+		"choices": [
+			"から",
+			"ので",
+			"けど",
+			"まで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "けど joins two facts that go against each other: the food is good, but it is a little expensive. から and ので would make 'good' the reason for 'expensive', and まで (until) makes no sense after an adjective here.",
+			"ja": "「けど」は、反対の意味の二つのことをつなぐ。「おいしいけど、ちょっと高い」は、よい点と悪い点を言っている。「から」「ので」では「おいしい」が「高い」の理由になってしまう。「まで」もここでは意味が通らない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ga-kedo"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0163",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：だれがこのケーキを作りましたか。\nB：姉（　　）作りました。",
+		"choices": [
+			"は",
+			"が",
+			"を",
+			"に"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The answer to a だれが question takes が: my older sister made it. 姉は would treat her as a known topic, not as the new information asked for, and を and に do not mark the person who does the action.",
+			"ja": "「だれが〜」と聞かれたときは、答えも「〜が」を使う。新しい情報を言うので「姉が作りました」となる。「姉は」はすでに話題になっているものに使うので、この答えには合わない。「を」「に」は動作をする人を表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-wa-ga"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0164",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "私は、日本の古い歌（　　）大好きです。",
+		"choices": [
+			"を",
+			"に",
+			"で",
+			"が"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "好き and 大好き take が for what is liked: 日本の古い歌が大好きです. を is a common mistake with 好き, and に and で do not mark the thing liked.",
+			"ja": "「好き」「大好き」は、好きなものを「が」で表す。「歌が大好きです」が正しい。「歌を大好きです」はよくある間違い。「に」「で」も好きなものを表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ga-suki"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0165",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "日曜日の公園には、子どもがたくさん（　　）。",
+		"choices": [
+			"います",
+			"あります",
+			"いきます",
+			"いれます"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "います is used for people and animals being somewhere: there are many children in the park. あります is for things and plants, and いきます and いれます are other verbs.",
+			"ja": "人や動物がいることを言うときは「います」を使う。子どもなので「います」が正しい。「あります」は物や植物に使う。「いきます」「いれます」は別の動詞である。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-arimasu-imasu"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0166",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "店でえんぴつを三（　　）買いました。",
+		"choices": [
+			"まい",
+			"さつ",
+			"だい",
+			"ぼん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "本 (here read ぼん) counts long, thin things such as pencils: えんぴつを三ぼん. まい counts flat things like paper, さつ counts books, and だい counts machines and cars.",
+			"ja": "えんぴつのような細長いものは「本（ほん・ぼん・ぽん）」で数え、三本は「さんぼん」と読む。「まい」は紙のようなうすいもの、「さつ」は本やノート、「だい」は車や機械を数えるときに使う。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-counters"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0167",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あしたの朝は、六時半（　　）起きなければなりません。",
+		"choices": [
+			"で",
+			"を",
+			"が",
+			"に"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "A clock time takes に: 六時半に起きる, get up at half past six. で, を and が do not mark the time of an action.",
+			"ja": "時刻を言うときは「に」を使う。「六時半に起きる」が正しい。「で」「を」「が」は動作をする時刻を表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-time"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0168",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この図書館は、午前九時（　　）午後七時まで開いています。",
+		"choices": [
+			"に",
+			"で",
+			"から",
+			"を"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "から and まで give the start and the end of a period: open from 9 a.m. to 7 p.m. に, で and を cannot mark the starting time together with まで.",
+			"ja": "「AからBまで」で、始まりと終わりを表す。「午前九時から午後七時まで」が正しい。「に」「で」「を」は「まで」といっしょに始まりの時間を表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-kara-made"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0169",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "私は毎日、自転車（　　）学校へ行きます。",
+		"choices": [
+			"で",
+			"に",
+			"を",
+			"が"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "で marks the means of transport: 自転車で行く, go by bicycle. 自転車に would need 乗る, and を and が do not show how you travel.",
+			"ja": "「で」は、行く方法や道具を表す。「自転車で学校へ行きます」が正しい。「自転車に」は「自転車に乗る」のときに使う。「を」「が」は方法を表さない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-de"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0170",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：この三つのかばんの中で、（　　）がいちばん軽いですか。\nB：この黒いのです。",
+		"choices": [
+			"どの",
+			"どこ",
+			"どれ",
+			"どなた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "どれ asks which one among three or more things: which of these three bags is the lightest? どの must come before a noun (どのかばん), どこ asks about places, and どなた asks about people.",
+			"ja": "三つ以上の中から一つをえらぶときは「どれ」を使う。「どの」は「どのかばん」のように名詞の前で使う。「どこ」は場所、「どなた」は人を聞く言葉である。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-kore-kono"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0171",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "ニュースで聞きましたが、あしたは雨（　　）そうです。",
+		"choices": [
+			"な",
+			"の",
+			"だ",
+			"で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The hearsay そうだ follows the plain form; after a noun this is N + だ: 雨だそうです, I hear it will rain. 雨なそう, 雨のそう and 雨でそう are not correct.",
+			"ja": "伝聞の「そうだ」はふつう形に付く。名詞の場合は「名詞＋だ＋そうだ」になり、「雨だそうです」が正しい。「雨なそう」「雨のそう」「雨でそう」とは言わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-sou-hearsay"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0172",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あしたのやくそくを（　　）ように、てちょうに書いておきます。",
+		"choices": [
+			"わすれない",
+			"わすれる",
+			"わすれた",
+			"わすれて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "V-ない + ように gives a purpose: I write it in my diary so that I will not forget. わすれるように would mean 'so that I forget', which makes no sense, and わすれた and わすれて cannot come before ように here.",
+			"ja": "「Vないように」は、そうならないための目的を表す。わすれないために手帳に書くので「わすれないように」が合う。「わすれるように」では反対の意味になる。「わすれた」「わすれて」は「ように」の前で使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-you-ni-purpose"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0173",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "父は、家族（　　）ために、毎日おそくまで働いています。",
+		"choices": [
+			"な",
+			"の",
+			"に",
+			"を"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A noun takes の before ために: 家族のために, for the sake of the family. 家族なために, 家族にために and 家族をために are not correct.",
+			"ja": "名詞に「ために」を付けるときは「名詞＋の＋ために」になる。「家族のために」が正しい。「なために」「にために」「をために」とは言わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-tame-ni"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0174",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "これは、母（　　）作ってくれたセーターです。",
+		"choices": [
+			"を",
+			"が",
+			"で",
+			"に"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "が marks the person who does the action inside a clause that describes a noun: 母が作ってくれたセーター, the sweater my mother made for me. を would make the mother the thing that was made, で marks a place or means, and に would mark the person who receives the action, not the maker.",
+			"ja": "名詞を説明する部分の中で、動作をする人は「が」で表す。「母が作ってくれたセーター」は、母が私のために作ったセーターという意味。「を」では母が作られたものになり、「で」は場所や方法、「に」は動作を受ける人を表すので、作った人を表せない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0175",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この道をまっすぐ行って、二つ（　　）のかどを右にまがってください。",
+		"choices": [
+			"目",
+			"回",
+			"番",
+			"度"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Number + 目 gives the order: 二つ目のかど, the second corner. 回 and 度 count how many times something happens, and 番 is used as 二番 or 二番目, not after 二つ.",
+			"ja": "「数＋目」は順番を表す。「二つ目のかど」は二番目のかどという意味。「回」「度」は何回したかを数えるときに使う。「番」は「二番」「二番目」のように使い、「二つ番」とは言わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0176",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "きのうは一日（　　）雨がふっていたので、ずっと家にいました。",
+		"choices": [
+			"ごろ",
+			"ずつ",
+			"中",
+			"まで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "中 (じゅう) after a period means 'all through it': 一日中, all day long. ごろ is for points in time, ずつ means 'each', and まで needs the time something lasts until, so none fits after 一日 here.",
+			"ja": "時間を表す言葉に「中（じゅう）」を付けると、その間ずっとという意味になる。「一日中」は朝から夜までずっとという意味。「ごろ」は時刻、「ずつ」は同じ数を分けるとき、「まで」は終わりの時を表すので合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0177",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この山の（　　）は、千五百メートルです。",
+		"choices": [
+			"高い",
+			"高く",
+			"高いの",
+			"高さ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "An い-adjective stem + さ makes a noun of degree: 高さ, height. 高い and 高く cannot follow の as a noun, and 高いの does not mean height.",
+			"ja": "い形容詞に「さ」を付けると、程度を表す名詞になる。「山の高さ」は山がどのくらい高いかという意味。「高い」「高く」は「山の」の後に来ない。「高いの」も「高さ」の意味にならない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0178",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あしたのしあいがある（　　）ないか、まだわかりません。",
+		"choices": [
+			"と",
+			"か",
+			"も",
+			"や"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "V か V-ない か means 'whether or not': we do not know yet whether there will be a game tomorrow. と, も and や cannot be used in this pattern.",
+			"ja": "「Vか Vないか」は「かどうか」と同じ意味で、そうなるかならないかわからないことを表す。「あるかないか」が正しい。「と」「も」「や」はこの形に使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-ka-douka"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0179",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あしたは日曜日（　　）ので、学校は休みです。",
+		"choices": [
+			"な",
+			"だ",
+			"の",
+			"で"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before ので, a noun takes な: 日曜日なので, because it is Sunday. 日曜日だので is a common mistake, and のので and でので are not correct.",
+			"ja": "名詞に「ので」を付けるときは「名詞＋な＋ので」になる。「日曜日なので」が正しい。「日曜日だので」はよくある間違い。「のので」「でので」とは言わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-node"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0180",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "田中さんは、今週は夏休み（　　）はずです。だから、会社にはいませんよ。",
+		"choices": [
+			"な",
+			"だ",
+			"の",
+			"で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before はず, a noun takes の: 夏休みのはずです, he should be on his summer holiday. なはず, だはず and ではず are not correct.",
+			"ja": "名詞に「はず」を付けるときは「名詞＋の＋はず」になる。「夏休みのはずです」が正しい。「なはず」「だはず」「ではず」とは言わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-hazu"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0181",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（デパートで）\n店員：くつ売り場は、三かいで（　　）。",
+		"choices": [
+			"ございます",
+			"おります",
+			"いらっしゃいます",
+			"まいります"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "でございます is the very polite form of です used by shop staff: the shoe department is on the third floor. おります and いらっしゃいます are polite forms of いる, and まいります of 行く or 来る; none can follow で like this.",
+			"ja": "「でございます」は「です」のとてもていねいな言い方で、店の人がよく使う。「三かいでございます」が正しい。「おります」「いらっしゃいます」は「いる」、「まいります」は「行く・来る」のていねいな言い方で、「で」の後に来ない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0182",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "先生、（　　）家族のみなさんはおげんきですか。",
+		"choices": [
+			"お",
+			"おん",
+			"ご",
+			"み"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Words of Chinese origin such as 家族 usually take ご as the polite prefix: ご家族. お goes mostly with native Japanese words (お名前) and is not used with 家族, and おん and み are not used here.",
+			"ja": "「家族」のような漢語には、ふつう「ご」を付けてていねいにする。「ご家族」が正しい。「お」は「お名前」のような和語に付くことが多く、「お家族」とは言わない。「おん」「み」もここでは使わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0183",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "ボタンをおしました。（　　）、ドアが開いて、中から店の人が出てきました。",
+		"choices": [
+			"それとも",
+			"すると",
+			"それに",
+			"でも"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "すると introduces what happened right after an action: I pressed the button, and then the door opened. それとも offers a choice, それに adds another point, and でも shows a contrast.",
+			"ja": "「すると」は、何かをしたすぐ後に起きたことを言うときに使う。ボタンをおしたらドアが開いたので「すると」が合う。「それとも」はえらぶとき、「それに」は加えるとき、「でも」は反対のことを言うときに使う。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0184",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　）あした雨がふったら、ハイキングは来週にしましょう。",
+		"choices": [
+			"もう",
+			"もっと",
+			"もし",
+			"まだ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "もし goes with a conditional such as たら and stresses 'if': if it rains tomorrow, let's move the hike to next week. もう (already), もっと (more) and まだ (still) do not fit a condition.",
+			"ja": "「もし」は「〜たら」「〜ば」などといっしょに使い、「もしそうなったら」という意味を強くする。「もう」「もっと」「まだ」は条件の文の始めには合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0185",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このりんごは、あまり（　　）です。",
+		"choices": [
+			"あまい",
+			"あまかった",
+			"あまくない",
+			"あまくて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "あまり goes with a negative: this apple is not very sweet, あまりあまくないです. With あまい or あまかった the sentence has no negative, and あまくて cannot come before です.",
+			"ja": "「あまり」は後ろに否定の形が来て、「あまり〜ない」で「とても〜ではない」という意味になる。「あまりあまくないです」が正しい。「あまい」「あまかった」は否定ではないので合わない。「あまくてです」とは言わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0186",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "きのう、田中さんから電話があったとき、私はおふろに（　　）。",
+		"choices": [
+			"入っていました",
+			"入っています",
+			"入ります",
+			"入りましょう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "V-ていました describes something that was going on at a moment in the past: when Tanaka called, I was in the bath. 入っています and 入ります are not past, and 入りましょう is an invitation.",
+			"ja": "「Vていました」は、過去のある時にしていたとちゅうの動作を表す。電話があったとき、ちょうどおふろに入っているとちゅうだったので「入っていました」が合う。「入っています」「入ります」は過去ではなく、「入りましょう」はさそう言い方である。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-teiru"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0187",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この仕事は、一時間（　　）終わると思います。",
+		"choices": [
+			"に",
+			"を",
+			"で",
+			"から"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "で after a length of time says how long something takes to finish: I think this work will be done in an hour. に, を and から do not show the time needed.",
+			"ja": "時間の長さの後の「で」は、それだけの時間で終わることを表す。「一時間で終わる」は、一時間あれば終わるという意味。「に」「を」「から」にはこの意味がない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0188",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この本は、小学生（　　）は少しむずかしいです。",
+		"choices": [
+			"に",
+			"を",
+			"と",
+			"へ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "N には + an adjective gives the person for whom something is so: this book is a little difficult for primary-school children. を, と and へ cannot show for whom something is difficult.",
+			"ja": "「Nには＋形容詞」は、だれにとってそうなのかを表す。「小学生には少しむずかしい」は、小学生が読むとむずかしいという意味。「を」「と」「へ」はこの意味を表さない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0189",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このくつは（　　）、はけません。もう少し小さいのはありますか。",
+		"choices": [
+			"大きいすぎて",
+			"大きくすぎて",
+			"大きさすぎて",
+			"大きすぎて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "With an い-adjective, すぎる follows the stem without い: 大きい → 大きすぎて, too big. 大きいすぎて, 大きくすぎて and 大きさすぎて are not correct forms.",
+			"ja": "い形容詞に「すぎる」を付けるときは、「い」を取って付ける。「大きい」は「大きすぎて」になる。「大きいすぎて」「大きくすぎて」「大きさすぎて」とは言わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-sugiru"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0190",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あしたまでに、このレポートを出さ（　　）いけません。",
+		"choices": [
+			"ないで",
+			"なくても",
+			"ないのに",
+			"なくては"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "V-なくてはいけません means 'must', like なければなりません: I have to hand in this report by tomorrow. 出さないでいけません and 出さなくてもいけません are not used, and ないのに means 'although not'.",
+			"ja": "「Vなくてはいけません」は「Vなければなりません」と同じで、しなければならないことを表す。「出さなくてはいけません」が正しい。「ないでいけません」「なくてもいけません」という言い方はなく、「ないのに」は意味が合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-nakereba-naranai"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0191",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "この問題はとてもかんたんで、子ども（　　）わかります。",
+		"choices": [
+			"しか",
+			"でも",
+			"ほど",
+			"ずつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "でも after a noun can mean 'even': this question is easy, so even a child can do it. しか needs a negative, ほど means 'to the degree of', and ずつ means 'each', so none fits.",
+			"ja": "名詞の後の「でも」は、「子どももわかるのだから、大人ならもちろんわかる」という気持ちを表す。かんたんなので「子どもでもわかります」となる。「しか」は否定の形と使い、「ほど」は程度、「ずつ」は同じ数を分けるときに使う。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0192",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "肉は食べますが、魚（　　）あまり食べません。",
+		"choices": [
+			"が",
+			"に",
+			"は",
+			"で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "は marks a contrast between two things: I eat meat, but fish I do not eat much. が would make the fish the one who eats, and に and で cannot mark what is eaten.",
+			"ja": "「は」は二つのものをくらべるときに使う。「肉は食べますが、魚はあまり食べません」で、肉と魚をくらべている。「魚が」では魚が食べるほうのようになり、「に」「で」も食べるものを表さない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0193",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "テストの問題がむずかしくて、答えが一つ（　　）わかりませんでした。",
+		"choices": [
+			"で",
+			"も",
+			"を",
+			"が"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "One + counter + も with a negative means 'not even one': I could not answer a single question. で, を and が do not give this meaning.",
+			"ja": "「一つも〜ない」は、全部わからなかったことを強く言う言い方である。「一つもわかりませんでした」が正しい。「で」「を」「が」ではこの意味にならない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0194",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：今度の日曜日、いっしょに映画を（　　）。\nB：いいですね。行きましょう。",
+		"choices": [
+			"見に行きましたか",
+			"見に行きませんか",
+			"見に行っていますか",
+			"見に行ったことがありますか"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "V-ませんか invites someone: shall we go and see a movie on Sunday? B accepts with いいですね. 行きましたか asks about the past, 行っていますか about a habit, and 行ったことがありますか about experience; none is an invitation.",
+			"ja": "「Vませんか」は人をさそう言い方である。Bが「いいですね。行きましょう」と答えているので、さそいの文が合う。「行きましたか」は過去、「行っていますか」は今の習慣、「行ったことがありますか」は経験を聞く文で、さそいにならない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-mashou"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0195",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：ここで（　　）だめだよ。車が来て、あぶないから。\nB：はーい。",
+		"choices": [
+			"あそんじゃ",
+			"あそんちゃ",
+			"あそびちゃ",
+			"あそんでじゃ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In casual speech ては becomes ちゃ and では becomes じゃ: あそんではだめ → あそんじゃだめ. あそんちゃ, あそびちゃ and あそんでじゃ are not correct.",
+			"ja": "話し言葉では「ては」が「ちゃ」、「では」が「じゃ」になる。「あそんではだめ」は「あそんじゃだめ」になる。「あそんちゃ」「あそびちゃ」「あそんでじゃ」という形はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-temoii"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0196",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：きのう見た映画は（　　）でしたか。\nB：とてもおもしろかったです。",
+		"choices": [
+			"どんな",
+			"どれ",
+			"どの",
+			"どう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "どうでしたか asks how something was: how was the movie? どんな must come before a noun (どんな映画), and どれ and どの ask which one.",
+			"ja": "「どうでしたか」は、感想を聞くときに使う。「どんな」は「どんな映画」のように名詞の前に来る。「どれ」「どの」はえらぶときに使う言葉なので合わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0197",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "もう朝の十時なのに、弟はまだ（　　）。",
+		"choices": [
+			"ねました",
+			"ねましょう",
+			"ねています",
+			"ねたいです"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "まだ + V-ている means 'still': it is already ten in the morning, but my brother is still asleep. ねました is a finished past action, ねましょう an invitation, and ねたいです a wish that cannot be said directly about another person.",
+			"ja": "「まだVている」は、その状態が続いていることを表す。朝の十時になっても弟がねている状態が続いているので「まだねています」が合う。「ねました」は終わった動作、「ねましょう」はさそう言い方、「ねたいです」はほかの人のことには使わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-mou-mada"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0198",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "朝起きて、顔を洗いました。（　　）、朝ご飯を食べました。",
+		"choices": [
+			"それに",
+			"でも",
+			"それから",
+			"それとも"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "それから joins actions in the order they happen: I washed my face, and then I had breakfast. それに adds another point, でも shows a contrast, and それとも offers a choice.",
+			"ja": "「それから」は、したことを順番に言うときに使う。顔を洗ったあとに朝ご飯を食べたので「それから」が合う。「それに」は加えること、「でも」は反対のこと、「それとも」はえらぶことを表す。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0199",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "あしたの遠足、晴れる（　　）いいですね。",
+		"choices": [
+			"ても",
+			"のに",
+			"ので",
+			"と"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "V-dictionary form + といい expresses a hope: I hope it will be sunny for tomorrow's school trip. ても (even if), のに (although) and ので (because) cannot combine with いい to express a hope.",
+			"ja": "「辞書形＋といい」は、そうなってほしいという気持ちを表す。「晴れるといいですね」は晴れてほしいという意味。「ても」「のに」「ので」は「いい」とつながって希望を表すことはない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-to-conditional"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0200",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "駅まで、バスに乗らないで（　　）行きました。",
+		"choices": [
+			"歩き",
+			"歩く",
+			"歩いた",
+			"歩いて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "V-て before a verb of movement shows how you go: I went to the station on foot. The ます stem 歩き, the dictionary form 歩く and the past 歩いた cannot connect to 行きました this way.",
+			"ja": "「Vて行く」の形で、どのように行くかを表す。「歩いて行きました」は歩いて駅まで行ったという意味。「歩き行きました」「歩く行きました」「歩いた行きました」とは言わない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0201",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "このシャツは少し小さいですね。もう少し大きい（　　）はありませんか。",
+		"choices": [
+			"こと",
+			"の",
+			"ところ",
+			"ため"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "の can stand for a noun already mentioned: 大きいの = a bigger one (a bigger shirt). こと stands for facts or events, ところ for places, and ため for purposes, so none can mean a shirt.",
+			"ja": "「の」は前に出てきた名詞のかわりに使うことができる。「大きいの」は「大きいシャツ」という意味。「こと」はできごと、「ところ」は場所、「ため」は目的を表すので、シャツのかわりにならない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0202",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：すみません、トイレはどこですか。\nB：トイレは、二かい（　　）あります。",
+		"choices": [
+			"に",
+			"で",
+			"を",
+			"へ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The place where something is takes に with あります: トイレは二かいにあります. で marks the place of an action, not where a thing is, and を and へ do not fit.",
+			"ja": "物がある場所は「に」で表し、「〜にあります」と言う。「二かいにあります」が正しい。「で」は動作をする場所に使うので、物がある場所には使わない。「を」「へ」も合わない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ni-arimasu-position"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0203",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "来週のコンサートは、駅前の大きいホール（　　）あります。",
+		"choices": [
+			"に",
+			"を",
+			"が",
+			"で"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "When あります means that an event takes place, the place takes で: the concert is held in the big hall. に is used for where a thing or person is, and を and が do not mark a place.",
+			"ja": "「あります」がパーティーやコンサートなどの「行われる」という意味のときは、場所を「で」で表す。「ホールであります」が正しい。「に」は物や人がある場所に使う。「を」「が」は場所を表さない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0204",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "来月、夏休みに国（　　）帰ります。",
+		"choices": [
+			"を",
+			"で",
+			"が",
+			"へ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "へ marks the direction or goal of movement: I will go back to my country. を with 帰る would mean leaving a place, で marks where an action happens, and が does not fit.",
+			"ja": "「へ」は行く方向や行く先を表す。「国へ帰ります」が正しい。「を」は「家を出る」のように出るところに使い、「国を帰ります」とは言わない。「で」は動作をする場所、「が」は主語を表す。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-ni-he"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0205",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "きのうは頭がいたかったので、しゅくだいをし（　　）。",
+		"choices": [
+			"ませんでした",
+			"ません",
+			"ないでした",
+			"ませんだった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The polite past negative is ～ませんでした: I did not do my homework yesterday. しません is not past, and しないでした and しませんだった are not correct forms.",
+			"ja": "動詞のていねいな過去の否定は「〜ませんでした」になる。きのうのことなので「しませんでした」が正しい。「しません」は過去ではない。「しないでした」「しませんだった」という形はない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-mashita"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0206",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "私の考えは、兄の考え（　　）少しちがいます。",
+		"choices": [
+			"に",
+			"を",
+			"と",
+			"で"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ちがう takes と for what is compared: my opinion is a little different from my brother's. に, を and で do not mark what something differs from.",
+			"ja": "「ちがう」は、くらべるものを「と」で表し、「Nとちがう」と言う。「兄の考えと少しちがいます」が正しい。「に」「を」「で」はくらべるものを表さない。"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0207",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "休みの日は、家で本を（　　）しています。",
+		"choices": [
+			"読んだり",
+			"読んで",
+			"読んだら",
+			"読むと"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A single V-たりする gives one example of what you do, suggesting there are others: on days off I do things like reading. 読んでしています is not correct, and 読んだら and 読むと are conditionals that cannot come before しています.",
+			"ja": "「Vたりする」は一つだけでも使い、ほかにもいろいろすることを表す。「本を読んだりしています」は、本を読むなどしているという意味。「読んでしています」とは言わない。「読んだら」「読むと」は条件の形で、「しています」の前に来ない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n5-tari"
+		}
+	},
+	{
+		"id": "n4-grammar-form-0208",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A：あしたのパーティー、来る（　　）？\nB：うん、行くよ。",
+		"choices": [
+			"でしょう",
+			"ましょう",
+			"ません",
+			"らしい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "でしょう with rising intonation asks the listener to confirm: you're coming tomorrow, right? ましょう and ません cannot follow the dictionary form 来る, and らしい (apparently) does not ask the listener anything.",
+			"ja": "「〜でしょう？」は、相手にたしかめるときの言い方である。「来るでしょう？」は「来ますよね」という意味。「ましょう」「ません」は辞書形の後に来ない。「らしい」は聞いたことをもとに言う形で、相手にたしかめる言い方ではない。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n4-deshou-darou"
+		}
 	}
 ]

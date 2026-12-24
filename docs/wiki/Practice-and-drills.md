@@ -7,7 +7,7 @@ to your workspace's language (today: Chinese, with tone pairs, hear the tones, m
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
 [der, die or das](#der-die-or-das-german), [conjugation](#conjugation-in-german-spanish-portuguese-russian-and-lithuanian) and translation, Russian, with
 [noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
-[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean with translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
+[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean with [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -116,6 +116,25 @@ two forms (Lithuanian einame and einam), the second is right and the answer name
 
 German has tables only for the verbs of the German Wiktionary dictionary (German with Croatian meanings), so a German
 workspace with only English meanings gets few or no items.
+
+### Conjugation in Korean
+
+In a Korean workspace **Conjugation** drills the verbs and adjectives you study that the polite-form drill knows (68
+common ones, regular and irregular) and every word in -하다, conjugated by rule; other words are not asked. Each word
+has an item per family you switch on in Settings → Study → More study options → Conjugation:
+
+| Family | Asks | On at the start |
+| --- | --- | --- |
+| Polite style (해요체) | present, past: 먹어요, 먹었어요 | yes |
+| Formal style (합니다체) | present, past: 먹습니다, 먹었습니다 | yes |
+| Connecting forms | and (-고), so (-아서/-어서): 먹고, 먹어서 | no |
+
+A **new** item, or one you just got wrong, shows a form (더워요) and asks which it is (the connecting forms are always
+typed, since their names give the ending away). After that you **type the form** for the tense or ending shown and
+press Enter or **Check**; **Show choices** offers up to four forms, with the mistakes learners make (덥어요 beside
+더워요; Hard when right), and is not offered where there would be only two (always the formal present and -고, often the formal past). The uncontracted
+spellings are right too (보아요 for 봐요, 되었습니다 for 됐습니다, 공부하였습니다 for 공부했습니다). Spaces and a final full stop do not count, and letters typed one by one (ㄷㅓㅇㅜㅓㅇㅛ) count as the syllables
+they spell.
 
 ## Measure words (Chinese)
 

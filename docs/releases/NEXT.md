@@ -30,6 +30,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian stress marks, ё and Lithuanian accent marks are optional; Spanish and Portuguese accents count. Choose the
   tenses in Settings → Study → More study options → Conjugation (present and the common past are on at the start, and the future too in Russian and Lithuanian).
   German verbs have tables only in the German Wiktionary dictionary (Croatian meanings) for now.
+- **Conjugation trainer for Korean.** Practice → Conjugation in a Korean workspace drills the verbs and adjectives you
+  study (the 68 the polite-form drill knows and every word in -하다): type the polite (해요체) or formal (합니다체)
+  present or past, or, switched on in Settings, the connecting forms -고 and -아서/-어서 (먹고, 먹어서). Letters typed
+  one by one count as the syllables they spell.
 - **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now
   have fifteen short texts in each of these languages, five at each of A1, A2 and B1 (Korean: ten, at the Beginner and
   Intermediate levels): stories, dialogues and simple texts about everyday life
@@ -264,10 +268,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in Japanese and English that says why the other choices are wrong. They were written by an AI model and checked by AI
   agents acting as test takers and teachers; no native speaker has reviewed them yet. A report shows the explanations in
   your interface language where the pack has it, otherwise in English.
-  **N2 and N3 exams** come from two more packs: `ja-exam-n2`, 568 questions of the 14 types of the N2 paper (with
-  spelling in kanji and word formation, 105 minutes), and `ja-exam-n3`, 584 questions of the 12 types of the N3 paper
-  (100 minutes), each about eight full exams, written and checked the same way. **N4 and N5** follow in `ja-exam-n4`
-  (456 questions, 80 minutes) and `ja-exam-n5` (344 questions, 60 minutes), also about eight full exams each. The report scores
+  **N2 and N3 exams** come from two more packs: `ja-exam-n2`, 1,136 questions of the 14 types of the N2 paper (with
+  spelling in kanji and word formation, 105 minutes), and `ja-exam-n3`, 1,168 questions of the 12 types of the N3 paper
+  (100 minutes), each about 16 full exams, written and checked the same way. **N4 and N5** follow in `ja-exam-n4`
+  (912 questions, 80 minutes) and `ja-exam-n5` (688 questions, 60 minutes), also about 16 full exams each. The report scores
   each level against its own pass mark, and N4 and N5 count language knowledge and reading as one section, as the JLPT
   does.
 - **A smoother start for new learners.** Setup asks where you're starting once; Home no longer asks again. The
@@ -305,10 +309,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the participles and gerunds in all their cases (žinantis, mirusių, žinodamas), the forms of prefixed and reflexive
   verbs that had none (nuėjo, tikiuosi), and diminutives, feminines and verbal nouns as words of their own (berniukas,
   aktorė, švietimas); šalti is a verb, Velykos is capitalised, and wrong or missing meanings of atsiprašau, berniukas,
-  anūkė, manyti, sveiki, aikštė, švarus, miltai, šokti, narys, ryšys, tirpti, kinietis and tik are fixed. Needs the
-  rebuilt Lithuanian packs.
+  anūkė, manyti, sveiki, aikštė, švarus, miltai, šokti, narys, ryšys, tirpti, kinietis and tik are fixed.
 - The Lithuanian word levels' chip on cards, in search and in the popup is short ("Lithuanian A1"), no longer cut off
   as "Lithuanian levels, estimated (not official)", which still names the list in Settings and on the Sources page.
+- Search finds a word from its inflected forms, as the Reader does: `comí` finds comer, `valgiau` valgyti, `먹었어요`
+  먹다 and `детей` ребёнок, listed before the words that only start the same way. Before, these found nothing or only
+  look-alikes such as cómic.
 - Testing Korean as a new learner: Setup's "I know some already", Settings → What you already know, the level check
   and a study plan now start on a language's word levels, not on its characters (a Korean learner was offered only
   the education Hanja); Korean has the South Korean flag instead of a globe; and pointing inside a Korean word in the Reader or the browser add-on looks up the whole word (교 of

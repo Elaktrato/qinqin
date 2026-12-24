@@ -350,5 +350,357 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n5-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "八月に、ひとりでおばあさんのうちへ行きました。おばあさんのうちは、駅からとおいです。駅からバスで四十分ぐらいかかります。\n\nおばあさんのうちのまわりには、店があまりありません。でも、にわに、トマトやきゅうりがたくさんあります。毎あさ、おばあさんといっしょに、にわのトマトをとりました。とったトマトは、あさごはんに食べました。とてもあまかったです。\n\nよるは、まわりがとてもしずかでした。空にほしがたくさんあって、きれいでした。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0009-1",
+				"stem": "おばあさんのうちは、どんなところですか。",
+				"choices": [
+					"駅のちかくで、店がおおいところ",
+					"駅からとおくて、店があまりないところ",
+					"駅からバスで四十分で、店がたくさんあるところ",
+					"駅からあるいて四十分ぐらいのところ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The house is forty minutes from the station by bus, and there are not many shops around it. It is not near the station, the forty minutes are by bus, not on foot, and there are few shops, not many.",
+					"ja": "おばあさんのうちは「駅からとおいです」とあり、「まわりには、店があまりありません」とあります。駅のちかくではありません。四十分はあるいてではなく、バスの時間です。店はたくさんはありません。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0009-2",
+				"stem": "この人は、毎あさ何をしましたか。",
+				"choices": [
+					"おばあさんと、バスで駅へ行きました。",
+					"ひとりで、店へトマトをかいに行きました。",
+					"おばあさんと、空のほしを見ました。",
+					"おばあさんと、にわでトマトをとりました。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Every morning the writer picked tomatoes in the garden with the grandmother. The bus ride was only the way there, the tomatoes came from the garden, not a shop, and the stars were something seen at night.",
+					"ja": "「毎あさ、おばあさんといっしょに、にわのトマトをとりました」とあります。バスはおばあさんのうちへ行くときの話です。トマトは店でかったのではなく、にわでとりました。ほしはあさではなく、よるの話です。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "マリアさん\n\nおげんきですか。わたしが日本へ来て、もう三か月です。今、学校のちかくのアパートに、ひとりですんでいます。\n\n日本語のじゅぎょうは、毎日あさ九時からひる十二時までです。じゅぎょうはむずかしいですが、先生がやさしいですから、たのしいです。ごごは、たいてい、アパートでしゅくだいをします。それから、一週間に二かい、よるレストランでアルバイトをしています。\n\n日本の食べものは、なんでもおいしいです。でも、さしみは、まだ食べることができません。\n\nマリアさんも、いつか日本へあそびに来てください。\n\nソフィア"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0010-1",
+				"stem": "ソフィアさんは、ごご、たいてい何をしますか。",
+				"choices": [
+					"アパートで、しゅくだいをします。",
+					"学校で、日本語のじゅぎょうがあります。",
+					"レストランで、アルバイトをします。",
+					"先生と、日本語ではなします。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Sophia writes that in the afternoon she usually does her homework at the flat. Her classes end at noon, she works at the restaurant only twice a week and in the evening, and talking with the teacher in the afternoon is not mentioned.",
+					"ja": "「ごごは、たいてい、アパートでしゅくだいをします」とあります。じゅぎょうはひる十二時までです。アルバイトは一週間に二かいで、よるです。先生とはなす話はありません。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0010-2",
+				"stem": "この手がみについて、ただしいものはどれですか。",
+				"choices": [
+					"ソフィアさんは、かぞくとアパートにすんでいます。",
+					"ソフィアさんは、さしみがすきです。",
+					"ソフィアさんは、日本に来て三か月です。",
+					"マリアさんは、来月日本へ来ます。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Sophia writes that it has already been three months since she came to Japan. She lives alone, she still cannot eat sashimi, and she only asks Maria to visit some day, with no date set.",
+					"ja": "「日本へ来て、もう三か月です」とあります。ソフィアさんはひとりですんでいます。さしみはまだ食べることができません。マリアさんには「いつか」来てくださいと書いていて、来月来るとは書いていません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "わたしは、きょねんから、ギターをならっています。毎週水よう日のよる、駅のちかくのギターきょうしつへ行きます。先生は、ブラジルから来たカルロスさんです。カルロスさんは、日本語がすこしだけわかります。だから、じゅぎょうは、日本語とえいごです。\n\nはじめは、手がいたくて、うちではあまりひきませんでした。でも、今は、毎日うちで三十分ぐらいひきます。\n\n来月、きょうしつでちいさいコンサートがあります。わたしも、みんなの前でひきます。日本のうたをひきたいです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0011-1",
+				"stem": "ギターきょうしつのじゅぎょうは、何語ですか。",
+				"choices": [
+					"日本語だけ",
+					"えいごだけ",
+					"日本語とえいご",
+					"ブラジルのことばとえいご"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The teacher understands only a little Japanese, so lessons are in Japanese and English. It is neither Japanese only nor English only, and the teacher's home country is not said to give the lesson language.",
+					"ja": "カルロスさんは日本語がすこしだけわかるので、「じゅぎょうは、日本語とえいごです」とあります。日本語だけでも、えいごだけでもありません。ブラジルのことばでするとは書いていません。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0011-2",
+				"stem": "この人について、ただしいものはどれですか。",
+				"choices": [
+					"今は、毎日うちでギターをひいています。",
+					"はじめから、毎日うちでギターをひきました。",
+					"毎週水よう日のあさ、きょうしつへ行きます。",
+					"来月、カルロスさんのコンサートへ行きます。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer now plays at home for about thirty minutes every day. At first their hands hurt and they hardly played at home, the lessons are on Wednesday evenings, not mornings, and the concert next month is one where the writer plays.",
+					"ja": "「今は、毎日うちで三十分ぐらいひきます」とあります。はじめは手がいたくて、あまりひきませんでした。きょうしつへ行くのは水よう日のよるです。来月のコンサートは、この人もひくコンサートです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "きのうのよる、うちへかえってから、かばんを見ました。でも、さいふがありませんでした。さいふには、5,000円と学生しょうが入っていました。\n\nわたしは、きのう行ったところを、一つずつかんがえました。ごご、学校のあとで、駅の前のきっさてんで、コーヒーをのみました。そのあとで、本やへ行って、じしょをかいました。本やでは、さいふからおかねを出しましたから、そのときは、さいふがありました。\n\nだから、けさ、本やへ行きました。本やの人は、「きのうのゆうがた、ありましたよ」と言って、さいふを出しました。おかねも学生しょうも、ぜんぶありました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0012-1",
+				"stem": "この人は、けさ、どうして本やへ行きましたか。",
+				"choices": [
+					"新しいじしょを、かいたかったから",
+					"きっさてんの人が、本やへ行ってくださいと言ったから",
+					"本やの人が、うちに来たから",
+					"本やでおかねを出したときは、さいふがあったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer took money out of the wallet when paying at the bookshop, so the wallet was still there at that point, and that is why they went back there. The dictionary was bought yesterday, the coffee shop staff never told the writer to go there, and the bookshop staff did not come to the writer's home.",
+					"ja": "本やでさいふからおかねを出したので、そのときはさいふがありました。だから本やへ行きました。じしょはきのうかいました。きっさてんの人と話したことは書いていません。本やの人がうちに来た話はありません。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0012-2",
+				"stem": "本やの人が出したさいふについて、ただしいものはどれですか。",
+				"choices": [
+					"おかねだけ、ありませんでした。",
+					"おかねも学生しょうも、ありました。",
+					"学生しょうだけ、ありませんでした。",
+					"きっさてんの人が、本やにもってきました。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says both the money and the student card were all there. Nothing was missing, and the wallet was simply found at the bookshop, not brought from the coffee shop.",
+					"ja": "「おかねも学生しょうも、ぜんぶありました」とあります。なくなったものはありません。さいふは本やにあったので、きっさてんの人がもってきたのではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "わたしは、まえは、よく学校におくれました。よるおそくまでゲームをしていましたから、あさ、はやくおきることができませんでした。\n\n先月から、よるは十一時にねて、あさは六時半におきます。ゲームは、しゅくだいのあとで、一時間だけします。\n\n今は、あさごはんをゆっくり食べることができます。学校にもおくれません。じゅぎょうのとき、ねむくありませんから、先生のはなしがよくわかります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0013-1",
+				"stem": "この人は、まえは、どうして学校におくれましたか。",
+				"choices": [
+					"よるおそくまで、ゲームをしたから",
+					"あさごはんを、ゆっくり食べたから",
+					"しゅくだいが、おおかったから",
+					"学校が、とおいから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer played games until late at night and could not get up early, so they were late. Eating breakfast slowly is what they can do now, and neither a lot of homework nor a long way to school is mentioned.",
+					"ja": "「よるおそくまでゲームをしていましたから、あさ、はやくおきることができませんでした」とあります。あさごはんをゆっくり食べるのは今のことです。しゅくだいや学校までのみちの話はありません。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0013-2",
+				"stem": "今のこの人について、ただしいものはどれですか。",
+				"choices": [
+					"ゲームは、ぜんぜんしません。",
+					"あさは、六時半におきます。",
+					"よるは、十二時にねます。",
+					"じゅぎょうのとき、ねむいです。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Since last month the writer gets up at half past six. They still play games, for an hour after homework, they go to bed at eleven, not twelve, and they are no longer sleepy in class.",
+					"ja": "「あさは六時半におきます」とあります。ゲームは、しゅくだいのあとで一時間します。ねるのは十一時です。今は、じゅぎょうのときねむくありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "土よう日に、あねとデパートへセーターをかいに行きました。わたしは、あかいセーターがほしかったです。\n\n三かいの店に、あかいセーターとあおいセーターがありました。あかいのは8,000円で、あおいのは6,000円でした。あかいセーターをきてみましたが、すこしおおきかったです。店の人に「もっとちいさいのはありますか」と聞きましたが、ありませんでした。\n\nあねが「あおいのもいいですよ」と言いました。あおいのをきてみると、ちょうどよかったです。だから、あおいセーターをかいました。そのあとで、あねと一かいのきっさてんで、ケーキを食べました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0014-1",
+				"stem": "この人は、どうしてあかいセーターをかいませんでしたか。",
+				"choices": [
+					"あおいセーターのほうが、すきだったから",
+					"あねが、だめだと言ったから",
+					"三かいの店に、なかったから",
+					"すこしおおきくて、ちいさいのがなかったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The red sweater was a little too big and the shop had no smaller one. The writer actually wanted the red one, the sister only said the blue one was nice too, and the red sweater was in the shop on the third floor.",
+					"ja": "あかいセーターは「すこしおおきかったです」とあり、ちいさいのは「ありませんでした」とあります。この人は、あかいセーターがほしかったです。あねは、だめだとは言っていません。あかいセーターは三かいの店にありました。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0014-2",
+				"stem": "セーターをかったあと、この人は何をしましたか。",
+				"choices": [
+					"三かいの店で、ケーキを食べました。",
+					"あかいセーターも、かいました。",
+					"ひとりで、うちへかえりました。",
+					"一かいのきっさてんで、ケーキを食べました。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "After buying the sweater, the writer ate cake with the sister at the coffee shop on the ground floor. The third floor is where the sweaters were, only the blue sweater was bought, and the writer was with the sister, not alone.",
+					"ja": "「そのあとで、あねと一かいのきっさてんで、ケーキを食べました」とあります。三かいはセーターの店です。かったのはあおいセーターだけです。この人はあねといっしょでした。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "五月三日に、アパートのちかくのこうえんで、そうじがありました。あさ八時に、アパートの人が十五人ぐらい来ました。\n\nわたしは、となりのへやのおじいさんといっしょに、こうえんのごみを、ふくろに入れました。こうえんには、かんやびんのごみがたくさんありました。\n\nそうじは、十時におわりました。そのあとで、みんなでおちゃをのんで、おかしを食べました。おじいさんは、このアパートに四十年すんでいます。おじいさんから、四十年前のこのまちのはなしを聞きました。とてもおもしろかったです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0015-1",
+				"stem": "そうじは、何時間ぐらいでしたか。",
+				"choices": [
+					"一時間",
+					"三時間",
+					"二時間",
+					"一時間半"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Cleaning started at eight and ended at ten, so it took about two hours. One hour, one and a half hours and three hours do not match eight to ten.",
+					"ja": "そうじは、あさ八時にはじまって、十時におわりました。だから、二時間ぐらいです。一時間、一時間半、三時間は、八時から十時までの時間ではありません。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0015-2",
+				"stem": "この人について、ただしいものはどれですか。",
+				"choices": [
+					"おじいさんと、ごみをふくろに入れました。",
+					"ひとりで、こうえんのそうじをしました。",
+					"そうじの前に、おかしを食べました。",
+					"四十年、このアパートにすんでいます。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer put rubbish into bags with the old man from next door. About fifteen people came, so the writer was not alone, the snacks came after cleaning, and it is the old man who has lived there for forty years.",
+					"ja": "「おじいさんといっしょに、こうえんのごみを、ふくろに入れました」とあります。十五人ぐらい来たので、ひとりではありません。おかしはそうじのあとで食べました。四十年すんでいるのは、おじいさんです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "わたしのすきな店は、学校のちかくのラーメンやです。せまい店で、テーブルが四つだけあります。店のおじさんは、いつもげんきで、おおきいこえで「いらっしゃい」と言います。\n\nこの店のラーメンは、一つ600円です。学生は、50円やすくなります。わたしは、いつもしおラーメンを食べます。クラスのリーさんは、からいラーメンがすきです。\n\nひるは、いつも人がおおいですから、店の前で三十分ぐらいまちます。だから、わたしは、じゅぎょうがない水よう日のごご三時ごろに行きます。そのときは、すぐ入ることができます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0016-1",
+				"stem": "学生は、ラーメンを一つ、いくらで食べることができますか。",
+				"choices": [
+					"600円",
+					"550円",
+					"650円",
+					"500円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A bowl is 600 yen, and students pay 50 yen less, so 550 yen. 600 yen is the normal price, 650 yen adds the 50 yen instead of taking it off, and 500 yen takes off 100 yen.",
+					"ja": "ラーメンは一つ600円で、学生は50円やすくなるので、550円です。600円は学生ではない人のねだんです。650円は50円を足しています。500円は100円やすくしています。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0016-2",
+				"stem": "この人は、どうして水よう日のごご三時ごろ店へ行きますか。",
+				"choices": [
+					"ラーメンが、やすくなるから",
+					"リーさんと、いっしょに行くから",
+					"またないで、すぐ入ることができるから",
+					"ひるは、店があいていないから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "At lunchtime there is a thirty-minute wait, but at around three on Wednesday the writer can go straight in. The student discount has nothing to do with the time, Lee only appears as someone who likes spicy ramen, and the shop is open at lunchtime, when it is crowded.",
+					"ja": "ひるは三十分ぐらいまちますが、水よう日のごご三時ごろは「すぐ入ることができます」。学生がやすくなるのは時間とはかんけいがありません。リーさんといっしょに行くとは書いていません。ひるも店はあいていて、人がおおいです。"
+				}
+			}
+		]
 	}
 ]

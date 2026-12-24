@@ -734,5 +734,741 @@
 				"reading": "とりかえる"
 			}
 		}
+	},
+	{
+		"id": "n4-usage-0033",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "かえす",
+		"choices": [
+			"旅行からかえしたら、すぐに写真を見せます。",
+			"わからない言葉を、じしょでかえした。",
+			"へやが暗いので、電気をかえしてください。",
+			"図書館で借りた本を、明日かえします。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "かえす (返す): to give back something borrowed, such as a library book. Coming home from a trip is かえる (帰る), a word is looked up (調べる), and a light is switched on (つける).",
+			"ja": "「かえす」は、借りた物を持ち主にもどすことである。旅行からは「かえる（帰る）」、言葉は「調べる」、電気は「つける」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "返す",
+				"reading": "かえす"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0034",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "はらう",
+		"choices": [
+			"借りた本を、図書館にはらった。",
+			"先生に、分からないところのしつもんをはらった。",
+			"レストランで、カードでお金をはらった。",
+			"毎朝、犬を公園にはらっています。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "はらう: to pay money. A borrowed book is returned (返す), a question is asked (する, 聞く), and a dog is taken for a walk (つれて行く).",
+			"ja": "「はらう」は、お金を出して代金をわたすことである。借りた本は「返す」、しつもんは「する」、犬は公園に「つれて行く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "払う",
+				"reading": "はらう"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0035",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "下げる",
+		"choices": [
+			"エレベーターで、五かいから一かいまで下げた。",
+			"こうえんのベンチに下げて、少し休んだ。",
+			"ねる前に、目ざまし時計を六時に下げた。",
+			"テレビの音が大きいので、少し下げてください。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "下げる: to lower something, such as the volume of a TV. You go down in a lift (下りる), sit on a bench (すわる), and set an alarm clock (合わせる).",
+			"ja": "「下げる」は、物や数を低くすることで、音を小さくするときにも使う。エレベーターで下へ行くのは「下りる」、ベンチには「すわる」、目ざまし時計は「合わせる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "下げる",
+				"reading": "さげる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0036",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "消える",
+		"choices": [
+			"出かける前に、テレビを消えてください。",
+			"急に電気が消えて、へやがまっくらになった。",
+			"薬を飲んだら、かぜが消えて、学校に行けるようになった。",
+			"バスが駅を消えて、十分後に次の駅に着いた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "消える: (of a light or fire) to go out, with が; the light went out and the room went dark. Turning off a TV needs the transitive 消す (消してください), a cold gets better (治る), and a bus leaves a station (出る).",
+			"ja": "「消える」は、電気や火が自然についていない状態になることで、「～が消える」と使う。テレビは「消す」、かぜは「治る」、バスが駅を「出る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "消える",
+				"reading": "きえる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0037",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "受ける",
+		"choices": [
+			"来月、日本語のしけんを受けます。",
+			"雨がふってきたので、かさを受けた。",
+			"毎朝、こうえんでジョギングを受けています。",
+			"電車の中で、お年よりにせきを受けた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "受ける: to take an exam (しけんを受ける). An umbrella is opened (さす), jogging is done (する), and a seat is given up to an older person (ゆずる).",
+			"ja": "「しけんを受ける」で、しけんをすることを表す。かさは「さす」、ジョギングは「する」、せきはお年よりに「ゆずる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "受ける",
+				"reading": "うける"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0038",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "落ちる",
+		"choices": [
+			"電車の中で、さいふを落ちてしまった。",
+			"夜おそくなったので、早くベッドに落ちた。",
+			"ラジオの音が大きいので、少し落ちてください。",
+			"つくえの上から、えんぴつがゆかに落ちた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "落ちる: (intransitive) to fall, as a pencil falling off a desk. Losing a wallet needs the transitive 落とす (落としてしまった), going to bed is 入る or ねる, and turning a radio down is 小さくする.",
+			"ja": "「落ちる」は、物が上から下へ動くことで、「～が落ちる」と使う。さいふは「落とす」、ベッドには「入る」、ラジオの音は「小さくする」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "落ちる",
+				"reading": "おちる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0039",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "やめる",
+		"choices": [
+			"雨がやめたので、かさをささないで帰った。",
+			"電車がとちゅうでやめて、動かなくなった。",
+			"父は、六十五さいで会社をやめて、今はいなかで野菜を作っている。",
+			"先生が来るまで、ここでやめていてください。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "やめる (辞める): to leave a job; 会社をやめる is to quit or retire from a company. Rain stops by itself (やむ, 雨がやんだ), a train stops (止まる), and you wait somewhere (待つ).",
+			"ja": "「会社をやめる」で、仕事をやめることを表す。雨は「やむ」、電車は「止まる」、先生が来るまでは「待つ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "辞める",
+				"reading": "やめる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0040",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "つとめる",
+		"choices": [
+			"毎朝、会社までバスにつとめています。",
+			"兄は、町の病院につとめています。",
+			"日曜日は、家でゆっくりつとめます。",
+			"友だちのたんじょう日のパーティーに、つとめられた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "つとめる (勤める): to work for an employer, with に (病院につとめる). A bus is ridden (乗る), Sunday is for resting (休む), and you are invited to a party (よばれる, しょうたいされる).",
+			"ja": "「～につとめる」で、ある会社や病院などで働くことを表す。バスには「乗る」、日曜日は家で「休む」、パーティーには「よばれる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "勤める",
+				"reading": "つとめる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0041",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "乗りかえる",
+		"choices": [
+			"シャツがよごれたので、新しいのに乗りかえた。",
+			"となりの人と、せきを乗りかえた。",
+			"次の駅で、ちかてつに乗りかえてください。",
+			"旅行のよていを、来週に乗りかえた。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "乗りかえる: to change from one train or bus to another. Changing a shirt is 着がえる, swapping seats is かわる or とりかえる, and moving a plan to next week is 変える.",
+			"ja": "「乗りかえる」は、電車やバスを下りて、ほかの電車やバスに乗ることである。シャツは「着がえる」、せきは「かわる」、よていは「変える」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "乗り換える",
+				"reading": "のりかえる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0042",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "続ける",
+		"choices": [
+			"この道を続けると、駅に着きます。",
+			"雨がふってきたが、みんなはしあいを続けた。",
+			"かぜで三日間、ねつが続けた。",
+			"この本は、来週まで続けてもいいですか。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "続ける: (transitive) to keep doing something, as going on with a match in the rain. Going along a road is まっすぐ行く, a fever lasting needs the intransitive 続く (ねつが続いた), and keeping a book longer is 借りる.",
+			"ja": "「続ける」は、していることを止めないでそのまますることで、「～を続ける」と使う。道は「まっすぐ行く」、熱は「続く」、本は「借りる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "続ける",
+				"reading": "つづける"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0043",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "調べる",
+		"choices": [
+			"友だちのたんじょう日を、カレンダーに調べた。",
+			"旅行に行く前に、インターネットでホテルのねだんを調べた。",
+			"先生に、明日のしゅくだいについて調べた。",
+			"バスにおくれないように、家を早く調べた。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "調べる: to look something up, to check, as hotel prices online. A date is written on a calendar (書く), you ask a teacher (聞く), and you leave home early (出る).",
+			"ja": "「調べる」は、わからないことを本やインターネットなどで見て知ることである。カレンダーには「書く」、先生には「聞く」、家を早く「出る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "調べる",
+				"reading": "しらべる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0044",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "つかまえる",
+		"choices": [
+			"おまわりさんが、にげたどろぼうをつかまえた。",
+			"駅で友だちを一時間つかまえたが、来なかった。",
+			"わすれないように、てちょうに名前をつかまえた。",
+			"先生の話をよくつかまえて、ノートに書いた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "つかまえる: to catch, to seize someone or something that is getting away, such as a thief. Waiting for a friend is 待つ, a name is written in a notebook (書く), and a talk is listened to (聞く).",
+			"ja": "「つかまえる」は、にげるものを手などでとって、行けないようにすることである。友だちは「待つ」、名前は「書く」、先生の話は「聞く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "捕まえる",
+				"reading": "つかまえる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0045",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "見える",
+		"choices": [
+			"めがねをかけて、新聞を見えた。",
+			"まいばん、テレビでドラマを見えています。",
+			"明日、友だちと映画を見えに行きます。",
+			"へやのまどから、きれいな海が見える。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "見える: (of a thing) to be visible, to come into view, with が (海が見える). Reading a newspaper with glasses, watching a TV drama and going to see a film all need 見る (or 読む), which takes を.",
+			"ja": "「見える」は、何もしなくても目に入ることで、「～が見える」と使う。新聞は「読む」、ドラマや映画は「見る」と言い、「を」をとるのは「見る」である。"
+		},
+		"tests": {
+			"word": {
+				"form": "見える",
+				"reading": "みえる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0046",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "にる",
+		"choices": [
+			"妹は、顔も声も母によくにている。",
+			"このシャツは、あなたにとてもにています。",
+			"このくつはサイズが足ににていて、はきやすい。",
+			"父は、毎朝六時に起きることににています。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "にる (似る): to look like, to resemble another person (母ににている). A shirt suits you (似合う), shoes fit your feet (合う), and getting up at six is something you are used to or have decided on (なれる, 決めている).",
+			"ja": "「にる」は、形や様子がほかのものと同じように見えることで、「～ににている」と使う。シャツは「似合う」、くつのサイズは「合う」、毎朝起きることには「なれている」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "似る",
+				"reading": "にる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0047",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "まがる",
+		"choices": [
+			"エレベーターで、三かいまでまがった。",
+			"次のかどを右にまがると、こうえんがあります。",
+			"かみが長くなったので、店でまがってもらった。",
+			"この道を、まっすぐまがってください。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "まがる: to turn at a corner (かどを右にまがる). A lift takes you up (上がる), hair is cut (切る), and going straight on is まっすぐ行く; まがる cannot be まっすぐ.",
+			"ja": "「まがる」は、道のかどで右や左へ行く方を変えることである。エレベーターは「上がる」、かみは「切る」、まっすぐは「行く」と言い、「まっすぐまがる」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "曲がる",
+				"reading": "まがる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0048",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "かむ",
+		"choices": [
+			"かぜをひいて、せきがかんでいる。",
+			"ご飯は、よくかんで食べましょう。",
+			"家に帰ったら、まず手をかみましょう。",
+			"えんぴつで、ここに名前をかんでください。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "かむ: to chew, to bite, as chewing food well. A cough comes out (せきが出る), hands are washed (あらう), and a name is written (書く).",
+			"ja": "「かむ」は、食べ物を歯で小さくすることである。せきは「出る」、手は「あらう」、名前は「書く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "噛む",
+				"reading": "かむ"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0049",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "かわる",
+		"choices": [
+			"明日のかいぎの時間を、三時にかわった。",
+			"シャツがよごれたので、新しいシャツにかわった。",
+			"ひっこしをして、住所がかわった。",
+			"次の駅で、ちがう電車にかわった。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "かわる (変わる): (intransitive) to change, as an address after moving house (住所がかわる). Changing a meeting time needs the transitive かえる (時間をかえた), a shirt is changed by 着がえる, and trains are changed by 乗りかえる.",
+			"ja": "「かわる」は、前とちがうようになることで、「～がかわる」と使う。時間は「かえる」、シャツは「着がえる」、電車は「乗りかえる」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "変わる",
+				"reading": "かわる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0050",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "折る",
+		"choices": [
+			"コップを落として、折ってしまった。",
+			"寒いので、首にマフラーを折った。",
+			"りんごをナイフで二つに折った。",
+			"紙を半分に折って、ふうとうに入れた。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "折る: to fold paper, or to break something long such as a branch or a bone. A glass breaks into pieces (割る), a scarf is wrapped round the neck (まく), and an apple is cut with a knife (切る).",
+			"ja": "「折る」は、紙をまげて重ねることや、ぼうのような物を二つにすることである。コップは「割る」、マフラーは「まく」、りんごは「切る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "折る",
+				"reading": "おる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0051",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ひやす",
+		"choices": [
+			"外がとても寒くて、手がひやした。",
+			"スープがひやしたので、もう一度あたためた。",
+			"ジュースを、れいぞうこでひやしておいた。",
+			"つかれたので、ソファで少しひやした。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ひやす: (transitive) to cool something, to chill it, such as juice in the fridge. Cold hands need the intransitive ひえる (手がひえた), soup that has cooled is さめる, and resting on a sofa is 休む.",
+			"ja": "「ひやす」は、物をつめたくすることで、「～をひやす」と使う。手は「ひえる」、スープは「さめる」、ソファでは「休む」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "冷やす",
+				"reading": "ひやす"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0052",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "連れる",
+		"choices": [
+			"友だちに、借りた本を連れて行った。",
+			"毎朝、バスに連れて会社へ行きます。",
+			"大きな声で、遠くにいる友だちを連れた。",
+			"日曜日に、子どもを動物園に連れて行った。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "連れる: to take a person or an animal along with you (子どもを連れて行く). A book is carried (持って行く), a bus is ridden (乗る), and a friend is called (よぶ).",
+			"ja": "「連れる」は、人や動物をいっしょに行かせることである。本は「持って行く」、バスには「乗る」、遠くの友だちは「よぶ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "連れる",
+				"reading": "つれる"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0053",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "足す",
+		"choices": [
+			"スープの味がうすかったので、しおを少し足した。",
+			"お金が足して、ほしい物が買えなかった。",
+			"はさみで、紙を二つに足した。",
+			"シャツを着る前に、アイロンを足した。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "足す: to add some more of something, such as salt to a bland soup. Not having enough money is 足りない, paper is cut (切る), and a shirt is ironed (アイロンをかける).",
+			"ja": "「足す」は、たりないものをくわえることである。お金は「足りない」、紙は「切る」、アイロンは「かける」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "足す",
+				"reading": "たす"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0054",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "用意",
+		"choices": [
+			"先生に、しゅくだいのことを用意した。",
+			"お客さんが来るので、飲み物を用意しておいた。",
+			"この町は、店が多くてとても用意です。",
+			"明日のテストのけっかを、早く用意したい。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "用意: getting something ready in advance, as drinks for guests. You ask or consult a teacher (聞く, そうだんする), a town is convenient (べんり), and you want to know a test result (知る).",
+			"ja": "「用意」は、前もってひつような物をそろえることである。先生には「聞く」、店が多い町は「べんり」、テストのけっかは「知る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "用意",
+				"reading": "ようい"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0055",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ほんやく",
+		"choices": [
+			"この日本語の本を、英語にほんやくしてもらった。",
+			"外国の友だちに、日本の町をほんやくした。",
+			"旅行の写真を、友だちにメールでほんやくした。",
+			"父は、こわれた時計をほんやくしてくれた。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ほんやく: translating something into another language, such as a Japanese book into English. Showing a friend round a town is あんないする, photos are sent (送る), and a broken watch is repaired (直す).",
+			"ja": "「ほんやく」は、ある国の言葉をほかの国の言葉にかえることである。町は「あんないする」、写真は「送る」、時計は「直す」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "翻訳",
+				"reading": "ほんやく"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0056",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ぐあい",
+		"choices": [
+			"この店はぐあいがいいので、いつも人がたくさんいる。",
+			"朝からおなかのぐあいがわるいので、学校を休んだ。",
+			"来週の旅行のぐあいを、友だちと話した。",
+			"この服は、ぐあいが大きすぎる。"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ぐあい: condition, how something (often your body) is doing; おなかのぐあいがわるい is having stomach trouble. A popular shop is 人気がある, a trip is planned (よてい), and clothes are too big in size (サイズ).",
+			"ja": "「ぐあい」は、体や物の調子のことである。たくさん人が来る店は「人気がある」、旅行は「よてい」、服の大きさは「サイズ」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "具合",
+				"reading": "ぐあい"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0057",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "りよう",
+		"choices": [
+			"毎日よくりようしたので、テストで百点が取れた。",
+			"友だちのたんじょう日に、プレゼントをりようした。",
+			"駅まで行くときは、いつもバスをりようしています。",
+			"薬を飲んだら、かぜがすぐにりようした。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "りよう: using a service or facility, such as taking the bus. Studying hard is 勉強する, a present is given (あげる), and a cold gets better (治る).",
+			"ja": "「りよう」は、物や場所、乗り物などを役に立つように使うことである。テストのためには「勉強する」、プレゼントは「あげる」、かぜは「治る」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "利用",
+				"reading": "りよう"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0058",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ちゅうい",
+		"choices": [
+			"このへやは、とてもちゅういで、よくねむれる。",
+			"日曜日に、友だちの家へちゅういしに行った。",
+			"レストランで、ステーキをちゅういした。",
+			"道をわたるときは、車にちゅういしてください。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ちゅうい: care, paying attention; 車にちゅういする is to watch out for cars. A quiet room is しずか, you go to a friend's house to play (あそびに行く), and a steak is ordered (ちゅうもんする).",
+			"ja": "「ちゅうい」は、あぶないことがないように気をつけることである。しずかなへやは「しずか」、友だちの家へは「あそびに行く」、ステーキは「ちゅうもんする」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "注意",
+				"reading": "ちゅうい"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0059",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "げんいん",
+		"choices": [
+			"じこのげんいんを、けいさつが調べています。",
+			"日本に来たげんいんは、日本語を勉強するためです。",
+			"このかぜのげんいんを飲んで、早くねてください。",
+			"テストのげんいんは、来週わかります。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "げんいん: the cause of something that happened, such as an accident. The purpose of coming to Japan is 目的 or 理由 (with ため), medicine is drunk (薬), and a test has a result (けっか).",
+			"ja": "「げんいん」は、あることが起きたもとのことである。来たわけは「理由」、飲むのは「薬」、テストは「けっか」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "原因",
+				"reading": "げんいん"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0060",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "かんけい",
+		"choices": [
+			"わたしは、そのじことは何のかんけいもありません。",
+			"友だちとかんけいして、いっしょに映画を見た。",
+			"この本はかんけいですから、だれでも読めます。",
+			"毎朝、新聞をかんけいしてから会社へ行きます。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "かんけい: a connection, a relation; 何のかんけいもない is to have nothing to do with it. You arrange to meet a friend (やくそくする, 待ち合わせる), a book anyone can read is free (じゆう), and a newspaper is read (読む).",
+			"ja": "「かんけい」は、二つのことのつながりのことである。友だちとは「やくそくする」、だれでも読める本は「じゆう」、新聞は「読む」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "関係",
+				"reading": "かんけい"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0061",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "ほうそう",
+		"choices": [
+			"友だちに、旅行先から手紙をほうそうした。",
+			"駅で、電車のきっぷをほうそうした。",
+			"そのニュースは、今夜七時からテレビでほうそうされます。",
+			"先生の話を、ノートにほうそうした。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ほうそう: broadcasting on TV or radio. A letter is sent (送る), a ticket is bought (買う), and a talk is written down in a notebook (書く).",
+			"ja": "「ほうそう」は、テレビやラジオでニュースや番組を出すことである。手紙は「送る」、きっぷは「買う」、先生の話は「書く」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "放送",
+				"reading": "ほうそう"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0062",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "せいかつ",
+		"choices": [
+			"この子どもは、去年この町でせいかつされました。",
+			"このやさいは新しくて、とてもせいかつです。",
+			"明日のパーティーのせいかつを、みんなで話し合った。",
+			"大学に入ってから、一人でせいかつしています。"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "せいかつ: daily life, living; 一人でせいかつする is to live on your own. A child is born (生まれる), fresh vegetables are new or tasty (おいしい), and a party is planned or prepared (じゅんび, よてい).",
+			"ja": "「せいかつ」は、毎日くらしていくことである。子どもは「生まれる」、やさいは「おいしい」、パーティーは「じゅんび」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "生活",
+				"reading": "せいかつ"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0063",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "けんぶつ",
+		"choices": [
+			"きょうとで、古いおてらをけんぶつした。",
+			"先生に、しゅくだいをけんぶつしてもらった。",
+			"わたしは、家のテレビでやきゅうをけんぶつするのが好きです。",
+			"医者に、のどをけんぶつしてもらった。"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "けんぶつ: going to see the sights, visiting places to look at them, such as old temples in Kyoto. A teacher checks homework (見る), you watch baseball on TV at home (見る), and a doctor examines your throat (みる).",
+			"ja": "「けんぶつ」は、有名な所などへ行って見て楽しむことである。しゅくだいは先生に「見てもらう」、家のテレビのやきゅうは「見る」、のどは医者に「みてもらう」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "見物",
+				"reading": "けんぶつ"
+			}
+		}
+	},
+	{
+		"id": "n4-usage-0064",
+		"section": "vocab",
+		"type": "usage",
+		"stem": "とちゅう",
+		"choices": [
+			"このケーキは、とちゅうに切って二人で食べましょう。",
+			"公園のとちゅうに、大きな木があります。",
+			"学校へ行くとちゅうで、友だちに会った。",
+			"つくえのとちゅうに、本をおいてください。"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "とちゅう: on the way, partway through going somewhere or doing something. A cake is cut in half (半分), a tree stands in the middle of a park (まん中), and a book is put on a desk (上).",
+			"ja": "「とちゅう」は、ある所へ行くまでの間や、何かをしている間のことである。ケーキは「半分」、公園の木は「まん中」、本はつくえの「上」と言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "途中",
+				"reading": "とちゅう"
+			}
+		}
 	}
 ]

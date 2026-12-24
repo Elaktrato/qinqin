@@ -50,6 +50,16 @@ export function clusterKeys(text: string): string | null {
 	return FINAL_PARTS[text]?.join('') ?? null;
 }
 
+/**
+ * jamoKeys: text in compatibility jamo with every compound vowel and final cluster as the two keys that type it (ㅘ →
+ * ㅗㅏ, ㄵ → ㄴㅈ), so letters typed one by one compare with a word's jamo (hangul.ts hangulJamo).
+ */
+export function jamoKeys(text: string): string {
+	let out = '';
+	for (const ch of text) out += (VOWEL_PARTS[ch] ?? FINAL_PARTS[ch])?.join('') ?? ch;
+	return out;
+}
+
 /** isJamoKey: the key is a jamo the 2-set keyboard joins into blocks. */
 export function isJamoKey(key: string): boolean {
 	return CONSONANTS.has(key) || VOWELS.has(key);

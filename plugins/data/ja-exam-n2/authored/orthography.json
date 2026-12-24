@@ -918,5 +918,925 @@
 				"reading": "せつやく"
 			}
 		}
+	},
+	{
+		"id": "n2-orthography-0041",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "夏は電気の使用量が増えるため、電力の__きょうきゅう__が足りなくなることがある。",
+		"choices": [
+			"供給",
+			"共給",
+			"供級",
+			"洪給"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "供給 (きょうきゅう): supply. 共 is also read きょう and 級 is also きゅう, and 洪 looks like 供, but none of the other spellings is a word.",
+			"ja": "「供給」は、必要なものを与えること。「共」も「きょう」、「級」も「きゅう」と読み、「洪」は「供」と形が似ているが、「共給」「供級」「洪給」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "供給",
+				"reading": "きょうきゅう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0042",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "先輩に、資料の計算の間違いを__してき__された。",
+		"choices": [
+			"指適",
+			"旨摘",
+			"指摘",
+			"指滴"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "指摘 (してき): to point out (a mistake or problem). 適 and 滴 are also read てき and look like 摘, and 旨 is also し, but only 指摘 is the word.",
+			"ja": "「指摘」は、問題点や間違いを取り上げて示すこと。「適」「滴」も「てき」と読み、「摘」と形が似ている。「旨」も「し」と読むが、「指適」「旨摘」「指滴」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "指摘",
+				"reading": "してき"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0043",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "気象台の__かんそく__によると、今年の夏は例年より気温が高かった。",
+		"choices": [
+			"観則",
+			"歓測",
+			"観側",
+			"観測"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "観測 (かんそく): observation (of weather, stars and so on). 則 and 側 look like 測 and are also read そく, and 歓 is also かん, but only 観測 is the word.",
+			"ja": "「観測」は、天気や天体などのようすを調べること。「則」「側」は「測」と形が似ていて「そく」とも読み、「歓」も「かん」と読むが、「観則」「歓測」「観側」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "観測",
+				"reading": "かんそく"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0044",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あの選手は、今シーズンかぎりで__いんたい__すると発表した。",
+		"choices": [
+			"引退",
+			"引態",
+			"引隊",
+			"弓退"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "引退 (いんたい): to retire (from sport or public life). 態 and 隊 are also read たい, and 弓 looks like part of 引, but none of the other spellings is a word.",
+			"ja": "「引退」は、選手などが活動をやめて退くこと。「態」「隊」も「たい」と読み、「弓」は「引」と形が似ているが、「引態」「引隊」「弓退」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "引退",
+				"reading": "いんたい"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0045",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "間違って送ったメッセージを、すぐに__さくじょ__した。",
+		"choices": [
+			"削徐",
+			"削助",
+			"削除",
+			"消除"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "削除 (さくじょ): to delete. 徐 looks like 除 and 助 is also じょ, and 消 means to erase but is read しょう, so 消除 is not さくじょ; only 削除 is right.",
+			"ja": "「削除」は、文字やデータなどを取り除くこと。「徐」は「除」と形が似ていて、「助」も「じょ」と読む。「消」は「消す」の字だが「しょう」と読むので、「さくじょ」の書き方にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "削除",
+				"reading": "さくじょ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0046",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "山で道に迷った登山者が、ヘリコプターで__きゅうじょ__された。",
+		"choices": [
+			"求助",
+			"救除",
+			"救助",
+			"球助"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "救助 (きゅうじょ): rescue. 求 and 球 are also read きゅう and look like 救, and 除 is also じょ, but only 救助 is the word.",
+			"ja": "「救助」は、危険な目にあっている人を助けること。「求」「球」も「きゅう」と読み「救」と形が似ている。「除」も「じょ」と読むが、「求助」「救除」「球助」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "救助",
+				"reading": "きゅうじょ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0047",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この地域には、大雨に対する__けいこく__が出されている。",
+		"choices": [
+			"警告",
+			"警刻",
+			"驚告",
+			"警酷"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "警告 (けいこく): a warning. 刻 and 酷 are also read こく, and 驚 looks like 警, but only 警告 is the word.",
+			"ja": "「警告」は、危険があることを前もって知らせて注意させること。「刻」「酷」も「こく」と読み、「驚」は「警」と形が似ているが、「警刻」「驚告」「警酷」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "警告",
+				"reading": "けいこく"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0048",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "冷蔵庫に入れ忘れた牛乳が__くさって__しまった。",
+		"choices": [
+			"府って",
+			"符って",
+			"腐って",
+			"附って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "腐る (くさる): to go bad, rot. 府, 符 and 附 are read ふ like 腐, and 府 is part of it, but none of them is used for くさる.",
+			"ja": "「腐る」は、食べ物などが悪くなって食べられなくなること。「府」「符」「附」は「腐」と同じく「ふ」と読み、「府」は「腐」の一部でもあるが、「くさる」とは書かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "腐る",
+				"reading": "くさる"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0049",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "庭に穴を__ほって__、木を植えた。",
+		"choices": [
+			"堀って",
+			"屈って",
+			"据って",
+			"掘って"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "掘る (ほる): to dig. 堀 (a moat) looks very similar but takes 土, not 扌, and is a noun; 屈 is part of the kanji and 据 is すえる, so neither is ほる.",
+			"ja": "「掘る」は、地面などに穴をあけること。「堀」は形がよく似ているが、てへんではなくつちへんで、名詞の「ほり」に使う字である。「屈」は「掘」の一部、「据」は「据える（すえる）」の字である。"
+		},
+		"tests": {
+			"word": {
+				"form": "掘る",
+				"reading": "ほる"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0050",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "大きなファイルは、__あっしゅく__してから送ってください。",
+		"choices": [
+			"圧宿",
+			"庄縮",
+			"圧縦",
+			"圧縮"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "圧縮 (あっしゅく): to compress. 宿 is also しゅく and is part of 縮, 縦 looks like 縮, and 庄 looks like 圧, but only 圧縮 is the word.",
+			"ja": "「圧縮」は、力を加えたりして小さくすること。「宿」も「しゅく」と読み、「縦」は「縮」と形が似ていて、「庄」は「圧」と形が似ているが、「圧宿」「庄縮」「圧縦」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "圧縮",
+				"reading": "あっしゅく"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0051",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "うその情報がインターネット上で__かくさん__し、大きな問題になった。",
+		"choices": [
+			"拡参",
+			"拡散",
+			"広散",
+			"拡傘"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "拡散 (かくさん): to spread widely. 参 and 傘 are also read さん, and 広 means wide but is こう, so 広散 cannot be かくさん; only 拡散 is right.",
+			"ja": "「拡散」は、広い範囲に散らばって広がること。「参」「傘」も「さん」と読むが、「拡参」「拡傘」という語はない。「広」は「広い」の字だが「こう」と読み、「かく」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "拡散",
+				"reading": "かくさん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0052",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "大学の先生に、就職のための__すいせん__状を書いていただいた。",
+		"choices": [
+			"推薦",
+			"推繊",
+			"維薦",
+			"推鮮"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "推薦 (すいせん): a recommendation. 繊 and 鮮 are also read せん, and 維 looks like 推, but only 推薦 is the word.",
+			"ja": "「推薦」は、よいと思う人や物をほかの人にすすめること。「繊」「鮮」も「せん」と読み、「維」は「推」と形が似ているが、「推繊」「維薦」「推鮮」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "推薦",
+				"reading": "すいせん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0053",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "取れたボタンを、針と糸で__ぬって__つけた。",
+		"choices": [
+			"縫って",
+			"峰って",
+			"蜂って",
+			"逢って"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "縫う (ぬう): to sew. 峰, 蜂 and 逢 share the same right-hand part as 縫, but 逢う is read あう and the others are not verbs; only 縫う is ぬう.",
+			"ja": "「縫う」は、針と糸で布などをつなぐこと。「峰」「蜂」「逢」は「縫」と同じ部分を持つが、「逢う」は「あう」と読み、ほかの二つは動詞に使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "縫う",
+				"reading": "ぬう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0054",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "彼は相手の要求をきっぱりと__きょひ__した。",
+		"choices": [
+			"拒不",
+			"距否",
+			"拒否",
+			"巨否"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "拒否 (きょひ): to refuse, reject. 距 and 巨 are also read きょ and look like 拒, and 不 is a negative like 否 but is read ふ; only 拒否 is the word.",
+			"ja": "「拒否」は、相手の要求などを受け入れずに断ること。「距」「巨」も「きょ」と読み「拒」と形が似ている。「不」は打ち消しの字だが「ふ」と読み、「拒不」という語もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "拒否",
+				"reading": "きょひ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0055",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "学生のころは、アルバイトで生活費を__かせいで__いた。",
+		"choices": [
+			"嫁いで",
+			"穂いで",
+			"稿いで",
+			"稼いで"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "稼ぐ (かせぐ): to earn (money). 嫁ぐ looks alike but is とつぐ, to marry into a family, and 穂 and 稿 share the 禾 side but are not verbs; only 稼ぐ is right.",
+			"ja": "「稼ぐ」は、働いてお金を得ること。「嫁ぐ」は形が似ているが「とつぐ」と読み、結婚して相手の家に入るという意味である。「穂」「稿」は「稼」と同じのぎへんだが、動詞には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "稼ぐ",
+				"reading": "かせぐ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0056",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この工場では、主に自動車の部品を__せいぞう__している。",
+		"choices": [
+			"制造",
+			"製造",
+			"製増",
+			"製蔵"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "製造 (せいぞう): to manufacture. 制 is also せい and is part of 製, and 増 and 蔵 are also ぞう, but only 製造 is the word.",
+			"ja": "「製造」は、原料を加工して品物を作ること。「制」も「せい」と読み「製」の一部でもあり、「増」「蔵」も「ぞう」と読むが、「制造」「製増」「製蔵」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "製造",
+				"reading": "せいぞう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0057",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "集めた会費は、参加者の人数で__きんとう__に分けた。",
+		"choices": [
+			"均当",
+			"均等",
+			"勤等",
+			"近等"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "均等 (きんとう): equal, even. 当 is also とう, and 勤 and 近 are also きん, but only 均等 is the word for equal shares.",
+			"ja": "「均等」は、どれも差がなく等しいこと。「当」も「とう」、「勤」「近」も「きん」と読むが、「均当」「勤等」「近等」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "均等",
+				"reading": "きんとう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0058",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "専門家でも、地震がいつ起きるかを__よそく__するのは難しい。",
+		"choices": [
+			"予側",
+			"予則",
+			"予測",
+			"余測"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "予測 (よそく): to predict, forecast. 側 and 則 look like 測 and are also そく, and 余 is also よ, but only 予測 is the word.",
+			"ja": "「予測」は、これから起こることを前もっておしはかること。「側」「則」は「測」と形が似ていて「そく」とも読み、「余」も「よ」と読むが、「予側」「予則」「余測」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "予測",
+				"reading": "よそく"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0059",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この本は、全部で五つの章から__こうせい__されている。",
+		"choices": [
+			"構成",
+			"講成",
+			"構生",
+			"購成"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "構成 (こうせい): composition, structure (what something is made up of). 講 and 購 look like 構 and are also こう, and 生 is also せい, but only 構成 is the word.",
+			"ja": "「構成」は、いくつかの部分を組み立てて一つのものにすること。「講」「購」は「構」と形が似ていて「こう」とも読み、「生」も「せい」と読むが、「講成」「構生」「購成」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "構成",
+				"reading": "こうせい"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0060",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この歯は、一度抜けたら__えいきゅう__に生えてこない。",
+		"choices": [
+			"永久",
+			"氷久",
+			"泳久",
+			"永旧"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "永久 (えいきゅう): forever, permanent. 氷 and 泳 look like 永, and 旧 is also きゅう, but only 永久 is the word.",
+			"ja": "「永久」は、いつまでも続くこと。「氷」「泳」は「永」と形が似ていて、「旧」も「きゅう」と読むが、「氷久」「泳久」「永旧」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "永久",
+				"reading": "えいきゅう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0061",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この道路は、工事のため車の通行が__きせい__されている。",
+		"choices": [
+			"規製",
+			"既制",
+			"規制",
+			"規征"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "規制 (きせい): regulation, restriction. 製 contains 制 and is also せい, 既 is also き, and 征 is also せい, but only 規制 is the word.",
+			"ja": "「規制」は、規則によって制限すること。「製」は「制」を含み「せい」とも読み、「既」も「き」、「征」も「せい」と読むが、「規製」「既制」「規征」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "規制",
+				"reading": "きせい"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0062",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "梅雨前線が__ていたい__しているため、雨の日が続いている。",
+		"choices": [
+			"停帯",
+			"停滞",
+			"亭滞",
+			"停態"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "停滞 (ていたい): to stay in one place, stagnate. 帯 is part of 滞 and is also たい, 亭 looks like 停, and 態 is also たい, but only 停滞 is the word.",
+			"ja": "「停滞」は、物事が一か所にとどまって進まないこと。「帯」は「滞」の一部で「たい」とも読み、「亭」は「停」と形が似ていて、「態」も「たい」と読むが、「停帯」「亭滞」「停態」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "停滞",
+				"reading": "ていたい"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0063",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "新しい計画は、来週の会議で__しょうにん__される予定だ。",
+		"choices": [
+			"承忍",
+			"承認",
+			"証認",
+			"招認"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "承認 (しょうにん): approval. 忍 is part of 認 and is にん, and 証 and 招 are also しょう, but only 承認 is the word.",
+			"ja": "「承認」は、正しいと認めて許すこと。「忍」は「認」の一部で「にん」と読み、「証」「招」も「しょう」と読むが、「承忍」「証認」「招認」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "承認",
+				"reading": "しょうにん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0064",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "地震のあと、町の__ふっこう__には十年かかった。",
+		"choices": [
+			"復孝",
+			"複興",
+			"復好",
+			"復興"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "復興 (ふっこう): reconstruction, recovery after a disaster. 孝 and 好 are also こう, and 複 looks like 復 and is also ふく, but only 復興 is the word.",
+			"ja": "「復興」は、災害などで衰えたものが再び盛んになること。「孝」「好」も「こう」と読み、「複」は「復」と形が似ていて「ふく」とも読むが、「復孝」「複興」「復好」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "復興",
+				"reading": "ふっこう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0065",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "工場の火災で、会社は大きな__そんしつ__を出した。",
+		"choices": [
+			"損矢",
+			"損失",
+			"孫失",
+			"損室"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "損失 (そんしつ): a loss. 矢 looks like 失, 孫 is also そん, and 室 is also しつ, but only 損失 is the word.",
+			"ja": "「損失」は、利益や財産などを失うこと。「矢」は「失」と形が似ていて、「孫」も「そん」、「室」も「しつ」と読むが、「損矢」「孫失」「損室」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "損失",
+				"reading": "そんしつ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0066",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この団体は、海外の子どもたちの教育を__えんじょ__している。",
+		"choices": [
+			"援除",
+			"援助",
+			"暖助",
+			"媛助"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "援助 (えんじょ): aid, support. 除 is also じょ, 暖 looks like 援, and 媛 shares its right-hand part and is also えん, but only 援助 is the word.",
+			"ja": "「援助」は、困っている人などを助けること。「除」も「じょ」と読み、「暖」「媛」は「援」と形が似ているが、「援除」「暖助」「媛助」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "援助",
+				"reading": "えんじょ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0067",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "売り上げが落ちたため、店の営業時間を__しゅくしょう__することになった。",
+		"choices": [
+			"縮小",
+			"縮少",
+			"宿小",
+			"縮省"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "縮小 (しゅくしょう): to reduce, scale down. 少 and 省 are also しょう (少 even means few), and 宿 is part of 縮, but only 縮小 is the word.",
+			"ja": "「縮小」は、規模などを小さくすること。「少」も「しょう」と読み意味も近いが、「縮少」とは書かない。「宿」は「縮」の一部、「省」も「しょう」と読むが、「宿小」「縮省」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "縮小",
+				"reading": "しゅくしょう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0068",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "食品を扱う店では、何よりも店の中の__えいせい__に気をつけなければならない。",
+		"choices": [
+			"衛星",
+			"永生",
+			"衛正",
+			"衛生"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "衛生 (えいせい): hygiene. 衛星 is also read えいせい but means a satellite, which does not fit food handling; 永生 and 衛正 are not words.",
+			"ja": "「衛生」は、病気にならないように清潔にすること。「衛星」も「えいせい」と読むが、人工衛星などの意味で、食品を扱う店の話には合わない。「永生」「衛正」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "衛生",
+				"reading": "えいせい"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0069",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅前で、知らない人に英会話教室の__かんゆう__をされた。",
+		"choices": [
+			"歓誘",
+			"勧秀",
+			"勧誘",
+			"観誘"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "勧誘 (かんゆう): solicitation, inviting someone to join or buy. 歓 and 観 look like 勧 and are also かん, and 秀 is part of 誘, but only 勧誘 is the word.",
+			"ja": "「勧誘」は、会や契約などに入るように誘うこと。「歓」「観」は「勧」と形が似ていて「かん」とも読み、「秀」は「誘」の一部だが、「歓誘」「勧秀」「観誘」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "勧誘",
+				"reading": "かんゆう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0070",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "大雪のため、今日は__りんじ__のバスが運行される。",
+		"choices": [
+			"隣時",
+			"臨時",
+			"臨事",
+			"林時"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "臨時 (りんじ): special, extra (not regular). 隣 and 林 are also りん, and 事 is also じ, but only 臨時 is the word.",
+			"ja": "「臨時」は、決まったときではなく、必要に応じて行うこと。「隣」「林」も「りん」、「事」も「じ」と読むが、「隣時」「臨事」「林時」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "臨時",
+				"reading": "りんじ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0071",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "ホールでは、地元の高校生によるピアノの__えんそう__が行われた。",
+		"choices": [
+			"演送",
+			"寅奏",
+			"演走",
+			"演奏"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "演奏 (えんそう): a musical performance. 送 and 走 are also そう, and 寅 looks like part of 演, but only 演奏 is the word.",
+			"ja": "「演奏」は、楽器で音楽をかなでること。「送」「走」も「そう」と読み、「寅」は「演」の一部と形が似ているが、「演送」「寅奏」「演走」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "演奏",
+				"reading": "えんそう"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0072",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "住民たちは、ごみ処理場の建設に__こうぎ__した。",
+		"choices": [
+			"抗義",
+			"講議",
+			"抗議",
+			"坑議"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "抗議 (こうぎ): a protest. 義 looks like 議 and is ぎ, 講 is also こう (講義 is a lecture, but 講議 is not a word), and 坑 looks like 抗; only 抗議 is right.",
+			"ja": "「抗議」は、反対の意見を強く申し立てること。「義」は「議」と形が似ていて「ぎ」と読み、「講」も「こう」と読むが、「抗義」「講議」という語はない。「坑」も「抗」と形が似ているだけである。"
+		},
+		"tests": {
+			"word": {
+				"form": "抗議",
+				"reading": "こうぎ"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0073",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "毎月、給料の一部を銀行に__よきん__している。",
+		"choices": [
+			"預今",
+			"預金",
+			"頂金",
+			"予金"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "預金 (よきん): a bank deposit, savings. 今 is also きん/こん and looks like part of 金, 頂 looks like 預, and 予 is also よ, but only 預金 is the word.",
+			"ja": "「預金」は、銀行などにお金を預けること。「今」は「金」と形が似ていて、「頂」は「預」と形が似ている。「予」も「よ」と読むが、「預今」「頂金」「予金」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "預金",
+				"reading": "よきん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0074",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "古新聞は、ひもで__しばって__から出してください。",
+		"choices": [
+			"博って",
+			"薄って",
+			"縛って",
+			"縄って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "縛る (しばる): to tie up, bind. 博 and 薄 share the right-hand part of 縛, and 縄 (なわ, rope) also has the 糸 side, but none of them is a verb read しばる.",
+			"ja": "「縛る」は、ひもなどで巻いて動かないようにすること。「博」「薄」は「縛」と同じ部分を持ち、「縄」も同じいとへんだが、「しばる」と読む動詞の字ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "縛る",
+				"reading": "しばる"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0075",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "友人を家に__まねいて__、誕生日のパーティーを開いた。",
+		"choices": [
+			"紹いて",
+			"超いて",
+			"召いて",
+			"招いて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "招く (まねく): to invite. 紹, 超 and 召 all contain 召 and look alike, but none of them is used for まねく.",
+			"ja": "「招く」は、人を呼んで来てもらうこと。「紹」「超」「召」はどれも「召」の形を含み「招」とよく似ているが、「まねく」とは書かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "招く",
+				"reading": "まねく"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0076",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "今回の大雨で、川の近くの家に大きな__ひがい__が出た。",
+		"choices": [
+			"彼害",
+			"被外",
+			"披害",
+			"被害"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "被害 (ひがい): damage, harm suffered. 彼 and 披 share the right-hand part of 被, and 外 is also がい, but only 被害 is the word.",
+			"ja": "「被害」は、災害や事故などで損害を受けること。「彼」「披」は「被」と同じ部分を持ち、「外」も「がい」と読むが、「彼害」「被外」「披害」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "被害",
+				"reading": "ひがい"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0077",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅前の歯医者は、来月となりの町に__いてん__するそうだ。",
+		"choices": [
+			"移転",
+			"移展",
+			"異転",
+			"移伝"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "移転 (いてん): to move (an office or shop) to a new place. 展 and 伝 are also てん, and 異 is also い, but only 移転 is the word.",
+			"ja": "「移転」は、店や会社などが場所を移すこと。「展」「伝」も「てん」、「異」も「い」と読むが、「移展」「異転」「移伝」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "移転",
+				"reading": "いてん"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0078",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "新聞社は、記事の誤りを翌日の紙面で__ていせい__した。",
+		"choices": [
+			"訂政",
+			"訂正",
+			"丁正",
+			"訂整"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "訂正 (ていせい): a correction. 政 and 整 contain 正 and are also せい, and 丁 is part of 訂 and is also てい, but only 訂正 is the word.",
+			"ja": "「訂正」は、誤りを正しく直すこと。「政」「整」は「正」を含み「せい」とも読み、「丁」は「訂」の一部で「てい」とも読むが、「訂政」「丁正」「訂整」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "訂正",
+				"reading": "ていせい"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0079",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "春になると、農家の人たちは畑を__たがやして__種をまく。",
+		"choices": [
+			"耗して",
+			"構して",
+			"講して",
+			"耕して"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "耕す (たがやす): to plough, till. 耗 shares the 耒 side and looks very similar, and 構 and 講 share the right-hand part, but none of them is a verb read たがやす.",
+			"ja": "「耕す」は、作物を植えるために田畑の土を掘り返すこと。「耗」は同じすきへんで形がよく似ており、「構」「講」は同じ部分を持つが、「たがやす」と読む字ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "耕す",
+				"reading": "たがやす"
+			}
+		}
+	},
+	{
+		"id": "n2-orthography-0080",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "長い髪をゴムで__たばねて__から料理を始めた。",
+		"choices": [
+			"束ねて",
+			"速ねて",
+			"東ねて",
+			"策ねて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "束ねる (たばねる): to bundle, tie together. 速 contains 束, 東 looks almost the same, and 策 is read さく; none of them is used for たばねる.",
+			"ja": "「束ねる」は、ばらばらのものを一つにまとめてしばること。「速」は「束」を含み、「東」は形がよく似ていて、「策」は「さく」と読む字だが、どれも「たばねる」とは書かない。"
+		},
+		"tests": {
+			"word": {
+				"form": "束ねる",
+				"reading": "たばねる"
+			}
+		}
 	}
 ]

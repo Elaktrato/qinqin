@@ -1,7 +1,7 @@
 # Conjugation (the conjugation trainer, #178)
 
 The engine of the conjugation drill (`drill.conjugation`, `drills/README.md`) in Japanese (German, Spanish,
-Portuguese, Russian and Lithuanian: [Table languages](#table-languages)): which dictionary entries are verbs or
+Portuguese, Russian and Lithuanian: [Table languages](#table-languages); Korean: [Korean](#korean)): which dictionary entries are verbs or
 adjectives it drills, their **form families** (the unit a learner switches on and the drill schedules), and every
 form with its **canonical answer** first and the **accepted** alternatives after it. Plan:
 `docs/superpowers/plans/2026-11-28-178-conjugation-trainer.md`. The forms and the exclusions were reviewed by two
@@ -15,7 +15,7 @@ Owner code: `server/internal/conjugation` (Go). The server conjugates; a client 
 | `families.json` | the families (`id`, `forms`, `default`), the families of each class, the word `exclusions` | Go: `server/internal/conjugation/contract_test.go`; web: `apps/web/src/lib/exercises/conjugationSettings.test.ts` (ids and defaults) |
 | `forms.json` | `classify` (parts of speech → class), `conjugate` (a word → its families and forms), `ineligible`, `lemmaGaps` | Go: `server/internal/conjugation/contract_test.go`, `lemma_test.go` |
 | `settings.json` | the workspace-settings key `conjugation` (`parse`, `patch`) | web: `apps/web/src/lib/exercises/conjugationSettings.test.ts` |
-| `tables.json` | the drill in German, Spanish, Portuguese, Russian and Lithuanian: the tenses per language and their defaults, the typed check, the verbs read from their tables, the next question | web: `apps/web/src/lib/features/practice/conjugation/tables.test.ts` |
+| `tables.json` | the drill in German, Spanish, Portuguese, Russian and Lithuanian: the tenses per language and their defaults, the typed check, the verbs read from their tables, the next question; `korean`: the drill in Korean (families, forms by class, a word's class, the typed check, the slots asked) | web: `apps/web/src/lib/features/practice/conjugation/tables.test.ts`, `korean.test.ts` |
 | `words.json` | the route's answer for a few entries | Go: `server/internal/api/handlers_conjugation_test.go`; web: `apps/web/src/lib/features/practice/conjugation/words.test.ts` |
 
 ## Classes
@@ -146,3 +146,30 @@ compared after folding both sides (`tables.json` `check`): lower case, white spa
 the in-word marks the language's profile folds removed (Russian stress, ё as е; Lithuanian accents). The cell's first
 form is canonical, its others accepted. The choices after a hint are the person's first form and up to three other
 persons' first forms, one per spelling.
+
+## Korean
+
+In a Korean workspace the drill needs no server either, and no tables: the client conjugates by rule
+(`apps/web/src/lib/features/practice/conjugation/korean.ts` on the polite-form drill's `politeForms/conjugate.ts`). A
+studied word is asked when the Korean drill data (`grammarData/ko.json` `verbs`) lists it with its class, or when it
+ends in -하다 (class 하); other words (entry bases carry no part of speech) are not. A **family** is a speech level or
+the connecting forms, its **slots** stand where a table language's persons do (`tables.json` `korean`):
+
+| Family (`conjugation.families`) | Slots | 먹다 | On at the start |
+| --- | --- | --- | --- |
+| `polite` (해요체) | `present`, `past` | 먹어요, 먹었어요 | yes |
+| `formal` (합니다체) | `present`, `past` | 먹습니다, 먹었습니다 | yes |
+| `connective` | `and` (-고), `so` (-아서/-어서) | 먹고, 먹어서 | no |
+
+The formal present takes -ㅂ니다 after a vowel or in place of a final ㄹ (갑니다, 삽니다), else -습니다 (먹습니다,
+덥습니다); the formal past is the polite past with -습니다 for -어요; -고 follows the dictionary stem (덥고, 듣고) and
+-아서/-어서 the 아/어 form (더워서, 들어서). The item key is `<entryId>:<family>` (`1234:formal`), the questions take turns
+through the slots as through persons, recognised first and after a wrong answer (the slots to choose from), typed
+otherwise; the connecting forms are only typed, since their labels name the ending. Where Korean contracts by choice the
+uncontracted spelling is accepted when typed (answered as plainly right, since it is standard too), never shown (보아요, 되었습니다, 공부하였습니다, 보아서: a regular stem in
+ㅗ but not 오, ㅜ, ㅚ or ㅣ, and 하 as 하여). The choices after a hint are the right form, the other slot's and the
+polite-form drill's learner mistakes less a real form of another verb (`otherVerbs`: 나요 of 나다 is never offered for
+낫다), with the formal past's and -아서/-어서's built from the polite past's and present's (덥었습니다, 덥어서), up to four in
+all; with fewer than three (always the formal present and -고, often the formal past: 공부했습니다, 봤습니다) the drill offers no choices, as two would give the answer away. A typed answer is compared as jamo, a compound vowel or final cluster as the two keys that type it (ㅘ as ㅗㅏ,
+ㄵ as ㄴㅈ), without spaces and a final `.` or `!`, so letters typed one by one (ㅁㅓㄱㅇㅓㅇㅛ, ㅇㅗㅏㅇㅛ) count as the
+syllables they spell.

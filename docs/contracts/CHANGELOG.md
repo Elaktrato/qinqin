@@ -5,6 +5,36 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## HSK 5 and 6: cloze and paragraph order (contract 292)
+
+- **Exam packs** (`exam-packs/README.md`, Question types and Items): two HSK reading types. `cloze` is a text item
+  like `text-grammar` (blanks `[1]` … `[n]`, each question with its own choices, stems may be empty).
+  `paragraph-order` is a bank item whose bank holds the parts of a text out of order and whose questions, one per
+  part, take the places 1, 2, … in turn; every part is used once, the bank is not already in the right order, and
+  stems may be empty. `items.json` gains their valid and refused cases.
+
+## Conjugation in Korean (contract 291)
+
+- **`conjugation/tables.json` `korean`**: the conjugation drill applies to a Korean workspace. Its families
+  (`conjugation.families`) are `polite` (해요체) and `formal` (합니다체), on at the start, and `connective` (-고,
+  -아서/-어서), off; their slots (`present`, `past`; `and`, `so`) take turns as a table language's persons. The forms
+  are built by rule from a verb's class (the Korean drill data's list, else 하 for a word in -하다); a typed answer is
+  compared as jamo (compound vowels and final clusters as their two keys) without spaces, and an uncontracted
+  standard spelling (보아요, 되었습니다, 하였습니다) is accepted. Item keys `<entryId>:<family>` (`1234:formal`); the answers are `drill.conjugation`
+  events as before (`drills/drills.json` unchanged).
+## Search finds the word of an inflected form (contract 290)
+
+- **`dictionary/search.json`, `GET /api/search`**: a query the lookup reads whole as an inflected form (its lemma rules
+  or form index: `comí` → comer, `먹었어요` → 먹다, `valgiau` → valgyti) also finds the words it is a form of, with
+  `source: "form"`, in the lookup's order, after the hits written exactly as typed (capitals, stress and accent marks
+  the query adds aside: `Como` keeps como first; and #835's form words) and before every other hit, a word found as a
+  prefix moving up (`habla` finds hablar first), within the limit. Only an inflection counts (a verb with an attached
+  pronoun too: `comerlo` finds comer), not another spelling or other accents alone, a clitic's pronoun or a
+  contraction's part (`al` does not find a, el), nor a variant-only entry; not for `kind=character`, a `scheme` filter,
+  a query with a space, or Chinese and Japanese (their readings rank in the search). The step spends a token of the
+  `lookup` rate limit; with none left, or when the lookup fails, the search answers its hits without the lookup's form
+  words (#835's stay). The answer's shape is unchanged. The device's search does not do this.
+
 ## Spanish Starter mode (contract 289)
 
 - **Meaning search order** (`offline/search.json`, #207): among the words found by a plain meaning, one whose meaning

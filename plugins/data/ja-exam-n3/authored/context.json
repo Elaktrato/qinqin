@@ -2022,5 +2022,2029 @@
 				"reading": "きゅうけい"
 			}
 		}
+	},
+	{
+		"id": "n3-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "大勢の前で話すのは初めてだったので、とても（　　）した。",
+		"choices": [
+			"反省",
+			"緊張",
+			"感心",
+			"安心"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "緊張する: to be nervous, natural when speaking before many people for the first time. 安心 is feeling relieved, 感心 is being impressed by someone, and 反省 is thinking over one's own mistakes; none of them follows from \"it was my first time\".",
+			"ja": "初めて大勢の前で話すときは、心や体がかたくなるので「緊張」が合う。「安心」は心配がなくなること、「感心」は人のすばらしさに心を動かされること、「反省」は自分の悪かった点を考えることで、どれも文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "緊張",
+				"reading": "きんちょう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "料理もサービスもよくて、客はみんな（　　）して帰っていった。",
+		"choices": [
+			"満足",
+			"心配",
+			"苦労",
+			"退屈"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "満足する: to be satisfied, the natural result of good food and good service. 退屈 (bored) and 心配 (worried) are the opposite feeling, and 苦労 (going through hardship) does not come from a good meal.",
+			"ja": "料理もサービスもよかったので、気持ちが満たされる「満足」が合う。「退屈」はつまらないこと、「心配」は気になって不安なことで、よい店の話と反対になる。「苦労」はつらい思いをすることで、食事の後の気持ちではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "満足",
+				"reading": "まんぞく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "入院中に毎日来てくれた友人には、本当に（　　）している。",
+		"choices": [
+			"期待",
+			"反対",
+			"想像",
+			"感謝"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "感謝する: to be grateful, here to a friend who came every day while the speaker was in hospital. 期待 is hoping for something in the future, 反対 is being against something, and 想像 is picturing something in the mind; none of them answers a kindness already received.",
+			"ja": "毎日来てくれた友人の親切に対して、ありがたいと思う気持ちは「感謝」である。「期待」はこれから先のことを望むこと、「反対」は意見に賛成しないこと、「想像」は頭の中で思いうかべることで、受けた親切への気持ちにならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "感謝",
+				"reading": "かんしゃ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "小学生なのに毎朝自分で弁当を作っているなんて、（　　）した。",
+		"choices": [
+			"緊張",
+			"反省",
+			"遠慮",
+			"感心"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "感心する: to be impressed by someone's fine behaviour, here a primary-school child making their own lunch. 緊張 (being nervous), 反省 (reflecting on one's own faults) and 遠慮 (holding back out of politeness) are not reactions to someone else doing well.",
+			"ja": "子どもが毎朝自分で弁当を作るというりっぱな行動に心を動かされるのは「感心」である。「緊張」は心がかたくなること、「反省」は自分の悪い点を考えること、「遠慮」は相手に気をつかって控えることで、人のよい行動を見たときの気持ちではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "感心",
+				"reading": "かんしん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "祖父は貧しい中で五人の子どもを育てた人で、家族みんなが（　　）している。",
+		"choices": [
+			"尊敬",
+			"反対",
+			"想像",
+			"緊張"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "尊敬する: to look up to someone, here a grandfather who raised five children while poor. 想像 (imagining), 反対 (opposing) and 緊張 (being nervous) do not describe a family's feeling toward such a person.",
+			"ja": "苦しい生活の中で五人の子どもを育てた人をりっぱだと思い、見習いたいと思う気持ちは「尊敬」である。「想像」は頭の中で思いうかべること、「反対」は賛成しないこと、「緊張」は心がかたくなることで、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "尊敬",
+				"reading": "そんけい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "兄は、新しく買った自転車を友だちに（　　）している。",
+		"choices": [
+			"想像",
+			"尊敬",
+			"自慢",
+			"感心"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "自慢する: to show off something of one's own, here a new bicycle shown to friends. 感心 and 尊敬 are feelings toward other people (being impressed, looking up to someone), and 想像 (imagining) does not take 友だちに in this way.",
+			"ja": "自分の物やできることを人にほめてほしくて話したり見せたりするのは「自慢」である。「感心」と「尊敬」は人のすばらしさに対する気持ちで、自分の自転車を友だちに見せる場面に合わない。「想像」は頭の中で思いうかべることである。"
+		},
+		"tests": {
+			"word": {
+				"form": "自慢",
+				"reading": "じまん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼が会社をやめると言ったのは（　　）で、本当はやめるつもりはないそうだ。",
+		"choices": [
+			"文句",
+			"冗談",
+			"本気",
+			"約束"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "冗談: something said in fun, not meant seriously, which fits \"he has no real intention of quitting\". 本気 (meaning it seriously) is the opposite, 文句 is a complaint, and 約束 (a promise) would mean he intends to quit.",
+			"ja": "本当はやめるつもりがないのに言ったことなので、ふざけて言う「冗談」が合う。「本気」は本当にそう思っていることで反対の意味になる。「文句」は不満を言うこと、「約束」は必ずすると決めることで、やめるつもりがないという話に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "冗談",
+				"reading": "じょうだん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "弟は、夕飯のおかずが嫌いな魚だったので、ずっと（　　）を言っていた。",
+		"choices": [
+			"挨拶",
+			"文句",
+			"お礼",
+			"冗談"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "文句を言う: to complain, the natural reaction to being served a fish one dislikes. お礼 (thanks) is the opposite, 冗談 (a joke) does not follow from disliking the food, and 挨拶 is a greeting.",
+			"ja": "嫌いな魚が出て不満なので、気に入らないことを言う「文句」が合う。「お礼」はありがとうと言うことで反対の気持ちである。「冗談」はふざけて言うこと、「挨拶」は「こんにちは」などの言葉で、嫌いなおかずとつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "文句",
+				"reading": "もんく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0097",
+		"section": "vocab",
+		"type": "context",
+		"stem": "あの店のケーキはおいしいという（　　）を聞いて、行ってみた。",
+		"choices": [
+			"冗談",
+			"返事",
+			"うわさ",
+			"文句"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "うわさ (噂): what people are saying about something, which makes the speaker go and try the cake. A 冗談 is said in fun and would not make one go, 文句 is a complaint, and 返事 is an answer to a question or letter.",
+			"ja": "多くの人が話していることを聞いて店に行ったので、「うわさ」が合う。「冗談」はふざけて言うことで本当の話ではなく、「文句」は不満、「返事」は質問や手紙に答えることで、ケーキがおいしいという話には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "噂",
+				"reading": "うわさ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0098",
+		"section": "vocab",
+		"type": "context",
+		"stem": "説明が足りなかったので、私が怒っていると友だちに（　　）されてしまった。",
+		"choices": [
+			"紹介",
+			"注意",
+			"誤解",
+			"理解"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "誤解する: to take something the wrong way; because the explanation was not enough, the friend wrongly thought the speaker was angry. 理解 (understanding correctly) does not fit 説明が足りなかった and てしまった, 注意 is a warning, and 紹介 is an introduction.",
+			"ja": "説明が足りなかったために、本当とは違う意味に取られたので「誤解」が合う。「理解」は正しくわかることで、説明が足りなかったという話に合わない。「注意」は気をつけるように言うこと、「紹介」は人を知らせることで、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "誤解",
+				"reading": "ごかい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0099",
+		"section": "vocab",
+		"type": "context",
+		"stem": "電車が三十分も止まったせいで、授業に（　　）してしまった。",
+		"choices": [
+			"失敗",
+			"遅刻",
+			"出席",
+			"参加"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "遅刻する: to be late, the natural result of a train stopping for thirty minutes. 出席 and 参加 (attending, taking part) are not bad results that せいで and てしまった call for, and 失敗 does not take 授業に in this sense.",
+			"ja": "電車が止まったせいで決まった時間に間に合わなかったので、「遅刻」が合う。「出席」「参加」は授業に出ることで、「せいで」「てしまった」という残念な結果を表す言い方に合わない。「失敗」はうまくいかないことで、「授業に失敗」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "遅刻",
+				"reading": "ちこく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0100",
+		"section": "vocab",
+		"type": "context",
+		"stem": "週末にみんなでキャンプに行こうという田中さんの意見に全員が（　　）したので、すぐに行くことが決まった。",
+		"choices": [
+			"注意",
+			"参加",
+			"反対",
+			"賛成"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "賛成する: to agree with an idea, which is why the trip was decided at once. 反対 (opposing) would stop the plan, 注意 (warning) does not take 意見に in this way, and one 参加 in an event, not in an opinion.",
+			"ja": "全員が同じ考えだったのですぐに決まったので、「賛成」が合う。「反対」では行くことが決まらない。「注意」は気をつけるように言うことで、「参加」は会やイベントに加わることなので、「意見に参加する」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "賛成",
+				"reading": "さんせい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0101",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎日三時間練習するなど、彼は大変な（　　）をして、試合で優勝した。",
+		"choices": [
+			"予定",
+			"失敗",
+			"遠慮",
+			"努力"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "努力: hard work toward a goal, here practising three hours a day. 失敗 (failure) does not lead to winning, 遠慮 is holding back out of politeness, and 予定 is a plan, not something one does with effort.",
+			"ja": "毎日長い時間練習することは、目標のためにがんばる「努力」である。「失敗」は優勝につながらず、「遠慮」は人に気をつかって控えること、「予定」はこれからすることを決めたものなので、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "努力",
+				"reading": "どりょく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0102",
+		"section": "vocab",
+		"type": "context",
+		"stem": "何度も失敗したが、五回目の実験でやっと（　　）した。",
+		"choices": [
+			"優勝",
+			"成功",
+			"合格",
+			"決定"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "成功する: to succeed, the natural end of an experiment after several failures. 合格 is passing an exam, 優勝 is winning a competition, and 決定 is deciding something; none of them fits an experiment.",
+			"ja": "失敗をくり返した後で、実験がうまくいったので「成功」が合う。「合格」は試験に受かること、「優勝」は試合で一番になること、「決定」は何かを決めることで、実験の結果には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "成功",
+				"reading": "せいこう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0103",
+		"section": "vocab",
+		"type": "context",
+		"stem": "子どもは（　　）するにつれて、だんだん親と話さなくなることがある。",
+		"choices": [
+			"上達",
+			"発展",
+			"成長",
+			"進歩"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "成長する: (a person) to grow up. 発展 is used for a town, a country or a business, 進歩 for science and technology, and 上達 for getting better at a skill; none of them describes a child growing older.",
+			"ja": "子どもが大きくなることは「成長」という。「発展」は町や国、会社などが大きくなること、「進歩」は科学や技術がよくなること、「上達」は技術や外国語などが上手になることで、子どもが大きくなることには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "成長",
+				"reading": "せいちょう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0104",
+		"section": "vocab",
+		"type": "context",
+		"stem": "来週の授業で、グループで調べたことを（　　）することになった。",
+		"choices": [
+			"発表",
+			"出版",
+			"宣伝",
+			"放送"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "発表する: to present what one has found to others, here in a class. 放送 is broadcasting on TV or radio, 宣伝 is advertising, and 出版 is publishing a book; none of them is done in a classroom with group research.",
+			"ja": "授業でみんなの前で調べたことを話すのは「発表」である。「放送」はテレビやラジオで流すこと、「宣伝」は物などを多くの人に知らせること、「出版」は本を作って売ることで、授業の場面に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "発表",
+				"reading": "はっぴょう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0105",
+		"section": "vocab",
+		"type": "context",
+		"stem": "レストランで料理を（　　）してから、もう三十分も待っている。",
+		"choices": [
+			"販売",
+			"予約",
+			"交換",
+			"注文"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "注文する: to order food, after which one waits for it in the restaurant. 予約 is booking a table in advance, 交換 is swapping one thing for another, and 販売 is selling; a customer already in the restaurant does none of these with a dish.",
+			"ja": "レストランで食べたい料理を頼むのは「注文」で、その後で料理を待つ。「予約」は前もって席などを取っておくこと、「交換」は物を取りかえること、「販売」は物を売ることで、店で待っている客の行動ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "注文",
+				"reading": "ちゅうもん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0106",
+		"section": "vocab",
+		"type": "context",
+		"stem": "電卓を使わずに、頭の中で（　　）するのは苦手だ。",
+		"choices": [
+			"会計",
+			"調査",
+			"記録",
+			"計算"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "計算する: to do arithmetic, the thing a calculator is for. 記録 is writing something down, 会計 is handling money or paying the bill, and 調査 is investigating; none of them is done 頭の中で instead of with a calculator.",
+			"ja": "電卓は数を出すための道具なので、頭の中で数を出す「計算」が合う。「記録」は書いて残すこと、「会計」はお金の出し入れや支払いのこと、「調査」は詳しく調べることで、電卓の代わりに頭の中ですることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "計算",
+				"reading": "けいさん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0107",
+		"section": "vocab",
+		"type": "context",
+		"stem": "初めて一人で外国へ行くので、少し（　　）だ。",
+		"choices": [
+			"不安",
+			"不満",
+			"不便",
+			"不幸"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "不安: uneasy, worried about what might happen, natural before travelling abroad alone for the first time. 不満 is being dissatisfied, 不便 is inconvenient, and 不幸 is unhappy or unfortunate; none of them describes nerves before a first trip.",
+			"ja": "初めて一人で外国へ行く前は、うまくいくか心配なので「不安」が合う。「不満」は気に入らないこと、「不便」は便利でないこと、「不幸」はしあわせでないことで、出かける前の気持ちに合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "不安",
+				"reading": "ふあん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0108",
+		"section": "vocab",
+		"type": "context",
+		"stem": "温泉に入って、一週間の仕事の（　　）がとれた。",
+		"choices": [
+			"疲れ",
+			"重さ",
+			"眠り",
+			"暑さ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "疲れがとれる: one's tiredness goes away, here after a hot-spring bath at the end of a working week. 眠り (sleep), 重さ (weight) and 暑さ (heat) are not what a week of work leaves in the body for a bath to take away.",
+			"ja": "一週間働いた後に温泉に入って、体の重い感じがなくなったので「疲れ」が合い、「疲れがとれる」とよく言う。「眠り」は寝ること、「重さ」は物の重いこと、「暑さ」は気温が高いことで、仕事の後に温泉でなくなるものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "疲れ",
+				"reading": "つかれ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0109",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼は絶対にうそをつかない人なので、彼の言うことなら（　　）。",
+		"choices": [
+			"間違えられる",
+			"信じられる",
+			"断られる",
+			"疑われる"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "信じる: to believe, to trust what someone says, natural for a person who never lies. 疑われる (to be doubted) is the opposite, and 断られる (to be turned down) and 間違えられる (to be mistaken for) do not follow from his honesty.",
+			"ja": "うそをつかない人の言うことは本当だと思えるので「信じられる」が合う。「疑われる」は反対の意味で、「断られる」は頼みを受けてもらえないこと、「間違えられる」はほかの人やものと思われることで、正直な人だという理由とつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "信じる",
+				"reading": "しんじる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0110",
+		"section": "vocab",
+		"type": "context",
+		"stem": "考えごとをするとき、ペンを回すのが私の（　　）だ。",
+		"choices": [
+			"癖",
+			"性格",
+			"表情",
+			"態度"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "癖: a habit one does without thinking, like turning a pen while thinking. 性格 is one's character, 態度 is how one behaves toward others, and 表情 is the look on one's face; spinning a pen is none of these.",
+			"ja": "考えごとのときに知らないうちにペンを回すのは、身についた「癖」である。「性格」は人の心の特徴、「態度」は人に対する気持ちが表れたふるまい、「表情」は顔に表れる気持ちで、ペンを回すことには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "癖",
+				"reading": "くせ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0111",
+		"section": "vocab",
+		"type": "context",
+		"stem": "店員の（　　）が悪かったので、もうあの店には行かない。",
+		"choices": [
+			"調子",
+			"様子",
+			"態度",
+			"具合"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "態度が悪い: (a person) to behave rudely toward others, a good reason not to go back. 調子 and 具合 が悪い mean something is not working well or someone feels unwell, and 様子 が悪い is not said in this sense.",
+			"ja": "店員の客に対するふるまいが失礼だったので行かないと決めたので、「態度」が合う。「調子が悪い」「具合が悪い」は体や機械がうまく動かないことで、店に行かない理由にならない。「様子が悪い」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "態度",
+				"reading": "たいど"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0112",
+		"section": "vocab",
+		"type": "context",
+		"stem": "姉は明るい（　　）で、だれとでもすぐに仲よくなれる。",
+		"choices": [
+			"性格",
+			"種類",
+			"形",
+			"調子"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "性格: a person's character, here cheerful, which makes her friends easily. 種類 (kind, type) and 形 (shape) describe things, and 調子 is the condition of the body or a machine; none of them means what a person is like inside.",
+			"ja": "だれとでもすぐ仲よくなれる理由として、人の心の特徴を表す「性格」が合う。「種類」は物の分け方、「形」は物のかたち、「調子」は体や機械の具合で、人がどんな人かを言うことばではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "性格",
+				"reading": "せいかく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0113",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この喫茶店は静かで落ち着いた（　　）なので、よく本を読みに来る。",
+		"choices": [
+			"気候",
+			"雰囲気",
+			"態度",
+			"性格"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "雰囲気: the atmosphere of a place, here quiet and calm. 気候 is the weather of a region over a year, and 性格 and 態度 describe people, not a coffee shop.",
+			"ja": "店の中の感じを表すのは「雰囲気」で、静かで落ち着いた店なら本を読みに来たくなる。「気候」はその土地の一年の天気、「性格」と「態度」は人について言うことばで、店には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "雰囲気",
+				"reading": "ふんいき"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0114",
+		"section": "vocab",
+		"type": "context",
+		"stem": "昨夜遅くまで起きていたので、授業中に（　　）をして先生に注意された。",
+		"choices": [
+			"早寝",
+			"早起き",
+			"居眠り",
+			"寝坊"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "居眠り: dozing off while one should be awake, here in class after staying up late. 寝坊 is oversleeping in the morning and cannot happen during a lesson, 早起き is getting up early, and 早寝 is going to bed early, which is the opposite of staying up late.",
+			"ja": "遅くまで起きていて眠くなり、授業中に座ったまま寝てしまうのは「居眠り」である。「寝坊」は朝起きるのが遅くなること、「早起き」は朝早く起きることで授業中のことではない。「早寝」は夜早く寝ることで、遅くまで起きていた話と反対である。"
+		},
+		"tests": {
+			"word": {
+				"form": "居眠り",
+				"reading": "いねむり"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0115",
+		"section": "vocab",
+		"type": "context",
+		"stem": "両親は若いころ、お金がなくてずいぶん（　　）したそうだ。",
+		"choices": [
+			"苦労",
+			"成功",
+			"感心",
+			"満足"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "苦労する: to have a hard time, the natural result of having no money. 満足 (being satisfied) and 成功 (succeeding) are the opposite of being poor and struggling, and 感心 is being impressed by someone.",
+			"ja": "お金がなくてつらい思いをしたので「苦労」が合う。「満足」や「成功」はお金がない生活とは反対のよい結果で、「感心」は人のすばらしさに心を動かされることで、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "苦労",
+				"reading": "くろう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0116",
+		"section": "vocab",
+		"type": "context",
+		"stem": "二人とも働いているので、料理や掃除などの（　　）は夫婦で分けている。",
+		"choices": [
+			"記事",
+			"火事",
+			"行事",
+			"家事"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "家事: housework such as cooking and cleaning. 火事 (a fire), 行事 (an event) and 記事 (a newspaper article) share a reading or a kanji with it but have nothing to do with cooking and cleaning.",
+			"ja": "料理や掃除、洗濯など家の中の仕事を「家事」という。「火事」は建物などが燃えること、「行事」は学校や町で行う決まった催し、「記事」は新聞や雑誌の文章で、料理や掃除とは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "家事",
+				"reading": "かじ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0117",
+		"section": "vocab",
+		"type": "context",
+		"stem": "雨でぬれてしまったので、家に帰ってすぐに服を（　　）。",
+		"choices": [
+			"入れ替えた",
+			"乗り換えた",
+			"着替えた",
+			"書き換えた"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "着替える: to change one's clothes, natural after getting wet in the rain. 乗り換える is changing trains or buses, 書き換える is rewriting, and 入れ替える is swapping things in a place; none of them is changing what one wears.",
+			"ja": "ぬれた服をぬいで別の服を着るのは「着替える」である。「乗り換える」は電車やバスをかえること、「書き換える」は書いたものを直すこと、「入れ替える」は中の物を別の物とかえることで、体の服をかえることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "着替える",
+				"reading": "きがえる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0118",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎日同じ料理を食べていると、すぐに（　　）しまう。",
+		"choices": [
+			"冷めて",
+			"負けて",
+			"困って",
+			"飽きて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "飽きる: to get tired of something one has had too often, like the same food every day. 困る (to be in trouble), 負ける (to lose) and 冷める (to cool down) do not describe a feeling caused by repetition.",
+			"ja": "同じことが続いて、いやになるのは「飽きる」である。「困る」はどうしたらいいかわからないこと、「負ける」は試合などで相手に勝てないこと、「冷める」は温かいものがぬるくなることで、同じ料理が続くこととつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "飽きる",
+				"reading": "あきる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0119",
+		"section": "vocab",
+		"type": "context",
+		"stem": "弟はいたずらをして、父に厳しく（　　）。",
+		"choices": [
+			"頼まれた",
+			"許された",
+			"褒められた",
+			"叱られた"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "叱る: to scold, the natural response to a child's mischief, and 厳しく fits it. 褒める (to praise) is the opposite, 許す (to forgive) does not go with 厳しく, and 頼む (to ask a favour) has nothing to do with mischief.",
+			"ja": "いたずらをしたので強く注意されたと考えて、「叱られた」が合う。「褒められた」は反対の意味で、「許された」は「厳しく」と合わない。「頼まれた」はお願いされることで、いたずらとは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "叱る",
+				"reading": "しかる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0120",
+		"section": "vocab",
+		"type": "context",
+		"stem": "約束を破った友だちが何度も謝ったので、（　　）ことにした。",
+		"choices": [
+			"叱る",
+			"疑う",
+			"許す",
+			"断る"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "許す: to forgive, the natural answer to a friend who apologised many times. 断る (to refuse), 疑う (to doubt) and 叱る (to scold) do not follow from repeated apologies.",
+			"ja": "何度も謝ったのだから、悪かったことを責めないことにした、と考えて「許す」が合う。「断る」は頼みなどを受けないこと、「疑う」は本当かどうか信じないこと、「叱る」は強く注意することで、謝った後の気持ちに合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "許す",
+				"reading": "ゆるす"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0121",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼はよくうそをつくので、今度の話も本当かどうか（　　）いる。",
+		"choices": [
+			"許して",
+			"守って",
+			"疑って",
+			"信じて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "疑う: to doubt whether something is true, natural toward someone who often lies. 信じる (to believe) is the opposite and does not go with 本当かどうか, 守る (to keep, protect) does not fit, and 許す (to forgive) is not about whether a story is true.",
+			"ja": "よくうそをつく人の話なので、本当ではないかもしれないと思う「疑う」が合う。「信じる」は反対の意味で、「本当かどうか」と一緒に使わない。「守る」は約束などを破らないこと、「許す」は悪いことを責めないことで、話が本当かどうかとは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "疑う",
+				"reading": "うたがう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0122",
+		"section": "vocab",
+		"type": "context",
+		"stem": "先生に理由を聞かれても、彼は下を向いて（　　）いた。",
+		"choices": [
+			"騒いで",
+			"話して",
+			"叫んで",
+			"黙って"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "黙る: to say nothing, which fits ても (even when asked, he would not answer) and looking down. 話す (to talk) contradicts ても, and 叫ぶ (to shout) and 騒ぐ (to make noise) do not fit someone looking down at the floor.",
+			"ja": "理由を聞かれても答えなかったので、何も言わない「黙る」が合う。「話す」では「聞かれても」とつながらない。「叫ぶ」は大きな声を出すこと、「騒ぐ」はうるさくすることで、下を向いている様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "黙る",
+				"reading": "だまる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0123",
+		"section": "vocab",
+		"type": "context",
+		"stem": "誕生日のプレゼントを、子どもに見つからないように押し入れに（　　）。",
+		"choices": [
+			"隠れた",
+			"探した",
+			"隠した",
+			"落とした"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "隠す: to hide something so that no one finds it. 隠れる is the intransitive verb (to hide oneself) and cannot take プレゼントを, 探す is to look for, and 落とす (to drop) does not match 見つからないように.",
+			"ja": "子どもに見つからないように物を見えない所に置くのは「隠す」である。「隠れる」は自分が見えない所に入ることで、「プレゼントを」と言えない。「探す」は見つけようとすること、「落とす」はうっかり下に落とすことで、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "隠す",
+				"reading": "かくす"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0124",
+		"section": "vocab",
+		"type": "context",
+		"stem": "大勢の前でほめられて、彼は少し（　　）ように頭をかいた。",
+		"choices": [
+			"疲れた",
+			"冷えた",
+			"照れた",
+			"怒った"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "照れる: to be shy or embarrassed, especially when praised; scratching one's head is a typical gesture. 怒る (to get angry) does not follow from being praised, 疲れる (to get tired) does not either, and 冷える is said of the body or things getting cold.",
+			"ja": "人の前でほめられて恥ずかしく感じるのは「照れる」で、頭をかくのはそのときのしぐさである。「怒る」「疲れる」はほめられたこととつながらず、「冷える」は体や物が冷たくなることで、気持ちを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "照れる",
+				"reading": "てれる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0125",
+		"section": "vocab",
+		"type": "context",
+		"stem": "失敗を（　　）いては、何も始められない。",
+		"choices": [
+			"恐れて",
+			"数えて",
+			"喜んで",
+			"許して"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "恐れる: to be afraid of something; fearing failure keeps one from starting anything. 喜ぶ (to be glad) and 許す (to forgive) make no sense with 失敗 here, and 数える (to count) does not explain why one cannot start.",
+			"ja": "失敗をこわがっていると新しいことを始められないので、「恐れる」が合う。「喜ぶ」は失敗をうれしく思うことになり、「許す」は人の悪いことを責めないこと、「数える」は数を調べることで、何も始められない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "恐れる",
+				"reading": "おそれる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0126",
+		"section": "vocab",
+		"type": "context",
+		"stem": "寒さで手が（　　）、うまく字が書けなかった。",
+		"choices": [
+			"震えて",
+			"曲がって",
+			"汚れて",
+			"溶けて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "震える: to shake or tremble, which hands do in the cold and which makes writing hard. 汚れる (to get dirty) is not caused by cold, and 溶ける (to melt) and 曲がる (to bend) are not said of hands in the cold.",
+			"ja": "寒いとき手が小さく動いて止まらなくなるのは「震える」で、そのために字が書けない。「汚れる」は寒さとは関係がなく、「溶ける」は氷などが水になること、「曲がる」はまっすぐでなくなることで、寒い手の様子には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "震える",
+				"reading": "ふるえる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0127",
+		"section": "vocab",
+		"type": "context",
+		"stem": "道で倒れている人を見つけて、「だれか来てください」と大声で（　　）。",
+		"choices": [
+			"祈った",
+			"黙った",
+			"歌った",
+			"叫んだ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "叫ぶ: to shout, here calling for help in a loud voice. 歌う (to sing) does not fit a call for help, 黙る (to fall silent) contradicts 大声で, and 祈る (to pray) is not done 大声で to call people.",
+			"ja": "人を助けるために大きな声を出すのは「叫ぶ」である。「歌う」は歌を口に出すこと、「黙る」は何も言わないことで「大声で」と合わない。「祈る」は神などに願うことで、人を呼ぶことではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "叫ぶ",
+				"reading": "さけぶ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0128",
+		"section": "vocab",
+		"type": "context",
+		"stem": "夏休みは、海の近くの祖母の家で楽しく（　　）。",
+		"choices": [
+			"通った",
+			"経った",
+			"残った",
+			"過ごした"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "過ごす: to spend time somewhere, here the summer holidays at grandmother's house. 経つ is said of time passing and has no person as subject, 通う is going somewhere regularly, and 残る (to remain) does not go with 楽しく.",
+			"ja": "休みなどの時間をある場所で送るのは「過ごす」である。「経つ」は時間が進むことで、人がすることではない。「通う」はくり返し同じ所へ行くこと、「残る」はほかの人が帰った後もいることで、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "過ごす",
+				"reading": "すごす"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0129",
+		"section": "vocab",
+		"type": "context",
+		"stem": "祖父は会社をやめてから、田舎で静かに（　　）いる。",
+		"choices": [
+			"暮らして",
+			"泊まって",
+			"勤めて",
+			"通って"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "暮らす: to live one's life somewhere, here in the countryside after retiring. 泊まる is staying a night or two, 勤める (to work for a company) contradicts 会社をやめてから, and 通う needs a place one goes to regularly.",
+			"ja": "会社をやめた後、田舎で毎日の生活を送っているので「暮らす」が合う。「泊まる」はホテルなどに一晩か二晩いること、「勤める」は会社で働くことで「やめてから」と合わない。「通う」はくり返し同じ所へ行くことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "暮らす",
+				"reading": "くらす"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0130",
+		"section": "vocab",
+		"type": "context",
+		"stem": "うちのマンションでは、犬や猫を（　　）ことが禁止されている。",
+		"choices": [
+			"植える",
+			"生やす",
+			"伸ばす",
+			"飼う"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "飼う: to keep an animal as a pet, the usual thing an apartment building forbids. 植える is planting, 生やす is growing hair or grass, and 伸ばす is making something longer; none of them is done with dogs and cats.",
+			"ja": "犬や猫を家で育てるのは「飼う」で、マンションでよく禁止されている。「植える」は木や花を土に入れること、「生やす」はひげや草を伸ばすことで、動物には使わない。「伸ばす」は長くすることで、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "飼う",
+				"reading": "かう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0131",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この野菜は暑い所でよく（　　）。",
+		"choices": [
+			"育つ",
+			"起きる",
+			"生まれる",
+			"増やす"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "育つ: (plants, children) to grow. 生まれる (to be born) is said of people and animals, 起きる is waking up or happening, and 増やす is transitive (to increase something) and needs an object.",
+			"ja": "野菜が大きくなることを「育つ」という。「生まれる」は人や動物が生まれることで野菜には使わない。「起きる」は目を覚ますことや事が起こること、「増やす」は数を多くすることで、「〜を」が必要である。"
+		},
+		"tests": {
+			"word": {
+				"form": "育つ",
+				"reading": "そだつ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0132",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼はあまり（　　）を顔に出さないので、何を考えているのかわからない。",
+		"choices": [
+			"性格",
+			"感情",
+			"記憶",
+			"体調"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "感情: feelings, emotions, and 感情を顔に出す means to show them on one's face. 性格 (character) and 記憶 (memory) are not \"shown on the face\", and 体調 (physical condition) does not explain not knowing what he thinks.",
+			"ja": "うれしい、悲しいなどの気持ちを「感情」といい、それを顔に出さないので何を考えているかわからない。「性格」は人の心の特徴、「記憶」は覚えていること、「体調」は体の具合で、「顔に出さない」と考えていることがわからない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "感情",
+				"reading": "かんじょう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0133",
+		"section": "vocab",
+		"type": "context",
+		"stem": "昨日の飲み会でお酒を飲みすぎて、すっかり（　　）しまった。",
+		"choices": [
+			"溶けて",
+			"迷って",
+			"酔って",
+			"焼けて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "酔う: to get drunk, the result of drinking too much. 迷う is getting lost or being unable to decide, 溶ける is melting, and 焼ける is burning or getting a tan; none of them comes from drinking.",
+			"ja": "お酒を飲みすぎて体や頭がふつうでなくなるのは「酔う」である。「迷う」は道がわからなくなることや決められないこと、「溶ける」は氷などが水になること、「焼ける」は火で焼けたり日に焼けたりすることで、お酒とは関係がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "酔う",
+				"reading": "よう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0134",
+		"section": "vocab",
+		"type": "context",
+		"stem": "飼っていた犬が死んで、家族みんなが深く（　　）。",
+		"choices": [
+			"喜んだ",
+			"悲しんだ",
+			"怒った",
+			"笑った"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "悲しむ: to grieve, the natural feeling when a pet dies, and it goes with 深く. 喜ぶ (to be glad) and 笑う (to laugh) are the opposite, and 怒る (to get angry) does not follow from a pet's death.",
+			"ja": "飼っていた犬が死んだときの気持ちは「悲しむ」で、「深く」ともよく合う。「喜ぶ」「笑う」は反対の気持ちで、「怒る」は犬が死んだことに対する気持ちとして合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "悲しむ",
+				"reading": "かなしむ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0135",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このコーヒーは（　　）ので、お湯を少し足して飲んだ。",
+		"choices": [
+			"軽い",
+			"濃い",
+			"浅い",
+			"薄い"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "濃い: (a drink, a taste) strong, which is why hot water was added. 薄い (weak) is the opposite and would not need more water, 軽い (light in weight) and 浅い (shallow) do not describe how strong coffee is.",
+			"ja": "お湯を足して飲んだのは味が強すぎたからなので「濃い」が合う。「薄い」は反対で、お湯を足す理由にならない。「軽い」は重さ、「浅い」は深さを言うことばで、コーヒーの味には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "濃い",
+				"reading": "こい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0136",
+		"section": "vocab",
+		"type": "context",
+		"stem": "給料が高くて休みも多い、そんな（　　）の仕事はなかなか見つからない。",
+		"choices": [
+			"理想",
+			"感想",
+			"予想",
+			"目的"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "理想: the ideal, the best one can imagine, natural for a job with high pay and many holidays that is hard to find. 予想 is a prediction, 目的 a purpose, and 感想 one's impressions; none of them describes a dream job.",
+			"ja": "給料が高くて休みも多いという、いちばんいいと思う仕事なので「理想」が合う。「予想」は前もってこうなるだろうと考えること、「目的」はめざすこと、「感想」は思ったことで、「〜の仕事」とつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "理想",
+				"reading": "りそう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0137",
+		"section": "vocab",
+		"type": "context",
+		"stem": "田中さんとは子どものころからの（　　）友人で、何でも話せる。",
+		"choices": [
+			"新しい",
+			"詳しい",
+			"親しい",
+			"珍しい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "親しい: close, intimate, natural for a friend since childhood to whom one can say anything. 新しい (new) contradicts 子どものころから, 詳しい (knowing a lot about) and 珍しい (rare) do not describe a friendship.",
+			"ja": "子どものころからの友人で何でも話せるので、仲がよいという意味の「親しい」が合う。「新しい」は「子どものころから」と合わない。「詳しい」はよく知っていること、「珍しい」はあまりないことで、友人との関係を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "親しい",
+				"reading": "したしい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0138",
+		"section": "vocab",
+		"type": "context",
+		"stem": "兄は車に（　　）ので、故障したときはいつも兄に聞く。",
+		"choices": [
+			"細かい",
+			"親しい",
+			"正しい",
+			"詳しい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "詳しい (〜に): knowing a lot about something, which is why one asks him when the car breaks down. 親しい is close to a person, 正しい is correct, and 細かい is small or detailed; none of them takes 車に to mean \"knows about cars\".",
+			"ja": "車のことをよく知っているので、故障したときに聞くと考えて「詳しい」が合う。「親しい」は人と仲がよいこと、「正しい」はまちがいがないこと、「細かい」は小さいことで、「車に〜」の形でよく知っているという意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "詳しい",
+				"reading": "くわしい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0139",
+		"section": "vocab",
+		"type": "context",
+		"stem": "夜中から（　　）雨が降り続き、川の水が増えている。",
+		"choices": [
+			"鋭い",
+			"激しい",
+			"厳しい",
+			"深い"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "激しい: (rain, wind) heavy, violent, which makes a river rise. 厳しい is strict or severe and is said of cold or rules, not rain, 鋭い is sharp, and 深い is deep; none of them goes with 雨.",
+			"ja": "強く降る雨を「激しい雨」という。「厳しい」は寒さや規則などに使い、雨には使わない。「鋭い」はよく切れること、「深い」は底まで遠いことで、雨の降り方を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "激しい",
+				"reading": "はげしい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0140",
+		"section": "vocab",
+		"type": "context",
+		"stem": "階段を走って上ったので、息が（　　）なった。",
+		"choices": [
+			"暗く",
+			"苦しく",
+			"苦く",
+			"重く"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "息が苦しい: to be short of breath, the natural result of running up stairs. 苦い is a bitter taste, and 重い (heavy) and 暗い (dark) are not said of breath.",
+			"ja": "走って階段を上ると、うまく息ができなくてつらいので「苦しい」が合う。「苦い」は味が苦いこと、「重い」は重さ、「暗い」は光が少ないことで、息について言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "苦しい",
+				"reading": "くるしい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0141",
+		"section": "vocab",
+		"type": "context",
+		"stem": "子どもから「無事に着いた」と電話があって、（　　）した。",
+		"choices": [
+			"安心",
+			"心配",
+			"緊張",
+			"反省"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "安心する: to be relieved, the natural feeling when one's child calls to say they arrived safely. 心配 (worrying) is the opposite, 緊張 is being nervous, and 反省 is thinking over one's own mistakes.",
+			"ja": "子どもが無事に着いたとわかって心配がなくなったので「安心」が合う。「心配」は反対の気持ちで、「緊張」は心がかたくなること、「反省」は自分の悪い点を考えることで、電話を受けた後の気持ちに合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "安心",
+				"reading": "あんしん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0142",
+		"section": "vocab",
+		"type": "context",
+		"stem": "雨の中、小さな犬が震えていて（　　）だった。",
+		"choices": [
+			"さわやか",
+			"かわいそう",
+			"ぜいたく",
+			"ていねい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "かわいそう: pitiful, making one feel sorry, natural for a small dog shivering in the rain. ぜいたく (luxurious), ていねい (polite, careful) and さわやか (refreshing) do not describe a dog in that state.",
+			"ja": "雨の中で震えている犬を見て気の毒に思うので「かわいそう」が合う。「ぜいたく」はお金をたくさん使うこと、「ていねい」は心をこめてきちんとすること、「さわやか」は気持ちがいいことで、震えている犬の様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "可哀想",
+				"reading": "かわいそう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0143",
+		"section": "vocab",
+		"type": "context",
+		"stem": "誕生日に、友だちから（　　）なネックレスをもらった。",
+		"choices": [
+			"丁寧",
+			"素敵",
+			"平気",
+			"正直"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "素敵: lovely, nice, natural for a necklace received as a present. 丁寧 (polite, careful), 正直 (honest) and 平気 (calm, unbothered) are not said of a necklace.",
+			"ja": "プレゼントのネックレスがとてもいいと言っているので「素敵」が合う。「丁寧」は言い方ややり方がきちんとしていること、「正直」はうそをつかないこと、「平気」は気にしないことで、物について言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "素敵",
+				"reading": "すてき"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0144",
+		"section": "vocab",
+		"type": "context",
+		"stem": "夜中に誰もいない部屋から音が聞こえるという（　　）な話を聞いた。",
+		"choices": [
+			"正直",
+			"豊か",
+			"新鮮",
+			"不思議"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "不思議: strange, mysterious, natural for a sound from an empty room at night. 正直 (honest), 豊か (rich, plentiful) and 新鮮 (fresh) do not describe such a story.",
+			"ja": "誰もいないのに音が聞こえるという、わけがわからない話なので「不思議」が合う。「正直」はうそをつかないこと、「豊か」はたくさんあること、「新鮮」は新しくて生き生きしていることで、話の内容に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "不思議",
+				"reading": "ふしぎ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0145",
+		"section": "vocab",
+		"type": "context",
+		"stem": "使わない物をたくさん買うのは、お金の（　　）だ。",
+		"choices": [
+			"節約",
+			"無理",
+			"無駄",
+			"余裕"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "無駄: a waste, here of money on things one does not use. 余裕 is having enough to spare, 節約 (saving) is the opposite, and お金の無理 is not said.",
+			"ja": "使わない物を買うのは、お金を役に立たないことに使うので「無駄」が合う。「余裕」は足りていて余りがあること、「節約」はお金を使わないようにすることで反対の意味になる。「お金の無理」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "無駄",
+				"reading": "むだ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0146",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この地方は自然が（　　）で、川の水もきれいだ。",
+		"choices": [
+			"ぜいたく",
+			"盛ん",
+			"豊か",
+			"新鮮"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "豊か: rich, plentiful, natural for nature with clean rivers. 盛ん is said of activities or industries that are thriving, 新鮮 of fresh food or air, and ぜいたく of spending a lot of money; none of them goes with 自然が.",
+			"ja": "木や水などがたくさんあることを「自然が豊か」という。「盛ん」はスポーツや産業などがよく行われていること、「新鮮」は食べ物などが新しいこと、「ぜいたく」はお金をたくさん使うことで、「自然が」と一緒に使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "豊か",
+				"reading": "ゆたか"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0147",
+		"section": "vocab",
+		"type": "context",
+		"stem": "今日は風もなく、海はとても（　　）だ。",
+		"choices": [
+			"穏やか",
+			"正直",
+			"素直",
+			"丁寧"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "穏やか: calm, gentle, said of the sea or weather when there is no wind. 素直 (obedient, frank), 丁寧 (polite, careful) and 正直 (honest) describe people, not the sea.",
+			"ja": "風がなくて波が小さく静かな海の様子は「穏やか」である。「素直」「丁寧」「正直」は人の性格や態度を表すことばで、海には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "穏やか",
+				"reading": "おだやか"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0148",
+		"section": "vocab",
+		"type": "context",
+		"stem": "試験が近いので、学生たちは（　　）な顔で授業を聞いている。",
+		"choices": [
+			"平気",
+			"単純",
+			"真剣",
+			"勝手"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "真剣: serious, earnest, natural for students listening hard before an exam. 平気 (unbothered) does not fit the reason 試験が近いので, 勝手 (selfish) and 単純 (simple) do not describe a listening face.",
+			"ja": "試験が近くて一生懸命に授業を聞いているので、気持ちをこめた「真剣」が合う。「平気」は気にしないことで、「試験が近いので」という理由と合わない。「勝手」は自分の好きなようにすること、「単純」は簡単なことで、顔の様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "真剣",
+				"reading": "しんけん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0149",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼は（　　）な人なので、うそをついたことがない。",
+		"choices": [
+			"勝手",
+			"正直",
+			"意外",
+			"得意"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "正直: honest, which is why he has never lied. 勝手 (selfish) does not explain never lying, 得意 is being good at something, and 意外 (unexpected) is not a kind of person.",
+			"ja": "うそをつかない人を「正直な人」という。「勝手」は人のことを考えず自分の好きなようにすること、「得意」は上手にできること、「意外」は思っていたのと違うことで、うそをつかない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "正直",
+				"reading": "しょうじき"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0150",
+		"section": "vocab",
+		"type": "context",
+		"stem": "遠くに住む両親がいつまでも元気でいられるように、心から（　　）。",
+		"choices": [
+			"喜んでいる",
+			"迎えている",
+			"願っている",
+			"誘っている"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "願う: to wish or hope for something, natural with 〜ように for one's parents' health. 喜ぶ (to be glad), 迎える (to welcome) and 誘う (to invite) cannot take 〜ように to express a wish.",
+			"ja": "両親が元気でいることを望んで、そうなるように心の中で思うのは「願う」である。「喜ぶ」はうれしく思うこと、「迎える」は来た人を受け入れること、「誘う」は一緒にしようと声をかけることで、どれも「〜ように」と一緒に望みを表すことはできない。"
+		},
+		"tests": {
+			"word": {
+				"form": "願う",
+				"reading": "ねがう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0151",
+		"section": "vocab",
+		"type": "context",
+		"stem": "一人暮らしを始めたばかりのころは、家族と話せなくて（　　）。",
+		"choices": [
+			"寂しかった",
+			"懐かしかった",
+			"珍しかった",
+			"恥ずかしかった"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "寂しい: lonely, natural when one has just started living alone and cannot talk with one's family. 懐かしい is a warm feeling when remembering the past, 恥ずかしい is being embarrassed, and 珍しい is rare; none of them follows from not being able to talk with family.",
+			"ja": "家族と話せず一人でいる気持ちは「寂しい」である。「懐かしい」は昔のことを思い出していい気持ちになること、「恥ずかしい」は人に見られて顔が赤くなるような気持ち、「珍しい」はあまりないことで、家族と話せないことの気持ちではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "寂しい",
+				"reading": "さびしい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0152",
+		"section": "vocab",
+		"type": "context",
+		"stem": "工事は予定どおり（　　）に進んでいる。",
+		"choices": [
+			"正直",
+			"順調",
+			"単純",
+			"平気"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "順調: going smoothly, without problems, which matches 予定どおり. 単純 (simple), 平気 (unbothered) and 正直 (honest) do not describe how work progresses.",
+			"ja": "予定どおりに問題なく進んでいる様子は「順調」である。「単純」はしくみが簡単なこと、「平気」は気にしないこと、「正直」はうそをつかないことで、工事の進み方を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "順調",
+				"reading": "じゅんちょう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0153",
+		"section": "vocab",
+		"type": "context",
+		"stem": "みんなの前で転んでしまって、とても（　　）。",
+		"choices": [
+			"懐かしかった",
+			"恥ずかしかった",
+			"うるさかった",
+			"寂しかった"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "恥ずかしい: embarrassed, the natural feeling after falling over in front of everyone. 寂しい (lonely) and 懐かしい (nostalgic) do not follow from falling, and うるさい (noisy) describes sounds, not one's own feeling.",
+			"ja": "人の前で転んで、見られて顔が赤くなるような気持ちは「恥ずかしい」である。「寂しい」は一人でいて悲しい気持ち、「懐かしい」は昔を思い出す気持ちで、転んだこととつながらない。「うるさい」は音が大きくていやなことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "恥ずかしい",
+				"reading": "はずかしい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0154",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼のピアノの演奏は（　　）で、会場の全員が拍手した。",
+		"choices": [
+			"見事",
+			"勝手",
+			"面倒",
+			"平気"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "見事: splendid, admirable, which is why everyone clapped. 勝手 (selfish), 平気 (unbothered) and 面倒 (troublesome) do not praise a performance.",
+			"ja": "全員が拍手するほどすばらしい演奏なので「見事」が合う。「勝手」は自分の好きなようにすること、「平気」は気にしないこと、「面倒」は手間がかかっていやなことで、演奏をほめることばではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "見事",
+				"reading": "みごと"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0155",
+		"section": "vocab",
+		"type": "context",
+		"stem": "私は人前で話すのが（　　）で、発表の前はいつも緊張する。",
+		"choices": [
+			"平気",
+			"得意",
+			"上手",
+			"苦手"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "苦手: not good at something and disliking it, which is why the speaker always gets nervous. 得意 and 上手 (good at) and 平気 (not bothered) contradict being nervous before every presentation.",
+			"ja": "人前で話すのが好きではなく、うまくできないので緊張すると考えて「苦手」が合う。「得意」「上手」はうまくできること、「平気」は気にしないことで、いつも緊張するという後の文と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "苦手",
+				"reading": "にがて"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0156",
+		"section": "vocab",
+		"type": "context",
+		"stem": "新しい洗濯機は使い方が簡単で、家事がずいぶん（　　）になった。",
+		"choices": [
+			"急",
+			"楽",
+			"確か",
+			"得"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "楽: easy, taking little effort, here housework with a new washing machine. 得 is a gain or profit, 急 is sudden or urgent, and 確か is certain; none of them says the work became less tiring.",
+			"ja": "使い方が簡単な洗濯機で家の仕事が大変ではなくなったので「楽」が合う。「得」はもうけること、「急」は突然だったり急いだりすること、「確か」はまちがいないことで、家事が大変でなくなったことを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "楽",
+				"reading": "らく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0157",
+		"section": "vocab",
+		"type": "context",
+		"stem": "人の部屋に（　　）に入らないでください。",
+		"choices": [
+			"勝手",
+			"丁寧",
+			"正直",
+			"単純"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "勝手に: without asking, as one pleases, natural in a request not to enter someone's room. 丁寧に (carefully, politely), 正直に (honestly) and 単純に (simply) would not be things to forbid.",
+			"ja": "人に聞かずに自分の好きなように部屋に入ることを「勝手に入る」という。「丁寧に」はきちんと、「正直に」はうそをつかずに、「単純に」は簡単にという意味で、「入らないでください」と注意することではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "勝手",
+				"reading": "かって"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0158",
+		"section": "vocab",
+		"type": "context",
+		"stem": "電車に乗り遅れないように、駅まで（　　）に走った。",
+		"choices": [
+			"必死",
+			"平気",
+			"単純",
+			"丁寧"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "必死に: desperately, with all one's strength, natural when running so as not to miss a train. 平気に is not used this way, 丁寧に (carefully, politely) does not fit hurrying, and 単純に (simply) does not describe how one runs.",
+			"ja": "電車に乗り遅れないように、全部の力を出して走ったので「必死」が合う。「平気」は気にしないこと、「丁寧」はきちんとすること、「単純」は簡単なことで、急いで走る様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "必死",
+				"reading": "ひっし"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0159",
+		"section": "vocab",
+		"type": "context",
+		"stem": "生ごみを三日も出し忘れて、台所が（　　）なってしまった。",
+		"choices": [
+			"狭く",
+			"濃く",
+			"苦く",
+			"臭く"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "臭い: smelly, the result of kitchen waste left for three days. 苦い is a bitter taste, 狭い is small in space, and 濃い is strong (taste, colour); none of them is caused by old rubbish.",
+			"ja": "生ごみを長く置いておくと、いやなにおいがするので「臭い」が合う。「苦い」は味、「狭い」は広さ、「濃い」は味や色の強さを言うことばで、ごみを出し忘れた結果にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "臭い",
+				"reading": "くさい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0160",
+		"section": "vocab",
+		"type": "context",
+		"stem": "母を亡くしたとき、私はまだ五歳で（　　）、何もわからなかった。",
+		"choices": [
+			"弱く",
+			"幼く",
+			"細く",
+			"浅く"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "幼い: very young, like a small child, which is why the speaker understood nothing at five. 浅い (shallow), 細い (thin) and 弱い (weak) do not explain why a five-year-old could not understand.",
+			"ja": "五歳でまだ小さな子どもだったので、何もわからなかったと考えて「幼い」が合う。「浅い」は深くないこと、「細い」は太くないこと、「弱い」は力がないことで、小さくて何もわからなかったことを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "幼い",
+				"reading": "おさない"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0161",
+		"section": "vocab",
+		"type": "context",
+		"stem": "楽しみにしていたコンサートが中止になって、（　　）した。",
+		"choices": [
+			"ほっと",
+			"うっかり",
+			"がっかり",
+			"すっきり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "がっかりする: to be disappointed, natural when a concert one looked forward to is cancelled. ほっと (relieved) and すっきり (refreshed) are the opposite feelings, and うっかり (carelessly) describes a mistake, not a feeling.",
+			"ja": "楽しみにしていたことがなくなったので、気持ちが沈む「がっかり」が合う。「ほっと」は安心すること、「すっきり」は気持ちがよくなることで反対の気持ちになる。「うっかり」は注意が足りずにまちがえることで、気持ちを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "がっかり",
+				"reading": "がっかり"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0162",
+		"section": "vocab",
+		"type": "context",
+		"stem": "大学時代に仲間と旅行したことは、いい（　　）になっている。",
+		"choices": [
+			"記憶",
+			"意見",
+			"記録",
+			"思い出"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "思い出: a happy memory of a past experience, and いい思い出になる is a set phrase. 記憶 is one's memory as an ability or what one remembers, and いい記憶になる is not said; 記録 is a written record, and 意見 an opinion.",
+			"ja": "昔の楽しかったことを後で思いうかべるものを「思い出」といい、「いい思い出になる」とよく言う。「記憶」は覚えていることやその力で、「いい記憶になる」とは言わない。「記録」は書いて残したもの、「意見」は考えである。"
+		},
+		"tests": {
+			"word": {
+				"form": "思い出",
+				"reading": "おもいで"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0163",
+		"section": "vocab",
+		"type": "context",
+		"stem": "今日学校であった（　　）を、夕食のときに家族に話した。",
+		"choices": [
+			"用事",
+			"仕事",
+			"出来事",
+			"返事"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "出来事: something that happened, natural for what one tells the family about one's day. 用事 is an errand one has to do, 仕事 is work, and 返事 is an answer; none of them is \"what happened at school today\".",
+			"ja": "学校で起こったことを家族に話すので「出来事」が合う。「用事」はしなければならないこと、「仕事」は働くこと、「返事」は質問や手紙に答えることで、「学校であった」とつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "出来事",
+				"reading": "できごと"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0164",
+		"section": "vocab",
+		"type": "context",
+		"stem": "事故のショックで、その日の（　　）がまったくない。",
+		"choices": [
+			"記録",
+			"予定",
+			"感想",
+			"記憶"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "記憶: memory, what one remembers; shock from an accident can wipe it out. 記録 (a written record) is not lost through shock, 予定 is a plan, and 感想 is one's impressions; none of them is erased by a shock.",
+			"ja": "事故のショックでその日のことを覚えていないので「記憶」が合う。「記録」は書いて残したもので、ショックでなくなるものではない。「予定」はこれからすること、「感想」は思ったことで、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "記憶",
+				"reading": "きおく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0165",
+		"section": "vocab",
+		"type": "context",
+		"stem": "好きな人に（　　）を出して、自分の気持ちを伝えた。",
+		"choices": [
+			"人気",
+			"勇気",
+			"自信",
+			"興味"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "勇気を出す: to pluck up courage, natural before telling someone you like them. 自信 (confidence) is \"持つ\" rather than \"出す\", 興味 (interest) and 人気 (popularity) do not go with 出して here.",
+			"ja": "好きな人に気持ちを伝えるのはこわいことなので、こわさに負けない「勇気」を出したと考える。「自信」は「持つ」と言い、「出す」とはふつう言わない。「興味」は関心、「人気」は多くの人に好かれることで、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "勇気",
+				"reading": "ゆうき"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0166",
+		"section": "vocab",
+		"type": "context",
+		"stem": "来年は、（　　）していた会社に入れることになった。",
+		"choices": [
+			"希望",
+			"予想",
+			"想像",
+			"心配"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "希望する: to wish for, here the company one hoped to join. 予想 is predicting, 想像 is imagining, and 心配 is worrying; none of them is wanting to join a company.",
+			"ja": "自分が入りたいと願っていた会社に入れるので「希望」が合う。「予想」は前もってこうなるだろうと考えること、「想像」は頭の中で思いうかべること、「心配」は気にして不安になることで、入りたいという気持ちを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "希望",
+				"reading": "きぼう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0167",
+		"section": "vocab",
+		"type": "context",
+		"stem": "約束の時間に遅れたので、友だちに「ごめんね」と（　　）。",
+		"choices": [
+			"祈った",
+			"断った",
+			"許した",
+			"謝った"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "謝る: to apologise, natural after being late and saying ごめんね. 断る (to refuse) and 許す (to forgive) are not what the late person does, and 祈る (to pray) does not go with ごめんね.",
+			"ja": "約束に遅れて「ごめんね」と言うのは、悪かったと伝える「謝る」である。「断る」は頼みを受けないこと、「許す」は相手の悪いことを責めないことで遅れた人がすることではなく、「祈る」は神などに願うことである。"
+		},
+		"tests": {
+			"word": {
+				"form": "謝る",
+				"reading": "あやまる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0168",
+		"section": "vocab",
+		"type": "context",
+		"stem": "夜遅くに大きな声で（　　）と、隣の人に怒られますよ。",
+		"choices": [
+			"休む",
+			"黙る",
+			"騒ぐ",
+			"眠る"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "騒ぐ: to make a noise, to be rowdy, which goes with 大きな声で and annoys the neighbours late at night. 黙る (to stay silent), 眠る (to sleep) and 休む (to rest) are quiet and would not make anyone angry.",
+			"ja": "夜遅くに大きな声を出してうるさくするのは「騒ぐ」で、隣の人に怒られる理由になる。「黙る」は何も言わないこと、「眠る」は寝ること、「休む」は体を休めることで、どれも静かなので怒られる理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "騒ぐ",
+				"reading": "さわぐ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0169",
+		"section": "vocab",
+		"type": "context",
+		"stem": "昨日から熱があって、（　　）がよくない。",
+		"choices": [
+			"体重",
+			"身長",
+			"体育",
+			"体調"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "体調: one's physical condition, natural when one has a fever. 体重 (body weight) and 身長 (height) are not good or bad because of a fever, and 体育 is physical education at school.",
+			"ja": "熱があって体の具合が悪いので「体調」が合う。「体重」は体の重さ、「身長」は背の高さで、熱があってもよい悪いとは言わない。「体育」は学校の科目である。"
+		},
+		"tests": {
+			"word": {
+				"form": "体調",
+				"reading": "たいちょう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0170",
+		"section": "vocab",
+		"type": "context",
+		"stem": "暑い中を一時間歩いたので、（　　）でシャツがぬれてしまった。",
+		"choices": [
+			"熱",
+			"汗",
+			"息",
+			"涙"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "汗: sweat, which soaks a shirt after walking for an hour in the heat. 涙 (tears) do not come from walking, 息 (breath) does not wet a shirt, and 熱 (a fever) does not either.",
+			"ja": "暑い中を歩くと体から水が出てシャツがぬれるので「汗」が合う。「涙」は悲しいときなどに目から出るもの、「息」は口や鼻から出す空気、「熱」は病気で体が熱くなることで、シャツはぬれない。"
+		},
+		"tests": {
+			"word": {
+				"form": "汗",
+				"reading": "あせ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0171",
+		"section": "vocab",
+		"type": "context",
+		"stem": "水の中で、どのくらい長く（　　）を止めていられますか。",
+		"choices": [
+			"息",
+			"胸",
+			"汗",
+			"涙"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "息を止める: to hold one's breath, natural under water. 汗 (sweat) and 涙 (tears) cannot be stopped at will, and 胸 (the chest) is a part of the body, not something one holds.",
+			"ja": "水の中では空気を吸えないので、「息を止める」が合う。「汗」や「涙」は自分で止めたり出したりできないもので、「胸」は体の部分なので「止める」と言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "息",
+				"reading": "いき"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0172",
+		"section": "vocab",
+		"type": "context",
+		"stem": "だれかがドアを（　　）音がしたので、開けてみた。",
+		"choices": [
+			"踏む",
+			"たたく",
+			"掘る",
+			"拾う"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "たたく (叩く): to knock on or hit something, here someone knocking at the door. 掘る is digging, 踏む is stepping on something, and 拾う is picking something up; none of them is done to a door.",
+			"ja": "ドアを手で打って音を出すのは「たたく」で、その音を聞いて開けた。「掘る」は土に穴をあけること、「踏む」は足で上からおさえること、「拾う」は落ちている物を取ることで、ドアにすることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "叩く",
+				"reading": "たたく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0173",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼女は何も言わずに、窓の外をじっと（　　）いた。",
+		"choices": [
+			"見つけて",
+			"見せて",
+			"見つめて",
+			"見直して"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "見つめる: to gaze steadily at something, which goes with じっと. 見つける is finding something, 見せる is showing something to someone, and 見直す is looking again to check; none of them goes with じっと and 窓の外を like this.",
+			"ja": "動かずに長い間一つの所を見ることを「見つめる」といい、「じっと」とよく合う。「見つける」は探していた物を発見すること、「見せる」は人に見えるようにすること、「見直す」はもう一度よく見ることで、文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "見つめる",
+				"reading": "みつめる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0174",
+		"section": "vocab",
+		"type": "context",
+		"stem": "山の上から、遠くの海や町をゆっくり（　　）。",
+		"choices": [
+			"見つけた",
+			"見かけた",
+			"見送った",
+			"眺めた"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "眺める: to look out over a wide view, which goes with 遠くの海や町 and ゆっくり. 見つける (to find) and 見かける (to happen to see) are not done ゆっくり, and 見送る is seeing someone off.",
+			"ja": "高い所から遠くまで広く見ることは「眺める」で、「ゆっくり」ともよく合う。「見つける」は探していた物を発見すること、「見かける」はたまたま見ること、「見送る」は出かける人を送ることで、遠くの海や町を見る様子に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "眺める",
+				"reading": "ながめる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0175",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼女は（　　）のが好きで、一度話し始めると止まらない。",
+		"choices": [
+			"祈る",
+			"黙る",
+			"しゃべる",
+			"叫ぶ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "しゃべる (喋る): to chat, to talk a lot, which fits \"once she starts talking she can't stop\". 黙る (to stay silent) is the opposite, 叫ぶ is shouting, and 祈る is praying; none of them is what one likes doing when one talks on and on.",
+			"ja": "話し始めると止まらない人なので、たくさん話すことを表す「しゃべる」が合う。「黙る」は何も言わないことで反対の意味になる。「叫ぶ」は大きな声を出すこと、「祈る」は神などに願うことで、話が止まらないこととつながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "喋る",
+				"reading": "しゃべる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0176",
+		"section": "vocab",
+		"type": "context",
+		"stem": "弟は（　　）で、自分の思いどおりにならないとすぐに怒る。",
+		"choices": [
+			"わがまま",
+			"正直",
+			"丁寧",
+			"素直"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "わがまま: selfish, always wanting one's own way, which matches getting angry when things do not go as one wants. 素直 (obedient, frank), 正直 (honest) and 丁寧 (polite) are good qualities that do not lead to such anger.",
+			"ja": "自分の思いどおりにしたがって、そうならないと怒る人を「わがまま」という。「素直」「正直」「丁寧」はよい性格や態度を表すことばで、すぐ怒る理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "わがまま",
+				"reading": "わがまま"
+			}
+		}
 	}
 ]

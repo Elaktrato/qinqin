@@ -73,6 +73,34 @@ describe('tutorFacts', () => {
 		]);
 	});
 
+	it('names the place a paragraph-order question asks for', () => {
+		const order: ExamRecord = {
+			...r,
+			scoring: 'hsk',
+			level: 'hsk5',
+			answers: { 'o1-1': 0 },
+			items: [
+				{
+					id: 'o1',
+					section: 'reading',
+					type: 'paragraph-order',
+					texts: [],
+					bank: ['乙', '甲', '丙'],
+					questions: ['o1-1', 'o1-2', 'o1-3'].map((id, i) => ({
+						id,
+						stem: '',
+						choices: ['乙', '甲', '丙'],
+						answer: [1, 0, 2][i],
+						explanation: { en: '' }
+					}))
+				}
+			]
+		};
+		expect(tutorFacts(order, (ref) => ref)[1]).toBe(
+			'Missed (paragraph-order): which part of a text comes in place 1 — chose "乙", right "甲".'
+		);
+	});
+
 	it(`sends at most ${MAX_TUTOR_MISSED} missed questions`, () => {
 		const many: ExamRecord = {
 			...r,

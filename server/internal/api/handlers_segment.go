@@ -224,7 +224,8 @@ func (s *server) correctReadings(ctx context.Context, matches []segment.Match) e
 const MaxSegmentsInFlight = 6
 
 // allowLookup spends one token of the client address's "lookup" bucket
-// (GET /api/lookup and /api/segment/at) or answers 429 rate_limited.
+// (GET /api/lookup and /api/segment/at) or answers 429 rate_limited. Search's
+// form step spends from the same bucket without answering 429 (withFormHits).
 func (s *server) allowLookup(w http.ResponseWriter, r *http.Request) bool {
 	if ok, retry := s.authLimiter("lookup").Allow(clientKeyString(s.clientIP(r))); !ok {
 		writeRateLimitedAs(w, retry, "lookups")

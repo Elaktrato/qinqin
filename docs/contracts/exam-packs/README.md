@@ -54,6 +54,8 @@ The HSK types (sections `reading` and `writing`):
 | `short-text` | `reading` | a text with questions | as above |
 | `medium-text` | `reading` | a text with questions | as above |
 | `passage-sentences` | `reading` | a text and a bank with questions | none needed: the text numbers its blanks `[1]` … `[n]`; the bank holds the sentences (or parts) that fill them |
+| `cloze` | `reading` | a text with questions | as `text-grammar`: the text marks its blanks `[1]`, `[2]`, …, each question offers the words for its blank; stems may be empty |
+| `paragraph-order` | `reading` | a bank with questions | none needed: the bank holds the parts of a text out of order; question 1 asks which part comes first, question 2 which comes second, … |
 | `write-character` | `writing` | one question | the sentence with one gap holding the pinyin of the character to write, `（yě）` |
 
 A gap is `（` and `）` with only spaces (ASCII or U+3000) between them. An underline is two underscores on each side
@@ -103,15 +105,15 @@ A text item (`label` only when the passage holds several texts, each with its ow
   add to a deck and the lesson to repeat.
 - `sentence-order` only: `order` lists the four choice indexes in their right order, each once, and `answer` is the
   choice that goes in the `★` blank, `order[i]` where blank `i` is the starred one.
-- `text-grammar`: the blanks `[1]` … `[n]` are numbered from 1 in order across the texts, one question per blank,
-  in that order.
+- `text-grammar` and `cloze`: the blanks `[1]` … `[n]` are numbered from 1 in order across the texts, one question
+  per blank, in that order.
 - A single question has no `passage` or `questions`; a text item has none of the single-question fields (`stem`,
   `choices`, `answer`, `order`, `explanation`, `tests`) at its top. Its questions have the single-question fields
   without `section` and `type`. A text item has 1 to 10 questions and 1 to 4 texts (`compare-texts` at least 2).
-- A bank item (`match-reply`, `word-bank`) has a `bank` of 3 to 7 distinct options and 1 to 10 questions, no more
-  than the bank's options, and nothing else of a text item (no `passage`). Its questions have no `choices`: `answer` is
-  the index of a bank option, and no two questions of the item share one, as on the paper (each option used once at
-  most, the rest are distractors).
+- A bank item (`match-reply`, `word-bank`, `paragraph-order`) has a `bank` of 3 to 7 distinct options and 1 to 10
+  questions, no more than the bank's options, and nothing else of a text item (no `passage`). Its questions have no
+  `choices`: `answer` is the index of a bank option, and no two questions of the item share one, as on the paper (each
+  option used once at most, the rest are distractors).
 
   ```json
   {"id": "hsk3-word-bank-0001", "section": "reading", "type": "word-bank",
@@ -130,6 +132,21 @@ A text item (`label` only when the passage holds several texts, each with its ow
    "bank": ["一个小时就能到山顶", "站在山顶能看到整个城市", "我们会在山下的小饭馆吃饭"],
    "questions": [{"id": "hsk4-passage-sentences-0001-1", "answer": 0, "explanation": {"en": "…"}},
                  {"id": "hsk4-passage-sentences-0001-2", "answer": 1, "explanation": {"en": "…"}}]}
+  ```
+
+- A `paragraph-order` item is a bank item whose bank holds the parts of one text out of order and whose questions,
+  one per bank option, take the places 1, 2, … in turn: question `i`'s `answer` is the part that comes `i`th. Every
+  part is used once, so there is no distractor; the bank is not already in the right order (some answer differs from
+  its question's place); a question's `stem` may be empty or left out.
+
+  ```json
+  {"id": "hsk5-paragraph-order-0001", "section": "reading", "type": "paragraph-order",
+   "bank": ["第二天一早，他又去了那家书店，可是那本书已经被人买走了。", "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+            "从那以后，他遇到喜欢的东西，总是当时就决定。", "当时他觉得有点儿贵，想回家考虑考虑再说。"],
+   "questions": [{"id": "hsk5-paragraph-order-0001-1", "answer": 1, "explanation": {"en": "…"}},
+                 {"id": "hsk5-paragraph-order-0001-2", "answer": 3, "explanation": {"en": "…"}},
+                 {"id": "hsk5-paragraph-order-0001-3", "answer": 0, "explanation": {"en": "…"}},
+                 {"id": "hsk5-paragraph-order-0001-4", "answer": 2, "explanation": {"en": "…"}}]}
   ```
 
 - A `write-character` question has no `choices` or `answer` but `accept`: 1 to 4 accepted answers (the character,
@@ -279,7 +296,8 @@ track" at the same mark. At every level an exam with no questions in one of the 
 its plan, and stays out of score comparisons. An unknown level is scored as N1. A report says these are estimates.
 
 `hsk` scoring: as on the new HSK, each section taken (reading, writing) is right ÷ questions × 100, rounded, and the
-exam passes at 60% of the sections' total (the real HSK 1–4 pass at 60% of the whole paper, listening included). A
+exam passes at 60% of the sections' total (the real HSK 1–4 pass at 60% of the whole paper, listening included;
+the new HSK 5 and 6 publish no pass mark, so they use the same 60%). A
 part alone is out of 100 and on track at 60. Listening and the free writing tasks are not part of practice exams, so
 the score is an estimate.
 
@@ -287,7 +305,7 @@ the score is an estimate.
 
 With an AI key the report can ask for a note on what to work on next. The client sends English facts, at most 60 of
 at most 400 characters: first the scores, then one line per missed question (at most 50) with its type, its stem (or
-"blank n of a text"), the choice made (or the text written), the right one, and the word or grammar lesson it tests. The server answers
+"blank n of a text", for `paragraph-order` "which part of a text comes in place n"), the choice made (or the text written), the right one, and the word or grammar lesson it tests. The server answers
 422 `empty` without facts and 413 `too_long` past either cap. The note, at most 2,000 characters in the explanation
 language, is kept by the client as an `exam.note` event: `{exam: "<exam event id>", text, words, grammar, provider,
 model}` (`words` and `grammar` as the missed questions name them). A report shows the latest note of its exam.
