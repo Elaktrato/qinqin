@@ -4,6 +4,6 @@ Estimated A1–B2 word levels for Malay, not an official list: no official CEFR 
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: qinqin contributors (the level placements, https://github.com/Elaktrato/qinqin); the order within each level from the ms-frequency pack (FrequencyWords by Hermit Dave (https://github.com/hermitdave/FrequencyWords), from the OpenSubtitles 2018 corpus (opus.nlpl.eu); forms grouped by the ms-forms index)
-- Input: ms-frequency kaikki-2026-12-23+qinqin@1da8b41d2, the dictionary packs enwiktionary-ms-en and ms-en-ai, server/tools/malaypacks/levels-placements.tsv
+- Input: ms-frequency kaikki-2026-12-23+qinqin@a2b561efd, the dictionary packs enwiktionary-ms-en and ms-en-ai, server/tools/malaypacks/levels-placements.tsv
 - 5839 words in four levels (≈ A1 524, ≈ A2 1174, ≈ B1 1756, ≈ B2 2385); 0 not in ms-frequency (listed last)
 - Built by server/tools/malaypacks (docs/wiki/Data-and-licences.md).

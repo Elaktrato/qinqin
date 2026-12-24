@@ -48,7 +48,18 @@ describe('GradedPanel (#231)', () => {
 		expect(first.textContent).toContain(ZH[0].levelName);
 		expect(first.textContent).toContain(`${ZH[0].length} characters`);
 		expect(first.textContent).toContain('Reviewed by agents');
+		expect(first.textContent).not.toContain('chapter');
 		expect(within(first).getByRole('button', { name: 'Read' })).toBeTruthy();
+	});
+
+	it('says how many chapters a story has', async () => {
+		vi.mocked(gradedCatalogue).mockResolvedValue([...ZH, { ...ZH[0], id: 'zh-hsk2-story', chapters: 5 }]);
+		open();
+		const list = await screen.findByTestId('graded-texts');
+		const items = within(list)
+			.getAllByRole('listitem')
+			.filter((li) => li.parentElement === list);
+		expect(items.at(-1)!.textContent).toContain('5 chapters');
 	});
 
 	it('filters by level', async () => {
@@ -89,13 +100,21 @@ describe('GradedPanel (#231)', () => {
 
 	it('reads a text, and offers Open for one in the library', async () => {
 		const onread = vi.fn();
-		const book = { id: 7 } as Book;
+		const book = { id: 7, position: '', chapterCount: 1 } as Book;
 		open({ onread, books: { [ZH[1].id]: book } });
 		const list = await screen.findByTestId('graded-texts');
 		await fireEvent.click(within(list).getAllByRole('button', { name: 'Read' })[0]);
 		expect(onread).toHaveBeenCalledWith(ZH[0]);
 		const link = within(list).getByRole('link', { name: 'Open it' }) as HTMLAnchorElement;
 		expect(link.getAttribute('href')).toBe('/reader/book/7/0');
+	});
+
+	it('opens a story in the library at the chapter it is at', async () => {
+		const book = { id: 8, position: '2:4', chapterCount: 5 } as Book;
+		open({ books: { [ZH[1].id]: book } });
+		const list = await screen.findByTestId('graded-texts');
+		const link = within(list).getByRole('link', { name: 'Open it' }) as HTMLAnchorElement;
+		expect(link.getAttribute('href')).toBe('/reader/book/8/2');
 	});
 
 	it('disables Read while a text is added and says which', async () => {

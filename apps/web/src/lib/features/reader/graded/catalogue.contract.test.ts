@@ -12,6 +12,7 @@ describe('graded catalogue (contract)', () => {
 		for (const t of texts) {
 			expect(Object.keys(t).sort()).toEqual(
 				[
+					'chapters',
 					'glosses',
 					'humanReviewed',
 					'id',
@@ -29,6 +30,7 @@ describe('graded catalogue (contract)', () => {
 			expect(t.id.startsWith(`${t.language}-`)).toBe(true);
 			expect(t.level).toBeGreaterThanOrEqual(0);
 			expect(t.level).toBeLessThan(t.levels);
+			expect(t.chapters).toBeGreaterThanOrEqual(1);
 			expect(Object.keys(KIND_KEYS)).toContain(t.kind);
 			for (const g of t.glosses) expect(Object.keys(g).sort()).toEqual(['meaning', 'reading', 'word']);
 		}

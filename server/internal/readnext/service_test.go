@@ -113,17 +113,22 @@ func known(s string) readnext.Known {
 	return k
 }
 
-// TestGradedReaders: every graded reader of the workspace language is a candidate with its figures; its names are
-// left out; a text of another language is not.
+// TestGradedReaders: every graded reader of the workspace language is a candidate with its figures (a story's: all
+// its chapters); its names are left out; a text of another language is not.
 func TestGradedReaders(t *testing.T) {
 	w := newWorld(t)
+	w.gradedF[0].Texts = append(w.gradedF[0].Texts, graded.Text{ID: "zh-hsk2-cats", Level: 1, Kind: graded.KindStory, Title: "两只猫",
+		Chapters: []graded.Chapter{{Title: "一", Paragraphs: []string{"我爱猫。"}}, {Title: "二", Paragraphs: []string{"猫爱我。"}}}})
 	ans, err := w.service("dev").Suggest(context.Background(), w.a, w.wa, known("爱猫"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	got := byKey(ans)
-	if len(got) != 2 || ans.Pending != 0 || ans.RetryAfter != 0 {
+	if len(got) != 3 || ans.Pending != 0 || ans.RetryAfter != 0 {
 		t.Fatalf("answer %+v", ans)
+	}
+	if cats := got["graded:zh-hsk2-cats"]; cats.Tokens != 6 || cats.Known != 4 || cats.NewWords != 1 {
+		t.Fatalf("story %+v (both chapters counted)", cats.Figures)
 	}
 	cat := got["graded:zh-hsk1-cat"]
 	if cat.Kind != readnext.KindGraded || cat.Title != "猫" || cat.Graded == nil || cat.Graded.LevelName != "HSK 1" || cat.Graded.BookID != nil {
@@ -135,6 +140,21 @@ func TestGradedReaders(t *testing.T) {
 	tea := got["graded:zh-hsk2-tea"]
 	if tea.Tokens != 3 || tea.Known != 0 || tea.NewWords != 3 || tea.Graded.Level != 1 {
 		t.Fatalf("tea %+v", tea)
+	}
+
+	// A story whose book is at chapter 2 is counted from there on and opens there.
+	ctx := context.Background()
+	book := w.addBook(t, w.a, w.wa, graded.SourceID, "zh-hsk2-cats", []string{"我爱猫。"}, []string{"猫爱我。"})
+	if err := w.books.SetPosition(ctx, w.a, book.ID, "1:0"); err != nil {
+		t.Fatal(err)
+	}
+	ans, err = w.service("dev").Suggest(ctx, w.a, w.wa, known("爱猫"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cats := byKey(ans)["graded:zh-hsk2-cats"]
+	if cats.Graded == nil || cats.Graded.BookID == nil || *cats.Graded.BookID != book.ID || cats.Graded.Chapter != 1 || cats.Tokens != 3 {
+		t.Fatalf("story in the library %+v %+v", cats.Graded, cats.Figures)
 	}
 }
 

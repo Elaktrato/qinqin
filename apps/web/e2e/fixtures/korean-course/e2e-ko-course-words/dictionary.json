@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {"written": "사람", "kind": "word", "pos": ["noun"], "readings": [{"type": "pron", "value": "사람"}], "glosses": ["person"]},
+    {"written": "이름", "kind": "word", "pos": ["noun"], "readings": [{"type": "pron", "value": "이름"}], "glosses": ["name"]},
+    {"written": "친구", "kind": "word", "pos": ["noun"], "readings": [{"type": "pron", "value": "친구"}], "glosses": ["friend"]},
+    {"written": "선생님", "kind": "word", "pos": ["noun"], "readings": [{"type": "pron", "value": "선생님"}], "glosses": ["teacher"]},
+    {"written": "저", "kind": "word", "pos": ["pronoun"], "readings": [{"type": "pron", "value": "저"}], "glosses": ["I (humble)"]},
+    {"written": "네", "kind": "word", "pos": ["interjection"], "readings": [{"type": "pron", "value": "네"}], "glosses": ["yes"]},
+    {"written": "아니요", "kind": "word", "pos": ["interjection"], "readings": [{"type": "pron", "value": "아니요"}], "glosses": ["no"]}
+  ]
+}

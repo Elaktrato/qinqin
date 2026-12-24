@@ -101,6 +101,10 @@ export const PROJECT_PACKS = [
 	'zh-course',
 	'ja-course',
 	'ja-keigo',
+	'ja-travel',
+	'zh-travel',
+	'es-travel',
+	'de-travel',
 	'ja-exam-n1',
 	'ja-exam-n2',
 	'ja-exam-n3',
@@ -530,7 +534,8 @@ export const SPANISH_PACKS = {
 	'es-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'es-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
 	'es-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'es-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
+	'es-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'es-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
 };
 
 /** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */

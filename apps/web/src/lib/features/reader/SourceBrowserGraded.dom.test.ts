@@ -54,7 +54,13 @@ describe('the Graded readers tab (#231)', () => {
 	});
 
 	it('Read adds the text to the workspace library and opens it', async () => {
-		vi.mocked(importFromSource).mockResolvedValue({ id: 42, source: 'graded', sourceId: ZH[0].id } as Book);
+		vi.mocked(importFromSource).mockResolvedValue({
+			id: 42,
+			source: 'graded',
+			sourceId: ZH[0].id,
+			position: '',
+			chapterCount: 1
+		} as Book);
 		render(SourceBrowser, { context: ctx.context });
 		const list = await screen.findByTestId('graded-texts');
 		await fireEvent.click(within(list).getAllByRole('button', { name: 'Read' })[0]);
@@ -66,13 +72,17 @@ describe('the Graded readers tab (#231)', () => {
 		vi.mocked(importFromSource).mockRejectedValue(new ApiError(409, 'Already there.'));
 		render(SourceBrowser, { context: ctx.context });
 		const list = await screen.findByTestId('graded-texts');
-		vi.mocked(listBooks).mockResolvedValue([{ id: 9, source: 'graded', sourceId: ZH[0].id } as Book]);
+		vi.mocked(listBooks).mockResolvedValue([
+			{ id: 9, source: 'graded', sourceId: ZH[0].id, position: '', chapterCount: 1 } as Book
+		]);
 		await fireEvent.click(within(list).getAllByRole('button', { name: 'Read' })[0]);
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/reader/book/9/0'));
 	});
 
 	it('shows Open for a text the library has', async () => {
-		vi.mocked(listBooks).mockResolvedValue([{ id: 5, source: 'graded', sourceId: ZH[0].id } as Book]);
+		vi.mocked(listBooks).mockResolvedValue([
+			{ id: 5, source: 'graded', sourceId: ZH[0].id, position: '', chapterCount: 1 } as Book
+		]);
 		render(SourceBrowser, { context: ctx.context });
 		const list = await screen.findByTestId('graded-texts');
 		await waitFor(() =>
