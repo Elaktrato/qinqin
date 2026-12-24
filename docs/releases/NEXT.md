@@ -15,8 +15,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
-- **English as a study language (first step).** An English workspace now reads words whole, shows IPA with the
-  answer (Show IPA on cards), finds café when you type cafe, has an EN badge and prefers a British voice. British
+- **English as a study language (first step).** An English workspace now has an EN badge and prefers a British voice,
+  and is ready to read words whole, show IPA with the answer and find café when you type cafe once English
+  dictionaries are installed. British
   English is taught; American spellings and pronunciations will be shown with a US label. The dictionaries, levels,
   grammar and course follow.
 - **Starter words for German.** A German workspace gets the Starter set: 161 everyday words with pictures (die
