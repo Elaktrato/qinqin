@@ -63,6 +63,8 @@
 //   p. the Spanish packs (#207, SPANISH_PACKS): rule l for "language": "es" (docs/sources.md, "Spanish (#207)").
 //   q. the Lithuanian packs (#206, LITHUANIAN_PACKS): rule l for "language": "lt" (docs/sources.md, "Lithuanian
 //      (#206)").
+//   s. the English packs (ENGLISH_PACKS): rule l for "language": "en" (docs/sources.md, "English"); an English pack
+//      with English definitions states no "glossLanguage", as every English meaning pack.
 //   r. a pack built from another bundled pack (DERIVED_PACKS: zh-sentences-tatoeba-chars) carries its source's
 //      version (derivedProblems).
 //
@@ -633,6 +635,21 @@ export const LITHUANIAN_PACKS = {
 	'lt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
+// ---- Rule s: the English packs (English plan) ----
+
+/**
+ * The English packs server/tools/englishpacks builds (docs/superpowers/plans/2026-12-24-english-plan.md; docs/sources.md,
+ * "English"), with the kinds, meaning languages and licences of rule l. enwiktionary-en-en holds English definitions,
+ * so its meaning language is English like every other English meaning pack's.
+ */
+export const ENGLISH_PACKS = {
+	'en-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'en-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-en-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-en-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-en-hr': { kind: 'meanings', gloss: 'hr', licence: 'CC BY-SA 4.0' }
+};
+
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p and q). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
@@ -652,7 +669,8 @@ const ONE_PAIR_LANGUAGES = [
 		table: LITHUANIAN_PACKS,
 		tableName: 'LITHUANIAN_PACKS',
 		section: 'Lithuanian (#206)'
-	}
+	},
+	{ lang: 'en', name: 'English', table: ENGLISH_PACKS, tableName: 'ENGLISH_PACKS', section: 'English' }
 ];
 
 /**
@@ -1001,7 +1019,8 @@ export function checkSources(root) {
 		...Object.keys(MALAY_PACKS),
 		...Object.keys(KOREAN_PACKS),
 		...Object.keys(SPANISH_PACKS),
-		...Object.keys(LITHUANIAN_PACKS)
+		...Object.keys(LITHUANIAN_PACKS),
+		...Object.keys(ENGLISH_PACKS)
 	]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 

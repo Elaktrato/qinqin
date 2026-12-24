@@ -1,0 +1,10 @@
+{
+  "note": "FrequencyWords' English list (OpenSubtitles 2018) whose most frequent forms keep their words in en-words (English plan E2), and later the base of en-frequency. Downloaded from raw.githubusercontent.com at this commit (the one the Portuguese and Spanish lists are pinned at); the english-packs workflow checks its SHA-256 before it builds. Read on 2026-12-24 from github.com: README.md says \"MIT License for code. CC-by-sa-4.0 for content.\"; the list is content.",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "content/2018/en/en_full.txt",
+  "bytes": 19977552,
+  "sha256": "7fea67ab954e2c01df6c608c9826e594cf36f8823b3243554f88245fb75dc506",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-24"
+}

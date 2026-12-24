@@ -1,0 +1,14 @@
+you 100
+go 90
+went 80
+house 70
+color 60
+curb 50
+kerb 49
+realize 48
+realise 47
+tire 46
+tyre 45
+anesthetize 44
+anaesthetize 43
+anaesthetise 42

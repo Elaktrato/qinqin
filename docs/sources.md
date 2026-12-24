@@ -1840,6 +1840,34 @@ kept)
 | `es-travel` | a specialised travel course beside `es-course` (bundled: `plugins/data/es-travel`, `REVIEW.md`): 12 units from the airport to complaints, with local tips for Spain, its own words looked up in the installed Spanish dictionary, sentences to build and dialogues with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 | `es-culture` | a specialised culture course beside `es-course` (bundled: `plugins/data/es-culture`, `REVIEW.md`): 12 units on people, everyday life and the country of Spain, its own words looked up in the installed Spanish dictionary, sentences to build and reading texts with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY-SA 4.0 (qinqin contributors) | written for qinqin |
 
+## English
+
+English as a study language, British English taught (owner, 2026-12-24), with German and Croatian meanings and English
+definitions: the plan is `docs/superpowers/plans/2026-12-24-english-plan.md` (its §1 is the survey this section records).
+American words, spellings and pronunciations are shown and labelled, never taught as the norm. The Portuguese rules
+apply: one language pair per dictionary pack (en→en, en→de, en→hr), shared data in language-only `en-*` packs, every
+licence read again from the source's own page when the packs are built. None is pinned yet.
+
+**Sources surveyed (2026-12-24)**
+
+| Source | Use | Licence (as read; read again at build time) | Notes |
+|---|---|---|---|
+| English Wiktionary via kaikki.org (`kaikki.org/dictionary/English/`) | `en-words`, `enwiktionary-en-en`, `en-forms`, the translation tables of `dewiktionary-en-de` and `enwiktionary-en-hr` | CC BY-SA 4.0 / GFDL (we use CC BY-SA) | 3.4 GB, 1,499,161 entries; IPA labelled by accent (Received Pronunciation, General American); translation tables grouped by sense; only the entries a learner needs are kept (the frequency list's 50,000 most frequent forms, German Wiktionary's words, words with a German or Croatian line) |
+| German Wiktionary via kaikki.org (`kaikki.org/dewiktionary/Englisch/`) | `dewiktionary-en-de` | CC BY-SA 4.0 / GFDL | 70,929 entries, ≈11,800 that are no form page |
+| FrequencyWords (`github.com/hermitdave/FrequencyWords`, `content/2018/en/en_full.txt`, pinned in `server/tools/englishpacks/pin.json`) | which entries `en-words` keeps | MIT (code), CC BY-SA 4.0 (content) | OpenSubtitles 2018 |
+| Oxford 3000/5000, English Vocabulary Profile, CEFR-J word list | not used | copyrighted or no open licence for redistribution | levels will be estimates, labelled as such |
+
+**Packs** (`ENGLISH_PACKS` in `scripts/check-sources.mjs`, rule s: one meaning language per pack, the source's licence
+kept)
+
+| Pack | Kind | Licence | Built by |
+|---|---|---|---|
+| `en-words` | words, British IPA, American IPA where it differs, US variety and spelling labels; no meanings | CC BY-SA 4.0 | `server/tools/englishpacks` (the `english-packs` workflow) |
+| `en-forms` | form index: plurals, verb forms, comparatives, irregular forms (went: go) | CC BY-SA 4.0 | `server/tools/englishpacks` |
+| `enwiktionary-en-en` | English definitions | CC BY-SA 4.0 | `server/tools/englishpacks` |
+| `dewiktionary-en-de` | German meanings: English Wiktionary's German translation lines, else German Wiktionary's | CC BY-SA 4.0 | `server/tools/englishpacks` |
+| `enwiktionary-en-hr` | Croatian meanings from English Wiktionary's Croatian and Serbo-Croatian translation lines (Latin, not marked Serbian, Bosnian or ekavian, tone marks taken off) | CC BY-SA 4.0 | `server/tools/englishpacks` |
+
 ## Pitch accent (#182)
 
 The licence check came first (plan `docs/superpowers/plans/2026-12-04-182-pitch-accent.md`, checked 2026-12-04).

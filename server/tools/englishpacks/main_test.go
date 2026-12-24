@@ -1,0 +1,280 @@
+package main
+
+import (
+	"encoding/json"
+	"io"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+
+	"qinqin/tools/internal/packkit"
+)
+
+func buildFixture(t *testing.T) string {
+	t.Helper()
+	out := filepath.Join(t.TempDir(), "packs")
+	err := run([]string{"build", "--enwikt", "testdata/enwiktionary-en.jsonl", "--dewikt", "testdata/dewiktionary-en.jsonl",
+		"--freq", "testdata/en_full.txt", "--version", "test", "--out", out, "--gloss-overrides", ""}, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return out
+}
+
+func readLines[T any](t *testing.T, path string) map[string]T {
+	t.Helper()
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var f struct {
+		Entries []json.RawMessage `json:"entries"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil {
+		t.Fatal(err)
+	}
+	out := map[string]T{}
+	for _, raw := range f.Entries {
+		var k struct {
+			Key string `json:"key"`
+		}
+		var v T
+		if err := json.Unmarshal(raw, &k); err != nil {
+			t.Fatal(err)
+		}
+		if err := json.Unmarshal(raw, &v); err != nil {
+			t.Fatal(err)
+		}
+		out[k.Key] = v
+	}
+	return out
+}
+
+// The words: the British spelling is the headword (colour takes color's meanings, color points to it), a US spelling
+// page links to its British headword, North American words are marked, names, rare words and entries with only old
+// meanings are left out, and the British IPA is the reading with the American one beside it.
+func TestWords(t *testing.T) {
+	out := buildFixture(t)
+	words := readLines[dictLine](t, filepath.Join(out, idWords, "dictionary.json"))
+	var keys []string
+	for k := range words {
+		keys = append(keys, k)
+	}
+	slices.Sort(keys)
+	want := []string{"anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "curb|noun", "favorite|adjective", "favourite|adjective", "go|verb", "house|noun", "kerb|noun",
+		"realise|verb", "realize|verb", "sidewalk|noun", "species|noun", "tire|noun", "tyre|noun", "zorbleflux|noun"}
+	if !slices.Equal(keys, want) {
+		t.Fatalf("keys %v, want %v", keys, want)
+	}
+	if c := words["color|noun"]; c.Attrs["variety"] != varietyUS || c.Attrs["spelling"] != "colour" {
+		t.Errorf("color %+v", c)
+	}
+	if c := words["colour|noun"]; c.Attrs["variety"] != "" || len(c.Readings) != 1 || c.Readings[0].Value != "/ˈkʌl.ə(ɹ)/" || c.Attrs["ipaUS"] != "/ˈkʌl.ɚ/" {
+		t.Errorf("colour %+v", c)
+	}
+	// kerb spells one sense of curb, realise is a British spelling beside Oxford's realize: the headwords stay.
+	for _, k := range []string{"curb|noun", "realize|verb"} {
+		if w := words[k]; w.Attrs["variety"] != "" || w.Attrs["spelling"] != "" {
+			t.Errorf("%s keeps its own meanings, no label: %+v", k, w)
+		}
+	}
+	if w := words["tire|noun"]; w.Attrs["spelling"] != "tyre" || w.Attrs["variety"] != "" {
+		t.Errorf("tire: the other etymology's entry links tyre, unlabelled: %+v", w)
+	}
+	if w := words["anesthetize|verb"]; w.Attrs["spelling"] != "anaesthetize" {
+		t.Errorf("anesthetize %+v", w)
+	}
+	if f := words["favorite|adjective"]; f.Attrs["variety"] != varietyUS || f.Attrs["spelling"] != "favourite" {
+		t.Errorf("favorite %+v", f)
+	}
+	if s := words["sidewalk|noun"]; s.Attrs["variety"] != varietyUS || s.Readings[0].Value != "/ˈsaɪdwɔːk/" {
+		t.Errorf("sidewalk %+v", s)
+	}
+	if h := words["house|noun"]; h.Attrs["ipaUS"] != "" || h.Readings[0].Value != "/haʊs/" {
+		t.Errorf("house: one transcription for both accents, no ipaUS: %+v", h)
+	}
+	if s := words["species|noun"]; len(s.Readings) != 1 {
+		t.Errorf("species: an IPA with no accent named is the reading: %+v", s)
+	}
+	m, err := os.ReadFile(filepath.Join(out, idWords, "manifest.json"))
+	if err != nil || !strings.Contains(string(m), `"language": "en"`) {
+		t.Errorf("manifest %s %v", m, err)
+	}
+}
+
+// The meanings: English definitions without old senses; German from the tables first, else German Wiktionary, nouns
+// with their article; Croatian from Latin Serbo-Croatian lines without tone marks, Cyrillic and ekavian lines left out;
+// a US spelling's one line.
+func TestMeanings(t *testing.T) {
+	out := buildFixture(t)
+	en := readLines[packkit.GlossLine](t, filepath.Join(out, idMeaningEN, "glosses.json"))
+	de := readLines[packkit.GlossLine](t, filepath.Join(out, idMeaningDE, "glosses.json"))
+	hr := readLines[packkit.GlossLine](t, filepath.Join(out, idMeaningHR, "glosses.json"))
+	check := func(name string, got packkit.GlossLine, want [][]string) {
+		t.Helper()
+		if len(got.Senses) != len(want) {
+			t.Errorf("%s: %q, want %q", name, got.Senses, want)
+			return
+		}
+		for i := range want {
+			if !slices.Equal(got.Senses[i], want[i]) {
+				t.Errorf("%s: %q, want %q", name, got.Senses, want)
+			}
+		}
+	}
+	check("en go", en["go|verb"], [][]string{{"(intransitive) To move from one place to another."}})
+	check("en colour", en["colour|noun"], [][]string{{"(uncountable) The spectral composition of visible light."}})
+	check("en color", en["color|noun"], [][]string{{"US spelling of colour."}})
+	check("de colour", de["colour|noun"], [][]string{{"die Farbe"}})
+	check("de color", de["color|noun"], [][]string{{"amerikanische Schreibung von colour"}})
+	check("de go", de["go|verb"], [][]string{{"(to move) gehen, fahren"}, {"(to walk) gehen"}})
+	check("de house (table before German Wiktionary)", de["house|noun"], [][]string{{"das Haus"}})
+	check("de species (German Wiktionary, no table)", de["species|noun"], [][]string{{"die Spezies, die Art"}})
+	check("en kerb (one sense of curb)", en["kerb|noun"], [][]string{{"The edge of a road or sidewalk."}})
+	check("de kerb", de["kerb|noun"], [][]string{{"der Bordstein"}})
+	check("en curb keeps its meanings", en["curb|noun"], [][]string{{"(US) The edge of a road or sidewalk."}, {"(figurative) Something that checks or restrains."}})
+	check("en realise", en["realise|verb"], [][]string{{"To become aware of a fact."}})
+	check("en realize keeps its meanings", en["realize|verb"], [][]string{{"To become aware of a fact."}})
+	check("en tire", en["tire|noun"], [][]string{{"US spelling of tyre."}, {"A tier, row, or rank."}})
+	check("en anaesthetise (second British spelling)", en["anaesthetise|verb"], [][]string{{"To make insensible to pain."}})
+	check("de anaesthetise", de["anaesthetise|verb"], [][]string{{"betäuben"}})
+	check("de sidewalk", de["sidewalk|noun"], [][]string{{"der Bürgersteig"}})
+	check("hr house", hr["house|noun"], [][]string{{"(human abode) kuća"}, {"(debating chamber) komora"}})
+	check("hr colour", hr["colour|noun"], [][]string{{"boja"}})
+	check("hr go", hr["go|verb"], [][]string{{"ići"}})
+	check("hr favourite", hr["favourite|adjective"], [][]string{{"omiljen"}})
+	if _, ok := hr["sidewalk|noun"]; ok {
+		t.Error("sidewalk has no Croatian line")
+	}
+	m, err := os.ReadFile(filepath.Join(out, idMeaningEN, "manifest.json"))
+	if err != nil || strings.Contains(string(m), "glossLanguage") {
+		t.Errorf("the English pack states no glossLanguage: %s %v", m, err)
+	}
+	m, err = os.ReadFile(filepath.Join(out, idMeaningHR, "manifest.json"))
+	if err != nil || !strings.Contains(string(m), `"glossLanguage": "hr"`) {
+		t.Errorf("hr manifest %s %v", m, err)
+	}
+}
+
+// The form index: head-line forms and form pages, archaic forms left out.
+func TestForms(t *testing.T) {
+	out := buildFixture(t)
+	f, err := packkit.Open(filepath.Join(out, idForms, "forms.tsv.gz"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	b, err := io.ReadAll(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	text := string(b)
+	for _, want := range []string{"went\tgo\tverb\tpast\n", "gone\tgo\tverb\tpast,participle\n", "goes\tgo\tverb\tsingular,third-person,present\n",
+		"colours\tcolour\tnoun\tplural\n", "colors\tcolor\tnoun\tplural\n", "houses\thouse\tnoun\tplural\n"} {
+		if !strings.Contains(text, want) {
+			t.Errorf("forms lack %q:\n%s", want, text)
+		}
+	}
+	if strings.Contains(text, "goeth") || strings.Contains(text, "wend") {
+		t.Errorf("archaic forms indexed:\n%s", text)
+	}
+}
+
+func TestStripToneMarks(t *testing.T) {
+	for in, want := range map[string]string{"kȕća": "kuća", "tr̀čati": "trčati", "ćȅvap": "ćevap", "žèna": "žena", "Đȍrđe": "Đorđe", "bȍja": "boja"} {
+		if got := stripToneMarks(in); got != want {
+			t.Errorf("%s: %s, want %s", in, got, want)
+		}
+	}
+}
+
+func TestGermanWord(t *testing.T) {
+	for in, want := range map[string]string{
+		"Milchprodukt: Käse": "Käse",
+		"der Krieger: Person, deren Berufung es ist zu kämpfen": "der Krieger",
+		"die Spezies, die Art": "die Spezies, die Art",
+		"zwischen schwarz und weiß: von ähnlicher Farbe wie dunkle Regenwolken": "zwischen schwarz und weiß: von ähnlicher Farbe wie dunkle Regenwolken",
+	} {
+		if got := germanWord(in); got != want {
+			t.Errorf("germanWord(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
+func TestDropEkavian(t *testing.T) {
+	got := dropEkavian([]string{"smer", "smjer", "poverenstvo", "povjerenstvo", "komisija", "mleko", "mlijeko", "vreme"})
+	if want := []string{"smjer", "povjerenstvo", "komisija", "mlijeko", "vreme"}; !slices.Equal(got, want) {
+		t.Errorf("dropEkavian = %q, want %q", got, want)
+	}
+}
+
+func TestPickIPA(t *testing.T) {
+	s := func(ipa string, tags ...string) kSound { return kSound{IPA: ipa, Tags: tags} }
+	for _, c := range []struct {
+		name    string
+		sounds  []kSound
+		rp, gaE string
+	}{
+		{"RP shared with Australia", []kSound{s("/bɹiːð/", "Australia", "New-Zealand", "Received-Pronunciation"), s("/bɹið/", "Canada", "General-American"), s("/bɹiːv/")}, "/bɹiːð/", "/bɹið/"},
+		{"phonemic before phonetic", []kSound{s("/θɹɪl/"), s("[θɾ̪̊ɪɫ]", "Received-Pronunciation", "US")}, "/θɹɪl/", ""},
+		{"regional only and Standard Southern British skipped", []kSound{s("/sawˈθɪjst/", "British", "Southern", "Standard"), s("/lʉk/", "Scotland")}, "", ""},
+		{"UK and US line is both", []kSound{s("/ˈɛv.ɪ.dəns/", "UK", "US"), s("[ˈɛv.ɪ.ɾɪns]", "US")}, "/ˈɛv.ɪ.dəns/", ""},
+	} {
+		rp, us := pickIPA(c.sounds)
+		if rp != c.rp || us != c.gaE {
+			t.Errorf("%s: %q %q, want %q %q", c.name, rp, us, c.rp, c.gaE)
+		}
+	}
+}
+
+func TestSpellingSense(t *testing.T) {
+	g := func(gloss string, tags ...string) kSense { return kSense{Glosses: []string{gloss}, Tags: tags} }
+	alt := g("Alternative spelling of center.", "UK", "Canada", "alt-of", "alternative")
+	alt.AltOf = []kLink{{Word: "center"}}
+	for _, c := range []struct {
+		s       kSense
+		target  string
+		british bool
+		ok      bool
+	}{
+		{g("Commonwealth and Ireland standard spelling of color."), "color", true, true},
+		{g("Australia, UK, Canada, Ireland, New Zealand, and South Africa standard spelling of center."), "center", true, true},
+		{g("Commonwealth spelling of mold (“loose soil”)."), "mold", true, true},
+		{g("US standard spelling of favourite."), "favourite", false, true},
+		{g("American spelling of grey"), "grey", false, true},
+		{g("Non-Oxford British standard spelling of realize."), "realize", true, true},
+		{alt, "center", true, true},
+		{g("Alternative spelling of judgement."), "", false, false},
+		{g("UK standard form of pajamas."), "pajamas", true, true},
+		{g("UK and US spelling of whatever."), "", false, false},
+		{g("To move from one place to another."), "", false, false},
+	} {
+		sp, ok := spellingSense(c.s)
+		if sp.target != c.target || sp.british != c.british || ok != c.ok {
+			t.Errorf("%q: %+v %v, want %q %v %v", c.s.Glosses[0], sp, ok, c.target, c.british, c.ok)
+		}
+	}
+	if sp, _ := spellingSense(g("Commonwealth spelling of mold (“loose soil”).")); sp.sense != "loose soil" || sp.shared {
+		t.Errorf("mold: %+v", sp)
+	}
+	if sp, _ := spellingSense(g("US and Canada spelling of tyre: The rubber covering on a wheel.")); sp.target != "tyre" || sp.sense != "The rubber covering on a wheel" || sp.british {
+		t.Errorf("tire: %+v", sp)
+	}
+	if sp, _ := spellingSense(g("Non-Oxford British English standard spelling of realize.")); !sp.shared || !sp.british {
+		t.Errorf("realise: %+v", sp)
+	}
+	got := britishSenses([]enSense{{gloss: "(Canada, US) The point in the middle.", tags: []string{"Canada", "US", "alternative"}}, {gloss: "(US, figuratively) A focus."}})
+	if got[0].gloss != "The point in the middle." || len(got[0].tags) != 0 || got[1].gloss != "(figuratively) A focus." {
+		t.Errorf("britishSenses = %+v", got)
+	}
+}
+
+func TestWholeIPA(t *testing.T) {
+	for ipa, want := range map[string]bool{"/ˈkʌl.ə(ɹ)/": true, "[θɾ̪̊ɪɫ]": true, "/ˈd͡ʒʊ-/": false, "/ə-/": false, "/di-ˈbär-mənt/": false, "/ˈdôr-ˌkē-pər/": false} {
+		if got := wholeIPA(ipa); got != want {
+			t.Errorf("wholeIPA(%q) = %v", ipa, got)
+		}
+	}
+}

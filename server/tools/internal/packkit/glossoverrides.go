@@ -34,7 +34,7 @@ const (
 	GlossRemove   = "-"
 )
 
-// ReadGlossOverrides reads a gloss-overrides.tsv: a header line, then the meaning language (en or de), the word's key
+// ReadGlossOverrides reads a gloss-overrides.tsv: a header line, then the meaning language (en, de or hr), the word's key
 // (word|part of speech[|n], as the packs write it), the gloss exactly as the build writes it, its replacement and the
 // reason, tab-separated. Lines starting with # are comments. "" reads none. A gloss "+" adds the new gloss as the
 // word's first meaning (the lines of one word in file order), "+last" as its last, also to a word with none in the
@@ -79,8 +79,8 @@ func ParseGlossOverrides(r io.Reader) ([]GlossOverride, error) {
 		if len(f) != 5 || slices.Contains(f, "") {
 			return nil, fmt.Errorf("line %d: want five non-empty fields", n)
 		}
-		if f[0] != "en" && f[0] != "de" {
-			return nil, fmt.Errorf("line %d: language %q, want en or de", n, f[0])
+		if f[0] != "en" && f[0] != "de" && f[0] != "hr" {
+			return nil, fmt.Errorf("line %d: language %q, want en, de or hr", n, f[0])
 		}
 		if f[2] == f[3] {
 			return nil, fmt.Errorf("line %d: the new gloss is the old one", n)
@@ -182,7 +182,11 @@ func ApplyGlossOverrides(lines []GlossLine, lang string, ovs []GlossOverride, wo
 // GlossOverridesReport is the REPORT.md section of the gloss overrides; issue names the review ("#799").
 func GlossOverridesReport(issue string, applied map[string]int, missed []string) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "\n## Gloss overrides (gloss-overrides.tsv, %s)\n\n- applied: en %d, de %d; finding no gloss: %d\n", issue, applied["en"], applied["de"], len(missed))
+	hr := ""
+	if n, ok := applied["hr"]; ok {
+		hr = fmt.Sprintf(", hr %d", n) // a pack with Croatian meanings (English)
+	}
+	fmt.Fprintf(&b, "\n## Gloss overrides (gloss-overrides.tsv, %s)\n\n- applied: en %d, de %d%s; finding no gloss: %d\n", issue, applied["en"], applied["de"], hr, len(missed))
 	for _, m := range missed {
 		fmt.Fprintf(&b, "  - %s\n", m)
 	}

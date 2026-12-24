@@ -104,4 +104,7 @@ func TestGlossOverridesAddOrder(t *testing.T) {
 		!strings.Contains(r, `line 6: en u|noun "+"`) || !strings.Contains(r, `line 7: en w|noun "absent"`) {
 		t.Errorf("report:\n%s", r)
 	}
+	if r := GlossOverridesReport("English", map[string]int{"en": 1, "de": 2, "hr": 3}, nil); !strings.Contains(r, "- applied: en 1, de 2, hr 3; finding no gloss: 0") {
+		t.Errorf("hr report:\n%s", r)
+	}
 }
