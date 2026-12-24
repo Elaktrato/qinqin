@@ -8,13 +8,14 @@ a person**; the items marked *check* are the ones a teacher should look at first
 
 ## Fixed in the build
 
-- **berniukas, aktorė, gydytoja, švietimas** (244 senses in all): English Wiktionary writes a diminutive, a feminine or a
-  verbal noun as a "form of" page (berniukas: diminutive of bernas), which the build read as an inflected form and
-  dropped. Such a page names no case, number, person, tense or gender, and a derivation (diminutive, augmentative,
-  verbal noun, reflexive, causative, attributive, compound), or it is a noun's page that names only a gender (aktorė,
-  gydytoja): it is now an entry with its meaning and its declension (`isDerivedWord`). An adjective's form that names
-  only a gender (gera: neuter of geras; lietuviška) or nothing (antri, pirmasis: "inflection of pirmas") stays a form,
-  no entry. berniukas had only German Wiktionary's entry, with no English meaning and no table.
+- **berniukas, aktorė, gydytoja, švietimas** (142 senses in all in the build of 2026-12-24): English Wiktionary writes a
+  diminutive, a feminine or a verbal noun as a "form of" page (berniukas: diminutive of bernas), which the build read as
+  an inflected form and dropped. Such a page names no case, number, person, tense or gender, and a derivation
+  (diminutive, augmentative, verbal noun, reflexive, causative, attributive, compound), or it is a noun's page that
+  names only a gender (aktorė, gydytoja): it is now an entry with its meaning and its declension (`isDerivedWord`). An
+  adjective's form that names only a gender (gera: neuter of geras; lietuviška) or nothing (antri, pirmasis: "inflection
+  of pirmas") stays a form, no entry. berniukas had only German Wiktionary's entry, with no English meaning and no
+  table.
 - **šalti** "to be cold" is headed Noun on English Wiktionary; its head template is `lt-verb`, which now makes it a
   verb (`entryPos`), with its conjugation. Its key changes from `šalti|noun` to `šalti|verb` (levels-placements.tsv,
   the topic labels).
