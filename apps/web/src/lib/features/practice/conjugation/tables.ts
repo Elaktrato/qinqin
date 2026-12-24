@@ -9,7 +9,9 @@
 // (Spanish and Portuguese accents, ą, ė, ü) count.
 
 import type { EntryBaseRow } from '#lib/api/types.ts';
-import { foldedPersonsOf, parseConjugation, pronounsOf, type Person, type Tense } from '#lib/entry/inflection.ts';
+import { foldedPersonsOf, parseConjugation, pronounsOf, type Person } from '#lib/entry/inflection.ts';
+import { hangulJamo } from '#lib/languages/hangul.ts';
+import { jamoKeys } from '#lib/languages/hangulInput.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { foldYo, stripReading, wordStress } from '#lib/languages/stress.ts';
 import type { DrillAnswer } from '#lib/studycore/drills.ts';
@@ -26,15 +28,22 @@ export interface TableWord {
 	gloss: string;
 	/** The study language's primary subtag (de, es, pt, ru, lt): the question's lang. */
 	language: string;
-	/** Tense → its persons in table order, each with its forms (the first the one shown). */
-	tenses: Partial<Record<Tense, { person: Person; forms: string[] }[]>>;
+	/**
+	 * Family → its slots in order, each with its forms (the first the one shown): a table language's tense → its persons
+	 * (Person), Korean's speech level → its tenses or a connecting form's ending (./korean.ts).
+	 */
+	tenses: Partial<Record<string, { person: string; forms: string[]; wrong?: string[] }[]>>;
+	/** Families only ever typed: their slot labels give the form away (Korean's connecting forms name the ending). */
+	produceOnly?: readonly string[];
 }
 
 export interface TableItemData {
 	kind: 'table';
 	word: TableWord;
-	tense: Tense;
-	person: Person;
+	/** The family (a tense; Korean: a speech level or the connecting forms). */
+	tense: string;
+	/** The slot asked (a person; Korean: a tense or an ending). */
+	person: string;
 	mode: ConjugationMode;
 }
 
@@ -46,6 +55,9 @@ const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/
  * with ё as е; Lithuanian accents). Spanish and Portuguese accents are spelling and stay.
  */
 export function foldTyped(language: string, text: string): string {
+	// Korean: Hangul typed as separate letters (ㅁㅓㄱㅇㅓㅇㅛ, ㅇㅗㅏㅇㅛ) compares as the syllables it spells, a compound
+	// vowel or final cluster as its two keys; spaces never count.
+	if (primary(language) === 'ko') return jamoKeys(hangulJamo(text.normalize('NFC'))).replace(/[\s.!]+/gu, '');
 	const stripped = stripReading(language, text.normalize('NFC'));
 	return (primary(language) === 'ru' ? foldYo(stripped) : stripped)
 		.toLowerCase()
@@ -94,12 +106,12 @@ export function tableWord(
 }
 
 /** The forms of a person of a tense; [] where the word has none. */
-export function formsOf(word: TableWord, tense: Tense, person: Person): string[] {
+export function formsOf(word: TableWord, tense: string, person: string): string[] {
 	return word.tenses[tense]?.find((r) => r.person === person)?.forms ?? [];
 }
 
 /** The persons whose forms hold `form` (by the typed comparison): the right answers when the form is shown. */
-export function personsWith(word: TableWord, tense: Tense, form: string): Person[] {
+export function personsWith(word: TableWord, tense: string, form: string): string[] {
 	const fold = (f: string) => foldTyped(word.language, f);
 	const key = fold(form);
 	return (word.tenses[tense] ?? []).filter((r) => r.forms.some((f) => fold(f) === key)).map((r) => r.person);
@@ -108,9 +120,9 @@ export function personsWith(word: TableWord, tense: Tense, form: string): Person
 /** tableQuestionOf: the person and the direction of the next question of a verb × tense, from the item's answers. */
 export function tableQuestionOf(
 	word: TableWord,
-	tense: Tense,
+	tense: string,
 	answers: readonly DrillAnswer[]
-): { person: Person; mode: ConjugationMode } | null {
+): { person: string; mode: ConjugationMode } | null {
 	const rows = word.tenses[tense] ?? [];
 	if (rows.length === 0) return null;
 	const key = itemKey(word.id, tense);
@@ -118,7 +130,9 @@ export function tableQuestionOf(
 	const person = rows[mine.length % rows.length].person;
 	const last = mine.at(-1);
 	// Recognising needs another person with another form to choose from.
-	const canRecognise = personsWith(word, tense, formsOf(word, tense, person)[0]).length < rows.length;
+	const canRecognise =
+		!(word.produceOnly ?? []).includes(tense) &&
+		personsWith(word, tense, formsOf(word, tense, person)[0]).length < rows.length;
 	const mode: ConjugationMode = canRecognise && (last === undefined || last.grade === 1) ? 'recognise' : 'produce';
 	return { person, mode };
 }
@@ -135,7 +149,7 @@ export function tableItems(
 		const word = words.get(id);
 		if (word === undefined) continue;
 		for (const family of families) {
-			const tense = family as Tense;
+			const tense = family;
 			const q = tableQuestionOf(word, tense, answers);
 			if (q === null) continue;
 			out.push({ key: itemKey(id, tense), data: { kind: 'table', word, tense, ...q } });
@@ -154,14 +168,16 @@ function shuffled<T>(list: readonly T[], rng: Rng): T[] {
 }
 
 /** tableProduceChoices: the shown form of the person asked and of up to three other persons with another form. */
-export function tableProduceChoices(word: TableWord, tense: Tense, person: Person, rng: Rng): string[] {
+export function tableProduceChoices(word: TableWord, tense: string, person: string, rng: Rng): string[] {
 	const right = formsOf(word, tense, person);
 	if (right.length === 0) return [];
 	const fold = (f: string) => foldTyped(word.language, f);
 	const keys = new Set(right.map(fold));
+	const rows = word.tenses[tense] ?? [];
+	// The other persons' forms, then the learner's mistakes the slot lists (Korean: 덥어요 for 더워요).
+	const candidates = [...rows.map((r) => r.forms[0]), ...(rows.find((r) => r.person === person)?.wrong ?? [])];
 	const others: string[] = [];
-	for (const r of word.tenses[tense] ?? []) {
-		const f = r.forms[0];
+	for (const f of candidates) {
 		if (keys.has(fold(f))) continue;
 		keys.add(fold(f));
 		others.push(f);
@@ -176,10 +192,10 @@ export function tableProduceChoices(word: TableWord, tense: Tense, person: Perso
  */
 export function tableRecogniseChoices(
 	word: TableWord,
-	tense: Tense,
-	person: Person,
+	tense: string,
+	person: string,
 	rng: Rng
-): { options: Person[]; right: Person[] } {
+): { options: string[]; right: string[] } {
 	const shown = formsOf(word, tense, person)[0];
 	if (shown === undefined) return { options: [], right: [] };
 	// The person asked first: the one right person among the options, the one the question marks as the answer.
@@ -189,6 +205,6 @@ export function tableRecogniseChoices(
 }
 
 /** pronounOf: the pronoun the question puts before the gap (tú, он, aš); the person's id where the language has none. */
-export function pronounOf(language: string, person: Person): string {
-	return pronounsOf(language)[person] ?? person;
+export function pronounOf(language: string, person: string): string {
+	return pronounsOf(language)[person as Person] ?? person;
 }

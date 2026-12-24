@@ -64,11 +64,11 @@ describe('the drill registry', () => {
 		expect(DRILL_LANGUAGES['hear-pitch']('zh')).toBe(false);
 	});
 
-	it('offers the conjugation drill in Japanese and the languages with conjugation tables', () => {
-		for (const language of ['ja', 'de', 'es', 'pt', 'ru', 'lt', 'ru-RU']) {
+	it('offers the conjugation drill in Japanese, Korean and the languages with conjugation tables', () => {
+		for (const language of ['ja', 'ko', 'de', 'es', 'pt', 'ru', 'lt', 'ru-RU', 'ko-KR']) {
 			expect(DRILL_LANGUAGES.conjugation(language)).toBe(true);
 		}
-		for (const language of ['zh', 'ko', 'ms', 'fr']) expect(DRILL_LANGUAGES.conjugation(language)).toBe(false);
+		for (const language of ['zh', 'ms', 'fr']) expect(DRILL_LANGUAGES.conjugation(language)).toBe(false);
 	});
 
 	it('offers German its sentence dictation and translation exercises (its own profile)', () => {
@@ -119,6 +119,7 @@ describe('the drill registry', () => {
 
 	it('offers Korean its particle, polite-form and number drills by its profile (#209), and no other language them', () => {
 		expect(availableDrillIds('ko', null)).toEqual([
+			'conjugation',
 			'translation',
 			'sentence-dictation',
 			'particles',

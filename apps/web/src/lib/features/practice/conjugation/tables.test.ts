@@ -56,7 +56,7 @@ describe('conjugation in table languages (docs/contracts/conjugation/tables.json
 			}
 			expect(w?.written).toBe(c.expect.written);
 			const persons = Object.fromEntries(
-				Object.entries(w?.tenses ?? {}).map(([tense, rows]) => [tense, rows.map((r) => r.person)])
+				Object.entries(w?.tenses ?? {}).map(([tense, rows]) => [tense, (rows ?? []).map((r) => r.person)])
 			);
 			expect(persons).toEqual(c.expect.tenses);
 		});

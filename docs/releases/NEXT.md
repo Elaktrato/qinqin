@@ -30,6 +30,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian stress marks, ё and Lithuanian accent marks are optional; Spanish and Portuguese accents count. Choose the
   tenses in Settings → Study → More study options → Conjugation (present and the common past are on at the start, and the future too in Russian and Lithuanian).
   German verbs have tables only in the German Wiktionary dictionary (Croatian meanings) for now.
+- **Conjugation trainer for Korean.** Practice → Conjugation in a Korean workspace drills the verbs and adjectives you
+  study (the 68 the polite-form drill knows and every word in -하다): type the polite (해요체) or formal (합니다체)
+  present or past, or, switched on in Settings, the connecting forms -고 and -아서/-어서 (먹고, 먹어서). Letters typed
+  one by one count as the syllables they spell.
 - **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now
   have fifteen short texts in each of these languages, five at each of A1, A2 and B1 (Korean: ten, at the Beginner and
   Intermediate levels): stories, dialogues and simple texts about everyday life

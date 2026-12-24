@@ -9,21 +9,20 @@
 		hasConjugationSettings,
 		tableLanguage
 	} from '#lib/exercises/conjugationSettings.ts';
-	import type { Tense } from '#lib/entry/inflection.ts';
-	import { tenseLabel } from '#lib/entry/tenseLabels.ts';
-	import { familyLabel } from '#lib/features/practice/conjugation/labels.ts';
+	import { familyLabelOf } from '#lib/features/practice/conjugation/labels.ts';
 	import Section from '#lib/ui/Section.svelte';
 
 	// Settings > Study > Conjugation (#178): one switch per form family of the conjugation drill (Practice): a
-	// Japanese workspace's form families, a German, Spanish, Portuguese, Russian or Lithuanian workspace's tenses. Stored in the workspace's settings (`conjugation.families`, synced, part of a backup); the
-	// rules are lib/exercises/conjugationSettings.ts and docs/contracts/conjugation/.
+	// Japanese workspace's form families, a Korean workspace's speech levels and connecting forms, a German, Spanish,
+	// Portuguese, Russian or Lithuanian workspace's tenses. Stored in the workspace's settings (`conjugation.families`,
+	// synced, part of a backup); the rules are lib/exercises/conjugationSettings.ts and docs/contracts/conjugation/.
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
 	const language = $derived(workspace?.language ?? '');
+	// The table languages switch tenses; Japanese and Korean switch forms (the same texts).
 	const tables = $derived(tableLanguage(language) !== null);
 	const families = $derived(conjugationFamiliesOf(language));
 	const on = $derived(enabledFamilies(workspace?.settings, language));
-	const label = (family: string) => (tables ? tenseLabel(language, family as Tense) : familyLabel(family));
 	let pending = $state<Partial<Record<string, boolean>>>({});
 	let error = $state('');
 
@@ -52,7 +51,7 @@
 					checked={pending[family] ?? on.includes(family)}
 					onchange={(e) => change(family, e.currentTarget.checked)}
 				/>
-				<span>{label(family)}</span>
+				<span>{familyLabelOf(language, family)}</span>
 			</label>
 		{/each}
 		{#if error}<p class="error" role="alert">{error}</p>{/if}

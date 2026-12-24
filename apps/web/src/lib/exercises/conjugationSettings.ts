@@ -3,7 +3,8 @@
 // family alone: a boolean, else its default (the beginner families on, the later ones off). Written one family at a
 // time by merge patch. A Japanese workspace's families are the server's form families; a German, Spanish, Portuguese,
 // Russian or Lithuanian workspace's are the tenses of its words' conjugation tables (docs/contracts/conjugation/
-// tables.json), so the same key names another family set in each language (a workspace has one language).
+// tables.json), a Korean workspace's its speech levels and connecting forms; the same key names another family set
+// in each language (a workspace has one language).
 
 import type { Tense } from '#lib/entry/inflection.ts';
 
@@ -89,6 +90,13 @@ export const TABLE_FAMILIES: Readonly<Record<string, { families: readonly Tense[
 	}
 };
 
+/**
+ * Korean's families (docs/contracts/conjugation/tables.json `korean`): the polite style (해요체), the formal style
+ * (합니다체), each in the present and the past, and the connecting forms (-고, -아서/-어서); the first two on at the start.
+ */
+export const KOREAN_FAMILIES = ['polite', 'formal', 'connective'] as const;
+export const KOREAN_DEFAULTS: readonly string[] = ['polite', 'formal'];
+
 const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/)[0];
 
 /** tableLanguage: the key of TABLE_FAMILIES a workspace language uses (its primary subtag), or null for another. */
@@ -100,12 +108,14 @@ export function tableLanguage(language: string): string | null {
 /** conjugationFamiliesOf: the families a workspace language can switch on, in Settings order; none for another. */
 export function conjugationFamiliesOf(language: string): readonly string[] {
 	if (language === 'ja') return CONJUGATION_FAMILIES;
+	if (primary(language) === 'ko') return KOREAN_FAMILIES;
 	const table = tableLanguage(language);
 	return table === null ? [] : TABLE_FAMILIES[table].families;
 }
 
 function defaultFamiliesOf(language: string): readonly string[] {
 	if (language === 'ja') return DEFAULT_CONJUGATION_FAMILIES;
+	if (primary(language) === 'ko') return KOREAN_DEFAULTS;
 	const table = tableLanguage(language);
 	return table === null ? [] : TABLE_FAMILIES[table].defaults;
 }
@@ -134,7 +144,7 @@ export function conjugationFamilyPatch(family: string, on: boolean): Record<stri
 	return { [CONJUGATION_SETTINGS_KEY]: { families: { [family]: on } } };
 }
 
-/** hasConjugationSettings: Settings shows the switches where the drill applies (Japanese, the table languages). */
+/** hasConjugationSettings: Settings shows the switches where the drill applies (Japanese, Korean, the table languages). */
 export function hasConjugationSettings(language: string): boolean {
 	return conjugationFamiliesOf(language).length > 0;
 }

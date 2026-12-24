@@ -168,7 +168,8 @@ The counts stay 96, 136 and 100 items (332); the item list is regenerated as `k1
 
 1. Should 은/는 frames include self-introductions (저는 … 이에요 with the blank on 저: always 는), or the 이름은 frame?
 2. Are the two-choice number items (다섯 개 / 오 개) enough, or should a third, weaker choice be added?
-3. The 해요체 is the only style asked; add 합니다체 (먹습니다, 먹었습니다) later?
+3. The 해요체 is the only style asked; add 합니다체 (먹습니다, 먹었습니다) later? (The conjugation drill asks 합니다체
+   since contract 291; this drill stays 해요체.)
 4. 알어요, 살어요, 놀어요 (알었어요, 살었어요, 놀었어요) are offered as wrong; they are common in casual Seoul speech. A
    wrong-answer note ("often heard in casual speech, but the standard written form is 알아요") needs a feedback text
    per choice, which the drills do not have yet (independent round 3, finding 4).
