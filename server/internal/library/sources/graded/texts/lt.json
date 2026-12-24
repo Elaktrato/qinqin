@@ -1,0 +1,433 @@
+{
+ "version": 1,
+ "language": "lt",
+ "scheme": "lt-levels",
+ "levels": [
+  "≈ A1",
+  "≈ A2",
+  "≈ B1"
+ ],
+ "license": "CC-BY-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0.",
+ "humanReviewed": false,
+ "texts": [
+  {
+   "id": "lt-a1-hello",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "Susipažinkime",
+   "paragraphs": [
+    "— Labas! Aš esu Tomas. O kaip tavo vardas?",
+    "— Labas, Tomai! Mano vardas Rūta.",
+    "— Malonu susipažinti. Iš kur tu?",
+    "— Aš iš Kauno. O tu?",
+    "— Aš iš Vilniaus. Ar tu studentė?",
+    "— Taip, aš studijuoju universitete. O tu dirbi?",
+    "— Taip, aš dirbu banke.",
+    "— Labai įdomu! Gal einame išgerti kavos?",
+    "— Gerai, einame!"
+   ],
+   "names": [
+    "Tomas",
+    "Tomai",
+    "Rūta",
+    "Kauno",
+    "Vilniaus"
+   ],
+   "glosses": [
+    {
+     "word": "išgerti",
+     "reading": "",
+     "meaning": "to have (a drink)"
+    }
+   ]
+  },
+  {
+   "id": "lt-a1-my-day",
+   "level": 0,
+   "kind": "story",
+   "title": "Mano diena",
+   "paragraphs": [
+    "Mano vardas Jonas. Aš gyvenu Klaipėdoje su žmona ir dviem vaikais.",
+    "Kiekvieną rytą aš keliuosi septintą valandą. Aš geriu kavą ir valgau duoną su sūriu. Paskui einu į darbą.",
+    "Aš dirbu mokykloje. Aš esu mokytojas. Darbas prasideda aštuntą valandą.",
+    "Vakare mes visi valgome kartu. Paskui vaikai žaidžia, o aš skaitau knygą. Dešimtą valandą aš einu miegoti."
+   ],
+   "names": [
+    "Jonas",
+    "Klaipėdoje"
+   ],
+   "glosses": [
+    {
+     "word": "keliuosi",
+     "reading": "",
+     "meaning": "I get up"
+    },
+    {
+     "word": "prasideda",
+     "reading": "",
+     "meaning": "begins"
+    }
+   ]
+  },
+  {
+   "id": "lt-a1-cafe",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "Kavinėje",
+   "paragraphs": [
+    "— Laba diena. Ko norėsite?",
+    "— Laba diena. Vieną kavą su pienu, prašau.",
+    "— Gal norite ir pyrago? Šiandien turime obuolių pyragą.",
+    "— Taip, ačiū. Vieną.",
+    "— Ar valgysite čia?",
+    "— Taip, čia.",
+    "— Prašom. Iš viso penki eurai.",
+    "— Ar galiu mokėti telefonu?",
+    "— Žinoma.",
+    "— Ačiū!"
+   ],
+   "names": [],
+   "glosses": []
+  },
+  {
+   "id": "lt-a1-vilnius",
+   "level": 0,
+   "kind": "info",
+   "title": "Vilnius",
+   "paragraphs": [
+    "Vilnius yra Lietuvos sostinė. Tai didžiausias Lietuvos miestas. Čia gyvena apie šešis šimtus tūkstančių žmonių.",
+    "Vilniaus centre yra senasis miestas. Jis labai gražus. Ten yra daug kavinių, restoranų ir mažų parduotuvių.",
+    "Vilniuje yra upė Neris. Vasarą žmonės mėgsta vaikščioti prie upės.",
+    "Vilniuje yra daug universitetų, todėl čia gyvena daug studentų iš viso pasaulio."
+   ],
+   "names": [
+    "Vilnius",
+    "Lietuvos",
+    "Vilniaus",
+    "Vilniuje",
+    "Neris"
+   ],
+   "glosses": [
+    {
+     "word": "sostinė",
+     "reading": "",
+     "meaning": "capital city"
+    },
+    {
+     "word": "pasaulio",
+     "reading": "",
+     "meaning": "of the world"
+    }
+   ]
+  },
+  {
+   "id": "lt-a1-cat",
+   "level": 0,
+   "kind": "story",
+   "title": "Mūsų katė",
+   "paragraphs": [
+    "Mūsų šeimoje yra katė. Jos vardas Murka. Ji yra didelė ir pilka.",
+    "Murka labai mėgsta miegoti. Ji miega ant sofos, ant lovos ir net ant mano knygų!",
+    "Rytais Murka nori valgyti. Ji ateina į virtuvę ir laukia. Mama jai duoda pieno ir mėsos.",
+    "Vakare Murka žaidžia su mano mažu broliu. Mes visi labai mylime Murką."
+   ],
+   "names": [
+    "Murka",
+    "Murką"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "lt-a2-sea",
+   "level": 1,
+   "kind": "story",
+   "title": "Savaitgalis prie jūros",
+   "paragraphs": [
+    "Šeštadienį Ieva su draugais važiavo į Palangą. Jie išvažiavo iš Vilniaus anksti ryte traukiniu iki Klaipėdos, o paskui autobusu nuvažiavo į Palangą.",
+    "Oras buvo šiltas ir saulėtas. Visą dieną jie gulėjo paplūdimyje, ėjo maudytis į jūrą ir žaidė su kamuoliu. Vanduo buvo šaltas, bet labai švarus.",
+    "Vakare jie ėjo ilgu tiltu į jūrą ir žiūrėjo į saulėlydį. Ten buvo labai daug žmonių.",
+    "Sekmadienį jie dar aplankė Gintaro muziejų. Ieva nusipirko mamai gražią gintaro apyrankę. Namo jie grįžo pavargę, bet laimingi."
+   ],
+   "names": [
+    "Ieva",
+    "Palangą",
+    "Vilniaus",
+    "Klaipėdos",
+    "Gintaro muziejų"
+   ],
+   "glosses": [
+    {
+     "word": "saulėlydį",
+     "reading": "",
+     "meaning": "sunset"
+    },
+    {
+     "word": "gintaro",
+     "reading": "",
+     "meaning": "amber"
+    },
+    {
+     "word": "apyrankę",
+     "reading": "",
+     "meaning": "bracelet"
+    }
+   ]
+  },
+  {
+   "id": "lt-a2-jonines",
+   "level": 1,
+   "kind": "info",
+   "title": "Joninės",
+   "paragraphs": [
+    "Birželio dvidešimt trečios dienos vakarą lietuviai švenčia Jonines. Tai vasaros šventė, kai naktis labai trumpa.",
+    "Žmonės važiuoja į kaimą arba prie ežero. Merginos daro vainikus iš gėlių, o vakare visi kartu sėdi prie didelės ugnies.",
+    "Sakoma, kad šią naktį reikia ieškoti paparčio žiedo. Kas jį ras, bus laimingas ir turtingas. Bet tai tik pasaka!",
+    "Jaunimas šoka ir dainuoja dainas iki ryto. Lietuviai labai mėgsta šią šventę."
+   ],
+   "names": [
+    "Jonines"
+   ],
+   "glosses": [
+    {
+     "word": "vainikus",
+     "reading": "",
+     "meaning": "wreaths"
+    },
+    {
+     "word": "paparčio",
+     "reading": "",
+     "meaning": "fern"
+    },
+    {
+     "word": "žiedo",
+     "reading": "",
+     "meaning": "flower, blossom"
+    }
+   ]
+  },
+  {
+   "id": "lt-a2-jacket",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "Drabužių parduotuvėje",
+   "paragraphs": [
+    "— Laba diena. Ar galiu jums padėti?",
+    "— Laba diena. Noriu nusipirkti šiltą striukę žiemai.",
+    "— Koks jūsų dydis?",
+    "— Mano dydis keturiasdešimt.",
+    "— Štai ši striukė labai šilta. Kokios spalvos norėtumėte?",
+    "— Gal mėlynos arba juodos.",
+    "— Štai mėlyna.",
+    "— Ačiū. Truputį per didelė. Ar turite mažesnę?",
+    "— Taip, štai mažesnė.",
+    "— Ši tinka. Kiek ji kainuoja?",
+    "— Aštuoniasdešimt eurų, bet šią savaitę yra nuolaida.",
+    "— Puiku! Imsiu."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "nuolaida",
+     "reading": "",
+     "meaning": "discount, sale"
+    }
+   ]
+  },
+  {
+   "id": "lt-a2-grandma",
+   "level": 1,
+   "kind": "story",
+   "title": "Pas močiutę",
+   "paragraphs": [
+    "Kai Lukas buvo mažas, kiekvieną vasarą jis gyvendavo pas močiutę kaime. Močiutės namas stovėjo prie miško, netoli mažo ežero.",
+    "Rytais Lukas padėdavo močiutei: nešdavo vandenį ir dirbdavo sode. Po pietų jis su kaimo vaikais eidavo maudytis į ežerą.",
+    "Močiutė gamino labai skanius cepelinus ir šaltibarščius. Vakarais ji pasakojo senas pasakas, o Lukas greitai užmigdavo.",
+    "Dabar Lukui trisdešimt metų, ir jis gyvena mieste. Bet kiekvieną vasarą jis su savo vaikais vis tiek važiuoja į tą kaimą."
+   ],
+   "names": [
+    "Lukas",
+    "Lukui"
+   ],
+   "glosses": [
+    {
+     "word": "cepelinus",
+     "reading": "",
+     "meaning": "cepelinai: big potato dumplings with meat"
+    },
+    {
+     "word": "šaltibarščius",
+     "reading": "",
+     "meaning": "cold pink beetroot soup"
+    }
+   ]
+  },
+  {
+   "id": "lt-a2-library",
+   "level": 1,
+   "kind": "story",
+   "title": "Nauja biblioteka",
+   "paragraphs": [
+    "Mūsų mieste neseniai atidarė naują biblioteką. Anksčiau biblioteka buvo mažame sename name, o dabar ji yra dideliame šviesiame pastate prie parko.",
+    "Šeštadienį mes su broliu ėjome jos pažiūrėti. Pirmame aukšte yra kavinė ir didelė salė vaikams. Ten vaikai gali skaityti, piešti ir žaisti.",
+    "Antrame aukšte yra daug knygų ir patogių kėdžių. Pro langus matyti visas parkas.",
+    "Aš pasiėmiau dvi knygas, o brolis – tris. Moteris bibliotekoje pasakė, kad knygas reikia atnešti atgal per mėnesį. Kitą savaitę vėl ten eisime."
+   ],
+   "names": [],
+   "glosses": []
+  },
+  {
+   "id": "lt-b1-basketball",
+   "level": 2,
+   "kind": "info",
+   "title": "Krepšinis",
+   "paragraphs": [
+    "Sakoma, kad krepšinis Lietuvoje yra antroji religija. Šalyje gyvena mažiau nei trys milijonai žmonių, tačiau Lietuvos komanda laimėjo ne vieną medalį svarbiose pasaulio varžybose.",
+    "Meilė krepšiniui prasidėjo dar prieš karą, kai Lietuvos komanda du kartus iš eilės tapo geriausia Europoje. Vėliau, kai Lietuvą valdė Sovietų Sąjunga, Kauno komandos pergalės prieš Maskvos komandas buvo daugiau nei sportas: jos žmonėms davė vilties.",
+    "Šiandien beveik kiekviename kieme galima pamatyti krepšinio lanką. Kai vyksta svarbios rungtynės, gatvės būna tuščios, o žmonės susirenka prie televizorių namuose ir baruose.",
+    "Daug lietuvių žaidžia geriausiose pasaulio komandose, ir ne vienas vaikas svajoja tapti garsiu krepšininku."
+   ],
+   "names": [
+    "Lietuvoje",
+    "Lietuvos",
+    "Europoje",
+    "Lietuvą",
+    "Sovietų Sąjunga",
+    "Kauno",
+    "Maskvos"
+   ],
+   "glosses": [
+    {
+     "word": "lanką",
+     "reading": "",
+     "meaning": "hoop"
+    }
+   ]
+  },
+  {
+   "id": "lt-b1-new-job",
+   "level": 2,
+   "kind": "story",
+   "title": "Pirmoji savaitė naujame darbe",
+   "paragraphs": [
+    "Agnė visada svajojo dirbti su gyvūnais. Kai ji baigė universitetą Kaune, ji ilgai ieškojo darbo, kol pagaliau gavo pasiūlymą iš mažos gyvūnų ligoninės Šiauliuose.",
+    "Pirmoji savaitė buvo sunkesnė, nei ji tikėjosi. Pirmą dieną atvežė šunį, kuriam automobilis sulaužė koją, ir Agnei teko padėti kitai gydytojai per operaciją. Ji labai bijojo, bet stengėsi būti rami.",
+    "Kitomis dienomis buvo ramiau. Agnė suprato, kad kalbėtis su gyvūnų šeimininkais yra ne mažiau svarbu nei gydyti gyvūnus.",
+    "Penktadienį šuo jau galėjo vaikščioti. Jo šeimininkė atnešė didelį tortą visai ligoninei. Tą vakarą Agnė grįžo namo pavargusi, bet ji žinojo, kad pasirinko tinkamą profesiją."
+   ],
+   "names": [
+    "Agnė",
+    "Agnei",
+    "Kaune",
+    "Šiauliuose"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "lt-b1-kaziukas",
+   "level": 2,
+   "kind": "info",
+   "title": "Kaziuko mugė",
+   "paragraphs": [
+    "Kiekvienais metais kovo pradžioje Vilniuje vyksta Kaziuko mugė, viena seniausių ir didžiausių Lietuvos mugių. Ji turi daugiau nei keturių šimtų metų istoriją.",
+    "Į mugę atvažiuoja žmonės iš visos Lietuvos ir kitų šalių. Jie parduoda medinius šaukštus, indus, krepšius, drabužius ir daug kitų rankų darbo daiktų.",
+    "Svarbiausias mugės simbolis yra verba. Tai iš sausų gėlių ir žolių padaryta puokštė, kurią žmonės perka ir laiko namuose visus metus. Taip pat būtina paragauti riestainių ir medaus.",
+    "Mugė vyksta kelias dienas. Kol ji vyksta, senamiesčio gatvės būna pilnos žmonių nuo ryto iki vakaro."
+   ],
+   "names": [
+    "Vilniuje",
+    "Kaziuko",
+    "Lietuvos"
+   ],
+   "glosses": [
+    {
+     "word": "verba",
+     "reading": "",
+     "meaning": "Easter palm (dried-flower bouquet)"
+    },
+    {
+     "word": "puokštė",
+     "reading": "",
+     "meaning": "bouquet"
+    },
+    {
+     "word": "riestainių",
+     "reading": "",
+     "meaning": "ring-shaped rolls"
+    }
+   ]
+  },
+  {
+   "id": "lt-b1-doctor",
+   "level": 2,
+   "kind": "dialogue",
+   "title": "Pas gydytoją",
+   "paragraphs": [
+    "— Laba diena, prašom sėstis. Kas jums negerai?",
+    "— Laba diena, daktare. Jau kelias savaites blogai miegu ir dažnai skauda galvą.",
+    "— Ar pastaruoju metu turėjote daug streso?",
+    "— Taip, darbe daug naujų dalykų. Dažnai dirbu iki vėlaus vakaro ir valgau prie kompiuterio.",
+    "— Suprantu. O ar daug judate?",
+    "— Anksčiau bėgdavau, bet dabar man trūksta laiko.",
+    "— Pirmiausia patikrinsiu jūsų kraujo spaudimą. Jis truputį per aukštas. Patarčiau kasdien bent pusvalandį pasivaikščioti ir vakare mažiau žiūrėti į ekraną.",
+    "— O vaistų reikės?",
+    "— Kol kas ne. Bet jei po mėnesio vis dar bus blogai, padarysime kraujo tyrimus.",
+    "— Gerai, pabandysiu. Ačiū, daktare."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "pastaruoju metu",
+     "reading": "",
+     "meaning": "lately"
+    },
+    {
+     "word": "spaudimą",
+     "reading": "",
+     "meaning": "pressure (kraujo spaudimas: blood pressure)"
+    },
+    {
+     "word": "tyrimus",
+     "reading": "",
+     "meaning": "tests"
+    }
+   ]
+  },
+  {
+   "id": "lt-b1-spit",
+   "level": 2,
+   "kind": "info",
+   "title": "Kuršių nerija",
+   "paragraphs": [
+    "Kuršių nerija yra siaura žemės juosta tarp Baltijos jūros ir Kuršių marių. Jos ilgis beveik šimtas kilometrų, o jos pietų dalis priklauso Rusijai.",
+    "Čia yra labai aukštos kopos, kurios juda. Prieš kelis šimtus metų žmonės naudojo daug medžių, ir miškai beveik dingo. Tada vėjas pradėjo nešti smėlį, ir po smėliu dingo net keli kaimai. Tik devynioliktame amžiuje žmonės pradėjo sodinti medžius, kad smėlis liktų vietoje.",
+    "Šiandien Kuršių nerija yra nacionalinis parkas ir pasaulio paveldo dalis. Vasarą čia atvažiuoja tūkstančiai žmonių, kurie mėgsta ramius paplūdimius, miškus ir mažus medinius namus Nidoje.",
+    "Lankytojai turi laikytis taisyklių: vaikščioti galima tik takais, nes augalai, kurie laiko smėlį, labai silpni."
+   ],
+   "names": [
+    "Kuršių nerija",
+    "Kuršių marių",
+    "Baltijos",
+    "Rusijai",
+    "Nidoje"
+   ],
+   "glosses": [
+    {
+     "word": "juosta",
+     "reading": "",
+     "meaning": "strip"
+    },
+    {
+     "word": "kopos",
+     "reading": "",
+     "meaning": "dunes"
+    },
+    {
+     "word": "paveldo",
+     "reading": "",
+     "meaning": "heritage"
+    }
+   ]
+  }
+ ]
+}
