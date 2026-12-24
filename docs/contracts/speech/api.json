@@ -18,7 +18,7 @@
  },
  "status": {
   "route": "GET /api/speech",
-  "_doc": "enabled is false when the engine is missing, QINQIN_SECRET is unusable, no speech pack is installed or the administrator's switch is off; languages is then []. languages: one row per installed pack, sorted by lang; voices always [\"female\", \"male\"]; pack {id, version, licence, attribution} for the credit. maxTextRunes repeats limits.maxTextRunes. A client hides every natural-voice control unless enabled is true and its language is listed.",
+  "_doc": "enabled is false when the engine is missing, QINQIN_SECRET is unusable, no speech pack is installed or the administrator's switch is off; languages is then []. languages: one row per language with an installed pack, sorted by lang; voices: [\"female\", \"male\"] for a Kokoro pack, and for a Piper language (one pack per voice) the voices of its installed packs, female first; pack {id, version, licence, attribution} for the credit (a Piper language: its first pack by id, the one that speaks when the voice asked for is not installed). A client asks for the learner's voice even when it is not listed, and the server speaks with that first pack. maxTextRunes repeats limits.maxTextRunes. A client hides every natural-voice control unless enabled is true and its language is listed.",
   "keys": ["enabled", "languages", "maxTextRunes"],
   "languageKeys": ["lang", "voices", "pack"],
   "packKeys": ["id", "version", "licence", "attribution"],
