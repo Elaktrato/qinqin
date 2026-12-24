@@ -102,9 +102,11 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 // written exactly as typed and those #835 already put there (lemmasFirst),
 // before every other hit (a prefix match such as cómic for comí, or the word
 // itself found as a prefix: geh finds gehen first), within the search's
-// limit. Only an inflection counts: a word the lookup reaches only by another
-// spelling or accents (lookup.Inflected) or that only points at another word
-// (lexicon.VariantOnly) is left out. A character search, one narrowed to a
+// limit. Only an inflection counts (lookup.Inflected): a word the lookup
+// reaches only by another spelling or accents, a clitic's pronoun, a
+// contraction's part (al → a, el) and an entry that only points at another
+// word (lexicon.VariantOnly, which keeps its own place among the hits) are
+// left out; a verb with an attached pronoun counts (comerlo → comer). A character search, one narrowed to a
 // level list, a query with a space, a language with a code pack (Chinese,
 // Japanese: their readings rank in the search itself) and a query the lookup
 // matches only in part or as written keep their hits.
@@ -146,15 +148,17 @@ func (s *dictAPI) withFormHits(ctx context.Context, store lexicon.Store, q lexic
 	if err != nil {
 		return nil, err
 	}
+	entries = slices.DeleteFunc(entries, lexicon.VariantOnly)
+	if len(entries) == 0 {
+		return hits, nil
+	}
 	out := make([]lexicon.SearchHit, 0, len(hits)+len(entries))
 	out = append(out, hits[:head]...)
 	for _, e := range entries {
-		if !lexicon.VariantOnly(e) {
-			out = append(out, lexicon.SearchHit{Entry: e, Source: lexicon.SourceForm})
-		}
+		out = append(out, lexicon.SearchHit{Entry: e, Source: lexicon.SourceForm})
 	}
 	for _, h := range hits[head:] {
-		if !slices.Contains(ids, h.Entry.ID) {
+		if !slices.ContainsFunc(entries, func(e lexicon.Entry) bool { return e.ID == h.Entry.ID }) {
 			out = append(out, h)
 		}
 	}

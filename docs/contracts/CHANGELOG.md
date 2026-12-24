@@ -11,7 +11,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   or form index: `comí` → comer, `먹었어요` → 먹다, `valgiau` → valgyti) also finds the words it is a form of, with
   `source: "form"`, in the lookup's order, after the hits written exactly as typed (and #835's form words) and before
   every other hit, a word found as a prefix moving up (`habla` finds hablar first), within the limit. Only an
-  inflection counts, not another spelling, other accents or an attached pronoun alone, nor a variant-only entry; not
+  inflection counts (a verb with an attached pronoun too: `comerlo` finds comer), not another spelling or other
+  accents alone, a clitic's pronoun or a contraction's part (`al` does not find a, el), nor a variant-only entry; not
   for `kind=character`, a `scheme` filter, a query with a space, or Chinese and Japanese (their readings rank in the
   search). The answer's shape is unchanged. The device's search does not do this. (Contracts 287 to 290 are taken by
   branches ahead in the merge queue.)

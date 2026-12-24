@@ -18,7 +18,8 @@ before comer). A search on the device while offline has no form index and keeps 
 takes endings off (a lemmatizer table or a form index): Spanish `comí` finds comer, Lithuanian `valgiau` valgyti,
 Korean `먹었어요` 먹다 and `학교에서` 학교, Russian `детей` ребёнок. The word comes right after any entry written exactly
 as you typed and before the words that only start that way (`comí` lists comer before cómic). The whole query must be
-one word and the form: `학교가요` finds no form. Chinese and Japanese search by their readings instead. A search on
+one word and the form: `학교가요` finds no form, and `al` does not add a and el. A character search or one narrowed to a
+level list gets no form words, and Chinese and Japanese search by their readings instead. A search on
 the device while offline does not do this.
 
 Readings you can search by: pinyin and bopomofo for Chinese, kana (and romaji) for Japanese.

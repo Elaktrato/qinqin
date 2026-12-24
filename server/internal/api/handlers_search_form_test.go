@@ -91,8 +91,8 @@ func TestSearchFindsTheWordOfAnInflectedForm(t *testing.T) {
 			t.Errorf("%s = %v, want %v", text, got, want)
 		}
 	}
-	// 학교가요 is read only in part (학교); a character search and a level filter add nothing.
-	for _, q := range [][]string{{"학교가요"}, {"학교에서", "kind", "character"}, {"학교에서", "scheme", "ko-levels"}} {
+	// 학교가요 is read only in part (학교); a character search, a level filter and two words add nothing.
+	for _, q := range [][]string{{"학교가요"}, {"학교에서", "kind", "character"}, {"학교에서", "scheme", "ko-levels"}, {"학교에서 먹었어요"}} {
 		if got := search(q[0], q[1:]...); slices.Contains(got, "학교:form") {
 			t.Errorf("%v = %v, want no form hit", q, got)
 		}

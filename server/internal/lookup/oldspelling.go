@@ -3,6 +3,7 @@ package lookup
 import (
 	"context"
 	"slices"
+	"strings"
 	"unicode"
 
 	"qinqin/internal/lang"
@@ -17,12 +18,19 @@ const (
 	otherAccentsReason  = "other accents"
 )
 
+// contractionPartReason is the form index's label of a contraction's part
+// (CNTR: al → a, el; lemmaforms labelGroups).
+const contractionPartReason = "part of a contraction"
+
 // Inflected reports whether a lookup match's reasons name an inflection,
-// not only another spelling, other accents or an attached pronoun (the
-// clitic probe): what search counts as a word's inflected form.
+// what search counts as a word's inflected form: not only another spelling
+// or other accents, not the pronoun a clitic probe took off (chama-se → se)
+// and not a contraction's part (al → a, el). A verb with an attached
+// pronoun (comerlo → comer) counts.
 func Inflected(reasons []string) bool {
 	return slices.ContainsFunc(reasons, func(r string) bool {
-		return r != olderSpellingReason && r != otherAccentsReason && r != cliticReason
+		return r != olderSpellingReason && r != otherAccentsReason && r != cliticReason &&
+			!strings.Contains(r, contractionPartReason)
 	})
 }
 
