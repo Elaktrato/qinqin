@@ -58,7 +58,7 @@
 	}
 	rt {
 		font-family: var(--font-ui);
-		font-size: 0.5em;
+		font-size: var(--font-size-xs);
 		color: var(--text-secondary);
 	}
 	u {
