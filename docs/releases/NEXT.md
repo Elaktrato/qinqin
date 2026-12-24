@@ -10,6 +10,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Starter mode for Spanish (#207).** A Spanish workspace now gets Starter mode and its offer on Home: the 151
+  everyday words of the Spanish of Spain with pictures (coche, zumo, móvil, patata …). Each card shows the picture and
+  the noun with its article, so you learn its gender with it (el gato, la casa, las gafas, and el agua, as Spanish says
+  it), then the word with the picture as a hint, then the normal card; the IPA stays on the back. The words come from
+  the Spanish dictionary packs (`es-words` with `enwiktionary-es-en` or `dewiktionary-es-de`).
 - **Specialised courses and a courses overview.** **Courses** now opens an overview with one card per course of your
   workspace's language: the base course (the course you had) first, then specialised courses for one situation or
   use, which mix words, grammar, notes and dialogues. Your progress in the base course stays as it was. Cards have room
@@ -298,6 +303,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   against a short stroke more than against a long one, so a stroke like the second of 着 is accepted about 19 times in
   20 instead of 8 in 10. A stroke drawn backwards or out of order is still not accepted, and two dots drawn in one
   motion (兴, 学) are still not taken for one. This holds for Chinese, Japanese and Korean Hanja writing alike.
+- **Spanish dictionary (#207).** The object pronouns *lo*, *les* and *os* are words of the dictionary, and *me*, *te*,
+  *nos*, *la*, *los* and *las* show their object meanings (*me*: "me (direct/indirect object), myself", „mich, mir“);
+  escribir's table no longer offers Argentina's *escripto* (nor the other forms of the Americas only, such as
+  *descripto*); every ≈ A1–A2 word has a German meaning (*en* „in, an, auf“, *muy* „sehr“, *olvidar* „vergessen“,
+  *quién* „wer?“ and some eighty others); the sentence packs say "an English translation". Words take Madrid's
+  pronunciation, not Andalusia's (*el* /el/, *estar* /esˈtaɾ/), and the ≈ A1–A2 words lose about 470 rare meanings
+  that crowded their cards (*mayo* "maypole", *abuelo* "loose tufts of hair"). The level list is called "Spanish
+  levels (estimated)". The Spanish packs need a rebuild.
+- **Search and lookup order.** Searching a meaning lists the words with that meaning on its own first: `hello` finds
+  Spanish *hola* before *ese* "(Mexico, informal) hello". A search for an inflected form finds its word first (`comí`:
+  *comer*, `hablábamos`: *hablar*), and the Reader shows *hermana* "sister" before *hermano*'s feminine. The course
+  widget on Home writes its numbers with thousands separators.
 - The Reader's Deck button offers every deck even when the decks arrive a moment after the word's popup opens (a course
   lesson's deck just before you opened the Reader); before, it could add the word straight to General.
 - **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning

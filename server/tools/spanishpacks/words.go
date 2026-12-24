@@ -256,12 +256,21 @@ func (lx *lexicon) englishSenses(e kEntry) []sense { return lx.senses(e, false) 
 var wordFormRe = regexp.MustCompile(`^(female equivalent of|comparative degree of)\b`)
 
 // pronounFormRe is a pronoun form's sense that makes a word of its own: the neuter demonstratives (eso, esto, aquello),
-// the prepositional forms (ti, mí) and the plural subject pronouns (ellos, ellas). Not mucha, otras or suya, whose
-// table entry is enough.
-var pronounFormRe = regexp.MustCompile(`^(neuter (singular )?of|prepositional (form )?of|plural of (él|ella)\b)`)
+// the prepositional forms (ti, mí), the plural subject pronouns (ellos, ellas) and the object and reflexive pronouns
+// (lo, la, los, las, les, me, te, nos, os: "accusative of él", "(personal) dative of yo: to me", "reflexive of
+// nosotros"), which English Wiktionary writes as forms of the subject pronoun. Not mucha, otras or suya, whose table
+// entry is enough.
+var pronounFormRe = regexp.MustCompile(`^(\([^()]*\) )?(neuter (singular )?of|prepositional (form )?of|plural of (él|ella)\b|` +
+	`(accusative|dative|reflexive)( and (accusative|dative))? of)`)
+
+// ownFormSense reports whether a form's sense of a pronoun or determiner page is a meaning of the word: one that
+// pronounFormRe names.
+func ownFormSense(e kEntry, s kSense) bool {
+	return (e.Pos == "pron" || e.Pos == "det") && pronounFormRe.MatchString(glossOf(s))
+}
 
 // wordForm reports whether a page of forms is also an entry of its own, with its form senses as meanings (eso,
-// ellos, ti, sobrina, enfermera, peor). Its forms still go to the form index.
+// ellos, ti, lo, les, sobrina, enfermera, peor). Its forms still go to the form index.
 func wordForm(e kEntry) bool {
 	re := wordFormRe
 	if e.Pos == "pron" || e.Pos == "det" {
@@ -274,7 +283,7 @@ func wordForm(e kEntry) bool {
 func (lx *lexicon) senses(e kEntry, keepForms bool) []sense {
 	var out []sense
 	for _, s := range withParents(e) {
-		if len(s.FormOf) > 0 && len(s.AltOf) == 0 && !keepForms {
+		if len(s.FormOf) > 0 && len(s.AltOf) == 0 && !keepForms && !ownFormSense(e, s) {
 			continue
 		}
 		g := glossOf(s)

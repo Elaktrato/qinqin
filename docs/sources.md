@@ -472,8 +472,9 @@ everyday Malaysian words, with local ones (masjid, kelapa, nanas, tembikai, oran
 the card shows the meaning of `enwiktionary-ms-en` (four words, matahari, sup, tiket and sofa, of `ms-en-ai`). The Spanish list (#207)
 names each word's `es-words` entry by its key the same way as the Portuguese one, with an English and a German gloss; its 151 words are words
 of the Spanish of Spain (coche, zumo, móvil, ordenador, patata), never one `es-words` labels Latin American, and it
-reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-words` key); Spanish has no Starter mode
-yet. The Korean list (#209) names each word's `ko-words` entry by its
+reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-words` key); the card shows the meaning of
+`enwiktionary-es-en` or `dewiktionary-es-de` and the article the noun's `es-words` grammar gives (el agua for a feminine
+noun with a stressed initial a). The Korean list (#209) names each word's `ko-words` entry by its
 key (`krdict:<id>`, so 사과 is the apple, not the apology), with an English and a German gloss; its 153 words are
 beginner words of the Basic Korean Dictionary but one intermediate word (포크), and the card shows the meaning of `krdict-en`
 and the word's standard pronunciation (`pron`) where it differs from the spelling. The Lithuanian list (#206)

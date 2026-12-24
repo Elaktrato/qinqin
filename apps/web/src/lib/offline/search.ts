@@ -313,22 +313,24 @@ function toneMatch(language: string, text: string): ((r: Reading, prefix: boolea
  * the entry plain.
  */
 function glossRanked(
-	found: readonly { entry: EntryRecord; mark: RudeMark | null }[],
+	found: readonly { entry: EntryRecord; mark: RudeMark | null; fit: number }[],
 	limit: number,
 	out: OfflineHitId[],
 	seen: Set<number>,
 	inScope: (e: EntryRecord) => boolean
 ): void {
-	const byId = new Map<number, { entry: EntryRecord; plain: boolean; mark: RudeMark | null }>();
+	const byId = new Map<number, { entry: EntryRecord; plain: boolean; mark: RudeMark | null; fit: number }>();
 	for (const h of found) {
 		if (!inScope(h.entry)) continue;
-		const had = byId.get(h.entry.id) ?? { entry: h.entry, plain: false, mark: null };
+		const had = byId.get(h.entry.id) ?? { entry: h.entry, plain: false, mark: null, fit: FIT_PARTIAL };
 		had.plain ||= h.mark === null;
 		had.mark = stronger(had.mark, h.mark);
+		had.fit = Math.min(had.fit, h.fit);
 		byId.set(h.entry.id, had);
 	}
 	const ranked = [...byId.values()].sort((a, b) => rankCompare(a.entry, b.entry));
-	for (const h of [...ranked.filter((r) => r.plain), ...ranked.filter((r) => !r.plain)]) {
+	const plain = ranked.filter((r) => r.plain).sort((a, b) => a.fit - b.fit);
+	for (const h of [...plain, ...ranked.filter((r) => !r.plain)]) {
 		if (out.length >= limit) return;
 		if (seen.has(h.entry.id)) continue;
 		seen.add(h.entry.id);
@@ -340,32 +342,60 @@ function glossRanked(
 	}
 }
 
+/** How well a gloss fits the query (glossFit), best first, as the server's lexicon.glossFit. */
+const FIT_WHOLE = 0;
+const FIT_LABELLED = 1;
+const FIT_PARTIAL = 2;
+
+/**
+ * glossFit: whether one of a gloss's meanings, the parts between commas and semicolons, is the query (lowercased),
+ * with or without a leading label in brackets. A whole meaning ranks before a labelled one before a mere substring
+ * (hola, "hello, hi, hey", before ese, "(Mexico, informal) hello", before sí, "hello? (used when answering a phone
+ * call)"; #207).
+ */
+export function glossFit(gloss: string, lower: string): number {
+	let g = gloss.trim().toLowerCase();
+	let fit = FIT_WHOLE;
+	const label = /^\([^()]*\)/.exec(g);
+	if (label) {
+		g = g.slice(label[0].length);
+		fit = FIT_LABELLED;
+	}
+	return g.split(/[,;]/).some((part) => part.trim() === lower.trim()) ? fit : FIT_PARTIAL;
+}
+
 /**
  * glossTier: the records with a gloss a word of which the query starts, each with the rude mark of its matching
  * glosses (glossRudeMark; null when one of them is plain, #789).
  */
-async function glossTier(db: OfflineDB, lower: string): Promise<{ entry: EntryRecord; mark: RudeMark | null }[]> {
+async function glossTier(
+	db: OfflineDB,
+	lower: string
+): Promise<{ entry: EntryRecord; mark: RudeMark | null; fit: number }[]> {
 	const words = glossWords([lower]);
 	if (words.length === 0) return [];
 	// The longest word narrows best.
 	const key = words.reduce((a, b) => (b.length > a.length ? b : a));
 	const candidates = await db.entriesByGlossWord(key, TIER_CAP);
 	const dicts = await keptDictionaries(db);
-	const out: { entry: EntryRecord; mark: RudeMark | null }[] = [];
+	const out: { entry: EntryRecord; mark: RudeMark | null; fit: number }[] = [];
 	for (const entry of candidates) {
 		let plain = false;
 		let mark: RudeMark | null = null;
+		let fit = FIT_PARTIAL;
 		// The explicit words read a gloss in its own language (#799).
 		const glossLanguage = glossLanguageOf(dicts.get(entry.dict));
 		for (const sense of await db.sensesOf(entry.dict, entry.rev, entry.id))
 			for (const gloss of sense.glosses) {
 				if (!startsAtWord(gloss.toLowerCase(), lower)) continue;
 				const m = glossRudeMark({ ...sense, glossLanguage }, gloss);
-				if (m === null) plain = true;
-				else mark = stronger(mark, m);
+				if (m === null) {
+					plain = true;
+					fit = Math.min(fit, glossFit(gloss, lower));
+				} else mark = stronger(mark, m);
 			}
-		if (plain) out.push({ entry, mark: null });
-		else if (mark !== null) out.push({ entry, mark });
+		if (plain) out.push({ entry, mark: null, fit });
+		else if (mark !== null) out.push({ entry, mark, fit });
 	}
 	return out;
 }

@@ -1002,11 +1002,11 @@
    "query": "money",
    "expect": [
     [
-     84,
+     85,
      "gloss"
     ],
     [
-     85,
+     84,
      "gloss"
     ]
    ]

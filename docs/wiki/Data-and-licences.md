@@ -665,10 +665,13 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
 
 - `es-words` (language-only, no meanings): every word with the IPA of Spain as its reading (type `ipa`: English
   Wiktionary lists Spain's distinción first, *hacer* /aˈθeɾ/), its part of speech and grammar (gender, `common` for
-  *el/la estudiante*, plural and feminine forms) and its conjugation tables without voseo's forms
+  *el/la estudiante*, plural and feminine forms) and its conjugation tables without voseo's forms, forms of the
+  Americas only (*escripto*, which the form index keeps) or archaic ones
   ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)), and
   the attrs `variety` (`ES` Spain only, `LatAm` Latin America only, `old` a spelling no longer used) and `spelling`
-  (the headword of another spelling: *zebra* leads to *cebra*). Misspellings are left out.
+  (the headword of another spelling: *zebra* leads to *cebra*). Misspellings are left out. The object and reflexive
+  pronouns (*lo*, *la*, *les*, *me*, *nos*, *os*), which English Wiktionary writes as forms of the subject pronoun, are
+  words of their own with those senses as meanings.
 - `enwiktionary-es-en` and `dewiktionary-es-de`: the English and German meanings, one pack per language pair, keyed to
   the `es-words` entries; Spain's and common senses first, Latin American ones last with their label ("(Latin America)
   car", "(Peru) bus"). German Wiktionary has few Spanish entries, so a word with no meaning in a pair takes the German
@@ -684,7 +687,8 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   grammemes").
 - `es-frequency` (#207, plan S3) and `es-levels` (#203): the frequency ranks of the `es-words` words, from Hermit
   Dave's FrequencyWords list for Spanish (OpenSubtitles 2018, CC BY-SA 4.0 content; pinned in
-  `server/tools/ptfrequency/es/pin.json`), and estimated A1–B2 levels, "not official Instituto Cervantes levels".
+  `server/tools/ptfrequency/es/pin.json`), and estimated A1–B2 levels ("Spanish levels (estimated)", not the official
+  Instituto Cervantes levels).
   `go run ./tools/ptfrequency --language es` builds them with the Portuguese rules (forms count for their words, the
   stoplist `es/stoplist.tsv`), plus two Spanish ones: a short form before the noun (*muy*, *gran*, *primer*) keeps its
   own count, and a spelling no longer used counts for today's (*sólo* for *solo*). Latin American words keep a rank but

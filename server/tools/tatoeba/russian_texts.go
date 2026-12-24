@@ -23,7 +23,7 @@ func ruNotice(p FiledPack, date string, perWord int) string {
 		"some are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). " +
 		"Each sentence shows its owner (as listed by Tatoeba) and links to its page on Tatoeba, where it is shown in the app; " +
 		"all of them are also listed in the pack's credits.tsv.\n\n" +
-		"qinqin chose these sentences with a program: it kept sentences with a " + tr + " translation, dropped flagged, " +
+		"qinqin chose these sentences with a program: it kept sentences with " + withArticle(tr) + " translation, dropped flagged, " +
 		"negatively reviewed, duplicate and unsuitable ones and those with words its form index does not know, and filed each " +
 		"under the dictionary words its words are forms of, through the ru-forms index (OpenRussian and OpenCorpora, " +
 		"[CC BY-SA 4.0](" + bySAURI + ")), at most " + fmt.Sprint(perWord) + " a word, shortest first; a word that could be a form of " +
@@ -87,7 +87,7 @@ its contributors.
 - Licence check: Tatoeba's downloads page as read on {{.ExportDate}}:
   {{.Statement}}
 - Changes: qinqin's tool server/tools/tatoeba selected the sentences with
-  rules.json (SHA-256 {{.RulesSum}}): only sentences with a {{.Translation}}
+  rules.json (SHA-256 {{.RulesSum}}): only sentences with {{.ATranslation}}
   translation; orphaned, flagged, negatively reviewed, deny-listed,
   near-duplicate and too short or long (over {{.MaxRunes}} characters)
   sentences dropped, and those with a word the form index does not know; at

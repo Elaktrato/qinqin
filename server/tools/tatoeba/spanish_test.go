@@ -220,3 +220,18 @@ func TestPreferPOS(t *testing.T) {
 		t.Errorf("no listed part of speech: %v", got)
 	}
 }
+
+// TestNoticeArticle: a pack's texts name its translation language with the right article ("an English
+// translation", "a German translation"), as the Spanish notice writes it.
+func TestNoticeArticle(t *testing.T) {
+	for name, want := range map[string]string{"English": "an English", "German": "a German"} {
+		if got := withArticle(name); got != want {
+			t.Errorf("withArticle(%q) = %q, want %q", name, got, want)
+		}
+	}
+	for gloss, want := range map[string]string{"": "with an English translation", "de": "with a German translation"} {
+		if n := esNotice(FiledPack{GlossLanguage: gloss}, "2026-12-23", 5); !strings.Contains(n, want) {
+			t.Errorf("notice (%q) lacks %q:\n%s", gloss, want, n)
+		}
+	}
+}
