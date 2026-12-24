@@ -28,14 +28,14 @@
 				"items": 2,
 				"short": 1,
 				"instruction": {
-					"zh": "把句子放进短文中合适的位置。每个句子只用一次。",
-					"en": "Put each sentence into the right gap in the text. Each sentence is used once.",
-					"de": "Setze jeden Satz in die passende Lücke im Text. Jeder Satz wird einmal verwendet.",
-					"es": "Coloca cada frase en el hueco adecuado del texto. Cada frase se usa una vez.",
-					"hr": "Stavi svaku rečenicu u odgovarajuću prazninu u tekstu. Svaka se rečenica koristi jednom.",
-					"ja": "それぞれの文を本文の合う空欄に入れてください。どの文も一回ずつ使います。",
-					"ko": "각 문장을 글의 알맞은 빈칸에 넣으세요. 각 문장은 한 번씩 씁니다.",
-					"ms": "Letakkan setiap ayat di tempat kosong yang sesuai dalam teks. Setiap ayat digunakan sekali."
+					"zh": "把句子放进短文中合适的位置。每个句子最多用一次，有一个句子用不上。",
+					"en": "Put the sentences into the right gaps in the text. Each sentence is used once at most; one is left over.",
+					"de": "Setze die Sätze in die passenden Lücken im Text. Jeder Satz wird höchstens einmal verwendet; einer bleibt übrig.",
+					"es": "Coloca las frases en los huecos adecuados del texto. Cada frase se usa como mucho una vez; sobra una.",
+					"hr": "Stavi rečenice u odgovarajuće praznine u tekstu. Svaka se rečenica koristi najviše jednom; jedna ostaje višak.",
+					"ja": "文を本文の合う空欄に入れてください。どの文も使うのは一回までで、一つは使いません。",
+					"ko": "문장을 글의 알맞은 빈칸에 넣으세요. 각 문장은 한 번까지만 쓰고, 한 문장은 남습니다.",
+					"ms": "Letakkan ayat-ayat itu di tempat kosong yang sesuai dalam teks. Setiap ayat digunakan sekali sahaja paling banyak; satu ayat tidak digunakan."
 				}
 			},
 			{

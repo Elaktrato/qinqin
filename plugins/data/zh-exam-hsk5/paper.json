@@ -25,13 +25,13 @@
 			"items": 2,
 			"short": 1,
 			"instruction": {
-				"zh": "把下面几段话排成正确的顺序：依次选出排在第一、第二……的那一段。",
+				"zh": "把下面几个部分排成正确的顺序：依次选出排在第一、第二……的那一部分。",
 				"en": "Put the parts in the right order: for each place, choose the part that comes first, second, and so on.",
 				"de": "Bring die Teile in die richtige Reihenfolge: Wähle für jede Stelle den Teil, der an erster, zweiter usw. Stelle kommt.",
-				"es": "Ordena las partes: para cada posición, elige la parte que va primero, segundo, etc.",
+				"es": "Ordena las partes: para cada posición, elige la parte que va en primer lugar, en segundo, etc.",
 				"hr": "Poredaj dijelove pravim redom: za svako mjesto odaberi dio koji dolazi prvi, drugi i tako dalje.",
 				"ja": "各部分を正しい順番に並べてください。それぞれの位置に、一番目、二番目……に来る部分を選びます。",
-				"ko": "글의 부분들을 바른 순서로 놓으세요. 각 자리마다 첫째, 둘째… 로 오는 부분을 고르세요.",
+				"ko": "글의 부분들을 바른 순서로 놓으세요. 각 자리마다 첫째, 둘째…로 오는 부분을 고르세요.",
 				"ms": "Susun bahagian-bahagian itu mengikut urutan yang betul: bagi setiap kedudukan, pilih bahagian yang datang pertama, kedua dan seterusnya."
 			}
 		},

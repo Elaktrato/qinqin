@@ -55,13 +55,13 @@
 		"id": "hsk5-paragraph-order-0005",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["有了它们以后，快递员就不用一次次跑了，可以先把东西放进柜子里，再把一个号码发到收件人的手机上。", "收件人回家时，在柜子上输入这个号码，就能取出自己的东西。", "不过，这种方便并不适合每个人：有些老人不太会用，东西放久了还要另外交钱。", "现在，在很多城市的小区里，都能看到一排排的快递柜，用来放快递。", "这些柜子出现以前，快递员送东西时常常遇到家里没人的情况，只好一次次重新送。"],
+		"bank": ["其实，冰下面的水并没有我们想的那么冷，即使在最冷的时候，湖底的水也有四摄氏度左右。", "这是因为水在四摄氏度时最重，会沉到湖底；更冷的水反而留在上面，慢慢结成了冰。", "而且，这层冰就像一床厚被子，挡住了外面的冷空气，所以鱼可以在湖底安全地过冬。", "冬天，北方的很多湖面上会结一层厚厚的冰，人们甚至可以在上面走来走去。", "看到这样的情景，很多人会担心：湖里的鱼会不会被冻死呢？"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0005-1", "answer": 3, "explanation": {"en": "It introduces the topic: parcel lockers in city neighbourhoods."}},
-			{"id": "hsk5-paragraph-order-0005-2", "answer": 4, "explanation": {"en": "这些柜子出现以前 refers back to the lockers and describes the earlier problem."}},
-			{"id": "hsk5-paragraph-order-0005-3", "answer": 0, "explanation": {"en": "有了它们以后…不用一次次跑了 answers the problem of 一次次重新送 and explains how the lockers work."}},
-			{"id": "hsk5-paragraph-order-0005-4", "answer": 1, "explanation": {"en": "这个号码 is the number sent to the phone in the part before."}},
-			{"id": "hsk5-paragraph-order-0005-5", "answer": 2, "explanation": {"en": "不过，这种方便 turns to the drawbacks after the convenience has been explained."}}
+			{"id": "hsk5-paragraph-order-0005-1", "answer": 3, "explanation": {"en": "It sets the scene: in winter the lakes freeze over."}},
+			{"id": "hsk5-paragraph-order-0005-2", "answer": 4, "explanation": {"en": "这样的情景 points back to the frozen lake and raises the question about the fish."}},
+			{"id": "hsk5-paragraph-order-0005-3", "answer": 0, "explanation": {"en": "其实 answers the worry: the water under the ice is not that cold."}},
+			{"id": "hsk5-paragraph-order-0005-4", "answer": 1, "explanation": {"en": "这是因为 explains the four degrees just mentioned."}},
+			{"id": "hsk5-paragraph-order-0005-5", "answer": 2, "explanation": {"en": "而且 adds a second reason, the ice as a blanket, and closes with the answer."}}
 		]
 	},
 	{
@@ -146,13 +146,13 @@
 		"id": "hsk5-paragraph-order-0012",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["后来大家商量出一个办法：一楼的人不用出钱，住得越高的出钱越多，电梯也建在不挡阳光的一边。", "我父母住的是一座三十年前建的六层楼，楼里没有电梯，住的大多是老人。", "这几年，老人们年纪越来越大，上下楼越来越难，住在六楼的张爷爷已经半年没下过楼了。", "于是，有人提出在楼外加一部电梯，可是住在一楼的人觉得自己用不上，还担心电梯会挡住阳光，一直不同意。", "去年秋天，电梯终于装好了，张爷爷坐着电梯下楼，在楼下晒了一下午的太阳。"],
+		"bank": ["没想到一个星期以后，我又在车站遇见了她，她手里拿着那把伞，说已经在这里等了我好几天。", "上个月的一天傍晚，我在公交车站等车，天突然下起了大雨。", "站在我旁边的一个女孩没带伞，雨很快就把她的衣服打湿了。", "我的车先到了，上车前，我把自己的伞给了她，告诉她不用还了。", "伞上还挂着一张小纸条，上面写着：“谢谢你，那天的雨好像也没那么冷了。”"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0012-1", "answer": 1, "explanation": {"en": "It introduces the old building without a lift."}},
-			{"id": "hsk5-paragraph-order-0012-2", "answer": 2, "explanation": {"en": "这几年 describes the growing difficulty for the old people."}},
-			{"id": "hsk5-paragraph-order-0012-3", "answer": 3, "explanation": {"en": "于是 gives the proposal that follows that difficulty, and the first-floor objection."}},
-			{"id": "hsk5-paragraph-order-0012-4", "answer": 0, "explanation": {"en": "后来…办法 answers both objections of the first floor."}},
-			{"id": "hsk5-paragraph-order-0012-5", "answer": 4, "explanation": {"en": "电梯终于装好了 is the final result."}}
+			{"id": "hsk5-paragraph-order-0012-1", "answer": 1, "explanation": {"en": "It opens the story: time, place and the sudden rain."}},
+			{"id": "hsk5-paragraph-order-0012-2", "answer": 2, "explanation": {"en": "站在我旁边 introduces the girl at the same stop, caught without an umbrella."}},
+			{"id": "hsk5-paragraph-order-0012-3", "answer": 3, "explanation": {"en": "The writer's bus comes first and the writer gives her the umbrella."}},
+			{"id": "hsk5-paragraph-order-0012-4", "answer": 0, "explanation": {"en": "一个星期以后 and 那把伞 follow the gift: she waits to return it."}},
+			{"id": "hsk5-paragraph-order-0012-5", "answer": 4, "explanation": {"en": "伞上还挂着 adds the note on that returned umbrella, ending the story."}}
 		]
 	},
 	{
@@ -198,13 +198,13 @@
 		"id": "hsk5-paragraph-order-0016",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["另外，喝水也要注意方法，一次喝得太多太快，反而会给身体增加负担。", "很多人只在觉得渴的时候才喝水，其实这种习惯并不好。", "所以，我们不应该等这个信号出现了再喝水，最好每隔一两个小时就喝几口。", "因为口渴其实是身体发出的缺水信号，当我们感到渴的时候，身体已经缺水一段时间了。", "总之，少量多次、慢慢地喝，才是比较健康的喝水方式。"],
+		"bank": ["另外，花瓶不要放在阳光直接照到的地方，也不要放在空调旁边。", "很多人喜欢买鲜花放在家里，可是花插在瓶子里，往往过不了几天就没精神了。", "其次，瓶子里的水最好每天换一次，因为水放久了容易变坏，花也会跟着坏得更快。", "想让鲜花开得久一些，首先要把花的下面斜着剪掉一小段，这样它能喝到更多的水。", "只要做到这几点，一束普通的鲜花就能多开好几天。"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0016-1", "answer": 1, "explanation": {"en": "It states the common habit and the claim that it is not good."}},
-			{"id": "hsk5-paragraph-order-0016-2", "answer": 3, "explanation": {"en": "因为 explains why 这种习惯 is bad: thirst is a late signal."}},
-			{"id": "hsk5-paragraph-order-0016-3", "answer": 2, "explanation": {"en": "所以 draws the advice, and 这个信号 refers to thirst as the signal in part 2."}},
-			{"id": "hsk5-paragraph-order-0016-4", "answer": 0, "explanation": {"en": "另外 adds a second point: how to drink."}},
-			{"id": "hsk5-paragraph-order-0016-5", "answer": 4, "explanation": {"en": "总之 sums up both points."}}
+			{"id": "hsk5-paragraph-order-0016-1", "answer": 1, "explanation": {"en": "It states the problem: cut flowers soon wilt."}},
+			{"id": "hsk5-paragraph-order-0016-2", "answer": 3, "explanation": {"en": "首先 gives the first tip for keeping them longer."}},
+			{"id": "hsk5-paragraph-order-0016-3", "answer": 2, "explanation": {"en": "其次 follows 首先 with the second tip."}},
+			{"id": "hsk5-paragraph-order-0016-4", "answer": 0, "explanation": {"en": "另外 adds one more tip after the numbered ones."}},
+			{"id": "hsk5-paragraph-order-0016-5", "answer": 4, "explanation": {"en": "这几点 sums up all the tips and ends the text."}}
 		]
 	},
 	{
@@ -315,13 +315,13 @@
 		"id": "hsk5-paragraph-order-0025",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["刚开始，他很不好意思，总是一个人站在游泳池最边上练习。", "教练发现了这一点，就让一个小姑娘当他的“老师”。没想到，两个人很快成了好朋友。", "两个月后，小林已经能游五百米了。他说，比学会游泳更重要的，是他不再怕别人笑话他了。", "小林三十岁了还不会游泳，每次和朋友去海边，他只能坐在一边看别人玩儿。", "今年夏天，他终于下决心报名参加了一个游泳班，班里的同学大多是十来岁的孩子。"],
+		"bank": ["后来，爸爸在一条小街上找到了一家开了四十多年的修表店，店里的老师傅看了看，说可以试一试。", "一个月以后，老师傅打来电话，说表修好了。为了它，他花了好几个晚上。", "现在，爸爸每天都戴着这块表。他说，戴上它，就好像爷爷还在身边。", "爷爷去世的时候，给爸爸留下了一块旧手表，那是他年轻时用第一个月的工资买的。", "可是这块表早就不走了，爸爸找了好几家店，师傅们都说它太旧了，没办法修。"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0025-1", "answer": 3, "explanation": {"en": "Introduces 小林 and his problem (不会游泳); every other part uses 他 or depends on the class."}},
-			{"id": "hsk5-paragraph-order-0025-2", "answer": 4, "explanation": {"en": "今年夏天…终于下决心 is the turning point after the background and creates the class (游泳班) that later parts need."}},
-			{"id": "hsk5-paragraph-order-0025-3", "answer": 0, "explanation": {"en": "刚开始 describes his first days in the class from part 2."}},
-			{"id": "hsk5-paragraph-order-0025-4", "answer": 1, "explanation": {"en": "这一点 refers back to his standing alone in part 3."}},
-			{"id": "hsk5-paragraph-order-0025-5", "answer": 2, "explanation": {"en": "两个月后 closes the story with the result and his lesson."}}
+			{"id": "hsk5-paragraph-order-0025-1", "answer": 3, "explanation": {"en": "It introduces the old watch grandfather left behind."}},
+			{"id": "hsk5-paragraph-order-0025-2", "answer": 4, "explanation": {"en": "可是这块表 turns to the problem: it no longer runs and nobody can fix it."}},
+			{"id": "hsk5-paragraph-order-0025-3", "answer": 0, "explanation": {"en": "后来 brings the shop where an old master agrees to try."}},
+			{"id": "hsk5-paragraph-order-0025-4", "answer": 1, "explanation": {"en": "老师傅 was introduced in the part before; he calls to say it is fixed."}},
+			{"id": "hsk5-paragraph-order-0025-5", "answer": 2, "explanation": {"en": "现在 ends with the father wearing the repaired watch."}}
 		]
 	},
 	{
@@ -341,13 +341,13 @@
 		"id": "hsk5-paragraph-order-0027",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["我奶奶今年七十五岁，去年过生日时，我爸爸送了她一部手机。", "一开始，奶奶只会用它打电话，别的功能她都说太复杂，不想学。", "现在，她每天晚上都准时给我打视频电话，还学会了给我发表情。", "她把每一步都写在一个小本子上，忘了就拿出来看，练了整整一个星期。", "后来，我去外地上大学了，奶奶很想我，就让爸爸教她怎么视频聊天。"],
+		"bank": ["儿子四岁那年特别喜欢画画，拿到笔就到处画。", "有一天我下班回家，发现客厅的白墙上画满了红一块、绿一块的颜色。", "如今，儿子已经上中学了，那面墙上的画也换了一张又一张。", "我仔细一看，那些颜色还真像三个人手拉着手。第二天，我在那面墙上贴了一大张白纸，告诉他以后就画在这里。", "我正要批评他，他却拉着我的手说：“妈妈你看，这是我们一家人去公园。”"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0027-1", "answer": 0, "explanation": {"en": "Introduces 奶奶 and the phone (一部手机) that 它 in part 2 refers to."}},
-			{"id": "hsk5-paragraph-order-0027-2", "answer": 1, "explanation": {"en": "一开始 gives her first attitude: she only made calls."}},
-			{"id": "hsk5-paragraph-order-0027-3", "answer": 4, "explanation": {"en": "后来 marks the change: she wants to learn video chat because she misses me."}},
-			{"id": "hsk5-paragraph-order-0027-4", "answer": 3, "explanation": {"en": "每一步 means the steps of video chat she asked to learn in part 3."}},
-			{"id": "hsk5-paragraph-order-0027-5", "answer": 2, "explanation": {"en": "现在 gives the present result of her practice."}}
+			{"id": "hsk5-paragraph-order-0027-1", "answer": 0, "explanation": {"en": "It introduces the boy and his love of drawing everywhere."}},
+			{"id": "hsk5-paragraph-order-0027-2", "answer": 1, "explanation": {"en": "有一天 gives the event: the white wall covered in colour."}},
+			{"id": "hsk5-paragraph-order-0027-3", "answer": 4, "explanation": {"en": "我正要批评他 is the reaction to the wall; the boy explains his picture."}},
+			{"id": "hsk5-paragraph-order-0027-4", "answer": 3, "explanation": {"en": "我仔细一看 follows 妈妈你看; the mother then puts paper on the wall."}},
+			{"id": "hsk5-paragraph-order-0027-5", "answer": 2, "explanation": {"en": "如今 jumps to the present and ends the story."}}
 		]
 	},
 	{

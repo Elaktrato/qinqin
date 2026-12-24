@@ -294,9 +294,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 155 questions, reading only), which
   adds a new kind of question: sentences to put into the gaps of a text; and HSK 1 and 2 (`zh-exam-hsk1`, 75
   questions; `zh-exam-hsk2`, 100), with the pinyin over every word as on the papers; and HSK 5 (`zh-exam-hsk5`, 648
-  questions, about 18 full exams) and HSK 6 (`zh-exam-hsk6`, 712 questions, about 17), reading only, with cloze texts,
-  long texts and two new kinds of question: parts of a text to put in order (HSK 5) and sentences to put into a text
-  (HSK 6). The report scores each section out of 100 with an estimated pass at 60%. Exams are
+  questions, about 18 full exams) and HSK 6 (`zh-exam-hsk6`, 712 questions, about 17), reading only, with long texts, sentences
+  to put into a text (HSK 6) and two new kinds of question: cloze texts (a word for each numbered gap) and parts of a
+  text to put in order (HSK 5). The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
 - **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character

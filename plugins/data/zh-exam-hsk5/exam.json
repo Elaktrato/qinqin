@@ -28,13 +28,13 @@
 				"items": 2,
 				"short": 1,
 				"instruction": {
-					"zh": "把下面几段话排成正确的顺序：依次选出排在第一、第二……的那一段。",
+					"zh": "把下面几个部分排成正确的顺序：依次选出排在第一、第二……的那一部分。",
 					"en": "Put the parts in the right order: for each place, choose the part that comes first, second, and so on.",
 					"de": "Bring die Teile in die richtige Reihenfolge: Wähle für jede Stelle den Teil, der an erster, zweiter usw. Stelle kommt.",
-					"es": "Ordena las partes: para cada posición, elige la parte que va primero, segundo, etc.",
+					"es": "Ordena las partes: para cada posición, elige la parte que va en primer lugar, en segundo, etc.",
 					"hr": "Poredaj dijelove pravim redom: za svako mjesto odaberi dio koji dolazi prvi, drugi i tako dalje.",
 					"ja": "各部分を正しい順番に並べてください。それぞれの位置に、一番目、二番目……に来る部分を選びます。",
-					"ko": "글의 부분들을 바른 순서로 놓으세요. 각 자리마다 첫째, 둘째… 로 오는 부분을 고르세요.",
+					"ko": "글의 부분들을 바른 순서로 놓으세요. 각 자리마다 첫째, 둘째…로 오는 부분을 고르세요.",
 					"ms": "Susun bahagian-bahagian itu mengikut urutan yang betul: bagi setiap kedudukan, pilih bahagian yang datang pertama, kedua dan seterusnya."
 				}
 			},
@@ -221,7 +221,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "大学毕业后，小周来到上海工作。因为房租太贵，他[1]和两个陌生人一起租了一套房子。刚搬进去的时候，三个人的生活习惯[2]不同：一个喜欢晚上打游戏，一个早上五点就起床跑步，小周却特别怕吵。为了减少[3]，他们坐下来一起商量，定了几条规定：晚上十一点以后说话要小声，厨房用完要马上打扫，垃圾每人负责倒一周。[4]，大家都能遵守这些规定，关系也越来越好。周末，他们常常一起做饭、看电影。小周说，和别人一起租房不仅[5]了钱，还让他在这个陌生的城市有了朋友。"
+						"text": "去年夏天，三十岁的小周终于下决心学开车。他平时工作很忙，[1]利用周末去练习。第一次坐在司机的位置上，他紧张得手上都是汗，车刚开出去几米就停住了。教他的师傅五十多岁，话不多，却非常有[2]，同一个动作教了十几遍也从来不生气。师傅常常对他说：“开车最重要的不是技术，而是[3]：不着急，先看清楚路上的情况再说。”[4]两个月的练习，小周慢慢不害怕了，开车也越来越熟练。考试那天，他一次就[5]了。拿到驾照以后，他做的第一件事就是开车带父母去郊区玩了一天。"
 					}
 				]
 			},
@@ -230,65 +230,65 @@
 					"id": "hsk5-cloze-0003-1",
 					"choices": [
 						"只好",
-						"只是",
-						"只要",
-						"从来"
+						"难道",
+						"简直",
+						"毕竟"
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "The rent was too high, so he had no choice but to share: 只好."
+						"en": "Being busy leaves him no other choice than weekends: 只好 (have no choice but to). 难道 asks a rhetorical question, 简直 and 毕竟 do not fit."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0003-2",
 					"choices": [
-						"完全",
-						"安全",
-						"全面",
-						"完整"
+						"耐心",
+						"力气",
+						"运气",
+						"脾气"
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "Their habits were completely different, as the examples show: 完全不同."
+						"en": "Teaching the same move a dozen times without getting angry shows 耐心 (patience); 有脾气 means bad-tempered."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0003-3",
 					"choices": [
-						"收入",
-						"速度",
-						"能力",
-						"矛盾"
+						"热情",
+						"浪漫",
+						"活泼",
+						"冷静"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "They made rules to reduce conflicts between them: 减少矛盾."
+						"en": "The colon explains it: not hurrying and looking first is 冷静 (staying calm)."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0003-4",
 					"choices": [
-						"后来",
-						"以后",
-						"刚才",
-						"从前"
+						"经过",
+						"关于",
+						"对于",
+						"除了"
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "后来 introduces what happened later in a past story; 以后 alone cannot start a past sentence, 从前/刚才 do not fit the time."
+						"en": "经过 + a period of effort gives the result that follows: 经过两个月的练习."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0003-5",
 					"choices": [
-						"交换",
-						"节省",
-						"浪费",
-						"增加"
+						"超过",
+						"通过",
+						"路过",
+						"错过"
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "Sharing a flat saved money, one of two benefits linked by 不仅……还: 节省了钱."
+						"en": "One passes an exam: 考试一次就通过了."
 					}
 				}
 			]
@@ -379,7 +379,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "很多大城市都开通了夜间公交车，从晚上十一点开到第二天早上五点。坐这种车的[1]是下班很晚的人，比如饭店服务员、医院的护士和送外卖的小伙子。司机老马已经开了八年夜间公交车。他说，夜里车上人不多，但每个人都很[2]，有的一上车就睡着了。所以每到一站，他都会[3]说一遍站名，怕有人坐过了站。有一次，一个年轻人在车上发烧，老马[4]把车开到了最近的医院，等他看完病才离开。老马说：“白天的城市很热闹，晚上回家的人也需要有人为他们[5]。”"
+						"text": "每天早上，公园门口的小广场上总有一位老人在写字。他用的是一支一米多长的大毛笔，旁边放着一桶清水，地面就是他的纸。老人姓张，今年七十岁，退休前是一名中学老师。他写的字[1]漂亮又有力，常常吸引路过的人停下来看。有人问他为什么不写在纸上，他笑着说：“买纸要花钱，用清水就[2]多了。字写完过一会儿就干了，又可以接着写。”不少年轻人也[3]来跟他学，张老师总是一笔一笔地耐心教。他说，写字是为了让心静下来，写得好不好，他[4]不在乎。现在，每天都有十几个人跟他一起练，这个小广场也成了公园里最[5]的地方。"
 					}
 				]
 			},
@@ -387,66 +387,66 @@
 				{
 					"id": "hsk5-cloze-0005-1",
 					"choices": [
-						"大约",
-						"大小",
-						"大量",
-						"大多"
+						"不但",
+						"或者",
+						"而且",
+						"既"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "Most night-bus riders are late workers: 大多是."
+						"en": "既……又…… joins two qualities: 既漂亮又有力. 不但 would need 而且, not 又."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0005-2",
 					"choices": [
-						"痛苦",
-						"激动",
-						"辛苦",
-						"幸福"
+						"珍贵",
+						"宝贵",
+						"便宜",
+						"高级"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "Late workers have had a hard day, so some fall asleep at once: 很辛苦."
+						"en": "Paper costs money, so clear water is much cheaper: 便宜多了."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0005-3",
 					"choices": [
-						"大量",
-						"大胆",
-						"大型",
-						"大声"
+						"感动",
+						"移动",
+						"行动",
+						"主动"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "He says the stop name loudly so sleepers do not miss it: 大声说一遍."
+						"en": "The young people come of their own accord to learn: 主动来跟他学."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0005-4",
 					"choices": [
-						"从来",
-						"时刻",
-						"逐渐",
-						"立刻"
+						"刚",
+						"正",
+						"曾",
+						"并"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "A sick passenger: he drove to the hospital at once: 立刻."
+						"en": "并 before a negative stresses \"not at all\": 他并不在乎."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0005-5",
 					"choices": [
-						"克服",
-						"舒服",
-						"说服",
-						"服务"
+						"危险",
+						"严格",
+						"可怕",
+						"热闹"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "为……服务: someone must serve the people going home at night."
+						"en": "With a dozen people writing and passers-by watching, the square is lively: 最热闹的地方."
 					}
 				}
 			]
@@ -458,7 +458,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "搬家前，小李发现家里有很多用不着的东西：几乎没用过的咖啡机、只穿过一次的运动鞋、孩子小时候的玩具……扔了太[1]，留着又占地方。朋友建议她把这些东西放到二手交易网站上卖。[2]，小李拍了照片，写上价格，本来担心旧东西没人要，没想到第二天就有人来问。她发现，买二手东西的人[3]很多：有的是刚工作的年轻人，想省点儿钱；有的觉得这样更环保。不到一个月，她就卖掉了二十多件东西，[4]挣了一些钱，还认识了几个住在附近的朋友。现在，她买新东西前都会先想一想：我真的[5]它吗？"
+						"text": "我家有一个特别的习惯：每年春节，全家人都会穿上新衣服，站在老房子门口拍一张合影。这个习惯是爷爷三十年前开始的，一直[1]到现在。那时候家里只有一台旧相机，每次拍照，爸爸都要先把相机放好，[2]快快地跑回来站到大家中间。三十年过去了，照片里的人有了很大的[3]：爷爷奶奶的头发白了，爸爸妈妈也不再年轻，我也从一个被妈妈抱着的孩子长成了大学生。去年爷爷去世了。今年春节，我们把这三十张照片按时间[4]挂在了墙上。奶奶看了很久，说：“人会老，可是一家人在一起的[5]，照片都替我们记着呢。”"
 					}
 				]
 			},
@@ -466,66 +466,66 @@
 				{
 					"id": "hsk5-cloze-0006-1",
 					"choices": [
-						"珍惜",
-						"爱护",
-						"可惜",
-						"可靠"
+						"支持",
+						"保护",
+						"坚持",
+						"坚强"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "Throwing away nearly new things is a pity: 太可惜."
+						"en": "A habit is kept up over the years: 一直坚持到现在."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0006-2",
 					"choices": [
-						"否则",
-						"于是",
-						"但是",
-						"不过"
+						"却",
+						"再",
+						"并",
+						"曾"
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "She followed her friend's advice: 于是 marks the result."
+						"en": "先……再…… gives two steps in order: first set the camera, then run back."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0006-3",
 					"choices": [
-						"其实",
-						"其他",
-						"尤其",
-						"其中"
+						"变化",
+						"进步",
+						"成就",
+						"收获"
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "其实 'actually': she feared nobody would want old things, but in fact many people buy second-hand."
+						"en": "White hair and a baby grown into a student are changes: 有了很大的变化."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0006-4",
 					"choices": [
-						"尽管",
-						"即使",
-						"不仅",
-						"不管"
+						"顺便",
+						"顺利",
+						"顺序",
+						"程序"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "不仅……还……: she earned money and also made friends."
+						"en": "Photos are hung in order of time: 按时间顺序."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0006-5",
 					"choices": [
-						"重要",
-						"需求",
-						"必要",
-						"需要"
+						"日期",
+						"节日",
+						"日记",
+						"日子"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "Before buying she asks: do I really need it? 需要 is the only verb taking 它."
+						"en": "The days the family spent together: 在一起的日子."
 					}
 				}
 			]
@@ -1090,7 +1090,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "很多人平时不太注意喝水，等到口渴了才想起来，医生说这种习惯并不好。口渴[1]身体已经缺水了。一个成年人每天大约需要喝七八杯水，[2]天气热或者运动出了很多汗，还要多喝一些。喝水也有[3]，最好少量多次，一次喝得太多太快，反而会给身体[4]负担。另外，有些人用饮料代替白开水，觉得味道更好。可是很多饮料里含有大量的糖，喝多了[5]容易让人发胖，还会影响牙齿健康。"
+						"text": "我们平时喝的河水一点儿也不咸，可是海水却又咸又苦，这是为什么呢？原来，地面上的石头和土里都[1]盐。每次下雨，雨水都会把一部分盐带进小河里，小河流进大河，大河再把这些盐[2]到大海。河水里的盐很少，所以我们尝不出咸味。可是大海就不一样了：太阳一晒，海里的水就会慢慢跑到空中去，盐却留在了海里。这样的过程已经[3]了几亿年，海里的盐也就越来越多。科学家[4]，今天的海水还在一年年地变咸，只是速度非常慢。[5]，海水的咸味其实是陆地一点一点“送”给大海的。"
 					}
 				]
 			},
@@ -1098,66 +1098,66 @@
 				{
 					"id": "hsk5-cloze-0014-1",
 					"choices": [
-						"发明",
-						"说明",
-						"说服",
-						"明白"
+						"具有",
+						"含有",
+						"拥有",
+						"具备"
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "口渴说明身体已经缺水了: thirst shows the body already lacks water."
+						"en": "A substance contained in something: 土里含有盐. 具有 and 具备 take qualities or conditions, 拥有 takes an owner."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0014-2",
 					"choices": [
-						"尽管",
-						"如果",
-						"虽然",
-						"因此"
+						"寄",
+						"运",
+						"递",
+						"借"
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "如果天气热……还要多喝一些: a condition, 'if it is hot, drink more'."
+						"en": "Rivers carry the salt to the sea: 运到大海. 寄 is to mail, 递 to hand over, 借 to lend."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0014-3",
 					"choices": [
-						"讲课",
-						"讲究",
-						"讲座",
-						"讲话"
+						"继续",
+						"持续",
+						"连续",
+						"陆续"
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "喝水也有讲究: there is a right way to drink, explained next (少量多次)."
+						"en": "持续 + a length of time: the process has gone on for hundreds of millions of years."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0014-4",
 					"choices": [
-						"增长",
-						"加油",
-						"加强",
-						"增加"
+						"批准",
+						"反对",
+						"否认",
+						"估计"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "给身体增加负担: the fixed collocation is 增加负担, add a burden."
+						"en": "Scientists estimate (估计) that the sea is still slowly getting saltier."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0014-5",
 					"choices": [
-						"不仅",
-						"不管",
-						"不断",
-						"不如"
+						"可见",
+						"可是",
+						"可惜",
+						"可怕"
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "不仅……还会: sugary drinks not only make you fat but also harm teeth."
+						"en": "可见 draws the conclusion from what was said: the salt comes from the land."
 					}
 				}
 			]
@@ -1485,7 +1485,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "我小时候在北方长大，一直没有机会学游泳。三十五岁那年，我鼓起[1]，报名参加了一个成人游泳班。第一节课，看到泳池里大多是十来岁的孩子，我有点儿不好意思。更难的是，我特别怕水，脸一碰到水就紧张。教练没有[2]我，而是让我先站在浅水里练习呼吸，一遍又一遍。他说：“大人学游泳，关键不是学动作，而是[3]心里的害怕。”在他的鼓励下，我终于敢把头放进水里了。两个月后，我已经能[4]游二十五米。现在，游泳成了我每周[5]的运动。"
+						"text": "我女儿六岁那年，有一颗牙[1]疼了起来，晚上疼得睡不着觉。可是一说去医院，她就哭着说害怕。给她看牙的是一位年轻的女医生。医生没有马上[2]，而是先拿出一面小镜子，让女儿看看自己的牙，又拿着一只玩具熊，一边做给她看，一边给她[3]一会儿要做什么。女儿慢慢不哭了，还自己张开了嘴。看完以后，医生告诉我们，孩子的牙坏了，[4]是因为晚上吃了糖以后没有刷牙。从那以后，女儿每天早晚都[5]刷牙，再也不用我们提醒了。"
 					}
 				]
 			},
@@ -1493,66 +1493,66 @@
 				{
 					"id": "hsk5-cloze-0019-1",
 					"choices": [
-						"运气",
-						"空气",
-						"勇敢",
-						"勇气"
+						"仍然",
+						"果然",
+						"当然",
+						"突然"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "鼓起勇气: summon up courage, a fixed collocation."
+						"en": "The toothache started suddenly: 突然疼了起来. 果然 would need an earlier expectation."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0019-2",
 					"choices": [
-						"估计",
-						"表达",
-						"批准",
-						"批评"
+						"感动",
+						"动人",
+						"活动",
+						"动手"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "教练没有批评我，而是……: instead of criticising the frightened writer, the coach let them practise slowly."
+						"en": "动手 is to start the work itself: the doctor does not begin treating at once."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0019-3",
 					"choices": [
-						"服务",
-						"说服",
-						"克服",
-						"舒服"
+						"解决",
+						"理解",
+						"解释",
+						"了解"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "克服心里的害怕: overcome the fear inside."
+						"en": "She explains to the girl what she is going to do: 给她解释."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0019-4",
 					"choices": [
-						"连续",
-						"连忙",
-						"陆续",
-						"持续"
+						"主要",
+						"重要",
+						"必要",
+						"需要"
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "能连续游二十五米: swim 25 metres without stopping; 陆续/持续/连忙 do not fit this pattern."
+						"en": "主要是因为 gives the main cause of the bad tooth."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0019-5",
 					"choices": [
-						"确定",
-						"肯定",
-						"决定",
-						"固定"
+						"自然",
+						"自由",
+						"自信",
+						"自觉"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "每周固定的运动: a regular weekly exercise."
+						"en": "Brushing without being reminded is 自觉 (doing it of one's own accord)."
 					}
 				}
 			]
@@ -2512,7 +2512,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "王阿姨退休后在阳台上种起了菜。她买了几个大花盆，种上了西红柿、黄瓜和青菜。刚开始，她没有经验，每天浇很多水，[1]把菜都浇死了。后来她在网上看视频学习，才[2]原来浇水要看土的情况，土干了再浇。第二年，她的阳台变得绿绿的，西红柿结得满满的，吃都吃不完。她常常把菜送给邻居，邻居们也会送她一些自己做的点心，[3]一来，大家的关系越来越好。王阿姨说，种菜不但让她吃上了新鲜的蔬菜，还让她[4]了不少新朋友。现在，小区里已经有七八家邻居[5]她学种菜了。"
+						"text": "我住在南方的一座城市，这里冬天很少下雪，很多孩子长这么大还没见过雪。今年一月的一个早上，我打开窗户，[1]看见外面一片白色——下雪了！雪虽然不大，地上只有薄薄的一层，可是整个城市都[2]了起来。路上的行人纷纷停下来拍照，小区里的孩子们[3]手套都没戴，就跑出去玩雪。我儿子在楼下忙了一个多小时，才[4]出一个小小的雪人，还把自己的帽子给它戴上了。可惜到了中午，太阳一出来，雪就全化了。儿子站在窗前，[5]地问我：“妈妈，明年它还会来吗？”"
 					}
 				]
 			},
@@ -2520,66 +2520,66 @@
 				{
 					"id": "hsk5-cloze-0032-1",
 					"choices": [
-						"结论",
-						"效果",
-						"如果",
-						"结果"
+						"显然",
+						"果然",
+						"仍然",
+						"竟然"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "结果把菜都浇死了: as a result of overwatering, the plants died."
+						"en": "Snow is rare here, so seeing it is a surprise: 竟然. 果然 would mean it was expected."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0032-2",
 					"choices": [
-						"明确",
-						"说明",
-						"明白",
-						"表明"
+						"安静",
+						"严肃",
+						"热闹",
+						"紧急"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "才明白原来……: only then did she understand how to water."
+						"en": "People taking photos and children running out make the city lively: 热闹了起来."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0032-3",
 					"choices": [
-						"这样",
-						"同样",
-						"多样",
-						"怎样"
+						"连",
+						"把",
+						"被",
+						"对"
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "这样一来: in this way, the neighbours grew closer."
+						"en": "连……都…… stresses that they did not even put on gloves."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0032-4",
 					"choices": [
-						"叫",
-						"借",
-						"交",
-						"教"
+						"倒",
+						"挂",
+						"堆",
+						"寄"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "交了不少新朋友: growing vegetables helped her make new friends."
+						"en": "One builds a snowman by piling snow: 堆雪人."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0032-5",
 					"choices": [
-						"接着",
-						"沿着",
-						"随着",
-						"跟着"
+						"得意",
+						"骄傲",
+						"兴奋",
+						"失望"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "跟着她学种菜: several households now learn from her."
+						"en": "The snowman has melted (可惜), so the boy asks sadly, disappointed: 失望地问."
 					}
 				}
 			]
@@ -2828,7 +2828,7 @@
 			"passage": {
 				"texts": [
 					{
-						"text": "我是一个没有方向感的人，出门全靠手机地图。今年春天去南方一个小城旅行，手机突然没电了，我一下子像[1]了眼睛一样，完全分不清方向。[2]我站在路边不知道怎么办的时候，一位卖水果的大爷主动问我要去哪儿。听说我要去火车站，他不但给我[3]了路线，还在纸上画了一张简单的地图。我拿着地图走，二十分钟就[4]到了车站。上车后，我看着那张小小的地图，心里很[5]。从那以后，我出门总会带上充电宝，也学会了在需要的时候开口问路。"
+						"text": "我小时候，家里条件不太好，商店里的玩具很少买得起。爷爷年轻时是做家具的，手很[1]，就用剩下的木头给我做玩具。他做的小汽车，车门能打开，看起来跟真的一样。小朋友们都很[2]我，常常到我家来玩。现在我也当了爸爸，儿子的玩具多得放不下，可他每样玩几天就扔到一边。今年春节，八十岁的爷爷又给儿子做了一辆小木车。我本来以为，儿子对这么简单的玩具不会有什么[3]，没想到他一拿到手就不愿意放下，连睡觉都要把它放在床边。爷爷笑着说：“孩子喜欢的不是贵的东西，[4]是有人亲自为他做的东西。”看着这一老一小，我心里感到很[5]。"
 					}
 				]
 			},
@@ -2836,66 +2836,66 @@
 				{
 					"id": "hsk5-cloze-0036-1",
 					"choices": [
-						"失望",
-						"失去",
-						"损失",
-						"失败"
+						"笨",
+						"巧",
+						"重",
+						"脏"
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "像失去了眼睛一样: with a dead phone it was as if I had lost my eyes."
+						"en": "A furniture maker who builds toys with doors that open is skilful with his hands: 手很巧."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0036-2",
 					"choices": [
-						"对",
-						"把",
-						"向",
-						"当"
+						"原谅",
+						"尊敬",
+						"感谢",
+						"羡慕"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "当……的时候: just when I stood there not knowing what to do."
+						"en": "Other children wish they had such toys: they envy (羡慕) the writer."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0036-3",
 					"choices": [
-						"发明",
-						"说明",
-						"证明",
-						"表明"
+						"兴奋",
+						"兴趣",
+						"高兴",
+						"爱好"
 					],
 					"answer": 1,
 					"explanation": {
-						"en": "给我说明了路线: he explained the route to me."
+						"en": "对……有兴趣: the writer expected the boy to show no interest in a simple toy."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0036-4",
 					"choices": [
-						"流利",
-						"顺序",
-						"顺便",
-						"顺利"
+						"也",
+						"却",
+						"还",
+						"而"
 					],
 					"answer": 3,
 					"explanation": {
-						"en": "顺利到了车站: following his map I reached the station without trouble."
+						"en": "不是……而是…… sets the wrong idea against the right one."
 					}
 				},
 				{
 					"id": "hsk5-cloze-0036-5",
 					"choices": [
-						"感冒",
-						"感觉",
-						"感动",
-						"感情"
+						"寒冷",
+						"可怕",
+						"温暖",
+						"凉快"
 					],
 					"answer": 2,
 					"explanation": {
-						"en": "心里很感动: I was moved by the stranger's kindness."
+						"en": "Watching grandfather and grandson makes the writer feel warm inside: 心里很温暖."
 					}
 				}
 			]
@@ -3101,46 +3101,46 @@
 			"section": "reading",
 			"type": "paragraph-order",
 			"bank": [
-				"有了它们以后，快递员就不用一次次跑了，可以先把东西放进柜子里，再把一个号码发到收件人的手机上。",
-				"收件人回家时，在柜子上输入这个号码，就能取出自己的东西。",
-				"不过，这种方便并不适合每个人：有些老人不太会用，东西放久了还要另外交钱。",
-				"现在，在很多城市的小区里，都能看到一排排的快递柜，用来放快递。",
-				"这些柜子出现以前，快递员送东西时常常遇到家里没人的情况，只好一次次重新送。"
+				"其实，冰下面的水并没有我们想的那么冷，即使在最冷的时候，湖底的水也有四摄氏度左右。",
+				"这是因为水在四摄氏度时最重，会沉到湖底；更冷的水反而留在上面，慢慢结成了冰。",
+				"而且，这层冰就像一床厚被子，挡住了外面的冷空气，所以鱼可以在湖底安全地过冬。",
+				"冬天，北方的很多湖面上会结一层厚厚的冰，人们甚至可以在上面走来走去。",
+				"看到这样的情景，很多人会担心：湖里的鱼会不会被冻死呢？"
 			],
 			"questions": [
 				{
 					"id": "hsk5-paragraph-order-0005-1",
 					"answer": 3,
 					"explanation": {
-						"en": "It introduces the topic: parcel lockers in city neighbourhoods."
+						"en": "It sets the scene: in winter the lakes freeze over."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0005-2",
 					"answer": 4,
 					"explanation": {
-						"en": "这些柜子出现以前 refers back to the lockers and describes the earlier problem."
+						"en": "这样的情景 points back to the frozen lake and raises the question about the fish."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0005-3",
 					"answer": 0,
 					"explanation": {
-						"en": "有了它们以后…不用一次次跑了 answers the problem of 一次次重新送 and explains how the lockers work."
+						"en": "其实 answers the worry: the water under the ice is not that cold."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0005-4",
 					"answer": 1,
 					"explanation": {
-						"en": "这个号码 is the number sent to the phone in the part before."
+						"en": "这是因为 explains the four degrees just mentioned."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0005-5",
 					"answer": 2,
 					"explanation": {
-						"en": "不过，这种方便 turns to the drawbacks after the convenience has been explained."
+						"en": "而且 adds a second reason, the ice as a blanket, and closes with the answer."
 					}
 				}
 			]
@@ -3444,46 +3444,46 @@
 			"section": "reading",
 			"type": "paragraph-order",
 			"bank": [
-				"后来大家商量出一个办法：一楼的人不用出钱，住得越高的出钱越多，电梯也建在不挡阳光的一边。",
-				"我父母住的是一座三十年前建的六层楼，楼里没有电梯，住的大多是老人。",
-				"这几年，老人们年纪越来越大，上下楼越来越难，住在六楼的张爷爷已经半年没下过楼了。",
-				"于是，有人提出在楼外加一部电梯，可是住在一楼的人觉得自己用不上，还担心电梯会挡住阳光，一直不同意。",
-				"去年秋天，电梯终于装好了，张爷爷坐着电梯下楼，在楼下晒了一下午的太阳。"
+				"没想到一个星期以后，我又在车站遇见了她，她手里拿着那把伞，说已经在这里等了我好几天。",
+				"上个月的一天傍晚，我在公交车站等车，天突然下起了大雨。",
+				"站在我旁边的一个女孩没带伞，雨很快就把她的衣服打湿了。",
+				"我的车先到了，上车前，我把自己的伞给了她，告诉她不用还了。",
+				"伞上还挂着一张小纸条，上面写着：“谢谢你，那天的雨好像也没那么冷了。”"
 			],
 			"questions": [
 				{
 					"id": "hsk5-paragraph-order-0012-1",
 					"answer": 1,
 					"explanation": {
-						"en": "It introduces the old building without a lift."
+						"en": "It opens the story: time, place and the sudden rain."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0012-2",
 					"answer": 2,
 					"explanation": {
-						"en": "这几年 describes the growing difficulty for the old people."
+						"en": "站在我旁边 introduces the girl at the same stop, caught without an umbrella."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0012-3",
 					"answer": 3,
 					"explanation": {
-						"en": "于是 gives the proposal that follows that difficulty, and the first-floor objection."
+						"en": "The writer's bus comes first and the writer gives her the umbrella."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0012-4",
 					"answer": 0,
 					"explanation": {
-						"en": "后来…办法 answers both objections of the first floor."
+						"en": "一个星期以后 and 那把伞 follow the gift: she waits to return it."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0012-5",
 					"answer": 4,
 					"explanation": {
-						"en": "电梯终于装好了 is the final result."
+						"en": "伞上还挂着 adds the note on that returned umbrella, ending the story."
 					}
 				}
 			]
@@ -3640,46 +3640,46 @@
 			"section": "reading",
 			"type": "paragraph-order",
 			"bank": [
-				"另外，喝水也要注意方法，一次喝得太多太快，反而会给身体增加负担。",
-				"很多人只在觉得渴的时候才喝水，其实这种习惯并不好。",
-				"所以，我们不应该等这个信号出现了再喝水，最好每隔一两个小时就喝几口。",
-				"因为口渴其实是身体发出的缺水信号，当我们感到渴的时候，身体已经缺水一段时间了。",
-				"总之，少量多次、慢慢地喝，才是比较健康的喝水方式。"
+				"另外，花瓶不要放在阳光直接照到的地方，也不要放在空调旁边。",
+				"很多人喜欢买鲜花放在家里，可是花插在瓶子里，往往过不了几天就没精神了。",
+				"其次，瓶子里的水最好每天换一次，因为水放久了容易变坏，花也会跟着坏得更快。",
+				"想让鲜花开得久一些，首先要把花的下面斜着剪掉一小段，这样它能喝到更多的水。",
+				"只要做到这几点，一束普通的鲜花就能多开好几天。"
 			],
 			"questions": [
 				{
 					"id": "hsk5-paragraph-order-0016-1",
 					"answer": 1,
 					"explanation": {
-						"en": "It states the common habit and the claim that it is not good."
+						"en": "It states the problem: cut flowers soon wilt."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0016-2",
 					"answer": 3,
 					"explanation": {
-						"en": "因为 explains why 这种习惯 is bad: thirst is a late signal."
+						"en": "首先 gives the first tip for keeping them longer."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0016-3",
 					"answer": 2,
 					"explanation": {
-						"en": "所以 draws the advice, and 这个信号 refers to thirst as the signal in part 2."
+						"en": "其次 follows 首先 with the second tip."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0016-4",
 					"answer": 0,
 					"explanation": {
-						"en": "另外 adds a second point: how to drink."
+						"en": "另外 adds one more tip after the numbered ones."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0016-5",
 					"answer": 4,
 					"explanation": {
-						"en": "总之 sums up both points."
+						"en": "这几点 sums up all the tips and ends the text."
 					}
 				}
 			]
@@ -4081,46 +4081,46 @@
 			"section": "reading",
 			"type": "paragraph-order",
 			"bank": [
-				"刚开始，他很不好意思，总是一个人站在游泳池最边上练习。",
-				"教练发现了这一点，就让一个小姑娘当他的“老师”。没想到，两个人很快成了好朋友。",
-				"两个月后，小林已经能游五百米了。他说，比学会游泳更重要的，是他不再怕别人笑话他了。",
-				"小林三十岁了还不会游泳，每次和朋友去海边，他只能坐在一边看别人玩儿。",
-				"今年夏天，他终于下决心报名参加了一个游泳班，班里的同学大多是十来岁的孩子。"
+				"后来，爸爸在一条小街上找到了一家开了四十多年的修表店，店里的老师傅看了看，说可以试一试。",
+				"一个月以后，老师傅打来电话，说表修好了。为了它，他花了好几个晚上。",
+				"现在，爸爸每天都戴着这块表。他说，戴上它，就好像爷爷还在身边。",
+				"爷爷去世的时候，给爸爸留下了一块旧手表，那是他年轻时用第一个月的工资买的。",
+				"可是这块表早就不走了，爸爸找了好几家店，师傅们都说它太旧了，没办法修。"
 			],
 			"questions": [
 				{
 					"id": "hsk5-paragraph-order-0025-1",
 					"answer": 3,
 					"explanation": {
-						"en": "Introduces 小林 and his problem (不会游泳); every other part uses 他 or depends on the class."
+						"en": "It introduces the old watch grandfather left behind."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0025-2",
 					"answer": 4,
 					"explanation": {
-						"en": "今年夏天…终于下决心 is the turning point after the background and creates the class (游泳班) that later parts need."
+						"en": "可是这块表 turns to the problem: it no longer runs and nobody can fix it."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0025-3",
 					"answer": 0,
 					"explanation": {
-						"en": "刚开始 describes his first days in the class from part 2."
+						"en": "后来 brings the shop where an old master agrees to try."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0025-4",
 					"answer": 1,
 					"explanation": {
-						"en": "这一点 refers back to his standing alone in part 3."
+						"en": "老师傅 was introduced in the part before; he calls to say it is fixed."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0025-5",
 					"answer": 2,
 					"explanation": {
-						"en": "两个月后 closes the story with the result and his lesson."
+						"en": "现在 ends with the father wearing the repaired watch."
 					}
 				}
 			]
@@ -4179,46 +4179,46 @@
 			"section": "reading",
 			"type": "paragraph-order",
 			"bank": [
-				"我奶奶今年七十五岁，去年过生日时，我爸爸送了她一部手机。",
-				"一开始，奶奶只会用它打电话，别的功能她都说太复杂，不想学。",
-				"现在，她每天晚上都准时给我打视频电话，还学会了给我发表情。",
-				"她把每一步都写在一个小本子上，忘了就拿出来看，练了整整一个星期。",
-				"后来，我去外地上大学了，奶奶很想我，就让爸爸教她怎么视频聊天。"
+				"儿子四岁那年特别喜欢画画，拿到笔就到处画。",
+				"有一天我下班回家，发现客厅的白墙上画满了红一块、绿一块的颜色。",
+				"如今，儿子已经上中学了，那面墙上的画也换了一张又一张。",
+				"我仔细一看，那些颜色还真像三个人手拉着手。第二天，我在那面墙上贴了一大张白纸，告诉他以后就画在这里。",
+				"我正要批评他，他却拉着我的手说：“妈妈你看，这是我们一家人去公园。”"
 			],
 			"questions": [
 				{
 					"id": "hsk5-paragraph-order-0027-1",
 					"answer": 0,
 					"explanation": {
-						"en": "Introduces 奶奶 and the phone (一部手机) that 它 in part 2 refers to."
+						"en": "It introduces the boy and his love of drawing everywhere."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0027-2",
 					"answer": 1,
 					"explanation": {
-						"en": "一开始 gives her first attitude: she only made calls."
+						"en": "有一天 gives the event: the white wall covered in colour."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0027-3",
 					"answer": 4,
 					"explanation": {
-						"en": "后来 marks the change: she wants to learn video chat because she misses me."
+						"en": "我正要批评他 is the reaction to the wall; the boy explains his picture."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0027-4",
 					"answer": 3,
 					"explanation": {
-						"en": "每一步 means the steps of video chat she asked to learn in part 3."
+						"en": "我仔细一看 follows 妈妈你看; the mother then puts paper on the wall."
 					}
 				},
 				{
 					"id": "hsk5-paragraph-order-0027-5",
 					"answer": 2,
 					"explanation": {
-						"en": "现在 gives the present result of her practice."
+						"en": "如今 jumps to the present and ends the story."
 					}
 				}
 			]
