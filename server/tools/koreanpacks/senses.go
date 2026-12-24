@@ -22,7 +22,9 @@ var placeholderGlosses = map[string]bool{
 
 // pruneSenses drops a line's placeholder senses when one sense is left that
 // is not one (a line of placeholders only is kept as it is), then every
-// sense equal to an earlier one; it counts both. A romanization in the first
+// sense equal to an earlier one, then every sense whose glosses an earlier
+// kept sense all gives (커피: "coffee" after "coffee, coffee beans, ground
+// coffee"; a reader would see the same word twice); it counts each. A romanization in the first
 // sense stays and counts as a meaning: for a culture word it is the English
 // name of the thing (씨름 "ssireum", 보름 "boreum"), and a later sense is
 // often a figurative one (씨름 "struggle"). So beside it a later
@@ -43,6 +45,7 @@ func pruneSenses(lines []glossLine, st *meaningStats) {
 			}
 		}
 		var senses [][]string
+		given := map[string]bool{}
 		for j, s := range l.Senses {
 			switch {
 			case meaning && kinds[j] == senseRomanization && j > 0:
@@ -51,8 +54,13 @@ func pruneSenses(lines []glossLine, st *meaningStats) {
 				st.noEquivalent++
 			case slices.ContainsFunc(senses, func(p []string) bool { return slices.Equal(p, s) }):
 				st.repeated++
+			case len(s) > 0 && !slices.ContainsFunc(s, func(g string) bool { return !given[g] }):
+				st.covered++
 			default:
 				senses = append(senses, s)
+				for _, g := range s {
+					given[g] = true
+				}
 			}
 		}
 		l.Senses = senses

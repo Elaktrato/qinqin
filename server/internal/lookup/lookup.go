@@ -326,6 +326,7 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 	}
 	markYields(cands, expression)
 	markVariants(cands, matches)
+	markNounForms(cands, matches)
 	sortCandidates(cands)
 	cands = dropLoneParts(cands)
 	if len(cands) == 0 {

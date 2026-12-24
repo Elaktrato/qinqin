@@ -26,6 +26,9 @@ type bundledCourse struct {
 	languages []string
 	// latin is whether the course's language is written in Latin letters (its texts may have them).
 	latin bool
+	// grammarLevels is how many levels of the grammar pack one section may hold (default 1): Korean puts ko-grammar's
+	// four levels in ko-levels' two.
+	grammarLevels int
 }
 
 var bundledCourseList = []bundledCourse{
@@ -54,6 +57,10 @@ var bundledCourseList = []bundledCourse{
 	// lessons, and every unit of ≈ A1–B1 has a reading text.
 	{id: "lt-course", language: "lt", grammarPack: "lt-grammar", wordScheme: "lt-levels", written: []string{"a1", "a2", "b1"},
 		languages: []string{"en"}, latin: true},
+	// Korean (#209): in Hangul only, titles, notes and translations in English and German; the start section opens the
+	// Hangul trainer, and each level section holds two levels of ko-grammar.
+	{id: "ko-course", language: "ko", grammarPack: "ko-grammar", wordScheme: "ko-levels", written: []string{"beginner", "intermediate"},
+		languages: []string{"en", "de"}, grammarLevels: 2},
 }
 
 // TestBundledCourses checks the shipped course packs without a database: each loads and passes the import check, is
@@ -144,8 +151,9 @@ func TestBundledCourses(t *testing.T) {
 						t.Errorf("unit %s: the text has Latin letters", u.ID)
 					}
 				}
-				// A section's grammar is one level of the grammar pack, every lesson of it once.
-				if len(levels) > 1 {
+				// A section's grammar is one level of the grammar pack (or as many as the course allows), every lesson of
+				// it once.
+				if len(levels) > max(1, b.grammarLevels) {
 					t.Errorf("section %s: grammar from several levels %v", s.ID, levels)
 				}
 				for id, l := range levelOf {

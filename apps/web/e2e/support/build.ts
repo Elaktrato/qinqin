@@ -31,6 +31,8 @@ export const fixtureRussianStarter = resolve(here, '..', 'fixtures', 'russian-st
 export const fixturePortugueseStarter = resolve(here, '..', 'fixtures', 'portuguese-starter');
 /** Two keyed Korean words of the Starter set and a small images pack for them: the Korean Starter spec (#209). */
 export const fixtureKoreanStarter = resolve(here, '..', 'fixtures', 'korean-starter');
+/** Two keyed Spanish words of the Starter set and a small images pack for them: the Spanish Starter spec (#207). */
+export const fixtureSpanishStarter = resolve(here, '..', 'fixtures', 'spanish-starter');
 /** Russian words and a form index (lemma-forms) only the Russian Reader spec installs (#716). */
 export const fixtureRussianReader = resolve(here, '..', 'fixtures', 'russian-reader');
 /** The words and levels the Russian course spec fills ru-course from (#725). */
@@ -68,6 +70,8 @@ export const fixtureSpanishCourse = resolve(here, '..', 'fixtures', 'spanish-cou
 export const fixtureSpanishReader = resolve(here, '..', 'fixtures', 'spanish-reader');
 /** Malay words and a form index (lemma-forms) only the Malay Reader spec installs (#210). */
 export const fixtureMalayReader = resolve(here, '..', 'fixtures', 'malay-reader');
+/** Korean words and a small lemmatizer table (lemma-rules) only the Korean Reader spec installs (#209). */
+export const fixtureKoreanReader = resolve(here, '..', 'fixtures', 'korean-reader');
 /** Lithuanian words with their accents and a form index (lemma-forms) only the Lithuanian Reader spec installs (#206). */
 export const fixtureLithuanianReader = resolve(here, '..', 'fixtures', 'lithuanian-reader');
 /** The repository's bundled packs (plugins/data): the Portuguese Reader spec installs the real clitic rules, pt-lemma. */

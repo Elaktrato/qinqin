@@ -4,8 +4,8 @@ The English meanings of Spanish words from [English Wiktionary](https://en.wikti
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
-- English Wiktionary extract: https://kaikki.org/dictionary/Spanish/ (23692 bytes, sha256 b799e97f5e17b2606c70f05e0a3826e4b0fc065c91f0257fbb033d3ba5de611b)
+- English Wiktionary extract: https://kaikki.org/dictionary/Spanish/ (25151 bytes, sha256 ba9477b77e13b7320be3966ad639473a2b012ccc68d0c308126e212016f8cc7f)
 - English Wiktionary extract of English entries (their translation tables): https://kaikki.org/dictionary/English/ (410 bytes, sha256 fc97617482d5719de061ca69f2f9c8281ef435dc20cd9428268ab9d29f4830cd)
-- 42 words with 49 senses, and 2 other spellings with the line naming their headword
+- 45 words with 54 senses, and 2 other spellings with the line naming their headword
 - of these words, 1 with 1 senses from the English word's translations (English Wiktionary's translation tables of English words, read the other way round), for words with no meaning of their own
 - Built by server/tools/spanishpacks (docs/wiki/Data-and-licences.md).

@@ -403,6 +403,12 @@ describe('levelChips (#102)', () => {
 		]);
 		// An older server sends no levels.
 		expect(levelChips({} as LookupResult)).toEqual([]);
+		// A pack whose manifest name is too long for a chip shows its short name (ko-levels, #209).
+		expect(
+			levelChips({
+				levels: [{ scheme: 'Korean levels (Basic Korean Dictionary, not TOPIK)', level: 'Beginner' }]
+			} as LookupResult)
+		).toEqual(['Korean Beginner']);
 	});
 });
 

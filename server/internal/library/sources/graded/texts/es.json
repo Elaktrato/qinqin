@@ -1,0 +1,484 @@
+{
+ "version": 1,
+ "language": "es",
+ "scheme": "es-levels",
+ "levels": [
+  "≈ A1",
+  "≈ A2",
+  "≈ B1"
+ ],
+ "license": "CC-BY-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0.",
+ "humanReviewed": false,
+ "texts": [
+  {
+   "id": "es-a1-bakery",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "En la panadería",
+   "paragraphs": [
+    "— Buenos días. ¿Qué quiere?",
+    "— Buenos días. Quiero pan, por favor.",
+    "— ¿Algo más?",
+    "— Sí, dos cruasanes de chocolate.",
+    "— Muy bien. ¿Es todo?",
+    "— Sí, es todo. ¿Cuánto es?",
+    "— Son tres euros con cincuenta.",
+    "— Aquí tiene.",
+    "— Gracias. ¡Que tenga un buen día!",
+    "— Gracias, usted también. ¡Adiós!"
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "por favor",
+     "reading": "",
+     "meaning": "please"
+    },
+    {
+     "word": "cruasanes",
+     "reading": "",
+     "meaning": "croissants"
+    }
+   ]
+  },
+  {
+   "id": "es-a1-first-class",
+   "level": 0,
+   "kind": "story",
+   "title": "Mi primera clase",
+   "paragraphs": [
+    "Me llamo Emma y soy de Irlanda. Tengo veinticinco años. Ahora vivo en Sevilla.",
+    "Hoy es mi primer día en la escuela de idiomas. La clase es pequeña: somos ocho personas de muchos países.",
+    "La profesora se llama Carmen. Es muy simpática. Primero, todos decimos nuestro nombre y de dónde somos.",
+    "Después, aprendemos los números y los días de la semana. Es fácil y divertido. Después de la clase, tomamos un café. ¡Me gusta mucho mi clase!"
+   ],
+   "names": [
+    "Emma",
+    "Irlanda",
+    "Sevilla",
+    "Carmen"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "es-a1-weather",
+   "level": 0,
+   "kind": "info",
+   "title": "El tiempo en España",
+   "paragraphs": [
+    "España es un país grande. El tiempo no es el mismo en todo el país.",
+    "En el norte llueve mucho. Por eso, todo está muy verde. En verano no hace mucho calor.",
+    "En el sur hace mucho sol. En verano hace mucho calor. En invierno no hace mucho frío.",
+    "En Madrid, los inviernos son fríos, pero en verano hace mucho calor.",
+    "¿Y en tu país? ¿Qué tiempo hace hoy?"
+   ],
+   "names": [
+    "España",
+    "Madrid"
+   ],
+   "glosses": [
+    {
+     "word": "mismo",
+     "reading": "",
+     "meaning": "same"
+    },
+    {
+     "word": "norte",
+     "reading": "",
+     "meaning": "north"
+    },
+    {
+     "word": "sur",
+     "reading": "",
+     "meaning": "south"
+    }
+   ]
+  },
+  {
+   "id": "es-a1-park",
+   "level": 0,
+   "kind": "story",
+   "title": "En el parque",
+   "paragraphs": [
+    "Es domingo. Pablo y su hija Lucía van al parque con su perro, Toby.",
+    "Hace buen tiempo. En el parque hay muchos niños y muchas familias. Lucía juega con otros niños y Toby corre detrás de una pelota.",
+    "Pablo lee un libro. Después compra dos helados: uno de fresa para Lucía y otro de chocolate para él.",
+    "A las dos, vuelven a casa para comer. Toby está cansado, pero muy contento."
+   ],
+   "names": [
+    "Pablo",
+    "Lucía",
+    "Toby"
+   ],
+   "glosses": [
+    {
+     "word": "pelota",
+     "reading": "",
+     "meaning": "ball"
+    },
+    {
+     "word": "fresa",
+     "reading": "",
+     "meaning": "strawberry"
+    }
+   ]
+  },
+  {
+   "id": "es-a1-birthday",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "¡Feliz cumpleaños!",
+   "paragraphs": [
+    "— ¡Hola, Marta! ¡Feliz cumpleaños!",
+    "— ¡Gracias, Luis! Entra, entra.",
+    "— Esto es para ti.",
+    "— ¡Un libro! ¡Qué bonito! Muchas gracias.",
+    "— De nada. ¿Cuántos años tienes?",
+    "— Tengo treinta años. ¡Ya soy mayor!",
+    "— ¡No, mujer! ¿Quién viene hoy?",
+    "— Mis amigos del trabajo y mi hermana. Hay tarta de chocolate.",
+    "— ¡Qué bien! Me encanta el chocolate."
+   ],
+   "names": [
+    "Marta",
+    "Luis"
+   ],
+   "glosses": [
+    {
+     "word": "tarta",
+     "reading": "",
+     "meaning": "cake"
+    }
+   ]
+  },
+  {
+   "id": "es-a2-keys",
+   "level": 1,
+   "kind": "story",
+   "title": "Las llaves",
+   "paragraphs": [
+    "El viernes pasado, Ana volvió a casa muy tarde después del trabajo. Estaba cansada y quería cenar y dormir.",
+    "Delante de la puerta, buscó las llaves en el bolso, pero no estaban allí. Las buscó en los bolsillos del abrigo. Nada.",
+    "Entonces llamó a su compañera de piso, pero Clara estaba de viaje en Valencia. Ana se sentó en la escalera sin saber qué hacer.",
+    "En ese momento, salió el vecino del segundo, el señor Ruiz. «¿Ha perdido algo?», preguntó. Ana le explicó el problema.",
+    "El señor Ruiz sonrió. «Clara me dejó una llave el mes pasado, por si acaso», dijo, y le abrió la puerta. Ana le dio las gracias muchas veces. Al día siguiente, encontró las llaves en la oficina."
+   ],
+   "names": [
+    "Ana",
+    "Clara",
+    "Valencia",
+    "Ruiz"
+   ],
+   "glosses": [
+    {
+     "word": "bolsillos",
+     "reading": "",
+     "meaning": "pockets"
+    },
+    {
+     "word": "por si acaso",
+     "reading": "",
+     "meaning": "just in case"
+    }
+   ]
+  },
+  {
+   "id": "es-a2-pharmacy",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "En la farmacia",
+   "paragraphs": [
+    "— Buenas tardes. ¿En qué puedo ayudarle?",
+    "— Buenas tardes. Desde ayer me duele mucho la garganta y tengo tos.",
+    "— ¿Tiene fiebre?",
+    "— No, creo que no. Pero anoche no dormí bien.",
+    "— Le voy a dar estas pastillas para la garganta. Tome una cada cuatro horas.",
+    "— ¿Y para la tos?",
+    "— Este jarabe es muy bueno. Una cucharada después de cada comida.",
+    "— Muy bien. ¿Cuánto es todo?",
+    "— Son nueve euros con veinte. Si en tres días no está mejor, vaya al médico.",
+    "— De acuerdo. Muchas gracias."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "garganta",
+     "reading": "",
+     "meaning": "throat"
+    },
+    {
+     "word": "tos",
+     "reading": "",
+     "meaning": "cough"
+    },
+    {
+     "word": "pastillas",
+     "reading": "",
+     "meaning": "tablets"
+    },
+    {
+     "word": "jarabe",
+     "reading": "",
+     "meaning": "syrup"
+    },
+    {
+     "word": "cucharada",
+     "reading": "",
+     "meaning": "spoonful"
+    }
+   ]
+  },
+  {
+   "id": "es-a2-tapas",
+   "level": 1,
+   "kind": "info",
+   "title": "Las tapas",
+   "paragraphs": [
+    "En España, ir de tapas es muy popular. Una tapa es un plato pequeño de comida que se toma con una bebida.",
+    "Hay muchas tapas diferentes: tortilla de patatas, croquetas, queso o jamón. En cada ciudad hay tapas típicas.",
+    "Normalmente, la gente no se queda en un solo bar. Toma algo en un sitio y después va a otro. Así puede probar muchas cosas y hablar con los amigos.",
+    "En algunas ciudades, como Granada, la tapa es gratis: con cada bebida, el camarero trae algo de comer. ¡Por eso Granada es famosa entre los estudiantes!"
+   ],
+   "names": [
+    "España",
+    "Granada"
+   ],
+   "glosses": [
+    {
+     "word": "tortilla de patatas",
+     "reading": "",
+     "meaning": "Spanish potato omelette"
+    },
+    {
+     "word": "croquetas",
+     "reading": "",
+     "meaning": "croquettes"
+    }
+   ]
+  },
+  {
+   "id": "es-a2-beach",
+   "level": 1,
+   "kind": "story",
+   "title": "Un día en la playa",
+   "paragraphs": [
+    "El sábado pasado, Javier y unos amigos fueron a la playa. Salieron de Madrid muy temprano en el coche de Raúl y llegaron a Valencia a las once.",
+    "Hacía mucho calor. Primero se bañaron en el mar y después jugaron a la pelota en la arena. Javier no se puso crema y la espalda se le puso muy roja.",
+    "A las tres comieron una paella en un restaurante cerca de la playa. Estaba muy buena.",
+    "Por la tarde, descansaron bajo una sombrilla. Volvieron a casa muy tarde, cansados pero felices. Eso sí, por la noche a Javier le dolía mucho la espalda."
+   ],
+   "names": [
+    "Javier",
+    "Madrid",
+    "Raúl",
+    "Valencia"
+   ],
+   "glosses": [
+    {
+     "word": "arena",
+     "reading": "",
+     "meaning": "sand"
+    },
+    {
+     "word": "crema",
+     "reading": "",
+     "meaning": "sun cream"
+    },
+    {
+     "word": "sombrilla",
+     "reading": "",
+     "meaning": "beach umbrella"
+    }
+   ]
+  },
+  {
+   "id": "es-a2-bike",
+   "level": 1,
+   "kind": "story",
+   "title": "En bici al trabajo",
+   "paragraphs": [
+    "Hace un mes, Sofía decidió dejar el autobús y ir al trabajo en bicicleta. Su oficina está a cinco kilómetros de su casa.",
+    "El primer día fue difícil. Había mucho tráfico y llegó al trabajo con mucho calor. Pero poco a poco, encontró calles más tranquilas y un carril bici junto al río.",
+    "Ahora tarda veinte minutos, más o menos lo mismo que en autobús. Además, ahorra dinero y se siente mejor.",
+    "Antes, los compañeros de Sofía se reían de ella. Ahora dos de ellos también van en bici, y los viernes vuelven juntos a casa."
+   ],
+   "names": [
+    "Sofía"
+   ],
+   "glosses": [
+    {
+     "word": "carril bici",
+     "reading": "",
+     "meaning": "bike lane"
+    }
+   ]
+  },
+  {
+   "id": "es-b1-timetable",
+   "level": 2,
+   "kind": "info",
+   "title": "Los horarios de España",
+   "paragraphs": [
+    "A muchos extranjeros les sorprenden los horarios de España. Aquí la gente come y cena mucho más tarde que en el resto de Europa.",
+    "La comida, que es la principal del día, suele ser entre las dos y las tres y media. La cena casi nunca empieza antes de las nueve, y en verano puede ser a las diez o más tarde.",
+    "Una de las razones es la hora oficial: España usa la misma hora que Alemania o Polonia, aunque está mucho más al oeste. Por eso, el sol sale y se pone más tarde.",
+    "La famosa siesta, en cambio, es menos común de lo que se piensa. En las ciudades, la mayoría de la gente trabaja por la tarde y no tiene tiempo para dormir. Sin embargo, muchas tiendas pequeñas todavía cierran entre las dos y las cinco.",
+    "Para muchos españoles, cenar tarde con los amigos es una costumbre y una parte importante de la vida social."
+   ],
+   "names": [
+    "España",
+    "Europa",
+    "Alemania",
+    "Polonia"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "es-b1-camino",
+   "level": 2,
+   "kind": "info",
+   "title": "El Camino de Santiago",
+   "paragraphs": [
+    "El Camino de Santiago es una ruta que lleva a la ciudad de Santiago de Compostela, en Galicia. Desde la Edad Media, miles de personas la recorren a pie.",
+    "Hoy en día, la hacen personas de todo el mundo y por razones muy distintas: unos por motivos religiosos, otros por deporte, por la naturaleza o simplemente para pensar.",
+    "Hay varios caminos, pero el más conocido es el Camino Francés, que empieza en los Pirineos y tiene unos ochocientos kilómetros. Mucha gente solo hace los últimos cien kilómetros.",
+    "Por el camino hay albergues donde los peregrinos pueden dormir por poco dinero. Lo más bonito, dicen muchos, no es llegar, sino conocer a gente durante el viaje."
+   ],
+   "names": [
+    "Camino de Santiago",
+    "Santiago",
+    "Compostela",
+    "Galicia",
+    "Edad Media",
+    "Camino Francés",
+    "Pirineos"
+   ],
+   "glosses": [
+    {
+     "word": "religiosos",
+     "reading": "",
+     "meaning": "religious"
+    },
+    {
+     "word": "recorren",
+     "reading": "",
+     "meaning": "travel along, cover"
+    },
+    {
+     "word": "albergues",
+     "reading": "",
+     "meaning": "hostels"
+    },
+    {
+     "word": "peregrinos",
+     "reading": "",
+     "meaning": "pilgrims"
+    }
+   ]
+  },
+  {
+   "id": "es-b1-neighbour",
+   "level": 2,
+   "kind": "story",
+   "title": "La vecina del tercero",
+   "paragraphs": [
+    "Cuando Daniel se mudó a Zaragoza por trabajo, no conocía a nadie. Los vecinos lo saludaban en el ascensor, pero nada más.",
+    "Una tarde de invierno, oyó a alguien llamar a su puerta. Era doña Pilar, la vecina del tercero, una señora de ochenta años. Se le había roto la calefacción y no sabía a quién llamar. La situación era seria, porque hacía mucho frío.",
+    "Daniel no sabía mucho de calefacciones, pero buscó el teléfono de un técnico e incluso se quedó con ella hasta que llegó. Mientras esperaban, doña Pilar le contó historias del barrio de cuando era joven.",
+    "Desde entonces, ambos tienen una relación muy especial. Daniel le sube la compra los sábados y ella, para agradecérselo, le prepara croquetas. Hace poco, doña Pilar le presentó a su nieta. Daniel dice que ahora Zaragoza ya es su casa."
+   ],
+   "names": [
+    "Daniel",
+    "Zaragoza",
+    "Pilar"
+   ],
+   "glosses": [
+    {
+     "word": "calefacción",
+     "reading": "",
+     "meaning": "heating"
+    },
+    {
+     "word": "calefacciones",
+     "reading": "",
+     "meaning": "heating systems"
+    },
+    {
+     "word": "croquetas",
+     "reading": "",
+     "meaning": "croquettes"
+    }
+   ]
+  },
+  {
+   "id": "es-b1-return",
+   "level": 2,
+   "kind": "dialogue",
+   "title": "Quiero devolver esto",
+   "paragraphs": [
+    "— Buenos días. Quería devolver esta chaqueta. La compré la semana pasada.",
+    "— Buenos días. ¿Hay algún problema?",
+    "— Sí, la lavé una vez, como dice la etiqueta, y se ha roto la cremallera.",
+    "— Vaya, lo siento mucho. ¿Tiene el tique de compra?",
+    "— Sí, aquí está.",
+    "— Perfecto. Puedo cambiársela por otra igual o devolverle el dinero. ¿Qué prefiere?",
+    "— Si tienen otra en la misma talla, prefiero cambiarla. Me gusta mucho el color.",
+    "— Un momento, voy a mirar en el almacén... Sí, queda una de su talla.",
+    "— Estupendo. ¿Puedo probármela?",
+    "— Claro, los probadores están al fondo a la derecha."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "etiqueta",
+     "reading": "",
+     "meaning": "label"
+    },
+    {
+     "word": "cremallera",
+     "reading": "",
+     "meaning": "zip"
+    },
+    {
+     "word": "tique",
+     "reading": "",
+     "meaning": "receipt"
+    },
+    {
+     "word": "almacén",
+     "reading": "",
+     "meaning": "stockroom"
+    },
+    {
+     "word": "probadores",
+     "reading": "",
+     "meaning": "fitting rooms"
+    }
+   ]
+  },
+  {
+   "id": "es-b1-volunteer",
+   "level": 2,
+   "kind": "story",
+   "title": "Los sábados en el comedor",
+   "paragraphs": [
+    "Hace dos años, Irene perdió su trabajo y pasó unos meses muy difíciles. Una amiga le propuso dedicar los sábados a ayudar en un comedor social de su barrio, en Bilbao.",
+    "Al principio, Irene no estaba segura. Pensaba que no tenía nada que ofrecer. Pero el primer sábado tuvo la sensación de que allí era útil y descubrió que había muchas cosas que hacer: cortar verduras, poner las mesas, servir la comida y, sobre todo, escuchar.",
+    "Allí conoció a personas de todas las edades y de muchos países. Algunas solo necesitaban un plato caliente; otras, alguien de confianza con quien hablar.",
+    "Ahora Irene tiene un nuevo trabajo, pero sigue yendo al comedor todos los sábados. «Fui a ayudar», dice, «pero en realidad ellos me ayudaron más a mí»."
+   ],
+   "names": [
+    "Irene",
+    "Bilbao"
+   ],
+   "glosses": [
+    {
+     "word": "comedor social",
+     "reading": "",
+     "meaning": "soup kitchen"
+    }
+   ]
+  }
+ ]
+}

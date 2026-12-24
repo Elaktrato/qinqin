@@ -5,6 +5,45 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Spanish Starter mode (contract 289)
+
+- **Meaning search order** (`offline/search.json`, #207): among the words found by a plain meaning, one whose meaning
+  is a whole part of a gloss (between commas or semicolons) ranks before one whose meaning follows a leading label in
+  brackets, and both before a gloss that only holds the text, rank order within each (server `lexicon.glossFit`,
+  device `glossFit`). The fixture's "money" case now lists деньги ("money") before бабки ("(slang) money, dough").
+- **Search by an inflected form**: a query that is no entry's written form but an inflected form in the form index
+  finds that word first (comí: comer), also with no other hit (hablábamos: hablar). The device has no form index.
+- **Lookup order**: a noun's own headword ranks before a noun the form index makes it a form of (hermana "sister"
+  before hermano's feminine), whatever their frequency.
+
+- **Starter stages for Spanish** (`starter/stages.json`, #207): the profile `es` with Portuguese's thresholds
+  `[0, 2, 4]` and stages (the picture and the noun with its article, then the same with the picture as a hint, then the
+  normal card). The reading is the noun with its definite article from the entry's `grammar` attr (`esArticles`: el,
+  la, los, las for a plural-only noun); a feminine noun that begins with a stressed a takes el in the singular (el
+  agua, el hacha; its IPA begins with ˈa or, without IPA, its letters with á or há), la abuela keeps la; a noun of
+  common gender or with no gender and every other word stay bare; IPA is never on a front. `starterProfile` gives `es`
+  for a Spanish workspace, so the Starter offer, the Settings section and the Starter deck `d-starter-es` appear there.
+  Three Spanish histories. `GET /api/starter-sets` already listed `starter-es`; its answers are unchanged.
+
+## Pinyin over every word on HSK 1 and 2 papers (contract 288)
+
+- **Exam packs** (`exam-packs/README.md`, Pinyin): a paper may set `pinyin` (hsk papers only); then every Han
+  character of a stem, choice, bank option, text or label stands in a `{word|reading}` group, which a client draws
+  as the word with its pinyin over it and reads as the plain word elsewhere; a paper without `pinyin` holds no group.
+  `items.json` cases may set `pinyin` and gain the valid and refused cases.
+## The Korean course; Korean particle, polite-form and number drills (contract 287)
+
+- **A bundled `ko-course`** (#209, Korean plan K16): the course list (`GET /api/courses`) can now hold a Korean course,
+  with a start section whose script lessons open the Hangul trainer (`scripts: ["hangul"]`) and two level sections
+  filled from `ko-levels`. The course format and the answers are unchanged; a client shows it as any other course.
+- **`drills/drills.json`** (#209, Korean plan K19): `registry` adds `particles`, `polite-forms` and `number-readings`,
+  so a server counts their answers as activity (`events/activity.json`: one `count` rule each, feature `practice`) and
+  `notebook/notebook.json` groups them (`particles` and `polite-forms` grammar, `number-readings` words). Item keys:
+  `<frame id>:<noun>` (`eat:사과`), `<dictionary form>:<tense>` (`먹다:past`), `<counter>:<number>` (`개:3`). Each
+  answer is mode `choose`, grade 3 or 1, with `given`.
+- **`languages/profiles.json`, `ko`**: `grammarDrills` lists the three, so the Practice page shows them for a Korean
+  workspace. Their items come from the project's drill data (`grammarData/ko.json`), not from the learner's cards.
+
 ## Lithuanian Starter words, interface and explanation language (contract 286)
 
 - **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `lt` (Lithuanian, #206) with Russian's three

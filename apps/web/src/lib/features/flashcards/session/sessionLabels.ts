@@ -1,6 +1,7 @@
 // The study session's labels, read once at setup: the grades, the sentence tiers, the key line of each kind and the
 // practice tag; and the deck and level tags of a card (#286). Split out of sessionController.svelte.ts (#477).
 import { t } from '#lib/i18n/index.ts';
+import { shortScheme } from '#lib/entry/badgeText.ts';
 import type { FlowItem } from '#lib/features/flashcards/session/cardFlow.ts';
 import type { ReviewGrade, StudyCardKind } from '#lib/studycore/types.ts';
 import type { SaladTier } from '#lib/exercises/wordSalad.ts';
@@ -67,6 +68,8 @@ export function deckAndLevel(c: StudySessionController, item: FlowItem): { deck:
 	const badge = entry?.badges?.[0];
 	const level =
 		c.sessionLevel ||
-		(badge === undefined ? '' : t('study.session.levelName', { scheme: badge.schemeName, level: badge.levelName }));
+		(badge === undefined
+			? ''
+			: t('study.session.levelName', { scheme: shortScheme(badge.schemeName), level: badge.levelName }));
 	return { deck: deck || null, level: level || null };
 }

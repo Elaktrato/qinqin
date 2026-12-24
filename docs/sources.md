@@ -157,6 +157,40 @@ unverified facts marked unverified) must stay the same in both places.
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
   scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
   takers: two blind solvers matched the key on every question. Version 1.0 holds 584 questions of 12 types, about eight full exams. It **has not been reviewed by a native speaker**.
+- **Japanese practice exam (≈ JLPT N4)** (`ja-exam-n4`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N4 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n4`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N4 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
+  takers: two blind solvers matched the key on every question. Version 1.0 holds 456 questions of 11 types, about eight full exams. It **has not been reviewed by a native speaker**.
+- **Japanese practice exam (≈ JLPT N5)** (`ja-exam-n5`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N5 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n5`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N5 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
+  takers: two blind solvers matched the key on every question. Version 1.0 holds 344 questions of 10 types, about eight full exams. It **has not been reviewed by a native speaker**.
+- **Chinese practice exam (≈ HSK 1)** (`zh-exam-hsk1`, type `exam`; bundled): practice-exam questions for reading at
+  level 1 of the new HSK (HSK 3.0, #659), with pinyin over every word as on the paper, and the exam's layout
+  (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
+  CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk1`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the parts of the new HSK 1 paper as Chinese Testing International describes them; no
+  question, text or instruction is taken from an HSK paper, a preparation book or other published material. The pinyin
+  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Version 0.1 holds
+  75 questions, about five full exams. It **has not been reviewed by a native speaker**.
+- **Chinese practice exam (≈ HSK 2)** (`zh-exam-hsk2`, type `exam`; bundled): practice-exam questions for reading and for writing characters from pinyin at
+  level 2 of the new HSK (HSK 3.0, #659), with pinyin over every word as on the paper, and the exam's layout
+  (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
+  CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk2`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the parts of the new HSK 2 paper as Chinese Testing International describes them; no
+  question, text or instruction is taken from an HSK paper, a preparation book or other published material. The pinyin
+  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Version 0.1 holds
+  100 questions, about four full exams. It **has not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 3)** (`zh-exam-hsk3`, type `exam`; bundled): practice-exam questions for reading
   and for writing characters from pinyin at about level 3 of the new HSK (HSK 3.0, #659), and the exam's layout
   (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
@@ -361,6 +395,19 @@ unverified facts marked unverified) must stay the same in both places.
   fill leaves out (slang and loan words, a wrong spelling, a word with a misleading dictionary entry); that is the
   project's choice, not a copy of the list. An AI model wrote it; it was **reviewed by agents acting as native-speaker
   teachers of Lithuanian in four rounds, not yet by a person** (`REVIEW.md`); errors are possible.
+- **Korean course (Hangul to intermediate)** (`ko-course`, type `course`; bundled, #209, K16): the course skeleton (a
+  start section "Before the words" whose script lessons open the Hangul trainer: the basic vowels and consonants, the
+  aspirated and tense consonants, the compound vowels, syllable blocks, final consonants, the main sound changes and
+  first phrases in 해요체; the beginner and intermediate sections, units, themes, the placement of the `ko-grammar`
+  lessons, checkpoints), the start section's notes and checks and a reading text in every unit with its English and
+  German translations, **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin
+  contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ko-course` with `LICENSE`,
+  `ATTRIBUTION.md` and `REVIEW.md`). Korean is written in Hangul only, with no romanization. The pack contains **no
+  level-list words** for its units: each server fills them from its installed `ko-levels` (the Basic Korean
+  Dictionary's learner levels, CC BY-SA 2.0 KR, "Korean" below; not TOPIK levels), the Korean topic labels and
+  `ko-frequency`; it has no `skip` list. The grammar points name `ko-grammar` and, for a German interface,
+  `ko-grammar-de`. An AI model wrote it; it was **reviewed by agents acting as native-speaker teachers, not yet by a
+  person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -425,8 +472,9 @@ everyday Malaysian words, with local ones (masjid, kelapa, nanas, tembikai, oran
 the card shows the meaning of `enwiktionary-ms-en` (four words, matahari, sup, tiket and sofa, of `ms-en-ai`). The Spanish list (#207)
 names each word's `es-words` entry by its key the same way as the Portuguese one, with an English and a German gloss; its 151 words are words
 of the Spanish of Spain (coche, zumo, móvil, ordenador, patata), never one `es-words` labels Latin American, and it
-reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-words` key); Spanish has no Starter mode
-yet. The Korean list (#209) names each word's `ko-words` entry by its
+reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-words` key); the card shows the meaning of
+`enwiktionary-es-en` or `dewiktionary-es-de` and the article the noun's `es-words` grammar gives (el agua for a feminine
+noun with a stressed initial a). The Korean list (#209) names each word's `ko-words` entry by its
 key (`krdict:<id>`, so 사과 is the apple, not the apology), with an English and a German gloss; its 153 words are
 beginner words of the Basic Korean Dictionary but one intermediate word (포크), and the card shows the meaning of `krdict-en`
 and the word's standard pronunciation (`pron`) where it differs from the spelling. The Lithuanian list (#206)
@@ -527,6 +575,16 @@ counts; and everyday nouns with every counting word accepted for them. The **pro
 "qinqin contributors, CC BY 4.0"); it takes nothing from a dictionary: the drills match it against the words of the
 learner's cards. **Reviewed by agents acting as teachers of Malaysian Malay, not yet by a person** (notes:
 `grammarData/REVIEW-ms.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
+## Practice: the Korean drills (#209)
+
+`apps/web/src/lib/features/practice/grammarData/ko.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the Korean drills: the particle drill's short sentence frames with the function each blank asks and the nouns
+asked in it, the polite-form drill's common verbs and adjectives with their class and their polite present and past,
+and the number drill's counters with the system they take (native or Sino-Korean) and the numbers asked. The
+**project chose and wrote it** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"); it copies no dictionary or
+textbook: the frames, word lists and forms are written from the rules of Korean grammar. **Reviewed by agents acting as native-speaker teachers, not yet by a person** (two rounds by the authoring agent acting as a Seoul teacher, then an independent teacher agent and an independent code review) (notes: `grammarData/REVIEW-ko.md`); `humanReviewed` stays `false`. Credited on the Sources
+page under Practice.
 
 ## Topic labels (courses, #220)
 
@@ -1421,7 +1479,7 @@ owner's local session, which record what they read)
 
 Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
 the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
-standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` (`plugins/data/ko-lemma`, K3), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above) and the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) are bundled so far**: the rows below are the planned
+standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` (`plugins/data/ko-lemma`, K3), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above) are bundled so far**: the rows below are the planned
 packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
 pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
 Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
@@ -1507,7 +1565,7 @@ pinned.
 | **Korean word forms and particles** (`ko-lemma`) | project (`-`) | The rule table that takes particles and endings off a word (갔어요 → 가다); bundled, generated by `go run ./tools/koreanpacks lemma-rules` and checked against krdict's sample forms | CC BY 4.0 (qinqin contributors) | written for qinqin | K3 |
 | **Korean grammar** (`ko-grammar`) | project, English | Grammar lessons ≈ beginner to intermediate, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
 | **Korean grammar in German** (`ko-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | K14 |
-| **Korean course** (`ko-course`) | project | The course from Hangul to ≈ intermediate, in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin | K16 |
+| **Korean course** (`ko-course`, committed in `plugins/data/ko-course`) | project | The course from Hangul to the intermediate level: a start section that opens the Hangul trainer, 20 beginner and 30 intermediate units with the `ko-grammar` lessons and a reading text each, titles, notes and translations in English and German; no level-list words (the server fills the units from `ko-levels`); written by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin | K16 |
 | **Korean theme decks** (`ko-decks`, committed in `plugins/data/ko-decks`) | project | Eight ready-made decks of `ko-words` entries by key (`krdict:<id>`, so homographs stay apart): survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, 57 irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers (404 words); titles and notes in English and German; pronunciation and meanings come from the installed krdict packs (the deck words whose English equivalent is only a romanization, or misled, get a meaning in `server/tools/koreanpacks/overrides.tsv`). Drafted by an AI model, then **reviewed by agents acting as native-speaker teachers, not yet by a person** (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin from `server/tools/koreanpacks/theme-decks.json`; `go run ./tools/koreanpacks decks --words <build>/ko-words` checks every key | K17 |
 | **Korean recordings** (`commons-audio-ko`) | local-only | Recordings of Korean words | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release | — |
 
@@ -2494,16 +2552,18 @@ pack (Settings → Data), whose review shows the measured contrast.
 
 ## Graded readers (Reader, #231)
 
-`server/internal/library/sources/graded/texts/zh.json`, `ja.json`, `de.json`, `ru.json`, `pt.json` and `ms.json` (embedded in the
+`server/internal/library/sources/graded/texts/zh.json`, `ja.json`, `de.json`, `ru.json`, `pt.json`, `ms.json`, `es.json`, `lt.json` and `ko.json` (embedded in the
 server) are the Reader's graded readers: 20 Chinese texts (≈ HSK 1–4), 15 Japanese texts (≈ N5–N3) and 15 each in
-German, Russian, European Portuguese and Malay (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`), five a level, stories, dialogues and
+German, Russian, European Portuguese, Malay, Spanish and Lithuanian (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`, `es-levels`,
+`lt-levels`) and 10 Korean texts (Beginner and Intermediate of `ko-levels`), five a level, stories, dialogues and
 informational texts, each with its proper names and the glossed words above its level (a reading and a short English
 meaning). The **project wrote them** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"; `NOTICE`); no third-party
 text was copied. They are checked against the word level lists (`hsk-words`, `jlpt-words`, `de-levels`, `ru-levels`,
-`pt-levels`, `ms-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,
-pt-words with pt-forms, English Wiktionary's Malay and ms-en-ai with ms-forms), which are not part of the files. They were **reviewed by agents acting as teachers,
+`pt-levels`, `ms-levels`, `es-levels`, `lt-levels`, `ko-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,
+pt-words with pt-forms, English Wiktionary's Malay and ms-en-ai with ms-forms, es-words with es-forms,
+lt-words and lt-words-ai with lt-forms and lt-forms-ai, ko-words with the ko-lemma rules), which are not part of the files. They were **reviewed by agents acting as teachers,
 not yet by a person** (two teachers and an adjudicator per language, a third teacher for the German, Russian,
-Portuguese and Malay texts after the fixes; notes: `texts/REVIEW.md`); `humanReviewed` stays
+Portuguese, Malay, Spanish, Lithuanian and Korean texts after the fixes; notes: `texts/REVIEW.md`); `humanReviewed` stays
 `false`. A text added to a library keeps the credit as the book's attribution and licence note; the Sources page credits
 them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). Format: `docs/contracts/graded/README.md`. No pack type (record 0008; plan Ruling 2).
 

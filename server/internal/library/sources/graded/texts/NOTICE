@@ -1,7 +1,7 @@
-zh.json, ja.json, de.json, ru.json, pt.json and ms.json (the graded readers of the reader, #231: short stories, dialogues and
-informational texts for ≈ HSK 1–4, ≈ N5–N3 and A1–B1) are written for qinqin by the project and released under the Creative Commons Attribution 4.0
+zh.json, ja.json, de.json, ru.json, pt.json, ms.json, es.json, lt.json and ko.json (the graded readers of the reader, #231: short stories, dialogues and
+informational texts for ≈ HSK 1–4, ≈ N5–N3, A1–B1 and Korean Beginner and Intermediate) are written for qinqin by the project and released under the Creative Commons Attribution 4.0
 International licence (CC BY 4.0): credit "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin". The
 full legal code is plugins/data/ja-lemma/LICENSE. The rest of the code is under the MIT licence (the repository's
 LICENSE and LICENSING.md). The texts copy no third-party text; the word level lists they are checked against
-(hsk-words, jlpt-words, de-levels, ru-levels, pt-levels, ms-levels) and the dictionaries keep their own licences (docs/sources.md) and are not part of these files.
-They were reviewed by agents acting as Chinese, Japanese, German, Russian, Portuguese and Malay teachers, not yet by a person (REVIEW.md).
+(hsk-words, jlpt-words, de-levels, ru-levels, pt-levels, ms-levels, es-levels, lt-levels, ko-levels) and the dictionaries keep their own licences (docs/sources.md) and are not part of these files.
+They were reviewed by agents acting as Chinese, Japanese, German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean teachers, not yet by a person (REVIEW.md).

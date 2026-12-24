@@ -16,13 +16,15 @@ type ipaStats struct {
 // lists that accent first (hacer: /aˈθeɾ/, then seseo's /aˈseɾ/; calle: /ˈkaʝe/ before the ʎ and ʃ accents), and
 // kaikki.org's extract keeps the order but not the accent names. So the reading is the first phonemic transcription
 // (/…/; else the first phonetic one, […]) that no tag gives to Latin America only; a transcription tagged Spain comes
-// before an untagged one. One reading: the others are other accents.
+// before an untagged one. A transcription of one region (Andalusia's /eɾ/ for el, its aspirated [e(h)ˈt̪(ʰ)a(ɾ)] for
+// estar) or one tagged dialectal is not Madrid's standard and is left out, so the untagged /el/ and /esˈtaɾ/ win. One
+// reading: the others are other accents.
 func spainIPA(sounds []kSound, st *ipaStats) []string {
 	var spain, plain []string
 	latAm := false
 	for _, s := range sounds {
 		ipa := packkit.CleanText(s.IPA)
-		if ipa == "" {
+		if ipa == "" || strings.Contains(ipa, "…") || regionalSound(s.Tags) {
 			continue
 		}
 		switch tagVariety(s.Tags, s.RawTags) {
@@ -58,6 +60,14 @@ func spainIPA(sounds []kSound, st *ipaStats) []string {
 		st.none++
 	}
 	return nil
+}
+
+// regionalSound reports whether a pronunciation's tags give it to one region of Spain, or call it dialectal, rather
+// than to Spain as a whole.
+func regionalSound(tags []string) bool {
+	return slices.ContainsFunc(tags, func(t string) bool {
+		return t == "dialectal" || (slices.Contains(spainTags, t) && t != "Spain" && t != "Castile")
+	})
 }
 
 // bareIPA is a transcription without its slashes or brackets, syllable dots and spaces, and with the allophones a

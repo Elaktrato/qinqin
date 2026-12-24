@@ -80,7 +80,7 @@ var spanish = language{
 	overridesHint: "label them in the variety of es-words",
 	unmappedHint:  "names and noise belong in es/stoplist.tsv",
 	freqName:      "Spanish word frequency (subtitles)",
-	levelsName:    "Spanish levels, estimated (not official Instituto Cervantes levels)",
+	levelsName:    "Spanish levels (estimated)",
 	freqNotice: "How often Spanish words occur in film and TV subtitles: Hermit Dave's [FrequencyWords](" + freqURL + ") list for " +
 		"Spanish (OpenSubtitles 2018, [CC BY-SA 4.0](" + bySA4URI + "); subtitles from Spain and Latin America together). qinqin added " +
 		"the counts of every form of a word to its dictionary form, using the words, tables and form index of the es-words and es-forms " +

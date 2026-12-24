@@ -7,9 +7,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - Chinese characters take their everyday reading first only once the Chinese dictionary is imported again:
   reinstall CC-CEDICT under Packs (or run `qinqin seed`) after the update.
+- The pictures of the Korean Starter words come with the picture packs built into the image (`images-openmoji`,
+  `images-mulberry`), which a server installs on its first start and never refreshes by itself: on a server that was
+  running before the update, run `qinqin seed` (Docker: `docker compose exec qinqin qinqin seed`) so the Korean words
+  get their pictures.
 
 ## New
 
+- **Starter mode for Spanish (#207).** A Spanish workspace now gets Starter mode and its offer on Home: the 151
+  everyday words of the Spanish of Spain with pictures (coche, zumo, móvil, patata …). Each card shows the picture and
+  the noun with its article, so you learn its gender with it (el gato, la casa, las gafas, and el agua, as Spanish says
+  it), then the word with the picture as a hint, then the normal card; the IPA stays on the back. The words come from
+  the Spanish dictionary packs (`es-words` with `enwiktionary-es-en` or `dewiktionary-es-de`).
 - **Specialised courses and a courses overview.** **Courses** now opens an overview with one card per course of your
   workspace's language: the base course (the course you had) first, then specialised courses for one situation or
   use, which mix words, grammar, notes and dialogues. Your progress in the base course stays as it was. Cards have room
@@ -21,9 +30,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian stress marks, ё and Lithuanian accent marks are optional; Spanish and Portuguese accents count. Choose the
   tenses in Settings → Study → More study options → Conjugation (present and the common past are on at the start, and the future too in Russian and Lithuanian).
   German verbs have tables only in the German Wiktionary dictionary (Croatian meanings) for now.
-- **Easy reading in German, Russian, Portuguese and Malay.** The Reader's graded readers now have fifteen short texts in
-  each of these languages, five at each of A1, A2 and B1: stories, dialogues and simple texts about everyday life
-  (a bakery, the doctor, sorting rubbish, the Moscow metro, a dacha weekend, a Lisbon café, the Santos Populares, Hari Raya, durian),
+- **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now
+  have fifteen short texts in each of these languages, five at each of A1, A2 and B1 (Korean: ten, at the Beginner and
+  Intermediate levels): stories, dialogues and simple texts about everyday life
+  (a bakery, the doctor, sorting rubbish, the Moscow metro, a dacha weekend, a Lisbon café, the Santos Populares, Hari Raya, durian, free tapas in Granada, the Camino de Santiago, Joninės, the Curonian Spit, kimjang, Chuseok),
   each checked against the language's word levels, with the few harder words explained. Open them from the **Graded**
   tile. Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **German grammar explained in English.** The 109 German grammar lessons (≈ A1–B2), until now explained only in
@@ -54,6 +64,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (사과 the apple is food, the apology greetings). Most topics come from the dictionary's own semantic categories through
   a table written for qinqin, the rest were suggested by an agent; they are **suggested labels, checked in samples by agents acting as
   Korean teachers, not yet by a person**. They keep the dictionary's licence, CC BY-SA 2.0 KR, and are credited apart on the Sources page.
+- **Korean drills (#209).** Practice in a Korean workspace now has three drills that need no cards: **Particles**
+  (이/가, 은/는 or 을/를 after a noun in a short sentence), **Polite forms** (the polite present and past of common
+  verbs and adjectives, the ㅂ, ㄷ, ㅅ, 르, ㅎ and 으 irregulars included) and **Korean numbers** (native or
+  Sino-Korean before a counter: 세 개, 삼 층, 유월). Their sentences, verbs and counters were written for qinqin and
+  reviewed by agents acting as native-speaker teachers, not yet by a person.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
@@ -98,6 +113,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   año is wrong). Spanish text is marked as the Spanish of Spain (`es-ES`), the variety the coming Spanish course
   teaches, so a voice from Spain reads it when the device has one; Settings → Audio says when only a Latin American
   voice is there. Project Gutenberg's Spanish books show up in the Reader's sources.
+- **A Korean course (#209).** The Course page of a Korean workspace has a course from the first letter of Hangul to
+  the intermediate level: a start section "Before the words" (the letters in groups, each opening the Hangul trainer,
+  syllable blocks, final consonants, the main sound changes and first phrases such as 안녕하세요, 감사합니다 and
+  주세요), then 20 beginner and 30 intermediate units, each with a theme, the Korean grammar lessons of its level, the
+  words your server's Korean levels place there and a short reading text (a café, a market, Chuseok, a trip to Jeju)
+  with English and German translations. Korean appears in Hangul only. Reviewed by AI agents acting as native-speaker
+  teachers of Korean (a Seoul teacher and a German teacher of Korean); no person has reviewed it.
 - **Learning Hangul, further.** The Scripts trainer adds the eleven double final consonants (값 [갑], 닭 [닥]), shows
   in Build a syllable how a block is said when its final changes ([갑] for 값), practises the sound changes in Read
   (음악 [으막], 한국말 [한궁말], 학교 [학꾜], 좋다 [조타]) with a short note on each rule, gives every word an English
@@ -244,7 +266,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   your interface language where the pack has it, otherwise in English.
   **N2 and N3 exams** come from two more packs: `ja-exam-n2`, 568 questions of the 14 types of the N2 paper (with
   spelling in kanji and word formation, 105 minutes), and `ja-exam-n3`, 584 questions of the 12 types of the N3 paper
-  (100 minutes), each about eight full exams, written and checked the same way. The report scores
+  (100 minutes), each about eight full exams, written and checked the same way. **N4 and N5** follow in `ja-exam-n4`
+  (456 questions, 80 minutes) and `ja-exam-n5` (344 questions, 60 minutes), also about eight full exams each. The report scores
   each level against its own pass mark, and N4 and N5 count language knowledge and reading as one section, as the JLPT
   does.
 - **A smoother start for new learners.** Setup asks where you're starting once; Home no longer asks again. The
@@ -265,7 +288,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
   HSK 3 (`zh-exam-hsk3`, 181 questions, about five full exams): matching replies, words for the gaps, short texts with
   three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 155 questions, reading only), which
-  adds a new kind of question: sentences to put into the gaps of a text. The report scores each section out of 100 with an estimated pass at 60%. Exams are
+  adds a new kind of question: sentences to put into the gaps of a text; and HSK 1 and 2 (`zh-exam-hsk1`, 75
+  questions; `zh-exam-hsk2`, 100), with the pinyin over every word as on the papers. The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
 - **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character
@@ -283,6 +307,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   aktorė, švietimas); šalti is a verb, Velykos is capitalised, and wrong or missing meanings of atsiprašau, berniukas,
   anūkė, manyti, sveiki, aikštė, švarus, miltai, šokti, narys, ryšys, tirpti, kinietis and tik are fixed. Needs the
   rebuilt Lithuanian packs.
+- Testing Korean as a new learner: Setup's "I know some already", Settings → What you already know, the level check
+  and a study plan now start on a language's word levels, not on its characters (a Korean learner was offered only
+  the education Hanja); Korean has the South Korean flag instead of a globe; and pointing inside a Korean word in the Reader or the browser add-on looks up the whole word (교 of
+  학교에서 showed 교, 었 of 먹었습니다 nothing; now 학교 and 먹다). The Korean word levels' chip on cards, in search, in
+  the popup and on the word page is short ("Korean Beginner"), no longer the whole "Korean levels (Basic Korean
+  Dictionary, not TOPIK)", which still names the list in Settings and on the Sources page. From the next build of the
+  Korean meaning packs (`krdict-en`, `krdict-es`), a sense that only repeats meanings an earlier one gives is left out
+  (커피 showed "coffee" twice).
 - Testing Malay as a new learner: Setup no longer offers Chinese and Japanese "(no dictionary installed)" on a server
   where the administrator installed neither; Malay has the Malaysian flag; a pasted text starts a new chapter at
   "Bab 1", "Kapitel 1", "Глава 1", "Capítulo 1", "1 skyrius", "Poglavlje 1" and "제1장" too (the hint no longer shows
@@ -291,6 +323,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   against a short stroke more than against a long one, so a stroke like the second of 着 is accepted about 19 times in
   20 instead of 8 in 10. A stroke drawn backwards or out of order is still not accepted, and two dots drawn in one
   motion (兴, 学) are still not taken for one. This holds for Chinese, Japanese and Korean Hanja writing alike.
+- **Spanish dictionary (#207).** The object pronouns *lo*, *les* and *os* are words of the dictionary, and *me*, *te*,
+  *nos*, *la*, *los* and *las* show their object meanings (*me*: "me (direct/indirect object), myself", „mich, mir“);
+  escribir's table no longer offers Argentina's *escripto* (nor the other forms of the Americas only, such as
+  *descripto*); every ≈ A1–A2 word has a German meaning (*en* „in, an, auf“, *muy* „sehr“, *olvidar* „vergessen“,
+  *quién* „wer?“ and some eighty others); the sentence packs say "an English translation". Words take Madrid's
+  pronunciation, not Andalusia's (*el* /el/, *estar* /esˈtaɾ/), and the ≈ A1–A2 words lose about 470 rare meanings
+  that crowded their cards (*mayo* "maypole", *abuelo* "loose tufts of hair"). The level list is called "Spanish
+  levels (estimated)". The Spanish packs need a rebuild.
+- **Search and lookup order.** Searching a meaning lists the words with that meaning on its own first: `hello` finds
+  Spanish *hola* before *ese* "(Mexico, informal) hello". A search for an inflected form finds its word first (`comí`:
+  *comer*, `hablábamos`: *hablar*), and the Reader shows *hermana* "sister" before *hermano*'s feminine. The course
+  widget on Home writes its numbers with thousands separators.
 - The Reader's Deck button offers every deck even when the decks arrive a moment after the word's popup opens (a course
   lesson's deck just before you opened the Reader); before, it could add the word straight to General.
 - **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning

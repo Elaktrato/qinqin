@@ -30,7 +30,10 @@
    "plurals": "grammar",
    "verb-forms": "grammar",
    "affixes": "grammar",
-   "classifiers": "words"
+   "classifiers": "words",
+   "particles": "grammar",
+   "polite-forms": "grammar",
+   "number-readings": "words"
   },
   "defaultDrillGroup": "words"
  },

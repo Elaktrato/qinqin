@@ -1,0 +1,70 @@
+{
+	"level": "hsk2",
+	"scoring": "hsk",
+	"choices": 3,
+	"pinyin": true,
+	"minutes": 25,
+	"shortMinutes": 10,
+	"types": [
+		{
+			"type": "word-bank",
+			"items": 1,
+			"short": 1,
+			"instruction": {
+				"zh": "选择合适的词语填空。每个词语最多用一次。",
+				"en": "Fill each gap with the right word from the list. Each word is used once at most.",
+				"de": "Fülle jede Lücke mit dem passenden Wort aus der Liste. Jedes Wort wird höchstens einmal verwendet.",
+				"es": "Completa cada hueco con la palabra adecuada de la lista. Cada palabra se usa como mucho una vez.",
+				"hr": "Popuni svaku prazninu odgovarajućom riječju s popisa. Svaka se riječ koristi najviše jednom.",
+				"ja": "リストから合う言葉を選んで、空欄に入れてください。言葉は一回しか使えません。",
+				"ko": "목록에서 알맞은 단어를 골라 빈칸을 채우세요. 각 단어는 한 번만 쓸 수 있습니다.",
+				"ms": "Isi setiap tempat kosong dengan perkataan yang sesuai daripada senarai. Setiap perkataan digunakan sekali sahaja."
+			}
+		},
+		{
+			"type": "match-reply",
+			"items": 2,
+			"short": 1,
+			"instruction": {
+				"zh": "为每个句子选出合适的回答。每个选项最多用一次。",
+				"en": "Choose the right reply to each sentence. Each option is used once at most.",
+				"de": "Wähle die passende Antwort auf jeden Satz. Jede Option wird höchstens einmal verwendet.",
+				"es": "Elige la respuesta adecuada para cada frase. Cada opción se usa como mucho una vez.",
+				"hr": "Odaberi odgovarajući odgovor na svaku rečenicu. Svaka se opcija koristi najviše jednom.",
+				"ja": "それぞれの文に合う返事を選んでください。選択肢は一回しか使えません。",
+				"ko": "각 문장에 알맞은 대답을 고르세요. 각 보기는 한 번만 쓸 수 있습니다.",
+				"ms": "Pilih jawapan yang sesuai bagi setiap ayat. Setiap pilihan digunakan sekali sahaja."
+			}
+		},
+		{
+			"type": "short-text",
+			"items": 5,
+			"short": 2,
+			"instruction": {
+				"zh": "阅读短文，选出正确答案。",
+				"en": "Read the short text and choose the right answer.",
+				"de": "Lies den kurzen Text und wähle die richtige Antwort.",
+				"es": "Lee el texto breve y elige la respuesta correcta.",
+				"hr": "Pročitaj kratki tekst i odaberi točan odgovor.",
+				"ja": "短い文章を読んで、正しい答えを選んでください。",
+				"ko": "짧은 글을 읽고 알맞은 답을 고르세요.",
+				"ms": "Baca teks pendek itu dan pilih jawapan yang betul."
+			}
+		},
+		{
+			"type": "write-character",
+			"items": 5,
+			"short": 2,
+			"instruction": {
+				"zh": "根据拼音写汉字。",
+				"en": "Write the character for the pinyin in brackets.",
+				"de": "Schreibe das Schriftzeichen zum Pinyin in Klammern.",
+				"es": "Escribe el carácter que corresponde al pinyin entre paréntesis.",
+				"hr": "Napiši znak za pinyin u zagradi.",
+				"ja": "かっこの中のピンインに合う漢字を書いてください。",
+				"ko": "괄호 안의 병음에 맞는 한자를 쓰세요.",
+				"ms": "Tulis aksara bagi pinyin dalam kurungan."
+			}
+		}
+	]
+}
