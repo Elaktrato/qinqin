@@ -1758,6 +1758,82 @@
    "error": "chapter 2: title"
   },
   {
+   "name": "a word glossed differently in two chapters",
+   "file": {
+    "version": 1,
+    "language": "zh",
+    "scheme": "hsk-words",
+    "levels": [
+     "HSK 1",
+     "HSK 2"
+    ],
+    "license": "CC-BY-4.0",
+    "attribution": "Graded readers written for qinqin. Credit: qinqin contributors, CC BY 4.0.",
+    "humanReviewed": false,
+    "texts": [
+     {
+      "id": "zh-hsk1-tea",
+      "level": 0,
+      "kind": "dialogue",
+      "title": "喝茶",
+      "paragraphs": [
+       "“你喝茶吗？”",
+       "“我喝茶。谢谢王明！”"
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": [
+       {
+        "word": "茶",
+        "reading": "chá",
+        "meaning": "tea"
+       }
+      ]
+     },
+     {
+      "id": "zh-hsk1-tea-story",
+      "level": 0,
+      "kind": "story",
+      "title": "喝茶的一天",
+      "chapters": [
+       {
+        "title": "早上",
+        "paragraphs": [
+         "王明早上喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea"
+         }
+        ]
+       },
+       {
+        "title": "晚上",
+        "paragraphs": [
+         "王明晚上也喝茶。"
+        ],
+        "glosses": [
+         {
+          "word": "茶",
+          "reading": "chá",
+          "meaning": "tea (the drink)"
+         }
+        ]
+       }
+      ],
+      "names": [
+       "王明"
+      ],
+      "glosses": []
+     }
+    ]
+   },
+   "error": "chapter 2: gloss"
+  },
+  {
    "name": "a chapter paragraph with Latin letters",
    "file": {
     "version": 1,

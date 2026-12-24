@@ -4099,6 +4099,7 @@ export interface GradedRef {
 	level: number;
 	levelName: string;
 	bookId: number | null;
+	chapter: number;
 }
 
 export interface GrammarExample {

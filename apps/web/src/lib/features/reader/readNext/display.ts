@@ -53,13 +53,14 @@ export function targetLabel(target: number): string {
 	return t('reader.readNext.targetOption', { percent: percent(target) });
 }
 
-/** candidateHref: where a row opens; null for a graded reader not in the library yet (it is added first). */
+/** candidateHref: where a row opens; null for a graded reader not in the library yet (it is added first);
+ * a graded book opens at the chapter it is at. */
 export function candidateHref(c: ReadNextCandidate): string | null {
 	switch (c.kind) {
 		case 'book':
 			return bookHref(c.book.id, c.book.chapter);
 		case 'graded':
-			return c.graded.bookId === null ? null : bookHref(c.graded.bookId, 0);
+			return c.graded.bookId === null ? null : bookHref(c.graded.bookId, c.graded.chapter);
 		case 'course':
 			return courseHref({ view: 'lesson', course: c.course.id, unit: c.course.unit, lesson: READING_LESSON });
 	}

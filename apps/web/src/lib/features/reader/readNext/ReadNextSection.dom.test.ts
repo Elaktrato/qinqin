@@ -39,7 +39,7 @@ function graded(key: string, known: number, bookId: number | null = 7): ReadNext
 		percent: known,
 		newWords: 100 - known,
 		sampled: false,
-		graded: { id: key, level: 0, levelName: 'HSK 1', bookId }
+		graded: { id: key, level: 0, levelName: 'HSK 1', bookId, chapter: 0 }
 	};
 }
 

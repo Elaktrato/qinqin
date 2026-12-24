@@ -35,9 +35,9 @@ type formPage struct {
 // wordStats counts the build of lt-words.
 type wordStats struct {
 	formPages, altPages, lemmas, noGloss, notWord, stressed, unstressed, mismatch int
-	declensions, conjugations, comparisons, genders                               int
+	declensions, conjugations, comparisons, genders, participles                  int
 	deJoined, deNew, deFormPages, deNoGloss                                       int
-	coarse                                                                        int
+	coarse, derivedWords                                                          int
 }
 
 type lexicon struct {
@@ -64,6 +64,47 @@ func (lx *lexicon) find(word, pos string) *lemma {
 	return nil
 }
 
+// entryPos is an entry's part of speech: the extract's, except that a page whose head template is a verb's
+// (lt-verb) is a verb whatever its heading says (šalti, "to be cold", headed Noun on English Wiktionary).
+func entryPos(e kEntry) string {
+	for _, t := range e.HeadTemplates {
+		if t.Name == "lt-verb" {
+			return "verb"
+		}
+	}
+	return posName(e.Pos)
+}
+
+// derivationTags are the tags of a form-of sense that name a word of its own rather than an inflected form: a
+// diminutive (berniukas of bernas), an augmentative, a verbal noun (švietimas of šviesti), a reflexive verb (rinktis of
+// rinkti), a causative (grąžinti of grįžti), an attributive adjective (naminis of namas), a compound (šitas of šis).
+var derivationTags = []string{"diminutive", "augmentative", "noun-from-verb", "reflexive", "causative", "attributive", "compound"}
+
+// isDerivedWord reports whether a form-of sense of a page with part of speech pos names a word of its own rather than
+// an inflected form: it names no case, number, person, tense or gender, and a derivation (derivationTags); or the page
+// is a noun's and the sense names only a gender (aktorė, gydytoja: the feminine of aktorius, gydytojas). Such a sense is
+// the word's meaning ("diminutive of bernas; lad"), and its page an entry with its own tables. A form of an adjective
+// that names only a gender (gera: neuter of geras; lietuviška: feminine and neuter) or nothing at all (antri,
+// pirmasis: "inflection of pirmas") is a form, not a word.
+func isDerivedWord(s kSense, pos, edition string) bool {
+	if len(s.FormOf) == 0 || len(s.AltOf) > 0 || len(s.Glosses) == 0 {
+		return false
+	}
+	tags := s.Tags
+	if edition == "de" {
+		tags = append(slices.Clone(tags), dePerson(s.Glosses[0])...)
+	}
+	grams := pageGrams(tags)
+	gender := slices.ContainsFunc(grams, func(g string) bool { return g == "masc" || g == "femn" || g == "neut" })
+	if pos == "noun" {
+		grams = slices.DeleteFunc(grams, func(g string) bool { return g == "masc" || g == "femn" || g == "neut" })
+	}
+	if len(grams) > 0 {
+		return false
+	}
+	return (pos == "noun" && gender) || slices.ContainsFunc(tags, func(t string) bool { return slices.Contains(derivationTags, t) })
+}
+
 // isFormSense reports whether a sense only points at another word: an inflected form or another spelling.
 func isFormSense(s kSense) bool {
 	return len(s.FormOf) > 0 || len(s.AltOf) > 0 || hasTag(s.Tags, "form-of") || hasTag(s.Tags, "alt-of")
@@ -83,7 +124,7 @@ func (lx *lexicon) addGerman(e kEntry) {
 
 func (lx *lexicon) add(e kEntry, edition string) {
 	word := plain(e.Word)
-	pos := posName(e.Pos)
+	pos := entryPos(e)
 	if !isWord(word) {
 		lx.st.notWord++
 		return
@@ -92,7 +133,9 @@ func (lx *lexicon) add(e kEntry, edition string) {
 	var coarse []string
 	pages := 0
 	for _, s := range e.Senses {
-		if isFormSense(s) {
+		if isFormSense(s) && isDerivedWord(s, pos, edition) {
+			lx.st.derivedWords++
+		} else if isFormSense(s) {
 			for _, f := range s.FormOf {
 				if t := plain(f.Word); isWord(t) && t != word {
 					tags := s.Tags
@@ -416,11 +459,7 @@ func dictionary(lx *lexicon) []dictLine {
 }
 
 // glossLine is one line of a meaning pack (format glosses-json).
-type glossLine struct {
-	Word   string     `json:"word"`
-	Key    string     `json:"key"`
-	Senses [][]string `json:"senses"`
-}
+type glossLine = packkit.GlossLine
 
 // maxSenses is the most senses one line keeps.
 const maxSenses = 32

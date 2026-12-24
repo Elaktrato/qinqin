@@ -10,6 +10,7 @@
 	import { Button, InlineChoice, StateNote, Tag } from '#lib/ui/index.ts';
 	import { apiErrorMessage } from '../errors';
 	import { bookHref } from '../route';
+	import { savedChapter } from '../position';
 	import { KIND_KEYS, lengthKey, levelChoices, textsAt } from './catalogue';
 
 	let {
@@ -133,7 +134,9 @@
 					{#if text.id in books}
 						<span class="in-library">
 							<span class="meta">{t('reader.sources.inLibrary')}</span>
-							{#if book}<a href={bookHref(book.id, 0)}>{t('reader.sources.open')}</a>{/if}
+							{#if book}<a href={bookHref(book.id, savedChapter(book.position, book.chapterCount))}>
+									{t('reader.sources.open')}
+								</a>{/if}
 						</span>
 					{:else}
 						<Button variant="plain" disabled={busy !== null} onclick={() => onread(text)}>

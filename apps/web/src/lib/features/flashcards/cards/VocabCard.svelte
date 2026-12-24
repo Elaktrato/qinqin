@@ -115,7 +115,7 @@
 				</ruby>
 			{:else}
 				<span lang={front.mainLang}>{front.main}</span>
-			{/if}
+			{/if}<CardGrammar language={entry.language} attrs={entry.attrs} />
 		</p>
 		{#if front.annotation !== null && front.placement === 'below'}
 			<p class="starter-below" lang={front.annotationLang ?? undefined}>{front.annotation}</p>

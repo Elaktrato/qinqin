@@ -108,7 +108,7 @@ func (t Text) AllParagraphs() []string {
 	return out
 }
 
-// AllGlosses are the glosses of every part, each word once (first one kept).
+// AllGlosses are the glosses of every part, each word once (Parse holds a word to one gloss in a story).
 func (t Text) AllGlosses() []Gloss {
 	out := []Gloss{}
 	seen := map[string]bool{}
@@ -237,6 +237,16 @@ func (f *File) checkText(t *Text) error {
 				return fmt.Errorf("chapter %d: %w", i+1, err)
 			}
 			return err
+		}
+	}
+	// The catalogue lists a story's glosses once per word, so a word is glossed the same way in every chapter.
+	first := map[string]Gloss{}
+	for i, c := range t.Parts() {
+		for _, g := range c.Glosses {
+			if o, ok := first[g.Word]; ok && o != g {
+				return fmt.Errorf("chapter %d: gloss %q differs from an earlier chapter's", i+1, g.Word)
+			}
+			first[g.Word] = g
 		}
 	}
 	body := Body(t.AllParagraphs())

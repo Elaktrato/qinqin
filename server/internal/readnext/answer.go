@@ -46,6 +46,9 @@ type GradedRef struct {
 	Level     int    `json:"level"`
 	LevelName string `json:"levelName"`
 	BookID    *int64 `json:"bookId"`
+	// Chapter is the chapter the book is at (its saved position), 0 without a book or a position; a story is
+	// counted from it on.
+	Chapter int `json:"chapter"`
 }
 
 // CourseRef is a course unit's reading text.

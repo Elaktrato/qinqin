@@ -181,3 +181,21 @@ func TestLength(t *testing.T) {
 		t.Errorf("ru length %d, want 4", n)
 	}
 }
+
+// TestShippedOrder: each shipped file goes level by level, a level's stories after its short texts (graded/README.md,
+// Catalogue).
+func TestShippedOrder(t *testing.T) {
+	files, err := graded.Files()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range files {
+		level, story := 0, false
+		for _, x := range f.Texts {
+			if x.Level < level || (x.Level == level && story && !x.Story()) {
+				t.Errorf("%s: %s is out of order (levels in turn, stories after short texts)", f.Language, x.ID)
+			}
+			level, story = x.Level, x.Story()
+		}
+	}
+}
