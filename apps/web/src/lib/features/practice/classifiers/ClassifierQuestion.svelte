@@ -5,6 +5,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
 	import { ChoiceGrid } from '#lib/ui/index.ts';
+	import { itemChoice } from '../choice.svelte';
 	import type { DrillQuestionProps } from '../types';
 	import { isRight, type ClassifierItemData } from './items';
 
@@ -14,16 +15,10 @@
 	const lang = studyLang('ms');
 	// The meaning and what a counting word counts are written in English.
 	const english = glossLang('en');
-	let chosen = $state<{ key: string; choice: string } | null>(null);
-	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
-
-	function pick(choice: string): void {
-		if (answered || picked !== null) return;
-		chosen = { key: item.key, choice };
-		onAnswer({ mode: 'choose', grade: isRight(data, choice) ? 3 : 1, extra: { given: choice } });
-	}
-
-	const done = $derived(answered || picked !== null);
+	const answer = itemChoice(
+		() => ({ item, answered, onAnswer }),
+		(c) => isRight(data, c)
+	);
 	const choices = $derived(data.choices.map((c) => ({ value: c.word })));
 	const right = $derived(data.choices.filter((c) => isRight(data, c.word)).map((c) => c.word));
 	const counts = $derived(data.choices.find((c) => c.word === data.answer)?.counts ?? '');
@@ -34,24 +29,27 @@
 	<p class="gloss" lang={english}>{data.gloss}</p>
 	<p class="frame" {lang} data-testid="classifier-frame">
 		{data.number}
-		{#if done}<strong>{data.answer}</strong>{:else}<span class="gap" aria-label={t('practice.classifiers.gap')}>
+		{#if answer.done}<strong>{data.answer}</strong>{:else}<span
+				class="gap"
+				aria-label={t('practice.classifiers.gap')}
+			>
 				___
 			</span>{/if}
 		{data.noun}
 	</p>
-	{#if done && counts}<p class="counts" data-testid="classifier-counts">
+	{#if answer.done && counts}<p class="counts" data-testid="classifier-counts">
 			<span {lang}>{data.answer}</span>: <span lang={english}>{counts}</span>
 		</p>{/if}
 </div>
 <ChoiceGrid
 	label={t('practice.classifiers.choicesLabel')}
 	{choices}
-	answered={done}
+	answered={answer.done}
 	{right}
-	{picked}
+	picked={answer.picked}
 	big
 	{lang}
-	onpick={pick}
+	onpick={answer.pick}
 />
 
 <style>

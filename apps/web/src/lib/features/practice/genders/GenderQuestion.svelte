@@ -8,6 +8,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { ChoiceGrid } from '#lib/ui/index.ts';
+	import { itemChoice } from '../choice.svelte';
 	import type { DrillQuestionProps } from '../types';
 	import { isRight, type Gender, type GenderItemData } from './items';
 
@@ -15,16 +16,10 @@
 
 	const data = $derived(item.data as GenderItemData);
 	const lang = $derived(studyLang(data.language));
-	let chosen = $state<{ key: string; choice: string } | null>(null);
-	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
-
-	function pick(choice: string): void {
-		if (answered || picked !== null) return;
-		chosen = { key: item.key, choice };
-		onAnswer({ mode: 'choose', grade: isRight(data, choice) ? 3 : 1, extra: { given: choice } });
-	}
-
-	const done = $derived(answered || picked !== null);
+	const answer = itemChoice(
+		() => ({ item, answered, onAnswer }),
+		(c) => isRight(data, c)
+	);
 	// The colour slots of the gender aid: masculine, feminine and neuter take der's, die's and das's (aids/genders.ts).
 	const SLOT: Record<Gender, Article> = { m: 'der', f: 'die', n: 'das' };
 	const NAME: Record<Gender, () => string> = {
@@ -43,10 +38,10 @@
 
 <div class="question">
 	<p class="prompt" {lang}>
-		{#if done && byArticle}{data.articles[data.gender]}{' '}{/if}<GenderWord
+		{#if answer.done && byArticle}{data.articles[data.gender]}{' '}{/if}<GenderWord
 			text={data.written}
 			stressed={data.stressed}
-			gender={done ? SLOT[data.gender] : null}
+			gender={answer.done ? SLOT[data.gender] : null}
 			language={data.language}
 		/>
 	</p>
@@ -56,11 +51,11 @@
 <ChoiceGrid
 	label={t('practice.genders.choicesLabel')}
 	{choices}
-	answered={done}
+	answered={answer.done}
 	right={data.gender}
-	{picked}
+	picked={answer.picked}
 	big={byArticle}
-	onpick={pick}
+	onpick={answer.pick}
 />
 
 <style>

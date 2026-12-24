@@ -8,6 +8,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { ChoiceGrid } from '#lib/ui/index.ts';
+	import { itemChoice } from '../choice.svelte';
 	import type { DrillQuestionProps } from '../types';
 	import { ARTICLES, isRight, type ArticleItemData } from './items';
 
@@ -17,21 +18,14 @@
 	const lang = studyLang('de');
 	// The pick belongs to its item: when the next noun comes, the old pick stops counting in the same render (an effect
 	// would clear it one render late, with the new noun already coloured).
-	let chosen = $state<{ key: string; choice: string } | null>(null);
-	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
-
-	function pick(choice: string): void {
-		if (answered || picked !== null) return;
-		chosen = { key: item.key, choice };
-		const right = isRight(data, choice);
-		onAnswer({ mode: 'choose', grade: right ? 3 : 1, extra: { given: choice } });
-	}
-
+	const answer = itemChoice(
+		() => ({ item, answered, onAnswer }),
+		(c) => isRight(data, c)
+	);
 	// Every accepted article is marked: a noun of two genders (der/die See) has two.
 	const right = $derived(data.articles);
-	const done = $derived(answered || picked !== null);
 	// A noun of two genders stays plain, as everywhere else.
-	const gender = $derived(done && data.articles.length === 1 ? (data.articles[0] as Article) : null);
+	const gender = $derived(answer.done && data.articles.length === 1 ? (data.articles[0] as Article) : null);
 </script>
 
 <div class="question">
@@ -42,15 +36,15 @@
 <ChoiceGrid
 	label={t('practice.articles.choicesLabel')}
 	choices={ARTICLES.map((value) => ({ value }))}
-	answered={done}
+	answered={answer.done}
 	{right}
-	{picked}
+	picked={answer.picked}
 	columns={3}
 	big
 	{lang}
-	onpick={pick}
+	onpick={answer.pick}
 />
-{#if done && data.line}
+{#if answer.done && data.line}
 	<p class="line" {lang}>{data.line}</p>
 {/if}
 
