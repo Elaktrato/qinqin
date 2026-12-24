@@ -81,6 +81,10 @@ const (
 	// ShapeBankBlanks: ShapeBank with a text whose numbered blanks [1], [2], … the questions fill in order (sentences
 	// into a passage); a question's stem may be empty.
 	ShapeBankBlanks
+	// ShapeBankOrder: ShapeBank whose options are the parts of a text out of order and whose questions, one per
+	// option, take the places 1, 2, … in turn (paragraph order); each option is used once, the bank's own order is
+	// not the right one, and a question's stem may be empty.
+	ShapeBankOrder
 )
 
 // QuestionType is one question type: its section and shape.
@@ -112,6 +116,8 @@ var Types = []QuestionType{
 	{ID: "match-reply", Section: SectionReading, Shape: ShapeBank},
 	{ID: "word-bank", Section: SectionReading, Shape: ShapeBankGap},
 	{ID: "passage-sentences", Section: SectionReading, Shape: ShapeBankBlanks, MinTexts: 1},
+	{ID: "cloze", Section: SectionReading, Shape: ShapeBlanks, MinTexts: 1},
+	{ID: "paragraph-order", Section: SectionReading, Shape: ShapeBankOrder},
 	{ID: "write-character", Section: SectionWriting, Shape: ShapePinyin},
 }
 
@@ -129,7 +135,9 @@ func TypeOf(id string) (QuestionType, bool) {
 func (s Shape) IsText() bool { return s == ShapeBlanks || s == ShapeText }
 
 // IsBank reports whether items of the shape are bank items (options and the questions that choose from them).
-func (s Shape) IsBank() bool { return s == ShapeBank || s == ShapeBankGap || s == ShapeBankBlanks }
+func (s Shape) IsBank() bool {
+	return s == ShapeBank || s == ShapeBankGap || s == ShapeBankBlanks || s == ShapeBankOrder
+}
 
 var (
 	languageRe = regexp.MustCompile(`^[a-z]{2,3}$`)
@@ -484,7 +492,11 @@ func checkBankItem(it Item, t QuestionType, choices int) error {
 	if len(it.Questions) == 0 || len(it.Questions) > MaxQuestions || len(it.Questions) > len(it.Bank) {
 		return fmt.Errorf("%d questions, want 1 to %d and no more than the bank's options", len(it.Questions), MaxQuestions)
 	}
+	if t.Shape == ShapeBankOrder && len(it.Questions) != len(it.Bank) {
+		return fmt.Errorf("%d questions for %d bank options: one place per option", len(it.Questions), len(it.Bank))
+	}
 	used := map[int]bool{}
+	inOrder := true
 	for i, q := range it.Questions {
 		if q.ID != it.ID+"-"+strconv.Itoa(i+1) {
 			return fmt.Errorf("question %d: id %q, want %s-%d", i+1, q.ID, it.ID, i+1)
@@ -496,6 +508,10 @@ func checkBankItem(it Item, t QuestionType, choices int) error {
 			return fmt.Errorf("question %s: bank option %d is the answer of two questions", q.ID, *q.Answer+1)
 		}
 		used[*q.Answer] = true
+		inOrder = inOrder && *q.Answer == i
+	}
+	if t.Shape == ShapeBankOrder && inOrder {
+		return errors.New("the bank is already in the right order")
 	}
 	return nil
 }
@@ -524,7 +540,7 @@ func checkQuestion(q Question, t QuestionType, parent *Item, choices int) error 
 		return fmt.Errorf("stem longer than %d bytes", maxStemBytes)
 	}
 	stem := strings.TrimSpace(q.Stem)
-	if stem == "" && t.Shape != ShapeBlanks && t.Shape != ShapeBankBlanks {
+	if stem == "" && t.Shape != ShapeBlanks && t.Shape != ShapeBankBlanks && t.Shape != ShapeBankOrder {
 		return errors.New("no stem")
 	}
 	switch t.Shape {

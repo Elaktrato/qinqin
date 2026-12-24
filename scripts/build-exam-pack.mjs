@@ -47,9 +47,11 @@ export const TYPES = [
 	{ id: 'match-reply', section: 'reading', shape: 'bank' },
 	{ id: 'word-bank', section: 'reading', shape: 'bank-gap' },
 	{ id: 'passage-sentences', section: 'reading', shape: 'bank-blanks', minTexts: 1 },
+	{ id: 'cloze', section: 'reading', shape: 'blanks', minTexts: 1 },
+	{ id: 'paragraph-order', section: 'reading', shape: 'bank-order' },
 	{ id: 'write-character', section: 'writing', shape: 'pinyin' }
 ];
-const isBank = (type) => type.shape === 'bank' || type.shape === 'bank-gap' || type.shape === 'bank-blanks';
+const isBank = (type) => ['bank', 'bank-gap', 'bank-blanks', 'bank-order'].includes(type.shape);
 
 const LIMITS = {
 	stem: 2000,
@@ -122,7 +124,7 @@ function checkQuestion(q, type, where, grammarLessons, choices, bank) {
 	if (q.stem !== undefined && typeof q.stem !== 'string') fail(`${where}: stem must be text`);
 	const stem = (q.stem ?? '').trim();
 	if (bytes(q.stem ?? '') > LIMITS.stem) fail(`${where}: stem longer than ${LIMITS.stem} bytes`);
-	if (stem === '' && type.shape !== 'blanks' && type.shape !== 'bank-blanks') fail(`${where}: no stem`);
+	if (stem === '' && !['blanks', 'bank-blanks', 'bank-order'].includes(type.shape)) fail(`${where}: no stem`);
 	if (type.shape === 'underline') {
 		const n = count(/__([^_]+?)__/g, stem);
 		if (n !== 1) fail(`${where}: the stem underlines ${n} parts with __…__, want 1`);
@@ -287,7 +289,8 @@ function checkBlanks(texts, qs, where) {
 
 /**
  * checkBankItem checks a bank item: 3 to 7 different options and 1 to 10 questions, each with its own option; a
- * passage-sentences item also has a text whose blanks [1], [2], … the questions fill in order.
+ * passage-sentences item also has a text whose blanks [1], [2], … the questions fill in order; a paragraph-order
+ * item has one question per option, the places in turn, and its bank is not already in the right order.
  */
 function checkBankItem(item, type, where, grammarLessons, choices) {
 	const texts = type.shape === 'bank-blanks' ? checkPassage(item, type, where) : null;
@@ -303,6 +306,8 @@ function checkBankItem(item, type, where, grammarLessons, choices) {
 			`${where}: ${qs?.length ?? 0} questions, want 1 to ${LIMITS.questions} and no more than the bank's options`
 		);
 	if (texts !== null) checkBlanks(texts, qs, where);
+	if (type.shape === 'bank-order' && qs.length !== bank.length)
+		fail(`${where}: ${qs.length} questions for ${bank.length} bank options: one place per option`);
 	const used = new Set();
 	qs.forEach((q, i) => {
 		if (!isObject(q)) fail(`${where}: question ${i + 1} must be an object`);
@@ -313,6 +318,8 @@ function checkBankItem(item, type, where, grammarLessons, choices) {
 		if (used.has(q.answer)) fail(`question ${q.id}: bank option ${q.answer + 1} is the answer of two questions`);
 		used.add(q.answer);
 	});
+	if (type.shape === 'bank-order' && qs.every((q, i) => q.answer === i))
+		fail(`${where}: the bank is already in the right order`);
 }
 
 const RUBY = /\{([^{}|]*)\|([^{}|]*)\}/g;

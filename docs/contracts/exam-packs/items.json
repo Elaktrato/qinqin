@@ -2950,6 +2950,518 @@
    }
   },
   {
+   "name": "a cloze item: a text with blanks [1] [2], each question with its own choices and an empty stem",
+   "valid": true,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-cloze-0001",
+    "section": "reading",
+    "type": "cloze",
+    "passage": {
+     "texts": [
+      {
+       "text": "小区门口新开了一家修车铺，老板姓陈，[1]五十多岁。他修车又快又好，价钱也[2]，所以没过多久，附近的居民都愿意把车送到他那儿去。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk5-cloze-0001-1",
+      "choices": [
+       "大约",
+       "大多",
+       "大量",
+       "大方"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "大约 (about) goes before an age."
+      }
+     },
+     {
+      "id": "hsk5-cloze-0001-2",
+      "choices": [
+       "合理",
+       "合格",
+       "合作",
+       "合同"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "价钱合理: a fair price."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a cloze item with fewer blanks than questions",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-cloze-0001",
+    "section": "reading",
+    "type": "cloze",
+    "passage": {
+     "texts": [
+      {
+       "text": "小区门口新开了一家修车铺，老板姓陈，[1]五十多岁。他修车又快又好，价钱也（　　），所以没过多久，附近的居民都愿意把车送到他那儿去。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk5-cloze-0001-1",
+      "choices": [
+       "大约",
+       "大多",
+       "大量",
+       "大方"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "大约 (about) goes before an age."
+      }
+     },
+     {
+      "id": "hsk5-cloze-0001-2",
+      "choices": [
+       "合理",
+       "合格",
+       "合作",
+       "合同"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "价钱合理: a fair price."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a cloze question with three choices on a four-choice paper",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-cloze-0001",
+    "section": "reading",
+    "type": "cloze",
+    "passage": {
+     "texts": [
+      {
+       "text": "小区门口新开了一家修车铺，老板姓陈，[1]五十多岁。他修车又快又好，价钱也[2]，所以没过多久，附近的居民都愿意把车送到他那儿去。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk5-cloze-0001-1",
+      "choices": [
+       "大约",
+       "大多",
+       "大量",
+       "大方"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "大约 (about) goes before an age."
+      }
+     },
+     {
+      "id": "hsk5-cloze-0001-2",
+      "choices": [
+       "合理",
+       "合格",
+       "合作"
+      ],
+      "answer": 0,
+      "explanation": {
+       "en": "价钱合理: a fair price."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a cloze item with a bank instead of choices",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-cloze-0001",
+    "section": "reading",
+    "type": "cloze",
+    "passage": {
+     "texts": [
+      {
+       "text": "小区门口新开了一家修车铺，老板姓陈，[1]五十多岁。他修车又快又好，价钱也[2]，所以没过多久，附近的居民都愿意把车送到他那儿去。"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "id": "hsk5-cloze-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "大约 (about) goes before an age."
+      }
+     },
+     {
+      "id": "hsk5-cloze-0001-2",
+      "answer": 0,
+      "explanation": {
+       "en": "价钱合理: a fair price."
+      }
+     }
+    ],
+    "bank": [
+     "大约",
+     "合理",
+     "大方"
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item: four parts out of order, one question per place",
+   "valid": true,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 2,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order question may have a stem",
+   "valid": true,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      },
+      "stem": "第一段"
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 2,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item with fewer questions than parts",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item whose bank is already in the right order",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。",
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 0,
+      "explanation": {
+       "en": "The story opens with when and where."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 1,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 2,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 3,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item with one part in two places",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 1,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph-order item with a passage",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 2,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ],
+    "passage": {
+     "texts": [
+      {
+       "text": "小林买书的故事。"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a paragraph-order question with choices",
+   "valid": false,
+   "level": "hsk5",
+   "choices": 4,
+   "item": {
+    "id": "hsk5-paragraph-order-0001",
+    "section": "reading",
+    "type": "paragraph-order",
+    "bank": [
+     "第二天一早，他又去了那家书店，可是那本书已经被人买走了。",
+     "上个月，小林在一家旧书店里看到一本很喜欢的书。",
+     "从那以后，他遇到喜欢的东西，总是当时就决定。",
+     "当时他觉得有点儿贵，想回家考虑考虑再说。"
+    ],
+    "questions": [
+     {
+      "id": "hsk5-paragraph-order-0001-1",
+      "answer": 1,
+      "explanation": {
+       "en": "The story opens with when and where."
+      },
+      "choices": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-2",
+      "answer": 3,
+      "explanation": {
+       "en": "当时 refers back to seeing the book."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-3",
+      "answer": 0,
+      "explanation": {
+       "en": "第二天 follows his decision to wait."
+      }
+     },
+     {
+      "id": "hsk5-paragraph-order-0001-4",
+      "answer": 2,
+      "explanation": {
+       "en": "从那以后 closes the story with the lesson."
+      }
+     }
+    ]
+   }
+  },
+  {
    "name": "a short-text item on a pinyin paper: every word written {word|reading}",
    "valid": true,
    "level": "hsk1",
