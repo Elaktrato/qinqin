@@ -1,0 +1,3845 @@
+{
+ "version": 1,
+ "language": "lt",
+ "kind": "special",
+ "title": {
+  "en": "Travel Lithuanian"
+ },
+ "about": {
+  "en": "Lithuania on the road: arriving, transport, hotel, eating out, shopping, sights, help. After ≈ A1."
+ },
+ "mark": "Kelionė",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "sections": [
+  {
+   "id": "tr-arrive",
+   "level": null,
+   "title": {
+    "en": "Getting there"
+   },
+   "units": [
+    {
+     "id": "tr-airport",
+     "title": {
+      "en": "At the airport"
+     },
+     "grammar": [
+      "lt-grammar:a1-from"
+     ],
+     "text": {
+      "title": "Vilniaus oro uoste",
+      "body": "Pareigūnas: Laba diena. Jūsų pasą, prašom.\nTomas: Prašom.\nPareigūnas: Iš kur atvykote?\nTomas: Iš Londono.\nPareigūnas: Kiek laiko būsite Lietuvoje?\nTomas: Savaitę. Atvykau atostogų.\nPareigūnas: Gerai. Sveiki atvykę į Lietuvą!\nTomas: Ačiū. Atsiprašau, kur yra bagažo juosta?\nPareigūnas: Eikite tiesiai. Juosta yra ten, dešinėje.\n(Po pusvalandžio.)\nTomas: Atsiprašau, mano lagamino nėra.\nDarbuotoja: Iš kur skridote?\nTomas: Iš Londono. Lagaminas didelis, mėlynas.\nDarbuotoja: Jūsų lagaminas dar Londone. Jis atskris šiandien vakare.\nTomas: O ką man dabar daryti?\nDarbuotoja: Parašykite čia viešbučio adresą. Lagaminą atvešime rytoj ryte.\nTomas: Gerai, ačiū. O kur galima rasti taksi?\nDarbuotoja: Eikite pro išėjimą ir pasukite į kairę.",
+      "translation": {
+       "en": "Officer: Hello. Your passport, please.\nTomas: Here you are.\nOfficer: Where have you come from?\nTomas: From London.\nOfficer: How long will you stay in Lithuania?\nTomas: A week. I'm here on holiday.\nOfficer: Fine. Welcome to Lithuania!\nTomas: Thank you. Excuse me, where is the luggage belt?\nOfficer: Go straight on. The belt is over there, on the right.\n(Half an hour later.)\nTomas: Excuse me, my suitcase isn't here.\nClerk: Where did you fly from?\nTomas: From London. The suitcase is big and blue.\nClerk: Your suitcase is still in London. It will fly in this evening.\nTomas: And what should I do now?\nClerk: Write the address of your hotel here. We'll bring the suitcase tomorrow morning.\nTomas: All right, thank you. And where can I find a taxi?\nClerk: Go out through the exit and turn left."
+      }
+     },
+     "notes": [
+      {
+       "id": "arriving",
+       "title": {
+        "en": "Arriving: passport, luggage, signs"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At a Lithuanian airport two words lead you through the building: Atvykimas (arrivals) and Išvykimas (departures). The way out is Išėjimas, the word you look for on every door. Toilets are marked WC or Tualetas; on the doors, M is for moterys (women) and V for vyrai (men): M is not Men.\n\nFlying in from inside the Schengen area (from Germany or Poland, for example) there is no passport control. Coming from outside it, from London for example, an officer checks your pasas; since 2025–2026 the EU Entry/Exit System also takes your fingerprints and photo the first time you enter. Staff speak to you with Jūs, the polite you, and so do you to them. Short answers are all you need."
+         },
+         "examples": [
+          {
+           "text": "Jūsų pasą, prašom.",
+           "reading": "",
+           "translation": {
+            "en": "Your passport, please."
+           }
+          },
+          {
+           "text": "Prašom.",
+           "reading": "",
+           "translation": {
+            "en": "Here you are."
+           }
+          },
+          {
+           "text": "Atvykau atostogų, vienai savaitei.",
+           "reading": "",
+           "translation": {
+            "en": "I'm here on holiday, for a week."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Prašom is a small word that does a lot: please, here you are, you're welcome. Atsiprašau is excuse me and sorry; ačiū is thank you. Laba diena (good day) is the polite hello for most of the day; Labas rytas in the morning, Labas vakaras in the evening, Viso gero when you leave; Labas! only with friends.\n\nTo ask where something is, say Kur yra…? and the thing: Kur yra išėjimas? Kur yra tualetas? The luggage belt is bagažo juosta. If your lagaminas does not come, go to the lost-luggage desk before you leave the hall and say Mano lagamino nėra (my suitcase is not here): after nėra the thing you miss takes the genitive, lagaminas becomes lagamino."
+         },
+         "examples": [
+          {
+           "text": "Atsiprašau, kur yra bagažo juosta?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, where is the luggage belt?"
+           }
+          },
+          {
+           "text": "Kur yra tualetas?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the toilet?"
+           }
+          },
+          {
+           "text": "Mano lagamino nėra.",
+           "reading": "",
+           "translation": {
+            "en": "My suitcase isn't here."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At customs (muitinė) take the green channel if you have nothing to declare. Going out of the hall, you meet the sign Sveiki atvykę, welcome. Officers may ask Iš kur atvykote? (where have you come from?). The answer is iš and a place in the genitive: iš Londono, iš Berlyno, iš Vokietijos."
+         },
+         "examples": [
+          {
+           "text": "Iš kur atvykote?",
+           "reading": "",
+           "translation": {
+            "en": "Where have you come from?"
+           }
+          },
+          {
+           "text": "Iš Londono.",
+           "reading": "",
+           "translation": {
+            "en": "From London."
+           }
+          },
+          {
+           "text": "Sveiki atvykę į Lietuvą!",
+           "reading": "",
+           "translation": {
+            "en": "Welcome to Lithuania!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which sign do you follow to leave the airport?"
+         },
+         "answer": {
+          "en": "Išėjimas"
+         },
+         "wrong": [
+          {
+           "en": "Išvykimas"
+          },
+          {
+           "en": "Muitinė"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A toilet door says M. Who is it for?"
+         },
+         "answer": {
+          "en": "Women"
+         },
+         "wrong": [
+          {
+           "en": "Men"
+          },
+          {
+           "en": "Staff only"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The officer says: Jūsų pasą, prašom. You hand it over and say…"
+         },
+         "answer": {
+          "en": "Prašom."
+         },
+         "wrong": [
+          {
+           "en": "Atsiprašau."
+          },
+          {
+           "en": "Viso gero."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say: My suitcase isn't here."
+         },
+         "answer": {
+          "en": "Mano lagamino nėra."
+         },
+         "wrong": [
+          {
+           "en": "Mano lagaminas nėra."
+          },
+          {
+           "en": "Mano lagaminą nėra."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "leaving",
+       "title": {
+        "en": "Flying out: check-in and security"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Checking in is registracija. Hand luggage is rankinis bagažas; a rucksack is kuprinė. On your boarding pass and on the screens you find your skrydis (flight) and your vartai (gate). Vartai is a plural word: one gate is still vartai, and gate five is penktieji vartai or, on a screen, just 5.\n\nAt security (saugumo kontrolė) you put liquids and the laptop on the tray. Staff speak briefly: Prašom nusiimti diržą (please take off your belt)."
+         },
+         "examples": [
+          {
+           "text": "Kur yra registracija?",
+           "reading": "",
+           "translation": {
+            "en": "Where is check-in?"
+           }
+          },
+          {
+           "text": "Ši kuprinė – mano rankinis bagažas.",
+           "reading": "",
+           "translation": {
+            "en": "This rucksack is my hand luggage."
+           }
+          },
+          {
+           "text": "Iš kurių vartų išskrenda lėktuvas į Rygą?",
+           "reading": "",
+           "translation": {
+            "en": "Which gate does the plane to Riga leave from?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: Lithuania's main airports are Vilnius, Kaunas and Palanga, all small and easy to find your way around. From Vilnius airport a short train ride or a city bus takes you to the centre, and taxis are mostly ordered through an app. Be at the airport about two hours before an international flight."
+         },
+         "examples": [
+          {
+           "text": "Ar turite asmens dokumentą?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have an ID document?"
+           }
+          },
+          {
+           "text": "Taip, štai mano pasas.",
+           "reading": "",
+           "translation": {
+            "en": "Yes, here is my passport."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is vartai on a boarding pass?"
+         },
+         "answer": {
+          "en": "The gate"
+         },
+         "wrong": [
+          {
+           "en": "The seat"
+          },
+          {
+           "en": "The flight number"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which word means arrivals?"
+         },
+         "answer": {
+          "en": "Atvykimas"
+         },
+         "wrong": [
+          {
+           "en": "Išvykimas"
+          },
+          {
+           "en": "Išėjimas"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Kur",
+        "yra",
+        "išėjimas?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the exit?"
+       }
+      },
+      {
+       "tiles": [
+        "Atsiprašau,",
+        "kur",
+        "yra",
+        "tualetas?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Excuse me, where is the toilet?"
+       }
+      },
+      {
+       "tiles": [
+        "Mano",
+        "lagamino",
+        "nėra."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My suitcase isn't here."
+       }
+      },
+      {
+       "tiles": [
+        "Atvykau",
+        "atostogų."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm here on holiday."
+       }
+      },
+      {
+       "tiles": [
+        "Aš",
+        "esu",
+        "iš",
+        "Airijos."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm from Ireland."
+       }
+      },
+      {
+       "tiles": [
+        "Kur",
+        "yra",
+        "bagažo",
+        "juosta?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the luggage belt?"
+       }
+      }
+     ],
+     "words": [
+      "oro uostas",
+      "pasas",
+      "lagaminas",
+      "bagažas",
+      "išėjimas",
+      "atvykimas",
+      "išvykimas",
+      "muitinė",
+      "tualetas",
+      "lėktuvas",
+      "skrydis",
+      "vartai",
+      "kuprinė",
+      "kontrolė",
+      "dokumentas",
+      "sveiki atvykę",
+      "atostogos"
+     ]
+    },
+    {
+     "id": "tr-tickets",
+     "title": {
+      "en": "Tickets and transport"
+     },
+     "grammar": [
+      "lt-grammar:a1-time"
+     ],
+     "text": {
+      "title": "Geležinkelio stotyje",
+      "body": "Kasininkė: Laba diena. Klausau.\nAna: Laba diena. Vieną bilietą į Kauną, prašom.\nKasininkė: Į vieną pusę ar pirmyn ir atgal?\nAna: Į vieną pusę. Kelintą valandą išvyksta kitas traukinys?\nKasininkė: Dešimtą penkiolika. Kelionė trunka maždaug valandą.\nAna: Puiku. Kiek kainuoja bilietas?\nKasininkė: Šeši eurai. Mokėsite kortele?\nAna: Taip. Iš kurio perono išvyksta traukinys?\nKasininkė: Iš antro perono. Vagonas du, vieta keturiolika.\nAna: Ačiū. O kaip Kaune nuvažiuoti nuo stoties iki centro?\nKasininkė: Troleibusu arba autobusu. Bilietą galite nusipirkti programėlėje.\nAna: O pėsčiomis toli?\nKasininkė: Ne, apie dvidešimt minučių.\nAna: Labai ačiū. Viso gero!\nKasininkė: Geros kelionės!",
+      "translation": {
+       "en": "Cashier: Hello. How can I help?\nAna: Hello. One ticket to Kaunas, please.\nCashier: Single or return?\nAna: Single. What time does the next train leave?\nCashier: At ten fifteen. The journey takes about an hour.\nAna: Great. How much is the ticket?\nCashier: Six euros. Will you pay by card?\nAna: Yes. Which platform does the train leave from?\nCashier: From platform two. Carriage two, seat fourteen.\nAna: Thank you. And in Kaunas, how do I get from the station to the centre?\nCashier: By trolleybus or bus. You can buy the ticket in the app.\nAna: And is it far on foot?\nCashier: No, about twenty minutes.\nAna: Thank you very much. Goodbye!\nCashier: Have a good trip!"
+      }
+     },
+     "notes": [
+      {
+       "id": "between",
+       "title": {
+        "en": "Trains and buses between cities"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Trains in Lithuania are run by LTG Link. The busiest line is Vilnius–Kaunas, a little over an hour (about 1 h 05 to 1 h 20); trains also go to Klaipėda, Šiauliai and Trakai. You buy a bilietas on the LTG Link website or app, at the ticket office (kasa) in the station, or from the conductor on the train; buying before you board is easiest, and on board it can cost more.\n\nMany towns are easier to reach by bus. Long-distance buses leave from the autobusų stotis (bus station); the train station is the geležinkelio stotis. Bus tickets are sold online, at the kasa or by the driver, and seats are often numbered."
+         },
+         "examples": [
+          {
+           "text": "Vieną bilietą į Kauną, prašom.",
+           "reading": "",
+           "translation": {
+            "en": "One ticket to Kaunas, please."
+           }
+          },
+          {
+           "text": "Į vieną pusę ar pirmyn ir atgal?",
+           "reading": "",
+           "translation": {
+            "en": "Single or return?"
+           }
+          },
+          {
+           "text": "Pirmyn ir atgal, prašom.",
+           "reading": "",
+           "translation": {
+            "en": "Return, please."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To ask when, say Kada…? or, for a clock time, Kelintą valandą…? (at what time). The answer gives the hour as an ordinal: dešimtą (at ten), pusę dešimtos (at half past nine, literally half of the tenth). Timetables use the 24-hour clock, and people often read them out as two numbers: 18.30 is aštuoniolika trisdešimt.\n\nThe platform is peronas, the track is kelias (normally road or way), the carriage is vagonas and your seat is vieta."
+         },
+         "examples": [
+          {
+           "text": "Kelintą valandą išvyksta kitas traukinys?",
+           "reading": "",
+           "translation": {
+            "en": "What time does the next train leave?"
+           }
+          },
+          {
+           "text": "Dešimtą penkiolika, iš antro perono.",
+           "reading": "",
+           "translation": {
+            "en": "At ten fifteen, from platform two."
+           }
+          },
+          {
+           "text": "Vagonas trys, vieta dvylika.",
+           "reading": "",
+           "translation": {
+            "en": "Carriage three, seat twelve."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you ask for a return ticket?"
+         },
+         "answer": {
+          "en": "Pirmyn ir atgal, prašom."
+         },
+         "wrong": [
+          {
+           "en": "Į vieną pusę, prašom."
+          },
+          {
+           "en": "Atgal, prašom."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do long-distance buses leave from?"
+         },
+         "answer": {
+          "en": "Autobusų stotis"
+         },
+         "wrong": [
+          {
+           "en": "Geležinkelio stotis"
+          },
+          {
+           "en": "Peronas"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What time is pusę dešimtos?"
+         },
+         "answer": {
+          "en": "9.30"
+         },
+         "wrong": [
+          {
+           "en": "10.30"
+          },
+          {
+           "en": "10.15"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "town",
+       "title": {
+        "en": "In town: apps, e-tickets, taxis"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In Vilnius you ride buses and trolleybuses (troleibusas) on a ticket valid for 30 or 60 minutes. Buy it in the city's JUDU app and activate it as you get on, or tap a contactless bank card on the validator inside the bus for a 60-minute ticket. Locals also use a rechargeable card (Vilniečio kortelė). Inspectors do check: riding without a valid ticket earns a fine. Kaunas and Klaipėda have their own apps and cards.\n\nAt a stop (stotelė) the screen shows the minutes until the next bus. Ask the driver or a passenger (keleivis) whether a bus goes where you want."
+         },
+         "examples": [
+          {
+           "text": "Ar šis autobusas važiuoja į centrą?",
+           "reading": "",
+           "translation": {
+            "en": "Does this bus go to the centre?"
+           }
+          },
+          {
+           "text": "Kur yra artimiausia stotelė?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the nearest stop?"
+           }
+          },
+          {
+           "text": "Bilietą galite nusipirkti programėlėje.",
+           "reading": "",
+           "translation": {
+            "en": "You can buy the ticket in the app."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Taxis are usually ordered through an app (Bolt and Uber work in the big cities); the price is shown before you go. A taxi from the rank works too, but ask the price first. Students and seniors with a Lithuanian card often get a nuolaida (discount); as a visitor, just ask."
+         },
+         "examples": [
+          {
+           "text": "Kiek kainuoja bilietas?",
+           "reading": "",
+           "translation": {
+            "en": "How much is the ticket?"
+           }
+          },
+          {
+           "text": "Ar yra nuolaida studentams?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a discount for students?"
+           }
+          },
+          {
+           "text": "Į geležinkelio stotį, prašom.",
+           "reading": "",
+           "translation": {
+            "en": "To the railway station, please."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You use a Vilnius ticket bought in an app. When do you activate it?"
+         },
+         "answer": {
+          "en": "As you get on"
+         },
+         "wrong": [
+          {
+           "en": "After getting off"
+          },
+          {
+           "en": "Only when an inspector comes"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask if this bus goes to the centre?"
+         },
+         "answer": {
+          "en": "Ar šis autobusas važiuoja į centrą?"
+         },
+         "wrong": [
+          {
+           "en": "Kur šis autobusas centras?"
+          },
+          {
+           "en": "Ar šis autobusas yra centras?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Vieną",
+        "bilietą",
+        "į",
+        "Kauną,",
+        "prašom."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "One ticket to Kaunas, please."
+       }
+      },
+      {
+       "tiles": [
+        "Kelintą",
+        "valandą",
+        "išvyksta",
+        "traukinys?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What time does the train leave?"
+       }
+      },
+      {
+       "tiles": [
+        "Iš",
+        "kurio",
+        "perono?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "From which platform?"
+       }
+      },
+      {
+       "tiles": [
+        "Kiek",
+        "kainuoja",
+        "bilietas?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How much is the ticket?"
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "šis",
+        "autobusas",
+        "važiuoja",
+        "į",
+        "centrą?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Does this bus go to the centre?"
+       }
+      },
+      {
+       "tiles": [
+        "Kur",
+        "yra",
+        "artimiausia",
+        "stotelė?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the nearest stop?"
+       }
+      }
+     ],
+     "words": [
+      "traukinys",
+      "autobusas",
+      "troleibusas",
+      "taksi",
+      "stotis",
+      "geležinkelis",
+      "peronas",
+      "kelias",
+      "stotelė",
+      "bilietas",
+      "vagonas",
+      "vieta",
+      "keleivis",
+      "važiuoti",
+      "nuolaida",
+      "programėlė",
+      "išvykti",
+      "valanda",
+      "minutė"
+     ]
+    },
+    {
+     "id": "tr-directions",
+     "title": {
+      "en": "Asking the way"
+     },
+     "grammar": [
+      "lt-grammar:a2-imperative"
+     ],
+     "text": {
+      "title": "Kaip nueiti iki Rotušės aikštės?",
+      "body": "Tomas: Atsiprašau, gal galite padėti? Kaip nueiti iki Rotušės aikštės?\nMoteris: Rotušės aikštės? Netoli, apie penkiolika minučių pėsčiomis.\nTomas: Puiku. Kur man eiti?\nMoteris: Eikite tiesiai šia gatve iki šviesoforo. Prie šviesoforo pasukite į kairę.\nTomas: Į kairę, gerai.\nMoteris: Tada eikite į kalną. Pamatysite Aušros vartus.\nTomas: O paskui?\nMoteris: Paskui eikite tiesiai pro vartus Aušros Vartų gatve. Ji tampa Didžiąja gatve. Toliau bus Rotušės aikštė.\nTomas: Atsiprašau, nesupratau. Gal galite kalbėti lėčiau?\nMoteris: Žinoma. Prie šviesoforo į kairę, paskui visą laiką tiesiai.\nTomas: Dabar supratau. Ar reikia autobuso?\nMoteris: Ne, nereikia. Senamiestyje viskas arti.\nTomas: Labai ačiū!\nMoteris: Nėra už ką. Geros dienos!",
+      "translation": {
+       "en": "Tomas: Excuse me, could you help me? How do I get to Town Hall Square?\nWoman: Town Hall Square? It's not far, about fifteen minutes on foot.\nTomas: Great. Which way do I go?\nWoman: Go straight along this street to the traffic lights. At the lights turn left.\nTomas: Left, OK.\nWoman: Then go uphill. You'll see the Gate of Dawn.\nTomas: And then?\nWoman: Then go straight through the gate along Aušros Vartų Street. It becomes Didžioji Street. Further on is Town Hall Square.\nTomas: Sorry, I didn't understand. Could you speak more slowly?\nWoman: Of course. Left at the lights, then straight on all the way.\nTomas: Now I understand. Do I need a bus?\nWoman: No, you don't. Everything is close in the old town.\nTomas: Thank you very much!\nWoman: You're welcome. Have a nice day!"
+      }
+     },
+     "notes": [
+      {
+       "id": "asking",
+       "title": {
+        "en": "Asking the way politely"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Start with Atsiprašau (excuse me) and use Jūs. Then ask Kur yra…? (where is…?) or Kaip nueiti iki…? (how do I walk to…?). After iki the place takes the genitive: iki Katedros aikštės, iki stoties. Gal galite padėti? (could you help?) is a friendly way in.\n\nAr toli? asks if it is far. The answers you will hear: netoli or arti (near), toli (far), visai šalia (right next to it)."
+         },
+         "examples": [
+          {
+           "text": "Atsiprašau, kaip nueiti iki Katedros aikštės?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, how do I get to Cathedral Square?"
+           }
+          },
+          {
+           "text": "Ar toli?",
+           "reading": "",
+           "translation": {
+            "en": "Is it far?"
+           }
+          },
+          {
+           "text": "Ne, netoli. Penkios minutės pėsčiomis.",
+           "reading": "",
+           "translation": {
+            "en": "No, not far. Five minutes on foot."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: on maps and signs gatvė is shortened to g., prospektas to pr. and aikštė to a.: Gedimino pr. 9 is number 9 on Gediminas Avenue. The street name comes first and is in the genitive (Pilies gatvė, Castle Street). The old towns of Vilnius and Kaunas are compact: you walk almost everywhere, and a žemėlapis (map) on your phone does the rest."
+         },
+         "examples": [
+          {
+           "text": "Koks Jūsų adresas?",
+           "reading": "",
+           "translation": {
+            "en": "What is your address?"
+           }
+          },
+          {
+           "text": "Pilies gatvė, penki.",
+           "reading": "",
+           "translation": {
+            "en": "Pilies Street, number five."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does g. mean in an address?"
+         },
+         "answer": {
+          "en": "gatvė (street)"
+         },
+         "wrong": [
+          {
+           "en": "aikštė (square)"
+          },
+          {
+           "en": "gyventojas (resident)"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask if it is far?"
+         },
+         "answer": {
+          "en": "Ar toli?"
+         },
+         "wrong": [
+          {
+           "en": "Ar tolis?"
+          },
+          {
+           "en": "Kur toli?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "answer",
+       "title": {
+        "en": "Understanding the answer"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Directions come in the polite imperative, which ends in -kite: eikite (go), pasukite (turn), važiuokite (drive, ride). Eikite tiesiai is go straight on; pasukite į kairę is turn left and pasukite į dešinę turn right. Kairėn and dešinėn are short forms for to the left and to the right.\n\nWhere something is: kairėje (on the left), dešinėje (on the right), prie šviesoforo (at the traffic lights), ant kampo (on the corner), už tilto (after the bridge), šalia bažnyčios (next to the church)."
+         },
+         "examples": [
+          {
+           "text": "Eikite tiesiai iki šviesoforo.",
+           "reading": "",
+           "translation": {
+            "en": "Go straight on to the traffic lights."
+           }
+          },
+          {
+           "text": "Sankryžoje pasukite į kairę.",
+           "reading": "",
+           "translation": {
+            "en": "At the crossroads turn left."
+           }
+          },
+          {
+           "text": "Muziejus bus dešinėje, šalia bažnyčios.",
+           "reading": "",
+           "translation": {
+            "en": "The museum will be on the right, next to the church."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "If the answer is too fast, say Atsiprašau, nesupratau (sorry, I didn't understand) or Gal galite kalbėti lėčiau? (could you speak more slowly?). Many younger people also speak English, but they are glad when you try Lithuanian first."
+         },
+         "examples": [
+          {
+           "text": "Atsiprašau, nesupratau.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, I didn't understand."
+           }
+          },
+          {
+           "text": "Gal galite parodyti žemėlapyje?",
+           "reading": "",
+           "translation": {
+            "en": "Could you show me on the map?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Pasukite į dešinę means…"
+         },
+         "answer": {
+          "en": "Turn right"
+         },
+         "wrong": [
+          {
+           "en": "Turn left"
+          },
+          {
+           "en": "Go straight on"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is the polite way to say go straight on?"
+         },
+         "answer": {
+          "en": "Eikite tiesiai."
+         },
+         "wrong": [
+          {
+           "en": "Eik tiesiai."
+          },
+          {
+           "en": "Eiti tiesiai."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Kairėje means…"
+         },
+         "answer": {
+          "en": "On the left"
+         },
+         "wrong": [
+          {
+           "en": "On the right"
+          },
+          {
+           "en": "Straight ahead"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Atsiprašau,",
+        "kur",
+        "yra",
+        "stotis?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Excuse me, where is the station?"
+       }
+      },
+      {
+       "tiles": [
+        "Kaip",
+        "nueiti",
+        "iki",
+        "aikštės?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How do I get to the square?"
+       }
+      },
+      {
+       "tiles": [
+        "Eikite",
+        "tiesiai."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Go straight on."
+       }
+      },
+      {
+       "tiles": [
+        "Pasukite",
+        "į",
+        "kairę."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Turn left."
+       }
+      },
+      {
+       "tiles": [
+        "Muziejus",
+        "yra",
+        "šalia",
+        "bažnyčios."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The museum is next to the church."
+       }
+      },
+      {
+       "tiles": [
+        "Gal",
+        "galite",
+        "parodyti",
+        "žemėlapyje?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you show me on the map?"
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "toli?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is it far?"
+       }
+      }
+     ],
+     "words": [
+      "kairė",
+      "dešinė",
+      "kairėn",
+      "dešinėn",
+      "arti",
+      "netoli",
+      "šalia",
+      "toliau",
+      "žemėlapis",
+      "gatvė",
+      "sankryža",
+      "šviesoforas",
+      "tiltas",
+      "bažnyčia",
+      "kampas",
+      "pėsčiomis",
+      "pasukti",
+      "adresas",
+      "atsiprašau"
+     ]
+    },
+    {
+     "id": "tr-hotel",
+     "title": {
+      "en": "The hotel or flat"
+     },
+     "grammar": [
+      "lt-grammar:a1-turi"
+     ],
+     "text": {
+      "title": "Viešbutyje",
+      "body": "Administratorė: Laba diena. Kuo galiu padėti?\nAna: Laba diena. Turiu užsakymą. Mano pavardė Müller.\nAdministratorė: Taip, matau. Dvi naktys, vienvietis kambarys. Jūsų pasą, prašom.\nAna: Prašom. Ar pusryčiai įskaičiuoti?\nAdministratorė: Taip. Pusryčiai būna nuo septynių iki dešimtos, pirmame aukšte.\nAna: Puiku. Ar turite liftą?\nAdministratorė: Turime, ten, kairėje. Jūsų kambarys yra ketvirtame aukšte. Štai raktas.\n(Po dešimties minučių.)\nAna: Atsiprašau, kambaryje neveikia dušas. Ir nėra rankšluosčių.\nAdministratorė: Oi, atsiprašome. Tuoj atsiųsime žmogų.\nAna: Be to, langas į gatvę, labai triukšminga. Ar galima pakeisti kambarį?\nAdministratorė: Žinoma. Turiu laisvą kambarį su langu į kiemą, penktame aukšte. Ten tylu.\nAna: Labai ačiū!\nAdministratorė: Prašom. Malonaus poilsio!",
+      "translation": {
+       "en": "Receptionist: Hello. How can I help you?\nAna: Hello. I have a booking. My surname is Müller.\nReceptionist: Yes, I can see it. Two nights, a single room. Your passport, please.\nAna: Here you are. Is breakfast included?\nReceptionist: Yes. Breakfast is from seven to ten, on the ground floor.\nAna: Great. Do you have a lift?\nReceptionist: We do, over there on the left. Your room is on the fourth floor. Here is the key.\n(Ten minutes later.)\nAna: Excuse me, the shower in my room doesn't work. And there are no towels.\nReceptionist: Oh, we're sorry. We'll send someone right away.\nAna: And the window faces the street, it's very noisy. Could I change rooms?\nReceptionist: Of course. I have a free room facing the courtyard, on the fifth floor. It's quiet there.\nAna: Thank you very much!\nReceptionist: You're welcome. Enjoy your stay!"
+      }
+     },
+     "notes": [
+      {
+       "id": "checkin",
+       "title": {
+        "en": "Checking in"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At the reception say Laba diena and Turiu užsakymą (I have a booking), then your surname: Mano pavardė Smith. Without a booking, ask Ar turite laisvą kambarį? (do you have a free room?). Turėti, to have, is the verb of the whole scene: turiu (I have), turite (you have, polite).\n\nRegistracija is check-in here too. Most hotels let you in from about two or three in the afternoon and ask you to leave the room by noon."
+         },
+         "examples": [
+          {
+           "text": "Laba diena. Turiu užsakymą. Mano pavardė Smith.",
+           "reading": "",
+           "translation": {
+            "en": "Hello. I have a booking. My surname is Smith."
+           }
+          },
+          {
+           "text": "Ar turite laisvą kambarį dviem naktims?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have a free room for two nights?"
+           }
+          },
+          {
+           "text": "Jūsų kambarys yra trečiame aukšte.",
+           "reading": "",
+           "translation": {
+            "en": "Your room is on the third floor."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: Lithuanians count floors from the ground: pirmas aukštas is the ground floor, so the third floor is two flights up. Breakfast (pusryčiai) is usually a buffet, often with dark rye bread, curd cheese and pancakes. Some cities add a small tourist tax per night to the bill.\n\nIn a flat (butas) booked online, the owner often sends a door code instead of a key (raktas). The owner is savininkas; as your host he is also called šeimininkas."
+         },
+         "examples": [
+          {
+           "text": "Kada būna pusryčiai?",
+           "reading": "",
+           "translation": {
+            "en": "When is breakfast?"
+           }
+          },
+          {
+           "text": "Nuo septynių iki dešimtos.",
+           "reading": "",
+           "translation": {
+            "en": "From seven to ten."
+           }
+          },
+          {
+           "text": "Ar čia yra liftas?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a lift here?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you ask if they have a free room?"
+         },
+         "answer": {
+          "en": "Ar turite laisvą kambarį?"
+         },
+         "wrong": [
+          {
+           "en": "Ar yra laisvas kambarį?"
+          },
+          {
+           "en": "Ar turite laisvas kambarys?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You are on pirmas aukštas. Where are you?"
+         },
+         "answer": {
+          "en": "On the ground floor"
+         },
+         "wrong": [
+          {
+           "en": "One floor up"
+          },
+          {
+           "en": "In the basement"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "problems",
+       "title": {
+        "en": "Problems with the room"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Something does not work: Neveikia and the thing: Neveikia dušas (the shower doesn't work), Neveikia liftas. Something is missing: Nėra and the genitive: Nėra rankšluosčių (there are no towels), Nėra karšto vandens (there's no hot water).\n\nToo noisy? Per daug triukšmo (too much noise). Ask Ar galima pakeisti kambarį? (could I change rooms?). Start with Atsiprašau and stay calm and polite: reception will usually help."
+         },
+         "examples": [
+          {
+           "text": "Atsiprašau, kambaryje neveikia dušas.",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, the shower in my room doesn't work."
+           }
+          },
+          {
+           "text": "Nėra rankšluosčių.",
+           "reading": "",
+           "translation": {
+            "en": "There are no towels."
+           }
+          },
+          {
+           "text": "Ar galima pakeisti kambarį? Per daug triukšmo.",
+           "reading": "",
+           "translation": {
+            "en": "Could I change rooms? There's too much noise."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To leave your bags after check-out ask Ar galiu palikti lagaminą? (can I leave my suitcase?). The window is langas, the bed lova and the bathroom vonia or vonios kambarys."
+         },
+         "examples": [
+          {
+           "text": "Ar galiu palikti lagaminą iki vakaro?",
+           "reading": "",
+           "translation": {
+            "en": "Can I leave my suitcase until the evening?"
+           }
+          },
+          {
+           "text": "Langas neatsidaro.",
+           "reading": "",
+           "translation": {
+            "en": "The window doesn't open."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say: the shower doesn't work."
+         },
+         "answer": {
+          "en": "Neveikia dušas."
+         },
+         "wrong": [
+          {
+           "en": "Nėra dušas."
+          },
+          {
+           "en": "Dušas neturi."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say: there are no towels."
+         },
+         "answer": {
+          "en": "Nėra rankšluosčių."
+         },
+         "wrong": [
+          {
+           "en": "Nėra rankšluosčiai."
+          },
+          {
+           "en": "Neturi rankšluosčius."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Turiu",
+        "užsakymą."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have a booking."
+       }
+      },
+      {
+       "tiles": [
+        "Mano",
+        "pavardė",
+        "Smith."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My surname is Smith."
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "turite",
+        "laisvą",
+        "kambarį?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have a free room?"
+       }
+      },
+      {
+       "tiles": [
+        "Kada",
+        "būna",
+        "pusryčiai?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "When is breakfast?"
+       }
+      },
+      {
+       "tiles": [
+        "Kambaryje",
+        "neveikia",
+        "dušas."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The shower in the room doesn't work."
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "galima",
+        "pakeisti",
+        "kambarį?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could I change rooms?"
+       }
+      }
+     ],
+     "words": [
+      "viešbutis",
+      "kambarys",
+      "užsakymas",
+      "registracija",
+      "laisvas",
+      "pusryčiai",
+      "raktas",
+      "dušas",
+      "rankšluostis",
+      "lova",
+      "triukšmas",
+      "butas",
+      "naktis",
+      "savininkas",
+      "vonia",
+      "veikti",
+      "liftas",
+      "langas",
+      "pavardė"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-out",
+   "level": null,
+   "title": {
+    "en": "Out and about"
+   },
+   "units": [
+    {
+     "id": "tr-cafe",
+     "title": {
+      "en": "Café and restaurant"
+     },
+     "grammar": [
+      "lt-grammar:a1-accusative"
+     ],
+     "text": {
+      "title": "Kavinėje senamiestyje",
+      "body": "Padavėja: Laba diena! Prašom, štai meniu.\nAna: Ačiū. Ar turite dienos pietus?\nPadavėja: Taip. Šiandien barščiai ir kepta žuvis su bulvėmis.\nAna: Aš nevalgau mėsos. Ar barščiuose yra mėsos?\nPadavėja: Ne, jie vegetariški.\nAna: Puiku. Tada norėčiau dienos pietų.\nTomas: O man cepelinus su mėsa. Ir vieną didelį alų.\nPadavėja: Gerai. Ką gersite, ponia?\nAna: Negazuoto vandens, prašom. Ir dar vieną klausimą: aš alergiška riešutams. Ar žuvyje yra riešutų?\nPadavėja: Ne, nėra. Galite būti rami.\n(Vėliau.)\nPadavėja: Ar viskas gerai?\nTomas: Labai skanu! Sąskaitą, prašom.\nPadavėja: Mokėsite kartu ar atskirai?\nTomas: Kartu. Ar galima grynais?\nPadavėja: Žinoma. Iš viso dvidešimt septyni eurai.\nTomas: Štai trisdešimt. Grąžos nereikia.\nPadavėja: Labai ačiū! Geros dienos!",
+      "translation": {
+       "en": "Waitress: Hello! Here you are, the menu.\nAna: Thank you. Do you have a set lunch?\nWaitress: Yes. Today it's borscht and fried fish with potatoes.\nAna: I don't eat meat. Is there meat in the borscht?\nWaitress: No, it's vegetarian.\nAna: Great. Then I'd like the set lunch.\nTomas: And cepelinai with meat for me. And one large beer.\nWaitress: Fine. What will you drink, madam?\nAna: Still water, please. And one more question: I'm allergic to nuts. Are there nuts in the fish?\nWaitress: No, there aren't. Don't worry.\n(Later.)\nWaitress: Is everything all right?\nTomas: Delicious! The bill, please.\nWaitress: Will you pay together or separately?\nTomas: Together. Can I pay cash?\nWaitress: Of course. Twenty-seven euros altogether.\nTomas: Here's thirty. Keep the change.\nWaitress: Thank you very much! Have a nice day!"
+      }
+     },
+     "notes": [
+      {
+       "id": "ordering",
+       "title": {
+        "en": "A table, the menu, ordering"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In most cafés (kavinė) you just sit down; in a busier restaurant (restoranas) wait to be shown to a table. Ask Ar laisva? (is it free?) or Ar galima atsisėsti prie šito staliuko? (may we take this table?). The menu is meniu; the waiter is padavėjas, the waitress padavėja.\n\nThe politest way to order is Norėčiau… (I would like…): learn it as a set phrase. A thing you want some of goes into the genitive: Norėčiau kavos. A counted portion stays in the accusative: Vieną kavą, prašom. Man… (for me…) is short and friendly: Man cepelinus."
+         },
+         "examples": [
+          {
+           "text": "Ar galima meniu?",
+           "reading": "",
+           "translation": {
+            "en": "Could we have the menu?"
+           }
+          },
+          {
+           "text": "Norėčiau kavos su pienu.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like a coffee with milk."
+           }
+          },
+          {
+           "text": "Man šaltibarščius, o draugui cepelinus.",
+           "reading": "",
+           "translation": {
+            "en": "Cold beetroot soup for me, and cepelinai for my friend."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Dishes worth knowing: cepelinai (big potato dumplings with meat or curd, served with sour cream), šaltibarščiai (a pink cold beetroot soup for hot days, with hot potatoes on the side), kepta duona (fried rye bread with garlic, a beer snack), kibinai (pastries from Trakai) and gira, a sweetish drink made from bread. Many places at lunchtime on weekdays offer dienos pietūs, a cheap set lunch of soup and a main course.\n\nWater: ask for negazuoto (still) or gazuoto (sparkling) vandens. Before eating, people wish each other Skanaus! (enjoy your meal)."
+         },
+         "examples": [
+          {
+           "text": "Ar turite dienos pietus?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have a set lunch?"
+           }
+          },
+          {
+           "text": "Norėčiau negazuoto vandens.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like still water."
+           }
+          },
+          {
+           "text": "Skanaus!",
+           "reading": "",
+           "translation": {
+            "en": "Enjoy your meal!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which is the most polite way to order a coffee?"
+         },
+         "answer": {
+          "en": "Norėčiau kavos."
+         },
+         "wrong": [
+          {
+           "en": "Duok kavą."
+          },
+          {
+           "en": "Kava, greitai."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What are šaltibarščiai?"
+         },
+         "answer": {
+          "en": "A cold pink beetroot soup"
+         },
+         "wrong": [
+          {
+           "en": "Potato dumplings"
+          },
+          {
+           "en": "Fried rye bread"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you say before people start eating?"
+         },
+         "answer": {
+          "en": "Skanaus!"
+         },
+         "wrong": [
+          {
+           "en": "Į sveikatą!"
+          },
+          {
+           "en": "Labanakt!"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "bill",
+       "title": {
+        "en": "Allergies, the bill and tipping"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Allergies: Aš alergiškas riešutams (a man) or Aš alergiška riešutams (a woman): I'm allergic to nuts. Ar šiame patiekale yra riešutų? asks if there are nuts in the dish. Vegetarian: Aš vegetaras / vegetarė, or simply Aš nevalgau mėsos (I don't eat meat).\n\nFor the bill say Sąskaitą, prašom. Ask Ar galima mokėti kortele? (can I pay by card?): cards, including contactless ones, are accepted almost everywhere. Ar galime mokėti atskirai? asks to pay separately."
+         },
+         "examples": [
+          {
+           "text": "Aš alergiška riešutams. Ar šiame patiekale yra riešutų?",
+           "reading": "",
+           "translation": {
+            "en": "I'm allergic to nuts. Are there nuts in this dish?"
+           }
+          },
+          {
+           "text": "Sąskaitą, prašom.",
+           "reading": "",
+           "translation": {
+            "en": "The bill, please."
+           }
+          },
+          {
+           "text": "Ar galima mokėti kortele?",
+           "reading": "",
+           "translation": {
+            "en": "Can I pay by card?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Local tip: tipping (arbatpinigiai) is not compulsory, but 5–10% is usual in a restaurant when you were happy with the service. Paying cash, you can say Grąžos nereikia (keep the change). The card terminal often has no tip button, so leave a few coins or tell the waiter the total you want to pay."
+         },
+         "examples": [
+          {
+           "text": "Grąžos nereikia, ačiū.",
+           "reading": "",
+           "translation": {
+            "en": "Keep the change, thank you."
+           }
+          },
+          {
+           "text": "Buvo labai skanu!",
+           "reading": "",
+           "translation": {
+            "en": "It was delicious!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How much is a usual tip in a Lithuanian restaurant?"
+         },
+         "answer": {
+          "en": "5–10%"
+         },
+         "wrong": [
+          {
+           "en": "Nothing, ever"
+          },
+          {
+           "en": "About 25%"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask for the bill?"
+         },
+         "answer": {
+          "en": "Sąskaitą, prašom."
+         },
+         "wrong": [
+          {
+           "en": "Sąskaita, ačiū."
+          },
+          {
+           "en": "Kiek sąskaitos?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Ar",
+        "galima",
+        "meniu?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could we have the menu?"
+       }
+      },
+      {
+       "tiles": [
+        "Norėčiau",
+        "kavos",
+        "su",
+        "pienu."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like a coffee with milk."
+       }
+      },
+      {
+       "tiles": [
+        "Aš",
+        "nevalgau",
+        "mėsos."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I don't eat meat."
+       }
+      },
+      {
+       "tiles": [
+        "Sąskaitą,",
+        "prašom."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The bill, please."
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "galima",
+        "mokėti",
+        "kortele?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I pay by card?"
+       }
+      },
+      {
+       "tiles": [
+        "Grąžos",
+        "nereikia,",
+        "ačiū."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Keep the change, thank you."
+       }
+      }
+     ],
+     "words": [
+      "kavinė",
+      "restoranas",
+      "staliukas",
+      "atsisėsti",
+      "meniu",
+      "padavėjas",
+      "sąskaita",
+      "arbatpinigiai",
+      "grąža",
+      "vegetaras",
+      "mėsa",
+      "žuvis",
+      "riešutas",
+      "vanduo",
+      "kava",
+      "pienas",
+      "šaltibarščiai",
+      "duona",
+      "skanus",
+      "skanaus"
+     ]
+    },
+    {
+     "id": "tr-shopping",
+     "title": {
+      "en": "Shopping and paying"
+     },
+     "grammar": [
+      "lt-grammar:a2-number-cases"
+     ],
+     "text": {
+      "title": "Turguje",
+      "body": "Pardavėja: Laba diena! Prašom, paragaukite sūrio.\nTomas: Ačiū. Labai skanus! Kiek kainuoja?\nPardavėja: Kilogramas kainuoja dvylika eurų.\nTomas: Norėčiau pusės kilogramo.\nPardavėja: Gerai. Šeši eurai. Ar dar ko nors?\nTomas: Dar medaus. Kiek kainuoja šitas stiklainis?\nPardavėja: Aštuoni eurai penkiasdešimt centų.\nTomas: Gerai, imsiu. Ar galima mokėti kortele?\nPardavėja: Žinoma. Iš viso keturiolika eurų penkiasdešimt centų. Ar reikia maišelio?\nTomas: Ne, ačiū, turiu kuprinę.\n(Gintaro parduotuvėje.)\nTomas: Laba diena. Ieškau dovanos mamai. Ar turite gintaro auskarų?\nPardavėjas: Turime. Šitie kainuoja trisdešimt penkis eurus, o šitie dvidešimt du eurus.\nTomas: Imsiu šituos, už dvidešimt du. Ar galite duoti sertifikatą?\nPardavėjas: Taip, ir čekį taip pat. Štai.\nTomas: Labai ačiū!",
+      "translation": {
+       "en": "Stallholder: Hello! Here, try the cheese.\nTomas: Thank you. Very tasty! How much is it?\nStallholder: Twelve euros a kilo.\nTomas: I'd like half a kilo.\nStallholder: All right. Six euros. Anything else?\nTomas: Some honey too. How much is this jar?\nStallholder: Eight euros fifty cents.\nTomas: Fine, I'll take it. Can I pay by card?\nStallholder: Of course. Fourteen euros fifty cents altogether. Do you need a bag?\nTomas: No, thanks, I have a rucksack.\n(In an amber shop.)\nTomas: Hello. I'm looking for a present for my mum. Do you have amber earrings?\nShop assistant: We do. These cost thirty-five euros, and these twenty-two euros.\nTomas: I'll take these, the ones for twenty-two. Can you give me a certificate?\nShop assistant: Yes, and the receipt too. Here you are.\nTomas: Thank you very much!"
+      }
+     },
+     "notes": [
+      {
+       "id": "prices",
+       "title": {
+        "en": "Prices, cash and card"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Lithuania pays in euros (euras) and cents (centas). Kiek kainuoja? asks how much something costs. Price tags use a comma: 3,50 € is trys eurai penkiasdešimt centų.\n\nThe noun after a number changes: 1 euras, 2 to 9 eurai, 10 to 20 eurų, then again 21 euras, 22 eurai, 30 eurų. The same goes for centai: vienas centas, penki centai, dešimt centų. After kainuoja the price is in the accusative: kainuoja vieną eurą, du eurus, penkis eurus; from 10 on it is eurų anyway: kainuoja dvylika eurų. Kiek turiu sumokėti? asks what you owe in total."
+         },
+         "examples": [
+          {
+           "text": "Kiek kainuoja šitas?",
+           "reading": "",
+           "translation": {
+            "en": "How much is this one?"
+           }
+          },
+          {
+           "text": "Dvidešimt vienas euras.",
+           "reading": "",
+           "translation": {
+            "en": "Twenty-one euros."
+           }
+          },
+          {
+           "text": "Šitas kainuoja du eurus.",
+           "reading": "",
+           "translation": {
+            "en": "This one costs two euros."
+           }
+          },
+          {
+           "text": "Penkiolika eurų ir dvidešimt centų.",
+           "reading": "",
+           "translation": {
+            "en": "Fifteen euros and twenty cents."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Cards are accepted almost everywhere, even for a coffee or at a market stall in town; cash (grynieji pinigai) is still handy at small markets. A bankomatas is a cash machine. At the till you hear Kortele ar grynais? (card or cash?) and Ar reikia maišelio? (do you need a bag?); bags cost a few cents. Keep the čekis (receipt).\n\nSupermarkets (Maxima, Iki, Rimi, Lidl) are open long hours, on Sundays too."
+         },
+         "examples": [
+          {
+           "text": "Kortele ar grynais?",
+           "reading": "",
+           "translation": {
+            "en": "Card or cash?"
+           }
+          },
+          {
+           "text": "Kortele, prašom.",
+           "reading": "",
+           "translation": {
+            "en": "By card, please."
+           }
+          },
+          {
+           "text": "Ne, maišelio nereikia, ačiū.",
+           "reading": "",
+           "translation": {
+            "en": "No, I don't need a bag, thanks."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say 10 euros?"
+         },
+         "answer": {
+          "en": "dešimt eurų"
+         },
+         "wrong": [
+          {
+           "en": "dešimt eurai"
+          },
+          {
+           "en": "dešimt euras"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say 2 euros?"
+         },
+         "answer": {
+          "en": "du eurai"
+         },
+         "wrong": [
+          {
+           "en": "du eurų"
+          },
+          {
+           "en": "du euras"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The cashier asks: Ar reikia maišelio? She is asking about…"
+         },
+         "answer": {
+          "en": "A bag"
+         },
+         "wrong": [
+          {
+           "en": "A receipt"
+          },
+          {
+           "en": "Your card"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "clothes",
+       "title": {
+        "en": "Sizes, markets and souvenirs"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In a clothes shop ask Ar turite didesnį dydį? (do you have a bigger size?) or mažesnį (smaller). Ar galiu pasimatuoti? asks to try something on. To buy, say Imsiu šitą (I'll take this one); to leave politely, Ačiū, dar pagalvosiu (thanks, I'll think about it).\n\nLocal tip: popular souvenirs are amber (gintaras), linen (linas) and wooden crafts. Buy amber in a proper shop that can give a certificate. Covered and open markets (turgus), such as the Halės turgus in Vilnius, sell cheese, smoked meat, honey and berries; there you may try before you buy."
+         },
+         "examples": [
+          {
+           "text": "Ar turite didesnį dydį?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have a bigger size?"
+           }
+          },
+          {
+           "text": "Ar galiu pasimatuoti?",
+           "reading": "",
+           "translation": {
+            "en": "Can I try it on?"
+           }
+          },
+          {
+           "text": "Imsiu šitą.",
+           "reading": "",
+           "translation": {
+            "en": "I'll take this one."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Outside the EU? Many shops in the centre offer tax-free shopping: ask for the form at the till (VAT is PVM) and keep the receipt for the airport."
+         },
+         "examples": [
+          {
+           "text": "Ar galiu susigrąžinti PVM?",
+           "reading": "",
+           "translation": {
+            "en": "Can I get the VAT back?"
+           }
+          },
+          {
+           "text": "Ačiū, dar pagalvosiu.",
+           "reading": "",
+           "translation": {
+            "en": "Thanks, I'll think about it."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say: I'll take this one."
+         },
+         "answer": {
+          "en": "Imsiu šitą."
+         },
+         "wrong": [
+          {
+           "en": "Turiu šitą."
+          },
+          {
+           "en": "Esu šitas."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which souvenir should come with a certificate?"
+         },
+         "answer": {
+          "en": "Amber"
+         },
+         "wrong": [
+          {
+           "en": "A linen towel"
+          },
+          {
+           "en": "Honey"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Kiek",
+        "kainuoja",
+        "šitas?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How much is this one?"
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "turite",
+        "didesnį",
+        "dydį?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have a bigger size?"
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "galiu",
+        "pasimatuoti?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I try it on?"
+       }
+      },
+      {
+       "tiles": [
+        "Imsiu",
+        "šitą."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'll take this one."
+       }
+      },
+      {
+       "tiles": [
+        "Mokėsiu",
+        "kortele."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'll pay by card."
+       }
+      },
+      {
+       "tiles": [
+        "Kur",
+        "yra",
+        "bankomatas?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the cash machine?"
+       }
+      }
+     ],
+     "words": [
+      "parduotuvė",
+      "turgus",
+      "kaina",
+      "brangus",
+      "pigus",
+      "dydis",
+      "čekis",
+      "pinigai",
+      "euras",
+      "centas",
+      "maišelis",
+      "kortelė",
+      "grynieji",
+      "sumokėti",
+      "suvenyras",
+      "gintaras",
+      "bankomatas",
+      "sūris",
+      "medus",
+      "dovana"
+     ]
+    },
+    {
+     "id": "tr-sights",
+     "title": {
+      "en": "Sightseeing"
+     },
+     "grammar": [
+      "lt-grammar:a1-reikia"
+     ],
+     "text": {
+      "title": "Prie pilies bokšto",
+      "body": "Ana: Laba diena. Ar bokštas šiandien atidarytas?\nKasininkas: Taip, nuo dešimtos iki šeštos.\nAna: Du bilietus, prašom. Vieną suaugusiam ir vieną studentui.\nKasininkas: Ar turite studento pažymėjimą?\nTomas: Taip, štai.\nKasininkas: Ačiū. Iš viso devyni eurai.\nAna: Ar viduje galima fotografuoti?\nKasininkas: Galima, bet be blykstės. Viršuje yra apžvalgos aikštelė, iš ten gražiausias vaizdas į senamiestį.\nTomas: O ar yra ekskursija anglų kalba?\nKasininkas: Šiandien ne. Ekskursijos būna šeštadieniais, vienuoliktą valandą.\n(Viršuje.)\nAna: Kokie raudoni stogai! O ten, apačioje, katedra.\nTomas: Atsiprašau, ar galite mus nufotografuoti?\nTuristė: Žinoma. Šypsokitės! Gerai, dar vieną.\nTomas: Labai ačiū!\nAna: Rytoj važiuojame į Trakus. Noriu aplankyti salos pilį.\nTomas: Tik pirmiausia patikrinkime, ar ji atidaryta.",
+      "translation": {
+       "en": "Ana: Hello. Is the tower open today?\nCashier: Yes, from ten to six.\nAna: Two tickets, please. One adult and one student.\nCashier: Do you have a student card?\nTomas: Yes, here.\nCashier: Thank you. Nine euros altogether.\nAna: May we take photos inside?\nCashier: Yes, but without flash. At the top there's a viewing platform, with the best view of the old town.\nTomas: And is there a tour in English?\nCashier: Not today. Tours are on Saturdays, at eleven o'clock.\n(At the top.)\nAna: What red roofs! And down there, the cathedral.\nTomas: Excuse me, could you take a photo of us?\nTourist: Of course. Smile! Good, one more.\nTomas: Thank you very much!\nAna: Tomorrow we're going to Trakai. I want to visit the island castle.\nTomas: But first let's check whether it's open."
+      }
+     },
+     "notes": [
+      {
+       "id": "museum",
+       "title": {
+        "en": "Opening hours and tickets"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Ask Kada dirba muziejus? or Kada atidarytas muziejus? (when is the museum open?) and Ar šiandien atidaryta? (is it open today?). The answer: Nuo dešimtos iki šeštos (from ten to six). On a door you read Atidaryta (open) and Uždaryta (closed), and Pertrauka for a break.\n\nLocal tip: many Lithuanian museums are closed on Mondays (pirmadienis), so check before you go. Some are free on certain days, and churches are free to enter, though a tower or a crypt may cost a few euros."
+         },
+         "examples": [
+          {
+           "text": "Kada dirba muziejus?",
+           "reading": "",
+           "translation": {
+            "en": "When is the museum open?"
+           }
+          },
+          {
+           "text": "Pirmadieniais muziejus nedirba.",
+           "reading": "",
+           "translation": {
+            "en": "The museum is closed on Mondays."
+           }
+          },
+          {
+           "text": "Du bilietus, prašom: vieną suaugusiam ir vieną studentui.",
+           "reading": "",
+           "translation": {
+            "en": "Two tickets, please: one adult and one student."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Galima (it is allowed) and negalima (it is not allowed) never change: Ar galima fotografuoti? (may I take photos?) Galima, bet be blykstės (yes, but without flash). Čia negalima valgyti (no eating here). Reikia (one needs) works the same: Ar reikia bilieto? (do I need a ticket?)."
+         },
+         "examples": [
+          {
+           "text": "Ar čia galima fotografuoti?",
+           "reading": "",
+           "translation": {
+            "en": "May I take photos here?"
+           }
+          },
+          {
+           "text": "Galima, bet be blykstės.",
+           "reading": "",
+           "translation": {
+            "en": "Yes, but without flash."
+           }
+          },
+          {
+           "text": "Ar vaikams reikia bilieto?",
+           "reading": "",
+           "translation": {
+            "en": "Do children need a ticket?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does Uždaryta mean on a door?"
+         },
+         "answer": {
+          "en": "Closed"
+         },
+         "wrong": [
+          {
+           "en": "Open"
+          },
+          {
+           "en": "Break"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask if you may take photos?"
+         },
+         "answer": {
+          "en": "Ar galima fotografuoti?"
+         },
+         "wrong": [
+          {
+           "en": "Ar galiu fotografuoja?"
+          },
+          {
+           "en": "Ar reikia fotografuoti?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which day are many Lithuanian museums closed?"
+         },
+         "answer": {
+          "en": "Monday"
+         },
+         "wrong": [
+          {
+           "en": "Saturday"
+          },
+          {
+           "en": "Sunday"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "places",
+       "title": {
+        "en": "Places worth a visit, and a tour"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In Vilnius the senamiestis (old town) is on the UNESCO World Heritage List. From the tower (bokštas) of Gediminas' castle you get the best vaizdas (view) over the red roofs; the cathedral (katedra) stands below it on Cathedral Square. The hill lift has been out of service since 2025, so check whether it runs again: otherwise the tower is a steep walk up.\n\nOutside the capital: Trakai with its island castle (pilis) and the kibinai of the Karaim community, Kaunas with its interwar architecture, the Hill of Crosses near Šiauliai and the dunes of the Curonian Spit by the sea."
+         },
+         "examples": [
+          {
+           "text": "Iš bokšto gražus vaizdas į senamiestį.",
+           "reading": "",
+           "translation": {
+            "en": "There's a lovely view of the old town from the tower."
+           }
+          },
+          {
+           "text": "Noriu aplankyti Trakų pilį.",
+           "reading": "",
+           "translation": {
+            "en": "I want to visit Trakai castle."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "For a guided tour ask Ar yra ekskursija anglų kalba? (is there a tour in English?). In churches speak quietly, and men take off their hats. If there is a queue (eilė), ask Kas paskutinis? (who's last?) to find its end."
+         },
+         "examples": [
+          {
+           "text": "Ar yra ekskursija anglų kalba?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a tour in English?"
+           }
+          },
+          {
+           "text": "Kada prasideda ekskursija?",
+           "reading": "",
+           "translation": {
+            "en": "When does the tour start?"
+           }
+          },
+          {
+           "text": "Ar galite mus nufotografuoti?",
+           "reading": "",
+           "translation": {
+            "en": "Could you take a photo of us?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You join a queue and want to know where it ends. You ask…"
+         },
+         "answer": {
+          "en": "Kas paskutinis?"
+         },
+         "wrong": [
+          {
+           "en": "Kas pirmas?"
+          },
+          {
+           "en": "Kur eilė?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is pilis?"
+         },
+         "answer": {
+          "en": "A castle"
+         },
+         "wrong": [
+          {
+           "en": "A tower"
+          },
+          {
+           "en": "A view"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Kada",
+        "atidarytas",
+        "muziejus?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "When is the museum open?"
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "čia",
+        "galima",
+        "fotografuoti?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "May I take photos here?"
+       }
+      },
+      {
+       "tiles": [
+        "Du",
+        "bilietus,",
+        "prašom."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Two tickets, please."
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "yra",
+        "ekskursija",
+        "anglų",
+        "kalba?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is there a tour in English?"
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "galite",
+        "mus",
+        "nufotografuoti?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you take a photo of us?"
+       }
+      },
+      {
+       "tiles": [
+        "Pirmadieniais",
+        "muziejus",
+        "nedirba."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The museum is closed on Mondays."
+       }
+      }
+     ],
+     "words": [
+      "muziejus",
+      "paroda",
+      "atidaryta",
+      "nuotrauka",
+      "fotografuoti",
+      "pilis",
+      "bokštas",
+      "katedra",
+      "vaizdas",
+      "įėjimas",
+      "nemokamas",
+      "senamiestis",
+      "pertrauka",
+      "eilė",
+      "paskutinis"
+     ]
+    },
+    {
+     "id": "tr-smalltalk",
+     "title": {
+      "en": "Small talk with locals"
+     },
+     "grammar": [
+      "lt-grammar:a1-patinka"
+     ],
+     "text": {
+      "title": "Traukinyje į Klaipėdą",
+      "body": "Vyras: Atsiprašau, ar ši vieta laisva?\nAna: Taip, prašom.\nVyras: Ačiū. Šiandien šalta, ar ne?\nAna: Labai šalta! Bet šviečia saulė.\nVyras: Jūs gerai kalbate lietuviškai! Iš kur Jūs esate?\nAna: Ačiū, dar mokausi. Aš iš Vokietijos, iš Hamburgo.\nVyras: O, Hamburgas! Mano sesuo ten dirba. Ar Jums patinka Lietuva?\nAna: Labai patinka. Man patinka Vilniaus senamiestis ir lietuviška duona.\nVyras: O kur dabar važiuojate?\nAna: Į Klaipėdą, paskui į Neringą. Noriu pamatyti kopas.\nVyras: Puiku, ten labai gražu. Ar Jums patinka krepšinis?\nAna: Truputį. O Jums?\nVyras: Žinoma! Visi lietuviai mėgsta krepšinį. Beje, mano vardas Jonas.\nAna: Malonu susipažinti, aš Ana.\nVyras: Malonu. Geros kelionės, Ana!",
+      "translation": {
+       "en": "Man: Excuse me, is this seat free?\nAna: Yes, go ahead.\nMan: Thank you. It's cold today, isn't it?\nAna: Very cold! But the sun is shining.\nMan: You speak Lithuanian well! Where are you from?\nAna: Thank you, I'm still learning. I'm from Germany, from Hamburg.\nMan: Oh, Hamburg! My sister works there. Do you like Lithuania?\nAna: Very much. I like the old town of Vilnius and Lithuanian bread.\nMan: And where are you going now?\nAna: To Klaipėda, then to Neringa. I want to see the dunes.\nMan: Great, it's very beautiful there. Do you like basketball?\nAna: A little. And you?\nMan: Of course! All Lithuanians love basketball. By the way, my name is Jonas.\nAna: Nice to meet you, I'm Ana.\nMan: Nice to meet you. Have a good trip, Ana!"
+      }
+     },
+     "notes": [
+      {
+       "id": "meeting",
+       "title": {
+        "en": "Where are you from? What do you like?"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Lithuanians can seem reserved with strangers, but they warm up quickly when you try a few words of Lithuanian. Use Jūs with people you don't know and with older people; the switch to tu is offered by the other person, usually the older one.\n\nIš kur Jūs esate? asks where you are from: Aš iš Airijos, iš Vokietijos, iš Anglijos. Kuo Jūs vardu? asks your name; Malonu susipažinti is nice to meet you."
+         },
+         "examples": [
+          {
+           "text": "Iš kur Jūs esate?",
+           "reading": "",
+           "translation": {
+            "en": "Where are you from?"
+           }
+          },
+          {
+           "text": "Aš iš Airijos, iš Dublino.",
+           "reading": "",
+           "translation": {
+            "en": "I'm from Ireland, from Dublin."
+           }
+          },
+          {
+           "text": "Malonu susipažinti.",
+           "reading": "",
+           "translation": {
+            "en": "Nice to meet you."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To say you like something, Lithuanian turns the sentence round: Man patinka Vilnius, literally Vilnius pleases me. The person is in the dative (man, Jums) and the thing is the subject; with several things the verb stays patinka. Ar Jums patinka Lietuva? asks if you like Lithuania.\n\nA compliment you may get: Jūs gerai kalbate lietuviškai! Answer modestly: Ačiū, dar mokausi (thanks, I'm still learning)."
+         },
+         "examples": [
+          {
+           "text": "Ar Jums patinka Lietuva?",
+           "reading": "",
+           "translation": {
+            "en": "Do you like Lithuania?"
+           }
+          },
+          {
+           "text": "Labai patinka! Ypač senamiestis.",
+           "reading": "",
+           "translation": {
+            "en": "Very much! Especially the old town."
+           }
+          },
+          {
+           "text": "Ačiū, dar mokausi.",
+           "reading": "",
+           "translation": {
+            "en": "Thanks, I'm still learning."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say: I like Vilnius."
+         },
+         "answer": {
+          "en": "Man patinka Vilnius."
+         },
+         "wrong": [
+          {
+           "en": "Aš patinka Vilnius."
+          },
+          {
+           "en": "Man patinku Vilnių."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who usually offers to switch from Jūs to tu?"
+         },
+         "answer": {
+          "en": "The other person, often the older one"
+         },
+         "wrong": [
+          {
+           "en": "You, as the visitor"
+          },
+          {
+           "en": "Nobody, ever"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "weather",
+       "title": {
+        "en": "The weather and safe topics"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The weather (oras) is the safest topic. Šiandien šilta (it's warm today), šalta (cold), lyja (it's raining), šviečia saulė (the sun is shining). Kokie šiandien orai? asks what the weather is like.\n\nLocal tip: basketball (krepšinis) is close to a national religion; asking about the national team or the local club starts a long conversation. Food, nature and travel inside Lithuania are good topics too; salaries and Soviet times are best left until people know you better."
+         },
+         "examples": [
+          {
+           "text": "Šiandien labai šalta!",
+           "reading": "",
+           "translation": {
+            "en": "It's very cold today!"
+           }
+          },
+          {
+           "text": "Ar Jums patinka krepšinis?",
+           "reading": "",
+           "translation": {
+            "en": "Do you like basketball?"
+           }
+          },
+          {
+           "text": "Lietuvoje labai gražu.",
+           "reading": "",
+           "translation": {
+            "en": "It's very beautiful in Lithuania."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Compliments are welcome but taken modestly: Labai skanu! (delicious), Labai gražus miestas! (a very beautiful city). If you don't follow, say Atsiprašau, nesupratau, or ask Ar kalbate angliškai? (do you speak English?). To end a chat warmly: Buvo malonu pasikalbėti (it was nice talking) and Geros dienos! (have a nice day)."
+         },
+         "examples": [
+          {
+           "text": "Labai gražus miestas!",
+           "reading": "",
+           "translation": {
+            "en": "A very beautiful city!"
+           }
+          },
+          {
+           "text": "Ar kalbate angliškai?",
+           "reading": "",
+           "translation": {
+            "en": "Do you speak English?"
+           }
+          },
+          {
+           "text": "Buvo malonu pasikalbėti. Geros dienos!",
+           "reading": "",
+           "translation": {
+            "en": "It was nice talking. Have a nice day!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Lyja means…"
+         },
+         "answer": {
+          "en": "It's raining"
+         },
+         "wrong": [
+          {
+           "en": "It's snowing"
+          },
+          {
+           "en": "It's sunny"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which sport is a great conversation starter in Lithuania?"
+         },
+         "answer": {
+          "en": "Basketball"
+         },
+         "wrong": [
+          {
+           "en": "Cricket"
+          },
+          {
+           "en": "Baseball"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Iš",
+        "kur",
+        "Jūs",
+        "esate?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where are you from?"
+       }
+      },
+      {
+       "tiles": [
+        "Aš",
+        "iš",
+        "Vokietijos."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm from Germany."
+       }
+      },
+      {
+       "tiles": [
+        "Man",
+        "labai",
+        "patinka",
+        "Vilnius."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I like Vilnius very much."
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "Jums",
+        "patinka",
+        "Lietuva?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you like Lithuania?"
+       }
+      },
+      {
+       "tiles": [
+        "Malonu",
+        "susipažinti."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Nice to meet you."
+       }
+      },
+      {
+       "tiles": [
+        "Šiandien",
+        "labai",
+        "šalta!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "It's very cold today!"
+       }
+      },
+      {
+       "tiles": [
+        "Ačiū,",
+        "dar",
+        "mokausi."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Thanks, I'm still learning."
+       }
+      }
+     ],
+     "words": [
+      "lietus",
+      "lyti",
+      "saulė",
+      "šiltas",
+      "šaltas",
+      "miestas",
+      "kalbėti",
+      "lietuviškai",
+      "angliškai",
+      "suprasti",
+      "patikti",
+      "darbas",
+      "įdomus",
+      "vardas",
+      "susipažinti",
+      "malonus",
+      "gražus",
+      "kelionė",
+      "krepšinis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-help",
+   "level": null,
+   "title": {
+    "en": "When things go wrong"
+   },
+   "units": [
+    {
+     "id": "tr-health",
+     "title": {
+      "en": "The pharmacy and the doctor"
+     },
+     "grammar": [
+      "lt-grammar:a2-dative-feel"
+     ],
+     "text": {
+      "title": "Vaistinėje",
+      "body": "Vaistininkė: Laba diena. Kuo galiu padėti?\nTomas: Laba diena. Man skauda gerklę ir galvą. Ir truputį kosiu.\nVaistininkė: Nuo kada?\nTomas: Nuo vakar. Vakar lijo, ir aš visą dieną vaikščiojau po miestą.\nVaistininkė: Ar karščiuojate?\nTomas: Nežinau. Man truputį šalta.\nVaistininkė: Turbūt peršalote. Štai tabletės nuo galvos skausmo. Gerkite po vieną tabletę tris kartus per dieną, po valgio.\nTomas: Ar reikia recepto?\nVaistininkė: Ne, nereikia. Ir štai sirupas nuo kosulio.\nTomas: Aš alergiškas aspirinui. Ar šiose tabletėse yra aspirino?\nVaistininkė: Ne, nėra. Tai paracetamolis. Gerkite daug arbatos ir pailsėkite.\nTomas: O jeigu po trijų dienų nebus geriau?\nVaistininkė: Tada reikia gydytojo. Netoliese yra privati klinika.\nTomas: Ačiū. Kiek mokėti?\nVaistininkė: Vienuolika eurų. Pasveikite!",
+      "translation": {
+       "en": "Pharmacist: Hello. How can I help?\nTomas: Hello. I have a sore throat and a headache. And I'm coughing a little.\nPharmacist: Since when?\nTomas: Since yesterday. It rained yesterday, and I walked around the city all day.\nPharmacist: Do you have a temperature?\nTomas: I don't know. I'm a little cold.\nPharmacist: You've probably caught a cold. Here are tablets for the headache. Take one tablet three times a day, after meals.\nTomas: Do I need a prescription?\nPharmacist: No, you don't. And here is a cough syrup.\nTomas: I'm allergic to aspirin. Is there aspirin in these tablets?\nPharmacist: No, there isn't. It's paracetamol. Drink lots of tea and get some rest.\nTomas: And if it isn't better after three days?\nPharmacist: Then you need a doctor. There's a private clinic nearby.\nTomas: Thank you. How much is it?\nPharmacist: Eleven euros. Get well soon!"
+      }
+     },
+     "notes": [
+      {
+       "id": "pharmacy",
+       "title": {
+        "en": "At the pharmacy"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A pharmacy is a vaistinė, marked with a green cross. In towns there are many, often inside supermarkets and shopping centres, and in the big cities some are open around the clock (visą parą). The pharmacist gives good advice: describe what is wrong and ask Ar turite ką nors nuo…? (do you have something for…?) with the genitive: nuo kosulio (for a cough), nuo galvos skausmo (for a headache).\n\nPainkillers and cold remedies are sold without a prescription; antibiotics need a receptas."
+         },
+         "examples": [
+          {
+           "text": "Ar turite ką nors nuo kosulio?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have something for a cough?"
+           }
+          },
+          {
+           "text": "Ar turite ką nors nuo slogos?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have something for a runny nose?"
+           }
+          },
+          {
+           "text": "Ar reikia recepto?",
+           "reading": "",
+           "translation": {
+            "en": "Do I need a prescription?"
+           }
+          },
+          {
+           "text": "Gerkite po vieną tabletę tris kartus per dieną.",
+           "reading": "",
+           "translation": {
+            "en": "Take one tablet three times a day."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Saying what hurts: Man skauda and the body part in the accusative: Man skauda galvą (I have a headache), gerklę (throat), pilvą (stomach), dantį (a tooth). The person is in the dative (man, jam, jai), and so it is with feelings: Man bloga (I feel unwell), Man šalta (I'm cold), Man karšta (I'm hot).\n\nMan pakilo temperatūra or Karščiuoju is I have a temperature (in speech you also hear Turiu temperatūrą); Aš peršalau is I've caught a cold. Nausea is Mane pykina, with mane, not man."
+         },
+         "examples": [
+          {
+           "text": "Man skauda gerklę.",
+           "reading": "",
+           "translation": {
+            "en": "I have a sore throat."
+           }
+          },
+          {
+           "text": "Man pakilo temperatūra ir man šalta.",
+           "reading": "",
+           "translation": {
+            "en": "I have a temperature and I'm cold."
+           }
+          },
+          {
+           "text": "Man bloga.",
+           "reading": "",
+           "translation": {
+            "en": "I feel unwell."
+           }
+          },
+          {
+           "text": "Mane pykina.",
+           "reading": "",
+           "translation": {
+            "en": "I feel sick (nauseous)."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say: I have a headache."
+         },
+         "answer": {
+          "en": "Man skauda galvą."
+         },
+         "wrong": [
+          {
+           "en": "Aš skauda galva."
+          },
+          {
+           "en": "Mane skauda galvą."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you need to buy antibiotics?"
+         },
+         "answer": {
+          "en": "A prescription (receptas)"
+         },
+         "wrong": [
+          {
+           "en": "Nothing, they are on the shelf"
+          },
+          {
+           "en": "Only cash"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Man bloga means…"
+         },
+         "answer": {
+          "en": "I feel unwell"
+         },
+         "wrong": [
+          {
+           "en": "I'm bad at it"
+          },
+          {
+           "en": "I'm cold"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "doctor",
+       "title": {
+        "en": "The doctor and insurance"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "For a doctor (gydytojas) ask your hotel or the pharmacy for a nearby clinic; private clinics are quick and see visitors; for something serious go to the hospital (ligoninė). Man reikia gydytojo (I need a doctor). EU citizens bring the European Health Insurance Card; everyone else should have travel draudimas (insurance). Keep the receipts.\n\nIn an emergency call 112, the one number for an ambulance, the police and the fire service. Kvieskite greitąją! means call an ambulance! People read the number digit by digit: vienas vienas du."
+         },
+         "examples": [
+          {
+           "text": "Man reikia gydytojo.",
+           "reading": "",
+           "translation": {
+            "en": "I need a doctor."
+           }
+          },
+          {
+           "text": "Ar turite draudimą?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have insurance?"
+           }
+          },
+          {
+           "text": "Aš alergiškas penicilinui.",
+           "reading": "",
+           "translation": {
+            "en": "I'm allergic to penicillin."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The doctor may ask Kas Jums skauda? (what hurts?) and Nuo kada? (since when?). Answers: Nuo vakar (since yesterday), Jau tris dienas (for three days now)."
+         },
+         "examples": [
+          {
+           "text": "Kas Jums skauda?",
+           "reading": "",
+           "translation": {
+            "en": "What hurts?"
+           }
+          },
+          {
+           "text": "Skauda pilvą, nuo vakar.",
+           "reading": "",
+           "translation": {
+            "en": "My stomach hurts, since yesterday."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which number do you call for an ambulance in Lithuania?"
+         },
+         "answer": {
+          "en": "112"
+         },
+         "wrong": [
+          {
+           "en": "911"
+          },
+          {
+           "en": "999"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say: I need a doctor."
+         },
+         "answer": {
+          "en": "Man reikia gydytojo."
+         },
+         "wrong": [
+          {
+           "en": "Aš reikia gydytojas."
+          },
+          {
+           "en": "Man reikia gydytojas."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Man",
+        "skauda",
+        "galvą."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have a headache."
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "turite",
+        "ką",
+        "nors",
+        "nuo",
+        "kosulio?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have something for a cough?"
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "reikia",
+        "recepto?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do I need a prescription?"
+       }
+      },
+      {
+       "tiles": [
+        "Man",
+        "pakilo",
+        "temperatūra."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have a temperature."
+       }
+      },
+      {
+       "tiles": [
+        "Man",
+        "reikia",
+        "gydytojo."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I need a doctor."
+       }
+      },
+      {
+       "tiles": [
+        "Man",
+        "bloga."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I feel unwell."
+       }
+      }
+     ],
+     "words": [
+      "vaistinė",
+      "gydytojas",
+      "ligoninė",
+      "galva",
+      "pilvas",
+      "gerklė",
+      "temperatūra",
+      "vaistas",
+      "tabletė",
+      "peršalti",
+      "kosulys",
+      "kosėti",
+      "sloga",
+      "sirgti",
+      "skaudėti",
+      "skausmas",
+      "dantis",
+      "pykinti",
+      "alergiškas",
+      "aspirinas"
+     ]
+    },
+    {
+     "id": "tr-lost",
+     "title": {
+      "en": "Lost things and emergencies"
+     },
+     "grammar": [
+      "lt-grammar:a1-past"
+     ],
+     "text": {
+      "title": "Policijos komisariate",
+      "body": "Policininkas: Laba diena. Kas atsitiko?\nAna: Laba diena. Pavogė mano piniginę ir telefoną.\nPolicininkas: Kur tai įvyko?\nAna: Turguje, prieš valandą. Buvo daug žmonių.\nPolicininkas: Ar matėte vagį?\nAna: Ne, nemačiau. Pastebėjau tik prie kasos, kai norėjau mokėti.\nPolicininkas: Kas buvo piniginėje?\nAna: Banko kortelė, šešiasdešimt eurų ir pasas.\nPolicininkas: Ar jau užblokavote kortelę?\nAna: Taip, paskambinau į banką iš draugės telefono.\nPolicininkas: Gerai. Dabar parašysime pareiškimą. Jūsų vardas ir pavardė?\nAna: Ana Müller. Aš Vokietijos pilietė.\nPolicininkas: Štai pažyma draudimui. Dėl paso kreipkitės į Vokietijos ambasadą. Ji yra Vilniuje.\nAna: Ačiū. O jeigu kas nors ras piniginę?\nPolicininkas: Tada paskambinsime į Jūsų viešbutį. Palikite jo pavadinimą ir adresą.\nAna: Labai ačiū už pagalbą.",
+      "translation": {
+       "en": "Police officer: Hello. What happened?\nAna: Hello. My wallet and my phone have been stolen.\nOfficer: Where did it happen?\nAna: At the market, an hour ago. There were a lot of people.\nOfficer: Did you see the thief?\nAna: No, I didn't. I only noticed at the till, when I wanted to pay.\nOfficer: What was in the wallet?\nAna: A bank card, sixty euros and my passport.\nOfficer: Have you blocked the card yet?\nAna: Yes, I called the bank from my friend's phone.\nOfficer: Good. Now we'll write a report. Your first name and surname?\nAna: Ana Müller. I'm a German citizen.\nOfficer: Here is a certificate for your insurance. For the passport, go to the German embassy. It's in Vilnius.\nAna: Thank you. And if someone finds the wallet?\nOfficer: Then we'll call your hotel. Leave its name and address.\nAna: Thank you very much for your help."
+      }
+     },
+     "notes": [
+      {
+       "id": "emergency",
+       "title": {
+        "en": "Emergencies: 112"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The emergency number in Lithuania, as in the whole EU, is 112: police (policija), ambulance and fire brigade. The operators also speak English. Shout Padėkite! (help!) to get people's attention; Gelbėkite! is the cry of someone in real danger, Gaisras! means fire.\n\nSay first what happened and where: Įvyko avarija (there has been an accident), then the street and the number."
+         },
+         "examples": [
+          {
+           "text": "Padėkite!",
+           "reading": "",
+           "translation": {
+            "en": "Help!"
+           }
+          },
+          {
+           "text": "Skambinkite 112!",
+           "reading": "",
+           "translation": {
+            "en": "Call 112! (said vienas vienas du)"
+           }
+          },
+          {
+           "text": "Įvyko avarija Gedimino prospekte.",
+           "reading": "",
+           "translation": {
+            "en": "There's been an accident on Gediminas Avenue."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Lithuania is a safe country, but in crowds and at night pickpockets work as everywhere. A theft is vagystė and a thief vagis."
+         },
+         "examples": [
+          {
+           "text": "Vagis!",
+           "reading": "",
+           "translation": {
+            "en": "Thief!"
+           }
+          },
+          {
+           "text": "Kur yra policijos komisariatas?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the police station?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the emergency number in Lithuania?"
+         },
+         "answer": {
+          "en": "112"
+         },
+         "wrong": [
+          {
+           "en": "911"
+          },
+          {
+           "en": "02"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do you shout to get help?"
+         },
+         "answer": {
+          "en": "Padėkite!"
+         },
+         "wrong": [
+          {
+           "en": "Prašom!"
+          },
+          {
+           "en": "Skanaus!"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "lost",
+       "title": {
+        "en": "A lost passport or phone"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "To tell what happened you need the past tense. Pamesti (to lose): pamečiau (I lost). Palikti (to leave behind): palikau. Pavogti (to steal): pavogė (they stole), said without a subject, as Lithuanians do when they don't know who. Dingti (to disappear): dingo.\n\nPamečiau telefoną. Palikau kuprinę autobuse. Pavogė mano piniginę. The lost thing is in the accusative after the verb."
+         },
+         "examples": [
+          {
+           "text": "Pamečiau pasą.",
+           "reading": "",
+           "translation": {
+            "en": "I've lost my passport."
+           }
+          },
+          {
+           "text": "Palikau kuprinę autobuse.",
+           "reading": "",
+           "translation": {
+            "en": "I left my rucksack on the bus."
+           }
+          },
+          {
+           "text": "Pavogė mano piniginę.",
+           "reading": "",
+           "translation": {
+            "en": "My wallet has been stolen."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "For insurance you need a police report: Man reikia pažymos draudimui (I need a certificate for my insurance). If your passport is gone, the police write a pareiškimas (statement) and you go to your country's ambasada (embassy) for an emergency travel document; some countries cover Lithuania from an embassy in Riga or Warsaw, so check before you travel. Lost things handed in often end up at the station or with the transport company, so ask there too: Ar niekas nerado kuprinės? (has anyone found a rucksack?) To report a theft, say Noriu pranešti apie vagystę."
+         },
+         "examples": [
+          {
+           "text": "Noriu pranešti apie vagystę.",
+           "reading": "",
+           "translation": {
+            "en": "I want to report a theft."
+           }
+          },
+          {
+           "text": "Noriu parašyti pareiškimą.",
+           "reading": "",
+           "translation": {
+            "en": "I want to file a report."
+           }
+          },
+          {
+           "text": "Kur yra mano šalies ambasada?",
+           "reading": "",
+           "translation": {
+            "en": "Where is my country's embassy?"
+           }
+          },
+          {
+           "text": "Ar niekas nerado juodos kuprinės?",
+           "reading": "",
+           "translation": {
+            "en": "Has anyone found a black rucksack?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say: I've lost my phone."
+         },
+         "answer": {
+          "en": "Pamečiau telefoną."
+         },
+         "wrong": [
+          {
+           "en": "Pamesiu telefoną."
+          },
+          {
+           "en": "Pametu telefonas."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Your passport is lost. After the police, where do you go?"
+         },
+         "answer": {
+          "en": "To your embassy"
+         },
+         "wrong": [
+          {
+           "en": "To the tourist office"
+          },
+          {
+           "en": "To a pharmacy"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Pavogė mano piniginę means…"
+         },
+         "answer": {
+          "en": "My wallet has been stolen"
+         },
+         "wrong": [
+          {
+           "en": "I found my wallet"
+          },
+          {
+           "en": "I left my wallet at home"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Pamečiau",
+        "pasą."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've lost my passport."
+       }
+      },
+      {
+       "tiles": [
+        "Pavogė",
+        "mano",
+        "piniginę."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My wallet has been stolen."
+       }
+      },
+      {
+       "tiles": [
+        "Palikau",
+        "kuprinę",
+        "autobuse."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I left my rucksack on the bus."
+       }
+      },
+      {
+       "tiles": [
+        "Kur",
+        "yra",
+        "policijos",
+        "komisariatas?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the police station?"
+       }
+      },
+      {
+       "tiles": [
+        "Noriu",
+        "parašyti",
+        "pareiškimą."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I want to file a report."
+       }
+      },
+      {
+       "tiles": [
+        "Skambinkite",
+        "112!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Call 112!"
+       }
+      }
+     ],
+     "words": [
+      "policija",
+      "pavogti",
+      "pamesti",
+      "palikti",
+      "dingti",
+      "atsitikti",
+      "pagalba",
+      "ambasada",
+      "pareiškimas",
+      "pranešti",
+      "vagis",
+      "vagystė",
+      "nelaimė",
+      "gaisras",
+      "avarija",
+      "gelbėti",
+      "rasti",
+      "pilietis"
+     ]
+    },
+    {
+     "id": "tr-phone",
+     "title": {
+      "en": "Phone and internet"
+     },
+     "grammar": [
+      "lt-grammar:a1-want-can"
+     ],
+     "text": {
+      "title": "Skambutis į viešbutį",
+      "body": "Administratorius: Viešbutis „Senamiestis“, klausau.\nTomas: Laba diena. Mano pavardė Smith. Skambinu dėl užsakymo.\nAdministratorius: Taip, pone Smitai. Kuo galiu padėti?\nTomas: Mano traukinys vėluoja. Atvažiuosiu tik apie vidurnaktį. Ar galiu taip vėlai užsiregistruoti?\nAdministratorius: Taip, galite. Registratūra dirba visą parą.\nTomas: Puiku. Dar vienas klausimas: ar galite man iškviesti taksi į stotį?\nAdministratorius: Gal galite pakartoti? Blogai girdžiu.\nTomas: Taksi. Ar galite iškviesti taksi į geležinkelio stotį, vidurnaktį?\nAdministratorius: Dabar supratau. Žinoma. Koks Jūsų telefono numeris?\nTomas: Plius keturi keturi, septyni šeši, nulis nulis, vienas du trys.\nAdministratorius: Ačiū. Atsiųsiu Jums žinutę su taksi numeriu.\nTomas: Labai ačiū. Ir dar: mano telefonas beveik išsikrovė. Ar kambaryje yra rozetė prie lovos?\nAdministratorius: Yra. Ir Wi-Fi nemokamas, slaptažodis ant rakto kortelės.\nTomas: Puiku. Viso gero!",
+      "translation": {
+       "en": "Receptionist: Hotel Senamiestis, how can I help?\nTomas: Hello. My name is Smith. I'm calling about a booking.\nReceptionist: Yes, Mr Smith. How can I help you?\nTomas: My train is late. I'll only arrive at about midnight. Can I check in that late?\nReceptionist: Yes, you can. Reception is open around the clock.\nTomas: Great. One more question: could you call me a taxi at the station?\nReceptionist: Could you repeat that? I can't hear you well.\nTomas: A taxi. Could you call a taxi to the railway station, at midnight?\nReceptionist: Now I understand. Of course. What is your phone number?\nTomas: Plus four four, seven six, zero zero, one two three.\nReceptionist: Thank you. I'll send you a text with the taxi's number.\nTomas: Thank you very much. And another thing: my phone's battery is almost dead. Is there a socket by the bed in the room?\nReceptionist: There is. And the Wi-Fi is free, the password is on the key card.\nTomas: Great. Goodbye!"
+      }
+     },
+     "notes": [
+      {
+       "id": "sim",
+       "title": {
+        "en": "A SIM card, Wi-Fi, charging"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "With a phone from the EU you use your plan in Lithuania as at home. From outside the EU, a prepaid SIM card is cheap: the brands Labas, Pildyk and Ežys are sold at kiosks, supermarkets and petrol stations, and you top them up in an app. Since 2025 a new prepaid card must be registered with your passport (online with a photo and a selfie, or in the operator's shop) before it works; an eSIM bought before the trip is an easy alternative. Mobile internet (internetas) is fast almost everywhere, even in the countryside.\n\nFree Wi-Fi is normal in cafés and hotels. Ask Koks Wi-Fi slaptažodis? (what is the Wi-Fi password?) and Ar galiu prisijungti? (can I connect?)."
+         },
+         "examples": [
+          {
+           "text": "Norėčiau SIM kortelės su internetu.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like a SIM card with internet."
+           }
+          },
+          {
+           "text": "Koks Wi-Fi slaptažodis?",
+           "reading": "",
+           "translation": {
+            "en": "What is the Wi-Fi password?"
+           }
+          },
+          {
+           "text": "Ar galiu prisijungti prie interneto?",
+           "reading": "",
+           "translation": {
+            "en": "Can I connect to the internet?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Noriu (I want) and galiu (I can) take an infinitive: Noriu paskambinti (I want to make a call), Ar galiu pasikrauti telefoną? (can I charge my phone?). The polite question to others is Ar galite…? (can you…?). Pasikrauti is everyday speech; in writing you see įsikrauti. A charger is kroviklis (people also say pakrovėjas). Sockets (rozetė) are the usual European 230-volt type.\n\nProblems: Telefonas išsikrovė (my phone's battery is dead), Neturiu ryšio (I have no signal)."
+         },
+         "examples": [
+          {
+           "text": "Ar galiu čia pasikrauti telefoną?",
+           "reading": "",
+           "translation": {
+            "en": "Can I charge my phone here?"
+           }
+          },
+          {
+           "text": "Mano telefonas išsikrovė.",
+           "reading": "",
+           "translation": {
+            "en": "My phone's battery is dead."
+           }
+          },
+          {
+           "text": "Neturiu ryšio.",
+           "reading": "",
+           "translation": {
+            "en": "I have no signal."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you ask for the Wi-Fi password?"
+         },
+         "answer": {
+          "en": "Koks Wi-Fi slaptažodis?"
+         },
+         "wrong": [
+          {
+           "en": "Kur Wi-Fi?"
+          },
+          {
+           "en": "Kiek kainuoja Wi-Fi?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say: Can I charge my phone here?"
+         },
+         "answer": {
+          "en": "Ar galiu čia pasikrauti telefoną?"
+         },
+         "wrong": [
+          {
+           "en": "Ar noriu čia telefonas?"
+          },
+          {
+           "en": "Ar galiu čia telefonas krauti?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "calling",
+       "title": {
+        "en": "Calling a hotel or a taxi"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "On the phone Lithuanians answer Klausau or Alio. Start with Laba diena, then who you are and why you call: Skambinu dėl užsakymo (I'm calling about a booking). If it is too fast: Gal galite pakartoti? (could you repeat?) or Gal galite kalbėti lėčiau? (could you speak more slowly?).\n\nTaxis are easiest through an app, but at a hotel or restaurant you can ask Ar galite iškviesti taksi? (could you call a taxi?)."
+         },
+         "examples": [
+          {
+           "text": "Laba diena, skambinu dėl užsakymo.",
+           "reading": "",
+           "translation": {
+            "en": "Hello, I'm calling about a booking."
+           }
+          },
+          {
+           "text": "Gal galite pakartoti?",
+           "reading": "",
+           "translation": {
+            "en": "Could you repeat that?"
+           }
+          },
+          {
+           "text": "Ar galite iškviesti taksi?",
+           "reading": "",
+           "translation": {
+            "en": "Could you call a taxi?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Numbers on the phone are said one by one or in pairs; spell your name if needed. You may hear your surname with a Lithuanian ending: Smith becomes pone Smitai when you are spoken to. A text message is žinutė: Atsiųskite žinutę (send a text)."
+         },
+         "examples": [
+          {
+           "text": "Koks Jūsų telefono numeris?",
+           "reading": "",
+           "translation": {
+            "en": "What is your phone number?"
+           }
+          },
+          {
+           "text": "Atsiųskite man žinutę, prašom.",
+           "reading": "",
+           "translation": {
+            "en": "Please send me a text."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does Klausau mean when someone picks up the phone?"
+         },
+         "answer": {
+          "en": "Hello (literally: I'm listening)"
+         },
+         "wrong": [
+          {
+           "en": "Goodbye"
+          },
+          {
+           "en": "Wrong number"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask someone to repeat?"
+         },
+         "answer": {
+          "en": "Gal galite pakartoti?"
+         },
+         "wrong": [
+          {
+           "en": "Gal galite parašyti?"
+          },
+          {
+           "en": "Gal galite paskambinti?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Koks",
+        "Wi-Fi",
+        "slaptažodis?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What is the Wi-Fi password?"
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "galiu",
+        "čia",
+        "pasikrauti",
+        "telefoną?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I charge my phone here?"
+       }
+      },
+      {
+       "tiles": [
+        "Noriu",
+        "paskambinti",
+        "į",
+        "viešbutį."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I want to call the hotel."
+       }
+      },
+      {
+       "tiles": [
+        "Neturiu",
+        "ryšio."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have no signal."
+       }
+      },
+      {
+       "tiles": [
+        "Gal",
+        "galite",
+        "pakartoti?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you repeat that?"
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "galite",
+        "iškviesti",
+        "taksi?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you call a taxi?"
+       }
+      }
+     ],
+     "words": [
+      "telefonas",
+      "mobilusis",
+      "išmanusis telefonas",
+      "internetas",
+      "slaptažodis",
+      "baterija",
+      "signalas",
+      "skambinti",
+      "paskambinti",
+      "iškviesti",
+      "užsiregistruoti",
+      "numeris",
+      "žinutė",
+      "rozetė",
+      "prisijungti"
+     ]
+    },
+    {
+     "id": "tr-problems",
+     "title": {
+      "en": "Complaints and changes"
+     },
+     "grammar": [
+      "lt-grammar:a1-neg-genitive"
+     ],
+     "text": {
+      "title": "Traukinys atšauktas",
+      "body": "Ana: Atsiprašau, ekrane parašyta, kad traukinys į Klaipėdą atšauktas. Kas atsitiko?\nKasininkė: Deja, techninė problema. Atsiprašome.\nAna: O kada bus kitas traukinys?\nKasininkė: Tik po trijų valandų. Bet po dvidešimties minučių nuo stoties važiuoja autobusas.\nAna: Bet aš neturiu bilieto į autobusą.\nKasininkė: Nereikia. Su traukinio bilietu galite važiuoti autobusu.\nAna: Gerai. O jeigu noriu važiuoti rytoj?\nKasininkė: Tada galiu pakeisti bilietą arba grąžinti pinigus.\nAna: Norėčiau atgauti pinigus. Rytoj važiuosiu automobiliu su draugais.\nKasininkė: Gerai. Jūsų bilietą, prašom. Pinigai grįš į kortelę per kelias dienas.\nAna: Ar galite duoti čekį?\nKasininkė: Štai, prašom. Dar kartą atsiprašome.\nAna: Nieko tokio. Ačiū už pagalbą ir už kantrybę.",
+      "translation": {
+       "en": "Ana: Excuse me, the screen says the train to Klaipėda is cancelled. What happened?\nCashier: Unfortunately, a technical problem. We're sorry.\nAna: And when is the next train?\nCashier: Only in three hours. But in twenty minutes a bus leaves from the station.\nAna: But I don't have a ticket for the bus.\nCashier: You don't need one. With the train ticket you can go by bus.\nAna: Fine. And if I want to travel tomorrow?\nCashier: Then I can change the ticket or give you your money back.\nAna: I'd like my money back. Tomorrow I'll go by car with friends.\nCashier: All right. Your ticket, please. The money will go back to your card within a few days.\nAna: Could you give me a receipt?\nCashier: Here you are. We apologise again.\nAna: No problem. Thank you for your help and your patience."
+      }
+     },
+     "notes": [
+      {
+       "id": "delays",
+       "title": {
+        "en": "Delays and cancellations"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Traukinys vėluoja means the train is late; Reisas atšauktas, the trip (or flight) is cancelled. On screens you read vėluoja and atšauktas. Ask Kiek vėluoja? (how late is it?) and Kada bus kitas? (when is the next one?).\n\nLocal tip: when LTG Link cancels a train, it often puts on a replacement bus. For flights cancelled or badly delayed in the EU you have the right to help and sometimes compensation; ask the airline's desk and keep your boarding pass."
+         },
+         "examples": [
+          {
+           "text": "Kiek vėluoja traukinys?",
+           "reading": "",
+           "translation": {
+            "en": "How late is the train?"
+           }
+          },
+          {
+           "text": "Reisas atšauktas.",
+           "reading": "",
+           "translation": {
+            "en": "The trip has been cancelled."
+           }
+          },
+          {
+           "text": "Ar galiu pakeisti bilietą?",
+           "reading": "",
+           "translation": {
+            "en": "Can I change my ticket?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "After a negative verb the object goes into the genitive: Turiu bilietą (I have a ticket) but Neturiu bilieto (I don't have a ticket). Gavau sąskaitą, but Negavau sąskaitos (I didn't get the bill). The same with nėra: Nėra vietų (there are no seats)."
+         },
+         "examples": [
+          {
+           "text": "Neturiu bilieto į autobusą.",
+           "reading": "",
+           "translation": {
+            "en": "I don't have a ticket for the bus."
+           }
+          },
+          {
+           "text": "Autobuse nėra laisvų vietų.",
+           "reading": "",
+           "translation": {
+            "en": "There are no free seats on the bus."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does atšauktas mean on a screen?"
+         },
+         "answer": {
+          "en": "Cancelled"
+         },
+         "wrong": [
+          {
+           "en": "Delayed"
+          },
+          {
+           "en": "Boarding"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say: I don't have a ticket."
+         },
+         "answer": {
+          "en": "Neturiu bilieto."
+         },
+         "wrong": [
+          {
+           "en": "Neturiu bilietą."
+          },
+          {
+           "en": "Neturiu bilietas."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "complaints",
+       "title": {
+        "en": "Complaining politely, asking for a refund"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Start softly: Atsiprašau, bet… (excuse me, but…) or Deja… (unfortunately…). Then the problem: Aš užsakiau ne tai or Aš ne tai užsakiau (that's not what I ordered), Sriuba šalta (the soup is cold), Kambarys nešvarus (the room is not clean). Then what you want: Ar galite pakeisti? (could you change it?), Norėčiau atgauti pinigus (I'd like my money back).\n\nIf nothing helps, ask for the manager: Ar galiu pakalbėti su vadovu? In a shop: Šitas dydis netinka. Ar galiu grąžinti? (this size doesn't fit; can I return it?). Keep the receipt; without it a shop may refuse a refund."
+         },
+         "examples": [
+          {
+           "text": "Atsiprašau, bet aš užsakiau ne tai.",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, but that's not what I ordered."
+           }
+          },
+          {
+           "text": "Norėčiau atgauti pinigus.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like my money back."
+           }
+          },
+          {
+           "text": "Ar galiu pakalbėti su vadovu?",
+           "reading": "",
+           "translation": {
+            "en": "Could I speak to the manager?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A polite thank-you at the end goes a long way: Ačiū už kantrybę (thank you for your patience). And if it is your mistake: Atsiprašau, tai mano klaida (sorry, it's my mistake)."
+         },
+         "examples": [
+          {
+           "text": "Ačiū už kantrybę.",
+           "reading": "",
+           "translation": {
+            "en": "Thank you for your patience."
+           }
+          },
+          {
+           "text": "Atsiprašau, tai mano klaida.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, it's my mistake."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say: that's not what I ordered."
+         },
+         "answer": {
+          "en": "Aš užsakiau ne tai."
+         },
+         "wrong": [
+          {
+           "en": "Aš neužsakau tai."
+          },
+          {
+           "en": "Aš užsakiau ne tas."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask for the manager?"
+         },
+         "answer": {
+          "en": "Ar galiu pakalbėti su vadovu?"
+         },
+         "wrong": [
+          {
+           "en": "Ar galiu pakalbėti vadovas?"
+          },
+          {
+           "en": "Kur vadovo?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Kiek",
+        "vėluoja",
+        "traukinys?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How late is the train?"
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "galiu",
+        "pakeisti",
+        "bilietą?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I change my ticket?"
+       }
+      },
+      {
+       "tiles": [
+        "Neturiu",
+        "bilieto."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I don't have a ticket."
+       }
+      },
+      {
+       "tiles": [
+        "Atsiprašau,",
+        "bet",
+        "aš",
+        "užsakiau",
+        "ne",
+        "tai."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Excuse me, but that's not what I ordered."
+       }
+      },
+      {
+       "tiles": [
+        "Norėčiau",
+        "atgauti",
+        "pinigus."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like my money back."
+       }
+      },
+      {
+       "tiles": [
+        "Ar",
+        "galiu",
+        "pakalbėti",
+        "su",
+        "vadovu?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could I speak to the manager?"
+       }
+      }
+     ],
+     "words": [
+      "užsakyti",
+      "grąžinti",
+      "pakeisti",
+      "atšaukti",
+      "klaida",
+      "atsiprašyti",
+      "problema",
+      "administratorius",
+      "vadovas",
+      "triukšmingas",
+      "švarus",
+      "blogas",
+      "tikti",
+      "deja",
+      "reisas",
+      "kantrybė",
+      "laukti",
+      "vėluoti"
+     ]
+    }
+   ]
+  }
+ ]
+}
