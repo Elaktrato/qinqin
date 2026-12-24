@@ -19,6 +19,7 @@ import { numberReadingsDrill } from './numberReadings/numberReadingsDrill';
 import { devDrillIds } from './applies';
 import { hearPitchDrill } from './hearPitch/hearPitchDrill';
 import { hearTonesDrill } from './hearTones/hearTonesDrill';
+import { soundPairsDrill } from './soundPairs/soundPairsDrill';
 import { conjugationDrill } from './conjugation/conjugationDrill';
 import { sentenceDictationDrill } from './dictation/dictationDrill';
 import { counterReadingsDrill, countersDrill, measureWordsDrill } from './counters/counterDrills';
@@ -39,6 +40,7 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	sentenceDictationDrill, // dictation of saved sentences
 	hearTonesDrill, // contract 211
 	hearPitchDrill, // contract 211
+	soundPairsDrill, // hear a word among two or three that differ in one sound (ko, de, ru, es, pt, ja)
 	articlesDrill, // der, die or das (German)
 	gendersDrill, // the gender of a Russian noun (#722), a Portuguese or Spanish noun's article (#746, #207)
 	aspectPairsDrill, // a Russian verb's aspect partner (#722)

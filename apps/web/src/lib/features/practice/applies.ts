@@ -16,6 +16,9 @@ const chineseOrJapanese = (language: string) =>
 // Translation exercises: the languages the AI review is written for (the profile's `translation`).
 const translated = (language: string) => profileOf(language).translation;
 
+/** The primary languages with sound-pair data (the files in soundPairs/). */
+export const SOUND_PAIR_LANGUAGES: readonly string[] = ['de', 'es', 'ja', 'ko', 'pt', 'ru'];
+
 /** The sample drill's id: the test harness, offered only behind the developer flag (drills.ts). */
 export const SAMPLE_DRILL = 'sample';
 
@@ -35,6 +38,8 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	// Tones are Mandarin's (as the tone pairs); the pitch accent is Japanese.
 	'hear-tones': hasToneSettings,
 	'hear-pitch': japanese,
+	// The languages with sound-pair data (soundPairs/data.ts, SOUND_PAIR_FILES; a test checks the two lists match).
+	'sound-pairs': (language: string) => SOUND_PAIR_LANGUAGES.includes(primaryLanguage(language)),
 	// The gender of a noun from its article line (the profile's gender aid: German's dictionary gives the article).
 	articles: (language: string) => profileOf(language).genderAid === 'article',
 	// The gender of a noun from its entry's grammar attr, where the profile lists the drill (Russian's ru-words, #722;

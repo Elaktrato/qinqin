@@ -15,6 +15,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Sound pairs.** A new listening drill in Practice for Korean, German, Russian, Spanish, European Portuguese and
+  Japanese: a word plays with no text and you pick it among two or three words that differ in one sound (불 · 뿔 · 풀,
+  Miete · Mitte, был · бил, pero · perro, mala · malha, おばさん · おばあさん). Afterwards you can play the words side
+  by side. It needs no cards.
 - **English as a study language (first step).** An English workspace now has an EN badge and prefers a British voice,
   and is ready to read words whole, show IPA with the answer and find café when you type cafe once English
   dictionaries are installed. British

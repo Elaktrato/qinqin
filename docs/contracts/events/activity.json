@@ -121,6 +121,12 @@
    }
   },
   {
+   "type": "drill.sound-pairs",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
    "type": "drill.articles",
    "rule": {
     "feature": "practice"

@@ -171,6 +171,14 @@ chosen and written by the project and is under CC BY-SA 4.0, with the `NOTICE` b
 i). It copies no dictionary or textbook. Reviewed by agents acting as native-speaker teachers, not yet by a person
 (`REVIEW-ko.md` beside it).
 
+### The sound-pair drill's data: CC BY-SA 4.0
+
+The data of the sound-pair drill (`apps/web/src/lib/features/practice/soundPairs/*.json`: per language the contrasts
+a learner has to hear and sets of two or three real words that differ only in that sound) is chosen and written by the
+project and is under CC BY-SA 4.0, with the `NOTICE` beside it and the credit in each file (rule i). It copies no
+dictionary or textbook. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md` beside
+it).
+
 ### The topic labels: CC BY-SA 4.0
 
 The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json`, `pt.json` (#747), `es.json` (#207), `ms.json` (#210), `ko.json` (#209) and `lt.json` (#206)) are written for the project
