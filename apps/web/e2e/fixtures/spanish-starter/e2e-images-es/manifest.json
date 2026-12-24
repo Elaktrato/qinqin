@@ -1,0 +1,10 @@
+{
+  "id": "e2e-images-es",
+  "name": "End-to-end test pictures (Spanish)",
+  "version": "1",
+  "type": "images",
+  "languages": ["es"],
+  "license": "CC0-1.0",
+  "attribution": "Qinqin project — hand-drawn test pictures",
+  "format": "images-svg"
+}

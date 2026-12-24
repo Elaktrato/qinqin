@@ -33,13 +33,14 @@ describe('starter contract: the rule constants', () => {
 		expect(finalStage('ru', { usuallyKana: true })).toBe(fixture.finalStage.ru.normal);
 		expect(finalStage('pt', { usuallyKana: false })).toBe(fixture.finalStage.pt.normal);
 		expect(finalStage('ko', { usuallyKana: false })).toBe(fixture.finalStage.ko.normal);
+		expect(finalStage('es', { usuallyKana: false })).toBe(fixture.finalStage.es.normal);
 		expect(finalStage('ms', { usuallyKana: false })).toBe(fixture.finalStage.ms.normal);
 		expect(finalStage('lt', { usuallyKana: false })).toBe(fixture.finalStage.lt.normal);
 	});
 });
 
 describe('starter contract: what each stage shows', () => {
-	for (const profile of ['ja', 'zh', 'ru', 'pt', 'ms', 'ko', 'lt'] as StarterProfile[]) {
+	for (const profile of ['ja', 'zh', 'ru', 'pt', 'ms', 'ko', 'es', 'lt'] as StarterProfile[]) {
 		for (const row of fixture.stages[profile]) {
 			it(`${profile} stage ${row.stage}`, () => {
 				const spec = stageSpec(profile, row.stage, { usuallyKana: false });
@@ -71,6 +72,16 @@ describe('starter contract: a Portuguese noun with its article (#748)', () => {
 		it(row.name, () => {
 			const attrs = 'grammar' in row && row.grammar !== undefined ? { grammar: row.grammar } : undefined;
 			expect(withArticle({ language: 'pt', written: row.written, readings: [], attrs })).toBe(row.reading);
+		});
+	}
+});
+
+describe('starter contract: a Spanish noun with its article (#207)', () => {
+	for (const row of fixture.esArticles) {
+		it(row.name, () => {
+			const attrs = 'grammar' in row && row.grammar !== undefined ? { grammar: row.grammar } : undefined;
+			const readings = 'ipa' in row && row.ipa !== undefined ? [{ type: 'ipa', value: row.ipa }] : [];
+			expect(withArticle({ language: 'es', written: row.written, readings, attrs })).toBe(row.reading);
 		});
 	}
 });

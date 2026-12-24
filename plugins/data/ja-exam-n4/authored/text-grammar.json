@@ -1,0 +1,594 @@
+[
+	{
+		"id": "n4-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、りゅうがくせいが書いた作文です。\n\n私の町\n\n私が住んでいる町は、東京から電車で一時間ぐらいのところにあります。大きな町ではありませんが、駅の前に古いしょうてんがいがあって、いつも人が多いです。[1]、町の北には山があって、天気がいい日には、山の上から海も見えます。\n\n先月、日本人の友だちに町をあんないしました。友だちは、しょうてんがいで買ったコロッケを食べ[2]、「にぎやかで楽しい町だね」と言っていました。\n\nこの町に来たばかりのころは、店の人が話す日本語があまりわかりませんでした。でも、毎日買い物に行って、店の人と話していると、少しずつわかるように[3]。\n\n来年、国に帰りますが、また[4]この町に来たいと思っています。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0001-1",
+				"stem": "[1]",
+				"choices": [
+					"でも",
+					"だから",
+					"たとえば",
+					"それに"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer has just named one good point of the town (a busy shopping street) and adds another (a mountain with a view of the sea), so それに (besides) fits. でも would need a contrast, だから would make the mountain a result of the busy street, and たとえば would introduce an example of the shopping street.",
+					"ja": "商店街があって人が多いというよい点に、山から海が見えるという別のよい点を加えているので、「それに」が入る。「でも」は反対のことを言うとき、「だから」は前のことが理由のときに使う。「たとえば」では、山の話が商店街の例になってしまう。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0001-2",
+				"stem": "[2]",
+				"choices": [
+					"ながら",
+					"ために",
+					"ので",
+					"のに"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The friend said the line while eating the croquette, two actions at the same time: 食べながら. ために would make eating the purpose of speaking, ので would make eating the reason, and のに would set the two against each other; none makes sense here.",
+					"ja": "コロッケを食べることと「にぎやかで楽しい町だね」と言うことを同時にしているので、「食べながら」が入る。「ために」は目的、「ので」は理由、「のに」は予想と違うことを表すので、この文には合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0001-3",
+				"stem": "[3]",
+				"choices": [
+					"しました",
+					"なりました",
+					"いました",
+					"ありました"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "〜ようになる describes a change that happened by itself over time: little by little the writer came to understand. 〜ようにする means making an effort to do something regularly, which does not fit わかる. いました and ありました do not combine with ように in this sense.",
+					"ja": "「〜ようになる」は、できなかったことが少しずつできるようになる変化を表す。「少しずつわかるようになりました」が自然である。「〜ようにする」は自分で気をつけて何かをすることなので、「わかる」には合わない。「いました」「ありました」は「ように」と使わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0001-4",
+				"stem": "[4]",
+				"choices": [
+					"いつか",
+					"いつも",
+					"いつでも",
+					"いつまで"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After going home next year, the writer hopes to come back at some time in the future: また いつか 来たい. いつも (always) and いつでも (any time) do not fit a single future visit, and いつまで (until when) is a question word.",
+					"ja": "来年国に帰ったあと、また将来のある時にこの町に来たいという気持ちなので、「いつか」が入る。「いつも」や「いつでも」は何回も、どんな時でもという意味で、一回の旅行の希望には合わない。「いつまで」は質問の言葉である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、中学生が書いた作文です。\n\nうちのねこ\n\n私の家には、「モモ」という白いねこがいます。三年前の冬、家の近くの道で、小さいモモがないていました。かわいそうだったので、家につれて帰りました。\n\nさいしょ、母は「ねこがいると、へやがきたなくなる[1]、いやだ」と言っていました。でも、モモが母のひざの上でねるようになってから、母はモモがいちばんすきになりました。今では、毎朝モモにごはんを[2]のは、母です。\n\nモモはとてもあたまがいいです。私が学校から帰る時間になると、いつもげんかんで待っています。私が「ただいま」と言う[3]、「ニャー」と答えます。\n\nモモは、私たちの大切な家族です。これからもモモを大切に[4]と思います。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0002-1",
+				"stem": "[1]",
+				"choices": [
+					"のに",
+					"から",
+					"ても",
+					"けど"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The mother gives a reason for not wanting a cat: with a cat the room gets dirty. から marks that reason. のに and けど would set the dirty room against her dislike as if they did not match, and ても (even if) makes no sense here.",
+					"ja": "へやがきたなくなることが、ねこがいやだという理由なので、「から」が入る。「のに」や「けど」は、前と後ろが合わないときに使う。「ても」は「〜ても、…」という意味になり、この文には合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0002-2",
+				"stem": "[2]",
+				"choices": [
+					"あげる",
+					"くれる",
+					"もらう",
+					"させる"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The mother gives food to the cat, someone other than the speaker, so あげる is right. くれる is used when the receiver is the speaker or the speaker's side, もらう would make the mother the receiver, and させる (make someone do) does not fit ごはんを.",
+					"ja": "母がモモにごはんを渡しているので、「あげる」が入る。「くれる」は、もらうのが話す人（自分）のときに使う。「もらう」では母がもらう人になってしまい、「させる」は人に何かをさせるという意味なので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0002-3",
+				"stem": "[3]",
+				"choices": [
+					"のに",
+					"と",
+					"けど",
+					"ても"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Every time the writer says ただいま, the cat answers: 〜と marks a condition that is always followed by the same result. のに and けど would express a contrast, and ても (even if) would mean the cat answers in spite of the greeting.",
+					"ja": "「ただいま」と言うと、いつも「ニャー」と答えるという、決まって起こることなので、「と」が入る。「のに」「けど」は反対のことを続けるときに使う。「ても」では「言っても答える」という意味になり、合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0002-4",
+				"stem": "[4]",
+				"choices": [
+					"しよう",
+					"しろ",
+					"される",
+					"させよう"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer states an intention: 〜しようと思う (I intend to treat Momo well). しろ is a command, される is passive (be treated), and させよう would mean making someone else do it; none expresses the writer's own plan.",
+					"ja": "自分がこれからしたいことを言うときは「〜しようと思います」を使うので、「しよう」が入る。「しろ」は命令の形、「される」は受け身、「させよう」は人に何かをさせる形なので、自分の気持ちを表す文には合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、リンさんが友だちに書いたメールです。\n\nまいさん\n\nこんにちは。先週の土曜日、はじめてスキーに行きました。山の上はとてもさむかったですが、ゆきが多くて、とてもきれいでした。\n\nスキーは思っていたよりむずかしかったです。さいしょは一人で立つ[1]できなくて、何ども転びました。でも、先生に「下を見ないで、前を[2]、転びませんよ」と教えてもらって、午後には少しすべれるようになりました。\n\n夜はホテルで、山のやさいを使った料理を食べました。とてもおいしかったので、まいさんにも[3]です。\n\n来月、もう一度行く[4]です。今度はまいさんもいっしょに行きませんか。\n\nリン"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0003-1",
+				"stem": "[1]",
+				"choices": [
+					"ことを",
+					"ことも",
+					"ことに",
+					"ことで"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "〜こともできない means 'could not even do': at first Lin could not even stand alone. できる takes が or も, not を, so ことを is wrong, and ことに and ことで do not go with できる.",
+					"ja": "「〜こともできない」で、「立つことさえできなかった」という意味になる。「できる」の前には「が」か「も」を使うので、「ことを」は使えない。「ことに」「ことで」も「できる」とは使わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0003-2",
+				"stem": "[2]",
+				"choices": [
+					"見ても",
+					"見れば",
+					"見るのに",
+					"見たので"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The teacher gives a condition: if you look ahead, you will not fall. 〜ば gives that condition. 見ても (even if you look) contradicts the advice, 見るのに sets the two parts against each other, and 見たので speaks of a past reason, not advice.",
+					"ja": "先生は「前を見たら転ばない」という条件を教えているので、「見れば」が入る。「見ても」では「見ても転ばない」となり、アドバイスにならない。「見るのに」は予想と違うこと、「見たので」は過去の理由を表すので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0003-3",
+				"stem": "[3]",
+				"choices": [
+					"食べられたかった",
+					"食べたがった",
+					"食べさせたかった",
+					"食べてしまった"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "まいさんにも means Lin wanted Mai, too, to eat the food: the causative 食べさせる plus 〜たかった, 'I wanted to let you eat it'. 食べられたかった is a passive and makes no sense, 食べたがった describes someone else's wish as a past fact, and 食べてしまった would mean Lin ate it all.",
+					"ja": "「まいさんにも」とあるので、まいさんにも食べてほしかったという気持ちを表す「食べさせたかった」が入る。「食べられたかった」は受け身で意味が通らない。「食べたがった」は他の人がほしがった様子を言う形で、「食べてしまった」では自分が全部食べたことになる。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0003-4",
+				"stem": "[4]",
+				"choices": [
+					"ため",
+					"つもり",
+					"そう",
+					"ところ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Lin is speaking of her own plan for next month, so 行くつもりです is right. 行くためです would give a purpose with nothing to explain, 行くそうです reports what someone else said, and 行くところです means she is about to leave right now, which clashes with 来月.",
+					"ja": "来月の自分の予定を言っているので、「行くつもりです」が入る。「ためです」は目的を表すが、ここでは何の目的か分からない。「そうです」は人から聞いたことを伝える形で、「ところです」は今すぐ出かける時に使うので、「来月」と合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、小学生が書いた作文です。\n\n運動会\n\n先週の土曜日、学校で運動会がありました。私はクラスのだいひょうの一人として、リレーに出ました。\n\n運動会の前の週は、毎日学校が終わったあとで、リレーのれんしゅうをしました。私は足がはやくないので、[1]れんしゅうしても、ほかの人においつけませんでした。そんなとき、先生が「バトンを上手にわたせば、時間がみじかくなるよ」と教えて[2]。それから、みんなでバトンをわたすれんしゅうを何どもしました。\n\nその日、私たちのクラスは二ばんでした。一ばんになれなくて、少し[3]。でも、友だちが「よくがんばったね」と言ってくれて、うれしくなりました。\n\n来年の運動会では一ばんに[4]、もっとれんしゅうするつもりです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0004-1",
+				"stem": "[1]",
+				"choices": [
+					"いくら",
+					"いくつ",
+					"いつも",
+					"なかなか"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "いくら〜ても means 'no matter how much': however much the writer practised, they could not catch up. いくつ asks how many things, いつも (always) does not combine with 〜ても in this way, and なかなか is used with a negative verb, not with 〜ても.",
+					"ja": "「いくら〜ても」は、どんなにたくさん〜してもという意味で、練習しても追いつけなかったことを表す。「いくつ」は数を聞く言葉、「いつも」は「〜ても」とこのようには使わない。「なかなか」は「なかなか〜ない」の形で使う。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0004-2",
+				"stem": "[2]",
+				"choices": [
+					"いただきました",
+					"さしあげました",
+					"くださいました",
+					"もらいました"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The teacher is the subject (先生が) and the writer receives the advice, so the respectful 〜てくださる is right. いただく and もらう need the giver marked with に (先生に), and さしあげる means giving something to a superior, the wrong direction.",
+					"ja": "「先生が」とあり、先生が自分に教えてくれたので、尊敬の「教えてくださいました」が入る。「いただきました」「もらいました」は「先生に」の形で使う。「さしあげました」は自分が目上の人に何かをするときに使うので、方向が反対である。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0004-3",
+				"stem": "[3]",
+				"choices": [
+					"ざんねんそうでした",
+					"ざんねんがりました",
+					"ざんねんらしかったです",
+					"ざんねんでした"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer is describing their own feeling, so the plain ざんねんでした is right. 〜そうでした describes how someone else looked, 〜がりました is used for a third person's feelings, and 〜らしかったです reports something heard or guessed.",
+					"ja": "自分の気持ちを言っているので、「ざんねんでした」が入る。「ざんねんそうでした」は他の人の様子を見て言うとき、「ざんねんがりました」は他の人の気持ちを言うときに使う。「らしかったです」は聞いたことや想像を表すので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0004-4",
+				"stem": "[4]",
+				"choices": [
+					"なれるために",
+					"なれるのに",
+					"なれるように",
+					"なったように"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With a potential form such as なれる, a goal is marked by 〜ように: practise more so that the class can be first. ために is used after a verb of will such as なる, not after a potential form. なれるのに expresses a contrast, and なったように (as if it had become) does not fit a future goal.",
+					"ja": "「なれる」のような可能の形のあとで目的を言うときは「〜ように」を使うので、「なれるように」が入る。「ために」は「なる」のような意志の動詞と使い、可能の形とは使わない。「のに」は予想と違うこと、「なったように」は「なったみたいに」という意味なので合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、りゅうがくせいが書いた作文です。\n\n自転車\n\n私の国では、自転車にのる人があまりいません。[1]、私は日本に来るまで、自転車にのったことがありませんでした。\n\n日本では、学生も会社員も、自転車をよく使います。私のアパートから駅まで、歩くと二十分かかりますが、自転車なら七分で着きます。私ものれるようになりたいと思って、となりに住んでいる田中さんに「のり方を[2]」とたのみました。田中さんは、毎週日曜日の朝、近くのこうえんでれんしゅうを手つだってくれました。\n\n一か月ぐらいで、一人でのれるようになりました。自転車は思っていた[3]べんりです。\n\n来月は、田中さんといっしょに、自転車で川の近くまで行くことに[4]。今からとても楽しみです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0005-1",
+				"stem": "[1]",
+				"choices": [
+					"それに",
+					"でも",
+					"それで",
+					"または"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Few people ride bicycles in the writer's country, and as a result the writer had never ridden one: それで introduces that result. それに would add a further point, でも would need a contrast, and または (or) offers a choice.",
+					"ja": "国で自転車に乗る人が少ないことが理由で、その結果、自転車に乗ったことがなかったので、「それで」が入る。「それに」は同じようなことを加えるとき、「でも」は反対のことを言うとき、「または」はどちらか一つを選ぶときに使う。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0005-2",
+				"stem": "[2]",
+				"choices": [
+					"教えたい",
+					"教えてほしい",
+					"教えてあげたい",
+					"教えられる"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer asks Tanaka to teach them: 〜てほしい expresses a wish for someone else to do something, which fits a request (とたのみました). 教えたい and 教えてあげたい would make the writer the teacher, and 教えられる (can teach, or be taught) is not a request.",
+					"ja": "田中さんに自分に教えてもらいたいとたのんでいるので、「教えてほしい」が入る。「教えたい」や「教えてあげたい」では、自分が教える人になってしまう。「教えられる」は「教えることができる」か受け身の形で、たのむ言葉にならない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0005-3",
+				"stem": "[3]",
+				"choices": [
+					"ほど",
+					"まで",
+					"だけ",
+					"より"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "思っていたより means 'more than I had expected': the bicycle turned out to be more convenient than the writer thought. 〜ほど is used with a negative (思っていたほどべんりではない), and まで and だけ do not make a comparison.",
+					"ja": "「思っていたより」で、思っていた以上にという意味になり、自転車が予想よりもべんりだったことを表す。「ほど」は「思っていたほど〜ない」のように後ろに否定が来る。「まで」「だけ」は比べる言い方にならない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0005-4",
+				"stem": "[4]",
+				"choices": [
+					"できています",
+					"いっています",
+					"なっています",
+					"ついています"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "〜ことになっている states a plan that has been arranged, here with Tanaka for next month. ことにできています, ことにいっています and ことについています are not Japanese expressions.",
+					"ja": "「〜ことになっている」は、決まっている予定を表す。来月、田中さんと行くことが決まっているので、「なっています」が入る。「ことにできています」「ことにいっています」「ことについています」という言い方はない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、高校生が書いた作文です。\n\n父とつり\n\n私の父は、つりが大すきです。休みの日には、朝早く海へつりに行きます。私は朝がにがてなので、父に「いっしょに行こう」と言われても、行きませんでした。\n\nでも、先月、父が「ニュースによると、今、大きい魚がつれる[1]だよ」と言いました。私も大きい魚を見たかったので、はじめていっしょに行きました。\n\n海に着いたのは朝五時でした。とてもさむかったし、なかなか魚がつれなかったので、私はすぐに帰り[2]なりました。[3]、八時ごろ、急に私のつりざおが重くなりました。父に手つだってもらって、大きな魚がつれました。\n\n自分でつった魚は、とてもおいしかったです。これからは、父がつりに行くときは、私もいっしょに[4]ようにしたいです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0006-1",
+				"stem": "[1]",
+				"choices": [
+					"そうな",
+					"つもり",
+					"そう",
+					"ところ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "ニュースによると shows the father is passing on what the news said, hearsay: dictionary form + そうだ, 'I hear big fish are biting'. そうなだ is not a correct form, つもりだ would be the fish's own intention, and ところだ (just about to) does not fit.",
+					"ja": "「ニュースによると」とあり、父はニュースで聞いたことを伝えているので、人から聞いたことを表す「つれるそうだ」が入る。「そうなだ」という形はない。「つもり」は自分の予定を言う言葉で、魚には使えない。「ところ」は「今から〜するところ」という意味なので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0006-2",
+				"stem": "[2]",
+				"choices": [
+					"やすく",
+					"にくく",
+					"そうに",
+					"たく"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "It was cold and no fish were biting, so the writer began to want to go home: 帰りたくなる. 帰りやすく and 帰りにくく speak of how easy going home is, and 帰りそうになる means almost leaving, which does not describe a feeling.",
+					"ja": "寒くて魚もつれなかったので、家に帰りたい気持ちになったことを表す「帰りたくなりました」が入る。「帰りやすく」「帰りにくく」は帰ることがかんたんかどうかを表し、「帰りそうに」は「もう少しで帰る」という意味なので、気持ちを表す文にならない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0006-3",
+				"stem": "[3]",
+				"choices": [
+					"ところが",
+					"だから",
+					"それに",
+					"たとえば"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer wanted to go home, but then, unexpectedly, a fish bit: ところが introduces something that goes against what was expected. だから would make the bite a result of wanting to go home, それに would add a similar point, and たとえば would give an example.",
+					"ja": "帰りたくなったのに、そのあと思っていなかったことが起きたので、「ところが」が入る。「だから」では前の文が理由になり、「それに」は同じようなことを加えるとき、「たとえば」は例を出すときに使うので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0006-4",
+				"stem": "[4]",
+				"choices": [
+					"行った",
+					"行こう",
+					"行け",
+					"行く"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "〜ようにする (make a point of doing) follows the dictionary form of a verb: いっしょに行くようにしたい. The past 行った, the volitional 行こう and the command 行け cannot come before ようにする.",
+					"ja": "「〜ようにする」は、気をつけてそうするという意味で、前に動詞の辞書形が来る。だから「行くようにしたい」が正しい。「行った」「行こう」「行け」は、「ようにする」の前に使わない形である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、りゅうがくせいが書いた作文です。\n\n日本のお正月\n\n今年のお正月は、大学の友だちの山下さんの家ですごしました。\n\n一月一日の朝、家族みんなで「あけましておめでとうございます」とあいさつをしてから、おせち料理を食べました。おせち料理には、一つ一つ意味があるそうです。[1]、えびは「長生きできるように」という意味だと、山下さんのお母さんが教えてくれました。\n\nその後、近くのじんじゃに行きました。人がたくさん[2]、中に入るまで三十分ぐらい待ちました。\n\n夜は、みんなでカルタをしました。ルールはむずかしかったですが、山下さんが[3]せつめいしてくれたので、私も楽しめました。\n\n日本のお正月を自分の目で[4]ことができて、とてもよかったです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0007-1",
+				"stem": "[1]",
+				"choices": [
+					"それで",
+					"ところで",
+					"でも",
+					"たとえば"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Each dish of New Year food has a meaning, and the prawn is given as one example: たとえば. それで would make the prawn's meaning a result, ところで changes the topic, and でも would need a contrast.",
+					"ja": "おせち料理には意味があると言ったあとで、えびの例を出しているので、「たとえば」が入る。「それで」は結果を、「ところで」は話題を変えることを、「でも」は反対のことを表すので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0007-2",
+				"stem": "[2]",
+				"choices": [
+					"いても",
+					"いたら",
+					"いて",
+					"いるのに"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Many people were there, and for that reason they waited about thirty minutes: the て-form いて gives the cause. いても (even if there are) and いるのに (although there are) clash with the waiting, and いたら (if there were) does not fit a past event.",
+					"ja": "人がたくさんいたことが、三十分待った理由なので、て形の「いて」が入る。「いても」「いるのに」では、人が多いことと待ったことが反対の関係になってしまう。「いたら」は「もし〜たら」という条件で、過去にあったことには合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0007-3",
+				"stem": "[3]",
+				"choices": [
+					"わかりにくく",
+					"わかりやすく",
+					"わかりやすい",
+					"わかりそうに"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Thanks to Yamashita's explanation the writer could enjoy the game, so it was easy to understand; before the verb 説明する the adverb form わかりやすく is needed. わかりにくく contradicts the result, わかりやすい cannot come straight before a verb, and わかりそうに (looking as if it would be understood) makes no sense.",
+					"ja": "説明してくれたので楽しめたのだから、説明はわかりやすかったはずである。動詞の前なので「わかりやすく」の形になる。「わかりにくく」では楽しめた理由にならない。「わかりやすい」は動詞の前には使えず、「わかりそうに」は意味が通らない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0007-4",
+				"stem": "[4]",
+				"choices": [
+					"見た",
+					"見て",
+					"見る",
+					"見よう"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "〜ことができる follows the dictionary form: 見ることができて. The past 見た, the て-form 見て and the volitional 見よう cannot come before ことができる.",
+					"ja": "「〜ことができる」の前には動詞の辞書形が来るので、「見ることができて」が正しい。「見た」「見て」「見よう」は「ことができる」の前に使わない形である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、中学生が書いた作文です。\n\n母のたんじょう日\n\n先週の日曜日は、母のたんじょう日でした。毎年、店でプレゼントを買います。[1]、今年は自分で何か作ってみたいと思いました。\n\nいろいろ考えて、ケーキにしました。でも、私は今までケーキを作ったことがありません。それで、料理が上手なおばに作り方を聞いて、前の日に一度[2]。一かい目は、あまりふくらまなくて、かたいケーキになってしまいました。\n\n日曜日の朝、母が出かけている間に、弟と二かい目を作りました。今度は、[3]上手にできました。\n\n夕方、ケーキを見せると、母は「わあ、二人で作ったの」と言って、とてもよろこびました。少しかたちは[4]、母は「お店のケーキみたいにおいしい」と言ってくれました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-text-grammar-0008-1",
+				"stem": "[1]",
+				"choices": [
+					"だから",
+					"それに",
+					"たとえば",
+					"でも"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Every year they buy a present in a shop, but this year the writer wanted to make something: でも marks the contrast with the usual habit. だから would make buying the reason for making, それに would add a similar point, and たとえば would give an example.",
+					"ja": "毎年は店でプレゼントを買うが、今年は自分で作りたいと思ったので、反対のことを続ける「でも」が入る。「だから」は理由、「それに」は同じようなことを加えるとき、「たとえば」は例を出すときに使うので合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0008-2",
+				"stem": "[2]",
+				"choices": [
+					"作ってみました",
+					"作ってあげました",
+					"作られました",
+					"作らせました"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Having never made a cake, the writer tried making one the day before as a test: 〜てみる (try doing). 作ってあげました names no one receiving the cake on that day, 作られました is passive and does not fit the writer as subject, and 作らせました (made someone else make it) contradicts the story.",
+					"ja": "ケーキを作ったことがないので、前の日にためしに作ったという意味の「作ってみました」が入る。「作ってあげました」ではだれのために作ったのかが合わない。「作られました」は受け身、「作らせました」は人に作らせる形なので、自分で作った話に合わない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0008-3",
+				"stem": "[3]",
+				"choices": [
+					"ぜんぜん",
+					"あまり",
+					"けっして",
+					"ずいぶん"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The second cake came out much better than the first: ずいぶん (much, considerably) goes with a positive statement. ぜんぜん, あまり and けっして are all used with a negative verb, and 上手にできました is positive.",
+					"ja": "二回目は一回目よりかなり上手にできたので、「ずいぶん」が入る。「ぜんぜん」「あまり」「けっして」は、後ろに「〜ない」のような否定の言い方が来る言葉なので、「上手にできました」には使えない。"
+				}
+			},
+			{
+				"id": "n4-text-grammar-0008-4",
+				"stem": "[4]",
+				"choices": [
+					"悪かったですが",
+					"悪かったので",
+					"悪かったら",
+					"悪ければ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The cake looked a bit odd, but the mother still said it was delicious: 〜ですが links two facts that go against each other. 悪かったので would make the bad shape the reason for the praise, and 悪かったら and 悪ければ are conditions, which do not fit something that already happened.",
+					"ja": "形は少し悪かったが、母は「おいしい」と言ってくれたので、反対のことを続ける「悪かったですが」が入る。「悪かったので」では形が悪いことがほめた理由になってしまう。「悪かったら」「悪ければ」は条件を表すので、もう起きたことには合わない。"
+				}
+			}
+		]
+	}
+]

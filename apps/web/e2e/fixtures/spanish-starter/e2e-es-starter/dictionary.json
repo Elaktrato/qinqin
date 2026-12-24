@@ -1,0 +1,6 @@
+{
+  "entries": [
+    {"written": "agua", "key": "agua|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "ipa", "value": "/ˈaɡwa/"}], "glosses": ["water"], "attrs": {"grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"aguas\"]}"}},
+    {"written": "gafas", "key": "gafas|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "ipa", "value": "/ˈɡafas/"}], "glosses": ["glasses, spectacles"], "attrs": {"grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"number\":\"plural-only\"}"}}
+  ]
+}

@@ -123,7 +123,7 @@ func (r *filedRun) attribution(p *filedPack) ([]byte, error) {
 		skipSum = sha256Hex(b)
 	}
 	d := map[string]any{
-		"Name": p.rules.Name, "Translation": languageName[p.rules.gloss()], "Words": strings.Join(r.words.packs, " and "),
+		"Name": p.rules.Name, "Translation": languageName[p.rules.gloss()], "ATranslation": withArticle(languageName[p.rules.gloss()]), "Words": strings.Join(r.words.packs, " and "),
 		"Forms": strings.Join(r.forms.packs, " and "), "ExportDate": r.cfg.ExportDate, "Statement": r.cfg.licenceStatement,
 		"RulesSum": r.cfg.Rules.sum, "MaxRunes": r.cfg.lang.section(r.cfg.Rules).MaxRunes, "MaxPerWord": r.cfg.Rules.MaxPerWord,
 		"SkipSum": skipSum, "SkipLines": len(r.skips), "Sentences": len(p.bundled), "Groups": len(p.groups),

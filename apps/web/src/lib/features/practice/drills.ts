@@ -13,6 +13,9 @@ import { classifiersDrill } from './classifiers/classifiersDrill';
 import { gendersDrill } from './genders/gendersDrill';
 import { pluralsDrill } from './plurals/pluralsDrill';
 import { verbFormsDrill } from './verbForms/verbFormsDrill';
+import { particlesDrill } from './particles/particlesDrill';
+import { politeFormsDrill } from './politeForms/politeFormsDrill';
+import { numberReadingsDrill } from './numberReadings/numberReadingsDrill';
 import { devDrillIds } from './applies';
 import { hearPitchDrill } from './hearPitch/hearPitchDrill';
 import { hearTonesDrill } from './hearTones/hearTonesDrill';
@@ -43,7 +46,10 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	pluralsDrill, // a Portuguese or Spanish noun's plural (#746, #207)
 	verbFormsDrill, // a Portuguese or Spanish verb's form for a person and tense (#746, #207)
 	affixesDrill, // a Malay verb's prefix (meN-, di-, ber-) in a sentence
-	classifiersDrill // a Malay noun's counting word (orang, ekor, buah …)
+	classifiersDrill, // a Malay noun's counting word (orang, ekor, buah …)
+	particlesDrill, // a Korean noun's subject, topic or object particle in a short frame (#209)
+	politeFormsDrill, // a Korean verb's polite present or past (#209)
+	numberReadingsDrill // a Korean number with its counter, native or Sino-Korean (#209)
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

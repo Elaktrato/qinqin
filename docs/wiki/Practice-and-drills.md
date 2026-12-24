@@ -332,10 +332,37 @@ The sentences, the counting words and the nouns they count are in
 sentences, and 157 everyday nouns. They were written for qinqin and reviewed by AI agents acting as teachers of
 Malaysian Malay (`REVIEW-ms.md`), not yet by a person. Only the words that file lists are asked.
 
+## Korean drills
+
+Three drills for a Korean workspace. They do not need your cards: their sentences, verbs and numbers are a list written
+for qinqin, so they are there from the first day. Each question is an item with its own schedule; a right answer is
+Good, a wrong one Again, and missed items go into the [mistake notebook](Mistake-notebook).
+
+- **Particles** shows a short sentence with a noun and a blank (누가 왔어요? — 친구___ 왔어요.) and four choices, each
+  the noun with a particle: the right one, the same particle's other form (친구이: the noun's last sound decides
+  between 이 and 가, 은 and 는, 을 and 를) and the two other particles in the form that fits the noun (친구는, 친구를: the
+  sentence decides). The sentences make one function clear: the answer to a question asking who or what does something
+  (이/가), the answer to a question asking what or whom someone eats, buys or meets (을/를), and a contrast after
+  "X는 …. 그런데" (은/는). Where a sentence also allows 은/는 as a contrast (오늘은 시간은 없어요), 에 is offered in
+  its place.
+- **Polite forms** shows a verb or adjective in its dictionary form (듣다) and asks its polite present (들어요) or
+  polite past (들었어요) among up to four forms: the right one, the mistakes its class invites (듣어요 for an irregular
+  verb conjugated as a regular one, 이워요 for a regular verb treated as irregular, 먹아요 with the other vowel, 되요 and
+  됬어요, 가아요 left uncontracted) and the other tense. Regular verbs, 하다 verbs and the ㅂ, ㄷ, ㅅ, 르, ㅎ and 으
+  irregulars; ㄹ verbs are regular in these forms (살아요).
+- **Korean numbers** shows a number in digits with its counter (사과 3개, 사무실은 3층, 6월) and asks how it is read:
+  native Korean before 개, 명, 살, 시, 마리, 잔, 권 and 시간 (세 개, with 한, 두, 세, 네 and 스무 before a counter, not
+  하나, 둘, 셋, 넷, 스물), Sino-Korean before 분, 원, 층, 월, 일 and 개월 (삼 층; June and October are 유월 and 시월).
+  From 20 up a count of things or people does not offer the Sino-Korean reading as wrong (이십 명 is heard too), and
+  개월 is asked from 6 months up (세 개월 is heard too).
+
+The sentences, verbs with their classes and forms, and counters are in
+`apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY 4.0), reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW-ko.md`).
+
 ## Practice exams (Japanese and Chinese)
 
 **Practice → Practice exams** offers an exam in the style of the JLPT or the HSK when the server has an exam pack for
-the workspace's language (bundled: JLPT N1, N2 and N3, `ja-exam-n1` to `ja-exam-n3`; HSK 3 and 4, `zh-exam-hsk3` and `zh-exam-hsk4`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3),
+the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`; HSK 1 to 4, `zh-exam-hsk1` to `zh-exam-hsk4`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -359,7 +386,8 @@ For Chinese, the exams follow the new HSK (in force from July 2026, the levels o
 **full exam** has reading (matching replies, words for the gaps, short and mid-length texts, three choices each) and
 writing (the character for the pinyin in brackets, typed), 40 minutes at HSK 3. HSK 4 is reading only (its writing
 is free writing): words for the gaps, short and mid-length texts with four choices, and sentences to put into the
-numbered gaps of a text, 30 minutes. In the matching parts the options stand beside the questions and each is used
+numbered gaps of a text, 30 minutes. HSK 1 (15 minutes) and HSK 2 (25 minutes, with characters from pinyin) print
+the pinyin over every word, as the papers do. In the matching parts the options stand beside the questions and each is used
 once at most. There is no listening and no free writing. The pack is
 written in simplified characters; a workspace that reads traditional sees each exam converted, and a typed character
 counts in either script. The **report** scores each section taken out of 100 and estimates a pass at 60% of their

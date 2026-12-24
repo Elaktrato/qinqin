@@ -13,11 +13,12 @@
 
 import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
+import { startsWithStressedA } from '#lib/features/practice/grammarData/romance.ts';
 import { soundsAsWritten } from '#lib/languages/profiles.ts';
 import type { HintKind, HintMode } from '#lib/features/flashcards/face/hints.ts';
 import type { ReviewEvent, ReviewGrade } from '#lib/studycore/types.ts';
 
-export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko' | 'lt';
+export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko' | 'es' | 'lt';
 
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). */
 export const STARTER_SETTINGS_KEY = 'starter';
@@ -39,6 +40,8 @@ export const STARTER_THRESHOLDS: Readonly<Record<StarterProfile, readonly number
 	// Korean (#209): Hangul is the only script, so as Russian the picture to let go of; the word is shown with its
 	// standard pronunciation in brackets where the sound differs from the spelling (학교 [학꾜]).
 	ko: [0, 2, 4],
+	// Spanish (#207): as Portuguese, the picture to let go of; the word is learnt with its article (el gato, el agua).
+	es: [0, 2, 4],
 	// Lithuanian (#206): as Russian, the picture to let go of; the word with its accent marks (lt-words' stress reading).
 	lt: [0, 2, 4]
 };
@@ -52,6 +55,7 @@ export function starterProfile(language: string | undefined): StarterProfile | n
 		base === 'pt' ||
 		base === 'ms' ||
 		base === 'ko' ||
+		base === 'es' ||
 		base === 'lt'
 		? base
 		: null;
@@ -143,8 +147,8 @@ export interface StageSpec {
 	/** The picture: always on the front, a hint behind the Hint control, or as the normal card has it (settings). */
 	picture: 'shown' | 'hint' | 'normal';
 	/**
-	 * The large text: romanisation (Japanese romaji), the reading (kana, pinyin, Russian stress, a Portuguese noun with
-	 * its article) or the written word.
+	 * The large text: romanisation (Japanese romaji), the reading (kana, pinyin, Russian stress, a Portuguese or Spanish
+	 * noun with its article) or the written word.
 	 */
 	main: 'romanisation' | 'reading' | 'written';
 	/** The small text beside or above the main one. */
@@ -227,7 +231,8 @@ const RU_STAGES: readonly StageSpec[] = [
 
 // Portuguese (#748): the "reading" is the word with its definite article (o gato, a casa, os óculos), from the entry's
 // grammar; IPA is never on a front (Portuguese plan P8.5). The stages are Russian's, and Malay's (#210), whose
-// "reading" is the written word, and Lithuanian's (#206), whose reading is the word with its accent marks.
+// "reading" is the written word, Spanish's (#207), whose reading is the noun with its article (el gato, el agua),
+// and Lithuanian's (#206), whose reading is the word with its accent marks.
 // Korean (#209): the written word, with its standard pronunciation (`pron`) in brackets below it where the sound
 // differs from the spelling (학교 [학꾜]; 나무 alone); no romanisation (plan ruling 8.4). The thresholds are Russian's.
 const KO_STAGES: readonly StageSpec[] = [
@@ -255,6 +260,7 @@ const STAGES: Readonly<Record<StarterProfile, readonly StageSpec[]>> = {
 	pt: RU_STAGES,
 	ms: RU_STAGES,
 	ko: KO_STAGES,
+	es: RU_STAGES,
 	lt: RU_STAGES
 };
 
@@ -287,7 +293,7 @@ export interface StarterEntryLike {
 	language: string;
 	written: string;
 	readings: readonly { type: string; value: string }[];
-	/** The entry's attrs: a Portuguese noun's `grammar` gives its article. */
+	/** The entry's attrs: a Portuguese or Spanish noun's `grammar` gives its article. */
 	attrs?: Readonly<Record<string, string>>;
 }
 
@@ -313,19 +319,29 @@ function readingOf(entry: StarterEntryLike, type: string): Slot | null {
 type Shows = (type: string) => boolean;
 const SHOW_ALL: Shows = () => true;
 
-const PT_ARTICLES = { m: 'o', f: 'a' } as const;
+const ARTICLES = {
+	pt: { m: 'o', f: 'a', mp: 'os', fp: 'as' },
+	es: { m: 'el', f: 'la', mp: 'los', fp: 'las' }
+} as const;
 
 /**
- * withArticle: a Portuguese noun with its definite article, from its `grammar` attr (pt-words): o for a masculine,
- * a for a feminine noun, os and as for a plural-only one (os óculos, as calças). A noun of common gender (o/a
- * estudante), a noun whose gender changes with its meaning (no gender in the data) and every other word stay bare.
+ * withArticle: a Portuguese or Spanish noun with its definite article, from its `grammar` attr (pt-words, es-words).
+ * Portuguese: o for a masculine, a for a feminine noun, os and as for a plural-only one (os óculos, as calças).
+ * Spanish: el, la, los, las (las gafas); a feminine noun that begins with a stressed a takes el in the singular (el
+ * agua, el águila: its IPA begins with ˈa, the h silent), never before an unstressed one (la abuela). A noun of common
+ * gender (o/a estudante, el/la médico), a noun whose gender changes with its meaning (no gender in the data) and every
+ * other word stay bare.
  */
 export function withArticle(entry: StarterEntryLike): string {
 	const grammar = wordGrammarOf(entry.attrs);
 	if (grammar === null || grammar.pos !== 'noun' || (grammar.gender !== 'm' && grammar.gender !== 'f')) {
 		return entry.written;
 	}
-	const article = PT_ARTICLES[grammar.gender] + (grammar.number === 'plural-only' ? 's' : '');
+	const es = entry.language.trim().toLowerCase().split('-')[0] === 'es';
+	const forms = es ? ARTICLES.es : ARTICLES.pt;
+	const plural = grammar.number === 'plural-only';
+	let article: string = forms[plural ? (grammar.gender === 'm' ? 'mp' : 'fp') : grammar.gender];
+	if (es && !plural && grammar.gender === 'f' && startsWithStressedA(entry)) article = forms.m;
 	return `${article} ${entry.written}`;
 }
 
@@ -346,8 +362,8 @@ function slotFor(
 	// Russian: the stressed word, written with U+0301 (ru-words' `stress` reading); Lithuanian: the word with its accent
 	// marks (lt-words' `stress` reading: vaĩkas, rankà).
 	if (profile === 'ru' || profile === 'lt') return readingOf(entry, 'stress') ?? written;
-	// Portuguese: a noun with its definite article; any other word as it is written.
-	if (profile === 'pt') return { text: withArticle(entry), lang: written.lang };
+	// Portuguese and Spanish: a noun with its definite article; any other word as it is written.
+	if (profile === 'pt' || profile === 'es') return { text: withArticle(entry), lang: written.lang };
 	// Malay: the word as it is written (no readings, no articles).
 	if (profile === 'ms') return written;
 	// Korean: the standard pronunciation in brackets ([학꾜]); one that sounds as written is no reading to show.
@@ -415,7 +431,14 @@ export function stageNote(
 		if (!shows('romaji') && (note === 'kana' || note === 'katakana' || note === 'noRomaji')) return null;
 		return note;
 	}
-	if (profile === 'ru' || profile === 'pt' || profile === 'ms' || profile === 'ko' || profile === 'lt')
+	if (
+		profile === 'ru' ||
+		profile === 'pt' ||
+		profile === 'ms' ||
+		profile === 'ko' ||
+		profile === 'es' ||
+		profile === 'lt'
+	)
 		return (['pictureHint', 'normal'] as const)[s - 2] ?? null;
 	note = (['hanzi', 'pictureHint', 'noPinyin', 'normal'] as const)[s - 2] ?? null;
 	// Hidden pinyin (#284): no pinyin was shown to take away; with no reading standing in the characters came first.

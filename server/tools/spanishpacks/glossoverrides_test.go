@@ -67,3 +67,32 @@ func TestGlossOverrideAddRemove(t *testing.T) {
 		t.Errorf("report:\n%s", report)
 	}
 }
+
+// TestCommittedFirstMeanings: the review's added first meanings (REVIEW.md "Follow-ups round 1"): me's object and
+// reflexive senses, and the German meanings the fill could not give (en, muy, olvidar, quién) or that A1-A2 words
+// lacked.
+func TestCommittedFirstMeanings(t *testing.T) {
+	ovs, err := packkit.ReadGlossOverrides("gloss-overrides.tsv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	first := map[string]string{}
+	for _, o := range ovs {
+		if k := o.Lang + " " + o.Key; o.Gloss == packkit.GlossAddFirst && first[k] == "" {
+			first[k] = o.Repl // several "+" lines of a word: the first comes first
+		}
+	}
+	for k, want := range map[string]string{
+		"en me|pronoun":     "me (direct/indirect object), myself",
+		"de me|pronoun":     "mich, mir",
+		"de lo|pronoun":     "ihn, es; (höflich) Sie",
+		"de en|preposition": "in, an, auf",
+		"de muy|adverb":     "sehr",
+		"de olvidar|verb":   "vergessen",
+		"de quién|pronoun":  "wer?, wen?, wem?",
+	} {
+		if first[k] != want {
+			t.Errorf("%s: first meaning %q, want %q", k, first[k], want)
+		}
+	}
+}

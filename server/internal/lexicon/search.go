@@ -1,11 +1,13 @@
 package lexicon
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -92,11 +94,11 @@ const rankOrder = ` ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id`
 // accepts romaji or kana; the bopomofo tier matches the lowercased query
 // as typed, since bopomofo plain forms are the reading itself. In a
 // language with a live form index, a query written as an entry that only
-// points at another word (VariantOnly) and as an inflected form of a word
-// finds that word first (lemmasFirst, #835).
+// points at another word (VariantOnly) and as an inflected form of a word,
+// or written as no entry at all, finds that word first (lemmasFirst, #835).
 func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 	hits, err := s.search(ctx, q)
-	if err != nil || len(hits) == 0 {
+	if err != nil {
 		return hits, err
 	}
 	return s.lemmasFirst(ctx, q, hits)
@@ -252,6 +254,7 @@ func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
 	type match struct {
 		plain bool
 		rude  string
+		fit   int
 	}
 	var ids []int64
 	seen := map[int64]*match{}
@@ -273,7 +276,7 @@ func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
 		}
 		m := seen[id]
 		if m == nil {
-			m = &match{}
+			m = &match{fit: fitPartial}
 			seen[id] = m
 			ids = append(ids, id)
 		}
@@ -285,6 +288,7 @@ func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
 				m.rude = stronger(m.rude, r)
 			} else {
 				m.plain = true
+				m.fit = min(m.fit, glossFit(g, want))
 			}
 		}
 		return nil
@@ -303,8 +307,40 @@ func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
 			rude = append(rude, meaningHit{id: id, mark: m.rude})
 		}
 	}
+	// A whole meaning before a labelled one before a mere substring (hola,
+	// "hello, hi, hey", before ese, "(Mexico, informal) hello", before sí,
+	// "hello? (used when answering a phone call)"); rank order within each.
+	slices.SortStableFunc(out, func(a, b meaningHit) int { return cmp.Compare(seen[a.id].fit, seen[b.id].fit) })
 	return append(out, rude...), nil
 }
+
+// How well a gloss fits the text searched for (glossFit), best first.
+const (
+	fitWhole    = iota // one of the gloss's comma- or semicolon-separated meanings is the text
+	fitLabelled        // so after a leading label in brackets ("(Mexico, informal) hello")
+	fitPartial         // the gloss holds the text some other way
+)
+
+// glossFit is how well gloss g fits text: whether one of its meanings, the
+// parts between commas and semicolons, is text (ASCII letters compared
+// without case, as GlossHolds), with or without a leading label.
+func glossFit(g, text string) int {
+	want := asciiLower(strings.TrimSpace(text))
+	g = asciiLower(strings.TrimSpace(g))
+	fit := fitWhole
+	if m := leadingLabel.FindStringIndex(g); m != nil {
+		g, fit = g[m[1]:], fitLabelled
+	}
+	for part := range strings.FieldsFuncSeq(g, func(r rune) bool { return r == ',' || r == ';' }) {
+		if strings.TrimSpace(part) == want {
+			return fit
+		}
+	}
+	return fitPartial
+}
+
+// leadingLabel is a gloss's leading label in brackets.
+var leadingLabel = regexp.MustCompile(`^\([^()]*\)`)
 
 // GlossHolds reports whether gloss g holds text as the gloss tier matches
 // it: anywhere, ASCII letters compared without case as SQLite's LIKE does.

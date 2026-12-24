@@ -12,7 +12,8 @@ Pinyin finds a word with or without tones: `women`, `wǒmen`, `wo3men5` and `wo3
 is a dictionary entry that only points at another word ("(Brazil) nonstandard form of acabado") and also an inflected
 form of a word, the word comes first, in the search and in the Reader's lookup: `acabo`
 finds acabar (I finish) before that entry. An entry with a meaning of its own keeps its place (`como` finds "how"
-before comer). A search on the device while offline has no form index and keeps the order it had.
+before comer). A form that is no entry at all finds its word first too: `comí` finds comer before cómic and comida,
+and `hablábamos` finds hablar. A search on the device while offline has no form index and keeps the order it had.
 
 **An inflected form** finds the word it is a form of, as the Reader's lookup reads it, in every language whose lookup
 takes endings off (a lemmatizer table or a form index): Spanish `comí` finds comer, Lithuanian `valgiau` valgyti,
@@ -88,7 +89,10 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   "salopp", "derb"; a JMdict slang sense is marked "slang") and are never folded, and a qualified label ("sometimes
   derogatory", "pejorative, diminutive") does not fold a meaning (docs/contracts/senses, #789).
 - **Searching by a meaning** (English or German, for example) lists the words found only by a rude meaning after all
-  the others, each with a "vulgar", "derogatory" or "slur" tag before the meaning it was found by (#789).
+  the others, each with a "vulgar", "derogatory" or "slur" tag before the meaning it was found by (#789). Among the
+  others, a word with the meaning on its own ("hello, hi, hey") comes before one with it behind a label ("(Mexico,
+  informal) hello"), and both before a meaning that only holds the word ("hello? (used when answering a phone
+  call)"): searching `hello` in Spanish finds hola first, on the device too.
 - **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
   which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
   The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show n more

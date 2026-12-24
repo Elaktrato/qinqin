@@ -1,0 +1,354 @@
+[
+	{
+		"id": "n5-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "先週の土よう日に、友だちのケンさんと山へ行きたかったです。でも、あさから雨がたくさんふりました。だから、山へは行きませんでした。\n\nわたしたちは、ケンさんのうちで、いっしょにひるごはんをつくりました。ケンさんはカレーをつくって、わたしはサラダをつくりました。ごはんのあと、二人でえいがを見ました。古いアメリカのえいがでしたが、とてもおもしろかったです。\n\n日よう日は、いい天気でしたから、ケンさんと山へ行きました。山の上はすずしくて、とても気もちがよかったです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0001-1",
+				"stem": "土よう日に、どうして山へ行きませんでしたか。",
+				"choices": [
+					"あさから雨がたくさんふったから",
+					"ケンさんがいそがしかったから",
+					"えいがを見たかったから",
+					"山の上がさむかったから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The text says it rained a lot from the morning, so they did not go to the mountain. Ken was not busy, since they spent the day together; the film came later, as something to do instead; and the mountain top was pleasantly cool on Sunday, not a reason on Saturday.",
+					"ja": "「あさから雨がたくさんふりました。だから、山へは行きませんでした」とあります。ケンさんとはいっしょにひるごはんをつくったので、いそがしくはありません。えいがは山へ行かなかったので見たものです。山の上がすずしかったのは日よう日の話です。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0001-2",
+				"stem": "この人について、ただしいものはどれですか。",
+				"choices": [
+					"土よう日に、山でえいがを見ました。",
+					"古いえいがは、おもしろくありませんでした。",
+					"日よう日も、雨がふりました。",
+					"日よう日に、二人で山へ行きました。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "On Sunday the weather was good and the two went to the mountain. The film was watched at Ken's home on Saturday, the old film was very interesting, and Sunday was fine weather, not rainy.",
+					"ja": "日よう日はいい天気で、ケンさんと山へ行きました。えいがは土よう日にケンさんのうちで見ました。古いえいがはとてもおもしろかったです。日よう日は雨ではありませんでした。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "田中さんのおとうさん、おかあさん\n\nおげんきですか。わたしは先週、国へかえりました。日本では、いろいろありがとうございました。\n\nおかあさんのりょうりは、とてもおいしかったです。いちばんすきなりょうりは、てんぷらでした。きのう、母といっしょにてんぷらをつくりました。でも、おかあさんのてんぷらのほうがおいしかったです。おとうさんと川で魚をとったことも、とてもたのしかったです。\n\nらいねんのなつ、また日本へ行きたいです。そのときは、わたしが国のりょうりをつくります。\n\nリサ"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0002-1",
+				"stem": "リサさんは、きのう何をしましたか。",
+				"choices": [
+					"田中さんのおかあさんと、てんぷらをつくりました。",
+					"田中さんのおとうさんと、川へ行きました。",
+					"母と、てんぷらをつくりました。",
+					"日本の田中さんに、電話をしました。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Yesterday Lisa made tempura with her own mother, back home. Cooking with Mrs Tanaka and fishing with Mr Tanaka happened earlier, in Japan, and no phone call is mentioned.",
+					"ja": "リサさんは、きのう国で母といっしょにてんぷらをつくりました。田中さんのおかあさんのりょうりや、おとうさんと川へ行った話は、日本にいたときのことです。電話の話はありません。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0002-2",
+				"stem": "この手がみについて、ただしいものはどれですか。",
+				"choices": [
+					"リサさんのてんぷらのほうが、おいしかったです。",
+					"リサさんは、らいねん、また日本へ行きたいです。",
+					"リサさんは、今、日本にいます。",
+					"田中さんのおかあさんが、リサさんの国へ来ます。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Lisa writes that she wants to go to Japan again next summer. She says Mrs Tanaka's tempura was better than hers, she is back in her own country now, and it is Lisa who plans to visit Japan, not Mrs Tanaka who plans to visit her.",
+					"ja": "リサさんは「らいねんのなつ、また日本へ行きたいです」と書いています。てんぷらは田中さんのおかあさんのほうがおいしかったです。リサさんはもう国へかえりました。日本へ行くのはリサさんで、田中さんのおかあさんが来るのではありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "わたしは、駅の前のパンやでアルバイトをしています。水よう日は学校のあとで、ごご五時から八時まではたらきます。土よう日は、あさ七時から十二時までです。\n\n土よう日のあさは、パンをかいに来る人がとても多いですから、いそがしいです。でも、店の人はみんなやさしいです。わたしの日本語がまちがっているときは、ゆっくりおしえます。\n\nアルバイトの日には、店のパンを一つもらうことができます。わたしは、あまいメロンパンがいちばんすきです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0003-1",
+				"stem": "この人は、一週間に何時間はたらきますか。",
+				"choices": [
+					"八時間",
+					"五時間",
+					"九時間",
+					"十二時間"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Wednesday is 5 to 8 p.m., three hours, and Saturday is 7 a.m. to noon, five hours: 3 + 5 = 8 hours. Five hours is Saturday alone, nine hours counts Wednesday as four hours, and twelve hours mistakes the end time on Saturday for the number of hours.",
+					"ja": "水よう日は五時から八時までの三時間、土よう日は七時から十二時までの五時間で、三時間と五時間で八時間です。五時間は土よう日だけの時間です。九時間は水よう日を四時間にしています。十二時間は土よう日におわる時間です。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0003-2",
+				"stem": "土よう日のあさがいそがしいのは、どうしてですか。",
+				"choices": [
+					"店の人が少ないから",
+					"この人の日本語が上手じゃないから",
+					"メロンパンをたくさんつくるから",
+					"パンをかいに来る人が多いから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Saturday mornings are busy because many people come to buy bread. The number of staff is not mentioned, the writer's Japanese mistakes are about how kind the staff are, and melon bread is just the writer's favourite.",
+					"ja": "「パンをかいに来る人がとても多いですから、いそがしいです」とあります。店の人のかずの話はありません。日本語の話は店の人がやさしいということで、いそがしいりゆうではありません。メロンパンはこの人のすきなパンです。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "四月六日に、クラスのみんなで花を見に行きました。わたしたちは十時に学校の前で会って、あるいてこうえんへ行きました。こうえんまでは、二十分ぐらいでした。\n\nこうえんには、白い花やピンクの花がたくさんありました。人もとても多かったです。わたしたちは、大きい木の下で、おべんとうを食べました。わたしはおにぎりを、リンさんはおかしをもってきました。\n\nごご二時ごろ、少しさむくなりましたから、みんなでかえりました。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0004-1",
+				"stem": "みんなは、何時ごろこうえんにつきましたか。",
+				"choices": [
+					"十時ごろ",
+					"九時四十分ごろ",
+					"十時二十分ごろ",
+					"二時ごろ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They met at ten in front of the school and walked about twenty minutes to the park, so they arrived around 10:20. Ten was the time they met, 9:40 takes the twenty minutes away instead of adding them, and two o'clock was when they went home.",
+					"ja": "十時に学校の前で会って、こうえんまで二十分ぐらいあるいたので、ついたのは十時二十分ごろです。十時は会った時間、九時四十分は二十分を足さないで、ひいた時間です。二時ごろはかえった時間です。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0004-2",
+				"stem": "みんなは、どうして二時ごろかえりましたか。",
+				"choices": [
+					"少しさむくなったから",
+					"おべんとうがなくなったから",
+					"人がとても多かったから",
+					"雨がふってきたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Around two it got a little cold, so they went home. Running out of food is not mentioned, the crowds are only part of the description of the park, and there is no rain in the text.",
+					"ja": "「少しさむくなりましたから、みんなでかえりました」とあります。おべんとうがなくなった話はありません。人が多かったことは、こうえんのようすで、かえったりゆうではありません。雨の話もありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "きのう、電車の中にかさをわすれました。父にもらった、あおいかさです。電車をおりたとき、手にかさがありませんでした。\n\nわたしは駅の人に、「八時十分の電車に、かさをわすれました」と言いました。駅の人は、「ほかの駅に電話をします。少しまってください」と言いました。十分ぐらいあとで、駅の人は「ありましたよ。今、三つ先の駅にあります」と言いました。\n\nわたしはつぎの電車にのって、その駅へ行きました。かさがあって、とてもうれしかったです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0005-1",
+				"stem": "わすれたかさは、どんなかさですか。",
+				"choices": [
+					"母にもらった、あおいかさ",
+					"父にもらった、あおいかさ",
+					"父にもらった、くろいかさ",
+					"じぶんでかった、あおいかさ"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer says it is a blue umbrella they got from their father. It was from the father, not the mother, it is blue, not black, and it was a gift, not something the writer bought.",
+					"ja": "「父にもらった、あおいかさです」とあります。もらったのは母からではなく父からで、いろはくろではなくあおです。じぶんでかったかさではありません。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0005-2",
+				"stem": "かさがあるとわかってから、この人は何をしましたか。",
+				"choices": [
+					"駅の人が、かさをもってきました。",
+					"父といっしょに、その駅へ行きました。",
+					"新しいかさをかいました。",
+					"つぎの電車で、三つ先の駅へ行きました。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "After hearing the umbrella was three stations ahead, the writer took the next train there. The station staff only phoned, the writer went alone, and the writer got the old umbrella back, so did not buy a new one.",
+					"ja": "かさが三つ先の駅にあるとわかって、この人はつぎの電車でその駅へ行きました。駅の人は電話をしただけで、もってきてはいません。父の話は、かさをもらったことだけです。かさが見つかったので、新しいかさはかっていません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "先月から、新しいアパートにすんでいます。前のアパートは駅からあるいて三十分でしたが、今のアパートは五分です。だから、あさはもっとゆっくりねることができます。\n\nへやは、前のへやより少しせまいです。でも、まどが大きくて、あかるいです。となりには、小さい子どもが二人いるかぞくがすんでいます。子どもたちは、いつもげんきに「こんにちは」と言います。\n\nでも、一つだけよくないことがあります。ちかくにスーパーがありません。いちばんちかいスーパーまで、じてんしゃで十五分かかります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0006-1",
+				"stem": "新しいアパートについて、ただしいものはどれですか。",
+				"choices": [
+					"前のへやより、ひろいです。",
+					"まどが小さくて、くらいです。",
+					"前のアパートより、駅にちかいです。",
+					"ちかくに、スーパーがあります。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The new flat is five minutes from the station, against thirty for the old one, so it is closer. The room is a little smaller than before, the windows are big and the room is bright, and there is no supermarket nearby.",
+					"ja": "前のアパートは駅から三十分、今のアパートは五分なので、駅にちかいです。へやは前より少しせまいです。まどは大きくて、あかるいです。ちかくにスーパーはありません。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0006-2",
+				"stem": "新しいアパートの、よくないことは何ですか。",
+				"choices": [
+					"へやがくらいこと",
+					"ちかくにスーパーがないこと",
+					"となりの子どもがうるさいこと",
+					"駅までとおいこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The one problem is that there is no supermarket nearby: the closest is fifteen minutes by bicycle. The room is bright, the children next door only greet the writer cheerfully, and the station is now five minutes away.",
+					"ja": "「一つだけよくないことがあります。ちかくにスーパーがありません」とあります。へやはあかるいです。となりの子どもは、げんきにあいさつをするだけです。駅は五分で、とおくありません。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "来週は、母のたんじょう日です。母は国にいますから、プレゼントはゆうびんきょくから出します。\n\nきのう、友だちのアリさんと、デパートへプレゼントをかいに行きました。はじめは、かばんをかいたかったです。でも、かばんは一万二千円でした。わたしのお金は八千円だけでしたから、かいませんでした。\n\nアリさんは「おかあさんは、何がすきですか」と聞きました。母はおちゃがすきです。だから、わたしは日本のおちゃと、きれいなカップをかいました。ぜんぶで六千五百円でした。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0007-1",
+				"stem": "この人は、どうしてかばんをかいませんでしたか。",
+				"choices": [
+					"母は、かばんがすきじゃないから",
+					"アリさんが、だめだと言ったから",
+					"かばんが、もっているお金より高かったから",
+					"デパートに、かばんがなかったから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The bag cost 12,000 yen but the writer had only 8,000, so it was too expensive. Nothing says mother dislikes bags, Ali only asked what mother likes, and the bag was in the shop, since the writer saw its price.",
+					"ja": "かばんは一万二千円で、この人のお金は八千円だけだったので、かいませんでした。母がかばんをすきじゃないという話はありません。アリさんは母のすきなものを聞いただけです。かばんはデパートにありました。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0007-2",
+				"stem": "プレゼントをかったあと、この人のお金はいくらになりましたか。",
+				"choices": [
+					"千五百円",
+					"二千五百円",
+					"六千五百円",
+					"五百円"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer had 8,000 yen and spent 6,500 yen, so 8,000 − 6,500 = 1,500 yen is left. 6,500 yen is what was spent, 2,500 yen is a subtraction error, and 500 yen is only the hundreds.",
+					"ja": "この人のお金は八千円で、六千五百円つかったので、のこりは千五百円です。六千五百円は、プレゼントのねだんです。二千五百円と五百円は、ひきざんがまちがっています。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n5-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "わたしのうちには、白いいぬがいます。名前はハナです。わたしは毎日、あさとよるの二かい、ハナとさんぽをします。あさは六時半から三十分ぐらい、よるは八時から十五分ぐらいです。\n\nあさのさんぽでは、いつも川のそばの道をあるきます。川の上の空がとてもきれいです。\n\n先週の月よう日は、あさから雨でしたから、あさのさんぽは休みました。よるは雨がやみましたから、いつもよりながく、三十分さんぽしました。わたしもハナも、とてもたのしかったです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n5-medium-text-0008-1",
+				"stem": "いつもは、一日に何分ぐらいさんぽをしますか。",
+				"choices": [
+					"三十分ぐらい",
+					"四十五分ぐらい",
+					"十五分ぐらい",
+					"一時間ぐらい"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Usually the morning walk is about thirty minutes and the evening walk about fifteen, so about 45 minutes a day. Thirty minutes is the morning walk alone, fifteen the evening walk alone, and an hour counts the longer walk of last Monday evening twice.",
+					"ja": "いつもは、あさが三十分ぐらい、よるが十五分ぐらいなので、ぜんぶで四十五分ぐらいです。三十分はあさだけ、十五分はよるだけの時間です。一時間は、先週の月よう日のよるの三十分を二かい足しています。"
+				}
+			},
+			{
+				"id": "n5-medium-text-0008-2",
+				"stem": "先週の月よう日について、ただしいものはどれですか。",
+				"choices": [
+					"あさとよる、さんぽしました。",
+					"あさだけ、さんぽしました。",
+					"一日中、さんぽしませんでした。",
+					"よるだけ、三十分さんぽしました。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Last Monday it rained in the morning, so the morning walk was skipped; in the evening the rain stopped and they walked for thirty minutes. So they walked only in the evening.",
+					"ja": "先週の月よう日は、あさは雨でさんぽを休みました。よるは雨がやんで、いつもよりながい三十分さんぽしました。だから、さんぽしたのはよるだけです。"
+				}
+			}
+		]
+	}
+]

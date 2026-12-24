@@ -1,6 +1,7 @@
 package main
 
 import (
+	"strings"
 	"text/template"
 	"unicode"
 )
@@ -43,6 +44,14 @@ type filedLang struct {
 
 // languageName names a pack's translation language in its texts.
 var languageName = map[string]string{"en": "English", "de": "German"}
+
+// withArticle is a language name with its indefinite article: "an English", "a German".
+func withArticle(name string) string {
+	if name != "" && strings.ContainsRune("AEIOU", rune(name[0])) {
+		return "an " + name
+	}
+	return "a " + name
+}
 
 var russianLang = &filedLang{
 	code: "ru", name: "Russian", issue: "#720",
