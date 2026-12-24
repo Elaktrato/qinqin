@@ -3051,7 +3051,9 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   in `picture-expand-lib.mjs`; CLDR files pinned for every study language), and the teachers picked one or none for
   each of 9,213 words: 4,758 got a picture, as whole-word `manual.tsv` rows (note `pictures review: ...`). Taken out
   of the batches after planning, so their item numbers have gaps: 537 Japanese kanji-character entries (the plan now
-  reads words only) and 8 German words of the German Starter set (#977, planned with `--skip` now).
+  reads words only) and 8 German words of the German Starter set (#977, planned with `--skip` now); likewise the
+  157 Starter-word rows (72 Chinese, 85 Japanese) taken out of the first check batch of each language (the plan skips
+  Starter words now).
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are
