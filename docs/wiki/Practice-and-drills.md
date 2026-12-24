@@ -7,7 +7,7 @@ to your workspace's language (today: Chinese, with tone pairs, hear the tones, m
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
 [der, die or das](#der-die-or-das-german), [conjugation](#conjugation-in-german-spanish-portuguese-russian-and-lithuanian) and translation, Russian, with
 [noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
-[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean with [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
+[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean, with [particles, polite forms and numbers](#korean-drills), [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works

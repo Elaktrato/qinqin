@@ -662,6 +662,26 @@ go run ./tools/koreanpacks frequency --words /tmp/ko-packs/ko-words --words /tmp
 go run ./tools/koreanpacks levels --words /tmp/ko-packs/ko-words --frequency /tmp/ko-packs/ko-frequency --version v --out /tmp/ko-packs
 ```
 
+**What comes with the server.** The Korean content written or chosen for qinqin is committed and installed with the
+other bundled packs: the course `ko-course` ([Courses](Courses), CC BY 4.0), the grammar lessons `ko-grammar` and
+`ko-grammar-de` and the theme decks `ko-decks` (the table above), the lemmatizer rules `ko-lemma` (CC BY 4.0, written
+for qinqin: the particles and endings the Reader, search and the sentence packs take off; checked against krdict's
+sample forms, their labels not yet reviewed by a teacher), the 153 Starter words
+(`server/internal/starter/sets/starter-ko.json`), the drills' sentences, verbs and counters
+(`apps/web/src/lib/features/practice/grammarData/ko.json`, `docs/sources.md`, "Practice: the Korean drills"), the Hangul
+trainer's letters, words, sound-change rules and strokes (`apps/web/src/lib/features/scripts/data/hangul.json` and
+`hangul-strokes.json`, CC BY 4.0, [Scripts](Scripts-trainer#data-and-licence)) and the Hanja packs `ko-hanja-chars`
+and `ko-hanja` (above, from Unihan). The course, the grammar lessons, the decks, the Starter words, the drills and
+the trainer's content were written by an AI model and reviewed by agents acting as native Korean teachers, not yet by
+a person (notes in the `REVIEW.md` files beside them). Korean text is set in the device's own Korean
+font: no Korean font pack ships. The words all of these use come from the remote packs above.
+
+**Publishing.** The remote Korean packs (`ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`,
+`enwiktionary-ko-en`, `ko-frequency`, `ko-levels` and the two sentence packs) are pinned in
+`plugins/data/remote-packs.tsv` (data release `data-2026-12-23`), so `make data` and the image fetch them like the
+other remote packs. The course fills its units' words from `ko-levels`: without it, its units have their grammar
+lessons and reading texts but no word lessons.
+
 ## Spanish
 
 Spanish is a study language with English or German meanings (#207), the Spanish of **Spain** taught (Castilian:

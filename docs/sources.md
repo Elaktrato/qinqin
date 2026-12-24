@@ -1503,7 +1503,7 @@ owner's local session, which record what they read)
 
 Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
 the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
-standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` (`plugins/data/ko-lemma`, K3), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above) are bundled so far**: the rows below are the planned
+standard taught is South Korea's (표준어, 한글 맞춤법). **Bundled (committed):** `ko-lemma` (`plugins/data/ko-lemma`, K3), the Hanja packs `ko-hanja-chars` and `ko-hanja` (K9), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above). **Remote packs** (pinned in `plugins/data/remote-packs.tsv`, data release `data-2026-12-23`): `ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`, `enwiktionary-ko-en`, `ko-frequency`, `ko-levels`, `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de`. **Not built yet:** the AI German meanings `ko-de-ai`. The rows below are the
 packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
 pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
 Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
