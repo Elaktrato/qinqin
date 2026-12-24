@@ -78,3 +78,17 @@ fill's extracts).
   ≈ A1–A2 word has a German meaning. 113 lines added (en 1, de 112).
 - **Tatoeba notice**: the sentence packs' notice and ATTRIBUTION.md said "a English translation" for every filed
   language (Spanish, Portuguese, Russian, Lithuanian, Korean, Malay); now "an English" (`tools/tatoeba` `withArticle`).
+
+## Follow-ups round 2 (2026-12-24): new-learner test
+
+A test as a new learner on a Spanish-only server found:
+
+- **IPA of one region.** el showed /eɾ/ and estar an aspirated Andalusian transcription, because a sound tagged with
+  a region of Spain counted as Spain's. `spainIPA` now leaves out sounds of one region (Andalusia, Southern-Spain …),
+  dialectal ones and the "[…]" placeholder: el /el/, estar /esˈtaɾ/ (`ipa_test.go`).
+- **Rare meanings on A1–A2 cards** (mayo "maypole", bicicleta a football move, abuelo "loose tufts of hair"). The
+  3,954 senses of the 679 ≈A1–A2 words that have three or more were read by four teacher agents (one batch each), who
+  proposed 475 drops (obscure, archaic, jargon, folk customs, rare slang). A second teacher undid 8 (levantar 19,
+  número 5, jardín 4, huevo 7, entrar 12, centro 7, ventana 5, ir 15). The other 467 glosses are `-` lines marked
+  "S-levels". No sense 1 was dropped and every entry keeps a meaning.
+- **lo** had only its article sense: fixed by round 1's object pronouns.

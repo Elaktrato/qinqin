@@ -674,7 +674,8 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   grammemes").
 - `es-frequency` (#207, plan S3) and `es-levels` (#203): the frequency ranks of the `es-words` words, from Hermit
   Dave's FrequencyWords list for Spanish (OpenSubtitles 2018, CC BY-SA 4.0 content; pinned in
-  `server/tools/ptfrequency/es/pin.json`), and estimated A1–B2 levels, "not official Instituto Cervantes levels".
+  `server/tools/ptfrequency/es/pin.json`), and estimated A1–B2 levels ("Spanish levels (estimated)", not the official
+  Instituto Cervantes levels).
   `go run ./tools/ptfrequency --language es` builds them with the Portuguese rules (forms count for their words, the
   stoplist `es/stoplist.tsv`), plus two Spanish ones: a short form before the noun (*muy*, *gran*, *primer*) keeps its
   own count, and a spelling no longer used counts for today's (*sólo* for *solo*). Latin American words keep a rank but

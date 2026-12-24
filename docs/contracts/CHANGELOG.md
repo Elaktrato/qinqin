@@ -7,6 +7,15 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 
 ## Spanish Starter mode (contract 278)
 
+- **Meaning search order** (`offline/search.json`, #207): among the words found by a plain meaning, one whose meaning
+  is a whole part of a gloss (between commas or semicolons) ranks before one whose meaning follows a leading label in
+  brackets, and both before a gloss that only holds the text, rank order within each (server `lexicon.glossFit`,
+  device `glossFit`). The fixture's "money" case now lists деньги ("money") before бабки ("(slang) money, dough").
+- **Search by an inflected form**: a query that is no entry's written form but an inflected form in the form index
+  finds that word first (comí: comer), also with no other hit (hablábamos: hablar). The device has no form index.
+- **Lookup order**: a noun's own headword ranks before a noun the form index makes it a form of (hermana "sister"
+  before hermano's feminine), whatever their frequency.
+
 - **Starter stages for Spanish** (`starter/stages.json`, #207): the profile `es` with Portuguese's thresholds
   `[0, 2, 4]` and stages (the picture and the noun with its article, then the same with the picture as a hint, then the
   normal card). The reading is the noun with its definite article from the entry's `grammar` attr (`esArticles`: el,

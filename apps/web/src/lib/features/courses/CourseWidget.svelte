@@ -4,6 +4,7 @@
 	// the widget is in the default layout, and a card saying "no course" on every visit would be noise. The model is
 	// home.ts (docs/contracts/courses/home.json); the course comes from what the session or device holds (courseData).
 	import { t, getLanguage } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
 	import { onStudyChange, touches, loadStudyHistory } from '#lib/studycore/data.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { Button } from '#lib/ui/index.ts';
@@ -120,10 +121,10 @@
 			{/if}
 			<p class="progress">
 				{t('widgets.course.progress', {
-					done: model.units.done,
-					units: model.units.total,
-					met: model.words.met,
-					words: model.words.total
+					done: formatNumber(model.units.done),
+					units: formatNumber(model.units.total),
+					met: formatNumber(model.words.met),
+					words: formatNumber(model.words.total)
 				})}
 			</p>
 		</div>

@@ -229,7 +229,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   *nos*, *la*, *los* and *las* show their object meanings (*me*: "me (direct/indirect object), myself", „mich, mir“);
   escribir's table no longer offers Argentina's *escripto* (nor the other forms of the Americas only, such as
   *descripto*); every ≈ A1–A2 word has a German meaning (*en* „in, an, auf“, *muy* „sehr“, *olvidar* „vergessen“,
-  *quién* „wer?“ and some eighty others); the sentence packs say "an English translation". The Spanish packs need a rebuild.
+  *quién* „wer?“ and some eighty others); the sentence packs say "an English translation". Words take Madrid's
+  pronunciation, not Andalusia's (*el* /el/, *estar* /esˈtaɾ/), and the ≈ A1–A2 words lose about 470 rare meanings
+  that crowded their cards (*mayo* "maypole", *abuelo* "loose tufts of hair"). The level list is called "Spanish
+  levels (estimated)". The Spanish packs need a rebuild.
+- **Search and lookup order.** Searching a meaning lists the words with that meaning on its own first: `hello` finds
+  Spanish *hola* before *ese* "(Mexico, informal) hello". A search for an inflected form finds its word first (`comí`:
+  *comer*, `hablábamos`: *hablar*), and the Reader shows *hermana* "sister" before *hermano*'s feminine. The course
+  widget on Home writes its numbers with thousands separators.
 - The Reader's Deck button offers every deck even when the decks arrive a moment after the word's popup opens (a course
   lesson's deck just before you opened the Reader); before, it could add the word straight to General.
 - **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning
