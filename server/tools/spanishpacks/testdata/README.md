@@ -12,7 +12,9 @@
   vale, gafas), a Latin American pronunciation only (che), spellings (zebra, an obsolete spelling of cebra; Iraq, a
   superseded one; guiski, whose headword is missing; a misspelling, Qatar; an initialism, bpd), the contractions del
   and al with their parts, form pages (bonita, casas, dámelo, dímelo with its verb named inside the gloss), a sense
-  with a parent (banco), a letter, another language and an unreadable line.
+  with a parent (banco), object pronouns written as forms of the subject pronoun (lo, whose page has no other sense;
+  me, beside a Latin American sense), a participle of the Americas only and an archaic one (escribir: escripto,
+  scripto), a letter, another language and an unreadable line.
 - `dewiktionary-es.jsonl`: the same for German Wiktionary's Spanish entries (German edition's schema): German meanings
   joined to the English entries (casa, coche, carro with a Lateinamerika label, capital by IPA among homographs, zebra
   through its spelling to cebra) and a word English Wiktionary lacks (tortilla).

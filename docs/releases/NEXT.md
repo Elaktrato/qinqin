@@ -220,6 +220,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   against a short stroke more than against a long one, so a stroke like the second of 着 is accepted about 19 times in
   20 instead of 8 in 10. A stroke drawn backwards or out of order is still not accepted, and two dots drawn in one
   motion (兴, 学) are still not taken for one. This holds for Chinese, Japanese and Korean Hanja writing alike.
+- **Spanish dictionary (#207).** The object pronouns *lo*, *les* and *os* are words of the dictionary, and *me*, *te*,
+  *nos*, *la*, *los* and *las* show their object meanings (*me*: "me (direct/indirect object), myself", „mich, mir“);
+  escribir's table no longer offers Argentina's *escripto* (nor the other forms of the Americas only, such as
+  *descripto*); every ≈ A1–A2 word has a German meaning (*en* „in, an, auf“, *muy* „sehr“, *olvidar* „vergessen“,
+  *quién* „wer?“ and some eighty others); the sentence packs say "an English translation". The Spanish packs need a rebuild.
 - The Reader's Deck button offers every deck even when the decks arrive a moment after the word's popup opens (a course
   lesson's deck just before you opened the Reader); before, it could add the word straight to General.
 - **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning

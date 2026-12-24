@@ -138,6 +138,11 @@ al	a	preposition	CNTR
 al	el	article	CNTR
 bancos	banco	noun	NOUN,plur
 sobrinas	sobrina	noun	NOUN,plur
+escrito	escribir	verb	PCP,masc,sing
+escripto	escribir	verb	PCP,masc,sing
+escribir	escribir	verb	INFN
+escribiendo	escribir	verb	GER
+escribo	escribir	verb	VERB,pres,1per,sing
 tortillas	tortilla	noun	NOUN,plur
 dámelo	dar	verb	VERB,impr,2per,sing
 dímelo	decir	verb	VERB,impr,2per,sing

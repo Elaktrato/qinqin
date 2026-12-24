@@ -93,7 +93,7 @@ func koNotice(p FiledPack, date string, perWord int) string {
 		"some are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). " +
 		"Each sentence shows its owner (as listed by Tatoeba) and links to its page on Tatoeba, where it is shown in the app; " +
 		"all of them are also listed in the pack's credits.tsv.\n\n" +
-		"qinqin chose these sentences with a program: it kept sentences with a " + tr + " translation, dropped flagged, negatively " +
+		"qinqin chose these sentences with a program: it kept sentences with " + withArticle(tr) + " translation, dropped flagged, negatively " +
 		"reviewed, duplicate and unsuitable ones and those with words it could not lead to a dictionary word, and filed each under " +
 		"the words of the National Institute of Korean Language's Basic Korean Dictionary ([CC BY-SA 2.0 KR](" + byKRURI + ")) its " +
 		"words are or are built on, through qinqin's ko-lemma rules, at most " + fmt.Sprint(perWord) + " a word, shortest first; " +
@@ -164,7 +164,7 @@ its contributors.
 - Licence check: Tatoeba's downloads page as read on {{.ExportDate}}:
   {{.Statement}}
 - Changes: qinqin's tool server/tools/tatoeba selected the sentences with
-  rules.json (SHA-256 {{.RulesSum}}): only sentences with a {{.Translation}}
+  rules.json (SHA-256 {{.RulesSum}}): only sentences with {{.ATranslation}}
   translation; orphaned, flagged, negatively reviewed, deny-listed,
   near-duplicate and too short or long (over {{.MaxRunes}} characters)
   sentences dropped, and those with a word the lemma rules lead to no

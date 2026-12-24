@@ -1,7 +1,8 @@
 # The teacher review's meaning fixes for the Spanish meaning packs (#207, the Starter set and theme decks review), read
 # by `spanishpacks build` (--gloss-overrides); the extracts are never edited. One line per gloss: the meaning language
 # (en or de), the word's key as the packs write it, the gloss exactly as the build writes it, its replacement, and the
-# reason (the review's finding: S… a Starter word, survival-…, food-…, es-latam-…, ff-en-…, ff-de-… a deck card). A
+# reason (the review's finding: S… a Starter word, survival-…, food-…, es-latam-…, ff-en-…, ff-de-… a deck card;
+# pron: an object pronoun, levels: a ≈ A1–A2 word of es-levels, REVIEW.md "Follow-ups round 1"). A
 # vulgar or slang meaning of a beginner word is removed where it is regional or marginal, and labelled where it is
 # real usage in Spain; a regional meaning is labelled; a definition before the word gives way to the word. A gloss "+"
 # adds the new gloss as the word's first meaning (several "+" lines of one word in file order: the order the
@@ -350,3 +351,116 @@ en	tapete|noun	+last	(Mexico) rug	ff-de-29
 de	tapete|noun	+	Zierdeckchen, Tischläufer	ff-de-29: missing German
 de	tapete|noun	+	(grüner) Spieltischbezug	ff-de-29: missing German
 de	pomada|noun	+	Salbe	ff-de-30: missing German
+en	me|pronoun	+	me (direct/indirect object), myself	pron: the object and reflexive senses were dropped as forms of yo (REVIEW.md "Follow-ups round 1")
+de	me|pronoun	+	mich, mir	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	lo|pronoun	+	ihn, es; (höflich) Sie	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	la|pronoun	+	sie, es; (höflich) Sie	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	los|pronoun	+	sie (Plural); (höflich) Sie	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	las|pronoun	+	sie (Plural, weiblich); (höflich) Sie	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	le|pronoun	+	ihm, ihr; (höflich) Ihnen	pron: the dative first, ihn is leísmo (REVIEW.md "Follow-ups round 1")
+de	les|pronoun	+	ihnen; (höflich) Ihnen	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	nos|pronoun	+	uns	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	os|pronoun	+	euch	pron: object pronoun now an entry (REVIEW.md "Follow-ups round 1"); missing German
+de	en|preposition	+	in, an, auf	levels A1: the fill gave only auf; in comes first (REVIEW.md "Fill round 1")
+de	muy|adverb	+	sehr	levels A1: the fill's meanings were all wrong (REVIEW.md "Fill round 1")
+de	olvidar|verb	+	vergessen	levels A1: the fill gave only verlernen (REVIEW.md "Fill round 1")
+de	quién|pronoun	+	wer?, wen?, wem?	levels A1: the fill gave only wen (REVIEW.md "Fill round 1")
+de	quién|pronoun	+last	(mit Imperfekt des Subjunktivs) wenn doch nur	levels A1: missing German
+de	un|article	+	ein, eine	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	lo|article	+	das (vor substantiviertem Adjektiv: lo bueno, das Gute)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	las|article	+	die (Plural, weiblich)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	su|determiner	+	sein, ihr; (höflich) Ihr	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tu|determiner	+	dein	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	del|contraction	+	vom, des (de + el)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	al|contraction	+	zum, an den (a + el)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	al|contraction	+last	(mit Infinitiv) als, beim	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	o|conjunction	+	oder	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	nuestro|determiner	+	unser	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	nuestro|pronoun	+	unserer, unsere, unseres	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tan|adverb	+	so	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	mí|pronoun	+	mir, mich (nach Präposition)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	hasta|preposition	+	bis	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	hasta|adverb	+	sogar	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	donde|pronoun	+	wo (relativ)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	donde|adverb	+	wo	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	buen|adjective	+	gut (vor männlichem Substantiv im Singular)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	conmigo|adverb	+	mit mir	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	contigo|adverb	+	mit dir	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	palabra|noun	+	Wort	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	primer|adjective	+	erster (vor männlichem Substantiv im Singular)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tuyo|determiner	+	dein (nachgestellt: un amigo tuyo, ein Freund von dir)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	tuyo|pronoun	+	deiner, deine, deines	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tampoco|adverb	+	auch nicht	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	vuestro|determiner	+	euer	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	vuestro|pronoun	+	eurer, eure, eures	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	encima|adverb	+	oben, darauf; (encima de) auf, über	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	edad|noun	+	Alter	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	suyo|determiner	+	sein, ihr; (höflich) Ihr	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	suyo|pronoun	+	seiner, ihrer; (höflich) Ihrer	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ellas|pronoun	+	sie (Plural, weiblich)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	debajo|adverb	+	unten, darunter; (debajo de) unter	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	vacación|noun	+	Urlaub, Ferien (meist Plural: vacaciones)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tercer|adjective	+	dritter (vor männlichem Substantiv im Singular)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	italiano|adjective	+	italienisch	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	italiano|noun	+	Italiener	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	italiano|noun|2	+	Italienisch (Sprache)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	idioma|noun	+	Sprache	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	aquello|pronoun	+	das (dort), jenes	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ellos|pronoun	+	sie (Plural)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	eso|pronoun	+	das	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ti|pronoun	+	dir, dich (nach Präposition)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	una|pronoun	+	eine; (unpersönlich, von einer Frau) man	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	unos|determiner	+	einige, ein paar; (mit Zahl) etwa, ungefähr	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	gran|adjective	+	groß, großartig (vor dem Substantiv)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tanto|determiner	+	so viel; (Plural) so viele	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tanto|adverb	+	so sehr, so viel	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	algún|determiner	+	irgendein, ein (vor männlichem Substantiv im Singular)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	cualquier|determiner	+	irgendein, jeder beliebige	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ninguno|determiner	+	kein	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ninguno|pronoun	+	keiner	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ningún|determiner	+	kein (vor männlichem Substantiv im Singular)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	alegrar|verb	+	freuen, erfreuen; (alegrarse) sich freuen	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	peor|adjective	+	schlechter, schlimmer; (el peor) der schlechteste, der schlimmste	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	peor|adverb	+	schlechter, schlimmer	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	anoche|adverb	+	gestern Abend, letzte Nacht	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	cliente|noun	+	Kunde, Kundin	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	enamorar|verb	+	verliebt machen, bezaubern; (enamorarse) sich verlieben	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	mudar|verb	+	(mudarse) umziehen; wechseln, ändern	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	enfadar|verb	+	ärgern; (enfadarse) sich ärgern, böse werden	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	chino|adjective	+	chinesisch	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	chino|noun	+	Chinese	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	chino|noun|2	+	Chinesisch (Sprache)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	favorito|adjective	+	Lieblings-, bevorzugt	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ganas|noun	+	Lust (tener ganas de: Lust haben auf, Lust haben zu)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	despacio|adverb	+	langsam	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	varios|determiner	+	mehrere, einige	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	asustado|adjective	+	erschrocken, verängstigt	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	deprisa|adverb	+	schnell, eilig	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	rápidamente|adverb	+	schnell	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	moda|noun	+	Mode	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	emocionado|adjective	+	gerührt, bewegt; aufgeregt	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	madera|noun	+	Holz	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	cansar|verb	+	ermüden; (cansarse) müde werden	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	quinto|adjective	+	fünfter	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tele|noun	+	(umgangssprachlich) Fernseher, Fernsehen	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	compañera|noun	+	Kollegin, Mitschülerin, Partnerin	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	hamburguesa|noun	+	Hamburger	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	izquierdo|adjective	+	linker, linke, linkes	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	enhorabuena|interjection	+	herzlichen Glückwunsch!	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	sexto|adjective	+	sechster	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tenis|noun	+	Tennis	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	correos|noun	+	Post, Postamt	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	séptimo|adjective	+	siebter	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	cajero|noun	+	Kassierer	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	cajero|noun|2	+	Geldautomat	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	ruidoso|adjective	+	laut, lärmend	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	noveno|adjective	+	neunter	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	tos|noun	+	Husten	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	esquiar|verb	+	Ski fahren	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	microondas|noun	+	Mikrowelle	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	pimiento|noun	+	Paprika (Gemüse)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	merendar|verb	+	nachmittags eine Kleinigkeit essen, vespern (südd.)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	frutería|noun	+	Obstladen, Obst- und Gemüseladen	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1"); German teacher review
+de	maestra|noun	+	Lehrerin (Grundschule)	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	felicidades|interjection	+	herzlichen Glückwunsch!, alles Gute!	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")
+de	hacer falta|verb	+	nötig sein, gebraucht werden	levels A1-A2: no German meaning (REVIEW.md "Follow-ups round 1")

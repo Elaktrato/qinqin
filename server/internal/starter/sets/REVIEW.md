@@ -474,8 +474,9 @@ slang senses removed or labelled: perro, pelota, huevo, leche, cuchara, oso …;
 „Mehlschwalbe“ last; the word before its definition: hombre „Mann“, silla „Stuhl“, barco „Schiff“, profesor; carta's
 "map" now "playing card"; gato the car jack).
 
-Follow-up: escribir's conjugation offers the archaic participle *escripto* beside *escrito* (S101). `spanishpacks`
-has no override for table forms; it is noted in `server/tools/spanishpacks/REVIEW.md`.
+Follow-up: escribir's conjugation offers the archaic participle *escripto* beside *escrito* (S101). Resolved
+(2026-12-23): English Wiktionary tags *escripto* Argentina and Uruguay, and the tables now leave out forms of the
+Americas only as they leave out voseo's (`server/tools/spanishpacks/REVIEW.md`, "Follow-ups round 1").
 
 ## Korean (#209)
 
