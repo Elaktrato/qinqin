@@ -43,6 +43,8 @@ export const DRILL_GROUPS: Readonly<Record<string, NotebookGroup>> = Object.free
 	'case-endings': 'grammar',
 	plurals: 'grammar',
 	'verb-forms': 'grammar',
+	affixes: 'grammar',
+	classifiers: 'words',
 	particles: 'grammar',
 	'polite-forms': 'grammar',
 	'number-readings': 'words'

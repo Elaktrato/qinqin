@@ -1,9 +1,10 @@
 # Graded readers (#231)
 
 Short stories, dialogues and informational texts written for qinqin at each level of a word level list: five a level,
-≈ HSK 1–4 (`hsk-words`) and ≈ N5–N3 (`jlpt-words`). Plan: `docs/superpowers/plans/2026-11-28-231-graded-readers.md`.
+≈ HSK 1–4 (`hsk-words`), ≈ N5–N3 (`jlpt-words`) and the first three levels (A1–B1) of `de-levels`, `ru-levels`,
+`pt-levels` and `ms-levels`. Plan: `docs/superpowers/plans/2026-11-28-231-graded-readers.md`.
 Owner code: `server/internal/library/sources/graded` (Go). The texts are embedded project data
-(`server/internal/library/sources/graded/texts/{ja,zh}.json`, CC BY 4.0, `NOTICE`, reviewed by agents acting as
+(`server/internal/library/sources/graded/texts/{de,ja,ms,pt,ru,zh}.json`, CC BY 4.0, `NOTICE`, reviewed by agents acting as
 teachers: `REVIEW.md`); no pack type (record 0008; plan Ruling 2). The library source `graded` serves them; a text is
 added to a workspace's library as a one-chapter book through `POST /api/library/sources/graded/import`.
 
@@ -26,12 +27,13 @@ the levels belong to), `levels` (the scheme's level names as its pack writes the
 | `level` | index into `levels` |
 | `kind` | `story`, `dialogue` or `info` |
 | `title` | 1–40 characters |
-| `paragraphs` | 1–80, each 1–600 characters, not padded; no control characters, **no ASCII letters or digits** (numbers are written in Han or kana numerals; a dialogue line is a paragraph in “…” or 「…」 without a speaker label) |
+| `paragraphs` | 1–80, each 1–600 characters, not padded; no control characters. Chinese and Japanese: **no ASCII letters or digits** (numbers are written in Han or kana numerals; a dialogue line is a paragraph in “…” or 「…」 without a speaker label). A **word language** (one written with spaces between words, `segmentation` `spaces` in the language profiles: German, Russian, Portuguese): **no digits** (numbers are written as words) and every letter in the language's script (`FitsScript`: Latin for German and Portuguese, Cyrillic for Russian); a dialogue line is a paragraph in „…“ or after a dash (—) |
 | `names` | at most 10 proper names (people, places, countries), each 1–20 characters and occurring in the paragraphs |
-| `glosses` | at most 8 `{word, reading, meaning}`: the words above the text's level, each key 1–20 / 60 / 120 characters, `word` distinct; `reading` pinyin with tone marks or kana; `meaning` short English |
+| `glosses` | at most 8 `{word, reading, meaning}`: the words above the text's level, each key 1–20 / 60 / 120 characters, `word` distinct; `reading` pinyin with tone marks or kana; in a word language it may be empty (German, Portuguese: the noun with its article; Russian: the dictionary form with its stress mark); `meaning` short English |
 
 The text the segmenter and the level rule read is the paragraphs joined by a line break (`\n`). A text's **length** is
-the number of letters of its paragraphs (Han, kana; not punctuation or spaces).
+the number of letters of its paragraphs (Han, kana; not punctuation or spaces); in a word language the number of its
+words (runs of letters, a hyphen or apostrophe between letters joining them: `pequeno-almoço`, `по-русски` are one).
 
 ## Level rule
 
@@ -57,12 +59,17 @@ The shipped texts are held to rule 8 by `server/internal/library/sources/graded/
 dictionaries and level lists (always) and on a fully seeded database (`QINQIN_GRADED_DB`). That test reads the tokens
 with the server's segmenter (#348, #349) and then reads again, with the lowest-level reading over every dictionary
 match, each run of adjacent tokens above the declared level: the segmenter can split a text against its words or keep
-an expression of known words as one unlisted entry (#223 ruling 13). A client that counts a text the same way (#183)
-uses the segmenter's tokens as they are.
+an expression of known words as one unlisted entry (#223 ruling 13). A word language is read word by word and not
+read again; its dictionary and form index packs (`words_test.go`: `enwiktionary-de-en`; `ru-words` and `ru-forms`;
+`pt-words` and `pt-forms`; `enwiktionary-ms-en`, `ms-en-ai` and `ms-forms`, with the language's lemma rules pack) are cut down to what the texts' words reach. A word
+the dictionary has a short form entry for (German `bin`, `dem`, `gegangen`: "first-person singular present of sein")
+also counts at the level of the lemma that entry names, as a learner who knows `sein` reads `bin`; a reduplicated
+word (Malay `kadang-kadang`) counts at its base word's level. A client that counts
+a text the same way (#183) uses the segmenter's tokens as they are.
 
 ## Catalogue (`GET /api/library/graded`)
 
-Signed-in; `?language=` narrows to one language (`ja`, `zh`; another code is an empty list). The answer is
+Signed-in; `?language=` narrows to one language (`de`, `ja`, `ms`, `pt`, `ru`, `zh`; another code is an empty list). The answer is
 `{"texts": [...]}` in file order (language, then the file's order: level by level). Each text: `id`, `language`,
 `scheme`, `level` (index), `levelName` (the scheme's name for it), `levels` (the number of levels of the file), `kind`,
 `title`, `length`, `names`, `glosses` (`{word, reading, meaning}`), `humanReviewed`. No paragraphs: a text is read as a

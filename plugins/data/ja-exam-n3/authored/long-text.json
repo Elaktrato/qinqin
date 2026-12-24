@@ -1,0 +1,594 @@
+[
+	{
+		"id": "n3-long-text-0001",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、大学生が書いた文章である。\n\n大学に入ってすぐ、駅前のパン屋でアルバイトを始めた。朝六時から九時まで、焼きたてのパンを棚に並べたり、レジでお客さんの相手をしたりする仕事だ。朝が苦手な私が早朝の仕事を選んだのは、授業の前に働けば、夕方の時間を自由に使えると思ったからだ。\n\n最初の一か月は、本当につらかった。目覚まし時計を三つかけても起きられず、二回も遅刻してしまった。店長に叱られると思ったが、店長は「明日は一緒に朝ごはんを食べよう」と言っただけだった。次の日、店に着くと、店長は焼きたてのクロワッサンを用意して待っていてくれた。\n\n二人で食べながら、店長はこの店を始めたころの話をしてくれた。毎朝三時に起きてパンを焼くのは、今でも楽ではないという。それでも続けられるのは、朝一番に来るお客さんの顔を見るのが楽しみだからだそうだ。毎朝同じパンを買っていくおじいさん、子どもの手を引いて急ぐお母さん、仕事に向かう会社員。「パンを売っているというより、__その人たちの一日の始まりを手伝っている__気がするんだ」と店長は笑った。\n\nその日から、私は少し変わった。お客さんの顔を覚えるようにし、いつも買っていくパンを先に用意しておくようになった。「ありがとう、助かるよ」と言われると、眠さも忘れてしまう。今では遅刻もしなくなった。目覚まし時計の数は前と同じだが、起きる理由ができたのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-long-text-0001-1",
+				"stem": "筆者が早朝のアルバイトを選んだのはなぜか。",
+				"choices": [
+					"朝早く起きるのが得意だったから",
+					"焼きたてのパンが食べられると思ったから",
+					"夕方の時間を自由に使いたかったから",
+					"授業が夕方から始まるから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer chose early mornings because working before class would leave the evenings free. The writer says outright that mornings are hard for them, so being good at getting up is wrong. Free fresh bread is never given as a reason, and the work is done before class, not because classes start in the evening.",
+					"ja": "授業の前に働けば夕方の時間を自由に使えると思ったから、と第一段落に書いてある。筆者は「朝が苦手」なので、朝が得意だというのは逆である。焼きたてのパンを食べられることは理由として書かれていない。授業の前に働くのであって、授業が夕方からだという話もない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0001-2",
+				"stem": "筆者が遅刻したとき、店長はどうしたか。",
+				"choices": [
+					"叱らずに、次の日に一緒に朝ごはんを食べようと誘った。",
+					"厳しく叱って、目覚まし時計をもう一つ買うように言った。",
+					"売れ残ったパンを渡して、早く帰るように言った。",
+					"遅刻しないように、仕事を始める時間を遅くした。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer expected a scolding, but the manager only said, \"Let's have breakfast together tomorrow.\" There is no scolding and no advice about alarm clocks. The bread was freshly baked, not leftover, and the working hours did not change.",
+					"ja": "叱られると思ったが、店長は「明日は一緒に朝ごはんを食べよう」と言っただけだった。厳しく叱ったり、目覚まし時計のことを言ったりはしていない。用意されていたのは焼きたてのクロワッサンで、売れ残りではない。仕事の時間を変えたという話もない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0001-3",
+				"stem": "__その人たちの一日の始まりを手伝っている__とあるが、どういう意味か。",
+				"choices": [
+					"朝ごはんを作る時間がない人のために、パンを家まで届けている。",
+					"お客さんに頼まれて、子どもの世話や会社の仕事を手伝っている。",
+					"毎朝同じ時間に来るお客さんと、一緒に朝ごはんを食べている。",
+					"朝パンを買いに来る人が、気持ちよく一日を始められるように役に立っている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The manager means that by selling bread in the morning he helps his customers start their day well. He does not deliver bread to homes. He does not literally help with children or office work, and he ate breakfast with the writer, not with customers.",
+					"ja": "朝パンを売ることで、お客さんが一日をよく始められるように役に立っている、という意味である。パンを家に届けるという話はない。子どもの世話や会社の仕事を実際に手伝うわけではない。一緒に朝ごはんを食べたのは筆者で、お客さんではない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0001-4",
+				"stem": "筆者について、文章の内容と合うものはどれか。",
+				"choices": [
+					"目覚まし時計の数を増やして、遅刻しなくなった。",
+					"店長の話を聞いてから、仕事に対する気持ちが変わった。",
+					"朝が得意になったので、夕方もアルバイトを始めた。",
+					"お客さんに顔を覚えてもらうために、毎日同じパンを買うようになった。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After the talk with the manager the writer began remembering customers and getting their usual bread ready, and found a reason to get up. The number of alarm clocks stayed the same. No evening job is mentioned, and it is the writer who remembers the customers' faces, not the other way round.",
+					"ja": "店長の話を聞いた日から、筆者はお客さんの顔を覚え、いつものパンを用意するようになり、起きる理由ができた。目覚まし時計の数は「前と同じ」である。夕方のアルバイトの話はない。顔を覚えるのは筆者のほうで、毎日パンを買うのはお客さんである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "去年の夏、友人に誘われて、山の上にあるキャンプ場へ星を見に行った。私が住んでいる町は夜も明るく、空を見上げても、見える星は数えるほどしかない。だから、正直に言うと、あまり期待していなかった。\n\nキャンプ場に着いたのは夕方だった。日が沈んで、周りがだんだん暗くなると、空に一つ、また一つと星が現れた。そして、夜九時を過ぎたころには、空全体が星でいっぱいになっていた。白い雲のように見えたものが、実は天の川だと友人に教えられたときは、思わず声を上げてしまった。\n\nしかし、それ以上に驚いたのは、暗さそのものだった。キャンプ場の明かりが消されると、自分の手さえよく見えない。最初は少し怖かったが、目が慣れてくると、星の光だけで友人の顔がぼんやりとわかるようになった。昔の人は、毎晩こんな空の下で暮らしていたのだろう。\n\n町に帰ってから、夜の明かりが気になるようになった。調べてみると、強すぎる明かりは、星を見えにくくするだけでなく、鳥や虫、植物にも影響を与えることがあるそうだ。もちろん、夜道の安全のために、明かりは必要だ。それでも、誰もいない建物や看板が一晩中光っているのは、もったいない気がする。\n\n最近、私は寝る前に部屋の電気を消して、少しの間、窓から空を見るようにしている。見える星は相変わらず少ない。でも、あの夜の空が、この町の上にも本当は広がっているのだと思うと、少しうれしくなる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-long-text-0002-1",
+				"stem": "キャンプ場に行く前、筆者はどう思っていたか。",
+				"choices": [
+					"天の川を見るのを、とても楽しみにしていた。",
+					"星を見ることに、あまり期待していなかった。",
+					"夜の暗さが怖くて、行きたくないと思っていた。",
+					"友人に、星の見方を教えてあげようと思っていた。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Because so few stars can be seen from the writer's bright town, the writer \"was not expecting much\". The writer did not even recognise the Milky Way until the friend pointed it out. The fear of the dark came only at the campsite, and it was the friend who taught the writer.",
+					"ja": "町では星が少ししか見えないので、「あまり期待していなかった」と書いてある。天の川は、友人に教えられて初めてわかったので、楽しみにしていたわけではない。暗さが怖かったのはキャンプ場に着いてからである。教えたのは友人のほうで、筆者ではない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0002-2",
+				"stem": "筆者が、星の多さよりも驚いたことは何か。",
+				"choices": [
+					"白い雲だと思ったものが、天の川だったこと",
+					"星の光だけで、本が読めるほど明るかったこと",
+					"昔の人が、毎晩星を見ていたと知ったこと",
+					"明かりが消えると、自分の手も見えないほど暗くなったこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "\"What surprised me even more was the darkness itself\": with the lights off, the writer could not even see their own hand. The Milky Way also surprised the writer, but the darkness is said to surprise them more. Starlight only let the writer make out a face faintly, and the line about people long ago is the writer's own guess.",
+					"ja": "「それ以上に驚いたのは、暗さそのものだった」とあり、明かりが消えると自分の手さえ見えなかった。天の川にも驚いたが、暗さのほうがもっと驚いたと書いている。星の光でわかったのは友人の顔がぼんやりとだけで、本が読めるほどではない。昔の人の話は筆者の想像である。"
+				}
+			},
+			{
+				"id": "n3-long-text-0002-3",
+				"stem": "夜の明かりについて、筆者はどう考えているか。",
+				"choices": [
+					"必要な明かりもあるが、使っていない明かりは消したほうがいい。",
+					"鳥や虫を守るために、夜の明かりはすべて消すべきだ。",
+					"夜道の安全のために、明かりをもっと増やすべきだ。",
+					"看板の明かりは町を明るくするので、一晩中つけておくべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer accepts that lights are needed for safety but finds it wasteful (もったいない) that empty buildings and signs stay lit all night. Turning off every light goes too far, since some are called necessary. The writer does not ask for more lights, and the all-night signs are what the writer objects to.",
+					"ja": "夜道の安全のために明かりは必要だとしながら、誰もいない建物や看板が一晩中光っているのは「もったいない」と述べている。必要な明かりもあると言っているので、すべて消すべきだという考えではない。明かりを増やすべきだとは言っていない。一晩中光る看板は、筆者がもったいないと感じているものである。"
+				}
+			},
+			{
+				"id": "n3-long-text-0002-4",
+				"stem": "最近の筆者について、文章の内容と合うものはどれか。",
+				"choices": [
+					"町でも星がたくさん見えるようになったので、毎晩窓から見ている。",
+					"星を見るために、毎月山のキャンプ場に通っている。",
+					"町では星が少ししか見えないが、空を見る時間を楽しんでいる。",
+					"部屋の電気を消すと、窓から天の川が見えることに気づいた。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before bed the writer looks at the sky; still few stars are visible, but the thought that the same sky is up there makes the writer happy. The number of stars has not changed (相変わらず少ない). Monthly camping trips are not mentioned, and the Milky Way was seen only at the campsite.",
+					"ja": "寝る前に窓から空を見ていて、星は「相変わらず少ない」が、少しうれしくなると書いている。星がたくさん見えるようになったわけではない。毎月キャンプ場に行くという話はない。天の川を見たのはキャンプ場で、町の部屋からではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "小学四年生の春、父の仕事の関係で、北の町から南の町へ引っ越した。新しい学校の初日、先生に紹介されて教室の前に立ったとき、三十人の目が一度に私を見た。何を話したのか、今ではまったく覚えていない。\n\n困ったのは、言葉だった。同じ日本語なのに、クラスの子たちの話し方は、前の町とずいぶん違っていた。私が話すと、何人かがくすくす笑う。悪気はなかったのだろうが、私はだんだん口を開かなくなり、休み時間は一人で本を読んで過ごすようになった。\n\nそんな私に声をかけてくれたのが、隣の席の友美ちゃんだった。ある日、私が読んでいた雪の図鑑をのぞきこんで、「それ、本物の雪？見たことある？」と聞いてきたのだ。南の町では、雪はめったに降らない。私が、冬になると毎朝窓に白い花のような形の雪がついていたことや、黒い手袋の上に落ちた雪を虫めがねで見たことを話すと、友美ちゃんは目を丸くして聞いてくれた。\n\n次の日、友美ちゃんは、何人かの友達を連れてきた。「この子、雪のこと何でも知ってるんだよ」。気がつくと、__私の周りには人が集まっていた__。話し方を笑われることも、いつの間にかなくなっていた。\n\n今思うと、あのとき私に必要だったのは、新しい町の言葉を早く覚えることではなかった。前の町で過ごした時間も、自分の一部として認めてもらうことだったのだと思う。大人になった今も、新しく職場に来た人がいると、まず「前はどこにいたの？」と聞くようにしている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-long-text-0003-1",
+				"stem": "新しい学校で、筆者が休み時間に一人で過ごすようになったのはなぜか。",
+				"choices": [
+					"話し方を笑われて、話すのが嫌になったから",
+					"本を読むのが好きで、友達と遊ぶ時間がなかったから",
+					"クラスの子たちの言葉が、まったくわからなかったから",
+					"先生に紹介されたとき、うまく話せなかったから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Some classmates giggled at the writer's way of speaking, so the writer gradually stopped talking and read alone. Reading was the result, not the reason. The other children spoke differently, but nothing says the writer could not understand them, and the writer does not remember the first day's speech at all.",
+					"ja": "話すと何人かがくすくす笑うので、だんだん口を開かなくなり、一人で本を読むようになった。本を読んだのは結果であって、理由ではない。話し方が違っていただけで、まったくわからなかったとは書いていない。初日に何を話したかは覚えていないと言っている。"
+				}
+			},
+			{
+				"id": "n3-long-text-0003-2",
+				"stem": "友美ちゃんが筆者に話しかけたきっかけは何か。",
+				"choices": [
+					"筆者が雪の写真を学校に持ってきたこと",
+					"筆者の話し方が、ほかの子と違っていたこと",
+					"筆者が雪の図鑑を読んでいたこと",
+					"先生に、筆者と仲良くするように言われたこと"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Tomomi looked into the snow picture book the writer was reading and asked about real snow. No photos are mentioned. The writer's way of speaking is what made other children laugh, not what started this talk, and no teacher asks anyone to be friends.",
+					"ja": "筆者が読んでいた雪の図鑑をのぞきこんで、本物の雪を見たことがあるかと聞いてきたのがきっかけである。写真を持ってきたという話はない。話し方の違いは笑われた理由で、話しかけられたきっかけではない。先生が頼んだという話もない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0003-3",
+				"stem": "__私の周りには人が集まっていた__とあるが、それはなぜか。",
+				"choices": [
+					"友美ちゃんが、筆者の話し方をまねして皆を笑わせたから",
+					"雪のことをよく知っている筆者の話を、聞きたいと思ったから",
+					"筆者が、南の町の言葉を上手に話せるようになったから",
+					"筆者が、北の町のお土産を皆に配ったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Tomomi brought friends, saying the writer knew everything about snow, which is rare in the south, so they came to hear about it. Nobody imitated the writer's speech. The writer later says that learning the local way of talking was not what mattered, and no souvenirs are mentioned.",
+					"ja": "雪がめったに降らない町で、友美ちゃんが「雪のこと何でも知ってる」と友達を連れてきたので、話を聞きに人が集まった。話し方をまねしたという話はない。新しい町の言葉を覚えることが大切だったのではない、と筆者は述べている。お土産の話もない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0003-4",
+				"stem": "筆者の考えに合うものはどれか。",
+				"choices": [
+					"新しい場所に来た人は、その土地の言葉を早く覚えるべきだ。",
+					"新しい職場では、自分から周りの人に話しかけるべきだ。",
+					"子どものころの引っ越しの経験は、大人になると役に立たない。",
+					"新しい場所に来た人の、それまでの経験を大切にしてあげたい。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer believes what mattered was having their past in the old town accepted, and so now asks newcomers where they were before. Learning the local language quickly is what the writer says was not needed. The writer is the one who speaks to newcomers, not advice to newcomers, and the childhood experience clearly still shapes the writer.",
+					"ja": "前の町で過ごした時間も認めてもらうことが必要だったと考え、新しく来た人には前にいた場所を聞くようにしている。言葉を早く覚えることは必要ではなかったと述べている。新しく来た人が自分から話しかけるべきだという話ではない。子どものころの経験は、今の筆者の行動につながっている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "人気のラーメン屋の前に、長い列ができているのをよく見かける。一時間以上待つこともあるらしい。以前の私は、それが不思議でしかたなかった。食事をするためにそんなに待つなら、近くの空いている店に入ったほうがずっといい、と考えていたからだ。\n\nところが先月、友人に頼まれて、ある有名なかき氷の店の列に一緒に並ぶことになった。暑い日で、最初は「早く順番が来ないかな」と時計ばかり見ていた。しかし、そのうち、前に並んでいた家族や後ろの学生たちと、自然に話すようになった。「どの味がおすすめですか」「前に来たときは、いちご味を食べました」。知らない人と話しているうちに、四十分はあっという間に過ぎていた。\n\nやっと店に入って食べたかき氷は、確かにおいしかった。でも、もし並ばずにすぐ食べていたら、同じくらいおいしく感じただろうか。待っている間に期待が大きくなり、周りの人たちと楽しみを分け合ったからこそ、特別な味になったのではないかと思う。\n\nもちろん、待つことがいつも楽しいわけではない。病院や役所の待ち時間は、できるだけ短いほうがいい。最近は、スマートフォンで順番を予約できる店も増えて、便利になった。ただ、何でも待たずに手に入る時代だからこそ、ときには時間をかけて待つことにも、意味があるのかもしれない。少なくとも今の私は、列に並ぶ人たちを、前とは違う目で見ている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-long-text-0004-1",
+				"stem": "以前の筆者は、店の前の長い列についてどう思っていたか。",
+				"choices": [
+					"おいしい店に並ぶのは、当然のことだと思っていた。",
+					"待つ間に知らない人と話すのは、楽しいと思っていた。",
+					"店が列を短くする工夫をするべきだと思っていた。",
+					"長い時間待つより、空いている店に行けばいいのにと思っていた。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer used to find the queues strange, thinking it would be much better to go into a nearby empty restaurant. Thinking it natural to queue is the opposite. Enjoying talks with strangers came only last month, and nothing is said about what restaurants should do.",
+					"ja": "以前は列が不思議でしかたなく、近くの空いている店に入ったほうがずっといいと考えていた。並ぶのが当然だというのは逆の考えである。知らない人と話す楽しさを知ったのは先月のことである。店が工夫するべきだという話はない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0004-2",
+				"stem": "かき氷の店で、四十分が短く感じられたのはなぜか。",
+				"choices": [
+					"時計を見ながら、順番を数えていたから",
+					"周りに並んでいた人たちと話していたから",
+					"スマートフォンで、順番を予約していたから",
+					"友人と、どの味にするか相談していたから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer started chatting with the family in front and the students behind, and the forty minutes flew by. Watching the clock was what made the start feel slow. The writer queued in person rather than booking by phone, and the conversation quoted was with strangers, not with the friend.",
+					"ja": "前の家族や後ろの学生たちと話しているうちに、四十分はあっという間に過ぎた。時計ばかり見ていたのは最初のことで、そのときは早く感じていない。スマートフォンで予約したのではなく、列に並んでいた。味の話をしたのは知らない人たちで、友人ではない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0004-3",
+				"stem": "筆者は、かき氷が特別な味になったのはなぜだと考えているか。",
+				"choices": [
+					"有名な店で、ほかの店より材料がいいから",
+					"暑い日だったので、冷たいものが特においしく感じたから",
+					"待つ間に期待が大きくなり、楽しみを人と分け合ったから",
+					"友人が、店でいちばん人気の味を選んでくれたから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer thinks it tasted special because expectations grew during the wait and the fun was shared with the people around. Ingredients are not discussed. The hot day is mentioned only as the setting, not as the reason, and the friend did not choose the flavour.",
+					"ja": "待っている間に期待が大きくなり、周りの人と楽しみを分け合ったからこそ特別な味になった、と考えている。材料については書いていない。暑い日だったことは書いてあるが、おいしく感じた理由としてではない。友人が味を選んだという話もない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0004-4",
+				"stem": "待つことについて、筆者の考えに合うものはどれか。",
+				"choices": [
+					"待つ時間には、むだというだけではない意味もある。",
+					"病院や役所でも、待つ時間を楽しむようにするべきだ。",
+					"どんなときも、待たずにすむ方法を選んだほうがいい。",
+					"便利な時代なので、列ができる店はこれから減っていくだろう。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer says that, in an age when everything comes without waiting, taking time to wait can sometimes have meaning. Hospital and city-office waits should be as short as possible, so enjoying them is wrong. The writer does not want to avoid waiting every time, and makes no forecast about fewer queues.",
+					"ja": "何でも待たずに手に入る時代だからこそ、時間をかけて待つことにも意味があるかもしれない、と述べている。病院や役所の待ち時間は短いほうがいいと言っている。いつも待たない方法を選ぶべきだという考えではない。列のできる店が減るとは言っていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "健康診断で「運動が足りませんね」と言われたのをきっかけに、三年前、走り始めた。最初の目標は、毎朝五キロ走ることだった。運動靴とウェアを新しく買いそろえ、やる気は十分だった。\n\nところが、一週間もたたないうちに、足が痛くなってしまった。それでも無理をして走り続けたら、今度は歩くのもつらくなり、結局、一か月近く休むことになった。せっかく買った靴は、玄関に置かれたままになった。\n\nもう一度始めようと思ったとき、私は同じ職場で何年も走り続けている先輩に相談した。先輩の答えは意外なものだった。「最初は、話しながら走れるくらいのゆっくりした速さで、十分だけでいい。もう少し走りたいと思うところでやめるのが、続けるこつだよ」。\n\n本当にそれでいいのかと思ったが、言われたとおりにやってみた。十分はあっという間で、まだまだ走れそうだった。でも、そのおかげで、次の日も「また走りたい」と思えた。疲れが残らないので、雨の日以外は毎日続けられた。二か月ほどたつと、自然に二十分、三十分と走れるようになっていた。\n\n去年の秋には、町のマラソン大会で十キロを走ることができた。順位は後ろのほうだったが、ゴールしたときのうれしさは忘れられない。今振り返ると、最初に失敗したのは、早く結果を出そうと急ぎすぎたからだと思う。運動に限らず、何かを長く続けたいときは、はじめは少し足りないくらいがちょうどいいのかもしれない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-long-text-0005-1",
+				"stem": "筆者が走り始めたきっかけは何か。",
+				"choices": [
+					"新しい運動靴とウェアを買ったこと",
+					"職場の先輩に、一緒に走ろうと誘われたこと",
+					"健康診断で、運動が足りないと言われたこと",
+					"町のマラソン大会に出たいと思ったこと"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer started running after being told at a health check that they did not get enough exercise. The shoes and clothes were bought after deciding to run. The senior colleague was asked for advice only when restarting, and the marathon came years later.",
+					"ja": "健康診断で「運動が足りませんね」と言われたのがきっかけである。靴とウェアは、走ると決めてから買ったものである。先輩に相談したのは、もう一度始めようとしたときである。マラソン大会に出たのは去年のことである。"
+				}
+			},
+			{
+				"id": "n3-long-text-0005-2",
+				"stem": "最初に走り始めたとき、どうなったか。",
+				"choices": [
+					"雨の日が続いたので、一か月近く走れなかった。",
+					"毎朝五キロ走れたが、あきてやめてしまった。",
+					"足が痛くなったので、すぐに走るのをやめて病院に行った。",
+					"足が痛いのに無理をして走ったので、しばらく休むことになった。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer kept running on a sore foot until even walking hurt, and had to rest for almost a month. Rain is mentioned only later, as the one thing that stopped the daily runs. The writer did not lose interest, and did not stop at once but pushed on.",
+					"ja": "足が痛くなっても無理をして走り続け、歩くのもつらくなって、一か月近く休むことになった。雨の話は、二回目に始めたときのことである。あきてやめたのではない。痛くなってすぐにやめたのではなく、無理をして走り続けた。"
+				}
+			},
+			{
+				"id": "n3-long-text-0005-3",
+				"stem": "先輩のアドバイスに合うものはどれか。",
+				"choices": [
+					"楽な速さで短い時間走り、もっと走りたいと思うところでやめる。",
+					"毎日決まった距離を、同じ速さで走るようにする。",
+					"話しながら走れる友達を見つけて、一緒に走る。",
+					"疲れが残らないように、晴れの日だけ長く走る。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The advice was to run slowly enough to talk, for only ten minutes, and to stop while still wanting more. A fixed distance is close to the writer's first, failed plan. \"Slow enough to talk\" describes the speed, not a running partner, and long runs on fine days are not suggested.",
+					"ja": "話しながら走れるくらいのゆっくりした速さで十分だけ走り、もう少し走りたいところでやめる、というアドバイスである。毎日決まった距離を走るのは、失敗した最初の計画に近い。「話しながら走れる」は速さのことで、友達と走れという意味ではない。晴れの日に長く走れとは言っていない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0005-4",
+				"stem": "筆者の考えに合うものはどれか。",
+				"choices": [
+					"運動を始めるときは、まず道具をよくそろえることが大切だ。",
+					"何かを長く続けたいなら、最初から急いで結果を求めないほうがいい。",
+					"運動が足りない人は、毎日三十分以上走るべきだ。",
+					"失敗しないためには、経験のある人の言うとおりにするしかない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer thinks the first attempt failed from rushing for results, and that anything long-term should start a little short of enough. Buying gear came before the failure, so it is not the lesson. No daily minimum is recommended, and the writer does not claim that following experts is the only way.",
+					"ja": "最初の失敗は早く結果を出そうと急ぎすぎたからで、はじめは少し足りないくらいがちょうどいい、と考えている。道具をそろえたのは失敗した最初のときで、大切なこととしては書かれていない。毎日三十分以上走るべきだとは言っていない。経験のある人に従うしかないという考えでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "高校二年生の夏、オーストラリアで三週間ホームステイをした。ホストファミリーは、両親と小学生の男の子二人の四人家族だった。英語にはあまり自信がなかったが、家族はみんなゆっくり話してくれたので、生活にはすぐ慣れた。\n\n一番驚いたのは、夕食の時間だった。家族は毎晩六時には必ずテーブルにそろい、その日にあったことを一人ずつ話す。お父さんも、仕事を早めに終えて帰ってくる。私の家では、父は帰りが遅く、母と私も、それぞれ好きな時間に食べることが多かった。テレビを見ながら、ほとんど話さずに食べることもあった。\n\n最初の夜、「今日はどうだった？」と聞かれて、私は「楽しかったです」としか言えなかった。すると、下の男の子が「何が楽しかったの？」と聞いてきた。うまく答えられなかった私は、次の日から、__夕食で話すことを考えながら一日を過ごすようになった__。英語の言い方がわからないときは、絵をかいて説明した。家族は笑いながら、正しい言い方を教えてくれた。三週間で私の英語が上手になったのは、学校の授業より、この夕食の時間のおかげだと思う。\n\n日本に帰ってから、私は家族に、週に一度でいいから一緒に夕食を食べようと提案した。父は少し困った顔をしたが、毎週金曜日は早く帰ってくれるようになった。最初は会話が続かず、静かな食事だったが、今ではそれが、私が一週間で一番楽しみにしている時間になっている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-long-text-0006-1",
+				"stem": "ホストファミリーの夕食について、文章の内容と合うものはどれか。",
+				"choices": [
+					"毎晩決まった時間に、家族全員で食べていた。",
+					"テレビを見ながら、静かに食べることが多かった。",
+					"お父さんは仕事で帰りが遅く、あまり一緒に食べなかった。",
+					"それぞれが好きな時間に、一人で食べていた。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The host family always gathered at the table at six, and even the father came home early. Eating quietly in front of the TV, the father coming home late and eating at different times all describe the writer's own family in Japan.",
+					"ja": "ホストファミリーは毎晩六時に必ずそろい、お父さんも早めに帰ってくる。テレビを見ながら静かに食べること、父の帰りが遅いこと、好きな時間にそれぞれ食べることは、どれも日本の筆者の家のことである。"
+				}
+			},
+			{
+				"id": "n3-long-text-0006-2",
+				"stem": "__夕食で話すことを考えながら一日を過ごすようになった__とあるが、それはなぜか。",
+				"choices": [
+					"英語の授業で、発表をしなければならなかったから",
+					"夕食のとき、その日のことをもっと話せるようになりたかったから",
+					"男の子に、英語の間違いを笑われたから",
+					"日本の家族に、毎日メールで報告したかったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On the first night the writer could only say \"It was fun\" and could not answer the boy's \"What was fun?\", so the writer began planning what to say at dinner. No class presentation is mentioned. The boy asked a question rather than laughing at mistakes, and there are no emails home.",
+					"ja": "最初の夜、「楽しかったです」としか言えず、男の子の「何が楽しかったの？」にうまく答えられなかったからである。授業の発表の話はない。男の子は質問しただけで、間違いを笑ったわけではない。日本の家族へのメールの話もない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0006-3",
+				"stem": "筆者は、英語が上手になった一番の理由は何だと考えているか。",
+				"choices": [
+					"学校の授業で、たくさん練習したこと",
+					"家族がいつもゆっくり話してくれたこと",
+					"絵をかいて説明する練習をしたこと",
+					"毎晩の夕食で、家族と話をしたこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer credits the dinner times more than school lessons. The family speaking slowly helped the writer settle in, but is not given as the reason the writer's English improved. Drawing pictures was a way to get through moments at dinner, not practice in itself.",
+					"ja": "学校の授業より、夕食の時間のおかげだと述べている。家族がゆっくり話してくれたのは、生活にすぐ慣れた理由として書かれている。絵をかいたのは、夕食で言い方がわからないときの方法で、それ自体を練習したのではない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0006-4",
+				"stem": "日本に帰ってからの筆者の家族について、文章の内容と合うものはどれか。",
+				"choices": [
+					"毎晩六時に、家族全員で夕食を食べるようになった。",
+					"父が仕事を変えて、毎日早く帰れるようになった。",
+					"毎週金曜日に、家族で夕食を食べるようになった。",
+					"最初から、夕食のときにたくさん話をした。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The father started coming home early every Friday, so the family eats together once a week. Dinner at six every night is the host family's custom. The father did not change jobs, and at first the meals were quiet because conversation did not flow.",
+					"ja": "父は毎週金曜日に早く帰るようになり、週に一度、家族で夕食を食べている。毎晩六時に食べるのはホストファミリーの習慣である。父が仕事を変えたという話はない。最初は会話が続かず、静かな食事だった。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私の町では、毎年十月に秋祭りがある。祭りの中心は、子どもたちがたたく太鼓だ。私も小学生のころ、三年間参加した。\n\n練習は、祭りの二か月前から始まる。週に三回、夕方になると公民館に集まり、近所のおじさんたちに教えてもらう。楽譜はなく、おじさんたちがたたくのを見て、耳で覚える。最初はリズムが全然合わず、何度も同じところで止められた。夏休みも練習があって友達と遊べず、正直に言うと、やめたいと思ったこともある。\n\nそれでも続けられたのは、教えてくれた山田さんのおかげだ。山田さんは、ふだんはほとんど話さない、こわそうな人だった。でも、私がうまくできずに泣きそうになっていると、自分が子どものころの失敗の話をしてくれた。本番で緊張して、太鼓をたたく棒を落としてしまったことがあるという。「失敗しても、祭りは止まらない。だから大丈夫だ」。その言葉を聞いて、急に気持ちが楽になったのを覚えている。\n\n本番の日、町の人たちの前で太鼓をたたいたときの気持ちは、今でもはっきり覚えている。音が体の中に響き、見ている人たちの手をたたく音と一つになった。終わったあと、山田さんは何も言わずに、私の頭をなでてくれた。\n\n最近、町に住む子どもが減って、太鼓をたたく子どもが集まらなくなってきたと聞いた。そこで、今年から私も教える側として、練習に参加することにした。山田さんのように上手には教えられないかもしれない。でも、あの日の気持ちを、次の子どもたちにも味わってほしいと思っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-long-text-0007-1",
+				"stem": "太鼓の練習について、文章の内容と合うものはどれか。",
+				"choices": [
+					"祭りの二週間前から、毎日練習した。",
+					"楽譜を使わず、大人がたたくのを見て覚えた。",
+					"子どもたちだけで集まって、練習した。",
+					"夏休みは練習が休みだったので、友達と遊べた。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "There was no sheet music; the children learned by watching and listening to the men play. Practice began two months before, three times a week, not daily for two weeks. Local men taught the children, and practice continued through the summer holidays, so the writer could not play with friends.",
+					"ja": "楽譜はなく、おじさんたちがたたくのを見て、耳で覚えた。練習は二か月前から週に三回で、二週間前から毎日ではない。近所のおじさんたちが教えていたので、子どもだけではない。夏休みも練習があり、友達と遊べなかった。"
+				}
+			},
+			{
+				"id": "n3-long-text-0007-2",
+				"stem": "山田さんの失敗の話を聞いて、筆者はどうなったか。",
+				"choices": [
+					"失敗をこわがる気持ちが小さくなった。",
+					"本番で棒を落とさないように、もっと練習するようになった。",
+					"山田さんが厳しい人だとわかって、こわくなった。",
+					"太鼓をやめたいと、山田さんに相談した。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Hearing that the festival goes on even after a mistake, the writer suddenly felt at ease. Dropping the stick was Yamada's own childhood mistake, not something the writer then practised to avoid. Yamada turned out to be kind, not strict, and the writer never told him about wanting to quit.",
+					"ja": "「失敗しても、祭りは止まらない」と聞いて、急に気持ちが楽になった。棒を落としたのは山田さんの子どものころの失敗である。山田さんはこわそうに見えたが、実は優しい人だった。やめたいと思ったことはあるが、山田さんに相談したとは書いていない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0007-3",
+				"stem": "本番が終わったあと、山田さんはどうしたか。",
+				"choices": [
+					"筆者の失敗を、優しく注意した。",
+					"筆者に、来年も参加するように言った。",
+					"何も言わずに、筆者の頭をなでた。",
+					"子どものころの失敗の話をしてくれた。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After the performance Yamada silently patted the writer's head. He said nothing, so neither a gentle correction nor an invitation for next year fits. He told the story of his childhood mistake earlier, during practice.",
+					"ja": "本番のあと、山田さんは何も言わずに筆者の頭をなでた。何も言わなかったので、注意したり、来年も参加するように言ったりはしていない。子どものころの失敗の話をしたのは、練習のときである。"
+				}
+			},
+			{
+				"id": "n3-long-text-0007-4",
+				"stem": "筆者が今年から練習に参加するのは、なぜか。",
+				"choices": [
+					"山田さんに、教える人になってほしいと頼まれたから",
+					"大人になって、もう一度太鼓をたたきたくなったから",
+					"山田さんより上手に教えられると思ったから",
+					"子どもたちにも、自分が本番で感じた気持ちを知ってほしいから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Fewer children take part now, and the writer wants the next children to feel what the writer felt that day. Yamada did not ask the writer. The writer joins as a teacher, not to play again, and says they may not teach as well as Yamada.",
+					"ja": "太鼓をたたく子どもが減っていると聞き、あの日の気持ちを次の子どもたちにも味わってほしいと思ったからである。山田さんに頼まれたという話はない。教える側として参加するので、自分がたたきたいからではない。山田さんのようには教えられないかもしれないと言っている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "近所のスーパーに、セルフレジが入って一年になる。客が自分で商品のバーコードを読み、お金を払う機械だ。最初は使い方がわからず、店員さんを呼んでばかりいたが、今ではすっかり慣れた。並ぶ時間が短くなり、急いでいるときには本当に助かる。\n\nある日、いつものようにセルフレジに並んでいると、前にいたおばあさんが、機械の前で困っていた。画面の文字が小さくて読めないらしい。私が手伝おうとすると、おばあさんは「ありがとう。でも、私はやっぱり人のいるレジがいいわ」と言って、ふつうのレジのほうへ行ってしまった。\n\n後で店員さんから聞いた話だが、そのおばあさんは一人で暮らしていて、レジの店員さんと話すのを毎日の楽しみにしているそうだ。「今日は寒いですね」「このみかん、甘いですよ」。そんな短い会話が、一日で誰かと話すただ一度の時間だという人もいるのだろう。\n\n機械は速くて、間違いも少ない。働く人が足りない店にとっては、とても役に立つ。私も、これからセルフレジはもっと増えていくと思うし、それが悪いことだとは思わない。ただ、レジは、__お金を払うためだけの場所ではなかった__のかもしれない。\n\n最近、私は時間のある日には、わざわざふつうのレジに並ぶようにしている。店員さんと一言二言話すだけだが、不思議と気持ちが明るくなる。便利さを選ぶか、人とのつながりを選ぶか。どちらか一つに決めるのではなく、その日の自分に合わせて選べることが、大切なのだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-long-text-0008-1",
+				"stem": "セルフレジについて、筆者が今感じていることはどれか。",
+				"choices": [
+					"使い方が難しいので、今でも店員さんを呼ぶことが多い。",
+					"機械なので、間違いが多くて困る。",
+					"客がお金を払わなくてもいいので、便利だ。",
+					"慣れれば、並ぶ時間が短くなって便利だ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Now used to it, the writer finds that queues are shorter, which helps when in a hurry. Calling staff all the time was only at the start. The writer says machines make few mistakes, and customers still pay, just by themselves.",
+					"ja": "今ではすっかり慣れ、並ぶ時間が短くなって、急いでいるときに助かると言っている。店員さんを呼んでばかりいたのは最初のころである。機械は間違いが少ないと述べている。客は自分でお金を払うので、払わなくてもいいわけではない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0008-2",
+				"stem": "おばあさんがふつうのレジに行ったのは、なぜだと考えられるか。",
+				"choices": [
+					"筆者に手伝ってもらっても、機械が使えなかったから",
+					"セルフレジの列が長くて、待てなかったから",
+					"店員さんと話すのを楽しみにしているから",
+					"ふつうのレジのほうが、値段が安いから"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer later learns that she lives alone and looks forward to chatting with the cashier every day. She thanked the writer but declined the help, so she never tried the machine with the writer. The queue length and prices are not mentioned.",
+					"ja": "おばあさんは一人で暮らしていて、レジの店員さんと話すのを毎日の楽しみにしていると後でわかった。筆者の手伝いは断ったので、手伝ってもらっても使えなかったのではない。列の長さや値段の話はない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0008-3",
+				"stem": "__お金を払うためだけの場所ではなかった__とあるが、どういう意味か。",
+				"choices": [
+					"レジでは、お金のほかにポイントカードも使えた。",
+					"レジは、客と店員が言葉をかわす場所でもあった。",
+					"レジは、店員が商品を袋に入れてくれる場所でもあった。",
+					"レジでは、商品の説明を聞いてから買う物を決めた。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The paragraph before tells how short chats with the cashier can be someone's only conversation of the day, so the till was also a place to talk. Point cards and bagging are not mentioned. Remarks such as \"these mandarins are sweet\" are small talk at payment, not advice that decides what to buy.",
+					"ja": "前の段落で、レジでの短い会話が、一日で誰かと話すただ一度の時間だという人もいると述べている。つまりレジは、人と話す場所でもあったということである。ポイントカードや袋に入れる話はない。「このみかん、甘いですよ」は会話の例で、買う物を決めるための説明ではない。"
+				}
+			},
+			{
+				"id": "n3-long-text-0008-4",
+				"stem": "筆者の考えに合うものはどれか。",
+				"choices": [
+					"便利さと人とのつながりを、その時々で選べることが大切だ。",
+					"セルフレジは人とのつながりをなくすので、減らしたほうがいい。",
+					"これからは、すべてのレジをセルフレジにしたほうがいい。",
+					"時間がある日もない日も、ふつうのレジを使ったほうがいい。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer concludes that rather than picking one, being able to choose according to the day is what matters. The writer does not think more self-checkouts are bad, so reducing them is wrong, but does not want only machines either. The writer uses the staffed till only on days with time to spare.",
+					"ja": "どちらか一つに決めるのではなく、その日の自分に合わせて選べることが大切だと述べている。セルフレジが増えることは悪くないと言っているので、減らすべきだという考えではない。すべてを機械にするべきだとも言っていない。ふつうのレジに並ぶのは、時間のある日だけである。"
+				}
+			}
+		]
+	}
+]

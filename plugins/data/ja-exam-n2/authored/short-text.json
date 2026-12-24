@@ -1,0 +1,1162 @@
+[
+	{
+		"id": "n2-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "頼まれた仕事を断るのは苦手だ。断ると相手をがっかりさせてしまう気がして、つい引き受けてしまう。相手の顔を見ると、なおさら言い出しにくい。しかし、引き受けすぎた結果、締め切りに間に合わず、かえって迷惑をかけたことが何度もある。最近は、すぐに返事をせず、まず今抱えている仕事を確認するようにしている。そのうえで無理だと思えば、いつまでならできるかを伝える。はっきり断るよりも、できる範囲を示すほうが、相手にとっても予定が立てやすいようだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0001-1",
+				"stem": "筆者が言いたいことは何か。",
+				"choices": [
+					"締め切りに間に合わせるには、頼まれたらすぐに返事をすることが大切だ。",
+					"仕事を頼まれたら、自分の状況を確かめて、できる範囲を相手に伝えるほうがよい。",
+					"無理な仕事は、相手のためにも、その場ではっきり断ったほうがよい。",
+					"相手をがっかりさせないために、頼まれた仕事はできるだけ引き受けるべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer now checks their workload first and, if a task is too much, says by when they could do it, which helps the other person plan. Taking on everything is what caused the trouble. The writer prefers showing what is possible to a flat refusal (はっきり断るよりも), and deliberately does not reply at once.",
+					"ja": "筆者は、まず自分の仕事を確認し、無理ならいつまでならできるかを伝えるようにしている。そのほうが相手も予定を立てやすいと述べている。何でも引き受けたことで迷惑をかけたので、できるだけ引き受けるという考えは合わない。「はっきり断るよりも」できる範囲を示すほうがよいとしており、また「すぐに返事をせず」とあるので、すぐ返事をするのも逆である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "営業部の皆様\n\nお疲れ様です。総務課の田村です。\n明日10時からの営業会議ですが、予定していた第一会議室の空調が故障したため、5階の第三会議室に変更します。時間に変更はありません。第三会議室は、エレベーターを降りて右側の奥にあります。\nなお、第三会議室にはプロジェクターがありませんので、資料を画面に映す予定の方は、各自ノートパソコンをお持ちください。部屋の大型モニターにつないで使えます。\nよろしくお願いいたします。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0002-1",
+				"stem": "資料を画面に映して説明したい人は、どうすればよいか。",
+				"choices": [
+					"第一会議室のプロジェクターを第三会議室に運んでおく。",
+					"総務課でプロジェクターを借りて、第三会議室に持っていく。",
+					"自分のノートパソコンを第三会議室に持っていく。",
+					"資料を印刷して、出席者の人数分用意しておく。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Room 3 has no projector, so those who want to show material should bring their own laptop and connect it to the room's large monitor. Nothing is said about borrowing a projector from 総務課 or moving the one from Room 1, and printing copies is not asked for.",
+					"ja": "第三会議室にはプロジェクターがないので、各自ノートパソコンを持ってきて、部屋の大型モニターにつなぐよう求めている。総務課でプロジェクターを借りることや、第一会議室のプロジェクターを運ぶことは書かれていない。資料を印刷するようにも言われていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "マンション住民の皆様へ\n\n給水設備の点検のため、下記の時間、断水いたします。\n日時：6月14日（土）午前9時～午後1時\n断水中は、台所、浴室、トイレの水が使えません。必要な水は、前日までにくみ置きをお願いします。\n点検後、水を出し始めたときに、にごった水が出ることがあります。その場合は、透明になるまでしばらく流してからお使いください。\nご不便をおかけしますが、ご協力をお願いいたします。\n\n管理組合"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0003-1",
+				"stem": "点検が終わった後に水を使うとき、住民はどうするよう求められているか。",
+				"choices": [
+					"管理組合に連絡して、水が使えるか確かめてから使う。",
+					"前の日にくんでおいた水を、先に使い切ってから使う。",
+					"水がにごっていなくても、しばらく流してから使う。",
+					"水がにごっていたら、透明になるまで流してから使う。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Residents are asked to let the water run until it is clear only if it comes out cloudy (その場合は). Running it even when it is clear is not asked, and there is no need to call the management association. Storing water the day before is for the time of the outage, not something to use up first.",
+					"ja": "点検後ににごった水が出た場合だけ、透明になるまで流してから使うよう求めている。にごっていないときにも流すようには言われておらず、管理組合に連絡する必要もない。くみ置きの水は断水中のためのもので、先に使い切るようには書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "小学生のころ、毎週日曜日になると祖父と近くの川へ釣りに行った。祖父は魚がかからなくても、少しも気にしなかった。帰り道に私がつまらなそうな顔をしていても、祖父の機嫌はいつもよかった。私が「今日もだめだったね」と言うと、「水の音を聞きに来たと思えばいい」と笑った。当時の私には、__それ__がただの負け惜しみにしか聞こえなかった。大人になり、仕事に追われる毎日を送るようになった今、ようやく祖父の気持ちが少しわかる気がする。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0004-1",
+				"stem": "__それ__は何を指しているか。",
+				"choices": [
+					"毎週日曜日に祖父と川へ釣りに行く習慣",
+					"今日も魚がとれなかったという筆者の言葉",
+					"魚がとれなくても、水の音を聞きに来たと思えばよいという祖父の言葉",
+					"魚がかからなくても少しも気にしない祖父の様子"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "それ is what sounded (聞こえなかった) like a sore loser's excuse, which is the grandfather's remark about coming to listen to the water. The writer's own words are not an excuse, and a look or a habit cannot be heard as an excuse.",
+					"ja": "「負け惜しみにしか聞こえなかった」とあるので、「それ」は耳で聞いた言葉で、負け惜しみのように聞こえるものである。それは「水の音を聞きに来たと思えばいい」という祖父の言葉である。筆者自身の言葉は負け惜しみではなく、祖父の様子や釣りの習慣は「聞こえる」ものではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "バナナを冷蔵庫に入れると、皮が黒くなってしまうことがある。バナナはもともと暖かい地域で育つ果物で、低い温度に弱いからだ。そのため、買ってきたバナナは、冷蔵庫ではなく、風通しのよい涼しい場所に置くのがよいとされる。ただし、十分に熟したものを長く保存したい場合は、一本ずつラップで包んで野菜室に入れるという方法もある。皮の色は変わっても、中身はしばらくおいしく食べられる。黒くなった皮を見ただけで捨ててしまうのは、もったいない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0005-1",
+				"stem": "この文章の内容に合うものはどれか。",
+				"choices": [
+					"買ってきたバナナは、すぐに一本ずつラップで包んでおくのがよい。",
+					"バナナは低い温度に弱いので、どんな場合も冷蔵庫に入れてはいけない。",
+					"冷蔵庫で皮が黒くなったバナナは、中身も傷んでいるので食べないほうがよい。",
+					"熟したバナナは、包んで野菜室に入れておけば、しばらくは中身がおいしく食べられる。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Well-ripened bananas can be wrapped and kept in the vegetable drawer, and the inside stays good for a while. ただし shows there is an exception to never refrigerating them, the text says the inside is still good even if the skin darkens, and wrapping is for ripe bananas to be kept long, not for ones just bought.",
+					"ja": "十分に熟したバナナは、ラップで包んで野菜室に入れておけば、中身はしばらくおいしく食べられるとある。「ただし」と例外が述べられているので、どんな場合も冷蔵庫に入れてはいけないわけではない。皮の色が変わっても中身はおいしいので、食べないほうがよいというのも合わない。ラップで包むのは熟したものを長く保存する場合で、買ってすぐではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "株式会社みどり食品\n山本様\n\nいつもお世話になっております。北川商事の佐藤です。\n先日ご依頼いただいた見積書を添付いたしましたので、ご確認ください。\nなお、お問い合わせのあった配送料については、ご注文の量によって変わるため、見積書には含めておりません。毎月のおおよそのご注文量をお知らせいただければ、配送料を含めた金額を改めてお送りいたします。\nご不明な点がございましたら、お気軽にご連絡ください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0006-1",
+				"stem": "佐藤さんは山本さんに何をしてほしいと言っているか。",
+				"choices": [
+					"配送料を含めた見積書を作って、送り返してほしい。",
+					"見積書の金額でよければ、すぐに注文してほしい。",
+					"毎月どのくらい注文する予定か、だいたいの量を知らせてほしい。",
+					"配送料がいくらになるか、配送会社に問い合わせてほしい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The delivery charge depends on the amount ordered, so 佐藤さん asks for the rough monthly order to work it out. It is 佐藤さん who will send a quote including delivery, not 山本さん. Ordering at once and asking a delivery firm are not mentioned.",
+					"ja": "配送料は注文の量で変わるので、毎月のおおよその注文量を知らせてほしいと頼んでいる。配送料を含めた金額を送るのは佐藤さんのほうで、山本さんではない。すぐに注文することや、配送会社に問い合わせることは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "通勤の電車では、いつもイヤホンで音楽を聞いていた。ところが先日、イヤホンを家に忘れてしまい、仕方なく何も聞かずに過ごした。初めは落ち着かず、何度も窓の外を眺めた。すると、隣の学生たちの楽しそうな会話や、駅に着くたびに変わる発車のメロディーなど、これまで気づかなかった音が次々に耳に入ってきた。毎日同じ電車に乗っていながら、私は周りの音を自分で閉め出していたのだ。それ以来、週に一度はイヤホンを使わない日を作っている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0007-1",
+				"stem": "筆者が気づいたことは何か。",
+				"choices": [
+					"自分がいつも、周りの音を自分から聞かないようにしていたということ",
+					"イヤホンを使わないほうが、通勤の疲れが少ないということ",
+					"駅ごとに違う発車のメロディーのほうが、音楽より楽しいということ",
+					"電車の中で音楽を聞くと、周りの人の迷惑になるということ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "私は周りの音を自分で閉め出していたのだ: the writer realised they had been shutting out the sounds around them. The departure melodies are one of the sounds noticed, not judged better than music. Disturbing others and feeling less tired are not mentioned.",
+					"ja": "「私は周りの音を自分で閉め出していたのだ」とあり、自分で周りの音を聞かないようにしていたことに気づいている。発車のメロディーは気づいた音の一つで、音楽より楽しいとは書かれていない。周りの人の迷惑や、疲れについては述べられていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "市立中央図書館からのお知らせ\n\n蔵書点検のため、3月3日（月）から3月9日（日）まで休館いたします。\n休館中も、本の返却は正面入口横の返却ポストで受け付けます。ただし、CDやDVDは壊れるおそれがありますので、ポストには入れず、開館後にカウンターへお返しください。\nなお、休館中に返却期限を迎える資料は、期限を3月16日まで延長いたします。手続きは必要ありません。\nご不便をおかけしますが、ご理解のほどよろしくお願いいたします。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0008-1",
+				"stem": "3月5日が返却期限のDVDを借りている人は、どうすればよいか。",
+				"choices": [
+					"期限を延ばす手続きをしてから、カウンターに返す。",
+					"休館中に、図書館のカウンターに返す。",
+					"3月5日までに、正面入口横の返却ポストに入れる。",
+					"3月16日までに、図書館のカウンターに返す。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The due date falls while the library is closed, so it moves to 16 March with no paperwork, and DVDs must go to the counter after reopening, not into the box. The counter is not open during the closure, and no extension procedure is needed.",
+					"ja": "3月5日は休館中なので、期限は手続きなしで3月16日まで延びる。DVDは返却ポストに入れず、開館後にカウンターに返すよう書かれている。休館中はカウンターが開いておらず、期限を延ばす手続きも必要ない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "山田先生\n\n寒い日が続いておりますが、お元気でいらっしゃいますか。\n先日は、お忙しいところ、私の就職のことでご相談に乗っていただき、本当にありがとうございました。先生に「迷ったら、十年後の自分が何をしていたいかを考えなさい」と言っていただいたおかげで、気持ちが決まりました。おかげさまで、春から、子どものころから憧れていた出版社で働くことになりました。\n落ち着いたら、改めてご挨拶に伺います。どうぞお体を大切になさってください。\n\n中村美香"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0009-1",
+				"stem": "この手紙で、中村さんが一番伝えたいことは何か。",
+				"choices": [
+					"春から働く出版社を先生に紹介してもらったことへのお礼",
+					"寒い日が続くので、体に気をつけてほしいという気持ち",
+					"出版社で働くことについて、もう一度相談に乗ってほしいという頼み",
+					"先生の助言のおかげで進路を決められたことへのお礼"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The core of the letter is thanks: the teacher's advice helped 中村さん decide, and she will work at the publisher she admired. The teacher gave advice but did not introduce the company, no further consultation is asked for, and the remarks on the weather and health are the usual opening and closing courtesies.",
+					"ja": "手紙の中心は、先生の言葉のおかげで気持ちが決まり、憧れの出版社に就職できたことへのお礼である。先生は助言をしただけで、出版社を紹介したとは書かれていない。もう一度相談してほしいとは頼んでおらず、寒さや体の話は手紙の初めと終わりの挨拶である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ミツバチは、花の蜜を見つけると巣に戻り、仲間の前で体を振りながら八の字を描くように動く。これは「ダンス」と呼ばれ、蜜のある場所を仲間に知らせる方法だと考えられている。体を振りながらまっすぐ進む方向が、太陽の方向を基準にした花の方向を表し、まっすぐ進む時間の長さが花までの距離を表すという。仲間はそのダンスを見て、花のある場所へ飛んでいく。言葉を持たない小さな虫が、こうして正確な情報を伝え合っていることには驚かされる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0010-1",
+				"stem": "ミツバチのダンスについて、この文章の内容に合うものはどれか。",
+				"choices": [
+					"まっすぐ進む時間が長いほど、花が遠くにあることを表している。",
+					"体を振る回数で、見つけた蜜の量を仲間に伝えている。",
+					"太陽が出ていない日には、八の字を描かずに円を描いて動く。",
+					"巣に戻る前に、花の近くで仲間を呼び集めるために踊る。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The time spent going straight shows the distance to the flowers, so a longer run means farther away. The text says nothing about showing the amount of nectar or about cloudy days, and the dance is done back at the nest (巣に戻り), not near the flowers.",
+					"ja": "まっすぐ進む時間の長さが花までの距離を表すとあるので、長いほど遠いことになる。蜜の量を伝えることや、太陽が出ていない日のことは書かれていない。ダンスは巣に戻ってから仲間の前でするもので、花の近くで踊るのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "鈴木さんへ\n\n午後、A社の森さんから電話がありました。来週の打ち合わせの件で、資料を一部変更したいそうです。新しい資料は今日中にメールで送ってくださるとのことです。変更した部分には、赤い線を引いておくとおっしゃっていました。届いたら内容を確認して、明日の朝までに、受け取った旨を森さんに連絡してください。打ち合わせの日時に変更はないそうです。\nなお、私は明日から出張のため、木曜日まで不在です。\n\n6月3日 15:20　高橋"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0011-1",
+				"stem": "このメモを読んだ鈴木さんは、何をしなければならないか。",
+				"choices": [
+					"打ち合わせの日時を変更するよう、森さんに電話で頼む。",
+					"新しい資料を作って、今日中に森さんにメールで送る。",
+					"新しい資料を確認して、木曜日までに高橋さんに報告する。",
+					"森さんからのメールを確認し、受け取ったことを明日の朝までに森さんに伝える。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "森さん will send the new material, and 鈴木さん must check it and tell 森さん by tomorrow morning that it arrived. 森さん, not 鈴木さん, is making the material, the meeting date stays the same, and 高橋さん is away until Thursday and asks for no report.",
+					"ja": "新しい資料を送ってくるのは森さんで、鈴木さんはそれを確認し、明日の朝までに受け取ったことを森さんに連絡する。資料を作るのは鈴木さんではない。打ち合わせの日時は変わらず、高橋さんは木曜日まで出張で、報告も求めていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "新しい職場に移ったばかりのころ、会議の資料に数字の間違いがあり、上司に注意された。確認したつもりだったので、悔しかった。しかも、似たような間違いを、その後も二度続けてしまった。それからは、資料を作り終えたら一晩置いて、翌朝もう一度見直すことにした。作った直後は、頭の中にある正しい数字が見えてしまい、紙の上の間違いに気づきにくいからだ。一晩たつと、他人が作った資料のように落ち着いて読める。このやり方を始めてから、__同じ失敗__はほとんどしていない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0012-1",
+				"stem": "__同じ失敗__とは何か。",
+				"choices": [
+					"会議の前の晩になってから、資料を作り始めること",
+					"数字の間違いに気づかないまま、資料を出してしまうこと",
+					"新しい職場で、上司に厳しく注意されてしまうこと",
+					"資料を作るのに、時間がかかりすぎてしまうこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The failure was handing in material with a wrong figure that the writer had missed, and checking it the next morning prevents it. Being told off was the result, not the failure itself. Taking too long and starting the night before are not mentioned as the problem.",
+					"ja": "筆者の失敗は、確認したつもりでも数字の間違いに気づかず、資料を出してしまったことで、翌朝見直すことでそれを防いでいる。上司に注意されたのは失敗の結果であって、失敗そのものではない。時間がかかることや、前の晩に作り始めることは問題として書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "スポーツクラブ「アクア」会員の皆様\n\n4月1日より、施設の利用時間を午前7時から午後11時までに延長いたします。これに伴い、月会費を現在の7,000円から7,500円に改定させていただきます。\nなお、平日の昼間だけ利用できる「デイ会員」の方は、会費に変更はございません。\nまた、会費改定を機に退会をご希望の方は、3月20日までに受付で手続きをお済ませください。3月21日以降のお手続きの場合、4月分の会費は新しい金額でいただきます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0013-1",
+				"stem": "このお知らせの内容に合うものはどれか。",
+				"choices": [
+					"デイ会員の会費は、4月以降も変わらない。",
+					"4月から、デイ会員も夜の時間に利用できるようになる。",
+					"3月中に退会の手続きをすれば、4月分の会費はかからない。",
+					"4月から、すべての会員の会費が500円上がる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Day members' fees do not change. So not every member pays 500 yen more. Leaving after 20 March still costs April's fee at the new rate, and day members remain limited to weekday daytime.",
+					"ja": "「デイ会員」の会費は変わらないとある。したがって、全員の会費が上がるわけではない。3月21日以降に退会の手続きをすると4月分の会費がかかるので、3月中ならよいわけではない。デイ会員は平日の昼間だけ利用できる会員で、夜も使えるようになるとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "子どもが「退屈だ」と言うと、親はつい何かすることを与えたくなる。ゲームを渡したり、習い事を増やしたりするのもその一つだ。しかし、退屈な時間は、子どもにとって決して無駄ではない。何もすることがないからこそ、子どもは自分で遊びを考え出す。段ボール箱が家になり、空き缶が楽器になる。大人から見ればただのごみでも、子どもにとっては大切な道具なのだ。そうした工夫の力は、大人が先回りして楽しみを用意してしまうと、育つ機会を失ってしまうのではないだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0014-1",
+				"stem": "筆者が言いたいことは何か。",
+				"choices": [
+					"子どもには、ゲームより段ボール箱のような物で遊ばせるほうがよい。",
+					"子どもが退屈している時間は、自分で工夫する力を育てる機会になる。",
+					"習い事を増やしすぎると、子どもは勉強が嫌いになってしまう。",
+					"子どもが退屈しないように、親はいろいろな遊び道具を用意するべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Having nothing to do makes children invent games, so bored time grows their resourcefulness. Providing things for them is what the writer warns against. The box and the can are examples of children's own ideas, not a recommendation of toys, and dislike of study is not discussed.",
+					"ja": "何もすることがないからこそ子どもは遊びを考え出すので、退屈な時間は工夫する力を育てると述べている。親が遊び道具を用意するのは、筆者が問題だとしていることである。段ボール箱や空き缶は子どもの工夫の例で、それで遊ばせるべきだという主張ではない。勉強が嫌いになることは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "株式会社ハル工房\n佐々木様\n\nいつもお世話になっております。青空文具の木村です。\nこのたびご注文いただいたノート500冊ですが、印刷工場の機械の故障により、お約束の5月10日までにすべてをお届けすることができなくなりました。誠に申し訳ございません。\n現在、250冊は準備ができておりますので、こちらを予定どおり10日にお送りし、残りは5月17日までにお届けしたいと考えております。この方法でよろしいか、ご返信いただけますでしょうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0015-1",
+				"stem": "木村さんは、佐々木さんに何を求めているか。",
+				"choices": [
+					"機械の故障について、印刷工場に問い合わせること",
+					"ノートを二回に分けて届けることでよいかどうか、返事をすること",
+					"準備ができた250冊を、5月10日に受け取りに来ること",
+					"5月17日までに、注文を取り消すかどうか決めること"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "木村さん proposes sending 250 notebooks on the 10th and the rest by the 17th, and asks whether this is acceptable. Cancelling the order and contacting the factory are not mentioned, and the 250 copies will be sent, not collected.",
+					"ja": "木村さんは、250冊を10日に送り、残りを17日までに届けるという方法でよいか、返信してほしいと頼んでいる。注文の取り消しや、印刷工場への問い合わせは書かれていない。250冊は送るのであって、受け取りに来てもらうのではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ハザードマップとは、洪水や土砂崩れなどの災害が起きたとき、どの地域にどのような危険があるかを示した地図である。多くの市や町が作っており、役所で受け取れるほか、インターネットでも見ることができる。最近では、スマートフォンで今いる場所の危険を確かめられるものも増えた。ただ、地図を持っているだけでは役に立たない。自分の家や職場がどんな危険のある場所にあるのか、避難する場所までどの道を通って行くのかを、災害が起きる前に家族で確かめておくことが大切だ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0016-1",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"災害が起きたら、すぐにハザードマップで避難する場所を探すべきだ。",
+					"市や町は、もっとわかりやすいハザードマップを作るべきだ。",
+					"災害に備えて、ハザードマップで危険や避難の道を前もって確かめておくべきだ。",
+					"ハザードマップは、役所で受け取るよりインターネットで見るほうが便利だ。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Having the map is not enough; the dangers and the route should be checked with the family before a disaster. Looking for shelter only after a disaster strikes is what 災害が起きる前に warns against. The two ways of getting the map are not compared, and the writer does not criticise the towns' maps.",
+					"ja": "地図を持っているだけでは役に立たず、災害が起きる前に危険や避難の道を家族で確かめておくことが大切だと述べている。災害が起きてから探すのでは「起きる前に」と合わない。役所とインターネットのどちらが便利かは比べておらず、市や町の地図をわかりにくいとも言っていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "近隣の皆様へ\n\nいつもお世話になっております。305号室の大野です。\nこのたび、自宅の台所とお風呂の工事を行うことになりました。期間は9月8日（月）から12日（金）までの5日間で、作業は午前9時から午後5時までの予定です。\n工事中は、大きな音が出たり、作業の車がマンションの前に止まったりすることがあります。ご迷惑をおかけしますが、どうぞよろしくお願いいたします。\nお気づきの点がございましたら、305号室までお知らせください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0017-1",
+				"stem": "大野さんがこの手紙を書いた目的は何か。",
+				"choices": [
+					"マンション全体で工事が行われることを、住民に知らせること",
+					"工事の車を止める場所を、近所の人に貸してほしいと頼むこと",
+					"近所の工事の音がうるさいので、作業の時間を短くしてほしいと頼むこと",
+					"自分の部屋の工事で迷惑をかけることを前もって知らせ、理解を求めること"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "大野さん is having work done on their own kitchen and bath, and writes in advance to apologise for the noise and the vehicles. 大野さん is the one causing the noise, not complaining about it, the work is in one flat, not the whole building, and no parking space is asked for.",
+					"ja": "大野さんは自分の部屋の台所とお風呂の工事をするので、音や車で迷惑をかけることを前もって知らせ、理解を求めている。音を出すのは大野さんのほうで、苦情を言っているのではない。工事は大野さんの部屋だけでマンション全体ではなく、駐車場所を借りたいとも書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "家の近くに、小さな定食屋がある。メニューは日替わりの一種類だけで、何が出てくるかは座るまでわからない。苦手な魚の日もあれば、大好きなハンバーグの日もある。初めはそれが不安だったが、通ううちに、選ばなくていいことの気楽さに気づいた。出された物を食べるだけなのだから、迷う必要がない。毎日、仕事では何かを決めることばかり求められている。昼ご飯ぐらい、誰かに任せてしまいたい日もある。忙しい人ほど、__そういう店__を必要としているのかもしれない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0018-1",
+				"stem": "__そういう店__とは、どのような店か。",
+				"choices": [
+					"客が料理を自分で選ばなくても済む店",
+					"仕事の話をしながら食事ができる店",
+					"日によって違う店主が料理を作る店",
+					"客が好きな料理を自由に注文できる店"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer values not having to choose (選ばなくていいことの気楽さ) and leaving lunch to someone else, so そういう店 is a place where the customer does not have to choose. Ordering freely is the opposite, and nothing is said about changing cooks or talking about work.",
+					"ja": "筆者は「選ばなくていいことの気楽さ」に気づき、昼ご飯ぐらい誰かに任せたいと述べているので、客が料理を選ばなくても済む店のことである。好きな料理を自由に注文できる店は逆である。日替わりなのはメニューで、店主が変わるのではない。仕事の話をすることも書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "後期の履修登録についてのお知らせ\n\n後期の履修登録期間は、9月20日（金）から9月27日（金）までです。登録は大学のウェブサイトから行ってください。\n人数制限のある授業は、登録期間の初日に抽選を行います。抽選を希望する場合は、9月19日（木）までに、ウェブサイトの抽選申込ページから申し込んでください。結果は20日の正午に発表します。\n期間を過ぎてからの登録は、原則として受け付けません。\n\n教務課"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0019-1",
+				"stem": "人数制限のある授業を受けたい学生は、まず何をしなければならないか。",
+				"choices": [
+					"9月27日までに、ウェブサイトで履修登録をする。",
+					"9月20日に、教務課の窓口で抽選を受ける。",
+					"9月20日の正午に、ウェブサイトで抽選の結果を確かめる。",
+					"9月19日までに、ウェブサイトで抽選に申し込む。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "For classes with a limit, the first step is to apply for the lottery on the website by 19 September. The lottery is not drawn by students at the office, registration by the 27th comes after the lottery, and checking the result at noon on the 20th can only come after applying.",
+					"ja": "人数制限のある授業は抽選があり、まず9月19日までにウェブサイトで抽選に申し込む必要がある。抽選は大学が行うもので、学生が教務課で受けるのではない。27日までの履修登録は抽選の後のことである。20日の正午に結果を確かめるのは、抽選に申し込んだ後のことである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "旅先では、スマートフォンの地図を使えば、迷わずに目的地に着ける。便利になったものだと思う。知らない町でも、駅から店まで一度も人に尋ねずに歩けてしまう。ただ、以前、地図アプリが使えない山の村で道に迷い、畑にいた女性に道を尋ねたことがある。女性は道を教えてくれただけでなく、村の古い神社の話まで聞かせてくれた。その旅で一番よく覚えているのは、目的地の景色ではなく、その女性との会話だ。迷うことにも、旅の楽しみが隠れているのかもしれない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0020-1",
+				"stem": "筆者が言いたいことは何か。",
+				"choices": [
+					"旅先では、地図アプリより地元の人に道を聞くほうが確実だ。",
+					"道に迷うことが、旅のよい思い出につながることもある。",
+					"地図アプリが使えない場所もあるので、紙の地図を持って行くべきだ。",
+					"旅の一番の楽しみは、目的地の景色を見ることにある。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Getting lost led to the talk the writer remembers best, so there can be pleasure in losing one's way. The writer does not say locals are more reliable than apps, nor recommend paper maps, and the scenery is explicitly what the writer remembers less (景色ではなく).",
+					"ja": "道に迷ったことで女性と話すことができ、それが旅で一番の思い出になった。そこから、迷うことにも旅の楽しみがあると述べている。地元の人に聞くほうが確実だとは言っておらず、紙の地図を勧めてもいない。「目的地の景色ではなく」とあるので、景色が一番の楽しみだというのも逆である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "社員各位\n\n経理部の石井です。\n来月1日から、交通費や出張費の精算は、すべて新しいシステムで行うことになりました。これまでの紙の申請書は、今月末で受け付けを終了します。\n新しいシステムを使うには、事前に利用登録が必要です。社内ポータルの「経理」のページから、今月20日までに登録を済ませてください。使い方の説明会は、15日と18日の午後3時から、本社3階の会議室で行います。参加は自由です。\n不明な点は、経理部の石井（内線215）までお問い合わせください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0021-1",
+				"stem": "このメールを読んだ社員がしなければならないことは何か。",
+				"choices": [
+					"15日か18日の説明会に、どちらか必ず参加する。",
+					"今月末までに、使わなかった紙の申請書を経理部に返す。",
+					"来月1日に、経理部で新しいシステムの利用登録をする。",
+					"今月20日までに、社内ポータルで新しいシステムの利用登録をする。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Everyone must register on the portal by the 20th of this month. The briefings are optional (参加は自由です), returning unused forms is not asked, and registration is done online beforehand, not at the accounts office on the 1st.",
+					"ja": "新しいシステムを使うには、今月20日までに社内ポータルで利用登録をする必要がある。説明会は「参加は自由です」とあり、必ず出る必要はない。紙の申請書を返すようには言われていない。登録は来月1日より前に、経理部ではなくポータルで済ませる。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "健太へ\n\nお母さんは今日、おばあちゃんの家に行くので、帰りは夜8時ごろになります。晩ご飯はカレーを作っておいたので、温めて先に食べてください。ご飯は炊飯器に入っています。\n6時ごろ、宅配便で荷物が届く予定です。お父さんあての大事な荷物なので、必ず受け取ってください。もし出かける場合は、不在票を見て、自分で再配達を頼んでおいてね。\n食べ終わったら、お皿は水につけておいてくれれば、洗わなくていいです。\n\n母"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0022-1",
+				"stem": "健太さんが6時ごろ家にいない場合、どうするように言われているか。",
+				"choices": [
+					"不在票を見て、自分で再配達を頼んでおく。",
+					"お父さんに、荷物が届くことを連絡しておく。",
+					"出かける前に、宅配便の会社に配達の時間を変えてもらう。",
+					"母が帰ってから、母に再配達を頼んでもらう。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "If he goes out, Kenta should look at the delivery notice and arrange redelivery himself (自分で). Contacting his father and changing the time in advance are not asked, and the memo does not leave redelivery to the mother.",
+					"ja": "出かける場合は、不在票を見て、自分で再配達を頼むよう書かれている。お父さんへの連絡や、出かける前に配達時間を変えることは求められていない。「自分で」とあるので、母に頼んでもらうのでもない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "大人になってから外国語を学ぶのは難しい、とよく言われる。確かに、子どものように発音をすぐにまねることは難しい。しかし、大人には大人の強みがある。文法の仕組みを理屈で理解できるし、自分がなぜその言葉を学びたいのか、はっきりした目的も持っている。仕事で使いたい人なら、仕事に必要な表現から覚えればいい。旅行が目的なら、買い物や道の尋ね方から始めてもいい。子どもと同じ方法で学ぼうとするから、難しく感じるのではないだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0023-1",
+				"stem": "筆者の考えに合うものはどれか。",
+				"choices": [
+					"大人も子どもと同じように、まず発音をまねることから始めるべきだ。",
+					"大人が外国語を学ぶのは子どもより難しいので、早く始めたほうがよい。",
+					"外国語は、仕事で使う目的がなければ身につかない。",
+					"大人は、自分の強みを生かした方法で外国語を学べばよい。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "Adults have strengths such as understanding grammar and clear goals, and trying to learn like a child is what makes it feel hard. Learning like a child is the approach the writer questions, the writer argues against adults' learning being simply harder, and work is only one example of a goal.",
+					"ja": "大人には文法を理屈で理解できることや、はっきりした目的があるという強みがあり、子どもと同じ方法で学ぼうとするから難しく感じるのだと述べている。子どもと同じように発音から始めるのは、筆者が疑問に思っている方法である。大人のほうが難しいという考えに反論しており、仕事は目的の一つの例にすぎない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "海外旅行で時差の大きい国へ行くと、夜になっても眠れなかったり、昼間に強い眠気を感じたりすることがある。これは「時差ぼけ」と呼ばれ、体の中の時計が現地の時間にまだ合っていないために起こる。東へ向かう旅のほうが、症状が重くなりやすいとも言われる。体の時計を早く合わせるには、到着した日から現地の時間に合わせて食事をとり、朝のうちに日の光を浴びるとよいと言われている。眠いからといって昼間に長く寝てしまうと、かえって夜に眠れなくなるので注意が必要だ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0024-1",
+				"stem": "時差ぼけを早く治すために、この文章が勧めていることは何か。",
+				"choices": [
+					"着いた日から現地の時間に合わせて食事をとり、朝に日の光を浴びる。",
+					"夜に眠れないときは、食事の時間を遅らせて体を疲れさせる。",
+					"出発する前から、現地の時間に合わせて生活しておく。",
+					"眠いときは、昼間でも我慢せずに十分に寝ておく。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The text recommends eating on local time from the day of arrival and getting morning sunlight. Long naps in the daytime are what it warns against, and preparing before departure or delaying meals is not mentioned.",
+					"ja": "到着した日から現地の時間に合わせて食事をとり、朝に日の光を浴びるとよいと書かれている。昼間に長く寝ると夜に眠れなくなるので、注意が必要だとしている。出発前の準備や、食事を遅らせることは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "株式会社ソラテック\n営業部 小林様\n\nお世話になっております。東和建設の中島です。\n来週火曜日に弊社にお越しいただく予定の打ち合わせですが、弊社の会議室が改装工事で使えなくなってしまいました。大変恐縮ですが、同じ日時でオンラインに変更させていただけないでしょうか。\nもし、どうしても直接お会いしてお話しになりたいということでしたら、翌週であれば弊社でお迎えできます。ご都合をお聞かせいただければ幸いです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0025-1",
+				"stem": "中島さんが一番望んでいることは何か。",
+				"choices": [
+					"打ち合わせの場所を、ソラテックの会議室に変えること",
+					"打ち合わせを、予定の日時のままオンラインで行うこと",
+					"会議室の工事が終わるまで、打ち合わせを中止すること",
+					"打ち合わせを翌週に延期して、東和建設で行うこと"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "中島さん's main request is to keep the date and time and hold the meeting online. Meeting the next week is offered only if 小林さん really wants to meet in person (もし、どうしても). Moving to ソラテック's room and cancelling are not suggested.",
+					"ja": "中島さんは、同じ日時でオンラインに変更したいと頼んでいる。翌週に東和建設で会うのは、小林さんが「どうしても」直接会いたい場合の別の案である。ソラテックの会議室に変えることや、中止することは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "夏祭りボランティア募集\n\n8月3日（土）に行われる「みなと町夏祭り」の運営を手伝ってくださる方を募集します。主な仕事は、会場の案内、ごみの分別の手伝い、子ども向けのゲームコーナーの係などです。\n中学生以上ならどなたでも参加できます。ただし、中学生・高校生の方は、申込書といっしょに保護者の同意書を提出してください。\n参加を希望する方は、7月20日までに町内会の事務所に申込書を提出してください。申込書は事務所のほか、町内会のホームページからも印刷できます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0026-1",
+				"stem": "高校生がボランティアに参加したい場合、どうしなければならないか。",
+				"choices": [
+					"8月3日に、保護者といっしょに会場へ行って申し込む。",
+					"7月20日までに、ホームページで申し込みの手続きをする。",
+					"7月20日までに、申込書と保護者の同意書を町内会の事務所に出す。",
+					"申込書をホームページから送り、同意書は当日会場に持っていく。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "High school students hand in the form together with a parent's consent form at the office by 20 July. The website is only for printing the form, not for applying, and applying on the festival day is not possible.",
+					"ja": "高校生は、申込書といっしょに保護者の同意書を、7月20日までに町内会の事務所に出す必要がある。ホームページは申込書を印刷するためのもので、そこから申し込むことはできない。祭りの当日に申し込むことも書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "会議で意見を言う前に、私は必ず、言いたいことを紙に三行で書いてみることにしている。三行にまとまらない時は、自分でもまだ考えが整理できていない証拠だ。そのまま話し始めると、話が長くなり、聞いている人に何が言いたいのか伝わらない。話している途中で、自分が何を言いたかったのかわからなくなることさえある。若いころ、先輩に「結局、何が言いたいの」と言われて恥ずかしい思いをしてから、もう十年以上__これ__を続けている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0027-1",
+				"stem": "__これ__は何を指しているか。",
+				"choices": [
+					"意見を言う前に、言いたいことを紙に三行で書いてみること",
+					"会議では、ほかの人の意見を三行で紙に書きとめること",
+					"話が長くならないように、会議ではなるべく発言しないこと",
+					"先輩に、自分の意見がわかりやすいか確認してもらうこと"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "これ is the habit described at the start: writing what one wants to say in three lines before speaking. The senior's remark is what started it, not the habit itself; the notes are of the writer's own opinion, not others', and the writer does speak in meetings.",
+					"ja": "「これ」は、最初に述べている、意見を言う前に言いたいことを三行で書くという習慣を指す。先輩の言葉はこの習慣を始めたきっかけで、先輩に確認してもらうのではない。書くのは自分の意見で、ほかの人の意見ではない。また、筆者は会議で発言しないのではなく、発言の前に準備をしているのである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "遅番の皆さんへ\n\n本日、レジ横の冷蔵ケースの温度が下がりにくくなっています。修理の業者さんが明日の午前中に来ます。\nそれまで、ケースの中の飲み物は、奥の大型冷蔵庫に移してあります。お客様に聞かれたら、取りに行ってお渡ししてください。\nなお、ケースの電源は切らないでください。業者さんから、電源を切ると故障の状態が確認できなくなると言われています。\n明日の朝、業者さんが来たら、事務所にいる店長に知らせてください。\n\n早番　松田"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0028-1",
+				"stem": "遅番の人がしてはいけないことは何か。",
+				"choices": [
+					"冷蔵ケースの電源を切ること",
+					"飲み物を、奥の大型冷蔵庫に入れたままにしておくこと",
+					"冷蔵ケースの中を空にしたままにしておくこと",
+					"お客様に頼まれた飲み物を、奥の冷蔵庫から持ってくること"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The memo says not to switch the case off, as the repairer could not then see the fault. Fetching drinks from the back is exactly what staff are asked to do, and the drinks are meant to stay in the back fridge, leaving the case empty, until the repair.",
+					"ja": "業者が故障の状態を確認できなくなるので、ケースの電源は切らないよう書かれている。お客様に聞かれたら奥から飲み物を持ってくるよう頼まれている。飲み物は修理まで奥の冷蔵庫に移してあるので、そのままにしておき、ケースが空なのも問題ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "休みの日に何も予定がないと、時間を無駄にしているような気がして落ち着かない。そう感じる人は少なくないだろう。私もかつてはそうで、休日も習い事や買い物で予定を埋めていた。手帳が空いていると、不安になったほどだ。しかし、ある時、ひどく疲れて一日中家で過ごしたところ、翌週の仕事が驚くほどはかどった。いつもなら月曜日の朝は体が重いのに、その週は違った。体だけでなく、頭も休ませる時間が必要だったのだ。今では、何もしない日も大切な予定の一つだと考えている。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0029-1",
+				"stem": "筆者が言いたいことは何か。",
+				"choices": [
+					"疲れている時は、仕事を休んで家で過ごすべきだ。",
+					"何もしないで過ごす休日にも、大切な意味がある。",
+					"仕事をはかどらせるには、休日にも仕事のことを考えておくとよい。",
+					"休日は、習い事などで予定を埋めたほうが充実する。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A day at home doing nothing made the next week's work go well, so the writer now treats doing nothing as a valuable plan. Filling holidays is what the writer used to do, the day of rest was a holiday rather than time off work, and thinking about work on holidays is not suggested.",
+					"ja": "一日中家で何もせずに過ごしたら翌週の仕事がはかどり、今では何もしない日も大切な予定だと考えている。予定を埋めるのは筆者が以前していたことである。家で過ごしたのは休日で、仕事を休むべきだとは言っていない。休日に仕事のことを考えるようにも書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "小川様\n\nこのたびは「ホテル青葉」をご予約いただき、誠にありがとうございます。\nご予約の内容は、10月12日（土）から1泊、和室1部屋、2名様でございます。\nチェックインは午後3時から午後9時までとなっております。午後9時を過ぎてご到着の場合は、お部屋をご用意できないことがございますので、必ず前日までにお電話でご連絡ください。\nなお、ご夕食をご希望の場合は、10月9日までにお知らせください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0030-1",
+				"stem": "小川さんが当日の夜10時ごろホテルに着く場合、どうしなければならないか。",
+				"choices": [
+					"予約を取り消して、別の日に予約し直す。",
+					"当日の午後9時までに、ホテルに電話する。",
+					"10月11日までに、ホテルに電話で知らせる。",
+					"10月9日までに、ホテルにメールで知らせる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Arriving after 9 p.m. must be phoned in by the day before, that is by 11 October. 9 October is the deadline for ordering dinner, a call on the day is too late, and there is no need to cancel.",
+					"ja": "午後9時を過ぎて着く場合は、前日までに電話で知らせる必要があるので、10月11日までに電話する。10月9日は夕食を頼む期限である。当日の電話では「前日まで」に間に合わず、予約を取り消す必要もない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "玉ねぎを切ると涙が出るのは、切ったときに玉ねぎの中から目を刺激する成分が出て、空気中に広がるからだ。この成分は温度が低いと出にくいため、切る前に玉ねぎを冷蔵庫で冷やしておくと、涙が出にくくなる。また、よく切れる包丁を使うのも効果がある。切れない包丁で玉ねぎをつぶすように切ると、成分がたくさん出てしまうからだ。切った後は、換気扇を回して空気を入れ替えるのもよい。ちょっとした工夫で、料理の時間がずっと楽になる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0031-1",
+				"stem": "この文章の内容に合うものはどれか。",
+				"choices": [
+					"玉ねぎを少し温めてから切ると、涙が出にくくなる。",
+					"玉ねぎを冷蔵庫で冷やすと、成分がなくなって味が落ちる。",
+					"よく切れる包丁を使うと、目を刺激する成分が出るのを抑えられる。",
+					"玉ねぎは、つぶしてから切ったほうが料理の時間が短くなる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Crushing the onion with a dull knife releases more of the substance, so a sharp knife keeps it down. The text says cold, not warmth, helps, and says nothing about taste. Crushing is what releases more of the substance, not a way to save time.",
+					"ja": "切れない包丁でつぶすように切ると成分がたくさん出るので、よく切れる包丁を使えば成分が出るのを抑えられる。成分は温度が低いと出にくいので、温めるのは逆である。冷やすと味が落ちるとは書かれていない。つぶすと成分が多く出るとあり、料理の時間が短くなるとは書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ブラウン家の皆さんへ\n\nお元気ですか。日本に帰ってから、もう一か月がたちました。\nホームステイ中は、本当にお世話になりました。最初は英語がうまく話せず、自分の部屋にこもってばかりいた私に、毎晩「今日はどうだった？」と声をかけてくださったこと、今でも忘れられません。あのおかげで、少しずつ話す勇気が出てきました。\n今は、来年の夏にもう一度そちらへ行けるように、アルバイトをしてお金をためています。その時は、今度は私が日本料理を作りますね。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0032-1",
+				"stem": "この手紙の内容に合うものはどれか。",
+				"choices": [
+					"筆者は、ホームステイの最初から、家族と英語でよく話していた。",
+					"筆者は、もう一度ブラウン家を訪ねるために、お金をためている。",
+					"筆者は、日本に帰ってから、毎晩ブラウン家に電話をかけている。",
+					"筆者は、ホームステイ中に、ブラウン家の人に日本料理を教えてもらった。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer is saving from a part-time job to visit again next summer. At first the writer stayed in their room and hardly spoke, the writer will be the one cooking Japanese food next time, and the nightly words were the family's during the stay, not calls after returning.",
+					"ja": "来年の夏にもう一度行くために、アルバイトでお金をためていると書かれている。最初は英語が話せず部屋にこもっていたので、最初からよく話していたわけではない。日本料理は次に筆者が作るもので、教えてもらったのではない。毎晩声をかけてくれたのはホームステイ中の家族で、帰国後の電話の話ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "健康診断のお知らせ\n\n今年度の定期健康診断を、下記のとおり行います。全員必ず受けてください。\n日時：11月6日（水）・7日（木）9時～12時\n場所：本社1階 多目的ホール\n当日は、朝食をとらずにお越しください。水やお茶は飲んでもかまいません。\n両日とも都合がつかない方は、10月25日までに総務課にご相談ください。指定の病院で、別の日に受けることができます。\n結果は、12月中旬に各自にお送りします。\n\n総務課"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0033-1",
+				"stem": "11月6日も7日も出張で会社にいない人は、どうすればよいか。",
+				"choices": [
+					"今年度は受けられないと、総務課に伝える。",
+					"出張から戻ってから、指定の病院に行って受ける。",
+					"10月25日までに、総務課に相談する。",
+					"10月25日までに、自分で病院を探して予約する。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Those who cannot come on either day must consult 総務課 by 25 October, who can arrange another day at a designated hospital. Going straight to the hospital skips that step, the check-up is compulsory for all (全員必ず), and the hospital is designated, not chosen by the employee.",
+					"ja": "両日とも都合がつかない人は、10月25日までに総務課に相談するよう書かれている。相談せずに病院へ行くのではなく、病院は会社が指定したもので、自分で探すのでもない。「全員必ず受けてください」とあるので、受けないと伝えるのも合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "引っ越しの前の晩、荷物をまとめながら、十年住んだ部屋を見回した。柱には、子どもたちが背比べをした線が残っている。捨てられない物ばかりで、作業はなかなか進まなかった。どれも、家族が過ごした時間の証拠のように思えたのだ。夜遅くまで片付けていると、高校生の息子が「新しい家でも、また線を引けばいいじゃん」と言った。__その一言__で、なんだか気持ちが軽くなった。思い出は部屋に置いていくだけのものではなく、これからも作っていけるのだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0034-1",
+				"stem": "__その一言__とは、どのような言葉か。",
+				"choices": [
+					"夜遅くまで片付けないで、早く寝たほうがよいという言葉",
+					"柱に残った線を、写真に撮っておけばよいという言葉",
+					"新しい家でも、また背比べの線を引けばよいという言葉",
+					"捨てられない物は、新しい家に持っていけばよいという言葉"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The son said they could draw height lines again in the new house, which made the writer feel lighter. The other three are not what the son said, and they do not fit the conclusion that memories can be made anew.",
+					"ja": "息子が言ったのは、新しい家でもまた線を引けばいいという言葉で、それを聞いて筆者の気持ちが軽くなった。ほかの三つは息子の言葉として書かれておらず、思い出はこれからも作っていけるという結論にもつながらない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "お客様各位\n\nいつも「まちかど書店オンライン」をご利用いただき、ありがとうございます。\nサービス向上のため、お客様アンケートを実施しております。所要時間は5分ほどです。下記のページから、11月30日までにご回答いただければ幸いです。\nご回答いただいた方の中から、抽選で100名様に、当店で使える1,000円分のポイントを差し上げます。当選された方には、12月中旬にメールでお知らせします。\n※このメールは、今年度に一度以上ご購入いただいたお客様にお送りしています。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0035-1",
+				"stem": "このメールの内容に合うものはどれか。",
+				"choices": [
+					"アンケートに答えた人のうち、抽選で選ばれた人だけがポイントをもらえる。",
+					"ポイントに当選した人には、11月30日にメールで知らせが届く。",
+					"このメールは、今年初めて買い物をした人だけに送られている。",
+					"アンケートに答えると、全員がすぐに1,000円分のポイントをもらえる。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Points go to 100 people chosen by lottery from those who answer. So not everyone gets them, and not at once. The mail goes to anyone who bought at least once this year, not only first-time buyers, and winners hear in mid-December, not on 30 November, which is the answer deadline.",
+					"ja": "ポイントは、回答者の中から抽選で選ばれた100名だけがもらえる。全員がすぐにもらえるわけではない。メールは今年度に一度以上買った人に送られており、初めて買った人だけではない。当選の知らせは12月中旬で、11月30日は回答の締め切りである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "安い物を買っては、すぐに壊れて買い直す。そんなことを何度も繰り返してきた。先日、思い切って値段の高い革の靴を買った。最初は高すぎたかと後悔したが、手入れをしながら三年履いても、まだしっかりしている。安い靴を毎年買っていたころと比べると、結局かかったお金は変わらない。それに、手入れをするうちに、物を大切にする気持ちが自然と生まれてきた。値段だけで物を選ぶのは、かえって損なのかもしれない。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0036-1",
+				"stem": "筆者の考えに合うものはどれか。",
+				"choices": [
+					"安い物は必ずすぐに壊れるので、買わないほうがよい。",
+					"靴を長く履くためには、毎年新しい手入れの方法を試すべきだ。",
+					"長く使えることを考えれば、高い物を買ったほうがよい場合もある。",
+					"高い物は手入れに時間がかかるので、かえって損になる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The expensive shoes lasted three years, cost no more in the end and taught the writer to care for things, so choosing by price alone may be a loss. The writer does not say cheap things always break or should never be bought, care methods are not discussed, and caring for the shoes is presented as good, not as a cost.",
+					"ja": "高い靴は三年履いてもしっかりしており、結局お金も変わらず、物を大切にする気持ちも生まれた。そこで、値段だけで選ぶのはかえって損かもしれないと述べている。安い物は「必ず」壊れるとは言っておらず、買うなとも言っていない。手入れの方法は話題になっておらず、手入れはよいこととして書かれているので、損だというのも合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "食品のパッケージには、「賞味期限」か「消費期限」のどちらかが書かれている。消費期限は傷みやすい食品に表示され、この日までに食べたほうが安全だという期限である。一方、賞味期限は、おいしく食べられる期限を示したもので、過ぎたからといってすぐに食べられなくなるわけではない。この違いを知らずに、賞味期限が過ぎた食品をすぐに捨ててしまう人も多い。違いを正しく理解することが、食品の無駄を減らす第一歩になる。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0037-1",
+				"stem": "筆者が最も言いたいことは何か。",
+				"choices": [
+					"食品の会社は、二つの期限をもっとわかりやすく表示するべきだ。",
+					"二つの期限の違いを正しく知れば、食品を無駄に捨てずに済む。",
+					"消費期限が過ぎても、すぐに食べられなくなるわけではない。",
+					"賞味期限が過ぎた食品は、消費期限と同じようにすぐに捨てるべきだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Understanding the difference between the two dates is the first step to wasting less food. Throwing food away as soon as the best-before date passes is the mistake the writer describes. It is the best-before date, not the use-by date, that does not mean food is suddenly inedible, and the writer does not blame the makers.",
+					"ja": "二つの期限の違いを正しく理解すれば、食品の無駄を減らせると述べている。賞味期限が過ぎた食品をすぐに捨てるのは、筆者が問題にしていることである。すぐに食べられなくなるわけではないのは賞味期限のほうで、消費期限ではない。食品の会社の表示を批判してはいない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "佐藤様\n\n先日は、私たちが旅行で留守にしている間、庭の花に水をやっていただき、本当にありがとうございました。おかげさまで、帰ってきたときには、どの花も元気に咲いていて、家族みんなで喜びました。\nささやかですが、旅行先で買ったお茶をお送りします。お口に合えばうれしいです。\nまた、佐藤様がお出かけになる際には、今度はぜひ私どもにお声をかけてください。お留守の間、何でもお手伝いいたします。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0038-1",
+				"stem": "筆者は佐藤さんにどうしてほしいと思っているか。",
+				"choices": [
+					"出かけるときには、遠慮しないで手伝いを頼んでほしい。",
+					"今度はいっしょに旅行に出かけてほしい。",
+					"次に旅行するときも、庭の花に水をやってほしい。",
+					"送ったお茶を飲んだら、感想を聞かせてほしい。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer wants 佐藤さん to ask for help next time they go away (ぜひ私どもにお声をかけてください). お口に合えばうれしい only hopes the tea is liked; it does not ask for comments. The writer offers to return the favour, not to ask for it again, and no joint trip is proposed.",
+					"ja": "「お出かけになる際には、今度はぜひ私どもにお声をかけてください」とあり、出かけるときは手伝いを頼んでほしいと思っている。「お口に合えばうれしい」は気持ちを述べただけで、感想を求めてはいない。今度は筆者がお返しをしたいのであって、また水やりを頼みたいのではなく、いっしょに旅行する話もない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "チームの皆さんへ\n\n本日の打ち合わせの結果をお知らせします。\n新商品の発売日は、予定どおり4月10日に決まりました。ただし、パッケージのデザインは、社内のアンケートで意見が分かれたため、2案のどちらにするか、来週もう一度話し合います。\nそれまでに、各自2案を見比べて、どちらがよいか、理由とともに考えておいてください。デザイン案は共有フォルダに入れてあります。\nなお、発売に向けた宣伝の計画は、デザインが決まってから相談します。\n\n企画課　大西"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0039-1",
+				"stem": "チームの人たちは、来週の打ち合わせまでに何をしておく必要があるか。",
+				"choices": [
+					"社内でアンケートをとって、結果をまとめておく。",
+					"2つのデザイン案のどちらがよいか、理由とともに考えておく。",
+					"新しいデザイン案を作って、共有フォルダに入れておく。",
+					"新商品の発売日をいつにするか、考えておく。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Each member should compare the two designs and decide which is better, with reasons. The designs are already in the shared folder, the survey has already been done, and the release date has been fixed.",
+					"ja": "各自が2つの案を見比べ、どちらがよいか理由とともに考えておくよう書かれている。デザイン案はすでに共有フォルダに入っており、新しく作る必要はない。アンケートはすでに行われており、発売日も4月10日に決まっている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "電話で話しながら、つい手元の紙に丸や四角を描いてしまう。会議中も、気づくとノートの端が落書きでいっぱいになっている。家族にも「また描いてる」と笑われる。子どものころから、先生や親によく注意されてきた。ところが最近、手を動かしながら話を聞くと、かえって内容を覚えやすくなるという研究があると知った。退屈だから描いていたのではなく、集中するために描いていたのかもしれない。そう思うと、__その癖__も少し好きになれそうだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-short-text-0040-1",
+				"stem": "__その癖__とは何か。",
+				"choices": [
+					"電話で話しながら、ほかの仕事をしてしまうこと",
+					"会議中に、退屈そうな顔をしてしまうこと",
+					"話の内容を、すぐにノートに書きとめること",
+					"話を聞きながら、紙に丸や四角などを描いてしまうこと"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The habit is doodling shapes on paper while listening, on the phone or in meetings. The writer does not mention a bored face, the doodles are not notes of what is said, and no other work is done during calls.",
+					"ja": "電話や会議で話を聞きながら、紙に丸や四角を描いてしまうことを「その癖」と言っている。退屈そうな顔をすることは書かれていない。描いているのは落書きで、話の内容を書きとめているのではない。電話中にほかの仕事をするという話もない。"
+				}
+			}
+		]
+	}
+]

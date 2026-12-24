@@ -18,7 +18,7 @@ across them. Drill work counts in the heatmap, the weekly summary, goals, EXP an
 
   | Drill | Item | Example |
   | --- | --- | --- |
-  | conjugation (#178, `conjugation/`; modes `produce`, `recognise`) | word × form family: `<entryId>:<family>` | `1234:te-form` |
+  | conjugation (#178, `conjugation/`; modes `produce`, `recognise`) | word × form family: `<entryId>:<family>` (a table language's family is a tense, `conjugation/tables.json`) | `1234:te-form`, `5678:preterite` |
   | measure words and counters (#179, `counters/`; modes `produce`, `choose`): `measure-words`, `counters` | the noun: `<entryId>` | `5678` |
   | counter readings (#179, `counters/`): `counter-readings` | counter × number: `<counterId>:<number>` | `hon:3` |
   | tone pairs (#180) | the pair of citation tones: `<t1>-<t2>` (`5` neutral) | `3-4` |
@@ -67,7 +67,7 @@ source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tone
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
 `lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
 `case-endings` (Russian, #722, "Grammar drills" below), `plurals` and `verb-forms` (Portuguese, #746, and Spanish,
-#207, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
+#207, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill
@@ -155,6 +155,22 @@ the spec's, or whose frames do not name exactly the spec's persons, is not used.
   lapices, lápizes), never one of the entry's own forms, at most four and at least three, so a noun whose plural is
   just -es (ciudad, tren) is not asked.
 - **`verb-forms`** (Spanish): as Portuguese, with the six persons; the choices are up to six forms.
+
+**Malay** lists `affixes` and `classifiers`, two drills of the project's own data (`grammarData/ms.json`: per verb
+root its sentences, each with one gap `___`, the form that fills it and exactly three that do not, all four different,
+and an English translation; the counting words with what each counts, at least four; the nouns with every counting
+word accepted for them, the usual one first). Words are matched by their letters lowercased; a root is also found by
+the answer of any of its sentences unless that form is itself a root or the answer of two roots. A file whose
+`language` is not `ms` or with a problem is not used.
+
+- **`affixes`**: per studied entry whose written form finds a root (each root once, for its first entry in the order
+  of first review), one item per sentence, `<entryId>:<sentence index>`. The choices are the answer and the three
+  wrong forms, in an order fixed by the item. `given` is the form picked.
+- **`classifiers`**: per studied entry whose written form is a listed noun (each noun once), the item is the entry id.
+  The question counts it with a number from dua to sembilan fixed by the item (tiga ___ kucing); the choices are its
+  usual counting word and three counting words it does not take, never buah for a noun whose list has neither orang
+  nor ekor, in an order fixed by the item. Any counting word of the noun's list is right. `given` is the counting
+  word picked.
 
 **Korean (#209)** lists `particles`, `polite-forms` and `number-readings`. Unlike the others they do not read the
 learner's cards: every item of the language's drill data (`grammarData/ko.json`, parsed by `grammarData/korean.ts`) is

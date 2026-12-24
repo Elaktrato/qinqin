@@ -5,6 +5,7 @@
 	"sources.credit.esGrammarDrills": "Sources page, under Practice: the notice of the Spanish grammar drills' own data (articles, person cues, skip lists), credited to the project; not yet reviewed by a human.",
 	"sources.credit.grammarDrills": "Sources page, under Practice: the notice of the Russian grammar drills' own data (aspect pairs, sentence frames), credited to the project; reviewed by AI agents acting as native Russian teachers, not yet by a human.",
 	"sources.credit.koGrammarDrills": "Sources page, under Practice: the notice of the Korean drills' own data (sentence frames, verbs with their class and forms, counters), credited to the project; reviewed by AI agents acting as native Korean teachers, not yet by a human.",
+	"sources.credit.msGrammarDrills": "Credit on the Sources page for the data of the two Malay Practice drills.",
 	"sources.credit.ptGrammarDrills": "Sources page, under Practice: the notice of the Portuguese grammar drills' own data (articles, person cues, skip lists), credited to the project; reviewed by AI agents acting as native European Portuguese teachers, not yet by a human.",
 	"sources.dictionaries.hint": "<code> wraps a command; keep it untranslated.",
 	"sources.error.glyphForms": "Error on the Sources page when the list of historical-forms packs fails to load (#312).",

@@ -612,3 +612,91 @@ ko	krdict:82055	0	1F3EA	#209 Starter: convenience store
 ko	krdict:14113	0	1F3A6	#209 Starter: cinema
 ko	krdict:70724	0	1F689	#209 Starter: station
 ko	krdict:61154	0	1F525	#209 Starter: fire
+lt	namas|noun	0	1F3E0	#206 Starter: house
+lt	katė|noun	0	1F408	#206 Starter: cat
+lt	vanduo|noun	0	1F4A7	#206 Starter: water
+lt	šuo|noun	0	1F415	#206 Starter: dog
+lt	taksi|noun	0	1F695	#206 Starter: taxi
+lt	nosis|noun	0	1F443	#206 Starter: nose
+lt	sultys|noun	0	1F9C3	#206 Starter: juice
+lt	kinas|noun	0	1F3A6	#206 Starter: cinema
+lt	bankas|noun	0	1F3E6	#206 Starter: bank
+lt	burna|noun	0	1F444	#206 Starter: mouth
+lt	duona|noun	0	1F35E	#206 Starter: bread
+lt	sūris|noun	0	1F9C0	#206 Starter: cheese
+lt	obuolys|noun	0	1F34E	#206 Starter: apple
+lt	žuvis|noun	0	1F41F	#206 Starter: fish
+lt	kiaušinis|noun	0	1F95A	#206 Starter: egg
+lt	višta|noun	0	1F414	#206 Starter: chicken
+lt	mėsa|noun	0	1F969	#206 Starter: meat
+lt	ryžis|noun	0	1F35A	#206 Starter: rice
+lt	durys|noun	0	1F6AA	#206 Starter: door
+lt	langas|noun	0	1FA9F	#206 Starter: window
+lt	lova|noun	0	1F6CF	#206 Starter: bed
+lt	tualetas|noun	0	1F6BD	#206 Starter: toilet
+lt	akis|noun	0	1F441	#206 Starter: eye
+lt	ranka|noun	0	270B	#206 Starter: hand
+lt	koja|noun	0	1F9B5	#206 Starter: leg
+lt	vyras|noun	0	1F468	#206 Starter: man
+lt	suknelė|noun	0	1F457	#206 Starter: dress
+lt	kojinė|noun	0	1F9E6	#206 Starter: sock
+lt	batas|noun	0	1F97E	#206 Starter: shoe, boot
+lt	autobusas|noun	0	1F68C	#206 Starter: bus
+lt	stotelė|noun	0	1F68F	#206 Starter: bus stop
+lt	automobilis|noun	0	1F697	#206 Starter: car
+lt	moteris|noun	0	1F469	#206 Starter: woman
+lt	ligoninė|noun	0	1F3E5	#206 Starter: hospital
+lt	saulė|noun	0	2600	#206 Starter: sun
+lt	sniegas|noun	0	2744	#206 Starter: snow
+lt	gėlė|noun	0	1F33C	#206 Starter: flower
+lt	medis|noun	0	1F333	#206 Starter: tree
+lt	mėnulis|noun	0	1F319	#206 Starter: moon
+lt	jūra|noun	0	1F30A	#206 Starter: sea
+lt	valgyti|verb	0	1F37D	#206 Starter: to eat
+lt	miegoti|verb	0	1F634	#206 Starter: to sleep
+lt	mokykla|noun	0	1F3EB	#206 Starter: school
+lt	mokytojas|noun	0	1F9D1-200D-1F3EB	#206 Starter: teacher
+lt	knyga|noun	0	1F4D6	#206 Starter: book
+lt	rašiklis|noun	0	1F58A	#206 Starter: pen
+lt	bulvė|noun	0	1F954	#206 Starter: potato
+lt	pomidoras|noun	0	1F345	#206 Starter: tomato
+lt	salotos|noun	0	1F957	#206 Starter: salad
+lt	sviestas|noun	0	1F9C8	#206 Starter: butter
+lt	druska|noun	0	1F9C2	#206 Starter: salt
+lt	ledai|noun	0	1F368	#206 Starter: ice cream
+lt	šaukštas|noun	0	1F944	#206 Starter: spoon
+lt	vaikas|noun	0	1F9D2	#206 Starter: child
+lt	miestas|noun	0	1F3D9	#206 Starter: city
+lt	sofa|noun	0	1F6CB	#206 Starter: sofa
+lt	vonia|noun	0	1F6C1	#206 Starter: bath, bathroom
+lt	telefonas|noun	0	1F4F1	#206 Starter: phone
+lt	raktas|noun	0	1F511	#206 Starter: key
+lt	bilietas|noun	0	1F3AB	#206 Starter: ticket
+lt	traukinys|noun	0	1F684	#206 Starter: train
+lt	viešbutis|noun	0	1F3E8	#206 Starter: hotel
+lt	lėktuvas|noun	0	2708	#206 Starter: plane
+lt	televizorius|noun	0	1F4FA	#206 Starter: television
+lt	dviratis|noun	0	1F6B2	#206 Starter: bicycle
+lt	ausis|noun	0	1F442	#206 Starter: ear
+lt	veidas|noun	0	1F642	#206 Starter: face
+lt	rašyti|verb	0	270D	#206 Starter: to write
+lt	paltas|noun	0	1F9E5	#206 Starter: coat
+lt	šalikas|noun	0	1F9E3	#206 Starter: scarf
+lt	kėdė|noun	0	1FA91	#206 Starter: chair
+lt	teatras|noun	0	1F3AD	#206 Starter: theatre
+lt	lietus|noun	0	1F327	#206 Starter: rain
+lt	stotis|noun	0	1F689	#206 Starter: station
+lt	muziejus|noun	0	1F3DB	#206 Starter: museum
+lt	berniukas|noun	0	1F466	#206 Starter: boy
+lt	skambinti|verb	0	1F4DE	#206 Starter: to phone
+lt	muzika|noun	0	1F3B5	#206 Starter: music
+lt	dovana|noun	0	1F381	#206 Starter: gift
+lt	kompiuteris|noun	0	1F4BB	#206 Starter: computer
+lt	laikraštis|noun	0	1F4F0	#206 Starter: newspaper
+lt	laiškas|noun	0	2709	#206 Starter: letter
+lt	pieštukas|noun	0	270F	#206 Starter: pencil
+lt	paštas|noun	0	1F3E4	#206 Starter: post office
+lt	mergaitė|noun	0	1F467	#206 Starter: little girl
+lt	šventė|noun	0	1F389	#206 Starter: celebration
+lt	šeima|noun	0	1F46A	#206 Starter: family
+lt	studentas|noun	0	1F9D1-200D-1F393	#206 Starter: university student

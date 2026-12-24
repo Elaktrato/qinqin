@@ -113,17 +113,24 @@ func TestBundledGrammarPack(t *testing.T) {
 	}
 }
 
-// TestBundledGermanGrammarPack checks the committed de-grammar-hr pack (German
-// explained in Croatian): the manifest, the four CEFR levels without a badge,
-// 100–200 lessons with every level populated, examples with no reading and a
-// whole-word cloze, and the import.
+// TestBundledGermanGrammarPack checks the committed German packs, de-grammar-hr
+// (explained in Croatian) and de-grammar-en (the same lessons explained in
+// English): the manifest, the four CEFR levels without a badge, 100–200 lessons
+// with every level populated, examples with no reading and a whole-word cloze,
+// and the import.
 func TestBundledGermanGrammarPack(t *testing.T) {
-	dir := filepath.Join("..", "..", "..", "plugins", "data", "de-grammar-hr")
+	for _, id := range []string{"de-grammar-hr", "de-grammar-en"} {
+		t.Run(id, func(t *testing.T) { checkBundledGermanGrammarPack(t, id) })
+	}
+}
+
+func checkBundledGermanGrammarPack(t *testing.T, id string) {
+	dir := filepath.Join("..", "..", "..", "plugins", "data", id)
 	pk, err := pack.LoadPack(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if pk.Manifest.ID != "de-grammar-hr" || pk.Manifest.Language != "de" || pk.Manifest.License != "CC-BY-4.0" {
+	if pk.Manifest.ID != id || pk.Manifest.Language != "de" || pk.Manifest.License != "CC-BY-4.0" {
 		t.Fatalf("manifest: %+v", pk.Manifest)
 	}
 	data, err := grammar.ReadData(dir)
@@ -179,6 +186,39 @@ func TestBundledGermanGrammarPack(t *testing.T) {
 	packs, err := grammar.ListPacks(ctx, sqlDB, "de")
 	if err != nil || len(packs) != 1 || len(packs[0].Lessons) != len(data.Lessons) {
 		t.Fatalf("ListPacks = %+v, %v", packs, err)
+	}
+}
+
+// TestBundledGermanGrammarTwins (#766): de-grammar-en translates de-grammar-hr: the same levels and lessons in the
+// same order, neither naming the other as sameAs, and every example's German (text, gap, wrong choices, word order)
+// the same, so a fix to one pack's German goes into the other.
+func TestBundledGermanGrammarTwins(t *testing.T) {
+	read := func(id string) grammar.Data {
+		data, err := grammar.ReadData(filepath.Join("..", "..", "..", "plugins", "data", id))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return data
+	}
+	hr, en := read("de-grammar-hr"), read("de-grammar-en")
+	if len(hr.Levels) != len(en.Levels) || len(hr.Lessons) != len(en.Lessons) {
+		t.Fatalf("levels %d/%d, lessons %d/%d", len(hr.Levels), len(en.Levels), len(hr.Lessons), len(en.Lessons))
+	}
+	for i, l := range en.Lessons {
+		h := hr.Lessons[i]
+		if l.ID != h.ID || l.Level != h.Level || len(l.Examples) != len(h.Examples) {
+			t.Errorf("lesson %d: de-grammar-en %s (%s), de-grammar-hr %s (%s)", i, l.ID, l.Level, h.ID, h.Level)
+			continue
+		}
+		if len(l.SameAs) != 0 || len(h.SameAs) != 0 {
+			t.Errorf("%s: sameAs %v / %v, want none", l.ID, l.SameAs, h.SameAs)
+		}
+		for j, e := range l.Examples {
+			g := h.Examples[j]
+			if e.ID != g.ID || e.Text != g.Text || e.Focus != g.Focus || !slices.Equal(e.Distractors, g.Distractors) || e.NoOrder != g.NoOrder {
+				t.Errorf("%s: the German differs between the packs", e.ID)
+			}
+		}
 	}
 }
 
@@ -735,8 +775,9 @@ func TestBundledMalayGrammar(t *testing.T) {
 	}
 }
 
-// The committed lt-grammar pack (#206): Lithuanian explained in English, three
-// levels without a badge, plain spelling (no accent marks) in every example,
+// The committed lt-grammar pack (#206): Lithuanian explained in English, a
+// sounds level (letters and stress, opened by the course's start section) and
+// three levels, all without a badge, plain spelling (no accent marks) in every example,
 // distractor, pattern line and key word,
 // and it imports.
 func TestBundledLithuanianGrammar(t *testing.T) {
@@ -752,7 +793,7 @@ func TestBundledLithuanianGrammar(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(data.Levels) != 3 || data.Levels[0].ID != "a1" || len(data.Lessons) < 80 {
+	if len(data.Levels) != 4 || data.Levels[0].ID != "sounds" || len(data.Lessons) < 80 {
 		t.Fatalf("%d levels (first %q), %d lessons", len(data.Levels), data.Levels[0].ID, len(data.Lessons))
 	}
 	for _, lv := range data.Levels {

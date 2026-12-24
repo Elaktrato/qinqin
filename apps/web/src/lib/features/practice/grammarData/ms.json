@@ -1,0 +1,2568 @@
+{
+	"version": 1,
+	"license": "CC-BY-4.0",
+	"attribution": "Malay grammar drills: the verb prefix sentences and the counting words (penjodoh bilangan) with the nouns they count, written for qinqin and reviewed by agents acting as teachers of Malaysian Malay, not yet by a person (REVIEW-ms.md). Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "ms",
+	"affixes": [
+		{
+			"root": "baca",
+			"gloss": "to read",
+			"frames": [
+				{
+					"sentence": "Adik sedang ___ buku cerita di bilik.",
+					"answer": "membaca",
+					"wrong": ["dibaca", "pembaca", "menbaca"],
+					"english": "My younger sibling is reading a storybook in the room."
+				},
+				{
+					"sentence": "Surat itu ___ oleh Ali semalam.",
+					"answer": "dibaca",
+					"wrong": ["membaca", "pembaca", "mebaca"],
+					"english": "The letter was read by Ali yesterday."
+				}
+			]
+		},
+		{
+			"root": "tulis",
+			"gloss": "to write",
+			"frames": [
+				{
+					"sentence": "Kakak sedang ___ surat kepada nenek.",
+					"answer": "menulis",
+					"wrong": ["ditulis", "penulis", "mentulis"],
+					"english": "My older sister is writing a letter to grandmother."
+				},
+				{
+					"sentence": "Buku ini ___ oleh seorang guru.",
+					"answer": "ditulis",
+					"wrong": ["menulis", "penulis", "mengtulis"],
+					"english": "This book was written by a teacher."
+				}
+			]
+		},
+		{
+			"root": "sapu",
+			"gloss": "to sweep",
+			"frames": [
+				{
+					"sentence": "Ali sedang ___ lantai dapur.",
+					"answer": "menyapu",
+					"wrong": ["disapu", "penyapu", "mensapu"],
+					"english": "Ali is sweeping the kitchen floor."
+				},
+				{
+					"sentence": "Halaman rumah ___ oleh ayah setiap pagi.",
+					"answer": "disapu",
+					"wrong": ["menyapu", "penyapu", "menapu"],
+					"english": "The yard is swept by Father every morning."
+				}
+			]
+		},
+		{
+			"root": "ambil",
+			"gloss": "to take",
+			"frames": [
+				{
+					"sentence": "Ibu mahu ___ payung di dalam kereta.",
+					"answer": "mengambil",
+					"wrong": ["diambil", "pengambil", "menambil"],
+					"english": "Mother wants to take the umbrella in the car."
+				},
+				{
+					"sentence": "Beg saya ___ oleh pemandu teksi itu.",
+					"answer": "diambil",
+					"wrong": ["mengambil", "pengambil", "memambil"],
+					"english": "My bag was taken by the taxi driver."
+				}
+			]
+		},
+		{
+			"root": "pukul",
+			"gloss": "to hit, to beat",
+			"frames": [
+				{
+					"sentence": "Abang sedang ___ gendang dengan kuat.",
+					"answer": "memukul",
+					"wrong": ["dipukul", "pemukul", "mepukul"],
+					"english": "My older brother is beating the drum loudly."
+				},
+				{
+					"sentence": "Bola itu ___ oleh pemain itu dengan kayu.",
+					"answer": "dipukul",
+					"wrong": ["memukul", "pemukul", "menpukul"],
+					"english": "The ball was hit with a stick by the player."
+				}
+			]
+		},
+		{
+			"root": "tolong",
+			"gloss": "to help",
+			"frames": [
+				{
+					"sentence": "Ali selalu ___ saya membuat kerja rumah.",
+					"answer": "menolong",
+					"wrong": ["ditolong", "penolong", "mentolong"],
+					"english": "Ali always helps me do my homework."
+				},
+				{
+					"sentence": "Orang tua itu ___ oleh seorang polis.",
+					"answer": "ditolong",
+					"wrong": ["menolong", "penolong", "menyolong"],
+					"english": "The old man was helped by a policeman."
+				}
+			]
+		},
+		{
+			"root": "jual",
+			"gloss": "to sell",
+			"frames": [
+				{
+					"sentence": "Pak cik itu sedang ___ buah-buahan di pasar.",
+					"answer": "menjual",
+					"wrong": ["dijual", "penjual", "menyual"],
+					"english": "That man is selling fruit at the market."
+				},
+				{
+					"sentence": "Rumah lama itu sudah ___ oleh datuk.",
+					"answer": "dijual",
+					"wrong": ["menjual", "penjual", "mejual"],
+					"english": "The old house has been sold by Grandfather."
+				}
+			]
+		},
+		{
+			"root": "ajar",
+			"gloss": "to teach; (belajar) to study",
+			"frames": [
+				{
+					"sentence": "Cikgu Lim sedang ___ kami Bahasa Inggeris.",
+					"answer": "mengajar",
+					"wrong": ["diajar", "pengajar", "menajar"],
+					"english": "Teacher Lim is teaching us English."
+				},
+				{
+					"sentence": "Murid-murid itu ___ oleh Cikgu Aminah.",
+					"answer": "diajar",
+					"wrong": ["mengajar", "pengajar", "meajar"],
+					"english": "Those pupils are taught by Teacher Aminah."
+				},
+				{
+					"sentence": "Saya sedang ___ Bahasa Melayu daripada Cikgu Aminah.",
+					"answer": "belajar",
+					"wrong": ["mengajar", "pelajar", "berajar"],
+					"english": "I am learning Malay from Teacher Aminah."
+				}
+			]
+		},
+		{
+			"root": "beli",
+			"gloss": "to buy",
+			"frames": [
+				{
+					"sentence": "Ibu akan ___ sayur di pasar pagi.",
+					"answer": "membeli",
+					"wrong": ["dibeli", "pembeli", "menbeli"],
+					"english": "Mother will buy vegetables at the morning market."
+				},
+				{
+					"sentence": "Kereta baharu itu ___ oleh ayah bulan lepas.",
+					"answer": "dibeli",
+					"wrong": ["membeli", "pembeli", "mebeli"],
+					"english": "The new car was bought by Father last month."
+				}
+			]
+		},
+		{
+			"root": "bayar",
+			"gloss": "to pay",
+			"frames": [
+				{
+					"sentence": "Ayah sedang ___ bil elektrik di pejabat pos.",
+					"answer": "membayar",
+					"wrong": ["dibayar", "pembayar", "menbayar"],
+					"english": "Father is paying the electricity bill at the post office."
+				},
+				{
+					"sentence": "Makanan kami sudah ___ oleh Pak Ali.",
+					"answer": "dibayar",
+					"wrong": ["membayar", "pembayar", "mebayar"],
+					"english": "Our food has been paid for by Mr Ali."
+				}
+			]
+		},
+		{
+			"root": "pilih",
+			"gloss": "to choose",
+			"frames": [
+				{
+					"sentence": "Adik mahu ___ baju berwarna merah.",
+					"answer": "memilih",
+					"wrong": ["dipilih", "pemilih", "mempilih"],
+					"english": "My younger sibling wants to choose the red shirt."
+				},
+				{
+					"sentence": "Siti ___ oleh guru sebagai ketua kelas.",
+					"answer": "dipilih",
+					"wrong": ["memilih", "pemilih", "menpilih"],
+					"english": "Siti was chosen by the teacher as class monitor."
+				}
+			]
+		},
+		{
+			"root": "masak",
+			"gloss": "to cook",
+			"frames": [
+				{
+					"sentence": "Nenek sedang ___ kari ayam di dapur.",
+					"answer": "memasak",
+					"wrong": ["dimasak", "pemasak", "menmasak"],
+					"english": "Grandmother is cooking chicken curry in the kitchen."
+				},
+				{
+					"sentence": "Nasi lemak itu ___ oleh ibu pagi tadi.",
+					"answer": "dimasak",
+					"wrong": ["memasak", "pemasak", "mengmasak"],
+					"english": "The nasi lemak was cooked by Mother this morning."
+				}
+			]
+		},
+		{
+			"root": "cuci",
+			"gloss": "to wash, to clean",
+			"frames": [
+				{
+					"sentence": "Kakak sedang ___ pinggan di dapur.",
+					"answer": "mencuci",
+					"wrong": ["dicuci", "pencuci", "mengcuci"],
+					"english": "My older sister is washing the plates in the kitchen."
+				},
+				{
+					"sentence": "Kereta itu ___ oleh abang setiap minggu.",
+					"answer": "dicuci",
+					"wrong": ["mencuci", "pencuci", "mecuci"],
+					"english": "The car is washed by my older brother every week."
+				}
+			]
+		},
+		{
+			"root": "cari",
+			"gloss": "to look for",
+			"frames": [
+				{
+					"sentence": "Ali sedang ___ kunci keretanya.",
+					"answer": "mencari",
+					"wrong": ["dicari", "pencari", "mengcari"],
+					"english": "Ali is looking for his car keys."
+				},
+				{
+					"sentence": "Kucing yang hilang itu ___ oleh semua orang.",
+					"answer": "dicari",
+					"wrong": ["mencari", "pencari", "mecari"],
+					"english": "The lost cat was searched for by everyone."
+				}
+			]
+		},
+		{
+			"root": "dengar",
+			"gloss": "to hear, to listen",
+			"frames": [
+				{
+					"sentence": "Datuk suka ___ radio pada waktu pagi.",
+					"answer": "mendengar",
+					"wrong": ["didengar", "pendengar", "mengdengar"],
+					"english": "Grandfather likes listening to the radio in the morning."
+				},
+				{
+					"sentence": "Lagu itu ___ oleh ramai orang muda.",
+					"answer": "didengar",
+					"wrong": ["mendengar", "pendengar", "medengar"],
+					"english": "That song is listened to by many young people."
+				}
+			]
+		},
+		{
+			"root": "lihat",
+			"gloss": "to look at, to see",
+			"frames": [
+				{
+					"sentence": "Kami sedang ___ gambar percutian kami.",
+					"answer": "melihat",
+					"wrong": ["dilihat", "kelihatan", "menglihat"],
+					"english": "We are looking at our holiday photos."
+				},
+				{
+					"sentence": "Pelangi itu ___ oleh semua murid.",
+					"answer": "dilihat",
+					"wrong": ["melihat", "penglihatan", "menlihat"],
+					"english": "The rainbow was seen by all the pupils."
+				}
+			]
+		},
+		{
+			"root": "terima",
+			"gloss": "to receive",
+			"frames": [
+				{
+					"sentence": "Siti sudah ___ surat daripada abangnya.",
+					"answer": "menerima",
+					"wrong": ["diterima", "penerima", "menterima"],
+					"english": "Siti has received a letter from her older brother."
+				},
+				{
+					"sentence": "Hadiah itu ___ oleh Siti semalam.",
+					"answer": "diterima",
+					"wrong": ["menerima", "penerima", "meterima"],
+					"english": "The present was received by Siti yesterday."
+				}
+			]
+		},
+		{
+			"root": "tunggu",
+			"gloss": "to wait",
+			"frames": [
+				{
+					"sentence": "Kami sedang ___ bas di perhentian.",
+					"answer": "menunggu",
+					"wrong": ["ditunggu", "penunggu", "mentunggu"],
+					"english": "We are waiting for the bus at the stop."
+				},
+				{
+					"sentence": "Bas itu ___ oleh ramai penumpang.",
+					"answer": "ditunggu",
+					"wrong": ["menunggu", "penunggu", "menyunggu"],
+					"english": "The bus is being waited for by many passengers."
+				}
+			]
+		},
+		{
+			"root": "bawa",
+			"gloss": "to carry, to bring",
+			"frames": [
+				{
+					"sentence": "Ayah selalu ___ payung ke pejabat.",
+					"answer": "membawa",
+					"wrong": ["dibawa", "pembawa", "mebawa"],
+					"english": "Father always brings an umbrella to the office."
+				},
+				{
+					"sentence": "Kek itu ___ oleh Mak Cik Aminah ke majlis.",
+					"answer": "dibawa",
+					"wrong": ["membawa", "pembawa", "menbawa"],
+					"english": "The cake was brought to the party by Auntie Aminah."
+				}
+			]
+		},
+		{
+			"root": "buka",
+			"gloss": "to open",
+			"frames": [
+				{
+					"sentence": "Ali sedang ___ tingkap bilik.",
+					"answer": "membuka",
+					"wrong": ["dibuka", "pembuka", "menbuka"],
+					"english": "Ali is opening the bedroom window."
+				},
+				{
+					"sentence": "Kedai itu ___ oleh pemiliknya pada pukul lapan.",
+					"answer": "dibuka",
+					"wrong": ["membuka", "pembuka", "mebuka"],
+					"english": "The shop is opened by its owner at eight o'clock."
+				}
+			]
+		},
+		{
+			"root": "tutup",
+			"gloss": "to close",
+			"frames": [
+				{
+					"sentence": "Adik mahu ___ pintu bilik.",
+					"answer": "menutup",
+					"wrong": ["ditutup", "penutup", "mentutup"],
+					"english": "My younger sibling wants to close the bedroom door."
+				},
+				{
+					"sentence": "Jalan itu ___ oleh polis semalam.",
+					"answer": "ditutup",
+					"wrong": ["menutup", "penutup", "menyutup"],
+					"english": "The road was closed by the police yesterday."
+				}
+			]
+		},
+		{
+			"root": "jawab",
+			"gloss": "to answer",
+			"frames": [
+				{
+					"sentence": "Murid itu sedang ___ soalan guru.",
+					"answer": "menjawab",
+					"wrong": ["dijawab", "penjawab", "mengjawab"],
+					"english": "The pupil is answering the teacher's question."
+				},
+				{
+					"sentence": "Soalan itu ___ oleh Ali dengan betul.",
+					"answer": "dijawab",
+					"wrong": ["menjawab", "penjawab", "mejawab"],
+					"english": "The question was answered correctly by Ali."
+				}
+			]
+		},
+		{
+			"root": "pakai",
+			"gloss": "to wear, to use",
+			"frames": [
+				{
+					"sentence": "Kakak suka ___ baju kurung ke sekolah.",
+					"answer": "memakai",
+					"wrong": ["dipakai", "pemakai", "mempakai"],
+					"english": "My older sister likes wearing a baju kurung to school."
+				},
+				{
+					"sentence": "Topi itu ___ oleh datuk setiap hari.",
+					"answer": "dipakai",
+					"wrong": ["memakai", "pemakai", "menpakai"],
+					"english": "That hat is worn by Grandfather every day."
+				}
+			]
+		},
+		{
+			"root": "buat",
+			"gloss": "to make, to do",
+			"frames": [
+				{
+					"sentence": "Ibu sedang ___ kek coklat.",
+					"answer": "membuat",
+					"wrong": ["dibuat", "pembuat", "menbuat"],
+					"english": "Mother is making a chocolate cake."
+				},
+				{
+					"sentence": "Layang-layang itu ___ oleh datuk.",
+					"answer": "dibuat",
+					"wrong": ["membuat", "pembuat", "mebuat"],
+					"english": "The kite was made by Grandfather."
+				}
+			]
+		},
+		{
+			"root": "minta",
+			"gloss": "to ask for",
+			"frames": [
+				{
+					"sentence": "Adik selalu ___ duit daripada ayah.",
+					"answer": "meminta",
+					"wrong": ["diminta", "peminta", "menminta"],
+					"english": "My younger sibling always asks Father for money."
+				},
+				{
+					"sentence": "Murid-murid ___ oleh guru supaya diam.",
+					"answer": "diminta",
+					"wrong": ["meminta", "peminta", "mempinta"],
+					"english": "The pupils were asked by the teacher to be quiet."
+				}
+			]
+		},
+		{
+			"root": "beri",
+			"gloss": "to give",
+			"frames": [
+				{
+					"sentence": "Cikgu ___ kami banyak kerja rumah hari ini.",
+					"answer": "memberi",
+					"wrong": ["diberi", "pemberi", "meberi"],
+					"english": "The teacher gave us a lot of homework today."
+				},
+				{
+					"sentence": "Saya ___ hadiah oleh datuk semalam.",
+					"answer": "diberi",
+					"wrong": ["memberi", "pemberi", "menberi"],
+					"english": "I was given a present by Grandfather yesterday."
+				}
+			]
+		},
+		{
+			"root": "tukar",
+			"gloss": "to change, to exchange",
+			"frames": [
+				{
+					"sentence": "Ayah mahu ___ tayar kereta.",
+					"answer": "menukar",
+					"wrong": ["ditukar", "penukar", "mentukar"],
+					"english": "Father wants to change the car tyre."
+				},
+				{
+					"sentence": "Wang itu ___ oleh Ali di bank.",
+					"answer": "ditukar",
+					"wrong": ["menukar", "penukar", "metukar"],
+					"english": "The money was exchanged by Ali at the bank."
+				}
+			]
+		},
+		{
+			"root": "panggil",
+			"gloss": "to call",
+			"frames": [
+				{
+					"sentence": "Ayah sedang ___ teksi di tepi jalan.",
+					"answer": "memanggil",
+					"wrong": ["dipanggil", "pemanggil", "menpanggil"],
+					"english": "Father is calling a taxi at the roadside."
+				},
+				{
+					"sentence": "Ali ___ oleh guru besar ke pejabat.",
+					"answer": "dipanggil",
+					"wrong": ["memanggil", "pemanggil", "mempanggil"],
+					"english": "Ali was called to the office by the headmaster."
+				}
+			]
+		},
+		{
+			"root": "hantar",
+			"gloss": "to send, to deliver",
+			"frames": [
+				{
+					"sentence": "Kakak sedang ___ surat di pejabat pos.",
+					"answer": "menghantar",
+					"wrong": ["dihantar", "penghantar", "menhantar"],
+					"english": "My older sister is sending a letter at the post office."
+				},
+				{
+					"sentence": "Bungkusan itu ___ oleh posmen pagi tadi.",
+					"answer": "dihantar",
+					"wrong": ["menghantar", "penghantar", "mehantar"],
+					"english": "The parcel was delivered by the postman this morning."
+				}
+			]
+		},
+		{
+			"root": "jaga",
+			"gloss": "to look after, to guard",
+			"frames": [
+				{
+					"sentence": "Kakak sedang ___ kedai ayah.",
+					"answer": "menjaga",
+					"wrong": ["dijaga", "penjaga", "mengjaga"],
+					"english": "My older sister is looking after Father's shop."
+				},
+				{
+					"sentence": "Bayi itu ___ oleh neneknya.",
+					"answer": "dijaga",
+					"wrong": ["menjaga", "penjaga", "mejaga"],
+					"english": "The baby is looked after by its grandmother."
+				}
+			]
+		},
+		{
+			"root": "kira",
+			"gloss": "to count",
+			"frames": [
+				{
+					"sentence": "Ali sedang ___ duit dalam tabungnya.",
+					"answer": "mengira",
+					"wrong": ["dikira", "pengira", "menkira"],
+					"english": "Ali is counting the money in his piggy bank."
+				},
+				{
+					"sentence": "Wang itu ___ oleh juruwang.",
+					"answer": "dikira",
+					"wrong": ["mengira", "pengira", "mekira"],
+					"english": "The money was counted by the cashier."
+				}
+			]
+		},
+		{
+			"root": "periksa",
+			"gloss": "to check, to examine",
+			"frames": [
+				{
+					"sentence": "Doktor sedang ___ mata saya.",
+					"answer": "memeriksa",
+					"wrong": ["diperiksa", "pemeriksa", "menperiksa"],
+					"english": "The doctor is examining my eyes."
+				},
+				{
+					"sentence": "Beg kami ___ oleh pegawai kastam.",
+					"answer": "diperiksa",
+					"wrong": ["memeriksa", "pemeriksa", "mengperiksa"],
+					"english": "Our bags were checked by the customs officer."
+				}
+			]
+		},
+		{
+			"root": "pegang",
+			"gloss": "to hold",
+			"frames": [
+				{
+					"sentence": "Adik sedang ___ belon merah.",
+					"answer": "memegang",
+					"wrong": ["dipegang", "pemegang", "mempegang"],
+					"english": "My younger sibling is holding a red balloon."
+				},
+				{
+					"sentence": "Bendera itu ___ oleh ketua pengakap.",
+					"answer": "dipegang",
+					"wrong": ["memegang", "pemegang", "menpegang"],
+					"english": "The flag is held by the scout leader."
+				}
+			]
+		},
+		{
+			"root": "angkat",
+			"gloss": "to lift",
+			"frames": [
+				{
+					"sentence": "Abang sedang ___ kotak yang berat.",
+					"answer": "mengangkat",
+					"wrong": ["diangkat", "berangkat", "menangkat"],
+					"english": "My older brother is lifting a heavy box."
+				},
+				{
+					"sentence": "Kerusi itu ___ oleh dua orang lelaki.",
+					"answer": "diangkat",
+					"wrong": ["mengangkat", "berangkat", "meangkat"],
+					"english": "The chair was lifted by two men."
+				}
+			]
+		},
+		{
+			"root": "tarik",
+			"gloss": "to pull",
+			"frames": [
+				{
+					"sentence": "Budak itu sedang ___ tali layang-layang.",
+					"answer": "menarik",
+					"wrong": ["ditarik", "penarik", "mentarik"],
+					"english": "The child is pulling the kite string."
+				},
+				{
+					"sentence": "Kereta rosak itu ___ oleh sebuah lori.",
+					"answer": "ditarik",
+					"wrong": ["menarik", "penarik", "menyarik"],
+					"english": "The broken-down car was pulled by a lorry."
+				}
+			]
+		},
+		{
+			"root": "simpan",
+			"gloss": "to keep, to store",
+			"frames": [
+				{
+					"sentence": "Adik selalu ___ duit dalam tabung.",
+					"answer": "menyimpan",
+					"wrong": ["disimpan", "penyimpan", "mensimpan"],
+					"english": "My younger sibling always keeps money in a piggy bank."
+				},
+				{
+					"sentence": "Buku-buku lama ___ oleh ibu di dalam almari.",
+					"answer": "disimpan",
+					"wrong": ["menyimpan", "penyimpan", "menimpan"],
+					"english": "The old books are kept in the cupboard by Mother."
+				}
+			]
+		},
+		{
+			"root": "bakar",
+			"gloss": "to burn, to grill",
+			"frames": [
+				{
+					"sentence": "Ayah sedang ___ ayam di belakang rumah.",
+					"answer": "membakar",
+					"wrong": ["dibakar", "pembakar", "menbakar"],
+					"english": "Father is grilling chicken behind the house."
+				},
+				{
+					"sentence": "Sampah itu ___ oleh tukang kebun itu.",
+					"answer": "dibakar",
+					"wrong": ["membakar", "pembakar", "mebakar"],
+					"english": "The rubbish was burnt by the gardener."
+				}
+			]
+		},
+		{
+			"root": "potong",
+			"gloss": "to cut",
+			"frames": [
+				{
+					"sentence": "Ibu sedang ___ sayur di dapur.",
+					"answer": "memotong",
+					"wrong": ["dipotong", "pemotong", "mempotong"],
+					"english": "Mother is cutting vegetables in the kitchen."
+				},
+				{
+					"sentence": "Kek hari jadi itu ___ oleh adik.",
+					"answer": "dipotong",
+					"wrong": ["memotong", "pemotong", "menpotong"],
+					"english": "The birthday cake was cut by my younger sibling."
+				}
+			]
+		},
+		{
+			"root": "sebut",
+			"gloss": "to say, to pronounce, to mention",
+			"frames": [
+				{
+					"sentence": "Adik belum boleh ___ huruf R dengan betul.",
+					"answer": "menyebut",
+					"wrong": ["disebut", "penyebut", "mensebut"],
+					"english": "My younger sibling cannot pronounce the letter R properly yet."
+				},
+				{
+					"sentence": "Nama Ali ___ oleh guru semasa perhimpunan.",
+					"answer": "disebut",
+					"wrong": ["menyebut", "penyebut", "menebut"],
+					"english": "Ali's name was mentioned by the teacher during assembly."
+				}
+			]
+		},
+		{
+			"root": "curi",
+			"gloss": "to steal",
+			"frames": [
+				{
+					"sentence": "Lelaki itu cuba ___ beg tangan wanita itu.",
+					"answer": "mencuri",
+					"wrong": ["dicuri", "pencuri", "mengcuri"],
+					"english": "The man tried to steal the woman's handbag."
+				},
+				{
+					"sentence": "Basikal saya ___ oleh seseorang semalam.",
+					"answer": "dicuri",
+					"wrong": ["mencuri", "pencuri", "mecuri"],
+					"english": "My bicycle was stolen by someone yesterday."
+				}
+			]
+		},
+		{
+			"root": "ganggu",
+			"gloss": "to disturb",
+			"frames": [
+				{
+					"sentence": "Bunyi bising itu selalu ___ tidur saya.",
+					"answer": "mengganggu",
+					"wrong": ["diganggu", "pengganggu", "menganggu"],
+					"english": "That noise always disturbs my sleep."
+				},
+				{
+					"sentence": "Kelas kami ___ oleh bunyi hon kereta.",
+					"answer": "diganggu",
+					"wrong": ["mengganggu", "pengganggu", "meganggu"],
+					"english": "Our class was disturbed by the sound of car horns."
+				}
+			]
+		},
+		{
+			"root": "pandu",
+			"gloss": "to drive",
+			"frames": [
+				{
+					"sentence": "Ayah sedang ___ kereta ke Ipoh.",
+					"answer": "memandu",
+					"wrong": ["dipandu", "pemandu", "mempandu"],
+					"english": "Father is driving the car to Ipoh."
+				},
+				{
+					"sentence": "Bas sekolah itu ___ oleh Pak Ahmad.",
+					"answer": "dipandu",
+					"wrong": ["memandu", "pemandu", "menpandu"],
+					"english": "The school bus is driven by Mr Ahmad."
+				}
+			]
+		},
+		{
+			"root": "bina",
+			"gloss": "to build",
+			"frames": [
+				{
+					"sentence": "Syarikat itu sedang ___ jambatan baharu.",
+					"answer": "membina",
+					"wrong": ["dibina", "pembina", "menbina"],
+					"english": "The company is building a new bridge."
+				},
+				{
+					"sentence": "Masjid itu ___ oleh penduduk kampung.",
+					"answer": "dibina",
+					"wrong": ["membina", "pembina", "mebina"],
+					"english": "The mosque was built by the villagers."
+				}
+			]
+		},
+		{
+			"root": "tambah",
+			"gloss": "to add; (bertambah) to increase",
+			"frames": [
+				{
+					"sentence": "Ibu sedang ___ garam ke dalam sup.",
+					"answer": "menambah",
+					"wrong": ["ditambah", "bertambah", "mentambah"],
+					"english": "Mother is adding salt to the soup."
+				},
+				{
+					"sentence": "Gula ___ oleh kakak ke dalam teh itu.",
+					"answer": "ditambah",
+					"wrong": ["menambah", "bertambah", "metambah"],
+					"english": "Sugar was added to the tea by my older sister."
+				},
+				{
+					"sentence": "Bilangan pelancong ke Melaka semakin ___.",
+					"answer": "bertambah",
+					"wrong": ["menambah", "penambahan", "betambah"],
+					"english": "The number of tourists to Melaka keeps increasing."
+				}
+			]
+		},
+		{
+			"root": "ikat",
+			"gloss": "to tie",
+			"frames": [
+				{
+					"sentence": "Adik sedang ___ tali kasutnya.",
+					"answer": "mengikat",
+					"wrong": ["diikat", "pengikat", "menikat"],
+					"english": "My younger sibling is tying his shoelaces."
+				},
+				{
+					"sentence": "Kambing itu ___ oleh pak cik pada pokok.",
+					"answer": "diikat",
+					"wrong": ["mengikat", "pengikat", "meikat"],
+					"english": "The goat was tied to a tree by my uncle."
+				}
+			]
+		},
+		{
+			"root": "kirim",
+			"gloss": "to send",
+			"frames": [
+				{
+					"sentence": "Kakak mahu ___ kad hari jadi kepada kawannya.",
+					"answer": "mengirim",
+					"wrong": ["dikirim", "pengirim", "menkirim"],
+					"english": "My older sister wants to send a birthday card to her friend."
+				},
+				{
+					"sentence": "Surat itu ___ oleh pak cik dari London.",
+					"answer": "dikirim",
+					"wrong": ["mengirim", "pengirim", "mekirim"],
+					"english": "The letter was sent from London by my uncle."
+				}
+			]
+		},
+		{
+			"root": "pinjam",
+			"gloss": "to borrow",
+			"frames": [
+				{
+					"sentence": "Ali mahu ___ buku dari perpustakaan.",
+					"answer": "meminjam",
+					"wrong": ["dipinjam", "peminjam", "mempinjam"],
+					"english": "Ali wants to borrow a book from the library."
+				},
+				{
+					"sentence": "Kamus saya ___ oleh Siti semalam.",
+					"answer": "dipinjam",
+					"wrong": ["meminjam", "peminjam", "menpinjam"],
+					"english": "My dictionary was borrowed by Siti yesterday."
+				}
+			]
+		},
+		{
+			"root": "tendang",
+			"gloss": "to kick",
+			"frames": [
+				{
+					"sentence": "Pemain itu sedang ___ bola ke arah gol.",
+					"answer": "menendang",
+					"wrong": ["ditendang", "penendang", "mentendang"],
+					"english": "The player is kicking the ball towards the goal."
+				},
+				{
+					"sentence": "Bola itu ___ oleh Ali ke dalam gol.",
+					"answer": "ditendang",
+					"wrong": ["menendang", "penendang", "menyendang"],
+					"english": "The ball was kicked into the goal by Ali."
+				}
+			]
+		},
+		{
+			"root": "sambung",
+			"gloss": "to connect, to continue",
+			"frames": [
+				{
+					"sentence": "Ayah sedang ___ wayar komputer.",
+					"answer": "menyambung",
+					"wrong": ["disambung", "penyambung", "mensambung"],
+					"english": "Father is connecting the computer cable."
+				},
+				{
+					"sentence": "Kelas itu ___ oleh guru selepas waktu rehat.",
+					"answer": "disambung",
+					"wrong": ["menyambung", "penyambung", "menambung"],
+					"english": "The class was continued by the teacher after the break."
+				}
+			]
+		},
+		{
+			"root": "layan",
+			"gloss": "to serve, to attend to",
+			"frames": [
+				{
+					"sentence": "Pelayan itu sedang ___ kami dengan mesra.",
+					"answer": "melayan",
+					"wrong": ["dilayan", "pelayan", "menlayan"],
+					"english": "The waiter is serving us in a friendly way."
+				},
+				{
+					"sentence": "Tetamu itu ___ oleh tuan rumah dengan baik.",
+					"answer": "dilayan",
+					"wrong": ["melayan", "pelayan", "menglayan"],
+					"english": "The guest was treated well by the host."
+				}
+			]
+		},
+		{
+			"root": "sambut",
+			"gloss": "to welcome, to celebrate",
+			"frames": [
+				{
+					"sentence": "Kami akan ___ Hari Raya di kampung.",
+					"answer": "menyambut",
+					"wrong": ["disambut", "penyambut", "mensambut"],
+					"english": "We will celebrate Hari Raya in the village."
+				},
+				{
+					"sentence": "Tetamu itu ___ oleh ketua kampung.",
+					"answer": "disambut",
+					"wrong": ["menyambut", "penyambut", "menambut"],
+					"english": "The guest was welcomed by the village head."
+				}
+			]
+		},
+		{
+			"root": "tanam",
+			"gloss": "to plant",
+			"frames": [
+				{
+					"sentence": "Datuk sedang ___ pokok pisang di kebun.",
+					"answer": "menanam",
+					"wrong": ["ditanam", "penanam", "mentanam"],
+					"english": "Grandfather is planting a banana tree in the garden."
+				},
+				{
+					"sentence": "Pokok mangga itu ___ oleh datuk saya.",
+					"answer": "ditanam",
+					"wrong": ["menanam", "penanam", "metanam"],
+					"english": "The mango tree was planted by my grandfather."
+				}
+			]
+		},
+		{
+			"root": "jahit",
+			"gloss": "to sew",
+			"frames": [
+				{
+					"sentence": "Ibu sedang ___ baju kurung baharu.",
+					"answer": "menjahit",
+					"wrong": ["dijahit", "penjahit", "mengjahit"],
+					"english": "Mother is sewing a new baju kurung."
+				},
+				{
+					"sentence": "Baju itu ___ oleh tukang jahit di pekan.",
+					"answer": "dijahit",
+					"wrong": ["menjahit", "penjahit", "mejahit"],
+					"english": "The dress was sewn by a tailor in town."
+				}
+			]
+		},
+		{
+			"root": "susun",
+			"gloss": "to arrange",
+			"frames": [
+				{
+					"sentence": "Murid-murid sedang ___ kerusi di dalam dewan.",
+					"answer": "menyusun",
+					"wrong": ["disusun", "penyusun", "mensusun"],
+					"english": "The pupils are arranging the chairs in the hall."
+				},
+				{
+					"sentence": "Buku-buku itu ___ oleh pustakawan di atas rak.",
+					"answer": "disusun",
+					"wrong": ["menyusun", "penyusun", "menusun"],
+					"english": "The books were arranged on the shelf by the librarian."
+				}
+			]
+		},
+		{
+			"root": "tiup",
+			"gloss": "to blow",
+			"frames": [
+				{
+					"sentence": "Adik sedang ___ belon untuk majlis itu.",
+					"answer": "meniup",
+					"wrong": ["ditiup", "peniup", "mentiup"],
+					"english": "My younger sibling is blowing up balloons for the party."
+				},
+				{
+					"sentence": "Lilin hari jadi itu ___ oleh Aisyah.",
+					"answer": "ditiup",
+					"wrong": ["meniup", "peniup", "menyiup"],
+					"english": "The birthday candles were blown out by Aisyah."
+				}
+			]
+		},
+		{
+			"root": "sewa",
+			"gloss": "to rent",
+			"frames": [
+				{
+					"sentence": "Keluarga kami mahu ___ sebuah rumah di Shah Alam.",
+					"answer": "menyewa",
+					"wrong": ["disewa", "penyewa", "mensewa"],
+					"english": "Our family wants to rent a house in Shah Alam."
+				},
+				{
+					"sentence": "Kereta itu ___ oleh pelancong dari Jepun.",
+					"answer": "disewa",
+					"wrong": ["menyewa", "penyewa", "mesewa"],
+					"english": "The car was rented by a tourist from Japan."
+				}
+			]
+		},
+		{
+			"root": "hias",
+			"gloss": "to decorate",
+			"frames": [
+				{
+					"sentence": "Kakak sedang ___ kek hari jadi.",
+					"answer": "menghias",
+					"wrong": ["dihias", "penghias", "menhias"],
+					"english": "My older sister is decorating the birthday cake."
+				},
+				{
+					"sentence": "Dewan itu ___ oleh murid-murid untuk majlis.",
+					"answer": "dihias",
+					"wrong": ["menghias", "penghias", "mehias"],
+					"english": "The hall was decorated by the pupils for the event."
+				}
+			]
+		},
+		{
+			"root": "salin",
+			"gloss": "to copy",
+			"frames": [
+				{
+					"sentence": "Murid-murid sedang ___ nota dari papan putih.",
+					"answer": "menyalin",
+					"wrong": ["disalin", "bersalin", "mensalin"],
+					"english": "The pupils are copying notes from the whiteboard."
+				},
+				{
+					"sentence": "Nota itu ___ oleh Siti ke dalam bukunya.",
+					"answer": "disalin",
+					"wrong": ["menyalin", "bersalin", "menalin"],
+					"english": "The notes were copied into her book by Siti."
+				}
+			]
+		},
+		{
+			"root": "lipat",
+			"gloss": "to fold",
+			"frames": [
+				{
+					"sentence": "Kakak sedang ___ kain di ruang tamu.",
+					"answer": "melipat",
+					"wrong": ["dilipat", "berlipat", "menlipat"],
+					"english": "My older sister is folding clothes in the living room."
+				},
+				{
+					"sentence": "Baju-baju itu sudah ___ oleh ibu.",
+					"answer": "dilipat",
+					"wrong": ["melipat", "berlipat", "mengelipat"],
+					"english": "The clothes have been folded by Mother."
+				}
+			]
+		},
+		{
+			"root": "taip",
+			"gloss": "to type",
+			"frames": [
+				{
+					"sentence": "Kerani itu sedang ___ surat.",
+					"answer": "menaip",
+					"wrong": ["ditaip", "penaip", "mentaip"],
+					"english": "The clerk is typing a letter."
+				},
+				{
+					"sentence": "Laporan itu ___ oleh setiausaha.",
+					"answer": "ditaip",
+					"wrong": ["menaip", "penaip", "menyaip"],
+					"english": "The report was typed by the secretary."
+				}
+			]
+		},
+		{
+			"root": "hafal",
+			"gloss": "to memorise",
+			"frames": [
+				{
+					"sentence": "Adik sedang ___ sifir lima.",
+					"answer": "menghafal",
+					"wrong": ["dihafal", "penghafal", "menhafal"],
+					"english": "My younger sibling is memorising the five times table."
+				},
+				{
+					"sentence": "Sajak itu ___ oleh semua murid.",
+					"answer": "dihafal",
+					"wrong": ["menghafal", "penghafal", "mehafal"],
+					"english": "The poem was memorised by all the pupils."
+				}
+			]
+		},
+		{
+			"root": "siram",
+			"gloss": "to water",
+			"frames": [
+				{
+					"sentence": "Nenek sedang ___ pokok bunga di halaman.",
+					"answer": "menyiram",
+					"wrong": ["disiram", "penyiram", "mensiram"],
+					"english": "Grandmother is watering the flowers in the yard."
+				},
+				{
+					"sentence": "Pokok-pokok itu ___ oleh tukang kebun.",
+					"answer": "disiram",
+					"wrong": ["menyiram", "penyiram", "meniram"],
+					"english": "The plants are watered by the gardener."
+				}
+			]
+		},
+		{
+			"root": "cas",
+			"gloss": "to charge (a device)",
+			"frames": [
+				{
+					"sentence": "Ali sedang ___ telefon bimbitnya.",
+					"answer": "mengecas",
+					"wrong": ["dicas", "pengecas", "mencas"],
+					"english": "Ali is charging his mobile phone."
+				},
+				{
+					"sentence": "Telefon itu sudah ___ oleh kakak.",
+					"answer": "dicas",
+					"wrong": ["mengecas", "pengecas", "mengcas"],
+					"english": "The phone has been charged by my older sister."
+				}
+			]
+		},
+		{
+			"root": "kukus",
+			"gloss": "to steam",
+			"frames": [
+				{
+					"sentence": "Ibu sedang ___ ikan untuk makan malam.",
+					"answer": "mengukus",
+					"wrong": ["dikukus", "pengukus", "mengkukus"],
+					"english": "Mother is steaming fish for dinner."
+				},
+				{
+					"sentence": "Kuih itu ___ oleh nenek selama sejam.",
+					"answer": "dikukus",
+					"wrong": ["mengukus", "pengukus", "menkukus"],
+					"english": "The cakes were steamed by Grandmother for an hour."
+				}
+			]
+		},
+		{
+			"root": "tipu",
+			"gloss": "to cheat, to deceive",
+			"frames": [
+				{
+					"sentence": "Lelaki itu cuba ___ kami dengan harga mahal.",
+					"answer": "menipu",
+					"wrong": ["ditipu", "penipu", "mentipu"],
+					"english": "That man tried to cheat us with a high price."
+				},
+				{
+					"sentence": "Pak cik itu ___ oleh penjual kereta.",
+					"answer": "ditipu",
+					"wrong": ["menipu", "penipu", "menyipu"],
+					"english": "The man was cheated by a car seller."
+				}
+			]
+		},
+		{
+			"root": "semak",
+			"gloss": "to check",
+			"frames": [
+				{
+					"sentence": "Cikgu sedang ___ kerja rumah kami.",
+					"answer": "menyemak",
+					"wrong": ["disemak", "penyemak", "mensemak"],
+					"english": "The teacher is checking our homework."
+				},
+				{
+					"sentence": "Jawapan kami ___ oleh guru semalam.",
+					"answer": "disemak",
+					"wrong": ["menyemak", "penyemak", "menemak"],
+					"english": "Our answers were checked by the teacher yesterday."
+				}
+			]
+		},
+		{
+			"root": "lawat",
+			"gloss": "to visit",
+			"frames": [
+				{
+					"sentence": "Kami akan ___ Muzium Negara esok.",
+					"answer": "melawat",
+					"wrong": ["dilawat", "pelawat", "menlawat"],
+					"english": "We will visit the National Museum tomorrow."
+				},
+				{
+					"sentence": "Pesakit itu ___ oleh keluarganya setiap hari.",
+					"answer": "dilawat",
+					"wrong": ["melawat", "pelawat", "mengelawat"],
+					"english": "The patient is visited by his family every day."
+				}
+			]
+		},
+		{
+			"root": "cipta",
+			"gloss": "to create, to invent",
+			"frames": [
+				{
+					"sentence": "Pelajar itu sedang ___ sebuah robot kecil.",
+					"answer": "mencipta",
+					"wrong": ["dicipta", "pencipta", "mengcipta"],
+					"english": "The student is creating a small robot."
+				},
+				{
+					"sentence": "Lagu itu ___ oleh seorang penyanyi terkenal.",
+					"answer": "dicipta",
+					"wrong": ["mencipta", "pencipta", "mecipta"],
+					"english": "The song was composed by a famous singer."
+				}
+			]
+		},
+		{
+			"root": "pancing",
+			"gloss": "to fish (with a rod)",
+			"frames": [
+				{
+					"sentence": "Ayah suka ___ ikan di sungai.",
+					"answer": "memancing",
+					"wrong": ["dipancing", "pemancing", "mempancing"],
+					"english": "Father likes fishing in the river."
+				},
+				{
+					"sentence": "Ikan besar itu ___ oleh pak cik saya.",
+					"answer": "dipancing",
+					"wrong": ["memancing", "pemancing", "menpancing"],
+					"english": "The big fish was caught by my uncle."
+				}
+			]
+		},
+		{
+			"root": "rompak",
+			"gloss": "to rob",
+			"frames": [
+				{
+					"sentence": "Dua lelaki cuba ___ kedai emas itu.",
+					"answer": "merompak",
+					"wrong": ["dirompak", "perompak", "mengrompak"],
+					"english": "Two men tried to rob the gold shop."
+				},
+				{
+					"sentence": "Bank itu ___ oleh tiga orang lelaki.",
+					"answer": "dirompak",
+					"wrong": ["merompak", "perompak", "menrompak"],
+					"english": "The bank was robbed by three men."
+				}
+			]
+		},
+		{
+			"root": "tonton",
+			"gloss": "to watch",
+			"frames": [
+				{
+					"sentence": "Adik sedang ___ kartun di televisyen.",
+					"answer": "menonton",
+					"wrong": ["ditonton", "penonton", "mentonton"],
+					"english": "My younger sibling is watching cartoons on television."
+				},
+				{
+					"sentence": "Filem itu ___ oleh ramai orang.",
+					"answer": "ditonton",
+					"wrong": ["menonton", "penonton", "menyonton"],
+					"english": "The film was watched by many people."
+				}
+			]
+		},
+		{
+			"root": "panggang",
+			"gloss": "to grill, to toast",
+			"frames": [
+				{
+					"sentence": "Ayah sedang ___ ikan di atas api.",
+					"answer": "memanggang",
+					"wrong": ["dipanggang", "pemanggang", "mempanggang"],
+					"english": "Father is grilling fish over the fire."
+				},
+				{
+					"sentence": "Roti itu ___ oleh kakak pagi tadi.",
+					"answer": "dipanggang",
+					"wrong": ["memanggang", "pemanggang", "menpanggang"],
+					"english": "The bread was toasted by my older sister this morning."
+				}
+			]
+		},
+		{
+			"root": "balas",
+			"gloss": "to reply",
+			"frames": [
+				{
+					"sentence": "Ali belum ___ mesej saya.",
+					"answer": "membalas",
+					"wrong": ["dibalas", "berbalas", "menbalas"],
+					"english": "Ali has not replied to my message yet."
+				},
+				{
+					"sentence": "Surat itu sudah ___ oleh syarikat itu.",
+					"answer": "dibalas",
+					"wrong": ["membalas", "berbalas", "mebalas"],
+					"english": "The letter has been answered by the company."
+				}
+			]
+		},
+		{
+			"root": "bahagi",
+			"gloss": "to divide",
+			"frames": [
+				{
+					"sentence": "Ibu sedang ___ kek kepada anak-anaknya.",
+					"answer": "membahagikan",
+					"wrong": ["dibahagikan", "pembahagi", "menbahagikan"],
+					"english": "Mother is dividing the cake among her children."
+				},
+				{
+					"sentence": "Kek itu ___ oleh ibu kepada lapan bahagian.",
+					"answer": "dibahagikan",
+					"wrong": ["membahagikan", "pembahagi", "mebahagikan"],
+					"english": "The cake was divided into eight pieces by Mother."
+				}
+			]
+		},
+		{
+			"root": "tepuk",
+			"gloss": "to pat, to clap",
+			"frames": [
+				{
+					"sentence": "Ayah ___ bahu saya dengan perlahan.",
+					"answer": "menepuk",
+					"wrong": ["ditepuk", "bertepuk", "mentepuk"],
+					"english": "Father pats my shoulder gently."
+				},
+				{
+					"sentence": "Bahu Ali ___ oleh gurunya.",
+					"answer": "ditepuk",
+					"wrong": ["menepuk", "bertepuk", "menyepuk"],
+					"english": "Ali's shoulder was patted by his teacher."
+				}
+			]
+		},
+		{
+			"root": "ubah",
+			"gloss": "to change",
+			"frames": [
+				{
+					"sentence": "Ali mahu ___ warna dinding biliknya.",
+					"answer": "mengubah",
+					"wrong": ["diubah", "berubah", "merubah"],
+					"english": "Ali wants to change the colour of his bedroom walls."
+				},
+				{
+					"sentence": "Jadual kelas itu ___ oleh guru besar.",
+					"answer": "diubah",
+					"wrong": ["mengubah", "berubah", "meubah"],
+					"english": "The class timetable was changed by the headmaster."
+				},
+				{
+					"sentence": "Cuaca di Tanah Tinggi Cameron cepat ___.",
+					"answer": "berubah",
+					"wrong": ["mengubah", "perubahan", "merubah"],
+					"english": "The weather in the Cameron Highlands changes quickly."
+				}
+			]
+		},
+		{
+			"root": "isi",
+			"gloss": "to fill",
+			"frames": [
+				{
+					"sentence": "Ali sedang ___ botol dengan air.",
+					"answer": "mengisi",
+					"wrong": ["diisi", "berisi", "menisi"],
+					"english": "Ali is filling the bottle with water."
+				},
+				{
+					"sentence": "Borang itu ___ oleh semua pelajar.",
+					"answer": "diisi",
+					"wrong": ["mengisi", "berisi", "meisi"],
+					"english": "The form was filled in by all the students."
+				}
+			]
+		},
+		{
+			"root": "jemur",
+			"gloss": "to dry in the sun",
+			"frames": [
+				{
+					"sentence": "Ibu sedang ___ kain di luar rumah.",
+					"answer": "menjemur",
+					"wrong": ["dijemur", "berjemur", "mengjemur"],
+					"english": "Mother is hanging the clothes out to dry outside the house."
+				},
+				{
+					"sentence": "Kain itu ___ oleh kakak di halaman.",
+					"answer": "dijemur",
+					"wrong": ["menjemur", "berjemur", "mejemur"],
+					"english": "The clothes were hung out to dry in the yard by my older sister."
+				}
+			]
+		},
+		{
+			"root": "tolak",
+			"gloss": "to push",
+			"frames": [
+				{
+					"sentence": "Ali sedang ___ kereta yang rosak.",
+					"answer": "menolak",
+					"wrong": ["ditolak", "bertolak", "mentolak"],
+					"english": "Ali is pushing the broken-down car."
+				},
+				{
+					"sentence": "Troli itu ___ oleh seorang pekerja.",
+					"answer": "ditolak",
+					"wrong": ["menolak", "bertolak", "menyolak"],
+					"english": "The trolley was pushed by a worker."
+				}
+			]
+		},
+		{
+			"root": "gantung",
+			"gloss": "to hang",
+			"frames": [
+				{
+					"sentence": "Ayah sedang ___ gambar di dinding.",
+					"answer": "menggantung",
+					"wrong": ["digantung", "bergantung", "mengantung"],
+					"english": "Father is hanging a picture on the wall."
+				},
+				{
+					"sentence": "Gambar itu ___ oleh ayah di ruang tamu.",
+					"answer": "digantung",
+					"wrong": ["menggantung", "bergantung", "megantung"],
+					"english": "The picture was hung in the living room by Father."
+				}
+			]
+		},
+		{
+			"root": "jalan",
+			"gloss": "to walk",
+			"frames": [
+				{
+					"sentence": "Ali ___ ke sekolah setiap pagi.",
+					"answer": "berjalan",
+					"wrong": ["menjalankan", "pejalan", "bejalan"],
+					"english": "Ali walks to school every morning."
+				}
+			]
+		},
+		{
+			"root": "main",
+			"gloss": "to play",
+			"frames": [
+				{
+					"sentence": "Adik sedang ___ di taman bersama kawan-kawannya.",
+					"answer": "bermain",
+					"wrong": ["memainkan", "pemain", "bemain"],
+					"english": "My younger sibling is playing in the park with friends."
+				}
+			]
+		},
+		{
+			"root": "kerja",
+			"gloss": "to work",
+			"frames": [
+				{
+					"sentence": "Ayah sudah ___ di bank itu selama sepuluh tahun.",
+					"answer": "bekerja",
+					"wrong": ["pekerja", "mengerjakan", "berkerja"],
+					"english": "Father has worked at that bank for ten years."
+				}
+			]
+		},
+		{
+			"root": "tanya",
+			"gloss": "to ask",
+			"frames": [
+				{
+					"sentence": "Murid itu mahu ___ kepada guru tentang kerja rumah.",
+					"answer": "bertanya",
+					"wrong": ["ditanya", "penanya", "betanya"],
+					"english": "The pupil wants to ask the teacher about the homework."
+				}
+			]
+		},
+		{
+			"root": "diri",
+			"gloss": "to stand",
+			"frames": [
+				{
+					"sentence": "Semua murid ___ apabila guru masuk ke kelas.",
+					"answer": "berdiri",
+					"wrong": ["mendirikan", "terdiri", "bediri"],
+					"english": "All the pupils stand up when the teacher enters the class."
+				}
+			]
+		},
+		{
+			"root": "henti",
+			"gloss": "to stop",
+			"frames": [
+				{
+					"sentence": "Ali ___ sebentar untuk minum air.",
+					"answer": "berhenti",
+					"wrong": ["menghentikan", "perhentian", "behenti"],
+					"english": "Ali stops for a moment to drink some water."
+				}
+			]
+		},
+		{
+			"root": "renang",
+			"gloss": "to swim",
+			"frames": [
+				{
+					"sentence": "Kami ___ di kolam renang setiap Ahad.",
+					"answer": "berenang",
+					"wrong": ["perenang", "merenangi", "berrenang"],
+					"english": "We swim in the swimming pool every Sunday."
+				}
+			]
+		},
+		{
+			"root": "lari",
+			"gloss": "to run",
+			"frames": [
+				{
+					"sentence": "Budak-budak itu ___ di padang sekolah.",
+					"answer": "berlari",
+					"wrong": ["pelari", "melarikan", "belari"],
+					"english": "The children are running on the school field."
+				}
+			]
+		},
+		{
+			"root": "pindah",
+			"gloss": "to move (house)",
+			"frames": [
+				{
+					"sentence": "Keluarga Ali ___ ke Pulau Pinang tahun lepas.",
+					"answer": "berpindah",
+					"wrong": ["memindahkan", "perpindahan", "bepindah"],
+					"english": "Ali's family moved to Penang last year."
+				}
+			]
+		},
+		{
+			"root": "kahwin",
+			"gloss": "to marry",
+			"frames": [
+				{
+					"sentence": "Kakak saya akan ___ bulan depan.",
+					"answer": "berkahwin",
+					"wrong": ["mengahwini", "perkahwinan", "bekahwin"],
+					"english": "My older sister will get married next month."
+				}
+			]
+		},
+		{
+			"root": "sabar",
+			"gloss": "to be patient",
+			"frames": [
+				{
+					"sentence": "Kita mesti ___ semasa menunggu giliran.",
+					"answer": "bersabar",
+					"wrong": ["menyabarkan", "besabar", "kesabaran"],
+					"english": "We must be patient while waiting our turn."
+				}
+			]
+		},
+		{
+			"root": "atur",
+			"gloss": "to arrange; (beratur) to queue",
+			"frames": [
+				{
+					"sentence": "Murid-murid ___ untuk membeli makanan di kantin.",
+					"answer": "beratur",
+					"wrong": ["mengatur", "pengatur", "peraturan"],
+					"english": "The pupils queue to buy food at the canteen."
+				}
+			]
+		},
+		{
+			"root": "jumpa",
+			"gloss": "to meet",
+			"frames": [
+				{
+					"sentence": "Saya ___ dengan Ali di pasar semalam.",
+					"answer": "berjumpa",
+					"wrong": ["menjumpai", "dijumpai", "perjumpaan"],
+					"english": "I met Ali at the market yesterday."
+				}
+			]
+		},
+		{
+			"root": "fikir",
+			"gloss": "to think",
+			"frames": [
+				{
+					"sentence": "Dia sedang ___ dengan tenang.",
+					"answer": "berfikir",
+					"wrong": ["memikirkan", "difikirkan", "pemikir"],
+					"english": "He is thinking calmly."
+				}
+			]
+		},
+		{
+			"root": "bincang",
+			"gloss": "to discuss",
+			"frames": [
+				{
+					"sentence": "Kami ___ dengan cikgu selepas kelas.",
+					"answer": "berbincang",
+					"wrong": ["membincangkan", "dibincangkan", "perbincangan"],
+					"english": "We have a discussion with the teacher after class."
+				}
+			]
+		},
+		{
+			"root": "juang",
+			"gloss": "to fight, to struggle",
+			"frames": [
+				{
+					"sentence": "Pemain itu ___ hingga ke saat terakhir.",
+					"answer": "berjuang",
+					"wrong": ["memperjuangkan", "pejuang", "perjuangan"],
+					"english": "The player fought until the last moment."
+				}
+			]
+		},
+		{
+			"root": "mimpi",
+			"gloss": "to dream",
+			"frames": [
+				{
+					"sentence": "Adik ___ buruk semalam.",
+					"answer": "bermimpi",
+					"wrong": ["memimpikan", "pemimpi", "dimimpikan"],
+					"english": "My younger sibling had a bad dream last night."
+				}
+			]
+		},
+		{
+			"root": "sembunyi",
+			"gloss": "to hide",
+			"frames": [
+				{
+					"sentence": "Kucing itu ___ di bawah katil.",
+					"answer": "bersembunyi",
+					"wrong": ["menyembunyikan", "persembunyian", "besembunyi"],
+					"english": "The cat is hiding under the bed."
+				}
+			]
+		},
+		{
+			"root": "baring",
+			"gloss": "to lie down",
+			"frames": [
+				{
+					"sentence": "Ayah ___ di atas sofa selepas makan.",
+					"answer": "berbaring",
+					"wrong": ["membaringkan", "pembaringan", "bebaring"],
+					"english": "Father lies down on the sofa after eating."
+				}
+			]
+		},
+		{
+			"root": "bohong",
+			"gloss": "to lie (tell a lie)",
+			"frames": [
+				{
+					"sentence": "Budak itu tidak pernah ___ kepada ibunya.",
+					"answer": "berbohong",
+					"wrong": ["membohongi", "dibohongi", "pembohong"],
+					"english": "The child has never lied to his mother."
+				}
+			]
+		}
+	],
+	"classifiers": [
+		{
+			"word": "orang",
+			"counts": "people"
+		},
+		{
+			"word": "ekor",
+			"counts": "animals"
+		},
+		{
+			"word": "buah",
+			"counts": "large or general objects, buildings, vehicles, books, countries"
+		},
+		{
+			"word": "biji",
+			"counts": "small round things, fruit, eggs, cups, plates"
+		},
+		{
+			"word": "helai",
+			"counts": "thin flat things: clothes, paper, hair, leaves"
+		},
+		{
+			"word": "batang",
+			"counts": "long things: pens, trees, rivers, roads"
+		},
+		{
+			"word": "keping",
+			"counts": "flat pieces: photos, coins, slices, cards"
+		},
+		{
+			"word": "pucuk",
+			"counts": "letters, guns"
+		},
+		{
+			"word": "kuntum",
+			"counts": "flowers"
+		},
+		{
+			"word": "utas",
+			"counts": "string, ropes, necklaces"
+		},
+		{
+			"word": "naskhah",
+			"counts": "copies of books, newspapers"
+		},
+		{
+			"word": "ulas",
+			"counts": "segments: orange, garlic cloves"
+		},
+		{
+			"word": "tangkai",
+			"counts": "flowers or fruit on a stalk"
+		},
+		{
+			"word": "pasang",
+			"counts": "pairs: shoes, sets"
+		},
+		{
+			"word": "bentuk",
+			"counts": "rings"
+		},
+		{
+			"word": "patah",
+			"counts": "words"
+		},
+		{
+			"word": "ketul",
+			"counts": "lumps: meat, stone, ice"
+		},
+		{
+			"word": "bilah",
+			"counts": "blades and thin slats: knives, axes, planks"
+		}
+	],
+	"counted": [
+		{
+			"noun": "doktor",
+			"gloss": "doctor",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "guru",
+			"gloss": "teacher",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "pelajar",
+			"gloss": "student",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "murid",
+			"gloss": "pupil",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "budak",
+			"gloss": "child",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "kawan",
+			"gloss": "friend",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "jiran",
+			"gloss": "neighbour",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "polis",
+			"gloss": "police officer",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "pemandu",
+			"gloss": "driver",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "jururawat",
+			"gloss": "nurse",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "bayi",
+			"gloss": "baby",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "anak",
+			"gloss": "child (son or daughter)",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "adik",
+			"gloss": "younger sibling",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "kakak",
+			"gloss": "older sister",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "abang",
+			"gloss": "older brother",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "pekerja",
+			"gloss": "worker",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "pelancong",
+			"gloss": "tourist",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "penyanyi",
+			"gloss": "singer",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "nelayan",
+			"gloss": "fisherman",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "askar",
+			"gloss": "soldier",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "pelanggan",
+			"gloss": "customer",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "tetamu",
+			"gloss": "guest",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "penumpang",
+			"gloss": "passenger",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "jurutera",
+			"gloss": "engineer",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "peguam",
+			"gloss": "lawyer",
+			"classifiers": ["orang"]
+		},
+		{
+			"noun": "kucing",
+			"gloss": "cat",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "anjing",
+			"gloss": "dog",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "ayam",
+			"gloss": "chicken",
+			"classifiers": ["ekor", "ketul"]
+		},
+		{
+			"noun": "ikan",
+			"gloss": "fish",
+			"classifiers": ["ekor", "ketul"]
+		},
+		{
+			"noun": "burung",
+			"gloss": "bird",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "kuda",
+			"gloss": "horse",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "lembu",
+			"gloss": "cow",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "kambing",
+			"gloss": "goat",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "gajah",
+			"gloss": "elephant",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "harimau",
+			"gloss": "tiger",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "monyet",
+			"gloss": "monkey",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "ular",
+			"gloss": "snake",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "tikus",
+			"gloss": "mouse, rat",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "itik",
+			"gloss": "duck",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "arnab",
+			"gloss": "rabbit",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "singa",
+			"gloss": "lion",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "beruang",
+			"gloss": "bear",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "nyamuk",
+			"gloss": "mosquito",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "semut",
+			"gloss": "ant",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "katak",
+			"gloss": "frog",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "kerbau",
+			"gloss": "water buffalo",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "udang",
+			"gloss": "prawn",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "ketam",
+			"gloss": "crab",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "rusa",
+			"gloss": "deer",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "lebah",
+			"gloss": "bee",
+			"classifiers": ["ekor"]
+		},
+		{
+			"noun": "rumah",
+			"gloss": "house",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "kereta",
+			"gloss": "car",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "kedai",
+			"gloss": "shop",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "sekolah",
+			"gloss": "school",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "bas",
+			"gloss": "bus",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "kapal",
+			"gloss": "ship",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "negara",
+			"gloss": "country",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "kampung",
+			"gloss": "village",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "hospital",
+			"gloss": "hospital",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "bangunan",
+			"gloss": "building",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "bandar",
+			"gloss": "town, city",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "meja",
+			"gloss": "table",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "kerusi",
+			"gloss": "chair",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "katil",
+			"gloss": "bed",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "komputer",
+			"gloss": "computer",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "beg",
+			"gloss": "bag",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "basikal",
+			"gloss": "bicycle",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "jambatan",
+			"gloss": "bridge",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "pulau",
+			"gloss": "island",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "gunung",
+			"gloss": "mountain",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "lagu",
+			"gloss": "song",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "cerita",
+			"gloss": "story",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "filem",
+			"gloss": "film",
+			"classifiers": ["buah"]
+		},
+		{
+			"noun": "buku",
+			"gloss": "book",
+			"classifiers": ["buah", "naskhah"]
+		},
+		{
+			"noun": "kamus",
+			"gloss": "dictionary",
+			"classifiers": ["buah", "naskhah"]
+		},
+		{
+			"noun": "majalah",
+			"gloss": "magazine",
+			"classifiers": ["naskhah", "buah"]
+		},
+		{
+			"noun": "akhbar",
+			"gloss": "newspaper",
+			"classifiers": ["naskhah", "buah"]
+		},
+		{
+			"noun": "komik",
+			"gloss": "comic book",
+			"classifiers": ["naskhah", "buah"]
+		},
+		{
+			"noun": "lampu",
+			"gloss": "lamp",
+			"classifiers": ["buah", "biji"]
+		},
+		{
+			"noun": "cermin",
+			"gloss": "mirror",
+			"classifiers": ["buah", "keping"]
+		},
+		{
+			"noun": "telur",
+			"gloss": "egg",
+			"classifiers": ["biji"]
+		},
+		{
+			"noun": "epal",
+			"gloss": "apple",
+			"classifiers": ["biji"]
+		},
+		{
+			"noun": "oren",
+			"gloss": "orange",
+			"classifiers": ["biji", "ulas"]
+		},
+		{
+			"noun": "limau",
+			"gloss": "lime, citrus fruit",
+			"classifiers": ["biji", "ulas"]
+		},
+		{
+			"noun": "mangga",
+			"gloss": "mango",
+			"classifiers": ["biji"]
+		},
+		{
+			"noun": "tembikai",
+			"gloss": "watermelon",
+			"classifiers": ["biji", "keping"]
+		},
+		{
+			"noun": "kelapa",
+			"gloss": "coconut",
+			"classifiers": ["biji"]
+		},
+		{
+			"noun": "pisang",
+			"gloss": "banana",
+			"classifiers": ["biji"]
+		},
+		{
+			"noun": "kentang",
+			"gloss": "potato",
+			"classifiers": ["biji", "ketul"]
+		},
+		{
+			"noun": "bawang",
+			"gloss": "onion",
+			"classifiers": ["biji", "ulas"]
+		},
+		{
+			"noun": "cawan",
+			"gloss": "cup",
+			"classifiers": ["biji"]
+		},
+		{
+			"noun": "pinggan",
+			"gloss": "plate",
+			"classifiers": ["biji"]
+		},
+		{
+			"noun": "mangkuk",
+			"gloss": "bowl",
+			"classifiers": ["biji"]
+		},
+		{
+			"noun": "botol",
+			"gloss": "bottle",
+			"classifiers": ["biji"]
+		},
+		{
+			"noun": "bola",
+			"gloss": "ball",
+			"classifiers": ["biji"]
+		},
+		{
+			"noun": "bantal",
+			"gloss": "pillow",
+			"classifiers": ["biji"]
+		},
+		{
+			"noun": "baju",
+			"gloss": "shirt, clothes",
+			"classifiers": ["helai", "pasang"]
+		},
+		{
+			"noun": "kemeja",
+			"gloss": "shirt",
+			"classifiers": ["helai"]
+		},
+		{
+			"noun": "seluar",
+			"gloss": "trousers",
+			"classifiers": ["helai", "pasang"]
+		},
+		{
+			"noun": "tudung",
+			"gloss": "headscarf",
+			"classifiers": ["helai"]
+		},
+		{
+			"noun": "kain",
+			"gloss": "cloth",
+			"classifiers": ["helai", "keping"]
+		},
+		{
+			"noun": "tuala",
+			"gloss": "towel",
+			"classifiers": ["helai"]
+		},
+		{
+			"noun": "selimut",
+			"gloss": "blanket",
+			"classifiers": ["helai"]
+		},
+		{
+			"noun": "kertas",
+			"gloss": "paper",
+			"classifiers": ["helai", "keping"]
+		},
+		{
+			"noun": "daun",
+			"gloss": "leaf",
+			"classifiers": ["helai"]
+		},
+		{
+			"noun": "rambut",
+			"gloss": "hair (a strand)",
+			"classifiers": ["helai"]
+		},
+		{
+			"noun": "langsir",
+			"gloss": "curtain",
+			"classifiers": ["helai", "pasang"]
+		},
+		{
+			"noun": "tisu",
+			"gloss": "tissue",
+			"classifiers": ["helai", "keping"]
+		},
+		{
+			"noun": "borang",
+			"gloss": "form",
+			"classifiers": ["helai", "keping"]
+		},
+		{
+			"noun": "peta",
+			"gloss": "map",
+			"classifiers": ["helai", "keping"]
+		},
+		{
+			"noun": "pen",
+			"gloss": "pen",
+			"classifiers": ["batang"]
+		},
+		{
+			"noun": "pensel",
+			"gloss": "pencil",
+			"classifiers": ["batang"]
+		},
+		{
+			"noun": "pokok",
+			"gloss": "tree",
+			"classifiers": ["batang"]
+		},
+		{
+			"noun": "sungai",
+			"gloss": "river",
+			"classifiers": ["batang"]
+		},
+		{
+			"noun": "jalan",
+			"gloss": "road",
+			"classifiers": ["batang"]
+		},
+		{
+			"noun": "kayu",
+			"gloss": "piece of wood",
+			"classifiers": ["batang", "keping", "ketul"]
+		},
+		{
+			"noun": "rokok",
+			"gloss": "cigarette",
+			"classifiers": ["batang"]
+		},
+		{
+			"noun": "lilin",
+			"gloss": "candle",
+			"classifiers": ["batang"]
+		},
+		{
+			"noun": "tiang",
+			"gloss": "pole, post",
+			"classifiers": ["batang"]
+		},
+		{
+			"noun": "paku",
+			"gloss": "nail",
+			"classifiers": ["batang"]
+		},
+		{
+			"noun": "jarum",
+			"gloss": "needle",
+			"classifiers": ["batang"]
+		},
+		{
+			"noun": "jari",
+			"gloss": "finger",
+			"classifiers": ["batang"]
+		},
+		{
+			"noun": "tulang",
+			"gloss": "bone",
+			"classifiers": ["batang", "ketul"]
+		},
+		{
+			"noun": "gambar",
+			"gloss": "photo, picture",
+			"classifiers": ["keping"]
+		},
+		{
+			"noun": "roti",
+			"gloss": "bread",
+			"classifiers": ["keping", "biji"]
+		},
+		{
+			"noun": "syiling",
+			"gloss": "coin",
+			"classifiers": ["keping"]
+		},
+		{
+			"noun": "kad",
+			"gloss": "card",
+			"classifiers": ["keping"]
+		},
+		{
+			"noun": "poskad",
+			"gloss": "postcard",
+			"classifiers": ["keping"]
+		},
+		{
+			"noun": "setem",
+			"gloss": "stamp",
+			"classifiers": ["keping"]
+		},
+		{
+			"noun": "papan",
+			"gloss": "board, plank",
+			"classifiers": ["keping", "bilah"]
+		},
+		{
+			"noun": "biskut",
+			"gloss": "biscuit",
+			"classifiers": ["keping", "biji"]
+		},
+		{
+			"noun": "resit",
+			"gloss": "receipt",
+			"classifiers": ["keping", "helai"]
+		},
+		{
+			"noun": "poster",
+			"gloss": "poster",
+			"classifiers": ["keping", "helai"]
+		},
+		{
+			"noun": "surat",
+			"gloss": "letter",
+			"classifiers": ["pucuk", "keping"]
+		},
+		{
+			"noun": "pistol",
+			"gloss": "pistol",
+			"classifiers": ["pucuk"]
+		},
+		{
+			"noun": "bunga",
+			"gloss": "flower",
+			"classifiers": ["kuntum", "tangkai"]
+		},
+		{
+			"noun": "mawar",
+			"gloss": "rose",
+			"classifiers": ["kuntum", "tangkai"]
+		},
+		{
+			"noun": "orkid",
+			"gloss": "orchid",
+			"classifiers": ["kuntum", "tangkai"]
+		},
+		{
+			"noun": "tali",
+			"gloss": "rope, string",
+			"classifiers": ["utas"]
+		},
+		{
+			"noun": "rantai",
+			"gloss": "chain, necklace",
+			"classifiers": ["utas"]
+		},
+		{
+			"noun": "kalung",
+			"gloss": "necklace",
+			"classifiers": ["utas"]
+		},
+		{
+			"noun": "wayar",
+			"gloss": "wire",
+			"classifiers": ["utas"]
+		},
+		{
+			"noun": "kabel",
+			"gloss": "cable",
+			"classifiers": ["utas"]
+		},
+		{
+			"noun": "gelang",
+			"gloss": "bracelet",
+			"classifiers": ["utas", "bentuk"]
+		},
+		{
+			"noun": "kasut",
+			"gloss": "shoe",
+			"classifiers": ["pasang"]
+		},
+		{
+			"noun": "selipar",
+			"gloss": "slipper",
+			"classifiers": ["pasang"]
+		},
+		{
+			"noun": "cincin",
+			"gloss": "ring",
+			"classifiers": ["bentuk"]
+		},
+		{
+			"noun": "perkataan",
+			"gloss": "word",
+			"classifiers": ["patah"]
+		},
+		{
+			"noun": "daging",
+			"gloss": "meat",
+			"classifiers": ["ketul", "keping"]
+		},
+		{
+			"noun": "batu",
+			"gloss": "stone",
+			"classifiers": ["ketul", "biji"]
+		},
+		{
+			"noun": "ais",
+			"gloss": "ice",
+			"classifiers": ["ketul"]
+		},
+		{
+			"noun": "sabun",
+			"gloss": "soap",
+			"classifiers": ["ketul", "biji"]
+		},
+		{
+			"noun": "keju",
+			"gloss": "cheese",
+			"classifiers": ["ketul", "keping"]
+		},
+		{
+			"noun": "tauhu",
+			"gloss": "tofu",
+			"classifiers": ["ketul", "keping"]
+		},
+		{
+			"noun": "pisau",
+			"gloss": "knife",
+			"classifiers": ["bilah"]
+		},
+		{
+			"noun": "parang",
+			"gloss": "machete",
+			"classifiers": ["bilah"]
+		},
+		{
+			"noun": "kapak",
+			"gloss": "axe",
+			"classifiers": ["bilah"]
+		}
+	]
+}

@@ -11,6 +11,7 @@ describe('EXPLANATION_LANGUAGES', () => {
 			'es',
 			'hr',
 			'it',
+			'lt',
 			'ms',
 			'pt',
 			'nl',

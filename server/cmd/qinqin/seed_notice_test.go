@@ -30,10 +30,14 @@ func TestCommittedPackNotices(t *testing.T) {
 		"zh-grammar":      {"CC BY 4.0", "grammar outline", "not been reviewed by a native speaker"},
 		"ja-grammar":      {"CC BY 4.0", "no grammar list", "not been reviewed by a native speaker"},
 		"ja-exam-n1":      {"CC BY 4.0", "not connected with them", "none is taken from a JLPT paper", "not been reviewed by a native speaker"},
+		"ja-exam-n2":      {"CC BY 4.0", "not connected with them", "none is taken from a JLPT paper", "not been reviewed by a native speaker"},
+		"ja-exam-n3":      {"CC BY 4.0", "not connected with them", "none is taken from a JLPT paper", "not been reviewed by a native speaker"},
 		"zh-exam-hsk3":    {"CC BY 4.0", "not connected with it", "none is taken from an HSK paper", "not been reviewed by a native speaker"},
+		"zh-exam-hsk4":    {"CC BY 4.0", "not connected with it", "none is taken from an HSK paper", "not been reviewed by a native speaker"},
 		"de-levels":       {"not the official Goethe-Institut levels", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
 		"lt-levels":       {"not official levels", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},
 		"de-grammar-hr":   {"CC BY 4.0", "AI model", "not been reviewed by a native speaker", "estimates"},
+		"de-grammar-en":   {"CC BY 4.0", "AI model", "English-speaking teachers of German", "not yet by a person", "estimates", "de-grammar-hr"},
 		"ru-grammar":      {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "ТРКИ"},
 		"ru-grammar-de":   {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "native German speakers", "not yet by a person", "estimates", "ru-grammar"},
 		"ru-decks":        {"CC BY 4.0", "OpenRussian", "agents acting as native-speaker teachers", "native German and English speakers", "not yet by a person"},
@@ -46,6 +50,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ms-grammar":      {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "Indonesian", "Malaysia"},
 		"lt-grammar":      {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "Standard Lithuanian"},
 		"pt-decks":        {"CC BY 4.0", "Wiktionary", "agents acting as native-speaker teachers", "native German and English speakers", "not yet by a person"},
+		"lt-decks":        {"CC BY 4.0", "Wiktionary", "AI-written", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ms-decks":        {"CC BY 4.0", "Wiktionary", "AI-written", "agents acting as native-speaker teachers", "not yet by a person"},
 		"es-decks":        {"CC BY 4.0", "Wiktionary", "AI model", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ko-decks":        {"CC BY 4.0", "Basic Korean Dictionary", "CC BY-SA 2.0 KR", "agents acting as native-speaker teachers", "not yet by a person"},
@@ -57,11 +62,13 @@ func TestCommittedPackNotices(t *testing.T) {
 			"not official levels"},
 		"zh-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
 		"ja-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
+		"ja-keigo":           {"CC BY 4.0", "specialised course", "looked up in the dictionary", "reviewed by agents acting as native-speaker teachers"},
 		"ru-course":          {"CC BY 4.0", "no level-list words", "ru-levels", "not the official ТРКИ", "agents acting as native-speaker teachers", "not yet by a person"},
 		"de-course":          {"CC BY 4.0", "no level-list words", "de-levels", "not the official Goethe", "agents acting as Croatian-speaking teachers", "not yet by a person"},
 		"pt-course":          {"CC BY 4.0", "no level-list words", "pt-levels", "not the official Camões", "agents acting as native-speaker teachers", "not yet by a person"},
 		"es-course":          {"CC BY 4.0", "no level-list words", "es-levels", "not the official Instituto Cervantes", "AI model", "agents acting as native-speaker teachers", "not yet reviewed by a person"},
 		"ms-course":          {"CC BY 4.0", "no level-list words", "ms-levels", "not Indonesian", "agents acting as native-speaker teachers", "not yet by a person"},
+		"lt-course":          {"CC BY 4.0", "no level-list words", "lt-levels", "no official Lithuanian CEFR word list", "AI model", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ko-course":          {"CC BY 4.0", "no level-list words", "ko-levels", "not TOPIK levels", "AI model", "no romanization", "agents acting as native-speaker teachers", "not yet reviewed by a person"},
 		"ja-lemma":           {"CC BY 4.0", "built into the server", "data package"},
 		"de-lemma":           {"CC BY 4.0", "Irregular forms"},
@@ -82,7 +89,9 @@ func TestCommittedPackNotices(t *testing.T) {
 		"noto-sans-ipa": {"SIL Open Font License 1.1", "modified version", "qinqin IPA", "ofl/notosans", "IPA readings"},
 		// Generated by server/tools/tatoeba; absent until the owner runs it.
 		"zh-sentences-tatoeba": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC0 1.0", "credits.tsv", "CC-CEDICT", "may contain errors"},
-		"ja-sentences-tatoeba": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC0 1.0", "credits.tsv", "JMdict", "may contain errors"},
+		// Built by server/tools/tatoeba chars from zh-sentences-tatoeba: its notice, plus what this pack adds.
+		"zh-sentences-tatoeba-chars": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC0 1.0", "credits.tsv", "CC-CEDICT", "may contain errors", "one character"},
+		"ja-sentences-tatoeba":       {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC0 1.0", "credits.tsv", "JMdict", "may contain errors"},
 		// Generated by server/tools/wiktionary; absent until the owner pins the extract and runs it (#202).
 		"han-origins-wiktionary": {"[Wiktionary](https://en.wiktionary.org)", "CC BY-SA 4.0", "[kaikki.org](https://kaikki.org/dictionary/)",
 			"[wiktextract](https://github.com/tatuylonen/wiktextract)", "page history", "same licence", "may contain errors"},
@@ -99,6 +108,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"dewiktionary-hr":         {"[German Wiktionary](https://de.wiktionary.org)", "CC BY-SA 4.0", "may contain errors"},
 		"de-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
 		"de-sentences-tatoeba-hr": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
+		"de-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
 		"de-hr-ai":                {"AI model", "nobody has checked them", "CC BY-SA 4.0"},
 		"enwiktionary-de-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/German/)", "CC BY-SA 4.0", "may contain errors"},
 		// Built by server/tools/russianpacks (#705): OpenRussian's export, Wiktionary via kaikki.org, FrequencyWords, Tatoeba.
@@ -122,6 +132,15 @@ func TestCommittedPackNotices(t *testing.T) {
 		"pt-levels":               {"not the official Camões", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
 		"pt-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
 		"pt-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Brazilian"},
+		// Built by server/tools/spanishpacks (#207): Wiktionary via kaikki.org, FrequencyWords, Tatoeba.
+		"es-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "IPA of Spain"},
+		"enwiktionary-es-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "Latin American"},
+		"dewiktionary-es-de":      {"[German Wiktionary](https://de.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "Latin American"},
+		"es-forms":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0"},
+		"es-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
+		"es-levels":               {"not the official levels of the Instituto Cervantes", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
+		"es-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Latin American"},
+		"es-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Latin American"},
 		// Built by server/tools/lithuanianpacks (#206): Wiktionary via kaikki.org, AI-written packs kept apart,
 		// FrequencyWords, Tatoeba; lt-levels is committed.
 		"lt-words":                {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "accent marks"},
@@ -153,7 +172,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ko-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
 	}
 	// handedict, like cedict, is a whole dictionary in the same format (its LICENSE and ATTRIBUTION.md credit it).
-	noNotice := []string{"cedict", "es-demo", "handedict", "jmdict", "kanjidic2", "unihan"}
+	noNotice := []string{"cedict", "handedict", "jmdict", "kanjidic2", "unihan"}
 
 	packs, err := findPacksIn(committedPacks)
 	if err != nil {

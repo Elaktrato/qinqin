@@ -1,6 +1,6 @@
 // The messages of the Android shell's first-run screen (#405; apps/android/src/firstrun). That screen ships inside
 // the APK and opens before any server is known, so it cannot load this catalogue at run time: the shell's build
-// (apps/android/scripts/build-first-run.mjs) picks exactly these keys from the en, de, ja, zh-Hans, es, hr, ko and ms catalogues and inlines
+// (apps/android/scripts/build-first-run.mjs) picks exactly these keys from the en, de, ja, zh-Hans, es, hr, ko, ms and lt catalogues and inlines
 // them into its page. Listing them here keeps them in the web catalogue's checks (parity, arguments, review).
 export const FIRST_RUN_KEYS = [
 	'app.firstRun.title',

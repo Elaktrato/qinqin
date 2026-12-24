@@ -60,12 +60,6 @@ Docker image, or a checkout after `make data`, seeds offline (`qinqin seed`):
 
 Optional, local only (not bundled): **Chinese components** (`zh-components`) for the radical and part lookup; see "Character components".
 
-**Other**
-
-The hand-written CC0 demo dictionary `es-demo` (Spanish–English, in
-`plugins/data/`) shows a runtime-added, data-only language; its data is
-original to the project.
-
 **Chinese**
 
 | Pack | Provides | License | Upstream |
@@ -79,9 +73,7 @@ original to the project.
 Each bundled upstream pack directory carries its `manifest.json` (including `license`,
 `attribution` and, where the pack needs more than a line, a `notice`), the full license text (`LICENSE`; `jlpt-kanji` also
 `LICENSE-KANJIDIC2` for its derived levels), and credits
-(`ATTRIBUTION.md`); `es-demo` is an exception: it has only its
-`manifest.json` and `dictionary.json` (a tiny demo dictionary written for this
-project; its licence and attribution are in the manifest); `joyo-grades` and `tgh-chars` carry copies of the KANJIDIC2 and Unihan licences; `kanken-kanji` carries the KANJIDIC2 licence as `LICENSE` and the standard MIT text with the crate's author as `LICENSE-kanji-crate`; `hsk-words` and `hsk-chars` have no `LICENSE`, as no
+(`ATTRIBUTION.md`); `joyo-grades` and `tgh-chars` carry copies of the KANJIDIC2 and Unihan licences; `kanken-kanji` carries the KANJIDIC2 licence as `LICENSE` and the standard MIT text with the crate's author as `LICENSE-kanji-crate`; `hsk-words` and `hsk-chars` have no `LICENSE`, as no
 reuse licence is granted for them; their `ATTRIBUTION.md` gives the CTI Legal
 Notice terms instead. The dictionary files are redistributed **unmodified**;
 the download-and-bundle procedure lives in `scripts/fetch-seeds.sh`. The level
@@ -147,6 +139,24 @@ unverified facts marked unverified) must stay the same in both places.
   published material, and reference material is used only to learn the question types. Not an official JLPT exam:
   scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
   takers. It **has not been reviewed by a native speaker**.
+- **Japanese practice exam (≈ JLPT N2)** (`ja-exam-n2`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N2 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n2`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N2 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
+  takers: two blind solvers matched the key on every question. Version 1.0 holds 568 questions of 14 types, about eight full exams. It **has not been reviewed by a native speaker**.
+- **Japanese practice exam (≈ JLPT N3)** (`ja-exam-n3`, type `exam`; bundled): practice-exam questions for
+  vocabulary, grammar and reading at about JLPT N3 (#659), each tagged with its question type and the word or
+  grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-exam-n3`, with `LICENSE`, `ATTRIBUTION.md` and `AUTHORING.md`). It follows the kinds of questions
+  of the JLPT N3 paper; no question, text or instruction is taken from a JLPT paper, a preparation book or other
+  published material, and reference material is used only to learn the question types. Not an official JLPT exam:
+  scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test
+  takers: two blind solvers matched the key on every question. Version 1.0 holds 584 questions of 12 types, about eight full exams. It **has not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 3)** (`zh-exam-hsk3`, type `exam`; bundled): practice-exam questions for reading
   and for writing characters from pinyin at about level 3 of the new HSK (HSK 3.0, #659), and the exam's layout
   (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
@@ -155,6 +165,14 @@ unverified facts marked unverified) must stay the same in both places.
   question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
   official HSK exam: scores are estimates. Version 0.2 holds 181 questions, about five full exams. It **has not been reviewed by a native
   speaker**.
+- **Chinese practice exam (≈ HSK 4)** (`zh-exam-hsk4`, type `exam`; bundled): practice-exam questions for the
+  reading part of level 4 of the new HSK (HSK 3.0, #659), and the exam's layout (`paper.json`), **written for qinqin
+  by the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk4`, with `LICENSE`, `ATTRIBUTION.md` and
+  `AUTHORING.md`). It follows the parts of the new HSK 4 paper as Chinese Testing International describes them; no
+  question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
+  official HSK exam: scores are estimates. Version 0.1 holds 155 questions, about five full exams. It **has not been
+  reviewed by a native speaker**.
 - **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
   lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
   4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
@@ -163,6 +181,13 @@ unverified facts marked unverified) must stay the same in both places.
   publishes no grammar list; the choice and order of points per level are qinqin's own, nothing is taken from a
   textbook or a published list, and the levels are estimates. A second AI pass checked every lesson; it **has not
   been reviewed by a native speaker or a teacher**; errors are possible.
+- **German grammar (≈ A1–B2)** (`de-grammar-en`, type `grammar`; bundled): the same 109 German grammar points as
+  `de-grammar-hr`, under the same lesson ids and with the same German examples, explained in English for English
+  speakers (`translationOf: de-grammar-hr`), **written for qinqin by an AI model (Claude, Anthropic) and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-grammar-en`, with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The choice and order of points are
+  qinqin's own and the levels are estimates. Every lesson was **reviewed by agents acting as English-speaking teachers
+  of German** in rounds until no blocking point was left; **not yet by a person**; errors are possible.
 - **Russian grammar (≈ A1–B1)** (`ru-grammar`, type `grammar`; bundled) and **Russische Grammatik auf Deutsch
   (≈ A1–B1)** (`ru-grammar-de`, type `grammar`; bundled; #714): the same 91 Russian grammar points in three levels
   (≈ A1, A2, B1), explained in English and in German (one explanation language per pack), each taught with 4–8 example
@@ -252,6 +277,13 @@ unverified facts marked unverified) must stay the same in both places.
   a course or a syllabus. The packs contain **no level-list words**: each server fills the units from its installed
   `hsk-words` or `jlpt-words` list, which keep their own licences (above). The content was **reviewed by agents
   acting as native-speaker teachers, not yet by a person** (`REVIEW.md`); errors are possible.
+- **Keigo and business Japanese** (`ja-keigo`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  `ja-course`: explanation notes, quick checks, the words chosen for each unit, sentences to build and short
+  dialogues, emails and texts with English translations, **written for qinqin by the project and released under CC BY
+  4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/ja-keigo` with
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are written forms the course chose itself, looked up in the
+  installed JMdict; no level list is copied. The content was **reviewed by agents acting as native-speaker teachers,
+  not yet by a person** (`REVIEW.md`).
 - **Russian course (≈ A1–B1)** (`ru-course`, type `course`; bundled, #725): the course skeleton (a start section on
   reading Cyrillic, stress, reading rules, hard and soft consonants and first phrases; sections ≈ A1–B1, units,
   themes, the placement of the `ru-grammar` lessons, checkpoints), the start section's notes and checks and the
@@ -266,9 +298,10 @@ unverified facts marked unverified) must stay the same in both places.
   points name `ru-grammar` and, for a German interface, `ru-grammar-de`. The content was **reviewed by agents acting
   as native-speaker teachers of Russian, and its German by agents acting as native German editors, not yet by a
   person** (`REVIEW.md`); errors are possible.
-- **German course (≈ A1–B2)** (`de-course`, type `course`; bundled): the course skeleton for Croatian speakers (a start
+- **German course (≈ A1–B2)** (`de-course`, type `course`; bundled): the course skeleton for Croatian and English speakers (a start
   section on German sounds, spelling, regional words, greetings, numbers and the clock; sections ≈ A1–B2, units,
-  themes, the placement of every `de-grammar-hr` lesson, checkpoints), the start section's notes and checks and the
+  themes, the placement of every `de-grammar-hr` lesson, shown from `de-grammar-en` for English explanations,
+  checkpoints), the start section's notes and checks (in Croatian, and in English written for English speakers) and the
   reading texts of ≈ A1–A2 with their English and Croatian translations, **written for qinqin by the project and
   released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/de-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's
@@ -316,6 +349,18 @@ unverified facts marked unverified) must stay the same in both places.
   words the fill leaves out (film words, alcohol, gambling and pork, insults, bare clitics, spelling variants,
   Indonesian forms); that is the project's choice, not a copy of the list. The content was **reviewed by agents
   acting as native-speaker teachers of Malaysian Malay, not yet by a person** (`REVIEW.md`); errors are possible.
+- **Lithuanian course (≈ A1–B1)** (`lt-course`, type `course`; bundled, #206): the course skeleton (a start section
+  "Sounds and spelling" that opens the `lt-grammar` letters and stress lessons, with greetings, please and thank you
+  and numbers; sections ≈ A1–B1, units, themes, the placement of the `lt-grammar` lessons, checkpoints), the start
+  section's notes and checks and the reading texts of ≈ A1–B1 with their English translations, **written for qinqin
+  by the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/lt-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`).
+  The selection and order are qinqin's own, not taken from a textbook or a published list. The pack contains **no
+  level-list words** for its units: each server fills them from its installed `lt-levels` (estimated levels, CC BY-SA
+  4.0, "Lithuanian (#206)" below), the Lithuanian topic labels and `lt-frequency`. Its `skip` list names 8 words the
+  fill leaves out (slang and loan words, a wrong spelling, a word with a misleading dictionary entry); that is the
+  project's choice, not a copy of the list. An AI model wrote it; it was **reviewed by agents acting as native-speaker
+  teachers of Lithuanian in four rounds, not yet by a person** (`REVIEW.md`); errors are possible.
 - **Korean course (Hangul to intermediate)** (`ko-course`, type `course`; bundled, #209, K16): the course skeleton (a
   start section "Before the words" whose script lessons open the Hangul trainer: the basic vowels and consonants, the
   aspirated and tense consonants, the compound vowels, syllable blocks, final consonants, the main sound changes and
@@ -379,7 +424,7 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json` and `starter-ko.json`
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json`, `starter-ko.json` and `starter-lt.json`
 (embedded in the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
 images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
@@ -397,16 +442,24 @@ reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-
 yet. The Korean list (#209) names each word's `ko-words` entry by its
 key (`krdict:<id>`, so 사과 is the apple, not the apology), with an English and a German gloss; its 153 words are
 beginner words of the Basic Korean Dictionary but one intermediate word (포크), and the card shows the meaning of `krdict-en`
-and the word's standard pronunciation (`pron`) where it differs from the spelling. The **project wrote them**: the choice and order of words, the
+and the word's standard pronunciation (`pron`) where it differs from the spelling. The Lithuanian list (#206)
+names each word's `lt-words` entry by its key (`katė|noun`; six words that Wiktionary lacks, such as `tėtis|noun` and
+`suknelė|noun`, name their `lt-words-ai` entry), writes the entry's accented reading (none for the nine words the
+dictionary has no accent marks for), and carries an English and a German gloss; its 148 words come from the Russian
+list's pictures, with the metro, the tram, the exercise book, pink, the handbag and the husband left out (not everyday in
+Lithuania or without an everyday word in the dictionary; the husband because vyras is already the man) and the tree, the moon, the sea and to eat added. The card
+shows the meaning of `enwiktionary-lt-en` or `lt-en-ai`, `dewiktionary-lt-de` or `lt-de-ai`; berniukas (boy) has no
+English meaning yet and nulis, sūris, dviratis and lietus no German one. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207) and 153 (Korean, #209) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209) and 148 (Lithuanian, #206) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
-teacher agents per language and an adjudicator read every word, its dictionary entry
+teacher agents per language and an adjudicator (for Malay and Lithuanian one teacher agent) read every word, its dictionary entry
 and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Malay a teacher agent of Malaysian Malay, for Korean the homograph each key names and both glosses, and two German
-reviewer agents the German glosses; for Korean the first two rounds were played by the agent that built the set and
+reviewer agents the German glosses; for Lithuanian one teacher agent of Standard Lithuanian read words, accents,
+pictures and both glosses in two rounds; for Korean the first two rounds were played by the agent that built the set and
 the third by two independent agents, a Korean and a German teacher, without an adjudicator) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so. The Spanish list was chosen by one agent
 acting as a native-speaker teacher of the Spanish of Spain, then reviewed the same way (two teacher agents, one of them
@@ -478,6 +531,16 @@ packs (Wiktionary via kaikki.org, CC BY-SA 4.0), which keep their own licence. *
 native teachers of the Spanish of Spain, and not yet reviewed by a person** (notes: `grammarData/REVIEW-es.md`);
 `humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
+## Practice: the Malay grammar drills
+
+`apps/web/src/lib/features/practice/grammarData/ms.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the two Malay drills: per verb root, short sentences with a gap, the prefixed form that fills it (meN-, di-,
+ber-) and three forms that do not, with an English translation; the counting words (penjodoh bilangan) with what each
+counts; and everyday nouns with every counting word accepted for them. The **project wrote it** (CC BY 4.0, credit
+"qinqin contributors, CC BY 4.0"); it takes nothing from a dictionary: the drills match it against the words of the
+learner's cards. **Reviewed by agents acting as teachers of Malaysian Malay, not yet by a person** (notes:
+`grammarData/REVIEW-ms.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
 ## Practice: the Korean drills (#209)
 
 `apps/web/src/lib/features/practice/grammarData/ko.json` (bundled in the web app, loaded when a drill needs it) is the
@@ -490,7 +553,7 @@ page under Practice.
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json` and `ko.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json`, `ko.json` and `lt.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0; the Korean
 ones under CC BY-SA 2.0 KR, below): they
@@ -556,6 +619,13 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   differently). The agents read the packs' English meanings; the batches keep only the words and the answers. No
   picture hints. Reviewers: `ms-labeller`, two Malaysian teacher agents and an adjudicator
   (`scripts/topics/reviewers.json`; `scripts/topics/ms/REVIEW.md`).
+- **Lithuanian** (#206, read 2026-12-23): the 2,918 words of A1–B1 of the `lt-levels` placements
+  (`server/tools/lithuanianpacks/levels-placements.tsv`, from FrequencyWords' Lithuanian list, CC BY-SA 4.0; used only
+  to choose the words), each keyed by its `lt-words` entry key (`<word>|<part of speech>`, `|2` for a homograph; English
+  Wiktionary via kaikki.org, CC BY-SA 4.0), and labelled as whole words. The agents read the English meanings of
+  `enwiktionary-lt-en` (or `lt-en-ai`, marked AI); the batches keep only the words and the answers. No picture hints.
+  Reviewers: `lt-labeller`, two Lithuanian teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
+  `scripts/topics/lt/REVIEW.md`).
 - **Korean** (#209, read 2026-12-23): the 11,613 beginner and intermediate entries of `ko-words` (the Basic Korean
   Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
   entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>` past the 100-character key limit; homographs apart: 사과 the apple and the apology) and
@@ -596,6 +666,7 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
 | **Tatoeba example sentences (Mandarin)** (`zh-sentences-tatoeba`) | Mandarin sentences with an English translation and generated pinyin, filed under the CC-CEDICT words they contain | Sentence text CC BY 2.0 FR; some sentences CC0 1.0 (as stated by Tatoeba; re-checked at every pin); generated readings CC BY-SA 4.0 (CC-CEDICT) | https://tatoeba.org/en/downloads |
+| **Tatoeba example sentences for single characters (Mandarin)** (`zh-sentences-tatoeba-chars`) | Sentences of `zh-sentences-tatoeba` filed under the Chinese words written with one character (是, 我), which CC-CEDICT lists as character entries; committed, built by `go run ./tools/tatoeba chars` from `server/` | Same as `zh-sentences-tatoeba` | https://tatoeba.org/en/downloads |
 | **Tatoeba example sentences (Japanese)** (`ja-sentences-tatoeba`) | Japanese sentences (including the Tanaka corpus) with an English translation and, where certain, generated kana readings, filed under JMdict words | Sentence text CC BY 2.0 FR; some sentences CC0 1.0 (as stated by Tatoeba; re-checked at every pin); generated readings CC BY-SA 4.0 (JMdict, EDRDG) | https://tatoeba.org/en/downloads |
 
 - **Licence.** Tatoeba states that sentence text is CC BY 2.0 FR and that the
@@ -648,7 +719,10 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
   near-duplicates and sentences with too little dictionary coverage or no word
   that links are dropped; sentences by self-declared native speakers rank first;
   each word keeps at most `maxPerWord` sentences. Chinese single-character words
-  are character entries, to which the importer links no sentences.
+  are character entries, which this pack leaves out; `zh-sentences-tatoeba-chars`
+  files its simplified sentences of 5 to 20 characters under them (sentences with
+  pinyin first, then the lowest HSK character level, up to 5 per character, only where the segmenter reads
+  the character as a word of its own; a group with `"kind": "character"`).
 - **How to produce the packs** (from `server/`, with access to
   downloads.tatoeba.org):
   1. Re-read <https://tatoeba.org/en/downloads> and
@@ -670,6 +744,9 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
      `node scripts/check-sources.mjs` and commit `pin.json`, `rules.json` and
      both pack folders together: once `pin.json` is pinned, `check-sources` requires
      both packs at the pinned export date. A build without a pin is refused.
+  5. After a new `zh-sentences-tatoeba`, `go run ./tools/tatoeba chars` (from
+     `server/`, no download) rewrites `plugins/data/zh-sentences-tatoeba-chars`
+     from it; commit both.
 
 ## OpenJLPT word sentences and short meanings (#373)
 
@@ -846,6 +923,7 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
 | **Wiktionary German–English** (`enwiktionary-de-en`) | German words with their English meanings from English Wiktionary (qualifiers such as "(colloquial)" or "(vulgar)" kept in front, rude meanings never first), the article and plural of nouns, IPA, and English entries for irregular forms (ging, wurde, Häuser) the rule table does not lead back to; the first meaning of 33 frequent words (ja "yes", bitte "please") moved to the front by `server/tools/germanpacks/english-first.tsv`, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (English Wiktionary contributors; Wiktionary's text is also under the GFDL, qinqin uses CC BY-SA 4.0 as for `enwiktionary-pt-en`) | https://kaikki.org/dictionary/German/ (wiktextract extract of https://en.wiktionary.org, `kaikki.org-dictionary-German.jsonl.gz`) |
 | **German word frequency (subtitles)** (`de-frequency`) | Frequency ranks of German dictionary forms: each listed form's count added to every word it is a form of | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/de/de_full.txt`; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba German sentences with Croatian translations** (`de-sentences-tatoeba-hr`) | German sentences that have a Croatian translation on Tatoeba, filed under dictionary forms (at most five per word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `hrv`, `deu-hrv_links`) |
+| **Tatoeba German sentences with English translations** (`de-sentences-tatoeba-en`) | German sentences that have an English translation on Tatoeba, filed the same way; comes with English meanings (`glossLanguage: en`), as the Croatian pack comes with Croatian ones | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `eng`, `deu-eng_links`) |
 | **German levels, estimated** (`de-levels`, bundled) | Estimated A1–B2 word levels for German, labelled "not the official Goethe-Institut levels": 5,017 dictionary words placed by hand in four levels, each level in `de-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `de-frequency`; the placements qinqin's own, CC BY 4.0, compatible) | the placements `server/tools/germanpacks/levels-placements.tsv`, `de-frequency` |
 | **AI German–Croatian meanings** (`de-hr-ai`) | Croatian meanings for frequent German words that Wiktionary gives no Croatian translation for, written by an AI model (Claude, Anthropic) from Wiktionary's German definitions; not checked one by one. The words' article, IPA and inflection tables come from German Wiktionary, as in `dewiktionary-hr` | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
 
@@ -893,7 +971,7 @@ Licences read on 2026-12-23 from each source's own pages and files.
 
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
-| **Wiktionary Malay–English** (`enwiktionary-ms-en`) | About 10,000 Malay words with their English meanings (labels such as "(colloquial)" or "(Indonesia)" kept in front; Indonesian-only, obsolete, archaic, dated and rare meanings after the others), their IPA, and short entries for form and spelling pages ("passive of makan – to eat"); for 287 frequent words a reviewed list (`server/tools/malaypacks/sense-first.tsv`) moves the everyday meaning to the front | CC BY-SA 4.0 (English Wiktionary contributors) | https://kaikki.org/dictionary/Malay/ (wiktextract extract of https://en.wiktionary.org); licence read from https://en.wiktionary.org/wiki/Wiktionary:Copyrights at build time |
+| **Wiktionary Malay–English** (`enwiktionary-ms-en`) | About 10,000 Malay words with their English meanings (labels such as "(colloquial)" or "(Indonesia)" and the heading of a grouped meaning kept in front; Indonesian-only and rare meanings after the others; obsolete, archaic and dated ones left out of a word with an everyday meaning), their IPA (phonemic, else phonetic; a stress mark added by Malay's rule where Wiktionary has none), and short entries for form and spelling pages ("passive of makan – to eat"); for 372 frequent words a reviewed list (`server/tools/malaypacks/sense-first.tsv`) moves the everyday meaning to the front | CC BY-SA 4.0 (English Wiktionary contributors) | https://kaikki.org/dictionary/Malay/ (wiktextract extract of https://en.wiktionary.org); licence read from https://en.wiktionary.org/wiki/Wiktionary:Copyrights at build time |
 | **Malay word forms** (`ms-forms`) | A form index (`forms-tsv`) that leads an affixed or doubled word to the word it is built on (mengatakan, dimakan, rumahnya, buku-buku): Wiktionary's forms and form-of pages, and qinqin's affix rules (`server/tools/malaypacks/affix.go`) run over the frequency list's and the sentences' words | CC BY-SA 4.0 (from Wiktionary; the rules qinqin's own) | the extract above |
 | **Malay word frequency (subtitles)** (`ms-frequency`) | Frequency ranks of Malay dictionary words: each listed word's count added to the word it is, else to the root `ms-forms` gives it; Indonesian-only words, names and words no dictionary has take no count | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/ms/ms_full.txt` at the commit `server/tools/malaypacks/pin.json` names; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba Malay sentences with English translations** (`ms-sentences-tatoeba-en`) | Tatoeba's Standard Malay sentences with an English translation, filed under the words through `ms-forms` (at most five a word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | https://downloads.tatoeba.org/exports/per_language/ (`zsm`, `eng`, `zsm-eng_links`) |
@@ -1182,7 +1260,8 @@ environment reaches it; the other hosts answer 403 to the cloud sessions and are
    CC BY-SA, R3 ships the OpenRussian forms alone and reports it. Reason: one pack per job (the lemmatiser reads one
    index), and `LICENSING.md`'s "keeps its source's version" read for a pack with two sources.
 3. **Sentence packs follow the one-pair rule too.** `ru-sentences-tatoeba-de` states `"glossLanguage": "de"` (the
-   German translations are its meaning language), unlike `de-sentences-tatoeba-hr`, which predates the rule.
+   German translations are its meaning language); `de-sentences-tatoeba-hr` (`hr`) and `de-sentences-tatoeba-en`
+   (`en`) state theirs since the German pair was split by translation language.
 
 ## Portuguese (European)
 
@@ -1495,7 +1574,9 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 | **Tatoeba sentences, English** (`lt-sentences-tatoeba-en`) | sentences, en (`-`) | Lithuanian sentences with an English translation, filed under the `lt-words` (and `lt-words-ai`) entries | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`lit`, `eng`, `lit-eng_links`), the export's tags, user languages and reviews |
 | **Tatoeba sentences, German** (`lt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`lit`, `deu`, `lit-deu_links`) |
 | **Lithuanian levels, estimated** (`lt-levels`, bundled) | levels (bundled, not pinned) | Estimated A1–B2 word levels, labelled "not official": 4,728 dictionary words (4,738 entries) placed by hand (with their accent marks where the dictionary gives them) in four levels, each level in `lt-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `lt-frequency`; the placements qinqin's own, compatible) | the placements `server/tools/lithuanianpacks/levels-placements.tsv`, `lt-frequency` |
-| **Lithuanian grammar** (`lt-grammar`, committed in `plugins/data/lt-grammar`) | grammar (committed, not pinned) | 88 grammar lessons explained in English, ≈ A1–B1 (levels are estimates, qinqin's own selection), the examples written without accent marks. Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
+| **Lithuanian grammar** (`lt-grammar`, committed in `plugins/data/lt-grammar`) | grammar (committed, not pinned) | 88 grammar lessons explained in English, two sounds-and-spelling lessons (letters, stress) then ≈ A1–B1 (levels are estimates, qinqin's own selection), the examples written without accent marks. Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
+| **Lithuanian theme decks** (`lt-decks`, committed in `plugins/data/lt-decks`) | decks (committed, not pinned) | Seven ready-made decks of dictionary words by their `lt-words` or `lt-words-ai` entry key (`<word>\|<part of speech>`), with the accented spelling as the reading: survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs; titles and notes in English and German; accents and meanings come from the installed `lt-words` and meaning packs; 13 words are AI-written, so the decks need `lt-words-ai` to show all of them. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; source `server/tools/lithuanianpacks/theme-decks.json`, `go run ./tools/lithuanianpacks decks` writes and checks it against the dictionary packs |
+| **Lithuanian course** (`lt-course`, committed in `plugins/data/lt-course`) | course (committed, not pinned) | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English; no level-list words (the server fills units from `lt-levels`). Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
 
 The AI-written packs are kept apart from Wiktionary's (a choice of 2026-12-23), each labelled AI-written in its name
 and notice, so a server can leave them out. Nobody has checked their lines one by one. The first nine are built by
@@ -1528,7 +1609,8 @@ Spanish as a study language with English and German meanings: the plan is
 **Spain's** (Castilian: *vosotros*, Spain's words, the IPA of Madrid; owner, 2026-12-23); Latin American words and senses
 are shown and labelled, never taught as the norm. The Portuguese rules apply: one language pair per dictionary pack
 (es→en or es→de), shared data in language-only `es-*` packs, every licence read again from the source's own page when it
-is pinned. The hand-written `es-demo` pack (CC0 1.0) is retired once the packs below are pinned.
+is pinned. The eight remote packs below are pinned in `plugins/data/remote-packs.tsv` from the `data-2026-12-23`
+release (the `kaikki-2026-12-23` extracts); the hand-written `es-demo` dictionary (CC0 1.0) they replace is retired.
 
 **Sources surveyed (2026-12-23)**
 
@@ -1545,15 +1627,14 @@ kept)
 
 | Pack | Kind | Licence | Built by |
 |---|---|---|---|
-| `es-words` | words, IPA of Spain, grammar, conjugation tables, variety and spelling labels; no meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` (the `spanish-packs` workflow) |
-| `es-forms` | form index: conjugated forms, forms with pronouns joined, plurals and feminines, contraction parts | CC BY-SA 4.0 | `server/tools/spanishpacks` |
-| `enwiktionary-es-en` | English meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` |
-| `dewiktionary-es-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/spanishpacks` |
-| `es-frequency` | frequency ranks (plan S3; `go run ./tools/ptfrequency --language es`) | CC BY-SA 4.0 | built by `spanish-packs`, not yet pinned |
-| `es-levels` | estimated A1–B2 levels (plan S3, #203; `levels --language es`, teachers' A1/A2 placements) | CC BY-SA 4.0 | built by `spanish-packs`, not yet pinned |
-| `es-sentences-tatoeba-en` | example sentences with English (plan S4; `go run ./tools/tatoeba spanish`, Latin American sentences dropped) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
-| `es-sentences-tatoeba-de` | example sentences with German (plan S4; the same build) | CC BY 2.0 FR | built by `spanish-packs`, not yet pinned |
-| `es-demo` | the hand-written demo dictionary, retired once the packs above are pinned | CC0 1.0 | hand-written |
+| `es-words` | words, IPA of Spain, grammar, conjugation tables, variety and spelling labels; no meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` (the `spanish-packs` workflow); pinned, `data-2026-12-23` |
+| `es-forms` | form index: conjugated forms, forms with pronouns joined, plurals and feminines, contraction parts | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-23` |
+| `enwiktionary-es-en` | English meanings | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-23` |
+| `dewiktionary-es-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-23` |
+| `es-frequency` | frequency ranks (plan S3; `go run ./tools/ptfrequency --language es`) | CC BY-SA 4.0 | `spanish-packs`; pinned, `data-2026-12-23` |
+| `es-levels` | estimated A1–B2 levels (plan S3, #203; `levels --language es`, teachers' A1/A2 placements) | CC BY-SA 4.0 | `spanish-packs`; pinned, `data-2026-12-23` |
+| `es-sentences-tatoeba-en` | example sentences with English (plan S4; `go run ./tools/tatoeba spanish`, Latin American sentences dropped) | CC BY 2.0 FR | `spanish-packs`; pinned, `data-2026-12-23` |
+| `es-sentences-tatoeba-de` | example sentences with German (plan S4; the same build) | CC BY 2.0 FR | `spanish-packs`; pinned, `data-2026-12-23` |
 | `es-grammar` | grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English (plan S5; bundled: `plugins/data/es-grammar`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es` |
 | `es-grammar-de` | the same explained in German (plan S5; bundled: `plugins/data/es-grammar-de`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es-de` |
 | `es-decks` | eight theme decks of `es-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America (55 pairs, the word of Spain first), forms of address, false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/es-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/spanishpacks/gloss-overrides.tsv`) | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/spanishpacks decks` from `server/tools/spanishpacks/theme-decks.json` |
@@ -2436,13 +2517,16 @@ pack (Settings → Data), whose review shows the measured contrast.
 
 ## Graded readers (Reader, #231)
 
-`server/internal/library/sources/graded/texts/zh.json` and `ja.json` (embedded in the server) are the Reader's graded
-readers: 20 Chinese texts (≈ HSK 1–4) and 15 Japanese texts (≈ N5–N3), five a level, stories, dialogues and
+`server/internal/library/sources/graded/texts/zh.json`, `ja.json`, `de.json`, `ru.json`, `pt.json` and `ms.json` (embedded in the
+server) are the Reader's graded readers: 20 Chinese texts (≈ HSK 1–4), 15 Japanese texts (≈ N5–N3) and 15 each in
+German, Russian, European Portuguese and Malay (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`), five a level, stories, dialogues and
 informational texts, each with its proper names and the glossed words above its level (a reading and a short English
 meaning). The **project wrote them** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"; `NOTICE`); no third-party
-text was copied. They are checked against the bundled word level lists (`hsk-words`, `jlpt-words`) with the shipped
-dictionaries (CC-CEDICT, JMdict), which are not part of the files. They were **reviewed by agents acting as teachers,
-not yet by a person** (two teachers and an adjudicator per language; notes: `texts/REVIEW.md`); `humanReviewed` stays
+text was copied. They are checked against the word level lists (`hsk-words`, `jlpt-words`, `de-levels`, `ru-levels`,
+`pt-levels`, `ms-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,
+pt-words with pt-forms, English Wiktionary's Malay and ms-en-ai with ms-forms), which are not part of the files. They were **reviewed by agents acting as teachers,
+not yet by a person** (two teachers and an adjudicator per language, a third teacher for the German, Russian,
+Portuguese and Malay texts after the fixes; notes: `texts/REVIEW.md`); `humanReviewed` stays
 `false`. A text added to a library keeps the credit as the book's attribution and licence note; the Sources page credits
 them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). Format: `docs/contracts/graded/README.md`. No pack type (record 0008; plan Ruling 2).
 
@@ -2744,8 +2828,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,569 (zh 1,935, ja 1,230, ru 88, pt 100, ms 111, ko 105) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,523 (zh 514, ja 1,801, ru 62, pt 51, ms 47, ko 48) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,657 (zh 1,935, ja 1,230, ru 88, pt 100, ms 111, ko 105, lt 88) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,583 (zh 514, ja 1,801, ru 62, pt 51, ms 47, ko 48, lt 60) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -2777,6 +2861,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   (#748) likewise: the 151 Starter words by their `pt-words` key (`gato|noun`), 100 OpenMoji and 51 Mulberry rows. **Malay** (#210) likewise: the 158 Starter words by their
   `enwiktionary-ms-en` key (`kucing`), 111 OpenMoji and 47 Mulberry rows. **Korean** (#209)
   likewise: the 153 Starter words by their `ko-words` key (`krdict:18779`), 105 OpenMoji and 48 Mulberry rows.
+  **Lithuanian** (#206) likewise: the 148 Starter words by their `lt-words` (or `lt-words-ai`) key (`katė|noun`), 88 OpenMoji and 60
+  Mulberry rows.
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are

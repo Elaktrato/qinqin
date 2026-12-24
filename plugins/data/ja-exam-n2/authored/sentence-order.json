@@ -1,0 +1,1042 @@
+[
+	{
+		"id": "n2-sentence-order-0001",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "どのかばんにするか一時間も ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 店を出てしまった。",
+		"choices": [
+			"あげく",
+			"迷った",
+			"一つも",
+			"買わずに"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "迷った あげく 一つも 買わずに: after dithering for an hour over which bag to take, in the end I left the shop without buying a single one. あげく follows the past form 迷った, and 一つも needs a negative after it, 買わずに. The third part is 一つも.",
+			"ja": "「迷った あげく 一つも 買わずに」の順になる。「あげく」は動詞のた形に付くので「迷ったあげく」となる。「一つも」は否定の「買わずに」と結びつき、「買わずに店を出て」と続く。三番目は「一つも」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ageku"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0002",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この店は値段が ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 丁寧なので、いつも混んでいる。",
+		"choices": [
+			"対応も",
+			"店員の",
+			"うえに",
+			"安い"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "安い うえに 店員の 対応も: this shop is cheap and on top of that the staff are polite, so it is always crowded. うえに adds a second good point after 安い, and 店員の describes 対応, whose も matches the added point. The fourth part is 対応も.",
+			"ja": "「安い うえに 店員の 対応も」の順になる。「うえに」は「安い」に付いて、もう一つの良い点を加える。「店員の」は「対応」を修飾し、「対応も」の「も」が付け加えを表す。四番目は「対応も」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ueni"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0003",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "契約の内容について、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ サインしてください。",
+		"choices": [
+			"受けた",
+			"うえで",
+			"担当者の",
+			"説明を"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "担当者の 説明を 受けた うえで: please sign only after hearing the explanation from the person in charge. 担当者の describes 説明, 説明を is the object of 受けた, and うえで after a past verb means after doing that first. The second part is 説明を.",
+			"ja": "「担当者の 説明を 受けた うえで」の順になる。「担当者の」は「説明」を修飾し、「説明を受けた」となる。「た形＋うえで」は「〜してから」という意味で、「サインしてください」につながる。二番目は「説明を」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-uede"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0004",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "このまま雨が降り続くと、町の近くを流れる ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ あります。",
+		"choices": [
+			"あふれる",
+			"川の",
+			"おそれが",
+			"水が"
+		],
+		"answer": 1,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "川の 水が あふれる おそれが: if the rain keeps falling, the water of the river near the town may overflow. 流れる describes 川, 川の describes 水, and おそれがある follows the plain verb あふれる. The first part is 川の.",
+			"ja": "「川の 水が あふれる おそれが」の順になる。「流れる」は「川」を修飾し、「川の水が」となる。「おそれがある」は動詞の辞書形に付くので「あふれるおそれがあります」となる。一番目は「川の」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-osoregaaru"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0005",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "祖父は、体が ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ と言っている。",
+		"choices": [
+			"畑の仕事を",
+			"かぎり",
+			"動く",
+			"続けたい"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "動く かぎり 畑の仕事を 続けたい: grandfather says he wants to go on working in the fields as long as his body can move. 体が動く is the condition and かぎり follows it; 畑の仕事を is the object of 続けたい, which comes before と言っている. The second part is かぎり.",
+			"ja": "「動く かぎり 畑の仕事を 続けたい」の順になる。「体が動く」に「かぎり」が付いて「動けるあいだは」という意味になる。「畑の仕事を続けたい」が、「と言っている」の内容になる。二番目は「かぎり」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kagiri"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0006",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "睡眠不足のまま運転すると、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ やめたほうがいい。",
+		"choices": [
+			"大きな",
+			"事故を",
+			"かねないので",
+			"起こし"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "大きな 事故を 起こし かねないので: driving while short of sleep could well lead to a serious accident, so you should not. 大きな describes 事故, 事故を is the object of 起こす, and かねない follows its masu stem 起こし. The third part is 起こし.",
+			"ja": "「大きな 事故を 起こし かねないので」の順になる。「大きな」は「事故」を修飾し、「事故を起こす」となる。「かねない」は動詞のます形の語幹に付くので「起こしかねない」となる。三番目は「起こし」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kanenai"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0007",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "大変申し訳ございませんが、＿＿＿ ＿＿＿ ＿＿＿ ＿★＿。何とぞご了承ください。",
+		"choices": [
+			"しかねます",
+			"ご要望には",
+			"お応え",
+			"今回の"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "今回の ご要望には お応え しかねます: we are very sorry, but we are unable to meet your request this time. 今回の needs a noun after it, ご要望には; お応えする is the humble form of 応える, and かねる joins its stem as しかねます. The fourth part is しかねます.",
+			"ja": "「今回の ご要望には お応え しかねます」の順になる。「今回の」は名詞の「ご要望」を修飾する。「お応えする」に「かねる」が付いて「お応えしかねます」となり、丁寧に断る言い方になる。四番目は「しかねます」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kaneru"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0008",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "先生はあなたのことを ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 言うのですよ。",
+		"choices": [
+			"からこそ",
+			"ことを",
+			"厳しい",
+			"心配している"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "心配している からこそ 厳しい ことを: your teacher says harsh things precisely because they worry about you. あなたのことを is the object of 心配している, からこそ stresses that reason, and 厳しい describes こと, the object of 言う. The third part is 厳しい.",
+			"ja": "「心配している からこそ 厳しい ことを」の順になる。「あなたのことを心配している」に「からこそ」が付いて理由を強調する。「厳しい」は「こと」を修飾し、「厳しいことを言う」となる。三番目は「厳しい」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-karakoso"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0009",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "値段が ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ とは限らない。",
+		"choices": [
+			"高い",
+			"品質が",
+			"優れている",
+			"からといって"
+		],
+		"answer": 0,
+		"order": [
+			0,
+			3,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "高い からといって 品質が 優れている: just because something is expensive does not mean its quality is excellent. からといって follows 高い, and 品質が優れている comes before とは限らない. The first part is 高い.",
+			"ja": "「高い からといって 品質が 優れている」の順になる。「値段が高い」に「からといって」が付き、「品質が優れているとは限らない」と続く。「からといって〜とは限らない」の形で、理由から当然とは言えないことを表す。一番目は「高い」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-karatoitte"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0010",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "季節の変わり目は ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 睡眠を心がけている。",
+		"choices": [
+			"崩し",
+			"体調を",
+			"十分な",
+			"がちなので"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "体調を 崩し がちなので 十分な: at the turn of the seasons I tend to fall ill, so I make sure to get enough sleep. 体調を崩す gives 体調を 崩し, がち joins that stem, and 十分な describes 睡眠. The fourth part is 十分な.",
+			"ja": "「体調を 崩し がちなので 十分な」の順になる。「体調を崩す」の「崩し」に「がち」が付いて「崩しがち」となる。「十分な」は名詞の「睡眠」を修飾するので最後に来る。四番目は「十分な」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-gimi-gachi"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0011",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "彼とは大学の卒業式で ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 何も知らない。",
+		"choices": [
+			"きり",
+			"その後の",
+			"様子は",
+			"会った"
+		],
+		"answer": 3,
+		"order": [
+			3,
+			0,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "会った きり その後の 様子は: I met him at our university graduation and never again since, so I know nothing of how he has been. きり follows the past form 会った, meaning that was the last time, and その後の describes 様子. The first part is 会った.",
+			"ja": "「会った きり その後の 様子は」の順になる。「た形＋きり」で、それが最後でその後はないことを表すので「会ったきり」となる。「その後の」は「様子」を修飾し、「様子は何も知らない」と続く。一番目は「会った」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kiri"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0012",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この橋は、形が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 呼ばれている。",
+		"choices": [
+			"「虹橋」と",
+			"ことから",
+			"似ている",
+			"虹に"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "虹に 似ている ことから 「虹橋」と: this bridge is called the Rainbow Bridge because its shape looks like a rainbow. 形が虹に似ている is the fact, ことから gives it as the reason for the name, and 「虹橋」と goes with 呼ばれている. The third part is ことから.",
+			"ja": "「虹に 似ている ことから 「虹橋」と」の順になる。「形が虹に似ている」に「ことから」が付いて、名前の理由を表す。「「虹橋」と」は「呼ばれている」につながる。三番目は「ことから」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kotokara"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0013",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "医者によると、風邪を早く治したければ、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ そうだ。",
+		"choices": [
+			"無理を",
+			"寝る",
+			"ことだ",
+			"せずに"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			3,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "無理を せずに 寝る ことだ: according to the doctor, if you want to get over a cold quickly, the best thing is to sleep and not overdo it. 無理をする gives 無理を せずに, which describes 寝る, and ことだ after the plain verb gives the advice. The second part is せずに.",
+			"ja": "「無理を せずに 寝る ことだ」の順になる。「無理をする」から「無理をせずに」となり、「寝る」を修飾する。「辞書形＋ことだ」は「〜するのがいちばんよい」という忠告を表し、「そうだ」で伝聞になる。二番目は「せずに」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kotoda"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0014",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この古い車は、東京から大阪まで ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ そうだ。",
+		"choices": [
+			"止まる",
+			"走り続けた",
+			"ことなく",
+			"一度も"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "一度も 止まる ことなく 走り続けた: this old car is said to have driven all the way from Tokyo to Osaka without stopping once. 一度も goes with the negative meaning of 止まることなく, which describes 走り続けた. The fourth part is 走り続けた.",
+			"ja": "「一度も 止まる ことなく 走り続けた」の順になる。「一度も」は「止まることなく」の否定の意味と結びつく。「ことなく」は「〜しないで」という意味で、「走り続けた」を修飾する。四番目は「走り続けた」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kotonaku"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0015",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 旅行は台風で中止になった。",
+		"choices": [
+			"ことに",
+			"行く予定だった",
+			"残念な",
+			"家族で"
+		],
+		"answer": 2,
+		"order": [
+			2,
+			0,
+			3,
+			1
+		],
+		"explanation": {
+			"en": "残念な ことに 家族で 行く予定だった: to our regret, the trip the family had planned to take was cancelled because of the typhoon. 残念なことに is one fixed expression of feeling and opens the sentence, and 家族で goes with 行く予定だった, which describes 旅行. The first part is 残念な.",
+			"ja": "「残念な ことに 家族で 行く予定だった」の順になる。「残念なことに」で話し手の気持ちを表し、文の初めに来る。「家族で」は「行く」にかかり、「家族で行く予定だった」が「旅行」を修飾する。一番目は「残念な」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kotoni"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0016",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "本日はご来場ありがとうございました。＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ご注意ください。",
+		"choices": [
+			"際は",
+			"お帰りの",
+			"ないよう",
+			"忘れ物の"
+		],
+		"answer": 0,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "お帰りの 際は 忘れ物の ないよう: thank you for coming today; when you leave, please take care not to leave anything behind. お帰りの needs the noun 際, and 忘れ物のないよう states what to take care about. The second part is 際は.",
+			"ja": "「お帰りの 際は 忘れ物の ないよう」の順になる。「お帰りの」の後には名詞の「際」が来て「お帰りの際は」となる。「忘れ物のないよう」が「ご注意ください」の内容を表す。二番目は「際は」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-sai-nisaishite"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0017",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "事故の原因について、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ お知らせします。",
+		"choices": [
+			"ことが",
+			"次第",
+			"分かり",
+			"詳しい"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "詳しい ことが 分かり 次第: we will let you know as soon as the details of the cause of the accident are known. 詳しい describes こと, ことが is the subject of 分かる, and 次第 joins the stem 分かり to mean as soon as. The third part is 分かり.",
+			"ja": "「詳しい ことが 分かり 次第」の順になる。「詳しい」は「こと」を修飾し、「詳しいことが分かる」となる。「次第」は動詞のます形の語幹に付いて「〜したらすぐ」という意味になる。三番目は「分かり」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-shidai-assoonas"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0018",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "同じ材料でも、＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 味は大きく変わる。",
+		"choices": [
+			"腕",
+			"料理する",
+			"人の",
+			"次第で"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "料理する 人の 腕 次第で: even with the same ingredients, the taste changes greatly depending on the skill of the cook. 料理する describes 人, 人の describes 腕, and 次第で after a noun means depending on it. The fourth part is 次第で.",
+			"ja": "「料理する 人の 腕 次第で」の順になる。「料理する」は「人」を、「人の」は「腕」を修飾する。「名詞＋次第で」は「〜によって」という意味で、「味は大きく変わる」につながる。四番目は「次第で」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-shidaida"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0019",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "彼が ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 結論は、会社を辞めて留学することだった。",
+		"choices": [
+			"末に",
+			"出した",
+			"悩んだ",
+			"何か月も"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "何か月も 悩んだ 末に 出した: the conclusion he reached after months of agonising was to quit his job and study abroad. 何か月も goes with 悩んだ, 末に after a past verb means after a long process, and 出した describes 結論. The third part is 末に.",
+			"ja": "「何か月も 悩んだ 末に 出した」の順になる。「何か月も悩んだ」に「末に」が付いて、長い過程の後でという意味になる。「出した」は「結論」を修飾するので最後に来る。三番目は「末に」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-sueni"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0020",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "その映画のラストシーンは ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ いられなかった。",
+		"choices": [
+			"流さずには",
+			"感動的で",
+			"涙を",
+			"あまりに"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "あまりに 感動的で 涙を 流さずには: the last scene of that film was so moving that I could not help crying. あまりに intensifies 感動的, 涙を is the object of 流す, and ずにはいられない joins 流さ to mean could not help doing. The second part is 感動的で.",
+			"ja": "「あまりに 感動的で 涙を 流さずには」の順になる。「あまりに」は「感動的で」を強める。「涙を流す」に「ずにはいられない」が付いて「流さずにはいられなかった」となり、どうしてもそうしてしまう気持ちを表す。二番目は「感動的で」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-zunihairarenai"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0021",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "昨日 ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 朝から頭が痛い。",
+		"choices": [
+			"起きていた",
+			"遅くまで",
+			"今日は",
+			"せいか"
+		],
+		"answer": 1,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "遅くまで 起きていた せいか 今日は: perhaps because I stayed up late last night, I have had a headache since this morning. 遅くまで goes with 起きていた, せいか gives the uncertain cause, and 今日は begins the result. The first part is 遅くまで.",
+			"ja": "「遅くまで 起きていた せいか 今日は」の順になる。「昨日遅くまで起きていた」に「せいか」が付いて、はっきりしない原因を表す。「今日は」からが結果で、「朝から頭が痛い」と続く。一番目は「遅くまで」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-seika"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0022",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "十年もフランスに ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ とても自然だ。",
+		"choices": [
+			"フランス語は",
+			"彼の",
+			"だけあって",
+			"住んでいた"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			2,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "住んでいた だけあって 彼の フランス語は: as you would expect from someone who lived in France for ten years, his French is very natural. だけあって follows 住んでいた, and 彼の describes フランス語. The fourth part is フランス語は.",
+			"ja": "「住んでいた だけあって 彼の フランス語は」の順になる。「十年もフランスに住んでいた」に「だけあって」が付いて、それにふさわしい結果を表す。「彼の」は「フランス語」を修飾し、「とても自然だ」と続く。四番目は「フランス語は」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-dakeatte-dakeni"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0023",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "駅の忘れ物センターに ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 届いていた。",
+		"choices": [
+			"なくした",
+			"問い合わせた",
+			"財布が",
+			"ところ"
+		],
+		"answer": 3,
+		"order": [
+			1,
+			3,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "問い合わせた ところ なくした 財布が: when I enquired at the station's lost property office, it turned out my lost wallet had been handed in. ところ after the past form 問い合わせた introduces what was found, and なくした describes 財布. The second part is ところ.",
+			"ja": "「問い合わせた ところ なくした 財布が」の順になる。「た形＋ところ」は「〜してみたら」という意味で、その結果を後に続ける。「なくした」は「財布」を修飾し、「財布が届いていた」となる。二番目は「ところ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-tatokoro"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0024",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "いくら練習しても、プロの ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ よ。",
+		"choices": [
+			"っこない",
+			"選手に",
+			"勝て",
+			"なんて"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			3,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "選手に なんて 勝て っこない: however much I practise, there is no way I could beat a professional player. プロの describes 選手, なんて plays down 選手に, and っこない joins the stem 勝て to mean there is no way. The third part is 勝て.",
+			"ja": "「選手に なんて 勝て っこない」の順になる。「プロの」は「選手」を修飾し、「選手になんて」となる。「っこない」は動詞のます形の語幹に付くので「勝てっこない」となる。三番目は「勝て」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-kkonai"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0025",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "体に ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ ラーメンを食べてしまう。",
+		"choices": [
+			"知り",
+			"つつも",
+			"夜中に",
+			"悪いと"
+		],
+		"answer": 3,
+		"order": [
+			3,
+			0,
+			1,
+			2
+		],
+		"explanation": {
+			"en": "悪いと 知り つつも 夜中に: even though I know it is bad for me, I end up eating ramen in the middle of the night. 体に悪いと is what is known, つつも joins the stem 知り to mean even though, and 夜中に goes with 食べてしまう. The first part is 悪いと.",
+			"ja": "「悪いと 知り つつも 夜中に」の順になる。「体に悪いと知る」に「つつも」が付いて「知りつつも」となり、「知っているのに」という意味になる。「夜中に」は「ラーメンを食べてしまう」を修飾する。一番目は「悪いと」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-tsutsu"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0026",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この町に ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 何かと助けてもらっている。",
+		"choices": [
+			"引っ越して",
+			"以来",
+			"人たちに",
+			"近所の"
+		],
+		"answer": 2,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "引っ越して 以来 近所の 人たちに: ever since I moved to this town, the people in the neighbourhood have helped me in all sorts of ways. 以来 follows the te form 引っ越して, and 近所の describes 人たち, who are the ones helping (に助けてもらう). The fourth part is 人たちに.",
+			"ja": "「引っ越して 以来 近所の 人たちに」の順になる。「て形＋以来」で「〜してからずっと」という意味になり、「引っ越して以来」となる。「近所の」は「人たち」を修飾し、「人たちに助けてもらっている」となる。四番目は「人たちに」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-teirai"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0027",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "娘は来週の ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 毎日その話ばかりしている。",
+		"choices": [
+			"たまらない",
+			"旅行が",
+			"楽しみで",
+			"らしく"
+		],
+		"answer": 1,
+		"order": [
+			1,
+			2,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "旅行が 楽しみで たまらない らしく: my daughter seems unable to wait for next week's trip and talks about nothing else every day. 来週の describes 旅行, 楽しみでたまらない means looking forward to it intensely, and らしく links to the next clause. The first part is 旅行が.",
+			"ja": "「旅行が 楽しみで たまらない らしく」の順になる。「来週の」は「旅行」を修飾する。「楽しみでたまらない」は気持ちがとても強いことを表し、「らしく」で後の文につながる。一番目は「旅行が」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-te-tamaranai"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0028",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "彼は私にとって、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 存在だ。",
+		"choices": [
+			"家族の",
+			"というより",
+			"友人",
+			"ような"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			1,
+			0,
+			3
+		],
+		"explanation": {
+			"en": "友人 というより 家族の ような: to me he is less a friend than something like family. というより follows the noun 友人 and the more accurate word comes after it; 家族の leads to ような, which describes 存在. The third part is 家族の.",
+			"ja": "「友人 というより 家族の ような」の順になる。「AというよりB」で、AよりBのほうがふさわしいことを表す。「友人というより」の後に「家族のような存在」が来る。「家族の」は「ような」につながり、「ような」は「存在」を修飾する。三番目は「家族の」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-to-iu-yori"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0029",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "料理が得意 ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ ないんです。",
+		"choices": [
+			"作れ",
+			"簡単な",
+			"ものしか",
+			"といっても"
+		],
+		"answer": 0,
+		"order": [
+			3,
+			1,
+			2,
+			0
+		],
+		"explanation": {
+			"en": "といっても 簡単な ものしか 作れ: I may say I am good at cooking, but I can only make simple things. といっても follows 得意 and corrects it, 簡単な describes もの, and ものしか needs the negative 作れない. The fourth part is 作れ.",
+			"ja": "「といっても 簡単な ものしか 作れ」の順になる。「料理が得意」に「といっても」が付いて、実際はそれほどではないことを表す。「簡単な」は「もの」を修飾し、「ものしか」は否定の「作れないんです」と結びつく。四番目は「作れ」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-to-ittemo"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0030",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "昨日は忙しくて、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ なかった。",
+		"choices": [
+			"食べる時間さえ",
+			"どころか",
+			"休む",
+			"昼ご飯を"
+		],
+		"answer": 1,
+		"order": [
+			2,
+			1,
+			3,
+			0
+		],
+		"explanation": {
+			"en": "休む どころか 昼ご飯を 食べる時間さえ: yesterday I was so busy that, far from resting, I did not even have time to eat lunch. どころか follows 休む, and 昼ご飯を is the object of 食べる, which describes 時間; its さえ goes with なかった. The second part is どころか.",
+			"ja": "「休む どころか 昼ご飯を 食べる時間さえ」の順になる。「休むどころか」は「休むことはもちろん」という意味で、後により程度の大きいことが来る。「昼ご飯を食べる」が「時間」を修飾し、「時間さえなかった」となる。二番目は「どころか」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-dokoroka"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0031",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "明日は大事な試験があるので、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ んです。",
+		"choices": [
+			"遊んでいる",
+			"ない",
+			"どころでは",
+			"友達と"
+		],
+		"answer": 2,
+		"order": [
+			3,
+			0,
+			2,
+			1
+		],
+		"explanation": {
+			"en": "友達と 遊んでいる どころでは ない: I have an important exam tomorrow, so this is no time to be out with friends. 友達と goes with 遊んでいる, and どころではない follows it to mean there is no room for that now. The third part is どころでは.",
+			"ja": "「友達と 遊んでいる どころでは ない」の順になる。「友達と遊んでいる」に「どころではない」が付いて、とてもそんなことをする状況ではないことを表す。「ない」が「んです」につながる。三番目は「どころでは」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-dokoro-dewanai"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0032",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "免許は ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ ほとんどない。",
+		"choices": [
+			"取った",
+			"運転する",
+			"ものの",
+			"機会が"
+		],
+		"answer": 3,
+		"order": [
+			0,
+			2,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "取った ものの 運転する 機会が: I did get my driving licence, but I hardly ever have the chance to drive. ものの follows 取った and introduces what does not follow from it, and 運転する describes 機会. The fourth part is 機会が.",
+			"ja": "「取った ものの 運転する 機会が」の順になる。「取ったものの」は「取ったけれども」という意味で、後に予想と違うことが来る。「運転する」は「機会」を修飾し、「機会がほとんどない」となる。四番目は「機会が」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-monono"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0033",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "この道具の良さは、実際に ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 分からない。",
+		"choices": [
+			"みない",
+			"使って",
+			"なかなか",
+			"ことには"
+		],
+		"answer": 1,
+		"order": [
+			1,
+			0,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "使って みない ことには なかなか: you cannot really see what is good about this tool unless you actually try using it. 使ってみる gives 使って みない, ないことには means unless, and なかなか goes with the negative 分からない. The first part is 使って.",
+			"ja": "「使って みない ことには なかなか」の順になる。「使ってみる」の否定に「ことには」が付いて「使ってみないことには」となり、「〜しなければ」という意味になる。「なかなか」は否定の「分からない」と結びつく。一番目は「使って」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-nai-koto-ni-wa"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0034",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "新しい店を ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 意見を聞いた。",
+		"choices": [
+			"人々の",
+			"地域の",
+			"開く",
+			"にあたって"
+		],
+		"answer": 3,
+		"order": [
+			2,
+			3,
+			1,
+			0
+		],
+		"explanation": {
+			"en": "開く にあたって 地域の 人々の: before opening the new shop, we asked the local people for their opinions. にあたって follows 開く, meaning on the occasion of, and 地域の describes 人々, whose 意見 we asked. The second part is にあたって.",
+			"ja": "「開く にあたって 地域の 人々の」の順になる。「辞書形＋にあたって」は「〜する前に、〜する機会に」という意味で、「開くにあたって」となる。「地域の」は「人々」を、「人々の」は「意見」を修飾する。二番目は「にあたって」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-atatte"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0035",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "当店では、お客様の ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ しております。",
+		"choices": [
+			"コース料理を",
+			"ご用意",
+			"ご予算に",
+			"応じて"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			3,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "ご予算に 応じて コース料理を ご用意: at our restaurant we prepare set menus to suit each customer's budget. お客様の describes ご予算, に応じて means according to, and コース料理を is the object of ご用意する. The third part is コース料理を.",
+			"ja": "「ご予算に 応じて コース料理を ご用意」の順になる。「お客様の」は「ご予算」を修飾し、「ご予算に応じて」となる。「コース料理を」は「ご用意しております」の目的語になる。三番目は「コース料理を」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-ojite"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0036",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "このアルバイトは、経験の ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ できます。",
+		"choices": [
+			"有無に",
+			"かかわらず",
+			"応募",
+			"どなたでも"
+		],
+		"answer": 2,
+		"order": [
+			0,
+			1,
+			3,
+			2
+		],
+		"explanation": {
+			"en": "有無に かかわらず どなたでも 応募: anyone can apply for this part-time job, regardless of whether they have experience. 経験の describes 有無, にかかわらず means regardless of, and どなたでも is who can do 応募できる. The fourth part is 応募.",
+			"ja": "「有無に かかわらず どなたでも 応募」の順になる。「経験の」は「有無」を修飾し、「有無にかかわらず」となる。「どなたでも」が「応募できます」の主語になる。四番目は「応募」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-kakawarazu"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0037",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "彼は勉強は苦手だが、＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 負けない。",
+		"choices": [
+			"腕に",
+			"かけては",
+			"料理の",
+			"誰にも"
+		],
+		"answer": 0,
+		"order": [
+			2,
+			0,
+			1,
+			3
+		],
+		"explanation": {
+			"en": "料理の 腕に かけては 誰にも: he is not good at studying, but when it comes to cooking skill, he is second to none. 料理の describes 腕, にかけては marks the skill he excels at, and 誰にも goes with 負けない. The second part is 腕に.",
+			"ja": "「料理の 腕に かけては 誰にも」の順になる。「料理の」は「腕」を修飾し、「腕にかけては」となる。「にかけては」は得意な分野を示し、「誰にも負けない」と続く。二番目は「腕に」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-kakete-wa"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0038",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "機械を使うときは、必ず ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 作業を進めてください。",
+		"choices": [
+			"書かれた",
+			"説明書に",
+			"手順に",
+			"沿って"
+		],
+		"answer": 2,
+		"order": [
+			1,
+			0,
+			2,
+			3
+		],
+		"explanation": {
+			"en": "説明書に 書かれた 手順に 沿って: when you use the machine, always carry out the work following the steps written in the manual. 説明書に goes with 書かれた, which describes 手順, and に沿って after 手順 means in line with it. The third part is 手順に.",
+			"ja": "「説明書に 書かれた 手順に 沿って」の順になる。「説明書に書かれた」が「手順」を修飾し、「手順に沿って」となる。「に沿って」は「〜のとおりに」という意味で、「作業を進めてください」につながる。三番目は「手順に」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-sotte"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0039",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "多くの人の ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 優勝した。",
+		"choices": [
+			"新人の",
+			"反して",
+			"選手が",
+			"予想に"
+		],
+		"answer": 3,
+		"order": [
+			3,
+			1,
+			0,
+			2
+		],
+		"explanation": {
+			"en": "予想に 反して 新人の 選手が: contrary to what most people expected, a rookie player won. 多くの人の describes 予想, に反して means contrary to, and 新人の describes 選手, the subject of 優勝した. The first part is 予想に.",
+			"ja": "「予想に 反して 新人の 選手が」の順になる。「多くの人の」は「予想」を修飾し、「予想に反して」となる。「新人の」は「選手」を修飾し、「選手が優勝した」となる。一番目は「予想に」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-hanshite"
+		}
+	},
+	{
+		"id": "n2-sentence-order-0040",
+		"section": "grammar",
+		"type": "sentence-order",
+		"stem": "市内の各地で ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 昨日終わった。",
+		"choices": [
+			"行われた",
+			"大会が",
+			"わたって",
+			"二週間に"
+		],
+		"answer": 1,
+		"order": [
+			3,
+			2,
+			0,
+			1
+		],
+		"explanation": {
+			"en": "二週間に わたって 行われた 大会が: the tournament held in venues across the city over two weeks ended yesterday. にわたって after a period means over its whole length, 行われた describes 大会, and 大会が is the subject of 終わった. The fourth part is 大会が.",
+			"ja": "「二週間に わたって 行われた 大会が」の順になる。「期間＋にわたって」は、その期間全体を通してという意味で、「二週間にわたって行われた」となる。「行われた」は「大会」を修飾し、「大会が昨日終わった」となる。四番目は「大会が」。"
+		},
+		"tests": {
+			"grammar": "ja-grammar:n2-ni-watatte"
+		}
+	}
+]

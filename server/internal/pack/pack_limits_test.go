@@ -109,10 +109,10 @@ func TestExtractZipAtKeepsTraversalRules(t *testing.T) {
 
 func TestPackRootUnwrapsSingleFolder(t *testing.T) {
 	dir := t.TempDir()
-	os.MkdirAll(filepath.Join(dir, "es-demo"), 0o755)
-	os.WriteFile(filepath.Join(dir, "es-demo", "manifest.json"), []byte("{}"), 0o644)
+	os.MkdirAll(filepath.Join(dir, "es-mini"), 0o755)
+	os.WriteFile(filepath.Join(dir, "es-mini", "manifest.json"), []byte("{}"), 0o644)
 	got, err := PackRoot(dir)
-	if err != nil || got != filepath.Join(dir, "es-demo") {
+	if err != nil || got != filepath.Join(dir, "es-mini") {
 		t.Fatalf("got %q, %v", got, err)
 	}
 

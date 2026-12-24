@@ -29,6 +29,8 @@
    "case-endings": "grammar",
    "plurals": "grammar",
    "verb-forms": "grammar",
+   "affixes": "grammar",
+   "classifiers": "words",
    "particles": "grammar",
    "polite-forms": "grammar",
    "number-readings": "words"

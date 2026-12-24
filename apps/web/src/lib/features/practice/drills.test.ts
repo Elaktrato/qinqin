@@ -64,14 +64,22 @@ describe('the drill registry', () => {
 		expect(DRILL_LANGUAGES['hear-pitch']('zh')).toBe(false);
 	});
 
+	it('offers the conjugation drill in Japanese and the languages with conjugation tables', () => {
+		for (const language of ['ja', 'de', 'es', 'pt', 'ru', 'lt', 'ru-RU']) {
+			expect(DRILL_LANGUAGES.conjugation(language)).toBe(true);
+		}
+		for (const language of ['zh', 'ko', 'ms', 'fr']) expect(DRILL_LANGUAGES.conjugation(language)).toBe(false);
+	});
+
 	it('offers German its sentence dictation and translation exercises (its own profile)', () => {
-		expect(availableDrillIds('de', null)).toEqual(['translation', 'sentence-dictation', 'articles']);
+		expect(availableDrillIds('de', null)).toEqual(['conjugation', 'translation', 'sentence-dictation', 'articles']);
 		expect(availableDrillIds('de-AT', null)).toContain('sentence-dictation');
 		expect(availableDrillIds('fr', null)).toEqual([]);
 	});
 
 	it('offers Russian its gender, aspect-pair and case-ending drills by its profile (#722), translation (#728), and German none of them', () => {
 		expect(availableDrillIds('ru', null)).toEqual([
+			'conjugation',
 			'translation',
 			'sentence-dictation',
 			'genders',
@@ -86,6 +94,7 @@ describe('the drill registry', () => {
 
 	it('offers Portuguese its gender, plural and verb-form drills by its profile (#746), and Russian and German none of the last two', () => {
 		expect(availableDrillIds('pt', null)).toEqual([
+			'conjugation',
 			'translation',
 			'sentence-dictation',
 			'genders',
@@ -98,6 +107,14 @@ describe('the drill registry', () => {
 			expect(DRILL_LANGUAGES[id]('de')).toBe(false);
 		}
 		expect(DRILL_LANGUAGES.articles('pt')).toBe(false);
+	});
+
+	it('offers Malay its prefix and counting-word drills by its profile, and no other language', () => {
+		expect(availableDrillIds('ms', null)).toEqual(['translation', 'sentence-dictation', 'affixes', 'classifiers']);
+		expect(availableDrillIds('ms-MY', null)).toContain('classifiers');
+		for (const id of ['affixes', 'classifiers']) {
+			for (const language of ['ru', 'pt', 'zh', 'ja', 'id']) expect(DRILL_LANGUAGES[id](language)).toBe(false);
+		}
 	});
 
 	it('offers Korean its particle, polite-form and number drills by its profile (#209), and no other language them', () => {

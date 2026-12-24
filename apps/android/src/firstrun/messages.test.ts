@@ -18,6 +18,9 @@ describe('chooseLanguage', () => {
 	it('reads a Korean device language by its primary subtag', () => {
 		expect(chooseLanguage(['ko-KR', 'en'], ['en', 'de', 'es', 'hr', 'ja', 'ko', 'ms', 'zh-Hans'])).toBe('ko');
 	});
+	it('reads a Lithuanian device language by its primary subtag', () => {
+		expect(chooseLanguage(['lt-LT', 'en'], ['en', 'de', 'es', 'hr', 'ja', 'ko', 'lt', 'ms', 'zh-Hans'])).toBe('lt');
+	});
 	it('reads a Malay device language by its primary subtag, and never gives it to Indonesian', () => {
 		expect(chooseLanguage(['ms-MY', 'en'], ['en', 'de', 'es', 'hr', 'ja', 'ms', 'zh-Hans'])).toBe('ms');
 		expect(chooseLanguage(['id-ID', 'en'], ['en', 'de', 'es', 'hr', 'ja', 'ms', 'zh-Hans'])).toBe('en');

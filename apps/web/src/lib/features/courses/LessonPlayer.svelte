@@ -15,7 +15,6 @@
 	import { EMPTY_KNOWN_INDEX } from '#lib/studycore/known.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { Button, IconButton, ProgressLine, Skeleton } from '#lib/ui/index.ts';
-	import { splitPoint } from '#lib/studycore/grammarRuns.ts';
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 	import type { CourseLesson, CourseUnit } from '#lib/api/courses.ts';
 	import { readHanScript } from '#lib/languages/hanScript.ts';
@@ -37,6 +36,7 @@
 	import GrammarStep from './GrammarStep.svelte';
 	import ScriptsStep from './ScriptsStep.svelte';
 	import { courseGlosses, courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
+	import { fileUnderNamed, shownPoint, testGrammarPoints } from './lessonData';
 	import LessonStart from './LessonStart.svelte';
 	import { lessonParts, lessonWords } from './lessonStart';
 	import { courseEvent, recordCourseEvent } from './progress';
@@ -60,7 +60,7 @@
 	import PlayerResult from './PlayerResult.svelte';
 	import WordCard from './WordCard.svelte';
 
-	let { route }: { route: Exclude<CourseRoute, { view: 'roadmap' }> } = $props();
+	let { route }: { route: Exclude<CourseRoute, { view: 'roadmap' } | { view: 'overview' }> } = $props();
 
 	const session = useSession();
 	const workspace = session.workspaces.current;
@@ -69,7 +69,8 @@
 	const view = workspace === null ? null : new CourseView(session, workspace, route.course);
 	const deviceVoice = readAudioSettings(workspace?.settings).deviceVoice;
 	const roman = useRomanisation();
-	const back = courseHref({ view: 'roadmap', course: null });
+	// svelte-ignore state_referenced_locally
+	const back = courseHref({ view: 'roadmap', course: route.course });
 
 	type Found = { unit: CourseUnit | null; lesson: CourseLesson | null; title: string; locked: boolean };
 	let status = $state<'loading' | 'ready' | 'gone' | 'locked' | 'error' | 'unavailable'>('loading');
@@ -166,9 +167,7 @@
 			// A test whose words or grammar could not load (offline, a server error) is not one with nothing to ask
 			// (Ruling 9): it neither passes nor records anything; the learner can try again.
 			const report = { failed: false };
-			const points = (unit ? [unit] : section!.units).flatMap((u) =>
-				u.lessons.flatMap((l) => (l.kind === 'grammar' && l.available ? [l.point] : []))
-			);
+			const shownOf = testGrammarPoints(unit ? [unit] : section!.units, view.grammarLanguages(getLanguage()));
 			// The words and the grammar items load side by side.
 			[info, grammarItems] = await Promise.all([
 				loadWordInfo(
@@ -178,7 +177,7 @@
 					glosses,
 					order
 				),
-				loadGrammarItems(points, undefined, report)
+				loadGrammarItems([...shownOf.values()], undefined, report).then((m) => fileUnderNamed(shownOf, m))
 			]);
 			stored = info;
 			info = convertInfo(info, convert);
@@ -460,7 +459,7 @@
 		if (!showStart || !unit || !lesson || run === null) return null;
 		const unitTitle = titleText(unit.title, getLanguage());
 		const n = unit.lessons.findIndex((l) => l.id === lesson.id);
-		const point = lesson.kind === 'grammar' && lesson.available ? splitPoint(lesson.point) : null;
+		const point = shownPoint(lesson, view?.grammarLanguages(getLanguage()) ?? [getLanguage()]);
 		return {
 			kicker: n < 0 ? unitTitle : t('courses.start.where', { unit: unitTitle, n: n + 1 }),
 			words: lesson.kind === 'script' ? lessonWords(lesson.characters, characters) : lessonWords(words, info),

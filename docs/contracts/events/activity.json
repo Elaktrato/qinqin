@@ -157,6 +157,18 @@
    }
   },
   {
+   "type": "drill.affixes",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.classifiers",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
    "type": "drill.particles",
    "rule": {
     "feature": "practice"

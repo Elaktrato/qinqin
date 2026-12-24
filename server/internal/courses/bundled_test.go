@@ -53,6 +53,10 @@ var bundledCourseList = []bundledCourse{
 	// Malay (#210): English only, in Latin letters; the start section opens ms-grammar's sounds lessons.
 	{id: "ms-course", language: "ms", grammarPack: "ms-grammar", wordScheme: "ms-levels", written: []string{"a1", "a2", "b1"},
 		languages: []string{"en"}, latin: true},
+	// Lithuanian (#206): English only, in Latin letters; the start section opens lt-grammar's letters and accents
+	// lessons, and every unit of ≈ A1–B1 has a reading text.
+	{id: "lt-course", language: "lt", grammarPack: "lt-grammar", wordScheme: "lt-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en"}, latin: true},
 	// Korean (#209): in Hangul only, titles, notes and translations in English and German; the start section opens the
 	// Hangul trainer, and each level section holds two levels of ko-grammar.
 	{id: "ko-course", language: "ko", grammarPack: "ko-grammar", wordScheme: "ko-levels", written: []string{"beginner", "intermediate"},

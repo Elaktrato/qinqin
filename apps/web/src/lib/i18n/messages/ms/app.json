@@ -70,7 +70,7 @@
 	"app.home.level.toNext": "{xp} XP lagi ke tahap {level}",
 	"app.home.levelCheckAction": "Buka semakan tahap",
 	"app.home.levelCheckLater": "Bukan sekarang",
-	"app.home.levelCheckText": "Ingin tahu sejauh mana anda hampir dengan tahap HSK atau JLPT? Sampel penilaian kendiri yang ringkas menganggarkannya daripada perkataan yang sudah anda pelajari. Ia hanyalah panduan kasar, bukan keputusan peperiksaan.",
+	"app.home.levelCheckText": "Ingin tahu tahap mana yang sudah anda capai? Sampel penilaian kendiri yang ringkas menganggarkannya daripada perkataan yang sudah anda pelajari. Ia hanyalah panduan kasar, bukan keputusan peperiksaan.",
 	"app.home.levelCheckTitle": "Semak tahap anda",
 	"app.home.loadFailed": "Tidak dapat memuatkan sejarah pembelajaran anda.",
 	"app.home.loading": "Memuatkan sejarah pembelajaran anda",

@@ -95,7 +95,7 @@ const LONG = 'x'.repeat(120);
 async function open(page: Page, path: string): Promise<void> {
 	await page.goto(path);
 	await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
-	// The chromium-de/-es/-hr/-ja/-ko/-ms/-zh projects (playwright.config.ts) run this spec in a translated interface: the page must be in
+	// The chromium-de/-es/-hr/-ja/-ko/-lt/-ms/-zh projects (playwright.config.ts) run this spec in a translated interface: the page must be in
 	// that language, so a check of an English page cannot pass for it.
 	await expect(page.locator('html')).toHaveAttribute('lang', interfaceLang());
 	await page.waitForLoadState('networkidle');
@@ -402,7 +402,7 @@ test('Home and the roadmap with a course fit a 360 px phone: the start card, the
 			}
 		]
 	});
-	await check(page, '/courses');
+	await check(page, '/courses/e2e-zh-course');
 	await expect(page.getByTestId('course-graduation')).toBeVisible();
 	await check(page, '/');
 	await expect(page.getByTestId('course-widget').getByText(msg('widgets.course.done'))).toBeVisible();

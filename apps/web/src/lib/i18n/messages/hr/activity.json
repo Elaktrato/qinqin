@@ -1,8 +1,12 @@
 {
 	"activity.source.course.count": "{count, plural, one {{n} lekcija tečaja} few {{n} lekcije tečaja} other {{n} lekcija tečaja}}",
 	"activity.source.course.label": "Lekcije tečaja",
+	"activity.source.drill.affixes.count": "{count, plural, one {{n} odgovor o glagolskim prefiksima} few {{n} odgovora o glagolskim prefiksima} other {{n} odgovora o glagolskim prefiksima}}",
+	"activity.source.drill.affixes.label": "Glagolski prefiksi",
 	"activity.source.drill.articles.count": "{count, plural, one {{n} odgovor o članovima} few {{n} odgovora o članovima} other {{n} odgovora o članovima}}",
 	"activity.source.drill.articles.label": "Članovi",
+	"activity.source.drill.classifiers.count": "{count, plural, one {{n} odgovor o brojidbenim riječima} few {{n} odgovora o brojidbenim riječima} other {{n} odgovora o brojidbenim riječima}}",
+	"activity.source.drill.classifiers.label": "Brojidbene riječi",
 	"activity.source.drill.conjugation.count": "{count, plural, one {{n} odgovor iz konjugacije} few {{n} odgovora iz konjugacije} other {{n} odgovora iz konjugacije}}",
 	"activity.source.drill.conjugation.label": "Vježba konjugacije",
 	"activity.source.drill.counterReadings.count": "{count, plural, one {{n} odgovor o čitanju klasifikatora} few {{n} odgovora o čitanju klasifikatora} other {{n} odgovora o čitanju klasifikatora}}",

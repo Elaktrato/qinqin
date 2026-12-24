@@ -261,7 +261,7 @@ describe('the practice exam area', () => {
 
 	// A full exam's event is over the size cap with its explanations, so it is kept without them.
 	describe('a report', () => {
-		const saved = (explanation: Record<string, string>) => {
+		const saved = (explanation: Record<string, string>, extra: Record<string, unknown> = {}) => {
 			const { startedAt: _s, flagged: _f, translated: _t, instructions: _i, ...rest } = exam(NOW);
 			const items = rest.items.map((it) => ({
 				...it,
@@ -273,7 +273,7 @@ describe('the practice exam area', () => {
 						id: 'R1',
 						ts: new Date(NOW).toISOString(),
 						type: 'exam',
-						payload: { ...rest, seconds: 60, items, answers: { 'n1-context-0001': 2 } }
+						payload: { ...rest, seconds: 60, items, answers: { 'n1-context-0001': 2 }, ...extra }
 					}
 				]
 			} as never);
@@ -296,6 +296,103 @@ describe('the practice exam area', () => {
 			await open();
 			expect(await screen.findByText('Kept.')).toBeTruthy();
 			expect(vi.mocked(getExamPack)).not.toHaveBeenCalled();
+		});
+
+		it('scores an N5 part on the one 120-point section, named after the part taken', async () => {
+			saved({ en: 'Kept.' }, { pack: 'ja-exam-n5', level: 'n5' });
+			render(ExamArea, { props: { workspace, route: { view: 'examReport', id: 'R1' } }, context: ctx.context });
+			expect(await screen.findByText('0 of 120')).toBeTruthy();
+			expect(screen.getByText('0 of 1 right')).toBeTruthy();
+			expect(screen.getByText('Language knowledge')).toBeTruthy();
+			expect(screen.queryByText('Language knowledge and reading')).toBeNull();
+			expect(screen.queryByText(/of 60/)).toBeNull();
+		});
+
+		const twoParts = (level: string, answers: Record<string, number>) =>
+			saved(
+				{},
+				{
+					pack: `ja-exam-${level}`,
+					level,
+					mode: 'full',
+					part: undefined,
+					answers,
+					items: [
+						...exam(NOW).items.map((it) => ({
+							...it,
+							questions: it.questions.map((q) => ({ ...q, explanation: { en: 'Kept.' } }))
+						})),
+						{
+							id: 'r-1',
+							section: 'reading',
+							type: 'short-text',
+							texts: [{ text: '本文。' }],
+							questions: [
+								{
+									id: 'r-1',
+									stem: '問い',
+									choices: ['a', 'b', 'c', 'd'],
+									answer: 1,
+									explanation: { en: 'R.' }
+								}
+							]
+						}
+					]
+				}
+			);
+		const openReport = () =>
+			render(ExamArea, { props: { workspace, route: { view: 'examReport', id: 'R1' } }, context: ctx.context });
+
+		it('scores N4 with both parts as one section, without the minimum per part', async () => {
+			// knowledge right, reading wrong: 1 of 2 → 60 of 120, the N4 pass mark; reading alone would be under 19
+			twoParts('n4', { 'n1-context-0001': 0, 'r-1': 0 });
+			openReport();
+			expect(await screen.findByText('Language knowledge and reading')).toBeTruthy();
+			expect(screen.getByText('60 of 120')).toBeTruthy();
+			expect(screen.getByText(/scaled to the language knowledge and reading section/)).toBeTruthy();
+			expect(screen.queryByText(/under its minimum/)).toBeNull();
+			expect(screen.queryByText(/of 60$/)).toBeNull();
+		});
+
+		it('names an N4 reading-only exam after its part', async () => {
+			saved(
+				{},
+				{
+					pack: 'ja-exam-n4',
+					level: 'n4',
+					part: 'reading',
+					answers: { 'r-1': 1 },
+					items: [
+						{
+							id: 'r-1',
+							section: 'reading',
+							type: 'short-text',
+							texts: [{ text: '本文。' }],
+							questions: [
+								{
+									id: 'r-1',
+									stem: '問い',
+									choices: ['a', 'b', 'c', 'd'],
+									answer: 1,
+									explanation: { en: 'R.' }
+								}
+							]
+						}
+					]
+				}
+			);
+			openReport();
+			expect(await screen.findByText('120 of 120')).toBeTruthy();
+			expect(screen.getByText('1 of 1 right')).toBeTruthy();
+			expect(screen.queryByText('Language knowledge and reading')).toBeNull();
+			expect(screen.queryByText('Language knowledge')).toBeNull();
+		});
+
+		it("shows an N2 exam against N2's pass mark", async () => {
+			twoParts('n2', { 'n1-context-0001': 0, 'r-1': 1 });
+			openReport();
+			expect(await screen.findByText(/Pass mark about 60 ·/)).toBeTruthy();
+			expect(screen.getAllByText('60 of 60')).toHaveLength(2);
 		});
 
 		it('still opens when the pack cannot be loaded', async () => {
