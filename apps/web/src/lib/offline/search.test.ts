@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/offline/search.json';
 import { offlineDbWith } from '#lib/testing/offlineDb.ts';
-import { offlineSearch, offlineSearchIds } from './search';
+import { glossFit, offlineSearch, offlineSearchIds } from './search';
 import { searchPlain } from './searchPlain';
 import { writtenPrefixes, writtenSpellings } from './spellings';
 import { preReformSearchSpellings } from './pre1918';
@@ -102,5 +102,20 @@ describe('offlineSearch', () => {
 		const db = await offlineDbWith(fixture.dictionaries);
 		expect(await offlineSearchIds(db, { lang: 'ja', text: '中国' })).toEqual([]);
 		expect(await offlineSearchIds(db, { lang: 'es', text: 'book' })).toEqual([]);
+	});
+});
+
+describe("glossFit (as the server's lexicon.glossFit)", () => {
+	it.each([
+		['hello, hi, hey', 'hello', 0],
+		['(Mexico, informal) hello', 'hello', 1],
+		['hello? (used when answering a phone call)', 'hello', 2],
+		['eat out', 'eat', 2],
+		['eat-in', 'eat', 2],
+		['great eater', 'eat', 3],
+		['heat', 'eat', 3],
+		['übergröße', 'größe', 3]
+	])('%s for %s is %i', (gloss, query, want) => {
+		expect(glossFit(gloss, query)).toBe(want);
 	});
 });

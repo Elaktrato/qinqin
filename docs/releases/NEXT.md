@@ -340,6 +340,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Searching by a meaning ranks a word whose meaning holds what you typed as a whole word before one that only holds
+  the letters inside a longer word: `eat` in a Korean workspace finds 먹다 (eat), then 외식하다 (eat out), then 가열하다 (heat);
+  the device, which finds no meaning inside a longer word, ranks the rest the same way. The Korean advanced levels are
+  now called Advanced 1 (the 2,000 most frequent) and Advanced 2, short enough for the level chip.
 - Setup removes the workspaces of the languages you did not pick also when the app had opened in one before Setup
   (a server with Chinese and Japanese installed kept an empty Japanese workspace beside the Spanish one picked).
 - A Starter card's word shows its grammar mark beside it, as the normal card does, in the languages whose cards mark

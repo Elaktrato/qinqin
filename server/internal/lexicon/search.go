@@ -307,9 +307,11 @@ func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
 			rude = append(rude, meaningHit{id: id, mark: m.rude})
 		}
 	}
-	// A whole meaning before a labelled one before a mere substring (hola,
-	// "hello, hi, hey", before ese, "(Mexico, informal) hello", before sí,
-	// "hello? (used when answering a phone call)"); rank order within each.
+	// A whole meaning before a labelled one before whole words before a mere
+	// substring (hola, "hello, hi, hey", before ese, "(Mexico, informal)
+	// hello", before sí, "hello? (used when answering a phone call)", before
+	// a word whose gloss only holds the letters, "othello"; for "eat", 먹다
+	// before 외식하다, "eat out", before 가열하다, "heat"); rank order within each.
 	slices.SortStableFunc(out, func(a, b meaningHit) int { return cmp.Compare(seen[a.id].fit, seen[b.id].fit) })
 	return append(out, rude...), nil
 }
@@ -318,12 +320,14 @@ func rudeLast(rows *sql.Rows, text string) ([]meaningHit, error) {
 const (
 	fitWhole    = iota // one of the gloss's comma- or semicolon-separated meanings is the text
 	fitLabelled        // so after a leading label in brackets ("(Mexico, informal) hello")
+	fitWord            // the gloss holds the text as whole words ("eat" in "eat out", not in "great")
 	fitPartial         // the gloss holds the text some other way
 )
 
 // glossFit is how well gloss g fits text: whether one of its meanings, the
 // parts between commas and semicolons, is text (ASCII letters compared
-// without case, as GlossHolds), with or without a leading label.
+// without case, as GlossHolds), with or without a leading label, else
+// whether g holds text as whole words.
 func glossFit(g, text string) int {
 	want := asciiLower(strings.TrimSpace(text))
 	g = asciiLower(strings.TrimSpace(g))
@@ -336,8 +340,38 @@ func glossFit(g, text string) int {
 			return fit
 		}
 	}
+	if holdsWord(g, want) {
+		return fitWord
+	}
 	return fitPartial
 }
+
+// holdsWord reports whether g holds want with no letter or digit right
+// before or after it.
+func holdsWord(g, want string) bool {
+	if want == "" {
+		return false
+	}
+	for from := 0; from < len(g); {
+		i := strings.Index(g[from:], want)
+		if i < 0 {
+			return false
+		}
+		i += from
+		before, _ := utf8.DecodeLastRuneInString(g[:i])
+		after, _ := utf8.DecodeRuneInString(g[i+len(want):])
+		if !wordRune(before) && !wordRune(after) {
+			return true
+		}
+		_, size := utf8.DecodeRuneInString(g[i:])
+		from = i + size
+	}
+	return false
+}
+
+// wordRune reports whether r is part of a word (utf8.RuneError, the rune
+// before the start or after the end, is not).
+func wordRune(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
 
 // leadingLabel is a gloss's leading label in brackets.
 var leadingLabel = regexp.MustCompile(`^\([^()]*\)`)

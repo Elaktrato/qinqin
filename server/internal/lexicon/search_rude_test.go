@@ -89,6 +89,15 @@ func TestGlossFit(t *testing.T) {
 		{"hello? (used when answering a phone call)", "hello", 2},
 		{"(Latin America) hello (commonly used when answering the telephone)", "hello", 2},
 		{"to come, to arrive", "to come", 0},
+		// Whole words before a mere substring (Korean new-learner test: 먹다
+		// "eat" first, then 외식하다 "eat out", then 가열하다 "heat").
+		{"eat out", "eat", 2},
+		{"eat-in", "eat", 2},
+		{"heat", "eat", 3},
+		{"great eater", "eat", 3},
+		{"seat, eat", "eat", 0},
+		{"Größe", "größe", 0},
+		{"übergröße", "größe", 3},
 	} {
 		if got := lexicon.GlossFit(c.gloss, c.text); got != c.want {
 			t.Errorf("glossFit(%q, %q) = %d, want %d", c.gloss, c.text, got, c.want)

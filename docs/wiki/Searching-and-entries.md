@@ -91,8 +91,10 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **Searching by a meaning** (English or German, for example) lists the words found only by a rude meaning after all
   the others, each with a "vulgar", "derogatory" or "slur" tag before the meaning it was found by (#789). Among the
   others, a word with the meaning on its own ("hello, hi, hey") comes before one with it behind a label ("(Mexico,
-  informal) hello"), and both before a meaning that only holds the word ("hello? (used when answering a phone
-  call)"): searching `hello` in Spanish finds hola first, on the device too.
+  informal) hello"), then a meaning that holds the word as a whole word ("hello? (used when answering a phone
+  call)", "eat out"), and last one that holds it only inside a longer word ("heat"): searching `hello` in Spanish
+  finds hola first, and `eat` in Korean finds 먹다, then 외식하다 (eat out), then 가열하다 (heat), on the device too
+  (the device finds no meaning inside a longer word).
 - **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
   which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
   The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show n more

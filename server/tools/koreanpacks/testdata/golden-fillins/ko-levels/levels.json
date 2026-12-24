@@ -26,13 +26,13 @@
 			]
 		},
 		{
-			"name": "Advanced: the most frequent 2,000",
+			"name": "Advanced 1",
 			"entries": [
 				{"form":"먹다","reading":"먹따"}
 			]
 		},
 		{
-			"name": "Advanced: the rest",
+			"name": "Advanced 2",
 			"entries": [
 				{"form":"가감하다","reading":"가감하다"},
 				{"form":"이다","reading":"이다"}

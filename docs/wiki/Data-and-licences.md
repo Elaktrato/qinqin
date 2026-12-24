@@ -617,7 +617,8 @@ From those and two more sources the same tool builds:
   and subtitle junk kept out. With the meaning packs it also writes `gaps.tsv`, the 5,000 most frequent words a pair has
   no meaning for. Its Top 500, 1,000 and 2,000 decks need no other change.
 - `ko-levels` (CC BY-SA 2.0 KR, `koreanpacks levels`): krdict's own learner levels, **not TOPIK levels**: Beginner,
-  Intermediate, and the advanced level split into its 2,000 words most frequent in `ko-frequency` and the rest; each
+  Intermediate, and the advanced level split into Advanced 1, its 2,000 words most frequent in `ko-frequency`, and
+  Advanced 2, the rest; each
   level lists its words most frequent first. Words only (no phrases, idioms, affixes, endings or grammar expressions).
 
 `ko-de-ai` (CC BY-SA 2.0 KR, `koreanpacks aipack`): German meanings for the beginner and intermediate words (krdict
