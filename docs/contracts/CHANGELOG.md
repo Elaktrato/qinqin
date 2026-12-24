@@ -14,7 +14,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   inflection counts (a verb with an attached pronoun too: `comerlo` finds comer), not another spelling or other
   accents alone, a clitic's pronoun or a contraction's part (`al` does not find a, el), nor a variant-only entry; not
   for `kind=character`, a `scheme` filter, a query with a space, or Chinese and Japanese (their readings rank in the
-  search). The answer's shape is unchanged. The device's search does not do this. (Contracts 287 to 290 are taken by
+  search). The step spends a token of the `lookup` rate limit; with none left, or when the lookup fails, the search
+  answers its plain hits without form words. The answer's shape is unchanged. The device's search does not do this. (Contracts 287 to 290 are taken by
   branches ahead in the merge queue.)
 
 ## Lithuanian Starter words, interface and explanation language (contract 286)
