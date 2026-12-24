@@ -12,9 +12,9 @@
     <https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/>, CC BY, credited here as the
     site asks, as read from OpenJLPT, <https://github.com/evanclan/OpenJLPT>, OpenJLPT contributors, CC BY-SA 4.0);
   - Russian: OpenRussian (`openrussian-en`, CC BY-SA 4.0) and English Wiktionary;
-  - German, Spanish, Portuguese, Lithuanian, Malay and Korean words Basic Korean Dictionary lacks: English Wiktionary
+  - German, Spanish, Portuguese, Lithuanian and Malay: English Wiktionary
     contributors via kaikki.org (CC BY-SA 4.0);
-  - Lithuanian and Malay: also qinqin's AI meaning packs (`lt-en-ai`, `ms-en-ai`, CC BY-SA 4.0).
+  - Lithuanian and Malay: also qinqin's AI meaning packs (`lt-words-ai`, `lt-en-ai`, `ms-en-ai`, CC BY-SA 4.0).
 
   These files are shared under **CC BY-SA 4.0** (<https://creativecommons.org/licenses/by-sa/4.0/>), the Unihan text in
   them under the Unicode License v3 as well, the Korean ones as below.
