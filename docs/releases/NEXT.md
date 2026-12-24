@@ -25,6 +25,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   medicine and 약 "about", not only 약 anger), and the Portuguese and Spanish ones name the word they mean where a
   spelling has several (*sumo* juice, not "highest"; *vale* "okay", not "voucher"; *de* the preposition, not the
   letter): 78 Portuguese and 136 Spanish words. Needs the new `ko-levels`, `pt-levels` and `es-levels` data.
+- **Business and work courses.** Three new specialised courses (A2–B1): **Business Chinese** (meetings, WeChat and
+  email, figures, negotiating, business dinners, trade fairs, the job interview), **German for work and daily life**
+  (applying, the work contract, emails, being ill, the Bürgeramt, renting, money and family paperwork; explained in
+  English and Croatian) and **Portuguese forms of address and paperwork** (tu, você and o senhor, letters, the NIF,
+  the SNS, residence papers, renting, the bank and bills; explained in English and German). The keigo course gains
+  two units: internal email and chat, and 報連相 with seating order (上座・下座). Reviewed by agents acting as native
+  teachers, not yet by a person.
 - **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
   each get a specialised travel course beside the base course: 12 units from the airport and tickets to the café,
   shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences

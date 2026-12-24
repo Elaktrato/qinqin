@@ -402,6 +402,12 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/zh-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   CC-CEDICT; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Business Chinese** (`zh-business`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  the Chinese course: meetings, emails, dinners and deals (meeting people, doing business, relationships): notes, quick checks, the words chosen for each unit,
+  sentences to build and reading texts (emails, dialogues, forms) with English translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/zh-business` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  CC-CEDICT; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Spanish culture** (`es-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
   the Spanish course (people, everyday life, the country): notes, quick checks, the words chosen for each unit,
   sentences to build and short reading texts with English and German translations, **written for qinqin by the project and released
@@ -414,6 +420,12 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/de-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   the installed German dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **German for work and daily life** (`de-work`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  the German course: jobs, offices and paperwork for living and working in Germany (finding work, at work, daily life and paperwork): notes, quick checks, the words chosen for each unit,
+  sentences to build and reading texts (emails, dialogues, forms) with English and Croatian translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-work` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed German dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Korean culture** (`ko-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
   the Korean course (people, everyday life, the country): notes, quick checks, the words chosen for each unit,
   sentences to build and short reading texts with English and German translations, **written for qinqin by the project and released
@@ -425,6 +437,12 @@ unverified facts marked unverified) must stay the same in both places.
   sentences to build and short reading texts with English and German translations, **written for qinqin by the project and released
   under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/pt-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed Portuguese dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Portuguese forms of address and paperwork** (`pt-paperwork`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  the Portuguese course: tu, você, o senhor, letters and the offices of everyday life in Portugal (addressing people, papers, living): notes, quick checks, the words chosen for each unit,
+  sentences to build and reading texts (emails, dialogues, forms) with English and German translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/pt-paperwork` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   the installed Portuguese dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Russian culture** (`ru-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
   the Russian course (people, everyday life, the country): notes, quick checks, the words chosen for each unit,
@@ -1466,6 +1484,7 @@ the one below, and a local-only pack is never pinned.
 | **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers and native German editors, not yet by a person | P16 #749 (bundled) |
 | **Travel Portuguese (Portugal)** (`pt-travel`, committed in `plugins/data/pt-travel`) | project | A specialised travel course beside `pt-course`: 12 units from the airport to complaints, with local tips for Portugal, its own words looked up in the installed Portuguese dictionary, sentences to build and dialogues with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Portuguese culture** (`pt-culture`, committed in `plugins/data/pt-culture`) | project | A specialised culture course beside `pt-course`: 12 units on people, everyday life and the country of Portugal, its own words looked up in the installed Portuguese dictionary, sentences to build and reading texts with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
+| **Portuguese forms of address and paperwork** (`pt-paperwork`, committed in `plugins/data/pt-paperwork`) | project | A specialised culture course beside `pt-course`: 12 units on tu, você and o senhor, letters, and the offices, papers and contracts of everyday life in Portugal, its own words looked up in the installed Portuguese dictionary, sentences to build and reading texts with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Portuguese theme decks** (`pt-decks`) | project | Eight decks of `pt-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil (61 pairs), forms of address, false friends for English and for German speakers; their pronunciation and meanings come from the installed Wiktionary packs, with these words' meanings corrected in `server/tools/portuguesepacks/gloss-overrides.tsv` | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin | P17 #750 (bundled: `plugins/data/pt-decks`; reviewed by agents acting as native European Portuguese teachers and native German and English speakers, `REVIEW.md`) |
 | **Lingua Libre recordings** (`commons-audio-pt`) | local-only | Word recordings by speakers from Portugal, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | P18 #751 |
 
