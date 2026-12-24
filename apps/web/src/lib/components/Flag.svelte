@@ -94,6 +94,34 @@
 		<rect width="30" height="6.67" fill="#fdb913" />
 		<rect y="6.67" width="30" height="6.67" fill="#006a44" />
 		<rect y="13.33" width="30" height="6.67" fill="#c1272d" />
+	{:else if kind === 'kr'}
+		<!-- South Korea (#209): the white field, the red and blue taegeuk on the diagonal and the four black trigrams
+		     (geon ☰ top left, gon ☷ bottom right, gam ☵ top right, ri ☲ bottom left), drawn in the flag's own
+		     72 × 48 units; the white strokes break the bars. -->
+		<rect width="30" height="20" fill="#ffffff" />
+		<g transform="translate(15 10) scale({30 / 72})">
+			<g transform="rotate(-56.31)">
+				<path d="M-6-25H6M-6-22H6M-6-19H6M-6 19H6M-6 22H6M-6 25H6" stroke="#000000" stroke-width="2" />
+				<path d="M0 17V27" stroke="#ffffff" stroke-width="1.2" />
+				<circle r="12" fill="#cd2e3a" />
+				<path d="M0-12A6 6 0 0 0 0 0A6 6 0 0 1 0 12A12 12 0 0 1 0-12Z" fill="#0047a0" />
+			</g>
+			<g transform="rotate(-123.69)">
+				<path d="M-6-25H6M-6-22H6M-6-19H6M-6 19H6M-6 22H6M-6 25H6" stroke="#000000" stroke-width="2" />
+				<path d="M0-23.5V-20.5M0 17V20.5M0 23.5V26.5" stroke="#ffffff" stroke-width="1.2" />
+			</g>
+		</g>
+		<rect
+			x="0.5"
+			y="0.5"
+			width="29"
+			height="19"
+			fill="none"
+			stroke="#000"
+			stroke-opacity="0.35"
+			stroke-width="1"
+			vector-effect="non-scaling-stroke"
+		/>
 	{:else if kind === 'my'}
 		<rect width="30" height="20" fill="#ffffff" />
 		{#each [0, 2, 4, 6, 8, 10, 12] as i (i)}
