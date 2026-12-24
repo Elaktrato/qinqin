@@ -563,6 +563,8 @@
 	"admin.health.repairRunning": "Running in the background: {names}",
 	"admin.health.repairStarted": "Started. The repair runs in the background; check again in a moment.",
 	"admin.health.run": "Check again",
+	"admin.health.slowFailed": "{count, plural, one {# slower check could not run. Check again to retry it.} other {# slower checks could not run. Check again to retry them.}}",
+	"admin.health.slowPending": "{count, plural, one {# slower check is still running…} other {# slower checks are still running…}}",
 	"admin.health.summary": "{passed}, {warnings}, {problems}",
 	"admin.health.title": "Health",
 	"admin.health.took": "The checks took {seconds} s.",

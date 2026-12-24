@@ -287,7 +287,8 @@ describe('featureCredits', () => {
 			'qinqin Portuguese grammar drills',
 			'qinqin Spanish grammar drills',
 			'qinqin Malay grammar drills',
-			'qinqin Korean grammar drills'
+			'qinqin Korean grammar drills',
+			'qinqin sound pairs'
 		]);
 	});
 });

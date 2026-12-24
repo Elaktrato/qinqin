@@ -37,6 +37,7 @@ export const DRILL_GROUPS: Readonly<Record<string, NotebookGroup>> = Object.free
 	'look-alikes': 'characters',
 	'hear-tones': 'tones',
 	'hear-pitch': 'words',
+	'sound-pairs': 'words',
 	articles: 'grammar',
 	genders: 'grammar',
 	'aspect-pairs': 'grammar',

@@ -37,6 +37,8 @@
 	"activity.source.drill.politeForms.label": "Mandagiosios formos",
 	"activity.source.drill.sentenceDictation.count": "{count, plural, one {{n} padiktuotas sakinys} few {{n} padiktuoti sakiniai} many {{n} padiktuoto sakinio} other {{n} padiktuotų sakinių}}",
 	"activity.source.drill.sentenceDictation.label": "Sakinių diktantas",
+	"activity.source.drill.soundPairs.count": "{count, plural, one {{n} garsų porų atsakymas} few {{n} garsų porų atsakymai} many {{n} garsų porų atsakymo} other {{n} garsų porų atsakymų}}",
+	"activity.source.drill.soundPairs.label": "Garsų poros",
 	"activity.source.drill.tonePairs.count": "{count, plural, one {{n} tonų porų atsakymas} few {{n} tonų porų atsakymai} many {{n} tonų porų atsakymo} other {{n} tonų porų atsakymų}}",
 	"activity.source.drill.tonePairs.label": "Tonų poros",
 	"activity.source.drill.translation.count": "{count, plural, one {{n} vertimas} few {{n} vertimai} many {{n} vertimo} other {{n} vertimų}}",

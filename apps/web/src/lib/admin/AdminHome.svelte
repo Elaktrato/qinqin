@@ -5,13 +5,32 @@
 	// head; every server total behind "All totals".
 	//
 	// API: <AdminHome />
-	import { getDashboard, type DashboardAnswer } from '#lib/api/dashboard.ts';
+	import { dashboardHealth, getDashboard, type DashboardAnswer, type DashboardHealth } from '#lib/api/dashboard.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatBytes, formatNumber } from '#lib/i18n/format.ts';
 	import { Button, IconTile, PageHead, SectionHeading, Stat, resource } from '#lib/ui/index.ts';
 	import { adminSectionHref, adminTiles, type AdminTotals } from './sections';
 
 	const dashboard = resource<DashboardAnswer>(() => getDashboard(30));
+	// The health badge: the dashboard's counts, else those of a run of the checks started after it (no badge while it
+	// runs or when it fails).
+	let health = $state<DashboardHealth | null>(null);
+	$effect(() => {
+		const d = dashboard.value;
+		if (!d) return;
+		// Leaving the page cancels the run, which frees the server for the next page's own run.
+		const stop = new AbortController();
+		health = d.healthRecent ? d.health : null;
+		if (!d.healthRecent) {
+			dashboardHealth(d, stop.signal).then(
+				(h) => {
+					if (!stop.signal.aborted) health = h;
+				},
+				() => {}
+			);
+		}
+		return () => stop.abort();
+	});
 	const STAT_LABELS = [
 		'admin.home.stat.people',
 		'admin.home.stat.active7',
@@ -26,7 +45,7 @@
 					waitingSignUps: dashboard.value.queues.waitingSignUps,
 					openReports: dashboard.value.queues.openReports,
 					newProblems: dashboard.value.queues.newProblemReports,
-					healthToCheck: dashboard.value.health.warning + dashboard.value.health.problem,
+					healthToCheck: health ? health.warning + health.problem : 0,
 					storageBytes: dashboard.value.storage?.totalBytes ?? null
 				}
 			: null

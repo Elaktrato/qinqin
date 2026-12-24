@@ -382,6 +382,7 @@
 					<MasteryRing
 						value={ring.value}
 						stage={ring.stage}
+						caption={ring.stage === 'none' && knownMark.known ? t('entry.known.ring') : undefined}
 						href={entry.kind === 'character' ? `/entry/${entry.id}/stats` : undefined}
 					/>
 				</div>

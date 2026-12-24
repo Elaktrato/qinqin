@@ -1,7 +1,8 @@
 <script lang="ts">
 	// Settings -> Admin -> Health (#309, docs/contracts/health/): the quick checks of `qinqin doctor`, what needs
-	// attention with its fix, and the safe repairs.
-	import { onMount } from 'svelte';
+	// attention with its fix, and the safe repairs. The fast checks show at once (?fast=1), the slow ones (seconds on
+	// a large server) when their full run answers.
+	import { onDestroy, onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		getHealth,
@@ -17,6 +18,15 @@
 	let answer = $state<HealthAnswer | null>(null);
 	let error = $state('');
 	let loading = $state(false);
+	let runs = 0; // the latest load: an older one's answers are dropped
+	// A new load and leaving the page cancel the runs of the last load: the server runs one at a time, so a run
+	// nobody waits for would hold up the next one.
+	let stop: AbortController | null = null;
+	let destroyed = false;
+	onDestroy(() => {
+		destroyed = true;
+		stop?.abort();
+	});
 	let busy = $state(false);
 	let notice = $state('');
 
@@ -25,29 +35,45 @@
 	const running = $derived((answer?.repairing ?? []).map((r) => REPAIR_LABELS[r] ?? r).join(', '));
 
 	async function load(): Promise<void> {
+		if (destroyed) return; // e.g. after a repair that answered once the page was left
+		const run = ++runs;
+		stop?.abort();
+		const ctl = new AbortController();
+		stop = ctl;
 		loading = true;
 		try {
-			answer = await getHealth();
+			const fast = await getHealth(true, ctl.signal);
+			if (run !== runs) return;
+			answer = fast;
 			error = '';
+			const full = await getHealth(false, ctl.signal);
+			if (run !== runs) return;
+			answer = full;
 		} catch (err) {
-			error = errorText(err, t('admin.health.loadError'));
+			if (run === runs && !ctl.signal.aborted) error = errorText(err, t('admin.health.loadError'));
 		} finally {
-			loading = false;
+			if (run === runs) loading = false;
 		}
 	}
 
 	async function repair(name: HealthRepair): Promise<void> {
 		busy = true;
 		notice = '';
+		// The slow checks of a load still running hold a read on the database, which a checkpoint would wait for
+		// until it gives up: end them first (load() checks again after the repair, whether it worked or not).
+		runs++;
+		stop?.abort();
+		let failed = '';
 		try {
 			const r = await runRepair(name);
 			notice = r.running ? t('admin.health.repairStarted') : t('admin.health.repairDone');
-			await load();
 		} catch (err) {
-			error = errorText(err, t('admin.health.actionError'));
-		} finally {
-			busy = false;
+			failed = errorText(err, t('admin.health.actionError'));
 		}
+		// Check again either way: the cancelled load's checks are run anew.
+		await load();
+		if (failed) error = failed;
+		busy = false;
 	}
 
 	/** One repair button per repair, on its first finding. */
@@ -75,6 +101,13 @@
 	</div>
 	{#if notice}<p role="status" class="notice">{notice}</p>{/if}
 	{#if running}<p role="status" class="hint">{t('admin.health.repairRunning', { names: running })}</p>{/if}
+	{#if answer && answer.pending.length > 0}
+		<p role="status" class="hint" data-testid="health-pending">
+			{loading
+				? t('admin.health.slowPending', { count: answer.pending.length })
+				: t('admin.health.slowFailed', { count: answer.pending.length })}
+		</p>
+	{/if}
 
 	{#if answer}
 		<div data-testid="health-attention">

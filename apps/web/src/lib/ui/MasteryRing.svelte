@@ -10,6 +10,8 @@
 	//   stage  overrides charStage(value)
 	//   size   'l' (default) | 's'
 	//   label  the accessible name (default: the percent and the stage)
+	//   caption the visible name under a large ring and in the accessible name, in place of the stage's (an entry the
+	//          learner marked known without studying it says "Known", not "Not studied")
 	import { t } from '#lib/i18n/index.ts';
 	import { charStage, stageLabel, type Stage } from '#lib/stages/stages.ts';
 
@@ -19,7 +21,8 @@
 		size = 'l',
 		href,
 		onclick,
-		label
+		label,
+		caption
 	}: {
 		value: number;
 		stage?: Stage;
@@ -27,11 +30,13 @@
 		href?: string;
 		onclick?: (e: MouseEvent) => void;
 		label?: string;
+		caption?: string;
 	} = $props();
 
 	const pct = $derived(Math.max(0, Math.min(100, Math.round(Number.isFinite(value) ? value : 0))));
 	const st = $derived(stage ?? charStage(pct));
-	const name = $derived(label ?? t('common.mastery.label', { percent: pct, stage: stageLabel(st) }));
+	const stageName = $derived(caption ?? stageLabel(st));
+	const name = $derived(label ?? t('common.mastery.label', { percent: pct, stage: stageName }));
 	// Geometry of the boards: 56px, r 23, stroke 6; 30px, r 11.5, stroke 3.5.
 	const g = $derived(size === 'l' ? { box: 56, r: 23, w: 6 } : { box: 30, r: 11.5, w: 3.5 });
 	const c = $derived(2 * Math.PI * g.r);
@@ -54,7 +59,7 @@
 		{/if}
 		{#if size === 'l'}<text x={g.box / 2} y={g.box / 2 + 5} text-anchor="middle">{pct}%</text>{/if}
 	</svg>
-	{#if size === 'l'}<span class="stage" aria-hidden="true">{stageLabel(st)}</span>{/if}
+	{#if size === 'l'}<span class="stage" aria-hidden="true">{stageName}</span>{/if}
 {/snippet}
 
 {#if href}

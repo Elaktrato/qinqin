@@ -35,6 +35,7 @@
 	"sources.credit.lookAlikes": "Set aksara seiras dalam latih tubi Latihan (bahasa Cina dan Jepun: set, bacaan, makna, perkataan contoh dan nota) ditulis untuk qinqin. Disemak oleh ejen yang bertindak sebagai guru, belum lagi oleh manusia.",
 	"sources.credit.msGrammarDrills": "Ayat latihan imbuhan awalan kata kerja bahasa Melayu serta penjodoh bilangan dengan kata nama yang dibilangnya ditulis untuk qinqin. Disemak oleh ejen yang bertindak sebagai guru bahasa Melayu Malaysia, belum lagi oleh manusia.",
 	"sources.credit.ptGrammarDrills": "Artikel, petunjuk orang dan senarai perkataan bagi latih tubi Latihan bahasa Portugis (jantina kata nama, bentuk jamak, bentuk kata kerja) dipilih dan ditulis untuk qinqin; perkataan, bentuk dan maknanya datang daripada kamus yang dipasang. Disemak oleh ejen yang bertindak sebagai guru penutur asli bahasa Portugis Eropah, belum lagi oleh manusia.",
+	"sources.credit.soundPairs": "Kontras dan set perkataan latihan pasangan bunyi (Korea, Jerman, Rusia, Sepanyol, Portugis Eropah, Jepun) dipilih dan ditulis untuk qinqin. Disemak oleh ejen yang bertindak sebagai guru penutur asli, belum oleh manusia.",
 	"sources.dictionaries.hint": "Jalankan <code>qinqin seed</code>, atau pasang pek kamus, untuk menambah makna dan data aksara.",
 	"sources.dictionaries.loading": "Memuatkan kredit kamus…",
 	"sources.dictionaries.none": "Tiada kamus dipasang.",

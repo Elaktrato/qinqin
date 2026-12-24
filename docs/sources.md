@@ -735,6 +735,18 @@ and the number drill's counters with the system they take (native or Sino-Korean
 textbook: the frames, word lists and forms are written from the rules of Korean grammar. **Reviewed by agents acting as native-speaker teachers, not yet by a person** (two rounds by the authoring agent acting as a Seoul teacher, then an independent teacher agent and an independent code review) (notes: `grammarData/REVIEW-ko.md`); `humanReviewed` stays `false`. Credited on the Sources
 page under Practice.
 
+## Practice: the sound pairs
+
+`apps/web/src/lib/features/practice/soundPairs/{ko,de,ru,es,pt,ja}.json` (bundled in the web app, loaded when the
+drill needs it) is the data of the sound-pair drill: per study language the contrasts a learner has to hear (Korean
+plain, tense and aspirated consonants, German long and short vowels, Russian ы and и, Spanish r and rr, European
+Portuguese l and lh, Japanese long vowels and small っ …) with sets of two or three real words that differ only in that
+sound. The **project chose and wrote it** (CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); it copies no
+dictionary or textbook. **Reviewed by agents acting as native-speaker teachers, not yet by a person** (notes:
+`soundPairs/REVIEW.md`); `humanReviewed` stays `false`. The words are played by the app's usual voices (the AI
+voice, the server's natural voice, the device voice); nothing is recorded for the drill. Credited on the Sources
+page under Practice.
+
 ## Topic labels (courses, #220)
 
 `server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json`, `ko.json` and `lt.json` (embedded in the server) give words their **topics** (49

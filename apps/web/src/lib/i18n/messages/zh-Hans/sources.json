@@ -33,6 +33,7 @@
 	"sources.credit.koGrammarDrills": "韩语练习（助词、礼貌形、数词）所用的句子框架、动词和形容词及其变化类型与礼貌形、量词由 qinqin 选定并编写。已由扮演韩语母语教师的 AI 代理审核，尚未经过人工审核。",
 	"sources.credit.lookAlikes": "练习中形近字专项练习的形近字组（中文和日语：字组、读音、释义、例词和说明）专为 qinqin 编写，由扮演教师的智能体审阅，尚未经过人工审阅。",
 	"sources.credit.msGrammarDrills": "马来语动词前缀练习的句子，以及量词和它们所数的名词，均为 qinqin 编写。已由扮演马来西亚马来语教师的智能体审校，尚未经人工审校。",
+	"sources.credit.soundPairs": "辨音练习（韩语、德语、俄语、西班牙语、欧洲葡萄牙语、日语）的对立音和词组由 qinqin 挑选并编写。已由扮演母语教师的智能体审校，尚未经人工审校。",
 	"sources.dictionaries.hint": "运行 <code>qinqin seed</code> 或安装词典数据包，即可添加释义和汉字数据。",
 	"sources.dictionaries.loading": "正在加载词典署名…",
 	"sources.dictionaries.none": "未安装任何词典。",

@@ -37,6 +37,8 @@
 	"activity.source.drill.politeForms.label": "Höfliche Formen",
 	"activity.source.drill.sentenceDictation.count": "{count, plural, one {{n} diktierter Satz} other {{n} diktierte Sätze}}",
 	"activity.source.drill.sentenceDictation.label": "Satzdiktat",
+	"activity.source.drill.soundPairs.count": "{count, plural, one {{n} Antwort bei Lautpaaren} other {{n} Antworten bei Lautpaaren}}",
+	"activity.source.drill.soundPairs.label": "Lautpaare",
 	"activity.source.drill.tonePairs.count": "{count, plural, one {{n} Tonpaar-Antwort} other {{n} Tonpaar-Antworten}}",
 	"activity.source.drill.tonePairs.label": "Tonpaare",
 	"activity.source.drill.translation.count": "{count, plural, one {{n} Übersetzung} other {{n} Übersetzungen}}",
