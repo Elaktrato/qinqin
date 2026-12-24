@@ -21,8 +21,11 @@
 - **Levels**: an item's `level` (and a check item's `sources`) names the word's level in the installed level list.
   The HSK levels of the Chinese items come from `hsk-words` (the official HSK 3.0 syllabus, CLEC / Chinese Testing
   International), which keeps its own terms (`LICENSING.md`, "The HSK lists"): **no licence is granted for them**, and
-  they are not under CC BY-SA 4.0 here either. The other languages' levels come from level packs under CC BY-SA 4.0
-  (`jlpt-words` crediting Jonathan Waller and OpenJLPT; OpenRussian's levels; qinqin's estimated levels from FrequencyWords; krdict's levels for Korean, as below).
+  they are not under CC BY-SA 4.0 here either. The other languages' levels come from level packs under CC BY-SA 4.0, credited as
+  each pack's `attribution` and `ATTRIBUTION.md` say: `jlpt-words` (Jonathan Waller's lists via OpenJLPT; the rest
+  estimated from the Jiten frequency ranks, © Jitensoft, JMdict and KANJIDIC2, © EDRDG), `ru-levels` (OpenRussian's
+  levels), and the estimated de, es, pt, lt and ms levels (FrequencyWords by Hermit Dave, from OpenSubtitles 2018);
+  Korean's come from krdict, as below.
 - **Korean** (`ko-expand-NN.json`): the entries of `ko-words` with their `krdict:<id>` keys and the English senses of
   `krdict-en` are adapted from the **Basic Korean Dictionary** (한국어기초사전, National Institute of Korean Language
   (국립국어원), <https://krdict.korean.go.kr>), so these files are shared under its licence, **CC BY-SA 2.0 KR**
