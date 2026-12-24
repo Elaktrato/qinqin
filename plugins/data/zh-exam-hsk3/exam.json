@@ -2714,7 +2714,7 @@
 					"stem": "A：你认识楼上那家人吗？\nB：认识，我们做了十年（　　）了，两家人常常一起过节。",
 					"answer": 3,
 					"explanation": {
-						"en": "邻居 'neighbours': the family across the way, 做了十年邻居."
+						"en": "邻居 'neighbours': the family upstairs, 做了十年邻居."
 					},
 					"tests": {
 						"word": {
@@ -4837,33 +4837,6 @@
 			]
 		},
 		{
-			"id": "hsk3-short-text-0011",
-			"section": "reading",
-			"type": "short-text",
-			"passage": {
-				"texts": [
-					{
-						"text": "这家饭馆的菜很有名，周末来吃饭常常要等一个多小时。所以我们一般星期一到星期四的中午来，那时候人少，不用等。"
-					}
-				]
-			},
-			"questions": [
-				{
-					"id": "hsk3-short-text-0011-1",
-					"stem": "他们为什么不在周末来？",
-					"choices": [
-						"周末要等很长时间",
-						"周末的菜比较贵",
-						"周末饭馆不开门"
-					],
-					"answer": 0,
-					"explanation": {
-						"en": "At weekends one \"常常要等一个多小时\"."
-					}
-				}
-			]
-		},
-		{
 			"id": "hsk3-short-text-0012",
 			"section": "reading",
 			"type": "short-text",
@@ -6424,7 +6397,7 @@
 					],
 					"answer": 0,
 					"explanation": {
-						"en": "His foreign friend will help him \"多练习\" the foreign language tonight."
+						"en": "His foreign friend will \"练习一下\" speaking the foreign language with him tonight."
 					}
 				}
 			]
@@ -7154,6 +7127,33 @@
 					"answer": 1,
 					"explanation": {
 						"en": "\"它都会跳到我的床上叫我起床\"."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0097",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "这家饭馆的菜很有名，周末来吃饭常常要等一个多小时。所以我们一般星期一到星期四的中午来，那时候人少，不用等。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0097-1",
+					"stem": "他们为什么不在周末来？",
+					"choices": [
+						"周末要等很长时间",
+						"周末的菜比较贵",
+						"周末饭馆不开门"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "At weekends one \"常常要等一个多小时\"."
 					}
 				}
 			]

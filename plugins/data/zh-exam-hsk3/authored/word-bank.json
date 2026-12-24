@@ -135,7 +135,7 @@
 		"type": "word-bank",
 		"bank": ["新鲜", "搬", "总是", "邻居", "照片", "双"],
 		"questions": [
-			{"id": "hsk3-word-bank-0011-1", "stem": "A：你认识楼上那家人吗？\nB：认识，我们做了十年（　　）了，两家人常常一起过节。", "answer": 3, "explanation": {"en": "邻居 'neighbours': the family across the way, 做了十年邻居."}, "tests": {"word": {"form": "邻居", "reading": "línjū"}}},
+			{"id": "hsk3-word-bank-0011-1", "stem": "A：你认识楼上那家人吗？\nB：认识，我们做了十年（　　）了，两家人常常一起过节。", "answer": 3, "explanation": {"en": "邻居 'neighbours': the family upstairs, 做了十年邻居."}, "tests": {"word": {"form": "邻居", "reading": "línjū"}}},
 			{"id": "hsk3-word-bank-0011-2", "stem": "A：这些菜是今天买的吗？\nB：对，我早上六点就去买了，所以特别（　　）。", "answer": 0, "explanation": {"en": "新鲜 'fresh': bought at six this morning."}, "tests": {"word": {"form": "新鲜", "reading": "xīnxiān"}}},
 			{"id": "hsk3-word-bank-0011-3", "stem": "家里来了两位客人，妈妈让我再拿两（　　）筷子。", "answer": 5, "explanation": {"en": "双 is the measure word for a pair of 筷子."}, "tests": {"word": {"form": "双", "reading": "shuāng"}}},
 			{"id": "hsk3-word-bank-0011-4", "stem": "这个箱子里都是书，我一个人（　　）不动，你来帮我一下吧。", "answer": 1, "explanation": {"en": "搬不动 'cannot carry/move' the 箱子 full of books."}, "tests": {"word": {"form": "搬", "reading": "bān"}}},

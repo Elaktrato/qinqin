@@ -300,9 +300,9 @@
 		"id": "hsk2-short-text-0034",
 		"section": "reading",
 		"type": "short-text",
-		"passage": {"texts": [{"text": "{姐姐|jiějie}{给|gěi}{我|wǒ}{买|mǎi}{了|le}{一|yí}{件|jiàn}{红色|hóngsè}{的|de}{衣服|yīfu}，{但是|dànshì}{我|wǒ}{喜欢|xǐhuan}{黑色|hēisè}，{所以|suǒyǐ}{一|yí}{次|cì}{也|yě}{没有|méiyǒu}{穿|chuān}{过|guò}。"}]},
+		"passage": {"texts": [{"text": "{姐姐|jiějie}{给|gěi}{我|wǒ}{买|mǎi}{了|le}{一|yí}{件|jiàn}{红色|hóngsè}{的|de}{衣服|yīfu}，{但是|dànshì}{我|wǒ}{喜欢|xǐhuan}{黑色|hēisè}，{所以|suǒyǐ}{一|yí}{次|cì}{也|yě}{没有|méiyǒu}{穿|chuān}{过|guo}。"}]},
 		"questions": [
-			{"id": "hsk2-short-text-0034-1", "stem": "{他|tā}{为什么|wèi shénme}{没有|méiyǒu}{穿|chuān}{过|guò}{那|nà}{件|jiàn}{衣服|yīfu}？", "choices": ["{姐姐|jiějie}{不|bú}{让|ràng}{他|tā}{穿|chuān}", "{不|bù}{喜欢|xǐhuan}{那|nà}{个|gè}{颜色|yánsè}", "{衣服|yīfu}{太|tài}{小|xiǎo}{了|le}"], "answer": 1, "explanation": {"en": "The shirt is red but \"我喜欢黑色\"."}}
+			{"id": "hsk2-short-text-0034-1", "stem": "{他|tā}{为什么|wèi shénme}{没有|méiyǒu}{穿|chuān}{过|guo}{那|nà}{件|jiàn}{衣服|yīfu}？", "choices": ["{姐姐|jiějie}{不|bú}{让|ràng}{他|tā}{穿|chuān}", "{不|bù}{喜欢|xǐhuan}{那|nà}{个|gè}{颜色|yánsè}", "{衣服|yīfu}{太|tài}{小|xiǎo}{了|le}"], "answer": 1, "explanation": {"en": "The shirt is red but \"我喜欢黑色\"."}}
 		]
 	},
 	{

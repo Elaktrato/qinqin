@@ -90,15 +90,6 @@
 		]
 	},
 	{
-		"id": "hsk3-short-text-0011",
-		"section": "reading",
-		"type": "short-text",
-		"passage": {"texts": [{"text": "这家饭馆的菜很有名，周末来吃饭常常要等一个多小时。所以我们一般星期一到星期四的中午来，那时候人少，不用等。"}]},
-		"questions": [
-			{"id": "hsk3-short-text-0011-1", "stem": "他们为什么不在周末来？", "choices": ["周末要等很长时间", "周末的菜比较贵", "周末饭馆不开门"], "answer": 0, "explanation": {"en": "At weekends one \"常常要等一个多小时\"."}}
-		]
-	},
-	{
 		"id": "hsk3-short-text-0012",
 		"section": "reading",
 		"type": "short-text",
@@ -617,7 +608,7 @@
 		"type": "short-text",
 		"passage": {"texts": [{"text": "明天我要去一家新公司见经理，听说他们希望新同事会说外语。我的外国朋友说，今天晚上可以和我练习一下说外语。"}]},
 		"questions": [
-			{"id": "hsk3-short-text-0069-1", "stem": "他今天晚上要做什么？", "choices": ["和朋友练习外语", "去公司见经理", "给朋友打电话"], "answer": 0, "explanation": {"en": "His foreign friend will help him \"多练习\" the foreign language tonight."}}
+			{"id": "hsk3-short-text-0069-1", "stem": "他今天晚上要做什么？", "choices": ["和朋友练习外语", "去公司见经理", "给朋友打电话"], "answer": 0, "explanation": {"en": "His foreign friend will \"练习一下\" speaking the foreign language with him tonight."}}
 		]
 	},
 	{
@@ -861,6 +852,15 @@
 		"passage": {"texts": [{"text": "我家的小猫很聪明。每天早上七点，它都会跳到我的床上叫我起床。有了它，我再也不用让手机叫我起床了。"}]},
 		"questions": [
 			{"id": "hsk3-short-text-0096-1", "stem": "每天早上谁叫他起床？", "choices": ["他的手机", "他家的小猫", "他的妈妈"], "answer": 1, "explanation": {"en": "\"它都会跳到我的床上叫我起床\"."}}
+		]
+	},
+	{
+		"id": "hsk3-short-text-0097",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {"texts": [{"text": "这家饭馆的菜很有名，周末来吃饭常常要等一个多小时。所以我们一般星期一到星期四的中午来，那时候人少，不用等。"}]},
+		"questions": [
+			{"id": "hsk3-short-text-0097-1", "stem": "他们为什么不在周末来？", "choices": ["周末要等很长时间", "周末的菜比较贵", "周末饭馆不开门"], "answer": 0, "explanation": {"en": "At weekends one \"常常要等一个多小时\"."}}
 		]
 	}
 ]
