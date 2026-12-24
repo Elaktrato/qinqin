@@ -1,5 +1,5 @@
-// The natural voice routes (docs/contracts/speech/api.json, README.md): the server makes speech itself (Kokoro in a
-// sidecar) and the web plays an ordinary WAV from its own server; no engine runs in the browser. The text travels only
+// The natural voice routes (docs/contracts/speech/api.json, README.md): the server makes speech itself (Kokoro or Piper
+// in a sidecar) and the web plays an ordinary WAV from its own server; no engine runs in the browser. The text travels only
 // in the POST body, never in a URL. The session's NaturalVoice (lib/audio/naturalVoice.svelte.ts) caches the status,
 // cools down after a failure and turns a request into a playable object URL.
 import { api, apiBlob } from './client';

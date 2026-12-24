@@ -108,7 +108,7 @@ the voice's `vowel_clusters` (diphthongs) merged; ids from the voice's `phoneme_
 by the pad `_`, `$`; a phoneme not in the map is dropped and counted. Each sentence is one synthesis (at most 2,048
 ids) with the voice's `inference` scales (`noise_scale`, `length_scale`, `noise_w`); each sentence's samples are
 scaled to a peak of 1 (piper-tts's default `normalize_audio`; silence stays silence), and sentences are joined with
-200 ms of silence. The clip keeps the voice's own sample rate (`audio.sample_rate`, 22,050 Hz for all three), and
+200 ms of silence. The clip keeps the voice's own sample rate (`audio.sample_rate`, 22,050 Hz for every voice), and
 the guard (whose one retry synthesizes the same ids again) and the trim below apply. The cache key's model and voice are the `.onnx` and the `.onnx.json` SHA-256, and its ids are
 every sentence's ids in order.
 

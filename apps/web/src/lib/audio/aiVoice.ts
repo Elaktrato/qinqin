@@ -70,7 +70,7 @@ const SAMPLES: Record<string, string> = {
 	ko: '안녕하세요. 만나서 반갑습니다.',
 	de: 'Hallo! Schön, dich kennenzulernen.',
 	en: 'Hello! Nice to meet you.',
-	es: '¡Hola! Mucho gusto en conocerte.',
+	es: '¡Hola! Es un placer conocerte.',
 	pt: 'Olá! Muito prazer em conhecer-te.',
 	ru: 'Здравствуйте! Очень приятно познакомиться.'
 };

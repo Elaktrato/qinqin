@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Server admin → Packs → Available to install (docs/contracts/speech/fetch.json): the packs this server can fetch
-	// from the pinned recipes in its binary (the natural voice's Kokoro packs). Each shows its name, language, download
+	// from the pinned recipes in its binary (the natural voice's Kokoro and Piper packs). Each shows its name, language, download
 	// size, licence and attribution as stated. Install opens the licence check; with the box ticked the server fetches,
 	// checks every file and installs (progress with Cancel), then the pack reads Installed. A pack whose files are gone
 	// (a restored backup) offers the reinstall. With QINQIN_PACK_FETCH=off the section says how to install from a folder.
