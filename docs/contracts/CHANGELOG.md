@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## A course word pins its reading; a German noun's article per meaning (contract 298)
+## A course word pins its reading; a German noun's article per meaning (contract 297)
 
 - **`courses/fill.json`, `GET /api/courses/{id}`**: a unit word gains an optional `pin`, the reading a `form|reading`
   word names (as the entry writes it). A client pins the word's card to it and glosses the word in lessons with that
