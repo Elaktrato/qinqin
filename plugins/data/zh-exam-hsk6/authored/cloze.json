@@ -83,7 +83,7 @@
 		"type": "cloze",
 		"passage": {"texts": [{"text": "在做选择的时候，人们往往会接受别人事先安排好的方案，很少主动去改变。一所大学[1]这个道理做了一次尝试。过去，学校里所有打印机一开机都是单面打印，想用双面打印的人得自己去改设置。虽然学校一再[2]大家节约用纸，但真正去改设置的人并不多。后来，学校把所有打印机都改成了一开机就是双面打印，想打单面的人也可以自己改回来。结果，一个学期下来，全校的用纸量[3]了将近一半。学生和老师的选择[4]并没有受到限制，变化的只是“什么也不做”时的结果。可见，有时候与其不停地劝人们改变习惯，不如在设计上多下点儿功夫，让正确的选择成为最[5]的选择。"}]},
 		"questions": [
-			{"id": "hsk6-cloze-0007-1", "choices": ["采取", "利用", "维持", "承受"], "answer": 1, "explanation": {"en": "利用这个道理做尝试: make use of this principle; 采取 takes 措施 or 办法, 维持 keeps a state going, 承受 bears pressure."}},
+			{"id": "hsk6-cloze-0007-1", "choices": ["采取", "运用", "维持", "承受"], "answer": 1, "explanation": {"en": "运用这个道理做尝试: apply this principle; 采取 takes 措施 or 办法, 维持 keeps a state going, 承受 bears pressure."}},
 			{"id": "hsk6-cloze-0007-2", "choices": ["表扬", "批评", "宣传", "号召"], "answer": 3, "explanation": {"en": "号召大家节约用纸: call on everyone to save paper; 宣传 takes the idea as object (宣传节约), not 大家 + a verb."}},
 			{"id": "hsk6-cloze-0007-3", "choices": ["减轻", "缩短", "减少", "减弱"], "answer": 2, "explanation": {"en": "用纸量减少了: the amount of paper went down; 减轻 is for weight or burden, 缩短 for length or time, 减弱 for strength."}},
 			{"id": "hsk6-cloze-0007-4", "choices": ["自由", "自觉", "自动", "自愿"], "answer": 0, "explanation": {"en": "选择自由: freedom of choice was not limited; the others do not combine with 选择 as a noun that can be 受到限制."}},

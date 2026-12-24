@@ -1028,7 +1028,7 @@
 			{"id": "hsk6-long-text-0086-1", "stem": "刚到公司时，作者为什么不愿意找人帮忙？", "choices": ["自己很熟悉那个软件", "经理不让问别人", "觉得求助说明能力差", "老周不愿意帮助人"], "answer": 2, "explanation": {"en": "He believed '向人求助说明自己能力不够' and that he would have to pay back any help."}},
 			{"id": "hsk6-long-text-0086-2", "stem": "经理的话主要是什么意思？", "choices": ["不应该打扰老周", "请教别人效率更高", "要多花时间学软件", "作者工作不够认真"], "answer": 1, "explanation": {"en": "A week of his time costs a week's pay, while '你问他十分钟，大家都方便'; the manager '没有批评我'."}},
 			{"id": "hsk6-long-text-0086-3", "stem": "关于老周，可以知道什么？", "choices": ["常和年轻同事聊天", "很愿意帮助作者", "刚学会用这个软件", "花了很久才教会他"], "answer": 1, "explanation": {"en": "Lao Zhou '一点也没觉得麻烦' and even wrote down his tips; he '很少和年轻同事说话', had used the software '十几年', and taught him '很快'."}},
-			{"id": "hsk6-long-text-0086-4", "stem": "作者现在认为：", "choices": ["不能随便麻烦别人", "老同事其实都愿帮忙", "适当求助有好处", "做事要讲究效率"], "answer": 2, "explanation": {"en": "'适当地请别人帮忙，不但能节省时间，也给了别人一个帮助人的机会'; relationships grow through '“麻烦”与“被麻烦”'."}}
+			{"id": "hsk6-long-text-0086-4", "stem": "作者现在认为：", "choices": ["不能随便麻烦别人", "老同事其实都愿意帮忙", "适当求助有好处", "做事要讲究效率"], "answer": 2, "explanation": {"en": "'适当地请别人帮忙，不但能节省时间，也给了别人一个帮助人的机会'; relationships grow through '“麻烦”与“被麻烦”'."}}
 		]
 	},
 	{
