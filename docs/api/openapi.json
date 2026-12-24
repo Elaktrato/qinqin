@@ -14738,6 +14738,9 @@
 					},
 					"jpreprocess": {
 						"type": "string"
+					},
+					"espeak": {
+						"type": "string"
 					}
 				},
 				"required": [
@@ -14745,7 +14748,8 @@
 					"reason",
 					"protocol",
 					"ortVersion",
-					"jpreprocess"
+					"jpreprocess",
+					"espeak"
 				],
 				"type": "object"
 			},

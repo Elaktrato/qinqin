@@ -11,7 +11,6 @@ import (
 
 	"qinqin/internal/lexicon"
 	"qinqin/internal/overlay"
-	"qinqin/internal/pack"
 	"qinqin/internal/speech"
 )
 
@@ -22,8 +21,6 @@ const maxNaturalVoiceBody = 4 << 10
 // with the extension); only the key it captures ever names a file.
 var speechClipFile = regexp.MustCompile(`^([0-9a-f]{64})\.wav$`)
 
-// speechVoices are the voices of every language (api.json status: voices).
-var speechVoices = []string{pack.VoiceFemale, pack.VoiceMale}
 
 // initSpeech builds the speech service once the options are applied: the
 // engine of WithSpeechEngine (*engine.Manager is a speech.Engine too),
@@ -99,8 +96,9 @@ func (s *speechAPI) handleSpeechStatus(w http.ResponseWriter, r *http.Request) {
 	}
 	out := speechStatusBody{Enabled: st.Enabled, Languages: []speechStatusLanguage{}, MaxTextRunes: speech.MaxTextRunes}
 	if st.Enabled {
-		for _, p := range st.Languages {
-			out.Languages = append(out.Languages, speechStatusLanguage{Lang: p.Language, Voices: speechVoices,
+		for _, l := range st.Languages {
+			p := l.Pack
+			out.Languages = append(out.Languages, speechStatusLanguage{Lang: l.Lang, Voices: l.Voices,
 				Pack: speechPackBody{ID: p.PackID, Version: p.Version, Licence: p.License, Attribution: p.Attribution}})
 		}
 	}

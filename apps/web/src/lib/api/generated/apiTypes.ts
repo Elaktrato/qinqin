@@ -6204,6 +6204,7 @@ export interface SpeechEngineBody {
 	protocol: number;
 	ortVersion: string;
 	jpreprocess: string;
+	espeak: string;
 }
 
 export interface SpeechLanguageBody {

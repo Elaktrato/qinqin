@@ -42,7 +42,15 @@ type Status struct {
 	Protocol    int
 	ORTVersion  string
 	JPreprocess string
+	// Espeak is the hello answer's espeak-ng version, "" when the engine
+	// cannot load espeak-ng: then no Piper voice is offered (Kokoro still
+	// is).
+	Espeak string
 }
+
+// Piper reports whether the engine can serve Piper voices (espeak-ng
+// loaded).
+func (st Status) Piper() bool { return st.Available && st.Espeak != "" }
 
 // The codes of an unavailable engine (Status.Code).
 const (
@@ -118,6 +126,9 @@ func parseHello(line []byte) Status {
 		return st
 	}
 	st.ORTVersion = *a.ORTVersion
+	if a.Espeak != nil {
+		st.Espeak = *a.Espeak
+	}
 	st.Available = true
 	return st
 }

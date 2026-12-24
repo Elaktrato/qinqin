@@ -38,14 +38,17 @@ var ErrUnpinned = errors.New("fetchpack: recipe not fully pinned")
 
 // Recipe is one pack the server can fetch (fetch.json, recipe).
 type Recipe struct {
-	ID           string       `json:"id"`
-	Type         string       `json:"type"`
-	Language     string       `json:"language"`
-	Name         string       `json:"name"`
-	Version      string       `json:"version"`
-	License      string       `json:"license"`
-	Attribution  string       `json:"attribution"`
-	Notice       string       `json:"notice"`
+	ID          string `json:"id"`
+	Type        string `json:"type"`
+	Language    string `json:"language"`
+	Name        string `json:"name"`
+	Version     string `json:"version"`
+	License     string `json:"license"`
+	Attribution string `json:"attribution"`
+	Notice      string `json:"notice"`
+	// Format is the pack's format: pack.FormatKokoroONNX when empty, or
+	// pack.FormatPiperONNX for a Piper voice.
+	Format       string       `json:"format,omitempty"`
 	Files        []RemoteFile `json:"files"`
 	Archives     []Archive    `json:"archives"`
 	LicenceFiles []string     `json:"licenceFiles"`
@@ -89,14 +92,16 @@ type recipeFile struct {
 // (fetch.json, recipe.urlPatterns): a Hugging Face commit or the jpreprocess
 // v0.17.0 release.
 var sourcePatterns = []*regexp.Regexp{
+	regexp.MustCompile(`^https://huggingface\.co/rhasspy/piper-voices/resolve/[0-9a-f]{40}/`),
 	regexp.MustCompile(`^https://huggingface\.co/onnx-community/Kokoro-82M-v1\.0-ONNX/resolve/[0-9a-f]{40}/`),
 	regexp.MustCompile(`^https://huggingface\.co/onnx-community/Kokoro-82M-v1\.1-zh-ONNX/resolve/[0-9a-f]{40}/`),
 	regexp.MustCompile(`^https://github\.com/jpreprocess/jpreprocess/releases/download/v0\.17\.0/`),
 }
 
 // forbiddenInURLs never appear in a recipe's URL (fetch.json,
-// recipe.forbiddenInUrls): sherpa's repack and espeak-ng data are GPL or of
-// unknown origin.
+// recipe.forbiddenInUrls): sherpa's repack is of unknown origin, and
+// espeak-ng's data comes with the system's espeak-ng package (the speech
+// engine reads it there), never in a pack.
 var forbiddenInURLs = []string{"sherpa", "espeak"}
 
 // licenceNames maps each embedded licence text to its name in the pack. The
@@ -107,6 +112,13 @@ var licenceNames = map[string]string{
 	"JPREPROCESS-LICENSE.txt": "LICENSE-jpreprocess.txt",
 	"NAIST-JDIC-NOTICE.txt":   "NOTICE-naist-jdic.txt",
 	"KOKORO-ATTRIBUTION.md":   "ATTRIBUTION.md",
+	"CC0-1.0.txt":             "LICENSE-CC0-1.0.txt",
+	"CC-BY-4.0.txt":           "LICENSE-CC-BY-4.0.txt",
+	// One attribution per Piper voice, so a voice is dropped with its own
+	// recipe and text alone.
+	"PIPER-THORSTEN-ATTRIBUTION.md": "ATTRIBUTION.md",
+	"PIPER-KERSTIN-ATTRIBUTION.md":  "ATTRIBUTION.md",
+	"PIPER-CORI-ATTRIBUTION.md":     "ATTRIBUTION.md",
 }
 
 // LicencePackName is the name the embedded licence text name has in a pack
@@ -335,10 +347,18 @@ func checkMemberName(name string) error {
 	return nil
 }
 
+// format is r's pack format (Kokoro when the recipe names none).
+func (r Recipe) format() string {
+	if r.Format == "" {
+		return pack.FormatKokoroONNX
+	}
+	return r.Format
+}
+
 // baseManifest is r's pack manifest without the licence files.
 func (r Recipe) baseManifest() pack.Manifest {
 	m := pack.Manifest{ID: r.ID, Name: r.Name, Version: r.Version, Type: r.Type, Language: r.Language,
-		License: r.License, Attribution: r.Attribution, Notice: r.Notice, Format: pack.FormatKokoroONNX}
+		License: r.License, Attribution: r.Attribution, Notice: r.Notice, Format: r.format()}
 	for _, f := range r.Files {
 		m.Files = append(m.Files, pack.File{Name: f.Name, Role: f.Role, Voice: f.Voice, Bytes: f.Bytes, SHA256: f.SHA256})
 	}

@@ -251,6 +251,9 @@ func (p *proc) local(load loadRequest) (loadRequest, error) {
 	if out.Dict, err = at(load.Dict); err != nil {
 		return loadRequest{}, err
 	}
+	if out.Vits, err = at(load.Vits); err != nil {
+		return loadRequest{}, err
+	}
 	if load.Voices != nil {
 		v := *load.Voices
 		if v.Female, err = at(v.Female); err != nil {

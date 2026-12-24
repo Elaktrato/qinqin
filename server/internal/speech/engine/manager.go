@@ -69,20 +69,34 @@ var errorCode = regexp.MustCompile(`^[a-z_]{1,32}$`)
 var language = regexp.MustCompile(`^[a-z]{2,3}$`)
 
 // Pack is what a sidecar loads: the pack's directory (absolute) and its
-// files' names relative to it ('/'-separated, from the manifest). Dict is
-// the dictionary's folder, for Japanese only.
+// files' names relative to it ('/'-separated, from the manifest). A Kokoro
+// pack has Model, Female and Male, and Dict (the dictionary's folder) for
+// Japanese only; a Piper pack has Vits alone (its model; the server reads
+// its config itself).
 type Pack struct {
 	Dir    string
 	Model  string
 	Female string
 	Male   string
 	Dict   string
+	Vits   string
 }
 
 // PackFromManifest is the Pack of an installed speech pack whose files are
 // in dir: its model, its two voices and, when it has g2p-dict files, the
 // dictionary folder.
 func PackFromManifest(dir string, m pack.Manifest) (Pack, error) {
+	if m.Format == pack.FormatPiperONNX {
+		model, ok := m.SpeechFile(pack.RoleModel, "")
+		if !ok {
+			return Pack{}, fmt.Errorf("%w: the speech pack %q lacks its model", ErrBadRequest, m.ID)
+		}
+		pk := Pack{Dir: dir, Vits: model.Name}
+		if _, err := pk.load(DefaultThreads); err != nil {
+			return Pack{}, err
+		}
+		return pk, nil
+	}
 	model, ok1 := m.SpeechFile(pack.RoleModel, "")
 	female, ok2 := m.SpeechFile(pack.RoleVoice, pack.VoiceFemale)
 	male, ok3 := m.SpeechFile(pack.RoleVoice, pack.VoiceMale)
@@ -118,6 +132,13 @@ func (pk Pack) load(threads int) (loadRequest, error) {
 			}
 		}
 		return dir + "/" + name, nil
+	}
+	if pk.Vits != "" {
+		model, err := join(pk.Vits)
+		if err != nil {
+			return loadRequest{}, err
+		}
+		return loadRequest{Type: "load", Vits: model, Threads: threads}, nil
 	}
 	req := loadRequest{Type: "load", Voices: &loadVoices{}, Threads: threads}
 	var err error

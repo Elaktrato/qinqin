@@ -441,6 +441,7 @@ type speechEngineBody struct {
 	Protocol    int    `json:"protocol"`
 	ORTVersion  string `json:"ortVersion"`
 	JPreprocess string `json:"jpreprocess"`
+	Espeak      string `json:"espeak"`
 }
 
 // speechLanguageBody is one language that has a recipe (fetch.json,
@@ -513,7 +514,7 @@ func (s *adminFetchAPI) writeSpeechAdmin(w http.ResponseWriter, r *http.Request)
 	}
 	out := speechAdminBody{
 		Enabled:   enabled,
-		Engine:    speechEngineBody{Available: st.Available, Protocol: st.Protocol, ORTVersion: st.ORTVersion, JPreprocess: st.JPreprocess},
+		Engine:    speechEngineBody{Available: st.Available, Protocol: st.Protocol, ORTVersion: st.ORTVersion, JPreprocess: st.JPreprocess, Espeak: st.Espeak},
 		Secret:    s.secretState(),
 		Languages: []speechLanguageBody{},
 	}
@@ -523,7 +524,7 @@ func (s *adminFetchAPI) writeSpeechAdmin(w http.ResponseWriter, r *http.Request)
 			out.Engine.Reason = engine.ReasonFailed
 		}
 	}
-	langs, err := recipeLanguages()
+	langs, piperOnly, err := recipeLanguages()
 	if err != nil {
 		writeInternal(w, r, err)
 		return
@@ -538,7 +539,9 @@ func (s *adminFetchAPI) writeSpeechAdmin(w http.ResponseWriter, r *http.Request)
 		if st.Available && s.engine.Running(lang) {
 			process = "running"
 		}
-		out.Languages = append(out.Languages, speechLanguageBody{Lang: lang, Installed: ready[lang], Engine: st.Available, Process: process})
+		// A language of Piper voices alone needs the engine's espeak-ng.
+		served := st.Available && (!piperOnly[lang] || st.Piper())
+		out.Languages = append(out.Languages, speechLanguageBody{Lang: lang, Installed: ready[lang], Engine: served, Process: process})
 	}
 	if out.CacheBytes, err = s.speechCache().Bytes(ctx); err != nil {
 		writeInternal(w, r, err)
@@ -547,20 +550,26 @@ func (s *adminFetchAPI) writeSpeechAdmin(w http.ResponseWriter, r *http.Request)
 	writeJSON(w, http.StatusOK, out)
 }
 
-// recipeLanguages are the languages that have a recipe, sorted.
-func recipeLanguages() ([]string, error) {
+// recipeLanguages are the languages that have a recipe, sorted, and those
+// whose recipes are all Piper voices.
+func recipeLanguages() ([]string, map[string]bool, error) {
 	recipes, err := fetchpack.Recipes()
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	var langs []string
+	piperOnly := map[string]bool{}
 	for _, rc := range recipes {
+		piper := rc.Format == pack.FormatPiperONNX
 		if !slices.Contains(langs, rc.Language) {
 			langs = append(langs, rc.Language)
+			piperOnly[rc.Language] = piper
+		} else if !piper {
+			piperOnly[rc.Language] = false
 		}
 	}
 	slices.Sort(langs)
-	return langs, nil
+	return langs, piperOnly, nil
 }
 
 // secretState is QINQIN_SECRET's state (ok, missing, invalid): without a

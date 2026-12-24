@@ -13,19 +13,24 @@ import (
 )
 
 // Ready is a live speech pack whose files are there, as GET /api/speech
-// credits it (docs/contracts/speech/api.json, status.packKeys).
+// credits it (docs/contracts/speech/api.json, status.packKeys), with the
+// voices it speaks: both for a Kokoro pack, its own for a Piper voice.
 type Ready struct {
 	PackID      string
 	Language    string
 	Version     string
 	License     string
 	Attribution string
+	// Piper: the pack is a Piper voice (it needs the engine's espeak-ng).
+	Piper bool
+	// Voices are female and male, or the Piper voice's one.
+	Voices []string
 }
 
-// ReadyPacks are the live speech packs in StateReady, one per language (the
-// smallest pack id when a language has several), sorted by language.
+// ReadyPacks are the live speech packs in StateReady, sorted by language and
+// pack id.
 func ReadyPacks(ctx context.Context, q dbx.Querier) ([]Ready, error) {
-	rows, err := q.QueryContext(ctx, `SELECT pack_id, language, version, license, attribution FROM speech_packs
+	rows, err := q.QueryContext(ctx, `SELECT pack_id, language, version, license, attribution, files FROM speech_packs
 		WHERE state = ? AND deleted_at IS NULL ORDER BY language, pack_id`, StateReady)
 	if err != nil {
 		return nil, fmt.Errorf("speech packs: %w", err)
@@ -34,11 +39,21 @@ func ReadyPacks(ctx context.Context, q dbx.Querier) ([]Ready, error) {
 	var out []Ready
 	for rows.Next() {
 		var r Ready
-		if err := rows.Scan(&r.PackID, &r.Language, &r.Version, &r.License, &r.Attribution); err != nil {
+		var files string
+		if err := rows.Scan(&r.PackID, &r.Language, &r.Version, &r.License, &r.Attribution, &files); err != nil {
 			return nil, fmt.Errorf("speech packs: %w", err)
 		}
-		if len(out) > 0 && out[len(out)-1].Language == r.Language {
-			continue
+		r.Voices = []string{pack.VoiceFemale, pack.VoiceMale}
+		var list []pack.File
+		if json.Unmarshal([]byte(files), &list) == nil {
+			m := pack.Manifest{Format: pack.FormatKokoroONNX, Files: list}
+			if _, ok := m.SpeechFile(pack.RoleConfig, ""); ok {
+				m.Format = pack.FormatPiperONNX
+				r.Piper = true
+				if v := m.PiperVoice(); v != "" {
+					r.Voices = []string{v}
+				}
+			}
 		}
 		out = append(out, r)
 	}

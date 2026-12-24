@@ -28,6 +28,7 @@ import (
 	"qinqin/internal/speech/engine"
 	"qinqin/internal/speech/frontend"
 	"qinqin/internal/speech/kokoro"
+	"qinqin/internal/speech/piper"
 	"qinqin/internal/speechpack"
 )
 
@@ -113,6 +114,10 @@ type Engine interface {
 	Available() bool
 	Synth(ctx context.Context, lang string, pk engine.Pack, voice string, ids []int, speed float64) (engine.Samples, error)
 	NJD(ctx context.Context, lang string, pk engine.Pack, text string) ([]string, error)
+	// Piper reports whether Piper voices can be served (espeak-ng loaded).
+	Piper() bool
+	Phonemize(ctx context.Context, lang string, pk engine.Pack, voice, text string) ([]engine.Clause, error)
+	SynthVITS(ctx context.Context, lang string, pk engine.Pack, ids []int, scales [3]float64) (engine.Samples, error)
 }
 
 // Options build a Service.
@@ -192,10 +197,10 @@ type Service struct {
 	lim    *limiter
 	logf   func(string, ...any)
 	entry  EntryFunc
-	recent *recentKeys // recent Japanese inputs → clip keys
+	recent *recentKeys // recent Japanese and Piper inputs → clip keys
 
 	mu      sync.Mutex
-	packs   map[string]*langPack // by language
+	packs   map[string]*langPack // by pack id
 	flights map[string]*flight   // by clip key
 }
 
@@ -226,7 +231,15 @@ func (s *Service) Cache() *Cache { return s.cache }
 // natural voice is offered, and the languages it speaks with their packs.
 type Status struct {
 	Enabled   bool
-	Languages []speechpack.Ready // sorted by language; empty unless Enabled
+	Languages []Language // sorted by language; empty unless Enabled
+}
+
+// Language is one language the natural voice speaks: the voices its packs
+// give (female first) and the first of its packs, for the credit.
+type Language struct {
+	Lang   string
+	Voices []string
+	Pack   speechpack.Ready
 }
 
 // Status is the natural voice as a learner's client sees it: offered when
@@ -248,7 +261,8 @@ func (s *Service) Status(ctx context.Context) (Status, error) {
 	if err != nil {
 		return Status{}, err
 	}
-	return Status{Enabled: len(ready) > 0, Languages: ready}, nil
+	langs := languages(ready, s.engine.Piper())
+	return Status{Enabled: len(langs) > 0, Languages: langs}, nil
 }
 
 // langCode is a language as it may appear in a log line: anything else is
@@ -305,7 +319,7 @@ func (s *Service) speak(ctx context.Context, user int64, req Request, out *outco
 	if err := s.lim.request(user); err != nil {
 		return Result{}, err
 	}
-	lp, err := s.available(ctx, req.Lang)
+	lp, err := s.available(ctx, req.Lang, req.Voice)
 	if err != nil {
 		return Result{}, err
 	}
@@ -327,6 +341,9 @@ func (s *Service) speak(ctx context.Context, user int64, req Request, out *outco
 	}
 	if utf8.RuneCountInString(text) > MaxTextRunes || len(reading) > maxReadingBytes {
 		return Result{}, errTooLong
+	}
+	if lp.piper != nil {
+		return s.speakPiper(ctx, user, req.Lang, lp, text, out)
 	}
 	voiceSHA := lp.femaleSHA
 	if req.Voice == pack.VoiceMale {
@@ -391,7 +408,16 @@ func (s *Service) speak(ctx context.Context, user int64, req Request, out *outco
 	if err := t.user(ctx, user); err != nil {
 		return Result{}, err
 	}
-	job := synthJob{lang: req.Lang, lp: lp, voice: req.Voice, voiceSHA: voiceSHA, key: key, phonemes: phonemes, ids: ids}
+	voice := req.Voice
+	job := synthJob{lang: req.Lang, lp: lp, voiceSHA: voiceSHA, key: key, rate: kokoro.SampleRate,
+		synth: func(work context.Context, retry bool) ([]float32, error) {
+			ids := ids
+			if retry {
+				ids, _ = kokoro.Tokens(phonemes+".", lp.vocab)
+			}
+			got, err := s.engine.Synth(work, req.Lang, lp.pk, voice, ids, Speed)
+			return got.Values, err
+		}}
 	res, err := s.share(ctx, t, job, out)
 	if err == nil {
 		remember(res.Key)
@@ -408,7 +434,7 @@ func Normalize(text string) string {
 // available is the language's pack when the natural voice is offered for
 // it: the engine is there, QINQIN_SECRET is usable, the administrator's
 // switch is on and a pack of the language is installed with its files.
-func (s *Service) available(ctx context.Context, lang string) (*langPack, error) {
+func (s *Service) available(ctx context.Context, lang, voice string) (*langPack, error) {
 	if s.sealer == nil || s.engine == nil || !s.engine.Available() || !langCode.MatchString(lang) {
 		return nil, errUnavailable
 	}
@@ -419,11 +445,11 @@ func (s *Service) available(ctx context.Context, lang string) (*langPack, error)
 	if !on {
 		return nil, errUnavailable
 	}
-	lp, err := s.packFor(ctx, lang)
+	lp, err := s.packFor(ctx, lang, voice)
 	if err != nil {
 		return nil, err
 	}
-	if lp == nil {
+	if lp == nil || (lp.piper != nil && !s.engine.Piper()) {
 		return nil, errUnavailable
 	}
 	return lp, nil
@@ -517,12 +543,13 @@ func mapErr(ctx context.Context, err error) error {
 	return err
 }
 
-// synthJob is one synthesis: what the clip is made from.
+// synthJob is one synthesis: the clip's key and hashes, its sample rate,
+// and synth, which runs the engine (retry: the guard's second try).
 type synthJob struct {
-	lang, voice, voiceSHA, key string
-	lp                         *langPack
-	phonemes                   string
-	ids                        []int
+	lang, voiceSHA, key string
+	lp                  *langPack
+	rate                int
+	synth               func(work context.Context, retry bool) ([]float32, error)
 }
 
 // flight is a synthesis in progress that requests for the same clip share.
@@ -570,7 +597,8 @@ func (s *Service) share(ctx context.Context, t *ticket, job synthJob, out *outco
 // make synthesizes the clip on the language's engine and stores it: the
 // cache is asked once more (a flight may just have stored it), the
 // language's slot is taken within the queue's wait, the guard retries once
-// with "." appended, and the result is trimmed, encoded and cached. Once
+// (Kokoro with "." appended), and the result is trimmed, encoded and
+// cached. Once
 // the synthesis starts it runs to its end even when the request is gone,
 // so the clip is there for the next one; the engine's timeout bounds it.
 func (s *Service) make(ctx context.Context, t *ticket, job synthJob, out *outcome) (Result, error) {
@@ -586,55 +614,73 @@ func (s *Service) make(ctx context.Context, t *ticket, job synthJob, out *outcom
 	out.made = true
 	work := context.WithoutCancel(ctx)
 	samples, _, err := kokoro.GuardWithRetry(func(retry bool) ([]float32, error) {
-		ids := job.ids
-		if retry {
-			ids, _ = kokoro.Tokens(job.phonemes+".", job.lp.vocab)
-		}
-		got, err := s.engine.Synth(work, job.lang, job.lp.pk, job.voice, ids, Speed)
-		return got.Values, err
+		return job.synth(work, retry)
 	})
 	if err != nil {
 		return Result{}, mapErr(work, err)
 	}
 	trimmed := kokoro.TrimSilence(samples)
-	seconds := math.Round(float64(len(trimmed))*1000/kokoro.SampleRate) / 1000
+	seconds := math.Round(float64(len(trimmed))*1000/float64(job.rate)) / 1000
 	clip := Clip{Key: job.key, Seconds: seconds, ModelSHA: job.lp.modelSHA, VoiceSHA: job.voiceSHA}
-	if err := s.cache.Put(work, clip, kokoro.WAV(trimmed, kokoro.SampleRate)); err != nil {
+	if err := s.cache.Put(work, clip, kokoro.WAV(trimmed, job.rate)); err != nil {
 		return Result{}, err
 	}
 	return Result{Key: job.key, Seconds: seconds}, nil
 }
 
 // langPack is an installed speech pack as the service uses it: what the
-// sidecar loads, the vocab, and the hashes the clip key is made of.
+// sidecar loads, the vocab (Kokoro) or the config (Piper), and the hashes
+// the clip key is made of (a Piper pack's config stands for its voice).
 type langPack struct {
 	lang, id, version, stamp string
 	pk                       engine.Pack
 	vocab                    kokoro.Vocab
+	piper                    *piper.Config
 	modelSHA                 string
 	femaleSHA, maleSHA       string
 }
 
-// packFor is the ready speech pack of lang, or nil when none is installed.
-// It is read again whenever its row changed (a new version, a reinstall).
-func (s *Service) packFor(ctx context.Context, lang string) (*langPack, error) {
-	var id, version, files, stamp string
-	err := s.db.QueryRowContext(ctx, `SELECT pack_id, version, files, updated_at FROM speech_packs
-		WHERE language = ? AND state = ? AND deleted_at IS NULL ORDER BY pack_id LIMIT 1`, lang, speechpack.StateReady).
-		Scan(&id, &version, &files, &stamp)
-	if errors.Is(err, sql.ErrNoRows) {
-		return nil, nil
-	}
+// packFor is the ready speech pack of lang for voice, or nil when none is
+// installed: a Kokoro pack (both voices), or the Piper voice of that voice,
+// else the language's first Piper voice. It is read again whenever its row
+// changed (a new version, a reinstall).
+func (s *Service) packFor(ctx context.Context, lang, voice string) (*langPack, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT pack_id, version, files, updated_at FROM speech_packs
+		WHERE language = ? AND state = ? AND deleted_at IS NULL ORDER BY pack_id`, lang, speechpack.StateReady)
 	if err != nil {
 		return nil, fmt.Errorf("speech: the %s pack: %w", lang, err)
 	}
+	type row struct{ id, version, files, stamp string }
+	var all []row
+	for rows.Next() {
+		var r row
+		if err := rows.Scan(&r.id, &r.version, &r.files, &r.stamp); err != nil {
+			rows.Close()
+			return nil, fmt.Errorf("speech: the %s pack: %w", lang, err)
+		}
+		all = append(all, r)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("speech: the %s pack: %w", lang, err)
+	}
+	if len(all) == 0 {
+		return nil, nil
+	}
+	pick := all[0]
+	for _, r := range all {
+		if packVoice(r.files) == voice {
+			pick = r
+			break
+		}
+	}
 	s.mu.Lock()
-	lp := s.packs[lang]
+	lp := s.packs[pick.id]
 	s.mu.Unlock()
-	if lp != nil && lp.id == id && lp.version == version && lp.stamp == stamp {
+	if lp != nil && lp.version == pick.version && lp.stamp == pick.stamp {
 		return lp, nil
 	}
-	lp, err = s.loadPack(lang, id, version, files, stamp)
+	lp, err = s.loadPack(lang, pick.id, pick.version, pick.files, pick.stamp)
 	if err != nil {
 		// A pack whose files cannot be read is an engine failure for the
 		// learner (the start-up reconcile marks missing files).
@@ -642,11 +688,11 @@ func (s *Service) packFor(ctx context.Context, lang string) (*langPack, error) {
 		return nil, errFailed
 	}
 	s.mu.Lock()
-	s.packs[lang] = lp
+	s.packs[pick.id] = lp
 	s.mu.Unlock()
-	// A Japanese pack read again (a new version, a reinstall) may read a
-	// text into other ids: the recent Japanese keys go with the old pack.
-	if lang == "ja" {
+	// A pack read again (a new version, a reinstall) may read a text into
+	// other ids: the recent keys go with the old pack.
+	if lang == "ja" || lp.piper != nil {
 		s.recent.reset()
 	}
 	return lp, nil
@@ -664,12 +710,18 @@ func (s *Service) loadPack(lang, id, version, filesJSON, stamp string) (*langPac
 	if err := json.Unmarshal([]byte(filesJSON), &files); err != nil {
 		return nil, fmt.Errorf("the file list: %w", err)
 	}
-	m := pack.Manifest{ID: id, Files: files}
+	m := pack.Manifest{ID: id, Files: files, Format: pack.FormatKokoroONNX}
+	if _, ok := m.SpeechFile(pack.RoleConfig, ""); ok {
+		m.Format = pack.FormatPiperONNX
+	}
 	pk, err := engine.PackFromManifest(filepath.ToSlash(dir), m)
 	if err != nil {
 		return nil, err
 	}
 	lp := &langPack{lang: lang, id: id, version: version, stamp: stamp, pk: pk}
+	if m.Format == pack.FormatPiperONNX {
+		return lp, loadPiper(lp, dir, m)
+	}
 	model, _ := m.SpeechFile(pack.RoleModel, "")
 	female, _ := m.SpeechFile(pack.RoleVoice, pack.VoiceFemale)
 	male, _ := m.SpeechFile(pack.RoleVoice, pack.VoiceMale)
