@@ -895,9 +895,9 @@ German or Croatian line:
   spelling or a word used only in North America) and `spelling` (the British headword of an American spelling:
   *color* leads to *colour*). Where Wiktionary keeps a word's meanings on its American spelling (*color*, with
   *colour* "Commonwealth standard spelling of color"), the British spelling takes them and the American one becomes
-  its US spelling. A spelling of one sense (*kerb*, the edge of a road, for *curb*) takes only that sense, and
+  its US spelling. A spelling of one sense (*storey*, a floor, for *story*) takes only that sense, and
   Oxford's *-ize* spellings (*realize*) and the words Wiktionary calls an alternative spelling in the UK (*curb*
-  beside *kerb*) keep their meanings unlabelled. Entries with only dated or
+  beside *kerb*, which takes all of *curb*'s senses) keep their meanings unlabelled. Entries with only dated or
   archaic meanings are left out.
 - `enwiktionary-en-en`, `dewiktionary-en-de` and `enwiktionary-en-hr`: the English definitions (a pack without a
   gloss language) and the German and Croatian meanings, keyed to the `en-words` entries. The German and Croatian

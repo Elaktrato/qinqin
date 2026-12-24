@@ -63,8 +63,8 @@ func TestWords(t *testing.T) {
 		keys = append(keys, k)
 	}
 	slices.Sort(keys)
-	want := []string{"anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "curb|noun", "favorite|adjective", "favourite|adjective", "go|verb", "house|noun", "kerb|noun",
-		"realise|verb", "realize|verb", "sidewalk|noun", "species|noun", "tire|noun", "tyre|noun", "zorbleflux|noun"}
+	want := []string{"anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "draught|noun", "favorite|adjective", "favourite|adjective", "go|verb", "house|noun",
+		"plaintiff|noun", "realise|verb", "realize|verb", "sidewalk|noun", "species|noun", "storey|noun", "story|noun", "tire|noun", "tyre|noun", "zorbleflux|noun"}
 	if !slices.Equal(keys, want) {
 		t.Fatalf("keys %v, want %v", keys, want)
 	}
@@ -74,8 +74,8 @@ func TestWords(t *testing.T) {
 	if c := words["colour|noun"]; c.Attrs["variety"] != "" || len(c.Readings) != 1 || c.Readings[0].Value != "/ˈkʌl.ə(ɹ)/" || c.Attrs["ipaUS"] != "/ˈkʌl.ɚ/" {
 		t.Errorf("colour %+v", c)
 	}
-	// kerb spells one sense of curb, realise is a British spelling beside Oxford's realize: the headwords stay.
-	for _, k := range []string{"curb|noun", "realize|verb"} {
+	// storey spells one sense of story, realise is a British spelling beside Oxford's realize: the headwords stay.
+	for _, k := range []string{"story|noun", "realize|verb"} {
 		if w := words[k]; w.Attrs["variety"] != "" || w.Attrs["spelling"] != "" {
 			t.Errorf("%s keeps its own meanings, no label: %+v", k, w)
 		}
@@ -132,12 +132,15 @@ func TestMeanings(t *testing.T) {
 	check("de go", de["go|verb"], [][]string{{"(to move) gehen, fahren"}, {"(to walk) gehen"}})
 	check("de house (table before German Wiktionary)", de["house|noun"], [][]string{{"das Haus"}})
 	check("de species (German Wiktionary, no table)", de["species|noun"], [][]string{{"die Spezies, die Art"}})
-	check("en kerb (one sense of curb)", en["kerb|noun"], [][]string{{"The edge of a road or sidewalk."}})
-	check("de kerb", de["kerb|noun"], [][]string{{"der Bordstein"}})
-	check("en curb keeps its meanings", en["curb|noun"], [][]string{{"(US) The edge of a road or sidewalk."}, {"(figurative) Something that checks or restrains."}})
+	check("en storey (one sense of story)", en["storey|noun"], [][]string{{"A floor of a building."}})
+	check("de storey", de["storey|noun"], [][]string{{"das Stockwerk"}})
+	check("en story keeps its meanings", en["story|noun"], [][]string{{"A sequence of real or fictional events."}, {"(US) A floor of a building."}})
+	check("en draught (no one headword: its own entry)", en["draught|noun"], [][]string{{"A piece in the game of draughts."}})
+	check("en plaintiff (historical is no dated sense)", en["plaintiff|noun"], [][]string{{"A party bringing a suit in civil law."}})
+	check("de tire (joined: the spelling line, then its own)", de["tire|noun"], [][]string{{"amerikanische Schreibung von tyre"}, {"die Reihe"}})
 	check("en realise", en["realise|verb"], [][]string{{"To become aware of a fact."}})
 	check("en realize keeps its meanings", en["realize|verb"], [][]string{{"To become aware of a fact."}})
-	check("en tire", en["tire|noun"], [][]string{{"US spelling of tyre."}, {"A tier, row, or rank."}})
+	check("en tire", en["tire|noun"], [][]string{{"US spelling of tyre."}, {"A tier, row, or rank."}, {"A child's apron."}})
 	check("en anaesthetise (second British spelling)", en["anaesthetise|verb"], [][]string{{"To make insensible to pain."}})
 	check("de anaesthetise", de["anaesthetise|verb"], [][]string{{"betäuben"}})
 	check("de sidewalk", de["sidewalk|noun"], [][]string{{"der Bürgersteig"}})

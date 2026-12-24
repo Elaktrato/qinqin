@@ -33,6 +33,7 @@ type lemma struct {
 	forms          []formRow
 	de             [][]string // German Wiktionary's meanings (dewiktionary)
 	fromBritish    bool       // a British spelling page that took its senses from the US headword (colour)
+	joined         bool       // an entry of its own that a US spelling page joined (tire: "a tier", and the tyre line)
 }
 
 // enSense is one English definition: its text and tags.
@@ -49,6 +50,7 @@ type altPage struct {
 	forms      []formRow
 	ipa, ipaUS string
 	extra      []enSense
+	kept       bool // the page would be an entry by the keep rule
 }
 
 // wordStats counts the words.
@@ -78,7 +80,7 @@ func newLexicon() *lexicon { return &lexicon{byKey: map[string]*lemma{}} }
 func wpKey(word, pos string) string { return word + "|" + pos }
 
 // datedTags are the sense tags of meanings a learner never needs: they are left out unless the entry has nothing else.
-var datedTags = []string{"obsolete", "archaic", "dated", "rare", "dialectal", "nonstandard", "historical"}
+var datedTags = []string{"obsolete", "archaic", "dated", "rare", "dialectal", "nonstandard"}
 
 func dated(tags []string) bool {
 	return slices.ContainsFunc(tags, func(t string) bool { return slices.Contains(datedTags, t) })
@@ -150,6 +152,10 @@ func spellingSense(s kSense) (sp spelling, ok bool) {
 	}
 	if len(s.AltOf) > 0 && s.AltOf[0].Word != "" {
 		sp.target = packkit.CleanText(s.AltOf[0].Word)
+	}
+	// "draft in some of its senses" (draught): no one headword, so the page is an entry of its own.
+	if strings.Contains(sp.target, " in ") || strings.Contains(sp.target, " (") {
+		return spelling{}, false
 	}
 	return sp, sp.target != ""
 }
@@ -242,6 +248,24 @@ func pickIPA(sounds []kSound) (rp, us string) {
 	return rp, us
 }
 
+// addExtra keeps the meanings of a spelling page that makes no entry of its own (its headword missing, or the
+// word already an entry): beside the entry's, else as an entry when the keep rule takes the page.
+func (lx *lexicon) addExtra(a altPage) {
+	if len(a.extra) == 0 {
+		return
+	}
+	if l, ok := lx.byKey[wpKey(a.word, a.pos)]; ok {
+		l.senses = append(l.senses, a.extra...)
+		return
+	}
+	if !a.kept {
+		return
+	}
+	l := &lemma{word: a.word, pos: a.pos, ipa: a.ipa, ipaUS: a.ipaUS, forms: a.forms, senses: a.extra}
+	lx.byKey[wpKey(a.word, a.pos)] = l
+	lx.lemmas = append(lx.lemmas, l)
+}
+
 // wholeIPA reports whether a transcription is a whole word in IPA: not a fragment (/ˈd͡ʒʊ-/, /ə-/) nor a dictionary
 // respelling (/di-ˈbär-mənt/), whose letters with diacritics IPA does not use.
 func wholeIPA(ipa string) bool {
@@ -254,7 +278,7 @@ func (lx *lexicon) add(e kEntry, keep func(word string, e kEntry) bool) {
 	pos := packkit.PosName(e.Pos)
 	if sp, extra, ok := spellingTarget(e); ok {
 		rp, us := pickIPA(e.Sounds)
-		lx.alts = append(lx.alts, altPage{word: e.Word, pos: pos, spelling: sp, forms: tableForms(e), ipa: rp, ipaUS: us, extra: extra})
+		lx.alts = append(lx.alts, altPage{word: e.Word, pos: pos, spelling: sp, forms: tableForms(e), ipa: rp, ipaUS: us, extra: extra, kept: keep(e.Word, e)})
 		lx.st.altPages++
 		return
 	}
@@ -350,10 +374,12 @@ func (lx *lexicon) finish() {
 				if !slices.Contains(lx.st.britishMissed, a.word) {
 					lx.st.britishMissed = append(lx.st.britishMissed, a.word)
 				}
+				lx.addExtra(a)
 				continue
 			}
 			if _, ok := lx.byKey[wpKey(a.word, a.pos)]; ok {
 				lx.st.spellingKept++
+				lx.addExtra(a)
 				continue
 			}
 			o := ownOf(target)
@@ -366,7 +392,7 @@ func (lx *lexicon) finish() {
 			lx.byKey[wpKey(a.word, a.pos)] = l
 			lx.lemmas = append(lx.lemmas, l)
 			lx.st.britishSpellings++
-			// A spelling of one sense (kerb for the curb of a road) or a British spelling too (realize, Oxford's)
+			// A spelling of one sense (storey, the floor of a building, for story) or a British spelling too (realize, Oxford's)
 			// leaves the headword as it is; otherwise its meanings are now the British entry's.
 			if a.sense != "" || a.shared {
 				continue
@@ -381,14 +407,15 @@ func (lx *lexicon) finish() {
 			if !slices.Contains(lx.st.usMissed, a.word) {
 				lx.st.usMissed = append(lx.st.usMissed, a.word)
 			}
+			lx.addExtra(a)
 			continue
 		}
 		line := enSense{gloss: "US spelling of " + a.target + "."}
 		if l, ok := lx.byKey[wpKey(a.word, a.pos)]; ok {
 			// tire: the page of another etymology ("a tier") is the entry; the spelling line goes first.
 			if l.spelling == "" {
-				l.senses = append([]enSense{line}, l.senses...)
-				l.spelling = a.target
+				l.senses = append(append([]enSense{line}, l.senses...), a.extra...)
+				l.spelling, l.joined = a.target, true
 				lx.st.spellingJoined++
 			}
 			continue
@@ -401,7 +428,7 @@ func (lx *lexicon) finish() {
 	}
 	kept := lx.lemmas[:0]
 	for _, l := range lx.lemmas {
-		if l.spelling == "" {
+		if l.spelling == "" || l.joined {
 			live := slices.DeleteFunc(slices.Clone(l.senses), func(s enSense) bool { return dated(s.tags) })
 			if len(live) == 0 {
 				// Only dated meanings (went, the noun "a path"): no entry.
@@ -422,8 +449,8 @@ func (lx *lexicon) finish() {
 	kept = lx.lemmas[:0]
 	for _, l := range lx.lemmas {
 		if l.spelling != "" && lx.byKey[wpKey(l.spelling, l.pos)] == nil {
-			if l.variety == "" {
-				l.spelling = "" // tire's "a tier" stays
+			if l.joined {
+				l.spelling, l.joined = "", false // tire's "a tier" stays
 				l.senses = l.senses[1:]
 			} else {
 				delete(lx.byKey, wpKey(l.word, l.pos))

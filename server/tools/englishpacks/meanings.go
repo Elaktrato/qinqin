@@ -85,8 +85,9 @@ func translatedMeanings(lx *lexicon, lang string, st *meaningStats) []glossLine 
 	}
 	var out []glossLine
 	for _, l := range lx.lemmas {
-		if l.spelling != "" {
-			out = append(out, glossLine{Word: l.word, Key: l.key, Senses: [][]string{{strings.Replace(spellingLine[lang], "%s", l.spelling, 1)}}})
+		line := []string{strings.Replace(spellingLine[lang], "%s", l.spelling, 1)}
+		if l.spelling != "" && !l.joined {
+			out = append(out, glossLine{Word: l.word, Key: l.key, Senses: [][]string{line}})
 			st.spellings++
 			st.senses++
 			continue
@@ -100,6 +101,9 @@ func translatedMeanings(lx *lexicon, lang string, st *meaningStats) []glossLine 
 		case lang == "de" && len(l.de) > 0:
 			senses = l.de
 			st.fromDewikt++
+		}
+		if l.joined {
+			senses = append([][]string{line}, senses...) // tire: the tyre line, then "a tier"'s own
 		}
 		if len(senses) > maxSenses {
 			st.cut += len(senses) - maxSenses
@@ -179,7 +183,7 @@ func dropEkavian(words []string) []string {
 
 // shortHint is a table's English sense, cut at a word boundary to maxHintRunes, without brackets of its own.
 func shortHint(h string) string {
-	h = strings.NewReplacer("(", "", ")", "").Replace(h)
+	h = strings.NewReplacer("(", "", ")", "", "''", "").Replace(h)
 	h = strings.TrimSpace(h)
 	if utf8.RuneCountInString(h) <= maxHintRunes {
 		return h
@@ -303,7 +307,7 @@ func (lx *lexicon) readGerman(e kEntry) {
 		return
 	}
 	l := lx.byKey[wpKey(e.Word, packkit.PosName(e.Pos))]
-	if l == nil || l.spelling != "" {
+	if l == nil || l.spelling != "" && !l.joined {
 		lx.st.deUnmatched++
 		return
 	}
