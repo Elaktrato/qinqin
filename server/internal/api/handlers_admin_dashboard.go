@@ -119,15 +119,17 @@ func (s *adminAPI) handleAdminDashboard(w http.ResponseWriter, r *http.Request) 
 		out.Storage = ds
 	}
 
-	// The Health section's quick checks: their counts only.
-	s.health.run.Lock()
-	hr := doctor.Run(ctx, doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
-		Now: s.now, Mode: doctor.Quick, Request: s.requestView(r)})
-	s.health.run.Unlock()
-	if ctx.Err() != nil {
-		return
+	// The Health section's quick checks: their counts only, those of a run of
+	// the last few minutes when there is one (dashboardHealthFresh).
+	if sum, ok := s.recentCounts(*s.requestView(r), s.now()); ok {
+		out.Health = sum
+	} else {
+		hr := s.quickHealth(r, s.test.healthDial)
+		if ctx.Err() != nil {
+			return
+		}
+		out.Health = hr.Summary
 	}
-	out.Health = hr.Summary
 
 	out.SinceStart = dashboardSinceStart{
 		StartedAt:         overviewStamp(metrics.StartedAt()),

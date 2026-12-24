@@ -166,13 +166,16 @@ func TestGlossIndexQueue(t *testing.T) {
 
 // The index only narrows: the hits are exactly the entries with a gloss
 // holding the text (ASCII case folded, as SQLite's LIKE), for texts with
-// LIKE wildcards, JSON escapes and non-ASCII letters, long and short.
+// LIKE wildcards, JSON escapes and non-ASCII letters, long and short,
+// before and after the queue is indexed (a short text of caseless letters
+// finds its senses through the index's terms).
 func TestGlossSearchMatchesSubstrings(t *testing.T) {
 	st := newStore(t)
 	d := addDictionary(t, st, "d")
 	glosses := [][]string{
 		{"water", "Watercolour"}, {"50% off", "a_c"}, {`say "hi"`, `back\slash`}, {"R&D", "<tag>"},
 		{"Éclair", "éclair"}, {"abc", "xyz"}, {"to be", "be on"}, {"日本語"}, {"ab", "c"},
+		{"see 好人[hao3 ren2]"}, {"사람", "the 好"}, {"のア"}, {"日"},
 	}
 	type sense struct {
 		id      int64
@@ -190,22 +193,29 @@ func TestGlossSearchMatchesSubstrings(t *testing.T) {
 			return r
 		}, s)
 	}
-	for _, text := range []string{
+	texts := []string{
 		"water", "WATERC", "% o", "50%", "a_c", "_", "%%%", `"hi"`, `k\s`, `\`, "r&d", "<ta", "Écl", "écl", "ÉCL",
 		"abc", "ab", "b", "o b", "e o", "日本", "日本語", "b\",\"c", "zzqx",
-	} {
-		var want []int64
-		for _, s := range all {
-			for _, g := range s.glosses {
-				if strings.Contains(fold(g), fold(text)) {
-					want = append(want, s.id)
-					break
+		"日", "本", "語", "本語", "好", "好人", "人", "사", "람", "사람", "の", "ア", "のア", "猫", "é", "É",
+	}
+	for _, indexed := range []bool{false, true} {
+		if indexed {
+			checkGlossIndex(t, st)
+		}
+		for _, text := range texts {
+			var want []int64
+			for _, s := range all {
+				for _, g := range s.glosses {
+					if strings.Contains(fold(g), fold(text)) {
+						want = append(want, s.id)
+						break
+					}
 				}
 			}
-		}
-		slices.Sort(want)
-		if got := glossIDs(t, st, text); !slices.Equal(got, want) {
-			t.Errorf("%q = %v, want %v", text, got, want)
+			slices.Sort(want)
+			if got := glossIDs(t, st, text); !slices.Equal(got, want) {
+				t.Errorf("indexed=%v %q = %v, want %v", indexed, text, got, want)
+			}
 		}
 	}
 }

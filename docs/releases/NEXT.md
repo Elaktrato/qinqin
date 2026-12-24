@@ -371,6 +371,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Faster on a server with every study language installed. A dictionary search of one or two characters (好, 中国,
+  猫, 사람) answers in a few milliseconds instead of 0.5 to 2.5 seconds, and a one-letter search such as `a` in
+  about 0.15 s instead of 2 s. The list of practice exams loads in milliseconds instead of a third of a second at
+  every visit, the admin Health page runs its checks in about 13 s instead of 20 s on a 2 GB database, and the admin
+  dashboard shows the health counts of a check of the last five minutes instead of running every check again (it
+  took 18 to 38 s).
 - Searching by a meaning ranks a word whose meaning holds what you typed as a whole word before one that only holds
   the letters inside a longer word: `eat` in a Korean workspace finds 먹다 (eat), then 외식하다 (eat out), then 가열하다 (heat);
   the device, which finds no meaning inside a longer word, ranks the rest the same way. The Korean advanced levels are
