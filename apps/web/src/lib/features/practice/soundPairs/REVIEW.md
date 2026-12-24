@@ -14,7 +14,7 @@ them as intended, with no homograph read another way; at least three sets a cont
   Added sets to ㄷ, ㄱ, ㅈ, ㅅ, ㅓ·ㅗ, ㅡ·ㅜ, and three contrasts: ㅗ·ㅜ, final ㄴ·ㅇ·ㅁ and final ㄱ·ㄷ·ㅂ (never
   two of the finals that sound alike, ㄷ ㅅ ㅈ ㅊ ㅌ ㅎ or ㅂ ㅍ, in one set). ㅐ·ㅔ left out: merged in Seoul speech.
 - **Japanese:** sets added to 促音 and 拗音; new contrasts 清音·濁音 and 撥音. え+い spellings (せんせい) avoided:
-  spoken as a long え. ここ·高校 kept although both vowels differ in length.
+  spoken as a long え. ここ·高校 dropped (both vowels differ in length).
 - **German:** Gicht·Gischt (rare) and Leite·Leiter (Leite is no standard noun) dropped; ach-Laut sets and -e·-er sets
   added; new contrast e·ö. Ich- and ach-Laut are allophones: no contrast.
 - **Russian:** the hard/soft contrast renamed (it covers т, н, л, с, д, р …); кон·конь (rare) and мат·мать (мат also

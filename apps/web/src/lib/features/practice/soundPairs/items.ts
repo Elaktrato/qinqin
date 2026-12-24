@@ -18,7 +18,7 @@ export const HEAR_MODE = 'hear';
 export interface SoundPairItemData {
 	/** The contrast's name (the item's label). */
 	name: string;
-	/** The workspace language (its region picks the voice: es-419 speaks with a Latin American voice). */
+	/** The workspace language (passed to the voice as it is). */
 	language: string;
 	/** The word played. */
 	target: SoundWord;

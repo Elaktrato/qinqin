@@ -66,7 +66,7 @@ answer and counts nowhere.
 `registry` in `drills.json` lists the drills a **server counts as activity** and a client offers as an activity
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
-`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
+`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `sound-pairs` (contract 300, "Sound pairs" below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
 `case-endings` (Russian, #722, "Grammar drills" below), `plurals` and `verb-forms` (Portuguese, #746, and Spanish,
 #207, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
@@ -217,7 +217,7 @@ names another region (`es-419`); a bare `es` takes it. A file with a problem is 
 
 The items are the file's contrasts, every one a candidate from the start (the learner's cards are not read). A
 question takes the contrast's set at its answers so far modulo its sets; the word played and the order of the choices
-are fixed by the item and that count. The word is played with no text through the usual voices, in the workspace language (its region picks the device voice) (no recordings: the
+are fixed by the item and that count. The word is played with no text through the usual voices, in the workspace language, as it is (no recordings: the
 words are not entries), and the set's words are the choices; then every word of the set can be played side by side.
 Right is grade 3, wrong 1, mode `hear`, with `asked` (the word played) and `given` (the word picked), both as spoken.
 
