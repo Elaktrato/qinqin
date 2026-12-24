@@ -50,6 +50,9 @@ type ListWord struct {
 	Reading string `json:"reading"`
 	Taiwan  string `json:"taiwan"`
 	EntryID int64  `json:"entryId"`
+	// Pin is the reading the course names for its listed word ("form|reading"), which its card is pinned to (only
+	// that reading's meanings, and for a German noun that article line's article and plural); absent otherwise.
+	Pin string `json:"pin,omitempty"`
 }
 
 // LevelInput is the installed level pack: its levels in order, each with its member words in the pack's order.

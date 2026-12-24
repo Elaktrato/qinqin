@@ -1,0 +1,13 @@
+{
+  "id": "enwiktionary-de-en",
+  "name": "Wiktionary German–English",
+  "version": "2026-12-24",
+  "type": "dictionary",
+  "language": "de",
+  "glossLanguage": "en",
+  "rudeLabels": true,
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), extracted by wiktextract via kaikki.org (https://kaikki.org/dictionary/German/)",
+  "notice": "The English meanings of German words from [English Wiktionary](https://en.wiktionary.org), with the article and plural of nouns and the IPA pronunciation, from the [kaikki.org](https://kaikki.org/dictionary/German/) extract of 2026-12-24, shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Irregular forms (ging, Häuser) have short entries that point to the dictionary form, from Wiktionary's form-of pages. The selection was made automatically and may contain errors.",
+  "format": "json"
+}

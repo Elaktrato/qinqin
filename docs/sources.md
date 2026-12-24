@@ -600,7 +600,7 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json`, `starter-ko.json` and `starter-lt.json`
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json`, `starter-ko.json`, `starter-lt.json` and `starter-de.json`
 (embedded in the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
 images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
@@ -626,18 +626,24 @@ dictionary has no accent marks for), and carries an English and a German gloss; 
 list's pictures, with the metro, the tram, the exercise book, pink, the handbag and the husband left out (not everyday in
 Lithuania or without an everyday word in the dictionary; the husband because vyras is already the man) and the tree, the moon, the sea and to eat added. The card
 shows the meaning of `enwiktionary-lt-en` or `lt-en-ai`, `dewiktionary-lt-de` or `lt-de-ai`; berniukas (boy) has no
-English meaning yet and nulis, sūris, dviratis and lietus no German one. The **project wrote them**: the choice and order of words, the
+English meaning yet and nulis, sūris, dviratis and lietus no German one. The German list names each word by its written
+form, which is the key of every German dictionary (`Katze`, `essen`; the noun Essen and the verb essen stay apart), with
+an English and a Croatian review gloss (`glossHr`), because German is learnt here with English meanings
+(`enwiktionary-de-en`) or Croatian ones (`dewiktionary-hr`, `de-hr-ai`); its 158 words reuse the other lists' pictures
+for the same meanings, and every word has a meaning in both languages. A noun's card shows the first article of its
+dictionary's article line (der Hund; der/das Tee gives der). The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY-SA 4.0** (credit "qinqin contributors, CC BY-SA 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209) and 148 (Lithuanian, #206) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209), 148 (Lithuanian, #206) and 158 (German) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator (for Malay and Lithuanian one teacher agent) read every word, its dictionary entry
 and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Malay a teacher agent of Malaysian Malay, for Korean the homograph each key names and both glosses, and two German
 reviewer agents the German glosses; for Lithuanian one teacher agent of Standard Lithuanian read words, accents,
 pictures and both glosses in two rounds; for Korean the first two rounds were played by the agent that built the set and
-the third by two independent agents, a Korean and a German teacher, without an adjudicator) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
+the third by two independent agents, a Korean and a German teacher, without an adjudicator; for German two teacher
+agents, one for English-speaking and one for Croatian-speaking learners, and an adjudicator) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so. The Spanish list was chosen by one agent
 acting as a native-speaker teacher of the Spanish of Spain, then reviewed the same way (two teacher agents, one of them
 German-speaking, and an adjudicator); its `attribution` says so.
@@ -1096,13 +1102,13 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
 
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
-| **Wiktionary German–Croatian** (`dewiktionary-hr`) | German words with the Croatian translations German Wiktionary lists, the article and plural of nouns, IPA, short Croatian entries for irregular forms (ging, gegangen, Häuser, besser), and the inflection tables (declension, conjugation, comparison) of German Wiktionary | CC BY-SA 4.0 (German Wiktionary contributors) | https://kaikki.org/dewiktionary/Deutsch/ (wiktextract extract of https://de.wiktionary.org) |
-| **Wiktionary German–English** (`enwiktionary-de-en`) | German words with their English meanings from English Wiktionary (qualifiers such as "(colloquial)" or "(vulgar)" kept in front, rude meanings never first), the article and plural of nouns, IPA, and English entries for irregular forms (ging, wurde, Häuser) the rule table does not lead back to; the first meaning of 33 frequent words (ja "yes", bitte "please") moved to the front by `server/tools/germanpacks/english-first.tsv`, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (English Wiktionary contributors; Wiktionary's text is also under the GFDL, qinqin uses CC BY-SA 4.0 as for `enwiktionary-pt-en`) | https://kaikki.org/dictionary/German/ (wiktextract extract of https://en.wiktionary.org, `kaikki.org-dictionary-German.jsonl.gz`) |
+| **Wiktionary German–Croatian** (`dewiktionary-hr`) | German words with the Croatian translations German Wiktionary lists, the article and plural of nouns, IPA, short Croatian entries for irregular forms (ging, gegangen, Häuser, besser), and the inflection tables (declension, conjugation, comparison) of German Wiktionary; for A1–B1 words qinqin's corrections (`server/tools/germanpacks/croatian-fixes.tsv`: the everyday meaning first or added, standard Croatian spelling), reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (German Wiktionary contributors) | https://kaikki.org/dewiktionary/Deutsch/ (wiktextract extract of https://de.wiktionary.org) |
+| **Wiktionary German–English** (`enwiktionary-de-en`) | German words with their English meanings from English Wiktionary (qualifiers such as "(colloquial)" or "(vulgar)" kept in front, rude meanings never first), the article and plural of nouns, IPA, and English entries for irregular forms (ging, wurde, Häuser) the rule table does not lead back to; the first meaning of 150 frequent words (ja "yes", bitte "please", Messer "knife", weiß "white") moved to the front by `server/tools/germanpacks/english-first.tsv`, reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 (English Wiktionary contributors; Wiktionary's text is also under the GFDL, qinqin uses CC BY-SA 4.0 as for `enwiktionary-pt-en`) | https://kaikki.org/dictionary/German/ (wiktextract extract of https://en.wiktionary.org, `kaikki.org-dictionary-German.jsonl.gz`) |
 | **German word frequency (subtitles)** (`de-frequency`) | Frequency ranks of German dictionary forms: each listed form's count added to every word it is a form of | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/de/de_full.txt`; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba German sentences with Croatian translations** (`de-sentences-tatoeba-hr`) | German sentences that have a Croatian translation on Tatoeba, filed under dictionary forms (at most five per word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `hrv`, `deu-hrv_links`) |
 | **Tatoeba German sentences with English translations** (`de-sentences-tatoeba-en`) | German sentences that have an English translation on Tatoeba, filed the same way; comes with English meanings (`glossLanguage: en`), as the Croatian pack comes with Croatian ones | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `eng`, `deu-eng_links`) |
 | **German levels, estimated** (`de-levels`, bundled) | Estimated A1–B2 word levels for German, labelled "not the official Goethe-Institut levels": 5,017 dictionary words placed by hand in four levels, each level in `de-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `de-frequency`; the placements qinqin's own, CC BY-SA 4.0, compatible) | the placements `server/tools/germanpacks/levels-placements.tsv`, `de-frequency` |
-| **AI German–Croatian meanings** (`de-hr-ai`) | Croatian meanings for frequent German words that Wiktionary gives no Croatian translation for, written by an AI model (Claude, Anthropic) from Wiktionary's German definitions; not checked one by one. The words' article, IPA and inflection tables come from German Wiktionary, as in `dewiktionary-hr` | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
+| **AI German–Croatian meanings** (`de-hr-ai`) | Croatian meanings for frequent German words that Wiktionary gives no Croatian translation for, written by an AI model (Claude, Anthropic) from Wiktionary's German definitions; not checked one by one (the first meaning of A1–B1 words corrected by `croatian-fixes.tsv`, as in `dewiktionary-hr`). The words' article, IPA and inflection tables come from German Wiktionary, as in `dewiktionary-hr` | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
 
 - **Wiktionary.** The German edition's extract of German entries (JSONL), as kaikki.org publishes it; the workflow
   finds the file on the page `https://kaikki.org/dewiktionary/Deutsch/` and records its URL, size and SHA-256 in its
@@ -1707,7 +1713,7 @@ pinned.
 | **Basic Korean Dictionary, English** (`krdict-en`) | ko→en (`-`) | krdict's English equivalent of every sense, split into short meanings (later senses that are only a romanization, "no equivalent expression" senses and repeats left out; the translated definitions wait for a long-definition field in `glosses-json`) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
 | **Basic Korean Dictionary, Spanish** (`krdict-es`) | ko→es (`es`) | krdict's Spanish equivalents (owner answer Q4) | CC BY-SA 2.0 KR (NIKL) | krdict | K2 |
 | **AI Korean–German meanings** (`ko-de-ai`) | ko→de (`de`) | German meanings of the ≈ 11,100 beginner and intermediate words (the `ko-levels` words of those levels, by key), sense by sense in `krdict-en`'s order, written by an AI model from krdict's English and Spanish equivalents and its English and Korean definitions, labelled AI, every word reviewed by AI agents acting as teachers of Korean for German speakers, beginner words first (owner answer Q2; `server/tools/koreanpacks/REVIEW-ko-de-ai.md`), no person yet | CC BY-SA 2.0 KR (made from krdict's text, so under its licence) | the AI's answers, `server/tools/koreanpacks/ai-glosses-de.jsonl.gz`, from the batches of `koreanpacks ai-input`; built by `koreanpacks aipack` | after K2 |
-| **Korean levels** (`ko-levels`) | language-only (`-`) | krdict's learner levels in a scheme named "Korean levels (Basic Korean Dictionary, not TOPIK)": Beginner, Intermediate, and Advanced split into its 2,000 words most frequent in subtitles (the frequency pack below) and the rest | CC BY-SA 2.0 KR (NIKL) | krdict | K5b |
+| **Korean levels** (`ko-levels`) | language-only (`-`) | krdict's learner levels in a scheme named "Korean levels (Basic Korean Dictionary, not TOPIK)": Beginner, Intermediate, and Advanced split into Advanced 1, its 2,000 words most frequent in subtitles (the frequency pack below), and Advanced 2, the rest | CC BY-SA 2.0 KR (NIKL) | krdict | K5b |
 | **Korean words from Wiktionary** (`ko-words-wiktionary`) | language-only (`-`) | Words krdict lacks, with part of speech, pronunciation and Hanja | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org, English Wiktionary (`kaikki.org/dictionary/Korean/`) | K4 |
 | **Wiktionary, English meanings** (`enwiktionary-ko-en`) | ko→en (`-`) | The English meanings of `ko-words-wiktionary` | CC BY-SA 4.0 (Wiktionary contributors) | same | K4 |
 | **Korean word frequency (subtitles)** (`ko-frequency`) | language-only (`-`) | Frequency ranks of dictionary words, the space-separated words of the list summed onto their lemmas and particles (pinned in `frequency-pin.json`) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ko/ko_full.txt` | K5a |
@@ -3024,8 +3030,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,657 (zh 1,935, ja 1,230, ru 88, pt 100, ms 111, ko 105, lt 88) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,583 (zh 514, ja 1,801, ru 62, pt 51, ms 47, ko 48, lt 60) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,866 (zh 1,935, ja 1,230, ru 88, pt 100, ms 111, es 103, ko 105, lt 88, de 106) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,683 (zh 514, ja 1,801, ru 62, pt 51, ms 47, es 48, ko 48, lt 60, de 52) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -3059,6 +3065,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   likewise: the 153 Starter words by their `ko-words` key (`krdict:18779`), 105 OpenMoji and 48 Mulberry rows.
   **Lithuanian** (#206) likewise: the 148 Starter words by their `lt-words` (or `lt-words-ai`) key (`katė|noun`), 88 OpenMoji and 60
   Mulberry rows.
+  **German** likewise: the 158 Starter words by their written form (`Katze`, the key of every German dictionary), 106
+  OpenMoji and 52 Mulberry rows.
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are

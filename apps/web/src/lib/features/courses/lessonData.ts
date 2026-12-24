@@ -22,6 +22,7 @@ import { historyKnownIndex } from '#lib/studycore/knownHistory.ts';
 import type { StudyClock } from '#lib/studycore/studyClock.ts';
 import type { StudyHistory } from '#lib/studycore/types.ts';
 import type { CourseLesson, CourseUnit } from '#lib/api/courses.ts';
+import { fitsReading } from '#lib/entry/senseDisplay.ts';
 import { grammarIn, shortGloss, type WordInfo } from './flow';
 import type { GapItem } from './tests';
 
@@ -79,8 +80,9 @@ export async function loadWordInfo(
 ): Promise<Map<string, WordInfo>> {
 	const unique = [...new Map(words.map((w) => [w.key, w])).values()];
 	const glosses = new Map<number, string | null>();
+	const pinned = new Map<string, string | null>();
 	const missing: number[] = [];
-	for (const id of new Set(unique.filter((w) => w.meaning === undefined).map((w) => w.entryId))) {
+	for (const id of new Set(unique.filter((w) => w.meaning === undefined && !w.pin).map((w) => w.entryId))) {
 		if (held?.has(id)) glosses.set(id, held.get(id) ?? null);
 		else missing.push(id);
 	}
@@ -95,6 +97,18 @@ export async function loadWordInfo(
 			else if (report) report.failed = true;
 		}
 	});
+	// A word pinned to a reading (Gehalt: das Gehalt, die Gehälter) glosses with that reading's first meaning.
+	await each(
+		unique.filter((w) => w.meaning === undefined && w.pin),
+		async (w) => {
+			try {
+				pinned.set(w.key, pinnedGloss(await fetchEntry(w.entryId), w.pin ?? '', order));
+			} catch (err) {
+				pinned.set(w.key, null);
+				if (!gone(err) && report) report.failed = true;
+			}
+		}
+	);
 	return new Map(
 		unique.map((w) => [
 			w.key,
@@ -106,9 +120,28 @@ export async function loadWordInfo(
 				bopomofo: w.bopomofo,
 				entryId: w.entryId,
 				gloss:
-					w.meaning === undefined ? (glosses.get(w.entryId) ?? null) : (w.meaning[language] ?? w.meaning.en)
+					w.meaning !== undefined
+						? (w.meaning[language] ?? w.meaning.en)
+						: w.pin
+							? (pinned.get(w.key) ?? null)
+							: (glosses.get(w.entryId) ?? null)
 			}
 		])
+	);
+}
+
+/** pinnedGloss: the short gloss of an entry's senses of the pinned reading (all of them when none is of it). */
+export function pinnedGloss(
+	entry: Pick<Entry, 'senseGroups' | 'senses'>,
+	pin: string,
+	order: readonly number[] = []
+): string | null {
+	const groups = entry.senseGroups ?? [];
+	const fit = groups.filter((g) => g.glosses.length > 0 && fitsReading(g, pin));
+	if (fit.length === 0) return shortGloss(entry.senses ?? [], order);
+	return shortGloss(
+		fit.map((g) => ({ gloss: g.glosses[0], dictionaryId: g.dictionaryId })),
+		order
 	);
 }
 

@@ -199,7 +199,7 @@ const (
 
 // aiLines builds the AI pack's dictionary lines from the gaps and the AI's
 // answers, in gap order, then the form lines.
-func aiLines(gaps []gap, answers io.Reader) ([]dictLine, aiStats, error) {
+func aiLines(gaps []gap, answers io.Reader, fixes fixSet) ([]dictLine, aiStats, error) {
 	var st aiStats
 	byWord := map[string][][]string{}
 	meaningOf := map[string][]int{}
@@ -277,8 +277,9 @@ func aiLines(gaps []gap, answers io.Reader) ([]dictLine, aiStats, error) {
 				line.Attrs = g.tables
 			}
 			lines = append(lines, line)
-			st.senses++
 		}
+		lines = append(lines[:start], fixes.apply(g.word, lines[start:])...)
+		st.senses += len(lines) - start
 		forms = append(forms, formLines(g.word, g.forms, lines[start:])...)
 	}
 	st.formLines = len(forms)

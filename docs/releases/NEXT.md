@@ -14,6 +14,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Starter words for German.** A German workspace gets the Starter set: 158 everyday words with pictures (die
+  Katze, das Brot, der Bahnhof, schlafen...), each shown first with its picture and, for a noun, its article, then with
+  the picture as a hint, then as a normal card. It works with English or Croatian meanings. Chosen for qinqin and
+  reviewed by agents acting as teachers of German for English and Croatian speakers, not yet by a person.
 - **qinqin's code is now under the GNU AGPL v3.0 or later** instead of MIT. Running qinqin for yourself or
   others is unchanged; whoever passes on qinqin or runs a changed copy as a service for others must share its source
   under the same licence. Releases up to v0.14.0 keep MIT. The content the project writes (courses, grammar
@@ -361,11 +365,20 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Searching by a meaning ranks a word whose meaning holds what you typed as a whole word before one that only holds
+  the letters inside a longer word: `eat` in a Korean workspace finds 먹다 (eat), then 외식하다 (eat out), then 가열하다 (heat);
+  the device, which finds no meaning inside a longer word, ranks the rest the same way. The Korean advanced levels are
+  now called Advanced 1 (the 2,000 most frequent) and Advanced 2, short enough for the level chip.
 - German nouns whose meanings differ in gender or plural show each meaning with its own article and plural: *das
   Gehalt, die Gehälter* is the salary and *der Gehalt, die Gehalte* the content, *die Bank, die Banken* the bank and
   *die Bänke* the bench, *der See* the lake and *die See* the sea. Before, every meaning took the first entry's
   (Gehalt the salary showed as masculine with the plural Gehalte). This affects 541 words in the English dictionary
   and 198 in the Croatian ones; needs the new `dewiktionary-hr`, `de-hr-ai` and `enwiktionary-de-en` data.
+- Common German words (A1 to B1) show their everyday meaning first: *Messer* "knife" (not "measurer"), *weiß*
+  "white" (not "I know"), *Uhr* "clock"; in Croatian *Fuß* stopalo before noga and *Glas* čaša before staklo, and
+  standard Croatian where a meaning was Serbian or misspelt (*Kino* kino, not bioskop). 118 English and 255 Croatian
+  corrections, reviewed by agents acting as teachers, not yet by a person; needs the new `dewiktionary-hr`, `de-hr-ai`
+  and `enwiktionary-de-en` data.
 - Setup removes the workspaces of the languages you did not pick also when the app had opened in one before Setup
   (a server with Chinese and Japanese installed kept an empty Japanese workspace beside the Spanish one picked).
 - A Starter card's word shows its grammar mark beside it, as the normal card does, in the languages whose cards mark
@@ -418,3 +431,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   readers (Chinese and Japanese); level badges keep a long note in parentheses ("OpenRussian levels (not official ТРКИ
   levels)"); Setup lists the server's languages by name and opens another device on the language picked; and the
   skip link no longer leaves a grey smudge in the top-left corner.
+- A German noun whose meanings differ in gender shows them apart: the reader popup names each meaning's article and
+  plural (*der Gehalt, die Gehalte* · *das Gehalt, die Gehälter*), a card accepts either article and is not coloured
+  by one, and a course word that names its article line (Gehalt the salary) gets a card with only that line, its
+  meanings and its article. Before, the first entry's article stood for all of them.

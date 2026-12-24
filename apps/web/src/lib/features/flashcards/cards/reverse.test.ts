@@ -138,6 +138,27 @@ describe('acceptedReverseAnswers', () => {
 	});
 });
 
+describe('acceptedReverseAnswers of a German noun whose meanings differ in gender (Gehalt)', () => {
+	const gehalt = {
+		written: 'Gehalt',
+		forms: [],
+		variants: [],
+		language: 'de',
+		readings: [
+			{ type: 'article', value: 'der Gehalt, die Gehalte' },
+			{ type: 'article', value: 'das Gehalt, die Gehälter' }
+		]
+	} as unknown as Entry;
+	it("accepts each line's article, or only the pinned line's", () => {
+		const right = (accepted: Set<string>, typed: string) => suggestReverseGrade({ typed, accepted }) === 3;
+		const both = acceptedReverseAnswers(gehalt);
+		expect(right(both, 'der Gehalt') && right(both, 'das Gehalt')).toBe(true);
+		const salary = acceptedReverseAnswers(gehalt, 'das Gehalt, die Gehälter');
+		expect(right(salary, 'das Gehalt')).toBe(true);
+		expect(right(salary, 'der Gehalt')).toBe(false);
+	});
+});
+
 describe('suggestReverseGrade', () => {
 	const accepted = new Set(['喜欢']);
 	it('is null for nothing typed', () => {
