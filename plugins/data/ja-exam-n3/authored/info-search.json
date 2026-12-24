@@ -350,5 +350,357 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n3-info-search-0009",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "つばさ市民センター　秋の教室　参加者募集\n\n【教室の案内】（10月から始まります）\n| 教室 | 曜日・時間 | 回数 | 参加費 | 定員 |\n| パン作り | 土曜 10:00〜12:00 | 4回 | 4,000円（材料費を含む） | 12人 |\n| はじめてのヨガ | 水曜 19:00〜20:00 | 8回 | 3,200円 | 20人 |\n| 写真教室 | 日曜 13:00〜15:00 | 4回 | 2,000円 | 15人 |\n| 親子工作 | 土曜 14:00〜15:30 | 2回 | 1組 1,500円 | 10組 |\n\n・参加できるのは、市内に住んでいるか、市内で働いている方です。\n・親子工作は、小学生とその親の2人1組で申し込んでください。\n・写真教室には、カメラかスマートフォンを持ってきてください。\n・申し込み：9月1日〜9月15日に、センターの受付か電話で申し込んでください。定員より多い場合は、くじで決めます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0009-1",
+				"stem": "隣の市に住む田中さんは、つばさ市内の会社で働いていて、平日は18時に仕事が終わる。週末は家族と過ごしたいので、平日の夜の教室に参加したい。田中さんが選べる教室と参加費はどれか。",
+				"choices": [
+					"写真教室で、2,000円",
+					"パン作りで、4,000円",
+					"市内に住んでいないので、どの教室にも参加できない。",
+					"はじめてのヨガで、3,200円"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "People who work in the city may join even if they live elsewhere, and the only weekday evening class is yoga on Wednesday at 19:00, costing 3,200 yen. Bread-making is on Saturday morning and photography on Sunday afternoon, both at the weekend. Tanaka works in the city, so he can take part.",
+					"ja": "市内で働いている人も参加できるので、田中さんも申し込める。平日の夜にあるのは、水曜19時からのはじめてのヨガだけで、参加費は3,200円である。パン作りは土曜、写真教室は日曜で、週末の教室である。"
+				}
+			},
+			{
+				"id": "n3-info-search-0009-2",
+				"stem": "市内に住む山田さんは、小学3年生の娘と一緒に教室に参加したい。土曜日の午後なら時間がある。山田さんはどうすればよいか。",
+				"choices": [
+					"9月15日までに、娘と2人でパン作りに申し込む。",
+					"9月15日までに親子工作に2人1組で申し込み、1,500円払う。",
+					"親子工作に申し込み、2人分の3,000円払う。",
+					"10月になってから、センターの受付で申し込む。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The parent-and-child craft class is on Saturday afternoon, is applied for as a pair, and costs 1,500 yen per pair, with applications from 1 to 15 September. The fee is per pair, not per person. Bread-making is on Saturday morning, and October is when classes start, after applications close.",
+					"ja": "土曜日の午後にある親子工作は、親子2人1組で申し込み、参加費は1組1,500円である。申し込みは9月1日から15日までである。1組の値段なので、2人分払うのではない。パン作りは土曜の午前である。10月は教室が始まる月で、申し込みはもう終わっている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0010",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みなと町レンタサイクル　ご利用案内\n\n【貸し出し場所】みなと駅前（観光案内所の横）\n【時間】9:00〜18:00（自転車は18:00までに返してください）\n\n【値段】（自転車1台）\n| 自転車の種類 | 4時間まで | 1日 |\n| ふつうの自転車 | 500円 | 1,000円 |\n| 電動自転車 | 800円 | 1,500円 |\n| 子ども用（身長120cm以上） | 300円 | 600円 |\n\n・電動自転車は、坂の多い北コースにおすすめです。\n・18:00を過ぎて返した場合は、自転車1台につき、1時間ごとに300円をいただきます。\n・借りるときに、名前と住所がわかるもの（運転免許証など）を見せてください。\n・雨の日は、貸し出しを休むことがあります。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0010-1",
+				"stem": "大人2人が、電動自転車を1台ずつ借りて、坂の多い北コースを回りたい。10時に借りて、15時に返す予定だ。2人で合わせていくらかかるか。",
+				"choices": [
+					"1,600円",
+					"2,000円",
+					"1,000円",
+					"3,000円"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "10:00 to 15:00 is five hours, more than the four-hour rate, so each electric bike costs the one-day price of 1,500 yen: 3,000 yen for two. 1,600 yen is two electric bikes at the four-hour rate. 2,000 yen and 1,000 yen are ordinary bikes for a day and for four hours.",
+					"ja": "10時から15時までは5時間で、4時間を超えるので、電動自転車の1日の値段1,500円になる。2台で3,000円である。1,600円は4時間までの値段で計算したもの、2,000円と1,000円はふつうの自転車の値段である。"
+				}
+			},
+			{
+				"id": "n3-info-search-0010-2",
+				"stem": "佐々木さんは、10歳の息子（身長135cm）と二人で、ふつうの自転車と子ども用の自転車を1日借りた。返したのは19時だった。全部でいくら払うか。",
+				"choices": [
+					"1,600円",
+					"1,900円",
+					"2,200円",
+					"2,800円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A day costs 1,000 yen for the ordinary bike and 600 yen for the child's bike (he is over 120 cm). Returning at 19:00 is one hour late, which costs 300 yen per bike, so 600 yen more: 2,200 yen. 1,600 yen leaves out the late fee, 1,900 yen charges it for only one bike, and 2,800 yen charges two hours.",
+					"ja": "ふつうの自転車1日1,000円と子ども用1日600円で1,600円になる。19時に返すと1時間遅れなので、1台につき300円、2台で600円かかり、全部で2,200円である。1,600円は遅れた分を入れていない。1,900円は1台分しか入れていない。2,800円は2時間分で計算している。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0011",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "やまぶき市　大きなごみの出し方\n\nたんすやいす、自転車などの大きなごみは、ふつうのごみの日には出せません。\n\n【出し方】\n① 電話かインターネットで申し込む（集めに来る日の1週間前まで）\n② コンビニで「大きなごみ券」を買う\n③ 券に名前を書いてごみにはり、決められた日の朝8時までに、家の前に出す\n\n【大きなごみ券の値段】\n| 種類 | 例 | 1個 |\n| A | いす、ふとん、電子レンジ | 400円 |\n| B | 自転車、テーブル、じゅうたん | 800円 |\n| C | たんす、ベッド、ソファ | 1,200円 |\n\n・テレビ、エアコン、冷蔵庫、洗濯機は、市では集めません。買った店にご相談ください。\n・電話での申し込み：やまぶき市ごみセンター（平日 8:30〜17:00）\n・インターネットでは、24時間申し込めます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0011-1",
+				"stem": "引っ越しのため、ベッドを1つと、いすを2つ捨てたい。大きなごみ券は、全部でいくら必要か。",
+				"choices": [
+					"2,400円",
+					"1,200円",
+					"2,000円",
+					"1,600円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A bed is type C (1,200 yen) and each chair is type A (400 yen), so 1,200 + 400 × 2 = 2,000 yen. 1,600 yen counts only one chair, 1,200 yen only the bed, and 2,400 yen treats the chairs as type B.",
+					"ja": "ベッドはCで1,200円、いすはAで1個400円なので、1,200円＋400円×2で2,000円になる。1,600円はいすを1つしか数えていない。1,200円はベッドだけの値段である。2,400円は、いすをBの800円で計算している。"
+				}
+			},
+			{
+				"id": "n3-info-search-0011-2",
+				"stem": "古い冷蔵庫と自転車を捨てたい鈴木さんは、どうすればよいか。",
+				"choices": [
+					"冷蔵庫は買った店に相談し、自転車は申し込んでから800円の券をはって出す。",
+					"自転車はふつうのごみの日に出し、冷蔵庫は買った店に相談する。",
+					"どちらも申し込んで、券をはって家の前に出す。",
+					"冷蔵庫に1,200円、自転車に800円の券をはって出す。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The city does not collect fridges, so Suzuki must ask the shop where it was bought; the bicycle is type B, so after applying he puts an 800-yen ticket on it. Putting tickets on the fridge is wrong because the city will not take it. Bicycles are large rubbish and cannot go out on ordinary rubbish days.",
+					"ja": "冷蔵庫は市では集めないので、買った店に相談する。自転車はBなので、申し込んでから800円の券をはって出す。冷蔵庫は市で集めないので、券をはっても出せない。自転車は大きなごみなので、ふつうのごみの日には出せない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0012",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "シネマさくら　チケットの値段\n\n| 区分 | 値段 |\n| 一般 | 1,900円 |\n| 大学生・専門学校生 | 1,500円 |\n| 高校生・中学生 | 1,000円 |\n| 小学生・3歳以上の子ども | 900円 |\n| 60歳以上 | 1,200円 |\n\n【お得な日・サービス】\n・毎月1日「映画の日」：どなたでも1,200円\n・水曜日「レディースデー」：女性の方は1,200円\n・夜の回（20:00か、それより遅く始まる回）：一般・大学生は1,400円\n・夫婦のどちらかが50歳以上の場合：2人で2,400円（年齢がわかるものが必要です）\n\n※ サービスを2つ以上いっしょに使うことはできません。\n※ 大学生・高校生・中学生の方は、学生証を見せてください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0012-1",
+				"stem": "会社員の石田さん（35歳・男性）は、ある月の10日の水曜日に、20時30分から始まる映画を一人で見る。いくら払うか。",
+				"choices": [
+					"1,500円",
+					"1,400円",
+					"1,200円",
+					"1,900円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A film starting at 20:30 is a night showing, so an adult pays 1,400 yen. Ladies' Day on Wednesday is only for women, and the 10th is not Film Day, so 1,200 yen does not apply. 1,900 yen is the normal price without the night discount, and 1,500 yen is the university student price.",
+					"ja": "20時30分に始まる回は夜の回なので、一般は1,400円になる。水曜日のレディースデーは女性だけで、10日は映画の日でもないので、1,200円にはならない。1,900円は夜の回のサービスを使わない値段、1,500円は大学生の値段である。"
+				}
+			},
+			{
+				"id": "n3-info-search-0012-2",
+				"stem": "大学生の姉（20歳）と高校生の弟（16歳）が、ある水曜日（1日ではない）に、18時から始まる映画を見る。2人がそれぞれ一番安くなるように買うと、全部でいくら払うか。",
+				"choices": [
+					"2,200円",
+					"2,900円",
+					"2,400円",
+					"2,500円"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "On Wednesday the sister, as a woman, pays 1,200 yen for Ladies' Day, cheaper than the 1,500-yen student price, and the high-school brother pays 1,000 yen: 2,200 yen. 2,500 yen uses the student price for the sister. 2,400 yen charges the brother 1,200 yen too, though Ladies' Day is for women only, and 2,900 yen charges the sister the adult price.",
+					"ja": "水曜日なので、女性の姉はレディースデーの1,200円で、大学生の1,500円より安い。高校生の弟は1,000円なので、合わせて2,200円になる。2,500円は姉を大学生の値段で計算している。2,400円は、女性だけのレディースデーを弟にも使っている。2,900円は姉を一般の値段で計算している。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0013",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "アルバイト募集　レストラン「ひかり」\n\n| 仕事 | 時間 | 時給 | 働ける人 |\n| ホール（注文を聞く、料理を運ぶ） | 11:00〜15:00 / 17:00〜22:00 | 1,100円 | 高校生もできます |\n| キッチン（料理の手伝い） | 10:00〜15:00 / 16:00〜23:00 | 1,200円（22:00から後は1,500円） | 18歳以上 |\n| 洗い場 | 17:00〜23:00 | 1,050円（22:00から後は1,300円） | 18歳以上 |\n\n・週2日、1日3時間から働けます。\n・高校生は、22:00までです。\n・交通費は、1日500円まで払います。\n・制服は店で貸します。黒い靴だけ用意してください。\n・働く日は、店で食事ができます（無料）。\n\n応募：店に電話してから、履歴書を持って来てください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0013-1",
+				"stem": "高校2年生の木村さん（17歳）は、平日の夕方5時から夜9時まで働きたい。木村さんが応募できる仕事はどれか。",
+				"choices": [
+					"ホール",
+					"どの仕事にも応募できない。",
+					"キッチン",
+					"洗い場"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Only the hall staff job is open to high-school students, and its 17:00–22:00 shift covers 5 to 9 p.m., within the 22:00 limit for high-school students. Kitchen and dish-washing need applicants aged 18 or over. Since the hall job fits, \"none\" is wrong.",
+					"ja": "高校生が働けるのはホールだけで、17時から22時の時間があるので、夕方5時から夜9時まで働ける。高校生は22時までというルールにも合う。キッチンと洗い場は18歳以上なので、17歳の木村さんはできない。"
+				}
+			},
+			{
+				"id": "n3-info-search-0013-2",
+				"stem": "大学生の林さん（20歳）は、ある日、キッチンで18時から23時まで働いた。この日の給料はいくらか。交通費は入れないで考えること。",
+				"choices": [
+					"7,500円",
+					"6,000円",
+					"6,300円",
+					"6,800円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "From 18:00 to 22:00 is four hours at 1,200 yen (4,800 yen), and 22:00 to 23:00 is one hour at 1,500 yen, so 6,300 yen. 6,000 yen ignores the late-night rate, 7,500 yen applies 1,500 yen to all five hours, and 6,800 yen adds the 500-yen travel allowance, which the question excludes.",
+					"ja": "18時から22時までの4時間は1,200円で4,800円、22時から23時までの1時間は1,500円なので、合わせて6,300円になる。6,000円は22時から後の時給を使っていない。7,500円は5時間全部を1,500円で計算している。6,800円は、入れないことになっている交通費500円を足している。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0014",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "やまなみ温泉旅館　泊まり方のプラン（大人1人、1泊の値段）\n\n| プラン | 食事 | 日〜金曜日 | 土曜日・祝日の前の日 |\n| A | 食事なし | 7,000円 | 9,000円 |\n| B | 朝食つき | 8,500円 | 10,500円 |\n| C | 朝食・夕食つき | 12,000円 | 15,000円 |\n\n・小学生は、大人の半分の値段です。小学生より小さい子ども（食事なし）は、無料です。\n・部屋に外のおふろがついている「特別室」は、1人3,000円高くなります。\n・チェックイン 15:00、チェックアウト 10:00\n・駅まで迎えに行くバスがあります（無料・予約が必要です）。\n・夕食は、18:00か19:30から選べます。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0014-1",
+				"stem": "大人2人で、ある日曜日（次の日は祝日ではない）に1泊し、夕食と朝食を旅館で食べたい。部屋はふつうの部屋でいい。全部でいくらかかるか。",
+				"choices": [
+					"24,000円",
+					"30,000円",
+					"17,000円",
+					"27,000円"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Dinner and breakfast means plan C, and Sunday falls under the Sunday-to-Friday price of 12,000 yen, so two adults pay 24,000 yen. 30,000 yen is the Saturday price, 17,000 yen is plan B (breakfast only), and 27,000 yen adds a 3,000-yen special-room charge, which they do not need for an ordinary room.",
+					"ja": "夕食と朝食がつくのはCで、日曜日は「日〜金曜日」の12,000円なので、2人で24,000円になる。30,000円は土曜日の値段である。17,000円は朝食だけのBの値段である。27,000円は特別室の3,000円を足しているが、ふつうの部屋でいいので必要ない。"
+				}
+			},
+			{
+				"id": "n3-info-search-0014-2",
+				"stem": "大人1人と小学生1人が、ある土曜日に、朝食つきのプランで泊まる。部屋はふつうの部屋である。全部でいくらか。",
+				"choices": [
+					"12,750円",
+					"15,750円",
+					"21,000円",
+					"10,500円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Plan B on a Saturday is 10,500 yen for an adult, and a primary-school child pays half, 5,250 yen, so 15,750 yen. 21,000 yen charges the child the full adult price. 12,750 yen uses the weekday price, and 10,500 yen treats the child as free, which applies only to children younger than primary school.",
+					"ja": "土曜日のBは大人10,500円で、小学生はその半分の5,250円なので、合わせて15,750円になる。21,000円は小学生も大人の値段で計算している。12,750円は平日の値段で計算している。10,500円は小学生を無料にしているが、無料なのは小学生より小さい子どもである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0015",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "スポーツクラブ「ウェーブ」　会員のプラン\n\n| プラン | 使える日・時間 | 1か月の会費 |\n| フル | 毎日 7:00〜23:00 | 9,000円 |\n| 平日昼 | 月〜金 10:00〜17:00 | 5,500円 |\n| 夜 | 毎日 18:00〜23:00 | 6,500円 |\n| 週末 | 土・日・祝日 7:00〜21:00 | 5,000円 |\n\n・会員になるとき、入会金3,000円がかかります。学生は入会金がいりません。\n・65歳以上の方は、平日昼プランが1か月4,000円になります。\n・プールを使うときは、水泳ぼうしが必要です（受付で1つ500円で売っています）。\n・休みの日：毎月第3月曜日\n・会員でない方も、1回2,000円で使えます（土・日・祝日は2,500円）。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0015-1",
+				"stem": "会社員の大山さんは、平日は19時に仕事が終わる。その後、週に3回ぐらいトレーニングをしたい。週末は使わない。大山さんは学生ではない。いちばん安いプランで会員になると、最初の月はいくらかかるか。",
+				"choices": [
+					"6,500円",
+					"9,500円",
+					"8,500円",
+					"12,000円"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Weekday evenings after 19:00 are covered by the night plan (6,500 yen) or the full plan; the night plan is cheaper. Ōyama is not a student, so the 3,000-yen joining fee is added: 9,500 yen. 6,500 yen forgets the fee, 12,000 yen is the full plan with the fee, and 8,500 yen is the weekday daytime plan, which ends at 17:00.",
+					"ja": "平日の19時より後に使えるのは、夜プランとフルプランで、安いのは夜プランの6,500円である。学生ではないので入会金3,000円がかかり、9,500円になる。6,500円は入会金を入れていない。12,000円はフルプランの金額である。8,500円は平日昼プランだが、17時までしか使えない。"
+				}
+			},
+			{
+				"id": "n3-info-search-0015-2",
+				"stem": "70歳の佐藤さんは、月曜日から金曜日の10時から12時ごろまで、プールで泳ぎたい。水泳ぼうしを持っていないので、受付で1つ買う。いちばん安いプランで会員になると、最初の月に払うお金は全部でいくらか。",
+				"choices": [
+					"9,000円",
+					"4,500円",
+					"7,500円",
+					"7,000円"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "10:00 to 12:00 on weekdays fits the weekday daytime plan, the cheapest that covers it, which costs 4,000 yen for people aged 65 or over, plus the 3,000-yen joining fee and a 500-yen swimming cap: 7,500 yen. 9,000 yen uses the normal 5,500-yen price. 7,000 yen leaves out the cap, and 4,500 yen leaves out the joining fee, which only students are spared.",
+					"ja": "平日の10時から12時なら平日昼プランが使え、65歳以上なので4,000円である。これに入会金3,000円と水泳ぼうし500円を足すと7,500円になる。9,000円は、ふつうの5,500円で計算している。7,000円は水泳ぼうしを入れていない。4,500円は入会金を入れていないが、入会金がいらないのは学生だけである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-info-search-0016",
+		"section": "reading",
+		"type": "info-search",
+		"passage": {
+			"texts": [
+				{
+					"text": "みずほ公園テニスコート　ご利用案内\n\n【使える時間】7:00〜21:00（1時間ごとに予約できます）\n\n【コート1面、1時間の値段】\n| 時間 | 平日 | 土・日・祝日 |\n| 7:00〜17:00 | 1,000円 | 1,500円 |\n| 17:00〜21:00（ライトあり） | 1,500円 | 2,000円 |\n\n・予約は、使う日の1か月前から、インターネットか公園の事務所でできます。\n・中学生以下の人だけで使う場合は、半分の値段になります。\n・雨でコートが使えないときは、お金を返します。当日の朝7時までに、事務所から連絡します。\n・ラケットは1本300円で借りられます。ボールは自分で持ってきてください。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-info-search-0016-1",
+				"stem": "会社員4人が、ある金曜日（祝日ではない）の18時から20時まで、コートを1面借りる。ラケットを2本借りる。全部でいくらか。",
+				"choices": [
+					"4,600円",
+					"2,600円",
+					"3,300円",
+					"3,600円"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A weekday hour after 17:00 costs 1,500 yen, so two hours cost 3,000 yen, plus two rackets at 300 yen: 3,600 yen. 3,300 yen counts only one racket. 4,600 yen uses the weekend evening price, and 2,600 yen uses the daytime weekday price.",
+					"ja": "平日の17時から後は1時間1,500円なので、2時間で3,000円になる。ラケット2本で600円を足して3,600円である。3,300円はラケットを1本しか入れていない。4,600円は土・日・祝日の夜の値段で計算している。2,600円は平日の昼の値段で計算している。"
+				}
+			},
+			{
+				"id": "n3-info-search-0016-2",
+				"stem": "中学2年生の兄と中学1年生の弟の2人だけで、ある日曜日の10時から12時まで、コートを1面使う。ボールとラケットは持っている。いくら払うか。",
+				"choices": [
+					"3,000円",
+					"750円",
+					"1,000円",
+					"1,500円"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A Sunday daytime hour costs 1,500 yen, so two hours would be 3,000 yen, and because only junior high students use the court the price is halved to 1,500 yen. 3,000 yen ignores the half price. 1,000 yen halves the weekday price, and 750 yen halves only one hour.",
+					"ja": "日曜日の10時から12時は1時間1,500円で、2時間なら3,000円になる。中学生だけで使うので半分の値段になり、1,500円である。3,000円は半分にしていない。1,000円は平日の値段を半分にしている。750円は1時間分しか計算していない。"
+				}
+			}
+		]
 	}
 ]

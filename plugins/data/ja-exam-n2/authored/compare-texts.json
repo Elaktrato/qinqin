@@ -390,5 +390,397 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "n2-compare-texts-0009",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "中学校の制服をなくそうという意見を時々聞く。しかし、私は制服には良い点が多いと考えている。まず、毎朝何を着ていくか迷わずに済む。忙しい朝に服を選ぶ時間がいらないのは、子どもにとっても親にとっても楽だ。また、私服にすると、流行の服やブランド品を持っているかどうかで、子どもの間に差が生まれやすい。制服なら、家庭の経済的な事情が目立たない。確かに、制服は一式そろえるとかなりの値段になり、成長の早い子どもは何度も買い替えなければならないこともある。それでも、毎日着る私服を何着も用意することを考えれば、結局は制服のほうが負担は小さいのではないだろうか。値段の問題は、卒業生から譲り受ける仕組みを作るなどして、解決していけばよい。"
+				},
+				{
+					"label": "B",
+					"text": "娘の中学校の制服代は、上着やスカート、夏服などを合わせて十万円近くかかった。それなのに、娘は一年で背が伸び、二年生の春にはもう上着が小さくなってしまった。毎朝服を選ばなくていいのは確かに楽だが、これほどの負担に見合うものだろうか。また、制服は季節の変化に合わせにくい。暑い日でも決まった服を着なければならず、体調を崩す子もいると聞く。私服であれば、その日の天気や体調に合わせて服を選べる。自分で考えて服を選ぶことは、社会に出てから必要になる力を育てることにもつながるはずだ。制服を完全になくさなくても、制服と私服のどちらを着るか、生徒が選べるようにしてはどうだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-compare-texts-0009-1",
+				"stem": "AとBのどちらにも述べられていることは何か。",
+				"choices": [
+					"制服は値段が高く、家庭の負担になることがある。",
+					"制服があると、家庭の経済的な事情が目立たない。",
+					"制服は、季節に合わせて服を調節しにくい。",
+					"制服は、卒業生から譲り受けるようにするべきだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A admits uniforms are expensive and growing children may need new ones, and B spent nearly 100,000 yen only to see the jacket outgrown. Difficulty adjusting to the seasons is raised only by B, and hiding family finances and passing uniforms down appear only in A.",
+					"ja": "Aは制服をそろえるとかなりの値段になると認め、Bは十万円近くかかったのにすぐ小さくなったと述べている。季節に合わせにくいと述べているのはBだけである。経済的な事情が目立たないことと、卒業生から譲り受ける仕組みは、Aだけが述べている。"
+				}
+			},
+			{
+				"id": "n2-compare-texts-0009-2",
+				"stem": "制服について、AとBはどのように考えているか。",
+				"choices": [
+					"Aは制服を譲り受ける仕組みに反対し、Bは制服の値段を下げるべきだと考えている。",
+					"AもBも、制服を完全になくすべきだと考えている。",
+					"Aは私服のほうが家庭の負担は小さいと考え、Bは今の制服を続けるべきだと考えている。",
+					"Aは制服を続けたうえで値段の問題を解決すればよいと考え、Bは制服か私服かを生徒が選べるようにするべきだと考えている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A defends uniforms and wants the price problem solved, for example by handing them down; B suggests letting pupils choose between uniform and own clothes without abolishing uniforms. Neither calls for complete abolition. A thinks uniforms cost less overall, and A proposes the hand-down scheme rather than opposing it.",
+					"ja": "Aは制服の良い点を挙げ、値段の問題は譲り受ける仕組みなどで解決すればよいとしている。Bは制服を完全になくさなくても、生徒が選べるようにしてはどうかと述べている。どちらも完全になくすべきだとは言っていない。Aは制服のほうが負担は小さいと考えており、譲り受ける仕組みはAが提案しているものである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-compare-texts-0010",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私の勤める小学校では、昨年から、全員に同じ宿題を出すことをやめた。代わりに、子どもが自分で学びたいことを決めて取り組む「自主学習」を勧めている。以前は、毎日の漢字や計算のプリントに追われ、放課後に友達と遊んだり、家族と話したりする時間がないという声が多かった。しかも、同じプリントは、すでにできる子には退屈で、苦手な子には難しすぎる。全員に同じ量を出すやり方では、どちらのためにもならないのだ。宿題をやめてから、図鑑で虫を調べたり、料理に挑戦したりする子が増えた。机に向かうことだけが学びではない。自分で何を学ぶかを考える力こそ、これからの子どもに必要だと思う。"
+				},
+				{
+					"label": "B",
+					"text": "息子の小学校で宿題がなくなった。子どもは喜んでいるが、親としては不安もある。毎日少しずつでも家で勉強する習慣は、小さいうちに身につけておかないと、後から身につけるのは難しいのではないか。実際、宿題がなくなってから、息子は家で教科書をまったく開かなくなった。自主学習を勧められても、何をすればよいかわからない子も多いだろう。また、宿題は、親が子どもの学習の様子を知る手がかりでもあった。もちろん、以前の宿題の量が多すぎたことは認める。全員に同じプリントを配るだけのやり方も、見直すべきだったと思う。ただ、なくしてしまうのではなく、量を減らしたり、子どもに合わせて内容を変えたりする道もあったはずだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-compare-texts-0010-1",
+				"stem": "AとBのどちらにも述べられていることは何か。",
+				"choices": [
+					"全員に同じ宿題を出すやり方には、問題があった。",
+					"家で勉強する習慣は、小さいうちに身につけるべきだ。",
+					"宿題がなくなってから、子どもが家で勉強しなくなった。",
+					"宿題をやめたことで、自分で学ぶことを見つける子が増えた。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A says giving everyone the same worksheets helps neither strong nor weak pupils, and B agrees the hand-out-the-same-worksheet approach needed rethinking. Only B reports a child no longer studying at home and stresses early study habits; only A reports children finding their own topics.",
+					"ja": "Aは全員に同じ量を出すやり方はどの子のためにもならないと述べ、Bも全員に同じプリントを配るだけのやり方は見直すべきだったと認めている。家で勉強しなくなったことと、小さいうちに習慣を身につけるべきだという考えはBだけのものである。自分で学ぶことを見つける子が増えたと述べているのはAだけである。"
+				}
+			},
+			{
+				"id": "n2-compare-texts-0010-2",
+				"stem": "宿題について、AとBはどのように考えているか。",
+				"choices": [
+					"Aは宿題をやめて自分で学ぶ力を育てるべきだと考え、Bは宿題をなくさずに量や内容を見直すべきだったと考えている。",
+					"Aは親が子どもの学習の様子を見るべきだと考え、Bは自主学習を増やすべきだと考えている。",
+					"AもBも、宿題をなくしたことで子どもの学力が下がったと考えている。",
+					"Aは宿題の量を少し減らすべきだと考え、Bは以前の宿題に戻すべきだと考えている。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A supports dropping common homework so children learn to decide what to study; B thinks homework should have been reduced or tailored rather than abolished. Neither claims test scores fell. B admits the old amount was too much, so B does not want it back, and seeing a child's progress is B's concern, not A's.",
+					"ja": "Aは宿題をやめ、自分で何を学ぶか考える力を育てるべきだとしている。Bはなくすのではなく、量を減らしたり内容を変えたりする道もあったと述べている。学力が下がったとはどちらも言っていない。Bは以前の量が多すぎたと認めているので、元に戻すべきだとは考えていない。親が学習の様子を知る話はBが述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-compare-texts-0011",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私の会社では、去年から、希望する社員は週に四日だけ働けるようになった。一日の勤務時間は少し長くなるが、休みが一日増えるのは大きい。私は増えた休日を使って、資格の勉強を始めた。不思議なことに、働く日が減ってからのほうが、仕事がはかどっている。限られた日数で終わらせなければならないので、無駄な会議や作業を自然と減らすようになったのだ。もちろん、工場や店のように、決まった時間に人がいなければならない職場では、簡単には取り入れられないだろう。それでも、働き方を選べることが社員のやる気につながるのは、間違いないと思う。"
+				},
+				{
+					"label": "B",
+					"text": "週休三日を取り入れる会社が増えているという。社員にとって魅力的な制度なのはよくわかる。だが、私のような小さな会社を経営する者には、難しい面も多い。社員が十人ほどしかいないので、一人が休むと、その分の仕事をほかの人が引き受けることになる。取引先から急な連絡があったときに、担当者がいないということも起こりうる。また、お客様と直接接する仕事では、決まった曜日に人を配置しなければならない。一日の勤務時間を長くすれば、疲れがたまる社員も出てくるだろう。大きな会社と同じ制度をそのまま取り入れるのではなく、それぞれの会社に合った形を考えるべきだと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-compare-texts-0011-1",
+				"stem": "AとBのどちらにも述べられていることは何か。",
+				"choices": [
+					"休みが増えると、仕事がはかどるようになる。",
+					"仕事の内容によっては、週休三日を取り入れにくい。",
+					"社員が少ない会社では、一人が休むとほかの人の負担が増える。",
+					"一日の勤務時間が長くなると、疲れがたまる。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A says workplaces such as factories and shops that need staff at set times cannot easily adopt it, and B says customer-facing jobs need people on fixed days. Getting more done is A's experience only, while fatigue from long days and the burden in a small firm are B's points.",
+					"ja": "Aは工場や店のように決まった時間に人が必要な職場では取り入れにくいと述べ、Bもお客様と接する仕事では決まった曜日に人を置く必要があると述べている。仕事がはかどるようになったのはAの経験である。疲れがたまることと、小さな会社での負担は、Bだけが述べている。"
+				}
+			},
+			{
+				"id": "n2-compare-texts-0011-2",
+				"stem": "週休三日について、AとBはどのように考えているか。",
+				"choices": [
+					"Aは週休三日は社員のやる気を下げると考え、Bは大きな会社と同じ制度にするべきだと考えている。",
+					"Aは工場や店でこそ週休三日が必要だと考え、Bは社員を増やして週休三日にするべきだと考えている。",
+					"Aは働き方を選べることには良い点が多いと考え、Bは会社ごとに合った形を考えるべきだと考えている。",
+					"AもBも、すべての会社が週休三日を取り入れるべきだと考えている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A finds work goes better and says being able to choose raises motivation; B argues each company should find a form that suits it rather than copying large firms. Neither says every company should adopt it. A does not say it lowers motivation, and B rejects copying large firms. A calls factories and shops hard cases, and hiring more staff is never proposed.",
+					"ja": "Aは仕事がはかどり、働き方を選べることがやる気につながると考えている。Bは大きな会社の制度をそのまま入れず、会社に合った形を考えるべきだとしている。すべての会社が取り入れるべきだとはどちらも言っていない。Aはやる気につながると述べ、Bは大きな会社と同じにすることに反対している。工場や店は取り入れにくい例で、社員を増やす話もない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-compare-texts-0012",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "三年前、経営するカフェで現金の受け取りをやめ、支払いをカードやスマートフォンだけにした。一番の理由は、閉店後にレジのお金を数える作業がなくなることだった。毎晩三十分近くかかっていた作業がなくなり、その分早く帰れるようになった。会計もすぐに済むので、昼の混雑する時間に、お客様を待たせることが減った。店に多くの現金を置かなくてよいので、防犯の面でも安心だ。最初は、お客様が減るのではないかと心配したが、今のところ、そうしたことはない。現金を使えないと知って、そのまま帰る方はまれにいるが、ほとんどの方は気にせず利用してくださっている。"
+				},
+				{
+					"label": "B",
+					"text": "近所のパン屋が、現金を使えない店になった。会計が早く済むのは便利だし、店にとっての利点もわかる。だが、すべての人がカードやスマートフォンを持っているわけではない。私の母は八十歳を過ぎて、スマートフォンを持っていない。好きだったパン屋に行けなくなり、寂しそうにしている。また、子どもが自分のお小遣いで買い物をする機会もなくなってしまう。さらに心配なのは、大きな地震などで停電したときだ。電気が止まれば、カードもスマートフォンも使えない。現金しか使えない店は不便だが、現金が使えない店も、別の意味で不便な人を生む。両方使えるようにしておくのが、一番よいのではないか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-compare-texts-0012-1",
+				"stem": "AとBのどちらにも述べられていることは何か。",
+				"choices": [
+					"現金を使わない支払いだと、会計が早く済む。",
+					"停電すると、カードやスマートフォンが使えなくなる。",
+					"現金を扱わないと、防犯の面で安心できる。",
+					"現金を使えない店にしたら、客が大きく減った。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A says payment is quick so lunchtime customers wait less, and B grants that quick checkout is convenient. Security is A's point and power cuts are B's. A says customers have not fallen off, so a big drop is stated by neither.",
+					"ja": "Aは会計がすぐに済み客を待たせなくなったと述べ、Bも会計が早く済むのは便利だと認めている。防犯の話はAだけ、停電の話はBだけである。Aは客は減っていないと述べており、客が大きく減ったとはどちらも言っていない。"
+				}
+			},
+			{
+				"id": "n2-compare-texts-0012-2",
+				"stem": "現金を使えない店について、AとBはどのように考えているか。",
+				"choices": [
+					"AもBも、現金しか使えない店は不便だと考えている。",
+					"Aは現金も使えるようにするべきだと考え、Bは現金の受け取りをやめるべきだと考えている。",
+					"AもBも、高齢者のために現金を使えるようにするべきだと考えている。",
+					"Aは現金を使えない店にしてよかったと考え、Bは現金とそれ以外の支払いの両方を使えるようにするべきだと考えている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A lists the benefits of going cashless and reports few problems; B thinks offering both kinds of payment is best. Only B mentions cash-only shops being inconvenient. The positions are the other way round in one choice, and A says nothing about elderly customers.",
+					"ja": "Aは現金をやめた利点を挙げ、問題もほとんどないと述べている。Bは両方使えるようにするのが一番よいと考えている。現金しか使えない店が不便だと述べているのはBだけである。AとBの考えを逆にした選択肢や、Aも高齢者のために現金を使えるようにすべきだとする選択肢は本文と合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-compare-texts-0013",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "高校を卒業した後、すぐには大学に進まず、一年間、働きながら旅をした。周りの友人が次々と進学する中で、不安がなかったと言えばうそになる。しかし、農家に住み込みで働いたり、海外の小さな町で暮らしたりする中で、自分が本当に学びたいことが見えてきた。高校生のときは、成績で行ける大学や学部を選ぼうとしていたが、一年後には、農業の仕組みを学びたいとはっきり言えるようになっていた。大学に入ってからも、目的がはっきりしているので、授業を受ける姿勢がまるで違う。日本では、高校からすぐに大学へ進むのが当たり前とされているが、一度立ち止まって考える時間があってもいいのではないだろうか。"
+				},
+				{
+					"label": "B",
+					"text": "高校を卒業してすぐに大学に行かず、一年ほど社会経験を積む「ギャップイヤー」が話題になっている。学校の外で多くの経験をすることが、将来を考えるうえで役に立つのは確かだろう。しかし、私は高校の教員として、勧めるのをためらってしまう。一年間勉強から離れると、受験で身につけた学習の習慣を取り戻すのに苦労する生徒も多い。また、目的を持たずに一年を過ごしてしまえば、ただ時間を失うことになりかねない。旅をする費用を出せる家庭ばかりでもない。大学に入ってから、長い休みを使って海外でボランティアをしたり、短期の留学をしたりすれば、同じような経験はできるはずだ。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-compare-texts-0013-1",
+				"stem": "AとBのどちらにも述べられていることは何か。",
+				"choices": [
+					"一年間休むには、旅をする費用がかかる。",
+					"一年間勉強から離れると、学習の習慣を取り戻すのが難しい。",
+					"学校の外での経験は、将来を考えるのに役に立つ。",
+					"大学の授業を受ける姿勢は、目的があるかどうかで変わる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A found what to study through work and travel, and B accepts that experience outside school helps young people think about their future. Lost study habits and travel costs are B's worries only, and the change in attitude to classes is A's own experience.",
+					"ja": "Aは働きながら旅をする中で学びたいことが見えたと述べ、Bも学校の外での経験が将来を考えるうえで役に立つのは確かだと認めている。学習の習慣と費用の問題はBだけが述べている。授業を受ける姿勢が違うというのはAの経験である。"
+				}
+			},
+			{
+				"id": "n2-compare-texts-0013-2",
+				"stem": "高校卒業後の過ごし方について、AとBはどのように考えているか。",
+				"choices": [
+					"Aは大学に入ってから留学するべきだと考え、Bは高校の間に旅をするべきだと考えている。",
+					"AもBも、高校を卒業したらすぐに大学に進むべきだと考えている。",
+					"AもBも、目的がなくても一年間休むことには意味があると考えている。",
+					"Aは大学に入る前に立ち止まる時間があってもよいと考え、Bは大学に入ってから休みを使って経験を積めばよいと考えている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A suggests taking time to stop and think before university; B prefers gaining similar experience in long university holidays. A clearly does not insist on going straight on, study abroad during university is B's idea, and B warns that a year without purpose may simply be lost.",
+					"ja": "Aは一度立ち止まって考える時間があってもいいと述べ、Bは大学に入ってから長い休みを使えば同じような経験ができると述べている。Aはすぐに進学すべきだとは考えていない。大学に入ってからの留学はBの考えである。Bは目的なく過ごせば時間を失うと述べている。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-compare-texts-0014",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私が経営するコンビニは、昨年から深夜の営業をやめ、朝六時から夜十二時までの営業にした。一番の理由は人手不足だ。夜中に働いてくれるアルバイトがなかなか見つからず、足りない分は私自身が店に立っていた。そんな生活を何年も続けて、とうとう体を壊してしまったのだ。調べてみると、深夜二時から五時までの客は、一時間に数人しかいなかった。売り上げは少し減ったが、電気代や人件費が減ったので、利益はほとんど変わらなかった。何より、私や家族が夜にきちんと眠れるようになった。便利さは大切だが、それを支える人が倒れてしまっては、店を続けることはできない。"
+				},
+				{
+					"label": "B",
+					"text": "近所のコンビニが、夜中に閉まるようになった。店で働く人が集まらず大変だという事情は、私にもわかる。しかし、夜勤のある仕事をしている私にとっては、困ったことになった。仕事を終えて帰る深夜二時ごろに温かい食事を買える場所は、そのコンビニしかなかったのだ。また、夜道で怖い思いをした女性や子どもが、明かりのついたコンビニに逃げ込んだという話も聞く。深夜の店は、ただ物を売るだけでなく、地域の安全にも役立っている。すべての店が二十四時間開けておく必要はないが、地域に一軒くらいは、夜中も開いている店があってほしい。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-compare-texts-0014-1",
+				"stem": "AとBのどちらにも述べられていることは何か。",
+				"choices": [
+					"深夜の客は、一時間に数人しかいない。",
+					"コンビニで働く人を集めるのが難しくなっている。",
+					"深夜のコンビニは、地域の安全に役立っている。",
+					"深夜の営業をやめても、店の利益はほとんど変わらない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A could not find night staff, and B acknowledges that the shop cannot gather workers. The figure of a few customers an hour and the unchanged profit come only from A, and the safety role of late-night shops is B's point.",
+					"ja": "Aは夜中に働くアルバイトが見つからなかったと述べ、Bも働く人が集まらず大変だという事情はわかると述べている。深夜の客の数と利益の話はAだけ、地域の安全の話はBだけである。"
+				}
+			},
+			{
+				"id": "n2-compare-texts-0014-2",
+				"stem": "深夜の営業について、AとBはどのように考えているか。",
+				"choices": [
+					"AもBも、すべてのコンビニが二十四時間営業をやめるべきだと考えている。",
+					"Aは売り上げを増やすために深夜の営業をやめ、Bは夜勤のある仕事をやめたいと考えている。",
+					"Aは働く人の生活を守るために深夜の営業をやめてよかったと考え、Bは地域に一軒は夜中も開いている店がほしいと考えている。",
+					"Aは深夜の営業を再開したいと考え、Bはすべての店が夜中も開いているべきだと考えている。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A is glad to have stopped, since the owner and family can now sleep and the people who keep a shop running must not collapse; B wants at least one shop open at night in each area. Neither calls for all shops to stop or all to stay open, A has no plan to reopen, A's sales actually fell slightly, and B does not want to quit.",
+					"ja": "Aは支える人が倒れては続けられないとして、深夜の営業をやめてよかったと考えている。Bはすべての店でなくても、地域に一軒は夜中も開いている店がほしいと述べている。すべての店がやめるべきだとも、すべて開けるべきだとも言っていない。Aは売り上げが少し減ったと述べており、増やすためにやめたのではない。Bが仕事をやめたいという話もない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-compare-texts-0015",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "うちでは、小学生の息子二人に、家の手伝いをするとお小遣いを渡している。風呂掃除は一回五十円、洗濯物をたたむのは三十円という具合だ。始めてから、二人とも進んで手伝うようになった。自分で稼いだお金なので使い方もよく考えるようになり、欲しいおもちゃのために何週間も貯金を続けている。お金は、誰かの役に立つ仕事をしてもらうものだということを、小さいうちから体で覚えてほしい。家の仕事にお金を払うのはおかしいという人もいるが、私は、働くことの意味を学ぶ良い機会だと思っている。家族の一員として家の仕事をするのは当然だという考えも、もちろん大切にしたい。"
+				},
+				{
+					"label": "B",
+					"text": "手伝いをしたらお小遣いをあげる、という家庭が増えているそうだ。子どもに家の仕事を経験させるのは大切なことだし、お金の大切さを学ぶ機会にもなるだろう。だが、私は反対だ。友人の家では、手伝いのたびにお金を渡していたら、子どもが「お金をくれないならやらない」と言うようになったという。家の仕事は、家族が気持ちよく暮らすために、みんなで分け合うものだ。お金のためにすることではない。うちでは、子どもにも決まった家事の担当があり、お小遣いはそれとは関係なく、毎月決まった額を渡している。お金の使い方は、その中でやりくりすることで、十分に学べると思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-compare-texts-0015-1",
+				"stem": "AとBのどちらにも述べられていることは何か。",
+				"choices": [
+					"お小遣いは、毎月決まった額を渡すのがよい。",
+					"子どもに家の仕事をさせることは大切だ。",
+					"手伝いのたびにお金を渡すと、お金をもらえないときにやらなくなる。",
+					"子どもがお小遣いを貯金して、欲しい物を買おうとしている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A values children doing housework as family members, and B says giving children housework experience is important. The friend's child refusing without pay and the fixed monthly allowance are B's, and the saving for a toy is A's.",
+					"ja": "Aは家族の一員として家の仕事をするのは当然だという考えを大切にし、Bも家の仕事を経験させるのは大切だと述べている。お金をくれないならやらないという例と、毎月決まった額を渡す方法はBだけのものである。貯金の話はAだけである。"
+				}
+			},
+			{
+				"id": "n2-compare-texts-0015-2",
+				"stem": "手伝いとお小遣いについて、AとBはどのように考えているか。",
+				"choices": [
+					"AもBも、手伝いをしたらお金を渡すべきだと考えている。",
+					"Aは手伝いにお金を払うことで働く意味を学べると考え、Bは家の仕事はお金のためにするものではないと考えている。",
+					"AもBも、子どもにはお小遣いを渡すべきではないと考えている。",
+					"Aは家の仕事は家族で分け合うものなのでお金は払わないと考え、Bは手伝いにお金を払うべきだと考えている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A pays for chores so the boys learn what work means; B opposes it, saying housework is shared for the family's comfort, not done for money. B is against pay per chore, the views are reversed in one choice, and both families do give pocket money.",
+					"ja": "Aは手伝いにお金を払うのは働く意味を学ぶ良い機会だとし、Bは家の仕事はお金のためにすることではないとして反対している。Bは手伝いにお金を渡すことに反対している。二人の考えを逆にした選択肢も合わない。どちらの家でもお小遣いは渡している。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n2-compare-texts-0016",
+		"section": "reading",
+		"type": "compare-texts",
+		"passage": {
+			"texts": [
+				{
+					"label": "A",
+					"text": "私の住む町は古い町並みが人気で、休日には大勢の観光客が訪れる。町がにぎわうのはうれしいが、困ることも多い。道が人でいっぱいになり、住民がバスに乗れないこともある。ごみのポイ捨てや、民家の庭に勝手に入って写真を撮る人もいる。そこで、町では観光客から入場料を取ることが検討されている。私は賛成だ。料金を払うとなれば、本当にこの町を見たい人が来るようになり、人の数も少しは落ち着くだろう。集めたお金を、古い建物の修理や、ごみの処理に使うこともできる。町並みを守るためにお金がかかるのは当然で、それを訪れる人に負担してもらうのは、おかしなことではないと思う。"
+				},
+				{
+					"label": "B",
+					"text": "観光客が多すぎる町で、入場料を取ろうという動きがあるそうだ。混雑やごみの問題で住民が困っているのは、よく理解できる。しかし、私はこの町で土産物店を営んでいて、入場料には不安を感じている。料金がかかるとなれば、気軽に立ち寄る客は減るだろう。混雑するのは休日の昼間に限られているのに、平日まで客が減ってしまっては、店を続けられなくなる。それに、お金を払えば何をしてもいいと考える客が出てくるかもしれない。混雑を減らしたいのなら、休日だけ時間ごとの予約制にしたり、空いている時間を知らせたりして、客を分散させる方法を考えるべきではないだろうか。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n2-compare-texts-0016-1",
+				"stem": "AとBのどちらにも述べられていることは何か。",
+				"choices": [
+					"混雑するのは、休日の昼間に限られている。",
+					"入場料で集めたお金を、古い建物の修理に使うことができる。",
+					"観光客が多すぎるために、住民が困っている。",
+					"観光客の中には、民家の庭に勝手に入る人がいる。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A describes residents unable to board buses, litter and trespassing, and B accepts that residents suffer from crowds and rubbish. Spending the fee on repairs and the trespassing example are A's alone, and the limited crowded hours are B's point.",
+					"ja": "Aはバスに乗れない、ごみ、庭に入る人など住民の困りごとを挙げ、Bも混雑やごみで住民が困っているのはよく理解できると述べている。建物の修理と庭に入る人の話はAだけ、混雑が休日の昼間に限られるという話はBだけである。"
+				}
+			},
+			{
+				"id": "n2-compare-texts-0016-2",
+				"stem": "入場料について、AとBはどのように考えているか。",
+				"choices": [
+					"Aは時間ごとの予約制にするべきだと考え、Bは入場料を取ることに賛成している。",
+					"AもBも、観光客をもっと増やすべきだと考えている。",
+					"AもBも、入場料を取れば観光客のマナーがよくなると考えている。",
+					"Aは入場料を取ることに賛成し、Bは入場料より客を分散させる方法を考えるべきだと考えている。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A supports the fee; B fears it and suggests spreading visitors with timed bookings or information on quiet times. B even worries that paying visitors may behave worse. Timed bookings are B's idea, B is not in favour, and neither wants more tourists.",
+					"ja": "Aは入場料に賛成し、Bは予約制や空いている時間を知らせて客を分散させるべきだと考えている。Bは、お金を払えば何をしてもいいと考える客が出てくるかもしれないと心配している。予約制はBの提案で、Bは入場料に賛成していない。観光客を増やすべきだとはどちらも言っていない。"
+				}
+			}
+		]
 	}
 ]

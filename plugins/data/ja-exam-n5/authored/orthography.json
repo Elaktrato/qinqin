@@ -918,5 +918,925 @@
 				"reading": "ないふ"
 			}
 		}
+	},
+	{
+		"id": "n5-orthography-0041",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__おとうさん__は　まいあさ　コーヒーを　のみます。",
+		"choices": [
+			"お六さん",
+			"お父さん",
+			"お大さん",
+			"お天さん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "お父さん (おとうさん): father. 父 is the kanji read とう here. 六, 大 and 天 have crossing strokes that look a little like 父, but お六さん, お大さん and お天さん are not words.",
+			"ja": "「お父さん」は父のことです。「六」「大」「天」は「父」と少し形がにていますが、「お六さん」「お大さん」「お天さん」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "お父さん",
+				"reading": "おとうさん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0042",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__じゅうにがつ__に　かぞくで　りょこうします。",
+		"choices": [
+			"千二月",
+			"十三月",
+			"十二月",
+			"十二円"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "十二月 (じゅうにがつ): December. 千 looks like 十 but is read せん, so 千二月 is wrong. 十三月 has 三 (さん) in place of 二, and 十二円 has 円 (えん, yen) in place of 月, so neither is read じゅうにがつ.",
+			"ja": "「十二月」は一年のさいごの月です。「千」は「十」とにていますが「せん」と読むので、「千二月」はまちがいです。「十三月」は「二」が「三」に、「十二円」は「月」が「円」になっているので、「じゅうにがつ」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "十二月",
+				"reading": "じゅうにがつ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0043",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__おとこのこ__が　ボールで　あそんで　います。",
+		"choices": [
+			"田の子",
+			"男の手",
+			"女の子",
+			"男の子"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "男の子 (おとこのこ): boy. 田 is the top part of 男 but alone it is not おとこ. 男の手 would be a man's hand (おとこのて), and 女の子 is read おんなのこ (girl).",
+			"ja": "「男の子」は男のこどものことです。「田」は「男」の上の部分ですが、「おとこ」とは読みません。「男の手」は「おとこのて」、「女の子」は「おんなのこ」と読むので、ちがいます。"
+		},
+		"tests": {
+			"word": {
+				"form": "男の子",
+				"reading": "おとこのこ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0044",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "かいだんを　__のぼって__、二かいへ　いきます。",
+		"choices": [
+			"土って",
+			"下って",
+			"上って",
+			"十って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "上って is the te-form of 上る (のぼる): to go up (the stairs). 下って is read くだって (to go down), the opposite. 土 and 十 look like 上, but 土って and 十って are not words.",
+			"ja": "「上って」は「上る（のぼる）」の「て」の形です。「下って」は「くだって」と読み、反対の意味です。「土」「十」は「上」と形がにていますが、「土って」「十って」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "上る",
+				"reading": "のぼる"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0045",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あなたは　__なんねん__に　うまれましたか。",
+		"choices": [
+			"何千",
+			"休年",
+			"何午",
+			"何年"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "何年 (なんねん): what year. 午 looks like 年 but is read ご, so 何午 is wrong. 休 looks like 何 but is read きゅう or やす(む), so 休年 is not a word. 何千 is read なんぜん (thousands), a different word.",
+			"ja": "「何年」は年をきくときのことばです。「午」は「年」と形がにていますが「ご」と読むので、「何午」はまちがいです。「休」は「何」とにていますが「なん」とは読まないので、「休年」ということばはありません。「何千」は「なんぜん」と読む、べつのことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "何年",
+				"reading": "なんねん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0046",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "ともだちと　でんわで　__はなしました__。",
+		"choices": [
+			"語しました",
+			"読しました",
+			"話しました",
+			"言しました"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "話しました is the past polite form of 話す (はなす): to talk. 語, 読 and 言 share the 言 part and are about words, but they are not read はな, so they cannot be written with しました here.",
+			"ja": "「話しました」は「話す」のていねいな形です。「語」「読」「言」も「言」があることばの字ですが、「はな」とは読まないので、正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "話す",
+				"reading": "はなす"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0047",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この　もんだいの　こたえが　__わかりません__。",
+		"choices": [
+			"分かりません",
+			"今かりません",
+			"半かりません",
+			"父かりません"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "分かりません is the negative polite form of 分かる (わかる): to understand. 今 and 父 have a roof shape like 分, and 半 has 八-like strokes on top, but none of them is read わ.",
+			"ja": "「分かりません」は「分かる」のていねいな「ない」の形です。「今」「父」「半」は上の形が「分」と少しにていますが、「わ」とは読まないので、正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "分かる",
+				"reading": "わかる"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0048",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あの　__おとこのひと__は　わたしの　せんせいです。",
+		"choices": [
+			"男の入",
+			"田の人",
+			"男の八",
+			"男の人"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "男の人 (おとこのひと): man. 田 is only the top part of 男 and is not read おとこ, so 田の人 is wrong. 入 and 八 look very like 人 but are not read ひと, so 男の入 and 男の八 are wrong.",
+			"ja": "「男の人」は大人の男のことです。「田」は「男」の上の部分ですが、「おとこ」とは読まないので、「田の人」はまちがいです。「入」「八」は「人」とよくにていますが、「ひと」とは読まないので、「男の入」「男の八」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "男の人",
+				"reading": "おとこのひと"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0049",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "わたしの　ともだちは　__にほんじん__です。",
+		"choices": [
+			"目本人",
+			"日木人",
+			"日本入",
+			"日本人"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "日本人 (にほんじん): a Japanese person. 目 looks like 日, 木 like 本 and 入 like 人, so 目本人, 日木人 and 日本入 each have one wrong kanji.",
+			"ja": "「日本人」は日本の人のことです。「目」は「日」と、「木」は「本」と、「入」は「人」とにているので、「目本人」「日木人」「日本入」は、どれも一字がまちがっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "日本人",
+				"reading": "にほんじん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0050",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "きょうは　__そら__が　とても　あおいです。",
+		"choices": [
+			"空",
+			"学",
+			"天",
+			"立"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "空 (そら): sky. 天 is also about the sky but alone it is read てん, not そら. 学 has a roof shape like 空, and 立 is another kanji; neither is read そら.",
+			"ja": "「空」は上に見える青いところのことです。「天」も空にかんけいのある字ですが、「そら」とは読みません。「学」は上の形がにていて、「立」もべつの字なので、正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "空",
+				"reading": "そら"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0051",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "はしって、__あし__が　いたく　なりました。",
+		"choices": [
+			"手",
+			"口",
+			"先",
+			"足"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "足 (あし): leg, foot. 手 (hand) and 口 (mouth) are other parts of the body, and 口 is also the top part of 足. 先 has a similar bottom, but none of them is read あし.",
+			"ja": "「足」は体の下のほうで、歩くときに使います。「手」「口」も体の部分ですが、「あし」とは読みません。「口」は「足」の上の部分で、「先」は下の形がにていますが、どれも正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "足",
+				"reading": "あし"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0052",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "みせで　__さかな__を　かいました。",
+		"choices": [
+			"東",
+			"魚",
+			"電",
+			"田"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "魚 (さかな): fish. 田 is the middle part of 魚, and 東 and 電 also have a 田-like box, but none of them is read さかな.",
+			"ja": "「魚」は水の中にいるいきものです。「田」は「魚」のまん中の部分で、「東」「電」にもにた形がありますが、「さかな」とは読まないので、正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "魚",
+				"reading": "さかな"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0053",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "にわに　あかい　__はな__が　さいて　います。",
+		"choices": [
+			"花",
+			"何",
+			"北",
+			"休"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "花 (はな): flower. 何 and 休 have the person part on the left like the bottom of 花, and 北 has a similar right side, but none of them is read はな.",
+			"ja": "「花」はにわなどにさく、きれいなもののことです。「何」「休」は左に「イ」があり、「北」は右の形がにていますが、「はな」とは読まないので、正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "花",
+				"reading": "はな"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0054",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "おさらが　__やっつ__　あります。",
+		"choices": [
+			"人つ",
+			"八つ",
+			"入つ",
+			"大つ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "八つ (やっつ): eight (things). 人 and 入 look very like 八, and 大 is similar, but 人つ, 入つ and 大つ are not words.",
+			"ja": "「八つ」は物の数が八のことです。「人」「入」「大」は「八」と形がにていますが、「人つ」「入つ」「大つ」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "八つ",
+				"reading": "やっつ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0055",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "いすが　__むっつ__　あります。",
+		"choices": [
+			"大つ",
+			"六つ",
+			"立つ",
+			"天つ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "六つ (むっつ): six (things). 大 and 天 look a little like 六, and 立つ is a different word read たつ (to stand), so none of them is read むっつ.",
+			"ja": "「六つ」は物の数が六のことです。「大」「天」は「六」と少し形がにていますが、「大つ」「天つ」ということばはありません。「立つ」は「たつ」と読むべつのことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "六つ",
+				"reading": "むっつ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0056",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__まいとし__、なつに　うみへ　いきます。",
+		"choices": [
+			"母年",
+			"毎午",
+			"毎年",
+			"今年"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "毎年 (まいとし): every year. 母 looks like 毎 and 午 looks like 年, so 母年 and 毎午 are wrong. 今年 is read ことし (this year), a different word.",
+			"ja": "「毎年」はどの年も、という意味です。「母」は「毎」と、「午」は「年」とにているので、「母年」「毎午」はまちがいです。「今年」は「ことし」と読む、べつのことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "毎年",
+				"reading": "まいとし"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0057",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "えきの　__ひがしぐち__で　まって　います。",
+		"choices": [
+			"車口",
+			"東日",
+			"来口",
+			"東口"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "東口 (ひがしぐち): east exit. 車 and 来 look like 東, and 日 looks like 口, so 車口, 来口 and 東日 each have one wrong kanji.",
+			"ja": "「東口」はえきの東がわの出口のことです。「車」「来」は「東」と、「日」は「口」と形がにているので、「車口」「来口」「東日」は、どれも一字がまちがっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "東口",
+				"reading": "ひがしぐち"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0058",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "まいばん　テレビを　__みます__。",
+		"choices": [
+			"見ます",
+			"目ます",
+			"買ます",
+			"聞ます"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "見ます is the polite form of 見る (みる): to watch, to see. 目 is the top part of 見, 買 has a similar bottom, and 聞 is to listen (きく); none of them is written with ます like this.",
+			"ja": "「見ます」は「見る」のていねいな形です。「目」は「見」の上の部分、「買」は下の形がにていて、「聞」は「きく」と読む字です。どれも「み」とは読まないので、正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "見る",
+				"reading": "みる"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0059",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "わたしの　うちは　えきの　__みなみ__に　あります。",
+		"choices": [
+			"西",
+			"北",
+			"円",
+			"南"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "南 (みなみ): south. 西 (にし, west) and 北 (きた, north) are other directions, and 円 has a box shape like 南, but none of them is read みなみ.",
+			"ja": "「南」は「みなみ」と読む方角です。「西（にし）」「北（きた）」もべつの方角で、「円」は形が少しにていますが、「みなみ」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "南",
+				"reading": "みなみ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0060",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "かべに　あたらしい　__かれんだー__が　あります。",
+		"choices": [
+			"カレンダ",
+			"カレンダー",
+			"ガレンダー",
+			"カレソダー"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "カレンダー (calendar) ends with a long ー. カレンダ drops it, ガレンダー has a voiced ガ, and カレソダー has ソ, which looks like ン, in its place.",
+			"ja": "「カレンダー」は日にちが書いてあるものです。さいごをのばすので「カレンダ」はまちがいです。「カ」はにごらないので「ガレンダー」もまちがいで、「カレソダー」は「ン」が形のにた「ソ」になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "カレンダー",
+				"reading": "かれんだー"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0061",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あおい　__しゃつ__を　かいました。",
+		"choices": [
+			"シヤツ",
+			"シャシ",
+			"ツャツ",
+			"シャツ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "シャツ (shirt) has a small ャ and ends with ツ. シヤツ uses a big ヤ, シャシ ends with シ instead of ツ, and ツャツ begins with ツ instead of シ.",
+			"ja": "「シャツ」は上に着るふくです。「ャ」は小さく書くので「シヤツ」はまちがいです。「シ」と「ツ」は形がにているので気をつけましょう。「シャシ」「ツャツ」は、どちらかがちがいます。"
+		},
+		"tests": {
+			"word": {
+				"form": "シャツ",
+				"reading": "しゃつ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0062",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "ちちは　よる　__びーる__を　のみます。",
+		"choices": [
+			"ビール",
+			"ピール",
+			"ビル",
+			"ビーレ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ビール (beer) begins with ビ with two dots and has a long ー. ピール has ピ with a small circle, ビル (building) drops the ー and is another word, and ビーレ has レ instead of ル.",
+			"ja": "「ビール」はおさけの一つです。「ビ」は点をつけるので「ピール」はまちがいです。「ビル」はのばす音がなく、たてもののことです。「ビーレ」は「ル」が「レ」になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "ビール",
+				"reading": "びーる"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0063",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "くろい　__ずぼん__を　はいて　います。",
+		"choices": [
+			"スボン",
+			"ズボソ",
+			"ズポン",
+			"ズボン"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ズボン (trousers) begins with a voiced ズ and has ボ, not ポ. スボン is unvoiced, ズポン has ポ with a small circle, and ズボソ has ソ in place of ン.",
+			"ja": "「ズボン」は足にはくふくです。「ズ」はにごるので「スボン」はまちがいです。「ボ」は「ポ」ではないので「ズポン」もまちがいで、「ズボソ」は「ン」が形のにた「ソ」になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "ズボン",
+				"reading": "ずぼん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0064",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あには　まいにち　__ぱそこん__を　つかいます。",
+		"choices": [
+			"パソコン",
+			"バソコン",
+			"パンコン",
+			"パソユン"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "パソコン (personal computer) begins with パ with a small circle, so バソコン is wrong. パンコン has ン, which looks like ソ, and パソユン has ユ, which looks like コ.",
+			"ja": "「パソコン」はメールを書いたりするきかいです。「パ」は丸をつけるので「バソコン」はまちがいです。「パンコン」は「ソ」が形のにた「ン」に、「パソユン」は「コ」が形のにた「ユ」になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "パソコン",
+				"reading": "ぱそこん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0065",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "でんわばんごうの　さいごは　__ぜろ__です。",
+		"choices": [
+			"セロ",
+			"ゼロ",
+			"ゼコ",
+			"ザロ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ゼロ (zero) begins with a voiced ゼ, so セロ is wrong. ゼコ has コ, which looks like ロ, and ザロ has ザ instead of ゼ.",
+			"ja": "「ゼロ」は数の「0」のことです。「ゼ」はにごるので「セロ」はまちがいです。「ゼコ」は「ロ」が形のにた「コ」に、「ザロ」は「ゼ」が「ザ」になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "ゼロ",
+				"reading": "ぜろ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0066",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "パンと　__ばたー__を　かいました。",
+		"choices": [
+			"パター",
+			"バダー",
+			"バター",
+			"バタ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "バター (butter) begins with a voiced バ, not パ. タ is not voiced, so バダー is wrong, and バタ drops the long ー.",
+			"ja": "「バター」はパンにつけるものです。「バ」は「パ」ではないので「パター」はまちがいです。「タ」はにごらないので「バダー」、のばす音がない「バタ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "バター",
+				"reading": "ばたー"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0067",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__ふぉーく__で　ケーキを　たべます。",
+		"choices": [
+			"フォーク",
+			"フオーク",
+			"フォーワ",
+			"ワォーク"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "フォーク (fork) has a small ォ after フ, so フオーク with a big オ is wrong. フォーワ ends with ワ instead of ク, and ワォーク begins with ワ instead of フ.",
+			"ja": "「フォーク」はたべるときに使うものです。「ォ」は小さく書くので「フオーク」はまちがいです。「フォーワ」はさいごが、「ワォーク」ははじめが、形のにた「ワ」になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "フォーク",
+				"reading": "ふぉーく"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0068",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "つぎの　__ぺーじ__を　よんで　ください。",
+		"choices": [
+			"ページ",
+			"ベージ",
+			"ペーシ",
+			"ペジ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ページ (page) begins with ペ with a small circle, so ベージ is wrong. ジ is voiced (ペーシ is wrong), and ペジ drops the long ー.",
+			"ja": "「ページ」は本の紙一まい一まいのことです。「ペ」は丸をつけるので「ベージ」はまちがいです。「ジ」はにごるので「ペーシ」、のばす音がない「ペジ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "ページ",
+				"reading": "ぺーじ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0069",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__ぼーるぺん__を　かして　ください。",
+		"choices": [
+			"ポールペン",
+			"ボールペン",
+			"ボールベン",
+			"ボルペン"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ボールペン (ballpoint pen) has ボ with two dots and ペ with a small circle. ポールペン and ボールベン mix these up, and ボルペン drops the long ー.",
+			"ja": "「ボールペン」は字を書くものです。「ボ」は点を、「ペ」は丸をつけるので、「ポールペン」「ボールベン」はまちがいです。のばす音がない「ボルペン」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "ボールペン",
+				"reading": "ぼーるぺん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0070",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__まっち__で　ひを　つけます。",
+		"choices": [
+			"マツチ",
+			"マッテ",
+			"マッチ",
+			"ヌッチ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "マッチ (match) has a small ッ, so マツチ with a big ツ is wrong. マッテ has テ, which looks like チ, and ヌッチ has ヌ, which looks like マ.",
+			"ja": "「マッチ」は火をつけるものです。「ッ」は小さく書くので「マツチ」はまちがいです。「マッテ」は「チ」が、「ヌッチ」は「マ」が、形のにたべつの字になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "マッチ",
+				"reading": "まっち"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0071",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "わたしは　えきの　ちかくの　__あぱーと__に　すんで　います。",
+		"choices": [
+			"アバート",
+			"マパート",
+			"アパート",
+			"アパト"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "アパート (apartment) has パ with a small circle, so アバート, with two dots, is wrong. マパート has マ, which looks like ア, and アパト drops the long ー.",
+			"ja": "「アパート」は人がすむたてものです。「パ」は丸をつけるので、点の「アバート」はまちがいです。「マパート」は「ア」が形のにた「マ」になっていて、のばす音がない「アパト」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "アパート",
+				"reading": "あぱーと"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0072",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "えきから　うちまで　二__きろ__です。",
+		"choices": [
+			"ギロ",
+			"キロ",
+			"キコ",
+			"キロー"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "キロ (kilometre, kilogram) is two short sounds. キ is not voiced (ギロ is wrong), コ looks like ロ (キコ is wrong), and there is no long ー (キロー is wrong).",
+			"ja": "「キロ」は長さや重さを言うときに使います。「キ」はにごらないので「ギロ」はまちがいです。「キコ」は「ロ」が形のにた「コ」になっていて、のばさないので「キロー」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "キロ",
+				"reading": "きろ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0073",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この　かみを　十まい　__こぴー__して　ください。",
+		"choices": [
+			"コビー",
+			"ユピー",
+			"コピー",
+			"コピ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "コピー (copy) has ピ with a small circle, so コビー is wrong. ユピー has ユ, which looks like コ, and コピ drops the long ー.",
+			"ja": "「コピー」は同じものを紙にもう一つ作ることです。「ピ」は丸をつけるので「コビー」はまちがいです。「ユピー」は「コ」が形のにた「ユ」になっていて、のばす音がない「コピ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "コピー",
+				"reading": "こぴー"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0074",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "その　__てーぷ__を　とって　ください。",
+		"choices": [
+			"テーブ",
+			"テプ",
+			"テープ",
+			"ラープ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "テープ (tape) ends with プ with a small circle, so テーブ is wrong. テプ drops the long ー, and ラープ has ラ, which looks like テ.",
+			"ja": "「テープ」は物をとめるときなどに使うものです。「プ」は丸をつけるので「テーブ」はまちがいです。のばす音がない「テプ」、「テ」が形のにた「ラ」になっている「ラープ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "テープ",
+				"reading": "てーぷ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0075",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この　__かっぷ__で　おちゃを　のみます。",
+		"choices": [
+			"カップ",
+			"カツプ",
+			"カッブ",
+			"ガップ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "カップ (cup) has a small ッ and プ with a small circle. カツプ has a big ツ, カッブ has ブ with two dots, and ガップ has a voiced ガ.",
+			"ja": "「カップ」はのみものを入れて、のむときに使うものです。「ッ」は小さく書くので「カツプ」はまちがいです。「プ」は丸をつけるので「カッブ」、「カ」はにごらないので「ガップ」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "カップ",
+				"reading": "かっぷ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0076",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "ちちは　ふるい　__れこーど__を　たくさん　もって　います。",
+		"choices": [
+			"レコート",
+			"レユード",
+			"レコード",
+			"レコド"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "レコード (record) ends with a voiced ド, so レコート is wrong. レユード has ユ, which looks like コ, and レコド drops the long ー.",
+			"ja": "「レコード」は音楽を聞くためのまるいものです。「ド」はにごるので「レコート」はまちがいです。「レユード」は「コ」が形のにた「ユ」になっていて、のばす音がない「レコド」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "レコード",
+				"reading": "れこーど"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0077",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__ふぃるむ__を　かいに　いきます。",
+		"choices": [
+			"フィルス",
+			"フィルム",
+			"ヒィルム",
+			"フィレム"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "フィルム (film) ends with ム, so フィルス, with ス, is wrong. ヒィルム begins with ヒ instead of フ, and フィレム has レ instead of ル.",
+			"ja": "「フィルム」は古いカメラに入れるものです。さいごは「ム」なので「フィルス」はまちがいです。「ヒィルム」ははじめが「ヒ」に、「フィレム」は「ル」が「レ」になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "フィルム",
+				"reading": "ふぃるむ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0078",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "うちの　ちかくに　__こんびに__が　あります。",
+		"choices": [
+			"コンビニ",
+			"コンピニ",
+			"ユンビニ",
+			"コソビニ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "コンビニ (convenience store) has ビ with two dots, so コンピニ is wrong. ユンビニ has ユ, which looks like コ, and コソビニ has ソ, which looks like ン.",
+			"ja": "「コンビニ」は夜おそくまで開いている小さい店です。「ビ」は点をつけるので「コンピニ」はまちがいです。「ユンビニ」は「コ」が、「コソビニ」は「ン」が、形のにたべつの字になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "コンビニ",
+				"reading": "こんびに"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0079",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "こどもは　つめたい　__じゅーす__を　のみました。",
+		"choices": [
+			"ジユース",
+			"ジュース",
+			"シュース",
+			"ジューヌ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ジュース (juice) has a small ュ and begins with a voiced ジ. ジユース has a big ユ, シュース has no voicing mark, and ジューヌ has ヌ, which looks like ス.",
+			"ja": "「ジュース」はくだものなどから作るのみものです。「ュ」は小さく書くので「ジユース」はまちがいです。「ジ」はにごるので「シュース」もまちがいで、「ジューヌ」は「ス」が形のにた「ヌ」になっています。"
+		},
+		"tests": {
+			"word": {
+				"form": "ジュース",
+				"reading": "じゅーす"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0080",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "ばんごはんに　__かれー__を　つくりました。",
+		"choices": [
+			"ガレー",
+			"カレ",
+			"カルー",
+			"カレー"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "カレー (curry) begins with an unvoiced カ and ends with a long ー. ガレー has a voiced ガ, カレ drops the ー, and カルー has ル in place of レ.",
+			"ja": "「カレー」はごはんといっしょに食べるりょうりです。「カ」はにごらないので「ガレー」はまちがいです。のばす音がない「カレ」、「レ」が「ル」になっている「カルー」も正しくありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "カレー",
+				"reading": "かれー"
+			}
+		}
 	}
 ]
