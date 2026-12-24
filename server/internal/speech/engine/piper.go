@@ -34,7 +34,7 @@ func (m *Manager) Phonemize(ctx context.Context, lang string, pk Pack, voice, te
 	if err != nil {
 		return nil, err
 	}
-	a, _, err := m.call(ctx, lang, loads{full: full, bare: true}, phonemizeRequest{Type: "phonemize", Voice: voice, Text: text}, "phonemes")
+	a, _, err := m.call(ctx, lang, loads{full: full, bare: true, voice: pk.ID}, phonemizeRequest{Type: "phonemize", Voice: voice, Text: text}, "phonemes")
 	if err != nil {
 		return nil, err
 	}
@@ -65,7 +65,7 @@ func (m *Manager) SynthVITS(ctx context.Context, lang string, pk Pack, ids []int
 	if err != nil {
 		return Samples{}, err
 	}
-	a, payload, err := m.call(ctx, lang, loads{full: full}, vitsSynthRequest{Type: "synth", IDs: ids, Scales: scales}, "samples")
+	a, payload, err := m.call(ctx, lang, loads{full: full, voice: pk.ID}, vitsSynthRequest{Type: "synth", IDs: ids, Scales: scales}, "samples")
 	if err != nil {
 		return Samples{}, err
 	}

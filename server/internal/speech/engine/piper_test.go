@@ -16,7 +16,7 @@ func piperPack(t *testing.T) Pack {
 	if err := os.WriteFile(filepath.Join(dir, "voice.onnx"), []byte("x"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	return Pack{Dir: dir, Vits: "voice.onnx"}
+	return Pack{Dir: dir, Vits: "voice.onnx", ID: filepath.Base(dir)}
 }
 
 // A Piper pack phonemizes without a load (a cache hit needs no model), then
@@ -105,6 +105,33 @@ func TestPiperVoicesHaveTheirOwnSidecars(t *testing.T) {
 	}
 	if !m.Running("de") {
 		t.Error("de is not reported running")
+	}
+}
+
+// A new version of a Piper pack (another directory, the same id) replaces
+// the old version's process in the same slot.
+func TestPiperNewVersionReplacesTheOldProcess(t *testing.T) {
+	logPath := filepath.Join(t.TempDir(), "fake.log")
+	m, _ := newTestManager(t, fake(t, "--log", logPath), Options{})
+	v1, v2 := piperPack(t), piperPack(t)
+	v1.ID, v2.ID = "piper-de-thorsten", "piper-de-thorsten"
+	ctx := context.Background()
+	ids := []int{1, 0, 20, 0, 2}
+	scales := [3]float64{0.5, 1, 0.333}
+	if _, err := m.SynthVITS(ctx, "de", v1, ids, scales); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := m.SynthVITS(ctx, "de", v2, ids, scales); err != nil {
+		t.Fatal(err)
+	}
+	m.mu.Lock()
+	slots := len(m.slots)
+	m.mu.Unlock()
+	if slots != 1 {
+		t.Errorf("%d slots, want 1", slots)
+	}
+	if starts, _ := fakeLog(t, logPath); len(starts) != 2 {
+		t.Errorf("%d starts, want the old process replaced by one new", len(starts))
 	}
 }
 

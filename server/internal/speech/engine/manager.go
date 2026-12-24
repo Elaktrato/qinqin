@@ -80,6 +80,9 @@ type Pack struct {
 	Male   string
 	Dict   string
 	Vits   string
+	// ID is the pack's id: a Piper voice's sidecar slot, so a new version
+	// of the pack replaces the old one's process.
+	ID string
 }
 
 // PackFromManifest is the Pack of an installed speech pack whose files are
@@ -91,7 +94,7 @@ func PackFromManifest(dir string, m pack.Manifest) (Pack, error) {
 		if !ok {
 			return Pack{}, fmt.Errorf("%w: the speech pack %q lacks its model", ErrBadRequest, m.ID)
 		}
-		pk := Pack{Dir: dir, Vits: model.Name}
+		pk := Pack{Dir: dir, Vits: model.Name, ID: m.ID}
 		if _, err := pk.load(DefaultThreads); err != nil {
 			return Pack{}, err
 		}
@@ -182,13 +185,19 @@ type loads struct {
 	// sidecar answers it whatever it has loaded; one is started without a
 	// load, so a Piper cache hit never brings the model back.
 	bare bool
+	// voice is a Piper pack's id (else its model's path).
+	voice string
 }
 
 // slotKey is the slot a load runs in: one per language, and one per Piper
-// voice (each its own pack), so two voices of a language do not take turns
-// replacing each other's model in one process.
+// voice (each its own pack, by id: a new version of it reloads the same
+// slot), so two voices of a language do not take turns replacing each
+// other's model in one process.
 func (ls loads) slotKey(lang string) string {
 	if ls.full.Vits != "" {
+		if ls.voice != "" {
+			return lang + "\x00" + ls.voice
+		}
 		return lang + "\x00" + ls.full.Vits
 	}
 	return lang
