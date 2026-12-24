@@ -9497,7 +9497,7 @@ Answer 200: [ApiWorkspace](API-Types#apiworkspace)
 
 ### DELETE /api/workspaces/{id}
 
-Serves DELETE /api/workspaces/{id}: it deletes one of the caller's workspaces and everything scoped to it in one transaction (workspaces.Delete, one rule per table), then removes the books' content files and the journal photos (a failure there is logged, not fatal: the rows are already gone). 204 on success; unknown and foreign ids are 404; the caller's last workspace is a 409, since a user without any would get every installed language back as defaults on the next list. With ?ifEmpty=1 it deletes only a workspace that holds nothing (workspaces.DeleteIfEmpty) and answers 409 not_empty otherwise: Setup drops the untouched default workspaces of languages not picked.
+Serves DELETE /api/workspaces/{id}: it deletes one of the caller's workspaces and everything scoped to it in one transaction (workspaces.Delete, one rule per table), then removes the books' content files and the journal photos (a failure there is logged, not fatal: the rows are already gone). 204 on success; unknown and foreign ids are 404; the caller's last workspace is a 409, since a user without any would get every installed language back as defaults on the next list. With ?ifEmpty=1 it deletes only a workspace that holds nothing (workspaces.DeleteIfEmpty; the app's session event alone is nothing) and answers 409 not_empty otherwise: Setup drops the untouched default workspaces of languages not picked.
 
 Who: Signed-in user · Token: — · Owner: own object
 

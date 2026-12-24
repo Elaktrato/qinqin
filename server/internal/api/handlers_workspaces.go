@@ -173,8 +173,8 @@ func (s *studyAPI) handleUpdateWorkspace(w http.ResponseWriter, r *http.Request)
 // foreign ids are 404; the caller's last workspace is a 409, since a user
 // without any would get every installed language back as defaults on the
 // next list. With ?ifEmpty=1 it deletes only a workspace that holds
-// nothing (workspaces.DeleteIfEmpty) and answers 409 not_empty otherwise:
-// Setup drops the untouched default workspaces of languages not picked.
+// nothing (workspaces.DeleteIfEmpty; the app's session event alone is
+// nothing) and answers 409 not_empty otherwise: Setup drops the untouched default workspaces of languages not picked.
 func (s *studyAPI) handleDeleteWorkspace(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)

@@ -303,6 +303,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Setup removes the workspaces of the languages you did not pick also when the app had opened in one before Setup
+  (a server with Chinese and Japanese installed kept an empty Japanese workspace beside the Spanish one picked).
 - Search finds a word from its inflected forms, as the Reader does: `comí` finds comer, `valgiau` valgyti, `먹었어요`
   먹다 and `детей` ребёнок, listed before the words that only start the same way. Before, these found nothing or only
   look-alikes such as cómic.
