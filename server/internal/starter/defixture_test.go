@@ -119,13 +119,19 @@ func TestGermanSetNamesItsKeysArticlesAndBothMeanings(t *testing.T) {
 					continue
 				}
 				lined[p.dir][e.Written] = true
-				first := strings.FieldsFunc(r.Value, func(c rune) bool { return c == ' ' || c == '/' || c == ',' })
-				if len(first) > 0 {
-					if article[e.Written] == nil {
-						article[e.Written] = map[string]bool{}
+				// The web's articlesOf: the line's head split on "/", its first part that is der, die or das.
+				head, _, _ := strings.Cut(strings.TrimSpace(r.Value), " ")
+				first := ""
+				for _, a := range strings.Split(strings.ToLower(head), "/") {
+					if a == "der" || a == "die" || a == "das" {
+						first = a
+						break
 					}
-					article[e.Written][first[0]] = true
 				}
+				if article[e.Written] == nil {
+					article[e.Written] = map[string]bool{}
+				}
+				article[e.Written][first] = true
 				break
 			}
 		}
@@ -158,8 +164,8 @@ func TestGermanSetNamesItsKeysArticlesAndBothMeanings(t *testing.T) {
 		if !unicode.IsUpper([]rune(w.Form)[0]) {
 			continue
 		}
-		if len(article[w.Form]) != 1 {
-			t.Errorf("%s: first articles %v, want one", w.Form, article[w.Form])
+		if len(article[w.Form]) != 1 || article[w.Form][""] {
+			t.Errorf("%s: first articles %v, want one of der, die, das", w.Form, article[w.Form])
 		}
 		// A workspace may have only the English or only the Croatian meanings installed: each must give the article.
 		if !lined["enwiktionary-de-en"][w.Form] || (!lined["dewiktionary-hr"][w.Form] && !lined["de-hr-ai"][w.Form]) {

@@ -171,7 +171,7 @@ func TestShippedSets(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(sets) < 5 {
+	if len(sets) < 9 {
 		t.Fatalf("%d sets, want one each for de, es, ja, ko, lt, ms, pt, ru and zh", len(sets))
 	}
 	languages := map[string]bool{}

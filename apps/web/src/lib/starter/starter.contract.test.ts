@@ -37,11 +37,12 @@ describe('starter contract: the rule constants', () => {
 		expect(finalStage('es', { usuallyKana: false })).toBe(fixture.finalStage.es.normal);
 		expect(finalStage('ms', { usuallyKana: false })).toBe(fixture.finalStage.ms.normal);
 		expect(finalStage('lt', { usuallyKana: false })).toBe(fixture.finalStage.lt.normal);
+		expect(finalStage('de', { usuallyKana: false })).toBe(fixture.finalStage.de.normal);
 	});
 });
 
 describe('starter contract: what each stage shows', () => {
-	for (const profile of ['ja', 'zh', 'ru', 'pt', 'ms', 'ko', 'es', 'lt'] as StarterProfile[]) {
+	for (const profile of ['ja', 'zh', 'ru', 'pt', 'ms', 'ko', 'es', 'lt', 'de'] as StarterProfile[]) {
 		for (const row of fixture.stages[profile]) {
 			it(`${profile} stage ${row.stage}`, () => {
 				const spec = stageSpec(profile, row.stage, { usuallyKana: false });

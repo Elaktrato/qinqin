@@ -631,7 +631,7 @@ form, which is the key of every German dictionary (`Katze`, `essen`; the noun Es
 an English and a Croatian review gloss (`glossHr`), because German is learnt here with English meanings
 (`enwiktionary-de-en`) or Croatian ones (`dewiktionary-hr`, `de-hr-ai`); its 158 words reuse the other lists' pictures
 for the same meanings, and every word has a meaning in both languages. A noun's card shows the first article of its
-dictionary's article line (der Hund; der/das Teller gives der). The **project wrote them**: the choice and order of words, the
+dictionary's article line (der Hund; der/das Tee gives der). The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";

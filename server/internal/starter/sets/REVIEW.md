@@ -601,7 +601,7 @@ that name the wrong thing (Fuß noga before stopalo, so it clashes with Bein; Gl
 before torba; null nikakav before nula), non-standard Croatian first (braon, muzika, lađa, bioskop, dite), Junge's
 "dјečak" with a Cyrillic ј; English first meanings (Glas the material, Uhr "o'clock", Kuchen "pie", Fleisch "flesh",
 Messer, weiß); slang and political senses on beginner words (Ei, schlafen, Schnee, Wurst, blau "drunk", braun); Reis's
-article line lists the plural die Reise. Wurst, Polizist, Student, Taxi and Zucker are
+article line lists the plural die Reise. Wurst, Student, Taxi and Zucker are
 candidates for a later round. After the code review the builder swapped Lehrer and Teller for Polizist and Schal:
 English Wiktionary gives them no article line, so an English-meaning workspace would show them bare (the test now
 requires an article line in the English pack and in a Croatian one for every noun); they come back when the English

@@ -80,7 +80,7 @@ stands its standard pronunciation (the entry's `pron` reading) in brackets where
 pronunciation (a loanword such as 버스) shows alone. There is no romanisation (the Korean plan's ruling 8.4).
 Lithuanian (#206) has Russian's stages, its reading the word with its accent marks (the entry's `stress` reading:
 vaĩkas, rankà), falling back to the written word where the dictionary has none. German has Russian's stages too; its reading is a noun
-with the first article of its first `article` reading (die Katze; der/das Teller gives der Teller, the line's first
+with the first article of its first `article` reading (die Katze; der/das Tee gives der Tee, the line's first
 gender being the standard one; `deArticles` in `stages.json`), every other word as written.
 
 - **Kana are shown as the dictionary stores them.** A loanword's reading is katakana (コーヒー) and stays katakana: the
