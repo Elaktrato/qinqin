@@ -131,6 +131,7 @@ export class ListenRunner {
 		}
 		this.index = to;
 		this.current = null;
+		this.phase = 'word';
 		if (wasPlaying || this.status === 'done') this.#start();
 		else {
 			this.status = 'paused';
@@ -160,6 +161,10 @@ export class ListenRunner {
 			const item = this.items[i];
 			p = item === undefined ? Promise.resolve(null) : this.#deps.prepare(item).catch(() => null);
 			this.#prepared.set(i, p);
+			// A word that could not be made ready (offline for a moment) is asked again the next time.
+			void p.then((word) => {
+				if (word === null && this.#prepared.get(i) === p) this.#prepared.delete(i);
+			});
 		}
 		return p;
 	}
@@ -173,6 +178,9 @@ export class ListenRunner {
 				return;
 			}
 			this.status = 'loading';
+			// The page never shows the last word, or its meaning, under the next one's number.
+			if (this.current?.item !== this.items[i]) this.current = null;
+			this.phase = 'word';
 			const word = await this.#ready(i);
 			if (signal.aborted) return;
 			void this.#ready(i + 1);
@@ -217,9 +225,9 @@ export class ListenRunner {
 		if (sentence !== null) {
 			if (!(await step('gap', wait(SHORT_GAP_MS)))) return false;
 			if (!(await step('sentence', say({ text: sentence.text, lang: word.word.lang })))) return false;
-			if (sentence.translation !== '' && word.meaning !== null) {
+			if (sentence.translation !== '') {
 				if (!(await step('gap', wait(SHORT_GAP_MS)))) return false;
-				const translation = { text: sentence.translation, lang: word.meaning.lang };
+				const translation = { text: sentence.translation, lang: sentence.translationLang };
 				if (!(await step('translation', say(translation)))) return false;
 			}
 		}

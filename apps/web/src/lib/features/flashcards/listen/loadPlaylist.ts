@@ -59,7 +59,13 @@ export async function prepareListenWord(
 	item: ListenItem
 ): Promise<PreparedWord | null> {
 	const entry = await getEntryOrOffline(item.entryId, (id) => session.offlineDictionaries.entry(id, session.user));
-	const res = online ? (await resolveAudio(session.caches.audio, [item.entryId]))[String(item.entryId)] : undefined;
+	// Without its recordings (offline, or the lookup failed) the word is still read, by a voice.
+	const res = online
+		? await resolveAudio(session.caches.audio, [item.entryId]).then(
+				(got) => got[String(item.entryId)],
+				() => undefined
+			)
+		: undefined;
 	const dicts = cardDictionaries(
 		session.workspaces.list,
 		workspaceId,
@@ -68,6 +74,7 @@ export async function prepareListenWord(
 	);
 	const faces = buildVocabFaces(entry, null, entry.language, item.reading, dicts);
 	const text = spokenWord(entry, item.reading);
+	const meaning = spokenMeaning(faces.back.glosses);
 	if (text === '') return null;
 	// The natural voice reads a Chinese word with its pinyin (a kana language speaks its reading as the text).
 	const reading = profileOf(entry.language).kana ? undefined : naturalReading(entry.readings, item.reading);
@@ -81,8 +88,8 @@ export async function prepareListenWord(
 			clips: text === entry.written || profileOf(entry.language).kana ? headwordClips(res ?? null) : [],
 			...(reading ? { reading } : {})
 		},
-		meaning: spokenMeaning(faces.back.glosses),
-		sentence: spokenSentence(entry.sentences ?? [])
+		meaning,
+		sentence: spokenSentence(entry.sentences ?? [], meaning?.lang)
 	};
 }
 

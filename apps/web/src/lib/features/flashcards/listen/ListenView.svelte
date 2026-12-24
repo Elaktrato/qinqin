@@ -8,7 +8,9 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
+	import { readAudioSettings } from '#lib/audio/settings.ts';
 	import { keepAwake } from '#lib/native/awake.ts';
+	import { nativeSpeech } from '#lib/native/speech.ts';
 	import { Button, IconButton, PageHead, Select, SwitchRow } from '#lib/ui/index.ts';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { voiceReady } from '../cards/listening';
@@ -22,6 +24,8 @@
 	const app = useApp();
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
+	// The words are read again only when the workspace changes, not when its object is replaced (a settings write).
+	const workspaceId = $derived(session.workspaces.current?.id);
 
 	const storage = listenStorage();
 	let prefs = $state<ListenPrefs>(loadListenPrefs(storage));
@@ -35,7 +39,7 @@
 	let silent = $state(false);
 
 	$effect(() => {
-		const id = workspace?.id;
+		const id = workspaceId;
 		if (id === undefined) return;
 		let live = true;
 		items = null;
@@ -56,12 +60,31 @@
 		};
 	});
 
-	/** True while the study language can be heard: a voice of any kind, or recordings (checked on start). */
-	async function checkVoice(lang: string): Promise<void> {
+	/**
+	 * checkVoice sets `silent` when no voice can say the study language: not the AI voice, not the server's natural
+	 * voice, and no device voice (or the workspace switched it off). Recordings may still play.
+	 */
+	async function checkVoice(lang: string, deviceVoice: boolean): Promise<void> {
+		silent = false;
 		if (session.aiVoice.on && app.offline.online) return;
 		if (session.naturalVoice.mayTry(lang)) await session.naturalVoice.getSpeechStatus().catch(() => undefined);
 		if (session.naturalVoice.usable(lang)) return;
-		silent = !(await voiceReady(lang));
+		silent = !deviceVoice || !(await voiceReady(lang));
+	}
+
+	/**
+	 * unlockSpeech: Safari on iOS speaks only after an utterance started inside a tap, and the first word is said only
+	 * after its entry has loaded: an empty utterance in the tap itself lets the later ones through. Not in the shell,
+	 * whose voice is Android's own.
+	 */
+	function unlockSpeech(): void {
+		if (nativeSpeech() !== null || typeof speechSynthesis === 'undefined') return;
+		if (typeof SpeechSynthesisUtterance === 'undefined') return;
+		try {
+			speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+		} catch {
+			// no speech here: the voices that remain still play
+		}
 	}
 
 	function start(): void {
@@ -88,7 +111,8 @@
 			},
 			() => prefs
 		);
-		void checkVoice(ws.language);
+		unlockSpeech();
+		void checkVoice(ws.language, readAudioSettings(ws.settings).deviceVoice);
 		runner.play();
 	}
 

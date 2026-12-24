@@ -88,7 +88,7 @@ describe('ListenRunner', () => {
 	});
 
 	it('says the word again and the sentence with its translation when asked', async () => {
-		const f = fakeDeps({ 1: word(1, { sentence: { text: 's1', translation: 't1' } }) });
+		const f = fakeDeps({ 1: word(1, { sentence: { text: 's1', translation: 't1', translationLang: 'hr' } }) });
 		const r = new ListenRunner([item(1)], f.deps, options({ pause: 5, repeatWord: true, sentences: true }));
 		r.play();
 		await settle();
@@ -101,9 +101,59 @@ describe('ListenRunner', () => {
 			`wait ${SHORT_GAP_MS}`,
 			'say zh:s1',
 			`wait ${SHORT_GAP_MS}`,
+			'say hr:t1',
+			`wait ${GAP_MS}`
+		]);
+	});
+
+	it('reads the translation in its own language, also for a word without a meaning', async () => {
+		const sentence = { text: 's1', translation: 't1', translationLang: 'en' };
+		const f = fakeDeps({ 1: word(1, { meaning: null, sentence }) });
+		const r = new ListenRunner([item(1)], f.deps, options({ sentences: true }));
+		r.play();
+		await settle();
+		expect(f.log).toEqual([
+			'say zh:w1',
+			'wait 3000',
+			`wait ${SHORT_GAP_MS}`,
+			'say zh:s1',
+			`wait ${SHORT_GAP_MS}`,
 			'say en:t1',
 			`wait ${GAP_MS}`
 		]);
+	});
+
+	it('starts the next word at its first step when moved while paused', async () => {
+		const f = fakeDeps({ 1: word(1), 2: word(2) }, false);
+		const r = new ListenRunner([item(1), item(2)], f.deps, options());
+		r.play();
+		await settle();
+		f.endSay();
+		await settle();
+		expect(r.phase).toBe('meaning');
+		r.pause();
+		r.next();
+		await settle();
+		expect(r.current?.written).toBe('w2');
+		expect(r.phase).toBe('word');
+	});
+
+	it('asks again for a word that could not be made ready', async () => {
+		let calls = 0;
+		const f = fakeDeps({});
+		f.deps.prepare = async (i) => {
+			calls += 1;
+			if (calls === 1) throw new Error('offline');
+			return word(i.entryId);
+		};
+		const r = new ListenRunner([item(1)], f.deps, options());
+		r.play();
+		await settle();
+		expect(r.status).toBe('done');
+		expect(r.heard).toBe(0);
+		r.play();
+		await settle();
+		expect(r.heard).toBe(1);
 	});
 
 	it('skips a word that cannot be made ready', async () => {

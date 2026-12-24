@@ -80,14 +80,39 @@ export function spokenMeaning(groups: readonly VocabGlossGroup[]): SpokenMeaning
 export interface SpokenSentence {
 	text: string;
 	translation: string;
+	/** The language the translation is written in (translationLanguage). */
+	translationLang: string;
+}
+
+/** A sentence pack whose id names its translation language at the end (`de-sentences-tatoeba-hr`: Croatian). */
+const PACK_TRANSLATION = /-sentences-[a-z0-9-]*?-([a-z]{2})$/u;
+
+/**
+ * translationLanguage: the language a sentence's translation is in. A sentence pack names it at the end of its id
+ * (`ru-sentences-tatoeba-de`); a pack that names none translates into English (`zh-sentences-tatoeba`). The
+ * learner's own sentence is translated by them or their AI, in their meaning language (`ownLang`), English when that
+ * is unknown.
+ */
+export function translationLanguage(sentence: Pick<Sentence, 'sourcePack' | 'userId'>, ownLang?: string): string {
+	const pack = sentence.sourcePack?.trim() ?? '';
+	if (pack !== '') return PACK_TRANSLATION.exec(pack)?.[1] ?? 'en';
+	return sentence.userId !== null && ownLang ? ownLang : 'en';
 }
 
 /**
- * spokenSentence: the entry's first example sentence with text, as the entry lists them, with its translation; null
- * when the entry has none.
+ * spokenSentence: the entry's first example sentence with text, as the entry lists them, with its translation and
+ * that translation's language (`ownLang`: the learner's meaning language, for their own sentences); null when the
+ * entry has none.
  */
-export function spokenSentence(sentences: readonly Pick<Sentence, 'hanzi' | 'translation'>[]): SpokenSentence | null {
+export function spokenSentence(
+	sentences: readonly Pick<Sentence, 'hanzi' | 'translation' | 'sourcePack' | 'userId'>[],
+	ownLang?: string
+): SpokenSentence | null {
 	const first = sentences.find((s) => s.hanzi.trim() !== '');
 	if (first === undefined) return null;
-	return { text: first.hanzi.trim(), translation: first.translation.trim() };
+	return {
+		text: first.hanzi.trim(),
+		translation: first.translation.trim(),
+		translationLang: translationLanguage(first, ownLang)
+	};
 }

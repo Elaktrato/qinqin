@@ -332,7 +332,7 @@
 	"flashcards.listen.chooseWorkspace": "Pasirink darbo sritį, kurios žodžių nori klausytis.",
 	"flashcards.listen.done": "{count, plural, one {Baigta: išklausei # žodį.} few {Baigta: išklausei # žodžius.} many {Baigta: išklausei # žodžio.} other {Baigta: išklausei # žodžių.}}",
 	"flashcards.listen.empty": "Kol kas nėra ko klausytis: čia atsiranda žodžiai, kuriuos mokeisi bent kartą.",
-	"flashcards.listen.finish": "Atgal į kaladės",
+	"flashcards.listen.finish": "Atgal į kalades",
 	"flashcards.listen.intro": "Tavo kartotini žodžiai, perskaitomi vienas po kito: žodis, pauzė atsakyti mintyse, tada jo reikšmė. Niekas nevertinama.",
 	"flashcards.listen.length": "Žodžių per kartą",
 	"flashcards.listen.loadFailed": "Nepavyko įkelti tavo žodžių.",

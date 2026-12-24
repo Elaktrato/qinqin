@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { cleanGloss, MAX_SPOKEN_MEANING, spokenMeaning, spokenSentence, spokenWord } from './spoken';
+import {
+	cleanGloss,
+	MAX_SPOKEN_MEANING,
+	spokenMeaning,
+	spokenSentence,
+	spokenWord,
+	translationLanguage
+} from './spoken';
 
 describe('spokenWord', () => {
 	it('says a German noun with its one article', () => {
@@ -76,13 +83,32 @@ describe('spokenMeaning', () => {
 });
 
 describe('spokenSentence', () => {
+	const own = { sourcePack: '', userId: 3 };
 	it('reads the first sentence with text, and its translation', () => {
 		expect(
-			spokenSentence([
-				{ hanzi: ' ', translation: 'x' },
-				{ hanzi: '我饿了。', translation: ' I am hungry. ' }
-			])
-		).toEqual({ text: '我饿了。', translation: 'I am hungry.' });
+			spokenSentence(
+				[
+					{ hanzi: ' ', translation: 'x', ...own },
+					{ hanzi: '我饿了。', translation: ' Ich habe Hunger. ', ...own }
+				],
+				'de'
+			)
+		).toEqual({ text: '我饿了。', translation: 'Ich habe Hunger.', translationLang: 'de' });
 		expect(spokenSentence([])).toBeNull();
+	});
+});
+
+describe('translationLanguage', () => {
+	it('reads the language a sentence pack names at the end of its id, else English', () => {
+		expect(translationLanguage({ sourcePack: 'de-sentences-tatoeba-hr', userId: null })).toBe('hr');
+		expect(translationLanguage({ sourcePack: 'ru-sentences-tatoeba-de', userId: null }, 'hr')).toBe('de');
+		expect(translationLanguage({ sourcePack: 'zh-sentences-tatoeba', userId: null }, 'de')).toBe('en');
+		expect(translationLanguage({ sourcePack: 'zh-sentences-tatoeba-chars', userId: null })).toBe('en');
+		expect(translationLanguage({ sourcePack: 'ja-sentences-openjlpt', userId: null })).toBe('en');
+	});
+
+	it("reads the learner's own sentence in their meaning language, English when unknown", () => {
+		expect(translationLanguage({ sourcePack: '', userId: 4 }, 'hr')).toBe('hr');
+		expect(translationLanguage({ sourcePack: '', userId: 4 })).toBe('en');
 	});
 });
