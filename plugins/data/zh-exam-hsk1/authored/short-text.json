@@ -345,9 +345,9 @@
 		"id": "hsk1-short-text-0039",
 		"section": "reading",
 		"type": "short-text",
-		"passage": {"texts": [{"text": "{我|wǒ}{家|jiā}{那边|nàbiān}{有|yǒu}{一|yí}{个|gè}{小朋友|xiǎopéngyǒu}{叫|jiào}{大|Dà}{明|Míng}，{他|tā}{今年|jīnnián}{六|liù}{岁|suì}，{他|tā}{姐姐|jiějie}{九|jiǔ}{岁|suì}。"}]},
+		"passage": {"texts": [{"text": "{我|wǒ}{家|jiā}{那边|nàbiān}{有|yǒu}{一|yí}{个|gè}{小朋友|xiǎopéngyǒu}{叫|jiào}{大明|Dàmíng}，{他|tā}{今年|jīnnián}{六|liù}{岁|suì}，{他|tā}{姐姐|jiějie}{九|jiǔ}{岁|suì}。"}]},
 		"questions": [
-			{"id": "hsk1-short-text-0039-1", "stem": "{大|Dà}{明|Míng}{今年|jīnnián}{几|jǐ}{岁|suì}？", "choices": ["{六|liù}{岁|suì}", "{九|jiǔ}{岁|suì}", "{三|sān}{岁|suì}"], "answer": 0, "explanation": {"en": "Daming is \"今年六岁\"; nine is his sister's age."}}
+			{"id": "hsk1-short-text-0039-1", "stem": "{大明|Dàmíng}{今年|jīnnián}{几|jǐ}{岁|suì}？", "choices": ["{六|liù}{岁|suì}", "{九|jiǔ}{岁|suì}", "{三|sān}{岁|suì}"], "answer": 0, "explanation": {"en": "Daming is \"今年六岁\"; nine is his sister's age."}}
 		]
 	},
 	{

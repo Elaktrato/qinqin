@@ -587,7 +587,7 @@
 		"id": "hsk2-write-character-0074",
 		"section": "writing",
 		"type": "write-character",
-		"stem": "{这|zhè}{次|cì}{考试|kǎoshì}{她|tā}{是|shì}{我们|wǒmen}{班|bān}{第|dì}{一|yì}（míng）。",
+		"stem": "{这|zhè}{次|cì}{考试|kǎoshì}{她|tā}{是|shì}{我们|wǒmen}{班|bān}{第|dì}{一|yī}（míng）。",
 		"accept": ["名"],
 		"explanation": {"en": "\"第一名\" – first place in the class."}
 	},
@@ -627,7 +627,7 @@
 		"id": "hsk2-write-character-0079",
 		"section": "writing",
 		"type": "write-character",
-		"stem": "{他|tā}{每|měi}{天|tiān}{都|dōu}{是|shì}（dì）{一|yí}{个|gè}{到|dào}{公司|gōngsī}{的|de}。",
+		"stem": "{他|tā}{每|měi}{天|tiān}{都|dōu}{是|shì}（dì）{一|yī}{个|gè}{到|dào}{公司|gōngsī}{的|de}。",
 		"accept": ["第"],
 		"explanation": {"en": "\"第一个到\": he is the first to arrive at the office."}
 	},

@@ -426,7 +426,7 @@
 		"id": "hsk4-short-text-0048",
 		"section": "reading",
 		"type": "short-text",
-		"passage": {"texts": [{"text": "我妈妈特别爱买衣服，可是买回来的很多都没怎么穿过。今年她给自己定了一个规定：每买一件新衣服，就要先送出去一件旧的。"}]},
+		"passage": {"texts": [{"text": "我妈妈特别爱买衣服，可是买回来的很多都没怎么穿过。今年她给自己提了一个要求：每买一件新衣服，就要先送出去一件旧的。"}]},
 		"questions": [
 			{"id": "hsk4-short-text-0048-1", "stem": "妈妈的新规定是：", "choices": ["以后不再买新衣服了", "旧衣服都要送给别人", "衣服的数量不能再增加", "一个月只能买一件衣服"], "answer": 2, "explanation": {"en": "'每买一件新衣服，就要先送出去一件旧的' keeps the number of clothes the same."}}
 		]
@@ -1119,7 +1119,7 @@
 		"id": "hsk4-short-text-0125",
 		"section": "reading",
 		"type": "short-text",
-		"passage": {"texts": [{"text": "以前我出门旅行总要带好几本书，箱子特别重。后来我买了一个电子书，里面能放几千本书，又小又轻。不过看久了眼睛会累，所以在家我还是更喜欢看纸书。"}]},
+		"passage": {"texts": [{"text": "以前我出门旅行总要带好几本书，箱子特别重。后来我买了一个电子书阅读器，里面能放几千本书，又小又轻。不过看久了眼睛会累，所以在家我还是更喜欢看纸书。"}]},
 		"questions": [
 			{"id": "hsk4-short-text-0125-1", "stem": "说话人在家更喜欢看纸书，是因为：", "choices": ["电子书里的书不够多", "电子书带起来太重", "纸书比电子书便宜", "电子书看时间长了眼睛不舒服"], "answer": 3, "explanation": {"en": "He reads paper books at home because \"看久了眼睛会累\"."}}
 		]

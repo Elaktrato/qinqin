@@ -185,7 +185,7 @@
 		"id": "hsk2-match-reply-0015",
 		"section": "reading",
 		"type": "match-reply",
-		"bank": ["{四|sì}{十|shí}{分钟|fēnzhōng}。", "{因为|yīnwèi}{跳舞|tiàowǔ}{很|hěn}{有意思|yǒu yìsi}。", "{这|zhè}{是|shì}{我|wǒ}{第|dì}{一|yí}{次|cì}{来|lái}{这儿|zhèr}。", "{不|bù}{经常|jīngcháng}{去|qù}，{一|yí}{个|gè}{月|yuè}{一|yì}{两|liǎng}{次|cì}。", "{还|hái}{不错|búcuò}，{我|wǒ}{打|dǎ}{了|le}{五|wǔ}{年|nián}{了|le}。", "{去|qù}，{我们|wǒmen}{几|jǐ}{点|diǎn}{出门|chūmén}？"],
+		"bank": ["{四|sì}{十|shí}{分钟|fēnzhōng}。", "{因为|yīnwèi}{跳舞|tiàowǔ}{很|hěn}{有意思|yǒu yìsi}。", "{这|zhè}{是|shì}{我|wǒ}{第|dì}{一|yī}{次|cì}{来|lái}{这儿|zhèr}。", "{不|bù}{经常|jīngcháng}{去|qù}，{一|yí}{个|gè}{月|yuè}{一|yì}{两|liǎng}{次|cì}。", "{还|hái}{不错|búcuò}，{我|wǒ}{打|dǎ}{了|le}{五|wǔ}{年|nián}{了|le}。", "{去|qù}，{我们|wǒmen}{几|jǐ}{点|diǎn}{出门|chūmén}？"],
 		"questions": [
 			{"id": "hsk2-match-reply-0015-1", "stem": "{你|nǐ}{经常|jīngcháng}{游泳|yóuyǒng}{吗|ma}？", "answer": 3, "explanation": {"en": "\"经常……吗\" asks how often; \"一个月一两次\" answers it."}},
 			{"id": "hsk2-match-reply-0015-2", "stem": "{你|nǐ}{跑步|pǎobù}{跑|pǎo}{了|le}{多|duō}{长|cháng}{时间|shíjiān}？", "answer": 0, "explanation": {"en": "\"多长时间\" asks how long; \"四十分钟\" is a length of time."}},

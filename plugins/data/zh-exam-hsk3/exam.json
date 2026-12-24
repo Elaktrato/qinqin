@@ -2767,7 +2767,7 @@
 				},
 				{
 					"id": "hsk3-word-bank-0011-5",
-					"stem": "A：你弟弟早上起得早吗？\nB：不早，他（　　）是最后一个起床的。",
+					"stem": "A：你弟弟早上起得早吗？\nB：不早，他（　　）最后一个起床。",
 					"answer": 2,
 					"explanation": {
 						"en": "总是 'always': he is always the last to get up."
@@ -8038,7 +8038,7 @@
 				},
 				{
 					"id": "hsk3-medium-text-0022-2",
-					"stem": "后来她们每天在哪儿吃早饭？",
+					"stem": "后来他们每天在哪儿吃早饭？",
 					"choices": [
 						"宾馆里的饭馆",
 						"海边的一家饭馆",

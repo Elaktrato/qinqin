@@ -651,7 +651,7 @@
 		"id": "hsk2-short-text-0073",
 		"section": "reading",
 		"type": "short-text",
-		"passage": {"texts": [{"text": "{我|wǒ}{在|zài}{公司|gōngsī}{工作|gōngzuò}{的|de}{第|dì}{一|yì}{年|nián}，{很|hěn}{多|duō}{事情|shìqing}{都|dōu}{不|bú}{会|huì}，{是|shì}{马|Mǎ}{女士|nǚshì}{教|jiāo}{我|wǒ}{的|de}。"}]},
+		"passage": {"texts": [{"text": "{我|wǒ}{在|zài}{公司|gōngsī}{工作|gōngzuò}{的|de}{第|dì}{一|yī}{年|nián}，{很|hěn}{多|duō}{事情|shìqing}{都|dōu}{不|bú}{会|huì}，{是|shì}{马|Mǎ}{女士|nǚshì}{教|jiāo}{我|wǒ}{的|de}。"}]},
 		"questions": [
 			{"id": "hsk2-short-text-0073-1", "stem": "{那|nà}{一|yì}{年|nián}，{马|Mǎ}{女士|nǚshì}：", "choices": ["{帮|bāng}{了|le}{他|tā}{很|hěn}{多|duō}", "{很|hěn}{多|duō}{事情|shìqing}{不|bú}{会|huì}", "{也|yě}{是|shì}{新|xīn}{来|lái}{的|de}"], "answer": 0, "explanation": {"en": "\"是马女士教我的\": Ms Ma taught him; he was the one who could not do things."}}
 		]

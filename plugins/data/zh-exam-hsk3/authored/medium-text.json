@@ -217,7 +217,7 @@
 		"passage": {"texts": [{"text": "放假的时候，我和姐姐去青岛玩儿了五天。我们住的宾馆在海边，在房间里就能看到大海。宾馆的服务员非常热情，每天都告诉我们哪里好玩儿。只是宾馆的早饭很简单，只有面包、鸡蛋和牛奶。后来服务员告诉我们，宾馆后面有一条街，早上有很多卖早饭的小店。从那以后，我们每天都去那条街上吃早饭，又便宜又好吃。"}]},
 		"questions": [
 			{"id": "hsk3-medium-text-0022-1", "stem": "关于那家宾馆，可以知道：", "choices": ["从房间里能看见海", "早饭有很多种", "离海边有点儿远"], "answer": 0, "explanation": {"en": "The text says \"在房间里就能看到大海\"; breakfast was \"很简单\"."}},
-			{"id": "hsk3-medium-text-0022-2", "stem": "后来她们每天在哪儿吃早饭？", "choices": ["宾馆里的饭馆", "海边的一家饭馆", "宾馆附近的一条街上"], "answer": 2, "explanation": {"en": "They went to the street \"宾馆后面\" with small breakfast shops."}}
+			{"id": "hsk3-medium-text-0022-2", "stem": "后来他们每天在哪儿吃早饭？", "choices": ["宾馆里的饭馆", "海边的一家饭馆", "宾馆附近的一条街上"], "answer": 2, "explanation": {"en": "They went to the street \"宾馆后面\" with small breakfast shops."}}
 		]
 	},
 	{
