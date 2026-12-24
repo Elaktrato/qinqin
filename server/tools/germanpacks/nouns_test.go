@@ -91,3 +91,18 @@ func TestNounEntriesKeepTheirArticle(t *testing.T) {
 		}
 	}
 }
+
+// TestPluralOnly: die Leute has no gender and no singular; a noun with a singular is no plural-only noun.
+func TestPluralOnly(t *testing.T) {
+	leute := wEntry{Word: "Leute", Pos: "noun", Forms: []wForm{
+		{Form: "Leute", Tags: []string{"nominative", "plural"}, Article: "die"},
+		{Form: "Leuten", Tags: []string{"dative", "plural"}, Article: "den"},
+	}}
+	haus := wEntry{Word: "Häuser", Pos: "noun", Forms: []wForm{
+		{Form: "Haus", Tags: []string{"nominative", "singular"}, Article: "das"},
+		{Form: "Häuser", Tags: []string{"nominative", "plural"}, Article: "die"},
+	}}
+	if !pluralOnly(leute) || pluralOnly(haus) || pluralOnly(wEntry{Word: "Eltern", Pos: "noun"}) {
+		t.Errorf("pluralOnly: Leute %v, Häuser %v", pluralOnly(leute), pluralOnly(haus))
+	}
+}
