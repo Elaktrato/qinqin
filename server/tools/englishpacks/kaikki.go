@@ -39,6 +39,7 @@ type kLink struct {
 type kSound struct {
 	IPA  string   `json:"ipa"`
 	Tags []string `json:"tags"`
+	Note string   `json:"note"` // "Received Pronunciation, General American, strong form"; "weak form"
 }
 
 type kForm struct {

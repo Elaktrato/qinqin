@@ -225,6 +225,7 @@ func formOnly(e kEntry) bool {
 // American IPA (General American, US); a pronunciation with no region counts as British when the page has no British
 // one, so a word whose single transcription names no accent still has one.
 func pickIPA(sounds []kSound) (rp, us string) {
+	sounds = noteTags(sounds)
 	// tier says how well a pronunciation fits the accent taught (higher is better, 0 is never): British English is
 	// Received Pronunciation, then a UK one, then an untagged one; American English is General American, then a US
 	// one. A line tagged with regional accents only (Scotland, Australia...) and the Standard Southern British lines,
@@ -246,7 +247,7 @@ func pickIPA(sounds []kSound) (rp, us string) {
 			return 3 // UK beside Canada, Australia... (is, fix, two): the countries share it
 		case hasAny(s.Tags, offStandard):
 			return 0
-		case british && len(s.Tags) == 0 && !looksAmerican(s.IPA), !british && len(s.Tags) == 0 && looksAmerican(s.IPA):
+		case british && plain(s.Tags) && !looksAmerican(s.IPA), !british && plain(s.Tags) && looksAmerican(s.IPA):
 			return 2
 		}
 		return 0 // a regional accent alone
@@ -258,6 +259,9 @@ func pickIPA(sounds []kSound) (rp, us string) {
 			v := tier(s, british)
 			if v > 0 && strings.HasPrefix(s.IPA, "/") {
 				v += 10
+			}
+			if v > 0 && slices.Contains(s.Tags, "weak") {
+				v = max(1, v-5) // a weak form (in /ən/, would /wəd/) only when the word has no other
 			}
 			if v > bs {
 				b, bs = s.IPA, v
@@ -295,6 +299,42 @@ func (lx *lexicon) addExtra(a altPage) {
 	l := &lemma{word: a.word, pos: a.pos, ipa: a.ipa, ipaUS: a.ipaUS, forms: a.forms, senses: a.extra}
 	lx.byKey[wpKey(a.word, a.pos)] = l
 	lx.lemmas = append(lx.lemmas, l)
+}
+
+// plain reports whether a pronunciation names no accent (a weak form names none either).
+func plain(tags []string) bool {
+	return !slices.ContainsFunc(tags, func(t string) bool { return t != "weak" })
+}
+
+// noteTags adds the accents and forms a pronunciation's note names to its tags: Wiktionary writes "Received
+// Pronunciation, General American, strong form" or "weak form" there for many function words. A form is "weak" (also
+// "unstressed"); Early Modern English counts as obsolete; any other name becomes a tag ("New Zealand": New-Zealand),
+// so the line is no longer untagged.
+func noteTags(sounds []kSound) []kSound {
+	out := make([]kSound, len(sounds))
+	for i, s := range sounds {
+		out[i] = s
+		if s.Note == "" {
+			continue
+		}
+		tags := slices.Clone(s.Tags)
+		for _, n := range strings.Split(s.Note, ",") {
+			switch n = strings.TrimSpace(n); {
+			case n == "":
+			case strings.Contains(n, "weak") || strings.Contains(n, "unstressed"):
+				tags = append(tags, "weak")
+			case strings.Contains(n, "strong") || strings.Contains(n, "stressed"):
+			case n == "Early Modern" || strings.HasPrefix(n, "Middle"):
+				tags = append(tags, "obsolete")
+			case n == "Standard Southern British":
+				tags = append(tags, "Standard", "Southern")
+			default:
+				tags = append(tags, strings.ReplaceAll(n, " ", "-"))
+			}
+		}
+		out[i].Tags = tags
+	}
+	return out
 }
 
 // rhoticRe finds an r after a vowel that no vowel follows (four /foɹ/, treasure /ˈtɹɛʒəɹ/): Received Pronunciation

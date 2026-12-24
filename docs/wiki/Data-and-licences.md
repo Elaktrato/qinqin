@@ -890,7 +890,8 @@ forms, OpenSubtitles 2018, CC BY-SA 4.0 content; pinned in `server/tools/english
 German or Croatian line:
 
 - `en-words` (language-only, no meanings): every word with its British IPA as its reading (type `ipa`: Received
-  Pronunciation, else a UK line, else an untagged one; a phonemic line before a phonetic one; regional accents never),
+  Pronunciation, else a UK line, else an untagged one; a phonemic line before a phonetic one,
+  a strong form before a weak one (*would* /wʊd/, not /wəd/); regional accents never),
   the American IPA as the attr `ipaUS` when it differs (a word Wiktionary gives only an American IPA has only `ipaUS`; a
   part of speech without sounds takes those of another part of speech of the word), its part of speech, and the attrs
   `variety` (`US`: an American spelling or a word used only in North America) and `spelling` (the British headword of an American spelling:

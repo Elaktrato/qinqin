@@ -375,3 +375,19 @@ func TestReadFormPageNeedsAnInflection(t *testing.T) {
 		t.Errorf("keys: %+v %v", p, ok)
 	}
 }
+
+func TestPickIPANotes(t *testing.T) {
+	n := func(ipa, note string) kSound { return kSound{IPA: ipa, Note: note} }
+	would := []kSound{n("/wəd/", "weak form"), n("/əd/", "weak form"), n("/(w)ʊ(l)d/", "Early Modern, weak form"),
+		n("/wʊd/", "Received Pronunciation, General American, Australia, strong form"), n("/wɵd/", "Standard Southern British, strong form"),
+		n("/wʉd/", "Scotland, Northern Ireland, strong form")}
+	if rp, us := pickIPA(would); rp != "/wʊd/" || us != "" {
+		t.Errorf("would: %q %q", rp, us)
+	}
+	if rp, _ := pickIPA([]kSound{n("/ən/", "weak form")}); rp != "/ən/" {
+		t.Errorf("a weak form alone stays: %q", rp)
+	}
+	if rp, _ := pickIPA([]kSound{n("/ən/", "weak form"), n("/ɪn/", "")}); rp != "/ɪn/" {
+		t.Errorf("in: %q", rp)
+	}
+}
