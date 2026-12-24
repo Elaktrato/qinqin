@@ -143,7 +143,7 @@ All in memory unless noted, per user unless noted.
 | Problem reports (`POST /api/problem-reports`) | 5 an hour per account (429 `rate_limited` with `Retry-After`); 20 waiting as new per person. Wrong reader keys spend the sign-in budget of the client address |
 | Data package downloads | 2 at a time (429 `download_busy`, `Retry-After: 5`) |
 | Staged pack uploads (admin) | 3 at a time for the server |
-| Dictionary lookups and tap segmentation (`GET /api/lookup`, `GET /api/segment/at`, per address even when signed in) | 300 at once per client address, then 20 a second (429 `rate_limited` with `Retry-After`) |
+| Dictionary lookups and tap segmentation (`GET /api/lookup`, `GET /api/segment/at`, per address even when signed in) | 300 at once per client address, then 20 a second (429 `rate_limited` with `Retry-After`); a one-word search (`GET /api/search`) in a language with a lemma table or form index spends one too, unless it is in Chinese or Japanese, a character search, narrowed to a level list, or its hits written as typed already fill its limit, and with none left lists its plain hits instead of a 429 |
 | Text segmentation (`POST /api/segment`) | 6 at a time per user (429 `rate_limited`, `Retry-After: 1`); each request also has a fixed work budget, after which the rest of the text is matched without deinflection |
 
 Request body limits per route are on [API reference](API-Reference#request-body-limits).

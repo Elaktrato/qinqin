@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Search finds the word of an inflected form (contract 290)
+
+- **`dictionary/search.json`, `GET /api/search`**: a query the lookup reads whole as an inflected form (its lemma rules
+  or form index: `comí` → comer, `먹었어요` → 먹다, `valgiau` → valgyti) also finds the words it is a form of, with
+  `source: "form"`, in the lookup's order, after the hits written exactly as typed (capitals, stress and accent marks
+  the query adds aside: `Como` keeps como first; and #835's form words) and before every other hit, a word found as a
+  prefix moving up (`habla` finds hablar first), within the limit. Only an inflection counts (a verb with an attached
+  pronoun too: `comerlo` finds comer), not another spelling or other accents alone, a clitic's pronoun or a
+  contraction's part (`al` does not find a, el), nor a variant-only entry; not for `kind=character`, a `scheme` filter,
+  a query with a space, or Chinese and Japanese (their readings rank in the search). The step spends a token of the
+  `lookup` rate limit; with none left, or when the lookup fails, the search answers its hits without the lookup's form
+  words (#835's stay). The answer's shape is unchanged. The device's search does not do this.
+
 ## Spanish Starter mode (contract 289)
 
 - **Meaning search order** (`offline/search.json`, #207): among the words found by a plain meaning, one whose meaning

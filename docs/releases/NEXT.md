@@ -299,6 +299,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Search finds a word from its inflected forms, as the Reader does: `comí` finds comer, `valgiau` valgyti, `먹었어요`
+  먹다 and `детей` ребёнок, listed before the words that only start the same way. Before, these found nothing or only
+  look-alikes such as cómic.
 - Testing Korean as a new learner: Setup's "I know some already", Settings → What you already know, the level check
   and a study plan now start on a language's word levels, not on its characters (a Korean learner was offered only
   the education Hanja); Korean has the South Korean flag instead of a globe; and pointing inside a Korean word in the Reader or the browser add-on looks up the whole word (교 of
