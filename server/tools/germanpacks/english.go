@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -81,6 +82,7 @@ type enWord struct {
 	genders           []string
 	glosses           []string
 	articles          []string // each meaning's noun entry article line ("" none), beside glosses
+	forms             []bool   // each meaning is an inflected form of another word (Bilder: plural of Bild), beside glosses
 }
 
 // enForm is a form-of meaning of the extract.
@@ -100,6 +102,7 @@ type enRaw struct {
 
 type enRawSense struct {
 	gloss, formOf string
+	derivedOf     string // a noun derived from this word (Lehrer "agent noun of lehren", Freundin "female equivalent of Freund"): a meaning of its own
 	altOf         string // the word this sense is another spelling or form of
 	article       bool   // of an article entry: der, ein and their forms come first
 	nonstandard   bool   // tagged nonstandard, a misspelling, obsolete...
@@ -113,6 +116,42 @@ type enRawSense struct {
 // enSkipPos are the parts of speech left out: names, and entries that are
 // no word of their own.
 var enSkipPos = []string{"name", "character", "symbol", "punct", "affix", "prefix", "suffix", "infix", "interfix", "circumfix", "romanization"}
+
+// enDerivedPrefixes start the gloss of a noun derived from another word: a word of its own with its own article,
+// not an inflected form. Gerunds (das Zahlen beside the plural Zahlen) and adjectival nouns (der Angestellte, whose
+// plural depends on the article) stay form-of meanings.
+var enDerivedPrefixes = []string{"agent noun of ", "verbal noun of ", "female equivalent of ", "male equivalent of ", "feminine of ", "nominalized feminine of ", "diminutive of ", "augmentative of "}
+
+// enDerived tells whether a noun's form-of meaning is a derived word (Lehrer "agent noun of lehren").
+func enDerived(tags []string, gloss string) bool {
+	return !slices.Contains(tags, "adjectival") && enDerivedGloss(gloss)
+}
+
+// enInflectionRe matches the gloss of an inflected form (Bilder "nominative/accusative/genitive plural of Bild").
+var enInflectionRe = regexp.MustCompile(`\b(nominative|genitive|dative|accusative|singular|plural)\b|^inflection of `)
+
+// derivedMeaning is what a derived word's gloss says it means ("agent noun of laufen: runner" is runner), "" when it
+// says only what it comes from; any other gloss as it is.
+func derivedMeaning(g string) string {
+	if !enDerivedGloss(g) {
+		return g
+	}
+	if i := strings.IndexAny(g, ":;"); i >= 0 {
+		return strings.TrimSpace(g[i+1:])
+	}
+	return ""
+}
+
+// enDerivedGloss tells whether a gloss, its qualifiers aside, names a derived word ("(rare) agent noun of schauen").
+func enDerivedGloss(gloss string) bool {
+	gloss = stripQualifiers(gloss)
+	for _, p := range enDerivedPrefixes {
+		if strings.HasPrefix(gloss, p) {
+			return true
+		}
+	}
+	return false
+}
 
 // enArticleWeight puts article entries first: einen is "a, an" before
 // it is a form of the pronoun einer, den is a form of the article der.
@@ -279,7 +318,12 @@ func readEnglish(r io.Reader) (map[string]*enRaw, []string, enStats, error) {
 			}
 			// A form of "the third person singular or plural" (sich) is a
 			// meaning of its own.
-			if len(s.FormOf) > 0 && !strings.Contains(s.FormOf[0].Word, " ") {
+			// A noun's "agent noun of lehren" or "female equivalent of
+			// Freund" is a word of its own (der Lehrer, die Freundin), not an
+			// inflected form: no case or number tag.
+			if len(s.FormOf) > 0 && !strings.Contains(s.FormOf[0].Word, " ") && e.Pos == "noun" && enDerived(s.Tags, g) {
+				rs.derivedOf = cleanText(s.FormOf[0].Word)
+			} else if len(s.FormOf) > 0 && !strings.Contains(s.FormOf[0].Word, " ") {
 				rs.formOf = cleanText(s.FormOf[0].Word)
 				rs.unusable = hasAny(s.Tags, enUnusableTags) || rs.formOf == e.Word
 			}
@@ -385,7 +429,7 @@ func enOrder(raws map[string]*enRaw, order []string, firsts map[string]string) (
 				if s.formOf == "" {
 					n++
 					if first == "" && !s.minor && s.altOf == "" {
-						first = stripQualifiers(s.gloss)
+						first = derivedMeaning(stripQualifiers(s.gloss))
 						// "nominative masculine singular definite article, the"
 						if _, the, ok := strings.Cut(first, "article, "); ok {
 							first = the
@@ -492,7 +536,11 @@ func enOrder(raws map[string]*enRaw, order []string, firsts map[string]string) (
 			es = append(es, weighted{e, w})
 		}
 		slices.SortStableFunc(es, func(a, b weighted) int { return b.weight - a.weight })
-		type meaning struct{ gloss, noun string }
+		wordMeaning := meaning
+		type meaning struct {
+			gloss, noun string
+			form        bool
+		}
 		var major, minor []meaning
 		seenForm := map[string]bool{}
 		for _, e := range es {
@@ -508,10 +556,15 @@ func enOrder(raws map[string]*enRaw, order []string, firsts map[string]string) (
 					seenForm[key] = true
 					g = withMeaning(k, s)
 				}
+				if m := wordMeaning[s.derivedOf]; s.derivedOf != "" && m != "" && !strings.Contains(g, ": ") && !strings.Contains(g, m) &&
+					len(g)+len(m)+5 <= maxEnFormLine {
+					g += " – " + m // "female equivalent of Freund – friend"
+				}
+				m := meaning{g, s.noun, s.formOf != "" && enInflectionRe.MatchString(s.gloss)}
 				if s.minor {
-					minor = append(minor, meaning{g, s.noun})
+					minor = append(minor, m)
 				} else {
-					major = append(major, meaning{g, s.noun})
+					major = append(major, m)
 				}
 			}
 		}
@@ -531,6 +584,7 @@ func enOrder(raws map[string]*enRaw, order []string, firsts map[string]string) (
 			if len(w.glosses) < maxEnSenses && !slices.Contains(w.glosses, m.gloss) {
 				w.glosses = append(w.glosses, m.gloss)
 				w.articles = append(w.articles, m.noun)
+				w.forms = append(w.forms, m.form)
 			}
 		}
 		words[k] = w
@@ -566,9 +620,11 @@ func englishLines(words map[string]*enWord, order []string, forms []enForm, rule
 		st.words++
 		for i, g := range w.glosses {
 			line := dictLine{Written: w.word, Kind: "word", Readings: rs, Glosses: []string{g}}
-			if split {
+			if split || w.forms[i] && len(distinct) > 0 {
 				// Its own noun entry's article: das Gehalt, die Gehälter is
-				// the salary, der Gehalt, die Gehalte the content.
+				// the salary, der Gehalt, die Gehalte the content. An
+				// inflected form's meaning takes none (Bilder: the plural of
+				// Bild is no "der Bilder").
 				line.Readings = nil
 				if a := w.articles[i]; a != "" {
 					line.Readings = append(line.Readings, dictReading{readingArticle, a})
