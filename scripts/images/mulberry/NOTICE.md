@@ -18,9 +18,10 @@ It was derived from, and carries words and glosses of:
   word and the picture's English name, but a Korean row's names the picture only):
   Korean `ko-words` keys (`krdict:<id>`, the entry numbers of the Basic Korean Dictionary,
   National Institute of Korean Language, CC BY-SA 2.0 KR; no Korean text), Russian
-  `ru-words` keys (OpenRussian, <https://en.openrussian.org>, CC BY-SA 4.0), and the
-  German, Spanish, European Portuguese, Lithuanian and Malay words of their English
-  Wiktionary packs (English Wiktionary contributors via kaikki.org, CC BY-SA 4.0) or of
+  `ru-words` keys (OpenRussian, <https://en.openrussian.org>, CC BY-SA 4.0) or
+  `ru-words-wiktionary` keys, and the German, Spanish, European Portuguese, Lithuanian and
+  Malay words of their Wiktionary packs (English and German Wiktionary contributors via
+  kaikki.org, CC BY-SA 4.0) or of
   qinqin's AI word packs (qinqin contributors, CC BY-SA 4.0). These rows are reviewed
   picks (`manual.tsv`): no gloss of those dictionaries is copied.
 - **Mulberry Symbols** 3.6.1 by Steve Lee (<https://mulberrysymbols.org>, CC BY-SA 4.0):
