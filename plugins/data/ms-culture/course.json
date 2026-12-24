@@ -466,6 +466,13 @@
            "translation": {
             "en": "He is very polite to older people."
            }
+          },
+          {
+           "text": "Kita perlu hormat orang tua.",
+           "reading": "",
+           "translation": {
+            "en": "We should respect older people."
+           }
           }
          ]
         },
@@ -771,20 +778,52 @@
       }
      ],
      "words": [
-      "hormat",
+      {
+       "word": "hormat",
+       "meaning": {
+        "en": "respect"
+       }
+      },
       "sopan",
       "budi",
       "kurang ajar",
       "segan",
+      {
+       "word": "malu",
+       "meaning": {
+        "en": "embarrassed; ashamed"
+       }
+      },
       "memalukan",
       "tolong",
       "sila",
       "silakan",
-      "jemput",
-      "maaf",
-      "minta maaf",
+      {
+       "word": "jemput",
+       "meaning": {
+        "en": "to invite; please (do)"
+       }
+      },
+      {
+       "word": "maaf",
+       "meaning": {
+        "en": "sorry; excuse me"
+       }
+      },
+      {
+       "word": "minta maaf",
+       "meaning": {
+        "en": "to apologise"
+       }
+      },
       "terima kasih",
       "tak apa",
+      {
+       "word": "tak payah",
+       "meaning": {
+        "en": "no need; don't bother"
+       }
+      },
       "mungkin",
       "niat",
       "kecewa"
@@ -836,6 +875,13 @@
            "reading": "",
            "translation": {
             "en": "Have a seat. What would you like to drink?"
+           }
+          },
+          {
+           "text": "Tuan rumah menjemput kami masuk.",
+           "reading": "",
+           "translation": {
+            "en": "The host invited us in."
            }
           }
          ]
@@ -1119,7 +1165,12 @@
       "lantai",
       "tikar",
       "tetamu",
-      "tuan rumah",
+      {
+       "word": "tuan rumah",
+       "meaning": {
+        "en": "host"
+       }
+      },
       "melawat",
       "hadiah",
       "buah",
@@ -1476,7 +1527,12 @@
      ],
      "words": [
       "sarapan",
-      "nasi campur",
+      {
+       "word": "nasi campur",
+       "meaning": {
+        "en": "mixed rice"
+       }
+      },
       "nasi",
       "lauk",
       "sambal",
@@ -1492,6 +1548,12 @@
       "haram",
       "air tangan",
       "berkongsi",
+      {
+       "word": "belanja",
+       "meaning": {
+        "en": "to treat (pay for)"
+       }
+      },
       "tambah",
       "kenyang"
      ]
@@ -2977,7 +3039,12 @@
       "perlawanan",
       "juara",
       "hobi",
-      "lepak",
+      {
+       "word": "lepak",
+       "meaning": {
+        "en": "to hang out"
+       }
+      },
       "bersenam",
       "mendaki"
      ]
@@ -3401,7 +3468,12 @@
       "sahur",
       "buka puasa",
       "zakat",
-      "hari raya",
+      {
+       "word": "hari raya",
+       "meaning": {
+        "en": "Hari Raya (Eid)"
+       }
+      },
       "balik kampung",
       "ketupat",
       "rendang",
@@ -3625,6 +3697,13 @@
            "translation": {
             "en": "The work was done together by everyone."
            }
+          },
+          {
+           "text": "Hidup di desa lebih tenang daripada di bandar.",
+           "reading": "",
+           "translation": {
+            "en": "Life in the countryside is calmer than in the city."
+           }
           }
          ]
         }
@@ -3776,12 +3855,27 @@
       "hutan",
       "gotong-royong",
       "rumah panjang",
-      "orang asli",
-      "kaum",
+      {
+       "word": "orang asli",
+       "meaning": {
+        "en": "indigenous peoples (peninsula)"
+       }
+      },
+      {
+       "word": "kaum",
+       "meaning": {
+        "en": "ethnic group"
+       }
+      },
       "loghat",
       "bahasa ibunda",
       "bandar",
-      "desa",
+      {
+       "word": "desa",
+       "meaning": {
+        "en": "countryside; village"
+       }
+      },
       "terkenal"
      ]
     },
@@ -4475,7 +4569,12 @@
      "words": [
       "perumahan",
       "pangsapuri",
-      "sewa",
+      {
+       "word": "sewa",
+       "meaning": {
+        "en": "to rent"
+       }
+      },
       "harga",
       "kos",
       "pinjaman",
@@ -4490,7 +4589,13 @@
       "kertas",
       "plastik",
       "botol",
-      "kereta"
+      "kereta",
+      {
+       "word": "anak muda",
+       "meaning": {
+        "en": "young people"
+       }
+      }
      ]
     }
    ]

@@ -198,17 +198,17 @@
           "hr": "Netko kaže \"Schönen Tag noch!\" Odgovarate ..."
          },
          "answer": {
-          "hr": "Danke, gleichfalls!",
-          "en": "Danke, gleichfalls!"
+          "en": "Danke, gleichfalls!",
+          "hr": "Danke, gleichfalls!"
          },
          "wrong": [
           {
-           "hr": "Freut mich!",
-           "en": "Freut mich!"
+           "en": "Freut mich!",
+           "hr": "Freut mich!"
           },
           {
-           "hr": "Grüß Gott!",
-           "en": "Grüß Gott!"
+           "en": "Grüß Gott!",
+           "hr": "Grüß Gott!"
           }
          ]
         }
@@ -301,17 +301,17 @@
           "hr": "Kako se uljudno obraćate Anni Becker?"
          },
          "answer": {
-          "hr": "Frau Becker",
-          "en": "Frau Becker"
+          "en": "Frau Becker",
+          "hr": "Frau Becker"
          },
          "wrong": [
           {
-           "hr": "Fräulein Anna",
-           "en": "Fräulein Anna"
+           "en": "Fräulein Anna",
+           "hr": "Fräulein Anna"
           },
           {
-           "hr": "Frau Anna",
-           "en": "Frau Anna"
+           "en": "Frau Anna",
+           "hr": "Frau Anna"
           }
          ]
         },
@@ -555,17 +555,17 @@
           "hr": "Pitate policajca za put. Što je ispravno?"
          },
          "answer": {
-          "hr": "Können Sie mir helfen?",
-          "en": "Können Sie mir helfen?"
+          "en": "Können Sie mir helfen?",
+          "hr": "Können Sie mir helfen?"
          },
          "wrong": [
           {
-           "hr": "Kannst du mir helfen?",
-           "en": "Kannst du mir helfen?"
+           "en": "Kannst du mir helfen?",
+           "hr": "Kannst du mir helfen?"
           },
           {
-           "hr": "Könnt ihr mir helfen?",
-           "en": "Könnt ihr mir helfen?"
+           "en": "Könnt ihr mir helfen?",
+           "hr": "Könnt ihr mir helfen?"
           }
          ]
         },
@@ -750,17 +750,17 @@
           "hr": "Koja je molba najuljudnija?"
          },
          "answer": {
-          "hr": "Könnten Sie mir bitte helfen?",
-          "en": "Könnten Sie mir bitte helfen?"
+          "en": "Könnten Sie mir bitte helfen?",
+          "hr": "Könnten Sie mir bitte helfen?"
          },
          "wrong": [
           {
-           "hr": "Helfen Sie mir!",
-           "en": "Helfen Sie mir!"
+           "en": "Helfen Sie mir!",
+           "hr": "Helfen Sie mir!"
           },
           {
-           "hr": "Hilf mir mal!",
-           "en": "Hilf mir mal!"
+           "en": "Hilf mir mal!",
+           "hr": "Hilf mir mal!"
           }
          ]
         },
@@ -770,17 +770,17 @@
           "hr": "Netko vam zahvali. Odgovarate ..."
          },
          "answer": {
-          "hr": "Gern geschehen.",
-          "en": "Gern geschehen."
+          "en": "Gern geschehen.",
+          "hr": "Gern geschehen."
          },
          "wrong": [
           {
-           "hr": "Es tut mir leid.",
-           "en": "Es tut mir leid."
+           "en": "Es tut mir leid.",
+           "hr": "Es tut mir leid."
           },
           {
-           "hr": "Gesundheit!",
-           "en": "Gesundheit!"
+           "en": "Gesundheit!",
+           "hr": "Gesundheit!"
           }
          ]
         }
@@ -876,7 +876,13 @@
       }
      ],
      "words": [
-      "siezen",
+      {
+       "word": "siezen",
+       "meaning": {
+        "en": "to say Sie to someone",
+        "hr": "persirati nekome"
+       }
+      },
       "duzen",
       "höflich",
       "unhöflich",
@@ -1063,17 +1069,17 @@
           "hr": "Niste sigurni s cipelama. Pitate ..."
          },
          "answer": {
-          "hr": "Soll ich die Schuhe ausziehen?",
-          "en": "Soll ich die Schuhe ausziehen?"
+          "en": "Soll ich die Schuhe ausziehen?",
+          "hr": "Soll ich die Schuhe ausziehen?"
          },
          "wrong": [
           {
-           "hr": "Soll ich etwas mitbringen?",
-           "en": "Soll ich etwas mitbringen?"
+           "en": "Soll ich etwas mitbringen?",
+           "hr": "Soll ich etwas mitbringen?"
           },
           {
-           "hr": "Wollen wir uns duzen?",
-           "en": "Wollen wir uns duzen?"
+           "en": "Wollen wir uns duzen?",
+           "hr": "Wollen wir uns duzen?"
           }
          ]
         }
@@ -1178,17 +1184,17 @@
           "hr": "Kako najavljujete da uskoro odlazite?"
          },
          "answer": {
-          "hr": "Wir müssen langsam los.",
-          "en": "Wir müssen langsam los."
+          "en": "Wir müssen langsam los.",
+          "hr": "Wir müssen langsam los."
          },
          "wrong": [
           {
-           "hr": "Kommt rein!",
-           "en": "Kommt rein!"
+           "en": "Kommt rein!",
+           "hr": "Kommt rein!"
           },
           {
-           "hr": "Soll ich etwas mitbringen?",
-           "en": "Soll ich etwas mitbringen?"
+           "en": "Soll ich etwas mitbringen?",
+           "hr": "Soll ich etwas mitbringen?"
           }
          ]
         }
@@ -1489,17 +1495,17 @@
           "hr": "Što kažete kad se kucate čašama piva?"
          },
          "answer": {
-          "hr": "Prost!",
-          "en": "Prost!"
+          "en": "Prost!",
+          "hr": "Prost!"
          },
          "wrong": [
           {
-           "hr": "Mahlzeit!",
-           "en": "Mahlzeit!"
+           "en": "Mahlzeit!",
+           "hr": "Mahlzeit!"
           },
           {
-           "hr": "Gesundheit!",
-           "en": "Gesundheit!"
+           "en": "Gesundheit!",
+           "hr": "Gesundheit!"
           }
          ]
         },
@@ -1653,8 +1659,21 @@
       "Besteck",
       "Serviette",
       "Stammtisch",
-      "ausgeben",
-      "satt"
+      {
+       "word": "ausgeben",
+       "meaning": {
+        "en": "to spend; to buy (a round)",
+        "hr": "potrošiti; častiti (rundom)"
+       }
+      },
+      "satt",
+      {
+       "word": "anstoßen",
+       "meaning": {
+        "en": "to clink glasses",
+        "hr": "kucnuti se čašama"
+       }
+      }
      ]
     }
    ]
@@ -2102,17 +2121,17 @@
           "hr": "Koja je ocjena u Njemačkoj najbolja?"
          },
          "answer": {
-          "hr": "1",
-          "en": "1"
+          "en": "1",
+          "hr": "1"
          },
          "wrong": [
           {
-           "hr": "6",
-           "en": "6"
+           "en": "6",
+           "hr": "6"
           },
           {
-           "hr": "5",
-           "en": "5"
+           "en": "5",
+           "hr": "5"
           }
          ]
         },
@@ -2122,17 +2141,17 @@
           "hr": "Koja je ocjena u Švicarskoj najbolja?"
          },
          "answer": {
-          "hr": "6",
-          "en": "6"
+          "en": "6",
+          "hr": "6"
          },
          "wrong": [
           {
-           "hr": "1",
-           "en": "1"
+           "en": "1",
+           "hr": "1"
           },
           {
-           "hr": "3",
-           "en": "3"
+           "en": "3",
+           "hr": "3"
           }
          ]
         },
@@ -2269,17 +2288,17 @@
           "hr": "Blagdan je u četvrtak. Petak je ..."
          },
          "answer": {
-          "hr": "Brückentag",
-          "en": "Brückentag"
+          "en": "Brückentag",
+          "hr": "Brückentag"
          },
          "wrong": [
           {
-           "hr": "Feierabend",
-           "en": "Feierabend"
+           "en": "Feierabend",
+           "hr": "Feierabend"
           },
           {
-           "hr": "Homeoffice",
-           "en": "Homeoffice"
+           "en": "Homeoffice",
+           "hr": "Homeoffice"
           }
          ]
         }
@@ -2773,7 +2792,14 @@
       "Beleidigung",
       "Schere",
       "Chrysantheme",
-      "Münze"
+      "Münze",
+      {
+       "word": "Pech",
+       "meaning": {
+        "en": "bad luck",
+        "hr": "peh, nesreća"
+       }
+      }
      ]
     },
     {
@@ -2996,13 +3022,13 @@
           "hr": "Što mnoge obitelji gledaju na Staru godinu?"
          },
          "answer": {
-          "hr": "Dinner for One",
-          "en": "Dinner for One"
+          "en": "Dinner for One",
+          "hr": "Dinner for One"
          },
          "wrong": [
           {
-           "hr": "Tatort",
-           "en": "Tatort"
+           "en": "Tatort",
+           "hr": "Tatort"
           },
           {
            "en": "A football match",
@@ -3211,8 +3237,8 @@
           "hr": "Što djeca 6. siječnja pišu na vrata?"
          },
          "answer": {
-          "hr": "C+M+B",
-          "en": "C+M+B"
+          "en": "C+M+B",
+          "hr": "C+M+B"
          },
          "wrong": [
           {
@@ -3326,6 +3352,14 @@
            "translation": {
             "en": "At the Christmas market we drink mulled wine.",
             "hr": "Na božićnom sajmu pijemo kuhano vino."
+           }
+          },
+          {
+           "text": "Am 6. Dezember kommt der Nikolaus.",
+           "reading": "",
+           "translation": {
+            "en": "St Nicholas comes on 6 December.",
+            "hr": "Šestog prosinca dolazi sveti Nikola."
            }
           }
          ]
@@ -3490,10 +3524,16 @@
       "Adventskranz",
       "Volksfest",
       "Weihnachtsmarkt",
-      "Feiertag",
       "Weihnachten",
       "Glühwein",
-      "Bescherung"
+      "Bescherung",
+      {
+       "word": "Nikolaus",
+       "meaning": {
+        "en": "St Nicholas (6 December)",
+        "hr": "sveti Nikola (6. prosinca)"
+       }
+      }
      ]
     },
     {
@@ -3577,17 +3617,17 @@
           "hr": "Koliko saveznih zemalja ima Njemačka?"
          },
          "answer": {
-          "hr": "16",
-          "en": "16"
+          "en": "16",
+          "hr": "16"
          },
          "wrong": [
           {
-           "hr": "9",
-           "en": "9"
+           "en": "9",
+           "hr": "9"
           },
           {
-           "hr": "26",
-           "en": "26"
+           "en": "26",
+           "hr": "26"
           }
          ]
         },
@@ -3597,17 +3637,17 @@
           "hr": "Koliko nacionalnih jezika ima Švicarska?"
          },
          "answer": {
-          "hr": "4",
-          "en": "4"
+          "en": "4",
+          "hr": "4"
          },
          "wrong": [
           {
-           "hr": "1",
-           "en": "1"
+           "en": "1",
+           "hr": "1"
           },
           {
-           "hr": "2",
-           "en": "2"
+           "en": "2",
+           "hr": "2"
           }
          ]
         },
@@ -3696,17 +3736,17 @@
           "hr": "Koje se slovo ne koristi u švicarskom standardnom njemačkom?"
          },
          "answer": {
-          "hr": "ß",
-          "en": "ß"
+          "en": "ß",
+          "hr": "ß"
          },
          "wrong": [
           {
-           "hr": "ä",
-           "en": "ä"
+           "en": "ä",
+           "hr": "ä"
           },
           {
-           "hr": "ü",
-           "en": "ü"
+           "en": "ü",
+           "hr": "ü"
           }
          ]
         },
@@ -3736,17 +3776,17 @@
           "hr": "Na sjeveru i istoku subota se može zvati i ..."
          },
          "answer": {
-          "hr": "Sonnabend",
-          "en": "Sonnabend"
+          "en": "Sonnabend",
+          "hr": "Sonnabend"
          },
          "wrong": [
           {
-           "hr": "Sonntag",
-           "en": "Sonntag"
+           "en": "Sonntag",
+           "hr": "Sonntag"
           },
           {
-           "hr": "Feierabend",
-           "en": "Feierabend"
+           "en": "Feierabend",
+           "hr": "Feierabend"
           }
          ]
         }
@@ -3962,12 +4002,12 @@
          },
          "wrong": [
           {
-           "hr": "Goethe",
-           "en": "Goethe"
+           "en": "Goethe",
+           "hr": "Goethe"
           },
           {
-           "hr": "Mozart",
-           "en": "Mozart"
+           "en": "Mozart",
+           "hr": "Mozart"
           }
          ]
         },
@@ -3977,17 +4017,17 @@
           "hr": "Gdje je rođen Mozart?"
          },
          "answer": {
-          "hr": "Salzburg",
-          "en": "Salzburg"
+          "en": "Salzburg",
+          "hr": "Salzburg"
          },
          "wrong": [
           {
-           "hr": "Bonn",
-           "en": "Bonn"
+           "en": "Bonn",
+           "hr": "Bonn"
           },
           {
-           "hr": "Ulm",
-           "en": "Ulm"
+           "en": "Ulm",
+           "hr": "Ulm"
           }
          ]
         }
@@ -4076,17 +4116,17 @@
           "hr": "Koja poslovica znači da vježba čini majstora?"
          },
          "answer": {
-          "hr": "Übung macht den Meister.",
-          "en": "Übung macht den Meister."
+          "en": "Übung macht den Meister.",
+          "hr": "Übung macht den Meister."
          },
          "wrong": [
           {
-           "hr": "Ende gut, alles gut.",
-           "en": "Ende gut, alles gut."
+           "en": "Ende gut, alles gut.",
+           "hr": "Ende gut, alles gut."
           },
           {
-           "hr": "Das ist nicht mein Bier.",
-           "en": "Das ist nicht mein Bier."
+           "en": "Das ist nicht mein Bier.",
+           "hr": "Das ist nicht mein Bier."
           }
          ]
         }
@@ -4196,7 +4236,13 @@
       "Komponist",
       "Erfindung",
       "erfinden",
-      "Buchdruck",
+      {
+       "word": "Buchdruck",
+       "meaning": {
+        "en": "printing (with movable type)",
+        "hr": "tiskarstvo"
+       }
+      },
       "Wissenschaftler",
       "Sprichwort",
       "Redewendung",
@@ -4204,7 +4250,14 @@
       "Wurst",
       "Übung",
       "Meister",
-      "Dom"
+      "Dom",
+      {
+       "word": "Schloss",
+       "meaning": {
+        "en": "palace, castle",
+        "hr": "dvorac"
+       }
+      }
      ]
     },
     {
@@ -4247,6 +4300,14 @@
            }
           },
           {
+           "text": "Die Kaution beträgt drei Kaltmieten.",
+           "reading": "",
+           "translation": {
+            "en": "The deposit is three months' cold rent.",
+            "hr": "Polog iznosi tri hladne najamnine."
+           }
+          },
+          {
            "text": "Ich wohne seit zwei Jahren in einer WG.",
            "reading": "",
            "translation": {
@@ -4276,6 +4337,14 @@
            "translation": {
             "en": "I'm taking the deposit bottles back.",
             "hr": "Vraćam povratne boce."
+           }
+          },
+          {
+           "text": "Auf diese Flasche gibt es 25 Cent Pfand.",
+           "reading": "",
+           "translation": {
+            "en": "There's a 25-cent deposit on this bottle.",
+            "hr": "Na ovu bocu plaća se 25 centi povratne naknade."
            }
           },
           {
@@ -4455,17 +4524,17 @@
           "hr": "Što je ispravno? (\"prije 20 godina\")"
          },
          "answer": {
-          "hr": "vor zwanzig Jahren",
-          "en": "vor zwanzig Jahren"
+          "en": "vor zwanzig Jahren",
+          "hr": "vor zwanzig Jahren"
          },
          "wrong": [
           {
-           "hr": "seit zwanzig Jahren",
-           "en": "seit zwanzig Jahren"
+           "en": "seit zwanzig Jahren",
+           "hr": "seit zwanzig Jahren"
           },
           {
-           "hr": "für zwanzig Jahren",
-           "en": "für zwanzig Jahren"
+           "en": "für zwanzig Jahren",
+           "hr": "für zwanzig Jahren"
           }
          ]
         }
@@ -4577,8 +4646,6 @@
       "Hausordnung",
       "Mitbewohner",
       "Müll",
-      "Mülltonne",
-      "Altpapier",
       "Restmüll",
       "Mülltrennung",
       "trennen",
@@ -4586,7 +4653,21 @@
       "Überweisung",
       "App",
       "Smartphone",
-      "umziehen"
+      "umziehen",
+      {
+       "word": "Kaution",
+       "meaning": {
+        "en": "rent deposit",
+        "hr": "polog (za stan)"
+       }
+      },
+      {
+       "word": "Pfand",
+       "meaning": {
+        "en": "bottle deposit",
+        "hr": "povratna naknada"
+       }
+      }
      ]
     }
    ]

@@ -68,6 +68,24 @@ manifest's attribution and notice say so. The owner reviews and corrects it late
   uses teacher 2's leihen. Hustensaft and Geldbörse were not made cards (each appears once, as a gloss or in the
   text); Semmel/Brötchen were left for a bakery scene (below).
 
+## Word cards after contract 295
+
+No word had been kept off the lists for its card (the words dropped in review were unused or near-duplicates), so
+nothing was put back. A listed word can now carry the meaning its lesson shows, and 34 listed words whose card showed
+another sense first (or a loose one) got a meaning in English and Croatian; no dictionary key was needed:
+Abflug (departure, not take-off), Schalter (counter, not switch); Billett (ticket in Switzerland, not "driving
+licence"), Gleis, Automat (ticket machine), entwerten (to validate, not to devalue), einfach (one way); weit (far),
+Entschuldigung (excuse me); Aufzug (lift), Stock (floor); frei (not taken); Umkleidekabine (changing room), Pfand
+(bottle deposit, not pawn); Eintritt (admission), Führung (guided tour), Schloss (palace, castle), Blitz (camera
+flash), Ruhetag (closing day); Praxis (doctor's surgery), Rezept (prescription), Hals (throat), Termin
+(appointment), Pflaster (plaster for a cut, not pavement), Gesundheit (health; bless you!); Botschaft (embassy),
+Anzeige (police report); Nummer, Empfang (signal), Nachricht (message), Guthaben (prepaid credit); ausfallen (to be
+cancelled), beschweren (to complain), falsch (wrong). Eight short examples were added so that each of these words is
+in a German line of its unit (Mein Abflug ist um 18 Uhr; Ein Billett nach Bern, bitte; Ich kaufe die Fahrkarte am
+Automaten; Entschuldigung, wo ist die Kirche?; Ich brauche ein Pflaster; Gesundheit! – Danke; Ich möchte zehn Euro
+Guthaben aufladen; Ich möchte mich beschweren). Still 224 words; the real fill places all of them, and every gloss
+line was read.
+
 ## Left for the owner
 
 Larger additions the teachers asked for, which need new units or notes (my recommendation in brackets):

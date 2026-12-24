@@ -14,6 +14,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Course words show the meaning the unit means.** A specialised course can now name the exact dictionary entry of a
+  word (Korean 약 is medicine, not anger) and the meaning its lessons show (Portuguese talão: receipt, not heel). The
+  travel and culture courses use it to bring back words they had to leave out.
 - **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
   each get a specialised travel course beside the base course: 12 units from the airport and tickets to the café,
   shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences
