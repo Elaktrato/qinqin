@@ -52,6 +52,7 @@ var (
 	ErrLanguageRequired = errors.New("workspaces: language is required")
 	ErrInvalidLanguage  = errors.New("workspaces: not a language code")
 	ErrUnknownLanguage  = errors.New("workspaces: language not set up on the server")
+	ErrNotEmpty         = errors.New("workspaces: the workspace holds something")
 )
 
 // NameError refuses a workspace name; its text is the reason, for the

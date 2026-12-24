@@ -17,7 +17,7 @@ const READER_V030_SOURCES: SourceCredit[] = [
 		name: 'Project Gutenberg',
 		url: 'https://www.gutenberg.org/',
 		license: 'Public domain in the USA',
-		notice: 'Nothing from Project Gutenberg is bundled: the server fetches its catalog and, when a user imports one, a Chinese or Japanese text ebook from gutenberg.org. The catalog has no rights column, so each imported book carries the note “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”'
+		notice: "Nothing from Project Gutenberg is bundled: the server fetches its catalog and, when a user imports one, a text ebook in the workspace's language from gutenberg.org. The catalog has no rights column, so each imported book carries the note “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”"
 	},
 	{
 		name: 'opencc-js',

@@ -1,0 +1,3073 @@
+{
+	"version": 1,
+	"language": "zh",
+	"level": "hsk3",
+	"paper": {
+		"scoring": "hsk",
+		"choices": 3,
+		"minutes": 40,
+		"shortMinutes": 15,
+		"types": [
+			{
+				"type": "match-reply",
+				"items": 2,
+				"short": 1,
+				"instruction": {
+					"zh": "为每个句子选出合适的回答。每个选项最多用一次。",
+					"en": "Choose the right reply to each sentence. Each option is used once at most.",
+					"de": "Wähle die passende Antwort auf jeden Satz. Jede Option wird höchstens einmal verwendet.",
+					"es": "Elige la respuesta adecuada para cada frase. Cada opción se usa como mucho una vez.",
+					"hr": "Odaberi odgovarajući odgovor na svaku rečenicu. Svaka se opcija koristi najviše jednom.",
+					"ja": "それぞれの文に合う返事を選んでください。選択肢は一回しか使えません。",
+					"ko": "각 문장에 알맞은 대답을 고르세요. 각 보기는 한 번만 쓸 수 있습니다.",
+					"ms": "Pilih jawapan yang sesuai bagi setiap ayat. Setiap pilihan digunakan sekali sahaja."
+				}
+			},
+			{
+				"type": "word-bank",
+				"items": 2,
+				"short": 1,
+				"instruction": {
+					"zh": "选择合适的词语填空。每个词语最多用一次。",
+					"en": "Fill each gap with the right word from the list. Each word is used once at most.",
+					"de": "Fülle jede Lücke mit dem passenden Wort aus der Liste. Jedes Wort wird höchstens einmal verwendet.",
+					"es": "Completa cada hueco con la palabra adecuada de la lista. Cada palabra se usa como mucho una vez.",
+					"hr": "Popuni svaku prazninu odgovarajućom riječju s popisa. Svaka se riječ koristi najviše jednom.",
+					"ja": "リストから合う言葉を選んで、空欄に入れてください。言葉は一回しか使えません。",
+					"ko": "목록에서 알맞은 단어를 골라 빈칸을 채우세요. 각 단어는 한 번만 쓸 수 있습니다.",
+					"ms": "Isi setiap tempat kosong dengan perkataan yang sesuai daripada senarai. Setiap perkataan digunakan sekali sahaja."
+				}
+			},
+			{
+				"type": "short-text",
+				"items": 6,
+				"short": 2,
+				"instruction": {
+					"zh": "阅读短文，选出正确答案。",
+					"en": "Read the short text and choose the right answer.",
+					"de": "Lies den kurzen Text und wähle die richtige Antwort.",
+					"es": "Lee el texto breve y elige la respuesta correcta.",
+					"hr": "Pročitaj kratki tekst i odaberi točan odgovor.",
+					"ja": "短い文章を読んで、正しい答えを選んでください。",
+					"ko": "짧은 글을 읽고 알맞은 답을 고르세요.",
+					"ms": "Baca teks pendek itu dan pilih jawapan yang betul."
+				}
+			},
+			{
+				"type": "medium-text",
+				"items": 2,
+				"short": 1,
+				"instruction": {
+					"zh": "阅读短文，选出正确答案。",
+					"en": "Read the text and choose the right answer to each question.",
+					"de": "Lies den Text und wähle zu jeder Frage die richtige Antwort.",
+					"es": "Lee el texto y elige la respuesta correcta a cada pregunta.",
+					"hr": "Pročitaj tekst i odaberi točan odgovor na svako pitanje.",
+					"ja": "文章を読んで、それぞれの質問の正しい答えを選んでください。",
+					"ko": "글을 읽고 각 질문에 알맞은 답을 고르세요.",
+					"ms": "Baca teks itu dan pilih jawapan yang betul bagi setiap soalan."
+				}
+			},
+			{
+				"type": "write-character",
+				"items": 5,
+				"short": 2,
+				"instruction": {
+					"zh": "根据拼音写汉字。",
+					"en": "Write the character for the pinyin in brackets.",
+					"de": "Schreibe das Schriftzeichen zum Pinyin in Klammern.",
+					"es": "Escribe el carácter que corresponde al pinyin entre paréntesis.",
+					"hr": "Napiši znak za pinyin u zagradi.",
+					"ja": "かっこの中のピンインに合う漢字を書いてください。",
+					"ko": "괄호 안의 병음에 맞는 한자를 쓰세요.",
+					"ms": "Tulis aksara bagi pinyin dalam kurungan."
+				}
+			}
+		]
+	},
+	"items": [
+		{
+			"id": "hsk3-match-reply-0001",
+			"section": "reading",
+			"type": "match-reply",
+			"bank": [
+				"没关系，我也刚到。",
+				"不是，那是我哥哥的。",
+				"好的，我下午给他打电话。",
+				"太好了！我们几点出发？",
+				"不用了，我自己能拿。",
+				"我觉得有点儿冷，你把门关上吧。"
+			],
+			"questions": [
+				{
+					"id": "hsk3-match-reply-0001-1",
+					"stem": "对不起，路上车太多，我来晚了。",
+					"answer": 0,
+					"explanation": {
+						"en": "An apology for being late is answered with 没关系 (\"no problem\")."
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0001-2",
+					"stem": "这辆自行车是你的吗？",
+					"answer": 1,
+					"explanation": {
+						"en": "A yes/no question about whose bike it is: \"No, it's my older brother's.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0001-3",
+					"stem": "明天天气不错，我们去爬山吧。",
+					"answer": 3,
+					"explanation": {
+						"en": "A suggestion to go hiking is welcomed with \"Great! What time do we leave?\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0001-4",
+					"stem": "你的东西太多了，我帮你拿吧。",
+					"answer": 4,
+					"explanation": {
+						"en": "An offer to help carry things is turned down politely: \"No need, I can carry them myself.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0001-5",
+					"stem": "王经理让你给他回个电话。",
+					"answer": 2,
+					"explanation": {
+						"en": "A message to call the manager back is answered with \"OK, I'll call him this afternoon.\""
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-match-reply-0002",
+			"section": "reading",
+			"type": "match-reply",
+			"bank": [
+				"我已经吃过了，你们去吧。",
+				"在桌子上，你自己找一下。",
+				"他病了，今天在家休息。",
+				"还没有，我打算周末去买。",
+				"坐地铁吧，比打车快多了。",
+				"一共八十五块。"
+			],
+			"questions": [
+				{
+					"id": "hsk3-match-reply-0002-1",
+					"stem": "你看见我的手机了吗？",
+					"answer": 1,
+					"explanation": {
+						"en": "\"Have you seen my phone?\" is answered with where it is: \"On the table.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0002-2",
+					"stem": "小李今天怎么没来上班？",
+					"answer": 2,
+					"explanation": {
+						"en": "怎么没来 asks why he didn't come; the reason is that he is ill."
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0002-3",
+					"stem": "我们怎么去机场？",
+					"answer": 4,
+					"explanation": {
+						"en": "怎么去 asks how to get there: \"Take the underground, it's much faster than a taxi.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0002-4",
+					"stem": "你的新电脑买了吗？",
+					"answer": 3,
+					"explanation": {
+						"en": "\"Have you bought the new computer?\" — \"Not yet, I plan to buy it at the weekend.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0002-5",
+					"stem": "我们去吃饭，你一起来吗？",
+					"answer": 0,
+					"explanation": {
+						"en": "An invitation to eat together is declined because the speaker has already eaten."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-match-reply-0003",
+			"section": "reading",
+			"type": "match-reply",
+			"bank": [
+				"对，我昨天刚到北京。",
+				"八点半，你别迟到。",
+				"不太远，走路十分钟就到。",
+				"没问题，你什么时候要？",
+				"我也不知道，你问问老师吧。",
+				"谢谢，这是我妈妈送给我的。"
+			],
+			"questions": [
+				{
+					"id": "hsk3-match-reply-0003-1",
+					"stem": "你来北京了？什么时候到的？",
+					"answer": 0,
+					"explanation": {
+						"en": "The question asks when he arrived in Beijing: \"Yes, I only arrived yesterday.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0003-2",
+					"stem": "明天的会几点开始？",
+					"answer": 1,
+					"explanation": {
+						"en": "几点 asks the time: \"Half past eight, don't be late.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0003-3",
+					"stem": "你的手表真漂亮！",
+					"answer": 5,
+					"explanation": {
+						"en": "A compliment on the watch is answered with thanks and where it came from."
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0003-4",
+					"stem": "能把你的词典借我用一下吗？",
+					"answer": 3,
+					"explanation": {
+						"en": "A request to borrow the dictionary: \"No problem, when do you need it?\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0003-5",
+					"stem": "你家离学校远吗？",
+					"answer": 2,
+					"explanation": {
+						"en": "远吗 asks the distance: \"Not very far, ten minutes on foot.\""
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-match-reply-0004",
+			"section": "reading",
+			"type": "match-reply",
+			"bank": [
+				"我觉得蓝色的更好看。",
+				"好啊，我正想休息一下。",
+				"我在超市，马上就回家。",
+				"因为他生病了。",
+				"他是我们公司新来的经理。",
+				"我已经买好了。"
+			],
+			"questions": [
+				{
+					"id": "hsk3-match-reply-0004-1",
+					"stem": "你现在在哪儿呢？",
+					"answer": 2,
+					"explanation": {
+						"en": "在哪儿 asks where: \"I'm at the supermarket, I'll be home soon.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0004-2",
+					"stem": "站在门口的那个人是谁？",
+					"answer": 4,
+					"explanation": {
+						"en": "是谁 asks who the man is: \"Our company's new manager.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0004-3",
+					"stem": "这两件衬衫，你喜欢哪件？",
+					"answer": 0,
+					"explanation": {
+						"en": "哪件 asks which one: \"I think the blue one looks better.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0004-4",
+					"stem": "咱们去喝杯咖啡吧？",
+					"answer": 1,
+					"explanation": {
+						"en": "An invitation to coffee is accepted: \"Sure, I was just about to take a break.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0004-5",
+					"stem": "明天的火车票你买了吗？",
+					"answer": 5,
+					"explanation": {
+						"en": "Asked whether the train ticket is bought: \"I've already bought it.\""
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-match-reply-0005",
+			"section": "reading",
+			"type": "match-reply",
+			"bank": [
+				"别担心，医生说没什么大问题。",
+				"我们坐出租车去吧。",
+				"今天太晚了，明天再说吧。",
+				"是啊，比昨天热多了。",
+				"不好意思，我打错了。",
+				"可以，但是别动我的电脑。"
+			],
+			"questions": [
+				{
+					"id": "hsk3-match-reply-0005-1",
+					"stem": "你奶奶的病怎么样了？",
+					"answer": 0,
+					"explanation": {
+						"en": "Asked about grandmother's illness: \"Don't worry, the doctor says it's nothing serious.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0005-2",
+					"stem": "今天天气真热啊！",
+					"answer": 3,
+					"explanation": {
+						"en": "Agreeing about the heat: \"Yes, much hotter than yesterday.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0005-3",
+					"stem": "喂，你找谁？",
+					"answer": 4,
+					"explanation": {
+						"en": "On the phone, \"Who do you want?\" — the caller has dialled the wrong number."
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0005-4",
+					"stem": "我能进你的房间看看吗？",
+					"answer": 5,
+					"explanation": {
+						"en": "Asking to come into the room: \"Yes, but change your shoes first.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0005-5",
+					"stem": "快八点了，公交车还没来。",
+					"answer": 1,
+					"explanation": {
+						"en": "The bus has not come and it is late: \"Let's take a taxi.\""
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-match-reply-0006",
+			"section": "reading",
+			"type": "match-reply",
+			"bank": [
+				"当然记得，她是我的同学。",
+				"这个周末我要去看奶奶。",
+				"一点儿也不难。",
+				"还没呢，等一会儿再吃。",
+				"冰箱里还有一些。",
+				"他去机场接朋友了。"
+			],
+			"questions": [
+				{
+					"id": "hsk3-match-reply-0006-1",
+					"stem": "你吃饭了吗？",
+					"answer": 3,
+					"explanation": {
+						"en": "Asked whether they have eaten: \"Not yet, I'll eat in a while.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0006-2",
+					"stem": "你还记得王小雨吗？",
+					"answer": 0,
+					"explanation": {
+						"en": "记得吗 asks whether they remember her: \"Of course, she was my classmate.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0006-3",
+					"stem": "家里还有牛奶吗？",
+					"answer": 4,
+					"explanation": {
+						"en": "Asked whether there is milk left: \"There's still some in the fridge.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0006-4",
+					"stem": "你觉得这次考试难不难？",
+					"answer": 2,
+					"explanation": {
+						"en": "难不难 asks if the exam was hard: \"Not hard at all.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0006-5",
+					"stem": "小张怎么不在办公室？",
+					"answer": 5,
+					"explanation": {
+						"en": "Asked why Xiao Zhang is not in the office: he went to the airport to meet a friend."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-match-reply-0007",
+			"section": "reading",
+			"type": "match-reply",
+			"bank": [
+				"我今天不太舒服。",
+				"好的，我下次一定注意。",
+				"两个，一个儿子，一个女儿。",
+				"那我们换一个时间吧。",
+				"就在前面，往右走就到了。",
+				"因为我想去中国工作。"
+			],
+			"questions": [
+				{
+					"id": "hsk3-match-reply-0007-1",
+					"stem": "你为什么学习汉语？",
+					"answer": 5,
+					"explanation": {
+						"en": "为什么 asks the reason: \"Because I want to work in China.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0007-2",
+					"stem": "请问，洗手间在哪儿？",
+					"answer": 4,
+					"explanation": {
+						"en": "Asking for the toilet: \"Just ahead, turn right and you're there.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0007-3",
+					"stem": "你上课又迟到了。",
+					"answer": 1,
+					"explanation": {
+						"en": "A rebuke for being late again is answered with a promise to be careful next time."
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0007-4",
+					"stem": "你有几个孩子？",
+					"answer": 2,
+					"explanation": {
+						"en": "几个孩子 asks how many: \"Two, a son and a daughter.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0007-5",
+					"stem": "星期五下午我有事，不能去了。",
+					"answer": 3,
+					"explanation": {
+						"en": "Someone can't come on Friday afternoon: \"Then let's pick another time.\""
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-match-reply-0008",
+			"section": "reading",
+			"type": "match-reply",
+			"bank": [
+				"不用谢，这是我应该做的。",
+				"我想要一杯绿茶。",
+				"你说得对，我们走吧。",
+				"对不起，大一号的已经卖完了。",
+				"一个星期两次。",
+				"我觉得还可以，就是有点儿贵。"
+			],
+			"questions": [
+				{
+					"id": "hsk3-match-reply-0008-1",
+					"stem": "你经常去游泳吗？",
+					"answer": 4,
+					"explanation": {
+						"en": "经常 asks how often: \"Twice a week.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0008-2",
+					"stem": "你好，有大一号的吗？",
+					"answer": 3,
+					"explanation": {
+						"en": "Asked for a bigger size, the shop assistant says the bigger ones are sold out."
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0008-3",
+					"stem": "你觉得这家饭馆怎么样？",
+					"answer": 5,
+					"explanation": {
+						"en": "怎么样 asks for an opinion: \"Not bad, just a bit expensive.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0008-4",
+					"stem": "真是太谢谢你了！",
+					"answer": 0,
+					"explanation": {
+						"en": "Thanks are answered with 不用谢."
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0008-5",
+					"stem": "你喝点儿什么？",
+					"answer": 1,
+					"explanation": {
+						"en": "Asked what they'd like to drink: \"A cup of green tea.\""
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-match-reply-0009",
+			"section": "reading",
+			"type": "match-reply",
+			"bank": [
+				"她在楼下等你呢。",
+				"我在忙结婚的事，下个月就结婚了。",
+				"我们从九点开始上课。",
+				"我也不会，我们去问问别人吧。",
+				"你先坐一下，他马上回来。",
+				"雨这么大，我们还是别去了。"
+			],
+			"questions": [
+				{
+					"id": "hsk3-match-reply-0009-1",
+					"stem": "你看见小李了吗？",
+					"answer": 0,
+					"explanation": {
+						"en": "Asked whether they have seen Xiao Li: \"She's waiting for you downstairs.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0009-2",
+					"stem": "天又下雨了，我们还去爬山吗？",
+					"answer": 5,
+					"explanation": {
+						"en": "With heavy rain, the reply suggests not going."
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0009-3",
+					"stem": "王老师在吗？我有问题想问他。",
+					"answer": 4,
+					"explanation": {
+						"en": "Teacher Wang is out: \"Sit down a moment, he'll be right back.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0009-4",
+					"stem": "好久不见，你最近忙什么呢？",
+					"answer": 1,
+					"explanation": {
+						"en": "Asked what they've been busy with: \"Getting ready for my wedding next month.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0009-5",
+					"stem": "这道题你会做吗？",
+					"answer": 3,
+					"explanation": {
+						"en": "Asked if they can do the exercise: \"I can't either, let's ask someone.\""
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-match-reply-0010",
+			"section": "reading",
+			"type": "match-reply",
+			"bank": [
+				"今天不行，我晚上还有课。",
+				"还行，就是人太多了。",
+				"我跟你一起去吧。",
+				"我觉得你应该多锻炼身体。",
+				"你放在桌子上就可以了。",
+				"听说明天会下雪。"
+			],
+			"questions": [
+				{
+					"id": "hsk3-match-reply-0010-1",
+					"stem": "这些书放在哪儿？",
+					"answer": 4,
+					"explanation": {
+						"en": "Asked where to put the books: \"Just leave them on the table.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0010-2",
+					"stem": "晚上一起去看电影怎么样？",
+					"answer": 0,
+					"explanation": {
+						"en": "An invitation for tonight is declined: \"Not today, I have a class this evening.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0010-3",
+					"stem": "我最近总是觉得很累。",
+					"answer": 3,
+					"explanation": {
+						"en": "Someone feels tired all the time: \"You should exercise more.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0010-4",
+					"stem": "你们昨天去的那个公园怎么样？",
+					"answer": 1,
+					"explanation": {
+						"en": "Asked about the park: \"Not bad, just too crowded.\""
+					}
+				},
+				{
+					"id": "hsk3-match-reply-0010-5",
+					"stem": "我要去银行，你去吗？",
+					"answer": 2,
+					"explanation": {
+						"en": "Asked whether they are coming to the bank: \"I'll go with you.\""
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-word-bank-0001",
+			"section": "reading",
+			"type": "word-bank",
+			"bank": [
+				"健康",
+				"突然",
+				"习惯",
+				"满意",
+				"安静",
+				"经过"
+			],
+			"questions": [
+				{
+					"id": "hsk3-word-bank-0001-1",
+					"stem": "图书馆里很（　　），大家都在看书。",
+					"answer": 4,
+					"explanation": {
+						"en": "安静 \"quiet\": a library where everyone is reading."
+					},
+					"tests": {
+						"word": {
+							"form": "安静",
+							"reading": "ānjìng"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0001-2",
+					"stem": "他每天早上都去跑步，所以身体很（　　）。",
+					"answer": 0,
+					"explanation": {
+						"en": "健康 \"healthy\": running every morning keeps him fit."
+					},
+					"tests": {
+						"word": {
+							"form": "健康",
+							"reading": "jiànkāng"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0001-3",
+					"stem": "我来这儿才一个月，还不太（　　）这里的天气。",
+					"answer": 2,
+					"explanation": {
+						"en": "习惯 as a verb, \"to be used to\": 不习惯这里的天气."
+					},
+					"tests": {
+						"word": {
+							"form": "习惯",
+							"reading": "xíguàn"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0001-4",
+					"stem": "刚才还是晴天，（　　）就下起雨来了。",
+					"answer": 1,
+					"explanation": {
+						"en": "突然 \"suddenly\": a sunny sky turns to rain without warning."
+					},
+					"tests": {
+						"word": {
+							"form": "突然",
+							"reading": "tūrán"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0001-5",
+					"stem": "老师对他的回答很（　　），让他坐下了。",
+					"answer": 3,
+					"explanation": {
+						"en": "对……很满意 \"to be satisfied with\"."
+					},
+					"tests": {
+						"word": {
+							"form": "满意",
+							"reading": "mǎnyì"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-word-bank-0002",
+			"section": "reading",
+			"type": "word-bank",
+			"bank": [
+				"检查",
+				"打算",
+				"附近",
+				"可能",
+				"地方",
+				"一般"
+			],
+			"questions": [
+				{
+					"id": "hsk3-word-bank-0002-1",
+					"stem": "A：放假了，你有什么（　　）？\nB：我想去北京看看。",
+					"answer": 1,
+					"explanation": {
+						"en": "打算 as a noun, \"plan\": 有什么打算 \"what are your plans?\""
+					},
+					"tests": {
+						"word": {
+							"form": "打算",
+							"reading": "dǎsuan"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0002-2",
+					"stem": "A：你家（　　）有超市吗？\nB：有，走五分钟就到了。",
+					"answer": 2,
+					"explanation": {
+						"en": "附近 \"nearby\": 你家附近 \"near your home\"."
+					},
+					"tests": {
+						"word": {
+							"form": "附近",
+							"reading": "fùjìn"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0002-3",
+					"stem": "A：这家饭馆的菜怎么样？\nB：很（　　），没有你说的那么好吃。",
+					"answer": 5,
+					"explanation": {
+						"en": "一般 here means \"ordinary, so-so\": not as good as you said."
+					},
+					"tests": {
+						"word": {
+							"form": "一般",
+							"reading": "yìbān"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0002-4",
+					"stem": "A：医生，我的病没什么问题吧？\nB：别担心，再（　　）一下就知道了。",
+					"answer": 0,
+					"explanation": {
+						"en": "检查 \"to examine\": the doctor needs to check once more."
+					},
+					"tests": {
+						"word": {
+							"form": "检查",
+							"reading": "jiǎnchá"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0002-5",
+					"stem": "A：他怎么还没到？\nB：（　　）是路上车太多了，我们再等等吧。",
+					"answer": 3,
+					"explanation": {
+						"en": "可能 \"maybe\": B guesses the reason for the delay."
+					},
+					"tests": {
+						"word": {
+							"form": "可能",
+							"reading": "kěnéng"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-word-bank-0003",
+			"section": "reading",
+			"type": "word-bank",
+			"bank": [
+				"一定",
+				"参加",
+				"简单",
+				"打扫",
+				"附近",
+				"检查"
+			],
+			"questions": [
+				{
+					"id": "hsk3-word-bank-0003-1",
+					"stem": "这道题很（　　），我一分钟就做完了。",
+					"answer": 2,
+					"explanation": {
+						"en": "简单 \"simple\": done in a minute."
+					},
+					"tests": {
+						"word": {
+							"form": "简单",
+							"reading": "jiǎndān"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0003-2",
+					"stem": "明天的比赛你（　　）要来看啊！",
+					"answer": 0,
+					"explanation": {
+						"en": "一定 \"be sure to\": 一定要来."
+					},
+					"tests": {
+						"word": {
+							"form": "一定",
+							"reading": "yídìng"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0003-3",
+					"stem": "我家（　　）有一个很大的超市。",
+					"answer": 4,
+					"explanation": {
+						"en": "附近 \"nearby\": 我家附近."
+					},
+					"tests": {
+						"word": {
+							"form": "附近",
+							"reading": "fùjìn"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0003-4",
+					"stem": "考试结束以前，最好再（　　）一下。",
+					"answer": 5,
+					"explanation": {
+						"en": "检查 \"to check\": check the answers before handing in."
+					},
+					"tests": {
+						"word": {
+							"form": "检查",
+							"reading": "jiǎnchá"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0003-5",
+					"stem": "下个月公司有一个会，经理让我也去（　　）。",
+					"answer": 1,
+					"explanation": {
+						"en": "参加 \"to take part in\" a meeting."
+					},
+					"tests": {
+						"word": {
+							"form": "参加",
+							"reading": "cānjiā"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-word-bank-0004",
+			"section": "reading",
+			"type": "word-bank",
+			"bank": [
+				"清楚",
+				"认真",
+				"担心",
+				"关系",
+				"特别",
+				"聪明"
+			],
+			"questions": [
+				{
+					"id": "hsk3-word-bank-0004-1",
+					"stem": "黑板上的字太小了，我看不（　　）。",
+					"answer": 0,
+					"explanation": {
+						"en": "看不清楚 \"can't see clearly\"."
+					},
+					"tests": {
+						"word": {
+							"form": "清楚",
+							"reading": "qīngchu"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0004-2",
+					"stem": "孩子这么晚还没回家，妈妈很（　　）。",
+					"answer": 2,
+					"explanation": {
+						"en": "担心 \"worried\": a child not home late."
+					},
+					"tests": {
+						"word": {
+							"form": "担心",
+							"reading": "dānxīn"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0004-3",
+					"stem": "她上课很（　　），老师说的每句话都记下来。",
+					"answer": 1,
+					"explanation": {
+						"en": "认真 \"conscientious\": she notes every sentence."
+					},
+					"tests": {
+						"word": {
+							"form": "认真",
+							"reading": "rènzhēn"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0004-4",
+					"stem": "这个饭馆每个菜都（　　）多，我们两个人吃不了。",
+					"answer": 4,
+					"explanation": {
+						"en": "特别 \"especially\": 特别多, too much for two."
+					},
+					"tests": {
+						"word": {
+							"form": "特别",
+							"reading": "tèbié"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0004-5",
+					"stem": "我和他是好朋友，我们的（　　）一直很好。",
+					"answer": 3,
+					"explanation": {
+						"en": "关系 \"relationship\": 我们的关系很好."
+					},
+					"tests": {
+						"word": {
+							"form": "关系",
+							"reading": "guānxi"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-word-bank-0005",
+			"section": "reading",
+			"type": "word-bank",
+			"bank": [
+				"终于",
+				"提高",
+				"决定",
+				"容易",
+				"环境",
+				"准备"
+			],
+			"questions": [
+				{
+					"id": "hsk3-word-bank-0005-1",
+					"stem": "等了一个多小时，公交车（　　）来了。",
+					"answer": 0,
+					"explanation": {
+						"en": "终于 \"at last\", after a long wait."
+					},
+					"tests": {
+						"word": {
+							"form": "终于",
+							"reading": "zhōngyú"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0005-2",
+					"stem": "这里的（　　）很好，有山有水，还有很多花。",
+					"answer": 4,
+					"explanation": {
+						"en": "环境 \"surroundings\": mountains, water and flowers."
+					},
+					"tests": {
+						"word": {
+							"form": "环境",
+							"reading": "huánjìng"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0005-3",
+					"stem": "想（　　）汉语水平，就要多听多说。",
+					"answer": 1,
+					"explanation": {
+						"en": "提高 \"to raise\": 提高水平."
+					},
+					"tests": {
+						"word": {
+							"form": "提高",
+							"reading": "tígāo"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0005-4",
+					"stem": "考试前你要好好儿（　　）。",
+					"answer": 5,
+					"explanation": {
+						"en": "准备 \"to prepare\" for an exam."
+					},
+					"tests": {
+						"word": {
+							"form": "准备",
+							"reading": "zhǔnbèi"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0005-5",
+					"stem": "去不去中国留学，你自己（　　）吧。",
+					"answer": 2,
+					"explanation": {
+						"en": "决定 \"to decide\": it is your own decision."
+					},
+					"tests": {
+						"word": {
+							"form": "决定",
+							"reading": "juédìng"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-word-bank-0006",
+			"section": "reading",
+			"type": "word-bank",
+			"bank": [
+				"必须",
+				"当然",
+				"其实",
+				"发现",
+				"一共",
+				"马上"
+			],
+			"questions": [
+				{
+					"id": "hsk3-word-bank-0006-1",
+					"stem": "我们班（　　）有二十个学生。",
+					"answer": 4,
+					"explanation": {
+						"en": "一共 \"altogether\": the total number of students."
+					},
+					"tests": {
+						"word": {
+							"form": "一共",
+							"reading": "yígòng"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0006-2",
+					"stem": "电影（　　）就要开始了，快进去吧。",
+					"answer": 5,
+					"explanation": {
+						"en": "马上 \"right away\": the film is about to start."
+					},
+					"tests": {
+						"word": {
+							"form": "马上",
+							"reading": "mǎshàng"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0006-3",
+					"stem": "大家都以为他是老师，（　　）他也是学生。",
+					"answer": 2,
+					"explanation": {
+						"en": "其实 \"actually\": contrary to what everyone thought."
+					},
+					"tests": {
+						"word": {
+							"form": "其实",
+							"reading": "qíshí"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0006-4",
+					"stem": "回到家我才（　　）手机不见了。",
+					"answer": 3,
+					"explanation": {
+						"en": "发现 \"to discover\": only at home did I notice."
+					},
+					"tests": {
+						"word": {
+							"form": "发现",
+							"reading": "fāxiàn"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0006-5",
+					"stem": "上飞机以前，（　　）把护照给他们看。",
+					"answer": 0,
+					"explanation": {
+						"en": "必须 \"must\": you have to show your passport."
+					},
+					"tests": {
+						"word": {
+							"form": "必须",
+							"reading": "bìxū"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-word-bank-0007",
+			"section": "reading",
+			"type": "word-bank",
+			"bank": [
+				"满意",
+				"方便",
+				"着急",
+				"热情",
+				"干净",
+				"奇怪"
+			],
+			"questions": [
+				{
+					"id": "hsk3-word-bank-0007-1",
+					"stem": "别（　　），我们还有半个小时呢。",
+					"answer": 2,
+					"explanation": {
+						"en": "着急 \"anxious, in a hurry\": there is still half an hour."
+					},
+					"tests": {
+						"word": {
+							"form": "着急",
+							"reading": "zháojí"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0007-2",
+					"stem": "这儿离地铁站很近，去哪儿都很（　　）。",
+					"answer": 1,
+					"explanation": {
+						"en": "方便 \"convenient\": close to the underground."
+					},
+					"tests": {
+						"word": {
+							"form": "方便",
+							"reading": "fāngbiàn"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0007-3",
+					"stem": "服务员对我们很（　　），还送了我们一盘水果。",
+					"answer": 3,
+					"explanation": {
+						"en": "热情 \"warm, friendly\"."
+					},
+					"tests": {
+						"word": {
+							"form": "热情",
+							"reading": "rèqíng"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0007-4",
+					"stem": "房间打扫得很（　　）。",
+					"answer": 4,
+					"explanation": {
+						"en": "干净 \"clean\": a room that was cleaned."
+					},
+					"tests": {
+						"word": {
+							"form": "干净",
+							"reading": "gānjìng"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0007-5",
+					"stem": "他平时都很早来，今天到现在还没来，真（　　）啊。",
+					"answer": 5,
+					"explanation": {
+						"en": "奇怪 \"strange\": unusual that he is late."
+					},
+					"tests": {
+						"word": {
+							"form": "奇怪",
+							"reading": "qíguài"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-word-bank-0008",
+			"section": "reading",
+			"type": "word-bank",
+			"bank": [
+				"比较",
+				"同意",
+				"几乎",
+				"影响",
+				"解决",
+				"刚才"
+			],
+			"questions": [
+				{
+					"id": "hsk3-word-bank-0008-1",
+					"stem": "这个问题不难，我们一起想办法（　　）。",
+					"answer": 4,
+					"explanation": {
+						"en": "解决 \"to solve\" a problem."
+					},
+					"tests": {
+						"word": {
+							"form": "解决",
+							"reading": "jiějué"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0008-2",
+					"stem": "晚上别喝咖啡，会（　　）睡觉。",
+					"answer": 3,
+					"explanation": {
+						"en": "影响 \"to affect\": coffee affects sleep."
+					},
+					"tests": {
+						"word": {
+							"form": "影响",
+							"reading": "yǐngxiǎng"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0008-3",
+					"stem": "（　　）是谁给我打电话？",
+					"answer": 5,
+					"explanation": {
+						"en": "刚才 \"just now\": who called a moment ago."
+					},
+					"tests": {
+						"word": {
+							"form": "刚才",
+							"reading": "gāngcái"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0008-4",
+					"stem": "我说我们周末去爬山，大家都（　　）了。",
+					"answer": 1,
+					"explanation": {
+						"en": "同意 \"to agree\" to a plan."
+					},
+					"tests": {
+						"word": {
+							"form": "同意",
+							"reading": "tóngyì"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0008-5",
+					"stem": "他常常去图书馆，（　　）每天都去。",
+					"answer": 2,
+					"explanation": {
+						"en": "几乎 \"almost\": 几乎每天 \"nearly every day\"."
+					},
+					"tests": {
+						"word": {
+							"form": "几乎",
+							"reading": "jīhū"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-word-bank-0009",
+			"section": "reading",
+			"type": "word-bank",
+			"bank": [
+				"越来越",
+				"经常",
+				"突然",
+				"以为",
+				"记得",
+				"相信"
+			],
+			"questions": [
+				{
+					"id": "hsk3-word-bank-0009-1",
+					"stem": "我（　　）今天是星期六，后来才知道是星期五。",
+					"answer": 3,
+					"explanation": {
+						"en": "以为 \"to think wrongly\": 后来才知道 shows the belief was mistaken."
+					},
+					"tests": {
+						"word": {
+							"form": "以为",
+							"reading": "yǐwéi"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0009-2",
+					"stem": "这几年，学汉语的人（　　）多了。",
+					"answer": 0,
+					"explanation": {
+						"en": "越来越 \"more and more\": over these years, ever more people learn Chinese."
+					},
+					"tests": {
+						"word": {
+							"form": "越来越",
+							"reading": "yuèláiyuè"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0009-3",
+					"stem": "你还（　　）我们第一次见面的地方吗？",
+					"answer": 4,
+					"explanation": {
+						"en": "记得 \"to remember\"."
+					},
+					"tests": {
+						"word": {
+							"form": "记得",
+							"reading": "jìde"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0009-4",
+					"stem": "别担心，我（　　）你一定能考好。",
+					"answer": 5,
+					"explanation": {
+						"en": "相信 \"to believe\": I'm sure you'll do well."
+					},
+					"tests": {
+						"word": {
+							"form": "相信",
+							"reading": "xiāngxìn"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0009-5",
+					"stem": "他（　　）去那家饭馆吃饭，服务员都认识他了。",
+					"answer": 1,
+					"explanation": {
+						"en": "经常 \"often\": the waiters know him."
+					},
+					"tests": {
+						"word": {
+							"form": "经常",
+							"reading": "jīngcháng"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-word-bank-0010",
+			"section": "reading",
+			"type": "word-bank",
+			"bank": [
+				"需要",
+				"一般",
+				"健康",
+				"主要",
+				"而且",
+				"以前"
+			],
+			"questions": [
+				{
+					"id": "hsk3-word-bank-0010-1",
+					"stem": "我（　　）晚上十一点睡觉。",
+					"answer": 1,
+					"explanation": {
+						"en": "一般 \"usually\": a regular bedtime."
+					},
+					"tests": {
+						"word": {
+							"form": "一般",
+							"reading": "yìbān"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0010-2",
+					"stem": "这件衣服不但便宜，（　　）很好看。",
+					"answer": 4,
+					"explanation": {
+						"en": "不但……而且…… \"not only … but also\"."
+					},
+					"tests": {
+						"word": {
+							"form": "而且",
+							"reading": "érqiě"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0010-3",
+					"stem": "你（　　）帮忙的话，就给我打电话。",
+					"answer": 0,
+					"explanation": {
+						"en": "需要 \"to need\": call if you need help."
+					},
+					"tests": {
+						"word": {
+							"form": "需要",
+							"reading": "xūyào"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0010-4",
+					"stem": "我（　　）不喜欢吃鱼，现在很喜欢。",
+					"answer": 5,
+					"explanation": {
+						"en": "以前 \"before\": once disliked, now liked."
+					},
+					"tests": {
+						"word": {
+							"form": "以前",
+							"reading": "yǐqián"
+						}
+					}
+				},
+				{
+					"id": "hsk3-word-bank-0010-5",
+					"stem": "他来这儿（　　）是为了工作。",
+					"answer": 3,
+					"explanation": {
+						"en": "主要 \"mainly\": he came mainly for work."
+					},
+					"tests": {
+						"word": {
+							"form": "主要",
+							"reading": "zhǔyào"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0001",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "这个周末我不能和你们去公园了。我妈妈下午从上海过来，我得去火车站接她，晚上还要和她一起吃饭。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0001-1",
+					"stem": "他这个周末要：",
+					"choices": [
+						"和朋友去玩儿",
+						"去车站接人",
+						"去上海看妈妈"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "He has to meet his mother at the station (去火车站接她), so he can't go to the park."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0002",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我们学校的图书馆每天早上八点开门，晚上十点关门。周六和周日下午五点就关门了。借书的时候，请带上你的学生卡。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0002-1",
+					"stem": "根据这段话，周六的图书馆：",
+					"choices": [
+						"一天都不开门",
+						"比平时关门早",
+						"晚上十点关门"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "At weekends it closes at five instead of ten, earlier than usual (周六和周日下午五点就关门了)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0003",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "小张，会议不在今天下午开了，换到了明天上午九点，地点还是三楼的会议室。你别忘了带上你的电脑。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0003-1",
+					"stem": "关于会议，可以知道：",
+					"choices": [
+						"时间和以前不一样了",
+						"要换一个会议室",
+						"不用带电脑了"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The meeting was moved (换到) to nine tomorrow; the room stays the same (地点还是…)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0004",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我弟弟以前不爱吃水果，只喜欢吃肉。后来医生告诉他，多吃水果对身体好，他才开始每天吃一点儿。现在他每天都要吃两三个苹果。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0004-1",
+					"stem": "弟弟现在：",
+					"choices": [
+						"还是不吃水果",
+						"很喜欢吃水果",
+						"只吃肉"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "He now eats two or three apples every day, so he likes fruit a lot."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0005",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "这件衬衫的颜色我很喜欢，可是我试了一下，觉得有点儿小。服务员说，大一点儿的已经卖完了，下个星期才会有。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0005-1",
+					"stem": "说话人为什么没买那件衬衫？",
+					"choices": [
+						"不喜欢那个颜色",
+						"太贵了",
+						"现在没有大一点儿的"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The shirt was a bit small and the bigger size is sold out (大一点儿的已经卖完了)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0006",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "学习一门外语，每天学一点儿比一个星期学一次好。每天只学二十分钟也没关系，只要一直坚持下去，你的水平就会慢慢提高。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0006-1",
+					"stem": "这段话主要想告诉我们：",
+					"choices": [
+						"学外语时间短也要天天学",
+						"学外语每天要学很久",
+						"一个星期学一次比较好"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The point is to keep going every day (每天学一点儿…一直坚持下去), even for only twenty minutes."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0007",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我的电脑坏了，昨天送到了商店，他们说要等三天才能拿回来，所以这几天我只能去图书馆用电脑写作业。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0007-1",
+					"stem": "他为什么去图书馆用电脑？",
+					"choices": [
+						"图书馆比较安静",
+						"自己的电脑坏了",
+						"他喜欢在那儿看书"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "His computer broke and is at the shop for three days (电脑坏了, 要等三天)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0008",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "小王以前每天开车上班，路上常常要一个多小时。上个月他住到了公司附近，现在走路十分钟就到了。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0008-1",
+					"stem": "小王现在怎么去上班？",
+					"choices": [
+						"开车",
+						"坐地铁",
+						"走路"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "He moved near the office and now walks (走路十分钟就到了)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0009",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "这家超市每个星期三水果都便宜一半，所以星期三来买东西的人特别多，最好早点儿来。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0009-1",
+					"stem": "关于这家超市，可以知道：",
+					"choices": [
+						"星期三人很多",
+						"水果一直很贵",
+						"晚上不开门"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Fruit is half price on Wednesdays, so many people come that day."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0010",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我妹妹今年八岁，她最喜欢画画儿。她画的小猫、小狗都很像，老师常常让她给同学们看她的画。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0010-1",
+					"stem": "妹妹的画怎么样？",
+					"choices": [
+						"画得不太好",
+						"画得很像",
+						"她不喜欢给别人看"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "Her cats and dogs look very lifelike (都很像)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0011",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "明天的会换到下午三点了，地点还是三楼的那个房间。请大家跟别的同事说一下，别来晚了。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0011-1",
+					"stem": "明天的会：",
+					"choices": [
+						"换了地方",
+						"不开了",
+						"时间变了"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The meeting was moved to 3 pm (换到下午三点); the room stays the same."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0012",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我开始想坐飞机去上海，可是机票太贵了，最后买了火车票。火车虽然慢一点儿，但是很舒服。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0012-1",
+					"stem": "他最后怎么去上海？",
+					"choices": [
+						"坐火车",
+						"坐飞机",
+						"开车"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Plane tickets were too expensive, so he bought a train ticket (最后买了火车票)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0013",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "王阿姨每天早上六点起床，先在公园里跑半个小时步，然后回家做早饭。她说这样一天都不会觉得累。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0013-1",
+					"stem": "王阿姨每天早上先做什么？",
+					"choices": [
+						"做早饭",
+						"去公园跑步",
+						"去买菜"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "She first runs in the park (先在公园里跑半个小时步), then makes breakfast."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0014",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "这件事你别告诉小李。下周五是她的生日，我们想到时候让她高兴一下，现在告诉她就没意思了。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0014-1",
+					"stem": "为什么不能告诉小李？",
+					"choices": [
+						"她会生气",
+						"她已经知道了",
+						"大家想给她过一个快乐的生日"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "They want to surprise her for her birthday (到时候让她高兴一下)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0015",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我刚来中国的时候，一句汉语也不会说，买东西都要朋友帮忙。现在我已经能自己去银行、去医院了。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0015-1",
+					"stem": "他现在的汉语：",
+					"choices": [
+						"比以前好多了",
+						"还是一句也不会",
+						"只会买东西"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "Now he can go to the bank and the hospital alone: much better than at first."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0016",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "这个房子离地铁站很近，旁边还有超市和医院，就是房间小了一点儿。我觉得一个人住没问题。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0016-1",
+					"stem": "说话人觉得这个房子：",
+					"choices": [
+						"太远了",
+						"一个人住可以",
+						"房间很大"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "The rooms are a bit small, but enough for one person (一个人住没问题)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0017",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "哥哥的脚疼得很，医生说他一个月不能运动。他很着急，因为下个月就有比赛了。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0017-1",
+					"stem": "哥哥为什么着急？",
+					"choices": [
+						"他找不到医生",
+						"医生不让他上班",
+						"他可能参加不了比赛"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "He can't exercise for a month and the match is next month."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0018",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "今天的作业有点儿多，我做到晚上十一点才做完。明天还有考试，我得早点儿睡觉了。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0018-1",
+					"stem": "关于说话人，可以知道：",
+					"choices": [
+						"明天要考试",
+						"作业很少",
+						"他还没写完作业"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "明天还有考试: there is an exam tomorrow."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0019",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我很少在外面吃饭。一是外面的饭菜比较贵，二是我自己做的菜也不错，还很干净。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0019-1",
+					"stem": "他为什么很少在外面吃饭？",
+					"choices": [
+						"他不会做饭",
+						"外面的饭菜贵",
+						"外面的饭菜不好吃"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "One reason given is that food outside is expensive (外面的饭菜比较贵)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0020",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "你要的那本书我找到了，就在我的书包里。明天上课的时候我带给你，你下课以后来拿吧。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0020-1",
+					"stem": "那本书现在在哪儿？",
+					"choices": [
+						"在图书馆",
+						"在教室里",
+						"在说话人的书包里"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "就在我的书包里: it's in the speaker's school bag."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0021",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "这次旅游我们去了很多地方，吃了很多好吃的东西，也照了很多照片。只是天气不太好，下了三天雨。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0021-1",
+					"stem": "这次旅游有什么不好的地方？",
+					"choices": [
+						"下了几天雨",
+						"东西不好吃",
+						"去的地方太少"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The only drawback: it rained for three days."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0022",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我们公司九点上班，但是经理每天八点就到了。他说早来一点儿，路上车少，还能先把事情想一想。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0022-1",
+					"stem": "经理为什么早来？",
+					"choices": [
+						"他住得很近",
+						"路上车少",
+						"他喜欢喝咖啡"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "One reason he gives: fewer cars on the road early (路上车少)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0023",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "小明的爸爸是医生，妈妈是老师。他说他长大以后不想当医生，也不想当老师，他想当一个司机。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0023-1",
+					"stem": "小明长大以后想做什么？",
+					"choices": [
+						"当医生",
+						"当老师",
+						"开车"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "He wants to be a driver (司机), i.e. drive for a living."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0024",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "昨天晚上我看了一个电影，开始的时候觉得没什么意思，但是越看越喜欢，最后我都哭了。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0024-1",
+					"stem": "他觉得那个电影：",
+					"choices": [
+						"后来很好看",
+						"开始就很好看",
+						"一点儿意思也没有"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "At first boring, but the more he watched the more he liked it (越看越喜欢)."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0025",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "您好，您点的菜都来了。米饭和饮料在那边，可以自己去拿，不用再给钱。有什么需要可以叫我。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0025-1",
+					"stem": "米饭和饮料：",
+					"choices": [
+						"要再给钱",
+						"可以自己拿",
+						"要等服务员送"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "可以自己去拿，不用再给钱: help yourself, free."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0026",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我们班的同学是从不同的国家来的，有的是韩国人，有的是美国人，还有的是英国人。大家都用汉语聊天。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0026-1",
+					"stem": "班里没有哪国的同学？",
+					"choices": [
+						"韩国",
+						"美国",
+						"日本"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "The class has Korean, American and British students; Japan is not mentioned."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0027",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "姐姐上个星期买了一辆新自行车，蓝色的，很漂亮。可是她只骑了两次，因为天太冷了，她又开始坐公交车了。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0027-1",
+					"stem": "姐姐为什么不骑新自行车了？",
+					"choices": [
+						"天气太冷",
+						"自行车坏了",
+						"她不喜欢蓝色"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "因为天太冷了: it is too cold."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0028",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "请大家注意，下午两点在学校门口坐车，车两点就开，晚了就等不了了。别忘了带护照。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0028-1",
+					"stem": "下午两点大家要：",
+					"choices": [
+						"去银行",
+						"在门口坐车",
+						"去机场接人"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "两点在学校门口坐车: take the bus at the school gate."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0029",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我小时候特别怕狗，看到狗就跑。后来邻居家有了一只小狗，我天天跟它玩儿，现在已经一点儿也不怕了。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0029-1",
+					"stem": "说话人现在：",
+					"choices": [
+						"还是很怕狗",
+						"家里有一只狗",
+						"不怕狗了"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "现在已经一点儿也不怕了: no longer afraid at all."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-short-text-0030",
+			"section": "reading",
+			"type": "short-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "这个公园星期一不开门，其他时间早上七点开门，晚上九点关门。门票十块，六岁以下的孩子不用买票。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-short-text-0030-1",
+					"stem": "关于这个公园，可以知道：",
+					"choices": [
+						"星期一不能去",
+						"每天都开门",
+						"小孩子要买票"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "星期一不开门: closed on Mondays."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-medium-text-0001",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我家旁边新开了一家小饭馆。饭馆不大，只有六张桌子，但是每天中午来吃饭的人都很多。这里的菜不但好吃，而且很便宜，一碗面才十二块钱。开饭馆的是个年轻人，他说，他想让附近上班的人花不多的钱就能吃得饱、吃得好。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-medium-text-0001-1",
+					"stem": "关于这家饭馆，可以知道：",
+					"choices": [
+						"中午吃饭的人很多",
+						"饭馆很大",
+						"一碗面要二十块"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "每天中午来吃饭的人都很多: many people come to eat there every lunchtime. It has only six tables and the food is cheap."
+					}
+				},
+				{
+					"id": "hsk3-medium-text-0001-2",
+					"stem": "那个年轻人开饭馆是为了让上班的人：",
+					"choices": [
+						"多点几个菜",
+						"少吃一点儿",
+						"花钱少也能吃好"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "花不多的钱就能吃得饱、吃得好: eat well without spending much."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-medium-text-0002",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "很多人觉得，早上起床以后马上去跑步对身体最好。其实，刚起床的时候，身体还没有准备好，最好先喝一杯水，做几分钟简单的运动，然后再去跑步。还有，跑步以后不要马上洗澡，应该先休息二十分钟。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-medium-text-0002-1",
+					"stem": "起床以后，最好先：",
+					"choices": [
+						"马上出门跑步",
+						"喝点儿水",
+						"吃早饭"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "最好先喝一杯水: drink a glass of water first, then warm up."
+					}
+				},
+				{
+					"id": "hsk3-medium-text-0002-2",
+					"stem": "跑步以后应该：",
+					"choices": [
+						"马上洗澡",
+						"再跑二十分钟",
+						"先不要洗澡"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "应该先休息二十分钟: rest for twenty minutes before showering."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-medium-text-0003",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我叫李东，今年二十五岁，在一家银行工作。我每天工作八个小时，有时候晚上也要工作。工作虽然很忙，但是同事们都对我很好，我觉得很开心。周末我一般在家休息，有时候和朋友去爬山。我最想做的事是明年去国外旅游。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-medium-text-0003-1",
+					"stem": "李东在哪儿工作？",
+					"choices": [
+						"学校",
+						"银行",
+						"医院"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "在一家银行工作: he works at a bank."
+					}
+				},
+				{
+					"id": "hsk3-medium-text-0003-2",
+					"stem": "李东周末一般：",
+					"choices": [
+						"去公司工作",
+						"去国外旅游",
+						"在家休息"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "周末我一般在家休息: he usually rests at home at weekends."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-medium-text-0004",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "很多人喜欢在睡觉以前看手机，觉得这样可以让自己休息一下。其实，这个习惯对身体不好。看手机会影响睡觉，看得越久，越不容易睡着。医生说，最好在睡觉前一个小时就别看手机了，可以听听音乐或者看看书。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-medium-text-0004-1",
+					"stem": "医生觉得睡觉以前：",
+					"choices": [
+						"最好别看手机",
+						"应该多看手机",
+						"不能听音乐"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "最好在睡觉前一个小时就别看手机了."
+					}
+				},
+				{
+					"id": "hsk3-medium-text-0004-2",
+					"stem": "为什么睡觉前看手机不好？",
+					"choices": [
+						"手机太贵了",
+						"会影响睡觉",
+						"眼睛会变小"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "看手机会影响睡觉: using the phone affects sleep."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-medium-text-0005",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "上个星期六是我奶奶八十岁的生日。我们一家人都回到了奶奶家，给她过生日。妈妈和阿姨做了一大桌子菜，我和弟弟给奶奶买了一个大蛋糕。奶奶特别高兴，说这是她过得最快乐的一个生日。吃完饭，我们还一起照了一张照片。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-medium-text-0005-1",
+					"stem": "上个星期六他们为什么去奶奶家？",
+					"choices": [
+						"奶奶生病了",
+						"那儿有比赛",
+						"给奶奶过生日"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "It was grandmother's 80th birthday."
+					}
+				},
+				{
+					"id": "hsk3-medium-text-0005-2",
+					"stem": "说话人和弟弟给奶奶买了什么？",
+					"choices": [
+						"蛋糕",
+						"衣服",
+						"照相机"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "我和弟弟给奶奶买了一个大蛋糕."
+					}
+				},
+				{
+					"id": "hsk3-medium-text-0005-3",
+					"stem": "奶奶觉得这个生日：",
+					"choices": [
+						"很一般",
+						"很快乐",
+						"人太少"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "这是她过得最快乐的一个生日."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-medium-text-0006",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我们学校的图书馆很大，一共有五层。一层和二层是中文书，三层是外文书，四层可以上网，五层是学生学习的地方。图书馆早上八点开门，晚上十点关门。借书不用给钱，一次最多可以借五本，一个月后要还。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-medium-text-0006-1",
+					"stem": "想看外文书应该去几层？",
+					"choices": [
+						"一层",
+						"三层",
+						"五层"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "三层是外文书: foreign-language books are on the third floor."
+					}
+				},
+				{
+					"id": "hsk3-medium-text-0006-2",
+					"stem": "关于借书，可以知道：",
+					"choices": [
+						"借书要给钱",
+						"可以借两个月",
+						"一次最多借五本"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "一次最多可以借五本: at most five books at a time."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-medium-text-0007",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "小张找了一个新工作，在一家很有名的公司。新公司离他家很远，每天坐地铁要一个半小时，所以他要六点就起床。小张说，虽然有点儿累，但是他能学到很多东西，钱也比以前多，他很满意。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-medium-text-0007-1",
+					"stem": "小张每天为什么起得很早？",
+					"choices": [
+						"公司离家远",
+						"他要去锻炼",
+						"公司八点上班"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "The company is far away: an hour and a half by underground."
+					}
+				},
+				{
+					"id": "hsk3-medium-text-0007-2",
+					"stem": "小张对新工作：",
+					"choices": [
+						"不太满意",
+						"很满意",
+						"想换一个"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "他很满意: he is satisfied despite being tired."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-medium-text-0008",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "春天来了，天气越来越好，公园里的花都开了，有红的、黄的、白的，非常漂亮。周末很多人带着孩子来公园玩儿，有的在玩儿球，有的在草地上休息。但是春天的天气变化很快，早上和晚上还比较冷，出门最好多带一件衣服。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-medium-text-0008-1",
+					"stem": "春天公园里怎么样？",
+					"choices": [
+						"人很少",
+						"很冷",
+						"花都开了"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "公园里的花都开了."
+					}
+				},
+				{
+					"id": "hsk3-medium-text-0008-2",
+					"stem": "说话人觉得春天出门应该：",
+					"choices": [
+						"多带一件衣服",
+						"早点儿回家",
+						"带孩子去"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "最好多带一件衣服: mornings and evenings are still cold."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-medium-text-0009",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "我有一个朋友叫马丁，他是美国人，在北京学了两年汉语。他汉语说得非常好，打电话的时候，很多人都以为他是中国人。马丁说，学汉语最好的办法就是多跟中国人聊天，不要怕说错。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-medium-text-0009-1",
+					"stem": "关于马丁，可以知道：",
+					"choices": [
+						"他是中国人",
+						"他在北京学过汉语",
+						"他不会打电话"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "在北京学了两年汉语."
+					}
+				},
+				{
+					"id": "hsk3-medium-text-0009-2",
+					"stem": "马丁觉得学汉语最好的办法是：",
+					"choices": [
+						"多看书",
+						"多写汉字",
+						"多跟中国人说话"
+					],
+					"answer": 2,
+					"explanation": {
+						"en": "多跟中国人聊天: chat with Chinese people a lot."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-medium-text-0010",
+			"section": "reading",
+			"type": "medium-text",
+			"passage": {
+				"texts": [
+					{
+						"text": "上周末我去商店买书包。我想买一个黑色的，可是店里只有红色的了。服务员说可以帮我从别的店里拿，三天以后就能到。我把电话号码给了服务员。今天下午服务员给我打电话，说书包已经到了，让我有时间去拿。"
+					}
+				]
+			},
+			"questions": [
+				{
+					"id": "hsk3-medium-text-0010-1",
+					"stem": "说话人为什么那天没买书包？",
+					"choices": [
+						"没有黑色的",
+						"书包太贵了",
+						"商店关门了"
+					],
+					"answer": 0,
+					"explanation": {
+						"en": "店里只有红色的了: only red ones were left, and he wanted the black one."
+					}
+				},
+				{
+					"id": "hsk3-medium-text-0010-2",
+					"stem": "服务员今天下午打电话：",
+					"choices": [
+						"说书包卖完了",
+						"让他去拿书包",
+						"问他要什么颜色"
+					],
+					"answer": 1,
+					"explanation": {
+						"en": "书包已经到了，让我有时间去拿."
+					}
+				}
+			]
+		},
+		{
+			"id": "hsk3-write-character-0001",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "我们下个月要（bān）家了，新家离公司很近。",
+			"accept": [
+				"搬"
+			],
+			"explanation": {
+				"en": "搬 \"to move\": 搬家 \"to move house\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0002",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "我从早上到现在什么都没吃，太（è）了。",
+			"accept": [
+				"饿"
+			],
+			"explanation": {
+				"en": "饿 \"hungry\": nothing eaten since morning."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0003",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "这双（xié）有点儿小，能换一双大的吗？",
+			"accept": [
+				"鞋"
+			],
+			"explanation": {
+				"en": "鞋 \"shoe\": 一双鞋 \"a pair of shoes\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0004",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "听了他的话，大家都（xiào）了。",
+			"accept": [
+				"笑"
+			],
+			"explanation": {
+				"en": "笑 \"to laugh\": everyone laughed at what he said."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0005",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "外面下雪了，你多（chuān）一件衣服吧。",
+			"accept": [
+				"穿"
+			],
+			"explanation": {
+				"en": "穿 \"to wear\": 穿衣服 \"put on clothes\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0006",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "我跑了一个小时步，现在很（kě），想喝水。",
+			"accept": [
+				"渴"
+			],
+			"explanation": {
+				"en": "渴 \"thirsty\": after running he wants water."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0007",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "这把（yǐ）子坏了，你坐那把吧。",
+			"accept": [
+				"椅"
+			],
+			"explanation": {
+				"en": "椅 in 椅子 \"chair\": 一把椅子."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0008",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "这个西瓜很（tián），你也吃一块吧。",
+			"accept": [
+				"甜"
+			],
+			"explanation": {
+				"en": "甜 \"sweet\": a sweet watermelon."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0009",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "去那个地方可以坐飞机，也可以坐（chuán）。",
+			"accept": [
+				"船"
+			],
+			"explanation": {
+				"en": "船 \"boat\": 坐船 \"go by boat\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0010",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "他最近吃得太多，比以前（pàng）了。",
+			"accept": [
+				"胖"
+			],
+			"explanation": {
+				"en": "胖 \"fat\": eating too much."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0011",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "她生病以后（shòu）了很多，要多吃点儿东西。",
+			"accept": [
+				"瘦"
+			],
+			"explanation": {
+				"en": "瘦 \"thin\": she lost weight when ill."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0012",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "她歌（chàng）得非常好听。",
+			"accept": [
+				"唱"
+			],
+			"explanation": {
+				"en": "唱 \"to sing\": 唱歌."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0013",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "大家一起（tiào）舞吧。",
+			"accept": [
+				"跳"
+			],
+			"explanation": {
+				"en": "跳 in 跳舞 \"to dance\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0014",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "一只小（niǎo）从外面飞进了我的房间。",
+			"accept": [
+				"鸟"
+			],
+			"explanation": {
+				"en": "鸟 \"bird\": 一只小鸟 flew in."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0015",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "你会用（kuài）子吃饭吗？",
+			"accept": [
+				"筷"
+			],
+			"explanation": {
+				"en": "筷 in 筷子 \"chopsticks\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0016",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "吃完饭，我来（shuā）碗。",
+			"accept": [
+				"刷"
+			],
+			"explanation": {
+				"en": "刷 \"to scrub\": 刷碗 \"wash the dishes\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0017",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "房间里太黑了，请把（dēng）打开。",
+			"accept": [
+				"灯"
+			],
+			"explanation": {
+				"en": "灯 \"light, lamp\": 把灯打开."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0018",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "外面下雨了，别忘了带（sǎn）。",
+			"accept": [
+				"伞"
+			],
+			"explanation": {
+				"en": "伞 \"umbrella\": take one when it rains."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0019",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "这条（kù）子太长了，有没有短一点儿的？",
+			"accept": [
+				"裤"
+			],
+			"explanation": {
+				"en": "裤 in 裤子 \"trousers\": 一条裤子."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0020",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "学校门口有很多大（shù）。",
+			"accept": [
+				"树"
+			],
+			"explanation": {
+				"en": "树 \"tree\": 大树 \"big trees\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0021",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "我家旁边有一条小（hé），夏天我们常去那儿游泳。",
+			"accept": [
+				"河"
+			],
+			"explanation": {
+				"en": "河 \"river\": 一条小河."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0022",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "想说好汉语，就要每天多（liàn）习。",
+			"accept": [
+				"练"
+			],
+			"explanation": {
+				"en": "练 in 练习 \"to practise\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0023",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "爷爷常常给我（jiǎng）以前的故事。",
+			"accept": [
+				"讲"
+			],
+			"explanation": {
+				"en": "讲 \"to tell\": 讲故事."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0024",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "医生让我每天吃三次（yào）。",
+			"accept": [
+				"药"
+			],
+			"explanation": {
+				"en": "药 \"medicine\": 吃药."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0025",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "我（yá）疼，今天下午要去医院。",
+			"accept": [
+				"牙"
+			],
+			"explanation": {
+				"en": "牙 \"tooth\": 牙疼 \"toothache\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0026",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "走了一天的路，我的（tuǐ）很累。",
+			"accept": [
+				"腿"
+			],
+			"explanation": {
+				"en": "腿 \"leg\": legs tired after walking all day."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0027",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "他一听这句话，（liǎn）就红了。",
+			"accept": [
+				"脸"
+			],
+			"explanation": {
+				"en": "脸 \"face\": 脸红 \"to blush\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0028",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "咖啡里你要放（táng）吗？",
+			"accept": [
+				"糖"
+			],
+			"explanation": {
+				"en": "糖 \"sugar\": sugar in coffee."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0029",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "我最喜欢吃妈妈做的（jī）蛋。",
+			"accept": [
+				"鸡"
+			],
+			"explanation": {
+				"en": "鸡 in 鸡蛋 \"egg\"."
+			}
+		},
+		{
+			"id": "hsk3-write-character-0030",
+			"section": "writing",
+			"type": "write-character",
+			"stem": "这些花真（xiāng）啊。",
+			"accept": [
+				"香"
+			],
+			"explanation": {
+				"en": "香 \"fragrant\": flowers that smell good."
+			}
+		}
+	]
+}

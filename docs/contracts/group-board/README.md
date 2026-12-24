@@ -25,7 +25,8 @@ Files: `api.json` (the answers, the week ranges and the ranking cases).
   Each row names its `from` and `to`.
 - Per person: user name, `daysActive`, `reviews` and `studyMinutes`, the rules of the friends' shared week
   (`friends/README.md`, "The shared view"): a day counts when any study event falls on it, reviews leave out
-  replaced grades, study minutes are the flashcard review times capped at 60 s each. Numbers only, never study
+  replaced grades, study minutes are the review times capped at 60 s each plus finished course lessons (at most 30 min each,
+  `goals/`). Numbers only, never study
   content, languages or workspaces.
 - `ranks` gives a rank per measure (`days`, `reviews`, `minutes`), highest first. Ties share a rank and the next
   rank skips them (1, 1, 3). An amount of zero has no rank (null): nobody is ranked for nothing.

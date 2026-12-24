@@ -15,7 +15,7 @@
 	"sources.core.aozoraLicense": "Public domain works only; catalog CC BY 4.0",
 	"sources.core.figtree": "The interface font. Shipped with the app unmodified and served by your own server, never loaded from a third-party host. Licensed under the SIL Open Font License, Version 1.1, whose text ships with this app.",
 	"sources.core.gradedReaders": "The graded readers of the reader (short stories, dialogues and texts for ≈ HSK 1–4 and ≈ N5–N3), written for qinqin and reviewed by agents acting as teachers, not yet by a person.",
-	"sources.core.gutenberg": "Nothing from Project Gutenberg is bundled: the server fetches its catalog and, when a user imports one, a Chinese or Japanese text ebook from gutenberg.org. The catalog has no rights column, so each imported book carries the note “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”",
+	"sources.core.gutenberg": "Nothing from Project Gutenberg is bundled: the server fetches its catalog and, when a user imports one, a text ebook in the workspace's language from gutenberg.org. The catalog has no rights column, so each imported book carries the note “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”",
 	"sources.core.gutenbergLicense": "Public domain in the USA",
 	"sources.core.hanziWriter": "Draws the stroke-order animations and the writing cards.",
 	"sources.core.lucide": "The line icons of the interface. Only the shapes the app uses are copied in and drawn a little thinner; nothing is loaded from a third-party host. Licensed under the ISC License, and the icons derived from Feather under the MIT License; both texts ship with this app.",

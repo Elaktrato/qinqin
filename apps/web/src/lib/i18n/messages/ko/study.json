@@ -686,6 +686,7 @@
 	"study.types.hidden.noWriting": "{types}: 이 단어들에는 획순이 있는 글자가 없어요.",
 	"study.types.hidden.notInLevels": "{types}: 급 세션에서는 학습하지 않아요.",
 	"study.types.hidden.nothingNow": "{types}: 지금 학습할 카드가 없어요.",
+	"study.types.hidden.onlyCharacters": "{types}: 단어로 만들어지는데, 여기 카드는 한 글자짜리 한자예요.",
 	"study.types.hidden.seed": "예문은 qinqin seed로 서버에 설치돼요.",
 	"study.types.intro": "하나 이상 선택해 주세요. 역방향, 빈칸 채우기, 듣기, 받아쓰기, 말하기는 모든 덱에 적용되며, ‘고급 설정’에서 덱별로 조정할 수 있어요. 문장, 쓰기, 성조 카드는 처음 학습할 때 덱의 단어로 만들어져요.",
 	"study.types.saveFailed": "카드 유형을 저장할 수 없어요. 다시 시도해 주세요.",

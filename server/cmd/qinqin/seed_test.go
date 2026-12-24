@@ -97,7 +97,7 @@ func TestDefaultRootHoldsNoLevelSamples(t *testing.T) {
 		}
 	}
 	slices.Sort(schemes)
-	if want := []string{"de-levels", "hsk-chars", "hsk-words", "jlpt-kanji", "jlpt-words", "joyo-grades", "kanken-kanji", "ko-hanja", "lt-levels", "pt-levels", "ru-levels", "tgh-chars"}; !slices.Equal(schemes, want) {
+	if want := []string{"de-levels", "hsk-chars", "hsk-words", "jlpt-kanji", "jlpt-words", "joyo-grades", "kanken-kanji", "ko-hanja", "ko-levels", "lt-levels", "ms-levels", "pt-levels", "ru-levels", "tgh-chars"}; !slices.Equal(schemes, want) {
 		t.Errorf("default level packs = %v, want %v", schemes, want)
 	}
 }

@@ -137,7 +137,17 @@ export function sessionStorageState(origin: string, session: BrowserSession) {
 				sameSite: 'Strict' as const
 			}
 		],
-		origins: [{ origin, localStorage: [{ name: 'qinqin.sessionKey', value: session.key }] }]
+		// The session key first (signedInState reads it there); the mark that Setup was offered keeps Home from
+		// opening it for an account not made on the sign-up page (lib/starter/setupNext.ts).
+		origins: [
+			{
+				origin,
+				localStorage: [
+					{ name: 'qinqin.sessionKey', value: session.key },
+					{ name: 'qinqin.setupOffered.*', value: '1' }
+				]
+			}
+		]
 	};
 }
 

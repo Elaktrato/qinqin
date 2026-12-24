@@ -686,6 +686,7 @@
 	"study.types.hidden.noWriting": "{types}：これらの単語には筆順のある字がありません。",
 	"study.types.hidden.notInLevels": "{types}：級別学習セッションでは学習しません。",
 	"study.types.hidden.nothingNow": "{types}：今学習するものはありません。",
+	"study.types.hidden.onlyCharacters": "{types}：これらは単語から作られます。ここのカードは一文字の漢字です。",
 	"study.types.hidden.seed": "例文はqinqin seedでサーバーにインストールされます。",
 	"study.types.intro": "1つ以上選んでください。逆方向・穴埋め・聞き取り・書き取り・発音はすべてのデッキに適用されます。詳細設定でデッキごとに細かく調整できます。並べ替え・手書き・声調のカードは、デッキの単語を初めて学習するときに、その単語をもとに作成されます。",
 	"study.types.saveFailed": "カードの種類を保存できませんでした。もう一度お試しください。",

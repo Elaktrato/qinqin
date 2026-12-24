@@ -1,5 +1,5 @@
-// Package gutenberg searches and imports Chinese and Japanese texts of
-// Project Gutenberg. The catalog is pg_catalog.csv; a work is fetched as
+// Package gutenberg searches and imports Project Gutenberg's texts in the
+// languages it serves (browseLanguages). The catalog is pg_catalog.csv; a work is fetched as
 // its image-free epub, which goes through the epub parser and its hard
 // output caps.
 package gutenberg
@@ -131,12 +131,28 @@ func normalize(s string) string {
 // whole, so "zhx" is not "zh".
 func languageOf(field string) string {
 	for _, code := range strings.Split(field, ";") {
-		switch code = strings.ToLower(strings.TrimSpace(code)); code {
-		case "zh", "ja", "de", "ru", "pt", "es":
+		if code = strings.ToLower(strings.TrimSpace(code)); browseLanguages[code] {
 			return code
 		}
 	}
 	return ""
+}
+
+// browseLanguages are the catalog languages the Gutenberg source serves. The sources list
+// (internal/api sourceInfo) shows those a workspace's Reader takes; Spanish is not one yet (#207).
+var browseLanguages = map[string]bool{"zh": true, "ja": true, "de": true, "ru": true, "pt": true, "es": true, "lt": true}
+
+// Serves reports whether the source serves works in language.
+func Serves(language string) bool { return browseLanguages[language] }
+
+// Languages returns the languages the source serves, sorted.
+func Languages() []string {
+	out := make([]string, 0, len(browseLanguages))
+	for l := range browseLanguages {
+		out = append(out, l)
+	}
+	slices.Sort(out)
+	return out
 }
 
 var requiredColumns = []string{"Text#", "Type", "Title", "Language", "Authors"}
@@ -331,11 +347,11 @@ func (w *work) result() sources.Result {
 	return sources.Result{SourceID: w.id, Title: w.title, Author: w.author, Language: w.language}
 }
 
-// Browse returns an assortment of the Chinese, Japanese, German, Russian, Portuguese or Spanish
-// works (see sources.Browser), seeded by the source id and seed; "" means
+// Browse returns an assortment of the Chinese, Japanese, German, Russian, Portuguese, Spanish or
+// Lithuanian works (see sources.Browser), seeded by the source id and seed; "" means
 // all of them. Any other language is an empty list.
 func (a *adapter) Browse(ctx context.Context, language, seed string, limit int) ([]sources.Result, error) {
-	if language != "" && language != "zh" && language != "ja" && language != "de" && language != "ru" && language != "pt" && language != "es" {
+	if language != "" && !browseLanguages[language] {
 		return []sources.Result{}, nil
 	}
 	cat, err := a.catalog(ctx)
@@ -358,7 +374,7 @@ func (a *adapter) Browse(ctx context.Context, language, seed string, limit int) 
 	return out, nil
 }
 
-// work returns the catalog's Chinese, Japanese, German, Russian or Portuguese text sourceID, or
+// work returns the catalog's text sourceID in one of browseLanguages, or
 // ErrNotFound; it downloads nothing but the (cached) catalog.
 func (a *adapter) work(ctx context.Context, sourceID string) (*work, error) {
 	if !idPattern.MatchString(sourceID) {
@@ -370,7 +386,7 @@ func (a *adapter) work(ctx context.Context, sourceID string) (*work, error) {
 	}
 	w := cat.byID[sourceID]
 	if w == nil {
-		return nil, fmt.Errorf("gutenberg: #%s is not a Chinese, Japanese, German, Russian or Portuguese text: %w", sourceID, sources.ErrNotFound)
+		return nil, fmt.Errorf("gutenberg: #%s is not a text in a language this source serves: %w", sourceID, sources.ErrNotFound)
 	}
 	return w, nil
 }

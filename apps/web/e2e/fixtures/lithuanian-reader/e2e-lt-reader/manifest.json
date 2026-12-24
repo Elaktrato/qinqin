@@ -1,0 +1,10 @@
+{
+	"id": "e2e-lt-reader",
+	"name": "Lithuanian end-to-end test words",
+	"version": "1",
+	"type": "dictionary",
+	"language": "lt",
+	"license": "CC0-1.0",
+	"attribution": "Qinqin project — hand-written test data",
+	"format": "json"
+}

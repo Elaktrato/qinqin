@@ -78,7 +78,15 @@ test('a session kept by an earlier version moves to the cookie without signing i
 	const ctx = await browser.newContext({
 		storageState: {
 			cookies: [],
-			origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: legacy }] }]
+			origins: [
+				{
+					origin: baseURL!,
+					localStorage: [
+						{ name: 'qinqin.token', value: legacy },
+						{ name: 'qinqin.setupOffered.*', value: '1' }
+					]
+				}
+			]
 		}
 	});
 	const page = await ctx.newPage();

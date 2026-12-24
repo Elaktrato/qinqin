@@ -15,7 +15,7 @@
 	"sources.core.aozoraLicense": "퍼블릭 도메인 작품만; 목록 CC BY 4.0",
 	"sources.core.figtree": "인터페이스 글꼴이에요. 수정 없이 앱과 함께 제공되며, 외부 호스트가 아닌 내 서버에서 제공돼요. SIL Open Font License, Version 1.1에 따라 사용하며, 라이선스 전문이 앱에 포함되어 있어요.",
 	"sources.core.gradedReaders": "리더의 수준별 읽기 자료(≈ HSK 1–4급, ≈ N5–N3용 짧은 이야기, 대화, 글)예요. qinqin을 위해 작성되었고, 교사 역할을 하는 에이전트가 검토했지만 아직 사람이 검토하지는 않았어요.",
-	"sources.core.gutenberg": "Project Gutenberg의 자료는 포함되어 있지 않아요. 서버가 목록을 가져오고, 사용자가 책을 가져올 때 gutenberg.org에서 중국어 또는 일본어 텍스트 전자책을 받아와요. 목록에 권리 정보 열이 없으므로, 가져온 책마다 “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”라는 안내가 붙어요.",
+	"sources.core.gutenberg": "Project Gutenberg의 자료는 포함되어 있지 않아요. 서버가 목록을 가져오고, 사용자가 책을 가져올 때 gutenberg.org에서 워크스페이스 언어의 텍스트 전자책을 받아와요. 목록에 권리 정보 열이 없으므로, 가져온 책마다 “Distributed by Project Gutenberg as public domain in the USA; copyright status elsewhere may differ.”라는 안내가 붙어요.",
 	"sources.core.gutenbergLicense": "미국에서 퍼블릭 도메인",
 	"sources.core.hanziWriter": "획순 애니메이션과 쓰기 카드를 그려요.",
 	"sources.core.lucide": "인터페이스의 선 아이콘이에요. 앱이 쓰는 모양만 복사해서 조금 더 가늘게 그리며, 외부 호스트에서 불러오는 것은 없어요. ISC License에 따라 사용하며, Feather에서 파생된 아이콘은 MIT License를 따라요. 두 라이선스 전문 모두 앱에 포함되어 있어요.",

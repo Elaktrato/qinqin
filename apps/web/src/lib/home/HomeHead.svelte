@@ -104,7 +104,8 @@
 					minutes: minutesByDay(
 						history.reviews,
 						day.dayOf,
-						strip.map((d) => d.day)
+						strip.map((d) => d.day),
+						history.courseEvents
 					),
 					xp: xpFromReviews(
 						history.reviews,
