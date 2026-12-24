@@ -2496,6 +2496,35 @@ whole install on any mismatch. The pins live in `server/internal/fetchpack/recip
   - Licence files in the installed pack: `LICENSE` (Apache-2.0) and `ATTRIBUTION.md`.
   - About 128 MB on the server's disk.
 
+**Piper voices** (German and English, owner decision 2026-12-24; ADR 0012's revision). Each voice is its own pack, so
+one voice can be dropped alone if a licence question comes up: deleting its recipe removes it, and nothing of it is in
+git, the image or a release. All three come from
+[`rhasspy/piper-voices`](https://huggingface.co/rhasspy/piper-voices) (the repository is tagged MIT; Piper itself,
+GPL-3.0-or-later, grants nothing over the voices) at commit `6f75de497640247e030d7607ac2a5fe335b6f8e9`: the `.onnx`
+model (63,221,984 bytes each), its `.onnx.json` config and its `MODEL_CARD`, which the pack keeps as
+`ATTRIBUTION-MODEL_CARD.md`. Each card's "Training" line was read at that commit to check the whole chain: the voices
+retrained in 2026 from a permissively licensed base model (`rdh` or `hifi_tts_92`), as Piper's `COMMERCIAL_USE.md`
+lists them.
+
+- **Piper German voice Thorsten (male)** (`piper-de-thorsten`, version `1.5-6f75de49`, licence as stated: CC0-1.0):
+  `de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx`; recordings Thorsten-Voice by Thorsten Müller (CC0), trained
+  from the `rdh` base model (CC0). Licence files: `LICENSE-CC0-1.0.txt`, `ATTRIBUTION.md`
+  (`PIPER-THORSTEN-ATTRIBUTION.md`) and the model card. About 63 MB.
+- **Piper German voice Kerstin (female)** (`piper-de-kerstin`, version `1.5-6f75de49`, licence as stated: CC0-1.0 AND
+  CC-BY-4.0): `de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx`; recordings "kerstin" (CC0), trained from the
+  `hifi_tts_92` base model on NVIDIA's Hi-Fi TTS dataset (reader Cori Samuel, CC BY 4.0). Licence files:
+  `LICENSE-CC0-1.0.txt`, `LICENSE-CC-BY-4.0.txt`, `ATTRIBUTION.md` (`PIPER-KERSTIN-ATTRIBUTION.md`) and the model card.
+  About 63 MB.
+- **Piper British English voice Cori (female)** (`piper-en-cori`, version `1.5-6f75de49`, licence as stated:
+  CC-BY-4.0): `en/en_GB/cori/medium/en_GB-cori-medium.onnx`; Cori Samuel's LibriVox recordings in NVIDIA's Hi-Fi TTS
+  dataset (CC BY 4.0). Licence files: `LICENSE-CC-BY-4.0.txt`, `ATTRIBUTION.md` (`PIPER-CORI-ATTRIBUTION.md`) and the
+  model card. About 63 MB.
+
+No Piper voice with a clean licence chain exists for Croatian, Lithuanian, Malay or Korean (Lithuanian's is trained
+from a voice with an unclear licence, Korean's on non-commercial data), so those languages keep the AI voice or the
+device voice. Spanish (`davefx`, `sharvard`), Portuguese (`tugão`) and Russian (`denis`, `dmitri`, `natasha`) voices
+qualify and can follow as recipes.
+
 **Licence evidence.** The onnx-community conversions at the pinned commits state only `license: apache-2.0`. The
 credits are on hexgrad's own model cards, read on 2026-12-09 at
 [`hexgrad/Kokoro-82M` commit `f3ff3571791e39611d31c381e3a41a3af07b4987`](https://huggingface.co/hexgrad/Kokoro-82M/blob/f3ff3571791e39611d31c381e3a41a3af07b4987/README.md)
@@ -2522,7 +2551,7 @@ and
   `d67010ea49951087bd93e86a24f48f877edb2425`: its Japanese path, adapted from cutlet (MIT, Paul O'Leary McCann), and
   its Chinese `ZH_MAP` and initial/final rules, adapted from PaddleSpeech (Apache-2.0). The folder stays Apache-2.0
   (except qinqin's own `sandhi.go`), with `LICENSE-misaki`, `LICENSE-cutlet` and `NOTICE`.
-- **The speech engine** (`speech-engine/`, the `qinqin-speech` sidecar, MIT): jpreprocess 0.17.0 (BSD-3-Clause) and
+- **The speech engine** (`speech-engine/`, the `qinqin-speech` sidecar, AGPL-3.0-or-later): jpreprocess 0.17.0 (BSD-3-Clause) and
   `ort` 2.0.0-rc.15 (MIT OR Apache-2.0, built without `download-binaries`, so nothing is downloaded at build time),
   with the other crates listed in `speech-engine/THIRD-PARTY.md`.
 - **Alpine 3.25 packages in the image** (`WITH_SPEECH=1`, the default): `onnxruntime` 1.30.0 (ONNX Runtime, MIT)
@@ -2530,7 +2559,11 @@ and
   contains utf8_range, MIT, Yibo Cai and Google) and `re2` 2025.11.05 (BSD-3-Clause); libgcc, libstdc++ and icu are in
   the image already through Tesseract. Alpine's packages install no licence files, so the texts are committed in
   `speech-engine/licences/alpine/` and copied to `/usr/share/licenses/qinqin-speech/` in the image, with
-  `protoc --notices` as `alpine/protobuf-NOTICES.txt`.
+  `protoc --notices` as `alpine/protobuf-NOTICES.txt`. For the Piper voices: `espeak-ng` 1.52.0
+  (GPL-3.0-or-later, Jonathan Duddington, Reece H. Dunn and contributors; its phonemes for German and English, loaded
+  by the sidecar at run time) with `pcaudiolib` 1.3 (GPL-3.0-or-later) and `alsa-lib` 1.2.16.1 (LGPL-2.1-or-later).
+  The phoneme-to-id step (`server/internal/speech/piper/`) is qinqin's own Go, written from Piper's documented format
+  and checked against piper-tts 1.9.2's output.
 
 **Left out on purpose:**
 
@@ -2548,8 +2581,9 @@ and
   `'wasm-unsafe-eval'` in the Content-Security-Policy, so the owner chose the server (2026-12-09).
 - **Supertonic**: its model licence is OpenRAIL-M, a licence with use restrictions, not an open licence the project
   accepts.
-- **A Spanish natural voice**: every Spanish grapheme-to-phoneme front end available is GPL espeak-ng, so Spanish stays
-  on the device voice.
+- **A Spanish natural voice** (2026-12-09): every Spanish grapheme-to-phoneme front end available is GPL espeak-ng,
+  which the then MIT code did not take. Since the code is AGPL (PR 964), espeak-ng is in the image for the Piper
+  voices, and a Spanish Piper voice can follow.
 
 ## Local-only data
 

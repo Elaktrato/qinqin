@@ -69,7 +69,10 @@ the engine and these packages out), from Alpine 3.25, with its run-time librarie
   `protoc`): BSD-3-Clause; `libprotobuf` contains utf8_range (Yibo Cai and Google), MIT;
 - `re2` 2025.11.05: BSD-3-Clause;
 - libgcc, libstdc++ (GPL-2.0-or-later AND LGPL-2.1-or-later with the GCC Runtime Library Exception) and icu (ICU
-  licence), which the image already has through Tesseract.
+  licence), which the image already has through Tesseract;
+- `espeak-ng` 1.52.0 (the Piper voices' phonemes, loaded by the sidecar at run time): GPL-3.0-or-later, with
+  `pcaudiolib` 1.3 (GPL-3.0-or-later) and `alsa-lib` 1.2.16.1 (LGPL-2.1-or-later). GPL-3.0-or-later goes with the
+  code's AGPL-3.0-or-later (ADR 0012's revision of 2026-12-24).
 
 Alpine's packages install no licence files, so the texts are committed in `speech-engine/licences/alpine/` (each
 project's `LICENSE` at the packaged version, verbatim, pinned by SHA-256 in `scripts/speech-third-party.test.mjs`) and
@@ -489,6 +492,15 @@ project takes is that a program which reads a separate data file and shows it, s
 the data (a collection, as with the dictionaries above), so the code keeps its own licence. To keep that true the pictures are
 never compiled into the binary and never bundled in the web build: the server serves them from the installed packs.
 This position is the project owner's to confirm; it is not legal advice. See `docs/sources.md`, "Pictures".
+
+### Speech packs (Piper voices): CC0-1.0, CC BY 4.0
+
+The Piper voices `piper-de-thorsten` (CC0-1.0), `piper-de-kerstin` (CC0-1.0 AND CC-BY-4.0) and `piper-en-cori`
+(CC-BY-4.0) are one pack per voice, fetched like the Kokoro packs below and never committed, in the image or in a
+release. Each installed pack carries its licence texts (`LICENSE-CC0-1.0.txt`, `LICENSE-CC-BY-4.0.txt`), an
+`ATTRIBUTION.md` naming the recordings and the base model, and the voice's own model card from the pinned revision.
+CC BY 4.0 asks for credit, which the attribution, the Sources page and the pack's licence files give. See
+`docs/sources.md`, "Speech packs (natural voice)".
 
 ### Speech packs (Kokoro): Apache-2.0
 

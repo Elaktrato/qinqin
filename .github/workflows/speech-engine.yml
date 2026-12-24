@@ -2,12 +2,13 @@ name: speech-engine
 
 # The speech sidecar (speech-engine/, the natural voice): format, lint, test, build, and the licences of its crates.
 # It runs in the image's own runtime base, the digest-pinned alpine:3.25 of the Dockerfile, with Alpine's Rust
-# (rust/cargo 1.100.1) and ONNX Runtime (1.30) packages: the same toolchain and library the image builds and runs with
-# (plan 2026-12-09-kokoro-speech-pack, D1 option a; there is no rust:*-alpine3.25 image). Alpine's cargo has no
+# (rust/cargo 1.100.1), ONNX Runtime (1.30) and espeak-ng (1.52, the Piper voices' phonemes) packages: the same
+# toolchain and libraries the image builds and runs with (plan 2026-12-09-kokoro-speech-pack, D1 option a; there is
+# no rust:*-alpine3.25 image). Alpine's cargo has no
 # rustup, so speech-engine/rust-toolchain.toml does not apply here; the job checks `rustc --version` instead.
 # Downloads: Alpine packages, the crates of Cargo.lock (cargo fetch --locked) and the naist-jdic dictionary of the
 # kokoro-ja pack (pinned by size and SHA-256, cached by its hash) for the njd tests. No model file is downloaded:
-# the synth test with a real model runs only where QQ_KOKORO_DIR is set (a maintainer's machine).
+# the synth tests with a real model run only where QQ_KOKORO_DIR or QQ_PIPER_MODEL is set (a maintainer's machine).
 
 on:
   pull_request:
@@ -71,7 +72,7 @@ jobs:
       # Before checkout: git for actions/checkout, GNU tar and zstd for actions/cache (busybox tar cannot restore).
       - name: Alpine packages
         run: |
-          apk add --no-cache rust cargo rustfmt rust-clippy onnxruntime onnxruntime-dev nodejs curl git tar zstd
+          apk add --no-cache rust cargo rustfmt rust-clippy onnxruntime onnxruntime-dev espeak-ng nodejs curl git tar zstd
           rustc --version
           cargo --version
           node --version
@@ -138,6 +139,8 @@ jobs:
           hello="$(target/release/qinqin-speech --version)"
           echo "$hello"
           echo "$hello" | grep -q '"ortVersion":"1\.30\.' || { echo "ONNX Runtime 1.30 did not load"; exit 1; }
+          # and Alpine's espeak-ng 1.52 (the Piper voices' phonemes; the phonemize test ran against it).
+          echo "$hello" | grep -q '"espeak":"1\.52\.' || { echo "espeak-ng 1.52 did not load"; exit 1; }
       - name: Crate licences
         run: |
           set -eu -o pipefail

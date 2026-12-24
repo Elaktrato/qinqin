@@ -169,7 +169,10 @@ export const FETCHED_PACKS = [
 	// The speech packs (the natural voice): the server fetches them from pinned upstream files when an administrator
 	// asks (server/internal/fetchpack/recipes.json, rule k); nothing of them is committed or baked into the image.
 	'kokoro-ja',
-	'kokoro-zh'
+	'kokoro-zh',
+	'piper-de-kerstin',
+	'piper-de-thorsten',
+	'piper-en-cori'
 ];
 
 /** Where the server's pinned speech-pack recipes live (rule k). */
