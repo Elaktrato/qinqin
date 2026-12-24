@@ -3,26 +3,26 @@
 		"id": "hsk5-paragraph-order-0001",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["就这样，墙上的日期一年比一年写得高。十几年下来，那面墙上已经写满了十八个生日。", "我小时候，家里有一个特别的习惯：每年我过生日那天，爸爸都会让我靠着卧室门边的墙站好，用笔在墙上画出我的高度，旁边写上日期。", "后来，我去外地上大学，父母也准备搬进新房子。搬家前，妈妈想请人把旧房子的墙重新刷一遍。", "今年我女儿三岁生日那天，爸爸把那个本子送给了我。本子的第一页写着：以后就由你来画了。", "爸爸却怎么也不同意。最后，他用尺子把墙上每一个高度都量好，和日期一起写在了一个本子上。"],
+		"bank": ["到的第一天晚上，我在外面一直玩到十一点，抬头一看，太阳还挂在天上，街上的人也一点儿不少。", "去年六月，我去欧洲北部的一个小城旅行。出发前，朋友提醒我那里夏天几乎没有黑夜，我却没有放在心上。", "回到旅馆，我关了灯躺下，可是窗户很大，外面的光一直照进来，房间里亮得像下午一样。我在床上躺了半天也睡不着，一直到三点多才睡着。", "贴上以后，房间一下子暗了下来，我终于睡了个好觉。后来我才知道，当地很多人夏天都会在窗户上贴这样的黑纸。", "第二天早上，我把这件事告诉了旅馆老板。她笑着从柜子里拿出几张厚厚的黑纸，帮我贴在了窗户上。"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0001-1", "answer": 1, "explanation": {"en": "It opens the story by introducing the family habit of marking the child's height on each birthday."}},
-			{"id": "hsk5-paragraph-order-0001-2", "answer": 0, "explanation": {"en": "就这样…一年比一年 describes the result of that habit over the years."}},
-			{"id": "hsk5-paragraph-order-0001-3", "answer": 2, "explanation": {"en": "后来 moves to a later time: the move, and the mother's plan to repaint the wall."}},
-			{"id": "hsk5-paragraph-order-0001-4", "answer": 4, "explanation": {"en": "爸爸却…不同意 reacts to the plan to repaint the wall with the heights on it."}},
-			{"id": "hsk5-paragraph-order-0001-5", "answer": 3, "explanation": {"en": "那个本子 points back to the notebook in which the father copied the heights."}}
+			{"id": "hsk5-paragraph-order-0001-1", "answer": 1, "explanation": {"en": "It opens the story: the trip to a town in northern Europe, and the friend's warning that summer nights there are hardly dark."}},
+			{"id": "hsk5-paragraph-order-0001-2", "answer": 0, "explanation": {"en": "到的第一天晚上 follows the arrival: at eleven at night the sun is still in the sky."}},
+			{"id": "hsk5-paragraph-order-0001-3", "answer": 2, "explanation": {"en": "回到旅馆 brings the writer back from the evening out; the bright room keeps them awake until after three."}},
+			{"id": "hsk5-paragraph-order-0001-4", "answer": 4, "explanation": {"en": "这件事 points back to the sleepless night; the owner sticks thick black paper on the window."}},
+			{"id": "hsk5-paragraph-order-0001-5", "answer": 3, "explanation": {"en": "贴上以后 follows the owner putting up the black paper, and gives the result."}}
 		]
 	},
 	{
 		"id": "hsk5-paragraph-order-0002",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["没想到，第一个月教练一场比赛也不让我们打，每天只让我们练习怎么拿拍子、怎么移动脚步。", "上初中时，我参加了学校的羽毛球班，本来以为很快就能参加比赛。", "很多同学觉得太无聊，陆续退出了。我也忍不住去问教练，为什么不教我们打比赛。", "教练回答说，这些基本动作如果一开始就做错了，以后再改就难了，就像盖房子要先打好基础一样。", "我听了他的话，坚持了下来。到了第二学期，我第一次参加学校的比赛，就进了前三名。"],
+		"bank": ["为了弄清楚这种说法对不对，有研究人员用一种小鱼做了一个实验：每次喂鱼之前，都先放一段音乐。", "很多人都听说过这样一种说法：鱼的记忆只有七秒，游一会儿，就把刚才看到的东西全忘了。", "几个星期以后，只要音乐一响，这些鱼就会马上游到平时吃东西的地方，哪怕这时候并没有食物。", "更让人吃惊的是，实验停止了五个月以后，研究人员再放那段音乐，这些鱼竟然还记得要游过去。", "由此可见，鱼的记忆力其实一点儿也不差。说它只能记住七秒，只是人们的误会。"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0002-1", "answer": 1, "explanation": {"en": "It opens the story: the writer joins the badminton class and expects to play matches soon."}},
-			{"id": "hsk5-paragraph-order-0002-2", "answer": 0, "explanation": {"en": "没想到 turns that hope around: for a month the coach allows no matches at all."}},
-			{"id": "hsk5-paragraph-order-0002-3", "answer": 2, "explanation": {"en": "太无聊 reacts to the month of basic drills, and the writer goes to ask the coach why."}},
-			{"id": "hsk5-paragraph-order-0002-4", "answer": 3, "explanation": {"en": "教练回答说 answers the question in the part before."}},
-			{"id": "hsk5-paragraph-order-0002-5", "answer": 4, "explanation": {"en": "我听了他的话 follows the coach's answer and gives the result."}}
+			{"id": "hsk5-paragraph-order-0002-1", "answer": 1, "explanation": {"en": "It opens the text with the common saying that a fish remembers things for only seven seconds."}},
+			{"id": "hsk5-paragraph-order-0002-2", "answer": 0, "explanation": {"en": "这种说法 points back to the seven-second saying; researchers set up an experiment with music before each feeding."}},
+			{"id": "hsk5-paragraph-order-0002-3", "answer": 2, "explanation": {"en": "几个星期以后 gives the first result: at the sound of the music the fish swim to their feeding place."}},
+			{"id": "hsk5-paragraph-order-0002-4", "answer": 3, "explanation": {"en": "更让人吃惊的是 adds a stronger result: five months after the experiment ended, the fish still remember."}},
+			{"id": "hsk5-paragraph-order-0002-5", "answer": 4, "explanation": {"en": "由此可见 draws the conclusion from both results: the seven-second saying is a misunderstanding."}}
 		]
 	},
 	{

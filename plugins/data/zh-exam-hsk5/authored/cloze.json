@@ -133,13 +133,13 @@
 		"id": "hsk5-cloze-0011",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "路口的大树下，每天都坐着一位修鞋的孙师傅。他在这里修了二十多年鞋，附近的居民几乎都[1]他。现在一双新鞋并不贵，鞋坏了，很多人就直接扔了。孙师傅却说，一双穿习惯了的鞋，脚最舒服，扔了太[2]了。有一次，一位姑娘拿来一双鞋底掉了的旧皮鞋，说是妈妈留给她的，[3]花多少钱都要修好。孙师傅修了整整一个下午。第二天姑娘来取鞋，拿在手里看了半天，[4]看不出哪儿修过。孙师傅只收了她十块钱。他说，修鞋挣不了大钱，可是能让别人喜欢的鞋多穿几年，他觉得很[5]。"}]},
+		"passage": {"texts": [{"text": "切开的苹果放在桌子上，过不了多久，表面就会变成黄色，而且颜色越来越深。很多人以为苹果坏了，其实这是一种很[1]的现象。苹果里含有一种物质，它一碰到空气，就会发生变化，颜色也跟着变深。这种变化虽然不好看，对身体却没有什么[2]，可以放心吃。如果想让切好的苹果[3]保持原来的颜色，有一个简单的办法：把它放进淡盐水里，过几分钟再拿出来。盐水能让苹果的表面少接触空气，[4]减慢颜色的变化。水里放的盐很少，所以吃起来几乎尝不出咸味。下次请朋友来做客时，可以试一试，拿出来的苹果会[5]新鲜得多。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0011-1", "choices": ["认为", "承认", "讨论", "认识"], "answer": 3, "explanation": {"en": "After twenty years on the corner, nearly everyone knows him: 认识他."}},
-			{"id": "hsk5-cloze-0011-2", "choices": ["可怕", "可惜", "可爱", "可靠"], "answer": 1, "explanation": {"en": "Throwing away comfortable old shoes is a pity: 太可惜了."}},
-			{"id": "hsk5-cloze-0011-3", "choices": ["尽管", "即使", "不管", "只要"], "answer": 2, "explanation": {"en": "不管 goes with a question word: 不管花多少钱都要修好."}},
-			{"id": "hsk5-cloze-0011-4", "choices": ["曾经", "竟然", "本来", "突然"], "answer": 1, "explanation": {"en": "To her surprise she could not find where it had been repaired: 竟然看不出."}},
-			{"id": "hsk5-cloze-0011-5", "choices": ["值得", "合格", "及格", "严格"], "answer": 0, "explanation": {"en": "Earning little but helping shoes last longer feels worth it to him: 很值得."}}
+			{"id": "hsk5-cloze-0011-1", "choices": ["严重", "紧张", "危险", "正常"], "answer": 3, "explanation": {"en": "其实 corrects the idea that the apple has gone bad: it is a normal thing, 很正常的现象."}},
+			{"id": "hsk5-cloze-0011-2", "choices": ["意见", "影响", "特点", "印象"], "answer": 1, "explanation": {"en": "The change does the body no harm, so it is safe to eat: 对身体没有什么影响."}},
+			{"id": "hsk5-cloze-0011-3", "choices": ["逐渐", "陆续", "尽量", "几乎"], "answer": 2, "explanation": {"en": "想让…尽量保持: to keep the original colour as far as possible."}},
+			{"id": "hsk5-cloze-0011-4", "choices": ["然而", "从而", "总之", "否则"], "answer": 1, "explanation": {"en": "从而 introduces the result of the step before: less contact with air, and so slower browning."}},
+			{"id": "hsk5-cloze-0011-5", "choices": ["显得", "觉得", "记得", "懂得"], "answer": 0, "explanation": {"en": "显得 + adjective says how something looks: 会显得新鲜得多. 觉得 needs a person as subject."}}
 		]
 	},
 	{

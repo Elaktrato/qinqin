@@ -227,14 +227,14 @@
 		"id": "hsk6-passage-sentences-0017",
 		"section": "reading",
 		"type": "passage-sentences",
-		"passage": {"texts": [{"text": "湿地，简单地说，就是一年中大部分时间被浅水盖着的土地，比如河边、湖边长满水草的低地。过去，很多人觉得这些地方只是一片片没用的“烂泥地”，[1]。\n其实，湿地被人们称为“地球之肾”。我们知道，肾能帮助人体把有害的物质排出去，[2]。河水流过湿地时，速度会变慢，水里的脏东西有的沉到了底部，有的被水草吸收，流出去的水就干净多了。\n湿地还有一个本领。下大雨时，[3]；长时间不下雨时，又把存着的水一点点放出来。因此，[4]。\n此外，湿地里的鱼和植物都很丰富，是许多鸟的“饭店”和“旅馆”。每年春秋两季，大批鸟从这里飞过时，都要停下来休息、吃东西。\n可惜的是，[5]，有些地区的湿地面积减少了一半以上。不过现在，越来越多的人认识到了湿地的价值，开始想办法保护和恢复它们。"}]},
-		"bank": ["于是把它们填平，用来种地或者盖房子", "由于过去人们对这些作用了解得太少", "湿地对河流来说也起着同样的作用", "湿地的面积这些年还在不断扩大", "有湿地的地方，既不容易被水淹，也不容易缺水", "它能把大量的雨水先存起来"],
+		"passage": {"texts": [{"text": "1969年，人类第一次登上月球，在月球表面留下了一个个清楚的脚印。令人吃惊的是，科学家认为，这些脚印很可能在几十万年、甚至上百万年以后还在那里，[1]。\n在地球上，海边沙子上的脚印往往过不了几个小时就看不见了。海水一来，它们就被冲平了；就算离海很远，风一吹、雨一下，[2]。可是月球周围几乎没有空气，[3]，当然也就没有风和雨。\n另外，月球表面盖着一层很细的灰土。这种灰土跟地球上的沙子不一样，每一粒的边都很尖，不容易滑动，[4]。所以人踩下去以后，脚印的边非常清楚，像是刻出来的一样。\n当然，月球上的脚印也不是永远不会消失。偶尔会有很小的石头从太空中落下来，[5]。不过这个过程非常慢，慢到人类几乎感觉不到。"}]},
+		"bank": ["跟刚踩出来的时候差不多", "打在地面上，把周围的灰土一点点打乱", "脚印也会慢慢变得模糊", "那里白天和夜里的温度相差很大", "挤在一起以后能保持原来的形状", "表面也没有流动的水"],
 		"questions": [
-			{"id": "hsk6-passage-sentences-0017-1", "answer": 0, "explanation": {"en": "Seeing wetlands as 没用的“烂泥地”, people 于是把它们填平; [5] later refers back to this loss."}},
-			{"id": "hsk6-passage-sentences-0017-2", "answer": 2, "explanation": {"en": "After the kidney 把有害的物质排出去, 也起着同样的作用 says the wetland does the same for rivers, which the next sentence shows."}},
-			{"id": "hsk6-passage-sentences-0017-3", "answer": 5, "explanation": {"en": "下大雨时 it stores rain; the clause after the semicolon 又把存着的水一点点放出来 needs 它 as subject."}},
-			{"id": "hsk6-passage-sentences-0017-4", "answer": 4, "explanation": {"en": "因此 sums up storing rain and releasing it in drought: 既不容易被水淹，也不容易缺水."}},
-			{"id": "hsk6-passage-sentences-0017-5", "answer": 1, "explanation": {"en": "可惜的是 plus 湿地面积减少了一半以上 needs a cause: people 对这些作用了解得太少, 这些 referring to the uses just listed."}}
+			{"id": "hsk6-passage-sentences-0017-1", "answer": 0, "explanation": {"en": "还在那里 is followed by how they will look: 跟刚踩出来的时候差不多, i.e. still unchanged after a million years."}},
+			{"id": "hsk6-passage-sentences-0017-2", "answer": 2, "explanation": {"en": "On Earth, even far from the sea, 风一吹、雨一下 the footprints 也会慢慢变得模糊; 也 links to the sea washing them flat."}},
+			{"id": "hsk6-passage-sentences-0017-3", "answer": 5, "explanation": {"en": "No air and 也没有流动的水 lead to 当然也就没有风和雨: wind needs air, rain needs water."}},
+			{"id": "hsk6-passage-sentences-0017-4", "answer": 4, "explanation": {"en": "The sharp, non-sliding grains 挤在一起以后能保持原来的形状, which is why 所以 the print's edges stay sharp."}},
+			{"id": "hsk6-passage-sentences-0017-5", "answer": 1, "explanation": {"en": "The small stones falling from space 打在地面上，把周围的灰土一点点打乱 — the slow process 这个过程 that finally erases the prints."}}
 		]
 	},
 	{
