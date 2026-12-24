@@ -135,7 +135,7 @@ func isTeForm(c vcell) bool {
 }
 
 // verbTables is every verb's tables by its word: one cell list per homograph with a table of its own (minti "to tread":
-// mina, mynė; minti "to remember": mena, minė), a table that repeats another's left out.
+// mina, mynė; minti "to remember": mena, minė), a table that repeats another's or has no finite form left out.
 func verbTables(lx *lexicon) map[string][][]vcell {
 	out := map[string][][]vcell{}
 	for _, l := range lx.lemmas {
@@ -148,6 +148,12 @@ func verbTables(lx *lexicon) map[string][][]vcell {
 			if !slices.ContainsFunc(tab, v.same) {
 				tab = append(tab, v)
 			}
+		}
+		// A page that lists only participles (rišti) is no conjugation: its verb counts as having no table.
+		if !slices.ContainsFunc(tab, func(v vcell) bool {
+			return !slices.Contains(v.tags, "PRTF") && !slices.Contains(v.tags, "GRND")
+		}) {
+			continue
 		}
 		if !slices.ContainsFunc(out[l.word], func(t []vcell) bool { return slices.EqualFunc(t, tab, vcell.equal) }) {
 			out[l.word] = append(out[l.word], tab)
@@ -483,7 +489,9 @@ func derivedForms(lx *lexicon, aiVerbs []string, aiRows []formRow, entries map[s
 		}
 		for _, n := range []formRow{{form: "ne" + r.form, tags: []string{"neg"}}, {form: "ne" + r.lemma, tags: []string{"INFN", "neg"}}} {
 			n.lemma, n.pos = r.lemma, "verb"
-			if slices.ContainsFunc(negs, func(x formRow) bool { return x.form == n.form && x.lemma == n.lemma }) {
+			// The AI wrote this negated form of the verb already (nepykstu of pykti): no second row tagged neg.
+			if slices.ContainsFunc(negs, func(x formRow) bool { return x.form == n.form && x.lemma == n.lemma }) ||
+				slices.Contains(aiForms[n.form], n.lemma) {
 				continue
 			}
 			if keepNeg(&ai, n) {

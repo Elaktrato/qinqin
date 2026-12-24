@@ -249,3 +249,28 @@ func TestHomographChoicePinnedForms(t *testing.T) {
 		t.Errorf("homograph choices in no table of their verb: %q", got)
 	}
 }
+
+// A negated form the AI wrote already for the same verb gets no second row tagged neg (nepykstu of pykti).
+func TestAINegatedFormOnce(t *testing.T) {
+	aiRows := []formRow{{form: "pykstu", lemma: "pykti", pos: "verb"}, {form: "nepykstu", lemma: "pykti", pos: "verb"}}
+	aiForms := map[string][]string{"pykstu": {"pykti"}, "nepykstu": {"pykti"}}
+	var st deriveStats
+	_, ai := derivedForms(newLexicon(), []string{"pykti"}, aiRows, map[string]bool{}, map[string][]string{}, aiForms, &st)
+	for _, r := range ai {
+		if r.form == "nepykstu" {
+			t.Errorf("a second nepykstu row: %v", r)
+		}
+	}
+	if !slices.ContainsFunc(ai, func(r formRow) bool { return r.form == "nepykti" }) {
+		t.Errorf("no nepykti: %v", ai)
+	}
+}
+
+// A verb whose page lists only participles has no table to derive from (rišti).
+func TestParticiplesOnlyIsNoTable(t *testing.T) {
+	lx := newLexicon()
+	lx.push(&lemma{word: "rišti", pos: "verb", key: "rišti|verb", cells: []cell{{form: "rišantis", tags: []string{"PRTF", "pres", "actv"}}}})
+	if got := verbTables(lx); len(got["rišti"]) != 0 {
+		t.Errorf("rišti has a table: %v", got["rišti"])
+	}
+}

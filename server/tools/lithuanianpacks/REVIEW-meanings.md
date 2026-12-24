@@ -54,7 +54,7 @@ a person**; the items marked *check* are the ones a teacher should look at first
 
 ## Derived verb forms (lt-forms, derive.go)
 
-A later review of the forms derive.go writes found three faults; the choices, made by the agent and **not yet checked
+A later review of the forms derive.go writes found four faults; the choices, made by the agent and **not yet checked
 by a person**:
 
 - **Homographs of the verb a prefixed or reflexive verb is built on**: minti is two verbs, "to tread" (mina, mynė) and

@@ -156,7 +156,7 @@ func formsFile(lx *lexicon, ap *aiPacks, st *formsStats) []byte {
 		if len(grams) == 0 {
 			// A page whose sense names no grammeme (antri, pirmasis: "inflection of pirmas" with the grammemes only in
 			// the gloss's text) says no more than that it is some form of the word: no row. A word of its own (a
-			// diminutive, a noun's feminine) never gets here: it is an entry (isDerivedWord).
+			// diminutive, a noun's feminine) with a meaning is an entry (isDerivedWord), not a row here.
 			st.noGram++
 			continue
 		}
