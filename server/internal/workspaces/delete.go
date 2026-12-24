@@ -144,9 +144,9 @@ func Derived(table string) bool { return derived[table] }
 
 // DeleteIfEmpty is Delete for a workspace that holds nothing: when it has
 // a name or settings, or any table of the rules other than the derived
-// ones has a row of the workspace (learnerRows), it deletes nothing and returns ErrNotEmpty. Setup uses it to
-// drop the untouched default workspaces of languages the learner did not
-// pick; the check runs in the delete's transaction, so a write cannot
+// ones has a row of the workspace (learnerRows), it deletes nothing and
+// returns ErrNotEmpty. Setup uses it to drop the untouched default
+// workspaces of languages the learner did not pick; the check runs in the delete's transaction, so a write cannot
 // slip in between.
 func DeleteIfEmpty(ctx context.Context, db *sql.DB, userID, id int64) (Deleted, error) {
 	return deleteWorkspace(ctx, db, userID, id, true)

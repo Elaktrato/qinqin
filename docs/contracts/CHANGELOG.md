@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## A session event keeps no workspace from Setup's delete (contract 293)
+
+- **`DELETE /api/workspaces/{id}?ifEmpty=1`** (contract 275; `auth/errors.json` `not_empty`): a `session` study event,
+  which the web app records on the active workspace when it opens, no longer counts as something the workspace holds.
+  A workspace whose only rows are session events is deleted (204, its events with it) instead of answering 409
+  `not_empty`, so Setup removes the default workspace the app opened in before the learner picked another language.
+
 ## HSK 5 and 6: cloze and paragraph order (contract 292)
 
 - **Exam packs** (`exam-packs/README.md`, Question types and Items): two HSK reading types. `cloze` is a text item
