@@ -277,7 +277,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - A Starter card's word shows its gender (m, f) beside it, as the normal card does, in the languages that mark it
   (Lithuanian, Russian, Portuguese).
-- Lithuanian lookups find far more words (#206): every negated verb form (nežinau, nebuvo, nėra, nesijaučiu, nebegaliu),
+- Lithuanian lookups find far more words (#206): the negated verb forms (nežinau, nebuvo, nėra, nesijaučiu, nebegaliu),
   the participles and gerunds in all their cases (žinantis, mirusių, žinodamas), the forms of prefixed and reflexive
   verbs that had none (nuėjo, tikiuosi), and diminutives, feminines and verbal nouns as words of their own (berniukas,
   aktorė, švietimas); šalti is a verb, Velykos is capitalised, and wrong or missing meanings of atsiprašau, berniukas,

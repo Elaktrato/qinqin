@@ -738,8 +738,10 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
   Install `lt-words` first.
 - `lt-forms` (type `lemma-forms`): the form index that leads a case form or a conjugated verb to its word (*vaiko*:
   *vaikas*; *ėjo*: *eiti*), from lt-words' tables and the pages of inflected forms, with each verb's participles
-  (declined) and gerunds, and the forms qinqin derives from the tables: every verb form with ne- and nebe- (*nežinau*,
-  *nėra*, *nesijaučiu*: the reflexive particle moves after the prefix) and the conjugation of a prefixed or reflexive
+  (declined) and gerunds, and the forms qinqin derives from the tables: the verb forms with ne- (*nežinau*, *nėra*,
+  *nesijaučiu*: the reflexive particle moves after the prefix; a reflexive verb's participles get none), the finite
+  forms and the infinitive with nebe- too (*nebegaliu*), but not the te- forms, nor a form that is an entry or a row of
+  another word (*netekti* "to lose", *nemokamas*), and the conjugation of a prefixed or reflexive
   verb that has no table of its own (*nuėjo*: *nueiti*, from *eiti*; *tikiuosi*: *tikėtis*, from *tikėti*). A derived
   form has no accent marks (the stress can move); a page of a diminutive, a feminine or a verbal noun (*berniukas*,
   *aktorė*, *švietimas*) is an entry of its own with its table. A few meanings a review found wrong are fixed by

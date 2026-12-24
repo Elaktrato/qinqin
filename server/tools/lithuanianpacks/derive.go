@@ -8,10 +8,11 @@ import (
 
 // Verb forms derived from Wiktionary's tables (#206), for the forms no table holds:
 //
-//   - negated forms: Lithuanian writes the negation ne- joined to every verb form (nežinau, nebuvo, nežinantis,
-//     nežinoti) and nebe- "no longer" to the finite forms and the infinitive (nebegaliu); yra makes nėra and nebėra.
-//     A reflexive verb takes the reflexive particle after the prefix and drops its ending (jaučiuosi: nesijaučiu;
-//     jaustis: nesijausti; jautėsi: nesijautė);
+//   - negated forms: Lithuanian writes the negation ne- joined to the verb form (nežinau, nebuvo, nežinantis,
+//     nežinoti) and nebe- "no longer"; ne- goes before each form but the te- imperative, nebe- only before the finite
+//     forms and the infinitive (nebegaliu); yra makes nėra and nebėra. A reflexive verb takes the reflexive particle
+//     after the prefix and drops its ending (jaučiuosi: nesijaučiu; jaustis: nesijausti; jautėsi: nesijautė); its
+//     participles get no negated form;
 //   - a prefixed verb with no table of its own (an entry of lt-words or lt-words-ai) whose entry is a prefix and a verb
 //     with one (nueiti: nu + eiti; padaryti: pa + daryti) conjugates as the prefix and the verb's forms (nuėjo,
 //     padariau), its participles included; a prefixed reflexive takes -si- after the prefix (susitikti: su + si +
@@ -34,7 +35,7 @@ type vcell struct {
 
 // deriveStats counts the derived rows.
 type deriveStats struct {
-	prefixed, prefixedAI, reflexive, reflexiveAI, forms, negated, aiNegated, asEntry, asRow int
+	prefixed, prefixedAI, reflexive, reflexiveAI, forms, negated, aiNegated, asEntry, asRow, doubleNeg int
 }
 
 // verbSource is a verb whose forms are derived: its lemma, its cells, whether it is reflexive (its forms end in the
@@ -131,40 +132,112 @@ func isTeForm(c vcell) bool {
 	return slices.Contains(c.tags, "impr") && slices.Contains(c.tags, "3per") && strings.HasPrefix(c.form, "te")
 }
 
-// verbTables is every verb's cells by its word, a homograph's added (two conjugations of one infinitive both stand).
-func verbTables(lx *lexicon) map[string][]vcell {
-	out := map[string][]vcell{}
+// verbTables is every verb's tables by its word: one cell list per homograph with a table of its own (minti "to tread":
+// mina, mynė; minti "to remember": mena, minė), a table that repeats another's left out.
+func verbTables(lx *lexicon) map[string][][]vcell {
+	out := map[string][][]vcell{}
 	for _, l := range lx.lemmas {
-		if l.pos != "verb" {
+		if l.pos != "verb" || len(l.cells) == 0 {
 			continue
 		}
+		var tab []vcell
 		for _, c := range l.cells {
 			v := vcell{form: plain(c.form), stressed: c.form, tags: c.tags}
-			if !slices.ContainsFunc(out[l.word], func(x vcell) bool { return x.form == v.form && slices.Equal(x.tags, v.tags) }) {
-				out[l.word] = append(out[l.word], v)
+			if !slices.ContainsFunc(tab, v.same) {
+				tab = append(tab, v)
+			}
+		}
+		if !slices.ContainsFunc(out[l.word], func(t []vcell) bool { return slices.EqualFunc(t, tab, vcell.equal) }) {
+			out[l.word] = append(out[l.word], tab)
+		}
+	}
+	return out
+}
+
+// same reports whether two cells are one form with the same grammemes; equal, also with the same accents; cellIn,
+// whether a cell is one of a table's.
+func (c vcell) same(x vcell) bool  { return x.form == c.form && slices.Equal(x.tags, c.tags) }
+func (c vcell) equal(x vcell) bool { return c.same(x) && c.stressed == x.stressed }
+func cellIn(tab []vcell) func(vcell) bool {
+	return func(c vcell) bool { return slices.ContainsFunc(tab, c.same) }
+}
+
+// allCells is the cells of all of a word's tables: both homographs' forms are the verb's own.
+func allCells(tabs [][]vcell) []vcell {
+	var out []vcell
+	for _, t := range tabs {
+		for _, c := range t {
+			if !slices.ContainsFunc(out, c.same) {
+				out = append(out, c)
 			}
 		}
 	}
 	return out
 }
 
-// prefixed is a prefixed verb's source: the prefix (with -si- for a reflexive) and each form of its verb but the te-
-// imperative.
-func prefixed(word, prefix string, base []vcell) *verbSource {
-	src := &verbSource{word: word}
-	for _, c := range base {
-		if !isTeForm(c) {
-			src.cells = append(src.cells, vcell{form: prefix + c.form, tags: c.tags})
+// homographChoice names, for a verb derived from a verb with several homographs' tables, a present form of the
+// homographs whose meaning it has (reviewed by hand; REVIEW-meanings.md): prisiminti, atsiminti, atminti and
+// nusiminti are minti "to remember" (prisimena, prisiminė), not minti "to tread" (mina, mynė), which paminti "to
+// trample" is; apginti and apsiginti are ginti "to defend" (apgina), not "to drive (cattle)" (gena); nulipti is lipti
+// "to climb" (nulipa), not "to stick" (limpa); sugesti is gesti "to spoil, to break down" (sugenda), not "to go out"
+// (gęsta); sektis, pasisekti and susekti are sekti "to follow" (sekasi, pasiseka, suseka), not "to run dry" (senka).
+var homographChoice = map[string]string{
+	"prisiminti": "mena", "atsiminti": "mena", "atminti": "mena", "nusiminti": "mena", "paminti": "mina",
+	"apginti": "gina", "apsiginti": "gina", "nulipti": "lipa", "sugesti": "genda",
+	"sektis": "seka", "pasisekti": "seka", "susekti": "seka",
+}
+
+// baseCells is the cells a verb with no table (word) is derived from, of its verb's tables: the one table, else the
+// forms all the tables share that hold homographChoice's form, else the forms all the tables share (the future, the
+// conditional and the imperative of minti): a form only one homograph has may be the other meaning's, and a form left
+// out is better than a wrong one.
+func baseCells(word string, tabs [][]vcell) []vcell {
+	if f, ok := homographChoice[word]; ok && len(tabs) > 1 {
+		var chosen [][]vcell
+		for _, t := range tabs {
+			if slices.ContainsFunc(t, func(c vcell) bool { return c.form == f }) {
+				chosen = append(chosen, t)
+			}
 		}
+		if len(chosen) > 0 {
+			tabs = chosen
+		}
+	}
+	if len(tabs) == 1 {
+		return tabs[0]
+	}
+	var out []vcell
+	for _, c := range allCells(tabs) {
+		if !slices.ContainsFunc(tabs, func(t []vcell) bool { return !cellIn(t)(c) }) {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+// prefixed is a prefixed verb's source: the prefix (with -si- for a reflexive) and each form of its verb (baseWord) but
+// the te- imperative. A prefixed būti builds its present on būn- (pabūnu, pabūna, pabūnantis), never on es- and y-
+// (paesu, payra, paesantis): its present cells and present participles are būti's in būn- when its table has them as
+// variants, else none.
+func prefixed(word, prefix, baseWord string, base []vcell) *verbSource {
+	src := &verbSource{word: word}
+	hasBun := baseWord == "būti" && slices.ContainsFunc(base, func(c vcell) bool {
+		return slices.Contains(c.tags, "pres") && strings.HasPrefix(c.form, "būn")
+	})
+	for _, c := range base {
+		if isTeForm(c) || baseWord == "būti" && slices.Contains(c.tags, "pres") && (!hasBun || !strings.HasPrefix(c.form, "būn")) {
+			continue
+		}
+		src.cells = append(src.cells, vcell{form: prefix + c.form, tags: c.tags})
 	}
 	return src
 }
 
 // deriveSource is the source of a verb with no table: the reflexive of its verb without -s (tikėtis: tikėti), or a
 // prefix and a verb (nueiti: nu + eiti; susitikti: su + si + tikti; a split without -si- first); nil when neither.
-func deriveSource(word string, tables map[string][]vcell) *verbSource {
+func deriveSource(word string, tables map[string][][]vcell) *verbSource {
 	if stem, ok := strings.CutSuffix(word, "tis"); ok {
-		base := tables[stem+"ti"]
+		base := baseCells(word, tables[stem+"ti"])
 		if len(base) == 0 {
 			return nil
 		}
@@ -186,12 +259,12 @@ func deriveSource(word string, tables map[string][]vcell) *verbSource {
 		if !ok {
 			continue
 		}
-		if base := tables[rest]; len(base) > 0 && !strings.HasSuffix(rest, "s") {
-			return prefixed(word, p, base)
+		if base := baseCells(word, tables[rest]); len(base) > 0 && !strings.HasSuffix(rest, "s") {
+			return prefixed(word, p, rest, base)
 		}
 		if b, ok := strings.CutPrefix(rest, "si"); ok && withSi == nil {
-			if base := tables[b]; len(base) > 0 && !strings.HasSuffix(b, "s") {
-				withSi = prefixed(word, p+"si", base)
+			if base := baseCells(word, tables[b]); len(base) > 0 && !strings.HasSuffix(b, "s") {
+				withSi = prefixed(word, p+"si", b, base)
 			}
 		}
 	}
@@ -270,7 +343,7 @@ func derivedForms(lx *lexicon, aiVerbs []string, aiRows []formRow, entries map[s
 			continue
 		}
 		done[l.word] = true
-		if cells := tables[l.word]; len(cells) > 0 {
+		if cells := allCells(tables[l.word]); len(cells) > 0 {
 			jobs = append(jobs, job{&verbSource{word: l.word, cells: cells, reflexive: strings.HasSuffix(l.word, "s")}, &wikt, false})
 		} else if src := deriveSource(l.word, tables); src != nil {
 			if src.reflexive {
@@ -314,6 +387,10 @@ func derivedForms(lx *lexicon, aiVerbs []string, aiRows []formRow, entries map[s
 	var negs []formRow
 	keepNeg := func(out *[]formRow, r formRow) bool {
 		switch {
+		case strings.HasPrefix(r.form, "nene") && !strings.HasPrefix(r.lemma, "ne"):
+			// ne- before a form that has it already (the AI's nepyk: nenepyk); a verb in ne- of its own (nešti,
+			// neigti, nerimauti) does make nenešė, neneigia.
+			st.doubleNeg++
 		case entries[r.form]:
 			st.asEntry++
 		case len(rows[r.form]) > 0 || slices.ContainsFunc(aiForms[r.form], func(l string) bool { return l != r.lemma }):
@@ -325,11 +402,23 @@ func derivedForms(lx *lexicon, aiVerbs []string, aiRows []formRow, entries map[s
 		}
 		return false
 	}
+	isAIVerb := map[string]bool{}
+	for _, w := range aiVerbs {
+		isAIVerb[w] = true
+	}
+	// A verb in nebe- (nebenorėti, nebeprisikiškiakopūsteliauti), or in ne- whose verb without it is one (negalėti:
+	// galėti), is not negated again.
+	negatedVerb := func(w string) bool {
+		if strings.HasPrefix(w, "nebe") {
+			return true
+		}
+		rest, ok := strings.CutPrefix(w, "ne")
+		return ok && (lx.find(rest, "verb") != nil || len(tables[rest]) > 0 || isAIVerb[rest])
+	}
 	sourced := map[string]bool{}
 	for _, j := range jobs {
 		sourced[j.src.word] = true
-		// A verb in ne- whose verb without it is one (negalėti: galėti) is not negated again.
-		if rest, ok := strings.CutPrefix(j.src.word, "ne"); ok && (lx.find(rest, "verb") != nil || len(tables[rest]) > 0) {
+		if negatedVerb(j.src.word) {
 			continue
 		}
 		for _, c := range negated(j.src) {
@@ -339,9 +428,14 @@ func derivedForms(lx *lexicon, aiVerbs []string, aiRows []formRow, entries map[s
 		}
 	}
 	// lt-forms-ai's verb forms of a verb with no table and no source: ne- before each, tagged neg (a reflexive verb's
-	// forms, whose particle moves, are left out).
+	// forms, whose particle moves, are left out; so is a form the AI wrote negated already: nepyk of pykti, neneigia of
+	// neigti).
 	for _, r := range aiRows {
-		if r.pos != "verb" || sourced[r.lemma] || strings.HasSuffix(r.lemma, "s") {
+		if r.pos != "verb" || sourced[r.lemma] || strings.HasSuffix(r.lemma, "s") || negatedVerb(r.lemma) {
+			continue
+		}
+		if strings.HasPrefix(r.form, "ne") && !strings.HasPrefix(r.lemma, "ne") || strings.HasPrefix(r.form, "nene") {
+			st.doubleNeg++
 			continue
 		}
 		for _, n := range []formRow{{form: "ne" + r.form, tags: []string{"neg"}}, {form: "ne" + r.lemma, tags: []string{"INFN", "neg"}}} {
@@ -362,6 +456,7 @@ func derivedForms(lx *lexicon, aiVerbs []string, aiRows []formRow, entries map[s
 
 func (st deriveStats) report() string {
 	return fmt.Sprintf("- derived (derive.go): verbs conjugated from their verb's table: prefixed %d (lt-words-ai %d), reflexive %d (lt-words-ai %d); "+
-		"their forms %d; negated forms %d (of lt-forms-ai's untagged verb forms %d); left out as an entry of its own %d, as a row of the verb already %d\n",
-		st.prefixed, st.prefixedAI, st.reflexive, st.reflexiveAI, st.forms, st.negated, st.aiNegated, st.asEntry, st.asRow)
+		"their forms %d; negated forms %d (of lt-forms-ai's untagged verb forms %d); left out as an entry of its own %d, as a row of the verb already %d, "+
+		"as ne- before a form in ne- already %d\n",
+		st.prefixed, st.prefixedAI, st.reflexive, st.reflexiveAI, st.forms, st.negated, st.aiNegated, st.asEntry, st.asRow, st.doubleNeg)
 }

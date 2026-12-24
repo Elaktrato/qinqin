@@ -47,3 +47,28 @@ a person**; the items marked *check* are the ones a teacher should look at first
   "-ever, no matter"; it moves to the adverb "just, only", and the particle gets "(mit Fragewörtern) … auch immer".
   The English meanings were right; the call to chickens is a homograph of its own (an interjection).
 
+## Derived verb forms (lt-forms, derive.go)
+
+A later review of the forms derive.go writes found three faults; the choices, made by the agent and **not yet checked
+by a person**:
+
+- **Homographs of the verb a prefixed or reflexive verb is built on**: minti is two verbs, "to tread" (mina, mynė) and
+  "to remember" (mena, minė), and the build gave both tables to every verb in -minti (prisiminti: prisimena and
+  prisimina, prisiminė and prisimynė). Now a verb built on a verb with several tables takes, of a short hand-written
+  list (`homographChoice`), the homograph whose meaning it has: prisiminti, atsiminti, atminti, nusiminti: minti "to
+  remember"; paminti: minti "to tread"; apginti, apsiginti: ginti "to defend" (apgina, not apgena); nulipti: lipti "to
+  climb" (nulipa, not nulimpa); sugesti: gesti "to break down" (sugenda, not sugęsta); sektis, pasisekti, susekti: sekti
+  "to follow" (sekasi, pasiseka, suseka, not senka). Every other such verb (*check*: in the build of 2026-12-24 only
+  pridengti, from the two tables of dengti) gets only the forms all the tables share, mostly the future, the
+  conditional and the imperative: a form left out is better than another meaning's.
+- **A prefixed būti** (pabūti, išbūti, užbūti, užsibūti) was the prefix and esu, yra, esąs, esantis (paesu, payra,
+  paesantis, and negated nepayra). Its present is built on būn- (pabūnu, pabūna, pabūnantis); English Wiktionary's table
+  of būti has no būn- forms, so a prefixed būti now has no present tense and no present participles or gerund (its past,
+  frequentative, future, conditional and imperative stand). The build takes būn- forms from būti's table when it has
+  them.
+- **ne- before a form that has it already**: lt-forms-ai's forms of a verb with no table are negated as written, and the
+  AI wrote some of them negated (nepyk, neįsivaizduoju): the build made nenepyk and neneįsivaizduoju (32 rows). A form
+  in ne- of a verb that does not start with ne- is no longer negated, nor is a verb in nebe- (nebenorėti, the joke word
+  nebeprisikiškiakopūsteliauti). A verb whose own stem starts with ne- does take ne- (nešti: nenešė; nervinti,
+  nerimauti, neigti, neraminti: nenervink, nenerimauju, neneigia, neneramina), so lt-forms keeps rows in nene- for
+  those verbs only (313 in the build of 2026-12-24; *check* nekantrauti: nenekantrauti is rare).

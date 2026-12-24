@@ -200,8 +200,9 @@ func formsManifest(version string) packkit.Manifest {
 			"leads a case form or a conjugated verb to its word (vaiko: vaikas; ėjo: eiti). The forms come from the declension " +
 			"and conjugation tables of [English Wiktionary](" + enWiktURL + ") and from English and German Wiktionary's pages of " +
 			"inflected forms, via [kaikki.org](" + kaikkiURL + "), shared under [CC BY-SA 4.0](" + packkit.BySA4URI + "). qinqin " +
-			"wrote the grammemes automatically, declined the participles and derived from the tables the forms they lack: every " +
-			"verb form with ne- and nebe- (nežinau, nėra, nesijaučiu) and the conjugation of the prefixed and reflexive verbs " +
+			"wrote the grammemes automatically, declined the participles and derived from the tables the forms they lack: the " +
+			"verb forms with ne- (nežinau, nėra, nesijaučiu; a reflexive verb's participles get none), the finite forms and the " +
+			"infinitive with nebe- too (nebegaliu), but no te- form and no form that is an entry or a row of another word, and the conjugation of the prefixed and reflexive verbs " +
 			"that have no table (nuėjo: nueiti; tikiuosi: tikėtis); it holds no meanings.",
 	}
 }
