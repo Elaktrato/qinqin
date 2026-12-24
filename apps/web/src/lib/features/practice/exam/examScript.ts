@@ -8,6 +8,37 @@
 import { convertText, prepareVariant } from '#lib/features/reader/variants.ts';
 import { hasHanScript, type HanScript } from '#lib/languages/hanScript.ts';
 import type { ExamItem, ExamQuestion } from './pack';
+import { plainText } from './stem';
+
+const GROUP = /(\{[^{}|]+\|[^{}|]+\})/;
+
+/**
+ * rubyAware converts a text whose words carry their pinyin (`{只|zhī}`) as the plain text converts, so a phrase across
+ * groups (一只 → 一隻) reads right, and puts the converted characters back into the groups.
+ */
+export function rubyAware(to: (text: string) => string): (text: string) => string {
+	return (text) => {
+		if (!GROUP.test(text)) return to(text);
+		const plain = plainText(text);
+		const chars = [...to(plain)];
+		if (chars.length !== [...plain].length)
+			return text
+				.split(GROUP)
+				.map((p) => (GROUP.test(p) ? p.replace(/^\{([^|]+)/, (_, w: string) => `{${to(w)}`) : to(p)))
+				.join('');
+		let i = 0;
+		return text
+			.split(GROUP)
+			.map((part) => {
+				const g = /^\{([^{}|]+)\|([^{}|]+)\}$/.exec(part);
+				const n = [...(g ? g[1] : part)].length;
+				const piece = chars.slice(i, i + n).join('');
+				i += n;
+				return g ? `{${piece}|${g[2]}}` : piece;
+			})
+			.join('');
+	};
+}
 
 function convertItem(item: ExamItem, to: (text: string) => string, all: boolean): ExamItem {
 	const question = (q: ExamQuestion): ExamQuestion => {
@@ -31,7 +62,11 @@ function convertItem(item: ExamItem, to: (text: string) => string, all: boolean)
 	if (!all) return { ...item, questions: item.questions.map(question) };
 	return {
 		...item,
-		texts: item.texts.map((x) => ({ ...x, text: to(x.text) })),
+		texts: item.texts.map((x) => ({
+			...x,
+			text: to(x.text),
+			...(x.label !== undefined ? { label: to(x.label) } : {})
+		})),
 		...(item.bank !== undefined ? { bank: item.bank.map(to) } : {}),
 		questions: item.questions.map(question)
 	};
@@ -59,7 +94,7 @@ export async function scriptedExam(exam: ScriptedExam, language: string, script:
 	const to = (text: string) => convertText(text, 'traditional');
 	const all = script === 'traditional';
 	return {
-		items: exam.items.map((it) => convertItem(it, to, all)),
+		items: exam.items.map((it) => convertItem(it, rubyAware(to), all)),
 		instructions: all
 			? Object.fromEntries(Object.entries(exam.instructions).map(([k, v]) => [k, convertTexts(v, to)]))
 			: exam.instructions

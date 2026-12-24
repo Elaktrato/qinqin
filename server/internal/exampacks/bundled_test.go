@@ -165,3 +165,36 @@ func TestBundledChineseHSK4Import(t *testing.T) {
 		}
 	}
 }
+
+// The committed zh-exam-hsk1 and zh-exam-hsk2 packs import: HSK-scored, three-choice papers with pinyin over every
+// word, whose every question type has enough items for a full exam.
+func TestBundledChineseHSK1And2Import(t *testing.T) {
+	for _, level := range []string{"hsk1", "hsk2"} {
+		p, err := pack.LoadPack("../../../plugins/data/zh-exam-" + level)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ctx := context.Background()
+		sqlDB := dbtest.Open(t)
+		if _, err := exampacks.Import(ctx, sqlDB, p); err != nil {
+			t.Fatalf("%s: %v", level, err)
+		}
+		got, err := exampacks.Get(ctx, sqlDB, "zh-exam-"+level)
+		if err != nil || got.File == nil || got.Level != level || got.Language != "zh" {
+			t.Fatalf("Get = %+v, %v", got, err)
+		}
+		paper := got.File.Paper
+		if paper.ScoringOf() != exampacks.ScoringHSK || paper.ChoicesOf() != 3 || !paper.PinyinOf() {
+			t.Errorf("%s: paper scoring %q, choices %d, pinyin %v", level, paper.ScoringOf(), paper.ChoicesOf(), paper.PinyinOf())
+		}
+		count := map[string]int{}
+		for _, it := range got.File.Items {
+			count[it.Type]++
+		}
+		for _, pt := range paper.Types {
+			if count[pt.Type] < pt.Items {
+				t.Errorf("%s %s: %d items, a full exam draws %d", level, pt.Type, count[pt.Type], pt.Items)
+			}
+		}
+	}
+}
