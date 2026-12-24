@@ -180,6 +180,7 @@ var searchQueries = []searchCase{
 	{Name: "ko: a cluster as a desktop IME joins two initials", Lang: "ko", Query: "ㅄ"},
 	{Name: "ko: a Hangul prefix finds no romanization", Lang: "ko", Query: "한국"},
 	{Name: "ko: a gloss word", Lang: "ko", Query: "love"},
+	{Name: "ko: a whole meaning, then whole words, then a substring (eat, eat out, heat)", Lang: "ko", Query: "eat"},
 }
 
 // offlineDiffers are the device answers of the cases its gloss tier answers differently (owner ruling 4).
@@ -190,6 +191,8 @@ var offlineDiffers = map[string][][]any{
 	"ja: hon: exact before prefix": {{18, "kana"}, {19, "kana"}},
 	// China holds "na" inside a word: the server's gloss tier adds 中国.
 	"zh: the same syllables without a tone rank by priority": {{36, "pinyin"}, {37, "pinyin"}, {38, "pinyin"}},
+	// heat holds "eat" inside a word: the server's gloss tier adds 가열하다, last.
+	"ko: a whole meaning, then whole words, then a substring (eat, eat out, heat)": {{113, "gloss"}, {112, "gloss"}},
 }
 
 func TestSearchFixture(t *testing.T) {
@@ -497,6 +500,9 @@ func addKoreanFixture(t *testing.T, w *world, lines map[string][]string) {
 		{"공부하다", "to study", 0},
 		{"꽃", "flower", 0},
 		{"버스", "bus", 0},
+		{"가열하다", "heat", 50},
+		{"외식하다", "eat out", 20},
+		{"먹다", "eat", 0},
 	}
 	for _, wd := range words {
 		le := &lexicon.Entry{Language: "ko", Kind: "word", Key: "w:" + wd.form, Pri: wd.pri, Forms: []lexicon.Form{{Text: wd.form}},

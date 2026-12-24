@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## A whole word before a substring in a meaning search (contract 296)
+
+- **`offline/search.json`**, `GET /api/search`: among the words a meaning search finds by plain meanings, one whose
+  gloss holds the query as whole words (no letter or digit right before or after it: "eat out", "eat-in") now ranks
+  after a whole or labelled meaning and before one that holds it only inside a longer word ("heat"); the device ranks
+  the same way (it finds no meaning inside a longer word). New Korean case `eat` (먹다, 외식하다, then 가열하다 on the
+  server).
+
 ## A course word names its entry and meaning (contract 295)
 
 - **`courses/pack.json`**: a unit's listed word may be `{"word", "key", "meaning"}` as well as a string: `key` picks
