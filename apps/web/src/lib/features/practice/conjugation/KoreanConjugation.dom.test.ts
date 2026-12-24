@@ -128,4 +128,15 @@ describe('the conjugation drill in Korean', () => {
 		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: '1:formal', mode: 'produce', grade: 3 }));
 		expect(screen.getByTestId('conjugation-frame').textContent).toContain('먹었습니다');
 	});
+
+	it('produce: an uncontracted standard spelling (운동하였습니다) is plainly right', async () => {
+		open([2], { conjugation: { families: { polite: false } } }, [answer(1, '2:formal', 3)]);
+		show('conjugation');
+		const field = (await screen.findByLabelText('Your answer')) as HTMLInputElement;
+		await fireEvent.input(field, { target: { value: '운동하였습니다' } });
+		await fireEvent.keyDown(field, { key: 'Enter', keyCode: 13 });
+		const status = await screen.findByRole('status');
+		expect(status.textContent?.trim()).toBe('Right.');
+		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: '2:formal', mode: 'produce', grade: 3 }));
+	});
 });

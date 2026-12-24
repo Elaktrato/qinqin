@@ -132,7 +132,7 @@ has an item per family you switch on in Settings → Study → More study option
 A **new** item, or one you just got wrong, shows a form (더워요) and asks which it is (the connecting forms are always
 typed, since their names give the ending away). After that you **type the form** for the tense or ending shown and
 press Enter or **Check**; **Show choices** offers up to four forms, with the mistakes learners make (덥어요 beside
-더워요; Hard when right), and is not offered where there would be only two (the formal present, -고). The uncontracted
+더워요; Hard when right), and is not offered where there would be only two (the formal present, the formal past of a -하다 word, -고). The uncontracted
 spellings are right too (보아요 for 봐요, 되었습니다 for 됐습니다, 공부하였습니다 for 공부했습니다). Spaces and a final full stop do not count, and letters typed one by one (ㄷㅓㅇㅜㅓㅇㅛ) count as the syllables
 they spell.
 

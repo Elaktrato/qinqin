@@ -193,7 +193,8 @@
 			{t('practice.conjugation.wrongPerson', { pronoun: recognise.right.map(pronounLabel).join(' / ') })}
 		{:else if verdict === 'wrong'}
 			{t('practice.conjugation.wrong', { answer: stripReading(word.language, shown) })}
-		{:else if verdict === 'accepted'}
+		{:else if verdict === 'accepted' && !korean}
+			<!-- Korean's accepted spellings (보아요 for 봐요) are standard too: plain "Right." below. -->
 			{t('practice.conjugation.accepted', { answer: stripReading(word.language, shown) })}
 		{:else}
 			{t('practice.conjugation.right')}
