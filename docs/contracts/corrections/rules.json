@@ -26,7 +26,7 @@
  "license": [
   {"dictionary": "CC BY-SA 4.0", "want": "CC BY-SA 4.0"},
   {"dictionary": "CC BY-SA 3.0", "want": "CC BY-SA 3.0"},
-  {"dictionary": "CC BY 4.0", "want": "CC BY 4.0"},
-  {"dictionary": "Public domain", "want": "CC BY 4.0"}
+  {"dictionary": "CC BY 4.0", "want": "CC BY-SA 4.0"},
+  {"dictionary": "Public domain", "want": "CC BY-SA 4.0"}
  ]
 }

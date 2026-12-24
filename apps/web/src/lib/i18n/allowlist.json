@@ -216,7 +216,7 @@
 	},
 	{
 		"file": "lib/corrections/corrections.ts",
-		"text": "CC BY 4.0",
+		"text": "CC BY-SA 4.0",
 		"reason": "The licence of a dictionary correction that is not share-alike (#333), an SPDX-style name shown verbatim (data)."
 	},
 	{

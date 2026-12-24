@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Corrections of a non-share-alike dictionary are CC BY-SA 4.0 (contract 299)
+
+- **`docs/contracts/corrections/rules.json`** `license`: a correction of a dictionary that is not share-alike (CC BY,
+  public domain, CC0) now takes **CC BY-SA 4.0** instead of CC BY 4.0, the licence of the content qinqin writes since
+  2026-12-24 (`LICENSING.md`). A correction of a share-alike dictionary keeps that dictionary's licence, as before.
+  The server stores the licence when the correction is suggested, so corrections suggested before keep CC BY 4.0. The
+  suggest form and the review dialog name the new licence.
+
 ## German Starter words (contract 298)
 
 - **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `de` (German) with Russian's three stages;
