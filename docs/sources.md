@@ -181,23 +181,21 @@ unverified facts marked unverified) must stay the same in both places.
   CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk1`, with `LICENSE`, `ATTRIBUTION.md` and
   `AUTHORING.md`). It follows the parts of the new HSK 1 paper as Chinese Testing International describes them; no
   question, text or instruction is taken from an HSK paper, a preparation book or other published material. The pinyin
-  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Version 0.1 holds
-  75 questions, about five full exams. It **has not been reviewed by a native speaker**.
+  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 240 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 2)** (`zh-exam-hsk2`, type `exam`; bundled): practice-exam questions for reading and for writing characters from pinyin at
   level 2 of the new HSK (HSK 3.0, #659), with pinyin over every word as on the paper, and the exam's layout
   (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
   CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk2`, with `LICENSE`, `ATTRIBUTION.md` and
   `AUTHORING.md`). It follows the parts of the new HSK 2 paper as Chinese Testing International describes them; no
   question, text or instruction is taken from an HSK paper, a preparation book or other published material. The pinyin
-  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Version 0.1 holds
-  100 questions, about four full exams. It **has not been reviewed by a native speaker**.
+  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 400 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 3)** (`zh-exam-hsk3`, type `exam`; bundled): practice-exam questions for reading
   and for writing characters from pinyin at about level 3 of the new HSK (HSK 3.0, #659), and the exam's layout
   (`paper.json`), **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
   CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk3`, with `LICENSE`, `ATTRIBUTION.md` and
   `AUTHORING.md`). It follows the parts of the new HSK 3 paper as Chinese Testing International describes them; no
   question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
-  official HSK exam: scores are estimates. Version 0.2 holds 181 questions, about five full exams. It **has not been reviewed by a native
+  official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 561 questions, about 16 full exams. It **has not been reviewed by a native
   speaker**.
 - **Chinese practice exam (≈ HSK 4)** (`zh-exam-hsk4`, type `exam`; bundled): practice-exam questions for the
   reading part of level 4 of the new HSK (HSK 3.0, #659), and the exam's layout (`paper.json`), **written for qinqin
@@ -205,7 +203,7 @@ unverified facts marked unverified) must stay the same in both places.
   https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk4`, with `LICENSE`, `ATTRIBUTION.md` and
   `AUTHORING.md`). It follows the parts of the new HSK 4 paper as Chinese Testing International describes them; no
   question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
-  official HSK exam: scores are estimates. Version 0.1 holds 155 questions, about five full exams. It **has not been
+  official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 494 questions, about 16 full exams. It **has not been
   reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 5)** (`zh-exam-hsk5`, type `exam`; bundled): practice-exam questions for the
   reading part of level 5 of the new HSK (HSK 3.0, #659; cloze texts, parts of a text to put in order and long texts), and the exam's layout (`paper.json`),
@@ -402,6 +400,12 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/zh-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   CC-CEDICT; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Business Chinese** (`zh-business`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  the Chinese course: meetings, emails, dinners and deals (meeting people, doing business, relationships): notes, quick checks, the words chosen for each unit,
+  sentences to build and reading texts (emails, dialogues, forms) with English translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/zh-business` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  CC-CEDICT; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Spanish culture** (`es-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
   the Spanish course (people, everyday life, the country): notes, quick checks, the words chosen for each unit,
   sentences to build and short reading texts with English and German translations, **written for qinqin by the project and released
@@ -414,6 +418,12 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/de-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   the installed German dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **German for work and daily life** (`de-work`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  the German course: jobs, offices and paperwork for living and working in Germany (finding work, at work, daily life and paperwork): notes, quick checks, the words chosen for each unit,
+  sentences to build and reading texts (emails, dialogues, forms) with English and Croatian translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-work` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed German dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Korean culture** (`ko-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
   the Korean course (people, everyday life, the country): notes, quick checks, the words chosen for each unit,
   sentences to build and short reading texts with English and German translations, **written for qinqin by the project and released
@@ -425,6 +435,12 @@ unverified facts marked unverified) must stay the same in both places.
   sentences to build and short reading texts with English and German translations, **written for qinqin by the project and released
   under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/pt-culture` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed Portuguese dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Portuguese forms of address and paperwork** (`pt-paperwork`, type `course`, `kind: "special"`; bundled): a specialised course beside
+  the Portuguese course: tu, você, o senhor, letters and the offices of everyday life in Portugal (addressing people, papers, living): notes, quick checks, the words chosen for each unit,
+  sentences to build and reading texts (emails, dialogues, forms) with English and German translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/pt-paperwork` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   the installed Portuguese dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Russian culture** (`ru-culture`, type `course`, `kind: "special"`; bundled): a specialised culture course beside
   the Russian course (people, everyday life, the country): notes, quick checks, the words chosen for each unit,
@@ -1466,6 +1482,7 @@ the one below, and a local-only pack is never pinned.
 | **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers and native German editors, not yet by a person | P16 #749 (bundled) |
 | **Travel Portuguese (Portugal)** (`pt-travel`, committed in `plugins/data/pt-travel`) | project | A specialised travel course beside `pt-course`: 12 units from the airport to complaints, with local tips for Portugal, its own words looked up in the installed Portuguese dictionary, sentences to build and dialogues with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Portuguese culture** (`pt-culture`, committed in `plugins/data/pt-culture`) | project | A specialised culture course beside `pt-course`: 12 units on people, everyday life and the country of Portugal, its own words looked up in the installed Portuguese dictionary, sentences to build and reading texts with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
+| **Portuguese forms of address and paperwork** (`pt-paperwork`, committed in `plugins/data/pt-paperwork`) | project | A specialised culture course beside `pt-course`: 12 units on tu, você and o senhor, letters, and the offices, papers and contracts of everyday life in Portugal, its own words looked up in the installed Portuguese dictionary, sentences to build and reading texts with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Portuguese theme decks** (`pt-decks`) | project | Eight decks of `pt-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil (61 pairs), forms of address, false friends for English and for German speakers; their pronunciation and meanings come from the installed Wiktionary packs, with these words' meanings corrected in `server/tools/portuguesepacks/gloss-overrides.tsv` | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin | P17 #750 (bundled: `plugins/data/pt-decks`; reviewed by agents acting as native European Portuguese teachers and native German and English speakers, `REVIEW.md`) |
 | **Lingua Libre recordings** (`commons-audio-pt`) | local-only | Word recordings by speakers from Portugal, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | P18 #751 |
 
@@ -2698,7 +2715,7 @@ pack (Settings → Data), whose review shows the measured contrast.
 server) are the Reader's graded readers: 20 Chinese texts (≈ HSK 1–4), 15 Japanese texts (≈ N5–N3) and 15 each in
 German, Russian, European Portuguese, Malay, Spanish and Lithuanian (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`, `es-levels`,
 `lt-levels`) and 10 Korean texts (Beginner and Intermediate of `ko-levels`), five a level, stories, dialogues and
-informational texts, and longer stories in chapters (three each in Chinese, Japanese, German, Russian, European Portuguese and Spanish, each chapter checked on its own), each with its proper names and the glossed words above its level (a reading and a short English
+informational texts, and longer stories in chapters (three each in Chinese, Japanese, German, Russian, European Portuguese, Spanish, Lithuanian and Malay and two in Korean, each chapter checked on its own), each with its proper names and the glossed words above its level (a reading and a short English
 meaning). The **project wrote them** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"; `NOTICE`); no third-party
 text was copied. They are checked against the word level lists (`hsk-words`, `jlpt-words`, `de-levels`, `ru-levels`,
 `pt-levels`, `ms-levels`, `es-levels`, `lt-levels`, `ko-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,

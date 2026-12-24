@@ -26,6 +26,8 @@ in the layout of `paper.json` and shows a report afterwards (#659).
 
 ## State
 
-Version 0.2 holds 181 questions (10 reply-matching and 10 word-bank sets, 30 short texts, 10 mid-length texts, 30
-characters from pinyin), about five full exams. Every question was solved by a fresh reviewer who did not see the
-answers, and the wording was checked against the HSK 1–3 word list. Not reviewed by a native speaker.
+Version 1.0 holds 561 questions (32 reply-matching and 32 word-bank sets, 96 short texts, 32 mid-length texts and 80
+characters from pinyin), about 16 full exams with no question repeated. AI agents acting as strict native-speaker
+teachers reviewed every text and question, and blind solvers who did not see the answers matched the key on every
+question; the questions they flagged as weak were rewritten and solved again. The wording was checked against the HSK
+1–3 word list. Not reviewed by a native speaker.
