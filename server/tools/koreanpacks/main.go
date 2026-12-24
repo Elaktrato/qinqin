@@ -72,6 +72,16 @@
 // decks (K17) writes the ko-decks theme decks' decks.json from
 // theme-decks.json and, with --words, checks every deck word's krdict key
 // against a ko-words build (decks.go).
+//
+//	go run ./tools/koreanpacks ai-input --krdict <clone>/krdict --order <dir>/ko-levels --out <dir>
+//	go run ./tools/koreanpacks aipack --words <dir>/ko-words --meanings <dir>/krdict-en
+//	    --glosses tools/koreanpacks/ai-glosses-de.jsonl.gz --version <v> --out <dir>
+//
+// ai-input writes the input batches of ko-de-ai, the AI-written German
+// meanings of the beginner and intermediate words: per sense krdict's
+// English and Spanish meanings and its English and Korean definitions
+// (aiinput.go); aipack builds ko-de-ai from the AI's answers committed
+// beside this file (ai.go).
 package main
 
 import (
@@ -111,6 +121,10 @@ func run(args []string, stdout, stderr io.Writer) error {
 			return runHanja(args[1:], stdout)
 		case "decks":
 			return runDecks(args[1:], stdout)
+		case "ai-input":
+			return runAIInput(args[1:], stdout)
+		case "aipack":
+			return runAIPack(args[1:], stdout)
 		}
 	}
 	if len(args) == 0 || args[0] != "build" {

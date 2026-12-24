@@ -45,6 +45,7 @@ func pruneSenses(lines []glossLine, st *meaningStats) {
 			}
 		}
 		var senses [][]string
+		var origin []int
 		given := map[string]bool{}
 		for j, s := range l.Senses {
 			switch {
@@ -58,12 +59,18 @@ func pruneSenses(lines []glossLine, st *meaningStats) {
 				st.covered++
 			default:
 				senses = append(senses, s)
+				if j < len(l.origin) {
+					origin = append(origin, l.origin[j])
+				}
 				for _, g := range s {
 					given[g] = true
 				}
 			}
 		}
 		l.Senses = senses
+		if l.origin != nil {
+			l.origin = origin
+		}
 	}
 }
 

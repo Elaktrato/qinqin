@@ -72,7 +72,7 @@ The tests read the fixtures from `../docs/contracts/speech/`, so they run in a c
 
 ## Licence
 
-MIT (this directory's `LICENSE`). The crates, their licences and their licence texts are in
+AGPL-3.0-or-later, like the rest of qinqin's code (this directory's `LICENSE`). The crates, their licences and their licence texts are in
 [`THIRD-PARTY.md`](THIRD-PARTY.md), generated from `Cargo.lock` by `node scripts/speech-third-party.mjs` (`--check` fails
 when it is stale). Their licences are checked against `LICENSING.md` by
 `cargo metadata --locked --format-version 1 | node scripts/check-licences.mjs cargo -`. Both run in the

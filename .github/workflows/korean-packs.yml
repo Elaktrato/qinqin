@@ -12,9 +12,11 @@ name: korean-packs
 # ko-frequency); then ko-sentences-tatoeba-en and ko-sentences-tatoeba-de (`go run ./tools/tatoeba korean`: Tatoeba's
 # Korean sentences with English or German translations, downloaded with the downloads page as read on the day, which
 # must state CC BY 2.0 FR, filed under the ko-words entries through the ko-lemma rules; the teacher review's sample is
-# in the log). ko-lemma is bundled in git and not built here. It uploads the pack folders, the reports and the
-# release zips as workflow artifacts, with the reports and the pin lines in the job summary. Nothing is published or
-# committed: a maintainer uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md).
+# in the log); then ko-de-ai (`go run ./tools/koreanpacks aipack`: the German meanings an AI model wrote for the
+# beginner and intermediate words, from the committed server/tools/koreanpacks/ai-glosses-de.jsonl.gz, once it exists).
+# ko-lemma is bundled in git and not built here. It uploads the pack folders, the reports and the release zips as
+# workflow artifacts, with the reports and the pin lines in the job summary. Nothing is published or committed: a
+# maintainer uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md).
 # A pull request runs it when labelled `korean-packs`.
 on:
   pull_request:
@@ -176,6 +178,24 @@ jobs:
           echo "--- gaps.tsv.gz.b64 begin ---"
           gzip -9n < "$RUNNER_TEMP/report/gaps.tsv" | base64
           echo "--- gaps.tsv.gz.b64 end ---"
+      # ko-de-ai: the German meanings an AI model wrote for the beginner and intermediate words from the input batches of
+      # `koreanpacks ai-input`, committed as server/tools/koreanpacks/ai-glosses-de.jsonl.gz, checked against this
+      # build's ko-words and krdict-en. Until the answers are committed there is no ko-de-ai, and the step says so.
+      - name: Build ko-de-ai
+        working-directory: server
+        run: |
+          set -euo pipefail
+          answers=tools/koreanpacks/ai-glosses-de.jsonl.gz
+          if [ ! -f "$answers" ]; then
+            printf '\n## ko-de-ai\n\nNot built: %s is not committed yet.\n' "$answers" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          version="krdict@$(jq -r .commit tools/koreanpacks/pin.json | cut -c1-7)+qinqin@$(git log -1 --format=%h -- tools/koreanpacks)"
+          packs="$RUNNER_TEMP/packs"
+          go run ./tools/koreanpacks aipack --words "$packs/ko-words" --meanings "$packs/krdict-en" --glosses "$answers" \
+            --version "$version" --out "$packs" | tee "$RUNNER_TEMP/report/REPORT-ai.md"
+          printf '\n' >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/report/REPORT-ai.md" >> "$GITHUB_STEP_SUMMARY"
       # Tatoeba publishes its exports at fixed addresses and refreshes them weekly: what this run read is recorded by URL,
       # size and SHA-256 in the summary, the downloads page (its licence statement, which must say CC BY 2.0 FR) goes
       # into the report and the packs' ATTRIBUTION.md. The per-language files where Tatoeba has them; the tags, user
@@ -269,7 +289,9 @@ jobs:
           release="data-$(date -u +%F)"
           ids=""
           for id in ko-words krdict-en krdict-es ko-words-wiktionary enwiktionary-ko-en ko-frequency ko-levels \
-            ko-sentences-tatoeba-en ko-sentences-tatoeba-de; do
+            ko-sentences-tatoeba-en ko-sentences-tatoeba-de ko-de-ai; do
+            # ko-de-ai is built only once its answers are committed.
+            if [ ! -d "$RUNNER_TEMP/packs/$id" ]; then continue; fi
             ids="$ids $id"
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv

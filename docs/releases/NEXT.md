@@ -14,6 +14,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **qinqin's code is now under the GNU AGPL v3.0 or later** instead of MIT. Running qinqin for yourself or
+  others is unchanged; whoever passes on qinqin or runs a changed copy as a service for others must share its source
+  under the same licence. Releases up to v0.14.0 keep MIT. The data packs and the content the project writes keep
+  their own licences (`LICENSING.md`).
 - **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
   each get a specialised travel course beside the base course: 12 units from the airport and tickets to the café,
   shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences
@@ -50,7 +54,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   own, not TOPIK levels. The dictionary, its meanings, the levels, the frequency list and the example sentences are
   remote packs that `make data` and the image fetch; everything else comes with the server. What was written for
   qinqin was written by an AI model and reviewed by agents acting as native Korean teachers, not yet by a person. German
-  meanings for Korean words are not there yet (a German interface shows the English ones). In detail:
+  meanings for the 11,094 beginner and intermediate words were written by an AI model (pack `ko-de-ai`, labelled AI)
+  and reviewed word by word by AI agents acting as teachers, not by a person. In detail:
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
@@ -325,7 +330,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   HSK 3 (`zh-exam-hsk3`, 181 questions, about five full exams): matching replies, words for the gaps, short texts with
   three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 155 questions, reading only), which
   adds a new kind of question: sentences to put into the gaps of a text; and HSK 1 and 2 (`zh-exam-hsk1`, 75
-  questions; `zh-exam-hsk2`, 100), with the pinyin over every word as on the papers. The report scores each section out of 100 with an estimated pass at 60%. Exams are
+  questions; `zh-exam-hsk2`, 100), with the pinyin over every word as on the papers; and HSK 5 (`zh-exam-hsk5`, 648
+  questions, about 18 full exams) and HSK 6 (`zh-exam-hsk6`, 712 questions, about 17), reading only, with long texts, sentences
+  to put into a text (HSK 6) and two new kinds of question: cloze texts (a word for each numbered gap) and parts of a
+  text to put in order (HSK 5). The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
 - **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character

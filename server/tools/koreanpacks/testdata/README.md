@@ -17,3 +17,10 @@ real `../overrides.tsv` names entries the excerpt lacks, and a build fails on an
 
 `pin.json` pins the excerpt as `pin.json` beside the tool pins the real export. `golden/` is the build of the excerpt
 (`go test ./tools/koreanpacks -run TestGolden -update` rewrites it after a deliberate change).
+
+`ai/ai-glosses-de.jsonl` is a few answer lines in the format of `../ai-glosses-de.jsonl.gz` for the tests of `aipack`
+(`ai_test.go`) against the excerpt's ko-words build: German meanings for six of its words, a line naming the wrong
+headword, one naming a key the excerpt lacks, an empty answer, a gloss in Hangul, repeated and padded glosses and a
+blank line. Its German was written for qinqin by an AI model (Claude) from the excerpt's krdict equivalents and
+definitions (CC BY-SA 2.0 KR, like the excerpt). `golden-ai/` is what aipack makes of it
+(`go test ./tools/koreanpacks -run TestAIPackGolden -update`).

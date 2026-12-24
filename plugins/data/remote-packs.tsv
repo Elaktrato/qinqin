@@ -38,6 +38,7 @@ jmdict-de	2026-12-16	6544413	a06004120c23140e9caa61b614d777bb25aba0b61a65dade7d1
 jmdict-es	2026-12-16	1466727	ee8d89831e9c371558ce016f1f853dfb66bc2dcfef94ea204bc66c725fe51e15	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-17/jmdict-es.zip	ja	es
 kanjidic2	2026-11-11	1495767	2a905392dee3fcd3a769b6928fbe9f63f4bad69e417e584a2cf0dbfb59d443b4	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/kanjidic2.zip	ja	-
 kanjivg-components	r20260714	63031	1644dd339ed50e3cf7b9209d4aac925370ff8a71b5e728ee8b0ff7771ca03a31	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/kanjivg-components.zip	ja	-
+ko-de-ai	krdict@42c0d01+qinqin@27660b912	332913	4c7837f878380d2d089cac019bfc8d707585e0a552fc9f27fdaf778485179cc3	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/ko-de-ai.zip	ko	de
 ko-frequency	FrequencyWords@525f9b5+qinqin@f7fec5318	337838	ad3ec16be6879c94c82c064d467e53d405c82b10cda7f7387acfcf676d50d24f	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/ko-frequency.zip	ko	-
 ko-levels	krdict@42c0d01+qinqin@f7fec5318	363671	30e06983abd3ffa55c8da433d5bcf2ae1c46a65be8fb062e25183ffa921e81e9	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/ko-levels.zip	ko	-
 ko-sentences-tatoeba-de	tatoeba@2026-12-23+qinqin@15cec56c0	219963	de790a435d15884f52e55884f16646852e05de3c04824c998d05b9584ce828f4	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/ko-sentences-tatoeba-de.zip	ko	de

@@ -3,7 +3,7 @@
 //
 // This folder is a port of parts of misaki (https://github.com/hexgrad/misaki,
 // Copyright hexgrad, Apache-2.0; LICENSE-misaki and NOTICE here). It is not
-// under qinqin's MIT licence: LICENSING.md lists it as an Apache-2.0
+// under qinqin's AGPL licence: LICENSING.md lists it as an Apache-2.0
 // exception.
 //
 // ja.go ports misaki's default Japanese path ("cutlet": misaki/ja.py and
