@@ -68,7 +68,7 @@ const options =
 	});
 
 describe('ListenRunner', () => {
-	it('says each word, waits the answer pause, says the meaning, then goes on', async () => {
+	it('says each word, waits the answer pause, says the meaning, then goes on after a gap', async () => {
 		const f = fakeDeps({ 1: word(1), 2: word(2) });
 		const r = new ListenRunner([item(1), item(2)], f.deps, options());
 		r.play();
@@ -80,8 +80,7 @@ describe('ListenRunner', () => {
 			`wait ${GAP_MS}`,
 			'say zh:w2',
 			'wait 3000',
-			'say en:m2',
-			`wait ${GAP_MS}`
+			'say en:m2'
 		]);
 		expect(r.status).toBe('done');
 		expect(r.heard).toBe(2);
@@ -101,8 +100,7 @@ describe('ListenRunner', () => {
 			`wait ${SHORT_GAP_MS}`,
 			'say zh:s1',
 			`wait ${SHORT_GAP_MS}`,
-			'say hr:t1',
-			`wait ${GAP_MS}`
+			'say hr:t1'
 		]);
 	});
 
@@ -118,8 +116,7 @@ describe('ListenRunner', () => {
 			`wait ${SHORT_GAP_MS}`,
 			'say zh:s1',
 			`wait ${SHORT_GAP_MS}`,
-			'say en:t1',
-			`wait ${GAP_MS}`
+			'say en:t1'
 		]);
 	});
 
@@ -229,6 +226,30 @@ describe('ListenRunner', () => {
 		expect(r.heard).toBe(1);
 	});
 
+	it('resumes on the next word after a pause in the gap, the finished word counted', async () => {
+		let paused = false;
+		const f = fakeDeps({ 1: word(1), 2: word(2) });
+		const r = new ListenRunner([item(1), item(2)], f.deps, options());
+		const sleep = f.deps.sleep;
+		f.deps.sleep = (ms, signal) => {
+			if (ms === GAP_MS && !paused) {
+				paused = true;
+				r.pause();
+			}
+			return sleep(ms, signal);
+		};
+		r.play();
+		await settle();
+		expect(r.status).toBe('paused');
+		expect(r.index).toBe(0);
+		expect(r.heard).toBe(1);
+		r.play();
+		await settle();
+		expect(f.log.filter((l) => l === 'say zh:w1')).toHaveLength(1);
+		expect(r.status).toBe('done');
+		expect(r.heard).toBe(2);
+	});
+
 	it('shows the word once ready when paused while it loads', async () => {
 		let release: () => void = () => {};
 		const f = fakeDeps({}, false);
@@ -247,16 +268,16 @@ describe('ListenRunner', () => {
 
 	it('keeps the step label through the short pauses inside a word', async () => {
 		const phases: string[] = [];
-		const f = fakeDeps({ 1: word(1) });
+		const f = fakeDeps({ 1: word(1), 2: word(2) });
 		const sleep = f.deps.sleep;
-		const r = new ListenRunner([item(1)], f.deps, options({ repeatWord: true }));
+		const r = new ListenRunner([item(1), item(2)], f.deps, options({ repeatWord: true }));
 		f.deps.sleep = (ms, signal) => {
 			phases.push(`${r.phase}@${ms}`);
 			return sleep(ms, signal);
 		};
 		r.play();
 		await settle();
-		expect(phases).toEqual(['answer@3000', `meaning@${SHORT_GAP_MS}`, `gap@${GAP_MS}`]);
+		expect(phases.slice(0, 3)).toEqual(['answer@3000', `meaning@${SHORT_GAP_MS}`, `gap@${GAP_MS}`]);
 	});
 
 	it('ignores next and previous once done (a headset button)', async () => {

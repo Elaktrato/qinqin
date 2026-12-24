@@ -75,6 +75,8 @@ export class ListenRunner {
 	#options: () => ListenOptions;
 	#abort: AbortController | null = null;
 	#prepared = new Map<number, Promise<PreparedWord | null>>();
+	/** The index of a word played to its end whose gap before the next word was cut short by a pause. */
+	#finished: number | null = null;
 
 	constructor(items: readonly ListenItem[], deps: ListenDeps, options: () => ListenOptions) {
 		this.items = items;
@@ -129,6 +131,7 @@ export class ListenRunner {
 		if (this.status === 'done') return;
 		const wasPlaying = this.status === 'playing' || this.status === 'loading';
 		this.#halt();
+		this.#finished = null;
 		if (to >= this.items.length) {
 			this.index = this.items.length - 1;
 			this.status = 'done';
@@ -159,6 +162,8 @@ export class ListenRunner {
 
 	#start(): void {
 		this.#halt();
+		if (this.#finished === this.index) this.index += 1;
+		this.#finished = null;
 		const abort = new AbortController();
 		this.#abort = abort;
 		void this.#run(abort.signal);
@@ -201,7 +206,18 @@ export class ListenRunner {
 			this.current = word;
 			this.status = 'playing';
 			if (!(await this.#playWord(word, signal))) return;
+			// Counted before the gap, and marked finished, so a pause in the gap resumes on the next word.
 			this.heard += 1;
+			if (i + 1 >= this.items.length) {
+				this.status = 'done';
+				this.#abort = null;
+				return;
+			}
+			this.#finished = i;
+			this.phase = 'gap';
+			await this.#deps.sleep(GAP_MS, signal);
+			if (signal.aborted) return;
+			this.#finished = null;
 			this.index = i + 1;
 		}
 	}
@@ -246,6 +262,6 @@ export class ListenRunner {
 				if (!(await step('translation', say(translation)))) return false;
 			}
 		}
-		return step('gap', wait(GAP_MS));
+		return true;
 	}
 }
