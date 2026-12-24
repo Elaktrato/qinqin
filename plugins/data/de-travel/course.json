@@ -1,0 +1,4298 @@
+{
+ "version": 1,
+ "language": "de",
+ "kind": "special",
+ "title": {
+  "en": "German for travellers",
+  "hr": "Njemački za putovanja"
+ },
+ "about": {
+  "en": "Trains, hotels, cafés, shops and help on the road in Germany, Austria and Switzerland. ≈ A1–A2.",
+  "hr": "Vlakovi, hoteli, kafići, trgovine i pomoć na putu u Njemačkoj, Austriji i Švicarskoj. ≈ A1–A2."
+ },
+ "mark": "Reisen",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "grammarLanguages": {
+  "de-grammar-hr": {
+   "en": "de-grammar-en"
+  }
+ },
+ "sections": [
+  {
+   "id": "tr-arrive",
+   "level": null,
+   "title": {
+    "en": "Getting there",
+    "hr": "Dolazak"
+   },
+   "units": [
+    {
+     "id": "tr-airport",
+     "title": {
+      "en": "At the airport and the border",
+      "hr": "Na zračnoj luci i na granici"
+     },
+     "grammar": [
+      "de-grammar-hr:a1-w-questions"
+     ],
+     "text": {
+      "title": "Am Flughafen",
+      "body": "Beamtin: Guten Tag. Ihren Reisepass, bitte.\nAna: Guten Tag. Hier, bitte.\nBeamtin: Woher kommen Sie?\nAna: Aus Kroatien, aber ich wohne in London.\nBeamtin: Und warum kommen Sie nach Deutschland?\nAna: Ich mache Urlaub. Ich besuche auch eine Freundin.\nBeamtin: Wie lange bleiben Sie?\nAna: Zehn Tage.\nBeamtin: Gut. Danke, schönen Aufenthalt!\nAna: Danke! Entschuldigung, wo ist die Gepäckausgabe?\nBeamtin: Da vorne links, bei Band drei.\nAna: Vielen Dank.\n(Später, am Band)\nAna: Entschuldigung, mein Koffer ist nicht da. Was mache ich jetzt?\nMitarbeiter: Gehen Sie bitte zum Schalter dort. Haben Sie Ihre Bordkarte?\nAna: Ja, hier.\nMitarbeiter: Danke. Wie sieht der Koffer aus?\nAna: Er ist groß und blau.\nMitarbeiter: Gut, wir bringen ihn morgen zu Ihrem Hotel.",
+      "translation": {
+       "en": "Officer: Hello. Your passport, please.\nAna: Hello. Here you are.\nOfficer: Where are you from?\nAna: From Croatia, but I live in London.\nOfficer: And why are you coming to Germany?\nAna: I'm on holiday. I'm also visiting a friend.\nOfficer: How long are you staying?\nAna: Ten days.\nOfficer: Fine. Thank you, enjoy your stay!\nAna: Thanks! Excuse me, where is baggage claim?\nOfficer: Over there on the left, at belt three.\nAna: Thank you very much.\n(Later, at the belt)\nAna: Excuse me, my suitcase isn't here. What do I do now?\nStaff: Please go to the desk over there. Do you have your boarding pass?\nAna: Yes, here.\nStaff: Thank you. What does the suitcase look like?\nAna: It's big and blue.\nStaff: Fine, we'll bring it to your hotel tomorrow.",
+       "hr": "Službenica: Dobar dan. Vašu putovnicu, molim.\nAna: Dobar dan. Izvolite.\nSlužbenica: Odakle ste?\nAna: Iz Hrvatske, ali živim u Londonu.\nSlužbenica: A zašto dolazite u Njemačku?\nAna: Na odmoru sam. Posjećujem i jednu prijateljicu.\nSlužbenica: Koliko dugo ostajete?\nAna: Deset dana.\nSlužbenica: U redu. Hvala, ugodan boravak!\nAna: Hvala! Oprostite, gdje se preuzima prtljaga?\nSlužbenica: Tamo naprijed lijevo, kod trake tri.\nAna: Hvala lijepa.\n(Kasnije, kod trake)\nAna: Oprostite, mog kovčega nema. Što da sada radim?\nDjelatnik: Molim vas, idite do onog šaltera. Imate li ukrcajnu kartu?\nAna: Da, izvolite.\nDjelatnik: Hvala. Kako izgleda kovčeg?\nAna: Velik je i plav.\nDjelatnik: Dobro, sutra ćemo ga donijeti u vaš hotel."
+      }
+     },
+     "notes": [
+      {
+       "id": "passport",
+       "title": {
+        "en": "Passport control and first questions",
+        "hr": "Granična kontrola i prva pitanja"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Germany, Austria and Switzerland are all in the Schengen area. If you fly in from another Schengen country, there is usually no passport control, but carry your passport or ID card anyway: at present Germany and Austria make spot checks at their land borders, on buses and trains too. If you come from outside, an officer checks your passport (der Reisepass) or, for EU citizens, your ID card (der Ausweis); non-EU visitors also give fingerprints and a photo at a machine the first time (the EU Entry/Exit System). Questions about why and how long are mainly for non-EU travellers. In Switzerland a holiday is die Ferien (\"Ich mache Ferien\").\n\nOfficers speak to you with Sie, the polite form for adults you do not know. Answer short and clear: you do not need full sentences. \"Bitte\" (please) and \"danke\" (thank you) do a lot of work.",
+          "hr": "Njemačka, Austrija i Švicarska sve su u schengenskom prostoru. Ako dolazite iz druge schengenske zemlje, granične kontrole obično nema, ali ipak nosite putovnicu ili osobnu iskaznicu: Njemačka i Austrija zasad povremeno provjeravaju na kopnenim granicama, i u autobusima i vlakovima. Ako dolazite izvana, službenik provjerava putovnicu (der Reisepass) ili, za građane EU-a, osobnu iskaznicu (der Ausweis); putnici izvan EU-a prvi put na automatu daju i otiske prstiju i fotografiju (europski sustav ulaska/izlaska, EES). Pitanja o razlogu i trajanju boravka postavljaju se uglavnom putnicima izvan EU-a. U Švicarskoj je odmor die Ferien (\"Ich mache Ferien\").\n\nSlužbenici vam se obraćaju sa Sie, uljudnim oblikom za odrasle koje ne poznajete. Odgovarajte kratko i jasno, ne trebaju vam cijele rečenice. \"Bitte\" (molim) i \"danke\" (hvala) puno pomažu."
+         },
+         "examples": [
+          {
+           "text": "Ihren Reisepass, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "Your passport, please.",
+            "hr": "Vašu putovnicu, molim."
+           }
+          },
+          {
+           "text": "Warum kommen Sie nach Deutschland?",
+           "reading": "",
+           "translation": {
+            "en": "Why are you coming to Germany?",
+            "hr": "Zašto dolazite u Njemačku?"
+           }
+          },
+          {
+           "text": "Ich mache hier Urlaub.",
+           "reading": "",
+           "translation": {
+            "en": "I'm on holiday here.",
+            "hr": "Ovdje sam na godišnjem odmoru."
+           }
+          },
+          {
+           "text": "Wie lange bleiben Sie?",
+           "reading": "",
+           "translation": {
+            "en": "How long are you staying?",
+            "hr": "Koliko dugo ostajete?"
+           }
+          },
+          {
+           "text": "Eine Woche.",
+           "reading": "",
+           "translation": {
+            "en": "One week.",
+            "hr": "Tjedan dana."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "After landing you follow the signs. The words you will see most: die Ankunft (arrivals), der Abflug (departures), der Ausgang (exit), der Eingang (entrance), der Zoll (customs) and die Toilette, often just WC. Your luggage is das Gepäck: it has no plural, one word for all your bags. One suitcase is der Koffer.\n\nAt customs there is a green exit (nothing to declare) and a red one. With normal holiday luggage you take the green one.",
+          "hr": "Nakon slijetanja pratite znakove. Riječi koje ćete najčešće vidjeti: die Ankunft (dolasci), der Abflug (odlasci), der Ausgang (izlaz), der Eingang (ulaz), der Zoll (carina) i die Toilette, često samo WC. Vaša prtljaga je das Gepäck: nema množine, jedna riječ za sve torbe. Jedan kovčeg je der Koffer.\n\nNa carini postoji zeleni izlaz (ništa za prijavu) i crveni. S običnom prtljagom za odmor idete kroz zeleni."
+         },
+         "examples": [
+          {
+           "text": "Wo ist der Ausgang?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the exit?",
+            "hr": "Gdje je izlaz?"
+           }
+          },
+          {
+           "text": "Mein Koffer ist nicht da.",
+           "reading": "",
+           "translation": {
+            "en": "My suitcase isn't here.",
+            "hr": "Mog kovčega nema."
+           }
+          },
+          {
+           "text": "Mein Koffer ist nicht angekommen.",
+           "reading": "",
+           "translation": {
+            "en": "My suitcase hasn't arrived.",
+            "hr": "Moj kovčeg nije stigao."
+           }
+          },
+          {
+           "text": "Ich habe nichts zu verzollen.",
+           "reading": "",
+           "translation": {
+            "en": "I have nothing to declare.",
+            "hr": "Nemam ništa za prijavu."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To ask where something is, start with \"Entschuldigung\" (excuse me), then \"Wo ist ...?\" for one thing or \"Wo sind ...?\" for several. Wo means where (place). Woher means where from: you will hear \"Woher kommen Sie?\" a lot on this trip.\n\nIf someone is meeting you, the verb is abholen (to pick up). It splits in a sentence: \"Meine Schwester holt mich ab.\" The unit on tickets says more about these verbs.",
+          "hr": "Kad pitate gdje je nešto, počnite s \"Entschuldigung\" (oprostite), zatim \"Wo ist ...?\" za jednu stvar ili \"Wo sind ...?\" za više njih. Wo znači gdje (mjesto). Woher znači odakle: \"Woher kommen Sie?\" čut ćete često na ovom putovanju.\n\nAko vas netko čeka, glagol je abholen (doći po nekoga). U rečenici se razdvaja: \"Meine Schwester holt mich ab.\" Više o takvim glagolima u lekciji o kartama."
+         },
+         "examples": [
+          {
+           "text": "Entschuldigung, wo sind die Toiletten?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, where are the toilets?",
+            "hr": "Oprostite, gdje su toaleti?"
+           }
+          },
+          {
+           "text": "Woher kommen Sie?",
+           "reading": "",
+           "translation": {
+            "en": "Where are you from?",
+            "hr": "Odakle ste?"
+           }
+          },
+          {
+           "text": "Meine Schwester holt mich am Flughafen ab.",
+           "reading": "",
+           "translation": {
+            "en": "My sister is picking me up at the airport.",
+            "hr": "Sestra dolazi po mene na zračnu luku."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The officer says: \"Wie lange bleiben Sie?\" What is a good answer?",
+          "hr": "Službenik pita: \"Wie lange bleiben Sie?\" Koji je dobar odgovor?"
+         },
+         "answer": {
+          "hr": "Zwei Wochen.",
+          "en": "Zwei Wochen."
+         },
+         "wrong": [
+          {
+           "hr": "Aus Kroatien.",
+           "en": "Aus Kroatien."
+          },
+          {
+           "hr": "Am Flughafen.",
+           "en": "Am Flughafen."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which sign shows the way out?",
+          "hr": "Koji znak pokazuje put van?"
+         },
+         "answer": {
+          "hr": "Ausgang",
+          "en": "Ausgang"
+         },
+         "wrong": [
+          {
+           "hr": "Eingang",
+           "en": "Eingang"
+          },
+          {
+           "hr": "Abflug",
+           "en": "Abflug"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the article of Gepäck (luggage)?",
+          "hr": "Koji je član riječi Gepäck (prtljaga)?"
+         },
+         "answer": {
+          "hr": "das",
+          "en": "das"
+         },
+         "wrong": [
+          {
+           "hr": "der",
+           "en": "der"
+          },
+          {
+           "hr": "die",
+           "en": "die"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Wo",
+        "ist",
+        "der",
+        "Ausgang?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the exit?",
+        "hr": "Gdje je izlaz?"
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "mache",
+        "hier",
+        "zwei",
+        "Wochen",
+        "Urlaub."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm on holiday here for two weeks.",
+        "hr": "Ovdje sam dva tjedna na odmoru."
+       }
+      },
+      {
+       "tiles": [
+        "Mein",
+        "Koffer",
+        "ist",
+        "nicht",
+        "da."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My suitcase isn't here.",
+        "hr": "Mog kovčega nema."
+       }
+      },
+      {
+       "tiles": [
+        "Entschuldigung,",
+        "wo",
+        "sind",
+        "die",
+        "Toiletten?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Excuse me, where are the toilets?",
+        "hr": "Oprostite, gdje su toaleti?"
+       }
+      },
+      {
+       "tiles": [
+        "Mein",
+        "Bruder",
+        "holt",
+        "mich",
+        "ab."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My brother is picking me up.",
+        "hr": "Brat dolazi po mene."
+       }
+      }
+     ],
+     "words": [
+      "Flughafen",
+      "Reisepass",
+      "Ausweis",
+      "Gepäck",
+      "Koffer",
+      "Flug",
+      "Ankunft",
+      "Abflug",
+      "Ausgang",
+      "Eingang",
+      "Zoll",
+      "Grenze",
+      "Toilette",
+      "Urlaub",
+      "Bordkarte",
+      "abholen",
+      "Schalter"
+     ]
+    },
+    {
+     "id": "tr-tickets",
+     "title": {
+      "en": "Tickets, trains and buses",
+      "hr": "Karte, vlakovi i autobusi"
+     },
+     "grammar": [
+      "de-grammar-hr:a1-separable"
+     ],
+     "text": {
+      "title": "Am Schalter",
+      "body": "Mitarbeiter: Guten Morgen, was kann ich für Sie tun?\nMarko: Guten Morgen. Ich möchte eine Fahrkarte nach Innsbruck.\nMitarbeiter: Für heute?\nMarko: Ja, für heute Vormittag.\nMitarbeiter: Einfach oder hin und zurück?\nMarko: Hin und zurück, bitte. Ich fahre am Sonntag zurück.\nMitarbeiter: Der nächste Zug fährt um 9.42 Uhr ab, von Gleis 12.\nMarko: Muss ich umsteigen?\nMitarbeiter: Nein, der Zug fährt direkt. Er kommt um 11.36 Uhr in Innsbruck an.\nMarko: Super. Brauche ich eine Reservierung?\nMitarbeiter: Das ist nicht nötig, aber heute ist der Zug sehr voll. Eine Sitzplatzreservierung kostet ein paar Euro extra.\nMarko: Dann nehme ich eine Reservierung, bitte. Am Fenster, wenn es geht.\nMitarbeiter: Gerne. Das macht zusammen 89 Euro.\nMarko: Kann ich mit Karte zahlen?\nMitarbeiter: Natürlich. Hier ist Ihre Fahrkarte. Gute Reise!\nMarko: Danke schön!",
+      "translation": {
+       "en": "Clerk: Good morning, what can I do for you?\nMarko: Good morning. I'd like a ticket to Innsbruck.\nClerk: For today?\nMarko: Yes, for this morning.\nClerk: One way or return?\nMarko: Return, please. I'm coming back on Sunday.\nClerk: The next train leaves at 9:42 from platform 12.\nMarko: Do I have to change?\nClerk: No, the train goes direct. It arrives in Innsbruck at 11:36.\nMarko: Great. Do I need a reservation?\nClerk: It isn't necessary, but the train is very full today. A seat reservation costs a few euros extra.\nMarko: Then I'll take a reservation, please. By the window, if possible.\nClerk: Sure. That's 89 euros altogether.\nMarko: Can I pay by card?\nClerk: Of course. Here is your ticket. Have a good trip!\nMarko: Thank you!",
+       "hr": "Službenik: Dobro jutro, kako vam mogu pomoći?\nMarko: Dobro jutro. Htio bih kartu za Innsbruck.\nSlužbenik: Za danas?\nMarko: Da, za danas prijepodne.\nSlužbenik: U jednom smjeru ili povratnu?\nMarko: Povratnu, molim. Vraćam se u nedjelju.\nSlužbenik: Sljedeći vlak polazi u 9.42 s perona 12.\nMarko: Moram li presjedati?\nSlužbenik: Ne, vlak vozi izravno. U Innsbruck stiže u 11.36.\nMarko: Super. Trebam li rezervaciju?\nSlužbenik: Nije potrebna, ali danas je vlak jako pun. Rezervacija sjedala košta nekoliko eura više.\nMarko: Onda ću uzeti rezervaciju, molim. Do prozora, ako može.\nSlužbenik: Rado. To je ukupno 89 eura.\nMarko: Mogu li platiti karticom?\nSlužbenik: Naravno. Izvolite kartu. Sretan put!\nMarko: Hvala lijepa!"
+      }
+     },
+     "notes": [
+      {
+       "id": "buy",
+       "title": {
+        "en": "Buying a ticket",
+        "hr": "Kupnja karte"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A ticket is die Fahrkarte; people also say das Ticket. You buy it at a machine (der Automat), in an app or at a counter (der Schalter). The two key words: einfach (one way) and hin und zurück (return). For a return ticket you can also say die Rückfahrkarte. On city transport, and in Austria, the ticket is often der Fahrschein; in Switzerland it is das Billett, on every SBB machine.\n\nThe simplest polite request is the thing plus bitte. For more, use \"Ich möchte ...\" (I'd like).",
+          "hr": "Karta je die Fahrkarte; kaže se i das Ticket. Kupujete je na automatu (der Automat), u aplikaciji ili na šalteru (der Schalter). Dvije ključne riječi: einfach (u jednom smjeru) i hin und zurück (povratna). Za povratnu kartu može se reći i die Rückfahrkarte. U gradskom prijevozu i u Austriji karta je često der Fahrschein, a u Švicarskoj das Billett, na svakom automatu SBB-a.\n\nNajjednostavnija uljudna molba je ono što trebate plus bitte. Za više riječi koristite \"Ich möchte ...\" (htio/htjela bih)."
+         },
+         "examples": [
+          {
+           "text": "Einmal nach Salzburg, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "One ticket to Salzburg, please.",
+            "hr": "Jednu kartu za Salzburg, molim."
+           }
+          },
+          {
+           "text": "Einfach oder hin und zurück?",
+           "reading": "",
+           "translation": {
+            "en": "One way or return?",
+            "hr": "U jednom smjeru ili povratnu?"
+           }
+          },
+          {
+           "text": "Hin und zurück, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "Return, please.",
+            "hr": "Povratnu, molim."
+           }
+          },
+          {
+           "text": "Ich möchte eine Fahrkarte nach Zürich.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like a ticket to Zurich.",
+            "hr": "Htjela bih kartu za Zürich."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Trains leave from a platform: das Gleis (track number) is what you see on the boards. Departure is die Abfahrt, arrival die Ankunft. Times are often given in the 24-hour clock: 14.30 is \"vierzehn Uhr dreißig\".\n\nMany travel verbs are separable: the prefix goes to the end. umsteigen (to change trains): \"Sie steigen in Mannheim um.\" abfahren (to leave): \"Der Zug fährt um acht ab.\" ankommen (to arrive): \"Wann kommen wir an?\"",
+          "hr": "Vlakovi polaze s perona: das Gleis (kolosijek) piše na zaslonima s polascima. Polazak je die Abfahrt, dolazak die Ankunft. Vrijeme se često navodi u 24-satnom obliku: 14.30 je \"vierzehn Uhr dreißig\".\n\nMnogi glagoli za putovanje su razdvojni: prefiks ide na kraj. umsteigen (presjedati): \"Sie steigen in Mannheim um.\" abfahren (polaziti): \"Der Zug fährt um acht ab.\" ankommen (stizati): \"Wann kommen wir an?\""
+         },
+         "examples": [
+          {
+           "text": "Von welchem Gleis fährt der Zug ab?",
+           "reading": "",
+           "translation": {
+            "en": "Which platform does the train leave from?",
+            "hr": "S kojeg perona polazi vlak?"
+           }
+          },
+          {
+           "text": "Muss ich umsteigen?",
+           "reading": "",
+           "translation": {
+            "en": "Do I have to change?",
+            "hr": "Moram li presjedati?"
+           }
+          },
+          {
+           "text": "Sie steigen in München um.",
+           "reading": "",
+           "translation": {
+            "en": "You change in Munich.",
+            "hr": "Presjedate u Münchenu."
+           }
+          },
+          {
+           "text": "Wann kommt der Zug in Wien an?",
+           "reading": "",
+           "translation": {
+            "en": "When does the train arrive in Vienna?",
+            "hr": "Kada vlak stiže u Beč?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You want a return ticket. What do you say?",
+          "hr": "Želite povratnu kartu. Što kažete?"
+         },
+         "answer": {
+          "hr": "Hin und zurück, bitte.",
+          "en": "Hin und zurück, bitte."
+         },
+         "wrong": [
+          {
+           "hr": "Einfach, bitte.",
+           "en": "Einfach, bitte."
+          },
+          {
+           "hr": "Umsteigen, bitte.",
+           "en": "Umsteigen, bitte."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where does \"um\" go in: Sie (umsteigen) in Köln?",
+          "hr": "Gdje ide \"um\" u: Sie (umsteigen) in Köln?"
+         },
+         "answer": {
+          "hr": "Sie steigen in Köln um.",
+          "en": "Sie steigen in Köln um."
+         },
+         "wrong": [
+          {
+           "hr": "Sie umsteigen in Köln.",
+           "en": "Sie umsteigen in Köln."
+          },
+          {
+           "hr": "Sie steigen um in Köln um.",
+           "en": "Sie steigen um in Köln um."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "local",
+       "title": {
+        "en": "City transport and validating",
+        "hr": "Gradski prijevoz i poništavanje karte"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In cities you have die U-Bahn (underground), die S-Bahn (suburban train), die Straßenbahn (tram; in Munich people also say die Tram, in Switzerland das Tram, in Vienna colloquially die Bim) and der Bus. You wait at die Haltestelle (stop).\n\nMost cities have no barriers: you just get on. But you must have a valid ticket, and ticket checks (die Kontrolle) come without warning: an inspector (der Kontrolleur), often in plain clothes, asks \"Die Fahrkarten, bitte!\" A paper ticket from a machine often has to be validated (entwerten) in a small stamping box before you travel, on the platform or in the tram (in Munich, Vienna and many other cities; in Switzerland tickets are valid as bought). Without a stamp it counts as no ticket: the fine is 60 euros in Germany and over 100 euros in Vienna, and Switzerland charges a surcharge in francs. Tickets in an app need no stamp.",
+          "hr": "U gradovima postoje die U-Bahn (podzemna), die S-Bahn (prigradski vlak), die Straßenbahn (tramvaj; u Münchenu i die Tram, u Švicarskoj das Tram, u Beču razgovorno die Bim) i der Bus. Čekate na stanici (die Haltestelle).\n\nU većini gradova nema rampi: jednostavno uđete. Ali morate imati valjanu kartu, a kontrole (die Kontrolle) dolaze bez najave: kontrolor (der Kontrolleur), često u civilu, pita \"Die Fahrkarten, bitte!\" Papirnatu kartu s automata često treba poništiti (entwerten) u malom aparatu prije vožnje, na peronu ili u tramvaju (u Münchenu, Beču i mnogim drugim gradovima; u Švicarskoj karta vrijedi čim je kupite). Bez žiga vrijedi kao da karte nemate: kazna je u Njemačkoj 60 eura, u Beču više od 100 eura, a u Švicarskoj se doplata plaća u francima. Karte u aplikaciji ne treba poništavati."
+         },
+         "examples": [
+          {
+           "text": "Wo kann ich die Fahrkarte entwerten?",
+           "reading": "",
+           "translation": {
+            "en": "Where can I validate the ticket?",
+            "hr": "Gdje mogu poništiti kartu?"
+           }
+          },
+          {
+           "text": "Die Fahrkarten, bitte!",
+           "reading": "",
+           "translation": {
+            "en": "Tickets, please!",
+            "hr": "Karte, molim!"
+           }
+          },
+          {
+           "text": "Welcher Bus fährt zum Bahnhof?",
+           "reading": "",
+           "translation": {
+            "en": "Which bus goes to the station?",
+            "hr": "Koji autobus vozi do kolodvora?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "On Deutsche Bahn long-distance trains (ICE, IC) a ticket does not give you a seat. A reserved seat (der Sitzplatz, die Reservierung) costs a little extra and is worth it on Fridays and Sundays. Swiss trains are famously on time, Austrian ones usually too; in Germany, plan some extra time for a change (more in the last unit).\n\nA taxi (das Taxi) you take at a taxi rank or order by phone or app. Say where you want to go with zu or the address: \"Zum Bahnhof, bitte.\"",
+          "hr": "U vlakovima Deutsche Bahna za velike udaljenosti (ICE, IC) karta vam ne jamči sjedalo. Rezervirano mjesto (der Sitzplatz, die Reservierung) košta malo više i isplati se petkom i nedjeljom. Švicarski vlakovi poznati su po točnosti, a austrijski su obično također točni; u Njemačkoj za presjedanje planirajte malo više vremena (više u zadnjoj lekciji).\n\nTaksi (das Taxi) uzimate na taksi-stajalištu ili ga naručujete telefonom ili aplikacijom. Kamo idete recite sa zu ili adresom: \"Zum Bahnhof, bitte.\""
+         },
+         "examples": [
+          {
+           "text": "Ist dieser Platz frei?",
+           "reading": "",
+           "translation": {
+            "en": "Is this seat free?",
+            "hr": "Je li ovo mjesto slobodno?"
+           }
+          },
+          {
+           "text": "Zum Hauptbahnhof, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "To the main station, please.",
+            "hr": "Do glavnog kolodvora, molim."
+           }
+          },
+          {
+           "text": "Was kostet das ungefähr?",
+           "reading": "",
+           "translation": {
+            "en": "Roughly how much is that?",
+            "hr": "Koliko to otprilike košta?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You bought a paper ticket for the tram. What must you often do first?",
+          "hr": "Kupili ste papirnatu kartu za tramvaj. Što često prvo morate učiniti?"
+         },
+         "answer": {
+          "en": "Validate it in the stamping box",
+          "hr": "Poništiti je u aparatu"
+         },
+         "wrong": [
+          {
+           "en": "Show it to the driver",
+           "hr": "Pokazati je vozaču"
+          },
+          {
+           "en": "Nothing, just keep it",
+           "hr": "Ništa, samo je zadržati"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Does a 2nd-class ICE ticket include a seat?",
+          "hr": "Uključuje li karta za ICE u 2. razredu sjedalo?"
+         },
+         "answer": {
+          "en": "No, a reservation costs extra",
+          "hr": "Ne, rezervacija se plaća posebno"
+         },
+         "wrong": [
+          {
+           "en": "Yes, always",
+           "hr": "Da, uvijek"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Einmal",
+        "nach",
+        "Salzburg,",
+        "bitte."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "One ticket to Salzburg, please.",
+        "hr": "Jednu kartu za Salzburg, molim."
+       }
+      },
+      {
+       "tiles": [
+        "Von",
+        "welchem",
+        "Gleis",
+        "fährt",
+        "der",
+        "Zug",
+        "ab?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Which platform does the train leave from?",
+        "hr": "S kojeg perona polazi vlak?"
+       }
+      },
+      {
+       "tiles": [
+        "Sie",
+        "steigen",
+        "in",
+        "München",
+        "um."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "You change in Munich.",
+        "hr": "Presjedate u Münchenu."
+       }
+      },
+      {
+       "tiles": [
+        "Wo",
+        "kann",
+        "ich",
+        "die",
+        "Fahrkarte",
+        "entwerten?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where can I validate the ticket?",
+        "hr": "Gdje mogu poništiti kartu?"
+       }
+      },
+      {
+       "tiles": [
+        "Welcher",
+        "Bus",
+        "fährt",
+        "zum",
+        "Bahnhof?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Which bus goes to the station?",
+        "hr": "Koji autobus vozi do kolodvora?"
+       }
+      },
+      {
+       "tiles": [
+        "Ist",
+        "dieser",
+        "Platz",
+        "frei?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is this seat free?",
+        "hr": "Je li ovo mjesto slobodno?"
+       }
+      }
+     ],
+     "words": [
+      "Bahnhof",
+      "Zug",
+      "U-Bahn",
+      "S-Bahn",
+      "Straßenbahn",
+      "Fahrkarte",
+      "Fahrschein",
+      "Billett",
+      "Rückfahrkarte",
+      "Gleis",
+      "Abfahrt",
+      "abfahren",
+      "ankommen",
+      "Haltestelle",
+      "Automat",
+      "umsteigen",
+      "entwerten",
+      "einfach",
+      "Kontrolle",
+      "Sitzplatz"
+     ]
+    },
+    {
+     "id": "tr-directions",
+     "title": {
+      "en": "Asking the way",
+      "hr": "Pitanje za put"
+     },
+     "grammar": [
+      "de-grammar-hr:a1-imperative"
+     ],
+     "text": {
+      "title": "Wie komme ich zum Museum?",
+      "body": "Lena: Entschuldigen Sie, können Sie mir helfen?\nMann: Ja, gerne.\nLena: Wie komme ich zum Stadtmuseum?\nMann: Zum Stadtmuseum? Das ist nicht weit, ungefähr zehn Minuten zu Fuß. Gehen Sie hier geradeaus bis zur Ampel.\nLena: Bis zur Ampel, okay.\nMann: An der Kreuzung gehen Sie links. Dann sehen Sie eine Brücke. Gehen Sie über die Brücke.\nLena: Links und über die Brücke.\nMann: Genau. Nach der Brücke ist ein großer Platz mit einer Kirche. Das Museum ist gegenüber der Kirche, an der Ecke.\nLena: Wie bitte? Gegenüber der Kirche?\nMann: Ja, genau gegenüber. Sie können es gar nicht übersehen.\nLena: Und gibt es dort in der Nähe ein Café?\nMann: Ja, direkt neben dem Museum.\nLena: Super, vielen Dank!\nMann: Bitte schön. Schönen Tag noch!",
+      "translation": {
+       "en": "Lena: Excuse me, can you help me?\nMan: Yes, of course.\nLena: How do I get to the city museum?\nMan: The city museum? It isn't far, about ten minutes on foot. Go straight on here to the traffic lights.\nLena: To the lights, okay.\nMan: At the crossroads you go left. Then you'll see a bridge. Go over the bridge.\nLena: Left and over the bridge.\nMan: Exactly. After the bridge there's a big square with a church. The museum is opposite the church, on the corner.\nLena: Sorry? Opposite the church?\nMan: Yes, right opposite. You can't miss it.\nLena: And is there a café near there?\nMan: Yes, right next to the museum.\nLena: Great, thank you very much!\nMan: You're welcome. Have a nice day!",
+       "hr": "Lena: Oprostite, možete li mi pomoći?\nMuškarac: Da, rado.\nLena: Kako da dođem do Gradskog muzeja?\nMuškarac: Do Gradskog muzeja? Nije daleko, desetak minuta pješice. Idite ovdje ravno do semafora.\nLena: Do semafora, dobro.\nMuškarac: Na raskrižju skrenite lijevo. Onda ćete vidjeti most. Prijeđite preko mosta.\nLena: Lijevo i preko mosta.\nMuškarac: Tako je. Iza mosta je veliki trg s crkvom. Muzej je nasuprot crkvi, na uglu.\nLena: Molim? Nasuprot crkvi?\nMuškarac: Da, točno nasuprot. Ne možete ga promašiti.\nLena: A ima li tamo u blizini neki kafić?\nMuškarac: Da, odmah pokraj muzeja.\nLena: Super, hvala lijepa!\nMuškarac: Nema na čemu. Ugodan dan!"
+      }
+     },
+     "notes": [
+      {
+       "id": "ask",
+       "title": {
+        "en": "Asking and understanding directions",
+        "hr": "Kako pitati za put i razumjeti odgovor"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Stop someone politely: \"Entschuldigung\" or \"Entschuldigen Sie\" (excuse me), then your question. \"Wie komme ich zum/zur ...?\" (how do I get to ...?) is the most useful pattern: zum before der and das words (zum Bahnhof, zum Museum), zur before die words (zur Kirche). \"Wo ist hier ...?\" works too.\n\nIf you only need to know whether it is far: \"Ist das weit?\" The answer might be \"Nein, das ist ganz nah\" or \"Ungefähr zehn Minuten zu Fuß\" (about ten minutes on foot).",
+          "hr": "Nekoga uljudno zaustavite sa \"Entschuldigung\" ili \"Entschuldigen Sie\" (oprostite), pa postavite pitanje. \"Wie komme ich zum/zur ...?\" (kako da dođem do ...?) najkorisniji je obrazac: zum ispred riječi roda der i das (zum Bahnhof, zum Museum), zur ispred riječi roda die (zur Kirche). Može i \"Wo ist hier ...?\"\n\nAko samo želite znati je li daleko: \"Ist das weit?\" Odgovor može biti \"Nein, das ist ganz nah\" ili \"Ungefähr zehn Minuten zu Fuß\" (desetak minuta pješice)."
+         },
+         "examples": [
+          {
+           "text": "Entschuldigen Sie, wie komme ich zum Bahnhof?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, how do I get to the station?",
+            "hr": "Oprostite, kako da dođem do kolodvora?"
+           }
+          },
+          {
+           "text": "Wo ist hier eine Apotheke?",
+           "reading": "",
+           "translation": {
+            "en": "Where is there a pharmacy around here?",
+            "hr": "Gdje je ovdje neka ljekarna?"
+           }
+          },
+          {
+           "text": "Ist das weit?",
+           "reading": "",
+           "translation": {
+            "en": "Is it far?",
+            "hr": "Je li to daleko?"
+           }
+          },
+          {
+           "text": "Nein, das ist ganz nah.",
+           "reading": "",
+           "translation": {
+            "en": "No, it's very close.",
+            "hr": "Ne, to je sasvim blizu."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Directions come as commands with Sie: the verb first, then Sie. \"Gehen Sie geradeaus\" (go straight on), \"Gehen Sie links / rechts\" (go left / right), \"Nehmen Sie die zweite Straße rechts\" (take the second street on the right). You will also hear \"Gehen Sie nach links\" and \"Biegen Sie links ab\" (turn left). Between friends: \"Geh geradeaus!\"\n\nLandmarks: die Ampel (traffic lights), die Kreuzung (crossroads), die Ecke (corner), die Brücke (bridge), die Kirche (church), der Platz (square). Position words: neben (next to), gegenüber (opposite), an der Ecke (on the corner).",
+          "hr": "Upute se daju u imperativu sa Sie: glagol prvi, zatim Sie. \"Gehen Sie geradeaus\" (idite ravno), \"Gehen Sie links / rechts\" (idite lijevo / desno), \"Nehmen Sie die zweite Straße rechts\" (skrenite u drugu ulicu desno). Čut ćete i \"Gehen Sie nach links\" i \"Biegen Sie links ab\" (skrenite lijevo). Među prijateljima: \"Geh geradeaus!\"\n\nOrijentiri: die Ampel (semafor), die Kreuzung (raskrižje), die Ecke (ugao), die Brücke (most), die Kirche (crkva), der Platz (trg). Riječi za položaj: neben (pokraj), gegenüber (nasuprot), an der Ecke (na uglu)."
+         },
+         "examples": [
+          {
+           "text": "Gehen Sie geradeaus bis zur Ampel.",
+           "reading": "",
+           "translation": {
+            "en": "Go straight on to the traffic lights.",
+            "hr": "Idite ravno do semafora."
+           }
+          },
+          {
+           "text": "Dann gehen Sie links über die Brücke.",
+           "reading": "",
+           "translation": {
+            "en": "Then go left over the bridge.",
+            "hr": "Zatim idite lijevo preko mosta."
+           }
+          },
+          {
+           "text": "Nehmen Sie die zweite Straße rechts.",
+           "reading": "",
+           "translation": {
+            "en": "Take the second street on the right.",
+            "hr": "Skrenite u drugu ulicu desno."
+           }
+          },
+          {
+           "text": "Das Museum ist gegenüber der Kirche.",
+           "reading": "",
+           "translation": {
+            "en": "The museum is opposite the church.",
+            "hr": "Muzej je nasuprot crkvi."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "If it was too fast, ask again: \"Wie bitte?\" (sorry?) or \"Können Sie das bitte langsam wiederholen?\" (could you repeat that slowly, please?). Showing your map (der Stadtplan, or the phone) and asking \"Wo sind wir hier?\" (where are we?) is completely normal.\n\nLocal tip: in Germany, Austria and Switzerland people wait at red lights even when the street is empty, especially when children are near. Crossing at red can earn you a comment, or a fine.",
+          "hr": "Ako je bilo prebrzo, pitajte ponovno: \"Wie bitte?\" (molim?) ili \"Können Sie das bitte langsam wiederholen?\" (možete li to ponoviti polako?). Sasvim je normalno pokazati plan grada (der Stadtplan, ili mobitel) i pitati \"Wo sind wir hier?\" (gdje smo sada?).\n\nLokalni savjet: u Njemačkoj, Austriji i Švicarskoj ljudi čekaju na crvenom i kad je ulica prazna, pogotovo kad su djeca u blizini. Prelazak na crveno može vam donijeti primjedbu ili kaznu."
+         },
+         "examples": [
+          {
+           "text": "Wie bitte? Können Sie das bitte wiederholen?",
+           "reading": "",
+           "translation": {
+            "en": "Sorry? Could you repeat that, please?",
+            "hr": "Molim? Možete li to ponoviti?"
+           }
+          },
+          {
+           "text": "Wo sind wir hier auf dem Stadtplan?",
+           "reading": "",
+           "translation": {
+            "en": "Where are we on the map?",
+            "hr": "Gdje smo ovdje na planu grada?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say \"Go straight on\" politely?",
+          "hr": "Kako uljudno reći \"Idite ravno\"?"
+         },
+         "answer": {
+          "hr": "Gehen Sie geradeaus.",
+          "en": "Gehen Sie geradeaus."
+         },
+         "wrong": [
+          {
+           "hr": "Sie gehen geradeaus?",
+           "en": "Sie gehen geradeaus?"
+          },
+          {
+           "hr": "Gehen geradeaus Sie.",
+           "en": "Gehen geradeaus Sie."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "zum or zur? Wie komme ich ... Kirche? (die Kirche)",
+          "hr": "zum ili zur? Wie komme ich ... Kirche? (die Kirche)"
+         },
+         "answer": {
+          "hr": "zur",
+          "en": "zur"
+         },
+         "wrong": [
+          {
+           "hr": "zum",
+           "en": "zum"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does gegenüber mean?",
+          "hr": "Što znači gegenüber?"
+         },
+         "answer": {
+          "en": "opposite",
+          "hr": "nasuprot"
+         },
+         "wrong": [
+          {
+           "en": "next to",
+           "hr": "pokraj"
+          },
+          {
+           "en": "far away",
+           "hr": "daleko"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Wie",
+        "komme",
+        "ich",
+        "zum",
+        "Bahnhof?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How do I get to the station?",
+        "hr": "Kako da dođem do kolodvora?"
+       }
+      },
+      {
+       "tiles": [
+        "Gehen",
+        "Sie",
+        "geradeaus",
+        "bis",
+        "zur",
+        "Ampel."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Go straight on to the traffic lights.",
+        "hr": "Idite ravno do semafora."
+       }
+      },
+      {
+       "tiles": [
+        "Nehmen",
+        "Sie",
+        "die",
+        "zweite",
+        "Straße",
+        "rechts."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Take the second street on the right.",
+        "hr": "Skrenite u drugu ulicu desno."
+       }
+      },
+      {
+       "tiles": [
+        "Ist",
+        "das",
+        "weit",
+        "von",
+        "hier?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is it far from here?",
+        "hr": "Je li to daleko odavde?"
+       }
+      },
+      {
+       "tiles": [
+        "Das",
+        "Hotel",
+        "ist",
+        "neben",
+        "der",
+        "Kirche."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The hotel is next to the church.",
+        "hr": "Hotel je pokraj crkve."
+       }
+      }
+     ],
+     "words": [
+      "links",
+      "rechts",
+      "geradeaus",
+      "Ecke",
+      "Kreuzung",
+      "Ampel",
+      "Straße",
+      "Platz",
+      "weit",
+      "nah",
+      "Nähe",
+      "Stadtplan",
+      "gegenüber",
+      "neben",
+      "Kirche",
+      "Brücke",
+      "Entschuldigung",
+      "zu Fuß"
+     ]
+    },
+    {
+     "id": "tr-hotel",
+     "title": {
+      "en": "The hotel or flat",
+      "hr": "Hotel ili apartman"
+     },
+     "grammar": [
+      "de-grammar-hr:a1-modal-koennen-muessen"
+     ],
+     "text": {
+      "title": "An der Rezeption",
+      "body": "Rezeptionistin: Guten Abend, willkommen im Hotel Lindenhof.\nHerr Kovač: Guten Abend. Ich habe eine Reservierung auf den Namen Kovač.\nRezeptionistin: Einen Moment, bitte ... Ja, ein Doppelzimmer für drei Nächte. Ihren Ausweis, bitte.\nHerr Kovač: Hier, bitte. Ist das Frühstück inklusive?\nRezeptionistin: Ja. Es gibt Frühstück von sieben bis zehn Uhr im Erdgeschoss.\nHerr Kovač: Und gibt es WLAN?\nRezeptionistin: Ja, das Passwort steht auf der Karte. Ihr Zimmer ist im vierten Stock, Nummer 412. Der Aufzug ist da links.\nHerr Kovač: Danke. Bis wann muss ich am Freitag auschecken?\nRezeptionistin: Bis elf Uhr. Sie können Ihr Gepäck aber hier lassen.\n(Eine halbe Stunde später, am Telefon)\nHerr Kovač: Entschuldigung, hier ist Zimmer 412. Die Heizung funktioniert leider nicht, und es gibt keine Handtücher.\nRezeptionistin: Oh, das tut mir leid. Ich schicke sofort jemanden.\nHerr Kovač: Vielen Dank.",
+      "translation": {
+       "en": "Receptionist: Good evening, welcome to Hotel Lindenhof.\nMr Kovač: Good evening. I have a booking in the name of Kovač.\nReceptionist: One moment, please ... Yes, a double room for three nights. Your ID, please.\nMr Kovač: Here you are. Is breakfast included?\nReceptionist: Yes. Breakfast is from seven to ten on the ground floor.\nMr Kovač: And is there Wi-Fi?\nReceptionist: Yes, the password is on the card. Your room is on the fourth floor, number 412. The lift is there on the left.\nMr Kovač: Thank you. By when do I have to check out on Friday?\nReceptionist: By eleven. But you can leave your luggage here.\n(Half an hour later, on the phone)\nMr Kovač: Excuse me, this is room 412. Unfortunately the heating doesn't work, and there are no towels.\nReceptionist: Oh, I'm sorry. I'll send someone right away.\nMr Kovač: Thank you very much.",
+       "hr": "Recepcionarka: Dobra večer, dobro došli u hotel Lindenhof.\nGospodin Kovač: Dobra večer. Imam rezervaciju na ime Kovač.\nRecepcionarka: Trenutak, molim ... Da, dvokrevetna soba za tri noći. Vašu osobnu, molim.\nGospodin Kovač: Izvolite. Je li doručak uključen?\nRecepcionarka: Da. Doručak je od sedam do deset sati u prizemlju.\nGospodin Kovač: A imate li Wi-Fi?\nRecepcionarka: Ima, lozinka je na kartici. Vaša soba je na četvrtom katu, broj 412. Dizalo je tamo lijevo.\nGospodin Kovač: Hvala. Do kada se moram odjaviti u petak?\nRecepcionarka: Do jedanaest sati. Ali prtljagu možete ostaviti ovdje.\n(Pola sata kasnije, telefonom)\nGospodin Kovač: Oprostite, ovdje soba 412. Grijanje nažalost ne radi, a nema ni ručnika.\nRecepcionarka: Oh, žao mi je. Odmah ću nekoga poslati.\nGospodin Kovač: Hvala lijepa."
+      }
+     },
+     "notes": [
+      {
+       "id": "checkin",
+       "title": {
+        "en": "Checking in",
+        "hr": "Prijava u hotel"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At the reception (die Rezeption) say that you have a booking: \"Ich habe eine Reservierung auf den Namen ...\" (I have a booking in the name of ...). Without one: \"Haben Sie noch ein Zimmer frei?\" (do you still have a room?).\n\nRooms: das Einzelzimmer (single), das Doppelzimmer (double), for a number of nights (die Nacht, plural die Nächte). You get a key (der Schlüssel) or a key card (die Karte). Floors count from the ground floor (das Erdgeschoss): \"im zweiten Stock\" is two floors up.",
+          "hr": "Na recepciji (die Rezeption) recite da imate rezervaciju: \"Ich habe eine Reservierung auf den Namen ...\" (imam rezervaciju na ime ...). Bez nje: \"Haben Sie noch ein Zimmer frei?\" (imate li još slobodnu sobu?).\n\nSobe: das Einzelzimmer (jednokrevetna), das Doppelzimmer (dvokrevetna), za određen broj noći (die Nacht, množina die Nächte). Dobivate ključ (der Schlüssel) ili karticu (die Karte). Katovi se broje od prizemlja (das Erdgeschoss): \"im zweiten Stock\" znači na drugom katu."
+         },
+         "examples": [
+          {
+           "text": "Ich habe eine Reservierung auf den Namen Horvat.",
+           "reading": "",
+           "translation": {
+            "en": "I have a booking in the name of Horvat.",
+            "hr": "Imam rezervaciju na ime Horvat."
+           }
+          },
+          {
+           "text": "Haben Sie noch ein Doppelzimmer frei?",
+           "reading": "",
+           "translation": {
+            "en": "Do you still have a double room available?",
+            "hr": "Imate li još slobodnu dvokrevetnu sobu?"
+           }
+          },
+          {
+           "text": "Für drei Nächte, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "For three nights, please.",
+            "hr": "Za tri noći, molim."
+           }
+          },
+          {
+           "text": "Ihr Zimmer ist im dritten Stock.",
+           "reading": "",
+           "translation": {
+            "en": "Your room is on the third floor.",
+            "hr": "Vaša soba je na trećem katu."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Questions with können (can) and müssen (must) are the polite tools here. The modal verb stands in second place (or first in a question), the main verb goes to the end: \"Kann ich hier mit Karte zahlen?\" \"Muss ich jetzt zahlen?\"\n\nAsk about breakfast (das Frühstück): \"Wann gibt es Frühstück?\" and check-out: \"Bis wann muss ich auschecken?\" Many cities charge a small tax per night on top of the price (die City-Tax or Übernachtungssteuer, in Vienna die Ortstaxe); in spa and holiday resorts it is called die Kurtaxe.",
+          "hr": "Za uljudna pitanja ovdje služe können (moći) i müssen (morati). Modalni glagol stoji na drugom mjestu (ili prvom u pitanju), a glavni glagol ide na kraj: \"Kann ich hier mit Karte zahlen?\" \"Muss ich jetzt zahlen?\"\n\nPitajte za doručak (das Frühstück): \"Wann gibt es Frühstück?\" i odjavu: \"Bis wann muss ich auschecken?\" U mnogim gradovima uz cijenu se plaća mala pristojba po noći (die City-Tax ili Übernachtungssteuer, u Beču die Ortstaxe); u lječilištima i turističkim mjestima zove se die Kurtaxe."
+         },
+         "examples": [
+          {
+           "text": "Kann ich hier mit Karte zahlen?",
+           "reading": "",
+           "translation": {
+            "en": "Can I pay by card here?",
+            "hr": "Mogu li ovdje platiti karticom?"
+           }
+          },
+          {
+           "text": "Wann gibt es Frühstück?",
+           "reading": "",
+           "translation": {
+            "en": "When is breakfast?",
+            "hr": "Kada je doručak?"
+           }
+          },
+          {
+           "text": "Bis wann muss ich auschecken?",
+           "reading": "",
+           "translation": {
+            "en": "By when do I have to check out?",
+            "hr": "Do kada se moram odjaviti?"
+           }
+          },
+          {
+           "text": "Kann ich mein Gepäck hier lassen?",
+           "reading": "",
+           "translation": {
+            "en": "Can I leave my luggage here?",
+            "hr": "Mogu li ostaviti prtljagu ovdje?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where does the main verb go? Kann ich hier ... (zahlen) mit Karte?",
+          "hr": "Gdje ide glavni glagol? Kann ich hier ... (zahlen) mit Karte?"
+         },
+         "answer": {
+          "hr": "Kann ich hier mit Karte zahlen?",
+          "en": "Kann ich hier mit Karte zahlen?"
+         },
+         "wrong": [
+          {
+           "hr": "Kann ich zahlen hier mit Karte?",
+           "en": "Kann ich zahlen hier mit Karte?"
+          },
+          {
+           "hr": "Ich kann zahlen hier?",
+           "en": "Ich kann zahlen hier?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "\"im ersten Stock\" means ...",
+          "hr": "\"im ersten Stock\" znači ..."
+         },
+         "answer": {
+          "en": "one floor above the ground floor",
+          "hr": "na prvom katu, iznad prizemlja"
+         },
+         "wrong": [
+          {
+           "en": "on the ground floor",
+           "hr": "u prizemlju"
+          },
+          {
+           "en": "in the basement",
+           "hr": "u podrumu"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "problems",
+       "title": {
+        "en": "Problems with the room",
+        "hr": "Problemi sa sobom"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Say what does not work with \"... ist kaputt\" (is broken) or \"... funktioniert nicht\" (doesn't work): die Dusche (shower), die Heizung (heating), der Aufzug (lift), das WLAN. Missing things: \"Es gibt keine Handtücher\" (there are no towels). Noise: \"Das Zimmer ist sehr laut.\"\n\nSoften it with \"leider\" (unfortunately) and ask with können: \"Können Sie bitte jemanden schicken?\" \"Kann ich ein anderes Zimmer haben?\"",
+          "hr": "Što ne radi recite s \"... ist kaputt\" (pokvaren je) ili \"... funktioniert nicht\" (ne radi): die Dusche (tuš), die Heizung (grijanje), der Aufzug (dizalo), das WLAN. Ako nešto nedostaje: \"Es gibt keine Handtücher\" (nema ručnika). Buka: \"Das Zimmer ist sehr laut.\"\n\nUblažite s \"leider\" (nažalost) i pitajte s können: \"Können Sie bitte jemanden schicken?\" \"Kann ich ein anderes Zimmer haben?\""
+         },
+         "examples": [
+          {
+           "text": "Die Dusche ist leider kaputt.",
+           "reading": "",
+           "translation": {
+            "en": "Unfortunately the shower is broken.",
+            "hr": "Tuš je nažalost pokvaren."
+           }
+          },
+          {
+           "text": "Die Heizung funktioniert nicht.",
+           "reading": "",
+           "translation": {
+            "en": "The heating doesn't work.",
+            "hr": "Grijanje ne radi."
+           }
+          },
+          {
+           "text": "Können Sie bitte jemanden schicken?",
+           "reading": "",
+           "translation": {
+            "en": "Could you send someone, please?",
+            "hr": "Možete li, molim vas, nekoga poslati?"
+           }
+          },
+          {
+           "text": "Kann ich ein anderes Zimmer haben?",
+           "reading": "",
+           "translation": {
+            "en": "Can I have a different room?",
+            "hr": "Mogu li dobiti drugu sobu?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "In a holiday flat (die Ferienwohnung) you often get the key from a key box or a neighbour, and there are house rules: quiet hours (Ruhezeit) at night and often on Sunday, and rubbish sorted into several bins (paper, packaging, glass, the rest). Sorting is taken seriously, especially in Germany and Switzerland. Ask: \"Wo kommt der Müll hin?\" (where does the rubbish go?)",
+          "hr": "U apartmanu (die Ferienwohnung) ključ često dobivate iz kutije za ključeve ili od susjeda, a postoji i kućni red: vrijeme mira (Ruhezeit) noću i često nedjeljom te otpad razvrstan u više kanti (papir, ambalaža, staklo, ostalo). Razvrstavanje se shvaća ozbiljno, osobito u Njemačkoj i Švicarskoj. Pitajte: \"Wo kommt der Müll hin?\" (kamo ide smeće?)"
+         },
+         "examples": [
+          {
+           "text": "Wo kommt der Müll hin?",
+           "reading": "",
+           "translation": {
+            "en": "Where does the rubbish go?",
+            "hr": "Kamo ide smeće?"
+           }
+          },
+          {
+           "text": "Wo finde ich den Schlüssel?",
+           "reading": "",
+           "translation": {
+            "en": "Where do I find the key?",
+            "hr": "Gdje mogu naći ključ?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The heating doesn't work. What do you say?",
+          "hr": "Grijanje ne radi. Što kažete?"
+         },
+         "answer": {
+          "hr": "Die Heizung funktioniert nicht.",
+          "en": "Die Heizung funktioniert nicht."
+         },
+         "wrong": [
+          {
+           "hr": "Die Heizung ist sehr laut.",
+           "en": "Die Heizung ist sehr laut."
+          },
+          {
+           "hr": "Es gibt keine Heizung frei.",
+           "en": "Es gibt keine Heizung frei."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a Ferienwohnung?",
+          "hr": "Što je Ferienwohnung?"
+         },
+         "answer": {
+          "en": "a holiday flat",
+          "hr": "apartman za odmor"
+         },
+         "wrong": [
+          {
+           "en": "a youth hostel",
+           "hr": "hostel za mlade"
+          },
+          {
+           "en": "a hotel restaurant",
+           "hr": "hotelski restoran"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Ich",
+        "habe",
+        "eine",
+        "Reservierung",
+        "für",
+        "zwei",
+        "Nächte."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I have a booking for two nights.",
+        "hr": "Imam rezervaciju za dvije noći."
+       }
+      },
+      {
+       "tiles": [
+        "Haben",
+        "Sie",
+        "noch",
+        "ein",
+        "Zimmer",
+        "frei?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you still have a room available?",
+        "hr": "Imate li još slobodnu sobu?"
+       }
+      },
+      {
+       "tiles": [
+        "Wann",
+        "gibt",
+        "es",
+        "Frühstück?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "When is breakfast?",
+        "hr": "Kada je doručak?"
+       }
+      },
+      {
+       "tiles": [
+        "Kann",
+        "ich",
+        "mein",
+        "Gepäck",
+        "hier",
+        "lassen?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I leave my luggage here?",
+        "hr": "Mogu li ostaviti prtljagu ovdje?"
+       }
+      },
+      {
+       "tiles": [
+        "Die",
+        "Dusche",
+        "ist",
+        "leider",
+        "kaputt."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Unfortunately the shower is broken.",
+        "hr": "Tuš je nažalost pokvaren."
+       }
+      },
+      {
+       "tiles": [
+        "Muss",
+        "ich",
+        "jetzt",
+        "zahlen?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do I have to pay now?",
+        "hr": "Moram li sada platiti?"
+       }
+      }
+     ],
+     "words": [
+      "Zimmer",
+      "Doppelzimmer",
+      "Einzelzimmer",
+      "Reservierung",
+      "Schlüssel",
+      "Frühstück",
+      "Rezeption",
+      "Aufzug",
+      "Handtuch",
+      "Dusche",
+      "Heizung",
+      "Nacht",
+      "Erdgeschoss",
+      "kaputt",
+      "Stock",
+      "Ferienwohnung",
+      "laut"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-out",
+   "level": null,
+   "title": {
+    "en": "Out and about",
+    "hr": "U gradu"
+   },
+   "units": [
+    {
+     "id": "tr-cafe",
+     "title": {
+      "en": "Café and restaurant",
+      "hr": "Kafić i restoran"
+     },
+     "grammar": [
+      "de-grammar-hr:a1-moechten"
+     ],
+     "text": {
+      "title": "Im Gasthaus",
+      "body": "Kellnerin: Grüß Gott! Was darf es sein?\nPetra: Grüß Gott. Ich möchte ein Wiener Schnitzel mit Kartoffelsalat.\nIvan: Ist die Gemüsesuppe vegetarisch?\nKellnerin: Ja, die ist vegetarisch.\nIvan: Dann nehme ich die Suppe und als Hauptgericht die Käsespätzle.\nKellnerin: Gerne. Und zu trinken?\nPetra: Ein Glas Apfelsaft, bitte.\nIvan: Für mich ein Mineralwasser. Und ein Glas Leitungswasser, bitte.\nKellnerin: Kommt sofort.\n(Später)\nKellnerin: Hat es Ihnen geschmeckt?\nPetra: Ja, sehr lecker, danke! Zahlen, bitte.\nKellnerin: Zusammen oder getrennt?\nIvan: Getrennt, bitte.\nKellnerin: Das Schnitzel und der Apfelsaft machen 21,80 Euro.\nPetra: Machen Sie 24, bitte.\nKellnerin: Danke schön. Und bei Ihnen sind es 22,90 Euro.\nIvan: Hier sind 25 Euro. Stimmt so.\nKellnerin: Vielen Dank, einen schönen Abend noch!",
+      "translation": {
+       "en": "Waitress: Hello! What can I get you?\nPetra: Hello. I'd like a Wiener schnitzel with potato salad.\nIvan: Is the vegetable soup vegetarian?\nWaitress: Yes, it is.\nIvan: Then I'll have the soup, and the cheese spätzle as a main course.\nWaitress: Sure. And to drink?\nPetra: A glass of apple juice, please.\nIvan: A mineral water for me. And a glass of tap water, please.\nWaitress: Coming right up.\n(Later)\nWaitress: Did you enjoy it?\nPetra: Yes, very tasty, thank you! The bill, please.\nWaitress: Together or separately?\nIvan: Separately, please.\nWaitress: The schnitzel and the apple juice come to 21.80 euros.\nPetra: Make it 24, please.\nWaitress: Thank you. And yours is 22.90 euros.\nIvan: Here's 25 euros. Keep the change.\nWaitress: Thank you very much, have a nice evening!",
+       "hr": "Konobarica: Dobar dan! Izvolite?\nPetra: Dobar dan. Htjela bih bečki odrezak s krumpir-salatom.\nIvan: Je li juha od povrća vegetarijanska?\nKonobarica: Da, vegetarijanska je.\nIvan: Onda ću juhu, a za glavno jelo Käsespätzle.\nKonobarica: Rado. A za piće?\nPetra: Čašu soka od jabuke, molim.\nIvan: Za mene mineralnu vodu. I čašu vode iz slavine, molim.\nKonobarica: Stiže odmah.\n(Kasnije)\nKonobarica: Je li vam bilo ukusno?\nPetra: Da, jako fino, hvala! Platili bismo, molim.\nKonobarica: Zajedno ili odvojeno?\nIvan: Odvojeno, molim.\nKonobarica: Odrezak i sok od jabuke su 21,80 eura.\nPetra: Neka bude 24, molim.\nKonobarica: Hvala lijepa. A vi ste 22,90 eura.\nIvan: Izvolite 25 eura. Zadržite ostatak.\nKonobarica: Hvala lijepa, ugodna večer!"
+      }
+     },
+     "notes": [
+      {
+       "id": "order",
+       "title": {
+        "en": "A table, the menu and ordering",
+        "hr": "Stol, jelovnik i naručivanje"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In most cafés and restaurants you seat yourself: look for a free table (der Tisch) and ask \"Ist hier noch frei?\" (is this free?). In smarter restaurants wait to be seated or say: \"Einen Tisch für zwei, bitte.\" A sign \"Reserviert\" means the table is booked.\n\nAsk for the menu: \"Die Speisekarte, bitte.\" The waiter (der Kellner, die Kellnerin) comes back with \"Was darf es sein?\" or \"Haben Sie schon gewählt?\" In Austria and Bavaria you are greeted with \"Grüß Gott\" (hello).",
+          "hr": "U većini kafića i restorana sami birate mjesto: potražite slobodan stol (der Tisch) i pitajte \"Ist hier noch frei?\" (je li ovdje slobodno?). U otmjenijim restoranima pričekajte da vas smjeste ili recite: \"Einen Tisch für zwei, bitte.\" Natpis \"Reserviert\" znači da je stol rezerviran.\n\nJelovnik tražite sa: \"Die Speisekarte, bitte.\" Konobar (der Kellner, die Kellnerin) vraća se s \"Was darf es sein?\" ili \"Haben Sie schon gewählt?\" U Austriji i Bavarskoj dočekat će vas s \"Grüß Gott\" (dobar dan)."
+         },
+         "examples": [
+          {
+           "text": "Ist hier noch frei?",
+           "reading": "",
+           "translation": {
+            "en": "Is this seat free?",
+            "hr": "Je li ovdje slobodno?"
+           }
+          },
+          {
+           "text": "Einen Tisch für zwei, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "A table for two, please.",
+            "hr": "Stol za dvoje, molim."
+           }
+          },
+          {
+           "text": "Die Speisekarte, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "The menu, please.",
+            "hr": "Jelovnik, molim."
+           }
+          },
+          {
+           "text": "Was darf es sein?",
+           "reading": "",
+           "translation": {
+            "en": "What can I get you?",
+            "hr": "Izvolite, što želite?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To order, \"Ich möchte ...\" (I'd like) is polite and always right. \"Ich nehme ...\" (I'll have) is fine too, and short orders like \"Einen Kaffee, bitte\" are normal. möchte is followed by the accusative: einen Kaffee, eine Cola, ein Wasser.\n\nTap water is das Leitungswasser. It is safe everywhere in the three countries; in Germany some restaurants do not like serving it, while in Austria a glass of water with coffee is a tradition. Allergies: \"Ich habe eine Allergie gegen Nüsse\" or, more everyday, \"Ich bin allergisch gegen Nüsse.\" Vegetarian: \"Ist das vegetarisch?\"",
+          "hr": "Za narudžbu je \"Ich möchte ...\" (htio/htjela bih) uljudno i uvijek ispravno. Može i \"Ich nehme ...\" (uzet ću), a kratke narudžbe poput \"Einen Kaffee, bitte\" sasvim su normalne. Iza möchte dolazi akuzativ: einen Kaffee, eine Cola, ein Wasser.\n\nVoda iz slavine je das Leitungswasser. Pitka je posvuda u te tri zemlje; u Njemačkoj je neki restorani nerado poslužuju, a u Austriji je čaša vode uz kavu tradicija. Alergije: \"Ich habe eine Allergie gegen Nüsse\" ili, svakodnevnije, \"Ich bin allergisch gegen Nüsse.\" Vegetarijansko: \"Ist das vegetarisch?\""
+         },
+         "examples": [
+          {
+           "text": "Ich möchte einen Kaffee und ein Stück Kuchen.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like a coffee and a piece of cake.",
+            "hr": "Htjela bih kavu i komad kolača."
+           }
+          },
+          {
+           "text": "Ich nehme das Schnitzel.",
+           "reading": "",
+           "translation": {
+            "en": "I'll have the schnitzel.",
+            "hr": "Uzet ću šnicl."
+           }
+          },
+          {
+           "text": "Ein Glas Leitungswasser, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "A glass of tap water, please.",
+            "hr": "Čašu vode iz slavine, molim."
+           }
+          },
+          {
+           "text": "Ich habe eine Allergie gegen Nüsse.",
+           "reading": "",
+           "translation": {
+            "en": "I'm allergic to nuts.",
+            "hr": "Alergičan sam na orašaste plodove."
+           }
+          },
+          {
+           "text": "Ich bin allergisch gegen Nüsse.",
+           "reading": "",
+           "translation": {
+            "en": "I'm allergic to nuts.",
+            "hr": "Alergična sam na orašaste plodove."
+           }
+          },
+          {
+           "text": "Haben Sie etwas Vegetarisches?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have anything vegetarian?",
+            "hr": "Imate li nešto vegetarijansko?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You'd like a coffee. Which is correct?",
+          "hr": "Želite kavu. Što je ispravno?"
+         },
+         "answer": {
+          "hr": "Ich möchte einen Kaffee.",
+          "en": "Ich möchte einen Kaffee."
+         },
+         "wrong": [
+          {
+           "hr": "Ich möchte ein Kaffee.",
+           "en": "Ich möchte ein Kaffee."
+          },
+          {
+           "hr": "Ich möchten einen Kaffee.",
+           "en": "Ich möchten einen Kaffee."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is Leitungswasser?",
+          "hr": "Što je Leitungswasser?"
+         },
+         "answer": {
+          "en": "tap water",
+          "hr": "voda iz slavine"
+         },
+         "wrong": [
+          {
+           "en": "sparkling water",
+           "hr": "gazirana voda"
+          },
+          {
+           "en": "a soft drink",
+           "hr": "sok"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "pay",
+       "title": {
+        "en": "The bill and tipping",
+        "hr": "Račun i napojnica"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The bill does not come by itself: ask for it. \"Zahlen, bitte!\" or \"Die Rechnung, bitte.\" The waiter often asks \"Zusammen oder getrennt?\" (together or separately?). Paying separately, each for their own dishes, is completely normal among friends and colleagues.\n\nYou usually pay at the table, to the waiter, not at a till.",
+          "hr": "Račun ne dolazi sam: morate ga tražiti. \"Zahlen, bitte!\" ili \"Die Rechnung, bitte.\" Konobar često pita \"Zusammen oder getrennt?\" (zajedno ili odvojeno?). Plaćati odvojeno, svatko svoje, sasvim je normalno među prijateljima i kolegama.\n\nObično plaćate za stolom, konobaru, a ne na blagajni."
+         },
+         "examples": [
+          {
+           "text": "Zahlen, bitte!",
+           "reading": "",
+           "translation": {
+            "en": "The bill, please!",
+            "hr": "Platili bismo, molim!"
+           }
+          },
+          {
+           "text": "Zusammen oder getrennt?",
+           "reading": "",
+           "translation": {
+            "en": "Together or separately?",
+            "hr": "Zajedno ili odvojeno?"
+           }
+          },
+          {
+           "text": "Getrennt, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "Separately, please.",
+            "hr": "Odvojeno, molim."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Tipping (das Trinkgeld) is done by rounding up, about 5 to 10 percent, and you say the total when you pay instead of leaving coins on the table. If the bill is 27.50 euros, hand over the money and say \"30, bitte\" or \"Machen Sie 30.\" If you hand over a note and want no change: \"Stimmt so.\" (keep the change).\n\nIn Switzerland service is included in the price, so a small rounding up is enough. In Austria and Germany around 10 percent is usual in a restaurant. Before eating people say \"Guten Appetit!\"",
+          "hr": "Napojnica (das Trinkgeld) daje se zaokruživanjem, otprilike 5 do 10 posto, a iznos kažete pri plaćanju, umjesto da ostavljate kovanice na stolu. Ako je račun 27,50 eura, date novac i kažete \"30, bitte\" ili \"Machen Sie 30.\" Ako date novčanicu i ne trebate ostatak: \"Stimmt so.\" (zadržite ostatak).\n\nU Švicarskoj je usluga uključena u cijenu, pa je dovoljno malo zaokružiti. U Austriji i Njemačkoj u restoranu je uobičajeno oko 10 posto. Prije jela kaže se \"Guten Appetit!\""
+         },
+         "examples": [
+          {
+           "text": "Das macht 27,50 Euro.",
+           "reading": "",
+           "translation": {
+            "en": "That's 27.50 euros.",
+            "hr": "To je 27,50 eura."
+           }
+          },
+          {
+           "text": "Machen Sie 30, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "Make it 30, please.",
+            "hr": "Neka bude 30, molim."
+           }
+          },
+          {
+           "text": "Stimmt so.",
+           "reading": "",
+           "translation": {
+            "en": "Keep the change.",
+            "hr": "Zadržite ostatak."
+           }
+          },
+          {
+           "text": "Guten Appetit!",
+           "reading": "",
+           "translation": {
+            "en": "Enjoy your meal!",
+            "hr": "Dobar tek!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The bill is 18.40 euros. You give 20 and want no change. You say ...",
+          "hr": "Račun je 18,40 eura. Dajete 20 i ne trebate ostatak. Kažete ..."
+         },
+         "answer": {
+          "hr": "Stimmt so.",
+          "en": "Stimmt so."
+         },
+         "wrong": [
+          {
+           "hr": "Getrennt, bitte.",
+           "en": "Getrennt, bitte."
+          },
+          {
+           "hr": "Guten Appetit!",
+           "en": "Guten Appetit!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do people usually tip in Germany?",
+          "hr": "Kako se u Njemačkoj obično daje napojnica?"
+         },
+         "answer": {
+          "en": "They round up and say the total when paying",
+          "hr": "Zaokruže i kažu iznos pri plaćanju"
+         },
+         "wrong": [
+          {
+           "en": "They leave 20 percent on the table",
+           "hr": "Ostave 20 posto na stolu"
+          },
+          {
+           "en": "Tipping is not done at all",
+           "hr": "Napojnica se uopće ne daje"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Einen",
+        "Tisch",
+        "für",
+        "zwei,",
+        "bitte."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "A table for two, please.",
+        "hr": "Stol za dvoje, molim."
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "möchte",
+        "einen",
+        "Kaffee",
+        "und",
+        "ein",
+        "Wasser."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like a coffee and a water.",
+        "hr": "Htio bih kavu i vodu."
+       }
+      },
+      {
+       "tiles": [
+        "Ist",
+        "das",
+        "Gericht",
+        "vegetarisch?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is this dish vegetarian?",
+        "hr": "Je li ovo jelo vegetarijansko?"
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "habe",
+        "eine",
+        "Allergie",
+        "gegen",
+        "Nüsse."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm allergic to nuts.",
+        "hr": "Alergična sam na orašaste plodove."
+       }
+      },
+      {
+       "tiles": [
+        "Die",
+        "Rechnung,",
+        "bitte."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The bill, please.",
+        "hr": "Račun, molim."
+       }
+      },
+      {
+       "tiles": [
+        "Wir",
+        "zahlen",
+        "getrennt."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "We'll pay separately.",
+        "hr": "Plaćamo odvojeno."
+       }
+      }
+     ],
+     "words": [
+      "Tisch",
+      "Speisekarte",
+      "bestellen",
+      "Rechnung",
+      "zahlen",
+      "Trinkgeld",
+      "Getränk",
+      "Leitungswasser",
+      "Kellner",
+      "vegetarisch",
+      "Allergie",
+      "lecker",
+      "frei",
+      "getrennt",
+      "zusammen",
+      "Hauptgericht",
+      "Kaffee",
+      "Kuchen",
+      "guten Appetit"
+     ]
+    },
+    {
+     "id": "tr-shopping",
+     "title": {
+      "en": "Shopping and paying",
+      "hr": "Kupovina i plaćanje"
+     },
+     "grammar": [
+      "de-grammar-hr:a1-accusative-articles"
+     ],
+     "text": {
+      "title": "Auf dem Markt und im Geschäft",
+      "body": "Verkäuferin: Guten Morgen! Was darf es sein?\nMia: Guten Morgen. Was kosten die Erdbeeren?\nVerkäuferin: Das Kilo kostet sechs Euro. Möchten Sie probieren?\nMia: Gern ... Mmh, sehr lecker! Ein halbes Kilo, bitte. Und zwei Brezeln.\nVerkäuferin: Das macht vier Euro sechzig.\nMia: Kann ich mit Karte zahlen?\nVerkäuferin: Leider nein, nur bar.\nMia: Kein Problem, hier sind fünf Euro.\nVerkäuferin: Und vierzig Cent zurück. Danke schön!\n(Später, in einem Kleidergeschäft)\nMia: Entschuldigung, haben Sie diese Jacke in Größe 38?\nVerkäufer: Ja, einen Moment ... Hier, bitte. Die Umkleidekabine ist dort hinten.\nMia: Danke. ... Sie passt gut. Was kostet sie?\nVerkäufer: Sie ist heute reduziert, nur 59 Euro.\nMia: Super, dann nehme ich die Jacke.\nVerkäufer: Brauchen Sie eine Tüte? Die kostet 20 Cent.\nMia: Nein, danke, ich habe eine Tasche dabei. Kann ich bitte den Kassenbon haben?\nVerkäufer: Natürlich, hier ist er.",
+      "translation": {
+       "en": "Stallholder: Good morning! What would you like?\nMia: Good morning. How much are the strawberries?\nStallholder: A kilo is six euros. Would you like to taste?\nMia: I'd love to ... Mmm, very tasty! Half a kilo, please. And two pretzels.\nStallholder: That's four euros sixty.\nMia: Can I pay by card?\nStallholder: Sorry, no, cash only.\nMia: No problem, here's five euros.\nStallholder: And forty cents change. Thank you!\n(Later, in a clothes shop)\nMia: Excuse me, do you have this jacket in size 38?\nShop assistant: Yes, one moment ... Here you are. The fitting room is at the back there.\nMia: Thanks. ... It fits well. How much is it?\nShop assistant: It's reduced today, only 59 euros.\nMia: Great, then I'll take the jacket.\nShop assistant: Do you need a bag? It's 20 cents.\nMia: No, thanks, I have a bag with me. Could I have the receipt, please?\nShop assistant: Of course, here it is.",
+       "hr": "Prodavačica: Dobro jutro! Izvolite?\nMia: Dobro jutro. Koliko koštaju jagode?\nProdavačica: Kila je šest eura. Želite li probati?\nMia: Rado ... Mmm, jako fino! Pola kile, molim. I dva pereca.\nProdavačica: To je četiri eura i šezdeset centi.\nMia: Mogu li platiti karticom?\nProdavačica: Nažalost ne, samo gotovinom.\nMia: Nema problema, izvolite pet eura.\nProdavačica: Evo četrdeset centi ostatka. Hvala lijepa!\n(Kasnije, u trgovini odjećom)\nMia: Oprostite, imate li ovu jaknu u veličini 38?\nProdavač: Da, samo trenutak ... Izvolite. Kabina je tamo straga.\nMia: Hvala. ... Dobro mi stoji. Koliko košta?\nProdavač: Danas je na sniženju, samo 59 eura.\nMia: Super, onda ću uzeti jaknu.\nProdavač: Trebate li vrećicu? Košta 20 centi.\nMia: Ne, hvala, imam torbu sa sobom. Mogu li dobiti račun, molim?\nProdavač: Naravno, izvolite."
+      }
+     },
+     "notes": [
+      {
+       "id": "buy",
+       "title": {
+        "en": "Prices, sizes and paying",
+        "hr": "Cijene, veličine i plaćanje"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Ask the price with \"Was kostet das?\" or \"Wie viel kostet ...?\" Prices are said with Euro and Cent: 4,99 is \"vier Euro neunundneunzig\". Switzerland uses Swiss francs (der Franken, CHF), not the euro; many places also take euros, but give change in francs.\n\nIn a clothes shop: die Größe (size), anprobieren (to try on), and the fitting room is die Umkleidekabine. When you choose, the thing is in the accusative: \"Ich nehme den Pullover\" (der → den), but die Jacke and das Hemd stay the same.",
+          "hr": "Cijenu pitate s \"Was kostet das?\" ili \"Wie viel kostet ...?\" Cijene se izgovaraju s Euro i Cent: 4,99 je \"vier Euro neunundneunzig\". Švicarska koristi švicarske franke (der Franken, CHF), ne euro; mnoga mjesta primaju i eure, ali ostatak vraćaju u francima.\n\nU trgovini odjećom: die Größe (veličina), anprobieren (isprobati), a kabina je die Umkleidekabine. Kad birate, stvar je u akuzativu: \"Ich nehme den Pullover\" (der → den), a die Jacke i das Hemd ostaju isti."
+         },
+         "examples": [
+          {
+           "text": "Was kostet das?",
+           "reading": "",
+           "translation": {
+            "en": "How much is this?",
+            "hr": "Koliko ovo košta?"
+           }
+          },
+          {
+           "text": "Haben Sie das in Größe M?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have this in size M?",
+            "hr": "Imate li ovo u veličini M?"
+           }
+          },
+          {
+           "text": "Das ist mir zu teuer.",
+           "reading": "",
+           "translation": {
+            "en": "That's too expensive for me.",
+            "hr": "To mi je preskupo."
+           }
+          },
+          {
+           "text": "Kann ich den Pullover anprobieren?",
+           "reading": "",
+           "translation": {
+            "en": "Can I try on the jumper?",
+            "hr": "Mogu li isprobati pulover?"
+           }
+          },
+          {
+           "text": "Ich nehme den Pullover und die Jacke.",
+           "reading": "",
+           "translation": {
+            "en": "I'll take the jumper and the jacket.",
+            "hr": "Uzet ću pulover i jaknu."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At the till (die Kasse) you hear: \"Bar oder mit Karte?\" (cash or card?). Card payment is now common, but cash (das Bargeld) is still loved, especially in Germany and Austria: small bakeries, market stalls, kiosks and some cafés take cash only. Carry some coins and small notes.\n\nYou may be asked \"Brauchen Sie eine Tüte?\" (do you need a bag?): bags cost extra, so many people bring their own. You get a receipt, der Kassenbon (or die Quittung). In Austria the bag is das Sackerl (\"Brauchen Sie ein Sackerl?\") and the receipt der Kassabon; in Switzerland the bag is das Säckli. Cash comes from a cash machine, der Geldautomat (in Austria der Bankomat).\n\nVisitors who live outside the EU can ask for a tax-free form on bigger purchases (in Germany from about 50 euros) and get the VAT (die Mehrwertsteuer) back when they leave; Switzerland has its own scheme, so ask in the shop.",
+          "hr": "Na blagajni (die Kasse) čujete: \"Bar oder mit Karte?\" (gotovinom ili karticom?). Plaćanje karticom danas je uobičajeno, ali gotovina (das Bargeld) i dalje je omiljena, osobito u Njemačkoj i Austriji: male pekarnice, štandovi na tržnici, kiosci i neki kafići primaju samo gotovinu. Nosite nešto kovanica i sitnih novčanica.\n\nMožda vas pitaju \"Brauchen Sie eine Tüte?\" (trebate li vrećicu?): vrećice se plaćaju, pa mnogi nose svoje. Dobivate račun, der Kassenbon (ili die Quittung). U Austriji je vrećica das Sackerl (\"Brauchen Sie ein Sackerl?\"), a račun der Kassabon; u Švicarskoj je vrećica das Säckli. Gotovinu podižete na bankomatu, der Geldautomat (u Austriji der Bankomat).\n\nPosjetitelji koji žive izvan EU-a za veće kupnje (u Njemačkoj od pedesetak eura) mogu tražiti tax-free obrazac i pri odlasku dobiti natrag PDV (die Mehrwertsteuer); Švicarska ima vlastiti sustav, pa pitajte u trgovini."
+         },
+         "examples": [
+          {
+           "text": "Bar oder mit Karte?",
+           "reading": "",
+           "translation": {
+            "en": "Cash or card?",
+            "hr": "Gotovinom ili karticom?"
+           }
+          },
+          {
+           "text": "Mit Karte, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "By card, please.",
+            "hr": "Karticom, molim."
+           }
+          },
+          {
+           "text": "Nur Barzahlung.",
+           "reading": "",
+           "translation": {
+            "en": "Cash only.",
+            "hr": "Samo gotovina."
+           }
+          },
+          {
+           "text": "Brauchen Sie eine Tüte?",
+           "reading": "",
+           "translation": {
+            "en": "Do you need a bag?",
+            "hr": "Trebate li vrećicu?"
+           }
+          },
+          {
+           "text": "Wo ist hier ein Geldautomat?",
+           "reading": "",
+           "translation": {
+            "en": "Where is there a cash machine around here?",
+            "hr": "Gdje je ovdje bankomat?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Der Pullover: Ich nehme ... Pullover.",
+          "hr": "Der Pullover: Ich nehme ... Pullover."
+         },
+         "answer": {
+          "hr": "den",
+          "en": "den"
+         },
+         "wrong": [
+          {
+           "hr": "der",
+           "en": "der"
+          },
+          {
+           "hr": "dem",
+           "en": "dem"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which currency do you pay with in Switzerland?",
+          "hr": "Kojom valutom plaćate u Švicarskoj?"
+         },
+         "answer": {
+          "en": "Swiss francs",
+          "hr": "švicarskim francima"
+         },
+         "wrong": [
+          {
+           "en": "Only euros",
+           "hr": "samo eurima"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is der Kassenbon?",
+          "hr": "Što je der Kassenbon?"
+         },
+         "answer": {
+          "en": "the receipt",
+          "hr": "račun (blagajnički)"
+         },
+         "wrong": [
+          {
+           "en": "the shopping bag",
+           "hr": "vrećica"
+          },
+          {
+           "en": "the till",
+           "hr": "blagajna"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "tips",
+       "title": {
+        "en": "Pfand, markets and Sunday",
+        "hr": "Pfand, tržnice i nedjelja"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Most plastic bottles and cans carry a deposit, das Pfand: 25 cents in Germany for a one-way bottle or can, less for glass. You pay it at the till and get it back at a bottle machine in the supermarket (der Pfandautomat). It prints a slip you hand in at the till. Austria has had a deposit on bottles and cans since 2025 too.\n\nThat is why you sometimes see bottles left next to a bin: people collect them for the deposit.",
+          "hr": "Većina plastičnih boca i limenki ima povratnu naknadu, das Pfand: u Njemačkoj 25 centi za bocu ili limenku za jednokratnu upotrebu, manje za staklo. Plaćate je na blagajni, a vraćaju vam je na automatu za boce u supermarketu (der Pfandautomat). On ispiše potvrdu koju predate na blagajni. I Austrija od 2025. ima povratnu naknadu na boce i limenke.\n\nZato ponekad vidite boce ostavljene pokraj kante: ljudi ih skupljaju zbog povratne naknade."
+         },
+         "examples": [
+          {
+           "text": "Ist da Pfand drauf?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a deposit on it?",
+            "hr": "Ima li na to povratna naknada?"
+           }
+          },
+          {
+           "text": "Wo ist der Pfandautomat?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the bottle return machine?",
+            "hr": "Gdje je automat za povrat boca?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "On Sunday (der Sonntag) and public holidays nearly all shops are closed (geschlossen) in Germany and Austria, and many in Switzerland. Supermarkets close at about 8 pm on weekdays (in German cities often 10 pm); in Austria shops close by 6 pm at the latest on Saturday, and in Switzerland often early too. So buy food for Sunday on Saturday during the day. Open on Sundays: bakeries for a few hours in the morning, petrol stations, kiosks and shops in big railway stations and airports.\n\nWeekly markets (der Markt, der Wochenmarkt) sell fresh food from the region; at a market stall you can ask \"Kann ich probieren?\" (can I taste?).",
+          "hr": "Nedjeljom (der Sonntag) i praznicima u Njemačkoj i Austriji gotovo su sve trgovine zatvorene (geschlossen), a u Švicarskoj mnoge. Supermarketi radnim danom zatvaraju oko 20 sati (u njemačkim gradovima često u 22); u Austriji subotom trgovine zatvaraju najkasnije u 18 sati, a u Švicarskoj često također rano. Zato hranu za nedjelju kupite u subotu danju. Nedjeljom rade: pekarnice nekoliko sati ujutro, benzinske postaje, kiosci te trgovine na velikim kolodvorima i zračnim lukama.\n\nTjedne tržnice (der Markt, der Wochenmarkt) prodaju svježu hranu iz kraja; na štandu možete pitati \"Kann ich probieren?\" (mogu li probati?)."
+         },
+         "examples": [
+          {
+           "text": "Am Sonntag ist der Supermarkt geschlossen.",
+           "reading": "",
+           "translation": {
+            "en": "The supermarket is closed on Sunday.",
+            "hr": "Supermarket je nedjeljom zatvoren."
+           }
+          },
+          {
+           "text": "Die Bäckerei hat am Sonntag bis elf Uhr offen.",
+           "reading": "",
+           "translation": {
+            "en": "The bakery is open until eleven on Sunday.",
+            "hr": "Pekarnica nedjeljom radi do jedanaest sati."
+           }
+          },
+          {
+           "text": "Ein Kilo Äpfel, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "A kilo of apples, please.",
+            "hr": "Kilu jabuka, molim."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "It's Saturday afternoon and you need food for Sunday. What is the best plan?",
+          "hr": "Subota je poslijepodne, a trebate hranu za nedjelju. Koji je plan najbolji?"
+         },
+         "answer": {
+          "en": "Buy it now: most shops are closed on Sunday",
+          "hr": "Kupiti je sada: nedjeljom je većina zatvorena"
+         },
+         "wrong": [
+          {
+           "en": "Wait for Sunday morning at the supermarket",
+           "hr": "Pričekati nedjelju ujutro u supermarketu"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you get your Pfand back?",
+          "hr": "Kako dobiti Pfand natrag?"
+         },
+         "answer": {
+          "en": "Return the bottle at a machine in the supermarket",
+          "hr": "Vratiti bocu u automat u supermarketu"
+         },
+         "wrong": [
+          {
+           "en": "Ask for it at the hotel",
+           "hr": "Tražiti ga u hotelu"
+          },
+          {
+           "en": "Throw the bottle in the bin",
+           "hr": "Baciti bocu u kantu"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Wie",
+        "viel",
+        "kostet",
+        "die",
+        "Jacke?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How much is the jacket?",
+        "hr": "Koliko košta jakna?"
+       }
+      },
+      {
+       "tiles": [
+        "Kann",
+        "ich",
+        "den",
+        "Pullover",
+        "anprobieren?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I try on the jumper?",
+        "hr": "Mogu li isprobati pulover?"
+       }
+      },
+      {
+       "tiles": [
+        "Haben",
+        "Sie",
+        "das",
+        "eine",
+        "Nummer",
+        "größer?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have this one size bigger?",
+        "hr": "Imate li ovo za broj veće?"
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "nehme",
+        "den",
+        "Mantel."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'll take the coat.",
+        "hr": "Uzet ću kaput."
+       }
+      },
+      {
+       "tiles": [
+        "Kann",
+        "ich",
+        "mit",
+        "Karte",
+        "zahlen?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I pay by card?",
+        "hr": "Mogu li platiti karticom?"
+       }
+      },
+      {
+       "tiles": [
+        "Am",
+        "Sonntag",
+        "sind",
+        "die",
+        "Geschäfte",
+        "geschlossen."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The shops are closed on Sunday.",
+        "hr": "Nedjeljom su trgovine zatvorene."
+       }
+      }
+     ],
+     "words": [
+      "kosten",
+      "wie viel",
+      "teuer",
+      "Größe",
+      "anprobieren",
+      "Umkleidekabine",
+      "Kasse",
+      "bar",
+      "Karte",
+      "Bargeld",
+      "Geldautomat",
+      "Kassenbon",
+      "Pfand",
+      "Tüte",
+      "Sackerl",
+      "Geschäft",
+      "Markt",
+      "Bäckerei",
+      "Supermarkt",
+      "Sonntag",
+      "geschlossen"
+     ]
+    },
+    {
+     "id": "tr-sights",
+     "title": {
+      "en": "Sightseeing",
+      "hr": "Razgledavanje"
+     },
+     "grammar": [
+      "de-grammar-hr:a1-time-prepositions"
+     ],
+     "text": {
+      "title": "Im Museum",
+      "body": "Tom: Guten Tag. Zwei Eintrittskarten, bitte.\nKassiererin: Guten Tag. Für Erwachsene?\nTom: Eine für mich, und meine Freundin ist Studentin. Gibt es eine Ermäßigung?\nKassiererin: Ja, mit Studentenausweis kostet der Eintritt acht Euro, sonst zwölf.\nSara: Hier ist mein Ausweis.\nKassiererin: Danke. Das macht zusammen zwanzig Euro.\nTom: Gibt es heute eine Führung?\nKassiererin: Ja, um 14 Uhr gibt es eine Führung auf Deutsch und um 15 Uhr auf Englisch. Sie dauert eine Stunde und ist im Preis inbegriffen.\nSara: Und darf man in der Ausstellung fotografieren?\nKassiererin: Ja, aber ohne Blitz.\nTom: Wie lange haben Sie heute geöffnet?\nKassiererin: Bis 18 Uhr. Am Donnerstag haben wir bis 21 Uhr geöffnet, am Montag haben wir geschlossen.\nTom: Vielen Dank. Wo ist die Garderobe?\nKassiererin: Da rechts, neben dem Museumsshop.\n(Später, vor dem Museum)\nSara: Entschuldigung, können Sie ein Foto von uns machen?\nFrau: Ja, klar. Lächeln!",
+      "translation": {
+       "en": "Tom: Hello. Two tickets, please.\nCashier: Hello. For adults?\nTom: One for me, and my girlfriend is a student. Is there a discount?\nCashier: Yes, with a student card admission is eight euros, otherwise twelve.\nSara: Here's my card.\nCashier: Thank you. That's twenty euros altogether.\nTom: Is there a tour today?\nCashier: Yes, there's a tour in German at 2 pm and in English at 3 pm. It lasts an hour and is included in the price.\nSara: And may we take photos in the exhibition?\nCashier: Yes, but without flash.\nTom: How late are you open today?\nCashier: Until 6 pm. On Thursday we're open until 9 pm; on Monday we're closed.\nTom: Thank you very much. Where is the cloakroom?\nCashier: There on the right, next to the museum shop.\n(Later, in front of the museum)\nSara: Excuse me, could you take a photo of us?\nWoman: Yes, sure. Smile!",
+       "hr": "Tom: Dobar dan. Dvije ulaznice, molim.\nBlagajnica: Dobar dan. Za odrasle?\nTom: Jednu za mene, a moja djevojka je studentica. Ima li popusta?\nBlagajnica: Ima, sa studentskom iskaznicom ulaz je osam eura, inače dvanaest.\nSara: Izvolite moju iskaznicu.\nBlagajnica: Hvala. To je ukupno dvadeset eura.\nTom: Ima li danas vođenog obilaska?\nBlagajnica: Da, u 14 sati je vođeni obilazak na njemačkom, a u 15 na engleskom. Traje sat vremena i uključeno je u cijenu.\nSara: A smije li se fotografirati na izložbi?\nBlagajnica: Smije, ali bez bljeskalice.\nTom: Do kada danas radite?\nBlagajnica: Do 18 sati. U četvrtak radimo do 21 sat, a ponedjeljkom ne radimo.\nTom: Hvala lijepa. Gdje je garderoba?\nBlagajnica: Tamo desno, pokraj muzejske trgovine.\n(Kasnije, ispred muzeja)\nSara: Oprostite, možete li nas fotografirati?\nŽena: Da, naravno. Nasmiješite se!"
+      }
+     },
+     "notes": [
+      {
+       "id": "visit",
+       "title": {
+        "en": "Opening hours, tickets and tours",
+        "hr": "Radno vrijeme, ulaznice i vođeni obilasci"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Before you go, check the opening hours (die Öffnungszeiten): \"Wann hat das Museum geöffnet?\" or simply \"Wann ist das Museum offen?\" Many museums close one day a week, often Monday, and write \"Montag geschlossen\"; restaurants call their closed day der Ruhetag. On public holidays (der Feiertag) hours can change.\n\nTime words: am + day (am Montag, am Wochenende), um + clock time (um zehn Uhr), im + month (im Juli), von ... bis (from ... to).",
+          "hr": "Prije polaska provjerite radno vrijeme (die Öffnungszeiten): \"Wann hat das Museum geöffnet?\" ili jednostavno \"Wann ist das Museum offen?\" Mnogi muzeji jedan dan u tjednu ne rade, često u ponedjeljak, i na vratima piše \"Montag geschlossen\"; restorani svoj neradni dan zovu der Ruhetag. Praznikom (der Feiertag) radno vrijeme može biti drukčije.\n\nRiječi za vrijeme: am + dan (am Montag, am Wochenende), um + sat (um zehn Uhr), im + mjesec (im Juli), von ... bis (od ... do)."
+         },
+         "examples": [
+          {
+           "text": "Wann hat das Museum geöffnet?",
+           "reading": "",
+           "translation": {
+            "en": "When is the museum open?",
+            "hr": "Kada muzej radi?"
+           }
+          },
+          {
+           "text": "Von Dienstag bis Sonntag, von zehn bis achtzehn Uhr.",
+           "reading": "",
+           "translation": {
+            "en": "Tuesday to Sunday, from ten to six.",
+            "hr": "Od utorka do nedjelje, od deset do osamnaest sati."
+           }
+          },
+          {
+           "text": "Das Gasthaus hat am Montag Ruhetag.",
+           "reading": "",
+           "translation": {
+            "en": "The restaurant is closed on Mondays.",
+            "hr": "Restoran ponedjeljkom ne radi."
+           }
+          },
+          {
+           "text": "Die Führung beginnt um elf Uhr.",
+           "reading": "",
+           "translation": {
+            "en": "The tour starts at eleven.",
+            "hr": "Vođeni obilazak počinje u jedanaest sati."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At the ticket desk: der Eintritt is the admission (\"Was kostet der Eintritt?\"), die Eintrittskarte the ticket. Ask for a discount (die Ermäßigung) for students, children or seniors: \"Gibt es eine Ermäßigung für Studenten?\" Many museums are free on certain days.\n\nA guided tour is die Führung: \"Gibt es eine Führung auf Englisch?\" Before taking photos, check the sign or ask: \"Darf man hier fotografieren?\" Flash (der Blitz) is often not allowed.",
+          "hr": "Na blagajni: der Eintritt je ulaz (\"Was kostet der Eintritt?\"), die Eintrittskarte ulaznica. Pitajte za popust (die Ermäßigung) za studente, djecu ili umirovljenike: \"Gibt es eine Ermäßigung für Studenten?\" Mnogi muzeji određenim danima ne naplaćuju ulaz.\n\nVođeni obilazak je die Führung: \"Gibt es eine Führung auf Englisch?\" Prije fotografiranja pogledajte natpis ili pitajte: \"Darf man hier fotografieren?\" Bljeskalica (der Blitz) često nije dopuštena."
+         },
+         "examples": [
+          {
+           "text": "Was kostet der Eintritt?",
+           "reading": "",
+           "translation": {
+            "en": "How much is admission?",
+            "hr": "Koliko košta ulaz?"
+           }
+          },
+          {
+           "text": "Zwei Eintrittskarten, bitte. Eine mit Ermäßigung.",
+           "reading": "",
+           "translation": {
+            "en": "Two tickets, please. One reduced.",
+            "hr": "Dvije ulaznice, molim. Jednu s popustom."
+           }
+          },
+          {
+           "text": "Darf man hier fotografieren?",
+           "reading": "",
+           "translation": {
+            "en": "Is photography allowed here?",
+            "hr": "Smije li se ovdje fotografirati?"
+           }
+          },
+          {
+           "text": "Können Sie ein Foto von uns machen?",
+           "reading": "",
+           "translation": {
+            "en": "Could you take a photo of us?",
+            "hr": "Možete li nas fotografirati?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Typical sights: die Altstadt (old town), der Dom (cathedral), das Schloss (palace or castle), das Rathaus (town hall), and a viewpoint with a good view (die Aussicht). In churches be quiet and don't visit during a service (der Gottesdienst).\n\nAsking someone for a photo is normal; say what to press: \"Hier drücken, bitte.\" Afterwards: \"Super, vielen Dank!\"",
+          "hr": "Tipične znamenitosti: die Altstadt (stari grad), der Dom (katedrala), das Schloss (dvorac), das Rathaus (gradska vijećnica) i vidikovac s lijepim pogledom (die Aussicht). U crkvama budite tihi i ne razgledavajte za vrijeme bogoslužja ili mise (der Gottesdienst).\n\nSasvim je normalno zamoliti nekoga da vas fotografira; recite što treba pritisnuti: \"Hier drücken, bitte.\" Poslije: \"Super, vielen Dank!\""
+         },
+         "examples": [
+          {
+           "text": "Wie komme ich in die Altstadt?",
+           "reading": "",
+           "translation": {
+            "en": "How do I get to the old town?",
+            "hr": "Kako da dođem do staroga grada?"
+           }
+          },
+          {
+           "text": "Von hier hat man eine tolle Aussicht.",
+           "reading": "",
+           "translation": {
+            "en": "You have a great view from here.",
+            "hr": "Odavde je prekrasan pogled."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "am, um or im? Die Führung ist ... zehn Uhr.",
+          "hr": "am, um ili im? Die Führung ist ... zehn Uhr."
+         },
+         "answer": {
+          "hr": "um",
+          "en": "um"
+         },
+         "wrong": [
+          {
+           "hr": "am",
+           "en": "am"
+          },
+          {
+           "hr": "im",
+           "en": "im"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a Ruhetag?",
+          "hr": "Što je Ruhetag?"
+         },
+         "answer": {
+          "en": "the day a place is closed",
+          "hr": "dan kad mjesto ne radi"
+         },
+         "wrong": [
+          {
+           "en": "a public holiday",
+           "hr": "državni praznik"
+          },
+          {
+           "en": "a free entry day",
+           "hr": "dan besplatnog ulaza"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask for a student discount?",
+          "hr": "Kako pitate za studentski popust?"
+         },
+         "answer": {
+          "hr": "Gibt es eine Ermäßigung für Studenten?",
+          "en": "Gibt es eine Ermäßigung für Studenten?"
+         },
+         "wrong": [
+          {
+           "hr": "Was kostet die Führung?",
+           "en": "Was kostet die Führung?"
+          },
+          {
+           "hr": "Darf man hier fotografieren?",
+           "en": "Darf man hier fotografieren?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Wann",
+        "hat",
+        "das",
+        "Museum",
+        "geöffnet?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "When is the museum open?",
+        "hr": "Kada muzej radi?"
+       }
+      },
+      {
+       "tiles": [
+        "Was",
+        "kostet",
+        "der",
+        "Eintritt?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How much is admission?",
+        "hr": "Koliko košta ulaz?"
+       }
+      },
+      {
+       "tiles": [
+        "Gibt",
+        "es",
+        "eine",
+        "Führung",
+        "auf",
+        "Englisch?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is there a tour in English?",
+        "hr": "Postoji li vođeni obilazak na engleskom?"
+       }
+      },
+      {
+       "tiles": [
+        "Am",
+        "Montag",
+        "ist",
+        "das",
+        "Schloss",
+        "geschlossen."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The palace is closed on Monday.",
+        "hr": "Dvorac je ponedjeljkom zatvoren."
+       }
+      },
+      {
+       "tiles": [
+        "Die",
+        "Führung",
+        "beginnt",
+        "um",
+        "elf",
+        "Uhr."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The tour starts at eleven.",
+        "hr": "Vođeni obilazak počinje u jedanaest."
+       }
+      },
+      {
+       "tiles": [
+        "Darf",
+        "man",
+        "hier",
+        "fotografieren?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is photography allowed here?",
+        "hr": "Smije li se ovdje fotografirati?"
+       }
+      }
+     ],
+     "words": [
+      "Museum",
+      "Eintritt",
+      "Eintrittskarte",
+      "Öffnungszeit",
+      "Führung",
+      "Ermäßigung",
+      "Ausstellung",
+      "Schloss",
+      "Dom",
+      "Altstadt",
+      "Rathaus",
+      "Aussicht",
+      "fotografieren",
+      "Foto",
+      "Blitz",
+      "geöffnet",
+      "Ruhetag",
+      "Feiertag"
+     ]
+    },
+    {
+     "id": "tr-smalltalk",
+     "title": {
+      "en": "Small talk with locals",
+      "hr": "Čavrljanje s domaćima"
+     },
+     "grammar": [
+      "de-grammar-hr:a1-gern"
+     ],
+     "text": {
+      "title": "Auf der Bank im Park",
+      "body": "Frau Huber: Grüß Gott! Ist hier noch frei?\nNina: Ja, natürlich. Bitte!\nFrau Huber: Schönes Wetter heute, oder? Endlich ist es wieder warm.\nNina: Ja, sehr schön. Gestern hat es den ganzen Tag geregnet.\nFrau Huber: Sie sind nicht von hier, oder? Woher kommen Sie?\nNina: Ich komme aus Kroatien, aus Rijeka. Ich spreche nur ein bisschen Deutsch.\nFrau Huber: Aber Sie sprechen sehr gut! Machen Sie hier Urlaub?\nNina: Ja, eine Woche. Salzburg gefällt mir sehr. Die Altstadt ist wunderschön.\nFrau Huber: Das freut mich. Ich wohne schon vierzig Jahre hier. Was machen Sie gern?\nNina: Ich wandere gern, und ich gehe gern in Museen.\nFrau Huber: Dann fahren Sie unbedingt auf den Gaisberg. Von dort hat man eine tolle Aussicht.\nNina: Danke für den Tipp! Kennen Sie Kroatien?\nFrau Huber: Ja, ich war oft in Istrien. Das Meer ist so schön!\nNina: Stimmt. So, ich muss weiter. Schön, Sie kennenzulernen!\nFrau Huber: Ebenfalls. Auf Wiedersehen und schönen Urlaub!",
+      "translation": {
+       "en": "Mrs Huber: Hello! Is this seat free?\nNina: Yes, of course. Please!\nMrs Huber: Nice weather today, isn't it? It's finally warm again.\nNina: Yes, very nice. Yesterday it rained all day.\nMrs Huber: You're not from here, are you? Where are you from?\nNina: I'm from Croatia, from Rijeka. I only speak a little German.\nMrs Huber: But you speak very well! Are you on holiday here?\nNina: Yes, for a week. I really like Salzburg. The old town is beautiful.\nMrs Huber: I'm glad. I've lived here for forty years. What do you like doing?\nNina: I like hiking, and I like going to museums.\nMrs Huber: Then you must go up the Gaisberg. You have a great view from there.\nNina: Thanks for the tip! Do you know Croatia?\nMrs Huber: Yes, I've often been to Istria. The sea is so beautiful!\nNina: True. Well, I have to go. Nice to meet you!\nMrs Huber: You too. Goodbye, and enjoy your holiday!",
+       "hr": "Gospođa Huber: Dobar dan! Je li ovdje slobodno?\nNina: Da, naravno. Izvolite!\nGospođa Huber: Lijepo vrijeme danas, zar ne? Napokon je opet toplo.\nNina: Da, jako lijepo. Jučer je cijeli dan padala kiša.\nGospođa Huber: Niste odavde, zar ne? Odakle ste?\nNina: Iz Hrvatske sam, iz Rijeke. Govorim samo malo njemački.\nGospođa Huber: Ali govorite jako dobro! Jeste li ovdje na odmoru?\nNina: Da, tjedan dana. Salzburg mi se jako sviđa. Stari grad je prekrasan.\nGospođa Huber: Drago mi je. Ja ovdje živim već četrdeset godina. Što volite raditi?\nNina: Volim planinariti, a volim ići i u muzeje.\nGospođa Huber: Onda svakako idite na Gaisberg. Odande je prekrasan pogled.\nNina: Hvala na savjetu! Poznajete li Hrvatsku?\nGospođa Huber: Da, često sam bila u Istri. More je tako lijepo!\nNina: Istina. E pa, moram dalje. Drago mi je da smo se upoznale!\nGospođa Huber: I meni. Doviđenja i ugodan odmor!"
+      }
+     },
+     "notes": [
+      {
+       "id": "greet",
+       "title": {
+        "en": "Greetings in three countries",
+        "hr": "Pozdravi u tri zemlje"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "\"Guten Tag\" works everywhere, and \"Hallo\" among younger people. But listen for regional greetings: in Bavaria and Austria people say \"Grüß Gott\", in Switzerland \"Grüezi\" (to one person you address with Sie) and among friends in the south \"Servus\" (hello and goodbye). In the north you may hear \"Moin\".\n\nGoodbye: \"Auf Wiedersehen\" (polite), \"Tschüss\" (friendly, very common), in Austria \"Baba\" among friends, in Switzerland \"Uf Wiederluege\".",
+          "hr": "\"Guten Tag\" vrijedi posvuda, a \"Hallo\" među mlađima. Ali obratite pažnju na regionalne pozdrave: u Bavarskoj i Austriji kaže se \"Grüß Gott\", u Švicarskoj \"Grüezi\" (jednoj osobi koju oslovljavate sa Sie), a među prijateljima na jugu \"Servus\" (bok, i pri dolasku i pri odlasku). Na sjeveru možete čuti \"Moin\".\n\nPozdrav na odlasku: \"Auf Wiedersehen\" (uljudno), \"Tschüss\" (prijateljski, vrlo često), u Austriji među prijateljima \"Baba\", u Švicarskoj \"Uf Wiederluege\"."
+         },
+         "examples": [
+          {
+           "text": "Grüß Gott! Wie geht es Ihnen?",
+           "reading": "",
+           "translation": {
+            "en": "Hello! How are you?",
+            "hr": "Dobar dan! Kako ste?"
+           }
+          },
+          {
+           "text": "Danke, gut. Und Ihnen?",
+           "reading": "",
+           "translation": {
+            "en": "Fine, thanks. And you?",
+            "hr": "Dobro, hvala. A vi?"
+           }
+          },
+          {
+           "text": "Servus, ich bin Luka.",
+           "reading": "",
+           "translation": {
+            "en": "Hi, I'm Luka.",
+            "hr": "Bok, ja sam Luka."
+           }
+          },
+          {
+           "text": "Tschüss, bis morgen!",
+           "reading": "",
+           "translation": {
+            "en": "Bye, see you tomorrow!",
+            "hr": "Bok, vidimo se sutra!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Sie or du? With strangers, staff and older people, use Sie. Among young people, in hostels, in sports clubs du is common, and on mountain trails, in mountain huts and ski areas du is the norm in all three countries. If someone offers du (\"Wir können uns duzen\"), take it. When in doubt, start with Sie.\n\nGermans can seem direct: an honest \"Nein, danke\" is not rude, and \"Wie geht's?\" is a real question, so a short real answer is fine.",
+          "hr": "Sie ili du? S nepoznatima, osobljem i starijima koristite Sie. Među mladima, u hostelima, sportskim klubovima du je uobičajen, a na planinarskim stazama, u planinarskim domovima i na skijalištima du je pravilo u sve tri zemlje. Ako vam netko ponudi du (\"Wir können uns duzen\"), prihvatite. Kad niste sigurni, počnite sa Sie.\n\nNijemci mogu djelovati izravno: iskreno \"Nein, danke\" nije nepristojno, a \"Wie geht's?\" je pravo pitanje, pa je kratak iskren odgovor u redu."
+         },
+         "examples": [
+          {
+           "text": "Wir können uns gern duzen.",
+           "reading": "",
+           "translation": {
+            "en": "We can use du with each other.",
+            "hr": "Možemo prijeći na ti."
+           }
+          },
+          {
+           "text": "Nein, danke, das ist nett.",
+           "reading": "",
+           "translation": {
+            "en": "No, thanks, that's kind.",
+            "hr": "Ne, hvala, to je lijepo od vas."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You walk into a shop in Zurich. A natural greeting is ...",
+          "hr": "Ulazite u trgovinu u Zürichu. Prirodan pozdrav je ..."
+         },
+         "answer": {
+          "hr": "Grüezi!",
+          "en": "Grüezi!"
+         },
+         "wrong": [
+          {
+           "hr": "Moin!",
+           "en": "Moin!"
+          },
+          {
+           "hr": "Tschüss!",
+           "en": "Tschüss!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You meet an older man on a train. Sie or du?",
+          "hr": "Upoznajete starijeg gospodina u vlaku. Sie ili du?"
+         },
+         "answer": {
+          "hr": "Sie",
+          "en": "Sie"
+         },
+         "wrong": [
+          {
+           "hr": "du",
+           "en": "du"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "chat",
+       "title": {
+        "en": "Where you're from, the weather and what you like",
+        "hr": "Odakle ste, vrijeme i što volite"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The classic opening: \"Woher kommen Sie?\" Answer: \"Ich komme aus Kroatien / aus England.\" Where you live: \"Ich wohne in Split.\" And your German: \"Ich spreche ein bisschen Deutsch\" (I speak a little German). People are usually pleased and slow down.\n\nThe weather (das Wetter) is safe ground: \"Schönes Wetter heute!\" \"Es ist kalt / warm.\" \"Es regnet.\" (it's raining).",
+          "hr": "Klasičan početak: \"Woher kommen Sie?\" Odgovor: \"Ich komme aus Kroatien / aus England.\" Gdje živite: \"Ich wohne in Split.\" I vaš njemački: \"Ich spreche ein bisschen Deutsch\" (govorim malo njemački). Ljudima je to obično drago, pa uspore.\n\nVrijeme (das Wetter) je sigurna tema: \"Schönes Wetter heute!\" \"Es ist kalt / warm.\" \"Es regnet.\" (pada kiša)."
+         },
+         "examples": [
+          {
+           "text": "Ich komme aus Kroatien, aus Zagreb.",
+           "reading": "",
+           "translation": {
+            "en": "I'm from Croatia, from Zagreb.",
+            "hr": "Iz Hrvatske sam, iz Zagreba."
+           }
+          },
+          {
+           "text": "Ich spreche nur ein bisschen Deutsch.",
+           "reading": "",
+           "translation": {
+            "en": "I only speak a little German.",
+            "hr": "Govorim samo malo njemački."
+           }
+          },
+          {
+           "text": "Schönes Wetter heute, oder?",
+           "reading": "",
+           "translation": {
+            "en": "Nice weather today, isn't it?",
+            "hr": "Lijepo vrijeme danas, zar ne?"
+           }
+          },
+          {
+           "text": "Heute regnet es leider.",
+           "reading": "",
+           "translation": {
+            "en": "Unfortunately it's raining today.",
+            "hr": "Danas nažalost pada kiša."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To say what you like doing, put gern after the verb: \"Ich wandere gern\" (I like hiking). Not so much: \"nicht so gern\". Compliments: \"Die Stadt gefällt mir sehr\" (I really like the town), \"Das ist toll!\", \"Es ist sehr schön hier.\"\n\nPolite topics are the town, travel, food, nature and hobbies. Salary and money questions are private.",
+          "hr": "Što volite raditi kažete s gern iza glagola: \"Ich wandere gern\" (volim planinariti). Ne baš: \"nicht so gern\". Komplimenti: \"Die Stadt gefällt mir sehr\" (grad mi se jako sviđa), \"Das ist toll!\", \"Es ist sehr schön hier.\"\n\nPristojne teme su grad, putovanja, hrana, priroda i hobiji. Plaća i novac privatne su stvari."
+         },
+         "examples": [
+          {
+           "text": "Ich wandere gern in den Bergen.",
+           "reading": "",
+           "translation": {
+            "en": "I like hiking in the mountains.",
+            "hr": "Volim planinariti."
+           }
+          },
+          {
+           "text": "Ich esse gern Käsespätzle.",
+           "reading": "",
+           "translation": {
+            "en": "I like eating cheese spätzle.",
+            "hr": "Volim jesti Käsespätzle."
+           }
+          },
+          {
+           "text": "Die Stadt gefällt mir sehr.",
+           "reading": "",
+           "translation": {
+            "en": "I really like the town.",
+            "hr": "Grad mi se jako sviđa."
+           }
+          },
+          {
+           "text": "Schön, Sie kennenzulernen!",
+           "reading": "",
+           "translation": {
+            "en": "Nice to meet you!",
+            "hr": "Drago mi je!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where does gern go? Ich ... (schwimmen) ...",
+          "hr": "Gdje ide gern? Ich ... (schwimmen) ..."
+         },
+         "answer": {
+          "hr": "Ich schwimme gern.",
+          "en": "Ich schwimme gern."
+         },
+         "wrong": [
+          {
+           "hr": "Ich gern schwimme.",
+           "en": "Ich gern schwimme."
+          },
+          {
+           "hr": "Gern ich schwimme.",
+           "en": "Gern ich schwimme."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "\"Es regnet\" means ...",
+          "hr": "\"Es regnet\" znači ..."
+         },
+         "answer": {
+          "en": "It's raining",
+          "hr": "Pada kiša"
+         },
+         "wrong": [
+          {
+           "en": "It's cold",
+           "hr": "Hladno je"
+          },
+          {
+           "en": "It's sunny",
+           "hr": "Sunčano je"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Ich",
+        "komme",
+        "aus",
+        "Kroatien."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm from Croatia.",
+        "hr": "Iz Hrvatske sam."
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "spreche",
+        "ein",
+        "bisschen",
+        "Deutsch."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I speak a little German.",
+        "hr": "Govorim malo njemački."
+       }
+      },
+      {
+       "tiles": [
+        "Schönes",
+        "Wetter",
+        "heute,",
+        "oder?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Nice weather today, isn't it?",
+        "hr": "Lijepo vrijeme danas, zar ne?"
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "wandere",
+        "gern",
+        "in",
+        "den",
+        "Bergen."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I like hiking in the mountains.",
+        "hr": "Volim planinariti."
+       }
+      },
+      {
+       "tiles": [
+        "Die",
+        "Stadt",
+        "gefällt",
+        "mir",
+        "sehr."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I really like the town.",
+        "hr": "Grad mi se jako sviđa."
+       }
+      }
+     ],
+     "words": [
+      "guten Tag",
+      "grüß Gott",
+      "grüezi",
+      "servus",
+      "tschüss",
+      "auf Wiedersehen",
+      "Wetter",
+      "wandern",
+      "regnen",
+      "kalt",
+      "warm",
+      "schön",
+      "Berg",
+      "wohnen",
+      "deutsch",
+      "bisschen",
+      "gefallen",
+      "kennenlernen",
+      "toll"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr-help",
+   "level": null,
+   "title": {
+    "en": "When things go wrong",
+    "hr": "Kad nešto pođe po zlu"
+   },
+   "units": [
+    {
+     "id": "tr-health",
+     "title": {
+      "en": "The pharmacy and the doctor",
+      "hr": "Ljekarna i liječnik"
+     },
+     "grammar": [
+      "de-grammar-hr:a1-dative-pronouns"
+     ],
+     "text": {
+      "title": "In der Apotheke",
+      "body": "Apothekerin: Guten Tag, wie kann ich Ihnen helfen?\nJosip: Guten Tag. Mir geht es nicht so gut. Mir tut der Hals weh, und ich habe Husten.\nApothekerin: Seit wann haben Sie die Beschwerden?\nJosip: Seit zwei Tagen. Heute Morgen hatte ich auch ein bisschen Fieber.\nApothekerin: Wie hoch war das Fieber?\nJosip: 38 Grad, glaube ich.\nApothekerin: Das klingt nach einer Erkältung. Haben Sie Allergien? Nehmen Sie andere Medikamente?\nJosip: Nein, keine.\nApothekerin: Dann empfehle ich Ihnen diese Lutschtabletten für den Hals und einen Hustensaft. Nehmen Sie den Saft dreimal am Tag nach dem Essen.\nJosip: Und gegen das Fieber?\nApothekerin: Hier sind Tabletten gegen Fieber und Schmerzen. Höchstens drei Tabletten am Tag. Trinken Sie viel Tee und ruhen Sie sich aus.\nJosip: Und wenn es nicht besser wird?\nApothekerin: Dann gehen Sie bitte zum Arzt. Eine Praxis ist gleich hier gegenüber.\nJosip: Vielen Dank. Was macht das?\nApothekerin: Zusammen 17,40 Euro. Gute Besserung!",
+      "translation": {
+       "en": "Pharmacist: Hello, how can I help you?\nJosip: Hello. I'm not feeling so well. My throat hurts and I have a cough.\nPharmacist: How long have you had these symptoms?\nJosip: For two days. This morning I also had a bit of a fever.\nPharmacist: How high was the fever?\nJosip: 38 degrees, I think.\nPharmacist: That sounds like a cold. Do you have any allergies? Do you take other medicines?\nJosip: No, none.\nPharmacist: Then I'd recommend these lozenges for your throat and a cough syrup. Take the syrup three times a day after meals.\nJosip: And for the fever?\nPharmacist: Here are tablets for fever and pain. No more than three tablets a day. Drink lots of tea and get some rest.\nJosip: And if it doesn't get better?\nPharmacist: Then please go to the doctor. There's a practice right opposite.\nJosip: Thank you very much. How much is that?\nPharmacist: 17.40 euros altogether. Get well soon!",
+       "hr": "Ljekarnica: Dobar dan, kako vam mogu pomoći?\nJosip: Dobar dan. Nije mi baš dobro. Boli me grlo i kašljem.\nLjekarnica: Otkada imate tegobe?\nJosip: Već dva dana. Jutros sam imao i malo temperature.\nLjekarnica: Kolika je bila temperatura?\nJosip: 38, mislim.\nLjekarnica: To zvuči kao prehlada. Imate li alergija? Uzimate li druge lijekove?\nJosip: Ne, nikakve.\nLjekarnica: Onda vam preporučujem ove pastile za grlo i sirup za kašalj. Sirup uzimajte tri puta dnevno nakon jela.\nJosip: A za temperaturu?\nLjekarnica: Evo tableta protiv temperature i bolova. Najviše tri tablete dnevno. Pijte puno čaja i odmarajte se.\nJosip: A ako ne bude bolje?\nLjekarnica: Onda, molim vas, idite liječniku. Ordinacija je odmah ovdje preko puta.\nJosip: Hvala lijepa. Koliko sam dužan?\nLjekarnica: Ukupno 17,40 eura. Brzo ozdravite!"
+      }
+     },
+     "notes": [
+      {
+       "id": "symptoms",
+       "title": {
+        "en": "Saying what hurts",
+        "hr": "Kako reći što vas boli"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The most useful pattern: \"Mir tut ... weh\" (my ... hurts), with mir in the dative: \"Mir tut der Kopf weh\", \"Mir tut der Bauch weh\", \"Mir tut der Hals weh\" (sore throat). For a general feeling: \"Mir ist schlecht\" (I feel sick), \"Mir ist kalt\". The pharmacist will ask: \"Wie kann ich Ihnen helfen?\"; a doctor: \"Was fehlt Ihnen?\" (what's wrong?).\n\nWith haben: \"Ich habe Kopfschmerzen / Fieber / Husten / eine Erkältung\" (a headache, a fever, a cough, a cold). Kopfschmerzen is plural, die Kopfschmerzen; one pain is der Schmerz.",
+          "hr": "Najkorisniji obrazac: \"Mir tut ... weh\" (boli me ...), s mir u dativu: \"Mir tut der Kopf weh\", \"Mir tut der Bauch weh\", \"Mir tut der Hals weh\" (boli me grlo). Za opće stanje: \"Mir ist schlecht\" (muka mi je), \"Mir ist kalt\" (hladno mi je). Ljekarnik će pitati: \"Wie kann ich Ihnen helfen?\", a liječnik: \"Was fehlt Ihnen?\" (što vam je?).\n\nS haben: \"Ich habe Kopfschmerzen / Fieber / Husten / eine Erkältung\" (glavobolju, temperaturu, kašalj, prehladu). Kopfschmerzen je množina, die Kopfschmerzen; jedna bol je der Schmerz."
+         },
+         "examples": [
+          {
+           "text": "Mir tut der Kopf weh.",
+           "reading": "",
+           "translation": {
+            "en": "My head hurts.",
+            "hr": "Boli me glava."
+           }
+          },
+          {
+           "text": "Mir ist schlecht.",
+           "reading": "",
+           "translation": {
+            "en": "I feel sick.",
+            "hr": "Muka mi je."
+           }
+          },
+          {
+           "text": "Ich habe Fieber und Husten.",
+           "reading": "",
+           "translation": {
+            "en": "I have a fever and a cough.",
+            "hr": "Imam temperaturu i kašalj."
+           }
+          },
+          {
+           "text": "Was fehlt Ihnen?",
+           "reading": "",
+           "translation": {
+            "en": "What's wrong?",
+            "hr": "Što vam je?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "For small problems go to the pharmacy, die Apotheke, with a big red A outside. Pharmacists give good advice. Medicine (das Medikament, often as tablets: die Tablette), even simple painkillers (das Schmerzmittel), is mostly sold only in pharmacies, not in supermarkets. In Germany and Austria a drugstore (die Drogerie) sells plasters (das Pflaster) and cosmetics but no medicine; in Switzerland a Drogerie also sells simple medicines. Some medicines need a prescription (das Rezept).\n\nAt night and on Sunday one pharmacy in the area is on duty (die Notdienst-Apotheke); every pharmacy door shows which.",
+          "hr": "Za manje tegobe idite u ljekarnu, die Apotheke, s velikim crvenim slovom A ispred. Ljekarnici dobro savjetuju. Lijekovi (das Medikament, često u tabletama: die Tablette), čak i obične tablete protiv bolova (das Schmerzmittel), uglavnom se prodaju samo u ljekarnama, a ne u supermarketima. U Njemačkoj i Austriji drogerija (die Drogerie) prodaje flastere (das Pflaster) i kozmetiku, ali ne lijekove; u Švicarskoj drogerija prodaje i jednostavne lijekove. Za neke lijekove treba recept (das Rezept).\n\nNoću i nedjeljom dežura jedna ljekarna u okolici (die Notdienst-Apotheke); na vratima svake ljekarne piše koja."
+         },
+         "examples": [
+          {
+           "text": "Haben Sie etwas gegen Kopfschmerzen?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have something for a headache?",
+            "hr": "Imate li nešto protiv glavobolje?"
+           }
+          },
+          {
+           "text": "Wie oft muss ich die Tabletten nehmen?",
+           "reading": "",
+           "translation": {
+            "en": "How often do I have to take the tablets?",
+            "hr": "Koliko često moram uzimati tablete?"
+           }
+          },
+          {
+           "text": "Dreimal am Tag nach dem Essen.",
+           "reading": "",
+           "translation": {
+            "en": "Three times a day after meals.",
+            "hr": "Tri puta dnevno nakon jela."
+           }
+          },
+          {
+           "text": "Brauche ich dafür ein Rezept?",
+           "reading": "",
+           "translation": {
+            "en": "Do I need a prescription for that?",
+            "hr": "Treba li mi za to recept?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Your stomach hurts. You say ...",
+          "hr": "Boli vas trbuh. Kažete ..."
+         },
+         "answer": {
+          "hr": "Mir tut der Bauch weh.",
+          "en": "Mir tut der Bauch weh."
+         },
+         "wrong": [
+          {
+           "hr": "Ich tut der Bauch weh.",
+           "en": "Ich tut der Bauch weh."
+          },
+          {
+           "hr": "Mich tut der Bauch weh.",
+           "en": "Mich tut der Bauch weh."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do you buy painkillers in Germany?",
+          "hr": "Gdje u Njemačkoj kupujete lijekove protiv bolova?"
+         },
+         "answer": {
+          "en": "At the pharmacy (Apotheke)",
+          "hr": "U ljekarni (Apotheke)"
+         },
+         "wrong": [
+          {
+           "en": "At the supermarket",
+           "hr": "U supermarketu"
+          },
+          {
+           "en": "At the drugstore (Drogerie)",
+           "hr": "U drogeriji (Drogerie)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "doctor",
+       "title": {
+        "en": "The doctor and insurance",
+        "hr": "Liječnik i osiguranje"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A doctor is der Arzt (a woman: die Ärztin). Most work in a practice (die Praxis) with consulting hours (die Sprechstunde); call for an appointment (der Termin): \"Ich brauche einen Termin, es ist dringend.\" Many doctors also take patients without an appointment in the morning.\n\nBring your insurance card (die Versicherung, die Krankenversicherung; in Austria the card is called die e-card). With the European Health Insurance Card (EHIC, the blue card) EU citizens get the necessary care in Germany and Austria; Switzerland accepts it too, but is expensive, so travel insurance helps.",
+          "hr": "Liječnik je der Arzt (liječnica: die Ärztin). Većina radi u ordinaciji (die Praxis) s radnim vremenom za pacijente (die Sprechstunde); nazovite za termin (der Termin): \"Ich brauche einen Termin, es ist dringend.\" Mnogi liječnici ujutro primaju i bez naručivanja.\n\nPonesite karticu osiguranja (die Versicherung, die Krankenversicherung; u Austriji se kartica zove die e-card). S europskom karticom zdravstvenog osiguranja (EKZO, plava kartica) građani EU-a u Njemačkoj i Austriji dobivaju potrebnu skrb; Švicarska je također prihvaća, ali je skupa, pa putno osiguranje dobro dođe."
+         },
+         "examples": [
+          {
+           "text": "Ich brauche einen Termin, es ist dringend.",
+           "reading": "",
+           "translation": {
+            "en": "I need an appointment, it's urgent.",
+            "hr": "Trebam termin, hitno je."
+           }
+          },
+          {
+           "text": "Haben Sie Ihre Versichertenkarte dabei?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have your insurance card with you?",
+            "hr": "Imate li karticu osiguranja kod sebe?"
+           }
+          },
+          {
+           "text": "Seit wann haben Sie die Schmerzen?",
+           "reading": "",
+           "translation": {
+            "en": "Since when have you had the pain?",
+            "hr": "Otkada vas boli?"
+           }
+          },
+          {
+           "text": "Seit gestern.",
+           "reading": "",
+           "translation": {
+            "en": "Since yesterday.",
+            "hr": "Od jučer."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "For a real emergency go to the emergency department of a hospital (das Krankenhaus), die Notaufnahme, or call 112 for an ambulance (der Krankenwagen); in Austria and Switzerland the ambulance number is also 144. Outside opening hours in Germany, 116 117 is the on-call doctor service for urgent but not life-threatening cases; in Austria, 1450 gives medical advice by phone and tells you where to go.\n\nWhen someone sneezes, people say \"Gesundheit!\" (bless you), and to someone ill \"Gute Besserung!\" (get well soon).",
+          "hr": "U pravom hitnom slučaju idite na hitni prijam bolnice (das Krankenhaus), die Notaufnahme, ili nazovite 112 za hitnu pomoć (der Krankenwagen); u Austriji i Švicarskoj broj hitne pomoći je i 144. U Njemačkoj je izvan radnog vremena ordinacija 116 117 broj dežurne liječničke službe za hitne slučajeve koji ne ugrožavaju život; u Austriji na 1450 dobivate liječnički savjet telefonom i uputu kamo otići.\n\nKad netko kihne, kaže se \"Gesundheit!\" (nazdravlje), a bolesnoj osobi \"Gute Besserung!\" (brzo ozdravi)."
+         },
+         "examples": [
+          {
+           "text": "Wo ist das nächste Krankenhaus?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the nearest hospital?",
+            "hr": "Gdje je najbliža bolnica?"
+           }
+          },
+          {
+           "text": "Wo ist die Notaufnahme?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the emergency department?",
+            "hr": "Gdje je hitni prijam?"
+           }
+          },
+          {
+           "text": "Gute Besserung!",
+           "reading": "",
+           "translation": {
+            "en": "Get well soon!",
+            "hr": "Brzo ozdravi!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Someone sneezes. You say ...",
+          "hr": "Netko kihne. Kažete ..."
+         },
+         "answer": {
+          "hr": "Gesundheit!",
+          "en": "Gesundheit!"
+         },
+         "wrong": [
+          {
+           "hr": "Gute Besserung!",
+           "en": "Gute Besserung!"
+          },
+          {
+           "hr": "Guten Appetit!",
+           "en": "Guten Appetit!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a Termin at the doctor's?",
+          "hr": "Što je Termin kod liječnika?"
+         },
+         "answer": {
+          "en": "an appointment",
+          "hr": "termin, dogovoreni pregled"
+         },
+         "wrong": [
+          {
+           "en": "a prescription",
+           "hr": "recept"
+          },
+          {
+           "en": "a pharmacy",
+           "hr": "ljekarna"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Mir",
+        "tut",
+        "der",
+        "Kopf",
+        "weh."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My head hurts.",
+        "hr": "Boli me glava."
+       }
+      },
+      {
+       "tiles": [
+        "Haben",
+        "Sie",
+        "etwas",
+        "gegen",
+        "Halsschmerzen?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Do you have something for a sore throat?",
+        "hr": "Imate li nešto protiv grlobolje?"
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "habe",
+        "seit",
+        "gestern",
+        "Fieber."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've had a fever since yesterday.",
+        "hr": "Od jučer imam temperaturu."
+       }
+      },
+      {
+       "tiles": [
+        "Wie",
+        "oft",
+        "muss",
+        "ich",
+        "die",
+        "Tabletten",
+        "nehmen?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How often do I have to take the tablets?",
+        "hr": "Koliko često moram uzimati tablete?"
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "brauche",
+        "einen",
+        "Termin",
+        "beim",
+        "Arzt."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I need a doctor's appointment.",
+        "hr": "Trebam termin kod liječnika."
+       }
+      }
+     ],
+     "words": [
+      "Apotheke",
+      "Arzt",
+      "Ärztin",
+      "Praxis",
+      "Kopfschmerzen",
+      "Fieber",
+      "Husten",
+      "Erkältung",
+      "Schmerz",
+      "Schmerzmittel",
+      "Tablette",
+      "Medikament",
+      "Rezept",
+      "Versicherung",
+      "wehtun",
+      "Bauch",
+      "Hals",
+      "Termin",
+      "Krankenhaus",
+      "Notaufnahme",
+      "Pflaster",
+      "Gesundheit"
+     ]
+    },
+    {
+     "id": "tr-lost",
+     "title": {
+      "en": "Lost things and emergencies",
+      "hr": "Izgubljene stvari i hitni slučajevi"
+     },
+     "grammar": [
+      "de-grammar-hr:a1-perfekt-haben"
+     ],
+     "text": {
+      "title": "Auf der Polizeiwache",
+      "body": "Polizist: Guten Abend. Was kann ich für Sie tun?\nFrau Babić: Guten Abend. Man hat mir meine Tasche gestohlen.\nPolizist: Das tut mir leid. Wann und wo ist das passiert?\nFrau Babić: Heute Nachmittag, ungefähr um vier Uhr, in der U-Bahn. Die U-Bahn war sehr voll.\nPolizist: Was war in der Tasche?\nFrau Babić: Mein Geldbeutel mit 80 Euro, meine Bankkarte und mein Reisepass. Mein Handy habe ich zum Glück noch.\nPolizist: Haben Sie die Bankkarte schon gesperrt?\nFrau Babić: Ja, ich habe sofort bei meiner Bank angerufen.\nPolizist: Gut. Wie sieht die Tasche aus?\nFrau Babić: Sie ist klein und braun, aus Leder.\nPolizist: Ich schreibe jetzt die Anzeige. Ihren Namen und Ihre Adresse im Hotel, bitte.\nFrau Babić: Ivana Babić, Hotel am Park, Zimmer 208. Und was mache ich ohne Reisepass?\nPolizist: Gehen Sie morgen mit der Anzeige zum kroatischen Konsulat. Dort bekommen Sie ein Reisedokument. Und fragen Sie auch im Fundbüro. Manchmal findet jemand die Tasche.\nFrau Babić: Vielen Dank für Ihre Hilfe.",
+      "translation": {
+       "en": "Police officer: Good evening. What can I do for you?\nMrs Babić: Good evening. Someone has stolen my bag.\nOfficer: I'm sorry. When and where did it happen?\nMrs Babić: This afternoon, at about four o'clock, on the underground. It was very full.\nOfficer: What was in the bag?\nMrs Babić: My wallet with 80 euros, my bank card and my passport. Luckily I still have my phone.\nOfficer: Have you already blocked the bank card?\nMrs Babić: Yes, I called my bank straight away.\nOfficer: Good. What does the bag look like?\nMrs Babić: It's small and brown, leather.\nOfficer: I'll write the report now. Your name and your address at the hotel, please.\nMrs Babić: Ivana Babić, Hotel am Park, room 208. And what do I do without a passport?\nOfficer: Go to the Croatian consulate tomorrow with the report. You'll get a travel document there. And ask at the lost property office too. Sometimes someone finds the bag.\nMrs Babić: Thank you very much for your help.",
+       "hr": "Policajac: Dobra večer. Kako vam mogu pomoći?\nGospođa Babić: Dobra večer. Ukrali su mi torbu.\nPolicajac: Žao mi je. Kada i gdje se to dogodilo?\nGospođa Babić: Danas poslijepodne, oko četiri sata, u podzemnoj. Bila je jako puna.\nPolicajac: Što je bilo u torbi?\nGospođa Babić: Novčanik s 80 eura, bankovna kartica i putovnica. Mobitel srećom još imam.\nPolicajac: Jeste li već blokirali karticu?\nGospođa Babić: Jesam, odmah sam nazvala banku.\nPolicajac: Dobro. Kako izgleda torba?\nGospođa Babić: Mala je i smeđa, kožna.\nPolicajac: Sada ću napisati prijavu. Vaše ime i adresu hotela, molim.\nGospođa Babić: Ivana Babić, Hotel am Park, soba 208. A što ću bez putovnice?\nPolicajac: Sutra s prijavom otiđite u hrvatski konzulat. Ondje ćete dobiti putni list. I pitajte u uredu za izgubljene stvari. Ponekad netko nađe torbu.\nGospođa Babić: Hvala vam lijepa na pomoći."
+      }
+     },
+     "notes": [
+      {
+       "id": "emergency",
+       "title": {
+        "en": "Emergency numbers and calling for help",
+        "hr": "Brojevi za hitne slučajeve i poziv u pomoć"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "112 is the emergency number (der Notruf) everywhere in Europe: ambulance (der Krankenwagen) and fire brigade (die Feuerwehr). The police (die Polizei) have their own number: 110 in Germany, 133 in Austria, 117 in Switzerland, but 112 also gets you help in all three. In Austria and Switzerland the ambulance also has its own number, 144. Calls are free, also from a phone without credit.\n\nOn the phone say: what happened, where you are, and your name. Short sentences are enough.",
+          "hr": "112 je broj za hitne slučajeve (der Notruf) svugdje u Europi: hitna pomoć (der Krankenwagen) i vatrogasci (die Feuerwehr). Policija (die Polizei) ima svoj broj: 110 u Njemačkoj, 133 u Austriji, 117 u Švicarskoj, ali i na 112 dobit ćete pomoć u sve tri zemlje. U Austriji i Švicarskoj hitna pomoć ima i svoj broj, 144. Pozivi su besplatni, i s mobitela bez kredita.\n\nNa telefonu recite: što se dogodilo, gdje ste i kako se zovete. Dovoljne su kratke rečenice."
+         },
+         "examples": [
+          {
+           "text": "Hilfe!",
+           "reading": "",
+           "translation": {
+            "en": "Help!",
+            "hr": "Upomoć!"
+           }
+          },
+          {
+           "text": "Das ist ein Notfall!",
+           "reading": "",
+           "translation": {
+            "en": "This is an emergency!",
+            "hr": "Ovo je hitan slučaj!"
+           }
+          },
+          {
+           "text": "Es gab einen Unfall.",
+           "reading": "",
+           "translation": {
+            "en": "There's been an accident.",
+            "hr": "Dogodila se nesreća."
+           }
+          },
+          {
+           "text": "Bitte rufen Sie einen Krankenwagen!",
+           "reading": "",
+           "translation": {
+            "en": "Please call an ambulance!",
+            "hr": "Molim vas, zovite hitnu pomoć!"
+           }
+          },
+          {
+           "text": "Ich bin in der Bahnhofstraße 5.",
+           "reading": "",
+           "translation": {
+            "en": "I'm at Bahnhofstraße 5.",
+            "hr": "Nalazim se u Bahnhofstraße 5."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To tell what happened, use the perfect: haben + participle at the end. \"Ich habe meinen Pass verloren\" (I've lost my passport). \"Ich habe mein Handy im Zug vergessen\" (I left my phone on the train). For theft, the participle of stehlen is gestohlen: \"Man hat mir die Tasche gestohlen\" (someone has stolen my bag).\n\nNote the accusative: der Pass → meinen Pass, but die Tasche → meine Tasche, das Handy → mein Handy. A wallet is der Geldbeutel, die Geldbörse or das Portemonnaie, depending on the region.",
+          "hr": "Da biste ispričali što se dogodilo, koristite perfekt: haben + particip na kraju. \"Ich habe meinen Pass verloren\" (izgubio sam putovnicu). \"Ich habe mein Handy im Zug vergessen\" (zaboravila sam mobitel u vlaku). Za krađu je particip glagola stehlen gestohlen: \"Man hat mir die Tasche gestohlen\" (ukrali su mi torbu).\n\nPazite na akuzativ: der Pass → meinen Pass, ali die Tasche → meine Tasche, das Handy → mein Handy. Novčanik je, ovisno o kraju, der Geldbeutel, die Geldbörse ili das Portemonnaie."
+         },
+         "examples": [
+          {
+           "text": "Ich habe meinen Reisepass verloren.",
+           "reading": "",
+           "translation": {
+            "en": "I've lost my passport.",
+            "hr": "Izgubio sam putovnicu."
+           }
+          },
+          {
+           "text": "Ich habe mein Handy im Zug vergessen.",
+           "reading": "",
+           "translation": {
+            "en": "I left my phone on the train.",
+            "hr": "Zaboravila sam mobitel u vlaku."
+           }
+          },
+          {
+           "text": "Man hat mir den Geldbeutel gestohlen.",
+           "reading": "",
+           "translation": {
+            "en": "Someone has stolen my wallet.",
+            "hr": "Ukrali su mi novčanik."
+           }
+          },
+          {
+           "text": "Ich habe ihn nicht gefunden.",
+           "reading": "",
+           "translation": {
+            "en": "I haven't found it.",
+            "hr": "Nisam ga našla."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which number works for an emergency in all three countries?",
+          "hr": "Koji broj za hitne slučajeve vrijedi u sve tri zemlje?"
+         },
+         "answer": {
+          "hr": "112",
+          "en": "112"
+         },
+         "wrong": [
+          {
+           "hr": "110",
+           "en": "110"
+          },
+          {
+           "hr": "116 117",
+           "en": "116 117"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "I have lost my bag (die Tasche). Choose the right sentence.",
+          "hr": "Izgubila sam torbu (die Tasche). Odaberite ispravnu rečenicu."
+         },
+         "answer": {
+          "hr": "Ich habe meine Tasche verloren.",
+          "en": "Ich habe meine Tasche verloren."
+         },
+         "wrong": [
+          {
+           "hr": "Ich habe verloren meine Tasche.",
+           "en": "Ich habe verloren meine Tasche."
+          },
+          {
+           "hr": "Ich bin meine Tasche verloren.",
+           "en": "Ich bin meine Tasche verloren."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "lostfound",
+       "title": {
+        "en": "The lost property office and the police",
+        "hr": "Ured za izgubljene stvari i policija"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Lost something in a town, a train or a bus? Ask at das Fundbüro (lost property office); Deutsche Bahn and city transport have their own, also online. Describe the thing: colour, size, what was inside: \"Sie ist schwarz und klein. Mein Ausweis ist drin.\"\n\nFor a theft go to the police station (die Polizeiwache) and make a report (die Anzeige). You need it for your insurance.",
+          "hr": "Izgubili ste nešto u gradu, vlaku ili autobusu? Pitajte u uredu za izgubljene stvari, das Fundbüro; Deutsche Bahn i gradski prijevoz imaju vlastiti, i na internetu. Opišite stvar: boju, veličinu, što je bilo unutra: \"Sie ist schwarz und klein. Mein Ausweis ist drin.\"\n\nZbog krađe idite u policijsku postaju (die Polizeiwache) i prijavite je (die Anzeige). Prijava vam treba za osiguranje."
+         },
+         "examples": [
+          {
+           "text": "Wo ist das Fundbüro?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the lost property office?",
+            "hr": "Gdje je ured za izgubljene stvari?"
+           }
+          },
+          {
+           "text": "Hat jemand eine schwarze Tasche gefunden?",
+           "reading": "",
+           "translation": {
+            "en": "Has anyone found a black bag?",
+            "hr": "Je li netko našao crnu torbu?"
+           }
+          },
+          {
+           "text": "Ich möchte einen Diebstahl anzeigen.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to report a theft.",
+            "hr": "Želim prijaviti krađu."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Lost your passport abroad? First go to the police for a report, then to your country's embassy (die Botschaft) or consulate (das Konsulat). They can give you a temporary travel document. A copy or photo of your passport on your phone makes everything easier.\n\nLost your bank card? Block it at once through your own bank's emergency number (save it before the trip). The German blocking number 116 116 works for German cards.",
+          "hr": "Izgubili ste putovnicu u inozemstvu? Prvo idite na policiju po potvrdu o prijavi, zatim u veleposlanstvo (die Botschaft) ili konzulat (das Konsulat) svoje zemlje. Mogu vam izdati putni list (privremenu putnu ispravu). Kopija ili fotografija putovnice u mobitelu sve olakšava.\n\nIzgubili ste bankovnu karticu? Odmah je blokirajte preko broja za hitne slučajeve svoje banke (spremite ga prije puta). Njemački broj za blokadu 116 116 vrijedi za njemačke kartice."
+         },
+         "examples": [
+          {
+           "text": "Wo ist die kroatische Botschaft?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the Croatian embassy?",
+            "hr": "Gdje je hrvatsko veleposlanstvo?"
+           }
+          },
+          {
+           "text": "Ich muss meine Karte sperren.",
+           "reading": "",
+           "translation": {
+            "en": "I have to block my card.",
+            "hr": "Moram blokirati karticu."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where do you ask for an umbrella you left on the tram?",
+          "hr": "Gdje pitate za kišobran koji ste zaboravili u tramvaju?"
+         },
+         "answer": {
+          "hr": "im Fundbüro",
+          "en": "im Fundbüro"
+         },
+         "wrong": [
+          {
+           "hr": "in der Botschaft",
+           "en": "in der Botschaft"
+          },
+          {
+           "hr": "in der Notaufnahme",
+           "en": "in der Notaufnahme"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Your passport is lost. What do you need from the police first?",
+          "hr": "Izgubili ste putovnicu. Što vam najprije treba od policije?"
+         },
+         "answer": {
+          "en": "A report (Anzeige)",
+          "hr": "Prijava (Anzeige)"
+         },
+         "wrong": [
+          {
+           "en": "A new passport",
+           "hr": "Nova putovnica"
+          },
+          {
+           "en": "A ticket",
+           "hr": "Karta"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Ich",
+        "habe",
+        "meinen",
+        "Reisepass",
+        "verloren."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've lost my passport.",
+        "hr": "Izgubio sam putovnicu."
+       }
+      },
+      {
+       "tiles": [
+        "Bitte",
+        "rufen",
+        "Sie",
+        "einen",
+        "Krankenwagen!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please call an ambulance!",
+        "hr": "Molim vas, zovite hitnu pomoć!"
+       }
+      },
+      {
+       "tiles": [
+        "Man",
+        "hat",
+        "mir",
+        "die",
+        "Tasche",
+        "gestohlen."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Someone has stolen my bag.",
+        "hr": "Ukrali su mi torbu."
+       }
+      },
+      {
+       "tiles": [
+        "Wo",
+        "ist",
+        "die",
+        "nächste",
+        "Polizeiwache?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Where is the nearest police station?",
+        "hr": "Gdje je najbliža policijska postaja?"
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "habe",
+        "mein",
+        "Handy",
+        "im",
+        "Zug",
+        "vergessen."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I left my phone on the train.",
+        "hr": "Zaboravila sam mobitel u vlaku."
+       }
+      }
+     ],
+     "words": [
+      "Polizei",
+      "Notruf",
+      "Notfall",
+      "Hilfe",
+      "verlieren",
+      "stehlen",
+      "Diebstahl",
+      "Fundbüro",
+      "Handy",
+      "Geldbeutel",
+      "Tasche",
+      "Botschaft",
+      "Konsulat",
+      "Anzeige",
+      "Unfall",
+      "Krankenwagen",
+      "Feuerwehr",
+      "Polizeiwache",
+      "finden"
+     ]
+    },
+    {
+     "id": "tr-phone",
+     "title": {
+      "en": "Phone and internet",
+      "hr": "Mobitel i internet"
+     },
+     "grammar": [
+      "de-grammar-hr:a1-es-gibt"
+     ],
+     "text": {
+      "title": "Ein Anruf beim Taxi",
+      "body": "Zentrale: Taxi-Zentrale, guten Abend.\nLuka: Guten Abend, hier ist Luka Perić. Ich brauche morgen früh ein Taxi zum Flughafen.\nZentrale: Um wie viel Uhr?\nLuka: Um halb sechs, bitte. Mein Flug geht um acht.\nZentrale: Und wo sollen wir Sie abholen?\nLuka: Am Hotel Sonne, in der Marktstraße 12.\nZentrale: Auf welchen Namen?\nLuka: Perić. P, E, R, I, C.\nZentrale: Wie bitte? Die Verbindung ist sehr schlecht.\nLuka: Entschuldigung, hier im Zimmer gibt es kaum Empfang. Perić, P wie Paula.\nZentrale: Ah, jetzt verstehe ich. Haben Sie viel Gepäck?\nLuka: Zwei Koffer.\nZentrale: Kein Problem. Wie ist Ihre Handynummer?\nLuka: Ich habe eine kroatische Nummer: plus 385 91 234 5678.\nZentrale: Gut. Wir schicken Ihnen eine Nachricht, wenn das Taxi da ist. Bezahlen Sie bar oder mit Karte?\nLuka: Mit Karte, wenn das geht.\nZentrale: Ja, das geht. Also morgen um 5.30 Uhr am Hotel Sonne. Gute Nacht!\nLuka: Danke, gute Nacht!",
+      "translation": {
+       "en": "Dispatcher: Taxi office, good evening.\nLuka: Good evening, this is Luka Perić. I need a taxi to the airport early tomorrow.\nDispatcher: At what time?\nLuka: At half past five, please. My flight is at eight.\nDispatcher: And where should we pick you up?\nLuka: At Hotel Sonne, Marktstraße 12.\nDispatcher: In what name?\nLuka: Perić. P, E, R, I, C.\nDispatcher: Sorry? The line is very bad.\nLuka: Sorry, there's hardly any signal here in the room. Perić, P as in Paula.\nDispatcher: Ah, now I understand. Do you have a lot of luggage?\nLuka: Two suitcases.\nDispatcher: No problem. What's your mobile number?\nLuka: I have a Croatian number: plus 385 91 234 5678.\nDispatcher: Good. We'll send you a message when the taxi is there. Are you paying cash or by card?\nLuka: By card, if possible.\nDispatcher: Yes, that's possible. So tomorrow at 5:30 at Hotel Sonne. Good night!\nLuka: Thanks, good night!",
+       "hr": "Dispečerka: Taksi služba, dobra večer.\nLuka: Dobra večer, ovdje Luka Perić. Sutra rano ujutro trebam taksi do zračne luke.\nDispečerka: U koliko sati?\nLuka: U pola šest, molim. Let mi je u osam.\nDispečerka: A gdje da dođemo po vas?\nLuka: Ispred hotela Sonne, u Marktstraße 12.\nDispečerka: Na koje ime?\nLuka: Perić. P, E, R, I, C.\nDispečerka: Molim? Veza je jako loša.\nLuka: Oprostite, ovdje u sobi gotovo da nema signala. Perić, P kao Paula.\nDispečerka: A, sad razumijem. Imate li puno prtljage?\nLuka: Dva kovčega.\nDispečerka: Nema problema. Koji je vaš broj mobitela?\nLuka: Imam hrvatski broj: plus 385 91 234 5678.\nDispečerka: Dobro. Poslat ćemo vam poruku kad taksi stigne. Plaćate gotovinom ili karticom?\nLuka: Karticom, ako može.\nDispečerka: Može. Dakle, sutra u 5.30 ispred hotela Sonne. Laku noć!\nLuka: Hvala, laku noć!"
+      }
+     },
+     "notes": [
+      {
+       "id": "online",
+       "title": {
+        "en": "Wi-Fi, SIM cards and charging",
+        "hr": "Wi-Fi, SIM-kartice i punjenje"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Wi-Fi is das WLAN in German (say \"vay-lahn\"); in Austria and Switzerland people also say WiFi. Ask with es gibt + accusative: \"Gibt es hier WLAN?\" and for the password: \"Wie ist das Passwort?\" Free Wi-Fi is common in hotels and cafés, on ICE trains and many stations.\n\nWithin the EU (Germany and Austria) your EU SIM card works at home prices (roaming). Switzerland is not in the EU: check your tariff or buy a local prepaid SIM card (die SIM-Karte) with credit (das Guthaben). You need your passport or ID card to register it.",
+          "hr": "Wi-Fi je na njemačkom das WLAN (izgovara se \"ve-lan\"); u Austriji i Švicarskoj kaže se i WiFi. Pitajte s es gibt + akuzativ: \"Gibt es hier WLAN?\", a za lozinku: \"Wie ist das Passwort?\" Besplatan Wi-Fi čest je u hotelima i kafićima, u vlakovima ICE i na mnogim kolodvorima.\n\nUnutar EU-a (Njemačka i Austrija) vaša SIM-kartica iz EU-a radi po domaćim cijenama (roaming). Švicarska nije u EU-u: provjerite tarifu ili kupite lokalnu prepaid SIM-karticu (die SIM-Karte) s kreditom (das Guthaben). Za registraciju trebate putovnicu ili osobnu iskaznicu."
+         },
+         "examples": [
+          {
+           "text": "Gibt es hier WLAN?",
+           "reading": "",
+           "translation": {
+            "en": "Is there Wi-Fi here?",
+            "hr": "Ima li ovdje Wi-Fi-ja?"
+           }
+          },
+          {
+           "text": "Wie ist das Passwort?",
+           "reading": "",
+           "translation": {
+            "en": "What's the password?",
+            "hr": "Koja je lozinka?"
+           }
+          },
+          {
+           "text": "Ich möchte eine SIM-Karte mit Internet.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like a SIM card with internet.",
+            "hr": "Htio bih SIM-karticu s internetom."
+           }
+          },
+          {
+           "text": "Hier gibt es keinen Empfang.",
+           "reading": "",
+           "translation": {
+            "en": "There's no signal here.",
+            "hr": "Ovdje nema signala."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Battery low? The battery is der Akku: \"Mein Akku ist leer.\" Ask: \"Gibt es hier eine Steckdose?\" (socket) and \"Kann ich mein Handy hier aufladen?\" The charger is das Ladegerät.\n\nPlugs: Germany and Austria use the same two-pin sockets as Croatia, 230 volts. Switzerland has its own sockets: thin two-pin plugs (Europlug) fit, thick ones need an adapter (der Adapter).",
+          "hr": "Prazna baterija? Baterija je der Akku: \"Mein Akku ist leer.\" Pitajte: \"Gibt es hier eine Steckdose?\" (utičnica) i \"Kann ich mein Handy hier aufladen?\" Punjač je das Ladegerät.\n\nUtikači: Njemačka i Austrija imaju iste utičnice kao Hrvatska, 230 volti. Švicarska ima svoje: tanki utikači s dva pina (Europlug) odgovaraju, a za debele treba adapter (der Adapter)."
+         },
+         "examples": [
+          {
+           "text": "Mein Akku ist fast leer.",
+           "reading": "",
+           "translation": {
+            "en": "My battery is almost dead.",
+            "hr": "Baterija mi je skoro prazna."
+           }
+          },
+          {
+           "text": "Gibt es hier eine Steckdose?",
+           "reading": "",
+           "translation": {
+            "en": "Is there a socket here?",
+            "hr": "Ima li ovdje utičnica?"
+           }
+          },
+          {
+           "text": "Kann ich mein Handy hier aufladen?",
+           "reading": "",
+           "translation": {
+            "en": "Can I charge my phone here?",
+            "hr": "Mogu li ovdje napuniti mobitel?"
+           }
+          },
+          {
+           "text": "Können Sie mir ein Ladegerät leihen?",
+           "reading": "",
+           "translation": {
+            "en": "Could you lend me a charger?",
+            "hr": "Možete li mi posuditi punjač?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is WLAN?",
+          "hr": "Što je WLAN?"
+         },
+         "answer": {
+          "hr": "Wi-Fi",
+          "en": "Wi-Fi"
+         },
+         "wrong": [
+          {
+           "en": "a phone number",
+           "hr": "broj telefona"
+          },
+          {
+           "en": "a charger",
+           "hr": "punjač"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Choose the right sentence: Is there a socket here?",
+          "hr": "Odaberite ispravnu rečenicu: Ima li ovdje utičnica?"
+         },
+         "answer": {
+          "hr": "Gibt es hier eine Steckdose?",
+          "en": "Gibt es hier eine Steckdose?"
+         },
+         "wrong": [
+          {
+           "hr": "Gibt hier eine Steckdose es?",
+           "en": "Gibt hier eine Steckdose es?"
+          },
+          {
+           "hr": "Ist es hier eine Steckdose?",
+           "en": "Ist es hier eine Steckdose?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "calling",
+       "title": {
+        "en": "Calling a hotel or a taxi",
+        "hr": "Poziv hotelu ili taksiju"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "On the phone, Germans start with their name: \"Hotel Adler, Müller, guten Tag.\" You answer the same way: \"Guten Tag, hier ist Petra Novak.\" Then the reason: \"Ich rufe an, weil ...\" (after weil the verb goes to the end: \"... weil mein Zug Verspätung hat\") or simply \"Ich habe eine Frage.\"\n\nIf you can't hear well: \"Die Verbindung ist schlecht\" (the line is bad). To spell your name, say the letters; a phone number (die Nummer) is given in pairs or digit by digit. Before a Croatian number from abroad dial +385 (die Vorwahl, the dialling code) and drop the first 0 of the area or mobile code: 091 becomes +385 91. The same goes for German numbers: 089 becomes +49 89.",
+          "hr": "Na telefonu Nijemci počinju svojim imenom: \"Hotel Adler, Müller, guten Tag.\" Vi odgovarate isto: \"Guten Tag, hier ist Petra Novak.\" Zatim razlog: \"Ich rufe an, weil ...\" (iza weil glagol ide na kraj: \"... weil mein Zug Verspätung hat\") ili jednostavno \"Ich habe eine Frage.\"\n\nAko slabo čujete: \"Die Verbindung ist schlecht\" (veza je loša). Ime sricate slovo po slovo; broj telefona (die Nummer) izgovara se u parovima ili znamenku po znamenku. Ispred hrvatskog broja iz inozemstva birate +385 (die Vorwahl, pozivni broj) i izostavljate prvu nulu mrežnog ili pozivnog broja: 091 postaje +385 91. Isto vrijedi za njemačke brojeve: 089 postaje +49 89."
+         },
+         "examples": [
+          {
+           "text": "Guten Tag, hier ist Petra Novak.",
+           "reading": "",
+           "translation": {
+            "en": "Hello, this is Petra Novak.",
+            "hr": "Dobar dan, ovdje Petra Novak."
+           }
+          },
+          {
+           "text": "Die Verbindung ist schlecht. Können Sie das wiederholen?",
+           "reading": "",
+           "translation": {
+            "en": "The line is bad. Could you repeat that?",
+            "hr": "Veza je loša. Možete li to ponoviti?"
+           }
+          },
+          {
+           "text": "Können Sie mir eine Nachricht schicken?",
+           "reading": "",
+           "translation": {
+            "en": "Could you send me a message?",
+            "hr": "Možete li mi poslati poruku?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Ordering a taxi: say where you are, where you are going and when. \"Ich brauche ein Taxi zum Flughafen, morgen um sechs Uhr.\" The dispatcher asks: \"Wohin?\" (where to?) and \"Auf welchen Namen?\" (in what name?). Careful with times: \"halb sechs\" is 5:30 (half way to six), not 6:30.\n\nIn many cities you can also order with an app, but a call is quick and the drivers are used to short, simple German.",
+          "hr": "Naručivanje taksija: recite gdje ste, kamo idete i kada. \"Ich brauche ein Taxi zum Flughafen, morgen um sechs Uhr.\" Dispečer pita: \"Wohin?\" (kamo?) i \"Auf welchen Namen?\" (na koje ime?). Pazite na vrijeme: \"halb sechs\" znači 5.30 (pola šest), kao i kod nas.\n\nU mnogim gradovima taksi možete naručiti i aplikacijom, ali poziv je brz, a vozači su navikli na kratak, jednostavan njemački."
+         },
+         "examples": [
+          {
+           "text": "Ich brauche ein Taxi zum Bahnhof.",
+           "reading": "",
+           "translation": {
+            "en": "I need a taxi to the station.",
+            "hr": "Trebam taksi do kolodvora."
+           }
+          },
+          {
+           "text": "Ich bin vor dem Hotel Adler.",
+           "reading": "",
+           "translation": {
+            "en": "I'm in front of Hotel Adler.",
+            "hr": "Ispred hotela Adler sam."
+           }
+          },
+          {
+           "text": "Auf welchen Namen?",
+           "reading": "",
+           "translation": {
+            "en": "In what name?",
+            "hr": "Na koje ime?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Germans answer the phone with ...",
+          "hr": "Nijemci se na telefon javljaju ..."
+         },
+         "answer": {
+          "en": "their name",
+          "hr": "svojim imenom"
+         },
+         "wrong": [
+          {
+           "en": "\"Bitte?\" only",
+           "hr": "samo s \"Bitte?\""
+          },
+          {
+           "en": "their phone number",
+           "hr": "brojem telefona"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The taxi dispatcher asks \"Wohin?\". What does that mean?",
+          "hr": "Dispečer pita \"Wohin?\". Što to znači?"
+         },
+         "answer": {
+          "en": "Where to?",
+          "hr": "Kamo?"
+         },
+         "wrong": [
+          {
+           "en": "When?",
+           "hr": "Kada?"
+          },
+          {
+           "en": "Who?",
+           "hr": "Tko?"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Gibt",
+        "es",
+        "hier",
+        "WLAN?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Is there Wi-Fi here?",
+        "hr": "Ima li ovdje Wi-Fi-ja?"
+       }
+      },
+      {
+       "tiles": [
+        "Wie",
+        "ist",
+        "das",
+        "Passwort?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What's the password?",
+        "hr": "Koja je lozinka?"
+       }
+      },
+      {
+       "tiles": [
+        "Kann",
+        "ich",
+        "mein",
+        "Handy",
+        "hier",
+        "aufladen?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I charge my phone here?",
+        "hr": "Mogu li ovdje napuniti mobitel?"
+       }
+      },
+      {
+       "tiles": [
+        "Mein",
+        "Akku",
+        "ist",
+        "leer."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My battery is dead.",
+        "hr": "Baterija mi je prazna."
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "brauche",
+        "ein",
+        "Taxi",
+        "zum",
+        "Flughafen."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I need a taxi to the airport.",
+        "hr": "Trebam taksi do zračne luke."
+       }
+      }
+     ],
+     "words": [
+      "SIM-Karte",
+      "WLAN",
+      "Passwort",
+      "Ladegerät",
+      "aufladen",
+      "Steckdose",
+      "Akku",
+      "Adapter",
+      "anrufen",
+      "Nummer",
+      "Vorwahl",
+      "Internet",
+      "Verbindung",
+      "Empfang",
+      "Nachricht",
+      "Guthaben"
+     ]
+    },
+    {
+     "id": "tr-problems",
+     "title": {
+      "en": "Complaints and changes",
+      "hr": "Pritužbe i promjene"
+     },
+     "grammar": [
+      "de-grammar-hr:a2-wuerde-polite"
+     ],
+     "text": {
+      "title": "Verspätung",
+      "body": "Durchsage: Sehr geehrte Fahrgäste, der ICE 597 nach München hat heute circa 40 Minuten Verspätung. Wir bitten um Entschuldigung.\nEma: Oh nein! Entschuldigung, darf ich Sie etwas fragen?\nZugbegleiter: Ja, bitte.\nEma: Ich muss in München in den Zug nach Salzburg umsteigen. Mit 40 Minuten Verspätung verpasse ich meinen Anschluss.\nZugbegleiter: Das tut mir leid. Darf ich Ihre Fahrkarte sehen? ... Kein Problem, Ihre Fahrkarte gilt auch für den nächsten Zug. Der fährt eine Stunde später.\nEma: Und brauche ich eine neue Reservierung?\nZugbegleiter: Die Reservierung gilt leider nicht mehr. Aber der Zug ist meistens nicht so voll.\nEma: Okay. Könnten Sie mir sagen, ob ich Geld zurückbekomme?\nZugbegleiter: Ab 60 Minuten Verspätung am Ziel bekommen Sie eine Entschädigung, 25 Prozent vom Preis. Das können Sie in der App beantragen.\nEma: Super, vielen Dank. Und mein Hotel?\nZugbegleiter: Rufen Sie am besten an und sagen Sie, dass Sie später kommen.\nEma: Das mache ich. Danke für Ihre Hilfe!\nZugbegleiter: Gern geschehen. Gute Weiterfahrt!",
+      "translation": {
+       "en": "Announcement: Dear passengers, ICE 597 to Munich is running about 40 minutes late today. We apologise.\nEma: Oh no! Excuse me, may I ask you something?\nConductor: Yes, please.\nEma: I have to change in Munich to the train to Salzburg. With a 40-minute delay I'll miss my connection.\nConductor: I'm sorry. May I see your ticket? ... No problem, your ticket is valid for the next train too. It leaves an hour later.\nEma: And do I need a new reservation?\nConductor: I'm afraid the reservation is no longer valid. But that train usually isn't so full.\nEma: Okay. Could you tell me whether I get money back?\nConductor: From a 60-minute delay at your destination you get compensation, 25 percent of the fare. You can claim it in the app.\nEma: Great, thank you very much. And my hotel?\nConductor: It's best to call and say that you'll be arriving later.\nEma: I'll do that. Thanks for your help!\nConductor: You're welcome. Enjoy the rest of your journey!",
+       "hr": "Obavijest: Poštovani putnici, ICE 597 za München danas kasni oko 40 minuta. Ispričavamo se.\nEma: O, ne! Oprostite, smijem li vas nešto pitati?\nKondukter: Da, izvolite.\nEma: U Münchenu moram presjesti na vlak za Salzburg. S kašnjenjem od 40 minuta propustit ću vezu.\nKondukter: Žao mi je. Mogu li vidjeti vašu kartu? ... Nema problema, karta vrijedi i za sljedeći vlak. On polazi sat vremena kasnije.\nEma: A trebam li novu rezervaciju?\nKondukter: Rezervacija nažalost više ne vrijedi. Ali taj vlak obično nije tako pun.\nEma: Dobro. Biste li mi mogli reći dobivam li novac natrag?\nKondukter: Od 60 minuta kašnjenja na odredištu dobivate odštetu, 25 posto cijene. Možete je zatražiti u aplikaciji.\nEma: Super, hvala lijepa. A moj hotel?\nKondukter: Najbolje je da nazovete i kažete da ćete stići kasnije.\nEma: Hoću. Hvala na pomoći!\nKondukter: Nema na čemu. Sretan nastavak puta!"
+      }
+     },
+     "notes": [
+      {
+       "id": "polite",
+       "title": {
+        "en": "Complaining politely",
+        "hr": "Kako se uljudno požaliti"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A complaint in German works best when it is calm and clear. Start with \"Entschuldigung\" and say the problem, often with \"leider\" (unfortunately): \"Das ist leider falsch\" (that's wrong), \"Ich habe einen Salat bestellt, keine Suppe.\"\n\nThen make the request with the polite forms könnten, würde and hätte: \"Könnten Sie das bitte ändern?\" (could you change that?), \"Ich hätte gern mein Geld zurück\" (I'd like my money back), \"Würden Sie mir bitte helfen?\" These sound much softer than kann or will.",
+          "hr": "Pritužba na njemačkom najbolje djeluje kad je smirena i jasna. Počnite s \"Entschuldigung\" i recite problem, često s \"leider\" (nažalost): \"Das ist leider falsch\" (to nije točno), \"Ich habe einen Salat bestellt, keine Suppe.\"\n\nZatim izrecite molbu uljudnim oblicima könnten, würde i hätte: \"Könnten Sie das bitte ändern?\" (biste li to mogli promijeniti?), \"Ich hätte gern mein Geld zurück\" (htio bih povrat novca), \"Würden Sie mir bitte helfen?\" To zvuči puno blaže od kann ili will."
+         },
+         "examples": [
+          {
+           "text": "Entschuldigung, das habe ich nicht bestellt.",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, I didn't order this.",
+            "hr": "Oprostite, ovo nisam naručio."
+           }
+          },
+          {
+           "text": "Die Rechnung ist leider falsch.",
+           "reading": "",
+           "translation": {
+            "en": "I'm afraid the bill is wrong.",
+            "hr": "Račun nažalost nije točan."
+           }
+          },
+          {
+           "text": "Könnten Sie das bitte ändern?",
+           "reading": "",
+           "translation": {
+            "en": "Could you change that, please?",
+            "hr": "Biste li to mogli promijeniti?"
+           }
+          },
+          {
+           "text": "Ich hätte gern mein Geld zurück.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like my money back.",
+            "hr": "Htjela bih povrat novca."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "In a shop you can often exchange (umtauschen) or return (zurückgeben) goods with the receipt, but it is the shop's goodwill, not always a right; online purchases have a 14-day right of return in the EU. A faulty product is different: a complaint about it (die Reklamation) is always your right. You may be offered a voucher (der Gutschein) instead of cash.\n\nFor a written complaint (die Beschwerde) to a hotel or an airline, stay factual: what, when, what you would like.",
+          "hr": "U trgovini robu s računom često možete zamijeniti (umtauschen) ili vratiti (zurückgeben), ali to je dobra volja trgovine, ne uvijek pravo; za kupnje na internetu u EU-u vrijedi pravo povrata od 14 dana. Kod neispravne robe je drukčije: reklamacija (die Reklamation) uvijek je vaše pravo. Umjesto novca mogu vam ponuditi bon (der Gutschein).\n\nU pisanoj pritužbi (die Beschwerde) hotelu ili zračnom prijevozniku ostanite pri činjenicama: što, kada i što biste htjeli."
+         },
+         "examples": [
+          {
+           "text": "Kann ich das umtauschen?",
+           "reading": "",
+           "translation": {
+            "en": "Can I exchange this?",
+            "hr": "Mogu li ovo zamijeniti?"
+           }
+          },
+          {
+           "text": "Ich möchte die Schuhe zurückgeben.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to return the shoes.",
+            "hr": "Htio bih vratiti cipele."
+           }
+          },
+          {
+           "text": "Bekomme ich das Geld zurück oder einen Gutschein?",
+           "reading": "",
+           "translation": {
+            "en": "Do I get my money back or a voucher?",
+            "hr": "Dobivam li natrag novac ili bon?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which request sounds most polite?",
+          "hr": "Koja molba zvuči najuljudnije?"
+         },
+         "answer": {
+          "hr": "Könnten Sie das bitte ändern?",
+          "en": "Könnten Sie das bitte ändern?"
+         },
+         "wrong": [
+          {
+           "hr": "Ändern Sie das!",
+           "en": "Ändern Sie das!"
+          },
+          {
+           "hr": "Sie müssen das ändern.",
+           "en": "Sie müssen das ändern."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does umtauschen mean?",
+          "hr": "Što znači umtauschen?"
+         },
+         "answer": {
+          "en": "to exchange",
+          "hr": "zamijeniti"
+         },
+         "wrong": [
+          {
+           "en": "to change trains",
+           "hr": "presjedati"
+          },
+          {
+           "en": "to pay",
+           "hr": "platiti"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "delays",
+       "title": {
+        "en": "Delays and cancellations",
+        "hr": "Kašnjenja i otkazivanja"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "On German trains you will hear announcements (die Durchsage) like \"Der ICE hat circa 20 Minuten Verspätung\" (is about 20 minutes late) or \"Der Zug fällt heute aus\" (is cancelled today, from ausfallen). If you miss your connection (den Anschluss verpassen), your ticket is usually valid on the next train; ask at the DB Reisezentrum or a staff member.\n\nWith a delay at your destination you can claim compensation (die Entschädigung): 25 percent of the fare from 60 minutes, 50 percent from 120 minutes, in the DB app or with a form. If you give up the trip, you get the whole fare back (die Erstattung).",
+          "hr": "U njemačkim vlakovima čut ćete obavijesti (die Durchsage) poput \"Der ICE hat circa 20 Minuten Verspätung\" (kasni oko 20 minuta) ili \"Der Zug fällt heute aus\" (danas je otkazan, od ausfallen). Ako propustite vezu (den Anschluss verpassen), karta obično vrijedi i za sljedeći vlak; pitajte u DB Reisezentrumu ili nekoga od osoblja.\n\nAko u odredište stignete s kašnjenjem, možete tražiti odštetu (die Entschädigung): 25 posto cijene od 60 minuta, 50 posto od 120 minuta, u aplikaciji DB ili obrascem. Ako odustanete od putovanja, dobivate natrag cijelu cijenu (die Erstattung)."
+         },
+         "examples": [
+          {
+           "text": "Der Zug hat 30 Minuten Verspätung.",
+           "reading": "",
+           "translation": {
+            "en": "The train is 30 minutes late.",
+            "hr": "Vlak kasni 30 minuta."
+           }
+          },
+          {
+           "text": "Der Zug fällt heute aus.",
+           "reading": "",
+           "translation": {
+            "en": "The train is cancelled today.",
+            "hr": "Vlak je danas otkazan."
+           }
+          },
+          {
+           "text": "Ich habe meinen Anschluss verpasst.",
+           "reading": "",
+           "translation": {
+            "en": "I've missed my connection.",
+            "hr": "Propustio sam vezu."
+           }
+          },
+          {
+           "text": "Gilt meine Fahrkarte auch für den nächsten Zug?",
+           "reading": "",
+           "translation": {
+            "en": "Is my ticket valid for the next train too?",
+            "hr": "Vrijedi li moja karta i za sljedeći vlak?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Changing or cancelling a booking (stornieren): \"Ich würde gern meine Reservierung ändern\" (I'd like to change my booking), \"Ich muss leider stornieren.\" Ask about costs: \"Kostet das etwas?\"\n\nIf something goes wrong, a smile and a calm \"Was können wir da machen?\" (what can we do?) often gets more help than an angry voice.",
+          "hr": "Promjena ili otkazivanje rezervacije (stornieren): \"Ich würde gern meine Reservierung ändern\" (htjela bih promijeniti rezervaciju), \"Ich muss leider stornieren.\" Pitajte za troškove: \"Kostet das etwas?\"\n\nKad nešto pođe po zlu, osmijeh i mirno \"Was können wir da machen?\" (što možemo učiniti?) često donesu više pomoći nego ljutit glas."
+         },
+         "examples": [
+          {
+           "text": "Ich würde gern meine Reservierung ändern.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to change my booking.",
+            "hr": "Htio bih promijeniti rezervaciju."
+           }
+          },
+          {
+           "text": "Ich muss leider stornieren. Kostet das etwas?",
+           "reading": "",
+           "translation": {
+            "en": "Unfortunately I have to cancel. Is there a charge?",
+            "hr": "Nažalost moram otkazati. Naplaćuje li se to?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "\"Der Zug fällt aus\" means ...",
+          "hr": "\"Der Zug fällt aus\" znači ..."
+         },
+         "answer": {
+          "en": "The train is cancelled",
+          "hr": "Vlak je otkazan"
+         },
+         "wrong": [
+          {
+           "en": "The train is late",
+           "hr": "Vlak kasni"
+          },
+          {
+           "en": "Get off the train",
+           "hr": "Izađite iz vlaka"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You'd like to change your booking. Most polite:",
+          "hr": "Želite promijeniti rezervaciju. Najuljudnije:"
+         },
+         "answer": {
+          "hr": "Ich würde gern meine Reservierung ändern.",
+          "en": "Ich würde gern meine Reservierung ändern."
+         },
+         "wrong": [
+          {
+           "hr": "Ich will meine Reservierung ändern.",
+           "en": "Ich will meine Reservierung ändern."
+          },
+          {
+           "hr": "Ändern Sie meine Reservierung!",
+           "en": "Ändern Sie meine Reservierung!"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Der",
+        "Zug",
+        "hat",
+        "zwanzig",
+        "Minuten",
+        "Verspätung."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The train is twenty minutes late.",
+        "hr": "Vlak kasni dvadeset minuta."
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "habe",
+        "meinen",
+        "Anschluss",
+        "verpasst."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've missed my connection.",
+        "hr": "Propustila sam vezu."
+       }
+      },
+      {
+       "tiles": [
+        "Könnten",
+        "Sie",
+        "mir",
+        "bitte",
+        "helfen?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Could you help me, please?",
+        "hr": "Biste li mi, molim vas, pomogli?"
+       }
+      },
+      {
+       "tiles": [
+        "Ich",
+        "hätte",
+        "gern",
+        "mein",
+        "Geld",
+        "zurück."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'd like my money back.",
+        "hr": "Htio bih povrat novca."
+       }
+      },
+      {
+       "tiles": [
+        "Das",
+        "habe",
+        "ich",
+        "nicht",
+        "bestellt."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I didn't order this.",
+        "hr": "Ovo nisam naručila."
+       }
+      },
+      {
+       "tiles": [
+        "Kann",
+        "ich",
+        "die",
+        "Hose",
+        "umtauschen?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I exchange the trousers?",
+        "hr": "Mogu li zamijeniti hlače?"
+       }
+      }
+     ],
+     "words": [
+      "Verspätung",
+      "ausfallen",
+      "verpassen",
+      "Anschluss",
+      "Beschwerde",
+      "beschweren",
+      "falsch",
+      "Problem",
+      "leider",
+      "Erstattung",
+      "Entschädigung",
+      "zurückgeben",
+      "umtauschen",
+      "stornieren",
+      "Reklamation",
+      "Gutschein",
+      "Durchsage",
+      "Fahrgast"
+     ]
+    }
+   ]
+  }
+ ]
+}

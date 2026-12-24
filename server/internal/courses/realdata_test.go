@@ -27,7 +27,7 @@ import (
 var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course", "lt-course", "ko-course"}
 
 // specialCourses are the bundled specialised courses: their words are their own, each must be in the dictionary.
-var specialCourses = []string{"ja-keigo"}
+var specialCourses = []string{"ja-keigo", "ja-travel", "zh-travel", "es-travel", "de-travel"}
 
 // maxNewWords is how many words a unit's reading text may have that the learner has not reached by then: words the
 // segmenter finds whose entry is not among the words of this unit and the units before it (plan #223, ruling 12).
@@ -383,7 +383,7 @@ func tableForms(ctx context.Context, t *testing.T, lx lexicon.Store, id int64) [
 
 // TestSpecialCoursesRealFill fills the bundled specialised courses from a seeded database (QINQIN_COURSE_DB, as
 // TestBundledCoursesRealFill): every word a unit lists is in the dictionary, no unit lists a word another took first,
-// and every grammar point is installed. The texts are logged with their unmet words for review, not judged: a
+// and every grammar point is installed (a course whose language the database lacks is skipped). The texts are logged with their unmet words for review, not judged: a
 // specialised course is taken after the base course, whose words it does not list.
 func TestSpecialCoursesRealFill(t *testing.T) {
 	path := os.Getenv("QINQIN_COURSE_DB")
@@ -395,6 +395,7 @@ func TestSpecialCoursesRealFill(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer db.Close()
+	lang.Register(lang.Zh{})
 	lang.Register(lang.Ja{})
 	root := os.Getenv("QINQIN_COURSE_PACKS")
 	if root == "" {
@@ -410,6 +411,13 @@ func TestSpecialCoursesRealFill(t *testing.T) {
 			c, err := Parse(raw)
 			if err != nil {
 				t.Fatal(err)
+			}
+			var n int
+			if err := db.QueryRowContext(ctx, "SELECT count(*) FROM entries WHERE language = ?", c.Language).Scan(&n); err != nil {
+				t.Fatal(err)
+			}
+			if n == 0 {
+				t.Skipf("the database has no %s dictionary", c.Language)
 			}
 			g, err := gather(ctx, db, Pack{}, c)
 			if err != nil {
