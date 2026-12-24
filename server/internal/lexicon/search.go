@@ -23,6 +23,15 @@ const defaultSearchLimit = 50
 // every hit loads its entry.
 const maxSearchLimit = 200
 
+// SearchLimit is the number of hits a search with Limit asks for returns
+// at most: defaultSearchLimit for 0 or less, never over maxSearchLimit.
+func SearchLimit(asked int) int {
+	if asked <= 0 {
+		return defaultSearchLimit
+	}
+	return min(asked, maxSearchLimit)
+}
+
 // ErrInvalidQuery reports a search query that cannot be run: no language,
 // or a level name without a scheme.
 var ErrInvalidQuery = errors.New("invalid search query")
@@ -110,11 +119,7 @@ func (s Store) search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 	if text == "" {
 		return []SearchHit{}, nil
 	}
-	limit := q.Limit
-	if limit <= 0 {
-		limit = defaultSearchLimit
-	}
-	limit = min(limit, maxSearchLimit)
+	limit := SearchLimit(q.Limit)
 
 	var (
 		order  []int64

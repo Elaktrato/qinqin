@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Search finds the word of an inflected form (contract 291)
+
+- **`dictionary/search.json`, `GET /api/search`**: a query the lookup reads whole as an inflected form (its lemma rules
+  or form index: `comí` → comer, `먹었어요` → 먹다, `valgiau` → valgyti) also finds the words it is a form of, with
+  `source: "form"`, in the lookup's order, after the hits written exactly as typed and before every other hit (a
+  prefix match), within the limit; not for `kind=character` or a `scheme` filter. The answer's shape is unchanged.
+  The device's search does not do this.
+
 ## Lithuanian Starter words, interface and explanation language (contract 286)
 
 - **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `lt` (Lithuanian, #206) with Russian's three

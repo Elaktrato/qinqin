@@ -1,12 +1,15 @@
 package api
 
 import (
+	"context"
 	"errors"
 	"net/http"
 	"slices"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
+	"qinqin/internal/lang"
 	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
 )
@@ -15,7 +18,9 @@ import (
 // with the ranked lexicon hits, each an entry's base fields plus the
 // source of its match, for a signed-in caller. lang is
 // required; a non-numeric or negative limit is a 400, as is a level
-// without a scheme.
+// without a scheme. A query the lookup reads, whole, as an inflected form
+// also finds the words it is a form of, right after the entries written as
+// typed (withFormHits: comí finds comer, 먹었어요 finds 먹다).
 func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 	params := r.URL.Query()
 	q := lexicon.SearchQuery{
@@ -38,6 +43,9 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 	if errors.Is(err, lexicon.ErrInvalidQuery) {
 		writeError(w, http.StatusBadRequest, "bad_request", err.Error())
 		return
+	}
+	if err == nil {
+		hits, err = s.withFormHits(r.Context(), store, q, hits)
 	}
 	if err != nil {
 		writeInternal(w, r, err)
@@ -83,6 +91,71 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	writeJSON(w, http.StatusOK, out)
+}
+
+// withFormHits puts the words the lookup reads the whole query as an
+// inflected form of (its lemma rules or form index: comí → comer, valgiau →
+// valgyti, 먹었어요 → 먹다, детей → ребёнок) into a search's hits, in the
+// lookup's order and with Source lexicon.SourceForm, unless a hit already
+// has them: after the hits written exactly as typed, before every other hit
+// (a prefix match such as cómic for comí), within the search's limit. A
+// character search, one narrowed to a level list and a query the lookup
+// matches only in part or as written keep their hits.
+func (s *dictAPI) withFormHits(ctx context.Context, store lexicon.Store, q lexicon.SearchQuery, hits []lexicon.SearchHit) ([]lexicon.SearchHit, error) {
+	text := strings.TrimSpace(q.Text)
+	if lang.ProfileOf(q.Lang).Folds(lang.FoldHangul) {
+		text = lang.NormalizeHangul(text)
+	}
+	n := utf8.RuneCountInString(text)
+	if q.Kind == "character" || q.SchemeID != "" || n == 0 || n > maxLookupRunes || !segmentable(q.Lang) {
+		return hits, nil
+	}
+	var kinds []string
+	if q.Kind != "" {
+		kinds = []string{q.Kind}
+	}
+	found, err := s.lookupService().Lookup(ctx, q.Lang, text, 0, kinds)
+	if err != nil {
+		return nil, err
+	}
+	var ids []int64
+	for _, f := range found {
+		if f.Start == 0 && f.End == n && len(f.Reasons) > 0 && !slices.Contains(ids, f.EntryID) &&
+			!slices.ContainsFunc(hits, func(h lexicon.SearchHit) bool { return h.Entry.ID == f.EntryID }) {
+			ids = append(ids, f.EntryID)
+		}
+	}
+	if len(ids) == 0 {
+		return hits, nil
+	}
+	entries, err := store.GetMany(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	exact := 0
+	for exact < len(hits) && writtenAs(hits[exact], text) {
+		exact++
+	}
+	out := make([]lexicon.SearchHit, 0, len(hits)+len(entries))
+	out = append(out, hits[:exact]...)
+	for _, e := range entries {
+		out = append(out, lexicon.SearchHit{Entry: e, Source: lexicon.SourceForm})
+	}
+	out = append(out, hits[exact:]...)
+	if limit := lexicon.SearchLimit(q.Limit); len(out) > limit {
+		out = out[:limit]
+	}
+	return out, nil
+}
+
+// writtenAs reports whether a search hit is an entry written exactly as
+// text, capitals included (casas is not the surname Casas), not a prefix,
+// case-folded or meaning match.
+func writtenAs(h lexicon.SearchHit, text string) bool {
+	if h.Source != "written" && h.Source != lexicon.SourceForm {
+		return false
+	}
+	return slices.ContainsFunc(h.Entry.Forms, func(f lexicon.Form) bool { return f.Text == text })
 }
 
 // firstGlosses is the first gloss of each dictionary in the display order

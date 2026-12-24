@@ -275,6 +275,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Search finds a word from any of its forms, as the Reader does: `comí` finds comer, `valgiau` valgyti, `먹었어요`
+  먹다 and `детей` ребёнок, listed before the words that only start the same way. Before, these found nothing or only
+  look-alikes such as cómic.
 - Testing Malay as a new learner: Setup no longer offers Chinese and Japanese "(no dictionary installed)" on a server
   where the administrator installed neither; Malay has the Malaysian flag; a pasted text starts a new chapter at
   "Bab 1", "Kapitel 1", "Глава 1", "Capítulo 1", "1 skyrius", "Poglavlje 1" and "제1장" too (the hint no longer shows

@@ -14,6 +14,12 @@ form of a word, the word comes first, in the search and in the Reader's lookup: 
 finds acabar (I finish) before that entry. An entry with a meaning of its own keeps its place (`como` finds "how"
 before comer). A search on the device while offline has no form index and keeps the order it had.
 
+**An inflected form** finds the word it is a form of, as the Reader's lookup reads it, in every language whose lookup
+takes endings off (a lemmatizer table or a form index): Spanish `comí` finds comer, Lithuanian `valgiau` valgyti,
+Korean `먹었어요` 먹다 and `학교에서` 학교, Russian `детей` ребёнок. The word comes right after any entry written exactly
+as you typed and before the words that only start that way (`comí` lists comer before cómic). The whole query must be
+the form: `학교가요` finds no form. A search on the device while offline does not do this.
+
 Readings you can search by: pinyin and bopomofo for Chinese, kana (and romaji) for Japanese.
 
 On a wide screen the results stay on the left and the selected entry opens beside them; a row is one link, named by the word, with its reading, the first gloss your workspace does not hide and its kind and level. Choosing a row keeps the list in place. The address carries everything, so a search can be shared or reloaded: `/search?q=…&kind=…&scheme=…&level=…&e=<entry id>`. A new query drops the selected entry; changing a filter keeps it. On a phone the list and the entry are two views: tapping a result opens the entry, and **Back to results** returns to the list. A link with `e` shows that entry even when your filters or the result cap would hide its row, and the entry is still shown (with **Back to results**) when the search finds nothing or fails.
