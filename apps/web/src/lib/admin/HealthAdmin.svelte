@@ -19,10 +19,10 @@
 	let error = $state('');
 	let loading = $state(false);
 	let runs = 0; // the latest load: an older one's answers are dropped
-	// Leaving the page cancels its runs: the server runs one at a time, so a run nobody waits for would hold up the
-	// next page's.
-	const stop = new AbortController();
-	onDestroy(() => stop.abort());
+	// A new load and leaving the page cancel the runs of the last load: the server runs one at a time, so a run
+	// nobody waits for would hold up the next one.
+	let stop: AbortController | null = null;
+	onDestroy(() => stop?.abort());
 	let busy = $state(false);
 	let notice = $state('');
 
@@ -32,17 +32,20 @@
 
 	async function load(): Promise<void> {
 		const run = ++runs;
+		stop?.abort();
+		const ctl = new AbortController();
+		stop = ctl;
 		loading = true;
 		try {
-			const fast = await getHealth(true, stop.signal);
+			const fast = await getHealth(true, ctl.signal);
 			if (run !== runs) return;
 			answer = fast;
 			error = '';
-			const full = await getHealth(false, stop.signal);
+			const full = await getHealth(false, ctl.signal);
 			if (run !== runs) return;
 			answer = full;
 		} catch (err) {
-			if (run === runs && !stop.signal.aborted) error = errorText(err, t('admin.health.loadError'));
+			if (run === runs && !ctl.signal.aborted) error = errorText(err, t('admin.health.loadError'));
 		} finally {
 			if (run === runs) loading = false;
 		}

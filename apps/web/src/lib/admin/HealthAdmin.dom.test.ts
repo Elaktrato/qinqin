@@ -100,6 +100,19 @@ describe('HealthAdmin', () => {
 		expect(signal?.aborted).toBe(true);
 	});
 
+	it('cancels the runs of a load that a new one replaces', async () => {
+		vi.mocked(api.getHealth).mockImplementation((isFast) =>
+			isFast ? Promise.resolve(answer) : new Promise(() => {})
+		);
+		vi.mocked(api.runRepair).mockResolvedValue({ repair: 'rebuildPackages', count: 0, running: true });
+		render(HealthAdmin, { context: testContext().context });
+		await vi.waitFor(() => expect(api.getHealth).toHaveBeenCalledTimes(2));
+		const first = vi.mocked(api.getHealth).mock.calls[1][1];
+		await fireEvent.click(screen.getByRole('button', { name: 'Rebuild download packages' }));
+		await vi.waitFor(() => expect(api.getHealth).toHaveBeenCalledTimes(4));
+		expect(first?.aborted).toBe(true);
+	});
+
 	it('says when the checks cannot run', async () => {
 		vi.mocked(api.getHealth).mockRejectedValue(new Error('offline'));
 		render(HealthAdmin, { context: testContext().context });

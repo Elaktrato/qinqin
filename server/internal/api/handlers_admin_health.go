@@ -174,10 +174,10 @@ func (st *healthState) list() []string {
 	return out
 }
 
-// handleAdminHealth serves GET /api/admin/health?fast=1: the quick checks,
-// run now with this request's view (docs/contracts/health/), and the repairs
-// still running; with fast=1 without the slow checks, which pending names (a
-// page shows the rest at once and asks again without fast). Administrators
+// handleAdminHealth serves GET /api/admin/health (and ?fast=1): the quick
+// checks, run now with this request's view (docs/contracts/health/), and the
+// repairs still running; with fast=1 all but the slow checks, which pending
+// names (a page shows that at once and asks again without fast). Administrators
 // only (anonymous 401, others 403), no tokens.
 func (s *adminAPI) handleAdminHealth(w http.ResponseWriter, r *http.Request) {
 	var rep *doctor.Report
