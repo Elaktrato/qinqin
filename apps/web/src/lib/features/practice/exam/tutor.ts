@@ -39,10 +39,13 @@ export function tutorFacts(
 	}
 	facts.push(`Scores: ${parts.join('; ')}; ${questionsOf(r.items).length} questions in all.`);
 	for (const m of missedQuestions(r).slice(0, MAX_TUTOR_MISSED)) {
+		const n = m.item.questions.indexOf(m.q) + 1;
 		const what =
 			m.q.stem.trim() !== ''
 				? cut(oneLine(m.q.stem), 160)
-				: `blank ${m.item.questions.indexOf(m.q) + 1} of a text`;
+				: m.item.type === 'paragraph-order'
+					? `which part of a text comes in place ${n}`
+					: `blank ${n} of a text`;
 		const chose =
 			m.chosen === null
 				? 'no answer'

@@ -18,8 +18,9 @@
 // reading?} and tests.grammar "<pack>:<lesson>" (the lesson must exist in plugins/data/<pack>/lessons.json). Per
 // question type, the stem underlines one part (__…__), holds one gap （　）, a pinyin gap （yě）, or four blanks ＿＿＿
 // with one ＿★＿ and the parts' order; text items have a passage and their questions, numbered <item id>-1, -2, …;
-// text-grammar texts mark their blanks [1], [2], … in the questions' order; bank items have 3 to 7 options and
-// questions answering with a different option each; write-character questions have `accept` instead of choices.
+// text-grammar and cloze texts mark their blanks [1], [2], … in the questions' order; bank items have 3 to 7 options
+// and questions answering with a different option each (paragraph-order: one question per option, the places in
+// turn, the bank not already in order, stems may be empty); write-character questions have `accept` instead of choices.
 // No member may be null. The full rules: docs/contracts/exam-packs/README.md.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';

@@ -468,7 +468,8 @@ func checkBlanks(it Item) error {
 }
 
 // checkBankItem checks a bank item: 3 to 7 different options, and 1 to 10 questions (no more than options), each
-// choosing a different option; a passage-sentences item also has a text whose blanks the questions fill.
+// choosing a different option; a passage-sentences item also has a text whose blanks the questions fill; a
+// paragraph-order item has one question per option, the places in turn, and its bank is not already in order.
 func checkBankItem(it Item, t QuestionType, choices int) error {
 	if t.Shape == ShapeBankBlanks {
 		if it.Passage == nil {

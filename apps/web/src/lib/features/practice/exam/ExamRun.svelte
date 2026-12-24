@@ -230,6 +230,8 @@
 						{/if}
 						{#if q.stem}
 							<ExamStem text={q.stem} {lang} size={hasText ? 'm' : 'l'} />
+						{:else if screen.item.type === 'paragraph-order'}
+							<p class="place">{t('practice.exam.run.place', { n: i + 1 })}</p>
 						{/if}
 						{#if q.accept !== undefined}
 							<div class="typed">
@@ -424,6 +426,11 @@
 		align-items: center;
 		justify-content: space-between;
 		margin-bottom: calc(-1 * var(--space-2));
+	}
+	.place {
+		margin: 0;
+		font-size: var(--font-size-s);
+		color: var(--readable-muted);
 	}
 	.qn {
 		font-size: var(--font-size-s);

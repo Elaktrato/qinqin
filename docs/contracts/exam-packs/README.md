@@ -1,14 +1,14 @@
 # Exam packs
 
 Practice exams for one level of one language (#659): `ja-exam-n1` to `ja-exam-n5` hold questions at about JLPT N1 to N5, `zh-exam-hsk1` to
-`zh-exam-hsk6` questions at about HSK 1 to 6 (the new HSK, in force from July 2026). An exam pack
+`zh-exam-hsk4` questions at about HSK 1 to 4 (the new HSK, in force from July 2026). An exam pack
 is a collection of questions, each tagged with its section, its question type and, optionally, the dictionary word
 or grammar lesson it tests, and the paper the level's exam follows. A practice exam draws its questions from the
 collection at random, type by type, as many as the paper asks; a reading text and its questions are one item, so
 they are always drawn together and shown on one screen. There is no listening part.
 
 Nothing in a pack is taken from a JLPT or HSK paper, a preparation book or other published material
-(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/ja-exam-n3/AUTHORING.md`, `plugins/data/ja-exam-n4/AUTHORING.md`, `plugins/data/ja-exam-n5/AUTHORING.md`, `plugins/data/zh-exam-hsk1/AUTHORING.md` to `plugins/data/zh-exam-hsk6/AUTHORING.md`).
+(`plugins/data/ja-exam-n1/AUTHORING.md`, `plugins/data/ja-exam-n2/AUTHORING.md`, `plugins/data/ja-exam-n3/AUTHORING.md`, `plugins/data/ja-exam-n4/AUTHORING.md`, `plugins/data/ja-exam-n5/AUTHORING.md`, `plugins/data/zh-exam-hsk1/AUTHORING.md` to `plugins/data/zh-exam-hsk4/AUTHORING.md`).
 
 ## Authored files and the build
 
@@ -305,7 +305,7 @@ the score is an estimate.
 
 With an AI key the report can ask for a note on what to work on next. The client sends English facts, at most 60 of
 at most 400 characters: first the scores, then one line per missed question (at most 50) with its type, its stem (or
-"blank n of a text"), the choice made (or the text written), the right one, and the word or grammar lesson it tests. The server answers
+"blank n of a text", for `paragraph-order` "which part of a text comes in place n"), the choice made (or the text written), the right one, and the word or grammar lesson it tests. The server answers
 422 `empty` without facts and 413 `too_long` past either cap. The note, at most 2,000 characters in the explanation
 language, is kept by the client as an `exam.note` event: `{exam: "<exam event id>", text, words, grammar, provider,
 model}` (`words` and `grammar` as the missed questions name them). A report shows the latest note of its exam.

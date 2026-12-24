@@ -58,6 +58,15 @@ func FuzzParse(f *testing.F) {
 					t.Fatalf("accepted question %+v", q)
 				}
 			}
+			if typ.Shape == exampacks.ShapeBankOrder {
+				inOrder := len(qs) == len(it.Bank)
+				for i, q := range qs {
+					inOrder = inOrder && *q.Answer == i
+				}
+				if len(qs) != len(it.Bank) || inOrder {
+					t.Fatalf("accepted paragraph-order item %s: %d questions for %d parts, or in order", it.ID, len(qs), len(it.Bank))
+				}
+			}
 		}
 	})
 }

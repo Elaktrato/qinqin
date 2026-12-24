@@ -425,7 +425,15 @@
 								{#if m.item.texts.length > 0 && (m.item.type === 'text-grammar' || m.item.type === 'cloze' || m.item.type === 'passage-sentences' || m.q.stem === '')}
 									<ExamPassage texts={m.item.texts} {lang} />
 								{/if}
-								{#if m.q.stem}<ExamStem text={m.q.stem} {lang} size="m" />{/if}
+								{#if m.q.stem}<ExamStem
+										text={m.q.stem}
+										{lang}
+										size="m"
+									/>{:else if m.item.type === 'paragraph-order'}
+									<p class="place">
+										{t('practice.exam.run.place', { n: m.item.questions.indexOf(m.q) + 1 })}
+									</p>
+								{/if}
 								{#if m.q.accept !== undefined}
 									<ol class="answers" {lang}>
 										<li class="right">
@@ -499,6 +507,11 @@
 		min-width: 0;
 	}
 	.estimate,
+	.place {
+		margin: 0;
+		font-size: var(--font-size-s);
+		color: var(--readable-muted);
+	}
 	.small {
 		margin: 0;
 		color: var(--readable-muted);
