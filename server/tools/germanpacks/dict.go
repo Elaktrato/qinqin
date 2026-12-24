@@ -284,8 +284,11 @@ func (lx *lexicon) dictionaryLines(rules *lemma.Table) ([]dictLine, dictStats) {
 				line.Attrs = attrs
 			}
 			lines = append(lines, line)
+		}
+		lines = append(lines[:start], lx.fixes.apply(l.word, lines[start:])...)
+		for _, line := range lines[start:] {
 			st.senses++
-			st.glosses += len(g)
+			st.glosses += len(line.Glosses)
 		}
 		forms = append(forms, formLines(l.word, lx.irregularForms(l, rules), lines[start:])...)
 	}

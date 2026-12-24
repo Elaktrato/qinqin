@@ -1,0 +1,256 @@
+# Corrections to the Croatian meanings (germanpacks, REVIEW-meanings.md): pack, word, action, line, text, article, reason.
+de-hr-ai	abbiegen	first	skrenuti; skretati	-	-	A2 meaning is to turn (skrenuti), not bend
+dewiktionary-hr	abends	replace	a la tarda	navečer	-	a la tarda is not Croatian; abends is navečer
+de-hr-ai	Abflug	first	polijetanje; odlet	-	-	"vrijeme polijetanja" leads; plain meaning is departure/take-off
+de-hr-ai	abnehmen	add	-	smršavjeti	-	lose weight is the missing A2 sense; skinuti is already line 1, so not added again
+de-hr-ai	Abschluss	first	završetak (školovanja); diploma	-	-	everyday sense is school/degree completion, not sealing/insulation
+dewiktionary-hr	Abteilung	replace	odeljenje	odjel	-	odeljenje is ekavian Serbian; Croatian is odjel
+de-hr-ai	Achtung	first	pozor!; pažnja!	-	-	A2 Achtung is mainly the warning pozor!/pažnja!
+dewiktionary-hr	Angst	add	-	strah	-	line leads with clinical anksioznost; everyday Angst is strah
+de-hr-ai	Anlage	first	prilog (dokumenta)	-	-	everyday B1 sense is an attachment (in der Anlage); aptitude is rare
+de-hr-ai	anmachen	first	upaliti, uključiti	-	-	A2 meaning is to switch on (upaliti, uključiti), not dress a salad
+de-hr-ai	anmelden	first	prijaviti; prijaviti se; upisati	-	-	A2 meaning is to register (prijaviti se)
+de-hr-ai	anrufen	first	nazvati (telefonom)	-	-	A1 meaning is nazvati (telefonom)
+de-hr-ai	anstecken	first	zaraziti	-	-	B1 everyday meaning is to infect (zaraziti), not 'pin on'
+dewiktionary-hr	Anwalt	replace	odvjetnik fiškal	odvjetnik	-	malformed gloss (two words run together); fiškal is dialectal
+de-hr-ai	aufladen	first	napuniti (bateriju); puniti	-	-	everyday B1 meaning is to charge a battery/phone (napuniti)
+de-hr-ai	Aufsatz	first	sastavak; školski sastav	-	-	learners write school essays (sastavak); 'article; treatise' is secondary
+de-hr-ai	ausdrücken	first	izraziti, izražavati	-	-	everyday sense is to express; squeezing out is secondary
+de-hr-ai	Ausgabe	first	izdatak; trošak	-	-	everyday meaning is expense (izdatak; trošak), not 'handing out'
+de-hr-ai	ausgezeichnet	first	izvrstan; odličan	-	-	everyday sense is izvrstan/odličan, not odlikovan
+de-hr-ai	ausziehen	add	-	iseliti se ; svući se	-	A2 sense "move out" is missing; first line is izvući
+dewiktionary-hr	Autobahn	replace	autoput; autocesta	autocesta	-	autoput is Serbian, so a replace (not an add) is the right action; whole line text written to avoid keeping the Serbianism first on the line
+dewiktionary-hr	Bad	add	-	kupaonica	-	kupanje is 'bathing'; the everyday room das Bad is kupaonica
+dewiktionary-hr	baden	add	-	kupati se	-	oprati means to wash; baden is to bathe/swim
+de-hr-ai	Bahn	first	željeznica; vlak; tramvaj	-	-	A1 Bahn means railway/train/tram, not path
+dewiktionary-hr	bald	add	-	uskoro	-	skoro in standard Croatian mainly means 'almost'; bald is uskoro
+de-hr-ai	Band	add	-	glazbeni sastav ; bend	die Band, die Bands	die Band (music group) is another gender than the listed das Band and is the everyday B1 meaning; standard glazbeni sastav first, separators fixed
+de-hr-ai	Bar	first	bar; šank	-	-	everyday Bar is a bar/šank, not the pressure unit
+de-hr-ai	bar	first	u gotovini, gotovinom	-	-	everyday B1 sense is cash (bar bezahlen); gol is rare
+de-hr-ai	Behandlung	first	liječenje; terapija	-	-	everyday sense is medical treatment
+de-hr-ai	beibringen	first	naučiti (nekoga); poučiti	-	-	naučiti (nekoga) is the everyday meaning (jemandem etwas beibringen)
+de-hr-ai	Beitrag	first	prilog; doprinos	-	-	everyday meaning is contribution/post (prilog; doprinos); membership fee is secondary
+de-hr-ai	beschreiben	first	opisati, opisivati	-	-	"ispisati; popisati" leads; everyday meaning is opisati
+de-hr-ai	beschweren	first	žaliti se; prigovarati	-	-	B1 word is sich beschweren (žaliti se)
+de-hr-ai	besetzt	first	zauzet	-	-	everyday meaning is occupied/engaged (zauzet)
+de-hr-ai	Betrieb	first	poduzeće; tvrtka; pogon	-	-	everyday B1 meaning is company/firm (poduzeće; tvrtka), not 'activity; traffic'
+de-hr-ai	bewerben	first	prijaviti se (za posao); kandidirati se	-	-	everyday meaning is to apply for a job, not "strive"
+de-hr-ai	Bildung	first	obrazovanje; naobrazba	-	-	everyday meaning is education (obrazovanje), not 'formation'
+dewiktionary-hr	blau	replace	plava	plav	-	adjective should be in masculine base form plav
+dewiktionary-hr	Bohne	replace	pasulj	grah	-	pasulj is Serbian; Croatian is grah
+dewiktionary-hr	braten	add	-	pržiti	-	peći is bake/roast in the oven; everyday braten (in der Pfanne) is pržiti
+dewiktionary-hr	braun	replace	braon; smeđ	smeđ	-	braon is Serbian; plain replace would give "smeđ; smeđ", so whole line text written
+dewiktionary-hr	Briefumschlag	replace	kuverta	omotnica	-	kuverta is a colloquial Germanism; standard Croatian is omotnica
+de-hr-ai	buchen	first	rezervirati	-	-	"bukov" (beechen) leads; A2 meaning is to book (rezervirati)
+de-hr-ai	buchstabieren	replace	sricati; spelovati	sricati; slovkati	-	spelovati is a colloquial non-standard form
+de-hr-ai	cool	first	super; kul	-	-	everyday cool = super/kul
+de-hr-ai	dadurch	first	time; na taj način	-	-	time, na taj način is the everyday meaning; kroz to/tuda is rare
+de-hr-ai	daher	first	stoga, zato; zbog toga	-	-	stoga, zato is the everyday meaning at B1
+dewiktionary-hr	Decke	replace	deka	pokrivač	-	deka is colloquial; standard Croatian is pokrivač
+dewiktionary-hr	Doktor	replace	lječnik	liječnik	-	misspelt; Croatian is liječnik
+de-hr-ai	draußen	replace	vani; napolju	vani	-	napolju is a Serbianism
+dewiktionary-hr	drucken	replace	štampati; tiskati	tiskati; ispisati	-	štampati is Serbian; whole line rewritten so the standard tiskati leads, ispisati (printer) second
+de-hr-ai	durchfallen	first	pasti (na ispitu)	-	-	everyday meaning is to fail an exam (pasti na ispitu)
+dewiktionary-hr	eher	replace	pre	prije	-	Serbian ekavian form; Croatian is prije
+dewiktionary-hr	Eimer	replace	kofa	kanta	-	kofa is regional/colloquial; standard Croatian is kanta (vjedro stays)
+de-hr-ai	einfallen	first	sjetiti se; pasti na pamet	-	-	sjetiti se / pasti na pamet is the everyday meaning (mir fällt ein)
+de-hr-ai	eingeben	first	unijeti; upisati (u računalo)	-	-	everyday meaning is to enter/type into a computer (unijeti; upisati), not 'administer medicine'
+de-hr-ai	Einrichtung	first	namještaj, uređenje	-	-	everyday sense is furnishings of a flat; founding is formal
+dewiktionary-hr	Einstellung	add	-	stav	-	postavka is only the technical setting; at B1 Einstellung is mainly attitude (stav)
+de-hr-ai	einziehen	first	useliti se	-	-	A2 meaning is to move in (useliti se), not march in
+de-hr-ai	Empfang	first	recepcija	-	-	beginners meet Empfang as hotel reception; signal reception is technical
+de-hr-ai	endlich	first	napokon; konačno	-	-	everyday sense is napokon, not konačan
+de-hr-ai	Entschuldigung	replace	izvinjenje	ispričavanje	-	izvinjenje is Serbian; Croatian isprika/ispričavanje
+dewiktionary-hr	erfahren	first	saznati	-	-	B1 meaning is to find out (saznati)
+dewiktionary-hr	Erinnerung	add	-	sjećanje ; uspomena	-	podsjećanje is only reminding; the everyday meaning memory is missing
+dewiktionary-hr	Essig	replace	sirće	ocat	-	sirće is Serbian/Bosnian; Croatian is ocat
+dewiktionary-hr	Fabrik	replace	fabrika; tvornica	tvornica	-	fabrika is Serbian; plain replace would give "tvornica; tvornica", so whole line text written
+de-hr-ai	Fach	first	predmet (školski)	-	-	'polje (zida)' is technical; everyday meaning is school subject (predmet)
+de-hr-ai	Fall	first	slučaj	-	-	B1 meaning is case (slučaj), not fall
+de-hr-ai	faul	first	lijen	-	-	A2 meaning is lazy (lijen), rotten is secondary
+dewiktionary-hr	Februar	replace	februar; veljača	veljača	-	februar is the Serbian month name; plain replace would duplicate veljača, so whole line text written
+de-hr-ai	Film	first	film	-	-	everyday film (movie), not sloj/opna
+dewiktionary-hr	fliegen	replace	leteti	letjeti	-	ekavian (Serbian) form
+dewiktionary-hr	fliegen	replace	izleteti	izletjeti	-	ekavian (Serbian) form
+de-hr-ai	flirten	replace	flertovati	flertati	-	flertovati is the Serbian verb form; Croatian is flertati
+dewiktionary-hr	Flur	add	-	hodnik	-	koridor is formal/technical; everyday hallway is hodnik
+dewiktionary-hr	Fuß	add	-	stopalo	-	noga is the leg (Bein); the foot is stopalo
+de-hr-ai	fühlen	first	osjećati se	-	-	everyday sense is to feel (osjećati se), not opipati
+de-hr-ai	gar	first	nimalo; uopće (u „gar nicht“)	-	-	A2 gar is in "gar nicht" (nimalo), not kuhan
+dewiktionary-hr	Garten	replace	bašta; vrt; bašča; gradina	vrt; bašča; gradina	-	bašta is Serbian/Bosnian; plain replace would duplicate vrt, so whole line text written
+de-hr-ai	Gehalt	first	plaća	-	-	A2 meaning is salary (das Gehalt, plaća)
+dewiktionary-hr	gehen	add	-	ići	-	hodati is only 'walk'; everyday gehen (ich gehe nach Hause) is ići
+de-hr-ai	gemein	first	podao; zloban; zao	-	-	podao, zloban is the everyday meaning (Das ist gemein!)
+de-hr-ai	gerade	first	upravo; baš sada	-	-	A2 gerade is mainly the adverb upravo/baš sada
+dewiktionary-hr	Geschäft	first	prodavaonica	-	-	A2 Geschäft is a shop (prodavaonica)
+dewiktionary-hr	Gesellschaft	first	društvo	-	-	društvo (society, company) is the everyday meaning
+dewiktionary-hr	Gewinner	replace	pobednik	pobjednik	-	Serbian ekavian form; Croatian is pobjednik
+dewiktionary-hr	Glas	add	-	čaša	-	drinking glass čaša missing; staklo is only the material
+de-hr-ai	glauben	first	vjerovati; misliti; smatrati	-	-	'Ich glaube' = mislim/vjerujem; religious sense should not lead
+dewiktionary-hr	Haar	first	kosa	-	-	everyday kosa (die Haare), not dlaka/vlakno
+de-hr-ai	Hamburger	first	hamburger	-	-	beginners mean the food (hamburger), not a resident of Hamburg
+dewiktionary-hr	Handwerker	replace	zanatlija	obrtnik	-	zanatlija is the Serbian/colloquial form; standard Croatian is obrtnik
+de-hr-ai	hauptsächlich	first	uglavnom; pretežno; ponajviše	-	-	used mostly as the adverb uglavnom, not the adjective glavni
+de-hr-ai	Haushalt	first	kućanstvo	-	-	A2 meaning is household (kućanstvo), not budget
+dewiktionary-hr	Haustier	replace	domaċa životinja	domaća životinja	-	written with Maltese ċ instead of Croatian ć
+dewiktionary-hr	Haustier	add	-	kućni ljubimac	-	Haustier for a beginner is a pet (kućni ljubimac), not farm animal
+dewiktionary-hr	Heft	add	-	bilježnica	-	exercise book is bilježnica; sveska is kept second because it is correct Croatian for a Heft = issue/volume of a publication
+de-hr-ai	Herd	first	štednjak	-	-	everyday meaning is cooker/stove (štednjak), not hearth
+dewiktionary-hr	Herr	first	gospodin	-	-	nominative gospodin should lead, not the vocative gospodine
+dewiktionary-hr	Hinweis	add	-	napomena ; uputa	-	savjet is advice (Rat); Hinweis is a note/hint/instruction
+dewiktionary-hr	historisch	replace	istoriski; povijesni	povijesni; historijski	-	istoriski is Serbian and misspelt; whole line rewritten so the standard povijesni leads, historijski second
+dewiktionary-hr	immer	replace	uvek	uvijek	-	ekavian (Serbian) form; standard Croatian is uvijek
+dewiktionary-hr	Januar	replace	januar; siječanj	siječanj	-	januar is the Serbian month name; plain replace would duplicate siječanj, so whole line text written
+dewiktionary-hr	Jazz	replace	džez	jazz	-	džez is the Serbian transcription; Croatian writes jazz
+dewiktionary-hr	Junge	replace	dјečak	dječak	-	Cyrillic ј (U+0458) in dječak
+de-hr-ai	Kakao	first	kakao (napitak)	-	-	beginner meaning is the drink, not the cacao bean
+dewiktionary-hr	Kaninchen	replace	kunič	kunić	-	misspelt; the Croatian word is kunić
+dewiktionary-hr	Kerze	replace	svјećica	svjećica	-	Cyrillic ј in svјećica
+dewiktionary-hr	Kind	replace	dijete; dite	dijete	-	dite is ikavian dialect; plain replace would duplicate dijete, so whole line text written
+dewiktionary-hr	Kino	replace	kino; bioskop	kino	-	bioskop is Serbian; plain replace would give "kino; kino", so whole line text written
+dewiktionary-hr	klein	add	-	malen ; mali	-	malo is the adverb 'a little' (ein bisschen), not the adjective small
+de-hr-ai	klicken	first	kliknuti, klikati	-	-	everyday meaning is to click (kliknuti)
+de-hr-ai	Knopf	replace	gumb; dugme	gumb	-	dugme is a Serbian/Bosnian form; standard Croatian is gumb
+dewiktionary-hr	Konflikt	add	-	sukob	-	nesporazum means misunderstanding (Missverständnis); Konflikt is sukob
+de-hr-ai	Konto	first	račun (u banci)	-	-	bank account is račun, "konto" is accounting jargon
+dewiktionary-hr	Kraft	replace	moč	moć	-	misspelt; Croatian is moć
+dewiktionary-hr	Kraft	first	snaga; moć	-	-	snaga is the everyday meaning; sila is the physics term
+dewiktionary-hr	Krankenschwester	add	-	medicinska sestra	-	standard name of the profession is medicinska sestra
+dewiktionary-hr	Kunde	add	-	kupac ; klijent	-	stranka is a client at an office; shop customer is kupac/klijent
+dewiktionary-hr	Kurs	first	tečaj	-	-	A1 meaning is tečaj (Deutschkurs), not smjer
+dewiktionary-hr	Kürbis	replace	buća; buča; bundeva; tikva	buča; bundeva; tikva	-	buća is non-standard; plain replace would duplicate buča, so whole line text written
+de-hr-ai	laden	first	puniti; napuniti (bateriju)	-	-	charging (Handy laden) / loading is everyday; loading a weapon is not
+dewiktionary-hr	Land	first	zemlja	-	-	plain zemlja; line 1 adds odd rt/ledina
+de-hr-ai	landen	first	sletjeti, slijetati; prizemljiti se	-	-	sletjeti (planes) is the everyday meaning, not landing a ship
+de-hr-ai	Lehre	first	naukovanje; zanat	-	-	at B1 Lehre is mainly apprenticeship (naukovanje), not 'doctrine/theory'
+de-hr-ai	leid	add	-	žao (es tut mir leid = žao mi je)	-	A1 use is 'es tut mir leid'; listed adjective senses mislead
+de-hr-ai	lieber	replace	radije; rađe	radije	-	rađe is non-standard
+de-hr-ai	liken	first	lajkati; označiti sa „sviđa mi se“	-	-	liken means to like a post (lajkati), not 'love; be pleased by'
+dewiktionary-hr	Literatur	replace	stručana literatura	stručna literatura	-	misspelt: stručana -> stručna
+dewiktionary-hr	Literatur	replace	muzička literatura	glazbena literatura	-	muzička is Serbian/non-standard; Croatian glazbena
+de-hr-ai	locker	first	opušten; ležeran	-	-	opušten, ležeran is the everyday meaning; rahao is about soil
+de-hr-ai	logisch	first	logičan	-	-	everyday adjective is logičan; logički means pertaining to logic
+de-hr-ai	lohnen	first	isplatiti se; vrijediti	-	-	B1 word is sich lohnen (isplatiti se)
+de-hr-ai	los	first	događa se nešto (u „was ist los?“)	-	-	A2 los is mainly "Was ist los?", not slobodan
+dewiktionary-hr	lüften	replace	luftirati	prozračiti	-	luftirati is a regional colloquial Germanism, not standard Croatian
+de-hr-ai	machen	first	raditi; činiti; obaviti	-	-	everyday raditi/činiti; 'učiniti (nekakvim)' is a narrower causative sense
+dewiktionary-hr	manchmal	add	-	ponekad	-	katkat is rare/archaic; everyday word is ponekad
+de-hr-ai	Mannschaft	first	momčad, ekipa	-	-	beginners meet Mannschaft as a sports team (momčad)
+de-hr-ai	Marke	first	marka; brend	-	-	everyday sense is brand (marka)
+de-hr-ai	meinetwegen	first	što se mene tiče; neka bude; može	-	-	everyday use is "fine by me" (što se mene tiče; neka bude)
+de-hr-ai	Messe	first	sajam	-	-	B1 meaning is trade fair (sajam); mass (misa) is secondary for learners
+de-hr-ai	Mikrowelle	add	-	mikrovalna pećnica ; mikrovalna	-	mikroval is the microwave (radiation) itself; the kitchen appliance is mikrovalna pećnica
+de-hr-ai	mitbekommen	first	primijetiti; čuti; shvatiti	-	-	everyday meaning is to notice/catch (primijetiti; čuti), not 'get to take along'
+dewiktionary-hr	Mitte	add	-	sredina	-	polovica is half (Hälfte); Mitte is middle/centre
+de-hr-ai	Mode	first	moda	-	-	"običaj; navika" leads; everyday meaning is fashion (moda)
+dewiktionary-hr	Musik	replace	muzika; glazba	glazba	-	glazba is the standard word; plain replace would give "glazba; glazba", so whole line text written
+dewiktionary-hr	Musiker	replace	muzičar	glazbenik	-	muzičar is Serbian-leaning; standard Croatian is glazbenik
+de-hr-ai	mögen	first	voljeti; sviđati se	-	-	everyday meaning is voljeti/sviđati se; the modal 'possibility' sense should not lead
+de-hr-ai	nachholen	first	nadoknaditi; nadoknađivati	-	-	everyday meaning is to make up for/catch up (nadoknaditi)
+de-hr-ai	Note	first	ocjena	-	-	A2 meaning is school grade (ocjena), not musical note
+de-hr-ai	null	first	nula	-	-	null is the number zero (nula), not nikakav
+de-hr-ai	nämlich	first	naime; to jest	-	-	isti is an archaic adjectival use; the everyday adverb is naime
+dewiktionary-hr	oft	replace	neretko	nerijetko	-	ekavian (Serbian) form
+de-hr-ai	operieren	first	operirati	-	-	everyday sense is surgery (operirati)
+dewiktionary-hr	Orange	replace	naranča / narandža; portakal	naranča	-	narandža is Serbian, portakal dialectal
+dewiktionary-hr	Orange	replace	gorka naranča / gorka narandža; kisela naranča / kisela narandža	gorka naranča; kisela naranča	-	narandža is Serbian
+de-hr-ai	Ordnung	first	red; urednost	-	-	everyday red (in Ordnung = u redu), not organizacija/ustroj
+dewiktionary-hr	Ort	replace	mesto	mjesto	-	ekavian (Serbian) form
+dewiktionary-hr	Ort	replace	meštani	mještani	-	ekavian (Serbian) form
+dewiktionary-hr	paar	add	-	nekoliko ; par	-	paran means 'even (number)'; ein paar is nekoliko / par
+dewiktionary-hr	Partei	add	-	stranka	-	"partija" for a political party is Serbian/Yugoslav-era usage; the standard Croatian word is stranka
+dewiktionary-hr	Party	add	-	zabava ; tulum	-	parti is not standard Croatian; everyday is zabava / tulum
+de-hr-ai	passieren	first	dogoditi se; desiti se	-	-	everyday sense is dogoditi se, not proći
+dewiktionary-hr	Pech	replace	peh	loša sreća	-	peh is a colloquial Germanism; standard Croatian is loša sreća / nesreća
+de-hr-ai	persönlich	replace	osobno; lično	osobno	-	lično is a Serbianism; Croatian uses osobno (already present)
+dewiktionary-hr	Persönlichkeit	replace	ličnost	osobnost	-	ličnost is the Serbian form; Croatian standard is osobnost
+de-hr-ai	Plastik	first	plastika	-	-	everyday meaning is plastic (plastika), not sculpture
+de-hr-ai	Plätzchen	first	keks; kolačić	-	-	everyday meaning is biscuit/cookie (keks; kolačić), not 'little place'
+dewiktionary-hr	Postkarte	add	-	razglednica	-	the everyday picture postcard is razglednica; dopisnica is a plain postal card
+dewiktionary-hr	praktisch	first	praktičan	-	-	everyday sense is praktičan, not spretan
+de-hr-ai	Presse	first	tisak; novinstvo	-	-	tisak (the press) is the everyday meaning; preša is technical
+dewiktionary-hr	prost	add	-	živjeli	-	the everyday Croatian toast is živjeli
+de-hr-ai	Prüfung	first	ispit	-	-	beginner meaning is exam (ispit)
+dewiktionary-hr	Rad	add	-	bicikl	-	at A2 Rad is mostly short for Fahrrad (bicikl); kotač stays second
+de-hr-ai	Regierung	first	vlada	-	-	vlada (government) is the everyday meaning
+dewiktionary-hr	riechen	replace	smrdeti	smrdjeti	-	ekavian (Serbian) form
+de-hr-ai	Rolle	first	uloga	-	-	uloga is the everyday meaning; valjak/kolotur are technical
+dewiktionary-hr	Sahne	add	-	vrhnje ; slatko vrhnje	-	"kajmak" leads, which is a different dairy product; Sahne is (sweet) cream
+dewiktionary-hr	sauer	add	-	kiseo	-	the basic meaning sour (kiseo) is missing; rezak comes first
+de-hr-ai	Scheibe	first	kriška; šnita	-	-	beginner meaning is slice (kriška), e.g. Scheibe Brot
+dewiktionary-hr	Schiff	add	-	brod	-	lađa (archaic/Serbian-leaning) shows first; everyday Croatian word is brod
+de-hr-ai	Schild	add	-	natpis ; znak ; ploča	das Schild, die Schilder	das Schild (sign) is another gender than the listed der Schild (shield) and is the everyday B1 meaning; separators fixed to " ; "
+de-hr-ai	Schirm	first	kišobran	-	-	everyday meaning is umbrella (kišobran)
+de-hr-ai	schmecken	first	prijati, svidjeti se; biti ukusan	-	-	Es schmeckt = ukusno je; kušati is secondary
+de-hr-ai	Schmuck	first	nakit	-	-	everyday meaning is jewellery (nakit)
+dewiktionary-hr	schwarz	replace	crna	crn	-	feminine form given; adjective citation form is crn
+dewiktionary-hr	Schüssel	replace	satelitski tanjir	satelitski tanjur	-	"tanjir" is Serbian; Croatian is tanjur
+de-hr-ai	Sendung	first	emisija	-	-	beginners meet Sendung as a TV/radio programme (emisija)
+de-hr-ai	Sinn	first	smisao; značenje	-	-	smisao is the everyday meaning (Sinn machen, keinen Sinn), not the sense organ
+dewiktionary-hr	solange	add	-	dok ; sve dok	-	dokle means how far/till when (archaic); the conjunction solange is dok / sve dok
+de-hr-ai	sondern	first	nego; već	-	-	A2 sondern is the conjunction nego/već
+dewiktionary-hr	Sportler	replace	sportista	sportaš	-	sportista is Serbian; Croatian is sportaš
+dewiktionary-hr	Stelle	add	-	mjesto	-	core meaning is place/spot (an dieser Stelle); radno mjesto is only the job sense
+de-hr-ai	Stift	first	olovka, kemijska olovka	-	-	A1 Stift is a pen/pencil (olovka), not a peg
+dewiktionary-hr	still	replace	bezšuman	bešuman	-	misspelt; standard Croatian is bešuman
+dewiktionary-hr	still	first	tih	-	-	tih is the everyday meaning, bezšuman is rare
+de-hr-ai	stimmen	first	biti točan; biti istina	-	-	everyday "das stimmt" = biti točan, not tuning an instrument
+de-hr-ai	Stock	first	kat	-	-	A2 Stock is a storey (kat), as in "im 2. Stock"
+de-hr-ai	Stopp	first	zaustavljanje; stanka	-	-	der Stopp is a halt/stop (zaustavljanje), not a bus stop (stanica)
+dewiktionary-hr	Straße	first	ulica	-	-	in towns Straße is ulica; cesta is the road
+de-hr-ai	Studium	first	studij	-	-	everyday meaning is university studies (studij)
+dewiktionary-hr	Talent	replace	talenat	talent	-	talenat is the Serbian form; Croatian is talent
+dewiktionary-hr	Tasche	first	torba	-	-	torba is the everyday bag; džep is Hosentasche
+dewiktionary-hr	tauschen	add	-	zamijeniti	-	promijeniti is to change; tauschen is to swap/exchange (zamijeniti)
+dewiktionary-hr	teilen	replace	deliti	dijeliti	-	Serbian ekavian form; Croatian is dijeliti
+dewiktionary-hr	teilen	replace	podeliti	podijeliti	-	Serbian ekavian form; Croatian is podijeliti
+dewiktionary-hr	teilen	replace	razdeliti	razdijeliti	-	Serbian ekavian form; Croatian is razdijeliti
+dewiktionary-hr	teilweise	replace	djelimičan	djelomičan	-	djelimičan is Serbian/Bosnian; Croatian djelomičan
+dewiktionary-hr	teilweise	replace	u djelovima	u dijelovima	-	ekavian/ikavian-style misspelling; Croatian dijelovima
+dewiktionary-hr	teilweise	replace	jednim djelom	jednim dijelom	-	misspelt; Croatian dijelom
+dewiktionary-hr	teilweise	add	-	djelomično	-	adverb 'partly' (standard Croatian djelomično) missing; W lines use Serbian/Bosnian forms
+de-hr-ai	Termin	first	sastanak; termin	-	-	everyday termin/sastanak (Arzttermin), not rok
+dewiktionary-hr	Tier	replace	zver	zvijer	-	ekavian (Serbian) form; standard Croatian is zvijer
+de-hr-ai	tippen	first	tipkati; utipkati	-	-	beginners meet tippen as typing (tipkati), not 'tap lightly'
+de-hr-ai	toll	first	sjajan; super; odličan	-	-	A1 meaning is sjajan/super; 'lud' is archaic for beginners
+dewiktionary-hr	Tor	replace	kapija	vrata; vratnice; kapija	-	vrata/vratnice are the standard words, but kapija is a correct (if regional) Croatian word, so kept after them rather than removed
+dewiktionary-hr	Tourist	replace	turista	turist	-	turista is the Serbian form; Croatian is turist
+dewiktionary-hr	Transport	replace	prevoz	prijevoz	-	prevoz is the ekavian/Serbian form; Croatian is prijevoz
+de-hr-ai	Tüte	first	vrećica	-	-	everyday meaning is bag (vrećica), not cone
+de-hr-ai	unbedingt	first	svakako, obavezno; nužno	-	-	the adverb svakako/obavezno (unbedingt kommen) is the everyday use
+dewiktionary-hr	ungefähr	add	-	otprilike	-	only adjective forms listed; the everyday adverb is otprilike
+de-hr-ai	Unterhaltung	first	razgovor	-	-	everyday senses are conversation/entertainment, not upkeep
+dewiktionary-hr	Unterschrift	replace	podpis	potpis	-	misspelt; standard Croatian is potpis
+de-hr-ai	Veranstaltung	first	priredba; manifestacija; događaj	-	-	everyday meaning is the event (priredba; događaj), not the act of organising
+de-hr-ai	verbessern	first	poboljšati, poboljšavati; unaprijediti	-	-	main sense is to improve; correcting is secondary
+de-hr-ai	verbinden	first	spojiti, spajati; povezati, povezivati	-	-	spojiti, povezati is the everyday meaning; bandaging is secondary
+de-hr-ai	verhalten	first	ponašati se	-	-	B1 word is sich verhalten (ponašati se), not the adjective
+dewiktionary-hr	Verkehr	replace	promet; razmena	promet; razmjena	-	"razmena" is Serbian ekavian; Croatian is razmjena
+de-hr-ai	vermissen	first	nedostajati (kome); žaliti za	-	-	everyday sense is to miss someone (nedostajati)
+de-hr-ai	verschlafen	first	uspavati se; prespavati	-	-	everyday B1 use is the verb 'oversleep' (uspavati se), not the adjective
+de-hr-ai	verschreiben	first	propisati (lijek)	-	-	everyday meaning is to prescribe (propisati lijek); 'make a writing slip' is reflexive and rarer
+de-hr-ai	vielmals	first	mnogo; puno; najljepše (hvala)	-	-	used in "danke vielmals" (puno/najljepše hvala), not "often"
+dewiktionary-hr	Vorgesetzter	replace	prepostavljeni	pretpostavljeni	-	misspelt (missing t)
+dewiktionary-hr	vorher	replace	pre; prije	prije; ranije	-	pre is Serbian ekavian; whole line rewritten so the standard prije leads, ranije second
+de-hr-ai	vorkommen	first	dogoditi se, događati se	-	-	everyday sense is to happen/occur; stepping forward is rare
+de-hr-ai	vorstellen	first	predstaviti; upoznati	-	-	A2 sense is predstaviti (se)/zamisliti, not pomaknuti naprijed
+de-hr-ai	Wechselgeld	replace	kusur	vraćeni novac	-	kusur is colloquial/Serbian; standard Croatian vraćeni novac
+de-hr-ai	wehtun	first	boljeti	-	-	everyday "es tut weh" = boljeti
+dewiktionary-hr	weit	first	daleko	-	-	everyday daleko, not obširno
+dewiktionary-hr	wer	replace	ko; tko	tko	-	ko is Serbian/colloquial; plain replace would give "tko; tko", so whole line text written
+de-hr-ai	wert	first	vrijedan	-	-	vrijedan is the everyday meaning; cijenjen/drag is the formal werter
+dewiktionary-hr	Wettbewerb	replace	natjecanje; takmičenje	natjecanje	-	takmičenje is a Serbian/Bosnian form
+dewiktionary-hr	Wettbewerb	replace	natjecanje; takmičenje; konkurencija	natjecanje; konkurencija	-	takmičenje is a Serbian/Bosnian form
+de-hr-ai	Wiederhören	first	doviđenja (na telefonu, u „auf Wiederhören“)	-	-	auf Wiederhören = telephone goodbye; "ponovno slušanje" misleads
+de-hr-ai	Wiedersehen	first	doviđenja	-	-	A1 use is Auf Wiedersehen = doviđenja
+dewiktionary-hr	Wirtschaft	first	gospodarstvo; ekonomija	-	-	everyday meaning is economy (gospodarstvo; ekonomija), not 'household'
+de-hr-ai	wunderbar	first	divan; predivan	-	-	everyday sense is divan, not čudesan
+dewiktionary-hr	Zahnarzt	replace	zubni ljekar	zubni liječnik	-	ljekar is Serbian/Bosnian; standard Croatian is liječnik
+dewiktionary-hr	Zeh	add	-	nožni prst	-	palac na nozi is only the big toe; Zeh is any toe
+dewiktionary-hr	Zeitung	add	-	novine	-	novina means 'novelty'; the newspaper is novine (plural)
+dewiktionary-hr	Zentrum	first	središte; centar	-	-	"žiža" (focus) leads; everyday is središte/centar
+de-hr-ai	Zeugnis	first	svjedodžba; potvrda	-	-	A2 meaning is school report/certificate (svjedodžba)
+de-hr-ai	zurückrufen	first	uzvratiti poziv; nazvati natrag	-	-	everyday meaning is to call back on the phone
+de-hr-ai	überlegen	first	razmisliti; razmišljati	-	-	the verb (razmisliti) is far more common for learners than the adjective nadmoćan
+dewiktionary-hr	üblich	replace	uobičajan	uobičajen	-	misspelt/non-standard form; standard is uobičajen
+dewiktionary-hr	üblich	replace	uobičajno	uobičajeno	-	misspelt/non-standard form; standard adverb is uobičajeno
