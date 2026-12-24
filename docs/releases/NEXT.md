@@ -10,9 +10,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
-- **Easy reading in German, Russian, Portuguese and Malay.** The Reader's graded readers now have fifteen short texts in
-  each of these languages, five at each of A1, A2 and B1: stories, dialogues and simple texts about everyday life
-  (a bakery, the doctor, sorting rubbish, the Moscow metro, a dacha weekend, a Lisbon café, the Santos Populares, Hari Raya, durian),
+- **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now
+  have fifteen short texts in each of these languages, five at each of A1, A2 and B1 (Korean: ten, at the Beginner and
+  Intermediate levels): stories, dialogues and simple texts about everyday life
+  (a bakery, the doctor, sorting rubbish, the Moscow metro, a dacha weekend, a Lisbon café, the Santos Populares, Hari Raya, durian, free tapas in Granada, the Camino de Santiago, Joninės, the Curonian Spit, kimjang, Chuseok),
   each checked against the language's word levels, with the few harder words explained. Open them from the **Graded**
   tile. Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **German grammar explained in English.** The 109 German grammar lessons (≈ A1–B2), until now explained only in

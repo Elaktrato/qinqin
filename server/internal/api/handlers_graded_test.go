@@ -32,9 +32,9 @@ func TestGradedCatalogue(t *testing.T) {
 		decodeJSON(t, resp, &out)
 		return out.Texts
 	}
-	all, zh, ja, es := get(""), get("?language=zh"), get("?language=ja"), get("?language=es")
-	if len(all) != 95 || len(zh) != 20 || len(ja) != 15 || es == nil || len(es) != 0 {
-		t.Fatalf("all %d, zh %d, ja %d, es %v", len(all), len(zh), len(ja), es)
+	all, zh, ja, fr := get(""), get("?language=zh"), get("?language=ja"), get("?language=fr")
+	if len(all) != 135 || len(zh) != 20 || len(ja) != 15 || fr == nil || len(fr) != 0 {
+		t.Fatalf("all %d, zh %d, ja %d, fr %v", len(all), len(zh), len(ja), fr)
 	}
 	if resp := doJSON(t, http.MethodGet, ts.URL, "/api/library/graded?language=Z!", alice, nil); resp.StatusCode != http.StatusBadRequest {
 		t.Fatalf("bad language: status = %d, want 400", resp.StatusCode)

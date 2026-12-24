@@ -27,7 +27,7 @@ func TestShippedFiles(t *testing.T) {
 			t.Errorf("%s: the attribution does not say the texts were reviewed by agents", f.Language)
 		}
 	}
-	want := []string{"de", "ja", "ms", "pt", "ru", "zh"}
+	want := []string{"de", "es", "ja", "ko", "lt", "ms", "pt", "ru", "zh"}
 	if !slices.Equal(langs, want) {
 		t.Fatalf("languages %v, want %v", langs, want)
 	}
@@ -106,15 +106,24 @@ func TestCatalogue(t *testing.T) {
 	all := graded.Catalogue("")
 	zh := graded.Catalogue("zh")
 	ja := graded.Catalogue("ja")
-	de, ru, pt, ms := graded.Catalogue("de"), graded.Catalogue("ru"), graded.Catalogue("pt"), graded.Catalogue("ms")
-	if len(all) != len(zh)+len(ja)+len(de)+len(ru)+len(pt)+len(ms) || len(zh) != 20 || len(ja) != 15 || len(de) != 15 || len(ru) != 15 || len(pt) != 15 || len(ms) != 15 {
-		t.Fatalf("catalogue: %d all, %d zh, %d ja, %d de, %d ru, %d pt, %d ms", len(all), len(zh), len(ja), len(de), len(ru), len(pt), len(ms))
+	words := map[string]int{"de": 15, "ru": 15, "pt": 15, "ms": 15, "es": 15, "lt": 15, "ko": 10}
+	sum := len(zh) + len(ja)
+	for language, want := range words {
+		n := len(graded.Catalogue(language))
+		if n != want {
+			t.Fatalf("catalogue %s: %d texts, want %d", language, n, want)
+		}
+		sum += n
 	}
+	if len(all) != sum || len(zh) != 20 || len(ja) != 15 {
+		t.Fatalf("catalogue: %d all, %d zh, %d ja", len(all), len(zh), len(ja))
+	}
+	de := graded.Catalogue("de")
 	if d := de[0]; d.Scheme != "de-levels" || d.LevelName != "≈ A1" || d.Levels != 3 || d.Length <= 0 {
 		t.Fatalf("de entry = %+v", d)
 	}
-	if len(graded.Catalogue("es")) != 0 {
-		t.Fatal("es is not empty")
+	if len(graded.Catalogue("fr")) != 0 {
+		t.Fatal("fr is not empty")
 	}
 	e := zh[0]
 	if e.Language != "zh" || e.Scheme != "hsk-words" || e.LevelName != "HSK 1" || e.Levels != 4 || e.Length <= 0 || e.Names == nil || e.Glosses == nil || e.HumanReviewed {
