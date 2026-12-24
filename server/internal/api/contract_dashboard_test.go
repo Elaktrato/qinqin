@@ -94,6 +94,8 @@ func TestDashboardRoute(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	// A full health run first, so the answer carries its counts (else health is null) and their keys are checked.
+	readAll(t, doJSON(t, "GET", ts.URL, "/api/admin/health", root, nil))
 	r := doJSON(t, "GET", ts.URL, "/api/admin/dashboard?days=90", root, nil)
 	body := readAll(t, r)
 	if r.StatusCode != 200 || r.Header.Get("Cache-Control") != "no-store" {
@@ -105,6 +107,9 @@ func TestDashboardRoute(t *testing.T) {
 		}
 	}
 	dashboardParts(t, "live", json.RawMessage(body), readDashboardFixture(t).Fields)
+	if strings.Contains(body, `"health":null`) {
+		t.Errorf("the dashboard after a health run has no counts: %s", body)
+	}
 	var out struct {
 		Days  int `json:"days"`
 		Users struct {

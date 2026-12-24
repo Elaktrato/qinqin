@@ -27,6 +27,9 @@ type healthState struct {
 	// gen counts the repairs that ended or began: a run that saw another
 	// generation keeps no counts (they may predate the repair).
 	gen uint64
+	// kept counts the runs whose counts were kept: a caller that waited for
+	// the run lock while another run was kept answers that run's report.
+	kept uint64
 }
 
 // healthCounts is the summary of a quick run: when it ran and the view of
@@ -35,7 +38,8 @@ type healthCounts struct {
 	at      time.Time
 	view    doctor.RequestView
 	summary doctor.Summary
-	kicks   uint64 // the package builder's Kicks when it ran
+	kicks   uint64         // the package builder's Kicks when it ran
+	report  *doctor.Report // the run's report
 }
 
 // dashboardHealthFresh is how long the dashboard shows the counts of the
@@ -48,8 +52,16 @@ const dashboardHealthFresh = 5 * time.Minute
 func (s *adminAPI) quickHealth(r *http.Request, dial func(ctx context.Context, network, addr string) (net.Conn, error)) *doctor.Report {
 	view := s.requestView(r)
 	st := &s.health
+	st.mu.Lock()
+	kept := st.kept
+	st.mu.Unlock()
 	st.run.Lock()
 	defer st.run.Unlock()
+	// A run kept while this caller waited (the admin home's, before the Health
+	// page's) is as fresh as one run now: answer it rather than run again.
+	if rep, ok := s.keptSince(kept, *view); ok {
+		return rep
+	}
 	st.mu.Lock()
 	gen := st.gen
 	st.mu.Unlock()
@@ -61,11 +73,27 @@ func (s *adminAPI) quickHealth(r *http.Request, dial func(ctx context.Context, n
 	if r.Context().Err() == nil && !building && !s.packagesBusy() && s.packageKicks() == kicks {
 		st.mu.Lock()
 		if st.gen == gen {
-			st.last = healthCounts{at: s.now(), view: *view, summary: rep.Summary, kicks: kicks}
+			st.last = healthCounts{at: s.now(), view: *view, summary: rep.Summary, kicks: kicks, report: rep}
+			st.kept++
 		}
 		st.mu.Unlock()
 	}
 	return rep
+}
+
+// keptSince answers the report of a run kept after the caller's count
+// kept, for the same view, while it is still recent.
+func (s *adminAPI) keptSince(kept uint64, view doctor.RequestView) (*doctor.Report, bool) {
+	if _, ok := s.recentCounts(view, s.now()); !ok {
+		return nil, false
+	}
+	st := &s.health
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	if st.kept == kept || st.last.report == nil {
+		return nil, false
+	}
+	return st.last.report, true
 }
 
 // fastHealth runs the quick checks but the slow ones for the request r. It

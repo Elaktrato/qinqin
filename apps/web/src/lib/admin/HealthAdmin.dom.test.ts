@@ -78,7 +78,7 @@ describe('HealthAdmin', () => {
 		expect(screen.queryByTestId('health-pending')).toBeNull();
 	});
 
-	it('says which slow checks did not run when the full run fails after the fast one', async () => {
+	it('says how many slow checks did not run when the full run fails after the fast one', async () => {
 		const fast: HealthAnswer = { ...answer, pending: ['database.integrity', 'database.foreignKeys'] };
 		vi.mocked(api.getHealth).mockImplementation((isFast) =>
 			isFast ? Promise.resolve(fast) : Promise.reject(new Error('timeout'))

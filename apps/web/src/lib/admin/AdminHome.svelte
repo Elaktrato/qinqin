@@ -18,19 +18,18 @@
 	$effect(() => {
 		const d = dashboard.value;
 		if (!d) return;
-		let current = true;
+		// Leaving the page cancels the run, which frees the server for the next page's own run.
+		const stop = new AbortController();
 		health = d.health;
 		if (!d.health) {
-			dashboardHealth(d).then(
+			dashboardHealth(d, stop.signal).then(
 				(h) => {
-					if (current) health = h;
+					if (!stop.signal.aborted) health = h;
 				},
 				() => {}
 			);
 		}
-		return () => {
-			current = false;
-		};
+		return () => stop.abort();
 	});
 	const STAT_LABELS = [
 		'admin.home.stat.people',

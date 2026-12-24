@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Settings -> Admin -> Dashboard (#338, docs/contracts/dashboard/): totals for the whole server, each part linking
 	// to its detail section. Nothing here names a person.
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		dashboardHealth,
@@ -37,27 +37,27 @@
 	let healthError = $state(false);
 	let loads = 0;
 	// The health run in flight: a refresh or another window while it runs waits for the same run (the server runs
-	// one at a time, and the counts do not depend on the window).
+	// one at a time, and the counts do not depend on the window); leaving the page cancels it.
 	let healthRun: Promise<DashboardHealth> | null = null;
+	const stop = new AbortController();
+	onDestroy(() => stop.abort());
 
 	function fillHealth(got: DashboardAnswer): void {
-		if (!healthRun) {
-			const started = dashboardHealth(got);
-			healthRun = started;
-			const done = () => {
-				if (healthRun === started) healthRun = null;
-			};
-			started.then(done, done);
-		}
-		const run = loads;
-		healthRun.then(
+		if (healthRun) return; // its answer fills the counts in
+		const started = dashboardHealth(got, stop.signal);
+		healthRun = started;
+		started.then(
 			(h) => {
-				if (run === loads) health = h;
+				health = h;
 			},
 			() => {
-				if (run === loads) healthError = true;
+				if (!stop.signal.aborted) healthError = true;
 			}
 		);
+		const done = () => {
+			if (healthRun === started) healthRun = null;
+		};
+		started.then(done, done);
 	}
 
 	const bars = $derived(answer ? usageBars(answer.usage, metric as UsageMetric) : []);

@@ -45,8 +45,8 @@ export interface RepairAnswer {
 }
 
 /** GET /api/admin/health: the server's health checks; `fast` leaves out the slow ones (seconds on a large server). */
-export function getHealth(fast = false): Promise<HealthAnswer> {
-	return api<HealthAnswer, 'GET /api/admin/health'>(`/api/admin/health${fast ? '?fast=1' : ''}`);
+export function getHealth(fast = false, signal?: AbortSignal): Promise<HealthAnswer> {
+	return api<HealthAnswer, 'GET /api/admin/health'>(`/api/admin/health${fast ? '?fast=1' : ''}`, { signal });
 }
 
 /** POST /api/admin/health/repair: runs one of the offered repairs. */
