@@ -39,6 +39,9 @@ export interface CourseWord {
 	/** The frequency rank; null when the language's frequency pack has none. */
 	rank: number | null;
 	topics: string[];
+	/** The reading the course names for its word ("Gehalt|das Gehalt, die Gehälter"), which its card is pinned to
+	 * (that reading's meanings; a German noun's article and plural from that line); absent when it names none. */
+	pin?: string;
 	/** The meaning a specialised course names for its word, shown in place of the dictionary's first sense; absent
 	 * when it names none. */
 	meaning?: CourseTitle;
@@ -199,7 +202,8 @@ function decodeWord(v: unknown): CourseWord {
 			isInt(v.entryId) &&
 			(v.rank === null || isInt(v.rank)) &&
 			isStrs(v.topics) &&
-			(v.meaning === undefined || isMeaning(v.meaning))
+			(v.meaning === undefined || isMeaning(v.meaning)) &&
+			(v.pin === undefined || (isStr(v.pin) && v.pin !== ''))
 	);
 	return {
 		key: v.key,
@@ -210,6 +214,7 @@ function decodeWord(v: unknown): CourseWord {
 		entryId: v.entryId,
 		rank: v.rank as number | null,
 		topics: [...v.topics],
+		...(v.pin === undefined ? {} : { pin: v.pin as string }),
 		...(v.meaning === undefined ? {} : { meaning: { ...v.meaning } })
 	};
 }

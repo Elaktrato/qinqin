@@ -200,7 +200,12 @@ article line of dewiktionary-hr, `das Haus, die Häuser`) with one article is dr
 Okabe-Ito blue `#0072b2`, die from vermillion `#d55e00`, das from bluish green `#009e73`, each moved toward the theme's
 text until it reads on the panel (`readableOn`, 4.5:1, as the tone colours). Colour is never the only cue: der has a
 solid underline, die a dashed one, das a dotted one, kept in forced colours, and the gender's name ("masculine (der)")
-is in the text for screen readers and in the tooltip. A noun of two genders (`der/die See`) or none is plain. Where:
+is in the text for screen readers and in the tooltip. A noun of two genders (`der/die See`) or none is plain. A noun
+whose meanings differ in gender or plural has an article line per noun entry (contract 298: `der Gehalt, die Gehalte`
+the content, `das Gehalt, die Gehälter` the salary, each sense tagged with its line): its genders are those of every
+line, so it is plain unless they agree (Bank: die); a card pinned to one of the lines (a course word that names it)
+takes that line alone, for its colour, the article line it shows and the article its typed answer accepts. The reader
+popup names each meaning's line where it changes. Where:
 the headword of a word's page, the front of a vocab card, the reader popup's term, and the singular of an article line
 wherever readings are shown (`ToneText` with type `article`). The der/die/das drill colours its question's noun only after the answer. Web:
 `apps/web/src/lib/aids/genders.ts`, `GenderWord.svelte`.

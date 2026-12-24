@@ -252,7 +252,7 @@ func listedWord(e lexicon.Entry, language, w string) ListWord {
 	}
 	if reading != "" {
 		if r, ok := matchReading(e, language, reading); ok {
-			lw.Reading = r
+			lw.Reading, lw.Pin = r, r
 		}
 	}
 	return lw
@@ -265,7 +265,9 @@ func hasReading(e lexicon.Entry, language, v string) bool {
 	return ok
 }
 
-// matchReading is the entry's reading that v names, as written or in its plain search form.
+// matchReading is the entry's reading that v names, as written or in its plain search form. An article line
+// (German, "das Gehalt, die Gehälter") also names the one article line of the entry with its plural: the dictionaries
+// differ in the genders they list (the Croatian one's "das/der Gehalt, die Gehälter" keeps the Austrian der).
 func matchReading(e lexicon.Entry, language, v string) (string, bool) {
 	l := lang.For(language)
 	for _, r := range e.Readings {
@@ -273,8 +275,23 @@ func matchReading(e lexicon.Entry, language, v string) (string, bool) {
 			return r.Value, true
 		}
 	}
+	if _, plural, ok := strings.Cut(v, ", "); ok {
+		found := ""
+		for _, r := range e.Readings {
+			if _, p, ok := strings.Cut(r.Value, ", "); ok && r.Type == readingArticle && p == plural && r.Value != found {
+				if found != "" {
+					return "", false
+				}
+				found = r.Value
+			}
+		}
+		return found, found != ""
+	}
 	return "", false
 }
+
+// readingArticle is the reading type of a German noun's article line ("das Haus, die Häuser").
+const readingArticle = "article"
 
 // kanaWordID (Japanese) finds a word written in kana by its first kana reading when BestWord does not (いらっしゃる: JMdict
 // heads it with the rare 居らっしゃる and does not mark it usually-kana): the entry whose first reading is the
