@@ -154,6 +154,8 @@ const MAIN_PAGE_GROUPS: [string, (ids: MainIds, learner: Learner) => string[]][]
 			'/flashcards/shared',
 			// The Anki import (#60).
 			'/flashcards/anki',
+			// Listen hands-free.
+			'/flashcards/listen',
 			'/study',
 			'/study/scheduling',
 			'/study/advanced'
