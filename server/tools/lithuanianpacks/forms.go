@@ -67,7 +67,7 @@ var pageTags = map[string]string{
 }
 
 // gramOrder is the order the grammemes of a form page are written in (labelGroups' order).
-var gramOrder = []string{"INFN", "PRTF", "neg", "COMP", "Supr", "pres", "past", "freq", "futr", "cond", "impr", "actv", "pssv",
+var gramOrder = []string{"INFN", "PRTF", "GRND", "neg", "COMP", "Supr", "pres", "past", "freq", "futr", "cond", "impr", "actv", "pssv",
 	"1per", "2per", "3per", "nomn", "gent", "datv", "accs", "ablt", "loc2", "voct", "masc", "femn", "neut", "sing", "plur"}
 
 func pageGrams(tags []string) []string {

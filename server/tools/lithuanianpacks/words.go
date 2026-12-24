@@ -35,7 +35,7 @@ type formPage struct {
 // wordStats counts the build of lt-words.
 type wordStats struct {
 	formPages, altPages, lemmas, noGloss, notWord, stressed, unstressed, mismatch int
-	declensions, conjugations, comparisons, genders                               int
+	declensions, conjugations, comparisons, genders, participles                  int
 	deJoined, deNew, deFormPages, deNoGloss                                       int
 	coarse, derivedWords                                                          int
 }

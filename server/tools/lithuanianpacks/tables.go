@@ -30,7 +30,8 @@ var declensionTags = []string{"nominative", "genitive", "dative", "accusative", 
 	"singular", "plural", "masculine", "feminine", "neuter", "positive"}
 
 // tablesOf is an entry's tables as attrs (declension, conjugation, comparison) and their forms with grammemes. A
-// verb's conjugation comes from the lt-conj template's 35 forms in their fixed order; an adjective's declension from
+// verb's conjugation comes from the lt-conj template's 35 forms in their fixed order, its participles and gerunds
+// from its conjugation forms (participles.go: indexed, not written as a table); an adjective's declension from
 // its template's positions (adjectives.go); another declension from the forms'
 // tags (never a verb's: its forms with case tags are its participles'); a comparison from the forms tagged only
 // comparative or superlative.
@@ -42,6 +43,10 @@ func tablesOf(e kEntry, pos string, st *wordStats) (map[string]string, []cell) {
 			out["conjugation"] = marshalTable(conj)
 			cells = append(cells, cs...)
 			st.conjugations++
+		}
+		if ps := participles(e, strings.HasSuffix(plain(e.Word), "s")); len(ps) > 0 {
+			cells = append(cells, ps...)
+			st.participles++
 		}
 	} else if decl, cs, ok := adjectiveDeclension(e); ok {
 		if decl != nil {
@@ -60,7 +65,7 @@ func tablesOf(e kEntry, pos string, st *wordStats) (map[string]string, []cell) {
 		st.comparisons++
 	}
 	if len(out) == 0 {
-		return nil, nil
+		return nil, cells
 	}
 	return out, cells
 }
