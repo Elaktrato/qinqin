@@ -391,3 +391,18 @@ func TestPickIPANotes(t *testing.T) {
 		t.Errorf("in: %q", rp)
 	}
 }
+
+func TestPlainAltAndNotes(t *testing.T) {
+	okay := kEntry{Word: "okay", Senses: []kSense{{Glosses: []string{"Alternative spelling of OK."}, Tags: []string{"alt-of"}, AltOf: []kLink{{Word: "OK"}}}}}
+	if tg, ok := plainAlt(okay); !ok || tg != "OK" {
+		t.Errorf("okay: %q %v", tg, ok)
+	}
+	miss := kEntry{Word: "recieve", Senses: []kSense{{Glosses: []string{"Misspelling of receive."}, Tags: []string{"misspelling", "alt-of"}, AltOf: []kLink{{Word: "receive"}}}}}
+	if _, ok := plainAlt(miss); ok {
+		t.Error("a misspelling is no entry")
+	}
+	why := []kSound{{IPA: "/waɪ/", Note: "wine–whine merger"}, {IPA: "/ʍaɪ/", Note: "Scotland"}}
+	if rp, _ := pickIPA(why); rp != "/waɪ/" {
+		t.Errorf("why: a sound-change note is no accent: %q", rp)
+	}
+}

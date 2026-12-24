@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 
 	"qinqin/tools/internal/packkit"
@@ -60,7 +61,8 @@ type wordStats struct {
 	formPages, altPages, lemmas, merged int
 	britishSpellings, usSpellings       int
 	spellingKept, spellingJoined        int
-	ipaShared                           int // entries that took the IPA of another part of speech of their word // spelling pages of a word that has an entry of its own: left as it is, joined
+	ipaShared                           int // entries that took the IPA of another part of speech of their word
+	plainAlts                           int // frequent pages that only point to a headword (okay: OK) // spelling pages of a word that has an entry of its own: left as it is, joined
 	britishMissed, usMissed             []string
 	usOnly                              int
 	ipaRP, ipaUSOnly, ipaNone           int
@@ -134,6 +136,7 @@ type spelling struct {
 	target, sense   string
 	british, shared bool
 	alt             bool // Wiktionary's "Alternative form of", which may sound otherwise: the page keeps its own IPA
+	plain           bool // a page that only points to its headword, no region named (okay: OK)
 }
 
 // spellingSense reads one sense as a British or American spelling of a headword: "Commonwealth standard spelling of
@@ -205,6 +208,25 @@ func spellingTarget(e kEntry) (sp spelling, extra []enSense, ok bool) {
 		}
 	}
 	return sp, extra, true
+}
+
+// plainAlt reads a page whose every sense points to a headword by alt_of with no region (okay: "Alternative
+// spelling of OK"; TV: "Abbreviation of television", then rarer initialisms): its first sense's headword, a single
+// word. A first sense that is a misspelling, dated, dialect or slang makes none.
+func plainAlt(e kEntry) (string, bool) {
+	if len(e.Senses) == 0 || !formOnly(e) {
+		return "", false
+	}
+	s := e.Senses[0]
+	if len(s.AltOf) != 1 || slices.Contains(s.Tags, "misspelling") || dated(s.Tags) ||
+		hasAny(s.Tags, []string{"dialectal", "nonstandard", "slang"}) {
+		return "", false
+	}
+	target := packkit.CleanText(s.AltOf[0].Word)
+	if strings.Contains(target, " ") {
+		return "", false
+	}
+	return target, target != ""
 }
 
 // formOnly reports whether every sense of a page is a form of or another spelling of a headword (went, colour's
@@ -308,8 +330,8 @@ func plain(tags []string) bool {
 
 // noteTags adds the accents and forms a pronunciation's note names to its tags: Wiktionary writes "Received
 // Pronunciation, General American, strong form" or "weak form" there for many function words. A form is "weak" (also
-// "unstressed"); Early Modern English counts as obsolete; any other name becomes a tag ("New Zealand": New-Zealand),
-// so the line is no longer untagged.
+// "unstressed"); Early Modern English counts as obsolete; another capitalised name becomes a tag ("New Zealand":
+// New-Zealand), so the line is no longer untagged.
 func noteTags(sounds []kSound) []kSound {
 	out := make([]kSound, len(sounds))
 	for i, s := range sounds {
@@ -328,7 +350,9 @@ func noteTags(sounds []kSound) []kSound {
 				tags = append(tags, "obsolete")
 			case n == "Standard Southern British":
 				tags = append(tags, "Standard", "Southern")
-			default:
+			case n != "" && unicode.IsUpper([]rune(n)[0]):
+				// An accent or a place (General American, New Zealand, Local Dublin); a lower-case note names a sound
+				// change (wine–whine merger, t-flapping, happy-tensing) and is no accent.
 				tags = append(tags, strings.ReplaceAll(n, " ", "-"))
 			}
 		}
@@ -362,6 +386,15 @@ func (lx *lexicon) add(e kEntry, keep func(word string, e kEntry) bool) {
 		rp, us := pickIPA(e.Sounds)
 		lx.alts = append(lx.alts, altPage{word: e.Word, pos: pos, spelling: sp, forms: tableForms(e), ipa: rp, ipaUS: us, extra: extra, kept: keep(e.Word, e)})
 		lx.st.altPages++
+		return
+	}
+	// okay ("Alternative spelling of OK"), TV ("Abbreviation of television"): a frequent page that only points to one
+	// headword is an entry with its headword's meanings, the headword left as it is.
+	if t, ok := plainAlt(e); ok && keep(e.Word, e) {
+		rp, us := pickIPA(e.Sounds)
+		lx.alts = append(lx.alts, altPage{word: e.Word, pos: pos, spelling: spelling{target: t, british: true, shared: true, plain: true},
+			forms: tableForms(e), ipa: rp, ipaUS: us, kept: true})
+		lx.st.plainAlts++
 		return
 	}
 	if formOnly(e) {
@@ -463,7 +496,7 @@ func (lx *lexicon) finish() {
 			// colour: "Commonwealth standard spelling of color". The British spelling is taught: it takes the US
 			// headword's meanings and translations, and the US headword becomes its American spelling.
 			if target == nil {
-				if !slices.Contains(lx.st.britishMissed, a.word) {
+				if !a.plain && !slices.Contains(lx.st.britishMissed, a.word) {
 					lx.st.britishMissed = append(lx.st.britishMissed, a.word)
 				}
 				lx.addExtra(a)
@@ -482,14 +515,16 @@ func (lx *lexicon) finish() {
 				senses, trs = senseOf(o, a.sense)
 			}
 			ipa, ipaUS := a.ipa, a.ipaUS
-			if !a.alt && ipa == "" && ipaUS == "" {
+			if !a.alt && !a.plain && ipa == "" && ipaUS == "" { // TV sounds unlike television
 				ipa, ipaUS = target.ipa, target.ipaUS // colour sounds like color
 			}
 			l := &lemma{word: a.word, pos: a.pos, ipa: ipa, ipaUS: ipaUS,
 				senses: append(britishSenses(senses), a.extra...), translations: slices.Clone(trs), forms: a.forms, fromBritish: true}
 			lx.byKey[wpKey(a.word, a.pos)] = l
 			lx.lemmas = append(lx.lemmas, l)
-			lx.st.britishSpellings++
+			if !a.plain {
+				lx.st.britishSpellings++
+			}
 			// A spelling of one sense (storey, the floor of a building, for story) or a British spelling too (realize, Oxford's)
 			// leaves the headword as it is; otherwise its meanings are now the British entry's.
 			if a.sense != "" || a.shared {

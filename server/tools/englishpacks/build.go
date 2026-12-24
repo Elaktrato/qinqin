@@ -68,7 +68,8 @@ func keeper(freq map[string]int, listed map[string]bool) func(string, kEntry) bo
 	return func(word string, e kEntry) bool {
 		// The frequency list is lower case, so it speaks for a capitalised page (Onion, a Bermudian) only through
 		// the page's translations or German Wiktionary.
-		if listed[word] || freq[word] > 0 {
+		// An all-capitals word (TV, OK) is the list's lower-case form.
+		if listed[word] || freq[word] > 0 || len(word) > 1 && strings.ToUpper(word) == word && freq[strings.ToLower(word)] > 0 {
 			return true
 		}
 		for _, t := range e.Translations {
@@ -117,6 +118,8 @@ func build(c buildConfig, out io.Writer) error {
 	if _, err := readFile(c.enwikt, func(e kEntry) {
 		if sp, _, ok := spellingTarget(e); ok && (freq[e.Word] > 0 || german[e.Word]) {
 			listed[sp.target] = true
+		} else if t, ok := plainAlt(e); ok && (freq[e.Word] > 0 || freq[strings.ToLower(e.Word)] > 0 && strings.ToUpper(e.Word) == e.Word) {
+			listed[t] = true // okay keeps OK
 		}
 	}, &preSt); err != nil {
 		return err
@@ -294,6 +297,7 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 		b.WriteString(packkit.BadLinesLine("the "+r.name+" extract", r.st.badLines))
 	}
 	fmt.Fprintf(&b, "- form pages: %d; spelling pages: %d; pages merged into an entry of the same word and part of speech: %d\n", st.formPages, st.altPages, st.merged)
+	fmt.Fprintf(&b, "- frequent pages that only point to a headword, made entries with its meanings (okay: OK): %d\n", st.plainAlts)
 	fmt.Fprintf(&b, "- British spellings made the headword (colour for color): %d; their US headword missing: %d (%s)\n",
 		st.britishSpellings, len(st.britishMissed), firstN(st.britishMissed, 20))
 	fmt.Fprintf(&b, "- spelling pages of a word with an entry of its own: British left as it is %d, US joined to it (tire) %d\n", st.spellingKept, st.spellingJoined)
