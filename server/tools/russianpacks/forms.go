@@ -17,6 +17,7 @@ import (
 
 	"qinqin/internal/lang"
 	"qinqin/internal/lemmaforms"
+	"qinqin/tools/internal/packkit"
 )
 
 // The forms command (#716) writes ru-forms, the Russian form index: every
@@ -218,7 +219,7 @@ func checkFormWord(s string) error {
 // wordsPack is one words pack the forms are read from: ru-words, or
 // ru-words-wiktionary (#717), whose words ru-words lacks.
 type wordsPack struct {
-	m     manifest
+	m     packkit.Manifest
 	lines []dictLine
 	st    formStats
 }
@@ -371,7 +372,7 @@ func buildForms(c formsConfig, out io.Writer) error {
 			fmt.Sprintf("; %s, %d bytes, sha256 %s", filepath.Base(c.openCorpora), oc.size, oc.sha256)+
 			"), its licence statement as read at pin time: \""+oc.statement+"\"")
 	}
-	if err := writePack(filepath.Join(c.out, idForms), m, map[string][]byte{
+	if err := packkit.WritePack(filepath.Join(c.out, idForms), m, map[string][]byte{
 		lemmaforms.FileGz: gz.Bytes(),
 		"LICENSE":         []byte(licence),
 		"ATTRIBUTION.md":  []byte(attribution(m, extra...)),
@@ -382,7 +383,7 @@ func buildForms(c formsConfig, out io.Writer) error {
 }
 
 // formsManifest is ru-forms' manifest.
-func formsManifest(version string, packs []*wordsPack, oc ocResult) manifest {
+func formsManifest(version string, packs []*wordsPack, oc ocResult) packkit.Manifest {
 	var credits []string
 	tables := "the declension and conjugation tables of [OpenRussian](" + openRussianURL + ")'s published export ([" + exportURL +
 		"](" + exportURL + ")), shared under [CC BY-SA 4.0](" + bySA4URI + ")"
@@ -402,7 +403,7 @@ func formsManifest(version string, packs []*wordsPack, oc ocResult) manifest {
 	}
 	notice += ". qinqin wrote the grammemes of the tables' forms in OpenCorpora's names and joined the sources automatically; " +
 		"it holds no meanings."
-	return manifest{ID: idForms, Name: "Russian word forms", Version: version, Type: lemmaforms.Type, Language: "ru",
+	return packkit.Manifest{ID: idForms, Name: "Russian word forms", Version: version, Type: lemmaforms.Type, Language: "ru",
 		License: "CC BY-SA 4.0", Attribution: strings.Join(credits, "; "), Notice: notice, Format: lemmaforms.Format}
 }
 

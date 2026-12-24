@@ -28,6 +28,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"qinqin/tools/internal/packkit"
 )
 
 const aiInputUsage = `usage (from server/):
@@ -251,7 +253,7 @@ func writeBatches(dir string, lines []aiInputLine, size int) (int, error) {
 	for i := 0; i < n; i++ {
 		var buf bytes.Buffer
 		for _, l := range lines[i*size : min((i+1)*size, len(lines))] {
-			b, err := marshal(l, "")
+			b, err := packkit.Marshal(l, "")
 			if err != nil {
 				return 0, err
 			}

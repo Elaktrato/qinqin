@@ -5,6 +5,7 @@
 // European Portuguese teachers (REVIEW-pt.md). The file is read by the Romance drills' parser (romance.ts, shared with
 // Spanish, #207); these are its Portuguese names.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import {
 	loadRomanceDrillData,
 	parseRomanceDrillData,
@@ -48,6 +49,6 @@ export const ptSkipped = romanceSkipped;
 
 /** loadPtDrillData: the Portuguese grammar drills' data for a workspace language, or null for another language. */
 export async function loadPtDrillData(language: string): Promise<PtDrillData | null> {
-	const primary = language.trim().toLowerCase().split(/[-_]/)[0];
+	const primary = primaryLanguage(language);
 	return primary === 'pt' ? loadRomanceDrillData(language) : null;
 }

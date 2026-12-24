@@ -2,6 +2,7 @@
 // count and the forms a learner sees. The data is a byte-identical copy of
 // docs/contracts/radicals/kangxi.json (the web build cannot reach docs/;
 // kangxi.test.ts keeps the two equal). Pure.
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import table from './kangxi.json';
 
 interface Row {
@@ -34,11 +35,6 @@ export interface RadicalGroup {
 	/** classical radical stroke count, 1–17 */
 	s: number;
 	radicals: RadicalTile[];
-}
-
-/** primaryLanguage is the primary subtag: `zh-TW` -> `zh`. */
-export function primaryLanguage(code: string): string {
-	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
 }
 
 /** radicalTable is the table in 17 stroke groups with the language's forms. */

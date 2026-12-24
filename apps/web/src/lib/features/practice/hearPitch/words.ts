@@ -4,6 +4,7 @@
 // level (JLPT N5 first), until every kind has PITCH_WORDS. The pitch comes with the bases (POST /api/entries/bases with
 // "with": ["pitch"]). Nothing is bundled.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { getEntriesPitch, getPitchPacks, type EntryWithPitch } from '#lib/api/pitch.ts';
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
@@ -190,7 +191,7 @@ export async function loadPitchItems(
 	cards: readonly StudyCard[],
 	answers: readonly DrillAnswer[]
 ): Promise<DrillItem<PitchItemData>[]> {
-	const primary = language.trim().toLowerCase().split(/[-_]/)[0];
+	const primary = primaryLanguage(language);
 	const packs = await getPitchPacks().catch(() => null);
 	if (packs !== null && !packs.some((p) => p.language === primary)) return [];
 	const [deck, level] = await Promise.all([

@@ -1,3 +1,4 @@
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { api } from './client';
 import type { CharactersResponse, CharRow } from './types';
 import type { CharacterCache } from '../context/caches';
@@ -66,7 +67,7 @@ function start(cache: CharacterCache, language: string): Pending {
  */
 export function fetchCharacters(cache: CharacterCache, code: string, signal?: AbortSignal): Promise<CharacterList> {
 	// The endpoint knows only primary languages: `zh-TW` asks for `zh`.
-	const language = code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
+	const language = primaryLanguage(code);
 	const cached = cache.loaded.get(language);
 	if (cached !== undefined) return Promise.resolve(cached);
 	if (signal?.aborted) return Promise.reject(abortError());

@@ -7,6 +7,7 @@
 // headword is the display form (displayForm.ts); `senses` one row per gloss; the radical is the lowest radical link;
 // a word's characters are its distinct Han characters (at most eight), each the character entry with that form.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type {
 	AppliedCorrection,
 	Entry,
@@ -35,10 +36,6 @@ export function glossLanguageOf(d: DictionaryRecord | undefined): string | undef
 	return language ? language : undefined;
 }
 
-function primary(code: string): string {
-	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
-
 /**
  * preferGlossLanguage: the senses of dictionaries glossed in `preferred` (the interface language) first, then those
  * in English (a record that names no language counts as English), then the rest, each part in its given order: the
@@ -49,9 +46,9 @@ export function preferGlossLanguage<T extends { dict: number }>(
 	dicts: ReadonlyMap<number, DictionaryRecord>,
 	preferred: string | undefined
 ): T[] {
-	const want = primary(preferred ?? '');
+	const want = primaryLanguage(preferred ?? '');
 	const rank = (s: T) => {
-		const l = primary(glossLanguageOf(dicts.get(s.dict)) ?? 'en');
+		const l = primaryLanguage(glossLanguageOf(dicts.get(s.dict)) ?? 'en');
 		if (want !== '' && l === want) return 0;
 		return l === 'en' ? 1 : 2;
 	};
