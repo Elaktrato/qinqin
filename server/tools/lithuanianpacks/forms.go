@@ -98,8 +98,8 @@ func pageGrams(tags []string) []string {
 
 // formsStats counts lt-forms.
 type formsStats struct {
-	rows, fromTables, fromPages, pageNoTarget, notWord, derived int
-	verbs                                                       deriveStats
+	rows, fromTables, fromPages, pageNoTarget, notWord, noGram int
+	verbs                                                      deriveStats
 }
 
 // formsFile is forms.tsv: per entry in order, its tables' forms; then the form pages whose word is an entry; then the
@@ -154,9 +154,10 @@ func formsFile(lx *lexicon, ap *aiPacks, st *formsStats) []byte {
 			grams = slices.DeleteFunc(grams, func(g string) bool { return g == "masc" || g == "femn" || g == "neut" })
 		}
 		if len(grams) == 0 {
-			// A page that names no case, number, person or tense is a word of its own: a diminutive (upelis: upė), a
-			// noun's feminine (azerbaidžanietė: azerbaidžanietis), no form of the word.
-			st.derived++
+			// A page whose sense names no grammeme (antri, pirmasis: "inflection of pirmas" with the grammemes only in
+			// the gloss's text) says no more than that it is some form of the word: no row. A word of its own (a
+			// diminutive, a noun's feminine) never gets here: it is an entry (isDerivedWord).
+			st.noGram++
 			continue
 		}
 		if emit(formRow{form: p.form, lemma: t.word, pos: t.pos, tags: grams}) {
@@ -236,6 +237,6 @@ func writeForms(dir, version string, lx *lexicon, ap *aiPacks, inputs []string) 
 		return "", err
 	}
 	return fmt.Sprintf("\n## %s\n\n- lines: %d (from tables %d, from form pages %d); words: %d; grammeme lists: %d\n"+
-		"- left out: form pages whose word is no entry %d; naming no grammeme (a diminutive, a feminine: a word of its own) %d; not a single word (a space, an apostrophe, too long) %d\n",
-		filepath.Base(dir), scanned.Rows, st.fromTables, st.fromPages, scanned.Lemmas, scanned.TagSets, st.pageNoTarget, st.derived, st.notWord) + st.verbs.report(), nil
+		"- left out: form pages whose word is no entry %d; naming no grammeme (antri, pirmasis: an inflection of pirmas, its grammemes only in the text) %d; not a single word (a space, an apostrophe, too long) %d\n",
+		filepath.Base(dir), scanned.Rows, st.fromTables, st.fromPages, scanned.Lemmas, scanned.TagSets, st.pageNoTarget, st.noGram, st.notWord) + st.verbs.report(), nil
 }

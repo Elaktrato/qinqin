@@ -75,11 +75,18 @@ func entryPos(e kEntry) string {
 	return posName(e.Pos)
 }
 
-// isDerivedWord reports whether a form-of sense names a word of its own rather than an inflected form: it names no
-// case, number, person or tense, only a derivation (a diminutive: berniukas of bernas; a feminine: aktorė of
-// aktorius; a verbal noun: švietimas of šviesti). Such a sense is the word's meaning ("diminutive of bernas; lad"),
-// and its page an entry with its own tables.
-func isDerivedWord(s kSense, edition string) bool {
+// derivationTags are the tags of a form-of sense that name a word of its own rather than an inflected form: a
+// diminutive (berniukas of bernas), an augmentative, a verbal noun (švietimas of šviesti), a reflexive verb (rinktis of
+// rinkti), a causative (grąžinti of grįžti), an attributive adjective (naminis of namas), a compound (šitas of šis).
+var derivationTags = []string{"diminutive", "augmentative", "noun-from-verb", "reflexive", "causative", "attributive", "compound"}
+
+// isDerivedWord reports whether a form-of sense of a page with part of speech pos names a word of its own rather than
+// an inflected form: it names no case, number, person, tense or gender, and a derivation (derivationTags); or the page
+// is a noun's and the sense names only a gender (aktorė, gydytoja: the feminine of aktorius, gydytojas). Such a sense is
+// the word's meaning ("diminutive of bernas; lad"), and its page an entry with its own tables. A form of an adjective
+// that names only a gender (gera: neuter of geras; lietuviška: feminine and neuter) or nothing at all (antri,
+// pirmasis: "inflection of pirmas") is a form, not a word.
+func isDerivedWord(s kSense, pos, edition string) bool {
 	if len(s.FormOf) == 0 || len(s.AltOf) > 0 || len(s.Glosses) == 0 {
 		return false
 	}
@@ -87,8 +94,15 @@ func isDerivedWord(s kSense, edition string) bool {
 	if edition == "de" {
 		tags = append(slices.Clone(tags), dePerson(s.Glosses[0])...)
 	}
-	grams := slices.DeleteFunc(pageGrams(tags), func(g string) bool { return g == "masc" || g == "femn" || g == "neut" })
-	return len(grams) == 0
+	grams := pageGrams(tags)
+	gender := slices.ContainsFunc(grams, func(g string) bool { return g == "masc" || g == "femn" || g == "neut" })
+	if pos == "noun" {
+		grams = slices.DeleteFunc(grams, func(g string) bool { return g == "masc" || g == "femn" || g == "neut" })
+	}
+	if len(grams) > 0 {
+		return false
+	}
+	return (pos == "noun" && gender) || slices.ContainsFunc(tags, func(t string) bool { return slices.Contains(derivationTags, t) })
 }
 
 // isFormSense reports whether a sense only points at another word: an inflected form or another spelling.
@@ -119,7 +133,7 @@ func (lx *lexicon) add(e kEntry, edition string) {
 	var coarse []string
 	pages := 0
 	for _, s := range e.Senses {
-		if isFormSense(s) && isDerivedWord(s, edition) {
+		if isFormSense(s) && isDerivedWord(s, pos, edition) {
 			lx.st.derivedWords++
 		} else if isFormSense(s) {
 			for _, f := range s.FormOf {

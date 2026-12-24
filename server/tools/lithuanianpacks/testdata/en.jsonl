@@ -16,3 +16,4 @@
 {"word": "nueiti", "lang_code": "lt", "pos": "verb", "senses": [{"glosses": ["to go (somewhere), to walk to"]}], "head_templates": [{"name": "lt-verb", "args": {}}]}
 {"word": "susieiti", "lang_code": "lt", "pos": "verb", "senses": [{"glosses": ["to meet, to come together"]}], "head_templates": [{"name": "lt-verb", "args": {}}]}
 {"word": "eitis", "lang_code": "lt", "pos": "verb", "senses": [{"glosses": ["to go, to fare (of matters)"]}], "head_templates": [{"name": "lt-verb", "args": {}}]}
+{"word": "gera", "lang_code": "lt", "pos": "adj", "senses": [{"glosses": ["neuter of gẽras"], "tags": ["form-of", "neuter"], "form_of": [{"word": "gẽras"}]}], "forms": [{"form": "gẽra", "tags": ["canonical"]}], "head_templates": [{"name": "head", "args": {"1": "lt", "2": "adjective form", "head": "gẽra"}, "expansion": "gẽra"}]}

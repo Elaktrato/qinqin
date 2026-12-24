@@ -519,8 +519,10 @@ stress; an adjective's definite (pronominal) forms are rows of the adjective (ge
 superlative forms too, with `COMP` and `Supr` (geresnis: `COMP,nomn,masc,sing`). A page of several forms at once (lies:
 3rd person future singular and plural) is written without a number; English Wiktionary's "subjunctive" is the
 conditional (`cond`); a page's past frequentative is `freq` alone, as in the tables; a negated form adds `neg` (labelled
-"negative"); a page that names no grammeme (a diminutive, a noun's feminine) is a word of its own, an entry, and makes
-no row. The rows qinqin derives from the tables (the verb forms with ne-, tagged `neg`: nežinau
+"negative"); a page that names a derivation and no grammeme (a diminutive, a verbal noun) or a noun's page that names
+only a gender (a noun's feminine: aktorė) is a word of its own, an entry, and makes no row; an adjective's page that
+names only a gender is a row (gera: `neut` of geras), and a page that names nothing at all (pirmasis: "inflection of
+pirmas") makes no row. The rows qinqin derives from the tables (the verb forms with ne-, tagged `neg`: nežinau
 `neg,pres,1per,sing`, and the finite forms and the infinitive with nebe- too; no te- form, no ne- form of a reflexive
 participle, and no form that is an entry or a row of another word; the forms of a prefixed or reflexive verb with no table, from its verb's) carry the grammemes of
 the form they come from and no fifth field.
