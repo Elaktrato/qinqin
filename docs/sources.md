@@ -3066,7 +3066,10 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   1-4, ≈ N5-N3, Korean Beginner and Intermediate, A1-B1 of the others) got candidates among all OpenMoji and Mulberry
   pictures by their CLDR names in the word's language and their English names (`scripts/picture-expand.mjs`, rules
   in `picture-expand-lib.mjs`; CLDR files pinned for every study language), and the teachers picked one or none for
-  each of 9,213 words: 4,758 got a picture, as whole-word `manual.tsv` rows (note `pictures review: ...`). Taken out
+  each of 9,213 words: 4,758 got a picture, as whole-word `manual.tsv` rows (note `pictures review: ...`). The expand batches keep each word with up to
+  five of its English senses from the language's bundled meaning packs (CC-CEDICT, JMdict, OpenRussian, English
+  Wiktionary via kaikki.org for de, es, pt, lt and ms, the AI meaning packs: CC BY-SA 4.0; the Korean batches keep
+  `krdict-en`'s senses and are under CC BY-SA 2.0 KR, `scripts/images/review/NOTICE.md`) as the reviewers saw them. Taken out
   of the batches after planning, so their item numbers have gaps: 537 Japanese kanji-character entries (the plan now
   reads words only) and 8 German words of the German Starter set (#977, planned with `--skip` now); likewise the
   157 Starter-word rows (72 Chinese, 85 Japanese) taken out of the first check batch of each language (the plan skips

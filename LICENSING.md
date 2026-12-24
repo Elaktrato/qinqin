@@ -189,7 +189,9 @@ semantic categories (through the project's tables `scripts/topics/ko-categories.
 keyed to its entries, so they are an adaptation of krdict, and, as for the Korean packs ("Korean data" below, where
 whether 2.0 KR reaches 4.0 is left open), they stay under **CC BY-SA 2.0 KR**: the file's `license` is
 `CC-BY-SA-2.0-KR`, its `attribution` credits NIKL's Basic Korean Dictionary, and the Korean batches
-(`scripts/topics/ko/`) and the two tables are under the same licence (`scripts/topics/NOTICE.md`). Like the other
+(`scripts/topics/ko/`) and the two tables are under the same licence (`scripts/topics/NOTICE.md`), as are the
+Korean picture-review batches, which keep `krdict-en`'s senses (`scripts/images/review/ko-expand-NN.json`,
+`scripts/images/review/NOTICE.md`). Like the other
 labels files (CC BY-SA 4.0) it is embedded in the server, whereas the BY-SA packs are only served by it; the owner
 confirmed on 2026-12-23 that the CC BY-SA 2.0 KR labels file is embedded the same way. They are suggested
 labels, checked in samples by agents acting as Korean teachers, **not yet by a person** (`scripts/topics/ko/REVIEW.md`). Credited apart on the Sources page
