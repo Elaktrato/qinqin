@@ -93,6 +93,7 @@ export const PROJECT_PACKS = [
 	'ko-grammar-de',
 	'ms-decks',
 	'ko-decks',
+	'ko-course',
 	'es-grammar',
 	'es-grammar-de',
 	'es-decks',
@@ -221,7 +222,8 @@ const EMBEDDED_PROJECT_DATA = [
 	// The look-alike character sets (#228), bundled in the web app.
 	['apps/web/src/lib/features/practice/lookAlikes/data', true],
 	// The Russian grammar drills' aspect pairs, sentence frames and skip list (#722) and the Portuguese and Spanish ones'
-	// articles, person cues and skip lists (#746, #207), bundled in the web app.
+	// articles, person cues and skip lists (#746, #207), and the Korean drills' frames, verbs and counters (#209),
+	// bundled in the web app.
 	['apps/web/src/lib/features/practice/grammarData', true],
 	// The estimated JLPT word list's project lists (#219): TSV files, so only their NOTICE is checked.
 	['scripts/jlpt-words', false]

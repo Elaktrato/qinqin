@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The Korean course; Korean particle, polite-form and number drills (contract 287)
+
+- **A bundled `ko-course`** (#209, Korean plan K16): the course list (`GET /api/courses`) can now hold a Korean course,
+  with a start section whose script lessons open the Hangul trainer (`scripts: ["hangul"]`) and two level sections
+  filled from `ko-levels`. The course format and the answers are unchanged; a client shows it as any other course.
+- **`drills/drills.json`** (#209, Korean plan K19): `registry` adds `particles`, `polite-forms` and `number-readings`,
+  so a server counts their answers as activity (`events/activity.json`: one `count` rule each, feature `practice`) and
+  `notebook/notebook.json` groups them (`particles` and `polite-forms` grammar, `number-readings` words). Item keys:
+  `<frame id>:<noun>` (`eat:사과`), `<dictionary form>:<tense>` (`먹다:past`), `<counter>:<number>` (`개:3`). Each
+  answer is mode `choose`, grade 3 or 1, with `given`.
+- **`languages/profiles.json`, `ko`**: `grammarDrills` lists the three, so the Practice page shows them for a Korean
+  workspace. Their items come from the project's drill data (`grammarData/ko.json`), not from the learner's cards.
+
 ## Lithuanian Starter words, interface and explanation language (contract 286)
 
 - **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `lt` (Lithuanian, #206) with Russian's three

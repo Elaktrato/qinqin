@@ -54,6 +54,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (사과 the apple is food, the apology greetings). Most topics come from the dictionary's own semantic categories through
   a table written for qinqin, the rest were suggested by an agent; they are **suggested labels, checked in samples by agents acting as
   Korean teachers, not yet by a person**. They keep the dictionary's licence, CC BY-SA 2.0 KR, and are credited apart on the Sources page.
+- **Korean drills (#209).** Practice in a Korean workspace now has three drills that need no cards: **Particles**
+  (이/가, 은/는 or 을/를 after a noun in a short sentence), **Polite forms** (the polite present and past of common
+  verbs and adjectives, the ㅂ, ㄷ, ㅅ, 르, ㅎ and 으 irregulars included) and **Korean numbers** (native or
+  Sino-Korean before a counter: 세 개, 삼 층, 유월). Their sentences, verbs and counters were written for qinqin and
+  reviewed by agents acting as native-speaker teachers, not yet by a person.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
@@ -98,6 +103,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   año is wrong). Spanish text is marked as the Spanish of Spain (`es-ES`), the variety the coming Spanish course
   teaches, so a voice from Spain reads it when the device has one; Settings → Audio says when only a Latin American
   voice is there. Project Gutenberg's Spanish books show up in the Reader's sources.
+- **A Korean course (#209).** The Course page of a Korean workspace has a course from the first letter of Hangul to
+  the intermediate level: a start section "Before the words" (the letters in groups, each opening the Hangul trainer,
+  syllable blocks, final consonants, the main sound changes and first phrases such as 안녕하세요, 감사합니다 and
+  주세요), then 20 beginner and 30 intermediate units, each with a theme, the Korean grammar lessons of its level, the
+  words your server's Korean levels place there and a short reading text (a café, a market, Chuseok, a trip to Jeju)
+  with English and German translations. Korean appears in Hangul only. Reviewed by AI agents acting as native-speaker
+  teachers of Korean (a Seoul teacher and a German teacher of Korean); no person has reviewed it.
 - **Learning Hangul, further.** The Scripts trainer adds the eleven double final consonants (값 [갑], 닭 [닥]), shows
   in Build a syllable how a block is said when its final changes ([갑] for 값), practises the sound changes in Read
   (음악 [으막], 한국말 [한궁말], 학교 [학꾜], 좋다 [조타]) with a short note on each rule, gives every word an English

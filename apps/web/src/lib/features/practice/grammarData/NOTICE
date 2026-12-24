@@ -27,3 +27,8 @@ three that do not and an English translation, and the counting words with the no
 by the project and released under the same licence (CC BY 4.0): credit "qinqin contributors, CC BY 4.0 —
 https://github.com/Elaktrato/qinqin". It holds nothing of a dictionary: the drills match it against the words of the
 learner's cards. It was reviewed by agents acting as teachers of Malaysian Malay, not yet by a person (REVIEW-ms.md).
+
+ko.json (the data of the Korean drills, #209: the particle drill's sentence frames and nouns, the polite-form drill's
+verbs and adjectives with their class and polite forms, and the number drill's counters and numbers) is chosen and
+written for qinqin by the project and released under the same licence (CC BY 4.0): credit "qinqin contributors, CC BY
+4.0 — https://github.com/Elaktrato/qinqin". It copies no dictionary or textbook. It was reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW-ko.md).
