@@ -226,3 +226,37 @@ flowers stand in water; at the Bürgeramt the landlady's form, not the contract;
 Findings for others: in `hsk-words` 茶馆 and 春节 have no level (the story names its teahouse and glosses 茶馆); in
 `jlpt-words` お寺 and お墓 count as 寺 and 墓 above N5/N4, and the segmenter splits 持って行き and 食べなさい into pieces;
 in `de-levels` Karneval and Kostüm have no level.
+
+## Stories in chapters: Russian, Portuguese and Spanish (2026-12-24)
+
+Nine more stories, three a language, five chapters each. Russian (B1 of `ru-levels`, whose A2 is too small for a
+five-chapter story): white nights in St Petersburg, Maslenitsa at grandma's village, a summer at a newspaper in Kazan.
+European Portuguese: a week on São Miguel in the Azores (≈ A2), a young fado singer in Alfama (≈ B1), a summer job at a
+beach restaurant in Lagos (≈ B1). Spanish: a trip through Asturias (≈ A2), the Fallas of Valencia (≈ B1), an Erasmus
+year in Salamanca (≈ B1). The topics avoid the short texts (Portuguese already has the Lisbon–Porto train and the
+Santos Populares, Spanish the Camino and tapas, Russian a new job in Novosibirsk). Dish names in Tatar (эчпочмак,
+чак-чак) and the Fallas words (falla, fallero, mascletà, cremà, ninot) are names.
+
+Made the same way: the level check, two independent teachers per language, then a fresh third teacher on the revised
+stories. The third teachers found one must each (a missing stress mark, a gloss missing in a later chapter), all
+applied, and a few shoulds.
+
+What the review changed: Russian: the "eight years in the Hermitage" saying is about every item, one minute each;
+students have exams in June; the girls cross the Neva before the bridges go up, the bridge halves rise, taxis are
+possible but long, the sun has long risen at five; Peterhof is a palace and a park; the effigy burns on Sunday and
+forgiveness is asked that evening, answered with «Бог простит»; «за то, что»; Dima is nervous (волнуется), Kazan's
+Kremlin is compared with Moscow's, the sack race is бегать в мешках, only the overall winner gets the ram, and his two
+months end before the summer does. Portuguese: lagoas, not lagos, and the Lagoa das Furnas; vapor; o pai não aceitou o
+casamento; muito poucos sítios; Marta's bookshop job is set up in chapter one; um fado, not uma música; Joaquim keeps
+"a menina"; a casa de fados; de graça, with Fátima; Diogo leaves in mid-September for university; a caderno of
+recipes. Spanish: in a sidrería some cider always falls; the glass at the waist, a small pour drunk at once; cars
+cannot drive up to the Covadonga lakes in summer (the bus from Cangas de Onís); el móvil; cencerros; the fallas go up
+around 15 March, mascletàs every day from 1 March, the flowers make the Virgin's manto, the ninot indultado is voted at
+an exhibition, the fallera mayor lights the falla; the Universidad de Salamanca is the old one; "Esto lo cura todo".
+
+Left as written: some shoulds would have put a chapter over the level (Russian зажигать, провожать и встречать,
+съесть; полотенце for kuresh; разводить for the bridges), so the simpler wording stayed.
+
+Findings for others: `ru-levels` B1 lacks many everyday verbs (петь, показывать, объяснять, садиться, начинаться,
+подниматься) and has мост and площадь above B1; `es-levels` reads "sus", "esa", "fina" and "rió" oddly (above the
+level or as other lemmas), and "baleias" in Portuguese as the verb "balear".

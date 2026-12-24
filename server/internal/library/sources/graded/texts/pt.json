@@ -323,6 +323,153 @@
    ]
   },
   {
+   "id": "pt-a2-azores",
+   "level": 1,
+   "kind": "story",
+   "title": "Uma semana nos Açores",
+   "chapters": [
+    {
+     "title": "A chegada",
+     "paragraphs": [
+      "A Clara e o Tiago vivem em Lisboa. Em maio, tiraram uma semana de férias e foram aos Açores, umas ilhas no meio do mar.",
+      "O avião demorou duas horas. Quando chegaram a São Miguel, a maior ilha, estava a chover. Mas meia hora depois, o sol voltou.",
+      "— Aqui o tempo muda muito — disse o homem que lhes alugou o carro. — Nos Açores, temos as quatro estações num só dia.",
+      "No caminho para o hotel, em Ponta Delgada, viram campos muito verdes, muitas vacas e casas brancas e pretas.",
+      "— Há mais vacas do que pessoas! — riu-se a Clara."
+     ],
+     "glosses": []
+    },
+    {
+     "title": "As duas lagoas",
+     "paragraphs": [
+      "No dia seguinte, foram de carro até às Sete Cidades. A estrada subia pela montanha e havia muitas nuvens. Não se via nada.",
+      "— Que pena — disse o Tiago. — Viemos até aqui para nada.",
+      "Esperaram vinte minutos no carro. Depois, as nuvens foram embora e eles viram duas lagoas lá em baixo: uma era verde e a outra era azul.",
+      "Um senhor que vendia fruta contou-lhes uma história antiga. Uma princesa de olhos azuis gostava de um rapaz pobre de olhos verdes. O pai dela não aceitou o casamento. Os dois choraram tanto que as lágrimas fizeram as duas lagoas.",
+      "— É só uma história — disse o senhor. — Mas é bonita, não é?"
+     ],
+     "glosses": [
+      {
+       "word": "lagoas",
+       "reading": "a lagoa",
+       "meaning": "(crater) lake"
+      },
+      {
+       "word": "princesa",
+       "reading": "a princesa",
+       "meaning": "princess"
+      },
+      {
+       "word": "lágrimas",
+       "reading": "a lágrima",
+       "meaning": "tear (from crying)"
+      }
+     ]
+    },
+    {
+     "title": "Almoço debaixo da terra",
+     "paragraphs": [
+      "Na quarta-feira, foram às Furnas. Nesta parte da ilha, a terra é quente. Em vários sítios sai do chão água a ferver e vapor.",
+      "Ao lado da Lagoa das Furnas, há buracos no chão. De manhã cedo, os cozinheiros põem lá dentro grandes panelas com carne, chouriço, batatas e outros legumes. A comida fica a cozinhar debaixo da terra durante seis ou sete horas.",
+      "Ao meio-dia, a Clara e o Tiago viram os homens a tirar a comida da terra. Depois, num restaurante, comeram o cozido.",
+      "— Nunca comi nada assim — disse o Tiago.",
+      "À tarde, tomaram banho numa piscina de água quente e castanha, no meio de um jardim. Ficaram lá até ao fim do dia."
+     ],
+     "glosses": [
+      {
+       "word": "ferver",
+       "reading": "ferver",
+       "meaning": "to boil"
+      },
+      {
+       "word": "vapor",
+       "reading": "o vapor",
+       "meaning": "steam"
+      },
+      {
+       "word": "buracos",
+       "reading": "o buraco",
+       "meaning": "hole"
+      },
+      {
+       "word": "panelas",
+       "reading": "a panela",
+       "meaning": "pot"
+      },
+      {
+       "word": "cozido",
+       "reading": "o cozido",
+       "meaning": "stew of meats and vegetables"
+      }
+     ]
+    },
+    {
+     "title": "No barco",
+     "paragraphs": [
+      "Na quinta-feira, foram ver baleias. Às nove da manhã, entraram num barco pequeno com mais quinze turistas.",
+      "O mar não estava calmo. Depois de dez minutos, o Tiago ficou branco.",
+      "— Não me sinto bem — disse ele. Ficou sentado no fim do barco, com os olhos fechados.",
+      "Durante uma hora não viram nada. Mas, às dez e meia, alguém disse muito alto: — Ali! Ali!",
+      "Perto do barco estava uma baleia muito grande. Depois vieram golfinhos, muitos, a brincar à volta do barco. Até o Tiago abriu os olhos e sorriu.",
+      "— Valeu a pena — disse ele. — Mas da próxima vez, vejo as baleias da praia."
+     ],
+     "glosses": [
+      {
+       "word": "baleias",
+       "reading": "a baleia",
+       "meaning": "whale"
+      },
+      {
+       "word": "baleia",
+       "reading": "a baleia",
+       "meaning": "whale"
+      },
+      {
+       "word": "golfinhos",
+       "reading": "o golfinho",
+       "meaning": "dolphin"
+      }
+     ]
+    },
+    {
+     "title": "Chá dos Açores",
+     "paragraphs": [
+      "No último dia, foram à Gorreana. Aqui há campos de chá desde o século dezanove. Na Europa, há muito poucos sítios onde se faz chá.",
+      "Passearam entre as plantas verdes, com o mar azul ao longe. Depois, numa sala antiga, viram as máquinas velhas que ainda hoje fazem o chá. No fim, beberam uma chávena de chá verde.",
+      "Começou a chover outra vez, mas desta vez não se importaram.",
+      "No avião para Lisboa, a Clara olhou pela janela para as ilhas verdes no meio do mar.",
+      "— Para o ano voltamos — disse ela. — Há mais oito ilhas para conhecer."
+     ],
+     "glosses": [
+      {
+       "word": "século",
+       "reading": "o século",
+       "meaning": "century"
+      },
+      {
+       "word": "poucos",
+       "reading": "pouco",
+       "meaning": "few (muito poucos: very few)"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Lagoa das Furnas",
+    "Ponta Delgada",
+    "Sete Cidades",
+    "São Miguel",
+    "Gorreana",
+    "Açores",
+    "Europa",
+    "Furnas",
+    "Lisboa",
+    "Clara",
+    "Tiago"
+   ],
+   "glosses": []
+  },
+  {
    "id": "pt-b1-new-job",
    "level": 2,
    "kind": "story",
@@ -533,6 +680,370 @@
      "meaning": "cork, stopper"
     }
    ]
+  },
+  {
+   "id": "pt-b1-fado",
+   "level": 2,
+   "kind": "story",
+   "title": "A voz do fado",
+   "chapters": [
+    {
+     "title": "A avó Rosa",
+     "paragraphs": [
+      "A Marta tem vinte e quatro anos, trabalha numa livraria e vive com a avó Rosa em Alfama, o bairro mais antigo de Lisboa. As ruas são estreitas, as casas são pequenas e, à noite, ouve-se música por todo o lado.",
+      "A avó Rosa tem oitenta anos. Quando era nova, cantava fado, e essa era a sua grande paixão. Na sala há fotografias que guardam a memória desses anos: a avó com um vestido preto e um xaile nos ombros, a cantar num grande teatro. A avó fala desse tempo com imensa alegria e, apesar da idade, ainda tem uma voz bonita.",
+      "— Avó, porque deixou de cantar? — perguntou a Marta uma noite.",
+      "— Casei-me, tive filhos, a vida mudou — respondeu a avó. — Mas tu tens a minha voz. Ouço-te cantar no banho todas as manhãs.",
+      "A Marta riu-se. Cantar no banho é fácil. Cantar à frente de outras pessoas é muito diferente: só de imaginar, a Marta fica cheia de medo."
+     ],
+     "glosses": [
+      {
+       "word": "livraria",
+       "reading": "a livraria",
+       "meaning": "bookshop"
+      },
+      {
+       "word": "estreitas",
+       "reading": "estreito",
+       "meaning": "narrow"
+      },
+      {
+       "word": "fado",
+       "reading": "o fado",
+       "meaning": "fado (Portuguese song)"
+      },
+      {
+       "word": "xaile",
+       "reading": "o xaile",
+       "meaning": "shawl"
+      },
+      {
+       "word": "ombros",
+       "reading": "o ombro",
+       "meaning": "shoulder"
+      }
+     ]
+    },
+    {
+     "title": "A casa de fados",
+     "paragraphs": [
+      "Perto da casa delas há uma pequena casa de fados. O dono é o senhor Joaquim, um velho amigo da avó. Ele também toca guitarra portuguesa.",
+      "Numa sexta-feira, a avó levou a Marta lá para jantar. A sala era pequena, com mesas de madeira e luz fraca. Quando o fado começou, as luzes ficaram ainda mais fracas e ninguém falou. Os empregados pararam de servir.",
+      "— Aqui, quando se canta, faz-se silêncio — explicou a avó baixinho. — É uma questão de respeito.",
+      "No fim da noite, o senhor Joaquim veio sentar-se com elas.",
+      "— A Rosa diz que a menina canta — disse ele à Marta. — Venha cá na segunda-feira à tarde. Quero ouvi-la."
+     ],
+     "glosses": [
+      {
+       "word": "fado",
+       "reading": "o fado",
+       "meaning": "fado (Portuguese song)"
+      },
+      {
+       "word": "fraca",
+       "reading": "fraco",
+       "meaning": "weak, dim"
+      },
+      {
+       "word": "fracas",
+       "reading": "fraco",
+       "meaning": "weak, dim"
+      },
+      {
+       "word": "respeito",
+       "reading": "o respeito",
+       "meaning": "respect"
+      }
+     ]
+    },
+    {
+     "title": "Saudade",
+     "paragraphs": [
+      "Na segunda-feira, a Marta foi à casa de fados com o coração a bater muito depressa. O senhor Joaquim pegou na guitarra e começou a tocar um fado antigo que a avó cantava.",
+      "A Marta cantou. A voz tremia um pouco, mas ela não parou.",
+      "— A voz é bonita — disse o senhor Joaquim. — Mas falta uma coisa. O fado não é só cantar bem. É saudade.",
+      "— Saudade? — perguntou a Marta.",
+      "— É sentir falta de alguém ou de alguma coisa que está longe, ou que já passou. Pense em alguém de quem tem saudades e cante para essa pessoa.",
+      "A Marta pensou no avô, que morreu quando ela tinha doze anos. Começou outra vez. Desta vez, o senhor Joaquim fechou os olhos e não disse nada."
+     ],
+     "glosses": [
+      {
+       "word": "tremia",
+       "reading": "tremer",
+       "meaning": "to shake, to tremble"
+      },
+      {
+       "word": "fado",
+       "reading": "o fado",
+       "meaning": "fado (Portuguese song)"
+      },
+      {
+       "word": "saudade",
+       "reading": "a saudade",
+       "meaning": "longing, missing someone or something"
+      }
+     ]
+    },
+    {
+     "title": "A primeira noite",
+     "paragraphs": [
+      "Duas semanas depois, numa sexta-feira, a Marta cantou pela primeira vez na casa de fados. Vestiu um vestido preto e pôs o xaile da avó nos ombros.",
+      "A sala estava cheia. Na primeira mesa estava a avó Rosa, com as mãos juntas.",
+      "As luzes baixaram. O senhor Joaquim começou a tocar. A Marta fechou os olhos e cantou para o avô.",
+      "Quando acabou, houve um momento de silêncio total. Depois, as pessoas bateram palmas durante muito tempo. Alguns gritavam «Bravo!» e outros gritavam «Fadista!».",
+      "A Marta abriu os olhos e procurou a avó. A avó estava a chorar e a sorrir ao mesmo tempo."
+     ],
+     "glosses": [
+      {
+       "word": "fados",
+       "reading": "o fado",
+       "meaning": "fado (Portuguese song)"
+      },
+      {
+       "word": "xaile",
+       "reading": "o xaile",
+       "meaning": "shawl"
+      },
+      {
+       "word": "ombros",
+       "reading": "o ombro",
+       "meaning": "shoulder"
+      },
+      {
+       "word": "palmas",
+       "reading": "as palmas",
+       "meaning": "clapping, applause (bater palmas: to clap)"
+      },
+      {
+       "word": "Fadista",
+       "reading": "o/a fadista",
+       "meaning": "fado singer"
+      }
+     ]
+    },
+    {
+     "title": "Uma voz de família",
+     "paragraphs": [
+      "Agora a Marta canta todas as sextas-feiras na casa de fados do senhor Joaquim. Durante o dia, trabalha na livraria, mas à noite é fadista.",
+      "Muitas pessoas que vêm ouvi-la são turistas, e algumas regressam todos os anos. Não percebem as palavras, mas percebem o sentimento. Afinal, a saudade sente-se sem palavras. Um casal do Japão disse-lhe uma vez: «Não sabemos português, mas chorámos.»",
+      "Às vezes, no fim da noite, o senhor Joaquim pede à avó Rosa para cantar um fado, só um. A avó diz sempre que não, que já é velha. Mas depois levanta-se, põe o xaile e canta.",
+      "E a Marta, sentada na primeira mesa, ouve a voz da avó e sabe de onde vem a sua."
+     ],
+     "glosses": [
+      {
+       "word": "fadista",
+       "reading": "o/a fadista",
+       "meaning": "fado singer"
+      },
+      {
+       "word": "livraria",
+       "reading": "a livraria",
+       "meaning": "bookshop"
+      },
+      {
+       "word": "xaile",
+       "reading": "o xaile",
+       "meaning": "shawl"
+      },
+      {
+       "word": "fado",
+       "reading": "o fado",
+       "meaning": "fado (Portuguese song)"
+      },
+      {
+       "word": "saudade",
+       "reading": "a saudade",
+       "meaning": "longing, missing someone or something"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Joaquim",
+    "Alfama",
+    "Lisboa",
+    "Japão",
+    "Marta",
+    "Rosa"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "pt-b1-algarve-summer",
+   "level": 2,
+   "kind": "story",
+   "title": "Um verão no Algarve",
+   "chapters": [
+    {
+     "title": "O anúncio",
+     "paragraphs": [
+      "O Diogo tem dezanove anos e estuda engenharia no Porto. No fim do primeiro ano, queria ganhar algum dinheiro durante as férias. Na internet, viu um anúncio: «Restaurante na praia, em Lagos, procura empregado de mesa para o verão. Casa e comida incluídas.»",
+      "Mandou uma mensagem logo nessa noite. No dia seguinte, o dono, o senhor Rui, telefonou-lhe.",
+      "— Já trabalhaste num restaurante? — perguntou.",
+      "— Não — respondeu o Diogo. — Mas aprendo depressa.",
+      "— Está bem. Começas no dia um de julho. Traz roupa leve e protetor solar."
+     ],
+     "glosses": [
+      {
+       "word": "engenharia",
+       "reading": "a engenharia",
+       "meaning": "engineering"
+      },
+      {
+       "word": "anúncio",
+       "reading": "o anúncio",
+       "meaning": "advert"
+      },
+      {
+       "word": "incluídas",
+       "reading": "incluído",
+       "meaning": "included"
+      },
+      {
+       "word": "protetor",
+       "reading": "o protetor",
+       "meaning": "protector (protetor solar: sun cream)"
+      }
+     ]
+    },
+    {
+     "title": "Os primeiros dias",
+     "paragraphs": [
+      "O restaurante ficava mesmo em cima da areia. Tinha uma esplanada com doze mesas e uma vista linda sobre o mar e as rochas.",
+      "Os primeiros dias foram muito difíceis. O Diogo trabalhava das onze da manhã até à meia-noite, com uma pausa de duas horas à tarde. Corria entre as mesas com pratos de peixe, saladas e garrafas de vinho. À noite, os pés doíam-lhe tanto que adormecia logo.",
+      "Os clientes eram de todo o mundo. Falavam inglês, francês, alemão e espanhol. O Diogo percebia o inglês, mas o resto era difícil.",
+      "No terceiro dia, deixou cair uma bandeja com quatro copos. O senhor Rui olhou para ele e disse apenas: — Acontece a todos. Limpa e continua."
+     ],
+     "glosses": [
+      {
+       "word": "areia",
+       "reading": "a areia",
+       "meaning": "sand"
+      },
+      {
+       "word": "esplanada",
+       "reading": "a esplanada",
+       "meaning": "outdoor terrace (of a café)"
+      },
+      {
+       "word": "rochas",
+       "reading": "a rocha",
+       "meaning": "rock"
+      },
+      {
+       "word": "bandeja",
+       "reading": "a bandeja",
+       "meaning": "tray"
+      }
+     ]
+    },
+    {
+     "title": "Dona Fátima",
+     "paragraphs": [
+      "Na cozinha trabalhava a dona Fátima, uma senhora de sessenta anos que se ria muito alto. Ela cozinhava no restaurante havia trinta verões.",
+      "Desde o primeiro dia, a dona Fátima tratou o Diogo como um neto. Guardava-lhe sempre o melhor peixe e explicava-lhe tudo: como se grelham as sardinhas, como se faz a cataplana, porque é que o peixe do Algarve é tão bom.",
+      "— O segredo é simples — dizia ela. — Peixe fresco, sal grosso e carvão. Mais nada.",
+      "Nas pausas da tarde, quando não havia clientes, ela ensinava-lhe receitas e contava histórias da vida dela. O Diogo começou a gostar mais da cozinha do que das mesas."
+     ],
+     "glosses": [
+      {
+       "word": "neto",
+       "reading": "o neto",
+       "meaning": "grandson"
+      },
+      {
+       "word": "grelham",
+       "reading": "grelhar",
+       "meaning": "to grill"
+      },
+      {
+       "word": "cataplana",
+       "reading": "a cataplana",
+       "meaning": "cataplana (Algarve seafood dish)"
+      },
+      {
+       "word": "grosso",
+       "reading": "grosso",
+       "meaning": "coarse, thick"
+      },
+      {
+       "word": "carvão",
+       "reading": "o carvão",
+       "meaning": "charcoal"
+      }
+     ]
+    },
+    {
+     "title": "A noite da tempestade",
+     "paragraphs": [
+      "Em agosto, numa sexta-feira, o restaurante estava cheio. De repente, o céu ficou escuro e começou a soprar um vento muito forte. Cinco minutos depois, chegou a chuva.",
+      "Os clientes fugiram da esplanada para dentro. Os guardanapos voavam por todo o lado. O senhor Rui estava em Faro e não atendia o telefone.",
+      "— Diogo, as mesas! — gritou a dona Fátima.",
+      "O Diogo e outro empregado levaram as mesas e as cadeiras para dentro, debaixo de chuva. Depois, o Diogo acalmou os clientes, trouxe toalhas e, com a dona Fátima, serviu caldo verde quente a todos, de graça.",
+      "No dia seguinte, o senhor Rui soube de tudo. Chamou o Diogo e disse-lhe: — Fizeste bem. A partir de hoje, és o chefe da esplanada."
+     ],
+     "glosses": [
+      {
+       "word": "esplanada",
+       "reading": "a esplanada",
+       "meaning": "outdoor terrace (of a café)"
+      },
+      {
+       "word": "guardanapos",
+       "reading": "o guardanapo",
+       "meaning": "napkin"
+      },
+      {
+       "word": "soprar",
+       "reading": "soprar",
+       "meaning": "to blow"
+      },
+      {
+       "word": "caldo",
+       "reading": "o caldo",
+       "meaning": "broth (caldo verde: kale soup)"
+      }
+     ]
+    },
+    {
+     "title": "Fim do verão",
+     "paragraphs": [
+      "A meio de setembro, as praias ficaram mais calmas e o Diogo teve de voltar para o Porto. O dinheiro que ganhou era suficiente: chegava para pagar as propinas do ano seguinte.",
+      "Na última noite, a dona Fátima fez um jantar só para os empregados: sardinhas, salada de pimentos e, no fim, um bolo de amêndoa.",
+      "— Para o ano regressas? — perguntou o senhor Rui.",
+      "— Regresso — disse o Diogo. — Gostei imenso. Mas quero trabalhar na cozinha com a dona Fátima.",
+      "A dona Fátima riu-se muito alto, como sempre, e deu-lhe um abraço. Depois deu-lhe um caderno com todas as receitas dela, escritas à mão.",
+      "— Isto é para não te esqueceres de mim — disse ela."
+     ],
+     "glosses": [
+      {
+       "word": "propinas",
+       "reading": "a propina",
+       "meaning": "university tuition fee"
+      },
+      {
+       "word": "pimentos",
+       "reading": "o pimento",
+       "meaning": "pepper (vegetable)"
+      },
+      {
+       "word": "amêndoa",
+       "reading": "a amêndoa",
+       "meaning": "almond"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Algarve",
+    "Fátima",
+    "Diogo",
+    "Lagos",
+    "Porto",
+    "Faro",
+    "Rui"
+   ],
+   "glosses": []
   }
  ]
 }
