@@ -1,16 +1,23 @@
 #!/usr/bin/env node
-// The doubtful-picture review (#274), a maintainer step like the picture matcher: `run` needs the `claude` command
-// line and is never part of a build or a test.
+// The picture review (#274), a maintainer step like the picture matcher: `run` needs the `claude` command line and
+// is never part of a build or a test.
 //
-//   node scripts/picture-review.mjs plan --pictures <openmoji pictures.tsv>,<mulberry pictures.tsv>
+//   node scripts/picture-review.mjs plan --pictures <openmoji pictures.tsv>,<mulberry pictures.tsv> [--all] [--cache <dir>]
 //       lists, word by word, the automatic mappings of scripts/images/<pack>/map.tsv that are doubtful
 //       (picture-review-lib.mjs doubtReasons) for the words of the Starter sets, HSK 1-2 and ≈ N5-N4
 //       (plugins/data/hsk-words, plugins/data/jlpt-words), into scripts/images/review/<lang>-batch-NN.json.
+//       With --all: every automatic mapping no batch has reviewed yet, of every word (all HSK and JLPT levels first,
+//       then the rest of the dictionary), into scripts/images/review/<lang>-check-NN.json.
 //       The pictures.tsv files are those of the built packs (scripts/prepare-images-pack.mjs): they give each
-//       picture's English name.
+//       picture's English name; --cache (the pinned downloads) adds what the picture shows (its OpenMoji group, its
+//       Mulberry category), so a reviewer can tell the animal "bat" from the baseball bat.
 //   node scripts/picture-review.mjs run <zh|ja> <a|b|c> [--jobs N] [--batches 1,3]
 //       asks the stage's agent (scripts/images/review/reviewers.json): a and b are two teachers reviewing every
 //       item independently, c decides the items where they disagree. Answers go into the batch file.
+//   node scripts/picture-review.mjs prompt <batch file> <a|b|c>
+//   node scripts/picture-review.mjs answer <batch file> <a|b|c> <answers.jsonl>
+//       the same step without the `claude` command line: prompt prints the stage's prompt for the items still
+//       unanswered, answer records an agent's answer lines (one JSON object per line) into the batch file.
 //   node scripts/picture-review.mjs apply --cache <dir>
 //       writes the decisions into scripts/images/<pack>/removed.tsv and manual.tsv (a change names an OpenMoji or
 //       Mulberry picture by its English name, read from the pinned upstream metadata in --cache); then run
@@ -20,7 +27,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import { MANUAL_HEADER, MAP_HEADER, formatTsv, mulberryConcepts, openmojiConcepts, parseCedict, parseJMdict, parseTsv } from './images-lib.mjs';
+import { MANUAL_HEADER, MAP_HEADER, csvLine, formatTsv, mulberryConcepts, openmojiConcepts, parseCedict, parseJMdict, parseTsv } from './images-lib.mjs';
 import { fetchPinned } from './images-io.mjs';
 import { batches, decideItem, decisionRows, doubtReasons, readVerdicts, REMOVED_HEADER } from './picture-review-lib.mjs';
 import { jaTargets, parseJsonLines } from './topics-lib.mjs';
@@ -31,10 +38,15 @@ const PACKS = ['openmoji', 'mulberry'];
 const LANGUAGE = { zh: 'Mandarin Chinese', ja: 'Japanese' };
 
 function opts(a) {
-	const o = { pictures: '', cache: '', jobs: 4, batches: null };
+	const o = { pictures: '', cache: '', jobs: 4, batches: null, all: false };
 	for (let i = 0; i < a.length; i += 2) {
 		const k = a[i].replace(/^--/, '');
 		if (!(k in o)) throw new Error(`unknown option ${a[i]}`);
+		if (k === 'all') {
+			o.all = true;
+			i--;
+			continue;
+		}
 		o[k] = k === 'jobs' ? Number(a[i + 1]) : k === 'batches' ? a[i + 1].split(',').map(Number) : a[i + 1];
 	}
 	return o;
@@ -43,8 +55,8 @@ function opts(a) {
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const levelEntries = (level) => level.entries.map((e) => (typeof e === 'string' ? { form: e } : e));
 
-/** The words the review covers, per language: key -> {word, reading, sources}. */
-function scope() {
+/** The words the review covers, per language: key -> {word, reading, sources}. all: every HSK and JLPT level. */
+function scope(all = false) {
 	const words = { zh: new Map(), ja: new Map() };
 	const add = (lang, key, word, reading, source) => {
 		if (!key) return;
@@ -62,22 +74,26 @@ function scope() {
 		}
 	}
 	const hsk = readJson(join(root, 'plugins/data/hsk-words/levels.json'));
-	hsk.levels.slice(0, 2).forEach((level, n) => {
+	hsk.levels.slice(0, all ? hsk.levels.length : 2).forEach((level, n) => {
 		for (const e of levelEntries(level)) add('zh', e.form, e.form, e.reading, `hsk${n + 1}`);
 	});
 	const jlpt = readJson(join(root, 'plugins/data/jlpt-words/levels.json'));
-	for (const [name, source] of [['≈ N5', 'n5'], ['≈ N4', 'n4']]) {
+	const jlptLevels = [['≈ N5', 'n5'], ['≈ N4', 'n4'], ['≈ N3', 'n3'], ['≈ N2', 'n2'], ['≈ N1', 'n1']];
+	for (const [name, source] of jlptLevels.slice(0, all ? jlptLevels.length : 2)) {
 		for (const t of jaTargets(jlpt, jmdict, new Map(), [name])) add('ja', t.key, t.form, t.reading, source);
 	}
 	return { words, jmdict };
 }
 
-function plan(o) {
+async function plan(o) {
 	const labels = {};
 	o.pictures.split(',').forEach((file, k) => {
 		labels[PACKS[k]] = new Map(parseTsv(readFileSync(file, 'utf8'), ['concept', 'file', 'label', 'credit']).map((r) => [r.concept, r.label]));
 	});
-	const { words, jmdict } = scope();
+	const { words, jmdict } = scope(o.all);
+	const shows = o.cache ? await pictureKinds(o.cache) : new Map();
+	// --all: what an earlier batch reviewed is not asked again
+	const reviewed = new Set(o.all ? ['zh', 'ja'].flatMap((l) => batchFiles(l)).flatMap((f) => readJson(f).items.map((it) => it.id)) : []);
 	const zhSenses = new Map(parseCedict(gunzipSync(readFileSync(join(root, 'plugins/data/cedict/dictionary.txt.gz'))).toString('utf8')).map((e) => [e.target, e]));
 	const jaSenses = new Map(jmdict.map((e) => [e.target, e]));
 	const items = { zh: [], ja: [] };
@@ -86,15 +102,18 @@ function plan(o) {
 		const shared = new Map();
 		for (const r of rows) shared.set(`${r.language}\t${r.concept}`, (shared.get(`${r.language}\t${r.concept}`) ?? 0) + 1);
 		for (const r of rows) {
-			const w = words[r.language]?.get(r.target);
-			if (!w) continue;
+			if (!(r.language in items)) continue;
+			const id = `${pack}|${r.language}|${r.target}|${r.sense}|${r.concept}`;
+			if (reviewed.has(id) || (o.all && r.basis === 'manual')) continue;
 			const entry = (r.language === 'zh' ? zhSenses : jaSenses).get(r.target);
+			const w = words[r.language]?.get(r.target) ?? (o.all && entry ? { word: entry.note && r.language === 'ja' ? entry.note : entry.target, reading: '', sources: ['dictionary'] } : undefined);
+			if (!w) continue;
 			const senses = entry?.senses ?? [];
 			const why = doubtReasons(r, { senses: senses.length, shared: shared.get(`${r.language}\t${r.concept}`), length: [...w.word].length });
-			if (!why.length) continue;
+			if (!why.length && !o.all) continue;
 			const sense = Number(r.sense);
 			items[r.language].push({
-				id: `${pack}|${r.language}|${r.target}|${r.sense}|${r.concept}`,
+				id,
 				pack,
 				language: r.language,
 				target: r.target,
@@ -105,6 +124,7 @@ function plan(o) {
 				senses: senses.slice(0, 6).map((g, k) => `${k + 1}) ${g.slice(0, 4).join('; ')}`),
 				concept: r.concept,
 				picture: labels[pack]?.get(r.concept) ?? '',
+				...(shows.has(`${pack}|${r.concept}`) ? { shows: shows.get(`${pack}|${r.concept}`) } : {}),
 				score: Number(r.score),
 				basis: r.basis,
 				why
@@ -113,29 +133,54 @@ function plan(o) {
 	}
 	for (const lang of ['zh', 'ja']) {
 		// Starter words first, then the levels in order: what the course uses first is reviewed first.
-		const rank = (it) => Math.min(...it.sources.map((s) => ['starter', 'hsk1', 'n5', 'hsk2', 'n4'].indexOf(s)));
+		const order = ['starter', 'hsk1', 'n5', 'hsk2', 'n4', 'hsk3', 'n3', 'hsk4', 'n2', 'hsk5', 'n1', 'hsk6', 'hsk7', 'dictionary'];
+		const rank = (it) => Math.min(...it.sources.map((s) => order.indexOf(s)));
 		const sorted = items[lang].sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id));
-		for (const b of batches(sorted)) {
-			const file = join(dir, `${lang}-batch-${String(b.n).padStart(2, '0')}.json`);
+		const kind = o.all ? 'check' : 'batch';
+		if (o.all && readdirSync(dir).some((f) => f.startsWith(`${lang}-check-`))) throw new Error(`${lang}: check batches exist already; answer them, or delete them to plan again`);
+		for (const b of batches(sorted, o.all ? CHECK_BATCH : undefined)) {
+			const file = join(dir, `${lang}-${kind}-${String(b.n).padStart(2, '0')}.json`);
 			const doc = {
 				version: 1,
 				rule: 'images/review',
-				note: 'Doubtful automatic word -> picture mappings (#274): word, reading, the sense the picture is for (0: the whole entry) and the senses, the picture (pack, concept, English name), its score and how the matcher found it, and why it is doubtful. a and b: two teacher agents, c: the adjudicator where they disagree (scripts/images/review/reviewers.json); decision: what was applied. scripts/picture-review.mjs.',
+				note: `${o.all ? 'Automatic word -> picture mappings no earlier batch reviewed (all words, levels first)' : 'Doubtful automatic word -> picture mappings'} (#274): word, reading, the sense the picture is for (0: the whole entry) and the senses, the picture (pack, concept, English name, what it shows), its score and how the matcher found it, and why it is doubtful. a and b: two teacher agents, c: the adjudicator where they disagree (scripts/images/review/reviewers.json); decision: what was applied. scripts/picture-review.mjs.`,
 				language: lang,
 				batch: b.n,
 				items: b.items
 			};
 			writeFileSync(file, JSON.stringify(doc, null, 1) + '\n');
 		}
-		console.log(`${lang}: ${sorted.length} doubtful mappings`);
+		console.log(`${lang}: ${sorted.length} ${o.all ? 'unreviewed' : 'doubtful'} mappings`);
 	}
 }
 
-const batchFiles = (lang) => readdirSync(dir).filter((f) => f.startsWith(`${lang}-batch-`)).sort().map((f) => join(dir, f));
+const batchFiles = (lang) =>
+	readdirSync(dir)
+		.filter((f) => f.startsWith(`${lang}-batch-`) || f.startsWith(`${lang}-check-`))
+		.sort()
+		.map((f) => join(dir, f));
+
+/** The size of a --all batch: one agent answers it in one go. */
+const CHECK_BATCH = 400;
+
+/** What each picture shows besides its name: the OpenMoji group and subgroup, the Mulberry category. */
+async function pictureKinds(cache) {
+	const pins = readJson(join(root, 'scripts/images/pins.json'));
+	const om = JSON.parse((await fetchPinned(pins.openmoji.data, cache)).buf.toString('utf8'));
+	const mbCsv = (await fetchPinned(pins.mulberry.data, cache)).buf.toString('utf8');
+	const out = new Map();
+	for (const e of om) if (e.hexcode && !out.has(`openmoji|${e.hexcode}`)) out.set(`openmoji|${e.hexcode}`, [e.group, e.subgroups].filter(Boolean).join(': '));
+	// the concept ids are mulberryConcepts' (a symbol's id is its file name made safe); the category is its own column
+	const lines = mbCsv.replace(/\r\n/g, '\n').split('\n').filter(Boolean);
+	const head = csvLine(lines[0]);
+	const category = new Map(lines.slice(1).map((l) => csvLine(l)).map((f) => [f[head.indexOf('symbol-en')], f[head.indexOf('category-en')]]));
+	for (const c of mulberryConcepts(mbCsv)) if (category.get(c.file)) out.set(`mulberry|${c.id}`, category.get(c.file));
+	return out;
+}
 
 function itemLine(it) {
 	const shown = it.sense === 0 ? 'the whole word' : `sense ${it.sense}`;
-	return `${it.i} | ${it.word} | ${it.reading} | picture for ${shown} | senses: ${it.senses.join('  ') || '(none found)'} | picture: "${it.picture}" (${it.pack === 'openmoji' ? 'OpenMoji emoji' : 'Mulberry symbol'}) | matched by: ${it.basis}, score ${it.score} | flagged: ${it.why.join(', ')}`;
+	return `${it.i} | ${it.word} | ${it.reading} | picture for ${shown} | senses: ${it.senses.join('  ') || '(none found)'} | picture: "${it.picture}" (${it.pack === 'openmoji' ? 'OpenMoji emoji' : 'Mulberry symbol'}${it.shows ? `, ${it.shows}` : ''}) | matched by: ${it.basis}, score ${it.score} | flagged: ${it.why.join(', ')}`;
 }
 
 const TASK = `A language-learning app shows a small picture next to a word on flashcards and on the word's page, so that a beginner links the word to its meaning without English. The pictures were matched to words automatically; about one in ten is wrong or doubtful. Each line below is one such match.
@@ -201,6 +246,26 @@ async function run(lang, stage, o) {
 	await Promise.all(Array.from({ length: o.jobs }, worker));
 }
 
+/** prompt: the stage's prompt for the items of one batch file still unanswered (no `claude` command line needed). */
+function printPrompt(file, stage) {
+	const batch = readJson(file);
+	const role = readJson(join(dir, 'reviewers.json'))[batch.language].reviewers.find((r) => r.stage === stage).role;
+	const todo = pending(stage, batch);
+	if (!todo.length) return console.error(`${file}: stage ${stage} has nothing left to answer`);
+	process.stdout.write(prompt(batch.language, stage, role, todo) + '\n');
+}
+
+/** answer: record an agent's answer lines (one JSON object per line) for one stage of one batch file. */
+function recordAnswers(file, stage, answers) {
+	const batch = readJson(file);
+	const todo = pending(stage, batch);
+	const ids = new Set(todo.map((t) => t.i));
+	const got = parseJsonLines(readFileSync(answers, 'utf8')).filter((x) => ids.has(x.i) && readVerdicts([x]).size === 1);
+	batch[stage] = [...(batch[stage] ?? []), ...got];
+	writeFileSync(file, JSON.stringify(batch, null, 1) + '\n');
+	console.log(`${file.split('/').pop()} ${stage}: ${got.length}/${todo.length} answered, ${todo.length - got.length} still open`);
+}
+
 async function apply(o) {
 	const pins = readJson(join(root, 'scripts/images/pins.json'));
 	const om = JSON.parse((await fetchPinned(pins.openmoji.data, o.cache)).buf.toString('utf8'));
@@ -248,10 +313,12 @@ async function apply(o) {
 }
 
 const [cmd, ...rest] = process.argv.slice(2);
-if (cmd === 'plan') plan(opts(rest));
+if (cmd === 'plan') await plan(opts(rest));
 else if (cmd === 'run') await run(rest[0], rest[1], opts(rest.slice(2)));
+else if (cmd === 'prompt' && rest.length === 2) printPrompt(resolve(rest[0]), rest[1]);
+else if (cmd === 'answer' && rest.length === 3) recordAnswers(resolve(rest[0]), rest[1], resolve(rest[2]));
 else if (cmd === 'apply') await apply(opts(rest));
 else {
-	console.error('usage: node scripts/picture-review.mjs plan --pictures <om.tsv>,<mb.tsv> | run <zh|ja> <a|b|c> [--jobs N] [--batches 1,3] | apply --cache <dir>');
+	console.error('usage: node scripts/picture-review.mjs plan --pictures <om.tsv>,<mb.tsv> [--all] [--cache <dir>] | prompt <batch> <a|b|c> | answer <batch> <a|b|c> <answers.jsonl> | run <zh|ja> <a|b|c> [--jobs N] [--batches 1,3] | apply --cache <dir>');
 	process.exit(2);
 }

@@ -1,0 +1,9352 @@
+{
+ "version": 1,
+ "rule": "images/review",
+ "note": "Automatic word -> picture mappings no earlier batch reviewed (all words, levels first) (#274): word, reading, the sense the picture is for (0: the whole entry) and the senses, the picture (pack, concept, English name, what it shows), its score and how the matcher found it, and why it is doubtful. a and b: two teacher agents, c: the adjudicator where they disagree (scripts/images/review/reviewers.json); decision: what was applied. scripts/picture-review.mjs.",
+ "language": "zh",
+ "batch": 2,
+ "items": [
+  {
+   "i": 1,
+   "id": "openmoji|zh|鼓|2|1F941",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "鼓",
+   "word": "鼓",
+   "reading": "gǔ",
+   "sources": [
+    "hsk5"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) old variant of 鼓[gu3]",
+    "2) drum; CL:通[tong4],面[mian4]; to drum; to strike"
+   ],
+   "concept": "1F941",
+   "picture": "drum",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 2,
+   "id": "openmoji|zh|鼓掌|0|1F44F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "鼓掌",
+   "word": "鼓掌",
+   "reading": "gǔzhǎng",
+   "sources": [
+    "hsk5"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to applaud; to clap"
+   ],
+   "concept": "1F44F",
+   "picture": "clapping hands",
+   "shows": "people-body: hands",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 3,
+   "id": "openmoji|zh|鼠标|1|1F401",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "鼠标",
+   "word": "鼠标",
+   "reading": "shǔbiāo",
+   "sources": [
+    "hsk5"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (computing) mouse"
+   ],
+   "concept": "1F401",
+   "picture": "mouse",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 4,
+   "id": "openmoji|zh|龙|2|1F409",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "龙",
+   "word": "龙",
+   "reading": "lóng",
+   "sources": [
+    "hsk5"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Long",
+    "2) Chinese dragon; loong; (fig.) emperor; dragon; (bound form) dinosaur"
+   ],
+   "concept": "1F409",
+   "picture": "dragon",
+   "shows": "animals-nature: animal-reptile",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 5,
+   "id": "mulberry|zh|为何|1|why",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "为何",
+   "word": "为何",
+   "reading": "wèihé",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) why"
+   ],
+   "concept": "why",
+   "picture": "why",
+   "shows": "Question",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 6,
+   "id": "mulberry|zh|乌龟|1|tortoise",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "乌龟",
+   "word": "乌龟",
+   "reading": "wūguī",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tortoise; cuckold"
+   ],
+   "concept": "tortoise",
+   "picture": "tortoise",
+   "shows": "Animal Reptiles and Amphibians",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 7,
+   "id": "mulberry|zh|侧|1|side",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "侧",
+   "word": "侧",
+   "reading": "cè",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the side; to incline towards; to lean; inclined",
+    "2) lean on one side"
+   ],
+   "concept": "side",
+   "picture": "side",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 8,
+   "id": "mulberry|zh|卡片|1|card",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "卡片",
+   "word": "卡片",
+   "reading": "kǎpiàn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) card"
+   ],
+   "concept": "card",
+   "picture": "card",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 9,
+   "id": "mulberry|zh|原始|1|first",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "原始",
+   "word": "原始",
+   "reading": "yuánshǐ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) first; original; primitive; original (document etc)"
+   ],
+   "concept": "first",
+   "picture": "first",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 10,
+   "id": "mulberry|zh|叉|1|fork",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "叉",
+   "word": "叉",
+   "reading": "chā",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fork; pitchfork; prong; pick",
+    "2) to cross; be stuck",
+    "3) to diverge; to open (as legs)",
+    "4) used in 劈叉[pi3 cha4]; used in 分叉[fen1 cha4]"
+   ],
+   "concept": "fork",
+   "picture": "fork",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 11,
+   "id": "mulberry|zh|吉祥|1|lucky",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "吉祥",
+   "word": "吉祥",
+   "reading": "jíxiáng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lucky; auspicious; propitious"
+   ],
+   "concept": "lucky",
+   "picture": "lucky",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 12,
+   "id": "mulberry|zh|吐|2|vomit_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "吐",
+   "word": "吐",
+   "reading": "tǔ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to spit; to send out (silk from a silkworm, bolls from cotton flowers etc); to say; to pour out (one's grievances)",
+    "2) to vomit; to throw up"
+   ],
+   "concept": "vomit_to",
+   "picture": "vomit",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 13,
+   "id": "mulberry|zh|喷|2|strong",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "喷",
+   "word": "喷",
+   "reading": "pēn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to spout; to spurt; to spray; to puff; (slang) to criticize scathingly (esp. online)",
+    "2) (of a smell) strong; peak season (of a crop); (classifier for the ordinal number of a crop, in the context of multiple harvests)"
+   ],
+   "concept": "strong",
+   "picture": "strong",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 14,
+   "id": "mulberry|zh|嗓子|1|throat",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "嗓子",
+   "word": "嗓子",
+   "reading": "sǎngzi",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) throat; voice; CL:把[ba3]"
+   ],
+   "concept": "throat",
+   "picture": "throat",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 15,
+   "id": "mulberry|zh|均匀|1|even",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "均匀",
+   "word": "均匀",
+   "reading": "jūnyún",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) even; well-distributed; homogeneous; well-proportioned (figure, body etc)"
+   ],
+   "concept": "even",
+   "picture": "even",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 16,
+   "id": "mulberry|zh|坚硬|1|hard",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "坚硬",
+   "word": "坚硬",
+   "reading": "jiānyìng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hard; solid"
+   ],
+   "concept": "hard",
+   "picture": "hard",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 17,
+   "id": "mulberry|zh|墙壁|1|wall",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "墙壁",
+   "word": "墙壁",
+   "reading": "qiángbì",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wall"
+   ],
+   "concept": "wall",
+   "picture": "wall",
+   "shows": "Building Structure",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 18,
+   "id": "mulberry|zh|士兵|1|soldier_1a",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "士兵",
+   "word": "士兵",
+   "reading": "shìbīng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) soldier; CL:個|个[ge4]"
+   ],
+   "concept": "soldier_1a",
+   "picture": "soldier",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 19,
+   "id": "mulberry|zh|壶|1|pot",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "壶",
+   "word": "壶",
+   "reading": "hú",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pot; classifier for bottled liquid"
+   ],
+   "concept": "pot",
+   "picture": "pot",
+   "shows": "Tools Garden",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 20,
+   "id": "mulberry|zh|大地|1|Earth",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "大地",
+   "word": "大地",
+   "reading": "dàdì",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) earth; mother earth"
+   ],
+   "concept": "Earth",
+   "picture": "Earth",
+   "shows": "Science Astronomy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 21,
+   "id": "mulberry|zh|奔跑|1|run_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "奔跑",
+   "word": "奔跑",
+   "reading": "bēnpǎo",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to run"
+   ],
+   "concept": "run_to",
+   "picture": "run",
+   "shows": "Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 22,
+   "id": "mulberry|zh|媳妇|2|wife",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "媳妇",
+   "word": "媳妇",
+   "reading": "xífu",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) daughter-in-law; wife of a younger brother or relative of the younger generation",
+    "2) (dialect) wife; (dialect) young married woman"
+   ],
+   "concept": "wife",
+   "picture": "wife",
+   "shows": "People Relationship",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 23,
+   "id": "mulberry|zh|客车|1|coach",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "客车",
+   "word": "客车",
+   "reading": "kèchē",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) coach; bus; passenger train"
+   ],
+   "concept": "coach",
+   "picture": "coach",
+   "shows": "Transport Road",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 24,
+   "id": "mulberry|zh|平方|1|square",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "平方",
+   "word": "平方",
+   "reading": "píngfāng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) square (as in square foot, square mile, square root)"
+   ],
+   "concept": "square",
+   "picture": "square",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 25,
+   "id": "mulberry|zh|开关|1|power_switch",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "开关",
+   "word": "开关",
+   "reading": "kāiguān",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) power switch; gas valve; to open the city (or frontier) gate; to open and close"
+   ],
+   "concept": "power_switch",
+   "picture": "power_switch",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 26,
+   "id": "mulberry|zh|强壮|1|strong",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "强壮",
+   "word": "强壮",
+   "reading": "qiángzhuàng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) strong; sturdy; robust"
+   ],
+   "concept": "strong",
+   "picture": "strong",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 27,
+   "id": "mulberry|zh|循环|1|cycle_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "循环",
+   "word": "循环",
+   "reading": "xúnhuán",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to cycle; to circulate; circle; loop"
+   ],
+   "concept": "cycle_to",
+   "picture": "cycle",
+   "shows": "Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 28,
+   "id": "mulberry|zh|微小|1|minute",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "微小",
+   "word": "微小",
+   "reading": "wēixiǎo",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) minute (i.e. extremely small); infinitesimal"
+   ],
+   "concept": "minute",
+   "picture": "minute",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 29,
+   "id": "mulberry|zh|心灵|1|bright",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "心灵",
+   "word": "心灵",
+   "reading": "xīnlíng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bright; smart; quick-witted; heart"
+   ],
+   "concept": "bright",
+   "picture": "bright",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 30,
+   "id": "mulberry|zh|心脏|1|heart",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "心脏",
+   "word": "心脏",
+   "reading": "xīnzàng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heart; CL:顆|颗[ke1],個|个[ge4]"
+   ],
+   "concept": "heart",
+   "picture": "heart",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 31,
+   "id": "mulberry|zh|扎|5|tie_2_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "扎",
+   "word": "扎",
+   "reading": "zhā",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) to prick; to run or stick (a needle etc) into; mug or jug used for serving beer (loanword from \"jar\")",
+    "2) used in 掙扎|挣扎[zheng1 zha2]",
+    "3) variant of 紮|扎[za1]",
+    "4) variant of 紮|扎[zha1]",
+    "5) to tie; to bind; classifier for flowers, banknotes etc: bundle; Taiwan pr. [zha2]",
+    "6) (of troops) to be stationed (at); Taiwan pr. [zha2]"
+   ],
+   "concept": "tie_2_to",
+   "picture": "tie",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 32,
+   "id": "mulberry|zh|扣|2|button",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "扣",
+   "word": "扣",
+   "reading": "kòu",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to fasten; to button; button; buckle",
+    "2) button"
+   ],
+   "concept": "button",
+   "picture": "button",
+   "shows": "Clothes Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 33,
+   "id": "mulberry|zh|折|3|break_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "折",
+   "word": "折",
+   "reading": "zhé",
+   "sources": [
+    "hsk6",
+    "hsk7"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) to snap; to break (a stick, a bone etc); (bound form) to sustain a loss (in business)",
+    "2) to turn sth over; to turn upside down; to tip sth out (of a container)",
+    "3) to break; to fracture; to snap; to suffer loss",
+    "4) variant of 折[zhe2]; to fold"
+   ],
+   "concept": "break_to",
+   "picture": "break",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 34,
+   "id": "mulberry|zh|摄像头|1|webcam",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "摄像头",
+   "word": "摄像头",
+   "reading": "shèxiàngtóu",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) webcam; surveillance camera"
+   ],
+   "concept": "webcam",
+   "picture": "webcam",
+   "shows": "Electrical Computer",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 35,
+   "id": "mulberry|zh|明亮|1|bright",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "明亮",
+   "word": "明亮",
+   "reading": "míngliàng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bright; shining; glittering; to become clear"
+   ],
+   "concept": "bright",
+   "picture": "bright",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 36,
+   "id": "mulberry|zh|月球|1|Moon",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "月球",
+   "word": "月球",
+   "reading": "yuèqiú",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the moon"
+   ],
+   "concept": "Moon",
+   "picture": "Moon",
+   "shows": "Science Astronomy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 37,
+   "id": "mulberry|zh|枝|1|branch",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "枝",
+   "word": "枝",
+   "reading": "zhī",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) branch; classifier for sticks, rods, pencils etc"
+   ],
+   "concept": "branch",
+   "picture": "branch",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 38,
+   "id": "mulberry|zh|柔软|1|soft",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "柔软",
+   "word": "柔软",
+   "reading": "róuruǎn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) soft"
+   ],
+   "concept": "soft",
+   "picture": "soft",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 39,
+   "id": "mulberry|zh|株|1|tree_trunk",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "株",
+   "word": "株",
+   "reading": "zhū",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tree trunk; stump (tree root); a plant; classifier for trees or plants"
+   ],
+   "concept": "tree_trunk",
+   "picture": "tree_trunk",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 40,
+   "id": "mulberry|zh|棕色|1|brown",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "棕色",
+   "word": "棕色",
+   "reading": "zōngsè",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) brown"
+   ],
+   "concept": "brown",
+   "picture": "brown",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 41,
+   "id": "mulberry|zh|正面|1|front",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "正面",
+   "word": "正面",
+   "reading": "zhèngmiàn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) front; obverse side; right side; positive"
+   ],
+   "concept": "front",
+   "picture": "front",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 42,
+   "id": "mulberry|zh|水稻|1|rice",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "水稻",
+   "word": "水稻",
+   "reading": "shuǐdào",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rice; paddy; CL:株[zhu1]"
+   ],
+   "concept": "rice",
+   "picture": "rice",
+   "shows": "Food Pastas and rice",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 43,
+   "id": "mulberry|zh|沉重|1|heavy",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "沉重",
+   "word": "沉重",
+   "reading": "chénzhòng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heavy; hard; serious; critical"
+   ],
+   "concept": "heavy",
+   "picture": "heavy",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 44,
+   "id": "mulberry|zh|淋|1|sprinkle_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "淋",
+   "word": "淋",
+   "reading": "lín",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to sprinkle; to drip; to pour; to drench",
+    "2) to filter; to strain; to drain; gonorrhea"
+   ],
+   "concept": "sprinkle_to",
+   "picture": "sprinkle",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 45,
+   "id": "mulberry|zh|清扫|1|tidy_up_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "清扫",
+   "word": "清扫",
+   "reading": "qīngsǎo",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to tidy up; to mop up; a sweep (against crime)"
+   ],
+   "concept": "tidy_up_to",
+   "picture": "tidy_up",
+   "shows": "Building Household tasks",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 46,
+   "id": "mulberry|zh|清淡|1|light",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "清淡",
+   "word": "清淡",
+   "reading": "qīngdàn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) light (of food, not greasy or strongly flavored); insipid; slack (sales)"
+   ],
+   "concept": "light",
+   "picture": "light",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 47,
+   "id": "mulberry|zh|灯笼|1|lantern",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "灯笼",
+   "word": "灯笼",
+   "reading": "dēnglong",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lantern"
+   ],
+   "concept": "lantern",
+   "picture": "lantern",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 48,
+   "id": "mulberry|zh|田|2|field",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "田",
+   "word": "田",
+   "reading": "tián",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Tian",
+    "2) field; farm; CL:片[pian4]"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 49,
+   "id": "mulberry|zh|眉毛|1|eyebrow",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "眉毛",
+   "word": "眉毛",
+   "reading": "méimao",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) eyebrow; CL:根[gen1]"
+   ],
+   "concept": "eyebrow",
+   "picture": "eyebrow",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 50,
+   "id": "mulberry|zh|砍|1|chop_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "砍",
+   "word": "砍",
+   "reading": "kǎn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to chop; to cut down; to throw sth at sb"
+   ],
+   "concept": "chop_to",
+   "picture": "chop",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 51,
+   "id": "mulberry|zh|繁忙|1|busy",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "繁忙",
+   "word": "繁忙",
+   "reading": "fánmáng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) busy; bustling"
+   ],
+   "concept": "busy",
+   "picture": "busy",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 52,
+   "id": "mulberry|zh|肥|1|fat",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "肥",
+   "word": "肥",
+   "reading": "féi",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fat; fertile; loose-fitting or large; to fertilize"
+   ],
+   "concept": "fat",
+   "picture": "fat",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 53,
+   "id": "mulberry|zh|肩膀|1|shoulder",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "肩膀",
+   "word": "肩膀",
+   "reading": "jiānbǎng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shoulder"
+   ],
+   "concept": "shoulder",
+   "picture": "shoulder",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 54,
+   "id": "mulberry|zh|胶水|1|glue",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "胶水",
+   "word": "胶水",
+   "reading": "jiāoshuǐ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) glue"
+   ],
+   "concept": "glue",
+   "picture": "glue",
+   "shows": "Work and School Stationery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 55,
+   "id": "mulberry|zh|脂肪|1|fat",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "脂肪",
+   "word": "脂肪",
+   "reading": "zhīfáng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fat (in the body, in a plant, or in food)"
+   ],
+   "concept": "fat",
+   "picture": "fat",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 56,
+   "id": "mulberry|zh|脑袋|1|head",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "脑袋",
+   "word": "脑袋",
+   "reading": "nǎodai",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) head; skull; brains; mental capability"
+   ],
+   "concept": "head",
+   "picture": "head",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 57,
+   "id": "mulberry|zh|脖子|1|neck",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "脖子",
+   "word": "脖子",
+   "reading": "bózi",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) neck; CL:個|个[ge4]"
+   ],
+   "concept": "neck",
+   "picture": "neck",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 58,
+   "id": "mulberry|zh|花朵|1|flower",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "花朵",
+   "word": "花朵",
+   "reading": "huāduǒ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) flower"
+   ],
+   "concept": "flower",
+   "picture": "flower",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 59,
+   "id": "mulberry|zh|蛋白质|1|protein",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "蛋白质",
+   "word": "蛋白质",
+   "reading": "dànbáizhì",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) protein"
+   ],
+   "concept": "protein",
+   "picture": "protein",
+   "shows": "Food Diet",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 60,
+   "id": "mulberry|zh|血压|1|blood_pressure",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "血压",
+   "word": "血压",
+   "reading": "xuèyā",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) blood pressure"
+   ],
+   "concept": "blood_pressure",
+   "picture": "blood_pressure",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 61,
+   "id": "mulberry|zh|衡量|1|weigh_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "衡量",
+   "word": "衡量",
+   "reading": "héngliáng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to weigh; to examine; to consider"
+   ],
+   "concept": "weigh_to",
+   "picture": "weigh",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 62,
+   "id": "mulberry|zh|跟前|1|front",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "跟前",
+   "word": "跟前",
+   "reading": "gēnqián",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the front (of); (in) front; (in) sb's presence; just before (a date)",
+    "2) (of children, parents etc) at one's side; living with one"
+   ],
+   "concept": "front",
+   "picture": "front",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 63,
+   "id": "mulberry|zh|跳水|1|dive_2_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "跳水",
+   "word": "跳水",
+   "reading": "tiàoshuǐ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to dive (into water); (sports) diving; to commit suicide by jumping into water; (fig.) (of stock prices etc) to fall dramatically"
+   ],
+   "concept": "dive_2_to",
+   "picture": "dive",
+   "shows": "Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 64,
+   "id": "mulberry|zh|轮椅|1|wheelchair",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "轮椅",
+   "word": "轮椅",
+   "reading": "lúnyǐ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wheelchair"
+   ],
+   "concept": "wheelchair",
+   "picture": "wheelchair",
+   "shows": "Transport Road",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 65,
+   "id": "mulberry|zh|透明|1|transparent",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "透明",
+   "word": "透明",
+   "reading": "tòumíng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) transparent; (fig.) transparent; open to scrutiny"
+   ],
+   "concept": "transparent",
+   "picture": "transparent",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 66,
+   "id": "mulberry|zh|部位|1|part",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "部位",
+   "word": "部位",
+   "reading": "bùwèi",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) part (esp. of the body, but also of a vegetable, e.g. the root, or a garment, e.g. the sleeve, etc)"
+   ],
+   "concept": "part",
+   "picture": "part",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 67,
+   "id": "mulberry|zh|醋|1|vinegar",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "醋",
+   "word": "醋",
+   "reading": "cù",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) vinegar; jealousy (in love rivalry)"
+   ],
+   "concept": "vinegar",
+   "picture": "vinegar",
+   "shows": "Food Ingredients",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 68,
+   "id": "mulberry|zh|野|2|field",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "野",
+   "word": "野",
+   "reading": "yě",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) old variant of 野[ye3]",
+    "2) field; plain; open space; limit"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 69,
+   "id": "mulberry|zh|金钱|1|money",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "金钱",
+   "word": "金钱",
+   "reading": "jīnqián",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) money; currency"
+   ],
+   "concept": "money",
+   "picture": "money",
+   "shows": "Money",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 70,
+   "id": "mulberry|zh|铺|2|spread_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "铺",
+   "word": "铺",
+   "reading": "pū",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) variant of 鋪|铺[pu4]; store",
+    "2) to spread; to display; to set up; (old) holder for door-knocker",
+    "3) plank bed; place to sleep; shop; store"
+   ],
+   "concept": "spread_to",
+   "picture": "spread",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 71,
+   "id": "mulberry|zh|项链|1|necklace",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "项链",
+   "word": "项链",
+   "reading": "xiàngliàn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) necklace; CL:條|条[tiao2]"
+   ],
+   "concept": "necklace",
+   "picture": "necklace",
+   "shows": "Clothes Jewellery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 72,
+   "id": "mulberry|zh|香水|1|perfume",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "香水",
+   "word": "香水",
+   "reading": "xiāngshuǐ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) perfume; cologne"
+   ],
+   "concept": "perfume",
+   "picture": "perfume",
+   "shows": "Healthcare Grooming items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 73,
+   "id": "mulberry|zh|黄|2|yellow",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "黄",
+   "word": "黄",
+   "reading": "huáng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Huang or Hwang",
+    "2) yellow; pornographic; to fall through"
+   ],
+   "concept": "yellow",
+   "picture": "yellow",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 74,
+   "id": "openmoji|zh|书籍|1|1F4DA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "书籍",
+   "word": "书籍",
+   "reading": "shūjí",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) books; works"
+   ],
+   "concept": "1F4DA",
+   "picture": "books",
+   "shows": "objects: book-paper",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 75,
+   "id": "openmoji|zh|人士|1|1F9D1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "人士",
+   "word": "人士",
+   "reading": "rénshì",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) person; figure; public figure"
+   ],
+   "concept": "1F9D1",
+   "picture": "person",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 76,
+   "id": "openmoji|zh|公主|1|1F478",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "公主",
+   "word": "公主",
+   "reading": "gōngzhǔ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) princess"
+   ],
+   "concept": "1F478",
+   "picture": "princess",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 77,
+   "id": "openmoji|zh|兵|0|265F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "兵",
+   "word": "兵",
+   "reading": "bīng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) soldiers; a force; an army; weapons"
+   ],
+   "concept": "265F",
+   "picture": "chess pawn",
+   "shows": "activities: game",
+   "score": 90,
+   "basis": "name",
+   "why": [
+    "single-character"
+   ]
+  },
+  {
+   "i": 78,
+   "id": "openmoji|zh|台球|1|1F3B1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "台球",
+   "word": "台球",
+   "reading": "táiqiú",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) billiards"
+   ],
+   "concept": "1F3B1",
+   "picture": "pool 8 ball",
+   "shows": "activities: game",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 79,
+   "id": "openmoji|zh|商标|1|2122",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "商标",
+   "word": "商标",
+   "reading": "shāngbiāo",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trademark; logo"
+   ],
+   "concept": "2122",
+   "picture": "trade mark",
+   "shows": "symbols: other-symbol",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 80,
+   "id": "openmoji|zh|困扰|0|1F615",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "困扰",
+   "word": "困扰",
+   "reading": "kùnrǎo",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to perplex; to disturb; to cause complications"
+   ],
+   "concept": "1F615",
+   "picture": "confused face",
+   "shows": "smileys-emotion: face-concerned",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 81,
+   "id": "openmoji|zh|城镇|1|E203",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "城镇",
+   "word": "城镇",
+   "reading": "chéngzhèn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) town; cities and towns"
+   ],
+   "concept": "E203",
+   "picture": "town",
+   "shows": "extras-openmoji: travel-places",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 82,
+   "id": "openmoji|zh|太阳能|1|E2CD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "太阳能",
+   "word": "太阳能",
+   "reading": "tàiyángnéng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) solar energy"
+   ],
+   "concept": "E2CD",
+   "picture": "solar energy",
+   "shows": "extras-openmoji: climate-environment",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 83,
+   "id": "openmoji|zh|奖牌|0|1F3C5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "奖牌",
+   "word": "奖牌",
+   "reading": "jiǎngpái",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) medal (awarded as a prize)"
+   ],
+   "concept": "1F3C5",
+   "picture": "sports medal",
+   "shows": "activities: award-medal",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 84,
+   "id": "openmoji|zh|娃娃|1|1F476",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "娃娃",
+   "word": "娃娃",
+   "reading": "wáwa",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) baby; small child; doll"
+   ],
+   "concept": "1F476",
+   "picture": "baby",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 85,
+   "id": "openmoji|zh|学员|1|1F9D1-200D-1F393",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "学员",
+   "word": "学员",
+   "reading": "xuéyuán",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) student; member of an institution of learning; officer cadet"
+   ],
+   "concept": "1F9D1-200D-1F393",
+   "picture": "student",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 86,
+   "id": "openmoji|zh|戒指|1|1F48D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "戒指",
+   "word": "戒指",
+   "reading": "jièzhi",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (finger) ring"
+   ],
+   "concept": "1F48D",
+   "picture": "ring",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 87,
+   "id": "openmoji|zh|打雷|0|1F329",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "打雷",
+   "word": "打雷",
+   "reading": "dǎléi",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to rumble with thunder; clap of thunder"
+   ],
+   "concept": "1F329",
+   "picture": "cloud with lightning",
+   "shows": "travel-places: sky-weather",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 88,
+   "id": "openmoji|zh|报社|1|1F4F0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "报社",
+   "word": "报社",
+   "reading": "bàoshè",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) newspaper (i.e. a company); CL:家[jia1]"
+   ],
+   "concept": "1F4F0",
+   "picture": "newspaper",
+   "shows": "objects: book-paper",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 89,
+   "id": "openmoji|zh|按摩|0|1F486",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "按摩",
+   "word": "按摩",
+   "reading": "ànmó",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) massage; to massage"
+   ],
+   "concept": "1F486",
+   "picture": "person getting massage",
+   "shows": "people-body: person-activity",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 90,
+   "id": "openmoji|zh|摩托车|0|1F3CD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "摩托车",
+   "word": "摩托车",
+   "reading": "mótuōchē",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) (loanword) motorbike; motorcycle; CL:輛|辆[liang4],部[bu4]"
+   ],
+   "concept": "1F3CD",
+   "picture": "motorcycle",
+   "shows": "travel-places: transport-ground",
+   "score": 90,
+   "basis": "name",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 91,
+   "id": "openmoji|zh|望|1|1F315",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "望",
+   "word": "望",
+   "reading": "wàng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) full moon; to hope; to expect; to visit",
+    "2) 15th day of month (lunar calendar); old variant of 望[wang4]"
+   ],
+   "concept": "1F315",
+   "picture": "full moon",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 92,
+   "id": "openmoji|zh|木材|1|1FAB5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "木材",
+   "word": "木材",
+   "reading": "mùcái",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wood"
+   ],
+   "concept": "1FAB5",
+   "picture": "wood",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 93,
+   "id": "openmoji|zh|梅花|0|2663",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "梅花",
+   "word": "梅花",
+   "reading": "méihuā",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) plum blossom; clubs ♣ (a suit in card games); (dialect) wintersweet"
+   ],
+   "concept": "2663",
+   "picture": "club suit",
+   "shows": "activities: game",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 94,
+   "id": "openmoji|zh|棒球|1|26BE",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "棒球",
+   "word": "棒球",
+   "reading": "bàngqiú",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) baseball; CL:個|个[ge4],隻|只[zhi1]"
+   ],
+   "concept": "26BE",
+   "picture": "baseball",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 95,
+   "id": "openmoji|zh|法官|1|1F9D1-200D-2696-FE0F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "法官",
+   "word": "法官",
+   "reading": "fǎguān",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) judge (in court)"
+   ],
+   "concept": "1F9D1-200D-2696-FE0F",
+   "picture": "judge",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 96,
+   "id": "openmoji|zh|滑冰|1|26F8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "滑冰",
+   "word": "滑冰",
+   "reading": "huábīng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to skate; skating"
+   ],
+   "concept": "26F8",
+   "picture": "ice skate",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 97,
+   "id": "openmoji|zh|滑雪|1|1F3BF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "滑雪",
+   "word": "滑雪",
+   "reading": "huáxuě",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to ski; skiing"
+   ],
+   "concept": "1F3BF",
+   "picture": "skis",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 98,
+   "id": "openmoji|zh|灰心|0|1FA76",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "灰心",
+   "word": "灰心",
+   "reading": "huīxīn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to lose heart; to be discouraged"
+   ],
+   "concept": "1FA76",
+   "picture": "grey heart",
+   "shows": "smileys-emotion: heart",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 99,
+   "id": "openmoji|zh|爆炸|0|1F4A5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "爆炸",
+   "word": "爆炸",
+   "reading": "bàozhà",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) explosion; to explode; to blow up; to detonate"
+   ],
+   "concept": "1F4A5",
+   "picture": "collision",
+   "shows": "smileys-emotion: emotion",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 100,
+   "id": "openmoji|zh|狮子|2|1F981",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "狮子",
+   "word": "狮子",
+   "reading": "shīzi",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) Leo (star sign); Shihtzu township in Pingtung County 屏東縣|屏东县[Ping2 dong1 Xian4], Taiwan",
+    "2) lion; CL:隻|只[zhi1],頭|头[tou2]"
+   ],
+   "concept": "1F981",
+   "picture": "lion",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 101,
+   "id": "openmoji|zh|狼|1|1F43A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "狼",
+   "word": "狼",
+   "reading": "láng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wolf; CL:匹[pi3],隻|只[zhi1],條|条[tiao2]"
+   ],
+   "concept": "1F43A",
+   "picture": "wolf",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "single-character"
+   ]
+  },
+  {
+   "i": 102,
+   "id": "openmoji|zh|王子|1|1F934",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "王子",
+   "word": "王子",
+   "reading": "wángzǐ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) prince; son of a king"
+   ],
+   "concept": "1F934",
+   "picture": "prince",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 103,
+   "id": "openmoji|zh|环|2|1F48D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "环",
+   "word": "环",
+   "reading": "huán",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Huan",
+    "2) ring; hoop; loop; (chain) link"
+   ],
+   "concept": "1F48D",
+   "picture": "ring",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 104,
+   "id": "openmoji|zh|白领|0|1F9D1-200D-1F4BC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "白领",
+   "word": "白领",
+   "reading": "báilǐng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) white-collar; white-collar worker"
+   ],
+   "concept": "1F9D1-200D-1F4BC",
+   "picture": "office worker",
+   "shows": "people-body: person-role",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 105,
+   "id": "openmoji|zh|砖|3|1F9F1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "砖",
+   "word": "砖",
+   "reading": "zhuān",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) variant of 甎|砖[zhuan1]",
+    "2) variant of 磚|砖[zhuan1]",
+    "3) brick; tile (floor or wall, not roof); CL:塊|块[kuai4]"
+   ],
+   "concept": "1F9F1",
+   "picture": "brick",
+   "shows": "travel-places: place-building",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 106,
+   "id": "openmoji|zh|窗口|1|1FA9F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "窗口",
+   "word": "窗口",
+   "reading": "chuāngkǒu",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) window; opening providing restricted access (e.g. customer service window); computer operating system window; fig. medium"
+   ],
+   "concept": "1FA9F",
+   "picture": "window",
+   "shows": "objects: household",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 107,
+   "id": "openmoji|zh|糖果|1|1F36C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "糖果",
+   "word": "糖果",
+   "reading": "tángguǒ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) candy; CL:粒[li4]"
+   ],
+   "concept": "1F36C",
+   "picture": "candy",
+   "shows": "food-drink: food-sweet",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 108,
+   "id": "openmoji|zh|线|2|1F9F5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "线",
+   "word": "线",
+   "reading": "xiàn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) variant of 線|线[xian4]",
+    "2) thread; string; wire; line"
+   ],
+   "concept": "1F9F5",
+   "picture": "thread",
+   "shows": "activities: arts-crafts",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 109,
+   "id": "openmoji|zh|细菌|0|1F9A0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "细菌",
+   "word": "细菌",
+   "reading": "xìjūn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) bacterium; germ"
+   ],
+   "concept": "1F9A0",
+   "picture": "microbe",
+   "shows": "animals-nature: animal-bug",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 110,
+   "id": "openmoji|zh|罐|1|1FAD9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "罐",
+   "word": "罐",
+   "reading": "guàn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) can; jar; pot",
+    "2) variant of 罐[guan4]"
+   ],
+   "concept": "1FAD9",
+   "picture": "jar",
+   "shows": "food-drink: dishware",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 111,
+   "id": "openmoji|zh|职员|1|1F9D1-200D-1F4BC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "职员",
+   "word": "职员",
+   "reading": "zhíyuán",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) office worker; staff member; CL:個|个[ge4],位[wei4]"
+   ],
+   "concept": "1F9D1-200D-1F4BC",
+   "picture": "office worker",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 112,
+   "id": "openmoji|zh|肝|1|E312",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "肝",
+   "word": "肝",
+   "reading": "gān",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) liver (CL:葉|叶[ye4]); (slang) to put in long hours, typically late into the night, playing (a video game); (of a video game) involving a lot of repetition in order to progress; grindy"
+   ],
+   "concept": "E312",
+   "picture": "liver",
+   "shows": "extras-openmoji: healthcare",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 113,
+   "id": "openmoji|zh|肺|1|1FAC1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "肺",
+   "word": "肺",
+   "reading": "fèi",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lung; CL:個|个[ge4]"
+   ],
+   "concept": "1FAC1",
+   "picture": "lungs",
+   "shows": "people-body: body-parts",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "single-character"
+   ]
+  },
+  {
+   "i": 114,
+   "id": "openmoji|zh|脚印|1|1F463",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "脚印",
+   "word": "脚印",
+   "reading": "jiǎoyìn",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) footprint"
+   ],
+   "concept": "1F463",
+   "picture": "footprints",
+   "shows": "people-body: person-symbol",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 115,
+   "id": "openmoji|zh|舌头|1|1F445",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "舌头",
+   "word": "舌头",
+   "reading": "shétou",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tongue; CL:個|个[ge4]; enemy soldier captured for the purpose of extracting information"
+   ],
+   "concept": "1F445",
+   "picture": "tongue",
+   "shows": "people-body: body-parts",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 116,
+   "id": "openmoji|zh|船只|1|1F6A2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "船只",
+   "word": "船只",
+   "reading": "chuánzhī",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ship; boat; vessel"
+   ],
+   "concept": "1F6A2",
+   "picture": "ship",
+   "shows": "travel-places: transport-water",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 117,
+   "id": "openmoji|zh|花生|1|1F95C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "花生",
+   "word": "花生",
+   "reading": "huāshēng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) peanut; CL:粒[li4]"
+   ],
+   "concept": "1F95C",
+   "picture": "peanuts",
+   "shows": "food-drink: food-vegetable",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 118,
+   "id": "openmoji|zh|蚂蚁|1|1F41C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "蚂蚁",
+   "word": "蚂蚁",
+   "reading": "mǎyǐ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ant"
+   ],
+   "concept": "1F41C",
+   "picture": "ant",
+   "shows": "animals-nature: animal-bug",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 119,
+   "id": "openmoji|zh|蜜蜂|1|1F41D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "蜜蜂",
+   "word": "蜜蜂",
+   "reading": "mìfēng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bee; honeybee; CL:隻|只[zhi1],群[qun2]"
+   ],
+   "concept": "1F41D",
+   "picture": "honeybee",
+   "shows": "animals-nature: animal-bug",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 120,
+   "id": "openmoji|zh|融化|0|1FAE0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "融化",
+   "word": "融化",
+   "reading": "rónghuà",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to melt; to thaw; to dissolve; to blend into"
+   ],
+   "concept": "1FAE0",
+   "picture": "melting face",
+   "shows": "smileys-emotion: face-smiling",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 121,
+   "id": "openmoji|zh|话筒|1|1F3A4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "话筒",
+   "word": "话筒",
+   "reading": "huàtǒng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) microphone; (telephone) receiver; handset; megaphone; (fig.) mouthpiece; spokesperson"
+   ],
+   "concept": "1F3A4",
+   "picture": "microphone",
+   "shows": "objects: music",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 122,
+   "id": "openmoji|zh|警告|0|26A0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "警告",
+   "word": "警告",
+   "reading": "jǐnggào",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to warn; to admonish"
+   ],
+   "concept": "26A0",
+   "picture": "warning",
+   "shows": "symbols: warning",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 123,
+   "id": "openmoji|zh|货车|0|1F69A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "货车",
+   "word": "货车",
+   "reading": "huòchē",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) truck; van; freight wagon"
+   ],
+   "concept": "1F69A",
+   "picture": "delivery truck",
+   "shows": "travel-places: transport-ground",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 124,
+   "id": "openmoji|zh|轮子|1|1F6DE",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "轮子",
+   "word": "轮子",
+   "reading": "lúnzi",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wheel; (derog.) Falun Gong practitioner; CL:個|个[ge4]"
+   ],
+   "concept": "1F6DE",
+   "picture": "wheel",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 125,
+   "id": "openmoji|zh|辣椒|1|1F336",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "辣椒",
+   "word": "辣椒",
+   "reading": "làjiāo",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hot pepper; chili"
+   ],
+   "concept": "1F336",
+   "picture": "hot pepper",
+   "shows": "food-drink: food-vegetable",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 126,
+   "id": "openmoji|zh|金牌|1|1F947",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "金牌",
+   "word": "金牌",
+   "reading": "jīnpái",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) gold medal; CL:枚[mei2]"
+   ],
+   "concept": "1F947",
+   "picture": "1st place medal",
+   "shows": "activities: award-medal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 127,
+   "id": "openmoji|zh|钢笔|1|1F58B",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "钢笔",
+   "word": "钢笔",
+   "reading": "gāngbǐ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fountain pen; CL:支[zhi1]"
+   ],
+   "concept": "1F58B",
+   "picture": "fountain pen",
+   "shows": "objects: writing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 128,
+   "id": "openmoji|zh|铜牌|1|1F949",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "铜牌",
+   "word": "铜牌",
+   "reading": "tóngpái",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bronze medal; bronze plaque bearing a business name or logo etc; CL:枚[mei2]"
+   ],
+   "concept": "1F949",
+   "picture": "3rd place medal",
+   "shows": "activities: award-medal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 129,
+   "id": "openmoji|zh|银牌|1|1F948",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "银牌",
+   "word": "银牌",
+   "reading": "yínpái",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) silver medal; CL:枚[mei2]"
+   ],
+   "concept": "1F948",
+   "picture": "2nd place medal",
+   "shows": "activities: award-medal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 130,
+   "id": "openmoji|zh|链接|0|1F517",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "链接",
+   "word": "链接",
+   "reading": "liànjiē",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to link; to catenate; link (on a web page); hyperlink"
+   ],
+   "concept": "1F517",
+   "picture": "link",
+   "shows": "objects: tool",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 131,
+   "id": "openmoji|zh|阵雨|1|1F6BF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "阵雨",
+   "word": "阵雨",
+   "reading": "zhènyǔ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shower (rain)"
+   ],
+   "concept": "1F6BF",
+   "picture": "shower",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 132,
+   "id": "openmoji|zh|除|0|2797",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "除",
+   "word": "除",
+   "reading": "chú",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to get rid of; to remove; to exclude; to eliminate"
+   ],
+   "concept": "2797",
+   "picture": "divide",
+   "shows": "symbols: math",
+   "score": 90,
+   "basis": "name",
+   "why": [
+    "single-character"
+   ]
+  },
+  {
+   "i": 133,
+   "id": "openmoji|zh|饮用水|0|1F6B0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "饮用水",
+   "word": "饮用水",
+   "reading": "yǐnyòngshuǐ",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) drinking water; potable water"
+   ],
+   "concept": "1F6B0",
+   "picture": "potable water",
+   "shows": "symbols: transport-sign",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 134,
+   "id": "openmoji|zh|骨头|1|1F9B4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "骨头",
+   "word": "骨头",
+   "reading": "gǔtou",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bone; CL:根[gen1],塊|块[kuai4]; moral character; bitterness"
+   ],
+   "concept": "1F9B4",
+   "picture": "bone",
+   "shows": "people-body: body-parts",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 135,
+   "id": "openmoji|zh|鲨鱼|1|1F988",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "鲨鱼",
+   "word": "鲨鱼",
+   "reading": "shāyú",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shark"
+   ],
+   "concept": "1F988",
+   "picture": "shark",
+   "shows": "animals-nature: animal-marine",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 136,
+   "id": "openmoji|zh|麦克风|1|1F3A4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "麦克风",
+   "word": "麦克风",
+   "reading": "màikèfēng",
+   "sources": [
+    "hsk6"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (loanword) microphone"
+   ],
+   "concept": "1F3A4",
+   "picture": "microphone",
+   "shows": "objects: music",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 137,
+   "id": "mulberry|zh|上行|1|up",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "上行",
+   "word": "上行",
+   "reading": "shàngxíng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (of trains) up (i.e. towards the capital); (of river boats) to go against the current; to submit (a document) to higher authorities"
+   ],
+   "concept": "up",
+   "picture": "up",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 138,
+   "id": "mulberry|zh|下行|1|down",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "下行",
+   "word": "下行",
+   "reading": "xiàxíng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (of trains) down (i.e. away from the capital); (of river boats) to travel downstream; to issue (a document) to lower bureaucratic levels; (of writing on the page) vertical, proceeding from top to bottom"
+   ],
+   "concept": "down",
+   "picture": "down",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 139,
+   "id": "mulberry|zh|丑恶|1|ugly",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "丑恶",
+   "word": "丑恶",
+   "reading": "chǒu’è",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ugly; repulsive"
+   ],
+   "concept": "ugly",
+   "picture": "ugly",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 140,
+   "id": "mulberry|zh|丑陋|1|ugly",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "丑陋",
+   "word": "丑陋",
+   "reading": "chǒulòu",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ugly"
+   ],
+   "concept": "ugly",
+   "picture": "ugly",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 141,
+   "id": "mulberry|zh|世间|1|world",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "世间",
+   "word": "世间",
+   "reading": "shìjiān",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) world; earth"
+   ],
+   "concept": "world",
+   "picture": "world",
+   "shows": "Science Astronomy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 142,
+   "id": "mulberry|zh|丸|1|ball",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "丸",
+   "word": "丸",
+   "reading": "wán",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ball; pellet; pill"
+   ],
+   "concept": "ball",
+   "picture": "ball",
+   "shows": "Leisure Toys",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 143,
+   "id": "mulberry|zh|书记|1|secretary_1a",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "书记",
+   "word": "书记",
+   "reading": "shūjì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) secretary (head of a Communist Party or Communist Youth League organization); clerk; scribe"
+   ],
+   "concept": "secretary_1a",
+   "picture": "secretary",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 144,
+   "id": "mulberry|zh|乳制品|1|dairy_products",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "乳制品",
+   "word": "乳制品",
+   "reading": "rǔzhìpǐn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dairy products"
+   ],
+   "concept": "dairy_products",
+   "picture": "dairy_products",
+   "shows": "Food Dairy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 145,
+   "id": "mulberry|zh|介于|1|between",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "介于",
+   "word": "介于",
+   "reading": "jièyú",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) between; intermediate; to lie between"
+   ],
+   "concept": "between",
+   "picture": "between",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 146,
+   "id": "mulberry|zh|仙女|1|fairy",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "仙女",
+   "word": "仙女",
+   "reading": "xiānnǚ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fairy"
+   ],
+   "concept": "fairy",
+   "picture": "fairy",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 147,
+   "id": "mulberry|zh|伙食|1|food",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "伙食",
+   "word": "伙食",
+   "reading": "huǒshí",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) food; meals"
+   ],
+   "concept": "food",
+   "picture": "food",
+   "shows": "Food Breads and baking",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 148,
+   "id": "mulberry|zh|伤痕|1|scar",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "伤痕",
+   "word": "伤痕",
+   "reading": "shānghén",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) scar; bruise"
+   ],
+   "concept": "scar",
+   "picture": "scar",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 149,
+   "id": "mulberry|zh|何|2|what",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "何",
+   "word": "何",
+   "reading": "hé",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname He",
+    "2) what; how; why; which"
+   ],
+   "concept": "what",
+   "picture": "what",
+   "shows": "Question",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 150,
+   "id": "mulberry|zh|余|3|extra",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "余",
+   "word": "余",
+   "reading": "yú",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) surname Yu",
+    "2) (literary) I; me; variant of 餘|余[yu2]",
+    "3) extra; surplus; remaining; remainder after division"
+   ],
+   "concept": "extra",
+   "picture": "extra",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 151,
+   "id": "mulberry|zh|侍候|1|serve_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "侍候",
+   "word": "侍候",
+   "reading": "shìhòu",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to serve; to wait upon"
+   ],
+   "concept": "serve_to",
+   "picture": "serve",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 152,
+   "id": "mulberry|zh|信件|1|letter",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "信件",
+   "word": "信件",
+   "reading": "xìnjiàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) letter (sent by mail)"
+   ],
+   "concept": "letter",
+   "picture": "letter",
+   "shows": "Work and School Stationery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 153,
+   "id": "mulberry|zh|光滑|1|smooth",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "光滑",
+   "word": "光滑",
+   "reading": "guānghuá",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) smooth"
+   ],
+   "concept": "smooth",
+   "picture": "smooth",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 154,
+   "id": "mulberry|zh|兜|1|pocket",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "兜",
+   "word": "兜",
+   "reading": "dōu",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pocket; bag; to wrap up or hold in a bag; to move in a circle",
+    "2) old variant of 兜[dou1]"
+   ],
+   "concept": "pocket",
+   "picture": "pocket",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 155,
+   "id": "mulberry|zh|冰棍儿|1|ice_lolly",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "冰棍儿",
+   "word": "冰棍儿",
+   "reading": "bīnggùnr",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ice lolly; popsicle"
+   ],
+   "concept": "ice_lolly",
+   "picture": "ice_lolly",
+   "shows": "Food Sweets and desserts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 156,
+   "id": "mulberry|zh|凳子|1|stool",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "凳子",
+   "word": "凳子",
+   "reading": "dèngzi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) stool; small seat"
+   ],
+   "concept": "stool",
+   "picture": "stool",
+   "shows": "Building Furniture",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 157,
+   "id": "mulberry|zh|凿|1|chisel",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "凿",
+   "word": "凿",
+   "reading": "záo",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (bound form) chisel; to bore a hole; to chisel; to dig; (literary) certain; authentic; irrefutable; also pr. [zuo4]"
+   ],
+   "concept": "chisel",
+   "picture": "chisel",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 158,
+   "id": "mulberry|zh|分支|1|branch",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "分支",
+   "word": "分支",
+   "reading": "fēnzhī",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) branch (of company, river etc); to branch; to diverge; to ramify"
+   ],
+   "concept": "branch",
+   "picture": "branch",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 159,
+   "id": "mulberry|zh|剃|1|shave_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "剃",
+   "word": "剃",
+   "reading": "tì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to shave",
+    "2) shave; to weed",
+    "3) variant of 剃[ti4]"
+   ],
+   "concept": "shave_to",
+   "picture": "shave",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 160,
+   "id": "mulberry|zh|剥|1|peel_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "剥",
+   "word": "剥",
+   "reading": "bāo",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to peel; to skin; to shell; to shuck",
+    "2) to peel; to skin; to flay; to shuck"
+   ],
+   "concept": "peel_to",
+   "picture": "peel",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 161,
+   "id": "mulberry|zh|剥|2|peel_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "剥",
+   "word": "剥",
+   "reading": "bāo",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to peel; to skin; to shell; to shuck",
+    "2) to peel; to skin; to flay; to shuck"
+   ],
+   "concept": "peel_to",
+   "picture": "peel",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 162,
+   "id": "mulberry|zh|南瓜|1|pumpkin",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "南瓜",
+   "word": "南瓜",
+   "reading": "nánguā",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pumpkin"
+   ],
+   "concept": "pumpkin",
+   "picture": "pumpkin",
+   "shows": "Food Vegetables and salads",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 163,
+   "id": "mulberry|zh|口香糖|1|chewing_gum",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "口香糖",
+   "word": "口香糖",
+   "reading": "kǒuxiāngtáng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) chewing gum"
+   ],
+   "concept": "chewing_gum",
+   "picture": "chewing_gum",
+   "shows": "Food Sweets and desserts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 164,
+   "id": "mulberry|zh|呵护|1|bless_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "呵护",
+   "word": "呵护",
+   "reading": "hēhù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to bless; to cherish; to take good care of; to conserve"
+   ],
+   "concept": "bless_to",
+   "picture": "bless",
+   "shows": "Religion General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 165,
+   "id": "mulberry|zh|咽喉|1|throat",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "咽喉",
+   "word": "咽喉",
+   "reading": "yānhóu",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) throat"
+   ],
+   "concept": "throat",
+   "picture": "throat",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 166,
+   "id": "mulberry|zh|善|1|good",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "善",
+   "word": "善",
+   "reading": "shàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) good (virtuous); benevolent; well-disposed; good at sth"
+   ],
+   "concept": "good",
+   "picture": "good",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 167,
+   "id": "mulberry|zh|喉咙|1|throat",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "喉咙",
+   "word": "喉咙",
+   "reading": "hóulóng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the throat"
+   ],
+   "concept": "throat",
+   "picture": "throat",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 168,
+   "id": "mulberry|zh|圈子|1|circle",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "圈子",
+   "word": "圈子",
+   "reading": "quānzi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) circle; ring; (social) circle"
+   ],
+   "concept": "circle",
+   "picture": "circle",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 169,
+   "id": "mulberry|zh|地板|1|floor",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "地板",
+   "word": "地板",
+   "reading": "dìbǎn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) floor"
+   ],
+   "concept": "floor",
+   "picture": "floor",
+   "shows": "Building Structure",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 170,
+   "id": "mulberry|zh|多半|1|most",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "多半",
+   "word": "多半",
+   "reading": "duōbàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) most; mostly; most likely"
+   ],
+   "concept": "most",
+   "picture": "most",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 171,
+   "id": "mulberry|zh|天使|1|angel",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "天使",
+   "word": "天使",
+   "reading": "tiānshǐ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) angel"
+   ],
+   "concept": "angel",
+   "picture": "angel",
+   "shows": "Religion Person",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 172,
+   "id": "mulberry|zh|天平|1|scales",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "天平",
+   "word": "天平",
+   "reading": "tiānpíng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) scales (to weigh things)"
+   ],
+   "concept": "scales",
+   "picture": "scales",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 173,
+   "id": "mulberry|zh|天花板|1|ceiling",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "天花板",
+   "word": "天花板",
+   "reading": "tiānhuābǎn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ceiling (of a room); (fig.) upper limit; (slang) the very best (in a given field)"
+   ],
+   "concept": "ceiling",
+   "picture": "ceiling",
+   "shows": "Building Structure",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 174,
+   "id": "mulberry|zh|奶酪|1|cheese",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "奶酪",
+   "word": "奶酪",
+   "reading": "nǎilào",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cheese; CL:塊|块[kuai4],盒[he2],片[pian4]"
+   ],
+   "concept": "cheese",
+   "picture": "cheese",
+   "shows": "Food Dairy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 175,
+   "id": "mulberry|zh|存货|1|stock",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "存货",
+   "word": "存货",
+   "reading": "cúnhuò",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) stock; inventory (of material)"
+   ],
+   "concept": "stock",
+   "picture": "stock",
+   "shows": "Food Ingredients",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 176,
+   "id": "mulberry|zh|审理|1|hear_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "审理",
+   "word": "审理",
+   "reading": "shěnlǐ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to hear (a case)"
+   ],
+   "concept": "hear_to",
+   "picture": "hear",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 177,
+   "id": "mulberry|zh|家禽|1|poultry",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "家禽",
+   "word": "家禽",
+   "reading": "jiāqín",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) poultry; domestic fowl"
+   ],
+   "concept": "poultry",
+   "picture": "poultry",
+   "shows": "Food Poultry",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 178,
+   "id": "mulberry|zh|寂静|1|quiet",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "寂静",
+   "word": "寂静",
+   "reading": "jìjìng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) quiet"
+   ],
+   "concept": "quiet",
+   "picture": "quiet",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 179,
+   "id": "mulberry|zh|寺庙|1|temple",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "寺庙",
+   "word": "寺庙",
+   "reading": "sìmiào",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) temple; monastery; shrine"
+   ],
+   "concept": "temple",
+   "picture": "temple",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 180,
+   "id": "mulberry|zh|尖锐|1|sharp",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "尖锐",
+   "word": "尖锐",
+   "reading": "jiānruì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sharp; intense; penetrating; pointed"
+   ],
+   "concept": "sharp",
+   "picture": "sharp",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 181,
+   "id": "mulberry|zh|尚且|1|even",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "尚且",
+   "word": "尚且",
+   "reading": "shàngqiě",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (not) even; yet; still"
+   ],
+   "concept": "even",
+   "picture": "even",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 182,
+   "id": "mulberry|zh|局部|1|part",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "局部",
+   "word": "局部",
+   "reading": "júbù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) part; local"
+   ],
+   "concept": "part",
+   "picture": "part",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 183,
+   "id": "mulberry|zh|帖子|1|card",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "帖子",
+   "word": "帖子",
+   "reading": "tiězi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) card; invitation; message; (forum) post"
+   ],
+   "concept": "card",
+   "picture": "card",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 184,
+   "id": "mulberry|zh|平原|1|field",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "平原",
+   "word": "平原",
+   "reading": "píngyuán",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) field; plain; CL:個|个[ge4]"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 185,
+   "id": "mulberry|zh|平淡|1|flat",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "平淡",
+   "word": "平淡",
+   "reading": "píngdàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) flat; dull; ordinary; nothing special"
+   ],
+   "concept": "flat",
+   "picture": "flat",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 186,
+   "id": "mulberry|zh|平面|1|plane",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "平面",
+   "word": "平面",
+   "reading": "píngmiàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (geometry) plane; flat surface; flat; two-dimensional"
+   ],
+   "concept": "plane",
+   "picture": "plane",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 187,
+   "id": "mulberry|zh|幼稚|1|young",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "幼稚",
+   "word": "幼稚",
+   "reading": "yòuzhì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) young; childish; puerile"
+   ],
+   "concept": "young",
+   "picture": "young",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 188,
+   "id": "mulberry|zh|庆典|1|celebration",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "庆典",
+   "word": "庆典",
+   "reading": "qìngdiǎn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) celebration"
+   ],
+   "concept": "celebration",
+   "picture": "celebration",
+   "shows": "Celebration Event",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 189,
+   "id": "mulberry|zh|庙|1|temple",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "庙",
+   "word": "庙",
+   "reading": "miào",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) temple; ancestral shrine; CL:座[zuo4]; temple fair"
+   ],
+   "concept": "temple",
+   "picture": "temple",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 190,
+   "id": "mulberry|zh|弓|2|bow",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "弓",
+   "word": "弓",
+   "reading": "gōng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Gong",
+    "2) a bow (weapon); CL:張|张[zhang1]; to bend; to arch (one's back etc)"
+   ],
+   "concept": "bow",
+   "picture": "bow",
+   "shows": "Clothes Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 191,
+   "id": "mulberry|zh|引擎|1|engine",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "引擎",
+   "word": "引擎",
+   "reading": "yǐnqíng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) engine (loanword); CL:臺|台[tai2]"
+   ],
+   "concept": "engine",
+   "picture": "engine",
+   "shows": "Transport Road",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 192,
+   "id": "mulberry|zh|强劲|1|strong",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "强劲",
+   "word": "强劲",
+   "reading": "qiángjìng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) strong; powerful; robust"
+   ],
+   "concept": "strong",
+   "picture": "strong",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 193,
+   "id": "mulberry|zh|强势|1|strong",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "强势",
+   "word": "强势",
+   "reading": "qiángshì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) strong; powerful; (linguistics) emphatic; intensive"
+   ],
+   "concept": "strong",
+   "picture": "strong",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 194,
+   "id": "mulberry|zh|心肠|1|heart",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "心肠",
+   "word": "心肠",
+   "reading": "xīncháng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heart; intention; one's inclination; state of mind"
+   ],
+   "concept": "heart",
+   "picture": "heart",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 195,
+   "id": "mulberry|zh|心胸|1|heart",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "心胸",
+   "word": "心胸",
+   "reading": "xīnxiōng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heart; mind; ambition; aspiration"
+   ],
+   "concept": "heart",
+   "picture": "heart",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 196,
+   "id": "mulberry|zh|怪物|1|monster",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "怪物",
+   "word": "怪物",
+   "reading": "guàiwu",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) monster; freak; eccentric person"
+   ],
+   "concept": "monster",
+   "picture": "monster",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 197,
+   "id": "mulberry|zh|总和|1|sum",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "总和",
+   "word": "总和",
+   "reading": "zǒnghé",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sum"
+   ],
+   "concept": "sum",
+   "picture": "sum",
+   "shows": "Number Activity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 198,
+   "id": "mulberry|zh|恐龙|1|dinosaur",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "恐龙",
+   "word": "恐龙",
+   "reading": "kǒnglóng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dinosaur (CL:頭|头[tou2],隻|只[zhi1]); (old) (slang) ugly person"
+   ],
+   "concept": "dinosaur",
+   "picture": "dinosaur",
+   "shows": "Leisure Toys",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 199,
+   "id": "mulberry|zh|愈|1|more",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "愈",
+   "word": "愈",
+   "reading": "yù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the more...(the more...); to recover; to heal; better",
+    "2) variant of 愈[yu4]; to heal"
+   ],
+   "concept": "more",
+   "picture": "more",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 200,
+   "id": "mulberry|zh|扁|2|flat",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "扁",
+   "word": "扁",
+   "reading": "biǎn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Pian",
+    "2) flat; (coll.) to beat (sb) up; old variant of 匾[bian3]",
+    "3) (bound form) small"
+   ],
+   "concept": "flat",
+   "picture": "flat",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 201,
+   "id": "mulberry|zh|手腕|1|wrist",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "手腕",
+   "word": "手腕",
+   "reading": "shǒuwàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wrist; trickery; finesse; ability"
+   ],
+   "concept": "wrist",
+   "picture": "wrist",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 202,
+   "id": "mulberry|zh|扎实|1|strong",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "扎实",
+   "word": "扎实",
+   "reading": "zhāshi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) strong; solid; sturdy; firm",
+    "2) variant of 扎實|扎实[zha1 shi5]"
+   ],
+   "concept": "strong",
+   "picture": "strong",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 203,
+   "id": "mulberry|zh|扒|1|peel_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "扒",
+   "word": "扒",
+   "reading": "bā",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to peel; to skin; to tear; to pull down",
+    "2) to rake up; to steal; to braise; to crawl"
+   ],
+   "concept": "peel_to",
+   "picture": "peel",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 204,
+   "id": "mulberry|zh|抡|1|swing_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "抡",
+   "word": "抡",
+   "reading": "lūn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to swing (one's arms, a heavy object); to wave (a sword, one's fists); to fling (money)",
+    "2) to select"
+   ],
+   "concept": "swing_to",
+   "picture": "swing",
+   "shows": "Leisure Playground",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 205,
+   "id": "mulberry|zh|抽屉|1|drawer",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "抽屉",
+   "word": "抽屉",
+   "reading": "chōuti",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) drawer"
+   ],
+   "concept": "drawer",
+   "picture": "drawer",
+   "shows": "Building Furniture",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 206,
+   "id": "mulberry|zh|拇指|1|thumb",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "拇指",
+   "word": "拇指",
+   "reading": "mǔzhǐ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) thumb; big toe"
+   ],
+   "concept": "thumb",
+   "picture": "thumb",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 207,
+   "id": "mulberry|zh|拳|1|fist",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "拳",
+   "word": "拳",
+   "reading": "quán",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fist; boxing"
+   ],
+   "concept": "fist",
+   "picture": "fist",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 208,
+   "id": "mulberry|zh|拳头|1|fist",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "拳头",
+   "word": "拳头",
+   "reading": "quántóu",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fist; (of a product, service, project etc) flagship; key; core"
+   ],
+   "concept": "fist",
+   "picture": "fist",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 209,
+   "id": "mulberry|zh|指甲|1|fingernail",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "指甲",
+   "word": "指甲",
+   "reading": "zhǐjia",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fingernail"
+   ],
+   "concept": "fingernail",
+   "picture": "fingernail",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 210,
+   "id": "mulberry|zh|摩擦|1|friction",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "摩擦",
+   "word": "摩擦",
+   "reading": "mócā",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) friction; rubbing; chafing; fig. disharmony"
+   ],
+   "concept": "friction",
+   "picture": "friction",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 211,
+   "id": "mulberry|zh|放宽|1|relax_3_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "放宽",
+   "word": "放宽",
+   "reading": "fàngkuān",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to relax (a rule); to ease (restrictions); to extend (a time limit); to let out (a garment)"
+   ],
+   "concept": "relax_3_to",
+   "picture": "relax",
+   "shows": "People Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 212,
+   "id": "mulberry|zh|整顿|1|tidy_up_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "整顿",
+   "word": "整顿",
+   "reading": "zhěngdùn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to tidy up; to reorganize; to consolidate; to rectify"
+   ],
+   "concept": "tidy_up_to",
+   "picture": "tidy_up",
+   "shows": "Building Household tasks",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 213,
+   "id": "mulberry|zh|敷|1|spread_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "敷",
+   "word": "敷",
+   "reading": "fū",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to spread; to lay out; to apply (powder, ointment etc); sufficient (to cover)"
+   ],
+   "concept": "spread_to",
+   "picture": "spread",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 214,
+   "id": "mulberry|zh|明朗|1|bright",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "明朗",
+   "word": "明朗",
+   "reading": "mínglǎng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bright; clear; obvious; forthright"
+   ],
+   "concept": "bright",
+   "picture": "bright",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 215,
+   "id": "mulberry|zh|木偶|1|puppet",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "木偶",
+   "word": "木偶",
+   "reading": "mù’ǒu",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) puppet"
+   ],
+   "concept": "puppet",
+   "picture": "puppet",
+   "shows": "Leisure Toys",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 216,
+   "id": "mulberry|zh|木匠|1|carpenter_1a",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "木匠",
+   "word": "木匠",
+   "reading": "mùjiàng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) carpenter"
+   ],
+   "concept": "carpenter_1a",
+   "picture": "carpenter",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 217,
+   "id": "mulberry|zh|杆|2|stick",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "杆",
+   "word": "杆",
+   "reading": "gǎn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (bound form) pole; shaft",
+    "2) stick; pole; lever; classifier for long objects such as guns"
+   ],
+   "concept": "stick",
+   "picture": "stick",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 218,
+   "id": "mulberry|zh|来历|1|history",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "来历",
+   "word": "来历",
+   "reading": "láilì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) history; antecedents; origin"
+   ],
+   "concept": "history",
+   "picture": "history",
+   "shows": "Work and School Subjects",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 219,
+   "id": "mulberry|zh|松弛|1|relax_3_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "松弛",
+   "word": "松弛",
+   "reading": "sōngchí",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to relax; relaxed; limp; lax"
+   ],
+   "concept": "relax_3_to",
+   "picture": "relax",
+   "shows": "People Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 220,
+   "id": "mulberry|zh|松懈|1|relax_3_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "松懈",
+   "word": "松懈",
+   "reading": "sōngxiè",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to relax; to relax efforts; to slack off; to take it easy"
+   ],
+   "concept": "relax_3_to",
+   "picture": "relax",
+   "shows": "People Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 221,
+   "id": "mulberry|zh|树干|1|tree_trunk",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "树干",
+   "word": "树干",
+   "reading": "shùgàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tree trunk"
+   ],
+   "concept": "tree_trunk",
+   "picture": "tree_trunk",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 222,
+   "id": "mulberry|zh|核桃|1|walnut",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "核桃",
+   "word": "核桃",
+   "reading": "hétao",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) walnut; CL:顆|颗[ke1]"
+   ],
+   "concept": "walnut",
+   "picture": "walnut",
+   "shows": "Food Nuts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 223,
+   "id": "mulberry|zh|梳子|1|comb",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "梳子",
+   "word": "梳子",
+   "reading": "shūzi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) comb; CL:把[ba3]"
+   ],
+   "concept": "comb",
+   "picture": "comb",
+   "shows": "Healthcare Grooming items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 224,
+   "id": "mulberry|zh|椭圆|1|oval",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "椭圆",
+   "word": "椭圆",
+   "reading": "tuǒyuán",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) oval; ellipse; elliptic"
+   ],
+   "concept": "oval",
+   "picture": "oval",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 225,
+   "id": "mulberry|zh|武装|1|arms",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "武装",
+   "word": "武装",
+   "reading": "wǔzhuāng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) arms; equipment; to arm; military"
+   ],
+   "concept": "arms",
+   "picture": "arms",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 226,
+   "id": "mulberry|zh|毯子|1|blanket",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "毯子",
+   "word": "毯子",
+   "reading": "tǎnzi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) blanket; CL:條|条[tiao2],張|张[zhang1],床[chuang2],面[mian4]"
+   ],
+   "concept": "blanket",
+   "picture": "blanket",
+   "shows": "Building Contents",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 227,
+   "id": "mulberry|zh|气管|1|windpipe",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "气管",
+   "word": "气管",
+   "reading": "qìguǎn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) windpipe; trachea; respiratory tract; air duct"
+   ],
+   "concept": "windpipe",
+   "picture": "windpipe",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 228,
+   "id": "mulberry|zh|沉甸甸|1|heavy",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "沉甸甸",
+   "word": "沉甸甸",
+   "reading": "chéndiàndiàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heavy"
+   ],
+   "concept": "heavy",
+   "picture": "heavy",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 229,
+   "id": "mulberry|zh|沙滩|1|beach",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "沙滩",
+   "word": "沙滩",
+   "reading": "shātān",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) beach; sandy shore; CL:片[pian4]"
+   ],
+   "concept": "beach",
+   "picture": "beach",
+   "shows": "Holiday and travel",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 230,
+   "id": "mulberry|zh|测验|1|test",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "测验",
+   "word": "测验",
+   "reading": "cèyàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) test; to test; CL:次[ci4],個|个[ge4]"
+   ],
+   "concept": "test",
+   "picture": "test",
+   "shows": "Work and School Education",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 231,
+   "id": "mulberry|zh|海滩|1|beach",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "海滩",
+   "word": "海滩",
+   "reading": "hǎitān",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) beach; CL:片[pian4]"
+   ],
+   "concept": "beach",
+   "picture": "beach",
+   "shows": "Holiday and travel",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 232,
+   "id": "mulberry|zh|深沉|1|deep",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "深沉",
+   "word": "深沉",
+   "reading": "shēnchén",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) deep; profound; (of a person) reserved; undemonstrative"
+   ],
+   "concept": "deep",
+   "picture": "deep",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 233,
+   "id": "mulberry|zh|深邃|1|deep",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "深邃",
+   "word": "深邃",
+   "reading": "shēnsuì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) deep (valley or night); abstruse; hidden in depth"
+   ],
+   "concept": "deep",
+   "picture": "deep",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 234,
+   "id": "mulberry|zh|清静|1|quiet",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "清静",
+   "word": "清静",
+   "reading": "qīngjìng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) quiet; peaceful and quiet"
+   ],
+   "concept": "quiet",
+   "picture": "quiet",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 235,
+   "id": "mulberry|zh|渺小|1|minute",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "渺小",
+   "word": "渺小",
+   "reading": "miǎoxiǎo",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) minute; tiny; negligible; insignificant"
+   ],
+   "concept": "minute",
+   "picture": "minute",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 236,
+   "id": "mulberry|zh|漆|1|paint",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "漆",
+   "word": "漆",
+   "reading": "qī",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) paint; lacquer; CL:道[dao4]; to paint (furniture, walls etc)"
+   ],
+   "concept": "paint",
+   "picture": "paint",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 237,
+   "id": "mulberry|zh|潜水|1|dive_2_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "潜水",
+   "word": "潜水",
+   "reading": "qiánshuǐ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to dive; to go under water; (in an online forum) to lurk"
+   ],
+   "concept": "dive_2_to",
+   "picture": "dive",
+   "shows": "Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 238,
+   "id": "mulberry|zh|火炬|1|torch",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "火炬",
+   "word": "火炬",
+   "reading": "huǒjù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (flaming) torch; CL:把[ba3]"
+   ],
+   "concept": "torch",
+   "picture": "torch",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 239,
+   "id": "mulberry|zh|火腿|1|ham",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "火腿",
+   "word": "火腿",
+   "reading": "huǒtuǐ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ham; CL:個|个[ge4]"
+   ],
+   "concept": "ham",
+   "picture": "ham",
+   "shows": "Food Meat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 240,
+   "id": "mulberry|zh|烘|1|bake_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "烘",
+   "word": "烘",
+   "reading": "hōng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to bake; to heat by fire; to set off by contrast"
+   ],
+   "concept": "bake_to",
+   "picture": "bake",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 241,
+   "id": "mulberry|zh|烟花|1|fireworks",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "烟花",
+   "word": "烟花",
+   "reading": "yānhuā",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fireworks; prostitute (esp. in Yuan theater)"
+   ],
+   "concept": "fireworks",
+   "picture": "fireworks",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 242,
+   "id": "mulberry|zh|烹调|1|cook_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "烹调",
+   "word": "烹调",
+   "reading": "pēngtiáo",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to cook"
+   ],
+   "concept": "cook_to",
+   "picture": "cook",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 243,
+   "id": "mulberry|zh|熏|1|smoke_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "熏",
+   "word": "熏",
+   "reading": "xūn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to smoke; to fumigate; to assail the nostrils; to perfume",
+    "2) variant of 熏[xun1]",
+    "3) fragrance; warm; to educate; variant of 熏[xun1]"
+   ],
+   "concept": "smoke_to",
+   "picture": "smoke",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 244,
+   "id": "mulberry|zh|熨|2|iron",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "熨",
+   "word": "熨",
+   "reading": "yùn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) reconciled; smooth",
+    "2) an iron; to iron"
+   ],
+   "concept": "iron",
+   "picture": "iron",
+   "shows": "Building Contents",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 245,
+   "id": "mulberry|zh|爪子|1|claw",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "爪子",
+   "word": "爪子",
+   "reading": "zhuǎzi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (animal's) claw"
+   ],
+   "concept": "claw",
+   "picture": "claw",
+   "shows": "Animal Features",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 246,
+   "id": "mulberry|zh|爽|1|bright",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "爽",
+   "word": "爽",
+   "reading": "shuǎng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bright; clear; crisp; open"
+   ],
+   "concept": "bright",
+   "picture": "bright",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 247,
+   "id": "mulberry|zh|犀利|1|sharp",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "犀利",
+   "word": "犀利",
+   "reading": "xīlì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sharp; incisive; penetrating"
+   ],
+   "concept": "sharp",
+   "picture": "sharp",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 248,
+   "id": "mulberry|zh|玄|1|black",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "玄",
+   "word": "玄",
+   "reading": "xuán",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) black; mysterious"
+   ],
+   "concept": "black",
+   "picture": "black",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 249,
+   "id": "mulberry|zh|璀璨|1|bright",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "璀璨",
+   "word": "璀璨",
+   "reading": "cuǐcàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bright; resplendent"
+   ],
+   "concept": "bright",
+   "picture": "bright",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 250,
+   "id": "mulberry|zh|甜美|1|sweet",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "甜美",
+   "word": "甜美",
+   "reading": "tiánměi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sweet; pleasant; happy"
+   ],
+   "concept": "sweet",
+   "picture": "sweet",
+   "shows": "Food Sweets and desserts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 251,
+   "id": "mulberry|zh|甜蜜|1|sweet",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "甜蜜",
+   "word": "甜蜜",
+   "reading": "tiánmì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sweet; happy"
+   ],
+   "concept": "sweet",
+   "picture": "sweet",
+   "shows": "Food Sweets and desserts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 252,
+   "id": "mulberry|zh|田野|1|field",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "田野",
+   "word": "田野",
+   "reading": "tiányě",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) field; open land; CL:片[pian4]"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 253,
+   "id": "mulberry|zh|田间|1|field",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "田间",
+   "word": "田间",
+   "reading": "tiánjiān",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) field; farm; farming area; village"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 254,
+   "id": "mulberry|zh|疤|1|scar",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "疤",
+   "word": "疤",
+   "reading": "bā",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) scar; scab"
+   ],
+   "concept": "scar",
+   "picture": "scar",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 255,
+   "id": "mulberry|zh|百合|1|lily",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "百合",
+   "word": "百合",
+   "reading": "bǎihé",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (botany) lily; (ACG) (slang) yuri (genre depicting romantic or intimate relationships between women)"
+   ],
+   "concept": "lily",
+   "picture": "lily",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 256,
+   "id": "mulberry|zh|瞎|1|blind",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "瞎",
+   "word": "瞎",
+   "reading": "xiā",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) blind; groundlessly; foolishly; to no purpose"
+   ],
+   "concept": "blind",
+   "picture": "blind",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 257,
+   "id": "mulberry|zh|破解|1|break_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "破解",
+   "word": "破解",
+   "reading": "pòjiě",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to break (a bond, constraint etc); to explain; to unravel; to decipher"
+   ],
+   "concept": "break_to",
+   "picture": "break",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 258,
+   "id": "mulberry|zh|碟|1|dish",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "碟",
+   "word": "碟",
+   "reading": "dié",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dish; plate"
+   ],
+   "concept": "dish",
+   "picture": "dish",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 259,
+   "id": "mulberry|zh|秤|1|weigh_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "秤",
+   "word": "秤",
+   "reading": "chèng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to weigh (variant of 稱|称[cheng1])",
+    "2) steelyard balance; Roman balance; CL:臺|台[tai2]"
+   ],
+   "concept": "weigh_to",
+   "picture": "weigh",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 260,
+   "id": "mulberry|zh|稳固|1|stable",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "稳固",
+   "word": "稳固",
+   "reading": "wěngù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) stable; steady; firm; to stabilize"
+   ],
+   "concept": "stable",
+   "picture": "stable",
+   "shows": "Animal Habitat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 261,
+   "id": "mulberry|zh|空虚|1|hollow",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "空虚",
+   "word": "空虚",
+   "reading": "kōngxū",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hollow; emptiness; meaningless"
+   ],
+   "concept": "hollow",
+   "picture": "hollow",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 262,
+   "id": "mulberry|zh|窝|1|nest",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "窝",
+   "word": "窝",
+   "reading": "wō",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nest; pit or hollow on the human body; lair; den"
+   ],
+   "concept": "nest",
+   "picture": "nest",
+   "shows": "Animal Habitat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 263,
+   "id": "mulberry|zh|筛|1|sieve",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "筛",
+   "word": "筛",
+   "reading": "shāi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (bound form) a sieve; to sieve; to sift; to filter; to eliminate through selection; to warm a pot of rice wine (over a fire or in hot water)"
+   ],
+   "concept": "sieve",
+   "picture": "sieve",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 264,
+   "id": "mulberry|zh|精英|1|cream",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "精英",
+   "word": "精英",
+   "reading": "jīngyīng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cream; elite; essence; quintessence"
+   ],
+   "concept": "cream",
+   "picture": "cream",
+   "shows": "Food Dairy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 265,
+   "id": "mulberry|zh|糊|4|paste",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "糊",
+   "word": "糊",
+   "reading": "hú",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) variant of 糊[hu2]",
+    "2) to smear; to daub; to cover (a surface with sth sticky or paste-like); Taiwan pr. [hu2]",
+    "3) to paste; to glue; blurry; unclear; muddled; (esp. of food) scorched; burnt; paste; mush; thick gruel",
+    "4) paste; cream",
+    "5) congee; (in 糊口[hu2 kou3]) to feed oneself"
+   ],
+   "concept": "paste",
+   "picture": "paste",
+   "shows": "Computer Icon",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 266,
+   "id": "mulberry|zh|红扑扑|1|red",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "红扑扑",
+   "word": "红扑扑",
+   "reading": "hóngpūpū",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) red; rosy; flushed"
+   ],
+   "concept": "red",
+   "picture": "red",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 267,
+   "id": "mulberry|zh|红薯|1|sweet_potato",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "红薯",
+   "word": "红薯",
+   "reading": "hóngshǔ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sweet potato"
+   ],
+   "concept": "sweet_potato",
+   "picture": "sweet_potato",
+   "shows": "Food Vegetables and salads",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 268,
+   "id": "mulberry|zh|纽带|1|tie",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "纽带",
+   "word": "纽带",
+   "reading": "niǔdài",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tie; link; bond"
+   ],
+   "concept": "tie",
+   "picture": "tie",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 269,
+   "id": "mulberry|zh|纽扣|1|button",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "纽扣",
+   "word": "纽扣",
+   "reading": "niǔkòu",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) button (for clothing)"
+   ],
+   "concept": "button",
+   "picture": "button",
+   "shows": "Clothes Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 270,
+   "id": "mulberry|zh|绑|1|tie_2_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "绑",
+   "word": "绑",
+   "reading": "bǎng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to tie; bind or fasten together; to kidnap"
+   ],
+   "concept": "tie_2_to",
+   "picture": "tie",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 271,
+   "id": "mulberry|zh|繁重|1|heavy",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "繁重",
+   "word": "繁重",
+   "reading": "fánzhòng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heavy; burdensome; heavy-duty; arduous"
+   ],
+   "concept": "heavy",
+   "picture": "heavy",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 272,
+   "id": "mulberry|zh|罐头|1|tin",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "罐头",
+   "word": "罐头",
+   "reading": "guàntou",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tin; can; CL:個|个[ge4]"
+   ],
+   "concept": "tin",
+   "picture": "tin",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 273,
+   "id": "mulberry|zh|肌肤|1|skin",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "肌肤",
+   "word": "肌肤",
+   "reading": "jīfū",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) skin; flesh; fig. close physical relationship"
+   ],
+   "concept": "skin",
+   "picture": "skin",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 274,
+   "id": "mulberry|zh|股|1|thigh",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "股",
+   "word": "股",
+   "reading": "gǔ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) thigh; part of a whole; portion of a sum; (finance) stock; share; strand of a thread"
+   ],
+   "concept": "thigh",
+   "picture": "thigh",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 275,
+   "id": "mulberry|zh|背面|1|back",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "背面",
+   "word": "背面",
+   "reading": "bèimiàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the back; the reverse side; the wrong side"
+   ],
+   "concept": "back",
+   "picture": "back",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 276,
+   "id": "mulberry|zh|脊梁|2|back",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "脊梁",
+   "word": "脊梁",
+   "reading": "jǐliáng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) backbone; spine; Taiwan pr. [ji3 liang5]",
+    "2) (coll.) back (of a human or other vertebrate)"
+   ],
+   "concept": "back",
+   "picture": "back",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 277,
+   "id": "mulberry|zh|脸颊|1|cheek",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "脸颊",
+   "word": "脸颊",
+   "reading": "liǎnjiá",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cheek"
+   ],
+   "concept": "cheek",
+   "picture": "cheek",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 278,
+   "id": "mulberry|zh|膝盖|1|knee",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "膝盖",
+   "word": "膝盖",
+   "reading": "xīgài",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) knee; (Internet slang) to kneel down (in admiration)"
+   ],
+   "concept": "knee",
+   "picture": "knee",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 279,
+   "id": "mulberry|zh|良|1|good",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "良",
+   "word": "良",
+   "reading": "liáng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) good; very; very much"
+   ],
+   "concept": "good",
+   "picture": "good",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 280,
+   "id": "mulberry|zh|芬芳|1|perfume",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "芬芳",
+   "word": "芬芳",
+   "reading": "fēnfāng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) perfume; fragrant"
+   ],
+   "concept": "perfume",
+   "picture": "perfume",
+   "shows": "Healthcare Grooming items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 281,
+   "id": "mulberry|zh|花瓣|1|petal",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "花瓣",
+   "word": "花瓣",
+   "reading": "huābàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) petal; CL:片[pian4]"
+   ],
+   "concept": "petal",
+   "picture": "petal",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 282,
+   "id": "mulberry|zh|花蕾|1|bud",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "花蕾",
+   "word": "花蕾",
+   "reading": "huālěi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bud; flower bud"
+   ],
+   "concept": "bud",
+   "picture": "bud",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 283,
+   "id": "mulberry|zh|芽|1|bud",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "芽",
+   "word": "芽",
+   "reading": "yá",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bud; sprout"
+   ],
+   "concept": "bud",
+   "picture": "bud",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 284,
+   "id": "mulberry|zh|英俊|1|handsome",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "英俊",
+   "word": "英俊",
+   "reading": "yīngjùn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) handsome"
+   ],
+   "concept": "handsome",
+   "picture": "handsome",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 285,
+   "id": "mulberry|zh|蒙|4|blind",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "蒙",
+   "word": "蒙",
+   "reading": "mēng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) (literary) sincere; honest; genuine",
+    "2) drizzle; mist",
+    "3) to deceive; to cheat; to hoodwink; to make a wild guess",
+    "4) blind; dim-sighted",
+    "5) surname Meng",
+    "6) Mongol ethnic group; abbr. for Mongolia 蒙古國|蒙古国[Meng3 gu3 guo2]; Taiwan pr. [Meng2]"
+   ],
+   "concept": "blind",
+   "picture": "blind",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 286,
+   "id": "mulberry|zh|融|1|melt_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "融",
+   "word": "融",
+   "reading": "róng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to melt; to thaw; to blend; to merge",
+    "2) old variant of 融[rong2]"
+   ],
+   "concept": "melt_to",
+   "picture": "melt",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 287,
+   "id": "mulberry|zh|螺丝|1|screw",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "螺丝",
+   "word": "螺丝",
+   "reading": "luósī",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) screw"
+   ],
+   "concept": "screw",
+   "picture": "screw",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 288,
+   "id": "mulberry|zh|行使|1|exercise_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "行使",
+   "word": "行使",
+   "reading": "xíngshǐ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to exercise (a right etc)"
+   ],
+   "concept": "exercise_to",
+   "picture": "exercise",
+   "shows": "Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 289,
+   "id": "mulberry|zh|解脱|1|untie_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "解脱",
+   "word": "解脱",
+   "reading": "jiětuō",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to untie; to free; to absolve of; to get free of"
+   ],
+   "concept": "untie_to",
+   "picture": "untie",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 290,
+   "id": "mulberry|zh|谷物|1|cereal",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "谷物",
+   "word": "谷物",
+   "reading": "gǔwù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cereal; grain"
+   ],
+   "concept": "cereal",
+   "picture": "cereal",
+   "shows": "Food Breads and baking",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 291,
+   "id": "mulberry|zh|赢家|1|winner",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "赢家",
+   "word": "赢家",
+   "reading": "yíngjiā",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) winner"
+   ],
+   "concept": "winner",
+   "picture": "winner",
+   "shows": "Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 292,
+   "id": "mulberry|zh|路途|1|road",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "路途",
+   "word": "路途",
+   "reading": "lùtú",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (lit. and fig.) road; path"
+   ],
+   "concept": "road",
+   "picture": "road",
+   "shows": "Holiday and travel",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 293,
+   "id": "mulberry|zh|轻型|1|light",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "轻型",
+   "word": "轻型",
+   "reading": "qīngxíng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) light (machinery, aircraft etc)"
+   ],
+   "concept": "light",
+   "picture": "light",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 294,
+   "id": "mulberry|zh|运转|1|work_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "运转",
+   "word": "运转",
+   "reading": "yùnzhuǎn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to work; to operate; to revolve; to turn around"
+   ],
+   "concept": "work_to",
+   "picture": "work",
+   "shows": "Tools Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 295,
+   "id": "mulberry|zh|退役|1|retire_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "退役",
+   "word": "退役",
+   "reading": "tuìyì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (of military personnel or athletes) to retire; (of outdated equipment) to be decommissioned"
+   ],
+   "concept": "retire_to",
+   "picture": "retire",
+   "shows": "People Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 296,
+   "id": "mulberry|zh|通顺|1|smooth",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "通顺",
+   "word": "通顺",
+   "reading": "tōngshùn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) smooth; clear and coherent"
+   ],
+   "concept": "smooth",
+   "picture": "smooth",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 297,
+   "id": "mulberry|zh|重型|1|heavy",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "重型",
+   "word": "重型",
+   "reading": "zhòngxíng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heavy; heavy duty; large caliber"
+   ],
+   "concept": "heavy",
+   "picture": "heavy",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 298,
+   "id": "mulberry|zh|野餐|1|picnic",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "野餐",
+   "word": "野餐",
+   "reading": "yěcān",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) picnic; to have a picnic"
+   ],
+   "concept": "picnic",
+   "picture": "picnic",
+   "shows": "Food Meals and snacks",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 299,
+   "id": "mulberry|zh|钉|1|nail",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "钉",
+   "word": "钉",
+   "reading": "dìng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nail; to follow closely; to keep at sb (to do sth); variant of 盯[ding1]",
+    "2) to join things together by fixing them in place at one or more points; to nail; to pin; to staple"
+   ],
+   "concept": "nail",
+   "picture": "nail",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 300,
+   "id": "mulberry|zh|钉子|1|nail",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "钉子",
+   "word": "钉子",
+   "reading": "dīngzi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nail; snag; saboteur"
+   ],
+   "concept": "nail",
+   "picture": "nail",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 301,
+   "id": "mulberry|zh|钻石|1|diamond",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "钻石",
+   "word": "钻石",
+   "reading": "zuànshí",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) diamond; CL:顆|颗[ke1]"
+   ],
+   "concept": "diamond",
+   "picture": "diamond",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 302,
+   "id": "mulberry|zh|铁|2|iron",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "铁",
+   "word": "铁",
+   "reading": "tiě",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Tie",
+    "2) iron (metal); arms; weapons; hard"
+   ],
+   "concept": "iron",
+   "picture": "iron",
+   "shows": "Building Contents",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 303,
+   "id": "mulberry|zh|销|1|melt_to",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "销",
+   "word": "销",
+   "reading": "xiāo",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to melt (metal); to cancel; to annul; to sell; to expend; to spend"
+   ],
+   "concept": "melt_to",
+   "picture": "melt",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 304,
+   "id": "mulberry|zh|锄|1|hoe",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "锄",
+   "word": "锄",
+   "reading": "chú",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a hoe; to hoe or dig; to weed; to get rid of"
+   ],
+   "concept": "hoe",
+   "picture": "hoe",
+   "shows": "Tools Garden",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 305,
+   "id": "mulberry|zh|锋利|1|sharp",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "锋利",
+   "word": "锋利",
+   "reading": "fēnglì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sharp (e.g. knife blade); incisive; to the point"
+   ],
+   "concept": "sharp",
+   "picture": "sharp",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 306,
+   "id": "mulberry|zh|零件|1|part",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "零件",
+   "word": "零件",
+   "reading": "língjiàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) part; component"
+   ],
+   "concept": "part",
+   "picture": "part",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 307,
+   "id": "mulberry|zh|靴子|1|boots",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "靴子",
+   "word": "靴子",
+   "reading": "xuēzi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) boots"
+   ],
+   "concept": "boots",
+   "picture": "boots",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 308,
+   "id": "mulberry|zh|额外|1|extra",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "额外",
+   "word": "额外",
+   "reading": "éwài",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) extra; added; additional"
+   ],
+   "concept": "extra",
+   "picture": "extra",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 309,
+   "id": "mulberry|zh|飞船|1|spaceship",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "飞船",
+   "word": "飞船",
+   "reading": "fēichuán",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) spaceship; spacecraft; dirigible; airship"
+   ],
+   "concept": "spaceship",
+   "picture": "spaceship",
+   "shows": "Transport Space",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 310,
+   "id": "mulberry|zh|饱满|1|full",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "饱满",
+   "word": "饱满",
+   "reading": "bǎomǎn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) full; plump"
+   ],
+   "concept": "full",
+   "picture": "full",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 311,
+   "id": "mulberry|zh|首脑|1|head",
+   "pack": "mulberry",
+   "language": "zh",
+   "target": "首脑",
+   "word": "首脑",
+   "reading": "shǒunǎo",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) head (of state); summit (meeting); leader"
+   ],
+   "concept": "head",
+   "picture": "head",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 312,
+   "id": "openmoji|zh|一举|1|E103",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "一举",
+   "word": "一举",
+   "reading": "yìjǔ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a move; an action; in one move; at a stroke"
+   ],
+   "concept": "E103",
+   "picture": "move",
+   "shows": "extras-openmoji: interaction",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 313,
+   "id": "openmoji|zh|丫头|1|1F467",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "丫头",
+   "word": "丫头",
+   "reading": "yātou",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) girl; servant girl; (used deprecatingly, but sometimes also as a term of endearment)"
+   ],
+   "concept": "1F467",
+   "picture": "girl",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 314,
+   "id": "openmoji|zh|丸子|1|E305",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "丸子",
+   "word": "丸子",
+   "reading": "wánzi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pills; balls; meatballs"
+   ],
+   "concept": "E305",
+   "picture": "pills",
+   "shows": "extras-openmoji: healthcare",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 315,
+   "id": "openmoji|zh|举重|0|1F3CB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "举重",
+   "word": "举重",
+   "reading": "jǔzhòng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to lift weights; weight-lifting (sports)"
+   ],
+   "concept": "1F3CB",
+   "picture": "person lifting weights",
+   "shows": "people-body: person-sport",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 316,
+   "id": "openmoji|zh|乐谱|1|1F3BC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "乐谱",
+   "word": "乐谱",
+   "reading": "yuèpǔ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a musical score; sheet music"
+   ],
+   "concept": "1F3BC",
+   "picture": "musical score",
+   "shows": "objects: music",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 317,
+   "id": "openmoji|zh|人身|1|1F9D1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "人身",
+   "word": "人身",
+   "reading": "rénshēn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) person; personal; human body"
+   ],
+   "concept": "1F9D1",
+   "picture": "person",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 318,
+   "id": "openmoji|zh|侦探|1|1F575",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "侦探",
+   "word": "侦探",
+   "reading": "zhēntàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) detective; to do detective work"
+   ],
+   "concept": "1F575",
+   "picture": "detective",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 319,
+   "id": "openmoji|zh|傲慢|0|1F624",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "傲慢",
+   "word": "傲慢",
+   "reading": "àomàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) arrogant; haughty"
+   ],
+   "concept": "1F624",
+   "picture": "face with steam from nose",
+   "shows": "smileys-emotion: face-negative",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 320,
+   "id": "openmoji|zh|光盘|0|1F4BF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "光盘",
+   "word": "光盘",
+   "reading": "guāngpán",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) compact disc (CD); DVD; CD-ROM; CL:片[pian4],張|张[zhang1]"
+   ],
+   "concept": "1F4BF",
+   "picture": "optical disk",
+   "shows": "objects: computer",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 321,
+   "id": "openmoji|zh|入场券|0|1F39F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "入场券",
+   "word": "入场券",
+   "reading": "rùchǎngquàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) admission ticket; (fig.) qualification to enter a higher-level competition or field"
+   ],
+   "concept": "1F39F",
+   "picture": "admission tickets",
+   "shows": "activities: event",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 322,
+   "id": "openmoji|zh|冲浪|0|1F3C4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "冲浪",
+   "word": "冲浪",
+   "reading": "chōnglàng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to surf; surfing"
+   ],
+   "concept": "1F3C4",
+   "picture": "person surfing",
+   "shows": "people-body: person-sport",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 323,
+   "id": "openmoji|zh|冷漠|0|1F610",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "冷漠",
+   "word": "冷漠",
+   "reading": "lěngmò",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) cold and detached towards sb; lack of regard; indifference; neglect"
+   ],
+   "concept": "1F610",
+   "picture": "neutral face",
+   "shows": "smileys-emotion: face-neutral-skeptical",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 324,
+   "id": "openmoji|zh|凤凰|2|1F426-200D-1F525",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "凤凰",
+   "word": "凤凰",
+   "reading": "fènghuáng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) see 鳳凰縣|凤凰县[Feng4 huang2 Xian4]",
+    "2) phoenix"
+   ],
+   "concept": "1F426-200D-1F525",
+   "picture": "phoenix",
+   "shows": "animals-nature: animal-bird",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 325,
+   "id": "openmoji|zh|函|1|2709",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "函",
+   "word": "函",
+   "reading": "hán",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) envelope; case; letter",
+    "2) variant of 函[han2]"
+   ],
+   "concept": "2709",
+   "picture": "envelope",
+   "shows": "objects: mail",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 326,
+   "id": "openmoji|zh|别墅|0|1F3E1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "别墅",
+   "word": "别墅",
+   "reading": "biéshù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) villa; CL:幢[zhuang4],座[zuo4]"
+   ],
+   "concept": "1F3E1",
+   "picture": "house with garden",
+   "shows": "travel-places: place-building",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 327,
+   "id": "openmoji|zh|前台|0|1F481",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "前台",
+   "word": "前台",
+   "reading": "qiántái",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) stage; proscenium; foreground in politics etc (sometimes derog.); front desk"
+   ],
+   "concept": "1F481",
+   "picture": "person tipping hand",
+   "shows": "people-body: person-gesture",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 328,
+   "id": "openmoji|zh|卧铺|1|1F6CF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "卧铺",
+   "word": "卧铺",
+   "reading": "wòpù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a bed (on a train); a couchette"
+   ],
+   "concept": "1F6CF",
+   "picture": "bed",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 329,
+   "id": "openmoji|zh|卫星|1|1F6F0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "卫星",
+   "word": "卫星",
+   "reading": "wèixīng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (aerospace) satellite; (astronomy) satellite; moon; CL:顆|颗[ke1]"
+   ],
+   "concept": "1F6F0",
+   "picture": "satellite",
+   "shows": "travel-places: transport-air",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 330,
+   "id": "openmoji|zh|印章|1|1F9AD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "印章",
+   "word": "印章",
+   "reading": "yìnzhāng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seal; signet; chop; stamp"
+   ],
+   "concept": "1F9AD",
+   "picture": "seal",
+   "shows": "animals-nature: animal-marine",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 331,
+   "id": "openmoji|zh|发财|0|1F911",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "发财",
+   "word": "发财",
+   "reading": "fācái",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to get rich"
+   ],
+   "concept": "1F911",
+   "picture": "money-mouth face",
+   "shows": "smileys-emotion: face-tongue",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 332,
+   "id": "openmoji|zh|口子|1|1F573",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "口子",
+   "word": "口子",
+   "reading": "kǒuzi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hole; opening; cut; gap"
+   ],
+   "concept": "1F573",
+   "picture": "hole",
+   "shows": "smileys-emotion: emotion",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 333,
+   "id": "openmoji|zh|吉他|1|1F3B8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "吉他",
+   "word": "吉他",
+   "reading": "jítā",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (loanword) guitar; CL:把[ba3]"
+   ],
+   "concept": "1F3B8",
+   "picture": "guitar",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 334,
+   "id": "openmoji|zh|吻|1|1F48F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "吻",
+   "word": "吻",
+   "reading": "wěn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) kiss; to kiss; mouth",
+    "2) variant of 吻[wen3]"
+   ],
+   "concept": "1F48F",
+   "picture": "kiss",
+   "shows": "people-body: family",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "single-character"
+   ]
+  },
+  {
+   "i": 335,
+   "id": "openmoji|zh|呕吐|0|1F92E",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "呕吐",
+   "word": "呕吐",
+   "reading": "ǒutù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to vomit"
+   ],
+   "concept": "1F92E",
+   "picture": "face vomiting",
+   "shows": "smileys-emotion: face-unwell",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 336,
+   "id": "openmoji|zh|喇叭|1|1F4E2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "喇叭",
+   "word": "喇叭",
+   "reading": "lǎba",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) horn (automobile etc); loudspeaker; brass wind instrument; trumpet"
+   ],
+   "concept": "1F4E2",
+   "picture": "loudspeaker",
+   "shows": "objects: sound",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 337,
+   "id": "openmoji|zh|喷泉|1|26F2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "喷泉",
+   "word": "喷泉",
+   "reading": "pēnquán",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fountain"
+   ],
+   "concept": "26F2",
+   "picture": "fountain",
+   "shows": "travel-places: place-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 338,
+   "id": "openmoji|zh|困惑|0|1F616",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "困惑",
+   "word": "困惑",
+   "reading": "kùnhuò",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) bewildered; perplexed; confused; difficult problem"
+   ],
+   "concept": "1F616",
+   "picture": "confounded face",
+   "shows": "smileys-emotion: face-concerned",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 339,
+   "id": "openmoji|zh|图形|1|E142",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "图形",
+   "word": "图形",
+   "reading": "túxíng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) picture; figure; diagram; graph"
+   ],
+   "concept": "E142",
+   "picture": "picture",
+   "shows": "extras-openmoji: objects",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 340,
+   "id": "openmoji|zh|墓碑|1|1FAA6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "墓碑",
+   "word": "墓碑",
+   "reading": "mùbēi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) gravestone; tombstone"
+   ],
+   "concept": "1FAA6",
+   "picture": "headstone",
+   "shows": "objects: other-object",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 341,
+   "id": "openmoji|zh|备忘录|0|1F4DD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "备忘录",
+   "word": "备忘录",
+   "reading": "bèiwànglù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) memorandum; aide-memoire; memorandum book"
+   ],
+   "concept": "1F4DD",
+   "picture": "memo",
+   "shows": "objects: writing",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 342,
+   "id": "openmoji|zh|夕阳|1|1F307",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "夕阳",
+   "word": "夕阳",
+   "reading": "xīyáng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sunset; the setting sun"
+   ],
+   "concept": "1F307",
+   "picture": "sunset",
+   "shows": "travel-places: place-other",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 343,
+   "id": "openmoji|zh|外星人|0|1F47D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "外星人",
+   "word": "外星人",
+   "reading": "wàixīngrén",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) space alien; extraterrestrial"
+   ],
+   "concept": "1F47D",
+   "picture": "alien",
+   "shows": "smileys-emotion: face-costume",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 344,
+   "id": "openmoji|zh|天鹅|1|1F9A2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "天鹅",
+   "word": "天鹅",
+   "reading": "tiān’é",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) swan"
+   ],
+   "concept": "1F9A2",
+   "picture": "swan",
+   "shows": "animals-nature: animal-bird",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 345,
+   "id": "openmoji|zh|奖杯|0|1F3C6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "奖杯",
+   "word": "奖杯",
+   "reading": "jiǎngbēi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) trophy cup"
+   ],
+   "concept": "1F3C6",
+   "picture": "trophy",
+   "shows": "activities: award-medal",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 346,
+   "id": "openmoji|zh|妖怪|0|1F9DE",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "妖怪",
+   "word": "妖怪",
+   "reading": "yāoguài",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) monster; devil"
+   ],
+   "concept": "1F9DE",
+   "picture": "genie",
+   "shows": "people-body: person-fantasy",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 347,
+   "id": "openmoji|zh|姜|3|1FADA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "姜",
+   "word": "姜",
+   "reading": "jiāng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) surname Jiang",
+    "2) variant of 薑|姜[jiang1]",
+    "3) ginger"
+   ],
+   "concept": "1FADA",
+   "picture": "ginger root",
+   "shows": "food-drink: food-vegetable",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 348,
+   "id": "openmoji|zh|孔|2|1F573",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "孔",
+   "word": "孔",
+   "reading": "kǒng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Kong",
+    "2) hole; CL:個|个[ge4]; classifier for cave dwellings"
+   ],
+   "concept": "1F573",
+   "picture": "hole",
+   "shows": "smileys-emotion: emotion",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 349,
+   "id": "openmoji|zh|孕妇|1|1F930",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "孕妇",
+   "word": "孕妇",
+   "reading": "yùnfù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pregnant woman"
+   ],
+   "concept": "1F930",
+   "picture": "pregnant woman",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 350,
+   "id": "openmoji|zh|学子|1|1F9D1-200D-1F393",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "学子",
+   "word": "学子",
+   "reading": "xuézǐ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (literary) student; scholar"
+   ],
+   "concept": "1F9D1-200D-1F393",
+   "picture": "student",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 351,
+   "id": "openmoji|zh|宗|2|1F3EB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "宗",
+   "word": "宗",
+   "reading": "zōng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Zong",
+    "2) school; sect; purpose; model"
+   ],
+   "concept": "1F3EB",
+   "picture": "school",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 352,
+   "id": "openmoji|zh|宝石|0|1F48E",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "宝石",
+   "word": "宝石",
+   "reading": "bǎoshí",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) precious stone; gem; CL:枚[mei2],顆|颗[ke1]"
+   ],
+   "concept": "1F48E",
+   "picture": "gem stone",
+   "shows": "objects: clothing",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 353,
+   "id": "openmoji|zh|家族|1|1F46A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "家族",
+   "word": "家族",
+   "reading": "jiāzú",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) family; clan"
+   ],
+   "concept": "1F46A",
+   "picture": "family",
+   "shows": "people-body: person-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 354,
+   "id": "openmoji|zh|小提琴|1|1F3BB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小提琴",
+   "word": "小提琴",
+   "reading": "xiǎotíqín",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fiddle; violin"
+   ],
+   "concept": "1F3BB",
+   "picture": "violin",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 355,
+   "id": "openmoji|zh|少女|1|1F467",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "少女",
+   "word": "少女",
+   "reading": "shàonǚ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) girl; young lady"
+   ],
+   "concept": "1F467",
+   "picture": "girl",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 356,
+   "id": "openmoji|zh|尾气|0|1F4A8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "尾气",
+   "word": "尾气",
+   "reading": "wěiqì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) exhaust; emissions"
+   ],
+   "concept": "1F4A8",
+   "picture": "dashing away",
+   "shows": "smileys-emotion: emotion",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 357,
+   "id": "openmoji|zh|岩石|1|1FAA8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "岩石",
+   "word": "岩石",
+   "reading": "yánshí",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (geology) rock"
+   ],
+   "concept": "1FAA8",
+   "picture": "rock",
+   "shows": "travel-places: place-building",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 358,
+   "id": "openmoji|zh|帆船|1|26F5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "帆船",
+   "word": "帆船",
+   "reading": "fānchuán",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sailboat"
+   ],
+   "concept": "26F5",
+   "picture": "sailboat",
+   "shows": "travel-places: transport-water",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 359,
+   "id": "openmoji|zh|帐篷|1|26FA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "帐篷",
+   "word": "帐篷",
+   "reading": "zhàngpeng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tent; CL:頂|顶[ding3],座[zuo4]"
+   ],
+   "concept": "26FA",
+   "picture": "tent",
+   "shows": "travel-places: place-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 360,
+   "id": "openmoji|zh|席位|1|1F4BA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "席位",
+   "word": "席位",
+   "reading": "xíwèi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a seat (in a theater, stadium etc); parliamentary or congressional seat"
+   ],
+   "concept": "1F4BA",
+   "picture": "seat",
+   "shows": "travel-places: transport-air",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 361,
+   "id": "openmoji|zh|床位|1|1F6CF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "床位",
+   "word": "床位",
+   "reading": "chuángwèi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bed (in hospital, hotel, train etc); berth; bunk"
+   ],
+   "concept": "1F6CF",
+   "picture": "bed",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 362,
+   "id": "openmoji|zh|废墟|0|1F3DA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "废墟",
+   "word": "废墟",
+   "reading": "fèixū",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) ruins"
+   ],
+   "concept": "1F3DA",
+   "picture": "derelict house",
+   "shows": "travel-places: place-building",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 363,
+   "id": "openmoji|zh|恒星|1|2B50",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "恒星",
+   "word": "恒星",
+   "reading": "héngxīng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (fixed) star"
+   ],
+   "concept": "2B50",
+   "picture": "star",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 364,
+   "id": "openmoji|zh|情侣|0|1F491",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "情侣",
+   "word": "情侣",
+   "reading": "qínglǚ",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) sweethearts; lovers"
+   ],
+   "concept": "1F491",
+   "picture": "couple with heart",
+   "shows": "people-body: family",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 365,
+   "id": "openmoji|zh|手掌|0|1F590",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "手掌",
+   "word": "手掌",
+   "reading": "shǒuzhǎng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) palm"
+   ],
+   "concept": "1F590",
+   "picture": "hand with fingers splayed",
+   "shows": "people-body: hand-fingers-open",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 366,
+   "id": "openmoji|zh|打喷嚏|0|1F927",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "打喷嚏",
+   "word": "打喷嚏",
+   "reading": "dǎ pēntì",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to sneeze"
+   ],
+   "concept": "1F927",
+   "picture": "sneezing face",
+   "shows": "smileys-emotion: face-unwell",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 367,
+   "id": "openmoji|zh|扫帚|1|1F9F9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "扫帚",
+   "word": "扫帚",
+   "reading": "sàozhou",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) broom"
+   ],
+   "concept": "1F9F9",
+   "picture": "broom",
+   "shows": "objects: household",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 368,
+   "id": "openmoji|zh|拐杖|1|1FA7C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "拐杖",
+   "word": "拐杖",
+   "reading": "guǎizhàng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) crutches; crutch; walking stick"
+   ],
+   "concept": "1FA7C",
+   "picture": "crutch",
+   "shows": "objects: medical",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 369,
+   "id": "openmoji|zh|招数|1|E103",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "招数",
+   "word": "招数",
+   "reading": "zhāoshù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) move (in chess, on stage, in martial arts); gambit; trick; scheme"
+   ],
+   "concept": "E103",
+   "picture": "move",
+   "shows": "extras-openmoji: interaction",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 370,
+   "id": "openmoji|zh|挂钩|0|1FA9D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "挂钩",
+   "word": "挂钩",
+   "reading": "guàgōu",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to couple; to link; to hook together; (fig.) (preceded by 與|与[yu3] + {entity}) to establish contact (with {entity}); (Tw) to collude (with {entity}); (fig.) to link (marketing efforts with production etc); to peg (welfare payments to inflation etc); to tie (remuneration to performance etc); hook (on which to hang sth); latch hook; coupling"
+   ],
+   "concept": "1FA9D",
+   "picture": "hook",
+   "shows": "objects: tool",
+   "score": 90,
+   "basis": "name",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 371,
+   "id": "openmoji|zh|指纹|1|1FAC6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "指纹",
+   "word": "指纹",
+   "reading": "zhǐwén",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fingerprint; the arches, loops and whorls on the fingers"
+   ],
+   "concept": "1FAC6",
+   "picture": "fingerprint",
+   "shows": "people-body: person-symbol",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 372,
+   "id": "openmoji|zh|收据|1|1F9FE",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "收据",
+   "word": "收据",
+   "reading": "shōujù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) receipt; CL:張|张[zhang1]"
+   ],
+   "concept": "1F9FE",
+   "picture": "receipt",
+   "shows": "objects: money",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 373,
+   "id": "openmoji|zh|收音机|1|1F4FB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "收音机",
+   "word": "收音机",
+   "reading": "shōuyīnjī",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) radio; CL:臺|台[tai2]"
+   ],
+   "concept": "1F4FB",
+   "picture": "radio",
+   "shows": "objects: music",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 374,
+   "id": "openmoji|zh|施工|1|1F6A7",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "施工",
+   "word": "施工",
+   "reading": "shīgōng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) construction; to carry out construction or large-scale repairs"
+   ],
+   "concept": "1F6A7",
+   "picture": "construction",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 375,
+   "id": "openmoji|zh|无线|1|1F6DC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "无线",
+   "word": "无线",
+   "reading": "wúxiàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wireless"
+   ],
+   "concept": "1F6DC",
+   "picture": "wireless",
+   "shows": "symbols: av-symbol",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 376,
+   "id": "openmoji|zh|显微镜|1|1F52C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "显微镜",
+   "word": "显微镜",
+   "reading": "xiǎnwēijìng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) microscope; CL:臺|台[tai2]"
+   ],
+   "concept": "1F52C",
+   "picture": "microscope",
+   "shows": "objects: science",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 377,
+   "id": "openmoji|zh|晕头转向|0|1F635",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "晕头转向",
+   "word": "晕头转向",
+   "reading": "yūntóu-zhuànxiàng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) confused and disoriented"
+   ],
+   "concept": "1F635",
+   "picture": "face with crossed-out eyes",
+   "shows": "smileys-emotion: face-unwell",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 378,
+   "id": "openmoji|zh|望远镜|0|1F52D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "望远镜",
+   "word": "望远镜",
+   "reading": "wàngyuǎnjìng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) telescope (CL:部[bu4]); binoculars (CL:副[fu4])"
+   ],
+   "concept": "1F52D",
+   "picture": "telescope",
+   "shows": "objects: science",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 379,
+   "id": "openmoji|zh|机动|1|1F682",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "机动",
+   "word": "机动",
+   "reading": "jīdòng",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) locomotive; motorized; power-driven; adaptable"
+   ],
+   "concept": "1F682",
+   "picture": "locomotive",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 380,
+   "id": "openmoji|zh|权威|1|E08F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "权威",
+   "word": "权威",
+   "reading": "quánwēi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) authority; authoritative; power and prestige"
+   ],
+   "concept": "E08F",
+   "picture": "authority",
+   "shows": "extras-openmoji: emergency",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 381,
+   "id": "openmoji|zh|松树|0|1F332",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "松树",
+   "word": "松树",
+   "reading": "sōngshù",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) pine; pine tree; CL:棵[ke1]"
+   ],
+   "concept": "1F332",
+   "picture": "evergreen tree",
+   "shows": "animals-nature: plant-other",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 382,
+   "id": "openmoji|zh|标签|1|1F3F7",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "标签",
+   "word": "标签",
+   "reading": "biāoqiān",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) label; tag; (computing) tab (GUI element)"
+   ],
+   "concept": "1F3F7",
+   "picture": "label",
+   "shows": "objects: book-paper",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 383,
+   "id": "openmoji|zh|核电站|1|E2D4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "核电站",
+   "word": "核电站",
+   "reading": "hédiànzhàn",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nuclear power plant"
+   ],
+   "concept": "E2D4",
+   "picture": "nuclear power plant",
+   "shows": "extras-openmoji: climate-environment",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 384,
+   "id": "openmoji|zh|梯子|0|1FA9C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "梯子",
+   "word": "梯子",
+   "reading": "tīzi",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) ladder; stepladder; (Internet slang) VPN or other tool used to circumvent internet censorship"
+   ],
+   "concept": "1FA9C",
+   "picture": "ladder",
+   "shows": "objects: tool",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 385,
+   "id": "openmoji|zh|棺材|1|26B0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "棺材",
+   "word": "棺材",
+   "reading": "guāncai",
+   "sources": [
+    "hsk7"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) coffin; CL:具[ju4],口[kou3]"
+   ],
+   "concept": "26B0",
+   "picture": "coffin",
+   "shows": "objects: other-object",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  }
+ ]
+}

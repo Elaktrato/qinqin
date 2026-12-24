@@ -1,0 +1,8688 @@
+{
+ "version": 1,
+ "rule": "images/review",
+ "note": "Automatic word -> picture mappings no earlier batch reviewed (all words, levels first) (#274): word, reading, the sense the picture is for (0: the whole entry) and the senses, the picture (pack, concept, English name, what it shows), its score and how the matcher found it, and why it is doubtful. a and b: two teacher agents, c: the adjudicator where they disagree (scripts/images/review/reviewers.json); decision: what was applied. scripts/picture-review.mjs.",
+ "language": "ja",
+ "batch": 7,
+ "items": [
+  {
+   "i": 1,
+   "id": "mulberry|ja|j:1956910|1|music",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1956910",
+   "word": "譜",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (sheet) music; (musical) note; (musical) score",
+    "2) genealogy; family tree",
+    "3) record of a game of go, shogi, chess, etc."
+   ],
+   "concept": "music",
+   "picture": "music",
+   "shows": "Work and School Subjects",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 2,
+   "id": "mulberry|ja|j:1960150|2|serve_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1960150",
+   "word": "服する",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to obey; to submit to; to yield to; to accept",
+    "2) to serve (in the army, a prison sentence, etc.)",
+    "3) to go into (mourning); to observe",
+    "4) to take (medicine, poison, etc.); to drink (tea)"
+   ],
+   "concept": "serve_to",
+   "picture": "serve",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 3,
+   "id": "mulberry|ja|j:1985180|2|serve_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1985180",
+   "word": "飲ます",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to make (someone) drink; to force to drink; to let drink",
+    "2) to serve (alcohol); to treat someone (to drinks)",
+    "3) to be drinkable (esp. of alcohol); to be palatable"
+   ],
+   "concept": "serve_to",
+   "picture": "serve",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 4,
+   "id": "mulberry|ja|j:2005490|1|four",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2005490",
+   "word": "四本",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) four (long cylindrical things)"
+   ],
+   "concept": "four",
+   "picture": "four",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 5,
+   "id": "mulberry|ja|j:2006210|2|relax_3_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2006210",
+   "word": "解きほぐす",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to disentangle; to untangle; to unravel",
+    "2) to relax; to soften; to relieve (e.g. stress, tension); to remove (e.g. doubt)"
+   ],
+   "concept": "relax_3_to",
+   "picture": "relax",
+   "shows": "People Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 6,
+   "id": "mulberry|ja|j:2007440|1|open",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2007440",
+   "word": "大っぴら",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) open; public; overt; free"
+   ],
+   "concept": "open",
+   "picture": "open",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 7,
+   "id": "mulberry|ja|j:2012800|1|back",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2012800",
+   "word": "背もたれ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) back (of a chair); backrest"
+   ],
+   "concept": "back",
+   "picture": "back",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 8,
+   "id": "mulberry|ja|j:2026640|2|even",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2026640",
+   "word": "にしても",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) even if; even though; even granting (that)",
+    "2) even; too; also",
+    "3) whether ... or ...",
+    "4) no matter (what, where, who, etc.)"
+   ],
+   "concept": "even",
+   "picture": "even",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 9,
+   "id": "mulberry|ja|j:2029040|4|more",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2029040",
+   "word": "ば",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) if ... then; when",
+    "2) and",
+    "3) why don't you ...?",
+    "4) the more (one does something)",
+    "5) because; since"
+   ],
+   "concept": "more",
+   "picture": "more",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 10,
+   "id": "mulberry|ja|j:2029110|6|right",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2029110",
+   "word": "な",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 6,
+   "senses": [
+    "1) don't",
+    "2) do",
+    "3) hey; listen; look; say",
+    "4) now, ...; well, ...; I tell you!; you know",
+    "5) wow; ooh",
+    "6) right?; isn't it?; doesn't it?; don't you?"
+   ],
+   "concept": "right",
+   "picture": "right",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 11,
+   "id": "mulberry|ja|j:2059200|1|one",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2059200",
+   "word": "何れか",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) one (of); any (one of); either (of)"
+   ],
+   "concept": "one",
+   "picture": "one",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 12,
+   "id": "mulberry|ja|j:2080900|1|history",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2080900",
+   "word": "史",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) history"
+   ],
+   "concept": "history",
+   "picture": "history",
+   "shows": "Work and School Subjects",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 13,
+   "id": "mulberry|ja|j:2083570|1|through",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2083570",
+   "word": "中",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (all) through (e.g. the night); throughout (e.g. the year); all ... long",
+    "2) within (e.g. the week); in the course of (e.g. today); by the end of",
+    "3) all over; throughout (e.g. the world)",
+    "4) all (of a group); the whole (family, school, etc.)"
+   ],
+   "concept": "through",
+   "picture": "through",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 14,
+   "id": "mulberry|ja|j:2085370|1|rash",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2085370",
+   "word": "気触れ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rash; eruption (in response to a skin irritant)",
+    "2) influence",
+    "3) crazy about; having an affectation concerning all things surrounding something (esp. a language, a culture, etc.)"
+   ],
+   "concept": "rash",
+   "picture": "rash",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 15,
+   "id": "mulberry|ja|j:2103660|1|highest",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2103660",
+   "word": "一番上",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) highest; uppermost; topmost; oldest"
+   ],
+   "concept": "highest",
+   "picture": "highest",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 16,
+   "id": "mulberry|ja|j:2112430|1|nail",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2112430",
+   "word": "ネイル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nail; fingernail"
+   ],
+   "concept": "nail",
+   "picture": "nail",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 17,
+   "id": "mulberry|ja|j:2136690|1|in",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2136690",
+   "word": "にあっては",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) in; on; at; during"
+   ],
+   "concept": "in",
+   "picture": "in",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 18,
+   "id": "mulberry|ja|j:2144330|1|dog_food",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2144330",
+   "word": "ドッグフード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dog food"
+   ],
+   "concept": "dog_food",
+   "picture": "dog_food",
+   "shows": "Animal Activity Feeding",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 19,
+   "id": "mulberry|ja|j:2194680|1|tattoo",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2194680",
+   "word": "タトゥー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tattoo (esp. one in a style other than traditional Japanese)"
+   ],
+   "concept": "tattoo",
+   "picture": "tattoo",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 20,
+   "id": "mulberry|ja|j:2210760|1|little",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2210760",
+   "word": "ちょびっと",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a little"
+   ],
+   "concept": "little",
+   "picture": "little",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 21,
+   "id": "mulberry|ja|j:2231000|1|grandfather",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2231000",
+   "word": "爺さん",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) grandfather",
+    "2) male senior-citizen"
+   ],
+   "concept": "grandfather",
+   "picture": "grandfather",
+   "shows": "People Relationship",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 22,
+   "id": "mulberry|ja|j:2397590|1|paper",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2397590",
+   "word": "パー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) paper (in rock-paper-scissors)",
+    "2) disappearing completely; coming to nought; becoming worthless; losing everything",
+    "3) foolishness; stupidity"
+   ],
+   "concept": "paper",
+   "picture": "paper",
+   "shows": "Work and School Stationery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 23,
+   "id": "mulberry|ja|j:2428080|1|large",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2428080",
+   "word": "纏まった",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) large; heavy; massed; quite a lot",
+    "2) definite; coherent; congruous; unitary"
+   ],
+   "concept": "large",
+   "picture": "large",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 24,
+   "id": "mulberry|ja|j:2428550|1|DVD_player",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2428550",
+   "word": "ＤＶＤプレーヤー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) DVD player"
+   ],
+   "concept": "DVD_player",
+   "picture": "DVD_player",
+   "shows": "Electrical Media",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 25,
+   "id": "mulberry|ja|j:2430790|1|day",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2430790",
+   "word": "デー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) day (as in holiday)",
+    "2) daytime"
+   ],
+   "concept": "day",
+   "picture": "day",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 26,
+   "id": "mulberry|ja|j:2528530|1|dinner",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2528530",
+   "word": "夜ご飯",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dinner; evening meal"
+   ],
+   "concept": "dinner",
+   "picture": "dinner",
+   "shows": "Food Feeding and eating",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 27,
+   "id": "mulberry|ja|j:2748190|1|how",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2748190",
+   "word": "どの様に",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) how; in what way"
+   ],
+   "concept": "how",
+   "picture": "how",
+   "shows": "Question",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 28,
+   "id": "mulberry|ja|j:2793200|3|husband",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2793200",
+   "word": "ご主人様",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) master",
+    "2) Your Lordship; My Lord",
+    "3) husband"
+   ],
+   "concept": "husband",
+   "picture": "husband",
+   "shows": "People Relationship",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 29,
+   "id": "mulberry|ja|j:2805740|1|when",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2805740",
+   "word": "いつになったら",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) when; how soon; how long until"
+   ],
+   "concept": "when",
+   "picture": "when",
+   "shows": "Question",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 30,
+   "id": "mulberry|ja|j:2821500|1|one",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2821500",
+   "word": "一",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) one",
+    "2) one"
+   ],
+   "concept": "one",
+   "picture": "one",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 31,
+   "id": "mulberry|ja|j:2821500|2|one",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2821500",
+   "word": "一",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) one",
+    "2) one"
+   ],
+   "concept": "one",
+   "picture": "one",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 32,
+   "id": "mulberry|ja|j:2827450|2|healthy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2827450",
+   "word": "忠実",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) diligent; hardworking; conscientious",
+    "2) healthy; well; fit",
+    "3) faithful; honest; sincere"
+   ],
+   "concept": "healthy",
+   "picture": "healthy",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 33,
+   "id": "mulberry|ja|j:2834601|1|doctor_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2834601",
+   "word": "博士",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) doctor; PhD; Dr."
+   ],
+   "concept": "doctor_1a",
+   "picture": "doctor",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 34,
+   "id": "mulberry|ja|j:2837391|1|neither",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2837391",
+   "word": "どちらでもない",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) neither"
+   ],
+   "concept": "neither",
+   "picture": "neither",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 35,
+   "id": "mulberry|ja|j:2845215|2|tablecloth",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2845215",
+   "word": "クロス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) cloth",
+    "2) tablecloth",
+    "3) wallpaper; wall fabric"
+   ],
+   "concept": "tablecloth",
+   "picture": "tablecloth",
+   "shows": "Food Feeding and eating",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 36,
+   "id": "mulberry|ja|j:2849126|1|after",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2849126",
+   "word": "後から",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) after; later"
+   ],
+   "concept": "after",
+   "picture": "after",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 37,
+   "id": "mulberry|ja|j:2852741|1|beer",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2852741",
+   "word": "ビア",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) beer"
+   ],
+   "concept": "beer",
+   "picture": "beer",
+   "shows": "Drink Type",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 38,
+   "id": "mulberry|ja|j:2853151|1|collar_1",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2853151",
+   "word": "カラー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) collar"
+   ],
+   "concept": "collar_1",
+   "picture": "collar",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 39,
+   "id": "mulberry|ja|j:2853387|1|bolt",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2853387",
+   "word": "ボルト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bolt"
+   ],
+   "concept": "bolt",
+   "picture": "bolt",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 40,
+   "id": "mulberry|ja|j:2855385|1|vinegar",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2855385",
+   "word": "お酢",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) vinegar"
+   ],
+   "concept": "vinegar",
+   "picture": "vinegar",
+   "shows": "Food Ingredients",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 41,
+   "id": "mulberry|ja|j:2855585|2|first",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2855585",
+   "word": "ピン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (a) one (on dice or Japanese playing cards)",
+    "2) first; top; best; number one",
+    "3) rake-off; cut; kickback"
+   ],
+   "concept": "first",
+   "picture": "first",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 42,
+   "id": "mulberry|ja|j:2856634|1|vest",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2856634",
+   "word": "ベスト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) vest; waistcoat"
+   ],
+   "concept": "vest",
+   "picture": "vest",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 43,
+   "id": "mulberry|ja|j:2858155|1|fast_2",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2858155",
+   "word": "ファースト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fast"
+   ],
+   "concept": "fast_2",
+   "picture": "fast",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 44,
+   "id": "mulberry|ja|j:2858252|1|right",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2858252",
+   "word": "ライト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) right",
+    "2) right field; right fielder"
+   ],
+   "concept": "right",
+   "picture": "right",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 45,
+   "id": "mulberry|ja|j:2858813|1|back",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2858813",
+   "word": "裏面",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) back (side); reverse",
+    "2) the inside; background; dark side (e.g. of society); behind the scenes"
+   ],
+   "concept": "back",
+   "picture": "back",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 46,
+   "id": "mulberry|ja|j:2859936|1|why",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2859936",
+   "word": "何故",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) why"
+   ],
+   "concept": "why",
+   "picture": "why",
+   "shows": "Question",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 47,
+   "id": "mulberry|ja|j:2860960|1|cereal",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2860960",
+   "word": "シリアル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cereal; breakfast cereal"
+   ],
+   "concept": "cereal",
+   "picture": "cereal",
+   "shows": "Food Breads and baking",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 48,
+   "id": "mulberry|ja|j:2869620|3|smooth",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2869620",
+   "word": "気持ちがいい",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) pleasant (of a sensation); comfortable; nice",
+    "2) cheerful; happy; feeling good",
+    "3) smooth (of function); working well",
+    "4) agreeable; frank; open; willing"
+   ],
+   "concept": "smooth",
+   "picture": "smooth",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 49,
+   "id": "openmoji|ja|j:1000160|1|1F455",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1000160",
+   "word": "Ｔシャツ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) T-shirt; tee shirt"
+   ],
+   "concept": "1F455",
+   "picture": "t-shirt",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 50,
+   "id": "openmoji|ja|j:1001120|1|1F4A9",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1001120",
+   "word": "ウンチ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) poo; poop; doo-doo; caca"
+   ],
+   "concept": "1F4A9",
+   "picture": "pile of poo",
+   "shows": "smileys-emotion: face-costume",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 51,
+   "id": "openmoji|ja|j:1001390|1|1F362",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1001390",
+   "word": "御田",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) oden; dish of various ingredients, e.g. egg, daikon, potato, chikuwa, konnyaku stewed in soy-flavored dashi"
+   ],
+   "concept": "1F362",
+   "picture": "oden",
+   "shows": "food-drink: food-asian",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 52,
+   "id": "openmoji|ja|j:1001670|1|1F47B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1001670",
+   "word": "お化け",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ghost; apparition",
+    "2) goblin; monster; demon",
+    "3) something unusually large"
+   ],
+   "concept": "1F47B",
+   "picture": "ghost",
+   "shows": "smileys-emotion: face-costume",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 53,
+   "id": "openmoji|ja|j:1002010|1|1F9D2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1002010",
+   "word": "お子様",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (another's) child",
+    "2) child; kid"
+   ],
+   "concept": "1F9D2",
+   "picture": "child",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 54,
+   "id": "openmoji|ja|j:1002010|2|1F9D2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1002010",
+   "word": "お子様",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (another's) child",
+    "2) child; kid"
+   ],
+   "concept": "1F9D2",
+   "picture": "child",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 55,
+   "id": "openmoji|ja|j:1002680|2|1F44D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1002680",
+   "word": "お墨付き",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) certificate; certified document; authorization; authorisation",
+    "2) (the) thumbs up; seal of approval",
+    "3) paper with signature of the shogun or lord"
+   ],
+   "concept": "1F44D",
+   "picture": "thumbs up",
+   "shows": "people-body: hand-fingers-closed",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 56,
+   "id": "openmoji|ja|j:1013560|1|1F9D1-200D-1F3A8",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1013560",
+   "word": "アーティスト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) artist; musician"
+   ],
+   "concept": "1F9D1-200D-1F3A8",
+   "picture": "artist",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 57,
+   "id": "openmoji|ja|j:1014060|1|1F3D2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1014060",
+   "word": "アイスホッケー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ice hockey"
+   ],
+   "concept": "1F3D2",
+   "picture": "ice hockey",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 58,
+   "id": "openmoji|ja|j:1014900|1|E144",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1014900",
+   "word": "アウトレット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) outlet (store)",
+    "2) (electrical) outlet"
+   ],
+   "concept": "E144",
+   "picture": "outlet",
+   "shows": "extras-openmoji: objects",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 59,
+   "id": "openmoji|ja|j:1014900|2|E144",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1014900",
+   "word": "アウトレット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) outlet (store)",
+    "2) (electrical) outlet"
+   ],
+   "concept": "E144",
+   "picture": "outlet",
+   "shows": "extras-openmoji: objects",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 60,
+   "id": "openmoji|ja|j:1015630|1|1FA97",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1015630",
+   "word": "アコーディオン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) accordion"
+   ],
+   "concept": "1FA97",
+   "picture": "accordion",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 61,
+   "id": "openmoji|ja|j:1018770|0|1F3C8",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1018770",
+   "word": "アメフト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) American football"
+   ],
+   "concept": "1F3C8",
+   "picture": "american football",
+   "shows": "activities: sport",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 62,
+   "id": "openmoji|ja|j:1019850|1|2693",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1019850",
+   "word": "アンカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (ship's) anchor",
+    "2) anchor (final runner or swimmer in a relay race)",
+    "3) (news) anchor; anchorman",
+    "4) anchor (in HTML)",
+    "5) link to a previous post (on a message board)",
+    "6) anchor (soccer position)"
+   ],
+   "concept": "2693",
+   "picture": "anchor",
+   "shows": "travel-places: transport-water",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 63,
+   "id": "openmoji|ja|j:1019850|2|2693",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1019850",
+   "word": "アンカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (ship's) anchor",
+    "2) anchor (final runner or swimmer in a relay race)",
+    "3) (news) anchor; anchorman",
+    "4) anchor (in HTML)",
+    "5) link to a previous post (on a message board)",
+    "6) anchor (soccer position)"
+   ],
+   "concept": "2693",
+   "picture": "anchor",
+   "shows": "travel-places: transport-water",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 64,
+   "id": "openmoji|ja|j:1019850|3|2693",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1019850",
+   "word": "アンカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) (ship's) anchor",
+    "2) anchor (final runner or swimmer in a relay race)",
+    "3) (news) anchor; anchorman",
+    "4) anchor (in HTML)",
+    "5) link to a previous post (on a message board)",
+    "6) anchor (soccer position)"
+   ],
+   "concept": "2693",
+   "picture": "anchor",
+   "shows": "travel-places: transport-water",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 65,
+   "id": "openmoji|ja|j:1019850|4|2693",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1019850",
+   "word": "アンカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) (ship's) anchor",
+    "2) anchor (final runner or swimmer in a relay race)",
+    "3) (news) anchor; anchorman",
+    "4) anchor (in HTML)",
+    "5) link to a previous post (on a message board)",
+    "6) anchor (soccer position)"
+   ],
+   "concept": "2693",
+   "picture": "anchor",
+   "shows": "travel-places: transport-water",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 66,
+   "id": "openmoji|ja|j:1019850|6|2693",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1019850",
+   "word": "アンカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 6,
+   "senses": [
+    "1) (ship's) anchor",
+    "2) anchor (final runner or swimmer in a relay race)",
+    "3) (news) anchor; anchorman",
+    "4) anchor (in HTML)",
+    "5) link to a previous post (on a message board)",
+    "6) anchor (soccer position)"
+   ],
+   "concept": "2693",
+   "picture": "anchor",
+   "shows": "travel-places: transport-water",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 67,
+   "id": "openmoji|ja|j:1019850|8|2693",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1019850",
+   "word": "アンカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 8,
+   "senses": [
+    "1) (ship's) anchor",
+    "2) anchor (final runner or swimmer in a relay race)",
+    "3) (news) anchor; anchorman",
+    "4) anchor (in HTML)",
+    "5) link to a previous post (on a message board)",
+    "6) anchor (soccer position)"
+   ],
+   "concept": "2693",
+   "picture": "anchor",
+   "shows": "travel-places: transport-water",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 68,
+   "id": "openmoji|ja|j:1020770|1|1F985",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1020770",
+   "word": "イーグル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) eagle",
+    "2) eagle (bird)"
+   ],
+   "concept": "1F985",
+   "picture": "eagle",
+   "shows": "animals-nature: animal-bird",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 69,
+   "id": "openmoji|ja|j:1020770|2|1F985",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1020770",
+   "word": "イーグル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) eagle",
+    "2) eagle (bird)"
+   ],
+   "concept": "1F985",
+   "picture": "eagle",
+   "shows": "animals-nature: animal-bird",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 70,
+   "id": "openmoji|ja|j:1025220|1|1FA9F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1025220",
+   "word": "ウィンドウ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) window",
+    "2) window (shop display)"
+   ],
+   "concept": "1FA9F",
+   "picture": "window",
+   "shows": "objects: household",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 71,
+   "id": "openmoji|ja|j:1025220|2|1FA9F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1025220",
+   "word": "ウィンドウ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) window",
+    "2) window (shop display)"
+   ],
+   "concept": "1FA9F",
+   "picture": "window",
+   "shows": "objects: household",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 72,
+   "id": "openmoji|ja|j:1025225|3|1FA9F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1025225",
+   "word": "ウインド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) wind",
+    "2) wind instrument",
+    "3) window"
+   ],
+   "concept": "1FA9F",
+   "picture": "window",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 73,
+   "id": "openmoji|ja|j:1025470|0|1F609",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1025470",
+   "word": "ウインク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) wink"
+   ],
+   "concept": "1F609",
+   "picture": "winking face",
+   "shows": "smileys-emotion: face-smiling",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 74,
+   "id": "openmoji|ja|j:1025480|1|1FABD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1025480",
+   "word": "ウイング",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wing (of a bird, aircraft, etc.)",
+    "2) wing (in soccer, rugby, etc.); winger",
+    "3) wing (of a building)",
+    "4) unbalanced edge (in othello)"
+   ],
+   "concept": "1FABD",
+   "picture": "wing",
+   "shows": "animals-nature: animal-bird",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 75,
+   "id": "openmoji|ja|j:1025480|2|1FABD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1025480",
+   "word": "ウイング",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) wing (of a bird, aircraft, etc.)",
+    "2) wing (in soccer, rugby, etc.); winger",
+    "3) wing (of a building)",
+    "4) unbalanced edge (in othello)"
+   ],
+   "concept": "1FABD",
+   "picture": "wing",
+   "shows": "animals-nature: animal-bird",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 76,
+   "id": "openmoji|ja|j:1025480|3|1FABD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1025480",
+   "word": "ウイング",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) wing (of a bird, aircraft, etc.)",
+    "2) wing (in soccer, rugby, etc.); winger",
+    "3) wing (of a building)",
+    "4) unbalanced edge (in othello)"
+   ],
+   "concept": "1FABD",
+   "picture": "wing",
+   "shows": "animals-nature: animal-bird",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 77,
+   "id": "openmoji|ja|j:1025600|1|E189",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1025600",
+   "word": "ウインドサーフィン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) windsurfing"
+   ],
+   "concept": "E189",
+   "picture": "windsurfing",
+   "shows": "extras-openmoji: people",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 78,
+   "id": "openmoji|ja|j:1026760|1|1FAB5",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1026760",
+   "word": "ウッド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wood",
+    "2) wood (club)"
+   ],
+   "concept": "1FAB5",
+   "picture": "wood",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 79,
+   "id": "openmoji|ja|j:1026760|2|1FAB5",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1026760",
+   "word": "ウッド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) wood",
+    "2) wood (club)"
+   ],
+   "concept": "1FAB5",
+   "picture": "wood",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 80,
+   "id": "openmoji|ja|j:1027660|1|1F47D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1027660",
+   "word": "エイリアン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) alien"
+   ],
+   "concept": "1F47D",
+   "picture": "alien",
+   "shows": "smileys-emotion: face-costume",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 81,
+   "id": "openmoji|ja|j:1029030|1|1FA7B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1029030",
+   "word": "Ｘ線",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) X-ray"
+   ],
+   "concept": "1FA7B",
+   "picture": "x-ray",
+   "shows": "objects: medical",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 82,
+   "id": "openmoji|ja|j:1034420|1|1F913",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1034420",
+   "word": "オタク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) otaku; geek; nerd; enthusiast"
+   ],
+   "concept": "1F913",
+   "picture": "nerd face",
+   "shows": "smileys-emotion: face-glasses",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 83,
+   "id": "openmoji|ja|j:1034500|1|1F9C5",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1034500",
+   "word": "オニオン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) onion (Allium cepa)"
+   ],
+   "concept": "1F9C5",
+   "picture": "onion",
+   "shows": "food-drink: food-vegetable",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 84,
+   "id": "openmoji|ja|j:1035510|1|1F9A7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1035510",
+   "word": "オランウータン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) orangutan (Pongo pygmaeus); orang-utan; orangutang"
+   ],
+   "concept": "1F9A7",
+   "picture": "orangutan",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 85,
+   "id": "openmoji|ja|j:1036740|1|1F94C",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1036740",
+   "word": "カーリング",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) curling"
+   ],
+   "concept": "1F94C",
+   "picture": "curling stone",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 86,
+   "id": "openmoji|ja|j:1036800|1|1FA81",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1036800",
+   "word": "カイト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) kite"
+   ],
+   "concept": "1FA81",
+   "picture": "kite",
+   "shows": "activities: game",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 87,
+   "id": "openmoji|ja|j:1037310|3|1F6C3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1037310",
+   "word": "カスタム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) custom; custom-made; custom-built",
+    "2) customization",
+    "3) customs (government agency); customs duty"
+   ],
+   "concept": "1F6C3",
+   "picture": "customs",
+   "shows": "symbols: transport-sign",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 88,
+   "id": "openmoji|ja|j:1037930|1|1F6F6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1037930",
+   "word": "カヌー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) canoe"
+   ],
+   "concept": "1F6F6",
+   "picture": "canoe",
+   "shows": "travel-places: transport-water",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 89,
+   "id": "openmoji|ja|j:1038120|1|E200",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1038120",
+   "word": "カフェテリア",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cafeteria"
+   ],
+   "concept": "E200",
+   "picture": "cafeteria",
+   "shows": "extras-openmoji: travel-places",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 90,
+   "id": "openmoji|ja|j:1039330|1|1F998",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1039330",
+   "word": "カンガルー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) kangaroo"
+   ],
+   "concept": "1F998",
+   "picture": "kangaroo",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 91,
+   "id": "openmoji|ja|j:1039820|1|1F467",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1039820",
+   "word": "ガール",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) girl"
+   ],
+   "concept": "1F467",
+   "picture": "girl",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 92,
+   "id": "openmoji|ja|j:1040910|0|2328",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1040910",
+   "word": "キーボード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) keyboard"
+   ],
+   "concept": "2328",
+   "picture": "keyboard",
+   "shows": "objects: computer",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 93,
+   "id": "openmoji|ja|j:1041890|1|1F42A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1041890",
+   "word": "キャメル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) camel"
+   ],
+   "concept": "1F42A",
+   "picture": "camel",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 94,
+   "id": "openmoji|ja|j:1042080|1|1F36C",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1042080",
+   "word": "キャンディ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) candy; sweets"
+   ],
+   "concept": "1F36C",
+   "picture": "candy",
+   "shows": "food-drink: food-sweet",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 95,
+   "id": "openmoji|ja|j:1042100|1|1F56F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1042100",
+   "word": "キャンドル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) candle"
+   ],
+   "concept": "1F56F",
+   "picture": "candle",
+   "shows": "objects: light-video",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 96,
+   "id": "openmoji|ja|j:1042180|1|1F3D5",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1042180",
+   "word": "キャンピング",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) camping"
+   ],
+   "concept": "1F3D5",
+   "picture": "camping",
+   "shows": "travel-places: place-geographic",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 97,
+   "id": "openmoji|ja|j:1042770|1|2699",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1042770",
+   "word": "ギア",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) gear"
+   ],
+   "concept": "2699",
+   "picture": "gear",
+   "shows": "objects: tool",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 98,
+   "id": "openmoji|ja|j:1043260|2|1F36A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1043260",
+   "word": "クーキー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) kooky; weird",
+    "2) cookie; cooky"
+   ],
+   "concept": "1F36A",
+   "picture": "cookie",
+   "shows": "food-drink: food-sweet",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 99,
+   "id": "openmoji|ja|j:1043770|1|1F373",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1043770",
+   "word": "クッキング",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cooking"
+   ],
+   "concept": "1F373",
+   "picture": "cooking",
+   "shows": "food-drink: food-prepared",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 100,
+   "id": "openmoji|ja|j:1043980|1|1F451",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1043980",
+   "word": "クラウン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) crown (headdress)",
+    "2) (dental) crown; dental cap",
+    "3) crown (former British coin)"
+   ],
+   "concept": "1F451",
+   "picture": "crown",
+   "shows": "objects: clothing",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 101,
+   "id": "openmoji|ja|j:1043980|2|1F451",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1043980",
+   "word": "クラウン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) crown (headdress)",
+    "2) (dental) crown; dental cap",
+    "3) crown (former British coin)"
+   ],
+   "concept": "1F451",
+   "picture": "crown",
+   "shows": "objects: clothing",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 102,
+   "id": "openmoji|ja|j:1043980|3|1F451",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1043980",
+   "word": "クラウン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) crown (headdress)",
+    "2) (dental) crown; dental cap",
+    "3) crown (former British coin)"
+   ],
+   "concept": "1F451",
+   "picture": "crown",
+   "shows": "objects: clothing",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 103,
+   "id": "openmoji|ja|j:1044180|2|1F389",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1044180",
+   "word": "クラッカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) cracker",
+    "2) party popper; cracker",
+    "3) cracker"
+   ],
+   "concept": "1F389",
+   "picture": "party popper",
+   "shows": "activities: event",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 104,
+   "id": "openmoji|ja|j:1044310|4|2663",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1044310",
+   "word": "クラブ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) nightclub",
+    "2) sports club; team",
+    "3) (golf) club",
+    "4) clubs (suit)"
+   ],
+   "concept": "2663",
+   "picture": "club suit",
+   "shows": "activities: game",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 105,
+   "id": "openmoji|ja|j:1045330|3|1F4B3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1045330",
+   "word": "クレジット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) credit",
+    "2) credit sale; selling on a (monthly) installment plan (instalment)",
+    "3) credit card",
+    "4) credit titles (of a film, TV show, etc.); credits",
+    "5) (giving) credits (to the creator, copyright holder, etc.)",
+    "6) emission credit; carbon credit"
+   ],
+   "concept": "1F4B3",
+   "picture": "credit card",
+   "shows": "objects: money",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 106,
+   "id": "openmoji|ja|j:1045340|1|1F4B3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1045340",
+   "word": "クレジットカード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) credit card"
+   ],
+   "concept": "1F4B3",
+   "picture": "credit card",
+   "shows": "objects: money",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 107,
+   "id": "openmoji|ja|j:1048000|1|E1CB",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1048000",
+   "word": "ケーブル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cable",
+    "2) cable railway"
+   ],
+   "concept": "E1CB",
+   "picture": "cable",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 108,
+   "id": "openmoji|ja|j:1048860|2|1F3A2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1048860",
+   "word": "コースター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (drinks) coaster",
+    "2) roller coaster",
+    "3) coaster brake (on a bicycle)"
+   ],
+   "concept": "1F3A2",
+   "picture": "roller coaster",
+   "shows": "travel-places: place-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 109,
+   "id": "openmoji|ja|j:1049830|1|1F428",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1049830",
+   "word": "コアラ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) koala"
+   ],
+   "concept": "1F428",
+   "picture": "koala",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 110,
+   "id": "openmoji|ja|j:1049870|1|1FA99",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1049870",
+   "word": "コイン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) coin",
+    "2) token; slug"
+   ],
+   "concept": "1FA99",
+   "picture": "coin",
+   "shows": "objects: money",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 111,
+   "id": "openmoji|ja|j:1050610|1|00A9",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1050610",
+   "word": "コピーライト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) copyright"
+   ],
+   "concept": "00A9",
+   "picture": "copyright",
+   "shows": "symbols: other-symbol",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 112,
+   "id": "openmoji|ja|j:1054110|1|1F97D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1054110",
+   "word": "ゴーグル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) goggles"
+   ],
+   "concept": "1F97D",
+   "picture": "goggles",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 113,
+   "id": "openmoji|ja|j:1054170|1|1F47B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1054170",
+   "word": "ゴースト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ghost",
+    "2) ghosting (television)",
+    "3) ghosting; ghost flare",
+    "4) ghost image; ghosting"
+   ],
+   "concept": "1F47B",
+   "picture": "ghost",
+   "shows": "smileys-emotion: face-costume",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 114,
+   "id": "openmoji|ja|j:1054400|1|1FAB3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1054400",
+   "word": "蜚蠊",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cockroach"
+   ],
+   "concept": "1FAB3",
+   "picture": "cockroach",
+   "shows": "animals-nature: animal-bug",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 115,
+   "id": "openmoji|ja|j:1054600|1|1F98D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1054600",
+   "word": "ゴリラ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) gorilla (Gorilla spp., esp. western gorilla, Gorilla gorilla)"
+   ],
+   "concept": "1F98D",
+   "picture": "gorilla",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 116,
+   "id": "openmoji|ja|j:1054620|0|26F3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1054620",
+   "word": "ゴルフ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) golf"
+   ],
+   "concept": "26F3",
+   "picture": "flag in hole",
+   "shows": "activities: sport",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 117,
+   "id": "openmoji|ja|j:1054750|1|1F3AA",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1054750",
+   "word": "サーカス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) circus"
+   ],
+   "concept": "1F3AA",
+   "picture": "circus tent",
+   "shows": "travel-places: place-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 118,
+   "id": "openmoji|ja|j:1054780|1|E1D7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1054780",
+   "word": "サーキット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (electric) circuit",
+    "2) (racing) circuit; race track",
+    "3) circuit (of events or venues)"
+   ],
+   "concept": "E1D7",
+   "picture": "circuit",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 119,
+   "id": "openmoji|ja|j:1054780|2|E1D7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1054780",
+   "word": "サーキット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (electric) circuit",
+    "2) (racing) circuit; race track",
+    "3) circuit (of events or venues)"
+   ],
+   "concept": "E1D7",
+   "picture": "circuit",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 120,
+   "id": "openmoji|ja|j:1054780|3|E1D7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1054780",
+   "word": "サーキット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) (electric) circuit",
+    "2) (racing) circuit; race track",
+    "3) circuit (of events or venues)"
+   ],
+   "concept": "E1D7",
+   "picture": "circuit",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 121,
+   "id": "openmoji|ja|j:1055220|1|E1C4",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1055220",
+   "word": "サーベイランス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) surveillance"
+   ],
+   "concept": "E1C4",
+   "picture": "surveillance",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 122,
+   "id": "openmoji|ja|j:1055630|1|1F300",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1055630",
+   "word": "サイクロン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cyclone"
+   ],
+   "concept": "1F300",
+   "picture": "cyclone",
+   "shows": "travel-places: sky-weather",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 123,
+   "id": "openmoji|ja|j:1056490|1|1F3B7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1056490",
+   "word": "サクソフォン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) saxophone"
+   ],
+   "concept": "1F3B7",
+   "picture": "saxophone",
+   "shows": "objects: musical-instrument",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 124,
+   "id": "openmoji|ja|j:1056740|1|1F3B7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1056740",
+   "word": "サックス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) saxophone; sax"
+   ],
+   "concept": "1F3B7",
+   "picture": "saxophone",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 125,
+   "id": "openmoji|ja|j:1056800|1|1F6F0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1056800",
+   "word": "サテライト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) satellite"
+   ],
+   "concept": "1F6F0",
+   "picture": "satellite",
+   "shows": "travel-places: transport-air",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 126,
+   "id": "openmoji|ja|j:1057980|1|1F97B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1057980",
+   "word": "サリー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sari; saree"
+   ],
+   "concept": "1F97B",
+   "picture": "sari",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 127,
+   "id": "openmoji|ja|j:1058300|1|1F576",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1058300",
+   "word": "サングラス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sunglasses"
+   ],
+   "concept": "1F576",
+   "picture": "sunglasses",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 128,
+   "id": "openmoji|ja|j:1059040|0|1F99E",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1059040",
+   "word": "蝲蛄",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) crayfish (esp. the Japanese crayfish or red swamp crayfish); crawfish"
+   ],
+   "concept": "1F99E",
+   "picture": "lobster",
+   "shows": "animals-nature: animal-marine",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 129,
+   "id": "openmoji|ja|j:1059670|1|1F9AD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1059670",
+   "word": "シール",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seal",
+    "2) sticker"
+   ],
+   "concept": "1F9AD",
+   "picture": "seal",
+   "shows": "animals-nature: animal-marine",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 130,
+   "id": "openmoji|ja|j:1059680|1|1F6E1",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1059680",
+   "word": "シールド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shield"
+   ],
+   "concept": "1F6E1",
+   "picture": "shield",
+   "shows": "objects: tool",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 131,
+   "id": "openmoji|ja|j:1060060|1|E098",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1060060",
+   "word": "シェルター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shelter; refuge; protected place"
+   ],
+   "concept": "E098",
+   "picture": "shelter",
+   "shows": "extras-openmoji: emergency",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 132,
+   "id": "openmoji|ja|j:1060660|1|1F6A2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1060660",
+   "word": "シップ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ship"
+   ],
+   "concept": "1F6A2",
+   "picture": "ship",
+   "shows": "travel-places: transport-water",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 133,
+   "id": "openmoji|ja|j:1060950|1|1F3A6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1060950",
+   "word": "シネマ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cinema"
+   ],
+   "concept": "1F3A6",
+   "picture": "cinema",
+   "shows": "symbols: av-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 134,
+   "id": "openmoji|ja|j:1061570|4|E20B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1061570",
+   "word": "シャトル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) shuttlecock",
+    "2) shuttle service (e.g. bus)",
+    "3) shuttle (weaving)",
+    "4) space shuttle"
+   ],
+   "concept": "E20B",
+   "picture": "space shuttle",
+   "shows": "extras-openmoji: travel-places",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 135,
+   "id": "openmoji|ja|j:1061710|1|1FA8F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1061710",
+   "word": "シャベル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shovel"
+   ],
+   "concept": "1FA8F",
+   "picture": "shovel",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 136,
+   "id": "openmoji|ja|j:1061910|0|1F37E",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1061910",
+   "word": "三鞭酒",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) champagne"
+   ],
+   "concept": "1F37E",
+   "picture": "bottle with popping cork",
+   "shows": "food-drink: drink",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 137,
+   "id": "openmoji|ja|j:1062290|1|1FA73",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1062290",
+   "word": "ショーツ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shorts",
+    "2) panties; knickers"
+   ],
+   "concept": "1FA73",
+   "picture": "shorts",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 138,
+   "id": "openmoji|ja|j:1062460|1|1FA73",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1062460",
+   "word": "ショートパンツ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shorts"
+   ],
+   "concept": "1FA73",
+   "picture": "shorts",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 139,
+   "id": "openmoji|ja|j:1062770|1|1F6D2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1062770",
+   "word": "ショッピングカート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shopping cart; (shopping) trolley"
+   ],
+   "concept": "1F6D2",
+   "picture": "shopping cart",
+   "shows": "objects: household",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 140,
+   "id": "openmoji|ja|j:1063090|1|1F489",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1063090",
+   "word": "シリンジ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) syringe"
+   ],
+   "concept": "1F489",
+   "picture": "syringe",
+   "shows": "objects: medical",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 141,
+   "id": "openmoji|ja|j:1063390|1|1F9D1-200D-1F3A4",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1063390",
+   "word": "シンガー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) singer"
+   ],
+   "concept": "1F9D1-200D-1F3A4",
+   "picture": "singer",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 142,
+   "id": "openmoji|ja|j:1064200|1|1F3A2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1064200",
+   "word": "ジェットコースター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) roller coaster"
+   ],
+   "concept": "1F3A2",
+   "picture": "roller coaster",
+   "shows": "travel-places: place-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 143,
+   "id": "openmoji|ja|j:1064620|1|1F9E9",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1064620",
+   "word": "ジグソーパズル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) jigsaw puzzle; jigsaw; puzzle"
+   ],
+   "concept": "1F9E9",
+   "picture": "puzzle piece",
+   "shows": "activities: game",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 144,
+   "id": "openmoji|ja|j:1064920|2|1FAD9",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1064920",
+   "word": "ジャー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) container for keeping food or drink warm; (wide-mouthed) thermos; (rice) warmer",
+    "2) jar"
+   ],
+   "concept": "1FAD9",
+   "picture": "jar",
+   "shows": "food-drink: dishware",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 145,
+   "id": "openmoji|ja|j:1065450|1|1F9D1-200D-2696-FE0F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1065450",
+   "word": "ジャッジ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) judge",
+    "2) judgement; decision; call",
+    "3) judging (a person, situation, etc.); judgement"
+   ],
+   "concept": "1F9D1-200D-2696-FE0F",
+   "picture": "judge",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 146,
+   "id": "openmoji|ja|j:1066220|1|1F0CF",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1066220",
+   "word": "ジョーカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) joker",
+    "2) joker; funny guy"
+   ],
+   "concept": "1F0CF",
+   "picture": "joker",
+   "shows": "activities: game",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 147,
+   "id": "openmoji|ja|j:1066220|2|1F0CF",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1066220",
+   "word": "ジョーカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) joker",
+    "2) joker; funny guy"
+   ],
+   "concept": "1F0CF",
+   "picture": "joker",
+   "shows": "activities: game",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 148,
+   "id": "openmoji|ja|j:1066390|1|1F37A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1066390",
+   "word": "ジョッキ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) beer mug; stein; tankard"
+   ],
+   "concept": "1F37A",
+   "picture": "beer mug",
+   "shows": "food-drink: drink",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 149,
+   "id": "openmoji|ja|j:1066510|1|1F992",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1066510",
+   "word": "ジラフ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) giraffe"
+   ],
+   "concept": "1F992",
+   "picture": "giraffe",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 150,
+   "id": "openmoji|ja|j:1067740|1|1F9A8",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1067740",
+   "word": "スカンク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) skunk (animal)",
+    "2) skunk (i.e. preventing someone from scoring entirely)"
+   ],
+   "concept": "1F9A8",
+   "picture": "skunk",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 151,
+   "id": "openmoji|ja|j:1067740|2|1F9A8",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1067740",
+   "word": "スカンク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) skunk (animal)",
+    "2) skunk (i.e. preventing someone from scoring entirely)"
+   ],
+   "concept": "1F9A8",
+   "picture": "skunk",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 152,
+   "id": "openmoji|ja|j:1067830|1|26F7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1067830",
+   "word": "スキーヤー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) skier"
+   ],
+   "concept": "26F7",
+   "picture": "skier",
+   "shows": "people-body: person-sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 153,
+   "id": "openmoji|ja|j:1068190|0|1F6F5",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1068190",
+   "word": "スクーター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) scooter"
+   ],
+   "concept": "1F6F5",
+   "picture": "motor scooter",
+   "shows": "travel-places: transport-ground",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 154,
+   "id": "openmoji|ja|j:1069160|1|1FA8F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1069160",
+   "word": "スコップ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shovel; spade; scoop"
+   ],
+   "concept": "1FA8F",
+   "picture": "shovel",
+   "shows": "objects: tool",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 155,
+   "id": "openmoji|ja|j:1069570|1|1F3DF",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1069570",
+   "word": "スタジアム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) stadium"
+   ],
+   "concept": "1F3DF",
+   "picture": "stadium",
+   "shows": "travel-places: place-building",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 156,
+   "id": "openmoji|ja|j:1070300|1|1F689",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1070300",
+   "word": "ステーション",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) station"
+   ],
+   "concept": "1F689",
+   "picture": "station",
+   "shows": "travel-places: transport-ground",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 157,
+   "id": "openmoji|ja|j:1071110|1|23F1",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1071110",
+   "word": "ストップウォッチ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) stopwatch"
+   ],
+   "concept": "23F1",
+   "picture": "stopwatch",
+   "shows": "travel-places: time",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 158,
+   "id": "openmoji|ja|j:1071590|1|1F353",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1071590",
+   "word": "ストロベリー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) strawberry"
+   ],
+   "concept": "1F353",
+   "picture": "strawberry",
+   "shows": "food-drink: food-fruit",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 159,
+   "id": "openmoji|ja|j:1071680|1|1F45F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1071680",
+   "word": "スニーカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sneaker; sneakers; trainers"
+   ],
+   "concept": "1F45F",
+   "picture": "running shoe",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 160,
+   "id": "openmoji|ja|j:1071720|1|1F40D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1071720",
+   "word": "スネーク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) snake"
+   ],
+   "concept": "1F40D",
+   "picture": "snake",
+   "shows": "animals-nature: animal-reptile",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 161,
+   "id": "openmoji|ja|j:1072080|1|1F35D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1072080",
+   "word": "スパゲティ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) spaghetti"
+   ],
+   "concept": "1F35D",
+   "picture": "spaghetti",
+   "shows": "food-drink: food-asian",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 162,
+   "id": "openmoji|ja|j:1072870|1|E20B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1072870",
+   "word": "スペースシャトル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) space shuttle"
+   ],
+   "concept": "E20B",
+   "picture": "space shuttle",
+   "shows": "extras-openmoji: travel-places",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 163,
+   "id": "openmoji|ja|j:1073530|1|1F9FD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1073530",
+   "word": "スポンジ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sponge"
+   ],
+   "concept": "1F9FD",
+   "picture": "sponge",
+   "shows": "objects: household",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 164,
+   "id": "openmoji|ja|j:1074090|2|1F3B0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1074090",
+   "word": "スロット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) slot",
+    "2) slot machine"
+   ],
+   "concept": "1F3B0",
+   "picture": "slot machine",
+   "shows": "activities: game",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 165,
+   "id": "openmoji|ja|j:1074170|1|1F9A2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1074170",
+   "word": "スワン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) swan"
+   ],
+   "concept": "1F9A2",
+   "picture": "swan",
+   "shows": "animals-nature: animal-bird",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 166,
+   "id": "openmoji|ja|j:1075340|1|1F9FC",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1075340",
+   "word": "ソープ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) soap",
+    "2) soapland; brothel where one can bathe with prostitutes"
+   ],
+   "concept": "1F9FC",
+   "picture": "soap",
+   "shows": "objects: household",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 167,
+   "id": "openmoji|ja|j:1075550|1|1F94E",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1075550",
+   "word": "ソフトボール",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) softball"
+   ],
+   "concept": "1F94E",
+   "picture": "softball",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 168,
+   "id": "openmoji|ja|j:1076160|1|E203",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1076160",
+   "word": "タウン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) town"
+   ],
+   "concept": "E203",
+   "picture": "town",
+   "shows": "extras-openmoji: travel-places",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 169,
+   "id": "openmoji|ja|j:1076340|1|E100",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1076340",
+   "word": "タップ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tap; faucet",
+    "2) tap (on a touchscreen)",
+    "3) tap dance",
+    "4) tap (electrical)"
+   ],
+   "concept": "E100",
+   "picture": "tap",
+   "shows": "extras-openmoji: interaction",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 170,
+   "id": "openmoji|ja|j:1076340|2|E100",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1076340",
+   "word": "タップ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) tap; faucet",
+    "2) tap (on a touchscreen)",
+    "3) tap dance",
+    "4) tap (electrical)"
+   ],
+   "concept": "E100",
+   "picture": "tap",
+   "shows": "extras-openmoji: interaction",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 171,
+   "id": "openmoji|ja|j:1076340|4|E100",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1076340",
+   "word": "タップ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) tap; faucet",
+    "2) tap (on a touchscreen)",
+    "3) tap dance",
+    "4) tap (electrical)"
+   ],
+   "concept": "E100",
+   "picture": "tap",
+   "shows": "extras-openmoji: interaction",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 172,
+   "id": "openmoji|ja|j:1076480|1|1F445",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1076480",
+   "word": "タン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tongue (beef, pork, etc.)",
+    "2) tongue (of a shoe)"
+   ],
+   "concept": "1F445",
+   "picture": "tongue",
+   "shows": "people-body: body-parts",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 173,
+   "id": "openmoji|ja|j:1076480|2|1F445",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1076480",
+   "word": "タン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) tongue (beef, pork, etc.)",
+    "2) tongue (of a shoe)"
+   ],
+   "concept": "1F445",
+   "picture": "tongue",
+   "shows": "people-body: body-parts",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 174,
+   "id": "openmoji|ja|j:1077440|1|1FA91",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1077440",
+   "word": "チェア",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) chair"
+   ],
+   "concept": "1FA91",
+   "picture": "chair",
+   "shows": "objects: household",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 175,
+   "id": "openmoji|ja|j:1077680|1|1F414",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1077680",
+   "word": "チキン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) chicken",
+    "2) coward; scaredy-cat; chicken; wuss"
+   ],
+   "concept": "1F414",
+   "picture": "chicken",
+   "shows": "animals-nature: animal-bird",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 176,
+   "id": "openmoji|ja|j:1077800|1|26EA",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1077800",
+   "word": "チャーチ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) church"
+   ],
+   "concept": "26EA",
+   "picture": "church",
+   "shows": "travel-places: place-religious",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 177,
+   "id": "openmoji|ja|j:1077900|1|1F9D2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1077900",
+   "word": "チャイルド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) child"
+   ],
+   "concept": "1F9D2",
+   "picture": "child",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 178,
+   "id": "openmoji|ja|j:1078160|1|1F337",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1078160",
+   "word": "チューリップ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tulip"
+   ],
+   "concept": "1F337",
+   "picture": "tulip",
+   "shows": "animals-nature: plant-flower",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 179,
+   "id": "openmoji|ja|j:1078490|3|1F9F5",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1078490",
+   "word": "ツリー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) tree (esp. a Christmas tree)",
+    "2) tree (structure, diagram, etc.)",
+    "3) thread (on Twitter)"
+   ],
+   "concept": "1F9F5",
+   "picture": "thread",
+   "shows": "activities: arts-crafts",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 180,
+   "id": "openmoji|ja|j:1080520|1|1F3AE",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1080520",
+   "word": "ＴＶゲーム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) video game (played on a home console)"
+   ],
+   "concept": "1F3AE",
+   "picture": "video game",
+   "shows": "activities: game",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 181,
+   "id": "openmoji|ja|j:1080550|1|1F4FA",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1080550",
+   "word": "テレビジョン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) television"
+   ],
+   "concept": "1F4FA",
+   "picture": "television",
+   "shows": "objects: light-video",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 182,
+   "id": "openmoji|ja|j:1080690|1|260E",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1080690",
+   "word": "テレホン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) telephone"
+   ],
+   "concept": "260E",
+   "picture": "telephone",
+   "shows": "objects: phone",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 183,
+   "id": "openmoji|ja|j:1083450|2|1F456",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1083450",
+   "word": "デニム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) denim",
+    "2) jeans"
+   ],
+   "concept": "1F456",
+   "picture": "jeans",
+   "shows": "objects: clothing",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 184,
+   "id": "openmoji|ja|j:1084830|1|1F6BD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1084830",
+   "word": "トイレット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) toilet"
+   ],
+   "concept": "1F6BD",
+   "picture": "toilet",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 185,
+   "id": "openmoji|ja|j:1084870|0|1F9FB",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1084870",
+   "word": "トイレットペーパー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) toilet paper; lavatory paper"
+   ],
+   "concept": "1F9FB",
+   "picture": "roll of paper",
+   "shows": "objects: household",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 186,
+   "id": "openmoji|ja|j:1085660|1|1F69C",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1085660",
+   "word": "トラクター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tractor"
+   ],
+   "concept": "1F69C",
+   "picture": "tractor",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 187,
+   "id": "openmoji|ja|j:1086440|1|1F3BA",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1086440",
+   "word": "トランペット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trumpet"
+   ],
+   "concept": "1F3BA",
+   "picture": "trumpet",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 188,
+   "id": "openmoji|ja|j:1087370|0|1F9CC",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1087370",
+   "word": "トロール",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) trawl (net)"
+   ],
+   "concept": "1F9CC",
+   "picture": "troll",
+   "shows": "people-body: person-fantasy",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 189,
+   "id": "openmoji|ja|j:1087510|1|1F3C6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1087510",
+   "word": "トロフィー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trophy"
+   ],
+   "concept": "1F3C6",
+   "picture": "trophy",
+   "shows": "activities: award-medal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 190,
+   "id": "openmoji|ja|j:1087550|1|1FA8A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1087550",
+   "word": "トロンボーン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trombone"
+   ],
+   "concept": "1FA8A",
+   "picture": "trombone",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 191,
+   "id": "openmoji|ja|j:1087690|1|1F369",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1087690",
+   "word": "ドーナツ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) doughnut; donut"
+   ],
+   "concept": "1F369",
+   "picture": "doughnut",
+   "shows": "food-drink: food-sweet",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 192,
+   "id": "openmoji|ja|j:1088740|1|1F409",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1088740",
+   "word": "ドラゴン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dragon (as depicted in Western myths)"
+   ],
+   "concept": "1F409",
+   "picture": "dragon",
+   "shows": "animals-nature: animal-reptile",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 193,
+   "id": "openmoji|ja|j:1088890|1|1F941",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1088890",
+   "word": "ドラム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) drum; drums; drum kit"
+   ],
+   "concept": "1F941",
+   "picture": "drum",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 194,
+   "id": "openmoji|ja|j:1094790|1|1F33F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1094790",
+   "word": "ハーブ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) herb"
+   ],
+   "concept": "1F33F",
+   "picture": "herb",
+   "shows": "animals-nature: plant-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 195,
+   "id": "openmoji|ja|j:1094810|1|1FA89",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1094810",
+   "word": "ハープ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) harp",
+    "2) harmonica"
+   ],
+   "concept": "1FA89",
+   "picture": "harp",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 196,
+   "id": "openmoji|ja|j:1095360|0|1F460",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1095360",
+   "word": "ハイヒール",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) high heels; high-heeled shoes"
+   ],
+   "concept": "1F460",
+   "picture": "high-heeled shoe",
+   "shows": "objects: clothing",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 197,
+   "id": "openmoji|ja|j:1095380|1|1F33A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1095380",
+   "word": "ハイビスカス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hibiscus"
+   ],
+   "concept": "1F33A",
+   "picture": "hibiscus",
+   "shows": "animals-nature: plant-flower",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 198,
+   "id": "openmoji|ja|j:1095670|1|1F3E0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1095670",
+   "word": "ハウス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) house",
+    "2) greenhouse",
+    "3) house music",
+    "4) go to your kennel (cage, bed, etc.)!"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 199,
+   "id": "openmoji|ja|j:1096210|1|1F439",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1096210",
+   "word": "ハムスター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hamster"
+   ],
+   "concept": "1F439",
+   "picture": "hamster",
+   "shows": "animals-nature: animal-mammal",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 200,
+   "id": "openmoji|ja|j:1096910|1|1F528",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1096910",
+   "word": "ハンマー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hammer"
+   ],
+   "concept": "1F528",
+   "picture": "hammer",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 201,
+   "id": "openmoji|ja|j:1097050|1|E1D9",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1097050",
+   "word": "バーコード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) barcode; bar code",
+    "2) comb-over (hairstyle)"
+   ],
+   "concept": "E1D9",
+   "picture": "barcode",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 202,
+   "id": "openmoji|ja|j:1097810|1|1F3CD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1097810",
+   "word": "バイク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) motorcycle; motorbike; bike",
+    "2) bicycle"
+   ],
+   "concept": "1F3CD",
+   "picture": "motorcycle",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 203,
+   "id": "openmoji|ja|j:1097810|2|1F6B2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1097810",
+   "word": "バイク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) motorcycle; motorbike; bike",
+    "2) bicycle"
+   ],
+   "concept": "1F6B2",
+   "picture": "bicycle",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 204,
+   "id": "openmoji|ja|j:1098430|1|1F9FA",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1098430",
+   "word": "バスケット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) basket",
+    "2) basketball",
+    "3) basket cloth"
+   ],
+   "concept": "1F9FA",
+   "picture": "basket",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 205,
+   "id": "openmoji|ja|j:1098430|2|1F3C0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1098430",
+   "word": "バスケット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) basket",
+    "2) basketball",
+    "3) basket cloth"
+   ],
+   "concept": "1F3C0",
+   "picture": "basketball",
+   "shows": "activities: sport",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 206,
+   "id": "openmoji|ja|j:1098440|1|1F3C0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1098440",
+   "word": "バスケットボール",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) basketball"
+   ],
+   "concept": "1F3C0",
+   "picture": "basketball",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 207,
+   "id": "openmoji|ja|j:1098580|1|1F68F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1098580",
+   "word": "バス停",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bus stop"
+   ],
+   "concept": "1F68F",
+   "picture": "bus stop",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 208,
+   "id": "openmoji|ja|j:1098670|1|1F98B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1098670",
+   "word": "バタフライ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) butterfly (swimming stroke)",
+    "2) G-string; gee-string"
+   ],
+   "concept": "1F98B",
+   "picture": "butterfly",
+   "shows": "animals-nature: animal-bug",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 209,
+   "id": "openmoji|ja|j:1099210|1|1F50B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1099210",
+   "word": "バッテリー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) battery",
+    "2) battery (pitcher and catcher)"
+   ],
+   "concept": "1F50B",
+   "picture": "battery",
+   "shows": "objects: computer",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 210,
+   "id": "openmoji|ja|j:1099210|2|1F50B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1099210",
+   "word": "バッテリー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) battery",
+    "2) battery (pitcher and catcher)"
+   ],
+   "concept": "1F50B",
+   "picture": "battery",
+   "shows": "objects: computer",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 211,
+   "id": "openmoji|ja|j:1099390|1|1F3F8",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1099390",
+   "word": "バドミントン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) badminton"
+   ],
+   "concept": "1F3F8",
+   "picture": "badminton",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 212,
+   "id": "openmoji|ja|j:1099840|1|1F388",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1099840",
+   "word": "バルーン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) balloon"
+   ],
+   "concept": "1F388",
+   "picture": "balloon",
+   "shows": "activities: event",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 213,
+   "id": "openmoji|ja|j:1099950|1|1F3D0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1099950",
+   "word": "バレー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) volleyball"
+   ],
+   "concept": "1F3D0",
+   "picture": "volleyball",
+   "shows": "activities: sport",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 214,
+   "id": "openmoji|ja|j:1099960|1|1F3D0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1099960",
+   "word": "バレーボール",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) volleyball"
+   ],
+   "concept": "1F3D0",
+   "picture": "volleyball",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 215,
+   "id": "openmoji|ja|j:1100130|1|1F3E6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1100130",
+   "word": "バンク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bank (financial institution)",
+    "2) bank (of a river, etc.); embankment",
+    "3) bank (seabed elevation)",
+    "4) bank (sloped bend)",
+    "5) bank",
+    "6) anime scene where previously used character movements are reused"
+   ],
+   "concept": "1F3E6",
+   "picture": "bank",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 216,
+   "id": "openmoji|ja|j:1100130|2|1F3E6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1100130",
+   "word": "バンク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) bank (financial institution)",
+    "2) bank (of a river, etc.); embankment",
+    "3) bank (seabed elevation)",
+    "4) bank (sloped bend)",
+    "5) bank",
+    "6) anime scene where previously used character movements are reused"
+   ],
+   "concept": "1F3E6",
+   "picture": "bank",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 217,
+   "id": "openmoji|ja|j:1100130|3|1F3E6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1100130",
+   "word": "バンク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) bank (financial institution)",
+    "2) bank (of a river, etc.); embankment",
+    "3) bank (seabed elevation)",
+    "4) bank (sloped bend)",
+    "5) bank",
+    "6) anime scene where previously used character movements are reused"
+   ],
+   "concept": "1F3E6",
+   "picture": "bank",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 218,
+   "id": "openmoji|ja|j:1100130|4|1F3E6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1100130",
+   "word": "バンク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) bank (financial institution)",
+    "2) bank (of a river, etc.); embankment",
+    "3) bank (seabed elevation)",
+    "4) bank (sloped bend)",
+    "5) bank",
+    "6) anime scene where previously used character movements are reused"
+   ],
+   "concept": "1F3E6",
+   "picture": "bank",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 219,
+   "id": "openmoji|ja|j:1100130|5|1F3E6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1100130",
+   "word": "バンク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) bank (financial institution)",
+    "2) bank (of a river, etc.); embankment",
+    "3) bank (seabed elevation)",
+    "4) bank (sloped bend)",
+    "5) bank",
+    "6) anime scene where previously used character movements are reused"
+   ],
+   "concept": "1F3E6",
+   "picture": "bank",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 220,
+   "id": "openmoji|ja|j:1101100|1|1F34D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1101100",
+   "word": "パイナップル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pineapple (Ananas comosus)"
+   ],
+   "concept": "1F34D",
+   "picture": "pineapple",
+   "shows": "food-drink: food-fruit",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 221,
+   "id": "openmoji|ja|j:1101700|4|1F4E6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1101700",
+   "word": "パック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) pack; packet; carton",
+    "2) to pack; to package; to wrap",
+    "3) (cosmetic) face pack; face mask; facial mask; facial",
+    "4) package (tour, holiday, etc.)"
+   ],
+   "concept": "1F4E6",
+   "picture": "package",
+   "shows": "objects: mail",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 222,
+   "id": "openmoji|ja|j:1101710|1|1F4E6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1101710",
+   "word": "パッケージ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) package"
+   ],
+   "concept": "1F4E6",
+   "picture": "package",
+   "shows": "objects: mail",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 223,
+   "id": "openmoji|ja|j:1102450|1|1FA82",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1102450",
+   "word": "パラシュート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) parachute"
+   ],
+   "concept": "1FA82",
+   "picture": "parachute",
+   "shows": "travel-places: transport-air",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 224,
+   "id": "openmoji|ja|j:1102490|0|26F1",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1102490",
+   "word": "パラソル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) parasol (esp. one that is secured to the ground); sunshade; (beach) umbrella"
+   ],
+   "concept": "26F1",
+   "picture": "umbrella on ground",
+   "shows": "travel-places: sky-weather",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 225,
+   "id": "openmoji|ja|j:1102620|0|1F4E1",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1102620",
+   "word": "パラボラアンテナ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) parabolic antenna"
+   ],
+   "concept": "1F4E1",
+   "picture": "satellite antenna",
+   "shows": "objects: science",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 226,
+   "id": "openmoji|ja|j:1104470|1|1F9AB",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1104470",
+   "word": "ビーバー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) beaver"
+   ],
+   "concept": "1F9AB",
+   "picture": "beaver",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 227,
+   "id": "openmoji|ja|j:1104660|1|1F459",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1104660",
+   "word": "ビキニ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bikini (swimwear)",
+    "2) Bikini island"
+   ],
+   "concept": "1F459",
+   "picture": "bikini",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 228,
+   "id": "openmoji|ja|j:1105100|1|1F36A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1105100",
+   "word": "ビスケット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cookie; biscuit"
+   ],
+   "concept": "1F36A",
+   "picture": "cookie",
+   "shows": "food-drink: food-sweet",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 229,
+   "id": "openmoji|ja|j:1105470|0|1F4FC",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1105470",
+   "word": "ビデオテープ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) video tape"
+   ],
+   "concept": "1F4FC",
+   "picture": "videocassette",
+   "shows": "objects: light-video",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 230,
+   "id": "openmoji|ja|j:1106000|1|1F3B1",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1106000",
+   "word": "ビリヤード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) billiards; pool; snooker; cue sports"
+   ],
+   "concept": "1F3B1",
+   "picture": "pool 8 ball",
+   "shows": "activities: game",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 231,
+   "id": "openmoji|ja|j:1106250|1|1F351",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1106250",
+   "word": "ピーチ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) peach"
+   ],
+   "concept": "1F351",
+   "picture": "peach",
+   "shows": "food-drink: food-fruit",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 232,
+   "id": "openmoji|ja|j:1106260|1|1F95C",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1106260",
+   "word": "ピーナッツ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) peanut"
+   ],
+   "concept": "1F95C",
+   "picture": "peanuts",
+   "shows": "food-drink: food-vegetable",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 233,
+   "id": "openmoji|ja|j:1106340|1|1FAD1",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1106340",
+   "word": "ピーマン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bell pepper (esp. green); green pepper; sweet pepper; capsicum"
+   ],
+   "concept": "1FAD1",
+   "picture": "bell pepper",
+   "shows": "food-drink: food-vegetable",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 234,
+   "id": "openmoji|ja|j:1106510|1|E142",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1106510",
+   "word": "ピクチャー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) picture"
+   ],
+   "concept": "E142",
+   "picture": "picture",
+   "shows": "extras-openmoji: objects",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 235,
+   "id": "openmoji|ja|j:1106710|1|26CF",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1106710",
+   "word": "ピック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pick; plectrum",
+    "2) ice pick",
+    "3) pickaxe",
+    "4) pick (of an ice axe)",
+    "5) pick (tool for picking a lock); lock pick"
+   ],
+   "concept": "26CF",
+   "picture": "pick",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 236,
+   "id": "openmoji|ja|j:1106710|4|26CF",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1106710",
+   "word": "ピック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) pick; plectrum",
+    "2) ice pick",
+    "3) pickaxe",
+    "4) pick (of an ice axe)",
+    "5) pick (tool for picking a lock); lock pick"
+   ],
+   "concept": "26CF",
+   "picture": "pick",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 237,
+   "id": "openmoji|ja|j:1106710|5|26CF",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1106710",
+   "word": "ピック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) pick; plectrum",
+    "2) ice pick",
+    "3) pickaxe",
+    "4) pick (of an ice axe)",
+    "5) pick (tool for picking a lock); lock pick"
+   ],
+   "concept": "26CF",
+   "picture": "pick",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 238,
+   "id": "openmoji|ja|j:1107030|1|1F48A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1107030",
+   "word": "ピル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pill",
+    "2) birth-control pill; oral contraceptive; the pill"
+   ],
+   "concept": "1F48A",
+   "picture": "pill",
+   "shows": "objects: medical",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 239,
+   "id": "openmoji|ja|j:1107620|1|1F525",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1107620",
+   "word": "ファイア",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fire"
+   ],
+   "concept": "1F525",
+   "picture": "fire",
+   "shows": "travel-places: sky-weather",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 240,
+   "id": "openmoji|ja|j:1108010|1|1F3ED",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1108010",
+   "word": "ファクトリー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) factory"
+   ],
+   "concept": "1F3ED",
+   "picture": "factory",
+   "shows": "travel-places: place-building",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 241,
+   "id": "openmoji|ja|j:1108370|1|1F46A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1108370",
+   "word": "ファミリー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) family"
+   ],
+   "concept": "1F46A",
+   "picture": "family",
+   "shows": "people-body: person-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 242,
+   "id": "openmoji|ja|j:1109110|1|1F41F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1109110",
+   "word": "フィッシュ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fish"
+   ],
+   "concept": "1F41F",
+   "picture": "fish",
+   "shows": "animals-nature: animal-marine",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 243,
+   "id": "openmoji|ja|j:1109880|1|1F426-200D-1F525",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1109880",
+   "word": "フェニックス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) phoenix (bird of Egyptian mythology)",
+    "2) phoenix (any palm tree of genus Phoenix, incl. the date palm)"
+   ],
+   "concept": "1F426-200D-1F525",
+   "picture": "phoenix",
+   "shows": "animals-nature: animal-bird",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 244,
+   "id": "openmoji|ja|j:1109880|2|1F426-200D-1F525",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1109880",
+   "word": "フェニックス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) phoenix (bird of Egyptian mythology)",
+    "2) phoenix (any palm tree of genus Phoenix, incl. the date palm)"
+   ],
+   "concept": "1F426-200D-1F525",
+   "picture": "phoenix",
+   "shows": "animals-nature: animal-bird",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 245,
+   "id": "openmoji|ja|j:1110940|1|1FA9D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1110940",
+   "word": "フック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hook",
+    "2) hook",
+    "3) hook"
+   ],
+   "concept": "1FA9D",
+   "picture": "hook",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 246,
+   "id": "openmoji|ja|j:1110940|2|1FA9D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1110940",
+   "word": "フック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) hook",
+    "2) hook",
+    "3) hook"
+   ],
+   "concept": "1FA9D",
+   "picture": "hook",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 247,
+   "id": "openmoji|ja|j:1110940|3|1FA9D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1110940",
+   "word": "フック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) hook",
+    "2) hook",
+    "3) hook"
+   ],
+   "concept": "1FA9D",
+   "picture": "hook",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 248,
+   "id": "openmoji|ja|j:1112100|1|1FA88",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1112100",
+   "word": "フルート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) flute"
+   ],
+   "concept": "1FA88",
+   "picture": "flute",
+   "shows": "objects: musical-instrument",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 249,
+   "id": "openmoji|ja|j:1112880|1|1F4BE",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1112880",
+   "word": "フロッピー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) floppy (disk)"
+   ],
+   "concept": "1F4BE",
+   "picture": "floppy disk",
+   "shows": "objects: computer",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 250,
+   "id": "openmoji|ja|j:1112890|1|1F4BE",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1112890",
+   "word": "フロッピーディスク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) floppy disk"
+   ],
+   "concept": "1F4BE",
+   "picture": "floppy disk",
+   "shows": "objects: computer",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 251,
+   "id": "openmoji|ja|j:1113080|1|1F490",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1113080",
+   "word": "ブーケ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bouquet"
+   ],
+   "concept": "1F490",
+   "picture": "bouquet",
+   "shows": "animals-nature: plant-flower",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 252,
+   "id": "openmoji|ja|j:1113170|1|1FA83",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1113170",
+   "word": "ブーメラン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) boomerang",
+    "2) swim briefs; Speedos"
+   ],
+   "concept": "1FA83",
+   "picture": "boomerang",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 253,
+   "id": "openmoji|ja|j:1113530|2|1F492",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1113530",
+   "word": "ブライダル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) bridal; nuptial",
+    "2) wedding; wedding planning"
+   ],
+   "concept": "1F492",
+   "picture": "wedding",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 254,
+   "id": "openmoji|ja|j:1114180|1|1FA72",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1114180",
+   "word": "ブリーフ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) briefs"
+   ],
+   "concept": "1FA72",
+   "picture": "briefs",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 255,
+   "id": "openmoji|ja|j:1114820|1|1F35E",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1114820",
+   "word": "ブレッド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bread"
+   ],
+   "concept": "1F35E",
+   "picture": "bread",
+   "shows": "food-drink: food-prepared",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 256,
+   "id": "openmoji|ja|j:1115550|1|1FAA7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1115550",
+   "word": "プラカード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) placard"
+   ],
+   "concept": "1FAA7",
+   "picture": "placard",
+   "shows": "objects: other-object",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 257,
+   "id": "openmoji|ja|j:1116190|1|1F36E",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1116190",
+   "word": "プリン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pudding (esp. custard)",
+    "2) black hair dyed blond but where the roots have again turned black"
+   ],
+   "concept": "1F36E",
+   "picture": "custard",
+   "shows": "food-drink: food-sweet",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 258,
+   "id": "openmoji|ja|j:1116210|1|1F934",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1116210",
+   "word": "プリンス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) prince"
+   ],
+   "concept": "1F934",
+   "picture": "prince",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 259,
+   "id": "openmoji|ja|j:1116240|1|1F478",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1116240",
+   "word": "プリンセス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) princess"
+   ],
+   "concept": "1F478",
+   "picture": "princess",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 260,
+   "id": "openmoji|ja|j:1116270|1|1F5A8",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1116270",
+   "word": "プリンタ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) printer"
+   ],
+   "concept": "1F5A8",
+   "picture": "printer",
+   "shows": "objects: computer",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 261,
+   "id": "openmoji|ja|j:1118490|1|1F3A7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1118490",
+   "word": "ヘッドホン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) headphone; headphones"
+   ],
+   "concept": "1F3A7",
+   "picture": "headphone",
+   "shows": "objects: music",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 262,
+   "id": "openmoji|ja|j:1118730|1|1F681",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1118730",
+   "word": "ヘリ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) helicopter"
+   ],
+   "concept": "1F681",
+   "picture": "helicopter",
+   "shows": "travel-places: transport-air",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 263,
+   "id": "openmoji|ja|j:1119160|1|1F953",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1119160",
+   "word": "ベーコン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bacon"
+   ],
+   "concept": "1F953",
+   "picture": "bacon",
+   "shows": "food-drink: food-prepared",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 264,
+   "id": "openmoji|ja|j:1119820|1|1F476",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1119820",
+   "word": "ベビー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) baby"
+   ],
+   "concept": "1F476",
+   "picture": "baby",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 265,
+   "id": "openmoji|ja|j:1120180|1|1F445",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1120180",
+   "word": "ベロ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tongue",
+    "2) tongue (of a shoe); seal flap (of an envelope)"
+   ],
+   "concept": "1F445",
+   "picture": "tongue",
+   "shows": "people-body: body-parts",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 266,
+   "id": "openmoji|ja|j:1120180|2|1F445",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1120180",
+   "word": "ベロ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) tongue",
+    "2) tongue (of a shoe); seal flap (of an envelope)"
+   ],
+   "concept": "1F445",
+   "picture": "tongue",
+   "shows": "people-body: body-parts",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 267,
+   "id": "openmoji|ja|j:1121410|1|1F427",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1121410",
+   "word": "ペンギン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) penguin"
+   ],
+   "concept": "1F427",
+   "picture": "penguin",
+   "shows": "animals-nature: animal-bird",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 268,
+   "id": "openmoji|ja|j:1121610|0|2712",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1121610",
+   "word": "ペン先",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) pen nibs"
+   ],
+   "concept": "2712",
+   "picture": "black nib",
+   "shows": "objects: writing",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 269,
+   "id": "openmoji|ja|j:1122200|1|1F6DE",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1122200",
+   "word": "ホイール",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wheel (esp. of a vehicle)"
+   ],
+   "concept": "1F6DE",
+   "picture": "wheel",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 270,
+   "id": "openmoji|ja|j:1122400|1|1FA9D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1122400",
+   "word": "ホック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hook (esp. for clothing); hook and eye",
+    "2) snap fastener; press stud",
+    "3) hock (white wine)"
+   ],
+   "concept": "1FA9D",
+   "picture": "hook",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 271,
+   "id": "openmoji|ja|j:1122410|0|1F3D1",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1122410",
+   "word": "ホッケー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) (field) hockey"
+   ],
+   "concept": "1F3D1",
+   "picture": "field hockey",
+   "shows": "activities: sport",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 272,
+   "id": "openmoji|ja|j:1123540|1|1F3B3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1123540",
+   "word": "ボウリング",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bowling (esp. tenpin)"
+   ],
+   "concept": "1F3B3",
+   "picture": "bowling",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 273,
+   "id": "openmoji|ja|j:1123640|1|1F9B4",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1123640",
+   "word": "ボーン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bone",
+    "2) Bourne (shell)"
+   ],
+   "concept": "1F9B4",
+   "picture": "bone",
+   "shows": "people-body: body-parts",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 274,
+   "id": "openmoji|ja|j:1123800|1|1F94A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1123800",
+   "word": "ボクシング",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) boxing"
+   ],
+   "concept": "1F94A",
+   "picture": "boxing glove",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 275,
+   "id": "openmoji|ja|j:1124310|5|E1D5",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1124310",
+   "word": "ボリューム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) volume (sound level)",
+    "2) volume; bulk; mass; (substantial) amount",
+    "3) volume (book)",
+    "4) volume (storage area)",
+    "5) potentiometer; variable resistor"
+   ],
+   "concept": "E1D5",
+   "picture": "potentiometer",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 276,
+   "id": "openmoji|ja|j:1125000|1|1F4DF",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1125000",
+   "word": "ポケットベル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pager; beeper"
+   ],
+   "concept": "1F4DF",
+   "picture": "pager",
+   "shows": "objects: phone",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 277,
+   "id": "openmoji|ja|j:1125400|1|1F954",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1125400",
+   "word": "ポテト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) potato",
+    "2) French fries; chips; fried potato",
+    "3) sweet potato"
+   ],
+   "concept": "1F954",
+   "picture": "potato",
+   "shows": "food-drink: food-vegetable",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 278,
+   "id": "openmoji|ja|j:1126550|1|1F9DC-200D-2640-FE0F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1126550",
+   "word": "マーメイド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mermaid"
+   ],
+   "concept": "1F9DC-200D-2640-FE0F",
+   "picture": "mermaid",
+   "shows": "people-body: person-fantasy",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 279,
+   "id": "openmoji|ja|j:1126600|2|1F690",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1126600",
+   "word": "マイクロ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) micro-; micro; 10^-6",
+    "2) minibus",
+    "3) microfilm"
+   ],
+   "concept": "1F690",
+   "picture": "minibus",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 280,
+   "id": "openmoji|ja|j:1126740|1|1F690",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1126740",
+   "word": "マイクロバス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) minibus"
+   ],
+   "concept": "1F690",
+   "picture": "minibus",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 281,
+   "id": "openmoji|ja|j:1127180|1|26F0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1127180",
+   "word": "マウンテン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mountain"
+   ],
+   "concept": "26F0",
+   "picture": "mountain",
+   "shows": "travel-places: place-geographic",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 282,
+   "id": "openmoji|ja|j:1127470|1|1F9F2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1127470",
+   "word": "マグネット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) magnet"
+   ],
+   "concept": "1F9F2",
+   "picture": "magnet",
+   "shows": "objects: tool",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 283,
+   "id": "openmoji|ja|j:1128780|2|1F485",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1128780",
+   "word": "マニキュア",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) manicure",
+    "2) nail polish; nail varnish"
+   ],
+   "concept": "1F485",
+   "picture": "nail polish",
+   "shows": "people-body: hand-prop",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 284,
+   "id": "openmoji|ja|j:1129270|1|1FA87",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1129270",
+   "word": "マラカス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) maracas"
+   ],
+   "concept": "1FA87",
+   "picture": "maracas",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 285,
+   "id": "openmoji|ja|j:1129940|1|1F330",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1129940",
+   "word": "マロン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) chestnut",
+    "2) marron (Cherax tenuimanus and Cherax cainii species of freshwater crayfish)"
+   ],
+   "concept": "1F330",
+   "picture": "chestnut",
+   "shows": "food-drink: food-vegetable",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 286,
+   "id": "openmoji|ja|j:1129970|1|1F468",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1129970",
+   "word": "マン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) man"
+   ],
+   "concept": "1F468",
+   "picture": "man",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 287,
+   "id": "openmoji|ja|j:1130020|1|1F96D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1130020",
+   "word": "芒果",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mango (Mangifera indica)"
+   ],
+   "concept": "1F96D",
+   "picture": "mango",
+   "shows": "food-drink: food-fruit",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 288,
+   "id": "openmoji|ja|j:1130320|1|1F9A3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1130320",
+   "word": "マンモス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mammoth (esp. the woolly mammoth, Mammuthus primigenius)",
+    "2) gigantic; huge; enormous; massive"
+   ],
+   "concept": "1F9A3",
+   "picture": "mammoth",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 289,
+   "id": "openmoji|ja|j:1130990|5|E0A1",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1130990",
+   "word": "ミッション",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) mission; delegation",
+    "2) mission (assignment)",
+    "3) (religious) mission",
+    "4) mission school",
+    "5) transmission (in a motor vehicle)"
+   ],
+   "concept": "E0A1",
+   "picture": "transmission",
+   "shows": "extras-openmoji: emergency",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 290,
+   "id": "openmoji|ja|j:1131750|1|1FA9E",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1131750",
+   "word": "ミラー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mirror"
+   ],
+   "concept": "1FA9E",
+   "picture": "mirror",
+   "shows": "objects: household",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 291,
+   "id": "openmoji|ja|j:1132560|1|1F9C9",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1132560",
+   "word": "メート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mate",
+    "2) navigation officer"
+   ],
+   "concept": "1F9C9",
+   "picture": "mate",
+   "shows": "food-drink: drink",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 292,
+   "id": "openmoji|ja|j:1132920|2|1F9D1-200D-1F527",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1132920",
+   "word": "メカ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) mechanism; mechanics; machines; (mechanical) equipment",
+    "2) mechanic"
+   ],
+   "concept": "1F9D1-200D-1F527",
+   "picture": "mechanic",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 293,
+   "id": "openmoji|ja|j:1132970|1|1F9D1-200D-1F527",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1132970",
+   "word": "メカニック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mechanic",
+    "2) mechanical",
+    "3) mechanism",
+    "4) technique (e.g. in piano-playing)"
+   ],
+   "concept": "1F9D1-200D-1F527",
+   "picture": "mechanic",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 294,
+   "id": "openmoji|ja|j:1133060|1|1F4E3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1133060",
+   "word": "メガホン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) megaphone"
+   ],
+   "concept": "1F4E3",
+   "picture": "megaphone",
+   "shows": "objects: sound",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 295,
+   "id": "openmoji|ja|j:1133250|1|1F3E0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1133250",
+   "word": "メゾン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) house"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 296,
+   "id": "openmoji|ja|j:1133500|0|1F3C5",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1133500",
+   "word": "メダル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) medal"
+   ],
+   "concept": "1F3C5",
+   "picture": "sports medal",
+   "shows": "activities: award-medal",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 297,
+   "id": "openmoji|ja|j:1133720|1|1F687",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1133720",
+   "word": "メトロ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) metro; subway; underground railway"
+   ],
+   "concept": "1F687",
+   "picture": "metro",
+   "shows": "travel-places: transport-ground",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 298,
+   "id": "openmoji|ja|j:1134190|1|1F348",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1134190",
+   "word": "メロン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) melon (esp. a muskmelon, Cucumis melo)"
+   ],
+   "concept": "1F348",
+   "picture": "melon",
+   "shows": "food-drink: food-fruit",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 299,
+   "id": "openmoji|ja|j:1134510|1|1F3CD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1134510",
+   "word": "モーターサイクル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) motorcycle"
+   ],
+   "concept": "1F3CD",
+   "picture": "motorcycle",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 300,
+   "id": "openmoji|ja|j:1134910|1|1F54C",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1134910",
+   "word": "モスク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mosque"
+   ],
+   "concept": "1F54C",
+   "picture": "mosque",
+   "shows": "travel-places: place-religious",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 301,
+   "id": "openmoji|ja|j:1136000|1|1F412",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1136000",
+   "word": "モンキー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) monkey"
+   ],
+   "concept": "1F412",
+   "picture": "monkey",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 302,
+   "id": "openmoji|ja|j:1138530|1|1F4E2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1138530",
+   "word": "ラウドスピーカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) loudspeaker"
+   ],
+   "concept": "1F4E2",
+   "picture": "loudspeaker",
+   "shows": "objects: sound",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 303,
+   "id": "openmoji|ja|j:1138690|1|1F3C9",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1138690",
+   "word": "ラグビー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rugby"
+   ],
+   "concept": "1F3C9",
+   "picture": "rugby football",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 304,
+   "id": "openmoji|ja|j:1139670|1|1F48C",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1139670",
+   "word": "ラブレター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) love letter"
+   ],
+   "concept": "1F48C",
+   "picture": "love letter",
+   "shows": "smileys-emotion: heart",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 305,
+   "id": "openmoji|ja|j:1139790|1|1F999",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1139790",
+   "word": "ラマ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) llama (Lama glama)"
+   ],
+   "concept": "1F999",
+   "picture": "llama",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 306,
+   "id": "openmoji|ja|j:1140830|1|1F9D1-200D-1F4BC",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1140830",
+   "word": "リーマン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) office worker; company employee; company man; salaryman"
+   ],
+   "concept": "1F9D1-200D-1F4BC",
+   "picture": "office worker",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 307,
+   "id": "openmoji|ja|j:1143400|1|1F517",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1143400",
+   "word": "リンク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) link; linking; linkage",
+    "2) link; hyperlink",
+    "3) linking (of object files); linkage",
+    "4) (golf) links"
+   ],
+   "concept": "1F517",
+   "picture": "link",
+   "shows": "objects: tool",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 308,
+   "id": "openmoji|ja|j:1143400|2|1F517",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1143400",
+   "word": "リンク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) link; linking; linkage",
+    "2) link; hyperlink",
+    "3) linking (of object files); linkage",
+    "4) (golf) links"
+   ],
+   "concept": "1F517",
+   "picture": "link",
+   "shows": "objects: tool",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 309,
+   "id": "openmoji|ja|j:1143430|1|1F48D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1143430",
+   "word": "リング",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ring",
+    "2) arena; ring"
+   ],
+   "concept": "1F48D",
+   "picture": "ring",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 310,
+   "id": "openmoji|ja|j:1144370|1|1F3CE",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1144370",
+   "word": "レーシングカー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) racing car; race car"
+   ],
+   "concept": "1F3CE",
+   "picture": "racing car",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 311,
+   "id": "openmoji|ja|j:1145060|1|1F9FE",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1145060",
+   "word": "レシート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) receipt; cash-register slip"
+   ],
+   "concept": "1F9FE",
+   "picture": "receipt",
+   "shows": "objects: money",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 312,
+   "id": "openmoji|ja|j:1145530|1|1F3F7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1145530",
+   "word": "レッテル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) label; sticker"
+   ],
+   "concept": "1F3F7",
+   "picture": "label",
+   "shows": "objects: book-paper",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 313,
+   "id": "openmoji|ja|j:1146400|1|1F9F4",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1146400",
+   "word": "ローション",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lotion",
+    "2) sexual lubricant"
+   ],
+   "concept": "1F9F4",
+   "picture": "lotion bottle",
+   "shows": "objects: household",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 314,
+   "id": "openmoji|ja|j:1146470|1|1F339",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1146470",
+   "word": "ローズ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rose"
+   ],
+   "concept": "1F339",
+   "picture": "rose",
+   "shows": "animals-nature: plant-flower",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 315,
+   "id": "openmoji|ja|j:1146510|1|1FAB7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1146510",
+   "word": "ロータス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lotus"
+   ],
+   "concept": "1FAB7",
+   "picture": "lotus",
+   "shows": "animals-nature: plant-flower",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 316,
+   "id": "openmoji|ja|j:1146760|1|1F6A1",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1146760",
+   "word": "ロープウェイ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ropeway; cableway; aerial lift; cable car"
+   ],
+   "concept": "1F6A1",
+   "picture": "aerial tramway",
+   "shows": "travel-places: transport-air",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 317,
+   "id": "openmoji|ja|j:1146880|0|1F6FC",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1146880",
+   "word": "ローラースケート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) roller skating; roller skates"
+   ],
+   "concept": "1F6FC",
+   "picture": "roller skate",
+   "shows": "travel-places: transport-ground",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 318,
+   "id": "openmoji|ja|j:1148760|1|E1D4",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1148760",
+   "word": "ワイヤ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wire",
+    "2) wire rope"
+   ],
+   "concept": "E1D4",
+   "picture": "wire",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 319,
+   "id": "openmoji|ja|j:1148810|1|1F6DC",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1148810",
+   "word": "ワイヤレス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wireless",
+    "2) wireless microphone"
+   ],
+   "concept": "1F6DC",
+   "picture": "wireless",
+   "shows": "symbols: av-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 320,
+   "id": "openmoji|ja|j:1152540|0|1F9B9",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1152540",
+   "word": "悪役",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) villain; baddie; the villain's part"
+   ],
+   "concept": "1F9B9",
+   "picture": "supervillain",
+   "shows": "people-body: person-fantasy",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 321,
+   "id": "openmoji|ja|j:1155950|5|1F3F0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1155950",
+   "word": "囲い",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) enclosure; fence; wall; pen",
+    "2) storage (of fruit, vegetables, etc.)",
+    "3) partitioned area of a room for conducting tea ceremonies",
+    "4) mistress",
+    "5) castle; strong defensive position"
+   ],
+   "concept": "1F3F0",
+   "picture": "castle",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 322,
+   "id": "openmoji|ja|j:1158600|1|E313",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1158600",
+   "word": "胃袋",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) stomach",
+    "2) dietary needs"
+   ],
+   "concept": "E313",
+   "picture": "stomach",
+   "shows": "extras-openmoji: healthcare",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 323,
+   "id": "openmoji|ja|j:1164720|1|1F466",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1164720",
+   "word": "一男",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) boy; eldest son"
+   ],
+   "concept": "1F466",
+   "picture": "boy",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 324,
+   "id": "openmoji|ja|j:1166490|1|2139",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1166490",
+   "word": "一報",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) information; (brief) notice; letting someone know; dropping a line",
+    "2) first report; initial report"
+   ],
+   "concept": "2139",
+   "picture": "information",
+   "shows": "symbols: alphanum",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 325,
+   "id": "openmoji|ja|j:1167020|1|1F46A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1167020",
+   "word": "一門",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) family; clan; kin",
+    "2) sect; school; adherents; followers",
+    "3) group of related sumo stables"
+   ],
+   "concept": "1F46A",
+   "picture": "family",
+   "shows": "people-body: person-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 326,
+   "id": "openmoji|ja|j:1167350|3|1F315",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1167350",
+   "word": "一輪",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) single flower",
+    "2) one wheel",
+    "3) full moon"
+   ],
+   "concept": "1F315",
+   "picture": "full moon",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 327,
+   "id": "openmoji|ja|j:1170000|0|1F6B0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1170000",
+   "word": "飲料水",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) drinking water"
+   ],
+   "concept": "1F6B0",
+   "picture": "potable water",
+   "shows": "symbols: transport-sign",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 328,
+   "id": "openmoji|ja|j:1171400|1|1F9D1-200D-1F680",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1171400",
+   "word": "宇宙飛行士",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) astronaut"
+   ],
+   "concept": "1F9D1-200D-1F680",
+   "picture": "astronaut",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 329,
+   "id": "openmoji|ja|j:1171570|1|1F991",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1171570",
+   "word": "烏賊",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cuttlefish; squid"
+   ],
+   "concept": "1F991",
+   "picture": "squid",
+   "shows": "animals-nature: animal-marine",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 330,
+   "id": "openmoji|ja|j:1171810|1|1FAB6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1171810",
+   "word": "羽毛",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) feather; plume; plumage; down"
+   ],
+   "concept": "1FAB6",
+   "picture": "feather",
+   "shows": "animals-nature: animal-bird",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 331,
+   "id": "openmoji|ja|j:1171910|0|1F327",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1171910",
+   "word": "雨雲",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) rain cloud"
+   ],
+   "concept": "1F327",
+   "picture": "cloud with rain",
+   "shows": "travel-places: sky-weather",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 332,
+   "id": "openmoji|ja|j:1172250|1|1F402",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1172250",
+   "word": "丑",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the Ox (second sign of the Chinese zodiac)",
+    "2) hour of the Ox (around 2am, 1-3am, or 2-4am)",
+    "3) north-northeast",
+    "4) twelfth month of the lunar calendar"
+   ],
+   "concept": "1F402",
+   "picture": "ox",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 333,
+   "id": "openmoji|ja|j:1172570|1|1F348",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1172570",
+   "word": "瓜",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) melon; gourd"
+   ],
+   "concept": "1F348",
+   "picture": "melon",
+   "shows": "food-drink: food-fruit",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 334,
+   "id": "openmoji|ja|j:1172840|2|1F9C9",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1172840",
+   "word": "運転士",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (professional) driver (of a taxi, train, etc.); motorman",
+    "2) mate (on a ship); officer"
+   ],
+   "concept": "1F9C9",
+   "picture": "mate",
+   "shows": "food-drink: drink",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 335,
+   "id": "openmoji|ja|j:1173790|1|1F4FD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1173790",
+   "word": "映写機",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) projector (film, slide, etc.)"
+   ],
+   "concept": "1F4FD",
+   "picture": "film projector",
+   "shows": "objects: light-video",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 336,
+   "id": "openmoji|ja|j:1174810|1|1F482",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1174810",
+   "word": "衛兵",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) guard; sentinel; garrison"
+   ],
+   "concept": "1F482",
+   "picture": "guard",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 337,
+   "id": "openmoji|ja|j:1176120|2|1F6F8",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1176120",
+   "word": "円盤",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) disk; discus; platter",
+    "2) flying saucer",
+    "3) disc media (CD, DVD, etc.)"
+   ],
+   "concept": "1F6F8",
+   "picture": "flying saucer",
+   "shows": "travel-places: transport-air",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 338,
+   "id": "openmoji|ja|j:1178870|1|1F9C2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1178870",
+   "word": "塩分",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) salt; salt content; amount of salt; salinity"
+   ],
+   "concept": "1F9C2",
+   "picture": "salt",
+   "shows": "food-drink: food-prepared",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 339,
+   "id": "openmoji|ja|j:1180130|3|E08F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1180130",
+   "word": "押し",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) push; pushing",
+    "2) weight; pressure",
+    "3) authority; forcefulness; boldness; audacity",
+    "4) to forcibly ...; to strongly ...",
+    "5) push; pushing; extending your stones forward by pushing against opponent's stones"
+   ],
+   "concept": "E08F",
+   "picture": "authority",
+   "shows": "extras-openmoji: emergency",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 340,
+   "id": "openmoji|ja|j:1181450|1|1F451",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1181450",
+   "word": "王冠",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) crown; diadem",
+    "2) bottle cap"
+   ],
+   "concept": "1F451",
+   "picture": "crown",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 341,
+   "id": "openmoji|ja|j:1182720|5|1F3E0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1182720",
+   "word": "屋台",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) cart (esp. a food cart); stall; stand",
+    "2) festival float; portable shrine dedicated to a god and shaped like a house; dancing platform",
+    "3) stage prop fashioned after a large building",
+    "4) framework (of a building); foundation",
+    "5) house (esp. a small and miserable one)"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 342,
+   "id": "openmoji|ja|j:1182830|1|1FAA3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1182830",
+   "word": "桶",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bucket; pail; tub"
+   ],
+   "concept": "1FAA3",
+   "picture": "bucket",
+   "shows": "objects: household",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 343,
+   "id": "openmoji|ja|j:1182920|1|1F9AA",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1182920",
+   "word": "牡蠣",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) oyster; oyster shell"
+   ],
+   "concept": "1F9AA",
+   "picture": "oyster",
+   "shows": "animals-nature: animal-marine",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 344,
+   "id": "openmoji|ja|j:1183160|1|1F9D1-200D-1F3EB",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1183160",
+   "word": "恩師",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) teacher (to whom one owes a debt of gratitude); mentor; one's former teacher"
+   ],
+   "concept": "1F9D1-200D-1F3EB",
+   "picture": "teacher",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 345,
+   "id": "openmoji|ja|j:1183520|1|1F321",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1183520",
+   "word": "温度計",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) thermometer"
+   ],
+   "concept": "1F321",
+   "picture": "thermometer",
+   "shows": "travel-places: sky-weather",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 346,
+   "id": "openmoji|ja|j:1184040|1|1F3B5",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1184040",
+   "word": "音符",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) musical note; note symbol",
+    "2) phonetic symbol (incl. the kanji and kana-doubling symbols, vowel-lengthening symbol, etc.)",
+    "3) part of a kanji for which the role is primarily to represent the pronunciation (as opposed to the meaning)"
+   ],
+   "concept": "1F3B5",
+   "picture": "musical note",
+   "shows": "objects: music",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 347,
+   "id": "openmoji|ja|j:1191720|2|1F492",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1191720",
+   "word": "嫁入り",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) marriage (of a woman); marrying into a husband's family; becoming a bride",
+    "2) wedding; wedding ceremony"
+   ],
+   "concept": "1F492",
+   "picture": "wedding",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 348,
+   "id": "openmoji|ja|j:1191740|2|1F3E0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1191740",
+   "word": "家",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) one's house; one's home; one's family; one's household",
+    "2) house"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 349,
+   "id": "openmoji|ja|j:1193150|1|1F6A7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1193150",
+   "word": "架設",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) construction; building"
+   ],
+   "concept": "1F6A7",
+   "picture": "construction",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 350,
+   "id": "openmoji|ja|j:1193540|3|1F952",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1193540",
+   "word": "河童",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) kappa; mythical water-dwelling creature",
+    "2) excellent swimmer",
+    "3) cucumber",
+    "4) cucumber sushi wrapped in nori"
+   ],
+   "concept": "1F952",
+   "picture": "cucumber",
+   "shows": "food-drink: food-vegetable",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 351,
+   "id": "openmoji|ja|j:1193790|1|1F525",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1193790",
+   "word": "火気",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fire; trace of fire; heat of fire",
+    "2) force of a fire",
+    "3) cause of a fire (lighter, match, spark, etc.)"
+   ],
+   "concept": "1F525",
+   "picture": "fire",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  }
+ ]
+}

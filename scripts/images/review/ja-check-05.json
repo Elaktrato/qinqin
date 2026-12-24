@@ -1,0 +1,9150 @@
+{
+ "version": 1,
+ "rule": "images/review",
+ "note": "Automatic word -> picture mappings no earlier batch reviewed (all words, levels first) (#274): word, reading, the sense the picture is for (0: the whole entry) and the senses, the picture (pack, concept, English name, what it shows), its score and how the matcher found it, and why it is doubtful. a and b: two teacher agents, c: the adjudicator where they disagree (scripts/images/review/reviewers.json); decision: what was applied. scripts/picture-review.mjs.",
+ "language": "ja",
+ "batch": 5,
+ "items": [
+  {
+   "i": 1,
+   "id": "mulberry|ja|j:1073430|3|apron",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1073430",
+   "word": "スポット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) spot; dot; mark",
+    "2) place; location; site",
+    "3) (airport) apron",
+    "4) spot advertisement; spot advertising",
+    "5) spot news",
+    "6) spotlight"
+   ],
+   "concept": "apron",
+   "picture": "apron",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 2,
+   "id": "mulberry|ja|j:1073660|1|smooth",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1073660",
+   "word": "スムーズ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) smooth (i.e. without problems)"
+   ],
+   "concept": "smooth",
+   "picture": "smooth",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 3,
+   "id": "mulberry|ja|j:1073720|1|slice",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1073720",
+   "word": "スライス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) slice",
+    "2) slice",
+    "3) slice (in tennis, table tennis, etc.); backspin shot"
+   ],
+   "concept": "slice",
+   "picture": "slice",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 4,
+   "id": "mulberry|ja|j:1073720|2|slice",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1073720",
+   "word": "スライス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) slice",
+    "2) slice",
+    "3) slice (in tennis, table tennis, etc.); backspin shot"
+   ],
+   "concept": "slice",
+   "picture": "slice",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 5,
+   "id": "mulberry|ja|j:1073720|3|slice",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1073720",
+   "word": "スライス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) slice",
+    "2) slice",
+    "3) slice (in tennis, table tennis, etc.); backspin shot"
+   ],
+   "concept": "slice",
+   "picture": "slice",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 6,
+   "id": "mulberry|ja|j:1073730|3|slide",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1073730",
+   "word": "スライダー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) slider",
+    "2) slider (e.g. volume control)",
+    "3) slide (e.g. water slide, playground slide)",
+    "4) slider (of a zipper)",
+    "5) slider (sandwich)"
+   ],
+   "concept": "slide",
+   "picture": "slide",
+   "shows": "Leisure Playground",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 7,
+   "id": "mulberry|ja|j:1074280|2|in",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1074280",
+   "word": "セーフ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) safe",
+    "2) in (of a ball, in tennis, etc.)",
+    "3) all right; OK; acceptable; fine"
+   ],
+   "concept": "in",
+   "picture": "in",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 8,
+   "id": "mulberry|ja|j:1074300|2|save",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1074300",
+   "word": "セーブ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) saving (e.g. energy); cutting down on (e.g. alcohol); going easy on; checking (e.g. impulses)",
+    "2) save",
+    "3) save"
+   ],
+   "concept": "save",
+   "picture": "save",
+   "shows": "Computer Icon",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 9,
+   "id": "mulberry|ja|j:1074300|3|save",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1074300",
+   "word": "セーブ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) saving (e.g. energy); cutting down on (e.g. alcohol); going easy on; checking (e.g. impulses)",
+    "2) save",
+    "3) save"
+   ],
+   "concept": "save",
+   "picture": "save",
+   "shows": "Computer Icon",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 10,
+   "id": "mulberry|ja|j:1074430|1|second",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1074430",
+   "word": "セカンド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) second",
+    "2) second base; second baseman",
+    "3) second (gear)",
+    "4) second (time unit)",
+    "5) second (in boxing, etc.); assistant"
+   ],
+   "concept": "second",
+   "picture": "second",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 11,
+   "id": "mulberry|ja|j:1074430|3|second",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1074430",
+   "word": "セカンド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) second",
+    "2) second base; second baseman",
+    "3) second (gear)",
+    "4) second (time unit)",
+    "5) second (in boxing, etc.); assistant"
+   ],
+   "concept": "second",
+   "picture": "second",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 12,
+   "id": "mulberry|ja|j:1074430|4|second",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1074430",
+   "word": "セカンド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) second",
+    "2) second base; second baseman",
+    "3) second (gear)",
+    "4) second (time unit)",
+    "5) second (in boxing, etc.); assistant"
+   ],
+   "concept": "second",
+   "picture": "second",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 13,
+   "id": "mulberry|ja|j:1074430|5|second",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1074430",
+   "word": "セカンド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) second",
+    "2) second base; second baseman",
+    "3) second (gear)",
+    "4) second (time unit)",
+    "5) second (in boxing, etc.); assistant"
+   ],
+   "concept": "second",
+   "picture": "second",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 14,
+   "id": "mulberry|ja|j:1074630|1|seven",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1074630",
+   "word": "セブン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seven"
+   ],
+   "concept": "seven",
+   "picture": "seven",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 15,
+   "id": "mulberry|ja|j:1074960|1|celery",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1074960",
+   "word": "セロリ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) celery"
+   ],
+   "concept": "celery",
+   "picture": "celery",
+   "shows": "Food Vegetables and salads",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 16,
+   "id": "mulberry|ja|j:1075830|1|tie",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1075830",
+   "word": "タイ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tie; necktie",
+    "2) tie; draw; tied score",
+    "3) tie"
+   ],
+   "concept": "tie",
+   "picture": "tie",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 17,
+   "id": "mulberry|ja|j:1075830|2|tie",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1075830",
+   "word": "タイ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) tie; necktie",
+    "2) tie; draw; tied score",
+    "3) tie"
+   ],
+   "concept": "tie",
+   "picture": "tie",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 18,
+   "id": "mulberry|ja|j:1075830|3|tie",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1075830",
+   "word": "タイ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) tie; necktie",
+    "2) tie; draw; tied score",
+    "3) tie"
+   ],
+   "concept": "tie",
+   "picture": "tie",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 19,
+   "id": "mulberry|ja|j:1075870|1|tights",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1075870",
+   "word": "タイツ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tights; pantyhose"
+   ],
+   "concept": "tights",
+   "picture": "tights",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 20,
+   "id": "mulberry|ja|j:1077010|1|download",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1077010",
+   "word": "ダウンロード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) download"
+   ],
+   "concept": "download",
+   "picture": "download",
+   "shows": "Computer Icon",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 21,
+   "id": "mulberry|ja|j:1077610|1|cherry",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1077610",
+   "word": "チェリー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cherry"
+   ],
+   "concept": "cherry",
+   "picture": "cherry",
+   "shows": "Food Fruit",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 22,
+   "id": "mulberry|ja|j:1077780|1|charge",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1077780",
+   "word": "チャージ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) charge (electrical); recharging",
+    "2) charge (fee)",
+    "3) topping up (a contactless smart card); recharging",
+    "4) refuelling",
+    "5) charge; rush; attack",
+    "6) charge down (rugby)"
+   ],
+   "concept": "charge",
+   "picture": "charge",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 23,
+   "id": "mulberry|ja|j:1077780|2|charge",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1077780",
+   "word": "チャージ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) charge (electrical); recharging",
+    "2) charge (fee)",
+    "3) topping up (a contactless smart card); recharging",
+    "4) refuelling",
+    "5) charge; rush; attack",
+    "6) charge down (rugby)"
+   ],
+   "concept": "charge",
+   "picture": "charge",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 24,
+   "id": "mulberry|ja|j:1077780|5|charge",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1077780",
+   "word": "チャージ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) charge (electrical); recharging",
+    "2) charge (fee)",
+    "3) topping up (a contactless smart card); recharging",
+    "4) refuelling",
+    "5) charge; rush; attack",
+    "6) charge down (rugby)"
+   ],
+   "concept": "charge",
+   "picture": "charge",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 25,
+   "id": "mulberry|ja|j:1078470|1|tuna",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1078470",
+   "word": "ツナ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tuna (esp. canned)"
+   ],
+   "concept": "tuna",
+   "picture": "tuna",
+   "shows": "Food Fish and seafood",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 26,
+   "id": "mulberry|ja|j:1078860|1|theme_park",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1078860",
+   "word": "テーマパーク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) theme park"
+   ],
+   "concept": "theme_park",
+   "picture": "theme_park",
+   "shows": "Holiday and travel",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 27,
+   "id": "mulberry|ja|j:1079010|1|tea",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1079010",
+   "word": "ティー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tea"
+   ],
+   "concept": "tea",
+   "picture": "tea",
+   "shows": "Drink Type",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 28,
+   "id": "mulberry|ja|j:1079340|1|technology",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1079340",
+   "word": "テク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) technology",
+    "2) technique",
+    "3) technical"
+   ],
+   "concept": "technology",
+   "picture": "technology",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 29,
+   "id": "mulberry|ja|j:1079670|1|technology",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1079670",
+   "word": "テクノロジー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) technology"
+   ],
+   "concept": "technology",
+   "picture": "technology",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 30,
+   "id": "mulberry|ja|j:1081580|1|deep",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1081580",
+   "word": "ディープ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) deep"
+   ],
+   "concept": "deep",
+   "picture": "deep",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 31,
+   "id": "mulberry|ja|j:1081620|1|dictionary",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1081620",
+   "word": "ディクショナリ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dictionary"
+   ],
+   "concept": "dictionary",
+   "picture": "dictionary",
+   "shows": "Work and School Stationery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 32,
+   "id": "mulberry|ja|j:1082120|1|dinner",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1082120",
+   "word": "ディナー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dinner"
+   ],
+   "concept": "dinner",
+   "picture": "dinner",
+   "shows": "Food Feeding and eating",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 33,
+   "id": "mulberry|ja|j:1083120|1|desk",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1083120",
+   "word": "デスク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) desk",
+    "2) copy editor"
+   ],
+   "concept": "desk",
+   "picture": "desk",
+   "shows": "Building Furniture",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 34,
+   "id": "mulberry|ja|j:1083300|1|dead",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1083300",
+   "word": "デッド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dead (money, stock, etc.)",
+    "2) dead (ball)",
+    "3) dead (sound, room); with little reverberation"
+   ],
+   "concept": "dead",
+   "picture": "dead",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 35,
+   "id": "mulberry|ja|j:1083300|2|dead",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1083300",
+   "word": "デッド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) dead (money, stock, etc.)",
+    "2) dead (ball)",
+    "3) dead (sound, room); with little reverberation"
+   ],
+   "concept": "dead",
+   "picture": "dead",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 36,
+   "id": "mulberry|ja|j:1083300|3|dead",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1083300",
+   "word": "デッド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) dead (money, stock, etc.)",
+    "2) dead (ball)",
+    "3) dead (sound, room); with little reverberation"
+   ],
+   "concept": "dead",
+   "picture": "dead",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 37,
+   "id": "mulberry|ja|j:1083820|1|fat",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1083820",
+   "word": "デブ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fat; chubby",
+    "2) fatso; fatty; fat person"
+   ],
+   "concept": "fat",
+   "picture": "fat",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 38,
+   "id": "mulberry|ja|j:1084530|1|toaster",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1084530",
+   "word": "トースター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) toaster"
+   ],
+   "concept": "toaster",
+   "picture": "toaster",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 39,
+   "id": "mulberry|ja|j:1084540|1|toast",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1084540",
+   "word": "トースト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) toast"
+   ],
+   "concept": "toast",
+   "picture": "toast",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 40,
+   "id": "mulberry|ja|j:1084620|1|torch",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1084620",
+   "word": "トーチ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) torch",
+    "2) (electric) torch; flashlight"
+   ],
+   "concept": "torch",
+   "picture": "torch",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 41,
+   "id": "mulberry|ja|j:1084620|2|torch",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1084620",
+   "word": "トーチ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) torch",
+    "2) (electric) torch; flashlight"
+   ],
+   "concept": "torch",
+   "picture": "torch",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 42,
+   "id": "mulberry|ja|j:1085830|1|trap",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1085830",
+   "word": "トラップ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trap"
+   ],
+   "concept": "trap",
+   "picture": "trap",
+   "shows": "Animal Activity Misc",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 43,
+   "id": "mulberry|ja|j:1086000|1|travel",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1086000",
+   "word": "トラベル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) travel"
+   ],
+   "concept": "travel",
+   "picture": "travel",
+   "shows": "Holiday and travel",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 44,
+   "id": "mulberry|ja|j:1086080|1|suitcase_1",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1086080",
+   "word": "トランク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) suitcase; trunk",
+    "2) trunk (of a car); boot",
+    "3) (trunk) line"
+   ],
+   "concept": "suitcase_1",
+   "picture": "suitcase",
+   "shows": "Holiday and travel",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 45,
+   "id": "mulberry|ja|j:1086950|1|tray",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1086950",
+   "word": "トレー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tray"
+   ],
+   "concept": "tray",
+   "picture": "tray",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 46,
+   "id": "mulberry|ja|j:1087090|2|sweatshirt",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1087090",
+   "word": "トレーナー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) trainer (person who trains people or animals)",
+    "2) sweatshirt"
+   ],
+   "concept": "sweatshirt",
+   "picture": "sweatshirt",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 47,
+   "id": "mulberry|ja|j:1088140|1|doctor_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1088140",
+   "word": "ドクター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) doctor"
+   ],
+   "concept": "doctor_1a",
+   "picture": "doctor",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 48,
+   "id": "mulberry|ja|j:1089080|1|drink",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1089080",
+   "word": "ドリンク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) drink"
+   ],
+   "concept": "drink",
+   "picture": "drink",
+   "shows": "Drink Type",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 49,
+   "id": "mulberry|ja|j:1089090|2|money",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1089090",
+   "word": "弗",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) dollar",
+    "2) money; cash"
+   ],
+   "concept": "money",
+   "picture": "money",
+   "shows": "Money",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 50,
+   "id": "mulberry|ja|j:1089620|1|nurse_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1089620",
+   "word": "ナース",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nurse"
+   ],
+   "concept": "nurse_1a",
+   "picture": "nurse",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 51,
+   "id": "mulberry|ja|j:1089940|1|nine",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1089940",
+   "word": "ナイン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nine",
+    "2) team; players on a team"
+   ],
+   "concept": "nine",
+   "picture": "nine",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 52,
+   "id": "mulberry|ja|j:1090940|1|knee",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1090940",
+   "word": "ニー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) knee"
+   ],
+   "concept": "knee",
+   "picture": "knee",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 53,
+   "id": "mulberry|ja|j:1091150|1|varnish",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1091150",
+   "word": "ニス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) varnish"
+   ],
+   "concept": "varnish",
+   "picture": "varnish",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 54,
+   "id": "mulberry|ja|j:1091160|1|knickers",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1091160",
+   "word": "ニッカーズ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) knickers"
+   ],
+   "concept": "knickers",
+   "picture": "knickers",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 55,
+   "id": "mulberry|ja|j:1092920|1|nest",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1092920",
+   "word": "ネスト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nest; hive; rookery",
+    "2) hideout; refuge; retreat",
+    "3) nesting (software, data structures)"
+   ],
+   "concept": "nest",
+   "picture": "nest",
+   "shows": "Animal Habitat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 56,
+   "id": "mulberry|ja|j:1092970|1|neck",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1092970",
+   "word": "ネック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) neck",
+    "2) bottleneck; obstruction",
+    "3) neckline"
+   ],
+   "concept": "neck",
+   "picture": "neck",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 57,
+   "id": "mulberry|ja|j:1094480|1|hard",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1094480",
+   "word": "ハード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hard; tough",
+    "2) hardware",
+    "3) hard disk (drive)"
+   ],
+   "concept": "hard",
+   "picture": "hard",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 58,
+   "id": "mulberry|ja|j:1095650|1|how",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1095650",
+   "word": "ハウ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) how"
+   ],
+   "concept": "how",
+   "picture": "how",
+   "shows": "Question",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 59,
+   "id": "mulberry|ja|j:1096180|1|ham",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1096180",
+   "word": "ハム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ham (cured pig meat)",
+    "2) ham (amateur radio enthusiast)"
+   ],
+   "concept": "ham",
+   "picture": "ham",
+   "shows": "Food Meat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 60,
+   "id": "mulberry|ja|j:1096180|2|ham",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1096180",
+   "word": "ハム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) ham (cured pig meat)",
+    "2) ham (amateur radio enthusiast)"
+   ],
+   "concept": "ham",
+   "picture": "ham",
+   "shows": "Food Meat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 61,
+   "id": "mulberry|ja|j:1096350|1|hello",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1096350",
+   "word": "ハロー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hello"
+   ],
+   "concept": "hello",
+   "picture": "hello",
+   "shows": "Communication Conversation",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 62,
+   "id": "mulberry|ja|j:1096530|1|hungry",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1096530",
+   "word": "ハングリー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hungry (e.g. for success)"
+   ],
+   "concept": "hungry",
+   "picture": "hungry",
+   "shows": "Food Feeding and eating",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 63,
+   "id": "mulberry|ja|j:1098820|1|back",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1098820",
+   "word": "バックス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) back (player); the backs"
+   ],
+   "concept": "back",
+   "picture": "back",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 64,
+   "id": "mulberry|ja|j:1098960|1|backstop",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1098960",
+   "word": "バックネット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) backstop; back screen"
+   ],
+   "concept": "backstop",
+   "picture": "backstop",
+   "shows": "Sport Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 65,
+   "id": "mulberry|ja|j:1100750|1|part",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1100750",
+   "word": "パーツ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) part; component"
+   ],
+   "concept": "part",
+   "picture": "part",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 66,
+   "id": "mulberry|ja|j:1100910|1|purple",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1100910",
+   "word": "パープル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) purple"
+   ],
+   "concept": "purple",
+   "picture": "purple",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 67,
+   "id": "mulberry|ja|j:1101000|2|cafe",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1101000",
+   "word": "パーラー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) parlor; parlour; lounge; sitting room",
+    "2) cafe; snack shop"
+   ],
+   "concept": "cafe",
+   "picture": "cafe",
+   "shows": "Food Feeding and eating",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 68,
+   "id": "mulberry|ja|j:1101320|1|pineapple_juice",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1101320",
+   "word": "パインジュース",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pineapple juice"
+   ],
+   "concept": "pineapple_juice",
+   "picture": "pineapple_juice",
+   "shows": "Drink Type",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 69,
+   "id": "mulberry|ja|j:1101460|1|pasta",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1101460",
+   "word": "パスタ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pasta"
+   ],
+   "concept": "pasta",
+   "picture": "pasta",
+   "shows": "Food Pastas and rice",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 70,
+   "id": "mulberry|ja|j:1102920|1|parade_1",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1102920",
+   "word": "パレード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) parade"
+   ],
+   "concept": "parade_1",
+   "picture": "parade",
+   "shows": "Celebration Event",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 71,
+   "id": "mulberry|ja|j:1103600|1|heel",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1103600",
+   "word": "ヒール",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heel (of a shoe)",
+    "2) heel; bad guy; player of villain roles"
+   ],
+   "concept": "heel",
+   "picture": "heel",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 72,
+   "id": "mulberry|ja|j:1103600|2|heel",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1103600",
+   "word": "ヒール",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) heel (of a shoe)",
+    "2) heel; bad guy; player of villain roles"
+   ],
+   "concept": "heel",
+   "picture": "heel",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 73,
+   "id": "mulberry|ja|j:1103890|1|hips",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1103890",
+   "word": "ヒップ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hips; buttocks; backside",
+    "2) hip; trendy; cool; with it"
+   ],
+   "concept": "hips",
+   "picture": "hips",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 74,
+   "id": "mulberry|ja|j:1103890|2|hip",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1103890",
+   "word": "ヒップ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) hips; buttocks; backside",
+    "2) hip; trendy; cool; with it"
+   ],
+   "concept": "hip",
+   "picture": "hip",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 75,
+   "id": "mulberry|ja|j:1104320|1|beaker_1",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1104320",
+   "word": "ビーカ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) beaker"
+   ],
+   "concept": "beaker_1",
+   "picture": "beaker",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 76,
+   "id": "mulberry|ja|j:1104360|1|beads",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1104360",
+   "word": "ビーズ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) beads"
+   ],
+   "concept": "beads",
+   "picture": "beads",
+   "shows": "Leisure Toys",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 77,
+   "id": "mulberry|ja|j:1104370|1|beach",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1104370",
+   "word": "ビーチ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) beach"
+   ],
+   "concept": "beach",
+   "picture": "beach",
+   "shows": "Holiday and travel",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 78,
+   "id": "mulberry|ja|j:1104480|1|beef",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1104480",
+   "word": "ビーフ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) beef"
+   ],
+   "concept": "beef",
+   "picture": "beef",
+   "shows": "Food Meat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 79,
+   "id": "mulberry|ja|j:1104750|1|visitor_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1104750",
+   "word": "ビジター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) visitor",
+    "2) visiting team"
+   ],
+   "concept": "visitor_1a",
+   "picture": "visitor",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 80,
+   "id": "mulberry|ja|j:1105080|1|screw",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1105080",
+   "word": "ビス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) screw"
+   ],
+   "concept": "screw",
+   "picture": "screw",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 81,
+   "id": "mulberry|ja|j:1106130|1|bingo",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1106130",
+   "word": "ビンゴ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bingo"
+   ],
+   "concept": "bingo",
+   "picture": "bingo",
+   "shows": "Leisure Games",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 82,
+   "id": "mulberry|ja|j:1106360|1|earrings",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1106360",
+   "word": "ピアス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) earrings (for pierced ears)",
+    "2) ear piercing; body piercing"
+   ],
+   "concept": "earrings",
+   "picture": "earrings",
+   "shows": "Clothes Jewellery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 83,
+   "id": "mulberry|ja|j:1107460|1|first",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1107460",
+   "word": "ファースト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) first",
+    "2) first base; first baseman"
+   ],
+   "concept": "first",
+   "picture": "first",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 84,
+   "id": "mulberry|ja|j:1107460|2|first_base",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1107460",
+   "word": "ファースト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) first",
+    "2) first base; first baseman"
+   ],
+   "concept": "first_base",
+   "picture": "first_base",
+   "shows": "Sport Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 85,
+   "id": "mulberry|ja|j:1108120|1|fuzzy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1108120",
+   "word": "ファジー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fuzzy"
+   ],
+   "concept": "fuzzy",
+   "picture": "fuzzy",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 86,
+   "id": "mulberry|ja|j:1108530|2|stuffing",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1108530",
+   "word": "ファルス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (theatrical) farce",
+    "2) stuffing; stuffed food"
+   ],
+   "concept": "stuffing",
+   "picture": "stuffing",
+   "shows": "Food Breads and baking",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 87,
+   "id": "mulberry|ja|j:1108820|1|feet",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1108820",
+   "word": "呎",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) feet; foot"
+   ],
+   "concept": "feet",
+   "picture": "feet",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 88,
+   "id": "mulberry|ja|j:1108900|1|field",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1108900",
+   "word": "フィールド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) field",
+    "2) field; meadow",
+    "3) field (of interest, study, etc.)",
+    "4) field",
+    "5) field (in a form, web page, etc.); blank"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 89,
+   "id": "mulberry|ja|j:1108900|2|field",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1108900",
+   "word": "フィールド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) field",
+    "2) field; meadow",
+    "3) field (of interest, study, etc.)",
+    "4) field",
+    "5) field (in a form, web page, etc.); blank"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 90,
+   "id": "mulberry|ja|j:1108900|3|field",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1108900",
+   "word": "フィールド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) field",
+    "2) field; meadow",
+    "3) field (of interest, study, etc.)",
+    "4) field",
+    "5) field (in a form, web page, etc.); blank"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 91,
+   "id": "mulberry|ja|j:1108900|4|field",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1108900",
+   "word": "フィールド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) field",
+    "2) field; meadow",
+    "3) field (of interest, study, etc.)",
+    "4) field",
+    "5) field (in a form, web page, etc.); blank"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 92,
+   "id": "mulberry|ja|j:1108900|5|field",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1108900",
+   "word": "フィールド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) field",
+    "2) field; meadow",
+    "3) field (of interest, study, etc.)",
+    "4) field",
+    "5) field (in a form, web page, etc.); blank"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 93,
+   "id": "mulberry|ja|j:1109210|1|finish",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1109210",
+   "word": "フィニッシュ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) finish; end; conclusion",
+    "2) landing (in gymnastics)"
+   ],
+   "concept": "finish",
+   "picture": "finish",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 94,
+   "id": "mulberry|ja|j:1109420|1|fin",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1109420",
+   "word": "フィン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (diving) fin; swim fin; flipper",
+    "2) fin (on a surfboard, aircraft, etc.)"
+   ],
+   "concept": "fin",
+   "picture": "fin",
+   "shows": "Animal Features",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 95,
+   "id": "mulberry|ja|j:1109420|2|fin",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1109420",
+   "word": "フィン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (diving) fin; swim fin; flipper",
+    "2) fin (on a surfboard, aircraft, etc.)"
+   ],
+   "concept": "fin",
+   "picture": "fin",
+   "shows": "Animal Features",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 96,
+   "id": "mulberry|ja|j:1110040|1|ferret",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1110040",
+   "word": "フェレット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ferret (Mustela furo)"
+   ],
+   "concept": "ferret",
+   "picture": "ferret",
+   "shows": "Animal Mammal",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 97,
+   "id": "mulberry|ja|j:1110420|1|four",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1110420",
+   "word": "フォア",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) four"
+   ],
+   "concept": "four",
+   "picture": "four",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 98,
+   "id": "mulberry|ja|j:1110850|1|forward",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1110850",
+   "word": "フォワード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) forward (position); attacker",
+    "2) forwarding (an email)",
+    "3) forward (contract)"
+   ],
+   "concept": "forward",
+   "picture": "forward",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 99,
+   "id": "mulberry|ja|j:1110850|3|forward",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1110850",
+   "word": "フォワード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) forward (position); attacker",
+    "2) forwarding (an email)",
+    "3) forward (contract)"
+   ],
+   "concept": "forward",
+   "picture": "forward",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 100,
+   "id": "mulberry|ja|j:1110970|1|football",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1110970",
+   "word": "フットボール",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) football (soccer, rugby, American football, etc.; esp. soccer)"
+   ],
+   "concept": "football",
+   "picture": "football",
+   "shows": "Sport Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 101,
+   "id": "mulberry|ja|j:1111030|1|future",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1111030",
+   "word": "フューチャー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) future"
+   ],
+   "concept": "future",
+   "picture": "future",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 102,
+   "id": "mulberry|ja|j:1112030|1|full",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1112030",
+   "word": "フル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) full"
+   ],
+   "concept": "full",
+   "picture": "full",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 103,
+   "id": "mulberry|ja|j:1112040|1|fruit",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1112040",
+   "word": "フルーツ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fruit"
+   ],
+   "concept": "fruit",
+   "picture": "fruit",
+   "shows": "Food Fruit",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 104,
+   "id": "mulberry|ja|j:1112690|1|float",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1112690",
+   "word": "フロート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) float; pontoon",
+    "2) float (beverage with ice cream floating in it)",
+    "3) float"
+   ],
+   "concept": "float",
+   "picture": "float",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 105,
+   "id": "mulberry|ja|j:1112690|2|float",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1112690",
+   "word": "フロート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) float; pontoon",
+    "2) float (beverage with ice cream floating in it)",
+    "3) float"
+   ],
+   "concept": "float",
+   "picture": "float",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 106,
+   "id": "mulberry|ja|j:1112690|3|float",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1112690",
+   "word": "フロート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) float; pontoon",
+    "2) float (beverage with ice cream floating in it)",
+    "3) float"
+   ],
+   "concept": "float",
+   "picture": "float",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 107,
+   "id": "mulberry|ja|j:1112730|1|floor",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1112730",
+   "word": "フロア",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) floor",
+    "2) dance floor",
+    "3) sales floor",
+    "4) floor (of a building); storey; story"
+   ],
+   "concept": "floor",
+   "picture": "floor",
+   "shows": "Building Structure",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 108,
+   "id": "mulberry|ja|j:1112730|4|floor",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1112730",
+   "word": "フロア",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) floor",
+    "2) dance floor",
+    "3) sales floor",
+    "4) floor (of a building); storey; story"
+   ],
+   "concept": "floor",
+   "picture": "floor",
+   "shows": "Building Structure",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 109,
+   "id": "mulberry|ja|j:1113570|2|blind",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1113570",
+   "word": "ブラインド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) window blind; blinds",
+    "2) blind"
+   ],
+   "concept": "blind",
+   "picture": "blind",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 110,
+   "id": "mulberry|ja|j:1113720|1|bra",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1113720",
+   "word": "ブラジャー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bra; brassiere"
+   ],
+   "concept": "bra",
+   "picture": "bra",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 111,
+   "id": "mulberry|ja|j:1113780|1|black",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1113780",
+   "word": "ブラック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) black",
+    "2) black (coffee)",
+    "3) exploitative (company); overly harsh; abusive; oppressive",
+    "4) boldface; blackface; heavy-faced type"
+   ],
+   "concept": "black",
+   "picture": "black",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 112,
+   "id": "mulberry|ja|j:1113780|2|black",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1113780",
+   "word": "ブラック",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) black",
+    "2) black (coffee)",
+    "3) exploitative (company); overly harsh; abusive; oppressive",
+    "4) boldface; blackface; heavy-faced type"
+   ],
+   "concept": "black",
+   "picture": "black",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 113,
+   "id": "mulberry|ja|j:1114070|1|branch",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1114070",
+   "word": "ブランチ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) branch"
+   ],
+   "concept": "branch",
+   "picture": "branch",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 114,
+   "id": "mulberry|ja|j:1114710|2|brain",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1114710",
+   "word": "ブレーン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) brains (of an operation); advisor; brain trust",
+    "2) brain (organ)"
+   ],
+   "concept": "brain",
+   "picture": "brain",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 115,
+   "id": "mulberry|ja|j:1114740|1|break_2",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1114740",
+   "word": "ブレイク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) break (rest)",
+    "2) break (tennis, boxing, snooker, etc.)",
+    "3) becoming popular; becoming a hit"
+   ],
+   "concept": "break_2",
+   "picture": "break",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 116,
+   "id": "mulberry|ja|j:1114740|2|break_2",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1114740",
+   "word": "ブレイク",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) break (rest)",
+    "2) break (tennis, boxing, snooker, etc.)",
+    "3) becoming popular; becoming a hit"
+   ],
+   "concept": "break_2",
+   "picture": "break",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 117,
+   "id": "mulberry|ja|j:1114800|1|bracelet_1",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1114800",
+   "word": "ブレスレット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bracelet"
+   ],
+   "concept": "bracelet_1",
+   "picture": "bracelet",
+   "shows": "Clothes Jewellery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 118,
+   "id": "mulberry|ja|j:1115580|1|plug_2",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1115580",
+   "word": "プラグ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) plug; connector",
+    "2) spark plug"
+   ],
+   "concept": "plug_2",
+   "picture": "plug",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 119,
+   "id": "mulberry|ja|j:1115950|1|plant",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1115950",
+   "word": "プラント",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) plant (i.e. equipment, machinery, etc.)",
+    "2) plant; vegetation"
+   ],
+   "concept": "plant",
+   "picture": "plant",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 120,
+   "id": "mulberry|ja|j:1115950|2|plant",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1115950",
+   "word": "プラント",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) plant (i.e. equipment, machinery, etc.)",
+    "2) plant; vegetation"
+   ],
+   "concept": "plant",
+   "picture": "plant",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 121,
+   "id": "mulberry|ja|j:1116060|1|pretty",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1116060",
+   "word": "プリティ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pretty"
+   ],
+   "concept": "pretty",
+   "picture": "pretty",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 122,
+   "id": "mulberry|ja|j:1116470|1|plate",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1116470",
+   "word": "プレート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) plate (e.g. nameplate, license plate)",
+    "2) plate (dish)",
+    "3) (tectonic) plate",
+    "4) (home) plate; pitcher's mound",
+    "5) plate",
+    "6) plate"
+   ],
+   "concept": "plate",
+   "picture": "plate",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 123,
+   "id": "mulberry|ja|j:1116470|2|plate",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1116470",
+   "word": "プレート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) plate (e.g. nameplate, license plate)",
+    "2) plate (dish)",
+    "3) (tectonic) plate",
+    "4) (home) plate; pitcher's mound",
+    "5) plate",
+    "6) plate"
+   ],
+   "concept": "plate",
+   "picture": "plate",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 124,
+   "id": "mulberry|ja|j:1116470|3|plate",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1116470",
+   "word": "プレート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) plate (e.g. nameplate, license plate)",
+    "2) plate (dish)",
+    "3) (tectonic) plate",
+    "4) (home) plate; pitcher's mound",
+    "5) plate",
+    "6) plate"
+   ],
+   "concept": "plate",
+   "picture": "plate",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 125,
+   "id": "mulberry|ja|j:1116470|4|plate",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1116470",
+   "word": "プレート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) plate (e.g. nameplate, license plate)",
+    "2) plate (dish)",
+    "3) (tectonic) plate",
+    "4) (home) plate; pitcher's mound",
+    "5) plate",
+    "6) plate"
+   ],
+   "concept": "plate",
+   "picture": "plate",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 126,
+   "id": "mulberry|ja|j:1116470|5|plate",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1116470",
+   "word": "プレート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) plate (e.g. nameplate, license plate)",
+    "2) plate (dish)",
+    "3) (tectonic) plate",
+    "4) (home) plate; pitcher's mound",
+    "5) plate",
+    "6) plate"
+   ],
+   "concept": "plate",
+   "picture": "plate",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 127,
+   "id": "mulberry|ja|j:1116470|6|plate",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1116470",
+   "word": "プレート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 6,
+   "senses": [
+    "1) plate (e.g. nameplate, license plate)",
+    "2) plate (dish)",
+    "3) (tectonic) plate",
+    "4) (home) plate; pitcher's mound",
+    "5) plate",
+    "6) plate"
+   ],
+   "concept": "plate",
+   "picture": "plate",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 128,
+   "id": "mulberry|ja|j:1116470|7|plate",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1116470",
+   "word": "プレート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 7,
+   "senses": [
+    "1) plate (e.g. nameplate, license plate)",
+    "2) plate (dish)",
+    "3) (tectonic) plate",
+    "4) (home) plate; pitcher's mound",
+    "5) plate",
+    "6) plate"
+   ],
+   "concept": "plate",
+   "picture": "plate",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 129,
+   "id": "mulberry|ja|j:1118300|1|hedge",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1118300",
+   "word": "ヘッジ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hedge"
+   ],
+   "concept": "hedge",
+   "picture": "hedge",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 130,
+   "id": "mulberry|ja|j:1118380|1|head",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1118380",
+   "word": "ヘッド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) head (of the body)",
+    "2) tip; head (e.g. of a tool); end; point",
+    "3) boss; head; leader",
+    "4) header (in soccer); heading (the ball)",
+    "5) tape head (e.g. of a tape recorder); magnetic head",
+    "6) heading (of a document, article, etc.); header; head; headline"
+   ],
+   "concept": "head",
+   "picture": "head",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 131,
+   "id": "mulberry|ja|j:1118510|2|headlamp",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1118510",
+   "word": "ヘッドライト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) headlight (on a vehicle)",
+    "2) headlamp (flashlight worn on the head); head torch"
+   ],
+   "concept": "headlamp",
+   "picture": "headlamp",
+   "shows": "Transport Road",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 132,
+   "id": "mulberry|ja|j:1118610|1|heavy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1118610",
+   "word": "ヘビー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heavy"
+   ],
+   "concept": "heavy",
+   "picture": "heavy",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 133,
+   "id": "mulberry|ja|j:1118830|1|healthy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1118830",
+   "word": "ヘルシー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) healthy"
+   ],
+   "concept": "healthy",
+   "picture": "healthy",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 134,
+   "id": "mulberry|ja|j:1119000|1|helmet",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1119000",
+   "word": "ヘルメット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) helmet; hard hat; protective headgear"
+   ],
+   "concept": "helmet",
+   "picture": "helmet",
+   "shows": "Clothes Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 135,
+   "id": "mulberry|ja|j:1120560|1|paper",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1120560",
+   "word": "ペーパー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) paper"
+   ],
+   "concept": "paper",
+   "picture": "paper",
+   "shows": "Work and School Stationery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 136,
+   "id": "mulberry|ja|j:1120830|1|paint",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1120830",
+   "word": "ペイント",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) paint"
+   ],
+   "concept": "paint",
+   "picture": "paint",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 137,
+   "id": "mulberry|ja|j:1121290|1|pelican",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1121290",
+   "word": "ペリカン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pelican"
+   ],
+   "concept": "pelican",
+   "picture": "pelican",
+   "shows": "Animal Birds",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 138,
+   "id": "mulberry|ja|j:1121480|1|pentagon",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1121480",
+   "word": "ペンタゴン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the Pentagon (US Department of Defense)",
+    "2) pentagon"
+   ],
+   "concept": "pentagon",
+   "picture": "pentagon",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 139,
+   "id": "mulberry|ja|j:1121480|2|pentagon",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1121480",
+   "word": "ペンタゴン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) the Pentagon (US Department of Defense)",
+    "2) pentagon"
+   ],
+   "concept": "pentagon",
+   "picture": "pentagon",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 140,
+   "id": "mulberry|ja|j:1122440|1|hot",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1122440",
+   "word": "ホット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hot",
+    "2) (hot) coffee"
+   ],
+   "concept": "hot",
+   "picture": "hot",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 141,
+   "id": "mulberry|ja|j:1122440|2|coffee",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1122440",
+   "word": "ホット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) hot",
+    "2) (hot) coffee"
+   ],
+   "concept": "coffee",
+   "picture": "coffee",
+   "shows": "Drink Type",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 142,
+   "id": "mulberry|ja|j:1122990|1|white",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1122990",
+   "word": "ホワイト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) white",
+    "2) correction fluid; white-out"
+   ],
+   "concept": "white",
+   "picture": "white",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 143,
+   "id": "mulberry|ja|j:1123220|1|bow",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1123220",
+   "word": "ボー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bow (weapon)",
+    "2) bow; bowknot",
+    "3) bow tie"
+   ],
+   "concept": "bow",
+   "picture": "bow",
+   "shows": "Clothes Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 144,
+   "id": "mulberry|ja|j:1123220|2|bow",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1123220",
+   "word": "ボー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) bow (weapon)",
+    "2) bow; bowknot",
+    "3) bow tie"
+   ],
+   "concept": "bow",
+   "picture": "bow",
+   "shows": "Clothes Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 145,
+   "id": "mulberry|ja|j:1123220|3|bow_tie",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1123220",
+   "word": "ボー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) bow (weapon)",
+    "2) bow; bowknot",
+    "3) bow tie"
+   ],
+   "concept": "bow_tie",
+   "picture": "bow_tie",
+   "shows": "Clothes Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 146,
+   "id": "mulberry|ja|j:1123750|1|bowl",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1123750",
+   "word": "ボウル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bowl"
+   ],
+   "concept": "bowl",
+   "picture": "bowl",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 147,
+   "id": "mulberry|ja|j:1124120|1|bottom",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1124120",
+   "word": "ボトム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bottom",
+    "2) lower garment (e.g. jeans, slacks, skirt, etc.)",
+    "3) hem (of trousers, skirt, etc.)"
+   ],
+   "concept": "bottom",
+   "picture": "bottom",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 148,
+   "id": "mulberry|ja|j:1124460|1|good",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1124460",
+   "word": "ボン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) good"
+   ],
+   "concept": "good",
+   "picture": "good",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 149,
+   "id": "mulberry|ja|j:1125730|1|police_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1125730",
+   "word": "ポリス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) police; police officer"
+   ],
+   "concept": "police_1a",
+   "picture": "police",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 150,
+   "id": "mulberry|ja|j:1126090|1|margarine",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1126090",
+   "word": "マーガリン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) margarine"
+   ],
+   "concept": "margarine",
+   "picture": "margarine",
+   "shows": "Food Dairy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 151,
+   "id": "mulberry|ja|j:1126100|3|Mercury",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1126100",
+   "word": "マーキュリー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) Mercury (god)",
+    "2) Mercury (planet)",
+    "3) mercury (Hg)"
+   ],
+   "concept": "Mercury",
+   "picture": "Mercury",
+   "shows": "Science Astronomy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 152,
+   "id": "mulberry|ja|j:1127140|1|mouse",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1127140",
+   "word": "マウス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mouse (esp. a laboratory mouse)",
+    "2) (computer) mouse"
+   ],
+   "concept": "mouse",
+   "picture": "mouse",
+   "shows": "Animal Mammal",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 153,
+   "id": "mulberry|ja|j:1127140|2|mouse",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1127140",
+   "word": "マウス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) mouse (esp. a laboratory mouse)",
+    "2) (computer) mouse"
+   ],
+   "concept": "mouse",
+   "picture": "mouse",
+   "shows": "Animal Mammal",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 154,
+   "id": "mulberry|ja|j:1127240|1|macaroni",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1127240",
+   "word": "マカロニ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) macaroni"
+   ],
+   "concept": "macaroni",
+   "picture": "macaroni",
+   "shows": "Food Meals and snacks",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 155,
+   "id": "mulberry|ja|j:1128940|1|money",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1128940",
+   "word": "マネー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) money"
+   ],
+   "concept": "money",
+   "picture": "money",
+   "shows": "Money",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 156,
+   "id": "mulberry|ja|j:1129260|1|mayonnaise",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1129260",
+   "word": "マヨネーズ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mayonnaise"
+   ],
+   "concept": "mayonnaise",
+   "picture": "mayonnaise",
+   "shows": "Food Dairy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 157,
+   "id": "mulberry|ja|j:1130400|1|meat",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1130400",
+   "word": "ミート",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) meat"
+   ],
+   "concept": "meat",
+   "picture": "meat",
+   "shows": "Food Meat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 158,
+   "id": "mulberry|ja|j:1130460|1|mixer",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1130460",
+   "word": "ミキサー",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mixer (audio, concrete, etc.)",
+    "2) blender (usu. countertop)"
+   ],
+   "concept": "mixer",
+   "picture": "mixer",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 159,
+   "id": "mulberry|ja|j:1131160|1|middle",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1131160",
+   "word": "ミドル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) middle",
+    "2) middle age"
+   ],
+   "concept": "middle",
+   "picture": "middle",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 160,
+   "id": "mulberry|ja|j:1131670|1|musician_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1131670",
+   "word": "ミュージシャン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) musician"
+   ],
+   "concept": "musician_1a",
+   "picture": "musician",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 161,
+   "id": "mulberry|ja|j:1132100|1|minced_meat",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1132100",
+   "word": "ミンチ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) minced meat; ground meat"
+   ],
+   "concept": "minced_meat",
+   "picture": "minced_meat",
+   "shows": "Food Meat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 162,
+   "id": "mulberry|ja|j:1132270|1|Moon",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1132270",
+   "word": "ムーン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) moon"
+   ],
+   "concept": "Moon",
+   "picture": "Moon",
+   "shows": "Science Astronomy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 163,
+   "id": "mulberry|ja|j:1134640|1|morning",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1134640",
+   "word": "モーニング",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) morning",
+    "2) breakfast set (often a drink and toast); breakfast special; special breakfast offer",
+    "3) morning dress; morning coat"
+   ],
+   "concept": "morning",
+   "picture": "morning",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 164,
+   "id": "mulberry|ja|j:1135980|1|guinea_pig",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1135980",
+   "word": "モルモット",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) guinea pig (Cavia porcellus)",
+    "2) subject of an experiment; (human) guinea pig"
+   ],
+   "concept": "guinea_pig",
+   "picture": "guinea_pig",
+   "shows": "Animal Mammal",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 165,
+   "id": "mulberry|ja|j:1136110|1|monster",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1136110",
+   "word": "モンスター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) monster; monstrosity",
+    "2) giant; influential figure; colossus",
+    "3) monsterlike; over-demanding; bullying; overbearing"
+   ],
+   "concept": "monster",
+   "picture": "monster",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 166,
+   "id": "mulberry|ja|j:1137520|1|yogurt",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1137520",
+   "word": "ヨーグルト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) yogurt; yoghurt"
+   ],
+   "concept": "yogurt",
+   "picture": "yogurt",
+   "shows": "Food Dairy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 167,
+   "id": "mulberry|ja|j:1138250|1|rifle",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1138250",
+   "word": "ライフル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rifle"
+   ],
+   "concept": "rifle",
+   "picture": "rifle",
+   "shows": "Military",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 168,
+   "id": "mulberry|ja|j:1138670|1|rug",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1138670",
+   "word": "ラグ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rug"
+   ],
+   "concept": "rug",
+   "picture": "rug",
+   "shows": "Building Contents",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 169,
+   "id": "mulberry|ja|j:1139460|1|ravioli",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1139460",
+   "word": "ラビオリ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ravioli"
+   ],
+   "concept": "ravioli",
+   "picture": "ravioli",
+   "shows": "Food Pastas and rice",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 170,
+   "id": "mulberry|ja|j:1139820|1|lamb",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1139820",
+   "word": "ラム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lamb",
+    "2) lamb (meat)"
+   ],
+   "concept": "lamb",
+   "picture": "lamb",
+   "shows": "Food Meat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 171,
+   "id": "mulberry|ja|j:1139820|2|lamb",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1139820",
+   "word": "ラム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) lamb",
+    "2) lamb (meat)"
+   ],
+   "concept": "lamb",
+   "picture": "lamb",
+   "shows": "Food Meat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 172,
+   "id": "mulberry|ja|j:1140710|1|lead",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1140710",
+   "word": "リード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lead; leading; taking the lead",
+    "2) leading (in points, goals, etc.); getting ahead",
+    "3) lead (from a base)",
+    "4) lead (of an article); lede",
+    "5) lead (wire)",
+    "6) leash; lead"
+   ],
+   "concept": "lead",
+   "picture": "lead",
+   "shows": "Animal Activity Grooming",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 173,
+   "id": "mulberry|ja|j:1140710|3|lead",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1140710",
+   "word": "リード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) lead; leading; taking the lead",
+    "2) leading (in points, goals, etc.); getting ahead",
+    "3) lead (from a base)",
+    "4) lead (of an article); lede",
+    "5) lead (wire)",
+    "6) leash; lead"
+   ],
+   "concept": "lead",
+   "picture": "lead",
+   "shows": "Animal Activity Grooming",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 174,
+   "id": "mulberry|ja|j:1140710|4|lead",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1140710",
+   "word": "リード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) lead; leading; taking the lead",
+    "2) leading (in points, goals, etc.); getting ahead",
+    "3) lead (from a base)",
+    "4) lead (of an article); lede",
+    "5) lead (wire)",
+    "6) leash; lead"
+   ],
+   "concept": "lead",
+   "picture": "lead",
+   "shows": "Animal Activity Grooming",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 175,
+   "id": "mulberry|ja|j:1140710|5|lead",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1140710",
+   "word": "リード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) lead; leading; taking the lead",
+    "2) leading (in points, goals, etc.); getting ahead",
+    "3) lead (from a base)",
+    "4) lead (of an article); lede",
+    "5) lead (wire)",
+    "6) leash; lead"
+   ],
+   "concept": "lead",
+   "picture": "lead",
+   "shows": "Animal Activity Grooming",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 176,
+   "id": "mulberry|ja|j:1140710|7|lead",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1140710",
+   "word": "リード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 7,
+   "senses": [
+    "1) lead; leading; taking the lead",
+    "2) leading (in points, goals, etc.); getting ahead",
+    "3) lead (from a base)",
+    "4) lead (of an article); lede",
+    "5) lead (wire)",
+    "6) leash; lead"
+   ],
+   "concept": "lead",
+   "picture": "lead",
+   "shows": "Animal Activity Grooming",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 177,
+   "id": "mulberry|ja|j:1142080|1|little",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1142080",
+   "word": "リトル",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) little"
+   ],
+   "concept": "little",
+   "picture": "little",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 178,
+   "id": "mulberry|ja|j:1142550|2|lift",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1142550",
+   "word": "リフト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) chairlift (e.g. at a ski resort); ski lift",
+    "2) (goods) lift",
+    "3) lift (in figure skating, ballet, etc.)"
+   ],
+   "concept": "lift",
+   "picture": "lift",
+   "shows": "Building Structure",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 179,
+   "id": "mulberry|ja|j:1142550|3|lift",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1142550",
+   "word": "リフト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) chairlift (e.g. at a ski resort); ski lift",
+    "2) (goods) lift",
+    "3) lift (in figure skating, ballet, etc.)"
+   ],
+   "concept": "lift",
+   "picture": "lift",
+   "shows": "Building Structure",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 180,
+   "id": "mulberry|ja|j:1143120|1|remote_control",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1143120",
+   "word": "リモコン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) remote control"
+   ],
+   "concept": "remote_control",
+   "picture": "remote_control",
+   "shows": "Electrical Media",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 181,
+   "id": "mulberry|ja|j:1143640|1|roots",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1143640",
+   "word": "ルーツ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) roots; origin",
+    "2) one's roots; ancestry"
+   ],
+   "concept": "roots",
+   "picture": "roots",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 182,
+   "id": "mulberry|ja|j:1143830|1|room",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1143830",
+   "word": "ルーム",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) room"
+   ],
+   "concept": "room",
+   "picture": "room",
+   "shows": "Building Public",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 183,
+   "id": "mulberry|ja|j:1144270|1|rake",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1144270",
+   "word": "レーキ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rake"
+   ],
+   "concept": "rake",
+   "picture": "rake",
+   "shows": "Tools Garden",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 184,
+   "id": "mulberry|ja|j:1145430|1|letter",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1145430",
+   "word": "レター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) letter; note",
+    "2) letter (alphabetic); character"
+   ],
+   "concept": "letter",
+   "picture": "letter",
+   "shows": "Work and School Stationery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 185,
+   "id": "mulberry|ja|j:1145430|2|letter",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1145430",
+   "word": "レター",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) letter; note",
+    "2) letter (alphabetic); character"
+   ],
+   "concept": "letter",
+   "picture": "letter",
+   "shows": "Work and School Stationery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 186,
+   "id": "mulberry|ja|j:1145450|1|lettuce",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1145450",
+   "word": "レタス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lettuce (Lactuca sativa)"
+   ],
+   "concept": "lettuce",
+   "picture": "lettuce",
+   "shows": "Food Vegetables and salads",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 187,
+   "id": "mulberry|ja|j:1145540|1|red",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1145540",
+   "word": "レッド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) red"
+   ],
+   "concept": "red",
+   "picture": "red",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 188,
+   "id": "mulberry|ja|j:1145840|1|left",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1145840",
+   "word": "レフト",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) left",
+    "2) left field; left fielder"
+   ],
+   "concept": "left",
+   "picture": "left",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 189,
+   "id": "mulberry|ja|j:1146580|1|road",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1146580",
+   "word": "ロード",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) road"
+   ],
+   "concept": "road",
+   "picture": "road",
+   "shows": "Holiday and travel",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 190,
+   "id": "mulberry|ja|j:1147090|1|log",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1147090",
+   "word": "ログ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) log",
+    "2) log; logarithm",
+    "3) log (tree trunk or branch)",
+    "4) logbook (of a ship or aircraft)",
+    "5) log (device for measuring the speed of a ship)"
+   ],
+   "concept": "log",
+   "picture": "log",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 191,
+   "id": "mulberry|ja|j:1147090|2|log",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1147090",
+   "word": "ログ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) log",
+    "2) log; logarithm",
+    "3) log (tree trunk or branch)",
+    "4) logbook (of a ship or aircraft)",
+    "5) log (device for measuring the speed of a ship)"
+   ],
+   "concept": "log",
+   "picture": "log",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 192,
+   "id": "mulberry|ja|j:1147090|3|log",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1147090",
+   "word": "ログ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) log",
+    "2) log; logarithm",
+    "3) log (tree trunk or branch)",
+    "4) logbook (of a ship or aircraft)",
+    "5) log (device for measuring the speed of a ship)"
+   ],
+   "concept": "log",
+   "picture": "log",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 193,
+   "id": "mulberry|ja|j:1147090|5|log",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1147090",
+   "word": "ログ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) log",
+    "2) log; logarithm",
+    "3) log (tree trunk or branch)",
+    "4) logbook (of a ship or aircraft)",
+    "5) log (device for measuring the speed of a ship)"
+   ],
+   "concept": "log",
+   "picture": "log",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 194,
+   "id": "mulberry|ja|j:1148120|1|long",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1148120",
+   "word": "ロング",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) long"
+   ],
+   "concept": "long",
+   "picture": "long",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 195,
+   "id": "mulberry|ja|j:1148550|1|world",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1148550",
+   "word": "ワールド",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) world"
+   ],
+   "concept": "world",
+   "picture": "world",
+   "shows": "Science Astronomy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 196,
+   "id": "mulberry|ja|j:1149100|1|varnish",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1149100",
+   "word": "ワニス",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) varnish"
+   ],
+   "concept": "varnish",
+   "picture": "varnish",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 197,
+   "id": "mulberry|ja|j:1149130|1|one",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1149130",
+   "word": "１",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) one"
+   ],
+   "concept": "one",
+   "picture": "one",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 198,
+   "id": "mulberry|ja|j:1150510|1|pretty",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1150510",
+   "word": "愛らしい",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pretty; charming; lovely; adorable"
+   ],
+   "concept": "pretty",
+   "picture": "pretty",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 199,
+   "id": "mulberry|ja|j:1152350|1|vice",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1152350",
+   "word": "悪徳",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) vice; immorality; corruption"
+   ],
+   "concept": "vice",
+   "picture": "vice",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 200,
+   "id": "mulberry|ja|j:1153740|2|shallow",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1153740",
+   "word": "安価",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) low-priced; cheap; inexpensive",
+    "2) shallow (e.g. sympathy); superficial; cheap (e.g. government)",
+    "3) link back to discussion group, bulletin board, etc. posting"
+   ],
+   "concept": "shallow",
+   "picture": "shallow",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 201,
+   "id": "mulberry|ja|j:1155010|2|doctor_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1155010",
+   "word": "杏林",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) apricot grove",
+    "2) doctor"
+   ],
+   "concept": "doctor_1a",
+   "picture": "doctor",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 202,
+   "id": "mulberry|ja|j:1159710|1|medicine",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1159710",
+   "word": "医",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) medicine; the healing art; healing; curing",
+    "2) doctor"
+   ],
+   "concept": "medicine",
+   "picture": "medicine",
+   "shows": "Healthcare Medical items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 203,
+   "id": "mulberry|ja|j:1159710|2|doctor_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1159710",
+   "word": "医",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) medicine; the healing art; healing; curing",
+    "2) doctor"
+   ],
+   "concept": "doctor_1a",
+   "picture": "doctor",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 204,
+   "id": "mulberry|ja|j:1160100|1|medicine",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1160100",
+   "word": "医薬",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) medicine; (pharmaceutical) drug; medical treatment",
+    "2) medical practice and dispensing of drugs"
+   ],
+   "concept": "medicine",
+   "picture": "medicine",
+   "shows": "Healthcare Medical items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 205,
+   "id": "mulberry|ja|j:1162080|1|art",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1162080",
+   "word": "一芸",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) an art; one talent"
+   ],
+   "concept": "art",
+   "picture": "art",
+   "shows": "Art Making",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 206,
+   "id": "mulberry|ja|j:1162290|1|one",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1162290",
+   "word": "一個",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) one (thing); one piece; one item"
+   ],
+   "concept": "one",
+   "picture": "one",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 207,
+   "id": "mulberry|ja|j:1162900|1|letter",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1162900",
+   "word": "一字",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (one) letter; (one) character"
+   ],
+   "concept": "letter",
+   "picture": "letter",
+   "shows": "Work and School Stationery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 208,
+   "id": "mulberry|ja|j:1162940|1|one_hour",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1162940",
+   "word": "一時間",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) one hour"
+   ],
+   "concept": "one_hour",
+   "picture": "one_hour",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 209,
+   "id": "mulberry|ja|j:1164660|2|part",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1164660",
+   "word": "一端",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) one end; an end",
+    "2) part; fragment"
+   ],
+   "concept": "part",
+   "picture": "part",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 210,
+   "id": "mulberry|ja|j:1165690|2|more",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1165690",
+   "word": "一倍",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) multiplying by one; original amount",
+    "2) (even) more",
+    "3) double; twice (as much); twofold"
+   ],
+   "concept": "more",
+   "picture": "more",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 211,
+   "id": "mulberry|ja|j:1166060|1|one",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1166060",
+   "word": "一匹",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) one (small animal)",
+    "2) two-tan bolt of cloth"
+   ],
+   "concept": "one",
+   "picture": "one",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 212,
+   "id": "mulberry|ja|j:1166130|2|dish",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1166130",
+   "word": "一品",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) item; article",
+    "2) dish; course",
+    "3) finest item"
+   ],
+   "concept": "dish",
+   "picture": "dish",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 213,
+   "id": "mulberry|ja|j:1166710|1|one",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1166710",
+   "word": "一枚",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) one (thin, flat object); one sheet"
+   ],
+   "concept": "one",
+   "picture": "one",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 214,
+   "id": "mulberry|ja|j:1167370|1|first_base",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1167370",
+   "word": "一塁",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) first base",
+    "2) first baseman",
+    "3) one fort"
+   ],
+   "concept": "first_base",
+   "picture": "first_base",
+   "shows": "Sport Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 215,
+   "id": "mulberry|ja|j:1167460|1|straight",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1167460",
+   "word": "一路",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) straight; directly",
+    "2) voyage; journey; straight road"
+   ],
+   "concept": "straight",
+   "picture": "straight",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 216,
+   "id": "mulberry|ja|j:1168670|2|connection",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1168670",
+   "word": "因縁",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) fate; destiny",
+    "2) connection; tie; bond; origin",
+    "3) pretext; justification",
+    "4) hetu and prataya (direct causes and indirect conditions, which underlie the actions of all things)"
+   ],
+   "concept": "connection",
+   "picture": "connection",
+   "shows": "Electrical Computer",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 217,
+   "id": "mulberry|ja|j:1172530|1|stable",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1172530",
+   "word": "厩",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) stable; barn"
+   ],
+   "concept": "stable",
+   "picture": "stable",
+   "shows": "Animal Habitat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 218,
+   "id": "mulberry|ja|j:1172740|1|operation",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1172740",
+   "word": "運航",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) operation (of a ship or aircraft route); service; navigation; flight"
+   ],
+   "concept": "operation",
+   "picture": "operation",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 219,
+   "id": "mulberry|ja|j:1172750|1|operation",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1172750",
+   "word": "運行",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) operation (of a bus or train service); service; running",
+    "2) movement (of a heavenly body); motion; revolution"
+   ],
+   "concept": "operation",
+   "picture": "operation",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 220,
+   "id": "mulberry|ja|j:1174940|1|sharp",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1174940",
+   "word": "鋭敏",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sharp (eyes, ears, etc.); keen; acute; sensitive",
+    "2) sharp-witted; shrewd; clever; astute"
+   ],
+   "concept": "sharp",
+   "picture": "sharp",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 221,
+   "id": "mulberry|ja|j:1174960|1|sharp",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1174960",
+   "word": "鋭利",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sharp; keen; acute"
+   ],
+   "concept": "sharp",
+   "picture": "sharp",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 222,
+   "id": "mulberry|ja|j:1175710|1|circle",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1175710",
+   "word": "円環",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) circle; ring"
+   ],
+   "concept": "circle",
+   "picture": "circle",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 223,
+   "id": "mulberry|ja|j:1175910|1|circle",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1175910",
+   "word": "円陣",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (forming a) circle; huddle",
+    "2) circular (battle) formation"
+   ],
+   "concept": "circle",
+   "picture": "circle",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 224,
+   "id": "mulberry|ja|j:1176730|1|history",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1176730",
+   "word": "沿革",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) history; development"
+   ],
+   "concept": "history",
+   "picture": "history",
+   "shows": "Work and School Subjects",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 225,
+   "id": "mulberry|ja|j:1176870|1|operation",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1176870",
+   "word": "演算",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) operation; calculation"
+   ],
+   "concept": "operation",
+   "picture": "operation",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 226,
+   "id": "mulberry|ja|j:1177640|1|bench",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1177640",
+   "word": "縁台",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bench"
+   ],
+   "concept": "bench",
+   "picture": "bench",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 227,
+   "id": "mulberry|ja|j:1179370|3|left_hand",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1179370",
+   "word": "奥の手",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) ace up one's sleeve; trump card; last resort",
+    "2) secret skills; secret; mystery",
+    "3) left hand"
+   ],
+   "concept": "left_hand",
+   "picture": "left_hand",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 228,
+   "id": "mulberry|ja|j:1179570|2|deep",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1179570",
+   "word": "奥深い",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) profound; deep",
+    "2) deep (of a cave, etc.); innermost; interior"
+   ],
+   "concept": "deep",
+   "picture": "deep",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 229,
+   "id": "mulberry|ja|j:1179630|1|wife",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1179630",
+   "word": "奥様",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wife; your wife; his wife; married lady"
+   ],
+   "concept": "wife",
+   "picture": "wife",
+   "shows": "People Relationship",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 230,
+   "id": "mulberry|ja|j:1179690|1|past",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1179690",
+   "word": "往時",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the past; old times; bygone times; days of yore"
+   ],
+   "concept": "past",
+   "picture": "past",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 231,
+   "id": "mulberry|ja|j:1179790|2|road",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1179790",
+   "word": "往来",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) coming and going; traffic",
+    "2) road; street",
+    "3) association; socializing; socialising; fellowship",
+    "4) recurring (e.g. thoughts)",
+    "5) correspondence"
+   ],
+   "concept": "road",
+   "picture": "road",
+   "shows": "Holiday and travel",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 232,
+   "id": "mulberry|ja|j:1180310|1|crush_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1180310",
+   "word": "押しつぶす",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to crush; to squash; to flatten",
+    "2) to quash (a plan, opposition, etc.); to crush; to suppress"
+   ],
+   "concept": "crush_to",
+   "picture": "crush",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 233,
+   "id": "mulberry|ja|j:1180510|1|seizure",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1180510",
+   "word": "押収",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seizure; confiscation"
+   ],
+   "concept": "seizure",
+   "picture": "seizure",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 234,
+   "id": "mulberry|ja|j:1182060|1|egg_yolk",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1182060",
+   "word": "黄身",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) egg yolk"
+   ],
+   "concept": "egg_yolk",
+   "picture": "egg_yolk",
+   "shows": "Food Eggs",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 235,
+   "id": "mulberry|ja|j:1183980|1|lead",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1183980",
+   "word": "音頭",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lead (in a cheer, toast, song, etc.); (someone's) lead",
+    "2) folk song and dance performed by a group",
+    "3) leader of a group of wind instruments (in gagaku)"
+   ],
+   "concept": "lead",
+   "picture": "lead",
+   "shows": "Animal Activity Grooming",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 236,
+   "id": "mulberry|ja|j:1189470|1|temple",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1189470",
+   "word": "伽藍",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) temple (esp. large one); monastery",
+    "2) temple building"
+   ],
+   "concept": "temple",
+   "picture": "temple",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 237,
+   "id": "mulberry|ja|j:1191250|1|sweet",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1191250",
+   "word": "可憐",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sweet (e.g. young girls, flowers blooming); touchingly lovely; cute",
+    "2) pitiful; pitiable"
+   ],
+   "concept": "sweet",
+   "picture": "sweet",
+   "shows": "Food Sweets and desserts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 238,
+   "id": "mulberry|ja|j:1192970|1|fruit_tree",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1192970",
+   "word": "果樹",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fruit tree"
+   ],
+   "concept": "fruit_tree",
+   "picture": "fruit_tree",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 239,
+   "id": "mulberry|ja|j:1193680|1|flame",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1193680",
+   "word": "火の手",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) flame; blaze; fire",
+    "2) attack; aggression"
+   ],
+   "concept": "flame",
+   "picture": "flame",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 240,
+   "id": "mulberry|ja|j:1194560|1|florist_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1194560",
+   "word": "花屋",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) florist; flower shop"
+   ],
+   "concept": "florist_1a",
+   "picture": "florist",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 241,
+   "id": "mulberry|ja|j:1196690|2|I",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1196690",
+   "word": "我が身",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) myself; oneself",
+    "2) I; me",
+    "3) you (referring to one's inferior)"
+   ],
+   "concept": "I",
+   "picture": "I",
+   "shows": "Alphabet",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 242,
+   "id": "mulberry|ja|j:1197730|1|bud",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1197730",
+   "word": "芽生え",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bud; sprout"
+   ],
+   "concept": "bud",
+   "picture": "bud",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 243,
+   "id": "mulberry|ja|j:1197760|1|moth",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1197760",
+   "word": "蛾",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) moth"
+   ],
+   "concept": "moth",
+   "picture": "moth",
+   "shows": "Animal Spiders and Insects",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 244,
+   "id": "mulberry|ja|j:1198030|1|through",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1198030",
+   "word": "介して",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) through (the medium of)"
+   ],
+   "concept": "through",
+   "picture": "through",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 245,
+   "id": "mulberry|ja|j:1200110|1|good",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1200110",
+   "word": "快調",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) good (condition); going well; fine; smooth"
+   ],
+   "concept": "good",
+   "picture": "good",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 246,
+   "id": "mulberry|ja|j:1201730|1|sailor_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1201730",
+   "word": "海兵",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sailor; marine"
+   ],
+   "concept": "sailor_1a",
+   "picture": "sailor",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 247,
+   "id": "mulberry|ja|j:1201750|1|beach",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1201750",
+   "word": "海辺",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) beach; seashore; seaside; coast"
+   ],
+   "concept": "beach",
+   "picture": "beach",
+   "shows": "Holiday and travel",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 248,
+   "id": "mulberry|ja|j:1202640|3|open",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1202640",
+   "word": "開口",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) opening; aperture (e.g. camera)",
+    "2) opening one's mouth; beginning to speak",
+    "3) open; broad"
+   ],
+   "concept": "open",
+   "picture": "open",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 249,
+   "id": "mulberry|ja|j:1204660|1|road",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1204660",
+   "word": "街路",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) road; street; avenue"
+   ],
+   "concept": "road",
+   "picture": "road",
+   "shows": "Holiday and travel",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 250,
+   "id": "mulberry|ja|j:1204750|1|skeleton",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1204750",
+   "word": "骸骨",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) skeleton"
+   ],
+   "concept": "skeleton",
+   "picture": "skeleton",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 251,
+   "id": "mulberry|ja|j:1205470|1|hangar",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1205470",
+   "word": "格納庫",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (aircraft) hangar"
+   ],
+   "concept": "hangar",
+   "picture": "hangar",
+   "shows": "Transport Air",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 252,
+   "id": "mulberry|ja|j:1207570|5|charge",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1207570",
+   "word": "掛かり",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) starting (e.g. of an engine); engaging (e.g. of a lock)",
+    "2) expenses; costs",
+    "3) attack (esp. a corner approach)",
+    "4) barb (of a fish hook)",
+    "5) charge; duty; person in charge; official"
+   ],
+   "concept": "charge",
+   "picture": "charge",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 253,
+   "id": "mulberry|ja|j:1209030|1|helmet",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1209030",
+   "word": "兜",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) helmet (of a warrior); headpiece"
+   ],
+   "concept": "helmet",
+   "picture": "helmet",
+   "shows": "Clothes Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 254,
+   "id": "mulberry|ja|j:1209480|1|harvest",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1209480",
+   "word": "刈り入れ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) harvest"
+   ],
+   "concept": "harvest",
+   "picture": "harvest",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 255,
+   "id": "mulberry|ja|j:1209690|1|cracker",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1209690",
+   "word": "乾パン",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cracker; hard biscuit; hardtack"
+   ],
+   "concept": "cracker",
+   "picture": "cracker",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 256,
+   "id": "mulberry|ja|j:1211760|1|senses",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1211760",
+   "word": "官能",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the senses",
+    "2) sensuality; carnality"
+   ],
+   "concept": "senses",
+   "picture": "senses",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 257,
+   "id": "mulberry|ja|j:1211920|1|relax_3_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1211920",
+   "word": "寛ぐ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to relax; to feel at home"
+   ],
+   "concept": "relax_3_to",
+   "picture": "relax",
+   "shows": "People Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 258,
+   "id": "mulberry|ja|j:1213570|1|sweet",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1213570",
+   "word": "甘美",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sweet (taste); luscious",
+    "2) sweet (melody, dream, etc.); delightful; pleasant; mellow"
+   ],
+   "concept": "sweet",
+   "picture": "sweet",
+   "shows": "Food Sweets and desserts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 259,
+   "id": "mulberry|ja|j:1213570|2|sweet",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1213570",
+   "word": "甘美",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) sweet (taste); luscious",
+    "2) sweet (melody, dream, etc.); delightful; pleasant; mellow"
+   ],
+   "concept": "sweet",
+   "picture": "sweet",
+   "shows": "Food Sweets and desserts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 260,
+   "id": "mulberry|ja|j:1215730|1|quiet",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1215730",
+   "word": "閑静",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) quiet (e.g. neighbourhood); peaceful; tranquil"
+   ],
+   "concept": "quiet",
+   "picture": "quiet",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 261,
+   "id": "mulberry|ja|j:1216730|1|log",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1216730",
+   "word": "丸木",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) log"
+   ],
+   "concept": "log",
+   "picture": "log",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 262,
+   "id": "mulberry|ja|j:1217890|2|paint",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1217890",
+   "word": "顔料",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) pigment",
+    "2) paint; colour; color"
+   ],
+   "concept": "paint",
+   "picture": "paint",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 263,
+   "id": "mulberry|ja|j:1219950|1|some",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1219950",
+   "word": "幾",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) some; several; a few",
+    "2) many",
+    "3) how many; how much",
+    "4) very; so (much)"
+   ],
+   "concept": "some",
+   "picture": "some",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 264,
+   "id": "mulberry|ja|j:1219950|3|how_many",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1219950",
+   "word": "幾",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) some; several; a few",
+    "2) many",
+    "3) how many; how much",
+    "4) very; so (much)"
+   ],
+   "concept": "how_many",
+   "picture": "how_many",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 265,
+   "id": "mulberry|ja|j:1222030|1|trachea",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1222030",
+   "word": "気管",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trachea; windpipe"
+   ],
+   "concept": "trachea",
+   "picture": "trachea",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 266,
+   "id": "mulberry|ja|j:1222780|1|prayer",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1222780",
+   "word": "祈願",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) prayer (for something); supplication"
+   ],
+   "concept": "prayer",
+   "picture": "prayer",
+   "shows": "Religion General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 267,
+   "id": "mulberry|ja|j:1222800|1|prayer",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1222800",
+   "word": "祈念",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) prayer"
+   ],
+   "concept": "prayer",
+   "picture": "prayer",
+   "shows": "Religion General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 268,
+   "id": "mulberry|ja|j:1223300|1|medal",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1223300",
+   "word": "記章",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) medal; badge; insignia"
+   ],
+   "concept": "medal",
+   "picture": "medal",
+   "shows": "Sport Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 269,
+   "id": "mulberry|ja|j:1230000|2|ball",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1230000",
+   "word": "球体",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) sphere; globe; orb",
+    "2) ball"
+   ],
+   "concept": "ball",
+   "picture": "ball",
+   "shows": "Leisure Toys",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 270,
+   "id": "mulberry|ja|j:1231530|1|cow_shed",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1231530",
+   "word": "牛舎",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cow shed; cattle barn"
+   ],
+   "concept": "cow_shed",
+   "picture": "cow_shed",
+   "shows": "Animal Habitat",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 271,
+   "id": "mulberry|ja|j:1232530|1|celebration",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1232530",
+   "word": "挙行",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) celebration (of ceremony); solemnization (e.g. of a marriage); solemnisation"
+   ],
+   "concept": "celebration",
+   "picture": "celebration",
+   "shows": "Celebration Event",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 272,
+   "id": "mulberry|ja|j:1232970|3|fish_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1232970",
+   "word": "漁る",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) to look for; to search for; to hunt for; to scavenge",
+    "2) to go on a spree (spending, reading, etc.); to binge",
+    "3) to fish"
+   ],
+   "concept": "fish_to",
+   "picture": "fish",
+   "shows": "Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 273,
+   "id": "mulberry|ja|j:1236010|2|field",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1236010",
+   "word": "境地",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) state (of mind); mental state; emotional condition",
+    "2) field (of activity)",
+    "3) one's lot; circumstance; situation in life",
+    "4) place; region; area; land"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 274,
+   "id": "mulberry|ja|j:1236490|2|strong",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1236490",
+   "word": "強度",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) strength; intensity",
+    "2) strong (e.g. glasses); powerful (e.g. lens); intense (e.g. fear); extreme"
+   ],
+   "concept": "strong",
+   "picture": "strong",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 275,
+   "id": "mulberry|ja|j:1238570|1|dresser",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1238570",
+   "word": "鏡台",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dresser; dressing table; vanity table"
+   ],
+   "concept": "dresser",
+   "picture": "dresser",
+   "shows": "Building Furniture",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 276,
+   "id": "mulberry|ja|j:1239610|1|part",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1239610",
+   "word": "局所",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) part; section",
+    "2) part of the body; affected part (of the body)",
+    "3) local (e.g. anesthesia); topical",
+    "4) private parts; genitals"
+   ],
+   "concept": "part",
+   "picture": "part",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 277,
+   "id": "mulberry|ja|j:1239670|1|part",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1239670",
+   "word": "局部",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) part; section",
+    "2) affected part (of the body)",
+    "3) private parts; genitals"
+   ],
+   "concept": "part",
+   "picture": "part",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 278,
+   "id": "mulberry|ja|j:1242010|1|neck",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1242010",
+   "word": "襟元",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (around the) neck; nape",
+    "2) collar (at the front of a coat, kimono, etc.); collar area"
+   ],
+   "concept": "neck",
+   "picture": "neck",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 279,
+   "id": "mulberry|ja|j:1242010|2|collar_1",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1242010",
+   "word": "襟元",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (around the) neck; nape",
+    "2) collar (at the front of a coat, kimono, etc.); collar area"
+   ],
+   "concept": "collar_1",
+   "picture": "collar",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 280,
+   "id": "mulberry|ja|j:1242780|2|money",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1242780",
+   "word": "金銀",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) gold and silver",
+    "2) money"
+   ],
+   "concept": "money",
+   "picture": "money",
+   "shows": "Money",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 281,
+   "id": "mulberry|ja|j:1244300|1|rectangle",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1244300",
+   "word": "矩形",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rectangle"
+   ],
+   "concept": "rectangle",
+   "picture": "rectangle",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 282,
+   "id": "mulberry|ja|j:1244950|2|ingredients",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1244950",
+   "word": "具",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) tool; means",
+    "2) ingredients (added to soup, rice, etc.)",
+    "3) counter for sets of armor, utensils, furniture, etc."
+   ],
+   "concept": "ingredients",
+   "picture": "ingredients",
+   "shows": "Food Ingredients",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 283,
+   "id": "mulberry|ja|j:1245720|1|empty",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1245720",
+   "word": "空疎",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) empty (e.g. argument); insubstantial; hollow; fruitless"
+   ],
+   "concept": "empty",
+   "picture": "empty",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 284,
+   "id": "mulberry|ja|j:1245930|2|hollow",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1245930",
+   "word": "空洞",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) cavity; hollow; cave; cavern",
+    "2) hollow"
+   ],
+   "concept": "hollow",
+   "picture": "hollow",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 285,
+   "id": "mulberry|ja|j:1246830|1|hollow",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1246830",
+   "word": "凹み",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hollow; cavity; dent; depression"
+   ],
+   "concept": "hollow",
+   "picture": "hollow",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 286,
+   "id": "mulberry|ja|j:1246860|1|rake",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1246860",
+   "word": "熊手",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rake; fork; bamboo rake"
+   ],
+   "concept": "rake",
+   "picture": "rake",
+   "shows": "Tools Garden",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 287,
+   "id": "mulberry|ja|j:1247180|1|hoe",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1247180",
+   "word": "鍬",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hoe"
+   ],
+   "concept": "hoe",
+   "picture": "hoe",
+   "shows": "Tools Garden",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 288,
+   "id": "mulberry|ja|j:1252790|1|pumice_stone",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1252790",
+   "word": "軽石",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pumice stone"
+   ],
+   "concept": "pumice_stone",
+   "picture": "pumice_stone",
+   "shows": "Healthcare Grooming items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 289,
+   "id": "mulberry|ja|j:1254600|2|tie_2_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1254600",
+   "word": "結う",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to do up (hair); to dress; to arrange",
+    "2) to tie; to bind; to fasten; to make (a fence)"
+   ],
+   "concept": "tie_2_to",
+   "picture": "tie",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 290,
+   "id": "mulberry|ja|j:1257090|1|outside",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1257090",
+   "word": "圏外",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) outside (a region, area, etc.); out of range (of a mobile network, radar, etc.); outside the sphere (of influence, etc.); out of contention"
+   ],
+   "concept": "outside",
+   "picture": "outside",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 291,
+   "id": "mulberry|ja|j:1257180|2|strong",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1257180",
+   "word": "堅調",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) firm (market); bullish",
+    "2) strong (sales, economy, etc.); steady; sound"
+   ],
+   "concept": "strong",
+   "picture": "strong",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 292,
+   "id": "mulberry|ja|j:1266220|1|old_person_1",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1266220",
+   "word": "古老",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) old person (knowledgeable about events of the distant past); elderly person; elder"
+   ],
+   "concept": "old_person_1",
+   "picture": "old_person",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 293,
+   "id": "mulberry|ja|j:1267550|1|walnut",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1267550",
+   "word": "胡桃",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) walnut (Juglans spp., esp. Juglans regia)"
+   ],
+   "concept": "walnut",
+   "picture": "walnut",
+   "shows": "Food Nuts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 294,
+   "id": "mulberry|ja|j:1275460|1|cardboard",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1275460",
+   "word": "厚紙",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cardboard; thick paper"
+   ],
+   "concept": "cardboard",
+   "picture": "cardboard",
+   "shows": "Work and School Stationery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 295,
+   "id": "mulberry|ja|j:1275470|1|thick",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1275470",
+   "word": "厚手",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) thick (paper, cloth, etc.); heavy"
+   ],
+   "concept": "thick",
+   "picture": "thick",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 296,
+   "id": "mulberry|ja|j:1276000|1|cap",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1276000",
+   "word": "口金",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (metal) cap",
+    "2) clasp",
+    "3) mouthpiece",
+    "4) socket (for light, etc.)"
+   ],
+   "concept": "cap",
+   "picture": "cap",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 297,
+   "id": "mulberry|ja|j:1276500|2|lips_1",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1276500",
+   "word": "口先",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) lip service; mere words; professions",
+    "2) lips; mouth; snout; proboscis"
+   ],
+   "concept": "lips_1",
+   "picture": "lips",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 298,
+   "id": "mulberry|ja|j:1278370|2|harvest",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1278370",
+   "word": "幸",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) good luck; fortune; happiness",
+    "2) harvest; yield"
+   ],
+   "concept": "harvest",
+   "picture": "harvest",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 299,
+   "id": "mulberry|ja|j:1280310|2|back",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1280310",
+   "word": "甲羅",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) shell (of a crab, tortoise, etc.); carapace; plastron",
+    "2) (person's) back",
+    "3) years of experience"
+   ],
+   "concept": "back",
+   "picture": "back",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 300,
+   "id": "mulberry|ja|j:1280570|1|hard",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1280570",
+   "word": "硬式",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hard (esp. of hardball, tennis, etc.)"
+   ],
+   "concept": "hard",
+   "picture": "hard",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 301,
+   "id": "mulberry|ja|j:1284590|1|raincoat",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1284590",
+   "word": "合羽",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) raincoat"
+   ],
+   "concept": "raincoat",
+   "picture": "raincoat",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 302,
+   "id": "mulberry|ja|j:1287310|1|grains",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1287310",
+   "word": "穀類",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) grains"
+   ],
+   "concept": "grains",
+   "picture": "grains",
+   "shows": "Food Breads and baking",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 303,
+   "id": "mulberry|ja|j:1287690|1|mole",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1287690",
+   "word": "黒子",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mole; lentigo; beauty mark; beauty spot"
+   ],
+   "concept": "mole",
+   "picture": "mole",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 304,
+   "id": "mulberry|ja|j:1287790|1|black",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1287790",
+   "word": "黒色",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) black (colour, color)"
+   ],
+   "concept": "black",
+   "picture": "black",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 305,
+   "id": "mulberry|ja|j:1288570|1|skeleton",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1288570",
+   "word": "骨格",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) skeleton; skeletal structure; build; frame",
+    "2) framework"
+   ],
+   "concept": "skeleton",
+   "picture": "skeleton",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 306,
+   "id": "mulberry|ja|j:1289460|1|now",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1289460",
+   "word": "今般",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) now; recently; this time"
+   ],
+   "concept": "now",
+   "picture": "now",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 307,
+   "id": "mulberry|ja|j:1291110|1|seizure",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1291110",
+   "word": "差し押さえ",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seizure; attachment; foreclosure"
+   ],
+   "concept": "seizure",
+   "picture": "seizure",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 308,
+   "id": "mulberry|ja|j:1294340|2|wife",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1294340",
+   "word": "妻子",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) wife and children",
+    "2) wife"
+   ],
+   "concept": "wife",
+   "picture": "wife",
+   "shows": "People Relationship",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 309,
+   "id": "mulberry|ja|j:1294390|3|colour",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1294390",
+   "word": "彩り",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) coloring; colouring; coloration; colouration",
+    "2) color scheme; colour scheme; coordination (of colour)",
+    "3) (touch of) colour; embellishment; brilliance; spice"
+   ],
+   "concept": "colour",
+   "picture": "colour",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 310,
+   "id": "mulberry|ja|j:1297890|1|operation",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1297890",
+   "word": "作動",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) operation; functioning; running"
+   ],
+   "concept": "operation",
+   "picture": "operation",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 311,
+   "id": "mulberry|ja|j:1299220|1|sweet_potato",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1299220",
+   "word": "さつま芋",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sweet potato (Ipomoea batatas)"
+   ],
+   "concept": "sweet_potato",
+   "picture": "sweet_potato",
+   "shows": "Food Vegetables and salads",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 312,
+   "id": "mulberry|ja|j:1300160|1|tripod",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1300160",
+   "word": "三脚",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tripod; three legs"
+   ],
+   "concept": "tripod",
+   "picture": "tripod",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 313,
+   "id": "mulberry|ja|j:1301640|1|three",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1301640",
+   "word": "三本",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) three (long cylindrical things)",
+    "2) three-of-a-kind (in a dealt hand)"
+   ],
+   "concept": "three",
+   "picture": "three",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 314,
+   "id": "mulberry|ja|j:1302360|1|secretary_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1302360",
+   "word": "参事",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) secretary; councillor; councilor"
+   ],
+   "concept": "secretary_1a",
+   "picture": "secretary",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 315,
+   "id": "mulberry|ja|j:1303590|1|haircut",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1303590",
+   "word": "散髪",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (having a) haircut; hair-cutting; hair-dressing",
+    "2) messy hair; untied hair; unkempt hair"
+   ],
+   "concept": "haircut",
+   "picture": "haircut",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 316,
+   "id": "mulberry|ja|j:1305910|2|present",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1305910",
+   "word": "使い物",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) useful thing; usable article",
+    "2) present; gift"
+   ],
+   "concept": "present",
+   "picture": "present",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 317,
+   "id": "mulberry|ja|j:1310290|1|branch",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1310290",
+   "word": "支部",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) branch; branch office; subdivision"
+   ],
+   "concept": "branch",
+   "picture": "branch",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 318,
+   "id": "mulberry|ja|j:1311700|1|purple",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1311700",
+   "word": "紫色",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) purple; violet"
+   ],
+   "concept": "purple",
+   "picture": "purple",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 319,
+   "id": "mulberry|ja|j:1311790|1|fat",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1311790",
+   "word": "脂身",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fat (of meat); fatty meat"
+   ],
+   "concept": "fat",
+   "picture": "fat",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 320,
+   "id": "mulberry|ja|j:1311920|2|top",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1311920",
+   "word": "至極",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) very; extremely; exceedingly; quite",
+    "2) top; highest; best"
+   ],
+   "concept": "top",
+   "picture": "top",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 321,
+   "id": "mulberry|ja|j:1313120|1|dentist_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1313120",
+   "word": "歯科医",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dentist"
+   ],
+   "concept": "dentist_1a",
+   "picture": "dentist",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 322,
+   "id": "mulberry|ja|j:1313140|1|dentist_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1313140",
+   "word": "歯科医師",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dentist"
+   ],
+   "concept": "dentist_1a",
+   "picture": "dentist",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 323,
+   "id": "mulberry|ja|j:1313880|1|after",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1313880",
+   "word": "事後",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) after; post; ex-; after the fact"
+   ],
+   "concept": "after",
+   "picture": "after",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 324,
+   "id": "mulberry|ja|j:1317250|1|hard",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1317250",
+   "word": "耳障り",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hard (on the ears); offensive (to the ear); rasping; rough"
+   ],
+   "concept": "hard",
+   "picture": "hard",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 325,
+   "id": "mulberry|ja|j:1321370|2|money",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1321370",
+   "word": "実弾",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) real bullet; live ammunition; live round; loaded cartridge",
+    "2) money (for bribery); cash"
+   ],
+   "concept": "money",
+   "picture": "money",
+   "shows": "Money",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 326,
+   "id": "mulberry|ja|j:1324280|1|tin",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1324280",
+   "word": "錫",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tin (Sn)"
+   ],
+   "concept": "tin",
+   "picture": "tin",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 327,
+   "id": "mulberry|ja|j:1325740|1|head",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1325740",
+   "word": "主席",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) head; chief",
+    "2) chairman; governor; president",
+    "3) top student; head of the class",
+    "4) top seat; first desk (in orchestra)"
+   ],
+   "concept": "head",
+   "picture": "head",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 328,
+   "id": "mulberry|ja|j:1326410|2|main_course",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1326410",
+   "word": "主流",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (the) mainstream",
+    "2) main course (of a river); main stream"
+   ],
+   "concept": "main_course",
+   "picture": "main_course",
+   "shows": "Food Meals and snacks",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 329,
+   "id": "mulberry|ja|j:1328010|1|fingers",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1328010",
+   "word": "手先",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fingers; fingertips",
+    "2) underling; stooge; tool; pawn"
+   ],
+   "concept": "fingers",
+   "picture": "fingers",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 330,
+   "id": "mulberry|ja|j:1328470|1|red",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1328470",
+   "word": "朱",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) red; vermilion; cinnabar; scarlet"
+   ],
+   "concept": "red",
+   "picture": "red",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 331,
+   "id": "mulberry|ja|j:1329320|1|head",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1329320",
+   "word": "首長",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) head (of organization, organisation); chief",
+    "2) sheikh; emir"
+   ],
+   "concept": "head",
+   "picture": "head",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 332,
+   "id": "mulberry|ja|j:1329380|1|head",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1329380",
+   "word": "首班",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) head; leader; prime minister"
+   ],
+   "concept": "head",
+   "picture": "head",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 333,
+   "id": "mulberry|ja|j:1329620|1|saucer",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1329620",
+   "word": "受け皿",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) saucer",
+    "2) person (group, institution, etc.) to take over a position or matter; receptacle (e.g. of funds); receiver"
+   ],
+   "concept": "saucer",
+   "picture": "saucer",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 334,
+   "id": "mulberry|ja|j:1332360|3|sledge",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1332360",
+   "word": "修羅",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) Asura; demigod; anti-god; titan",
+    "2) fighting; carnage; conflict; strife",
+    "3) sledge (for conveying large rocks, logs, etc.)",
+    "4) log slide; chute; flume"
+   ],
+   "concept": "sledge",
+   "picture": "sledge",
+   "shows": "Transport Road",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 335,
+   "id": "mulberry|ja|j:1333220|1|boat",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1333220",
+   "word": "舟艇",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) boat; watercraft"
+   ],
+   "concept": "boat",
+   "picture": "boat",
+   "shows": "Transport Water",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 336,
+   "id": "mulberry|ja|j:1333820|1|ugly",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1333820",
+   "word": "醜悪",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ugly; unsightly; hideous; mean"
+   ],
+   "concept": "ugly",
+   "picture": "ugly",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 337,
+   "id": "mulberry|ja|j:1334470|1|eleven",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1334470",
+   "word": "十一",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) eleven; 11",
+    "2) jack"
+   ],
+   "concept": "eleven",
+   "picture": "eleven",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 338,
+   "id": "mulberry|ja|j:1334560|1|nineteen",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1334560",
+   "word": "十九",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nineteen; 19"
+   ],
+   "concept": "nineteen",
+   "picture": "nineteen",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 339,
+   "id": "mulberry|ja|j:1334590|1|fifteen",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1334590",
+   "word": "十五",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fifteen; 15"
+   ],
+   "concept": "fifteen",
+   "picture": "fifteen",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 340,
+   "id": "mulberry|ja|j:1334610|1|thirteen",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1334610",
+   "word": "十三",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) thirteen; 13",
+    "2) king"
+   ],
+   "concept": "thirteen",
+   "picture": "thirteen",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 341,
+   "id": "mulberry|ja|j:1334630|1|cross",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1334630",
+   "word": "十字",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cross; cross shape",
+    "2) sign of the cross"
+   ],
+   "concept": "cross",
+   "picture": "cross",
+   "shows": "Religion General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 342,
+   "id": "mulberry|ja|j:1334890|1|twelve",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1334890",
+   "word": "十二",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) twelve; 12",
+    "2) queen"
+   ],
+   "concept": "twelve",
+   "picture": "twelve",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 343,
+   "id": "mulberry|ja|j:1335050|1|eighteen",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1335050",
+   "word": "十八",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) eighteen; 18"
+   ],
+   "concept": "eighteen",
+   "picture": "eighteen",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 344,
+   "id": "mulberry|ja|j:1335110|1|cross",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1335110",
+   "word": "十文字",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cross; cruciform"
+   ],
+   "concept": "cross",
+   "picture": "cross",
+   "shows": "Religion General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 345,
+   "id": "mulberry|ja|j:1335180|1|sixteen",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1335180",
+   "word": "十六",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sixteen; 16"
+   ],
+   "concept": "sixteen",
+   "picture": "sixteen",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 346,
+   "id": "mulberry|ja|j:1336150|1|heavy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1336150",
+   "word": "重苦しい",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heavy (feeling, etc.); gloomy (weather, etc.); oppressive (atmosphere, etc.); stifling"
+   ],
+   "concept": "heavy",
+   "picture": "heavy",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 347,
+   "id": "mulberry|ja|j:1337420|1|celebration",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1337420",
+   "word": "祝儀",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) celebration; celebratory event; wedding ceremony",
+    "2) congratulatory gift",
+    "3) tip; gratuity"
+   ],
+   "concept": "celebration",
+   "picture": "celebration",
+   "shows": "Celebration Event",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 348,
+   "id": "mulberry|ja|j:1337470|1|celebration",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1337470",
+   "word": "祝典",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) celebration"
+   ],
+   "concept": "celebration",
+   "picture": "celebration",
+   "shows": "Celebration Event",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 349,
+   "id": "mulberry|ja|j:1337510|1|toast",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1337510",
+   "word": "祝杯",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) toast; congratulatory cup"
+   ],
+   "concept": "toast",
+   "picture": "toast",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 350,
+   "id": "mulberry|ja|j:1342140|1|cruiser",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1342140",
+   "word": "巡洋艦",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cruiser (warship)"
+   ],
+   "concept": "cruiser",
+   "picture": "cruiser",
+   "shows": "Transport Water",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 351,
+   "id": "mulberry|ja|j:1342600|2|first",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1342600",
+   "word": "初回",
+   "reading": "",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) first time; first innings; initial attempt",
+    "2) first; initial"
+   ],
+   "concept": "first",
+   "picture": "first",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  }
+ ]
+}

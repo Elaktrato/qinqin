@@ -1,0 +1,9195 @@
+{
+ "version": 1,
+ "rule": "images/review",
+ "note": "Automatic word -> picture mappings no earlier batch reviewed (all words, levels first) (#274): word, reading, the sense the picture is for (0: the whole entry) and the senses, the picture (pack, concept, English name, what it shows), its score and how the matcher found it, and why it is doubtful. a and b: two teacher agents, c: the adjudicator where they disagree (scripts/images/review/reviewers.json); decision: what was applied. scripts/picture-review.mjs.",
+ "language": "ja",
+ "batch": 3,
+ "items": [
+  {
+   "i": 1,
+   "id": "mulberry|ja|j:1199160|1|answer",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1199160",
+   "word": "解答",
+   "reading": "かいとう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) answer; solution"
+   ],
+   "concept": "answer",
+   "picture": "answer",
+   "shows": "Number Activity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 2,
+   "id": "mulberry|ja|j:1202290|1|paint",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1202290",
+   "word": "絵の具",
+   "reading": "えのぐ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) paint; coloring materials; colors; colours"
+   ],
+   "concept": "paint",
+   "picture": "paint",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 3,
+   "id": "mulberry|ja|j:1204070|1|outside",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1204070",
+   "word": "外部",
+   "reading": "がいぶ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) outside (e.g. of a building); exterior",
+    "2) outside (of a group, company, etc.); outside world"
+   ],
+   "concept": "outside",
+   "picture": "outside",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 4,
+   "id": "mulberry|ja|j:1204070|2|outside",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1204070",
+   "word": "外部",
+   "reading": "がいぶ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) outside (e.g. of a building); exterior",
+    "2) outside (of a group, company, etc.); outside world"
+   ],
+   "concept": "outside",
+   "picture": "outside",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 5,
+   "id": "mulberry|ja|j:1204800|1|hedge",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1204800",
+   "word": "垣根",
+   "reading": "かきね",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hedge; fence",
+    "2) border; limit"
+   ],
+   "concept": "hedge",
+   "picture": "hedge",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 6,
+   "id": "mulberry|ja|j:1206870|1|science",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1206870",
+   "word": "学術",
+   "reading": "がくじゅつ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) science; learning; scholarship; arts and sciences"
+   ],
+   "concept": "science",
+   "picture": "science",
+   "shows": "Work and School Subjects",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 7,
+   "id": "mulberry|ja|j:1211380|1|noisy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1211380",
+   "word": "喧しい",
+   "reading": "やかましい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) noisy; loud; clamorous; boisterous",
+    "2) much talked of; much-discussed; vexed",
+    "3) strict; severe; stern",
+    "4) particular; fussy; fastidious; fault-finding"
+   ],
+   "concept": "noisy",
+   "picture": "noisy",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 8,
+   "id": "mulberry|ja|j:1214410|5|soft",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1214410",
+   "word": "緩い",
+   "reading": "ゆるい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) loose",
+    "2) lenient; lax",
+    "3) gentle (curve, slope, etc.)",
+    "4) slow; weak",
+    "5) soft; not firm",
+    "6) difficult; hard"
+   ],
+   "concept": "soft",
+   "picture": "soft",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 9,
+   "id": "mulberry|ja|j:1220060|2|some",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1220060",
+   "word": "幾分",
+   "reading": "いくぶん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) somewhat; to some extent; to some degree",
+    "2) some; part; portion"
+   ],
+   "concept": "some",
+   "picture": "some",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 10,
+   "id": "mulberry|ja|j:1232930|1|saw",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1232930",
+   "word": "鋸",
+   "reading": "のこぎり",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) saw"
+   ],
+   "concept": "saw",
+   "picture": "saw",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 11,
+   "id": "mulberry|ja|j:1245380|1|empty",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1245380",
+   "word": "空っぽ",
+   "reading": "からっぽ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) empty; vacant; hollow"
+   ],
+   "concept": "empty",
+   "picture": "empty",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 12,
+   "id": "mulberry|ja|j:1246490|1|comb",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1246490",
+   "word": "櫛",
+   "reading": "くし",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) comb"
+   ],
+   "concept": "comb",
+   "picture": "comb",
+   "shows": "Healthcare Grooming items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 13,
+   "id": "mulberry|ja|j:1251870|1|connection",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1251870",
+   "word": "繋がり",
+   "reading": "つながり",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) connection; link; relationship"
+   ],
+   "concept": "connection",
+   "picture": "connection",
+   "shows": "Electrical Computer",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 14,
+   "id": "mulberry|ja|j:1253780|2|break_2",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1253780",
+   "word": "隙",
+   "reading": "すき",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) gap; opening; room; space",
+    "2) break; interval; spare moment; spare time",
+    "3) unguarded moment; carelessness; weak spot; chink in one's armor",
+    "4) chance; opportunity"
+   ],
+   "concept": "break_2",
+   "picture": "break",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 15,
+   "id": "mulberry|ja|j:1255110|1|blood_pressure",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1255110",
+   "word": "血圧",
+   "reading": "けつあつ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) blood pressure"
+   ],
+   "concept": "blood_pressure",
+   "picture": "blood_pressure",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 16,
+   "id": "mulberry|ja|j:1257740|1|fist",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1257740",
+   "word": "拳",
+   "reading": "こぶし",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fist"
+   ],
+   "concept": "fist",
+   "picture": "fist",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 17,
+   "id": "mulberry|ja|j:1258500|1|menu",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1258500",
+   "word": "献立",
+   "reading": "こんだて",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) menu; bill of fare",
+    "2) program; programme; schedule"
+   ],
+   "concept": "menu",
+   "picture": "menu",
+   "shows": "Food Meals and snacks",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 18,
+   "id": "mulberry|ja|j:1267050|1|cupboard",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1267050",
+   "word": "戸棚",
+   "reading": "とだな",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cupboard; locker; closet; wardrobe"
+   ],
+   "concept": "cupboard",
+   "picture": "cupboard",
+   "shows": "Building Furniture",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 19,
+   "id": "mulberry|ja|j:1267400|1|paste",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1267400",
+   "word": "糊",
+   "reading": "のり",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) paste; glue",
+    "2) clothing starch"
+   ],
+   "concept": "paste",
+   "picture": "paste",
+   "shows": "Computer Icon",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 20,
+   "id": "mulberry|ja|j:1267600|1|pepper",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1267600",
+   "word": "胡椒",
+   "reading": "こしょう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pepper"
+   ],
+   "concept": "pepper",
+   "picture": "pepper",
+   "shows": "Food Vegetables and salads",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 21,
+   "id": "mulberry|ja|j:1278460|1|spread_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1278460",
+   "word": "広める",
+   "reading": "ひろめる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to spread; to propagate; to popularize; to disseminate",
+    "2) to broaden; to extend; to widen; to enlarge"
+   ],
+   "concept": "spread_to",
+   "picture": "spread",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 22,
+   "id": "mulberry|ja|j:1278810|1|busy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1278810",
+   "word": "慌ただしい",
+   "reading": "あわただしい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) busy; hectic; hurried; rushed",
+    "2) rapid; quick; sudden"
+   ],
+   "concept": "busy",
+   "picture": "busy",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 23,
+   "id": "mulberry|ja|j:1283060|1|perfume",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1283060",
+   "word": "香水",
+   "reading": "こうすい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) perfume; scent"
+   ],
+   "concept": "perfume",
+   "picture": "perfume",
+   "shows": "Healthcare Grooming items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 24,
+   "id": "mulberry|ja|j:1283690|2|high",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1283690",
+   "word": "高層",
+   "reading": "こうそう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) high-rise (building); multistory; multistoried; tall",
+    "2) high (altitude); upper (atmosphere, air current, etc.)"
+   ],
+   "concept": "high",
+   "picture": "high",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 25,
+   "id": "mulberry|ja|j:1295170|1|break_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1295170",
+   "word": "砕く",
+   "reading": "くだく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to break (into pieces); to smash; to crush; to shatter",
+    "2) to shatter (someone's hopes, confidence, etc.); to crush; to frustrate",
+    "3) to simplify; to make easy to understand"
+   ],
+   "concept": "break_to",
+   "picture": "break",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 26,
+   "id": "mulberry|ja|j:1295190|1|break_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1295190",
+   "word": "砕ける",
+   "reading": "くだける",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to break (into pieces); to be broken; to be smashed",
+    "2) to collapse; to crumble; to decline; to cool (e.g. enthusiasm)",
+    "3) to become less formal; to throw off reserve; to become affable",
+    "4) to become easy to understand (e.g. a story)",
+    "5) to be worried"
+   ],
+   "concept": "break_to",
+   "picture": "break",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 27,
+   "id": "mulberry|ja|j:1295250|2|pray_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1295250",
+   "word": "祭る",
+   "reading": "まつる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to deify; to enshrine",
+    "2) to pray; to worship"
+   ],
+   "concept": "pray_to",
+   "picture": "pray",
+   "shows": "Religion General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 28,
+   "id": "mulberry|ja|j:1298090|1|shave_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1298090",
+   "word": "削る",
+   "reading": "けずる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to shave (wood, leather, etc.); to sharpen (e.g. pencil); to plane; to whittle",
+    "2) to cut down (budget, expenses, staff, time, etc.); to curtail; to reduce",
+    "3) to delete; to erase; to remove; to cross out"
+   ],
+   "concept": "shave_to",
+   "picture": "shave",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 29,
+   "id": "mulberry|ja|j:1298910|3|mash_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1298910",
+   "word": "擦る",
+   "reading": "こする",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) to rub; to scrub; to scrape",
+    "2) to repeatedly reuse (a joke, a topic of conversation, etc.); to milk; to keep getting mileage out of",
+    "3) to mash (a button); to spam (a move)"
+   ],
+   "concept": "mash_to",
+   "picture": "mash",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 30,
+   "id": "mulberry|ja|j:1303490|4|spread_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1303490",
+   "word": "散る",
+   "reading": "ちる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) to fall (e.g. blossoms, leaves)",
+    "2) to scatter; to be dispersed",
+    "3) to disappear; to dissolve; to break up",
+    "4) to spread; to run; to blur",
+    "5) to die a noble death"
+   ],
+   "concept": "spread_to",
+   "picture": "spread",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 31,
+   "id": "mulberry|ja|j:1304280|1|sour",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1304280",
+   "word": "酸っぱい",
+   "reading": "すっぱい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sour; acid"
+   ],
+   "concept": "sour",
+   "picture": "sour",
+   "shows": "Food Feeding and eating",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 32,
+   "id": "mulberry|ja|j:1307090|1|quadrilateral",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1307090",
+   "word": "四角",
+   "reading": "しかく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) quadrilateral; square"
+   ],
+   "concept": "quadrilateral",
+   "picture": "quadrilateral",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 33,
+   "id": "mulberry|ja|j:1307100|1|square",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1307100",
+   "word": "四角い",
+   "reading": "しかくい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) square; rectangular"
+   ],
+   "concept": "square",
+   "picture": "square",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 34,
+   "id": "mulberry|ja|j:1307370|5|square",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1307370",
+   "word": "四方",
+   "reading": "しほう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) the four cardinal directions; north, east, south and west; all directions",
+    "2) surroundings",
+    "3) many countries; the whole world",
+    "4) all around; here and there",
+    "5) square; quadrilateral; four-sided figure",
+    "6) four sides (of a square)"
+   ],
+   "concept": "square",
+   "picture": "square",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 35,
+   "id": "mulberry|ja|j:1307520|1|first",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1307520",
+   "word": "初めに",
+   "reading": "はじめに",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) first; firstly; first of all; to begin with",
+    "2) Introduction; Preface"
+   ],
+   "concept": "first",
+   "picture": "first",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 36,
+   "id": "mulberry|ja|j:1311620|3|letter",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1311620",
+   "word": "紙面",
+   "reading": "しめん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) space on a page (e.g. in a newspaper)",
+    "2) surface of paper",
+    "3) letter; writings; document"
+   ],
+   "concept": "letter",
+   "picture": "letter",
+   "shows": "Work and School Stationery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 37,
+   "id": "mulberry|ja|j:1311640|1|purple",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1311640",
+   "word": "紫",
+   "reading": "むらさき",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) purple; violet",
+    "2) purple gromwell (Lithospermum erythrorhizon); red gromwell; red-root gromwell",
+    "3) soy sauce"
+   ],
+   "concept": "purple",
+   "picture": "purple",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 38,
+   "id": "mulberry|ja|j:1311750|1|fat",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1311750",
+   "word": "脂",
+   "reading": "あぶら",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fat; tallow; lard; grease"
+   ],
+   "concept": "fat",
+   "picture": "fat",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 39,
+   "id": "mulberry|ja|j:1321530|2|arms",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1321530",
+   "word": "実力",
+   "reading": "じつりょく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (real) ability; true strength; merit; efficiency",
+    "2) arms; force"
+   ],
+   "concept": "arms",
+   "picture": "arms",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 40,
+   "id": "mulberry|ja|j:1323120|1|garage",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1323120",
+   "word": "車庫",
+   "reading": "しゃこ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) garage; carport; depot (for trains, buses, etc.); shed"
+   ],
+   "concept": "garage",
+   "picture": "garage",
+   "shows": "Building Residential",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 41,
+   "id": "mulberry|ja|j:1327770|1|wrist",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1327770",
+   "word": "手首",
+   "reading": "てくび",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wrist"
+   ],
+   "concept": "wrist",
+   "picture": "wrist",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 42,
+   "id": "mulberry|ja|j:1333810|1|ugly",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1333810",
+   "word": "醜い",
+   "reading": "みにくい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ugly; unattractive; bad-looking",
+    "2) unsightly; unseemly; disgraceful; shameful"
+   ],
+   "concept": "ugly",
+   "picture": "ugly",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 43,
+   "id": "mulberry|ja|j:1335520|2|soup",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1335520",
+   "word": "汁",
+   "reading": "しる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) juice; sap",
+    "2) soup; broth",
+    "3) (dipping) sauce"
+   ],
+   "concept": "soup",
+   "picture": "soup",
+   "shows": "Food Meals and snacks",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 44,
+   "id": "mulberry|ja|j:1335780|1|heavy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1335780",
+   "word": "重たい",
+   "reading": "おもたい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heavy; weighty",
+    "2) heavy (feeling, atmosphere, etc.); serious; gloomy; depressing"
+   ],
+   "concept": "heavy",
+   "picture": "heavy",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 45,
+   "id": "mulberry|ja|j:1335780|2|heavy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1335780",
+   "word": "重たい",
+   "reading": "おもたい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) heavy; weighty",
+    "2) heavy (feeling, atmosphere, etc.); serious; gloomy; depressing"
+   ],
+   "concept": "heavy",
+   "picture": "heavy",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 46,
+   "id": "mulberry|ja|j:1336980|1|gravity",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1336980",
+   "word": "重力",
+   "reading": "じゅうりょく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) gravity; gravitation; gravitational pull"
+   ],
+   "concept": "gravity",
+   "picture": "gravity",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 47,
+   "id": "mulberry|ja|j:1340780|1|art",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1340780",
+   "word": "術",
+   "reading": "じゅつ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) art; technique; skill",
+    "2) means; way",
+    "3) stratagem; artifice; trick; trap",
+    "4) magic; sorcery"
+   ],
+   "concept": "art",
+   "picture": "art",
+   "shows": "Art Making",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 48,
+   "id": "mulberry|ja|j:1347180|1|shop",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1347180",
+   "word": "商店",
+   "reading": "しょうてん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shop; store; firm"
+   ],
+   "concept": "shop",
+   "picture": "shop",
+   "shows": "Building Shop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 49,
+   "id": "mulberry|ja|j:1349440|1|hear_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1349440",
+   "word": "承る",
+   "reading": "うけたまわる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to hear; to be told; to know",
+    "2) to receive (order); to undertake; to comply; to take (a reservation, etc.)"
+   ],
+   "concept": "hear_to",
+   "picture": "hear",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 50,
+   "id": "mulberry|ja|j:1363260|1|head",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1363260",
+   "word": "真っ先",
+   "reading": "まっさき",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the head; the foremost; beginning; the very front"
+   ],
+   "concept": "head",
+   "picture": "head",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 51,
+   "id": "mulberry|ja|j:1365190|1|thumb",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1365190",
+   "word": "親指",
+   "reading": "おやゆび",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) thumb",
+    "2) big toe"
+   ],
+   "concept": "thumb",
+   "picture": "thumb",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 52,
+   "id": "mulberry|ja|j:1370270|1|vinegar",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1370270",
+   "word": "酢",
+   "reading": "す",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) vinegar"
+   ],
+   "concept": "vinegar",
+   "picture": "vinegar",
+   "shows": "Food Ingredients",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 53,
+   "id": "mulberry|ja|j:1372010|1|water",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1372010",
+   "word": "水分",
+   "reading": "すいぶん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) water; liquid; fluid; moisture"
+   ],
+   "concept": "water",
+   "picture": "water",
+   "shows": "Drink Type",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 54,
+   "id": "mulberry|ja|j:1377920|1|square",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1377920",
+   "word": "正方形",
+   "reading": "せいほうけい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) square"
+   ],
+   "concept": "square",
+   "picture": "square",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 55,
+   "id": "mulberry|ja|j:1378030|1|front",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1378030",
+   "word": "正面",
+   "reading": "しょうめん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) front; frontage; facade; main"
+   ],
+   "concept": "front",
+   "picture": "front",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 56,
+   "id": "mulberry|ja|j:1379740|1|serve_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1379740",
+   "word": "盛る",
+   "reading": "もる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to serve (in a bowl, on a plate, etc.); to dish out; to dish up; to fill (a bowl) with",
+    "2) to pile up; to heap up; to fill up; to stack up",
+    "3) to administer (medicine, poison); to dose out; to prescribe",
+    "4) to put into (e.g. information in a report, meaning in a statement)",
+    "5) to mark out (e.g. scale); to graduate (e.g. thermometer)",
+    "6) to exaggerate; to apply heavy makeup"
+   ],
+   "concept": "serve_to",
+   "picture": "serve",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 57,
+   "id": "mulberry|ja|j:1385480|1|connection",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1385480",
+   "word": "接続",
+   "reading": "せつぞく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) connection; attachment; union; join",
+    "2) changing trains",
+    "3) conjunction"
+   ],
+   "concept": "connection",
+   "picture": "connection",
+   "shows": "Electrical Computer",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 58,
+   "id": "mulberry|ja|j:1392910|3|around",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1392910",
+   "word": "前後",
+   "reading": "ぜんご",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) front and rear; front and back; before and behind; back and forth",
+    "2) before and after",
+    "3) around; about; approximately",
+    "4) order; context",
+    "5) consequences",
+    "6) just when; around the time of"
+   ],
+   "concept": "around",
+   "picture": "around",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 59,
+   "id": "mulberry|ja|j:1395410|1|whole",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1395410",
+   "word": "全身",
+   "reading": "ぜんしん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) whole (body); full-length (e.g. portrait)",
+    "2) systemic"
+   ],
+   "concept": "whole",
+   "picture": "whole",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 60,
+   "id": "mulberry|ja|j:1396020|1|whole",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1396020",
+   "word": "全般",
+   "reading": "ぜんぱん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (the) whole",
+    "2) as a whole; in general; at large"
+   ],
+   "concept": "whole",
+   "picture": "whole",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 61,
+   "id": "mulberry|ja|j:1397340|3|straight",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1397340",
+   "word": "素直",
+   "reading": "すなお",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) obedient; meek; docile; unaffected",
+    "2) honest; frank; upfront (about one's feelings)",
+    "3) straight (e.g. hair)",
+    "4) without peculiarity; without mannerisms; standard; neat (e.g. handwriting)"
+   ],
+   "concept": "straight",
+   "picture": "straight",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 62,
+   "id": "mulberry|ja|j:1403000|1|noisy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1403000",
+   "word": "騒がしい",
+   "reading": "さわがしい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) noisy; boisterous",
+    "2) turbulent (era, etc.); troubled"
+   ],
+   "concept": "noisy",
+   "picture": "noisy",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 63,
+   "id": "mulberry|ja|j:1407900|1|great",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1407900",
+   "word": "多大",
+   "reading": "ただい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) great (quantity, amount, etc.); huge; enormous; serious"
+   ],
+   "concept": "great",
+   "picture": "great",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 64,
+   "id": "mulberry|ja|j:1413690|1|carpenter_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1413690",
+   "word": "大工",
+   "reading": "だいく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) carpenter"
+   ],
+   "concept": "carpenter_1a",
+   "picture": "carpenter",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 65,
+   "id": "mulberry|ja|j:1414520|1|Earth",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1414520",
+   "word": "大地",
+   "reading": "だいち",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) earth; ground; the solid earth; the (vast) land"
+   ],
+   "concept": "Earth",
+   "picture": "Earth",
+   "shows": "Science Astronomy",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 66,
+   "id": "mulberry|ja|j:1415270|1|first",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1415270",
+   "word": "第一",
+   "reading": "だいいち",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) first; foremost; number one",
+    "2) most important",
+    "3) best; greatest; most",
+    "4) above all; besides; in any case; to begin with"
+   ],
+   "concept": "first",
+   "picture": "first",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 67,
+   "id": "mulberry|ja|j:1418990|1|chest_of_drawers",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1418990",
+   "word": "箪笥",
+   "reading": "たんす",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) chest of drawers; bureau; cabinet; tansu"
+   ],
+   "concept": "chest_of_drawers",
+   "picture": "chest_of_drawers",
+   "shows": "Building Furniture",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 68,
+   "id": "mulberry|ja|j:1419950|4|stairs",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1419950",
+   "word": "段階",
+   "reading": "だんかい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) stage; step; phase",
+    "2) level; rank; grade; gradation",
+    "3) order",
+    "4) stairs"
+   ],
+   "concept": "stairs",
+   "picture": "stairs",
+   "shows": "Building Structure",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 69,
+   "id": "mulberry|ja|j:1421420|1|ground",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1421420",
+   "word": "地盤",
+   "reading": "じばん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ground; crust (earth); bed (gravel, river, etc.)",
+    "2) foundation (building, etc.); base",
+    "3) constituency; power base; support (electoral); footing"
+   ],
+   "concept": "ground",
+   "picture": "ground",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 70,
+   "id": "mulberry|ja|j:1422230|2|middle",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1422230",
+   "word": "竹",
+   "reading": "たけ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) bamboo (any grass of subfamily Bambusoideae)",
+    "2) middle (of a three-tier ranking system)"
+   ],
+   "concept": "middle",
+   "picture": "middle",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 71,
+   "id": "mulberry|ja|j:1423680|1|middle",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1423680",
+   "word": "中間",
+   "reading": "ちゅうかん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) middle; midway; halfway; centre",
+    "2) middle position; moderate position; neutral position; middle-of-the-road position",
+    "3) interim; intermediary; intermediate; midterm"
+   ],
+   "concept": "middle",
+   "picture": "middle",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 72,
+   "id": "mulberry|ja|j:1425140|2|middle",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1425140",
+   "word": "中道",
+   "reading": "ちゅうどう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) middle of the road; centrism; moderation; golden mean",
+    "2) the middle (of what one is doing); half-way",
+    "3) middle way; middle path"
+   ],
+   "concept": "middle",
+   "picture": "middle",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 73,
+   "id": "mulberry|ja|j:1430130|1|rectangle",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1430130",
+   "word": "長方形",
+   "reading": "ちょうほうけい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rectangle; oblong"
+   ],
+   "concept": "rectangle",
+   "picture": "rectangle",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 74,
+   "id": "mulberry|ja|j:1430240|2|top",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1430240",
+   "word": "頂点",
+   "reading": "ちょうてん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) vertex; apex",
+    "2) top (e.g. of a mountain); summit; peak",
+    "3) top (of a profession, field, etc.); summit",
+    "4) peak (of popularity, a boom, etc.); height (e.g. of prosperity); apex; zenith"
+   ],
+   "concept": "top",
+   "picture": "top",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 75,
+   "id": "mulberry|ja|j:1430240|3|top",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1430240",
+   "word": "頂点",
+   "reading": "ちょうてん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) vertex; apex",
+    "2) top (e.g. of a mountain); summit; peak",
+    "3) top (of a profession, field, etc.); summit",
+    "4) peak (of popularity, a boom, etc.); height (e.g. of prosperity); apex; zenith"
+   ],
+   "concept": "top",
+   "picture": "top",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 76,
+   "id": "mulberry|ja|j:1434130|1|crane",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1434130",
+   "word": "鶴",
+   "reading": "つる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) crane (any bird of the family Gruidae, esp. the red-crowned crane, Grus japonensis)"
+   ],
+   "concept": "crane",
+   "picture": "crane",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 77,
+   "id": "mulberry|ja|j:1436840|1|nail",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1436840",
+   "word": "釘",
+   "reading": "くぎ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nail; spike; tack; rivet"
+   ],
+   "concept": "nail",
+   "picture": "nail",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 78,
+   "id": "mulberry|ja|j:1441900|1|spread_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1441900",
+   "word": "伝わる",
+   "reading": "つたわる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to spread (of a rumour, news, etc.); to travel; to circulate; to go around",
+    "2) to be handed down (from generation to generation); to be passed down",
+    "3) to be introduced (to a country, region, etc.); to be brought; to come",
+    "4) to be conveyed (of a feeling, impression, etc.); to be felt; to come across",
+    "5) to travel (of sound, electricity, etc.); to propagate; to be conducted; to be transmitted",
+    "6) to go along; to move along"
+   ],
+   "concept": "spread_to",
+   "picture": "spread",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 79,
+   "id": "mulberry|ja|j:1444140|1|vomit_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1444140",
+   "word": "吐き出す",
+   "reading": "はきだす",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to vomit; to spit out",
+    "2) to breathe out (e.g. air); to exhale; to blow out; to spew out (e.g. smoke)",
+    "3) to spend (e.g. saved money); to cough up",
+    "4) to give vent to (e.g. pent-up feelings); to let out",
+    "5) to output; to export"
+   ],
+   "concept": "vomit_to",
+   "picture": "vomit",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 80,
+   "id": "mulberry|ja|j:1447270|1|letter",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1447270",
+   "word": "投書",
+   "reading": "とうしょ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) letter (e.g. of complaint); letter to the editor; letter from a reader",
+    "2) contribution (to a newspaper, magazine, etc.)"
+   ],
+   "concept": "letter",
+   "picture": "letter",
+   "shows": "Work and School Stationery",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 81,
+   "id": "mulberry|ja|j:1448230|1|east",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1448230",
+   "word": "東洋",
+   "reading": "とうよう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the East; the Orient; (East) Asia",
+    "2) Japan"
+   ],
+   "concept": "east",
+   "picture": "east",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 82,
+   "id": "mulberry|ja|j:1450590|1|transparent",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1450590",
+   "word": "透明",
+   "reading": "とうめい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) transparent; clear"
+   ],
+   "concept": "transparent",
+   "picture": "transparent",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 83,
+   "id": "mulberry|ja|j:1451350|3|operation",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1451350",
+   "word": "動作",
+   "reading": "どうさ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) movement (of the body); action; motion; gesture",
+    "2) bearing; carriage; behaviour; behavior",
+    "3) operation (of a machine, software, etc.); running; working; functioning"
+   ],
+   "concept": "operation",
+   "picture": "operation",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 84,
+   "id": "mulberry|ja|j:1453900|1|pupil",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1453900",
+   "word": "瞳",
+   "reading": "ひとみ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pupil (of the eye)",
+    "2) one's eyes"
+   ],
+   "concept": "pupil",
+   "picture": "pupil",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 85,
+   "id": "mulberry|ja|j:1467730|1|heat_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1467730",
+   "word": "熱する",
+   "reading": "ねっする",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to heat; to heat up",
+    "2) to get excited; to get worked up; to get fired up"
+   ],
+   "concept": "heat_to",
+   "picture": "heat",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 86,
+   "id": "mulberry|ja|j:1474370|1|peel_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1474370",
+   "word": "剥く",
+   "reading": "むく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to peel; to skin; to pare; to hull",
+    "2) to bare (teeth, fangs); to open wide (eyes)"
+   ],
+   "concept": "peel_to",
+   "picture": "peel",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 87,
+   "id": "mulberry|ja|j:1476050|1|tie_2_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1476050",
+   "word": "縛る",
+   "reading": "しばる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to tie; to bind; to fasten",
+    "2) to restrict (freedom); to tie down (with rules, regulations, etc.); to fetter"
+   ],
+   "concept": "tie_2_to",
+   "picture": "tie",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 88,
+   "id": "mulberry|ja|j:1483920|1|skin",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1483920",
+   "word": "皮膚",
+   "reading": "ひふ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) skin"
+   ],
+   "concept": "skin",
+   "picture": "skin",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 89,
+   "id": "mulberry|ja|j:1487380|1|elbow",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1487380",
+   "word": "肘",
+   "reading": "ひじ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) elbow"
+   ],
+   "concept": "elbow",
+   "picture": "elbow",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 90,
+   "id": "mulberry|ja|j:1497020|7|spread_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1497020",
+   "word": "敷く",
+   "reading": "しく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 7,
+   "senses": [
+    "1) to spread out (e.g. a futon); to lay out",
+    "2) to lay down (e.g. a cushion)",
+    "3) to impose widely (e.g. martial law); to promulgate",
+    "4) to pin down; to hold down",
+    "5) to lay (e.g. railway tracks)",
+    "6) to deploy (e.g. troops)"
+   ],
+   "concept": "spread_to",
+   "picture": "spread",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 91,
+   "id": "mulberry|ja|j:1498290|1|stroke_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1498290",
+   "word": "撫でる",
+   "reading": "なでる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to stroke; to caress; to brush gently; to pet",
+    "2) to comb (hair); to smooth down"
+   ],
+   "concept": "stroke_to",
+   "picture": "stroke",
+   "shows": "Animal Activity Grooming",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 92,
+   "id": "mulberry|ja|j:1506590|2|soldier_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1506590",
+   "word": "兵隊",
+   "reading": "へいたい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) armed forces; military; troops",
+    "2) (common) soldier; rank-and-file soldier",
+    "3) underling; ordinary employee; grunt"
+   ],
+   "concept": "soldier_1a",
+   "picture": "soldier",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 93,
+   "id": "mulberry|ja|j:1511810|2|one",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1511810",
+   "word": "片方",
+   "reading": "かたほう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) one side; one party; the other side; the other party",
+    "2) one (of a pair); the other (one); the mate; the fellow"
+   ],
+   "concept": "one",
+   "picture": "one",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 94,
+   "id": "mulberry|ja|j:1516260|3|relax_3_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1516260",
+   "word": "崩す",
+   "reading": "くずす",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) to destroy; to demolish; to pull down; to tear down",
+    "2) to disturb; to put into disorder; to throw off balance; to make shaky",
+    "3) to relax (one's pose); to make oneself at ease",
+    "4) to break (a bill); to change; to make change",
+    "5) to write in cursive style; to write in running style",
+    "6) to break into a smile; to let off a smile"
+   ],
+   "concept": "relax_3_to",
+   "picture": "relax",
+   "shows": "People Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 95,
+   "id": "mulberry|ja|j:1517100|2|field",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1517100",
+   "word": "方面",
+   "reading": "ほうめん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) direction; district; area",
+    "2) field (e.g. of study); sphere; quarter; aspect"
+   ],
+   "concept": "field",
+   "picture": "field",
+   "shows": "Building Garden and farm",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 96,
+   "id": "mulberry|ja|j:1523830|1|friction",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1523830",
+   "word": "摩擦",
+   "reading": "まさつ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) friction",
+    "2) rubbing; chafing",
+    "3) discord; friction; strife; conflict"
+   ],
+   "concept": "friction",
+   "picture": "friction",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 97,
+   "id": "mulberry|ja|j:1524710|3|hello",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1524710",
+   "word": "毎度",
+   "reading": "まいど",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) each time; every time; always; often",
+    "2) thank you for your continued patronage; thank you for your support; greetings!; welcome!",
+    "3) hello; I'm coming in"
+   ],
+   "concept": "hello",
+   "picture": "hello",
+   "shows": "Communication Conversation",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 98,
+   "id": "mulberry|ja|j:1536530|1|night",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1536530",
+   "word": "夜間",
+   "reading": "やかん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) night; nighttime"
+   ],
+   "concept": "night",
+   "picture": "night",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 99,
+   "id": "mulberry|ja|j:1537700|1|guy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1537700",
+   "word": "野郎",
+   "reading": "やろう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) guy; fellow; chap; buddy",
+    "2) bastard; asshole; arsehole; son of a bitch"
+   ],
+   "concept": "guy",
+   "picture": "guy",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 100,
+   "id": "mulberry|ja|j:1538280|1|medicine",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1538280",
+   "word": "薬品",
+   "reading": "やくひん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) medicine; drug",
+    "2) chemical (agent); chemicals"
+   ],
+   "concept": "medicine",
+   "picture": "medicine",
+   "shows": "Healthcare Medical items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 101,
+   "id": "mulberry|ja|j:1544090|1|extra",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1544090",
+   "word": "余計",
+   "reading": "よけい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) extra; more; too much; too many",
+    "2) unnecessary; needless; uncalled-for; unwanted",
+    "3) all the more; even more"
+   ],
+   "concept": "extra",
+   "picture": "extra",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 102,
+   "id": "mulberry|ja|j:1546040|1|melt_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1546040",
+   "word": "溶かす",
+   "reading": "とかす",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to melt; to liquefy; to thaw",
+    "2) to dissolve (in a liquid); to bring into solution",
+    "3) to lose (money; through gambling, etc.); to squander"
+   ],
+   "concept": "melt_to",
+   "picture": "melt",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 103,
+   "id": "mulberry|ja|j:1546050|3|melt_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1546050",
+   "word": "溶く",
+   "reading": "とく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) to mix (e.g. water with flour); to dissolve (salt in water, paint, etc.); to mix in",
+    "2) to scramble (eggs); to stir; to beat",
+    "3) to melt; to liquefy; to smelt; to thaw"
+   ],
+   "concept": "melt_to",
+   "picture": "melt",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 104,
+   "id": "mulberry|ja|j:1546070|1|melt_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1546070",
+   "word": "溶ける",
+   "reading": "とける",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to melt; to liquefy; to soften (e.g. through heat); to thaw",
+    "2) to dissolve (in a liquid); to be soluble (in)",
+    "3) to be used up (of money or time); to be wasted; to melt away"
+   ],
+   "concept": "melt_to",
+   "picture": "melt",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 105,
+   "id": "mulberry|ja|j:1546490|1|sheep",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1546490",
+   "word": "羊",
+   "reading": "ひつじ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sheep (Ovis aries)"
+   ],
+   "concept": "sheep",
+   "picture": "sheep",
+   "shows": "Animal Mammal",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 106,
+   "id": "mulberry|ja|j:1546530|1|wool",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1546530",
+   "word": "羊毛",
+   "reading": "ようもう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wool"
+   ],
+   "concept": "wool",
+   "picture": "wool",
+   "shows": "Building Contents",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 107,
+   "id": "mulberry|ja|j:1549900|1|science",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1549900",
+   "word": "理科",
+   "reading": "りか",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) science (natural sciences and related fields, incl. mathematics, engineering, medicine, etc.)",
+    "2) faculties of science, engineering, medicine, etc. (at a university)",
+    "3) science (as a school subject)"
+   ],
+   "concept": "science",
+   "picture": "science",
+   "shows": "Work and School Subjects",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 108,
+   "id": "mulberry|ja|j:1549900|3|science",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1549900",
+   "word": "理科",
+   "reading": "りか",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) science (natural sciences and related fields, incl. mathematics, engineering, medicine, etc.)",
+    "2) faculties of science, engineering, medicine, etc. (at a university)",
+    "3) science (as a school subject)"
+   ],
+   "concept": "science",
+   "picture": "science",
+   "shows": "Work and School Subjects",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 109,
+   "id": "mulberry|ja|j:1549920|1|science",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1549920",
+   "word": "理学",
+   "reading": "りがく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (physical) science; natural science",
+    "2) physics",
+    "3) philosophy",
+    "4) neo-Confucianism"
+   ],
+   "concept": "science",
+   "picture": "science",
+   "shows": "Work and School Subjects",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 110,
+   "id": "mulberry|ja|j:1552800|2|caretaker_1a",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1552800",
+   "word": "留守番",
+   "reading": "るすばん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) care-taking; house-sitting; house-watching; staying at home",
+    "2) caretaker; house-sitter"
+   ],
+   "concept": "caretaker_1a",
+   "picture": "caretaker",
+   "shows": "People Profession",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 111,
+   "id": "mulberry|ja|j:1557710|1|Zero",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1557710",
+   "word": "零点",
+   "reading": "れいてん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) zero (points, marks); no marks",
+    "2) zero (of a function); root",
+    "3) zero degrees (Celsius); freezing point"
+   ],
+   "concept": "Zero",
+   "picture": "Zero",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 112,
+   "id": "mulberry|ja|j:1557710|2|Zero",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1557710",
+   "word": "零点",
+   "reading": "れいてん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) zero (points, marks); no marks",
+    "2) zero (of a function); root",
+    "3) zero degrees (Celsius); freezing point"
+   ],
+   "concept": "Zero",
+   "picture": "Zero",
+   "shows": "Number",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 113,
+   "id": "mulberry|ja|j:1560710|2|bright",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1560710",
+   "word": "朗らか",
+   "reading": "ほがらか",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) cheerful; merry; sunny; melodious",
+    "2) bright (sky, day, etc.); fine; clear"
+   ],
+   "concept": "bright",
+   "picture": "bright",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 114,
+   "id": "mulberry|ja|j:1562780|1|bowl",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1562780",
+   "word": "椀",
+   "reading": "わん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bowl (wooden)",
+    "2) counter for bowls of food or drink"
+   ],
+   "concept": "bowl",
+   "picture": "bowl",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 115,
+   "id": "mulberry|ja|j:1567920|3|fuzzy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1567920",
+   "word": "曖昧",
+   "reading": "あいまい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) vague; ambiguous; unclear",
+    "2) shady; disreputable",
+    "3) fuzzy"
+   ],
+   "concept": "fuzzy",
+   "picture": "fuzzy",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 116,
+   "id": "mulberry|ja|j:1570620|1|trap",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1570620",
+   "word": "罠",
+   "reading": "わな",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trap (for catching animals); snare",
+    "2) trap; trick; ruse"
+   ],
+   "concept": "trap",
+   "picture": "trap",
+   "shows": "Animal Activity Misc",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 117,
+   "id": "mulberry|ja|j:1570620|2|trap",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1570620",
+   "word": "罠",
+   "reading": "わな",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) trap (for catching animals); snare",
+    "2) trap; trick; ruse"
+   ],
+   "concept": "trap",
+   "picture": "trap",
+   "shows": "Animal Activity Misc",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 118,
+   "id": "mulberry|ja|j:1572760|2|heavy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1572760",
+   "word": "諄い",
+   "reading": "くどい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) repetitious; long-winded; tedious; wordy",
+    "2) heavy (taste); (overly) rich; strong; cloying",
+    "3) gaudy (colour, design, etc.); loud"
+   ],
+   "concept": "heavy",
+   "picture": "heavy",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 119,
+   "id": "mulberry|ja|j:1577310|1|burn",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1577310",
+   "word": "火傷",
+   "reading": "やけど",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) burn; scald",
+    "2) getting one's fingers burned (e.g. poor investment, mixing with the wrong people)"
+   ],
+   "concept": "burn",
+   "picture": "burn",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 120,
+   "id": "mulberry|ja|j:1581900|1|shave_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1581900",
+   "word": "剃る",
+   "reading": "そる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to shave"
+   ],
+   "concept": "shave_to",
+   "picture": "shave",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 121,
+   "id": "mulberry|ja|j:1581960|1|pupil",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1581960",
+   "word": "弟子",
+   "reading": "でし",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pupil; disciple; adherent; follower"
+   ],
+   "concept": "pupil",
+   "picture": "pupil",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 122,
+   "id": "mulberry|ja|j:1590410|1|lump",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1590410",
+   "word": "塊",
+   "reading": "かたまり",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lump; mass; bundle; clump",
+    "2) group; crowd",
+    "3) embodiment (of an idea, quality, feeling etc.); personification"
+   ],
+   "concept": "lump",
+   "picture": "lump",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 123,
+   "id": "mulberry|ja|j:1590950|2|toast",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1590950",
+   "word": "乾杯",
+   "reading": "かんぱい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) cheers; bottoms-up; prosit",
+    "2) toast; drink (in honor or celebration of someone or something)",
+    "3) drinking one's glass dry"
+   ],
+   "concept": "toast",
+   "picture": "toast",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 124,
+   "id": "mulberry|ja|j:1592920|2|pray_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1592920",
+   "word": "乞う",
+   "reading": "こう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to beg; to ask; to request; to invite",
+    "2) to pray; to wish"
+   ],
+   "concept": "pray_to",
+   "picture": "pray",
+   "shows": "Religion General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 125,
+   "id": "mulberry|ja|j:1596440|1|noisy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1596440",
+   "word": "騒々しい",
+   "reading": "そうぞうしい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) noisy; loud; boisterous; clamorous",
+    "2) turbulent; unsettled; restless"
+   ],
+   "concept": "noisy",
+   "picture": "noisy",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 126,
+   "id": "mulberry|ja|j:1596830|1|cook_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1596830",
+   "word": "炊く",
+   "reading": "たく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to cook (grains, e.g. rice)",
+    "2) to boil; to simmer; to stew; to seethe",
+    "3) to get angry; to snap"
+   ],
+   "concept": "cook_to",
+   "picture": "cook",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 127,
+   "id": "mulberry|ja|j:1596840|2|heat_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1596840",
+   "word": "焚く",
+   "reading": "たく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to burn; to kindle; to light (a fire); to make (a fire)",
+    "2) to heat (a bath); to light (a stove); to stoke (a boiler)",
+    "3) to use (a camera flash)"
+   ],
+   "concept": "heat_to",
+   "picture": "heat",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 128,
+   "id": "mulberry|ja|j:1599580|1|what",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1599580",
+   "word": "何々",
+   "reading": "なになに",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) what",
+    "2) so-and-so; such and such; something (or other)",
+    "3) what?; wait; hang on",
+    "4) well, well; let's see",
+    "5) no; oh (not at all); please; there, there"
+   ],
+   "concept": "what",
+   "picture": "what",
+   "shows": "Question",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 129,
+   "id": "mulberry|ja|j:1599580|3|what",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1599580",
+   "word": "何々",
+   "reading": "なになに",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) what",
+    "2) so-and-so; such and such; something (or other)",
+    "3) what?; wait; hang on",
+    "4) well, well; let's see",
+    "5) no; oh (not at all); please; there, there"
+   ],
+   "concept": "what",
+   "picture": "what",
+   "shows": "Question",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 130,
+   "id": "mulberry|ja|j:1600920|1|busy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1600920",
+   "word": "話し中",
+   "reading": "はなしちゅう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) busy (phone)",
+    "2) in talks; discussion underway"
+   ],
+   "concept": "busy",
+   "picture": "busy",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 131,
+   "id": "mulberry|ja|j:1601690|2|next",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1601690",
+   "word": "引き続き",
+   "reading": "ひきつづき",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) continuously; continually; without a break",
+    "2) next; then; after that"
+   ],
+   "concept": "next",
+   "picture": "next",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 132,
+   "id": "mulberry|ja|j:1603720|1|son",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1603720",
+   "word": "坊ちゃん",
+   "reading": "ぼっちゃん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (another's) son; boy; young master",
+    "2) green young man from a well-to-do family; young man innocent of the ways of the world"
+   ],
+   "concept": "son",
+   "picture": "son",
+   "shows": "People Relationship",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 133,
+   "id": "mulberry|ja|j:1605370|1|kettle",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1605370",
+   "word": "薬缶",
+   "reading": "やかん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) kettle",
+    "2) bald head"
+   ],
+   "concept": "kettle",
+   "picture": "kettle",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 134,
+   "id": "mulberry|ja|j:1605700|1|quiet",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1605700",
+   "word": "悠々",
+   "reading": "ゆうゆう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) quiet; calm; leisurely; composed",
+    "2) easily; comfortably; without difficulty",
+    "3) distant; far-off; boundless; endless"
+   ],
+   "concept": "quiet",
+   "picture": "quiet",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 135,
+   "id": "mulberry|ja|j:1609860|1|salty",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1609860",
+   "word": "塩辛い",
+   "reading": "しおからい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) salty (taste); briny"
+   ],
+   "concept": "salty",
+   "picture": "salty",
+   "shows": "Food Feeding and eating",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 136,
+   "id": "mulberry|ja|j:1611370|1|date",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1611370",
+   "word": "日にち",
+   "reading": "ひにち",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) date (of a planned event, act, etc.); day",
+    "2) (number of) days"
+   ],
+   "concept": "date",
+   "picture": "date",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 137,
+   "id": "mulberry|ja|j:1612650|2|around",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1612650",
+   "word": "彼是",
+   "reading": "あれこれ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) this and that; this or that; one thing or another; this way and that",
+    "2) around; about; round about; roughly"
+   ],
+   "concept": "around",
+   "picture": "around",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 138,
+   "id": "mulberry|ja|j:1632880|1|across",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1632880",
+   "word": "越し",
+   "reading": "ごし",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) across; over; beyond; through",
+    "2) throughout (a period of time); for"
+   ],
+   "concept": "across",
+   "picture": "across",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 139,
+   "id": "mulberry|ja|j:2082140|1|large",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2082140",
+   "word": "大",
+   "reading": "おお",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) large; big; great; major",
+    "2) older; senior",
+    "3) final; ultimate",
+    "4) rough; broad; general"
+   ],
+   "concept": "large",
+   "picture": "large",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 140,
+   "id": "mulberry|ja|j:2227930|1|outside",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2227930",
+   "word": "外",
+   "reading": "がい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) outside ...; beyond ...; not included in ..."
+   ],
+   "concept": "outside",
+   "picture": "outside",
+   "shows": "Descriptive Position",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 141,
+   "id": "mulberry|ja|j:2611890|3|sprinkle_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:2611890",
+   "word": "蒔く",
+   "reading": "まく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) to sow; to plant; to seed",
+    "2) to sow (the seeds of; e.g. conflict)",
+    "3) to sprinkle (gold or silver powder on lacquerware)"
+   ],
+   "concept": "sprinkle_to",
+   "picture": "sprinkle",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 142,
+   "id": "openmoji|ja|j:1013970|1|1F9CA",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1013970",
+   "word": "アイス",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ice",
+    "2) ice cream",
+    "3) ice pop; ice lolly; popsicle",
+    "4) cold; iced (e.g. iced tea, iced coffee)",
+    "5) ice (stimulant drug)",
+    "6) usurer; usury; loansharking"
+   ],
+   "concept": "1F9CA",
+   "picture": "ice",
+   "shows": "food-drink: drink",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 143,
+   "id": "openmoji|ja|j:1013970|2|1F368",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1013970",
+   "word": "アイス",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) ice",
+    "2) ice cream",
+    "3) ice pop; ice lolly; popsicle",
+    "4) cold; iced (e.g. iced tea, iced coffee)",
+    "5) ice (stimulant drug)",
+    "6) usurer; usury; loansharking"
+   ],
+   "concept": "1F368",
+   "picture": "ice cream",
+   "shows": "food-drink: food-sweet",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 144,
+   "id": "openmoji|ja|j:1013970|5|1F9CA",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1013970",
+   "word": "アイス",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) ice",
+    "2) ice cream",
+    "3) ice pop; ice lolly; popsicle",
+    "4) cold; iced (e.g. iced tea, iced coffee)",
+    "5) ice (stimulant drug)",
+    "6) usurer; usury; loansharking"
+   ],
+   "concept": "1F9CA",
+   "picture": "ice",
+   "shows": "food-drink: drink",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 145,
+   "id": "openmoji|ja|j:1024950|1|1F469",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1024950",
+   "word": "ウーマン",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) woman"
+   ],
+   "concept": "1F469",
+   "picture": "woman",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 146,
+   "id": "openmoji|ja|j:1028990|2|1F3F7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1028990",
+   "word": "エチケット",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) politeness; good manners; courtesy; etiquette",
+    "2) (wine) label"
+   ],
+   "concept": "1F3F7",
+   "picture": "label",
+   "shows": "objects: book-paper",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 147,
+   "id": "openmoji|ja|j:1029150|8|1F573",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1029150",
+   "word": "Ｈ",
+   "reading": "エッチ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 8,
+   "senses": [
+    "1) H; h",
+    "2) indecent; lewd; sexy; dirty",
+    "3) (having) sex",
+    "4) pervert",
+    "5) nth year in the Heisei era (1989.1.8-2019.4.30)",
+    "6) hour"
+   ],
+   "concept": "1F573",
+   "picture": "hole",
+   "shows": "smileys-emotion: emotion",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 148,
+   "id": "openmoji|ja|j:1040680|1|1F511",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1040680",
+   "word": "キー",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) key (for a lock)",
+    "2) key (of a piano, organ, computer keyboard, etc.)",
+    "3) key",
+    "4) key (to solving something); clue",
+    "5) key (person, point, etc.); most important"
+   ],
+   "concept": "1F511",
+   "picture": "key",
+   "shows": "objects: lock",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 149,
+   "id": "openmoji|ja|j:1040680|2|1F511",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1040680",
+   "word": "キー",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) key (for a lock)",
+    "2) key (of a piano, organ, computer keyboard, etc.)",
+    "3) key",
+    "4) key (to solving something); clue",
+    "5) key (person, point, etc.); most important"
+   ],
+   "concept": "1F511",
+   "picture": "key",
+   "shows": "objects: lock",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 150,
+   "id": "openmoji|ja|j:1040680|3|1F511",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1040680",
+   "word": "キー",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) key (for a lock)",
+    "2) key (of a piano, organ, computer keyboard, etc.)",
+    "3) key",
+    "4) key (to solving something); clue",
+    "5) key (person, point, etc.); most important"
+   ],
+   "concept": "1F511",
+   "picture": "key",
+   "shows": "objects: lock",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 151,
+   "id": "openmoji|ja|j:1040680|4|1F511",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1040680",
+   "word": "キー",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) key (for a lock)",
+    "2) key (of a piano, organ, computer keyboard, etc.)",
+    "3) key",
+    "4) key (to solving something); clue",
+    "5) key (person, point, etc.); most important"
+   ],
+   "concept": "1F511",
+   "picture": "key",
+   "shows": "objects: lock",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 152,
+   "id": "openmoji|ja|j:1040680|5|1F511",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1040680",
+   "word": "キー",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) key (for a lock)",
+    "2) key (of a piano, organ, computer keyboard, etc.)",
+    "3) key",
+    "4) key (to solving something); clue",
+    "5) key (person, point, etc.); most important"
+   ],
+   "concept": "1F511",
+   "picture": "key",
+   "shows": "objects: lock",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 153,
+   "id": "openmoji|ja|j:1050310|1|1F9D1-200D-1F373",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1050310",
+   "word": "コック",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cook; chef"
+   ],
+   "concept": "1F9D1-200D-1F373",
+   "picture": "cook",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 154,
+   "id": "openmoji|ja|j:1057960|1|1F9D1-200D-1F4BC",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1057960",
+   "word": "サラリーマン",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) office worker; company employee; company man; salaryman"
+   ],
+   "concept": "1F9D1-200D-1F4BC",
+   "picture": "office worker",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 155,
+   "id": "openmoji|ja|j:1067480|1|1F9E3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1067480",
+   "word": "スカーフ",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) scarf (esp. a lightweight summer scarf worn by women)"
+   ],
+   "concept": "1F9E3",
+   "picture": "scarf",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 156,
+   "id": "openmoji|ja|j:1068230|1|1F3EB",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1068230",
+   "word": "スクール",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) school"
+   ],
+   "concept": "1F3EB",
+   "picture": "school",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 157,
+   "id": "openmoji|ja|j:1072240|0|1F508",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1072240",
+   "word": "スピーカー",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) speaker"
+   ],
+   "concept": "1F508",
+   "picture": "speaker low volume",
+   "shows": "objects: sound",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 158,
+   "id": "openmoji|ja|j:1077720|1|1F3AB",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1077720",
+   "word": "チケット",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ticket"
+   ],
+   "concept": "1F3AB",
+   "picture": "ticket",
+   "shows": "activities: event",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 159,
+   "id": "openmoji|ja|j:1091130|0|1F60A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1091130",
+   "word": "ニコニコ",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) with a friendly grin; smilingly"
+   ],
+   "concept": "1F60A",
+   "picture": "smiling face with smiling eyes",
+   "shows": "smileys-emotion: face-smiling",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 160,
+   "id": "openmoji|ja|j:1098340|1|1FAA3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1098340",
+   "word": "馬穴",
+   "reading": "バケツ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bucket; pail"
+   ],
+   "concept": "1FAA3",
+   "picture": "bucket",
+   "shows": "objects: household",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 161,
+   "id": "openmoji|ja|j:1098660|6|1F3CD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1098660",
+   "word": "バタバタ",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 6,
+   "senses": [
+    "1) flapping; rattling; fluttering",
+    "2) (running) with a clatter; noisily; thrashing (around); floundering",
+    "3) (falling) one after another; in quick succession",
+    "4) busily; hurriedly; in a fluster; in a rush",
+    "5) quickly; briskly; with dispatch",
+    "6) motorcycle; three-wheeler truck"
+   ],
+   "concept": "1F3CD",
+   "picture": "motorcycle",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 162,
+   "id": "openmoji|ja|j:1101070|1|1F967",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1101070",
+   "word": "パイ",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pie; tart",
+    "2) palmier (pastry)"
+   ],
+   "concept": "1F967",
+   "picture": "pie",
+   "shows": "food-drink: food-sweet",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 163,
+   "id": "openmoji|ja|j:1118780|1|1F681",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1118780",
+   "word": "ヘリコプター",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) helicopter"
+   ],
+   "concept": "1F681",
+   "picture": "helicopter",
+   "shows": "travel-places: transport-air",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 164,
+   "id": "openmoji|ja|j:1126980|1|2796",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1126980",
+   "word": "マイナス",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) minus; subtraction; taking away",
+    "2) negative (number)",
+    "3) deficit; loss",
+    "4) disadvantage; drawback; handicap",
+    "5) negative charge; cathode; negative terminal; negative pole",
+    "6) minus sign; negative sign"
+   ],
+   "concept": "2796",
+   "picture": "minus",
+   "shows": "symbols: math",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 165,
+   "id": "openmoji|ja|j:1129210|1|1F9E3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1129210",
+   "word": "マフラー",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (thick) scarf; muffler",
+    "2) muffler (for a vehicle exhaust); silencer"
+   ],
+   "concept": "1F9E3",
+   "picture": "scarf",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 166,
+   "id": "openmoji|ja|j:1134480|1|E1C8",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1134480",
+   "word": "モーター",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) motor; engine"
+   ],
+   "concept": "E1C8",
+   "picture": "motor",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 167,
+   "id": "openmoji|ja|j:1135680|1|1F69D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1135680",
+   "word": "モノレール",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) monorail"
+   ],
+   "concept": "1F69D",
+   "picture": "monorail",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 168,
+   "id": "openmoji|ja|j:1142880|1|1F380",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1142880",
+   "word": "リボン",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ribbon"
+   ],
+   "concept": "1F380",
+   "picture": "ribbon",
+   "shows": "activities: event",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 169,
+   "id": "openmoji|ja|j:1147870|1|1F916",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1147870",
+   "word": "ロボット",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) robot",
+    "2) (mere) puppet; pawn; figurehead"
+   ],
+   "concept": "1F916",
+   "picture": "robot",
+   "shows": "smileys-emotion: face-costume",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 170,
+   "id": "openmoji|ja|j:1149240|1|1F457",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1149240",
+   "word": "ワンピース",
+   "reading": "",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dress",
+    "2) one-piece (e.g. swimsuit)"
+   ],
+   "concept": "1F457",
+   "picture": "dress",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 171,
+   "id": "openmoji|ja|j:1167270|3|1F3EB",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1167270",
+   "word": "一流",
+   "reading": "いちりゅう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) first-class; first-rate; top-flight; top-ranking",
+    "2) characteristic (of); peculiar (to); unique (to)",
+    "3) school (e.g. of flower arrangement)",
+    "4) one flag; one banner; one streamer"
+   ],
+   "concept": "1F3EB",
+   "picture": "school",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 172,
+   "id": "openmoji|ja|j:1181560|1|1F478",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1181560",
+   "word": "王女",
+   "reading": "おうじょ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) princess"
+   ],
+   "concept": "1F478",
+   "picture": "princess",
+   "shows": "people-body: person-role",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 173,
+   "id": "openmoji|ja|j:1191750|1|1F3E0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1191750",
+   "word": "家",
+   "reading": "け",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) house; family"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 174,
+   "id": "openmoji|ja|j:1191780|1|1F3E0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1191780",
+   "word": "家屋",
+   "reading": "かおく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) house; building"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 175,
+   "id": "openmoji|ja|j:1193910|1|1F30B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1193910",
+   "word": "火山",
+   "reading": "かざん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) volcano"
+   ],
+   "concept": "1F30B",
+   "picture": "volcano",
+   "shows": "travel-places: place-geographic",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 176,
+   "id": "openmoji|ja|j:1194580|1|1F386",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1194580",
+   "word": "花火",
+   "reading": "はなび",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fireworks"
+   ],
+   "concept": "1F386",
+   "picture": "fireworks",
+   "shows": "activities: event",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 177,
+   "id": "openmoji|ja|j:1196540|1|1F99F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1196540",
+   "word": "蚊",
+   "reading": "か",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mosquito"
+   ],
+   "concept": "1F99F",
+   "picture": "mosquito",
+   "shows": "animals-nature: animal-bug",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 178,
+   "id": "openmoji|ja|j:1214560|1|1F96B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1214560",
+   "word": "缶詰",
+   "reading": "かんづめ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) canned food; tinned food",
+    "2) confining someone (e.g. so they can concentrate on work)",
+    "3) being stuck in a confined space"
+   ],
+   "concept": "1F96B",
+   "picture": "canned food",
+   "shows": "food-drink: food-prepared",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 179,
+   "id": "openmoji|ja|j:1220880|1|1F682",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1220880",
+   "word": "機関車",
+   "reading": "きかんしゃ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) locomotive; (train) engine"
+   ],
+   "concept": "1F682",
+   "picture": "locomotive",
+   "shows": "travel-places: transport-ground",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 180,
+   "id": "openmoji|ja|j:1224260|1|1F422",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1224260",
+   "word": "亀",
+   "reading": "かめ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tortoise; turtle",
+    "2) heavy drinker",
+    "3) turtle crest; turtle mon"
+   ],
+   "concept": "1F422",
+   "picture": "turtle",
+   "shows": "animals-nature: animal-reptile",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 181,
+   "id": "openmoji|ja|j:1225940|1|1F41C",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1225940",
+   "word": "蟻",
+   "reading": "あり",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ant"
+   ],
+   "concept": "1F41C",
+   "picture": "ant",
+   "shows": "animals-nature: animal-bug",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 182,
+   "id": "openmoji|ja|j:1229100|1|1F691",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1229100",
+   "word": "救急車",
+   "reading": "きゅうきゅうしゃ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ambulance"
+   ],
+   "concept": "1F691",
+   "picture": "ambulance",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 183,
+   "id": "openmoji|ja|j:1234210|1|1F3C7",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1234210",
+   "word": "競馬",
+   "reading": "けいば",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) horse racing"
+   ],
+   "concept": "1F3C7",
+   "picture": "horse racing",
+   "shows": "people-body: person-sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 184,
+   "id": "openmoji|ja|j:1242750|1|E000",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1242750",
+   "word": "金魚",
+   "reading": "きんぎょ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) goldfish (Carassius auratus)"
+   ],
+   "concept": "E000",
+   "picture": "goldfish",
+   "shows": "extras-openmoji: animals-nature",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 185,
+   "id": "openmoji|ja|j:1252520|1|26A0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1252520",
+   "word": "警報",
+   "reading": "けいほう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) warning; alarm; alert"
+   ],
+   "concept": "26A0",
+   "picture": "warning",
+   "shows": "symbols: warning",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 186,
+   "id": "openmoji|ja|j:1255120|0|1FA78",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1255120",
+   "word": "血液",
+   "reading": "けつえき",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) blood"
+   ],
+   "concept": "1FA78",
+   "picture": "drop of blood",
+   "shows": "objects: medical",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 187,
+   "id": "openmoji|ja|j:1260660|1|1F52C",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1260660",
+   "word": "顕微鏡",
+   "reading": "けんびきょう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) microscope"
+   ],
+   "concept": "1F52C",
+   "picture": "microscope",
+   "shows": "objects: science",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 188,
+   "id": "openmoji|ja|j:1276110|1|1F484",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1276110",
+   "word": "口紅",
+   "reading": "くちべに",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lipstick"
+   ],
+   "concept": "1F484",
+   "picture": "lipstick",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 189,
+   "id": "openmoji|ja|j:1277980|1|1F9D1-200D-1F3ED",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1277980",
+   "word": "工員",
+   "reading": "こういん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) factory worker"
+   ],
+   "concept": "1F9D1-200D-1F3ED",
+   "picture": "factory worker",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 190,
+   "id": "openmoji|ja|j:1286160|2|1F451",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1286160",
+   "word": "国王",
+   "reading": "こくおう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) king; queen; monarch; sovereign",
+    "2) the Crown (as a focus of authority in the UK, etc.); the throne"
+   ],
+   "concept": "1F451",
+   "picture": "crown",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 191,
+   "id": "openmoji|ja|j:1288370|1|1F4BA",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1288370",
+   "word": "腰掛け",
+   "reading": "こしかけ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seat; bench",
+    "2) temporary job while looking for a better job or until one marries"
+   ],
+   "concept": "1F4BA",
+   "picture": "seat",
+   "shows": "travel-places: transport-air",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 192,
+   "id": "openmoji|ja|j:1296660|1|1FAB5",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1296660",
+   "word": "材木",
+   "reading": "ざいもく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wood (for building); lumber; timber"
+   ],
+   "concept": "1FAB5",
+   "picture": "wood",
+   "shows": "travel-places: place-building",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 193,
+   "id": "openmoji|ja|j:1301340|1|1F319",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1301340",
+   "word": "三日月",
+   "reading": "みかづき",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) crescent moon; young moon"
+   ],
+   "concept": "1F319",
+   "picture": "crescent moon",
+   "shows": "travel-places: sky-weather",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 194,
+   "id": "openmoji|ja|j:1313350|1|2699",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1313350",
+   "word": "歯車",
+   "reading": "はぐるま",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) gear; cogwheel",
+    "2) cog (in an organization, company, etc.); cog in the machine"
+   ],
+   "concept": "2699",
+   "picture": "gear",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 195,
+   "id": "openmoji|ja|j:1313350|2|2699",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1313350",
+   "word": "歯車",
+   "reading": "はぐるま",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) gear; cogwheel",
+    "2) cog (in an organization, company, etc.); cog in the machine"
+   ],
+   "concept": "2699",
+   "picture": "gear",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 196,
+   "id": "openmoji|ja|j:1317080|1|1F9F2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1317080",
+   "word": "磁石",
+   "reading": "じしゃく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) magnet",
+    "2) compass"
+   ],
+   "concept": "1F9F2",
+   "picture": "magnet",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 197,
+   "id": "openmoji|ja|j:1317080|2|1F9ED",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1317080",
+   "word": "磁石",
+   "reading": "じしゃく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) magnet",
+    "2) compass"
+   ],
+   "concept": "1F9ED",
+   "picture": "compass",
+   "shows": "travel-places: place-map",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 198,
+   "id": "openmoji|ja|j:1323280|1|1F6DE",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1323280",
+   "word": "車輪",
+   "reading": "しゃりん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (vehicle) wheel"
+   ],
+   "concept": "1F6DE",
+   "picture": "wheel",
+   "shows": "travel-places: transport-ground",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 199,
+   "id": "openmoji|ja|j:1328020|2|1F6BB",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1328020",
+   "word": "手洗い",
+   "reading": "てあらい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) washing one's hands; water (or basin, etc.) for washing one's hands",
+    "2) restroom; lavatory; toilet",
+    "3) hand-washing (laundry, etc.)"
+   ],
+   "concept": "1F6BB",
+   "picture": "restroom",
+   "shows": "symbols: transport-sign",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 200,
+   "id": "openmoji|ja|j:1330090|1|1F4DE",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1330090",
+   "word": "受話器",
+   "reading": "じゅわき",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (telephone) receiver"
+   ],
+   "concept": "1F4DE",
+   "picture": "telephone receiver",
+   "shows": "objects: phone",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 201,
+   "id": "openmoji|ja|j:1342110|1|1F46E",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1342110",
+   "word": "巡査",
+   "reading": "じゅんさ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) police officer; policeman; constable"
+   ],
+   "concept": "1F46E",
+   "picture": "police officer",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 202,
+   "id": "openmoji|ja|j:1345420|3|1F469",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1345420",
+   "word": "女房",
+   "reading": "にょうぼう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) wife (esp. one's own wife)",
+    "2) court lady; female court attache; woman who served at the imperial palace",
+    "3) woman (esp. as a love interest)"
+   ],
+   "concept": "1F469",
+   "picture": "woman",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 203,
+   "id": "openmoji|ja|j:1352030|1|1F514",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1352030",
+   "word": "鐘",
+   "reading": "かね",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bell (often a large hanging bell); chime"
+   ],
+   "concept": "1F514",
+   "picture": "bell",
+   "shows": "objects: sound",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 204,
+   "id": "openmoji|ja|j:1361590|0|1F684",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1361590",
+   "word": "新幹線",
+   "reading": "しんかんせん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) Shinkansen; bullet train"
+   ],
+   "concept": "1F684",
+   "picture": "high-speed train",
+   "shows": "travel-places: transport-ground",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 205,
+   "id": "openmoji|ja|j:1366250|1|E1D4",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1366250",
+   "word": "針金",
+   "reading": "はりがね",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wire"
+   ],
+   "concept": "E1D4",
+   "picture": "wire",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 206,
+   "id": "openmoji|ja|j:1372350|1|1F373",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1372350",
+   "word": "炊事",
+   "reading": "すいじ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cooking; kitchen work"
+   ],
+   "concept": "1F373",
+   "picture": "cooking",
+   "shows": "food-drink: food-prepared",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 207,
+   "id": "openmoji|ja|j:1372660|1|E181",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1372660",
+   "word": "酔っ払い",
+   "reading": "よっぱらい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) drunk person; (a) drunk",
+    "2) being drunk; getting drunk"
+   ],
+   "concept": "E181",
+   "picture": "drunk person",
+   "shows": "extras-openmoji: people",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 208,
+   "id": "openmoji|ja|j:1382090|1|1F6C3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1382090",
+   "word": "税関",
+   "reading": "ぜいかん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) customs; customs house"
+   ],
+   "concept": "1F6C3",
+   "picture": "customs",
+   "shows": "symbols: transport-sign",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 209,
+   "id": "openmoji|ja|j:1382590|1|1F9FC",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1382590",
+   "word": "石鹸",
+   "reading": "せっけん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) soap"
+   ],
+   "concept": "1F9FC",
+   "picture": "soap",
+   "shows": "objects: household",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 210,
+   "id": "openmoji|ja|j:1391880|1|1F6E4",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1391880",
+   "word": "線路",
+   "reading": "せんろ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) railway track; railway line; railroad; railway"
+   ],
+   "concept": "1F6E4",
+   "picture": "railway track",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 211,
+   "id": "openmoji|ja|j:1408280|1|1F941",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1408280",
+   "word": "太鼓",
+   "reading": "たいこ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) drum"
+   ],
+   "concept": "1F941",
+   "picture": "drum",
+   "shows": "objects: musical-instrument",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 212,
+   "id": "openmoji|ja|j:1410600|2|E0AF",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1410600",
+   "word": "待機",
+   "reading": "たいき",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) standing by; awaiting an opportunity; being on alert",
+    "2) quarantine"
+   ],
+   "concept": "E0AF",
+   "picture": "quarantine",
+   "shows": "extras-openmoji: emergency",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 213,
+   "id": "openmoji|ja|j:1433880|3|1FA9D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1433880",
+   "word": "爪",
+   "reading": "つめ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) nail (e.g. fingernail, toenail); claw; talon; hoof",
+    "2) plectrum; pick",
+    "3) hook; clasp"
+   ],
+   "concept": "1FA9D",
+   "picture": "hook",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 214,
+   "id": "openmoji|ja|j:1435180|1|1FA92",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1435180",
+   "word": "剃刀",
+   "reading": "かみそり",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) razor",
+    "2) razor-sharp (mind, intellect, etc.); keen; astute; sharp",
+    "3) astute person; person of keen intellect"
+   ],
+   "concept": "1FA92",
+   "picture": "razor",
+   "shows": "objects: household",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 215,
+   "id": "openmoji|ja|j:1435180|2|1FA92",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1435180",
+   "word": "剃刀",
+   "reading": "かみそり",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) razor",
+    "2) razor-sharp (mind, intellect, etc.); keen; astute; sharp",
+    "3) astute person; person of keen intellect"
+   ],
+   "concept": "1FA92",
+   "picture": "razor",
+   "shows": "objects: household",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 216,
+   "id": "openmoji|ja|j:1435520|0|1F4CF",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1435520",
+   "word": "定規",
+   "reading": "じょうぎ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) (measuring) ruler"
+   ],
+   "concept": "1F4CF",
+   "picture": "straight ruler",
+   "shows": "objects: office",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 217,
+   "id": "openmoji|ja|j:1436480|1|1FA9C",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1436480",
+   "word": "梯子",
+   "reading": "はしご",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ladder",
+    "2) stairs",
+    "3) going to several places in succession (e.g. barhopping)"
+   ],
+   "concept": "1FA9C",
+   "picture": "ladder",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 218,
+   "id": "openmoji|ja|j:1439170|0|1F47C",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1439170",
+   "word": "天使",
+   "reading": "てんし",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) angel"
+   ],
+   "concept": "1F47C",
+   "picture": "baby angel",
+   "shows": "people-body: person-fantasy",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 219,
+   "id": "openmoji|ja|j:1443170|1|1F4A1",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1443170",
+   "word": "電球",
+   "reading": "でんきゅう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) light bulb"
+   ],
+   "concept": "1F4A1",
+   "picture": "light bulb",
+   "shows": "objects: light-video",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 220,
+   "id": "openmoji|ja|j:1443620|1|1F50B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1443620",
+   "word": "電池",
+   "reading": "でんち",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) battery; cell"
+   ],
+   "concept": "1F50B",
+   "picture": "battery",
+   "shows": "objects: computer",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 221,
+   "id": "openmoji|ja|j:1463740|1|1F308",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1463740",
+   "word": "虹",
+   "reading": "にじ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rainbow"
+   ],
+   "concept": "1F308",
+   "picture": "rainbow",
+   "shows": "travel-places: sky-weather",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 222,
+   "id": "openmoji|ja|j:1463790|1|1F305",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1463790",
+   "word": "日の出",
+   "reading": "ひので",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sunrise"
+   ],
+   "concept": "1F305",
+   "picture": "sunrise",
+   "shows": "travel-places: place-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 223,
+   "id": "openmoji|ja|j:1463800|1|1F307",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1463800",
+   "word": "日の入り",
+   "reading": "ひのいり",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sunset"
+   ],
+   "concept": "1F307",
+   "picture": "sunset",
+   "shows": "travel-places: place-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 224,
+   "id": "openmoji|ja|j:1474220|1|E32B",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1474220",
+   "word": "秤",
+   "reading": "はかり",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) scales; weighing machine"
+   ],
+   "concept": "E32B",
+   "picture": "scales",
+   "shows": "extras-openmoji: healthcare",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 225,
+   "id": "openmoji|ja|j:1477090|3|1F451",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1477090",
+   "word": "鉢",
+   "reading": "はち",
+   "sources": [
+    "n2"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) bowl; pot; basin",
+    "2) (plant) pot; flowerpot",
+    "3) crown (of the head); skull"
+   ],
+   "concept": "1F451",
+   "picture": "crown",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 226,
+   "id": "openmoji|ja|j:1478550|1|1F9AD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1478550",
+   "word": "判子",
+   "reading": "はんこ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seal (used in lieu of a signature); stamp; chop"
+   ],
+   "concept": "1F9AD",
+   "picture": "seal",
+   "shows": "animals-nature: animal-marine",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 227,
+   "id": "openmoji|ja|j:1478560|1|1F9D1-200D-2696-FE0F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1478560",
+   "word": "判事",
+   "reading": "はんじ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) judge; judiciary"
+   ],
+   "concept": "1F9D1-200D-2696-FE0F",
+   "picture": "judge",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 228,
+   "id": "openmoji|ja|j:1499940|1|1F388",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1499940",
+   "word": "風船",
+   "reading": "ふうせん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) balloon (toy or decoration)",
+    "2) balloon (hot-air or gas)"
+   ],
+   "concept": "1F388",
+   "picture": "balloon",
+   "shows": "activities: event",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 229,
+   "id": "openmoji|ja|j:1499940|2|1F388",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1499940",
+   "word": "風船",
+   "reading": "ふうせん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) balloon (toy or decoration)",
+    "2) balloon (hot-air or gas)"
+   ],
+   "concept": "1F388",
+   "picture": "balloon",
+   "shows": "activities: event",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 230,
+   "id": "openmoji|ja|j:1504610|0|26F2",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1504610",
+   "word": "噴水",
+   "reading": "ふんすい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) water fountain"
+   ],
+   "concept": "26F2",
+   "picture": "fountain",
+   "shows": "travel-places: place-other",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 231,
+   "id": "openmoji|ja|j:1512520|1|1F6BD",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1512520",
+   "word": "便所",
+   "reading": "べんじょ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) toilet; lavatory; water closet; restroom"
+   ],
+   "concept": "1F6BD",
+   "picture": "toilet",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 232,
+   "id": "openmoji|ja|j:1515530|1|1F52A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1515530",
+   "word": "包丁",
+   "reading": "ほうちょう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) kitchen knife",
+    "2) cooking; food"
+   ],
+   "concept": "1F52A",
+   "picture": "kitchen knife",
+   "shows": "food-drink: dishware",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 233,
+   "id": "openmoji|ja|j:1519050|2|1F466",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1519050",
+   "word": "坊さん",
+   "reading": "ぼうさん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) Buddhist priest; monk",
+    "2) boy"
+   ],
+   "concept": "1F466",
+   "picture": "boy",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 234,
+   "id": "openmoji|ja|j:1519060|1|1F466",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1519060",
+   "word": "坊や",
+   "reading": "ぼうや",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) boy; son; child",
+    "2) mere boy; stripling; greenhorn"
+   ],
+   "concept": "1F466",
+   "picture": "boy",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 235,
+   "id": "openmoji|ja|j:1519650|1|1F52D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1519650",
+   "word": "望遠鏡",
+   "reading": "ぼうえんきょう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) telescope"
+   ],
+   "concept": "1F52D",
+   "picture": "telescope",
+   "shows": "objects: science",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 236,
+   "id": "openmoji|ja|j:1523700|2|1F46A",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1523700",
+   "word": "盆",
+   "reading": "ぼん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) tray",
+    "2) family; household",
+    "3) Obon; Bon Festival; Lantern Festival; Festival of the Dead",
+    "4) gambler's den"
+   ],
+   "concept": "1F46A",
+   "picture": "family",
+   "shows": "people-body: person-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 237,
+   "id": "openmoji|ja|j:1529880|1|267E",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1529880",
+   "word": "無限",
+   "reading": "むげん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) infinity; infinitude; eternity",
+    "2) infinite; limitless"
+   ],
+   "concept": "267E",
+   "picture": "infinity",
+   "shows": "symbols: math",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 238,
+   "id": "openmoji|ja|j:1533860|0|1F9F6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1533860",
+   "word": "毛糸",
+   "reading": "けいと",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) knitting wool; woolen yarn; woollen yarn"
+   ],
+   "concept": "1F9F6",
+   "picture": "yarn",
+   "shows": "activities: arts-crafts",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 239,
+   "id": "openmoji|ja|j:1535340|1|23F0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1535340",
+   "word": "目覚まし",
+   "reading": "めざまし",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) alarm clock",
+    "2) waking up; keeping oneself awake",
+    "3) early-morning treat (traditionally given to children in some parts of Japan); wake-up sweet"
+   ],
+   "concept": "23F0",
+   "picture": "alarm clock",
+   "shows": "travel-places: time",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 240,
+   "id": "openmoji|ja|j:1538810|1|E30D",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1538810",
+   "word": "輸血",
+   "reading": "ゆけつ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) blood transfusion"
+   ],
+   "concept": "E30D",
+   "picture": "blood transfusion",
+   "shows": "extras-openmoji: healthcare",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 241,
+   "id": "openmoji|ja|j:1542750|0|1F307",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1542750",
+   "word": "夕日",
+   "reading": "ゆうひ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) evening sun; setting sun"
+   ],
+   "concept": "1F307",
+   "picture": "sunset",
+   "shows": "travel-places: place-other",
+   "score": 90,
+   "basis": "name",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 242,
+   "id": "openmoji|ja|j:1542820|1|1F6BF",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1542820",
+   "word": "夕立",
+   "reading": "ゆうだち",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (sudden, heavy) shower (on a summer afternoon or evening); evening shower"
+   ],
+   "concept": "1F6BF",
+   "picture": "shower",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 243,
+   "id": "openmoji|ja|j:1552650|0|1FAD4",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1552650",
+   "word": "溜まる",
+   "reading": "たまる",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to collect; to gather; to save; to accumulate"
+   ],
+   "concept": "1FAD4",
+   "picture": "tamale",
+   "shows": "food-drink: food-prepared",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 244,
+   "id": "openmoji|ja|j:1554750|1|1F9FE",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1554750",
+   "word": "領収",
+   "reading": "りょうしゅう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) receipt (of money); receiving"
+   ],
+   "concept": "1F9FE",
+   "picture": "receipt",
+   "shows": "objects: money",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 245,
+   "id": "openmoji|ja|j:1557580|1|1F514",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1557580",
+   "word": "鈴",
+   "reading": "すず",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bell (often globular)"
+   ],
+   "concept": "1F514",
+   "picture": "bell",
+   "shows": "objects: sound",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 246,
+   "id": "openmoji|ja|j:1559090|1|1F9F1",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1559090",
+   "word": "煉瓦",
+   "reading": "れんが",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) brick"
+   ],
+   "concept": "1F9F1",
+   "picture": "brick",
+   "shows": "travel-places: place-building",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 247,
+   "id": "openmoji|ja|j:1561240|1|1F56F",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1561240",
+   "word": "蝋燭",
+   "reading": "ろうそく",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) candle"
+   ],
+   "concept": "1F56F",
+   "picture": "candle",
+   "shows": "objects: light-video",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 248,
+   "id": "openmoji|ja|j:1566500|1|1F9F9",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1566500",
+   "word": "箒",
+   "reading": "ほうき",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) broom"
+   ],
+   "concept": "1F9F9",
+   "picture": "broom",
+   "shows": "objects: household",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 249,
+   "id": "openmoji|ja|j:1569810|0|1F635",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1569810",
+   "word": "眩暈",
+   "reading": "めまい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) dizziness; giddiness; vertigo"
+   ],
+   "concept": "1F635",
+   "picture": "face with crossed-out eyes",
+   "shows": "smileys-emotion: face-unwell",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 250,
+   "id": "openmoji|ja|j:1577620|2|1F451",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1577620",
+   "word": "冠",
+   "reading": "かんむり",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) traditional cap worn by Shinto clergy and courtiers",
+    "2) crown; diadem; coronet",
+    "3) top kanji radical",
+    "4) first verse of a haikai, etc.",
+    "5) best; peerless; first",
+    "6) name; title; named sponsorship of a program, event, team, etc."
+   ],
+   "concept": "1F451",
+   "picture": "crown",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 251,
+   "id": "openmoji|ja|j:1580570|1|1F6CF",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1580570",
+   "word": "寝台",
+   "reading": "しんだい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bed; couch"
+   ],
+   "concept": "1F6CF",
+   "picture": "bed",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 252,
+   "id": "openmoji|ja|j:1581330|1|1F463",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1581330",
+   "word": "足跡",
+   "reading": "あしあと",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) footprints",
+    "2) record of page visitors (e.g. in social networking sites)"
+   ],
+   "concept": "1F463",
+   "picture": "footprints",
+   "shows": "people-body: person-symbol",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 253,
+   "id": "openmoji|ja|j:1581690|1|1F595",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1581690",
+   "word": "中指",
+   "reading": "なかゆび",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) middle finger; long finger; second finger; tall finger",
+    "2) middle toe; third toe"
+   ],
+   "concept": "1F595",
+   "picture": "middle finger",
+   "shows": "people-body: hand-single-finger",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 254,
+   "id": "openmoji|ja|j:1585010|2|1F511",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1585010",
+   "word": "螺子",
+   "reading": "ねじ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) screw",
+    "2) key (of a clock, watch, etc.); spring"
+   ],
+   "concept": "1F511",
+   "picture": "key",
+   "shows": "objects: lock",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 255,
+   "id": "openmoji|ja|j:1587840|2|26B0",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1587840",
+   "word": "入れ物",
+   "reading": "いれもの",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) container; case; receptacle",
+    "2) coffin; casket"
+   ],
+   "concept": "26B0",
+   "picture": "coffin",
+   "shows": "objects: other-object",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 256,
+   "id": "openmoji|ja|j:1587970|2|1FAB4",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1587970",
+   "word": "植木",
+   "reading": "うえき",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) garden plant; garden tree",
+    "2) potted plant"
+   ],
+   "concept": "1FAB4",
+   "picture": "potted plant",
+   "shows": "animals-nature: plant-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 257,
+   "id": "openmoji|ja|j:1590080|0|2716",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1590080",
+   "word": "掛け算",
+   "reading": "かけざん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) multiplication"
+   ],
+   "concept": "2716",
+   "picture": "multiply",
+   "shows": "symbols: math",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 258,
+   "id": "openmoji|ja|j:1596700|1|1F9EE",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1596700",
+   "word": "算盤",
+   "reading": "そろばん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) abacus; soroban",
+    "2) calculation (esp. of profit and loss); reckoning"
+   ],
+   "concept": "1F9EE",
+   "picture": "abacus",
+   "shows": "objects: computer",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 259,
+   "id": "openmoji|ja|j:1596700|2|1F9EE",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1596700",
+   "word": "算盤",
+   "reading": "そろばん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) abacus; soroban",
+    "2) calculation (esp. of profit and loss); reckoning"
+   ],
+   "concept": "1F9EE",
+   "picture": "abacus",
+   "shows": "objects: computer",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 260,
+   "id": "openmoji|ja|j:1598330|1|1F4D3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1598330",
+   "word": "手帳",
+   "reading": "てちょう",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) notebook; memo pad; (pocket) diary",
+    "2) certificate",
+    "3) identification card"
+   ],
+   "concept": "1F4D3",
+   "picture": "notebook",
+   "shows": "objects: book-paper",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 261,
+   "id": "openmoji|ja|j:1600460|2|E1C3",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1600460",
+   "word": "乗り換え",
+   "reading": "のりかえ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) transfer (trains, buses, etc.); change; connection",
+    "2) switch (to another ideology, party, system, method, etc.); change; conversion",
+    "3) switching (stock)",
+    "4) chromosomal crossover; crossing over"
+   ],
+   "concept": "E1C3",
+   "picture": "switch",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 262,
+   "id": "openmoji|ja|j:1601350|1|1F64C",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1601350",
+   "word": "万歳",
+   "reading": "ばんざい",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) banzai; hurray; hurrah; hooray",
+    "2) something to cheer about; something worthy of celebration",
+    "3) giving up; throwing one's hands up",
+    "4) eternal life and prosperity"
+   ],
+   "concept": "1F64C",
+   "picture": "raising hands",
+   "shows": "people-body: hands",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "several-senses"
+   ]
+  },
+  {
+   "i": 263,
+   "id": "openmoji|ja|j:1602150|2|1F467",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1602150",
+   "word": "姫",
+   "reading": "ひめ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) young lady of noble birth; princess (esp. in Western contexts, tales, etc.)",
+    "2) girl",
+    "3) small; cute; lesser (in names of species)",
+    "4) prostitute"
+   ],
+   "concept": "1F467",
+   "picture": "girl",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 264,
+   "id": "openmoji|ja|j:1606880|1|2797",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1606880",
+   "word": "割り算",
+   "reading": "わりざん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) division"
+   ],
+   "concept": "2797",
+   "picture": "divide",
+   "shows": "symbols: math",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 265,
+   "id": "openmoji|ja|j:1611440|1|1F9B6",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1611440",
+   "word": "麓",
+   "reading": "ふもと",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) foot (of a mountain or hill); bottom; base"
+   ],
+   "concept": "1F9B6",
+   "picture": "foot",
+   "shows": "people-body: body-parts",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 266,
+   "id": "openmoji|ja|j:1612130|1|1F375",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1612130",
+   "word": "湯のみ",
+   "reading": "ゆのみ",
+   "sources": [
+    "n2"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) teacup"
+   ],
+   "concept": "1F375",
+   "picture": "teacup without handle",
+   "shows": "food-drink: drink",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 267,
+   "id": "openmoji|ja|j:1956550|2|E100",
+   "pack": "openmoji",
+   "language": "ja",
+   "target": "j:1956550",
+   "word": "栓",
+   "reading": "せん",
+   "sources": [
+    "n2"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) stopper; cork; plug; bung",
+    "2) tap; faucet; stopcock"
+   ],
+   "concept": "E100",
+   "picture": "tap",
+   "shows": "extras-openmoji: interaction",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 268,
+   "id": "mulberry|ja|j:1032990|2|open",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1032990",
+   "word": "オープン",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) opening (a new store, golf course, runway, etc.)",
+    "2) open; frank; approachable; open-hearted",
+    "3) open (car, collar, tournament, etc.)"
+   ],
+   "concept": "open",
+   "picture": "open",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 269,
+   "id": "mulberry|ja|j:1032990|3|open",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1032990",
+   "word": "オープン",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) opening (a new store, golf course, runway, etc.)",
+    "2) open; frank; approachable; open-hearted",
+    "3) open (car, collar, tournament, etc.)"
+   ],
+   "concept": "open",
+   "picture": "open",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 270,
+   "id": "mulberry|ja|j:1035860|1|orange",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1035860",
+   "word": "オレンジ",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) orange (fruit, colour)"
+   ],
+   "concept": "orange",
+   "picture": "orange",
+   "shows": "Food Fruit",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 271,
+   "id": "mulberry|ja|j:1037630|1|cut",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1037630",
+   "word": "カット",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cut; cutting",
+    "2) omission; cutting; reduction",
+    "3) haircut",
+    "4) (continuous) shot (in a film or TV show)",
+    "5) illustration (in a book, newspaper, etc.); cut",
+    "6) cut (shot; in tennis, table tennis, etc.); chop"
+   ],
+   "concept": "cut",
+   "picture": "cut",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 272,
+   "id": "mulberry|ja|j:1037630|3|haircut",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1037630",
+   "word": "カット",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) cut; cutting",
+    "2) omission; cutting; reduction",
+    "3) haircut",
+    "4) (continuous) shot (in a film or TV show)",
+    "5) illustration (in a book, newspaper, etc.); cut",
+    "6) cut (shot; in tennis, table tennis, etc.); chop"
+   ],
+   "concept": "haircut",
+   "picture": "haircut",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 273,
+   "id": "mulberry|ja|j:1037630|6|cut",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1037630",
+   "word": "カット",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 6,
+   "senses": [
+    "1) cut; cutting",
+    "2) omission; cutting; reduction",
+    "3) haircut",
+    "4) (continuous) shot (in a film or TV show)",
+    "5) illustration (in a book, newspaper, etc.); cut",
+    "6) cut (shot; in tennis, table tennis, etc.); chop"
+   ],
+   "concept": "cut",
+   "picture": "cut",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 274,
+   "id": "mulberry|ja|j:1037630|9|cut",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1037630",
+   "word": "カット",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 9,
+   "senses": [
+    "1) cut; cutting",
+    "2) omission; cutting; reduction",
+    "3) haircut",
+    "4) (continuous) shot (in a film or TV show)",
+    "5) illustration (in a book, newspaper, etc.); cut",
+    "6) cut (shot; in tennis, table tennis, etc.); chop"
+   ],
+   "concept": "cut",
+   "picture": "cut",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 275,
+   "id": "mulberry|ja|j:1040530|1|garage",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1040530",
+   "word": "ガレージ",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) garage"
+   ],
+   "concept": "garage",
+   "picture": "garage",
+   "shows": "Building Residential",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 276,
+   "id": "mulberry|ja|j:1045280|1|crane",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1045280",
+   "word": "クレーン",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) crane (machine)"
+   ],
+   "concept": "crane",
+   "picture": "crane",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 277,
+   "id": "mulberry|ja|j:1065840|1|jacket",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1065840",
+   "word": "ジャンパー",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (short) jacket; blouson; windbreaker; jumper",
+    "2) ski jumper; jumping event athlete",
+    "3) jumper lead; jumper wire"
+   ],
+   "concept": "jacket",
+   "picture": "jacket",
+   "shows": "Clothes General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 278,
+   "id": "mulberry|ja|j:1071540|2|straw",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1071540",
+   "word": "ストロー",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) drinking straw",
+    "2) straw"
+   ],
+   "concept": "straw",
+   "picture": "straw",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 279,
+   "id": "mulberry|ja|j:1072690|1|spring",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1072690",
+   "word": "スプリング",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (coil) spring",
+    "2) spring (season)",
+    "3) light overcoat (worn in spring and autumn); topcoat"
+   ],
+   "concept": "spring",
+   "picture": "spring",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 280,
+   "id": "mulberry|ja|j:1072690|2|spring",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1072690",
+   "word": "スプリング",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (coil) spring",
+    "2) spring (season)",
+    "3) light overcoat (worn in spring and autumn); topcoat"
+   ],
+   "concept": "spring",
+   "picture": "spring",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 281,
+   "id": "mulberry|ja|j:1075990|1|timer_2",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1075990",
+   "word": "タイマー",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) timer; time switch",
+    "2) stopwatch",
+    "3) time keeper",
+    "4) self-timer; (delay) timer"
+   ],
+   "concept": "timer_2",
+   "picture": "timer",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 282,
+   "id": "mulberry|ja|j:1076980|7|down",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1076980",
+   "word": "ダウン",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 7,
+   "senses": [
+    "1) fall; decrease; drop; going down",
+    "2) knocking down; flooring; being knocked down; being floored",
+    "3) being out of action (due to illness, exhaustion, etc.); being down (e.g. with a cold); being knocked out (from alcohol); being out of it",
+    "4) going down (of a computer system, server, etc.); crashing",
+    "5) (number of) outs",
+    "6) being down (in points, games, etc.); being behind; trailing"
+   ],
+   "concept": "down",
+   "picture": "down",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 283,
+   "id": "mulberry|ja|j:1076980|8|down",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1076980",
+   "word": "ダウン",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 8,
+   "senses": [
+    "1) fall; decrease; drop; going down",
+    "2) knocking down; flooring; being knocked down; being floored",
+    "3) being out of action (due to illness, exhaustion, etc.); being down (e.g. with a cold); being knocked out (from alcohol); being out of it",
+    "4) going down (of a computer system, server, etc.); crashing",
+    "5) (number of) outs",
+    "6) being down (in points, games, etc.); being behind; trailing"
+   ],
+   "concept": "down",
+   "picture": "down",
+   "shows": "Descriptive Direction",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 284,
+   "id": "mulberry|ja|j:1082850|1|dessert",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1082850",
+   "word": "デザート",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dessert"
+   ],
+   "concept": "dessert",
+   "picture": "dessert",
+   "shows": "Food Sweets and desserts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 285,
+   "id": "mulberry|ja|j:1088450|1|dry",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1088450",
+   "word": "ドライ",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dry",
+    "2) dry (tone, humour, etc.); unemotional; matter-of-fact; businesslike",
+    "3) dry (of alcohol)"
+   ],
+   "concept": "dry",
+   "picture": "dry",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 286,
+   "id": "mulberry|ja|j:1088450|2|dry",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1088450",
+   "word": "ドライ",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) dry",
+    "2) dry (tone, humour, etc.); unemotional; matter-of-fact; businesslike",
+    "3) dry (of alcohol)"
+   ],
+   "concept": "dry",
+   "picture": "dry",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 287,
+   "id": "mulberry|ja|j:1088450|3|dry",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1088450",
+   "word": "ドライ",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) dry",
+    "2) dry (tone, humour, etc.); unemotional; matter-of-fact; businesslike",
+    "3) dry (of alcohol)"
+   ],
+   "concept": "dry",
+   "picture": "dry",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 288,
+   "id": "mulberry|ja|j:1089070|1|drill_bit",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1089070",
+   "word": "ドリル",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) drill bit; drill",
+    "2) drill (practice)",
+    "3) drill (Mandrillus leucophaeus)"
+   ],
+   "concept": "drill_bit",
+   "picture": "drill_bit",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 289,
+   "id": "mulberry|ja|j:1107800|1|file",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1107800",
+   "word": "ファイル",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) file (for holding papers)",
+    "2) file (collection of documents); filing; keeping on file",
+    "3) file"
+   ],
+   "concept": "file",
+   "picture": "file",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 290,
+   "id": "mulberry|ja|j:1107800|2|file",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1107800",
+   "word": "ファイル",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) file (for holding papers)",
+    "2) file (collection of documents); filing; keeping on file",
+    "3) file"
+   ],
+   "concept": "file",
+   "picture": "file",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 291,
+   "id": "mulberry|ja|j:1107800|3|file",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1107800",
+   "word": "ファイル",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) file (for holding papers)",
+    "2) file (collection of documents); filing; keeping on file",
+    "3) file"
+   ],
+   "concept": "file",
+   "picture": "file",
+   "shows": "Tools Workshop",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 292,
+   "id": "mulberry|ja|j:1112990|1|front",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1112990",
+   "word": "フロント",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) front (aspect, weather, war-front, etc.)",
+    "2) reception (e.g. in a hotel); front desk",
+    "3) front office; team management"
+   ],
+   "concept": "front",
+   "picture": "front",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 293,
+   "id": "mulberry|ja|j:1114310|1|blue",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1114310",
+   "word": "ブルー",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) blue",
+    "2) sad; down (in the dumps)"
+   ],
+   "concept": "blue",
+   "picture": "blue",
+   "shows": "Art Colour",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 294,
+   "id": "mulberry|ja|j:1121630|1|hose",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1121630",
+   "word": "ホース",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hose"
+   ],
+   "concept": "hose",
+   "picture": "hose",
+   "shows": "Tools Garden",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 295,
+   "id": "mulberry|ja|j:1125290|1|pot",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1125290",
+   "word": "ポット",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pot (esp. teapot, coffee pot)",
+    "2) vacuum bottle; thermos flask"
+   ],
+   "concept": "pot",
+   "picture": "pot",
+   "shows": "Tools Garden",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 296,
+   "id": "mulberry|ja|j:1131680|1|music",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1131680",
+   "word": "ミュージック",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) music"
+   ],
+   "concept": "music",
+   "picture": "music",
+   "shows": "Work and School Subjects",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 297,
+   "id": "mulberry|ja|j:1136400|1|young",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1136400",
+   "word": "ヤング",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) young",
+    "2) youth; young person"
+   ],
+   "concept": "young",
+   "picture": "young",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 298,
+   "id": "mulberry|ja|j:1137820|1|rice",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1137820",
+   "word": "ライス",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rice (esp. when served on a plate)"
+   ],
+   "concept": "rice",
+   "picture": "rice",
+   "shows": "Food Pastas and rice",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 299,
+   "id": "mulberry|ja|j:1140360|1|lamp",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1140360",
+   "word": "ランプ",
+   "reading": "",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lamp; light"
+   ],
+   "concept": "lamp",
+   "picture": "lamp",
+   "shows": "Electrical General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 300,
+   "id": "mulberry|ja|j:1154780|4|stroke_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1154780",
+   "word": "案じる",
+   "reading": "あんじる",
+   "sources": [
+    "n1"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) to be anxious (about); to be concerned (about); to worry (about); to fear",
+    "2) to think out (e.g. a plan); to work out; to devise; to consider",
+    "3) to investigate",
+    "4) to stroke; to rub; to pat; to grasp (the hilt of one's sword)"
+   ],
+   "concept": "stroke_to",
+   "picture": "stroke",
+   "shows": "Animal Activity Grooming",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 301,
+   "id": "mulberry|ja|j:1169360|4|drink_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1169360",
+   "word": "引っ掛ける",
+   "reading": "ひっかける",
+   "sources": [
+    "n1"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) to hang (something) on (something); to throw on (clothes)",
+    "2) to hook; to catch; to trap; to ensnare",
+    "3) to cheat; to evade payment; to jump a bill",
+    "4) to drink (alcohol)",
+    "5) to splash someone (with)",
+    "6) to hit the ball off the end of the bat"
+   ],
+   "concept": "drink_to",
+   "picture": "drink",
+   "shows": "Drink Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 302,
+   "id": "mulberry|ja|j:1173090|2|operation",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1173090",
+   "word": "運用",
+   "reading": "うんよう",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) making use of; application; practical use; effective management (e.g. of funds)",
+    "2) operation (esp. of a boat); steering"
+   ],
+   "concept": "operation",
+   "picture": "operation",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 303,
+   "id": "mulberry|ja|j:1173420|1|run_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1173420",
+   "word": "営む",
+   "reading": "いとなむ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to run (a business); to operate; to conduct; to practice (law, medicine, etc.)",
+    "2) to carry out; to perform; to lead (a life)",
+    "3) to hold (a Buddhist or Shinto ceremony)"
+   ],
+   "concept": "run_to",
+   "picture": "run",
+   "shows": "Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 304,
+   "id": "mulberry|ja|j:1177220|1|smoke_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1177220",
+   "word": "煙る",
+   "reading": "けむる",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to smoke (e.g. fire); to billow smoke; to smoulder; to smolder",
+    "2) to be hazy; to look dim"
+   ],
+   "concept": "smoke_to",
+   "picture": "smoke",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 305,
+   "id": "mulberry|ja|j:1178500|1|lead",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1178500",
+   "word": "鉛",
+   "reading": "なまり",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lead (Pb)"
+   ],
+   "concept": "lead",
+   "picture": "lead",
+   "shows": "Animal Activity Grooming",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 306,
+   "id": "mulberry|ja|j:1181860|3|money",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1181860",
+   "word": "黄金",
+   "reading": "おうごん",
+   "sources": [
+    "n1"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) gold (Au)",
+    "2) golden; prosperous; excellent; superb",
+    "3) money (esp. ōban coin); cash"
+   ],
+   "concept": "money",
+   "picture": "money",
+   "shows": "Money",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 307,
+   "id": "mulberry|ja|j:1182940|1|second",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1182940",
+   "word": "乙",
+   "reading": "おつ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (the) second (party, rank, etc.); B (grade); the latter",
+    "2) stylish; chic; smart; witty",
+    "3) strange; quaint; queer",
+    "4) thank you; good job",
+    "5) see you; goodbye; goodnight"
+   ],
+   "concept": "second",
+   "picture": "second",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 308,
+   "id": "mulberry|ja|j:1194520|1|petal",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1194520",
+   "word": "花びら",
+   "reading": "はなびら",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) petal"
+   ],
+   "concept": "petal",
+   "picture": "petal",
+   "shows": "Plants and Trees",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 309,
+   "id": "mulberry|ja|j:1195930|1|money",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1195930",
+   "word": "貨幣",
+   "reading": "かへい",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) money; currency; coin"
+   ],
+   "concept": "money",
+   "picture": "money",
+   "shows": "Money",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 310,
+   "id": "mulberry|ja|j:1195960|1|past",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1195960",
+   "word": "過ぎ",
+   "reading": "すぎ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) past; after",
+    "2) too (much); over- (e.g. eating)"
+   ],
+   "concept": "past",
+   "picture": "past",
+   "shows": "Descriptive Time",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 311,
+   "id": "mulberry|ja|j:1196670|1|I",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1196670",
+   "word": "我",
+   "reading": "われ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) I; me",
+    "2) oneself",
+    "3) you",
+    "4) prefix indicating familiarity or contempt"
+   ],
+   "concept": "I",
+   "picture": "I",
+   "shows": "Alphabet",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 312,
+   "id": "mulberry|ja|j:1200280|1|monster",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1200280",
+   "word": "怪獣",
+   "reading": "かいじゅう",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) monster"
+   ],
+   "concept": "monster",
+   "picture": "monster",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 313,
+   "id": "mulberry|ja|j:1200330|1|monster",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1200330",
+   "word": "怪物",
+   "reading": "かいぶつ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) monster"
+   ],
+   "concept": "monster",
+   "picture": "monster",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 314,
+   "id": "mulberry|ja|j:1200480|3|heart",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1200480",
+   "word": "懐",
+   "reading": "ふところ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) inside the breast of one's clothing (esp. kimono); bosom; (breast) pocket",
+    "2) space between one's chest and outstretched arms; (one's) reach",
+    "3) heart (e.g. of a mountain); bosom (e.g. of nature); depths; inner part",
+    "4) mind; heart; inner thoughts",
+    "5) money (one is carrying); purse; pocketbook"
+   ],
+   "concept": "heart",
+   "picture": "heart",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 315,
+   "id": "mulberry|ja|j:1200480|5|money",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1200480",
+   "word": "懐",
+   "reading": "ふところ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) inside the breast of one's clothing (esp. kimono); bosom; (breast) pocket",
+    "2) space between one's chest and outstretched arms; (one's) reach",
+    "3) heart (e.g. of a mountain); bosom (e.g. of nature); depths; inner part",
+    "4) mind; heart; inner thoughts",
+    "5) money (one is carrying); purse; pocketbook"
+   ],
+   "concept": "money",
+   "picture": "money",
+   "shows": "Money",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 316,
+   "id": "mulberry|ja|j:1206100|2|square",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1206100",
+   "word": "角",
+   "reading": "かく",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) angle",
+    "2) square; cube",
+    "3) bishop",
+    "4) third degree (of the Japanese and Chinese pentatonic scale)",
+    "5) Chinese \"horn\" constellation (one of the 28 mansions)",
+    "6) jiao (monetary unit of China; one-tenth of a yuan)"
+   ],
+   "concept": "square",
+   "picture": "square",
+   "shows": "Descriptive Shape",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 317,
+   "id": "mulberry|ja|j:1208560|1|smooth",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1208560",
+   "word": "滑らか",
+   "reading": "なめらか",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) smooth (of a surface); glassy; velvety; soft",
+    "2) smooth (of an action, proceedings, etc.); fluent (speech); fluid; trouble-free",
+    "3) continuously differentiable"
+   ],
+   "concept": "smooth",
+   "picture": "smooth",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 318,
+   "id": "mulberry|ja|j:1208560|2|smooth",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1208560",
+   "word": "滑らか",
+   "reading": "なめらか",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) smooth (of a surface); glassy; velvety; soft",
+    "2) smooth (of an action, proceedings, etc.); fluent (speech); fluid; trouble-free",
+    "3) continuously differentiable"
+   ],
+   "concept": "smooth",
+   "picture": "smooth",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 319,
+   "id": "mulberry|ja|j:1209350|2|breakfast_1",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1209350",
+   "word": "粥",
+   "reading": "かゆ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) thin rice porridge; watery cooked rice; rice gruel; congee",
+    "2) breakfast (in Zen temples)"
+   ],
+   "concept": "breakfast_1",
+   "picture": "breakfast",
+   "shows": "Food Meals and snacks",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 320,
+   "id": "mulberry|ja|j:1211140|5|heel",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1211140",
+   "word": "巻",
+   "reading": "まき",
+   "sources": [
+    "n1"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) roll (e.g. of cloth)",
+    "2) winding (e.g. watch)",
+    "3) volume (of book)",
+    "4) speeding up",
+    "5) heel (of a Japanese sandal)"
+   ],
+   "concept": "heel",
+   "picture": "heel",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 321,
+   "id": "mulberry|ja|j:1214060|2|neck",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1214060",
+   "word": "竿",
+   "reading": "さお",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) rod; pole",
+    "2) neck (of a shamisen, etc.); shamisen",
+    "3) beam (i.e. the crossbar of a balance)",
+    "4) single line (esp. as a flying formation for geese)",
+    "5) penis",
+    "6) counter for flags (on poles); counter for long, thin Japanese sweets (e.g. yōkan)"
+   ],
+   "concept": "neck",
+   "picture": "neck",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 322,
+   "id": "mulberry|ja|j:1214060|5|penis",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1214060",
+   "word": "竿",
+   "reading": "さお",
+   "sources": [
+    "n1"
+   ],
+   "sense": 5,
+   "senses": [
+    "1) rod; pole",
+    "2) neck (of a shamisen, etc.); shamisen",
+    "3) beam (i.e. the crossbar of a balance)",
+    "4) single line (esp. as a flying formation for geese)",
+    "5) penis",
+    "6) counter for flags (on poles); counter for long, thin Japanese sweets (e.g. yōkan)"
+   ],
+   "concept": "penis",
+   "picture": "penis",
+   "shows": "Healthcare Body parts",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 323,
+   "id": "mulberry|ja|j:1214440|2|relax_3_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1214440",
+   "word": "緩める",
+   "reading": "ゆるめる",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) to loosen; to slacken",
+    "2) to relax (attention, efforts, etc.); to let down (one's guard); to relieve (tension)",
+    "3) to relax (a rule); to ease (e.g. restrictions); to loosen (control)",
+    "4) to reduce (speed); to slow down; to ease up",
+    "5) to make more gradual (of a slope)"
+   ],
+   "concept": "relax_3_to",
+   "picture": "relax",
+   "shows": "People Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 324,
+   "id": "mulberry|ja|j:1214440|3|relax_3_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1214440",
+   "word": "緩める",
+   "reading": "ゆるめる",
+   "sources": [
+    "n1"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) to loosen; to slacken",
+    "2) to relax (attention, efforts, etc.); to let down (one's guard); to relieve (tension)",
+    "3) to relax (a rule); to ease (e.g. restrictions); to loosen (control)",
+    "4) to reduce (speed); to slow down; to ease up",
+    "5) to make more gradual (of a slope)"
+   ],
+   "concept": "relax_3_to",
+   "picture": "relax",
+   "shows": "People Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 325,
+   "id": "mulberry|ja|j:1216300|4|shave_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1216300",
+   "word": "丸める",
+   "reading": "まるめる",
+   "sources": [
+    "n1"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) to make round; to roll up; to curl up",
+    "2) to seduce; to cajole; to explain away",
+    "3) to round off (a fraction)",
+    "4) to shave (one's head)",
+    "5) to lump together"
+   ],
+   "concept": "shave_to",
+   "picture": "shave",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 326,
+   "id": "mulberry|ja|j:1218880|1|bowl",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1218880",
+   "word": "器",
+   "reading": "うつわ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bowl; vessel; container",
+    "2) ability; capacity; calibre; caliber"
+   ],
+   "concept": "bowl",
+   "picture": "bowl",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 327,
+   "id": "mulberry|ja|j:1220350|1|married",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1220350",
+   "word": "既婚",
+   "reading": "きこん",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) married"
+   ],
+   "concept": "married",
+   "picture": "married",
+   "shows": "People Relationship",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 328,
+   "id": "mulberry|ja|j:1225010|1|drama",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1225010",
+   "word": "戯曲",
+   "reading": "ぎきょく",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) drama; play",
+    "2) Chinese opera"
+   ],
+   "concept": "drama",
+   "picture": "drama",
+   "shows": "Work and School Subjects",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 329,
+   "id": "mulberry|ja|j:1226200|1|scoop_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1226200",
+   "word": "掬う",
+   "reading": "すくう",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to scoop; to ladle out",
+    "2) to trip up (e.g. someone's legs)"
+   ],
+   "concept": "scoop_to",
+   "picture": "scoop",
+   "shows": "Food Kitchen actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 330,
+   "id": "mulberry|ja|j:1227340|1|long",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1227340",
+   "word": "久しい",
+   "reading": "ひさしい",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) long (time that has passed); old (story)"
+   ],
+   "concept": "long",
+   "picture": "long",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 331,
+   "id": "mulberry|ja|j:1228490|1|bow",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1228490",
+   "word": "弓",
+   "reading": "ゆみ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bow (weapon)",
+    "2) archery",
+    "3) bow (for a violin, etc.)"
+   ],
+   "concept": "bow",
+   "picture": "bow",
+   "shows": "Clothes Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 332,
+   "id": "mulberry|ja|j:1228490|2|archery",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1228490",
+   "word": "弓",
+   "reading": "ゆみ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) bow (weapon)",
+    "2) archery",
+    "3) bow (for a violin, etc.)"
+   ],
+   "concept": "archery",
+   "picture": "archery",
+   "shows": "Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 333,
+   "id": "mulberry|ja|j:1228490|3|bow",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1228490",
+   "word": "弓",
+   "reading": "ゆみ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) bow (weapon)",
+    "2) archery",
+    "3) bow (for a violin, etc.)"
+   ],
+   "concept": "bow",
+   "picture": "bow",
+   "shows": "Clothes Accessories",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 334,
+   "id": "mulberry|ja|j:1236620|1|strong",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1236620",
+   "word": "強烈",
+   "reading": "きょうれつ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) strong; intense; severe"
+   ],
+   "concept": "strong",
+   "picture": "strong",
+   "shows": "People Descriptive",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 335,
+   "id": "mulberry|ja|j:1243390|3|winner",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1243390",
+   "word": "吟味",
+   "reading": "ぎんみ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) close examination; careful investigation; close inspection; careful selection",
+    "2) investigation of a crime; inquiry into someone's guilt",
+    "3) winner (of the most rounds, i.e. a full game)",
+    "4) reciting and appreciating traditional poetry"
+   ],
+   "concept": "winner",
+   "picture": "winner",
+   "shows": "Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 336,
+   "id": "mulberry|ja|j:1244180|2|break_2",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1244180",
+   "word": "区切り",
+   "reading": "くぎり",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) pause (in speech, writing, etc.); punctuation",
+    "2) break; end; (place to) stop; pause"
+   ],
+   "concept": "break_2",
+   "picture": "break",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 337,
+   "id": "mulberry|ja|j:1244720|1|run_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1244720",
+   "word": "駈ける",
+   "reading": "かける",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to run; to dash; to race",
+    "2) to gallop (on horseback); to canter",
+    "3) to advance (against one's enemy); to charge (on horseback)"
+   ],
+   "concept": "run_to",
+   "picture": "run",
+   "shows": "Sport",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 338,
+   "id": "mulberry|ja|j:1245370|1|empty",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1245370",
+   "word": "虚しい",
+   "reading": "むなしい",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) empty; void; vacant",
+    "2) vain; fruitless; futile; ineffective",
+    "3) lifeless"
+   ],
+   "concept": "empty",
+   "picture": "empty",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 339,
+   "id": "mulberry|ja|j:1249420|4|drink_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1249420",
+   "word": "傾ける",
+   "reading": "かたむける",
+   "sources": [
+    "n1"
+   ],
+   "sense": 4,
+   "senses": [
+    "1) to incline; to lean; to tip; to tilt",
+    "2) to devote oneself to; to concentrate on; to pour one's energy into",
+    "3) to ruin; to squander; to empty",
+    "4) to drink (alcohol)"
+   ],
+   "concept": "drink_to",
+   "picture": "drink",
+   "shows": "Drink Actions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 340,
+   "id": "mulberry|ja|j:1250480|1|bless_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1250480",
+   "word": "恵む",
+   "reading": "めぐむ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to bless; to show mercy to",
+    "2) to give (money, etc.)"
+   ],
+   "concept": "bless_to",
+   "picture": "bless",
+   "shows": "Religion General",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses"
+   ]
+  },
+  {
+   "i": 341,
+   "id": "mulberry|ja|j:1252600|1|light",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1252600",
+   "word": "軽快",
+   "reading": "けいかい",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) light (of movements); nimble; sprightly; springy",
+    "2) light-hearted; cheerful; buoyant; jaunty",
+    "3) taking a turn for the better (of an illness); receding of symptoms; recovery; convalescence"
+   ],
+   "concept": "light",
+   "picture": "light",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 342,
+   "id": "mulberry|ja|j:1252910|1|rash",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1252910",
+   "word": "軽率",
+   "reading": "けいそつ",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) rash; thoughtless; careless; hasty"
+   ],
+   "concept": "rash",
+   "picture": "rash",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 343,
+   "id": "mulberry|ja|j:1254630|1|connection",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1254630",
+   "word": "結びつき",
+   "reading": "むすびつき",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) connection; relation"
+   ],
+   "concept": "connection",
+   "picture": "connection",
+   "shows": "Electrical Computer",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 344,
+   "id": "mulberry|ja|j:1254650|1|tie_2_to",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1254650",
+   "word": "結びつける",
+   "reading": "むすびつける",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) to tie (to); to fasten; to attach; to join",
+    "2) to connect (one thing with another); to link; to bring together; to combine"
+   ],
+   "concept": "tie_2_to",
+   "picture": "tie",
+   "shows": "Healthcare Grooming activities",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 345,
+   "id": "mulberry|ja|j:1256360|1|healthy",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1256360",
+   "word": "健全",
+   "reading": "けんぜん",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) healthy; sound; wholesome"
+   ],
+   "concept": "healthy",
+   "picture": "healthy",
+   "shows": "Healthcare Medical conditions",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 346,
+   "id": "mulberry|ja|j:1261570|1|atom",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1261570",
+   "word": "原子",
+   "reading": "げんし",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) atom"
+   ],
+   "concept": "atom",
+   "picture": "atom",
+   "shows": "Science",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 347,
+   "id": "mulberry|ja|j:1263630|1|present",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1263630",
+   "word": "現行",
+   "reading": "げんこう",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) present; current; in operation"
+   ],
+   "concept": "present",
+   "picture": "present",
+   "shows": "Celebration Item",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 348,
+   "id": "mulberry|ja|j:1267460|2|fork",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1267460",
+   "word": "股",
+   "reading": "また",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) groin; thigh; crotch; crutch",
+    "2) fork (in a tree, road, river, etc.); tines (of a fork)"
+   ],
+   "concept": "fork",
+   "picture": "fork",
+   "shows": "Food Kitchen items",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 349,
+   "id": "mulberry|ja|j:1272110|2|connection",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1272110",
+   "word": "交渉",
+   "reading": "こうしょう",
+   "sources": [
+    "n1"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) negotiations; bargaining; discussions; talks",
+    "2) connection; relationship; relations; dealings"
+   ],
+   "concept": "connection",
+   "picture": "connection",
+   "shows": "Electrical Computer",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 350,
+   "id": "mulberry|ja|j:1274190|1|open",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1274190",
+   "word": "公然",
+   "reading": "こうぜん",
+   "sources": [
+    "n1"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) open; public; official; overt"
+   ],
+   "concept": "open",
+   "picture": "open",
+   "shows": "Descriptive State",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 351,
+   "id": "mulberry|ja|j:1277440|3|enough",
+   "pack": "mulberry",
+   "language": "ja",
+   "target": "j:1277440",
+   "word": "いい加減",
+   "reading": "いいかげん",
+   "sources": [
+    "n1"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) irresponsible; perfunctory; careless",
+    "2) lukewarm; half-baked; halfhearted; vague",
+    "3) (already) enough",
+    "4) considerably; quite; rather; pretty"
+   ],
+   "concept": "enough",
+   "picture": "enough",
+   "shows": "Descriptive Quantity",
+   "score": 75,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  }
+ ]
+}

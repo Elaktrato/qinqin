@@ -1,0 +1,9263 @@
+{
+ "version": 1,
+ "rule": "images/review",
+ "note": "Automatic word -> picture mappings no earlier batch reviewed (all words, levels first) (#274): word, reading, the sense the picture is for (0: the whole entry) and the senses, the picture (pack, concept, English name, what it shows), its score and how the matcher found it, and why it is doubtful. a and b: two teacher agents, c: the adjudicator where they disagree (scripts/images/review/reviewers.json); decision: what was applied. scripts/picture-review.mjs.",
+ "language": "zh",
+ "batch": 4,
+ "items": [
+  {
+   "i": 1,
+   "id": "openmoji|zh|婚典|1|1F492",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "婚典",
+   "word": "婚典",
+   "reading": "hun1 dian3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wedding; marriage celebration"
+   ],
+   "concept": "1F492",
+   "picture": "wedding",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 2,
+   "id": "openmoji|zh|婴幼儿|1|1F476",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "婴幼儿",
+   "word": "婴幼儿",
+   "reading": "ying1 you4 er2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) baby"
+   ],
+   "concept": "1F476",
+   "picture": "baby",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 3,
+   "id": "openmoji|zh|媪|1|1F475",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "媪",
+   "word": "媪",
+   "reading": "ao3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) old woman"
+   ],
+   "concept": "1F475",
+   "picture": "old woman",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 4,
+   "id": "openmoji|zh|嫚|1|1F467",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "嫚",
+   "word": "嫚",
+   "reading": "man1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (dialect) girl",
+    "2) insult"
+   ],
+   "concept": "1F467",
+   "picture": "girl",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 5,
+   "id": "openmoji|zh|嫚子|1|1F467",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "嫚子",
+   "word": "嫚子",
+   "reading": "man1 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (dialect) girl"
+   ],
+   "concept": "1F467",
+   "picture": "girl",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 6,
+   "id": "openmoji|zh|孔眼|1|1F573",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "孔眼",
+   "word": "孔眼",
+   "reading": "kong3 yan3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hole (e.g. of sieve or colander)"
+   ],
+   "concept": "1F573",
+   "picture": "hole",
+   "shows": "smileys-emotion: emotion",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 7,
+   "id": "openmoji|zh|孔雀|0|1F99A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "孔雀",
+   "word": "孔雀",
+   "reading": "kong3 que4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) peafowl; peacock"
+   ],
+   "concept": "1F99A",
+   "picture": "peacock",
+   "shows": "animals-nature: animal-bird",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 8,
+   "id": "openmoji|zh|孛|1|2604",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "孛",
+   "word": "孛",
+   "reading": "bei4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) comet"
+   ],
+   "concept": "2604",
+   "picture": "comet",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 9,
+   "id": "openmoji|zh|孛星|1|2604",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "孛星",
+   "word": "孛星",
+   "reading": "bei4 xing1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) comet (arch.)"
+   ],
+   "concept": "2604",
+   "picture": "comet",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 10,
+   "id": "openmoji|zh|孥|1|1F9D2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "孥",
+   "word": "孥",
+   "reading": "nu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) child; offspring"
+   ],
+   "concept": "1F9D2",
+   "picture": "child",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 11,
+   "id": "openmoji|zh|孩|1|1F9D2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "孩",
+   "word": "孩",
+   "reading": "hai2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (bound form) child"
+   ],
+   "concept": "1F9D2",
+   "picture": "child",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 12,
+   "id": "openmoji|zh|孺|2|1F9D2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "孺",
+   "word": "孺",
+   "reading": "Ru2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Ru",
+    "2) child"
+   ],
+   "concept": "1F9D2",
+   "picture": "child",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 13,
+   "id": "openmoji|zh|宅舍|1|1F3E0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "宅舍",
+   "word": "宅舍",
+   "reading": "zhai2 she4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) house; residence"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 14,
+   "id": "openmoji|zh|宅院|1|1F3E0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "宅院",
+   "word": "宅院",
+   "reading": "zhai2 yuan4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) house; house with a courtyard"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 15,
+   "id": "openmoji|zh|宇航员|1|1F9D1-200D-1F680",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "宇航员",
+   "word": "宇航员",
+   "reading": "yu3 hang2 yuan2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) astronaut"
+   ],
+   "concept": "1F9D1-200D-1F680",
+   "picture": "astronaut",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 16,
+   "id": "openmoji|zh|守兵|1|1F482",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "守兵",
+   "word": "守兵",
+   "reading": "shou3 bing1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) guard; garrison soldier"
+   ],
+   "concept": "1F482",
+   "picture": "guard",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 17,
+   "id": "openmoji|zh|安石榴|1|E0C4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "安石榴",
+   "word": "安石榴",
+   "reading": "an1 shi2 liu5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pomegranate"
+   ],
+   "concept": "E0C4",
+   "picture": "pomegranate",
+   "shows": "extras-openmoji: food-drink",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 18,
+   "id": "openmoji|zh|定时钟|1|E0AB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "定时钟",
+   "word": "定时钟",
+   "reading": "ding4 shi2 zhong1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) timer; timing clock; alarm clock"
+   ],
+   "concept": "E0AB",
+   "picture": "timer",
+   "shows": "extras-openmoji: emergency",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 19,
+   "id": "openmoji|zh|宝宝|0|1F6BC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "宝宝",
+   "word": "宝宝",
+   "reading": "bao3 bao5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) darling; baby"
+   ],
+   "concept": "1F6BC",
+   "picture": "baby symbol",
+   "shows": "symbols: transport-sign",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 20,
+   "id": "openmoji|zh|宝特瓶|1|E0CC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "宝特瓶",
+   "word": "宝特瓶",
+   "reading": "bao3 te4 ping2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) plastic bottle"
+   ],
+   "concept": "E0CC",
+   "picture": "plastic bottle",
+   "shows": "extras-openmoji: food-drink",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 21,
+   "id": "openmoji|zh|实生苗|1|1F331",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "实生苗",
+   "word": "实生苗",
+   "reading": "shi2 sheng1 miao2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seedling"
+   ],
+   "concept": "1F331",
+   "picture": "seedling",
+   "shows": "animals-nature: plant-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 22,
+   "id": "openmoji|zh|审判员|1|1F9D1-200D-2696-FE0F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "审判员",
+   "word": "审判员",
+   "reading": "shen3 pan4 yuan2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) judge (in court)"
+   ],
+   "concept": "1F9D1-200D-2696-FE0F",
+   "picture": "judge",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 23,
+   "id": "openmoji|zh|审判官|1|1F9D1-200D-2696-FE0F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "审判官",
+   "word": "审判官",
+   "reading": "shen3 pan4 guan1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) judge; magistrate"
+   ],
+   "concept": "1F9D1-200D-2696-FE0F",
+   "picture": "judge",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 24,
+   "id": "openmoji|zh|客船|1|1F6F3",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "客船",
+   "word": "客船",
+   "reading": "ke4 chuan2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) passenger ship"
+   ],
+   "concept": "1F6F3",
+   "picture": "passenger ship",
+   "shows": "travel-places: transport-water",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 25,
+   "id": "openmoji|zh|客轮|1|1F6F3",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "客轮",
+   "word": "客轮",
+   "reading": "ke4 lun2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) passenger ship"
+   ],
+   "concept": "1F6F3",
+   "picture": "passenger ship",
+   "shows": "travel-places: transport-water",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 26,
+   "id": "openmoji|zh|宫位|1|1F3E0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "宫位",
+   "word": "宫位",
+   "reading": "gong1 wei4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) house (astrology)"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 27,
+   "id": "openmoji|zh|密钥|1|1F511",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "密钥",
+   "word": "密钥",
+   "reading": "mi4 yao4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (cryptography) key"
+   ],
+   "concept": "1F511",
+   "picture": "key",
+   "shows": "objects: lock",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 28,
+   "id": "openmoji|zh|富士山|0|1F5FB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "富士山",
+   "word": "富士山",
+   "reading": "Fu4 shi4 Shan1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) Mt. Fuji, Japan"
+   ],
+   "concept": "1F5FB",
+   "picture": "mount fuji",
+   "shows": "travel-places: place-geographic",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 29,
+   "id": "openmoji|zh|寒冰|1|1F9CA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "寒冰",
+   "word": "寒冰",
+   "reading": "han2 bing1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ice"
+   ],
+   "concept": "1F9CA",
+   "picture": "ice",
+   "shows": "food-drink: drink",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 30,
+   "id": "openmoji|zh|寮|2|1F6D6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "寮",
+   "word": "寮",
+   "reading": "Liao2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) Laos",
+    "2) hut; shack; small window; variant of 僚[liao2]"
+   ],
+   "concept": "1F6D6",
+   "picture": "hut",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 31,
+   "id": "openmoji|zh|寮房|1|1F6D6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "寮房",
+   "word": "寮房",
+   "reading": "liao2 fang2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hut; simple dwelling; monk's hut"
+   ],
+   "concept": "1F6D6",
+   "picture": "hut",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 32,
+   "id": "openmoji|zh|寻呼机|0|1F4DF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "寻呼机",
+   "word": "寻呼机",
+   "reading": "xun2 hu1 ji1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) pager; beeper"
+   ],
+   "concept": "1F4DF",
+   "picture": "pager",
+   "shows": "objects: phone",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 33,
+   "id": "openmoji|zh|导盲犬|1|1F9AE",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "导盲犬",
+   "word": "导盲犬",
+   "reading": "dao3 mang2 quan3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) guide dog (for the blind); Seeing Eye dog"
+   ],
+   "concept": "1F9AE",
+   "picture": "guide dog",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 34,
+   "id": "openmoji|zh|寿司|1|1F363",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "寿司",
+   "word": "寿司",
+   "reading": "shou4 si1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sushi"
+   ],
+   "concept": "1F363",
+   "picture": "sushi",
+   "shows": "food-drink: food-asian",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 35,
+   "id": "openmoji|zh|寿材|1|26B0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "寿材",
+   "word": "寿材",
+   "reading": "shou4 cai2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) coffin"
+   ],
+   "concept": "26B0",
+   "picture": "coffin",
+   "shows": "objects: other-object",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 36,
+   "id": "openmoji|zh|寿糕|1|1F382",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "寿糕",
+   "word": "寿糕",
+   "reading": "shou4 gao1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) birthday cake"
+   ],
+   "concept": "1F382",
+   "picture": "birthday cake",
+   "shows": "food-drink: food-sweet",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 37,
+   "id": "openmoji|zh|封印|1|1F9AD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "封印",
+   "word": "封印",
+   "reading": "feng1 yin4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seal (on envelopes)"
+   ],
+   "concept": "1F9AD",
+   "picture": "seal",
+   "shows": "animals-nature: animal-marine",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 38,
+   "id": "openmoji|zh|封套|1|2709",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "封套",
+   "word": "封套",
+   "reading": "feng1 tao4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) envelope; wrapper; (book) jacket; (record) sleeve"
+   ],
+   "concept": "2709",
+   "picture": "envelope",
+   "shows": "objects: mail",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 39,
+   "id": "openmoji|zh|封条|1|1F9AD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "封条",
+   "word": "封条",
+   "reading": "feng1 tiao2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seal"
+   ],
+   "concept": "1F9AD",
+   "picture": "seal",
+   "shows": "animals-nature: animal-marine",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 40,
+   "id": "openmoji|zh|将牌|1|E183",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "将牌",
+   "word": "将牌",
+   "reading": "jiang4 pai2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trump (suit of cards)"
+   ],
+   "concept": "E183",
+   "picture": "trump",
+   "shows": "extras-openmoji: people",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 41,
+   "id": "openmoji|zh|小号|1|1F3BA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小号",
+   "word": "小号",
+   "reading": "xiao3 hao4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trumpet; small size (clothes etc); (coll.) a number one; a piss; (humble) our store"
+   ],
+   "concept": "1F3BA",
+   "picture": "trumpet",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 42,
+   "id": "openmoji|zh|小型巴士|1|1F690",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小型巴士",
+   "word": "小型巴士",
+   "reading": "xiao3 xing2 ba1 shi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) minibus; microbus"
+   ],
+   "concept": "1F690",
+   "picture": "minibus",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 43,
+   "id": "openmoji|zh|小妖精|1|1F47A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小妖精",
+   "word": "小妖精",
+   "reading": "xiao3 yao1 jing1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) goblin; hussy; floozy"
+   ],
+   "concept": "1F47A",
+   "picture": "goblin",
+   "shows": "smileys-emotion: face-costume",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 44,
+   "id": "openmoji|zh|小娃娃|1|1F476",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小娃娃",
+   "word": "小娃娃",
+   "reading": "xiao3 wa2 wa5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) baby"
+   ],
+   "concept": "1F476",
+   "picture": "baby",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 45,
+   "id": "openmoji|zh|小子|2|1F466",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小子",
+   "word": "小子",
+   "reading": "xiao3 zi3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) (literary) youngster; (old) young fellow (term of address used by the older generation); (old) I, me (used in speaking to one's elders)",
+    "2) (coll.) boy; (derog.) joker; guy; (despicable) fellow"
+   ],
+   "concept": "1F466",
+   "picture": "boy",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 46,
+   "id": "openmoji|zh|小屋|1|1F6D6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小屋",
+   "word": "小屋",
+   "reading": "xiao3 wu1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cabin; lodge; cottage; chalet"
+   ],
+   "concept": "1F6D6",
+   "picture": "hut",
+   "shows": "travel-places: place-building",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 47,
+   "id": "openmoji|zh|小巴|1|1F690",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小巴",
+   "word": "小巴",
+   "reading": "xiao3 ba1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) minibus"
+   ],
+   "concept": "1F690",
+   "picture": "minibus",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 48,
+   "id": "openmoji|zh|小强|1|1FAB3",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小强",
+   "word": "小强",
+   "reading": "Xiao3 Qiang2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (slang) cockroach (\"Little Qiang\" was originally the name given to a dead cockroach that had supposedly been a pet of the lead character in the 1993 Hong Kong comedy movie \"Flirting Scholar\". Subsequently, it came to be used as a name for any cockroach, and also for characters in film and television who are seemingly indestructible or repeatedly resurrected.)"
+   ],
+   "concept": "1FAB3",
+   "picture": "cockroach",
+   "shows": "animals-nature: animal-bug",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 49,
+   "id": "openmoji|zh|小滴|1|1F4A7",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小滴",
+   "word": "小滴",
+   "reading": "xiao3 di1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) droplet"
+   ],
+   "concept": "1F4A7",
+   "picture": "droplet",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 50,
+   "id": "openmoji|zh|小票|1|1F9FE",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小票",
+   "word": "小票",
+   "reading": "xiao3 piao4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) receipt; banknote of small denomination"
+   ],
+   "concept": "1F9FE",
+   "picture": "receipt",
+   "shows": "objects: money",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 51,
+   "id": "openmoji|zh|小精灵|1|1F9DD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小精灵",
+   "word": "小精灵",
+   "reading": "xiao3 jing1 ling2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) elf"
+   ],
+   "concept": "1F9DD",
+   "picture": "elf",
+   "shows": "people-body: person-fantasy",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 52,
+   "id": "openmoji|zh|小虾|1|1F990",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小虾",
+   "word": "小虾",
+   "reading": "xiao3 xia1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shrimp"
+   ],
+   "concept": "1F990",
+   "picture": "shrimp",
+   "shows": "animals-nature: animal-marine",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 53,
+   "id": "openmoji|zh|小虾米|1|1F990",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小虾米",
+   "word": "小虾米",
+   "reading": "xiao3 xia1 mi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shrimp; fig. small fry; minor player"
+   ],
+   "concept": "1F990",
+   "picture": "shrimp",
+   "shows": "animals-nature: animal-marine",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 54,
+   "id": "openmoji|zh|小铲子|1|E346",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小铲子",
+   "word": "小铲子",
+   "reading": "xiao3 chan3 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trowel"
+   ],
+   "concept": "E346",
+   "picture": "trowel",
+   "shows": "extras-openmoji: gardening",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 55,
+   "id": "openmoji|zh|小鸡|0|1F424",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小鸡",
+   "word": "小鸡",
+   "reading": "xiao3 ji1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) chick"
+   ],
+   "concept": "1F424",
+   "picture": "baby chick",
+   "shows": "animals-nature: animal-bird",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 56,
+   "id": "openmoji|zh|小鼠|1|1F401",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小鼠",
+   "word": "小鼠",
+   "reading": "xiao3 shu3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mouse"
+   ],
+   "concept": "1F401",
+   "picture": "mouse",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 57,
+   "id": "openmoji|zh|小龙|1|1F40D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "小龙",
+   "word": "小龙",
+   "reading": "xiao3 long2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) snake (as one of the 12 Chinese zodiac animals 生肖[sheng1 xiao4])"
+   ],
+   "concept": "1F40D",
+   "picture": "snake",
+   "shows": "animals-nature: animal-reptile",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 58,
+   "id": "openmoji|zh|尖刀|1|1F5E1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "尖刀",
+   "word": "尖刀",
+   "reading": "jian1 dao1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dagger"
+   ],
+   "concept": "1F5E1",
+   "picture": "dagger",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 59,
+   "id": "openmoji|zh|屋|1|1F3E0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "屋",
+   "word": "屋",
+   "reading": "wu1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (bound form) house; (bound form) room"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 60,
+   "id": "openmoji|zh|屋宇|1|1F3E0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "屋宇",
+   "word": "屋宇",
+   "reading": "wu1 yu3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (literary) house; building"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 61,
+   "id": "openmoji|zh|山岳|1|26F0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "山岳",
+   "word": "山岳",
+   "reading": "shan1 yue4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mountain; hill; lofty mountain"
+   ],
+   "concept": "26F0",
+   "picture": "mountain",
+   "shows": "travel-places: place-geographic",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 62,
+   "id": "openmoji|zh|山崩|1|1F6D8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "山崩",
+   "word": "山崩",
+   "reading": "shan1 beng1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) landslide; landslip"
+   ],
+   "concept": "1F6D8",
+   "picture": "landslide",
+   "shows": "travel-places: place-geographic",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 63,
+   "id": "openmoji|zh|山泥倾泻|1|1F6D8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "山泥倾泻",
+   "word": "山泥倾泻",
+   "reading": "shan1 ni2 qing1 xie4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a landslide"
+   ],
+   "concept": "1F6D8",
+   "picture": "landslide",
+   "shows": "travel-places: place-geographic",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 64,
+   "id": "openmoji|zh|山羊|1|1F410",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "山羊",
+   "word": "山羊",
+   "reading": "shan1 yang2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) goat; (gymnastics) small-sized vaulting horse"
+   ],
+   "concept": "1F410",
+   "picture": "goat",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 65,
+   "id": "openmoji|zh|山药蛋|1|1F954",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "山药蛋",
+   "word": "山药蛋",
+   "reading": "shan1 yao5 dan4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (dialect) potato; (dialect) rube; yokel"
+   ],
+   "concept": "1F954",
+   "picture": "potato",
+   "shows": "food-drink: food-vegetable",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 66,
+   "id": "openmoji|zh|崩坍|1|1F6D8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "崩坍",
+   "word": "崩坍",
+   "reading": "beng1 tan1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) landslide; collapse (of mountain side); talus slide"
+   ],
+   "concept": "1F6D8",
+   "picture": "landslide",
+   "shows": "travel-places: place-geographic",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 67,
+   "id": "openmoji|zh|崽|1|1F9D2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "崽",
+   "word": "崽",
+   "reading": "zai3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) child; young animal"
+   ],
+   "concept": "1F9D2",
+   "picture": "child",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 68,
+   "id": "openmoji|zh|嵄|1|26F0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "嵄",
+   "word": "嵄",
+   "reading": "mei3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mountain; hill"
+   ],
+   "concept": "26F0",
+   "picture": "mountain",
+   "shows": "travel-places: place-geographic",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 69,
+   "id": "openmoji|zh|工具箱|1|1F9F0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "工具箱",
+   "word": "工具箱",
+   "reading": "gong1 ju4 xiang1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) toolbox"
+   ],
+   "concept": "1F9F0",
+   "picture": "toolbox",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 70,
+   "id": "openmoji|zh|巨魔|1|1F9CC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "巨魔",
+   "word": "巨魔",
+   "reading": "ju4 mo2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (gaming) troll; (Internet) troll"
+   ],
+   "concept": "1F9CC",
+   "picture": "troll",
+   "shows": "people-body: person-fantasy",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 71,
+   "id": "openmoji|zh|巴士|1|1F68C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "巴士",
+   "word": "巴士",
+   "reading": "ba1 shi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bus (loanword); motor coach"
+   ],
+   "concept": "1F68C",
+   "picture": "bus",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 72,
+   "id": "openmoji|zh|巴士站|1|1F68F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "巴士站",
+   "word": "巴士站",
+   "reading": "ba1 shi4 zhan4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bus stop"
+   ],
+   "concept": "1F68F",
+   "picture": "bus stop",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 73,
+   "id": "openmoji|zh|巴蛸|1|1F419",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "巴蛸",
+   "word": "巴蛸",
+   "reading": "ba1 shao1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (dialect) octopus"
+   ],
+   "concept": "1F419",
+   "picture": "octopus",
+   "shows": "animals-nature: animal-marine",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 74,
+   "id": "openmoji|zh|巾帼|1|1F469",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "巾帼",
+   "word": "巾帼",
+   "reading": "jin1 guo2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) woman; woman's headdress (ancient)"
+   ],
+   "concept": "1F469",
+   "picture": "woman",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 75,
+   "id": "openmoji|zh|师|2|1F9D1-200D-1F3EB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "师",
+   "word": "师",
+   "reading": "Shi1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Shi",
+    "2) teacher; master; expert; model"
+   ],
+   "concept": "1F9D1-200D-1F3EB",
+   "picture": "teacher",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 76,
+   "id": "openmoji|zh|师尊|1|1F9D1-200D-1F3EB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "师尊",
+   "word": "师尊",
+   "reading": "shi1 zun1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) teacher; master"
+   ],
+   "concept": "1F9D1-200D-1F3EB",
+   "picture": "teacher",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 77,
+   "id": "openmoji|zh|帐幕|1|26FA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "帐幕",
+   "word": "帐幕",
+   "reading": "zhang4 mu4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tent"
+   ],
+   "concept": "26FA",
+   "picture": "tent",
+   "shows": "travel-places: place-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 78,
+   "id": "openmoji|zh|帚|1|1F9F9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "帚",
+   "word": "帚",
+   "reading": "zhou3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) broom",
+    "2) variant of 帚[zhou3]"
+   ],
+   "concept": "1F9F9",
+   "picture": "broom",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 79,
+   "id": "openmoji|zh|帡幪|1|26FA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "帡幪",
+   "word": "帡幪",
+   "reading": "ping2 meng2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (literary) tent; to shelter"
+   ],
+   "concept": "26FA",
+   "picture": "tent",
+   "shows": "travel-places: place-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 80,
+   "id": "openmoji|zh|常绿树|1|1F332",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "常绿树",
+   "word": "常绿树",
+   "reading": "chang2 lu:4 shu4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) evergreen tree"
+   ],
+   "concept": "1F332",
+   "picture": "evergreen tree",
+   "shows": "animals-nature: plant-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 81,
+   "id": "openmoji|zh|帽子叔叔|1|1F46E",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "帽子叔叔",
+   "word": "帽子叔叔",
+   "reading": "mao4 zi5 shu1 shu5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (slang) police officer"
+   ],
+   "concept": "1F46E",
+   "picture": "police officer",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 82,
+   "id": "openmoji|zh|幄|1|26FA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "幄",
+   "word": "幄",
+   "reading": "wo4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tent"
+   ],
+   "concept": "26FA",
+   "picture": "tent",
+   "shows": "travel-places: place-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 83,
+   "id": "openmoji|zh|年历|1|1F4C5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "年历",
+   "word": "年历",
+   "reading": "nian2 li4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) calendar; diary"
+   ],
+   "concept": "1F4C5",
+   "picture": "calendar",
+   "shows": "objects: office",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 84,
+   "id": "openmoji|zh|幸运曲奇|1|1F960",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "幸运曲奇",
+   "word": "幸运曲奇",
+   "reading": "xing4 yun4 qu1 qi2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fortune cookie"
+   ],
+   "concept": "1F960",
+   "picture": "fortune cookie",
+   "shows": "food-drink: food-asian",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 85,
+   "id": "openmoji|zh|幸运饼干|1|1F960",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "幸运饼干",
+   "word": "幸运饼干",
+   "reading": "xing4 yun4 bing3 gan1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fortune cookie"
+   ],
+   "concept": "1F960",
+   "picture": "fortune cookie",
+   "shows": "food-drink: food-asian",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 86,
+   "id": "openmoji|zh|幻椅式|1|1FA91",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "幻椅式",
+   "word": "幻椅式",
+   "reading": "huan4 yi3 shi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) chair (yoga pose)"
+   ],
+   "concept": "1FA91",
+   "picture": "chair",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 87,
+   "id": "openmoji|zh|幼苗|1|1F331",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "幼苗",
+   "word": "幼苗",
+   "reading": "you4 miao2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) young sprout; bud; sapling; seedling"
+   ],
+   "concept": "1F331",
+   "picture": "seedling",
+   "shows": "animals-nature: plant-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 88,
+   "id": "openmoji|zh|幽魂|1|1F47B",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "幽魂",
+   "word": "幽魂",
+   "reading": "you1 hun2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ghost; spirit (of the dead)"
+   ],
+   "concept": "1F47B",
+   "picture": "ghost",
+   "shows": "smileys-emotion: face-costume",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 89,
+   "id": "openmoji|zh|庄稼人|1|1F9D1-200D-1F33E",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "庄稼人",
+   "word": "庄稼人",
+   "reading": "zhuang1 jia5 ren2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (coll.) farmer"
+   ],
+   "concept": "1F9D1-200D-1F33E",
+   "picture": "farmer",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 90,
+   "id": "openmoji|zh|床铺|1|1F6CF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "床铺",
+   "word": "床铺",
+   "reading": "chuang2 pu4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bed"
+   ],
+   "concept": "1F6CF",
+   "picture": "bed",
+   "shows": "objects: household",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 91,
+   "id": "openmoji|zh|庐|2|1F6D6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "庐",
+   "word": "庐",
+   "reading": "Lu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Lu; Luzhou or Lu Prefecture 廬州|庐州[Lu2 Zhou1], a prefecture between the 6th and 13th centuries in present-day Anhui; Mount Lu 廬山|庐山[Lu2 Shan1] in Jiangxi Province",
+    "2) hut"
+   ],
+   "concept": "1F6D6",
+   "picture": "hut",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 92,
+   "id": "openmoji|zh|庠|1|1F3EB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "庠",
+   "word": "庠",
+   "reading": "xiang2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (archaic) a school"
+   ],
+   "concept": "1F3EB",
+   "picture": "school",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 93,
+   "id": "openmoji|zh|座席|1|1F4BA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "座席",
+   "word": "座席",
+   "reading": "zuo4 xi2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seat (at banquet); by ext. guest of honor"
+   ],
+   "concept": "1F4BA",
+   "picture": "seat",
+   "shows": "travel-places: transport-air",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 94,
+   "id": "openmoji|zh|座椅|1|1F4BA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "座椅",
+   "word": "座椅",
+   "reading": "zuo4 yi3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seat"
+   ],
+   "concept": "1F4BA",
+   "picture": "seat",
+   "shows": "travel-places: transport-air",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 95,
+   "id": "openmoji|zh|座钟|0|1F570",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "座钟",
+   "word": "座钟",
+   "reading": "zuo4 zhong1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) desk clock"
+   ],
+   "concept": "1F570",
+   "picture": "mantelpiece clock",
+   "shows": "travel-places: time",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 96,
+   "id": "openmoji|zh|庵|1|1F6D6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "庵",
+   "word": "庵",
+   "reading": "an1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hut; small temple; nunnery",
+    "2) variant of 庵[an1]"
+   ],
+   "concept": "1F6D6",
+   "picture": "hut",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 97,
+   "id": "openmoji|zh|廌|1|1F984",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "廌",
+   "word": "廌",
+   "reading": "zhi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) unicorn"
+   ],
+   "concept": "1F984",
+   "picture": "unicorn",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 98,
+   "id": "openmoji|zh|建筑工人|1|1F477",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "建筑工人",
+   "word": "建筑工人",
+   "reading": "jian4 zhu4 gong1 ren2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) construction worker; builder"
+   ],
+   "concept": "1F477",
+   "picture": "construction worker",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 99,
+   "id": "openmoji|zh|开麦拉|1|1F4F7",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "开麦拉",
+   "word": "开麦拉",
+   "reading": "kai1 mai4 la1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (Tw) (loanword) camera"
+   ],
+   "concept": "1F4F7",
+   "picture": "camera",
+   "shows": "objects: light-video",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 100,
+   "id": "openmoji|zh|弓箭|1|1F3F9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "弓箭",
+   "word": "弓箭",
+   "reading": "gong1 jian4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bow and arrow"
+   ],
+   "concept": "1F3F9",
+   "picture": "bow and arrow",
+   "shows": "objects: tool",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 101,
+   "id": "openmoji|zh|弥月|1|1F315",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "弥月",
+   "word": "弥月",
+   "reading": "mi2 yue4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) full moon; first full moon after birth (i.e. entering the second month)"
+   ],
+   "concept": "1F315",
+   "picture": "full moon",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 102,
+   "id": "openmoji|zh|弯月|1|1F319",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "弯月",
+   "word": "弯月",
+   "reading": "wan1 yue4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) crescent moon; crescent shape"
+   ],
+   "concept": "1F319",
+   "picture": "crescent moon",
+   "shows": "travel-places: sky-weather",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 103,
+   "id": "openmoji|zh|录像带|0|1F4FC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "录像带",
+   "word": "录像带",
+   "reading": "lu4 xiang4 dai4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) videotape; video cassette; CL:盤|盘[pan2]"
+   ],
+   "concept": "1F4FC",
+   "picture": "videocassette",
+   "shows": "objects: light-video",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 104,
+   "id": "openmoji|zh|彗|1|1F9F9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "彗",
+   "word": "彗",
+   "reading": "hui4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) broom"
+   ],
+   "concept": "1F9F9",
+   "picture": "broom",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 105,
+   "id": "openmoji|zh|彗星|1|2604",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "彗星",
+   "word": "彗星",
+   "reading": "hui4 xing1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) comet"
+   ],
+   "concept": "2604",
+   "picture": "comet",
+   "shows": "travel-places: sky-weather",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 106,
+   "id": "openmoji|zh|影|1|E142",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "影",
+   "word": "影",
+   "reading": "ying3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) picture; image; film; movie"
+   ],
+   "concept": "E142",
+   "picture": "picture",
+   "shows": "extras-openmoji: objects",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 107,
+   "id": "openmoji|zh|影剧院|1|1F3A6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "影剧院",
+   "word": "影剧院",
+   "reading": "ying3 ju4 yuan4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cinema; movie theater"
+   ],
+   "concept": "1F3A6",
+   "picture": "cinema",
+   "shows": "symbols: av-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 108,
+   "id": "openmoji|zh|影碟|1|1F4C0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "影碟",
+   "word": "影碟",
+   "reading": "ying3 die2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) DVD; CL:片[pian4],張|张[zhang1]"
+   ],
+   "concept": "1F4C0",
+   "picture": "dvd",
+   "shows": "objects: computer",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 109,
+   "id": "openmoji|zh|德士|1|1F695",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "德士",
+   "word": "德士",
+   "reading": "de2 shi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (Singapore, Malaysia) taxi (loanword)"
+   ],
+   "concept": "1F695",
+   "picture": "taxi",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 110,
+   "id": "openmoji|zh|德律风|1|260E",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "德律风",
+   "word": "德律风",
+   "reading": "de2 lu:4 feng1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (old) (loanword) telephone"
+   ],
+   "concept": "260E",
+   "picture": "telephone",
+   "shows": "objects: phone",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 111,
+   "id": "openmoji|zh|心碎|1|1F494",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "心碎",
+   "word": "心碎",
+   "reading": "xin1 sui4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) heartbroken; extreme depth of sorrow"
+   ],
+   "concept": "1F494",
+   "picture": "broken heart",
+   "shows": "smileys-emotion: heart",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 112,
+   "id": "openmoji|zh|心跳|0|1F493",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "心跳",
+   "word": "心跳",
+   "reading": "xin1 tiao4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) heartbeat; pulse"
+   ],
+   "concept": "1F493",
+   "picture": "beating heart",
+   "shows": "smileys-emotion: heart",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 113,
+   "id": "openmoji|zh|忍者|1|1F977",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "忍者",
+   "word": "忍者",
+   "reading": "ren3 zhe3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ninja"
+   ],
+   "concept": "1F977",
+   "picture": "ninja",
+   "shows": "people-body: person-role",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 114,
+   "id": "openmoji|zh|快艇|1|1F6A4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "快艇",
+   "word": "快艇",
+   "reading": "kuai4 ting3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) speedboat; motor launch"
+   ],
+   "concept": "1F6A4",
+   "picture": "speedboat",
+   "shows": "travel-places: transport-water",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 115,
+   "id": "openmoji|zh|念珠|1|1F4FF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "念珠",
+   "word": "念珠",
+   "reading": "nian4 zhu1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) prayer beads; rosary; rosary beads; CL:串[chuan4]"
+   ],
+   "concept": "1F4FF",
+   "picture": "prayer beads",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 116,
+   "id": "openmoji|zh|总谱|1|1F3BC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "总谱",
+   "word": "总谱",
+   "reading": "zong3 pu3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) musical score"
+   ],
+   "concept": "1F3BC",
+   "picture": "musical score",
+   "shows": "objects: music",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 117,
+   "id": "openmoji|zh|恩师|1|1F9D1-200D-1F3EB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "恩师",
+   "word": "恩师",
+   "reading": "en1 shi1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (greatly respected) teacher"
+   ],
+   "concept": "1F9D1-200D-1F3EB",
+   "picture": "teacher",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 118,
+   "id": "openmoji|zh|悠悠球|1|1FA80",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "悠悠球",
+   "word": "悠悠球",
+   "reading": "you1 you1 qiu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) yo-yo (loanword)"
+   ],
+   "concept": "1FA80",
+   "picture": "yo-yo",
+   "shows": "activities: game",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 119,
+   "id": "openmoji|zh|情书|1|1F48C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "情书",
+   "word": "情书",
+   "reading": "qing2 shu1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) love letter"
+   ],
+   "concept": "1F48C",
+   "picture": "love letter",
+   "shows": "smileys-emotion: heart",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 120,
+   "id": "openmoji|zh|情侣酒店|1|1F3E9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "情侣酒店",
+   "word": "情侣酒店",
+   "reading": "qing2 lu:3 jiu3 dian4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) love hotel"
+   ],
+   "concept": "1F3E9",
+   "picture": "love hotel",
+   "shows": "travel-places: place-building",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 121,
+   "id": "openmoji|zh|情趣酒店|1|1F3E9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "情趣酒店",
+   "word": "情趣酒店",
+   "reading": "qing2 qu4 jiu3 dian4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) love hotel"
+   ],
+   "concept": "1F3E9",
+   "picture": "love hotel",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 122,
+   "id": "openmoji|zh|意大利直面|1|1F35D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "意大利直面",
+   "word": "意大利直面",
+   "reading": "Yi4 da4 li4 zhi2 mian4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) spaghetti"
+   ],
+   "concept": "1F35D",
+   "picture": "spaghetti",
+   "shows": "food-drink: food-asian",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 123,
+   "id": "openmoji|zh|戏票|1|1F3AB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "戏票",
+   "word": "戏票",
+   "reading": "xi4 piao4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (theater etc) ticket"
+   ],
+   "concept": "1F3AB",
+   "picture": "ticket",
+   "shows": "activities: event",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 124,
+   "id": "openmoji|zh|戒子|1|1F48D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "戒子",
+   "word": "戒子",
+   "reading": "jie4 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (finger) ring"
+   ],
+   "concept": "1F48D",
+   "picture": "ring",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 125,
+   "id": "openmoji|zh|房|2|1F3E0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "房",
+   "word": "房",
+   "reading": "Fang2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) surname Fang",
+    "2) house; room; CL:間|间[jian1]; branch of an extended family"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 126,
+   "id": "openmoji|zh|房舍|1|1F3E0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "房舍",
+   "word": "房舍",
+   "reading": "fang2 she4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) house; building"
+   ],
+   "concept": "1F3E0",
+   "picture": "house",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 127,
+   "id": "openmoji|zh|手包|1|1F45C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "手包",
+   "word": "手包",
+   "reading": "shou3 bao1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) handbag"
+   ],
+   "concept": "1F45C",
+   "picture": "handbag",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 128,
+   "id": "openmoji|zh|手帐|1|1F4D3",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "手帐",
+   "word": "手帐",
+   "reading": "shou3 zhang4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) notebook; pocket diary"
+   ],
+   "concept": "1F4D3",
+   "picture": "notebook",
+   "shows": "objects: book-paper",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 129,
+   "id": "openmoji|zh|手拿包|1|1F45D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "手拿包",
+   "word": "手拿包",
+   "reading": "shou3 na2 bao1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) clutch bag"
+   ],
+   "concept": "1F45D",
+   "picture": "clutch bag",
+   "shows": "objects: clothing",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 130,
+   "id": "openmoji|zh|手提包|0|1F45C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "手提包",
+   "word": "手提包",
+   "reading": "shou3 ti2 bao1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) (hand)bag; hold-all"
+   ],
+   "concept": "1F45C",
+   "picture": "handbag",
+   "shows": "objects: clothing",
+   "score": 90,
+   "basis": "name",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 131,
+   "id": "openmoji|zh|手球|0|1F93E",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "手球",
+   "word": "手球",
+   "reading": "shou3 qiu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) handball (the game or the ball itself); handball (a foul in soccer)"
+   ],
+   "concept": "1F93E",
+   "picture": "person playing handball",
+   "shows": "people-body: person-sport",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 132,
+   "id": "openmoji|zh|手电|1|1F526",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "手电",
+   "word": "手电",
+   "reading": "shou3 dian4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) flashlight; torch"
+   ],
+   "concept": "1F526",
+   "picture": "flashlight",
+   "shows": "objects: light-video",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 133,
+   "id": "openmoji|zh|手电筒|1|1F526",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "手电筒",
+   "word": "手电筒",
+   "reading": "shou3 dian4 tong3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) flashlight; electric hand torch"
+   ],
+   "concept": "1F526",
+   "picture": "flashlight",
+   "shows": "objects: light-video",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 134,
+   "id": "openmoji|zh|手风琴|1|1FA97",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "手风琴",
+   "word": "手风琴",
+   "reading": "shou3 feng1 qin2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) accordion"
+   ],
+   "concept": "1FA97",
+   "picture": "accordion",
+   "shows": "objects: musical-instrument",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 135,
+   "id": "openmoji|zh|打呵欠|0|1F971",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "打呵欠",
+   "word": "打呵欠",
+   "reading": "da3 he1 qian4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to yawn"
+   ],
+   "concept": "1F971",
+   "picture": "yawning face",
+   "shows": "smileys-emotion: face-concerned",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 136,
+   "id": "openmoji|zh|打火机|1|E143",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "打火机",
+   "word": "打火机",
+   "reading": "da3 huo3 ji1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lighter; cigarette lighter"
+   ],
+   "concept": "E143",
+   "picture": "lighter",
+   "shows": "extras-openmoji: objects",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 137,
+   "id": "openmoji|zh|打碟师|1|1F9D1-200D-1FAA9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "打碟师",
+   "word": "打碟师",
+   "reading": "da3 die2 shi1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) DJ (disc jockey)"
+   ],
+   "concept": "1F9D1-200D-1FAA9",
+   "picture": "dj",
+   "shows": "extras-openmoji: people",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 138,
+   "id": "openmoji|zh|执行绪|1|1F9F5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "执行绪",
+   "word": "执行绪",
+   "reading": "zhi2 xing2 xu4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (Tw) (computing) thread"
+   ],
+   "concept": "1F9F5",
+   "picture": "thread",
+   "shows": "activities: arts-crafts",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 139,
+   "id": "openmoji|zh|扩增实境|1|E1C6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "扩增实境",
+   "word": "扩增实境",
+   "reading": "kuo4 zeng1 shi2 jing4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) augmented reality (computing)"
+   ],
+   "concept": "E1C6",
+   "picture": "augmented reality",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 140,
+   "id": "openmoji|zh|扩音器|1|1F4E3",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "扩音器",
+   "word": "扩音器",
+   "reading": "kuo4 yin1 qi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) megaphone; loudspeaker; amplifier; microphone"
+   ],
+   "concept": "1F4E3",
+   "picture": "megaphone",
+   "shows": "objects: sound",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 141,
+   "id": "openmoji|zh|扫帚星|1|2604",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "扫帚星",
+   "word": "扫帚星",
+   "reading": "sao4 zhou5 xing1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) comet; person who brings bad luck; jinx"
+   ],
+   "concept": "2604",
+   "picture": "comet",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 142,
+   "id": "openmoji|zh|扫把|1|1F9F9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "扫把",
+   "word": "扫把",
+   "reading": "sao4 ba3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) broom"
+   ],
+   "concept": "1F9F9",
+   "picture": "broom",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 143,
+   "id": "openmoji|zh|扫把星|1|2604",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "扫把星",
+   "word": "扫把星",
+   "reading": "sao4 ba3 xing1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) comet; person who brings bad luck; jinx"
+   ],
+   "concept": "2604",
+   "picture": "comet",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 144,
+   "id": "openmoji|zh|扳手|1|1F527",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "扳手",
+   "word": "扳手",
+   "reading": "ban1 shou3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) spanner; wrench; lever (on a machine)"
+   ],
+   "concept": "1F527",
+   "picture": "wrench",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 145,
+   "id": "openmoji|zh|扳钳|1|1F527",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "扳钳",
+   "word": "扳钳",
+   "reading": "ban1 qian2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wrench; spanner"
+   ],
+   "concept": "1F527",
+   "picture": "wrench",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 146,
+   "id": "openmoji|zh|扶手椅|1|E141",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "扶手椅",
+   "word": "扶手椅",
+   "reading": "fu2 shou3 yi3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) armchair"
+   ],
+   "concept": "E141",
+   "picture": "armchair",
+   "shows": "extras-openmoji: objects",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 147,
+   "id": "openmoji|zh|扶梯|1|1FA9C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "扶梯",
+   "word": "扶梯",
+   "reading": "fu2 ti1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ladder; staircase; escalator"
+   ],
+   "concept": "1FA9C",
+   "picture": "ladder",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 148,
+   "id": "openmoji|zh|批萨|1|1F355",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "批萨",
+   "word": "批萨",
+   "reading": "pi1 sa4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (loanword) pizza"
+   ],
+   "concept": "1F355",
+   "picture": "pizza",
+   "shows": "food-drink: food-prepared",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 149,
+   "id": "openmoji|zh|技工|0|1F9D1-200D-1F527",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "技工",
+   "word": "技工",
+   "reading": "ji4 gong1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) skilled worker"
+   ],
+   "concept": "1F9D1-200D-1F527",
+   "picture": "mechanic",
+   "shows": "people-body: person-role",
+   "score": 90,
+   "basis": "name",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 150,
+   "id": "openmoji|zh|投票箱|0|1F5F3",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "投票箱",
+   "word": "投票箱",
+   "reading": "tou2 piao4 xiang1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) ballot box"
+   ],
+   "concept": "1F5F3",
+   "picture": "ballot box with ballot",
+   "shows": "objects: mail",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 151,
+   "id": "openmoji|zh|折扇|0|1FAAD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "折扇",
+   "word": "折扇",
+   "reading": "zhe2 shan4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) folding fan"
+   ],
+   "concept": "1FAAD",
+   "picture": "folding hand fan",
+   "shows": "objects: clothing",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 152,
+   "id": "openmoji|zh|护目镜|0|1F97D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "护目镜",
+   "word": "护目镜",
+   "reading": "hu4 mu4 jing4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) goggles; protective glasses"
+   ],
+   "concept": "1F97D",
+   "picture": "goggles",
+   "shows": "objects: clothing",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 153,
+   "id": "openmoji|zh|护盾|1|1F6E1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "护盾",
+   "word": "护盾",
+   "reading": "hu4 dun4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (historical weaponry) shield; (gaming, sci-fi) shield; damage-absorbing barrier; (fig.) protective safeguard"
+   ],
+   "concept": "1F6E1",
+   "picture": "shield",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 154,
+   "id": "openmoji|zh|披萨|1|1F355",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "披萨",
+   "word": "披萨",
+   "reading": "pi1 sa4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (loanword) pizza"
+   ],
+   "concept": "1F355",
+   "picture": "pizza",
+   "shows": "food-drink: food-prepared",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 155,
+   "id": "openmoji|zh|抱抱|0|1F917",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "抱抱",
+   "word": "抱抱",
+   "reading": "bao4 bao4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to hug; to give a cuddle"
+   ],
+   "concept": "1F917",
+   "picture": "smiling face with open hands",
+   "shows": "smileys-emotion: face-hand",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 156,
+   "id": "openmoji|zh|担架|1|E328",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "担架",
+   "word": "担架",
+   "reading": "dan1 jia4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) stretcher; litter; bier"
+   ],
+   "concept": "E328",
+   "picture": "stretcher",
+   "shows": "extras-openmoji: healthcare",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 157,
+   "id": "openmoji|zh|担架床|1|E328",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "担架床",
+   "word": "担架床",
+   "reading": "dan1 jia4 chuang2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) stretcher"
+   ],
+   "concept": "E328",
+   "picture": "stretcher",
+   "shows": "extras-openmoji: healthcare",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 158,
+   "id": "openmoji|zh|担架抬|1|E328",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "担架抬",
+   "word": "担架抬",
+   "reading": "dan1 jia4 tai2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) stretcher (for the injured)"
+   ],
+   "concept": "E328",
+   "picture": "stretcher",
+   "shows": "extras-openmoji: healthcare",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 159,
+   "id": "openmoji|zh|拉管|1|1FA8A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "拉管",
+   "word": "拉管",
+   "reading": "la1 guan3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trombone"
+   ],
+   "concept": "1FA8A",
+   "picture": "trombone",
+   "shows": "objects: musical-instrument",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 160,
+   "id": "openmoji|zh|拐子|1|1FA7C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "拐子",
+   "word": "拐子",
+   "reading": "guai3 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) crutch; (derog.) lame person; kidnapper"
+   ],
+   "concept": "1FA7C",
+   "picture": "crutch",
+   "shows": "objects: medical",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 161,
+   "id": "openmoji|zh|拖拉机|1|1F69C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "拖拉机",
+   "word": "拖拉机",
+   "reading": "tuo1 la1 ji1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tractor; CL:臺|台[tai2]"
+   ],
+   "concept": "1F69C",
+   "picture": "tractor",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 162,
+   "id": "openmoji|zh|拖曳机|1|1F69C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "拖曳机",
+   "word": "拖曳机",
+   "reading": "tuo1 ye4 ji1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tractor"
+   ],
+   "concept": "1F69C",
+   "picture": "tractor",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 163,
+   "id": "openmoji|zh|招法|1|E103",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "招法",
+   "word": "招法",
+   "reading": "zhao1 fa3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) move (in chess or martial arts)"
+   ],
+   "concept": "E103",
+   "picture": "move",
+   "shows": "extras-openmoji: interaction",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 164,
+   "id": "openmoji|zh|招牌纸|1|1F3F7",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "招牌纸",
+   "word": "招牌纸",
+   "reading": "zhao1 pai2 zhi3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) label; sticker"
+   ],
+   "concept": "1F3F7",
+   "picture": "label",
+   "shows": "objects: book-paper",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 165,
+   "id": "openmoji|zh|拳击手套|1|1F94A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "拳击手套",
+   "word": "拳击手套",
+   "reading": "quan2 ji1 shou3 tao4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) boxing glove"
+   ],
+   "concept": "1F94A",
+   "picture": "boxing glove",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 166,
+   "id": "openmoji|zh|拳套|1|1F94A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "拳套",
+   "word": "拳套",
+   "reading": "quan2 tao4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) boxing glove"
+   ],
+   "concept": "1F94A",
+   "picture": "boxing glove",
+   "shows": "activities: sport",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 167,
+   "id": "openmoji|zh|拼图|0|1F9E9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "拼图",
+   "word": "拼图",
+   "reading": "pin1 tu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) jigsaw puzzle; to do a jigsaw puzzle"
+   ],
+   "concept": "1F9E9",
+   "picture": "puzzle piece",
+   "shows": "activities: game",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 168,
+   "id": "openmoji|zh|指北针|1|1F9ED",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "指北针",
+   "word": "指北针",
+   "reading": "zhi3 bei3 zhen1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) compass"
+   ],
+   "concept": "1F9ED",
+   "picture": "compass",
+   "shows": "travel-places: place-map",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 169,
+   "id": "openmoji|zh|指南针|1|1F9ED",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "指南针",
+   "word": "指南针",
+   "reading": "zhi3 nan2 zhen1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) compass"
+   ],
+   "concept": "1F9ED",
+   "picture": "compass",
+   "shows": "travel-places: place-map",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 170,
+   "id": "openmoji|zh|指印|1|1FAC6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "指印",
+   "word": "指印",
+   "reading": "zhi3 yin4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fingerprint; finger mark; thumbprint"
+   ],
+   "concept": "1FAC6",
+   "picture": "fingerprint",
+   "shows": "people-body: person-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 171,
+   "id": "openmoji|zh|指摹|1|1FAC6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "指摹",
+   "word": "指摹",
+   "reading": "zhi3 mo2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fingerprint; thumbprint; also written 指模[zhi3 mo2]"
+   ],
+   "concept": "1FAC6",
+   "picture": "fingerprint",
+   "shows": "people-body: person-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 172,
+   "id": "openmoji|zh|指模|1|1FAC6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "指模",
+   "word": "指模",
+   "reading": "zhi3 mo2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) fingerprint; thumbprint; also written 指摹[zhi3 mo2]"
+   ],
+   "concept": "1FAC6",
+   "picture": "fingerprint",
+   "shows": "people-body: person-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 173,
+   "id": "openmoji|zh|指环|1|1F48D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "指环",
+   "word": "指环",
+   "reading": "zhi3 huan2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (finger) ring"
+   ],
+   "concept": "1F48D",
+   "picture": "ring",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 174,
+   "id": "openmoji|zh|指甲油|1|1F485",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "指甲油",
+   "word": "指甲油",
+   "reading": "zhi3 jia5 you2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nail polish"
+   ],
+   "concept": "1F485",
+   "picture": "nail polish",
+   "shows": "people-body: hand-prop",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 175,
+   "id": "openmoji|zh|挡位|1|2699",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "挡位",
+   "word": "挡位",
+   "reading": "dang3 wei4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (in a manual car) gear (i.e. reverse, neutral, 1st, 2nd etc); (automatic car) transmission mode (P, R, N, D etc); (electric fan, cooker etc) setting; mode"
+   ],
+   "concept": "2699",
+   "picture": "gear",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 176,
+   "id": "openmoji|zh|挥手|0|1F44B",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "挥手",
+   "word": "挥手",
+   "reading": "hui1 shou3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to wave (one's hand)"
+   ],
+   "concept": "1F44B",
+   "picture": "waving hand",
+   "shows": "people-body: hand-fingers-open",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 177,
+   "id": "openmoji|zh|捂脸|0|1F926",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "捂脸",
+   "word": "捂脸",
+   "reading": "wu3 lian3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to cover one's face with one's hand(s); to facepalm"
+   ],
+   "concept": "1F926",
+   "picture": "person facepalming",
+   "shows": "people-body: person-gesture",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 178,
+   "id": "openmoji|zh|捕鼠器|1|1FAA4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "捕鼠器",
+   "word": "捕鼠器",
+   "reading": "bu3 shu3 qi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mousetrap"
+   ],
+   "concept": "1FAA4",
+   "picture": "mouse trap",
+   "shows": "objects: household",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 179,
+   "id": "openmoji|zh|捧花|1|1F490",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "捧花",
+   "word": "捧花",
+   "reading": "peng3 hua1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (wedding) bouquet"
+   ],
+   "concept": "1F490",
+   "picture": "bouquet",
+   "shows": "animals-nature: plant-flower",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 180,
+   "id": "openmoji|zh|排挡|1|2699",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "排挡",
+   "word": "排挡",
+   "reading": "pai2 dang3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) gear (of car etc)"
+   ],
+   "concept": "2699",
+   "picture": "gear",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 181,
+   "id": "openmoji|zh|排骨|0|1F356",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "排骨",
+   "word": "排骨",
+   "reading": "pai2 gu3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) pork chop; pork cutlet; spare ribs; (coll.) skinny person"
+   ],
+   "concept": "1F356",
+   "picture": "meat on bone",
+   "shows": "food-drink: food-prepared",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 182,
+   "id": "openmoji|zh|探员|1|1F575",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "探员",
+   "word": "探员",
+   "reading": "tan4 yuan2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) detective; investigator; agent"
+   ],
+   "concept": "1F575",
+   "picture": "detective",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 183,
+   "id": "openmoji|zh|探长|1|1F575",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "探长",
+   "word": "探长",
+   "reading": "tan4 zhang3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (police) detective"
+   ],
+   "concept": "1F575",
+   "picture": "detective",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 184,
+   "id": "openmoji|zh|措举|1|E103",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "措举",
+   "word": "措举",
+   "reading": "cuo4 ju3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) move; measure; step (to some end)"
+   ],
+   "concept": "E103",
+   "picture": "move",
+   "shows": "extras-openmoji: interaction",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 185,
+   "id": "openmoji|zh|提包|1|1F45C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "提包",
+   "word": "提包",
+   "reading": "ti2 bao1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) handbag; bag; valise"
+   ],
+   "concept": "1F45C",
+   "picture": "handbag",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 186,
+   "id": "openmoji|zh|提篮|1|1F9FA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "提篮",
+   "word": "提篮",
+   "reading": "ti2 lan2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a basket"
+   ],
+   "concept": "1F9FA",
+   "picture": "basket",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 187,
+   "id": "openmoji|zh|提篮儿|1|1F9FA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "提篮儿",
+   "word": "提篮儿",
+   "reading": "ti2 lan2 r5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a basket"
+   ],
+   "concept": "1F9FA",
+   "picture": "basket",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 188,
+   "id": "openmoji|zh|揦子|1|E0CB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "揦子",
+   "word": "揦子",
+   "reading": "la2 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (dialect) glass bottle"
+   ],
+   "concept": "E0CB",
+   "picture": "glass bottle",
+   "shows": "extras-openmoji: food-drink",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 189,
+   "id": "openmoji|zh|搋子|1|1FAA0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "搋子",
+   "word": "搋子",
+   "reading": "chuai1 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) plunger (for clearing drains)"
+   ],
+   "concept": "1FAA0",
+   "picture": "plunger",
+   "shows": "objects: household",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 190,
+   "id": "openmoji|zh|搭钩|1|1FA9D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "搭钩",
+   "word": "搭钩",
+   "reading": "da1 gou1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a hook; to make contact with sb"
+   ],
+   "concept": "1FA9D",
+   "picture": "hook",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 191,
+   "id": "openmoji|zh|摄像机|1|1F4F9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "摄像机",
+   "word": "摄像机",
+   "reading": "she4 xiang4 ji1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) video camera; CL:部[bu4]"
+   ],
+   "concept": "1F4F9",
+   "picture": "video camera",
+   "shows": "objects: light-video",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 192,
+   "id": "openmoji|zh|摄影机|1|1F4F7",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "摄影机",
+   "word": "摄影机",
+   "reading": "she4 ying3 ji1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (old) camera; movie camera; cine camera"
+   ],
+   "concept": "1F4F7",
+   "picture": "camera",
+   "shows": "objects: light-video",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 193,
+   "id": "openmoji|zh|摆渡|1|26F4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "摆渡",
+   "word": "摆渡",
+   "reading": "bai3 du4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ferry"
+   ],
+   "concept": "26F4",
+   "picture": "ferry",
+   "shows": "travel-places: transport-water",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 194,
+   "id": "openmoji|zh|摇杆|1|1F579",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "摇杆",
+   "word": "摇杆",
+   "reading": "yao2 gan3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) joystick"
+   ],
+   "concept": "1F579",
+   "picture": "joystick",
+   "shows": "activities: game",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 195,
+   "id": "openmoji|zh|摇滚|0|1F918",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "摇滚",
+   "word": "摇滚",
+   "reading": "yao2 gun3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) rock 'n' roll (music); to rock; to fall off"
+   ],
+   "concept": "1F918",
+   "picture": "sign of the horns",
+   "shows": "people-body: hand-fingers-partial",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 196,
+   "id": "openmoji|zh|摩天轮|0|1F3A1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "摩天轮",
+   "word": "摩天轮",
+   "reading": "mo2 tian1 lun2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) Ferris wheel; observation wheel"
+   ],
+   "concept": "1F3A1",
+   "picture": "ferris wheel",
+   "shows": "travel-places: place-other",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 197,
+   "id": "openmoji|zh|摩托|1|E1C8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "摩托",
+   "word": "摩托",
+   "reading": "mo2 tuo1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (loanword) motor; (loanword) motorbike; motorcycle (abbr. for 摩托車|摩托车[mo2 tuo1 che1])"
+   ],
+   "concept": "E1C8",
+   "picture": "motor",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 198,
+   "id": "openmoji|zh|摩托艇|1|1F6E5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "摩托艇",
+   "word": "摩托艇",
+   "reading": "mo2 tuo1 ting3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) motorboat"
+   ],
+   "concept": "1F6E5",
+   "picture": "motor boat",
+   "shows": "travel-places: transport-water",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 199,
+   "id": "openmoji|zh|撅嘴|0|1F64E",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "撅嘴",
+   "word": "撅嘴",
+   "reading": "jue1 zui3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to pout"
+   ],
+   "concept": "1F64E",
+   "picture": "person pouting",
+   "shows": "people-body: person-gesture",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 200,
+   "id": "openmoji|zh|操纵杆|1|1F579",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "操纵杆",
+   "word": "操纵杆",
+   "reading": "cao1 zong4 gan3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) joystick; control lever"
+   ],
+   "concept": "1F579",
+   "picture": "joystick",
+   "shows": "activities: game",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 201,
+   "id": "openmoji|zh|收件箱|1|1F4E5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "收件箱",
+   "word": "收件箱",
+   "reading": "shou1 jian4 xiang1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) inbox"
+   ],
+   "concept": "1F4E5",
+   "picture": "inbox tray",
+   "shows": "objects: mail",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 202,
+   "id": "openmoji|zh|收条|1|1F9FE",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "收条",
+   "word": "收条",
+   "reading": "shou1 tiao2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) receipt"
+   ],
+   "concept": "1F9FE",
+   "picture": "receipt",
+   "shows": "objects: money",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 203,
+   "id": "openmoji|zh|收留所|1|E098",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "收留所",
+   "word": "收留所",
+   "reading": "shou1 liu2 suo3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shelter; refuge"
+   ],
+   "concept": "E098",
+   "picture": "shelter",
+   "shows": "extras-openmoji: emergency",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 204,
+   "id": "openmoji|zh|改锥|1|1FA9B",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "改锥",
+   "word": "改锥",
+   "reading": "gai3 zhui1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) screwdriver; CL:把[ba3]"
+   ],
+   "concept": "1FA9B",
+   "picture": "screwdriver",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 205,
+   "id": "openmoji|zh|放声大哭|0|1F62D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "放声大哭",
+   "word": "放声大哭",
+   "reading": "fang4 sheng1 da4 ku1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to sob loudly; to bawl"
+   ],
+   "concept": "1F62D",
+   "picture": "loudly crying face",
+   "shows": "smileys-emotion: face-concerned",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 206,
+   "id": "openmoji|zh|放射性|1|2622",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "放射性",
+   "word": "放射性",
+   "reading": "fang4 she4 xing4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) radioactive"
+   ],
+   "concept": "2622",
+   "picture": "radioactive",
+   "shows": "symbols: warning",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 207,
+   "id": "openmoji|zh|放射性废物|1|E2D3",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "放射性废物",
+   "word": "放射性废物",
+   "reading": "fang4 she4 xing4 fei4 wu4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) radioactive waste"
+   ],
+   "concept": "E2D3",
+   "picture": "radioactive waste",
+   "shows": "extras-openmoji: climate-environment",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 208,
+   "id": "openmoji|zh|救生圈|0|1F6DF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "救生圈",
+   "word": "救生圈",
+   "reading": "jiu4 sheng1 quan1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) life buoy; life belt; (jocular) flab; spare tire"
+   ],
+   "concept": "1F6DF",
+   "picture": "ring buoy",
+   "shows": "travel-places: transport-water",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 209,
+   "id": "openmoji|zh|救生衣|0|1F9BA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "救生衣",
+   "word": "救生衣",
+   "reading": "jiu4 sheng1 yi1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) life jacket; life vest"
+   ],
+   "concept": "1F9BA",
+   "picture": "safety vest",
+   "shows": "objects: clothing",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 210,
+   "id": "openmoji|zh|教书匠|1|1F9D1-200D-1F3EB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "教书匠",
+   "word": "教书匠",
+   "reading": "jiao1 shu1 jiang4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) teacher (usually humorous, self-deprecating or derogatory)"
+   ],
+   "concept": "1F9D1-200D-1F3EB",
+   "picture": "teacher",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 211,
+   "id": "openmoji|zh|教员|1|1F9D1-200D-1F3EB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "教员",
+   "word": "教员",
+   "reading": "jiao4 yuan2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) teacher; instructor; CL:個|个[ge4]"
+   ],
+   "concept": "1F9D1-200D-1F3EB",
+   "picture": "teacher",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 212,
+   "id": "openmoji|zh|教堂|0|26EA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "教堂",
+   "word": "教堂",
+   "reading": "jiao4 tang2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) church; chapel; CL:座[zuo4],所[suo3],間|间[jian1]"
+   ],
+   "concept": "26EA",
+   "picture": "church",
+   "shows": "travel-places: place-religious",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 213,
+   "id": "openmoji|zh|文件夹|1|1F4C1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "文件夹",
+   "word": "文件夹",
+   "reading": "wen2 jian4 jia1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) file folder; (computing) directory; folder"
+   ],
+   "concept": "1F4C1",
+   "picture": "file folder",
+   "shows": "objects: office",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 214,
+   "id": "openmoji|zh|斑马|1|1F993",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "斑马",
+   "word": "斑马",
+   "reading": "ban1 ma3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) zebra; CL:匹[pi3]"
+   ],
+   "concept": "1F993",
+   "picture": "zebra",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 215,
+   "id": "openmoji|zh|斧头|1|1FA93",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "斧头",
+   "word": "斧头",
+   "reading": "fu3 tou2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ax; hatchet; CL:柄[bing3]"
+   ],
+   "concept": "1FA93",
+   "picture": "axe",
+   "shows": "objects: tool",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 216,
+   "id": "openmoji|zh|断层扫描|1|E329",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "断层扫描",
+   "word": "断层扫描",
+   "reading": "duan4 ceng2 sao3 miao2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) CT scan (computed tomography scan)"
+   ],
+   "concept": "E329",
+   "picture": "ct scan",
+   "shows": "extras-openmoji: healthcare",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 217,
+   "id": "openmoji|zh|新月|1|1F311",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "新月",
+   "word": "新月",
+   "reading": "xin1 yue4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) new moon; crescent"
+   ],
+   "concept": "1F311",
+   "picture": "new moon",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 218,
+   "id": "openmoji|zh|旅社|1|1F3E8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "旅社",
+   "word": "旅社",
+   "reading": "lu:3 she4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hotel; hostel"
+   ],
+   "concept": "1F3E8",
+   "picture": "hotel",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 219,
+   "id": "openmoji|zh|旋转木马|1|1F3A0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "旋转木马",
+   "word": "旋转木马",
+   "reading": "xuan2 zhuan3 mu4 ma3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) merry-go-round; carousel"
+   ],
+   "concept": "1F3A0",
+   "picture": "carousel horse",
+   "shows": "travel-places: place-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 220,
+   "id": "openmoji|zh|无人飞行器|1|E1D2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "无人飞行器",
+   "word": "无人飞行器",
+   "reading": "wu2 ren2 fei1 xing2 qi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) drone; unmanned aerial vehicle"
+   ],
+   "concept": "E1D2",
+   "picture": "drone",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 221,
+   "id": "openmoji|zh|无尾熊|1|1F428",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "无尾熊",
+   "word": "无尾熊",
+   "reading": "wu2 wei3 xiong2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) koala"
+   ],
+   "concept": "1F428",
+   "picture": "koala",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 222,
+   "id": "openmoji|zh|无穷大|0|267E",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "无穷大",
+   "word": "无穷大",
+   "reading": "wu2 qiong2 da4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) (math.) infinity; infinite"
+   ],
+   "concept": "267E",
+   "picture": "infinity",
+   "shows": "symbols: math",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 223,
+   "id": "openmoji|zh|无语|0|1F611",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "无语",
+   "word": "无语",
+   "reading": "wu2 yu3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to remain silent; to have nothing to say; (coll.) speechless; dumbfounded"
+   ],
+   "concept": "1F611",
+   "picture": "expressionless face",
+   "shows": "smileys-emotion: face-neutral-skeptical",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 224,
+   "id": "openmoji|zh|无轨电车|1|1F68E",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "无轨电车",
+   "word": "无轨电车",
+   "reading": "wu2 gui3 dian4 che1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trolleybus"
+   ],
+   "concept": "1F68E",
+   "picture": "trolleybus",
+   "shows": "travel-places: transport-ground",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 225,
+   "id": "openmoji|zh|无钢圈|1|1F6DC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "无钢圈",
+   "word": "无钢圈",
+   "reading": "wu2 gang1 quan1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wireless (bra)"
+   ],
+   "concept": "1F6DC",
+   "picture": "wireless",
+   "shows": "symbols: av-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 226,
+   "id": "openmoji|zh|日元|0|1F4B4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "日元",
+   "word": "日元",
+   "reading": "ri4 yuan2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) yen (currency of Japan)"
+   ],
+   "concept": "1F4B4",
+   "picture": "yen banknote",
+   "shows": "objects: money",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 227,
+   "id": "openmoji|zh|日出|1|1F305",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "日出",
+   "word": "日出",
+   "reading": "ri4 chu1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sunrise"
+   ],
+   "concept": "1F305",
+   "picture": "sunrise",
+   "shows": "travel-places: place-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 228,
+   "id": "openmoji|zh|日头|1|2600",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "日头",
+   "word": "日头",
+   "reading": "ri4 tou2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sun (dialect); daytime; date"
+   ],
+   "concept": "2600",
+   "picture": "sun",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 229,
+   "id": "openmoji|zh|日暮|1|1F307",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "日暮",
+   "word": "日暮",
+   "reading": "ri4 mu4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sunset"
+   ],
+   "concept": "1F307",
+   "picture": "sunset",
+   "shows": "travel-places: place-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 230,
+   "id": "openmoji|zh|日没|1|1F307",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "日没",
+   "word": "日没",
+   "reading": "ri4 mo4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sunset; sundown"
+   ],
+   "concept": "1F307",
+   "picture": "sunset",
+   "shows": "travel-places: place-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 231,
+   "id": "openmoji|zh|日落|1|1F307",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "日落",
+   "word": "日落",
+   "reading": "ri4 luo4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sundown; sunset"
+   ],
+   "concept": "1F307",
+   "picture": "sunset",
+   "shows": "travel-places: place-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 232,
+   "id": "openmoji|zh|旰|1|1F307",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "旰",
+   "word": "旰",
+   "reading": "gan4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sunset; evening"
+   ],
+   "concept": "1F307",
+   "picture": "sunset",
+   "shows": "travel-places: place-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 233,
+   "id": "openmoji|zh|旺来|1|1F34D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "旺来",
+   "word": "旺来",
+   "reading": "wang4 lai2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (Tw) pineapple (from Taiwanese 王梨, Tai-lo pr. [ông-lâi])"
+   ],
+   "concept": "1F34D",
+   "picture": "pineapple",
+   "shows": "food-drink: food-fruit",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 234,
+   "id": "openmoji|zh|明杖|1|1F9AF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "明杖",
+   "word": "明杖",
+   "reading": "ming2 zhang4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) white cane (used by the blind)"
+   ],
+   "concept": "1F9AF",
+   "picture": "white cane",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 235,
+   "id": "openmoji|zh|明镜|2|1FA9E",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "明镜",
+   "word": "明镜",
+   "reading": "Ming2 jing4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) Der Spiegel",
+    "2) mirror (as a metaphor for sth beautiful, bright and flat – such as a lake – or sth that provides clarity and insight)"
+   ],
+   "concept": "1FA9E",
+   "picture": "mirror",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 236,
+   "id": "openmoji|zh|昏昏沉沉|1|1F4AB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "昏昏沉沉",
+   "word": "昏昏沉沉",
+   "reading": "hun1 hun1 chen2 chen2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (idiom) dizzy"
+   ],
+   "concept": "1F4AB",
+   "picture": "dizzy",
+   "shows": "smileys-emotion: emotion",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 237,
+   "id": "openmoji|zh|星|1|2B50",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "星",
+   "word": "星",
+   "reading": "xing1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) star; heavenly body; satellite; small amount"
+   ],
+   "concept": "2B50",
+   "picture": "star",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 238,
+   "id": "openmoji|zh|星月|0|262A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "星月",
+   "word": "星月",
+   "reading": "xing1 yue4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) the moon and the stars"
+   ],
+   "concept": "262A",
+   "picture": "star and crescent",
+   "shows": "symbols: religion",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 239,
+   "id": "openmoji|zh|显镜|1|1F52C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "显镜",
+   "word": "显镜",
+   "reading": "xian3 jing4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) microscope; same as 顯微鏡|显微镜"
+   ],
+   "concept": "1F52C",
+   "picture": "microscope",
+   "shows": "objects: science",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 240,
+   "id": "openmoji|zh|晕乎|1|1F4AB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "晕乎",
+   "word": "晕乎",
+   "reading": "yun1 hu5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dizzy; giddy"
+   ],
+   "concept": "1F4AB",
+   "picture": "dizzy",
+   "shows": "smileys-emotion: emotion",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 241,
+   "id": "openmoji|zh|晕头|1|1F4AB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "晕头",
+   "word": "晕头",
+   "reading": "yun1 tou2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dizzy"
+   ],
+   "concept": "1F4AB",
+   "picture": "dizzy",
+   "shows": "smileys-emotion: emotion",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 242,
+   "id": "openmoji|zh|晕糊|1|1F4AB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "晕糊",
+   "word": "晕糊",
+   "reading": "yun1 hu5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dizzy; giddy"
+   ],
+   "concept": "1F4AB",
+   "picture": "dizzy",
+   "shows": "smileys-emotion: emotion",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 243,
+   "id": "openmoji|zh|智能手表|1|E1CE",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "智能手表",
+   "word": "智能手表",
+   "reading": "zhi4 neng2 shou3 biao3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) smartwatch"
+   ],
+   "concept": "E1CE",
+   "picture": "smartwatch",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 244,
+   "id": "openmoji|zh|暂停键|1|23F8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "暂停键",
+   "word": "暂停键",
+   "reading": "zan4 ting2 jian4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pause button"
+   ],
+   "concept": "23F8",
+   "picture": "pause button",
+   "shows": "symbols: av-symbol",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 245,
+   "id": "openmoji|zh|暹|1|1F305",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "暹",
+   "word": "暹",
+   "reading": "xian1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sunrise"
+   ],
+   "concept": "1F305",
+   "picture": "sunrise",
+   "shows": "travel-places: place-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 246,
+   "id": "openmoji|zh|曱甴|1|1FAB3",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "曱甴",
+   "word": "曱甴",
+   "reading": "yue1 zha2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (dialect) cockroach; also pr. [yue1you2]"
+   ],
+   "concept": "1FAB3",
+   "picture": "cockroach",
+   "shows": "animals-nature: animal-bug",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 247,
+   "id": "openmoji|zh|曲奇|1|1F36A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "曲奇",
+   "word": "曲奇",
+   "reading": "qu1 qi2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cookie (loanword via Cantonese 曲奇 kuk1 kei4)"
+   ],
+   "concept": "1F36A",
+   "picture": "cookie",
+   "shows": "food-drink: food-sweet",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 248,
+   "id": "openmoji|zh|曲棍球|1|1F3D1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "曲棍球",
+   "word": "曲棍球",
+   "reading": "qu1 gun4 qiu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) field hockey"
+   ],
+   "concept": "1F3D1",
+   "picture": "field hockey",
+   "shows": "activities: sport",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 249,
+   "id": "openmoji|zh|月份牌|1|1F4C5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "月份牌",
+   "word": "月份牌",
+   "reading": "yue4 fen4 pai2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) calendar (esp. illustrated)"
+   ],
+   "concept": "1F4C5",
+   "picture": "calendar",
+   "shows": "objects: office",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 250,
+   "id": "openmoji|zh|月牙|1|1F319",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "月牙",
+   "word": "月牙",
+   "reading": "yue4 ya2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) crescent moon"
+   ],
+   "concept": "1F319",
+   "picture": "crescent moon",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 251,
+   "id": "openmoji|zh|月缺|1|1F311",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "月缺",
+   "word": "月缺",
+   "reading": "yue4 que1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) new moon"
+   ],
+   "concept": "1F311",
+   "picture": "new moon",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 252,
+   "id": "openmoji|zh|月轮|1|1F315",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "月轮",
+   "word": "月轮",
+   "reading": "yue4 lun2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) full moon"
+   ],
+   "concept": "1F315",
+   "picture": "full moon",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 253,
+   "id": "openmoji|zh|有轨电车|0|1F68B",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "有轨电车",
+   "word": "有轨电车",
+   "reading": "you3 gui3 dian4 che1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) streetcar; tramcar; tram"
+   ],
+   "concept": "1F68B",
+   "picture": "tram car",
+   "shows": "travel-places: transport-ground",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 254,
+   "id": "openmoji|zh|朔月|1|1F311",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "朔月",
+   "word": "朔月",
+   "reading": "shuo4 yue4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) new moon; first day of the lunar month"
+   ],
+   "concept": "1F311",
+   "picture": "new moon",
+   "shows": "travel-places: sky-weather",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 255,
+   "id": "openmoji|zh|朔望|1|1F311",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "朔望",
+   "word": "朔望",
+   "reading": "shuo4 wang4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the new moon; the first day of the lunar month"
+   ],
+   "concept": "1F311",
+   "picture": "new moon",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 256,
+   "id": "openmoji|zh|望日|1|1F315",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "望日",
+   "word": "望日",
+   "reading": "wang4 ri4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the full moon; the fifteenth day of each lunar month"
+   ],
+   "concept": "1F315",
+   "picture": "full moon",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 257,
+   "id": "openmoji|zh|望月|1|1F315",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "望月",
+   "word": "望月",
+   "reading": "wang4 yue4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) full moon"
+   ],
+   "concept": "1F315",
+   "picture": "full moon",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 258,
+   "id": "openmoji|zh|木槿|1|1F33A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "木槿",
+   "word": "木槿",
+   "reading": "mu4 jin3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hibiscus (Hibiscus syriacus)"
+   ],
+   "concept": "1F33A",
+   "picture": "hibiscus",
+   "shows": "animals-nature: plant-flower",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 259,
+   "id": "openmoji|zh|木球|1|1F997",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "木球",
+   "word": "木球",
+   "reading": "mu4 qiu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cricket (ball game); also called 板球[ban3 qiu2]"
+   ],
+   "concept": "1F997",
+   "picture": "cricket",
+   "shows": "animals-nature: animal-bug",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 260,
+   "id": "openmoji|zh|机关车|1|1F682",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "机关车",
+   "word": "机关车",
+   "reading": "ji1 guan1 che1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) locomotive"
+   ],
+   "concept": "1F682",
+   "picture": "locomotive",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 261,
+   "id": "openmoji|zh|机器脚踏车|1|1F3CD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "机器脚踏车",
+   "word": "机器脚踏车",
+   "reading": "ji1 qi4 jiao3 ta4 che1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (dialect) motorcycle; abbr. to 機車|机车[ji1 che1]"
+   ],
+   "concept": "1F3CD",
+   "picture": "motorcycle",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 262,
+   "id": "openmoji|zh|机师|1|1F9D1-200D-2708-FE0F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "机师",
+   "word": "机师",
+   "reading": "ji1 shi1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (aviation) pilot; (heavy machinery) operator"
+   ],
+   "concept": "1F9D1-200D-2708-FE0F",
+   "picture": "pilot",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 263,
+   "id": "openmoji|zh|机械人|1|1F916",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "机械人",
+   "word": "机械人",
+   "reading": "ji1 xie4 ren2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (HK) robot"
+   ],
+   "concept": "1F916",
+   "picture": "robot",
+   "shows": "smileys-emotion: face-costume",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 264,
+   "id": "openmoji|zh|机械工|1|1F9D1-200D-1F527",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "机械工",
+   "word": "机械工",
+   "reading": "ji1 xie4 gong1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a mechanic"
+   ],
+   "concept": "1F9D1-200D-1F527",
+   "picture": "mechanic",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 265,
+   "id": "openmoji|zh|机械工人|1|1F9D1-200D-1F527",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "机械工人",
+   "word": "机械工人",
+   "reading": "ji1 xie4 gong1 ren2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mechanic"
+   ],
+   "concept": "1F9D1-200D-1F527",
+   "picture": "mechanic",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 266,
+   "id": "openmoji|zh|机械师|1|1F9D1-200D-1F527",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "机械师",
+   "word": "机械师",
+   "reading": "ji1 xie4 shi1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mechanic; engineer; machinist; machine operator"
+   ],
+   "concept": "1F9D1-200D-1F527",
+   "picture": "mechanic",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 267,
+   "id": "openmoji|zh|机翼|1|1FABD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "机翼",
+   "word": "机翼",
+   "reading": "ji1 yi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wing (of an aircraft)"
+   ],
+   "concept": "1FABD",
+   "picture": "wing",
+   "shows": "animals-nature: animal-bird",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 268,
+   "id": "openmoji|zh|机踏车|1|1F3CD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "机踏车",
+   "word": "机踏车",
+   "reading": "ji1 ta4 che1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) motorcycle (Tw); abbr. for 機器腳踏車|机器脚踏车[ji1 qi4 jiao3 ta4 che1]"
+   ],
+   "concept": "1F3CD",
+   "picture": "motorcycle",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 269,
+   "id": "openmoji|zh|权柄|1|E08F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "权柄",
+   "word": "权柄",
+   "reading": "quan2 bing3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) authority"
+   ],
+   "concept": "E08F",
+   "picture": "authority",
+   "shows": "extras-openmoji: emergency",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 270,
+   "id": "openmoji|zh|条形图|1|1F4CA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "条形图",
+   "word": "条形图",
+   "reading": "tiao2 xing2 tu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bar chart"
+   ],
+   "concept": "1F4CA",
+   "picture": "bar chart",
+   "shows": "objects: office",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 271,
+   "id": "openmoji|zh|条形码|1|E1D9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "条形码",
+   "word": "条形码",
+   "reading": "tiao2 xing2 ma3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) barcode"
+   ],
+   "concept": "E1D9",
+   "picture": "barcode",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 272,
+   "id": "openmoji|zh|条码|1|E1D9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "条码",
+   "word": "条码",
+   "reading": "tiao2 ma3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) barcode"
+   ],
+   "concept": "E1D9",
+   "picture": "barcode",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 273,
+   "id": "openmoji|zh|来信|0|1F4E8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "来信",
+   "word": "来信",
+   "reading": "lai2 xin4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) incoming letter; to send us a letter"
+   ],
+   "concept": "1F4E8",
+   "picture": "incoming envelope",
+   "shows": "objects: mail",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 274,
+   "id": "openmoji|zh|杴|1|1FA8F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "杴",
+   "word": "杴",
+   "reading": "xian1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) shovel; variant of 鍁|锨[xian1]"
+   ],
+   "concept": "1FA8F",
+   "picture": "shovel",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 275,
+   "id": "openmoji|zh|松鼠|1|1F43F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "松鼠",
+   "word": "松鼠",
+   "reading": "song1 shu3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) squirrel"
+   ],
+   "concept": "1F43F",
+   "picture": "chipmunk",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 276,
+   "id": "openmoji|zh|果穗|1|1F442",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "果穗",
+   "word": "果穗",
+   "reading": "guo3 sui4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) ear (of corn or sorghum etc); bunch (of grapes); infructescence"
+   ],
+   "concept": "1F442",
+   "picture": "ear",
+   "shows": "people-body: body-parts",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 277,
+   "id": "openmoji|zh|枪乌贼|1|1F991",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "枪乌贼",
+   "word": "枪乌贼",
+   "reading": "qiang1 wu1 zei2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) squid"
+   ],
+   "concept": "1F991",
+   "picture": "squid",
+   "shows": "animals-nature: animal-marine",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 278,
+   "id": "openmoji|zh|枫叶|1|1F341",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "枫叶",
+   "word": "枫叶",
+   "reading": "feng1 ye4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) maple leaf"
+   ],
+   "concept": "1F341",
+   "picture": "maple leaf",
+   "shows": "animals-nature: plant-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 279,
+   "id": "openmoji|zh|枭|1|1F989",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "枭",
+   "word": "枭",
+   "reading": "xiao1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) owl; valiant; trafficker"
+   ],
+   "concept": "1F989",
+   "picture": "owl",
+   "shows": "animals-nature: animal-bird",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 280,
+   "id": "openmoji|zh|柠檬|1|1F34B",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "柠檬",
+   "word": "柠檬",
+   "reading": "ning2 meng2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lemon"
+   ],
+   "concept": "1F34B",
+   "picture": "lemon",
+   "shows": "food-drink: food-fruit",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 281,
+   "id": "openmoji|zh|柱塞|1|1FAA0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "柱塞",
+   "word": "柱塞",
+   "reading": "zhu4 sai1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) plunger; (automotive) piston"
+   ],
+   "concept": "1FAA0",
+   "picture": "plunger",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 282,
+   "id": "openmoji|zh|柱状图|1|1F4CA",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "柱状图",
+   "word": "柱状图",
+   "reading": "zhu4 zhuang4 tu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bar chart"
+   ],
+   "concept": "1F4CA",
+   "picture": "bar chart",
+   "shows": "objects: office",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 283,
+   "id": "openmoji|zh|柶|1|1F944",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "柶",
+   "word": "柶",
+   "reading": "si4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) spoon; ladle"
+   ],
+   "concept": "1F944",
+   "picture": "spoon",
+   "shows": "food-drink: dishware",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 284,
+   "id": "openmoji|zh|标签页|0|1F4D1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "标签页",
+   "word": "标签页",
+   "reading": "biao1 qian1 ye4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) tab (of a browser window)"
+   ],
+   "concept": "1F4D1",
+   "picture": "bookmark tabs",
+   "shows": "objects: book-paper",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 285,
+   "id": "openmoji|zh|标语牌|1|1FAA7",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "标语牌",
+   "word": "标语牌",
+   "reading": "biao1 yu3 pai2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) placard"
+   ],
+   "concept": "1FAA7",
+   "picture": "placard",
+   "shows": "objects: other-object",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 286,
+   "id": "openmoji|zh|栊|1|1FA9F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "栊",
+   "word": "栊",
+   "reading": "long2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (literary) window; (literary) cage for animals"
+   ],
+   "concept": "1FA9F",
+   "picture": "window",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 287,
+   "id": "openmoji|zh|栏圈|1|1F58A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "栏圈",
+   "word": "栏圈",
+   "reading": "lan2 quan1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pen; animal yard"
+   ],
+   "concept": "1F58A",
+   "picture": "pen",
+   "shows": "objects: writing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 288,
+   "id": "openmoji|zh|树懒|1|1F9A5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "树懒",
+   "word": "树懒",
+   "reading": "shu4 lan3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sloth (zoology)"
+   ],
+   "concept": "1F9A5",
+   "picture": "sloth",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 289,
+   "id": "openmoji|zh|树獭|1|1F9A5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "树獭",
+   "word": "树獭",
+   "reading": "shu4 ta3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (zoology) sloth (rare – the standard term is 樹懶|树懒[shu4 lan3])"
+   ],
+   "concept": "1F9A5",
+   "picture": "sloth",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 290,
+   "id": "openmoji|zh|树袋熊|1|1F428",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "树袋熊",
+   "word": "树袋熊",
+   "reading": "shu4 dai4 xiong2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) koala"
+   ],
+   "concept": "1F428",
+   "picture": "koala",
+   "shows": "animals-nature: animal-mammal",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 291,
+   "id": "openmoji|zh|栗|3|1F330",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "栗",
+   "word": "栗",
+   "reading": "li4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 3,
+   "senses": [
+    "1) (literary) cold; chilly; (bound form) to tremble with fear",
+    "2) surname Li",
+    "3) chestnut"
+   ],
+   "concept": "1F330",
+   "picture": "chestnut",
+   "shows": "food-drink: food-vegetable",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "single-character"
+   ]
+  },
+  {
+   "i": 292,
+   "id": "openmoji|zh|栗子|1|1F330",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "栗子",
+   "word": "栗子",
+   "reading": "li4 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) chestnut"
+   ],
+   "concept": "1F330",
+   "picture": "chestnut",
+   "shows": "food-drink: food-vegetable",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 293,
+   "id": "openmoji|zh|校方|1|1F3EB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "校方",
+   "word": "校方",
+   "reading": "xiao4 fang1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) the school (as a party in negotiations, a dispute etc); the school authorities"
+   ],
+   "concept": "1F3EB",
+   "picture": "school",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 294,
+   "id": "openmoji|zh|核发电厂|1|E2D4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "核发电厂",
+   "word": "核发电厂",
+   "reading": "he2 fa1 dian4 chang3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nuclear power plant"
+   ],
+   "concept": "E2D4",
+   "picture": "nuclear power plant",
+   "shows": "extras-openmoji: climate-environment",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 295,
+   "id": "openmoji|zh|核电厂|1|E2D4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "核电厂",
+   "word": "核电厂",
+   "reading": "he2 dian4 chang3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) nuclear power plant"
+   ],
+   "concept": "E2D4",
+   "picture": "nuclear power plant",
+   "shows": "extras-openmoji: climate-environment",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 296,
+   "id": "openmoji|zh|格格|2|1F478",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "格格",
+   "word": "格格",
+   "reading": "ge1 ge1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) variant of 咯咯[ge1 ge1]",
+    "2) princess (loanword from Manchu, used in the Qing Dynasty)"
+   ],
+   "concept": "1F478",
+   "picture": "princess",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 297,
+   "id": "openmoji|zh|栽子|1|1F331",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "栽子",
+   "word": "栽子",
+   "reading": "zai1 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) seedling; young plant"
+   ],
+   "concept": "1F331",
+   "picture": "seedling",
+   "shows": "animals-nature: plant-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 298,
+   "id": "openmoji|zh|桌上型电脑|1|1F5A5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "桌上型电脑",
+   "word": "桌上型电脑",
+   "reading": "zhuo1 shang4 xing2 dian4 nao3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) desktop computer"
+   ],
+   "concept": "1F5A5",
+   "picture": "desktop computer",
+   "shows": "objects: computer",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 299,
+   "id": "openmoji|zh|桌机|1|1F5A5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "桌机",
+   "word": "桌机",
+   "reading": "zhuo1 ji1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) desktop computer"
+   ],
+   "concept": "1F5A5",
+   "picture": "desktop computer",
+   "shows": "objects: computer",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 300,
+   "id": "openmoji|zh|档|1|2699",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "档",
+   "word": "档",
+   "reading": "dang3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (Tw) gear (variant of 擋|挡[dang3])",
+    "2) (bound form) shelves (for files); pigeonholes; (bound form) files; crosspiece (of a table etc); (bound form) (of goods) grade"
+   ],
+   "concept": "2699",
+   "picture": "gear",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "several-senses",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 301,
+   "id": "openmoji|zh|𬂩|1|1F962",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "𬂩",
+   "word": "𬂩",
+   "reading": "jia1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (old) chopsticks; Taiwan pr. [jia2]"
+   ],
+   "concept": "1F962",
+   "picture": "chopsticks",
+   "shows": "food-drink: dishware",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 302,
+   "id": "openmoji|zh|𬂩提|1|1F962",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "𬂩提",
+   "word": "𬂩提",
+   "reading": "jia1 ti2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (old) chopsticks"
+   ],
+   "concept": "1F962",
+   "picture": "chopsticks",
+   "shows": "food-drink: dishware",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 303,
+   "id": "openmoji|zh|梨子|1|1F350",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "梨子",
+   "word": "梨子",
+   "reading": "li2 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pear; CL:個|个[ge4]"
+   ],
+   "concept": "1F350",
+   "picture": "pear",
+   "shows": "food-drink: food-fruit",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 304,
+   "id": "openmoji|zh|梵哑铃|1|1F3BB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "梵哑铃",
+   "word": "梵哑铃",
+   "reading": "fan4 ya3 ling2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) violin (loanword)"
+   ],
+   "concept": "1F3BB",
+   "picture": "violin",
+   "shows": "objects: musical-instrument",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 305,
+   "id": "openmoji|zh|梵婀玲|1|1F3BB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "梵婀玲",
+   "word": "梵婀玲",
+   "reading": "fan4 e1 ling2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (loanword) (archaic) violin"
+   ],
+   "concept": "1F3BB",
+   "picture": "violin",
+   "shows": "objects: musical-instrument",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 306,
+   "id": "openmoji|zh|检疫|1|E0AF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "检疫",
+   "word": "检疫",
+   "reading": "jian3 yi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) quarantine"
+   ],
+   "concept": "E0AF",
+   "picture": "quarantine",
+   "shows": "extras-openmoji: emergency",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 307,
+   "id": "openmoji|zh|棍网球|1|1F94D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "棍网球",
+   "word": "棍网球",
+   "reading": "gun4 wang3 qiu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lacrosse"
+   ],
+   "concept": "1F94D",
+   "picture": "lacrosse",
+   "shows": "activities: sport",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 308,
+   "id": "openmoji|zh|棒棒糖|1|1F36D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "棒棒糖",
+   "word": "棒棒糖",
+   "reading": "bang4 bang4 tang2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) lollipop; sucker; CL:根[gen1]"
+   ],
+   "concept": "1F36D",
+   "picture": "lollipop",
+   "shows": "food-drink: food-sweet",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 309,
+   "id": "openmoji|zh|棕树|1|1F334",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "棕树",
+   "word": "棕树",
+   "reading": "zong1 shu4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) palm tree"
+   ],
+   "concept": "1F334",
+   "picture": "palm tree",
+   "shows": "animals-nature: plant-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 310,
+   "id": "openmoji|zh|棕榈|1|1F334",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "棕榈",
+   "word": "棕榈",
+   "reading": "zong1 lu:2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) palm tree"
+   ],
+   "concept": "1F334",
+   "picture": "palm tree",
+   "shows": "animals-nature: plant-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 311,
+   "id": "openmoji|zh|棕榈树|1|1F334",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "棕榈树",
+   "word": "棕榈树",
+   "reading": "zong1 lu:2 shu4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) palm tree"
+   ],
+   "concept": "1F334",
+   "picture": "palm tree",
+   "shows": "animals-nature: plant-other",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 312,
+   "id": "openmoji|zh|棺|1|26B0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "棺",
+   "word": "棺",
+   "reading": "guan1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) coffin"
+   ],
+   "concept": "26B0",
+   "picture": "coffin",
+   "shows": "objects: other-object",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 313,
+   "id": "openmoji|zh|棺木|1|26B0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "棺木",
+   "word": "棺木",
+   "reading": "guan1 mu4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) coffin"
+   ],
+   "concept": "26B0",
+   "picture": "coffin",
+   "shows": "objects: other-object",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 314,
+   "id": "openmoji|zh|椅|1|1FA91",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "椅",
+   "word": "椅",
+   "reading": "yi3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) chair"
+   ],
+   "concept": "1FA91",
+   "picture": "chair",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 315,
+   "id": "openmoji|zh|榄|1|1FAD2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "榄",
+   "word": "榄",
+   "reading": "lan3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (bound form) olive"
+   ],
+   "concept": "1FAD2",
+   "picture": "olive",
+   "shows": "food-drink: food-fruit",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 316,
+   "id": "openmoji|zh|榈|1|1F334",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "榈",
+   "word": "榈",
+   "reading": "lu:2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) palm tree"
+   ],
+   "concept": "1F334",
+   "picture": "palm tree",
+   "shows": "animals-nature: plant-other",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 317,
+   "id": "openmoji|zh|榔头|1|1F528",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "榔头",
+   "word": "榔头",
+   "reading": "lang2 tou5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hammer; large hammer; sledgehammer"
+   ],
+   "concept": "1F528",
+   "picture": "hammer",
+   "shows": "objects: tool",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 318,
+   "id": "openmoji|zh|榴|1|E0C4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "榴",
+   "word": "榴",
+   "reading": "liu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pomegranate"
+   ],
+   "concept": "E0C4",
+   "picture": "pomegranate",
+   "shows": "extras-openmoji: food-drink",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 319,
+   "id": "openmoji|zh|槥|1|26B0",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "槥",
+   "word": "槥",
+   "reading": "hui4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) coffin"
+   ],
+   "concept": "26B0",
+   "picture": "coffin",
+   "shows": "objects: other-object",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 320,
+   "id": "openmoji|zh|樱桃|0|1F352",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "樱桃",
+   "word": "樱桃",
+   "reading": "ying1 tao2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) cherry"
+   ],
+   "concept": "1F352",
+   "picture": "cherries",
+   "shows": "food-drink: food-fruit",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 321,
+   "id": "openmoji|zh|樱花|0|1F338",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "樱花",
+   "word": "樱花",
+   "reading": "ying1 hua1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) oriental cherry (Prunus serrulata or Prunus yedoensis), prized for its blossom; also known as sakura (Japanese) or Yoshino cherry"
+   ],
+   "concept": "1F338",
+   "picture": "cherry blossom",
+   "shows": "animals-nature: plant-flower",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 322,
+   "id": "openmoji|zh|橄榄|1|1FAD2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "橄榄",
+   "word": "橄榄",
+   "reading": "gan3 lan3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) Chinese olive; olive"
+   ],
+   "concept": "1FAD2",
+   "picture": "olive",
+   "shows": "food-drink: food-fruit",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 323,
+   "id": "openmoji|zh|橇|1|1F6F7",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "橇",
+   "word": "橇",
+   "reading": "qiao1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) sled; sleigh"
+   ],
+   "concept": "1F6F7",
+   "picture": "sled",
+   "shows": "activities: sport",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 324,
+   "id": "openmoji|zh|橐驼|1|1F42A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "橐驼",
+   "word": "橐驼",
+   "reading": "tuo2 tuo2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) camel; hunchback"
+   ],
+   "concept": "1F42A",
+   "picture": "camel",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 325,
+   "id": "openmoji|zh|橘柑|1|1F34A",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "橘柑",
+   "word": "橘柑",
+   "reading": "ju2 gan1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) tangerine; orange"
+   ],
+   "concept": "1F34A",
+   "picture": "tangerine",
+   "shows": "food-drink: food-fruit",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 326,
+   "id": "openmoji|zh|橡皮线|1|E1D4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "橡皮线",
+   "word": "橡皮线",
+   "reading": "xiang4 pi2 xian4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) wire (sheathed in rubber); cable"
+   ],
+   "concept": "E1D4",
+   "picture": "wire",
+   "shows": "extras-openmoji: technology",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 327,
+   "id": "openmoji|zh|檨|1|1F96D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "檨",
+   "word": "檨",
+   "reading": "she1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mango"
+   ],
+   "concept": "1F96D",
+   "picture": "mango",
+   "shows": "food-drink: food-fruit",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "single-character"
+   ]
+  },
+  {
+   "i": 328,
+   "id": "openmoji|zh|欧元|0|1F4B6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "欧元",
+   "word": "欧元",
+   "reading": "ou1 yuan2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) euro (currency)"
+   ],
+   "concept": "1F4B6",
+   "picture": "euro banknote",
+   "shows": "objects: money",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 329,
+   "id": "openmoji|zh|歌唱家|1|1F9D1-200D-1F3A4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "歌唱家",
+   "word": "歌唱家",
+   "reading": "ge1 chang4 jia1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) singer"
+   ],
+   "concept": "1F9D1-200D-1F3A4",
+   "picture": "singer",
+   "shows": "people-body: person-role",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 330,
+   "id": "openmoji|zh|残月|0|1F318",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "残月",
+   "word": "残月",
+   "reading": "can2 yue4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) waning moon"
+   ],
+   "concept": "1F318",
+   "picture": "waning crescent moon",
+   "shows": "travel-places: sky-weather",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 331,
+   "id": "openmoji|zh|母乳喂养|0|1F931",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "母乳喂养",
+   "word": "母乳喂养",
+   "reading": "mu3 ru3 wei4 yang3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) breastfeeding"
+   ],
+   "concept": "1F931",
+   "picture": "breast-feeding",
+   "shows": "people-body: person-role",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 332,
+   "id": "openmoji|zh|比基尼|1|1F459",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "比基尼",
+   "word": "比基尼",
+   "reading": "bi3 ji1 ni2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (loanword) bikini"
+   ],
+   "concept": "1F459",
+   "picture": "bikini",
+   "shows": "objects: clothing",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 333,
+   "id": "openmoji|zh|比萨|2|1F355",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "比萨",
+   "word": "比萨",
+   "reading": "Bi3 sa4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) Pisa, town in Toscana, Italy",
+    "2) (loanword) pizza"
+   ],
+   "concept": "1F355",
+   "picture": "pizza",
+   "shows": "food-drink: food-prepared",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 334,
+   "id": "openmoji|zh|比萨饼|1|1F355",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "比萨饼",
+   "word": "比萨饼",
+   "reading": "bi3 sa4 bing3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) pizza (loanword); CL:張|张[zhang1]"
+   ],
+   "concept": "1F355",
+   "picture": "pizza",
+   "shows": "food-drink: food-prepared",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 335,
+   "id": "openmoji|zh|比赛场|1|1F3DF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "比赛场",
+   "word": "比赛场",
+   "reading": "bi3 sai4 chang3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) stadium; playing field for a competition"
+   ],
+   "concept": "1F3DF",
+   "picture": "stadium",
+   "shows": "travel-places: place-building",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 336,
+   "id": "openmoji|zh|毛毛虫|0|1F41B",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "毛毛虫",
+   "word": "毛毛虫",
+   "reading": "mao2 mao5 chong2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) caterpillar"
+   ],
+   "concept": "1F41B",
+   "picture": "bug",
+   "shows": "animals-nature: animal-bug",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 337,
+   "id": "openmoji|zh|毛线|0|1F9F6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "毛线",
+   "word": "毛线",
+   "reading": "mao2 xian4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) knitting wool; wool yarn"
+   ],
+   "concept": "1F9F6",
+   "picture": "yarn",
+   "shows": "activities: arts-crafts",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 338,
+   "id": "openmoji|zh|毛象|1|1F9A3",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "毛象",
+   "word": "毛象",
+   "reading": "mao2 xiang4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) mammoth"
+   ],
+   "concept": "1F9A3",
+   "picture": "mammoth",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 339,
+   "id": "openmoji|zh|气旋|1|1F300",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "气旋",
+   "word": "气旋",
+   "reading": "qi4 xuan2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) cyclone"
+   ],
+   "concept": "1F300",
+   "picture": "cyclone",
+   "shows": "travel-places: sky-weather",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 340,
+   "id": "openmoji|zh|水晶球|1|1F52E",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水晶球",
+   "word": "水晶球",
+   "reading": "shui3 jing1 qiu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) crystal ball"
+   ],
+   "concept": "1F52E",
+   "picture": "crystal ball",
+   "shows": "activities: game",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 341,
+   "id": "openmoji|zh|水枪|1|1F52B",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水枪",
+   "word": "水枪",
+   "reading": "shui3 qiang1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) water pistol (toy); water gun; sprinkler; water cannon"
+   ],
+   "concept": "1F52B",
+   "picture": "water pistol",
+   "shows": "activities: game",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 342,
+   "id": "openmoji|zh|水桶|1|1FAA3",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水桶",
+   "word": "水桶",
+   "reading": "shui3 tong3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bucket"
+   ],
+   "concept": "1FAA3",
+   "picture": "bucket",
+   "shows": "objects: household",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 343,
+   "id": "openmoji|zh|水母|1|1FABC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水母",
+   "word": "水母",
+   "reading": "shui3 mu3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) jellyfish; medusa"
+   ],
+   "concept": "1FABC",
+   "picture": "jellyfish",
+   "shows": "animals-nature: animal-marine",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 344,
+   "id": "openmoji|zh|水母体|1|1FABC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水母体",
+   "word": "水母体",
+   "reading": "shui3 mu3 ti3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) jellyfish; medusa"
+   ],
+   "concept": "1FABC",
+   "picture": "jellyfish",
+   "shows": "animals-nature: animal-marine",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 345,
+   "id": "openmoji|zh|水滴|0|1F4A7",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水滴",
+   "word": "水滴",
+   "reading": "shui3 di1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) drop of water"
+   ],
+   "concept": "1F4A7",
+   "picture": "droplet",
+   "shows": "travel-places: sky-weather",
+   "score": 90,
+   "basis": "name",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 346,
+   "id": "openmoji|zh|水灾|1|E09F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水灾",
+   "word": "水灾",
+   "reading": "shui3 zai1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) flood; flood damage"
+   ],
+   "concept": "E09F",
+   "picture": "flood",
+   "shows": "extras-openmoji: emergency",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 347,
+   "id": "openmoji|zh|水牛|1|1F403",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水牛",
+   "word": "水牛",
+   "reading": "shui3 niu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) water buffalo"
+   ],
+   "concept": "1F403",
+   "picture": "water buffalo",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 348,
+   "id": "openmoji|zh|水牛儿|1|1F40C",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水牛儿",
+   "word": "水牛儿",
+   "reading": "shui3 niu2 r5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (dialect) snail"
+   ],
+   "concept": "1F40C",
+   "picture": "snail",
+   "shows": "animals-nature: animal-bug",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 349,
+   "id": "openmoji|zh|水獭|1|1F9A6",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水獭",
+   "word": "水獭",
+   "reading": "shui3 ta3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) otter"
+   ],
+   "concept": "1F9A6",
+   "picture": "otter",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 350,
+   "id": "openmoji|zh|水珠|1|1F4A7",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水珠",
+   "word": "水珠",
+   "reading": "shui3 zhu1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) droplet; dewdrop"
+   ],
+   "concept": "1F4A7",
+   "picture": "droplet",
+   "shows": "travel-places: sky-weather",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 351,
+   "id": "openmoji|zh|水球|0|1F93D",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "水球",
+   "word": "水球",
+   "reading": "shui3 qiu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) water polo"
+   ],
+   "concept": "1F93D",
+   "picture": "person playing water polo",
+   "shows": "people-body: person-sport",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 352,
+   "id": "openmoji|zh|汉|2|1F468",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "汉",
+   "word": "汉",
+   "reading": "Han4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) Han ethnic group; Chinese (language); the Han dynasty (206 BC-220 AD)",
+    "2) man"
+   ],
+   "concept": "1F468",
+   "picture": "man",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 353,
+   "id": "openmoji|zh|汉堡|2|1F354",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "汉堡",
+   "word": "汉堡",
+   "reading": "Han4 bao3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) Hamburg (German city)",
+    "2) (loanword) hamburger"
+   ],
+   "concept": "1F354",
+   "picture": "hamburger",
+   "shows": "food-drink: food-prepared",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": [
+    "not-the-first-sense"
+   ]
+  },
+  {
+   "i": 354,
+   "id": "openmoji|zh|汉子|1|1F468",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "汉子",
+   "word": "汉子",
+   "reading": "han4 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) man; fellow; (dialect) husband"
+   ],
+   "concept": "1F468",
+   "picture": "man",
+   "shows": "people-body: person",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 355,
+   "id": "openmoji|zh|汤婆|1|E30F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "汤婆",
+   "word": "汤婆",
+   "reading": "tang1 po2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hot-water bottle"
+   ],
+   "concept": "E30F",
+   "picture": "hot-water bottle",
+   "shows": "extras-openmoji: healthcare",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 356,
+   "id": "openmoji|zh|汤婆子|1|E30F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "汤婆子",
+   "word": "汤婆子",
+   "reading": "tang1 po2 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hot-water bottle"
+   ],
+   "concept": "E30F",
+   "picture": "hot-water bottle",
+   "shows": "extras-openmoji: healthcare",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 357,
+   "id": "openmoji|zh|汪星人|1|1F415",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "汪星人",
+   "word": "汪星人",
+   "reading": "wang1 xing1 ren2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) dog (Internet slang)"
+   ],
+   "concept": "1F415",
+   "picture": "dog",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 358,
+   "id": "openmoji|zh|汽车站|1|1F68F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "汽车站",
+   "word": "汽车站",
+   "reading": "qi4 che1 zhan4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bus stop; bus station"
+   ],
+   "concept": "1F68F",
+   "picture": "bus stop",
+   "shows": "travel-places: transport-ground",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 359,
+   "id": "openmoji|zh|沆|1|26F4",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "沆",
+   "word": "沆",
+   "reading": "hang4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) a ferry; fog; flowing"
+   ],
+   "concept": "26F4",
+   "picture": "ferry",
+   "shows": "travel-places: transport-water",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 360,
+   "id": "openmoji|zh|沙丽|1|1F97B",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "沙丽",
+   "word": "沙丽",
+   "reading": "sha1 li4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (loanword) sari"
+   ],
+   "concept": "1F97B",
+   "picture": "sari",
+   "shows": "objects: clothing",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 361,
+   "id": "openmoji|zh|沙漏|0|231B",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "沙漏",
+   "word": "沙漏",
+   "reading": "sha1 lou4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) hourglass; sand filter"
+   ],
+   "concept": "231B",
+   "picture": "hourglass done",
+   "shows": "travel-places: time",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 362,
+   "id": "openmoji|zh|沙碛|1|1F3DC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "沙碛",
+   "word": "沙碛",
+   "reading": "sha1 qi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (literary) desert; sandy shore"
+   ],
+   "concept": "1F3DC",
+   "picture": "desert",
+   "shows": "travel-places: place-geographic",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 363,
+   "id": "openmoji|zh|河狸|1|1F9AB",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "河狸",
+   "word": "河狸",
+   "reading": "he2 li2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) beaver"
+   ],
+   "concept": "1F9AB",
+   "picture": "beaver",
+   "shows": "animals-nature: animal-mammal",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 364,
+   "id": "openmoji|zh|河豚|0|1F421",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "河豚",
+   "word": "河豚",
+   "reading": "he2 tun2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) blowfish; puffer (Tetraodontidae)"
+   ],
+   "concept": "1F421",
+   "picture": "blowfish",
+   "shows": "animals-nature: animal-marine",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 365,
+   "id": "openmoji|zh|河马|1|1F99B",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "河马",
+   "word": "河马",
+   "reading": "he2 ma3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hippopotamus"
+   ],
+   "concept": "1F99B",
+   "picture": "hippopotamus",
+   "shows": "animals-nature: animal-mammal",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 366,
+   "id": "openmoji|zh|油橄榄|1|1FAD2",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "油橄榄",
+   "word": "油橄榄",
+   "reading": "you2 gan3 lan3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) olive (Olea europaea)"
+   ],
+   "concept": "1FAD2",
+   "picture": "olive",
+   "shows": "food-drink: food-fruit",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 367,
+   "id": "openmoji|zh|油炸圈饼|1|1F369",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "油炸圈饼",
+   "word": "油炸圈饼",
+   "reading": "you2 zha2 quan1 bing3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) doughnut"
+   ],
+   "concept": "1F369",
+   "picture": "doughnut",
+   "shows": "food-drink: food-sweet",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 368,
+   "id": "openmoji|zh|油泵|0|26FD",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "油泵",
+   "word": "油泵",
+   "reading": "you2 beng4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) oil pump"
+   ],
+   "concept": "26FD",
+   "picture": "fuel pump",
+   "shows": "travel-places: transport-ground",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 369,
+   "id": "openmoji|zh|泉币|1|1FA99",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "泉币",
+   "word": "泉币",
+   "reading": "quan2 bi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) coin (archaic)"
+   ],
+   "concept": "1FA99",
+   "picture": "coin",
+   "shows": "objects: money",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 370,
+   "id": "openmoji|zh|法师|0|1F9D9",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "法师",
+   "word": "法师",
+   "reading": "fa3 shi1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) one who has mastered the sutras (Buddhism)"
+   ],
+   "concept": "1F9D9",
+   "picture": "mage",
+   "shows": "people-body: person-fantasy",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 371,
+   "id": "openmoji|zh|法轮|0|2638",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "法轮",
+   "word": "法轮",
+   "reading": "fa3 lun2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) (Buddhism) Dharma wheel – symbol of Buddhist teaching and its spread"
+   ],
+   "concept": "2638",
+   "picture": "wheel of dharma",
+   "shows": "symbols: religion",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 372,
+   "id": "openmoji|zh|泡子|2|1F4A1",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "泡子",
+   "word": "泡子",
+   "reading": "pao1 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 2,
+   "senses": [
+    "1) small lake; pond",
+    "2) light bulb"
+   ],
+   "concept": "1F4A1",
+   "picture": "light bulb",
+   "shows": "objects: light-video",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "not-the-first-sense",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 373,
+   "id": "openmoji|zh|泡泡|1|1FAE7",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "泡泡",
+   "word": "泡泡",
+   "reading": "pao4 pao5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) bubbles"
+   ],
+   "concept": "1FAE7",
+   "picture": "bubbles",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 374,
+   "id": "openmoji|zh|泥刀|1|E346",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "泥刀",
+   "word": "泥刀",
+   "reading": "ni2 dao1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trowel"
+   ],
+   "concept": "E346",
+   "picture": "trowel",
+   "shows": "extras-openmoji: gardening",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 375,
+   "id": "openmoji|zh|泥石流|1|1F6D8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "泥石流",
+   "word": "泥石流",
+   "reading": "ni2 shi2 liu2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) landslide; torrent of mud and stones; mudslide"
+   ],
+   "concept": "1F6D8",
+   "picture": "landslide",
+   "shows": "travel-places: place-geographic",
+   "score": 90,
+   "basis": "name+gloss",
+   "why": [
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 376,
+   "id": "openmoji|zh|泥铲|1|E346",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "泥铲",
+   "word": "泥铲",
+   "reading": "ni2 chan3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) trowel"
+   ],
+   "concept": "E346",
+   "picture": "trowel",
+   "shows": "extras-openmoji: gardening",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 377,
+   "id": "openmoji|zh|注射器|1|1F489",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "注射器",
+   "word": "注射器",
+   "reading": "zhu4 she4 qi4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) syringe"
+   ],
+   "concept": "1F489",
+   "picture": "syringe",
+   "shows": "objects: medical",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 378,
+   "id": "openmoji|zh|泰迪熊|1|1F9F8",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "泰迪熊",
+   "word": "泰迪熊",
+   "reading": "tai4 di2 xiong2",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (loanword) teddy bear"
+   ],
+   "concept": "1F9F8",
+   "picture": "teddy bear",
+   "shows": "activities: game",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 379,
+   "id": "openmoji|zh|泼溅|0|1FADF",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "泼溅",
+   "word": "泼溅",
+   "reading": "po1 jian4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 0,
+   "senses": [
+    "1) to spatter"
+   ],
+   "concept": "1FADF",
+   "picture": "splatter",
+   "shows": "symbols: other-symbol",
+   "score": 90,
+   "basis": "name",
+   "why": []
+  },
+  {
+   "i": 380,
+   "id": "openmoji|zh|洋柿子|1|1F345",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "洋柿子",
+   "word": "洋柿子",
+   "reading": "yang2 shi4 zi5",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (dialect) tomato"
+   ],
+   "concept": "1F345",
+   "picture": "tomato",
+   "shows": "food-drink: food-fruit",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match"
+   ]
+  },
+  {
+   "i": 381,
+   "id": "openmoji|zh|洋碱|1|1F9FC",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "洋碱",
+   "word": "洋碱",
+   "reading": "yang2 jian3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) soap"
+   ],
+   "concept": "1F9FC",
+   "picture": "soap",
+   "shows": "objects: household",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 382,
+   "id": "openmoji|zh|洋芋|1|1F954",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "洋芋",
+   "word": "洋芋",
+   "reading": "yang2 yu4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) (dialect) potato"
+   ],
+   "concept": "1F954",
+   "picture": "potato",
+   "shows": "food-drink: food-vegetable",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  },
+  {
+   "i": 383,
+   "id": "openmoji|zh|洋葱|1|1F9C5",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "洋葱",
+   "word": "洋葱",
+   "reading": "yang2 cong1",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) onion (Allium cepa); bulb onion"
+   ],
+   "concept": "1F9C5",
+   "picture": "onion",
+   "shows": "food-drink: food-vegetable",
+   "score": 100,
+   "basis": "name+gloss",
+   "why": []
+  },
+  {
+   "i": 384,
+   "id": "openmoji|zh|洚|1|E09F",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "洚",
+   "word": "洚",
+   "reading": "jiang4",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) flood"
+   ],
+   "concept": "E09F",
+   "picture": "flood",
+   "shows": "extras-openmoji: emergency",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture",
+    "single-character"
+   ]
+  },
+  {
+   "i": 385,
+   "id": "openmoji|zh|洞孔|1|1F573",
+   "pack": "openmoji",
+   "language": "zh",
+   "target": "洞孔",
+   "word": "洞孔",
+   "reading": "dong4 kong3",
+   "sources": [
+    "dictionary"
+   ],
+   "sense": 1,
+   "senses": [
+    "1) hole"
+   ],
+   "concept": "1F573",
+   "picture": "hole",
+   "shows": "smileys-emotion: emotion",
+   "score": 80,
+   "basis": "gloss",
+   "why": [
+    "one-gloss-match",
+    "shared-picture"
+   ]
+  }
+ ]
+}
