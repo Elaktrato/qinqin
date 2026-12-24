@@ -49,12 +49,15 @@ type dashboardSinceStart struct {
 
 // dashboardAnswer is GET /api/admin/dashboard (docs/contracts/dashboard/).
 type dashboardAnswer struct {
-	ComputedAt   string                  `json:"computedAt"`
-	Days         int                     `json:"days"`
-	Users        dashboard.Users         `json:"users"`
-	Usage        []dashboard.Day         `json:"usage"`
-	Storage      *dashboardStorage       `json:"storage"`
-	Health       doctor.Summary          `json:"health"`
+	ComputedAt string            `json:"computedAt"`
+	Days       int               `json:"days"`
+	Users      dashboard.Users   `json:"users"`
+	Usage      []dashboard.Day   `json:"usage"`
+	Storage    *dashboardStorage `json:"storage"`
+	Health     doctor.Summary    `json:"health"`
+	// HealthRecent: Health holds the counts of a recent run; false: zeros, and
+	// the page asks the Health route (an older app shows the zeros).
+	HealthRecent bool                    `json:"healthRecent"`
 	Jobs         dashboardJobs           `json:"jobs"`
 	SinceStart   dashboardSinceStart     `json:"sinceStart"`
 	Queues       dashboard.Queues        `json:"queues"`
@@ -120,15 +123,11 @@ func (s *adminAPI) handleAdminDashboard(w http.ResponseWriter, r *http.Request) 
 	}
 
 	// The Health section's quick checks: their counts only, those of a run of
-	// the last few minutes when there is one (dashboardHealthFresh).
+	// the last few minutes when there is one (dashboardHealthFresh); else
+	// zeros with healthRecent false, and the page asks the Health route itself
+	// (a run takes seconds on a large server, so the dashboard does not wait).
 	if sum, ok := s.recentCounts(*s.requestView(r), s.now()); ok {
-		out.Health = sum
-	} else {
-		hr := s.quickHealth(r, s.test.healthDial)
-		if ctx.Err() != nil {
-			return
-		}
-		out.Health = hr.Summary
+		out.Health, out.HealthRecent = sum, true
 	}
 
 	out.SinceStart = dashboardSinceStart{
