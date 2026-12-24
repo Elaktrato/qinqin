@@ -879,6 +879,57 @@ go run ./tools/tatoeba lithuanian --sentences lit_sentences_detailed.tsv --sente
 data` downloads them and a new server's first start installs them. A newer build reaches a server once its zips are
 uploaded to a new `data-*` pre-release and their lines replace the old ones.
 
+## English
+
+English is a study language with English, German or Croatian meanings, the English of **Britain** taught: British
+spelling (*colour*, *centre*, *realise*) and the Received Pronunciation IPA first, American spellings, words and IPA
+labelled US in the data (the app shows that label once the English packs are pinned). The Portuguese rules apply:
+one language pair per dictionary pack, the shared data in a language-only pack. `server/tools/englishpacks` builds, from kaikki.org's extracts of English Wiktionary and German
+Wiktionary (CC BY-SA 4.0), for the words of Hermit Dave's FrequencyWords list for English (its 50,000 most frequent
+forms, OpenSubtitles 2018, CC BY-SA 4.0 content; pinned in `server/tools/englishpacks/pin.json`) and the words with a
+German or Croatian line:
+
+- `en-words` (language-only, no meanings): every word with its British IPA as its reading (type `ipa`: Received
+  Pronunciation, else a UK line, else an untagged one; a phonemic line before a phonetic one,
+  a strong form before a weak one (*would* /wʊd/, not /wəd/); regional accents never),
+  the American IPA as the attr `ipaUS` when it differs (a word Wiktionary gives only an American IPA has only `ipaUS`; a
+  part of speech without sounds takes those of another part of speech of the word), its part of speech, and the attrs
+  `variety` (`US`: an American spelling or a word used only in North America) and `spelling` (the British headword of an American spelling:
+  *color* leads to *colour*). Where Wiktionary keeps a word's meanings on its American spelling (*color*, with
+  *colour* "Commonwealth standard spelling of color"), the British spelling takes them and the American one becomes
+  its US spelling. A spelling of one sense (*storey*, a floor, for *story*) takes only that sense, and
+  Oxford's *-ize* spellings (*realize*) and the words Wiktionary calls an alternative spelling in the UK (*curb*
+  beside *kerb*, which takes all of *curb*'s senses) keep their meanings unlabelled. Entries with only dated or
+  archaic meanings are left out. A frequent page that only points to another headword (*okay*: "Alternative spelling of
+  OK"; *TV*: "Abbreviation of television") is an entry with that headword's meanings. Names
+  (part of speech `name`) are entries when they are frequent, have a German or Croatian line and are no person's name:
+  *January*, *England*, *London*, *Earth*. An inflected form whose own page has only labelled meanings left (*girls*:
+  "(slang) A woman's breasts"; *is*, *been*) is no entry: the form index leads it to its word.
+- `enwiktionary-en-en`, `dewiktionary-en-de` and `enwiktionary-en-hr`: the English definitions (a pack without a
+  gloss language; a definition over 300 characters is shortened to its first sentences or clauses, at most 32 per
+  word) and the German and Croatian meanings, keyed to the `en-words` entries. The German and Croatian
+  words come from English Wiktionary's translation tables, by sense ("(to move) gehen, fahren"), in the order of the senses (a table Wiktionary keeps for the whole
+  page stands at the sense its label names: *man*'s "adult male human" first); a word with no German
+  line there takes German Wiktionary's meanings. The Croatian lines are the Serbo-Croatian ones in Latin script,
+  without the tone marks (*kȕća*: *kuća*) and without the lines marked Serbian, Bosnian or ekavian (*smjer*, not
+  *smer*). The teacher review's meaning fixes go in `server/tools/englishpacks/gloss-overrides.tsv`, applied by the
+  build as Portuguese's are.
+- `en-forms` (language-only, type `lemma-forms`): the form index that leads a plural, a verb form or a comparison to
+  its word (*went*: *go*, *better*: *good*); forms with an apostrophe or a space (*don't*) are not in it.
+
+**Building them** (maintainers): label a pull request `english-packs` (or run the `english-packs` workflow by hand
+once it is on the default branch). It downloads the extracts named on `https://kaikki.org/dictionary/English/` and
+`https://kaikki.org/dewiktionary/Englisch/`, reads each Wiktionary's licence page (and stops when it names no CC BY-SA
+licence), records each file's URL, size and SHA-256 in its summary, downloads the pinned FrequencyWords list, builds
+the five packs, writes the build report and the `remote-packs.tsv` lines (language `en`; gloss `-` except `de` and
+`hr`) and uploads the pack folders as `english-packs`, the report with `review-sample.tsv` as `english-packs-report`
+and the zips as `english-packs-release`. Locally, from `server/`:
+
+```sh
+go run ./tools/englishpacks build --enwikt kaikki.org-dictionary-English.jsonl.gz --dewikt kaikki.org-dictionary-Englisch.jsonl \
+  --freq en_full.txt --version kaikki-YYYY-MM-DD --out /tmp/en-packs
+```
+
 ## Local-only packs
 
 Data with an unclear or restrictive licence is never committed or bundled. Put it in the gitignored `plugins/data-local/` folder; `qinqin seed` imports it after the bundled packs. A pack is a folder with a `manifest.json` (`license` and `attribution` are required) plus its data file ([Data pack format](Data-pack-format)). Details: `plugins/data/README.md` and `docs/sources.md`, "Local-only data".

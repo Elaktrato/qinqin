@@ -1,0 +1,82 @@
+// Command englishpacks builds the packs that make English a study language (English plan E2,
+// docs/superpowers/plans/2026-12-24-english-plan.md), British English taught (owner, 2026-12-24). Run it from server/:
+//
+//	go run ./tools/englishpacks build --enwikt <extract> --dewikt <extract> --freq <en_full.txt> --version <version> --out <dir>
+//	    [--enwikt-url <url>] [--dewikt-url <url>] [--freq-top 50000] [--sample 400] [--gloss-overrides <tsv>]
+//
+// build reads kaikki.org's extracts (wiktextract JSONL, plain or .gz) of English Wiktionary's and German Wiktionary's
+// English entries and a FrequencyWords list, and writes into <dir>:
+//
+//   - en-words: a language-only dictionary pack (format json, no meanings): one entry per English word and part of
+//     speech, keyed "<word>|<part of speech>", with the British IPA (reading type ipa), the American IPA where it
+//     differs (attr ipaUS), the attrs variety (US: a word or spelling of North America only) and spelling (the British
+//     headword of a US spelling). Where Wiktionary keeps the meanings on the US spelling (color) and calls the British
+//     one "Commonwealth standard spelling of color", the British spelling becomes the headword with those meanings
+//     and the US spelling points to it;
+//
+//   - enwiktionary-en-en, dewiktionary-en-de and enwiktionary-en-hr: one meaning pack per language pair (format
+//     glosses-json), keyed to en-words: English definitions; German meanings from the German lines of English
+//     Wiktionary's translation tables, else (a word with no German line) from German Wiktionary; Croatian meanings from the
+//     Croatian and Serbo-Croatian (Latin, not Serbian or Bosnian, tone marks taken off) lines of those tables;
+//
+//   - en-forms: the form index (format forms-tsv) of the head lines' forms and of the pages of inflected forms;
+//
+//   - REPORT.md: the counts; review-sample.tsv: the teacher review's sample.
+//
+// Only the entries a learner needs are kept (keeper in build.go): words among the list's most frequent forms, words
+// German Wiktionary explains and words with a German or Croatian translation line.
+//
+// The upstream servers are not reachable from every sandbox: the english-packs workflow downloads the extracts,
+// records their size, SHA-256 and the Wiktionaries' licence text, and runs build (docs/wiki/Data-and-licences.md).
+package main
+
+import (
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+)
+
+func main() {
+	if err := run(os.Args[1:], os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, "englishpacks:", err)
+		os.Exit(1)
+	}
+}
+
+const usage = `usage (from server/):
+  go run ./tools/englishpacks build --enwikt <extract> --dewikt <extract> --freq <list> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--freq-top N] [--sample N] [--gloss-overrides <tsv>]`
+
+func run(args []string, out io.Writer) error {
+	if len(args) == 0 {
+		return errors.New(usage)
+	}
+	cmd, rest := args[0], args[1:]
+	if cmd != "build" {
+		return fmt.Errorf("unknown command %q\n%s", cmd, usage)
+	}
+	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
+	fs.SetOutput(out)
+	var c buildConfig
+	fs.StringVar(&c.enwikt, "enwikt", "", "kaikki.org's extract of English Wiktionary's English entries (JSONL, plain or .gz)")
+	fs.StringVar(&c.dewikt, "dewikt", "", "kaikki.org's extract of German Wiktionary's English entries (JSONL, plain or .gz)")
+	fs.StringVar(&c.enURL, "enwikt-url", "https://kaikki.org/dictionary/English/", "where the English extract was downloaded (for ATTRIBUTION.md)")
+	fs.StringVar(&c.deURL, "dewikt-url", "https://kaikki.org/dewiktionary/Englisch/", "where the German extract was downloaded (for ATTRIBUTION.md)")
+	fs.StringVar(&c.freq, "freq", "", "a FrequencyWords list of English (word count per line): its most frequent forms keep their words")
+	fs.IntVar(&c.freqTop, "freq-top", 50000, "how many of the list's forms keep their words")
+	fs.StringVar(&c.version, "version", "", "the packs' version")
+	fs.StringVar(&c.out, "out", "", "the directory to write")
+	fs.StringVar(&c.glossOverrides, "gloss-overrides", "tools/englishpacks/gloss-overrides.tsv", "the teacher review's meaning fixes")
+	fs.IntVar(&c.sample, "sample", 400, "the lines of review-sample.tsv")
+	if err := fs.Parse(rest); err != nil {
+		return err
+	}
+	if fs.NArg() > 0 {
+		return fmt.Errorf("build takes no arguments, only flags\n%s", usage)
+	}
+	if c.enwikt == "" || c.dewikt == "" || c.out == "" || c.version == "" {
+		return fmt.Errorf("build needs --enwikt, --dewikt, --version and --out\n%s", usage)
+	}
+	return build(c, out)
+}

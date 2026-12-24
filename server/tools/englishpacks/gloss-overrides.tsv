@@ -1,0 +1,3 @@
+# The teacher review's meaning fixes of the English meaning packs (English plan), read by `englishpacks build`
+# (--gloss-overrides; packkit.ReadGlossOverrides says the format); the extracts are never edited.
+lang	key	gloss	new	reason

@@ -1,0 +1,427 @@
+package main
+
+import (
+	"slices"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	"golang.org/x/text/unicode/norm"
+
+	"qinqin/tools/internal/packkit"
+)
+
+type glossLine = packkit.GlossLine
+
+// meaningStats counts one meaning pack.
+type meaningStats struct {
+	words, senses, none, spellings int
+	fromDewikt, fromTables         int // German: the words whose meanings come from German Wiktionary, from the tables
+	long, cut, cutLong             int
+	dropped                        map[string]int // translation lines left out, by reason
+}
+
+// maxTargets is how many words of one translation table line a sense shows.
+const maxTargets = 6
+
+// maxHintRunes is the longest English sense hint put in front of a translated sense.
+const maxHintRunes = 60
+
+// spellingLine is the one-line meaning of an American spelling in each meaning language.
+var spellingLine = map[string]string{
+	"en": "US spelling of %s",
+	"de": "amerikanische Schreibung von %s",
+	"hr": "američki pravopis riječi %s",
+}
+
+// englishMeanings are enwiktionary-en-en's lines: every entry's English definitions, as Wiktionary writes them.
+func englishMeanings(lx *lexicon, st *meaningStats) []glossLine {
+	var out []glossLine
+	for _, l := range lx.lemmas {
+		var senses [][]string
+		for _, s := range l.senses {
+			if g, ok := fitGloss(s.gloss, st); ok {
+				senses = append(senses, []string{g})
+			}
+		}
+		if len(senses) > maxSenses {
+			st.cut += len(senses) - maxSenses
+			senses = senses[:maxSenses]
+		}
+		if len(senses) == 0 {
+			st.none++
+			continue
+		}
+		if l.spelling != "" {
+			st.spellings++
+		} else {
+			st.words++
+		}
+		st.senses += len(senses)
+		out = append(out, glossLine{Word: l.word, Key: l.key, Senses: senses})
+	}
+	return out
+}
+
+func fitGloss(g string, st *meaningStats) (string, bool) {
+	// A newline inside a table's sense (black); soft hyphens in German words.
+	g = strings.Join(strings.Fields(strings.ReplaceAll(packkit.CleanText(g), "\u00ad", "")), " ")
+	if g == "" {
+		return "", false
+	}
+	if utf8.RuneCountInString(g) > maxGlossRunes {
+		// A long definition keeps its first sentences or clauses (autumn, computer, road): cut at the last ". " or
+		// "; " before the limit, else at a word with "…".
+		rs := string([]rune(g)[:maxGlossRunes-1])
+		if i := max(strings.LastIndex(rs, ". "), strings.LastIndex(rs, "; ")); i > 20 {
+			g = rs[:i+1]
+		} else if i := strings.LastIndex(rs, " "); i > maxGlossRunes/3 {
+			g = rs[:i] + "…"
+		} else {
+			st.long++
+			return "", false
+		}
+		st.cutLong++
+	}
+	return g, true
+}
+
+// translatedMeanings are a meaning pack's lines from the translation tables in lang (de or hr): one sense per table
+// (the English sense it translates, shortened, in brackets in front when the word has more than one), its words
+// joined by commas. German takes German Wiktionary's meanings for a word with no German table line. An American
+// spelling gets one line naming its British headword.
+func translatedMeanings(lx *lexicon, lang string, st *meaningStats) []glossLine {
+	if st.dropped == nil {
+		st.dropped = map[string]int{}
+	}
+	var out []glossLine
+	for _, l := range lx.lemmas {
+		line := []string{strings.Replace(spellingLine[lang], "%s", l.spelling, 1)}
+		if l.spelling != "" && !l.joined {
+			out = append(out, glossLine{Word: l.word, Key: l.key, Senses: [][]string{line}})
+			st.spellings++
+			st.senses++
+			continue
+		}
+		// The translation tables come first: they give short German words by sense ("(sense) Käse"), where German
+		// Wiktionary's English pages often explain a word in a German sentence. Those fill the words with no table.
+		senses := tableSenses(l, lang, st)
+		switch {
+		case len(senses) > 0 && lang == "de":
+			st.fromTables++
+		case lang == "de" && len(l.de) > 0:
+			senses = l.de
+			st.fromDewikt++
+		}
+		if l.joined {
+			senses = append([][]string{line}, senses...) // tire: the tyre line, then "a tier"'s own
+		}
+		if len(senses) > maxSenses {
+			st.cut += len(senses) - maxSenses
+			senses = senses[:maxSenses]
+		}
+		if len(senses) == 0 {
+			st.none++
+			continue
+		}
+		st.words++
+		st.senses += len(senses)
+		out = append(out, glossLine{Word: l.word, Key: l.key, Senses: senses})
+	}
+	return out
+}
+
+// tableSenses groups a lemma's translation lines in lang by the table they come from, in table order.
+func tableSenses(l *lemma, lang string, st *meaningStats) [][]string {
+	type group struct {
+		hint  string
+		words []string
+	}
+	var groups []*group
+	byHint := map[string]*group{}
+	for _, t := range l.translations {
+		w, why := targetWord(t, lang, l.pos)
+		if why != "" {
+			if why != "other language" {
+				st.dropped[why]++
+			}
+			continue
+		}
+		hint := strings.Join(strings.Fields(packkit.CleanText(t.Sense)), " ")
+		g := byHint[hint]
+		if g == nil {
+			g = &group{hint: hint}
+			byHint[hint] = g
+			groups = append(groups, g)
+		}
+		if len(g.words) < maxTargets && !slices.Contains(g.words, w) {
+			g.words = append(g.words, w)
+		}
+	}
+	var out [][]string
+	for _, g := range groups {
+		if lang == "hr" {
+			g.words = dropEkavian(g.words)
+		}
+		text := strings.Join(g.words, ", ")
+		if len(groups) > 1 && g.hint != "" {
+			text = "(" + shortHint(g.hint) + ") " + text
+		}
+		if t, ok := fitGloss(text, st); ok {
+			out = append(out, []string{t})
+		}
+	}
+	return out
+}
+
+// dropEkavian leaves out the Serbian (ekavian) word of a table line when its Croatian (ijekavian) one is there too:
+// smer beside smjer, poverenstvo beside povjerenstvo. Serbo-Croatian tables often list both without a tag.
+func dropEkavian(words []string) []string {
+	return slices.DeleteFunc(slices.Clone(words), func(w string) bool {
+		for i := 0; i < len(w); i++ {
+			if w[i] != 'e' {
+				continue
+			}
+			for _, je := range []string{"je", "ije"} {
+				if slices.Contains(words, w[:i]+je+w[i+1:]) {
+					return true
+				}
+			}
+		}
+		return false
+	})
+}
+
+// shortHint is a table's English sense, cut at a word boundary to maxHintRunes, without brackets of its own.
+func shortHint(h string) string {
+	h = strings.NewReplacer("(", "", ")", "", "''", "").Replace(h)
+	h = strings.TrimSpace(h)
+	if utf8.RuneCountInString(h) <= maxHintRunes {
+		return h
+	}
+	rs := []rune(h)[:maxHintRunes]
+	if i := strings.LastIndex(string(rs), " "); i > 20 {
+		return string(rs)[:i] + "…"
+	}
+	return string(rs) + "…"
+}
+
+// Serbo-Croatian lines that are not Croatian: Cyrillic, Serbian or Bosnian only, ekavian.
+var notCroatianTags = []string{"Cyrillic", "Serbia", "Serbian", "Bosnia", "Bosnian", "Montenegro", "Ekavian", "ekavian"}
+
+// skipLineTags are translation lines a learner should not be given.
+var skipLineTags = []string{"obsolete", "archaic", "dated", "rare", "dialectal"}
+
+// targetWord is a translation line's word as the meaning shows it, or why it is left out: German nouns get their
+// article (der Hund); a Serbo-Croatian line counts as Croatian only in Latin script and not marked Serbian, Bosnian or
+// ekavian, with Wiktionary's tone and length marks taken off (kȕća is kuća).
+func targetWord(t kTranslation, lang, pos string) (string, string) {
+	w := packkit.CleanText(t.Word)
+	switch {
+	case w == "" || strings.ContainsAny(w, "[]{}<>|="):
+		return "", "no word"
+	case hasAny(t.Tags, skipLineTags):
+		return "", "dated"
+	}
+	switch lang {
+	case "de":
+		// kaikki gives Bavarian and the Alemannic, Franconian... lines the code de too (Huus, Chatz).
+		if t.Code != "de" || t.Lang != "" && t.Lang != "German" || hasAny(t.Tags, germanDialects) {
+			return "", "other language"
+		}
+		if pos == "noun" {
+			if a := germanArticle(t.Tags); a != "" && !strings.Contains(w, " ") {
+				w = a + " " + w
+			}
+		}
+		return w, ""
+	case "hr":
+		if t.Code != "hr" && t.Code != "sh" {
+			return "", "other language"
+		}
+		if hasAny(t.Tags, notCroatianTags) || !latinOnly(w) {
+			return "", "not Croatian"
+		}
+		return stripToneMarks(w), ""
+	}
+	return "", "other language"
+}
+
+// germanDialects are the tags of German translation lines in a dialect, not Standard German.
+var germanDialects = []string{"Alemannic-German", "Swiss-German", "Bavarian", "Austro-Bavarian", "Rhine-Franconian",
+	"Palatine", "Palatinate", "Franconian", "East-Franconian", "Swabian", "Low-German", "Central-Franconian",
+	"Ripuarian", "Kölsch", "Upper-Saxon", "Silesian", "Pennsylvania-German", "Hessian", "Berlinish", "dialectal"}
+
+// germanArticle is the article of a German noun's gender tag; none when the line names more than one gender.
+func germanArticle(tags []string) string {
+	n := 0
+	for _, g := range []string{"masculine", "feminine", "neuter"} {
+		if slices.Contains(tags, g) {
+			n++
+		}
+	}
+	if n != 1 {
+		return ""
+	}
+	switch {
+	case slices.Contains(tags, "masculine"):
+		return "der"
+	case slices.Contains(tags, "feminine"):
+		return "die"
+	case slices.Contains(tags, "neuter"):
+		return "das"
+	}
+	return ""
+}
+
+// latinOnly reports whether a line is in Latin script: Serbo-Croatian lines also come in Cyrillic, Arabic (Bosnian
+// arebica) and Glagolitic.
+func latinOnly(s string) bool {
+	return !strings.ContainsFunc(s, func(r rune) bool { return unicode.IsLetter(r) && !unicode.Is(unicode.Latin, r) })
+}
+
+// toneMarks are the combining marks Wiktionary's Serbo-Croatian lines put on vowels and syllabic r for tone and
+// length (grave, acute, circumflex, tilde, macron, breve, double grave, inverted breve); Croatian writes none. The
+// letters' own marks stay: č (caron), ć (an acute on c), đ.
+var toneMarks = []rune{'\u0300', '\u0301', '\u0302', '\u0303', '\u0304', '\u0306', '\u030F', '\u0311'}
+
+func stripToneMarks(s string) string {
+	d := []rune(norm.NFD.String(s))
+	out := make([]rune, 0, len(d))
+	for i, r := range d {
+		if slices.Contains(toneMarks, r) && i > 0 {
+			base := unicode.ToLower(baseRune(d, i))
+			if strings.ContainsRune("aeiour", base) {
+				continue
+			}
+		}
+		out = append(out, r)
+	}
+	return norm.NFC.String(string(out))
+}
+
+// baseRune is the letter a combining mark at i belongs to.
+func baseRune(d []rune, i int) rune {
+	for j := i - 1; j >= 0; j-- {
+		if !unicode.Is(unicode.Mn, d[j]) {
+			return d[j]
+		}
+	}
+	return 0
+}
+
+// germanWord keeps the German word of a German Wiktionary meaning that pairs it with an explanation: "Milchprodukt:
+// Käse" is Käse, "der Krieger: Person, deren Berufung es ist zu kämpfen" is der Krieger. A meaning without a short
+// side stays as it is.
+func germanWord(g string) string {
+	before, after, ok := strings.Cut(g, ": ")
+	if !ok {
+		return g
+	}
+	short := func(s string) bool { return s != "" && len(strings.Fields(s)) <= 3 && !strings.ContainsAny(s, ",;") }
+	switch {
+	case short(after):
+		return after
+	case short(before):
+		return before
+	}
+	return g
+}
+
+// readGerman joins German Wiktionary's English entries to the lemmas by word and part of speech: their German
+// meanings ("die Spezies, die Art") go into the lemma's de senses. Form pages (Konjugierte Form) and pages of words
+// en-words lacks are counted, not read.
+func (lx *lexicon) readGerman(e kEntry) {
+	if formOnly(e) || slices.Contains(e.Tags, "form-of") {
+		return
+	}
+	l := lx.byKey[wpKey(e.Word, packkit.PosName(e.Pos))]
+	if l != nil && l.spelling != "" && !l.joined {
+		// cozy: its meanings go to the British headword it now spells (cosy), when that has none of its own.
+		if b := lx.byKey[wpKey(l.spelling, l.pos)]; b != nil && len(b.de) == 0 {
+			l = b
+		}
+	}
+	if l == nil || l.spelling != "" && !l.joined {
+		lx.st.deUnmatched++
+		return
+	}
+	n := 0
+	for _, s := range e.Senses {
+		if len(s.FormOf) > 0 || dated(s.Tags) {
+			continue
+		}
+		if len(s.Glosses) == 0 {
+			continue
+		}
+		if g := germanWord(packkit.CleanText(s.Glosses[len(s.Glosses)-1])); g != "" && utf8.RuneCountInString(g) <= maxGlossRunes {
+			l.de = append(l.de, []string{g})
+			n++
+		}
+	}
+	if n > 0 {
+		lx.st.deMatched++
+	}
+}
+
+// senseOrder puts a page's translation tables in the order of its senses. A table wiktextract matched to a sense
+// stands at that sense; a page-level one stands after it at the sense its label names ("adult male human" at man's first
+// sense, before the board-game piece's table), and one whose label names no sense comes last.
+func senseOrder(e kEntry) []kTranslation {
+	type placed struct{ i, score int }
+	at := make([][]kTranslation, len(e.Senses)+1)
+	best := map[string]placed{}
+	for _, t := range e.Translations {
+		if _, ok := best[t.Sense]; !ok {
+			i, n := labelSense(e.Senses, t.Sense)
+			best[t.Sense] = placed{i, n}
+		}
+		at[best[t.Sense].i] = append(at[best[t.Sense].i], t)
+	}
+	// Two labels at one sense: the closer first (ask: "request an answer" before "make a request").
+	for _, ts := range at {
+		slices.SortStableFunc(ts, func(a, b kTranslation) int { return best[b.Sense].score - best[a.Sense].score })
+	}
+	var trs []kTranslation
+	for i, s := range e.Senses {
+		for _, t := range s.Translations {
+			if t.Sense == "" {
+				t.Sense = glossOf(s)
+			}
+			trs = append(trs, t)
+		}
+		trs = append(trs, at[i]...) // after the sense's own table (ask: fragen, then "make a request" bitten)
+	}
+	return append(trs, at[len(e.Senses)]...)
+}
+
+// labelSense is the index of the first sense whose gloss shares the most words with a table's label, at least half
+// of the label's words, and how many it shares; len(senses) when none does.
+func labelSense(senses []kSense, label string) (int, int) {
+	want := labelWords(label)
+	found, top := len(senses), 0
+	for i, s := range senses {
+		n := 0
+		have := labelWords(glossOf(s))
+		for w := range want {
+			if have[w] {
+				n++
+			}
+		}
+		if n > top && 2*n >= len(want) {
+			found, top = i, n
+		}
+	}
+	return found, top
+}
+
+// labelWords are a text's lower-case words of three letters or more, without the commonest function words.
+func labelWords(s string) map[string]bool {
+	out := map[string]bool{}
+	for _, w := range strings.FieldsFunc(strings.ToLower(s), func(r rune) bool { return !unicode.IsLetter(r) }) {
+		if len([]rune(w)) >= 3 && !slices.Contains([]string{"the", "and", "for", "with", "that", "which", "who", "one", "something", "someone", "from"}, w) {
+			out[w] = true
+		}
+	}
+	return out
+}
