@@ -344,7 +344,9 @@ func (lx *lexicon) add(e kEntry, keep func(word string, e kEntry) bool) {
 	if len(senses) == 0 {
 		return
 	}
-	trs := slices.Clone(e.Translations)
+	// The tables of the senses first, in sense order (ask: fragen); the page's other tables, which wiktextract
+	// matched to no sense and are mostly minor ones (ask: bitten), after them.
+	var trs []kTranslation
 	for _, s := range e.Senses {
 		for _, t := range s.Translations {
 			if t.Sense == "" {
@@ -353,6 +355,7 @@ func (lx *lexicon) add(e kEntry, keep func(word string, e kEntry) bool) {
 			trs = append(trs, t)
 		}
 	}
+	trs = append(trs, e.Translations...)
 	trs = slices.DeleteFunc(trs, func(t kTranslation) bool { return !wantedCode(t.Code) })
 	rp, us := pickIPA(e.Sounds)
 	k := wpKey(e.Word, pos)

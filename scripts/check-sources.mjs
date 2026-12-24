@@ -63,10 +63,10 @@
 //   p. the Spanish packs (#207, SPANISH_PACKS): rule l for "language": "es" (docs/sources.md, "Spanish (#207)").
 //   q. the Lithuanian packs (#206, LITHUANIAN_PACKS): rule l for "language": "lt" (docs/sources.md, "Lithuanian
 //      (#206)").
-//   s. the English packs (ENGLISH_PACKS): rule l for "language": "en" (docs/sources.md, "English"); an English pack
-//      with English definitions states no "glossLanguage", as every English meaning pack.
 //   r. a pack built from another bundled pack (DERIVED_PACKS: zh-sentences-tatoeba-chars) carries its source's
 //      version (derivedProblems).
+//   s. the English packs (ENGLISH_PACKS): rule l for "language": "en" (docs/sources.md, "English"); an English pack
+//      with English definitions states no "glossLanguage", as every English meaning pack.
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -650,7 +650,7 @@ export const ENGLISH_PACKS = {
 	'enwiktionary-en-hr': { kind: 'meanings', gloss: 'hr', licence: 'CC BY-SA 4.0' }
 };
 
-/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p and q). */
+/** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q and s). */
 const ONE_PAIR_LANGUAGES = [
 	{ lang: 'ru', name: 'Russian', table: RUSSIAN_PACKS, tableName: 'RUSSIAN_PACKS', section: 'Russian' },
 	{

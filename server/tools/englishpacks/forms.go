@@ -92,6 +92,29 @@ func readFormPage(e kEntry, pos string) (formPage, bool) {
 	return p, len(p.of) > 0
 }
 
+// formTargets are the headwords a form sense names: "good and well" (better) is two words; a headword of its own
+// (bread and butter) stays one.
+func (lx *lexicon) formTargets(w, pos string) []string {
+	if lx.byKey[wpKey(w, pos)] != nil {
+		return []string{w}
+	}
+	parts := strings.FieldsFunc(strings.NewReplacer(" and ", ",", " or ", ",").Replace(w), func(r rune) bool { return r == ',' })
+	for i, p := range parts {
+		parts[i] = strings.TrimSpace(p)
+		if parts[i] == "" || strings.Contains(parts[i], " ") {
+			parts = nil
+			break
+		}
+	}
+	if len(parts) == 0 {
+		if w == "" {
+			return nil
+		}
+		return []string{w}
+	}
+	return parts
+}
+
 // resolvePages adds each form page's lines to the lemma of the page's word and part of speech it names (better, the
 // adjective, to the adjective good).
 //
@@ -99,10 +122,16 @@ func readFormPage(e kEntry, pos string) (formPage, bool) {
 // (is: third-person singular of be, not the plural of the numeral i; came: past of come, not of the slang cum).
 func (lx *lexicon) resolvePages() {
 	names := map[string][]string{}
-	for _, p := range lx.pages {
+	for i := range lx.pages {
+		p := &lx.pages[i]
+		var of []formOf
 		for _, f := range p.of {
-			names[wpKey(p.word, p.pos)] = append(names[wpKey(p.word, p.pos)], f.lemma)
+			for _, w := range lx.formTargets(f.lemma, p.pos) {
+				of = append(of, formOf{lemma: w, tags: f.tags})
+				names[wpKey(p.word, p.pos)] = append(names[wpKey(p.word, p.pos)], w)
+			}
 		}
+		p.of = of
 	}
 	for _, l := range lx.lemmas {
 		l.forms = slices.DeleteFunc(l.forms, func(r formRow) bool {

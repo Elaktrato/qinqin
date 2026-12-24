@@ -354,3 +354,13 @@ func TestTargetWordGerman(t *testing.T) {
 		t.Errorf("fitGloss with a newline = %q %v", g, ok)
 	}
 }
+
+func TestFormTargets(t *testing.T) {
+	lx := newLexicon()
+	lx.byKey["bread and butter|noun"] = &lemma{word: "bread and butter", pos: "noun"}
+	for in, want := range map[string][]string{"good and well": {"good", "well"}, "go": {"go"}, "bread and butter": {"bread and butter"}, "": nil} {
+		if got := lx.formTargets(in, "noun"); !slices.Equal(got, want) {
+			t.Errorf("formTargets(%q) = %q", in, got)
+		}
+	}
+}
