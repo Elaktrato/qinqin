@@ -1,0 +1,738 @@
+[
+	{
+		"id": "n4-paraphrase-0001",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "父は__たまに__料理を作ります。",
+		"choices": [
+			"毎日",
+			"ときどき",
+			"よく",
+			"いつも"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "たまに: now and then, not often, so ときどき. 毎日 (every day), よく (often) and いつも (always) all say it happens much more often than たまに.",
+			"ja": "「たまに」は、あまり多くないが時々という意味なので「ときどき」と同じである。「毎日」「よく」「いつも」は回数が多いことを表すので、意味がちがう。"
+		},
+		"tests": {
+			"word": {
+				"form": "偶に",
+				"reading": "たまに"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0002",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "日曜日は__たいてい__家にいます。",
+		"choices": [
+			"たまに",
+			"午前中だけ",
+			"一日中",
+			"ほとんどいつも"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "たいてい: usually, on most occasions, so ほとんどいつも (almost always). たまに (now and then) is much less often, and 午前中だけ (only in the morning) and 一日中 (all day long) talk about time of day, not about how many Sundays.",
+			"ja": "「たいてい」は、だいたいいつもという意味なので「ほとんどいつも」と同じである。「たまに」は回数が少ないこと、「午前中だけ」「一日中」は一日の中の時間を表し、何回の日曜日かを言っていない。"
+		},
+		"tests": {
+			"word": {
+				"form": "大抵",
+				"reading": "たいてい"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0003",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__そろそろ__出かける時間ですよ。じゅんびはできましたか。",
+		"choices": [
+			"もうすぐ",
+			"まだまだ",
+			"やっと",
+			"いつも"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "そろそろ: soon, it is nearly time, so もうすぐ. まだまだ means there is still plenty of time, やっと (at last) means the time has come after a long wait, and いつも (always) makes it the usual time to leave.",
+			"ja": "「そろそろ」は、その時間が近いという意味なので「もうすぐ」と同じである。「まだまだ」は時間がたくさんあること、「やっと」は長く待った後でその時間になったこと、「いつも」はいつもと同じ時間ということで、意味がちがう。"
+		},
+		"tests": {
+			"word": {
+				"form": "そろそろ",
+				"reading": "そろそろ"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0004",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "ひさしぶりに会ったら、弟は__ずいぶん__大きくなっていました。",
+		"choices": [
+			"少し",
+			"とても",
+			"もう",
+			"やっと"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ずいぶん: very much, a lot, more than you expected, so とても. 少し (a little) is the opposite, もう (already) and やっと (at last) say when, not how much.",
+			"ja": "「ずいぶん」は、思っていたよりもかなりという意味で「とても」に近い。「少し」は反対の意味で、「もう」「やっと」は時を表し、どのぐらい大きくなったかを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "随分",
+				"reading": "ずいぶん"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0005",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "何度もやってみて、__とうとう__ケーキがじょうずにやけました。",
+		"choices": [
+			"やっと",
+			"また",
+			"かんたんに",
+			"はじめから"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "とうとう: finally, in the end after a long time or many tries, so やっと. また (again) suggests it had gone well before, and かんたんに (easily) and はじめから (from the start) contradict 何度もやってみて.",
+			"ja": "「とうとう」は、長い時間や何度もの後で最後にという意味なので「やっと」と同じである。「また」は前にもうまくできたことになり、「かんたんに」「はじめから」は「何度もやってみて」と合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "到頭",
+				"reading": "とうとう"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0006",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "こんど、__ぜひうちにあそびに来てください__。",
+		"choices": [
+			"うちにあそびに来てほしいです",
+			"うちにあそびに来てはいけません",
+			"うちにあそびに来なくてもいいです",
+			"うちにあそびに来たことがありますか"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ぜひ ～てください: please be sure to, a warm invitation that shows you really want the person to come, so 来てほしいです. 来てはいけません forbids coming, 来なくてもいいです says there is no need to come, and 来たことがありますか only asks about the past.",
+			"ja": "「ぜひ～てください」は、本当にそうしてほしいという気持ちを表すので「来てほしいです」と同じである。「来てはいけません」は来るなという意味、「来なくてもいいです」は来る必要がないという意味で、「来たことがありますか」は前のことを聞いているだけである。"
+		},
+		"tests": {
+			"word": {
+				"form": "是非",
+				"reading": "ぜひ"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0007",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "弟は__けっして__うそを言いません。",
+		"choices": [
+			"あまり",
+			"ときどき",
+			"もう",
+			"ぜったいに"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "けっして ～ない: never, not at all, so ぜったいに ～ない. あまり ～ない means not very often, so he sometimes lies; ときどき (sometimes) and もう (any more) also leave room for lies at other times.",
+			"ja": "「けっして～ない」は、どんなときも～ないという強い意味で「ぜったいに～ない」と同じである。「あまり～ない」は少しはすることになり、「ときどき」「もう」も、うそを言うときがあることになる。"
+		},
+		"tests": {
+			"word": {
+				"form": "決して",
+				"reading": "けっして"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0008",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "明日のパーティーに行けるかどうか、まだ__はっきりしません__。",
+		"choices": [
+			"もうきまりました",
+			"行けません",
+			"行きたくないです",
+			"よくわかりません"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "はっきりしない: not clear, not yet decided or known, so よくわかりません. もうきまりました says it is already decided, the opposite; 行けません and 行きたくないです give an answer, but the stem says the answer is not known yet.",
+			"ja": "「はっきりしない」は、まだよくわからない、決まっていないという意味なので「よくわかりません」と同じである。「もうきまりました」は反対の意味で、「行けません」「行きたくないです」は答えが出ていることになり、まだわからないという意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "はっきり",
+				"reading": "はっきり"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0009",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "兄はしあいの前に、__いっしょうけんめい__れんしゅうしました。",
+		"choices": [
+			"ゆっくり",
+			"一人で",
+			"とてもがんばって",
+			"毎日"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "いっしょうけんめい: as hard as you can, with all your effort, so とてもがんばって. ゆっくり (slowly) says the speed, 一人で (alone) who with and 毎日 (every day) how often; none says how hard he tried.",
+			"ja": "「いっしょうけんめい」は、力をぜんぶ出してという意味で「とてもがんばって」と同じである。「ゆっくり」は速さ、「一人で」はだれとするか、「毎日」は回数を表し、どのぐらいがんばったかは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "一生懸命",
+				"reading": "いっしょうけんめい"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0010",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "かぜは__だいぶ__よくなりました。",
+		"choices": [
+			"前よりずっと",
+			"ちょっとだけ",
+			"もうすぐ",
+			"まだ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "だいぶ: quite a lot, considerably, so the cold is 前よりずっと (much) better than before. ちょっとだけ (only a little) is the opposite, もうすぐ (soon) does not go with the past なりました, and まだ (still) needs a negative here.",
+			"ja": "「だいぶ」は、かなり多くという意味なので「前よりずっと」と同じである。「ちょっとだけ」は反対の意味で、「もうすぐ」は「よくなりました」と合わず、「まだ」は「まだよくなっていません」のように使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "大分",
+				"reading": "だいぶ"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0011",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "くだものはみんなすきですが、__とくにいちごがすきです__。",
+		"choices": [
+			"いちごだけはすきではありません",
+			"いちごはあまりすきではありません",
+			"いちごがいちばんすきです",
+			"いちごも少しすきです"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "とくに: especially, more than the others, so いちごがいちばんすきです. The two negatives say the opposite, and いちごも少しすきです means strawberries are liked only a little, not most of all.",
+			"ja": "「とくに」は、ほかのものより、という意味なので「いちごがいちばんすきです」と同じである。「すきではありません」の二つは反対の意味で、「いちごも少しすきです」は、いちばんすきだという意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "特に",
+				"reading": "とくに"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0012",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "てんきよほうで雨だと言っていましたが、__やっぱり__ふってきました。",
+		"choices": [
+			"急に",
+			"少しだけ",
+			"思ったより早く",
+			"思ったとおり"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "やっぱり: as expected, just as you thought, so 思ったとおり. 急に (suddenly) and 思ったより早く (sooner than expected) mean it was a surprise, and 少しだけ (only a little) says how much it rained.",
+			"ja": "「やっぱり」は、前に思っていたとおりにという意味で「思ったとおり」と同じである。「急に」「思ったより早く」は思っていなかったことになり、「少しだけ」は雨の量を表す。"
+		},
+		"tests": {
+			"word": {
+				"form": "矢張り",
+				"reading": "やっぱり"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0013",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "この問題は__ひじょうに__むずかしいです。",
+		"choices": [
+			"たいへん",
+			"少し",
+			"もっと",
+			"いつも"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ひじょうに: extremely, very, so たいへん. 少し (a little) is the opposite, もっと (more) needs something to compare with, and いつも (always) says how often, not how much.",
+			"ja": "「ひじょうに」は、とてもという意味で「たいへん」と同じである。「少し」は反対の意味、「もっと」は何かとくらべるときに使い、「いつも」は回数を表すので、意味がちがう。"
+		},
+		"tests": {
+			"word": {
+				"form": "非常に",
+				"reading": "ひじょうに"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0014",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "しゅくだいは__ほとんど終わりました__。",
+		"choices": [
+			"まだぜんぜん始めていません",
+			"もう少しでぜんぶ終わります",
+			"半分ぐらい終わりました",
+			"やっとぜんぶ終わりました"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ほとんど終わる: to be almost finished, with only a little left, so もう少しでぜんぶ終わります. まだぜんぜん始めていません is the opposite, 半分ぐらい終わりました leaves half still to do, and やっとぜんぶ終わりました says all of it is done.",
+			"ja": "「ほとんど終わりました」は、ぜんぶではないが大部分が終わったという意味なので「もう少しでぜんぶ終わります」と同じである。「まだぜんぜん始めていません」は反対の意味、「半分ぐらい終わりました」はまだ半分残っていること、「やっとぜんぶ終わりました」はもう何も残っていないことになる。"
+		},
+		"tests": {
+			"word": {
+				"form": "殆ど",
+				"reading": "ほとんど"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0015",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "__もうすぐ__夏休みです。",
+		"choices": [
+			"今日から",
+			"ずっと前から",
+			"あと少しで",
+			"やっと"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "もうすぐ: very soon, in a little while, so あと少しで. 今日から (from today) and ずっと前から (since long ago) mean the holiday has already started, and やっと (at last) only adds that it was a long wait.",
+			"ja": "「もうすぐ」は、少したつとという意味なので「あと少しで」と同じである。「今日から」「ずっと前から」はもう夏休みが始まっていることになり、「やっと」は長く待ったという気持ちを表すだけで、まだ始まっていないかどうかはわからない。"
+		},
+		"tests": {
+			"word": {
+				"form": "もう直ぐ",
+				"reading": "もうすぐ"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0016",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "二十分も待っていますが、バスが__なかなか来ません__。",
+		"choices": [
+			"一度も来たことがありません",
+			"待っても来ません",
+			"もう来ません",
+			"すぐ来ます"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "なかなか ～ない: not easily, not for a long time even though you wait, so 待っても来ません. 一度も来たことがありません means it has never come at all, もう来ません means it will not come any more, and すぐ来ます is the opposite.",
+			"ja": "「なかなか～ない」は、待っても思ったようにならないという意味で「待っても来ません」と同じである。「一度も来たことがありません」は前に一回も来なかったこと、「もう来ません」はこれからも来ないこと、「すぐ来ます」は反対の意味である。"
+		},
+		"tests": {
+			"word": {
+				"form": "中々",
+				"reading": "なかなか"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0017",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "道がすべりますから、__気をつけて__歩いてください。",
+		"choices": [
+			"いそいで",
+			"ちゅういして",
+			"楽しく",
+			"一人で"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "気をつける: to be careful, so ちゅういして. いそいで (in a hurry) is dangerous on a slippery road, and 楽しく (happily) and 一人で (alone) do not say anything about being careful.",
+			"ja": "「気をつける」は、あぶないことがないようにちゅういするという意味で「ちゅういして」と同じである。「いそいで」はすべる道では反対のことで、「楽しく」「一人で」はちゅういするという意味がない。"
+		},
+		"tests": {
+			"word": {
+				"form": "気をつける",
+				"reading": "きをつける"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0018",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "答えはこれで__まちがいありません__。",
+		"choices": [
+			"これはまちがいです",
+			"これが正しいかどうかわかりません",
+			"これはもう答えではありません",
+			"これが正しいです"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "まちがいありません: there is no mistake, it is certainly right, so これが正しいです. これはまちがいです says the opposite, 正しいかどうかわかりません means you are not sure, and もう答えではありません makes no sense here.",
+			"ja": "「まちがいありません」は、きっと正しいという意味なので「これが正しいです」と同じである。「これはまちがいです」は反対の意味、「正しいかどうかわかりません」はわからないという意味で、「もう答えではありません」も意味がちがう。"
+		},
+		"tests": {
+			"word": {
+				"form": "間違いない",
+				"reading": "まちがいない"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0019",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "電車が止まってしまいましたから、__しかたがありません__。歩いて帰りましょう。",
+		"choices": [
+			"とても楽しいです",
+			"ほかにできることがありません",
+			"いそがなければなりません",
+			"まだまにあいます"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "しかたがない: it cannot be helped, there is nothing else you can do, so ほかにできることがありません. とても楽しいです does not fit a stopped train, いそがなければなりません (you must hurry) and まだまにあいます (still in time) do not lead to deciding to walk home.",
+			"ja": "「しかたがない」は、ほかにいい方法がないという意味で「ほかにできることがありません」と同じである。「とても楽しいです」は電車が止まった場面に合わず、「いそがなければなりません」「まだまにあいます」は、あきらめて歩くという話につながらない。"
+		},
+		"tests": {
+			"word": {
+				"form": "仕方ない",
+				"reading": "しかたない"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0020",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "このじしょは、日本語の勉強にとても__やくに立ちます__。",
+		"choices": [
+			"高いです",
+			"古いです",
+			"重いです",
+			"べんりです"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "やくに立つ: to be useful, so べんりです (handy). 高い (expensive), 古い (old) and 重い (heavy) describe the dictionary but do not say it helps your study.",
+			"ja": "「やくに立つ」は、何かをするときに使えて助けになるという意味で「べんりです」と同じである。「高い」「古い」「重い」はじしょの様子を表すが、勉強の助けになるという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "役に立つ",
+				"reading": "やくにたつ"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0021",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "田中さんに会うのは__ひさしぶりです__。",
+		"choices": [
+			"はじめてです",
+			"毎日会っています",
+			"きのうも会いました",
+			"長い間会っていませんでした"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ひさしぶり: for the first time in a long while, so 長い間会っていませんでした. はじめてです means you have never met before, and 毎日会っています and きのうも会いました mean you met very recently.",
+			"ja": "「ひさしぶり」は、前に会ってから長い時間がたっているという意味で「長い間会っていませんでした」と同じである。「はじめてです」は一度も会ったことがないこと、「毎日」「きのうも」は少し前にも会ったことになる。"
+		},
+		"tests": {
+			"word": {
+				"form": "久しぶり",
+				"reading": "ひさしぶり"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0022",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "きゃく「コーヒーを二つおねがいします。」店員「__かしこまりました__。少しお待ちください。」",
+		"choices": [
+			"すみません",
+			"わかりました",
+			"いらっしゃいませ",
+			"ありがとうございました"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "かしこまりました: a polite way for shop staff to say I understand, certainly, so わかりました. すみません is an apology or a way to call someone, いらっしゃいませ welcomes a customer coming in and ありがとうございました thanks a customer at the end.",
+			"ja": "「かしこまりました」は店の人などがていねいに「わかりました」と言うときの言葉である。「すみません」はあやまったり人をよんだりするとき、「いらっしゃいませ」はきゃくが来たとき、「ありがとうございました」はきゃくが帰るときに言う。"
+		},
+		"tests": {
+			"word": {
+				"form": "畏まりました",
+				"reading": "かしこまりました"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0023",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "駅員「きっぷを__はいけんします__。」",
+		"choices": [
+			"買います",
+			"かえします",
+			"見ます",
+			"送ります"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "はいけんする: the humble word for 見る, used by the speaker for their own action of looking, so 見ます. 買います (buy), かえします (give back) and 送ります (send) are different actions.",
+			"ja": "「はいけんする」は「見る」のけんじょう語なので「見ます」と同じである。「買います」「かえします」「送ります」はちがう動作である。"
+		},
+		"tests": {
+			"word": {
+				"form": "拝見",
+				"reading": "はいけん"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0024",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "どうぞ、たくさん__めしあがって__ください。",
+		"choices": [
+			"すわって",
+			"見て",
+			"食べて",
+			"待って"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "めしあがる: the respectful word for 食べる or 飲む, so 食べて. すわって (sit), 見て (look) and 待って (wait) are different actions and do not go with たくさん in this way.",
+			"ja": "「めしあがる」は「食べる」「飲む」のそんけい語なので「食べて」と同じである。「すわって」「見て」「待って」はちがう動作で、「たくさん」ともあまり合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "召し上がる",
+				"reading": "めしあがる"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0025",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "明日、先生のおたくに__うかがいます__。",
+		"choices": [
+			"行きます",
+			"電話します",
+			"帰ります",
+			"とまります"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "うかがう: here the humble word for 行く or 訪ねる, going to a teacher's home, so 行きます. 電話します is phoning, not going there, 帰ります (to go home) cannot be to the teacher's house, and とまります means staying the night.",
+			"ja": "「うかがう」はここでは「行く」「訪ねる」のけんじょう語なので「行きます」と同じである。「電話します」は行くことではなく、「帰ります」は自分の家にもどること、「とまります」は夜もそこにいることで、意味がちがう。"
+		},
+		"tests": {
+			"word": {
+				"form": "伺う",
+				"reading": "うかがう"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0026",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "はじめまして。わたしは山田と__もうします__。",
+		"choices": [
+			"書きます",
+			"思います",
+			"言います",
+			"聞きます"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "もうす: the humble word for 言う, used in ～と申します to give your name politely, so 言います. 書きます (write), 思います (think) and 聞きます (hear, ask) do not introduce your name.",
+			"ja": "「もうす」は「言う」のけんじょう語で、「～と申します」は自分の名前をていねいに言うときに使う。「書きます」「思います」「聞きます」では名前を言う意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "申す",
+				"reading": "もうす"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0027",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "兄は毎週土曜日に、レストランで__アルバイトをしています__。",
+		"choices": [
+			"しょくじをしています",
+			"料理を習っています",
+			"お金をもらってはたらいています",
+			"友だちと会っています"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "アルバイト: a part-time job, working for pay, so お金をもらってはたらいています. しょくじをしています (eating), 料理を習っています (taking cooking lessons) and 友だちと会っています (meeting friends) could happen in a restaurant but are not working.",
+			"ja": "「アルバイト」は学生などが短い時間お金をもらってはたらくことなので「お金をもらってはたらいています」と同じである。ほかの三つはレストランですることもあるが、はたらくという意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "アルバイト",
+				"reading": "アルバイト"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0028",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "母のたんじょうびに、花の__プレゼント__を買いました。",
+		"choices": [
+			"おくりもの",
+			"おみやげ",
+			"おいわい",
+			"おれい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "プレゼント: a present, a gift, so おくりもの. おみやげ is a souvenir from a trip, and おいわい (a celebration) and おれい (thanks) are not things you buy at a shop.",
+			"ja": "「プレゼント」は人にあげる物で、「おくりもの」と同じである。「おみやげ」は旅行先で買ってくる物、「おいわい」はうれしいことを喜ぶこと、「おれい」はありがとうという気持ちで、買う物ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "プレゼント",
+				"reading": "プレゼント"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0029",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "じゅぎょうの前に、__テキスト__の十ページを読んでおいてください。",
+		"choices": [
+			"にっき",
+			"新聞",
+			"きょうかしょ",
+			"手紙"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "テキスト: a textbook used in class, so きょうかしょ. にっき (diary), 新聞 (newspaper) and 手紙 (letter) are also read, but are not the class book a teacher gives page numbers from.",
+			"ja": "「テキスト」はじゅぎょうで使う本のことで「きょうかしょ」と同じである。「にっき」「新聞」「手紙」も読む物だが、じゅぎょうで使う本ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "テキスト",
+				"reading": "テキスト"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0030",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "ほしい物をかごに入れて、__レジ__に持って行きました。",
+		"choices": [
+			"品物をさがすところ",
+			"お金をはらうところ",
+			"品物をえらぶところ",
+			"店の入り口"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "レジ: the checkout, where you pay in a shop, so お金をはらうところ. You look for and choose things on the shop floor, and 店の入り口 is the entrance, not where you take your basket to pay.",
+			"ja": "「レジ」は店でお金をはらうところである。品物をさがしたりえらんだりするのは売り場で、「店の入り口」は店に入るところなので、かごを持って行くところではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "レジ",
+				"reading": "レジ"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0031",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "あしたのテストのけっかが__気になります__。",
+		"choices": [
+			"うれしいです",
+			"かんたんです",
+			"わすれました",
+			"しんぱいです"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "気になる: something is on your mind and you cannot stop thinking about it, so しんぱいです (I am worried). うれしい (glad) is the opposite feeling, かんたん (easy) describes the test, not your feeling, and わすれました (forgot) means you are not thinking about it at all.",
+			"ja": "「気になる」は、そのことをいつも考えてしまい、心が落ち着かないという意味で「しんぱいです」に近い。「うれしいです」はちがう気持ち、「かんたんです」は気持ちではなく、「わすれました」は考えていないことなので反対である。"
+		},
+		"tests": {
+			"word": {
+				"form": "気になる",
+				"reading": "きになる"
+			}
+		}
+	},
+	{
+		"id": "n4-paraphrase-0032",
+		"section": "vocab",
+		"type": "paraphrase",
+		"stem": "午後から雨が__ふりだしました__。",
+		"choices": [
+			"ふりはじめました",
+			"やみました",
+			"強くなりました",
+			"ふりつづけました"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ふりだす: to start to rain, ～だす meaning to begin, so ふりはじめました. やみました means it stopped, 強くなりました that it got heavier, and ふりつづけました that it went on raining; none says it began.",
+			"ja": "「～だす」は「～はじめる」と同じ意味なので、「ふりだしました」は「ふりはじめました」と同じである。「やみました」は止まったこと、「強くなりました」は強さが変わったこと、「ふりつづけました」は前からふっていたことになる。"
+		},
+		"tests": {
+			"word": {
+				"form": "降り出す",
+				"reading": "ふりだす"
+			}
+		}
+	}
+]

@@ -66,7 +66,9 @@ const EXEMPT: Readonly<Record<string, string>> = {
 	'lib/settings/VisualAidsSettings.svelte':
 		'the tone colour and contour previews draw a fixed sample (mā má mǎ mà ma), not a reading of the learner',
 	'lib/features/flashcards/anki/AnkiImport.svelte':
-		"its .reading is the index of a note type's reading field (the mapping); it shows written forms only"
+		"its .reading is the index of a note type's reading field (the mapping); it shows written forms only",
+	'lib/features/practice/exam/ExamStem.svelte':
+		'HSK 1 and 2 papers print pinyin over every word (paper.pinyin); it is part of the exam, so it shows whatever the setting'
 };
 
 function svelteFiles(dir: string, out: string[] = []): string[] {

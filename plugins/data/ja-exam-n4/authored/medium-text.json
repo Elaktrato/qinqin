@@ -1,0 +1,474 @@
+[
+	{
+		"id": "n4-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "去年の春、駅から少しとおいアパートにひっこしました。へやは広くて、やちんも安かったので、とても気に入りました。でも、すんでみると、一つこまったことがありました。上のへやから、毎ばん、ドンドンという大きな音が聞こえてくるのです。\n\nある日、がまんできなくなって、上のへやに行きました。ドアを開けたのは、小さい男の子をだいたお母さんでした。「すみません。子どもが走ってしまって」と、何ども　あやまってくれました。私は何も言えなくなって、「だいじょうぶです」とだけ言って帰りました。\n\n一週間ぐらいたって、ドアの前に、手紙とおかしがおいてありました。手紙には、男の子の字で「うるさくして　ごめんなさい」と書いてありました。今でも音はときどき聞こえますが、__前ほど気になりません__。あの子が元気にあそんでいるのだと思うと、少し楽しくなるからです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0001-1",
+				"stem": "この人がこまったことは何ですか。",
+				"choices": [
+					"上のへやから、夜、大きな音が聞こえること",
+					"へやが、駅からとおいこと",
+					"へやのやちんが、高いこと",
+					"上のへやの子どもが、よく来ること"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer says there was one problem: a loud thumping from the flat above every night. The flat being a little far from the station is mentioned but the writer liked it, the rent was cheap, and the boy never comes to the writer's flat.",
+					"ja": "「一つこまったことがありました」のあとに、上のへやから毎ばん大きな音が聞こえると書いてある。駅から少しとおいが、へやは気に入っていて、やちんは安かった。上のへやの子どもがこの人のへやに来るとは書いていない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0001-2",
+				"stem": "上のへやに行ったとき、この人はどうしましたか。",
+				"choices": [
+					"男の子に、「うるさい」と言った。",
+					"お母さんに、手紙とおかしをわたした。",
+					"何も言えなくなって、「だいじょうぶです」とだけ言った。",
+					"お母さんにあやまって、すぐに帰った。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "When the mother apologised many times, the writer could not say anything and only said it was all right. The writer said nothing about noise to the boy, the letter and sweets came later from the family, and it was the mother who apologised.",
+					"ja": "お母さんが何どもあやまったので、この人は何も言えなくなり、「だいじょうぶです」とだけ言って帰った。男の子に何か言ってはいない。手紙とおかしは、あとで上のへやの家族がくれたものである。あやまったのはお母さんのほうである。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0001-3",
+				"stem": "__前ほど気になりません__とありますが、それはなぜですか。",
+				"choices": [
+					"上のへやの音が、まったく聞こえなくなったから",
+					"音を聞くと、男の子が元気にあそんでいるのだと思えるから",
+					"男の子が、もう家の中で走らなくなったから",
+					"おかしをもらって、とてもうれしかったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The next sentence gives the reason: thinking that the boy is playing happily makes the writer feel a little cheerful. The noise is still heard sometimes, so it has not stopped, and the sweets are not given as the reason.",
+					"ja": "すぐあとに「あの子が元気にあそんでいるのだと思うと、少し楽しくなるから」と理由が書いてある。音は今でもときどき聞こえるので、聞こえなくなったのではない。おかしをもらったことは、理由として書かれていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私は子どものころから水がこわくて、およげませんでした。学校のプールの時間は、いつも見学していました。\n\n三十さいになった去年、会社の友だちに「いっしょに、およぎを習わない？」と言われました。友だちの子どもが、夏に海に行きたがっているので、親の自分もおよげるようになりたいということでした。私は少しまよいましたが、一人ではないならだいじょうぶかもしれないと思って、近くのプールの大人のクラスに入りました。\n\nクラスには、六十さいの人や七十さいの人もいました。みんな、はじめはおよげなかったそうです。先生は「ゆっくりでいいですよ。まず、水の中で目を開けてみましょう」と言いました。さいしょの日は、それだけで終わりました。\n\n半年たった今、私は二十五メートルおよげるようになりました。この夏は、はじめて海でおよいでみるつもりです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0002-1",
+				"stem": "この人が、およぎを習いはじめたのはなぜですか。",
+				"choices": [
+					"自分の子どもが、海に行きたがっていたから",
+					"会社で、プールのクラスに入るように言われたから",
+					"学校のプールの時間に、見学したくなかったから",
+					"友だちにさそわれて、一人ではないならできると思ったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "A colleague invited the writer, and the writer joined thinking it might be all right if not alone. It is the friend's child, not the writer's, who wants to go to the sea, the company did not order anything, and school lessons were long ago.",
+					"ja": "会社の友だちにさそわれて、一人ではないならだいじょうぶかもしれないと思ってクラスに入った。海に行きたがっているのは友だちの子どもである。会社に言われたのではなく、学校のプールの話は子どものころのことである。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0002-2",
+				"stem": "クラスのさいしょの日に、この人は何をしましたか。",
+				"choices": [
+					"二十五メートルおよいだ。",
+					"水の中で、目を開けることだけをした。",
+					"七十さいの人に、およぎ方を教えてもらった。",
+					"先生といっしょに、海でおよいだ。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The teacher said to start by opening one's eyes under water, and the first day ended with only that. Swimming 25 metres came half a year later, the older members are mentioned only as classmates, and the sea is a plan for this summer.",
+					"ja": "先生が「まず、水の中で目を開けてみましょう」と言い、さいしょの日はそれだけで終わった。二十五メートルおよげるようになったのは半年後である。七十さいの人に教えてもらったとは書いていない。海でおよぐのは、この夏のよていである。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0002-3",
+				"stem": "この人について、正しいのはどれですか。",
+				"choices": [
+					"今は、二十五メートルおよぐことができる。",
+					"子どものころ、学校のプールでよくおよいでいた。",
+					"クラスの中で、いちばん年が上だった。",
+					"去年の夏、はじめて海でおよいだ。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After half a year the writer can swim 25 metres. As a child the writer always sat out swimming lessons, there were people of sixty and seventy in the class, and swimming in the sea is planned for this summer, not done last year.",
+					"ja": "半年たった今、二十五メートルおよげるようになったと書いてある。子どものころはプールの時間をいつも見学していた。クラスには六十さいや七十さいの人もいたので、いちばん年が上ではない。海でおよぐのはこの夏のよていである。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "先月、大学の友だち三人と、近くの山にのぼりました。私は山のぼりがはじめてだったので、いつものかるいくつで行きました。\n\nさいしょの一時間は、楽しく話しながら歩きました。でも、道がだんだんせまくなって、いしが多くなると、足がいたくなってきました。かるいくつでは、すべりやすかったのです。友だちはみんな、山のぼり用のくつをはいていました。\n\n私がおくれると、友だちはいつも止まって、待っていてくれました。一人は「つかれたら、すぐ言ってね」と言って、自分の水を分けてくれました。\n\n山の上に着いたのは、思っていたより一時間おそい、午後一時でした。そこから見た町は、とても小さく見えました。みんなで食べたおにぎりは、今まででいちばんおいしかったです。つぎは、ちゃんとした山のぼり用のくつを買って、友だちにめいわくをかけないようにしたいです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0003-1",
+				"stem": "この人の足がいたくなったのは、なぜですか。",
+				"choices": [
+					"山のぼり用ではない、かるいくつをはいていたから",
+					"友だちと話しながら、早く歩いたから",
+					"四時間も、休まないで歩いたから",
+					"友だちのくつを、かりてはいていたから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer wore ordinary light shoes, which slipped easily on the narrow stony path, unlike the friends' hiking boots. Chatting happened in the easy first hour, the friends often stopped to wait, and the shoes were the writer's own.",
+					"ja": "この人は山のぼり用ではない、いつものかるいくつで行ったので、石の多い道ですべりやすく、足がいたくなった。話しながら歩いたのはさいしょの楽しい一時間である。友だちが止まって待ってくれたので、休まなかったのではない。くつは自分のものである。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0003-2",
+				"stem": "友だちは、この人にどんなことをしてくれましたか。",
+				"choices": [
+					"山のぼり用のくつを、かしてくれた。",
+					"この人のために、おにぎりを作ってくれた。",
+					"この人のにもつを、持ってくれた。",
+					"止まって待ってくれたり、水を分けてくれたりした。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The friends stopped and waited whenever the writer fell behind, and one shared their water. Nobody lent shoes, the rice balls were eaten together but nobody made them for the writer, and carrying a bag is not mentioned.",
+					"ja": "友だちは、この人がおくれるといつも止まって待ってくれ、一人は自分の水を分けてくれた。くつをかしてくれたとは書いていない。おにぎりはみんなで食べたが、この人のために作ったとは書いていない。にもつを持ってくれた話もない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0003-3",
+				"stem": "この人は、つぎの山のぼりで、どうしたいと思っていますか。",
+				"choices": [
+					"友だちより早く、山の上に着きたい。",
+					"山のぼり用のくつを買って、友だちにめいわくをかけないようにしたい。",
+					"つぎは、一人で山にのぼってみたい。",
+					"もっとおいしいおにぎりを、作っていきたい。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The last sentence says the writer will buy proper hiking shoes so as not to trouble the friends again. Arriving first, climbing alone and making better rice balls are not mentioned.",
+					"ja": "さいごの文に、つぎはちゃんとした山のぼり用のくつを買って、友だちにめいわくをかけないようにしたいと書いてある。友だちより早く着きたい、一人でのぼりたい、おにぎりを作りたいとは書いていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私には、会ったことのない友だちがいます。カナダに住んでいるエマさんです。中学生のとき、英語の先生のしょうかいで、手紙を書きはじめました。\n\n今はメールならすぐに送れますが、私たちは今も手紙を送りあっています。手紙は、とどくまでに十日ぐらいかかります。へんじを待つ間は長いですが、ポストに青いふうとうが入っているのを見つけたときは、とてもうれしいです。エマさんは、いつも自分の町の写真を入れてくれます。冬の写真では、町がゆきでまっ白です。\n\n先月の手紙に、エマさんは「来年の夏、日本に行くことになったよ」と書いていました。十年も手紙を書いてきて、はじめて会えるのです。何を話そうか、どこへあんないしようか、今から考えています。でも、__少しはずかしい気持ち__もあります。手紙ならいろいろ書けるのに、会ったら、うまく話せないかもしれないからです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0004-1",
+				"stem": "この人とエマさんは、どうやって友だちになりましたか。",
+				"choices": [
+					"英語の先生のしょうかいで、手紙を書きはじめた。",
+					"エマさんが日本に来たときに、会った。",
+					"インターネットのメールで、知りあった。",
+					"カナダに旅行したときに、会った。"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They began writing letters in junior high school after the English teacher introduced them. They have never met, and Emma's visit to Japan is planned for next summer; they write letters, not emails.",
+					"ja": "中学生のとき、英語の先生のしょうかいで手紙を書きはじめたと書いてある。二人はまだ会ったことがなく、エマさんが日本に来るのは来年の夏である。メールではなく手紙を送りあっている。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0004-2",
+				"stem": "この人が、とてもうれしいと思うのはどんなときですか。",
+				"choices": [
+					"エマさんへの手紙を、ポストに入れたとき",
+					"エマさんから、メールで写真がとどいたとき",
+					"エマさんからの手紙が、ポストに入っているのを見つけたとき",
+					"エマさんへの手紙を、書き終わったとき"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer is very happy on finding Emma's blue envelope in the letterbox. Posting or finishing a letter is not described as a happy moment, and Emma's photos come in her letters, not by email.",
+					"ja": "ポストに青いふうとう、つまりエマさんからの手紙が入っているのを見つけたとき、とてもうれしいと書いてある。手紙を出したときや書き終わったときのことは書いていない。写真は手紙に入っていて、メールでとどくのではない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0004-3",
+				"stem": "__少しはずかしい気持ち__とありますが、それはなぜですか。",
+				"choices": [
+					"会って話すと、手紙のようにはうまく話せないかもしれないから",
+					"十年も、手紙を書いていなかったから",
+					"どこへあんないすればいいか、わからないから",
+					"エマさんに、自分の写真を送っていないから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The next sentence gives the reason: the writer can write a lot in letters but might not talk well in person. They have written for ten years, choosing places to show is what the writer is happily planning, and photos of the writer are not mentioned.",
+					"ja": "すぐあとに、手紙ならいろいろ書けるのに、会ったらうまく話せないかもしれないからと理由が書いてある。十年間ずっと手紙を書いてきた。どこへあんないするかは楽しみに考えていることで、はずかしい理由ではない。写真の話は理由ではない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私の家には、ハナという犬がいます。私が小学一年生のときに家に来たので、もう十四年いっしょにいます。\n\n前のハナはとても元気で、私をひっぱって走るほどでした。でも、さいきんは少し歩くと、すぐに止まって休みます。目も悪くなったようで、ときどきかべにぶつかります。病院の先生には「人なら八十さいぐらいですよ」と言われました。\n\n去年まで、ハナとのさんぽは毎朝三十分でしたが、今は十分ぐらいにしています。そのかわり、ハナが止まったら、私もいっしょにすわって、町の音を聞いています。ハナは、においをかいだり、風を気持ちよさそうにうけたりしながら、ゆっくり休みます。\n\n前は、さんぽは早く終わらせたい仕事だと思っていました。でも今は、ハナといっしょにすわっている時間が、一日の中でいちばんすきな時間です。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0005-1",
+				"stem": "さいきんのハナについて、正しいのはどれですか。",
+				"choices": [
+					"前より元気に、走るようになった。",
+					"少し歩くと、止まって休むようになった。",
+					"前より、目がよく見えるようになった。",
+					"毎朝、三十分さんぽしている。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "These days Hana stops to rest after walking a little. She used to be so lively she pulled the writer along, her eyes have got worse, and the thirty-minute walks were until last year; now they are about ten minutes.",
+					"ja": "さいきんのハナは、少し歩くとすぐに止まって休むと書いてある。元気に走っていたのは前のことで、目は悪くなった。毎朝三十分さんぽしていたのは去年までで、今は十分ぐらいである。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0005-2",
+				"stem": "今のさんぽについて、正しいのはどれですか。",
+				"choices": [
+					"前と同じ三十分で、ゆっくり歩く。",
+					"ハナが止まったら、すぐに家に帰る。",
+					"病院の先生と、いっしょにさんぽする。",
+					"前よりみじかくして、ハナが止まると、いっしょにすわって休む。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The walk is now about ten minutes instead of thirty, and when Hana stops, the writer sits down with her. The length has changed, they do not go straight home, and the vet only gave an opinion about Hana's age.",
+					"ja": "今のさんぽは、三十分から十分ぐらいに短くなり、ハナが止まったら、この人もいっしょにすわって休む。三十分のままではなく、止まってもすぐに帰るのではない。病院の先生はハナの年について話しただけである。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0005-3",
+				"stem": "この人は、さんぽについて今どう思っていますか。",
+				"choices": [
+					"早く終わらせたい仕事だ。",
+					"ハナのために、もっと長く歩きたい。",
+					"ハナといっしょにすわっている時間が、いちばんすきだ。",
+					"ハナの目が悪いので、もうやめたい。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer now says sitting with Hana is their favourite time of the day. Seeing walks as a chore to finish quickly was how they felt before. Walking longer or stopping the walks is not mentioned.",
+					"ja": "今は、ハナといっしょにすわっている時間が一日の中でいちばんすきだと書いてある。早く終わらせたい仕事だと思っていたのは前のことである。もっと長く歩きたい、やめたいとは書いていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私の国は一年中あついので、ゆきがふりません。日本に来る前、私はゆきを写真でしか見たことがありませんでした。\n\n日本に来て、はじめての冬のことです。朝、カーテンを開けると、外がまっ白でした。私はうれしくて、パジャマのまま外に出ました。ゆきは思っていたよりつめたくて、さわると手がいたくなりました。それでも、ゆきの上を歩いて、自分の足あとをたくさんつけました。\n\nその日の午後、アルバイトに行くとき、私は道で何どもころびました。ゆきの道を歩くのは、とてもむずかしかったです。店長に話すと、「ゆきの日は、足を小さく前に出して、ゆっくり歩くといいよ」と教えてくれました。\n\nゆきは、見るときれいですが、ゆきの中でせいかつするのはたいへんです。それでも、私はやっぱり、ゆきがすきです。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0006-1",
+				"stem": "はじめてゆきを見た朝、この人はどうしましたか。",
+				"choices": [
+					"写真をとってから、学校に行った。",
+					"ゆきがつめたかったので、すぐに家に入った。",
+					"アルバイトを休んで、ゆきであそんだ。",
+					"パジャマのまま外に出て、ゆきの上を歩いた。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer was so happy that they went out in pyjamas and walked on the snow, leaving footprints. No photos or school are mentioned, the cold did not stop them (それでも), and they went to work that afternoon.",
+					"ja": "うれしくて、パジャマのまま外に出て、ゆきの上を歩いて足あとをつけたと書いてある。写真や学校の話はない。手がいたくなったが、「それでも」歩いたので、すぐに家に入ったのではない。午後にはアルバイトに行っている。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0006-2",
+				"stem": "店長は、この人にどんなことを教えましたか。",
+				"choices": [
+					"ゆきの日の、アルバイトの休み方",
+					"ころんだときの、けがのなおし方",
+					"ゆきの道の歩き方",
+					"手がつめたくならないほうほう"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After the writer fell several times, the manager explained how to walk on snow: small steps, slowly. Taking time off, treating injuries and keeping hands warm are not mentioned.",
+					"ja": "何どもころんだ話をすると、店長は、足を小さく前に出してゆっくり歩くといいと、ゆきの道の歩き方を教えてくれた。アルバイトの休み方、けがのなおし方、手をつめたくしない方法は書いていない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0006-3",
+				"stem": "この人は、ゆきについてどう思っていますか。",
+				"choices": [
+					"きれいだが、せいかつがたいへんなので、もう見たくない。",
+					"本物より、写真で見たほうがきれいだ。",
+					"つめたくて手がいたくなるので、すきではない。",
+					"ゆきの中のせいかつはたいへんだが、それでもすきだ。"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The last lines say snow is beautiful but living with it is hard, and still the writer likes it. The writer does not say they never want to see it again, does not compare it with photos, and does like it despite the cold.",
+					"ja": "さいごに、ゆきの中のせいかつはたいへんだが、それでもやっぱりすきだと書いてある。もう見たくないとは言っていない。写真のほうがきれいだとも書いていない。つめたかったが、すきではないとは言っていない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "私は、人と話すのがあまりとくいではありません。大学に入ったときも、なかなか友だちができませんでした。\n\nある日、大学で「ボードゲームの会」のポスターを見ました。毎週金曜日の夕方、教室でゲームをする会です。ゲームなら、あまり話さなくてもできるかもしれないと思って、行ってみました。\n\nでも、__それはまちがいでした__。ボードゲームは、ルールを聞いたり、どうするかをそうだんしたりしなければなりません。はじめは、とてもきんちょうしました。でも、ゲームのことなら、私も話すことができました。「つぎはどうする？」「今のはよかったね」と言いあっていると、気がついたら、ゲーム以外の話もするようになっていました。\n\n今では、会の友だちと、休みの日にいっしょに出かけることもあります。ゲームが、私と人をつないでくれたのだと思います。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0007-1",
+				"stem": "この人が「ボードゲームの会」に行ってみたのはなぜですか。",
+				"choices": [
+					"ボードゲームが、とくいだったから",
+					"ゲームなら、あまり話さなくてもいいと思ったから",
+					"友だちに、いっしょに行こうとさそわれたから",
+					"人と話すれんしゅうを、したかったから"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer went because they thought a game might be possible without much talking. Being good at board games is not mentioned, the writer had no friends to invite them, and wanting to practise talking is the opposite of the reason given.",
+					"ja": "ゲームならあまり話さなくてもできるかもしれないと思って行ってみたと書いてある。ボードゲームがとくいだったとは書いていない。友だちがなかなかできなかったので、さそわれたのでもない。話す練習をしたかったのではなく、話さなくてもいいと思ったのである。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0007-2",
+				"stem": "__それはまちがいでした__とありますが、どういうことですか。",
+				"choices": [
+					"ボードゲームでも、人と話さなければならなかったということ",
+					"会は、金曜日ではなかったということ",
+					"ゲームのルールが、思っていたよりかんたんだったということ",
+					"会には、だれも来なかったということ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The next sentence explains: in board games you have to ask about rules and discuss what to do, so the idea of playing without talking was wrong. The day, the difficulty of the rules and attendance are not what was mistaken.",
+					"ja": "すぐあとに、ボードゲームはルールを聞いたり、どうするかをそうだんしたりしなければならないと書いてある。つまり、話さなくてもできるという考えがまちがいだった。会の日やルールのむずかしさ、来た人の数の話ではない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0007-3",
+				"stem": "この人について、正しいのはどれですか。",
+				"choices": [
+					"今も、ゲームのこと以外は、話すことができない。",
+					"大学に入ってすぐ、友だちがたくさんできた。",
+					"今は、会の友だちと、休みの日に出かけることもある。",
+					"会では、一どもきんちょうしなかった。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer now sometimes goes out with friends from the club on days off. They came to talk about things other than games, made few friends at first, and were very nervous at the beginning.",
+					"ja": "今では会の友だちと休みの日に出かけることもあると書いてある。ゲーム以外の話もするようになったので、話せないのではない。大学に入ったときは友だちができず、会でもはじめはとてもきんちょうした。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n4-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "毎年五月に、家族でいなかのおじいさんの家に行って、田んぼのたうえを手つだいます。おじいさんは七十八さいですが、今も一人でおこめを作っています。\n\nたうえの日は、朝六時に起きます。田んぼに入ると、足がどろの中にしずんで、なかなか前にすすめません。ずっと下をむいているので、こしもいたくなります。小学生のときは、すぐにつかれて、とちゅうで家に帰っていました。\n\n今年、私ははじめて、さいごまで手つだうことができました。夕方、みんなで田んぼを見ると、小さななえが、きれいにならんでいました。おじいさんは「今年は、お前がいたから早く終わったよ」と言って、わらいました。\n\n秋になると、おじいさんから新しいおこめがとどきます。今年のおこめは、きっといつもよりおいしくかんじると思います。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n4-medium-text-0008-1",
+				"stem": "小学生のころ、この人はたうえのとき、どうしていましたか。",
+				"choices": [
+					"朝起きられなくて、手つだわなかった。",
+					"おじいさんと二人で、さいごまで手つだった。",
+					"すぐにつかれて、とちゅうで家に帰っていた。",
+					"田んぼに入らないで、なえをはこんでいた。"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "As a primary-school child the writer got tired quickly and went home halfway. Oversleeping and carrying seedlings are not mentioned, and this year is the first time the writer helped to the end.",
+					"ja": "小学生のときは、すぐにつかれて、とちゅうで家に帰っていたと書いてある。朝起きられなかったことや、なえをはこんでいたことは書いていない。さいごまで手つだえたのは今年がはじめてである。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0008-2",
+				"stem": "おじいさんが「お前がいたから早く終わった」と言ったのはなぜですか。",
+				"choices": [
+					"この人が、朝早くから一人でたうえをしたから",
+					"今年は、田んぼのなえが少なかったから",
+					"今年は、家族がはじめて手つだいに来たから",
+					"この人が、今年はさいごまで手つだったから"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "This year the writer helped right to the end for the first time, which made the work finish sooner. The writer did not plant alone, fewer seedlings are not mentioned, and the family comes every year.",
+					"ja": "今年、この人ははじめてさいごまで手つだうことができたので、たうえが早く終わった。一人でたうえをしたのではない。なえが少なかったとは書いていない。家族は毎年手つだいに来ているので、はじめてではない。"
+				}
+			},
+			{
+				"id": "n4-medium-text-0008-3",
+				"stem": "今年のおこめについて、この人はどう思っていますか。",
+				"choices": [
+					"おじいさんが一人で作ったので、いつもよりおいしいだろう。",
+					"自分もさいごまで手つだったので、いつもよりおいしくかんじるだろう。",
+					"早く終わったので、あまりおいしくないかもしれない。",
+					"今年は、秋になってもとどかないかもしれない。"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Having helped to the end for the first time, the writer expects this year's rice to taste better than usual. The writer helped, so the grandfather did not make it alone this time, and worries about taste or delivery are not mentioned.",
+					"ja": "はじめてさいごまで手つだった今年のおこめは、きっといつもよりおいしくかんじると思っている。今年はこの人も手つだったので、おじいさんが一人で作ったのではない。おいしくない、とどかないという心配は書いていない。"
+				}
+			}
+		]
+	}
+]

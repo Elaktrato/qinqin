@@ -22,6 +22,7 @@ func TestItemsContract(t *testing.T) {
 			Valid   bool
 			Level   string
 			Choices int
+			Pinyin  bool
 			Item    json.RawMessage
 		}
 	}
@@ -35,6 +36,9 @@ func TestItemsContract(t *testing.T) {
 		it, err := exampacks.DecodeItem(c.Item)
 		if err == nil {
 			err = exampacks.CheckItem(it, c.Level, c.Choices)
+		}
+		if err == nil {
+			err = exampacks.CheckPinyin(it, c.Pinyin)
 		}
 		if c.Valid && err != nil {
 			t.Errorf("%s: refused: %v", c.Name, err)

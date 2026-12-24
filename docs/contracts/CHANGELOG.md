@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Pinyin over every word on HSK 1 and 2 papers (contract 288)
+
+- **Exam packs** (`exam-packs/README.md`, Pinyin): a paper may set `pinyin` (hsk papers only); then every Han
+  character of a stem, choice, bank option, text or label stands in a `{word|reading}` group, which a client draws
+  as the word with its pinyin over it and reads as the plain word elsewhere; a paper without `pinyin` holds no group.
+  `items.json` cases may set `pinyin` and gain the valid and refused cases.
 ## The Korean course; Korean particle, polite-form and number drills (contract 287)
 
 - **A bundled `ko-course`** (#209, Korean plan K16): the course list (`GET /api/courses`) can now hold a Korean course,

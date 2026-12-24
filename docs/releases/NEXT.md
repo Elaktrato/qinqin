@@ -256,7 +256,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   your interface language where the pack has it, otherwise in English.
   **N2 and N3 exams** come from two more packs: `ja-exam-n2`, 568 questions of the 14 types of the N2 paper (with
   spelling in kanji and word formation, 105 minutes), and `ja-exam-n3`, 584 questions of the 12 types of the N3 paper
-  (100 minutes), each about eight full exams, written and checked the same way. The report scores
+  (100 minutes), each about eight full exams, written and checked the same way. **N4 and N5** follow in `ja-exam-n4`
+  (456 questions, 80 minutes) and `ja-exam-n5` (344 questions, 60 minutes), also about eight full exams each. The report scores
   each level against its own pass mark, and N4 and N5 count language knowledge and reading as one section, as the JLPT
   does.
 - **A smoother start for new learners.** Setup asks where you're starting once; Home no longer asks again. The
@@ -277,7 +278,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
   HSK 3 (`zh-exam-hsk3`, 181 questions, about five full exams): matching replies, words for the gaps, short texts with
   three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 155 questions, reading only), which
-  adds a new kind of question: sentences to put into the gaps of a text. The report scores each section out of 100 with an estimated pass at 60%. Exams are
+  adds a new kind of question: sentences to put into the gaps of a text; and HSK 1 and 2 (`zh-exam-hsk1`, 75
+  questions; `zh-exam-hsk2`, 100), with the pinyin over every word as on the papers. The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
 - **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character

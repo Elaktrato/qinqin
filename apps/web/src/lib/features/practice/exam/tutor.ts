@@ -5,6 +5,7 @@
 
 import { questionsOf, type ExamRecord } from './exam';
 import { missedQuestions, scoreExam } from './report';
+import { plainText } from './stem';
 
 /** At most this many missed questions are sent (the server takes 60 lines). */
 export const MAX_TUTOR_MISSED = 50;
@@ -12,7 +13,7 @@ export const MAX_TUTOR_MISSED = 50;
 /** A fact is cut to this many characters (the server refuses one over 400). */
 export const MAX_TUTOR_FACT = 400;
 
-const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
+const oneLine = (s: string) => plainText(s).replace(/\s+/g, ' ').trim();
 const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 /** tutorFacts are the lines of the tutor's request for an exam. */
@@ -48,7 +49,7 @@ export function tutorFacts(
 				: typeof m.chosen === 'string'
 					? `wrote "${cut(oneLine(m.chosen), 60)}"`
 					: `chose "${cut(oneLine(m.q.choices[m.chosen] ?? ''), 60)}"`;
-		const right = m.q.accept !== undefined ? m.q.accept[0] : (m.q.choices[m.q.answer] ?? '');
+		const right = m.q.accept !== undefined ? m.q.accept[0] : plainText(m.q.choices[m.q.answer] ?? '');
 		const tests = m.q.tests?.word
 			? `; tests the word ${m.q.tests.word.form}${m.q.tests.word.reading ? ` (${m.q.tests.word.reading})` : ''}`
 			: m.q.tests?.grammar
