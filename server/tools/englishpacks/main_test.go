@@ -293,3 +293,43 @@ func TestWholeIPA(t *testing.T) {
 		}
 	}
 }
+
+func TestLooksAmerican(t *testing.T) {
+	for ipa, want := range map[string]bool{"/boʊθ/": true, "/foɹ/": true, "/ˈtɹɛʒəɹ/": true, "/ˈbɹiːdɚ/": true,
+		"/bəʊθ/": false, "/fɔː/": false, "/ˈvɛɹi/": false, "/ˈkʌl.ə(ɹ)/": false, "/ˈɹʌn/": false} {
+		if got := looksAmerican(ipa); got != want {
+			t.Errorf("looksAmerican(%q) = %v", ipa, got)
+		}
+	}
+}
+
+func TestFitGlossCutsLongSenses(t *testing.T) {
+	var st meaningStats
+	long := "The third season of the year. " + strings.Repeat("It comes after summer and before winter in the temperate zones ", 6)
+	if g, ok := fitGloss(long, &st); !ok || g != "The third season of the year." || st.cutLong != 1 {
+		t.Errorf("fitGloss = %q %v %+v", g, ok, st)
+	}
+}
+
+func TestLatinOnly(t *testing.T) {
+	for w, want := range map[string]bool{"kuća": true, "voda": true, "вода": false, "وۉدا": false, "ⱑⱍⰻⰴⰰ": false} {
+		if latinOnly(w) != want {
+			t.Errorf("latinOnly(%q)", w)
+		}
+	}
+}
+
+func TestFormsLead(t *testing.T) {
+	for _, c := range []struct {
+		l    lemma
+		want bool
+	}{
+		{lemma{word: "i", pos: "numeral", senses: []enSense{{gloss: "One."}}}, false},
+		{lemma{word: "cum", pos: "verb", senses: []enSense{{gloss: "x", tags: []string{"slang", "vulgar"}}}}, false},
+		{lemma{word: "come", pos: "verb", senses: []enSense{{gloss: "To move nearer."}, {gloss: "x", tags: []string{"slang"}}}}, true},
+	} {
+		if got := formsLead(&c.l); got != c.want {
+			t.Errorf("formsLead(%s) = %v", c.l.word, got)
+		}
+	}
+}

@@ -17,7 +17,7 @@ type glossLine = packkit.GlossLine
 type meaningStats struct {
 	words, senses, none, spellings int
 	fromDewikt, fromTables         int // German: the words whose meanings come from German Wiktionary, from the tables
-	long, cut                      int
+	long, cut, cutLong             int
 	dropped                        map[string]int // translation lines left out, by reason
 }
 
@@ -69,16 +69,26 @@ func fitGloss(g string, st *meaningStats) (string, bool) {
 		return "", false
 	}
 	if utf8.RuneCountInString(g) > maxGlossRunes {
-		st.long++
-		return "", false
+		// A long definition keeps its first sentences or clauses (autumn, computer, road): cut at the last ". " or
+		// "; " before the limit, else at a word with "…".
+		rs := string([]rune(g)[:maxGlossRunes-1])
+		if i := max(strings.LastIndex(rs, ". "), strings.LastIndex(rs, "; ")); i > 20 {
+			g = rs[:i+1]
+		} else if i := strings.LastIndex(rs, " "); i > maxGlossRunes/3 {
+			g = rs[:i] + "…"
+		} else {
+			st.long++
+			return "", false
+		}
+		st.cutLong++
 	}
 	return g, true
 }
 
 // translatedMeanings are a meaning pack's lines from the translation tables in lang (de or hr): one sense per table
 // (the English sense it translates, shortened, in brackets in front when the word has more than one), its words
-// joined by commas. German keeps the dewiktionary meanings of a word that has them and takes the tables only for the
-// others. An American spelling gets one line naming its British headword.
+// joined by commas. German takes German Wiktionary's meanings for a word with no German table line. An American
+// spelling gets one line naming its British headword.
 func translatedMeanings(lx *lexicon, lang string, st *meaningStats) []glossLine {
 	if st.dropped == nil {
 		st.dropped = map[string]int{}
@@ -227,7 +237,7 @@ func targetWord(t kTranslation, lang, pos string) (string, string) {
 		if t.Code != "hr" && t.Code != "sh" {
 			return "", "other language"
 		}
-		if hasAny(t.Tags, notCroatianTags) || hasCyrillic(w) {
+		if hasAny(t.Tags, notCroatianTags) || !latinOnly(w) {
 			return "", "not Croatian"
 		}
 		return stripToneMarks(w), ""
@@ -247,8 +257,10 @@ func germanArticle(tags []string) string {
 	return ""
 }
 
-func hasCyrillic(s string) bool {
-	return strings.ContainsFunc(s, func(r rune) bool { return unicode.Is(unicode.Cyrillic, r) })
+// latinOnly reports whether a line is in Latin script: Serbo-Croatian lines also come in Cyrillic, Arabic (Bosnian
+// arebica) and Glagolitic.
+func latinOnly(s string) bool {
+	return !strings.ContainsFunc(s, func(r rune) bool { return unicode.IsLetter(r) && !unicode.Is(unicode.Latin, r) })
 }
 
 // toneMarks are the combining marks Wiktionary's Serbo-Croatian lines put on vowels and syllabic r for tone and

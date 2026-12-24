@@ -314,7 +314,7 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 		if m.id == idMeaningDE {
 			fmt.Fprintf(&b, "- from German Wiktionary: %d words; from English Wiktionary's translation tables: %d words\n", m.st.fromDewikt, m.st.fromTables)
 		}
-		fmt.Fprintf(&b, "- senses left out: over 300 characters %d, past 32 %d\n", m.st.long, m.st.cut)
+		fmt.Fprintf(&b, "- senses over 300 characters cut at a sentence or clause: %d; senses left out: over 300 characters %d, past 32 %d\n", m.st.cutLong, m.st.long, m.st.cut)
 		if len(m.st.dropped) > 0 {
 			var parts []string
 			for _, k := range slices.Sorted(mapsKeys(m.st.dropped)) {

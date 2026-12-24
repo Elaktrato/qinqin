@@ -156,9 +156,10 @@ func spellingSense(s kSense) (sp spelling, ok bool) {
 	if b != u {
 		sp = spelling{target: strings.TrimSpace(m[2]), sense: strings.TrimSpace(m[3] + m[4]), british: b, shared: slices.Contains(words, "Non-Oxford")}
 	} else if len(s.AltOf) > 0 && slices.Contains(s.Tags, "alt-of") && (strings.HasPrefix(g, "Alternative spelling of ") || strings.HasPrefix(g, "Alternative form of ")) {
-		b, u := hasAny(s.Tags, []string{"UK", "British"}), hasAny(s.Tags, []string{"US"})
-		// A dialect, old or slang form (strang for strong, licenced) is no British spelling.
-		if b == u || dated(s.Tags) || hasAny(s.Tags, dialectTags) {
+		b, u := hasAny(s.Tags, []string{"UK", "British", "Commonwealth"}), hasAny(s.Tags, []string{"US"})
+		// A dialect, old or slang form (strang for strong, licenced) is no British spelling; a region of Britain
+		// beside a British tag is (whisky: Scotland, UK).
+		if b == u || dated(s.Tags) || hasAny(s.Tags, []string{"dialectal", "nonstandard", "slang"}) || !b && hasAny(s.Tags, dialectTags) {
 			return spelling{}, false
 		}
 		sp.alt = true
@@ -244,8 +245,7 @@ func pickIPA(sounds []kSound) (rp, us string) {
 			return 3
 		case hasAny(s.Tags, offStandard):
 			return 0
-		case british && len(s.Tags) == 0 && !strings.ContainsAny(s.IPA, "ɚɝ"), // ɚ, ɝ: an American line untagged
-			!british && len(s.Tags) == 0 && strings.ContainsAny(s.IPA, "ɚɝ"):
+		case british && len(s.Tags) == 0 && !looksAmerican(s.IPA), !british && len(s.Tags) == 0 && looksAmerican(s.IPA):
 			return 2
 		}
 		return 0 // a regional accent alone
@@ -288,6 +288,17 @@ func (lx *lexicon) addExtra(a altPage) {
 	l := &lemma{word: a.word, pos: a.pos, ipa: a.ipa, ipaUS: a.ipaUS, forms: a.forms, senses: a.extra}
 	lx.byKey[wpKey(a.word, a.pos)] = l
 	lx.lemmas = append(lx.lemmas, l)
+}
+
+// rhoticRe finds an r after a vowel that no vowel follows (four /foɹ/, treasure /ˈtɹɛʒəɹ/): Received Pronunciation
+// has none, so an untagged line with one is American.
+var rhoticRe = regexp.MustCompile(`[aeiouɑɒɔəɛɪʊʌæɜː]ɹ($|[^aeiouɑɒɔəɛɪʊʌæɜjw(])`)
+
+// looksAmerican reports whether an untagged transcription is General American: ɚ, ɝ, oʊ (both /boʊθ/) or a
+// rhotic r.
+func looksAmerican(ipa string) bool {
+	t := strings.NewReplacer(".", "", "ˈ", "", "ˌ", "", "/", "", "[", "", "]", "").Replace(ipa)
+	return strings.ContainsAny(t, "ɚɝ") || strings.Contains(t, "oʊ") || rhoticRe.MatchString(t)
 }
 
 // wholeIPA reports whether a transcription is a whole word in IPA: not a fragment (/ˈd͡ʒʊ-/, /ə-/) nor a dictionary
@@ -550,7 +561,8 @@ func (lx *lexicon) finish() {
 // britishSenses are a US headword's senses for its British spelling: the labels that only say where the US spelling
 // is used ("(Canada, US) The point in the interior of a circle...") are dropped from the text and the tags.
 func britishSenses(ss []enSense) []enSense {
-	spellingOnly := []string{"US", "Canada", "North America", "North American", "American", "alternative", "chiefly US"}
+	spellingOnly := []string{"US", "Canada", "North America", "North American", "American", "alternative", "chiefly US",
+		"American spelling", "Canadian spelling", "chiefly American spelling", "US spelling", "US and Canada"}
 	out := make([]enSense, 0, len(ss))
 	for _, s := range ss {
 		s.tags = slices.DeleteFunc(slices.Clone(s.tags), func(t string) bool { return slices.Contains(usTags, t) || t == "alternative" })

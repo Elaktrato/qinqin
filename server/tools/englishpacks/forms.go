@@ -94,7 +94,22 @@ func readFormPage(e kEntry, pos string) (formPage, bool) {
 
 // resolvePages adds each form page's lines to the lemma of the page's word and part of speech it names (better, the
 // adjective, to the adjective good).
+//
+// A head-line form that has a page of its own naming other headwords is left out: the page says what the form is
+// (is: third-person singular of be, not the plural of the numeral i; came: past of come, not of the slang cum).
 func (lx *lexicon) resolvePages() {
+	names := map[string][]string{}
+	for _, p := range lx.pages {
+		for _, f := range p.of {
+			names[wpKey(p.word, p.pos)] = append(names[wpKey(p.word, p.pos)], f.lemma)
+		}
+	}
+	for _, l := range lx.lemmas {
+		l.forms = slices.DeleteFunc(l.forms, func(r formRow) bool {
+			ls, ok := names[wpKey(r.form, l.pos)]
+			return ok && !slices.Contains(ls, l.word)
+		})
+	}
 	for _, p := range lx.pages {
 		for _, f := range p.of {
 			l := lx.byKey[wpKey(f.lemma, p.pos)]
@@ -133,12 +148,21 @@ type formsStats struct {
 	skippedExamples       []string
 }
 
+// formsLead reports whether a lemma's forms go into the index. A Roman numeral (i, plural is) or a word all of whose
+// senses are slang or vulgar (cum, past came) would send everyday forms to the wrong word.
+func formsLead(l *lemma) bool {
+	if l.pos == "numeral" && utf8.RuneCountInString(l.word) == 1 {
+		return false
+	}
+	return slices.ContainsFunc(l.senses, func(s enSense) bool { return !hasAny(s.tags, []string{"slang", "vulgar"}) })
+}
+
 // formsFile is en-forms' forms.tsv: every lemma's forms in entry order, each line once.
 func formsFile(lx *lexicon, st *formsStats) []byte {
 	var b strings.Builder
 	seen := map[string]bool{}
 	for _, l := range lx.lemmas {
-		if !formWordOK(l.word) {
+		if !formWordOK(l.word) || !formsLead(l) {
 			continue
 		}
 		n := 0
