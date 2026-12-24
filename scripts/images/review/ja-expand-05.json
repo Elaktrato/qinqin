@@ -1,0 +1,3616 @@
+{
+ "version": 1,
+ "rule": "images/expand",
+ "note": "Level words without a picture and the pictures that may show them (scripts/picture-expand.mjs): word, reading, level, English senses, the candidates (pack|concept, English name, what it shows, how found). a and b: two teacher agents pick one or none, c: the adjudicator where they differ (scripts/images/review/reviewers.json); decision: what was applied.",
+ "language": "ja",
+ "batch": 5,
+ "items": [
+  {
+   "i": 1,
+   "id": "ja|j:1585460",
+   "language": "ja",
+   "target": "j:1585460",
+   "word": "偖",
+   "reading": "さて",
+   "level": "≈ N3",
+   "senses": [
+    "1) well; now; then",
+    "2) well; now; then"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|now",
+     "name": "now",
+     "shows": "Descriptive Time",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F44F",
+     "name": "clapping hands",
+     "shows": "people-body: hands",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|2764-FE0F-200D-1FA79",
+     "name": "mending heart",
+     "shows": "smileys-emotion: heart",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 2,
+   "id": "ja|j:1586780",
+   "language": "ja",
+   "target": "j:1586780",
+   "word": "凡ゆる",
+   "reading": "あらゆる",
+   "level": "≈ N3",
+   "senses": [
+    "1) all; every",
+    "2) all; every"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|every",
+     "name": "every",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 3,
+   "id": "ja|j:1586840",
+   "language": "ja",
+   "target": "j:1586840",
+   "word": "或る",
+   "reading": "ある",
+   "level": "≈ N3",
+   "senses": [
+    "1) a certain ...; some ...",
+    "2) a certain...; some..."
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|some",
+     "name": "some",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 4,
+   "id": "ja|j:1587300",
+   "language": "ja",
+   "target": "j:1587300",
+   "word": "痛み",
+   "reading": "いたみ",
+   "level": "≈ N3",
+   "senses": [
+    "1) pain; ache; soreness; grief",
+    "2) damage; injury; wear; bruise",
+    "3) pain; ache; sore; grief"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|break_2",
+     "name": "break",
+     "shows": "Descriptive State",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F494",
+     "name": "broken heart",
+     "shows": "smileys-emotion: heart",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F514",
+     "name": "bell",
+     "shows": "objects: sound",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F58C",
+     "name": "paintbrush",
+     "shows": "objects: writing",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F915",
+     "name": "face with head-bandage",
+     "shows": "smileys-emotion: face-unwell",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F972",
+     "name": "smiling face with tear",
+     "shows": "smileys-emotion: face-affection",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "pick",
+    "c": 5,
+    "by": "both"
+   }
+  },
+  {
+   "i": 5,
+   "id": "ja|j:1588840",
+   "language": "ja",
+   "target": "j:1588840",
+   "word": "覆う",
+   "reading": "おおう",
+   "level": "≈ N3",
+   "senses": [
+    "1) to cover; to hide; to conceal; to wrap",
+    "2) to cover; to hide; to conceal; to wrap"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|wrap_to",
+     "name": "wrap",
+     "shows": "Celebration Event",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 6,
+   "id": "ja|j:1589320",
+   "language": "ja",
+   "target": "j:1589320",
+   "word": "思い",
+   "reading": "おもい",
+   "level": "≈ N3",
+   "senses": [
+    "1) thought",
+    "2) imagination; mind; heart",
+    "3) desire; wish; hope; expectation",
+    "4) love; affection",
+    "5) feelings; emotion; sentiment; experience"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|heart",
+     "name": "heart",
+     "shows": "Healthcare Body parts",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F3E0",
+     "name": "house",
+     "shows": "travel-places: place-building",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3E1",
+     "name": "house with garden",
+     "shows": "travel-places: place-building",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F468-200D-2764-FE0F-200D-1F468",
+     "name": "couple with heart: man, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F468-200D-2764-FE0F-200D-1F48B-200D-1F468",
+     "name": "kiss: man, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F469-200D-2764-FE0F-200D-1F468",
+     "name": "couple with heart: woman, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 7,
+   "id": "ja|j:1589820",
+   "language": "ja",
+   "target": "j:1589820",
+   "word": "香り",
+   "reading": "かおり",
+   "level": "≈ N3",
+   "senses": [
+    "1) aroma; fragrance; scent; smell",
+    "2) aroma; fragrance; scent; smell"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F9C4",
+     "name": "garlic",
+     "shows": "food-drink: food-vegetable",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F43D",
+     "name": "pig nose",
+     "shows": "animals-nature: animal-mammal",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F443",
+     "name": "nose",
+     "shows": "people-body: body-parts",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 8,
+   "id": "ja|j:1590550",
+   "language": "ja",
+   "target": "j:1590550",
+   "word": "悲しみ",
+   "reading": "かなしみ",
+   "level": "≈ N3",
+   "senses": [
+    "1) sadness; sorrow; grief",
+    "2) affection; love"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F97A",
+     "name": "pleading face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F339",
+     "name": "rose",
+     "shows": "animals-nature: plant-flower",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3E9",
+     "name": "love hotel",
+     "shows": "travel-places: place-building",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F468-200D-2764-FE0F-200D-1F468",
+     "name": "couple with heart: man, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F468-200D-2764-FE0F-200D-1F48B-200D-1F468",
+     "name": "kiss: man, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F469-200D-2764-FE0F-200D-1F468",
+     "name": "couple with heart: woman, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 9,
+   "id": "ja|j:1590560",
+   "language": "ja",
+   "target": "j:1590560",
+   "word": "可也",
+   "reading": "かなり",
+   "level": "≈ N3",
+   "senses": [
+    "1) considerably; fairly; quite; rather",
+    "2) considerably; fairly; quite"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|pretty",
+     "name": "pretty",
+     "shows": "People Descriptive",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F97A",
+     "name": "pleading face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F98B",
+     "name": "butterfly",
+     "shows": "animals-nature: animal-bug",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F99A",
+     "name": "peacock",
+     "shows": "animals-nature: animal-bird",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 10,
+   "id": "ja|j:1592930",
+   "language": "ja",
+   "target": "j:1592930",
+   "word": "幸運",
+   "reading": "こううん",
+   "level": "≈ N3",
+   "senses": [
+    "1) good luck; fortune",
+    "2) good luck; fortune"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F9E7",
+     "name": "red envelope",
+     "shows": "activities: event",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F52E",
+     "name": "crystal ball",
+     "shows": "activities: game",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F52F",
+     "name": "dotted six-pointed star",
+     "shows": "symbols: religion",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F91E",
+     "name": "crossed fingers",
+     "shows": "people-body: hand-fingers-partial",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F960",
+     "name": "fortune cookie",
+     "shows": "food-drink: food-asian",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1FAAC",
+     "name": "hamsa",
+     "shows": "objects: other-object",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 11,
+   "id": "ja|j:1593290",
+   "language": "ja",
+   "target": "j:1593290",
+   "word": "小包",
+   "reading": "こづつみ",
+   "level": "≈ N3",
+   "senses": [
+    "1) parcel; package",
+    "2) parcel; package"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F4E6",
+     "name": "package",
+     "shows": "objects: mail",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    }
+   ],
+   "decision": {
+    "v": "pick",
+    "c": 1,
+    "by": "both"
+   }
+  },
+  {
+   "i": 12,
+   "id": "ja|j:1594060",
+   "language": "ja",
+   "target": "j:1594060",
+   "word": "幸せ",
+   "reading": "しあわせ",
+   "level": "≈ N3",
+   "senses": [
+    "1) happiness; good fortune; luck; blessing",
+    "2) happiness; good fortune; luck; blessing"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F938",
+     "name": "person cartwheeling",
+     "shows": "people-body: person-sport",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F938-200D-2640-FE0F",
+     "name": "woman cartwheeling",
+     "shows": "people-body: person-sport",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F938-200D-2642-FE0F",
+     "name": "man cartwheeling",
+     "shows": "people-body: person-sport",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F340",
+     "name": "four leaf clover",
+     "shows": "animals-nature: plant-other",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F91E",
+     "name": "crossed fingers",
+     "shows": "people-body: hand-fingers-partial",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F9E7",
+     "name": "red envelope",
+     "shows": "activities: event",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 13,
+   "id": "ja|j:1594480",
+   "language": "ja",
+   "target": "j:1594480",
+   "word": "支払い",
+   "reading": "しはらい",
+   "level": "≈ N3",
+   "senses": [
+    "1) payment",
+    "2) payment"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F4B3",
+     "name": "credit card",
+     "shows": "objects: money",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F4B8",
+     "name": "money with wings",
+     "shows": "objects: money",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 14,
+   "id": "ja|j:1595090",
+   "language": "ja",
+   "target": "j:1595090",
+   "word": "銀",
+   "reading": "ぎん",
+   "level": "≈ N3",
+   "senses": [
+    "1) silver (Ag)",
+    "2) silver (color)",
+    "3) silver (medal, prize, etc.)",
+    "4) silver coin",
+    "5) silver general"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F948",
+     "name": "2nd place medal",
+     "shows": "activities: award-medal",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F517",
+     "name": "link",
+     "shows": "objects: tool",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F527",
+     "name": "wrench",
+     "shows": "objects: tool",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1FA76",
+     "name": "grey heart",
+     "shows": "smileys-emotion: heart",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1FA8E",
+     "name": "treasure chest",
+     "shows": "objects: money",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1FA99",
+     "name": "coin",
+     "shows": "objects: money",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 15,
+   "id": "ja|j:1595480",
+   "language": "ja",
+   "target": "j:1595480",
+   "word": "徐々に",
+   "reading": "じょじょに",
+   "level": "≈ N3",
+   "senses": [
+    "1) gradually; steadily; slowly; little by little",
+    "2) slowly; little by little; gradually; steadily"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|step_by_step",
+     "name": "step by step",
+     "shows": "Communication Aid",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 16,
+   "id": "ja|j:1595730",
+   "language": "ja",
+   "target": "j:1595730",
+   "word": "全て",
+   "reading": "すべて",
+   "level": "≈ N3",
+   "senses": [
+    "1) everything; all; the whole",
+    "2) entirely; completely; wholly; all",
+    "3) all; the whole; entirely; in general"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|whole",
+     "name": "whole",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 17,
+   "id": "ja|j:1596690",
+   "language": "ja",
+   "target": "j:1596690",
+   "word": "其れ其れ",
+   "reading": "それぞれ",
+   "level": "≈ N3",
+   "senses": [
+    "1) each; respectively",
+    "2) each; every; either; respectively"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|either",
+     "name": "either",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "mulberry|every",
+     "name": "every",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 18,
+   "id": "ja|j:1596750",
+   "language": "ja",
+   "target": "j:1596750",
+   "word": "退屈",
+   "reading": "たいくつ",
+   "level": "≈ N3",
+   "senses": [
+    "1) tedious; boring; dull; uninteresting",
+    "2) to feel bored; to get bored (with); to get tired (of)",
+    "3) tedium; boredom"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F971",
+     "name": "yawning face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    }
+   ],
+   "decision": {
+    "v": "pick",
+    "c": 1,
+    "by": "both"
+   }
+  },
+  {
+   "i": 19,
+   "id": "ja|j:1600650",
+   "language": "ja",
+   "target": "j:1600650",
+   "word": "計る",
+   "reading": "はかる",
+   "level": "≈ N3",
+   "senses": [
+    "1) to measure; to weigh; to survey; to time (sound, gauge, estimate)",
+    "2) to conjecture; to infer; to surmise",
+    "3) to measure; to weigh; to survey"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|weigh_to",
+     "name": "weigh",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "adjudicator"
+   }
+  },
+  {
+   "i": 20,
+   "id": "ja|j:1600720",
+   "language": "ja",
+   "target": "j:1600720",
+   "word": "激しい",
+   "reading": "はげしい",
+   "level": "≈ N3",
+   "senses": [
+    "1) violent; furious; tempestuous",
+    "2) extreme; intense; fierce; strong",
+    "3) fervent; vehement",
+    "4) incessant; relentless",
+    "5) precipitous; steep"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|strong",
+     "name": "strong",
+     "shows": "People Descriptive",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F402",
+     "name": "ox",
+     "shows": "animals-nature: animal-mammal",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F405",
+     "name": "tiger",
+     "shows": "animals-nature: animal-mammal",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F406",
+     "name": "leopard",
+     "shows": "animals-nature: animal-mammal",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F417",
+     "name": "boar",
+     "shows": "animals-nature: animal-mammal",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F42F",
+     "name": "tiger face",
+     "shows": "animals-nature: animal-mammal",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 21,
+   "id": "ja|j:1601900",
+   "language": "ja",
+   "target": "j:1601900",
+   "word": "引っ張る",
+   "reading": "ひっぱる",
+   "level": "≈ N3",
+   "senses": [
+    "1) to pull; to draw; to pull tight",
+    "2) to string (lines); to run (cable); to stretch",
+    "3) to pull towards oneself (e.g. someone's sleeve)",
+    "4) to drag; to haul; to tow",
+    "5) to lead (e.g. one's followers)"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|run_to",
+     "name": "run",
+     "shows": "Sport",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 22,
+   "id": "ja|j:1602360",
+   "language": "ja",
+   "target": "j:1602360",
+   "word": "広がる",
+   "reading": "ひろがる",
+   "level": "≈ N3",
+   "senses": [
+    "1) to spread (out); to extend; to stretch; to reach to",
+    "2) to spread (out); to extend; to stretch; to reach to"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|spread_to",
+     "name": "spread",
+     "shows": "Food Kitchen actions",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 90
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 23,
+   "id": "ja|j:1604750",
+   "language": "ja",
+   "target": "j:1604750",
+   "word": "向かい",
+   "reading": "むかい",
+   "level": "≈ N3",
+   "senses": [
+    "1) facing; opposite; across the street; other side",
+    "2) facing; opposite; across the street; other side"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|opposite",
+     "name": "opposite",
+     "shows": "Descriptive Position",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F3C3-200D-2640-FE0F-200D-27A1-FE0F",
+     "name": "woman running: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3C3-200D-2642-FE0F-200D-27A1-FE0F",
+     "name": "man running: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3C3-200D-27A1-FE0F",
+     "name": "person running: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F468-200D-1F9AF-200D-27A1-FE0F",
+     "name": "man with white cane: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F468-200D-1F9BC-200D-27A1-FE0F",
+     "name": "man in motorized wheelchair: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "adjudicator"
+   }
+  },
+  {
+   "i": 24,
+   "id": "ja|j:1604850",
+   "language": "ja",
+   "target": "j:1604850",
+   "word": "虫歯",
+   "reading": "むしば",
+   "level": "≈ N3",
+   "senses": [
+    "1) tooth decay; decayed tooth; dental cavity; dental caries",
+    "2) cavity; tooth decay; decayed tooth; caries"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F36C",
+     "name": "candy",
+     "shows": "food-drink: food-sweet",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1FAA5",
+     "name": "toothbrush",
+     "shows": "objects: household",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 25,
+   "id": "ja|j:1605680",
+   "language": "ja",
+   "target": "j:1605680",
+   "word": "郵便",
+   "reading": "ゆうびん",
+   "level": "≈ N3",
+   "senses": [
+    "1) mail service; postal service; mail; post",
+    "2) mail; postal matter; postal items",
+    "3) mail; postal service"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F3E4",
+     "name": "post office",
+     "shows": "travel-places: place-building",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F4E7",
+     "name": "e-mail",
+     "shows": "objects: mail",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F4EE",
+     "name": "postbox",
+     "shows": "objects: mail",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F4EF",
+     "name": "postal horn",
+     "shows": "objects: sound",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|2709",
+     "name": "envelope",
+     "shows": "objects: mail",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F48C",
+     "name": "love letter",
+     "shows": "smileys-emotion: heart",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "pick",
+    "c": 3,
+    "by": "both"
+   }
+  },
+  {
+   "i": 26,
+   "id": "ja|j:1607040",
+   "language": "ja",
+   "target": "j:1607040",
+   "word": "我ら",
+   "reading": "われら",
+   "level": "≈ N3",
+   "senses": [
+    "1) we; us",
+    "2) I; me",
+    "3) you"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|I",
+     "name": "I",
+     "shows": "Alphabet",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F64B",
+     "name": "person raising hand",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F64B-200D-2640-FE0F",
+     "name": "woman raising hand",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F64B-200D-2642-FE0F",
+     "name": "man raising hand",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F919",
+     "name": "call me hand",
+     "shows": "people-body: hand-fingers-partial",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1FAF4",
+     "name": "palm up hand",
+     "shows": "people-body: hand-fingers-open",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 27,
+   "id": "ja|j:1607310",
+   "language": "ja",
+   "target": "j:1607310",
+   "word": "羽",
+   "reading": "わ",
+   "level": "≈ N3",
+   "senses": [
+    "1) counter for birds or rabbits"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1FAB6",
+     "name": "feather",
+     "shows": "animals-nature: animal-bird",
+     "set": "OpenMoji emoji",
+     "basis": "name",
+     "score": 100
+    },
+    {
+     "key": "openmoji|1FABD",
+     "name": "wing",
+     "shows": "animals-nature: animal-bird",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 28,
+   "id": "ja|j:1609010",
+   "language": "ja",
+   "target": "j:1609010",
+   "word": "空き",
+   "reading": "あき",
+   "level": "≈ N3",
+   "senses": [
+    "1) space; room; gap; emptiness",
+    "2) vacancy; opening; empty seat",
+    "3) free time; time to spare",
+    "4) disuse; unused thing",
+    "5) room; time to spare; emptiness"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|room",
+     "name": "room",
+     "shows": "Building Public",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F30C",
+     "name": "milky way",
+     "shows": "travel-places: sky-weather",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F311",
+     "name": "new moon",
+     "shows": "travel-places: sky-weather",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F312",
+     "name": "waxing crescent moon",
+     "shows": "travel-places: sky-weather",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F313",
+     "name": "first quarter moon",
+     "shows": "travel-places: sky-weather",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F314",
+     "name": "waxing gibbous moon",
+     "shows": "travel-places: sky-weather",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 29,
+   "id": "ja|j:1609050",
+   "language": "ja",
+   "target": "j:1609050",
+   "word": "集まり",
+   "reading": "あつまり",
+   "level": "≈ N3",
+   "senses": [
+    "1) gathering; meeting; assembly; collection",
+    "2) gathering; meeting; assembly; collection"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|assembly",
+     "name": "assembly",
+     "shows": "Work and School Timetable",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F468-200D-1F3ED",
+     "name": "man factory worker",
+     "shows": "people-body: person-role",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F469-200D-1F3ED",
+     "name": "woman factory worker",
+     "shows": "people-body: person-role",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F91D",
+     "name": "handshake",
+     "shows": "people-body: hands",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F9D1-200D-1F3ED",
+     "name": "factory worker",
+     "shows": "people-body: person-role",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|E380",
+     "name": "no handshaking",
+     "shows": "extras-openmoji: symbols",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 30,
+   "id": "ja|j:1610960",
+   "language": "ja",
+   "target": "j:1610960",
+   "word": "眺め",
+   "reading": "ながめ",
+   "level": "≈ N3",
+   "senses": [
+    "1) scene; view; prospect; outlook",
+    "2) scene; view; prospect; outlook"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1FA9F",
+     "name": "window",
+     "shows": "objects: household",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|23ED",
+     "name": "next track button",
+     "shows": "symbols: av-symbol",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|23EE",
+     "name": "last track button",
+     "shows": "symbols: av-symbol",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 31,
+   "id": "ja|j:1612850",
+   "language": "ja",
+   "target": "j:1612850",
+   "word": "熟す",
+   "reading": "こなす",
+   "level": "≈ N3",
+   "senses": [
+    "1) to digest",
+    "2) to break down; to break to pieces; to crush",
+    "3) to be able to use; to be good at; to have a good command of",
+    "4) to finish; to complete; to manage; to perform",
+    "5) to sell"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|crush_to",
+     "name": "crush",
+     "shows": "Food Kitchen actions",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 32,
+   "id": "ja|j:1620400",
+   "language": "ja",
+   "target": "j:1620400",
+   "word": "中",
+   "reading": "ちゅう",
+   "level": "≈ N3",
+   "senses": [
+    "1) medium (size); average (grade, level, etc.); middle",
+    "2) in; within; out of (e.g. ten people); among",
+    "3) during; while; in (the course of); within (a period)",
+    "4) currently (doing); in the process of; in the middle of; under (e.g. construction, investigation)",
+    "5) middle way; moderation"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F004",
+     "name": "mahjong red dragon",
+     "shows": "activities: game",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "mulberry|middle",
+     "name": "middle",
+     "shows": "Descriptive Position",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F509",
+     "name": "speaker medium volume",
+     "shows": "objects: sound",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F595",
+     "name": "middle finger",
+     "shows": "people-body: hand-single-finger",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|25FB",
+     "name": "white medium square",
+     "shows": "symbols: geometric",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "adjudicator"
+   }
+  },
+  {
+   "i": 33,
+   "id": "ja|j:1620810",
+   "language": "ja",
+   "target": "j:1620810",
+   "word": "小型",
+   "reading": "こがた",
+   "level": "≈ N3",
+   "senses": [
+    "1) small-sized; small-scale; miniature",
+    "2) small; little; tiny"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|little",
+     "name": "little",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F324",
+     "name": "sun behind small cloud",
+     "shows": "travel-places: sky-weather",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F401",
+     "name": "mouse",
+     "shows": "animals-nature: animal-mammal",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F424",
+     "name": "baby chick",
+     "shows": "animals-nature: animal-bird",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F42D",
+     "name": "mouse face",
+     "shows": "animals-nature: animal-mammal",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F538",
+     "name": "small orange diamond",
+     "shows": "symbols: geometric",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "adjudicator"
+   }
+  },
+  {
+   "i": 34,
+   "id": "ja|j:1627790",
+   "language": "ja",
+   "target": "j:1627790",
+   "word": "息苦しい",
+   "reading": "いきぐるしい",
+   "level": "≈ N3",
+   "senses": [
+    "1) choking; suffocating; stifling",
+    "2) oppressive; heavy"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|heavy",
+     "name": "heavy",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F4B2",
+     "name": "heavy dollar sign",
+     "shows": "symbols: currency",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F7F0",
+     "name": "heavy equals sign",
+     "shows": "symbols: math",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F918",
+     "name": "sign of the horns",
+     "shows": "people-body: hand-fingers-partial",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1FAA8",
+     "name": "rock",
+     "shows": "travel-places: place-building",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|2714",
+     "name": "check mark",
+     "shows": "symbols: other-symbol",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 35,
+   "id": "ja|j:1629200",
+   "language": "ja",
+   "target": "j:1629200",
+   "word": "王",
+   "reading": "おう",
+   "level": "≈ N3",
+   "senses": [
+    "1) king; ruler; sovereign; monarch",
+    "2) tycoon; magnate; champion; master",
+    "3) king (of the senior player)",
+    "4) king; ruler; sovereign; monarch"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1FAC5",
+     "name": "person with crown",
+     "shows": "people-body: person-role",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F3C6",
+     "name": "trophy",
+     "shows": "activities: award-medal",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F451",
+     "name": "crown",
+     "shows": "objects: clothing",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F4CF",
+     "name": "straight ruler",
+     "shows": "objects: office",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F4D0",
+     "name": "triangular ruler",
+     "shows": "objects: office",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F934",
+     "name": "prince",
+     "shows": "people-body: person-role",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "pick",
+    "c": 1,
+    "by": "both"
+   }
+  },
+  {
+   "i": 36,
+   "id": "ja|j:1631830",
+   "language": "ja",
+   "target": "j:1631830",
+   "word": "癖に",
+   "reading": "くせに",
+   "level": "≈ N3",
+   "senses": [
+    "1) and yet; though; when; in spite of"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|when",
+     "name": "when",
+     "shows": "Question",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 37,
+   "id": "ja|j:1632320",
+   "language": "ja",
+   "target": "j:1632320",
+   "word": "にっこり",
+   "reading": "ニッコリ",
+   "level": "≈ N3",
+   "senses": [
+    "1) sweetly (smiling); broadly (grinning)",
+    "2) smile sweetly; smile; grin"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F600",
+     "name": "grinning face",
+     "shows": "smileys-emotion: face-smiling",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F601",
+     "name": "beaming face with smiling eyes",
+     "shows": "smileys-emotion: face-smiling",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F603",
+     "name": "grinning face with big eyes",
+     "shows": "smileys-emotion: face-smiling",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F604",
+     "name": "grinning face with smiling eyes",
+     "shows": "smileys-emotion: face-smiling",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F605",
+     "name": "grinning face with sweat",
+     "shows": "smileys-emotion: face-smiling",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F606",
+     "name": "grinning squinting face",
+     "shows": "smileys-emotion: face-smiling",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "pick",
+    "c": 1,
+    "by": "adjudicator"
+   }
+  },
+  {
+   "i": 38,
+   "id": "ja|j:1956960",
+   "language": "ja",
+   "target": "j:1956960",
+   "word": "無",
+   "reading": "む",
+   "level": "≈ N3",
+   "senses": [
+    "1) nothing; naught; nought; nil",
+    "2) un-; non-",
+    "3) nothing; naught; nil; zero"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|Zero",
+     "name": "Zero",
+     "shows": "Number",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|0030-FE0F-20E3",
+     "name": "keycap: 0",
+     "shows": "symbols: keycap",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F4E5",
+     "name": "inbox tray",
+     "shows": "objects: mail",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1FAD9",
+     "name": "jar",
+     "shows": "food-drink: dishware",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 39,
+   "id": "ja|j:1982860",
+   "language": "ja",
+   "target": "j:1982860",
+   "word": "代",
+   "reading": "だい",
+   "level": "≈ N3",
+   "senses": [
+    "1) charge; cost; price",
+    "2) generation; age; (school) year; cohort",
+    "3) era",
+    "4) a representative of; on behalf of; for (someone)",
+    "5) switchboard number"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|charge",
+     "name": "charge",
+     "shows": "Electrical General",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 90
+    },
+    {
+     "key": "openmoji|1F4B0",
+     "name": "money bag",
+     "shows": "objects: money",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F4B2",
+     "name": "heavy dollar sign",
+     "shows": "symbols: currency",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F4B3",
+     "name": "credit card",
+     "shows": "objects: money",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F51E",
+     "name": "no one under eighteen",
+     "shows": "symbols: warning",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F5D3",
+     "name": "spiral calendar",
+     "shows": "objects: office",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 40,
+   "id": "ja|j:2014380",
+   "language": "ja",
+   "target": "j:2014380",
+   "word": "密",
+   "reading": "みつ",
+   "level": "≈ N3",
+   "senses": [
+    "1) dense; thick; crowded",
+    "2) close (relationship); intimate",
+    "3) minute; fine; careful",
+    "4) secret",
+    "5) esoteric Buddhism; secret Buddhist teachings"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|thick",
+     "name": "thick",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F613",
+     "name": "downcast face with sweat",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F625",
+     "name": "sad but relieved face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 41,
+   "id": "ja|j:2015370",
+   "language": "ja",
+   "target": "j:2015370",
+   "word": "儂",
+   "reading": "わし",
+   "level": "≈ N3",
+   "senses": [
+    "1) I; me"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|I",
+     "name": "I",
+     "shows": "Alphabet",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 90
+    },
+    {
+     "key": "openmoji|1F64B",
+     "name": "person raising hand",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F64B-200D-2640-FE0F",
+     "name": "woman raising hand",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F64B-200D-2642-FE0F",
+     "name": "man raising hand",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F919",
+     "name": "call me hand",
+     "shows": "people-body: hand-fingers-partial",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1FAF4",
+     "name": "palm up hand",
+     "shows": "people-body: hand-fingers-open",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 42,
+   "id": "ja|j:2076920",
+   "language": "ja",
+   "target": "j:2076920",
+   "word": "手前",
+   "reading": "てめえ",
+   "level": "≈ N3",
+   "senses": [
+    "1) you",
+    "2) I; me; oneself; myself"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|I",
+     "name": "I",
+     "shows": "Alphabet",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F44B",
+     "name": "waving hand",
+     "shows": "people-body: hand-fingers-open",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F468-200D-2764-FE0F-200D-1F468",
+     "name": "couple with heart: man, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F469-200D-2764-FE0F-200D-1F468",
+     "name": "couple with heart: woman, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F469-200D-2764-FE0F-200D-1F469",
+     "name": "couple with heart: woman, woman",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F491",
+     "name": "couple with heart",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 43,
+   "id": "ja|j:2084570",
+   "language": "ja",
+   "target": "j:2084570",
+   "word": "おっと",
+   "reading": "otto",
+   "level": "≈ N3",
+   "senses": [
+    "1) uh-oh; oops; sorry"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F92D",
+     "name": "face with hand over mouth",
+     "shows": "smileys-emotion: face-hand",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F615",
+     "name": "confused face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F647",
+     "name": "person bowing",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F647-200D-2640-FE0F",
+     "name": "woman bowing",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F647-200D-2642-FE0F",
+     "name": "man bowing",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F64A",
+     "name": "speak-no-evil monkey",
+     "shows": "smileys-emotion: monkey-face",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "adjudicator"
+   }
+  },
+  {
+   "i": 44,
+   "id": "ja|j:2096480",
+   "language": "ja",
+   "target": "j:2096480",
+   "word": "辛い",
+   "reading": "づらい",
+   "level": "≈ N3",
+   "senses": [
+    "1) difficult to ... (physically or emotionally); hard to ..."
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F336",
+     "name": "hot pepper",
+     "shows": "food-drink: food-vegetable",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 45,
+   "id": "ja|j:2119740",
+   "language": "ja",
+   "target": "j:2119740",
+   "word": "何だって",
+   "reading": "なんだって",
+   "level": "≈ N3",
+   "senses": [
+    "1) what?!; what did you say?!",
+    "2) why?; what for?; for what reason?",
+    "3) anyone; anything"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|what",
+     "name": "what",
+     "shows": "Question",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 90
+    },
+    {
+     "key": "mulberry|why",
+     "name": "why",
+     "shows": "Question",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F626",
+     "name": "frowning face with open mouth",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F627",
+     "name": "anguished face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F633",
+     "name": "flushed face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F90C",
+     "name": "pinched fingers",
+     "shows": "people-body: hand-fingers-partial",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 46,
+   "id": "ja|j:2139720",
+   "language": "ja",
+   "target": "j:2139720",
+   "word": "ん",
+   "reading": "n",
+   "level": "≈ N3",
+   "senses": [
+    "1) yes; yeah; uh huh",
+    "2) huh?; what?",
+    "3) 's; of; belonging to",
+    "4) at (place, time); in; on; during"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|what",
+     "name": "what",
+     "shows": "Question",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F44D",
+     "name": "thumbs up",
+     "shows": "people-body: hand-fingers-closed",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F626",
+     "name": "frowning face with open mouth",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F627",
+     "name": "anguished face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F633",
+     "name": "flushed face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F642-200D-2195-FE0F",
+     "name": "head shaking vertically",
+     "shows": "smileys-emotion: face-neutral-skeptical",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 47,
+   "id": "ja|j:2179800",
+   "language": "ja",
+   "target": "j:2179800",
+   "word": "すっごい",
+   "reading": "すんごい",
+   "level": "≈ N3",
+   "senses": [
+    "1) terrible; dreadful",
+    "2) amazing (e.g. of strength); great (e.g. of skills); wonderful; terrific",
+    "3) to a great extent; vast (in numbers)"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|great",
+     "name": "great",
+     "shows": "Descriptive State",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F44F",
+     "name": "clapping hands",
+     "shows": "people-body: hands",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 48,
+   "id": "ja|j:2187380",
+   "language": "ja",
+   "target": "j:2187380",
+   "word": "イヤ",
+   "reading": "イア",
+   "level": "≈ N3",
+   "senses": [
+    "1) ear"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F442",
+     "name": "ear",
+     "shows": "people-body: body-parts",
+     "set": "OpenMoji emoji",
+     "basis": "gloss",
+     "score": 90
+    },
+    {
+     "key": "mulberry|ear",
+     "name": "ear",
+     "shows": "Healthcare Body parts",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 90
+    },
+    {
+     "key": "openmoji|1F33D",
+     "name": "ear of corn",
+     "shows": "food-drink: food-vegetable",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F33E",
+     "name": "sheaf of rice",
+     "shows": "animals-nature: plant-other",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F46F",
+     "name": "people with bunny ears",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F46F-200D-2640-FE0F",
+     "name": "women with bunny ears",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "pick",
+    "c": 1,
+    "by": "both"
+   }
+  },
+  {
+   "i": 49,
+   "id": "ja|j:2220340",
+   "language": "ja",
+   "target": "j:2220340",
+   "word": "あはは",
+   "reading": "アハハ",
+   "level": "≈ N3",
+   "senses": [
+    "1) a-ha-ha (laughing loudly)"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F602",
+     "name": "face with tears of joy",
+     "shows": "smileys-emotion: face-smiling",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F606",
+     "name": "grinning squinting face",
+     "shows": "smileys-emotion: face-smiling",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F923",
+     "name": "rolling on the floor laughing",
+     "shows": "smileys-emotion: face-smiling",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    }
+   ],
+   "decision": {
+    "v": "pick",
+    "c": 2,
+    "by": "both"
+   }
+  },
+  {
+   "i": 50,
+   "id": "ja|j:2231160",
+   "language": "ja",
+   "target": "j:2231160",
+   "word": "お互いに",
+   "reading": "おたがいに",
+   "level": "≈ N3",
+   "senses": [
+    "1) mutually; with each other; reciprocally; together"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|both",
+     "name": "both",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F468-200D-2764-FE0F-200D-1F468",
+     "name": "couple with heart: man, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F468-200D-2764-FE0F-200D-1F48B-200D-1F468",
+     "name": "kiss: man, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F469-200D-2764-FE0F-200D-1F468",
+     "name": "couple with heart: woman, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F469-200D-2764-FE0F-200D-1F469",
+     "name": "couple with heart: woman, woman",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F469-200D-2764-FE0F-200D-1F48B-200D-1F468",
+     "name": "kiss: woman, man",
+     "shows": "people-body: family",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 51,
+   "id": "ja|j:2772780",
+   "language": "ja",
+   "target": "j:2772780",
+   "word": "やっぱ",
+   "reading": "yappa",
+   "level": "≈ N3",
+   "senses": [
+    "1) too; also; likewise; either",
+    "2) still; as before",
+    "3) even so; either way; nonetheless; in any event",
+    "4) as expected"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|either",
+     "name": "either",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 52,
+   "id": "ja|j:2827068",
+   "language": "ja",
+   "target": "j:2827068",
+   "word": "信じられない",
+   "reading": "しんじられない",
+   "level": "≈ N3",
+   "senses": [
+    "1) incredible; unbelievable; implausible"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F62E",
+     "name": "face with open mouth",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F926",
+     "name": "person facepalming",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F926-200D-2640-FE0F",
+     "name": "woman facepalming",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|1F926-200D-2642-FE0F",
+     "name": "man facepalming",
+     "shows": "people-body: person-gesture",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 53,
+   "id": "ja|j:2830705",
+   "language": "ja",
+   "target": "j:2830705",
+   "word": "身体",
+   "reading": "しんたい",
+   "level": "≈ N3",
+   "senses": [
+    "1) body; physical system; (the) person",
+    "2) the body"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|1F9D1",
+     "name": "person",
+     "shows": "people-body: person",
+     "set": "OpenMoji emoji",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F3C3",
+     "name": "person running",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3C3-200D-27A1-FE0F",
+     "name": "person running: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3C4",
+     "name": "person surfing",
+     "shows": "people-body: person-sport",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3C4-200D-2640-FE0F",
+     "name": "woman surfing",
+     "shows": "people-body: person-sport",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3CA",
+     "name": "person swimming",
+     "shows": "people-body: person-sport",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 54,
+   "id": "ja|j:2832632",
+   "language": "ja",
+   "target": "j:2832632",
+   "word": "美味しそう",
+   "reading": "おいしそう",
+   "level": "≈ N3",
+   "senses": [
+    "1) delicious-looking; tasty-looking",
+    "2) hot; sexy; desirable"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|hot",
+     "name": "hot",
+     "shows": "Descriptive Quantity",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F30B",
+     "name": "volcano",
+     "shows": "travel-places: place-geographic",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F31E",
+     "name": "sun with face",
+     "shows": "travel-places: sky-weather",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F32D",
+     "name": "hot dog",
+     "shows": "food-drink: food-prepared",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F335",
+     "name": "cactus",
+     "shows": "animals-nature: plant-other",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F336",
+     "name": "hot pepper",
+     "shows": "food-drink: food-vegetable",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 55,
+   "id": "ja|j:2840542",
+   "language": "ja",
+   "target": "j:2840542",
+   "word": "んん",
+   "reading": "んー",
+   "level": "≈ N3",
+   "senses": [
+    "1) hm; um",
+    "2) huh?; what?",
+    "3) nuh-uh; no"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|what",
+     "name": "what",
+     "shows": "Question",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F60B",
+     "name": "face savoring food",
+     "shows": "smileys-emotion: face-tongue",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F615",
+     "name": "confused face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F626",
+     "name": "frowning face with open mouth",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F627",
+     "name": "anguished face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F633",
+     "name": "flushed face",
+     "shows": "smileys-emotion: face-concerned",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 56,
+   "id": "ja|j:2842833",
+   "language": "ja",
+   "target": "j:2842833",
+   "word": "いつの間に",
+   "reading": "いつのまに",
+   "level": "≈ N3",
+   "senses": [
+    "1) when; at what point"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|when",
+     "name": "when",
+     "shows": "Question",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 90
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 57,
+   "id": "ja|j:2853750",
+   "language": "ja",
+   "target": "j:2853750",
+   "word": "そっか",
+   "reading": "sokka",
+   "level": "≈ N3",
+   "senses": [
+    "1) oh; right; I see; OK"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|right",
+     "name": "right",
+     "shows": "Descriptive Direction",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F3C3-200D-2640-FE0F-200D-27A1-FE0F",
+     "name": "woman running: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3C3-200D-2642-FE0F-200D-27A1-FE0F",
+     "name": "man running: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3C3-200D-27A1-FE0F",
+     "name": "person running: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F449",
+     "name": "backhand index pointing right",
+     "shows": "people-body: hand-single-finger",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F468-200D-1F9AF-200D-27A1-FE0F",
+     "name": "man with white cane: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  },
+  {
+   "i": 58,
+   "id": "ja|j:2854341",
+   "language": "ja",
+   "target": "j:2854341",
+   "word": "正面に",
+   "reading": "まともに",
+   "level": "≈ N3",
+   "senses": [
+    "1) right (in front); directly; straight (in the face); head-on",
+    "2) properly; normally",
+    "3) honestly; decently; seriously; fairly"
+   ],
+   "candidates": [
+    {
+     "key": "mulberry|right",
+     "name": "right",
+     "shows": "Descriptive Direction",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 90
+    },
+    {
+     "key": "mulberry|straight",
+     "name": "straight",
+     "shows": "Descriptive Shape",
+     "set": "Mulberry symbol",
+     "basis": "gloss",
+     "score": 60
+    },
+    {
+     "key": "openmoji|1F3C3-200D-2640-FE0F-200D-27A1-FE0F",
+     "name": "woman running: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3C3-200D-2642-FE0F-200D-27A1-FE0F",
+     "name": "man running: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F3C3-200D-27A1-FE0F",
+     "name": "person running: facing right",
+     "shows": "people-body: person-activity",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    },
+    {
+     "key": "openmoji|1F449",
+     "name": "backhand index pointing right",
+     "shows": "people-body: hand-single-finger",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  }
+ ],
+ "a": [
+  {
+   "i": 1,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 2,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 3,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 4,
+   "v": "pick",
+   "c": 5
+  },
+  {
+   "i": 5,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 6,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 7,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 8,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 9,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 10,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 11,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 12,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 13,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 14,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 15,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 16,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 17,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 18,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 19,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 20,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 21,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 22,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 23,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 24,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 25,
+   "v": "pick",
+   "c": 3
+  },
+  {
+   "i": 26,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 27,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 28,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 29,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 30,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 31,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 32,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 33,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 34,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 35,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 36,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 37,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 38,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 39,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 40,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 41,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 42,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 43,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 44,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 45,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 46,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 47,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 48,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 49,
+   "v": "pick",
+   "c": 2
+  },
+  {
+   "i": 50,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 51,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 52,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 53,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 54,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 55,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 56,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 57,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  },
+  {
+   "i": 58,
+   "v": "none",
+   "r": "no candidate clearly shows the main meaning"
+  }
+ ],
+ "b": [
+  {
+   "i": 1,
+   "v": "none",
+   "r": "grammar word"
+  },
+  {
+   "i": 2,
+   "v": "none",
+   "r": "abstract quantifier"
+  },
+  {
+   "i": 3,
+   "v": "none",
+   "r": "abstract determiner"
+  },
+  {
+   "i": 4,
+   "v": "pick",
+   "c": 5
+  },
+  {
+   "i": 5,
+   "v": "none",
+   "r": "gift wrap, not cover"
+  },
+  {
+   "i": 6,
+   "v": "none",
+   "r": "abstract"
+  },
+  {
+   "i": 7,
+   "v": "none",
+   "r": "nose is not scent"
+  },
+  {
+   "i": 8,
+   "v": "none",
+   "r": "no sad face"
+  },
+  {
+   "i": 9,
+   "v": "none",
+   "r": "adverb"
+  },
+  {
+   "i": 10,
+   "v": "none",
+   "r": "abstract"
+  },
+  {
+   "i": 11,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 12,
+   "v": "none",
+   "r": "abstract"
+  },
+  {
+   "i": 13,
+   "v": "none",
+   "r": "card is not payment"
+  },
+  {
+   "i": 14,
+   "v": "none",
+   "r": "medal is a rare sense"
+  },
+  {
+   "i": 15,
+   "v": "none",
+   "r": "abstract adverb"
+  },
+  {
+   "i": 16,
+   "v": "none",
+   "r": "abstract"
+  },
+  {
+   "i": 17,
+   "v": "none",
+   "r": "abstract"
+  },
+  {
+   "i": 18,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 19,
+   "v": "none",
+   "r": "weighing only, not measuring"
+  },
+  {
+   "i": 20,
+   "v": "none",
+   "r": "abstract"
+  },
+  {
+   "i": 21,
+   "v": "none",
+   "r": "wrong sense"
+  },
+  {
+   "i": 22,
+   "v": "none",
+   "r": "kitchen spread"
+  },
+  {
+   "i": 23,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 24,
+   "v": "none",
+   "r": "weak"
+  },
+  {
+   "i": 25,
+   "v": "pick",
+   "c": 3
+  },
+  {
+   "i": 26,
+   "v": "none",
+   "r": "pronoun"
+  },
+  {
+   "i": 27,
+   "v": "none",
+   "r": "counter"
+  },
+  {
+   "i": 28,
+   "v": "none",
+   "r": "wrong sense"
+  },
+  {
+   "i": 29,
+   "v": "none",
+   "r": "weak"
+  },
+  {
+   "i": 30,
+   "v": "none",
+   "r": "weak"
+  },
+  {
+   "i": 31,
+   "v": "none",
+   "r": "wrong sense"
+  },
+  {
+   "i": 32,
+   "v": "pick",
+   "c": 2
+  },
+  {
+   "i": 33,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 34,
+   "v": "none",
+   "r": "wrong sense"
+  },
+  {
+   "i": 35,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 36,
+   "v": "none",
+   "r": "grammar word"
+  },
+  {
+   "i": 37,
+   "v": "pick",
+   "c": 2
+  },
+  {
+   "i": 38,
+   "v": "none",
+   "r": "abstract"
+  },
+  {
+   "i": 39,
+   "v": "none",
+   "r": "wrong sense"
+  },
+  {
+   "i": 40,
+   "v": "none",
+   "r": "pronoun"
+  },
+  {
+   "i": 41,
+   "v": "none",
+   "r": "pronoun"
+  },
+  {
+   "i": 42,
+   "v": "none",
+   "r": "pronoun"
+  },
+  {
+   "i": 43,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 44,
+   "v": "none",
+   "r": "wrong reading"
+  },
+  {
+   "i": 45,
+   "v": "none",
+   "r": "interjection"
+  },
+  {
+   "i": 46,
+   "v": "none",
+   "r": "interjection"
+  },
+  {
+   "i": 47,
+   "v": "none",
+   "r": "abstract"
+  },
+  {
+   "i": 48,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 49,
+   "v": "pick",
+   "c": 2
+  },
+  {
+   "i": 50,
+   "v": "none",
+   "r": "abstract"
+  },
+  {
+   "i": 51,
+   "v": "none",
+   "r": "adverb"
+  },
+  {
+   "i": 52,
+   "v": "none",
+   "r": "abstract"
+  },
+  {
+   "i": 53,
+   "v": "none",
+   "r": "person not body"
+  },
+  {
+   "i": 54,
+   "v": "none",
+   "r": "wrong sense"
+  },
+  {
+   "i": 55,
+   "v": "none",
+   "r": "interjection"
+  },
+  {
+   "i": 56,
+   "v": "none",
+   "r": "question word"
+  },
+  {
+   "i": 57,
+   "v": "none",
+   "r": "interjection"
+  },
+  {
+   "i": 58,
+   "v": "none",
+   "r": "wrong sense"
+  }
+ ],
+ "c": [
+  {
+   "i": 19,
+   "v": "none",
+   "r": "weighing is 量る, not 計る"
+  },
+  {
+   "i": 23,
+   "v": "none",
+   "r": "abstract position"
+  },
+  {
+   "i": 32,
+   "v": "none",
+   "r": "many senses, abstract"
+  },
+  {
+   "i": 33,
+   "v": "none",
+   "r": "abstract size"
+  },
+  {
+   "i": 37,
+   "v": "pick",
+   "c": 1
+  },
+  {
+   "i": 43,
+   "v": "none",
+   "r": "interjection"
+  }
+ ]
+}

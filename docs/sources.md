@@ -3007,8 +3007,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,657 (zh 1,935, ja 1,230, ru 88, pt 100, ms 111, ko 105, lt 88) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,583 (zh 514, ja 1,801, ru 62, pt 51, ms 47, ko 48, lt 60) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 1,185 (2.1 MB of SVG) | 6,596 (zh 1,972, ja 1,318, ko 911, ms 533, lt 464, pt 405, es 394, de 392, ru 207) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 783 (5.2 MB of SVG, in colour) | 3,414 (ja 1,159, ko 669, zh 401, lt 258, ms 216, es 198, pt 193, de 161, ru 159) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -3024,9 +3024,9 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   own pack directory with its licence text, is never `go:embed`ded (a Dockerfile test checks this), and is not part of
   the web build. Whether pictures inside an Android APK's assets would be more than a collection is unsettled (see
   the v0.8.0 data-sources audit); the APK's web assets carry none, it asks the server.
-- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 147 KB and 99 KB) is derived data: the Unicode CLDR
-  emoji annotations of Chinese and Japanese (CLDR 49.0.0, Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt);
-  the annotations' names and keywords), the English glosses of CC-CEDICT and JMdict, OpenMoji's English annotations
+- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 376 KB and 188 KB) is derived data: the Unicode CLDR
+  emoji annotations of the study languages (CLDR 49.0.0, Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt);
+  the annotations' names and keywords), the English glosses of the bundled dictionaries, OpenMoji's English annotations
   and tags, and Mulberry's English symbol names; it is distributed with the packs under CC BY-SA 4.0 and carries the
   Unicode notice. `scripts/build-picture-map.mjs` makes it (rules in `scripts/picture-match.mjs`, tested); 92 rows are
   hand-checked overrides (`scripts/images/openmoji/manual.tsv`). Only words an unambiguous match covers have a
@@ -3042,6 +3042,14 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   likewise: the 153 Starter words by their `ko-words` key (`krdict:18779`), 105 OpenMoji and 48 Mulberry rows.
   **Lithuanian** (#206) likewise: the 148 Starter words by their `lt-words` (or `lt-words-ai`) key (`katė|noun`), 88 OpenMoji and 60
   Mulberry rows.
+  **The 2026-12-24 review and expansion** (`scripts/images/review/<lang>-check-NN.json` and `<lang>-expand-NN.json`,
+  agents acting as two teachers and an adjudicator per language, `reviewers.json`; not yet by a person): every
+  automatic Chinese and Japanese row no earlier batch had reviewed (5,493, Starter words aside) was checked, 1,396
+  removed and 121 changed to a better picture; then the level words of every study language without a picture (HSK
+  1-4, ≈ N5-N3, Korean Beginner and Intermediate, A1-B1 of the others) got candidates among all OpenMoji and Mulberry
+  pictures by their CLDR names in the word's language and their English names (`scripts/picture-expand.mjs`, rules
+  in `picture-expand-lib.mjs`; CLDR files pinned for every study language), and the teachers picked one or none for
+  each of 9,220 words: 4,758 got a picture, as whole-word `manual.tsv` rows (note `pictures review: ...`).
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are
