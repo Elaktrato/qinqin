@@ -324,6 +324,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Setup removes the workspaces of the languages you did not pick also when the app had opened in one before Setup
+  (a server with Chinese and Japanese installed kept an empty Japanese workspace beside the Spanish one picked).
 - A Starter card's word shows its grammar mark beside it, as the normal card does, in the languages whose cards mark
   it: a noun's gender (m, f, n) in Lithuanian, Russian, Portuguese and Spanish, a Russian verb's aspect.
 - Lithuanian lookups find far more words (#206): the negated verb forms (nežinau, nebuvo, nėra, nesijaučiu, nebegaliu),

@@ -133,14 +133,20 @@ func Delete(ctx context.Context, db *sql.DB, userID, id int64) (Deleted, error) 
 // deck a group default grants is only a mark until the client copies it.
 var derived = map[string]bool{"search_docs": true, "search_dirty": true, "reminder_facts": true}
 
+// learnerRows narrows a table's rows to the learner's work where some are
+// not: a "session" study event only says the app was opened in the
+// workspace (the web app records one on the active workspace when it
+// loads, so the first default before Setup ran), and keeps no workspace.
+var learnerRows = map[string]string{"study_events": ` AND type <> 'session'`}
+
 // Derived reports whether DeleteIfEmpty ignores table's rows.
 func Derived(table string) bool { return derived[table] }
 
 // DeleteIfEmpty is Delete for a workspace that holds nothing: when it has
 // a name or settings, or any table of the rules other than the derived
-// ones has a row of the workspace, it deletes nothing and returns ErrNotEmpty. Setup uses it to
-// drop the untouched default workspaces of languages the learner did not
-// pick; the check runs in the delete's transaction, so a write cannot
+// ones has a row of the workspace (learnerRows), it deletes nothing and
+// returns ErrNotEmpty. Setup uses it to drop the untouched default
+// workspaces of languages the learner did not pick; the check runs in the delete's transaction, so a write cannot
 // slip in between.
 func DeleteIfEmpty(ctx context.Context, db *sql.DB, userID, id int64) (Deleted, error) {
 	return deleteWorkspace(ctx, db, userID, id, true)
@@ -154,7 +160,7 @@ func holdsSomething(ctx context.Context, tx *sql.Tx, id int64) (bool, error) {
 			continue
 		}
 		var n int
-		if err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM `+r.Table+` WHERE workspace_id = ?)`, id).Scan(&n); err != nil {
+		if err := tx.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM `+r.Table+` WHERE workspace_id = ?`+learnerRows[r.Table]+`)`, id).Scan(&n); err != nil {
 			return false, err
 		}
 		if n == 1 {
