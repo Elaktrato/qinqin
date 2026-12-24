@@ -2696,7 +2696,7 @@ pack (Settings → Data), whose review shows the measured contrast.
 server) are the Reader's graded readers: 20 Chinese texts (≈ HSK 1–4), 15 Japanese texts (≈ N5–N3) and 15 each in
 German, Russian, European Portuguese, Malay, Spanish and Lithuanian (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`, `es-levels`,
 `lt-levels`) and 10 Korean texts (Beginner and Intermediate of `ko-levels`), five a level, stories, dialogues and
-informational texts, and longer stories in chapters (three each in Chinese, Japanese, German, Russian, European Portuguese and Spanish, each chapter checked on its own), each with its proper names and the glossed words above its level (a reading and a short English
+informational texts, and longer stories in chapters (three each in Chinese, Japanese, German, Russian, European Portuguese, Spanish, Lithuanian and Malay and two in Korean, each chapter checked on its own), each with its proper names and the glossed words above its level (a reading and a short English
 meaning). The **project wrote them** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"; `NOTICE`); no third-party
 text was copied. They are checked against the word level lists (`hsk-words`, `jlpt-words`, `de-levels`, `ru-levels`,
 `pt-levels`, `ms-levels`, `es-levels`, `lt-levels`, `ko-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,
