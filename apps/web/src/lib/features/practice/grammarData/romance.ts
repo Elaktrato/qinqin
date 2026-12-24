@@ -189,7 +189,10 @@ export function romanceSkipped(
  * startsWithStressedA: whether a word begins with a stressed a sound (agua, hacha, águila, aula): its IPA reading
  * begins with ˈa (the h is silent), or, without one, its letters begin with á or há.
  */
-export function startsWithStressedA(base: Pick<EntryBaseRow, 'written' | 'readings'>): boolean {
+export function startsWithStressedA(base: {
+	written: string;
+	readings: readonly { type: string; value: string }[];
+}): boolean {
 	const ipa = base.readings.find((r) => r.type.trim().toLowerCase() === 'ipa')?.value;
 	if (ipa !== undefined) {
 		const sound = ipa.trim().replace(/^[/[]/u, '');
