@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Conjugation in the table languages (contract 281)
+
+- **Conjugation drill** (`conjugation/README.md` "Table languages", new fixture `conjugation/tables.json`): the drill
+  `conjugation` also applies to German, Spanish, Portuguese, Russian and Lithuanian, from the studied verbs'
+  `conjugation` tables; its item key `<entryId>:<family>` takes a tense as the family there (`5678:preterite`), and
+  the workspace-settings key `conjugation.families` names that language's tenses, with their own defaults.
+
 ## Graded readers in word languages: German, Russian, Portuguese and Malay (contract 280)
 
 - **`graded/format.json`**: a file of a word language (a language whose profile has `segmentation: spaces`) writes its
