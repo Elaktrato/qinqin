@@ -64,7 +64,9 @@ type Profile struct {
 	// "genders" (by the article o or a), "plurals" (a noun's plural in -ão,
 	// -l or -m) and "verb-forms" (a verb's form for a person and tense),
 	// Portuguese's (#746); Spanish has the same three (#207: el or la,
-	// plurals that change a letter or an accent). Empty elsewhere.
+	// plurals that change a letter or an accent); Malay has "affixes" (a
+	// verb's prefix, meN- with its sound change, di- or ber-, in a sentence)
+	// and "classifiers" (a noun's counting word). Empty elsewhere.
 	GrammarDrills []string `json:"grammarDrills"`
 	// Clitics are the object pronouns a clitic rule can take off a verb
 	// joined to it by a hyphen (Portuguese, #741: chama-se, fazê-lo,
@@ -196,7 +198,7 @@ var Profiles = []Profile{
 	{Code: "ru", Script: ScriptOther, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo, FoldPre1918}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, Compounds: true, GrammarDrills: []string{"genders", "aspect-pairs", "case-endings"}, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "pt", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics, FoldAO1990}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: []string{"genders", "plurals", "verb-forms"}, Clitics: ptClitics, IPA: true, SeparableParticles: noParticles},
 	{Code: "lt", Script: ScriptLatin, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldAccents, FoldDiacritics}, GenderAid: GenderGrammar, WordCounts: true, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
-	{Code: "ms", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, WordCounts: true, Translation: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
+	{Code: "ms", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, WordCounts: true, Translation: true, GrammarDrills: []string{"affixes", "classifiers"}, Clitics: noClitics, SeparableParticles: noParticles},
 	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, GrammarDrills: noDrills, Clitics: noClitics, SeparableParticles: noParticles},
 }
 

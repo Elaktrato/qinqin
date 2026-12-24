@@ -21,3 +21,9 @@ https://github.com/Elaktrato/qinqin". The file holds no word's meaning, gender, 
 at run time from the installed dictionary (es-words, Wiktionary via kaikki.org, CC BY-SA 4.0), which keeps its own
 licence. It awaits review by agents acting as native teachers of the Spanish of Spain and is not yet reviewed by a
 person (REVIEW-es.md).
+
+ms.json (the data of the Malay grammar drills: the sentences of the verb prefix drill with the form that fills each gap,
+three that do not and an English translation, and the counting words with the nouns they count) is written for qinqin
+by the project and released under the same licence (CC BY 4.0): credit "qinqin contributors, CC BY 4.0 —
+https://github.com/Elaktrato/qinqin". It holds nothing of a dictionary: the drills match it against the words of the
+learner's cards. It was reviewed by agents acting as teachers of Malaysian Malay, not yet by a person (REVIEW-ms.md).

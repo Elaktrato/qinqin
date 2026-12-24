@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Spanish Starter mode (contract 285)
+## Spanish Starter mode (contract 286)
 
 - **Meaning search order** (`offline/search.json`, #207): among the words found by a plain meaning, one whose meaning
   is a whole part of a gloss (between commas or semicolons) ranks before one whose meaning follows a leading label in
@@ -24,6 +24,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   common gender or with no gender and every other word stay bare; IPA is never on a front. `starterProfile` gives `es`
   for a Spanish workspace, so the Starter offer, the Settings section and the Starter deck `d-starter-es` appear there.
   Three Spanish histories. `GET /api/starter-sets` already listed `starter-es`; its answers are unchanged.
+## Malay grammar drills (contract 285)
+
+- **Drills** (`drills/README.md`, "Grammar drills"): two new drill ids, `affixes` (a Malay verb's prefixed form in a
+  sentence) and `classifiers` (a Malay noun's counting word), in `registry` (`drills.json`), Go `drills.IDs` and the
+  web's `DRILL_IDS`; their `drill.<id>` activity rules (`events/activity.json`) and notebook groups (`affixes`
+  grammar, `classifiers` words, `notebook/notebook.json`).
+- **Profiles** (`languages/profiles.json`): `ms` lists `grammarDrills` `affixes` and `classifiers`.
+
 ## Specialised courses (contract 284)
 
 - **Course packs** (`courses/README.md`, The pack; `courses/pack.json`): `course.json` may carry `kind` (`base`, the
