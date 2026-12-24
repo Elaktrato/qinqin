@@ -317,7 +317,6 @@
 	"flashcards.list.title": "Mazos",
 	"flashcards.list.yourDecks": "Tus mazos",
 	"flashcards.listen.again": "Escuchar otra vez",
-	"flashcards.listen.audioSettings": "Ajustes de audio",
 	"flashcards.listen.chooseWorkspace": "Elige un espacio de trabajo para escuchar sus palabras.",
 	"flashcards.listen.done": "{count, plural, one {Listo: has escuchado # palabra.} many {Listo: has escuchado # de palabras.} other {Listo: has escuchado # palabras.}}",
 	"flashcards.listen.empty": "Aún no hay nada que escuchar: aquí aparecen las palabras que has estudiado al menos una vez.",

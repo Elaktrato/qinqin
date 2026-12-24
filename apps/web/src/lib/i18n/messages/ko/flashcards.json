@@ -328,7 +328,6 @@
 	"flashcards.list.title": "덱",
 	"flashcards.list.yourDecks": "내 덱",
 	"flashcards.listen.again": "다시 듣기",
-	"flashcards.listen.audioSettings": "오디오 설정",
 	"flashcards.listen.chooseWorkspace": "단어를 들을 작업 공간을 고르세요.",
 	"flashcards.listen.done": "{count, plural, other {끝: 단어 #개를 들었어요.}}",
 	"flashcards.listen.empty": "아직 들을 것이 없어요. 한 번이라도 공부한 단어가 여기에 나와요.",

@@ -11,6 +11,7 @@
 	import { readAudioSettings } from '#lib/audio/settings.ts';
 	import { keepAwake } from '#lib/native/awake.ts';
 	import { nativeSpeech } from '#lib/native/speech.ts';
+	import { settingsHref } from '#lib/settings/tabs.ts';
 	import { Button, IconButton, PageHead, Select, SwitchRow } from '#lib/ui/index.ts';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { voiceReady } from '../cards/listening';
@@ -222,7 +223,7 @@
 		{#if silent}
 			<p class="error" role="alert">
 				{t('flashcards.listen.noVoice', { language: languageLabel(workspace.language) })}
-				<a href="/settings?tab=audio">{t('flashcards.listen.audioSettings')}</a>
+				<a href={settingsHref('sound')}>{t('settings.screens.sound')}</a>
 			</p>
 		{/if}
 		<section class="now" aria-live="polite" data-testid="listen-now">
@@ -244,7 +245,6 @@
 				label={t('flashcards.listen.previous')}
 				icon="back"
 				size="l"
-				disabled={runner.index === 0}
 				onclick={() => runner?.previous()}
 			/>
 			<IconButton

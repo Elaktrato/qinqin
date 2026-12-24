@@ -317,7 +317,6 @@
 	"flashcards.list.title": "牌组",
 	"flashcards.list.yourDecks": "你的牌组",
 	"flashcards.listen.again": "再听一遍",
-	"flashcards.listen.audioSettings": "音频设置",
 	"flashcards.listen.chooseWorkspace": "请选择一个工作区来听它的词。",
 	"flashcards.listen.done": "{count, plural, other {完成：你听了 # 个词。}}",
 	"flashcards.listen.empty": "还没有可以听的内容：至少学过一次的词会出现在这里。",

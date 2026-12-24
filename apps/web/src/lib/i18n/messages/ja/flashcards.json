@@ -328,7 +328,6 @@
 	"flashcards.list.title": "デッキ",
 	"flashcards.list.yourDecks": "マイデッキ",
 	"flashcards.listen.again": "もう一度聞く",
-	"flashcards.listen.audioSettings": "音声の設定",
 	"flashcards.listen.chooseWorkspace": "単語を聞くワークスペースを選んでください。",
 	"flashcards.listen.done": "{count, plural, other {完了：#語を聞きました。}}",
 	"flashcards.listen.empty": "まだ聞くものがありません。一度でも学習した単語がここに入ります。",

@@ -317,7 +317,6 @@
 	"flashcards.list.title": "Špilovi",
 	"flashcards.list.yourDecks": "Tvoji špilovi",
 	"flashcards.listen.again": "Slušaj ponovno",
-	"flashcards.listen.audioSettings": "Postavke zvuka",
 	"flashcards.listen.chooseWorkspace": "Odaberi radni prostor da slušaš njegove riječi.",
 	"flashcards.listen.done": "{count, plural, one {Gotovo: čuo si # riječ.} few {Gotovo: čuo si # riječi.} other {Gotovo: čuo si # riječi.}}",
 	"flashcards.listen.empty": "Još nema ničega za slušanje: ovdje dolaze riječi koje si barem jednom učio.",

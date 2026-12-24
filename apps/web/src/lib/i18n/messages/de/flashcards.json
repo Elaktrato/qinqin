@@ -328,7 +328,6 @@
 	"flashcards.list.title": "Decks",
 	"flashcards.list.yourDecks": "Deine Decks",
 	"flashcards.listen.again": "Noch einmal hören",
-	"flashcards.listen.audioSettings": "Audio-Einstellungen",
 	"flashcards.listen.chooseWorkspace": "Wähle einen Arbeitsbereich, um seine Wörter zu hören.",
 	"flashcards.listen.done": "{count, plural, one {Fertig: Du hast # Wort gehört.} other {Fertig: Du hast # Wörter gehört.}}",
 	"flashcards.listen.empty": "Noch gibt es nichts zu hören: Hier landen die Wörter, die du mindestens einmal gelernt hast.",
