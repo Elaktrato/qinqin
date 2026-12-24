@@ -18,6 +18,11 @@
 
   These files are shared under **CC BY-SA 4.0** (<https://creativecommons.org/licenses/by-sa/4.0/>), the Unihan text in
   them under the Unicode License v3 as well, the Korean ones as below.
+- **Levels**: an item's `level` (and a check item's `sources`) names the word's level in the installed level list.
+  The HSK levels of the Chinese items come from `hsk-words` (the official HSK 3.0 syllabus, CLEC / Chinese Testing
+  International), which keeps its own terms (`LICENSING.md`, "The HSK lists"): **no licence is granted for them**, and
+  they are not under CC BY-SA 4.0 here either. The other languages' levels come from level packs under CC BY-SA 4.0
+  (`jlpt-words` crediting Jonathan Waller and OpenJLPT; OpenRussian's levels; qinqin's estimated levels from FrequencyWords; krdict's levels for Korean, as below).
 - **Korean** (`ko-expand-NN.json`): the entries of `ko-words` with their `krdict:<id>` keys and the English senses of
   `krdict-en` are adapted from the **Basic Korean Dictionary** (한국어기초사전, National Institute of Korean Language
   (국립국어원), <https://krdict.korean.go.kr>), so these files are shared under its licence, **CC BY-SA 2.0 KR**
