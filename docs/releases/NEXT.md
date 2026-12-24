@@ -275,6 +275,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Lithuanian lookups find far more words (#206): every negated verb form (nežinau, nebuvo, nėra, nesijaučiu, nebegaliu),
+  the participles and gerunds in all their cases (žinantis, mirusių, žinodamas), the forms of prefixed and reflexive
+  verbs that had none (nuėjo, tikiuosi), and diminutives, feminines and verbal nouns as words of their own (berniukas,
+  aktorė, švietimas); šalti is a verb, Velykos is capitalised, and wrong or missing meanings of atsiprašau, berniukas,
+  anūkė, manyti, sveiki, aikštė, švarus, miltai, šokti, narys, ryšys, tirpti, kinietis and tik are fixed. Needs the
+  rebuilt Lithuanian packs.
 - Testing Malay as a new learner: Setup no longer offers Chinese and Japanese "(no dictionary installed)" on a server
   where the administrator installed neither; Malay has the Malaysian flag; a pasted text starts a new chapter at
   "Bab 1", "Kapitel 1", "Глава 1", "Capítulo 1", "1 skyrius", "Poglavlje 1" and "제1장" too (the hint no longer shows
