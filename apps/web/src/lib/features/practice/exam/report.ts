@@ -1,5 +1,6 @@
 // What a report shows of a handed-in exam (#659, docs/contracts/exam-packs/README.md, "Scores"): the scored parts
-// (as on the JLPT: language knowledge = vocabulary and grammar, and reading, each scaled to 0–60; as on the HSK:
+// (as on the JLPT: language knowledge = vocabulary and grammar, and reading, each scaled to 0–60, or at N4 and N5
+// both together as one section scaled to 0–120; as on the HSK:
 // reading and writing, each scaled to 0–100), an estimate of passing, the results by question type, the missed
 // questions and what they tested.
 
@@ -24,23 +25,50 @@ export interface ExamScore {
 	knowledge: Tally & { scaled: number };
 	reading: Tally & { scaled: number };
 	sections: Record<Section, Tally>;
-	/** The scaled score and its maximum (JLPT: 120 with both parts, 60 with one; HSK: 100 per section taken). */
+	/** The scaled score and its maximum (JLPT: 120 with both parts, 60 with one, 120 at N4/N5; HSK: 100 per section taken). */
 	total: number;
 	max: number;
 	/** The pass mark on that scale, and whether the exam reaches it (JLPT, both parts: each needs PART_MINIMUM too). */
 	passMark: number;
 	passed: boolean;
-	/** JLPT: only one of the two scored parts was in the exam. */
+	/** JLPT: one of the two parts (language knowledge, reading) had no questions; HSK: a one-part exam. */
 	partOnly: boolean;
+	/** JLPT N4 and N5: language knowledge and reading are scored as one section out of 120. */
+	combined: boolean;
 	right: number;
 	questions: number;
 }
 
-/** JLPT N1: 100 of 180 to pass, at least 19 of 60 in each part; without listening, 100/180 of 120 rounds up to 67. */
-export const PASS_BOTH = 67;
-export const PASS_ONE = 34;
+/**
+ * The JLPT's pass mark out of 180 per level, and whether language knowledge and reading are one scored section (N4,
+ * N5: 0–120) or two (N1–N3: 0–60 each, at least 19 each). Listening (0–60) is not part of practice exams, so a pass
+ * mark is the real one scaled to the 120 points taken, rounded up. The real N4/N5 section minimum (38 of 120) is left
+ * out: the scaled pass mark (54 or more) is always above it. An unknown level counts as N1.
+ */
+const JLPT_LEVELS: Readonly<Record<string, { pass: number; combined: boolean }>> = {
+	n1: { pass: 100, combined: false },
+	n2: { pass: 90, combined: false },
+	n3: { pass: 95, combined: false },
+	n4: { pass: 90, combined: true },
+	n5: { pass: 80, combined: true }
+};
 export const PART_MINIMUM = 19;
 export const PART_MAX = 60;
+export const COMBINED_MAX = 120;
+
+/**
+ * jlptPass: the level's pass mark out of 120 (both parts, or the combined section) and for a one-part exam: half of
+ * it, rounded up, out of 60 at N1–N3; at N4/N5 a part is scored on the same 120 scale, so the same mark.
+ */
+export function jlptPass(level: string): { both: number; one: number; combined: boolean } {
+	const rule = JLPT_LEVELS[level] ?? JLPT_LEVELS.n1;
+	const both = Math.ceil((rule.pass * 2 * PART_MAX) / 180);
+	return { both, one: rule.combined ? both : Math.ceil(both / 2), combined: rule.combined };
+}
+
+/** JLPT N1: 100 of 180 to pass, at least 19 of 60 in each part; without listening, 100/180 of 120 rounds up to 67. */
+export const PASS_BOTH = jlptPass('n1').both;
+export const PASS_ONE = jlptPass('n1').one;
 
 /** HSK: each section is out of 100; the pass mark is 60% of the sections taken (180 of 300, 120 of 200). */
 export const HSK_PART_MAX = 100;
@@ -96,11 +124,34 @@ export function scoreExam(r: ExamRecord): ExamScore {
 			passMark,
 			passed: max > 0 && total >= passMark,
 			partOnly: r.mode === 'part',
+			combined: false,
 			right,
 			questions
 		};
 	}
+	const pass = jlptPass(r.level);
+	// A JLPT exam is part-only when it has no questions in one of the two parts, whatever its plan.
 	const both = knowledge.total > 0 && reading.total > 0;
+	if (pass.combined) {
+		// One section: every question counts alike, right ÷ questions × 120; a one-part exam on the same scale.
+		const all = knowledge.total + reading.total;
+		const total = all === 0 ? 0 : Math.round(((knowledge.right + reading.right) / all) * COMBINED_MAX);
+		return {
+			scoring: 'jlpt',
+			hskParts: [],
+			knowledge,
+			reading,
+			sections,
+			total,
+			max: COMBINED_MAX,
+			passMark: pass.both,
+			passed: all > 0 && total >= pass.both,
+			partOnly: !both,
+			combined: true,
+			right,
+			questions
+		};
+	}
 	const total = knowledge.scaled + reading.scaled;
 	return {
 		scoring: 'jlpt',
@@ -110,11 +161,12 @@ export function scoreExam(r: ExamRecord): ExamScore {
 		sections,
 		total,
 		max: both ? 2 * PART_MAX : PART_MAX,
-		passMark: both ? PASS_BOTH : PASS_ONE,
+		passMark: both ? pass.both : pass.one,
 		passed: both
-			? total >= PASS_BOTH && knowledge.scaled >= PART_MINIMUM && reading.scaled >= PART_MINIMUM
-			: total >= PASS_ONE,
+			? total >= pass.both && knowledge.scaled >= PART_MINIMUM && reading.scaled >= PART_MINIMUM
+			: total >= pass.one,
 		partOnly: !both,
+		combined: false,
 		right,
 		questions
 	};

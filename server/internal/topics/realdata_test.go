@@ -55,7 +55,7 @@ func levelList(t *testing.T, path string) (map[string][][2]string, []string) {
 
 // TestShippedFilesParse loads the embedded labels of every language that has them.
 func TestShippedFilesParse(t *testing.T) {
-	for _, language := range []string{"zh", "ja", "ru", "pt", "es", "ms", "ko"} {
+	for _, language := range []string{"zh", "ja", "ru", "pt", "es", "ms", "ko", "lt"} {
 		f, err := topics.Load(language)
 		if err != nil {
 			t.Fatalf("%s: %v", language, err)
@@ -64,8 +64,8 @@ func TestShippedFilesParse(t *testing.T) {
 			t.Fatalf("%s: %+v", language, f)
 		}
 	}
-	if f, err := topics.Load("lt"); f != nil || err != nil {
-		t.Fatalf("lt: %v %v", f, err)
+	if f, err := topics.Load("hr"); f != nil || err != nil {
+		t.Fatalf("hr (no labels): %v %v", f, err)
 	}
 }
 
@@ -229,5 +229,26 @@ func TestKoreanLabels(t *testing.T) {
 	}
 	if got := f.TopicsForKey("krdict:66371"); slices.Contains(got, "greetings") {
 		t.Errorf("사과 (apple) takes the apology's topics: %v", got)
+	}
+}
+
+// TestLithuanianLabels: the Lithuanian labels (#206) are keyed by the lt-words entry ("<word>|<part of speech>", which the
+// course fill passes to TopicsForKey), carry no reading and label whole words.
+func TestLithuanianLabels(t *testing.T) {
+	f, err := topics.Load("lt")
+	if err != nil || f == nil {
+		t.Fatalf("lt: %v %v", f, err)
+	}
+	for _, l := range f.Labels {
+		word, _, ok := strings.Cut(l.Key, "|")
+		if !ok || word != l.Form || l.Reading != "" || l.Sense != 0 {
+			t.Fatalf("label %+v: want the lt-words key of the form, no reading and no sense", l)
+		}
+	}
+	if got := f.TopicsForKey("duona|noun"); !slices.Contains(got, "food") {
+		t.Errorf("duona: %v, want food among its topics", got)
+	}
+	if got := f.TopicsFor("autobusas", ""); !slices.Contains(got, "transport") {
+		t.Errorf("autobusas by form: %v, want transport", got)
 	}
 }

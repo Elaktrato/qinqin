@@ -1,6 +1,11 @@
 {
   "levels": [
     {
+      "id": "sounds",
+      "name": "Sounds and spelling",
+      "schemeLevels": []
+    },
+    {
       "id": "a1",
       "name": "Level A1 · First steps",
       "schemeLevels": []
@@ -18,8 +23,8 @@
   ],
   "lessons": [
     {
-      "id": "a1-letters",
-      "level": "a1",
+      "id": "sounds-letters",
+      "level": "sounds",
       "title": "Reading Lithuanian: letters and sounds",
       "summary": "Lithuanian is spelt almost as it is said. Learn the extra letters (ą ę į ų ė y ū č š ž), the pairs ch, dz and dž, c said as ts, and the i that only softens the consonant before it, as in ačiū.",
       "pattern": [
@@ -35,7 +40,7 @@
       ],
       "examples": [
         {
-          "id": "a1-letters-1",
+          "id": "sounds-letters-1",
           "text": "Ačiū, labai skanu.",
           "translation": "Thank you, it's very tasty.",
           "focus": "Ačiū",
@@ -47,7 +52,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-letters-2",
+          "id": "sounds-letters-2",
           "text": "Čia mano šuo.",
           "translation": "This is my dog.",
           "focus": "šuo",
@@ -58,7 +63,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-letters-3",
+          "id": "sounds-letters-3",
           "text": "Kiaušinis yra šaldytuve.",
           "translation": "The egg is in the fridge.",
           "focus": "Kiaušinis",
@@ -69,7 +74,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-letters-4",
+          "id": "sounds-letters-4",
           "text": "Mano draugas gyvena Vilniuje.",
           "translation": "My friend lives in Vilnius.",
           "focus": "gyvena",
@@ -80,7 +85,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-letters-5",
+          "id": "sounds-letters-5",
           "text": "Mano žmona geria arbatą.",
           "translation": "My wife is drinking tea.",
           "focus": "žmona",
@@ -91,7 +96,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-letters-6",
+          "id": "sounds-letters-6",
           "text": "Vaikai žaidžia kieme.",
           "translation": "The children are playing in the yard.",
           "focus": "žaidžia",
@@ -102,7 +107,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-letters-7",
+          "id": "sounds-letters-7",
           "text": "Centras yra netoli.",
           "translation": "The centre isn't far.",
           "focus": "Centras",
@@ -114,7 +119,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-letters-8",
+          "id": "sounds-letters-8",
           "text": "Choras dainuoja bažnyčioje.",
           "translation": "The choir is singing in the church.",
           "focus": "Choras",
@@ -124,11 +129,14 @@
           ],
           "noOrder": true
         }
+      ],
+      "tags": [
+        "pronunciation"
       ]
     },
     {
-      "id": "a1-accents",
-      "level": "a1",
+      "id": "sounds-accents",
+      "level": "sounds",
       "title": "Stress and the accent marks",
       "summary": "Lithuanian stress is free: it can fall on any syllable and can move between the forms of one word. Dictionaries and this app mark it with three signs, the acute, the grave and the tilde; normal writing leaves them out.",
       "pattern": [
@@ -144,7 +152,7 @@
       ],
       "examples": [
         {
-          "id": "a1-accents-1",
+          "id": "sounds-accents-1",
           "text": "Tas vyras yra mano tėvas.",
           "translation": "That man is my father.",
           "focus": "vyras",
@@ -155,7 +163,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-accents-2",
+          "id": "sounds-accents-2",
           "text": "Man skauda ranką.",
           "translation": "My hand hurts.",
           "focus": "ranką",
@@ -166,7 +174,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-accents-3",
+          "id": "sounds-accents-3",
           "text": "Vaikas miega.",
           "translation": "The child is asleep.",
           "focus": "Vaikas",
@@ -177,7 +185,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-accents-4",
+          "id": "sounds-accents-4",
           "text": "Vaikai jau miega.",
           "translation": "The children are already asleep.",
           "focus": "Vaikai",
@@ -188,7 +196,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-accents-5",
+          "id": "sounds-accents-5",
           "text": "Miške gyvena vilkas.",
           "translation": "A wolf lives in the forest.",
           "focus": "vilkas",
@@ -199,7 +207,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-accents-6",
+          "id": "sounds-accents-6",
           "text": "Vakare einu namo.",
           "translation": "In the evening I go home.",
           "focus": "namo",
@@ -210,7 +218,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-accents-7",
+          "id": "sounds-accents-7",
           "text": "Ši knyga labai įdomi.",
           "translation": "This book is very interesting.",
           "focus": "knyga",
@@ -221,7 +229,7 @@
           "noOrder": true
         },
         {
-          "id": "a1-accents-8",
+          "id": "sounds-accents-8",
           "text": "Jis geras žmogus.",
           "translation": "He's a good person.",
           "focus": "žmogus",
@@ -231,6 +239,9 @@
           ],
           "noOrder": true
         }
+      ],
+      "tags": [
+        "pronunciation"
       ]
     },
     {

@@ -1,15 +1,31 @@
 # Courses
 
 **Courses** (`/courses`) is a guided path through a language: sections that follow the levels (≈ HSK 1–4 for
-Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, ≈ A1–B2 for German, plus a start section), units with a theme, and small lessons of a few minutes
-each. The course of your workspace's language is the one the server has installed; a server with more than one
-course for a language lets you pick it at the top of the page (remembered on this device). A server without a course
-for your language says so.
+Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, ≈ A1–B2 for German, beginner and intermediate for Korean,
+plus a start section), units with a theme, and small lessons of a few minutes
+each. A server without a course for your language says so.
+
+## The overview
+
+**Courses** opens an overview of the courses for your workspace's language, one card each:
+
+- **Base course** first: the language's course along its levels (the courses below).
+- **Specialised courses** after it: shorter courses for one situation or use that mix words, grammar, notes and
+  dialogues, such as keigo and business Japanese. They have units and unit tests but no levelled sections, so no
+  section exams and no placement. Each says on its card what it is for and when to start it.
+
+A card shows the course's picture, its title, its one line and where you are (how many units are done, or **Start**).
+Until a course has a picture, its card shows a word for it in large type (敬語, or the language's own name) on a soft
+band. Pictures are files in the web app, `static/course-art/<course id>.webp` (16:9), listed in `COURSE_PICTURES`
+(`lib/features/courses/overview.ts`). Opening a card opens that course's roadmap and makes it your workspace's course on
+this device, so **Continue course** on Home follows the course you opened last; before you open one, it is the base
+course, never a specialised one. Each course keeps its own progress, and
+a word you already have a card for gets no second one.
 
 ## The bundled courses
 
-qinqin ships seven courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
-`de-course`, `pt-course`, `es-course`, `ms-course`):
+qinqin ships nine courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`, `es-course`, `ms-course`, `lt-course`, `ko-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -63,9 +79,28 @@ qinqin ships seven courses, installed with the other bundled packs (`zh-course`,
   (estimated levels, not an official list) once your server has it; the course leaves out 98 words (film words,
   alcohol, gambling and pork, insults, spelling variants and Indonesian forms). Titles, explanations and translations
   are in English. Every unit of ≈ A1–B1 has a reading text, set in Malaysia.
+- **Lithuanian (≈ A1–B1):** Standard Lithuanian, set in Lithuania. A start section "Sounds and spelling": the
+  letters and their sounds, stress and the accent marks (the two sounds-and-spelling lessons of the Lithuanian grammar),
+  then greetings, please and thank you, and numbers; then ≈ A1 (12 units), ≈ A2 (13) and ≈ B1 (12). The words come
+  from `lt-levels` (estimated levels, not an official list) once your server has it; the course leaves out 8 words
+  (slang and loan words, a wrong spelling and a word with a misleading dictionary entry). The texts are written
+  without accent marks, as Lithuanian is; the reading shows each word's stress from the dictionary. Titles,
+  explanations and translations are in English. Every unit of ≈ A1–B1 has a reading text. It was reviewed by agents
+  acting as native-speaker teachers of Lithuanian, not yet by a person.
+- **Korean (beginner to intermediate):** standard Korean of Seoul, written in Hangul only (no romanization). A start
+  section "Before the words": Hangul in groups (the basic vowels, the basic consonants, the aspirated and tense
+  consonants, the compound vowels), each with practice in the Hangul trainer (Scripts), then syllable blocks, final
+  consonants, the main sound changes (linking, nasal sounds, tense sounds, ㅎ) and first phrases (안녕하세요,
+  감사합니다, 주세요) with a note on the polite 해요체; then beginner (20 units) and intermediate (30). The texts start in
+  해요체, add 합니다체 at work and 반말 among friends. The words come from `ko-levels` (the Basic Korean Dictionary's own
+  learner levels, not TOPIK levels) once your server has it; every one of them gets a unit, so an intermediate unit has
+  about 270 words. Titles, explanations and translations are in English and in German, and a German interface opens
+  the German grammar lessons (`ko-grammar-de`) when they are installed. Every unit of both levels has a reading text.
+  The German translations render 해요체 with Sie for strangers, shops and the doctor, with du between acquaintances of
+  a similar age; a note in the start section explains it.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
-≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese, Spanish and Malay) each end with a short reading text written for the course, with a translation; it uses the words you have met
+≈ N5–N4, ≈ A1–A2 (Russian and German), ≈ A1–B1 (Portuguese, Spanish, Malay and Lithuanian) and beginner to intermediate (Korean) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
 have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and

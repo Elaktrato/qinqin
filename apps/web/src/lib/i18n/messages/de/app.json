@@ -70,7 +70,7 @@
 	"app.home.level.toNext": "Noch {xp} XP bis Level {level}",
 	"app.home.levelCheckAction": "Niveau-Check öffnen",
 	"app.home.levelCheckLater": "Nicht jetzt",
-	"app.home.levelCheckText": "Neugierig, wie nah du an einer HSK- oder JLPT-Stufe bist? Eine kurze Stichprobe, die du selbst bewertest, schätzt das anhand der Wörter, die du schon lernst. Das ist ein grober Anhaltspunkt, kein Prüfungsergebnis.",
+	"app.home.levelCheckText": "Neugierig, welche Stufe du schon erreicht hast? Eine kurze Stichprobe, die du selbst bewertest, schätzt das anhand der Wörter, die du schon lernst. Das ist ein grober Anhaltspunkt, kein Prüfungsergebnis.",
 	"app.home.levelCheckTitle": "Prüfe dein Niveau",
 	"app.home.loadFailed": "Dein Lernverlauf konnte nicht geladen werden.",
 	"app.home.loading": "Lernverlauf wird geladen",

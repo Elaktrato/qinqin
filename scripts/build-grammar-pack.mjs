@@ -185,9 +185,11 @@ export const MS_LEVELS = [
 	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 22 }
 ];
 
-// The Lithuanian pack's levels (#206): estimates, without a badge (lt-levels names A1–B2 words, not grammar).
+// The Lithuanian pack's levels (#206): estimates, without a badge (lt-levels names A1–B2 words, not grammar). The
+// first, sounds, holds the letters and stress lessons that open the course.
 export const LT_LEVELS = [
-	{ id: 'a1', name: 'Level A1 · First steps', schemeLevel: 'A1', rows: 31 },
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 2 },
+	{ id: 'a1', name: 'Level A1 · First steps', schemeLevel: 'A1', rows: 29 },
 	{ id: 'a2', name: 'Level A2 · Everyday Lithuanian', schemeLevel: 'A2', rows: 30 },
 	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 27 }
 ];
@@ -254,7 +256,7 @@ const KO_DE_SOURCE = 'Korean grammar explained in German, for German speakers. '
 // of the pronunciation lessons; each is tagged pronunciation and every example
 // has its IPA, and no lesson of another level carries that tag). The Malay pack
 // takes the same members, with ipaCheck (its own IPA symbols, checkMsIpa). The Lithuanian pack takes statedOrder and
-// adds accents (#206: no acute, grave or tilde in an example's text, a distractor, a key word or a pattern line,
+// soundsLevel (its two sounds lessons have no IPA, as the pack has no readings) and adds accents (#206: no acute, grave or tilde in an example's text, a distractor, a key word or a pattern line,
 // since Lithuanian is written without them; it has no readings). Any pack's
 // lesson may carry topic tags (the contract's lowercase ids). The Korean packs add pron (a reading is optional and,
 // when given, is the sentence's standard pronunciation in Hangul where it differs from the spelling, checked by
@@ -459,7 +461,8 @@ export const PACKS = {
 		readings: false,
 		latin: true,
 		accents: true,
-		statedOrder: true
+		statedOrder: true,
+		soundsLevel: 'sounds'
 	}
 };
 

@@ -771,12 +771,12 @@ const ltFragment = (mutate = (e) => e) => ({
 	]
 });
 
-test('the lt pack is lt-grammar with three levels and no badge', async () => {
+test('the lt pack is lt-grammar with a sounds level, three levels and no badge', async () => {
 	assert.equal(PACKS.lt.dir, 'lt-grammar');
 	assert.equal(PACKS.lt.scheme, null);
 	assert.deepEqual(
 		LT_LEVELS.map((l) => l.id),
-		['a1', 'a2', 'b1']
+		['sounds', 'a1', 'a2', 'b1']
 	);
 	const { error } = await ruBuild(ltFragment(), PACKS.lt);
 	assert.equal(error, '');

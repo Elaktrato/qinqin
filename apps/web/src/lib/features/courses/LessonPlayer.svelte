@@ -60,7 +60,7 @@
 	import PlayerResult from './PlayerResult.svelte';
 	import WordCard from './WordCard.svelte';
 
-	let { route }: { route: Exclude<CourseRoute, { view: 'roadmap' }> } = $props();
+	let { route }: { route: Exclude<CourseRoute, { view: 'roadmap' } | { view: 'overview' }> } = $props();
 
 	const session = useSession();
 	const workspace = session.workspaces.current;
@@ -69,7 +69,8 @@
 	const view = workspace === null ? null : new CourseView(session, workspace, route.course);
 	const deviceVoice = readAudioSettings(workspace?.settings).deviceVoice;
 	const roman = useRomanisation();
-	const back = courseHref({ view: 'roadmap', course: null });
+	// svelte-ignore state_referenced_locally
+	const back = courseHref({ view: 'roadmap', course: route.course });
 
 	type Found = { unit: CourseUnit | null; lesson: CourseLesson | null; title: string; locked: boolean };
 	let status = $state<'loading' | 'ready' | 'gone' | 'locked' | 'error' | 'unavailable'>('loading');

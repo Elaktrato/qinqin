@@ -155,6 +155,36 @@
    "rule": {
     "feature": "practice"
    }
+  },
+  {
+   "type": "drill.affixes",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.classifiers",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.particles",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.polite-forms",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.number-readings",
+   "rule": {
+    "feature": "practice"
+   }
   }
  ],
  "cases": [

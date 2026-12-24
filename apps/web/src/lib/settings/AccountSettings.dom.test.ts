@@ -275,6 +275,7 @@ describe('Settings → Account: interface language', () => {
 			'Hrvatski',
 			'日本語',
 			'한국어',
+			'Lietuvių',
 			'Melayu',
 			'简体中文'
 		]);

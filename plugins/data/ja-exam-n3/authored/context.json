@@ -1,0 +1,2026 @@
+[
+	{
+		"id": "n3-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "明日の天気（　　）によると、午後から雨が降るそうだ。",
+		"choices": [
+			"予定",
+			"予報",
+			"予約",
+			"予習"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "天気予報: the weather forecast, which tells you about rain tomorrow afternoon. 予定 is one's own plan, 予約 a reservation and 予習 studying a lesson in advance; none of them combines with 天気 to mean a forecast.",
+			"ja": "「天気予報」は、これからの天気を知らせるものなので、雨が降るという情報に合う。「予定」は自分がこれからすること、「予約」は席や部屋を先に取っておくこと、「予習」は授業の前に勉強することで、「天気」と結びつかない。"
+		},
+		"tests": {
+			"word": {
+				"form": "予報",
+				"reading": "よほう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "雨が強くなったので、山に登るのを（　　）。",
+		"choices": [
+			"認めた",
+			"あきらめた",
+			"求めた",
+			"進めた"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "あきらめる: to give up, here climbing because of heavy rain. 認める is to admit or accept, 求める to ask for and 進める to move something forward; none makes sense with 登るのを after the rain got worse.",
+			"ja": "雨が強くなって山に登ることをやめたので「あきらめる」が合う。「認める」は正しいと受け入れること、「求める」はほしいと願うこと、「進める」は前に動かすことで、雨のために登山をやめる意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "あきらめる",
+				"reading": "あきらめる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "試合に一点差で負けて、とても（　　）。",
+		"choices": [
+			"厳しい",
+			"怪しい",
+			"珍しい",
+			"悔しい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "悔しい: frustrated, the feeling of losing by just one point. 厳しい (strict), 怪しい (suspicious) and 珍しい (rare) do not describe how you feel after a narrow defeat.",
+			"ja": "少しの差で負けて残念で腹立たしい気持ちを「悔しい」という。「厳しい」はきびしくて甘くないこと、「怪しい」は変で信じられないこと、「珍しい」はあまりないことで、負けたときの気持ちを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "悔しい",
+				"reading": "くやしい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "インターネットで（　　）を調べて、初めてケーキを焼いた。",
+		"choices": [
+			"レシート",
+			"レシピ",
+			"リスト",
+			"ラベル"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "レシピ: a recipe, which you look up to bake a cake. レシート is a receipt, リスト a list and ラベル a label; none tells you how to bake.",
+			"ja": "料理の材料や作り方を書いたものを「レシピ」という。「レシート」は買い物の後にもらう紙、「リスト」は一覧表、「ラベル」は物にはって名前などを書く紙で、ケーキの作り方はわからない。"
+		},
+		"tests": {
+			"word": {
+				"form": "レシピ",
+				"reading": "れしぴ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "授業中に（　　）お菓子を食べていたら、先生に見つかった。",
+		"choices": [
+			"ゆったり",
+			"はっきり",
+			"こっそり",
+			"すっきり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "こっそり: secretly, so that no one notices, which is why being found out matters. ゆったり (relaxed, roomy), はっきり (clearly) and すっきり (refreshed, neat) do not fit eating snacks in class without being seen.",
+			"ja": "人に知られないようにする様子を「こっそり」という。「ゆったり」は広くて楽な様子、「はっきり」はよくわかる様子、「すっきり」は気持ちがさわやかな様子で、「見つかった」という結果に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "こっそり",
+				"reading": "こっそり"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "その映画の最後の場面に（　　）して、涙が出た。",
+		"choices": [
+			"感想",
+			"感覚",
+			"感情",
+			"感動"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "感動する: to be deeply moved, which is why tears came. 感想 (impressions), 感覚 (a sense or sensation) and 感情 (emotion) are nouns that do not take する, so none can fill the gap.",
+			"ja": "心を強く動かされて涙が出たので「感動する」が合う。「感想」は思ったことを述べる内容、「感覚」は体や心で感じる働き、「感情」は気持ちそのもので、どれも「〜する」の形にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "感動",
+				"reading": "かんどう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "久しぶりに会った友達の背がとても伸びていて、（　　）。",
+		"choices": [
+			"驚いた",
+			"怒った",
+			"祈った",
+			"嫌った"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "驚く: to be surprised, as when a friend has grown much taller. 怒る (to get angry), 祈る (to pray) and 嫌う (to dislike) are not natural reactions to seeing that a friend has grown.",
+			"ja": "思っていなかったことを見て心が動くのを「驚く」という。「怒る」は腹を立てること、「祈る」は願うこと、「嫌う」はいやだと思うことで、友達の背が伸びたことへの反応として合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "驚く",
+				"reading": "おどろく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "窓から入る光が（　　）て、目を開けていられない。",
+		"choices": [
+			"くさく",
+			"あやしく",
+			"まぶしく",
+			"おとなしく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "まぶしい: dazzling, too bright to keep your eyes open. くさい (smelly), あやしい (suspicious) and おとなしい (quiet, well-behaved) do not describe light that hurts the eyes.",
+			"ja": "光が強くて目を開けにくいことを「まぶしい」という。「くさい」はいやなにおいがすること、「あやしい」は変な感じがすること、「おとなしい」は静かで落ち着いていることで、窓から入る光には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "まぶしい",
+				"reading": "まぶしい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "台風が来るので、ホテルの予約を（　　）した。",
+		"choices": [
+			"キャンセル",
+			"サービス",
+			"サイン",
+			"セット"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "キャンセルする: to cancel a reservation because a typhoon is coming. サービス (service), サイン (signing) and セット (setting) are not what you do to a hotel booking because of a storm.",
+			"ja": "台風のために予約を取り消したので「キャンセル」が合う。「サービス」は客のためにすること、「サイン」は名前を書くこと、「セット」は準備して置くことで、台風を理由にホテルの予約に対してすることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "キャンセル",
+				"reading": "きゃんせる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "駅で（　　）高校時代の友達に会った。",
+		"choices": [
+			"当然",
+			"自然",
+			"偶然",
+			"全然"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "偶然: by chance, meeting an old friend without planning to. 当然 (naturally, of course) and 自然 (naturally, spontaneously) do not mean by chance, and 全然 needs a negative.",
+			"ja": "思いがけずそうなることを「偶然」という。「当然」はそうなるのがあたりまえなこと、「自然」はひとりでにそうなること、「全然」は後ろに否定の形が来ることが多く、ここには合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "偶然",
+				"reading": "ぐうぜん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "友達の家に行ったが、（　　）で誰もいなかった。",
+		"choices": [
+			"空席",
+			"留守",
+			"満員",
+			"休憩"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "留守: nobody being at home, so no one was there. 空席 is an empty seat, 満員 means full of people (the opposite), and 休憩 is a short rest; none describes a house with no one at home.",
+			"ja": "家の人が出かけていて誰もいないことを「留守」という。「空席」は空いている席、「満員」は人がいっぱいなことで反対の意味、「休憩」は少し休むことで、家に誰もいない様子は表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "留守",
+				"reading": "るす"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "天気がいいので、洗濯物を外に（　　）。",
+		"choices": [
+			"冷やした",
+			"燃やした",
+			"濡らした",
+			"干した"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "干す: to hang laundry out to dry on a sunny day. 冷やす is to cool, 燃やす to burn and 濡らす to make wet; none is what you do with washing because the weather is good.",
+			"ja": "洗った服を日に当てて乾かすことを「干す」という。「冷やす」は冷たくすること、「燃やす」は火をつけて焼くこと、「濡らす」は水でぬらすことで、天気がいい日に洗濯物にすることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "干す",
+				"reading": "ほす"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この歌を聞くと、子どものころを思い出して（　　）気持ちになる。",
+		"choices": [
+			"懐かしい",
+			"詳しい",
+			"正しい",
+			"厳しい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "懐かしい: nostalgic, the feeling of remembering one's childhood. 詳しい (detailed), 正しい (correct) and 厳しい (strict) are not feelings brought on by an old song.",
+			"ja": "昔のことを思い出して心が温かくなる気持ちを「懐かしい」という。「詳しい」はよく知っていることや細かいところまでわかること、「正しい」はまちがいがないこと、「厳しい」は規則や態度などがゆるくなく、甘くないことで、思い出したときの気持ちではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "懐かしい",
+				"reading": "なつかしい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "仕事の（　　）で、夜よく眠れない日が続いている。",
+		"choices": [
+			"ストーリー",
+			"ストレス",
+			"スタート",
+			"ステージ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ストレス: stress, which can keep you awake at night. ストーリー is a story, スタート a start and ステージ a stage; none is a cause of sleepless nights.",
+			"ja": "仕事などで心や体が疲れて苦しい状態を「ストレス」といい、眠れない理由になる。「ストーリー」は話の内容、「スタート」は始まり、「ステージ」は舞台で、眠れない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ストレス",
+				"reading": "すとれす"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "何回説明を読んでも、（　　）わからない。",
+		"choices": [
+			"ずいぶん",
+			"ぜひ",
+			"ちっとも",
+			"たいてい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ちっとも〜ない: not at all, going with the negative わからない. ずいぶん (quite a lot) and たいてい (usually) do not stress a negative like this, and ぜひ (by all means) goes with requests and wishes.",
+			"ja": "「ちっとも」は後ろに否定の形が来て、少しも〜ないという意味になる。「ずいぶん」はかなり、「たいてい」はほとんどいつもという意味で「わからない」を強めない。「ぜひ」は「〜てください」「〜たい」などと使う。"
+		},
+		"tests": {
+			"word": {
+				"form": "ちっとも",
+				"reading": "ちっとも"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "レポートは（　　）の三日前に出し終わった。",
+		"choices": [
+			"申し込み",
+			"締め切り",
+			"受け取り",
+			"書き取り"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "締め切り: the deadline; the report was handed in three days before it. 申し込み is an application, 受け取り receiving something and 書き取り dictation practice; a report is not due by any of these.",
+			"ja": "レポートを出さなければならない最後の日を「締め切り」という。「申し込み」は参加などを願い出ること、「受け取り」は物をもらうこと、「書き取り」は聞いた言葉を書く練習で、レポートを出す日の基準にはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "締め切り",
+				"reading": "しめきり"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "お茶をいれるために、やかんでお湯を（　　）。",
+		"choices": [
+			"溶かした",
+			"増やした",
+			"沸かした",
+			"乾かした"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "沸かす: to boil water for tea. 溶かす is to melt or dissolve, 増やす to increase and 乾かす to dry; none is what you do to water in a kettle.",
+			"ja": "水を熱くして湯にすることを「沸かす」という。「溶かす」は固い物を液体にすること、「増やす」は数や量を多くすること、「乾かす」は水分をなくすことで、やかんのお湯には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "沸かす",
+				"reading": "わかす"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "ゆうべ見た夢は、おばけに追いかけられる（　　）夢だった。",
+		"choices": [
+			"惜しい",
+			"恐ろしい",
+			"激しい",
+			"貧しい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "恐ろしい: frightening, as a dream of being chased by a ghost is. 惜しい is \"so close\" or regrettable, 激しい violent or intense (rain, wind) and 貧しい poor; none naturally describes a nightmare.",
+			"ja": "おばけに追いかけられるのはとてもこわいので「恐ろしい」が合う。「惜しい」はもう少しなのに残念なこと、「激しい」は雨や風などの勢いが強いこと、「貧しい」はお金がないことで、夢の内容に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "恐ろしい",
+				"reading": "おそろしい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "夏までに三キロやせたいので、（　　）を始めて、甘いものをあまり食べないようにしている。",
+		"choices": [
+			"デザート",
+			"デザイン",
+			"データ",
+			"ダイエット"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ダイエット: a diet, which is why sweets are avoided. デザート is a dessert, デザイン a design and データ data; you cannot \"start\" any of these by cutting out sweets.",
+			"ja": "体重を減らすために食べる物を考えることを「ダイエット」という。「デザート」は食後の甘い物、「デザイン」は形や模様、「データ」は資料で、甘いものを食べない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ダイエット",
+				"reading": "だいえっと"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "医者に、（　　）お酒を飲まないように言われた。",
+		"choices": [
+			"まもなく",
+			"ようやく",
+			"やがて",
+			"しばらく"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "しばらく: for a while, a period during which you should not drink. まもなく (soon), ようやく (at last) and やがて (before long, eventually) talk about when something happens, not how long to avoid it.",
+			"ja": "少しの間という意味の「しばらく」が、お酒を飲まない期間を表す。「まもなく」はもうすぐ、「ようやく」はやっと、「やがて」はそのうちという意味で、医者の注意に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "しばらく",
+				"reading": "しばらく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "デパートで子どもが（　　）になって、店内放送で名前を呼ばれた。",
+		"choices": [
+			"他人",
+			"迷子",
+			"本人",
+			"個人"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "迷子になる: (of a child) to get lost, which is why the store announced the name. 他人 is a stranger, 本人 the person themselves and 個人 an individual; a child does not suddenly become any of these in a department store.",
+			"ja": "子どもが親とはぐれて道がわからなくなることを「迷子になる」という。「他人」は自分と関係のない人、「本人」はその人自身、「個人」は一人一人の人で、店内放送で呼ばれる理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "迷子",
+				"reading": "まいご"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "会社の帰りにスーパーに（　　）、夕飯の材料を買った。",
+		"choices": [
+			"渡って",
+			"座って",
+			"移って",
+			"寄って"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "寄る: to drop in somewhere on the way, here a supermarket on the way home. 渡る is to cross, 座る to sit and 移る to move to another place for good; none means stopping by a shop.",
+			"ja": "どこかへ行く途中でほかの所に少し行くことを「寄る」という。「渡る」は道や川の向こうへ行くこと、「座る」は腰をおろすこと、「移る」は場所を変えることで、帰りに店に行く意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "寄る",
+				"reading": "よる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎朝五時に起きるのは（　　）が、もう慣れた。",
+		"choices": [
+			"ゆるい",
+			"ぬるい",
+			"つらい",
+			"かたい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "つらい: hard to bear, as getting up at five every morning is. ゆるい (loose), ぬるい (lukewarm) and かたい (hard, stiff) describe objects or liquids, not how hard a habit is.",
+			"ja": "毎朝早く起きるのは体にも心にも苦しいので「つらい」が合う。「ゆるい」はきつくないこと、「ぬるい」は温度が少し低いこと、「かたい」はやわらかくないことで、早起きの大変さを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "つらい",
+				"reading": "つらい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "電車の中で大きな声で電話をするのは、（　　）が悪い。",
+		"choices": [
+			"メモ",
+			"マナー",
+			"ムード",
+			"モデル"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "マナーが悪い: bad manners, like talking loudly on the phone on a train. メモ is a note, ムード a mood or atmosphere and モデル a model; none is used with が悪い about behaviour in public.",
+			"ja": "人に迷惑をかけないための行い方を「マナー」といい、「マナーが悪い」と言う。「メモ」は書きとめたもの、「ムード」はその場の感じ、「モデル」は手本や服を見せる人で、電車での行いには合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "マナー",
+				"reading": "まなー"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "若い人が都会へ出ていって、この町は（　　）寂しくなっている。",
+		"choices": [
+			"そろそろ",
+			"まあまあ",
+			"ますます",
+			"なかなか"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ますます: more and more, as the town keeps losing young people. そろそろ (soon, it's about time), まあまあ (so-so) and なかなか (quite; or not easily, with a negative) do not express a growing change.",
+			"ja": "前よりもっとそうなる様子を「ますます」という。「そろそろ」はもうすぐ、「まあまあ」はだいたいよい程度、「なかなか」はかなりや、否定と使って簡単には〜ないという意味で、変化が強くなることを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ますます",
+				"reading": "ますます"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この町では毎年秋に、お祭りなどいろいろな（　　）が行われる。",
+		"choices": [
+			"行動",
+			"用事",
+			"記事",
+			"行事"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "行事: an event held regularly, such as a festival, and it is what が行われる fits. 行動 is a person's actions, 用事 a personal errand and 記事 a newspaper article; a town does not hold any of these every autumn.",
+			"ja": "お祭りのように決まった時期に行うもよおしを「行事」という。「行動」は人が何かをすること、「用事」は個人のしなければならないこと、「記事」は新聞などに書かれた文章で、町で毎年「行われる」ものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "行事",
+				"reading": "ぎょうじ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "大事な試験の前は、温かいお茶を飲むと気持ちが（　　）。",
+		"choices": [
+			"落ち着く",
+			"落ち込む",
+			"追いつく",
+			"思いつく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "落ち着く: to calm down, which a warm cup of tea helps you do. 落ち込む (to feel down) is the opposite effect, 追いつく is to catch up with someone and 思いつく to come up with an idea; none fits 気持ちが after a warm drink.",
+			"ja": "温かいお茶を飲んで心が静かになるので「落ち着く」が合う。「落ち込む」は元気がなくなることで反対、「追いつく」は前の人に並ぶこと、「思いつく」は考えが浮かぶことで、お茶を飲んだ結果として合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "落ち着く",
+				"reading": "おちつく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "一万円札しかないので、（　　）お金がない。",
+		"choices": [
+			"細かい",
+			"柔らかい",
+			"深い",
+			"固い"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "細かいお金: small change; with only a 10,000-yen note you have no coins or small notes. 柔らかい (soft), 深い (deep) and 固い (hard) are not used with お金.",
+			"ja": "小さい単位のお金を「細かいお金」という。「柔らかい」はかたくないこと、「深い」は底まで遠いこと、「固い」は力を入れても形が変わらないことで、「お金」と一緒に使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "細かい",
+				"reading": "こまかい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "読み終わった新聞は（　　）に出して、また紙として使われる。",
+		"choices": [
+			"リハーサル",
+			"リサイクル",
+			"リラックス",
+			"リクエスト"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "リサイクル: recycling, so old newspapers become paper again. リハーサル is a rehearsal, リラックス relaxing and リクエスト a request; none explains paper being reused.",
+			"ja": "使い終わった物を集めてもう一度使えるようにすることを「リサイクル」という。「リハーサル」は本番前の練習、「リラックス」は体や心を楽にすること、「リクエスト」はお願いで、新聞をまた紙にすることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "リサイクル",
+				"reading": "りさいくる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "試験に合格したと聞いて、（　　）した。",
+		"choices": [
+			"じっと",
+			"ぞっと",
+			"そっと",
+			"ほっと"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ほっとする: to feel relieved, as on hearing you passed. じっと (still, staring), ぞっと (shuddering with fear) and そっと (gently, quietly) do not express relief.",
+			"ja": "心配がなくなって安心する様子を「ほっとする」という。「じっと」は動かない様子、「ぞっと」はこわくて体が冷たくなる様子、「そっと」は静かにする様子で、合格を聞いたときの気持ちにならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ほっと",
+				"reading": "ほっと"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "父は朝から（　　）がいい。何かいいことがあったのだろう。",
+		"choices": [
+			"機会",
+			"気候",
+			"景気",
+			"機嫌"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "機嫌がいい: to be in a good mood, which matches something nice having happened. 機会 is a chance, 気候 the climate and 景気 the state of the economy; none describes a person's mood.",
+			"ja": "人の気分がよいことを「機嫌がいい」という。「機会」はちょうどよいとき、「気候」はその土地の一年の天気の様子、「景気」は経済の状態で、父の気分を表すことはできない。"
+		},
+		"tests": {
+			"word": {
+				"form": "機嫌",
+				"reading": "きげん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "夜になって急に（　　）きたので、上着を着た。",
+		"choices": [
+			"冷めて",
+			"消えて",
+			"冷えて",
+			"増えて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "冷える: (of the air) to get cold, which is why a jacket was put on. 冷める is used for hot things such as food or tea cooling down, 消える is to disappear and 増える to increase; none describes the night getting cold.",
+			"ja": "気温が下がって寒くなることを「冷える」という。「冷める」は熱い料理や飲み物がぬるくなること、「消える」はなくなること、「増える」は多くなることで、夜の寒さを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "冷える",
+				"reading": "ひえる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この川は（　　）ので、子どもでも安全に遊べる。",
+		"choices": [
+			"浅い",
+			"深い",
+			"激しい",
+			"怖い"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "浅い: shallow, which makes the river safe for children. 深い (deep) would make it dangerous, and a river that is 激しい (violent, rough) or 怖い (frightening) is not safe to play in either.",
+			"ja": "水が少なくて底まで近いことを「浅い」といい、子どもが安全に遊べる理由になる。「深い」は反対で危ない。「激しい」は流れの勢いが強いこと、「怖い」はおそろしいことで、どちらも安全に遊べる理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "浅い",
+				"reading": "あさい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "自転車のタイヤが（　　）して、家まで押して帰った。",
+		"choices": [
+			"パス",
+			"パンク",
+			"パック",
+			"ピンチ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "パンクする: (of a tyre) to go flat, so the bike had to be pushed home. パス (passing), パック (a pack) and ピンチ (a tight spot) are not things a tyre does.",
+			"ja": "タイヤに穴があいて空気がぬけることを「パンクする」という。「パス」は通ることや球を渡すこと、「パック」は入れ物、「ピンチ」は困った状態で、タイヤのことには使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "パンク",
+				"reading": "ぱんく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "父は文句を（　　）言いながら、皿を洗っていた。",
+		"choices": [
+			"ぼろぼろ",
+			"ぱらぱら",
+			"ぶつぶつ",
+			"ぐるぐる"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ぶつぶつ言う: to grumble in a low voice, which goes with 文句. ぼろぼろ (tattered), ぱらぱら (sprinkling, flipping pages) and ぐるぐる (round and round) do not describe complaining.",
+			"ja": "小さい声で文句を言う様子を「ぶつぶつ」という。「ぼろぼろ」は古くなってこわれた様子、「ぱらぱら」は雨が少し降る様子や本をめくる様子、「ぐるぐる」は回る様子で、文句の言い方を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぶつぶつ",
+				"reading": "ぶつぶつ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この店は料理がおいしくて、近所でも（　　）がいい。",
+		"choices": [
+			"判断",
+			"批判",
+			"評判",
+			"意見"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "評判がいい: to have a good reputation among people, here the neighbours. 判断 is a judgement one makes, 批判 criticism and 意見 an opinion; none is used with がいい to say that people speak well of a shop.",
+			"ja": "多くの人がよく言っていることを「評判がいい」という。「判断」は物事を考えて決めること、「批判」は悪い点を言うこと、「意見」は自分の考えで、店について「〜がいい」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "評判",
+				"reading": "ひょうばん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "電話番号を（　　）、知らない人にかけてしまった。",
+		"choices": [
+			"迎えて",
+			"越えて",
+			"数えて",
+			"間違えて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "間違える: to get something wrong, here a phone number, so a stranger answered. 迎える is to welcome or meet someone, 越える to go over and 数える to count; none explains calling the wrong person.",
+			"ja": "正しくないものを選んでしまうことを「間違える」という。「迎える」は来た人を待って会うこと、「越える」は上を通って向こうへ行くこと、「数える」は数を調べることで、知らない人にかけた理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "間違える",
+				"reading": "まちがえる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "このくつは小さくて（　　）ので、一つ大きいサイズに替えてもらった。",
+		"choices": [
+			"きつい",
+			"ゆるい",
+			"にがい",
+			"こい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "きつい: tight, as shoes that are too small are, which is why they were swapped for a bigger size. ゆるい (loose) is the opposite and does not follow from 小さくて, and にがい (bitter) and こい (strong, thick, of taste or colour) do not describe how shoes fit.",
+			"ja": "くつや服が小さくて体をしめつけることを「きつい」といい、大きいサイズに替えた理由になる。「ゆるい」はその反対で「小さくて」と合わない。「にがい」は味のこと、「こい」は味や色が強いことで、くつの大きさを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "きつい",
+				"reading": "きつい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "新聞記者が有名な歌手に（　　）して、記事を書いた。",
+		"choices": [
+			"インストール",
+			"イメージ",
+			"インタビュー",
+			"エネルギー"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "インタビューする: to interview someone, here a singer for an article. インストール is installing software, イメージ an image and エネルギー energy; none is done \"to\" a singer before writing an article.",
+			"ja": "記事を書くために人に会って話を聞くことを「インタビュー」という。「インストール」はパソコンにソフトを入れること、「イメージ」は心にうかぶ形、「エネルギー」は力で、歌手に対してすることではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "インタビュー",
+				"reading": "いんたびゅー"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　）宿題を終わらせて、一緒に遊びに行こう。",
+		"choices": [
+			"さっさと",
+			"ずっと",
+			"ほっと",
+			"じっと"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "さっさと: quickly, without wasting time, so that you can go and play. ずっと (all the time), ほっと (with relief, used as ほっとする) and じっと (still, without moving) do not fit finishing homework fast.",
+			"ja": "時間をかけずに早くする様子を「さっさと」という。「ずっと」は長く続く様子、「ほっと」は「ほっとする」の形で安心する様子、「じっと」は動かない様子で、早く宿題を終わらせて遊びに行くという文に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "さっさと",
+				"reading": "さっさと"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "歯が痛かったが、病院が休みだったので朝まで（　　）した。",
+		"choices": [
+			"我慢",
+			"遠慮",
+			"努力",
+			"用意"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "我慢する: to put up with pain until morning because the clinic was closed. 遠慮 is holding back out of politeness, 努力 working hard at something and 用意 getting ready; none means bearing pain.",
+			"ja": "痛みなどのつらいことにたえることを「我慢する」という。「遠慮」は相手に気をつかって控えること、「努力」は目標のためにがんばること、「用意」は準備することで、痛みにたえる意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "我慢",
+				"reading": "がまん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "庭に草がたくさん（　　）きたので、全部抜いた。",
+		"choices": [
+			"燃えて",
+			"生えて",
+			"震えて",
+			"抱えて"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "生える: (of grass or hair) to grow, so the weeds were pulled out. 燃える is to burn, 震える to shake and 抱える to hold in one's arms; none describes weeds coming up in a garden.",
+			"ja": "草や毛などが出てくることを「生える」という。「燃える」は火がついて焼けること、「震える」は体などが小さくゆれること、「抱える」は腕で持つことで、庭の草には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "生える",
+				"reading": "はえる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "毎日自分でお弁当を作っているなんて、（　　）ね。",
+		"choices": [
+			"ひどい",
+			"くさい",
+			"ずるい",
+			"えらい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "えらい: admirable; it praises someone for making their own lunch every day. ひどい (terrible), くさい (smelly) and ずるい (unfair, sly) would not be said as praise here.",
+			"ja": "毎日自分で弁当を作るのはりっぱなことなので、ほめる言葉の「えらい」が合う。「ひどい」はとても悪いこと、「くさい」はいやなにおいがすること、「ずるい」は自分だけ得をしようとすることで、ほめる言葉にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "えらい",
+				"reading": "えらい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "スマホを充電したいのですが、（　　）はどこにありますか。",
+		"choices": [
+			"コンテスト",
+			"コンセント",
+			"コンサート",
+			"コメント"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "コンセント: a power socket, needed to charge a phone. コンテスト is a contest, コンサート a concert and コメント a comment; they sound similar but none supplies electricity.",
+			"ja": "電気を取るために電気のコードをさす所を「コンセント」という。「コンテスト」は競争する会、「コンサート」は音楽会、「コメント」は意見で、音は似ているがスマホの充電には関係ない。"
+		},
+		"tests": {
+			"word": {
+				"form": "コンセント",
+				"reading": "こんせんと"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "初めてのデートで、胸が（　　）した。",
+		"choices": [
+			"どきどき",
+			"ぴかぴか",
+			"ころころ",
+			"ひらひら"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "胸がどきどきする: your heart pounds with nerves or excitement, as on a first date. ぴかぴか (shiny), ころころ (rolling) and ひらひら (fluttering) describe how things look or move, not a heartbeat.",
+			"ja": "緊張やうれしさで心臓が速く打つ様子を「どきどき」という。「ぴかぴか」は光る様子、「ころころ」は物が転がる様子、「ひらひら」は紙などがゆれて落ちる様子で、胸の様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "どきどき",
+				"reading": "どきどき"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "これは二人だけの（　　）だから、ほかの人には言わないでね。",
+		"choices": [
+			"現実",
+			"秘密",
+			"事実",
+			"内容"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "秘密: a secret, something you must not tell others. 現実 (reality), 事実 (a fact) and 内容 (content) do not belong to two people only, so 二人だけの〜だから言わないで makes no sense with them.",
+			"ja": "ほかの人に知られないようにしていることを「秘密」という。「現実」は実際の世の中のこと、「事実」は実際にあったこと、「内容」は中身で、「二人だけの〜だから言わないで」という文には合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "秘密",
+				"reading": "ひみつ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "白いシャツにカレーがついて、（　　）しまった。",
+		"choices": [
+			"破れて",
+			"崩れて",
+			"溶けて",
+			"汚れて"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "汚れる: to get dirty or stained, as a white shirt does with curry on it. 破れる is to tear, 崩れる to collapse and 溶ける to melt; curry does none of these to a shirt.",
+			"ja": "物にきたない物がついてきれいでなくなることを「汚れる」という。「破れる」は紙や布がさけること、「崩れる」は形がこわれて落ちること、「溶ける」は固い物が液体になることで、カレーがついた結果ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "汚れる",
+				"reading": "よごれる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "日本の夏は気温が高いうえに空気がじめじめしていて、（　　）。",
+		"choices": [
+			"寂しい",
+			"細長い",
+			"蒸し暑い",
+			"珍しい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "蒸し暑い: hot and humid, typical of a Japanese summer. 寂しい (lonely), 細長い (long and thin) and 珍しい (rare) do not describe hot, damp weather.",
+			"ja": "気温が高くて空気がしめっていることを「蒸し暑い」という。「寂しい」は一人で心細いこと、「細長い」は細くて長いこと、「珍しい」はあまりないことで、夏の天気を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "蒸し暑い",
+				"reading": "むしあつい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "朝の（　　）の時間は、電車がとても込む。",
+		"choices": [
+			"ランチ",
+			"ラスト",
+			"レジャー",
+			"ラッシュ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ラッシュ: the morning rush hour, when trains are packed. ランチ (lunch) is not in the morning, ラスト means the last one and レジャー is leisure; none describes the crowded commuting time.",
+			"ja": "通勤や通学で人が多く出かける時間を「ラッシュ」という。「ランチ」は昼ご飯、「ラスト」は最後、「レジャー」は休みの日の遊びで、朝に電車が込む時間を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ラッシュ",
+				"reading": "らっしゅ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "熱があって、立ち上がると（　　）する。",
+		"choices": [
+			"ふらふら",
+			"ぺこぺこ",
+			"ざあざあ",
+			"にこにこ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ふらふらする: to feel dizzy and unsteady, as when you stand up with a fever. ぺこぺこ (hungry, or bowing again and again), ざあざあ (pouring rain) and にこにこ (smiling) do not describe dizziness.",
+			"ja": "体に力が入らずしっかり立てない様子を「ふらふら」という。「ぺこぺこ」はおなかがすいた様子や何度も頭を下げる様子、「ざあざあ」は雨が強く降る様子、「にこにこ」はうれしそうに笑う様子で、熱のときの体の様子ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ふらふら",
+				"reading": "ふらふら"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "給料が安いことに（　　）を持っている社員が多い。",
+		"choices": [
+			"不便",
+			"不足",
+			"不幸",
+			"不満"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "不満を持つ: to be dissatisfied, here with a low salary. 不便 (inconvenience), 不足 (a shortage) and 不幸 (misfortune) are not feelings a person \"holds\" with を持つ about their pay.",
+			"ja": "思うようにならなくて満足できない気持ちを「不満」といい、「〜を持つ」と言う。「不便」は便利でないこと、「不足」は足りないこと、「不幸」は幸せでないことで、給料に対する気持ちを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "不満",
+				"reading": "ふまん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "誕生日にプレゼントをあげたら、妹はとても（　　）。",
+		"choices": [
+			"悲しんだ",
+			"喜んだ",
+			"苦しんだ",
+			"頼んだ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "喜ぶ: to be happy, the natural reaction to a birthday present. 悲しむ (to be sad) and 苦しむ (to suffer) are the opposite, and 頼む (to ask a favour) is not a reaction to a gift.",
+			"ja": "プレゼントをもらってうれしく思うので「喜ぶ」が合う。「悲しむ」は悲しく思うこと、「苦しむ」はつらい思いをすることで反対の気持ち、「頼む」はお願いすることで、プレゼントへの反応にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "喜ぶ",
+				"reading": "よろこぶ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "先生の話が長くて、（　　）な授業だった。",
+		"choices": [
+			"豊か",
+			"確か",
+			"新た",
+			"退屈"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "退屈: boring, as a class where the teacher talks too long can be. 豊か (rich, abundant), 確か (certain) and 新た (new) do not follow from a long talk.",
+			"ja": "話が長くておもしろくないので「退屈」が合う。「豊か」は物がたくさんあること、「確か」はまちがいないこと、「新た」は新しいことで、話が長い授業の様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "退屈",
+				"reading": "たいくつ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "明日から旅行なので、（　　）して眠れない。",
+		"choices": [
+			"ごろごろ",
+			"わくわく",
+			"ざらざら",
+			"ぐずぐず"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "わくわくする: to be excited about something coming, here a trip. ごろごろ (lazing about), ざらざら (rough to the touch) and ぐずぐず (dawdling) do not explain being too excited to sleep.",
+			"ja": "楽しいことを待って心がおどる様子を「わくわく」という。「ごろごろ」は何もしないで横になる様子、「ざらざら」は表面があらい様子、「ぐずぐず」はなかなか行動しない様子で、旅行の前に眠れない理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "わくわく",
+				"reading": "わくわく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼は英語が（　　）で、外国の会社で働いている。",
+		"choices": [
+			"ばたばた",
+			"ぶるぶる",
+			"ぺらぺら",
+			"とんとん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ぺらぺら: fluent, which helps him work for a foreign company. ばたばた (in a rush, flapping), ぶるぶる (shivering) and とんとん (tapping, knocking) do not describe language ability.",
+			"ja": "外国語を上手にすらすら話す様子を「ぺらぺら」という。「ばたばた」はいそがしく動く様子、「ぶるぶる」は寒さなどで震える様子、「とんとん」は軽くたたく音で、英語の力を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぺらぺら",
+				"reading": "ぺらぺら"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "弟とおもちゃのことで（　　）して、母にしかられた。",
+		"choices": [
+			"冗談",
+			"失礼",
+			"文句",
+			"けんか"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "けんかする: to quarrel, which is why mother scolded them. 冗談 is a joke and 文句 a complaint (both used with 言う, not する), and 失礼 means being rude; none means fighting over a toy.",
+			"ja": "おもちゃのことで言い争ったので「けんかする」が合う。「冗談」はふざけて言うこと、「文句」は不満を言うことで、どちらも「言う」と使う。「失礼」は礼儀に合わないことで、兄弟の争いは表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "けんか",
+				"reading": "けんか"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "進学か就職か、将来のことで（　　）いる。",
+		"choices": [
+			"痛んで",
+			"盗んで",
+			"悩んで",
+			"頼んで"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "悩む: to worry over a difficult question, here one's future. 痛む is to hurt (of the body), 盗む to steal and 頼む to ask a favour; none fits 将来のことで.",
+			"ja": "どうすればいいかわからなくて苦しむことを「悩む」という。「痛む」は体が痛くなること、「盗む」は人の物を取ること、「頼む」はお願いすることで、「将来のことで〜いる」に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "悩む",
+				"reading": "なやむ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "姉は料理が（　　）で、何でもおいしく作れる。",
+		"choices": [
+			"苦手",
+			"熱心",
+			"得意",
+			"必死"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "得意: good at something, which is why she can make anything tasty. 苦手 (bad at) contradicts the rest, 熱心 (eager) and 必死 (desperate) describe effort, and neither takes 料理が in this way.",
+			"ja": "上手にできることを「得意」という。「苦手」はうまくできないことで後の文と合わない。「熱心」は一生懸命なこと、「必死」は全力でがんばることで、「料理が〜で」の形で使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "得意",
+				"reading": "とくい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "平日の昼間の映画館は（　　）で、客は五人しかいなかった。",
+		"choices": [
+			"ぐらぐら",
+			"ぎらぎら",
+			"からから",
+			"がらがら"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "がらがら: nearly empty, with only five people in the cinema. ぐらぐら (wobbly), ぎらぎら (glaring) and からから (dried out, parched) look and sound similar but do not describe an empty place.",
+			"ja": "人がほとんどいなくて空いている様子を「がらがら」という。「ぐらぐら」はゆれて動く様子、「ぎらぎら」は強く光る様子、「からから」はかわいている様子で、客が少ないことを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "がらがら",
+				"reading": "がらがら"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "外は雨が（　　）降っていて、とても出かけられない。",
+		"choices": [
+			"ざあざあ",
+			"ぱらぱら",
+			"ふわふわ",
+			"がたがた"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ざあざあ: (rain) pouring down hard, too heavy to go out. ぱらぱら is light, scattered rain, which would not stop you going out, and ふわふわ (soft and fluffy) and がたがた (rattling) do not describe rain.",
+			"ja": "雨が強くたくさん降る様子を「ざあざあ」という。「ぱらぱら」は雨が少し降る様子で、出かけられない理由にならない。「ふわふわ」はやわらかく軽い様子、「がたがた」は物がゆれて音を立てる様子で、雨の降り方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ざあざあ",
+				"reading": "ざあざあ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "今回の旅行の一番の（　　）は、温泉に入ることだ。",
+		"choices": [
+			"目次",
+			"目上",
+			"目的",
+			"目薬"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "目的: the purpose of the trip, here bathing in a hot spring. 目次 is a table of contents, 目上 a person of higher rank and 目薬 eye drops; they share the kanji 目 but cannot be the aim of a trip.",
+			"ja": "何かをする理由やねらいを「目的」という。「目次」は本の内容の一覧、「目上」は自分より立場が上の人、「目薬」は目に入れる薬で、同じ「目」がつくが旅行のねらいにはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "目的",
+				"reading": "もくてき"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "春になったので、庭に桜の木を（　　）。",
+		"choices": [
+			"加えた",
+			"植えた",
+			"支えた",
+			"与えた"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "植える: to plant a tree in the garden. 加える (to add), 支える (to support, hold up) and 与える (to give) have the same ending but are not what you do with a young tree in spring.",
+			"ja": "木や花を土に入れて育てることを「植える」という。「加える」は足すこと、「支える」は倒れないように持つこと、「与える」は人に物をあげることで、庭に木を入れる意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "植える",
+				"reading": "うえる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この子は（　　）で、注意されるとすぐに直す。",
+		"choices": [
+			"素直",
+			"素敵",
+			"派手",
+			"乱暴"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "素直: obedient, accepting advice without arguing, so the child corrects things at once. 素敵 (lovely), 派手 (flashy) and 乱暴 (rough, violent) do not explain fixing things as soon as told.",
+			"ja": "人の言うことをそのまま聞くことを「素直」という。「素敵」はすばらしいこと、「派手」は色などが目立つこと、「乱暴」は力が強くあらいことで、注意されてすぐ直す理由にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "素直",
+				"reading": "すなお"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "新しく買ったくつは、私の足に（　　）だ。",
+		"choices": [
+			"すっかり",
+			"ぴったり",
+			"はっきり",
+			"しっかり"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ぴったり: a perfect fit, as new shoes are on my feet. すっかり (completely), はっきり (clearly) and しっかり (firmly, properly) are not used with 足に〜だ about size.",
+			"ja": "大きさなどがちょうど合う様子を「ぴったり」という。「すっかり」は全部そうなる様子、「はっきり」はよくわかる様子、「しっかり」はかたくて動かない様子やきちんとしている様子で、くつが足に合うことを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぴったり",
+				"reading": "ぴったり"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "使った道具は、元の場所に（　　）しまってください。",
+		"choices": [
+			"ぞっと",
+			"きちんと",
+			"はっと",
+			"ほっと"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "きちんと: neatly and properly, the way tools should be put back. ぞっと (shuddering with fear), はっと (with a sudden start) and ほっと (with relief) describe feelings, not how to put things away.",
+			"ja": "正しく、整った様子を「きちんと」という。「ぞっと」はこわくて体が冷える様子、「はっと」は急に気がつく様子、「ほっと」は安心する様子で、道具をしまうやり方を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "きちんと",
+				"reading": "きちんと"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "時間に（　　）があるので、駅の前でコーヒーでも飲んでいこう。",
+		"choices": [
+			"理由",
+			"自由",
+			"余裕",
+			"興味"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "時間に余裕がある: to have time to spare, so there is time for a coffee. 理由 (a reason), 自由 (freedom) and 興味 (interest) are not used with 時間に〜がある to say there is extra time.",
+			"ja": "時間が十分に残っていることを「時間に余裕がある」という。「理由」はわけ、「自由」は思うようにできること、「興味」はおもしろいと思って知りたくなる気持ちで、時間が残っている意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "余裕",
+				"reading": "よゆう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "会社まで遠かったので、駅の近くのアパートに（　　）。",
+		"choices": [
+			"引っ張った",
+			"引き出した",
+			"引っかけた",
+			"引っ越した"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "引っ越す: to move house, here closer to the station because work was far. 引っ張る (to pull), 引き出す (to pull out, withdraw) and 引っかける (to hook, hang on) all start with 引 but do not mean moving to a new home.",
+			"ja": "住む場所を変えることを「引っ越す」という。「引っ張る」は強く引くこと、「引き出す」は中から出すこと、「引っかける」は物にかけることで、同じ「引」がついても住む所を変える意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "引っ越す",
+				"reading": "ひっこす"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "静かな人だと思っていたが、話してみると（　　）におもしろい人だった。",
+		"choices": [
+			"意外",
+			"不安",
+			"適当",
+			"正確"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "意外に: surprisingly, different from what one had expected (a quiet person). 不安 (anxious), 適当 (suitable, or careless) and 正確 (accurate) do not express that contrast.",
+			"ja": "思っていたこととちがうことを「意外」という。「不安」は心配なこと、「適当」はちょうどいいことやいいかげんなこと、「正確」はまちがいがないことで、予想とのちがいを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "意外",
+				"reading": "いがい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "暑いので、（　　）をつけて部屋を涼しくした。",
+		"choices": [
+			"エアコン",
+			"エンジン",
+			"エプロン",
+			"エスカレーター"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "エアコン: an air conditioner, which you turn on to cool a room. エンジン is an engine, エプロン an apron and エスカレーター an escalator; none cools a room.",
+			"ja": "部屋を涼しくしたり暖かくしたりする機械を「エアコン」という。「エンジン」は車などを動かす機械、「エプロン」は料理のときに着るもの、「エスカレーター」は動く階段で、部屋を涼しくしない。"
+		},
+		"tests": {
+			"word": {
+				"form": "エアコン",
+				"reading": "えあこん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "疲れていて、授業中に（　　）窓の外を見ていた。",
+		"choices": [
+			"がっかり",
+			"びっくり",
+			"ぼんやり",
+			"ぐっすり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "ぼんやり: absent-mindedly, staring without thinking, as a tired student might. がっかり (disappointed), びっくり (surprised) and ぐっすり (sleeping soundly) do not describe a way of looking out of a window.",
+			"ja": "何も考えずに見ている様子を「ぼんやり」という。「がっかり」は残念に思う様子、「びっくり」は驚く様子、「ぐっすり」はよく眠る様子で、窓の外を見ている様子を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ぼんやり",
+				"reading": "ぼんやり"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "人気のラーメン屋の前に、長い（　　）ができていた。",
+		"choices": [
+			"列車",
+			"番組",
+			"距離",
+			"行列"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "行列ができる: a long line forms, as in front of a popular ramen shop. 列車 is a train, 番組 a TV or radio programme and 距離 a distance; none \"forms\" in front of a shop.",
+			"ja": "人がたくさん並んでいることを「行列」といい、「行列ができる」と言う。「列車」は電車などの乗り物、「番組」はテレビやラジオの放送、「距離」は二つの場所の間の長さで、店の前にできるものではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "行列",
+				"reading": "ぎょうれつ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "凍った道ですべって（　　）、足にけがをした。",
+		"choices": [
+			"転んで",
+			"運んで",
+			"結んで",
+			"選んで"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "転ぶ: to fall over, as you might on an icy road. 運ぶ (to carry), 結ぶ (to tie) and 選ぶ (to choose) share the ending but cannot cause an injury after slipping.",
+			"ja": "歩いていて倒れることを「転ぶ」という。「運ぶ」は物を持って移すこと、「結ぶ」はひもなどをつなぐこと、「選ぶ」はいくつかの中から決めることで、すべってけがをする話に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "転ぶ",
+				"reading": "ころぶ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼は寒さに強くて、冬でも半袖で（　　）だ。",
+		"choices": [
+			"平均",
+			"平気",
+			"平和",
+			"平等"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "平気: unbothered, fine in short sleeves even in winter. 平均 (average), 平和 (peaceful) and 平等 (equal) share the kanji 平 but do not describe not minding the cold.",
+			"ja": "つらいことがあっても気にしない様子を「平気」という。「平均」はいくつかの数をならした値、「平和」は戦争がないこと、「平等」はみんな同じであることで、寒さを気にしない意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "平気",
+				"reading": "へいき"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "週末は（　　）として、公園のごみ拾いをしている。",
+		"choices": [
+			"ボランティア",
+			"ライバル",
+			"ガイド",
+			"スター"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "ボランティア: a volunteer, someone who picks up litter in the park unpaid. ライバル is a rival, ガイド a guide and スター a star; none is a role you take on to clean a park.",
+			"ja": "お金をもらわずに人や社会のために働く人を「ボランティア」という。「ライバル」は競争する相手、「ガイド」は案内する人、「スター」は人気のある有名人で、公園のごみ拾いをする立場ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "ボランティア",
+				"reading": "ぼらんてぃあ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "さっきまで晴れていたのに、（　　）雨が降り出した。",
+		"choices": [
+			"特に",
+			"急に",
+			"別に",
+			"決して"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "急に: suddenly, contrasted with the clear sky a moment ago. 特に (especially) does not express a sudden change, and 別に (not particularly) and 決して (never) need a negative.",
+			"ja": "思っていなかったことが短い時間で起こる様子を「急に」という。「特に」はとりわけという意味で変化を表さない。「別に」と「決して」は後ろに否定の形が来るので、「降り出した」とは使えない。"
+		},
+		"tests": {
+			"word": {
+				"form": "急に",
+				"reading": "きゅうに"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "みんなの（　　）にこたえて、彼は試合で三点も取った。",
+		"choices": [
+			"期待",
+			"記念",
+			"機械",
+			"帰宅"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "期待にこたえる: to live up to people's hopes, here by scoring three goals. 記念 (commemoration), 機械 (a machine) and 帰宅 (going home) sound alike but cannot be \"answered\" with こたえる.",
+			"ja": "みんながよい結果を望んで待つことを「期待」といい、「期待にこたえる」と言う。「記念」は思い出として残すこと、「機械」は動く道具、「帰宅」は家に帰ることで、音は似ているが「〜にこたえる」とは使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "期待",
+				"reading": "きたい"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "りんごの皮を（　　）、小さく切って子どもに食べさせた。",
+		"choices": [
+			"かいて",
+			"はいて",
+			"むいて",
+			"まいて"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "むく: to peel, here the skin of an apple. かく is to write or scratch, はく to put on (shoes) or sweep, and まく to scatter or wind; none is done to an apple's skin before cutting it.",
+			"ja": "果物などの皮を取ることを「むく」という。「かく」は字を書くことやつめでこすること、「はく」はくつなどを身につけることやほうきでごみを集めること、「まく」は種などを散らすことや巻きつけることで、りんごの皮には使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "むく",
+				"reading": "むく"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この店の魚は（　　）で、刺身にしてもおいしい。",
+		"choices": [
+			"安心",
+			"正直",
+			"正確",
+			"新鮮"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "新鮮: fresh, the reason the fish can even be eaten raw. 安心 (feeling safe, relieved) describes a person's feelings, 正直 (honest) people, and 正確 (accurate) information or clocks; none describes fish good enough for sashimi.",
+			"ja": "とれたばかりで古くないことを「新鮮」といい、刺身にできる理由になる。「安心」は心配がないこと、「正直」はうそをつかないこと、「正確」は時計や情報などにまちがいがないことで、魚の状態を表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "新鮮",
+				"reading": "しんせん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼女はお母さんに（　　）で、よく姉妹にまちがえられる。",
+		"choices": [
+			"すっきり",
+			"がっかり",
+			"そっくり",
+			"こっそり"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "そっくり: looking exactly alike, which is why she and her mother are often taken for sisters. すっきり (refreshed, neat), がっかり (disappointed) and こっそり (secretly) do not describe resemblance.",
+			"ja": "形や顔がとてもよく似ている様子を「そっくり」という。「すっきり」はさわやかな様子、「がっかり」は残念に思う様子、「こっそり」は人に知られないようにする様子で、母と似ていることを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "そっくり",
+				"reading": "そっくり"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "たくさん練習したので、明日の発表には（　　）がある。",
+		"choices": [
+			"自身",
+			"自然",
+			"自信",
+			"自宅"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "自信がある: to feel confident, the result of a lot of practice. 自身 (oneself), 自然 (nature) and 自宅 (one's home) share the kanji 自 but do not mean confidence.",
+			"ja": "自分の力を信じる気持ちを「自信」という。「自身」は自分そのもの、「自然」は山や川など人が作ったものでないもの、「自宅」は自分の家で、同じ「自」がついても練習の結果の気持ちを表さない。"
+		},
+		"tests": {
+			"word": {
+				"form": "自信",
+				"reading": "じしん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "彼は困ったとき、いつも兄に（　　）。",
+		"choices": [
+			"頼る",
+			"送る",
+			"配る",
+			"移る"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "頼る: to rely on someone for help when in trouble. 送る (to send), 配る (to hand out) and 移る (to move) do not take 兄に in the sense of asking for help.",
+			"ja": "困ったときに人の助けを求めることを「頼る」という。「送る」は物や人を届けること、「配る」は一人一人に渡すこと、「移る」は場所を変えることで、「兄に〜」で助けを求める意味にならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "頼る",
+				"reading": "たよる"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "弟はゲームに（　　）になって、呼んでも返事をしない。",
+		"choices": [
+			"最中",
+			"途中",
+			"集中",
+			"夢中"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "夢中になる: to be absorbed in something, so he does not hear you call. 最中 (in the middle of) and 途中 (on the way, halfway) do not take になる like this, and 集中 is used as 集中する, not 集中になる.",
+			"ja": "ほかのことを忘れるほど何かに熱中することを「夢中になる」という。「最中」と「途中」は何かをしている間を表し、「〜に…になる」の形にならない。「集中」は「集中する」と使い、「集中になる」とは言わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "夢中",
+				"reading": "むちゅう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "道がわからなくて、駅の周りを三十分も（　　）した。",
+		"choices": [
+			"ころころ",
+			"ぽかぽか",
+			"ちくちく",
+			"うろうろ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "うろうろする: to wander around not knowing where to go, as when lost. ころころ (rolling), ぽかぽか (pleasantly warm) and ちくちく (prickly) do not describe walking about lost.",
+			"ja": "どこへ行けばいいかわからずにあちこち歩く様子を「うろうろ」という。「ころころ」は物が転がる様子、「ぽかぽか」は暖かい様子、「ちくちく」は小さく刺されるような痛みで、道に迷って歩く様子ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "うろうろ",
+				"reading": "うろうろ"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "目覚まし時計が鳴らなくて、（　　）してしまった。",
+		"choices": [
+			"寝坊",
+			"昼寝",
+			"早起き",
+			"居眠り"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "寝坊する: to oversleep, because the alarm did not ring. 昼寝 is a nap during the day, 早起き (getting up early) is the opposite, and 居眠り is dozing off when you should be awake; none follows from an alarm not ringing.",
+			"ja": "朝起きる時間より遅くまで寝てしまうことを「寝坊」という。「昼寝」は昼に少し寝ること、「早起き」は朝早く起きることで反対、「居眠り」は起きているべきときに眠ることで、目覚まし時計が鳴らなかった結果ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "寝坊",
+				"reading": "ねぼう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "週に二回、駅の近くの英会話教室に（　　）いる。",
+		"choices": [
+			"渡って",
+			"黙って",
+			"通って",
+			"曲がって"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "通う: to go somewhere regularly, here an English class twice a week. 渡る (to cross), 黙る (to fall silent) and 曲がる (to turn) do not describe attending a class regularly.",
+			"ja": "同じ場所に何度も行くことを「通う」といい、「週に二回」と合う。「渡る」は向こう側へ行くこと、「黙る」は話さなくなること、「曲がる」は進む方向を変えることで、教室に行き続ける意味はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "通う",
+				"reading": "かよう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "書類を何枚も書くのは（　　）だが、しかたがない。",
+		"choices": [
+			"面倒",
+			"丁寧",
+			"無事",
+			"安全"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "面倒: troublesome, as filling in many forms is. 丁寧 (careful, polite), 無事 (safe and sound) and 安全 (safe) do not describe a tiresome task that you do anyway.",
+			"ja": "手間がかかって、したくない気持ちを「面倒」という。「丁寧」は気をつけてきちんとすること、「無事」は問題なく終わること、「安全」は危なくないことで、「〜だが、しかたがない」に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "面倒",
+				"reading": "めんどう"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "この時計は仕組みが（　　）なので、子どもでも直せる。",
+		"choices": [
+			"豊富",
+			"単純",
+			"熱心",
+			"平和"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "単純: simple, not complicated, which is why even a child can repair the clock. 豊富 (plentiful) is said of amounts, not of how a mechanism is built, 熱心 (eager) describes people, and 平和 (peaceful) is not said of a mechanism.",
+			"ja": "しくみなどがこみいっていないことを「単純」といい、子どもでも直せる理由になる。「豊富」はたくさんあること、「熱心」は人が一生懸命なこと、「平和」は戦争などがなくおだやかなことで、時計の仕組みには合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "単純",
+				"reading": "たんじゅん"
+			}
+		}
+	},
+	{
+		"id": "n3-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "二時間も歩き続けたので、このへんで少し（　　）しよう。",
+		"choices": [
+			"休憩",
+			"苦労",
+			"失敗",
+			"遠慮"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "休憩する: to take a short rest, natural after walking for two hours. 苦労 (hardship) and 失敗 (failure) are not things you decide to do, and 遠慮 (holding back out of politeness) does not follow from being tired from walking.",
+			"ja": "仕事や運動の途中で少し休むことを「休憩」といい、二時間歩いた後に合う。「苦労」はつらい思いをすること、「失敗」はうまくいかないことで、自分から「しよう」とするものではない。「遠慮」は相手に気をつかって控えることで、歩き疲れた話に合わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "休憩",
+				"reading": "きゅうけい"
+			}
+		}
+	}
+]

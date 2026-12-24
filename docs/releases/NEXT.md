@@ -10,6 +10,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Specialised courses and a courses overview.** **Courses** now opens an overview with one card per course of your
+  workspace's language: the base course (the course you had) first, then specialised courses for one situation or
+  use, which mix words, grammar, notes and dialogues. Your progress in the base course stays as it was. Cards have room
+  for a picture; until a course has one, the card shows a word for it. The course you open last is the one **Continue
+  course** on Home follows. The roadmap's course picker is gone.
+- **Conjugation trainer for German, Spanish, Portuguese, Russian and Lithuanian.** Practice → Conjugation, so far
+  Japanese only, now drills the verbs you study in these languages too: it names a tense and a person (hablar,
+  pretérito indefinido, tú ___) and you type the form, or, for a new verb, it shows a form and you pick whose it is.
+  Russian stress marks, ё and Lithuanian accent marks are optional; Spanish and Portuguese accents count. Choose the
+  tenses in Settings → Study → More study options → Conjugation (present and the common past are on at the start, and the future too in Russian and Lithuanian).
+  German verbs have tables only in the German Wiktionary dictionary (Croatian meanings) for now.
 - **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now
   have fifteen short texts in each of these languages, five at each of A1, A2 and B1 (Korean: ten, at the Beginner and
   Intermediate levels): stories, dialogues and simple texts about everyday life
@@ -34,11 +45,21 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   agents acting as native Korean teachers (and a German reviewer), not yet by a person. The pictures come with the
   images packs, which now also map these Korean words. The words come from the Korean dictionary packs (`ko-words`,
   `krdict-en`), which arrive as remote packs with this release's data.
+- **The interface in Lithuanian.** qinqin now speaks lietuvių kalba: the web app, the server's mails, the Android
+  widget and shortcuts, and the Android first-run screen. A browser or phone set to Lithuanian gets it by default;
+  anyone can choose it in Settings → Account (Interface language) or per workspace. Lithuanian is also an explanation
+  language for the journal's AI. Translated and reviewed by AI agents acting as Lithuanian localisers and teachers; no
+  person has reviewed it yet (`docs/i18n/lt/`).
 - **Topics for Korean words (#209).** The 11,613 beginner and intermediate words of the Basic Korean Dictionary now
   have topics (food, family, transport …), so a Korean course can fill its units by theme; homographs are told apart
   (사과 the apple is food, the apology greetings). Most topics come from the dictionary's own semantic categories through
   a table written for qinqin, the rest were suggested by an agent; they are **suggested labels, checked in samples by agents acting as
   Korean teachers, not yet by a person**. They keep the dictionary's licence, CC BY-SA 2.0 KR, and are credited apart on the Sources page.
+- **Korean drills (#209).** Practice in a Korean workspace now has three drills that need no cards: **Particles**
+  (이/가, 은/는 or 을/를 after a noun in a short sentence), **Polite forms** (the polite present and past of common
+  verbs and adjectives, the ㅂ, ㄷ, ㅅ, 르, ㅎ and 으 irregulars included) and **Korean numbers** (native or
+  Sino-Korean before a counter: 세 개, 삼 층, 유월). Their sentences, verbs and counters were written for qinqin and
+  reviewed by agents acting as native-speaker teachers, not yet by a person.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
@@ -72,15 +93,24 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Pointing at a case form or a conjugated verb opens its word (vaikai: vaikas, skaitė: skaityti) through the form index
   (lt-forms), each word is drawn with its accent (vaikaĩ, knygàs), and the Words tab counts words by their dictionary
   form. Two Lithuanian news feeds are suggested: 15min and Bernardinai.lt. The browser add-on looks Lithuanian words up too.
-- **Lithuanian grammar** (#206): 88 grammar lessons for Standard Lithuanian explained in English, ≈ A1 to ≈ B1, from
-  the cases and tenses to participles, the padalyvis and reported speech, with fill-the-gap and word-order exercises.
+- **Lithuanian grammar** (#206): 88 grammar lessons for Standard Lithuanian explained in English, a sounds-and-spelling
+  level (letters, stress), then ≈ A1 to ≈ B1, from the cases and tenses to participles, the padalyvis and reported speech, with fill-the-gap and word-order exercises.
   Written by an AI model and reviewed by agents acting as native-speaker teachers, not yet by a person.
+- **Lithuanian theme decks** (#206): seven ready-made decks under Flashcards → Ready-made decks: survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs, 399 words
+  with titles and notes in English and German. They need the Lithuanian dictionary packs, including the AI-written words (13 of the words).
 - **Spanish groundwork (#207).** Search in a Spanish workspace ignores accents: `arbol` finds árbol and `nino` finds
   niño, after the words written exactly as typed (`ano` shows ano first, then año), on the server and in the offline
   dictionary. Typed answers on cards accept a missing accent with a correction unless it spells another word (ano for
   año is wrong). Spanish text is marked as the Spanish of Spain (`es-ES`), the variety the coming Spanish course
   teaches, so a voice from Spain reads it when the device has one; Settings → Audio says when only a Latin American
   voice is there. Project Gutenberg's Spanish books show up in the Reader's sources.
+- **A Korean course (#209).** The Course page of a Korean workspace has a course from the first letter of Hangul to
+  the intermediate level: a start section "Before the words" (the letters in groups, each opening the Hangul trainer,
+  syllable blocks, final consonants, the main sound changes and first phrases such as 안녕하세요, 감사합니다 and
+  주세요), then 20 beginner and 30 intermediate units, each with a theme, the Korean grammar lessons of its level, the
+  words your server's Korean levels place there and a short reading text (a café, a market, Chuseok, a trip to Jeju)
+  with English and German translations. Korean appears in Hangul only. Reviewed by AI agents acting as native-speaker
+  teachers of Korean (a Seoul teacher and a German teacher of Korean); no person has reviewed it.
 - **Learning Hangul, further.** The Scripts trainer adds the eleven double final consonants (값 [갑], 닭 [닥]), shows
   in Build a syllable how a block is said when its final changes ([갑] for 값), practises the sound changes in Read
   (음악 [으막], 한국말 [한궁말], 학교 [학꾜], 좋다 [조타]) with a short note on each rule, gives every word an English
@@ -149,6 +179,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   its pronouns written joined to it opens the verb, then each pronoun: *dámelo* is dar, me and lo, *levantarse* is
   levantar and se (its reflexive meaning first), *diciéndole* is decir and le. Words that only look like it stay
   themselves (*pelo*, *hola*). No Spanish news feeds are suggested yet.
+- **A Lithuanian course (#206).** A Lithuanian workspace gets a course from the first sounds to ≈ B1: a start section on the
+  letters, stress and the accent marks, greetings and numbers, then 37 units, each with its theme, grammar lessons and
+  a short reading text set in Lithuania with an English translation. The units fill with words from the estimated
+  Lithuanian levels once the Lithuanian data packs are installed. Reviewed by agents acting as Lithuanian teachers.
+- **Starter words for Lithuanian.** A Lithuanian workspace gets the Starter set: 148 everyday words with pictures
+  (katė, duona, medis, jūra...), each shown first with its picture and its accent marks (vaĩkas), then with the
+  picture as a hint, then as a normal card. Chosen for qinqin and reviewed by an agent acting as a teacher of
+  Standard Lithuanian.
 - **Spanish dictionaries now ship (#207).** The Spanish data packs for the Spanish of Spain arrive with this release's
   data: the words with their IPA of Spain, gender and conjugation tables (`es-words`), their English and German
   meanings from Wiktionary (`enwiktionary-es-en`, `dewiktionary-es-de`), the form index (`es-forms`), subtitle
@@ -159,6 +197,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.
+- **Malay practice drills without AI.** A Malay workspace gets two Practice drills built from the words you study:
+  **Verb prefixes** (choose membaca, dibaca or berjalan for the gap in a short sentence, with meN-'s sound changes:
+  menulis, menyapu, mengambil) and **Counting words** (tiga ___ kucing: orang, ekor, buah, biji, helai …). Written for
+  qinqin and reviewed by agents acting as teachers of Malaysian Malay.
+- **Better Malay meanings and IPA.** The Malay dictionary shows the everyday meaning first for 85 more frequent words
+  (perlu "to need to", kata "to say", jawab "to answer"), keeps the English word of a grouped meaning (apa: "What: used
+  as an interrogative pronoun"), leaves out dated meanings of words that have an everyday one, drops Malay phrases
+  listed as meanings, and gives IPA with stress marks (/səˈlamat ˈpaɡi/), also for words Wiktionary only writes
+  phonetically (maaf [ˈma.ʔaf]). Needs the refreshed Malay data packs.
 - **Ready-made Malay decks.** A Malay workspace gets seven theme decks under Flashcards → Ready-made decks: survival
   words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words
   that differ from Indonesian, words from English, and counting words, each with a short note in English or Malay.
@@ -208,6 +255,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in Japanese and English that says why the other choices are wrong. They were written by an AI model and checked by AI
   agents acting as test takers and teachers; no native speaker has reviewed them yet. A report shows the explanations in
   your interface language where the pack has it, otherwise in English.
+  **N2 and N3 exams** come from two more packs: `ja-exam-n2`, 568 questions of the 14 types of the N2 paper (with
+  spelling in kanji and word formation, 105 minutes), and `ja-exam-n3`, 584 questions of the 12 types of the N3 paper
+  (100 minutes), each about eight full exams, written and checked the same way. **N4 and N5** follow in `ja-exam-n4`
+  (456 questions, 80 minutes) and `ja-exam-n5` (344 questions, 60 minutes), also about eight full exams each. The report scores
+  each level against its own pass mark, and N4 and N5 count language knowledge and reading as one section, as the JLPT
+  does.
 - **A smoother start for new learners.** Setup asks where you're starting once; Home no longer asks again. The
   languages you didn't pick leave the switcher (only their untouched default workspaces; the server keeps any workspace
   that holds something). Accounts made by an administrator, by invitation or through single sign-on get Setup at
@@ -226,12 +279,21 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
   HSK 3 (`zh-exam-hsk3`, 181 questions, about five full exams): matching replies, words for the gaps, short texts with
   three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 155 questions, reading only), which
-  adds a new kind of question: sentences to put into the gaps of a text. The report scores each section out of 100 with an estimated pass at 60%. Exams are
+  adds a new kind of question: sentences to put into the gaps of a text; and HSK 1 and 2 (`zh-exam-hsk1`, 75
+  questions; `zh-exam-hsk2`, 100), with the pinyin over every word as on the papers. The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and
   checked by a reviewer who solved them blind; not yet reviewed by a native speaker.
+- **Word Salad, Cloze and Tones for one-character Chinese words.** 是, 我 and the other words written with one character
+  (the course's first units) now get Word Salad, Tone and Cloze cards in Study all, with example sentences from the new
+  bundled pack `zh-sentences-tatoeba-chars` (Tatoeba sentences of `zh-sentences-tatoeba` filed under 1,390 characters).
+  They still get one Writing card each, and no Reverse, Listening, Dictation or Speaking card.
 
 ## Fixes
 
+- Testing Malay as a new learner: Setup no longer offers Chinese and Japanese "(no dictionary installed)" on a server
+  where the administrator installed neither; Malay has the Malaysian flag; a pasted text starts a new chapter at
+  "Bab 1", "Kapitel 1", "Глава 1", "Capítulo 1", "1 skyrius", "Poglavlje 1" and "제1장" too (the hint no longer shows
+  only 第一章); and Home's level check no longer names only HSK and JLPT.
 - Writing characters is more forgiving of short strokes drawn with a finger: the wobble of a hand no longer counts
   against a short stroke more than against a long one, so a stroke like the second of 着 is accepted about 19 times in
   20 instead of 8 in 10. A stroke drawn backwards or out of order is still not accepted, and two dots drawn in one

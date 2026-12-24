@@ -51,7 +51,7 @@ func (sf senseFirst) apply(k string, ss []sense) bool {
 	if !ok {
 		return false
 	}
-	i := slices.IndexFunc(ss, func(s sense) bool { return strings.HasPrefix(s.gloss, start) })
+	i := slices.IndexFunc(ss, func(s sense) bool { return names(start, s) })
 	if i < 0 {
 		return false
 	}
@@ -59,4 +59,16 @@ func (sf senseFirst) apply(k string, ss []sense) bool {
 	copy(ss[1:i+1], ss[:i])
 	ss[0] = s
 	return true
+}
+
+// names reports whether a sense-first line's start names s: the start of
+// its gloss, with or without the heading the gloss is grouped under.
+func names(start string, s sense) bool {
+	return strings.HasPrefix(s.gloss, start) || strings.HasPrefix(s.plain, start)
+}
+
+// named reports whether sense-first.tsv names s as word k's first meaning.
+func (sf senseFirst) named(k string, s sense) bool {
+	start, ok := sf[k]
+	return ok && names(start, s)
 }

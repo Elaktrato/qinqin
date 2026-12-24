@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { buildExam, checkItem, grammarIndex, PackError, TYPES } from './build-exam-pack.mjs';
+import { buildExam, checkItem, checkPinyin, grammarIndex, PackError, TYPES } from './build-exam-pack.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const pack = join(root, 'plugins/data/ja-exam-n1');
@@ -18,6 +18,7 @@ test('items contract', () => {
 		let err = null;
 		try {
 			checkItem(structuredClone(c.item), c.level, null, c.choices ?? 4);
+			checkPinyin(c.item, c.pinyin === true);
 		} catch (e) {
 			if (!(e instanceof PackError)) throw e;
 			err = e;
@@ -38,7 +39,14 @@ test('the type list matches the Go one', () => {
 	);
 });
 
-for (const dir of [pack, join(root, 'plugins/data/zh-exam-hsk3'), join(root, 'plugins/data/zh-exam-hsk4')]) {
+for (const dir of [
+	pack,
+	join(root, 'plugins/data/ja-exam-n2'),
+	join(root, 'plugins/data/ja-exam-n3'),
+	join(root, 'plugins/data/ja-exam-n4'),
+	join(root, 'plugins/data/ja-exam-n5'),
+	...['hsk1', 'hsk2', 'hsk3', 'hsk4'].map((l) => join(root, `plugins/data/zh-exam-${l}`))
+]) {
 	test(`the committed exam.json of ${dir.split('/').at(-1)} is what the build writes`, () => {
 		const { text, warnings } = buildExam(dir, grammarIndex(root));
 		assert.equal(readFileSync(join(dir, 'exam.json'), 'utf8'), text);

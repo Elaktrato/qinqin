@@ -1,0 +1,11 @@
+{
+  "id": "lt-words",
+  "name": "Lithuanian words (Wiktionary)",
+  "version": "kaikki-2026-12-23+qinqin@bee5d78ee",
+  "type": "dictionary",
+  "language": "lt",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "Lithuanian words with their accent marks (the stressed syllable and its tone: acute, grave or tilde), part of speech, gender and their declension and conjugation tables, from [English Wiktionary](https://en.wiktionary.org) (and, for words it lacks, [German Wiktionary](https://de.wiktionary.org)) via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This pack holds no meanings: the meaning packs of one language each (enwiktionary-lt-en, dewiktionary-lt-de) add them. Names and inflected forms are left out (lt-forms indexes the forms). qinqin read the tables and accent marks automatically, without a person checking each; this may contain errors.",
+  "format": "json"
+}

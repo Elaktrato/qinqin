@@ -2,8 +2,10 @@
 // frame hides the bottom bar (lib/frame/barItems.ts).
 
 export type CourseRoute =
-	/** The roadmap of a course; null: the workspace's course. */
-	| { view: 'roadmap'; course: string | null }
+	/** The overview: the base course and the specialised courses of the workspace's language, as cards. */
+	| { view: 'overview' }
+	/** The roadmap of a course. */
+	| { view: 'roadmap'; course: string }
 	| { view: 'lesson'; course: string; unit: string; lesson: string }
 	| { view: 'test'; course: string; unit: string }
 	| { view: 'exam'; course: string; section: string }
@@ -21,11 +23,11 @@ function decode(part: string): string | null {
 	}
 }
 
-/** Reads the courses view from the URL part after /courses; anything unknown or undecodable is the roadmap. */
+/** Reads the courses view from the URL part after /courses; anything unknown or undecodable is the overview. */
 export function parseCourseRoute(rest: string): CourseRoute {
 	const raw = rest.split('/').filter((s) => s !== '');
 	const parts = raw.map(decode);
-	if (parts.some((p) => p === null)) return { view: 'roadmap', course: null };
+	if (parts.some((p) => p === null)) return { view: 'overview' };
 	const p = parts as string[];
 	if (p.length === 1 && p[0] !== PLAY) return { view: 'roadmap', course: p[0] };
 	if (p[0] === PLAY && p.length === 4) {
@@ -35,7 +37,7 @@ export function parseCourseRoute(rest: string): CourseRoute {
 	if (p[0] === PLAY && p.length === 5 && p[2] === 'section' && (p[4] === 'exam' || p[4] === 'placement')) {
 		return { view: p[4], course: p[1], section: p[3] };
 	}
-	return { view: 'roadmap', course: null };
+	return { view: 'overview' };
 }
 
 const enc = encodeURIComponent;
@@ -43,8 +45,10 @@ const enc = encodeURIComponent;
 /** The URL of a courses view. */
 export function courseHref(route: CourseRoute): string {
 	switch (route.view) {
+		case 'overview':
+			return '/courses';
 		case 'roadmap':
-			return route.course === null ? '/courses' : `/courses/${enc(route.course)}`;
+			return `/courses/${enc(route.course)}`;
 		case 'lesson':
 			return `/courses/${PLAY}/${enc(route.course)}/${enc(route.unit)}/${enc(route.lesson)}`;
 		case 'test':

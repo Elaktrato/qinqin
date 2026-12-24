@@ -1,0 +1,922 @@
+[
+	{
+		"id": "n4-orthography-0001",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__すいどう__が止まって、おふろに入れませんでした。",
+		"choices": [
+			"水動",
+			"水堂",
+			"水道",
+			"水通"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "水道 (すいどう): water supply, tap water. 動 and 堂 are also read どう, and 通 has the same road radical as 道, but 水動, 水堂 and 水通 are not words.",
+			"ja": "「水道」は、家などに水を送るしくみや、そこから出る水を表す。「動」「堂」も「どう」と読み、「通」は「道」と同じ部分を持っているが、「水動」「水堂」「水通」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "水道",
+				"reading": "すいどう"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0002",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "日本の__きもの__は、とてもきれいだと思います。",
+		"choices": [
+			"気物",
+			"起物",
+			"着物",
+			"帰物"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "着物 (きもの): kimono, traditional Japanese clothes. 着 is the き of 着る (to wear). 気, 起 and 帰 are also read き, but 気物, 起物 and 帰物 are not words.",
+			"ja": "「着物」は日本の昔からの服で、「着る」の「着」を使って書く。「気」「起」「帰」も「き」と読むが、「気物」「起物」「帰物」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "着物",
+				"reading": "きもの"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0003",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "デパートで新しい__ようふく__を買いました。",
+		"choices": [
+			"用服",
+			"曜服",
+			"海服",
+			"洋服"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "洋服 (ようふく): (Western-style) clothes. 洋 refers to Western countries here. 用 and 曜 are also read よう, and 海 has the same water radical as 洋, but 用服, 曜服 and 海服 are not words.",
+			"ja": "「洋服」はヨーロッパやアメリカから来た形の服のことで、「洋」はその国々を表す。「用」「曜」も「よう」と読み、「海」は「洋」と同じさんずいを持っているが、「用服」「曜服」「海服」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "洋服",
+				"reading": "ようふく"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0004",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "母が病気のとき、父が__かじ__をぜんぶしました。",
+		"choices": [
+			"家字",
+			"家時",
+			"家事",
+			"家地"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "家事 (かじ): housework, such as cooking, cleaning and washing. It is 'the work (事) of the house (家)'. 字, 時 and 地 can also be read じ, but 家字, 家時 and 家地 are not words.",
+			"ja": "「家事」は料理やそうじ、せんたくなど、家の中の仕事を表す。「家」の「事」と書く。「字」「時」「地」も「じ」と読むことがあるが、「家字」「家時」「家地」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "家事",
+				"reading": "かじ"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0005",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "今日の__ゆうはん__はカレーです。",
+		"choices": [
+			"夕飯",
+			"友飯",
+			"夕飲",
+			"有飯"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "夕飯 (ゆうはん): dinner, the evening meal. 飯 is the はん of ご飯. 友 and 有 are also read ゆう, and 飲 has the same left part as 飯, but 友飯, 有飯 and 夕飲 are not words.",
+			"ja": "「夕飯」は夕方や夜に食べるごはんで、「ご飯」の「飯」を使う。「友」「有」も「ゆう」と読み、「飲」は「飯」と左側が同じだが、「友飯」「有飯」「夕飲」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "夕飯",
+				"reading": "ゆうはん"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0006",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅の近くの店で__しょくりょうひん__を買いました。",
+		"choices": [
+			"食理品",
+			"食料品",
+			"食料員",
+			"飯料品"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "食料品 (しょくりょうひん): groceries, food products. 理 is also read り, 員 has the same top as 品 (口), and 飯 has the same left part as 食, but 食理品, 食料員 and 飯料品 are not words.",
+			"ja": "「食料品」は肉や魚、やさいなど、食べるための品物を表す。「理」も「り」と読み、「員」は「品」と同じ「口」を持ち、「飯」は「食」の形を持っているが、「食理品」「食料員」「飯料品」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "食料品",
+				"reading": "しょくりょうひん"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0007",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "レストランで、カレーとサラダを__ちゅうもん__しました。",
+		"choices": [
+			"注問",
+			"注文",
+			"注分",
+			"注聞"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "注文 (ちゅうもん): an order (in a shop or restaurant). 問 is also read もん, and 分 and 聞 share the ぶん reading of 文, but 注問, 注分 and 注聞 are not words.",
+			"ja": "「注文」は、店などでほしい物をたのむことを表す。「問」も「もん」と読み、「分」「聞」は「文」と同じ「ぶん」という読み方を持つが、「注問」「注分」「注聞」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "注文",
+				"reading": "ちゅうもん"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0008",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "このケーキ屋の__ほんてん__は東京にあります。",
+		"choices": [
+			"本転",
+			"木店",
+			"本店",
+			"本広"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "本店 (ほんてん): head shop, main store. 転 is also read てん, 木 looks like 本, and 広 looks like 店, but 本転, 木店 and 本広 are not words.",
+			"ja": "「本店」は、いくつか店がある中で中心になる店を表す。「転」も「てん」と読み、「木」は「本」に、「広」は「店」に形が似ているが、「本転」「木店」「本広」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "本店",
+				"reading": "ほんてん"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0009",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__ちゅうこ__の車を安く買いました。",
+		"choices": [
+			"中古",
+			"注古",
+			"昼古",
+			"中右"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "中古 (ちゅうこ): secondhand, used. 注 and 昼 are also read ちゅう, and 右 looks like 古, but 注古, 昼古 and 中右 are not words.",
+			"ja": "「中古」は、だれかが前に使ったことがある品物を表す。「注」「昼」も「ちゅう」と読み、「右」は「古」と形が似ているが、「注古」「昼古」「中右」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "中古",
+				"reading": "ちゅうこ"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0010",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "スーパーで__ぎゅうにく__を三百グラム買いました。",
+		"choices": [
+			"午肉",
+			"半肉",
+			"牛肉",
+			"手肉"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "牛肉 (ぎゅうにく): beef, the meat of a cow (牛). 午, 半 and 手 look like 牛, but 午肉, 半肉 and 手肉 are not words.",
+			"ja": "「牛肉」は牛の肉を表す。「午」「半」「手」は「牛」と形が似ているが、「午肉」「半肉」「手肉」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "牛肉",
+				"reading": "ぎゅうにく"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0011",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__やおや__で、トマトとたまねぎを買いました。",
+		"choices": [
+			"八白屋",
+			"八百屋",
+			"人百屋",
+			"八百家"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "八百屋 (やおや): greengrocer, vegetable shop. 白 looks like 百, 人 looks like 八, and 家 is also read や, but 八白屋, 人百屋 and 八百家 are not words.",
+			"ja": "「八百屋」はやさいやくだものを売る店を表す。「白」は「百」に、「人」は「八」に形が似ており、「家」も「や」と読むが、「八白屋」「人百屋」「八百家」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "八百屋",
+				"reading": "やおや"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0012",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "山の上は__くうき__がきれいです。",
+		"choices": [
+			"究気",
+			"空帰",
+			"空起",
+			"空気"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "空気 (くうき): air. 究 looks like 空, and 帰 and 起 are also read き, but 究気, 空帰 and 空起 are not words.",
+			"ja": "「空気」はわたしたちのまわりにあって、すっている気体を表す。「究」は「空」と形が似ており、「帰」「起」も「き」と読むが、「究気」「空帰」「空起」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "空気",
+				"reading": "くうき"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0013",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__たいふう__が来るので、明日は学校が休みになりました。",
+		"choices": [
+			"台風",
+			"体風",
+			"待風",
+			"始風"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "台風 (たいふう): typhoon. 体 and 待 can also be read たい, and 始 contains 台, but 体風, 待風 and 始風 are not words.",
+			"ja": "「台風」は夏から秋に来る、強い風と雨を表す。「体」「待」も「たい」と読み、「始」は「台」の形を持っているが、「体風」「待風」「始風」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "台風",
+				"reading": "たいふう"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0014",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "朝早く、木の上で__ことり__が歌っていました。",
+		"choices": [
+			"少鳥",
+			"子鳥",
+			"古鳥",
+			"小鳥"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "小鳥 (ことり): little bird. 小 (small) is read こ here. 少 looks like 小, and 子 and 古 are also read こ, but 少鳥, 子鳥 and 古鳥 are not words.",
+			"ja": "「小鳥」は小さい鳥を表し、「小」を「こ」と読む。「少」は「小」と形が似ており、「子」「古」も「こ」と読むが、「少鳥」「子鳥」「古鳥」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "小鳥",
+				"reading": "ことり"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0015",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "海には、いろいろな__いきもの__がすんでいます。",
+		"choices": [
+			"生き者",
+			"行き物",
+			"主き物",
+			"生き物"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "生き物 (いきもの): living thing, creature. 生 is the い of 生きる (to live). 行 is also read い (行く), 主 looks like 生, and 者 is also read もの, but 行き物, 主き物 and 生き者 are not words.",
+			"ja": "「生き物」は、人や犬、魚など、生きているものを表し、「生きる」の「生」を使う。「行」も「行く」で「い」と読み、「主」は「生」と形が似ており、「者」も「もの」と読むが、「行き物」「主き物」「生き者」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "生き物",
+				"reading": "いきもの"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0016",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "父は家を建てるために、__とち__を買いました。",
+		"choices": [
+			"土地",
+			"工地",
+			"上地",
+			"土知"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "土地 (とち): land, a plot of land. 工 and 上 look like 土, and 知 is also read ち, but 工地, 上地 and 土知 are not words.",
+			"ja": "「土地」は家を建てたり畑にしたりする地面を表す。「工」「上」は「土」と形が似ており、「知」も「ち」と読むが、「工地」「上地」「土知」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "土地",
+				"reading": "とち"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0017",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "きのうの__おおあめ__で、川の水が多くなりました。",
+		"choices": [
+			"犬雨",
+			"天雨",
+			"大電",
+			"大雨"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "大雨 (おおあめ): heavy rain. 犬 and 天 look like 大, and 電 contains 雨, but 犬雨, 天雨 and 大電 are not words.",
+			"ja": "「大雨」はたくさんふる雨を表す。「犬」「天」は「大」と形が似ており、「電」は「雨」の形を持っているが、「犬雨」「天雨」「大電」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "大雨",
+				"reading": "おおあめ"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0018",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この町の__じんこう__は、だんだん少なくなっています。",
+		"choices": [
+			"人口",
+			"人公",
+			"人考",
+			"人校"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "人口 (じんこう): population, literally 'people (人) and mouths (口)'. 公, 考 and 校 are also read こう, but 人公, 人考 and 人校 are not words.",
+			"ja": "「人口」は、ある国や町に住んでいる人の数を表す。「公」「考」「校」も「こう」と読むが、「人公」「人考」「人校」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "人口",
+				"reading": "じんこう"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0019",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__ぎんこう__でお金をおろしました。",
+		"choices": [
+			"銀校",
+			"銀高",
+			"銀行",
+			"金行"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "銀行 (ぎんこう): bank. 校 and 高 are also read こう, and 金 is the left part of 銀 (and also money), but 銀校, 銀高 and 金行 are not words.",
+			"ja": "「銀行」はお金をあずけたり出したりするところを表す。「校」「高」も「こう」と読み、「金」は「銀」の左側の形でお金も表すが、「銀校」「銀高」「金行」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "銀行",
+				"reading": "ぎんこう"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0020",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅の前に、高い__たてもの__がたくさんあります。",
+		"choices": [
+			"建物",
+			"建特",
+			"館物",
+			"建者"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "建物 (たてもの): building, from 建てる (to build). 特 has the same left part as 物, 館 can be read たて, and 者 is also read もの, but 建特, 館物 and 建者 are not words.",
+			"ja": "「建物」は家やビルなどを表し、「建てる」の「建」を使う。「特」は「物」と左側が同じで、「館」も「たて」と読むことがあり、「者」も「もの」と読むが、「建特」「館物」「建者」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "建物",
+				"reading": "たてもの"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0021",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この店では、__せいよう__の料理が食べられます。",
+		"choices": [
+			"西用",
+			"西曜",
+			"青洋",
+			"西洋"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "西洋 (せいよう): the West, Western countries. 用 and 曜 are also read よう, and 青 is also read せい, but 西用, 西曜 and 青洋 are not words.",
+			"ja": "「西洋」はヨーロッパやアメリカなどの国を表す。「用」「曜」も「よう」、「青」も「せい」と読むが、「西用」「西曜」「青洋」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "西洋",
+				"reading": "せいよう"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0022",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この道は工事中なので、車は__つうこう__できません。",
+		"choices": [
+			"通行",
+			"通校",
+			"週行",
+			"通考"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "通行 (つうこう): passing through, traffic. 校 and 考 are also read こう, and 週 looks like 通, but 通校, 通考 and 週行 are not words.",
+			"ja": "「通行」は人や車が道を通ることを表す。「校」「考」も「こう」と読み、「週」は「通」と形が似ているが、「通校」「通考」「週行」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "通行",
+				"reading": "つうこう"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0023",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅の近くに、新しい__えいがかん__ができました。",
+		"choices": [
+			"英画館",
+			"映画館",
+			"映画間",
+			"映画漢"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "映画館 (えいがかん): movie theater. 英 is also read えい, and 間 and 漢 are also read かん, but 英画館, 映画間 and 映画漢 are not words.",
+			"ja": "「映画館」は映画を見るところを表す。「英」も「えい」、「間」「漢」も「かん」と読むが、「英画館」「映画間」「映画漢」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "映画館",
+				"reading": "えいがかん"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0024",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "学校の帰りに__ほんや__によって、まんがを買いました。",
+		"choices": [
+			"本夜",
+			"本野",
+			"木屋",
+			"本屋"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "本屋 (ほんや): bookshop. 屋 is the や used for shops (as in パン屋). 夜 and 野 are also read や, and 木 looks like 本, but 本夜, 本野 and 木屋 are not words.",
+			"ja": "「本屋」は本を売る店で、「屋」は店を表す。「夜」「野」も「や」と読み、「木」は「本」と形が似ているが、「本夜」「本野」「木屋」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "本屋",
+				"reading": "ほんや"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0025",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__とっきゅう__にのれば、一時間早く着きます。",
+		"choices": [
+			"待急",
+			"特急",
+			"持急",
+			"特究"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "特急 (とっきゅう): limited express (train). 待 and 持 look like 特, and 究 is also read きゅう, but 待急, 持急 and 特究 are not words.",
+			"ja": "「特急」は、止まる駅が少なくて速い電車を表す。「待」「持」は「特」と形が似ており、「究」も「きゅう」と読むが、「待急」「持急」「特究」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "特急",
+				"reading": "とっきゅう"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0026",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "父は毎日__じどうしゃ__で会社に行きます。",
+		"choices": [
+			"白動車",
+			"自道車",
+			"自動車",
+			"自動社"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "自動車 (じどうしゃ): car, automobile. 白 looks like 自, 道 is also read どう, and 社 is also read しゃ, but 白動車, 自道車 and 自動社 are not words.",
+			"ja": "「自動車」はエンジンで動く車を表す。「白」は「自」と形が似ており、「道」も「どう」、「社」も「しゃ」と読むが、「白動車」「自道車」「自動社」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "自動車",
+				"reading": "じどうしゃ"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0027",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "つぎの__きゅうこう__は、この駅には止まりません。",
+		"choices": [
+			"急校",
+			"急行",
+			"意行",
+			"休行"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "急行 (きゅうこう): express train, which stops at fewer stations. 校 is also read こう, 意 looks like 急 (both have 心 at the bottom), and 休 is also read きゅう, but 急校, 意行 and 休行 are not words.",
+			"ja": "「急行」は、止まる駅が少なくて速い電車を表す。「校」も「こう」と読み、「意」は「急」と下の部分が同じで、「休」も「きゅう」と読むが、「急校」「意行」「休行」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "急行",
+				"reading": "きゅうこう"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0028",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "このホテルの__ちょうしょく__は七時からです。",
+		"choices": [
+			"朝食",
+			"長食",
+			"町食",
+			"朝飲"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "朝食 (ちょうしょく): breakfast, the morning (朝) meal (食). 長 and 町 are also read ちょう, and 飲 contains the shape of 食, but 長食, 町食 and 朝飲 are not words.",
+			"ja": "「朝食」は朝に食べるごはんを表す。「長」「町」も「ちょう」と読み、「飲」は「食」の形を持っているが、「長食」「町食」「朝飲」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "朝食",
+				"reading": "ちょうしょく"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0029",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "山の上から、きれいな__あさひ__が見えました。",
+		"choices": [
+			"朝目",
+			"朝白",
+			"朝火",
+			"朝日"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "朝日 (あさひ): the morning sun. 目 and 白 look like 日, and 火 is also read ひ, but 朝目, 朝白 and 朝火 are not words.",
+			"ja": "「朝日」は朝の太陽を表す。「目」「白」は「日」と形が似ており、「火」も「ひ」と読むが、「朝目」「朝白」「朝火」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "朝日",
+				"reading": "あさひ"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0030",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "かぜをひいているので、今日は__がいしゅつ__しないでください。",
+		"choices": [
+			"夕出",
+			"外出",
+			"多出",
+			"外発"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "外出 (がいしゅつ): going out (of the house). 夕 is the left part of 外 and 多 is made of two 夕, and 発 appears with 出 in 出発, but 夕出, 多出 and 外発 are not words.",
+			"ja": "「外出」は家などから外へ出かけることを表す。「夕」は「外」の左側の形で、「多」も「夕」を持ち、「発」は「出発」で「出」といっしょに使う字だが、「夕出」「多出」「外発」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "外出",
+				"reading": "がいしゅつ"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0031",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "学校の__かえりみち__に、友だちとアイスを食べました。",
+		"choices": [
+			"帰り通",
+			"帰り送",
+			"帰り道",
+			"帰り運"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "帰り道 (かえりみち): the way home. 道 is read みち here. 通, 送 and 運 share its road radical (しんにょう), but 帰り通, 帰り送 and 帰り運 are not words.",
+			"ja": "「帰り道」は家などへ帰るときの道を表し、「道」を「みち」と読む。「通」「送」「運」は「道」と同じしんにょうを持っているが、「帰り通」「帰り送」「帰り運」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "帰り道",
+				"reading": "かえりみち"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0032",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "弟は近くの__しょうがっこう__に通っています。",
+		"choices": [
+			"小学校",
+			"少学校",
+			"小字校",
+			"小学高"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "小学校 (しょうがっこう): elementary school. 少 looks like 小 and is also read しょう, 字 looks like 学, and 高 is also read こう, but 少学校, 小字校 and 小学高 are not words.",
+			"ja": "「小学校」は六さいから十二さいぐらいの子どもが通う学校を表す。「少」は「小」と形が似ていて「しょう」とも読み、「字」は「学」と形が似ており、「高」も「こう」と読むが、「少学校」「小字校」「小学高」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "小学校",
+				"reading": "しょうがっこう"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0033",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "山の上で見た__よぞら__は、とてもきれいでした。",
+		"choices": [
+			"夜究",
+			"夜空",
+			"夜室",
+			"世空"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "夜空 (よぞら): the night sky. 空 (sky) becomes ぞら here. 究 and 室 look like 空, and 世 is also read よ (as in 世の中), but 夜究, 夜室 and 世空 are not words.",
+			"ja": "「夜空」は夜の空を表し、「空」を「ぞら」と読む。「究」「室」は「空」と形が似ており、「世」も「世の中」で「よ」と読むが、「夜究」「夜室」「世空」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "夜空",
+				"reading": "よぞら"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0034",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "おばあさんは九十さいですが、とても__げんき__です。",
+		"choices": [
+			"言気",
+			"元帰",
+			"元気",
+			"元起"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "元気 (げんき): healthy, lively, full of energy. 言 can also be read げん, and 帰 and 起 are also read き, but 言気, 元帰 and 元起 are not words.",
+			"ja": "「元気」は体が強く、病気がなくて、生き生きしているようすを表す。「言」も「げん」と読むことがあり、「帰」「起」も「き」と読むが、「言気」「元帰」「元起」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "元気",
+				"reading": "げんき"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0035",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "駅の__ばいてん__で、新聞とお茶を買いました。",
+		"choices": [
+			"売店",
+			"買店",
+			"売天",
+			"読店"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "売店 (ばいてん): kiosk, a small shop in a station, hospital or school. 売 (to sell) is easy to mix up with 買 (to buy), 天 is also read てん, and 読 contains 売, but 買店, 売天 and 読店 are not words.",
+			"ja": "「売店」は駅や病院、学校などの中にある小さな店を表す。「売」は形の似た「買」とまちがえやすく、「天」も「てん」と読み、「読」は「売」の形を持っているが、「買店」「売天」「読店」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "売店",
+				"reading": "ばいてん"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0036",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "ひまなときは、へやで__おんがく__を聞いています。",
+		"choices": [
+			"音学",
+			"意楽",
+			"音楽",
+			"立楽"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "音楽 (おんがく): music. 楽 is read がく here. 学 is also read がく, and 意 and 立 look like 音, but 音学, 意楽 and 立楽 are not words.",
+			"ja": "「音楽」は歌やピアノなどの音で作るものを表し、「楽」を「がく」と読む。「学」も「がく」と読み、「意」「立」は「音」と形が似ているが、「音学」「意楽」「立楽」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "音楽",
+				"reading": "おんがく"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0037",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__ふゆやすみ__に、家族でスキーに行きました。",
+		"choices": [
+			"冬体み",
+			"冬休み",
+			"冬木み",
+			"終休み"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "冬休み (ふゆやすみ): winter holidays. 休 is the やす of 休む; 体 and 木 look like it. 終 contains 冬, but 冬体み, 冬木み and 終休み are not words.",
+			"ja": "「冬休み」は冬にある学校などの休みを表し、「休む」の「休」を使う。「体」「木」は「休」と形が似ており、「終」は「冬」の形を持っているが、「冬体み」「冬木み」「終休み」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "冬休み",
+				"reading": "ふゆやすみ"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0038",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この__おおどおり__をまっすぐ行くと、駅があります。",
+		"choices": [
+			"犬通り",
+			"大道り",
+			"大週り",
+			"大通り"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "大通り (おおどおり): main street, avenue. 犬 looks like 大, and 道 and 週 look like 通 (all three have the road radical), but 犬通り, 大道り and 大週り are not words.",
+			"ja": "「大通り」は町の中の広い道を表す。「犬」は「大」と形が似ており、「道」「週」は「通」と同じしんにょうを持っているが、「犬通り」「大道り」「大週り」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "大通り",
+				"reading": "おおどおり"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0039",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "毎日走って、__たいりょく__をつけています。",
+		"choices": [
+			"休力",
+			"待力",
+			"台力",
+			"体力"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "体力 (たいりょく): physical strength, stamina. 休 looks like 体, and 待 and 台 can also be read たい, but 休力, 待力 and 台力 are not words.",
+			"ja": "「体力」は体の強さや、長く動いてもつかれない力を表す。「休」は「体」と形が似ており、「待」「台」も「たい」と読むことがあるが、「休力」「待力」「台力」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "体力",
+				"reading": "たいりょく"
+			}
+		}
+	},
+	{
+		"id": "n4-orthography-0040",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__さかなや__で、さしみを買いました。",
+		"choices": [
+			"黒屋",
+			"魚屋",
+			"魚室",
+			"魚昼"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "魚屋 (さかなや): fish shop, fishmonger. 黒 looks like 魚 (both have four dots at the bottom), and 室 and 昼 look like 屋, but 黒屋, 魚室 and 魚昼 are not words.",
+			"ja": "「魚屋」は魚を売る店を表す。「黒」は「魚」と下の点が同じで、「室」「昼」は「屋」と形が似ているが、「黒屋」「魚室」「魚昼」という語はない。"
+		},
+		"tests": {
+			"word": {
+				"form": "魚屋",
+				"reading": "さかなや"
+			}
+		}
+	}
+]

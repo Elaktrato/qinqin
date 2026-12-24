@@ -1,0 +1,1474 @@
+[
+	{
+		"id": "n3-kanji-reading-0001",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "台風で飛行機が飛ばなくて、__空港__で一晩過ごした。",
+		"choices": [
+			"くこう",
+			"くうこう",
+			"くうごう",
+			"くっこう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "空港 is read くうこう: airport. Both 空 and 港 have long vowels (くう, こう), and 港 stays unvoiced here, so くこう and くうごう are wrong. くっこう adds a small っ that the word does not have.",
+			"ja": "「空港」は「くうこう」と読み、飛行機が出発したり着いたりするところを表す。「空」も「港」も音をのばし、「港」は濁らないので、「くこう」「くうごう」は誤り。「くっこう」のように「っ」が入ることもない。"
+		},
+		"tests": {
+			"word": {
+				"form": "空港",
+				"reading": "くうこう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0002",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "祖父は東北__地方__の小さな町に住んでいる。",
+		"choices": [
+			"ちぼう",
+			"じほう",
+			"ちほ",
+			"ちほう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "地方 is read ちほう: region, area. 地 is ち here (it is じ in words such as 地面), so じほう is wrong, and 方 is the long, unvoiced ほう, so ちぼう and ちほ are wrong.",
+			"ja": "「地方」は「ちほう」と読み、国の中の、ある広い場所を表す。「地」は「地面（じめん）」では「じ」と読むが、この語では「ち」となる。「方」は濁らずにのばして「ほう」と読むので、「ちぼう」「ちほ」も正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "地方",
+				"reading": "ちほう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0003",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "東京は日本の__首都__で、多くの会社が集まっている。",
+		"choices": [
+			"しゅど",
+			"しゅと",
+			"しゅとう",
+			"くびと"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "首都 is read しゅと: capital city. 都 is the short, unvoiced と, so しゅとう and しゅど are wrong. くびと uses the native reading of 首 (くび, neck), which this compound does not take.",
+			"ja": "「首都」は「しゅと」と読み、その国の中心となる町のことである。「都」は短く、濁らずに「と」と読むので、「しゅとう」「しゅど」は誤り。「首」を訓読みの「くび」で読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "首都",
+				"reading": "しゅと"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0004",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "コンサートの__会場__には、始まる一時間前から人が並んでいた。",
+		"choices": [
+			"かいじょ",
+			"かいしょう",
+			"かいじょう",
+			"かいば"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "会場 is read かいじょう: venue, hall. 場 is voiced and long here (じょう): かいしょう drops the voicing and かいじょ the long vowel. 場 is ば in words such as 場所 (ばしょ), but not in 会場.",
+			"ja": "「会場」は「かいじょう」と読み、会やイベントが行われる場所を表す。「場」は濁ってのばす「じょう」なので、「かいしょう」「かいじょ」は誤り。「場所（ばしょ）」のように「ば」と読む語もあるが、「会場」は「かいば」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "会場",
+				"reading": "かいじょう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0005",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "日曜日に__美術館__へ行って、有名な画家の絵を見た。",
+		"choices": [
+			"びじゅつかん",
+			"みじゅつかん",
+			"びじゅつがん",
+			"びじつかん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "美術館 is read びじゅつかん: art museum. 術 is じゅつ, with a small ゅ, so びじつかん is wrong, and 館 stays unvoiced かん, so びじゅつがん is wrong. 美 is the voiced び in this word, not み.",
+			"ja": "「美術館」は「びじゅつかん」と読み、絵などを集めて見せる建物を表す。「術」は「じゅつ」と読むので「びじつかん」は誤りで、「館」は濁らないので「びじゅつがん」も正しくない。「美」はこの語では濁って「び」と読み、「み」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "美術館",
+				"reading": "びじゅつかん"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0006",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "週末、友だちと__劇場__へミュージカルを見に行った。",
+		"choices": [
+			"げきじょう",
+			"げきしょう",
+			"げいじょう",
+			"けきじょう"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "劇場 is read げきじょう: theatre. 劇 is the voiced げき and 場 the voiced じょう, so けきじょう and げきしょう are wrong. げいじょう confuses 劇 with 芸 (げい).",
+			"ja": "「劇場」は「げきじょう」と読み、劇や音楽を見せる建物のことである。「劇」は濁って「げき」、「場」も濁って「じょう」となるので、「けきじょう」「げきしょう」は誤り。「げい」は「芸」の読み方で、「劇」ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "劇場",
+				"reading": "げきじょう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0007",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "道に迷って、駅とは反対の__方向__に歩いてしまった。",
+		"choices": [
+			"ほうごう",
+			"かたむき",
+			"ほこう",
+			"ほうこう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "方向 is read ほうこう: direction. Both kanji have long vowels and 向 is unvoiced, so ほこう and ほうごう are wrong. かたむき is 傾き (a slope, a lean), a different word, not a reading of 方向.",
+			"ja": "「方向」は「ほうこう」と読み、向かっている方を表す。「方」も「向」も音をのばし、「向」は濁らないので、「ほこう」「ほうごう」は誤り。「かたむき」は「傾き」と書く別の語で、「方向」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "方向",
+				"reading": "ほうこう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0008",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "地図で、今いる__位置__を確かめてから歩き出した。",
+		"choices": [
+			"いじ",
+			"いっち",
+			"いし",
+			"いち"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "位置 is read いち: position, location. It is two short syllables with no small っ; いっち is 一致 (agreement). 置 is ち, not じ or し, so いじ and いし are not readings of the word.",
+			"ja": "「位置」は「いち」と読み、物や人がある場所を表す。「いっち」は「一致」と書く別の語で、「位置」には「っ」は入らない。「置」は「ち」と読み、「じ」「し」とは読まないので、「いじ」「いし」も誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "位置",
+				"reading": "いち"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0009",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "引っ越したばかりなので、__近所__の人にあいさつに行った。",
+		"choices": [
+			"きんしょ",
+			"こんじょ",
+			"きんじょ",
+			"きんじょう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "近所 is read きんじょ: neighbourhood. 所 is the voiced, short じょ here; it is しょ in words such as 場所, but not in 近所, so きんしょ is wrong, and きんじょう adds a long vowel. 近 is never read こん.",
+			"ja": "「近所」は「きんじょ」と読み、家の近くを表す。「所」は「場所（ばしょ）」では「しょ」だが、この語では濁って「じょ」となるので、「きんしょ」は誤り。「きんじょう」は音をのばしすぎで、「近」を「こん」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "近所",
+				"reading": "きんじょ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0010",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "田舎で育った弟は、__都会__の生活にまだ慣れない。",
+		"choices": [
+			"とかい",
+			"とうかい",
+			"とがい",
+			"つかい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "都会 is read とかい: city. 都 is the short と, so とうかい is wrong, and 会 stays unvoiced, so とがい is wrong. 都 is つ in 都合 (つごう), but not in 都会.",
+			"ja": "「都会」は「とかい」と読み、人や建物が多いにぎやかな町を表す。「都」は短く「と」と読むので「とうかい」は誤りで、「会」も濁らないので「とがい」も正しくない。「都合（つごう）」では「つ」と読むが、「都会」は「つかい」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "都会",
+				"reading": "とかい"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0011",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "会社に着いたら、一階の__受付__で名前を言ってください。",
+		"choices": [
+			"じゅふ",
+			"うけづけ",
+			"うけとり",
+			"うけつけ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "受付 is read うけつけ: reception desk. The second part stays unvoiced (つけ), so うけづけ is wrong. うけとり is 受け取り (receipt, receiving), a different word, and じゅふ, with Sino-Japanese readings, is not a reading of 受付.",
+			"ja": "「受付」は「うけつけ」と読み、来た人の用事を聞く場所を表す。「付」は濁らずに「つけ」となるので、「うけづけ」は誤り。「うけとり」は「受け取り」と書く別の語で、音読みの「じゅふ」という読み方もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "受付",
+				"reading": "うけつけ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0012",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "来月、この町で__国際__会議が開かれる。",
+		"choices": [
+			"こくさい",
+			"こくざい",
+			"こくせい",
+			"こっさい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "国際 is read こくさい: international. 際 is the unvoiced さい, so こくざい is wrong, and 国 keeps its full こく here, so こっさい is wrong. 際 is never read せい.",
+			"ja": "「国際」は「こくさい」と読み、国と国との関係にかかわることを表す。「際」は濁らずに「さい」と読むので、「こくざい」は誤り。「国」はここでは「こく」のままで、「こっさい」とはならない。「際」を「せい」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "国際",
+				"reading": "こくさい"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0013",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "祖母は九十歳だが、__現在__も毎日畑で働いている。",
+		"choices": [
+			"げざい",
+			"げんさい",
+			"げんざい",
+			"けんざい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "現在 is read げんざい: now, at present. 在 is voiced here (ざい), so げんさい is wrong; 現 is the voiced げん, so けんざい is wrong, and げざい drops the ん.",
+			"ja": "「現在」は「げんざい」と読み、今の時点を表す。「在」はこの語では濁って「ざい」となるので「げんさい」は誤り。「現」も濁って「げん」と読むため「けんざい」は正しくなく、「げざい」は「ん」が抜けている。"
+		},
+		"tests": {
+			"word": {
+				"form": "現在",
+				"reading": "げんざい"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0014",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__過去__の失敗から学ぶことも大切だ。",
+		"choices": [
+			"かっこ",
+			"かこ",
+			"かきょ",
+			"かご"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "過去 is read かこ: the past. 去 is こ in this word; きょ is its reading in words such as 去年 (きょねん), so かきょ is wrong. かっこ adds a small っ and かご voices the second syllable.",
+			"ja": "「過去」は「かこ」と読み、過ぎた時のことを表す。「去」は「去年（きょねん）」では「きょ」と読むが、この語では「こ」となる。「かっこ」は「っ」が入っており、「かご」は濁っているので、どちらも誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "過去",
+				"reading": "かこ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0015",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この__週末__は、家族で温泉に行く予定だ。",
+		"choices": [
+			"しゅうばつ",
+			"しゅうすえ",
+			"しゅうまつ",
+			"しゅまつ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "週末 is read しゅうまつ: weekend. 週 has the long vowel しゅう, so しゅまつ is wrong, and 末 is the unvoiced まつ, not ばつ. すえ is the native reading of 末 and is not used in this compound.",
+			"ja": "「週末」は「しゅうまつ」と読み、週の終わりのことを表す。「週」はのばして「しゅう」と読むので「しゅまつ」は誤り。「末」は濁らずに「まつ」と読み、訓読みの「すえ」もこの語では使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "週末",
+				"reading": "しゅうまつ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0016",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "このセールの__期間__は、今月の二十日までです。",
+		"choices": [
+			"きがん",
+			"きけん",
+			"きかん",
+			"ごかん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "期間 is read きかん: period, term. 間 is the unvoiced かん here, so きがん is wrong; きけん is 危険 (danger), a different word. 期 is ご only in a very few words, never in 期間.",
+			"ja": "「期間」は「きかん」と読み、ある時からある時までの間を表す。「間」は濁らずに「かん」と読むので「きがん」は誤り。「きけん」は「危険」と書く別の語で、この語の「期」を「ご」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "期間",
+				"reading": "きかん"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0017",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__先日__は、お忙しいところありがとうございました。",
+		"choices": [
+			"さきひ",
+			"せんじつ",
+			"せんにち",
+			"ぜんじつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "先日 is read せんじつ: the other day. 日 is じつ in this word, not にち, so せんにち is wrong; ぜんじつ is 前日 (the day before), a different word. さきひ uses native readings that this compound does not take.",
+			"ja": "「先日」は「せんじつ」と読み、少し前のある日を表す。「日」はこの語では「じつ」と読み、「にち」とは読まない。「ぜんじつ」は「前日」と書く別の語で、「さきひ」という読み方もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "先日",
+				"reading": "せんじつ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0018",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__昨年__の夏は、雨が少なくてとても暑かった。",
+		"choices": [
+			"ざくねん",
+			"さくとし",
+			"さきねん",
+			"さくねん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "昨年 is read さくねん: last year. 昨 is さく, neither voiced (ざく) nor さき, and 年 is the Sino-Japanese ねん here, not the native とし.",
+			"ja": "「昨年」は「さくねん」と読み、「去年」の少しかたい言い方である。「昨」は濁らずに「さく」と読むので、「ざくねん」「さきねん」は誤り。「年」もこの語では「ねん」と読み、「とし」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "昨年",
+				"reading": "さくねん"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0019",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この図書館は、__平日__は夜八時まで開いている。",
+		"choices": [
+			"ひらじつ",
+			"へじつ",
+			"べいじつ",
+			"へいじつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "平日 is read へいじつ: weekday. 平 is the long, unvoiced へい, so へじつ and べいじつ are wrong, and ひらじつ uses the native reading ひら, which this compound does not take.",
+			"ja": "「平日」は「へいじつ」と読み、土曜・日曜・祝日以外の日を表す。「平」は濁らずにのばして「へい」と読むので、「へじつ」「べいじつ」は誤り。「平」を訓読みの「ひら」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "平日",
+				"reading": "へいじつ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0020",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "兄は__深夜__まで働くことが多い。",
+		"choices": [
+			"じんや",
+			"しんや",
+			"ふかや",
+			"しんよ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "深夜 is read しんや: late at night. 夜 is the Sino-Japanese や here; よ is a native reading (as in 夜中, よなか), so しんよ is wrong. 深 is the unvoiced しん, not じん, and ふかや uses the native reading of 深い, which this compound does not take.",
+			"ja": "「深夜」は「しんや」と読み、夜のおそい時間を表す。「夜」は「夜中（よなか）」では「よ」と読むが、この語では「や」となる。「深」は濁らずに「しん」と読むので「じんや」は誤りで、「ふかや」という読み方もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "深夜",
+				"reading": "しんや"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0021",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "日本に来た__最初__の年は、毎日が新しいことばかりだった。",
+		"choices": [
+			"さいしょう",
+			"さいそ",
+			"さいしょ",
+			"さいじょ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "最初 is read さいしょ: first, beginning. 初 is the short, unvoiced しょ, so さいしょう (最小, smallest) and さいじょ are wrong; そ is not a reading of 初.",
+			"ja": "「最初」は「さいしょ」と読み、いちばんはじめを表す。「初」は短く、濁らずに「しょ」と読む。「さいしょう」は「最小」と書く別の語で、「さいじょ」「さいそ」という読み方もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "最初",
+				"reading": "さいしょ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0022",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "__今後__も、どうぞよろしくお願いします。",
+		"choices": [
+			"こんごう",
+			"いまご",
+			"こんこう",
+			"こんご"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "今後 is read こんご: from now on. 後 is ご here; こう is its reading in words such as 後半 (こうはん), so こんこう is wrong. こんごう adds a long vowel, and いまご uses the native いま, which this compound does not take.",
+			"ja": "「今後」は「こんご」と読み、これから先を表す。「後」は「後半（こうはん）」では「こう」と読むが、この語では「ご」となる。「こんごう」は音をのばしすぎで、「今」を訓読みの「いま」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "今後",
+				"reading": "こんご"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0023",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "電車の出発__時刻__が、雪のために変わった。",
+		"choices": [
+			"じこく",
+			"じごく",
+			"ちこく",
+			"じかく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "時刻 is read じこく: (clock) time, here the departure time. 刻 is the unvoiced こく, so じごく (地獄, hell) is wrong; ちこく is 遅刻 (being late), a different word, and じかく is not a reading of 時刻.",
+			"ja": "「時刻」は「じこく」と読み、何時何分という時を表す。「刻」は濁らずに「こく」と読むので、「じごく」は誤り。「ちこく」は「遅刻」と書く別の語で、「じかく」という読み方もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "時刻",
+				"reading": "じこく"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0024",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "試験が終わった__翌日__は、昼までゆっくり寝ていた。",
+		"choices": [
+			"よくにち",
+			"ようじつ",
+			"よくしつ",
+			"よくじつ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "翌日 is read よくじつ: the next day. 日 is じつ in this word, not にち, so よくにち is wrong; 翌 is read よく, not よう, so ようじつ is wrong, and 日 is voiced (じつ), so よくしつ is wrong.",
+			"ja": "「翌日」は「よくじつ」と読み、ある日の次の日を表す。「日」はこの語では「じつ」と読み、「にち」とは読まないので、「よくにち」は誤り。「翌」は「よく」と読むので「ようじつ」も正しくなく、「日」は濁るので「よくしつ」も誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "翌日",
+				"reading": "よくじつ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0025",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "重い荷物を運んだので、__背中__が痛い。",
+		"choices": [
+			"せなが",
+			"はいちゅう",
+			"せなか",
+			"せいなか"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "背中 is read せなか: back (of the body). It uses the native readings せ and なか with no voicing, so せなが is wrong, and せいなか adds a long vowel. はいちゅう uses Sino-Japanese readings, which this word does not take.",
+			"ja": "「背中」は「せなか」と読み、体のうしろ側を表す。訓読みで「せ」「なか」と読み、「なか」は濁らないので「せなが」は誤り。「せいなか」は音をのばしすぎで、音読みの「はいちゅう」という読み方もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "背中",
+				"reading": "せなか"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0026",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "合格を知った妹は、明るい__表情__で帰ってきた。",
+		"choices": [
+			"ひょじょう",
+			"ひょうじょ",
+			"ひょうじょう",
+			"ひょうしょう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "表情 is read ひょうじょう: facial expression. 情 is voiced and long here (じょう), so ひょうしょう and ひょうじょ are wrong, and 表 also has the long vowel ひょう, so ひょじょう is wrong.",
+			"ja": "「表情」は「ひょうじょう」と読み、気持ちが表れた顔のようすを表す。「情」は濁ってのばす「じょう」なので、「ひょうしょう」「ひょうじょ」は誤り。「表」ものばして「ひょう」と読むため、「ひょじょう」も正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "表情",
+				"reading": "ひょうじょう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0027",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "久しぶりに運動したら、次の日__全身__が痛くなった。",
+		"choices": [
+			"ぜんみ",
+			"ぜんじん",
+			"ぜしん",
+			"ぜんしん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "全身 is read ぜんしん: the whole body. 身 is the unvoiced しん, so ぜんじん is wrong; 全 ends in ん, so ぜしん is wrong, and み, the native reading of 身, is not used in this compound.",
+			"ja": "「全身」は「ぜんしん」と読み、体全体を表す。「身」は濁らずに「しん」と読むので「ぜんじん」は誤りで、「全」は「ぜん」と読むので「ぜしん」も正しくない。訓読みの「み」もこの語では使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "全身",
+				"reading": "ぜんしん"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0028",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "弟は一年で__身長__が十センチも伸びた。",
+		"choices": [
+			"しんじょう",
+			"しんちょ",
+			"しんちょう",
+			"みちょう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "身長 is read しんちょう: (body) height. 長 is the long, unvoiced ちょう, so しんちょ and しんじょう are wrong. 身 is み as a word on its own, but in this compound it is しん.",
+			"ja": "「身長」は「しんちょう」と読み、背の高さを表す。「長」は濁らずにのばす「ちょう」なので、「しんちょ」「しんじょう」は誤り。「身」は「み」とも読むが、この語では「しん」となる。"
+		},
+		"tests": {
+			"word": {
+				"form": "身長",
+				"reading": "しんちょう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0029",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "毎朝、起きてすぐに__体重__を量っている。",
+		"choices": [
+			"たいじゅう",
+			"たいしゅう",
+			"たいちょう",
+			"たいじゅ"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "体重 is read たいじゅう: body weight. たいちょう is 体調 (physical condition), a different word; 重 is not ちょう in 体重. たいしゅう drops the voicing and たいじゅ the long vowel.",
+			"ja": "「体重」は「たいじゅう」と読み、体の重さを表す。「たいちょう」は「体調」と書く別の語で、「体重」の読み方ではない。「たいしゅう」は濁点がなく、「たいじゅ」は音が短いので、どちらも誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "体重",
+				"reading": "たいじゅう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0030",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "テニスをしていて、__手首__を痛めてしまった。",
+		"choices": [
+			"てっくび",
+			"しゅくび",
+			"てぐび",
+			"てくび"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "手首 is read てくび: wrist. 首 stays unvoiced (くび) in this word, so てぐび is wrong, and there is no small っ (てっくび). しゅ is the Sino-Japanese reading of 手 and is not used here.",
+			"ja": "「手首」は「てくび」と読み、手と腕のつながるところを表す。この語では「首」は濁らずに「くび」となるので、「てぐび」は誤り。「てっくび」のように「っ」は入らず、「手」を音読みの「しゅ」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "手首",
+				"reading": "てくび"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0031",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "急に大きな音がして、__心臓__が止まるかと思った。",
+		"choices": [
+			"しんそう",
+			"しんぞう",
+			"しんぞ",
+			"しんどう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "心臓 is read しんぞう: heart (the organ). 臓 is voiced and long (ぞう), so しんそう and しんぞ are wrong. 臓 is never read どう, so しんどう is not a reading of this word either.",
+			"ja": "「心臓」は「しんぞう」と読み、血を体中に送るはたらきをする体の一部を表す。「臓」は濁ってのばす「ぞう」なので、「しんそう」「しんぞ」は誤り。「臓」を「どう」と読むこともないので、「しんどう」も正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "心臓",
+				"reading": "しんぞう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0032",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "姉は__両手__に買い物袋を持って帰ってきた。",
+		"choices": [
+			"りょうて",
+			"りょうで",
+			"りょうしゅ",
+			"りょて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "両手 is read りょうて: both hands. 手 stays unvoiced て, so りょうで is wrong; りょうしゅ uses the Sino-Japanese reading of 手, which this word does not take, and りょて drops the long vowel of 両.",
+			"ja": "「両手」は「りょうて」と読み、左右の手を表す。「手」は濁らずに「て」と読むので「りょうで」は誤り。この語では「手」を音読みの「しゅ」と読むこともなく、「りょて」は「両」の音が短すぎる。"
+		},
+		"tests": {
+			"word": {
+				"form": "両手",
+				"reading": "りょうて"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0033",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "「__顔色__が悪いけど、大丈夫？」と友だちに聞かれた。",
+		"choices": [
+			"がおいろ",
+			"かおいろ",
+			"かおしょく",
+			"かおしき"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "顔色 is read かおいろ: complexion, how someone's face looks. 色 takes its native reading いろ here, not しょく or しき, so かおしょく and かおしき are wrong, and 顔 is the unvoiced かお, so がおいろ is wrong.",
+			"ja": "「顔色」は「かおいろ」と読み、顔の色やようすを表す。この語の「色」は訓読みの「いろ」で、「しょく」「しき」とは読まない。「顔」は濁らずに「かお」と読むので、「がおいろ」も誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "顔色",
+				"reading": "かおいろ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0034",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "毎晩遅くまでスマホを見ていたら、__視力__が下がってしまった。",
+		"choices": [
+			"じりょく",
+			"しりき",
+			"しりょく",
+			"しりょう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "視力 is read しりょく: eyesight. 力 is りき in some words, but in 視力 it is りょく, so しりき is wrong. 視 is the unvoiced し, so じりょく is wrong, and しりょう is 資料 (materials), a different word.",
+			"ja": "「視力」は「しりょく」と読み、目で物を見る力を表す。「力」はこの語では「りょく」と読み、「りき」とは読まない。「視」は濁らないので「じりょく」は誤りで、「しりょう」は「資料」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "視力",
+				"reading": "しりょく"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0035",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "熱が下がらないので、今日は学校を__欠席__することにした。",
+		"choices": [
+			"けっせき",
+			"けつせき",
+			"けっぜき",
+			"かけせき"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "欠席 is read けっせき: being absent (from school or a meeting). けつ becomes けっ before せ, so けつせき is wrong, and 席 stays unvoiced せき, so けっぜき is wrong. かけ is the native reading of 欠 (as in 欠ける) and is not used in this word.",
+			"ja": "「欠席」は「けっせき」と読み、学校や会などを休むことを表す。「欠」は「せ」の前で「けっ」となるので、「けつせき」は誤り。「席」は濁らずに「せき」と読むため「けっぜき」も正しくなく、「欠ける」の「かけ」もこの語では使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "欠席",
+				"reading": "けっせき"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0036",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "妹は今年の四月に小学校に__入学__した。",
+		"choices": [
+			"にゅうがく",
+			"にゅうかく",
+			"にゅがく",
+			"いりがく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "入学 is read にゅうがく: entering a school. 入 has the long vowel にゅう, so にゅがく is wrong, and 学 is voiced がく here, so にゅうかく is wrong. いり is a native reading of 入 (as in 入り口) and is not used in this word.",
+			"ja": "「入学」は「にゅうがく」と読み、学校に入って学生になることを表す。「入」はのばして「にゅう」と読むので「にゅがく」は誤り。「学」はここでは濁って「がく」となるため「にゅうかく」も正しくなく、訓読みの「いり」も使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "入学",
+				"reading": "にゅうがく"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0037",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "大学の__講義__は、一回九十分だ。",
+		"choices": [
+			"こうき",
+			"こうぎ",
+			"ごうぎ",
+			"こぎ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "講義 is read こうぎ: lecture. 講 is the long, unvoiced こう, so ごうぎ and こぎ are wrong, and 義 is voiced ぎ, so こうき is wrong.",
+			"ja": "「講義」は「こうぎ」と読み、大学などで先生が話して教えることを表す。「講」は濁らずにのばす「こう」なので、「ごうぎ」「こぎ」は誤り。「義」は濁って「ぎ」と読むので、「こうき」も正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "講義",
+				"reading": "こうぎ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0038",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "先生は__黒板__に大きな字で問題を書いた。",
+		"choices": [
+			"くろいた",
+			"こくばん",
+			"こっぱん",
+			"こくはん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "黒板 is read こくばん: blackboard. 板 is voiced ばん here, so こくはん is wrong, and 黒 keeps its full こく, so こっぱん is wrong. くろいた uses the native readings of both kanji, which this word does not take.",
+			"ja": "「黒板」は「こくばん」と読み、教室で先生が字を書く板を表す。「板」はこの語では濁って「ばん」となるので、「こくはん」は誤り。「こっぱん」のように「っ」にはならず、訓読みの「くろいた」とも読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "黒板",
+				"reading": "こくばん"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0039",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "新しい__学期__が始まって、クラスの席が変わった。",
+		"choices": [
+			"がくき",
+			"がっぎ",
+			"がき",
+			"がっき"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "学期 is read がっき: school term. がく becomes がっ before き, so がくき is wrong, and がき drops the small っ. 期 stays unvoiced, so がっぎ is wrong.",
+			"ja": "「学期」は「がっき」と読み、学校の一年をいくつかに分けた期間を表す。「学」は「き」の前で「がっ」となるので、「がくき」は誤りで、「がき」は「っ」が抜けている。「期」は濁らないので、「がっぎ」も正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "学期",
+				"reading": "がっき"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0040",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "高校のとき、いちばん好きな__科目__は数学だった。",
+		"choices": [
+			"かむく",
+			"かめ",
+			"かもく",
+			"かぼく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "科目 is read かもく: (school) subject. 目 is もく in this word, not ぼく or むく, and not the native め (eye), so かぼく, かむく and かめ are all wrong.",
+			"ja": "「科目」は「かもく」と読み、学校で勉強する国語や数学などの一つ一つを表す。「目」はこの語では「もく」と読み、「ぼく」「むく」とは読まない。訓読みの「め」も使わないので、「かめ」も誤り。"
+		},
+		"tests": {
+			"word": {
+				"form": "科目",
+				"reading": "かもく"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0041",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "先生に教わったことは、その日のうちに__復習__したほうがいい。",
+		"choices": [
+			"ふくしゅ",
+			"ふくじゅう",
+			"ふくしゅう",
+			"ふっしゅう"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "復習 is read ふくしゅう: review (of what was learned). 習 is the long, unvoiced しゅう, so ふくしゅ and ふくじゅう are wrong, and 復 keeps its full ふく, so ふっしゅう is wrong.",
+			"ja": "「復習」は「ふくしゅう」と読み、習ったことをもう一度勉強することを表す。「習」は濁らずにのばす「しゅう」なので、「ふくしゅ」「ふくじゅう」は誤り。「復」は「ふく」のままで、「ふっしゅう」とはならない。"
+		},
+		"tests": {
+			"word": {
+				"form": "復習",
+				"reading": "ふくしゅう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0042",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "明日の会議には、部長も__出席__する予定だ。",
+		"choices": [
+			"しゅっせき",
+			"しゅっぜき",
+			"でせき",
+			"しゅせき"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "出席 is read しゅっせき: attending (a meeting or class). 出 becomes しゅっ before せ, so しゅせき, without the small っ, is wrong; 席 stays unvoiced せき, so しゅっぜき is wrong. で is the native reading of 出 and is not used in this word.",
+			"ja": "「出席」は「しゅっせき」と読み、会や授業に出ることを表す。「出」は「せ」の前で「しゅっ」となるので、「っ」のない「しゅせき」は誤り。「席」は濁らないので「しゅっぜき」も正しくなく、「出」を訓読みの「で」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "出席",
+				"reading": "しゅっせき"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0043",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "姉は来年、フランスに__留学__するつもりだ。",
+		"choices": [
+			"りゅうがく",
+			"りゅがく",
+			"るがく",
+			"りょうがく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "留学 is read りゅうがく: studying abroad. 留 has the long vowel りゅう here, so りゅがく is wrong; it is る in 留守 (るす), but not in this word. りょう is a reading of 料, not of 留.",
+			"ja": "「留学」は「りゅうがく」と読み、外国へ行って勉強することを表す。「留」は「留守（るす）」では「る」と読むが、この語ではのばして「りゅう」となるので、「りゅがく」「るがく」は誤り。「りょう」は「料」などの読み方で、「留」ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "留学",
+				"reading": "りゅうがく"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0044",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "兄は大学で経済を__専門__に勉強している。",
+		"choices": [
+			"せいもん",
+			"せんもん",
+			"せもん",
+			"ぜんもん"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "専門 is read せんもん: speciality, major. 専 is the unvoiced せん with ん, so せもん and ぜんもん are wrong; せいもん is 正門 (main gate), a different word.",
+			"ja": "「専門」は「せんもん」と読み、特に深く学んだり仕事にしたりする分野を表す。「専」は濁らずに「せん」と読むので、「せもん」「ぜんもん」は誤り。「せいもん」は「正門」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "専門",
+				"reading": "せんもん"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0045",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "理科の時間に、水と油を使った__実験__をした。",
+		"choices": [
+			"じつけん",
+			"じっげん",
+			"じっけん",
+			"じっけい"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "実験 is read じっけん: experiment. じつ becomes じっ before け, so じつけん is wrong; 験 is the unvoiced けん in this word, so じっげん and じっけい are wrong.",
+			"ja": "「実験」は「じっけん」と読み、確かめるために実際にやってみることを表す。「実」は「け」の前で「じっ」となるので、「じつけん」は誤り。「験」はこの語では濁らずに「けん」と読み、「げん」「けい」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "実験",
+				"reading": "じっけん"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0046",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "この国では、子どもの__教育__にかけるお金が年々増えている。",
+		"choices": [
+			"きょうよく",
+			"きょうゆく",
+			"きょういく",
+			"きょいく"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "教育 is read きょういく: education. 教 has the long vowel きょう, so きょいく is wrong, and 育 is いく, not よく or ゆく.",
+			"ja": "「教育」は「きょういく」と読み、知識や考え方を教えて育てることを表す。「教」はのばして「きょう」と読むので「きょいく」は誤り。「育」は「いく」と読み、「よく」「ゆく」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "教育",
+				"reading": "きょういく"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0047",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "テストが終わったら、__解答__を見て自分で確かめてください。",
+		"choices": [
+			"げとう",
+			"かいとう",
+			"かいどう",
+			"かいと"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "解答 is read かいとう: answer (to a test question). 答 is the long, unvoiced とう, so かいどう and かいと are wrong. 解 is げ only in a few words (解熱, げねつ), not in 解答.",
+			"ja": "「解答」は「かいとう」と読み、問題を解いた答えを表す。「答」は濁らずにのばして「とう」と読むので、「かいどう」「かいと」は誤り。この語の「解」を「げ」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "解答",
+				"reading": "かいとう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0048",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "毎日十個ずつ、新しい英語の__単語__を覚えている。",
+		"choices": [
+			"たんこ",
+			"たんご",
+			"たんごう",
+			"だんご"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "単語 is read たんご: word (vocabulary). 単 is the unvoiced たん, so だんご (団子, a rice dumpling) is wrong; 語 is the short, voiced ご, so たんこ and たんごう are wrong.",
+			"ja": "「単語」は「たんご」と読み、言葉の一つ一つを表す。「単」は濁らずに「たん」と読むので、「だんご」は誤り。「語」は濁って短く「ご」と読むため、「たんこ」「たんごう」も正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "単語",
+				"reading": "たんご"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0049",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "アルバイトの__給料__で、新しいパソコンを買った。",
+		"choices": [
+			"きゅうりゅう",
+			"きゅりょう",
+			"きゅうりょ",
+			"きゅうりょう"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "給料 is read きゅうりょう: pay, wages. Both kanji have long vowels (きゅう, りょう), so きゅりょう and きゅうりょ are wrong; 料 is りょう, not りゅう.",
+			"ja": "「給料」は「きゅうりょう」と読み、働いた人がもらうお金を表す。「給」も「料」も音をのばすので、「きゅりょう」「きゅうりょ」は誤り。「料」は「りょう」と読み、「りゅう」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "給料",
+				"reading": "きゅうりょう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0050",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "今月は仕事が多くて、毎日二時間ぐらい__残業__している。",
+		"choices": [
+			"さんぎょう",
+			"ざんぎょう",
+			"ざんごう",
+			"ざんきょう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "残業 is read ざんぎょう: overtime work. 残 is the voiced ざん, so さんぎょう (産業, industry) is wrong. 業 is the voiced ぎょう here, so ざんきょう and ざんごう are wrong.",
+			"ja": "「残業」は「ざんぎょう」と読み、決まった時間のあとまで残って働くことである。「残」は濁って「ざん」と読むので、「さんぎょう」は誤り（「産業」と書く別の語）。「業」はこの語では濁って「ぎょう」となり、「きょう」「ごう」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "残業",
+				"reading": "ざんぎょう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0051",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "父は来週、仕事で大阪へ__出張__する。",
+		"choices": [
+			"しゅちょう",
+			"しゅっちょう",
+			"しゅっちょ",
+			"しゅつちょう"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "出張 is read しゅっちょう: business trip. しゅつ becomes しゅっ before ち, so しゅつちょう is wrong, and しゅちょう (主張, claim) drops the っ. 張 has the long vowel ちょう, so しゅっちょ is wrong.",
+			"ja": "「出張」は「しゅっちょう」と読み、仕事でほかの場所へ行くことを表す。「出」は「ち」の前で「しゅっ」となるので、「しゅつちょう」は誤りで、「しゅちょう」は「っ」が抜けている。「張」はのばして「ちょう」と読むため、「しゅっちょ」も正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "出張",
+				"reading": "しゅっちょう"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0052",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "新しい__職場__は、家から歩いて十分のところにある。",
+		"choices": [
+			"しゅくば",
+			"しょくじょう",
+			"しょうば",
+			"しょくば"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "職場 is read しょくば: workplace. 場 takes its native reading ば in this word, not じょう as in 工場 (こうじょう), so しょくじょう is wrong. しゅくば is 宿場 (an old post town), a different word, and 職 is never read しょう.",
+			"ja": "「職場」は「しょくば」と読み、働いている場所を表す。「場」はこの語では「ば」と読み、「工場（こうじょう）」のように「じょう」とは読まない。「しゅくば」は別の語で、「職」を「しょう」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "職場",
+				"reading": "しょくば"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0053",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "兄は来月から、福岡の__支店__で働くことになった。",
+		"choices": [
+			"してん",
+			"しみせ",
+			"してい",
+			"しでん"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "支店 is read してん: branch (of a company or shop). 店 is the unvoiced てん, so しでん is wrong, and it is never read てい. みせ, the native reading of 店, is not used in this compound.",
+			"ja": "「支店」は「してん」と読み、会社や店の、本店から分かれたところを表す。「店」は濁らずに「てん」と読むので「しでん」は誤りで、「てい」とも読まない。訓読みの「みせ」もこの語では使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "支店",
+				"reading": "してん"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0054",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "会議の前に、必要な__書類__をコピーしておいた。",
+		"choices": [
+			"しょれい",
+			"しょらい",
+			"しょうるい",
+			"しょるい"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "書類 is read しょるい: documents, papers. 書 is the short しょ, so しょうるい is wrong, and 類 is るい, not らい or れい.",
+			"ja": "「書類」は「しょるい」と読み、仕事などで使う書きものを表す。「書」は短く「しょ」と読むので「しょうるい」は誤り。「類」は「るい」と読み、「らい」「れい」とは読まない。"
+		},
+		"tests": {
+			"word": {
+				"form": "書類",
+				"reading": "しょるい"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0055",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "用事がある人は、二階の__事務所__に来てください。",
+		"choices": [
+			"じむしょう",
+			"しむしょ",
+			"じむところ",
+			"じむしょ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "事務所 is read じむしょ: office. 事 is the voiced じ, so しむしょ is wrong; 所 is the short しょ, so じむしょう is wrong, and ところ, the native reading of 所, is not used in this word.",
+			"ja": "「事務所」は「じむしょ」と読み、事務の仕事をする部屋や建物を表す。「事」は濁って「じ」と読むので「しむしょ」は誤り。「所」は短く「しょ」と読むため「じむしょう」も正しくなく、訓読みの「ところ」もこの語では使わない。"
+		},
+		"tests": {
+			"word": {
+				"form": "事務所",
+				"reading": "じむしょ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0056",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "毎朝、電車で一時間かけて__通勤__している。",
+		"choices": [
+			"つっきん",
+			"つうぎん",
+			"つうきん",
+			"つきん"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "通勤 is read つうきん: commuting to work. 通 has the long vowel つう, so つきん and つっきん are wrong, and 勤 is the unvoiced きん, so つうぎん is wrong.",
+			"ja": "「通勤」は「つうきん」と読み、家から仕事場へ通うことである。「通」はのばして「つう」と読むので、「つきん」「つっきん」は誤り。「勤」は濁らずに「きん」と読むため、「つうぎん」も正しくない。"
+		},
+		"tests": {
+			"word": {
+				"form": "通勤",
+				"reading": "つうきん"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0057",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "父は六十五歳で会社を__退職__した。",
+		"choices": [
+			"たいしょく",
+			"たいじょく",
+			"ていしょく",
+			"だいしょく"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "退職 is read たいしょく: retiring, leaving a job. Both kanji are unvoiced, so だいしょく and たいじょく are wrong. ていしょく is 定食 (a set meal), not a reading of this word.",
+			"ja": "「退職」は「たいしょく」と読み、つとめていた会社などをやめることを表す。どちらの漢字も濁らないので、「だいしょく」「たいじょく」は誤り。「ていしょく」は「定食」と書く別の語である。"
+		},
+		"tests": {
+			"word": {
+				"form": "退職",
+				"reading": "たいしょく"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0058",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "来週、アルバイトの__面接__を受けることになった。",
+		"choices": [
+			"めせつ",
+			"めんせつ",
+			"めんせい",
+			"めんぜつ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "面接 is read めんせつ: interview. 接 is the unvoiced せつ, so めんぜつ is wrong, and it is not read せい. めせつ drops the ん of 面.",
+			"ja": "「面接」は「めんせつ」と読み、人に直接会って話を聞くことを表す。「接」は濁らずに「せつ」と読むので「めんぜつ」は誤りで、「せい」とも読まない。「めせつ」は「ん」が抜けている。"
+		},
+		"tests": {
+			"word": {
+				"form": "面接",
+				"reading": "めんせつ"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0059",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "課長は、__部下__が困っているとき、いつも相談にのってくれる。",
+		"choices": [
+			"ぶか",
+			"ふか",
+			"ぶっか",
+			"ぶした"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "部下 is read ぶか: subordinate, someone who works under you. There is no small っ (ぶっか is a different word, meaning prices), and 部 is the voiced ぶ, so ふか is wrong. した is the native reading of 下 and is not used in this word.",
+			"ja": "「部下」は「ぶか」と読み、ある人の下で働く人を表す。「ぶっか」は物の値段を表す別の語で、「部下」には「っ」は入らない。「部」は濁って「ぶ」と読むので「ふか」は誤りで、「下」を訓読みの「した」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "部下",
+				"reading": "ぶか"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0060",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "仕事でわからないことがあったら、すぐ__上司__に聞くようにしている。",
+		"choices": [
+			"しょうし",
+			"じょうし",
+			"じょうじ",
+			"じょうす"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "上司 is read じょうし: one's boss. 上 is the voiced じょう but 司 stays unvoiced し, so じょうじ and しょうし are wrong; 司 is never read す.",
+			"ja": "「上司」は「じょうし」と読み、職場で自分より上の立場の人を表す。「上」は濁って「じょう」、「司」は濁らずに「し」と読むので、「じょうじ」「しょうし」は誤り。「司」を「す」と読むこともない。"
+		},
+		"tests": {
+			"word": {
+				"form": "上司",
+				"reading": "じょうし"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0061",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "去年と__比べて__、今年は雪が少ない。",
+		"choices": [
+			"くらべて",
+			"くわえて",
+			"ならべて",
+			"しらべて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "比べる is read くらべる: to compare; 去年と比べて means 'compared with last year'. ならべる is 並べる (to line up), しらべる is 調べる (to look into) and くわえる is 加える (to add): they sound alike but are other verbs.",
+			"ja": "「比べる」は「くらべる」と読み、二つ以上のものの違いを見ることを表す。「ならべる」は「並べる」、「しらべる」は「調べる」、「くわえる」は「加える」と書く別の動詞で、「比」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "比べる",
+				"reading": "くらべる"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0062",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "駅まで友だちを__迎え__に行った。",
+		"choices": [
+			"むがえ",
+			"むこえ",
+			"むかけ",
+			"むかえ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "迎える is read むかえる: to meet, welcome; 迎えに行く is 'to go and meet (someone)'. The か stays unvoiced, so むがえ is wrong, and むかけ and むこえ are not readings of 迎.",
+			"ja": "「迎える」は「むかえる」と読み、来る人を待って会うことを表す。「迎えに行く」は、来る人に会うためにその場所まで行くという意味である。「か」は濁らないので「むがえ」は誤りで、「むかけ」「むこえ」という読み方もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "迎える",
+				"reading": "むかえる"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0063",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "箱の中のりんごを__数えて__みたら、二十個あった。",
+		"choices": [
+			"かぞえて",
+			"かずえて",
+			"かぞいて",
+			"かそえて"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "数える is read かぞえる: to count. The second syllable is the voiced ぞ: かずえて mixes in the noun 数 (かず, number), and かそえて drops the voicing. かぞいて is not a form of the verb.",
+			"ja": "「数える」は「かぞえる」と読み、数がいくつあるか調べることを表す。名詞の「数（かず）」に引かれて「かずえて」としやすいが誤りで、「かそえて」は濁点が抜けている。「かぞいて」という形もない。"
+		},
+		"tests": {
+			"word": {
+				"form": "数える",
+				"reading": "かぞえる"
+			}
+		}
+	},
+	{
+		"id": "n3-kanji-reading-0064",
+		"section": "vocab",
+		"type": "kanji-reading",
+		"stem": "試合の前に、みんなで勝てるように__祈った__。",
+		"choices": [
+			"いかった",
+			"いわった",
+			"いのった",
+			"いのんだ"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "祈る is read いのる: to pray, wish for. いわった is from 祝う (to celebrate), whose kanji 祝 looks like 祈; いかった and いのんだ are not readings of 祈る either.",
+			"ja": "「祈る」は「いのる」と読み、よいことが起きるように願うことを表す。「いわう」は形の似た「祝」を使う「祝う」の読み方で、「祈」ではない。「いかった」「いのんだ」も「祈る」の読み方ではない。"
+		},
+		"tests": {
+			"word": {
+				"form": "祈る",
+				"reading": "いのる"
+			}
+		}
+	}
+]

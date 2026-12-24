@@ -25,6 +25,11 @@ const (
 var (
 	numberedHeading = regexp.MustCompile(`^第[0-9０-９一二三四五六七八九十百千万零〇两兩]+[章回話话节節卷巻部篇幕集]`)
 	latinHeading    = regexp.MustCompile(`^(?i:chapter)\s+([0-9]+|[ivxlcdmIVXLCDM]+)\b`)
+	// "Chapter n" in the other study and interface languages: Kapitel (de), Capítulo (es, pt), Глава (ru), Bab
+	// (ms), Skyrius (lt, also "1 skyrius"), Poglavlje (hr), Korean 제1장. Roman numerals in capitals only ("Bab di
+	// rumah" is a sentence), and the number ends the line or a colon follows it ("Bab 2 menerangkan..." is one too).
+	localHeading = regexp.MustCompile(`^(?i:kapitel|cap[ií]tulo|глава|bab|skyrius|poglavlje)\s+([0-9]+|[IVXLCDM]+)(:|$)` +
+		`|^[0-9]+\s+(?i:skyrius)$|^제\s?[0-9]+\s?장(:|$)`)
 	markdownHeading = regexp.MustCompile(`^#{1,3}\s+(.*?)[\s#]*$`)
 	loneHeadings    = map[string]bool{
 		"序章": true, "終章": true, "终章": true, "楔子": true, "序": true, "尾声": true, "尾聲": true,
@@ -35,7 +40,8 @@ var (
 // heading reports whether a trimmed line is a chapter heading and gives
 // its title: at most headingMaxChars code points, no sentence-ending
 // punctuation, and a numbered heading (第一章), a lone one (序章),
-// "Chapter n" or a Markdown heading up to ###.
+// "Chapter n" (latinHeading) or its form in a study language (localHeading) or a Markdown heading
+// up to ###.
 func heading(line string) (string, bool) {
 	if utf8.RuneCountInString(line) > headingMaxChars || strings.ContainsAny(line, "。！？!?") {
 		return "", false
@@ -43,7 +49,7 @@ func heading(line string) (string, bool) {
 	if m := markdownHeading.FindStringSubmatch(line); m != nil {
 		return m[1], m[1] != ""
 	}
-	if numberedHeading.MatchString(line) || latinHeading.MatchString(line) || loneHeadings[line] {
+	if numberedHeading.MatchString(line) || latinHeading.MatchString(line) || localHeading.MatchString(line) || loneHeadings[line] {
 		return line, true
 	}
 	return "", false
