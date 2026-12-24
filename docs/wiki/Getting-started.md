@@ -109,3 +109,41 @@ the ready-made decks and the course's units, and the example sentences are data 
 ([Data and licences](Data-and-licences#portuguese)). Without them a Portuguese workspace has the course's notes and the
 sounds and grammar lessons, but no words to look up or study. The Portuguese content written for qinqin was reviewed by
 agents acting as native European Portuguese teachers, not yet by a person.
+
+## Learning Korean from Hangul
+
+Korean here is the standard Korean of Seoul, written in Hangul, with its meanings in English or Spanish (German
+meanings are not there yet; the course, the grammar lessons and the theme decks are explained in English and German).
+A first path through it:
+
+1. **Make the workspace.** Pick Korean in Setup (offered once the server has a Korean dictionary), or under
+   Settings → Workspaces → **New workspace**. Its emblem in the top bar is the flag of South Korea
+   ([Workspaces and languages](Workspaces-and-languages#language-specific-features)).
+2. **Learn the letters.** **Scripts** teaches Hangul: the chart (consonants, tense consonants, vowels, compound vowels
+   and the double finals), **Build a syllable**, and rounds of Recognise, Recall, Read (with the sound changes: 학교 is
+   said [학꾜]), Type (the 2-set layout, or on-screen Hangul keys) and Write, stroke by stroke ([Scripts](Scripts-trainer)).
+3. **Follow the course.** **Courses** opens the Korean course with its start section "Before the words": a note on
+   Hangul, the letters in groups, each with a Script lesson (a round of the trainer inside the lesson), then syllable
+   blocks, final consonants, the main sound changes and first phrases; then the beginner (20 units) and intermediate
+   (30) sections, whose word lessons put their words into the course's deck and whose units each end with a reading
+   text. The levels are the Basic Korean Dictionary's own, not TOPIK levels. **Already know some? Find your place**
+   skips what you know ([Courses](Courses)).
+4. **Read.** Import a text, a page or an epub into the [Reader](Reader), or open a graded reader of the beginner or
+   intermediate level. Pointing anywhere inside a word opens the word with its particle or ending taken off (교 of
+   학교에서 opens 학교, 었 of 먹었습니다 opens 먹다) and names what came off; **Deck** adds it to a deck of your choice.
+5. **Study.** **Study this deck** on a deck's page, or **Study all**, goes through your cards; a card shows the standard
+   pronunciation in Hangul brackets where it differs from the spelling, never a romanization, and a typed answer does
+   not judge spaces ([Flashcards: study sessions](Flashcards-study-sessions)). Decks → Ready-made decks adds the Top
+   500/1000/2000 words, the dictionary's level decks, eight theme decks (survival phrases, numbers and counters,
+   particles, irregular verbs, false friends …) and the 1,800 education Hanja in one click, and **Starter mode** begins
+   with 153 picturable words ([Decks](Flashcards-decks-limits-vacation)). Practice adds the particle, polite-form and
+   number-reading drills and conjugation ([Practice and drills](Practice-and-drills#korean-drills)).
+
+The course, the grammar lessons (in English and German), the theme decks, the Starter words, the lemmatizer rules the
+Reader takes particles and endings off with (`ko-lemma`), the Hanja characters and deck, the drills and the trainer
+come with the server; the dictionary (the Basic Korean Dictionary and English Wiktionary's Korean words), its English
+and Spanish meanings, the frequency list and levels behind the ready-made decks and the course's units, and the example
+sentences are data packs an administrator installs ([Data and licences](Data-and-licences#korean)). Without them a
+Korean workspace has the letters, the course's notes, the grammar lessons, the drills and the Hanja, but no words to
+look up or study. The Korean content written for qinqin was written by an AI model and reviewed by agents acting as
+native Korean teachers, not yet by a person.
