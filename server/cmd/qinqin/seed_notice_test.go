@@ -175,6 +175,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ko-levels":               {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR", "not TOPIK levels"},
 		"ko-words-wiktionary":     {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Korean/)", "CC BY-SA 4.0"},
 		"enwiktionary-ko-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Korean/)", "CC BY-SA 4.0", "ko-words-wiktionary"},
+		"ko-de-ai":                {"AI model", "nobody has checked them", "CC BY-SA 2.0 KR"},
 		"ko-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
 		"ko-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
 		"ko-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
