@@ -83,9 +83,11 @@
 	</div>
 	{#if notice}<p role="status" class="notice">{notice}</p>{/if}
 	{#if running}<p role="status" class="hint">{t('admin.health.repairRunning', { names: running })}</p>{/if}
-	{#if loading && answer && answer.pending.length > 0}
+	{#if answer && answer.pending.length > 0}
 		<p role="status" class="hint" data-testid="health-pending">
-			{t('admin.health.slowPending', { count: answer.pending.length })}
+			{loading
+				? t('admin.health.slowPending', { count: answer.pending.length })
+				: t('admin.health.slowFailed', { count: answer.pending.length })}
 		</p>
 	{/if}
 

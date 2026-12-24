@@ -36,6 +36,29 @@
 	let health = $state<DashboardHealth | null>(null);
 	let healthError = $state(false);
 	let loads = 0;
+	// The health run in flight: a refresh or another window while it runs waits for the same run (the server runs
+	// one at a time, and the counts do not depend on the window).
+	let healthRun: Promise<DashboardHealth> | null = null;
+
+	function fillHealth(got: DashboardAnswer): void {
+		if (!healthRun) {
+			const started = dashboardHealth(got);
+			healthRun = started;
+			const done = () => {
+				if (healthRun === started) healthRun = null;
+			};
+			started.then(done, done);
+		}
+		const run = loads;
+		healthRun.then(
+			(h) => {
+				if (run === loads) health = h;
+			},
+			() => {
+				if (run === loads) healthError = true;
+			}
+		);
+	}
 
 	const bars = $derived(answer ? usageBars(answer.usage, metric as UsageMetric) : []);
 	const topCategories = $derived(
@@ -57,16 +80,7 @@
 			health = got.health;
 			healthError = false;
 			error = '';
-			if (!got.health) {
-				dashboardHealth(got).then(
-					(h) => {
-						if (run === loads) health = h;
-					},
-					() => {
-						if (run === loads) healthError = true;
-					}
-				);
-			}
+			if (!got.health) fillHealth(got);
 		} catch (err) {
 			if (run === loads) error = errorText(err, t('admin.dashboard.loadError'));
 		} finally {

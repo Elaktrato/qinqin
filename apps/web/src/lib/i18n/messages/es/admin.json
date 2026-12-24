@@ -563,6 +563,7 @@
 	"admin.health.repairRunning": "En curso en segundo plano: {names}",
 	"admin.health.repairStarted": "Iniciada. La reparación se ejecuta en segundo plano; vuelve a comprobar en un momento.",
 	"admin.health.run": "Volver a comprobar",
+	"admin.health.slowFailed": "{count, plural, one {No se pudo ejecutar # comprobación más lenta. Vuelve a comprobar para intentarlo de nuevo.} many {No se pudieron ejecutar # de comprobaciones más lentas. Vuelve a comprobar para intentarlo de nuevo.} other {No se pudieron ejecutar # comprobaciones más lentas. Vuelve a comprobar para intentarlo de nuevo.}}",
 	"admin.health.slowPending": "{count, plural, one {Todavía se está ejecutando # comprobación más lenta…} many {Todavía se están ejecutando # de comprobaciones más lentas…} other {Todavía se están ejecutando # comprobaciones más lentas…}}",
 	"admin.health.summary": "{passed}, {warnings} y {problems}",
 	"admin.health.title": "Estado",

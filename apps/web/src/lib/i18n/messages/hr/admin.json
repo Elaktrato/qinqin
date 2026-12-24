@@ -563,6 +563,7 @@
 	"admin.health.repairRunning": "U tijeku u pozadini: {names}",
 	"admin.health.repairStarted": "Pokrenuto. Popravak se izvodi u pozadini; provjeri ponovno za trenutak.",
 	"admin.health.run": "Provjeri ponovno",
+	"admin.health.slowFailed": "{count, plural, one {# sporija provjera nije se mogla izvesti. Provjeri ponovno.} few {# sporije provjere nisu se mogle izvesti. Provjeri ponovno.} other {# sporijih provjera nije se moglo izvesti. Provjeri ponovno.}}",
 	"admin.health.slowPending": "{count, plural, one {Još se izvodi # sporija provjera…} few {Još se izvode # sporije provjere…} other {Još se izvodi # sporijih provjera…}}",
 	"admin.health.summary": "{passed}, {warnings}, {problems}",
 	"admin.health.title": "Provjera stanja",

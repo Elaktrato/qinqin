@@ -563,6 +563,7 @@
 	"admin.health.repairRunning": "Vykdoma fone: {names}",
 	"admin.health.repairStarted": "Pradėta. Taisymas vykdomas fone; netrukus patikrinkite dar kartą.",
 	"admin.health.run": "Tikrinti dar kartą",
+	"admin.health.slowFailed": "{count, plural, one {Nepavyko atlikti # lėtesnio patikrinimo. Patikrinkite dar kartą.} few {Nepavyko atlikti # lėtesnių patikrinimų. Patikrinkite dar kartą.} many {Nepavyko atlikti # lėtesnio patikrinimo. Patikrinkite dar kartą.} other {Nepavyko atlikti # lėtesnių patikrinimų. Patikrinkite dar kartą.}}",
 	"admin.health.slowPending": "{count, plural, one {Dar vykdomas # lėtesnis patikrinimas…} few {Dar vykdomi # lėtesni patikrinimai…} many {Dar vykdoma # lėtesnio patikrinimo…} other {Dar vykdoma # lėtesnių patikrinimų…}}",
 	"admin.health.summary": "{passed}, {warnings}, {problems}",
 	"admin.health.title": "Būklė",

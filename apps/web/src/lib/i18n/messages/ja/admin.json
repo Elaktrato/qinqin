@@ -563,6 +563,7 @@
 	"admin.health.repairRunning": "バックグラウンドで実行中：{names}",
 	"admin.health.repairStarted": "開始しました。バックグラウンドで実行されるので、少ししてからもう一度チェックしてください。",
 	"admin.health.run": "再チェック",
+	"admin.health.slowFailed": "{count, plural, other {時間のかかるチェック#件を実行できませんでした。もう一度チェックしてください。}}",
 	"admin.health.slowPending": "{count, plural, other {時間のかかるチェックが#件、まだ実行中です…}}",
 	"admin.health.summary": "{passed}、{warnings}、{problems}",
 	"admin.health.title": "ヘルスチェック",

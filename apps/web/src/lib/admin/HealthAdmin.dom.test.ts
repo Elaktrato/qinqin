@@ -78,6 +78,16 @@ describe('HealthAdmin', () => {
 		expect(screen.queryByTestId('health-pending')).toBeNull();
 	});
 
+	it('says which slow checks did not run when the full run fails after the fast one', async () => {
+		const fast: HealthAnswer = { ...answer, pending: ['database.integrity', 'database.foreignKeys'] };
+		vi.mocked(api.getHealth).mockImplementation((isFast) =>
+			isFast ? Promise.resolve(fast) : Promise.reject(new Error('timeout'))
+		);
+		render(HealthAdmin, { context: testContext().context });
+		expect(await screen.findByRole('alert')).toBeTruthy();
+		expect(screen.getByTestId('health-pending').textContent).toContain('2 slower checks could not run');
+	});
+
 	it('says when the checks cannot run', async () => {
 		vi.mocked(api.getHealth).mockRejectedValue(new Error('offline'));
 		render(HealthAdmin, { context: testContext().context });
