@@ -14,11 +14,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
-- **Travel courses.** Japanese, Chinese, Spanish and German each get a specialised travel course beside the base
-  course: 12 units from the airport and tickets to the café, shopping, small talk, the pharmacy, lost things and
-  complaints, with local tips, the words of each scene, sentences to build and a short dialogue. Explained in English
-  (Spanish also in German, German also in Croatian). Written for qinqin and reviewed by agents acting as native
-  teachers, not yet by a person.
+- **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
+  each get a specialised travel course beside the base course: 12 units from the airport and tickets to the café,
+  shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences
+  to build and a short dialogue. Explained in English (Spanish, Korean, Portuguese and Russian also in German, German
+  also in Croatian). Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **Starter mode for Spanish (#207).** A Spanish workspace now gets Starter mode and its offer on Home: the 151
   everyday words of the Spanish of Spain with pictures (coche, zumo, móvil, patata …). Each card shows the picture and
   the noun with its article, so you learn its gender with it (el gato, la casa, las gafas, and el agua, as Spanish says
@@ -327,6 +327,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Setup removes the workspaces of the languages you did not pick also when the app had opened in one before Setup
+  (a server with Chinese and Japanese installed kept an empty Japanese workspace beside the Spanish one picked).
 - A Starter card's word shows its grammar mark beside it, as the normal card does, in the languages whose cards mark
   it: a noun's gender (m, f, n) in Lithuanian, Russian, Portuguese and Spanish, a Russian verb's aspect.
 - Lithuanian lookups find far more words (#206): the negated verb forms (nežinau, nebuvo, nėra, nesijaučiu, nebegaliu),
