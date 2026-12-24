@@ -64,8 +64,8 @@ func TestShippedFilesParse(t *testing.T) {
 			t.Fatalf("%s: %+v", language, f)
 		}
 	}
-	if f, err := topics.Load("lt"); f != nil || err != nil {
-		t.Fatalf("lt: %v %v", f, err)
+	if f, err := topics.Load("hr"); f != nil || err != nil {
+		t.Fatalf("hr (no labels): %v %v", f, err)
 	}
 }
 
