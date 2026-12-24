@@ -15,8 +15,9 @@
 //   - enwiktionary-lt-en and dewiktionary-lt-de: one meaning pack per language pair (format glosses-json), keyed to
 //     lt-words;
 //
-//   - lt-forms: the form index (format forms-tsv) of lt-words' tables and of the pages of inflected forms, each form
-//     with its accented spelling;
+//   - lt-forms: the form index (format forms-tsv) of lt-words' tables (participles declined: participles.go) and of
+//     the pages of inflected forms, each form with its accented spelling, and the verb forms derived from the tables
+//     (derive.go: negated forms; prefixed and reflexive verbs with no table conjugated from their verb's);
 //
 //   - lt-words-ai, lt-forms-ai, lt-en-ai and lt-de-ai: the AI-written packs, kept apart from Wiktionary's (ai.go):
 //     the frequent words and forms Wiktionary lacks with their meanings, and German meanings for Wiktionary's words

@@ -97,16 +97,19 @@ func build(c buildConfig) error {
 		}
 		fmt.Fprintf(&report, "\n## %s\n\n- words with meanings: %d (%d senses)\n", p.id, len(gl), senses)
 	}
-	fr, err := writeForms(filepath.Join(c.out, idForms), c.version, lx, inputs)
+	// The AI packs are read before lt-forms is written: their verbs' derived forms go to lt-forms-ai.
+	var ap *aiPacks
+	if c.aiGaps != "" && c.aiDE != "" {
+		if ap, err = readAI(lx, c.aiGaps, c.aiDE); err != nil {
+			return err
+		}
+	}
+	fr, err := writeForms(filepath.Join(c.out, idForms), c.version, lx, ap, inputs)
 	if err != nil {
 		return err
 	}
 	report.WriteString(fr)
-	if c.aiGaps != "" && c.aiDE != "" {
-		ap, err := readAI(lx, c.aiGaps, c.aiDE)
-		if err != nil {
-			return err
-		}
+	if ap != nil {
 		aiInputs := append(slices.Clone(inputs), "the AI's answers: server/tools/lithuanianpacks/ai-gaps.jsonl.gz and ai-de.jsonl.gz")
 		ar, err := ap.write(c.out, c.version, aiInputs)
 		if err != nil {

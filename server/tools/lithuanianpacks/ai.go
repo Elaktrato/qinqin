@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"qinqin/internal/lemmaforms"
@@ -25,7 +26,9 @@ import (
 // From them build writes:
 //
 //   - lt-words-ai: the dictionary forms Wiktionary lacks (word, part of speech, gender; no accents, no tables);
-//   - lt-forms-ai: the forms that lead to a word (pamiršau: pamiršti), as lt-forms does, without grammemes;
+//   - lt-forms-ai: the forms that lead to a word (pamiršau: pamiršti), as lt-forms does, without grammemes; with them
+//     the derived forms of its verbs (derive.go: prefixed and reflexive verbs conjugated from their verb's table, and
+//     negated forms), with grammemes;
 //   - lt-en-ai: the English meanings of lt-words-ai's words;
 //   - lt-de-ai: the German meanings of lt-words-ai's words and of the lt-words words German Wiktionary gives none.
 const (
@@ -92,7 +95,7 @@ func (ap *aiPacks) byWord(word string) *aiWord {
 }
 
 type aiStats struct {
-	gapLines, notes, badLemma, wiktLemma, newWords, forms, deWikt, deNew, deEmpty, deNoWord, deHomographs int
+	gapLines, notes, badLemma, wiktLemma, newWords, forms, deWikt, deNew, deEmpty, deNoWord, deHomographs, derived int
 }
 
 // aiSenses cleans an AI line's meanings: glosses cleaned, empty and over-long ones dropped, at most maxAIGlosses per
@@ -246,6 +249,29 @@ func (ap *aiPacks) addDE(key, word, pos string, senses [][]string) {
 	ap.st.deWikt++
 }
 
+// addDerived adds the derived forms of lt-words-ai's verbs (derive.go), with their grammemes, in place of the AI's
+// untagged rows of the same form and verb.
+func (ap *aiPacks) addDerived(rows []formRow) {
+	derived := map[string]bool{}
+	for _, r := range rows {
+		if len(r.tags) > 0 && !slices.Equal(r.tags, []string{"neg"}) {
+			derived[r.form+"\t"+r.lemma] = true
+		}
+	}
+	ap.forms = slices.DeleteFunc(ap.forms, func(r formRow) bool { return derived[r.form+"\t"+r.lemma] })
+	seen := map[string]bool{}
+	for _, r := range ap.forms {
+		seen[r.line()] = true
+	}
+	for _, r := range rows {
+		if formWordOK(r.form) && formWordOK(r.lemma) && !seen[r.line()] {
+			seen[r.line()] = true
+			ap.forms = append(ap.forms, r)
+			ap.st.derived++
+		}
+	}
+}
+
 func eachJSONLine(path string, fn func([]byte) error) error {
 	r, err := packkit.Open(path)
 	if err != nil {
@@ -276,7 +302,9 @@ func aiFormsManifest(version string) packkit.Manifest {
 		ID: idFormsAI, Name: "Lithuanian word forms (AI-written)", Version: version, Type: lemmaforms.Type, Language: "lt",
 		License: "CC BY-SA 4.0", Format: lemmaforms.Format, Attribution: aiCredit,
 		Notice: "Frequent Lithuanian word forms that Wiktionary's tables do not hold, each with its dictionary form (pamiršau: " +
-			"pamiršti; tikiuosi: tikėtis), without grammemes. " + aiNotice + " Shared under [CC BY-SA 4.0](" + packkit.BySA4URI + ").",
+			"pamiršti; tikiuosi: tikėtis), without grammemes; and the forms of lt-words-ai's prefixed and reflexive verbs that " +
+			"qinqin derived, with their grammemes, from the tables of their verbs on English Wiktionary (nuėjo: nueiti, from eiti), " +
+			"and their negated forms (nepamiršk). " + aiNotice + " Shared under [CC BY-SA 4.0](" + packkit.BySA4URI + ").",
 	}
 }
 
@@ -376,7 +404,7 @@ func (ap *aiPacks) write(dir, version string, inputs []string) (string, error) {
 	st := ap.st
 	var r strings.Builder
 	fmt.Fprintf(&r, "\n## AI packs\n\n- ai-gaps lines: %d; names, foreign words and errors: %d; no usable word: %d\n", st.gapLines, st.notes, st.badLemma)
-	fmt.Fprintf(&r, "- forms whose word is in lt-words: %d; new words (%s): %d; forms (%s): %d\n", st.wiktLemma, idWordsAI, st.newWords, idFormsAI, scanned.Rows)
+	fmt.Fprintf(&r, "- forms whose word is in lt-words: %d; new words (%s): %d; forms (%s): %d, of them derived (derive.go) %d\n", st.wiktLemma, idWordsAI, st.newWords, idFormsAI, scanned.Rows, st.derived)
 	fmt.Fprintf(&r, "- %s: %d words; %s: %d lt-words words and %d new words (ai-de lines left empty by the AI %d, whose word has German meanings or is gone %d, "+
 		"left out for naming several homographs %d)\n", idMeaningENAI, len(en), idMeaningDEAI, st.deWikt, st.deNew, st.deEmpty, st.deNoWord, st.deHomographs)
 	return r.String(), nil

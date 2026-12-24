@@ -19,7 +19,7 @@ import (
 
 // lt-forms: the form index of Lithuanian, in the lemma-forms format (docs/contracts/lemma/README.md, "Form index
 // packs"): every form of lt-words' tables and every page of an inflected form, with its dictionary form, part of
-// speech, grammemes and accented spelling.
+// speech, grammemes and accented spelling, and the verb forms derived from the tables (derive.go).
 const idForms = "lt-forms"
 
 // formRow is one line of forms.tsv.
@@ -99,12 +99,15 @@ func pageGrams(tags []string) []string {
 // formsStats counts lt-forms.
 type formsStats struct {
 	rows, fromTables, fromPages, pageNoTarget, notWord, derived int
+	verbs                                                       deriveStats
 }
 
-// formsFile is forms.tsv: per entry in order, its tables' forms; then the form pages whose word is an entry.
-func formsFile(lx *lexicon, st *formsStats) []byte {
+// formsFile is forms.tsv: per entry in order, its tables' forms; then the form pages whose word is an entry; then the
+// derived verb forms (derive.go). ap, nil without the AI packs, takes the derived forms of its verbs.
+func formsFile(lx *lexicon, ap *aiPacks, st *formsStats) []byte {
 	var b bytes.Buffer
 	seen := map[string]bool{}
+	rows := map[string][]string{} // form -> its rows' lemmas
 	emit := func(r formRow) bool {
 		if !formWordOK(r.form) || !formWordOK(r.lemma) {
 			st.notWord++
@@ -118,6 +121,9 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 			return false
 		}
 		seen[k] = true
+		if !slices.Contains(rows[r.form], r.lemma) {
+			rows[r.form] = append(rows[r.form], r.lemma)
+		}
 		b.WriteString(r.line())
 		b.WriteByte('\n')
 		st.rows++
@@ -157,6 +163,32 @@ func formsFile(lx *lexicon, st *formsStats) []byte {
 			st.fromPages++
 		}
 	}
+	entries := map[string]bool{}
+	for w := range lx.byWord {
+		entries[w] = true
+	}
+	var aiVerbs []string
+	var aiRows []formRow
+	if ap != nil {
+		for _, w := range ap.words {
+			entries[w.word] = true
+			if w.pos == "verb" {
+				aiVerbs = append(aiVerbs, w.word)
+			}
+		}
+		aiRows = ap.forms
+	}
+	aiForms := map[string][]string{}
+	for _, r := range aiRows {
+		aiForms[r.form] = append(aiForms[r.form], r.lemma)
+	}
+	wikt, ai := derivedForms(lx, aiVerbs, aiRows, entries, rows, aiForms, &st.verbs)
+	for _, r := range wikt {
+		emit(r)
+	}
+	if ap != nil {
+		ap.addDerived(ai)
+	}
 	return b.Bytes()
 }
 
@@ -168,14 +200,16 @@ func formsManifest(version string) packkit.Manifest {
 			"leads a case form or a conjugated verb to its word (vaiko: vaikas; ėjo: eiti). The forms come from the declension " +
 			"and conjugation tables of [English Wiktionary](" + enWiktURL + ") and from English and German Wiktionary's pages of " +
 			"inflected forms, via [kaikki.org](" + kaikkiURL + "), shared under [CC BY-SA 4.0](" + packkit.BySA4URI + "). qinqin " +
-			"wrote the grammemes automatically; it holds no meanings.",
+			"wrote the grammemes automatically, declined the participles and derived from the tables the forms they lack: every " +
+			"verb form with ne- and nebe- (nežinau, nėra, nesijaučiu) and the conjugation of the prefixed and reflexive verbs " +
+			"that have no table (nuėjo: nueiti; tikiuosi: tikėtis); it holds no meanings.",
 	}
 }
 
 // writeForms writes lt-forms into dir, checked with the server's reader first; it returns the report's lines.
-func writeForms(dir, version string, lx *lexicon, inputs []string) (string, error) {
+func writeForms(dir, version string, lx *lexicon, ap *aiPacks, inputs []string) (string, error) {
 	var st formsStats
-	data := formsFile(lx, &st)
+	data := formsFile(lx, ap, &st)
 	scanned, err := lemmaforms.Scan("lt", bytes.NewReader(data), func(lemmaforms.Row) error { return nil })
 	if err != nil {
 		return "", fmt.Errorf("%s: the written forms.tsv is refused: %w", idForms, err)
@@ -202,5 +236,5 @@ func writeForms(dir, version string, lx *lexicon, inputs []string) (string, erro
 	}
 	return fmt.Sprintf("\n## %s\n\n- lines: %d (from tables %d, from form pages %d); words: %d; grammeme lists: %d\n"+
 		"- left out: form pages whose word is no entry %d; naming no grammeme (a diminutive, a feminine: a word of its own) %d; not a single word (a space, an apostrophe, too long) %d\n",
-		filepath.Base(dir), scanned.Rows, st.fromTables, st.fromPages, scanned.Lemmas, scanned.TagSets, st.pageNoTarget, st.derived, st.notWord), nil
+		filepath.Base(dir), scanned.Rows, st.fromTables, st.fromPages, scanned.Lemmas, scanned.TagSets, st.pageNoTarget, st.derived, st.notWord) + st.verbs.report(), nil
 }
