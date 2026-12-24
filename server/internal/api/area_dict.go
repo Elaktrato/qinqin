@@ -43,6 +43,8 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/entries/{id}/origin", s.handleEntryOrigin, accUser, nil, noTok, ownServer},
 		// The character's historical forms (#312): signed in, like the origin; no tokens.
 		{"GET /api/entries/{id}/glyph-forms", s.handleEntryGlyphForms, accUser, nil, noTok, ownServer},
+		// The word families: signed in, like the word map's compounds; no tokens.
+		{"GET /api/entries/{id}/families", s.handleEntryFamilies, accUser, nil, noTok, ownServer},
 		// The pitch accent of an entry's readings (#182): signed in, like the origin. A read token
 		// too (#504), so the browser add-on's lookup popup draws the pitch-accent lines; dictionary
 		// data like the entry itself, the same for every user.
@@ -91,6 +93,8 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/origin-packs", s.handleListOriginPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/glyph-form-packs", s.handleListGlyphFormPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/pitch-packs", s.handleListPitchPacks, accPublic, nil, noTok, ownServer},
+		// The word family packs' credits (the Sources page): public, like the pitch packs'.
+		{"GET /api/family-packs", s.handleListFamilyPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/frequency-packs/{id}/top", s.handleFrequencyTop, accUser, nil, noTok, ownServer},
 		// Deck packs (#726): the ready-made theme decks; the list is public (credits), the words signed in.
 		{"GET /api/deck-packs", s.handleListDeckPacks, accPublic, nil, noTok, ownServer},

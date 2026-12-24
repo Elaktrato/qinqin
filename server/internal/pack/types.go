@@ -70,6 +70,11 @@ const (
 	// docs/contracts/exam-packs/). It builds no data package: the server
 	// draws an exam from it when one is started.
 	TypeExam = "exam"
+	// TypeFamilies is a word family pack: which word of a language is made
+	// from which (families.tsv, docs/contracts/families/). It builds no data
+	// package: the server walks the links when an entry's families are asked
+	// for.
+	TypeFamilies = "families"
 )
 
 // LexiconPackage is the data package type built from the dictionaries: one
@@ -159,6 +164,7 @@ var All = []Descriptor{
 	{Type: TypeLemmaForms, Registry: "lemma_form_packs", Languages: One, Uploadable: true, Format: FormatFormsTSV},
 	{Type: TypeDecks, Registry: "deck_packs", Languages: One, Uploadable: true, Format: FormatDecksJSON},
 	{Type: TypeExam, Registry: "exam_packs", Languages: One, Uploadable: true, Format: FormatExamJSON},
+	{Type: TypeFamilies, Registry: "family_packs", Languages: One, Uploadable: true, Format: FormatFamiliesTSV},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

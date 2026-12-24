@@ -10,6 +10,7 @@
 	import type { ComponentPack, Dictionary, FrequencyPack, LemmaPack, Scheme, StrokePack } from '#lib/api/types.ts';
 	import { getComponentPacks, getLemmaPacks } from '#lib/api/components.ts';
 	import { getGlyphFormPacks, getOriginPacks, type GlyphFormPack, type OriginPack } from '#lib/api/origins.ts';
+	import { getFamilyPacks, type FamilyPack } from '#lib/api/families.ts';
 	import { getPitchPacks, type PitchPack } from '#lib/api/pitch.ts';
 	import { getStrokePacks } from '#lib/api/packages.ts';
 	import { imagePacks, type ImagePackInfo } from '#lib/api/images.ts';
@@ -32,6 +33,7 @@
 		originsSection,
 		glyphFormsSection,
 		pitchSection,
+		familiesSection,
 		creditView,
 		fontsSection,
 		packTable,
@@ -208,6 +210,21 @@
 		}
 	}
 
+	// The Word families section exists only while a word family pack is installed.
+	let familyPacks = $state<FamilyPack[]>([]);
+	let familiesError = $state('');
+	const familiesView = $derived(familiesSection(familyPacks, familiesError));
+
+	async function loadFamilies(): Promise<void> {
+		familiesError = '';
+		try {
+			familyPacks = await getFamilyPacks();
+		} catch (err) {
+			familyPacks = [];
+			familiesError = message(err, t('sources.error.families'));
+		}
+	}
+
 	// The Pitch accent section (#182) exists only while a pitch pack is installed.
 	let pitchPacks = $state<PitchPack[]>([]);
 	let pitchError = $state('');
@@ -337,6 +354,7 @@
 		loadOrigins();
 		loadGlyphForms();
 		loadPitch();
+		loadFamilies();
 		loadLemma();
 		loadStrokes();
 		loadImages();
@@ -454,6 +472,18 @@
 			<p class="notice">
 				{t('sources.glyphForms.notice')}
 			</p>
+		</Section>
+	{/if}
+
+	{#if familiesView.show}
+		<Section title={t('sources.families.title')} headingId="sources-families">
+			{#if familiesError}
+				<p class="error" role="alert">{familiesError}</p>
+				<Button onclick={loadFamilies}>{t('sources.retry')}</Button>
+			{:else}
+				<PackTableView table={familiesView.table} labelledBy="sources-families" />
+				<PackNotes table={familiesView.table} />
+			{/if}
 		</Section>
 	{/if}
 

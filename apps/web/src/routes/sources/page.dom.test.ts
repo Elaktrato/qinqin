@@ -22,6 +22,7 @@ const pack = {
 let components: () => Response;
 let originPacks: () => Response;
 let pitchPacks: () => Response;
+let familyPacks: () => Response;
 let lemmaPacks: () => Response;
 let strokes: () => Response;
 let imagePacks: () => Response;
@@ -75,6 +76,7 @@ beforeEach(() => {
 	components = () => json([pack]);
 	originPacks = () => json([]);
 	pitchPacks = () => json([]);
+	familyPacks = () => json([]);
 	lemmaPacks = () =>
 		json([
 			{
@@ -127,6 +129,7 @@ beforeEach(() => {
 			if (path === '/api/component-packs') return components();
 			if (path === '/api/origin-packs') return originPacks();
 			if (path === '/api/pitch-packs') return pitchPacks();
+			if (path === '/api/family-packs') return familyPacks();
 			if (path === '/api/lemma-packs') return lemmaPacks();
 			if (path === '/api/stroke-packs') return strokes();
 			if (path === '/api/image-packs') return imagePacks();
@@ -322,6 +325,37 @@ describe('sources page: pitch accent (#182)', () => {
 		await screen.findByRole('heading', { name: 'Frequency lists' });
 		await new Promise((r) => setTimeout(r, 0));
 		expect(screen.queryByRole('heading', { name: 'Pitch accent' })).toBeNull();
+	});
+});
+
+describe('sources page: word families', () => {
+	const de = {
+		packId: 'de-families',
+		name: 'German word families (Wiktionary)',
+		version: '2026-12-24',
+		language: 'de',
+		license: 'CC BY-SA 4.0',
+		attribution: 'English Wiktionary contributors, extracted by wiktextract via kaikki.org',
+		notice: 'Which German word is made from which.'
+	};
+
+	it("lists the pack with its licence, attribution and the pack's notice", async () => {
+		familyPacks = () => json([de]);
+		render(Page);
+		const heading = await screen.findByRole('heading', { name: 'Word families' });
+		const section = heading.closest('section')!;
+		await waitFor(() =>
+			expect(within(section).getAllByText('German word families (Wiktionary)').length).toBeGreaterThan(0)
+		);
+		expect(within(section).getByText('CC BY-SA 4.0')).toBeTruthy();
+		expect(within(section).getByText('Which German word is made from which.')).toBeTruthy();
+	});
+
+	it('is hidden when no word family pack is installed', async () => {
+		render(Page);
+		await screen.findByRole('heading', { name: 'Frequency lists' });
+		await new Promise((r) => setTimeout(r, 0));
+		expect(screen.queryByRole('heading', { name: 'Word families' })).toBeNull();
 	});
 });
 

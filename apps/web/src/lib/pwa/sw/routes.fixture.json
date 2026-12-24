@@ -684,6 +684,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/families",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/entries/{id}/glyph-forms",
 		"access": "user"
 	},
@@ -717,6 +721,10 @@
 	},
 	{
 		"pattern": "GET /api/export/cards/{ticket}",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/family-packs",
 		"access": "public"
 	},
 	{

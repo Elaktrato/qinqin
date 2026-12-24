@@ -70,6 +70,10 @@ const (
 	// FormatExamJSON is an exam pack: exam.json, the questions of one level
 	// and the paper they follow (docs/contracts/exam-packs/).
 	FormatExamJSON = "exam-json"
+	// FormatFamiliesTSV is a word family pack: families.tsv or
+	// families.tsv.gz, a word and the word it is made from per line
+	// (docs/contracts/families/).
+	FormatFamiliesTSV = "families-tsv"
 )
 
 // Formats is every valid manifest format, in the order the validation
@@ -77,5 +81,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON, FormatFamiliesTSV,
 }

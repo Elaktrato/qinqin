@@ -686,6 +686,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/families",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/glyph-forms",
 			"class": "read"
 		},
@@ -719,6 +723,10 @@
 		},
 		{
 			"pattern": "GET /api/export/cards/{ticket}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/family-packs",
 			"class": "read"
 		},
 		{

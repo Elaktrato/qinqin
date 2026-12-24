@@ -54,7 +54,11 @@ dictionary rebuild:
   character and script (oracle bone, bronze, seal, clerical) a drawing with its own author, licence and Commons page;
   each drawing is stored once (contract `docs/contracts/glyph-forms/`).
 
-Origins and historical forms build no data package: the server answers their routes.
+- **Word families** (`family_packs`, `family_links`, migration 150): one row per link of a pack, a word and a word it
+  is made from, with their match keys (lower case, ё as е). The server walks them per entry
+  (`docs/contracts/families/`).
+
+Origins, historical forms and word families build no data package: the server answers their routes.
 
 ## Importers
 
