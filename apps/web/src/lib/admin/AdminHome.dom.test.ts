@@ -3,8 +3,8 @@ import { testContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('#lib/api/dashboard.ts', () => ({ getDashboard: vi.fn() }));
-import { getDashboard } from '#lib/api/dashboard.ts';
+vi.mock('#lib/api/dashboard.ts', () => ({ getDashboard: vi.fn(), dashboardHealth: vi.fn() }));
+import { dashboardHealth, getDashboard } from '#lib/api/dashboard.ts';
 import AdminHome from './AdminHome.svelte';
 
 const answer = {
@@ -44,6 +44,15 @@ describe('AdminHome', () => {
 		expect(screen.getByRole('link', { name: 'Log' }).getAttribute('href')).toBe(
 			'/settings?tab=admin&section=audit'
 		);
+	});
+
+	it('badges the health tile from a run of the checks when the dashboard has no recent counts', async () => {
+		vi.mocked(getDashboard).mockResolvedValue({ ...answer, health: null } as never);
+		vi.mocked(dashboardHealth).mockResolvedValue({ ok: 9, warning: 2, problem: 1 });
+		render(AdminHome, { context: testContext().context });
+		const health = await screen.findByRole('link', { name: /^Health/ });
+		await vi.waitFor(() => expect(health.textContent).toContain('3'));
+		expect(dashboardHealth).toHaveBeenCalledTimes(1);
 	});
 
 	it('keeps the grid when the totals cannot be loaded', async () => {

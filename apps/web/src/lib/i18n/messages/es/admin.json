@@ -563,6 +563,7 @@
 	"admin.health.repairRunning": "En curso en segundo plano: {names}",
 	"admin.health.repairStarted": "Iniciada. La reparación se ejecuta en segundo plano; vuelve a comprobar en un momento.",
 	"admin.health.run": "Volver a comprobar",
+	"admin.health.slowPending": "{count, plural, one {Todavía se está ejecutando # comprobación más lenta…} many {Todavía se están ejecutando # de comprobaciones más lentas…} other {Todavía se están ejecutando # comprobaciones más lentas…}}",
 	"admin.health.summary": "{passed}, {warnings} y {problems}",
 	"admin.health.title": "Estado",
 	"admin.health.took": "Las comprobaciones tardaron {seconds} s.",

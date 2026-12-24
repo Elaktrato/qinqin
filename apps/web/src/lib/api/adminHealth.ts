@@ -34,6 +34,8 @@ export interface HealthReport {
 export interface HealthAnswer {
 	report: HealthReport;
 	repairing: HealthRepair[];
+	/** The slow checks a fast run left out (`?fast=1`); empty after a full run. */
+	pending: string[];
 }
 
 export interface RepairAnswer {
@@ -42,9 +44,9 @@ export interface RepairAnswer {
 	running: boolean;
 }
 
-/** GET /api/admin/health: the server's health checks. */
-export function getHealth(): Promise<HealthAnswer> {
-	return api<HealthAnswer, 'GET /api/admin/health'>('/api/admin/health');
+/** GET /api/admin/health: the server's health checks; `fast` leaves out the slow ones (seconds on a large server). */
+export function getHealth(fast = false): Promise<HealthAnswer> {
+	return api<HealthAnswer, 'GET /api/admin/health'>(`/api/admin/health${fast ? '?fast=1' : ''}`);
 }
 
 /** POST /api/admin/health/repair: runs one of the offered repairs. */

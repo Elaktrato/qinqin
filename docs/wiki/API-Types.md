@@ -1574,7 +1574,7 @@ interface DashboardAnswer {
 	users: Users;
 	usage: DashboardDay[];
 	storage: DashboardStorage | null;
-	health: Summary;
+	health: Summary | null;
 	jobs: DashboardJobs;
 	sinceStart: DashboardSinceStart;
 	queues: Queues;

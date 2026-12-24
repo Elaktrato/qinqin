@@ -276,6 +276,7 @@ export interface ApiAnswers {
 	'GET /api/admin/health': {
 		report: DoctorReport;
 		repairing: string[];
+		pending: string[];
 	};
 	'POST /api/admin/health/repair': {
 		repair: string;
@@ -3299,7 +3300,7 @@ export interface DashboardAnswer {
 	users: Users;
 	usage: DashboardDay[];
 	storage: DashboardStorage | null;
-	health: Summary;
+	health: Summary | null;
 	jobs: DashboardJobs;
 	sinceStart: DashboardSinceStart;
 	queues: Queues;

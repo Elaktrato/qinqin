@@ -3850,7 +3850,14 @@
 						]
 					},
 					"health": {
-						"$ref": "#/components/schemas/Summary"
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/Summary"
+							},
+							{
+								"type": "null"
+							}
+						]
 					},
 					"jobs": {
 						"$ref": "#/components/schemas/DashboardJobs"
@@ -22157,8 +22164,17 @@
 		},
 		"/api/admin/health": {
 			"get": {
-				"description": "Serves GET /api/admin/health: the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running. Administrators only (anonymous 401, others 403), no tokens.",
+				"description": "Serves GET /api/admin/health?fast=1: the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running; with fast=1 without the slow checks, which pending names (a page shows the rest at once and asks again without fast). Administrators only (anonymous 401, others 403), no tokens.",
 				"operationId": "get_api_admin_health",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "fast",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"content": {
@@ -22173,11 +22189,18 @@
 												"type": "string"
 											},
 											"type": "array"
+										},
+										"pending": {
+											"items": {
+												"type": "string"
+											},
+											"type": "array"
 										}
 									},
 									"required": [
 										"report",
-										"repairing"
+										"repairing",
+										"pending"
 									],
 									"type": "object"
 								}

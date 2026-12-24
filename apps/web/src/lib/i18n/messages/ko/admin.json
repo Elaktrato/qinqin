@@ -563,6 +563,7 @@
 	"admin.health.repairRunning": "백그라운드에서 실행 중: {names}",
 	"admin.health.repairStarted": "시작했어요. 복구는 백그라운드에서 실행되니 잠시 후 다시 확인하세요.",
 	"admin.health.run": "다시 점검",
+	"admin.health.slowPending": "{count, plural, other {시간이 걸리는 검사 #개가 아직 실행 중입니다…}}",
 	"admin.health.summary": "{passed}, {warnings}, {problems}",
 	"admin.health.title": "상태 점검",
 	"admin.health.took": "점검 소요 시간: {seconds}초",

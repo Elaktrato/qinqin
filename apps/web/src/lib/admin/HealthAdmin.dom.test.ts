@@ -50,7 +50,32 @@ describe('HealthAdmin', () => {
 			await screen.findByText('Started. The repair runs in the background; check again in a moment.')
 		).toBeTruthy();
 		expect(await screen.findByText('Running in the background: Rebuild download packages')).toBeTruthy();
-		expect(api.getHealth).toHaveBeenCalledTimes(2);
+		// A fast run and a full one at the start, and again after the repair.
+		expect(api.getHealth).toHaveBeenCalledTimes(4);
+	});
+
+	it('shows the fast checks at once and says the slow ones still run, then shows the full run', async () => {
+		let finish: (a: HealthAnswer) => void = () => {};
+		const fast: HealthAnswer = {
+			...answer,
+			report: { ...answer.report, summary: { ok: 2, warning: 0, problem: 0 } },
+			pending: ['database.integrity', 'database.foreignKeys', 'packs.orphans']
+		};
+		vi.mocked(api.getHealth).mockImplementation((isFast) =>
+			isFast ? Promise.resolve(fast) : new Promise((resolve) => (finish = resolve))
+		);
+		render(HealthAdmin, { context: testContext().context });
+		expect(await screen.findByTestId('health-pending')).toHaveProperty(
+			'textContent',
+			expect.stringContaining('3 slower checks are still running')
+		);
+		expect(screen.getByTestId('health-summary').textContent).toBe('2 checks passed, 0 warnings, 0 problems');
+		expect(api.getHealth).toHaveBeenCalledWith(true);
+		finish(answer);
+		await waitFor(() =>
+			expect(screen.getByTestId('health-summary').textContent).toBe('18 checks passed, 3 warnings, 1 problem')
+		);
+		expect(screen.queryByTestId('health-pending')).toBeNull();
 	});
 
 	it('says when the checks cannot run', async () => {

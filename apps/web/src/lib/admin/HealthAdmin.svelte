@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Settings -> Admin -> Health (#309, docs/contracts/health/): the quick checks of `qinqin doctor`, what needs
-	// attention with its fix, and the safe repairs.
+	// attention with its fix, and the safe repairs. The fast checks show at once (?fast=1), the slow ones (seconds on
+	// a large server) when their full run answers.
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
@@ -17,6 +18,7 @@
 	let answer = $state<HealthAnswer | null>(null);
 	let error = $state('');
 	let loading = $state(false);
+	let runs = 0; // the latest load: an older one's answers are dropped
 	let busy = $state(false);
 	let notice = $state('');
 
@@ -25,14 +27,20 @@
 	const running = $derived((answer?.repairing ?? []).map((r) => REPAIR_LABELS[r] ?? r).join(', '));
 
 	async function load(): Promise<void> {
+		const run = ++runs;
 		loading = true;
 		try {
-			answer = await getHealth();
+			const fast = await getHealth(true);
+			if (run !== runs) return;
+			answer = fast;
 			error = '';
+			const full = await getHealth();
+			if (run !== runs) return;
+			answer = full;
 		} catch (err) {
-			error = errorText(err, t('admin.health.loadError'));
+			if (run === runs) error = errorText(err, t('admin.health.loadError'));
 		} finally {
-			loading = false;
+			if (run === runs) loading = false;
 		}
 	}
 
@@ -75,6 +83,11 @@
 	</div>
 	{#if notice}<p role="status" class="notice">{notice}</p>{/if}
 	{#if running}<p role="status" class="hint">{t('admin.health.repairRunning', { names: running })}</p>{/if}
+	{#if loading && answer && answer.pending.length > 0}
+		<p role="status" class="hint" data-testid="health-pending">
+			{t('admin.health.slowPending', { count: answer.pending.length })}
+		</p>
+	{/if}
 
 	{#if answer}
 		<div data-testid="health-attention">

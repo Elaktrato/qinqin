@@ -68,6 +68,14 @@ func (s *adminAPI) quickHealth(r *http.Request, dial func(ctx context.Context, n
 	return rep
 }
 
+// fastHealth runs the quick checks but the slow ones for the request r. It
+// does not wait for a full run (it reads little) and keeps no counts (they
+// lack the slow checks').
+func (s *adminAPI) fastHealth(r *http.Request, dial func(ctx context.Context, network, addr string) (net.Conn, error)) *doctor.Report {
+	return doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
+		Now: s.now, Mode: doctor.Quick, Request: s.requestView(r), Dial: dial, Fast: true})
+}
+
 // packagesBusy reports whether the package builder has work queued or
 // running.
 func (s *adminAPI) packagesBusy() bool { return s.packages != nil && s.packages.Busy() }
@@ -166,15 +174,24 @@ func (st *healthState) list() []string {
 	return out
 }
 
-// handleAdminHealth serves GET /api/admin/health: the quick checks, run now
-// with this request's view (docs/contracts/health/), and the repairs still
-// running. Administrators only (anonymous 401, others 403), no tokens.
+// handleAdminHealth serves GET /api/admin/health?fast=1: the quick checks,
+// run now with this request's view (docs/contracts/health/), and the repairs
+// still running; with fast=1 without the slow checks, which pending names (a
+// page shows the rest at once and asks again without fast). Administrators
+// only (anonymous 401, others 403), no tokens.
 func (s *adminAPI) handleAdminHealth(w http.ResponseWriter, r *http.Request) {
-	rep := s.quickHealth(r, s.test.healthDial)
+	var rep *doctor.Report
+	pending := []string{}
+	if r.URL.Query().Get("fast") == "1" {
+		rep = s.fastHealth(r, s.test.healthDial)
+		pending = append(pending, doctor.SlowChecks...)
+	} else {
+		rep = s.quickHealth(r, s.test.healthDial)
+	}
 	if r.Context().Err() != nil {
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"report": *rep, "repairing": s.health.list()})
+	writeJSON(w, http.StatusOK, map[string]any{"report": *rep, "repairing": s.health.list(), "pending": pending})
 }
 
 // handleAdminHealthRepair serves POST /api/admin/health/repair

@@ -563,6 +563,7 @@
 	"admin.health.repairRunning": "Läuft im Hintergrund: {names}",
 	"admin.health.repairStarted": "Gestartet. Die Reparatur läuft im Hintergrund; prüfe gleich noch einmal.",
 	"admin.health.run": "Noch einmal prüfen",
+	"admin.health.slowPending": "{count, plural, one {# langsamere Prüfung läuft noch…} other {# langsamere Prüfungen laufen noch…}}",
 	"admin.health.summary": "{passed}, {warnings}, {problems}",
 	"admin.health.title": "Systemprüfung",
 	"admin.health.took": "Die Prüfungen haben {seconds} s gedauert.",

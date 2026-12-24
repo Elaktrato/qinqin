@@ -30,6 +30,14 @@ func TestHealthAnswersMatchTheContract(t *testing.T) {
 	}
 	e := newHealthEnv(t)
 	same("GET /api/admin/health", doJSON(t, "GET", e.ts.URL, "/api/admin/health", e.owner, nil), c["answer"])
+	fast := doJSON(t, "GET", e.ts.URL, "/api/admin/health?fast=1", e.owner, nil)
+	var fastAnswer struct {
+		Pending []string `json:"pending"`
+	}
+	decodeJSON(t, fast, &fastAnswer)
+	if want, _ := c["slowChecks"].([]any); len(fastAnswer.Pending) != len(want) {
+		t.Errorf("fast pending %v, slowChecks %v", fastAnswer.Pending, want)
+	}
 	same("checkpoint", doJSON(t, "POST", e.ts.URL, "/api/admin/health/repair", e.owner, map[string]string{"repair": doctor.RepairCheckpoint}), c["repairDone"])
 	same("reindex", doJSON(t, "POST", e.ts.URL, "/api/admin/health/repair", e.owner, map[string]string{"repair": doctor.RepairReindexSearch}), c["repairAccepted"])
 	select {
