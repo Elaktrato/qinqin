@@ -91,3 +91,10 @@ entry and that every ≈ A1 and ≈ A2 placement has one.
   noun themes). Spain's senses decided where they differ (*servicios*, *puente*, *cumplir años*, *Reyes Magos*,
   *ingresar dinero*).
 - Prompts and answers: kept outside the repository (as for Portuguese); the batch files hold every answer.
+
+## Batch 19: the entries the level keys name (2026-12-24)
+
+`batch-19.json` labels the 136 entries that `server/tools/ptfrequency/es/level-keys.tsv` names for a
+shared written form of the level list (the right word where the dictionary's first entry was a rare sense; the
+ptfrequency REVIEW.md, "Level keys"). Suggested by a labeller agent from each entry's English meanings, review
+"suggested": no teacher stage yet. The labels of the first entries of those forms stay as they were.

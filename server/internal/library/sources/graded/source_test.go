@@ -128,7 +128,7 @@ func TestCatalogue(t *testing.T) {
 	zh := graded.Catalogue("zh")
 	// Short texts (five a level) and stories in chapters, per language.
 	shortTexts := map[string]int{"zh": 20, "ja": 15, "de": 15, "ru": 15, "pt": 15, "ms": 15, "es": 15, "lt": 15, "ko": 10}
-	stories := map[string]int{"zh": 3, "ja": 3, "de": 3, "ru": 3, "pt": 3, "es": 3}
+	stories := map[string]int{"zh": 3, "ja": 3, "de": 3, "ru": 3, "pt": 3, "es": 3, "lt": 3, "ms": 3, "ko": 2}
 	sum := 0
 	for language, want := range shortTexts {
 		short, long := 0, 0

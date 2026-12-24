@@ -33,7 +33,7 @@
 			"entries": [
 				{"form":"parar","reading":""},
 				{"form":"dar","reading":""},
-				{"form":"colher","reading":""}
+				{"form":"colher","reading":"","key":"colher|noun"}
 			]
 		}
 	]

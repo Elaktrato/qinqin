@@ -46,4 +46,5 @@ node scripts/build-exam-pack.mjs --pack plugins/data/zh-exam-hsk2   # also write
 - `word-bank`: a `bank` of six words and five sentences with one gap `（　　）` each.
 - `short-text`: a `passage` with one text of one or two sentences and one question.
 - `write-character`: a sentence with one pinyin gap, `{我|wǒ}{很|hěn}（ài）{看|kàn}{书|shū}。`, and `accept`, the
-  character. The character appears nowhere else in the pack, so a full exam never shows it.
+  character. With 80 such items, a tested character may appear elsewhere in the pack; prefer a character the
+  pack's other texts rarely use, so that a drawn exam seldom shows it.

@@ -56,6 +56,21 @@ attribution and notice say so. The owner reviews and corrects it later, in use. 
   ("to go up", also "to get on"), *bungkus* ("wrap"), *tawar* ("to offer"), *daftar* ("register"). The course now has
   217 words, all found in the dictionary, 0 unplaced.
 
+## Word cards after contract 295
+
+A listed word can now carry the meaning its card shows (`W(word, meaning=...)` in the source), so the words dropped
+in step 4b came back where the unit uses or teaches them: *sampai* "to arrive" (tr-airport), *pemandu* "guide"
+(tr-sights), *kipas* "electric fan" (tr-hotel, with the new line "Kipas dalam bilik saya rosak."), *panggil* "to call"
+and *talian* "phone line" (tr-phone, new line "Maaf, talian tak jelas."), *pesan* "to order (food)" and *tangguh*
+"to postpone" (tr-problems, used as *ditangguhkan*). *Kolam* stays off: tr-hotel is at 20 words and *kolam renang*
+is taught in the note. The words kept as close enough, and others whose first gloss was loose, now show the unit's
+meaning: *naik* "to get on (a vehicle)", *turun* "to get off; to go down", *pelepasan* "departures", *sebelah*
+"next to; side", *belakang* "behind; back", *lintas* "to cross", *daftar* "to register; check in/out", *bungkus* "to
+take away", *tawar* "to bargain", *sewa* "to rent; hire", *kehilangan* "to lose (something)", *bateri* "battery",
+*maaf* "sorry; excuse me", *minta maaf* "to apologise", *sudah* "already". New example lines give *pelepasan*, *naik*
+and *tawar* a Malay line of their own. No entry keys were needed (one entry per spelling). 224 words, 0 unplaced;
+every `[course]` gloss line was read.
+
 ## Not applied, and why
 
 - Teacher 2's "Saya belajar melalui internet" (item 20): teacher 1's "Saya belajar guna aplikasi" is what a learner

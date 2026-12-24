@@ -154,17 +154,17 @@
           "de": "Es ist drei Uhr nachmittags. Du sagst…"
          },
          "answer": {
-          "de": "Boa tarde!",
-          "en": "Boa tarde!"
+          "en": "Boa tarde!",
+          "de": "Boa tarde!"
          },
          "wrong": [
           {
-           "de": "Bom dia!",
-           "en": "Bom dia!"
+           "en": "Bom dia!",
+           "de": "Bom dia!"
           },
           {
-           "de": "Boa noite!",
-           "en": "Boa noite!"
+           "en": "Boa noite!",
+           "de": "Boa noite!"
           }
          ]
         },
@@ -253,17 +253,17 @@
           "de": "Ana Rita Ferreira Costa. Im Alltag heißt sie meistens…"
          },
          "answer": {
-          "de": "Ana Costa",
-          "en": "Ana Costa"
+          "en": "Ana Costa",
+          "de": "Ana Costa"
          },
          "wrong": [
           {
-           "de": "Rita Ferreira",
-           "en": "Rita Ferreira"
+           "en": "Rita Ferreira",
+           "de": "Rita Ferreira"
           },
           {
-           "de": "Ana Ferreira",
-           "en": "Ana Ferreira"
+           "en": "Ana Ferreira",
+           "de": "Ana Ferreira"
           }
          ]
         },
@@ -273,17 +273,17 @@
           "de": "Wie begrüßt du respektvoll eine ältere Frau namens Rosa Lopes?"
          },
          "answer": {
-          "de": "Bom dia, Dona Rosa!",
-          "en": "Bom dia, Dona Rosa!"
+          "en": "Bom dia, Dona Rosa!",
+          "de": "Bom dia, Dona Rosa!"
          },
          "wrong": [
           {
-           "de": "Bom dia, Dona Lopes!",
-           "en": "Bom dia, Dona Lopes!"
+           "en": "Bom dia, Dona Lopes!",
+           "de": "Bom dia, Dona Lopes!"
           },
           {
-           "de": "Olá, Rosinha!",
-           "en": "Olá, Rosinha!"
+           "en": "Olá, Rosinha!",
+           "de": "Olá, Rosinha!"
           }
          ]
         },
@@ -293,17 +293,17 @@
           "de": "Freunde nennen José meistens…"
          },
          "answer": {
-          "de": "Zé",
-          "en": "Zé"
+          "en": "Zé",
+          "de": "Zé"
          },
          "wrong": [
           {
-           "de": "Tó",
-           "en": "Tó"
+           "en": "Tó",
+           "de": "Tó"
           },
           {
-           "de": "Chico",
-           "en": "Chico"
+           "en": "Chico",
+           "de": "Chico"
           }
          ]
         }
@@ -525,17 +525,17 @@
           "de": "Eine Frau bedankt sich beim Kellner. Sie sagt…"
          },
          "answer": {
-          "de": "Obrigada.",
-          "en": "Obrigada."
+          "en": "Obrigada.",
+          "de": "Obrigada."
          },
          "wrong": [
           {
-           "de": "Obrigado.",
-           "en": "Obrigado."
+           "en": "Obrigado.",
+           "de": "Obrigado."
           },
           {
-           "de": "De nada.",
-           "en": "De nada."
+           "en": "De nada.",
+           "de": "De nada."
           }
          ]
         },
@@ -545,17 +545,17 @@
           "de": "Bei einem älteren Nachbarn ist am sichersten…"
          },
          "answer": {
-          "de": "O senhor quer…?",
-          "en": "O senhor quer…?"
+          "en": "O senhor quer…?",
+          "de": "O senhor quer…?"
          },
          "wrong": [
           {
-           "de": "Você quer…?",
-           "en": "Você quer…?"
+           "en": "Você quer…?",
+           "de": "Você quer…?"
           },
           {
-           "de": "Tu queres…?",
-           "en": "Tu queres…?"
+           "en": "Tu queres…?",
+           "de": "Tu queres…?"
           }
          ]
         },
@@ -565,17 +565,17 @@
           "de": "Du musst im vollen Bus an Leuten vorbei. Du sagst…"
          },
          "answer": {
-          "de": "Com licença.",
-          "en": "Com licença."
+          "en": "Com licença.",
+          "de": "Com licença."
          },
          "wrong": [
           {
-           "de": "Não faz mal.",
-           "en": "Não faz mal."
+           "en": "Não faz mal.",
+           "de": "Não faz mal."
           },
           {
-           "de": "Obrigado eu.",
-           "en": "Obrigado eu."
+           "en": "Obrigado eu.",
+           "de": "Obrigado eu."
           }
          ]
         }
@@ -672,17 +672,17 @@
           "de": "Die Gastgeberin bietet noch Kuchen an. Die höfliche erste Antwort ist…"
          },
          "answer": {
-          "de": "Não, obrigado, não é preciso.",
-          "en": "Não, obrigado, não é preciso."
+          "en": "Não, obrigado, não é preciso.",
+          "de": "Não, obrigado, não é preciso."
          },
          "wrong": [
           {
-           "de": "Não quero.",
-           "en": "Não quero."
+           "en": "Não quero.",
+           "de": "Não quero."
           },
           {
-           "de": "Dê-me dois.",
-           "en": "Dê-me dois."
+           "en": "Dê-me dois.",
+           "de": "Dê-me dois."
           }
          ]
         }
@@ -1141,7 +1141,13 @@
       "garrafa",
       "vinho",
       "flor",
-      "pastelaria",
+      {
+       "word": "pastelaria",
+       "meaning": {
+        "en": "pastry shop, café",
+        "de": "Konditorei, Café"
+       }
+      },
       "bolo",
       "sapato",
       "chinelo",
@@ -1150,7 +1156,14 @@
       "delicioso",
       "despedida",
       "convite",
-      "pontual"
+      "pontual",
+      {
+       "word": "bocadinho",
+       "meaning": {
+        "en": "a little bit",
+        "de": "ein bisschen"
+       }
+      }
      ]
     },
     {
@@ -1655,6 +1668,22 @@
            }
           },
           {
+           "text": "A noiva chegou à igreja com o pai.",
+           "reading": "",
+           "translation": {
+            "en": "The bride arrived at the church with her father.",
+            "de": "Die Braut kam mit ihrem Vater zur Kirche."
+           }
+          },
+          {
+           "text": "O batizado da minha sobrinha é no domingo.",
+           "reading": "",
+           "translation": {
+            "en": "My niece's christening is on Sunday.",
+            "de": "Die Taufe meiner Nichte ist am Sonntag."
+           }
+          },
+          {
            "text": "Os noivos chegaram à quinta às cinco.",
            "reading": "",
            "translation": {
@@ -1724,17 +1753,17 @@
           "de": "Deine Freundin hat die Fahrprüfung bestanden. Du sagst…"
          },
          "answer": {
-          "de": "Parabéns!",
-          "en": "Parabéns!"
+          "en": "Parabéns!",
+          "de": "Parabéns!"
          },
          "wrong": [
           {
-           "de": "Bom apetite!",
-           "en": "Bom apetite!"
+           "en": "Bom apetite!",
+           "de": "Bom apetite!"
           },
           {
-           "de": "Com licença!",
-           "en": "Com licença!"
+           "en": "Com licença!",
+           "de": "Com licença!"
           }
          ]
         },
@@ -1857,14 +1886,43 @@
       "idoso",
       "reformado",
       "casamento",
-      "quinta",
-      "batismo",
+      {
+       "word": "quinta",
+       "key": "quinta|noun",
+       "meaning": {
+        "en": "country estate",
+        "de": "Landgut"
+       }
+      },
+      {
+       "word": "batizado",
+       "key": "batizado|noun",
+       "meaning": {
+        "en": "christening (and party)",
+        "de": "Taufe (mit Feier)"
+       }
+      },
       "padrinho",
       "madrinha",
       "fazer anos",
-      "parabéns",
-      "noivo",
-      "noiva"
+      {
+       "word": "parabéns",
+       "key": "parabéns|noun"
+      },
+      {
+       "word": "noivo",
+       "meaning": {
+        "en": "groom; fiancé",
+        "de": "Bräutigam; Verlobter"
+       }
+      },
+      {
+       "word": "noiva",
+       "meaning": {
+        "en": "bride; fiancée",
+        "de": "Braut; Verlobte"
+       }
+      }
      ]
     },
     {
@@ -2334,17 +2392,17 @@
           "de": "Auf Se partires um espelho… folgt…"
          },
          "answer": {
-          "de": "terás sete anos de azar.",
-          "en": "terás sete anos de azar."
+          "en": "terás sete anos de azar.",
+          "de": "terás sete anos de azar."
          },
          "wrong": [
           {
-           "de": "tens sorte.",
-           "en": "tens sorte."
+           "en": "tens sorte.",
+           "de": "tens sorte."
           },
           {
-           "de": "não casas.",
-           "en": "não casas."
+           "en": "não casas.",
+           "de": "não casas."
           }
          ]
         }
@@ -2540,7 +2598,13 @@
       "guarda-chuva",
       "sal",
       "madeira",
-      "esquina",
+      {
+       "word": "esquina",
+       "meaning": {
+        "en": "corner",
+        "de": "Ecke"
+       }
+      },
       "faca",
       "moeda",
       "orelha",
@@ -2597,6 +2661,14 @@
            }
           },
           {
+           "text": "No fado, a guitarra e a viola acompanham a fadista.",
+           "reading": "",
+           "translation": {
+            "en": "In fado, the Portuguese guitar and the classical guitar accompany the singer.",
+            "de": "Im Fado begleiten die portugiesische und die klassische Gitarre die Sängerin."
+           }
+          },
+          {
            "text": "Ontem fomos ouvir fado em Alfama.",
            "reading": "",
            "translation": {
@@ -2650,17 +2722,17 @@
           "de": "Fado ist immaterielles UNESCO-Kulturerbe seit…"
          },
          "answer": {
-          "de": "2011",
-          "en": "2011"
+          "en": "2011",
+          "de": "2011"
          },
          "wrong": [
           {
-           "de": "1974",
-           "en": "1974"
+           "en": "1974",
+           "de": "1974"
           },
           {
-           "de": "2017",
-           "en": "2017"
+           "en": "2017",
+           "de": "2017"
           }
          ]
         },
@@ -2723,6 +2795,14 @@
           "de": "Am Wochenende treffen sich viele mit Freunden im Café oder auf einer esplanada (Caféterrasse), gehen am Meer oder am Fluss spazieren (passear) oder ins Einkaufszentrum, vor allem wenn es regnet. Im Sommer geht man vor allem an den Strand, von Juni bis September. Surfer fahren nach Ericeira, Peniche und Nazaré, das für seine Riesenwellen im Winter berühmt ist.\n\nDer Sonntag ist oft Familientag, mit einem langen Mittagessen. Viele sagen, sie brauchen ein fim de semana, um sich von der Woche zu erholen, und füllen es dann mit Plänen."
          },
          "examples": [
+          {
+           "text": "Ao domingo gostamos de passear junto ao rio.",
+           "reading": "",
+           "translation": {
+            "en": "On Sundays we like to go for a walk by the river.",
+            "de": "Sonntags gehen wir gern am Fluss spazieren."
+           }
+          },
           {
            "text": "No sábado a gente vai à praia, se não chover.",
            "reading": "",
@@ -2882,7 +2962,21 @@
       "baralho",
       "golo",
       "fadista",
-      "guitarra",
+      {
+       "word": "guitarra",
+       "meaning": {
+        "en": "(Portuguese) guitar",
+        "de": "(portugiesische) Gitarre"
+       }
+      },
+      {
+       "word": "viola",
+       "key": "viola|noun",
+       "meaning": {
+        "en": "classical guitar",
+        "de": "Konzertgitarre"
+       }
+      },
       "festival",
       "festa",
       "telenovela",
@@ -2892,7 +2986,13 @@
       "fim de semana",
       "praia",
       "surf",
-      "passear"
+      {
+       "word": "passear",
+       "meaning": {
+        "en": "to go for a walk",
+        "de": "spazieren gehen"
+       }
+      }
      ]
     }
    ]
@@ -2998,17 +3098,17 @@
           "de": "Die rote Nelke ist das Symbol des…"
          },
          "answer": {
-          "de": "25 de Abril",
-          "en": "25 de Abril"
+          "en": "25 de Abril",
+          "de": "25 de Abril"
          },
          "wrong": [
           {
-           "de": "1 de Dezembro",
-           "en": "1 de Dezembro"
+           "en": "1 de Dezembro",
+           "de": "1 de Dezembro"
           },
           {
-           "de": "Dia de Reis",
-           "en": "Dia de Reis"
+           "en": "Dia de Reis",
+           "de": "Dia de Reis"
           }
          ]
         },
@@ -3071,6 +3171,14 @@
           "de": "1 de Novembro (Allerheiligen, Feiertag): Familien besuchen mit Blumen den Friedhof; an manchen Orten gehen Kinder von Tür zu Tür und bitten um o pão-por-Deus. São Martinho (11. November): geröstete Kastanien (castanhas) und junger Wein, oft bei einem magusto, einem Kastanienfest. 1 de Dezembro (Feiertag): die Wiederherstellung der Unabhängigkeit 1640. 8 de Dezembro (Feiertag): Mariä Empfängnis.\n\nNatal (Weihnachten, 25. Dezember, Feiertag): Das große Familienessen ist die Consoada am 24. Dezember, oft Stockfisch mit Kohl, Kartoffeln und Eiern (in Teilen des Nordens auch Oktopus, polvo), danach rabanadas (eine Art Arme Ritter), filhós und bolo-rei. Manche gehen um Mitternacht zur Missa do Galo; in vielen Familien werden die Geschenke um Mitternacht geöffnet, in anderen am Morgen des 25.\n\nJede Gemeinde hat außerdem ihren eigenen Feiertag, oft den Tag ihres Schutzheiligen (o santo padroeiro)."
          },
          "examples": [
+          {
+           "text": "Cada terra tem o seu santo padroeiro.",
+           "reading": "",
+           "translation": {
+            "en": "Every town has its own patron saint.",
+            "de": "Jeder Ort hat seinen eigenen Schutzheiligen."
+           }
+          },
           {
            "text": "Na consoada comemos bacalhau com couves.",
            "reading": "",
@@ -3245,7 +3353,14 @@
      "words": [
       "feriado",
       "Ano Novo",
-      "uva passa",
+      {
+       "word": "passa",
+       "key": "passa|noun",
+       "meaning": {
+        "en": "raisin",
+        "de": "Rosine"
+       }
+      },
       "bolo-rei",
       "Carnaval",
       "Páscoa",
@@ -3253,7 +3368,10 @@
       "amêndoa",
       "romaria",
       "procissão",
-      "padroeiro",
+      {
+       "word": "padroeiro",
+       "key": "padroeiro|noun"
+      },
       "magusto",
       "Dia de Reis",
       "sardinha",
@@ -3261,7 +3379,14 @@
       "castanha",
       "Natal",
       "consoada",
-      "rabanada"
+      "rabanada",
+      {
+       "word": "cravo",
+       "meaning": {
+        "en": "carnation",
+        "de": "Nelke"
+       }
+      }
      ]
     },
     {
@@ -3295,6 +3420,14 @@
           "de": "Der Norden (o norte) ist grün und regnerisch. Der Minho ist bekannt für den vinho verde, einen leichten jungen Wein, für Granitdörfer und fröhliche festas. In Porto, der zweitgrößten Stadt, liegen die Portweinkellereien gegenüber in Gaia, und es gibt die francesinha, ein schweres Sandwich mit Soße. Leute aus Porto heißen scherzhaft tripeiros, nach dem Kuttelgericht der Stadt; Leute aus Lissabon alfacinhas (Salatköpfchen). Trás-os-Montes im Nordosten hat kalte Winter, Räucherwürste wie die alheira und das Mirandesische, eine Sprache, die in Portugal seit 1999 offiziell anerkannt ist.\n\nIm Zentrum liegen Coimbra mit seiner alten Universität, die Serra da Estrela mit den höchsten Bergen (montanhas) des Festlands und ihrem berühmten Schafskäse (queijo da Serra) und lange Atlantikstrände."
          },
          "examples": [
+          {
+           "text": "A Joana é alfacinha: nasceu em Lisboa.",
+           "reading": "",
+           "translation": {
+            "en": "Joana is a Lisboner: she was born in Lisbon.",
+            "de": "Joana ist Lissabonnerin: Sie ist in Lissabon geboren."
+           }
+          },
           {
            "text": "O norte é mais verde do que o sul.",
            "reading": "",
@@ -3345,17 +3478,17 @@
           "de": "Leute aus Porto heißen scherzhaft…"
          },
          "answer": {
-          "de": "tripeiros",
-          "en": "tripeiros"
+          "en": "tripeiros",
+          "de": "tripeiros"
          },
          "wrong": [
           {
-           "de": "alfacinhas",
-           "en": "alfacinhas"
+           "en": "alfacinhas",
+           "de": "alfacinhas"
           },
           {
-           "de": "minhotos",
-           "en": "minhotos"
+           "en": "minhotos",
+           "de": "minhotos"
           }
          ]
         },
@@ -3365,17 +3498,17 @@
           "de": "Die weite, heiße Ebene mit Korkeichen ist…"
          },
          "answer": {
-          "de": "o Alentejo",
-          "en": "o Alentejo"
+          "en": "o Alentejo",
+          "de": "o Alentejo"
          },
          "wrong": [
           {
-           "de": "o Minho",
-           "en": "o Minho"
+           "en": "o Minho",
+           "de": "o Minho"
           },
           {
-           "de": "a Serra da Estrela",
-           "en": "a Serra da Estrela"
+           "en": "a Serra da Estrela",
+           "de": "a Serra da Estrela"
           }
          ]
         },
@@ -3464,17 +3597,17 @@
           "de": "In Lissabon bestellst du ein kleines Bier als…"
          },
          "answer": {
-          "de": "uma imperial",
-          "en": "uma imperial"
+          "en": "uma imperial",
+          "de": "uma imperial"
          },
          "wrong": [
           {
-           "de": "um fino",
-           "en": "um fino"
+           "en": "um fino",
+           "de": "um fino"
           },
           {
-           "de": "um cimbalino",
-           "en": "um cimbalino"
+           "en": "um cimbalino",
+           "de": "um cimbalino"
           }
          ]
         },
@@ -3606,18 +3739,42 @@
       "norte",
       "sul",
       "costa",
-      "interior",
+      {
+       "word": "interior",
+       "key": "interior|noun",
+       "meaning": {
+        "en": "the inland regions",
+        "de": "das Landesinnere"
+       }
+      },
       "ilha",
       "montanha",
       "planície",
       "aldeia",
-      "terra",
+      {
+       "word": "terra",
+       "meaning": {
+        "en": "home town or village",
+        "de": "Heimatort"
+       }
+      },
       "sotaque",
       "vinho verde",
       "queijo",
       "cimbalino",
-      "alfacinha",
-      "habituar"
+      {
+       "word": "alfacinha",
+       "key": "alfacinha|noun"
+      },
+      "habituar",
+      {
+       "word": "fino",
+       "key": "fino|noun"
+      },
+      {
+       "word": "imperial",
+       "key": "imperial|noun"
+      }
      ]
     },
     {
@@ -3721,8 +3878,8 @@
           "de": "Welches Land produziert den meisten Kork der Welt?"
          },
          "answer": {
-          "de": "Portugal",
-          "en": "Portugal"
+          "en": "Portugal",
+          "de": "Portugal"
          },
          "wrong": [
           {
@@ -3820,17 +3977,17 @@
           "de": "Wer schrieb Os Lusíadas?"
          },
          "answer": {
-          "de": "Luís de Camões",
-          "en": "Luís de Camões"
+          "en": "Luís de Camões",
+          "de": "Luís de Camões"
          },
          "wrong": [
           {
-           "de": "Fernando Pessoa",
-           "en": "Fernando Pessoa"
+           "en": "Fernando Pessoa",
+           "de": "Fernando Pessoa"
           },
           {
-           "de": "José Saramago",
-           "en": "José Saramago"
+           "en": "José Saramago",
+           "de": "José Saramago"
           }
          ]
         },
@@ -4168,17 +4325,17 @@
           "de": "Glas kommt in den ecoponto…"
          },
          "answer": {
-          "de": "verde",
-          "en": "verde"
+          "en": "verde",
+          "de": "verde"
          },
          "wrong": [
           {
-           "de": "amarelo",
-           "en": "amarelo"
+           "en": "amarelo",
+           "de": "amarelo"
           },
           {
-           "de": "azul",
-           "en": "azul"
+           "en": "azul",
+           "de": "azul"
           }
          ]
         },
@@ -4322,7 +4479,13 @@
       "renda",
       "arrendar",
       "apartamento",
-      "partilhar",
+      {
+       "word": "partilhar",
+       "meaning": {
+        "en": "to share",
+        "de": "teilen"
+       }
+      },
       "multibanco",
       "pagamento",
       "transferência",

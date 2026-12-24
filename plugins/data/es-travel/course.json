@@ -226,6 +226,14 @@
             "en": "Which gate does the Munich flight leave from?",
             "de": "Von welchem Gate geht der Flug nach München?"
            }
+          },
+          {
+           "text": "Salgo de la terminal 4 y paso el control de seguridad.",
+           "reading": "",
+           "translation": {
+            "en": "I leave from terminal 4 and go through security.",
+            "de": "Ich fliege ab Terminal 4 und gehe durch die Sicherheitskontrolle."
+           }
           }
          ]
         },
@@ -391,13 +399,46 @@
       "salida",
       "aduana",
       "tarjeta de embarque",
-      "puerta",
+      {
+       "word": "puerta",
+       "meaning": {
+        "en": "gate; door",
+        "de": "Gate, Flugsteig; Tür"
+       }
+      },
       "mochila",
-      "facturar",
-      "aseo",
-      "cinta",
-      "terminal",
-      "control",
+      {
+       "word": "facturar",
+       "meaning": {
+        "en": "to check in (luggage)",
+        "de": "(Gepäck) aufgeben"
+       }
+      },
+      {
+       "word": "aseo",
+       "meaning": {
+        "en": "toilet",
+        "de": "Toilette"
+       }
+      },
+      {
+       "word": "cinta",
+       "meaning": {
+        "en": "baggage belt",
+        "de": "Gepäckband"
+       }
+      },
+      {
+       "word": "terminal",
+       "key": "terminal|noun"
+      },
+      {
+       "word": "control",
+       "meaning": {
+        "en": "(security) check",
+        "de": "Kontrolle"
+       }
+      },
       "documentación",
       "bienvenido"
      ]
@@ -479,6 +520,14 @@
            "translation": {
             "en": "You have seat twelve in carriage five.",
             "de": "Sie haben Platz zwölf in Wagen fünf."
+           }
+          },
+          {
+           "text": "¿Tiene un horario de trenes a Toledo?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have a timetable of trains to Toledo?",
+            "de": "Haben Sie einen Fahrplan für die Züge nach Toledo?"
            }
           }
          ]
@@ -582,6 +631,14 @@
            "translation": {
             "en": "Don't forget to validate the ticket.",
             "de": "Vergiss nicht, die Fahrkarte zu entwerten."
+           }
+          },
+          {
+           "text": "Me he comprado un abono para el metro.",
+           "reading": "",
+           "translation": {
+            "en": "I've bought a metro pass.",
+            "de": "Ich habe mir eine Zeitkarte für die U-Bahn gekauft."
            }
           }
          ]
@@ -751,26 +808,69 @@
       }
      ],
      "words": [
-      "billete",
+      {
+       "word": "billete",
+       "meaning": {
+        "en": "ticket (transport)",
+        "de": "Fahrkarte"
+       }
+      },
       "tren",
       "autobús",
-      "metro",
+      {
+       "word": "metro",
+       "key": "metro|noun|2"
+      },
       "taxi",
       "estación",
       "andén",
-      "vía",
+      {
+       "word": "vía",
+       "meaning": {
+        "en": "track, platform",
+        "de": "Gleis"
+       }
+      },
       "ida y vuelta",
-      "horario",
+      {
+       "word": "horario",
+       "key": "horario|noun"
+      },
       "taquilla",
       "validar",
-      "abono",
-      "parada",
+      {
+       "word": "abono",
+       "key": "abono|noun|2",
+       "meaning": {
+        "en": "travel pass",
+        "de": "Zeitkarte, Abo"
+       }
+      },
+      {
+       "word": "parada",
+       "meaning": {
+        "en": "(bus) stop",
+        "de": "Haltestelle"
+       }
+      },
       "coger",
       "asiento",
-      "línea",
+      {
+       "word": "línea",
+       "meaning": {
+        "en": "(metro) line",
+        "de": "Linie"
+       }
+      },
       "transbordo",
       "ida",
-      "coche"
+      {
+       "word": "coche",
+       "meaning": {
+        "en": "carriage (train)",
+        "de": "Wagen (Zug)"
+       }
+      }
      ]
     },
     {
@@ -850,6 +950,14 @@
            "translation": {
             "en": "The museum is two streets away.",
             "de": "Das Museum ist zwei Straßen weiter."
+           }
+          },
+          {
+           "text": "En el Eixample, la farmacia está a dos manzanas.",
+           "reading": "",
+           "translation": {
+            "en": "In the Eixample, the pharmacy is two blocks away.",
+            "de": "Im Eixample ist die Apotheke zwei Blocks weiter."
            }
           }
          ]
@@ -1120,8 +1228,21 @@
      "words": [
       "izquierda",
       "derecha",
-      "recto",
-      "cerca",
+      {
+       "word": "recto",
+       "meaning": {
+        "en": "straight on",
+        "de": "geradeaus"
+       }
+      },
+      {
+       "word": "cerca",
+       "key": "cerca|adverb",
+       "meaning": {
+        "en": "near, nearby",
+        "de": "in der Nähe"
+       }
+      },
       "lejos",
       "calle",
       "plaza",
@@ -1132,10 +1253,22 @@
       "seguir",
       "mapa",
       "enfrente",
-      "manzana",
+      {
+       "word": "manzana",
+       "meaning": {
+        "en": "(city) block",
+        "de": "Häuserblock"
+       }
+      },
       "al lado",
       "disculpe",
-      "fondo"
+      {
+       "word": "fondo",
+       "meaning": {
+        "en": "end, back (al fondo)",
+        "de": "hinten, Ende (al fondo)"
+       }
+      }
      ]
     },
     {
@@ -1478,16 +1611,34 @@
       "toalla",
       "aire acondicionado",
       "ascensor",
-      "planta",
+      {
+       "word": "planta",
+       "meaning": {
+        "en": "floor, storey",
+        "de": "Stockwerk, Etage"
+       }
+      },
       "cama",
       "noche",
       "doble",
-      "individual",
+      {
+       "word": "individual",
+       "meaning": {
+        "en": "single (room)",
+        "de": "Einzel- (Zimmer)"
+       }
+      },
       "almohada",
       "ruido",
       "piso",
       "nombre",
-      "baño"
+      {
+       "word": "baño",
+       "meaning": {
+        "en": "bathroom; toilet",
+        "de": "Bad; Toilette"
+       }
+      }
      ]
     }
    ]
@@ -1585,6 +1736,14 @@
            "translation": {
             "en": "A plate of squid to share.",
             "de": "Eine Portion Tintenfisch zum Teilen."
+           }
+          },
+          {
+           "text": "¿Nos pone algo para picar?",
+           "reading": "",
+           "translation": {
+            "en": "Could we have something to nibble?",
+            "de": "Bringen Sie uns eine Kleinigkeit zum Knabbern?"
            }
           }
          ]
@@ -1712,6 +1871,14 @@
            "translation": {
             "en": "Everything is very good, thank you.",
             "de": "Alles ist sehr gut, danke."
+           }
+          },
+          {
+           "text": "Después de comer hacemos sobremesa con un café.",
+           "reading": "",
+           "translation": {
+            "en": "After the meal we sit and chat over a coffee.",
+            "de": "Nach dem Essen bleiben wir bei einem Kaffee sitzen und plaudern."
            }
           }
          ]
@@ -1862,12 +2029,24 @@
      ],
      "words": [
       "mesa",
-      "carta",
+      {
+       "word": "carta",
+       "meaning": {
+        "en": "menu",
+        "de": "Speisekarte"
+       }
+      },
       "menú del día",
       "camarero",
       "caña",
       "tapa",
-      "ración",
+      {
+       "word": "ración",
+       "meaning": {
+        "en": "portion (to share)",
+        "de": "Portion (zum Teilen)"
+       }
+      },
       "cuenta",
       "propina",
       "alergia",
@@ -1875,11 +2054,31 @@
       "terraza",
       "bocadillo",
       "agua del grifo",
-      "cortado",
+      {
+       "word": "cortado",
+       "key": "cortado|noun",
+       "meaning": {
+        "en": "coffee with a dash of milk",
+        "de": "Espresso mit etwas Milch"
+       }
+      },
       "café con leche",
       "vegetariano",
-      "picar",
-      "sobremesa",
+      {
+       "word": "picar",
+       "meaning": {
+        "en": "to nibble, snack",
+        "de": "eine Kleinigkeit essen"
+       }
+      },
+      {
+       "word": "sobremesa",
+       "key": "sobremesa|noun",
+       "meaning": {
+        "en": "after-meal chat at the table",
+        "de": "Plaudern am Tisch nach dem Essen"
+       }
+      },
       "gluten"
      ]
     },
@@ -2052,6 +2251,14 @@
             "en": "No thanks, I don't need a bag.",
             "de": "Nein danke, ich brauche keine Tüte."
            }
+          },
+          {
+           "text": "¿Pago aquí o en la caja?",
+           "reading": "",
+           "translation": {
+            "en": "Do I pay here or at the till?",
+            "de": "Zahle ich hier oder an der Kasse?"
+           }
           }
          ]
         },
@@ -2212,23 +2419,92 @@
       "precio",
       "talla",
       "probador",
-      "tarjeta",
-      "efectivo",
-      "cambio",
+      {
+       "word": "tarjeta",
+       "meaning": {
+        "en": "(bank) card",
+        "de": "Karte (Bankkarte)"
+       }
+      },
+      {
+       "word": "efectivo",
+       "key": "efectivo|noun",
+       "meaning": {
+        "en": "cash",
+        "de": "Bargeld"
+       }
+      },
+      {
+       "word": "cambio",
+       "meaning": {
+        "en": "change (money)",
+        "de": "Wechselgeld; Kleingeld"
+       }
+      },
       "mercado",
-      "tique",
+      {
+       "word": "tique",
+       "meaning": {
+        "en": "receipt (in a shop)",
+        "de": "Kassenbon"
+       }
+      },
       "rebaja",
       "bolsa",
-      "caja",
+      {
+       "word": "caja",
+       "meaning": {
+        "en": "checkout, till",
+        "de": "Kasse"
+       }
+      },
       "barato",
-      "caro",
-      "probar",
-      "cajero",
-      "suelto",
+      {
+       "word": "caro",
+       "meaning": {
+        "en": "expensive",
+        "de": "teuer"
+       }
+      },
+      {
+       "word": "probar",
+       "meaning": {
+        "en": "to try (on); to taste",
+        "de": "(an)probieren"
+       }
+      },
+      {
+       "word": "cajero",
+       "key": "cajero|noun|2",
+       "meaning": {
+        "en": "cashpoint, ATM",
+        "de": "Geldautomat"
+       }
+      },
+      {
+       "word": "suelto",
+       "key": "suelto|noun",
+       "meaning": {
+        "en": "small change",
+        "de": "Kleingeld"
+       }
+      },
       "datáfono",
       "IVA",
-      "puesto",
-      "dependienta"
+      {
+       "word": "puesto",
+       "meaning": {
+        "en": "(market) stall",
+        "de": "Marktstand"
+       }
+      },
+      {
+       "word": "dependienta",
+       "meaning": {
+        "en": "shop assistant",
+        "de": "Verkäuferin"
+       }
+      }
      ]
     },
     {
@@ -2559,20 +2835,45 @@
      ],
      "words": [
       "museo",
-      "entrada",
+      {
+       "word": "entrada",
+       "meaning": {
+        "en": "(entrance) ticket",
+        "de": "Eintrittskarte"
+       }
+      },
       "catedral",
       "visita",
       "guía",
       "foto",
       "abierto",
       "cerrado",
-      "exposición",
+      {
+       "word": "exposición",
+       "meaning": {
+        "en": "exhibition",
+        "de": "Ausstellung"
+       }
+      },
       "audioguía",
       "descuento",
       "gratis",
       "estudiante",
-      "jubilado",
-      "cola",
+      {
+       "word": "jubilado",
+       "key": "jubilado|noun",
+       "meaning": {
+        "en": "pensioner",
+        "de": "Rentner"
+       }
+      },
+      {
+       "word": "cola",
+       "meaning": {
+        "en": "queue",
+        "de": "Schlange (Warteschlange)"
+       }
+      },
       "mirador",
       "casco antiguo",
       "palacio",
@@ -2657,6 +2958,14 @@
            "translation": {
             "en": "They say it's going to rain tomorrow.",
             "de": "Morgen soll es regnen."
+           }
+          },
+          {
+           "text": "¿Qué tiempo hace hoy en Sevilla? Estoy de vacaciones allí.",
+           "reading": "",
+           "translation": {
+            "en": "What's the weather like in Seville today? I'm on holiday there.",
+            "de": "Wie ist das Wetter heute in Sevilla? Ich mache dort Urlaub."
            }
           }
          ]
@@ -2891,17 +3200,47 @@
       "frío",
       "sol",
       "llover",
-      "encantado",
-      "precioso",
+      {
+       "word": "encantado",
+       "meaning": {
+        "en": "pleased to meet you",
+        "de": "freut mich"
+       }
+      },
+      {
+       "word": "precioso",
+       "meaning": {
+        "en": "lovely, beautiful",
+        "de": "wunderschön"
+       }
+      },
       "bonito",
       "simpático",
-      "vacación",
+      {
+       "word": "vacación",
+       "meaning": {
+        "en": "holidays (las vacaciones)",
+        "de": "Urlaub (las vacaciones)"
+       }
+      },
       "playa",
       "pueblo",
       "país",
-      "encantar",
+      {
+       "word": "encantar",
+       "meaning": {
+        "en": "to love (me encanta)",
+        "de": "sehr gefallen (me encanta)"
+       }
+      },
       "qué tal",
-      "tiempo",
+      {
+       "word": "tiempo",
+       "meaning": {
+        "en": "weather; time",
+        "de": "Wetter; Zeit"
+       }
+      },
       "muchas gracias"
      ]
     }
@@ -2968,6 +3307,14 @@
            "translation": {
             "en": "Where is the duty pharmacy?",
             "de": "Wo ist die Notdienstapotheke?"
+           }
+          },
+          {
+           "text": "¿Tiene algo para el resfriado?",
+           "reading": "",
+           "translation": {
+            "en": "Do you have something for a cold?",
+            "de": "Haben Sie etwas gegen Erkältung?"
            }
           }
          ]
@@ -3103,6 +3450,14 @@
            "translation": {
             "en": "Where is the hospital's A&E department?",
             "de": "Wo ist die Notaufnahme des Krankenhauses?"
+           }
+          },
+          {
+           "text": "Tengo un seguro de viaje privado.",
+           "reading": "",
+           "translation": {
+            "en": "I have private travel insurance.",
+            "de": "Ich habe eine private Reiseversicherung."
            }
           }
          ]
@@ -3268,19 +3623,39 @@
       "dolor",
       "fiebre",
       "tos",
-      "seguro",
+      {
+       "word": "seguro",
+       "key": "seguro|noun",
+       "meaning": {
+        "en": "(health) insurance",
+        "de": "Versicherung"
+       }
+      },
       "centro de salud",
       "urgencias",
       "cabeza",
       "estómago",
       "garganta",
       "doler",
-      "resfriado",
+      {
+       "word": "resfriado",
+       "key": "resfriado|noun",
+       "meaning": {
+        "en": "a cold",
+        "de": "Erkältung"
+       }
+      },
       "mareado",
       "tirita",
       "hospital",
       "jarabe",
-      "cita"
+      {
+       "word": "cita",
+       "meaning": {
+        "en": "appointment",
+        "de": "Termin"
+       }
+      }
      ]
     },
     {
@@ -3336,6 +3711,14 @@
            "translation": {
             "en": "I'm in the Plaza de España, next to the hotel.",
             "de": "Ich bin auf der Plaza de España, neben dem Hotel."
+           }
+          },
+          {
+           "text": "¡Socorro! ¡Al ladrón!",
+           "reading": "",
+           "translation": {
+            "en": "Help! Stop thief!",
+            "de": "Hilfe! Haltet den Dieb!"
            }
           }
          ]
@@ -3616,11 +3999,31 @@
       "robar",
       "perder",
       "cartera",
-      "bolso",
-      "ladrón",
+      {
+       "word": "bolso",
+       "meaning": {
+        "en": "handbag",
+        "de": "Handtasche"
+       }
+      },
+      {
+       "word": "ladrón",
+       "key": "ladrón|noun",
+       "meaning": {
+        "en": "thief",
+        "de": "Dieb"
+       }
+      },
       "emergencia",
       "ayuda",
-      "socorro",
+      {
+       "word": "socorro",
+       "key": "socorro|interjection",
+       "meaning": {
+        "en": "help!",
+        "de": "Hilfe!"
+       }
+      },
       "ambulancia",
       "bombero",
       "consulado",
@@ -3693,6 +4096,14 @@
            "translation": {
             "en": "I can't connect to the Wi-Fi.",
             "de": "Ich komme nicht ins WLAN."
+           }
+          },
+          {
+           "text": "Quiero recargar diez euros, por favor.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to top up ten euros, please.",
+            "de": "Ich möchte bitte zehn Euro aufladen."
            }
           }
          ]
@@ -3809,6 +4220,14 @@
             "en": "Could you repeat that more slowly?",
             "de": "Können Sie das langsamer wiederholen?"
            }
+          },
+          {
+           "text": "Perdone, tengo que colgar.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, I have to hang up.",
+            "de": "Entschuldigung, ich muss auflegen."
+           }
           }
          ]
         },
@@ -3832,6 +4251,14 @@
            "translation": {
             "en": "Sorry, I can't hear you well, you're breaking up.",
             "de": "Entschuldigung, ich höre Sie schlecht, die Verbindung bricht ab."
+           }
+          },
+          {
+           "text": "¿Hay una aplicación para pedir un taxi?",
+           "reading": "",
+           "translation": {
+            "en": "Is there an app to order a taxi?",
+            "de": "Gibt es eine App, um ein Taxi zu bestellen?"
            }
           }
          ]
@@ -3969,24 +4396,74 @@
       }
      ],
      "words": [
-      "móvil",
+      {
+       "word": "móvil",
+       "key": "móvil|noun",
+       "meaning": {
+        "en": "mobile phone",
+        "de": "Handy"
+       }
+      },
       "wifi",
       "contraseña",
-      "cargador",
+      {
+       "word": "cargador",
+       "key": "cargador|noun",
+       "meaning": {
+        "en": "charger",
+        "de": "Ladegerät"
+       }
+      },
       "enchufe",
       "batería",
       "datos",
-      "cobertura",
-      "llamar",
+      {
+       "word": "cobertura",
+       "meaning": {
+        "en": "(phone) signal, coverage",
+        "de": "Empfang, Netz"
+       }
+      },
+      {
+       "word": "llamar",
+       "meaning": {
+        "en": "to call (on the phone)",
+        "de": "anrufen"
+       }
+      },
       "llamada",
       "número",
       "mensaje",
-      "recargar",
-      "aplicación",
+      {
+       "word": "recargar",
+       "meaning": {
+        "en": "to top up, recharge",
+        "de": "aufladen"
+       }
+      },
+      {
+       "word": "aplicación",
+       "meaning": {
+        "en": "app",
+        "de": "App"
+       }
+      },
       "saldo",
-      "sim",
+      {
+       "word": "sim",
+       "meaning": {
+        "en": "SIM card",
+        "de": "SIM-Karte"
+       }
+      },
       "conectar",
-      "colgar",
+      {
+       "word": "colgar",
+       "meaning": {
+        "en": "to hang up (the phone)",
+        "de": "auflegen"
+       }
+      },
       "roaming"
      ]
     },
@@ -4354,8 +4831,20 @@
       "retraso",
       "cancelar",
       "queja",
-      "reclamación",
-      "hoja",
+      {
+       "word": "reclamación",
+       "meaning": {
+        "en": "formal complaint",
+        "de": "Beschwerde, Reklamation"
+       }
+      },
+      {
+       "word": "hoja",
+       "meaning": {
+        "en": "sheet, form",
+        "de": "Blatt, Formular"
+       }
+      },
       "devolver",
       "reembolso",
       "equivocar",
@@ -4364,10 +4853,23 @@
       "lo siento",
       "huelga",
       "problema",
-      "encargado",
+      {
+       "word": "encargado",
+       "key": "encargado|noun",
+       "meaning": {
+        "en": "manager, person in charge",
+        "de": "Verantwortlicher, Geschäftsführer"
+       }
+      },
       "solución",
       "quejarse",
-      "esperar",
+      {
+       "word": "esperar",
+       "meaning": {
+        "en": "to wait",
+        "de": "warten"
+       }
+      },
       "oiga"
      ]
     }

@@ -277,6 +277,153 @@
    "glosses": []
   },
   {
+   "id": "lt-a2-trakai",
+   "level": 1,
+   "kind": "story",
+   "title": "Diena Trakuose",
+   "chapters": [
+    {
+     "title": "Kelionė traukiniu",
+     "paragraphs": [
+      "Marta ir Emilis gyvena Vilniuje. Jie studijuoja universitete. Vieną šeštadienį jie nusprendė važiuoti į Trakus.",
+      "Trakai yra mažas miestas netoli Vilniaus. Traukiniu ten važiuoti tik pusvalandį. Bilietas pigus.",
+      "Ryte oras buvo gražus ir šiltas. Traukinyje buvo daug žmonių: šeimos su vaikais ir studentai.",
+      "— Ar tu jau buvai Trakuose? — paklausė Emilis.",
+      "— Taip, bet seniai, kai buvau maža, — atsakė Marta. — Prisimenu tik pilį ir ežerą."
+     ],
+     "glosses": [
+      {
+       "word": "pilį",
+       "reading": "pilis",
+       "meaning": "castle"
+      }
+     ]
+    },
+    {
+     "title": "Pilis ant salos",
+     "paragraphs": [
+      "Iš stoties jie ėjo pėsčiomis apie pusvalandį. Gatvės buvo ramios, o prie jų stovėjo maži mediniai namai.",
+      "Pagaliau jie pamatė ežerą. Jis buvo didelis ir mėlynas. Saloje ežero viduryje stovėjo raudona pilis.",
+      "— Kokia graži! — pasakė Marta.",
+      "Į salą jie ėjo ilgu mediniu tiltu. Pilyje yra muziejus. Ten jie pamatė senus ginklus, pinigus ir drabužius. Emilis skaitė apie didįjį kunigaikštį Vytautą, kuris čia gyveno prieš šešis šimtus metų."
+     ],
+     "glosses": [
+      {
+       "word": "pilis",
+       "reading": "pilis",
+       "meaning": "castle"
+      },
+      {
+       "word": "tiltu",
+       "reading": "tiltas",
+       "meaning": "bridge"
+      },
+      {
+       "word": "ginklus",
+       "reading": "ginklas",
+       "meaning": "weapon"
+      },
+      {
+       "word": "kunigaikštį",
+       "reading": "kunigaikštis",
+       "meaning": "duke, ruler (didysis kunigaikštis: grand duke)"
+      }
+     ]
+    },
+    {
+     "title": "Kibinai",
+     "paragraphs": [
+      "Po muziejaus jie buvo labai alkani. Marta žinojo gerą vietą.",
+      "— Trakuose būtina paragauti kibinų, — pasakė ji.",
+      "Kibinai yra maži pyragėliai su mėsa. Tai karaimų maistas. Karaimai yra maža tauta, kuri Trakuose gyvena jau daugiau kaip šešis šimtus metų.",
+      "Kavinėje jiems atnešė keturis kibinus ir arbatos. Kibinai buvo karšti ir labai skanūs.",
+      "— Aš galiu suvalgyti dar du, — pasakė Emilis.",
+      "— Ir aš, — pasakė Marta ir pradėjo juoktis."
+     ],
+     "glosses": [
+      {
+       "word": "pyragėliai",
+       "reading": "pyragėlis",
+       "meaning": "small pie"
+      },
+      {
+       "word": "tauta",
+       "reading": "tauta",
+       "meaning": "people, nation"
+      }
+     ]
+    },
+    {
+     "title": "Valtis",
+     "paragraphs": [
+      "Po pietų jie sėdo į valtį. Emilis irklavo, o Marta sėdėjo ir žiūrėjo į vandenį.",
+      "Ežeras buvo ramus. Aplink buvo žali miškai ir maži namai. Iš valties pilis atrodė dar gražesnė.",
+      "Staiga pradėjo pūsti vėjas ir ežere buvo bangų. Emilis norėjo plaukti greičiau, bet valtis plaukė į kitą pusę.",
+      "— Gal aš pabandysiu? — paklausė Marta.",
+      "Marta irklavo lėtai ir ramiai. Po dešimties minučių jie buvo prie kranto.",
+      "— Kur tu išmokai? — paklausė Emilis.",
+      "— Mano tėtis turi valtį, — atsakė Marta."
+     ],
+     "glosses": [
+      {
+       "word": "irklavo",
+       "reading": "irkluoti",
+       "meaning": "to row"
+      },
+      {
+       "word": "bangų",
+       "reading": "banga",
+       "meaning": "wave"
+      }
+     ]
+    },
+    {
+     "title": "Grįžimas namo",
+     "paragraphs": [
+      "Prieš traukinį jie dar kartą nuėjo prie pilies. Buvo vakaras ir ežeras buvo oranžinis.",
+      "Jie sėdo ant suolo ir ilgai žiūrėjo į vandenį. Buvo tylu ir gera.",
+      "Traukinyje į Vilnių Marta miegojo, o Emilis žiūrėjo pro langą.",
+      "— Kitą savaitgalį vėl kur nors važiuojam? — paklausė jis, kai Marta pabudo.",
+      "— Būtinai, — atsakė ji. — Bet aš irkluosiu."
+     ],
+     "glosses": [
+      {
+       "word": "pilies",
+       "reading": "pilis",
+       "meaning": "castle"
+      },
+      {
+       "word": "suolo",
+       "reading": "suolas",
+       "meaning": "bench"
+      },
+      {
+       "word": "irkluosiu",
+       "reading": "irkluoti",
+       "meaning": "to row"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Karaimai",
+    "Trakuose",
+    "Vilniaus",
+    "Vilniuje",
+    "Kibinai",
+    "Vytautą",
+    "karaimų",
+    "kibinus",
+    "Emilis",
+    "Trakai",
+    "Trakus",
+    "Vilnių",
+    "kibinų",
+    "Marta"
+   ],
+   "glosses": []
+  },
+  {
    "id": "lt-b1-basketball",
    "level": 2,
    "kind": "info",
@@ -428,6 +575,338 @@
      "meaning": "heritage"
     }
    ]
+  },
+  {
+   "id": "lt-b1-kucios",
+   "level": 2,
+   "kind": "story",
+   "title": "Kūčių vakaras",
+   "chapters": [
+    {
+     "title": "Kvietimas",
+     "paragraphs": [
+      "Sofi yra prancūzė. Jau dvejus metus ji dirba Kaune ir mokosi lietuvių kalbos. Jos draugas Jonas yra lietuvis.",
+      "Gruodžio pradžioje Jonas jai pasakė: „Mano tėvai kviečia tave pas mus į kaimą per Kūčias.“",
+      "— Kas yra Kūčios? — paklausė Sofi.",
+      "— Tai vakaras prieš Kalėdas, gruodžio dvidešimt ketvirtąją, — paaiškino Jonas. — Lietuvoje tai ypatingas vakaras, svarbiausias metų vakaras. Tą vakarą kartu būna visi artimi žmonės. Bet yra viena taisyklė: tą vakarą valgome tik žuvį, grybus ir daržoves, be mėsos ir be pieno.",
+      "— Be mėsos? O Prancūzijoje per Kalėdas valgome ypač daug mėsos, — pasakė Sofi.",
+      "— Netrukus pamatysi, — šypsojosi Jonas. — Būsi soti."
+     ],
+     "glosses": [
+      {
+       "word": "taisyklė",
+       "reading": "taisyklė",
+       "meaning": "rule"
+      },
+      {
+       "word": "soti",
+       "reading": "sotus",
+       "meaning": "full (after eating)"
+      }
+     ]
+    },
+    {
+     "title": "Dvylika patiekalų",
+     "paragraphs": [
+      "Jono tėvai gyvena mažame kaime netoli Kauno. Kai Sofi ir Jonas atvažiavo, Jono mama jau nuo ryto dirbo virtuvėje.",
+      "— Ant stalo turi būti dvylika patiekalų, — paaiškino ji. — Tiek, kiek mėnesių metuose.",
+      "Sofi padėjo Jono mamai. Jos kartu pjaustė daržoves, virė grybus ir kepė mažus sausainius. Juos valgo su aguonų pienu.",
+      "Tuo metu Jonas su tėčiu kūreno pirtį. Prieš Kūčias visi turi būti švarūs ir apsirengti švariais drabužiais.",
+      "— Kūčių vakarą reikia būti švariam ir kūnu, ir mintimis, — juokėsi tėtis."
+     ],
+     "glosses": [
+      {
+       "word": "patiekalų",
+       "reading": "patiekalas",
+       "meaning": "dish"
+      },
+      {
+       "word": "aguonų",
+       "reading": "aguona",
+       "meaning": "poppy"
+      },
+      {
+       "word": "kūreno",
+       "reading": "kūrenti",
+       "meaning": "to heat (a stove or sauna)"
+      },
+      {
+       "word": "mintimis",
+       "reading": "mintis",
+       "meaning": "thought"
+      },
+      {
+       "word": "pirtį",
+       "reading": "pirtis",
+       "meaning": "sauna"
+      }
+     ]
+    },
+    {
+     "title": "Prie stalo",
+     "paragraphs": [
+      "Kai danguje pasirodė pirmoji žvaigždė, visa šeima – tėvai, močiutė ir Jono sesuo – sėdo prie stalo. Sofi pamatė, kad po balta staltiese kažkas yra.",
+      "— Jėzus gimė tarp gyvulių, — paaiškino Jono mama. — Todėl Kūčių vakarą po staltiese dedame šiaudų.",
+      "Prie stalo buvo viena tuščia vieta su lėkšte. Mama pasakė, kad ši vieta skirta Jono seneliui, kuris mirė pavasarį. Visi kurį laiką tylėjo.",
+      "Paskui tėtis paėmė ploną baltą kalėdaitį ir davė kiekvienam po gabalėlį. Visi linkėjo vieni kitiems sveikatos ir laimės.",
+      "Tada visi pagaliau pradėjo valgyti. Žuvis, grybai, saldūs sausainiai… Sofi norėjo paragauti visko."
+     ],
+     "glosses": [
+      {
+       "word": "staltiese",
+       "reading": "staltiesė",
+       "meaning": "tablecloth"
+      },
+      {
+       "word": "šiaudų",
+       "reading": "šiaudas",
+       "meaning": "straw"
+      },
+      {
+       "word": "kalėdaitį",
+       "reading": "kalėdaitis",
+       "meaning": "Christmas wafer"
+      }
+     ]
+    },
+    {
+     "title": "Šiaudas",
+     "paragraphs": [
+      "Po vakarienės prasidėjo linksmiausia dalis. Pasak senų žmonių, Kūčių vakarą galima sužinoti ateitį.",
+      "— Paimk vieną šiaudą iš po staltiesės, — pasakė Jono sesuo. — Jei jis ilgas, gyvensi ilgai.",
+      "Sofi paėmė labai ilgą. Visi šypsojosi.",
+      "Jonas paėmė trumpą.",
+      "— Na, tai tik žaidimas, — greitai pasakė jis ir visi juokėsi.",
+      "Vėliau močiutė papasakojo, kad seniau merginos Kūčių naktį eidavo į kiemą ir klausydavo, iš kurios pusės loja šuo. Iš ten turėjo atvažiuoti būsimas vyras. Sofi tik šypsojosi ir pažiūrėjo į Joną."
+     ],
+     "glosses": [
+      {
+       "word": "šiaudą",
+       "reading": "šiaudas",
+       "meaning": "straw"
+      },
+      {
+       "word": "staltiesės",
+       "reading": "staltiesė",
+       "meaning": "tablecloth"
+      },
+      {
+       "word": "loja",
+       "reading": "loti",
+       "meaning": "to bark"
+      }
+     ]
+    },
+    {
+     "title": "Kalėdų rytas",
+     "paragraphs": [
+      "Ryte po eglute Sofi rado dovaną: šiltas pirštines, kurias numezgė Jono močiutė.",
+      "Per Kalėdų pietus ant stalo jau buvo ir mėsos, ir pyragų. Bet Sofi labiausiai norėjo dar tų mažų sausainių su aguonų pienu.",
+      "Kai jie važiavo atgal į Kauną, Jonas paklausė:",
+      "— Na, kaip tau lietuviškos Kalėdos?",
+      "— Paryžiuje Kalėdos yra gražios, bet jūsų Kūčios yra kažkas ypatingo, — atsakė Sofi. — Tylu, šilta, visa šeima kartu. Kitais metais aš pati kepsiu tuos sausainius."
+     ],
+     "glosses": [
+      {
+       "word": "eglute",
+       "reading": "eglutė",
+       "meaning": "Christmas tree"
+      },
+      {
+       "word": "pirštines",
+       "reading": "pirštinė",
+       "meaning": "mitten, glove"
+      },
+      {
+       "word": "numezgė",
+       "reading": "numegzti",
+       "meaning": "to knit"
+      },
+      {
+       "word": "aguonų",
+       "reading": "aguona",
+       "meaning": "poppy"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Prancūzijoje",
+    "Lietuvoje",
+    "Paryžiuje",
+    "Kalėdas",
+    "Kalėdos",
+    "Kalėdų",
+    "Kūčias",
+    "Kūčios",
+    "Jonas",
+    "Jėzus",
+    "Kaune",
+    "Kauno",
+    "Kauną",
+    "Kūčių",
+    "Jono",
+    "Joną",
+    "Sofi"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "lt-b1-back-to-vilnius",
+   "level": 2,
+   "kind": "story",
+   "title": "Grįžimas į Vilnių",
+   "chapters": [
+    {
+     "title": "Sprendimas",
+     "paragraphs": [
+      "Tomas jau devynerius metus gyveno Airijoje. Po universiteto jis išvažiavo į Dubliną, nes ten buvo daugiau darbo ir didesni atlyginimai. Ten jis dirbo su kompiuteriais didelėje įmonėje.",
+      "Gyvenimas Dubline buvo geras, bet Tomas vis dažniau galvojo apie namus. Jo artimi žmonės gyveno Lietuvoje. Mama sirgo, o močiutei jau buvo devyniasdešimt metų.",
+      "Vieną vakarą jam paskambino senas draugas Mindaugas.",
+      "— Mūsų įmonė Vilniuje ieško tokio žmogaus kaip tu. Atlyginimas tik truputį mažesnis nei tavo. Gal nori grįžti?",
+      "Tai buvo sunkus sprendimas. Tomas galvojo visą savaitę. Galiausiai jis nusipirko bilietą į vieną pusę."
+     ],
+     "glosses": [
+      {
+       "word": "devynerius",
+       "reading": "devyneri",
+       "meaning": "nine (with plural nouns)"
+      },
+      {
+       "word": "atlyginimai",
+       "reading": "atlyginimas",
+       "meaning": "salary"
+      },
+      {
+       "word": "Atlyginimas",
+       "reading": "atlyginimas",
+       "meaning": "salary"
+      }
+     ]
+    },
+    {
+     "title": "Naujas senas miestas",
+     "paragraphs": [
+      "Kai Tomas išėjo iš oro uosto, jis vos pažino miestą. Vilnius per tuos metus labai pasikeitė.",
+      "Atsirado naujų stiklinių pastatų, dviračių takų ir daug kavinių. Senamiestyje gatvės buvo pilnos žmonių iš viso pasaulio.",
+      "Tačiau kai kurie dalykai liko tokie patys: Gedimino kalnas, bažnyčių bokštai, siauros senos gatvės ir močiutės butas su senu laikrodžiu ant sienos.",
+      "— Tomuk, tu sulysai! — pasakė močiutė, kai jį pamatė, ir iškart padėjo ant stalo didelę lėkštę cepelinų."
+     ],
+     "glosses": [
+      {
+       "word": "stiklinių",
+       "reading": "stiklinis",
+       "meaning": "glass (adj.)"
+      },
+      {
+       "word": "bokštai",
+       "reading": "bokštas",
+       "meaning": "tower"
+      },
+      {
+       "word": "sulysai",
+       "reading": "sulysti",
+       "meaning": "to get thin, lose weight"
+      },
+      {
+       "word": "cepelinų",
+       "reading": "cepelinai",
+       "meaning": "cepelinai (potato dumplings)"
+      }
+     ]
+    },
+    {
+     "title": "Pirmoji diena darbe",
+     "paragraphs": [
+      "Tomo naujoji įmonė buvo jauna ir draugiška. Biure dirbo apie trisdešimt žmonių. Daugelis jų buvo jaunesni už Tomą.",
+      "Pirmą dieną Tomas suprato, kad jo lietuvių kalba pasidarė keista. Per tuos metus jis pamiršo daug žodžių ir dažnai maišė lietuviškus ir angliškus žodžius.",
+      "— Tai po pietų turime „meetingą“? — paklausė jis. Kolegos juokėsi.",
+      "— Nieko, mes visi taip kalbame, — juokėsi ir Mindaugas. — Bet tavo močiutė pasakytų, kad tai ne lietuvių kalba.",
+      "Tą vakarą Tomas nusprendė: namuose kalbės tik lietuviškai ir kiekvieną dieną skaitys lietuvišką knygą."
+     ],
+     "glosses": [
+      {
+       "word": "meetingą",
+       "reading": "",
+       "meaning": "meeting (English word)"
+      },
+      {
+       "word": "Kolegos",
+       "reading": "kolega",
+       "meaning": "colleague"
+      }
+     ]
+    },
+    {
+     "title": "Užupio respublika",
+     "paragraphs": [
+      "Šeštadienį Mindaugas parodė Tomui Užupį. Tai mažas rajonas už upės, kur gyvena daug menininkų.",
+      "— Žinai, kad Užupis turi savo konstituciją? — paklausė Mindaugas.",
+      "Ant sienos buvo lentos su konstitucija įvairiomis kalbomis. Tomas skaitė: „Žmogus turi teisę būti laimingas.“ „Žmogus turi teisę būti nelaimingas.“ „Šuo turi teisę būti šunimi.“",
+      "Tomas juokėsi. Tada jis rado ir lentą anglų kalba. Jam pasidarė šilta ant širdies: abi jo šalys buvo vienoje vietoje.",
+      "Vakare draugai sėdėjo kavinėje prie upės ir kalbėjosi iki vidurnakčio, kaip studentų laikais."
+     ],
+     "glosses": [
+      {
+       "word": "menininkų",
+       "reading": "menininkas",
+       "meaning": "artist"
+      },
+      {
+       "word": "konstituciją",
+       "reading": "konstitucija",
+       "meaning": "constitution"
+      },
+      {
+       "word": "konstitucija",
+       "reading": "konstitucija",
+       "meaning": "constitution"
+      }
+     ]
+    },
+    {
+     "title": "Namai",
+     "paragraphs": [
+      "Praėjo pusė metų. Tomo mamai buvo geriau, ir kiekvieną sekmadienį visa šeima valgydavo pietus pas močiutę.",
+      "Kartais Tomas pasiilgdavo Dublino: draugų, jūros, mažų barų su gyva muzika. Tai buvo geri prisiminimai. Su draugais iš Airijos jis kalbėdavosi internetu.",
+      "Bet kai vakare jis eidavo per senamiestį ir girdėdavo bažnyčių varpus, jo širdyje būdavo ramu. Jis žinojo, kad jo pasirinkimas buvo teisingas.",
+      "— Ar dar važiuosi gyventi į kitą šalį? — vieną dieną paklausė močiutė.",
+      "— Tik atostogų, — atsakė Tomas. — Mano namai čia."
+     ],
+     "glosses": [
+      {
+       "word": "pasiilgdavo",
+       "reading": "pasiilgti",
+       "meaning": "to miss (someone or something)"
+      },
+      {
+       "word": "varpus",
+       "reading": "varpas",
+       "meaning": "bell"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Lietuvoje",
+    "Mindaugas",
+    "Airijoje",
+    "Gedimino",
+    "Vilniuje",
+    "Airijos",
+    "Dubline",
+    "Dublino",
+    "Dubliną",
+    "Vilnius",
+    "Užupis",
+    "Tomas",
+    "Tomui",
+    "Tomuk",
+    "Užupį",
+    "Tomo",
+    "Tomą"
+   ],
+   "glosses": []
   }
  ]
 }

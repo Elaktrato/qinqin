@@ -382,7 +382,13 @@
       "kontrolė",
       "dokumentas",
       "sveiki atvykę",
-      "atostogos"
+      "atostogos",
+      {
+       "word": "juosta",
+       "meaning": {
+        "en": "conveyor belt"
+       }
+      }
      ]
     },
     {
@@ -412,6 +418,13 @@
           "en": "Trains in Lithuania are run by LTG Link. The busiest line is Vilnius–Kaunas, a little over an hour (about 1 h 05 to 1 h 20); trains also go to Klaipėda, Šiauliai and Trakai. You buy a bilietas on the LTG Link website or app, at the ticket office (kasa) in the station, or from the conductor on the train; buying before you board is easiest, and on board it can cost more.\n\nMany towns are easier to reach by bus. Long-distance buses leave from the autobusų stotis (bus station); the train station is the geležinkelio stotis. Bus tickets are sold online, at the kasa or by the driver, and seats are often numbered."
          },
          "examples": [
+          {
+           "text": "Kur yra bilietų kasa?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the ticket office?"
+           }
+          },
           {
            "text": "Vieną bilietą į Kauną, prašom.",
            "reading": "",
@@ -459,6 +472,13 @@
            "reading": "",
            "translation": {
             "en": "Carriage three, seat twelve."
+           }
+          },
+          {
+           "text": "Antras peronas, trečias kelias.",
+           "reading": "",
+           "translation": {
+            "en": "Platform two, track three."
            }
           }
          ]
@@ -697,18 +717,35 @@
       "stotis",
       "geležinkelis",
       "peronas",
-      "kelias",
+      {
+       "word": "kelias",
+       "meaning": {
+        "en": "track (rail); road"
+       }
+      },
       "stotelė",
       "bilietas",
       "vagonas",
-      "vieta",
+      {
+       "word": "vieta",
+       "meaning": {
+        "en": "seat; place"
+       }
+      },
       "keleivis",
       "važiuoti",
       "nuolaida",
       "programėlė",
       "išvykti",
       "valanda",
-      "minutė"
+      "minutė",
+      {
+       "word": "kasa",
+       "key": "kasa|noun|2",
+       "meaning": {
+        "en": "ticket office"
+       }
+      }
      ]
     },
     {
@@ -1026,7 +1063,13 @@
       "pėsčiomis",
       "pasukti",
       "adresas",
-      "atsiprašau"
+      "atsiprašau",
+      {
+       "word": "aikštė",
+       "meaning": {
+        "en": "square (in a town)"
+       }
+      }
      ]
     },
     {
@@ -1323,7 +1366,11 @@
       "veikti",
       "liftas",
       "langas",
-      "pavardė"
+      "pavardė",
+      {
+       "word": "aukštas",
+       "key": "aukštas|noun"
+      }
      ]
     }
    ]
@@ -1644,7 +1691,12 @@
       "kava",
       "pienas",
       "šaltibarščiai",
-      "duona",
+      {
+       "word": "cepelinas",
+       "meaning": {
+        "en": "potato dumpling"
+       }
+      },
       "skanus",
       "skanaus"
      ]
@@ -2150,6 +2202,13 @@
            "translation": {
             "en": "Could you take a photo of us?"
            }
+          },
+          {
+           "text": "Kas paskutinis eilėje?",
+           "reading": "",
+           "translation": {
+            "en": "Who's last in the queue?"
+           }
           }
          ]
         }
@@ -2276,8 +2335,23 @@
       "nemokamas",
       "senamiestis",
       "pertrauka",
-      "eilė",
-      "paskutinis"
+      {
+       "word": "eilė",
+       "meaning": {
+        "en": "queue"
+       }
+      },
+      "paskutinis",
+      {
+       "word": "pirmadienis",
+       "key": "pirmadienis|noun"
+      },
+      {
+       "word": "aplankyti",
+       "meaning": {
+        "en": "to visit"
+       }
+      }
      ]
     },
     {
@@ -2405,6 +2479,13 @@
           "en": "The weather (oras) is the safest topic. Šiandien šilta (it's warm today), šalta (cold), lyja (it's raining), šviečia saulė (the sun is shining). Kokie šiandien orai? asks what the weather is like.\n\nLocal tip: basketball (krepšinis) is close to a national religion; asking about the national team or the local club starts a long conversation. Food, nature and travel inside Lithuania are good topics too; salaries and Soviet times are best left until people know you better."
          },
          "examples": [
+          {
+           "text": "Šiandien geras oras.",
+           "reading": "",
+           "translation": {
+            "en": "The weather is nice today."
+           }
+          },
           {
            "text": "Šiandien labai šalta!",
            "reading": "",
@@ -2593,7 +2674,13 @@
       "malonus",
       "gražus",
       "kelionė",
-      "krepšinis"
+      "krepšinis",
+      {
+       "word": "oras",
+       "meaning": {
+        "en": "weather"
+       }
+      }
      ]
     }
    ]
@@ -2928,7 +3015,12 @@
       "sirgti",
       "skaudėti",
       "skausmas",
-      "dantis",
+      {
+       "word": "receptas",
+       "meaning": {
+        "en": "prescription"
+       }
+      },
       "pykinti",
       "alergiškas",
       "aspirinas"
@@ -3248,7 +3340,19 @@
       "avarija",
       "gelbėti",
       "rasti",
-      "pilietis"
+      "pilietis",
+      {
+       "word": "šalis",
+       "meaning": {
+        "en": "country"
+       }
+      },
+      {
+       "word": "draudimas",
+       "meaning": {
+        "en": "insurance"
+       }
+      }
      ]
     },
     {
@@ -3543,7 +3647,18 @@
       "numeris",
       "žinutė",
       "rozetė",
-      "prisijungti"
+      {
+       "word": "prisijungti",
+       "meaning": {
+        "en": "to connect, log in"
+       }
+      },
+      {
+       "word": "ryšys",
+       "meaning": {
+        "en": "signal, connection"
+       }
+      }
      ]
     },
     {
@@ -3827,13 +3942,23 @@
       "atsiprašyti",
       "problema",
       "administratorius",
-      "vadovas",
+      {
+       "word": "vadovas",
+       "meaning": {
+        "en": "manager"
+       }
+      },
       "triukšmingas",
       "švarus",
       "blogas",
       "tikti",
       "deja",
-      "reisas",
+      {
+       "word": "reisas",
+       "meaning": {
+        "en": "flight"
+       }
+      },
       "kantrybė",
       "laukti",
       "vėluoti"

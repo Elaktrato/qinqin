@@ -26,6 +26,9 @@ in the layout of `paper.json` and shows a report afterwards (#659).
 
 ## State
 
-Version 0.1 holds 100 questions (8 reply-matching and 4 word-bank sets, 20 short texts and 20 characters from pinyin, about four full exams). Every question was solved by a fresh reviewer who did not see the answers,
-and every word is on the HSK 1–2 word list (names and numbers aside); the pinyin comes from that list, with the tone
-changes of 不 and 一 as the paper prints them. Not reviewed by a native speaker.
+Version 1.0 holds 400 questions (32 reply-matching and 16 word-bank sets, 80 short texts and 80 characters from
+pinyin), about 16 full exams with no question repeated. AI agents acting as strict native-speaker teachers reviewed
+every text and question, and blind solvers who did not see the answers matched the key on every question; the
+questions they flagged as weak were rewritten and solved again. Every word is on the HSK 1–2 word list (names and
+numbers aside); the pinyin comes from that list, with the tone changes of 不 and 一 as the paper prints them. Not
+reviewed by a native speaker.

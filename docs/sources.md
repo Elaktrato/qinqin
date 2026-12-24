@@ -181,23 +181,21 @@ unverified facts marked unverified) must stay the same in both places.
   CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk1`, with `LICENSE`, `ATTRIBUTION.md` and
   `AUTHORING.md`). It follows the parts of the new HSK 1 paper as Chinese Testing International describes them; no
   question, text or instruction is taken from an HSK paper, a preparation book or other published material. The pinyin
-  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Version 0.1 holds
-  75 questions, about five full exams. It **has not been reviewed by a native speaker**.
+  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 240 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 2)** (`zh-exam-hsk2`, type `exam`; bundled): practice-exam questions for reading and for writing characters from pinyin at
   level 2 of the new HSK (HSK 3.0, #659), with pinyin over every word as on the paper, and the exam's layout
   (`paper.json`), **written for qinqin by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors,
   CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk2`, with `LICENSE`, `ATTRIBUTION.md` and
   `AUTHORING.md`). It follows the parts of the new HSK 2 paper as Chinese Testing International describes them; no
   question, text or instruction is taken from an HSK paper, a preparation book or other published material. The pinyin
-  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Version 0.1 holds
-  100 questions, about four full exams. It **has not been reviewed by a native speaker**.
+  comes from the app's HSK word list (`hsk-words`). Not an official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 400 questions, about 16 full exams. It **has not been reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 3)** (`zh-exam-hsk3`, type `exam`; bundled): practice-exam questions for reading
   and for writing characters from pinyin at about level 3 of the new HSK (HSK 3.0, #659), and the exam's layout
   (`paper.json`), **written for qinqin by the project and released under CC BY-SA 4.0** (credit: "qinqin contributors,
   CC BY-SA 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk3`, with `LICENSE`, `ATTRIBUTION.md` and
   `AUTHORING.md`). It follows the parts of the new HSK 3 paper as Chinese Testing International describes them; no
   question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
-  official HSK exam: scores are estimates. Version 0.2 holds 181 questions, about five full exams. It **has not been reviewed by a native
+  official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 561 questions, about 16 full exams. It **has not been reviewed by a native
   speaker**.
 - **Chinese practice exam (≈ HSK 4)** (`zh-exam-hsk4`, type `exam`; bundled): practice-exam questions for the
   reading part of level 4 of the new HSK (HSK 3.0, #659), and the exam's layout (`paper.json`), **written for qinqin
@@ -205,7 +203,7 @@ unverified facts marked unverified) must stay the same in both places.
   https://github.com/Elaktrato/qinqin; `plugins/data/zh-exam-hsk4`, with `LICENSE`, `ATTRIBUTION.md` and
   `AUTHORING.md`). It follows the parts of the new HSK 4 paper as Chinese Testing International describes them; no
   question, text or instruction is taken from an HSK paper, a preparation book or other published material. Not an
-  official HSK exam: scores are estimates. Version 0.1 holds 155 questions, about five full exams. It **has not been
+  official HSK exam: scores are estimates. Written by an AI model and checked by AI agents acting as native-speaker teachers and as test takers: blind solvers matched the key on every question. Version 1.0 holds 494 questions, about 16 full exams. It **has not been
   reviewed by a native speaker**.
 - **Chinese practice exam (≈ HSK 5)** (`zh-exam-hsk5`, type `exam`; bundled): practice-exam questions for the
   reading part of level 5 of the new HSK (HSK 3.0, #659; cloze texts, parts of a text to put in order and long texts), and the exam's layout (`paper.json`),
@@ -2698,7 +2696,7 @@ pack (Settings → Data), whose review shows the measured contrast.
 server) are the Reader's graded readers: 20 Chinese texts (≈ HSK 1–4), 15 Japanese texts (≈ N5–N3) and 15 each in
 German, Russian, European Portuguese, Malay, Spanish and Lithuanian (A1–B1 of `de-levels`, `ru-levels`, `pt-levels`, `ms-levels`, `es-levels`,
 `lt-levels`) and 10 Korean texts (Beginner and Intermediate of `ko-levels`), five a level, stories, dialogues and
-informational texts, and longer stories in chapters (three each in Chinese, Japanese, German, Russian, European Portuguese and Spanish, each chapter checked on its own), each with its proper names and the glossed words above its level (a reading and a short English
+informational texts, and longer stories in chapters (three each in Chinese, Japanese, German, Russian, European Portuguese, Spanish, Lithuanian and Malay and two in Korean, each chapter checked on its own), each with its proper names and the glossed words above its level (a reading and a short English
 meaning). The **project wrote them** (CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"; `NOTICE`); no third-party
 text was copied. They are checked against the word level lists (`hsk-words`, `jlpt-words`, `de-levels`, `ru-levels`,
 `pt-levels`, `ms-levels`, `es-levels`, `lt-levels`, `ko-levels`) with the shipped dictionaries (CC-CEDICT, JMdict, English Wiktionary's German, OpenRussian with ru-forms,

@@ -70,6 +70,22 @@ attribution and notice say so. The owner reviews and corrects it later, in use. 
 - The online doctor in pharmacies (线上问诊): a new tip, not a correction.
 - WiFi in an example line: a reading must be pinyin, so the example keeps 无线网 and the note says WiFi in speech.
 
+## Word cards after contract 295
+
+A listed word can now name the meaning its card shows. Nothing was put back: the words held back for their cards (斤,
+拐, 疼, 丢, 偷, 落) have only character entries, and a course lists only word entries, so they stay explained in the
+notes and used in examples. Eleven listed words whose card led with another meaning now carry a course meaning
+(no key was needed; each has one entry): 便宜|pián yi "cheap" (the entry's first sense is biànyí, "convenient"),
+酒店 "hotel" (first: "wine shop"), 前台 "front desk; reception" (first: "stage"), 坏了 "broken; out of order" (first:
+"shoot!; oh, no!"), 退票 "to return a ticket; refund" (first: "to bounce (a check)"), 流量 "mobile data" (first: "flow
+rate"), 开放 "to be open (to visitors)" (first: "to bloom"), 厉害 "amazing; impressive", 进站 "to enter the station"
+(first: a train pulling in), 师傅 "master (polite address for a driver)" and 打包 "to box up leftovers". Every listed
+word is now used in a Chinese line of its unit (example, build or dialogue), which gen.py checks: 46 short example
+lines were added for the 55 words that were only named in a note's English text or a dialogue title (海关, 安检, 登机牌,
+到达, 出口, 入口, 动车, 售票处, 座位, 车次, 右边, 方向, 北边, 酒店, 民宿, 饭馆, 开水, 饮料, 结账, 价格, 打折, 砍价, 市场, 商场, 超市,
+公斤, 扫码, 尺码, 试衣间, 退税, 景区, 开放, 排队, 合影, 聊天, 下雨, 厉害, 过奖, 保密, 药店, 吃药, 药片, 中药, 医生, 急诊, 病历,
+头疼, 小心, 丢失, 网络, 充电宝, 打车, 网约车, 投诉, 退货). 227 words, all placed by a real fill; every gloss line was read.
+
 ## Left for the owner
 
 Larger additions both teachers listed (none applied; a new unit or note each):
@@ -85,5 +101,3 @@ Larger additions both teachers listed (none applied; a new unit or note each):
 - **Luggage storage** (行李寄存), **bike sharing** (共享单车), **camera translation** (拍照翻译), **rush hour** (高峰) and
   **trains stopped** (停运), **drug allergies** (我对青霉素过敏) and Beijing's 999 ambulance, and **numbers read aloud**
   (一 as yāo, 两 versus 二) in one place.
-- A few listed words appear only in a dialogue title or not in any Chinese line of their unit (酒店 in tr-hotel, 饭馆,
-  市场, 商场, 超市, 医生, 网络, 右边, 聊天, 打车); worth an example each when the units are next touched.

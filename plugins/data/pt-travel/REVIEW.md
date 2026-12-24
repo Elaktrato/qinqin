@@ -81,16 +81,46 @@ manifest's attribution and notice say so. The owner reviews and corrects it late
   "balance"), *fino* ("thin"), *escada* ("ladder"; the text keeps *escadinhas*), *centro de saúde*, *em frente*,
   *suprimido*. The contactless-card tip for the Lisbon metro was left out (teacher 1 was not sure it is current).
 
+## Word cards after contract 295
+
+A listed word can now name its dictionary entry (`key`) and the meaning lessons show (`meaning`, English and German),
+so the core words dropped in step 4b are back. Every gloss line of the real fill was read again: 223 words listed, 223
+placed, 0 unplaced.
+
+- **Put back with a key** (the entry's first sense is right): *metro* (`metro|noun|2`, tr-airport), *elétrico*
+  (`elétrico|noun`, tr-directions), *andar* (`andar|noun`) and *elevador* (`elevador|noun|2`, tr-hotel), *imperial*
+  (`imperial|noun`, tr-cafe), *tamanho* (`tamanho|noun`) and *provador* (`provador|noun`, tr-shopping), *comprimido*
+  (`comprimido|noun`) and *seguro* (`seguro|noun`, tr-health), *carregador* (`carregador|noun|2`, tr-phone),
+  *responsável* (`responsável|noun`, tr-problems).
+- **Put back with a key and a meaning:** *quarto* (`quarto|noun`, room / Zimmer), *empregado* (`empregado|noun`,
+  waiter / Kellner), *caixa* (`caixa|noun|3`, till, checkout / Kasse).
+- **Put back with a meaning:** *linha* (platform, track / Gleis) and *carregar* (to top up, charge / aufladen) in
+  tr-tickets; *experimentar* (to try on), *talão* (receipt / Kassenbon) and *levantar* (to withdraw money) in
+  tr-shopping; *receita* (prescription / Rezept) in tr-health; *esquadra* (police station / Polizeiwache; the
+  dictionary has no such sense, so the course meaning carries it) in tr-lost; *tomada* (socket / Steckdose) and *rede*
+  (network, signal / Netz, Empfang) in tr-phone; *engano* (mistake) and *desculpa* (apology / Entschuldigung) in
+  tr-problems; *tempo* (weather / Wetter) in tr-smalltalk.
+- **Swapped out to make room** (at most 20 a unit): *mesa* and *tosta* (tr-cafe), *brisa* (tr-smalltalk, a filler for
+  *tempo*). They stay in the unit's lines.
+- **Meanings given to words kept knowingly loose:** *porta* (door; gate), *controlo* ((security) check), *despachar*
+  (to check in luggage), *ida* (outward journey), *lugar* (seat), *caminho* (way, route), *esquina* ((street)
+  corner), *reserva* (reservation), *receção* (reception desk), *pastelaria* (pastry shop, café), *caro*
+  (expensive), *miradouro* (viewpoint), *fotografia* (photo), *constipado* (having a cold), *socorro* (help!),
+  *tarifário* ((phone) plan), *aplicação* (app), *ligar* (to call; to connect), *trocar* (to exchange), *atraso*
+  (delay).
+- **New example lines** so each of these words is in a Portuguese line of its unit: *Onde é o controlo de
+  segurança?*, *Vamos à pastelaria da esquina?*, *É um pouco caro para mim.*, *Pode pagar ali na caixa.*, *Hoje está
+  bom tempo.*, *Pedi um táxi pela aplicação.*
+- **Still not listed:** *contribuinte* (tr-cafe and tr-shopping are full), *fino* (only named in a tr-cafe note;
+  the unit is full), *revisor*, *gerente* and *atravessar* (no Portuguese line uses them). *saldos*, *escada*,
+  *centro de saúde*, *em frente* and *suprimido* as above.
+
 ## Left for the owner
 
-- **Word cards that need the dictionary pack** (my recommendation: yes, then put the words back). The core words
-  *quarto* (room), *andar* (floor), *metro*, *elétrico* (tram), *elevador* (lift), *empregado* (waiter), *tamanho*
-  (size), *provador*, *caixa* (till), *contribuinte*, *comprimido*, *seguro* (insurance), *carregador* (charger),
-  *responsável*, *gerente*, *imperial* and *fino* (beer) resolve to an adjective or another noun entry with the same
-  IPA; *talão* (receipt), *receita* (prescription), *tempo* (weather), *carregar* (top up), *revisor*, *tomada*
-  (socket), *engano* (mistake), *levantar* (withdraw), *experimentar* (try on) and *desculpa* show another sense first;
-  *esquadra* has no police-station sense and *linha* no railway-track sense. The fix belongs in
-  `server/tools/portuguesepacks` (entry ranking and `gloss-overrides.tsv`), or in a way for a course to name an entry.
+- **Word cards in the dictionary pack.** The course now names its entries and meanings (see "Word cards after
+  contract 295"), but the pack itself still ranks the adjective or another noun first (*quarto*, *metro*,
+  *empregado*…) and lacks *esquadra* as a police station and *linha* as a railway track; the dictionary view shows
+  that. The fix belongs in `server/tools/portuguesepacks` (entry ranking and `gloss-overrides.tsv`).
 - **Queixa Eletrónica** (teacher 1 #27): reporting some thefts online through the MAI portal. [Yes, one line in
   tr-lost, after checking which offences and languages the portal accepts.]
 - From both teachers' gap lists, larger additions that need new notes:

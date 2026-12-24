@@ -62,12 +62,19 @@ and notice say so. The owner reviews and corrects it later, in use. Licence: CC 
   cepelinas ("Zeppelin"), laužas ("pile of sticks"), svečias ("strange, foreign"), himnas ("hymn"), legenda (no
   gloss). 209 words, all found, 0 unplaced.
 
-### Words to list once a course can name the exact dictionary entry
+### Word cards after contract 295
 
-None in this course: every word whose card was off has only one entry in the dictionary, so naming the entry would
-not help. One case for a dictionary correction instead:
-- `sveiki`: the only entry says "hello (informal to more than one person …)"; the course means the polite hello to
-  one person addressed with Jūs as well as to a group. Taken off the cu-greetings list, still taught in the note.
+A listed word can now carry the meaning lessons show (`meaning`), which also helps words with a single dictionary
+entry. 214 words, 0 unplaced; every gloss line of the real fill read.
+- **Put back with a meaning:** *sveiki* "hello (polite, or to a group)" (cu-greetings), *cepelinas* "potato
+  dumpling" (cu-table), *laužas* "bonfire", *himnas* "national anthem" (cu-year), *legenda* "legend" (cu-icons).
+- **Meanings for words kept knowingly:** *ponas* "Mr; sir", *pyragas* "cake (home-made)", *jubiliejus* "round
+  birthday, jubilee", *laimė* "luck; happiness", *eglė* "spruce; Christmas tree", *vainikas* "wreath (of flowers)".
+- **New example lines:** *Kad tik laimė lydėtų!* (cu-gestures) and *Katedros aikštėje stovi didelė Kalėdų eglė.*
+  (cu-year), so both words appear in a Lithuanian line.
+- **Still off the list:** *svečias* (no Lithuanian line of the course uses it), *tostas* and *šeimininkas* (replaced
+  earlier, see above). The dictionary's own *sveiki* gloss ("informal, more than one person") is still worth
+  correcting.
 
 ## Not applied, and why
 

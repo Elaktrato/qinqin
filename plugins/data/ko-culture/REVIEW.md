@@ -58,27 +58,37 @@ and notice say so. The owner reviews and corrects it later, in use. Licence: CC 
   방문하다) or swapped (직장 → 사원). Words the units teach but did not list were added: 동갑, 용돈, 이모, 고모,
   응원가 (for 부모님, 할머니, 할아버지, 카페, all A1 words). 232 words, all found in the dictionary, 0 unplaced; the new
   cards read "same age", "gift; present", "frank; honest", "pocket money", "aunt", "paternal aunt", "private
-  education", "employee", "cheering song", "bongnal", "non-metropolitan area".
+  education", "employee", "cheering song", "bongnal", "non-metropolitan area". Since contract 295 most of the dropped words are back
+  with a key or meaning; see "Word cards after contract 295".
 
-## Words to list once a course can name the exact dictionary entry
+## Word cards after contract 295
 
-These stay taught in the notes but are off the word lists, because their entry's first gloss is wrong and a Korean
-reading cannot pin another entry:
+A listed word can now name its krdict entry (`key`) and the meaning lessons show (`meaning`, English and German), so
+the words that were kept off the lists for a wrong first gloss are back. The real fill was run again with
+`QINQIN_COURSE_GLOSSES=1`; all 236 lines were read, 0 unplaced.
 
-- 화장지: toilet paper (the card shows "facial tissue; Kleenex"); 휴지 likewise (shows "waste paper").
-- 학원: private academy, cram school (shows "school").
-- 표준어 / 표준말: standard language, Standard Korean (shows "official language").
-- 실례하다: to excuse oneself, as in 실례합니다 "excuse me" (shows "commit a breach of etiquette").
-- 지방: the provinces, the regions outside the capital area (shows "area; district"; homonyms "fat", "jibang").
-- 명절: traditional holiday such as Seollal or Chuseok (shows "national holiday", too close to 공휴일).
-- 맛집: a restaurant known for its food (shows "(no equivalent expression)").
+- **Put back:**
+  - cu-home: 휴지 ("toilet paper; tissue" / "Toilettenpapier; Taschentuch") and 화장지 ("toilet paper" /
+    "Toilettenpapier"), into the two free places; 선물 stays.
+  - cu-polite: 실례하다 ("intrude (excuse me)" / "stören (Entschuldigung)"), into a free place; 솔직하다 stays.
+  - cu-work: 학원 ("private academy, cram school" / "private Nachhilfeschule"), replacing its stand-in 사교육 (still
+    named in the note).
+  - cu-regions: 표준어 ("standard language" / "Standardsprache") into the free place, and 지방 (`krdict:71323`, "the
+    provinces" / "die Provinz"), replacing its stand-in 비수도권 (still named in the note as the neutral word).
+  - cu-year: 명절 ("traditional holiday" / "traditioneller Feiertag"), in place of 현충일, which only the note
+    mentions; 복날 stays.
+  - cu-media: 맛집 ("popular restaurant" / "beliebtes Restaurant"), in place of 영화관, which only the note mentions.
+- **Meaning added to a word already listed:** 지폐 ("banknote" / "Geldschein"; the card said "bill").
+- **Example added:** 저는 회사원이에요 in cu-work, so 회사원 has a line in its unit.
+- **Still not listed:** 표준말 (표준어 covers it), 동지 and 삼계탕 (cu-year is full; 동지 would need
+  `krdict:68936` and a meaning "winter solstice").
 
 ## Not applied, and why
 
 - The passive 그려져 있어요 for the 10,000-won note (teacher 2, COULD): it is the -어지다 passive, while cu-icons
   teaches the -이/히/리/기- passive and -아/어지다 is cu-today's lesson; the plain 있어요 stays.
-- Parts of items: 지폐 ("bill") is kept, since "bill" is the ordinary US word for a banknote. 삼계탕 and 동지 are not
-  listed: the cu-year list is at its 20-word maximum (복날 took the free place), and 동지 has a homonym ("comrade").
+- Parts of items: 지폐 was kept as a word (its card now shows "banknote", contract 295). 삼계탕 and 동지 are not
+  listed: the cu-year list is at its 20-word maximum (복날 took the free place, and 명절 is back since contract 295).
   The traditional count is still described as ageing on 1 January, the way it was practised in recent decades.
 
 ## Left for the owner

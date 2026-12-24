@@ -459,7 +459,13 @@
       "фамилия",
       "знакомиться",
       "очень приятно",
-      "уменьшительное имя",
+      {
+       "word": "уменьшительное имя",
+       "meaning": {
+        "en": "diminutive name",
+        "de": "Koseform des Namens"
+       }
+      },
       "прозвище"
      ]
     },
@@ -1191,7 +1197,13 @@
       "прихожая",
       "тапочки",
       "разуваться",
-      "раздеваться",
+      {
+       "word": "раздеваться",
+       "meaning": {
+        "en": "take off one's coat",
+        "de": "ablegen"
+       }
+      },
       "торт",
       "конфета",
       "букет",
@@ -1557,7 +1569,13 @@
       "суп",
       "первое",
       "второе",
-      "компот",
+      {
+       "word": "компот",
+       "meaning": {
+        "en": "stewed-fruit drink",
+        "de": "Kompott (Getränk)"
+       }
+      },
       "окрошка",
       "закуска",
       "оливье",
@@ -1965,7 +1983,13 @@
       "загс",
       "тамада",
       "юбилей",
-      "юбиляр",
+      {
+       "word": "горько",
+       "meaning": {
+        "en": "“Bitter!” (call to kiss)",
+        "de": "„Bitter!“ (Ruf zum Kuss)"
+       }
+      },
       "день рождения",
       "поздравлять",
       "конверт"
@@ -2321,8 +2345,20 @@
       "учитель",
       "первоклассник",
       "оценка",
-      "пятёрка",
-      "двойка",
+      {
+       "word": "пятёрка",
+       "meaning": {
+        "en": "five (top mark)",
+        "de": "Fünf (beste Note)"
+       }
+      },
+      {
+       "word": "двойка",
+       "meaning": {
+        "en": "two (poor mark)",
+        "de": "Zwei (ungenügend)"
+       }
+      },
       "экзамен",
       "выпускник",
       "выпускной",
@@ -2695,7 +2731,13 @@
       "нечётный",
       "число",
       "дюжина",
-      "тринадцать",
+      {
+       "word": "чёртова дюжина",
+       "meaning": {
+        "en": "devil's dozen (13)",
+        "de": "Teufelsdutzend (13)"
+       }
+      },
       "счастливый",
       "нож",
       "монета",
@@ -3040,7 +3082,13 @@
       "выходные",
       "отдыхать",
       "гулять",
-      "дачник",
+      {
+       "word": "дача",
+       "meaning": {
+        "en": "dacha, country house",
+        "de": "Datscha"
+       }
+      },
       "баня",
       "гриб",
       "шашлык",
@@ -3431,8 +3479,20 @@
      "words": [
       "праздник",
       "новогодний",
-      "ёлка",
-      "снегурочка",
+      {
+       "word": "ёлка",
+       "meaning": {
+        "en": "New Year tree",
+        "de": "Neujahrsbaum"
+       }
+      },
+      {
+       "word": "снегурочка",
+       "meaning": {
+        "en": "Snow Maiden",
+        "de": "Snegurotschka (Schneemädchen)"
+       }
+      },
       "куранты",
       "шампанское",
       "мандарин",
@@ -4248,6 +4308,14 @@
            }
           },
           {
+           "text": "Они купили квартиру в новостройке.",
+           "reading": "Они́ купи́ли кварти́ру в новостро́йке.",
+           "translation": {
+            "en": "They bought a flat in a new-build block.",
+            "de": "Sie haben eine Wohnung in einem Neubau gekauft."
+           }
+          },
+          {
            "text": "Они живут в новом районе на окраине.",
            "reading": "Они́ живу́т в но́вом райо́не на окра́ине.",
            "translation": {
@@ -4392,6 +4460,14 @@
            "translation": {
             "en": "Plastic goes into the blue container.",
             "de": "Plastik kommt in den blauen Container."
+           }
+          },
+          {
+           "text": "Бумагу сдают в переработку.",
+           "reading": "Бума́гу сдаю́т в перерабо́тку.",
+           "translation": {
+            "en": "Paper is handed in for recycling.",
+            "de": "Papier wird zum Recycling abgegeben."
            }
           },
           {
@@ -4573,13 +4649,45 @@
       "многоэтажка",
       "район",
       "наличные",
-      "безналичный",
-      "приложение",
+      {
+       "word": "безналичный",
+       "meaning": {
+        "en": "cashless",
+        "de": "bargeldlos"
+       }
+      },
+      {
+       "word": "приложение",
+       "meaning": {
+        "en": "app",
+        "de": "App"
+       }
+      },
       "доставка",
       "курьер",
       "заказ",
       "мусор",
-      "контейнер",
+      {
+       "word": "переработка",
+       "meaning": {
+        "en": "recycling",
+        "de": "Recycling"
+       }
+      },
+      {
+       "word": "новостройка",
+       "meaning": {
+        "en": "new-build block",
+        "de": "Neubau"
+       }
+      },
+      {
+       "word": "удалёнка",
+       "meaning": {
+        "en": "remote work",
+        "de": "Homeoffice"
+       }
+      },
       "раздельный",
       "смартфон",
       "молодёжь"

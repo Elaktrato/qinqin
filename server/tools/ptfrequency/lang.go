@@ -26,9 +26,9 @@ type language struct {
 	// a learner meets as such, with no table that leads to mucho, grande, primero, alguno, mío).
 	apocopesAreWords bool
 	// The default paths of the files that steer the count (from server/); "" for none.
-	rules, stoplist, spellings, otherList, listPin, placements string
-	freqName, levelsName                                       string
-	freqNotice, levelsNotice                                   string // the packs' notices, before the counts
+	rules, stoplist, spellings, otherList, listPin, placements, levelKeys string
+	freqName, levelsName                                                  string
+	freqNotice, levelsNotice                                              string // the packs' notices, before the counts
 	// overridesHint and unmappedHint are the report's advice on a word of the other variety's list the words pack does
 	// not mark, and on the forms with no word.
 	overridesHint, unmappedHint string
@@ -45,6 +45,7 @@ var portuguese = language{
 	personalInfinitive: true, respell: true,
 	rules: "../plugins/data/pt-lemma/rules.json", stoplist: "tools/ptfrequency/stoplist.tsv", spellings: "tools/ptfrequency/spellings.tsv",
 	otherList: "tools/ptfrequency/brazilian.tsv", listPin: "tools/ptfrequency/pin.json", placements: "tools/ptfrequency/levels-placements.tsv",
+	levelKeys:     "tools/ptfrequency/level-keys.tsv",
 	untaughtWord:  "a Brazilian word or a spelling from before 1990",
 	notTaught:     "Brazilian or pre-1990",
 	overridesHint: "label them in P2's variety overrides",
@@ -75,6 +76,7 @@ var spanish = language{
 	apocopesAreWords: true,
 	stoplist:         "tools/ptfrequency/es/stoplist.tsv", otherList: "tools/ptfrequency/es/latam.tsv", listPin: "tools/ptfrequency/es/pin.json",
 	placements:    "tools/ptfrequency/es/levels-placements.tsv",
+	levelKeys:     "tools/ptfrequency/es/level-keys.tsv",
 	untaughtWord:  "a Latin American word or a spelling no longer used",
 	notTaught:     "Latin American or old",
 	overridesHint: "label them in the variety of es-words",

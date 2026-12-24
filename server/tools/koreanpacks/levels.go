@@ -94,6 +94,9 @@ func readRanks(dir string) (map[[2]string]int, error) {
 type levelEntry struct {
 	Form    string `json:"form"`
 	Reading string `json:"reading"`
+	// Key is the krdict entry (krdict:<target_code>): homonyms share the form and the pronunciation (약: anger,
+	// medicine, about), so only the key names the word the list means.
+	Key string `json:"key"`
 }
 
 // levelWord is a word placed in a level, with its rank (0 when unranked).
@@ -110,12 +113,14 @@ type levelStats struct {
 }
 
 // placeLevels places every krdict word with a level: words only (no phrase,
-// idiom, proverb or grammar expression), of a counted part of speech, one
-// per written form and pronunciation at its most basic level (a list names a
-// word by both; ko-words puts the most basic homonym first, basicFirst).
+// idiom, proverb or grammar expression), of a counted part of speech, each
+// homonym on its own with its entry key (약 the medicine and 약 about are
+// both beginner words; a list naming the form and pronunciation alone gets
+// one of them, not always the one meant). An entry listed twice keeps its
+// most basic level.
 func placeLevels(lines []dictLine, ranks map[[2]string]int, st *levelStats) [][]levelWord {
-	best := map[[2]string]int{}
-	var order [][2]string
+	best := map[[3]string]int{}
+	var order [][3]string
 	st.leftOut = map[string]int{}
 	for _, l := range lines {
 		lvl := l.Attrs["level"]
@@ -130,7 +135,7 @@ func placeLevels(lines []dictLine, ranks map[[2]string]int, st *levelStats) [][]
 		if len(l.Readings) > 0 {
 			pron = l.Readings[0].Value
 		}
-		k := [2]string{l.Written, pron}
+		k := [3]string{l.Written, pron, l.Key}
 		r := levelRank(lvl)
 		if old, ok := best[k]; ok {
 			st.collapsed++
@@ -143,7 +148,7 @@ func placeLevels(lines []dictLine, ranks map[[2]string]int, st *levelStats) [][]
 	out := make([][]levelWord, len(levelNames))
 	var advanced []levelWord
 	for _, k := range order {
-		w := levelWord{levelEntry{k[0], k[1]}, ranks[k]}
+		w := levelWord{levelEntry{k[0], k[1], k[2]}, ranks[[2]string{k[0], k[1]}]}
 		if w.rank > 0 {
 			st.ranked++
 		}
@@ -162,14 +167,29 @@ func placeLevels(lines []dictLine, ranks map[[2]string]int, st *levelStats) [][]
 		case b.rank > 0:
 			return 1
 		}
-		return cmp.Or(cmp.Compare(a.Form, b.Form), cmp.Compare(a.Reading, b.Reading))
+		return cmp.Or(cmp.Compare(a.Form, b.Form), cmp.Compare(a.Reading, b.Reading), cmp.Compare(a.Key, b.Key))
 	}
 	slices.SortStableFunc(advanced, byRank)
-	n := 0
-	for n < len(advanced) && n < advancedTop && advanced[n].rank > 0 {
-		n++
+	// The frequency list counts a form, not a homonym: of the advanced homonyms of one form and pronunciation only
+	// the first (ko-words puts the most basic first) can be among the most frequent, and none when a homonym is a
+	// beginner or intermediate word (배 the belly is a beginner word: 배 the boat or pear is not frequent for it).
+	var top, rest []levelWord
+	seenForm := map[[2]string]bool{}
+	for _, lv := range out[:2] {
+		for _, w := range lv {
+			seenForm[[2]string{w.Form, w.Reading}] = true
+		}
 	}
-	out[2], out[3] = advanced[:n], advanced[n:]
+	for _, w := range advanced {
+		fk := [2]string{w.Form, w.Reading}
+		if len(top) < advancedTop && w.rank > 0 && !seenForm[fk] {
+			top = append(top, w)
+		} else {
+			rest = append(rest, w)
+		}
+		seenForm[fk] = true
+	}
+	out[2], out[3] = top, rest
 	for i := range out {
 		slices.SortStableFunc(out[i], byRank)
 		st.perLevel = append(st.perLevel, len(out[i]))
@@ -265,7 +285,7 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	var b strings.Builder
 	fmt.Fprintf(&b, "# ko-levels %s\n\n", c.version)
 	fmt.Fprintf(&b, "- words per level: %s\n", strings.Join(counts, ", "))
-	fmt.Fprintf(&b, "- with a frequency rank: %d; a written form and pronunciation listed twice (kept at the most basic level): %d\n", st.ranked, st.collapsed)
+	fmt.Fprintf(&b, "- with a frequency rank: %d; an entry listed twice (kept at the most basic level): %d\n", st.ranked, st.collapsed)
 	var left []string
 	for _, k := range slices.Sorted(func(yield func(string) bool) {
 		for k := range st.leftOut {

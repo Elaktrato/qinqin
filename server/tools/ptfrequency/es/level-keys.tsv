@@ -1,0 +1,140 @@
+# The word a level list means by a written form several words of es-words share (#: form, entry key, reason;
+# tab-separated). Without a line the server takes the dictionary's first word of the form, which can be a rare sense
+# (de the letter name for the preposition, vale "voucher" for "okay"). Chosen by an agent acting as a native-speaker
+# teacher of the Spanish of Spain from the 888 shared forms of es-levels (REVIEW.md).
+de	de|preposition	the preposition "of/from", not the letter name
+a	a|preposition	the preposition "to/at", not the letter name
+te	te|pronoun	the pronoun "you/yourself", not the letter name
+ese	ese|determiner	the demonstrative "that", not the letter name
+o	o|conjunction	the conjunction "or", not the letter name
+e	e|conjunction	the conjunction "and" (before i-/hi-), not the letter name
+vale	vale|interjection	Spain "okay"; a voucher is not the A1 word
+café	café|noun	coffee / café; "brown" is a Latin American use
+chico	chico|noun	boy / guy at A1; "small" is mostly Latin American
+guapo	guapo|adjective	good-looking; "arrowroot" is obscure
+primero	primero|adjective	the ordinal "first", not the noun "former"
+vestido	vestido|noun	the dress (clothing), not the participle "dressed"
+helado	helado|noun	ice cream, not "icy"
+móvil	móvil|noun	Spain mobile phone, not the adjective "mobile"
+periódico	periódico|noun	newspaper, not "periodic"
+cerdo	cerdo|noun	pig / pork, not the adjective "dirty"
+frigorífico	frigorífico|noun	Spain fridge, not "refrigerated"
+efectivo	efectivo|noun	cash (pagar en efectivo), not "real/effective"
+céntimo	céntimo|noun	cent (of a euro), not the fraction adjective
+dependiente	dependiente|noun	shop assistant, not "dependent"
+partido	partido|noun	match / political party, not "broken"
+horario	horario|noun	timetable / opening hours, not "hourly"
+vaquero	vaquero|noun	jeans (vaqueros) / cowboy, not the adjective
+cantante	cantante|noun	singer, not "who sings"
+pasajero	pasajero|noun	passenger, not "transient"
+empleado	empleado|noun	employee, not "employed"
+músico	músico|noun	musician, not "musical"
+mecánico	mecánico|noun	mechanic (job), not "mechanical"
+postal	postal|noun	postcard, not "postal"
+par	par|noun	a pair / couple (un par de), not "even (number)"
+alrededor	alrededor|adverb	"around" (alrededor de), not "surroundings"
+pendiente	pendiente|noun	Spain earring / to-do, not "pending"
+incluso	incluso|adverb	"even / including", not "enclosed"
+sino	sino|conjunction	"but rather", not the rare noun "fate"
+don	don|noun|2	gift / talent; the starred entry leads with "(obsolete) sir"
+placer	placer|noun	pleasure, not the literary verb
+salvo	salvo|adverb	"except", the common use
+enemigo	enemigo|noun	enemy, not "hostile"
+ladrón	ladrón|noun	thief, not "thievish"
+banda	banda|noun|2	band (music) / gang, not "sash"
+amante	amante|noun	lover, not the adjective "loving"
+explotar	explotar|verb|2	to explode, the everyday sense
+motor	motor|noun	engine / motor, not "moving"
+tamaño	tamaño|noun	size, not the rare adjective
+plata	plata|noun	silver, not the heraldic adjective
+franco	franco|adjective	frank / candid, not the old currency
+terreno	terreno|noun	land / ground, not the relational adjective
+pánico	pánico|noun	panic, not "pertaining to Pan"
+dispositivo	dispositivo|noun	device, not "regulatory"
+mago	mago|noun	magician, not the relational adjective
+payaso	payaso|noun	clown, not "clownish"
+ayudante	ayudante|noun	assistant, not "auxiliary"
+cazador	cazador|noun	hunter, not "hunting"
+asesino	asesino|noun	murderer, not "murderous"
+guerrero	guerrero|noun	warrior, not "warlike"
+ganador	ganador|noun	winner, not "winning"
+perdedor	perdedor|noun	loser, not "losing"
+productor	productor|noun	producer, not "producing"
+propietario	propietario|noun	owner / landlord, not "proprietary"
+mentiroso	mentiroso|noun	liar; the adjective gloss is puzzling
+traidor	traidor|noun	traitor, not "traitorous"
+ciudadano	ciudadano|noun	citizen, not "living in a city"
+funeral	funeral|noun	funeral, not "funerary"
+bailarín	bailarín|noun	dancer, not "dancing"
+combustible	combustible|noun	fuel, not "combustible"
+vagar	vagar|verb|2	to wander / roam, not "to idle"
+capital	capital|noun|2	capital city, not "capital (important)"
+pleno	pleno|adjective	full (en pleno ...), not "plenary session"
+corredor	corredor|noun|2	runner / broker; Spain says pasillo for corridor
+antecedente	antecedente|noun	precedent / background (antecedentes), not the adjective
+aniversario	aniversario|noun	anniversary, not the rare "annual"
+solar	solar|adjective	solar (energía solar), not "plot of land"
+muelle	muelle|noun|2	quay / pier, not the adjective "soft"
+conjunto	conjunto|noun	set / outfit / group, not "joint"
+romance	romance|noun	romance / love affair, not "Romance (languages)"
+individuo	individuo|noun	individual (person), not "indivisible"
+traficante	traficante|noun	dealer / trafficker, not "dealing"
+presupuesto	presupuesto|noun	budget / estimate, not "estimated"
+titular	titular|noun	headline, not "titular"
+investigador	investigador|noun	researcher / investigator, not the adjective
+campesino	campesino|noun	farmer / peasant, not "rural"
+marinero	marinero|noun	sailor, not the relational adjective
+luchador	luchador|noun	fighter / wrestler, not "fighting"
+champán	champán|noun|2	champagne, not the boat "champan"
+vagabundo	vagabundo|noun	vagrant, not "roaming"
+certificado	certificado|noun	certificate, not "certified"
+visitante	visitante|noun	visitor, not "visiting"
+regular	regular|adjective	regular / so-so, the common word, not "to regulate"
+admirador	admirador|noun	admirer, not "admiring"
+anular	anular|verb	to cancel / annul, not "ring-shaped"
+volante	volante|noun	steering wheel / flyer, not "flying"
+sensor	sensor|noun	sensor, not "acting as a sensor"
+obrero	obrero|noun	worker, not the relational adjective
+explorador	explorador|noun	explorer, not the relational adjective
+sobreviviente	sobreviviente|noun	survivor, not "surviving"
+superviviente	superviviente|noun	survivor, not "surviving"
+comprador	comprador|noun	buyer, not "buying"
+villano	villano|noun	villain, not "peasant"
+mocoso	mocoso|noun	brat / kid, not "having lots of mucus"
+contenedor	contenedor|noun	container / skip, not "containing"
+bono	bono|noun	voucher / bond / bonus, not an obsolete spelling of bueno
+formulario	formulario|noun	form (to fill in), not "formal"
+generador	generador|noun	generator, not "generating"
+molar	molar|verb	Spain colloquial "to be cool" (me mola), the common word
+intruso	intruso|noun	intruder, not "intrusive"
+defensor	defensor|noun	defender / advocate, not "defending"
+diagnóstico	diagnóstico|noun	diagnosis, not "diagnostic"
+vigilante	vigilante|noun	security guard, the common word
+donante	donante|noun	donor, not "donating"
+creador	creador|noun	creator, not "that creates"
+habitante	habitante|noun	inhabitant, not the adjective
+pescador	pescador|noun	fisherman, not "fishing"
+mérito	mérito|noun	merit, not the obsolete "worthy"
+pecador	pecador|noun	sinner, not "sinful"
+salar	salar|verb	to salt, not "salt flat"
+sustituto	sustituto|noun	substitute; the adjective has no meaning
+aterrar	aterrar|verb|2	to terrify; "to land" is aterrizar today
+acompañante	acompañante|noun	companion / escort, not "accompanying"
+delta	delta|noun|2	river delta, not the Greek letter
+veterinario	veterinario|noun	vet, not "veterinary"
+minero	minero|noun	miner, not "mining"
+interruptor	interruptor|noun	light switch, not "interrupting"
+antepasado	antepasado|noun	ancestor, not "before last"
+sujeto	sujeto|noun	subject / person (un sujeto), not "held"
+violador	violador|noun	rapist, not "violating"
+autógrafo	autógrafo|noun	autograph, not "handwritten"
+inconveniente	inconveniente|noun	problem / drawback, not "inconvenient"
+fundador	fundador|noun	founder, not "founding"
+lector	lector|noun	reader, not "reading"
+inodoro	inodoro|noun	toilet, not "odorless"
+marcador	marcador|noun	scoreboard / marker, not "marking"
+detector	detector|noun	detector, not "detecting"
+ganso	ganso|noun	goose, not "slow-witted"
+aficionado	aficionado|noun	fan / amateur, the common use
+canalla	canalla|noun|2	scoundrel, not "rabble"
+neumático	neumático|noun	tyre, not "pneumatic"

@@ -183,7 +183,9 @@ func TestKoreanDecks(t *testing.T) {
 			}
 		}
 	}
-	if counts[levelNames[0]] != 14 || counts[levelNames[3]] != 2 {
+	// each homonym is its own entry (배 the belly, the boat and the pear): 17 beginner words, and the advanced 배
+	// homonyms in the rest, not among the most frequent (the frequency is the beginner 배's)
+	if counts[levelNames[0]] != 17 || counts[levelNames[3]] != 4 {
 		t.Errorf("level sizes %v", counts)
 	}
 	fs := freq.Store{DB: sqlDB}

@@ -100,25 +100,35 @@ attribution and notice say so. The owner reviews and corrects it later, in use. 
   - 216 words, all found in the dictionary.
 - **Word cards show the meant meaning (checked).** The real fill was run with `QINQIN_COURSE_GLOSSES=1` and every
   line was read. Before the review, three cards opened on a wrong sense and could not be pinned, because their
-  entries have only one reading: венчание, чёртова дюжина and переработка. They are off the list now, and the notes
-  still teach them. The new cards show what is meant: юбиляр "person whose anniversary/jubilee is celebrated",
+  entries have only one reading: венчание, чёртова дюжина and переработка. They went off the list then (two came
+  back with a course meaning, see "Word cards after contract 295"), and the notes still teach them. The new cards show what is meant: юбиляр "person whose anniversary/jubilee is celebrated",
   тринадцать "thirteen", подъезд "porch; entrance", шаурма "shawarma", веник "broom; besom; switch of green birch
   twigs", контейнер "container", наизусть "by heart". Some cards are wordy or old-fashioned but not wrong, and the
   notes explain them: уменьшительное имя "hypocorism", снегурочка "Snow-Maiden for Xmas", раздеваться "undress",
   компот "stewed fruit", безналичный "without cash transfer". They stay.
 
-## Words to list once a course can name the exact dictionary entry
+## Word cards after contract 295
 
-These words stay taught in the notes. Each was kept off the list only because the first gloss of its entry is not
-the meaning the course means, and no reading can pin it:
+A listed word can now name the meaning its lessons show (contract 295), so the words that were kept off the list
+for a misleading first gloss came back where their unit had room, each with a meaning in English and German:
 
-- венчание: a church wedding (the card opens on "coronation").
-- чёртова дюжина: the devil's dozen, an unlucky thirteen (the card says "baker's dozen").
-- переработка: recycling, the entry's second sense (the card opens on "processing; … overtime work").
-- дача: a country house with a garden (the card opens on "giving; portion").
-- удалёнка: remote work, the entry's second sense (the card opens on "remote access").
-- новостройка: a newly built block of flats (the card opens on "erection of new buildings").
-- горько: the wedding shout Горько! (the card says "bitterly").
+- cu-family: горько "“Bitter!” (call to kiss)", in place of юбиляр, which was added only as a substitute (the unit
+  is at 20 words; юбиляр stays in its note and example).
+- cu-gestures: чёртова дюжина "devil's dozen (13)", in place of its substitute тринадцать (the example «Трина́дцать —
+  чёртова дю́жина» keeps both).
+- cu-media: дача "dacha, country house", in place of дачник, the stand-in that no Russian line used.
+- cu-today: переработка "recycling" (in place of its substitute контейнер), новостройка "new-build block" and
+  удалёнка "remote work". Two short example lines were added: «Они́ купи́ли кварти́ру в новостро́йке.» and
+  «Бума́гу сдаю́т в перерабо́тку.».
+
+Still off the list: венчание (church wedding), because cu-family has no more room and горько is the more useful
+card of the wedding; the note still teaches it.
+
+Meanings given to words already listed whose cards were loose or misleading: уменьшительное имя "diminutive name",
+раздеваться "take off one's coat", компот "stewed-fruit drink", пятёрка "five (top mark)" and двойка "two (poor
+mark)" (German speakers read the marks the other way round), ёлка "New Year tree", снегурочка "Snow Maiden",
+безналичный "cashless" and приложение "app". No word needed a key: each spelling has one entry. Every gloss line of
+the real fill was read: 218 words, 0 unplaced.
 
 ## Not applied, and why
 
@@ -154,5 +164,5 @@ Recommended (new pages or topics, beyond the scope of a review):
 - **Cards without a Russian line**: many cards name a concept that the notes give only in English. Examples are
   рукопожатие, поцелуй, комплимент, благодарность, футбол, шахматы, театр, изобретение and смартфон. A later pass
   should give each card one example line, or swap it.
-- **Dictionary**: correct the first glosses of дача, новостройка, венчание, чёртова дюжина and горько, or build the
-  feature that names the exact entry (see the list above).
+- **Dictionary**: correct the first glosses of дача, новостройка, венчание, чёртова дюжина and горько. The course
+  already shows the meant meanings (contract 295).

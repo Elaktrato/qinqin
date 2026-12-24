@@ -20,6 +20,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   lessons, decks, graded readers, exams, Starter words, themes, drill data) moves from CC BY 4.0 to CC BY-SA 4.0, so
   adaptations must be shared alike; copies made before keep CC BY 4.0. Third-party data packs keep their own licences
   (`LICENSING.md`).
+- **Course words show the meaning the unit means.** A specialised course can now name the exact dictionary entry of a
+  word (Korean 약 is medicine, not anger) and the meaning its lessons show (Portuguese talão: receipt, not heel). The
+  travel and culture courses use it to bring back words they had to leave out.
+- **Base course words with the right meaning.** The Korean level lists now hold each homonym on its own (약 the
+  medicine and 약 "about", not only 약 anger), and the Portuguese and Spanish ones name the word they mean where a
+  spelling has several (*sumo* juice, not "highest"; *vale* "okay", not "voucher"; *de* the preposition, not the
+  letter): 78 Portuguese and 136 Spanish words. Needs the new `ko-levels`, `pt-levels` and `es-levels` data.
 - **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
   each get a specialised travel course beside the base course: 12 units from the airport and tickets to the café,
   shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences
@@ -149,7 +156,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (N3); in German a night train to Vienna (A2), the Cologne carnival (B1) and a new start in Leipzig (B1); in Russian
   white nights in St Petersburg, Maslenitsa at grandma's and a summer at a newspaper in Kazan (B1); in Portuguese a week
   in the Azores (A2), a young fado singer in Alfama and a summer job in the Algarve (B1); in Spanish a trip through
-  Asturias (A2), the Fallas of Valencia and an Erasmus year in Salamanca (B1). Each chapter
+  Asturias (A2), the Fallas of Valencia and an Erasmus year in Salamanca (B1); in Lithuanian a day in Trakai (A2),
+  Christmas Eve (Kūčios) in a village and coming home to Vilnius (B1); in Malay a holiday in Melaka (A2), a Deepavali
+  open house and a new teacher in Sabah (B1); in Korean a trip to Busan (Beginner) and Seollal at grandma's
+  (Intermediate). Each chapter
   is checked against the level on its own and explains its few harder words; a story opens in the Reader with one
   chapter after another. Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now
@@ -326,11 +336,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in the Reader.
 - Study all says so when the selected Chinese words are single characters, which have fewer exercises.
 - **HSK practice exams.** Chinese workspaces get Practice → Practice exams in the style of the new HSK, starting with
-  HSK 3 (`zh-exam-hsk3`, 181 questions, about five full exams): matching replies, words for the gaps, short texts with
-  three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 155 questions, reading only), which
-  adds a new kind of question: sentences to put into the gaps of a text; and HSK 1 and 2 (`zh-exam-hsk1`, 75
-  questions; `zh-exam-hsk2`, 100), with the pinyin over every word as on the papers; and HSK 5 (`zh-exam-hsk5`, 648
-  questions, about 18 full exams) and HSK 6 (`zh-exam-hsk6`, 712 questions, about 17), reading only, with long texts, sentences
+  HSK 3 (`zh-exam-hsk3`, 561 questions): matching replies, words for the gaps, short texts with
+  three choices, and characters typed from pinyin; and HSK 4 (`zh-exam-hsk4`, 494 questions, reading only), which
+  adds a new kind of question: sentences to put into the gaps of a text; and HSK 1 and 2 (`zh-exam-hsk1`, 240
+  questions; `zh-exam-hsk2`, 400), with the pinyin over every word as on the papers; and HSK 5 (`zh-exam-hsk5`, 648
+  questions, about 18 full exams) and HSK 6 (`zh-exam-hsk6`, 712 questions, about 17; HSK 1 to 4 have about 16 each), reading only, with long texts, sentences
   to put into a text (HSK 6) and two new kinds of question: cloze texts (a word for each numbered gap) and parts of a
   text to put in order (HSK 5). The report scores each section out of 100 with an estimated pass at 60%. Exams are
   written in simplified characters and shown in traditional to learners who read traditional. Written for qinqin and

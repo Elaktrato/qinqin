@@ -69,20 +69,27 @@ and notice say so. The owner reviews and corrects it later, in use. Licence: CC 
 - 七夕 is not listed: cu-year is at the 20-word cap, and 元旦 took the last place. Both stay in the note.
 - 黄金周's card says "two 7-day national holiday periods" (May Day has had no golden week since 2008) and 北方/南方 put
   the line at the Yellow River / the Yangtze; there is no other entry, the cards' first words are right, and the note
-  gives the correct facts. 红包's card also lists "kickback; bribe" after the right meaning; kept.
+  gives the correct facts. 红包's card also lists "kickback; bribe" after the right meaning. All four now carry a
+  course meaning (see "Word cards after contract 295").
 
-## Words to list once a course can name the exact dictionary entry
+## Word cards after contract 295
 
-These are taught in the notes and examples but stay off the word lists, because the only entry's first sense is not
-the meaning meant and no reading can pin another:
+A listed word can now name the meaning its card shows (each word below has a single entry, so no key was needed).
 
-- 口音: accent (first sense "(linguistics) oral speech sounds"; kǒuyīn and kǒuyin are the same entry)
-- 奶奶: grandma, father's mother (the first sense also holds a vulgar meaning)
-- 面子: face, standing in front of others (first sense "outer surface")
-- 春晚: the Spring Festival Gala on TV (the card only says "abbr. for 春节联欢晚会")
-- 红色: red, the colour of luck (first sense adds "revolutionary")
-- 白色: white, the colour of mourning (first sense adds "reactionary; anti-communist")
-- 菊花: chrysanthemum, the funeral flower (the entry also holds a slang sense)
+- **Put back**, with a course meaning: 口音 "accent" (cu-regions), 面子 "face (social standing)" (cu-polite), 红色 "red
+  (colour of luck)" and 白色 "white (colour of mourning)" (cu-gestures), 奶奶 "grandma (father's mother)" (cu-family,
+  where it replaces 姥姥, its stand-in; the 姥姥 example stays, beside the listed 外婆). Each is already used in a Chinese
+  line of its unit.
+- **Meanings added to listed words** whose card was loose or wrong: 弹幕 "bullet comments (on videos)" (first sense
+  "(military) barrage"), 红包 "red envelope (gift money)" (the card went on to "kickback; bribe"), 黄金周 "Golden Week
+  (holiday week)" (the card said "two 7-day national holiday periods"), 北方 "the north (of China)" and 南方 "the south
+  (of China)" (the cards drew the line at the Yellow River and the Yangtze), 外地人 "person from elsewhere" (the card
+  said "stranger"), 师傅 "master (polite address for workers)" and 打包 "to box up leftovers".
+- **Still not listed:** 春晚 (cu-year) and 菊花 (cu-gestures) could now be listed with a meaning, but both units are at
+  the 20-word cap and neither word has a Chinese line yet (each is named in a note); a candidate when the units are
+  next touched.
+
+225 words, all placed by a real fill; every gloss line was read.
 
 ## Left for the owner
 

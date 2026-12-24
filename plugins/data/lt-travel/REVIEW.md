@@ -64,6 +64,26 @@ attribution and notice say so. The owner reviews and corrects it later, in use. 
   enough: *kelias* ("road", the note explains the track), *vadovas* ("leader"), *eilė* ("line"), *reisas* ("trip,
   voyage"), *prisijungti* ("to join"). 219 words, all found in the dictionary, 0 unplaced.
 
+## Word cards after contract 295
+
+A listed word can now name its dictionary entry (`key`) and the meaning lessons show (`meaning`), so the words
+dropped for their cards came back (229 words, 0 unplaced; every gloss line of the real fill read):
+- **Put back with a key:** *aukštas* (`aukštas|noun`, "storey, floor") in tr-hotel; *pirmadienis*
+  (`pirmadienis|noun`, "Monday") in tr-sights; *kasa* (`kasa|noun|2`, meaning "ticket office") in tr-tickets.
+- **Put back with a meaning:** *juosta* "conveyor belt" (tr-airport), *aikštė* "square (in a town)"
+  (tr-directions), *cepelinas* "potato dumpling" (tr-cafe, in place of *duona*, which no Lithuanian line of the
+  unit used), *aplankyti* "to visit" (tr-sights), *oras* "weather" (tr-smalltalk), *receptas* "prescription"
+  (tr-health, in place of *dantis*, named only in the English note), *šalis* "country" and *draudimas* "insurance"
+  (tr-lost), *ryšys* "signal, connection" (tr-phone).
+- **Meanings for words kept knowingly:** *kelias* "track (rail); road", *vieta* "seat; place", *eilė* "queue",
+  *vadovas* "manager", *reisas* "flight", *prisijungti* "to connect, log in".
+- **New example lines** so each of them appears in a Lithuanian line of its unit: *Kur yra bilietų kasa?*,
+  *Antras peronas, trečias kelias.*, *Kas paskutinis eilėje?*, *Šiandien geras oras.*
+- **Still off the list:** *arbata* (only an aside in tr-health, unit full), *karštis* (the unit teaches
+  *Karščiuoju* / *pakilo temperatūra*), *krauti*, *pakrovėjas* and *krepšys* (the unit uses *pasikrauti*; the
+  standard *kroviklis* is not in the dictionary), *autobusų stotis* / *geležinkelio stotis* (*stotis* and
+  *geležinkelis* are listed).
+
 ## Not applied, and why
 
 - Lowercase *jūs* in printed dialogue (both teachers, as a COULD or a note): rejected for now. The base `lt-course`
@@ -73,10 +93,9 @@ attribution and notice say so. The owner reviews and corrects it later, in use. 
 
 Recommended, in this order:
 
-1. **Dictionary glosses.** Fix or extend the Lithuanian dictionary so that *aukštas* (floor), *kasa* (ticket office),
-   *aikštė* (square), *oras* (weather), *draudimas* (insurance), *receptas* (prescription), *pirmadienis* (Monday) and
-   *cepelinas* (the dumpling) can be listed with their travel meaning, and give *autobusų stotis*, *geležinkelio
-   stotis* and *aplankyti* English glosses; or make stress pins resolve Lithuanian homographs. Then add them back.
+1. **Dictionary glosses.** The travel words now carry a course `meaning` (see "Word cards after contract 295"); the
+   dictionary itself still opens *kasa, aikštė, oras, draudimas, receptas, cepelinas* with another sense and has no
+   English gloss for *autobusų stotis*, *geležinkelio stotis* and *aplankyti*, which other courses would gain from.
 2. **Signs and toilets page** in tr-airport or tr-sights: *Traukti / Stumti*, *Įėjimas*, *Nerūkyti*, paid toilets.
 3. **A supermarket note** in tr-shopping: self-checkout, the bottle deposit (*užstatas*, returned at a machine),
    alcohol sold only at set hours and from 20 (check the current rules), cash rounding if it applies.

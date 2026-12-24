@@ -109,7 +109,16 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
   has no picture.
 - **`words`** (a unit of a section without a level, at most 40): words the course chose itself, in teaching order, each
   a written form or `form|reading` (`方|かた`), at most 100 bytes, each spelling once in the course. The server finds
-  each in its dictionary (the best entry with the form and the reading, as a level list's word).
+  each in its dictionary (the best entry with the form and the reading, as a level list's word). A word may instead
+  be an object `{"word", "key", "meaning"}` (at least one of `key` and `meaning`, no other member): **`key`** (at
+  most 200 bytes) is the dictionary entry key that picks the entry among several with the spelling (Korean 약:
+  `krdict:72379` medicine, not anger; Portuguese quarto: `quarto|noun`); the word with that key is taken when it has
+  the form (as written or as a reading) and, for a `form|reading` word, that reading; else the spelling resolves as
+  without a key (a key from another dictionary's numbering, a deleted entry). **`meaning`** (a title: `en` and other explanation languages) is the meaning a lesson
+  shows for the word in place of the entry's first sense (Portuguese talão: receipt, not heel); the filled unit word
+  carries it as `meaning`, absent when the course names none. A lesson shows it in the interface language, else
+  in English (a course's meaning wins over a dictionary gloss in the interface language: it is there because the
+  entry's first sense is not the one the unit means).
 - **`checkpoints`**: questions 0–200; `passPercent` 50–100, default 80 (unit) and 75 (section); a lesson check has
   no pass mark.
 

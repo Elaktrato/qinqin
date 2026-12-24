@@ -86,15 +86,28 @@ and notice say so. The owner reviews and corrects it later, in use. Licence: CC 
   (August 2026) was not added: it is past; "(at the time of writing)" stays. *roupa velha* on the 25th was not added
   to the letter.
 
-## Words to list once a course can name the exact dictionary entry
+## Word cards after contract 295
 
-Kept taught in the notes; not listed because the entry the lookup takes has another first meaning:
-*batizado* (the baptism and its party; an adjective "baptized" wins), *viola* (in Portugal the classical guitar; the
-card shows the bowed instrument), *bocado* / *bocadinho* (a bit; "mouthful" / "diminutive of bocado"), *passa*
-(raisin; "dried fruit"), *litoral* (the coast; adjective "coastal"), *habitação* (housing), *lar* (a care home;
-"home"), *cravo* (the 25 de Abril carnation; "clove"), *fino* and *imperial* (a small draught beer). Kept listed but
-loose: *quinta* (here a wedding venue; card "wine producing estate"), *interior* (the interior of the country; card
-an adjective).
+A listed word can now name its dictionary entry (`key`) and the meaning lessons show (`meaning`, English and German),
+so the words held back above are listed. Every gloss line of the real fill was read again: 210 words listed, 210
+placed, 0 unplaced.
+
+- **Put back:** *bocadinho* (meaning a little bit / ein bisschen, cu-home); *batizado* (`batizado|noun`, christening
+  (and party) / Taufe (mit Feier)) in place of *batismo* in cu-family, the word the note and the new line use; *viola*
+  (`viola|noun`, classical guitar / Konzertgitarre, cu-media); *passa* (`passa|noun`, raisin / Rosine) in place of
+  *uva passa* in cu-year, the form the line uses; *cravo* (carnation / Nelke, cu-year); *fino* (`fino|noun`) and
+  *imperial* (`imperial|noun`, both cu-regions).
+- **Keys or meanings for words already listed:** *quinta* (`quinta|noun`, country estate / Landgut), *noivo* (groom;
+  fiancé), *noiva* (bride; fiancée), *parabéns* (`parabéns|noun`, congratulations), *guitarra* ((Portuguese) guitar),
+  *pastelaria* (pastry shop, café), *esquina* (corner), *passear* (to go for a walk), *padroeiro*
+  (`padroeiro|noun`, patron saint), *interior* (`interior|noun`, the inland regions / das Landesinnere), *terra*
+  (home town or village / Heimatort), *alfacinha* (`alfacinha|noun`, Lisboner), *partilhar* (to share).
+- **New example lines** so these words are in a Portuguese line of their unit: *A noiva chegou à igreja com o pai.*,
+  *O batizado da minha sobrinha é no domingo.*, *No fado, a guitarra e a viola acompanham a fadista.*, *Ao domingo
+  gostamos de passear junto ao rio.*, *Cada terra tem o seu santo padroeiro.*, *A Joana é alfacinha: nasceu em
+  Lisboa.*
+- **Still not listed:** *bocado* (only *bocadinho* is used), *litoral* and *habitação* (no Portuguese line uses them;
+  *costa* and *arrendamento* stay), *lar* (not used in the unit).
 
 ## Left for the owner
 
@@ -115,5 +128,6 @@ From both teachers' gap lists, additions that need new notes or pages (my recomm
   Valter Hugo Mãe), music beyond fado [one line each in cu-media or cu-icons].
 - **Bureaucracy and *cunha*** (*tirar senha*, Loja do Cidadão) [later, described with care, if at all].
 - **Cold, poorly heated houses in winter** [yes: one line in cu-today].
-- **Word cards** above, once the dictionary pack (`server/tools/portuguesepacks`, `gloss-overrides.tsv`) or the
-  course format can name an entry [yes, then list them].
+- **Word cards in the dictionary pack**: the course now names its entries (above), but the pack still ranks
+  *batizado*, *litoral* and *fino* as adjectives first and shows *viola* as the bowed instrument; the fix belongs in
+  `server/tools/portuguesepacks` (`gloss-overrides.tsv`).

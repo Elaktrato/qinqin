@@ -134,17 +134,17 @@
           "de": "Welchem Schild folgst du, um den Flughafen zu verlassen?"
          },
          "answer": {
-          "en": "Saída",
-          "de": "Saída"
+          "de": "Saída",
+          "en": "Saída"
          },
          "wrong": [
           {
-           "en": "Partidas",
-           "de": "Partidas"
+           "de": "Partidas",
+           "en": "Partidas"
           },
           {
-           "en": "Embarque",
-           "de": "Embarque"
+           "de": "Embarque",
+           "en": "Embarque"
           }
          ]
         },
@@ -154,17 +154,17 @@
           "de": "Wie fragst du, ob es in der Nähe eine Toilette gibt?"
          },
          "answer": {
-          "en": "Há uma casa de banho aqui perto?",
-          "de": "Há uma casa de banho aqui perto?"
+          "de": "Há uma casa de banho aqui perto?",
+          "en": "Há uma casa de banho aqui perto?"
          },
          "wrong": [
           {
-           "en": "Onde há a casa de banho?",
-           "de": "Onde há a casa de banho?"
+           "de": "Onde há a casa de banho?",
+           "en": "Onde há a casa de banho?"
           },
           {
-           "en": "Tem uma casa aqui perto?",
-           "de": "Tem uma casa aqui perto?"
+           "de": "Tem uma casa aqui perto?",
+           "en": "Tem uma casa aqui perto?"
           }
          ]
         },
@@ -174,17 +174,17 @@
           "de": "Der Beamte sagt: O passaporte, por favor. Du reichst ihn und sagst…"
          },
          "answer": {
-          "en": "Aqui tem.",
-          "de": "Aqui tem."
+          "de": "Aqui tem.",
+          "en": "Aqui tem."
          },
          "wrong": [
           {
-           "en": "De nada.",
-           "de": "De nada."
+           "de": "De nada.",
+           "en": "De nada."
           },
           {
-           "en": "Até logo.",
-           "de": "Até logo."
+           "de": "Até logo.",
+           "en": "Até logo."
           }
          ]
         }
@@ -203,6 +203,14 @@
           "de": "Am Check-in-Schalter gibst du die mala ab und bekommst den cartão de embarque (Bordkarte); der Bildschirm zeigt deine porta (Gate). Eine kleine Tasche oder die mochila (Rucksack) nimmst du mit in die Kabine.\n\nBei der Sicherheitskontrolle (controlo de segurança) legst du Flüssigkeiten und Laptop in die Schale. Das Personal spricht knapp und höflich in der dritten Person: Tire o cinto, por favor (Nehmen Sie bitte den Gürtel ab)."
          },
          "examples": [
+          {
+           "text": "Onde é o controlo de segurança?",
+           "reading": "",
+           "translation": {
+            "en": "Where is the security check?",
+            "de": "Wo ist die Sicherheitskontrolle?"
+           }
+          },
           {
            "text": "Queria despachar esta mala.",
            "reading": "",
@@ -394,12 +402,34 @@
       "saída",
       "alfândega",
       "cartão de embarque",
-      "porta",
+      {
+       "word": "porta",
+       "meaning": {
+        "en": "door; gate",
+        "de": "Tür; Gate"
+       }
+      },
       "mochila",
       "casa de banho",
-      "controlo",
-      "despachar",
-      "bem-vindo"
+      {
+       "word": "controlo",
+       "meaning": {
+        "en": "(security) check",
+        "de": "Kontrolle"
+       }
+      },
+      {
+       "word": "despachar",
+       "meaning": {
+        "en": "to check in (luggage)",
+        "de": "(Gepäck) aufgeben"
+       }
+      },
+      "bem-vindo",
+      {
+       "word": "metro",
+       "key": "metro|noun|2"
+      }
      ]
     },
     {
@@ -491,17 +521,17 @@
           "de": "Wie heißt der Zug in Portugal?"
          },
          "answer": {
-          "en": "o comboio",
-          "de": "o comboio"
+          "de": "o comboio",
+          "en": "o comboio"
          },
          "wrong": [
           {
-           "en": "o trem",
-           "de": "o trem"
+           "de": "o trem",
+           "en": "o trem"
           },
           {
-           "en": "o autocarro",
-           "de": "o autocarro"
+           "de": "o autocarro",
+           "en": "o autocarro"
           }
          ]
         },
@@ -752,7 +782,13 @@
       "autocarro",
       "táxi",
       "bilhete",
-      "ida",
+      {
+       "word": "ida",
+       "meaning": {
+        "en": "outward journey",
+        "de": "Hinfahrt"
+       }
+      },
       "regresso",
       "viagem",
       "estação",
@@ -760,12 +796,32 @@
       "bilheteira",
       "máquina",
       "multa",
-      "lugar",
+      {
+       "word": "lugar",
+       "meaning": {
+        "en": "seat",
+        "de": "Sitzplatz"
+       }
+      },
       "carruagem",
       "validar",
       "cartão",
       "paragem",
-      "passe"
+      "passe",
+      {
+       "word": "linha",
+       "meaning": {
+        "en": "platform, track",
+        "de": "Gleis"
+       }
+      },
+      {
+       "word": "carregar",
+       "meaning": {
+        "en": "to top up, charge",
+        "de": "aufladen"
+       }
+      }
      ]
     },
     {
@@ -905,17 +961,17 @@
           "de": "Wie fragst du, ob es weit ist?"
          },
          "answer": {
-          "en": "É longe?",
-          "de": "É longe?"
+          "de": "É longe?",
+          "en": "É longe?"
          },
          "wrong": [
           {
-           "en": "É perto?",
-           "de": "É perto?"
+           "de": "É perto?",
+           "en": "É perto?"
           },
           {
-           "en": "É já?",
-           "de": "É já?"
+           "de": "É já?",
+           "en": "É já?"
           }
          ]
         }
@@ -1113,10 +1169,22 @@
       "direita",
       "perto",
       "longe",
-      "caminho",
+      {
+       "word": "caminho",
+       "meaning": {
+        "en": "way, route",
+        "de": "Weg"
+       }
+      },
       "rua",
       "praça",
-      "esquina",
+      {
+       "word": "esquina",
+       "meaning": {
+        "en": "(street) corner",
+        "de": "Ecke"
+       }
+      },
       "semáforo",
       "rotunda",
       "quarteirão",
@@ -1127,7 +1195,11 @@
       "subir",
       "descer",
       "a pé",
-      "calçada"
+      "calçada",
+      {
+       "word": "elétrico",
+       "key": "elétrico|noun"
+      }
      ]
     },
     {
@@ -1219,17 +1291,17 @@
           "de": "Wie sagst du, dass du reserviert hast?"
          },
          "answer": {
-          "en": "Tenho uma reserva.",
-          "de": "Tenho uma reserva."
+          "de": "Tenho uma reserva.",
+          "en": "Tenho uma reserva."
          },
          "wrong": [
           {
-           "en": "Sou uma reserva.",
-           "de": "Sou uma reserva."
+           "de": "Sou uma reserva.",
+           "en": "Sou uma reserva."
           },
           {
-           "en": "Estou uma reserva.",
-           "de": "Estou uma reserva."
+           "de": "Estou uma reserva.",
+           "en": "Estou uma reserva."
           }
          ]
         },
@@ -1338,17 +1410,17 @@
           "de": "Wie bittest du um ein anderes Zimmer?"
          },
          "answer": {
-          "en": "É possível mudar de quarto?",
-          "de": "É possível mudar de quarto?"
+          "de": "É possível mudar de quarto?",
+          "en": "É possível mudar de quarto?"
          },
          "wrong": [
           {
-           "en": "Tem o quarto mudado?",
-           "de": "Tem o quarto mudado?"
+           "de": "Tem o quarto mudado?",
+           "en": "Tem o quarto mudado?"
           },
           {
-           "en": "Posso ter um quarto mudar?",
-           "de": "Posso ter um quarto mudar?"
+           "de": "Posso ter um quarto mudar?",
+           "en": "Posso ter um quarto mudar?"
           }
          ]
         }
@@ -1445,10 +1517,22 @@
      ],
      "words": [
       "hotel",
-      "reserva",
+      {
+       "word": "reserva",
+       "meaning": {
+        "en": "reservation, booking",
+        "de": "Reservierung"
+       }
+      },
       "noite",
       "chave",
-      "receção",
+      {
+       "word": "receção",
+       "meaning": {
+        "en": "reception (desk)",
+        "de": "Rezeption"
+       }
+      },
       "rés do chão",
       "pequeno-almoço",
       "apartamento",
@@ -1458,7 +1542,23 @@
       "toalha",
       "lençol",
       "barulho",
-      "avariado"
+      "avariado",
+      {
+       "word": "quarto",
+       "key": "quarto|noun",
+       "meaning": {
+        "en": "room",
+        "de": "Zimmer"
+       }
+      },
+      {
+       "word": "andar",
+       "key": "andar|noun"
+      },
+      {
+       "word": "elevador",
+       "key": "elevador|noun|2"
+      }
      ]
     }
    ]
@@ -1502,6 +1602,14 @@
           "de": "Die pastelaria (Café mit Konditorei) ist das Herz des Alltags. Um café ist ein kurzer Espresso; in Lissabon sagt man auch uma bica, in Porto um cimbalino. Um galão ist Milchkaffee im hohen Glas, uma meia de leite dasselbe in der Tasse. Dazu ein pastel de nata (Puddingtörtchen) oder eine tosta (Toast)."
          },
          "examples": [
+          {
+           "text": "Vamos à pastelaria da esquina?",
+           "reading": "",
+           "translation": {
+            "en": "Shall we go to the café on the corner?",
+            "de": "Gehen wir ins Café an der Ecke?"
+           }
+          },
           {
            "text": "Queria uma bica e um pastel de nata, se faz favor.",
            "reading": "",
@@ -1552,17 +1660,17 @@
           "de": "Du willst Milchkaffee im hohen Glas. Du bestellst…"
          },
          "answer": {
-          "en": "um galão",
-          "de": "um galão"
+          "de": "um galão",
+          "en": "um galão"
          },
          "wrong": [
           {
-           "en": "uma bica",
-           "de": "uma bica"
+           "de": "uma bica",
+           "en": "uma bica"
           },
           {
-           "en": "um pastel",
-           "de": "um pastel"
+           "de": "um pastel",
+           "en": "um pastel"
           }
          ]
         },
@@ -1572,17 +1680,17 @@
           "de": "Wie bestellst du höflich?"
          },
          "answer": {
-          "en": "Queria uma bica, se faz favor.",
-          "de": "Queria uma bica, se faz favor."
+          "de": "Queria uma bica, se faz favor.",
+          "en": "Queria uma bica, se faz favor."
          },
          "wrong": [
           {
-           "en": "Dá-me já uma bica.",
-           "de": "Dá-me já uma bica."
+           "de": "Dá-me já uma bica.",
+           "en": "Dá-me já uma bica."
           },
           {
-           "en": "Bica!",
-           "de": "Bica!"
+           "de": "Bica!",
+           "en": "Bica!"
           }
          ]
         }
@@ -1687,17 +1795,17 @@
           "de": "Wie rufst du den Kellner?"
          },
          "answer": {
-          "en": "Faz favor!",
-          "de": "Faz favor!"
+          "de": "Faz favor!",
+          "en": "Faz favor!"
          },
          "wrong": [
           {
-           "en": "Obrigado!",
-           "de": "Obrigado!"
+           "de": "Obrigado!",
+           "en": "Obrigado!"
           },
           {
-           "en": "Com licença!",
-           "de": "Com licença!"
+           "de": "Com licença!",
+           "en": "Com licença!"
           }
          ]
         },
@@ -1813,14 +1921,18 @@
       }
      ],
      "words": [
-      "pastelaria",
+      {
+       "word": "pastelaria",
+       "meaning": {
+        "en": "pastry shop, café",
+        "de": "Konditorei, Café"
+       }
+      },
       "esplanada",
       "bica",
       "galão",
       "meia de leite",
       "pastel de nata",
-      "tosta",
-      "mesa",
       "balcão",
       "ementa",
       "prato",
@@ -1832,7 +1944,19 @@
       "alergia",
       "vegetariano",
       "conta",
-      "gorjeta"
+      "gorjeta",
+      {
+       "word": "empregado",
+       "key": "empregado|noun",
+       "meaning": {
+        "en": "waiter",
+        "de": "Kellner"
+       }
+      },
+      {
+       "word": "imperial",
+       "key": "imperial|noun"
+      }
      ]
     },
     {
@@ -1866,6 +1990,14 @@
           "de": "Zeig und frag mit este, esta (dieser hier, bei mir), esse, essa (der da, bei dir) und aquele, aquela (der dort drüben): Quanto custa esta camisola? (Was kostet dieser Pullover?). Für etwas ohne Namen: Quanto custa isto?\n\nZum Anprobieren fragst du Posso experimentar? und suchst den provador (Umkleide). Die Kleidergröße ist der tamanho; bei Schuhen sagt man número. Caro heißt teuer, barato billig: É um pouco caro para mim. Ein Schnäppchen? Está barato! Im Januar und Juli steht in den Schaufenstern Saldos (Schlussverkauf), und auf vielen Preisschildern liest du desconto (Rabatt)."
          },
          "examples": [
+          {
+           "text": "É um pouco caro para mim.",
+           "reading": "",
+           "translation": {
+            "en": "It's a bit expensive for me.",
+            "de": "Das ist mir ein bisschen zu teuer."
+           }
+          },
           {
            "text": "Quanto custa esta camisola?",
            "reading": "",
@@ -1924,17 +2056,17 @@
           "de": "Du hältst den Pullover in der Hand. Du fragst: Quanto custa ___ camisola?"
          },
          "answer": {
-          "en": "esta",
-          "de": "esta"
+          "de": "esta",
+          "en": "esta"
          },
          "wrong": [
           {
-           "en": "aquela",
-           "de": "aquela"
+           "de": "aquela",
+           "en": "aquela"
           },
           {
-           "en": "aquele",
-           "de": "aquele"
+           "de": "aquele",
+           "en": "aquele"
           }
          ]
         },
@@ -1944,17 +2076,17 @@
           "de": "Wo probierst du Kleidung an?"
          },
          "answer": {
-          "en": "no provador",
-          "de": "no provador"
+          "de": "no provador",
+          "en": "no provador"
          },
          "wrong": [
           {
-           "en": "na caixa",
-           "de": "na caixa"
+           "de": "na caixa",
+           "en": "na caixa"
           },
           {
-           "en": "no mercado",
-           "de": "no mercado"
+           "de": "no mercado",
+           "en": "no mercado"
           }
          ]
         }
@@ -1973,6 +2105,14 @@
           "de": "Bezahlt wird an der caixa (Kasse). Frag Posso pagar com cartão? (Kann ich mit Karte zahlen?). Karten werden fast überall genommen, aber ein kleines Café oder ein Marktstand will vielleicht lieber dinheiro (Bargeld). Das Wechselgeld ist o troco, der Kassenbon o talão, eine Rechnung a fatura. Fragt man Contribuinte? (Ihre Steuernummer?), sag einfach Não, obrigado. Brauchst du einen saco (Tüte)? Plastiktüten kosten ein paar Cent."
          },
          "examples": [
+          {
+           "text": "Pode pagar ali na caixa.",
+           "reading": "",
+           "translation": {
+            "en": "You can pay over there at the till.",
+            "de": "Sie können dort drüben an der Kasse zahlen."
+           }
+          },
           {
            "text": "Posso pagar com cartão de crédito?",
            "reading": "",
@@ -2043,17 +2183,17 @@
           "de": "Die Kassiererin fragt Contribuinte? Als Tourist sagst du…"
          },
          "answer": {
-          "en": "Não, obrigado.",
-          "de": "Não, obrigado."
+          "de": "Não, obrigado.",
+          "en": "Não, obrigado."
          },
          "wrong": [
           {
-           "en": "Sim, sou turista.",
-           "de": "Sim, sou turista."
+           "de": "Sim, sou turista.",
+           "en": "Sim, sou turista."
           },
           {
-           "en": "Com cartão.",
-           "de": "Com cartão."
+           "de": "Com cartão.",
+           "en": "Com cartão."
           }
          ]
         }
@@ -2148,7 +2288,13 @@
       "camisola",
       "calças",
       "casaco",
-      "caro",
+      {
+       "word": "caro",
+       "meaning": {
+        "en": "expensive",
+        "de": "teuer"
+       }
+      },
       "barato",
       "desconto",
       "mercado",
@@ -2157,7 +2303,44 @@
       "troco",
       "fatura",
       "saco",
-      "multibanco"
+      "multibanco",
+      {
+       "word": "tamanho",
+       "key": "tamanho|noun"
+      },
+      {
+       "word": "provador",
+       "key": "provador|noun"
+      },
+      {
+       "word": "experimentar",
+       "meaning": {
+        "en": "to try on",
+        "de": "anprobieren"
+       }
+      },
+      {
+       "word": "caixa",
+       "key": "caixa|noun|3",
+       "meaning": {
+        "en": "till, checkout",
+        "de": "Kasse"
+       }
+      },
+      {
+       "word": "talão",
+       "meaning": {
+        "en": "receipt",
+        "de": "Kassenbon"
+       }
+      },
+      {
+       "word": "levantar",
+       "meaning": {
+        "en": "to withdraw (money)",
+        "de": "(Geld) abheben"
+       }
+      }
      ]
     },
     {
@@ -2482,10 +2665,22 @@
       "igreja",
       "monumento",
       "castelo",
-      "miradouro",
+      {
+       "word": "miradouro",
+       "meaning": {
+        "en": "viewpoint",
+        "de": "Aussichtspunkt"
+       }
+      },
       "azulejo",
       "bairro",
-      "fotografia",
+      {
+       "word": "fotografia",
+       "meaning": {
+        "en": "photo",
+        "de": "Foto"
+       }
+      },
       "segunda-feira",
       "proibido"
      ]
@@ -2579,17 +2774,17 @@
           "de": "Eine Frau bedankt sich. Sie sagt…"
          },
          "answer": {
-          "en": "Obrigada.",
-          "de": "Obrigada."
+          "de": "Obrigada.",
+          "en": "Obrigada."
          },
          "wrong": [
           {
-           "en": "Obrigado.",
-           "de": "Obrigado."
+           "de": "Obrigado.",
+           "en": "Obrigado."
           },
           {
-           "en": "De nada.",
-           "de": "De nada."
+           "de": "De nada.",
+           "en": "De nada."
           }
          ]
         },
@@ -2599,17 +2794,17 @@
           "de": "Wie sagst du Mir gefällt die Stadt?"
          },
          "answer": {
-          "en": "Gosto da cidade.",
-          "de": "Gosto da cidade."
+          "de": "Gosto da cidade.",
+          "en": "Gosto da cidade."
          },
          "wrong": [
           {
-           "en": "Gosto a cidade.",
-           "de": "Gosto a cidade."
+           "de": "Gosto a cidade.",
+           "en": "Gosto a cidade."
           },
           {
-           "en": "Gosto de a cidade.",
-           "de": "Gosto de a cidade."
+           "de": "Gosto de a cidade.",
+           "en": "Gosto de a cidade."
           }
          ]
         },
@@ -2648,6 +2843,14 @@
           "de": "Das tempo (Wetter) ist das sicherste Thema. Está calor (Es ist heiß), Está frio (Es ist kalt), Está sol (Die Sonne scheint), Está a chover (Es regnet: a chuva ist der Regen). Que dia bonito! (Was für ein schöner Tag!). Im Norden scherzt man gern, dass es dort mehr regnet; an der Algarve ist die praia (Strand) einen Großteil des Jahres warm, das Atlantikwasser aber bleibt kühl."
          },
          "examples": [
+          {
+           "text": "Hoje está bom tempo.",
+           "reading": "",
+           "translation": {
+            "en": "The weather is nice today.",
+            "de": "Heute ist schönes Wetter."
+           }
+          },
           {
            "text": "Hoje está muito calor, não está?",
            "reading": "",
@@ -2829,7 +3032,13 @@
       "conhecer",
       "obrigado",
       "aprender",
-      "brisa",
+      {
+       "word": "tempo",
+       "meaning": {
+        "en": "weather",
+        "de": "Wetter"
+       }
+      },
       "calor",
       "frio",
       "sol",
@@ -3037,17 +3246,17 @@
           "de": "Der Arzt fragt Onde é que dói? Du antwortest…"
          },
          "answer": {
-          "en": "Dói-me a garganta.",
-          "de": "Dói-me a garganta."
+          "de": "Dói-me a garganta.",
+          "en": "Dói-me a garganta."
          },
          "wrong": [
           {
-           "en": "Tenho seguro.",
-           "de": "Tenho seguro."
+           "de": "Tenho seguro.",
+           "en": "Tenho seguro."
           },
           {
-           "en": "Desde ontem.",
-           "de": "Desde ontem."
+           "de": "Desde ontem.",
+           "en": "Desde ontem."
           }
          ]
         },
@@ -3057,17 +3266,17 @@
           "de": "Welche Nummer berät telefonisch medizinisch?"
          },
          "answer": {
-          "en": "808 24 24 24",
-          "de": "808 24 24 24"
+          "de": "808 24 24 24",
+          "en": "808 24 24 24"
          },
          "wrong": [
           {
-           "en": "800 112 112",
-           "de": "800 112 112"
+           "de": "800 112 112",
+           "en": "800 112 112"
           },
           {
-           "en": "351 351",
-           "de": "351 351"
+           "de": "351 351",
+           "en": "351 351"
           }
          ]
         }
@@ -3170,12 +3379,33 @@
       "cabeça",
       "garganta",
       "barriga",
-      "constipado",
+      {
+       "word": "constipado",
+       "meaning": {
+        "en": "having a cold",
+        "de": "erkältet"
+       }
+      },
       "doente",
       "médico",
       "medicamento",
       "hospital",
-      "urgência"
+      "urgência",
+      {
+       "word": "comprimido",
+       "key": "comprimido|noun"
+      },
+      {
+       "word": "seguro",
+       "key": "seguro|noun"
+      },
+      {
+       "word": "receita",
+       "meaning": {
+        "en": "prescription",
+        "de": "Rezept"
+       }
+      }
      ]
     },
     {
@@ -3259,17 +3489,17 @@
           "de": "Welche Nummer rufst du in Portugal im Notfall an?"
          },
          "answer": {
-          "en": "112",
-          "de": "112"
+          "de": "112",
+          "en": "112"
          },
          "wrong": [
           {
-           "en": "110",
-           "de": "110"
+           "de": "110",
+           "en": "110"
           },
           {
-           "en": "911",
-           "de": "911"
+           "de": "911",
+           "en": "911"
           }
          ]
         },
@@ -3279,17 +3509,17 @@
           "de": "In einer portugiesischen Stadt heißt die Polizeiwache…"
          },
          "answer": {
-          "en": "esquadra",
-          "de": "esquadra"
+          "de": "esquadra",
+          "en": "esquadra"
          },
          "wrong": [
           {
-           "en": "estação",
-           "de": "estação"
+           "de": "estação",
+           "en": "estação"
           },
           {
-           "en": "receção",
-           "de": "receção"
+           "de": "receção",
+           "en": "receção"
           }
          ]
         }
@@ -3366,17 +3596,17 @@
           "de": "Wie sagst du Ich habe meinen Pass verloren?"
          },
          "answer": {
-          "en": "Perdi o passaporte.",
-          "de": "Perdi o passaporte."
+          "de": "Perdi o passaporte.",
+          "en": "Perdi o passaporte."
          },
          "wrong": [
           {
-           "en": "Perco o passaporte.",
-           "de": "Perco o passaporte."
+           "de": "Perco o passaporte.",
+           "en": "Perco o passaporte."
           },
           {
-           "en": "Perdia o passaporte.",
-           "de": "Perdia o passaporte."
+           "de": "Perdia o passaporte.",
+           "en": "Perdia o passaporte."
           }
          ]
         },
@@ -3484,7 +3714,13 @@
      ],
      "words": [
       "emergência",
-      "socorro",
+      {
+       "word": "socorro",
+       "meaning": {
+        "en": "help!",
+        "de": "Hilfe!"
+       }
+      },
       "ajudar",
       "ambulância",
       "bombeiro",
@@ -3500,7 +3736,14 @@
       "documento",
       "queixa",
       "embaixada",
-      "consulado"
+      "consulado",
+      {
+       "word": "esquadra",
+       "meaning": {
+        "en": "police station",
+        "de": "Polizeiwache"
+       }
+      }
      ]
     },
     {
@@ -3666,6 +3909,14 @@
          },
          "examples": [
           {
+           "text": "Pedi um táxi pela aplicação.",
+           "reading": "",
+           "translation": {
+            "en": "I ordered a taxi through the app.",
+            "de": "Ich habe ein Taxi über die App bestellt."
+           }
+          },
+          {
            "text": "Desculpe, pode falar mais devagar?",
            "reading": "",
            "translation": {
@@ -3691,17 +3942,17 @@
           "de": "In Portugal klingelt das Telefon. Man meldet sich oft mit…"
          },
          "answer": {
-          "en": "Estou?",
-          "de": "Estou?"
+          "de": "Estou?",
+          "en": "Estou?"
          },
          "wrong": [
           {
-           "en": "Pronto?",
-           "de": "Pronto?"
+           "de": "Pronto?",
+           "en": "Pronto?"
           },
           {
-           "en": "Alô, tudo bem?",
-           "de": "Alô, tudo bem?"
+           "de": "Alô, tudo bem?",
+           "en": "Alô, tudo bem?"
           }
          ]
         },
@@ -3711,17 +3962,17 @@
           "de": "Die Landesvorwahl von Portugal ist…"
          },
          "answer": {
-          "en": "+351",
-          "de": "+351"
+          "de": "+351",
+          "en": "+351"
          },
          "wrong": [
           {
-           "en": "+49",
-           "de": "+49"
+           "de": "+49",
+           "en": "+49"
           },
           {
-           "en": "+34",
-           "de": "+34"
+           "de": "+34",
+           "en": "+34"
           }
          ]
         }
@@ -3816,15 +4067,51 @@
       "dados móveis",
       "palavra-passe",
       "cartão SIM",
-      "tarifário",
-      "aplicação",
+      {
+       "word": "tarifário",
+       "meaning": {
+        "en": "(phone) plan",
+        "de": "Tarif"
+       }
+      },
+      {
+       "word": "aplicação",
+       "meaning": {
+        "en": "app",
+        "de": "App"
+       }
+      },
       "bateria",
       "adaptador",
-      "ligar",
+      {
+       "word": "ligar",
+       "meaning": {
+        "en": "to call; to connect",
+        "de": "anrufen; verbinden"
+       }
+      },
       "desligar",
       "chamada",
       "mensagem",
-      "número"
+      "número",
+      {
+       "word": "carregador",
+       "key": "carregador|noun|2"
+      },
+      {
+       "word": "tomada",
+       "meaning": {
+        "en": "(power) socket",
+        "de": "Steckdose"
+       }
+      },
+      {
+       "word": "rede",
+       "meaning": {
+        "en": "network, signal",
+        "de": "Netz, Empfang"
+       }
+      }
      ]
     },
     {
@@ -3936,17 +4223,17 @@
           "de": "Was muss jedes Geschäft und Restaurant in Portugal haben?"
          },
          "answer": {
-          "en": "o livro de reclamações",
-          "de": "o livro de reclamações"
+          "de": "o livro de reclamações",
+          "en": "o livro de reclamações"
          },
          "wrong": [
           {
-           "en": "o livro de receitas",
-           "de": "o livro de receitas"
+           "de": "o livro de receitas",
+           "en": "o livro de receitas"
           },
           {
-           "en": "o livro de reservas",
-           "de": "o livro de reservas"
+           "de": "o livro de reservas",
+           "en": "o livro de reservas"
           }
          ]
         }
@@ -4035,17 +4322,17 @@
           "de": "Dein Zug fällt aus. Wie bittest du ums Umbuchen?"
          },
          "answer": {
-          "en": "Posso alterar o bilhete?",
-          "de": "Posso alterar o bilhete?"
+          "de": "Posso alterar o bilhete?",
+          "en": "Posso alterar o bilhete?"
          },
          "wrong": [
           {
-           "en": "Posso cancelar o comboio?",
-           "de": "Posso cancelar o comboio?"
+           "de": "Posso cancelar o comboio?",
+           "en": "Posso cancelar o comboio?"
           },
           {
-           "en": "Posso atrasar o bilhete?",
-           "de": "Posso atrasar o bilhete?"
+           "de": "Posso atrasar o bilhete?",
+           "en": "Posso atrasar o bilhete?"
           }
          ]
         }
@@ -4144,18 +4431,48 @@
      ],
      "words": [
       "problema",
-      "trocar",
+      {
+       "word": "trocar",
+       "meaning": {
+        "en": "to exchange",
+        "de": "umtauschen"
+       }
+      },
       "reembolso",
       "reclamação",
       "livro de reclamações",
       "culpa",
       "sujo",
-      "atraso",
+      {
+       "word": "atraso",
+       "meaning": {
+        "en": "delay",
+        "de": "Verspätung"
+       }
+      },
       "atrasado",
       "greve",
       "cancelar",
       "alterar",
-      "infelizmente"
+      "infelizmente",
+      {
+       "word": "responsável",
+       "key": "responsável|noun"
+      },
+      {
+       "word": "engano",
+       "meaning": {
+        "en": "mistake",
+        "de": "Irrtum, Fehler"
+       }
+      },
+      {
+       "word": "desculpa",
+       "meaning": {
+        "en": "apology",
+        "de": "Entschuldigung"
+       }
+      }
      ]
     }
    ]

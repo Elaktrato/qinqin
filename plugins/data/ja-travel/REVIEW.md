@@ -64,6 +64,17 @@ manifest's attribution and notice say so. The owner reviews and corrects it late
   and tr-directions explains it in the note). 十時ののぞみ in the tickets text (it needs a note on train names for no
   gain at this level).
 
+## Word cards after contract 295
+
+A listed word can now carry the meaning its lesson shows. No word had been held back from the lists for a wrong
+first gloss, so none was put back; no `key` was needed (the other JMdict entries with these spellings are rare
+readings: ねち for 熱, しし for 肉). Thirteen listed words whose card led with another sense now give a `meaning`:
+申告 "declaration (customs)", 改札 "ticket gate", チャージ "topping up (IC card)", 信号 "traffic light", フロント "front
+desk; reception", 禁煙 "non-smoking", 会計 "bill; check", 肉 "meat", 高い "expensive", 税込 "tax included" (the card
+also said "before tax"), 大丈夫 "all right; fine", 熱 "fever", 迎え "picking someone up". 高い was not used in its unit;
+the price page now has ちょっと高いですね。もう少し安いのはありますか。 The real fill logs `[course] <meaning>` for all
+thirteen; 222 listed, 222 placed.
+
 ## Left for the owner
 
 The teachers' lists of what a traveller needs and the course leaves out. Each would be a new page or note, so none

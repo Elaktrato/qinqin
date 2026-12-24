@@ -393,7 +393,12 @@
      "words": [
       "vardas",
       "pavardė",
-      "ponas",
+      {
+       "word": "ponas",
+       "meaning": {
+        "en": "Mr; sir"
+       }
+      },
       "apkabinti",
       "bučiuoti",
       "pravardė",
@@ -403,7 +408,13 @@
       "susipažinti",
       "prisistatyti",
       "ranka",
-      "laba diena"
+      "laba diena",
+      {
+       "word": "sveiki",
+       "meaning": {
+        "en": "hello (polite, or to a group)"
+       }
+      }
      ]
     },
     {
@@ -1050,7 +1061,12 @@
       "šokoladas",
       "vynas",
       "tortas",
-      "pyragas",
+      {
+       "word": "pyragas",
+       "meaning": {
+        "en": "cake (home-made)"
+       }
+      },
       "vaišės",
       "vaišinti",
       "kviesti",
@@ -1391,7 +1407,13 @@
       "skanaus",
       "stalas",
       "šakutė",
-      "šaukštas"
+      "šaukštas",
+      {
+       "word": "cepelinas",
+       "meaning": {
+        "en": "potato dumpling"
+       }
+      }
      ]
     }
    ]
@@ -1736,7 +1758,12 @@
       "jaunikis",
       "nuotaka",
       "gimtadienis",
-      "jubiliejus",
+      {
+       "word": "jubiliejus",
+       "meaning": {
+        "en": "round birthday, jubilee"
+       }
+      },
       "kaimas",
       "karta",
       "vyresnis",
@@ -2144,6 +2171,13 @@
            "translation": {
             "en": "If a black cat crosses your path, there'll be bad luck."
            }
+          },
+          {
+           "text": "Kad tik laimė lydėtų!",
+           "reading": "",
+           "translation": {
+            "en": "May luck be with you!"
+           }
           }
          ]
         }
@@ -2385,7 +2419,12 @@
      ],
      "words": [
       "prietaras",
-      "laimė",
+      {
+       "word": "laimė",
+       "meaning": {
+        "en": "luck; happiness"
+       }
+      },
       "nelaimė",
       "katė",
       "druska",
@@ -2926,6 +2965,13 @@
            "translation": {
             "en": "The tree is decorated, and the presents are already under it."
            }
+          },
+          {
+           "text": "Katedros aikštėje stovi didelė Kalėdų eglė.",
+           "reading": "",
+           "translation": {
+            "en": "A big Christmas tree stands in Cathedral Square."
+           }
           }
          ]
         }
@@ -3061,18 +3107,40 @@
       "kaukė",
       "kiaušinis",
       "dažyti",
-      "vainikas",
+      {
+       "word": "vainikas",
+       "meaning": {
+        "en": "wreath (of flowers)"
+       }
+      },
       "vėliava",
       "žvakė",
       "kapinės",
       "kapas",
       "silkė",
-      "eglė",
+      {
+       "word": "eglė",
+       "meaning": {
+        "en": "spruce; Christmas tree"
+       }
+      },
       "mugė",
       "papuošti",
       "linkėti",
       "sveikinimas",
-      "dainuoti"
+      "dainuoti",
+      {
+       "word": "laužas",
+       "meaning": {
+        "en": "bonfire"
+       }
+      },
+      {
+       "word": "himnas",
+       "meaning": {
+        "en": "national anthem"
+       }
+      }
      ]
     },
     {
@@ -3742,7 +3810,13 @@
       "patarlė",
       "posakis",
       "išradimas",
-      "žinomas"
+      "žinomas",
+      {
+       "word": "legenda",
+       "meaning": {
+        "en": "legend"
+       }
+      }
      ]
     },
     {
