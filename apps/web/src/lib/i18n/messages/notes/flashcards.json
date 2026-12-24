@@ -203,7 +203,7 @@
 	"flashcards.listen.done": "Status at the end of a session. {count}: words played to their end.",
 	"flashcards.listen.empty": "Shown when the learner has no reviewed card (never-reviewed cards are not played).",
 	"flashcards.listen.finish": "Button: leave the session, back to the deck list.",
-	"flashcards.listen.intro": "Intro above the choices: what a session does; it does not grade cards.",
+	"flashcards.listen.intro": "Intro above the choices: the reviewed words are played, due ones first (then the ones due next); nothing is graded.",
 	"flashcards.listen.length": "Select label: how many words a session plays.",
 	"flashcards.listen.loadFailed": "Error when the cards could not be read.",
 	"flashcards.listen.loading": "Status while the cards are read.",

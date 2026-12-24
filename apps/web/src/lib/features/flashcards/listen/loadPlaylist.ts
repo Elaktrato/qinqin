@@ -96,16 +96,19 @@ export async function prepareListenWord(
 /**
  * sayWith: one step said through the session's player: the word's recordings first, then the voices in their order
  * (the AI voice while online and on, the server's natural voice when it speaks the language, the device voice when
- * the workspace allows it).
+ * the workspace allows it for its studied language, always for a meaning or translation in another language).
  */
 export function sayWith(session: Session, online: boolean, request: SayRequest): Promise<void> {
-	const settings = readAudioSettings(session.workspaces.current?.settings);
+	const workspace = session.workspaces.current;
+	const settings = readAudioSettings(workspace?.settings);
+	// "Use the device voice" is about the studied words: a meaning or translation in another language may use it.
+	const deviceVoice = settings.deviceVoice || request.lang !== workspace?.language;
 	return activate(
 		session.player,
 		{
 			clips: online ? (request.clips ?? []) : [],
 			speakText: request.text,
-			deviceVoice: settings.deviceVoice,
+			deviceVoice,
 			ai: session.aiVoice.on && online,
 			natural: session.naturalVoice.usable(request.lang),
 			...(request.reading ? { reading: request.reading } : {})

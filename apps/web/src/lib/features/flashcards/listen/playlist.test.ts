@@ -28,15 +28,15 @@ describe('pickListenItems', () => {
 		expect(pickListenItems(cards, NOW).map((i) => i.entryId)).toEqual([5]);
 	});
 
-	it('makes the cards of one entry and reading one word, at its soonest due', () => {
+	it("makes an entry's cards one word, at its soonest due, with the reading its vocab card is pinned to", () => {
 		const cards: ListenCard[] = [
-			{ entryId: 7, written: '行', reading: 'xíng', due: '2026-12-26T00:00:00Z' },
-			{ entryId: 7, written: '行', reading: ' xíng ', due: '2026-12-23T00:00:00Z' },
-			{ entryId: 7, written: '行', reading: 'háng', due: '2026-12-22T00:00:00Z' }
+			{ entryId: 7, written: '行', reading: ' háng ', due: '2026-12-26T00:00:00Z' },
+			{ entryId: 7, written: '行', due: '2026-12-22T00:00:00Z' },
+			{ entryId: 8, written: '人', due: '2026-12-23T00:00:00Z' }
 		];
 		expect(pickListenItems(cards, NOW)).toEqual([
 			{ entryId: 7, written: '行', reading: 'háng', due: true },
-			{ entryId: 7, written: '行', reading: 'xíng', due: true }
+			{ entryId: 8, written: '人', due: true }
 		]);
 	});
 

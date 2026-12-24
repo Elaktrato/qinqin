@@ -102,11 +102,15 @@
 				sleep: (ms, signal) =>
 					new Promise<void>((resolve) => {
 						if (signal.aborted) return resolve();
-						const timer = setTimeout(resolve, ms);
-						signal.addEventListener('abort', () => {
+						const onAbort = () => {
 							clearTimeout(timer);
 							resolve();
-						});
+						};
+						const timer = setTimeout(() => {
+							signal.removeEventListener('abort', onAbort);
+							resolve();
+						}, ms);
+						signal.addEventListener('abort', onAbort, { once: true });
 					})
 			},
 			() => prefs

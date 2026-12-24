@@ -229,6 +229,16 @@ describe('ListenRunner', () => {
 		expect(r.heard).toBe(1);
 	});
 
+	it('ignores play while already playing (a headset button)', async () => {
+		const f = fakeDeps({ 1: word(1) }, false);
+		const r = new ListenRunner([item(1)], f.deps, options());
+		r.play();
+		await settle();
+		r.play();
+		await settle();
+		expect(f.log).toEqual(['say zh:w1']);
+	});
+
 	it('stop silences the voice', async () => {
 		const f = fakeDeps({ 1: word(1) }, false);
 		const r = new ListenRunner([item(1)], f.deps, options());

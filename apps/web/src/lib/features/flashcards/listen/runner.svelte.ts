@@ -84,7 +84,8 @@ export class ListenRunner {
 
 	/** play starts the session, or the current word again after a pause. */
 	play(): void {
-		if (this.items.length === 0) return;
+		// A headset's play while playing must not start the word again.
+		if (this.items.length === 0 || this.status === 'playing' || this.status === 'loading') return;
 		if (this.status === 'done') {
 			this.index = 0;
 			this.heard = 0;
