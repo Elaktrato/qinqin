@@ -1,10 +1,13 @@
 package main
 
 import (
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
+
+	"qinqin/internal/lemmaforms"
 )
 
 // The derived verb forms of the fixture: negated forms of verbs with a table, the conjugation of a prefixed verb
@@ -203,5 +206,46 @@ func TestNoDoubleNegation(t *testing.T) {
 		if got[w] {
 			t.Errorf("%s", w)
 		}
+	}
+}
+
+// Each homographChoice form is in a table of the verb its word is built on; one that is in none is reported
+// (baseCells would quietly fall back to the forms the tables share).
+func TestHomographMisses(t *testing.T) {
+	tables := map[string][][]vcell{
+		"minti":  {{vc("mina", "pres,3per,sing")}, {vc("mena", "pres,3per,sing")}},
+		"ginti":  {{vc("gina", "pres,3per,sing")}, {vc("gena", "pres,3per,sing")}},
+		"lipti":  {{vc("lipa", "pres,3per,sing")}, {vc("limpa", "pres,3per,sing")}},
+		"gesti":  {{vc("genda", "pres,3per,sing")}, {vc("gęsta", "pres,3per,sing")}},
+		"sekti":  {{vc("seka", "pres,3per,sing")}, {vc("senka", "pres,3per,sing")}},
+		"sektis": {{vc("sekasi", "pres,3per,sing")}},
+	}
+	if got := homographMisses(tables); len(got) != 0 {
+		t.Errorf("misses %q", got)
+	}
+	tables["minti"] = tables["minti"][:1] // mena is gone
+	got := homographMisses(tables)
+	if want := []string{"atminti: mena", "atsiminti: mena", "nusiminti: mena", "prisiminti: mena"}; !slices.Equal(got, want) {
+		t.Errorf("misses %q, want %q", got, want)
+	}
+}
+
+// In the pinned lt-forms, each homographChoice form is a row of the verb its word is built on.
+func TestHomographChoicePinnedForms(t *testing.T) {
+	dir := "../../../plugins/data/" + idForms
+	if _, err := os.Stat(filepath.Join(dir, lemmaforms.FileGz)); err != nil {
+		t.Skip("no pinned pack (make data)")
+	}
+	rows := formRows(t, dir)
+	tables := map[string][][]vcell{}
+	for _, f := range homographChoice {
+		for _, r := range rows[f] {
+			if lemma, pos, _ := strings.Cut(r, " "); strings.HasPrefix(pos, "verb") {
+				tables[lemma] = append(tables[lemma], []vcell{{form: f}})
+			}
+		}
+	}
+	if got := homographMisses(tables); len(got) != 0 {
+		t.Errorf("homograph choices in no table of their verb: %q", got)
 	}
 }

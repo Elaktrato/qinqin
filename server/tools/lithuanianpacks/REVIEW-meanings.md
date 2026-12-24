@@ -64,7 +64,9 @@ by a person**:
   climb" (nulipa, not nulimpa); sugesti: gesti "to break down" (sugenda, not sugęsta); sektis, pasisekti, susekti: sekti
   "to follow" (sekasi, pasiseka, suseka, not senka). Every other such verb (*check*: in the build of 2026-12-24 only
   pridengti, from the two tables of dengti) gets only the forms all the tables share, mostly the future, the
-  conditional and the imperative: a form left out is better than another meaning's.
+  conditional and the imperative: a form left out is better than another meaning's. A listed verb whose form is in no table of
+  its verb would get the shared forms too: REPORT.md names it (`homographMisses`), and a test checks the list against
+  the pinned lt-forms.
 - **A prefixed būti** (pabūti, išbūti, užbūti, užsibūti) was the prefix and esu, yra, esąs, esantis (paesu, payra,
   paesantis, and negated nepayra). Its present is built on būn- (pabūnu, pabūna, pabūnantis); English Wiktionary's table
   of būti has no būn- forms, so a prefixed būti now has no present tense and no present participles or gerund (its past,

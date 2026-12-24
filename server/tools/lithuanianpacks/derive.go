@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 )
@@ -36,6 +37,7 @@ type vcell struct {
 // deriveStats counts the derived rows.
 type deriveStats struct {
 	prefixed, prefixedAI, reflexive, reflexiveAI, forms, negated, aiNegated, asEntry, asRow, doubleNeg int
+	choiceMisses                                                                                       []string // homographMisses
 }
 
 // verbSource is a verb whose forms are derived: its lemma, its cells, whether it is reflexive (its forms end in the
@@ -215,6 +217,37 @@ func baseCells(word string, tabs [][]vcell) []vcell {
 	return out
 }
 
+// homographMisses are homographChoice's verbs whose form is in no table of the verb they are built on (prisiminti:
+// mena, of minti), in order: baseCells then falls back to the forms the tables share, so the report lists them, for
+// the list to be updated.
+func homographMisses(tables map[string][][]vcell) []string {
+	var out []string
+	for _, word := range slices.Sorted(maps.Keys(homographChoice)) {
+		f := homographChoice[word]
+		var bases []string
+		if stem, ok := strings.CutSuffix(word, "tis"); ok {
+			bases = append(bases, stem+"ti")
+		}
+		for _, p := range verbPrefixes {
+			if rest, ok := strings.CutPrefix(word, p); ok {
+				bases = append(bases, rest)
+				if b, ok := strings.CutPrefix(rest, "si"); ok {
+					bases = append(bases, b)
+				}
+			}
+		}
+		found := slices.ContainsFunc(bases, func(b string) bool {
+			return slices.ContainsFunc(tables[b], func(t []vcell) bool {
+				return slices.ContainsFunc(t, func(c vcell) bool { return c.form == f })
+			})
+		})
+		if !found {
+			out = append(out, word+": "+f)
+		}
+	}
+	return out
+}
+
 // prefixed is a prefixed verb's source: the prefix (with -si- for a reflexive) and each form of its verb (baseWord) but
 // the te- imperative. A prefixed būti builds its present on būn- (pabūnu, pabūna, pabūnantis), never on es- and y-
 // (paesu, payra, paesantis): its present cells and present participles are būti's in būn- when its table has them as
@@ -340,6 +373,7 @@ func negated(src *verbSource) []vcell {
 // or an entry of its own.
 func derivedForms(lx *lexicon, aiVerbs []string, aiRows []formRow, entries map[string]bool, rows, aiForms map[string][]string, st *deriveStats) (wikt, ai []formRow) {
 	tables := verbTables(lx)
+	st.choiceMisses = homographMisses(tables)
 	type job struct {
 		src     *verbSource
 		out     *[]formRow
@@ -464,8 +498,13 @@ func derivedForms(lx *lexicon, aiVerbs []string, aiRows []formRow, entries map[s
 }
 
 func (st deriveStats) report() string {
-	return fmt.Sprintf("- derived (derive.go): verbs conjugated from their verb's table: prefixed %d (lt-words-ai %d), reflexive %d (lt-words-ai %d); "+
+	s := fmt.Sprintf("- derived (derive.go): verbs conjugated from their verb's table: prefixed %d (lt-words-ai %d), reflexive %d (lt-words-ai %d); "+
 		"their forms %d; negated forms %d (of lt-forms-ai's untagged verb forms %d); left out as an entry of its own %d, as a row of the verb already %d, "+
 		"as ne- before a form in ne- already %d\n",
 		st.prefixed, st.prefixedAI, st.reflexive, st.reflexiveAI, st.forms, st.negated, st.aiNegated, st.asEntry, st.asRow, st.doubleNeg)
+	if len(st.choiceMisses) > 0 {
+		s += "- homograph choices (homographChoice) whose form is in no table of their verb, given the forms the tables share " +
+			"instead (update the list): " + strings.Join(st.choiceMisses, "; ") + "\n"
+	}
+	return s
 }
