@@ -13,6 +13,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   pairs"). **`events/activity.json`** gains the rule `drill.sound-pairs` (feature `practice`);
   **`notebook/notebook.json`** puts it in the `words` group.
 
+## An English language profile (contract 301)
+
+- **`languages/profiles.json` gains `en`**: English as a study language, in Latin script, read word by word
+  (`wordCounts`), with IPA readings (`ipa`: the Show IPA on cards setting applies), accents folded (`diacritics`:
+  cafe finds café), no compounds and no gender. No translation exercises yet (their prompts would be English). `en`, `en-GB` and `EN_us` resolve to it; until
+  now English had the fallback profile. English stays the default meaning language of the other study languages.
+  Clients that copy the table add the profile; nothing else changes.
+
 ## Health checks show at once, the dashboard no longer runs them (contract 300)
 
 - **`health/`** `GET /api/admin/health?fast=1` runs every check but the slow ones (new `report.json` `slowChecks`:
