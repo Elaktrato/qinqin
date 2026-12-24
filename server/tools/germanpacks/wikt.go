@@ -305,6 +305,14 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 		}
 	}
 	l.addTables(&in)
+	if e.Pos == "noun" && len(noun.genders) == 0 && pluralOnly(e) {
+		// die Leute, die Eltern, die Ferien: a plural-only noun has no
+		// gender, its table's article is die.
+		noun.genders, noun.plural = []string{"die"}, ""
+		if !slices.Contains(l.genders, "die") {
+			l.genders = append(l.genders, "die")
+		}
+	}
 	if len(noun.genders) > 1 {
 		// The order of the entry's table (das Gehalt, then the Austrian der
 		// Gehalt), not of its tags.
@@ -325,6 +333,21 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 		}
 		l.nouns[entry] = noun
 	}
+}
+
+// pluralOnly tells whether a noun entry is plural-only: its table has the word as its nominative plural (die
+// Leute) and no nominative singular.
+func pluralOnly(e wEntry) bool {
+	plural := false
+	for _, f := range e.Forms {
+		if slices.Contains(f.Tags, "nominative") {
+			if slices.Contains(f.Tags, "singular") {
+				return false
+			}
+			plural = plural || slices.Contains(f.Tags, "plural") && cleanText(f.Form) == e.Word && cleanText(f.Article) == "die"
+		}
+	}
+	return plural
 }
 
 // subordinateForm is the one-word form of a verb's indicative or

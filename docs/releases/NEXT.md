@@ -15,6 +15,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Listen hands-free.** Flashcards → **Listen hands-free** reads your words out one after the other, the due
+  ones first: the word, a pause to answer in your head, then its meaning, read in the language it is written in,
+  optionally the word again and an example sentence with its translation. Play, pause and skip from the page or the
+  lock-screen controls; the screen stays on while it plays. Nothing is graded.
 - **Sound pairs.** A new listening drill in Practice for Korean, German, Russian, Spanish, European Portuguese and
   Japanese: a word plays with no text and you pick it among two or three words that differ in one sound (불 · 뿔 · 풀,
   Miete · Mitte, был · бил, pero · perro, mala · malha, おばさん · おばあさん). Afterwards you can play the words side
@@ -410,6 +414,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   standard Croatian where a meaning was Serbian or misspelt (*Kino* kino, not bioskop). 118 English and 255 Croatian
   corrections, reviewed by agents acting as teachers, not yet by a person; needs the new `dewiktionary-hr`, `de-hr-ai`
   and `enwiktionary-de-en` data.
+- German nouns that Wiktionary files as made from another word show their article: *der Lehrer*, *die Freundin*,
+  *der Fahrer*, *die Kollegin* (3,200 meanings in the English dictionary, and 420 words such as *Dienerin* that were
+  missing), and plural-only nouns show *die* in the Croatian ones (*die Leute*, *die Eltern*, *die Ferien*). A meaning
+  that is a plural of another word no longer takes the word's article (*Bilder*, the plural of *Bild*, is no "der
+  Bilder"). Needs the new `dewiktionary-hr`, `de-hr-ai` and `enwiktionary-de-en` data.
 - Setup removes the workspaces of the languages you did not pick also when the app had opened in one before Setup
   (a server with Chinese and Japanese installed kept an empty Japanese workspace beside the Spanish one picked).
 - A Starter card's word shows its grammar mark beside it, as the normal card does, in the languages whose cards mark

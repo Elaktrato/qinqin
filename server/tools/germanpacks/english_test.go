@@ -25,6 +25,10 @@ func TestEnglish(t *testing.T) {
 {"word":"können","lang_code":"de","pos":"verb","senses":[{"raw_glosses":["(auxiliary, with an infinitive)"]},{"glosses":["can"]}]}
 {"word":"knieet","lang_code":"de","pos":"verb","senses":[{"glosses":["obsolete spelling of kniet"],"tags":["obsolete"],"form_of":[{"word":"knien"}]}]}
 {"word":"Leute","lang_code":"de","pos":"noun","senses":[{"glosses":["people"],"tags":["plural","plural-only"]}]}
+{"word":"Freund","lang_code":"de","pos":"noun","head_templates":[{"name":"de-noun","args":{"1":"m,s,e"}}],"forms":[{"form":"Freunde","tags":["plural"]}],"senses":[{"glosses":["friend"]}]}
+{"word":"Freundin","lang_code":"de","pos":"noun","head_templates":[{"name":"de-noun","args":{"1":"f"}}],"forms":[{"form":"Freundinnen","tags":["plural"]}],"senses":[{"glosses":["female equivalent of Freund"],"tags":["feminine","form-of"],"form_of":[{"word":"Freund"}]}]}
+{"word":"Lehrer","lang_code":"de","pos":"noun","head_templates":[{"name":"de-noun","args":{"1":"m","f":"in"}}],"forms":[{"form":"Lehrer","tags":["plural"]}],"senses":[{"glosses":["agent noun of lehren: one who teaches, teacher"],"tags":["agent","form-of","masculine","strong"],"form_of":[{"word":"lehren"}]}]}
+{"word":"lehren","lang_code":"de","pos":"verb","senses":[{"glosses":["to teach"]}]}
 not json
 `
 	raws, order, rst, err := readEnglish(strings.NewReader(src))
@@ -81,10 +85,17 @@ not json
 	if reading["Leute"] != "die Leute" {
 		t.Errorf("Leute: plural-only nouns take die: %q", reading["Leute"])
 	}
+	// A derived noun (agent noun, female equivalent) is a word of its own, with its article.
+	if reading["Freundin"] != "die Freundin, die Freundinnen" || len(got["Freundin"]) != 1 || got["Freundin"][0] != "female equivalent of Freund – friend" {
+		t.Errorf("Freundin: %q %v", reading["Freundin"], got["Freundin"])
+	}
+	if reading["Lehrer"] != "der Lehrer, die Lehrer" || len(got["Lehrer"]) != 1 || got["Lehrer"][0] != "agent noun of lehren: one who teaches, teacher" {
+		t.Errorf("Lehrer: %q %v", reading["Lehrer"], got["Lehrer"])
+	}
 	if got["knieet"] != nil {
 		t.Errorf("knieet: obsolete spellings get no form line: %v", got["knieet"])
 	}
-	if st.words != 8 || st.formLines != 2 {
+	if st.words != 12 || st.formLines != 2 {
 		t.Errorf("stats %+v", st)
 	}
 	if _, err := englishManifest("2026-12-22").encode(); err != nil {
