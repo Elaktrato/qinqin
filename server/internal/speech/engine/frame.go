@@ -13,7 +13,7 @@ import (
 // The protocol of docs/contracts/speech/engine.json.
 const (
 	// Protocol is the only protocol version this server speaks.
-	Protocol = 1
+	Protocol = 2
 	// MaxHeaderBytes caps a frame's JSON header, in both directions.
 	MaxHeaderBytes = 64 * 1024
 	// MaxPayloadBytes caps a frame's binary payload (only a samples answer
@@ -41,6 +41,7 @@ type (
 		Model   string      `json:"model,omitempty"`
 		Voices  *loadVoices `json:"voices,omitempty"`
 		Dict    string      `json:"dict,omitempty"`
+		Vits    string      `json:"vits,omitempty"`
 		Threads int         `json:"threads,omitempty"`
 	}
 	njdRequest struct {
@@ -53,7 +54,25 @@ type (
 		IDs   []int   `json:"ids"`
 		Speed float64 `json:"speed"`
 	}
+	phonemizeRequest struct {
+		Type  string `json:"type"`
+		Voice string `json:"voice"`
+		Text  string `json:"text"`
+	}
+	vitsSynthRequest struct {
+		Type   string     `json:"type"`
+		IDs    []int      `json:"ids"`
+		Scales [3]float64 `json:"scales"`
+	}
 )
+
+// Clause is one clause of a phonemize answer: espeak-ng's IPA, the
+// punctuation that ended it ("" for none) and whether it ends a sentence.
+type Clause struct {
+	Phonemes   string `json:"phonemes"`
+	Terminator string `json:"terminator"`
+	Sentence   bool   `json:"sentence"`
+}
 
 // answer is every answer header's members (engine.json messages).
 type answer struct {
@@ -61,6 +80,8 @@ type answer struct {
 	Protocol    *int     `json:"protocol"`
 	ORTVersion  *string  `json:"ortVersion"`
 	JPreprocess string   `json:"jpreprocess"`
+	Espeak      *string  `json:"espeak"`
+	Clauses     []Clause `json:"clauses"`
 	MS          int64    `json:"ms"`
 	Lines       []string `json:"lines"`
 	Samples     int      `json:"samples"`

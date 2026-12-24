@@ -10,6 +10,7 @@
       "license": "Apache-2.0 AND BSD-3-Clause",
       "attribution": "Kokoro-82M v1.0 by hexgrad (ONNX: onnx-community); naist-jdic (NAIST) via jpreprocess",
       "notice": "",
+      "format": "kokoro-onnx-1",
       "files": [
         {
           "name": "model_quantized.onnx",
@@ -130,6 +131,7 @@
       "license": "Apache-2.0",
       "attribution": "Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData",
       "notice": "",
+      "format": "kokoro-onnx-1",
       "files": [
         {
           "name": "model_quantized.onnx",
@@ -166,6 +168,127 @@
       "licenceFiles": [
         "APACHE-2.0.txt",
         "KOKORO-ATTRIBUTION.md"
+      ]
+    },
+    {
+      "id": "piper-de-thorsten",
+      "type": "speech",
+      "language": "de",
+      "name": "Piper German voice Thorsten (male)",
+      "version": "1.5-6f75de49",
+      "license": "CC0-1.0",
+      "attribution": "Piper voice de_DE-thorsten-medium (Open Home Foundation); recordings Thorsten-Voice by Thorsten Müller (CC0); rdh base model (CC0)",
+      "notice": "",
+      "format": "piper-onnx-1",
+      "files": [
+        {
+          "name": "de_DE-thorsten-medium.onnx",
+          "role": "model",
+          "voice": "male",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f"
+        },
+        {
+          "name": "de_DE-thorsten-medium.onnx.json",
+          "role": "config",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json",
+          "bytes": 6455,
+          "sha256": "e5bb7410dcbbcc0be6f4544f6bc66612b315ab5cb3099ec44bb46d860bc7cca9"
+        },
+        {
+          "name": "ATTRIBUTION-MODEL_CARD.md",
+          "role": "licence",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/thorsten/medium/MODEL_CARD",
+          "bytes": 427,
+          "sha256": "c638118fb06eb07d59e60270097c250cf2de81a037320a8a6306fec652ad13b0"
+        }
+      ],
+      "archives": [],
+      "licenceFiles": [
+        "CC0-1.0.txt",
+        "PIPER-THORSTEN-ATTRIBUTION.md"
+      ]
+    },
+    {
+      "id": "piper-de-kerstin",
+      "type": "speech",
+      "language": "de",
+      "name": "Piper German voice Kerstin (female)",
+      "version": "1.5-6f75de49",
+      "license": "CC0-1.0 AND CC-BY-4.0",
+      "attribution": "Piper voice de_DE-kerstin-medium (Open Home Foundation); recordings kerstin (CC0); hifi_tts_92 base model on Hi-Fi TTS by NVIDIA Corporation, reader Cori Samuel (CC BY 4.0)",
+      "notice": "",
+      "format": "piper-onnx-1",
+      "files": [
+        {
+          "name": "de_DE-kerstin-medium.onnx",
+          "role": "model",
+          "voice": "female",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d"
+        },
+        {
+          "name": "de_DE-kerstin-medium.onnx.json",
+          "role": "config",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx.json",
+          "bytes": 6390,
+          "sha256": "cf620f4fa16400f7e49d16b08fda3979d50f12d245870c0657e3b2e7ebf05081"
+        },
+        {
+          "name": "ATTRIBUTION-MODEL_CARD.md",
+          "role": "licence",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/kerstin/medium/MODEL_CARD",
+          "bytes": 388,
+          "sha256": "839e83403012b52b1507510f28da2e782654b25d618aa99cabae5ae1a5e1a3b3"
+        }
+      ],
+      "archives": [],
+      "licenceFiles": [
+        "CC0-1.0.txt",
+        "CC-BY-4.0.txt",
+        "PIPER-KERSTIN-ATTRIBUTION.md"
+      ]
+    },
+    {
+      "id": "piper-en-cori",
+      "type": "speech",
+      "language": "en",
+      "name": "Piper British English voice Cori (female)",
+      "version": "1.5-6f75de49",
+      "license": "CC-BY-4.0",
+      "attribution": "Piper voice en_GB-cori-medium (Open Home Foundation); recordings of Cori Samuel (LibriVox) in Hi-Fi TTS by NVIDIA Corporation (CC BY 4.0)",
+      "notice": "",
+      "format": "piper-onnx-1",
+      "files": [
+        {
+          "name": "en_GB-cori-medium.onnx",
+          "role": "model",
+          "voice": "female",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/en/en_GB/cori/medium/en_GB-cori-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "2e0a55e140de672aa19b182602b407607bd2e6c35fc6020c0b1516053c02e995"
+        },
+        {
+          "name": "en_GB-cori-medium.onnx.json",
+          "role": "config",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/en/en_GB/cori/medium/en_GB-cori-medium.onnx.json",
+          "bytes": 6354,
+          "sha256": "7204f5ead17759278419129290e51ebb414f09f7ac6cd0e567532592956bbbac"
+        },
+        {
+          "name": "ATTRIBUTION-MODEL_CARD.md",
+          "role": "licence",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/en/en_GB/cori/medium/MODEL_CARD",
+          "bytes": 1171,
+          "sha256": "b1cdf93d1b0586941518677eb69c4ebd2db65573c57daeb7e45d3a658aae6cb8"
+        }
+      ],
+      "archives": [],
+      "licenceFiles": [
+        "CC-BY-4.0.txt",
+        "PIPER-CORI-ATTRIBUTION.md"
       ]
     }
   ]

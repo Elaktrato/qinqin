@@ -178,8 +178,12 @@ func eventually(t *testing.T, what string, within time.Duration, cond func() boo
 func TestDetect(t *testing.T) {
 	ctx := context.Background()
 	st := Detect(ctx, fake(t), "")
-	if !st.Available || st.Protocol != 1 || st.ORTVersion != "1.30.0" || st.JPreprocess != "0.17.0" || st.Reason != "" || st.Code != "" {
+	if !st.Available || st.Protocol != 2 || st.ORTVersion != "1.30.0" || st.JPreprocess != "0.17.0" || st.Espeak != "1.52.0" || st.Reason != "" || st.Code != "" || !st.Piper() {
 		t.Errorf("a good engine: %+v", st)
+	}
+	// Without espeak-ng the engine still serves Kokoro, but no Piper voice.
+	if st := Detect(ctx, fake(t, "--no-espeak"), ""); !st.Available || st.Espeak != "" || st.Piper() {
+		t.Errorf("no espeak-ng: %+v", st)
 	}
 	// The code is what Server admin → Speech shows (fetch.json, speech).
 	cases := map[string]struct {
@@ -189,7 +193,7 @@ func TestDetect(t *testing.T) {
 	}{
 		"missing":          {filepath.Join(t.TempDir(), "qinqin-speech"), "not installed", ReasonMissing},
 		"not configured":   {"", "QINQIN_SPEECH_ENGINE is empty", ReasonMissing},
-		"wrong protocol":   {fake(t, "--protocol", "2"), "protocol 2", ReasonProtocol},
+		"wrong protocol":   {fake(t, "--protocol", "1"), "protocol 1", ReasonProtocol},
 		"no ONNX Runtime":  {fake(t, "--no-ort"), "ONNX Runtime", ReasonFailed},
 		"fails to start":   {fake(t, "--version-exit", "4"), "exit status 4", ReasonFailed},
 		"not an engine":    {"/bin/true", "not a hello", ReasonFailed},
@@ -442,11 +446,11 @@ func TestAnOversizeFrameKillsTheSidecar(t *testing.T) {
 // A wrong protocol hides the feature: no request reaches a sidecar.
 func TestAWrongProtocolHidesTheFeature(t *testing.T) {
 	logPath := filepath.Join(t.TempDir(), "fake.log")
-	path := fake(t, "--protocol", "2", "--log", logPath)
+	path := fake(t, "--protocol", "1", "--log", logPath)
 	m := NewManager(Detect(context.Background(), path, ""), Options{Path: path})
 	defer m.Shutdown(context.Background())
 	if m.Available() {
-		t.Fatal("available with protocol 2")
+		t.Fatal("available with protocol 1")
 	}
 	if _, err := m.Synth(context.Background(), "zh", testPack(t, false), "female", ids, 1); !errors.Is(err, ErrUnavailable) {
 		t.Errorf("%v", err)

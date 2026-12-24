@@ -98,6 +98,7 @@
 	"sources.sentences.title": "例句",
 	"sources.shared": "上方<link>{name}</link>说明中的来源和条款同样适用。",
 	"sources.speech.credit.cutlet": "misaki 的日语处理部分改编自 cutlet，并已移植到服务器的日语前端。",
+	"sources.speech.credit.espeakNg": "在服务器的语音引擎中，为 Piper 语音把德语和英语文本转换成音素。",
 	"sources.speech.credit.jpreprocess": "在服务器的语音引擎中解析日语文本（分词并确定读音）。",
 	"sources.speech.credit.kokoro": "自然语音的语音模型：日语用 Kokoro-82M v1.0，中文用 v1.1-zh，采用 onnx-community 转换的 ONNX 版本，并附带其音色和 tokenizer。Kokoro v1.0 的部分训练数据为 CC BY 音频：[Koniwa](https://github.com/koniwa/koniwa)（tnc，CC BY 3.0）和 [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353)（CC BY 4.0）。v1.1-zh 的中文数据由 [LongMaoData](https://www.longmaosoft.com/) 授权提供。两个模型卡也注明了使用其他语音模型生成的合成训练音频。",
 	"sources.speech.credit.misaki": "把日语和中文文本转换为 Kokoro 所朗读的语音的前端，是 misaki 的 Go 移植版。它们是服务器的一部分，仍采用 Apache License 2.0。",

@@ -63,8 +63,8 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, store string) (Res
 	if err := m.Validate(); err != nil {
 		return Result{}, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
 	}
-	if m.Type != pack.TypeSpeech || m.Format != pack.FormatKokoroONNX {
-		return Result{}, fmt.Errorf("%w: %q is not a %s speech pack", pack.ErrInvalidPack, m.ID, pack.FormatKokoroONNX)
+	if m.Type != pack.TypeSpeech || (m.Format != pack.FormatKokoroONNX && m.Format != pack.FormatPiperONNX) {
+		return Result{}, fmt.Errorf("%w: %q is not a %s or %s speech pack", pack.ErrInvalidPack, m.ID, pack.FormatKokoroONNX, pack.FormatPiperONNX)
 	}
 	dest, err := Dir(store, m.ID, m.Version)
 	if err != nil {

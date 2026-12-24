@@ -11,7 +11,7 @@ Everything qinqin knows about words and characters comes from **packs**: diction
 | **Built into the image** (not committed), Japanese stroke order | The CC BY-SA 3.0 pack `kanjivg-strokes` (`/opt/qinqin/kanjivg`; built from pinned KanjiVG, `--build-arg WITH_KANJIVG=0` skips it) | The first start (auto-seed), or `qinqin seed` |
 | **Built into the image** (not committed), pictures | The two CC BY-SA 4.0 picture packs `images-openmoji` and `images-mulberry` (`/opt/qinqin/images`; built from pinned upstream releases, only the pictures a word mapping uses; `--build-arg WITH_IMAGES=0` leaves them out) | The first start, or `qinqin seed` |
 | **Built by you** (never committed or bundled) | Font packs, made with `scripts/prepare-font-pack.mjs` from a pinned upstream face ([Data and licences](Data-and-licences#hanzi-and-kanji-font-packs)) | Upload in Server admin → Packs, or `qinqin seed --packs <folder>` |
-| **Fetched by the server** (never committed, bundled or in the image) | The natural voice's speech packs `kokoro-ja` and `kokoro-zh` (Kokoro voice models, Apache-2.0; see [the natural voice](#the-natural-voice-speech-packs)) | Server admin → Packs → **Available to install**: the server downloads the pinned files when you ask. Without internet: `qinqin packs fetch <id>` on another machine, then `qinqin seed --packs <folder>` |
+| **Fetched by the server** (never committed, bundled or in the image) | The natural voice's speech packs `kokoro-ja` and `kokoro-zh` (Kokoro voice models, Apache-2.0) and the Piper voices `piper-de-kerstin`, `piper-de-thorsten` and `piper-en-cori` (CC0 and CC BY 4.0); see [the natural voice](#the-natural-voice-speech-packs) | Server admin → Packs → **Available to install**: the server downloads the pinned files when you ask. Without internet: `qinqin packs fetch <id>` on another machine, then `qinqin seed --packs <folder>` |
 | **Local-only** (the gitignored `plugins/data-local/`) | Data with an unclear or restrictive licence: a Chinese frequency list, a Chinese components pack, a level list of your own | `qinqin seed` with the folder mounted and named in `--packs` |
 
 The bundled set is chosen so a fresh server can seed itself offline on its first start and every pack's licence allows redistribution (see `docs/sources.md`). Local-only data stays on your server: it is never part of the repository or the image, and you are responsible for its terms.
@@ -114,21 +114,24 @@ At import the server keeps each pack's licence files: the files at the pack root
 
 ## The natural voice (speech packs)
 
-The **natural voice** is speech the server makes itself with the Kokoro voice models, so learners hear a voice where a word has no recording: the same voice on every device, also in browsers whose own voice cannot be recorded for Say it. Where the server offers it, it reads every play button that would otherwise use the device voice (never instead of a recording or the AI voice); the order on every platform, Android included, is recording → AI voice → natural voice → device voice. In Say it its clip is also the model's sound wave, labelled "Model · natural voice", and Play the model plays that same clip. It needs the speech engine (in the published image; [Deploying](Admin-deploying#the-natural-voice)) and one pack per language:
+The **natural voice** is speech the server makes itself with the Kokoro voice models (Japanese, Chinese) and Piper voices (German, English), so learners hear a voice where a word has no recording: the same voice on every device, also in browsers whose own voice cannot be recorded for Say it. Where the server offers it, it reads every play button that would otherwise use the device voice (never instead of a recording or the AI voice); the order on every platform, Android included, is recording → AI voice → natural voice → device voice. In Say it its clip is also the model's sound wave, labelled "Model · natural voice", and Play the model plays that same clip. It needs the speech engine (in the published image; [Deploying](Admin-deploying#the-natural-voice)) and one pack per language:
 
 | Pack | Language | Voices | Download | On disk |
 |---|---|---|---|---|
 | `kokoro-ja` (Kokoro Japanese voice) | Japanese | female `jf_alpha`, male `jm_kumo` | about 110 MB (the int8 model, the voices, the tokenizer and jpreprocess's naist-jdic dictionary archive) | about 138 MB |
 | `kokoro-zh` (Kokoro Chinese voice) | Chinese | female `zf_001`, male `zm_010` | about 128 MB | about 128 MB |
+| `piper-de-kerstin` (Piper German voice Kerstin) | German | female | about 63 MB | about 63 MB |
+| `piper-de-thorsten` (Piper German voice Thorsten) | German | male | about 63 MB | about 63 MB |
+| `piper-en-cori` (Piper British English voice Cori) | English (British) | female | about 63 MB | about 63 MB |
 
-Spanish has no natural voice: it stays on the device voice.
+A Piper pack holds one voice, so install one or both German voices; with only one installed, learners who chose the other voice hear that one. The Piper voices also need espeak-ng in the speech engine (in the published image). Croatian, Lithuanian, Malay, Korean, Spanish, Portuguese and Russian have no natural voice: they use the AI voice or the device voice. No Piper voice with a clean licence exists for Croatian, Lithuanian, Malay or Korean.
 
 ### Available to install
 
 Server admin → Packs → **Available to install** lists the packs the server can fetch, with name, language, download size, licence and attribution as stated.
 
 1. Press **Install** on a pack. The licence check opens, with the same switch and wording as an upload's review; tick it to agree.
-2. The server downloads the pinned files from Hugging Face (onnx-community's conversions at a fixed commit) and, for Japanese, jpreprocess's dictionary release; it shows "Downloading… 40 MB of 110 MB (36 %)", then "Checking the files…", then "Installing…". **Cancel** stops it: "Download cancelled. Nothing was installed."
+2. The server downloads the pinned files from Hugging Face (onnx-community's Kokoro conversions or `rhasspy/piper-voices`, each at a fixed commit) and, for Japanese, jpreprocess's dictionary release; it shows "Downloading… 40 MB of 110 MB (36 %)", then "Checking the files…", then "Installing…". **Cancel** stops it: "Download cancelled. Nothing was installed."
 3. "Kokoro Japanese voice is installed." The pack appears in the installed list under **Natural voice**.
 
 Rules behind it:
@@ -136,16 +139,16 @@ Rules behind it:
 - **Nothing is fetched on its own.** The server downloads only when an administrator presses Install (or runs `qinqin packs fetch`). One download runs at a time.
 - **Pinned and checked.** Every file's address, size and SHA-256 are built into the server (`server/internal/fetchpack/recipes.json`). The download goes over HTTPS only, through the server's network guard (public addresses only, at most 5 redirects, no proxy), stops at the pinned size and checks the hash while it streams; any mismatch stops the install and leaves nothing behind. The Japanese archive gives up only its nine pinned dictionary files; anything else in it is refused.
 - **`QINQIN_PACK_FETCH=off`** hides Available to install ("This server does not fetch packs…") for a server that must never connect out ([Environment variables](Admin-environment-variables)).
-- **Licence texts.** Each pack carries `LICENSE` (Apache-2.0), `ATTRIBUTION.md` (the model cards' credits) and, for Japanese, jpreprocess's and naist-jdic's notices; the Sources page credits them ([Data and licences](Data-and-licences#the-natural-voice-kokoro-speech-packs)).
+- **Licence texts.** Each Kokoro pack carries `LICENSE` (Apache-2.0), `ATTRIBUTION.md` (the model cards' credits) and, for Japanese, jpreprocess's and naist-jdic's notices; each Piper pack carries its licence texts (CC0, CC BY 4.0), an `ATTRIBUTION.md` and the voice's own model card; the Sources page credits them ([Data and licences](Data-and-licences#the-natural-voice-kokoro-speech-packs)).
 - Installed speech packs are stored under `/data/packs/speech/<id>/<version>/`. They are **not in server backups**: after a restore the pack shows "Files missing: reinstall" and **Reinstall** fetches it again ([Backup and recovery](Admin-backup-and-recovery)).
 
 **Without internet on the server:** on a machine that has it, run `qinqin packs fetch kokoro-ja` (it writes a checked pack folder to `plugins/data-speech/kokoro-ja`, or `--out <dir>`; `--print-hashes` lists every file's size and SHA-256), copy the folder over and install it with `qinqin seed --packs plugins/data-speech` ([the command line](Admin-backup-and-recovery#the-command-line)).
 
 ### Server admin → Natural voice
 
-**Offer the natural voice** switches it on or off for everyone (on by default once a pack and the engine are there). The page shows each language (installed or not, engine present or missing, running or idle), the engine found (its protocol, ONNX Runtime and jpreprocess versions) or why there is none, whether `QINQIN_SECRET` is usable (the clip cache's keys come from it; without it the voice is off), and the clip cache's size with **Empty cache**.
+**Offer the natural voice** switches it on or off for everyone (on by default once a pack and the engine are there). The page shows each language (installed or not, engine present or missing, running or idle), the engine found (its protocol, ONNX Runtime, jpreprocess and espeak-ng versions; without espeak-ng the German and English voices show "engine unusable") or why there is none, whether `QINQIN_SECRET` is usable (the clip cache's keys come from it; without it the voice is off), and the clip cache's size with **Empty cache**.
 
-- **Memory:** each language uses about 400 MB while it is loaded; it unloads after 10 minutes without use (`QINQIN_SPEECH_IDLE`).
+- **Memory:** each Kokoro language uses about 400 MB while it is loaded, each Piper voice about 160 MB (two German voices run side by side); it unloads after 10 minutes without use (`QINQIN_SPEECH_IDLE`).
 - **CPU:** a new word takes about a second of CPU; after that it comes from the cache. One word is made at a time per language, each learner has one request in flight, at most 16 wait (15 seconds each), and each learner may make 120 new clips and 1,200 requests an hour.
 - **Clip cache:** shared by everyone, up to 500 MB by default (`QINQIN_SPEECH_CACHE_MB`), least recently played first out. It holds no text and no account, and is not backed up.
 - Learners choose the voice (Female, Male, Device voice only) in Settings → Sound and speaking ([Settings tour](Settings-tour#sound-and-speaking)). The natural voice needs the connection to the server: offline the device voice speaks.

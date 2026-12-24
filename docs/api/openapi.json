@@ -14858,6 +14858,9 @@
 					},
 					"jpreprocess": {
 						"type": "string"
+					},
+					"espeak": {
+						"type": "string"
 					}
 				},
 				"required": [
@@ -14865,7 +14868,8 @@
 					"reason",
 					"protocol",
 					"ortVersion",
-					"jpreprocess"
+					"jpreprocess",
+					"espeak"
 				],
 				"type": "object"
 			},
@@ -14979,12 +14983,19 @@
 					},
 					"pack": {
 						"$ref": "#/components/schemas/SpeechPackBody"
+					},
+					"packs": {
+						"additionalProperties": {
+							"$ref": "#/components/schemas/SpeechPackBody"
+						},
+						"type": "object"
 					}
 				},
 				"required": [
 					"lang",
 					"voices",
-					"pack"
+					"pack",
+					"packs"
 				],
 				"type": "object"
 			},

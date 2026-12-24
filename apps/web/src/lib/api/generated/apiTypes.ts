@@ -6239,6 +6239,7 @@ export interface SpeechEngineBody {
 	protocol: number;
 	ortVersion: string;
 	jpreprocess: string;
+	espeak: string;
 }
 
 export interface SpeechLanguageBody {
@@ -6272,6 +6273,7 @@ export interface SpeechStatusLanguage {
 	lang: string;
 	voices: string[];
 	pack: SpeechPackBody;
+	packs: Record<string, SpeechPackBody>;
 }
 
 export interface Spent {

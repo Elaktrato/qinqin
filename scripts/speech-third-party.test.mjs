@@ -137,7 +137,17 @@ const VERBATIM = {
 	'speech-engine/licences/alpine/re2-LICENSE.txt': '6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449',
 	// https://raw.githubusercontent.com/protocolbuffers/protobuf/v31.1/third_party/utf8_range/LICENSE (MIT; the
 	// utf8_range code compiled into libprotobuf 31.1)
-	'speech-engine/licences/alpine/utf8_range-LICENSE.txt': '02de69b64fc36d9e938f418e52723e42f0b2b226d58a9cb3c8dcbdf7059f5074'
+	'speech-engine/licences/alpine/utf8_range-LICENSE.txt': '02de69b64fc36d9e938f418e52723e42f0b2b226d58a9cb3c8dcbdf7059f5074',
+	// https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/COPYING (GPL-3.0-or-later), COPYING.APACHE,
+	// COPYING.UCD and COPYING.BSD2 (the parts its README and ucd-tools name)
+	'speech-engine/licences/alpine/espeak-ng-COPYING.txt': '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903',
+	'speech-engine/licences/alpine/espeak-ng-COPYING.APACHE.txt': 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30',
+	'speech-engine/licences/alpine/espeak-ng-COPYING.UCD.txt': 'be029c50df83105a810e391778b6edcb522d6cb4b4e142332aca54437a499bf7',
+	'speech-engine/licences/alpine/espeak-ng-COPYING.BSD2.txt': 'a8b0c1c7d7af6c0415c068be8cf373799d1a42b0707b79dc4ccfcaf593cd902d',
+	// https://raw.githubusercontent.com/espeak-ng/pcaudiolib/1.3/COPYING (GPL-3.0-or-later; the same text)
+	'speech-engine/licences/alpine/pcaudiolib-COPYING.txt': '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903',
+	// https://raw.githubusercontent.com/alsa-project/alsa-lib/v1.2.16.1/COPYING (LGPL-2.1-or-later)
+	'speech-engine/licences/alpine/alsa-lib-COPYING.txt': '32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b'
 };
 
 test('the committed lindera and Alpine licence texts are the upstream LICENSE files, verbatim', () => {

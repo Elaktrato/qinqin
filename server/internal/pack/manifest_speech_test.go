@@ -134,6 +134,13 @@ func TestSpeechManifestFollowsTheContract(t *testing.T) {
 		"another format":                        "kokoro-onnx-1",
 		"a hash in upper case":                  "sha256",
 		"no files":                              "one model",
+		"a config in a Kokoro pack":             "config files are for piper-onnx-1",
+		"a voice on a Kokoro model":             "states no voice",
+		"Piper in Croatian":                     "de, en, es, pt, ru",
+		"a Piper voice without its config":      "one config file",
+		"a Piper model without a voice":         "states its voice",
+		"a tokenizer in a Piper voice":          "model, config and licence",
+		"a Piper file in a folder":              "root",
 	}
 	for _, c := range fx.Invalid {
 		base, ok := bases[c.Base]

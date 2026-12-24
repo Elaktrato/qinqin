@@ -105,7 +105,7 @@ type speechFakeEngine struct {
 }
 
 func (e *speechFakeEngine) Status() engine.Status {
-	return engine.Status{Available: true, Protocol: 1, ORTVersion: "1.24.1", JPreprocess: "0.17.0"}
+	return engine.Status{Available: true, Protocol: 2, ORTVersion: "1.24.1", JPreprocess: "0.17.0", Espeak: "1.52.0"}
 }
 func (e *speechFakeEngine) Running(string) bool { return false }
 func (e *speechFakeEngine) Available() bool     { return true }
@@ -123,6 +123,24 @@ func (e *speechFakeEngine) Synth(ctx context.Context, lang string, pk engine.Pac
 
 func (e *speechFakeEngine) NJD(ctx context.Context, lang string, pk engine.Pack, text string) ([]string, error) {
 	return []string{"学校,名詞,一般,*,*,*,*,学校,ガッコウ,ガッコー,0/4,C2,-1"}, nil
+}
+
+func (e *speechFakeEngine) Piper() bool { return true }
+
+func (e *speechFakeEngine) Phonemize(ctx context.Context, lang string, pk engine.Pack, voice, text string) ([]engine.Clause, error) {
+	return []engine.Clause{{Phonemes: "hˈʊnt", Sentence: true}}, nil
+}
+
+// SynthVITS answers a 0.5 s cosine at 22.05 kHz.
+func (e *speechFakeEngine) SynthVITS(ctx context.Context, lang string, pk engine.Pack, ids []int, scales [3]float64) (engine.Samples, error) {
+	e.mu.Lock()
+	e.synths++
+	e.mu.Unlock()
+	out := make([]float32, 11025)
+	for i := range out {
+		out[i] = float32(0.5 * math.Cos(2*math.Pi*220*float64(i)/22050))
+	}
+	return engine.Samples{Values: out}, nil
 }
 
 func (e *speechFakeEngine) count() int {

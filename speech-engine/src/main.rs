@@ -4,9 +4,11 @@
 //!   qinqin-speech             serves request frames on stdin, answer frames on stdout, until end of input
 //!
 //! It opens no socket, reads no environment variable except ORT_DYLIB_PATH, takes only absolute paths and holds one
-//! model (and one dictionary) at a time. Every bad input gets an error frame; the stream ends only on end of input
+//! model (and one dictionary) at a time. espeak-ng (for the Piper voices' phonemes) is the system library, loaded by
+//! its soname on first need. Every bad input gets an error frame; the stream ends only on end of input
 //! (exit 0), a truncated frame (exit 1, no answer) or a frame it cannot resynchronise after (an error frame, exit 2).
 
+mod espeak;
 mod njd;
 mod protocol;
 mod synth;
@@ -20,11 +22,19 @@ use protocol::{
     Request,
 };
 
+/// The loaded model: a Kokoro model with its voices, or a Piper voice.
+enum Loaded {
+    Kokoro(synth::Model),
+    Vits(synth::VitsModel),
+}
+
 #[derive(Default)]
 struct Engine {
     /// ONNX Runtime, loaded on first need (hello or a model load); an error is kept and reported again.
     runtime: Option<Result<synth::Runtime, String>>,
-    model: Option<synth::Model>,
+    /// espeak-ng, loaded on first need (hello or a phonemize); an error is kept and reported again.
+    espeak: Option<Result<espeak::Espeak, String>>,
+    model: Option<Loaded>,
     njd: Option<njd::Njd>,
 }
 
@@ -39,12 +49,45 @@ impl Engine {
         })
     }
 
+    fn espeak(&mut self) -> &mut Result<espeak::Espeak, String> {
+        self.espeak.get_or_insert_with(|| {
+            let r = espeak::Espeak::load();
+            if let Err(e) = &r {
+                eprintln!("qinqin-speech: espeak-ng: {e}");
+            }
+            r
+        })
+    }
+
     fn hello(&mut self) -> Answer {
         Answer::Hello {
             protocol: PROTOCOL,
             ort_version: self.runtime().as_ref().ok().map(|r| r.version.clone()),
             jpreprocess: JPREPROCESS_VERSION,
+            espeak: self.espeak().as_ref().ok().map(|e| e.version.clone()),
         }
+    }
+
+    fn ort(&mut self) -> Result<&synth::Runtime, Failure> {
+        self.runtime()
+            .as_ref()
+            .map_err(|_| Failure::new(Code::LoadFailed, "onnxruntime cannot be loaded"))
+    }
+
+    fn samples(out: synth::Samples) -> Result<(Answer, Vec<f32>), Failure> {
+        let payload = out.samples.len() * 4;
+        if payload > MAX_PAYLOAD_BYTES {
+            return Err(Failure::new(
+                Code::SynthFailed,
+                "the samples would exceed maxPayloadBytes",
+            ));
+        }
+        let answer = Answer::Samples {
+            samples: out.samples.len(),
+            non_finite: out.non_finite,
+            payload,
+        };
+        Ok((answer, out.samples))
     }
 
     /// Handles one request: the answer and, for `samples`, the samples.
@@ -71,12 +114,7 @@ impl Engine {
                 let start = Instant::now();
                 let njd = dict.as_deref().map(njd::Njd::load).transpose()?;
                 let model = match &model {
-                    Some(files) => {
-                        let rt = self.runtime().as_ref().map_err(|_| {
-                            Failure::new(Code::LoadFailed, "onnxruntime cannot be loaded")
-                        })?;
-                        Some(synth::Model::load(rt, files)?)
-                    }
+                    Some(files) => Some(Loaded::Kokoro(synth::Model::load(self.ort()?, files)?)),
                     None => None,
                 };
                 self.model = model;
@@ -96,26 +134,39 @@ impl Engine {
                     Vec::new(),
                 ))
             }
-            Request::Synth { voice, ids, speed } => {
-                let model = self
-                    .model
-                    .as_mut()
-                    .ok_or_else(|| Failure::new(Code::NotLoaded, "no model is loaded"))?;
-                let out = model.synth(voice, &ids, speed)?;
-                let payload = out.samples.len() * 4;
-                if payload > MAX_PAYLOAD_BYTES {
-                    return Err(Failure::new(
-                        Code::SynthFailed,
-                        "the samples would exceed maxPayloadBytes",
-                    ));
-                }
-                let answer = Answer::Samples {
-                    samples: out.samples.len(),
-                    non_finite: out.non_finite,
-                    payload,
-                };
-                Ok((answer, out.samples))
+            Request::LoadVits(files) => {
+                self.model = None;
+                self.njd = None;
+                let start = Instant::now();
+                let model = synth::VitsModel::load(self.ort()?, &files)?;
+                self.model = Some(Loaded::Vits(model));
+                let ms = start.elapsed().as_millis() as u64;
+                Ok((Answer::Loaded { ms }, Vec::new()))
             }
+            Request::Phonemize { voice, text } => {
+                let espeak = self
+                    .espeak()
+                    .as_mut()
+                    .map_err(|_| Failure::new(Code::NoPhonemizer, "espeak-ng cannot be loaded"))?;
+                let clauses = espeak.phonemize(&voice, &text)?;
+                Ok((Answer::Phonemes { clauses }, Vec::new()))
+            }
+            Request::Synth { voice, ids, speed } => match self.model.as_mut() {
+                None => Err(Failure::new(Code::NotLoaded, "no model is loaded")),
+                Some(Loaded::Kokoro(model)) => Self::samples(model.synth(voice, &ids, speed)?),
+                Some(Loaded::Vits(_)) => Err(Failure::new(
+                    Code::BadRequest,
+                    "a Piper model takes scales, not a voice and speed",
+                )),
+            },
+            Request::SynthVits { ids, scales } => match self.model.as_mut() {
+                None => Err(Failure::new(Code::NotLoaded, "no model is loaded")),
+                Some(Loaded::Vits(model)) => Self::samples(model.synth(&ids, scales)?),
+                Some(Loaded::Kokoro(_)) => Err(Failure::new(
+                    Code::BadRequest,
+                    "a Kokoro model takes a voice and speed, not scales",
+                )),
+            },
         }
     }
 }

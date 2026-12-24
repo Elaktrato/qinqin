@@ -29,7 +29,7 @@ func TestReconcileMarksMissingFiles(t *testing.T) {
 	}
 	ready, err := speechpack.ReadyPacks(ctx, sqlDB)
 	if err != nil || !reflect.DeepEqual(ready, []speechpack.Ready{{PackID: "kokoro-zh", Language: "zh", Version: "1",
-		License: "Apache-2.0", Attribution: "Qinqin test fixtures"}}) {
+		License: "Apache-2.0", Attribution: "Qinqin test fixtures", Voices: []string{"female", "male"}}}) {
 		t.Fatalf("ReadyPacks = %+v %v", ready, err)
 	}
 

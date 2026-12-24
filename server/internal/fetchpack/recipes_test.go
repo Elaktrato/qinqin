@@ -1,6 +1,8 @@
 package fetchpack
 
 import (
+	"qinqin/internal/pack"
+
 	"bytes"
 	"encoding/json"
 	"errors"
@@ -31,6 +33,7 @@ type fetchContract struct {
 		Valid           []json.RawMessage `json:"valid"`
 		Invalid         []struct {
 			Name   string         `json:"name"`
+			Base   string         `json:"base"`
 			Change map[string]any `json:"change"`
 			Reason string         `json:"reason"`
 		} `json:"invalid"`
@@ -270,9 +273,19 @@ func TestContractInvalidRecipes(t *testing.T) {
 	}
 	for _, inv := range c.Recipe.Invalid {
 		t.Run(inv.Name, func(t *testing.T) {
+			// The base is the valid recipe named (the first when none is).
 			var doc map[string]any
-			if err := json.Unmarshal(c.Recipe.Valid[0], &doc); err != nil {
-				t.Fatal(err)
+			for _, raw := range c.Recipe.Valid {
+				var d map[string]any
+				if err := json.Unmarshal(raw, &d); err != nil {
+					t.Fatal(err)
+				}
+				if doc == nil || d["id"] == inv.Base {
+					doc = d
+				}
+			}
+			if inv.Base != "" && doc["id"] != inv.Base {
+				t.Fatalf("no valid recipe %s", inv.Base)
 			}
 			for k, v := range inv.Change {
 				set(t, doc, k, v)
@@ -325,7 +338,21 @@ func TestLicenceFiles(t *testing.T) {
 		}
 	}
 	for _, r := range embedded(t) {
-		for _, name := range []string{"APACHE-2.0.txt", "KOKORO-ATTRIBUTION.md"} {
+		want := []string{"APACHE-2.0.txt", "KOKORO-ATTRIBUTION.md"}
+		if r.Format == pack.FormatPiperONNX {
+			// A Piper voice: its own attribution, the licence texts of its
+			// chain and its model card (a downloaded licence file).
+			want = []string{"PIPER-" + strings.ToUpper(r.ID[strings.LastIndex(r.ID, "-")+1:]) + "-ATTRIBUTION.md"}
+			if !slices.ContainsFunc(r.Files, func(f RemoteFile) bool {
+				return f.Role == pack.RoleLicence && f.Name == "ATTRIBUTION-MODEL_CARD.md" && strings.HasSuffix(f.URL, "/MODEL_CARD")
+			}) {
+				t.Errorf("%s does not carry its model card", r.ID)
+			}
+			for _, l := range strings.Split(r.License, " AND ") {
+				want = append(want, l+".txt")
+			}
+		}
+		for _, name := range want {
 			if !slices.Contains(r.LicenceFiles, name) {
 				t.Errorf("%s does not carry %s", r.ID, name)
 			}

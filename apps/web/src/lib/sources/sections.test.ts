@@ -770,15 +770,37 @@ describe('speechSection (the natural voice)', () => {
 					version: '1.0-1939ad2a',
 					licence: 'Apache-2.0 AND BSD-3-Clause',
 					attribution: 'Kokoro-82M v1.0 by hexgrad'
+				},
+				packs: {}
+			},
+			{
+				lang: 'de',
+				voices: ['female' as const, 'male' as const],
+				pack: {
+					id: 'piper-de-kerstin',
+					version: '1',
+					licence: 'CC0-1.0 AND CC-BY-4.0',
+					attribution: 'Kerstin'
+				},
+				packs: {
+					female: {
+						id: 'piper-de-kerstin',
+						version: '1',
+						licence: 'CC0-1.0 AND CC-BY-4.0',
+						attribution: 'Kerstin'
+					},
+					male: { id: 'piper-de-thorsten', version: '1', licence: 'CC0-1.0', attribution: 'Thorsten' }
 				}
 			}
 		]
 	};
-	it('lists each language the server speaks with its pack, licence and attribution as stated', () => {
+	it('lists each pack the server speaks with (one per Piper voice), its licence and attribution as stated', () => {
 		const s = speechSection(status, speechCredits);
 		expect(s.offered).toBe(true);
 		expect(s.table.rows.map((r) => [r.name, r.language, r.version, r.license, r.attribution])).toEqual([
-			['kokoro-ja', 'ja', '1.0-1939ad2a', 'Apache-2.0 AND BSD-3-Clause', 'Kokoro-82M v1.0 by hexgrad']
+			['kokoro-ja', 'ja', '1.0-1939ad2a', 'Apache-2.0 AND BSD-3-Clause', 'Kokoro-82M v1.0 by hexgrad'],
+			['piper-de-kerstin', 'de', '1', 'CC0-1.0 AND CC-BY-4.0', 'Kerstin'],
+			['piper-de-thorsten', 'de', '1', 'CC0-1.0', 'Thorsten']
 		]);
 	});
 	it('offers no table when the voice is off or unknown, and always keeps the credits', () => {
@@ -797,6 +819,7 @@ describe('speechSection (the natural voice)', () => {
 			'cutlet',
 			'jpreprocess',
 			'naist-jdic',
+			'espeak-ng',
 			'ONNX Runtime',
 			'ort'
 		]);

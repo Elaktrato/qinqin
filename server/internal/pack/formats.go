@@ -60,6 +60,11 @@ const (
 	// named with its role in the manifest's files (docs/contracts/speech/,
 	// manifest.json).
 	FormatKokoroONNX = "kokoro-onnx-1"
+	// FormatPiperONNX is a speech pack of one Piper voice: a VITS ONNX
+	// model, its config (.onnx.json: the espeak-ng voice and the phoneme
+	// ids) and its model card, the model file naming the voice it speaks
+	// (docs/contracts/speech/manifest.json).
+	FormatPiperONNX = "piper-onnx-1"
 	// FormatFormsTSV is a form index pack: forms.tsv or forms.tsv.gz, form,
 	// lemma, part of speech, grammemes and an optional stressed form per line
 	// (docs/contracts/lemma/README.md, "Form index packs").
@@ -81,5 +86,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON, FormatFamiliesTSV,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatPiperONNX, FormatFormsTSV, FormatDecksJSON, FormatExamJSON, FormatFamiliesTSV,
 }

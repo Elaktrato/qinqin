@@ -1043,12 +1043,31 @@ carries `LICENSE`, `ATTRIBUTION.md` and, for Japanese, the dictionary's notices.
   The image carries their licence texts in `/usr/share/licenses/qinqin-speech/`.
 - **Left out on purpose:** misaki's word list `ja_words.txt` (no stated source), the phrase tables of pypinyin and
   phrase-pinyin-data (scraped and partly from CC-CEDICT) and sherpa-onnx's repack (it carries GPL espeak-ng data).
-  Chinese readings come from the card or your installed dictionaries. Spanish has no natural voice: every Spanish
-  front end available is GPL espeak-ng. Supertonic was not taken: its model licence (OpenRAIL-M) restricts use.
+  Chinese readings come from the card or your installed dictionaries. Supertonic was not taken: its model licence
+  (OpenRAIL-M) restricts use.
 
 The voices were graded C (Japanese) and D (Mandarin) when they were first checked; the owner accepted them as a model
 to compare your speech with. Details and the pinned files: `docs/sources.md`, "Speech packs (natural voice)", and
 `LICENSING.md`.
+
+## The natural voice (Piper voices)
+
+German and English speak with **Piper** voices from `rhasspy/piper-voices` at a fixed commit, one pack per voice:
+`piper-de-kerstin` (female; CC0 recordings, trained from a base model on NVIDIA's Hi-Fi TTS, CC BY 4.0),
+`piper-de-thorsten` (male; Thorsten-Voice by Thorsten Müller, CC0) and `piper-en-cori` (British, female; Cori Samuel's
+LibriVox recordings in Hi-Fi TTS, CC BY 4.0). Each voice was checked against its model card for a permissive licence
+over its whole training chain. Like the Kokoro packs they are never committed, bundled, in the image or in a release:
+the server downloads them when an administrator installs them, and each carries its licence texts, an
+`ATTRIBUTION.md` and the voice's model card. One pack per voice means a single voice can be removed on its own.
+
+- **The code that runs them:** the speech engine reads German and English into phonemes with Alpine's **espeak-ng**
+  1.52 (GPL-3.0-or-later, with pcaudiolib, GPL-3.0-or-later, and alsa-lib, LGPL-2.1-or-later), which qinqin's
+  AGPL-3.0-or-later code allows ([record 0012](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0012-server-speech-engine.md)).
+  The step from phonemes to a voice's input is qinqin's own Go code.
+- **No voice:** Croatian, Lithuanian, Malay and Korean have no Piper voice with a clean licence, so they use the AI
+  voice or the device voice. Spanish, Portuguese and Russian voices qualify and may follow.
+
+Details and the pinned files: `docs/sources.md`, "Speech packs (natural voice)", and `LICENSING.md`.
 
 ## Credits and the Sources page
 

@@ -1,13 +1,18 @@
 # Natural voice: speech synthesized on the server
 
-The **natural voice** is an optional voice the qinqin server makes itself: Kokoro-82M models in a small sidecar
-process next to the Go server. A client never runs a model and downloads nothing ahead of time: it asks its own server
+The **natural voice** is an optional voice the qinqin server makes itself: Kokoro-82M models and Piper voices in a
+small sidecar process next to the Go server. A client never runs a model and downloads nothing ahead of time: it asks its own server
 for a clip and plays an ordinary WAV file. The content security policy stays as it is. Plan:
 `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`.
 
 - Japanese: Kokoro-82M v1.0 (voices `jf_alpha` = `female`, `jm_kumo` = `male`), pack `kokoro-ja`.
 - Chinese: Kokoro-82M v1.1-zh (voices `zf_001` = `female`, `zm_010` = `male`), pack `kokoro-zh`.
-- Other languages (Spanish) have no natural voice: the device voice speaks, as before.
+- German: Piper voices `de_DE-kerstin-medium` (`female`, pack `piper-de-kerstin`) and `de_DE-thorsten-medium` (`male`,
+  pack `piper-de-thorsten`).
+- English: the Piper voice `en_GB-cori-medium` (`female`, British, pack `piper-en-cori`).
+- Other languages (Croatian, Lithuanian, Malay, Korean, and for now Spanish, Portuguese and Russian) have no natural
+  voice: the AI voice or the device voice speaks, as before. No Piper voice with a clean licence exists for hr, lt,
+  ms or ko; es, pt and ru have such voices and can follow as recipes.
 - Offline there is no natural voice. Clips already fetched in a session stay playable from the session's clip cache.
 - It reads every play button and read aloud where the device voice would speak (never instead of a recording or the
   AI voice: `audio/ai-voice.json` `order`), and in Say it it is the model's wave, Play the model playing the same clip
@@ -32,6 +37,7 @@ Owner code (built after this contract): `server/internal/speech/` (front ends, t
 | `fetch.json` | the pinned recipe shape and the admin routes: Available to install, fetch progress, the Speech settings | Go: `fetchpack`, `api`; web: the admin client |
 | `engine.json` | the sidecar protocol over stdin/stdout (server-internal) | Go: `speech/engine`; Rust: `speech-engine/tests/protocol.rs` |
 | `manifest.json` | the manifest of a `speech` pack (valid and invalid) | Go: `pack` |
+| `piper.json` | Piper: espeak-ng clauses → sentences of phonemes → a voice's ids, against piper-tts 1.9.2's own output | Go: `speech/piper` |
 
 Every fixture is also parsed and checked for consistency by `apps/web/tests/repo/speechContracts.test.ts` (it ties
 `zh-g2p.json`'s spoken tones to `tones/sandhi.json` and recomputes the cache keys and the WAV bytes).
@@ -41,13 +47,17 @@ Every fixture is also parsed and checked for consistency by `apps/web/tests/repo
 `GET /api/speech` says `enabled: true` only when all of these hold; otherwise every natural-voice control is hidden:
 
 - the sidecar was found at start (`QINQIN_SPEECH_ENGINE`, default `/usr/libexec/qinqin/qinqin-speech`) and speaks
-  protocol 1 (`engine.json`);
+  protocol 2 (`engine.json`); the Piper languages also need espeak-ng loaded in it (hello's `espeak`);
 - a usable `QINQIN_SECRET` is set (the clip key is derived from it, `cache.json`);
 - at least one speech pack is installed with its files present;
 - the administrator's switch "Offer the natural voice" is on (Server admin → Speech).
 
-`languages` lists only the languages with an installed pack. A learner's workspace setting `naturalVoice`
-(`settings/workspace-settings.json`: `female` default, `male`, `off`) picks the voice; `off` means "Device voice only".
+`languages` lists only the languages with an installed pack, one row each. A Kokoro language has both voices; a
+Piper language has the voices of its installed packs (one pack per voice), `female` first, and its `pack` is the
+first by id. A learner's workspace setting `naturalVoice` (`settings/workspace-settings.json`: `female` default,
+`male`, `off`) picks the voice; `off` means "Device voice only". Where the voice picked is not installed (German with
+only Thorsten), the server speaks with the language's first pack, and the client asks for it rather than falling back
+to the device voice.
 
 ## Requests and limits
 
@@ -56,7 +66,7 @@ white space collapsed to one space) and then counts code points (at most 200) an
 two pads; Kokoro's own limit is 510). With `entryId` the server reads the entry's written form and its first reading
 of the language after the same visibility check as `GET /api/entries/{id}` (a hidden entry is 404 `not_found`).
 
-The limits are in `api.json` `limits`: one synthesis per sidecar at a time and one sidecar per language; per user one
+The limits are in `api.json` `limits`: one synthesis per sidecar at a time and one sidecar per language (per voice for the Piper voices, each its own pack; a `phonemize` loads no model); per user one
 request in flight (a second waits behind it); a global queue of 16 waiting requests that wait at most 15 s
 (then 503 `speech_busy` with `Retry-After: 5`); a synthesis timeout of 30 s (the sidecar is killed and restarted on
 the next request); per user and rolling hour 120 new syntheses (cache misses) and 1,200 requests in all. A rate limit
@@ -86,6 +96,18 @@ finals `ii` after `z`/`c`/`s` and `iii` after `zh`/`ch`/`sh`/`r`, erhua `R`), fo
 Punctuation maps `。`→`.`, `，`/`、`→`,`, `？`→`?`, `！`→`!`; any other symbol is 422 `speech_no_reading`.
 `zh-g2p.json` `source` names the misaki file the map is copied from.
 
+**German and English, Piper** (`piper.json`). The sidecar's `phonemize` runs espeak-ng (the voice config's
+`espeak.voice`: `de`, `en-gb-x-rp`) and answers clauses: IPA phonemes, the clause's punctuation mark and whether it
+ends a sentence. Go joins them as piper-tts 1.9.2 does: language-switch flags such as `(en)` dropped, the mark
+appended, a space after a clause that does not end a sentence; a sentence's phonemes split into code points after NFD,
+the voice's `vowel_clusters` (diphthongs) merged; ids from the voice's `phoneme_id_map` as `^`, each phoneme followed
+by the pad `_`, `$`; a phoneme not in the map is dropped and counted. Each sentence is one synthesis (at most 2,048
+ids) with the voice's `inference` scales (`noise_scale`, `length_scale`, `noise_w`); each sentence's samples are
+scaled to a peak of 1 (piper-tts's default `normalize_audio`; silence stays silence), and sentences are joined with
+200 ms of silence. The clip keeps the voice's own sample rate (`audio.sample_rate`, 22,050 Hz for all three), and
+the guard (whose one retry synthesizes the same ids again) and the trim below apply. The cache key's model and voice are the `.onnx` and the `.onnx.json` SHA-256, and its ids are
+every sentence's ids in order.
+
 ## Model input, guard and audio (`kokoro.json`)
 
 Token ids are the characters of the phoneme string looked up in the pack's `tokenizer.json` `model.vocab`, wrapped in
@@ -98,7 +120,7 @@ samples) an RMS below 1e-4 is a failure; then the server retries once with `.` a
 failure is 502 `speech_failed`, and the client falls through to its next source. Up to 1 % non-finite samples are
 set to 0. Leading and trailing silence (|x| ≤ 0.001) is trimmed to at most 50 ms (1,200 samples at 24 kHz).
 
-A clip is WAV, 16-bit PCM, mono, 24,000 Hz. A sample is clamped to [-1, 1], multiplied by 32767 and rounded to the
+A clip is WAV, 16-bit PCM, mono, 24,000 Hz (a Piper clip: its voice's rate). A sample is clamped to [-1, 1], multiplied by 32767 and rounded to the
 nearest integer (ties away from zero).
 
 ## The clip cache (`cache.json`)
@@ -135,7 +157,8 @@ is read, capped and logged only as a line count and error codes.
 
 ## Packs and fetching (`fetch.json`, `manifest.json`)
 
-`kokoro-ja` and `kokoro-zh` are packs of type `speech`, format `kokoro-onnx-1`, that build no data package (clients
+`kokoro-ja` and `kokoro-zh` (format `kokoro-onnx-1`) and the Piper voices `piper-de-kerstin`, `piper-de-thorsten`
+and `piper-en-cori` (format `piper-onnx-1`, one pack per voice) are packs of type `speech` that build no data package (clients
 download nothing). They are not uploadable: an administrator installs them from Server admin → Packs → **Available to
 install**, which makes the server fetch every file from a pinned recipe embedded in the binary (HTTPS URL at a commit
 or tag, exact size, SHA-256; archive members likewise), or with `qinqin packs fetch <id> --out <dir>` followed by
@@ -147,7 +170,10 @@ The pack type joins `packages/pack-types.json` together with the server's pack-t
 
 A pack's files are stored under `<data>/packs/speech/<id>/<version>/`. The manifest (`manifest.json` here) lists each
 file with its role: one `model`, two `voice` files (one `female`, one `male`), one `tokenizer`, for `ja` exactly the
-nine naist-jdic files as `g2p-dict`, and the `licence` files.
+nine naist-jdic files as `g2p-dict`, and the `licence` files. A Piper pack has one `model` that states its `voice`, one
+`config` (the voice's `.onnx.json`) and the `licence` files: the voice's model card (`ATTRIBUTION-MODEL_CARD.md`, from
+the same pinned revision), the licence texts of its training chain and an attribution. No voice file, fixture or
+sample audio is in the repository, the image or a release: a voice is removed by deleting its recipe (ADR 0012).
 
 ## The sidecar (`engine.json`)
 
@@ -155,8 +181,9 @@ Server-internal: the Go server talks to `qinqin-speech` over its stdin and stdou
 length, a JSON header of that length (at most 64 KiB), then an optional binary payload whose length the header states
 (at most 32 MiB). The sidecar opens no socket, reads only `ORT_DYLIB_PATH` from its environment, gets the pack's files
 as absolute paths in `load` (from the server, `/proc/self/fd/N`: files it opened and handed over, so the sidecar can
-run as a user without access to the data directory), and answers every bad input with an error frame, never a panic. A protocol other than 1
-on `hello` hides the feature.
+run as a user without access to the data directory), and answers every bad input with an error frame, never a panic. A protocol other than 2
+on `hello` hides the feature. Protocol 2 added `phonemize`, the Piper `load` (`vits`) and `synth` (`scales`), and
+hello's `espeak`.
 
 ## Changelog
 

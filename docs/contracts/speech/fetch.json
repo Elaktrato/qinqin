@@ -3,11 +3,12 @@
  "rule": "speech/fetch",
  "note": "Pinned pack fetching and the admin routes (README.md, Packs and fetching). recipe: the shape of one entry of server/internal/fetchpack/recipes.json (embedded in the binary; the real recipes are written in task C2 from the plan's Pinned upstream inputs). Every route here is for an administrator's own session: a non-administrator gets 403 forbidden, an access token 403 token_not_allowed. Go: server/internal/fetchpack (recipe test), server/internal/api (admin fetch and speech routes); web: the admin client contract test (task D3); the fixture is parsed by apps/web/tests/repo/speechContracts.test.ts.",
  "recipe": {
-  "_doc": "url: HTTPS only, at a commit (Hugging Face resolve/<40 hex>/) or a release tag; bytes: the exact size, > 0; sha256: 64 lowercase hex, checked while streaming (the reader is capped at bytes + 1 first). archives: a .tar.gz whose members are extracted by exact name; every other member, a link, an absolute name or a .. segment is refused; a directory entry is skipped. licenceFiles: the names of the licence texts embedded in the binary (server/internal/fetchpack/licences/), copied into the pack. roles: model, voice (with voice female|male), tokenizer, g2p-dict, licence.",
-  "keys": ["id", "type", "language", "name", "version", "license", "attribution", "notice", "files", "archives", "licenceFiles"],
+  "_doc": "url: HTTPS only, at a commit (Hugging Face resolve/<40 hex>/) or a release tag; bytes: the exact size, > 0; sha256: 64 lowercase hex, checked while streaming (the reader is capped at bytes + 1 first). archives: a .tar.gz whose members are extracted by exact name; every other member, a link, an absolute name or a .. segment is refused; a directory entry is skipped. licenceFiles: the names of the licence texts embedded in the binary (server/internal/fetchpack/licences/), copied into the pack. format: kokoro-onnx-1 (a Kokoro model with two voices) or piper-onnx-1 (one Piper voice: its model, which states its voice, its config and its model card, downloaded as a licence file). roles: model (with voice female|male on a Piper model), voice (with voice female|male), tokenizer, g2p-dict, config, licence. Each Piper voice is a recipe of its own with its own attribution text, so one voice can be dropped alone.",
+  "keys": ["id", "type", "language", "name", "version", "license", "attribution", "notice", "format", "files", "archives", "licenceFiles"],
   "fileKeys": ["name", "role", "url", "bytes", "sha256"],
   "memberKeys": ["member", "name", "role", "bytes", "sha256"],
   "urlPatterns": [
+   "^https://huggingface\\.co/rhasspy/piper-voices/resolve/[0-9a-f]{40}/",
    "^https://huggingface\\.co/onnx-community/Kokoro-82M-v1\\.0-ONNX/resolve/[0-9a-f]{40}/",
    "^https://huggingface\\.co/onnx-community/Kokoro-82M-v1\\.1-zh-ONNX/resolve/[0-9a-f]{40}/",
    "^https://github\\.com/jpreprocess/jpreprocess/releases/download/v0\\.17\\.0/"
@@ -17,7 +18,7 @@
    {
     "id": "kokoro-zh", "type": "speech", "language": "zh", "name": "Kokoro Chinese voice", "version": "1.1-zh-6cc0f0d2",
     "license": "Apache-2.0", "attribution": "Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData",
-    "notice": "",
+    "notice": "", "format": "kokoro-onnx-1",
     "files": [
      {"name": "model_quantized.onnx", "role": "model", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/onnx/model_quantized.onnx", "bytes": 127356597, "sha256": "a39469be791eeaa3089c1ed5e58b8731d1f2462ea0e7dae2bc44388e58f973d8"},
      {"name": "zf_001.bin", "role": "voice", "voice": "female", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/voices/zf_001.bin", "bytes": 522240, "sha256": "0a89ec12bb93fb9c74077924daf02568baad64e1f869389f5aaee01a386035f8"},
@@ -30,7 +31,7 @@
    {
     "id": "kokoro-ja", "type": "speech", "language": "ja", "name": "Kokoro Japanese voice", "version": "1.0-1939ad2a",
     "license": "Apache-2.0 AND BSD-3-Clause", "attribution": "Kokoro-82M v1.0 by hexgrad (ONNX: onnx-community); naist-jdic (NAIST) via jpreprocess",
-    "notice": "",
+    "notice": "", "format": "kokoro-onnx-1",
     "files": [
      {"name": "model_quantized.onnx", "role": "model", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/onnx/model_quantized.onnx", "bytes": 92361116, "sha256": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478"},
      {"name": "jf_alpha.bin", "role": "voice", "voice": "female", "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/voices/jf_alpha.bin", "bytes": 522240, "sha256": "56b479360aad9f367aeb8cef908f9201cf48b4555e488c5f4590c9dfcd978bb6"},
@@ -54,6 +55,42 @@
      }
     ],
     "licenceFiles": ["APACHE-2.0.txt", "JPREPROCESS-LICENSE.txt", "NAIST-JDIC-NOTICE.txt", "KOKORO-ATTRIBUTION.md"]
+   },
+   {
+    "id": "piper-de-thorsten", "type": "speech", "language": "de", "name": "Piper German voice Thorsten (male)", "version": "1.5-6f75de49",
+    "license": "CC0-1.0", "attribution": "Piper voice de_DE-thorsten-medium (Open Home Foundation); recordings Thorsten-Voice by Thorsten Müller (CC0); rdh base model (CC0)",
+    "notice": "", "format": "piper-onnx-1",
+    "files": [
+     {"name": "de_DE-thorsten-medium.onnx", "role": "model", "voice": "male", "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx", "bytes": 63221984, "sha256": "fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f"},
+     {"name": "de_DE-thorsten-medium.onnx.json", "role": "config", "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx.json", "bytes": 6455, "sha256": "e5bb7410dcbbcc0be6f4544f6bc66612b315ab5cb3099ec44bb46d860bc7cca9"},
+     {"name": "ATTRIBUTION-MODEL_CARD.md", "role": "licence", "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/thorsten/medium/MODEL_CARD", "bytes": 427, "sha256": "c638118fb06eb07d59e60270097c250cf2de81a037320a8a6306fec652ad13b0"}
+    ],
+    "archives": [],
+    "licenceFiles": ["CC0-1.0.txt", "PIPER-THORSTEN-ATTRIBUTION.md"]
+   },
+   {
+    "id": "piper-de-kerstin", "type": "speech", "language": "de", "name": "Piper German voice Kerstin (female)", "version": "1.5-6f75de49",
+    "license": "CC0-1.0 AND CC-BY-4.0", "attribution": "Piper voice de_DE-kerstin-medium (Open Home Foundation); recordings kerstin (CC0); hifi_tts_92 base model on Hi-Fi TTS by NVIDIA Corporation, reader Cori Samuel (CC BY 4.0)",
+    "notice": "", "format": "piper-onnx-1",
+    "files": [
+     {"name": "de_DE-kerstin-medium.onnx", "role": "model", "voice": "female", "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx", "bytes": 63221984, "sha256": "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d"},
+     {"name": "de_DE-kerstin-medium.onnx.json", "role": "config", "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx.json", "bytes": 6390, "sha256": "cf620f4fa16400f7e49d16b08fda3979d50f12d245870c0657e3b2e7ebf05081"},
+     {"name": "ATTRIBUTION-MODEL_CARD.md", "role": "licence", "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/kerstin/medium/MODEL_CARD", "bytes": 388, "sha256": "839e83403012b52b1507510f28da2e782654b25d618aa99cabae5ae1a5e1a3b3"}
+    ],
+    "archives": [],
+    "licenceFiles": ["CC0-1.0.txt", "CC-BY-4.0.txt", "PIPER-KERSTIN-ATTRIBUTION.md"]
+   },
+   {
+    "id": "piper-en-cori", "type": "speech", "language": "en", "name": "Piper British English voice Cori (female)", "version": "1.5-6f75de49",
+    "license": "CC-BY-4.0", "attribution": "Piper voice en_GB-cori-medium (Open Home Foundation); recordings of Cori Samuel (LibriVox) in Hi-Fi TTS by NVIDIA Corporation (CC BY 4.0)",
+    "notice": "", "format": "piper-onnx-1",
+    "files": [
+     {"name": "en_GB-cori-medium.onnx", "role": "model", "voice": "female", "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/en/en_GB/cori/medium/en_GB-cori-medium.onnx", "bytes": 63221984, "sha256": "2e0a55e140de672aa19b182602b407607bd2e6c35fc6020c0b1516053c02e995"},
+     {"name": "en_GB-cori-medium.onnx.json", "role": "config", "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/en/en_GB/cori/medium/en_GB-cori-medium.onnx.json", "bytes": 6354, "sha256": "7204f5ead17759278419129290e51ebb414f09f7ac6cd0e567532592956bbbac"},
+     {"name": "ATTRIBUTION-MODEL_CARD.md", "role": "licence", "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/en/en_GB/cori/medium/MODEL_CARD", "bytes": 1171, "sha256": "b1cdf93d1b0586941518677eb69c4ebd2db65573c57daeb7e45d3a658aae6cb8"}
+    ],
+    "archives": [],
+    "licenceFiles": ["CC-BY-4.0.txt", "PIPER-CORI-ATTRIBUTION.md"]
    }
   ],
   "invalid": [
@@ -65,7 +102,10 @@
    {"name": "a sherpa repack", "change": {"files.0.url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_1.tar.bz2"}, "reason": "not an allowed source; no sherpa or espeak"},
    {"name": "a file name with a path", "change": {"files.2.name": "../zm_010.bin"}, "reason": "safe file names: no / except under naist-jdic/, no .."},
    {"name": "a voice without voice", "change": {"files.1.voice": null}, "reason": "a voice file states female or male"},
-   {"name": "an unknown licence file", "change": {"licenceFiles": ["GPL-3.0.txt"]}, "reason": "licence files are the embedded texts"}
+   {"name": "an unknown licence file", "change": {"licenceFiles": ["GPL-3.0.txt"]}, "reason": "licence files are the embedded texts"},
+   {"name": "a Piper voice from another repository", "base": "piper-de-thorsten", "change": {"files.0.url": "https://huggingface.co/someone/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/de/de_DE/thorsten/medium/de_DE-thorsten-medium.onnx"}, "reason": "not an allowed source"},
+   {"name": "a Piper model without its voice", "base": "piper-de-thorsten", "change": {"files.0.voice": null}, "reason": "a Piper model states female or male"},
+   {"name": "a Piper voice without its config", "base": "piper-de-thorsten", "change": {"files.1.role": "licence"}, "reason": "a Piper voice has exactly one config"}
   ]
  },
  "available": {
@@ -76,7 +116,10 @@
   "answers": [
    {"name": "nothing installed yet", "answer": {"enabled": true, "packs": [
     {"id": "kokoro-ja", "type": "speech", "language": "ja", "name": "Kokoro Japanese voice", "version": "1.0-1939ad2a", "bytes": 109893156, "license": "Apache-2.0 AND BSD-3-Clause", "attribution": "Kokoro-82M v1.0 by hexgrad (ONNX: onnx-community); naist-jdic (NAIST) via jpreprocess", "installed": false, "filesMissing": false, "state": "idle"},
-    {"id": "kokoro-zh", "type": "speech", "language": "zh", "name": "Kokoro Chinese voice", "version": "1.1-zh-6cc0f0d2", "bytes": 128406021, "license": "Apache-2.0", "attribution": "Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData", "installed": false, "filesMissing": false, "state": "idle"}
+    {"id": "kokoro-zh", "type": "speech", "language": "zh", "name": "Kokoro Chinese voice", "version": "1.1-zh-6cc0f0d2", "bytes": 128406021, "license": "Apache-2.0", "attribution": "Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData", "installed": false, "filesMissing": false, "state": "idle"},
+    {"id": "piper-de-thorsten", "type": "speech", "language": "de", "name": "Piper German voice Thorsten (male)", "version": "1.5-6f75de49", "bytes": 63228866, "license": "CC0-1.0", "attribution": "Piper voice de_DE-thorsten-medium (Open Home Foundation); recordings Thorsten-Voice by Thorsten Müller (CC0); rdh base model (CC0)", "installed": false, "filesMissing": false, "state": "idle"},
+    {"id": "piper-de-kerstin", "type": "speech", "language": "de", "name": "Piper German voice Kerstin (female)", "version": "1.5-6f75de49", "bytes": 63228762, "license": "CC0-1.0 AND CC-BY-4.0", "attribution": "Piper voice de_DE-kerstin-medium (Open Home Foundation); recordings kerstin (CC0); hifi_tts_92 base model on Hi-Fi TTS by NVIDIA Corporation, reader Cori Samuel (CC BY 4.0)", "installed": false, "filesMissing": false, "state": "idle"},
+    {"id": "piper-en-cori", "type": "speech", "language": "en", "name": "Piper British English voice Cori (female)", "version": "1.5-6f75de49", "bytes": 63229509, "license": "CC-BY-4.0", "attribution": "Piper voice en_GB-cori-medium (Open Home Foundation); recordings of Cori Samuel (LibriVox) in Hi-Fi TTS by NVIDIA Corporation (CC BY 4.0)", "installed": false, "filesMissing": false, "state": "idle"}
    ]}},
    {"name": "fetching switched off", "answer": {"enabled": false, "packs": []}}
   ]
@@ -107,12 +150,12 @@
  },
  "speech": {
   "route": "GET /api/admin/speech, PUT /api/admin/speech",
-  "_doc": "The Speech section of Server admin. enabled: the switch Offer the natural voice (PUT {enabled} sets it and answers the same shape; default on). engine: the start-time detection, available false with reason (missing, failed, protocol) and the sidecar's hello when found. secret: the QINQIN_SECRET state (ok, missing, invalid); without ok the natural voice is off. languages: one row per language that has a recipe: installed, engine (available for this language), process (running or idle). cacheBytes: the clip cache's size. DELETE /api/admin/speech/cache empties the cache (204). PUT and DELETE are maintenance class deny.",
+  "_doc": "The Speech section of Server admin. enabled: the switch Offer the natural voice (PUT {enabled} sets it and answers the same shape; default on). engine: the start-time detection, available false with reason (missing, failed, protocol) and the sidecar's hello when found (espeak: the espeak-ng version, empty when the engine cannot load it; then the languages of Piper voices alone show engine false). secret: the QINQIN_SECRET state (ok, missing, invalid); without ok the natural voice is off. languages: one row per language that has a recipe: installed, engine (available for this language), process (running or idle). cacheBytes: the clip cache's size. DELETE /api/admin/speech/cache empties the cache (204). PUT and DELETE are maintenance class deny.",
   "keys": ["enabled", "engine", "secret", "languages", "cacheBytes"],
   "languageKeys": ["lang", "installed", "engine", "process"],
   "answers": [
-   {"name": "running", "answer": {"enabled": true, "engine": {"available": true, "reason": "", "protocol": 1, "ortVersion": "1.30.0", "jpreprocess": "0.17.0"}, "secret": "ok", "languages": [{"lang": "ja", "installed": true, "engine": true, "process": "running"}, {"lang": "zh", "installed": false, "engine": true, "process": "idle"}], "cacheBytes": 7340032}},
-   {"name": "a build without the engine", "answer": {"enabled": true, "engine": {"available": false, "reason": "missing", "protocol": 0, "ortVersion": "", "jpreprocess": ""}, "secret": "ok", "languages": [{"lang": "ja", "installed": false, "engine": false, "process": "idle"}, {"lang": "zh", "installed": false, "engine": false, "process": "idle"}], "cacheBytes": 0}}
+   {"name": "running", "answer": {"enabled": true, "engine": {"available": true, "reason": "", "protocol": 2, "ortVersion": "1.30.0", "jpreprocess": "0.17.0", "espeak": "1.52.0"}, "secret": "ok", "languages": [{"lang": "de", "installed": false, "engine": true, "process": "idle"}, {"lang": "en", "installed": false, "engine": true, "process": "idle"}, {"lang": "ja", "installed": true, "engine": true, "process": "running"}, {"lang": "zh", "installed": false, "engine": true, "process": "idle"}], "cacheBytes": 7340032}},
+   {"name": "a build without the engine", "answer": {"enabled": true, "engine": {"available": false, "reason": "missing", "protocol": 0, "ortVersion": "", "jpreprocess": "", "espeak": ""}, "secret": "ok", "languages": [{"lang": "de", "installed": false, "engine": false, "process": "idle"}, {"lang": "en", "installed": false, "engine": false, "process": "idle"}, {"lang": "ja", "installed": false, "engine": false, "process": "idle"}, {"lang": "zh", "installed": false, "engine": false, "process": "idle"}], "cacheBytes": 0}}
   ],
   "put": [
    {"name": "switch off", "body": {"enabled": false}, "status": 200},

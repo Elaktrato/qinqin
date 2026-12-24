@@ -189,20 +189,24 @@ RUN --mount=type=bind,from=tessdata,source=/out,target=/tmp/tessdata-vert \
       && tesseract --list-langs 2>&1 | grep -qx jpn_vert \
       && chmod 0711 "$(command -v tesseract)"; \
     fi
-# The speech engine for the natural voice (Kokoro speech packs): Alpine's onnxruntime (MIT; with abseil-cpp,
-# Apache-2.0, protobuf and re2, BSD-3-Clause; libgcc, libstdc++ and icu come with Tesseract already) and the
+# The speech engine for the natural voice (Kokoro and Piper speech packs): Alpine's onnxruntime (MIT; with abseil-cpp,
+# Apache-2.0, protobuf and re2, BSD-3-Clause; libgcc, libstdc++ and icu come with Tesseract already), Alpine's
+# espeak-ng for the Piper voices' phonemes (GPL-3.0-or-later, with pcaudiolib, GPL-3.0-or-later, and alsa-lib,
+# LGPL-2.1-or-later; allowed since the code is AGPL, ADR 0012; it never plays sound) and the
 # qinqin-speech binary from the speech stage, where the server looks for it (QINQIN_SPEECH_ENGINE's default), with its
 # licence texts in /usr/share/licenses/qinqin-speech. It is inert until an administrator installs a speech pack and
-# turns the voice on: no process runs and no port opens. About 58 MB with the OCR packages (69 MB without); CI's image
-# scan (security.yml) covers it, since that build keeps this default. --build-arg WITH_SPEECH=0 leaves it out, and the
-# natural voice is then hidden. Unpinned packages, as with Tesseract above.
+# turns the voice on: no process runs and no port opens. About 58 MB with the OCR packages (69 MB without), and about
+# 20 MB more for espeak-ng and its data; CI's image scan (security.yml) covers it, since that build keeps this default.
+# --build-arg WITH_SPEECH=0 leaves it out, and the natural voice is then hidden. No voice is in the image: an
+# administrator fetches each pack. Unpinned packages, as with Tesseract above.
 ARG WITH_SPEECH=1
 RUN --mount=type=bind,from=speech,source=/out,target=/tmp/speech \
     if [ "$WITH_SPEECH" = "1" ]; then \
-      apk add --no-cache onnxruntime \
+      apk add --no-cache onnxruntime espeak-ng \
       && install -D -m 0711 /tmp/speech/qinqin-speech /usr/libexec/qinqin/qinqin-speech \
       && mkdir -p /usr/share/licenses/qinqin-speech && cp -R /tmp/speech/licenses/. /usr/share/licenses/qinqin-speech/ \
-      && /usr/libexec/qinqin/qinqin-speech --version | grep -q '"ortVersion":"1\.30\.'; \
+      && /usr/libexec/qinqin/qinqin-speech --version | grep -q '"ortVersion":"1\.30\.' \
+      && /usr/libexec/qinqin/qinqin-speech --version | grep -q '"espeak":"1\.52\.'; \
     fi
 COPY --from=build /out/qinqin /usr/local/bin/qinqin
 COPY --from=build /out/licenses /usr/share/licenses/qinqin-go

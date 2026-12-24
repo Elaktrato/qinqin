@@ -17,7 +17,11 @@ const STATUS = {
 		{
 			lang: 'zh',
 			voices: ['female', 'male'],
-			pack: { id: 'kokoro-zh', version: '1.1-zh-6cc0f0d2', licence: 'Apache-2.0', attribution: 'Kokoro' }
+			pack: { id: 'kokoro-zh', version: '1.1-zh-6cc0f0d2', licence: 'Apache-2.0', attribution: 'Kokoro' },
+			packs: {
+				female: { id: 'kokoro-zh', version: '1.1-zh-6cc0f0d2', licence: 'Apache-2.0', attribution: 'Kokoro' },
+				male: { id: 'kokoro-zh', version: '1.1-zh-6cc0f0d2', licence: 'Apache-2.0', attribution: 'Kokoro' }
+			}
 		}
 	],
 	maxTextRunes: 200
@@ -78,6 +82,24 @@ afterEach(() => {
 });
 
 describe('NaturalVoice: the status', () => {
+	it('credits the pack of the voice that speaks: its own, else the language first pack', async () => {
+		const kerstin = { id: 'piper-de-kerstin', version: '1', licence: 'CC0-1.0 AND CC-BY-4.0', attribution: 'K' };
+		const thorsten = { id: 'piper-de-thorsten', version: '1', licence: 'CC0-1.0', attribution: 'T' };
+		const de = {
+			lang: 'de',
+			voices: ['female', 'male'],
+			pack: kerstin,
+			packs: { female: kerstin, male: thorsten }
+		};
+		const en = { lang: 'en', voices: ['female'], pack: kerstin, packs: { female: kerstin } };
+		const s = setup({ status: [{ enabled: true, languages: [de, en], maxTextRunes: 200 }] });
+		await s.voice.getSpeechStatus();
+		expect(s.voice.pack('de', 'male')?.id).toBe('piper-de-thorsten');
+		expect(s.voice.pack('de', 'female')?.id).toBe('piper-de-kerstin');
+		expect(s.voice.pack('en', 'male')?.id).toBe('piper-de-kerstin');
+		expect(s.voice.pack('de')?.id).toBe('piper-de-kerstin');
+	});
+
 	it('is read once per session, also when asked twice at once, and offers only the listed languages', async () => {
 		const s = setup();
 		await Promise.all([s.voice.getSpeechStatus(), s.voice.getSpeechStatus()]);

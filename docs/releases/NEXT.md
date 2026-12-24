@@ -24,6 +24,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   ones first: the word, a pause to answer in your head, then its meaning, read in the language it is written in,
   optionally the word again and an example sentence with its translation. Play, pause and skip from the page or the
   lock-screen controls; the screen stays on while it plays. Nothing is graded.
+- **A natural voice for German and English.** Server admin → Packs → Available to install now offers Piper voices:
+  Kerstin (female) and Thorsten (male) for German, Cori (female, British) for English, one pack per voice (about
+  63 MB each). The server makes the speech itself, so play buttons, Say it and Listen hands-free sound the same on
+  every device. Croatian, Lithuanian, Malay and Korean have no such voice yet and keep the AI or device voice.
 - **Sound pairs.** A new listening drill in Practice for Korean, German, Russian, Spanish, European Portuguese and
   Japanese: a word plays with no text and you pick it among two or three words that differ in one sound (불 · 뿔 · 풀,
   Miete · Mitte, был · бил, pero · perro, mala · malha, おばさん · おばあさん). Afterwards you can play the words side

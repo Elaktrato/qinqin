@@ -120,9 +120,17 @@ type Descriptor struct {
 	// must use it and no other type may ("" the type uses the shared
 	// formats). It must be one of Formats.
 	Format string
+	// AltFormat is a second format of the type's own ("" none): a speech
+	// pack is a Kokoro pack or a Piper voice.
+	AltFormat string
 	// LocalColumn: the registry has a local column (#299); a local pack
 	// (the server's own copy of a user's file) builds no data package.
 	LocalColumn bool
+}
+
+// owns reports whether format is one of the type's own formats.
+func (d Descriptor) owns(format string) bool {
+	return d.Format != "" && (format == d.Format || (d.AltFormat != "" && format == d.AltFormat))
 }
 
 // LanguageColumn is the registry column of the type's languages: language,
@@ -159,7 +167,7 @@ var All = []Descriptor{
 	{Type: TypeCourse, Registry: "course_packs", Languages: One, Uploadable: true, Format: FormatCourseJSON},
 	{Type: TypeOrigins, Registry: "origin_packs", Languages: One, Uploadable: true, Format: FormatOriginsJSONL},
 	{Type: TypePitch, Registry: "pitch_packs", Languages: One, Uploadable: true, Package: "pitch", Format: FormatPitchTSV},
-	{Type: TypeSpeech, Registry: "speech_packs", Languages: One, Uploadable: false, Format: FormatKokoroONNX},
+	{Type: TypeSpeech, Registry: "speech_packs", Languages: One, Uploadable: false, Format: FormatKokoroONNX, AltFormat: FormatPiperONNX},
 	{Type: TypeGlyphForms, Registry: "glyph_form_packs", Languages: None, Uploadable: true, Format: FormatGlyphFormsSVG},
 	{Type: TypeLemmaForms, Registry: "lemma_form_packs", Languages: One, Uploadable: true, Format: FormatFormsTSV},
 	{Type: TypeDecks, Registry: "deck_packs", Languages: One, Uploadable: true, Format: FormatDecksJSON},

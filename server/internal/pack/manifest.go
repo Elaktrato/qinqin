@@ -42,14 +42,18 @@ func known(typ string) bool {
 }
 
 func ownFormatError(d Descriptor, m Manifest) error {
+	own := d.Format
+	if d.AltFormat != "" {
+		own = d.Format + " or " + d.AltFormat
+	}
 	return fmt.Errorf("manifest: a %s pack has the format %s, and %s is for %s packs only (type %s, format %s)",
-		d.Type, d.Format, d.Format, d.Type, m.Type, m.Format)
+		d.Type, own, own, d.Type, m.Type, m.Format)
 }
 
 // ownFormat returns the type that has format as its own format (Descriptor.Format).
 func ownFormat(format string) (Descriptor, bool) {
 	for _, d := range All {
-		if d.Format != "" && d.Format == format {
+		if d.owns(format) {
 			return d, true
 		}
 	}
@@ -137,7 +141,7 @@ func (m Manifest) Validate() error {
 	}
 	// A type with a format of its own uses only it, and no other type uses
 	// it; the manifest's type is checked first.
-	if d, _ := lookupPackType(m.Type); d.Format != "" && m.Format != d.Format {
+	if d, _ := lookupPackType(m.Type); d.Format != "" && !d.owns(m.Format) {
 		return ownFormatError(d, m)
 	}
 	if d, ok := ownFormat(m.Format); ok && d.Type != m.Type {

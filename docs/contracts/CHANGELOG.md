@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Piper voices for German and English (contract 304)
+
+- **`speech/manifest.json`**: a speech pack may be format **`piper-onnx-1`**, one Piper voice per pack (language
+  `de`, `en`, `es`, `pt` or `ru`): one `model` stating its `voice`, the new role **`config`** (the voice's
+  `.onnx.json`) and `licence` files. **`speech/fetch.json`**: recipes gain **`format`**; the three Piper recipes
+  `piper-de-kerstin`, `piper-de-thorsten`, `piper-en-cori` (Hugging Face `rhasspy/piper-voices` at a pinned commit);
+  the Speech admin's `engine` gains **`espeak`** (the espeak-ng version, empty when the engine cannot load it), and
+  `de` and `en` join its languages. **`speech/engine.json`**: protocol **2** (hello's `espeak`, `phonemize`, the Piper
+  `load` with `vits` and `synth` with `scales`). New fixture **`speech/piper.json`** (espeak-ng clauses → Piper ids).
+- **`speech/api.json`** status: a Piper language lists the voices of its installed packs (one or both); a client
+  asks for the learner's voice and the server speaks with the language's first pack when that voice is not installed.
 ## Word families (contract 303)
 
 - **New `docs/contracts/families/`**: the `families` pack type (format `families-tsv`: `families.tsv` or

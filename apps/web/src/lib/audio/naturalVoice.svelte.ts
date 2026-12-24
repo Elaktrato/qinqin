@@ -10,6 +10,7 @@ import {
 	fetchSpeechClip,
 	fetchSpeechStatus,
 	requestSpeech,
+	isVoice,
 	SPEECH_MAX_TEXT_RUNES,
 	speechOff,
 	type SpeakBody,
@@ -168,9 +169,11 @@ export class NaturalVoice implements NaturalSpeech {
 		return languageOf(this.status, lang) !== null;
 	}
 
-	/** The pack behind `lang`'s voice (for the credit), or null. */
-	pack(lang: string): SpeechLanguage['pack'] | null {
-		return languageOf(this.status, lang)?.pack ?? null;
+	/** The pack that speaks `voice` in `lang` (for the credit): the voice's own, else the language's first; or null. */
+	pack(lang: string, voice?: SpeechVoice): SpeechLanguage['pack'] | null {
+		const language = languageOf(this.status, lang);
+		if (language === null) return null;
+		return (voice === undefined ? undefined : language.packs?.[voice]) ?? language.pack;
 	}
 
 	/** usable: a play may try the natural voice for `lang` now (offered, chosen, online, not cooling down). */
@@ -220,7 +223,9 @@ export class NaturalVoice implements NaturalSpeech {
 		if (!this.online || this.cooling) return null;
 		const status = await this.getSpeechStatus();
 		const language = languageOf(status, req.lang);
-		if (language === null || !language.voices.includes(voice)) return null;
+		// A language without the voice asked for (a Piper language with one voice installed) speaks with the server's
+		// pick, its first voice: the natural voice still beats the device's.
+		if (language === null || language.voices.length === 0 || !isVoice(voice)) return null;
 		if (body.text !== undefined && [...body.text].length > (status?.maxTextRunes ?? SPEECH_MAX_TEXT_RUNES))
 			return null;
 		for (let attempt = 0; attempt < 2; attempt++) {

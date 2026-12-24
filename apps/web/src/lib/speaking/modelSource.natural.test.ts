@@ -202,7 +202,11 @@ describe('the natural clip’s bytes, never a fetch of its blob: URL (the CSP’
 			{
 				lang: 'zh',
 				voices: ['female', 'male'],
-				pack: { id: 'kokoro-zh', version: '1', licence: 'Apache-2.0', attribution: 'Kokoro' }
+				pack: { id: 'kokoro-zh', version: '1', licence: 'Apache-2.0', attribution: 'Kokoro' },
+				packs: {
+					female: { id: 'kokoro-zh', version: '1', licence: 'Apache-2.0', attribution: 'Kokoro' },
+					male: { id: 'kokoro-zh', version: '1', licence: 'Apache-2.0', attribution: 'Kokoro' }
+				}
 			}
 		],
 		maxTextRunes: 200

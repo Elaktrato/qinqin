@@ -6198,6 +6198,7 @@ interface SpeechEngineBody {
 	protocol: number;
 	ortVersion: string;
 	jpreprocess: string;
+	espeak: string;
 }
 ```
 
@@ -6255,6 +6256,7 @@ interface SpeechStatusLanguage {
 	lang: string;
 	voices: string[];
 	pack: SpeechPackBody;
+	packs: Record<string, SpeechPackBody>;
 }
 ```
 

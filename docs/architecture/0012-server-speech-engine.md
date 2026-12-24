@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #519. The Say it integration (the `natural` model source after the AI voice, Play the model playing the
+Touched by: #519; revised 2026-12-24 (Piper voices, espeak-ng). The Say it integration (the `natural` model source after the AI voice, Play the model playing the
 same clip, every play button and read aloud) is built on #519's merged code; a later change to #519 that changes what
 this record names updates it.
 
@@ -38,7 +38,35 @@ The owner's decisions of 2026-12-09:
 - **The order, on every platform, Android included:** clip → AI voice → the server's natural voice → device voice →
   none. The natural voice comes before Android's own voice, so the model sounds the same on every device.
 - **Not taken:** Supertonic, because its model licence is OpenRAIL-M (use restrictions); a Spanish natural voice,
-  because every Spanish grapheme-to-phoneme front end is GPL espeak-ng, so Spanish stays on the device voice.
+  because every Spanish grapheme-to-phoneme front end is GPL espeak-ng, so Spanish stays on the device voice. (Revised
+  on 2026-12-24, below: the code is AGPL now, and espeak-ng is allowed.)
+
+### Revision of 2026-12-24: Piper voices and espeak-ng
+
+The owner asked for machine voices for German and English (the study languages without a Kokoro voice) and approved
+Piper voices on 2026-12-24. Why the earlier "no" to GPL software no longer holds: in 2026-12-09 qinqin's code was MIT,
+and loading GPL-3.0 espeak-ng into the sidecar would have put a GPL library into an MIT program's image. Since PR 964
+the code is AGPL-3.0-or-later (`LICENSING.md`), which is compatible with GPL-3.0-or-later, so the sidecar may load
+`libespeak-ng` (GPL-3.0-or-later, Alpine's `espeak-ng` package, with `pcaudiolib` GPL-3.0-or-later and `alsa-lib`
+LGPL-2.1-or-later). The image ships their licence texts (`speech-engine/licences/alpine/`).
+
+- **Voices:** Piper VITS voices (format `piper-onnx-1`) whose whole training chain is permissively licensed, each
+  checked against its model card at a pinned revision of `rhasspy/piper-voices`: German `de_DE-thorsten-medium` (male,
+  CC0), `de_DE-kerstin-medium` (female, CC0 and CC BY 4.0) and British English `en_GB-cori-medium` (female, CC BY 4.0).
+  `PiperLanguages` (de, en, es, pt, ru) names the languages for which such voices exist; Spanish, Portuguese and
+  Russian voices can follow as recipes alone.
+- **One pack per voice:** so a single voice can be dropped on its own if a licence question comes up. Git holds only
+  each voice's download address, size, SHA-256 and licence texts (`recipes.json`, `licences/`); no voice, test fixture
+  or sample audio is committed, baked into the image or attached to a release. Removing a voice is deleting its recipe.
+- **No voice for Croatian:** there is no Piper voice with a clean licence for hr (nor lt, ms or ko). Those languages
+  keep the AI voice or the device voice, in the usual order.
+- **What runs where:** espeak-ng is a C library, and the Go server stays pure Go, so the sidecar loads it (by its soname,
+  at run time, like ONNX Runtime) and does one more piece of language work: espeak-ng's own text-to-phonemes, clause by
+  clause (`phonemize`). Turning phonemes into Piper's ids (the voice's id map, diphthong merging, sentence silence) is
+  Go (`server/internal/speech/piper`), checked against Piper's own output (`docs/contracts/speech/piper.json`). The
+  sidecar protocol is 2: hello reports the espeak-ng version (null when it cannot load it; the Piper languages are then
+  hidden).
+- **The image** grows by about 20 MB more (espeak-ng and its data) with `WITH_SPEECH=1`.
 
 ## Decision
 
@@ -58,12 +86,13 @@ The rules that follow:
   `CGO_ENABLED=0` as before. The sidecar is optional: it is found at start by `Detect` (in
   `server/internal/speech/engine`), like Tesseract, and without it, without a pack or with the admin switch off the
   feature is hidden. A protocol the server does not know hides the feature too.
-- **The sidecar does no language work.** It does three things (`docs/contracts/speech/engine.json`): read Japanese text
-  into jpreprocess NJD lines, load a model with its voices, and synthesize token ids. Everything else is Go, in
+- **The sidecar does no language work of its own.** It does these things (`docs/contracts/speech/engine.json`): read
+  Japanese text into jpreprocess NJD lines, read German or English text into espeak-ng's phonemes (the revision above),
+  load a Kokoro model with its voices or a Piper voice, and synthesize ids. Everything else is Go, in
   `server/internal/speech/`: the Japanese and Chinese front ends (a port of misaki, Apache-2.0, in
   `server/internal/speech/frontend/`), Kokoro's tokens and voice style, the quality guard, WAV, the clip cache, the
   queue and the limits.
-- **The boundary is narrow.** The `Manager` (`NewManager`) starts one process per language on its first request, with
+- **The boundary is narrow.** The `Manager` (`NewManager`) starts one process per language (one per voice for Piper packs) on its first request, with
   an empty environment except `ORT_DYLIB_PATH`, in `/`, with no arguments; it opens the pack's files itself
   (`openPack`, `server/internal/speech/engine/packfiles.go`) and hands them over as descriptors from fd 3 on, which a load names `/proc/self/fd/N`, so the
   process needs no access to the data directory and runs as the helpers' user (#622, `server/internal/helperproc`); frames are size-capped on both sides; a request is killed after 30 seconds, a
@@ -110,7 +139,9 @@ The rules that follow:
 - Not allowed: cgo or a native library loaded into the Go server; an engine, wasm or `'wasm-unsafe-eval'` in the web
   app; the sidecar opening a socket, reading a user id or receiving a path outside its pack; the text in a URL, log,
   metric, error or cache row; a model, voice, dictionary or generated audio committed to the repository or baked into
-  the image; a fetch nobody asked for; a GPL front end (espeak-ng).
+  the image or a release; a fetch nobody asked for; a front end or voice under a licence that is not compatible with
+  AGPL-3.0-or-later, or a voice whose training chain includes a non-commercial or unclear licence; two voices in one
+  Piper pack.
 
 ## Enforcement
 
@@ -129,5 +160,8 @@ The rules that follow:
   default, no `download-binaries`); the `speech-engine` workflow runs the Rust tests, `cargo clippy` and the crate
   licence check (`scripts/check-licences.mjs` cargo mode) and keeps `speech-engine/THIRD-PARTY.md` current.
 - `scripts/check-sources.mjs` (rule k) keeps `docs/sources.md` naming each speech pack, its licence and its pins.
+- `server/internal/pack/manifest_speech_test.go` (one model with its voice, one config per Piper pack) and
+  `server/internal/speech/piper/piper_contract_test.go` (ids equal to Piper's own) follow the contract; the
+  `speech-engine` workflow installs Alpine's espeak-ng and fails unless the binary loads it.
 - Review: that a new speech feature keeps the text out of logs and URLs, and that nothing in the web app starts making
   speech itself.
