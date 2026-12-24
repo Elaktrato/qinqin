@@ -49,6 +49,7 @@ plugins/data/jmdict-de
 plugins/data/jmdict-es
 plugins/data/kanjidic2
 plugins/data/kanjivg-components
+plugins/data/ko-de-ai
 plugins/data/ko-frequency
 plugins/data/ko-levels
 plugins/data/ko-sentences-tatoeba-de

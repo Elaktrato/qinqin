@@ -94,13 +94,17 @@ func applyOverrides(pack string, lines []glossLine, ovs []*override) ([]glossLin
 			}
 		}
 		var senses [][]string
+		var origin []int
 		for i, s := range l.Senses {
 			if !drop[i] {
 				senses = append(senses, s)
+				if i < len(l.origin) {
+					origin = append(origin, l.origin[i])
+				}
 			}
 		}
 		if len(senses) > 0 {
-			l.Senses = senses
+			l.Senses, l.origin = senses, origin
 			out = append(out, l)
 		}
 	}

@@ -380,6 +380,10 @@ type glossLine struct {
 	// loan marks a loanword (its English may be its romanization: 라디오
 	// radio), whose senses are never romanizations (pruneSenses).
 	loan bool
+	// origin is, per sense, the index of the krdict sense it came from (the
+	// AI input batches pair a sense with its definitions by it); overrides
+	// and pruneSenses keep it in step with Senses.
+	origin []int
 }
 
 // Limits of a meaning line, as the glosses-json importer's.
@@ -415,7 +419,8 @@ func meanings(lines []built, language string, st *meaningStats) []glossLine {
 	for _, b := range lines {
 		l, e := b.line, b.src
 		var senses [][]string
-		for _, s := range e.Senses {
+		var origin []int
+		for si, s := range e.Senses {
 			var eq feats
 			for _, q := range s.Equivalents {
 				if q.Feats.get("language") == language {
@@ -440,6 +445,7 @@ func meanings(lines []built, language string, st *meaningStats) []glossLine {
 			gs := splitGlosses(lemma, st)
 			if len(gs) > 0 {
 				senses = append(senses, gs)
+				origin = append(origin, si)
 			}
 		}
 		if len(senses) == 0 {
@@ -448,13 +454,13 @@ func meanings(lines []built, language string, st *meaningStats) []glossLine {
 		}
 		if len(senses) > maxSenses {
 			st.cut += len(senses) - maxSenses
-			senses = senses[:maxSenses]
+			senses, origin = senses[:maxSenses], origin[:maxSenses]
 		}
 		if utf8.RuneCountInString(l.Written) > maxWordRunes {
 			st.longWord++
 			continue
 		}
-		g := glossLine{Word: l.Written, Key: l.Key, Senses: senses, loan: l.Attrs["originKind"] == "loan"}
+		g := glossLine{Word: l.Written, Key: l.Key, Senses: senses, loan: l.Attrs["originKind"] == "loan", origin: origin}
 		if len(l.Readings) > 0 && utf8.RuneCountInString(l.Readings[0].Value) <= maxWordRunes {
 			g.Reading = l.Readings[0].Value
 		}

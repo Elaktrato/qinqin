@@ -54,7 +54,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   own, not TOPIK levels. The dictionary, its meanings, the levels, the frequency list and the example sentences are
   remote packs that `make data` and the image fetch; everything else comes with the server. What was written for
   qinqin was written by an AI model and reviewed by agents acting as native Korean teachers, not yet by a person. German
-  meanings for Korean words are not there yet (a German interface shows the English ones). In detail:
+  meanings for the 11,094 beginner and intermediate words were written by an AI model (pack `ko-de-ai`, labelled AI)
+  and reviewed word by word by AI agents acting as teachers, not by a person. In detail:
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
