@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 
+	"qinqin/internal/dbx"
 	"qinqin/internal/pack"
 )
 
@@ -64,7 +65,7 @@ func installedPacks(ctx context.Context, db *sql.DB) (map[packKey]*Pack, error) 
 }
 
 // counts runs a query answering (key, rows) pairs.
-func counts[K comparable](ctx context.Context, db *sql.DB, q string) (map[K]int64, error) {
+func counts[K comparable](ctx context.Context, db dbx.Querier, q string) (map[K]int64, error) {
 	rows, err := db.QueryContext(ctx, q)
 	if err != nil {
 		return nil, err

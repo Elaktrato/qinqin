@@ -39,7 +39,14 @@ func stringCounts(ctx context.Context, db *sql.DB, table, q string, want func(pa
 // wants only the packs that are not installed, usually none, and then
 // reads no form.
 func lemmaFormCounts(ctx context.Context, db *sql.DB, q string, want func(pack string) bool) (map[string]int64, error) {
-	rows, err := db.QueryContext(ctx, `SELECT id, pack_id FROM lemma_form_lemmas ORDER BY id`)
+	// One read transaction: the runs and the forms they count are of the
+	// same moment (a reinstall in between can reuse freed lemma ids).
+	tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	rows, err := tx.QueryContext(ctx, `SELECT id, pack_id FROM lemma_form_lemmas ORDER BY id`)
 	if err != nil {
 		return nil, err
 	}
@@ -58,7 +65,7 @@ func lemmaFormCounts(ctx context.Context, db *sql.DB, q string, want func(pack s
 		runs = append(runs, lemmaRun{pack: pid, lo: id, hi: id})
 		if len(runs) > maxLemmaRuns {
 			rows.Close()
-			return counts[string](ctx, db, q)
+			return counts[string](ctx, tx, q)
 		}
 	}
 	rows.Close()
@@ -83,7 +90,7 @@ func lemmaFormCounts(ctx context.Context, db *sql.DB, q string, want func(pack s
 	for i := range n {
 		dest[i] = &n[i]
 	}
-	if err := db.QueryRowContext(ctx, `SELECT `+strings.Join(sums, ", ")+` FROM lemma_forms`, args...).Scan(dest...); err != nil {
+	if err := tx.QueryRowContext(ctx, `SELECT `+strings.Join(sums, ", ")+` FROM lemma_forms`, args...).Scan(dest...); err != nil {
 		return nil, err
 	}
 	for i, r := range runs {

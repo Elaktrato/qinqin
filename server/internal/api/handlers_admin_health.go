@@ -24,6 +24,9 @@ type healthState struct {
 	mu        sync.Mutex
 	repairing map[string]bool
 	last      healthCounts
+	// gen counts the repairs that ended or began: a run that saw another
+	// generation keeps no counts (they may predate the repair).
+	gen uint64
 }
 
 // healthCounts is the summary of a quick run: when it ran and the view of
@@ -46,11 +49,16 @@ func (s *adminAPI) quickHealth(r *http.Request, dial func(ctx context.Context, n
 	st := &s.health
 	st.run.Lock()
 	defer st.run.Unlock()
+	st.mu.Lock()
+	gen := st.gen
+	st.mu.Unlock()
 	rep := doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
 		Now: s.now, Mode: doctor.Quick, Request: view, Dial: dial})
 	if r.Context().Err() == nil {
 		st.mu.Lock()
-		st.last = healthCounts{at: s.now(), view: *view, summary: rep.Summary}
+		if st.gen == gen {
+			st.last = healthCounts{at: s.now(), view: *view, summary: rep.Summary}
+		}
 		st.mu.Unlock()
 	}
 	return rep
@@ -68,11 +76,18 @@ func (st *healthState) recentCounts(view doctor.RequestView, now time.Time) (doc
 	return l.summary, true
 }
 
-// forget drops the kept counts: a repair changes what the checks find.
+// forget drops the kept counts, and those of a run going on now: a repair
+// changes what the checks find. A repair calls it when it starts and when it
+// ends.
 func (st *healthState) forget() {
 	st.mu.Lock()
-	st.last = healthCounts{}
+	st.forgetLocked()
 	st.mu.Unlock()
+}
+
+func (st *healthState) forgetLocked() {
+	st.last = healthCounts{}
+	st.gen++
 }
 
 // WithPackRoots names the seed roots (QINQIN_PACKS or plugins/data and its
@@ -165,6 +180,7 @@ func (s *adminAPI) handleAdminHealthRepair(w http.ResponseWriter, r *http.Reques
 	s.health.forget()
 	if in.Repair == doctor.RepairCheckpoint {
 		out, err := rp.Run(r.Context(), in.Repair)
+		s.health.forget()
 		if err != nil {
 			writeInternal(w, r, err)
 			return
@@ -195,7 +211,7 @@ func (s *adminAPI) handleAdminHealthRepair(w http.ResponseWriter, r *http.Reques
 		}
 		st.mu.Lock()
 		delete(st.repairing, name)
-		st.last = healthCounts{}
+		st.forgetLocked()
 		done := s.test.healthDone
 		st.mu.Unlock()
 		if done != nil {
