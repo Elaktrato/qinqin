@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Graded stories in chapters (contract 293)
+
+- **`graded/format.json`**: a graded text may be a story in chapters: `chapters` (2–12 `{title, paragraphs,
+  glosses}`) instead of the text's own `paragraphs` and `glosses`, at most 20 names; each chapter is held to the story's
+  level on its own (`graded/README.md`, Level rule). New valid and refused cases.
+- **`graded/catalogue.json`, `GET /api/library/graded`**: every entry gains `chapters` (1 for a short text); a story's
+  `length` and `glosses` are all its chapters'. A story is imported as a book with one chapter per story chapter.
+
 ## HSK 5 and 6: cloze and paragraph order (contract 292)
 
 - **Exam packs** (`exam-packs/README.md`, Question types and Items): two HSK reading types. `cloze` is a text item

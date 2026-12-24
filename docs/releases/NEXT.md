@@ -34,6 +34,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   study (the 68 the polite-form drill knows and every word in -하다): type the polite (해요체) or formal (합니다체)
   present or past, or, switched on in Settings, the connecting forms -고 and -아서/-어서 (먹고, 먹어서). Letters typed
   one by one count as the syllables they spell.
+- **Longer graded stories in chapters.** Beside the short texts, the graded readers now have stories in four or five
+  chapters: in Chinese a trip to Xi'an (HSK 2), Spring Festival at grandma's (HSK 3) and a teahouse by West Lake
+  (HSK 4); in Japanese a first trip to Kyoto (N5), Obon in the hometown (N4) and a winter job at a ryokan in Hokkaido
+  (N3); in German a night train to Vienna (A2), the Cologne carnival (B1) and a new start in Leipzig (B1). Each chapter
+  is checked against the level on its own and explains its few harder words; a story opens in the Reader with one
+  chapter after another. Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now
   have fifteen short texts in each of these languages, five at each of A1, A2 and B1 (Korean: ten, at the Beginner and
   Intermediate levels): stories, dialogues and simple texts about everyday life

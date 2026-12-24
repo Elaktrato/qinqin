@@ -197,3 +197,32 @@ Findings for others:
 - Korean: a name followed by a particle (`민호는`) or a copula after a name (`민수예요`), `-다고`, `-기로` and some
   loanwords (`아이스`) split into pieces the level check counts as unknown; the narratives write `민호 씨는`. `이다`,
   `한국어`, `김장`, `추석` and `설날` are not in the Beginner or Intermediate lists.
+
+## Stories in chapters: Chinese, Japanese and German (2026-12-24)
+
+Nine longer stories, three a language, four or five chapters each, a step up from the short texts: travel, a festival
+and a new start. Chinese: a trip to Xi'an (HSK 2), Spring Festival at grandma's in the south (HSK 3), a teahouse by
+West Lake (HSK 4). Japanese: a first trip to Kyoto (≈ N5), Obon in the hometown (≈ N4), a spring job at a ryokan in a
+Hokkaido hot-spring town (≈ N3). German: the night train to Vienna (≈ A2), the Cologne carnival (≈ B1), a new start in
+Leipzig (≈ B1). The courses' travel and culture units leave the festivals and places to these stories (agreed with the
+courses work, so the same thing is not told twice). Every chapter is held to the level on its own (the level check
+reads each chapter with its own glosses). Festival and shop names (お盆, Karneval, Rosenmontag, 静心茶馆) are names.
+
+Made like the short texts: the level check, two independent teachers per language, then a fresh third teacher on the
+revised stories. The third teachers found one must (the ryokan story's months) and a few shoulds, all applied.
+
+What the review changed: Chinese: the Terracotta Army has kneeling archers, not seated figures, and its halls are not
+silent; 司机 for the taxi driver; 捂住耳朵 (not 关上); the fish pun 鱼/余 (年年有余) and the 春节晚会 on the eve; grandma
+waits at the road, so 快回家吧; 展开 for tea leaves, and about 80 °C is for Longjing, not for all good tea; a teahouse
+owner earns money, not a salary. Japanese: kimono are rented; Kinkaku-ji's reflection in the pond; the sweet comes
+before the matcha; the grave is washed (お墓を), lanterns get 火を入れて, the dead (not Kenta and Mika) are sent back;
+おばあちゃん like おじいちゃん; the ryokan job runs through the two-month university spring break, not the short winter
+break; futons are laid while the guests are at dinner; the 女将 calls Aoi by name; だれにでもあります. German: the
+lunch in the coffee house moved into chapter three so that the lost phone's timeline holds; a Melange and a Heuriger;
+on Weiberfastnacht the woman gives the kiss after cutting the tie; the Rosenmontag parade reaches them around noon;
+flowers stand in water; at the Bürgeramt the landlady's form, not the contract; duzen goes with the first name (Frank);
+„ich bin jetzt hier zu Hause“.
+
+Findings for others: in `hsk-words` 茶馆 and 春节 have no level (the story names its teahouse and glosses 茶馆); in
+`jlpt-words` お寺 and お墓 count as 寺 and 墓 above N5/N4, and the segmenter splits 持って行き and 食べなさい into pieces;
+in `de-levels` Karneval and Kostüm have no level.

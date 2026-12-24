@@ -2,7 +2,8 @@
 // qinqin at each level of a word level list (≈ HSK 1–4, ≈ N5–N3, A1–B1 for German, Russian, Portuguese, Malay,
 // Spanish and Lithuanian, Beginner and Intermediate for Korean), five a level, CC BY 4.0, reviewed by agents acting
 // as teachers. They are embedded project data (texts/*.json, the format in docs/contracts/graded/), served as the
-// library source "graded": a text is added to a workspace's library as a one-chapter book. The level rule (rule.go)
+// library source "graded": a text is added to a workspace's library as a book (a short text as one chapter, a story
+// in chapters chapter by chapter). The level rule (rule.go)
 // is what the level check (level_test.go) holds every text to.
 package graded
 
