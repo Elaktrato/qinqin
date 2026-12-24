@@ -3253,6 +3253,9 @@ export interface CoursesPack {
 	attribution: string;
 	notice: string;
 	title: Record<string, string>;
+	kind: string;
+	about: Record<string, string>;
+	mark: string;
 }
 
 export interface CredentialDescriptor {

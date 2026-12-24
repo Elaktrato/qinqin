@@ -93,14 +93,14 @@
 {#if course !== null && model !== null}
 	<WidgetCard title={titleText(course.title, getLanguage())} headingId="course-continue-heading" status="ready">
 		{#snippet actions()}
-			<Button variant="plain" href={courseHref({ view: 'roadmap', course: null })}>
+			<Button variant="plain" href={courseHref({ view: 'roadmap', course: course.id })}>
 				{t('widgets.course.roadmap')}
 			</Button>
 		{/snippet}
 		<div class="course" data-testid="course-widget">
 			{#if model.status === 'done'}
 				<p class="where">{t('widgets.course.done')}</p>
-				<Button variant="primary" href={courseHref({ view: 'roadmap', course: null })}>
+				<Button variant="primary" href={courseHref({ view: 'roadmap', course: course.id })}>
 					{t('widgets.course.whatNext')}
 				</Button>
 			{:else if model.next !== null}

@@ -5,6 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Specialised courses (contract 284)
+
+- **Course packs** (`courses/README.md`, The pack; `courses/pack.json`): `course.json` may carry `kind` (`base`, the
+  default, or `special`: a specialised course with only sections without a level, so no levels, placement or section
+  exams), `about` (its one line, a title in the interface languages) and `mark` (a short word of at most 24 bytes, no
+  control characters, shown on its card while it has no picture). A unit of a section without a level may list its own
+  `words` (a written form or `form|reading`, at most 40, each spelling once in the course); listed words in a levelled
+  section are refused. New valid and refused cases.
+- **The fill** (`courses/README.md`, Listed words; `courses/fill.json`): listed words fill their unit in the listed
+  order with `source.kind: "listed"`, are never candidates of a level, and a spelling in no dictionary (or with a
+  reading its entry does not have) is unplaced with the reason `not-in-dictionary`. The input gains `listed`. Two new
+  cases.
+- **Course list** (`GET /api/courses`): each course gains `kind`, `about` and `mark`; a client reads a missing `kind`
+  as `base`.
+
 ## JLPT N2–N5 exam types and scores (contract 283)
 
 - **Exam packs** (`exam-packs/README.md`, Question types): new `vocab` types `orthography` (a word underlined in kana,

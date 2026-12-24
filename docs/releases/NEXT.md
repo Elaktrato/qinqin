@@ -10,6 +10,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Specialised courses and a courses overview.** **Courses** now opens an overview with one card per course of your
+  workspace's language: the base course (the course you had) first, then specialised courses for one situation or
+  use, which mix words, grammar, notes and dialogues. Your progress in the base course stays as it was. Cards have room
+  for a picture; until a course has one, the card shows a word for it. The course you open last is the one **Continue
+  course** on Home follows. The roadmap's course picker is gone.
 - **Conjugation trainer for German, Spanish, Portuguese, Russian and Lithuanian.** Practice → Conjugation, so far
   Japanese only, now drills the verbs you study in these languages too: it names a tense and a person (hablar,
   pretérito indefinido, tú ___) and you type the form, or, for a new verb, it shows a form and you pick whose it is.

@@ -3682,6 +3682,18 @@
 							"type": "string"
 						},
 						"type": "object"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"about": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"mark": {
+						"type": "string"
 					}
 				},
 				"required": [
@@ -3692,7 +3704,10 @@
 					"license",
 					"attribution",
 					"notice",
-					"title"
+					"title",
+					"kind",
+					"about",
+					"mark"
 				],
 				"type": "object"
 			},

@@ -11,7 +11,7 @@ Japanese courses (#223, `plugins/data/zh-course`, `plugins/data/ja-course`). The
    id, a title, themes (the [topic ids](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/topics)),
    grammar lessons, the hanzi or kanji the unit introduces, a short reading text, an optional listening or speaking
    focus, explanation notes (pages with examples, quick checks and an optional set-up choice), sentences to build,
-   an optional reading notation the unit is for (`for`: pinyin or bopomofo), and the checkpoint rules (unit test 80 %, section exam 75 % by default). **It lists no words.**
+   an optional reading notation the unit is for (`for`: pinyin or bopomofo), and the checkpoint rules (unit test 80 %, section exam 75 % by default). **It lists no level-list words**: only a unit of a section without a level may name words the course chose itself (`words`, such as 伺う or `方|かた`), which the server finds in its dictionary. A course is a **base** course (the default) or a **specialised** one (`kind: "special"`, with `about` and `mark` for its card): a specialised course has only such sections, so its words are all its own.
 2. **The filled course** is made by the server from what it has installed: the words of each section's level (from
    the course's level pack, such as `hsk-words` or `jlpt-words`; without one, levels are estimated from the frequency
    pack), placed into units by theme first, then by frequency, each unit getting a fair share, and never before the

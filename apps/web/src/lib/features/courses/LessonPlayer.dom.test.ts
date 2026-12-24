@@ -53,7 +53,10 @@ const info = {
 	license: 'CC-BY-4.0',
 	attribution: '',
 	notice: '',
-	title: { en: 'Test course' }
+	title: { en: 'Test course' },
+	kind: 'base' as const,
+	about: {},
+	mark: ''
 };
 const GLOSS: Record<string, string> = { 你好: 'hello', 谢谢: 'thanks', 学习: 'to study', 银行: 'bank', 中国: 'China' };
 const READING: Record<string, string> = {
@@ -487,7 +490,7 @@ describe('no empty lesson (#488)', () => {
 			props: { route: { view: 'lesson', course: 'zh-test', unit: 'hello', lesson: 'practice' } },
 			context: ctx.context
 		});
-		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses', { replace: true }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/courses/zh-test', { replace: true }));
 		expect(recorded).toEqual([]);
 	});
 	it('while loading: an announced, busy skeleton under a usable Close, no bare heading or text (#403 States)', async () => {
@@ -507,7 +510,7 @@ describe('no empty lesson (#488)', () => {
 		expect(screen.getByRole('heading', { level: 1, name: 'Courses' }).classList.contains('visually-hidden')).toBe(
 			true
 		);
-		expect(screen.getByRole('link', { name: 'Leave the lesson' }).getAttribute('href')).toBe('/courses');
+		expect(screen.getByRole('link', { name: 'Leave the lesson' }).getAttribute('href')).toBe('/courses/zh-test');
 		release();
 		await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
 	});

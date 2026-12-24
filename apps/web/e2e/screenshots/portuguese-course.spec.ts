@@ -104,7 +104,7 @@ async function shoot(
 	// Every shot of the worker's one learner starts from the same progress, whichever shot runs first.
 	await progress(learner);
 	if (screen === 'roadmap') {
-		await page.goto('/courses');
+		await page.goto(`/courses/${COURSE}`);
 		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 		// "Continue: <unit> · Reading": a lesson known by its kind names its unit (courses.roadmap.unitLesson).
 		const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

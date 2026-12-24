@@ -26,6 +26,9 @@ import (
 // bundledCourses are the shipped course packs (plugins/data).
 var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course"}
 
+// specialCourses are the bundled specialised courses: their words are their own, each must be in the dictionary.
+var specialCourses = []string{"ja-keigo"}
+
 // maxNewWords is how many words a unit's reading text may have that the learner has not reached by then: words the
 // segmenter finds whose entry is not among the words of this unit and the units before it (plan #223, ruling 12).
 const maxNewWords = 4
@@ -376,4 +379,64 @@ func tableForms(ctx context.Context, t *testing.T, lx lexicon.Store, id int64) [
 		}
 	}
 	return out
+}
+
+// TestSpecialCoursesRealFill fills the bundled specialised courses from a seeded database (QINQIN_COURSE_DB, as
+// TestBundledCoursesRealFill): every word a unit lists is in the dictionary, no unit lists a word another took first,
+// and every grammar point is installed. The texts are logged with their unmet words for review, not judged: a
+// specialised course is taken after the base course, whose words it does not list.
+func TestSpecialCoursesRealFill(t *testing.T) {
+	path := os.Getenv("QINQIN_COURSE_DB")
+	if path == "" {
+		t.Skip("QINQIN_COURSE_DB is not set")
+	}
+	db, err := sql.Open("sqlite", "file:"+path+"?mode=ro")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	lang.Register(lang.Ja{})
+	root := os.Getenv("QINQIN_COURSE_PACKS")
+	if root == "" {
+		root = filepath.Join("..", "..", "..", "plugins", "data")
+	}
+	ctx := context.Background()
+	for _, id := range specialCourses {
+		t.Run(id, func(t *testing.T) {
+			raw, err := os.ReadFile(filepath.Join(root, id, DataFile))
+			if err != nil {
+				t.Fatal(err)
+			}
+			c, err := Parse(raw)
+			if err != nil {
+				t.Fatal(err)
+			}
+			g, err := gather(ctx, db, Pack{}, c)
+			if err != nil {
+				t.Fatal(err)
+			}
+			f := Fill(c, g.in)
+			t.Logf("%s: %d listed, %d placed, %d unplaced", id, f.Counts.Candidates, f.Counts.Placed, f.Counts.Unplaced)
+			for _, u := range f.Unplaced {
+				t.Errorf("not in the dictionary: %s %s", u.Form, u.Reading)
+			}
+			if f.Counts.Placed+f.Counts.Unplaced != f.Counts.Candidates {
+				t.Errorf("%d listed words are taught twice", f.Counts.Candidates-f.Counts.Placed-f.Counts.Unplaced)
+			}
+			for _, s := range f.Sections {
+				for _, u := range s.Units {
+					forms := []string{}
+					for _, w := range u.Words {
+						forms = append(forms, w.Form+"【"+w.Reading+"】")
+					}
+					t.Logf("  %s: %s", u.ID, strings.Join(forms, " "))
+					for _, l := range u.Lessons {
+						if l.Kind == KindGrammar && !l.Available {
+							t.Errorf("unit %s: grammar point %s is not installed", u.ID, l.Point)
+						}
+					}
+				}
+			}
+		})
+	}
 }

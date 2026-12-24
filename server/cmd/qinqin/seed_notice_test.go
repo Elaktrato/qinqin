@@ -61,6 +61,7 @@ func TestCommittedPackNotices(t *testing.T) {
 			"not official levels"},
 		"zh-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
 		"ja-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
+		"ja-keigo":           {"CC BY 4.0", "specialised course", "looked up in the dictionary", "reviewed by agents acting as native-speaker teachers"},
 		"ru-course":          {"CC BY 4.0", "no level-list words", "ru-levels", "not the official ТРКИ", "agents acting as native-speaker teachers", "not yet by a person"},
 		"de-course":          {"CC BY 4.0", "no level-list words", "de-levels", "not the official Goethe", "agents acting as Croatian-speaking teachers", "not yet by a person"},
 		"pt-course":          {"CC BY 4.0", "no level-list words", "pt-levels", "not the official Camões", "agents acting as native-speaker teachers", "not yet by a person"},
