@@ -22,7 +22,7 @@ func buildFixture(t *testing.T) string {
 	t.Helper()
 	out := filepath.Join(t.TempDir(), "out")
 	if err := run([]string{"build", "--enwikt", "testdata/en.jsonl", "--dewikt", "testdata/de.jsonl", "--version", "test", "--out", out,
-		"--ai-gaps", "testdata/ai-gaps.jsonl", "--ai-de", "testdata/ai-de.jsonl"}, io.Discard); err != nil {
+		"--ai-gaps", "testdata/ai-gaps.jsonl", "--ai-de", "testdata/ai-de.jsonl", "--gloss-overrides", "testdata/gloss-overrides.tsv"}, io.Discard); err != nil {
 		t.Fatal(err)
 	}
 	return out
@@ -260,8 +260,8 @@ func TestFrequency(t *testing.T) {
 func TestBuildAI(t *testing.T) {
 	out := buildFixture(t)
 	words := readLines[dictLine](t, filepath.Join(out, idWordsAI, "dictionary.json"))
-	if len(words) != 2 || words["na|particle"].Written != "na" || words["pamiršti|verb"].Written != "pamiršti" {
-		t.Errorf("lt-words-ai %v, want na and pamiršti (vaikas is Wiktionary's, saša a name)", words)
+	if len(words) != 3 || words["na|particle"].Written != "na" || words["pamiršti|verb"].Written != "pamiršti" || words["pareiti|verb"].Written != "pareiti" {
+		t.Errorf("lt-words-ai %v, want na, pamiršti and pareiti (vaikas is Wiktionary's, saša a name)", words)
 	}
 	en := readLines[glossLine](t, filepath.Join(out, idMeaningENAI, "glosses.json"))
 	if s := en["pamiršti|verb"].Senses; len(s) != 1 || s[0][0] != "to forget" {
@@ -293,8 +293,12 @@ func TestBuildAI(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	if strings.Join(got, " ") != "vaikai>vaikas pamiršau>pamiršti pamiršk>pamiršti" {
-		t.Errorf("lt-forms-ai %v", got)
+	// The AI's forms, then pareiti's, derived from eiti's table (parėjau's untagged row replaced), then the negated
+	// forms of pamiršti, which has no table.
+	all := strings.Join(got, " ")
+	if !strings.HasPrefix(all, "vaikai>vaikas pamiršau>pamiršti pamiršk>pamiršti pareinu>pareiti ") || strings.Count(" "+all+" ", " parėjau>pareiti ") != 1 ||
+		!strings.HasSuffix(all, " nepamiršau>pamiršti nepamiršti>pamiršti nepamiršk>pamiršti") {
+		t.Errorf("lt-forms-ai (%d rows) %.400s … %s", len(got), all, all[max(0, len(all)-200):])
 	}
 }
 

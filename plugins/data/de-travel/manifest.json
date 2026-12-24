@@ -1,0 +1,11 @@
+{
+  "id": "de-travel",
+  "name": "German for travellers",
+  "version": "1.0",
+  "type": "course",
+  "language": "de",
+  "license": "CC-BY-4.0",
+  "attribution": "German for travellers: a specialised course (notes, word selection, sentences and dialogues) written for qinqin; qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). Reviewed by agents acting as native-speaker teachers, not yet by a person.",
+  "format": "course-json",
+  "notice": "German for travellers, a specialised course beside the German course, written for qinqin and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: qinqin contributors, CC BY 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe course holds its own explanation notes in English and Croatian, the words it chose for each unit, sentences to build and short dialogues with their translations. The words are looked up in the dictionary installed on each server; it copies no level list. It reuses twelve lessons of the bundled de-grammar-hr pack (de-grammar-en for English).\n\nThe course was reviewed by agents acting as native-speaker teachers, not yet by a person; corrections are welcome."
+}

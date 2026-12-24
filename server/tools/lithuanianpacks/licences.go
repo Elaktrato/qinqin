@@ -55,7 +55,8 @@ func meaningManifest(id, gloss, version string) packkit.Manifest {
 		RudeLabels: true, License: "CC BY-SA 4.0", Format: "glosses-json", Attribution: credit,
 		Notice: "The " + edition + " meanings [" + edition + " Wiktionary](" + url + ") gives Lithuanian words, via [kaikki.org](" +
 			kaikkiURL + "), shared under [CC BY-SA 4.0](" + packkit.BySA4URI + "). They attach to the words of lt-words (install it " +
-			"first). Each sense is Wiktionary's gloss as written; nothing was rewritten. Vulgar, obscene, derogatory and offensive " +
+			"first). Each sense is Wiktionary's gloss as written, but for a few that qinqin's review fixed (a missing everyday sense, " +
+			"a misleading first sense; server/tools/lithuanianpacks/gloss-overrides.tsv in " + projectRepo + "). Vulgar, obscene, derogatory and offensive " +
 			"senses come after the others; they and slang senses are labelled in front.",
 	}
 	if gloss != "en" {

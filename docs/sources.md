@@ -318,6 +318,30 @@ unverified facts marked unverified) must stay the same in both places.
   `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are written forms the course chose itself, looked up in the
   installed JMdict; no level list is copied. The content was **reviewed by agents acting as native-speaker teachers,
   not yet by a person** (`REVIEW.md`).
+- **Travel Japanese** (`ja-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+  the Japanese course (getting there, out and about, when things go wrong): notes, quick checks, the words chosen for each unit,
+  sentences to build and short dialogues with English translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  JMdict; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Travel Chinese** (`zh-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+  the Chinese course (getting there, out and about, when things go wrong): notes, quick checks, the words chosen for each unit,
+  sentences to build and short dialogues with English translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/zh-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  CC-CEDICT; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Travel Spanish (Spain)** (`es-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+  the Spanish course (getting there, out and about, when things go wrong): notes, quick checks, the words chosen for each unit,
+  sentences to build and short dialogues with English and German translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/es-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed Spanish dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **German for travellers** (`de-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+  the German course (getting there, out and about, when things go wrong): notes, quick checks, the words chosen for each unit,
+  sentences to build and short dialogues with English and Croatian translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed German dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Russian course (≈ A1–B1)** (`ru-course`, type `course`; bundled, #725): the course skeleton (a start section on
   reading Cyrillic, stress, reading rules, hard and soft consonants and first phrases; sections ≈ A1–B1, units,
   themes, the placement of the `ru-grammar` lessons, checkpoints), the start section's notes and checks and the
@@ -1479,7 +1503,7 @@ owner's local session, which record what they read)
 
 Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
 the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
-standard taught is South Korea's (표준어, 한글 맞춤법). **Only `ko-lemma` (`plugins/data/ko-lemma`, K3), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above) are bundled so far**: the rows below are the planned
+standard taught is South Korea's (표준어, 한글 맞춤법). **Bundled (committed):** `ko-lemma` (`plugins/data/ko-lemma`, K3), the Hanja packs `ko-hanja-chars` and `ko-hanja` (K9), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above). **Remote packs** (pinned in `plugins/data/remote-packs.tsv`, data release `data-2026-12-23`): `ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`, `enwiktionary-ko-en`, `ko-frequency`, `ko-levels`, `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de`. **Not built yet:** the AI German meanings `ko-de-ai`. The rows below are the
 packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
 pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
 Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
@@ -1601,13 +1625,13 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 | Pack | Kind (pin gloss) | Provides | License | Upstream |
 |---|---|---|---|---|
 | **Lithuanian words** (`lt-words`) | language-only (`-`) | One entry per word: headword, its accent marks as the reading of type `stress` (`docs/contracts/languages/accents.json`), part of speech, gender, the seven-case declension and the conjugation tables | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English Wiktionary (`kaikki.org/dictionary/Lithuanian/`) and German Wiktionary (`kaikki.org/dewiktionary/Litauisch/`) |
-| **Wiktionary, English meanings** (`enwiktionary-lt-en`) | lt→en (`-`) | The English meanings of the `lt-words` words, rude senses last and labelled | CC BY-SA 4.0 (English Wiktionary contributors) | kaikki.org, English Wiktionary |
+| **Wiktionary, English meanings** (`enwiktionary-lt-en`) | lt→en (`-`) | The English meanings of the `lt-words` words, rude senses last and labelled; a few fixed by a review (`server/tools/lithuanianpacks/gloss-overrides.tsv`, `REVIEW-meanings.md`), also in the German and AI meaning packs | CC BY-SA 4.0 (English Wiktionary contributors) | kaikki.org, English Wiktionary |
 | **Wiktionary, German meanings** (`dewiktionary-lt-de`) | lt→de (`de`) | The German meanings German Wiktionary gives (about 1,200 words) | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org, German Wiktionary |
-| **Lithuanian word forms** (`lt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes, accented form) of the `lt-words` tables and the pages of inflected forms | CC BY-SA 4.0 (Wiktionary contributors) | same |
+| **Lithuanian word forms** (`lt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes, accented form) of the `lt-words` tables (participles declined) and the pages of inflected forms, and the verb forms qinqin derives from the tables: the verb forms with ne- (nežinau, nėra, nesijaučiu; a reflexive verb's participles get none) and its finite forms and infinitive with nebe- (nebegaliu), not the te- forms (tegul) nor a form that is an entry or a row of another word, the conjugation of prefixed and reflexive verbs with no table of their own (nuėjo: nueiti; tikiuosi: tikėtis), without accent marks | CC BY-SA 4.0 (Wiktionary contributors) | same |
 | **Lithuanian word frequency (subtitles)** (`lt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/lt/lt_full.txt` at the commit `server/tools/lithuanianpacks/frequency-pin.json` names (README: "CC-by-sa-4.0 for content", read 2026-12-23) |
 
 | **Lithuanian words (AI-written)** (`lt-words-ai`) | language-only (`-`) | Frequent words Wiktionary lacks (na, ei, pamiršti) with part of speech and gender, no accents | CC BY-SA 4.0 (qinqin contributors; written by an AI model, Claude) | the AI's answers committed as `server/tools/lithuanianpacks/ai-gaps.jsonl.gz`, for the most frequent FrequencyWords forms no Wiktionary word explained (and a few it gives only to a wrong word: tiek, tarsi) |
-| **Lithuanian word forms (AI-written)** (`lt-forms-ai`) | language-only (`-`) | Frequent forms that lead to their word (pamiršau: pamiršti), no grammemes | CC BY-SA 4.0 (same) | same |
+| **Lithuanian word forms (AI-written)** (`lt-forms-ai`) | language-only (`-`) | Frequent forms that lead to their word (pamiršau: pamiršti), no grammemes; the derived forms of its prefixed and reflexive verbs (from English Wiktionary's tables of their verbs) and its verbs' negated forms, with grammemes | CC BY-SA 4.0 (same) | same |
 | **AI Lithuanian–English meanings** (`lt-en-ai`) | lt→en (`-`) | The English meanings of the `lt-words-ai` words | CC BY-SA 4.0 (same) | same |
 | **AI Lithuanian–German meanings** (`lt-de-ai`) | lt→de (`de`) | The German meanings of the `lt-words-ai` words and of the `lt-words` words German Wiktionary gives none, the latter written from English Wiktionary's meanings (hence CC BY-SA) | CC BY-SA 4.0 (same; English Wiktionary contributors) | `ai-gaps.jsonl.gz` and `ai-de.jsonl.gz` beside the tool |
 | **Tatoeba sentences, English** (`lt-sentences-tatoeba-en`) | sentences, en (`-`) | Lithuanian sentences with an English translation, filed under the `lt-words` (and `lt-words-ai`) entries | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`lit`, `eng`, `lit-eng_links`), the export's tags, user languages and reviews |
@@ -1678,6 +1702,7 @@ kept)
 | `es-grammar-de` | the same explained in German (plan S5; bundled: `plugins/data/es-grammar-de`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es-de` |
 | `es-decks` | eight theme decks of `es-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America (55 pairs, the word of Spain first), forms of address, false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/es-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/spanishpacks/gloss-overrides.tsv`) | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/spanishpacks decks` from `server/tools/spanishpacks/theme-decks.json` |
 | `es-course` | the course from the first sounds to ≈ B1 (plan S7; bundled: `plugins/data/es-course`, `REVIEW.md`): a sounds-and-spelling start that opens the `es-grammar` sounds lessons, 42 units in ≈ A1–B1 with themes, the `es-grammar` lessons and a reading text set in Spain with English and German translations, and a skip list of 128 forms; no level-list words (each server fills the units from `es-levels`); drafted by an AI model, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY 4.0 (qinqin contributors) | written for qinqin |
+| `es-travel` | a specialised travel course beside `es-course` (bundled: `plugins/data/es-travel`, `REVIEW.md`): 12 units from the airport to complaints, with local tips for Spain, its own words looked up in the installed Spanish dictionary, sentences to build and dialogues with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY 4.0 (qinqin contributors) | written for qinqin |
 
 ## Pitch accent (#182)
 

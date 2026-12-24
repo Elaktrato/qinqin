@@ -69,6 +69,10 @@ which the image downloads and checks when it is built):
 | Japanese grammar points (OpenJLPT) (`ja-grammar-openjlpt`) | OpenJLPT's grammar points: patterns, meanings, formation, notes and example sentences | CC BY-SA 4.0 (OpenJLPT contributors) |
 | Chinese course (≈ HSK 1–4) (`zh-course`), Japanese course (≈ JLPT N5–N3) (`ja-course`) | The [courses](Courses): units, themes and reading texts written for qinqin | CC BY 4.0 |
 | Keigo and business Japanese (`ja-keigo`) | A [specialised course](Courses#the-overview) beside the Japanese course: keigo, then the office (phone, email, meetings); notes, chosen words, dialogues and emails written for qinqin, its words looked up in JMdict; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
+| Travel Japanese (`ja-travel`) | A [specialised course](Courses#the-overview) beside the Japanese course: travel (getting there, out and about, when things go wrong); notes, chosen words and dialogues written for qinqin, its words looked up in JMdict; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
+| Travel Chinese (`zh-travel`) | A [specialised course](Courses#the-overview) beside the Chinese course: travel (getting there, out and about, when things go wrong); notes, chosen words and dialogues written for qinqin, its words looked up in CC-CEDICT; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
+| Travel Spanish (Spain) (`es-travel`) | A [specialised course](Courses#the-overview) beside the Spanish course: travel (getting there, out and about, when things go wrong); notes, chosen words and dialogues written for qinqin, its words looked up in the installed Spanish dictionary; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
+| German for travellers (`de-travel`) | A [specialised course](Courses#the-overview) beside the German course: travel (getting there, out and about, when things go wrong); notes, chosen words and dialogues written for qinqin, its words looked up in the installed German dictionary; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Historical character forms (`glyph-forms`) | Oracle bone, bronze, seal and clerical script drawings from Wikimedia Commons (see "Historical character forms" below) | Each drawing its own: public domain, CC0, CC BY or CC BY-SA 2.0–4.0, credited per drawing |
 | Atkinson Hyperlegible (`atkinson-hyperlegible`), OpenDyslexic (`opendyslexic`) | The reading fonts for Latin text ([Appearance and themes](Appearance-and-themes)) | SIL Open Font License 1.1 |
 
@@ -675,6 +679,26 @@ go run ./tools/koreanpacks frequency --words /tmp/ko-packs/ko-words --words /tmp
 go run ./tools/koreanpacks levels --words /tmp/ko-packs/ko-words --frequency /tmp/ko-packs/ko-frequency --version v --out /tmp/ko-packs
 ```
 
+**What comes with the server.** The Korean content written or chosen for qinqin is committed and installed with the
+other bundled packs: the course `ko-course` ([Courses](Courses), CC BY 4.0), the grammar lessons `ko-grammar` and
+`ko-grammar-de` and the theme decks `ko-decks` (the table above), the lemmatizer rules `ko-lemma` (CC BY 4.0, written
+for qinqin: the particles and endings the Reader, search and the sentence packs take off; checked against krdict's
+sample forms, their labels not yet reviewed by a teacher), the 153 Starter words
+(`server/internal/starter/sets/starter-ko.json`), the drills' sentences, verbs and counters
+(`apps/web/src/lib/features/practice/grammarData/ko.json`, `docs/sources.md`, "Practice: the Korean drills"), the Hangul
+trainer's letters, words, sound-change rules and strokes (`apps/web/src/lib/features/scripts/data/hangul.json` and
+`hangul-strokes.json`, CC BY 4.0, [Scripts](Scripts-trainer#data-and-licence)) and the Hanja packs `ko-hanja-chars`
+and `ko-hanja` (above, from Unihan). The course, the grammar lessons, the decks, the Starter words, the drills and
+the trainer's content were written by an AI model and reviewed by agents acting as native Korean teachers, not yet by
+a person (notes in the `REVIEW.md` files beside them). Korean text is set in the device's own Korean
+font: no Korean font pack ships. The words all of these use come from the remote packs above.
+
+**Publishing.** The remote Korean packs (`ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`,
+`enwiktionary-ko-en`, `ko-frequency`, `ko-levels` and the two sentence packs) are pinned in
+`plugins/data/remote-packs.tsv` (data release `data-2026-12-23`), so `make data` and the image fetch them like the
+other remote packs. The course fills its units' words from `ko-levels`: without it, its units have their grammar
+lessons and reading texts but no word lessons.
+
 ## Spanish
 
 Spanish is a study language with English or German meanings (#207), the Spanish of **Spain** taught (Castilian:
@@ -768,7 +792,16 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
 - `enwiktionary-lt-en` and `dewiktionary-lt-de`: the English and German meanings, keyed to the `lt-words` entries.
   Install `lt-words` first.
 - `lt-forms` (type `lemma-forms`): the form index that leads a case form or a conjugated verb to its word (*vaiko*:
-  *vaikas*; *ėjo*: *eiti*), from lt-words' tables and the pages of inflected forms.
+  *vaikas*; *ėjo*: *eiti*), from lt-words' tables and the pages of inflected forms, with each verb's participles
+  (declined) and gerunds, and the forms qinqin derives from the tables: the verb forms with ne- (*nežinau*, *nėra*,
+  *nesijaučiu*: the reflexive particle moves after the prefix; a reflexive verb's participles get none), the finite
+  forms and the infinitive with nebe- too (*nebegaliu*), but not the te- forms, nor a form that is an entry or a row of
+  another word (*netekti* "to lose", *nemokamas*), and the conjugation of a prefixed or reflexive
+  verb that has no table of its own (*nuėjo*: *nueiti*, from *eiti*; *tikiuosi*: *tikėtis*, from *tikėti*). A derived
+  form has no accent marks (the stress can move); a page of a diminutive, a noun's feminine or a verbal noun (*berniukas*,
+  *aktorė*, *švietimas*) is an entry of its own with its table, but an adjective's neuter or feminine (*gera*: *geras*)
+  stays a form. A verb that only looks prefixed (*pažinoti*, whose present is *pažinti*'s *pažįstu*) is not derived. A few meanings a review found wrong are fixed by
+  `server/tools/lithuanianpacks/gloss-overrides.tsv` (`REVIEW-meanings.md` beside it).
 - `lt-frequency`: FrequencyWords' Lithuanian subtitle list (CC BY-SA 4.0), each form's count given to its word (a
   function word keeps its headword's count, *kas* not *kasti*; a form of several words is shared by how common each is
   otherwise, a word's own headword spelling counting for it on its other forms, each starting from a little; a negated verb form,
