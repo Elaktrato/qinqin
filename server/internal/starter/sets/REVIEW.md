@@ -573,7 +573,7 @@ their own rows or notes.
 
 ## German (2026-12-24)
 
-`starter-de.json`: 158 everyday German words, each named by its written form, which is the key of every German
+`starter-de.json`: 162 everyday German words, each named by its written form, which is the key of every German
 dictionary (`Katze`, `essen`; the noun Essen and the verb essen stay apart), with an English and a Croatian review
 gloss (`glossHr`): German is learnt here with English meanings (`enwiktionary-de-en`) or Croatian ones
 (`dewiktionary-hr`, `de-hr-ai`), and every word has a meaning in both. The pictures reuse the other sets' concepts for
@@ -608,3 +608,9 @@ candidates for a later round. After the code review the builder swapped Lehrer a
 English Wiktionary gives them no article line, so an English-meaning workspace would show them bare (the test now
 requires an article line in the English pack and in a Croatian one for every noun); they come back when the English
 pack carries their articles.
+
+**Added after the first-meaning fix (PR 979).** weiß, Messer, Teller and Eis, the words the review wanted that had been
+left out for their dictionary entries: English Wiktionary now leads with "white" and "knife", and gives Teller its
+article line (der Teller). Eis goes with the ice-cream picture the picture review mapped (1F368): a beginner meets
+"ein Eis" as ice cream, though both dictionaries still list "ice" (led) first. Lehrer stays out (English Wiktionary
+still has no article line for it).
