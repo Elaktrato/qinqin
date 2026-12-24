@@ -2,8 +2,8 @@ package main
 
 import "qinqin/tools/internal/packkit"
 
-// gloss-overrides.tsv (#206) fixes meanings a review found wrong: a missing everyday sense (narys "member"), a wrong
-// first sense (aikštė "glade" before "square"), a sense that belongs to no homograph (tirpti "to solidify"), a label
+// gloss-overrides.tsv (#206) fixes meanings a review found wrong: a missing meaning (anūkė "granddaughter"), a wrong
+// first sense (aikštė "glade" before "square", narys "joint" before "member"), a sense that belongs to no homograph (tirpti "to solidify"), a label
 // Wiktionary's tags do not say (kinietis). Its format and semantics are packkit's (ReadGlossOverrides, shared with
 // the Portuguese and Spanish packs); the reasons are in REVIEW-meanings.md. The extracts and the AI's answers are never
 // edited for a meaning.

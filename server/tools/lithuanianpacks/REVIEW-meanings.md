@@ -34,7 +34,8 @@ a person**; the items marked *check* are the ones a teacher should look at first
 - **miltas**: "grain of flour" came first; "(usually in the plural: miltai) flour" now leads (English and German).
 - **šokti**: "dance" was last of five; moved first (English and German; *check*: jump is as old a sense, but dance is
   the one a learner meets first).
-- **narys**: the everyday sense "member (of a group, an organisation or a family)" was missing; added first.
+- **narys**: the everyday sense "member (person who belongs to an organization, etc.)" came seventh, after joint,
+  knuckle, ankle and link; moved first (the "+" line names Wiktionary's gloss, so it moves and is not added twice).
 - **ryšys**: "connection, tie, link" moved first; the bare duplicate "connection" names the telecommunications sense
   (ryšio nėra "no signal").
 - **tirpti**: "to melt" and "to dissolve" moved first; "to solidify" removed as the opposite of the verb's sense
@@ -45,3 +46,4 @@ a person**; the items marked *check* are the ones a teacher should look at first
 - **tik**: German Wiktionary's only sense, the Partikel "nur, bloß, allein", had joined English Wiktionary's particle
   "-ever, no matter"; it moves to the adverb "just, only", and the particle gets "(mit Fragewörtern) … auch immer".
   The English meanings were right; the call to chickens is a homograph of its own (an interjection).
+
