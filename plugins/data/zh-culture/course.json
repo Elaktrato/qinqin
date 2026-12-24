@@ -1,0 +1,4853 @@
+{
+ "version": 1,
+ "language": "zh",
+ "kind": "special",
+ "title": {
+  "en": "Chinese culture"
+ },
+ "about": {
+  "en": "How people live, talk, eat and celebrate in China. Best after ≈ HSK 3."
+ },
+ "mark": "文化",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "sections": [
+  {
+   "id": "cu-people",
+   "level": null,
+   "title": {
+    "en": "People"
+   },
+   "units": [
+    {
+     "id": "cu-greetings",
+     "title": {
+      "en": "Greetings and names"
+     },
+     "grammar": [
+      "zh-grammar:hsk3-prefix-lao"
+     ],
+     "text": {
+      "title": "我学会的称呼",
+      "body": "我叫马克，来中国留学快一年了。刚来的时候，我觉得最难的不是汉字，而是怎么称呼别人。\n第一天上课，我想跟老师打招呼，就说：“你好，王！”同学们都笑了。后来我才知道，应该说“王老师好”。\n宿舍楼下有一位阿姨，每天早上都问我：“吃了吗？”一开始我以为她想请我吃早饭，后来才明白，这只是打招呼。\n我的室友叫李明，比我大两岁。他的朋友都叫他“老李”，其实他才二十三岁！他说这样叫很亲切。他叫我“小马”，因为我比他小。\n在中国，第一次见面一般握手、点头、微笑，不用拥抱。打车的时候，我叫司机“师傅”。\n现在我也有了一个中文外号。因为我个子特别高，大家都叫我“大马”。",
+      "translation": {
+       "en": "My name is Mark, and I've been studying in China for almost a year. When I first came, the hardest thing for me wasn't the characters but knowing what to call people.\nOn the first day of class I wanted to greet the teacher, so I said: 'Hello, Wang!' Everyone laughed. Later I learned that you should say 'Hello, Teacher Wang'.\nThere's an auntie downstairs from my dorm who asks me every morning: 'Have you eaten?' At first I thought she wanted to invite me to breakfast; later I understood it's just a greeting.\nMy roommate is called Li Ming and he's two years older than me. His friends all call him 'Lao Li', though he's only twenty-three! He says it sounds warm and friendly. He calls me 'Xiao Ma' because I'm younger than him.\nIn China, when you meet for the first time you usually shake hands, nod and smile; there's no need to hug. When I take a taxi, I call the driver 'Shifu'.\nNow I have a Chinese nickname too. Because I'm very tall, everyone calls me 'Big Ma'."
+      }
+     },
+     "notes": [
+      {
+       "id": "greet",
+       "title": {
+        "en": "Saying hello"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "When Chinese people meet for the first time, above all at work, the usual greeting is a light handshake (握手) with a nod (点头) and a smile (微笑). Hugs (拥抱) and kisses on the cheek are not a normal greeting between Chinese people; friends just say hello or wave.\n\nBowing is not an everyday greeting in China as it is in Japan. A deep bow (鞠躬) belongs to formal moments: a performer on stage, a formal apology, a funeral, or pupils greeting their teacher in some schools."
+         },
+         "examples": [
+          {
+           "text": "你好！认识你很高兴。",
+           "reading": "Nǐ hǎo! Rènshi nǐ hěn gāoxìng.",
+           "translation": {
+            "en": "Hello! Nice to meet you."
+           }
+          },
+          {
+           "text": "他们握了握手，点了点头。",
+           "reading": "Tāmen wò le wò shǒu, diǎn le diǎn tóu.",
+           "translation": {
+            "en": "They shook hands and nodded."
+           }
+          },
+          {
+           "text": "演员向观众鞠躬。",
+           "reading": "Yǎnyuán xiàng guānzhòng jūgōng.",
+           "translation": {
+            "en": "The actors bow to the audience."
+           }
+          },
+          {
+           "text": "见到老朋友，她笑着拥抱了他。",
+           "reading": "Jiàndào lǎo péngyou, tā xiào zhe yōngbào le tā.",
+           "translation": {
+            "en": "When she saw her old friend, she hugged him with a smile."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "你好 is the textbook greeting, but people who know each other often greet (打招呼) by saying the other person's name or title, or by commenting on what they are doing: 吃了吗？ (have you eaten?), 上班去啊？ (off to work?), 出去啊？ (going out?). These are not real questions; they show friendly attention. You will hear them most from older people and neighbours.\n\nYoung people often say 嗨 or 哈喽 (from English hello). After a long time: 好久不见！"
+         },
+         "examples": [
+          {
+           "text": "吃了吗？",
+           "reading": "Chī le ma?",
+           "translation": {
+            "en": "Have you eaten? (a friendly hello around mealtimes)"
+           }
+          },
+          {
+           "text": "李阿姨，出去啊？",
+           "reading": "Lǐ āyí, chūqu a?",
+           "translation": {
+            "en": "Going out, Auntie Li?"
+           }
+          },
+          {
+           "text": "张老师好！",
+           "reading": "Zhāng lǎoshī hǎo!",
+           "translation": {
+            "en": "Hello, Teacher Zhang!"
+           }
+          },
+          {
+           "text": "好久不见，最近怎么样？",
+           "reading": "Hǎojiǔ bú jiàn, zuìjìn zěnmeyàng?",
+           "translation": {
+            "en": "Long time no see, how are things?"
+           }
+          },
+          {
+           "text": "他每天早上都跟楼下的邻居打招呼。",
+           "reading": "Tā měitiān zǎoshang dōu gēn lóu xià de línjū dǎ zhāohu.",
+           "translation": {
+            "en": "Every morning he says hello to the neighbours downstairs."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A neighbour asks you 吃了吗？ in the morning. What is it?"
+         },
+         "answer": {
+          "en": "A friendly greeting"
+         },
+         "wrong": [
+          {
+           "en": "An invitation to breakfast"
+          },
+          {
+           "en": "A question about your health"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You meet a Chinese business partner for the first time. What is usual?"
+         },
+         "answer": {
+          "en": "A handshake and a nod"
+         },
+         "wrong": [
+          {
+           "en": "A kiss on the cheek"
+          },
+          {
+           "en": "A deep bow"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 好久不见 mean?"
+         },
+         "answer": {
+          "en": "Long time no see"
+         },
+         "wrong": [
+          {
+           "en": "See you soon"
+          },
+          {
+           "en": "Nice to meet you"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "names",
+       "title": {
+        "en": "Names, titles and nicknames"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The family name (姓) comes first: in 王小明, 王 is the family name and 小明 the given name (名字). Most family names have one character (王, 李, 张, 刘 and 陈 are the most common); given names have one or two. Women usually keep their own family name when they marry, and children usually take their father's.\n\nTo ask politely, say 您贵姓？ (literally 'your honourable surname?'). The answer uses 姓 and 叫. On forms you write your full name, 姓名."
+         },
+         "examples": [
+          {
+           "text": "您贵姓？",
+           "reading": "Nín guìxìng?",
+           "translation": {
+            "en": "May I ask your family name?"
+           }
+          },
+          {
+           "text": "我姓李，叫李明。",
+           "reading": "Wǒ xìng Lǐ, jiào Lǐ Míng.",
+           "translation": {
+            "en": "My family name is Li; my name is Li Ming."
+           }
+          },
+          {
+           "text": "请在这里写一下您的姓名。",
+           "reading": "Qǐng zài zhèlǐ xiě yíxià nín de xìngmíng.",
+           "translation": {
+            "en": "Please write your full name here."
+           }
+          },
+          {
+           "text": "你的中文名字真好听。",
+           "reading": "Nǐ de Zhōngwén míngzi zhēn hǎotīng.",
+           "translation": {
+            "en": "Your Chinese name sounds lovely."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Titles follow the family name: 王老师 (Teacher Wang), 李医生 (Doctor Li), 张经理 (Manager Zhang), 刘总 (Director Liu, for a boss). 先生 (Mr) and 女士 (Ms) are formal: on the phone, in emails, on a stage. How to address someone (称呼) matters: a title shows respect.\n\nDrivers, cooks and repair workers are called 师傅. Children and young people call older strangers 阿姨 (auntie) and 叔叔 (uncle). Among young people and in shops, 美女 and 帅哥 are common casual forms. 小姐 (miss) is better avoided: in some places it can suggest a woman working in the nightlife trade."
+         },
+         "examples": [
+          {
+           "text": "刘总，这是我的名片。",
+           "reading": "Liú zǒng, zhè shì wǒ de míngpiàn.",
+           "translation": {
+            "en": "Director Liu, here is my business card."
+           }
+          },
+          {
+           "text": "王先生，您的电话。",
+           "reading": "Wáng xiānsheng, nín de diànhuà.",
+           "translation": {
+            "en": "Mr Wang, there's a call for you."
+           }
+          },
+          {
+           "text": "各位女士，各位先生，晚上好！",
+           "reading": "Gèwèi nǚshì, gèwèi xiānsheng, wǎnshang hǎo!",
+           "translation": {
+            "en": "Ladies and gentlemen, good evening!"
+           }
+          },
+          {
+           "text": "师傅，麻烦您帮我看看。",
+           "reading": "Shīfu, máfan nín bāng wǒ kànkan.",
+           "translation": {
+            "en": "Excuse me (to a worker), could you have a look for me?"
+           }
+          },
+          {
+           "text": "叔叔好！阿姨好！",
+           "reading": "Shūshu hǎo! Āyí hǎo!",
+           "translation": {
+            "en": "Hello, uncle! Hello, auntie! (a child to adults)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Among friends and colleagues, 老 + family name is warm and friendly between people of about the same age, or from an older person (老王); 小 + family name is for someone younger (小李). 老 here does not mean the person is old. Younger people often call a slightly older colleague or acquaintance 哥 or 姐 after the family name (张哥, 王姐): warm and respectful.\n\nWith a two-character name, friends often say the full name (张伟); the given name alone sounds very close. With a three-character name, friends often use the given name (小明). At home, children have a pet name (小名), often doubled: 乐乐, 明明. Classmates give each other nicknames (外号)."
+         },
+         "examples": [
+          {
+           "text": "老王，今天晚上一起吃饭吧！",
+           "reading": "Lǎo Wáng, jīntiān wǎnshang yìqǐ chī fàn ba!",
+           "translation": {
+            "en": "Lao Wang, let's have dinner together tonight!"
+           }
+          },
+          {
+           "text": "小李，你来一下。",
+           "reading": "Xiǎo Lǐ, nǐ lái yíxià.",
+           "translation": {
+            "en": "Xiao Li, come here a moment."
+           }
+          },
+          {
+           "text": "张哥，这个文件您帮我看看？",
+           "reading": "Zhāng gē, zhège wénjiàn nín bāng wǒ kànkan?",
+           "translation": {
+            "en": "Brother Zhang, could you have a look at this file for me? (to an older colleague)"
+           }
+          },
+          {
+           "text": "我的小名叫乐乐。",
+           "reading": "Wǒ de xiǎomíng jiào Lèle.",
+           "translation": {
+            "en": "My pet name at home is Lele."
+           }
+          },
+          {
+           "text": "他个子高，同学们给他起了个外号叫“长颈鹿”。",
+           "reading": "Tā gèzi gāo, tóngxuémen gěi tā qǐ le ge wàihào jiào “chángjǐnglù”.",
+           "translation": {
+            "en": "He's tall, so his classmates nicknamed him 'Giraffe'."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "In 王小明, which part is the family name?"
+         },
+         "answer": {
+          "en": "王"
+         },
+         "wrong": [
+          {
+           "en": "小明"
+          },
+          {
+           "en": "明"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A colleague of the same age speaks warmly to 张伟. What does she call him?"
+         },
+         "answer": {
+          "en": "老张"
+         },
+         "wrong": [
+          {
+           "en": "小张"
+          },
+          {
+           "en": "张小"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who do you call 师傅?"
+         },
+         "answer": {
+          "en": "A driver or a repair worker"
+         },
+         "wrong": [
+          {
+           "en": "Your best friend"
+          },
+          {
+           "en": "A small child"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 您贵姓？ ask for?"
+         },
+         "answer": {
+          "en": "Your family name"
+         },
+         "wrong": [
+          {
+           "en": "Your age"
+          },
+          {
+           "en": "Your job"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "认识",
+        "你",
+        "很",
+        "高兴。"
+       ],
+       "reading": "Rènshi nǐ hěn gāoxìng.",
+       "translation": {
+        "en": "Nice to meet you."
+       }
+      },
+      {
+       "tiles": [
+        "您",
+        "贵姓？"
+       ],
+       "reading": "Nín guìxìng?",
+       "translation": {
+        "en": "May I ask your family name?"
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "姓",
+        "王，",
+        "叫",
+        "王小明。"
+       ],
+       "reading": "Wǒ xìng Wáng, jiào Wáng Xiǎomíng.",
+       "translation": {
+        "en": "My family name is Wang; my name is Wang Xiaoming."
+       }
+      },
+      {
+       "tiles": [
+        "好久",
+        "不见，",
+        "最近",
+        "怎么样？"
+       ],
+       "reading": "Hǎojiǔ bú jiàn, zuìjìn zěnmeyàng?",
+       "translation": {
+        "en": "Long time no see, how are things?"
+       }
+      },
+      {
+       "tiles": [
+        "我们",
+        "应该",
+        "怎么",
+        "称呼",
+        "您？"
+       ],
+       "reading": "Wǒmen yīnggāi zěnme chēnghu nín?",
+       "translation": {
+        "en": "How should we address you?"
+       }
+      },
+      {
+       "tiles": [
+        "老王",
+        "比",
+        "我",
+        "大",
+        "十岁。"
+       ],
+       "reading": "Lǎo Wáng bǐ wǒ dà shí suì.",
+       "translation": {
+        "en": "Lao Wang is ten years older than me."
+       }
+      }
+     ],
+     "words": [
+      "握手",
+      "鞠躬",
+      "拥抱",
+      "点头",
+      "微笑",
+      "打招呼",
+      "好久不见",
+      "姓名",
+      "名字",
+      "称呼",
+      "女士",
+      "师傅",
+      "阿姨",
+      "叔叔",
+      "小名",
+      "外号"
+     ]
+    },
+    {
+     "id": "cu-polite",
+     "title": {
+      "en": "Politeness and saying no"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-yexu-kongpa"
+     ],
+     "text": {
+      "title": "怎么拒绝别人？",
+      "body": "安娜：小林，问你个问题。昨天我请同事周末来我家吃饭，她说：“我考虑考虑，再说吧。”这是什么意思？\n小林：一般来说，就是不去了。\n安娜：那她为什么不直接说“不去”？\n小林：很多人觉得直接拒绝不太礼貌，怕对方没面子，所以说得委婉一点儿。\n安娜：原来是这样。那我怎么知道她是真的要考虑，还是不想去？\n小林：看情况。如果她说“恐怕不行，那天我有事”，就是不去。如果过两天她来问你几点到，就是想去。\n安娜：明白了。还有，我夸她衣服漂亮，她说“哪里哪里”，我还以为她没听懂。\n小林：那是谦虚。不过现在很多年轻人也直接说“谢谢”。\n安娜：中国人的客气真不容易学！\n小林：别着急，慢慢就习惯了。不明白就问我，跟我不用客气。",
+      "translation": {
+       "en": "Anna: Xiaolin, can I ask you something? Yesterday I invited a colleague to dinner at my place at the weekend, and she said: 'Let me think about it, we'll see.' What does that mean?\nXiaolin: Usually it means she isn't coming.\nAnna: Then why didn't she just say 'I'm not coming'?\nXiaolin: Many people feel a direct refusal isn't very polite; they're afraid the other person will lose face, so they put it more tactfully.\nAnna: I see. So how do I know whether she really wants to think about it or doesn't want to come?\nXiaolin: It depends. If she says 'I'm afraid not, I've got something on that day', she isn't coming. If in a couple of days she asks you what time to come, she wants to.\nAnna: Got it. And another thing: I said her clothes were pretty and she said 'nali nali'; I thought she hadn't understood.\nXiaolin: That's modesty. But nowadays many young people just say 'thank you'.\nAnna: Chinese politeness really isn't easy to learn!\nXiaolin: Don't worry, you'll get used to it. If you don't understand, ask me; no need to be polite with me."
+      }
+     },
+     "notes": [
+      {
+       "id": "face",
+       "title": {
+        "en": "Face, modesty, thanks and apologies"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "面子 (face) is your standing and dignity in front of other people. Much polite behaviour aims to give others face (给面子) and to avoid making someone lose face (丢面子). So people often avoid correcting or criticising someone directly in front of others: praise in public, and say the difficult things in private.\n\nAccepting an invitation, coming to someone's party or praising them before their boss all 'give face'."
+         },
+         "examples": [
+          {
+           "text": "大家都在，给他留点儿面子吧。",
+           "reading": "Dàjiā dōu zài, gěi tā liú diǎnr miànzi ba.",
+           "translation": {
+            "en": "Everyone is here; let him save a bit of face."
+           }
+          },
+          {
+           "text": "当着大家的面批评他，他会觉得很丢面子。",
+           "reading": "Dāngzhe dàjiā de miàn pīpíng tā, tā huì juéde hěn diū miànzi.",
+           "translation": {
+            "en": "If you criticise him in front of everyone, he'll feel he has lost face."
+           }
+          },
+          {
+           "text": "你来参加我的婚礼，真给我面子！",
+           "reading": "Nǐ lái cānjiā wǒ de hūnlǐ, zhēn gěi wǒ miànzi!",
+           "translation": {
+            "en": "You came to my wedding: that's a real honour for me!"
+           }
+          },
+          {
+           "text": "谢谢大家给面子，都来了！",
+           "reading": "Xièxie dàjiā gěi miànzi, dōu lái le!",
+           "translation": {
+            "en": "Thank you all for doing me the honour of coming!"
+           }
+          },
+          {
+           "text": "有意见可以私下跟我说，不用在会上说。",
+           "reading": "Yǒu yìjiàn kěyǐ sīxià gēn wǒ shuō, búyòng zài huì shang shuō.",
+           "translation": {
+            "en": "If you have a criticism, tell me in private; there's no need to say it in the meeting."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Modesty (谦虚): when someone praises you (夸奖), the traditional answer plays it down: 哪里哪里, 没有没有, 还差得远呢 (I'm still far from it). Answering 谢谢 is more and more common, above all among young people in cities. You speak modestly about yourself and generously about others."
+         },
+         "examples": [
+          {
+           "text": "你的中文说得真好！——哪里哪里，还差得远呢。",
+           "reading": "Nǐ de Zhōngwén shuō de zhēn hǎo! — Nǎli nǎli, hái chà de yuǎn ne.",
+           "translation": {
+            "en": "Your Chinese is really good! — Oh no, I've still got a long way to go."
+           }
+          },
+          {
+           "text": "谢谢夸奖！",
+           "reading": "Xièxie kuājiǎng!",
+           "translation": {
+            "en": "Thank you for the compliment!"
+           }
+          },
+          {
+           "text": "他很谦虚，从来不说自己做得好。",
+           "reading": "Tā hěn qiānxū, cónglái bù shuō zìjǐ zuò de hǎo.",
+           "translation": {
+            "en": "He's very modest; he never says he did well."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Thanks and apologies: between close friends and family, a lot of 谢谢 can sound distant, as if you were strangers. A friend may answer 跟我还客气什么？ (why so formal with me?). To 谢谢, people answer 不客气, 不用谢 or 没事儿.\n\n对不起 is for a real mistake; 不好意思 for small trouble: being a bit late, bumping into someone, asking a favour. 麻烦你…… asks a favour. To an apology, people answer 没关系. To apologise (道歉) properly for something serious, say 对不起，是我不对."
+         },
+         "examples": [
+          {
+           "text": "跟我还客气什么！",
+           "reading": "Gēn wǒ hái kèqi shénme!",
+           "translation": {
+            "en": "Why so polite with me? (between friends)"
+           }
+          },
+          {
+           "text": "谢谢你！——不客气。",
+           "reading": "Xièxie nǐ! — Bú kèqi.",
+           "translation": {
+            "en": "Thank you! — You're welcome."
+           }
+          },
+          {
+           "text": "不好意思，我来晚了。——没关系。",
+           "reading": "Bù hǎoyìsi, wǒ lái wǎn le. — Méi guānxi.",
+           "translation": {
+            "en": "Sorry I'm late. — That's all right."
+           }
+          },
+          {
+           "text": "麻烦你帮我拿一下。",
+           "reading": "Máfan nǐ bāng wǒ ná yíxià.",
+           "translation": {
+            "en": "Could you hold this for me, please?"
+           }
+          },
+          {
+           "text": "对不起，是我不对，我向你道歉。",
+           "reading": "Duìbuqǐ, shì wǒ bú duì, wǒ xiàng nǐ dàoqiàn.",
+           "translation": {
+            "en": "I'm sorry, it was my fault. I apologise to you."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A friend says 你的中文真好！ Which answer is traditionally modest?"
+         },
+         "answer": {
+          "en": "哪里哪里"
+         },
+         "wrong": [
+          {
+           "en": "对，我很好"
+          },
+          {
+           "en": "没关系"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is right for a small trouble, such as being a few minutes late?"
+         },
+         "answer": {
+          "en": "不好意思，我来晚了。"
+         },
+         "wrong": [
+          {
+           "en": "不客气，我来晚了。"
+          },
+          {
+           "en": "没关系，我来晚了。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 给面子 mean?"
+         },
+         "answer": {
+          "en": "To show someone respect in front of others"
+         },
+         "wrong": [
+          {
+           "en": "To wash someone's face"
+          },
+          {
+           "en": "To give someone money"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "no",
+       "title": {
+        "en": "Saying no without saying no"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A flat 不 to a request or an invitation can sound blunt, so people often soften it: 恐怕不行 (I'm afraid not), 我考虑考虑 (I'll think about it), 再说吧 (let's see), 改天吧 (another day), 不太方便 (it's not very convenient). Quite often these mean no. The tone and what happens next tell you: if the person comes back to you, it was a real maybe.\n\n恐怕 (I'm afraid) and 也许 (perhaps) make a refusal or a guess gentler."
+         },
+         "examples": [
+          {
+           "text": "这个周末恐怕不行，我有事。",
+           "reading": "Zhège zhōumò kǒngpà bù xíng, wǒ yǒu shì.",
+           "translation": {
+            "en": "I'm afraid this weekend won't work, I've got something on."
+           }
+          },
+          {
+           "text": "这件事我考虑考虑。",
+           "reading": "Zhè jiàn shì wǒ kǎolǜ kǎolǜ.",
+           "translation": {
+            "en": "Let me think about it."
+           }
+          },
+          {
+           "text": "今天不太方便，改天吧。",
+           "reading": "Jīntiān bú tài fāngbiàn, gǎitiān ba.",
+           "translation": {
+            "en": "Today isn't very convenient; another day."
+           }
+          },
+          {
+           "text": "也许下次吧。",
+           "reading": "Yěxǔ xià cì ba.",
+           "translation": {
+            "en": "Maybe next time."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "With offers of food or help, a traditional pattern is to say no once or twice before accepting; this is 客气 (being polite). So a host offers again, to be sure. If you really don't want more, say so with a smile and a reason.\n\nYounger people in big cities, and many offices, are more direct, and saying no kindly but clearly is fine. A refusal that is too direct can still feel cold, so a softer, tactful (委婉) way is safest at first."
+         },
+         "examples": [
+          {
+           "text": "再吃点儿吧！——不用了，真的吃饱了。",
+           "reading": "Zài chī diǎnr ba! — Búyòng le, zhēn de chībǎo le.",
+           "translation": {
+            "en": "Have a bit more! — No thank you, I'm really full."
+           }
+          },
+          {
+           "text": "你别客气，就像在自己家一样。",
+           "reading": "Nǐ bié kèqi, jiù xiàng zài zìjǐ jiā yíyàng.",
+           "translation": {
+            "en": "Don't be shy, make yourself at home."
+           }
+          },
+          {
+           "text": "他说得很委婉，可是意思是不同意。",
+           "reading": "Tā shuō de hěn wěiwǎn, kěshì yìsi shì bù tóngyì.",
+           "translation": {
+            "en": "He put it very tactfully, but he meant he didn't agree."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Some things that are private in other countries are asked directly, out of friendly interest, above all by older people: your age, whether you are married, even your salary. You can answer vaguely, 还行吧 (it's OK), or laugh and say 保密 (a secret). An older relative's 你胖了 (you've put on weight) usually means care, not an insult."
+         },
+         "examples": [
+          {
+           "text": "你今年多大了？结婚了吗？",
+           "reading": "Nǐ jīnnián duō dà le? Jiéhūn le ma?",
+           "translation": {
+            "en": "How old are you? Are you married?"
+           }
+          },
+          {
+           "text": "你一个月挣多少钱？——还行吧，够花。",
+           "reading": "Nǐ yí ge yuè zhèng duōshao qián? — Hái xíng ba, gòu huā.",
+           "translation": {
+            "en": "How much do you earn a month? — It's all right, enough to live on."
+           }
+          },
+          {
+           "text": "不想回答也没关系，笑一笑就行。",
+           "reading": "Bù xiǎng huídá yě méi guānxi, xiào yi xiào jiù xíng.",
+           "translation": {
+            "en": "If you don't want to answer, that's fine: just smile."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A colleague answers your invitation: 我考虑考虑，再说吧。 What does it often mean?"
+         },
+         "answer": {
+          "en": "Probably no"
+         },
+         "wrong": [
+          {
+           "en": "Yes, definitely"
+          },
+          {
+           "en": "Ask again in an hour"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 恐怕 add in 恐怕不行?"
+         },
+         "answer": {
+          "en": "I'm afraid (a gentler no)"
+         },
+         "wrong": [
+          {
+           "en": "Certainly"
+          },
+          {
+           "en": "Never again"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "An older neighbour asks your age. What is it usually?"
+         },
+         "answer": {
+          "en": "Friendly interest"
+         },
+         "wrong": [
+          {
+           "en": "A rude test"
+          },
+          {
+           "en": "An official check"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "恐怕",
+        "不行，",
+        "我",
+        "周末",
+        "有事。"
+       ],
+       "reading": "Kǒngpà bù xíng, wǒ zhōumò yǒu shì.",
+       "translation": {
+        "en": "I'm afraid not, I'm busy at the weekend."
+       }
+      },
+      {
+       "tiles": [
+        "这件事",
+        "我",
+        "考虑",
+        "考虑。"
+       ],
+       "reading": "Zhè jiàn shì wǒ kǎolǜ kǎolǜ.",
+       "translation": {
+        "en": "Let me think about it."
+       }
+      },
+      {
+       "tiles": [
+        "不好意思，",
+        "我",
+        "来",
+        "晚",
+        "了。"
+       ],
+       "reading": "Bù hǎoyìsi, wǒ lái wǎn le.",
+       "translation": {
+        "en": "Sorry I'm late."
+       }
+      },
+      {
+       "tiles": [
+        "哪里哪里，",
+        "还",
+        "差得远",
+        "呢。"
+       ],
+       "reading": "Nǎli nǎli, hái chà de yuǎn ne.",
+       "translation": {
+        "en": "Oh no, I've still got a long way to go."
+       }
+      },
+      {
+       "tiles": [
+        "今天",
+        "不太",
+        "方便，",
+        "改天",
+        "吧。"
+       ],
+       "reading": "Jīntiān bú tài fāngbiàn, gǎitiān ba.",
+       "translation": {
+        "en": "Today isn't very convenient; another day."
+       }
+      },
+      {
+       "tiles": [
+        "跟",
+        "我",
+        "还",
+        "客气",
+        "什么！"
+       ],
+       "reading": "Gēn wǒ hái kèqi shénme!",
+       "translation": {
+        "en": "Why so polite with me?"
+       }
+      }
+     ],
+     "words": [
+      "给面子",
+      "丢面子",
+      "谦虚",
+      "夸奖",
+      "哪里哪里",
+      "客气",
+      "不客气",
+      "不好意思",
+      "对不起",
+      "没关系",
+      "麻烦",
+      "道歉",
+      "拒绝",
+      "委婉",
+      "直接",
+      "考虑",
+      "方便",
+      "改天",
+      "礼貌"
+     ]
+    },
+    {
+     "id": "cu-home",
+     "title": {
+      "en": "Visiting someone's home"
+     },
+     "grammar": [
+      "zh-grammar:hsk3-ba-place-recipient"
+     ],
+     "text": {
+      "title": "第一次去中国朋友家",
+      "body": "上个星期六，同学小张请我去她家做客。我有点儿紧张，问中国朋友应该带什么礼物。朋友说，带点儿水果或者茶叶就行。\n我买了一盒茶叶和一箱苹果。到了她家，张阿姨热情地说：“欢迎欢迎，快请进！”我看见门口有很多鞋，就换上了拖鞋。我把礼物送给了张阿姨，她笑着说：“来就来吧，还带什么东西！”然后把礼物放在了一边，没有打开。\n吃饭的时候，张阿姨一直给我夹菜，我的碗里总是满满的。我说“够了，够了”，她还是说“多吃点儿，别客气”。后来小张告诉我，想让妈妈不再夹菜，就要说“我真的吃饱了”。\n晚上九点，我说：“时间不早了，不打扰了。”她们一直把我送到楼下。张阿姨说：“慢走，有空常来玩儿！”\n回家以后，我给小张发了一条微信：“今天打扰了，谢谢你们的招待！”这真是一次难忘的拜访。",
+      "translation": {
+       "en": "Last Saturday my classmate Xiao Zhang invited me to her home. I was a bit nervous and asked a Chinese friend what present to bring. My friend said some fruit or tea would be fine.\nI bought a box of tea and a crate of apples. When I arrived, Auntie Zhang said warmly: 'Welcome, welcome, do come in!' I saw lots of shoes by the door, so I put on slippers. I gave the presents to Auntie Zhang. She smiled and said: 'It's enough that you came, you didn't need to bring anything!' Then she put them to one side without opening them.\nAt dinner Auntie Zhang kept putting food in my bowl, so it was always full. I said 'that's enough, that's enough', but she still said 'have some more, don't be shy'. Later Xiao Zhang told me that to stop her mother putting food in my bowl, I had to say 'I'm really full'.\nAt nine in the evening I said: 'It's getting late, I won't disturb you any longer.' They saw me all the way downstairs. Auntie Zhang said: 'Take care, come again whenever you're free!'\nWhen I got home I sent Xiao Zhang a WeChat message: 'Sorry for imposing today, and thank you for having me!' It really was an unforgettable visit."
+      }
+     },
+     "notes": [
+      {
+       "id": "arrive",
+       "title": {
+        "en": "Arriving: shoes, gifts and greetings"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Many people meet friends in restaurants rather than at home: flats can be small, and taking someone out feels generous. So an invitation to visit a home (做客) is a sign of real friendship.\n\nShoes: in many homes people take off their shoes at the door (门口) and the host offers slippers (拖鞋); in others the host says 不用换. Watch what the family does, or ask 要换鞋吗？"
+         },
+         "examples": [
+          {
+           "text": "欢迎欢迎，快请进！",
+           "reading": "Huānyíng huānyíng, kuài qǐng jìn!",
+           "translation": {
+            "en": "Welcome, welcome, do come in!"
+           }
+          },
+          {
+           "text": "要换鞋吗？",
+           "reading": "Yào huàn xié ma?",
+           "translation": {
+            "en": "Shall I take my shoes off?"
+           }
+          },
+          {
+           "text": "把鞋放在门口就行，这是拖鞋。",
+           "reading": "Bǎ xié fàng zài ménkǒu jiù xíng, zhè shì tuōxié.",
+           "translation": {
+            "en": "Just leave your shoes by the door; here are some slippers."
+           }
+          },
+          {
+           "text": "这个周末我去朋友家做客。",
+           "reading": "Zhège zhōumò wǒ qù péngyou jiā zuòkè.",
+           "translation": {
+            "en": "This weekend I'm visiting a friend at home."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Gifts (礼物): don't arrive empty-handed. Fruit (水果), a box of tea leaves (茶叶), good snacks (零食) or something from your own country all work; if there are children, bring them something small. Hand the gift over with both hands.\n\nThe host may protest: 你太客气了！ or 来就来吧，还带什么东西！ (you didn't need to bring anything!). Many hosts put the gift aside instead of opening it in front of you, because opening it at once can look greedy; young people more often open it. Gifts to avoid: see the unit on numbers and taboos."
+         },
+         "examples": [
+          {
+           "text": "一点儿小礼物，不成敬意。",
+           "reading": "Yìdiǎnr xiǎo lǐwù, bù chéng jìngyì.",
+           "translation": {
+            "en": "Just a little something, it's nothing much."
+           }
+          },
+          {
+           "text": "来就来吧，还带什么东西！",
+           "reading": "Lái jiù lái ba, hái dài shénme dōngxi!",
+           "translation": {
+            "en": "It's enough that you came, you didn't need to bring anything!"
+           }
+          },
+          {
+           "text": "我把一盒茶叶送给了主人。",
+           "reading": "Wǒ bǎ yì hé cháyè sòng gěi le zhǔrén.",
+           "translation": {
+            "en": "I gave the host a box of tea as a present."
+           }
+          },
+          {
+           "text": "我们带了一些水果和零食。",
+           "reading": "Wǒmen dài le yìxiē shuǐguǒ hé língshí.",
+           "translation": {
+            "en": "We brought some fruit and snacks."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The host says 来就来吧，还带什么东西！ What does she mean?"
+         },
+         "answer": {
+          "en": "Thank you, you shouldn't have"
+         },
+         "wrong": [
+          {
+           "en": "Take your gift back"
+          },
+          {
+           "en": "Why are you so late?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do many hosts not open a gift at once?"
+         },
+         "answer": {
+          "en": "Opening it at once can look greedy"
+         },
+         "wrong": [
+          {
+           "en": "They don't like it"
+          },
+          {
+           "en": "It is unlucky to open gifts"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Fill in: 把鞋放___门口。"
+         },
+         "answer": {
+          "en": "在"
+         },
+         "wrong": [
+          {
+           "en": "给"
+          },
+          {
+           "en": "被"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "guest",
+       "title": {
+        "en": "Being a good guest, and leaving"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Hosts are 热情 (warm and eager to look after you): they fill your tea cup again and again, offer fruit and snacks, and put food in your bowl. One 够了，谢谢 may not stop them, because a host keeps offering to be sure you aren't just being polite. To stop, say clearly 我真的吃饱了 and put your chopsticks down; leaving the last bit the host gave you also shows you have had enough. Do finish your rice, though: many people, older ones above all, were taught not to waste a grain.\n\nIn Guangdong and other parts of the south, tapping two fingers on the table thanks the person who pours your tea."
+         },
+         "examples": [
+          {
+           "text": "别客气，多吃点儿！",
+           "reading": "Bié kèqi, duō chī diǎnr!",
+           "translation": {
+            "en": "Don't be shy, have some more!"
+           }
+          },
+          {
+           "text": "我自己来，谢谢。",
+           "reading": "Wǒ zìjǐ lái, xièxie.",
+           "translation": {
+            "en": "I'll help myself, thanks."
+           }
+          },
+          {
+           "text": "你们太热情了，我已经吃饱了。",
+           "reading": "Nǐmen tài rèqíng le, wǒ yǐjīng chībǎo le.",
+           "translation": {
+            "en": "You're too kind, I'm already full."
+           }
+          },
+          {
+           "text": "主人把一杯热茶放在客人面前。",
+           "reading": "Zhǔrén bǎ yì bēi rè chá fàng zài kèrén miànqián.",
+           "translation": {
+            "en": "The host puts a cup of hot tea in front of the guest."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Praise the home and the food, ask about the family, and don't go into bedrooms unless you are invited. To leave, say 时间不早了，我该走了 or 不打扰了 (I won't disturb you any longer).\n\nHosts often see the guest off (送客) to the door, the lift or even downstairs. The guest says 别送了 or 请留步 (please don't come further); the host answers 慢走 (take care) and 有空常来玩儿. A short message the next day thanks them for having you (招待)."
+         },
+         "examples": [
+          {
+           "text": "时间不早了，我该走了。",
+           "reading": "Shíjiān bù zǎo le, wǒ gāi zǒu le.",
+           "translation": {
+            "en": "It's getting late, I should go."
+           }
+          },
+          {
+           "text": "别送了，请留步！",
+           "reading": "Bié sòng le, qǐng liúbù!",
+           "translation": {
+            "en": "Don't see me out, please stay!"
+           }
+          },
+          {
+           "text": "慢走，有空常来玩儿！",
+           "reading": "Màn zǒu, yǒu kòng cháng lái wánr!",
+           "translation": {
+            "en": "Take care, come again whenever you're free!"
+           }
+          },
+          {
+           "text": "昨天打扰了，谢谢你们的招待！",
+           "reading": "Zuótiān dǎrǎo le, xièxie nǐmen de zhāodài!",
+           "translation": {
+            "en": "Sorry for imposing yesterday, and thank you for having me!"
+           }
+          },
+          {
+           "text": "中国人送客常常送到楼下。",
+           "reading": "Zhōngguórén sòngkè chángcháng sòng dào lóu xià.",
+           "translation": {
+            "en": "Chinese hosts often see guests off all the way downstairs."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "As you leave, the host says 慢走！ What does it mean here?"
+         },
+         "answer": {
+          "en": "Take care on your way"
+         },
+         "wrong": [
+          {
+           "en": "Walk slowly, the stairs are dangerous"
+          },
+          {
+           "en": "Please stay longer"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is a polite way to start leaving?"
+         },
+         "answer": {
+          "en": "时间不早了，我该走了。"
+         },
+         "wrong": [
+          {
+           "en": "我吃完了，再见。"
+          },
+          {
+           "en": "你们家太小了。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "要",
+        "换",
+        "鞋",
+        "吗？"
+       ],
+       "reading": "Yào huàn xié ma?",
+       "translation": {
+        "en": "Shall I take my shoes off?"
+       }
+      },
+      {
+       "tiles": [
+        "请",
+        "把",
+        "鞋",
+        "放",
+        "在",
+        "门口。"
+       ],
+       "reading": "Qǐng bǎ xié fàng zài ménkǒu.",
+       "translation": {
+        "en": "Please leave your shoes by the door."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "把",
+        "礼物",
+        "送给",
+        "了",
+        "主人。"
+       ],
+       "reading": "Wǒ bǎ lǐwù sòng gěi le zhǔrén.",
+       "translation": {
+        "en": "I gave the present to the host."
+       }
+      },
+      {
+       "tiles": [
+        "时间",
+        "不早",
+        "了，",
+        "我",
+        "该",
+        "走",
+        "了。"
+       ],
+       "reading": "Shíjiān bù zǎo le, wǒ gāi zǒu le.",
+       "translation": {
+        "en": "It's getting late, I should go."
+       }
+      },
+      {
+       "tiles": [
+        "别",
+        "送",
+        "了，",
+        "请",
+        "留步！"
+       ],
+       "reading": "Bié sòng le, qǐng liúbù!",
+       "translation": {
+        "en": "Don't see me out, please stay!"
+       }
+      },
+      {
+       "tiles": [
+        "谢谢",
+        "你们",
+        "的",
+        "招待！"
+       ],
+       "reading": "Xièxie nǐmen de zhāodài!",
+       "translation": {
+        "en": "Thank you for having me!"
+       }
+      }
+     ],
+     "words": [
+      "做客",
+      "拜访",
+      "欢迎",
+      "客人",
+      "主人",
+      "门口",
+      "拖鞋",
+      "礼物",
+      "水果",
+      "茶叶",
+      "零食",
+      "热情",
+      "招待",
+      "打扰",
+      "留步",
+      "送客"
+     ]
+    },
+    {
+     "id": "cu-table",
+     "title": {
+      "en": "Food and the table"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-verbal-measures"
+     ],
+     "text": {
+      "title": "谁请客？",
+      "body": "王磊：服务员，买单！\n李华：别别别，今天我请客！上次就是你请的。\n王磊：那不行，今天是我生日，这顿饭应该我请。\n李华：你过生日，更应该我请！你坐下，别跟我抢。\n王磊：好好好，我先去一下洗手间。\n马克：李华，王磊怎么还不回来？\n李华：糟糕，他肯定去前台付钱了！\n王磊：好了，我已经付了。\n李华：你这个人！那下次我请，你不能再抢了。\n马克：在我们国家，朋友一起吃饭，常常各付各的。\n王磊：现在中国的年轻人也常常这样，特别是同事之间。不过好朋友一起吃饭，还是喜欢轮流请客。\n李华：对，这次你请，下次我请，这样大家才常常见面嘛。\n马克：那剩下的菜怎么办？\n王磊：打包带回去，明天当午饭！",
+      "translation": {
+       "en": "Wang Lei: Waiter, the bill please!\nLi Hua: No, no, no, it's my treat today! You paid last time.\nWang Lei: No way, it's my birthday today, so this meal should be on me.\nLi Hua: Because it's your birthday, all the more reason for me to pay! Sit down and don't fight me for it.\nWang Lei: All right, all right. I'll just pop to the toilet.\nMark: Li Hua, why isn't Wang Lei back yet?\nLi Hua: Oh no, he must have gone to the counter to pay!\nWang Lei: Done, I've already paid.\nLi Hua: You! Then next time it's on me, and you can't grab the bill again.\nMark: In my country, when friends eat together, they often each pay for themselves.\nWang Lei: Young people in China often do that now too, especially colleagues. But when good friends eat together, they still like to take turns treating.\nLi Hua: Right: you pay this time, I pay next time, and that way we keep meeting up.\nMark: So what about the leftovers?\nWang Lei: We'll take them home and have them for lunch tomorrow!"
+      }
+     },
+     "notes": [
+      {
+       "id": "meals",
+       "title": {
+        "en": "A day of meals"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Breakfast (早饭) is often quick, bought on the street or eaten in a canteen. In the north: soy milk (豆浆), fried dough sticks (油条), steamed buns (包子), pancakes (煎饼). In the south: rice noodles (米粉) or rice porridge (稀饭); in Guangdong, families go for 早茶 (tea with dim sum) at the weekend.\n\nLunch (午饭) is early, often from 11:30 or 12. Many people eat in the canteen (食堂) at work or school, or order delivery (外卖); many offices and schools then have a short nap break. Dinner (晚饭), around six or seven, is the main family meal. Late at night, friends meet for 夜宵 (a late snack, such as barbecue skewers), above all in summer."
+         },
+         "examples": [
+          {
+           "text": "我早饭一般吃包子，喝豆浆。",
+           "reading": "Wǒ zǎofàn yìbān chī bāozi, hē dòujiāng.",
+           "translation": {
+            "en": "For breakfast I usually have steamed buns and soy milk."
+           }
+          },
+          {
+           "text": "油条是北方常见的早饭。",
+           "reading": "Yóutiáo shì běifāng chángjiàn de zǎofàn.",
+           "translation": {
+            "en": "Fried dough sticks are a common breakfast in the north."
+           }
+          },
+          {
+           "text": "中午我们在食堂吃午饭。",
+           "reading": "Zhōngwǔ wǒmen zài shítáng chī wǔfàn.",
+           "translation": {
+            "en": "At midday we have lunch in the canteen."
+           }
+          },
+          {
+           "text": "太晚了，叫个外卖吧。",
+           "reading": "Tài wǎn le, jiào ge wàimài ba.",
+           "translation": {
+            "en": "It's too late, let's order a delivery."
+           }
+          },
+          {
+           "text": "晚饭以后，我们去吃夜宵吧！",
+           "reading": "Wǎnfàn yǐhòu, wǒmen qù chī yèxiāo ba!",
+           "translation": {
+            "en": "After dinner, let's go for a late-night snack!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Roughly, the south eats more rice and the north more wheat: noodles, dumplings and steamed bread (面食). A meal is 饭 (the staple, such as rice) plus 菜 (the dishes). The dishes stand in the middle and everyone shares them; each person has their own bowl of rice. Everyday home cooking is 家常菜: tomato and scrambled egg is the classic."
+         },
+         "examples": [
+          {
+           "text": "一般来说，北方人爱吃面食，南方人爱吃米饭。",
+           "reading": "Yìbān lái shuō, běifāngrén ài chī miànshí, nánfāngrén ài chī mǐfàn.",
+           "translation": {
+            "en": "Generally speaking, northerners love wheat foods and southerners love rice."
+           }
+          },
+          {
+           "text": "西红柿炒鸡蛋是最常见的家常菜之一。",
+           "reading": "Xīhóngshì chǎo jīdàn shì zuì chángjiàn de jiāchángcài zhī yī.",
+           "translation": {
+            "en": "Tomato and scrambled egg is one of the most common home dishes."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which breakfast is typical of the north?"
+         },
+         "answer": {
+          "en": "豆浆和油条"
+         },
+         "wrong": [
+          {
+           "en": "早茶"
+          },
+          {
+           "en": "夜宵"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a 食堂?"
+         },
+         "answer": {
+          "en": "A canteen at work or school"
+         },
+         "wrong": [
+          {
+           "en": "A tea house"
+          },
+          {
+           "en": "A street stall"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "manners",
+       "title": {
+        "en": "At the table: seats, toasts and who pays"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At a formal meal people sit at a round table (圆桌), often with a turntable in the middle. The seat facing the door is for the host or the most important guest, so wait to be shown your seat. Elders and guests start first.\n\nPutting food into someone else's bowl shows care. More and more people use serving chopsticks (公筷) for this. Don't stick your chopsticks upright in the rice (it looks like incense at a funeral) and don't tap the bowl with them."
+         },
+         "examples": [
+          {
+           "text": "您坐这儿吧，您是客人。",
+           "reading": "Nín zuò zhèr ba, nín shì kèrén.",
+           "translation": {
+            "en": "Please sit here, you're the guest."
+           }
+          },
+          {
+           "text": "请用公筷。",
+           "reading": "Qǐng yòng gōngkuài.",
+           "translation": {
+            "en": "Please use the serving chopsticks."
+           }
+          },
+          {
+           "text": "大家围着圆桌坐。",
+           "reading": "Dàjiā wéi zhe yuánzhuō zuò.",
+           "translation": {
+            "en": "Everyone sits around the round table."
+           }
+          },
+          {
+           "text": "筷子不要插在米饭上。",
+           "reading": "Kuàizi búyào chā zài mǐfàn shang.",
+           "translation": {
+            "en": "Don't stick your chopsticks into the rice."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Toasts: 干杯 means 'empty the glass', cheers. At business or family dinners people propose toasts (敬酒) to one another; when you clink, hold your glass a little lower than an elder's or a boss's. You can toast with tea or juice: 我以茶代酒 (I'll toast with tea instead of alcohol). Heavy drinking at dinners is less common than it was, and many young people don't drink."
+         },
+         "examples": [
+          {
+           "text": "来，大家干杯！",
+           "reading": "Lái, dàjiā gānbēi!",
+           "translation": {
+            "en": "Come on, everyone, cheers!"
+           }
+          },
+          {
+           "text": "我敬您一杯！",
+           "reading": "Wǒ jìng nín yì bēi!",
+           "translation": {
+            "en": "A toast to you!"
+           }
+          },
+          {
+           "text": "吃饭的时候，年轻人常常给长辈敬酒。",
+           "reading": "Chī fàn de shíhou, niánqīngrén chángcháng gěi zhǎngbèi jìngjiǔ.",
+           "translation": {
+            "en": "During the meal, younger people often propose toasts to their elders."
+           }
+          },
+          {
+           "text": "我不会喝酒，以茶代酒，敬大家！",
+           "reading": "Wǒ bú huì hē jiǔ, yǐ chá dài jiǔ, jìng dàjiā!",
+           "translation": {
+            "en": "I don't drink, so I'll toast everyone with tea!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Who pays: usually one person treats (请客): the host, the person who invited, the eldest, or the one with something to celebrate. Friends may 'fight' over the bill, or slip away to pay before the meal ends. Next time the other person treats: 下次我请. Among young people and colleagues, splitting the bill (AA制) is common now.\n\nTo ask for the bill, call 买单. Ordering more than the table can eat is generous; taking the leftovers home (打包) is normal. The measure word for a meal is 顿: 一顿饭."
+         },
+         "examples": [
+          {
+           "text": "今天我请客！",
+           "reading": "Jīntiān wǒ qǐngkè!",
+           "translation": {
+            "en": "It's my treat today!"
+           }
+          },
+          {
+           "text": "这顿饭我请，下次你请。",
+           "reading": "Zhè dùn fàn wǒ qǐng, xià cì nǐ qǐng.",
+           "translation": {
+            "en": "This meal's on me; next time it's on you."
+           }
+          },
+          {
+           "text": "我们各付各的吧。",
+           "reading": "Wǒmen gè fù gè de ba.",
+           "translation": {
+            "en": "Let's each pay for ourselves."
+           }
+          },
+          {
+           "text": "服务员，买单！剩下的菜帮我们打包。",
+           "reading": "Fúwùyuán, mǎidān! Shèngxià de cài bāng wǒmen dǎbāo.",
+           "translation": {
+            "en": "Waiter, the bill please! And could you pack up the leftovers for us?"
+           }
+          },
+          {
+           "text": "他一天只吃两顿饭。",
+           "reading": "Tā yì tiān zhǐ chī liǎng dùn fàn.",
+           "translation": {
+            "en": "He only eats two meals a day."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 我以茶代酒 mean?"
+         },
+         "answer": {
+          "en": "I'll toast with tea instead of alcohol"
+         },
+         "wrong": [
+          {
+           "en": "I prefer tea to food"
+          },
+          {
+           "en": "Please pour me some tea"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In 这顿饭我请, what does 顿 count?"
+         },
+         "answer": {
+          "en": "A meal"
+         },
+         "wrong": [
+          {
+           "en": "A cup"
+          },
+          {
+           "en": "A day"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which chopstick habit should you avoid?"
+         },
+         "answer": {
+          "en": "Sticking them upright in the rice"
+         },
+         "wrong": [
+          {
+           "en": "Using serving chopsticks"
+          },
+          {
+           "en": "Resting them on the chopstick rest"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "这顿",
+        "饭",
+        "我",
+        "请客。"
+       ],
+       "reading": "Zhè dùn fàn wǒ qǐngkè.",
+       "translation": {
+        "en": "This meal is my treat."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "敬",
+        "您",
+        "一杯！"
+       ],
+       "reading": "Wǒ jìng nín yì bēi!",
+       "translation": {
+        "en": "A toast to you!"
+       }
+      },
+      {
+       "tiles": [
+        "来，",
+        "大家",
+        "干杯！"
+       ],
+       "reading": "Lái, dàjiā gānbēi!",
+       "translation": {
+        "en": "Come on, everyone, cheers!"
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "早饭",
+        "一般",
+        "吃",
+        "包子。"
+       ],
+       "reading": "Wǒ zǎofàn yìbān chī bāozi.",
+       "translation": {
+        "en": "I usually have steamed buns for breakfast."
+       }
+      },
+      {
+       "tiles": [
+        "请",
+        "用",
+        "公筷。"
+       ],
+       "reading": "Qǐng yòng gōngkuài.",
+       "translation": {
+        "en": "Please use the serving chopsticks."
+       }
+      },
+      {
+       "tiles": [
+        "我们",
+        "各",
+        "付",
+        "各",
+        "的",
+        "吧。"
+       ],
+       "reading": "Wǒmen gè fù gè de ba.",
+       "translation": {
+        "en": "Let's each pay for ourselves."
+       }
+      }
+     ],
+     "words": [
+      "早饭",
+      "午饭",
+      "晚饭",
+      "夜宵",
+      "豆浆",
+      "油条",
+      "包子",
+      "食堂",
+      "外卖",
+      "面食",
+      "家常菜",
+      "圆桌",
+      "公筷",
+      "干杯",
+      "敬酒",
+      "请客",
+      "买单",
+      "打包"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cu-life",
+   "level": null,
+   "title": {
+    "en": "Everyday life"
+   },
+   "units": [
+    {
+     "id": "cu-family",
+     "title": {
+      "en": "Family and generations"
+     },
+     "grammar": [
+      "zh-grammar:hsk3-separable-verbs"
+     ],
+     "text": {
+      "title": "奶奶讲我们家的故事",
+      "body": "小雨：奶奶，您和爷爷是怎么认识的？\n奶奶：我们那个时候是别人介绍的，见了两次面就结婚了。婚礼很简单，请亲戚朋友吃了一顿饭，发了点儿喜糖。\n小雨：那我爸爸妈妈呢？\n奶奶：他们是大学同学，自己谈的恋爱。你表姐都三十了，还没结婚，你大姨天天让她去相亲。\n小雨：现在很多人都结婚很晚。\n奶奶：是啊，时代不一样了。以前一家三代住在一起，现在你们年轻人都喜欢自己住。\n小雨：可是您帮爸爸妈妈带了我十年呢！\n奶奶：那是应该的，你爸妈工作忙嘛。我退休以后，最高兴的事就是带你。\n小雨：奶奶，下个月是您七十岁生日，我们给您做长寿面，您就是寿星！\n奶奶：好，好！一家人在一起，就是最大的福气。",
+      "translation": {
+       "en": "Xiaoyu: Grandma, how did you and Grandpa meet?\nGrandma: In our day someone introduced us. We got married after meeting twice. The wedding was simple: we invited relatives and friends to a meal and handed out some wedding sweets.\nXiaoyu: And my mum and dad?\nGrandma: They were university classmates and found each other themselves. Your cousin is thirty already and still not married; your aunt keeps telling her to go on blind dates.\nXiaoyu: Lots of people marry late now.\nGrandma: Yes, times have changed. Three generations used to live together; now you young people all like to live on your own.\nXiaoyu: But you looked after me for ten years to help Mum and Dad!\nGrandma: That's only natural, your mum and dad were busy at work. Since I retired, looking after you has been my greatest joy.\nXiaoyu: Grandma, next month is your seventieth birthday. We'll make you long-life noodles, and you'll be the birthday star!\nGrandma: Good, good! The family being together is the greatest blessing."
+      }
+     },
+     "notes": [
+      {
+       "id": "gens",
+       "title": {
+        "en": "Generations under one roof"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Family (家庭) is at the centre of life. Traditionally three generations (三代) lived together. Today many young couples have their own flat, but grandparents still help a great deal: in many families the grandparents look after the grandchildren (带孩子) while the parents work, and some move to the city to do it.\n\nThe words are exact. Father's parents: 爷爷, 奶奶. Mother's parents: 外公, 外婆 (in the north also 姥爷, 姥姥). Relatives (亲戚) have their own words too: 叔叔 is father's younger brother, 舅舅 mother's brother."
+         },
+         "examples": [
+          {
+           "text": "我小时候是奶奶带大的。",
+           "reading": "Wǒ xiǎoshíhou shì nǎinai dài dà de.",
+           "translation": {
+            "en": "When I was little, my grandmother brought me up."
+           }
+          },
+          {
+           "text": "爷爷每天送孙子上学。",
+           "reading": "Yéye měitiān sòng sūnzi shàngxué.",
+           "translation": {
+            "en": "Grandpa takes his grandson to school every day."
+           }
+          },
+          {
+           "text": "我外婆住在农村，外公去年去世了。",
+           "reading": "Wǒ wàipó zhù zài nóngcūn, wàigōng qùnián qùshì le.",
+           "translation": {
+            "en": "My grandmother on my mother's side lives in the country; my grandfather died last year."
+           }
+          },
+          {
+           "text": "在北方，很多人叫外婆“姥姥”。",
+           "reading": "Zài běifāng, hěn duō rén jiào wàipó “lǎolao”.",
+           "translation": {
+            "en": "In the north, many people call their mother's mother 'laolao'."
+           }
+          },
+          {
+           "text": "周末我们三代人一起吃饭。",
+           "reading": "Zhōumò wǒmen sān dài rén yìqǐ chī fàn.",
+           "translation": {
+            "en": "At weekends three generations of us eat together."
+           }
+          },
+          {
+           "text": "过年的时候，亲戚们都来我家。",
+           "reading": "Guònián de shíhou, qīnqimen dōu lái wǒ jiā.",
+           "translation": {
+            "en": "At Spring Festival all our relatives come to our house."
+           }
+          },
+          {
+           "text": "现在很多老人在城市里帮儿女带孩子。",
+           "reading": "Xiànzài hěn duō lǎorén zài chéngshì li bāng érnǚ dài háizi.",
+           "translation": {
+            "en": "Nowadays many older people help their children with the grandchildren in the city."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Respect for age: 孝顺 (being a good son or daughter: caring for and respecting your parents) is a strong value. Grown-up children call their parents often, give them money, and travel home for Spring Festival. Elders are served first and called by a title, not by name.\n\nMany people born between about 1980 and 2015 are only children (独生子女), so they have cousins but no brothers or sisters. Two children have been allowed since 2016 and three since 2021. Some families now have two, but births have fallen in recent years: many young couples have one child, and some none."
+         },
+         "examples": [
+          {
+           "text": "他很孝顺，每个周末都回家看父母。",
+           "reading": "Tā hěn xiàoshùn, měi ge zhōumò dōu huí jiā kàn fùmǔ.",
+           "translation": {
+            "en": "He's a good son: he goes home to see his parents every weekend."
+           }
+          },
+          {
+           "text": "我是独生子女，没有兄弟姐妹。",
+           "reading": "Wǒ shì dúshēng zǐnǚ, méiyǒu xiōngdì jiěmèi.",
+           "translation": {
+            "en": "I'm an only child; I have no brothers or sisters."
+           }
+          },
+          {
+           "text": "这是一个很大的家庭，有十几口人。",
+           "reading": "Zhè shì yí ge hěn dà de jiātíng, yǒu shí jǐ kǒu rén.",
+           "translation": {
+            "en": "This is a big family of more than ten people."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Who are 外公 and 外婆?"
+         },
+         "answer": {
+          "en": "Your mother's parents"
+         },
+         "wrong": [
+          {
+           "en": "Your father's parents"
+          },
+          {
+           "en": "Your foreign friends"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 孝顺 mean?"
+         },
+         "answer": {
+          "en": "Caring for and respecting your parents"
+         },
+         "wrong": [
+          {
+           "en": "Being good at school"
+          },
+          {
+           "en": "Living on your own"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 带孩子 mean here?"
+         },
+         "answer": {
+          "en": "To look after the children"
+         },
+         "wrong": [
+          {
+           "en": "To carry a child on your back"
+          },
+          {
+           "en": "To have a baby"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "life",
+       "title": {
+        "en": "Weddings, birthdays and growing old"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Weddings: a couple first registers the marriage at the civil affairs office (领证), then holds the wedding (婚礼) with a banquet, sometimes months later. Red is everywhere, with the character 囍 (double happiness). Guests give a red envelope (红包) with money instead of a present, often an even, lucky amount such as 600 or 800 yuan, and usually without a 4. The couple hand out wedding sweets (喜糖). Many brides now wear a white wedding dress for the ceremony and change into a red qipao for the banquet and the toasts.\n\nPeople marry later than before; in big cities many marry around thirty. Parents may push (催婚) and arrange blind dates (相亲), above all at Spring Festival."
+         },
+         "examples": [
+          {
+           "text": "他们下个月结婚，我们去喝喜酒吧。",
+           "reading": "Tāmen xià ge yuè jiéhūn, wǒmen qù hē xǐjiǔ ba.",
+           "translation": {
+            "en": "They're getting married next month; let's go to the wedding banquet."
+           }
+          },
+          {
+           "text": "他们是相亲认识的，见了三次面就决定结婚了。",
+           "reading": "Tāmen shì xiāngqīn rènshi de, jiàn le sān cì miàn jiù juédìng jiéhūn le.",
+           "translation": {
+            "en": "They met on a blind date and decided to marry after meeting three times."
+           }
+          },
+          {
+           "text": "我在红包里放了八百块。",
+           "reading": "Wǒ zài hóngbāo li fàng le bābǎi kuài.",
+           "translation": {
+            "en": "I put eight hundred yuan in the red envelope."
+           }
+          },
+          {
+           "text": "同事结婚，给我们每个人发了喜糖。",
+           "reading": "Tóngshì jiéhūn, gěi wǒmen měi ge rén fā le xǐtáng.",
+           "translation": {
+            "en": "A colleague got married and gave each of us wedding sweets."
+           }
+          },
+          {
+           "text": "婚礼上，新娘穿着红色的旗袍。",
+           "reading": "Hūnlǐ shang, xīnniáng chuān zhe hóngsè de qípáo.",
+           "translation": {
+            "en": "At the wedding the bride wore a red qipao."
+           }
+          },
+          {
+           "text": "他们上个月领证了，婚礼明年再办。",
+           "reading": "Tāmen shàng ge yuè lǐngzhèng le, hūnlǐ míngnián zài bàn.",
+           "translation": {
+            "en": "They registered their marriage last month; the wedding will be next year."
+           }
+          },
+          {
+           "text": "过年回家，妈妈又催婚了。",
+           "reading": "Guònián huí jiā, māma yòu cuīhūn le.",
+           "translation": {
+            "en": "When I went home for Spring Festival, Mum was on at me to get married again."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Birthdays: children have cake as in many countries. For older people, the big round birthdays (60, 70, 80) bring the whole family together. Long noodles (长寿面) stand for a long life, and the person whose birthday it is is the 寿星. Some families keep the custom of 抓周 at a baby's first birthday: the baby grabs one object from a tray, which jokingly 'shows' its future.\n\nRetirement (退休) was long at 60 for men and at 50 or 55 for women. Since 2025 these ages have been rising slowly, over fifteen years, to 63 for men and 55 or 58 for women. Retired people often dance in squares, travel, and look after grandchildren."
+         },
+         "examples": [
+          {
+           "text": "奶奶八十大寿，全家人都回来了。",
+           "reading": "Nǎinai bāshí dàshòu, quán jiā rén dōu huílai le.",
+           "translation": {
+            "en": "Grandma turned eighty and the whole family came home."
+           }
+          },
+          {
+           "text": "过生日要吃长寿面。",
+           "reading": "Guò shēngrì yào chī chángshòumiàn.",
+           "translation": {
+            "en": "On your birthday you eat long-life noodles."
+           }
+          },
+          {
+           "text": "今天你是寿星，你先吃！",
+           "reading": "Jīntiān nǐ shì shòuxīng, nǐ xiān chī!",
+           "translation": {
+            "en": "It's your birthday today, you eat first!"
+           }
+          },
+          {
+           "text": "爷爷退休以后每天去公园打太极拳。",
+           "reading": "Yéye tuìxiū yǐhòu měitiān qù gōngyuán dǎ tàijíquán.",
+           "translation": {
+            "en": "Since he retired, Grandpa goes to the park every day to do tai chi."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do guests usually give at a wedding?"
+         },
+         "answer": {
+          "en": "A red envelope with money"
+         },
+         "wrong": [
+          {
+           "en": "A clock"
+          },
+          {
+           "en": "White flowers"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which sentence is correct?"
+         },
+         "answer": {
+          "en": "我们见过面。"
+         },
+         "wrong": [
+          {
+           "en": "我们见面过。"
+          },
+          {
+           "en": "我们过见面。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do people eat 长寿面 on a birthday?"
+         },
+         "answer": {
+          "en": "Long noodles stand for a long life"
+         },
+         "wrong": [
+          {
+           "en": "They are cheap"
+          },
+          {
+           "en": "They are a dessert"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "他们",
+        "下个月",
+        "结婚。"
+       ],
+       "reading": "Tāmen xià ge yuè jiéhūn.",
+       "translation": {
+        "en": "They're getting married next month."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "小时候",
+        "是",
+        "奶奶",
+        "带大",
+        "的。"
+       ],
+       "reading": "Wǒ xiǎoshíhou shì nǎinai dài dà de.",
+       "translation": {
+        "en": "When I was little, my grandmother brought me up."
+       }
+      },
+      {
+       "tiles": [
+        "他",
+        "很",
+        "孝顺",
+        "父母。"
+       ],
+       "reading": "Tā hěn xiàoshùn fùmǔ.",
+       "translation": {
+        "en": "He's very good to his parents."
+       }
+      },
+      {
+       "tiles": [
+        "他们",
+        "见了",
+        "两次",
+        "面",
+        "就",
+        "结婚",
+        "了。"
+       ],
+       "reading": "Tāmen jiàn le liǎng cì miàn jiù jiéhūn le.",
+       "translation": {
+        "en": "They got married after meeting twice."
+       }
+      },
+      {
+       "tiles": [
+        "过",
+        "生日",
+        "要",
+        "吃",
+        "长寿面。"
+       ],
+       "reading": "Guò shēngrì yào chī chángshòumiàn.",
+       "translation": {
+        "en": "On your birthday you eat long-life noodles."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "是",
+        "独生子女。"
+       ],
+       "reading": "Wǒ shì dúshēng zǐnǚ.",
+       "translation": {
+        "en": "I'm an only child."
+       }
+      }
+     ],
+     "words": [
+      "家庭",
+      "三代",
+      "爷爷",
+      "姥姥",
+      "外公",
+      "外婆",
+      "亲戚",
+      "带孩子",
+      "孝顺",
+      "独生子女",
+      "结婚",
+      "婚礼",
+      "红包",
+      "喜糖",
+      "领证",
+      "催婚",
+      "相亲",
+      "生日",
+      "寿星",
+      "退休"
+     ]
+    },
+    {
+     "id": "cu-work",
+     "title": {
+      "en": "School and work"
+     },
+     "grammar": [
+      "zh-grammar:hsk3-fixed-formats-scope"
+     ],
+     "text": {
+      "title": "一个上班族的一天",
+      "body": "我叫陈静，在上海一家公司上班。我每天早上七点起床，坐四十分钟地铁去公司。九点上班，中午十二点和同事一起去食堂吃饭，吃完饭在桌子上睡二十分钟，这是我们公司的午休时间。\n下午工作比较忙，有时候领导六点还要开会，所以加班是常有的事。我们公司是双休，不过周末手机上也常常有工作消息。\n对我来说，一年里最开心的是放假。除了春节和国庆节以外，我还有五天年假。去年我把年假和国庆假期连在一起，去云南玩儿了十几天。不过放假前后常常要调休，周六上班的时候，我总是觉得特别累。\n有时候我会想起高中的生活。那时候每天学到晚上十点，周末还上补习班，都是为了高考。现在工作虽然也累，但是我觉得比上学的时候自由多了。",
+      "translation": {
+       "en": "My name is Chen Jing and I work for a company in Shanghai. I get up at seven every morning and take the metro to the office, forty minutes. Work starts at nine; at twelve I go to the canteen with my colleagues, and after lunch I sleep for twenty minutes at my desk: that's our lunch break.\nAfternoons are busy, and sometimes the boss calls a meeting at six, so overtime is nothing unusual. My company gives us the weekend off, but there are often work messages on my phone at weekends too.\nFor me, the best part of the year is the holidays. Besides Spring Festival and National Day, I have five days of annual leave. Last year I joined my leave onto the National Day holiday and spent more than ten days in Yunnan. But around the holidays we often have to swap days, and when I work on a Saturday I always feel very tired.\nSometimes I think back to high school. Back then I studied till ten every night and went to tutoring at the weekend, all for the gaokao. Work is tiring too, but I feel much freer than when I was at school."
+      }
+     },
+     "notes": [
+      {
+       "id": "school",
+       "title": {
+        "en": "School years and the gaokao"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The school year starts on 1 September (开学) and has two terms (学期). The autumn term runs to January; then comes the winter holiday (寒假), about a month around Spring Festival. The spring term starts in February or March and runs to July, and the summer holiday (暑假) is July and August.\n\nIn most places primary school is six years and junior middle school three (some, such as Shanghai, use five and four): these nine years are compulsory. Senior high school is three more. Days are long: many high schools start before eight and have evening study (晚自习). Pupils wear a school uniform (校服), often a tracksuit."
+         },
+         "examples": [
+          {
+           "text": "九月一号开学。",
+           "reading": "Jiǔ yuè yī hào kāixué.",
+           "translation": {
+            "en": "School starts on the first of September."
+           }
+          },
+          {
+           "text": "一年有两个学期。",
+           "reading": "Yì nián yǒu liǎng ge xuéqī.",
+           "translation": {
+            "en": "A year has two terms."
+           }
+          },
+          {
+           "text": "寒假一般在春节前后。",
+           "reading": "Hánjià yìbān zài Chūnjié qiánhòu.",
+           "translation": {
+            "en": "The winter holiday is usually around Spring Festival."
+           }
+          },
+          {
+           "text": "暑假有两个月。",
+           "reading": "Shǔjià yǒu liǎng ge yuè.",
+           "translation": {
+            "en": "The summer holiday lasts two months."
+           }
+          },
+          {
+           "text": "高中生晚上还要上晚自习。",
+           "reading": "Gāozhōngshēng wǎnshang hái yào shàng wǎnzìxí.",
+           "translation": {
+            "en": "High-school students also have evening study."
+           }
+          },
+          {
+           "text": "我们学校的校服是蓝色的。",
+           "reading": "Wǒmen xuéxiào de xiàofú shì lánsè de.",
+           "translation": {
+            "en": "Our school uniform is blue."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Exams (考试) shape school life. At about fifteen, the 中考 decides which senior high school you go to. The 高考, the national university entrance exam, starts every year on 7 June and lasts two to four days depending on the province; more than twelve million people take it. For many families it is the biggest event of the year: streets near exam halls go quiet and parents wait outside.\n\nAfter-school tutoring classes (补习班) used to be everywhere; since 2021, rules limit paid tutoring in school subjects. Homework (作业) is still a big part of every evening."
+         },
+         "examples": [
+          {
+           "text": "对中国学生来说，高考非常重要。",
+           "reading": "Duì Zhōngguó xuésheng lái shuō, gāokǎo fēicháng zhòngyào.",
+           "translation": {
+            "en": "For Chinese students, the gaokao is extremely important."
+           }
+          },
+          {
+           "text": "除了上课以外，他周末还要上补习班。",
+           "reading": "Chúle shàngkè yǐwài, tā zhōumò hái yào shàng bǔxíbān.",
+           "translation": {
+            "en": "Besides his classes, he goes to tutoring at the weekend."
+           }
+          },
+          {
+           "text": "考试快到了，我每天都做作业做到很晚。",
+           "reading": "Kǎoshì kuài dào le, wǒ měitiān dōu zuò zuòyè zuò dào hěn wǎn.",
+           "translation": {
+            "en": "The exams are coming, and I do homework till late every day."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "When does the gaokao start each year?"
+         },
+         "answer": {
+          "en": "7 June"
+         },
+         "wrong": [
+          {
+           "en": "1 September"
+          },
+          {
+           "en": "At Spring Festival"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 寒假?"
+         },
+         "answer": {
+          "en": "The winter holiday"
+         },
+         "wrong": [
+          {
+           "en": "The summer holiday"
+          },
+          {
+           "en": "A school uniform"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Fill in: 对学生___，暑假是最开心的时候。"
+         },
+         "answer": {
+          "en": "来说"
+         },
+         "wrong": [
+          {
+           "en": "以外"
+          },
+          {
+           "en": "以后"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "office",
+       "title": {
+        "en": "Working life"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The official working week is forty hours, Monday to Friday, with the weekend off (双休). In practice many people work overtime (加班), especially in technology and finance in big cities; the slang word 996 (nine to nine, six days a week) describes the hardest cases. Many offices have a lunch break (午休) long enough for a nap at the desk.\n\nRelations with colleagues (同事) and with the boss (领导) matter: team dinners are common, and the boss is addressed by title. Many people still answer work messages on their phone after work."
+         },
+         "examples": [
+          {
+           "text": "今天又要加班，不能早下班了。",
+           "reading": "Jīntiān yòu yào jiābān, bù néng zǎo xiàbān le.",
+           "translation": {
+            "en": "I have to work overtime again today; I can't leave early."
+           }
+          },
+          {
+           "text": "我们公司双休，周末不上班。",
+           "reading": "Wǒmen gōngsī shuāngxiū, zhōumò bú shàngbān.",
+           "translation": {
+            "en": "My company has two days off; we don't work at weekends."
+           }
+          },
+          {
+           "text": "午休的时候，很多人在桌子上睡一会儿。",
+           "reading": "Wǔxiū de shíhou, hěn duō rén zài zhuōzi shang shuì yíhuìr.",
+           "translation": {
+            "en": "In the lunch break many people take a nap at their desks."
+           }
+          },
+          {
+           "text": "下班以后，同事们一起去吃饭。",
+           "reading": "Xiàbān yǐhòu, tóngshìmen yìqǐ qù chī fàn.",
+           "translation": {
+            "en": "After work the colleagues go out to eat together."
+           }
+          },
+          {
+           "text": "领导让我明天交报告。",
+           "reading": "Lǐngdǎo ràng wǒ míngtiān jiāo bàogào.",
+           "translation": {
+            "en": "My boss wants the report tomorrow."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Paid annual leave (年假) is five days after one year of work, ten after ten years and fifteen after twenty. Many people add it to a public holiday to make a longer trip.\n\nPublic holidays are often joined into long breaks by swapping days (调休): you work on a Saturday or Sunday so that the holiday week is longer. People have mixed feelings about it: a long break is nice, but a six-day working week before it is tiring."
+         },
+         "examples": [
+          {
+           "text": "这个周六要上班，因为调休。",
+           "reading": "Zhège zhōuliù yào shàngbān, yīnwèi tiáoxiū.",
+           "translation": {
+            "en": "I have to work this Saturday because of the swapped days."
+           }
+          },
+          {
+           "text": "我想请年假去旅游。",
+           "reading": "Wǒ xiǎng qǐng niánjià qù lǚyóu.",
+           "translation": {
+            "en": "I want to take my annual leave and go travelling."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 调休?"
+         },
+         "answer": {
+          "en": "Working on a weekend day to get a longer holiday"
+         },
+         "wrong": [
+          {
+           "en": "A lunch break"
+          },
+          {
+           "en": "Overtime pay"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 加班 mean?"
+         },
+         "answer": {
+          "en": "Working overtime"
+         },
+         "wrong": [
+          {
+           "en": "Joining a class"
+          },
+          {
+           "en": "A day off"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "对",
+        "中国学生",
+        "来说，",
+        "高考",
+        "非常",
+        "重要。"
+       ],
+       "reading": "Duì Zhōngguó xuésheng lái shuō, gāokǎo fēicháng zhòngyào.",
+       "translation": {
+        "en": "For Chinese students, the gaokao is extremely important."
+       }
+      },
+      {
+       "tiles": [
+        "除了",
+        "上课",
+        "以外，",
+        "他",
+        "还",
+        "上",
+        "补习班。"
+       ],
+       "reading": "Chúle shàngkè yǐwài, tā hái shàng bǔxíbān.",
+       "translation": {
+        "en": "Besides his classes, he also goes to tutoring."
+       }
+      },
+      {
+       "tiles": [
+        "九月",
+        "一号",
+        "开学。"
+       ],
+       "reading": "Jiǔ yuè yī hào kāixué.",
+       "translation": {
+        "en": "School starts on the first of September."
+       }
+      },
+      {
+       "tiles": [
+        "今天",
+        "我",
+        "又",
+        "要",
+        "加班",
+        "了。"
+       ],
+       "reading": "Jīntiān wǒ yòu yào jiābān le.",
+       "translation": {
+        "en": "I have to work overtime again today."
+       }
+      },
+      {
+       "tiles": [
+        "这个",
+        "周六",
+        "要",
+        "上班。"
+       ],
+       "reading": "Zhège zhōuliù yào shàngbān.",
+       "translation": {
+        "en": "I have to work this Saturday."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "想",
+        "请",
+        "年假",
+        "去",
+        "旅游。"
+       ],
+       "reading": "Wǒ xiǎng qǐng niánjià qù lǚyóu.",
+       "translation": {
+        "en": "I want to take my annual leave and go travelling."
+       }
+      }
+     ],
+     "words": [
+      "开学",
+      "学期",
+      "寒假",
+      "暑假",
+      "校服",
+      "考试",
+      "高考",
+      "补习班",
+      "作业",
+      "上班",
+      "下班",
+      "加班",
+      "双休",
+      "午休",
+      "同事",
+      "领导",
+      "年假",
+      "调休"
+     ]
+    },
+    {
+     "id": "cu-gestures",
+     "title": {
+      "en": "Numbers, colours, gestures and taboos"
+     },
+     "grammar": [
+      "zh-grammar:hsk3-bei-passive"
+     ],
+     "text": {
+      "title": "送什么礼物好？",
+      "body": "安娜：小林，下周是王老师六十岁生日，我想送她一个漂亮的钟，你觉得怎么样？\n小林：千万别送钟！“送钟”听起来像“送终”，老人特别忌讳。\n安娜：啊？那送一把伞呢？她每天走路上班。\n小林：伞也不太好，“伞”和“散”谐音，有分开的意思。\n安娜：送礼的讲究真多！那水果总可以吧？我买四个大梨。\n小林：梨也不行，“分梨”就是“分离”。而且四被很多人认为不吉利。\n安娜：那我到底送什么？\n小林：茶叶或者一束花都不错。花别买白色的，最好是红色或者粉色的，看起来喜庆。\n安娜：好，那我买九朵红玫瑰。九是“长长久久”，对吧？\n小林：九是好数字，可是红玫瑰是送给爱人的！送老师，康乃馨更合适。\n安娜：明白了。其实这些是不是迷信？\n小林：有一点儿。年轻人不一定在乎，不过给老人送礼，还是注意一下好。",
+      "translation": {
+       "en": "Anna: Xiaolin, next week is Teacher Wang's sixtieth birthday. I'd like to give her a pretty clock. What do you think?\nXiaolin: Whatever you do, don't give a clock! 'Giving a clock' sounds like 'seeing someone off at death'; older people really avoid it.\nAnna: Oh? Then how about an umbrella? She walks to work every day.\nXiaolin: An umbrella isn't great either: 'umbrella' sounds like 'break up', it suggests separating.\nAnna: There are so many rules about gifts! Well, fruit must be all right? I'll buy four big pears.\nXiaolin: Pears won't do either: 'sharing a pear' sounds like 'parting'. And many people consider four unlucky.\nAnna: So what on earth should I give?\nXiaolin: Tea or a bunch of flowers are both good. Don't buy white flowers; red or pink are best, they look festive.\nAnna: All right, I'll buy nine red roses. Nine means 'for ever and ever', right?\nXiaolin: Nine is a good number, but red roses are for your sweetheart! For a teacher, carnations are more suitable.\nAnna: I see. Actually, isn't all this superstition?\nXiaolin: A bit. Young people don't necessarily care, but when you give a present to an older person, it's still better to be careful."
+      }
+     },
+     "notes": [
+      {
+       "id": "numbers",
+       "title": {
+        "en": "Lucky numbers and colours"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Much of it comes from words that sound alike (谐音). 八 (bā) sounds like 发 (fā, to get rich), so 8 is lucky (吉利): phone numbers and car number plates (车牌) full of 8s cost more, and the Beijing Olympics opened on 8 August 2008, just after 8 p.m. 六 stands for things going smoothly (六六大顺), and 九 sounds like 久 (long-lasting).\n\n四 (sì) sounds like 死 (sǐ, death), so many buildings have no fourth floor (楼层), and people avoid 4 in gifts and phone numbers. Online, 520 (wǔ èr líng) sounds like 我爱你, so 20 May has become a day for couples."
+         },
+         "examples": [
+          {
+           "text": "八被认为是一个吉利的数字。",
+           "reading": "Bā bèi rènwéi shì yí ge jílì de shùzì.",
+           "translation": {
+            "en": "Eight is considered a lucky number."
+           }
+          },
+          {
+           "text": "“四”和“死”谐音，所以很多人不喜欢。",
+           "reading": "“Sì” hé “sǐ” xiéyīn, suǒyǐ hěn duō rén bù xǐhuan.",
+           "translation": {
+            "en": "'Four' sounds like 'death', so many people don't like it."
+           }
+          },
+          {
+           "text": "这座楼没有四层，三层上面就是五层。",
+           "reading": "Zhè zuò lóu méiyǒu sì céng, sān céng shàngmian jiù shì wǔ céng.",
+           "translation": {
+            "en": "This building has no fourth floor: above the third comes the fifth."
+           }
+          },
+          {
+           "text": "电梯里的楼层没有四、十四。",
+           "reading": "Diàntī li de lóucéng méiyǒu sì, shísì.",
+           "translation": {
+            "en": "The floors in the lift skip 4 and 14."
+           }
+          },
+          {
+           "text": "他的车牌号有三个八。",
+           "reading": "Tā de chēpái hào yǒu sān ge bā.",
+           "translation": {
+            "en": "His number plate has three 8s in it."
+           }
+          },
+          {
+           "text": "五二零就是“我爱你”的意思。",
+           "reading": "Wǔ èr líng jiù shì “wǒ ài nǐ” de yìsi.",
+           "translation": {
+            "en": "520 means 'I love you'."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Red (红色) means luck and joy: weddings, Spring Festival and red envelopes. It also stands for good fortune (吉祥) and festive cheer (喜庆). On Chinese stock screens, red means prices went up, the opposite of many countries.\n\nWhite (白色) is the traditional colour of mourning: white flowers and white envelopes belong at a funeral (葬礼), though white wedding dresses are common now. Chrysanthemums (菊花) are the typical funeral flower, so they make a poor gift too. Don't give a man a green hat: 戴绿帽子 means his partner is cheating on him."
+         },
+         "examples": [
+          {
+           "text": "红色被看作喜庆的颜色。",
+           "reading": "Hóngsè bèi kànzuò xǐqìng de yánsè.",
+           "translation": {
+            "en": "Red is seen as a festive colour."
+           }
+          },
+          {
+           "text": "红灯笼象征吉祥。",
+           "reading": "Hóng dēnglong xiàngzhēng jíxiáng.",
+           "translation": {
+            "en": "Red lanterns stand for good fortune."
+           }
+          },
+          {
+           "text": "白色的花一般用在葬礼上。",
+           "reading": "Báisè de huā yìbān yòng zài zànglǐ shang.",
+           "translation": {
+            "en": "White flowers are usually used at funerals."
+           }
+          },
+          {
+           "text": "千万别送男人绿帽子！",
+           "reading": "Qiānwàn bié sòng nánrén lǜ màozi!",
+           "translation": {
+            "en": "Never give a man a green hat!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Why is 8 a lucky number?"
+         },
+         "answer": {
+          "en": "八 sounds like 发, getting rich"
+         },
+         "wrong": [
+          {
+           "en": "It looks like a dragon"
+          },
+          {
+           "en": "It is the emperor's number"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do some buildings have no fourth floor?"
+         },
+         "answer": {
+          "en": "四 sounds like 死, death"
+         },
+         "wrong": [
+          {
+           "en": "Four is too small"
+          },
+          {
+           "en": "The law forbids it"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "On a Chinese stock screen a price is red. What happened?"
+         },
+         "answer": {
+          "en": "It went up"
+         },
+         "wrong": [
+          {
+           "en": "It went down"
+          },
+          {
+           "en": "Trading stopped"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "taboo",
+       "title": {
+        "en": "Gift taboos and gestures"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Some gifts are avoided (忌讳): a clock (送钟 sounds like 送终, being at a dying person's side); pears to share (分梨 sounds like 分离, separation); an umbrella for a partner (伞 sounds like 散, to break up); knives or scissors (they 'cut' a friendship); anything in fours.\n\nThese are old beliefs: many young people call them superstition (迷信), but they still take care with elders. Many people, older ones above all, are particular (讲究) about gifts, and every family has its own customs."
+         },
+         "examples": [
+          {
+           "text": "“送钟”听起来像“送终”，所以不能送钟。",
+           "reading": "“Sòng zhōng” tīng qilai xiàng “sòngzhōng”, suǒyǐ bù néng sòng zhōng.",
+           "translation": {
+            "en": "'Giving a clock' sounds like 'seeing someone die', so you shouldn't give a clock."
+           }
+          },
+          {
+           "text": "情侣之间最好别分梨吃。",
+           "reading": "Qínglǚ zhī jiān zuìhǎo bié fēn lí chī.",
+           "translation": {
+            "en": "Couples had better not share a pear."
+           }
+          },
+          {
+           "text": "这只是迷信，不过还是注意一点儿好。",
+           "reading": "Zhè zhǐ shì míxìn, búguò háishi zhùyì yìdiǎnr hǎo.",
+           "translation": {
+            "en": "It's only superstition, but it's still better to be careful."
+           }
+          },
+          {
+           "text": "老人送礼很讲究。",
+           "reading": "Lǎorén sònglǐ hěn jiǎngjiu.",
+           "translation": {
+            "en": "Older people are particular about gifts."
+           }
+          },
+          {
+           "text": "送礼有很多讲究。",
+           "reading": "Sònglǐ yǒu hěn duō jiǎngjiu.",
+           "translation": {
+            "en": "There are many rules about giving gifts."
+           }
+          },
+          {
+           "text": "老人比较忌讳这些。",
+           "reading": "Lǎorén bǐjiào jìhuì zhèxiē.",
+           "translation": {
+            "en": "Older people are fairly wary of these things."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Gestures (手势): Chinese has one-hand signs for the numbers 6 to 10 (6: thumb and little finger; 8: thumb and index finger, like an L; 10: a fist or crossed index fingers), useful at a market. To call someone over, wave your fingers towards you with the palm down (招手); palm up can look like calling an animal. Pointing at a person with one finger is rude; use the open hand.\n\nGive and receive things with both hands: business cards (名片), gifts, money."
+         },
+         "examples": [
+          {
+           "text": "这个手势表示“八”。",
+           "reading": "Zhège shǒushì biǎoshì “bā”.",
+           "translation": {
+            "en": "This gesture means 'eight'."
+           }
+          },
+          {
+           "text": "他招手让我过去。",
+           "reading": "Tā zhāoshǒu ràng wǒ guòqu.",
+           "translation": {
+            "en": "He waved me over."
+           }
+          },
+          {
+           "text": "用两只手递名片比较有礼貌。",
+           "reading": "Yòng liǎng zhī shǒu dì míngpiàn bǐjiào yǒu lǐmào.",
+           "translation": {
+            "en": "Handing over a business card with both hands is more polite."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Why is a clock a bad gift?"
+         },
+         "answer": {
+          "en": "送钟 sounds like 送终, being with a dying person"
+         },
+         "wrong": [
+          {
+           "en": "Clocks are too expensive"
+          },
+          {
+           "en": "Clocks are only for weddings"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you hand over a business card?"
+         },
+         "answer": {
+          "en": "With both hands"
+         },
+         "wrong": [
+          {
+           "en": "With the left hand"
+          },
+          {
+           "en": "By putting it on the table"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Thumb and index finger out, like an L. Which number is it in China?"
+         },
+         "answer": {
+          "en": "八"
+         },
+         "wrong": [
+          {
+           "en": "二"
+          },
+          {
+           "en": "七"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "八",
+        "被",
+        "认为",
+        "是",
+        "吉利",
+        "的",
+        "数字。"
+       ],
+       "reading": "Bā bèi rènwéi shì jílì de shùzì.",
+       "translation": {
+        "en": "Eight is considered a lucky number."
+       }
+      },
+      {
+       "tiles": [
+        "不要",
+        "给",
+        "老人",
+        "送",
+        "钟。"
+       ],
+       "reading": "Búyào gěi lǎorén sòng zhōng.",
+       "translation": {
+        "en": "Don't give an old person a clock."
+       }
+      },
+      {
+       "tiles": [
+        "红色",
+        "被",
+        "看作",
+        "喜庆",
+        "的",
+        "颜色。"
+       ],
+       "reading": "Hóngsè bèi kànzuò xǐqìng de yánsè.",
+       "translation": {
+        "en": "Red is seen as a festive colour."
+       }
+      },
+      {
+       "tiles": [
+        "请",
+        "用",
+        "两只手",
+        "递",
+        "名片。"
+       ],
+       "reading": "Qǐng yòng liǎng zhī shǒu dì míngpiàn.",
+       "translation": {
+        "en": "Please hand over business cards with both hands."
+       }
+      },
+      {
+       "tiles": [
+        "很多",
+        "楼",
+        "没有",
+        "四层。"
+       ],
+       "reading": "Hěn duō lóu méiyǒu sì céng.",
+       "translation": {
+        "en": "Many buildings have no fourth floor."
+       }
+      }
+     ],
+     "words": [
+      "谐音",
+      "吉利",
+      "数字",
+      "车牌",
+      "楼层",
+      "灯笼",
+      "绿帽子",
+      "吉祥",
+      "喜庆",
+      "葬礼",
+      "忌讳",
+      "迷信",
+      "讲究",
+      "送礼",
+      "送终",
+      "手势",
+      "招手",
+      "名片"
+     ]
+    },
+    {
+     "id": "cu-media",
+     "title": {
+      "en": "Free time and pop culture"
+     },
+     "grammar": [
+      "zh-grammar:hsk3-frequency-adverbs"
+     ],
+     "text": {
+      "title": "街头采访：你周末一般做什么？",
+      "body": "记者：您好，请问您周末一般做什么？\n小王：我是大学生。我周末常常睡懒觉，下午打篮球，晚上追剧。最近在看一部古装电视剧，一看就是好几集。\n记者：阿姨，您呢？\n刘阿姨：我退休了，天天都是周末！早上去公园打太极拳，晚上跳广场舞。周末孙子来，我们一起包饺子。\n记者：先生，您有什么爱好？\n陈先生：我的爱好是爬山和打羽毛球。不过平时工作太忙，周末总是想在家休息，看看短视频和综艺节目。\n记者：那您常常玩儿手游吗？\n陈先生：偶尔玩儿一下。我儿子才喜欢呢！他总是一边看游戏直播，一边发弹幕。我说了他很多次，他还是不听。\n记者：谢谢大家！",
+      "translation": {
+       "en": "Reporter: Hello, may I ask what you usually do at the weekend?\nXiao Wang: I'm a university student. At weekends I often sleep in, play basketball in the afternoon and watch series in the evening. At the moment I'm watching a historical drama; once I start, I watch several episodes.\nReporter: And you, auntie?\nAuntie Liu: I'm retired, every day is the weekend! In the morning I do tai chi in the park and in the evening I go square dancing. At weekends my grandson comes and we make dumplings together.\nReporter: Sir, what are your hobbies?\nMr Chen: My hobbies are hiking and badminton. But I'm so busy at work that at weekends I always just want to rest at home, watching short videos and variety shows.\nReporter: Do you often play mobile games?\nMr Chen: Now and then. It's my son who loves them! He's always watching game live streams and posting danmu at the same time. I've told him off many times, but he still doesn't listen.\nReporter: Thank you, everyone!"
+      }
+     },
+     "notes": [
+      {
+       "id": "weekend",
+       "title": {
+        "en": "Weekends, parks and sport"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "At the weekend (周末) many people spend time with family, stroll around shopping centres (逛街), eat out or watch series at home. Parks are busy early in the morning: older people do tai chi, sing, and play chess and cards. In the evening, square dancing (广场舞) fills squares and parks, mostly older women dancing to music. Mahjong (麻将) is played with family and friends, above all in Sichuan and at Spring Festival. Young people like hiking (爬山) and short trips."
+         },
+         "examples": [
+          {
+           "text": "周末我常常和朋友去逛街。",
+           "reading": "Zhōumò wǒ chángcháng hé péngyou qù guàngjiē.",
+           "translation": {
+            "en": "At weekends I often go shopping with friends."
+           }
+          },
+          {
+           "text": "我妈每天晚上都去跳广场舞。",
+           "reading": "Wǒ mā měitiān wǎnshang dōu qù tiào guǎngchǎngwǔ.",
+           "translation": {
+            "en": "My mum goes square dancing every evening."
+           }
+          },
+          {
+           "text": "过年的时候，很多家庭会一起打麻将。",
+           "reading": "Guònián de shíhou, hěn duō jiātíng huì yìqǐ dǎ májiàng.",
+           "translation": {
+            "en": "At Spring Festival many families play mahjong together."
+           }
+          },
+          {
+           "text": "这个周末我们去爬山吧！",
+           "reading": "Zhège zhōumò wǒmen qù páshān ba!",
+           "translation": {
+            "en": "Let's go hiking this weekend!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Sport: table tennis (乒乓球) and badminton (羽毛球) are played everywhere, with free concrete tables in many parks. Basketball (篮球) is the most popular team sport among young men; football (足球) has many fans who follow the European leagues on TV. Running is popular too. Singing (唱歌) at karaoke with friends or colleagues is a classic night out."
+         },
+         "examples": [
+          {
+           "text": "公园里有很多人打乒乓球。",
+           "reading": "Gōngyuán li yǒu hěn duō rén dǎ pīngpāngqiú.",
+           "translation": {
+            "en": "Lots of people play table tennis in the park."
+           }
+          },
+          {
+           "text": "他每个星期打两次羽毛球。",
+           "reading": "Tā měi ge xīngqī dǎ liǎng cì yǔmáoqiú.",
+           "translation": {
+            "en": "He plays badminton twice a week."
+           }
+          },
+          {
+           "text": "我常常看足球比赛，可是不常踢。",
+           "reading": "Wǒ chángcháng kàn zúqiú bǐsài, kěshì bù cháng tī.",
+           "translation": {
+            "en": "I often watch football matches, but I don't often play."
+           }
+          },
+          {
+           "text": "下班以后，同事们又去唱歌了。",
+           "reading": "Xiàbān yǐhòu, tóngshìmen yòu qù chàng gē le.",
+           "translation": {
+            "en": "After work the colleagues went to karaoke again."
+           }
+          },
+          {
+           "text": "学校里男生总是在打篮球。",
+           "reading": "Xuéxiào li nánshēng zǒngshì zài dǎ lánqiú.",
+           "translation": {
+            "en": "At school the boys are always playing basketball."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Who do you mostly see doing 广场舞?"
+         },
+         "answer": {
+          "en": "Older women, in squares and parks"
+         },
+         "wrong": [
+          {
+           "en": "Schoolchildren in class"
+          },
+          {
+           "en": "Office workers at lunch"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which sport has free tables in many parks?"
+         },
+         "answer": {
+          "en": "乒乓球"
+         },
+         "wrong": [
+          {
+           "en": "足球"
+          },
+          {
+           "en": "篮球"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 又 mean in 他们又去唱歌了?"
+         },
+         "answer": {
+          "en": "again"
+         },
+         "wrong": [
+          {
+           "en": "never"
+          },
+          {
+           "en": "first"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "screens",
+       "title": {
+        "en": "Series, music, games and the internet"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "TV series (电视剧) are hugely popular: historical palace dramas, family stories, romances. People 'chase' a series (追剧) on streaming apps, often on their phones. Many like danmu (弹幕): viewers' comments that fly across the screen. Variety shows (综艺) are popular too. At Spring Festival, Chinese films fill the cinemas.\n\nShort videos and live streaming (直播) are part of daily life: people shop in live streams, and internet celebrities (网红) can be very famous."
+         },
+         "examples": [
+          {
+           "text": "我最近在追一部电视剧，每天晚上都看。",
+           "reading": "Wǒ zuìjìn zài zhuī yí bù diànshìjù, měitiān wǎnshang dōu kàn.",
+           "translation": {
+            "en": "I'm following a TV series at the moment and watch it every night."
+           }
+          },
+          {
+           "text": "周末我常常在家追剧。",
+           "reading": "Zhōumò wǒ chángcháng zài jiā zhuījù.",
+           "translation": {
+            "en": "At weekends I often binge-watch series at home."
+           }
+          },
+          {
+           "text": "看视频的时候，我喜欢开弹幕。",
+           "reading": "Kàn shìpín de shíhou, wǒ xǐhuan kāi dànmù.",
+           "translation": {
+            "en": "When I watch videos, I like to turn on the danmu comments."
+           }
+          },
+          {
+           "text": "这个综艺节目很好笑。",
+           "reading": "Zhège zōngyì jiémù hěn hǎoxiào.",
+           "translation": {
+            "en": "This variety show is very funny."
+           }
+          },
+          {
+           "text": "她是一个网红，每天晚上直播。",
+           "reading": "Tā shì yí ge wǎnghóng, měitiān wǎnshang zhíbō.",
+           "translation": {
+            "en": "She's an internet celebrity and streams live every evening."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Music: Mandarin pop from the mainland, Taiwan and Hong Kong, and Cantonese pop from Hong Kong; Jay Chou (周杰伦) has been a household name for over twenty years. Korean and Western music are popular too. Mobile games (手游) are huge, and parents often worry that children play games (游戏) too much. Asking about hobbies (爱好) is an easy way to start a conversation."
+         },
+         "examples": [
+          {
+           "text": "周杰伦的歌很多人都会唱。",
+           "reading": "Zhōu Jiélún de gē hěn duō rén dōu huì chàng.",
+           "translation": {
+            "en": "Lots of people can sing Jay Chou's songs."
+           }
+          },
+          {
+           "text": "我弟弟总是在玩儿手游。",
+           "reading": "Wǒ dìdi zǒngshì zài wánr shǒuyóu.",
+           "translation": {
+            "en": "My little brother is always playing mobile games."
+           }
+          },
+          {
+           "text": "玩儿游戏的时间不能太长。",
+           "reading": "Wánr yóuxì de shíjiān bù néng tài cháng.",
+           "translation": {
+            "en": "You shouldn't play games for too long."
+           }
+          },
+          {
+           "text": "你平时有什么爱好？",
+           "reading": "Nǐ píngshí yǒu shénme àihào?",
+           "translation": {
+            "en": "What do you usually like doing?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 弹幕?"
+         },
+         "answer": {
+          "en": "Viewers' comments flying across a video"
+         },
+         "wrong": [
+          {
+           "en": "A kind of TV series"
+          },
+          {
+           "en": "A live concert"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 追剧 mean?"
+         },
+         "answer": {
+          "en": "To follow or binge-watch a series"
+         },
+         "wrong": [
+          {
+           "en": "To chase a thief"
+          },
+          {
+           "en": "To act in a film"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "周末",
+        "你",
+        "一般",
+        "做",
+        "什么？"
+       ],
+       "reading": "Zhōumò nǐ yìbān zuò shénme?",
+       "translation": {
+        "en": "What do you usually do at the weekend?"
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "常常",
+        "和",
+        "朋友",
+        "去",
+        "逛街。"
+       ],
+       "reading": "Wǒ chángcháng hé péngyou qù guàngjiē.",
+       "translation": {
+        "en": "I often go shopping with friends."
+       }
+      },
+      {
+       "tiles": [
+        "我妈",
+        "每天",
+        "晚上",
+        "都",
+        "跳",
+        "广场舞。"
+       ],
+       "reading": "Wǒ mā měitiān wǎnshang dōu tiào guǎngchǎngwǔ.",
+       "translation": {
+        "en": "My mum goes square dancing every evening."
+       }
+      },
+      {
+       "tiles": [
+        "他",
+        "总是",
+        "在",
+        "玩儿",
+        "手游。"
+       ],
+       "reading": "Tā zǒngshì zài wánr shǒuyóu.",
+       "translation": {
+        "en": "He's always playing mobile games."
+       }
+      },
+      {
+       "tiles": [
+        "我们",
+        "又",
+        "去",
+        "唱歌",
+        "了。"
+       ],
+       "reading": "Wǒmen yòu qù chàng gē le.",
+       "translation": {
+        "en": "We went to karaoke again."
+       }
+      },
+      {
+       "tiles": [
+        "你",
+        "有",
+        "什么",
+        "爱好？"
+       ],
+       "reading": "Nǐ yǒu shénme àihào?",
+       "translation": {
+        "en": "What are your hobbies?"
+       }
+      }
+     ],
+     "words": [
+      "周末",
+      "爱好",
+      "逛街",
+      "爬山",
+      "广场舞",
+      "麻将",
+      "乒乓球",
+      "羽毛球",
+      "篮球",
+      "足球",
+      "唱歌",
+      "电视剧",
+      "追剧",
+      "综艺",
+      "弹幕",
+      "直播",
+      "网红",
+      "短视频",
+      "手游",
+      "游戏"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cu-country",
+   "level": null,
+   "title": {
+    "en": "The country"
+   },
+   "units": [
+    {
+     "id": "cu-year",
+     "title": {
+      "en": "The shape of the year"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-ge-renhe"
+     ],
+     "text": {
+      "title": "我家的一年",
+      "body": "我们家一年里最热闹的时候是春节。除夕那天，我们回老家，跟爷爷奶奶一起贴春联、包饺子、吃年夜饭。小时候我最喜欢压岁钱，现在我最喜欢一家人在一起的感觉。\n春节以后是元宵节，晚上我们吃汤圆、看灯。四月初是清明节，爸爸带我们去给太爷爷扫墓。回来的路上，我们常常去郊外走走，那时候正是春天，到处都是花。\n五一放假的时候，我一般和同学出去玩儿。端午节妈妈会包粽子，我们家喜欢吃甜的，可是我的广东同学说，粽子当然是咸的！\n中秋节的晚上，一家人坐在阳台上，一边吃月饼，一边看月亮。国庆节有七天假，叫“黄金周”，可是各个景点人都太多了，所以我们一般在家附近玩儿。\n每个节日都有自己的故事和好吃的东西。对我来说，过节就是一家人团圆。",
+      "translation": {
+       "en": "The liveliest time of the year in our family is Spring Festival. On New Year's Eve we go back to our home town and, with Grandpa and Grandma, put up the couplets, make dumplings and eat the reunion dinner. As a child I loved the New Year money most; now what I love most is the feeling of the family being together.\nAfter Spring Festival comes the Lantern Festival, when we eat sweet rice balls and look at the lanterns in the evening. At the beginning of April is Qingming, and Dad takes us to sweep my great-grandfather's grave. On the way back we often walk in the countryside; it's spring then, and there are flowers everywhere.\nOver the May Day holiday I usually go out with classmates. At the Dragon Boat Festival Mum makes zongzi. Our family likes them sweet, but my classmate from Guangdong says zongzi are salty, of course!\nOn the night of the Mid-Autumn Festival the family sits on the balcony, eating mooncakes and looking at the moon. National Day gives us seven days off, the 'golden week', but every sight is far too crowded, so we usually stay near home.\nEvery festival has its own stories and its own good things to eat. For me, a festival means the family coming together."
+      }
+     },
+     "notes": [
+      {
+       "id": "calendar",
+       "title": {
+        "en": "The festivals through the year"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Most traditional festivals follow the lunar calendar (农历), so their date in the Western calendar moves from year to year. New Year's Day, Labour Day and National Day are fixed. 清明 and 冬至 are solar terms (节气), so they fall on almost the same date every year. In order:\n\n元旦 (1 January): a day off, with few customs. 春节 (Spring Festival, the lunar new year, between 21 January and 20 February): the biggest festival. Hundreds of millions travel home (春运, the Spring Festival rush). On New Year's Eve (除夕) families eat the reunion dinner (年夜饭), put up red couplets (春联) and watch the TV gala (春晚); children get money in red envelopes (压岁钱); in the first days people visit relatives to wish them a happy new year (拜年). Read 在奶奶家过年 in the reader. 元宵节 (15th day of the first month): lanterns and sweet rice balls (汤圆 in the south, 元宵 in the north)."
+         },
+         "examples": [
+          {
+           "text": "春节是中国最重要的节日。",
+           "reading": "Chūnjié shì Zhōngguó zuì zhòngyào de jiérì.",
+           "translation": {
+            "en": "Spring Festival is China's most important festival."
+           }
+          },
+          {
+           "text": "春节的日子每年都不一样，因为是按农历算的。",
+           "reading": "Chūnjié de rìzi měi nián dōu bù yíyàng, yīnwèi shì àn nónglì suàn de.",
+           "translation": {
+            "en": "Spring Festival falls on a different day every year, because it follows the lunar calendar."
+           }
+          },
+          {
+           "text": "春运的时候，各地的火车站都很挤。",
+           "reading": "Chūnyùn de shíhou, gè dì de huǒchēzhàn dōu hěn jǐ.",
+           "translation": {
+            "en": "During the Spring Festival rush, railway stations everywhere are packed."
+           }
+          },
+          {
+           "text": "除夕晚上，全家人一起吃年夜饭。",
+           "reading": "Chúxī wǎnshang, quán jiā rén yìqǐ chī niányèfàn.",
+           "translation": {
+            "en": "On New Year's Eve the whole family eats the reunion dinner together."
+           }
+          },
+          {
+           "text": "我们在门上贴了春联。",
+           "reading": "Wǒmen zài mén shang tiē le chūnlián.",
+           "translation": {
+            "en": "We put up couplets on the door."
+           }
+          },
+          {
+           "text": "孩子们最喜欢压岁钱。",
+           "reading": "Háizimen zuì xǐhuan yāsuìqián.",
+           "translation": {
+            "en": "Children love their New Year money most."
+           }
+          },
+          {
+           "text": "新年好！给您拜年了！",
+           "reading": "Xīnnián hǎo! Gěi nín bàinián le!",
+           "translation": {
+            "en": "Happy New Year! All the best to you for the new year!"
+           }
+          },
+          {
+           "text": "元宵节要吃汤圆。",
+           "reading": "Yuánxiāojié yào chī tāngyuán.",
+           "translation": {
+            "en": "At the Lantern Festival you eat sweet rice balls."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "清明节 (around 4 or 5 April): people sweep their family's graves (扫墓) and remember their ancestors, and enjoy an outing in spring. 劳动节 (1 May): a long break, and many people travel. 端午节 (5th day of the fifth month, late May or June): dragon-boat races and 粽子, sticky rice wrapped in leaves; northerners often like them sweet, southerners salty, a famous friendly argument. 七夕 (7th day of the seventh month, around August): Chinese Valentine's Day, not a day off."
+         },
+         "examples": [
+          {
+           "text": "清明节很多人回老家扫墓。",
+           "reading": "Qīngmíngjié hěn duō rén huí lǎojiā sǎomù.",
+           "translation": {
+            "en": "At Qingming many people go back to their home town to sweep the graves."
+           }
+          },
+          {
+           "text": "端午节吃粽子、赛龙舟。",
+           "reading": "Duānwǔjié chī zòngzi, sài lóngzhōu.",
+           "translation": {
+            "en": "At the Dragon Boat Festival people eat zongzi and race dragon boats."
+           }
+          },
+          {
+           "text": "你喜欢甜粽子还是咸粽子？",
+           "reading": "Nǐ xǐhuan tián zòngzi háishi xián zòngzi?",
+           "translation": {
+            "en": "Do you like sweet zongzi or salty ones?"
+           }
+          },
+          {
+           "text": "五一劳动节我们去旅游了。",
+           "reading": "Wǔ-Yī Láodòngjié wǒmen qù lǚyóu le.",
+           "translation": {
+            "en": "We went travelling over the May Day holiday."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "中秋节 (15th day of the eighth month, September or early October): the full moon and family reunion; people give and eat mooncakes (月饼) and admire the moon. 国庆节 (1 October): a week off, the 'golden week' (黄金周), when hundreds of millions of people travel and famous sights are packed. 重阳节 (9th day of the ninth month) is a day for older people, not a day off; at 冬至 (the winter solstice) many northerners eat dumplings."
+         },
+         "examples": [
+          {
+           "text": "中秋节晚上，一家人一起吃月饼、看月亮。",
+           "reading": "Zhōngqiūjié wǎnshang, yì jiā rén yìqǐ chī yuèbing, kàn yuèliang.",
+           "translation": {
+            "en": "On the night of the Mid-Autumn Festival the family eats mooncakes and looks at the moon."
+           }
+          },
+          {
+           "text": "国庆节放七天假。",
+           "reading": "Guóqìngjié fàng qī tiān jià.",
+           "translation": {
+            "en": "There's a seven-day break for National Day."
+           }
+          },
+          {
+           "text": "黄金周的时候，各个景点都是人。",
+           "reading": "Huángjīnzhōu de shíhou, gège jǐngdiǎn dōu shì rén.",
+           "translation": {
+            "en": "During golden week every tourist sight is packed with people."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which festivals follow the lunar calendar?"
+         },
+         "answer": {
+          "en": "春节, 端午节 and 中秋节"
+         },
+         "wrong": [
+          {
+           "en": "元旦 and 国庆节"
+          },
+          {
+           "en": "劳动节 only"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do people eat at the Mid-Autumn Festival?"
+         },
+         "answer": {
+          "en": "月饼"
+         },
+         "wrong": [
+          {
+           "en": "粽子"
+          },
+          {
+           "en": "汤圆"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 黄金周?"
+         },
+         "answer": {
+          "en": "The week-long National Day break"
+         },
+         "wrong": [
+          {
+           "en": "A gold sale"
+          },
+          {
+           "en": "The week before exams"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 春运?"
+         },
+         "answer": {
+          "en": "The travel rush around Spring Festival"
+         },
+         "wrong": [
+          {
+           "en": "Spring sports day"
+          },
+          {
+           "en": "Spring cleaning"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "customs",
+       "title": {
+        "en": "Days off, greetings and new festivals"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Since 2025 there are thirteen days of public holiday a year, spread over seven holidays: four days for Spring Festival (from New Year's Eve), two for Labour Day, three for National Day, and one each for New Year's Day, Qingming, the Dragon Boat Festival and Mid-Autumn. With weekends and swapped working days, Spring Festival and National Day become breaks of about a week or more.\n\nCustoms differ from place to place (各地): at Spring Festival many northerners make dumplings, while southerners eat New Year cake (年糕) or sweet rice balls; Guangzhou has big flower markets. Hong Kong and Taiwan keep the same traditional festivals, but their public holidays differ; Hong Kong, for example, also has days off at Christmas and Easter."
+         },
+         "examples": [
+          {
+           "text": "元旦放一天假。",
+           "reading": "Yuándàn fàng yì tiān jià.",
+           "translation": {
+            "en": "There's one day off for New Year's Day."
+           }
+          },
+          {
+           "text": "各地过年的风俗不太一样。",
+           "reading": "Gè dì guònián de fēngsú bú tài yíyàng.",
+           "translation": {
+            "en": "Spring Festival customs differ from region to region."
+           }
+          },
+          {
+           "text": "很多北方人过年吃饺子，不少南方人吃年糕。",
+           "reading": "Hěn duō běifāngrén guònián chī jiǎozi, bù shǎo nánfāngrén chī niángāo.",
+           "translation": {
+            "en": "Many northerners eat dumplings at Spring Festival; quite a few southerners eat New Year cake."
+           }
+          },
+          {
+           "text": "春节有各种各样的活动。",
+           "reading": "Chūnjié yǒu gè zhǒng gè yàng de huódòng.",
+           "translation": {
+            "en": "There are all kinds of events at Spring Festival."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Greetings: 新年快乐 or 过年好 at Spring Festival, 中秋节快乐 at Mid-Autumn. For the Dragon Boat Festival many people say 端午安康 (be well) rather than 快乐, because the day also remembers the poet Qu Yuan. Qingming is a day of remembrance, so you don't wish anyone a happy Qingming.\n\nNewer days: Christmas is not a public holiday on the mainland, but in cities it is a time for shopping and dates, and friends give apples on Christmas Eve (平安夜) because 苹 sounds like 平 (peace). 11 November, once a joke 'Singles' Day', is now the biggest online shopping day."
+         },
+         "examples": [
+          {
+           "text": "祝您中秋节快乐！",
+           "reading": "Zhù nín Zhōngqiūjié kuàilè!",
+           "translation": {
+            "en": "Happy Mid-Autumn Festival!"
+           }
+          },
+          {
+           "text": "清明节不说“快乐”。",
+           "reading": "Qīngmíngjié bù shuō “kuàilè”.",
+           "translation": {
+            "en": "At Qingming you don't say 'happy'."
+           }
+          },
+          {
+           "text": "平安夜朋友送了我一个苹果。",
+           "reading": "Píng'ānyè péngyou sòng le wǒ yí ge píngguǒ.",
+           "translation": {
+            "en": "On Christmas Eve a friend gave me an apple."
+           }
+          },
+          {
+           "text": "圣诞节在中国大陆不放假。",
+           "reading": "Shèngdànjié zài Zhōngguó dàlù bú fàngjià.",
+           "translation": {
+            "en": "There's no day off for Christmas on the mainland."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which greeting fits Qingming?"
+         },
+         "answer": {
+          "en": "None with 快乐: it is a day of remembrance"
+         },
+         "wrong": [
+          {
+           "en": "清明快乐！"
+          },
+          {
+           "en": "恭喜发财！"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do people give apples on Christmas Eve?"
+         },
+         "answer": {
+          "en": "苹 sounds like 平 in 平安, peace"
+         },
+         "wrong": [
+          {
+           "en": "Apples are cheap in winter"
+          },
+          {
+           "en": "It is an old Christian rule"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 各地 mean?"
+         },
+         "answer": {
+          "en": "Every place, all regions"
+         },
+         "wrong": [
+          {
+           "en": "Each person"
+          },
+          {
+           "en": "Under the ground"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "春节",
+        "是",
+        "中国",
+        "最",
+        "重要",
+        "的",
+        "节日。"
+       ],
+       "reading": "Chūnjié shì Zhōngguó zuì zhòngyào de jiérì.",
+       "translation": {
+        "en": "Spring Festival is China's most important festival."
+       }
+      },
+      {
+       "tiles": [
+        "除夕",
+        "晚上",
+        "全家",
+        "一起",
+        "吃",
+        "年夜饭。"
+       ],
+       "reading": "Chúxī wǎnshang quán jiā yìqǐ chī niányèfàn.",
+       "translation": {
+        "en": "On New Year's Eve the whole family eats the reunion dinner together."
+       }
+      },
+      {
+       "tiles": [
+        "中秋节",
+        "我们",
+        "吃",
+        "月饼。"
+       ],
+       "reading": "Zhōngqiūjié wǒmen chī yuèbing.",
+       "translation": {
+        "en": "At the Mid-Autumn Festival we eat mooncakes."
+       }
+      },
+      {
+       "tiles": [
+        "各地",
+        "的",
+        "风俗",
+        "不",
+        "一样。"
+       ],
+       "reading": "Gè dì de fēngsú bù yíyàng.",
+       "translation": {
+        "en": "Customs differ from place to place."
+       }
+      },
+      {
+       "tiles": [
+        "新年",
+        "好，",
+        "给您",
+        "拜年",
+        "了！"
+       ],
+       "reading": "Xīnnián hǎo, gěi nín bàinián le!",
+       "translation": {
+        "en": "Happy New Year, all the best to you!"
+       }
+      },
+      {
+       "tiles": [
+        "国庆节",
+        "放",
+        "七天",
+        "假。"
+       ],
+       "reading": "Guóqìngjié fàng qī tiān jià.",
+       "translation": {
+        "en": "There's a seven-day break for National Day."
+       }
+      }
+     ],
+     "words": [
+      "农历",
+      "春节",
+      "春运",
+      "除夕",
+      "年夜饭",
+      "春联",
+      "压岁钱",
+      "拜年",
+      "元宵节",
+      "汤圆",
+      "清明节",
+      "扫墓",
+      "端午节",
+      "粽子",
+      "中秋节",
+      "月饼",
+      "国庆节",
+      "黄金周",
+      "风俗",
+      "元旦"
+     ]
+    },
+    {
+     "id": "cu-regions",
+     "title": {
+      "en": "Regions, cities and ways of speaking"
+     },
+     "grammar": [
+      "zh-grammar:hsk3-comparison-geng-bubi"
+     ],
+     "text": {
+      "title": "一个东北人在广州",
+      "body": "我是东北人，老家在哈尔滨。去年我来广州上大学，发现南方和北方真的很不一样。\n先说天气。哈尔滨冬天零下二十多度，可是屋里有暖气，穿一件衬衫就够了。广州的冬天比哈尔滨暖和多了，可是屋里没有暖气，有时候我觉得屋里比外边还冷！\n再说吃的。在老家我们常吃饺子、馒头和面条。广州人更喜欢吃米饭，周末还要去喝早茶，一壶茶、几笼点心，能坐一上午。\n最难的是语言。我的室友是广东人，他跟家里打电话的时候说粤语，我一句也听不懂。他说我的普通话有很重的东北口音，我说他的普通话也不比我的标准！\n我们也常常聊城市和农村。他家在农村，爸爸妈妈种荔枝；我家在城市，可是爷爷奶奶住在农村。\n不管是南方人还是北方人，我觉得大家都很热情。",
+      "translation": {
+       "en": "I'm from the northeast; my home town is Harbin. Last year I came to Guangzhou for university and found that the south and the north really are very different.\nFirst, the weather. In Harbin it's over twenty below zero in winter, but there's central heating indoors, so a shirt is enough. Winter in Guangzhou is much warmer than in Harbin, but there's no heating indoors, and sometimes I feel it's even colder inside than outside!\nThen, the food. At home we often eat dumplings, steamed buns and noodles. People in Guangzhou prefer rice, and at weekends they go for dim sum: a pot of tea and a few baskets of snacks, and they can sit there all morning.\nThe hardest thing is the language. My roommate is from Guangdong, and when he phones home he speaks Cantonese; I can't understand a word. He says my Mandarin has a strong northeastern accent; I say his Mandarin is no more standard than mine!\nWe often talk about city and countryside too. His family lives in the country, where his parents grow lychees; my family lives in the city, but my grandparents live in the countryside.\nSoutherners or northerners, I find everyone very warm."
+      }
+     },
+     "notes": [
+      {
+       "id": "regions",
+       "title": {
+        "en": "North and south, east and west"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The big divide is between the north (北方) and the south (南方), roughly along the Qinling mountains and the Huai River. The north is colder and drier, eats more wheat, and has central heating (暖气) in winter. The south is warmer and wetter and eats more rice; many homes there have no central heating, so winter indoors can feel surprisingly cold.\n\nPeople like to joke about northern and southern characters; take such jokes lightly, as people everywhere are different."
+         },
+         "examples": [
+          {
+           "text": "北方的冬天比南方冷。",
+           "reading": "Běifāng de dōngtiān bǐ nánfāng lěng.",
+           "translation": {
+            "en": "Winter in the north is colder than in the south."
+           }
+          },
+          {
+           "text": "哈尔滨比北京更冷。",
+           "reading": "Hā'ěrbīn bǐ Běijīng gèng lěng.",
+           "translation": {
+            "en": "Harbin is even colder than Beijing."
+           }
+          },
+          {
+           "text": "北方家里有暖气，南方很多地方没有。",
+           "reading": "Běifāng jiā li yǒu nuǎnqì, nánfāng hěn duō dìfang méiyǒu.",
+           "translation": {
+            "en": "Homes in the north have central heating; in many places in the south they don't."
+           }
+          },
+          {
+           "text": "南方的冬天，屋里不比外边暖和。",
+           "reading": "Nánfāng de dōngtiān, wū li bù bǐ wàibian nuǎnhuo.",
+           "translation": {
+            "en": "In a southern winter it's no warmer indoors than outside."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A few regions: the northeast (东北), with snow, Harbin's ice festival and big portions; the northwest (西北), with Xi'an, the Silk Road, hand-pulled noodles and lamb; Sichuan (四川) and Chongqing, with numbing-spicy food, hot pot (火锅), tea houses and pandas; 江南, the lower Yangtze around Shanghai, Suzhou and Hangzhou, with water towns, gardens, slightly sweet food and green tea (read 静心茶馆 in the reader); Guangdong (广东), with Cantonese, dim sum and trade; Yunnan, home to many ethnic minorities (少数民族), flowers and a mild climate. China officially has 56 ethnic groups; the Han are by far the largest."
+         },
+         "examples": [
+          {
+           "text": "东北菜的菜量特别大。",
+           "reading": "Dōngběicài de càiliàng tèbié dà.",
+           "translation": {
+            "en": "Northeastern dishes come in really big portions."
+           }
+          },
+          {
+           "text": "西北的面条特别有名。",
+           "reading": "Xīběi de miàntiáo tèbié yǒumíng.",
+           "translation": {
+            "en": "Noodles from the northwest are especially famous."
+           }
+          },
+          {
+           "text": "很多四川人爱吃火锅，越辣越好。",
+           "reading": "Hěn duō Sìchuānrén ài chī huǒguō, yuè là yuè hǎo.",
+           "translation": {
+            "en": "Many people in Sichuan love hot pot: the spicier the better."
+           }
+          },
+          {
+           "text": "川菜又麻又辣。",
+           "reading": "Chuāncài yòu má yòu là.",
+           "translation": {
+            "en": "Sichuan food is numbing and spicy."
+           }
+          },
+          {
+           "text": "粤菜比川菜清淡多了。",
+           "reading": "Yuècài bǐ chuāncài qīngdàn duō le.",
+           "translation": {
+            "en": "Cantonese food is much lighter than Sichuan food."
+           }
+          },
+          {
+           "text": "江南的水乡很美。",
+           "reading": "Jiāngnán de shuǐxiāng hěn měi.",
+           "translation": {
+            "en": "The water towns south of the Yangtze are beautiful."
+           }
+          },
+          {
+           "text": "很多广东人周末喜欢喝早茶。",
+           "reading": "Hěn duō Guǎngdōngrén zhōumò xǐhuan hē zǎochá.",
+           "translation": {
+            "en": "Many people in Guangdong like to go for dim sum at the weekend."
+           }
+          },
+          {
+           "text": "云南有很多少数民族。",
+           "reading": "Yúnnán yǒu hěn duō shǎoshù mínzú.",
+           "translation": {
+            "en": "Many ethnic minorities live in Yunnan."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where do homes usually have central heating?"
+         },
+         "answer": {
+          "en": "In the north"
+         },
+         "wrong": [
+          {
+           "en": "In the south"
+          },
+          {
+           "en": "Nowhere"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where would you go for spicy hot pot and pandas?"
+         },
+         "answer": {
+          "en": "四川"
+         },
+         "wrong": [
+          {
+           "en": "东北"
+          },
+          {
+           "en": "广东"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Fill in: 哈尔滨比北京___冷。"
+         },
+         "answer": {
+          "en": "更"
+         },
+         "wrong": [
+          {
+           "en": "很"
+          },
+          {
+           "en": "非常"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "speech",
+       "title": {
+        "en": "Dialects, accents, city and countryside"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "普通话 (Mandarin, the standard language) is based on Beijing pronunciation. It is taught in schools and used on TV, and most people understand it. At home many people speak a dialect (方言): Cantonese (粤语) in Guangdong and Hong Kong, Shanghainese, Hokkien (闽南话) in southern Fujian and Taiwan, Sichuanese and many more. Some are as different from Mandarin as separate languages, but written Chinese is shared.\n\nAccents (口音): many southerners say z for zh and s for sh; Beijing speech adds lots of 儿 (一点儿, 哪儿), while the south says 一点, 哪里. Hong Kong and Taiwan write traditional characters (繁体字); the mainland uses simplified characters (简体字)."
+         },
+         "examples": [
+          {
+           "text": "我听不懂上海话。",
+           "reading": "Wǒ tīng bu dǒng Shànghǎihuà.",
+           "translation": {
+            "en": "I can't understand Shanghainese."
+           }
+          },
+          {
+           "text": "他说普通话有一点儿广东口音。",
+           "reading": "Tā shuō pǔtōnghuà yǒu yìdiǎnr Guǎngdōng kǒuyīn.",
+           "translation": {
+            "en": "He speaks Mandarin with a slight Cantonese accent."
+           }
+          },
+          {
+           "text": "我奶奶只会说方言。",
+           "reading": "Wǒ nǎinai zhǐ huì shuō fāngyán.",
+           "translation": {
+            "en": "My grandmother only speaks dialect."
+           }
+          },
+          {
+           "text": "香港人说粤语。",
+           "reading": "Xiānggǎngrén shuō Yuèyǔ.",
+           "translation": {
+            "en": "People in Hong Kong speak Cantonese."
+           }
+          },
+          {
+           "text": "香港和台湾用繁体字，大陆用简体字。",
+           "reading": "Xiānggǎng hé Táiwān yòng fántǐzì, dàlù yòng jiǎntǐzì.",
+           "translation": {
+            "en": "Hong Kong and Taiwan use traditional characters; the mainland uses simplified ones."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "City and countryside: many city people's 老家 (home town) is a village or a small town; they moved to a city (城市) to study or work, so big cities are full of people from other places (外地人, 'outsiders'; the word can sound a little excluding). In the countryside (农村) there is more space and farming, but many young people work in cities and come home at Spring Festival. Beijing, Shanghai, Guangzhou and Shenzhen are often called 北上广深, the biggest economic centres. 你老家是哪儿的？ is a common way to start a chat."
+         },
+         "examples": [
+          {
+           "text": "你老家是哪儿的？",
+           "reading": "Nǐ lǎojiā shì nǎr de?",
+           "translation": {
+            "en": "Where's your home town?"
+           }
+          },
+          {
+           "text": "我是外地人，在北京工作五年了。",
+           "reading": "Wǒ shì wàidìrén, zài Běijīng gōngzuò wǔ nián le.",
+           "translation": {
+            "en": "I'm not from here; I've been working in Beijing for five years."
+           }
+          },
+          {
+           "text": "农村的空气比城市好。",
+           "reading": "Nóngcūn de kōngqì bǐ chéngshì hǎo.",
+           "translation": {
+            "en": "The air in the countryside is better than in the city."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 普通话?"
+         },
+         "answer": {
+          "en": "Standard Mandarin, used in schools and on TV"
+         },
+         "wrong": [
+          {
+           "en": "Cantonese"
+          },
+          {
+           "en": "Classical Chinese"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where is 粤语 mainly spoken?"
+         },
+         "answer": {
+          "en": "Guangdong and Hong Kong"
+         },
+         "wrong": [
+          {
+           "en": "Beijing"
+          },
+          {
+           "en": "The northeast"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which characters does Hong Kong use?"
+         },
+         "answer": {
+          "en": "繁体字"
+         },
+         "wrong": [
+          {
+           "en": "简体字"
+          },
+          {
+           "en": "拼音"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "北方",
+        "冬天",
+        "比",
+        "南方",
+        "冷。"
+       ],
+       "reading": "Běifāng dōngtiān bǐ nánfāng lěng.",
+       "translation": {
+        "en": "Winter in the north is colder than in the south."
+       }
+      },
+      {
+       "tiles": [
+        "广州",
+        "比",
+        "北京",
+        "更",
+        "热。"
+       ],
+       "reading": "Guǎngzhōu bǐ Běijīng gèng rè.",
+       "translation": {
+        "en": "Guangzhou is even hotter than Beijing."
+       }
+      },
+      {
+       "tiles": [
+        "他",
+        "的",
+        "普通话",
+        "不比",
+        "我",
+        "的",
+        "好。"
+       ],
+       "reading": "Tā de pǔtōnghuà bù bǐ wǒ de hǎo.",
+       "translation": {
+        "en": "His Mandarin is no better than mine."
+       }
+      },
+      {
+       "tiles": [
+        "你",
+        "老家",
+        "是",
+        "哪儿",
+        "的？"
+       ],
+       "reading": "Nǐ lǎojiā shì nǎr de?",
+       "translation": {
+        "en": "Where's your home town?"
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "听不懂",
+        "粤语。"
+       ],
+       "reading": "Wǒ tīng bu dǒng Yuèyǔ.",
+       "translation": {
+        "en": "I can't understand Cantonese."
+       }
+      },
+      {
+       "tiles": [
+        "他",
+        "说话",
+        "有",
+        "东北",
+        "口音。"
+       ],
+       "reading": "Tā shuōhuà yǒu Dōngběi kǒuyīn.",
+       "translation": {
+        "en": "He speaks with a northeastern accent."
+       }
+      }
+     ],
+     "words": [
+      "北方",
+      "南方",
+      "暖气",
+      "东北",
+      "西北",
+      "江南",
+      "川菜",
+      "粤菜",
+      "火锅",
+      "少数民族",
+      "普通话",
+      "方言",
+      "粤语",
+      "繁体字",
+      "简体字",
+      "城市",
+      "农村",
+      "老家",
+      "外地人"
+     ]
+    },
+    {
+     "id": "cu-icons",
+     "title": {
+      "en": "Things everyone knows"
+     },
+     "grammar": [
+      "zh-grammar:hsk4-particles-deng-zhe-zhi"
+     ],
+     "text": {
+      "title": "给妈妈的一封信",
+      "body": "亲爱的妈妈：\n您好！我来北京已经三个月了。上个周末，我和同学终于去了长城。爬到最高的地方，我们都累坏了。一个中国朋友笑着说：“不到长城非好汉！”现在我也是“好汉”了。\n第二天我们去了故宫，那里人非常多，不过真的很漂亮。下个月我想去西安看兵马俑，还想去杭州看看西湖。\n在中文课上，老师给我们讲了中国古代的四大发明：造纸术、指南针、火药和印刷术。我们还学了李白的诗“床前明月光”，老师说，几乎每个中国孩子都会背。\n我最喜欢的是成语和俗语。比如“入乡随俗”，意思是到了一个地方，就按那里的习惯生活。所以我现在每天用筷子吃饭，早上还跟楼下的老人学太极拳。\n我的中文还是马马虎虎，不过老师说：“活到老，学到老。”我会继续努力的。\n祝您身体健康！\n女儿安娜\n十一月二十日",
+      "translation": {
+       "en": "Dear Mum,\nHow are you? I've been in Beijing for three months now. Last weekend my classmates and I finally went to the Great Wall. When we climbed to the highest point we were exhausted. A Chinese friend laughed and said: 'You're not a true hero until you've reached the Great Wall!' So now I'm a 'hero' too.\nThe next day we went to the Forbidden City. It was very crowded, but really beautiful. Next month I'd like to go to Xi'an to see the Terracotta Warriors, and to Hangzhou to see the West Lake.\nIn Chinese class the teacher told us about the four great inventions of ancient China: papermaking, the compass, gunpowder and printing. We also learned Li Bai's poem that begins 'Moonlight before my bed'; the teacher said nearly every Chinese child can recite it.\nWhat I like best are idioms and sayings. For example 'when you enter a village, follow its customs' means that when you go somewhere, you live by the local ways. So now I eat with chopsticks every day, and in the mornings I learn tai chi from the old people downstairs.\nMy Chinese is still so-so, but the teacher says: 'You're never too old to learn.' I'll keep working hard.\nWishing you good health!\nYour daughter, Anna\n20 November"
+      }
+     },
+     "notes": [
+      {
+       "id": "places",
+       "title": {
+        "en": "Landmarks, works and people"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Landmarks: the Great Wall (长城), with the saying 不到长城非好汉 (you're not a true hero until you've reached the Great Wall); the Forbidden City (故宫) in Beijing; the Terracotta Warriors (兵马俑) near Xi'an (read 去西安旅游 in the reader); the West Lake (西湖) in Hangzhou. The two great rivers are the Yangtze (长江) and the Yellow River (黄河), often called the 'mother river'. The giant panda (熊猫) is a national symbol."
+         },
+         "examples": [
+          {
+           "text": "长城是世界上最有名的建筑之一。",
+           "reading": "Chángchéng shì shìjiè shang zuì yǒumíng de jiànzhù zhī yī.",
+           "translation": {
+            "en": "The Great Wall is one of the most famous structures in the world."
+           }
+          },
+          {
+           "text": "不到长城非好汉。",
+           "reading": "Bú dào Chángchéng fēi hǎohàn.",
+           "translation": {
+            "en": "You're not a true hero until you've climbed the Great Wall."
+           }
+          },
+          {
+           "text": "故宫以前是皇帝住的地方。",
+           "reading": "Gùgōng yǐqián shì huángdì zhù de dìfang.",
+           "translation": {
+            "en": "The Forbidden City used to be where the emperors lived."
+           }
+          },
+          {
+           "text": "兵马俑在西安。",
+           "reading": "Bīngmǎyǒng zài Xī'ān.",
+           "translation": {
+            "en": "The Terracotta Warriors are in Xi'an."
+           }
+          },
+          {
+           "text": "西湖是杭州最美的地方。",
+           "reading": "Xīhú shì Hángzhōu zuì měi de dìfang.",
+           "translation": {
+            "en": "The West Lake is the most beautiful place in Hangzhou."
+           }
+          },
+          {
+           "text": "长江是中国最长的河。",
+           "reading": "Chángjiāng shì Zhōngguó zuì cháng de hé.",
+           "translation": {
+            "en": "The Yangtze is China's longest river."
+           }
+          },
+          {
+           "text": "黄河被叫作中国的“母亲河”。",
+           "reading": "Huánghé bèi jiàozuò Zhōngguó de “mǔqīnhé”.",
+           "translation": {
+            "en": "The Yellow River is called China's 'mother river'."
+           }
+          },
+          {
+           "text": "大熊猫生活在四川等地。",
+           "reading": "Dà xióngmāo shēnghuó zài Sìchuān děng dì.",
+           "translation": {
+            "en": "Giant pandas live in Sichuan and a few other places."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "People and works: Confucius (孔子), whose sayings every pupil meets, such as 三人行，必有我师 (among any three people, one can be my teacher). The Tang poet Li Bai (李白): nearly every child can recite his poem 《静夜思》 ('Quiet Night Thought'), which begins 床前明月光 ('moonlight before my bed'). The novel 'Journey to the West' (西游记), whose hero is the Monkey King (孙悟空). Beijing opera (京剧), calligraphy (书法) and tai chi (太极拳) are known to everyone, even those who never practise them."
+         },
+         "examples": [
+          {
+           "text": "孔子说：“三人行，必有我师。”",
+           "reading": "Kǒngzǐ shuō: “Sān rén xíng, bì yǒu wǒ shī.”",
+           "translation": {
+            "en": "Confucius said: 'When three people walk together, one of them can be my teacher.'"
+           }
+          },
+          {
+           "text": "几乎每个中国孩子都会背李白的“床前明月光”。",
+           "reading": "Jīhū měi ge Zhōngguó háizi dōu huì bèi Lǐ Bái de “chuáng qián míngyuè guāng”.",
+           "translation": {
+            "en": "Nearly every Chinese child can recite Li Bai's 'Moonlight before my bed'."
+           }
+          },
+          {
+           "text": "孙悟空是《西游记》里的猴王。",
+           "reading": "Sūn Wùkōng shì 《Xīyóujì》 li de hóuwáng.",
+           "translation": {
+            "en": "Sun Wukong is the Monkey King in 'Journey to the West'."
+           }
+          },
+          {
+           "text": "爷爷会写书法，也喜欢听京剧。",
+           "reading": "Yéye huì xiě shūfǎ, yě xǐhuan tīng jīngjù.",
+           "translation": {
+            "en": "Grandpa does calligraphy and likes listening to Beijing opera."
+           }
+          },
+          {
+           "text": "公园里很多老人打太极拳。",
+           "reading": "Gōngyuán li hěn duō lǎorén dǎ tàijíquán.",
+           "translation": {
+            "en": "Lots of older people do tai chi in the park."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Who is 孙悟空?"
+         },
+         "answer": {
+          "en": "The Monkey King of 'Journey to the West'"
+         },
+         "wrong": [
+          {
+           "en": "A Tang poet"
+          },
+          {
+           "en": "An emperor"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 之一 mean in 最有名的建筑之一?"
+         },
+         "answer": {
+          "en": "one of"
+         },
+         "wrong": [
+          {
+           "en": "the only"
+          },
+          {
+           "en": "the first"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who wrote 床前明月光?"
+         },
+         "answer": {
+          "en": "李白"
+         },
+         "wrong": [
+          {
+           "en": "孔子"
+          },
+          {
+           "en": "孙悟空"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "sayings",
+       "title": {
+        "en": "Inventions, idioms and sayings"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Every school teaches the four great inventions (四大发明) of ancient China: papermaking (造纸术), the compass (指南针), gunpowder (火药) and printing. People are also proud of newer things, such as high-speed rail (see the last unit)."
+         },
+         "examples": [
+          {
+           "text": "指南针是中国古代的四大发明之一。",
+           "reading": "Zhǐnánzhēn shì Zhōngguó gǔdài de sì dà fāmíng zhī yī.",
+           "translation": {
+            "en": "The compass is one of the four great inventions of ancient China."
+           }
+          },
+          {
+           "text": "四大发明是造纸术、指南针、火药和印刷术。",
+           "reading": "Sì dà fāmíng shì zàozhǐshù, zhǐnánzhēn, huǒyào hé yìnshuāshù.",
+           "translation": {
+            "en": "The four great inventions are papermaking, the compass, gunpowder and printing."
+           }
+          },
+          {
+           "text": "火药最早是在中国发明的。",
+           "reading": "Huǒyào zuì zǎo shì zài Zhōngguó fāmíng de.",
+           "translation": {
+            "en": "Gunpowder was first invented in China."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Idioms (成语) are set phrases, usually of four characters, many with a story behind them: 入乡随俗 (when in Rome, do as the Romans do), 画蛇添足 (drawing feet on a snake: spoiling something by overdoing it). Everyday four-character phrases such as 马马虎虎 (so-so; careless) and 一路平安 (have a safe journey) work the same way. Sayings (俗语) are longer: 活到老，学到老 (you're never too old to learn), 三个臭皮匠，顶个诸葛亮 (three cobblers together are as clever as the great strategist Zhuge Liang). A well-chosen idiom often impresses."
+         },
+         "examples": [
+          {
+           "text": "入乡随俗，在中国就用筷子吧！",
+           "reading": "Rù xiāng suí sú, zài Zhōngguó jiù yòng kuàizi ba!",
+           "translation": {
+            "en": "When in Rome... in China, use chopsticks!"
+           }
+          },
+          {
+           "text": "我的中文马马虎虎。",
+           "reading": "Wǒ de Zhōngwén mǎmǎhūhū.",
+           "translation": {
+            "en": "My Chinese is so-so."
+           }
+          },
+          {
+           "text": "祝你一路平安！",
+           "reading": "Zhù nǐ yí lù píng'ān!",
+           "translation": {
+            "en": "Have a safe journey!"
+           }
+          },
+          {
+           "text": "活到老，学到老。",
+           "reading": "Huó dào lǎo, xué dào lǎo.",
+           "translation": {
+            "en": "You're never too old to learn."
+           }
+          },
+          {
+           "text": "“画蛇添足”是一个有名的成语。",
+           "reading": "“Huà shé tiān zú” shì yí ge yǒumíng de chéngyǔ.",
+           "translation": {
+            "en": "'Drawing feet on a snake' is a famous idiom."
+           }
+          },
+          {
+           "text": "这句俗语很多人都会说。",
+           "reading": "Zhè jù súyǔ hěn duō rén dōu huì shuō.",
+           "translation": {
+            "en": "Lots of people use this saying."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 入乡随俗 mean?"
+         },
+         "answer": {
+          "en": "Follow local customs where you are"
+         },
+         "wrong": [
+          {
+           "en": "Go back to your home town"
+          },
+          {
+           "en": "Get lost in the countryside"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is not one of the four great inventions?"
+         },
+         "answer": {
+          "en": "长城"
+         },
+         "wrong": [
+          {
+           "en": "指南针"
+          },
+          {
+           "en": "火药"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A friend is leaving on a trip. What do you say?"
+         },
+         "answer": {
+          "en": "一路平安！"
+         },
+         "wrong": [
+          {
+           "en": "马马虎虎！"
+          },
+          {
+           "en": "画蛇添足！"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "长城",
+        "是",
+        "最",
+        "有名",
+        "的",
+        "建筑",
+        "之一。"
+       ],
+       "reading": "Chángchéng shì zuì yǒumíng de jiànzhù zhī yī.",
+       "translation": {
+        "en": "The Great Wall is one of the most famous structures."
+       }
+      },
+      {
+       "tiles": [
+        "孙悟空",
+        "是",
+        "《西游记》",
+        "里",
+        "的",
+        "猴王。"
+       ],
+       "reading": "Sūn Wùkōng shì 《Xīyóujì》 li de hóuwáng.",
+       "translation": {
+        "en": "Sun Wukong is the Monkey King in 'Journey to the West'."
+       }
+      },
+      {
+       "tiles": [
+        "不到",
+        "长城",
+        "非",
+        "好汉。"
+       ],
+       "reading": "Bú dào Chángchéng fēi hǎohàn.",
+       "translation": {
+        "en": "You're not a true hero until you've climbed the Great Wall."
+       }
+      },
+      {
+       "tiles": [
+        "入乡随俗，",
+        "用",
+        "筷子",
+        "吧！"
+       ],
+       "reading": "Rù xiāng suí sú, yòng kuàizi ba!",
+       "translation": {
+        "en": "When in Rome... use chopsticks!"
+       }
+      },
+      {
+       "tiles": [
+        "活到老，",
+        "学到老。"
+       ],
+       "reading": "Huó dào lǎo, xué dào lǎo.",
+       "translation": {
+        "en": "You're never too old to learn."
+       }
+      },
+      {
+       "tiles": [
+        "大熊猫",
+        "生活",
+        "在",
+        "四川",
+        "等",
+        "地。"
+       ],
+       "reading": "Dà xióngmāo shēnghuó zài Sìchuān děng dì.",
+       "translation": {
+        "en": "Giant pandas live in Sichuan and a few other places."
+       }
+      }
+     ],
+     "words": [
+      "长城",
+      "故宫",
+      "兵马俑",
+      "西湖",
+      "长江",
+      "黄河",
+      "孔子",
+      "李白",
+      "西游记",
+      "孙悟空",
+      "京剧",
+      "书法",
+      "太极拳",
+      "四大发明",
+      "指南针",
+      "火药",
+      "造纸术",
+      "印刷术",
+      "成语",
+      "俗语"
+     ]
+    },
+    {
+     "id": "cu-today",
+     "title": {
+      "en": "Life today"
+     },
+     "grammar": [
+      "zh-grammar:hsk3-fixed-phrases-time-degree"
+     ],
+     "text": {
+      "title": "爷爷学用手机",
+      "body": "孙子：爷爷，您怎么还用现金啊？现在大家都用手机付钱。\n爷爷：我老了，学不会那些东西。\n孙子：很简单！您看，打开微信，扫一下二维码，输入金额就行了。\n爷爷：嗯，好像不难。那我买菜也能用吗？\n孙子：当然能，楼下卖菜的阿姨也有二维码。\n爷爷：二十年前，我们去哪儿都带着钱包，坐火车去上海要十几个小时。现在坐高铁最快四个多小时就到了。\n孙子：是啊，变化越来越快。我在网上买东西，第二天快递就送到小区门口了。\n爷爷：你上次给我买的电动车也是网购的吧？\n孙子：对。您以后想吃什么，我也可以帮您叫外卖。\n爷爷：不用不用，我自己会做饭。对了，你在上海租房，房价那么高，什么时候买房啊？\n孙子：爷爷，又来了！先别说这个，我教您垃圾分类吧，我们这儿也开始了。\n爷爷：好好好，活到老，学到老嘛！",
+      "translation": {
+       "en": "Grandson: Grandpa, why are you still using cash? Everyone pays with their phone now.\nGrandpa: I'm old, I can't learn those things.\nGrandson: It's easy! Look: open WeChat, scan the QR code, type in the amount and that's it.\nGrandpa: Hm, that doesn't look hard. Can I use it when I buy vegetables too?\nGrandson: Of course. The auntie who sells vegetables downstairs has a QR code too.\nGrandpa: Twenty years ago we carried a wallet everywhere, and the train to Shanghai took over ten hours. Now the fastest high-speed trains get there in just over four.\nGrandson: Yes, things are changing faster and faster. When I buy something online, the parcel is at the gate of our compound the next day.\nGrandpa: The electric scooter you bought me last time was from online too, wasn't it?\nGrandson: Yes. And if you fancy something to eat, I can order a delivery for you.\nGrandpa: No need, I can cook for myself. By the way, you rent in Shanghai and flats are so expensive; when are you going to buy one?\nGrandson: Grandpa, not that again! Let's leave that for now; I'll teach you how to sort the rubbish, it's started here too.\nGrandpa: All right, all right. You're never too old to learn!"
+      }
+     },
+     "notes": [
+      {
+       "id": "phone",
+       "title": {
+        "en": "Phones, payments and parcels"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Most people pay with their phone, through WeChat (微信) or Alipay (支付宝), by scanning a QR code (二维码): at a market stall, in a taxi, for one yuan. Cash (现金) is still legal and shops must accept it, but many young people seldom carry any. The smartphone (智能手机) is also the way to chat, book tickets, order food and pay bills."
+         },
+         "examples": [
+          {
+           "text": "现在用现金的人越来越少了。",
+           "reading": "Xiànzài yòng xiànjīn de rén yuè lái yuè shǎo le.",
+           "translation": {
+            "en": "Fewer and fewer people use cash now."
+           }
+          },
+          {
+           "text": "买菜也可以扫二维码付钱。",
+           "reading": "Mǎi cài yě kěyǐ sǎo èrwéimǎ fù qián.",
+           "translation": {
+            "en": "You can pay by scanning a QR code even when buying vegetables."
+           }
+          },
+          {
+           "text": "扫码就能付钱，很方便。",
+           "reading": "Sǎo mǎ jiù néng fù qián, hěn fāngbiàn.",
+           "translation": {
+            "en": "You just scan the code and pay; it's very convenient."
+           }
+          },
+          {
+           "text": "你用微信还是支付宝？",
+           "reading": "Nǐ yòng Wēixìn háishi Zhīfùbǎo?",
+           "translation": {
+            "en": "Do you use WeChat or Alipay?"
+           }
+          },
+          {
+           "text": "二十年前，很少有人用智能手机。",
+           "reading": "Èrshí nián qián, hěn shǎo yǒu rén yòng zhìnéng shǒujī.",
+           "translation": {
+            "en": "Twenty years ago, few people used smartphones."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Online shopping (网购) is part of daily life; parcels (快递) arrive fast, often the next day, and wait in lockers or at a collection point in the housing compound. Delivery riders on electric scooters (电动车) are everywhere, and shared bikes are unlocked with a phone. High-speed rail (高铁), whose first line opened in 2008, has changed travel: the fastest trains from Beijing to Shanghai take a little over four hours."
+         },
+         "examples": [
+          {
+           "text": "我在网上买了一件衣服，第二天快递就到了。",
+           "reading": "Wǒ zài wǎngshang mǎi le yí jiàn yīfu, dì-èr tiān kuàidì jiù dào le.",
+           "translation": {
+            "en": "I bought a piece of clothing online and the parcel arrived the next day."
+           }
+          },
+          {
+           "text": "网购越来越方便了。",
+           "reading": "Wǎnggòu yuè lái yuè fāngbiàn le.",
+           "translation": {
+            "en": "Online shopping is getting more and more convenient."
+           }
+          },
+          {
+           "text": "送外卖的人都骑电动车。",
+           "reading": "Sòng wàimài de rén dōu qí diàndòngchē.",
+           "translation": {
+            "en": "Food delivery riders all ride electric scooters."
+           }
+          },
+          {
+           "text": "坐最快的高铁从北京到上海只要四个多小时。",
+           "reading": "Zuò zuì kuài de gāotiě cóng Běijīng dào Shànghǎi zhǐ yào sì ge duō xiǎoshí.",
+           "translation": {
+            "en": "On the fastest high-speed trains, Beijing to Shanghai takes only a little over four hours."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do most people pay in shops?"
+         },
+         "answer": {
+          "en": "With a phone app, by scanning a QR code"
+         },
+         "wrong": [
+          {
+           "en": "By cheque"
+          },
+          {
+           "en": "Only in cash"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 越来越少 mean?"
+         },
+         "answer": {
+          "en": "Fewer and fewer"
+         },
+         "wrong": [
+          {
+           "en": "More and more"
+          },
+          {
+           "en": "Far too many"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "living",
+       "title": {
+        "en": "Housing, recycling and moving"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Most city people live in flats in gated residential compounds (小区), with guards, gardens and a management office. Owning a home matters to many families: some expect a couple to have a flat before they marry, and parents often help with the deposit. Flat prices (房价) in big cities are very high, so many young people rent (租房), often sharing."
+         },
+         "examples": [
+          {
+           "text": "我家住在一个很大的小区里。",
+           "reading": "Wǒ jiā zhù zài yí ge hěn dà de xiǎoqū li.",
+           "translation": {
+            "en": "My family lives in a very big housing compound."
+           }
+          },
+          {
+           "text": "北京的房价越来越高，我只能租房。",
+           "reading": "Běijīng de fángjià yuè lái yuè gāo, wǒ zhǐ néng zūfáng.",
+           "translation": {
+            "en": "Flat prices in Beijing keep rising, so I can only rent."
+           }
+          },
+          {
+           "text": "很多父母帮孩子买房。",
+           "reading": "Hěn duō fùmǔ bāng háizi mǎifáng.",
+           "translation": {
+            "en": "Many parents help their children buy a flat."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Rubbish sorting (垃圾分类): Shanghai made it compulsory in 2019, and many other cities followed. Shanghai uses four kinds: recyclable, hazardous, wet (kitchen) and dry waste, and many compounds only open the bins at set times."
+         },
+         "examples": [
+          {
+           "text": "这个是湿垃圾还是干垃圾？",
+           "reading": "Zhège shì shī lājī háishi gān lājī?",
+           "translation": {
+            "en": "Is this wet waste or dry waste?"
+           }
+          },
+          {
+           "text": "上海从二零一九年开始实行强制垃圾分类。",
+           "reading": "Shànghǎi cóng èr líng yī jiǔ nián kāishǐ shíxíng qiángzhì lājī fēnlèi.",
+           "translation": {
+            "en": "Shanghai made rubbish sorting compulsory in 2019."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Moving: many young people go to big cities to study and work. 打工 means working for an employer, often in a casual, factory or service job; 外出打工 is leaving your home town to work in a city. Students use 打工 for a part-time job, and young office workers jokingly call themselves 打工人. Some later move back to their home town or a smaller city, for a calmer life and cheaper flats. In twenty years, high-speed rail, phone payments and delivery arrived, people began to marry later, and as the population ages, caring for older people (养老) has become a big topic."
+         },
+         "examples": [
+          {
+           "text": "他十八岁就去广州打工了。",
+           "reading": "Tā shíbā suì jiù qù Guǎngzhōu dǎgōng le.",
+           "translation": {
+            "en": "He went to Guangzhou to work when he was eighteen."
+           }
+          },
+          {
+           "text": "越来越多的年轻人回老家工作。",
+           "reading": "Yuè lái yuè duō de niánqīngrén huí lǎojiā gōngzuò.",
+           "translation": {
+            "en": "More and more young people go back to their home towns to work."
+           }
+          },
+          {
+           "text": "养老是很多家庭关心的问题。",
+           "reading": "Yǎnglǎo shì hěn duō jiātíng guānxīn de wèntí.",
+           "translation": {
+            "en": "Care in old age is a question many families think about."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is a 小区?"
+         },
+         "answer": {
+          "en": "A residential compound of flats"
+         },
+         "wrong": [
+          {
+           "en": "A district police office"
+          },
+          {
+           "en": "A small corner shop"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do many young people in big cities rent?"
+         },
+         "answer": {
+          "en": "Flat prices are very high"
+         },
+         "wrong": [
+          {
+           "en": "Renting is required by law"
+          },
+          {
+           "en": "Flats are only sold to older people"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 打工 mean?"
+         },
+         "answer": {
+          "en": "Working for an employer, often a casual, factory or service job"
+         },
+         "wrong": [
+          {
+           "en": "Building your own house"
+          },
+          {
+           "en": "Studying abroad"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "用",
+        "现金",
+        "的",
+        "人",
+        "越来越",
+        "少",
+        "了。"
+       ],
+       "reading": "Yòng xiànjīn de rén yuè lái yuè shǎo le.",
+       "translation": {
+        "en": "Fewer and fewer people use cash."
+       }
+      },
+      {
+       "tiles": [
+        "我",
+        "出门",
+        "只",
+        "带",
+        "手机。"
+       ],
+       "reading": "Wǒ chūmén zhǐ dài shǒujī.",
+       "translation": {
+        "en": "When I go out I only take my phone."
+       }
+      },
+      {
+       "tiles": [
+        "北京",
+        "的",
+        "房价",
+        "越来越",
+        "高。"
+       ],
+       "reading": "Běijīng de fángjià yuè lái yuè gāo.",
+       "translation": {
+        "en": "Flat prices in Beijing keep rising."
+       }
+      },
+      {
+       "tiles": [
+        "快递",
+        "第二天",
+        "就",
+        "到",
+        "了。"
+       ],
+       "reading": "Kuàidì dì-èr tiān jiù dào le.",
+       "translation": {
+        "en": "The parcel arrived the next day."
+       }
+      },
+      {
+       "tiles": [
+        "很多",
+        "年轻人",
+        "在",
+        "大城市",
+        "租房。"
+       ],
+       "reading": "Hěn duō niánqīngrén zài dà chéngshì zūfáng.",
+       "translation": {
+        "en": "Many young people rent in big cities."
+       }
+      },
+      {
+       "tiles": [
+        "越来越",
+        "多",
+        "的",
+        "人",
+        "回",
+        "老家",
+        "工作。"
+       ],
+       "reading": "Yuè lái yuè duō de rén huí lǎojiā gōngzuò.",
+       "translation": {
+        "en": "More and more people go back to their home towns to work."
+       }
+      }
+     ],
+     "words": [
+      "现金",
+      "微信",
+      "支付宝",
+      "二维码",
+      "智能手机",
+      "网购",
+      "快递",
+      "电动车",
+      "高铁",
+      "小区",
+      "房价",
+      "租房",
+      "买房",
+      "垃圾分类",
+      "打工",
+      "养老",
+      "扫码"
+     ]
+    }
+   ]
+  }
+ ]
+}
