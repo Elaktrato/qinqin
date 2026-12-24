@@ -1,6 +1,7 @@
 // What an entry card in the lookup popup shows, derived from one lookup
 // result. Pure, so the display rules are tested without rendering.
 import { t } from '#lib/i18n/index.ts';
+import { shortScheme } from '#lib/entry/badgeText.ts';
 import { parseSenseRich, richGlossesFor, type RichInfo, type RichNode } from '#lib/entry/richGloss.ts';
 import { formatNumber } from '#lib/i18n/format.ts';
 import type { LookupResult } from '#lib/api/types.ts';
@@ -263,9 +264,8 @@ export function moreLabel(hidden: number, kind: 'sense' | 'entry'): string {
  */
 export function levelChips(r: LookupResult): string[] {
 	return (r.levels ?? []).map((l) => {
-		const word = l.scheme.trim().split(/\s+/)[0] ?? '';
-		return word && l.level.startsWith(word)
-			? l.level
-			: t('reader.entry.level', { scheme: l.scheme, level: l.level });
+		const scheme = shortScheme(l.scheme);
+		const word = scheme.trim().split(/\s+/)[0] ?? '';
+		return word && l.level.startsWith(word) ? l.level : t('reader.entry.level', { scheme, level: l.level });
 	});
 }
