@@ -3218,6 +3218,856 @@
       "ご苦労様",
       "了解"
      ]
+    },
+    {
+     "id": "kg-internal",
+     "title": {
+      "en": "Internal email and chat (社内メール)"
+     },
+     "grammar": [
+      "ja-grammar:n4-te-oku"
+     ],
+     "text": {
+      "title": "チャットで",
+      "body": "課長：お疲れ様です。明日の打ち合わせの件ですが、資料はできていますか。\n鈴木：お疲れ様です。はい、先ほど共有しました。ご確認お願いします。\n課長：ありがとうございます。3ページ目の数字が古いようなので、至急修正してください。\n鈴木：承知しました。30分ほどで修正します。\n中村：鈴木さん、グラフの修正、手伝いましょうか。\n鈴木：中村さん、助かります！では、グラフをお願いできますか。\n中村：了解です。\n鈴木：課長、修正しました。念のため、メールでもお送りしておきます。\n鈴木：中村さん、ありがとうございました。助かりました。\n課長：確認しました。問題ありません。お疲れ様でした。",
+      "translation": {
+       "en": "Section manager: Hello. About tomorrow's meeting: are the documents ready?\nSuzuki: Hello. Yes, I shared them a moment ago. Please have a look.\nSection manager: Thank you. The figures on page 3 look out of date, so please correct them urgently.\nSuzuki: Understood. I'll correct them in about 30 minutes.\nNakamura: Suzuki, shall I help with the chart?\nSuzuki: Nakamura, that would really help! Could you do the chart, then?\nNakamura: Got it.\nSuzuki: Manager, I've made the corrections. Just to be safe, I'll send them by email too.\nSuzuki: Thank you, Nakamura. That was a big help.\nSection manager: I've checked them. No problems. Thank you for your work."
+      }
+     },
+     "notes": [
+      {
+       "id": "inside",
+       "title": {
+        "en": "Writing to your own company"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A mail or chat message to people in your own company opens with お疲れ様です and your name, as you met in Unit 13 (Business email): お疲れ様です。営業部の鈴木です。 In chat, many teams write it only in the first message, not in every reply in a thread; follow your team. いつもお世話になっております is for people outside the company; to your own colleagues it usually sounds stiff, as if you were writing to an outsider.\n\nA mail starts with the recipient: 田中部長, 鈴木さん. To a group, write 各位 (kakui, everyone) after it: 営業部各位. 各位 already honours them, so never 各位様.\n\nThe subject line, or the first line of a chat message, says what it is about with 〜の件 (the matter of …; you met it in Unit 13's subject lines): 明日の会議の件. Mark a real hurry with 【至急】 (urgent), and only then."
+         },
+         "examples": [
+          {
+           "text": "お疲れ様です。営業部の鈴木です。",
+           "reading": "otsukaresama desu. eigyōbu no suzuki desu.",
+           "translation": {
+            "en": "Hello, this is Suzuki from Sales."
+           }
+          },
+          {
+           "text": "営業部各位",
+           "reading": "eigyōbu kakui",
+           "translation": {
+            "en": "To all members of the Sales Department"
+           }
+          },
+          {
+           "text": "明日の会議の件でご連絡します。",
+           "reading": "ashita no kaigi no ken de gorenraku shimasu.",
+           "translation": {
+            "en": "I'm writing about tomorrow's meeting."
+           }
+          },
+          {
+           "text": "【至急】見積書の修正の件",
+           "reading": "shikyū mitsumorisho no shūsei no ken",
+           "translation": {
+            "en": "[Urgent] Correction to the quotation"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Internal mail (社内メール) is shorter and plainer than mail to a client. いつもお世話になっております, ご査収 and 何卒 stay outside. Between colleagues, ご確認お願いします and よろしくお願いします are common; to a superior, many still write ご確認をお願いいたします and よろしくお願いいたします. In many companies colleagues are 〇〇さん in mail and chat, and your boss is 〇〇部長 or 〇〇課長 (never 部長様: the title is already polite); some companies call everyone さん, bosses included, so follow what your company does. 様 is for people outside.\n\nPlainer does not mean casual: you still write です and ます, and you still raise your boss (部長がおっしゃったとおり). Put the people who must act or answer in 宛先 (To), and those who only need to know in CC; a boss in CC is kept informed and is not expected to reply. Use BCC only when the recipients must not see each other's addresses. 〜ておく (doing something in advance, or just in case) you have seen before (Grammar: ておく)."
+         },
+         "examples": [
+          {
+           "text": "社内メールは、社外へのメールより短く書きます。",
+           "reading": "shanai mēru wa, shagai e no mēru yori mijikaku kakimasu.",
+           "translation": {
+            "en": "Internal mail is shorter than mail to people outside the company."
+           }
+          },
+          {
+           "text": "添付しましたので、ご確認お願いします。",
+           "reading": "tenpu shimashita no de, gokakunin onegai shimasu.",
+           "translation": {
+            "en": "I've attached it; please have a look (to a colleague)."
+           }
+          },
+          {
+           "text": "ご査収のほど、よろしくお願いいたします。",
+           "reading": "gosashū no hodo, yoroshiku onegai itashimasu.",
+           "translation": {
+            "en": "Please find it attached (to a client)."
+           }
+          },
+          {
+           "text": "宛先には、対応してほしい人を入れます。",
+           "reading": "atesaki ni wa, taiō shite hoshii hito o iremasu.",
+           "translation": {
+            "en": "In the To field you put the people who should act on it."
+           }
+          },
+          {
+           "text": "念のため、CCに課長も入れておきます。",
+           "reading": "nen no tame, shī shī ni kachō mo irete okimasu.",
+           "translation": {
+            "en": "Just in case, I'll put the section manager in CC too."
+           }
+          },
+          {
+           "text": "念のため、メールでも送っておきます。",
+           "reading": "nen no tame, mēru de mo okutte okimasu.",
+           "translation": {
+            "en": "Just to be safe, I'll send it by email too."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How does a message to a colleague in your company open?"
+         },
+         "answer": {
+          "en": "お疲れ様です。鈴木です。"
+         },
+         "wrong": [
+          {
+           "en": "いつもお世話になっております。鈴木です。"
+          },
+          {
+           "en": "ご苦労様です。鈴木です。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 〜の件 in a subject line say?"
+         },
+         "answer": {
+          "en": "What the message is about"
+         },
+         "wrong": [
+          {
+           "en": "Who the message is for"
+          },
+          {
+           "en": "That the message is urgent"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which line belongs in mail to a client, not to a colleague?"
+         },
+         "answer": {
+          "en": "ご査収のほど、よろしくお願いいたします。"
+         },
+         "wrong": [
+          {
+           "en": "ご確認お願いします。"
+          },
+          {
+           "en": "お疲れ様です。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Your section manager only needs to know about a mail. Where do you put them?"
+         },
+         "answer": {
+          "en": "In CC"
+         },
+         "wrong": [
+          {
+           "en": "In 宛先 (To)"
+          },
+          {
+           "en": "Nowhere: never copy a boss"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you address a mail to the whole Sales Department?"
+         },
+         "answer": {
+          "en": "営業部各位"
+         },
+         "wrong": [
+          {
+           "en": "営業部各位様"
+          },
+          {
+           "en": "営業部様各位"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "chat",
+       "title": {
+        "en": "Chat replies and reactions"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "承知しました or 了解です? You met 了解 in Unit 16 (Common mistakes). In chat it matters most, because you answer many times a day. Between colleagues, 了解です and 了解しました are everyday and fine. Many people find them too casual toward a superior, so to your boss 承知しました is the default in chat, and 承知いたしました or かしこまりました the more formal choice. Never a bare 了解 to a boss.\n\n助かります (that helps me a lot) is a warm, polite thank-you when someone does something for you. To a superior, thank first and add 大変: ありがとうございます。大変助かりました。"
+         },
+         "examples": [
+          {
+           "text": "承知しました。明日までに対応します。",
+           "reading": "shōchi shimashita. ashita made ni taiō shimasu.",
+           "translation": {
+            "en": "Understood. I'll take care of it by tomorrow."
+           }
+          },
+          {
+           "text": "了解です。ありがとうございます。",
+           "reading": "ryōkai desu. arigatō gozaimasu.",
+           "translation": {
+            "en": "Got it, thanks (to a colleague)."
+           }
+          },
+          {
+           "text": "助かります。ありがとうございます。",
+           "reading": "tasukarimasu. arigatō gozaimasu.",
+           "translation": {
+            "en": "That really helps, thank you (to a colleague)."
+           }
+          },
+          {
+           "text": "ありがとうございます。大変助かりました。",
+           "reading": "arigatō gozaimasu. taihen tasukarimashita.",
+           "translation": {
+            "en": "Thank you. That was a great help (to a superior)."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A chat is short, but it is still work. Write what you need (用件) in one or two lines, in です and ます: 確認しました, 少々お待ちください. If you answer late, say so first. In writing, a reply is 返信 (Unit 13); 返事 is the everyday word. A question that needs a date names it: 締め切りは金曜日でよろしいでしょうか."
+         },
+         "examples": [
+          {
+           "text": "チャットでは用件を短く書きます。",
+           "reading": "chatto de wa yōken o mijikaku kakimasu.",
+           "translation": {
+            "en": "In chat you keep what you need to say short."
+           }
+          },
+          {
+           "text": "返信が遅くなり、申し訳ありません。",
+           "reading": "henshin ga osoku nari, mōshiwake arimasen.",
+           "translation": {
+            "en": "Sorry for the late reply."
+           }
+          },
+          {
+           "text": "締め切りは金曜日でよろしいでしょうか。",
+           "reading": "shimekiri wa kin'yōbi de yoroshii deshō ka.",
+           "translation": {
+            "en": "Is Friday all right for the deadline?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Many teams answer a simple message with a reaction (リアクション): an emoji (絵文字) or a sticker (スタンプ; you press one, スタンプを押す), to show it has been seen. In apps that show it, 既読 (read; 既読がつく) only says the message was opened; it is not an answer. A request from a superior gets a reply in words. Whether emoji and stickers are fine with your boss depends on the team: when unsure, write."
+         },
+         "examples": [
+          {
+           "text": "上司からの依頼には、スタンプだけでなく言葉で返事をします。",
+           "reading": "jōshi kara no irai ni wa, sutanpu dake de naku kotoba de henji o shimasu.",
+           "translation": {
+            "en": "You answer a request from your boss in words, not only with a sticker."
+           }
+          },
+          {
+           "text": "同僚の連絡には、絵文字のリアクションで十分なこともあります。",
+           "reading": "dōryō no renraku ni wa, emoji no riakushon de jūbun na koto mo arimasu.",
+           "translation": {
+            "en": "For a colleague's notice, an emoji reaction is sometimes enough."
+           }
+          },
+          {
+           "text": "既読はついていますが、まだ返事がありません。",
+           "reading": "kidoku wa tsuite imasu ga, mada henji ga arimasen.",
+           "translation": {
+            "en": "It shows as read, but there's no reply yet."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Your boss asks in chat for a correction by Friday. What do you reply?"
+         },
+         "answer": {
+          "en": "承知しました。金曜日までに修正します。"
+         },
+         "wrong": [
+          {
+           "en": "了解です。金曜日までに修正します。"
+          },
+          {
+           "en": "わかった。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 既読 show in a chat?"
+         },
+         "answer": {
+          "en": "That the message has been opened"
+         },
+         "wrong": [
+          {
+           "en": "That the message has been answered"
+          },
+          {
+           "en": "That the message was deleted"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 助かります say to a colleague who helps?"
+         },
+         "answer": {
+          "en": "That helps me a lot, thank you"
+         },
+         "wrong": [
+          {
+           "en": "Please help me"
+          },
+          {
+           "en": "I am safe now"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "お疲れ様です。",
+        "営業部の",
+        "鈴木です。"
+       ],
+       "reading": "otsukaresama desu. eigyōbu no suzuki desu.",
+       "translation": {
+        "en": "Hello, this is Suzuki from Sales."
+       }
+      },
+      {
+       "tiles": [
+        "添付しましたので、",
+        "ご確認",
+        "お願いします。"
+       ],
+       "reading": "tenpu shimashita no de, gokakunin onegai shimasu.",
+       "translation": {
+        "en": "I've attached it; please have a look."
+       }
+      },
+      {
+       "tiles": [
+        "承知しました。",
+        "金曜日までに",
+        "修正します。"
+       ],
+       "reading": "shōchi shimashita. kin'yōbi made ni shūsei shimasu.",
+       "translation": {
+        "en": "Understood. I'll correct it by Friday."
+       }
+      },
+      {
+       "tiles": [
+        "返信が",
+        "遅くなり、",
+        "申し訳",
+        "ありません。"
+       ],
+       "reading": "henshin ga osoku nari, mōshiwake arimasen.",
+       "translation": {
+        "en": "Sorry for the late reply."
+       }
+      },
+      {
+       "tiles": [
+        "念のため、",
+        "CCに",
+        "課長も",
+        "入れておきます。"
+       ],
+       "reading": "nen no tame, shī shī ni kachō mo irete okimasu.",
+       "translation": {
+        "en": "Just in case, I'll put the section manager in CC too."
+       }
+      }
+     ],
+     "words": [
+      "社内メール",
+      "チャット",
+      {
+       "word": "件",
+       "key": "j:1255940"
+      },
+      {
+       "word": "宛先",
+       "meaning": {
+        "en": "addressee; the To field (of a mail)"
+       }
+      },
+      "各位",
+      "同僚",
+      {
+       "word": "共有",
+       "meaning": {
+        "en": "sharing (files, information)"
+       }
+      },
+      "至急",
+      "修正",
+      "念のため",
+      "締め切り",
+      "返事",
+      "用件",
+      "既読",
+      {
+       "word": "スタンプ",
+       "key": "j:1070030",
+       "meaning": {
+        "en": "sticker (in chat)"
+       }
+      },
+      "絵文字",
+      "リアクション",
+      {
+       "word": "助かる",
+       "meaning": {
+        "en": "to be a help"
+       }
+      }
+     ]
+    },
+    {
+     "id": "kg-horenso",
+     "title": {
+      "en": "報連相 and seating (上座・下座)"
+     },
+     "grammar": [
+      "ja-grammar:n3-you-ni-iu"
+     ],
+     "text": {
+      "title": "報告と席次",
+      "body": "入社して三か月、毎日報連相を大切にしています。先週、お客様への納品が二日遅れることがわかりました。すぐに課長に「ご報告したいことがあるのですが」と声をかけて、結論から説明しました。課長は「早く報告してくれてよかった」とおっしゃって、一緒にお客様の会社に伺うことになりました。\n会議室では、担当の方が「どうぞ奥のお席へ」と上座を勧めてくださいました。課長は一度遠慮しましたが、もう一度勧められて奥に座り、私はその隣に座りました。帰りのタクシーでは、課長に運転席の後ろに座っていただき、私は道を説明するために助手席に座りました。報連相も席次も、仕事の一部だと思いました。",
+      "translation": {
+       "en": "I joined the company three months ago, and every day I take 報連相 seriously. Last week I found out that a delivery to a customer would be two days late. I went to the section manager at once, said \"There's something I'd like to report,\" and explained, conclusion first. The manager said, \"I'm glad you told me early,\" and we arranged to visit the customer's company together.\nIn the meeting room, the person in charge offered us the seats of honour: \"Please take the seats at the back.\" The manager declined once, but when they offered again sat at the back, and I sat beside them. In the taxi home, I asked the manager to sit behind the driver, and I sat in the front passenger seat to tell the driver the way. I felt that 報連相 and seating order are both part of the job."
+      }
+     },
+     "notes": [
+      {
+       "id": "horenso",
+       "title": {
+        "en": "報連相: report, inform, consult"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "報連相 (hōrensō, which sounds like ほうれん草, spinach) is one of the first things new employees hear. 報告 is reporting to your boss on work you were given: how far along it is and how it ended. 連絡 is passing facts on to everyone concerned: a delay, a change of plan. 相談 is asking before you decide, when you are unsure.\n\nStart by asking for a moment: ご報告したいことがあるのですが, ご相談があるのですが, 今、お時間よろしいでしょうか."
+         },
+         "examples": [
+          {
+           "text": "部長、ご報告したいことがあるのですが。",
+           "reading": "buchō, gohōkoku shitai koto ga aru no desu ga.",
+           "translation": {
+            "en": "Manager, there's something I'd like to report."
+           }
+          },
+          {
+           "text": "課長、ご相談があるのですが、今、お時間よろしいでしょうか。",
+           "reading": "kachō, gosōdan ga aru no desu ga, ima, ojikan yoroshii deshō ka.",
+           "translation": {
+            "en": "Section manager, I'd like your advice on something. Do you have a moment now?"
+           }
+          },
+          {
+           "text": "報連相は、多くの会社の新人研修で習います。",
+           "reading": "hōrensō wa, ōku no kaisha no shinjin kenshū de naraimasu.",
+           "translation": {
+            "en": "Many companies teach 報連相 in new-employee training."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Give the conclusion (結論) first, then the reasons, and keep facts apart from your opinion. Bad news goes early (悪い報告ほど早く, the worse the news, the sooner): a problem you report today is smaller than one your boss finds tomorrow. Report to the person who gave you the work, report progress (進捗) on long work before you are asked, and report when it is finished, not only when there is a problem.\n\nWhen an instruction (指示) is unclear, ask. When a decision (判断) is beyond your role, consult instead of deciding alone. To pass on what someone told you to do, use 〜ように言われました (Grammar: ように言う)."
+         },
+         "examples": [
+          {
+           "text": "結論から申し上げますと、今月中の納品は難しいです。",
+           "reading": "ketsuron kara mōshiagemasu to, kongetsuchū no nōhin wa muzukashii desu.",
+           "translation": {
+            "en": "To give you the conclusion first: delivery within this month will be difficult."
+           }
+          },
+          {
+           "text": "進捗をご報告します。現在、半分ほど終わっています。",
+           "reading": "shinchoku o gohōkoku shimasu. genzai, hanbun hodo owatte imasu.",
+           "translation": {
+            "en": "Here is a progress report: about half is done so far."
+           }
+          },
+          {
+           "text": "自分では判断できないので、ご相談させてください。",
+           "reading": "jibun de wa handan dekinai no de, gosōdan sasete kudasai.",
+           "translation": {
+            "en": "I can't decide this myself, so please let me ask your advice."
+           }
+          },
+          {
+           "text": "ご指示のとおり進めます。",
+           "reading": "goshiji no tōri susumemasu.",
+           "translation": {
+            "en": "I'll go ahead as you instructed."
+           }
+          },
+          {
+           "text": "部長に、金曜日までに報告するように言われました。",
+           "reading": "buchō ni, kin'yōbi made ni hōkoku suru yō ni iwaremashita.",
+           "translation": {
+            "en": "The manager told me to report by Friday."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does the 相 of 報連相 stand for?"
+         },
+         "answer": {
+          "en": "相談: asking advice before you decide"
+         },
+         "wrong": [
+          {
+           "en": "相手: the other person"
+          },
+          {
+           "en": "相当: being suitable"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "When you report to your boss, what comes first?"
+         },
+         "answer": {
+          "en": "The conclusion"
+         },
+         "wrong": [
+          {
+           "en": "The whole background"
+          },
+          {
+           "en": "Your own opinion"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You will miss a deadline. When do you tell your boss?"
+         },
+         "answer": {
+          "en": "As soon as you know"
+         },
+         "wrong": [
+          {
+           "en": "On the day of the deadline"
+          },
+          {
+           "en": "Only if your boss asks"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "seats",
+       "title": {
+        "en": "上座 and 下座: who sits where"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Rooms have an order of seats (席次). The seat of honour, 上座 (kamiza; also read jōza), is usually the one farthest from the door, at the back (奥); in a reception room, the long sofa is for guests. The 下座 (shimoza; also read geza), nearest the entrance, is for the host side's most junior person, who can go out for tea or papers. Guests and senior people get the 上座 side. When you visit a client and no one shows you a seat, take one near the door, or stand, and wait; move to the back when they offer it.\n\nAt a dinner the same idea holds. In a Japanese-style room, the seat in front of the alcove (床の間, tokonoma) is the 上座. At a restaurant, the seat farthest from the entrance, often the bench against the wall, is for the guest or the most senior person (a seat with a fine view is sometimes offered instead); the junior sits nearest the door, to order and call the staff."
+         },
+         "examples": [
+          {
+           "text": "上座は入り口から一番遠い席です。",
+           "reading": "kamiza wa iriguchi kara ichiban tōi seki desu.",
+           "translation": {
+            "en": "The seat of honour is the one farthest from the entrance."
+           }
+          },
+          {
+           "text": "入り口に一番近い席が下座です。",
+           "reading": "iriguchi ni ichiban chikai seki ga shimoza desu.",
+           "translation": {
+            "en": "The seat nearest the entrance is the lowest seat."
+           }
+          },
+          {
+           "text": "会議の前に席次を確認します。",
+           "reading": "kaigi no mae ni sekiji o kakunin shimasu.",
+           "translation": {
+            "en": "Before the meeting, you check the seating order."
+           }
+          },
+          {
+           "text": "和室では、床の間の前が上座です。",
+           "reading": "washitsu de wa, tokonoma no mae ga kamiza desu.",
+           "translation": {
+            "en": "In a Japanese-style room, the seat in front of the alcove is the seat of honour."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "In a taxi, the usual order is: behind the driver (運転席の後ろ) first, then behind the passenger seat, then the middle of the back seat (後部座席). The front passenger seat (助手席) is the 下座: the junior sits there, tells the driver the way and handles the payment. With only two of you, the junior often sits in the back, behind the passenger seat; some still take the 助手席 to give directions and pay. If your boss prefers a seat (the left rear, by the automatic door, is easier to get out of), follow your boss.\n\nWhen your boss or a client drives their own car, the 助手席 is often the 上座: you sit beside them and keep them company."
+         },
+         "examples": [
+          {
+           "text": "運転席の後ろが上座です。",
+           "reading": "untenseki no ushiro ga kamiza desu.",
+           "translation": {
+            "en": "The seat behind the driver is the seat of honour."
+           }
+          },
+          {
+           "text": "タクシーでは、わたくしが助手席に座ります。",
+           "reading": "takushī de wa, watakushi ga joshuseki ni suwarimasu.",
+           "translation": {
+            "en": "In the taxi, I'll sit in the front passenger seat."
+           }
+          },
+          {
+           "text": "後部座席の真ん中は三番目の席です。",
+           "reading": "kōbu zaseki no mannaka wa sanbanme no seki desu.",
+           "translation": {
+            "en": "The middle of the back seat is the third seat."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "In a lift (エレベーター), the junior stands in front of the buttons (操作盤) and holds the door. If the lift is empty, the junior gets in first (お先に失礼します) to hold it open; if people are already inside, the others get in first and the junior follows. Getting out, the others go first. The back of the lift, often the left as you enter, is the 上座.\n\nOffer the seat in words: こちらへどうぞ, 奥のお席へどうぞ. A guest may politely hold back (遠慮する) once; offer again. These are guides, not laws: the other person's comfort comes first."
+         },
+         "examples": [
+          {
+           "text": "エレベーターでは、新人が操作盤の前に立ちます。",
+           "reading": "erebētā de wa, shinjin ga sōsaban no mae ni tachimasu.",
+           "translation": {
+            "en": "In a lift, the newest employee stands in front of the buttons."
+           }
+          },
+          {
+           "text": "どうぞご遠慮なさらず、奥のお席へお掛けください。",
+           "reading": "dōzo goenryo nasarazu, oku no oseki e okake kudasai.",
+           "translation": {
+            "en": "Please don't hold back: do take the seat at the back."
+           }
+          },
+          {
+           "text": "課長がお客様に上座を勧めました。",
+           "reading": "kachō ga okyakusama ni kamiza o susumemashita.",
+           "translation": {
+            "en": "The section manager offered the customer the seat of honour."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "In a meeting room, which seat is the 上座?"
+         },
+         "answer": {
+          "en": "The one farthest from the door"
+         },
+         "wrong": [
+          {
+           "en": "The one nearest the door"
+          },
+          {
+           "en": "The one by the window, always"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You take a taxi with your boss and two clients. Where do you sit?"
+         },
+         "answer": {
+          "en": "助手席"
+         },
+         "wrong": [
+          {
+           "en": "運転席の後ろ"
+          },
+          {
+           "en": "後部座席の真ん中"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where does the junior stand in a lift?"
+         },
+         "answer": {
+          "en": "In front of the buttons"
+         },
+         "wrong": [
+          {
+           "en": "At the back, on the left"
+          },
+          {
+           "en": "In the middle"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "At a dinner in a 和室, which seat is the 上座?"
+         },
+         "answer": {
+          "en": "The seat in front of the 床の間"
+         },
+         "wrong": [
+          {
+           "en": "The seat nearest the sliding door"
+          },
+          {
+           "en": "The seat in the middle of the table"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "部長、",
+        "ご報告したいことが",
+        "あるのですが。"
+       ],
+       "reading": "buchō, gohōkoku shitai koto ga aru no desu ga.",
+       "translation": {
+        "en": "Manager, there's something I'd like to report."
+       }
+      },
+      {
+       "tiles": [
+        "今、",
+        "お時間",
+        "よろしいでしょうか。"
+       ],
+       "reading": "ima, ojikan yoroshii deshō ka.",
+       "translation": {
+        "en": "Do you have a moment now?"
+       }
+      },
+      {
+       "tiles": [
+        "結論から",
+        "申し上げますと、",
+        "今月中の納品は",
+        "難しいです。"
+       ],
+       "reading": "ketsuron kara mōshiagemasu to, kongetsuchū no nōhin wa muzukashii desu.",
+       "translation": {
+        "en": "To give you the conclusion first: delivery within this month will be difficult."
+       }
+      },
+      {
+       "tiles": [
+        "上座は",
+        "入り口から",
+        "一番遠い",
+        "席です。"
+       ],
+       "reading": "kamiza wa iriguchi kara ichiban tōi seki desu.",
+       "translation": {
+        "en": "The seat of honour is the one farthest from the entrance."
+       }
+      },
+      {
+       "tiles": [
+        "タクシーでは、",
+        "わたくしが",
+        "助手席に",
+        "座ります。"
+       ],
+       "reading": "takushī de wa, watakushi ga joshuseki ni suwarimasu.",
+       "translation": {
+        "en": "In the taxi, I'll sit in the front passenger seat."
+       }
+      }
+     ],
+     "words": [
+      "報連相",
+      "報告",
+      "相談",
+      "進捗",
+      "結論",
+      {
+       "word": "指示",
+       "meaning": {
+        "en": "instructions"
+       }
+      },
+      "判断",
+      "上座",
+      {
+       "word": "下座",
+       "key": "j:1184990"
+      },
+      "席次",
+      "床の間",
+      "和室",
+      "研修",
+      "奥",
+      "運転席",
+      "助手席",
+      "後部座席",
+      "納品",
+      "遠慮",
+      {
+       "word": "勧める",
+       "meaning": {
+        "en": "to offer (a seat); to recommend"
+       }
+      }
+     ]
     }
    ]
   }
