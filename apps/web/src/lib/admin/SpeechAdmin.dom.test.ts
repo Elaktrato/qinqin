@@ -53,7 +53,9 @@ describe('SpeechAdmin', () => {
 	it('shows the switch, the engine, each language in words, the notes and the cache', async () => {
 		render(SpeechAdmin);
 		expect((await offer()).getAttribute('aria-checked')).toBe('true');
-		expect(screen.getByText('Speech engine: protocol 2 · ONNX Runtime 1.30.0 · jpreprocess 0.17.0 · espeak-ng 1.52.0')).toBeTruthy();
+		expect(
+			screen.getByText('Speech engine: protocol 2 · ONNX Runtime 1.30.0 · jpreprocess 0.17.0 · espeak-ng 1.52.0')
+		).toBeTruthy();
 		const list = screen.getByRole('list', { name: 'Languages and their voices' });
 		const rows = within(list)
 			.getAllByRole('listitem')

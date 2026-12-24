@@ -56,9 +56,18 @@ func TestPiperPhonemizeAndSynth(t *testing.T) {
 	for name, call := range map[string]func() error{
 		"a voice with a path": func() error { _, err := m.Phonemize(ctx, "de", pk, "../de", "x"); return err },
 		"empty text":          func() error { _, err := m.Phonemize(ctx, "de", pk, "de", ""); return err },
-		"too many ids":        func() error { _, err := m.SynthVITS(ctx, "de", pk, make([]int, MaxVITSIDs+1), [3]float64{0.5, 1, 0.3}); return err },
-		"an id above 255":     func() error { _, err := m.SynthVITS(ctx, "de", pk, []int{1, 300, 2}, [3]float64{0.5, 1, 0.3}); return err },
-		"a length scale of 9": func() error { _, err := m.SynthVITS(ctx, "de", pk, []int{1, 0, 2}, [3]float64{0.5, 9, 0.3}); return err },
+		"too many ids": func() error {
+			_, err := m.SynthVITS(ctx, "de", pk, make([]int, MaxVITSIDs+1), [3]float64{0.5, 1, 0.3})
+			return err
+		},
+		"an id above 255": func() error {
+			_, err := m.SynthVITS(ctx, "de", pk, []int{1, 300, 2}, [3]float64{0.5, 1, 0.3})
+			return err
+		},
+		"a length scale of 9": func() error {
+			_, err := m.SynthVITS(ctx, "de", pk, []int{1, 0, 2}, [3]float64{0.5, 9, 0.3})
+			return err
+		},
 	} {
 		if err := call(); !errors.Is(err, ErrBadRequest) {
 			t.Errorf("%s: %v", name, err)

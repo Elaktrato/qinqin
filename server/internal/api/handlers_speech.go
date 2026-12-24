@@ -21,7 +21,6 @@ const maxNaturalVoiceBody = 4 << 10
 // with the extension); only the key it captures ever names a file.
 var speechClipFile = regexp.MustCompile(`^([0-9a-f]{64})\.wav$`)
 
-
 // initSpeech builds the speech service once the options are applied: the
 // engine of WithSpeechEngine (*engine.Manager is a speech.Engine too),
 // QINQIN_SECRET's sealer, and the clip cache of WithSpeechCache, so Server

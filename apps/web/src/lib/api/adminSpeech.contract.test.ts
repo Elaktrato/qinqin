@@ -36,7 +36,14 @@ const PACK = {
 	filesMissing: true,
 	state: true
 } as const;
-const ENGINE = { available: true, reason: true, protocol: true, ortVersion: true, jpreprocess: true, espeak: true } as const;
+const ENGINE = {
+	available: true,
+	reason: true,
+	protocol: true,
+	ortVersion: true,
+	jpreprocess: true,
+	espeak: true
+} as const;
 const LANGUAGE = { lang: true, installed: true, engine: true, process: true } as const;
 
 afterEach(() => vi.unstubAllGlobals());
