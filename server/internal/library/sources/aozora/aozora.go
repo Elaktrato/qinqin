@@ -16,7 +16,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"sync"
 	"time"
 	"unicode"
 	"unicode/utf8"
@@ -73,13 +72,6 @@ type catalog struct {
 	byKey map[string]*work // id without leading zeros
 }
 
-// flight is one in-progress catalog download shared by all waiters.
-type flight struct {
-	done chan struct{}
-	cat  *catalog
-	err  error
-}
-
 type adapter struct {
 	c            *sources.HTTPClient
 	catalogURL   string
@@ -87,12 +79,7 @@ type adapter struct {
 	allowHTTP    bool  // production fetches over https only
 	maxBody      int64 // cap for one card or text zip
 
-	mu        sync.Mutex
-	cat       *catalog
-	expires   time.Time
-	flight    *flight
-	failErr   error     // negative cache of the last failed load
-	failUntil time.Time // until when failErr is returned without retrying
+	catalogs sources.Catalog[*catalog]
 }
 
 // New returns the Aozora Bunko source. It fetches over https only, from
@@ -113,6 +100,8 @@ func newAdapter(c *sources.HTTPClient, catalogURL string, hosts map[string]bool,
 		}
 		return nil
 	})
+	a.catalogs.Now, a.catalogs.Load = a.c.Now, a.download
+	a.catalogs.TTL, a.catalogs.NegativeTTL, a.catalogs.LoadTimeout = catalogTTL, negativeTTL, loadTimeout
 	return a
 }
 
@@ -262,61 +251,11 @@ func parseCatalog(zipData []byte, usable func(*work) bool) (*catalog, error) {
 	return cat, nil
 }
 
-// catalog returns the parsed catalog. Downloads are single-flight and
-// run detached from any one caller's context; waiters give up when their
-// own ctx ends. A failed load is remembered for negativeTTL, and while a
-// stale catalog exists it is served instead of the error.
+// catalog returns the parsed catalog, downloaded at most once per
+// catalogTTL (sources.Catalog: single-flight, negatively cached for
+// negativeTTL, a stale catalog served while a refresh fails).
 func (a *adapter) catalog(ctx context.Context) (*catalog, error) {
-	a.mu.Lock()
-	now := a.c.Now()
-	if a.cat != nil && now.Before(a.expires) {
-		cat := a.cat
-		a.mu.Unlock()
-		return cat, nil
-	}
-	if a.failErr != nil && now.Before(a.failUntil) {
-		cat, err := a.cat, a.failErr
-		a.mu.Unlock()
-		if cat != nil {
-			return cat, nil
-		}
-		return nil, err
-	}
-	f := a.flight
-	if f == nil {
-		f = &flight{done: make(chan struct{})}
-		a.flight = f
-		go a.load(f)
-	}
-	a.mu.Unlock()
-	select {
-	case <-f.done:
-		return f.cat, f.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
-}
-
-func (a *adapter) load(f *flight) {
-	ctx, cancel := context.WithTimeout(context.Background(), loadTimeout)
-	defer cancel()
-	cat, err := a.download(ctx)
-	a.mu.Lock()
-	defer a.mu.Unlock()
-	now := a.c.Now()
-	if err == nil {
-		a.cat, a.expires, a.failErr = cat, now.Add(catalogTTL), nil
-		f.cat = cat
-	} else {
-		a.failErr, a.failUntil = err, now.Add(negativeTTL)
-		if a.cat != nil { // keep serving the stale catalog
-			f.cat = a.cat
-		} else {
-			f.err = err
-		}
-	}
-	a.flight = nil
-	close(f.done)
+	return a.catalogs.Get(ctx)
 }
 
 func (a *adapter) download(ctx context.Context) (*catalog, error) {
