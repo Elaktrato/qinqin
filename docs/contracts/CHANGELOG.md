@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Conjugation in Korean (contract 292)
+
+- **`conjugation/tables.json` `korean`**: the conjugation drill applies to a Korean workspace. Its families
+  (`conjugation.families`) are `polite` (해요체) and `formal` (합니다체), on at the start, and `connective` (-고,
+  -아서/-어서), off; their slots (`present`, `past`; `and`, `so`) take turns as a table language's persons. The forms
+  are built by rule from a verb's class (the Korean drill data's list, else 하 for a word in -하다); a typed answer is
+  compared as jamo without spaces. Item keys `<entryId>:<family>` (`1234:formal`); the answers are `drill.conjugation`
+  events as before (`drills/drills.json` unchanged).
+
 ## Pinyin over every word on HSK 1 and 2 papers (contract 288)
 
 - **Exam packs** (`exam-packs/README.md`, Pinyin): a paper may set `pinyin` (hsk papers only); then every Han

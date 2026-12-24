@@ -44,7 +44,7 @@ describe('conjugation in Korean (docs/contracts/conjugation/tables.json korean)'
 				return;
 			}
 			const slots = Object.fromEntries(
-				Object.entries(w?.tenses ?? {}).map(([family, rows]) => [family, rows.map((r) => r.person)])
+				Object.entries(w?.tenses ?? {}).map(([family, rows]) => [family, (rows ?? []).map((r) => r.person)])
 			);
 			expect(slots).toEqual(c.expect);
 			expect(w?.language).toBe('ko');
