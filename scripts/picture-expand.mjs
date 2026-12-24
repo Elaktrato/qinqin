@@ -147,7 +147,7 @@ async function plan(o) {
 	let next = 1;
 	for (const f of o.lang ? batchFiles().filter((f) => f.split('/').pop().startsWith(`${o.lang}-expand-`)) : []) {
 		const b = readJson(f);
-		if (b.items.some((it) => !it.decision)) throw new Error(`${f}: answer and apply it first`);
+		if (b.items.some((it) => it.decision?.v !== 'pick' && it.decision?.v !== 'none')) throw new Error(`${f}: answer and apply it first`);
 		next = Math.max(next, b.batch + 1);
 		for (const it of b.items) offered.set(it.target, new Set(it.candidates.map((c) => c.key)));
 	}
@@ -293,6 +293,6 @@ else if (cmd === 'prompt' && rest.length === 2) printPrompt(resolve(rest[0]), re
 else if (cmd === 'answer' && rest.length === 3) recordAnswers(resolve(rest[0]), rest[1], resolve(rest[2]));
 else if (cmd === 'apply') apply();
 else {
-	console.error('usage: node scripts/picture-expand.mjs plan --db <qinqin.db> --cache <dir> [--skip <tsv>] | prompt <batch> <a|b|c> | answer <batch> <a|b|c> <answers.jsonl> | apply');
+	console.error('usage: node scripts/picture-expand.mjs plan --db <qinqin.db> --cache <dir> [--skip <tsv>] [--lang <code>] | prompt <batch> <a|b|c> | answer <batch> <a|b|c> <answers.jsonl> | apply');
 	process.exit(2);
 }

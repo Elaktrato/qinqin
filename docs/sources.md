@@ -738,7 +738,7 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   `50e210c`, CC BY-SA 4.0) and labelled as a whole word (no sense rows: a Russian word's senses come from its meaning
   pack, so a sense number would differ between an English and a German workspace). The agents read OpenRussian's English
   and German meanings (`openrussian-en`, `openrussian-de`); the batches keep only the words and the answers. Russian has
-  no picture mapping yet (`scripts/images/*/map.tsv` has no `ru` rows), so the words with a picture were found by
+  no picture mapping then (`scripts/images/*/map.tsv` had no `ru` rows), so the words with a picture were found by
   running the picture matcher (`scripts/picture-match.mjs`) on the levelled words with their English meanings and
   CLDR 49's Russian emoji names (`cldr-annotations-full/annotations/ru`, Unicode License v3, pinned in
   `scripts/images/pins.json`, read only for this and by `scripts/picture-expand.mjs`); the matched picture's OpenMoji group was shown to the agents as a
@@ -757,7 +757,7 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   `pt-levels` words that have an OpenMoji picture, 2,659 words, each keyed to the `pt-words` entry its form resolves to
   (`<headword>|<part of speech>`, `|<n>` for a numbered homograph; English Wiktionary via kaikki.org, CC BY-SA 4.0) and
   labelled as a whole word (no sense rows, no reading). The agents read the word and its part of speech only; the
-  batches keep only the words and the answers. Portuguese has no picture mapping, so the words with a picture were found
+  batches keep only the words and the answers. Portuguese had no picture mapping then, so the words with a picture were found
   as for Russian, from `enwiktionary-pt-en`'s English meanings and CLDR 49's emoji names of `pt` with those of `pt-PT`
   over them (autocarro, not ônibus; `cldr-annotations-full/annotations/pt` and `pt-PT`, Unicode License v3, pinned in
   `scripts/images/pins.json`, read only for this and by `scripts/picture-expand.mjs`); the picture's group is a hint and every word is teacher-reviewed.
@@ -3029,12 +3029,12 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   the annotations' names and keywords), the English glosses of the bundled dictionaries, OpenMoji's English annotations
   and tags, and Mulberry's English symbol names; it is distributed with the packs under CC BY-SA 4.0 and carries the
   Unicode notice. `scripts/build-picture-map.mjs` makes it (rules in `scripts/picture-match.mjs`, tested); `manual.tsv`
-  holds the hand-checked and reviewed rows (3,907 OpenMoji and 1,973 Mulberry, most from the review below). Only words an unambiguous match covers have a
+  holds the hand-checked and reviewed rows (3,907 OpenMoji and 1,973 Mulberry, most from the review below). Before the 2026-12-24 review below, only words an unambiguous match covers had a
   picture. The doubtful automatic rows of the Starter words, HSK 1-2 and ≈ N5-N4 (532) were reviewed by teacher
   agents (#274, `scripts/images/review/`, not yet by a person): 262 removed (`scripts/images/<pack>/removed.tsv`), 14
   changed to another OpenMoji picture (manual rows), 256 kept. For Chinese, Mulberry covers only words of the HSK 3.0 word list (a
   selection gate at build time; no list data is copied); for Japanese, only JMdict words with a priority marking.
-  **Russian** (#724) has only hand-made rows: the 150 Starter words, each mapped by its `ru-words` key
+  Before that review, **Russian** (#724) had only hand-made rows: the 150 Starter words, each mapped by its `ru-words` key
   (`ко́шка|noun`) in `manual.tsv` (88 OpenMoji, 62 Mulberry), every picture looked at and reviewed with the set by
   teacher agents; the matcher does not run for Russian (`ru-words` is a remote pack, not repository data). **European Portuguese**
   (#748) likewise: the 151 Starter words by their `pt-words` key (`gato|noun`), 100 OpenMoji and 51 Mulberry rows. **Malay** (#210) likewise: the 158 Starter words by their
@@ -3049,7 +3049,9 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   1-4, ≈ N5-N3, Korean Beginner and Intermediate, A1-B1 of the others) got candidates among all OpenMoji and Mulberry
   pictures by their CLDR names in the word's language and their English names (`scripts/picture-expand.mjs`, rules
   in `picture-expand-lib.mjs`; CLDR files pinned for every study language), and the teachers picked one or none for
-  each of 9,213 words: 4,758 got a picture, as whole-word `manual.tsv` rows (note `pictures review: ...`).
+  each of 9,213 words: 4,758 got a picture, as whole-word `manual.tsv` rows (note `pictures review: ...`). Taken out
+  of the batches after planning, so their item numbers have gaps: 537 Japanese kanji-character entries (the plan now
+  reads words only) and 8 German words of the German Starter set (#977, planned with `--skip` now).
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are
