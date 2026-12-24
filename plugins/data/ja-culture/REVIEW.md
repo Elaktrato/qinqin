@@ -53,13 +53,19 @@ and notice say so. The owner reviews and corrects it later, in use. Licence: CC 
   now says "(A friend gave me a cake.)" so もらいました is clearly wrong. ヒトカラ in katakana. 196 words, all found in
   JMdict.
 - **Word cards checked.** The real fill was run with `QINQIN_COURSE_GLOSSES=1` and all 196 gloss lines were read.
-  Every card shows the meaning the unit means. Two are loose but acceptable: 推し ("being a fan of", the unit means
-  "one's favourite") and 給食 ("provision of lunch", the unit means school lunch); no better entry exists, so both stay.
-- **Not applied, and why.** Nothing was rejected. 場所 was not added to the words (its card says "place").
+  Every card shows the meaning the unit means. Two were loose: 推し ("being a fan of", the unit means
+  "one's favourite") and 給食 ("provision of lunch", the unit means school lunch); since contract 295 both carry a
+  course meaning (below).
+- **Not applied, and why.** Nothing was rejected. 場所 was at first left off the words (its card says "place"); it
+  is listed since contract 295 (below).
 
-## Words to list once a course can name the exact dictionary entry
+## Word cards after contract 295
 
-None. No word had to stay off a list because of a wrong first gloss.
+A listed word can now carry the meaning its lesson shows. Put back: 場所 in cu-media, with the meaning "sumo
+tournament" (JMdict has one entry for 場所, whose third sense this is, so no `key`); the unit's note, example and build
+use it. Meanings given to words already listed: 推し "one's favourite (idol, character)" and 給食 "school lunch" (the
+two loose cards above, which no longer need accepting), and 賃貸 "renting; rented housing" (the card said "leasing
+(out)"). The real fill logs `[course] <meaning>` for all four; 197 listed, 197 placed.
 
 ## Left for the owner
 

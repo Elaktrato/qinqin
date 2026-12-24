@@ -77,19 +77,27 @@ reviews and corrects it later, in use. Licence: CC BY 4.0 (`LICENSE`).
   which is the technique Gutenberg used; the translations say "printing with movable type"). *ausgeben* shows "to
   spend", the base meaning; the note now says so beside *einen ausgeben*.
 - **Not applied, and why.** Nothing was rejected outright. Three suggestions were taken in another form because of the
-  dictionary: Pech and anstoßen were not listed, and Kaution and Pfand were not swapped in (see the next section).
+  dictionary: Pech and anstoßen were not listed, and Kaution and Pfand were not swapped in (all four are listed since contract 295, see below).
 
-## Words to list once a course can name the exact dictionary entry
+## Word cards after contract 295
 
-These words are taught in the notes but stay off the lists because their entry's first gloss is another meaning and
-German readings cannot pin an entry:
+A listed word can now carry the meaning its lesson shows (contract 295), so the six words the review had to keep off
+the lists are back, each with a meaning in English and Croatian (no dictionary key was needed: each spelling has one
+German entry, whose first sense was the wrong one):
 
-- *Pech* (cu-gestures): bad luck (first gloss "pitch").
-- *anstoßen* (cu-table): to clink glasses (first gloss "to push something").
-- *Kaution* (cu-today): a rent deposit (first gloss "bail").
-- *Pfand* (cu-today): a bottle deposit (first gloss "pawn").
-- *Nikolaus* (cu-year): St Nicholas and his day, 6 December (first gloss "a representation of St. Nicholas").
-- *Schloss* (cu-icons): a palace or castle such as Neuschwanstein (first gloss "lock, padlock").
+- *Pech* (cu-gestures): "bad luck" / "peh, nesreća" (in *So ein Pech!*).
+- *anstoßen* (cu-table): "to clink glasses" / "kucnuti se čašama" (in *Wenn man anstößt, …*).
+- *Kaution* and *Pfand* (cu-today): "rent deposit" / "polog (za stan)" and "bottle deposit" / "povratna naknada";
+  new examples *Die Kaution beträgt drei Kaltmieten.* and *Auf diese Flasche gibt es 25 Cent Pfand.* They replace
+  *Mülltonne* and *Altpapier*, which no German line of the unit used.
+- *Nikolaus* (cu-year): "St Nicholas (6 December)" / "sveti Nikola (6. prosinca)"; new example *Am 6. Dezember
+  kommt der Nikolaus.* It takes back its slot from *Feiertag*, which had been listed in its place (the word stays in
+  the build and the note).
+- *Schloss* (cu-icons): "palace, castle" / "dvorac" (in *Neuschwanstein ist das Schloss, das alle fotografieren.*).
+
+The words kept knowingly now show the meant meaning too: *siezen* "to say Sie to someone" / "persirati nekome",
+*Buchdruck* "printing (with movable type)" / "tiskarstvo", *ausgeben* "to spend; to buy (a round)" / "potrošiti;
+častiti (rundom)". 222 words; the real fill places all of them, and every gloss line was read again.
 
 ## Left for the owner
 

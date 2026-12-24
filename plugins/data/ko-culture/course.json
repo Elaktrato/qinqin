@@ -902,7 +902,14 @@
       "고맙다",
       "수고하다",
       "겸손하다",
-      "칭찬"
+      "칭찬",
+      {
+       "word": "실례하다",
+       "meaning": {
+        "en": "intrude (excuse me)",
+        "de": "stören (Entschuldigung)"
+       }
+      }
      ]
     },
     {
@@ -1311,7 +1318,21 @@
       "방문하다",
       "대접하다",
       "배웅하다",
-      "정"
+      "정",
+      {
+       "word": "휴지",
+       "meaning": {
+        "en": "toilet paper; tissue",
+        "de": "Toilettenpapier; Taschentuch"
+       }
+      },
+      {
+       "word": "화장지",
+       "meaning": {
+        "en": "toilet paper",
+        "de": "Toilettenpapier"
+       }
+      }
      ]
     },
     {
@@ -2348,6 +2369,14 @@
             "en": "These days work-life balance matters.",
             "de": "Heute ist die Work-Life-Balance wichtig."
            }
+          },
+          {
+           "text": "저는 회사원이에요.",
+           "reading": "",
+           "translation": {
+            "en": "I'm an office worker.",
+            "de": "Ich bin Büroangestellte(r)."
+           }
           }
          ]
         },
@@ -2535,7 +2564,13 @@
       "학기",
       "방학",
       "졸업",
-      "사교육",
+      {
+       "word": "학원",
+       "meaning": {
+        "en": "private academy, cram school",
+        "de": "private Nachhilfeschule"
+       }
+      },
       "입시",
       "수능",
       "수험생",
@@ -3338,7 +3373,13 @@
       "응원가",
       "야구장",
       "산책",
-      "영화관"
+      {
+       "word": "맛집",
+       "meaning": {
+        "en": "popular restaurant",
+        "de": "beliebtes Restaurant"
+       }
+      }
      ]
     }
    ]
@@ -3748,7 +3789,13 @@
       "삼일절",
       "어린이날",
       "어버이날",
-      "현충일",
+      {
+       "word": "명절",
+       "meaning": {
+        "en": "traditional holiday",
+        "de": "traditioneller Feiertag"
+       }
+      },
       "광복절",
       "추석",
       "귀성",
@@ -4127,7 +4174,14 @@
      ],
      "words": [
       "수도권",
-      "비수도권",
+      {
+       "word": "지방",
+       "key": "krdict:71323",
+       "meaning": {
+        "en": "the provinces",
+        "de": "die Provinz"
+       }
+      },
       "도시",
       "시골",
       "고향",
@@ -4144,7 +4198,14 @@
       "경상도",
       "전라도",
       "사투리",
-      "서울말"
+      "서울말",
+      {
+       "word": "표준어",
+       "meaning": {
+        "en": "standard language",
+        "de": "Standardsprache"
+       }
+      }
      ]
     },
     {
@@ -4540,7 +4601,13 @@
      ],
      "words": [
       "한글",
-      "지폐",
+      {
+       "word": "지폐",
+       "meaning": {
+        "en": "banknote",
+        "de": "Geldschein"
+       }
+      },
       "태극기",
       "무궁화",
       "경복궁",

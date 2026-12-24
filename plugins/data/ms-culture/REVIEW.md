@@ -65,15 +65,18 @@ and notice say so. The owner reviews and corrects it later, in use. Licence: CC 
   owner; here, the host"), *hormat* ("respectful"), *sewa* (a noun), *desa* ("town, village"; the note says
   "the countryside, villages"), *nasi campur* ("economy rice", which the note now names as the Singapore English term).
 
-## Words to list once a course can name the exact dictionary entry
+## Word cards after contract 295
 
-Taught in the notes, kept off the lists only because the entry's first gloss is wrong for the unit:
-
-- *malu* (cu-polite): embarrassed, ashamed (first gloss "shy", the same as *segan*).
-- *tak payah* (cu-polite): no need, don't bother (first gloss "negative imperative marker").
-- *belanja* (cu-table): to treat someone, "my treat" (first gloss "expense").
-- *anak muda* (cu-today): young people (first gloss "young man").
-- *sediakan payung sebelum hujan* (cu-icons): be prepared (first gloss "make hay while the sun shines").
+A listed word can now carry the meaning its card shows (`W(word, meaning=...)` in the source), so the words kept off
+the lists for their first gloss came back: *malu* "embarrassed; ashamed" and *tak payah* "no need; don't bother"
+(cu-polite), *belanja* "to treat (pay for)" (cu-table), *anak muda* "young people" (cu-today). *Sediakan payung
+sebelum hujan* stays taught in cu-icons' note and example only: the unit is at 20 words, none of them a filler. The
+words accepted as close enough, and others whose first gloss was loose, now show the unit's meaning: *tuan rumah*
+"host", *hormat* "respect", *sewa* "to rent" (cu-today), *desa* "countryside; village", *nasi campur* "mixed rice",
+*jemput* "to invite; please (do)", *maaf* "sorry; excuse me", *minta maaf* "to apologise", *hari raya* "Hari Raya
+(Eid)", *kaum* "ethnic group", *orang asli* "indigenous peoples (peninsula)", *lepak* "to hang out". New example
+lines give *hormat*, *tuan rumah* and *desa* a Malay line of their own. No entry keys were needed (one entry per
+spelling). 234 words, 0 unplaced; every `[course]` gloss line was read.
 
 ## Not applied, and why
 

@@ -11,6 +11,9 @@ package main
 // reported. A Portuguese workspace then has level decks under Ready-made
 // decks (the server's level import, unchanged), and the course (P15) can
 // fill from them. The levels name no reading: a written form is one card.
+// A form shared by several words (sumo the adjective "highest" and sumo the
+// juice) names the one the list means by its entry key (level-keys.tsv): the
+// server would otherwise take the dictionary's first.
 
 import (
 	"bufio"
@@ -54,12 +57,12 @@ var (
 )
 
 type levelsConfig struct {
-	words, frequency, glosses, placements, brazilian, version, out, language string
-	b1, b2                                                                   int
+	words, frequency, glosses, placements, brazilian, keys, version, out, language string
+	b1, b2                                                                         int
 }
 
 const levelsUsage = `usage (from server/):
-  go run ./tools/ptfrequency levels [--language pt|es] --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--b1 <words>] [--b2 <words>]`
+  go run ./tools/ptfrequency levels [--language pt|es] --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--keys <tsv>] [--b1 <words>] [--b2 <words>]`
 
 func runLevels(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("levels", flag.ContinueOnError)
@@ -72,6 +75,7 @@ func runLevels(args []string, out io.Writer) error {
 	fs.StringVar(&c.placements, "placements", "", "the teachers' level placements (REVIEW.md; default tools/ptfrequency/levels-placements.tsv, es/levels-placements.tsv)")
 	fs.StringVar(&c.brazilian, "brazilian", "", "the other variety's words, never given a level (REVIEW.md; default tools/ptfrequency/brazilian.tsv, es/latam.tsv)")
 	fs.StringVar(&c.brazilian, "other-words", "", "the same as --brazilian")
+	fs.StringVar(&c.keys, "keys", "", "the entry a shared written form means (REVIEW.md; default tools/ptfrequency/level-keys.tsv, es/level-keys.tsv)")
 	fs.IntVar(&c.b1, "b1", defaultB1, "the words B1 holds")
 	fs.IntVar(&c.b2, "b2", defaultB2, "the words B2 holds")
 	fs.StringVar(&c.version, "version", "", "the pack's version")
@@ -85,6 +89,7 @@ func runLevels(args []string, out io.Writer) error {
 	if err := pickLanguage(fs, c.language, []pathFlag{
 		{[]string{"placements"}, &c.placements, func(l language) string { return l.placements }},
 		{[]string{"brazilian", "other-words"}, &c.brazilian, func(l language) string { return l.otherList }},
+		{[]string{"keys"}, &c.keys, func(l language) string { return l.levelKeys }},
 	}); err != nil {
 		return err
 	}
@@ -141,6 +146,53 @@ func readPlacements(path string) ([]placement, error) {
 		}
 		seen[p.word] = n
 		out = append(out, p)
+	}
+	return out, sc.Err()
+}
+
+// readLevelKeys reads level-keys.tsv: tab-separated written form, the
+// entry key of the word the levels mean by it, and the reason; # starts a
+// comment; each form once. A key must be a word of the words pack written
+// as the form: a key the pack has lost is an error, not a silent fallback.
+func readLevelKeys(path string, ix *index) (map[string]string, error) {
+	out := map[string]string{}
+	if path == "" {
+		return out, nil
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	sc := bufio.NewScanner(f)
+	n := 0
+	for sc.Scan() {
+		n++
+		line := strings.TrimRight(sc.Text(), "\r")
+		if strings.TrimSpace(line) == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		cols := strings.Split(line, "\t")
+		if len(cols) != 3 || slices.ContainsFunc(cols, func(s string) bool { return strings.TrimSpace(s) == "" }) {
+			return nil, fmt.Errorf("%s:%d: want the form, the entry key and the reason, tab-separated", path, n)
+		}
+		for _, c := range cols {
+			if len(c) > maxPlacementField || !utf8.ValidString(c) {
+				return nil, fmt.Errorf("%s:%d: a field over %d bytes or not UTF-8", path, n, maxPlacementField)
+			}
+		}
+		form, key := strings.TrimSpace(cols[0]), strings.TrimSpace(cols[1])
+		i, ok := ix.byKey[key]
+		if !ok {
+			return nil, fmt.Errorf("%s:%d: %s: %s is no word of %s", path, n, form, key, lg.wordsPack)
+		}
+		if ix.words[i].written != form {
+			return nil, fmt.Errorf("%s:%d: %s is written %s, not %s", path, n, key, ix.words[i].written, form)
+		}
+		if _, dup := out[form]; dup {
+			return nil, fmt.Errorf("%s:%d: %s is named twice", path, n, form)
+		}
+		out[form] = key
 	}
 	return out, sc.Err()
 }
@@ -246,6 +298,8 @@ type leveled struct {
 }
 
 type levelsStats struct {
+	keyed             int      // entries naming their word's key (level-keys.tsv)
+	unusedKeys        []string // level-keys.tsv forms that got no level
 	byHand            [4]int
 	kept              []string // "-" lines
 	refusedVariety    []string // placements of a BR or pre1990 word
@@ -369,11 +423,18 @@ func placeWords(ix *index, rows []freqEntry, ps []placement, br brazilian, c lev
 type levelsEntry struct {
 	Form    string `json:"form"`
 	Reading string `json:"reading"`
+	Key     string `json:"key,omitempty"`
 }
 
 // levelsJSON writes levels.json: the four levels in order, each by rank
 // (unranked words last), then written form; one entry per line.
-func levelsJSON(words map[string]leveled, st *levelsStats) ([]byte, error) {
+func levelsJSON(words map[string]leveled, keys map[string]string, st *levelsStats) ([]byte, error) {
+	for form := range keys {
+		if _, ok := words[form]; !ok {
+			st.unusedKeys = append(st.unusedKeys, form)
+		}
+	}
+	slices.Sort(st.unusedKeys)
 	byLevel := make([][]string, len(levelCodes))
 	for w, l := range words {
 		byLevel[l.level] = append(byLevel[l.level], w)
@@ -386,7 +447,10 @@ func levelsJSON(words map[string]leveled, st *levelsStats) ([]byte, error) {
 		st.final[i] = len(ws)
 		fmt.Fprintf(&b, "\t\t{\n\t\t\t\"name\": %q,\n\t\t\t\"entries\": [\n", name)
 		for j, w := range ws {
-			e, err := json.Marshal(levelsEntry{Form: w})
+			if keys[w] != "" {
+				st.keyed++
+			}
+			e, err := json.Marshal(levelsEntry{Form: w, Key: keys[w]})
 			if err != nil {
 				return nil, err
 			}
@@ -442,12 +506,16 @@ func buildLevels(c levelsConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
+	keys, err := readLevelKeys(c.keys, ix)
+	if err != nil {
+		return err
+	}
 	st := levelsStats{frequencyVersion: freq.Version, freqRows: len(rows), wordsIn: len(ix.words)}
 	words := placeWords(ix, rows, ps, br, c, &st)
 	if len(words) == 0 {
 		return errors.New("no word got a level")
 	}
-	data, err := levelsJSON(words, &st)
+	data, err := levelsJSON(words, keys, &st)
 	if err != nil {
 		return err
 	}
@@ -500,6 +568,7 @@ func levelsReport(c levelsConfig, ps []placement, st levelsStats) string {
 	fmt.Fprintf(&b, "- refused, %s in %s: %s\n", lg.untaughtWord, lg.wordsPack, all(st.refusedVariety))
 	fmt.Fprintf(&b, "- refused, a %s word of %s: %s\n", lg.otherWords, filepath.Base(c.brazilian), all(st.refusedBrazilian))
 	fmt.Fprintf(&b, "- no word of %s: %s\n", lg.wordsPack, all(st.unknown))
+	fmt.Fprintf(&b, "- entries naming their word by key (%s): %d; its forms with no level: %s\n", filepath.Base(c.keys), st.keyed, all(st.unusedKeys))
 	b.WriteString("\n## Sets (the levels of each set's placed words)\n\n")
 	for _, s := range st.setOrder {
 		var parts []string

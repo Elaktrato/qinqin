@@ -139,6 +139,13 @@
            "translation": {
             "en": "Where is the taxi counter?"
            }
+          },
+          {
+           "text": "Pelepasan di tingkat atas.",
+           "reading": "",
+           "translation": {
+            "en": "Departures are upstairs."
+           }
           }
          ]
         },
@@ -315,8 +322,19 @@
       "visa",
       "kaunter",
       "ketibaan",
-      "pelepasan",
+      {
+       "word": "pelepasan",
+       "meaning": {
+        "en": "departures"
+       }
+      },
       "tiba",
+      {
+       "word": "sampai",
+       "meaning": {
+        "en": "to arrive"
+       }
+      },
       "borang",
       "tandas",
       "keluar",
@@ -544,6 +562,13 @@
            }
           },
           {
+           "text": "Kami naik teksi ke hotel.",
+           "reading": "",
+           "translation": {
+            "en": "We took a taxi to the hotel."
+           }
+          },
+          {
            "text": "Berhenti di sini, ya.",
            "reading": "",
            "translation": {
@@ -697,8 +722,18 @@
       "bertolak",
       "monorel",
       "perhentian bas",
-      "naik",
-      "turun",
+      {
+       "word": "naik",
+       "meaning": {
+        "en": "to get on (a vehicle)"
+       }
+      },
+      {
+       "word": "turun",
+       "meaning": {
+        "en": "to get off; to go down"
+       }
+      },
       "tukar",
       "berhenti",
       "tambah"
@@ -971,13 +1006,28 @@
       "jalan",
       "belok",
       "seberang",
-      "sebelah",
+      {
+       "word": "sebelah",
+       "meaning": {
+        "en": "next to; side"
+       }
+      },
       "depan",
-      "belakang",
+      {
+       "word": "belakang",
+       "meaning": {
+        "en": "behind; back"
+       }
+      },
       "peta",
       "bangunan",
       "pasar raya",
-      "lintas"
+      {
+       "word": "lintas",
+       "meaning": {
+        "en": "to cross"
+       }
+      }
      ]
     },
     {
@@ -1145,6 +1195,13 @@
            "reading": "",
            "translation": {
             "en": "This bed isn't comfortable."
+           }
+          },
+          {
+           "text": "Kipas dalam bilik saya rosak.",
+           "reading": "",
+           "translation": {
+            "en": "The fan in my room isn't working."
            }
           },
           {
@@ -1318,7 +1375,12 @@
       "hotel",
       "bilik",
       "tempahan",
-      "daftar",
+      {
+       "word": "daftar",
+       "meaning": {
+        "en": "to register; check in/out"
+       }
+      },
       "kunci",
       "sarapan",
       "termasuk",
@@ -1327,6 +1389,12 @@
       "katil",
       "tuala",
       "penyaman udara",
+      {
+       "word": "kipas",
+       "meaning": {
+        "en": "electric fan"
+       }
+      },
       "lif",
       "tingkat",
       "rosak",
@@ -1691,7 +1759,12 @@
       "kopitiam",
       "mamak",
       "menu",
-      "bungkus",
+      {
+       "word": "bungkus",
+       "meaning": {
+        "en": "to take away"
+       }
+      },
       "tapau",
       "teh tarik",
       "teh o",
@@ -1868,6 +1941,13 @@
            "reading": "",
            "translation": {
             "en": "Can you make it a bit cheaper?"
+           }
+          },
+          {
+           "text": "Boleh tawar, kak?",
+           "reading": "",
+           "translation": {
+            "en": "Can I bargain, Kak (sister)?"
            }
           },
           {
@@ -2053,7 +2133,12 @@
       "saiz",
       "kecil",
       "pasar malam",
-      "tawar",
+      {
+       "word": "tawar",
+       "meaning": {
+        "en": "to bargain"
+       }
+      },
       "diskaun",
       "ringgit",
       "sen",
@@ -2385,11 +2470,22 @@
       "gambar",
       "ambil",
       "lawatan",
+      {
+       "word": "pemandu",
+       "meaning": {
+        "en": "guide"
+       }
+      },
       "masjid",
       "kuil",
       "tokong",
       "kasut",
-      "sewa",
+      {
+       "word": "sewa",
+       "meaning": {
+        "en": "to rent; hire"
+       }
+      },
       "pemandangan",
       "tudung",
       "jubah",
@@ -3451,7 +3547,12 @@
       "polis",
       "balai polis",
       "hilang",
-      "kehilangan",
+      {
+       "word": "kehilangan",
+       "meaning": {
+        "en": "to lose (something)"
+       }
+      },
       "kecurian",
       "tertinggal",
       "dompet",
@@ -3544,6 +3645,13 @@
            "reading": "",
            "translation": {
             "en": "There's no signal here."
+           }
+          },
+          {
+           "text": "Maaf, talian tak jelas.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, the line isn't clear."
            }
           },
           {
@@ -3725,7 +3833,24 @@
       "cas",
       "nombor",
       "mesej",
-      "bateri",
+      {
+       "word": "panggil",
+       "meaning": {
+        "en": "to call"
+       }
+      },
+      {
+       "word": "talian",
+       "meaning": {
+        "en": "phone line"
+       }
+      },
+      {
+       "word": "bateri",
+       "meaning": {
+        "en": "battery"
+       }
+      },
       "palam",
       "aplikasi",
       "prabayar",
@@ -4084,19 +4209,46 @@
      ],
      "words": [
       "lewat",
+      {
+       "word": "tangguh",
+       "meaning": {
+        "en": "to postpone"
+       }
+      },
       "batalkan",
+      {
+       "word": "pesan",
+       "meaning": {
+        "en": "to order (food)"
+       }
+      },
       "salah",
       "masalah",
       "aduan",
       "pengurus",
-      "maaf",
-      "minta maaf",
+      {
+       "word": "maaf",
+       "meaning": {
+        "en": "sorry; excuse me"
+       }
+      },
+      {
+       "word": "minta maaf",
+       "meaning": {
+        "en": "to apologise"
+       }
+      },
       "tunggu",
       "kecewa",
       "ganti",
       "pulangkan",
       "bayaran",
-      "sudah",
+      {
+       "word": "sudah",
+       "meaning": {
+        "en": "already"
+       }
+      },
       "belum"
      ]
     }

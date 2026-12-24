@@ -4037,6 +4037,172 @@
    }
   },
   {
+   "name": "a specialised course: a listed word's named meaning is served with the word",
+   "course": {
+    "version": 1,
+    "language": "ko",
+    "title": {
+     "en": "Travel Korean"
+    },
+    "kind": "special",
+    "about": {
+     "en": "Korean for travellers."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "help",
+      "level": null,
+      "title": {
+       "en": "Help"
+      },
+      "units": [
+       {
+        "id": "health",
+        "title": {
+         "en": "Health"
+        },
+        "words": [
+         "약국",
+         {
+          "word": "약",
+          "key": "krdict:72379",
+          "meaning": {
+           "en": "medicine",
+           "de": "Medizin"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "input": {
+    "grammar": [],
+    "listed": {
+     "약국": {
+      "key": "krdict:72406",
+      "form": "약국",
+      "reading": "",
+      "taiwan": "",
+      "entryId": 7
+     },
+     "약": {
+      "key": "krdict:72379",
+      "form": "약",
+      "reading": "",
+      "taiwan": "",
+      "entryId": 8
+     }
+    }
+   },
+   "expect": {
+    "language": "ko",
+    "title": {
+     "en": "Travel Korean"
+    },
+    "source": {
+     "kind": "listed",
+     "pack": null
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 0,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "help",
+      "level": null,
+      "levelName": null,
+      "title": {
+       "en": "Help"
+      },
+      "exam": false,
+      "units": [
+       {
+        "id": "health",
+        "title": {
+         "en": "Health"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": true,
+        "for": null,
+        "words": [
+         {
+          "key": "krdict:72406",
+          "form": "약국",
+          "reading": "",
+          "taiwan": "",
+          "entryId": 7,
+          "bopomofo": "",
+          "rank": null,
+          "topics": []
+         },
+         {
+          "key": "krdict:72379",
+          "form": "약",
+          "reading": "",
+          "taiwan": "",
+          "entryId": 8,
+          "bopomofo": "",
+          "rank": null,
+          "topics": [],
+          "meaning": {
+           "de": "Medizin",
+           "en": "medicine"
+          }
+         }
+        ],
+        "lessons": [
+         {
+          "id": "words-1",
+          "kind": "words",
+          "words": [
+           "krdict:72406",
+           "krdict:72379"
+          ]
+         },
+         {
+          "id": "practice",
+          "kind": "practice"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "unplaced": [],
+    "counts": {
+     "candidates": 2,
+     "placed": 2,
+     "byTopic": 0,
+     "unplaced": 0
+    }
+   }
+  },
+  {
    "name": "a word a start unit lists is not placed again by its level",
    "course": {
     "version": 1,

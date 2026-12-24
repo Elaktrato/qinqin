@@ -79,8 +79,8 @@ manifest's attribution and notice say so. The owner reviews and corrects it late
   line read. No spelling has a second entry that would need a pinned reading, except отзыв (pinned). A few
   single-entry words open on another sense: площадь ("area (geometry)" first, "square" second), розетка ("rosette"
   first, "socket" third), справка ("information" first, "certificate" third), болеть ("be ill" first, "be painful"
-  third), острый ("sharp", no "spicy"). They cannot be pinned and have no better spelling; they are left for a
-  dictionary correction (below).
+  third), острый ("sharp", no "spicy"). They now name the meaning a lesson shows (see "Word cards after contract
+  295" below).
 - **Attribution.** `ATTRIBUTION.md`'s summary no longer says foreign cards "may not work" or names the complaints book.
 
 ## Not applied, and why
@@ -89,10 +89,21 @@ manifest's attribution and notice say so. The owner reviews and corrects it late
   and Вы не могли́ бы…? as set phrases. Kept, no change.
 - Consistent stress marks in check answers: a pure Russian answer carries stress marks, a mixed English line with a
   Russian word does not, like the notes. That is the course's rule, so nothing changed.
-- номеро́к as a word card: its dictionary entry's gloss is broken ("норме"), so the card would mislead; the word stays
-  taught in the note and the text.
 - The passer-by instead of the border officer in the airport dialogue: optional, and the officer's short answer to a
   question about the baggage reclaim is plausible.
+
+## Word cards after contract 295
+
+A listed word can now name the meaning its lessons show (contract 295). Put back: номерок in tr-sights, with the
+meaning "cloakroom tag" / „Garderobenmarke“ (its entry's gloss is broken). Meanings given to words already listed,
+whose cards opened on another or a loose sense: рейс "flight", путь "track", проводник "carriage attendant",
+пересадка "change (of lines)", площадь "square", номер "hotel room", сломаться "break down", выезд "check-out",
+одноместный "single (room)", острый "spicy", сдача "change (money)", болеть "hurt, ache" (the unit uses болит),
+справка "certificate", отделение "police station", зарядка "charger", розетка "socket" and приложение "app", each
+also in German. No word needed a key: each of these spellings has one entry. проездной (its entry opens on "serving
+for travel") stays off the list, because tr-tickets already has 21 words; the note still teaches it. жетон stays off
+for the reason the teachers gave (few cities still use tokens). Every gloss line of the real fill was read: 222
+words, 0 unplaced.
 
 ## Left for the owner
 
@@ -115,5 +126,5 @@ Recommended (small new note pages or tips, beyond the scope of a review):
 Not recommended for the course: blocked apps, VPNs and regional internet shutdowns (they change month by month and
 touch on law and politics; the phone note already says mobile internet may be off); regional alcohol-sale hours.
 
-Dictionary: correct the glosses of номерок ("норме") and add "spicy" to острый; consider sense order for площадь,
-розетка, справка and болеть.
+Dictionary: correct the gloss of номерок ("норме") and add "spicy" to острый; the course shows the meant meanings
+already (contract 295).

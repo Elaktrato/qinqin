@@ -127,6 +127,13 @@
          },
          "examples": [
           {
+           "text": "行李拿到以后，从绿色通道过海关。",
+           "reading": "Xíngli nádào yǐhòu, cóng lǜsè tōngdào guò hǎiguān.",
+           "translation": {
+            "en": "Once you have your luggage, go through customs in the green lane."
+           }
+          },
+          {
            "text": "有没有要申报的东西？",
            "reading": "Yǒu méiyǒu yào shēnbào de dōngxi?",
            "translation": {
@@ -206,6 +213,20 @@
          },
          "examples": [
           {
+           "text": "到达大厅的出口在左边。",
+           "reading": "Dàodá dàtīng de chūkǒu zài zuǒbian.",
+           "translation": {
+            "en": "The exit of the arrivals hall is on the left."
+           }
+          },
+          {
+           "text": "地铁入口在哪儿？",
+           "reading": "Dìtiě rùkǒu zài nǎr?",
+           "translation": {
+            "en": "Where's the entrance to the metro?"
+           }
+          },
+          {
            "text": "请问，洗手间在哪儿？",
            "reading": "Qǐngwèn, xǐshǒujiān zài nǎr?",
            "translation": {
@@ -233,6 +254,13 @@
           "en": "Leaving China, you check in your suitcase (托运, tuōyùn) and go through security (安检, ānjiǎn). Chinese airports are strict about power banks (充电宝): they go in your hand luggage, never in the checked suitcase. The capacity must be printed on them, and on flights inside China they must carry the Chinese 3C mark: power banks without it are taken away at security. Many airlines also forbid charging with a power bank during the flight.\n\nLocal tip: from the airport take the airport metro or a taxi from the official taxi queue. Say no to people who walk up and offer you a car."
          },
          "examples": [
+          {
+           "text": "安检的时候请出示登机牌和护照。",
+           "reading": "Ānjiǎn de shíhou qǐng chūshì dēngjīpái hé hùzhào.",
+           "translation": {
+            "en": "Please show your boarding pass and passport at security."
+           }
+          },
           {
            "text": "这个箱子要托运。",
            "reading": "Zhège xiāngzi yào tuōyùn.",
@@ -436,6 +464,20 @@
          },
          "examples": [
           {
+           "text": "请问，售票处在哪儿？",
+           "reading": "Qǐngwèn, shòupiàochù zài nǎr?",
+           "translation": {
+            "en": "Excuse me, where is the ticket office?"
+           }
+          },
+          {
+           "text": "这趟是动车，不是高铁。",
+           "reading": "Zhè tàng shì dòngchē, bú shì gāotiě.",
+           "translation": {
+            "en": "This one is a D train, not a G train."
+           }
+          },
+          {
            "text": "我要一张去上海的高铁票。",
            "reading": "Wǒ yào yì zhāng qù Shànghǎi de gāotiě piào.",
            "translation": {
@@ -499,10 +541,24 @@
          },
          "examples": [
           {
+           "text": "大屏幕上有车次和检票口。",
+           "reading": "Dà píngmù shang yǒu chēcì hé jiǎnpiàokǒu.",
+           "translation": {
+            "en": "The big screen shows the train number and the gate."
+           }
+          },
+          {
            "text": "请问，在几号检票口检票？",
            "reading": "Qǐngwèn, zài jǐ hào jiǎnpiàokǒu jiǎn piào?",
            "translation": {
             "en": "Excuse me, at which gate do we board?"
+           }
+          },
+          {
+           "text": "对不起，这是我的座位。",
+           "reading": "Duìbuqǐ, zhè shì wǒ de zuòwèi.",
+           "translation": {
+            "en": "Excuse me, this is my seat."
            }
           },
           {
@@ -772,12 +828,22 @@
       "车次",
       "车厢",
       "检票",
-      "进站",
+      {
+       "word": "进站",
+       "meaning": {
+        "en": "to enter the station"
+       }
+      },
       "地铁",
       "换乘",
       "公交车",
       "出租车",
-      "师傅",
+      {
+       "word": "师傅",
+       "meaning": {
+        "en": "master (polite address for a driver)"
+       }
+      },
       "打表"
      ]
     },
@@ -823,6 +889,13 @@
            }
           },
           {
+           "text": "洗手间在电梯右边。",
+           "reading": "Xǐshǒujiān zài diàntī yòubian.",
+           "translation": {
+            "en": "The toilets are to the right of the lift."
+           }
+          },
+          {
            "text": "银行在超市对面。",
            "reading": "Yínháng zài chāoshì duìmiàn.",
            "translation": {
@@ -836,6 +909,13 @@
           "en": "往 + a direction + a verb says which way to move: 往前走 (walk ahead), 往左拐 (turn left), 往东走 (head east). To turn in general is 拐弯.\n\nLocal tip: northern cities such as Beijing are laid out on a grid, and people there often give directions by the compass: 东 (east), 南 (south), 西 (west), 北 (north), and 东边, 南边, 西边, 北边 for the east side, the south side and so on. In the south you hear left and right more. A direction in general is 方向."
          },
          "examples": [
+          {
+           "text": "地铁站在北边，你走错方向了。",
+           "reading": "Dìtiězhàn zài běibian, nǐ zǒu cuò fāngxiàng le.",
+           "translation": {
+            "en": "The metro station is to the north; you're going the wrong way."
+           }
+          },
           {
            "text": "往前走两百米就到了。",
            "reading": "Wǎng qián zǒu liǎngbǎi mǐ jiù dào le.",
@@ -1145,6 +1225,13 @@
          },
          "examples": [
           {
+           "text": "酒店前台二十四小时都有人。",
+           "reading": "Jiǔdiàn qiántái èrshísì xiǎoshí dōu yǒu rén.",
+           "translation": {
+            "en": "The hotel front desk is staffed around the clock."
+           }
+          },
+          {
            "text": "你好，我预订了一个房间。",
            "reading": "Nǐ hǎo, wǒ yùdìngle yí ge fángjiān.",
            "translation": {
@@ -1163,6 +1250,13 @@
            "reading": "Wǒ yào yí ge dàchuángfáng, búyào shuāngchuángfáng.",
            "translation": {
             "en": "I'd like a room with one big bed, not a twin room."
+           }
+          },
+          {
+           "text": "这家民宿可以接待外国人吗？",
+           "reading": "Zhè jiā mínsù kěyǐ jiēdài wàiguórén ma?",
+           "translation": {
+            "en": "Does this guesthouse take foreign guests?"
            }
           },
           {
@@ -1436,9 +1530,19 @@
       }
      ],
      "words": [
-      "酒店",
+      {
+       "word": "酒店",
+       "meaning": {
+        "en": "hotel"
+       }
+      },
       "民宿",
-      "前台",
+      {
+       "word": "前台",
+       "meaning": {
+        "en": "front desk; reception"
+       }
+      },
       "预订",
       "入住",
       "退房",
@@ -1453,7 +1557,12 @@
       "热水",
       "毛巾",
       "打扫",
-      "坏了",
+      {
+       "word": "坏了",
+       "meaning": {
+        "en": "broken; out of order"
+       }
+      },
       "叫醒"
      ]
     }
@@ -1493,6 +1602,13 @@
           "en": "Call the waiter or waitress 服务员 (fúwùyuán), or simply call 你好！ Calling out across the room is normal and not rude. The first question is 几位？ (how many of you?).\n\nMany restaurants have a QR code on the table: you scan it and order on your phone (扫码点菜). If you prefer a paper menu, ask 有菜单吗？ To order, 来一个…… (bring one…) is the everyday way."
          },
          "examples": [
+          {
+           "text": "这家饭馆可以扫码点菜。",
+           "reading": "Zhè jiā fànguǎn kěyǐ sǎo mǎ diǎn cài.",
+           "translation": {
+            "en": "In this restaurant you can order by scanning the code."
+           }
+          },
           {
            "text": "服务员，点菜！",
            "reading": "Fúwùyuán, diǎn cài!",
@@ -1662,6 +1778,13 @@
          },
          "examples": [
           {
+           "text": "服务员，能给我们倒点儿开水吗？",
+           "reading": "Fúwùyuán, néng gěi wǒmen dào diǎnr kāishuǐ ma?",
+           "translation": {
+            "en": "Could you pour us some hot water, please?"
+           }
+          },
+          {
            "text": "请给我一杯热水。",
            "reading": "Qǐng gěi wǒ yì bēi rèshuǐ.",
            "translation": {
@@ -1669,10 +1792,24 @@
            }
           },
           {
+           "text": "你们有什么饮料？",
+           "reading": "Nǐmen yǒu shénme yǐnliào?",
+           "translation": {
+            "en": "What drinks do you have?"
+           }
+          },
+          {
            "text": "要冰的还是常温的？",
            "reading": "Yào bīng de háishi chángwēn de?",
            "translation": {
             "en": "Iced or room temperature?"
+           }
+          },
+          {
+           "text": "你好，结账。",
+           "reading": "Nǐ hǎo, jiézhàng.",
+           "translation": {
+            "en": "Hello, the bill, please."
            }
           },
           {
@@ -1853,7 +1990,12 @@
       "饮料",
       "常温",
       "带走",
-      "打包",
+      {
+       "word": "打包",
+       "meaning": {
+        "en": "to box up leftovers"
+       }
+      },
       "结账",
       "买单",
       "小费"
@@ -1901,6 +2043,20 @@
            }
           },
           {
+           "text": "一公斤是两斤。",
+           "reading": "Yì gōngjīn shì liǎng jīn.",
+           "translation": {
+            "en": "A kilo is two jin."
+           }
+          },
+          {
+           "text": "这个市场的水果价格不贵。",
+           "reading": "Zhège shìchǎng de shuǐguǒ jiàgé bú guì.",
+           "translation": {
+            "en": "Fruit prices at this market aren't high."
+           }
+          },
+          {
            "text": "十块钱一斤。",
            "reading": "Shí kuài qián yì jīn.",
            "translation": {
@@ -1926,6 +2082,20 @@
            "reading": "Nà jiā diàn bǐ zhè jiā piányi.",
            "translation": {
             "en": "That shop is cheaper than this one."
+           }
+          },
+          {
+           "text": "在市场可以砍价，在超市不能砍价。",
+           "reading": "Zài shìchǎng kěyǐ kǎnjià, zài chāoshì bù néng kǎnjià.",
+           "translation": {
+            "en": "You can bargain at the market, but not in the supermarket."
+           }
+          },
+          {
+           "text": "商场里的衣服都在打折。",
+           "reading": "Shāngchǎng li de yīfu dōu zài dǎzhé.",
+           "translation": {
+            "en": "The clothes in the shopping centre are all on sale."
            }
           },
           {
@@ -2008,6 +2178,13 @@
            }
           },
           {
+           "text": "可以扫码付款吗？",
+           "reading": "Kěyǐ sǎo mǎ fùkuǎn ma?",
+           "translation": {
+            "en": "Can I pay by scanning a code?"
+           }
+          },
+          {
            "text": "我扫你还是你扫我？",
            "reading": "Wǒ sǎo nǐ háishi nǐ sǎo wǒ?",
            "translation": {
@@ -2029,6 +2206,13 @@
          },
          "examples": [
           {
+           "text": "试衣间在哪儿？",
+           "reading": "Shìyījiān zài nǎr?",
+           "translation": {
+            "en": "Where's the fitting room?"
+           }
+          },
+          {
            "text": "我可以试试吗？",
            "reading": "Wǒ kěyǐ shìshi ma?",
            "translation": {
@@ -2036,10 +2220,24 @@
            }
           },
           {
+           "text": "这个尺码有点儿小。",
+           "reading": "Zhège chǐmǎ yǒudiǎnr xiǎo.",
+           "translation": {
+            "en": "This size is a little small."
+           }
+          },
+          {
            "text": "有没有大一号的？",
            "reading": "Yǒu méiyǒu dà yí hào de?",
            "translation": {
             "en": "Do you have one a size bigger?"
+           }
+          },
+          {
+           "text": "外国游客可以退税吗？",
+           "reading": "Wàiguó yóukè kěyǐ tuìshuì ma?",
+           "translation": {
+            "en": "Can foreign visitors get a tax refund?"
            }
           },
           {
@@ -2164,7 +2362,12 @@
       }
      ],
      "words": [
-      "便宜|pián yi",
+      {
+       "word": "便宜|pián yi",
+       "meaning": {
+        "en": "cheap"
+       }
+      },
       "价格",
       "打折",
       "砍价",
@@ -2249,6 +2452,13 @@
            }
           },
           {
+           "text": "这个景区周末人很多。",
+           "reading": "Zhège jǐngqū zhōumò rén hěn duō.",
+           "translation": {
+            "en": "This scenic area is very crowded at weekends."
+           }
+          },
+          {
            "text": "这个景点要门票吗？",
            "reading": "Zhège jǐngdiǎn yào ménpiào ma?",
            "translation": {
@@ -2270,10 +2480,24 @@
            }
           },
           {
+           "text": "博物馆的开放时间是早上九点到下午五点。",
+           "reading": "Bówùguǎn de kāifàng shíjiān shì zǎoshang jiǔ diǎn dào xiàwǔ wǔ diǎn.",
+           "translation": {
+            "en": "The museum is open from nine in the morning to five in the afternoon."
+           }
+          },
+          {
            "text": "下午四点停止入场。",
            "reading": "Xiàwǔ sì diǎn tíngzhǐ rùchǎng.",
            "translation": {
             "en": "Last entry is at four in the afternoon."
+           }
+          },
+          {
+           "text": "大家都在排队，我们也排吧。",
+           "reading": "Dàjiā dōu zài páiduì, wǒmen yě pái ba.",
+           "translation": {
+            "en": "Everyone's queuing, so let's queue too."
            }
           },
           {
@@ -2358,6 +2582,13 @@
            "reading": "Lǐmiàn bù néng yòng shǎnguāngdēng.",
            "translation": {
             "en": "You can't use a flash inside."
+           }
+          },
+          {
+           "text": "我们在长城上合影了。",
+           "reading": "Wǒmen zài Chángchéng shang héyǐng le.",
+           "translation": {
+            "en": "We took a group photo on the Great Wall."
            }
           },
           {
@@ -2523,7 +2754,12 @@
       "门票",
       "博物馆",
       "参观",
-      "开放",
+      {
+       "word": "开放",
+       "meaning": {
+        "en": "to be open (to visitors)"
+       }
+      },
       "闭馆",
       "预约",
       "学生证",
@@ -2577,6 +2813,20 @@
            "reading": "Wǒ shì Déguó rén, lǎojiā zài Hànbǎo.",
            "translation": {
             "en": "I'm German, my hometown is Hamburg."
+           }
+          },
+          {
+           "text": "坐火车的时候，很多人喜欢聊天。",
+           "reading": "Zuò huǒchē de shíhou, hěn duō rén xǐhuan liáotiān.",
+           "translation": {
+            "en": "On trains many people like to chat."
+           }
+          },
+          {
+           "text": "你一个月挣多少钱？——保密！",
+           "reading": "Nǐ yí ge yuè zhèng duōshao qián? — Bǎomì!",
+           "translation": {
+            "en": "How much do you earn a month? — That's a secret!"
            }
           },
           {
@@ -2678,10 +2928,24 @@
            }
           },
           {
+           "text": "你太厉害了！——过奖了。",
+           "reading": "Nǐ tài lìhai le! — Guòjiǎng le.",
+           "translation": {
+            "en": "You're amazing! — You flatter me."
+           }
+          },
+          {
            "text": "哪里哪里，还差得远呢。",
            "reading": "Nǎlǐ nǎlǐ, hái chà de yuǎn ne.",
            "translation": {
             "en": "Oh, not at all, I've still got a long way to go."
+           }
+          },
+          {
+           "text": "明天会下雨吗？",
+           "reading": "Míngtiān huì xià yǔ ma?",
+           "translation": {
+            "en": "Will it rain tomorrow?"
            }
           },
           {
@@ -2848,7 +3112,12 @@
       "当地",
       "特色",
       "习惯",
-      "厉害",
+      {
+       "word": "厉害",
+       "meaning": {
+        "en": "amazing; impressive"
+       }
+      },
       "哪里哪里",
       "过奖",
       "保密"
@@ -2905,6 +3174,20 @@
            }
           },
           {
+           "text": "我头疼，附近有药店吗？",
+           "reading": "Wǒ tóuténg, fùjìn yǒu yàodiàn ma?",
+           "translation": {
+            "en": "I've got a headache; is there a pharmacy nearby?"
+           }
+          },
+          {
+           "text": "这家药店也卖中药。",
+           "reading": "Zhè jiā yàodiàn yě mài zhōngyào.",
+           "translation": {
+            "en": "This pharmacy sells Chinese medicine too."
+           }
+          },
+          {
            "text": "这个药一天吃几次？",
            "reading": "Zhège yào yì tiān chī jǐ cì?",
            "translation": {
@@ -2923,6 +3206,20 @@
            "reading": "Yì tiān sān cì, yí cì liǎng piàn, fàn hòu chī.",
            "translation": {
             "en": "Three times a day, two tablets each time, after meals."
+           }
+          },
+          {
+           "text": "你今天吃药了吗？",
+           "reading": "Nǐ jīntiān chī yào le ma?",
+           "translation": {
+            "en": "Have you taken your medicine today?"
+           }
+          },
+          {
+           "text": "这些药片一次吃两片。",
+           "reading": "Zhèxiē yàopiàn yí cì chī liǎng piàn.",
+           "translation": {
+            "en": "Take two of these tablets each time."
            }
           },
           {
@@ -2996,6 +3293,20 @@
            }
           },
           {
+           "text": "晚上看病要去急诊。",
+           "reading": "Wǎnshang kànbìng yào qù jízhěn.",
+           "translation": {
+            "en": "At night you go to the emergency department to see a doctor."
+           }
+          },
+          {
+           "text": "请把病历和发票都留好。",
+           "reading": "Qǐng bǎ bìnglì hé fāpiào dōu liú hǎo.",
+           "translation": {
+            "en": "Keep your medical record and the receipts."
+           }
+          },
+          {
            "text": "我有旅游保险。",
            "reading": "Wǒ yǒu lǚyóu bǎoxiǎn.",
            "translation": {
@@ -3028,6 +3339,13 @@
            "reading": "Nǐ yīnggāi duō xiūxi, duō hē rèshuǐ.",
            "translation": {
             "en": "You should rest a lot and drink plenty of hot water."
+           }
+          },
+          {
+           "text": "医生说我得多休息。",
+           "reading": "Yīshēng shuō wǒ děi duō xiūxi.",
+           "translation": {
+            "en": "The doctor says I must rest more."
            }
           },
           {
@@ -3352,6 +3670,20 @@
            }
           },
           {
+           "text": "人多的地方要小心小偷。",
+           "reading": "Rén duō de dìfang yào xiǎoxīn xiǎotōu.",
+           "translation": {
+            "en": "Watch out for pickpockets in crowded places."
+           }
+          },
+          {
+           "text": "请写一下丢失的东西。",
+           "reading": "Qǐng xiě yíxià diūshī de dōngxi.",
+           "translation": {
+            "en": "Please write down what you have lost."
+           }
+          },
+          {
            "text": "我把护照落在出租车上了。",
            "reading": "Wǒ bǎ hùzhào là zài chūzūchē shang le.",
            "translation": {
@@ -3595,10 +3927,24 @@
            }
           },
           {
+           "text": "我想借一个充电宝。",
+           "reading": "Wǒ xiǎng jiè yí ge chōngdiànbǎo.",
+           "translation": {
+            "en": "I'd like to rent a power bank."
+           }
+          },
+          {
            "text": "我的手机没电了，能在这儿充电吗？",
            "reading": "Wǒ de shǒujī méi diàn le, néng zài zhèr chōngdiàn ma?",
            "translation": {
             "en": "My phone's battery is dead, can I charge it here?"
+           }
+          },
+          {
+           "text": "这儿的网络不太好。",
+           "reading": "Zhèr de wǎngluò bú tài hǎo.",
+           "translation": {
+            "en": "The internet connection here isn't very good."
            }
           },
           {
@@ -3727,6 +4073,13 @@
            "reading": "Nín de chēpáihào shì duōshao?",
            "translation": {
             "en": "What's your licence plate number?"
+           }
+          },
+          {
+           "text": "我们打车去吧，我用手机叫网约车。",
+           "reading": "Wǒmen dǎchē qù ba, wǒ yòng shǒujī jiào wǎngyuēchē.",
+           "translation": {
+            "en": "Let's take a taxi; I'll order a ride on my phone."
            }
           },
           {
@@ -3869,7 +4222,12 @@
      ],
      "words": [
       "手机卡",
-      "流量",
+      {
+       "word": "流量",
+       "meaning": {
+        "en": "mobile data"
+       }
+      },
       "信号",
       "网络",
       "上网",
@@ -4073,6 +4431,20 @@
            }
           },
           {
+           "text": "我想退货，这是发票。",
+           "reading": "Wǒ xiǎng tuìhuò, zhè shì fāpiào.",
+           "translation": {
+            "en": "I'd like to return this; here's the receipt."
+           }
+          },
+          {
+           "text": "如果还不行，我就要投诉了。",
+           "reading": "Rúguǒ hái bù xíng, wǒ jiù yào tóusù le.",
+           "translation": {
+            "en": "If that still doesn't work, I'll make a complaint."
+           }
+          },
+          {
            "text": "我想跟你们经理谈一谈。",
            "reading": "Wǒ xiǎng gēn nǐmen jīnglǐ tán yi tán.",
            "translation": {
@@ -4208,7 +4580,12 @@
       "晚点",
       "取消",
       "改签",
-      "退票",
+      {
+       "word": "退票",
+       "meaning": {
+        "en": "to return a ticket; refund"
+       }
+      },
       "退款",
       "手续费",
       "原因",

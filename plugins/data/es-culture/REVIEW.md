@@ -67,29 +67,31 @@ and notice say so. The owner reviews and corrects it later, in use. Licence: CC 
   Every card now shows the meaning the unit means. Some are loose but acceptable, and no better entry exists: *envase*
   ("bottle, jar"; the unit means packaging), *concurso* ("competition"; a TV quiz show), *disfraz* ("disguise";
   costume), *jornada* ("day"; the working day). *recreo* was tried in place of *vacación* but its card says only
-  "recreation", so it was left off.
+  "recreation", so it was left off. (All of these now show the meant meaning: see "Word cards after contract 295".)
 - **Not applied, and why.** Teacher 2's *El viernes hacemos puente* lost to teacher 1's wording, which keeps the
   note's Thursday holiday and is unambiguous. Teacher 2's *oiga*, *encantado* and *escalera* were not added: *oiga*
   and *encantado* belong to other units, and the ladder appears in the unit only in English. Teacher 2 would have left
   «no hay mal que por bien no venga» in the quiz; it was changed (see above), and the saying is still taught in the
   note.
 
-## Words to list once a course can name the exact dictionary entry
+## Word cards after contract 295
 
-These are taught in the notes or texts but stay off the word lists, because the entry the lookup takes has a first
-gloss that is not the meaning meant, and Spanish readings cannot pin another entry:
+A listed word can now name its dictionary entry (`key`) and the meaning lessons show (`meaning`, English and German),
+so the words that were held back for a misleading first gloss are listed again:
 
-- *sobremesa*: staying at the table to talk after a meal (first gloss "tablecloth").
-- *recreo*: the school break (first gloss "recreation").
-- *instituto*: secondary school (first gloss "institute").
-- *aprobar*: to pass an exam (first gloss "to approve").
-- *suspender*: to fail an exam (first gloss "to suspend").
-- *oposición* / *oposiciones*: the competitive exams for public jobs (first gloss "opposition").
-- *contenedor*: a street rubbish or recycling bin (first entry "containing").
-- *orgánico*: as in *basura orgánica*, food waste (first gloss "pertaining to an organism").
-- *compromiso*: a prior engagement, as an excuse (first gloss "commitment").
-- *táper*: a plastic food box (the entry only says "alternative spelling of tupper").
-- *vacaciones* (holidays) is not an entry at all; only the singular *vacación* exists.
+- Put back: *sobremesa* (cu-table; key `sobremesa|noun`, "after-meal chat at the table"), *compromiso* (cu-polite; key
+  `compromiso|noun`, "prior engagement"), *táper* (cu-home, beside *fiambrera*; "plastic food box"), *instituto*
+  ("secondary school"), *recreo* ("break (at school)"), *aprobar* ("to pass (an exam)"), *suspender* ("to fail (an
+  exam)") and *oposición* ("public-service exam", used as *oposiciones*) in cu-work, *contenedor* (key
+  `contenedor|noun`, "(rubbish) bin") and *orgánico* ("organic (waste)") in cu-today.
+- Meanings added to words already listed whose card was loose: *jornada* ("working day"), *concurso* ("quiz show,
+  game show"), *disfraz* ("costume"), *envase* ("packaging, container"), *restos* ("leftovers, food scraps").
+- New example lines so each of these words has a Spanish line in its unit: «Lo siento, no puedo: ya tengo un
+  compromiso.», «Mi hermano ha suspendido Física.», «Las cáscaras van al marrón, con la basura orgánica.»,
+  «Pasapalabra es un concurso de la tele.», «En carnaval mucha gente lleva disfraz.».
+- Still off the list: *vacaciones*, which is not an entry (only the singular *vacación* is, and a meaning cannot
+  change the headword the card shows).
+- 199 words; the gloss fill shows the course meaning (`[course] …`) for every word above, 0 unplaced.
 
 ## Left for the owner
 
@@ -107,5 +109,4 @@ The teachers' lists of what a learner would still miss, with a recommendation:
 - **Later, if at all:** summer culture (*veranear*, *chiringuitos*, *el fresco*), *la quiniela* and the ONCE, pets in
   cities, older people's lives (*centros de mayores*, Imserso trips), TV and radio habits, and adult paperwork
   (*centro de salud*, *empadronarse*, the *gestoría*).
-- `ATTRIBUTION.md` gives `sobremesa` as an example of a listed headword, but it is not listed (see above); the owner
-  may want another example there.
+- `ATTRIBUTION.md` gives `sobremesa` as an example of a listed headword; since contract 295 it is listed (cu-table).

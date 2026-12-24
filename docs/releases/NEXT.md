@@ -18,6 +18,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   others is unchanged; whoever passes on qinqin or runs a changed copy as a service for others must share its source
   under the same licence. Releases up to v0.14.0 keep MIT. The data packs and the content the project writes keep
   their own licences (`LICENSING.md`).
+- **Course words show the meaning the unit means.** A specialised course can now name the exact dictionary entry of a
+  word (Korean 약 is medicine, not anger) and the meaning its lessons show (Portuguese talão: receipt, not heel). The
+  travel and culture courses use it to bring back words they had to leave out.
+- **Base course words with the right meaning.** The Korean level lists now hold each homonym on its own (약 the
+  medicine and 약 "about", not only 약 anger), and the Portuguese and Spanish ones name the word they mean where a
+  spelling has several (*sumo* juice, not "highest"; *vale* "okay", not "voucher"; *de* the preposition, not the
+  letter): 78 Portuguese and 136 Spanish words. Needs the new `ko-levels`, `pt-levels` and `es-levels` data.
 - **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
   each get a specialised travel course beside the base course: 12 units from the airport and tickets to the café,
   shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences

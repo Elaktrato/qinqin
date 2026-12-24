@@ -347,3 +347,19 @@ infinitive is the card; names; English words; film interjections; Latin American
 only their rank is raised by *siento* and *casa*. All applied: A1 559, A2 803, B2 8 by hand, 483 kept out.
 
 Still to do: a person's look at the levels (humanReviewed: false).
+
+# Level keys: the word a shared form means (2026-12-24)
+
+pt-levels and es-levels name a word by its written form, and the server took the dictionary's first entry of that form,
+which is sometimes a rare sense: *sumo* "highest" for the juice, *teste* "(obsolete) witness", *rádio* radium; in
+Spanish *de*, *a*, *te*, *o* the letter names, *vale* "voucher" for "okay". `level-keys.tsv` (and `es/level-keys.tsv`)
+name the entry the list means for such a form; the build writes it as the level entry's `key` and refuses a key that
+is not a word of the words pack written as that form.
+
+**Method**: every levelled form with more than one entry (910 Portuguese, 888 Spanish) was shown with each entry's
+first meanings and the entry the server picked to an agent acting as a native-speaker teacher of European Portuguese,
+and one for the Spanish of Spain, who named the right entry only where the pick would mislead or puzzle a learner:
+78 Portuguese and 136 Spanish forms. Left alone on purpose: two everyday senses (*quarto*, *elétrico*; *tarde*,
+*cuarto*), an adjective and noun with one meaning, and forms with no entry for the learner meaning (*tais*, *câmara*,
+*termo*; *val*). The re-pointed entries got topic labels from a labeller agent (`scripts/topics/pt/batch-21.json`,
+`es/batch-19.json`, review "suggested", not yet reviewed by teachers). Reviewed by agents, not yet by a person.

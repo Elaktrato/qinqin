@@ -147,6 +147,14 @@
             "en": "I have nothing to declare.",
             "hr": "Nemam ništa za prijavu."
            }
+          },
+          {
+           "text": "Mein Abflug ist um 18 Uhr.",
+           "reading": "",
+           "translation": {
+            "en": "My flight leaves at 6 pm.",
+            "hr": "Moj let polijeće u 18 sati."
+           }
           }
          ]
         },
@@ -327,7 +335,13 @@
       "Koffer",
       "Flug",
       "Ankunft",
-      "Abflug",
+      {
+       "word": "Abflug",
+       "meaning": {
+        "en": "departure (flight)",
+        "hr": "odlazak (leta)"
+       }
+      },
       "Ausgang",
       "Eingang",
       "Zoll",
@@ -336,7 +350,13 @@
       "Urlaub",
       "Bordkarte",
       "abholen",
-      "Schalter"
+      {
+       "word": "Schalter",
+       "meaning": {
+        "en": "counter, desk",
+        "hr": "šalter"
+       }
+      }
      ]
     },
     {
@@ -400,6 +420,22 @@
            "translation": {
             "en": "I'd like a ticket to Zurich.",
             "hr": "Htjela bih kartu za Zürich."
+           }
+          },
+          {
+           "text": "Ein Billett nach Bern, bitte.",
+           "reading": "",
+           "translation": {
+            "en": "A ticket to Bern, please.",
+            "hr": "Jednu kartu za Bern, molim."
+           }
+          },
+          {
+           "text": "Ich kaufe die Fahrkarte am Automaten.",
+           "reading": "",
+           "translation": {
+            "en": "I'm buying the ticket at the machine.",
+            "hr": "Kupujem kartu na automatu."
            }
           }
          ]
@@ -695,17 +731,47 @@
       "Straßenbahn",
       "Fahrkarte",
       "Fahrschein",
-      "Billett",
+      {
+       "word": "Billett",
+       "meaning": {
+        "en": "ticket (Switzerland)",
+        "hr": "karta (u Švicarskoj)"
+       }
+      },
       "Rückfahrkarte",
-      "Gleis",
+      {
+       "word": "Gleis",
+       "meaning": {
+        "en": "track, platform",
+        "hr": "kolosijek, peron"
+       }
+      },
       "Abfahrt",
       "abfahren",
       "ankommen",
       "Haltestelle",
-      "Automat",
+      {
+       "word": "Automat",
+       "meaning": {
+        "en": "ticket machine",
+        "hr": "automat za karte"
+       }
+      },
       "umsteigen",
-      "entwerten",
-      "einfach",
+      {
+       "word": "entwerten",
+       "meaning": {
+        "en": "to validate (a ticket)",
+        "hr": "poništiti (kartu)"
+       }
+      },
+      {
+       "word": "einfach",
+       "meaning": {
+        "en": "one way, single",
+        "hr": "u jednom smjeru"
+       }
+      },
       "Kontrolle",
       "Sitzplatz"
      ]
@@ -771,6 +837,14 @@
            "translation": {
             "en": "No, it's very close.",
             "hr": "Ne, to je sasvim blizu."
+           }
+          },
+          {
+           "text": "Entschuldigung, wo ist die Kirche?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, where is the church?",
+            "hr": "Oprostite, gdje je crkva?"
            }
           }
          ]
@@ -984,7 +1058,13 @@
       "Ampel",
       "Straße",
       "Platz",
-      "weit",
+      {
+       "word": "weit",
+       "meaning": {
+        "en": "far",
+        "hr": "daleko"
+       }
+      },
       "nah",
       "Nähe",
       "Stadtplan",
@@ -992,7 +1072,13 @@
       "neben",
       "Kirche",
       "Brücke",
-      "Entschuldigung",
+      {
+       "word": "Entschuldigung",
+       "meaning": {
+        "en": "excuse me",
+        "hr": "oprostite"
+       }
+      },
       "zu Fuß"
      ]
     },
@@ -1357,14 +1443,26 @@
       "Schlüssel",
       "Frühstück",
       "Rezeption",
-      "Aufzug",
+      {
+       "word": "Aufzug",
+       "meaning": {
+        "en": "lift, elevator",
+        "hr": "dizalo, lift"
+       }
+      },
       "Handtuch",
       "Dusche",
       "Heizung",
       "Nacht",
       "Erdgeschoss",
       "kaputt",
-      "Stock",
+      {
+       "word": "Stock",
+       "meaning": {
+        "en": "floor, storey",
+        "hr": "kat"
+       }
+      },
       "Ferienwohnung",
       "laut"
      ]
@@ -1765,7 +1863,13 @@
       "vegetarisch",
       "Allergie",
       "lecker",
-      "frei",
+      {
+       "word": "frei",
+       "meaning": {
+        "en": "free (not taken)",
+        "hr": "slobodan (nije zauzet)"
+       }
+      },
       "getrennt",
       "zusammen",
       "Hauptgericht",
@@ -2152,14 +2256,26 @@
       "teuer",
       "Größe",
       "anprobieren",
-      "Umkleidekabine",
+      {
+       "word": "Umkleidekabine",
+       "meaning": {
+        "en": "changing room",
+        "hr": "kabina za presvlačenje"
+       }
+      },
       "Kasse",
       "bar",
       "Karte",
       "Bargeld",
       "Geldautomat",
       "Kassenbon",
-      "Pfand",
+      {
+       "word": "Pfand",
+       "meaning": {
+        "en": "deposit (on bottles)",
+        "hr": "povratna naknada"
+       }
+      },
       "Tüte",
       "Sackerl",
       "Geschäft",
@@ -2453,22 +2569,52 @@
      ],
      "words": [
       "Museum",
-      "Eintritt",
+      {
+       "word": "Eintritt",
+       "meaning": {
+        "en": "admission (fee)",
+        "hr": "ulaz, ulaznina"
+       }
+      },
       "Eintrittskarte",
       "Öffnungszeit",
-      "Führung",
+      {
+       "word": "Führung",
+       "meaning": {
+        "en": "guided tour",
+        "hr": "vođeni obilazak"
+       }
+      },
       "Ermäßigung",
       "Ausstellung",
-      "Schloss",
+      {
+       "word": "Schloss",
+       "meaning": {
+        "en": "palace, castle",
+        "hr": "dvorac"
+       }
+      },
       "Dom",
       "Altstadt",
       "Rathaus",
       "Aussicht",
       "fotografieren",
       "Foto",
-      "Blitz",
+      {
+       "word": "Blitz",
+       "meaning": {
+        "en": "flash (camera)",
+        "hr": "bljeskalica"
+       }
+      },
       "geöffnet",
-      "Ruhetag",
+      {
+       "word": "Ruhetag",
+       "meaning": {
+        "en": "closing day",
+        "hr": "neradni dan"
+       }
+      },
       "Feiertag"
      ]
     },
@@ -2938,6 +3084,14 @@
             "en": "Do I need a prescription for that?",
             "hr": "Treba li mi za to recept?"
            }
+          },
+          {
+           "text": "Ich brauche ein Pflaster.",
+           "reading": "",
+           "translation": {
+            "en": "I need a plaster.",
+            "hr": "Trebam flaster."
+           }
           }
          ]
         }
@@ -3060,6 +3214,14 @@
            "translation": {
             "en": "Get well soon!",
             "hr": "Brzo ozdravi!"
+           }
+          },
+          {
+           "text": "Gesundheit! – Danke.",
+           "reading": "",
+           "translation": {
+            "en": "Bless you! – Thank you.",
+            "hr": "Nazdravlje! – Hvala."
            }
           }
          ]
@@ -3188,7 +3350,13 @@
       "Apotheke",
       "Arzt",
       "Ärztin",
-      "Praxis",
+      {
+       "word": "Praxis",
+       "meaning": {
+        "en": "doctor's surgery",
+        "hr": "ordinacija"
+       }
+      },
       "Kopfschmerzen",
       "Fieber",
       "Husten",
@@ -3197,16 +3365,46 @@
       "Schmerzmittel",
       "Tablette",
       "Medikament",
-      "Rezept",
+      {
+       "word": "Rezept",
+       "meaning": {
+        "en": "prescription",
+        "hr": "recept"
+       }
+      },
       "Versicherung",
       "wehtun",
       "Bauch",
-      "Hals",
-      "Termin",
+      {
+       "word": "Hals",
+       "meaning": {
+        "en": "throat, neck",
+        "hr": "grlo, vrat"
+       }
+      },
+      {
+       "word": "Termin",
+       "meaning": {
+        "en": "appointment",
+        "hr": "termin"
+       }
+      },
       "Krankenhaus",
       "Notaufnahme",
-      "Pflaster",
-      "Gesundheit"
+      {
+       "word": "Pflaster",
+       "meaning": {
+        "en": "plaster (for a cut)",
+        "hr": "flaster"
+       }
+      },
+      {
+       "word": "Gesundheit",
+       "meaning": {
+        "en": "health; bless you!",
+        "hr": "zdravlje; nazdravlje!"
+       }
+      }
      ]
     },
     {
@@ -3561,9 +3759,21 @@
       "Handy",
       "Geldbeutel",
       "Tasche",
-      "Botschaft",
+      {
+       "word": "Botschaft",
+       "meaning": {
+        "en": "embassy",
+        "hr": "veleposlanstvo"
+       }
+      },
       "Konsulat",
-      "Anzeige",
+      {
+       "word": "Anzeige",
+       "meaning": {
+        "en": "police report",
+        "hr": "prijava (policiji)"
+       }
+      },
       "Unfall",
       "Krankenwagen",
       "Feuerwehr",
@@ -3632,6 +3842,14 @@
            "translation": {
             "en": "There's no signal here.",
             "hr": "Ovdje nema signala."
+           }
+          },
+          {
+           "text": "Ich möchte zehn Euro Guthaben aufladen.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to top up ten euros of credit.",
+            "hr": "Htio bih nadoplatiti deset eura kredita."
            }
           }
          ]
@@ -3917,13 +4135,37 @@
       "Akku",
       "Adapter",
       "anrufen",
-      "Nummer",
+      {
+       "word": "Nummer",
+       "meaning": {
+        "en": "number",
+        "hr": "broj"
+       }
+      },
       "Vorwahl",
       "Internet",
       "Verbindung",
-      "Empfang",
-      "Nachricht",
-      "Guthaben"
+      {
+       "word": "Empfang",
+       "meaning": {
+        "en": "reception (signal)",
+        "hr": "signal"
+       }
+      },
+      {
+       "word": "Nachricht",
+       "meaning": {
+        "en": "message",
+        "hr": "poruka"
+       }
+      },
+      {
+       "word": "Guthaben",
+       "meaning": {
+        "en": "credit (prepaid)",
+        "hr": "kredit (prepaid)"
+       }
+      }
      ]
     },
     {
@@ -3987,6 +4229,14 @@
            "translation": {
             "en": "I'd like my money back.",
             "hr": "Htjela bih povrat novca."
+           }
+          },
+          {
+           "text": "Ich möchte mich beschweren.",
+           "reading": "",
+           "translation": {
+            "en": "I'd like to make a complaint.",
+            "hr": "Želio bih se požaliti."
            }
           }
          ]
@@ -4273,12 +4523,30 @@
      ],
      "words": [
       "Verspätung",
-      "ausfallen",
+      {
+       "word": "ausfallen",
+       "meaning": {
+        "en": "to be cancelled",
+        "hr": "biti otkazan"
+       }
+      },
       "verpassen",
       "Anschluss",
       "Beschwerde",
-      "beschweren",
-      "falsch",
+      {
+       "word": "beschweren",
+       "meaning": {
+        "en": "to complain (sich beschweren)",
+        "hr": "žaliti se"
+       }
+      },
+      {
+       "word": "falsch",
+       "meaning": {
+        "en": "wrong",
+        "hr": "pogrešan"
+       }
+      },
       "Problem",
       "leider",
       "Erstattung",

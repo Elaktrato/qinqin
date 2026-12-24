@@ -143,6 +143,9 @@ type UnitWord struct {
 	Bopomofo string   `json:"bopomofo"`
 	Rank     *int     `json:"rank"`
 	Topics   []string `json:"topics"`
+	// Meaning is the meaning a specialised course names for its listed word, by explanation language, shown in
+	// place of the dictionary's first sense; absent when the course names none.
+	Meaning Title `json:"meaning,omitempty"`
 }
 
 // LessonSpec is one lesson of a unit. Words (words), Characters and Scripts (script), Point and Available (grammar)
@@ -278,11 +281,12 @@ type Counts struct {
 
 // candidate is one word that may enter the course.
 type candidate struct {
-	w      ListWord
-	level  int
-	rank   *int
-	order  int
-	topics []string
+	w       ListWord
+	meaning Title
+	level   int
+	rank    *int
+	order   int
+	topics  []string
 }
 
 // Fill fills the course's units (docs/contracts/courses/README.md "The fill rule"). It is deterministic: the same
@@ -354,7 +358,7 @@ func candidates(c *Course, in Input, src *Source) (map[int][]candidate, map[int]
 	names := map[int]string{}
 	seen := map[string]bool{}
 	for _, w := range c.listedWords() { // a listed word is taught where the course lists it, never again by level
-		if lw, ok := in.Listed[w]; ok {
+		if lw, ok := in.Listed[w.Spelling]; ok {
 			seen[lw.Key] = true
 		}
 	}
@@ -565,7 +569,7 @@ func fillUnit(u Unit, words []candidate, in Input, c *Course) FilledUnit {
 		if language != "zh" || lw.Taiwan == lw.Reading {
 			lw.Taiwan = ""
 		}
-		fu.Words = append(fu.Words, UnitWord{ListWord: lw, Bopomofo: bopomofoOf(cmp.Or(lw.Taiwan, lw.Reading), language), Rank: w.rank, Topics: w.topics})
+		fu.Words = append(fu.Words, UnitWord{ListWord: lw, Bopomofo: bopomofoOf(cmp.Or(lw.Taiwan, lw.Reading), language), Rank: w.rank, Topics: w.topics, Meaning: w.meaning})
 		keys = append(keys, w.w.Key)
 	}
 	notes := func(after string) {

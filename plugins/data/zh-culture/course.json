@@ -461,7 +461,12 @@
       "名字",
       "称呼",
       "女士",
-      "师傅",
+      {
+       "word": "师傅",
+       "meaning": {
+        "en": "master (polite address for workers)"
+       }
+      },
       "阿姨",
       "叔叔",
       "小名",
@@ -883,6 +888,12 @@
       }
      ],
      "words": [
+      {
+       "word": "面子",
+       "meaning": {
+        "en": "face (social standing)"
+       }
+      },
       "给面子",
       "丢面子",
       "谦虚",
@@ -1654,7 +1665,12 @@
       "敬酒",
       "请客",
       "买单",
-      "打包"
+      {
+       "word": "打包",
+       "meaning": {
+        "en": "to box up leftovers"
+       }
+      }
      ]
     }
    ]
@@ -2056,7 +2072,12 @@
       "家庭",
       "三代",
       "爷爷",
-      "姥姥",
+      {
+       "word": "奶奶",
+       "meaning": {
+        "en": "grandma (father's mother)"
+       }
+      },
       "外公",
       "外婆",
       "亲戚",
@@ -2065,7 +2086,12 @@
       "独生子女",
       "结婚",
       "婚礼",
-      "红包",
+      {
+       "word": "红包",
+       "meaning": {
+        "en": "red envelope (gift money)"
+       }
+      },
       "喜糖",
       "领证",
       "催婚",
@@ -2816,7 +2842,19 @@
       "送终",
       "手势",
       "招手",
-      "名片"
+      "名片",
+      {
+       "word": "红色",
+       "meaning": {
+        "en": "red (colour of luck)"
+       }
+      },
+      {
+       "word": "白色",
+       "meaning": {
+        "en": "white (colour of mourning)"
+       }
+      }
      ]
     },
     {
@@ -3186,7 +3224,12 @@
       "电视剧",
       "追剧",
       "综艺",
-      "弹幕",
+      {
+       "word": "弹幕",
+       "meaning": {
+        "en": "bullet comments (on videos)"
+       }
+      },
       "直播",
       "网红",
       "短视频",
@@ -3647,7 +3690,12 @@
       "中秋节",
       "月饼",
       "国庆节",
-      "黄金周",
+      {
+       "word": "黄金周",
+       "meaning": {
+        "en": "Golden Week (holiday week)"
+       }
+      },
       "风俗",
       "元旦"
      ]
@@ -4034,8 +4082,18 @@
       }
      ],
      "words": [
-      "北方",
-      "南方",
+      {
+       "word": "北方",
+       "meaning": {
+        "en": "the north (of China)"
+       }
+      },
+      {
+       "word": "南方",
+       "meaning": {
+        "en": "the south (of China)"
+       }
+      },
       "暖气",
       "东北",
       "西北",
@@ -4052,7 +4110,18 @@
       "城市",
       "农村",
       "老家",
-      "外地人"
+      {
+       "word": "外地人",
+       "meaning": {
+        "en": "person from elsewhere"
+       }
+      },
+      {
+       "word": "口音",
+       "meaning": {
+        "en": "accent"
+       }
+      }
      ]
     },
     {
