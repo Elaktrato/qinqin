@@ -204,6 +204,13 @@ func (s Store) writeInto(ctx context.Context, sub subject, dir string) (built, e
 	}
 	defer tx.Rollback()
 	w := newChunkWriter(dir, sub, chunkTarget)
+	// The writer's stages end on every way out, a panic of the caller's included.
+	ended := false
+	defer func() {
+		if !ended {
+			w.abort()
+		}
+	}()
 	b := built{dir: dir, sources: []Source{}}
 	if sub.isDictionary() {
 		b.items, err = writeDictionary(ctx, tx, sub.dictionary, w)
@@ -211,12 +218,15 @@ func (s Store) writeInto(ctx context.Context, sub subject, dir string) (built, e
 		b.items, b.sources, err = writeStrokes(ctx, tx, sub.language, w)
 	}
 	if err != nil {
-		w.close()
 		return built{}, err
 	}
+	ended = true // finish ends the stages
 	b.contentHash, b.chunks, b.bytes, err = w.finish()
+	if err != nil {
+		return built{}, err // the estimate may be cut short
+	}
 	b.deviceBytes = w.device.bytes()
-	return b, err
+	return b, nil
 }
 
 // commit moves a built directory into place as revision rev and makes it the subject's current file; every other
