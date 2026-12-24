@@ -26,6 +26,11 @@ var bundledSpecialList = []bundledSpecial{
 	{id: "zh-travel", language: "zh", grammarPack: "zh-grammar", languages: []string{"en"}},
 	{id: "es-travel", language: "es", grammarPack: "es-grammar", languages: []string{"en", "de"}},
 	{id: "de-travel", language: "de", grammarPack: "de-grammar-hr", languages: []string{"en", "hr"}},
+	{id: "ko-travel", language: "ko", grammarPack: "ko-grammar", languages: []string{"en", "de"}},
+	{id: "pt-travel", language: "pt", grammarPack: "pt-grammar", languages: []string{"en", "de"}},
+	{id: "ru-travel", language: "ru", grammarPack: "ru-grammar", languages: []string{"en", "de"}},
+	{id: "lt-travel", language: "lt", grammarPack: "lt-grammar", languages: []string{"en"}},
+	{id: "ms-travel", language: "ms", grammarPack: "ms-grammar", languages: []string{"en"}},
 }
 
 // TestBundledSpecialCourses checks the shipped specialised courses without a database: each loads and passes the

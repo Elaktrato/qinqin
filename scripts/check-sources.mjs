@@ -105,6 +105,11 @@ export const PROJECT_PACKS = [
 	'zh-travel',
 	'es-travel',
 	'de-travel',
+	'ko-travel',
+	'pt-travel',
+	'ru-travel',
+	'lt-travel',
+	'ms-travel',
 	'ja-exam-n1',
 	'ja-exam-n2',
 	'ja-exam-n3',
@@ -454,6 +459,7 @@ export const RUSSIAN_PACKS = {
 	'ru-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'ru-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
 	'ru-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ru-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'ru-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'commons-audio-ru': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
@@ -512,6 +518,7 @@ export const PORTUGUESE_PACKS = {
 	'pt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'pt-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
 	'pt-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'pt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'pt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
@@ -545,6 +552,7 @@ export const MALAY_PACKS = {
 	'ms-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'ms-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'ms-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ms-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'ms-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' }
 };
@@ -574,6 +582,7 @@ export const KOREAN_PACKS = {
 	'ko-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'ko-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
 	'ko-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ko-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'ko-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
@@ -599,7 +608,8 @@ export const LITHUANIAN_PACKS = {
 	'lt-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
 	'lt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'lt-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
+	'lt-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'lt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p and q). */
