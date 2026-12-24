@@ -23,14 +23,23 @@ var nonLatin = map[string]bool{"ja": true, "zh": true, "ko": true, "ru": true}
 var bundledSpecialList = []bundledSpecial{
 	{id: "ja-keigo", language: "ja", grammarPack: "ja-grammar", languages: []string{"en"}},
 	{id: "ja-travel", language: "ja", grammarPack: "ja-grammar", languages: []string{"en"}},
+	{id: "ja-culture", language: "ja", grammarPack: "ja-grammar", languages: []string{"en"}},
 	{id: "zh-travel", language: "zh", grammarPack: "zh-grammar", languages: []string{"en"}},
+	{id: "zh-culture", language: "zh", grammarPack: "zh-grammar", languages: []string{"en"}},
 	{id: "es-travel", language: "es", grammarPack: "es-grammar", languages: []string{"en", "de"}},
+	{id: "es-culture", language: "es", grammarPack: "es-grammar", languages: []string{"en", "de"}},
 	{id: "de-travel", language: "de", grammarPack: "de-grammar-hr", languages: []string{"en", "hr"}},
+	{id: "de-culture", language: "de", grammarPack: "de-grammar-hr", languages: []string{"en", "hr"}},
 	{id: "ko-travel", language: "ko", grammarPack: "ko-grammar", languages: []string{"en", "de"}},
+	{id: "ko-culture", language: "ko", grammarPack: "ko-grammar", languages: []string{"en", "de"}},
 	{id: "pt-travel", language: "pt", grammarPack: "pt-grammar", languages: []string{"en", "de"}},
+	{id: "pt-culture", language: "pt", grammarPack: "pt-grammar", languages: []string{"en", "de"}},
 	{id: "ru-travel", language: "ru", grammarPack: "ru-grammar", languages: []string{"en", "de"}},
+	{id: "ru-culture", language: "ru", grammarPack: "ru-grammar", languages: []string{"en", "de"}},
 	{id: "lt-travel", language: "lt", grammarPack: "lt-grammar", languages: []string{"en"}},
+	{id: "lt-culture", language: "lt", grammarPack: "lt-grammar", languages: []string{"en"}},
 	{id: "ms-travel", language: "ms", grammarPack: "ms-grammar", languages: []string{"en"}},
+	{id: "ms-culture", language: "ms", grammarPack: "ms-grammar", languages: []string{"en"}},
 }
 
 // TestBundledSpecialCourses checks the shipped specialised courses without a database: each loads and passes the

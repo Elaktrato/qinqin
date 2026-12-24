@@ -19,6 +19,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences
   to build and a short dialogue. Explained in English (Spanish, Korean, Portuguese and Russian also in German, German
   also in Croatian). Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
+- **Culture courses.** Every study language also gets a specialised culture course (A2–B1): greetings and names,
+  politeness, visiting a home, the table, family, school and work, gestures and superstitions, free time, the shape of
+  the year, regions and dialects, things everyone knows and life today, each with notes, the words of the topic,
+  sentences to build and a short reading text. Explained in English (Spanish, Korean, Portuguese and Russian also in
+  German, German also in Croatian). Reviewed by agents acting as native teachers, not yet by a person.
 - **Starter mode for Spanish (#207).** A Spanish workspace now gets Starter mode and its offer on Home: the 151
   everyday words of the Spanish of Spain with pictures (coche, zumo, móvil, patata …). Each card shows the picture and
   the noun with its article, so you learn its gender with it (el gato, la casa, las gafas, and el agua, as Spanish says

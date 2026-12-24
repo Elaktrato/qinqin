@@ -1,0 +1,11 @@
+{
+  "id": "ru-culture",
+  "name": "Russian culture",
+  "version": "1.0",
+  "type": "course",
+  "language": "ru",
+  "license": "CC-BY-4.0",
+  "attribution": "Russian culture: a specialised course (notes, word selection, sentences and reading texts) written for qinqin; qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). Reviewed by agents acting as native-speaker teachers, not yet by a person.",
+  "format": "course-json",
+  "notice": "Russian culture, a specialised course beside the Russian course and Travel Russian, written for qinqin and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: qinqin contributors, CC BY 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe course explains how people in Russia live, talk, eat and celebrate, for learners at about A2–B1, with explanations in English and German and stress marks on every Russian line. It holds its own explanation notes, the words it chose for each unit, sentences to build and short reading texts with their translations. The words are looked up in the dictionary installed on each server; it copies no level list. It reuses twelve lessons of the bundled ru-grammar pack (ru-grammar-de in German).\n\nThe course was reviewed by agents acting as native-speaker teachers, not yet by a person; corrections are welcome."
+}

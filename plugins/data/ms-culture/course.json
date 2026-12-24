@@ -1,0 +1,4499 @@
+{
+ "version": 1,
+ "language": "ms",
+ "kind": "special",
+ "title": {
+  "en": "Malaysian culture"
+ },
+ "about": {
+  "en": "How people live, talk, eat and celebrate in Malaysia. ≈ A2–B1."
+ },
+ "mark": "Budaya",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "sections": [
+  {
+   "id": "cu-people",
+   "level": null,
+   "title": {
+    "en": "People"
+   },
+   "units": [
+    {
+     "id": "cu-greetings",
+     "title": {
+      "en": "Greetings and names"
+     },
+     "grammar": [
+      "ms-grammar:b1-honorifics"
+     ],
+     "text": {
+      "title": "Hari pertama di pejabat",
+      "body": "Encik Rahman: Assalamualaikum, semua. Ini Lisa, rakan sekerja baharu kita dari Jerman.\nSemua: Waalaikumussalam. Selamat datang, Lisa!\nEncik Rahman: Lisa, ini Puan Hajah Rosnah, ketua bahagian kita.\nLisa: Selamat pagi, Puan Hajah. Gembira berkenalan dengan puan.\nPuan Rosnah: Selamat datang. Panggil saya Kak Ros sahaja.\nEncik Rahman: Yang ini Encik Tan Wei Ming. Dia jurutera.\nEncik Tan: Hai, Lisa. Panggil saya Wei Ming, atau Jason. Semua orang di sini panggil saya Jason.\nLisa: Baik, Jason. Encik Rahman, nama penuh encik siapa?\nEncik Rahman: Rahman bin Yusof. Yusof nama ayah saya, jadi jangan panggil saya Encik Yusof!\nLisa: Oh, begitu. Di Jerman, kami guna nama keluarga.\nEncik Rahman: Di sini lain sedikit. Orang Melayu biasanya tidak ada nama keluarga.\nLisa: Dan saya patut panggil encik apa?\nEncik Rahman: Di pejabat, Encik Rahman. Di kedai mamak, Abang Man pun boleh!",
+      "translation": {
+       "en": "Mr Rahman: Peace be upon you, everyone. This is Lisa, our new colleague from Germany.\nEveryone: And upon you be peace. Welcome, Lisa!\nMr Rahman: Lisa, this is Mrs Hajah Rosnah, the head of our department.\nLisa: Good morning, Mrs Hajah. Pleased to meet you.\nMrs Rosnah: Welcome. Just call me Kak Ros.\nMr Rahman: This is Mr Tan Wei Ming. He's an engineer.\nMr Tan: Hi, Lisa. Call me Wei Ming, or Jason. Everyone here calls me Jason.\nLisa: All right, Jason. Mr Rahman, what is your full name?\nMr Rahman: Rahman bin Yusof. Yusof is my father's name, so don't call me Mr Yusof!\nLisa: Oh, I see. In Germany we use family names.\nMr Rahman: It's a bit different here. Malays usually don't have a family name.\nLisa: And what should I call you?\nMr Rahman: At the office, Mr Rahman. At the mamak stall, Abang Man is fine too!"
+      }
+     },
+     "notes": [
+      {
+       "id": "salam",
+       "title": {
+        "en": "Salam: hands, nods and greetings"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The Malay handshake is called salam. It is soft, not a firm grip: you sentuh (touch) the other person's hand lightly, often with both hands, and then many people bring the right hand to the chest for a moment. The gesture means \"I greet you from the heart\". Between men, or between women, this is the normal greeting at work, at a wedding or at the mosque door.\n\nBetween a man and a woman it depends on the person. Many Muslim Malaysians do not shake hands with the opposite sex. They smile, nod and put a hand on the chest instead. The easy rule for a visitor: wait and see. If the other person offers a hand, take it; if they put a hand on their chest, do the same. Nobody is offended by a smile and a nod."
+         },
+         "examples": [
+          {
+           "text": "Assalamualaikum, Encik Rahman.",
+           "reading": "",
+           "translation": {
+            "en": "Peace be upon you, Mr Rahman."
+           }
+          },
+          {
+           "text": "Waalaikumussalam. Apa khabar?",
+           "reading": "",
+           "translation": {
+            "en": "And upon you be peace. How are you?"
+           }
+          },
+          {
+           "text": "Khabar baik, terima kasih.",
+           "reading": "",
+           "translation": {
+            "en": "Fine, thank you."
+           }
+          },
+          {
+           "text": "Dia tidak bersalam dengan lelaki, jadi dia senyum sahaja.",
+           "reading": "",
+           "translation": {
+            "en": "She doesn't shake hands with men, so she just smiles."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Muslims greet each other with \"Assalamualaikum\" (peace be upon you), and the answer is \"Waalaikumussalam\". You hear it at the door of a house, at the start of a speech, a meeting or a phone call. Chinese, Indian and other non-Muslim Malaysians often greet each other in their own language or in English (\"Hai\", \"Morning!\"); in Malay they say \"Selamat pagi\" (good morning), \"Hai\" or simply \"Apa khabar?\", and many Malays use these too with people of other faiths. A foreigner can always use the selamat greetings.\n\nYounger people show respect to older relatives with salam and cium tangan (kissing the hand): they take the older person's hand and touch it to the nose or forehead. Children do this to parents, grandparents, uncles and aunts, and often to a teacher. Hugs and cheek kisses are rare in public; close women friends or relatives sometimes touch cheeks, but a visitor is not expected to."
+         },
+         "examples": [
+          {
+           "text": "Selamat pagi, semua!",
+           "reading": "",
+           "translation": {
+            "en": "Good morning, everyone!"
+           }
+          },
+          {
+           "text": "Adik, salam dengan nenek dulu.",
+           "reading": "",
+           "translation": {
+            "en": "Go and greet Grandma first, little one."
+           }
+          },
+          {
+           "text": "Anak-anak mencium tangan ibu bapa mereka sebelum ke sekolah.",
+           "reading": "",
+           "translation": {
+            "en": "The children kiss their parents' hands before they go to school."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A woman greets you with a smile and puts her hand on her chest. What do you do?"
+         },
+         "answer": {
+          "en": "smile, nod and do the same"
+         },
+         "wrong": [
+          {
+           "en": "hold out your hand until she takes it"
+          },
+          {
+           "en": "kiss her on the cheek"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Someone says \"Assalamualaikum\". The answer is ..."
+         },
+         "answer": {
+          "en": "Waalaikumussalam."
+         },
+         "wrong": [
+          {
+           "en": "Selamat pagi."
+          },
+          {
+           "en": "Sama-sama."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is cium tangan?"
+         },
+         "answer": {
+          "en": "touching an older person's hand to your nose or forehead"
+         },
+         "wrong": [
+          {
+           "en": "a kiss on the cheek between friends"
+          },
+          {
+           "en": "a firm handshake at work"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "names",
+       "title": {
+        "en": "Names: bin, binti, family names and nicknames"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Most Malays have no family name. A Malay name is the person's own name, then bin (son of) or binti (daughter of), then the father's name: Ahmad bin Ismail, Nurul Aina binti Ahmad. So Ahmad's daughter does not share a surname with him, and a wife keeps her own name after marriage. You call Ahmad bin Ismail \"Encik Ahmad\", never \"Encik Ismail\": that is his father.\n\nChinese Malaysians put the family name first: Tan Mei Ling is Ms Tan, and friends call her Mei Ling. Many also have an English name (Jason Tan, Grace Lim). Indian Malaysians often use a/l (anak lelaki, son of) or a/p (anak perempuan, daughter of): Rajesh a/l Muthu is Encik Rajesh. In Sarawak an Iban name may use anak: Jimmy anak Jabu. In Sabah many Kadazandusun have a Christian given name and a family name: Mary Gimbang is Puan Mary."
+         },
+         "examples": [
+          {
+           "text": "Nama saya Ahmad bin Ismail.",
+           "reading": "",
+           "translation": {
+            "en": "My name is Ahmad bin Ismail."
+           }
+          },
+          {
+           "text": "Panggil saya Ahmad sahaja.",
+           "reading": "",
+           "translation": {
+            "en": "Just call me Ahmad."
+           }
+          },
+          {
+           "text": "Nama keluarga saya Tan.",
+           "reading": "",
+           "translation": {
+            "en": "My family name is Tan."
+           }
+          },
+          {
+           "text": "Siti ialah anak perempuan Encik Ahmad.",
+           "reading": "",
+           "translation": {
+            "en": "Siti is Mr Ahmad's daughter."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A title goes before the given name: Encik for a man, Puan for a married or older woman and also for a woman at work, Cik for a younger or unmarried woman (in parts of the east coast, also for a man). Teachers are Cikgu: pupils say \"Cikgu Aminah\" or just \"Cikgu\". A Muslim who has made the pilgrimage to Mecca may be called Haji (a man) or Hajah (a woman): Haji Osman, Hajah Fatimah. Datuk and Tan Sri are honours given by the King, the state rulers or the state governors; the wife of a Datuk is called Datin. On a letter or at an event, use these titles in full.\n\nIn daily life most people go by a short name. Muhammad Faizal becomes Faizal or Ijal, Nur Syafiqah becomes Fika, Rajeswari becomes Raji. People are called by family words even outside the family: abang and kakak for someone a little older, adik for someone younger, pak cik and mak cik for older men and women. A gelaran (a title, or a nickname) is part of how people place each other, so it is fine to ask: \"Saya patut panggil encik apa?\" (What should I call you, sir?)."
+         },
+         "examples": [
+          {
+           "text": "Selamat datang, Datuk.",
+           "reading": "",
+           "translation": {
+            "en": "Welcome, Datuk."
+           }
+          },
+          {
+           "text": "Haji Osman baru pulang dari Mekah.",
+           "reading": "",
+           "translation": {
+            "en": "Haji Osman has just come back from Mecca."
+           }
+          },
+          {
+           "text": "Kawan-kawan panggil dia Ijal.",
+           "reading": "",
+           "translation": {
+            "en": "His friends call him Ijal."
+           }
+          },
+          {
+           "text": "Saya patut panggil encik apa?",
+           "reading": "",
+           "translation": {
+            "en": "What should I call you, sir?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Ahmad bin Ismail is your colleague. How do you address him?"
+         },
+         "answer": {
+          "en": "Encik Ahmad"
+         },
+         "wrong": [
+          {
+           "en": "Encik Ismail"
+          },
+          {
+           "en": "Encik Bin"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which part of Tan Mei Ling is the family name?"
+         },
+         "answer": {
+          "en": "Tan"
+         },
+         "wrong": [
+          {
+           "en": "Mei"
+          },
+          {
+           "en": "Ling"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does binti mean in a name?"
+         },
+         "answer": {
+          "en": "daughter of"
+         },
+         "wrong": [
+          {
+           "en": "son of"
+          },
+          {
+           "en": "wife of"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do pupils call their teacher?"
+         },
+         "answer": {
+          "en": "Cikgu"
+         },
+         "wrong": [
+          {
+           "en": "Abang"
+          },
+          {
+           "en": "Datuk"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Nama",
+        "saya",
+        "Ahmad",
+        "bin",
+        "Ismail."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My name is Ahmad bin Ismail."
+       }
+      },
+      {
+       "tiles": [
+        "Panggil",
+        "saya",
+        "Ahmad",
+        "sahaja."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Just call me Ahmad."
+       }
+      },
+      {
+       "tiles": [
+        "Saya",
+        "patut",
+        "panggil",
+        "encik",
+        "apa?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What should I call you, sir?"
+       }
+      },
+      {
+       "tiles": [
+        "Dia",
+        "letak",
+        "tangan",
+        "di",
+        "dada."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "She puts her hand on her chest."
+       }
+      },
+      {
+       "tiles": [
+        "Gembira",
+        "berkenalan",
+        "dengan",
+        "encik."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Pleased to meet you, sir."
+       }
+      },
+      {
+       "tiles": [
+        "Adik,",
+        "salam",
+        "dengan",
+        "nenek",
+        "dulu."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Go and greet Grandma first, little one."
+       }
+      }
+     ],
+     "words": [
+      "salam",
+      "assalamualaikum",
+      "waalaikumussalam",
+      "apa khabar",
+      "selamat pagi",
+      "berkenalan",
+      "dada",
+      "sentuh",
+      "nama",
+      "gelaran",
+      "bin",
+      "binti",
+      "encik",
+      "puan",
+      "cik",
+      "cikgu",
+      "haji",
+      "abang",
+      "kakak",
+      "adik"
+     ]
+    },
+    {
+     "id": "cu-polite",
+     "title": {
+      "en": "Politeness and saying no"
+     },
+     "grammar": [
+      "ms-grammar:a2-want-to-do"
+     ],
+     "text": {
+      "title": "Ruangan Tanya Kak Nor",
+      "body": "Kak Nor yang dihormati,\nSaya Anna, dari Belanda. Saya bekerja di Kuala Lumpur. Minggu lepas saya ajak kawan pejabat saya, Aina, datang ke majlis hari jadi saya. Dia senyum dan berkata, \"Insya-Allah.\" Saya gembira, tetapi dia tidak datang. Esoknya dia minta maaf. Adakah dia marah dengan saya?\nAnna\n\nAnna yang baik,\nJangan risau, Aina tidak marah. Di Malaysia, ramai orang segan berkata \"tidak\" secara terus. Mereka tidak mahu kawan rasa kecewa. Jadi mereka berkata \"Tengoklah dulu\", \"Mungkin\" atau \"Insya-Allah\". Bagi ramai orang Islam, \"Insya-Allah\" ialah niat yang ikhlas: mungkin Aina memang mahu datang, tetapi ada hal lain. Dengar nada suaranya. Kalau dia berkata, \"Insya-Allah, saya datang pukul lapan,\" itu biasanya ya. Kalau dia hanya senyum, mungkin dia tidak pasti.\nLain kali, cuba tanya dengan lembut: \"Boleh tak awak datang? Kalau tak boleh, tak apa.\" Ayat \"tak apa\" itu penting. Kawan awak tidak akan rasa malu untuk menjawab.\nSalam sayang,\nKak Nor",
+      "translation": {
+       "en": "Dear Kak Nor,\nI'm Anna, from the Netherlands. I work in Kuala Lumpur. Last week I invited my office friend, Aina, to my birthday party. She smiled and said, \"Insya-Allah.\" I was happy, but she didn't come. The next day she apologised. Is she angry with me?\nAnna\n\nDear Anna,\nDon't worry, Aina isn't angry. In Malaysia many people feel awkward saying \"no\" directly. They don't want a friend to feel disappointed. So they say \"Let's see\", \"Maybe\" or \"Insya-Allah\". For many Muslims, \"Insya-Allah\" is a sincere intention: perhaps Aina really wanted to come, but something else came up. Listen to the tone of voice. If she says, \"Insya-Allah, I'll come at eight,\" that is usually a yes. If she only smiles, she may not be sure.\nNext time, try asking gently: \"Can you come? If you can't, that's fine.\" The words \"that's fine\" matter. Your friend won't feel embarrassed to answer.\nWarm regards,\nKak Nor"
+      }
+     },
+     "notes": [
+      {
+       "id": "budi",
+       "title": {
+        "en": "Budi bahasa: respect in words"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Malaysians value budi bahasa: good manners, shown in a gentle voice and careful words. Being sopan (polite) and showing hormat (respect) to older people matters more than being quick or clever. Someone who is rude, interrupts elders or shouts is called kurang ajar, literally \"not taught enough\", which is a strong word.\n\nRespect starts with \"you\". With friends of the same age people say awak or kamu; aku and kau (I and you) are for close friends and family and sound rough to strangers in most of the peninsula. In Sabah aku and kau are everyday words and not rude; in Sarawak people say kamek and kitak (more in the unit on regions). With anyone older or anyone you do not know, use a title or a family word instead of \"you\": \"Puan nak minum apa?\", \"Pak cik dari mana?\". Use saya for I.\n\nPlease has several forms: sila is formal (signs, officials, a speech), silakan means \"go ahead, help yourself\", jemput is an invitation (jemput makan, please eat) and tolong asks for help."
+         },
+         "examples": [
+          {
+           "text": "Puan nak minum apa?",
+           "reading": "",
+           "translation": {
+            "en": "What would you like to drink, madam?"
+           }
+          },
+          {
+           "text": "Pak cik tinggal di mana?",
+           "reading": "",
+           "translation": {
+            "en": "Where do you live, sir? (to an older man)"
+           }
+          },
+          {
+           "text": "Jangan cakap begitu. Itu kurang ajar.",
+           "reading": "",
+           "translation": {
+            "en": "Don't talk like that. That's rude."
+           }
+          },
+          {
+           "text": "Dia sangat sopan dengan orang tua.",
+           "reading": "",
+           "translation": {
+            "en": "He is very polite to older people."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Two feelings shape many conversations: segan and malu. Segan is a shy reluctance: people are segan to ask a busy person for help, to take the last piece of cake or to say they did not understand. Malu covers shy, embarrassed and ashamed; here it means shame or embarrassment, especially in front of others, and memalukan is to embarrass someone. Because of both, many people avoid putting someone on the spot.\n\nSo criticism is usually given in private and softly. To tegur someone is to point out a mistake; a good tegur is quiet, often starts with \"Maaf, ...\" and ends with a smile. Asking a question politely is easier with \"boleh tak\" or \"tolong\": \"Boleh tak saya tanya sesuatu?\"."
+         },
+         "examples": [
+          {
+           "text": "Saya segan nak tanya dia.",
+           "reading": "",
+           "translation": {
+            "en": "I feel awkward asking him."
+           }
+          },
+          {
+           "text": "Dia malu kerana buat silap di depan semua orang.",
+           "reading": "",
+           "translation": {
+            "en": "She was embarrassed because she made a mistake in front of everyone."
+           }
+          },
+          {
+           "text": "Jangan memalukan dia di depan orang.",
+           "reading": "",
+           "translation": {
+            "en": "Don't embarrass him in front of other people."
+           }
+          },
+          {
+           "text": "Maaf, boleh tak saya tanya sesuatu?",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, may I ask something?"
+           }
+          },
+          {
+           "text": "Tolong tunggu sekejap, ya.",
+           "reading": "",
+           "translation": {
+            "en": "Please wait a moment."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does kurang ajar mean?"
+         },
+         "answer": {
+          "en": "rude, badly brought up"
+         },
+         "wrong": [
+          {
+           "en": "not very clever"
+          },
+          {
+           "en": "a little shy"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You speak to an older man you don't know. Which word is best for \"you\"?"
+         },
+         "answer": {
+          "en": "pak cik"
+         },
+         "wrong": [
+          {
+           "en": "kau"
+          },
+          {
+           "en": "aku"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Your colleague doesn't ask the boss for help because she feels shy and awkward. She is ..."
+         },
+         "answer": {
+          "en": "segan"
+         },
+         "wrong": [
+          {
+           "en": "sopan"
+          },
+          {
+           "en": "kurang ajar"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "no",
+       "title": {
+        "en": "Saying no without saying no"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A direct \"tidak\" to an invitation or a request can sound cold. Many Malaysians soften a no, or say something that a Malaysian hears as no:\n\n- \"Tengoklah dulu.\" (Let's see first.)\n- \"Nanti saya fikirkan.\" (I'll think about it.)\n- \"Mungkin lain kali.\" (Maybe another time.)\n- \"Susah sikitlah.\" (That's a bit difficult.)\n- \"Insya-Allah.\" (If God wills.) Said by Muslims about any plan, it can be a real yes or a polite maybe; the tone and what comes next tell you which. For many Muslims it is a sincere promise, and using it as an excuse is frowned on, so take it as a real intention (niat) unless other signs say otherwise.\n\nRead the signs: a long pause, a laugh and \"tengoklah\" usually mean no, and pushing for a clear answer makes everyone feel malu. When you say no yourself, add a reason and a thank-you."
+         },
+         "examples": [
+          {
+           "text": "Jom makan malam dengan kami!",
+           "reading": "",
+           "translation": {
+            "en": "Come and have dinner with us!"
+           }
+          },
+          {
+           "text": "Terima kasih, tapi malam ini saya tak boleh. Mungkin lain kali.",
+           "reading": "",
+           "translation": {
+            "en": "Thank you, but I can't tonight. Maybe another time."
+           }
+          },
+          {
+           "text": "Tengoklah dulu, ya.",
+           "reading": "",
+           "translation": {
+            "en": "Let's see, OK?"
+           }
+          },
+          {
+           "text": "Insya-Allah, saya datang.",
+           "reading": "",
+           "translation": {
+            "en": "God willing, I'll come."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Offers are often refused once before they are accepted: the host offers food, the guest says \"Tak payahlah, susah-susah saja\" (Don't trouble yourself; tak payah = no need, don't bother), and the host offers again. If you really want to decline, say no kindly twice. A thank-you is \"Terima kasih\"; the answer is \"Sama-sama\" or, among friends, \"Tak apa\".\n\nApologies are frequent and small: \"Maaf, ya\", \"Minta maaf, saya lambat\". At Hari Raya, Muslims ask each other's forgiveness for everything of the past year with \"Maaf zahir dan batin\". \"Tak apa\" (never mind, it's fine) smooths over many small problems; people use it so often that it has become a kind of attitude: don't make a fuss."
+         },
+         "examples": [
+          {
+           "text": "Jemputlah makan lagi.",
+           "reading": "",
+           "translation": {
+            "en": "Please, have some more."
+           }
+          },
+          {
+           "text": "Tak payah, saya dah kenyang.",
+           "reading": "",
+           "translation": {
+            "en": "No need, I'm already full."
+           }
+          },
+          {
+           "text": "Minta maaf, saya lambat.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry I'm late."
+           }
+          },
+          {
+           "text": "Tak apa, kami pun baru sampai.",
+           "reading": "",
+           "translation": {
+            "en": "That's fine, we've only just arrived too."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A colleague answers your invitation with a pause and \"Tengoklah dulu.\" What does it usually mean?"
+         },
+         "answer": {
+          "en": "probably no"
+         },
+         "wrong": [
+          {
+           "en": "a definite yes"
+          },
+          {
+           "en": "come earlier"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Someone says \"Terima kasih\". You answer ..."
+         },
+         "answer": {
+          "en": "Sama-sama."
+         },
+         "wrong": [
+          {
+           "en": "Minta maaf."
+          },
+          {
+           "en": "Tengoklah dulu."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The host offers more food and you are full. What do you say?"
+         },
+         "answer": {
+          "en": "Tak payah, saya dah kenyang."
+         },
+         "wrong": [
+          {
+           "en": "Kurang ajar."
+          },
+          {
+           "en": "Insya-Allah, saya datang."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Maaf,",
+        "boleh",
+        "tak",
+        "saya",
+        "tanya",
+        "sesuatu?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Sorry, may I ask something?"
+       }
+      },
+      {
+       "tiles": [
+        "Terima",
+        "kasih,",
+        "tapi",
+        "saya",
+        "tak",
+        "boleh."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Thank you, but I can't."
+       }
+      },
+      {
+       "tiles": [
+        "Mungkin",
+        "lain",
+        "kali,",
+        "ya."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Maybe another time, OK?"
+       }
+      },
+      {
+       "tiles": [
+        "Minta",
+        "maaf,",
+        "saya",
+        "lambat."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Sorry I'm late."
+       }
+      },
+      {
+       "tiles": [
+        "Saya",
+        "segan",
+        "nak",
+        "tanya",
+        "dia."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I feel awkward asking him."
+       }
+      },
+      {
+       "tiles": [
+        "Silakan",
+        "duduk,",
+        "puan."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please sit down, madam."
+       }
+      }
+     ],
+     "words": [
+      "hormat",
+      "sopan",
+      "budi",
+      "kurang ajar",
+      "segan",
+      "memalukan",
+      "tolong",
+      "sila",
+      "silakan",
+      "jemput",
+      "maaf",
+      "minta maaf",
+      "terima kasih",
+      "tak apa",
+      "mungkin",
+      "niat",
+      "kecewa"
+     ]
+    },
+    {
+     "id": "cu-home",
+     "title": {
+      "en": "Visiting a home"
+     },
+     "grammar": [
+      "ms-grammar:b1-sequence"
+     ],
+     "text": {
+      "title": "Blog Mia: Kali pertama ke rumah keluarga Malaysia",
+      "body": "Semalam saya melawat rumah kawan saya, Farah, di Shah Alam. Ini kali pertama saya menjadi tetamu di rumah keluarga Malaysia.\n\nMula-mula, saya membeli sekotak kuih di kedai yang ada logo halal. Kemudian saya naik Grab ke rumah Farah. Di depan pintu, ada banyak kasut dan selipar. Saya pun buka kasut saya.\n\nIbu Farah membuka pintu dan berkata, \"Jemput masuk!\" Saya memberi kuih itu dengan tangan kanan. Dia tidak membukanya, tetapi dia senyum dan berkata, \"Susah-susah saja.\" Lalu kami duduk di ruang tamu. Adik Farah membawa air sirap merah. Warnanya cantik, dan rasanya manis sekali!\n\nSelepas itu, kami makan nasi dan kari ayam. Ayah Farah bertanya tentang negara saya. Saya cuba bercakap bahasa Melayu, dan semua orang ketawa dengan gembira.\n\nAkhirnya, pukul sepuluh malam, saya berkata, \"Saya minta diri dulu.\" Ibu Farah berkata, \"Awalnya!\" Tetapi dia memberi saya sebekas rendang untuk dibawa pulang. Saya bersalam dengan Farah dan ibunya, dan senyum kepada ayahnya.\n\nPengalaman yang sangat manis. Lain kali, saya mahu belajar membuat kuih!",
+      "translation": {
+       "en": "Yesterday I visited my friend Farah's home in Shah Alam. It was the first time I'd been a guest in a Malaysian family's home.\n\nFirst, I bought a box of kuih at a shop with a halal logo. Then I took a Grab to Farah's house. In front of the door there were lots of shoes and slippers. So I took my shoes off too.\n\nFarah's mother opened the door and said, \"Come in!\" I gave her the kuih with my right hand. She didn't open it, but she smiled and said, \"You shouldn't have.\" Then we sat in the living room. Farah's younger sister brought red rose syrup. The colour was pretty, and it tasted very sweet!\n\nAfter that we ate rice and chicken curry. Farah's father asked about my country. I tried to speak Malay, and everyone laughed happily.\n\nFinally, at ten in the evening, I said, \"I'll take my leave now.\" Farah's mother said, \"So early!\" But she gave me a box of rendang to take home. I shook hands with Farah and her mother, and smiled at her father.\n\nA very sweet experience. Next time I want to learn to make kuih!"
+      }
+     },
+     "notes": [
+      {
+       "id": "door",
+       "title": {
+        "en": "At the door: shoes, salam and a small gift"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In almost every Malaysian home, Malay, Chinese, Indian or Kadazan, you take your shoes off before you go in. Look at the pile of kasut and selipar by the door and add yours. Inside, people walk barefoot or in socks; the lantai (floor) is kept very clean because families often sit and even eat on it. In a Malay home there may be no chairs in one room, only a tikar (mat) or a carpet.\n\nAt a Muslim home, a guest says \"Assalamualaikum\" at the door; others say \"Helo\" or knock. The tuan rumah (literally the house owner; here, the host) answers \"Jemput masuk\" (please come in), then \"Jemput duduk\" (please sit down). Wait to be invited before you sit."
+         },
+         "examples": [
+          {
+           "text": "Tolong buka kasut di luar, ya.",
+           "reading": "",
+           "translation": {
+            "en": "Please take your shoes off outside."
+           }
+          },
+          {
+           "text": "Jemput masuk, jemput masuk!",
+           "reading": "",
+           "translation": {
+            "en": "Come in, come in!"
+           }
+          },
+          {
+           "text": "Jemput duduk. Nak minum apa?",
+           "reading": "",
+           "translation": {
+            "en": "Have a seat. What would you like to drink?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A guest rarely comes empty-handed. A small gift for the house (buah tangan, literally \"fruit of the hand\") is normal: a box of kuih or biskut (biscuits), a cake or a bag of fruit. For a Muslim family the food must be halal, and alcohol is never a gift. For a Chinese family, oranges or other fruit are a good choice. Give the hadiah with your right hand or with both hands.\n\nThe host often puts the gift aside without opening it. That is polite, not cold: it shows the visit matters more than the present. Do not ask them to open it."
+         },
+         "examples": [
+          {
+           "text": "Ini sedikit buah tangan untuk puan.",
+           "reading": "",
+           "translation": {
+            "en": "Here's a little something for you, madam."
+           }
+          },
+          {
+           "text": "Susah-susah saja! Terima kasih.",
+           "reading": "",
+           "translation": {
+            "en": "You shouldn't have! Thank you."
+           }
+          },
+          {
+           "text": "Kami bawa sekotak kuih dan buah-buahan.",
+           "reading": "",
+           "translation": {
+            "en": "We brought a box of kuih and some fruit."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where do your shoes go when you visit a home?"
+         },
+         "answer": {
+          "en": "outside the door, with the others"
+         },
+         "wrong": [
+          {
+           "en": "on, until the host says otherwise"
+          },
+          {
+           "en": "in your bag, inside the house"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which gift is never right for a Muslim family?"
+         },
+         "answer": {
+          "en": "a bottle of wine"
+         },
+         "wrong": [
+          {
+           "en": "a box of kuih"
+          },
+          {
+           "en": "a bag of fruit"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The host puts your gift aside unopened. This means ..."
+         },
+         "answer": {
+          "en": "nothing bad: it is polite"
+         },
+         "wrong": [
+          {
+           "en": "the host doesn't like it"
+          },
+          {
+           "en": "you should open it yourself"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "guest",
+       "title": {
+        "en": "Being a good guest, and leaving"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A drink comes almost at once: sweet tea, coffee or a glass of sirap (rose syrup). Accept it and take at least a sip, even if you are not thirsty; refusing everything can look as if you do not want to stay. When food is served, wait until the host says \"Jemput makan\". Taste a little of each dish and praise the hidangan (the food served): \"Sedapnya!\".\n\nWhen you sit on the floor, men often sit cross-legged and women with their legs folded to one side. Try not to point your feet at anyone, and do not step over people or over food on the floor. When you walk past seated people, bend a little and say \"Tumpang lalu\" (excuse me, may I pass), with your right arm low in front of you."
+         },
+         "examples": [
+          {
+           "text": "Jemput minum, jangan segan.",
+           "reading": "",
+           "translation": {
+            "en": "Have a drink, don't be shy."
+           }
+          },
+          {
+           "text": "Sedapnya kuih ini! Puan buat sendiri?",
+           "reading": "",
+           "translation": {
+            "en": "This kuih is delicious! Did you make it yourself?"
+           }
+          },
+          {
+           "text": "Tumpang lalu, pak cik.",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, may I pass, sir."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Leaving takes a little time. Say that you would like to go: \"Saya minta diri dulu\" (I'd like to take my leave) or, more casually, \"Saya balik dulu, ya\". The host may say \"Awalnya!\" (So early!) even after three hours: it is a kindness, not an order to stay. Shake hands or say goodbye to everyone, especially the oldest people in the room.\n\nOften the host gives you food to take home. Thank them again at the door. A short message the next day (\"Terima kasih atas jemputan semalam\") is a nice touch. In the countryside, guests who arrive without warning are still welcome; in cities most people send a message first.\n\nIn Sarawak you may visit a rumah panjang (longhouse): greet the tuai rumah (headman) first, and sit with the family on the ruai, the long shared veranda. You may be offered tuak (rice wine); if you do not drink alcohol, say so with a smile and a thank-you, and that is accepted."
+         },
+         "examples": [
+          {
+           "text": "Saya minta diri dulu, ya.",
+           "reading": "",
+           "translation": {
+            "en": "I'll take my leave now."
+           }
+          },
+          {
+           "text": "Awalnya! Duduklah dulu.",
+           "reading": "",
+           "translation": {
+            "en": "So early! Stay a little longer."
+           }
+          },
+          {
+           "text": "Terima kasih atas jemputan semalam.",
+           "reading": "",
+           "translation": {
+            "en": "Thank you for having us yesterday."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "The host brings you a drink but you aren't thirsty. What is best?"
+         },
+         "answer": {
+          "en": "take at least a sip"
+         },
+         "wrong": [
+          {
+           "en": "say no and push it away"
+          },
+          {
+           "en": "ask for water instead"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you say you'd like to leave, politely?"
+         },
+         "answer": {
+          "en": "Saya minta diri dulu."
+         },
+         "wrong": [
+          {
+           "en": "Jemput masuk."
+          },
+          {
+           "en": "Tumpang lalu."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You walk past people sitting on the floor. You say ..."
+         },
+         "answer": {
+          "en": "Tumpang lalu."
+         },
+         "wrong": [
+          {
+           "en": "Jemput duduk."
+          },
+          {
+           "en": "Awalnya!"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Tolong",
+        "buka",
+        "kasut",
+        "di",
+        "luar."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please take your shoes off outside."
+       }
+      },
+      {
+       "tiles": [
+        "Jemput",
+        "masuk,",
+        "jemput",
+        "duduk."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please come in and sit down."
+       }
+      },
+      {
+       "tiles": [
+        "Ini",
+        "sedikit",
+        "buah",
+        "tangan",
+        "untuk",
+        "puan."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Here's a little something for you, madam."
+       }
+      },
+      {
+       "tiles": [
+        "Sedapnya",
+        "kuih",
+        "ini!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "This kuih is delicious!"
+       }
+      },
+      {
+       "tiles": [
+        "Saya",
+        "minta",
+        "diri",
+        "dulu,",
+        "ya."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'll take my leave now."
+       }
+      },
+      {
+       "tiles": [
+        "Kami",
+        "mohon",
+        "diri",
+        "dulu."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "We'll take our leave now. (formal)"
+       }
+      }
+     ],
+     "words": [
+      "kasut",
+      "selipar",
+      "pintu",
+      "lantai",
+      "tikar",
+      "tetamu",
+      "tuan rumah",
+      "melawat",
+      "hadiah",
+      "buah",
+      "kuih",
+      "biskut",
+      "sirap",
+      "hidangan",
+      "duduk",
+      "mohon"
+     ]
+    },
+    {
+     "id": "cu-table",
+     "title": {
+      "en": "Food and the table"
+     },
+     "grammar": [
+      "ms-grammar:a2-doubling"
+     ],
+     "text": {
+      "title": "Makan, makan dan makan lagi",
+      "body": "Orang Malaysia suka makan. Kalau kawan berjumpa, soalan pertama selalunya, \"Dah makan?\" Soalan ini bukan tentang perut sahaja. Maksudnya, \"Awak sihat? Saya ambil berat tentang awak.\"\n\nHari biasa bermula dengan sarapan. Ramai orang makan nasi lemak, roti canai atau roti bakar dengan telur separuh masak. Tengah hari, pekerja pejabat beramai-ramai pergi ke gerai berdekatan untuk makan nasi campur. Petang, ada minum petang dengan kuih-muih. Malam pula, keluarga makan bersama di rumah atau di pusat penjaja.\n\nDi rumah, nasi diletakkan di dalam pinggan setiap orang, tetapi lauk-pauk dikongsi di tengah meja. Ramai orang makan dengan tangan kanan. Ada juga yang guna sudu dan garpu, dan ada yang guna penyepit.\n\nMakanan di Malaysia juga menunjukkan kepelbagaian. Orang Islam makan makanan halal sahaja, jadi kawan-kawan yang berlainan agama selalu memilih kedai halal supaya semua boleh makan bersama.\n\nSelepas makan, siapa yang bayar? Biasanya orang yang mengajak atau orang yang paling tua. Dia akan berkata, \"Saya belanja!\" Lain kali, giliran kawannya pula.",
+      "translation": {
+       "en": "Malaysians love to eat. When friends meet, the first question is often, \"Have you eaten?\" This question isn't only about the stomach. It means, \"Are you well? I care about you.\"\n\nAn ordinary day starts with breakfast. Many people eat nasi lemak, roti canai or toast with soft-boiled eggs. At lunchtime, office workers go in groups to a nearby stall to eat mixed rice. In the afternoon there's afternoon tea with all kinds of kuih. In the evening, families eat together at home or at a hawker centre.\n\nAt home, rice is put on each person's plate, but the dishes are shared in the middle of the table. Many people eat with their right hand. Some use a spoon and fork, and some use chopsticks.\n\nFood in Malaysia also shows the country's diversity. Muslims eat only halal food, so friends of different faiths often choose a halal place so that everyone can eat together.\n\nAfter the meal, who pays? Usually the person who invited or the oldest person. He or she will say, \"My treat!\" Next time, it's the friend's turn."
+      }
+     },
+     "notes": [
+      {
+       "id": "rice",
+       "title": {
+        "en": "Rice, lauk and the right hand"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A Malaysian meal is built around rice. Each person has a plate of nasi, and the lauk (the dishes that go with rice: curry, fish, vegetables, an egg) stand in the middle for everyone. You take a little lauk at a time with the serving spoon, put it on your rice and eat. Sambal, a chilli paste, is on many tables. \"Dah makan?\" (Have you eaten?) is a common greeting: food is a way to care for people.\n\nHow people eat depends on the food and the place. Many Malays and Indians eat rice with the fingers of the right hand, especially at home; the left (kiri) hand stays off the food because it is used for washing. Before and after, you wash your hands at the sink or with a jug of water and a bowl at the table. Elsewhere people eat with a spoon in the right hand and a fork in the left, and use the fork to push food onto the spoon. Chinese food is often eaten with chopsticks (penyepit) and a spoon."
+         },
+         "examples": [
+          {
+           "text": "Jemput makan, jangan malu-malu.",
+           "reading": "",
+           "translation": {
+            "en": "Please eat, don't be shy."
+           }
+          },
+          {
+           "text": "Ambil lauk lagi.",
+           "reading": "",
+           "translation": {
+            "en": "Take some more of the dishes."
+           }
+          },
+          {
+           "text": "Saya basuh tangan dulu.",
+           "reading": "",
+           "translation": {
+            "en": "I'll wash my hands first."
+           }
+          },
+          {
+           "text": "Ramai orang Melayu makan dengan tangan, terutama di rumah.",
+           "reading": "",
+           "translation": {
+            "en": "Many Malays eat with their hands, especially at home."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Some rules come from faith. Muslims eat only halal food and do not eat pork or drink alcohol; many Hindus do not eat beef, and some are vegetarian; many Buddhists eat vegetarian food on certain days. When friends of different faiths eat together, they usually choose a halal place so that everyone can join. In Sabah and Sarawak, where many people are Christian, non-halal food is common too, and a coffee shop often has halal and non-halal stalls side by side. Haram (forbidden) is the opposite of halal.\n\nDo not start before the oldest person or the host. Leaving a little food is fine, but a full plate left untouched looks wasteful. Air tangan, literally \"water of the hand\", is the special taste of home cooking made by someone you love, usually a mother: \"Rindu air tangan mak\" (I miss Mum's cooking)."
+         },
+         "examples": [
+          {
+           "text": "Makanan ini halal, semua boleh makan.",
+           "reading": "",
+           "translation": {
+            "en": "This food is halal; everyone can eat it."
+           }
+          },
+          {
+           "text": "Babi haram bagi orang Islam.",
+           "reading": "",
+           "translation": {
+            "en": "Pork is forbidden for Muslims."
+           }
+          },
+          {
+           "text": "Saya rindu air tangan mak.",
+           "reading": "",
+           "translation": {
+            "en": "I miss my mum's cooking."
+           }
+          },
+          {
+           "text": "Selamat menjamu selera!",
+           "reading": "",
+           "translation": {
+            "en": "Enjoy your meal!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "At home, which hand do many Malays and Indians eat rice with?"
+         },
+         "answer": {
+          "en": "the right hand"
+         },
+         "wrong": [
+          {
+           "en": "the left hand"
+          },
+          {
+           "en": "either hand"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What are lauk?"
+         },
+         "answer": {
+          "en": "the dishes that go with rice"
+         },
+         "wrong": [
+          {
+           "en": "the spoon and fork"
+          },
+          {
+           "en": "the dessert"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does air tangan mean?"
+         },
+         "answer": {
+          "en": "the taste of home cooking by someone you love"
+         },
+         "wrong": [
+          {
+           "en": "the water for washing hands"
+          },
+          {
+           "en": "a hand gesture before eating"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "day",
+       "title": {
+        "en": "A day of meals, and who pays"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Many people eat more than three times a day, little and often, and much of it outside the home. A normal day might look like this:\n\n- Sarapan (breakfast): nasi lemak, roti canai or toast with kaya (coconut jam) and soft-boiled eggs at a kopitiam.\n- Makan tengah hari (lunch): nasi campur (mixed rice; \"economy rice\" in Singapore English), a plate of rice with lauk you choose at a stall, or noodles.\n- Minum petang (afternoon tea): tea or coffee with kuih or banana fritters (goreng pisang).\n- Makan malam (dinner): at home with the family, or at a hawker centre.\n- Supper: late at night, friends meet at a mamak for teh tarik and roti, often while watching football.\n\nFood is everywhere and cheap, so many families in cities cook less than their parents did."
+         },
+         "examples": [
+          {
+           "text": "Pagi-pagi lagi kedai kopi itu sudah penuh.",
+           "reading": "",
+           "translation": {
+            "en": "That coffee shop is already full early in the morning."
+           }
+          },
+          {
+           "text": "Tengah hari saya makan nasi campur.",
+           "reading": "",
+           "translation": {
+            "en": "At lunchtime I have mixed rice."
+           }
+          },
+          {
+           "text": "Jom minum petang!",
+           "reading": "",
+           "translation": {
+            "en": "Let's go for afternoon tea!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Who pays? Usually the person who invited, the oldest person or the one who earns most. \"Saya belanja\" means \"my treat\" (belanja also means expense; here it is to treat someone), and friends sometimes argue politely over the bill. Next time, the other person pays: belanja goes round and round. Young friends and colleagues often split the bill instead, or each pays for their own plate at a hawker stall.\n\nSharing is the habit: people order several dishes and share them (kongsi, or more formally berkongsi), and it is normal to taste from the shared plates. \"Tambah lagi?\" (More?) is the host's question until you say you are kenyang (full)."
+         },
+         "examples": [
+          {
+           "text": "Hari ini saya belanja.",
+           "reading": "",
+           "translation": {
+            "en": "Today it's my treat."
+           }
+          },
+          {
+           "text": "Eh, jangan! Hari ini giliran saya.",
+           "reading": "",
+           "translation": {
+            "en": "Oh no, don't! Today it's my turn."
+           }
+          },
+          {
+           "text": "Kita berkongsi lauk-lauk ini, ya.",
+           "reading": "",
+           "translation": {
+            "en": "Let's share these dishes, OK?"
+           }
+          },
+          {
+           "text": "Tambah lagi? Tak, terima kasih, saya dah kenyang.",
+           "reading": "",
+           "translation": {
+            "en": "More? No thank you, I'm full."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is minum petang?"
+         },
+         "answer": {
+          "en": "afternoon tea with kuih or fritters"
+         },
+         "wrong": [
+          {
+           "en": "breakfast"
+          },
+          {
+           "en": "a late-night supper"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Your friend says \"Saya belanja.\" What does it mean?"
+         },
+         "answer": {
+          "en": "It's my treat."
+         },
+         "wrong": [
+          {
+           "en": "Let's split the bill."
+          },
+          {
+           "en": "I'm full."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who usually pays when a group eats out?"
+         },
+         "answer": {
+          "en": "the one who invited or the oldest"
+         },
+         "wrong": [
+          {
+           "en": "always the guest"
+          },
+          {
+           "en": "always the youngest"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Jemput",
+        "makan,",
+        "jangan",
+        "malu-malu."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Please eat, don't be shy."
+       }
+      },
+      {
+       "tiles": [
+        "Saya",
+        "basuh",
+        "tangan",
+        "dulu."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'll wash my hands first."
+       }
+      },
+      {
+       "tiles": [
+        "Hari",
+        "ini",
+        "saya",
+        "belanja."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Today it's my treat."
+       }
+      },
+      {
+       "tiles": [
+        "Kita",
+        "kongsi",
+        "lauk-lauk",
+        "ini."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Let's share these dishes."
+       }
+      },
+      {
+       "tiles": [
+        "Tengah",
+        "hari",
+        "saya",
+        "makan",
+        "nasi",
+        "campur."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "At lunchtime I have mixed rice."
+       }
+      },
+      {
+       "tiles": [
+        "Saya",
+        "rindu",
+        "air",
+        "tangan",
+        "mak."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I miss my mum's cooking."
+       }
+      }
+     ],
+     "words": [
+      "sarapan",
+      "nasi campur",
+      "nasi",
+      "lauk",
+      "sambal",
+      "pinggan",
+      "sudu",
+      "garpu",
+      "penyepit",
+      "tangan",
+      "kanan",
+      "kiri",
+      "basuh",
+      "halal",
+      "haram",
+      "air tangan",
+      "berkongsi",
+      "tambah",
+      "kenyang"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cu-life",
+   "level": null,
+   "title": {
+    "en": "Everyday life"
+   },
+   "units": [
+    {
+     "id": "cu-family",
+     "title": {
+      "en": "Family and generations"
+     },
+     "grammar": [
+      "ms-grammar:b1-abstract-nouns"
+     ],
+     "text": {
+      "title": "Berbual dengan Nenek Mah",
+      "body": "Wartawan: Nenek Mah, berapa orang anak nenek?\nNenek Mah: Lapan orang. Dulu keluarga besar perkara biasa. Sekarang cucu nenek ada dua puluh tiga orang!\nWartawan: Siapa yang tinggal bersama nenek?\nNenek Mah: Anak bongsu nenek, Usu, dan isterinya. Anak-anak lain tinggal di Kuala Lumpur dan Johor Bahru. Mereka balik kampung setiap Hari Raya.\nWartawan: Apa perbezaan perkahwinan dulu dan sekarang?\nNenek Mah: Dulu, kenduri dibuat di kampung. Semua jiran datang tolong memasak. Itu namanya gotong-royong. Kebersamaan itu yang nenek rindu. Sekarang ramai orang sewa dewan dan tempah katering.\nWartawan: Nenek rasa itu baik atau tidak?\nNenek Mah: Dua-dua ada kebaikannya. Orang muda sibuk bekerja, jadi senang sedikit. Tapi adat hormat orang tua mesti dijaga. Cucu nenek masih salam dan cium tangan nenek. Itu yang penting.\nWartawan: Nasihat nenek untuk pasangan muda?\nNenek Mah: Kesabaran. Perkahwinan bukan sehari dua. Dan jangan lupa balik kampung jenguk mak ayah!",
+      "translation": {
+       "en": "Reporter: Nenek Mah, how many children do you have?\nNenek Mah: Eight. Big families were normal back then. Now I have twenty-three grandchildren!\nReporter: Who lives with you?\nNenek Mah: My youngest child, Usu, and his wife. The other children live in Kuala Lumpur and Johor Bahru. They come back to the village every Hari Raya.\nReporter: What's the difference between weddings then and now?\nNenek Mah: In the old days the feast was held in the village. All the neighbours came to help cook. That's called gotong-royong. It's that togetherness I miss. Now many people hire a hall and book a caterer.\nReporter: Do you think that's good or not?\nNenek Mah: Both have their good side. Young people are busy working, so it's a bit easier. But the custom of respecting elders must be kept. My grandchildren still greet me and kiss my hand. That's what matters.\nReporter: Your advice for young couples?\nNenek Mah: Patience. A marriage isn't for a day or two. And don't forget to go home and visit your mum and dad!"
+      }
+     },
+     "notes": [
+      {
+       "id": "generations",
+       "title": {
+        "en": "Who lives with whom, and respect for age"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Family (keluarga) is the centre of life for most Malaysians, whatever their background. In the countryside three generations often live under one roof: grandparents, parents and children. In cities most couples live on their own with their children, but many see their parents often, at least at the weekend when they live nearby, and often one child, married or not, lives with and looks after the ibu bapa (parents) when they grow old. Old people's homes exist, but many families feel that a parent belongs at home.\n\nAdult children usually live with their parents until they marry, unless work or study takes them to another city. Then they go back to the kampung (home village or hometown) for the holidays: balik kampung is one of the most loved phrases in the language."
+         },
+         "examples": [
+          {
+           "text": "Datuk dan nenek saya tinggal bersama kami.",
+           "reading": "",
+           "translation": {
+            "en": "My grandparents live with us."
+           }
+          },
+          {
+           "text": "Hujung minggu ini kami balik kampung.",
+           "reading": "",
+           "translation": {
+            "en": "This weekend we're going back to our hometown."
+           }
+          },
+          {
+           "text": "Siapa yang jaga ibu bapa awak?",
+           "reading": "",
+           "translation": {
+            "en": "Who looks after your parents?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Age decides a lot. Younger people greet older ones first, serve them food first and do not argue with them in front of others. Even between siblings, the older one is usually called abang or kakak (often with the name: Abang Li, Kak Mira), not just by name. In Malay families the children also have birth-order names: the eldest (anak sulung) may be called Along, the second Angah, and the youngest (anak bongsu) Adik or Usu. Chinese Malaysians have the same idea: an older brother is kor kor (Cantonese) or ah hia (Hokkien).\n\nIn-laws matter too. A menantu (son- or daughter-in-law) is expected to be close to the mentua (parents-in-law), and Malaysian couples often split the big holidays between the two families. Cucu (grandchildren) are much loved, and grandparents often look after them while parents work."
+         },
+         "examples": [
+          {
+           "text": "Saya anak sulung. Adik-adik panggil saya Along.",
+           "reading": "",
+           "translation": {
+            "en": "I'm the eldest child. My younger siblings call me Along."
+           }
+          },
+          {
+           "text": "Dia anak bongsu dalam keluarga.",
+           "reading": "",
+           "translation": {
+            "en": "She is the youngest child in the family."
+           }
+          },
+          {
+           "text": "Nenek jaga cucu-cucunya setiap hari.",
+           "reading": "",
+           "translation": {
+            "en": "Grandma looks after her grandchildren every day."
+           }
+          },
+          {
+           "text": "Tahun ini kami beraya di rumah mentua.",
+           "reading": "",
+           "translation": {
+            "en": "This year we're celebrating Hari Raya at my in-laws'."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does balik kampung mean?"
+         },
+         "answer": {
+          "en": "going back to one's hometown"
+         },
+         "wrong": [
+          {
+           "en": "moving to the city"
+          },
+          {
+           "en": "building a new house"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who is the anak sulung?"
+         },
+         "answer": {
+          "en": "the eldest child"
+         },
+         "wrong": [
+          {
+           "en": "the youngest child"
+          },
+          {
+           "en": "a grandchild"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a menantu?"
+         },
+         "answer": {
+          "en": "a son- or daughter-in-law"
+         },
+         "wrong": [
+          {
+           "en": "a parent-in-law"
+          },
+          {
+           "en": "a cousin"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "weddings",
+       "title": {
+        "en": "Weddings and big days"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A Malay wedding (perkahwinan) has several steps. First the families meet, then the couple get engaged (bertunang). The akad nikah is the religious ceremony: the bride's father or guardian (wali) marries her to the groom in front of witnesses, the groom answers in one breath that he accepts, and he gives the mas kahwin (the marriage gift that Islam requires; each state sets a minimum). Then comes the bersanding: the couple, the pengantin, sit side by side on a decorated dais like a king and queen for a day, and the kenduri, a feast for hundreds of guests, often in a hall or under tents near the house.\n\nThe kenduri is open: guests come and go during the feast, salam the families, eat, give money (often folded into the handshake or in an envelope) and leave with a small gift (a bunga telur, a decorated egg, or a little box of sweets). Chinese weddings often have a tea ceremony in the morning, when the couple serve tea to their elders, and a long dinner at night. At Hindu weddings the groom ties a thali (a gold necklace) around the bride's neck. Christian couples, many of them in Sabah and Sarawak, marry in church and then hold a dinner; in an Iban or Kadazandusun family the celebration may go on for a day or two, with rice wine, music and dancing."
+         },
+         "examples": [
+          {
+           "text": "Mereka bertunang tahun lepas dan berkahwin bulan ini.",
+           "reading": "",
+           "translation": {
+            "en": "They got engaged last year and are getting married this month."
+           }
+          },
+          {
+           "text": "Majlis perkahwinan itu ada seribu orang tetamu.",
+           "reading": "",
+           "translation": {
+            "en": "That wedding had a thousand guests."
+           }
+          },
+          {
+           "text": "Pengantin duduk bersanding di atas pelamin.",
+           "reading": "",
+           "translation": {
+            "en": "The bride and groom sit in state on the dais."
+           }
+          },
+          {
+           "text": "Jemput datang ke kenduri kahwin anak saya.",
+           "reading": "",
+           "translation": {
+            "en": "Please come to my child's wedding feast."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Big birthdays are less of a tradition than in some countries, especially for older Malays, though children's hari jadi parties and cakes are now common everywhere. Other days in a life get their own customs: a Malay baby may have a small ceremony where some hair is cut and prayers are said; a Chinese baby's first month is marked with red eggs and a meal; many Chinese families hold a big dinner for a parent's 60th or 80th birthday.\n\nAdat (custom) differs between families and regions, and between the generations: young couples now often have smaller weddings, or share the photos online with relatives far away."
+         },
+         "examples": [
+          {
+           "text": "Hari jadi nenek yang kelapan puluh disambut dengan makan malam besar.",
+           "reading": "",
+           "translation": {
+            "en": "Grandma's eightieth birthday was celebrated with a big dinner."
+           }
+          },
+          {
+           "text": "Setiap keluarga ada adat sendiri.",
+           "reading": "",
+           "translation": {
+            "en": "Every family has its own customs."
+           }
+          },
+          {
+           "text": "Sepupu saya baru dapat anak.",
+           "reading": "",
+           "translation": {
+            "en": "My cousin has just had a baby."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the akad nikah?"
+         },
+         "answer": {
+          "en": "the religious marriage ceremony"
+         },
+         "wrong": [
+          {
+           "en": "the engagement"
+          },
+          {
+           "en": "the wedding feast"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the bersanding?"
+         },
+         "answer": {
+          "en": "the couple sitting side by side on a dais"
+         },
+         "wrong": [
+          {
+           "en": "the tea ceremony"
+          },
+          {
+           "en": "the gift of money"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do guests often give at a Malaysian wedding?"
+         },
+         "answer": {
+          "en": "money in an envelope"
+         },
+         "wrong": [
+          {
+           "en": "a clock"
+          },
+          {
+           "en": "nothing at all"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Datuk",
+        "dan",
+        "nenek",
+        "saya",
+        "tinggal",
+        "bersama",
+        "kami."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My grandparents live with us."
+       }
+      },
+      {
+       "tiles": [
+        "Hujung",
+        "minggu",
+        "ini",
+        "kami",
+        "balik",
+        "kampung."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "This weekend we're going back to our hometown."
+       }
+      },
+      {
+       "tiles": [
+        "Saya",
+        "anak",
+        "sulung",
+        "dalam",
+        "keluarga."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm the eldest child in the family."
+       }
+      },
+      {
+       "tiles": [
+        "Mereka",
+        "berkahwin",
+        "bulan",
+        "depan."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "They're getting married next month."
+       }
+      },
+      {
+       "tiles": [
+        "Setiap",
+        "keluarga",
+        "ada",
+        "adat",
+        "sendiri."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Every family has its own customs."
+       }
+      },
+      {
+       "tiles": [
+        "Nenek",
+        "jaga",
+        "cucu-cucunya",
+        "setiap",
+        "hari."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Grandma looks after her grandchildren every day."
+       }
+      }
+     ],
+     "words": [
+      "keluarga",
+      "ibu bapa",
+      "datuk",
+      "nenek",
+      "cucu",
+      "sepupu",
+      "anak sulung",
+      "bongsu",
+      "menantu",
+      "mentua",
+      "tinggal",
+      "kampung",
+      "adat",
+      "bertunang",
+      "berkahwin",
+      "perkahwinan",
+      "kenduri",
+      "pengantin",
+      "mas kahwin",
+      "hari jadi"
+     ]
+    },
+    {
+     "id": "cu-work",
+     "title": {
+      "en": "School and work"
+     },
+     "grammar": [
+      "ms-grammar:a2-duration"
+     ],
+     "text": {
+      "title": "Di pantri pejabat",
+      "body": "Daniel: Selamat pagi, Kumar. Awalnya awak sampai!\nKumar: Mesti awal, Daniel. Kalau saya keluar rumah lepas pukul tujuh, jalan sesak teruk. Sudah sepuluh tahun saya bangun pukul enam.\nDaniel: Wah. Anak awak pun bangun awal?\nKumar: Ya. Sekolah mula pukul tujuh setengah. Anak sulung saya di Tingkatan 5. Tahun ini dia ambil SPM.\nDaniel: Peperiksaan besar, ya?\nKumar: Sangat besar. Sejak awal tahun dia pergi tuisyen tiga kali seminggu. Kasihan dia.\nDaniel: Nanti tengah hari kita makan bersama?\nKumar: Hari ini Jumaat. Encik Hafiz dan kawan-kawan lelaki yang beragama Islam pergi ke masjid untuk solat Jumaat. Rehat lebih panjang. Kita pergi makan nasi daun pisang, mahu?\nDaniel: Boleh! Oh ya, bulan depan Deepavali. Awak ambil cuti?\nKumar: Ambil. Saya balik ke Ipoh selama seminggu. Masa Hari Raya, Hafiz cuti dan saya jaga kerjanya. Masa Deepavali, dia pula jaga kerja saya.\nDaniel: Bagus sistem itu!\nKumar: Itulah Malaysia. Kita tolong-menolong.",
+      "translation": {
+       "en": "Daniel: Good morning, Kumar. You're early!\nKumar: I have to be, Daniel. If I leave home after seven, the roads are terribly jammed. I've been getting up at six for ten years.\nDaniel: Wow. Do your children get up early too?\nKumar: Yes. School starts at half past seven. My eldest is in Form 5. He's taking the SPM this year.\nDaniel: A big exam, right?\nKumar: Very big. Since the start of the year he's been going to tuition three times a week. Poor boy.\nDaniel: Shall we have lunch together later?\nKumar: Today is Friday. Mr Hafiz and the other Muslim men go to the mosque for Friday prayer. The break is longer. Shall we go and eat banana leaf rice?\nDaniel: Sure! Oh, by the way, Deepavali is next month. Are you taking leave?\nKumar: Yes. I'm going back to Ipoh for a week. At Hari Raya, Hafiz is on leave and I look after his work. At Deepavali, he looks after mine.\nDaniel: That's a good system!\nKumar: That's Malaysia. We help each other."
+      }
+     },
+     "notes": [
+      {
+       "id": "school",
+       "title": {
+        "en": "School: years, uniforms, exams and tuition"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Children often go to tadika (kindergarten) from about four or five, then start sekolah rendah (primary school), traditionally in the year they turn seven; from 2027 parents may also choose to start at six, and at the time of writing the ministry plans to decide later whether six becomes the normal age. Primary school has six years, Tahun 1 to Tahun 6 (older people still say darjah). Sekolah menengah (secondary school) has five, Tingkatan 1 to 5 (Form 1 to 5). At the end of Form 5, at about seventeen (sixteen for those who started at six), pupils sit the SPM, the big national exam (peperiksaan) whose results decide what comes next: Form 6, matriculation (a one-year course), a college, a diploma or a university place, sometimes with a biasiswa (scholarship). The primary and lower secondary national exams were dropped a few years ago, so the SPM is now the first big one.\n\nAt primary level parents can choose a national school, where lessons are in Malay, or a Chinese or Tamil school, where most lessons are in Mandarin or Tamil and Malay and English are compulsory subjects. Many Malaysian children grow up with three languages."
+         },
+         "examples": [
+          {
+           "text": "Anak saya masuk sekolah rendah tahun ini.",
+           "reading": "",
+           "translation": {
+            "en": "My child starts primary school this year."
+           }
+          },
+          {
+           "text": "Dia belajar di sekolah menengah itu selama lima tahun.",
+           "reading": "",
+           "translation": {
+            "en": "She studied at that secondary school for five years."
+           }
+          },
+          {
+           "text": "Keputusan SPM keluar bulan depan.",
+           "reading": "",
+           "translation": {
+            "en": "The SPM results come out next month."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Murid (pupils) wear a seragam (uniform): in many national schools boys wear a white shirt with navy blue (primary) or dark green (secondary) trousers, and many Muslim girls wear a long baju kurung and a white tudung (headscarf). A morning school day can start at about 7.30. In crowded schools there are still morning and afternoon sessions.\n\nAfter school, many pupils go to tuisyen (private tuition), especially in an exam year, and some go to religious classes. Respect for the guru (teacher) is strong: pupils stand to greet the teacher together, and 16 May is Teachers' Day, when pupils give their teachers cards and small gifts.\n\nThe school year: since 2026 it runs from January to December again (for a few years after 2020 it started in February or March), with a long break at the end of the year. Many young people later stay in an asrama (hostel) at a boarding school or university."
+         },
+         "examples": [
+          {
+           "text": "Murid-murid berdiri dan memberi salam kepada guru.",
+           "reading": "",
+           "translation": {
+            "en": "The pupils stand up and greet the teacher."
+           }
+          },
+          {
+           "text": "Sudah dua tahun dia pergi ke tuisyen matematik.",
+           "reading": "",
+           "translation": {
+            "en": "She has been going to maths tuition for two years."
+           }
+          },
+          {
+           "text": "Abang saya tinggal di asrama universiti.",
+           "reading": "",
+           "translation": {
+            "en": "My brother lives in the university hostel."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is the SPM?"
+         },
+         "answer": {
+          "en": "the national exam at the end of Form 5"
+         },
+         "wrong": [
+          {
+           "en": "the first year of primary school"
+          },
+          {
+           "en": "a scholarship"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Traditionally, in which year do children start primary school?"
+         },
+         "answer": {
+          "en": "the year they turn seven (from 2027, six is also possible)"
+         },
+         "wrong": [
+          {
+           "en": "the year they turn four"
+          },
+          {
+           "en": "the year they turn ten"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is tuisyen?"
+         },
+         "answer": {
+          "en": "private lessons after school"
+         },
+         "wrong": [
+          {
+           "en": "a school uniform"
+          },
+          {
+           "en": "a school holiday"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "office",
+       "title": {
+        "en": "Work: hours, Fridays and holidays"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A typical office day is about 8.30 or 9 to 5.30 or 6, Monday to Friday; by law a normal working week is at most 45 hours. In everyday speech working hours are waktu kerja; jam kerja is the word in law and HR. Traffic shapes the day: many people leave home before 7 to avoid the jams around the cities. In most states the weekend is Saturday and Sunday, but in Kedah, Kelantan and Terengganu it is Friday and Saturday.\n\nFriday is special. Muslim men go to Friday prayer at the mosque around midday, so in states with a Saturday–Sunday weekend offices and schools have a long Friday lunch break. Meetings are rarely set then."
+         },
+         "examples": [
+          {
+           "text": "Waktu kerja saya dari pukul sembilan pagi hingga enam petang.",
+           "reading": "",
+           "translation": {
+            "en": "My working hours are from nine in the morning to six in the evening."
+           }
+          },
+          {
+           "text": "Hari Jumaat, rehat tengah hari lebih panjang.",
+           "reading": "",
+           "translation": {
+            "en": "On Fridays the lunch break is longer."
+           }
+          },
+          {
+           "text": "Mesyuarat itu berlangsung selama dua jam.",
+           "reading": "",
+           "translation": {
+            "en": "The meeting lasted two hours."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Offices are polite and fairly hierarchical. Pekerja (staff) call the boss Encik, Puan, Datuk or just \"Boss\", and a meeting (mesyuarat) often opens with a greeting to everyone in order of rank. Disagreeing with a senior person in front of others is avoided; people talk afterwards in private. Malay, English and a mix of both, often in one sentence, are used at work.\n\nCuti (leave) is planned around the festivals: at Hari Raya, Chinese New Year or Deepavali half the office may go home, and colleagues of other faiths cover for them, which is returned at the next festival. When a public holiday falls on a weekend, the next working day is often off instead."
+         },
+         "examples": [
+          {
+           "text": "Majikan saya beri cuti tiga hari untuk Hari Raya.",
+           "reading": "",
+           "translation": {
+            "en": "My employer gave me three days off for Hari Raya."
+           }
+          },
+          {
+           "text": "Saya sudah bekerja di pejabat ini sejak tahun 2020.",
+           "reading": "",
+           "translation": {
+            "en": "I've worked in this office since 2020."
+           }
+          },
+          {
+           "text": "Gaji masuk setiap hujung bulan.",
+           "reading": "",
+           "translation": {
+            "en": "The salary comes in at the end of every month."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which states have a Friday–Saturday weekend?"
+         },
+         "answer": {
+          "en": "Kedah, Kelantan and Terengganu"
+         },
+         "wrong": [
+          {
+           "en": "all states"
+          },
+          {
+           "en": "Penang and Melaka"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why is the Friday lunch break long in many offices?"
+         },
+         "answer": {
+          "en": "for Friday prayer at the mosque"
+         },
+         "wrong": [
+          {
+           "en": "because Friday is half a day"
+          },
+          {
+           "en": "for the weekly meeting"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You disagree with your boss in a meeting. What do many Malaysians do?"
+         },
+         "answer": {
+          "en": "talk to the boss later in private"
+         },
+         "wrong": [
+          {
+           "en": "say so loudly at once"
+          },
+          {
+           "en": "leave the meeting"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Anak",
+        "saya",
+        "masuk",
+        "sekolah",
+        "rendah",
+        "tahun",
+        "ini."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My child starts primary school this year."
+       }
+      },
+      {
+       "tiles": [
+        "Sudah",
+        "dua",
+        "tahun",
+        "dia",
+        "pergi",
+        "ke",
+        "tuisyen."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "She has been going to tuition for two years."
+       }
+      },
+      {
+       "tiles": [
+        "Saya",
+        "bekerja",
+        "di",
+        "sini",
+        "sejak",
+        "tahun",
+        "2020."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've worked here since 2020."
+       }
+      },
+      {
+       "tiles": [
+        "Mesyuarat",
+        "itu",
+        "berlangsung",
+        "selama",
+        "dua",
+        "jam."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The meeting lasted two hours."
+       }
+      },
+      {
+       "tiles": [
+        "Hari",
+        "Jumaat,",
+        "rehat",
+        "tengah",
+        "hari",
+        "lebih",
+        "panjang."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "On Fridays the lunch break is longer."
+       }
+      },
+      {
+       "tiles": [
+        "Berapa",
+        "lama",
+        "cuti",
+        "awak?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "How long is your leave?"
+       }
+      }
+     ],
+     "words": [
+      "tadika",
+      "sekolah rendah",
+      "sekolah menengah",
+      "darjah",
+      "murid",
+      "guru",
+      "seragam",
+      "peperiksaan",
+      "tuisyen",
+      "biasiswa",
+      "asrama",
+      "universiti",
+      "pejabat",
+      "pekerja",
+      "majikan",
+      "gaji",
+      "mesyuarat",
+      "jam kerja",
+      "cuti",
+      "jumaat"
+     ]
+    },
+    {
+     "id": "cu-gestures",
+     "title": {
+      "en": "Gestures, numbers and superstitions"
+     },
+     "grammar": [
+      "ms-grammar:a2-if"
+     ],
+     "text": {
+      "title": "Pantang larang di rumah kami",
+      "body": "Rumah kami di Ipoh macam Malaysia kecil. Ayah saya orang Cina, ibu saya orang Melayu, dan jiran kami keluarga India. Jadi saya belajar banyak pantang larang sejak kecil.\n\nKata nenek sebelah ayah, kalau kami pindah rumah, nombor rumah tidak boleh ada nombor empat. Kalau ada nombor lapan, lagi bagus. Dia juga marah kalau saya beri jam sebagai hadiah hari jadi. \"Jam itu membawa sial!\" katanya.\n\nNenek sebelah ibu pula ada pantang larang lain. Kalau malam, jangan potong kuku. Kalau duduk, jangan duduk di atas bantal. Kalau lalu di depan orang tua, tundukkan badan sedikit.\n\nMak Cik Devi, jiran kami, selalu beri kami makanan dengan tangan kanan. Kalau saya hulur pinggan dengan tangan kiri, dia senyum dan berkata, \"Tangan kanan, sayang.\"\n\nAdakah saya percaya semua pantang larang ini? Tidak semua. Tetapi saya ikut kebanyakannya, kerana saya sayang keluarga saya. Bagi saya, pantang larang bukan hanya kepercayaan lama. Ia cara keluarga kami menunjukkan kasih sayang dan hormat.",
+      "translation": {
+       "en": "Our home in Ipoh is like a little Malaysia. My father is Chinese, my mother is Malay, and our neighbours are an Indian family. So I've learned many taboos since I was small.\n\nMy father's mother says that if we move house, the house number mustn't have a four in it. If there's an eight, even better. She also gets angry if I give a clock as a birthday present. \"A clock brings bad luck!\" she says.\n\nMy mother's mother has other taboos. At night, don't cut your nails. When you sit, don't sit on a pillow. If you walk past older people, bow a little.\n\nAuntie Devi, our neighbour, always gives us food with her right hand. If I hand over a plate with my left hand, she smiles and says, \"Right hand, dear.\"\n\nDo I believe all these taboos? Not all. But I follow most of them, because I love my family. For me, taboos aren't just old beliefs. They're how my family shows love and respect."
+      }
+     },
+     "notes": [
+      {
+       "id": "body",
+       "title": {
+        "en": "Hands, heads and feet"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Pointing at a person with the index finger (jari telunjuk) is rude. Many Malays point with the thumb (ibu jari) of the right hand, the fingers folded under it. To call someone over, hold the hand out, palm down, and move the fingers towards you; palm up is how people call animals.\n\nThe right hand is the polite hand. Give and take money, food, a business card or a gift with the right hand, or with both hands, or with the right hand while the left touches the right elbow or forearm. Using only the left hand can look careless."
+         },
+         "examples": [
+          {
+           "text": "Jangan tunjuk orang dengan jari telunjuk.",
+           "reading": "",
+           "translation": {
+            "en": "Don't point at people with your index finger."
+           }
+          },
+          {
+           "text": "Ramai orang Melayu menunjuk dengan ibu jari.",
+           "reading": "",
+           "translation": {
+            "en": "Many Malays point with their thumb."
+           }
+          },
+          {
+           "text": "Kalau beri sesuatu, guna tangan kanan.",
+           "reading": "",
+           "translation": {
+            "en": "If you give something, use your right hand."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The kepala (head) is seen as the most respected part of the body. Do not touch an adult's head, and even with children many people prefer you to ask the parents first. The feet are the lowest part: do not point with your foot, put your feet on a table or show the tapak kaki (soles of the feet) to someone, for example by crossing your legs with a foot pointing at an older person.\n\nOther isyarat (signs) to know: a shake of the head means no and a nod yes, as in English. Hands on the hips while talking can look angry, so keep them relaxed."
+         },
+         "examples": [
+          {
+           "text": "Jangan sentuh kepala orang dewasa.",
+           "reading": "",
+           "translation": {
+            "en": "Don't touch an adult's head."
+           }
+          },
+          {
+           "text": "Jangan letak kaki di atas meja.",
+           "reading": "",
+           "translation": {
+            "en": "Don't put your feet on the table."
+           }
+          },
+          {
+           "text": "Dia mengangguk tanda setuju.",
+           "reading": "",
+           "translation": {
+            "en": "He nodded to show he agreed."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do many Malaysians point at something?"
+         },
+         "answer": {
+          "en": "with the right thumb"
+         },
+         "wrong": [
+          {
+           "en": "with the index finger"
+          },
+          {
+           "en": "with the foot"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You want to call a waiter over. How do you move your hand?"
+         },
+         "answer": {
+          "en": "palm down, fingers towards you"
+         },
+         "wrong": [
+          {
+           "en": "palm up, one finger moving"
+          },
+          {
+           "en": "snap your fingers"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which part of the body should you not touch on an adult?"
+         },
+         "answer": {
+          "en": "the head"
+         },
+         "wrong": [
+          {
+           "en": "the hand"
+          },
+          {
+           "en": "the shoulder"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "luck",
+       "title": {
+        "en": "Lucky numbers, colours and gifts"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Many Chinese Malaysians care about the sound of a nombor (number). Lapan (8) is lucky because in Cantonese and Mandarin it sounds like \"to prosper\"; empat (4) is unlucky because it sounds like \"death\". Car number plates with 8888 are sold for high prices, and some buildings have no fourth floor: the lift goes from 3 to 3A or 5. Merah (red) is the colour of tuah (luck) and joy, seen at Chinese New Year and weddings; white and black are worn at funerals.\n\nOther colours have their own meaning. Kuning (yellow) is the royal colour, traditionally kept for the rulers. Green is linked with Islam, and white with purity in Malay culture."
+         },
+         "examples": [
+          {
+           "text": "Nombor lapan nombor bertuah.",
+           "reading": "",
+           "translation": {
+            "en": "Eight is a lucky number."
+           }
+          },
+          {
+           "text": "Kalau nombor empat, ramai orang tak suka.",
+           "reading": "",
+           "translation": {
+            "en": "If it's the number four, many people don't like it."
+           }
+          },
+          {
+           "text": "Merah warna tuah bagi ramai orang Cina.",
+           "reading": "",
+           "translation": {
+            "en": "Red is the colour of luck for many Chinese."
+           }
+          },
+          {
+           "text": "Di majlis pengebumian, ramai orang Cina memakai baju putih atau hitam.",
+           "reading": "",
+           "translation": {
+            "en": "At funerals many Chinese wear white or black clothes."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Gifts have pantang (taboos) too. For Chinese friends, avoid clocks (the words for \"giving a clock\" sound like attending a funeral), pisau (knives) and scissors (they \"cut\" a friendship), and white or black wrapping paper. For Muslim friends, avoid alcohol and anything with pork or from a pig, and for many, toy dogs; give halal food. For Hindu friends, avoid leather from cows, and give with the right hand.\n\nMany older Malays also know pantang larang, sayings about what not to do: do not cut your nails or whistle at night, do not sit on a pillow, a pregnant woman should not criticise an animal. Young people may laugh at them, but often still follow some. A sudden bird call or a dream may be read as a petanda (omen). Describe these with respect: they are part of family life."
+         },
+         "examples": [
+          {
+           "text": "Kalau beri hadiah kepada kawan Cina, jangan beri jam.",
+           "reading": "",
+           "translation": {
+            "en": "If you give a Chinese friend a present, don't give a clock."
+           }
+          },
+          {
+           "text": "Pisau bukan hadiah yang baik.",
+           "reading": "",
+           "translation": {
+            "en": "A knife is not a good present."
+           }
+          },
+          {
+           "text": "Kata nenek, jangan bersiul pada waktu malam.",
+           "reading": "",
+           "translation": {
+            "en": "Grandma says, don't whistle at night."
+           }
+          },
+          {
+           "text": "Mimpi itu satu petanda.",
+           "reading": "",
+           "translation": {
+            "en": "That dream is an omen."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Why is 4 unlucky for many Chinese Malaysians?"
+         },
+         "answer": {
+          "en": "it sounds like \"death\""
+         },
+         "wrong": [
+          {
+           "en": "it sounds like \"rain\""
+          },
+          {
+           "en": "it is the number of the rulers"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which colour is traditionally the royal colour?"
+         },
+         "answer": {
+          "en": "yellow"
+         },
+         "wrong": [
+          {
+           "en": "red"
+          },
+          {
+           "en": "black"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which is a good present for a Muslim family?"
+         },
+         "answer": {
+          "en": "a box of halal biscuits"
+         },
+         "wrong": [
+          {
+           "en": "a bottle of wine"
+          },
+          {
+           "en": "a box of bak kwa (pork jerky)"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What are pantang larang?"
+         },
+         "answer": {
+          "en": "traditional sayings about what not to do"
+         },
+         "wrong": [
+          {
+           "en": "lucky numbers"
+          },
+          {
+           "en": "wedding gifts"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Jangan",
+        "tunjuk",
+        "orang",
+        "dengan",
+        "jari",
+        "telunjuk."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Don't point at people with your index finger."
+       }
+      },
+      {
+       "tiles": [
+        "Kalau",
+        "beri",
+        "sesuatu,",
+        "guna",
+        "tangan",
+        "kanan."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "If you give something, use your right hand."
+       }
+      },
+      {
+       "tiles": [
+        "Nombor",
+        "lapan",
+        "nombor",
+        "bertuah."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Eight is a lucky number."
+       }
+      },
+      {
+       "tiles": [
+        "Merah",
+        "warna",
+        "tuah",
+        "bagi",
+        "ramai",
+        "orang",
+        "Cina."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Red is the colour of luck for many Chinese."
+       }
+      },
+      {
+       "tiles": [
+        "Jangan",
+        "sentuh",
+        "kepala",
+        "orang",
+        "dewasa."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Don't touch an adult's head."
+       }
+      },
+      {
+       "tiles": [
+        "Kalau",
+        "malam,",
+        "jangan",
+        "bersiul."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "At night, don't whistle."
+       }
+      }
+     ],
+     "words": [
+      "jari",
+      "jari telunjuk",
+      "ibu jari",
+      "menunjuk",
+      "kepala",
+      "kaki",
+      "tapak kaki",
+      "isyarat",
+      "nombor",
+      "empat",
+      "lapan",
+      "tuah",
+      "bertuah",
+      "merah",
+      "kuning",
+      "putih",
+      "hitam",
+      "pantang",
+      "pisau",
+      "petanda"
+     ]
+    },
+    {
+     "id": "cu-media",
+     "title": {
+      "en": "Free time and pop culture"
+     },
+     "grammar": [
+      "ms-grammar:a2-experience"
+     ],
+     "text": {
+      "title": "Rancangan hujung minggu",
+      "body": "Aiman: Sara, hujung minggu ini awak buat apa?\nSara: Belum tahu lagi. Mungkin pergi pawagam. Ada filem Melayu baru, katanya lucu sangat.\nAiman: Saya dah tengok! Memang lucu. Pelakonnya pun bagus.\nSara: Awak pula, nak buat apa?\nAiman: Pagi Sabtu saya nak mendaki Bukit Broga dengan kawan-kawan. Kami bertolak pukul lima pagi.\nSara: Pukul lima? Awalnya!\nAiman: Kalau lambat, panas sangat. Lagipun matahari terbit di atas bukit itu cantik. Awak pernah pergi?\nSara: Belum pernah. Saya bukan kaki sukan. Saya lebih suka bersenam di rumah sambil dengar muzik.\nAiman: Malam Ahad pula ada perlawanan bola sepak. Kami nak tengok di kedai mamak. Jom ikut!\nSara: Bola sepak? Hmm, saya kurang minat. Tapi kalau ada roti telur dan teh tarik, saya ikut!\nAiman: Ha, itulah Malaysia. Datang untuk bola, tinggal untuk makanan.\nSara: Dan untuk lepak sampai pukul dua pagi!",
+      "translation": {
+       "en": "Aiman: Sara, what are you doing this weekend?\nSara: I don't know yet. Maybe the cinema. There's a new Malay film; they say it's really funny.\nAiman: I've already seen it! It is funny. The actors are good too.\nSara: And you, what are you going to do?\nAiman: On Saturday morning I'm going to hike up Broga Hill with friends. We leave at five in the morning.\nSara: Five? That's early!\nAiman: If you're late, it's too hot. Besides, the sunrise over that hill is beautiful. Have you ever been?\nSara: Never. I'm not a sporty person. I prefer to exercise at home while listening to music.\nAiman: And on Saturday night there's a football match. We're going to watch it at a mamak. Come along!\nSara: Football? Hmm, I'm not that interested. But if there's roti telur and teh tarik, I'll come!\nAiman: Ha, that's Malaysia. Come for the football, stay for the food.\nSara: And to hang out till two in the morning!"
+      }
+     },
+     "notes": [
+      {
+       "id": "screens",
+       "title": {
+        "en": "Songs, films and series"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Malaysians watch and listen in many languages. Malay drama series on TV and streaming apps have huge audiences, often love stories with family conflict; at Hari Raya new Raya songs and special dramas come out every year. Korean dramas and K-pop are very popular with young people of all backgrounds. Many Chinese Malaysians follow Chinese-language music and series, and many Indian Malaysians follow Tamil and Hindi films, which open in Malaysian cinemas (pawagam) at the same time as in India.\n\nMalaysian films and animation have their own fans: the cartoon twins Upin and Ipin are loved by children across Southeast Asia. Penyanyi (singers) such as Siti Nurhaliza have been famous for decades, and old songs and films of P. Ramlee (more in the unit on icons) are still on TV."
+         },
+         "examples": [
+          {
+           "text": "Awak pernah tengok drama Melayu?",
+           "reading": "",
+           "translation": {
+            "en": "Have you ever watched a Malay drama?"
+           }
+          },
+          {
+           "text": "Adik saya suka lagu K-pop.",
+           "reading": "",
+           "translation": {
+            "en": "My younger sister likes K-pop songs."
+           }
+          },
+          {
+           "text": "Ramai orang menonton drama di telefon.",
+           "reading": "",
+           "translation": {
+            "en": "Many people watch dramas on their phones."
+           }
+          },
+          {
+           "text": "Filem itu baru keluar di pawagam.",
+           "reading": "",
+           "translation": {
+            "en": "That film has just come out in cinemas."
+           }
+          },
+          {
+           "text": "Saya belum pernah dengar lagu ini.",
+           "reading": "",
+           "translation": {
+            "en": "I've never heard this song before."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Media sosial is part of daily life: families have WhatsApp groups, and short videos in Malay, English and Manglish (Malaysian English) spread fast. Mobile games are big too, and e-sports teams have fans like football clubs. At the time of writing, a few mobile battle games are what most young players talk about."
+         },
+         "examples": [
+          {
+           "text": "Keluarga kami ada kumpulan WhatsApp.",
+           "reading": "",
+           "translation": {
+            "en": "Our family has a WhatsApp group."
+           }
+          },
+          {
+           "text": "Dia sudah lama main permainan video itu.",
+           "reading": "",
+           "translation": {
+            "en": "He's been playing that video game for a long time."
+           }
+          },
+          {
+           "text": "Pelakon itu terkenal di media sosial.",
+           "reading": "",
+           "translation": {
+            "en": "That actor is famous on social media."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do Malaysian TV channels often release at Hari Raya?"
+         },
+         "answer": {
+          "en": "new Raya songs and special dramas"
+         },
+         "wrong": [
+          {
+           "en": "only news"
+          },
+          {
+           "en": "nothing: they are closed"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you ask \"Have you ever watched a Malay drama?\""
+         },
+         "answer": {
+          "en": "Awak pernah tengok drama Melayu?"
+         },
+         "wrong": [
+          {
+           "en": "Awak masih tengok drama Melayu?"
+          },
+          {
+           "en": "Awak akan tengok drama Melayu?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who are Upin and Ipin?"
+         },
+         "answer": {
+          "en": "cartoon twins loved by children"
+         },
+         "wrong": [
+          {
+           "en": "two footballers"
+          },
+          {
+           "en": "two famous singers"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "weekend",
+       "title": {
+        "en": "Sport and the weekend"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Bola sepak (football) is the most watched sport. Many fans follow English clubs and stay up late to watch matches at a mamak with friends, and the national team and the state teams have loyal fans too. Badminton is close behind: Malaysian players have won Olympic medals and world titles, and a big final can bring the country to a stop. Sepak takraw, played with the feet over a net with a rattan ball, is a Southeast Asian sport you will see in schools and villages.\n\nTraditional games and arts are kept alive at festivals and in the east coast states: silat (the Malay martial art), wau (big decorated kites) and gasing (spinning tops). In Sarawak you hear the sape, a long lute of the Orang Ulu, and see the Iban ngajat dance; in Sabah the Kadazandusun sumazau is danced at Kaamatan."
+         },
+         "examples": [
+          {
+           "text": "Malam ini ada perlawanan bola sepak. Jom tengok di mamak!",
+           "reading": "",
+           "translation": {
+            "en": "There's a football match tonight. Let's watch it at the mamak!"
+           }
+          },
+          {
+           "text": "Pasukan badminton Malaysia menang!",
+           "reading": "",
+           "translation": {
+            "en": "The Malaysian badminton team won!"
+           }
+          },
+          {
+           "text": "Pernahkah awak main sepak takraw?",
+           "reading": "",
+           "translation": {
+            "en": "Have you ever played sepak takraw?"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At the weekend many city people go to a shopping centre: it is cool inside, and there is food, a cinema and shops under one roof. Others go mendaki (hiking) up a hill in the early morning before the heat, cycle or run in the park, play futsal or badminton, or drive to the beach. Families often visit parents and relatives on Sunday.\n\nCareful with evenings: malam Sabtu is Friday night, the night before Saturday (as malam Jumaat is Thursday night); Saturday night is malam Ahad, and in speech also Sabtu malam.\n\nLepak means to hang out with no plan: a long evening at a mamak, talking over teh tarik, is the classic Malaysian lepak. Karaoke with friends or family is also popular."
+         },
+         "examples": [
+          {
+           "text": "Hujung minggu ini kami nak mendaki bukit.",
+           "reading": "",
+           "translation": {
+            "en": "This weekend we want to hike up a hill."
+           }
+          },
+          {
+           "text": "Jom lepak di mamak malam ini.",
+           "reading": "",
+           "translation": {
+            "en": "Let's hang out at the mamak tonight."
+           }
+          },
+          {
+           "text": "Malam Ahad kami tengok bola di mamak.",
+           "reading": "",
+           "translation": {
+            "en": "On Saturday night we watch football at the mamak."
+           }
+          },
+          {
+           "text": "Apa hobi awak?",
+           "reading": "",
+           "translation": {
+            "en": "What are your hobbies?"
+           }
+          },
+          {
+           "text": "Siapa juara badminton tahun ini?",
+           "reading": "",
+           "translation": {
+            "en": "Who is this year's badminton champion?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which two sports are the most followed?"
+         },
+         "answer": {
+          "en": "football and badminton"
+         },
+         "wrong": [
+          {
+           "en": "sepak takraw and hockey"
+          },
+          {
+           "en": "cricket and basketball"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does lepak mean?"
+         },
+         "answer": {
+          "en": "to hang out with no plan"
+         },
+         "wrong": [
+          {
+           "en": "to hike up a hill"
+          },
+          {
+           "en": "to play football"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do many people go to shopping centres at the weekend?"
+         },
+         "answer": {
+          "en": "it is cool and has food, films and shops"
+         },
+         "wrong": [
+          {
+           "en": "they are the only open places"
+          },
+          {
+           "en": "tickets are free"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Awak",
+        "pernah",
+        "tengok",
+        "drama",
+        "Melayu?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Have you ever watched a Malay drama?"
+       }
+      },
+      {
+       "tiles": [
+        "Saya",
+        "belum",
+        "pernah",
+        "dengar",
+        "lagu",
+        "ini."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I've never heard this song before."
+       }
+      },
+      {
+       "tiles": [
+        "Jom",
+        "lepak",
+        "di",
+        "mamak",
+        "malam",
+        "ini."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Let's hang out at the mamak tonight."
+       }
+      },
+      {
+       "tiles": [
+        "Pasukan",
+        "badminton",
+        "Malaysia",
+        "menang!"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The Malaysian badminton team won!"
+       }
+      },
+      {
+       "tiles": [
+        "Hujung",
+        "minggu",
+        "ini",
+        "kami",
+        "nak",
+        "mendaki",
+        "bukit."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "This weekend we want to hike up a hill."
+       }
+      },
+      {
+       "tiles": [
+        "Apa",
+        "hobi",
+        "awak?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What are your hobbies?"
+       }
+      }
+     ],
+     "words": [
+      "muzik",
+      "lagu",
+      "penyanyi",
+      "filem",
+      "drama",
+      "pelakon",
+      "pawagam",
+      "menonton",
+      "media sosial",
+      "permainan video",
+      "sukan",
+      "bola sepak",
+      "badminton",
+      "pasukan",
+      "perlawanan",
+      "juara",
+      "hobi",
+      "lepak",
+      "bersenam",
+      "mendaki"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cu-country",
+   "level": null,
+   "title": {
+    "en": "The country"
+   },
+   "units": [
+    {
+     "id": "cu-year",
+     "title": {
+      "en": "The shape of the year"
+     },
+     "grammar": [
+      "ms-grammar:a2-when"
+     ],
+     "text": {
+      "title": "Setahun perayaan di Malaysia",
+      "body": "Saya sudah tinggal di Kuala Lumpur selama setahun. Apabila orang bertanya apa yang paling saya suka tentang Malaysia, jawapan saya mudah: perayaannya!\n\nBulan Januari, saya pergi ke Batu Caves semasa Thaipusam. Saya terkejut melihat ribuan orang memanjat tangga dengan kavadi. Tidak lama kemudian, Tahun Baru Cina tiba. Jiran saya, Pak Cik Lim, memberi saya angpau, walaupun saya sudah dewasa!\n\nSemasa bulan puasa, kawan pejabat saya, Syafiq, berpuasa. Saya pun cuba berpuasa satu hari. Susah! Petang itu kami pergi ke bazar Ramadan dan buka puasa bersama. Apabila Hari Raya tiba, Syafiq menjemput saya ke rumah terbuka keluarganya. Saya makan ketupat dan rendang sampai kenyang.\n\nPada bulan Jun, saya terbang ke Kuching untuk Gawai di rumah panjang keluarga kawan saya, Juliana.\n\nPada bulan Ogos, bendera ada di mana-mana. Pada malam 31 Ogos, kami menjerit \"Merdeka!\" bersama-sama. Kemudian, semasa Deepavali, kawan saya Priya mengajar saya membuat kolam di depan rumahnya.\n\nAkhirnya, pada bulan Disember, pusat beli-belah penuh dengan pokok Krismas.\n\nDalam satu tahun, saya menyambut tujuh perayaan besar. Di negara saya, kami hanya ada dua!",
+      "translation": {
+       "en": "I've lived in Kuala Lumpur for a year. When people ask what I like most about Malaysia, my answer is simple: its festivals!\n\nIn January I went to Batu Caves at Thaipusam. I was amazed to see thousands of people climbing the steps with kavadi. Soon after, Chinese New Year came. My neighbour, Uncle Lim, gave me a red envelope, even though I'm an adult!\n\nDuring the fasting month my office friend, Syafiq, was fasting. I tried fasting for one day too. Hard! That evening we went to a Ramadan bazaar and broke the fast together. When Hari Raya came, Syafiq invited me to his family's open house. I ate ketupat and rendang until I was full.\n\nIn June I flew to Kuching for Gawai at the longhouse of my friend Juliana's family.\n\nIn August there were flags everywhere. On the eve of 31 August, at midnight, we shouted \"Merdeka!\" together. Then, at Deepavali, my friend Priya taught me to make a kolam in front of her house.\n\nFinally, in December, the shopping centres were full of Christmas trees.\n\nIn one year I celebrated seven big festivals. In my country we only have two!"
+      }
+     },
+     "notes": [
+      {
+       "id": "first",
+       "title": {
+        "en": "January to June"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Malaysia celebrates the festivals of all its main faiths, so the year is full of public holidays (cuti umum). Some days are fixed; others follow the moon. The Muslim festivals move about eleven days earlier every year, and their exact day is announced after the new moon is sighted. Some holidays are national, others only in some states. The months below are those of 2026–2027.\n\n- New Year's Day (1 January): a holiday in most states; fireworks in the cities.\n- Thaipusam (January or February): Hindu devotees walk to temples such as Batu Caves near Kuala Lumpur, many carrying a kavadi, a decorated frame, to fulfil a vow. A holiday in several states.\n- Chinese New Year (January or February): two days off. Families meet for a reunion dinner on the eve, children receive angpau (red envelopes with money), and there are lion dances, mandarin oranges and mercun (firecrackers)."
+         },
+         "examples": [
+          {
+           "text": "Semasa Tahun Baru Cina, kanak-kanak dapat angpau.",
+           "reading": "",
+           "translation": {
+            "en": "At Chinese New Year, children get red envelopes."
+           }
+          },
+          {
+           "text": "Ribuan orang ke Batu Caves apabila tiba Thaipusam.",
+           "reading": "",
+           "translation": {
+            "en": "Thousands of people go to Batu Caves when Thaipusam comes."
+           }
+          },
+          {
+           "text": "Bunyi mercun kedengaran sepanjang malam.",
+           "reading": "",
+           "translation": {
+            "en": "You can hear firecrackers all night."
+           }
+          },
+          {
+           "text": "Gong Xi Fa Cai! Selamat Tahun Baru Cina!",
+           "reading": "",
+           "translation": {
+            "en": "Happy Chinese New Year!"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "- Ramadan, the bulan puasa (fasting month), around February in these years (it began on 19 February in 2026 and starts about 8 February in 2027): Muslims puasa (fast) from dawn to sunset, eat sahur before dawn and buka puasa at sunset. Ramadan bazaars sell food in the late afternoon, and many people give zakat (alms).\n- Hari Raya Aidilfitri, the end of Ramadan: two days off, often a week of travel. Families balik kampung, ask forgiveness (\"Maaf zahir dan batin\"), eat ketupat (rice cakes) and rendang, light pelita (oil lamps), give children duit raya (money in envelopes, often green) and hold open houses for friends of every faith.\n- Labour Day (1 May) and Wesak (May), when Buddhists visit temples and light candles.\n- Kaamatan (30–31 May) in Sabah and Labuan: the Kadazandusun and Murut harvest festival, which thanks the rice spirit, with tapai (rice wine), the sumazau dance and the Unduk Ngadau pageant; the greeting is \"Kotobian Tadau Tagazo do Kaamatan!\".\n- Gawai (1–2 June) in Sarawak: the Dayak harvest festival, when many families go back to the longhouse and drink tuak; in Iban people wish each other \"Gayu guru, gerai nyamai\".\n- The King's official birthday (the first Monday of June).\n- Hari Raya Haji (Aidiladha), around May in these years: the korban, when cattle or goats are sacrificed and the meat shared with family and the poor."
+         },
+         "examples": [
+          {
+           "text": "Apabila bulan puasa tiba, bazar Ramadan dibuka di setiap bandar.",
+           "reading": "",
+           "translation": {
+            "en": "When the fasting month comes, Ramadan bazaars open in every town."
+           }
+          },
+          {
+           "text": "Selamat Hari Raya, maaf zahir dan batin.",
+           "reading": "",
+           "translation": {
+            "en": "Happy Hari Raya; forgive me for all my wrongs."
+           }
+          },
+          {
+           "text": "Sebelum Hari Raya, jalan ke utara sangat sesak.",
+           "reading": "",
+           "translation": {
+            "en": "Before Hari Raya, the roads to the north are very jammed."
+           }
+          },
+          {
+           "text": "Ramai keluarga menyambut Gawai di rumah panjang.",
+           "reading": "",
+           "translation": {
+            "en": "Many families celebrate Gawai in the longhouse."
+           }
+          },
+          {
+           "text": "Selamat berpuasa!",
+           "reading": "",
+           "translation": {
+            "en": "Have a good fast! (to Muslims in Ramadan)"
+           }
+          },
+          {
+           "text": "Selamat Hari Gawai!",
+           "reading": "",
+           "translation": {
+            "en": "Happy Gawai!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Why do Muslim festivals come earlier every year?"
+         },
+         "answer": {
+          "en": "they follow the moon calendar"
+         },
+         "wrong": [
+          {
+           "en": "the government moves them"
+          },
+          {
+           "en": "they follow school holidays"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What are angpau?"
+         },
+         "answer": {
+          "en": "red envelopes with money"
+         },
+         "wrong": [
+          {
+           "en": "rice cakes"
+          },
+          {
+           "en": "oil lamps"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where is Gawai celebrated?"
+         },
+         "answer": {
+          "en": "Sarawak"
+         },
+         "wrong": [
+          {
+           "en": "Kelantan"
+          },
+          {
+           "en": "Melaka"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What happens at Hari Raya Haji?"
+         },
+         "answer": {
+          "en": "animals are sacrificed and the meat shared"
+         },
+         "wrong": [
+          {
+           "en": "people fast all day"
+          },
+          {
+           "en": "children fly kites"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "second",
+       "title": {
+        "en": "July to December"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "- Awal Muharram, the Muslim New Year, with religious talks, and Maulidur Rasul, the Prophet's birthday, with processions (in 2026–2027 around June and August; like all Muslim days, about eleven days earlier each year).\n- Sarawak Day (22 July): a state holiday in Sarawak since 2016, marking self-government in 1963.\n- Merdeka Day (31 August): the independence of Malaya in 1957. Flags (the Jalur Gemilang) hang from houses, cars and offices for weeks, and there is a parade; people shout \"Merdeka!\".\n- Malaysia Day (16 September): the day in 1963 when Malaya, Sabah, Sarawak and Singapore (until 1965) together formed Malaysia; a holiday everywhere since 2010.\n- The Mid-Autumn Festival, or Pesta Tanglung (September or October): not a holiday, but Chinese families eat kuih bulan (mooncakes) and children carry tanglung (lanterns)."
+         },
+         "examples": [
+          {
+           "text": "Pada 31 Ogos, rakyat menyambut Hari Kemerdekaan.",
+           "reading": "",
+           "translation": {
+            "en": "On 31 August people celebrate Independence Day."
+           }
+          },
+          {
+           "text": "Semasa Pesta Tanglung, kami makan kuih bulan.",
+           "reading": "",
+           "translation": {
+            "en": "At the Mid-Autumn (Lantern) Festival we eat mooncakes."
+           }
+          },
+          {
+           "text": "Selamat Hari Merdeka!",
+           "reading": "",
+           "translation": {
+            "en": "Happy Independence Day!"
+           }
+          },
+          {
+           "text": "Bendera Malaysia digantung di depan rumah.",
+           "reading": "",
+           "translation": {
+            "en": "The Malaysian flag hangs in front of the house."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "- Deepavali (October or November): the Hindu festival of light, a holiday everywhere except Sarawak. Homes are lit with oil lamps, kolam patterns of coloured rice decorate the door, and families prepare murukku and other snacks for open house.\n- Christmas (25 December): a national holiday, big in Sabah and Sarawak, where many people are Christian; shopping centres everywhere put up trees and lights. Good Friday is a holiday in Sabah and Sarawak.\n- The end of the year brings the long school holiday and, on the east coast, the monsoon rains.\n\nThe habit that ties the year together is the rumah terbuka (open house): at Hari Raya, Chinese New Year, Deepavali, Gawai or Christmas, families open their doors to friends and neighbours of every background. This sharing of festivals, sometimes in the same month, is part of what Malaysians are proud of. Each perayaan (celebration) has its own food and customs."
+         },
+         "examples": [
+          {
+           "text": "Selepas solat sunat Aidilfitri, kami pergi ke rumah terbuka jiran.",
+           "reading": "",
+           "translation": {
+            "en": "After the Eid prayer we go to the neighbours' open house."
+           }
+          },
+          {
+           "text": "Semasa Deepavali, jiran kami menghias rumah dengan pelita.",
+           "reading": "",
+           "translation": {
+            "en": "At Deepavali, our neighbours decorate their house with lamps."
+           }
+          },
+          {
+           "text": "Krismas disambut secara besar-besaran di Sabah dan Sarawak.",
+           "reading": "",
+           "translation": {
+            "en": "Christmas is celebrated in a big way in Sabah and Sarawak."
+           }
+          },
+          {
+           "text": "Selamat Hari Deepavali!",
+           "reading": "",
+           "translation": {
+            "en": "Happy Deepavali!"
+           }
+          },
+          {
+           "text": "Selamat Hari Krismas!",
+           "reading": "",
+           "translation": {
+            "en": "Merry Christmas!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does Merdeka Day mark?"
+         },
+         "answer": {
+          "en": "the independence of Malaya in 1957"
+         },
+         "wrong": [
+          {
+           "en": "the forming of Malaysia in 1963"
+          },
+          {
+           "en": "the King's birthday"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do children carry at the Mid-Autumn Festival?"
+         },
+         "answer": {
+          "en": "lanterns"
+         },
+         "wrong": [
+          {
+           "en": "kites"
+          },
+          {
+           "en": "flags"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a rumah terbuka?"
+         },
+         "answer": {
+          "en": "an open house for friends of every background"
+         },
+         "wrong": [
+          {
+           "en": "a new house"
+          },
+          {
+           "en": "a hotel for the holidays"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Semasa",
+        "Tahun",
+        "Baru",
+        "Cina,",
+        "kanak-kanak",
+        "dapat",
+        "angpau."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "At Chinese New Year, children get red envelopes."
+       }
+      },
+      {
+       "tiles": [
+        "Selamat",
+        "Hari",
+        "Raya,",
+        "maaf",
+        "zahir",
+        "dan",
+        "batin."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Happy Hari Raya; forgive me for all my wrongs."
+       }
+      },
+      {
+       "tiles": [
+        "Apabila",
+        "bulan",
+        "puasa",
+        "tiba,",
+        "kami",
+        "bangun",
+        "untuk",
+        "sahur."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "When the fasting month comes, we get up for the pre-dawn meal."
+       }
+      },
+      {
+       "tiles": [
+        "Sebelum",
+        "Hari",
+        "Raya,",
+        "jalan",
+        "sangat",
+        "sesak."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Before Hari Raya, the roads are very jammed."
+       }
+      },
+      {
+       "tiles": [
+        "Semasa",
+        "Pesta",
+        "Tanglung,",
+        "kami",
+        "makan",
+        "kuih",
+        "bulan."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "At the Mid-Autumn (Lantern) Festival we eat mooncakes."
+       }
+      },
+      {
+       "tiles": [
+        "Kami",
+        "pergi",
+        "ke",
+        "rumah",
+        "terbuka",
+        "jiran."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "We go to the neighbours' open house."
+       }
+      }
+     ],
+     "words": [
+      "perayaan",
+      "angpau",
+      "mercun",
+      "bulan puasa",
+      "puasa",
+      "sahur",
+      "buka puasa",
+      "zakat",
+      "hari raya",
+      "balik kampung",
+      "ketupat",
+      "rendang",
+      "pelita",
+      "duit raya",
+      "korban",
+      "gawai",
+      "kemerdekaan",
+      "tanglung",
+      "kuih bulan",
+      "krismas"
+     ]
+    },
+    {
+     "id": "cu-regions",
+     "title": {
+      "en": "Regions and ways of speaking"
+     },
+     "grammar": [
+      "ms-grammar:a2-di-passive"
+     ],
+     "text": {
+      "title": "E-mel dari Sabah",
+      "body": "Hai Marta,\n\nApa khabar? Saya sekarang di Kota Kinabalu. Sudah dua minggu saya mengembara di Malaysia, dan setiap negeri rasa macam negara lain!\n\nMula-mula saya di Kelantan. Di sana, saya tidak faham apa-apa. Loghat Kelantan sangat lain. Pak cik di pasar bercakap dengan saya, dan saya hanya senyum! Tetapi orangnya sangat baik. Saya dibawa oleh seorang nelayan ke kampungnya, dan isterinya mengajar saya membuat batik.\n\nKemudian saya terbang ke Sabah. Di sini lebih senang. Ramai orang Sabah suka menambah \"bah\" di hujung ayat. \"Okey bah!\" \"Jom bah!\" Saya pun sudah mula guna perkataan itu. Kawan baru saya, Jenny, orang Kadazan, membawa saya ke tamu, pasar terbuka pada hari Ahad.\n\nEsok saya akan mendaki Gunung Kinabalu. Gunung ini didaki oleh ramai pelancong setiap tahun, tetapi tempatnya terhad, jadi saya tempah awal. Selepas itu saya akan ke Sarawak untuk tinggal satu malam di rumah panjang.\n\nSatu perkara yang saya belajar: Malaysia bukan satu tempat sahaja. Setiap kaum dan setiap negeri ada cerita sendiri.\n\nJumpa lagi,\nHana",
+      "translation": {
+       "en": "Hi Marta,\n\nHow are you? I'm in Kota Kinabalu now. I've been travelling in Malaysia for two weeks, and every state feels like another country!\n\nFirst I was in Kelantan. There I didn't understand anything. The Kelantan dialect is very different. An old man at the market talked to me, and I just smiled! But the people are very kind. A fisherman took me to his village, and his wife taught me to make batik.\n\nThen I flew to Sabah. It's easier here. Many Sabahans like to add \"bah\" at the end of a sentence. \"OK bah!\" \"Let's go bah!\" I've started using the word myself. My new friend Jenny, who is Kadazan, took me to the tamu, the open-air market, on Sunday.\n\nTomorrow I'm going to climb Mount Kinabalu. The mountain is climbed by many tourists every year, but places are limited, so I booked early. After that I'm going to Sarawak to stay a night in a longhouse.\n\nOne thing I've learned: Malaysia isn't just one place. Every community and every state has its own story.\n\nSee you,\nHana"
+      }
+     },
+     "notes": [
+      {
+       "id": "map",
+       "title": {
+        "en": "The peninsula, Sabah and Sarawak"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Malaysia has two parts, divided by the South China Sea: the semenanjung (Peninsular Malaysia) with eleven states and the federal territories of Kuala Lumpur and Putrajaya, and Sabah and Sarawak on the island of Borneo, which people there call simply Sabah and Sarawak or Malaysian Borneo, and others often call East Malaysia. The two states keep their own immigration control, so even a flight from Kuala Lumpur to Kuching goes through an immigration counter. The island of Labuan, off Sabah, is the third federal territory. Each negeri (state) has its own character:\n\n- The utara (north): Kedah and Perlis are known for their sawah (rice fields), Penang for George Town and its street food, Perak for Ipoh, its white coffee and its old town.\n- The west coast: Kuala Lumpur and Selangor form the Klang Valley, the busiest region, with offices, factories and traffic. Melaka has the old port and its history.\n- The selatan (south): Johor, close to Singapore; many people cross the border every day for work.\n- The east coast (pantai timur): Kelantan and Terengganu are known for Malay traditions (batik, songket, wau kites), fishing villages and quiet beaches; Pahang has the Cameron Highlands' tea farms and old rainforest."
+         },
+         "examples": [
+          {
+           "text": "Kedah dikenali sebagai jelapang padi Malaysia.",
+           "reading": "",
+           "translation": {
+            "en": "Kedah is known as the rice bowl of Malaysia."
+           }
+          },
+          {
+           "text": "George Town terkenal dengan makanan jalanannya.",
+           "reading": "",
+           "translation": {
+            "en": "George Town is famous for its street food."
+           }
+          },
+          {
+           "text": "Di pantai barat, bandar-bandar besar sentiasa sibuk.",
+           "reading": "",
+           "translation": {
+            "en": "On the west coast the big cities are always busy."
+           }
+          },
+          {
+           "text": "Di pantai timur, ramai orang bekerja sebagai nelayan.",
+           "reading": "",
+           "translation": {
+            "en": "On the east coast many people work as fishermen."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Sabah is known for Mount Kinabalu, the highest mountain (gunung) in the country, for islands and diving, and for its many peoples, such as the Kadazan-Dusun, the Bajau and the Murut. Sarawak, the largest state, has wide rivers and hutan (forest), and the Iban, Bidayuh, Melanau, Orang Ulu and other peoples, alongside large Malay and Chinese communities. Food is how people talk about a state: Sarawak is known for Sarawak laksa and kolo mee in Kuching and manok pansoh (chicken cooked in bamboo), Sabah for hinava (raw fish with lime) and Tuaran mee. In Sarawak some families still live in a rumah panjang (longhouse), a long house on stilts where many families share a covered veranda.\n\nIn the peninsula the Orang Asli, the first peoples, include groups such as the Semai, Temiar and Jakun. Every kaum (community) of Malaysia has its own food, festivals and languages, and the mix is different in each state: Kelantan is mostly Malay, Penang has a large Chinese community, and Sabah and Sarawak have no single majority."
+         },
+         "examples": [
+          {
+           "text": "Gunung Kinabalu didaki oleh ribuan orang setiap tahun.",
+           "reading": "",
+           "translation": {
+            "en": "Mount Kinabalu is climbed by thousands of people every year."
+           }
+          },
+          {
+           "text": "Rumah panjang dihuni oleh beberapa keluarga.",
+           "reading": "",
+           "translation": {
+            "en": "A longhouse is lived in by several families."
+           }
+          },
+          {
+           "text": "Orang Asli tinggal di semenanjung sejak dahulu.",
+           "reading": "",
+           "translation": {
+            "en": "The Orang Asli have lived on the peninsula since long ago."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Where is Sarawak?"
+         },
+         "answer": {
+          "en": "on Borneo"
+         },
+         "wrong": [
+          {
+           "en": "in the north of the peninsula"
+          },
+          {
+           "en": "near Singapore"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which region is known for Malay traditions, batik and kites?"
+         },
+         "answer": {
+          "en": "the east coast"
+         },
+         "wrong": [
+          {
+           "en": "the Klang Valley"
+          },
+          {
+           "en": "Johor"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is a rumah panjang?"
+         },
+         "answer": {
+          "en": "a longhouse where many families live"
+         },
+         "wrong": [
+          {
+           "en": "a city flat"
+          },
+          {
+           "en": "a mosque"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "speech",
+       "title": {
+        "en": "Ways of speaking, city and kampung"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Standard Malay is taught at school and heard on the news, but every region has its loghat (accent, dialect). Kelantanese is famous for being hard for other Malaysians to follow: words are cut short and vowels change. In the north (Kedah, Penang, Perlis) people say hang for \"you\". In Negeri Sembilan, with its Minangkabau roots, many words end in -o: apo for apa (what). In Sarawak kamek means \"I\" and kitak \"you\"; in Sabah people end sentences with bah (\"OK, then\").\n\nMany Malaysians grow up with another bahasa ibunda (mother tongue): Chinese Malaysians may speak Hokkien (strong in Penang), Cantonese (Kuala Lumpur, Ipoh), Hakka (strong in Sabah and Kuching) or Foochow (Sibu), as well as Mandarin; most Indian Malaysians speak Tamil; and in Sabah and Sarawak many people grow up speaking Iban, Kadazandusun, Bidayuh or another indigenous language, some of which are taught in schools. In the city people switch between Malay, English and their home language, often in one sentence."
+         },
+         "examples": [
+          {
+           "text": "Hang nak pi mana?",
+           "reading": "",
+           "translation": {
+            "en": "Where are you going? (northern dialect)"
+           }
+          },
+          {
+           "text": "Kamek orang Kuching.",
+           "reading": "",
+           "translation": {
+            "en": "I'm from Kuching. (Sarawak Malay)"
+           }
+          },
+          {
+           "text": "Okey bah, jumpa esok.",
+           "reading": "",
+           "translation": {
+            "en": "OK then, see you tomorrow. (Sabah)"
+           }
+          },
+          {
+           "text": "Bahasa ibunda saya bahasa Tamil.",
+           "reading": "",
+           "translation": {
+            "en": "My mother tongue is Tamil."
+           }
+          },
+          {
+           "text": "Bahasa ibunda saya bahasa Iban.",
+           "reading": "",
+           "translation": {
+            "en": "My mother tongue is Iban."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Bandar (city) and desa (the countryside, villages) feel very different. In a kampung, houses stand apart under fruit trees, neighbours know each other, and people still help at weddings and funerals with gotong-royong (working together). In the city life is faster, families are smaller, and neighbours in a block of flats may not know each other.\n\nMany young people move from the kampung to the city to study and work, mainly to the Klang Valley, Penang and Johor Bahru, or in Borneo to Kuching and Kota Kinabalu. They often say they are \"orang KL\" now, but they are still proud of their state and its food, and they go home for every festival."
+         },
+         "examples": [
+          {
+           "text": "Di kampung, semua jiran kenal satu sama lain.",
+           "reading": "",
+           "translation": {
+            "en": "In the village all the neighbours know each other."
+           }
+          },
+          {
+           "text": "Ramai anak muda berpindah ke bandar untuk bekerja.",
+           "reading": "",
+           "translation": {
+            "en": "Many young people move to the city to work."
+           }
+          },
+          {
+           "text": "Kerja itu dibuat secara gotong-royong.",
+           "reading": "",
+           "translation": {
+            "en": "The work was done together by everyone."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which dialect is known as hard for other Malaysians?"
+         },
+         "answer": {
+          "en": "Kelantanese"
+         },
+         "wrong": [
+          {
+           "en": "Standard Malay"
+          },
+          {
+           "en": "Johor Malay"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In Sarawak Malay, what does kamek mean?"
+         },
+         "answer": {
+          "en": "I"
+         },
+         "wrong": [
+          {
+           "en": "you"
+          },
+          {
+           "en": "what"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is gotong-royong?"
+         },
+         "answer": {
+          "en": "neighbours working together"
+         },
+         "wrong": [
+          {
+           "en": "a city flat"
+          },
+          {
+           "en": "a dialect"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Kedah",
+        "dikenali",
+        "sebagai",
+        "jelapang",
+        "padi."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Kedah is known as the rice bowl."
+       }
+      },
+      {
+       "tiles": [
+        "George",
+        "Town",
+        "terkenal",
+        "dengan",
+        "makanan",
+        "jalanannya."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "George Town is famous for its street food."
+       }
+      },
+      {
+       "tiles": [
+        "Rumah",
+        "panjang",
+        "dihuni",
+        "oleh",
+        "beberapa",
+        "keluarga."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "A longhouse is lived in by several families."
+       }
+      },
+      {
+       "tiles": [
+        "Bahasa",
+        "ibunda",
+        "saya",
+        "bahasa",
+        "Tamil."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My mother tongue is Tamil."
+       }
+      },
+      {
+       "tiles": [
+        "Ramai",
+        "anak",
+        "muda",
+        "berpindah",
+        "ke",
+        "bandar."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Many young people move to the city."
+       }
+      },
+      {
+       "tiles": [
+        "Saya",
+        "orang",
+        "utara."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I'm from the north."
+       }
+      }
+     ],
+     "words": [
+      "semenanjung",
+      "negeri",
+      "utara",
+      "selatan",
+      "timur",
+      "barat",
+      "sawah",
+      "padi",
+      "nelayan",
+      "gunung",
+      "hutan",
+      "gotong-royong",
+      "rumah panjang",
+      "orang asli",
+      "kaum",
+      "loghat",
+      "bahasa ibunda",
+      "bandar",
+      "desa",
+      "terkenal"
+     ]
+    },
+    {
+     "id": "cu-icons",
+     "title": {
+      "en": "Things everyone knows"
+     },
+     "grammar": [
+      "ms-grammar:b1-peribahasa"
+     ],
+     "text": {
+      "title": "Kuiz kecil tentang Malaysia",
+      "body": "Berapa banyak yang anda tahu tentang Malaysia? Cuba jawab lima soalan ini.\n\nSatu: Bangunan apakah yang paling terkenal di Kuala Lumpur? Jawapannya Menara Berkembar Petronas. Pada waktu malam, menara ini bercahaya seperti perak.\n\nDua: Siapakah Sang Kancil? Dia seekor kancil yang kecil tetapi bijak. Dalam cerita rakyat, dia selalu dapat mengalahkan buaya dan harimau kerana akalnya.\n\nTiga: Apakah wau? Wau ialah layang-layang tradisional. Wau bulan dari Kelantan sangat cantik dan besar.\n\nEmpat: Siapakah P. Ramlee? Beliau seorang seniman agung. Lagu-lagunya masih didengar dan filem-filemnya masih ditonton hingga hari ini, walaupun dibuat lebih daripada enam puluh tahun dahulu.\n\nLima: Apakah maksud \"katak di bawah tempurung\"? Ia peribahasa untuk orang yang tidak tahu tentang dunia luar. Kalau anda sudah menjawab semua soalan ini, anda bukan katak di bawah tempurung!\n\nMarkah anda? Kalau dapat lima, tahniah! Kalau dapat satu atau dua, jangan risau. Ingat pepatah Melayu: sedikit-sedikit, lama-lama jadi bukit.",
+      "translation": {
+       "en": "How much do you know about Malaysia? Try to answer these five questions.\n\nOne: Which building is the most famous in Kuala Lumpur? The answer is the Petronas Twin Towers. At night the towers shine like silver.\n\nTwo: Who is Sang Kancil? He is a mouse deer, small but clever. In folk tales he always wins against the crocodile and the tiger because of his wits.\n\nThree: What is a wau? A wau is a traditional kite. The moon kite from Kelantan is very beautiful and big.\n\nFour: Who is P. Ramlee? He was a great artist. His songs are still listened to and his films still watched today, even though they were made more than sixty years ago.\n\nFive: What does \"a frog under a coconut shell\" mean? It's a proverb for someone who knows nothing about the world outside. If you've answered all these questions, you're no frog under a coconut shell!\n\nYour score? If you got five, congratulations! If you got one or two, don't worry. Remember the Malay saying: little by little, in time it becomes a hill."
+      }
+     },
+     "notes": [
+      {
+       "id": "places",
+       "title": {
+        "en": "Places, crafts and people"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Some places are on every postcard. The Petronas Twin Towers in Kuala Lumpur were the tallest buildings in the world from 1998 to 2004; the newer Merdeka 118 tower is now even taller. Near the city, the Batu Caves, a Hindu temple in a limestone gua (cave) with a giant golden statue at the foot of 272 steps. George Town in Penang and Melaka are UNESCO World Heritage cities, with old shop houses, a masjid, a tokong (Chinese temple), a kuil (Hindu temple) and a gereja (church) in the same few streets. In Borneo, Mount Kinabalu in Sabah and the caves of Gunung Mulu and Niah in Sarawak are World Heritage Sites too; Niah is one of the oldest places of human life in Southeast Asia.\n\nNational symbols: the bunga raya (hibiscus) is the national flower, the tiger appears on the coat of arms, and the flag, the Jalur Gemilang (\"Stripes of Glory\"), has fourteen red and white stripes and a yellow moon and star on blue."
+         },
+         "examples": [
+          {
+           "text": "Menara Berkembar Petronas terletak di Kuala Lumpur.",
+           "reading": "",
+           "translation": {
+            "en": "The Petronas Twin Towers are in Kuala Lumpur."
+           }
+          },
+          {
+           "text": "Bunga raya ialah bunga kebangsaan Malaysia.",
+           "reading": "",
+           "translation": {
+            "en": "The hibiscus is Malaysia's national flower."
+           }
+          },
+          {
+           "text": "Di jalan ini ada masjid, tokong, kuil dan gereja.",
+           "reading": "",
+           "translation": {
+            "en": "On this street there's a mosque, a Chinese temple, a Hindu temple and a church."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Crafts that everyone recognises: batik, cloth with wax-painted patterns, which many offices wear on fixed days of the week; songket, cloth woven with gold thread for weddings; the keris, the wavy Malay dagger, now a symbol of heritage; and the wau, the big moon kite of Kelantan.\n\nStories and people: Sang Kancil, the clever mouse deer, is the hero of many cerita rakyat (folk tales) that children learn; Hang Tuah is the legenda (legend) of a loyal warrior of old Melaka. P. Ramlee, actor, singer and director of the 1950s and 60s, is still loved by all generations. Sport has its pahlawan (heroes): Lee Chong Wei in badminton and Nicol David in squash, both former world number ones, and Pandelela Rinong, a Bidayuh diver from Sarawak, who became the first Malaysian woman to win an Olympic medal (London 2012). The actress Michelle Yeoh, born in Ipoh, won an Oscar in 2023."
+         },
+         "examples": [
+          {
+           "text": "Kanak-kanak suka cerita Sang Kancil.",
+           "reading": "",
+           "translation": {
+            "en": "Children love the Sang Kancil stories."
+           }
+          },
+          {
+           "text": "Hang Tuah ialah pahlawan dalam legenda Melaka.",
+           "reading": "",
+           "translation": {
+            "en": "Hang Tuah is a hero of the Melaka legend."
+           }
+          },
+          {
+           "text": "Pada hari tertentu, ramai pekerja pejabat memakai baju batik.",
+           "reading": "",
+           "translation": {
+            "en": "On certain days many office workers wear batik shirts."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is Sang Kancil?"
+         },
+         "answer": {
+          "en": "a clever mouse deer in folk tales"
+         },
+         "wrong": [
+          {
+           "en": "a famous mosque"
+          },
+          {
+           "en": "a kind of kite"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is songket?"
+         },
+         "answer": {
+          "en": "cloth woven with gold thread"
+         },
+         "wrong": [
+          {
+           "en": "a wavy dagger"
+          },
+          {
+           "en": "a spinning top"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the national flower?"
+         },
+         "answer": {
+          "en": "the hibiscus (bunga raya)"
+         },
+         "wrong": [
+          {
+           "en": "the orchid"
+          },
+          {
+           "en": "the lotus"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "sayings",
+       "title": {
+        "en": "Proverbs and sayings you will hear"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Malay is rich in peribahasa (proverbs) and simpulan bahasa (idioms), and people use them in speech, in the news and in school essays. A few that come up all the time:\n\n- Katak di bawah tempurung, \"a frog under a coconut shell\": someone who knows nothing of the world outside.\n- Nasi sudah menjadi bubur, \"the rice has become porridge\": what's done is done.\n- Sediakan payung sebelum hujan, \"get the umbrella ready before it rains\": be prepared.\n- Tempat jin buang anak, \"where the genie leaves its child\": the middle of nowhere.\n- Bagai aur dengan tebing, \"like bamboo and the riverbank\": two people who help each other.\n- Melentur buluh biarlah dari rebungnya, \"bend the bamboo while it is a shoot\": teach children young.\n\nShort fixed idioms of two or three words, such as buah tangan (a small gift), air tangan (home cooking) and kaki sukan (a sporty person), are simpulan bahasa."
+         },
+         "examples": [
+          {
+           "text": "Jangan jadi katak di bawah tempurung. Pergilah melancong!",
+           "reading": "",
+           "translation": {
+            "en": "Don't be a frog under a coconut shell. Go and travel!"
+           }
+          },
+          {
+           "text": "Nasi sudah menjadi bubur. Kita mula semula.",
+           "reading": "",
+           "translation": {
+            "en": "What's done is done. Let's start again."
+           }
+          },
+          {
+           "text": "Rumahnya di tempat jin buang anak.",
+           "reading": "",
+           "translation": {
+            "en": "His house is in the middle of nowhere."
+           }
+          },
+          {
+           "text": "Sediakan payung sebelum hujan: simpan duit sekarang.",
+           "reading": "",
+           "translation": {
+            "en": "Get the umbrella ready before it rains: save money now."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The most common pantun is a four-line verse: the first two lines paint a picture from nature, the last two carry the message, and the lines rhyme a-b-a-b. Pantun are recited at weddings, in speeches and in songs, and a well-chosen one always gets a smile. A famous one:\n\nPulau Pandan jauh ke tengah, / Gunung Daik bercabang tiga; / Hancur badan dikandung tanah, / Budi yang baik dikenang juga.\n\n(Pandan Island lies far out at sea, / Mount Daik has three peaks; / the body may crumble in the earth, / but good deeds are remembered.)"
+         },
+         "examples": [
+          {
+           "text": "Hancur badan dikandung tanah, budi yang baik dikenang juga.",
+           "reading": "",
+           "translation": {
+            "en": "The body may crumble in the earth, but good deeds are remembered."
+           }
+          },
+          {
+           "text": "Wakil pengantin lelaki dan perempuan berbalas pantun.",
+           "reading": "",
+           "translation": {
+            "en": "The groom's and the bride's representatives exchange pantun."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does \"nasi sudah menjadi bubur\" mean?"
+         },
+         "answer": {
+          "en": "what's done is done"
+         },
+         "wrong": [
+          {
+           "en": "dinner is ready"
+          },
+          {
+           "en": "it's going to rain"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Someone lives \"di tempat jin buang anak\". Where?"
+         },
+         "answer": {
+          "en": "in the middle of nowhere"
+         },
+         "wrong": [
+          {
+           "en": "in the city centre"
+          },
+          {
+           "en": "next to a mosque"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How many lines does the most common pantun have?"
+         },
+         "answer": {
+          "en": "four"
+         },
+         "wrong": [
+          {
+           "en": "three"
+          },
+          {
+           "en": "fourteen"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Bunga",
+        "raya",
+        "ialah",
+        "bunga",
+        "kebangsaan",
+        "Malaysia."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The hibiscus is Malaysia's national flower."
+       }
+      },
+      {
+       "tiles": [
+        "Kanak-kanak",
+        "suka",
+        "cerita",
+        "Sang",
+        "Kancil."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Children love the Sang Kancil stories."
+       }
+      },
+      {
+       "tiles": [
+        "Nasi",
+        "sudah",
+        "menjadi",
+        "bubur."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "What's done is done."
+       }
+      },
+      {
+       "tiles": [
+        "Rumahnya",
+        "di",
+        "tempat",
+        "jin",
+        "buang",
+        "anak."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "His house is in the middle of nowhere."
+       }
+      },
+      {
+       "tiles": [
+        "Jangan",
+        "jadi",
+        "katak",
+        "di",
+        "bawah",
+        "tempurung."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Don't be a frog under a coconut shell."
+       }
+      },
+      {
+       "tiles": [
+        "Menara",
+        "Berkembar",
+        "Petronas",
+        "terletak",
+        "di",
+        "Kuala",
+        "Lumpur."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "The Petronas Twin Towers are in Kuala Lumpur."
+       }
+      }
+     ],
+     "words": [
+      "menara",
+      "gua",
+      "masjid",
+      "tokong",
+      "kuil",
+      "gereja",
+      "bunga raya",
+      "batik",
+      "songket",
+      "wau",
+      "cerita rakyat",
+      "legenda",
+      "pahlawan",
+      "pantun",
+      "peribahasa",
+      "simpulan bahasa",
+      "katak di bawah tempurung",
+      "nasi sudah menjadi bubur",
+      "tempat jin buang anak",
+      "kancil"
+     ]
+    },
+    {
+     "id": "cu-today",
+     "title": {
+      "en": "Life today"
+     },
+     "grammar": [
+      "ms-grammar:b1-connectors"
+     ],
+     "text": {
+      "title": "Dulu dan sekarang",
+      "body": "Saya lahir di Ipoh pada tahun 1995. Apabila saya bandingkan zaman kecil saya dengan hari ini, banyak yang sudah berubah.\n\nDulu, ibu saya membeli semua barang di pasar dengan wang tunai. Sekarang, dia membeli sayur di pasar yang sama, tetapi dia imbas kod QR dengan telefonnya. Malah, nenek saya yang berumur lapan puluh tahun pun sudah pandai guna aplikasi untuk membuat panggilan video!\n\nDulu, kalau kami mahu makan makanan kedai, ayah akan memandu ke sana. Sekarang, makanan sampai di depan pintu dalam masa tiga puluh minit. Selain itu, hampir semua barang boleh dibeli dalam talian.\n\nTetapi tidak semua perubahan mudah. Harga rumah di Kuala Lumpur, tempat saya bekerja sekarang, sangat tinggi. Saya dan dua orang kawan menyewa sebuah pangsapuri kecil. Sebaliknya, ibu bapa saya membeli rumah teres pertama mereka ketika berumur dua puluh lima tahun.\n\nAda juga perkara yang tidak berubah. Setiap Hari Raya, saya tetap balik ke Ipoh. Kami masih makan bersama dan masih lepak di kedai mamak yang sama. Bagi saya, itulah Malaysia: teknologi berubah, tetapi keluarga tetap di tengah-tengah.",
+      "translation": {
+       "en": "I was born in Ipoh in 1995. When I compare my childhood with today, a lot has changed.\n\nBack then, my mother bought everything at the market with cash. Now she buys vegetables at the same market, but she scans a QR code with her phone. In fact, even my eighty-year-old grandmother can now use an app to make video calls!\n\nBack then, if we wanted food from a restaurant, my father would drive there. Now food arrives at the door within thirty minutes. Besides that, almost anything can be bought online.\n\nBut not every change is easy. House prices in Kuala Lumpur, where I work now, are very high. Two friends and I rent a small flat. My parents, on the other hand, bought their first terraced house at twenty-five.\n\nThere are also things that haven't changed. Every Hari Raya I still go back to Ipoh. We still eat together and still hang out at the same mamak. For me, that's Malaysia: technology changes, but the family stays at the centre."
+      }
+     },
+     "notes": [
+      {
+       "id": "homes",
+       "title": {
+        "en": "Homes and money"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In the towns most families live in a rumah teres (terraced house) in a taman (housing estate), with a porch for the car and a gate in front. In the big cities, especially for young people and small families, the choice is a pangsapuri (flat) or a condominium, often with a guard, a pool and a gym. In the countryside many houses are still detached, some of them old wooden Malay houses on stilts.\n\nHarga (prices) of homes in the cities have risen fast, so many young people rent (sewa) a room or a flat, share with friends, or stay with their parents until they marry. Buying a house usually means a long pinjaman (loan) from the bank. The kos (cost) of living is a favourite topic of conversation."
+         },
+         "examples": [
+          {
+           "text": "Keluarga saya tinggal di rumah teres di sebuah taman perumahan.",
+           "reading": "",
+           "translation": {
+            "en": "My family lives in a terraced house on a housing estate."
+           }
+          },
+          {
+           "text": "Harga rumah di Kuala Lumpur sangat mahal.",
+           "reading": "",
+           "translation": {
+            "en": "House prices in Kuala Lumpur are very high."
+           }
+          },
+          {
+           "text": "Saya sewa bilik bersama dua orang kawan.",
+           "reading": "",
+           "translation": {
+            "en": "I rent a room with two friends."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "How people pay has changed quickly. Cards and contactless payments work in most shops, and many people pay by phone: you imbas (scan) a QR code at the counter or at a hawker stall and pay from an e-wallet app or your bank app. DuitNow QR, the national QR system, links most of them. Tunai (cash) is still common at markets and small stalls, and with older people, so carry some. At the time of writing, motorway tolls are paid with a card or a tag, not cash."
+         },
+         "examples": [
+          {
+           "text": "Boleh saya imbas kod QR?",
+           "reading": "",
+           "translation": {
+            "en": "Can I scan the QR code?"
+           }
+          },
+          {
+           "text": "Nenek saya masih bayar dengan tunai.",
+           "reading": "",
+           "translation": {
+            "en": "My grandma still pays in cash."
+           }
+          },
+          {
+           "text": "Tol dibayar dengan kad.",
+           "reading": "",
+           "translation": {
+            "en": "Tolls are paid by card."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is a rumah teres?"
+         },
+         "answer": {
+          "en": "a terraced house"
+         },
+         "wrong": [
+          {
+           "en": "a wooden house on stilts"
+          },
+          {
+           "en": "a hotel"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do many Malaysians pay at a hawker stall today?"
+         },
+         "answer": {
+          "en": "by scanning a QR code or in cash"
+         },
+         "wrong": [
+          {
+           "en": "only by cheque"
+          },
+          {
+           "en": "only by credit card"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do many young city people rent?"
+         },
+         "answer": {
+          "en": "house prices are high"
+         },
+         "wrong": [
+          {
+           "en": "renting is required by law"
+          },
+          {
+           "en": "there are no houses for sale"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "changes",
+       "title": {
+        "en": "Apps, rubbish and moving to the city"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A few aplikasi (apps) run daily life. People book rides and order food on their phones, and delivery riders on motorbikes are everywhere. Online shopping is huge, with sales on dates such as 11.11. WhatsApp is how families, schools, offices and even shops talk: a teacher sends homework notes to a class group, a stall takes orders by message. Banking, bills and many government services are dalam talian (online).\n\nRubbish: in many areas households are asked to separate their sampah, and recycling bins (tong sampah) come in three colours: blue for kertas (paper), orange for plastik and cans, brown for glass. Many shops charge for plastic bags, so people bring their own. Rules differ between states, so check where you live."
+         },
+         "examples": [
+          {
+           "text": "Saya pesan makanan melalui aplikasi.",
+           "reading": "",
+           "translation": {
+            "en": "I order food through an app."
+           }
+          },
+          {
+           "text": "Penghantaran makanan sangat cepat di bandar.",
+           "reading": "",
+           "translation": {
+            "en": "Food delivery is very fast in the city."
+           }
+          },
+          {
+           "text": "Botol plastik masuk tong oren.",
+           "reading": "",
+           "translation": {
+            "en": "Plastic bottles go in the orange bin."
+           }
+          },
+          {
+           "text": "Bawa beg sendiri, ya. Beg plastik kena bayar.",
+           "reading": "",
+           "translation": {
+            "en": "Bring your own bag. Plastic bags cost extra."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The last twenty years have changed cities a lot. Kuala Lumpur has new MRT lines, high-rise condominiums and huge shopping centres; smartphones arrived in almost every pocket; paying by phone and ordering online became normal; since 2020 more people work from home part of the week.\n\nAnak muda (young people) move to the Klang Valley, Penang, Johor Bahru, Kuching and Kota Kinabalu for jobs, and some cross daily to work in Singapore. Many young people from Sabah and Sarawak work in the peninsula and fly home for Gawai, Kaamatan or Christmas. Many still own a kereta (car), because outside the city centres public transport is limited. And yet some things stay: families still balik kampung, and the mamak is still where friends meet."
+         },
+         "examples": [
+          {
+           "text": "Dulu tiada MRT. Sekarang ada dua laluan, dan laluan ketiga sedang dirancang.",
+           "reading": "",
+           "translation": {
+            "en": "There used to be no MRT. Now there are two lines, and a third is planned."
+           }
+          },
+          {
+           "text": "Ramai anak muda bekerja di Singapura.",
+           "reading": "",
+           "translation": {
+            "en": "Many young people work in Singapore."
+           }
+          },
+          {
+           "text": "Tanpa kereta, susah nak bergerak di kawasan ini.",
+           "reading": "",
+           "translation": {
+            "en": "Without a car it's hard to get around in this area."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which colour of recycling bin is for paper?"
+         },
+         "answer": {
+          "en": "blue"
+         },
+         "wrong": [
+          {
+           "en": "orange"
+          },
+          {
+           "en": "brown"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does dalam talian mean?"
+         },
+         "answer": {
+          "en": "online"
+         },
+         "wrong": [
+          {
+           "en": "in a queue"
+          },
+          {
+           "en": "by post"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do many people still own a car?"
+         },
+         "answer": {
+          "en": "public transport is limited outside city centres"
+         },
+         "wrong": [
+          {
+           "en": "cars are free"
+          },
+          {
+           "en": "buses are banned"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "Boleh",
+        "saya",
+        "imbas",
+        "kod",
+        "QR?"
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Can I scan the QR code?"
+       }
+      },
+      {
+       "tiles": [
+        "Harga",
+        "rumah",
+        "di",
+        "bandar",
+        "sangat",
+        "mahal."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "House prices in the city are very high."
+       }
+      },
+      {
+       "tiles": [
+        "Saya",
+        "pesan",
+        "makanan",
+        "melalui",
+        "aplikasi."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "I order food through an app."
+       }
+      },
+      {
+       "tiles": [
+        "Botol",
+        "plastik",
+        "masuk",
+        "tong",
+        "oren."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Plastic bottles go in the orange bin."
+       }
+      },
+      {
+       "tiles": [
+        "Ramai",
+        "anak",
+        "muda",
+        "bekerja",
+        "di",
+        "Singapura."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "Many young people work in Singapore."
+       }
+      },
+      {
+       "tiles": [
+        "Nenek",
+        "saya",
+        "masih",
+        "bayar",
+        "dengan",
+        "tunai."
+       ],
+       "reading": "",
+       "translation": {
+        "en": "My grandma still pays in cash."
+       }
+      }
+     ],
+     "words": [
+      "perumahan",
+      "pangsapuri",
+      "sewa",
+      "harga",
+      "kos",
+      "pinjaman",
+      "imbas",
+      "tunai",
+      "tol",
+      "aplikasi",
+      "dalam talian",
+      "penghantaran",
+      "sampah",
+      "tong sampah",
+      "kertas",
+      "plastik",
+      "botol",
+      "kereta"
+     ]
+    }
+   ]
+  }
+ ]
+}

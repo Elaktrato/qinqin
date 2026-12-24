@@ -1,0 +1,4130 @@
+{
+ "version": 1,
+ "language": "ja",
+ "kind": "special",
+ "title": {
+  "en": "Japanese culture"
+ },
+ "about": {
+  "en": "How people live, talk, eat and celebrate in Japan. For learners at about N4–N3."
+ },
+ "mark": "文化",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "sections": [
+  {
+   "id": "cu-people",
+   "level": null,
+   "title": {
+    "en": "People"
+   },
+   "units": [
+    {
+     "id": "cu-greetings",
+     "title": {
+      "en": "Greetings and names"
+     },
+     "grammar": [
+      "ja-grammar:n4-to-iu"
+     ],
+     "text": {
+      "title": "日本の挨拶と名前",
+      "body": "わたしは去年から大阪の会社で働いています。日本に来て、最初におどろいたのはお辞儀です。朝、会社に着くと、みんな軽く頭を下げて「おはようございます」と言います。お客さんが来たときは、もっと深くお辞儀をします。握手をする人はあまりいません。\n名前の呼び方も、わたしの国とはちがいます。同僚はわたしを「スミスさん」と呼びます。名字に「さん」をつけるのが普通です。でも、部長のことは名前ではなく、「部長」と呼びます。\n仲のいい同僚の佐藤さんは、家族や昔の友達から「さっちゃん」と呼ばれているそうです。わたしも「さっちゃん」と呼んでもいいかと聞いたら、「もちろん！」と言ってくれました。\n帰るときは「お先に失礼します」と言い、残っている人は「お疲れさまでした」と言います。最初は長くて言いにくかったですが、今はもう自然に言えるようになりました。",
+      "translation": {
+       "en": "I have been working at a company in Osaka since last year. The first thing that surprised me in Japan was the bowing. In the morning, when people arrive at the office, everyone lowers their head a little and says \"good morning\". When a customer comes, they bow more deeply. Not many people shake hands.\nThe way people use names is different from my country too. My colleagues call me \"Smith-san\". Adding san to the family name is normal. But the head of our department is not called by his name: we call him \"buchō\".\nMy good friend at work, Ms Sato, is called \"Sacchan\" by her family and old friends. When I asked if I could call her Sacchan too, she said \"Of course!\"\nWhen you leave, you say \"osaki ni shitsurei shimasu\" (excuse me for leaving first), and the people who stay say \"otsukaresama deshita\". At first they were long and hard to say, but now they come naturally."
+      }
+     },
+     "notes": [
+      {
+       "id": "bowing",
+       "title": {
+        "en": "Bowing and everyday greetings"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The everyday greeting in Japan is the bow (お辞儀, ojigi), not the handshake. How deep you bow says how formal the moment is. A small nod of the head (会釈, eshaku, about 15 degrees) is enough when you pass a colleague in the corridor or a neighbour in the street. A deeper bow, about 30 degrees, is for meeting a customer, a teacher or someone older for the first time. The deepest bows are kept for a serious apology or very deep thanks.\n\nMany men keep their hands at their sides when they bow; many women hold them together in front. Handshakes (握手, akushu) are common in business with people from abroad, often together with a small bow. Hugs and kisses as a greeting are rare, even in families, though some young people hug close friends."
+         },
+         "examples": [
+          {
+           "text": "おはようございます。",
+           "reading": "ohayō gozaimasu.",
+           "translation": {
+            "en": "Good morning."
+           }
+          },
+          {
+           "text": "こんにちは。",
+           "reading": "konnichiwa.",
+           "translation": {
+            "en": "Hello. / Good afternoon."
+           }
+          },
+          {
+           "text": "会社の人に会うと、軽く会釈します。",
+           "reading": "kaisha no hito ni au to, karuku eshaku shimasu.",
+           "translation": {
+            "en": "When I meet someone from the company, I give a small nod."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Which greeting you use depends on the time and on who it is. Friends and family say おはよう without ございます. こんにちは is said to neighbours, shop staff and people you meet outside, but people rarely say it to their own family or to colleagues they see every day. At work the all-purpose greeting is お疲れさまです (otsukaresama desu), literally \"you must be tired\": colleagues say it when they pass each other, at the start of a phone call between offices and when someone leaves.\n\nWhen you meet someone for the first time, the set opening is はじめまして, then your name with と申します (a humble と言います), then よろしくお願いします. This short self-introduction is called 自己紹介 (jiko shōkai). After a long time apart, friends say 久しぶり; the polite form is お久しぶりです."
+         },
+         "examples": [
+          {
+           "text": "お疲れさまです。",
+           "reading": "otsukaresama desu.",
+           "translation": {
+            "en": "Hello (to a colleague at work)."
+           }
+          },
+          {
+           "text": "はじめまして。田中と申します。",
+           "reading": "hajimemashite. tanaka to mōshimasu.",
+           "translation": {
+            "en": "How do you do? My name is Tanaka."
+           }
+          },
+          {
+           "text": "簡単に自己紹介をします。",
+           "reading": "kantan ni jiko shōkai o shimasu.",
+           "translation": {
+            "en": "I'll briefly introduce myself."
+           }
+          },
+          {
+           "text": "どうぞよろしくお願いします。",
+           "reading": "dōzo yoroshiku onegai shimasu.",
+           "translation": {
+            "en": "Pleased to meet you."
+           }
+          },
+          {
+           "text": "久しぶり！元気だった？",
+           "reading": "hisashiburi! genki datta?",
+           "translation": {
+            "en": "Long time no see! How have you been?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You pass a colleague in the office in the afternoon. What do you say?"
+         },
+         "answer": {
+          "en": "お疲れさまです。"
+         },
+         "wrong": [
+          {
+           "en": "こんにちは。"
+          },
+          {
+           "en": "はじめまして。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "When is the deepest bow used?"
+         },
+         "answer": {
+          "en": "For a serious apology or very deep thanks"
+         },
+         "wrong": [
+          {
+           "en": "When you pass a neighbour in the street"
+          },
+          {
+           "en": "When you meet a friend at a café"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do many people greet friends from abroad in business?"
+         },
+         "answer": {
+          "en": "A handshake, often with a small bow"
+         },
+         "wrong": [
+          {
+           "en": "A kiss on the cheek"
+          },
+          {
+           "en": "A hug"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "names",
+       "title": {
+        "en": "Names, titles and nicknames"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Japanese names put the family name (名字, myōji) first and the given name second: in 山田花子, 山田 is the family name and 花子 the given name. The word 名前 can mean the whole name or only the given name.\n\nAdults usually call each other by the family name with さん, even after years of working together. Given names are for family, close friends and children. Calling a new acquaintance by the given name can feel too close, so wait until they offer it. In English, many Japanese people put the given name first to match the custom abroad; others keep the Japanese order. Since 2020 the government has put the family name first in its official English documents, so you will see both orders."
+         },
+         "examples": [
+          {
+           "text": "山田花子です。山田が名字で、花子が名前です。",
+           "reading": "yamada hanako desu. yamada ga myōji de, hanako ga namae desu.",
+           "translation": {
+            "en": "I'm Yamada Hanako. Yamada is my family name and Hanako my given name."
+           }
+          },
+          {
+           "text": "山田さん、おはようございます。",
+           "reading": "yamada san, ohayō gozaimasu.",
+           "translation": {
+            "en": "Good morning, Ms Yamada."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "さん goes after anyone's name and works for men and women. 様 (sama) is more formal: it is written on letters and used for customers. 先生 (sensei) is for teachers and doctors. くん is used for boys and for younger men by older people, ちゃん for small children, close friends and pets. Never put さん or any other title after your own name.\n\nAt work many people are called by their job title instead of their name: 部長 (buchō, the head of a department), 課長 (kachō, the head of a section). When you meet someone in business you exchange business cards (名刺, meishi): give and take them with both hands, read the card for a moment, and don't write on it in front of the person."
+         },
+         "examples": [
+          {
+           "text": "鈴木先生、ありがとうございました。",
+           "reading": "suzuki sensei, arigatō gozaimashita.",
+           "translation": {
+            "en": "Thank you, Dr Suzuki."
+           }
+          },
+          {
+           "text": "部長、おはようございます。",
+           "reading": "buchō, ohayō gozaimasu.",
+           "translation": {
+            "en": "Good morning (to the head of department)."
+           }
+          },
+          {
+           "text": "名刺をどうぞ。",
+           "reading": "meishi o dōzo.",
+           "translation": {
+            "en": "Here is my card."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Nicknames (あだ名, adana) often shorten a name and add ちゃん or くん: 由美子 becomes ゆみちゃん, 健太 becomes けんちゃん. At school, friends may use a nickname made from the family name.\n\nTo say what you are called, use と言う or と呼ぶ (to call): 「ゆみ」と呼んでください, please call me Yumi. The same と言う asks what something is called: これは日本語で何と言いますか."
+         },
+         "examples": [
+          {
+           "text": "友達はわたしを「けんちゃん」と呼びます。",
+           "reading": "tomodachi wa watashi o \"kenchan\" to yobimasu.",
+           "translation": {
+            "en": "My friends call me Ken-chan."
+           }
+          },
+          {
+           "text": "「ゆみ」と呼んでください。",
+           "reading": "\"yumi\" to yonde kudasai.",
+           "translation": {
+            "en": "Please call me Yumi."
+           }
+          },
+          {
+           "text": "これは日本語で何と言いますか。",
+           "reading": "kore wa nihongo de nan to iimasu ka.",
+           "translation": {
+            "en": "What is this called in Japanese?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "In the name 佐藤健, which part is the family name?"
+         },
+         "answer": {
+          "en": "佐藤"
+         },
+         "wrong": [
+          {
+           "en": "健"
+          },
+          {
+           "en": "Both"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which sentence is wrong?"
+         },
+         "answer": {
+          "en": "わたしは田中さんです。"
+         },
+         "wrong": [
+          {
+           "en": "わたしは田中です。"
+          },
+          {
+           "en": "田中と申します。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who is usually called with ちゃん?"
+         },
+         "answer": {
+          "en": "Small children and close friends"
+         },
+         "wrong": [
+          {
+           "en": "Your boss"
+          },
+          {
+           "en": "A customer"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you hand over a business card?"
+         },
+         "answer": {
+          "en": "With both hands"
+         },
+         "wrong": [
+          {
+           "en": "With one hand, quickly"
+          },
+          {
+           "en": "Put it on the table and push it over"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "はじめまして。",
+        "田中と",
+        "申します。"
+       ],
+       "reading": "hajimemashite. tanaka to mōshimasu.",
+       "translation": {
+        "en": "How do you do? My name is Tanaka."
+       }
+      },
+      {
+       "tiles": [
+        "「ゆみ」と",
+        "呼んで",
+        "ください。"
+       ],
+       "reading": "\"yumi\" to yonde kudasai.",
+       "translation": {
+        "en": "Please call me Yumi."
+       }
+      },
+      {
+       "tiles": [
+        "日本では",
+        "名字が",
+        "先に",
+        "来ます。"
+       ],
+       "reading": "nihon de wa myōji ga saki ni kimasu.",
+       "translation": {
+        "en": "In Japan the family name comes first."
+       }
+      },
+      {
+       "tiles": [
+        "会社では",
+        "名字に",
+        "「さん」を",
+        "つけて",
+        "呼びます。"
+       ],
+       "reading": "kaisha de wa myōji ni \"san\" o tsukete yobimasu.",
+       "translation": {
+        "en": "At work you call people by their family name with san."
+       }
+      },
+      {
+       "tiles": [
+        "名刺は",
+        "両手で",
+        "渡します。"
+       ],
+       "reading": "meishi wa ryōte de watashimasu.",
+       "translation": {
+        "en": "You hand over a business card with both hands."
+       }
+      }
+     ],
+     "words": [
+      "お辞儀",
+      "挨拶",
+      "会釈",
+      "握手",
+      "名字",
+      "名前",
+      "名刺",
+      "あだ名",
+      "呼ぶ",
+      "申す",
+      "久しぶり",
+      "お疲れ様",
+      "様|さま",
+      "先生",
+      "部長",
+      "自己紹介"
+     ]
+    },
+    {
+     "id": "cu-polite",
+     "title": {
+      "en": "Politeness"
+     },
+     "grammar": [
+      "ja-grammar:n3-wake-dewa-nai"
+     ],
+     "text": {
+      "title": "「考えておきます」の意味",
+      "body": "マリア：鈴木さん、昨日、課長に飲み会に誘われて、「考えておきます」と言ったんです。\n鈴木：あ、それは「たぶん行きません」という意味に聞こえたかもしれませんね。\nマリア：え、本当ですか。行きたくないわけではないんです。予定がわからなかっただけで。\n鈴木：それなら、「行きたいんですが、まだ予定がわからないので、明日お返事してもいいですか」と言えば大丈夫ですよ。\nマリア：なるほど。じゃあ、本当に行けないときは何と言えばいいですか。\n鈴木：「すみません、その日はちょっと…」で十分です。理由を細かく説明しなくてもいいんです。\nマリア：はっきり「行けません」と言うのは失礼ですか。\n鈴木：失礼というわけではないけど、少し強く聞こえますね。仲のいい友達なら、はっきり言っても平気ですよ。\nマリア：難しいですね。でも、相手の気持ちを考えた言い方なんですね。\n鈴木：そうそう。マリアさん、もう空気が読めていますよ。",
+      "translation": {
+       "en": "Maria: Mr Suzuki, yesterday the section head invited me to an after-work drink, and I said \"I'll think about it.\"\nSuzuki: Ah, that may have sounded like \"I probably won't come.\"\nMaria: Really? It's not that I don't want to go. I just didn't know my plans.\nSuzuki: In that case, if you say \"I'd like to come, but I don't know my plans yet, so may I give you an answer tomorrow?\", that's fine.\nMaria: I see. Then what should I say when I really can't go?\nSuzuki: \"Sorry, that day is a bit…\" is enough. You don't have to explain the reason in detail.\nMaria: Is it rude to say clearly \"I can't go\"?\nSuzuki: It's not exactly rude, but it sounds a bit strong. With good friends, saying it clearly is no problem.\nMaria: It's difficult. But it's a way of speaking that thinks of the other person's feelings, isn't it?\nSuzuki: Exactly. Maria, you can already read the air."
+      }
+     },
+     "notes": [
+      {
+       "id": "softly",
+       "title": {
+        "en": "Polite speech and saying no softly"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Japanese has several levels of politeness. With people you don't know well, people older than you and at work, you use the polite (丁寧, teinei) です・ます forms, the basic layer of 敬語 (keigo, respectful language). With friends and family you use plain forms. Shop and hotel staff add honorific and humble verbs (尊敬語, 謙譲語) when they speak to customers, and many people use them to clients and senior people at work. Many people move between these levels many times a day, and moving from polite to plain is a sign that a relationship has become closer."
+         },
+         "examples": [
+          {
+           "text": "明日、行きますか。",
+           "reading": "ashita, ikimasu ka.",
+           "translation": {
+            "en": "Are you going tomorrow? (polite)"
+           }
+          },
+          {
+           "text": "明日、行く？",
+           "reading": "ashita, iku?",
+           "translation": {
+            "en": "Going tomorrow? (casual)"
+           }
+          },
+          {
+           "text": "少々お待ちください。",
+           "reading": "shōshō omachi kudasai.",
+           "translation": {
+            "en": "Please wait a moment. (keigo, in a shop)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A flat いいえ to an invitation or a request can sound cold. Many people refuse softly and let the listener understand: ちょっと… (a little…, trailing off), 考えておきます (I'll think about it), or in business 難しいです (that's difficult). In many situations all of these mean no: a polite way to refuse (断る, kotowaru) that can sound vague (曖昧, aimai) to a learner.\n\nわけではない (it's not that…) helps to say no without hurting: 嫌いなわけではないんですが… (it's not that I dislike it, but…). It tells the other person the refusal is about the situation, not about them."
+         },
+         "examples": [
+          {
+           "text": "今日はちょっと…。",
+           "reading": "kyō wa chotto….",
+           "translation": {
+            "en": "Today is a bit… (I can't today.)"
+           }
+          },
+          {
+           "text": "考えておきます。",
+           "reading": "kangaete okimasu.",
+           "translation": {
+            "en": "I'll think about it."
+           }
+          },
+          {
+           "text": "お酒が嫌いなわけではないんですが、今日は車なので。",
+           "reading": "osake ga kirai na wake de wa nai n desu ga, kyō wa kuruma na node.",
+           "translation": {
+            "en": "It's not that I dislike alcohol, but I came by car today."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "People often talk about 空気を読む (kūki o yomu), \"reading the air\": noticing what others feel without being told. Indirect speech is strongest in business and with people you don't know well. Among close friends and young people, direct answers are common, and people in Osaka are often seen as more direct and quick with a joke than people in Tokyo. If you are not sure what someone meant, asking kindly is fine.\n\nPeople also talk about 本音 (honne, what you really think) and 建前 (tatemae, what you say in public to keep things smooth). Everyone has both; using 建前 is seen as being considerate, not as lying. Holding back (遠慮, enryo) belongs to the same idea, which is why a host often says 遠慮しないで."
+         },
+         "examples": [
+          {
+           "text": "彼は空気が読めない人だと言われています。",
+           "reading": "kare wa kūki ga yomenai hito da to iwarete imasu.",
+           "translation": {
+            "en": "People say he can't read the air."
+           }
+          },
+          {
+           "text": "それは建前で、本音はちがうと思います。",
+           "reading": "sore wa tatemae de, honne wa chigau to omoimasu.",
+           "translation": {
+            "en": "I think that's the official line, and what they really think is different."
+           }
+          },
+          {
+           "text": "遠慮しないで、どうぞ。",
+           "reading": "enryo shinaide, dōzo.",
+           "translation": {
+            "en": "Please help yourself, don't hold back."
+           }
+          },
+          {
+           "text": "すみません、それは「だめ」という意味ですか。",
+           "reading": "sumimasen, sore wa \"dame\" to iu imi desu ka.",
+           "translation": {
+            "en": "Sorry, does that mean \"no\"?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "A colleague invites you out and you answer 今日はちょっと…. What does it usually mean?"
+         },
+         "answer": {
+          "en": "A soft no"
+         },
+         "wrong": [
+          {
+           "en": "Yes, but only for a short time"
+          },
+          {
+           "en": "You didn't hear the question"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A business partner says 考えておきます. What does it often mean?"
+         },
+         "answer": {
+          "en": "Probably no"
+         },
+         "wrong": [
+          {
+           "en": "Definitely yes"
+          },
+          {
+           "en": "Call me tomorrow"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 空気を読む mean?"
+         },
+         "answer": {
+          "en": "Noticing what others feel without being told"
+         },
+         "wrong": [
+          {
+           "en": "Checking the weather"
+          },
+          {
+           "en": "Reading a newspaper"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "thanks",
+       "title": {
+        "en": "Thanks and apologies"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "すみません has many jobs. It calls a waiter (excuse me), it apologises for something small (sorry), and it thanks someone who took trouble for you (sorry to bother you, thank you). ありがとうございます is the plain thank you; どうも is a short, casual version.\n\nFor a real mistake, especially at work, people apologise (謝る, ayamaru) with 申し訳ありません (I have no excuse) and a deep bow. Apologising first, even when it was not quite your fault, is a way to keep things calm; it does not always mean you accept the blame."
+         },
+         "examples": [
+          {
+           "text": "すみません、ちょっといいですか。",
+           "reading": "sumimasen, chotto ii desu ka.",
+           "translation": {
+            "en": "Excuse me, have you got a moment?"
+           }
+          },
+          {
+           "text": "わざわざすみません。",
+           "reading": "wazawaza sumimasen.",
+           "translation": {
+            "en": "Thank you for going to the trouble."
+           }
+          },
+          {
+           "text": "遅れて申し訳ありません。",
+           "reading": "okurete mōshiwake arimasen.",
+           "translation": {
+            "en": "I'm very sorry for being late."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Thanks (感謝, kansha) are often said more than once: many people thank once on the day and again the next time they meet, with この間はありがとうございました (thank you for the other day). Forgetting the second thanks is not rude, but remembering it is noticed. In business emails and at the start of calls you hear お世話になっております, roughly \"thank you for your continued support\".\n\nWhen someone praises you (褒める, homeru), the compliment is often answered modestly (謙遜, kenson). To 日本語がお上手ですね many people answer いえいえ、まだまだです (oh no, I still have a long way to go). A simple ありがとうございます is fine too, especially among younger people."
+         },
+         "examples": [
+          {
+           "text": "この間はありがとうございました。",
+           "reading": "kono aida wa arigatō gozaimashita.",
+           "translation": {
+            "en": "Thank you for the other day."
+           }
+          },
+          {
+           "text": "いつもお世話になっております。",
+           "reading": "itsumo osewa ni natte orimasu.",
+           "translation": {
+            "en": "Thank you for your continued support. (business)"
+           }
+          },
+          {
+           "text": "日本語がお上手ですね。",
+           "reading": "nihongo ga ojōzu desu ne.",
+           "translation": {
+            "en": "Your Japanese is very good."
+           }
+          },
+          {
+           "text": "いえいえ、まだまだです。",
+           "reading": "ieie, madamada desu.",
+           "translation": {
+            "en": "Oh no, I still have a long way to go."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "When do people say この間はありがとうございました?"
+         },
+         "answer": {
+          "en": "When they meet again after someone helped them"
+         },
+         "wrong": [
+          {
+           "en": "When they leave a restaurant"
+          },
+          {
+           "en": "When they answer the phone"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Someone says 日本語がお上手ですね. Which is a typical modest answer?"
+         },
+         "answer": {
+          "en": "いえいえ、まだまだです。"
+         },
+         "wrong": [
+          {
+           "en": "はい、上手です。"
+          },
+          {
+           "en": "申し訳ありません。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which apology is for a real mistake at work?"
+         },
+         "answer": {
+          "en": "申し訳ありません。"
+         },
+         "wrong": [
+          {
+           "en": "どうも。"
+          },
+          {
+           "en": "久しぶり。"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "嫌いな",
+        "わけでは",
+        "ないんですが、",
+        "今日は",
+        "ちょっと…。"
+       ],
+       "reading": "kirai na wake de wa nai n desu ga, kyō wa chotto….",
+       "translation": {
+        "en": "It's not that I dislike it, but today is a bit…"
+       }
+      },
+      {
+       "tiles": [
+        "この間は",
+        "ありがとう",
+        "ございました。"
+       ],
+       "reading": "kono aida wa arigatō gozaimashita.",
+       "translation": {
+        "en": "Thank you for the other day."
+       }
+      },
+      {
+       "tiles": [
+        "いえいえ、",
+        "まだまだです。"
+       ],
+       "reading": "ieie, madamada desu.",
+       "translation": {
+        "en": "Oh no, I still have a long way to go."
+       }
+      },
+      {
+       "tiles": [
+        "遅れて",
+        "申し訳",
+        "ありません。"
+       ],
+       "reading": "okurete mōshiwake arimasen.",
+       "translation": {
+        "en": "I'm very sorry for being late."
+       }
+      },
+      {
+       "tiles": [
+        "誘ってくれて",
+        "ありがとう。",
+        "でも、",
+        "その日は",
+        "ちょっと…。"
+       ],
+       "reading": "sasotte kurete arigatō. demo, sono hi wa chotto….",
+       "translation": {
+        "en": "Thanks for inviting me. But that day is a bit…"
+       }
+      }
+     ],
+     "words": [
+      "敬語",
+      "丁寧",
+      "遠慮",
+      "断る",
+      "空気",
+      "曖昧",
+      "本音",
+      "建前",
+      "申し訳",
+      "お世話",
+      "謝る",
+      "感謝",
+      "褒める",
+      "謙遜",
+      "失礼",
+      "誘う"
+     ]
+    },
+    {
+     "id": "cu-home",
+     "title": {
+      "en": "Visiting a home"
+     },
+     "grammar": [
+      "ja-grammar:n4-ageru-kureru-morau"
+     ],
+     "text": {
+      "title": "先生のお宅で（日記）",
+      "body": "日曜日、日本語の先生のお宅に招待されました。友達のアンナと二人で、駅の近くのお店で和菓子を買って、手土産にしました。\n先生の家に着くと、奥さんが玄関で「いらっしゃい」と迎えてくれました。わたしたちは「お邪魔します」と言って、靴を脱いで上がりました。靴の向きを直すのを忘れていたら、先生の娘さんが直してくれました。少し恥ずかしかったです。\nお菓子を渡すとき、「ほんの気持ちですが」と言いました。先生は「ありがとう。あとでみんなでいただきましょう」と言ってくれました。\n食事のあと、片付けを手伝おうとしましたが、「お客さんだから座っていて」と言われました。畳の部屋でお茶を飲みながら、先生の若いころの話を聞きました。\n五時ごろ、「そろそろ失礼します」と言って帰りました。帰り道、アンナが「次はわたしたちが先生を招待しようよ」と言いました。夜、先生にお礼のメッセージを送りました。",
+      "translation": {
+       "en": "On Sunday I was invited to my Japanese teacher's home. My friend Anna and I bought Japanese sweets at a shop near the station and took them as a gift.\nWhen we arrived, the teacher's wife welcomed us at the entrance with \"Come in\". We said \"ojama shimasu\", took off our shoes and stepped up. I forgot to turn my shoes round, and the teacher's daughter did it for me. I was a little embarrassed.\nWhen I handed over the sweets, I said \"It's just a little something.\" The teacher said \"Thank you. Let's all have them later.\"\nAfter the meal I tried to help clear up, but I was told \"You're our guest, so stay seated.\" Drinking tea in the tatami room, we listened to the teacher talk about when he was young.\nAround five we said \"We should be going\" and left. On the way home Anna said \"Next time let's invite him.\" In the evening I sent the teacher a thank-you message."
+      }
+     },
+     "notes": [
+      {
+       "id": "genkan",
+       "title": {
+        "en": "Shoes, slippers and the entrance"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Most Japanese homes, flats included, have a 玄関 (genkan): a small entrance area, a step lower than the rest of the floor. You take off your shoes there and step up into the house without putting your socks on the entrance floor. Shoes are then turned to face the door, by you or by the host, ready for leaving.\n\nWhen you go in, say お邪魔します (ojama shimasu, literally \"I'm going to disturb you\"). The host says どうぞ上がってください (please come up) and often offers slippers. Slippers come off again before you step on 畳 (tatami), the straw mats of a Japanese-style room. Many homes keep separate slippers in the toilet: use them only there."
+         },
+         "examples": [
+          {
+           "text": "お邪魔します。",
+           "reading": "ojama shimasu.",
+           "translation": {
+            "en": "Excuse me for coming in."
+           }
+          },
+          {
+           "text": "どうぞ上がってください。",
+           "reading": "dōzo agatte kudasai.",
+           "translation": {
+            "en": "Please come in."
+           }
+          },
+          {
+           "text": "スリッパをどうぞ。",
+           "reading": "surippa o dōzo.",
+           "translation": {
+            "en": "Here are some slippers."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The same rule holds in many other places: some schools, clinics, temples, traditional restaurants and shop fitting rooms. If you see a step and a row of shoes, take yours off.\n\nHomes in cities are often small, and many people meet friends at a café or a restaurant rather than at home. Being invited to someone's home (お宅, otaku, \"your home\" in polite speech) is therefore a sign of trust and closeness, and families with children or people in the countryside invite guests more often than young people in city flats."
+         },
+         "examples": [
+          {
+           "text": "靴はここで脱いでください。",
+           "reading": "kutsu wa koko de nuide kudasai.",
+           "translation": {
+            "en": "Please take your shoes off here."
+           }
+          },
+          {
+           "text": "畳の部屋では、スリッパを脱ぎます。",
+           "reading": "tatami no heya de wa, surippa o nugimasu.",
+           "translation": {
+            "en": "In a tatami room you take off your slippers."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What do you say when you enter someone's home?"
+         },
+         "answer": {
+          "en": "お邪魔します。"
+         },
+         "wrong": [
+          {
+           "en": "いただきます。"
+          },
+          {
+           "en": "お疲れさまです。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "When do slippers come off?"
+         },
+         "answer": {
+          "en": "Before you step on tatami"
+         },
+         "wrong": [
+          {
+           "en": "Only when you go to bed"
+          },
+          {
+           "en": "Never, inside a house"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which way do shoes face after you take them off?"
+         },
+         "answer": {
+          "en": "Towards the door"
+         },
+         "wrong": [
+          {
+           "en": "Towards the room"
+          },
+          {
+           "en": "It doesn't matter at all"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "guest",
+       "title": {
+        "en": "Gifts, being a guest and leaving"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A guest usually brings a small gift, 手土産 (temiyage): sweets from a good shop, or something from your home town or country. Take it out of the shop's paper bag and hand it over in the room with both hands. Older people say つまらないものですが (it's only a small thing); many younger people prefer ほんの気持ちですが (just a little something) or みなさんで召し上がってください (please share it with everyone).\n\nThe verbs of giving watch who gives to whom. あげる: I give (or someone gives) to someone else. くれる: someone gives to me or my family. もらう: I receive."
+         },
+         "examples": [
+          {
+           "text": "これ、ほんの気持ちですが。",
+           "reading": "kore, honno kimochi desu ga.",
+           "translation": {
+            "en": "This is just a little something."
+           }
+          },
+          {
+           "text": "母がくれたお菓子です。",
+           "reading": "haha ga kureta okashi desu.",
+           "translation": {
+            "en": "These are sweets my mother gave me."
+           }
+          },
+          {
+           "text": "先生にお土産をもらいました。",
+           "reading": "sensei ni omiyage o moraimashita.",
+           "translation": {
+            "en": "I got a souvenir from my teacher."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Arrive on time, not early: the host may still be getting ready. Wait to be shown where to sit. Offering to help is kind, but if the host says no, accept it and stay seated; guests are looked after. Don't open doors, cupboards or the fridge without asking.\n\nFood and drink are usually offered more than once. It is fine to say yes; to stop, leave a little in your cup and say もう十分いただきました (I've had plenty)."
+         },
+         "examples": [
+          {
+           "text": "何か手伝いましょうか。",
+           "reading": "nanika tetsudaimashō ka.",
+           "translation": {
+            "en": "Shall I help with anything?"
+           }
+          },
+          {
+           "text": "どうぞ座っていてください。",
+           "reading": "dōzo suwatte ite kudasai.",
+           "translation": {
+            "en": "Please stay seated."
+           }
+          },
+          {
+           "text": "もう十分いただきました。",
+           "reading": "mō jūbun itadakimashita.",
+           "translation": {
+            "en": "I've had plenty, thank you."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To start leaving, say そろそろ失礼します (I should be going). The host may say ゆっくりしていってください (stay a bit longer) once out of politeness; you thank them and leave anyway. At the door say お邪魔しました (thank you for having me). Many people send a short thank-you message the same evening or the next day, and remember to thank again when they meet next."
+         },
+         "examples": [
+          {
+           "text": "そろそろ失礼します。",
+           "reading": "sorosoro shitsurei shimasu.",
+           "translation": {
+            "en": "I should be going now."
+           }
+          },
+          {
+           "text": "お邪魔しました。",
+           "reading": "ojama shimashita.",
+           "translation": {
+            "en": "Thank you for having me."
+           }
+          },
+          {
+           "text": "昨日はありがとうございました。",
+           "reading": "kinō wa arigatō gozaimashita.",
+           "translation": {
+            "en": "Thank you for yesterday."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "友達がわたしにケーキを___。 (A friend gave me a cake.) Which verb fits?"
+         },
+         "answer": {
+          "en": "くれました"
+         },
+         "wrong": [
+          {
+           "en": "あげました"
+          },
+          {
+           "en": "もらいました"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do you start to say goodbye at someone's home?"
+         },
+         "answer": {
+          "en": "そろそろ失礼します。"
+         },
+         "wrong": [
+          {
+           "en": "お邪魔します。"
+          },
+          {
+           "en": "いただきます。"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The host says no when you offer to help. What do you do?"
+         },
+         "answer": {
+          "en": "Thank them and stay seated"
+         },
+         "wrong": [
+          {
+           "en": "Go into the kitchen anyway"
+          },
+          {
+           "en": "Leave at once"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "玄関で",
+        "靴を",
+        "脱ぎます。"
+       ],
+       "reading": "genkan de kutsu o nugimasu.",
+       "translation": {
+        "en": "You take off your shoes in the entrance."
+       }
+      },
+      {
+       "tiles": [
+        "これ、",
+        "ほんの",
+        "気持ちですが。"
+       ],
+       "reading": "kore, honno kimochi desu ga.",
+       "translation": {
+        "en": "This is just a little something."
+       }
+      },
+      {
+       "tiles": [
+        "友達が",
+        "京都の",
+        "お菓子を",
+        "くれました。"
+       ],
+       "reading": "tomodachi ga kyōto no okashi o kuremashita.",
+       "translation": {
+        "en": "A friend gave me sweets from Kyoto."
+       }
+      },
+      {
+       "tiles": [
+        "そろそろ",
+        "失礼します。"
+       ],
+       "reading": "sorosoro shitsurei shimasu.",
+       "translation": {
+        "en": "I should be going now."
+       }
+      },
+      {
+       "tiles": [
+        "何か",
+        "手伝いましょうか。"
+       ],
+       "reading": "nanika tetsudaimashō ka.",
+       "translation": {
+        "en": "Shall I help with anything?"
+       }
+      },
+      {
+       "tiles": [
+        "先生に",
+        "お土産を",
+        "もらいました。"
+       ],
+       "reading": "sensei ni omiyage o moraimashita.",
+       "translation": {
+        "en": "I got a souvenir from my teacher."
+       }
+      }
+     ],
+     "words": [
+      "玄関",
+      "靴",
+      "スリッパ",
+      "畳",
+      "手土産",
+      "お土産",
+      "お邪魔します",
+      "お宅",
+      "脱ぐ",
+      "お菓子",
+      "気持ち",
+      "召し上がる",
+      "そろそろ",
+      "お礼",
+      "招待"
+     ]
+    },
+    {
+     "id": "cu-table",
+     "title": {
+      "en": "Food and the table"
+     },
+     "grammar": [
+      "ja-grammar:n4-nakutemoii"
+     ],
+     "text": {
+      "title": "大学三年生に聞きました：毎日の食事",
+      "body": "――普段、朝ご飯は何を食べますか。\n――実家にいたころは、ご飯と味噌汁と焼き魚でした。今は一人暮らしなので、パンとコーヒーだけです。\n――昼ご飯はどうしていますか。\n――大学の食堂で定食を食べることが多いです。安いし、量も多いですから。忙しい日はコンビニのおにぎりです。\n――晩ご飯は自分で作りますか。\n――はい、なるべく作るようにしています。おかずを多めに作って、次の日のお弁当に入れます。\n――友達と外で食べるときは、どうやって払いますか。\n――だいたい割り勘です。アプリで送ることもあります。でも、サークルの飲み会では、先輩が多めに払ってくれることが多いです。来年はわたしがおごる番ですね。\n――お酒は飲みますか。\n――あまり飲みません。最初の乾杯だけ少し飲んで、あとはウーロン茶です。飲まなくても、だれも何も言いません。",
+      "translation": {
+       "en": "Q: What do you usually have for breakfast?\nA: When I lived with my parents, it was rice, miso soup and grilled fish. Now I live alone, so it's just bread and coffee.\nQ: What do you do for lunch?\nA: I often have a set meal in the university canteen. It's cheap and the portions are big. On busy days it's rice balls from the convenience store.\nQ: Do you cook dinner yourself?\nA: Yes, I try to cook as much as I can. I make extra side dishes and put them in my lunch box the next day.\nQ: When you eat out with friends, how do you pay?\nA: Mostly we split the bill. Sometimes we send the money with an app. But at the drinking parties of my student club, the older students often pay more for us. Next year it will be my turn to treat.\nQ: Do you drink alcohol?\nA: Not much. I drink a little for the first toast and then have oolong tea. Even if you don't drink, nobody says anything."
+      }
+     },
+     "notes": [
+      {
+       "id": "together",
+       "title": {
+        "en": "Eating together"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Before eating, people say いただきます (I humbly receive), often with their hands together; after eating, ごちそうさまでした (thank you for the meal). Both thank everyone who made the food possible, and children learn them at home and at school. Many people also say ごちそうさまでした to the staff when they leave a small restaurant."
+         },
+         "examples": [
+          {
+           "text": "いただきます。",
+           "reading": "itadakimasu.",
+           "translation": {
+            "en": "Let's eat. (said before eating)"
+           }
+          },
+          {
+           "text": "ごちそうさまでした。",
+           "reading": "gochisōsama deshita.",
+           "translation": {
+            "en": "Thank you for the meal."
+           }
+          },
+          {
+           "text": "どうぞ、温かいうちに食べてください。",
+           "reading": "dōzo, atatakai uchi ni tabete kudasai.",
+           "translation": {
+            "en": "Please eat it while it's warm."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A few things with chopsticks (箸, hashi) remind people of funerals and are avoided: standing them upright in a bowl of rice, and passing food from one pair of chopsticks to another. Pointing at people with chopsticks or waving them over the dishes is also seen as bad manners.\n\nSmall bowls, like the rice bowl (茶碗, chawan) and the soup bowl, are lifted up towards your mouth: that is polite, not greedy. Noodles such as ramen and soba are often eaten with a slurping sound; in Japan this is normal and not rude."
+         },
+         "examples": [
+          {
+           "text": "ご飯のお茶碗は、手で持って食べます。",
+           "reading": "gohan no ochawan wa, te de motte tabemasu.",
+           "translation": {
+            "en": "You hold the rice bowl in your hand when you eat."
+           }
+          },
+          {
+           "text": "箸で人を指さないでください。",
+           "reading": "hashi de hito o sasanaide kudasai.",
+           "translation": {
+            "en": "Please don't point at people with your chopsticks."
+           }
+          },
+          {
+           "text": "そばは音を立てて食べても大丈夫です。",
+           "reading": "soba wa oto o tatete tabete mo daijōbu desu.",
+           "translation": {
+            "en": "It's fine to slurp soba."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At a drinking party, wait for the toast, 乾杯 (kanpai), before you drink. Friends and colleagues often pour (注ぐ, tsugu) for each other rather than for themselves; when someone pours for you, lift your glass a little. You don't have to drink alcohol: oolong tea or juice is a normal choice, and fewer young people drink than before. Alcohol is legal from 20, even though adulthood begins at 18.\n\nAt a party, nobody minds if you can't finish everything. At someone's home or with older people, many try to finish what is served, and the feeling of もったいない (mottainai, what a waste) is strong; if you can't eat something, take only a little."
+         },
+         "examples": [
+          {
+           "text": "みんなで乾杯しましょう。",
+           "reading": "minna de kanpai shimashō.",
+           "translation": {
+            "en": "Let's all make a toast."
+           }
+          },
+          {
+           "text": "お酒は飲まなくてもいいですよ。",
+           "reading": "osake wa nomanakute mo ii desu yo.",
+           "translation": {
+            "en": "You don't have to drink alcohol."
+           }
+          },
+          {
+           "text": "全部食べなくてもいいです。",
+           "reading": "zenbu tabenakute mo ii desu.",
+           "translation": {
+            "en": "You don't have to eat it all."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Why don't people stand chopsticks upright in rice?"
+         },
+         "answer": {
+          "en": "It reminds people of funerals"
+         },
+         "wrong": [
+          {
+           "en": "The rice gets cold"
+          },
+          {
+           "en": "It is a sign that you want more"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "When do you say ごちそうさまでした?"
+         },
+         "answer": {
+          "en": "After eating"
+         },
+         "wrong": [
+          {
+           "en": "Before eating"
+          },
+          {
+           "en": "When you order"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "お酒は飲まなくてもいいです means:"
+         },
+         "answer": {
+          "en": "You don't have to drink alcohol"
+         },
+         "wrong": [
+          {
+           "en": "You must not drink alcohol"
+          },
+          {
+           "en": "You should drink alcohol"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "meals",
+       "title": {
+        "en": "The meals of the day and who pays"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A traditional breakfast is rice, miso soup (味噌汁, misoshiru), grilled fish and pickles; many families now have bread and coffee instead, or both on different days. Children eat a school lunch (給食, kyūshoku) together in the classroom. Office workers often bring a lunch box (弁当, bentō), buy one at a convenience store or eat a quick set meal near work.\n\nDinner is the main family meal: rice, soup and a few side dishes (おかず, okazu), with Japanese dishes (和食, washoku) next to dishes from China, Korea and the West. In busy families, people often eat at different times."
+         },
+         "examples": [
+          {
+           "text": "朝はパンとコーヒーです。",
+           "reading": "asa wa pan to kōhī desu.",
+           "translation": {
+            "en": "In the morning I have bread and coffee."
+           }
+          },
+          {
+           "text": "昼ご飯はコンビニのお弁当です。",
+           "reading": "hirugohan wa konbini no obentō desu.",
+           "translation": {
+            "en": "For lunch I have a box lunch from the convenience store."
+           }
+          },
+          {
+           "text": "小学校には給食があります。",
+           "reading": "shōgakkō ni wa kyūshoku ga arimasu.",
+           "translation": {
+            "en": "Primary schools have school lunch."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Among friends, splitting the bill (割り勘, warikan) is common. When people of different ages or ranks eat together, the older person or the boss often pays more or pays for everyone: that is おごる (to treat). Students are often treated by older students (先輩, senpai), and later do the same for younger ones.\n\nIf someone pays for you, say ごちそうさまでした to that person, and thank them again the next time you meet."
+         },
+         "examples": [
+          {
+           "text": "友達とはたいてい割り勘です。",
+           "reading": "tomodachi to wa taitei warikan desu.",
+           "translation": {
+            "en": "With friends we usually split the bill."
+           }
+          },
+          {
+           "text": "今日はわたしがおごります。",
+           "reading": "kyō wa watashi ga ogorimasu.",
+           "translation": {
+            "en": "Today it's my treat."
+           }
+          },
+          {
+           "text": "先輩、ごちそうさまでした。",
+           "reading": "senpai, gochisōsama deshita.",
+           "translation": {
+            "en": "Thank you for the meal (to an older colleague who paid)."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 割り勘?"
+         },
+         "answer": {
+          "en": "Splitting the bill"
+         },
+         "wrong": [
+          {
+           "en": "A lunch box"
+          },
+          {
+           "en": "A toast"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A boss and young staff eat together. Who often pays more?"
+         },
+         "answer": {
+          "en": "The boss"
+         },
+         "wrong": [
+          {
+           "en": "The youngest person"
+          },
+          {
+           "en": "Nobody, the shop pays"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do children usually eat 給食?"
+         },
+         "answer": {
+          "en": "In the classroom"
+         },
+         "wrong": [
+          {
+           "en": "At home"
+          },
+          {
+           "en": "At a convenience store"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "お酒は",
+        "飲まなくても",
+        "いいですよ。"
+       ],
+       "reading": "osake wa nomanakute mo ii desu yo.",
+       "translation": {
+        "en": "You don't have to drink alcohol."
+       }
+      },
+      {
+       "tiles": [
+        "ご飯の",
+        "お茶碗は",
+        "手で",
+        "持って",
+        "食べます。"
+       ],
+       "reading": "gohan no ochawan wa te de motte tabemasu.",
+       "translation": {
+        "en": "You hold the rice bowl in your hand when you eat."
+       }
+      },
+      {
+       "tiles": [
+        "今日は",
+        "わたしが",
+        "おごります。"
+       ],
+       "reading": "kyō wa watashi ga ogorimasu.",
+       "translation": {
+        "en": "Today it's my treat."
+       }
+      },
+      {
+       "tiles": [
+        "友達とは",
+        "たいてい",
+        "割り勘です。"
+       ],
+       "reading": "tomodachi to wa taitei warikan desu.",
+       "translation": {
+        "en": "With friends we usually split the bill."
+       }
+      },
+      {
+       "tiles": [
+        "みんなで",
+        "乾杯",
+        "しましょう。"
+       ],
+       "reading": "minna de kanpai shimashō.",
+       "translation": {
+        "en": "Let's all make a toast."
+       }
+      }
+     ],
+     "words": [
+      "いただきます",
+      "ご馳走様",
+      "箸",
+      "茶碗",
+      "乾杯",
+      "注ぐ|つぐ",
+      "割り勘",
+      "奢る",
+      "弁当",
+      "給食",
+      "味噌汁",
+      "おかず",
+      "和食",
+      "朝ご飯",
+      "晩ご飯",
+      "先輩"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cu-life",
+   "level": null,
+   "title": {
+    "en": "Everyday life"
+   },
+   "units": [
+    {
+     "id": "cu-family",
+     "title": {
+      "en": "Family and generations"
+     },
+     "grammar": [
+      "ja-grammar:n3-ni-totte"
+     ],
+     "text": {
+      "title": "わたしの家族（作文）",
+      "body": "わたしの家は五人家族です。父と母と弟と、父の母である祖母がいっしょに住んでいます。クラスの友達の家はほとんど核家族なので、三世代の家はめずらしいと言われます。\n両親は二人とも働いているので、わたしが小さいころは、祖母が毎日ご飯を作ってくれました。わたしにとって、祖母は二人目の母のような人です。\n去年の秋、祖母は八十八歳になりました。米寿のお祝いに、東京に住んでいるおじさんの家族や親戚がみんな集まりました。祖母は「こんなににぎやかなのは、あなたのお父さんの結婚式以来ね」と、うれしそうに笑っていました。\n祖母にとって、いちばん大切なのは家族が元気でいることだそうです。でも、わたしは来年、大学に入って一人暮らしを始める予定です。祖母は「さびしくなるね」と言いますが、毎週電話をするつもりです。お正月とお盆には、必ず帰ってこようと思います。",
+      "translation": {
+       "en": "There are five people in my family. My father, my mother, my younger brother and my grandmother, my father's mother, live together. My classmates' families are nearly all nuclear families, so people say a three-generation home is unusual.\nBoth my parents work, so when I was small my grandmother made our meals every day. For me, my grandmother is like a second mother.\nLast autumn my grandmother turned eighty-eight. For her beiju celebration, my uncle's family from Tokyo and all our relatives came together. My grandmother laughed happily and said, \"It hasn't been this lively since your father's wedding.\"\nShe says that for her, the most important thing is that the family is well. But next year I plan to go to university and start living on my own. My grandmother says \"I'll be lonely\", but I intend to call her every week. I'll make sure to come home for New Year and for Obon."
+      }
+     },
+     "notes": [
+      {
+       "id": "household",
+       "title": {
+        "en": "Who lives with whom"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Not long ago, three generations under one roof (三世代, sansedai) were common, especially in the countryside, where the eldest son's family often stayed in the parents' house. Today most families are nuclear families (核家族, kakukazoku): parents and children only. People living alone are now the most common kind of household of all, many of them young people in cities and older people who have lost a partner.\n\nGrandparents still often live nearby and help with children, and three-generation homes remain more common in some rural areas than in Tokyo or Osaka."
+         },
+         "examples": [
+          {
+           "text": "祖父母と一緒に住んでいます。",
+           "reading": "sofubo to issho ni sunde imasu.",
+           "translation": {
+            "en": "I live with my grandparents."
+           }
+          },
+          {
+           "text": "大学に入ってから、一人暮らしをしています。",
+           "reading": "daigaku ni haitte kara, hitorigurashi o shite imasu.",
+           "translation": {
+            "en": "I've been living alone since I started university."
+           }
+          },
+          {
+           "text": "今は核家族が多いです。",
+           "reading": "ima wa kakukazoku ga ōi desu.",
+           "translation": {
+            "en": "Today there are many nuclear families."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Family words change with whose family it is. About your own family to others you use plain words: 父 (father), 母 (mother), 兄 (older brother), 姉 (older sister). About someone else's family, and when you speak to your own parents, you use the polite words: お父さん, お母さん, お兄さん, お姉さん.\n\nInside the family, older brothers and sisters are often called お兄ちゃん and お姉ちゃん rather than by name, while younger ones are called by name. Many parents call each other お父さん and お母さん once they have children, and grandparents are おじいちゃん and おばあちゃん."
+         },
+         "examples": [
+          {
+           "text": "父は会社員です。",
+           "reading": "chichi wa kaishain desu.",
+           "translation": {
+            "en": "My father works for a company."
+           }
+          },
+          {
+           "text": "お父さんはお元気ですか。",
+           "reading": "otōsan wa ogenki desu ka.",
+           "translation": {
+            "en": "How is your father?"
+           }
+          },
+          {
+           "text": "お姉ちゃん、ちょっと手伝って。",
+           "reading": "onēchan, chotto tetsudatte.",
+           "translation": {
+            "en": "Sis, help me a minute."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Age matters in everyday life. Younger people use polite speech to older ones, and an older brother or a 先輩 at school often has a little more say. Japan is one of the oldest societies in the world: nearly three in ten people are 65 or older, and the third Monday of September is a public holiday for older people (敬老の日, Keirō no Hi).\n\nFor many, caring for ageing parents is a big question: some live with them again, others use care homes and day services."
+         },
+         "examples": [
+          {
+           "text": "日本は高齢者が多い国です。",
+           "reading": "nihon wa kōreisha ga ōi kuni desu.",
+           "translation": {
+            "en": "Japan is a country with many older people."
+           }
+          },
+          {
+           "text": "祖母にとって、孫と話す時間がいちばんの楽しみです。",
+           "reading": "sobo ni totte, mago to hanasu jikan ga ichiban no tanoshimi desu.",
+           "translation": {
+            "en": "For my grandmother, talking with her grandchildren is the greatest pleasure."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You talk about your own father to a colleague. Which word do you use?"
+         },
+         "answer": {
+          "en": "父"
+         },
+         "wrong": [
+          {
+           "en": "お父さん"
+          },
+          {
+           "en": "お父様"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is the most common kind of household in Japan today?"
+         },
+         "answer": {
+          "en": "One person living alone"
+         },
+         "wrong": [
+          {
+           "en": "Three generations together"
+          },
+          {
+           "en": "Two couples sharing a flat"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "祖母にとって means:"
+         },
+         "answer": {
+          "en": "For my grandmother"
+         },
+         "wrong": [
+          {
+           "en": "With my grandmother"
+          },
+          {
+           "en": "Instead of my grandmother"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "milestones",
+       "title": {
+        "en": "Milestones of a life"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "A life has its customs in a line. About a month after birth, many families take the baby to a shrine (お宮参り, omiyamairi). Around 15 November, children of three, five and seven visit a shrine in their best clothes for 七五三 (shichi-go-san): traditionally girls at three and seven and boys at five, in many areas boys at three too. School starts in April with an entrance ceremony.\n\nIn January many towns hold a coming-of-age ceremony (成人式, seijinshiki); some, often in snowy regions, hold it in summer, around Obon, when people are home anyway. The legal age of adulthood became 18 in 2022, but at the time of writing most towns still invite people of twenty, and many call it 二十歳のつどい (a gathering for twenty-year-olds). Young women often wear a long-sleeved kimono, the furisode."
+         },
+         "examples": [
+          {
+           "text": "娘の七五三で神社に行きました。",
+           "reading": "musume no shichigosan de jinja ni ikimashita.",
+           "translation": {
+            "en": "We went to a shrine for our daughter's shichi-go-san."
+           }
+          },
+          {
+           "text": "来年、成人式に出ます。",
+           "reading": "rainen, seijinshiki ni demasu.",
+           "translation": {
+            "en": "I'm going to the coming-of-age ceremony next year."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Weddings take many forms: a Western-style ceremony in a hotel chapel, a Shinto ceremony at a shrine, or only a dinner with family. More and more couples have no big wedding at all, and many marry around thirty. Guests at a reception (披露宴, hirōen) give money in a special envelope, ご祝儀 (goshūgi), in new, crisp notes, and go home with a gift from the couple (引き出物, hikidemono).\n\nSome birthdays are big: 還暦 (kanreki) at 60, when the person may get something red, then 古希 at 70, 喜寿 at 77 and 米寿 at 88. Funerals are usually Buddhist; guests wear black and bring money in an envelope too."
+         },
+         "examples": [
+          {
+           "text": "結婚式には新しいお札を持っていきます。",
+           "reading": "kekkonshiki ni wa atarashii osatsu o motte ikimasu.",
+           "translation": {
+            "en": "You take new banknotes to a wedding."
+           }
+          },
+          {
+           "text": "祖父の還暦を家族で祝いました。",
+           "reading": "sofu no kanreki o kazoku de iwaimashita.",
+           "translation": {
+            "en": "The family celebrated my grandfather's sixtieth birthday."
+           }
+          },
+          {
+           "text": "お葬式には黒い服を着ていきます。",
+           "reading": "osōshiki ni wa kuroi fuku o kite ikimasu.",
+           "translation": {
+            "en": "You wear black clothes to a funeral."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 還暦?"
+         },
+         "answer": {
+          "en": "The sixtieth birthday"
+         },
+         "wrong": [
+          {
+           "en": "A wedding at a shrine"
+          },
+          {
+           "en": "The first day of school"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do guests give money at a wedding reception?"
+         },
+         "answer": {
+          "en": "In new notes, in a special envelope"
+         },
+         "wrong": [
+          {
+           "en": "By card at the door"
+          },
+          {
+           "en": "In coins, in a small bag"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which children celebrate 七五三?"
+         },
+         "answer": {
+          "en": "Children of three, five and seven"
+         },
+         "wrong": [
+          {
+           "en": "Babies of one month"
+          },
+          {
+           "en": "Twenty-year-olds"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "祖母にとって、",
+        "孫は",
+        "宝物です。"
+       ],
+       "reading": "sobo ni totte, mago wa takaramono desu.",
+       "translation": {
+        "en": "For my grandmother, her grandchildren are a treasure."
+       }
+      },
+      {
+       "tiles": [
+        "今は",
+        "一人暮らしの",
+        "人が",
+        "増えています。"
+       ],
+       "reading": "ima wa hitorigurashi no hito ga fuete imasu.",
+       "translation": {
+        "en": "More and more people live alone now."
+       }
+      },
+      {
+       "tiles": [
+        "祖父の",
+        "還暦を",
+        "家族で",
+        "祝いました。"
+       ],
+       "reading": "sofu no kanreki o kazoku de iwaimashita.",
+       "translation": {
+        "en": "The family celebrated my grandfather's sixtieth birthday."
+       }
+      },
+      {
+       "tiles": [
+        "結婚式には",
+        "新しい",
+        "お札を",
+        "持って",
+        "いきます。"
+       ],
+       "reading": "kekkonshiki ni wa atarashii osatsu o motte ikimasu.",
+       "translation": {
+        "en": "You take new banknotes to a wedding."
+       }
+      },
+      {
+       "tiles": [
+        "父は",
+        "会社員です。"
+       ],
+       "reading": "chichi wa kaishain desu.",
+       "translation": {
+        "en": "My father works for a company."
+       }
+      }
+     ],
+     "words": [
+      "家族",
+      "核家族",
+      "一人暮らし",
+      "祖父母",
+      "親戚",
+      "高齢者",
+      "世代",
+      "孫",
+      "七五三",
+      "成人式",
+      "結婚式",
+      "披露宴",
+      "引き出物",
+      "還暦",
+      "葬式",
+      "祝う"
+     ]
+    },
+    {
+     "id": "cu-work",
+     "title": {
+      "en": "School and work"
+     },
+     "grammar": [
+      "ja-grammar:n3-koto-ni-natteiru"
+     ],
+     "text": {
+      "title": "先生へのメール",
+      "body": "山本先生\nお元気ですか。去年、日本語学校でお世話になったエミリーです。\n四月から、名古屋の会社で働いています。入社式では、新入社員が五十人もいて、みんな同じような黒いスーツを着ていたので、おどろきました。\n会社では、毎朝九時に朝礼をすることになっています。最初は短いスピーチをするのに緊張しましたが、今は少し慣れました。同僚はみんな親切で、わからないことがあると、すぐに教えてくれます。上司には「報連相」が大切だと何度も言われています。\n仕事は忙しくて、残業をする日もあります。でも、最近は会社が残業を減らそうとしていて、水曜日は定時に帰る日になっています。通勤は電車で四十分です。\n夏休みは短いですが、お盆に有給休暇を取って、北海道に行く予定です。\n先生も、どうぞお体に気をつけてください。またお会いできるのを楽しみにしています。\nエミリー",
+      "translation": {
+       "en": "Dear Ms Yamamoto,\nHow are you? This is Emily; you looked after me at the Japanese language school last year.\nSince April I have been working for a company in Nagoya. At the welcome ceremony there were fifty new employees, all wearing similar black suits, which surprised me.\nAt the company we have a morning meeting at nine every day. At first I was nervous about giving short speeches, but I've got a little used to it. My colleagues are all kind and explain at once when I don't understand something. My boss keeps telling me that hōrensō (report, inform, consult) is important.\nThe work is busy, and some days I do overtime. But recently the company has been trying to cut overtime, and Wednesday has become the day everyone leaves on time. My commute is forty minutes by train.\nThe summer holiday is short, but I plan to take paid leave at Obon and go to Hokkaido.\nPlease take care of yourself. I look forward to seeing you again.\nEmily"
+      }
+     },
+     "notes": [
+      {
+       "id": "school",
+       "title": {
+        "en": "The school year"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The Japanese school year starts in April, the season of cherry blossom, with an entrance ceremony (入学式, nyūgakushiki), and ends in March with a graduation ceremony (卒業式, sotsugyōshiki). Many schools have three terms (学期, gakki), with a summer holiday from late July to the end of August, and shorter breaks at New Year and in spring. Summer holiday comes with plenty of homework.\n\nSix years of primary school and three of junior high are compulsory, and almost everyone goes on to three years of high school."
+         },
+         "examples": [
+          {
+           "text": "日本の学校は四月に始まります。",
+           "reading": "nihon no gakkō wa shigatsu ni hajimarimasu.",
+           "translation": {
+            "en": "Japanese schools start in April."
+           }
+          },
+          {
+           "text": "夏休みの宿題が多くて大変です。",
+           "reading": "natsuyasumi no shukudai ga ōkute taihen desu.",
+           "translation": {
+            "en": "There's so much summer homework, it's hard."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Most junior high and high schools have a uniform (制服, seifuku). In many schools the pupils clean their own classrooms and corridors every day (掃除, sōji). After classes, many join a club (部活, bukatsu): a sport, music, art; some clubs meet on weekends too.\n\nRules like these are often stated with ことになっている: 生徒が教室を掃除することになっています, the pupils are supposed to clean the classroom. Rules differ from school to school, and many have become less strict in recent years."
+         },
+         "examples": [
+          {
+           "text": "生徒が教室を掃除することになっています。",
+           "reading": "seito ga kyōshitsu o sōji suru koto ni natte imasu.",
+           "translation": {
+            "en": "The pupils are supposed to clean the classroom."
+           }
+          },
+          {
+           "text": "うちの学校では、制服を着ることになっています。",
+           "reading": "uchi no gakkō de wa, seifuku o kiru koto ni natte imasu.",
+           "translation": {
+            "en": "At our school we have to wear a uniform."
+           }
+          },
+          {
+           "text": "毎日、部活でバスケをしています。",
+           "reading": "mainichi, bukatsu de basuke o shite imasu.",
+           "translation": {
+            "en": "I play basketball in my club every day."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Entrance exams (受験, juken) decide which high school and university you go to, so the last year of junior high and of high school is often busy. Many pupils go to a cram school (塾, juku) in the evening. In January a common national test is held for university applicants, and passing (合格, gōkaku) is celebrated by the whole family. Today more than half of new students enter university by school recommendation (推薦, suisen) or by a selection based on essays and interviews, not only by the written exam."
+         },
+         "examples": [
+          {
+           "text": "弟は今年、受験です。",
+           "reading": "otōto wa kotoshi, juken desu.",
+           "translation": {
+            "en": "My younger brother takes his entrance exams this year."
+           }
+          },
+          {
+           "text": "毎晩、塾に通っています。",
+           "reading": "maiban, juku ni kayotte imasu.",
+           "translation": {
+            "en": "I go to cram school every evening."
+           }
+          },
+          {
+           "text": "第一志望の大学に合格しました！",
+           "reading": "daiichi shibō no daigaku ni gōkaku shimashita!",
+           "translation": {
+            "en": "I got into my first-choice university!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "When does the Japanese school year start?"
+         },
+         "answer": {
+          "en": "In April"
+         },
+         "wrong": [
+          {
+           "en": "In September"
+          },
+          {
+           "en": "In January"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who cleans the classroom in many Japanese schools?"
+         },
+         "answer": {
+          "en": "The pupils"
+         },
+         "wrong": [
+          {
+           "en": "Only the teachers"
+          },
+          {
+           "en": "A cleaning company at night"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 塾?"
+         },
+         "answer": {
+          "en": "A cram school"
+         },
+         "wrong": [
+          {
+           "en": "A school club"
+          },
+          {
+           "en": "A uniform"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "office",
+       "title": {
+        "en": "Work and holidays"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Many university students start job hunting (就活, shūkatsu) in their third year. Large companies often take new graduates all at once, and on 1 April they start together with a welcome ceremony. Staying with one company for a whole career used to be the model; today changing jobs is much more common, especially among young people."
+         },
+         "examples": [
+          {
+           "text": "大学三年生から就活を始めました。",
+           "reading": "daigaku sannensei kara shūkatsu o hajimemashita.",
+           "translation": {
+            "en": "I started job hunting in my third year at university."
+           }
+          },
+          {
+           "text": "四月一日に入社しました。",
+           "reading": "shigatsu tsuitachi ni nyūsha shimashita.",
+           "translation": {
+            "en": "I joined the company on 1 April."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The legal working week is 40 hours, but overtime (残業, zangyō) is common in many offices. In recent years companies have worked to cut it, and more people work from home part of the week. Many people commute (通勤, tsūkin) an hour or more by train in the big cities.\n\nTeams often sit together in an open office, and young staff learn 報連相 (hōrensō): report, keep your boss informed, consult. After-work drinking parties still exist, but they are less frequent and less of a duty than they were."
+         },
+         "examples": [
+          {
+           "text": "今日は残業で、帰りが遅くなります。",
+           "reading": "kyō wa zangyō de, kaeri ga osoku narimasu.",
+           "translation": {
+            "en": "I'm doing overtime today, so I'll be home late."
+           }
+          },
+          {
+           "text": "通勤に一時間かかります。",
+           "reading": "tsūkin ni ichijikan kakarimasu.",
+           "translation": {
+            "en": "My commute takes an hour."
+           }
+          },
+          {
+           "text": "上司に相談してみます。",
+           "reading": "jōshi ni sōdan shite mimasu.",
+           "translation": {
+            "en": "I'll talk to my boss about it."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Full-time workers get at least ten days of paid leave (有給休暇, yūkyū kyūka) a year after their first six months, and since 2019 employers have had to make sure staff take at least five of them. Many people still take fewer days than they have. Most travel happens in the busy weeks around Golden Week, Obon in August and New Year, when trains and planes are full."
+         },
+         "examples": [
+          {
+           "text": "有給休暇を三日取りました。",
+           "reading": "yūkyū kyūka o mikka torimashita.",
+           "translation": {
+            "en": "I took three days of paid leave."
+           }
+          },
+          {
+           "text": "お盆休みは新幹線がとても混みます。",
+           "reading": "obon yasumi wa shinkansen ga totemo komimasu.",
+           "translation": {
+            "en": "The shinkansen is very crowded in the Obon holidays."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What does 残業 mean?"
+         },
+         "answer": {
+          "en": "Overtime"
+         },
+         "wrong": [
+          {
+           "en": "Paid leave"
+          },
+          {
+           "en": "Job hunting"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "When do many new graduates start work together?"
+         },
+         "answer": {
+          "en": "On 1 April"
+         },
+         "wrong": [
+          {
+           "en": "On 1 January"
+          },
+          {
+           "en": "On their birthday"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Since 2019, how many paid days off must employers make sure staff take?"
+         },
+         "answer": {
+          "en": "At least five"
+         },
+         "wrong": [
+          {
+           "en": "At least twenty"
+          },
+          {
+           "en": "None"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "日本の",
+        "学校は",
+        "四月に",
+        "始まります。"
+       ],
+       "reading": "nihon no gakkō wa shigatsu ni hajimarimasu.",
+       "translation": {
+        "en": "Japanese schools start in April."
+       }
+      },
+      {
+       "tiles": [
+        "生徒が",
+        "教室を",
+        "掃除する",
+        "ことに",
+        "なっています。"
+       ],
+       "reading": "seito ga kyōshitsu o sōji suru koto ni natte imasu.",
+       "translation": {
+        "en": "The pupils are supposed to clean the classroom."
+       }
+      },
+      {
+       "tiles": [
+        "今日は",
+        "残業で、",
+        "帰りが",
+        "遅く",
+        "なります。"
+       ],
+       "reading": "kyō wa zangyō de, kaeri ga osoku narimasu.",
+       "translation": {
+        "en": "I'm doing overtime today, so I'll be home late."
+       }
+      },
+      {
+       "tiles": [
+        "毎晩、",
+        "塾に",
+        "通っています。"
+       ],
+       "reading": "maiban, juku ni kayotte imasu.",
+       "translation": {
+        "en": "I go to cram school every evening."
+       }
+      },
+      {
+       "tiles": [
+        "有給休暇を",
+        "三日",
+        "取りました。"
+       ],
+       "reading": "yūkyū kyūka o mikka torimashita.",
+       "translation": {
+        "en": "I took three days of paid leave."
+       }
+      }
+     ],
+     "words": [
+      "学期",
+      "入学式",
+      "卒業式",
+      "制服",
+      "部活",
+      "掃除",
+      "受験",
+      "塾",
+      "合格",
+      "就活",
+      "入社",
+      "残業",
+      "通勤",
+      "有給休暇",
+      "上司",
+      "同僚",
+      "夏休み"
+     ]
+    },
+    {
+     "id": "cu-gestures",
+     "title": {
+      "en": "Gestures, numbers and superstitions"
+     },
+     "grammar": [
+      "ja-grammar:n4-passive"
+     ],
+     "text": {
+      "title": "お見舞いの花",
+      "body": "トム：あした、入院している佐々木さんのお見舞いに行くんだ。花を持っていこうと思うんだけど、この鉢植えはどう？\nゆき：あ、鉢植えはやめたほうがいいよ。「根付く」が「寝付く」と同じ音だから、病院に長くいることになるって言われているの。\nトム：へえ、知らなかった。じゃあ、この白い菊は？きれいだよ。\nゆき：うーん、菊はお葬式によく使われる花だから、お見舞いにはちょっと…。\nトム：難しいなあ。数は？四本はだめ？\nゆき：四は「死」と同じ音だから、気にする人もいるね。若い人はあまり気にしないけど、佐々木さんはお年寄りだし。\nトム：じゃあ、明るい色の花を五本にしよう。それとも、お菓子のほうがいいかな。\nゆき：病院によっては花を持ち込めないこともあるから、先に聞いてみたら？\nトム：そうだね。電話してみる。ゆきは迷信を信じる？\nゆき：信じているわけじゃないけど、夜に爪は切らないし、北枕でも寝ないかな。なんとなくね。",
+      "translation": {
+       "en": "Tom: Tomorrow I'm going to visit Ms Sasaki in hospital. I'm thinking of taking flowers. How about this potted plant?\nYuki: Ah, better not a potted plant. \"Take root\" sounds like \"be laid up in bed\", so people say it means staying in hospital a long time.\nTom: Really? I didn't know. Then what about these white chrysanthemums? They're pretty.\nYuki: Hmm, chrysanthemums are often used at funerals, so for a hospital visit they're a bit…\nTom: It's hard. What about the number? Is four no good?\nYuki: Four sounds the same as \"death\", so some people mind. Young people don't care much, but Ms Sasaki is elderly.\nTom: Then let's take five flowers in a bright colour. Or would sweets be better?\nYuki: Some hospitals don't allow flowers, so why not ask first?\nTom: Right. I'll call them. Do you believe in superstitions, Yuki?\nYuki: It's not that I believe in them, but I don't cut my nails at night, and I don't sleep with my head to the north. I don't know why, I just don't."
+      }
+     },
+     "notes": [
+      {
+       "id": "gestures",
+       "title": {
+        "en": "Gestures and listening"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Some gestures look different from those in Europe or America. To say \"me?\", people point at their own nose, not their chest. To call someone over, they hold the hand out palm down and wave the fingers towards themselves (手招き, temaneki); palm up can look rude. Waving a hand from side to side in front of the face means \"no\" or \"not me\". When walking between people or in front of someone, many people hold one hand out like a blade, bow a little and say すみません."
+         },
+         "examples": [
+          {
+           "text": "「わたしですか」と自分の鼻を指しました。",
+           "reading": "\"watashi desu ka\" to jibun no hana o sashimashita.",
+           "translation": {
+            "en": "\"Me?\" he said, pointing at his nose."
+           }
+          },
+          {
+           "text": "ちょっと前を失礼します。",
+           "reading": "chotto mae o shitsurei shimasu.",
+           "translation": {
+            "en": "Excuse me for passing in front."
+           }
+          },
+          {
+           "text": "こっちに来て。",
+           "reading": "kotchi ni kite.",
+           "translation": {
+            "en": "Come here."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Pointing at a person with one finger is seen as rude; an open hand is politer. While someone is talking, listeners nod (頷く, unazuku) and say short words like はい, ええ, うん, そうですね: this is 相槌 (aizuchi). It shows you are listening, not that you agree. On the phone, too little aizuchi can make the speaker think you are not there.\n\nA short silence before an answer is normal and often means the person is thinking carefully."
+         },
+         "examples": [
+          {
+           "text": "そうですね。",
+           "reading": "sō desu ne.",
+           "translation": {
+            "en": "I see. / That's right."
+           }
+          },
+          {
+           "text": "なるほど。",
+           "reading": "naruhodo.",
+           "translation": {
+            "en": "I see."
+           }
+          },
+          {
+           "text": "話を聞きながら、何度も頷きました。",
+           "reading": "hanashi o kikinagara, nando mo unazukimashita.",
+           "translation": {
+            "en": "She nodded again and again as she listened."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Someone waves a hand from side to side in front of the face. What does it mean?"
+         },
+         "answer": {
+          "en": "No, or not me"
+         },
+         "wrong": [
+          {
+           "en": "Hello"
+          },
+          {
+           "en": "Come here"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A listener keeps saying はい and そうですね. What does it show?"
+         },
+         "answer": {
+          "en": "That they are listening"
+         },
+         "wrong": [
+          {
+           "en": "That they fully agree"
+          },
+          {
+           "en": "That they want to stop"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How do many people call someone over?"
+         },
+         "answer": {
+          "en": "Palm down, fingers waving towards themselves"
+         },
+         "wrong": [
+          {
+           "en": "Palm up, one finger bending"
+          },
+          {
+           "en": "A whistle"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "luck",
+       "title": {
+        "en": "Lucky numbers, colours and gift taboos"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Four is read し, like 死 (death), and nine can be read く, like 苦 (suffering), so both are felt to be unlucky. Some hospitals and hotels have no room 4 or 9, and gifts don't come in sets of four. Eight is lucky because 八 widens towards the bottom, like a future that opens out, and seven is lucky too.\n\nRed and white (紅白, kōhaku) are the colours of celebration; black and white belong to funerals (in Kansai also yellow and white). Many people avoid writing a person's name in red. With the passive and と言われている (it is said that) you can talk about beliefs without saying you share them."
+         },
+         "examples": [
+          {
+           "text": "四は縁起が悪い数字だと言われています。",
+           "reading": "shi wa engi ga warui sūji da to iwarete imasu.",
+           "translation": {
+            "en": "Four is said to be an unlucky number."
+           }
+          },
+          {
+           "text": "お祝いには紅白のお菓子がよく使われます。",
+           "reading": "oiwai ni wa kōhaku no okashi ga yoku tsukawaremasu.",
+           "translation": {
+            "en": "Red and white sweets are often used for celebrations."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A few gifts are avoided. When visiting someone in hospital, people don't bring potted plants (鉢植え, hachiue): 根付く (netsuku, also read nezuku, to take root) sounds like 寝付く (netsuku, to be laid up in bed). Many hospitals now don't allow flowers at all, so people ask first. White chrysanthemums (菊, kiku) are funeral flowers. A comb (櫛, kushi) sounds like 苦 and 死. At weddings, knives and scissors suggest cutting ties, and gift money is often an odd number of ten-thousand-yen notes, because an even number \"can be split\"."
+         },
+         "examples": [
+          {
+           "text": "お見舞いに鉢植えは持っていかないほうがいいです。",
+           "reading": "omimai ni hachiue wa motte ikanai hō ga ii desu.",
+           "translation": {
+            "en": "It's better not to bring a potted plant to someone in hospital."
+           }
+          },
+          {
+           "text": "菊はお葬式の花だと思われています。",
+           "reading": "kiku wa osōshiki no hana da to omowarete imasu.",
+           "translation": {
+            "en": "Chrysanthemums are thought of as funeral flowers."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Superstitions (迷信, meishin) are part of daily talk even for people who don't believe them. Cutting your nails at night is said to be bad luck. Sleeping with your head to the north (北枕, kitamakura) is avoided because the dead are laid that way. Calendars mark lucky and unlucky days: 大安 (taian) is popular for weddings, 仏滅 (butsumetsu) is avoided. Certain ages, 厄年 (yakudoshi), are thought to bring bad luck, and many people visit a shrine or temple for protection that year."
+         },
+         "examples": [
+          {
+           "text": "夜に爪を切るのはよくないと言われています。",
+           "reading": "yoru ni tsume o kiru no wa yokunai to iwarete imasu.",
+           "translation": {
+            "en": "Cutting your nails at night is said to be bad."
+           }
+          },
+          {
+           "text": "結婚式は大安の日が人気です。",
+           "reading": "kekkonshiki wa taian no hi ga ninki desu.",
+           "translation": {
+            "en": "Taian days are popular for weddings."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which numbers are often felt to be unlucky?"
+         },
+         "answer": {
+          "en": "4 and 9"
+         },
+         "wrong": [
+          {
+           "en": "7 and 8"
+          },
+          {
+           "en": "1 and 3"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why don't people bring potted plants to a hospital?"
+         },
+         "answer": {
+          "en": "根付く (take root) sounds like 寝付く (be bedridden)"
+         },
+         "wrong": [
+          {
+           "en": "They are too expensive"
+          },
+          {
+           "en": "Hospitals sell them"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which colours belong to celebrations?"
+         },
+         "answer": {
+          "en": "Red and white"
+         },
+         "wrong": [
+          {
+           "en": "Black and white"
+          },
+          {
+           "en": "Blue and grey"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "四は",
+        "縁起が",
+        "悪い",
+        "数字だと",
+        "言われています。"
+       ],
+       "reading": "shi wa engi ga warui sūji da to iwarete imasu.",
+       "translation": {
+        "en": "Four is said to be an unlucky number."
+       }
+      },
+      {
+       "tiles": [
+        "結婚式は",
+        "大安の",
+        "日が",
+        "人気です。"
+       ],
+       "reading": "kekkonshiki wa taian no hi ga ninki desu.",
+       "translation": {
+        "en": "Taian days are popular for weddings."
+       }
+      },
+      {
+       "tiles": [
+        "お見舞いに",
+        "鉢植えは",
+        "持っていきません。"
+       ],
+       "reading": "omimai ni hachiue wa motte ikimasen.",
+       "translation": {
+        "en": "You don't bring a potted plant to someone in hospital."
+       }
+      },
+      {
+       "tiles": [
+        "話を",
+        "聞きながら、",
+        "相槌を",
+        "打ちます。"
+       ],
+       "reading": "hanashi o kikinagara, aizuchi o uchimasu.",
+       "translation": {
+        "en": "You make listening noises while you listen."
+       }
+      },
+      {
+       "tiles": [
+        "お祝いには",
+        "紅白の",
+        "お菓子が",
+        "使われます。"
+       ],
+       "reading": "oiwai ni wa kōhaku no okashi ga tsukawaremasu.",
+       "translation": {
+        "en": "Red and white sweets are used for celebrations."
+       }
+      }
+     ],
+     "words": [
+      "縁起",
+      "迷信",
+      "数字",
+      "紅白",
+      "鉢植え",
+      "菊",
+      "櫛",
+      "北枕",
+      "大安",
+      "厄年",
+      "手招き",
+      "頷く",
+      "相槌",
+      "指す|さす",
+      "お見舞い"
+     ]
+    },
+    {
+     "id": "cu-media",
+     "title": {
+      "en": "Free time and pop culture"
+     },
+     "grammar": [
+      "ja-grammar:n3-toka"
+     ],
+     "text": {
+      "title": "街の声：週末、何をしていますか",
+      "body": "駅前で、三人に週末の過ごし方を聞きました。\n大学生（二十歳）：土曜日はアルバイトですが、日曜日は友達とカラオケとか買い物とかに行きます。最近は推しのライブに行くのが一番の楽しみです。グッズを買うために、アルバイトをがんばっています。\n会社員（三十五歳）：小学生の息子が野球をしているので、週末は試合の応援に行くことが多いです。夜は家族でドラマを見ます。家族みんなが好きな番組があると、話が盛り上がりますね。\n会社員（二十八歳）：平日は残業が多いので、土曜日は家でゆっくりして、漫画を読んだり、ゲームをしたりします。日曜日は天気がよければ、自転車で近くの山に行きます。たまに一人で映画館にも行きます。\n三人とも、週末を楽しみに毎日がんばっているそうです。",
+      "translation": {
+       "en": "In front of the station we asked three people how they spend their weekends.\nUniversity student (20): I have a part-time job on Saturdays, but on Sundays I go to karaoke, shopping, that kind of thing, with friends. Lately my biggest pleasure is going to concerts of my favourite group. I work hard at my job to buy their goods.\nOffice worker (35): My son is in primary school and plays baseball, so at weekends I often go to cheer at his games. In the evening the family watches dramas together. When there's a programme everyone likes, we have lots to talk about.\nOffice worker (28): I do a lot of overtime on weekdays, so on Saturdays I relax at home, reading manga and playing games. On Sundays, if the weather is good, I cycle to a mountain nearby. Now and then I go to the cinema alone.\nAll three say they get through each day looking forward to the weekend."
+      }
+     },
+     "notes": [
+      {
+       "id": "pop",
+       "title": {
+        "en": "Manga, anime, music and series"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Manga (漫画) are read by people of all ages: weekly magazines, thick paperback volumes and, more and more, apps on the phone. Many popular anime (アニメ) start as manga, and new series begin each season, in January, April, July and October. TV dramas (ドラマ) follow the same rhythm: a new series each season, usually about three months long, watched on TV or on streaming services.\n\nIn music, J-pop groups, solo singers (歌手, kashu), bands and songs made with singing software all have big followings, and fans (ファン, fan) are often very loyal. Supporting your favourite singer, actor or character is called 推し活 (oshikatsu): buying goods, going to concerts, travelling to places from a story."
+         },
+         "examples": [
+          {
+           "text": "毎週、漫画のアプリで新しい話を読みます。",
+           "reading": "maishū, manga no apuri de atarashii hanashi o yomimasu.",
+           "translation": {
+            "en": "Every week I read the new chapter on a manga app."
+           }
+          },
+          {
+           "text": "今期のアニメでは、何がおすすめ？",
+           "reading": "konki no anime de wa, nani ga osusume?",
+           "translation": {
+            "en": "Which anime this season would you recommend?"
+           }
+          },
+          {
+           "text": "わたしの推しは、このバンドのボーカルです。",
+           "reading": "watashi no oshi wa, kono bando no bōkaru desu.",
+           "translation": {
+            "en": "My favourite is the singer of this band."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Karaoke (カラオケ) is done in a small private room with friends, family or colleagues, usually paid by the hour, often with drinks and food. Going alone, ヒトカラ (hitokara), is popular too, as practice or just to relax.\n\nとか lists examples loosely, like \"things like\" or \"and so on\": 週末はカラオケとか映画とか、いろいろです. It is casual and very common in conversation."
+         },
+         "examples": [
+          {
+           "text": "週末はカラオケとか映画とかに行きます。",
+           "reading": "shūmatsu wa karaoke toka eiga toka ni ikimasu.",
+           "translation": {
+            "en": "At the weekend I go to karaoke, films, things like that."
+           }
+          },
+          {
+           "text": "一人でカラオケに行くのも好きです。",
+           "reading": "hitori de karaoke ni iku no mo suki desu.",
+           "translation": {
+            "en": "I like going to karaoke alone too."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 推し活?"
+         },
+         "answer": {
+          "en": "Supporting your favourite singer, actor or character"
+         },
+         "wrong": [
+          {
+           "en": "Studying for an exam"
+          },
+          {
+           "en": "A school club"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How is karaoke usually done in Japan?"
+         },
+         "answer": {
+          "en": "In a small private room"
+         },
+         "wrong": [
+          {
+           "en": "On a stage in a big bar"
+          },
+          {
+           "en": "Only at home"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "とか in カラオケとか映画とか means:"
+         },
+         "answer": {
+          "en": "things like"
+         },
+         "wrong": [
+          {
+           "en": "because"
+          },
+          {
+           "en": "only"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "sport",
+       "title": {
+        "en": "Sport and the weekend"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Baseball (野球, yakyū) is the classic sport: professional games fill stadiums, and the national high school tournaments at Kōshien in spring and summer are watched across the country. Football is very popular too, and the national team's matches are big events.\n\nSumo (相撲, sumō) has six tournaments a year, each fifteen days long; a tournament is called 場所 (basho). At New Year many families watch the Hakone 駅伝 (ekiden), a long-distance relay race between university teams from the Kantō region, on 2 and 3 January, on TV."
+         },
+         "examples": [
+          {
+           "text": "夏になると、高校野球を見ます。",
+           "reading": "natsu ni naru to, kōkō yakyū o mimasu.",
+           "translation": {
+            "en": "In summer I watch high school baseball."
+           }
+          },
+          {
+           "text": "大相撲の場所は十五日間続きます。",
+           "reading": "ōzumō no basho wa jūgonichikan tsuzukimasu.",
+           "translation": {
+            "en": "A sumo tournament lasts fifteen days."
+           }
+          },
+          {
+           "text": "地元のチームを応援しています。",
+           "reading": "jimoto no chīmu o ōen shite imasu.",
+           "translation": {
+            "en": "I support the local team."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "At the weekend, people in cities often go shopping, meet friends at a café, play games on the phone or a console, or visit a game centre. Hiking, camping, cycling and day trips to hot springs are popular, and many young people simply rest at home after a long week. Hobbies (趣味, shumi) are a common topic when you first meet someone."
+         },
+         "examples": [
+          {
+           "text": "趣味は何ですか。",
+           "reading": "shumi wa nan desu ka.",
+           "translation": {
+            "en": "What are your hobbies?"
+           }
+          },
+          {
+           "text": "週末は家でゆっくりします。",
+           "reading": "shūmatsu wa ie de yukkuri shimasu.",
+           "translation": {
+            "en": "At the weekend I relax at home."
+           }
+          },
+          {
+           "text": "友達と温泉に行きました。",
+           "reading": "tomodachi to onsen ni ikimashita.",
+           "translation": {
+            "en": "I went to a hot spring with friends."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is Kōshien famous for?"
+         },
+         "answer": {
+          "en": "High school baseball"
+         },
+         "wrong": [
+          {
+           "en": "Sumo"
+          },
+          {
+           "en": "Karaoke"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "How many sumo tournaments are there in a year?"
+         },
+         "answer": {
+          "en": "Six"
+         },
+         "wrong": [
+          {
+           "en": "One"
+          },
+          {
+           "en": "Twelve"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is an 駅伝?"
+         },
+         "answer": {
+          "en": "A long-distance relay race"
+         },
+         "wrong": [
+          {
+           "en": "A train timetable"
+          },
+          {
+           "en": "A music festival"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "週末は",
+        "カラオケとか",
+        "映画とかに",
+        "行きます。"
+       ],
+       "reading": "shūmatsu wa karaoke toka eiga toka ni ikimasu.",
+       "translation": {
+        "en": "At the weekend I go to karaoke, films, things like that."
+       }
+      },
+      {
+       "tiles": [
+        "地元の",
+        "チームを",
+        "応援しています。"
+       ],
+       "reading": "jimoto no chīmu o ōen shite imasu.",
+       "translation": {
+        "en": "I support the local team."
+       }
+      },
+      {
+       "tiles": [
+        "趣味は",
+        "何ですか。"
+       ],
+       "reading": "shumi wa nan desu ka.",
+       "translation": {
+        "en": "What are your hobbies?"
+       }
+      },
+      {
+       "tiles": [
+        "大相撲の",
+        "場所は",
+        "十五日間",
+        "続きます。"
+       ],
+       "reading": "ōzumō no basho wa jūgonichikan tsuzukimasu.",
+       "translation": {
+        "en": "A sumo tournament lasts fifteen days."
+       }
+      },
+      {
+       "tiles": [
+        "毎週、",
+        "漫画の",
+        "アプリで",
+        "新しい",
+        "話を",
+        "読みます。"
+       ],
+       "reading": "maishū, manga no apuri de atarashii hanashi o yomimasu.",
+       "translation": {
+        "en": "Every week I read the new chapter on a manga app."
+       }
+      }
+     ],
+     "words": [
+      "漫画",
+      "アニメ",
+      "歌手",
+      "番組",
+      "ドラマ",
+      "推し",
+      "カラオケ",
+      "趣味",
+      "週末",
+      "野球",
+      "相撲",
+      "駅伝",
+      "試合",
+      "ファン",
+      "映画館",
+      "地元"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cu-country",
+   "level": null,
+   "title": {
+    "en": "The country"
+   },
+   "units": [
+    {
+     "id": "cu-year",
+     "title": {
+      "en": "The shape of the year"
+     },
+     "grammar": [
+      "ja-grammar:n4-to-conditional"
+     ],
+     "text": {
+      "title": "日本の一年",
+      "body": "日本の一年は、お正月から始まります。一月一日になると、多くの人が神社やお寺に初詣に行って、一年の健康や幸せを祈ります。\n二月の節分には豆をまき、三月には女の子のために雛人形を飾ります。春になると、桜の下で花見をする人で公園がいっぱいになります。四月の終わりから五月の初めにかけては、ゴールデンウィークです。\n六月は梅雨で、毎日のように雨が降ります。梅雨が明けると、暑い夏です。七月七日の七夕には、願いを書いた紙を笹に飾ります。夏祭りや花火大会には、浴衣を着て出かける人も多いです。八月のお盆には、ふるさとに帰って、家族とお墓参りをします。\n秋は食べ物がおいしい季節です。十一月ごろになると、山や公園が紅葉で赤や黄色に変わります。\nそして十二月三十一日、大晦日。家族で年越しそばを食べて、除夜の鐘を聞きながら、新しい年を待ちます。",
+      "translation": {
+       "en": "The Japanese year begins with New Year. On 1 January many people go to a shrine or temple for their first visit of the year and pray for health and happiness.\nAt setsubun in February people throw beans, and in March dolls are put on display for girls. When spring comes, the parks fill with people having hanami under the cherry trees. From the end of April to the beginning of May is Golden Week.\nJune is the rainy season, and it rains almost every day. When the rainy season ends, the hot summer begins. At tanabata on 7 July, paper strips with wishes are hung on bamboo. Many people go out in yukata to summer festivals and fireworks displays. At Obon in August people go back to their home towns and visit the family grave together.\nAutumn is the season when food tastes best. Around November the mountains and parks turn red and yellow with autumn leaves.\nAnd then 31 December, New Year's Eve. Families eat year-crossing soba and wait for the new year while listening to the temple bells."
+      }
+     },
+     "notes": [
+      {
+       "id": "winter-spring",
+       "title": {
+        "en": "From New Year to Golden Week"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "正月 (shōgatsu), New Year, is the biggest holiday. Many offices close from about 29 December to 3 January. On New Year's Eve (大晦日, ōmisoka) people eat soba for a long life and temple bells ring 108 times around midnight; many watch a long music show on TV. In the first days of January people make their first shrine or temple visit (初詣, hatsumōde), eat お節料理 (osechi ryōri) from layered boxes, and children get money in small envelopes (お年玉, otoshidama). Fewer people send New Year cards (年賀状) than before; many send a message instead.\n\nComing of Age Day is the second Monday of January."
+         },
+         "examples": [
+          {
+           "text": "お正月には子どもがお年玉をもらいます。",
+           "reading": "oshōgatsu ni wa kodomo ga otoshidama o moraimasu.",
+           "translation": {
+            "en": "At New Year children get money in envelopes."
+           }
+          },
+          {
+           "text": "大晦日の夜にはそばを食べます。",
+           "reading": "ōmisoka no yoru ni wa soba o tabemasu.",
+           "translation": {
+            "en": "On New Year's Eve we eat soba."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "On 2 or 3 February, the day before the traditional start of spring, comes 節分 (setsubun): people throw beans and shout 鬼は外、福は内 (demons out, luck in). Many also eat a thick sushi roll, 恵方巻 (ehōmaki), facing the year's lucky direction; the custom comes from the Kansai area and spread through convenience stores. 11 February is National Foundation Day. On Valentine's Day, 14 February, women traditionally give chocolate to men; today many people simply buy chocolate for friends or for themselves. 23 February is the Emperor's Birthday, and 3 March the doll festival for girls (雛祭り, hinamatsuri). On White Day, 14 March, men give something back. The spring equinox, around 20 March, is a holiday when many visit family graves."
+         },
+         "examples": [
+          {
+           "text": "節分に豆をまきました。",
+           "reading": "setsubun ni mame o makimashita.",
+           "translation": {
+            "en": "We threw beans at setsubun."
+           }
+          },
+          {
+           "text": "三月三日は雛祭りです。",
+           "reading": "sangatsu mikka wa hinamatsuri desu.",
+           "translation": {
+            "en": "3 March is the doll festival."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Late March to early April is the time for 花見 (hanami): picnics under the cherry blossom, earlier in the south and later in the north. Read はじめての京都 in the reader for a first trip to Kyoto. Golden Week, from 29 April to 5 May, joins four holidays: Shōwa Day, Constitution Day, Greenery Day and Children's Day on 5 May, when families with boys fly carp streamers (鯉のぼり, koinobori)."
+         },
+         "examples": [
+          {
+           "text": "春になると、公園で花見をします。",
+           "reading": "haru ni naru to, kōen de hanami o shimasu.",
+           "translation": {
+            "en": "When spring comes, we have hanami in the park."
+           }
+          },
+          {
+           "text": "五月には鯉のぼりが見られます。",
+           "reading": "gogatsu ni wa koinobori ga miraremasu.",
+           "translation": {
+            "en": "In May you can see carp streamers."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 初詣?"
+         },
+         "answer": {
+          "en": "The first shrine or temple visit of the year"
+         },
+         "wrong": [
+          {
+           "en": "The last meal of the year"
+          },
+          {
+           "en": "A New Year card"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do people shout at 節分?"
+         },
+         "answer": {
+          "en": "鬼は外、福は内"
+         },
+         "wrong": [
+          {
+           "en": "いただきます"
+          },
+          {
+           "en": "乾杯"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do families with boys fly on Children's Day?"
+         },
+         "answer": {
+          "en": "Carp streamers"
+         },
+         "wrong": [
+          {
+           "en": "Kites shaped like dolls"
+          },
+          {
+           "en": "Red and white flags"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "summer-autumn",
+       "title": {
+        "en": "From the rainy season to the end of the year"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "June and early July bring the rainy season (梅雨, tsuyu) in most of the country, though hardly in Hokkaido; in Okinawa it comes earlier, in May and June. On 7 July, 七夕 (tanabata), people write wishes on paper strips and hang them on bamboo; some regions hold it in August. Marine Day is the third Monday of July.\n\nSummer is the season of local festivals (夏祭り) and fireworks displays (花火大会), often visited in a light cotton kimono, the 浴衣 (yukata). Mountain Day is 11 August. In most regions, around 13 to 16 August, comes お盆 (obon): ancestors are believed to return home, and many people travel to their home towns. It is not a public holiday, but many companies close. Read ふるさとのお盆 in the reader."
+         },
+         "examples": [
+          {
+           "text": "夏になると、あちこちで花火大会があります。",
+           "reading": "natsu ni naru to, achikochi de hanabi taikai ga arimasu.",
+           "translation": {
+            "en": "When summer comes, there are fireworks displays everywhere."
+           }
+          },
+          {
+           "text": "七夕に、短冊に願いを書きました。",
+           "reading": "tanabata ni, tanzaku ni negai o kakimashita.",
+           "translation": {
+            "en": "At tanabata I wrote a wish on a paper strip."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Respect for the Aged Day (the third Monday of September) and the autumn equinox, around 23 September, often make a long weekend; at the equinox many visit graves again. Many people enjoy the full moon in autumn with dumplings (お月見, otsukimi). Sports Day is the second Monday of October, and from October to early December people travel to see the autumn leaves (紅葉, kōyō). Halloween has become a big costume event for young people in cities.\n\n3 November is Culture Day; 15 November is the day for 七五三, and 23 November Labour Thanksgiving Day. Christmas is not a public holiday (祝日, shukujitsu): many couples go out, and families eat cake and fried chicken. In winter, snow festivals and hot springs draw visitors north: read 雪の旅館で働く in the reader."
+         },
+         "examples": [
+          {
+           "text": "秋になると、山が紅葉できれいになります。",
+           "reading": "aki ni naru to, yama ga kōyō de kirei ni narimasu.",
+           "translation": {
+            "en": "When autumn comes, the mountains turn beautiful with autumn leaves."
+           }
+          },
+          {
+           "text": "日本ではクリスマスにケーキを食べます。",
+           "reading": "nihon de wa kurisumasu ni kēki o tabemasu.",
+           "translation": {
+            "en": "In Japan people eat cake at Christmas."
+           }
+          },
+          {
+           "text": "クリスマスは祝日ではありません。",
+           "reading": "kurisumasu wa shukujitsu de wa arimasen.",
+           "translation": {
+            "en": "Christmas is not a public holiday."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What happens at お盆?"
+         },
+         "answer": {
+          "en": "Ancestors are believed to return, and many people go home"
+         },
+         "wrong": [
+          {
+           "en": "Children get money in envelopes"
+          },
+          {
+           "en": "People throw beans"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Is Christmas a public holiday in Japan?"
+         },
+         "answer": {
+          "en": "No"
+         },
+         "wrong": [
+          {
+           "en": "Yes, 24 and 25 December"
+          },
+          {
+           "en": "Yes, but only in Tokyo"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 梅雨?"
+         },
+         "answer": {
+          "en": "The rainy season"
+         },
+         "wrong": [
+          {
+           "en": "The autumn leaves"
+          },
+          {
+           "en": "A summer festival"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "夏になると、花火大会があります。 means:"
+         },
+         "answer": {
+          "en": "When summer comes, there are fireworks displays."
+         },
+         "wrong": [
+          {
+           "en": "If summer doesn't come, there are no fireworks."
+          },
+          {
+           "en": "There were fireworks last summer."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "春に",
+        "なると、",
+        "公園で",
+        "花見を",
+        "します。"
+       ],
+       "reading": "haru ni naru to, kōen de hanami o shimasu.",
+       "translation": {
+        "en": "When spring comes, we have hanami in the park."
+       }
+      },
+      {
+       "tiles": [
+        "お正月には",
+        "子どもが",
+        "お年玉を",
+        "もらいます。"
+       ],
+       "reading": "oshōgatsu ni wa kodomo ga otoshidama o moraimasu.",
+       "translation": {
+        "en": "At New Year children get money in envelopes."
+       }
+      },
+      {
+       "tiles": [
+        "お盆には",
+        "ふるさとに",
+        "帰る",
+        "人が",
+        "多いです。"
+       ],
+       "reading": "obon ni wa furusato ni kaeru hito ga ōi desu.",
+       "translation": {
+        "en": "Many people go back to their home towns at Obon."
+       }
+      },
+      {
+       "tiles": [
+        "大晦日の",
+        "夜には",
+        "そばを",
+        "食べます。"
+       ],
+       "reading": "ōmisoka no yoru ni wa soba o tabemasu.",
+       "translation": {
+        "en": "On New Year's Eve we eat soba."
+       }
+      },
+      {
+       "tiles": [
+        "夏に",
+        "なると、",
+        "浴衣を",
+        "着て",
+        "夏祭りに",
+        "行きます。"
+       ],
+       "reading": "natsu ni naru to, yukata o kite natsumatsuri ni ikimasu.",
+       "translation": {
+        "en": "When summer comes, we put on yukata and go to summer festivals."
+       }
+      }
+     ],
+     "words": [
+      "正月",
+      "大晦日",
+      "初詣",
+      "お節料理",
+      "お年玉",
+      "年賀状",
+      "節分",
+      "雛祭り",
+      "花見",
+      "鯉のぼり",
+      "梅雨",
+      "七夕",
+      "夏祭り",
+      "花火大会",
+      "浴衣",
+      "お盆",
+      "紅葉|こうよう",
+      "祝日",
+      "月見",
+      "恵方巻"
+     ]
+    },
+    {
+     "id": "cu-regions",
+     "title": {
+      "en": "Regions and ways of speaking"
+     },
+     "grammar": [
+      "ja-grammar:n3-ni-yotte"
+     ],
+     "text": {
+      "title": "東京と大阪",
+      "body": "ゆうた：大阪に引っ越して一か月。まだ関西弁に慣れないよ。\nみさき：ほんま？もう半分大阪の人みたいな顔してるやん。\nゆうた：「やん」って何？\nみさき：「じゃない」と同じ意味。東京の「だよね」に近いかな。\nゆうた：昨日、店で「おおきに」って言われて、最初はわからなかった。\nみさき：今は若い人はあんまり使わへんけど、年配の人とか、古いお店ではまだよく聞くで。\nゆうた：それから、エスカレーター！東京では左に立つのに、こっちは右なんだね。\nみさき：そうそう。でも最近は、駅によって「歩かないでください」って書いてあるところも多いで。\nゆうた：食べ物もちがうね。うどんのつゆの色が薄くて、びっくりした。\nみさき：だしの味が大事やからね。東京のは濃いって言う人が多いわ。\nゆうた：方言って面白いな。ぼくも少し覚えたいな。\nみさき：ほな、まず「なんでやねん」から練習しよか。",
+      "translation": {
+       "en": "Yuta: It's a month since I moved to Osaka. I'm still not used to the Kansai dialect.\nMisaki: Really? You already look half like an Osaka person, don't you.\nYuta: What's \"yan\"?\nMisaki: It means the same as \"janai\". It's close to Tokyo's \"da yo ne\".\nYuta: Yesterday someone in a shop said \"ōkini\" to me, and at first I didn't understand.\nMisaki: Young people don't use it much now, but you still hear it often from older people and in old shops.\nYuta: And the escalators! In Tokyo you stand on the left, but here it's the right.\nMisaki: That's right. But lately, depending on the station, many places have signs saying \"please don't walk\".\nYuta: The food is different too. The udon broth is so light in colour, I was surprised.\nMisaki: That's because the dashi flavour matters. Many people say Tokyo's is strong (dark).\nYuta: Dialects are interesting. I'd like to learn a bit too.\nMisaki: Right then, let's start by practising \"nande ya nen\" (what are you on about?)."
+      }
+     },
+     "notes": [
+      {
+       "id": "regions",
+       "title": {
+        "en": "Regions and what they are known for"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Japan has 47 prefectures (都道府県, todōfuken) on four main islands (島, shima), Hokkaidō, Honshū, Shikoku and Kyūshū, and many smaller ones, including Okinawa in the far south. Every region has its own specialities (名物, meibutsu), and travellers bring them home as souvenirs.\n\nHokkaidō in the north is known for snow, wide farmland, dairy products and seafood. Tōhoku, the northeast of Honshū, is known for rice, sake, long winters and big summer festivals. The Kantō plain around Tokyo, the capital (首都, shuto), is home to about a third of the population (人口, jinkō)."
+         },
+         "examples": [
+          {
+           "text": "北海道は雪と海の幸で有名です。",
+           "reading": "hokkaidō wa yuki to umi no sachi de yūmei desu.",
+           "translation": {
+            "en": "Hokkaido is famous for snow and seafood."
+           }
+          },
+          {
+           "text": "関東には日本の人口の約三分の一が住んでいます。",
+           "reading": "kantō ni wa nihon no jinkō no yaku sanbun no ichi ga sunde imasu.",
+           "translation": {
+            "en": "About a third of Japan's population lives in Kantō."
+           }
+          },
+          {
+           "text": "東京は日本の首都です。",
+           "reading": "tōkyō wa nihon no shuto desu.",
+           "translation": {
+            "en": "Tokyo is the capital of Japan."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Chūbu, in the middle, has Mount Fuji, the Japan Alps and Nagoya, a centre of car making. Kansai has Osaka, known for its food and comedy, and the old capitals Kyoto and Nara with their temples. In the west, Hiroshima and Okayama face the Inland Sea, and Kagawa on Shikoku is famous for udon. Kyūshū has hot springs, volcanoes and rich pork-bone ramen. Okinawa, once the Ryūkyū Kingdom, has its own music, food and a warm climate.\n\nFood changes with the region: によって (depending on) is the word for it."
+         },
+         "examples": [
+          {
+           "text": "うどんの味は地方によってちがいます。",
+           "reading": "udon no aji wa chihō ni yotte chigaimasu.",
+           "translation": {
+            "en": "The taste of udon differs from region to region."
+           }
+          },
+          {
+           "text": "沖縄には独自の文化があります。",
+           "reading": "okinawa ni wa dokuji no bunka ga arimasu.",
+           "translation": {
+            "en": "Okinawa has a culture of its own."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which region is known for snow and dairy products?"
+         },
+         "answer": {
+          "en": "Hokkaidō"
+         },
+         "wrong": [
+          {
+           "en": "Okinawa"
+          },
+          {
+           "en": "Kyūshū"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is 名物?"
+         },
+         "answer": {
+          "en": "A local speciality"
+         },
+         "wrong": [
+          {
+           "en": "A capital city"
+          },
+          {
+           "en": "A dialect"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "地方によってちがいます means:"
+         },
+         "answer": {
+          "en": "It differs by region"
+         },
+         "wrong": [
+          {
+           "en": "It is the same everywhere"
+          },
+          {
+           "en": "It comes from the countryside"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "speech",
+       "title": {
+        "en": "Dialects, accents, city and country"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "標準語 (hyōjungo), standard Japanese, is based on the speech of Tokyo and is what you hear on the news. But nearly every region has its own dialect (方言, hōgen), and many people switch between the two. The best known is 関西弁 (kansaiben), the speech of Osaka and Kyoto, heard often in comedy: ほんま (really) for 本当, あかん (no good) for だめ, おおきに (thanks), and 〜へん for 〜ない, as in わからへん.\n\nAccents (訛り, namari) differ too: people notice a Tōhoku accent (東北の訛り) at once, and in Tokyo and in Osaka, 箸 (chopsticks) and 橋 (bridge) have opposite pitch. Okinawa and the Amami islands have their own languages, now spoken mostly by older people."
+         },
+         "examples": [
+          {
+           "text": "ほんまに？",
+           "reading": "honma ni?",
+           "translation": {
+            "en": "Really? (Kansai dialect)"
+           }
+          },
+          {
+           "text": "それはあかんで。",
+           "reading": "sore wa akan de.",
+           "translation": {
+            "en": "That's no good. (Kansai dialect)"
+           }
+          },
+          {
+           "text": "祖母の方言は、わたしにはわからないことがあります。",
+           "reading": "sobo no hōgen wa, watashi ni wa wakaranai koto ga arimasu.",
+           "translation": {
+            "en": "Sometimes I can't understand my grandmother's dialect."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Small habits differ as well. On escalators, people in Tokyo traditionally stand on the left and people in Osaka on the right, though many stations now ask everyone to stand still on both sides. McDonald's is マック in Tokyo and マクド in Osaka.\n\nMany young people move from the countryside (田舎, inaka) to big cities (都会, tokai) for university and work, so many rural towns are ageing and shrinking. In the countryside a car is needed for daily life, houses are bigger, and neighbours know each other well."
+         },
+         "examples": [
+          {
+           "text": "大阪では、エスカレーターの右側に立ちます。",
+           "reading": "ōsaka de wa, esukarētā no migigawa ni tachimasu.",
+           "translation": {
+            "en": "In Osaka people stand on the right of the escalator."
+           }
+          },
+          {
+           "text": "田舎では車がないと不便です。",
+           "reading": "inaka de wa kuruma ga nai to fuben desu.",
+           "translation": {
+            "en": "In the countryside life is hard without a car."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 標準語 based on?"
+         },
+         "answer": {
+          "en": "The speech of Tokyo"
+         },
+         "wrong": [
+          {
+           "en": "The speech of Osaka"
+          },
+          {
+           "en": "Old written Japanese"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In Kansai dialect, what does あかん mean?"
+         },
+         "answer": {
+          "en": "No good"
+         },
+         "wrong": [
+          {
+           "en": "Thanks"
+          },
+          {
+           "en": "Really"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where do people traditionally stand on the right of the escalator?"
+         },
+         "answer": {
+          "en": "Osaka"
+         },
+         "wrong": [
+          {
+           "en": "Tokyo"
+          },
+          {
+           "en": "Everywhere"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "言葉は",
+        "地方に",
+        "よって",
+        "ちがいます。"
+       ],
+       "reading": "kotoba wa chihō ni yotte chigaimasu.",
+       "translation": {
+        "en": "Language differs from region to region."
+       }
+      },
+      {
+       "tiles": [
+        "大阪では",
+        "エスカレーターの",
+        "右側に",
+        "立ちます。"
+       ],
+       "reading": "ōsaka de wa esukarētā no migigawa ni tachimasu.",
+       "translation": {
+        "en": "In Osaka people stand on the right of the escalator."
+       }
+      },
+      {
+       "tiles": [
+        "若い",
+        "人は",
+        "都会に",
+        "引っ越す",
+        "ことが",
+        "多いです。"
+       ],
+       "reading": "wakai hito wa tokai ni hikkosu koto ga ōi desu.",
+       "translation": {
+        "en": "Young people often move to the cities."
+       }
+      },
+      {
+       "tiles": [
+        "北海道は",
+        "雪と",
+        "海の幸で",
+        "有名です。"
+       ],
+       "reading": "hokkaidō wa yuki to umi no sachi de yūmei desu.",
+       "translation": {
+        "en": "Hokkaido is famous for snow and seafood."
+       }
+      },
+      {
+       "tiles": [
+        "田舎では",
+        "車が",
+        "ないと",
+        "不便です。"
+       ],
+       "reading": "inaka de wa kuruma ga nai to fuben desu.",
+       "translation": {
+        "en": "In the countryside life is hard without a car."
+       }
+      }
+     ],
+     "words": [
+      "都道府県",
+      "地方",
+      "首都",
+      "名物",
+      "海の幸",
+      "文化",
+      "方言",
+      "標準語",
+      "関西弁",
+      "訛り",
+      "田舎",
+      "都会",
+      "人口",
+      "島",
+      "独自"
+     ]
+    },
+    {
+     "id": "cu-icons",
+     "title": {
+      "en": "Things everyone knows"
+     },
+     "grammar": [
+      "ja-grammar:n3-toshite"
+     ],
+     "text": {
+      "title": "ラジオ番組「日本のこれ、知っていますか」",
+      "body": "司会：こんばんは。今夜も、だれでも知っている日本の「これ」を紹介します。最初は富士山です。高さは三千七百七十六メートル。昔から、絵や歌の題材として愛されてきました。二〇一三年には、世界文化遺産に登録されました。\n次は、リスナーの方からの質問です。「インスタントラーメンを発明したのはだれですか。」答えは、安藤百福さん。一九五八年のことです。今では世界中で食べられていますね。\n続いて、ことわざのコーナー。今日のことわざは「七転び八起き」です。七回転んでも、八回起きる。失敗してもあきらめないという意味です。受験生のみなさん、頑張ってください。\n最後に、外国の方にも人気の言葉、「もったいない」。物を大切にする気持ちを表す言葉として、海外でも知られるようになりました。\nそれでは、また来週お会いしましょう。",
+      "translation": {
+       "en": "Host: Good evening. Tonight again we introduce \"things\" from Japan that everyone knows. First, Mount Fuji. It is 3,776 metres high. For a long time it has been loved as a subject for paintings and poems. In 2013 it was listed as a World Cultural Heritage site.\nNext, a question from a listener: \"Who invented instant noodles?\" The answer is Ando Momofuku, in 1958. Today they are eaten all over the world.\nNow our proverb corner. Today's proverb is \"fall seven times, get up eight\". Even if you fall seven times, you get up eight times. It means not giving up even when you fail. To everyone preparing for entrance exams: good luck.\nFinally, a word that is popular with people from abroad too: mottainai. As a word that expresses care for things, it has become known overseas as well.\nUntil next week, then."
+      }
+     },
+     "notes": [
+      {
+       "id": "places",
+       "title": {
+        "en": "Places and famous works"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "富士山 (Fujisan), Mount Fuji, at 3,776 metres, is the highest mountain and a symbol of the country; it became a World Heritage site (世界遺産, sekai isan) as a place of culture in 2013. In the climbing season, July to early September, many people climb it, stay in a mountain hut and set out before dawn to see the sunrise from the top (ご来光, goraikō). At the time of writing climbers pay a fee, and the trails close from the afternoon to the early morning to anyone without a hut booking. Other places everyone knows: the temples and shrines of Kyoto, the great Buddha (大仏, daibutsu) of Nara, the white castle (城, shiro) of Himeji, the red gate standing in the sea at Itsukushima, and Tokyo Skytree, 634 metres tall."
+         },
+         "examples": [
+          {
+           "text": "富士山は日本の象徴として知られています。",
+           "reading": "fujisan wa nihon no shōchō to shite shirarete imasu.",
+           "translation": {
+            "en": "Mount Fuji is known as a symbol of Japan."
+           }
+          },
+          {
+           "text": "姫路城は世界遺産です。",
+           "reading": "himejijō wa sekai isan desu.",
+           "translation": {
+            "en": "Himeji Castle is a World Heritage site."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Some works every schoolchild meets: 源氏物語 (The Tale of Genji), written by Murasaki Shikibu about a thousand years ago; the 俳句 (haiku) of Matsuo Bashō, such as 古池や蛙飛びこむ水の音 (an old pond, a frog jumps in, the sound of water); Hokusai's woodblock print (浮世絵, ukiyoe) of the great wave, now on the 1,000-yen note; and the novels (小説, shōsetsu) of Natsume Sōseki.\n\nNewer classics are known to all ages: Doraemon, Studio Ghibli films such as My Neighbour Totoro, Pokémon and Super Mario."
+         },
+         "examples": [
+          {
+           "text": "古池や蛙飛びこむ水の音",
+           "reading": "furuike ya kawazu tobikomu mizu no oto",
+           "translation": {
+            "en": "An old pond, a frog jumps in, the sound of water. (Bashō)"
+           }
+          },
+          {
+           "text": "北斎は浮世絵の画家として有名です。",
+           "reading": "hokusai wa ukiyoe no gaka to shite yūmei desu.",
+           "translation": {
+            "en": "Hokusai is famous as an ukiyoe artist."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How tall is Mount Fuji?"
+         },
+         "answer": {
+          "en": "3,776 metres"
+         },
+         "wrong": [
+          {
+           "en": "634 metres"
+          },
+          {
+           "en": "1,000 metres"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "富士山は日本の象徴として知られています。 として means:"
+         },
+         "answer": {
+          "en": "as"
+         },
+         "wrong": [
+          {
+           "en": "because"
+          },
+          {
+           "en": "until"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who wrote The Tale of Genji?"
+         },
+         "answer": {
+          "en": "Murasaki Shikibu"
+         },
+         "wrong": [
+          {
+           "en": "Matsuo Bashō"
+          },
+          {
+           "en": "Natsume Sōseki"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "sayings",
+       "title": {
+        "en": "Inventions and sayings"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Some everyday things were first made in Japan: instant noodles (1958) and cup noodles (1971), the karaoke machine, and emoji (絵文字), first used on mobile phones in the late 1990s. The shinkansen began running in 1964, the year Tokyo first hosted the Olympics."
+         },
+         "examples": [
+          {
+           "text": "インスタントラーメンは日本で発明されました。",
+           "reading": "insutanto rāmen wa nihon de hatsumei saremashita.",
+           "translation": {
+            "en": "Instant noodles were invented in Japan."
+           }
+          },
+          {
+           "text": "新幹線は一九六四年に開業しました。",
+           "reading": "shinkansen wa sen kyūhyaku rokujūyonen ni kaigyō shimashita.",
+           "translation": {
+            "en": "The shinkansen opened in 1964."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A few sayings (ことわざ, kotowaza) and phrases come up all the time:\n\n猿も木から落ちる: even monkeys fall from trees (anyone can make mistakes). 石の上にも三年: three years on a stone (patience pays). 七転び八起き: fall seven times, get up eight. 花より団子: dumplings over flowers (the practical over the pretty), said with a smile at hanami. 十人十色: ten people, ten colours (everyone is different). 一期一会: one time, one meeting (treasure each meeting)."
+         },
+         "examples": [
+          {
+           "text": "猿も木から落ちるって言うでしょう。",
+           "reading": "saru mo ki kara ochiru tte iu deshō.",
+           "translation": {
+            "en": "As they say, even monkeys fall from trees."
+           }
+          },
+          {
+           "text": "好みは十人十色です。",
+           "reading": "konomi wa jūnin toiro desu.",
+           "translation": {
+            "en": "Tastes differ from person to person."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Some words carry a whole attitude. もったいない (what a waste) is said when food or things are thrown away. 仕方がない (it can't be helped) accepts what you can't change. 頑張って (do your best, good luck) is said before an exam, a match or a new job. お互い様 (otagaisama, \"it's mutual: we all help each other\") answers thanks between neighbours or colleagues."
+         },
+         "examples": [
+          {
+           "text": "まだ使えるのに、捨てるのはもったいない。",
+           "reading": "mada tsukaeru noni, suteru no wa mottainai.",
+           "translation": {
+            "en": "It's a waste to throw it away when you can still use it."
+           }
+          },
+          {
+           "text": "雨だから、仕方がないね。",
+           "reading": "ame da kara, shikata ga nai ne.",
+           "translation": {
+            "en": "It's raining, so it can't be helped."
+           }
+          },
+          {
+           "text": "試験、頑張ってね！",
+           "reading": "shiken, ganbatte ne!",
+           "translation": {
+            "en": "Good luck in the exam!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "When do people say もったいない?"
+         },
+         "answer": {
+          "en": "When something useful is thrown away"
+         },
+         "wrong": [
+          {
+           "en": "Before an exam"
+          },
+          {
+           "en": "When they meet for the first time"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 十人十色 mean?"
+         },
+         "answer": {
+          "en": "Everyone is different"
+         },
+         "wrong": [
+          {
+           "en": "Ten people came"
+          },
+          {
+           "en": "Ten colours are lucky"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which saying means anyone can make mistakes?"
+         },
+         "answer": {
+          "en": "猿も木から落ちる"
+         },
+         "wrong": [
+          {
+           "en": "花より団子"
+          },
+          {
+           "en": "石の上にも三年"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "富士山は",
+        "日本の",
+        "象徴として",
+        "知られています。"
+       ],
+       "reading": "fujisan wa nihon no shōchō to shite shirarete imasu.",
+       "translation": {
+        "en": "Mount Fuji is known as a symbol of Japan."
+       }
+      },
+      {
+       "tiles": [
+        "北斎は",
+        "浮世絵の",
+        "画家として",
+        "有名です。"
+       ],
+       "reading": "hokusai wa ukiyoe no gaka to shite yūmei desu.",
+       "translation": {
+        "en": "Hokusai is famous as an ukiyoe artist."
+       }
+      },
+      {
+       "tiles": [
+        "インスタントラーメンは",
+        "日本で",
+        "発明されました。"
+       ],
+       "reading": "insutanto rāmen wa nihon de hatsumei saremashita.",
+       "translation": {
+        "en": "Instant noodles were invented in Japan."
+       }
+      },
+      {
+       "tiles": [
+        "まだ",
+        "使えるのに、",
+        "捨てるのは",
+        "もったいない。"
+       ],
+       "reading": "mada tsukaeru noni, suteru no wa mottainai.",
+       "translation": {
+        "en": "It's a waste to throw it away when you can still use it."
+       }
+      },
+      {
+       "tiles": [
+        "好みは",
+        "十人十色です。"
+       ],
+       "reading": "konomi wa jūnin toiro desu.",
+       "translation": {
+        "en": "Tastes differ from person to person."
+       }
+      }
+     ],
+     "words": [
+      "富士山",
+      "世界遺産",
+      "城|しろ",
+      "大仏",
+      "象徴",
+      "俳句",
+      "浮世絵",
+      "小説",
+      "発明",
+      "絵文字",
+      "ことわざ",
+      "猿も木から落ちる",
+      "七転び八起き",
+      "花より団子",
+      "十人十色",
+      "一期一会",
+      "勿体ない",
+      "仕方がない"
+     ]
+    },
+    {
+     "id": "cu-today",
+     "title": {
+      "en": "Life today"
+     },
+     "grammar": [
+      "ja-grammar:n4-you-ni-naru"
+     ],
+     "text": {
+      "title": "東京から山の町へ（ブログ）",
+      "body": "東京から長野県の小さな町に移住して、もうすぐ二年になります。きっかけは在宅勤務でした。会社に行かなくても仕事ができるようになったので、「家賃の高い東京にいる必要はない」と思ったんです。\n町の役場で空き家を紹介してもらって、今は古い一軒家を借りています。家賃は東京のワンルームの半分なのに、部屋は四つもあります。\n困ったのはゴミの分別です。東京より細かくて、最初はカレンダーを見ながら毎朝悩みました。今は町のアプリが前の日に教えてくれるので、だいぶ慣れました。\n買い物は車で十五分のスーパーまで行きます。コンビニは一軒だけ。でも、近所の人が野菜をくれたり、お祭りに誘ってくれたりして、東京にいたころよりずっと人と話すようになりました。\nこの町も少子化で、小学校の子どもは三十人ほどです。若い家族がもっと増えるといいなと思っています。",
+      "translation": {
+       "en": "It will soon be two years since I moved from Tokyo to a small town in Nagano Prefecture. It started with working from home. Once I could work without going to the office, I thought, \"I don't need to stay in expensive Tokyo.\"\nThe town office introduced me to an empty house, and now I rent an old detached house. The rent is half that of a one-room flat in Tokyo, yet it has four rooms.\nWhat gave me trouble was sorting the rubbish. It's more detailed than in Tokyo, and at first I puzzled over the calendar every morning. Now the town's app tells me the day before, so I've got quite used to it.\nFor shopping I drive fifteen minutes to the supermarket. There's only one convenience store. But the neighbours give me vegetables and invite me to festivals, and I talk with people far more than I did in Tokyo.\nThis town has fewer and fewer children too: there are only about thirty at the primary school. I hope more young families come."
+      }
+     },
+     "notes": [
+      {
+       "id": "money",
+       "title": {
+        "en": "Homes, money and apps"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "In the cities many people rent (賃貸, chintai) a flat. A マンション is a solid block of flats, an アパート a smaller, often wooden building. Flats are small by European standards, and rent (家賃, yachin) in central Tokyo is high. Moving in can cost several months' rent at once: a deposit (敷金, shikikin), an agent's fee, and in many places key money (礼金, reikin), a gift to the landlord that you don't get back, though more flats now ask for none.\n\nAcross the country, and above all in the countryside, many homes stand empty (空き家, akiya): about nine million in 2023, 13.8 percent of all homes."
+         },
+         "examples": [
+          {
+           "text": "東京は家賃が高いです。",
+           "reading": "tōkyō wa yachin ga takai desu.",
+           "translation": {
+            "en": "Rent is high in Tokyo."
+           }
+          },
+          {
+           "text": "田舎には空き家が多いです。",
+           "reading": "inaka ni wa akiya ga ōi desu.",
+           "translation": {
+            "en": "There are many empty houses in the countryside."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Japan was long known as a country of cash (現金, genkin), and some small shops and restaurants still take only cash. But cashless payment (キャッシュレス) by card and phone has grown fast: at the time of writing, government figures put cashless payment at over half of all spending (58 percent in 2025), most of it by credit card, then QR-code apps and IC cards. New banknotes came out in 2024.\n\nLINE is the messaging app nearly everyone uses, for friends, family, shops and even town offices."
+         },
+         "examples": [
+          {
+           "text": "最近はスマホで払う人が増えました。",
+           "reading": "saikin wa sumaho de harau hito ga fuemashita.",
+           "translation": {
+            "en": "Recently more people pay with their phones."
+           }
+          },
+          {
+           "text": "祖母もカードで払うようになりました。",
+           "reading": "sobo mo kādo de harau yō ni narimashita.",
+           "translation": {
+            "en": "Even my grandmother has started paying by card."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 礼金 (reikin)?"
+         },
+         "answer": {
+          "en": "Key money: a gift to the landlord you don't get back"
+         },
+         "wrong": [
+          {
+           "en": "The monthly rent"
+          },
+          {
+           "en": "A deposit you always get back"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which way of paying without cash is used most?"
+         },
+         "answer": {
+          "en": "Credit cards"
+         },
+         "wrong": [
+          {
+           "en": "Cheques"
+          },
+          {
+           "en": "Bank transfers by post"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "カードで払うようになりました means:"
+         },
+         "answer": {
+          "en": "I have started paying by card"
+         },
+         "wrong": [
+          {
+           "en": "I want to pay by card"
+          },
+          {
+           "en": "I must pay by card"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "change",
+       "title": {
+        "en": "Rubbish, moving and twenty years of change"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Rubbish (ゴミ, gomi) is sorted (分別, bunbetsu) at home: burnable rubbish, non-burnable rubbish, plastic, bottles and cans, paper. Each kind goes out on its own day of the week, in the morning, at a fixed collection point. The rules depend on the town, and new residents get a guide or use the town's app. Large items such as furniture need a booking and a fee. There are few public bins, so many people carry their rubbish home."
+         },
+         "examples": [
+          {
+           "text": "ゴミは分別して出します。",
+           "reading": "gomi wa bunbetsu shite dashimasu.",
+           "translation": {
+            "en": "You sort your rubbish before you put it out."
+           }
+          },
+          {
+           "text": "燃えるゴミは火曜日と金曜日です。",
+           "reading": "moeru gomi wa kayōbi to kin'yōbi desu.",
+           "translation": {
+            "en": "Burnable rubbish goes out on Tuesdays and Fridays."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Many young people move to Tokyo and other big cities, while the population of the country as a whole is getting smaller and older (高齢化, kōreika), with fewer children each year (少子化, shōshika). Since about 2020, working from home (在宅勤務, zaitaku kinmu) has let some people move (移住, ijū) to the countryside and work for a city company from there.\n\nOther changes of the last twenty years: smartphones everywhere, far more visitors and residents from abroad, self-checkouts in shops, fewer New Year cards, later marriage and more people living alone, and more women working after having children."
+         },
+         "examples": [
+          {
+           "text": "在宅勤務ができるようになって、田舎に引っ越しました。",
+           "reading": "zaitaku kinmu ga dekiru yō ni natte, inaka ni hikkoshimashita.",
+           "translation": {
+            "en": "Once I could work from home, I moved to the countryside."
+           }
+          },
+          {
+           "text": "最近は外国から来た人をよく見るようになりました。",
+           "reading": "saikin wa gaikoku kara kita hito o yoku miru yō ni narimashita.",
+           "translation": {
+            "en": "These days you see many more people from abroad."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Who decides the rubbish rules?"
+         },
+         "answer": {
+          "en": "Each town"
+         },
+         "wrong": [
+          {
+           "en": "The whole country, the same everywhere"
+          },
+          {
+           "en": "Each shop"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does 少子化 mean?"
+         },
+         "answer": {
+          "en": "Fewer and fewer children being born"
+         },
+         "wrong": [
+          {
+           "en": "Moving to the countryside"
+          },
+          {
+           "en": "Working from home"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Why do many people carry rubbish home?"
+         },
+         "answer": {
+          "en": "There are few public bins"
+         },
+         "wrong": [
+          {
+           "en": "Rubbish is collected only at home on Sundays"
+          },
+          {
+           "en": "It is against the law to throw it away"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "祖母も",
+        "カードで",
+        "払う",
+        "ように",
+        "なりました。"
+       ],
+       "reading": "sobo mo kādo de harau yō ni narimashita.",
+       "translation": {
+        "en": "Even my grandmother has started paying by card."
+       }
+      },
+      {
+       "tiles": [
+        "ゴミは",
+        "分別して",
+        "出します。"
+       ],
+       "reading": "gomi wa bunbetsu shite dashimasu.",
+       "translation": {
+        "en": "You sort your rubbish before you put it out."
+       }
+      },
+      {
+       "tiles": [
+        "東京は",
+        "家賃が",
+        "高いです。"
+       ],
+       "reading": "tōkyō wa yachin ga takai desu.",
+       "translation": {
+        "en": "Rent is high in Tokyo."
+       }
+      },
+      {
+       "tiles": [
+        "在宅勤務が",
+        "できる",
+        "ように",
+        "なりました。"
+       ],
+       "reading": "zaitaku kinmu ga dekiru yō ni narimashita.",
+       "translation": {
+        "en": "It has become possible to work from home."
+       }
+      },
+      {
+       "tiles": [
+        "田舎には",
+        "空き家が",
+        "多いです。"
+       ],
+       "reading": "inaka ni wa akiya ga ōi desu.",
+       "translation": {
+        "en": "There are many empty houses in the countryside."
+       }
+      }
+     ],
+     "words": [
+      "賃貸",
+      "家賃",
+      "敷金",
+      "空き家",
+      "現金",
+      "キャッシュレス",
+      "スマホ",
+      "ゴミ",
+      "分別|ぶんべつ",
+      "燃える",
+      "移住",
+      "在宅勤務",
+      "少子化",
+      "高齢化",
+      "引っ越し",
+      "コンビニ"
+     ]
+    }
+   ]
+  }
+ ]
+}
