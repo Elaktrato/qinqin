@@ -27,7 +27,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 2,
@@ -51,7 +55,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 3,
@@ -75,7 +83,12 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "gem stone",
+    "by": "both"
+   }
   },
   {
    "i": 4,
@@ -102,7 +115,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 5,
@@ -129,7 +146,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 6,
@@ -153,7 +174,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 7,
@@ -180,7 +205,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 8,
@@ -204,7 +233,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 9,
@@ -228,7 +261,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 10,
@@ -254,7 +291,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 11,
@@ -282,7 +323,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 12,
@@ -310,7 +355,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 13,
@@ -338,7 +387,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 14,
@@ -362,7 +415,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 15,
@@ -387,7 +444,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 16,
@@ -413,7 +474,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 17,
@@ -440,7 +505,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 18,
@@ -467,7 +536,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 19,
@@ -494,7 +567,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 20,
@@ -520,7 +597,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 21,
@@ -544,7 +625,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 22,
@@ -570,7 +655,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 23,
@@ -598,7 +687,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 24,
@@ -623,7 +716,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 25,
@@ -648,7 +745,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 26,
@@ -676,7 +777,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 27,
@@ -704,7 +809,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 28,
@@ -732,7 +841,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 29,
@@ -758,7 +871,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 30,
@@ -787,7 +904,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 31,
@@ -815,7 +936,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 32,
@@ -843,7 +968,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 33,
@@ -867,7 +996,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 34,
@@ -896,7 +1029,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 35,
@@ -925,7 +1062,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 36,
@@ -955,7 +1096,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 37,
@@ -986,7 +1131,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 38,
@@ -1017,7 +1166,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 39,
@@ -1047,7 +1200,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 40,
@@ -1074,7 +1231,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 41,
@@ -1101,7 +1262,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 42,
@@ -1132,7 +1297,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 43,
@@ -1163,7 +1332,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 44,
@@ -1192,7 +1365,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 45,
@@ -1219,7 +1396,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 46,
@@ -1247,7 +1428,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 47,
@@ -1274,7 +1459,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 48,
@@ -1299,7 +1488,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 49,
@@ -1324,7 +1517,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 50,
@@ -1351,7 +1548,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 51,
@@ -1382,7 +1583,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 52,
@@ -1409,7 +1614,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 53,
@@ -1434,7 +1643,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 54,
@@ -1458,7 +1671,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 55,
@@ -1483,7 +1700,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 56,
@@ -1513,7 +1734,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 57,
@@ -1543,7 +1768,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 58,
@@ -1572,7 +1801,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 59,
@@ -1601,7 +1834,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 60,
@@ -1629,7 +1866,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 61,
@@ -1658,7 +1899,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 62,
@@ -1682,7 +1927,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 63,
@@ -1709,7 +1958,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 64,
@@ -1736,7 +1989,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 65,
@@ -1765,7 +2022,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 66,
@@ -1794,7 +2055,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 67,
@@ -1822,7 +2087,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 68,
@@ -1846,7 +2115,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 69,
@@ -1875,7 +2148,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 70,
@@ -1902,7 +2179,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 71,
@@ -1932,7 +2213,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 72,
@@ -1959,7 +2244,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 73,
@@ -1986,7 +2275,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 74,
@@ -2012,7 +2305,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 75,
@@ -2036,7 +2333,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 76,
@@ -2060,7 +2361,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 77,
@@ -2084,7 +2389,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 78,
@@ -2109,7 +2418,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 79,
@@ -2134,7 +2447,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 80,
@@ -2159,7 +2476,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 81,
@@ -2184,7 +2505,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 82,
@@ -2215,7 +2540,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 83,
@@ -2243,7 +2572,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 84,
@@ -2271,7 +2604,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 85,
@@ -2301,7 +2638,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 86,
@@ -2328,7 +2669,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 87,
@@ -2355,7 +2700,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 88,
@@ -2382,7 +2731,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 89,
@@ -2407,7 +2760,12 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "fountain",
+    "by": "both"
+   }
   },
   {
    "i": 90,
@@ -2432,7 +2790,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 91,
@@ -2460,7 +2822,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 92,
@@ -2487,7 +2853,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 93,
@@ -2515,7 +2885,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 94,
@@ -2545,7 +2919,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 95,
@@ -2570,7 +2948,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 96,
@@ -2595,7 +2977,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 97,
@@ -2622,7 +3008,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 98,
@@ -2647,7 +3037,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 99,
@@ -2672,7 +3066,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 100,
@@ -2701,7 +3099,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 101,
@@ -2730,7 +3132,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 102,
@@ -2760,7 +3166,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 103,
@@ -2790,7 +3200,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 104,
@@ -2815,7 +3229,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 105,
@@ -2843,7 +3261,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 106,
@@ -2874,7 +3296,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 107,
@@ -2900,7 +3326,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 108,
@@ -2925,7 +3355,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 109,
@@ -2950,7 +3384,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 110,
@@ -2975,7 +3413,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 111,
@@ -3005,7 +3447,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 112,
@@ -3035,7 +3481,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 113,
@@ -3065,7 +3515,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 114,
@@ -3095,7 +3549,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 115,
@@ -3125,7 +3583,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 116,
@@ -3156,7 +3618,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 117,
@@ -3187,7 +3653,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 118,
@@ -3213,7 +3683,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 119,
@@ -3242,7 +3716,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 120,
@@ -3271,7 +3749,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 121,
@@ -3299,7 +3781,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 122,
@@ -3327,7 +3813,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 123,
@@ -3357,7 +3847,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 124,
@@ -3387,7 +3881,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 125,
@@ -3416,7 +3914,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 126,
@@ -3445,7 +3947,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 127,
@@ -3476,7 +3982,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 128,
@@ -3502,7 +4012,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 129,
@@ -3532,7 +4046,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 130,
@@ -3558,7 +4076,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 131,
@@ -3586,7 +4108,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 132,
@@ -3613,7 +4139,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 133,
@@ -3640,7 +4170,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 134,
@@ -3668,7 +4202,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 135,
@@ -3698,7 +4236,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 136,
@@ -3727,7 +4269,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 137,
@@ -3752,7 +4298,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 138,
@@ -3778,7 +4328,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 139,
@@ -3806,7 +4360,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 140,
@@ -3834,7 +4392,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 141,
@@ -3860,7 +4422,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 142,
@@ -3890,7 +4456,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 143,
@@ -3919,7 +4489,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 144,
@@ -3950,7 +4524,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 145,
@@ -3981,7 +4559,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 146,
@@ -4009,7 +4591,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 147,
@@ -4037,7 +4623,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 148,
@@ -4061,7 +4651,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 149,
@@ -4088,7 +4682,12 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "direct hit",
+    "by": "both"
+   }
   },
   {
    "i": 150,
@@ -4115,7 +4714,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 151,
@@ -4143,7 +4746,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 152,
@@ -4172,7 +4779,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 153,
@@ -4197,7 +4808,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 154,
@@ -4222,7 +4837,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 155,
@@ -4248,7 +4867,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 156,
@@ -4279,7 +4902,12 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "person bowing",
+    "by": "both"
+   }
   },
   {
    "i": 157,
@@ -4304,7 +4932,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 158,
@@ -4329,7 +4961,12 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "light bulb",
+    "by": "both"
+   }
   },
   {
    "i": 159,
@@ -4353,7 +4990,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 160,
@@ -4382,7 +5023,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 161,
@@ -4410,7 +5055,12 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "light bulb",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 162,
@@ -4438,7 +5088,12 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "light bulb",
+    "by": "both"
+   }
   },
   {
    "i": 163,
@@ -4465,7 +5120,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 164,
@@ -4492,7 +5151,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 165,
@@ -4523,7 +5186,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 166,
@@ -4554,7 +5221,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 167,
@@ -4583,7 +5254,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 168,
@@ -4612,7 +5287,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 169,
@@ -4640,7 +5319,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 170,
@@ -4669,7 +5352,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 171,
@@ -4694,7 +5381,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 172,
@@ -4722,7 +5413,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 173,
@@ -4749,7 +5444,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 174,
@@ -4779,7 +5478,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 175,
@@ -4807,7 +5510,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 176,
@@ -4829,7 +5536,11 @@
    "shows": "activities: event",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 177,
@@ -4859,7 +5570,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 178,
@@ -4881,7 +5596,11 @@
    "shows": "travel-places: place-geographic",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 179,
@@ -4907,7 +5626,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 180,
@@ -4934,7 +5657,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 181,
@@ -4960,7 +5687,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 182,
@@ -4986,7 +5717,11 @@
    "why": [
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 183,
@@ -5014,7 +5749,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 184,
@@ -5042,7 +5781,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 185,
@@ -5070,7 +5813,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 186,
@@ -5095,7 +5842,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 187,
@@ -5120,7 +5871,11 @@
    "basis": "name+gloss",
    "why": [
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 188,
@@ -5147,7 +5902,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 189,
@@ -5174,7 +5933,11 @@
    "why": [
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 190,
@@ -5201,7 +5964,11 @@
    "why": [
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 191,
@@ -5231,7 +5998,12 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "fuel pump",
+    "by": "both"
+   }
   },
   {
    "i": 192,
@@ -5253,7 +6025,11 @@
    "shows": "travel-places: place-other",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 193,
@@ -5275,7 +6051,11 @@
    "shows": "travel-places: transport-ground",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 194,
@@ -5300,7 +6080,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 195,
@@ -5328,7 +6112,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 196,
@@ -5350,7 +6138,11 @@
    "shows": "objects: musical-instrument",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 197,
@@ -5372,7 +6164,11 @@
    "shows": "people-body: person-role",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 198,
@@ -5401,7 +6197,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 199,
@@ -5430,7 +6230,11 @@
    "basis": "name+gloss",
    "why": [
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 200,
@@ -5457,7 +6261,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 201,
@@ -5479,7 +6287,11 @@
    "shows": "objects: music",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 202,
@@ -5501,7 +6313,11 @@
    "shows": "travel-places: transport-water",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 203,
@@ -5525,7 +6341,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 204,
@@ -5547,7 +6367,11 @@
    "shows": "travel-places: transport-air",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 205,
@@ -5572,7 +6396,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 206,
@@ -5598,7 +6426,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 207,
@@ -5620,7 +6452,11 @@
    "shows": "animals-nature: plant-other",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 208,
@@ -5649,7 +6485,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 209,
@@ -5676,7 +6516,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 210,
@@ -5703,7 +6547,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 211,
@@ -5728,7 +6576,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 212,
@@ -5750,7 +6602,11 @@
    "shows": "people-body: person-role",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 213,
@@ -5772,7 +6628,11 @@
    "shows": "people-body: person-role",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 214,
@@ -5794,7 +6654,11 @@
    "shows": "activities: arts-crafts",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 215,
@@ -5819,7 +6683,11 @@
    "basis": "name+gloss",
    "why": [
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 216,
@@ -5846,7 +6714,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 217,
@@ -5870,7 +6742,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 218,
@@ -5895,7 +6771,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 219,
@@ -5921,7 +6801,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 220,
@@ -5950,7 +6834,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 221,
@@ -5975,7 +6863,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 222,
@@ -5997,7 +6889,11 @@
    "shows": "smileys-emotion: face-concerned",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 223,
@@ -6021,7 +6917,11 @@
    "basis": "name+gloss",
    "why": [
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 224,
@@ -6046,7 +6946,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 225,
@@ -6076,7 +6980,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 226,
@@ -6106,7 +7014,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 227,
@@ -6137,7 +7049,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 228,
@@ -6168,7 +7084,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 229,
@@ -6198,7 +7118,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 230,
@@ -6229,7 +7153,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 231,
@@ -6255,7 +7183,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 232,
@@ -6281,7 +7213,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 233,
@@ -6311,7 +7247,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 234,
@@ -6341,7 +7281,11 @@
    "why": [
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 235,
@@ -6371,7 +7315,11 @@
    "why": [
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 236,
@@ -6401,7 +7349,11 @@
    "why": [
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 237,
@@ -6431,7 +7383,11 @@
    "why": [
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 238,
@@ -6455,7 +7411,11 @@
    "basis": "name+gloss",
    "why": [
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 239,
@@ -6480,7 +7440,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 240,
@@ -6505,7 +7469,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 241,
@@ -6530,7 +7498,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 242,
@@ -6555,7 +7527,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 243,
@@ -6577,7 +7553,11 @@
    "shows": "travel-places: transport-ground",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 244,
@@ -6605,7 +7585,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 245,
@@ -6627,7 +7611,11 @@
    "shows": "smileys-emotion: face-concerned",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 246,
@@ -6649,7 +7637,11 @@
    "shows": "objects: tool",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 247,
@@ -6673,7 +7665,11 @@
    "basis": "name+gloss",
    "why": [
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 248,
@@ -6704,7 +7700,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 249,
@@ -6735,7 +7735,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 250,
@@ -6765,7 +7769,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 251,
@@ -6793,7 +7801,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 252,
@@ -6823,7 +7835,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 253,
@@ -6849,7 +7865,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 254,
@@ -6874,7 +7894,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 255,
@@ -6896,7 +7920,12 @@
    "shows": "travel-places: place-building",
    "score": 90,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "change",
+    "to": "japanese castle",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 256,
@@ -6923,7 +7952,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 257,
@@ -6950,7 +7983,11 @@
    "why": [
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 258,
@@ -6981,7 +8018,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 259,
@@ -7005,7 +8046,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 260,
@@ -7031,7 +8076,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 261,
@@ -7059,7 +8108,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 262,
@@ -7087,7 +8140,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 263,
@@ -7112,7 +8169,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 264,
@@ -7136,7 +8197,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 265,
@@ -7160,7 +8225,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 266,
@@ -7185,7 +8254,11 @@
    "basis": "name+gloss",
    "why": [
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 267,
@@ -7207,7 +8280,11 @@
    "shows": "food-drink: drink",
    "score": 90,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 268,
@@ -7234,7 +8311,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 269,
@@ -7259,7 +8340,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 270,
@@ -7284,7 +8369,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 271,
@@ -7306,7 +8395,11 @@
    "shows": "smileys-emotion: face-smiling",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 272,
@@ -7328,7 +8421,11 @@
    "shows": "travel-places: place-building",
    "score": 90,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 273,
@@ -7355,7 +8452,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 274,
@@ -7381,7 +8482,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 275,
@@ -7403,7 +8508,11 @@
    "shows": "food-drink: dishware",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 276,
@@ -7428,7 +8537,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 277,
@@ -7456,7 +8569,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 278,
@@ -7478,7 +8595,11 @@
    "shows": "objects: clothing",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 279,
@@ -7503,7 +8624,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 280,
@@ -7530,7 +8655,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 281,
@@ -7560,7 +8689,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 282,
@@ -7590,7 +8723,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 283,
@@ -7614,7 +8751,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 284,
@@ -7639,7 +8780,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 285,
@@ -7667,7 +8812,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 286,
@@ -7689,7 +8838,11 @@
    "shows": "objects: household",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 287,
@@ -7717,7 +8870,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 288,
@@ -7739,7 +8896,11 @@
    "shows": "travel-places: place-geographic",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 289,
@@ -7770,7 +8931,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 290,
@@ -7792,7 +8957,11 @@
    "shows": "smileys-emotion: face-neutral-skeptical",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 291,
@@ -7817,7 +8986,12 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "person bowing",
+    "by": "both"
+   }
   },
   {
    "i": 292,
@@ -7844,7 +9018,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 293,
@@ -7871,7 +9049,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 294,
@@ -7897,7 +9079,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 295,
@@ -7921,7 +9107,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 296,
@@ -7949,7 +9139,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 297,
@@ -7977,7 +9171,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 298,
@@ -8005,7 +9203,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 299,
@@ -8031,7 +9233,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 300,
@@ -8057,7 +9263,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 301,
@@ -8082,7 +9292,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 302,
@@ -8109,7 +9323,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 303,
@@ -8136,7 +9354,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 304,
@@ -8161,7 +9383,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 305,
@@ -8192,7 +9418,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 306,
@@ -8223,7 +9453,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 307,
@@ -8254,7 +9488,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 308,
@@ -8285,7 +9523,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 309,
@@ -8316,7 +9558,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 310,
@@ -8347,7 +9593,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 311,
@@ -8377,7 +9627,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 312,
@@ -8407,7 +9661,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 313,
@@ -8434,7 +9692,12 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "gem stone",
+    "by": "both"
+   }
   },
   {
    "i": 314,
@@ -8461,7 +9724,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 315,
@@ -8491,7 +9758,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 316,
@@ -8515,7 +9786,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 317,
@@ -8539,7 +9814,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 318,
@@ -8563,7 +9842,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 319,
@@ -8590,7 +9873,12 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "red heart",
+    "by": "both"
+   }
   },
   {
    "i": 320,
@@ -8617,7 +9905,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 321,
@@ -8644,7 +9936,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 322,
@@ -8675,7 +9971,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 323,
@@ -8706,7 +10006,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 324,
@@ -8734,7 +10038,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 325,
@@ -8762,7 +10070,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 326,
@@ -8791,7 +10103,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 327,
@@ -8819,7 +10135,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 328,
@@ -8847,7 +10167,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 329,
@@ -8875,7 +10199,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 330,
@@ -8901,7 +10229,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 331,
@@ -8927,7 +10259,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 332,
@@ -8955,7 +10291,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 333,
@@ -8979,7 +10319,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 334,
@@ -9003,7 +10347,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 335,
@@ -9027,7 +10375,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 336,
@@ -9054,7 +10406,12 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "light bulb",
+    "by": "both"
+   }
   },
   {
    "i": 337,
@@ -9081,7 +10438,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 338,
@@ -9108,7 +10469,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 339,
@@ -9135,7 +10500,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 340,
@@ -9159,7 +10528,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 341,
@@ -9183,7 +10556,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 342,
@@ -9207,7 +10584,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 343,
@@ -9237,7 +10618,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 344,
@@ -9265,7 +10650,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 345,
@@ -9290,7 +10679,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 346,
@@ -9316,7 +10709,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 347,
@@ -9343,7 +10740,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 348,
@@ -9371,7 +10772,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 349,
@@ -9399,7 +10804,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 350,
@@ -9427,7 +10836,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 351,
@@ -9454,7 +10867,3239 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
+  }
+ ],
+ "a": [
+  {
+   "i": 1,
+   "v": "accept"
+  },
+  {
+   "i": 2,
+   "v": "accept"
+  },
+  {
+   "i": 3,
+   "v": "change",
+   "to": "gem stone",
+   "r": "shape, not the gem"
+  },
+  {
+   "i": 4,
+   "v": "accept"
+  },
+  {
+   "i": 5,
+   "v": "remove",
+   "r": "food picture, not the photo phrase"
+  },
+  {
+   "i": 6,
+   "v": "accept"
+  },
+  {
+   "i": 7,
+   "v": "remove",
+   "r": "theatre subject, not dramatic incident"
+  },
+  {
+   "i": 8,
+   "v": "accept"
+  },
+  {
+   "i": 9,
+   "v": "accept"
+  },
+  {
+   "i": 10,
+   "v": "accept"
+  },
+  {
+   "i": 11,
+   "v": "accept"
+  },
+  {
+   "i": 12,
+   "v": "remove",
+   "r": "waist belt, not machine belt"
+  },
+  {
+   "i": 13,
+   "v": "remove",
+   "r": "waist belt, not zone"
+  },
+  {
+   "i": 14,
+   "v": "accept"
+  },
+  {
+   "i": 15,
+   "v": "accept"
+  },
+  {
+   "i": 16,
+   "v": "accept"
+  },
+  {
+   "i": 17,
+   "v": "accept"
+  },
+  {
+   "i": 18,
+   "v": "remove",
+   "r": "toy ball, not baseball pitch"
+  },
+  {
+   "i": 19,
+   "v": "accept"
+  },
+  {
+   "i": 20,
+   "v": "accept"
+  },
+  {
+   "i": 21,
+   "v": "accept"
+  },
+  {
+   "i": 22,
+   "v": "remove",
+   "r": "horse stable, wrong word"
+  },
+  {
+   "i": 23,
+   "v": "remove",
+   "r": "archaic sense; beginners learn plan"
+  },
+  {
+   "i": 24,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 25,
+   "v": "accept"
+  },
+  {
+   "i": 26,
+   "v": "remove",
+   "r": "abstract; rare sense"
+  },
+  {
+   "i": 27,
+   "v": "accept"
+  },
+  {
+   "i": 28,
+   "v": "remove",
+   "r": "shape, not pain"
+  },
+  {
+   "i": 29,
+   "v": "accept"
+  },
+  {
+   "i": 30,
+   "v": "remove",
+   "r": "archaic sense; generic wife misleads"
+  },
+  {
+   "i": 31,
+   "v": "remove",
+   "r": "question symbol too vague"
+  },
+  {
+   "i": 32,
+   "v": "accept"
+  },
+  {
+   "i": 33,
+   "v": "accept"
+  },
+  {
+   "i": 34,
+   "v": "accept"
+  },
+  {
+   "i": 35,
+   "v": "accept"
+  },
+  {
+   "i": 36,
+   "v": "accept"
+  },
+  {
+   "i": 37,
+   "v": "accept"
+  },
+  {
+   "i": 38,
+   "v": "remove",
+   "r": "soup stock, not shares"
+  },
+  {
+   "i": 39,
+   "v": "accept"
+  },
+  {
+   "i": 40,
+   "v": "accept"
+  },
+  {
+   "i": 41,
+   "v": "remove",
+   "r": "spatial, not time"
+  },
+  {
+   "i": 42,
+   "v": "accept"
+  },
+  {
+   "i": 43,
+   "v": "remove",
+   "r": "slang sense"
+  },
+  {
+   "i": 44,
+   "v": "accept"
+  },
+  {
+   "i": 45,
+   "v": "accept"
+  },
+  {
+   "i": 46,
+   "v": "accept"
+  },
+  {
+   "i": 47,
+   "v": "accept"
+  },
+  {
+   "i": 48,
+   "v": "accept"
+  },
+  {
+   "i": 49,
+   "v": "accept"
+  },
+  {
+   "i": 50,
+   "v": "accept"
+  },
+  {
+   "i": 51,
+   "v": "accept"
+  },
+  {
+   "i": 52,
+   "v": "accept"
+  },
+  {
+   "i": 53,
+   "v": "remove",
+   "r": "direction right, not a right"
+  },
+  {
+   "i": 54,
+   "v": "accept"
+  },
+  {
+   "i": 55,
+   "v": "accept"
+  },
+  {
+   "i": 56,
+   "v": "remove",
+   "r": "gift, wrong sense of present"
+  },
+  {
+   "i": 57,
+   "v": "remove",
+   "r": "letter I, not pronoun"
+  },
+  {
+   "i": 58,
+   "v": "accept"
+  },
+  {
+   "i": 59,
+   "v": "accept"
+  },
+  {
+   "i": 60,
+   "v": "accept"
+  },
+  {
+   "i": 61,
+   "v": "accept"
+  },
+  {
+   "i": 62,
+   "v": "accept"
+  },
+  {
+   "i": 63,
+   "v": "accept"
+  },
+  {
+   "i": 64,
+   "v": "accept"
+  },
+  {
+   "i": 65,
+   "v": "accept"
+  },
+  {
+   "i": 66,
+   "v": "accept"
+  },
+  {
+   "i": 67,
+   "v": "accept"
+  },
+  {
+   "i": 68,
+   "v": "accept"
+  },
+  {
+   "i": 69,
+   "v": "remove",
+   "r": "serving food, wrong sense"
+  },
+  {
+   "i": 70,
+   "v": "accept"
+  },
+  {
+   "i": 71,
+   "v": "remove",
+   "r": "obscure archery sense"
+  },
+  {
+   "i": 72,
+   "v": "accept"
+  },
+  {
+   "i": 73,
+   "v": "remove",
+   "r": "ranking sense too abstract"
+  },
+  {
+   "i": 74,
+   "v": "accept"
+  },
+  {
+   "i": 75,
+   "v": "accept"
+  },
+  {
+   "i": 76,
+   "v": "accept"
+  },
+  {
+   "i": 77,
+   "v": "accept"
+  },
+  {
+   "i": 78,
+   "v": "accept"
+  },
+  {
+   "i": 79,
+   "v": "accept"
+  },
+  {
+   "i": 80,
+   "v": "accept"
+  },
+  {
+   "i": 81,
+   "v": "accept"
+  },
+  {
+   "i": 82,
+   "v": "accept"
+  },
+  {
+   "i": 83,
+   "v": "accept"
+  },
+  {
+   "i": 84,
+   "v": "remove",
+   "r": "organ, not figurative center"
+  },
+  {
+   "i": 85,
+   "v": "accept"
+  },
+  {
+   "i": 86,
+   "v": "remove",
+   "r": "compass direction, not the Occident"
+  },
+  {
+   "i": 87,
+   "v": "remove",
+   "r": "compass direction, not US West"
+  },
+  {
+   "i": 88,
+   "v": "accept"
+  },
+  {
+   "i": 89,
+   "v": "change",
+   "to": "fountain",
+   "r": "season spring, not water spring"
+  },
+  {
+   "i": 90,
+   "v": "remove",
+   "r": "too abstract for virtue"
+  },
+  {
+   "i": 91,
+   "v": "accept"
+  },
+  {
+   "i": 92,
+   "v": "remove",
+   "r": "surgery, wrong sense"
+  },
+  {
+   "i": 93,
+   "v": "accept"
+  },
+  {
+   "i": 94,
+   "v": "accept"
+  },
+  {
+   "i": 95,
+   "v": "accept"
+  },
+  {
+   "i": 96,
+   "v": "remove",
+   "r": "time second, not ordinal"
+  },
+  {
+   "i": 97,
+   "v": "accept"
+  },
+  {
+   "i": 98,
+   "v": "accept"
+  },
+  {
+   "i": 99,
+   "v": "accept"
+  },
+  {
+   "i": 100,
+   "v": "accept"
+  },
+  {
+   "i": 101,
+   "v": "remove",
+   "r": "position, not price"
+  },
+  {
+   "i": 102,
+   "v": "remove",
+   "r": "clothes iron, not metal"
+  },
+  {
+   "i": 103,
+   "v": "remove",
+   "r": "clothes iron, not metal"
+  },
+  {
+   "i": 104,
+   "v": "accept"
+  },
+  {
+   "i": 105,
+   "v": "remove",
+   "r": "obscure sense"
+  },
+  {
+   "i": 106,
+   "v": "remove",
+   "r": "shaving, unrelated"
+  },
+  {
+   "i": 107,
+   "v": "accept"
+  },
+  {
+   "i": 108,
+   "v": "accept"
+  },
+  {
+   "i": 109,
+   "v": "accept"
+  },
+  {
+   "i": 110,
+   "v": "accept"
+  },
+  {
+   "i": 111,
+   "v": "remove",
+   "r": "depth, not colour"
+  },
+  {
+   "i": 112,
+   "v": "remove",
+   "r": "strong person, not flavour"
+  },
+  {
+   "i": 113,
+   "v": "remove",
+   "r": "object thickness, not consistency"
+  },
+  {
+   "i": 114,
+   "v": "remove",
+   "r": "strong person, not possibility"
+  },
+  {
+   "i": 115,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 116,
+   "v": "remove",
+   "r": "broken object, not breaking silence"
+  },
+  {
+   "i": 117,
+   "v": "remove",
+   "r": "broken object, not record"
+  },
+  {
+   "i": 118,
+   "v": "remove",
+   "r": "position, not ranking"
+  },
+  {
+   "i": 119,
+   "v": "remove",
+   "r": "physician, not PhD"
+  },
+  {
+   "i": 120,
+   "v": "accept"
+  },
+  {
+   "i": 121,
+   "v": "accept"
+  },
+  {
+   "i": 122,
+   "v": "remove",
+   "r": "farm field, not specialisation"
+  },
+  {
+   "i": 123,
+   "v": "remove",
+   "r": "scooping, unrelated"
+  },
+  {
+   "i": 124,
+   "v": "remove",
+   "r": "exit sign, unclear sense"
+  },
+  {
+   "i": 125,
+   "v": "accept"
+  },
+  {
+   "i": 126,
+   "v": "accept"
+  },
+  {
+   "i": 127,
+   "v": "remove",
+   "r": "spreading butter, not rumour"
+  },
+  {
+   "i": 128,
+   "v": "accept"
+  },
+  {
+   "i": 129,
+   "v": "accept"
+  },
+  {
+   "i": 130,
+   "v": "remove",
+   "r": "furniture table, not chart"
+  },
+  {
+   "i": 131,
+   "v": "accept"
+  },
+  {
+   "i": 132,
+   "v": "accept"
+  },
+  {
+   "i": 133,
+   "v": "accept"
+  },
+  {
+   "i": 134,
+   "v": "accept"
+  },
+  {
+   "i": 135,
+   "v": "accept"
+  },
+  {
+   "i": 136,
+   "v": "remove",
+   "r": "culturally misleading"
+  },
+  {
+   "i": 137,
+   "v": "remove",
+   "r": "farm field, not domain"
+  },
+  {
+   "i": 138,
+   "v": "accept"
+  },
+  {
+   "i": 139,
+   "v": "accept"
+  },
+  {
+   "i": 140,
+   "v": "remove",
+   "r": "circular motion, not approximation"
+  },
+  {
+   "i": 141,
+   "v": "accept"
+  },
+  {
+   "i": 142,
+   "v": "remove",
+   "r": "open state, not open mind"
+  },
+  {
+   "i": 143,
+   "v": "remove",
+   "r": "position over, not in excess"
+  },
+  {
+   "i": 144,
+   "v": "accept"
+  },
+  {
+   "i": 145,
+   "v": "accept"
+  },
+  {
+   "i": 146,
+   "v": "accept"
+  },
+  {
+   "i": 147,
+   "v": "accept"
+  },
+  {
+   "i": 148,
+   "v": "accept"
+  },
+  {
+   "i": 149,
+   "v": "change",
+   "to": "direct hit",
+   "r": "sports goal, not aim"
+  },
+  {
+   "i": 150,
+   "v": "accept"
+  },
+  {
+   "i": 151,
+   "v": "accept"
+  },
+  {
+   "i": 152,
+   "v": "remove",
+   "r": "quantity part, not role"
+  },
+  {
+   "i": 153,
+   "v": "remove",
+   "r": "quantity part, not role"
+  },
+  {
+   "i": 154,
+   "v": "accept"
+  },
+  {
+   "i": 155,
+   "v": "remove",
+   "r": "obscure sense"
+  },
+  {
+   "i": 156,
+   "v": "change",
+   "to": "person bowing",
+   "r": "ribbon bow, not bowing"
+  },
+  {
+   "i": 157,
+   "v": "accept"
+  },
+  {
+   "i": 158,
+   "v": "change",
+   "to": "light bulb",
+   "r": "light weight, not lamp"
+  },
+  {
+   "i": 159,
+   "v": "accept"
+  },
+  {
+   "i": 160,
+   "v": "accept"
+  },
+  {
+   "i": 161,
+   "v": "change",
+   "to": "light bulb",
+   "r": "light weight, not glow"
+  },
+  {
+   "i": 162,
+   "v": "change",
+   "to": "light bulb",
+   "r": "light weight, not lamp"
+  },
+  {
+   "i": 163,
+   "v": "remove",
+   "r": "electric charge, wrong sense"
+  },
+  {
+   "i": 164,
+   "v": "remove",
+   "r": "computer connection, wrong sense"
+  },
+  {
+   "i": 165,
+   "v": "remove",
+   "r": "light weight, wrong sense"
+  },
+  {
+   "i": 166,
+   "v": "remove",
+   "r": "obscure sense"
+  },
+  {
+   "i": 167,
+   "v": "accept"
+  },
+  {
+   "i": 168,
+   "v": "remove",
+   "r": "tool work, wrong sense"
+  },
+  {
+   "i": 169,
+   "v": "remove",
+   "r": "obscure sense"
+  },
+  {
+   "i": 170,
+   "v": "accept"
+  },
+  {
+   "i": 171,
+   "v": "accept"
+  },
+  {
+   "i": 172,
+   "v": "remove",
+   "r": "open object, wrong sense"
+  },
+  {
+   "i": 173,
+   "v": "accept"
+  },
+  {
+   "i": 174,
+   "v": "accept"
+  },
+  {
+   "i": 175,
+   "v": "accept"
+  },
+  {
+   "i": 176,
+   "v": "accept"
+  },
+  {
+   "i": 177,
+   "v": "accept"
+  },
+  {
+   "i": 178,
+   "v": "accept"
+  },
+  {
+   "i": 179,
+   "v": "accept"
+  },
+  {
+   "i": 180,
+   "v": "accept"
+  },
+  {
+   "i": 181,
+   "v": "accept"
+  },
+  {
+   "i": 182,
+   "v": "accept"
+  },
+  {
+   "i": 183,
+   "v": "accept"
+  },
+  {
+   "i": 184,
+   "v": "remove",
+   "r": "light switch, not railway points"
+  },
+  {
+   "i": 185,
+   "v": "remove",
+   "r": "light switch, not change"
+  },
+  {
+   "i": 186,
+   "v": "accept"
+  },
+  {
+   "i": 187,
+   "v": "accept"
+  },
+  {
+   "i": 188,
+   "v": "remove",
+   "r": "sky star, not celebrity"
+  },
+  {
+   "i": 189,
+   "v": "accept"
+  },
+  {
+   "i": 190,
+   "v": "accept"
+  },
+  {
+   "i": 191,
+   "v": "change",
+   "to": "fuel pump",
+   "r": "train station, not gas station"
+  },
+  {
+   "i": 192,
+   "v": "accept"
+  },
+  {
+   "i": 193,
+   "v": "accept"
+  },
+  {
+   "i": 194,
+   "v": "accept"
+  },
+  {
+   "i": 195,
+   "v": "remove",
+   "r": "touch gesture, not pen click"
+  },
+  {
+   "i": 196,
+   "v": "accept"
+  },
+  {
+   "i": 197,
+   "v": "accept"
+  },
+  {
+   "i": 198,
+   "v": "accept"
+  },
+  {
+   "i": 199,
+   "v": "remove",
+   "r": "math plus, not advantage"
+  },
+  {
+   "i": 200,
+   "v": "accept"
+  },
+  {
+   "i": 201,
+   "v": "accept"
+  },
+  {
+   "i": 202,
+   "v": "accept"
+  },
+  {
+   "i": 203,
+   "v": "accept"
+  },
+  {
+   "i": 204,
+   "v": "accept"
+  },
+  {
+   "i": 205,
+   "v": "accept"
+  },
+  {
+   "i": 206,
+   "v": "accept"
+  },
+  {
+   "i": 207,
+   "v": "accept"
+  },
+  {
+   "i": 208,
+   "v": "accept"
+  },
+  {
+   "i": 209,
+   "v": "remove",
+   "r": "artificial satellite, not moon"
+  },
+  {
+   "i": 210,
+   "v": "accept"
+  },
+  {
+   "i": 211,
+   "v": "accept"
+  },
+  {
+   "i": 212,
+   "v": "accept"
+  },
+  {
+   "i": 213,
+   "v": "accept"
+  },
+  {
+   "i": 214,
+   "v": "accept"
+  },
+  {
+   "i": 215,
+   "v": "accept"
+  },
+  {
+   "i": 216,
+   "v": "accept"
+  },
+  {
+   "i": 217,
+   "v": "accept"
+  },
+  {
+   "i": 218,
+   "v": "remove",
+   "r": "bank building, not shore"
+  },
+  {
+   "i": 219,
+   "v": "accept"
+  },
+  {
+   "i": 220,
+   "v": "accept"
+  },
+  {
+   "i": 221,
+   "v": "remove",
+   "r": "furniture chair, not chairperson"
+  },
+  {
+   "i": 222,
+   "v": "accept"
+  },
+  {
+   "i": 223,
+   "v": "accept"
+  },
+  {
+   "i": 224,
+   "v": "accept"
+  },
+  {
+   "i": 225,
+   "v": "accept"
+  },
+  {
+   "i": 226,
+   "v": "remove",
+   "r": "obscure sense"
+  },
+  {
+   "i": 227,
+   "v": "remove",
+   "r": "generic person, obscure sense"
+  },
+  {
+   "i": 228,
+   "v": "accept"
+  },
+  {
+   "i": 229,
+   "v": "accept"
+  },
+  {
+   "i": 230,
+   "v": "remove",
+   "r": "school, unrelated"
+  },
+  {
+   "i": 231,
+   "v": "accept"
+  },
+  {
+   "i": 232,
+   "v": "accept"
+  },
+  {
+   "i": 233,
+   "v": "accept"
+  },
+  {
+   "i": 234,
+   "v": "accept"
+  },
+  {
+   "i": 235,
+   "v": "accept"
+  },
+  {
+   "i": 236,
+   "v": "remove",
+   "r": "financial sense not shown"
+  },
+  {
+   "i": 237,
+   "v": "remove",
+   "r": "abstract flaw not shown"
+  },
+  {
+   "i": 238,
+   "v": "accept"
+  },
+  {
+   "i": 239,
+   "v": "accept"
+  },
+  {
+   "i": 240,
+   "v": "accept"
+  },
+  {
+   "i": 241,
+   "v": "accept"
+  },
+  {
+   "i": 242,
+   "v": "accept"
+  },
+  {
+   "i": 243,
+   "v": "accept"
+  },
+  {
+   "i": 244,
+   "v": "accept"
+  },
+  {
+   "i": 245,
+   "v": "accept"
+  },
+  {
+   "i": 246,
+   "v": "accept"
+  },
+  {
+   "i": 247,
+   "v": "accept"
+  },
+  {
+   "i": 248,
+   "v": "accept"
+  },
+  {
+   "i": 249,
+   "v": "accept"
+  },
+  {
+   "i": 250,
+   "v": "accept"
+  },
+  {
+   "i": 251,
+   "v": "accept"
+  },
+  {
+   "i": 252,
+   "v": "remove",
+   "r": "obscure imperial title"
+  },
+  {
+   "i": 253,
+   "v": "accept"
+  },
+  {
+   "i": 254,
+   "v": "accept"
+  },
+  {
+   "i": 255,
+   "v": "change",
+   "to": "Japanese castle",
+   "r": "Western castle misleading"
+  },
+  {
+   "i": 256,
+   "v": "accept"
+  },
+  {
+   "i": 257,
+   "v": "accept"
+  },
+  {
+   "i": 258,
+   "v": "accept"
+  },
+  {
+   "i": 259,
+   "v": "accept"
+  },
+  {
+   "i": 260,
+   "v": "accept"
+  },
+  {
+   "i": 261,
+   "v": "remove",
+   "r": "bird wing, not stage wing"
+  },
+  {
+   "i": 262,
+   "v": "accept"
+  },
+  {
+   "i": 263,
+   "v": "accept"
+  },
+  {
+   "i": 264,
+   "v": "accept"
+  },
+  {
+   "i": 265,
+   "v": "accept"
+  },
+  {
+   "i": 266,
+   "v": "accept"
+  },
+  {
+   "i": 267,
+   "v": "accept"
+  },
+  {
+   "i": 268,
+   "v": "accept"
+  },
+  {
+   "i": 269,
+   "v": "accept"
+  },
+  {
+   "i": 270,
+   "v": "accept"
+  },
+  {
+   "i": 271,
+   "v": "accept"
+  },
+  {
+   "i": 272,
+   "v": "accept"
+  },
+  {
+   "i": 273,
+   "v": "accept"
+  },
+  {
+   "i": 274,
+   "v": "accept"
+  },
+  {
+   "i": 275,
+   "v": "accept"
+  },
+  {
+   "i": 276,
+   "v": "accept"
+  },
+  {
+   "i": 277,
+   "v": "accept"
+  },
+  {
+   "i": 278,
+   "v": "accept"
+  },
+  {
+   "i": 279,
+   "v": "accept"
+  },
+  {
+   "i": 280,
+   "v": "accept"
+  },
+  {
+   "i": 281,
+   "v": "remove",
+   "r": "jewel ring, not circle"
+  },
+  {
+   "i": 282,
+   "v": "accept"
+  },
+  {
+   "i": 283,
+   "v": "accept"
+  },
+  {
+   "i": 284,
+   "v": "accept"
+  },
+  {
+   "i": 285,
+   "v": "accept"
+  },
+  {
+   "i": 286,
+   "v": "accept"
+  },
+  {
+   "i": 287,
+   "v": "accept"
+  },
+  {
+   "i": 288,
+   "v": "accept"
+  },
+  {
+   "i": 289,
+   "v": "remove",
+   "r": "bank abbreviation obscure"
+  },
+  {
+   "i": 290,
+   "v": "accept"
+  },
+  {
+   "i": 291,
+   "v": "change",
+   "to": "person bowing",
+   "r": "ribbon bow, not bowing"
+  },
+  {
+   "i": 292,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 293,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 294,
+   "v": "accept"
+  },
+  {
+   "i": 295,
+   "v": "accept"
+  },
+  {
+   "i": 296,
+   "v": "accept"
+  },
+  {
+   "i": 297,
+   "v": "remove",
+   "r": "cooking apron, not airport"
+  },
+  {
+   "i": 298,
+   "v": "remove",
+   "r": "cooking apron, not stage"
+  },
+  {
+   "i": 299,
+   "v": "accept"
+  },
+  {
+   "i": 300,
+   "v": "remove",
+   "r": "gums body part, not rubber"
+  },
+  {
+   "i": 301,
+   "v": "accept"
+  },
+  {
+   "i": 302,
+   "v": "remove",
+   "r": "gums body part, not rubber"
+  },
+  {
+   "i": 303,
+   "v": "accept"
+  },
+  {
+   "i": 304,
+   "v": "accept"
+  },
+  {
+   "i": 305,
+   "v": "accept"
+  },
+  {
+   "i": 306,
+   "v": "remove",
+   "r": "shape, not straight wins"
+  },
+  {
+   "i": 307,
+   "v": "remove",
+   "r": "shape, not neat liquor"
+  },
+  {
+   "i": 308,
+   "v": "remove",
+   "r": "shape, unrelated sense"
+  },
+  {
+   "i": 309,
+   "v": "remove",
+   "r": "shape, unrelated sense"
+  },
+  {
+   "i": 310,
+   "v": "remove",
+   "r": "shape, unrelated sense"
+  },
+  {
+   "i": 311,
+   "v": "remove",
+   "r": "playground slide, not projection"
+  },
+  {
+   "i": 312,
+   "v": "remove",
+   "r": "playground slide, not microscope"
+  },
+  {
+   "i": 313,
+   "v": "change",
+   "to": "gem stone",
+   "r": "shape, not the gem"
+  },
+  {
+   "i": 314,
+   "v": "remove",
+   "r": "shape, not infield"
+  },
+  {
+   "i": 315,
+   "v": "accept"
+  },
+  {
+   "i": 316,
+   "v": "accept"
+  },
+  {
+   "i": 317,
+   "v": "accept"
+  },
+  {
+   "i": 318,
+   "v": "accept"
+  },
+  {
+   "i": 319,
+   "v": "change",
+   "to": "red heart",
+   "r": "organ, not heart shape"
+  },
+  {
+   "i": 320,
+   "v": "remove",
+   "r": "height, not euphoria"
+  },
+  {
+   "i": 321,
+   "v": "accept"
+  },
+  {
+   "i": 322,
+   "v": "remove",
+   "r": "body back, not rear"
+  },
+  {
+   "i": 323,
+   "v": "remove",
+   "r": "body back, unrelated sense"
+  },
+  {
+   "i": 324,
+   "v": "remove",
+   "r": "season spring, not coil"
+  },
+  {
+   "i": 325,
+   "v": "remove",
+   "r": "season spring, not bounce"
+  },
+  {
+   "i": 326,
+   "v": "accept"
+  },
+  {
+   "i": 327,
+   "v": "accept"
+  },
+  {
+   "i": 328,
+   "v": "accept"
+  },
+  {
+   "i": 329,
+   "v": "accept"
+  },
+  {
+   "i": 330,
+   "v": "accept"
+  },
+  {
+   "i": 331,
+   "v": "accept"
+  },
+  {
+   "i": 332,
+   "v": "accept"
+  },
+  {
+   "i": 333,
+   "v": "accept"
+  },
+  {
+   "i": 334,
+   "v": "accept"
+  },
+  {
+   "i": 335,
+   "v": "accept"
+  },
+  {
+   "i": 336,
+   "v": "change",
+   "to": "light bulb",
+   "r": "light weight, not light"
+  },
+  {
+   "i": 337,
+   "v": "remove",
+   "r": "too vague"
+  },
+  {
+   "i": 338,
+   "v": "accept"
+  },
+  {
+   "i": 339,
+   "v": "accept"
+  },
+  {
+   "i": 340,
+   "v": "accept"
+  },
+  {
+   "i": 341,
+   "v": "accept"
+  },
+  {
+   "i": 342,
+   "v": "accept"
+  },
+  {
+   "i": 343,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 344,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 345,
+   "v": "accept"
+  },
+  {
+   "i": 346,
+   "v": "accept"
+  },
+  {
+   "i": 347,
+   "v": "accept"
+  },
+  {
+   "i": 348,
+   "v": "remove",
+   "r": "question symbol too vague"
+  },
+  {
+   "i": 349,
+   "v": "remove",
+   "r": "question symbol too vague"
+  },
+  {
+   "i": 350,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 351,
+   "v": "accept"
+  }
+ ],
+ "b": [
+  {
+   "i": 1,
+   "v": "accept"
+  },
+  {
+   "i": 2,
+   "v": "accept"
+  },
+  {
+   "i": 3,
+   "v": "change",
+   "to": "gem stone",
+   "r": "shape not gem"
+  },
+  {
+   "i": 4,
+   "v": "accept"
+  },
+  {
+   "i": 5,
+   "v": "remove",
+   "r": "photo phrase sense, cheese picture misleads"
+  },
+  {
+   "i": 6,
+   "v": "accept"
+  },
+  {
+   "i": 7,
+   "v": "remove",
+   "r": "shows theatre subject, not dramatic incident"
+  },
+  {
+   "i": 8,
+   "v": "accept"
+  },
+  {
+   "i": 9,
+   "v": "accept"
+  },
+  {
+   "i": 10,
+   "v": "accept"
+  },
+  {
+   "i": 11,
+   "v": "accept"
+  },
+  {
+   "i": 12,
+   "v": "remove",
+   "r": "clothing belt, not machine belt"
+  },
+  {
+   "i": 13,
+   "v": "remove",
+   "r": "clothing belt, not zone"
+  },
+  {
+   "i": 14,
+   "v": "accept"
+  },
+  {
+   "i": 15,
+   "v": "accept"
+  },
+  {
+   "i": 16,
+   "v": "accept"
+  },
+  {
+   "i": 17,
+   "v": "accept"
+  },
+  {
+   "i": 18,
+   "v": "remove",
+   "r": "toy ball, not baseball pitch call"
+  },
+  {
+   "i": 19,
+   "v": "accept"
+  },
+  {
+   "i": 20,
+   "v": "accept"
+  },
+  {
+   "i": 21,
+   "v": "accept"
+  },
+  {
+   "i": 22,
+   "v": "remove",
+   "r": "horse stable, wrong sense of 'stable'"
+  },
+  {
+   "i": 23,
+   "v": "remove",
+   "r": "archaic sense, learner would think 案 means desk"
+  },
+  {
+   "i": 24,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 25,
+   "v": "accept"
+  },
+  {
+   "i": 26,
+   "v": "remove",
+   "r": "rare sense, abstract"
+  },
+  {
+   "i": 27,
+   "v": "accept"
+  },
+  {
+   "i": 28,
+   "v": "remove",
+   "r": "pain sense not shown"
+  },
+  {
+   "i": 29,
+   "v": "accept"
+  },
+  {
+   "i": 30,
+   "v": "remove",
+   "r": "obsolete sense, misleading"
+  },
+  {
+   "i": 31,
+   "v": "remove",
+   "r": "abstract question symbol"
+  },
+  {
+   "i": 32,
+   "v": "accept"
+  },
+  {
+   "i": 33,
+   "v": "accept"
+  },
+  {
+   "i": 34,
+   "v": "accept"
+  },
+  {
+   "i": 35,
+   "v": "remove",
+   "r": "grammar sense, not picturable"
+  },
+  {
+   "i": 36,
+   "v": "accept"
+  },
+  {
+   "i": 37,
+   "v": "accept"
+  },
+  {
+   "i": 38,
+   "v": "remove",
+   "r": "soup stock, wrong word"
+  },
+  {
+   "i": 39,
+   "v": "accept"
+  },
+  {
+   "i": 40,
+   "v": "accept"
+  },
+  {
+   "i": 41,
+   "v": "remove",
+   "r": "temporal sense not shown"
+  },
+  {
+   "i": 42,
+   "v": "accept"
+  },
+  {
+   "i": 43,
+   "v": "remove",
+   "r": "slang sense, misleading"
+  },
+  {
+   "i": 44,
+   "v": "accept"
+  },
+  {
+   "i": 45,
+   "v": "accept"
+  },
+  {
+   "i": 46,
+   "v": "accept"
+  },
+  {
+   "i": 47,
+   "v": "accept"
+  },
+  {
+   "i": 48,
+   "v": "accept"
+  },
+  {
+   "i": 49,
+   "v": "accept"
+  },
+  {
+   "i": 50,
+   "v": "accept"
+  },
+  {
+   "i": 51,
+   "v": "accept"
+  },
+  {
+   "i": 52,
+   "v": "accept"
+  },
+  {
+   "i": 53,
+   "v": "remove",
+   "r": "direction right, wrong word"
+  },
+  {
+   "i": 54,
+   "v": "accept"
+  },
+  {
+   "i": 55,
+   "v": "accept"
+  },
+  {
+   "i": 56,
+   "v": "remove",
+   "r": "gift, wrong sense of present"
+  },
+  {
+   "i": 57,
+   "v": "remove",
+   "r": "letter I, wrong"
+  },
+  {
+   "i": 58,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 59,
+   "v": "remove",
+   "r": "pointing picture teaches 指す"
+  },
+  {
+   "i": 60,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 61,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 62,
+   "v": "accept"
+  },
+  {
+   "i": 63,
+   "v": "accept"
+  },
+  {
+   "i": 64,
+   "v": "accept"
+  },
+  {
+   "i": 65,
+   "v": "accept"
+  },
+  {
+   "i": 66,
+   "v": "accept"
+  },
+  {
+   "i": 67,
+   "v": "accept"
+  },
+  {
+   "i": 68,
+   "v": "accept"
+  },
+  {
+   "i": 69,
+   "v": "remove",
+   "r": "serving food, wrong sense"
+  },
+  {
+   "i": 70,
+   "v": "accept"
+  },
+  {
+   "i": 71,
+   "v": "remove",
+   "r": "obscure archery sense"
+  },
+  {
+   "i": 72,
+   "v": "accept"
+  },
+  {
+   "i": 73,
+   "v": "remove",
+   "r": "ranking sense not picturable"
+  },
+  {
+   "i": 74,
+   "v": "accept"
+  },
+  {
+   "i": 75,
+   "v": "accept"
+  },
+  {
+   "i": 76,
+   "v": "accept"
+  },
+  {
+   "i": 77,
+   "v": "accept"
+  },
+  {
+   "i": 78,
+   "v": "accept"
+  },
+  {
+   "i": 79,
+   "v": "accept"
+  },
+  {
+   "i": 80,
+   "v": "accept"
+  },
+  {
+   "i": 81,
+   "v": "accept"
+  },
+  {
+   "i": 82,
+   "v": "remove",
+   "r": "spreading butter teaches 塗る"
+  },
+  {
+   "i": 83,
+   "v": "accept"
+  },
+  {
+   "i": 84,
+   "v": "remove",
+   "r": "figurative sense"
+  },
+  {
+   "i": 85,
+   "v": "accept"
+  },
+  {
+   "i": 86,
+   "v": "remove",
+   "r": "compass west, not Western Europe"
+  },
+  {
+   "i": 87,
+   "v": "remove",
+   "r": "compass west, not American West"
+  },
+  {
+   "i": 88,
+   "v": "accept"
+  },
+  {
+   "i": 89,
+   "v": "change",
+   "to": "fountain",
+   "r": "season spring, wrong"
+  },
+  {
+   "i": 90,
+   "v": "remove",
+   "r": "too abstract for virtue"
+  },
+  {
+   "i": 91,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 92,
+   "v": "remove",
+   "r": "surgery, wrong sense"
+  },
+  {
+   "i": 93,
+   "v": "accept"
+  },
+  {
+   "i": 94,
+   "v": "remove",
+   "r": "abstract"
+  },
+  {
+   "i": 95,
+   "v": "accept"
+  },
+  {
+   "i": 96,
+   "v": "remove",
+   "r": "time unit, not ordinal"
+  },
+  {
+   "i": 97,
+   "v": "accept"
+  },
+  {
+   "i": 98,
+   "v": "accept"
+  },
+  {
+   "i": 99,
+   "v": "remove",
+   "r": "abstract position, not summit"
+  },
+  {
+   "i": 100,
+   "v": "accept"
+  },
+  {
+   "i": 101,
+   "v": "remove",
+   "r": "price sense not shown"
+  },
+  {
+   "i": 102,
+   "v": "remove",
+   "r": "clothes iron, wrong"
+  },
+  {
+   "i": 103,
+   "v": "remove",
+   "r": "clothes iron, wrong"
+  },
+  {
+   "i": 104,
+   "v": "accept"
+  },
+  {
+   "i": 105,
+   "v": "remove",
+   "r": "rare sense, beginner learns sword"
+  },
+  {
+   "i": 106,
+   "v": "remove",
+   "r": "shaving, wrong"
+  },
+  {
+   "i": 107,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 108,
+   "v": "accept"
+  },
+  {
+   "i": 109,
+   "v": "accept"
+  },
+  {
+   "i": 110,
+   "v": "accept"
+  },
+  {
+   "i": 111,
+   "v": "remove",
+   "r": "deep water, not deep colour"
+  },
+  {
+   "i": 112,
+   "v": "remove",
+   "r": "strong person, not flavour"
+  },
+  {
+   "i": 113,
+   "v": "remove",
+   "r": "not consistency"
+  },
+  {
+   "i": 114,
+   "v": "remove",
+   "r": "strong person, wrong"
+  },
+  {
+   "i": 115,
+   "v": "remove",
+   "r": "figurative sense"
+  },
+  {
+   "i": 116,
+   "v": "remove",
+   "r": "figurative sense"
+  },
+  {
+   "i": 117,
+   "v": "remove",
+   "r": "record sense not shown"
+  },
+  {
+   "i": 118,
+   "v": "remove",
+   "r": "ranking sense not picturable"
+  },
+  {
+   "i": 119,
+   "v": "remove",
+   "r": "medical doctor, not PhD"
+  },
+  {
+   "i": 120,
+   "v": "accept"
+  },
+  {
+   "i": 121,
+   "v": "accept"
+  },
+  {
+   "i": 122,
+   "v": "remove",
+   "r": "farm field, not specialization"
+  },
+  {
+   "i": 123,
+   "v": "remove",
+   "r": "scooping, wrong"
+  },
+  {
+   "i": 124,
+   "v": "remove",
+   "r": "exit sign, unclear sense"
+  },
+  {
+   "i": 125,
+   "v": "accept"
+  },
+  {
+   "i": 126,
+   "v": "accept"
+  },
+  {
+   "i": 127,
+   "v": "remove",
+   "r": "food spreading, wrong"
+  },
+  {
+   "i": 128,
+   "v": "accept"
+  },
+  {
+   "i": 129,
+   "v": "accept"
+  },
+  {
+   "i": 130,
+   "v": "remove",
+   "r": "furniture, not chart"
+  },
+  {
+   "i": 131,
+   "v": "remove",
+   "r": "abstract"
+  },
+  {
+   "i": 132,
+   "v": "accept"
+  },
+  {
+   "i": 133,
+   "v": "accept"
+  },
+  {
+   "i": 134,
+   "v": "accept"
+  },
+  {
+   "i": 135,
+   "v": "remove",
+   "r": "abstract"
+  },
+  {
+   "i": 136,
+   "v": "remove",
+   "r": "inappropriate and abstract"
+  },
+  {
+   "i": 137,
+   "v": "remove",
+   "r": "farm field, not domain"
+  },
+  {
+   "i": 138,
+   "v": "accept"
+  },
+  {
+   "i": 139,
+   "v": "accept"
+  },
+  {
+   "i": 140,
+   "v": "remove",
+   "r": "abstract"
+  },
+  {
+   "i": 141,
+   "v": "accept"
+  },
+  {
+   "i": 142,
+   "v": "remove",
+   "r": "wrong sense of open"
+  },
+  {
+   "i": 143,
+   "v": "remove",
+   "r": "wrong sense of over"
+  },
+  {
+   "i": 144,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 145,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 146,
+   "v": "accept"
+  },
+  {
+   "i": 147,
+   "v": "remove",
+   "r": "grammar sense"
+  },
+  {
+   "i": 148,
+   "v": "accept"
+  },
+  {
+   "i": 149,
+   "v": "change",
+   "to": "direct hit",
+   "r": "sports goal, not aim"
+  },
+  {
+   "i": 150,
+   "v": "accept"
+  },
+  {
+   "i": 151,
+   "v": "accept"
+  },
+  {
+   "i": 152,
+   "v": "remove",
+   "r": "quantity part, not role"
+  },
+  {
+   "i": 153,
+   "v": "remove",
+   "r": "quantity part, not role"
+  },
+  {
+   "i": 154,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 155,
+   "v": "remove",
+   "r": "number ten misleads"
+  },
+  {
+   "i": 156,
+   "v": "change",
+   "to": "person bowing",
+   "r": "ribbon bow, wrong"
+  },
+  {
+   "i": 157,
+   "v": "accept"
+  },
+  {
+   "i": 158,
+   "v": "change",
+   "to": "light bulb",
+   "r": "light weight, not lamp"
+  },
+  {
+   "i": 159,
+   "v": "accept"
+  },
+  {
+   "i": 160,
+   "v": "remove",
+   "r": "rare sense"
+  },
+  {
+   "i": 161,
+   "v": "remove",
+   "r": "light weight, not glow"
+  },
+  {
+   "i": 162,
+   "v": "change",
+   "to": "light bulb",
+   "r": "light weight, not lamp"
+  },
+  {
+   "i": 163,
+   "v": "remove",
+   "r": "electrical charge, wrong"
+  },
+  {
+   "i": 164,
+   "v": "remove",
+   "r": "computer connection, wrong"
+  },
+  {
+   "i": 165,
+   "v": "remove",
+   "r": "light weight, wrong"
+  },
+  {
+   "i": 166,
+   "v": "remove",
+   "r": "abstract, not shadow"
+  },
+  {
+   "i": 167,
+   "v": "accept"
+  },
+  {
+   "i": 168,
+   "v": "remove",
+   "r": "labor, wrong sense"
+  },
+  {
+   "i": 169,
+   "v": "remove",
+   "r": "taste picture misleads"
+  },
+  {
+   "i": 170,
+   "v": "accept"
+  },
+  {
+   "i": 171,
+   "v": "accept"
+  },
+  {
+   "i": 172,
+   "v": "remove",
+   "r": "wrong sense"
+  },
+  {
+   "i": 173,
+   "v": "accept"
+  },
+  {
+   "i": 174,
+   "v": "remove",
+   "r": "abstract"
+  },
+  {
+   "i": 175,
+   "v": "accept"
+  },
+  {
+   "i": 176,
+   "v": "accept"
+  },
+  {
+   "i": 177,
+   "v": "accept"
+  },
+  {
+   "i": 178,
+   "v": "accept"
+  },
+  {
+   "i": 179,
+   "v": "accept"
+  },
+  {
+   "i": 180,
+   "v": "accept"
+  },
+  {
+   "i": 181,
+   "v": "accept"
+  },
+  {
+   "i": 182,
+   "v": "accept"
+  },
+  {
+   "i": 183,
+   "v": "accept"
+  },
+  {
+   "i": 184,
+   "v": "remove",
+   "r": "device switch, not rail points"
+  },
+  {
+   "i": 185,
+   "v": "remove",
+   "r": "abstract change sense"
+  },
+  {
+   "i": 186,
+   "v": "accept"
+  },
+  {
+   "i": 187,
+   "v": "accept"
+  },
+  {
+   "i": 188,
+   "v": "remove",
+   "r": "sky star, not celebrity"
+  },
+  {
+   "i": 189,
+   "v": "accept"
+  },
+  {
+   "i": 190,
+   "v": "accept"
+  },
+  {
+   "i": 191,
+   "v": "change",
+   "to": "fuel pump",
+   "r": "train station, not gas station"
+  },
+  {
+   "i": 192,
+   "v": "accept"
+  },
+  {
+   "i": 193,
+   "v": "accept"
+  },
+  {
+   "i": 194,
+   "v": "accept"
+  },
+  {
+   "i": 195,
+   "v": "remove",
+   "r": "screen tap, not pen click"
+  },
+  {
+   "i": 196,
+   "v": "accept"
+  },
+  {
+   "i": 197,
+   "v": "accept"
+  },
+  {
+   "i": 198,
+   "v": "accept"
+  },
+  {
+   "i": 199,
+   "v": "remove",
+   "r": "math plus, not advantage"
+  },
+  {
+   "i": 200,
+   "v": "accept"
+  },
+  {
+   "i": 201,
+   "v": "accept"
+  },
+  {
+   "i": 202,
+   "v": "accept"
+  },
+  {
+   "i": 203,
+   "v": "accept"
+  },
+  {
+   "i": 204,
+   "v": "accept"
+  },
+  {
+   "i": 205,
+   "v": "accept"
+  },
+  {
+   "i": 206,
+   "v": "accept"
+  },
+  {
+   "i": 207,
+   "v": "accept"
+  },
+  {
+   "i": 208,
+   "v": "accept"
+  },
+  {
+   "i": 209,
+   "v": "remove",
+   "r": "artificial satellite, not moon"
+  },
+  {
+   "i": 210,
+   "v": "accept"
+  },
+  {
+   "i": 211,
+   "v": "accept"
+  },
+  {
+   "i": 212,
+   "v": "accept"
+  },
+  {
+   "i": 213,
+   "v": "accept"
+  },
+  {
+   "i": 214,
+   "v": "accept"
+  },
+  {
+   "i": 215,
+   "v": "accept"
+  },
+  {
+   "i": 216,
+   "v": "accept"
+  },
+  {
+   "i": 217,
+   "v": "accept"
+  },
+  {
+   "i": 218,
+   "v": "remove",
+   "r": "bank building, wrong word"
+  },
+  {
+   "i": 219,
+   "v": "accept"
+  },
+  {
+   "i": 220,
+   "v": "accept"
+  },
+  {
+   "i": 221,
+   "v": "remove",
+   "r": "furniture chair, wrong"
+  },
+  {
+   "i": 222,
+   "v": "accept"
+  },
+  {
+   "i": 223,
+   "v": "accept"
+  },
+  {
+   "i": 224,
+   "v": "accept"
+  },
+  {
+   "i": 225,
+   "v": "remove",
+   "r": "uncommon sense, misleads"
+  },
+  {
+   "i": 226,
+   "v": "remove",
+   "r": "uncommon sense, misleads"
+  },
+  {
+   "i": 227,
+   "v": "remove",
+   "r": "wrong"
+  },
+  {
+   "i": 228,
+   "v": "remove",
+   "r": "egg teaches 卵"
+  },
+  {
+   "i": 229,
+   "v": "accept"
+  },
+  {
+   "i": 230,
+   "v": "remove",
+   "r": "school, wrong"
+  },
+  {
+   "i": 231,
+   "v": "accept"
+  },
+  {
+   "i": 232,
+   "v": "accept"
+  },
+  {
+   "i": 233,
+   "v": "accept"
+  },
+  {
+   "i": 234,
+   "v": "accept"
+  },
+  {
+   "i": 235,
+   "v": "remove",
+   "r": "generic hole"
+  },
+  {
+   "i": 236,
+   "v": "remove",
+   "r": "financial sense"
+  },
+  {
+   "i": 237,
+   "v": "remove",
+   "r": "figurative sense"
+  },
+  {
+   "i": 238,
+   "v": "accept"
+  },
+  {
+   "i": 239,
+   "v": "accept"
+  },
+  {
+   "i": 240,
+   "v": "accept"
+  },
+  {
+   "i": 241,
+   "v": "accept"
+  },
+  {
+   "i": 242,
+   "v": "accept"
+  },
+  {
+   "i": 243,
+   "v": "accept"
+  },
+  {
+   "i": 244,
+   "v": "accept"
+  },
+  {
+   "i": 245,
+   "v": "accept"
+  },
+  {
+   "i": 246,
+   "v": "accept"
+  },
+  {
+   "i": 247,
+   "v": "accept"
+  },
+  {
+   "i": 248,
+   "v": "accept"
+  },
+  {
+   "i": 249,
+   "v": "accept"
+  },
+  {
+   "i": 250,
+   "v": "remove",
+   "r": "teaches 結婚式"
+  },
+  {
+   "i": 251,
+   "v": "remove",
+   "r": "house teaches 家"
+  },
+  {
+   "i": 252,
+   "v": "remove",
+   "r": "princess title, misleads"
+  },
+  {
+   "i": 253,
+   "v": "accept"
+  },
+  {
+   "i": 254,
+   "v": "accept"
+  },
+  {
+   "i": 255,
+   "v": "accept"
+  },
+  {
+   "i": 256,
+   "v": "accept"
+  },
+  {
+   "i": 257,
+   "v": "accept"
+  },
+  {
+   "i": 258,
+   "v": "accept"
+  },
+  {
+   "i": 259,
+   "v": "accept"
+  },
+  {
+   "i": 260,
+   "v": "accept"
+  },
+  {
+   "i": 261,
+   "v": "remove",
+   "r": "bird wing, wrong"
+  },
+  {
+   "i": 262,
+   "v": "accept"
+  },
+  {
+   "i": 263,
+   "v": "accept"
+  },
+  {
+   "i": 264,
+   "v": "accept"
+  },
+  {
+   "i": 265,
+   "v": "accept"
+  },
+  {
+   "i": 266,
+   "v": "accept"
+  },
+  {
+   "i": 267,
+   "v": "accept"
+  },
+  {
+   "i": 268,
+   "v": "accept"
+  },
+  {
+   "i": 269,
+   "v": "accept"
+  },
+  {
+   "i": 270,
+   "v": "accept"
+  },
+  {
+   "i": 271,
+   "v": "accept"
+  },
+  {
+   "i": 272,
+   "v": "accept"
+  },
+  {
+   "i": 273,
+   "v": "accept"
+  },
+  {
+   "i": 274,
+   "v": "accept"
+  },
+  {
+   "i": 275,
+   "v": "accept"
+  },
+  {
+   "i": 276,
+   "v": "accept"
+  },
+  {
+   "i": 277,
+   "v": "accept"
+  },
+  {
+   "i": 278,
+   "v": "accept"
+  },
+  {
+   "i": 279,
+   "v": "accept"
+  },
+  {
+   "i": 280,
+   "v": "accept"
+  },
+  {
+   "i": 281,
+   "v": "remove",
+   "r": "jewelry ring teaches 指輪"
+  },
+  {
+   "i": 282,
+   "v": "accept"
+  },
+  {
+   "i": 283,
+   "v": "accept"
+  },
+  {
+   "i": 284,
+   "v": "accept"
+  },
+  {
+   "i": 285,
+   "v": "accept"
+  },
+  {
+   "i": 286,
+   "v": "accept"
+  },
+  {
+   "i": 287,
+   "v": "accept"
+  },
+  {
+   "i": 288,
+   "v": "accept"
+  },
+  {
+   "i": 289,
+   "v": "remove",
+   "r": "slang sense"
+  },
+  {
+   "i": 290,
+   "v": "accept"
+  },
+  {
+   "i": 291,
+   "v": "change",
+   "to": "person bowing",
+   "r": "ribbon bow, wrong"
+  },
+  {
+   "i": 292,
+   "v": "remove",
+   "r": "abstract"
+  },
+  {
+   "i": 293,
+   "v": "remove",
+   "r": "abstract"
+  },
+  {
+   "i": 294,
+   "v": "remove",
+   "r": "literal position, not conjunction"
+  },
+  {
+   "i": 295,
+   "v": "accept"
+  },
+  {
+   "i": 296,
+   "v": "accept"
+  },
+  {
+   "i": 297,
+   "v": "remove",
+   "r": "garment apron, wrong"
+  },
+  {
+   "i": 298,
+   "v": "remove",
+   "r": "garment apron, wrong"
+  },
+  {
+   "i": 299,
+   "v": "accept"
+  },
+  {
+   "i": 300,
+   "v": "remove",
+   "r": "gums body part, wrong"
+  },
+  {
+   "i": 301,
+   "v": "accept"
+  },
+  {
+   "i": 302,
+   "v": "remove",
+   "r": "gums body part, wrong"
+  },
+  {
+   "i": 303,
+   "v": "accept"
+  },
+  {
+   "i": 304,
+   "v": "accept"
+  },
+  {
+   "i": 305,
+   "v": "accept"
+  },
+  {
+   "i": 306,
+   "v": "remove",
+   "r": "shape, not wins"
+  },
+  {
+   "i": 307,
+   "v": "remove",
+   "r": "shape, not liquor"
+  },
+  {
+   "i": 308,
+   "v": "remove",
+   "r": "shape, wrong"
+  },
+  {
+   "i": 309,
+   "v": "remove",
+   "r": "shape, wrong"
+  },
+  {
+   "i": 310,
+   "v": "remove",
+   "r": "shape, wrong"
+  },
+  {
+   "i": 311,
+   "v": "remove",
+   "r": "playground slide, wrong"
+  },
+  {
+   "i": 312,
+   "v": "remove",
+   "r": "playground slide, wrong"
+  },
+  {
+   "i": 313,
+   "v": "change",
+   "to": "gem stone",
+   "r": "shape not gem"
+  },
+  {
+   "i": 314,
+   "v": "remove",
+   "r": "shape, not infield"
+  },
+  {
+   "i": 315,
+   "v": "accept"
+  },
+  {
+   "i": 316,
+   "v": "accept"
+  },
+  {
+   "i": 317,
+   "v": "accept"
+  },
+  {
+   "i": 318,
+   "v": "accept"
+  },
+  {
+   "i": 319,
+   "v": "change",
+   "to": "red heart",
+   "r": "organ, not heart symbol"
+  },
+  {
+   "i": 320,
+   "v": "remove",
+   "r": "quantity high, not euphoric"
+  },
+  {
+   "i": 321,
+   "v": "accept"
+  },
+  {
+   "i": 322,
+   "v": "remove",
+   "r": "body part, not rear"
+  },
+  {
+   "i": 323,
+   "v": "remove",
+   "r": "body part, wrong"
+  },
+  {
+   "i": 324,
+   "v": "remove",
+   "r": "season spring, wrong"
+  },
+  {
+   "i": 325,
+   "v": "remove",
+   "r": "season spring, wrong"
+  },
+  {
+   "i": 326,
+   "v": "accept"
+  },
+  {
+   "i": 327,
+   "v": "remove",
+   "r": "couple, not dance partner"
+  },
+  {
+   "i": 328,
+   "v": "remove",
+   "r": "couple, not work partner"
+  },
+  {
+   "i": 329,
+   "v": "accept"
+  },
+  {
+   "i": 330,
+   "v": "accept"
+  },
+  {
+   "i": 331,
+   "v": "accept"
+  },
+  {
+   "i": 332,
+   "v": "accept"
+  },
+  {
+   "i": 333,
+   "v": "accept"
+  },
+  {
+   "i": 334,
+   "v": "accept"
+  },
+  {
+   "i": 335,
+   "v": "accept"
+  },
+  {
+   "i": 336,
+   "v": "change",
+   "to": "light bulb",
+   "r": "light weight, not lamp"
+  },
+  {
+   "i": 337,
+   "v": "remove",
+   "r": "light weight, unclear"
+  },
+  {
+   "i": 338,
+   "v": "accept"
+  },
+  {
+   "i": 339,
+   "v": "accept"
+  },
+  {
+   "i": 340,
+   "v": "accept"
+  },
+  {
+   "i": 341,
+   "v": "accept"
+  },
+  {
+   "i": 342,
+   "v": "accept"
+  },
+  {
+   "i": 343,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 344,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 345,
+   "v": "accept"
+  },
+  {
+   "i": 346,
+   "v": "accept"
+  },
+  {
+   "i": 347,
+   "v": "accept"
+  },
+  {
+   "i": 348,
+   "v": "remove",
+   "r": "abstract question"
+  },
+  {
+   "i": 349,
+   "v": "remove",
+   "r": "abstract question"
+  },
+  {
+   "i": 350,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 351,
+   "v": "accept"
+  }
+ ],
+ "c": [
+  {
+   "i": 35,
+   "v": "accept"
+  },
+  {
+   "i": 58,
+   "v": "remove",
+   "r": "abstract future; のち means later"
+  },
+  {
+   "i": 59,
+   "v": "remove",
+   "r": "pointing picture teaches 指す, not turn/face"
+  },
+  {
+   "i": 60,
+   "v": "remove",
+   "r": "abstract future; 行き先 is destination"
+  },
+  {
+   "i": 61,
+   "v": "remove",
+   "r": "abstract future; 行方 is whereabouts"
+  },
+  {
+   "i": 82,
+   "v": "remove",
+   "r": "spreading butter teaches 塗る"
+  },
+  {
+   "i": 91,
+   "v": "accept"
+  },
+  {
+   "i": 94,
+   "v": "remove",
+   "r": "position opposite does not teach 対 (versus)"
+  },
+  {
+   "i": 99,
+   "v": "remove",
+   "r": "abstract position top, not a summit"
+  },
+  {
+   "i": 107,
+   "v": "accept"
+  },
+  {
+   "i": 131,
+   "v": "remove",
+   "r": "outside teaches 外, not surface"
+  },
+  {
+   "i": 135,
+   "v": "remove",
+   "r": "abstract part; beginners learn 部 as department/club"
+  },
+  {
+   "i": 144,
+   "v": "remove",
+   "r": "abstract future, rare sense of 末"
+  },
+  {
+   "i": 145,
+   "v": "remove",
+   "r": "abstract 'after' sign"
+  },
+  {
+   "i": 147,
+   "v": "accept"
+  },
+  {
+   "i": 154,
+   "v": "accept"
+  },
+  {
+   "i": 160,
+   "v": "remove",
+   "r": "rare sense of つら"
+  },
+  {
+   "i": 161,
+   "v": "change",
+   "to": "light bulb",
+   "r": "picture is light weight, not light/lamp"
+  },
+  {
+   "i": 174,
+   "v": "accept"
+  },
+  {
+   "i": 225,
+   "v": "remove",
+   "r": "lungs is an uncommon sense of 胸; misleads"
+  },
+  {
+   "i": 228,
+   "v": "remove",
+   "r": "egg teaches 卵, not ball"
+  },
+  {
+   "i": 235,
+   "v": "accept"
+  },
+  {
+   "i": 250,
+   "v": "remove",
+   "r": "wedding teaches 結婚式"
+  },
+  {
+   "i": 251,
+   "v": "remove",
+   "r": "house teaches 家"
+  },
+  {
+   "i": 255,
+   "v": "change",
+   "to": "Japanese castle",
+   "r": "Western castle misleading for 城"
+  },
+  {
+   "i": 294,
+   "v": "remove",
+   "r": "literal position, not the conjunction"
+  },
+  {
+   "i": 327,
+   "v": "accept"
+  },
+  {
+   "i": 328,
+   "v": "accept"
   }
  ]
 }

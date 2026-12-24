@@ -105,6 +105,8 @@ async function plan(o) {
 			if (!(r.language in items)) continue;
 			const id = `${pack}|${r.language}|${r.target}|${r.sense}|${r.concept}`;
 			if (reviewed.has(id) || (o.all && r.basis === 'manual')) continue;
+			// a Starter word's picture was chosen and reviewed with its set (server/internal/starter/sets/REVIEW.md)
+			if (o.all && words[r.language]?.get(r.target)?.sources.includes('starter')) continue;
 			const entry = (r.language === 'zh' ? zhSenses : jaSenses).get(r.target);
 			const w = words[r.language]?.get(r.target) ?? (o.all && entry ? { word: entry.note && r.language === 'ja' ? entry.note : entry.target, reading: '', sources: ['dictionary'] } : undefined);
 			if (!w) continue;

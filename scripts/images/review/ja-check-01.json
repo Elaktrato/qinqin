@@ -6,2151 +6,6 @@
  "batch": 1,
  "items": [
   {
-   "i": 1,
-   "id": "mulberry|ja|j:1061520|1|shirt",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1061520",
-   "word": "シャツ",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) shirt (undergarment); undershirt; singlet",
-    "2) shirt (outerwear; usu. with collar and buttons)"
-   ],
-   "concept": "shirt",
-   "picture": "shirt",
-   "shows": "Clothes General",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "several-senses"
-   ]
-  },
-  {
-   "i": 2,
-   "id": "mulberry|ja|j:1061520|2|shirt",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1061520",
-   "word": "シャツ",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 2,
-   "senses": [
-    "1) shirt (undergarment); undershirt; singlet",
-    "2) shirt (outerwear; usu. with collar and buttons)"
-   ],
-   "concept": "shirt",
-   "picture": "shirt",
-   "shows": "Clothes General",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "not-the-first-sense"
-   ]
-  },
-  {
-   "i": 3,
-   "id": "mulberry|ja|j:1110110|1|fork",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1110110",
-   "word": "フォーク",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) fork",
-    "2) forkball"
-   ],
-   "concept": "fork",
-   "picture": "fork",
-   "shows": "Food Kitchen items",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "several-senses",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 4,
-   "id": "mulberry|ja|j:1174340|1|swim_to",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1174340",
-   "word": "泳ぐ",
-   "reading": "およぐ",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) to swim",
-    "2) to struggle through (a crowd)",
-    "3) to make one's way through the world; to get along (in life)",
-    "4) to totter; to lose one's balance"
-   ],
-   "concept": "swim_to",
-   "picture": "swim",
-   "shows": "Sport",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "several-senses"
-   ]
-  },
-  {
-   "i": 5,
-   "id": "mulberry|ja|j:1220210|1|desk",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1220210",
-   "word": "机",
-   "reading": "つくえ",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) desk"
-   ],
-   "concept": "desk",
-   "picture": "desk",
-   "shows": "Building Furniture",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match"
-   ]
-  },
-  {
-   "i": 6,
-   "id": "mulberry|ja|j:1296970|1|wallet",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1296970",
-   "word": "財布",
-   "reading": "さいふ",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) wallet; purse; coin purse; billfold"
-   ],
-   "concept": "wallet",
-   "picture": "wallet",
-   "shows": "Clothes Accessories",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match"
-   ]
-  },
-  {
-   "i": 7,
-   "id": "mulberry|ja|j:1299680|1|plate",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1299680",
-   "word": "皿",
-   "reading": "さら",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) plate; dish; platter; disc",
-    "2) serving; helping; course",
-    "3) kanji radical 108 (at the bottom)"
-   ],
-   "concept": "plate",
-   "picture": "plate",
-   "shows": "Food Kitchen items",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "several-senses",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 8,
-   "id": "mulberry|ja|j:1319210|1|seven",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1319210",
-   "word": "七",
-   "reading": "なな",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) seven"
-   ],
-   "concept": "seven",
-   "picture": "seven",
-   "shows": "Number",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match"
-   ]
-  },
-  {
-   "i": 9,
-   "id": "mulberry|ja|j:1382440|1|stone",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1382440",
-   "word": "石",
-   "reading": "いし",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) stone; rock; pebble",
-    "2) jewel; precious stone",
-    "3) flint (in a lighter)",
-    "4) (round) game piece; stone (in go, etc.); disc (in Othello)",
-    "5) stone (in the bladder, kidney etc.); calculus"
-   ],
-   "concept": "stone",
-   "picture": "stone",
-   "shows": "Plants and Trees",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "several-senses",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 10,
-   "id": "mulberry|ja|j:1382440|5|stone",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1382440",
-   "word": "石",
-   "reading": "いし",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 5,
-   "senses": [
-    "1) stone; rock; pebble",
-    "2) jewel; precious stone",
-    "3) flint (in a lighter)",
-    "4) (round) game piece; stone (in go, etc.); disc (in Othello)",
-    "5) stone (in the bladder, kidney etc.); calculus"
-   ],
-   "concept": "stone",
-   "picture": "stone",
-   "shows": "Plants and Trees",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "not-the-first-sense",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 11,
-   "id": "mulberry|ja|j:1555300|1|green",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1555300",
-   "word": "緑",
-   "reading": "みどり",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) green",
-    "2) greenery; verdure"
-   ],
-   "concept": "green",
-   "picture": "green",
-   "shows": "Art Colour",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "several-senses",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 12,
-   "id": "mulberry|ja|j:1576760|1|yellow",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1576760",
-   "word": "黄色",
-   "reading": "きいろ",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) yellow; amber"
-   ],
-   "concept": "yellow",
-   "picture": "yellow",
-   "shows": "Art Colour",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match"
-   ]
-  },
-  {
-   "i": 13,
-   "id": "mulberry|ja|j:1578150|1|nine",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1578150",
-   "word": "九",
-   "reading": "きゅう",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) nine; 9"
-   ],
-   "concept": "nine",
-   "picture": "nine",
-   "shows": "Number",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match"
-   ]
-  },
-  {
-   "i": 14,
-   "id": "mulberry|ja|j:1583090|1|eight",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1583090",
-   "word": "八",
-   "reading": "はち",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) eight; 8"
-   ],
-   "concept": "eight",
-   "picture": "eight",
-   "shows": "Number",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 15,
-   "id": "mulberry|ja|j:1585310|1|six",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1585310",
-   "word": "六",
-   "reading": "ろく",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) six; 6"
-   ],
-   "concept": "six",
-   "picture": "six",
-   "shows": "Number",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match"
-   ]
-  },
-  {
-   "i": 16,
-   "id": "mulberry|ja|j:1611230|1|leaf",
-   "pack": "mulberry",
-   "language": "ja",
-   "target": "j:1611230",
-   "word": "葉っぱ",
-   "reading": "はっぱ",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) leaf; blade (of grass); (pine) needle",
-    "2) marijuana; weed; cannabis"
-   ],
-   "concept": "leaf",
-   "picture": "leaf",
-   "shows": "Plants and Trees",
-   "score": 75,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "several-senses"
-   ]
-  },
-  {
-   "i": 17,
-   "id": "openmoji|ja|j:1001620|1|1F359",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1001620",
-   "word": "おにぎり",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) onigiri; rice ball (often triangular, sometimes with a filling and wrapped in nori)"
-   ],
-   "concept": "1F359",
-   "picture": "rice ball",
-   "shows": "food-drink: food-asian",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 18,
-   "id": "openmoji|ja|j:1002120|1|1F46E",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1002120",
-   "word": "おまわりさん",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) police officer"
-   ],
-   "concept": "1F46E",
-   "picture": "police officer",
-   "shows": "people-body: person-role",
-   "score": 80,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 19,
-   "id": "openmoji|ja|j:1005930|1|1F954",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1005930",
-   "word": "じゃがいも",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) potato (Solanum tuberosum)"
-   ],
-   "concept": "1F954",
-   "picture": "potato",
-   "shows": "food-drink: food-vegetable",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 20,
-   "id": "openmoji|ja|j:1013980|1|1F368",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1013980",
-   "word": "アイスクリーム",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n3"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) ice cream"
-   ],
-   "concept": "1F368",
-   "picture": "ice cream",
-   "shows": "food-drink: food-sweet",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 21,
-   "id": "openmoji|ja|j:1038350|1|1F4F7",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1038350",
-   "word": "カメラ",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) camera"
-   ],
-   "concept": "1F4F7",
-   "picture": "camera",
-   "shows": "objects: light-video",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 22,
-   "id": "openmoji|ja|j:1042820|1|1F3B8",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1042820",
-   "word": "ギター",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) guitar"
-   ],
-   "concept": "1F3B8",
-   "picture": "guitar",
-   "shows": "objects: musical-instrument",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 23,
-   "id": "openmoji|ja|j:1049000|1|1F9E5",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1049000",
-   "word": "コート",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) coat",
-    "2) coating"
-   ],
-   "concept": "1F9E5",
-   "picture": "coat",
-   "shows": "objects: clothing",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 24,
-   "id": "openmoji|ja|j:1053280|1|1F3EA",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1053280",
-   "word": "コンビニ",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) convenience store"
-   ],
-   "concept": "1F3EA",
-   "picture": "convenience store",
-   "shows": "travel-places: place-building",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 25,
-   "id": "openmoji|ja|j:1056700|1|26BD",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1056700",
-   "word": "サッカー",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) soccer; (association) football"
-   ],
-   "concept": "26BD",
-   "picture": "soccer ball",
-   "shows": "activities: sport",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 26,
-   "id": "openmoji|ja|j:1058580|1|1F96A",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1058580",
-   "word": "サンドイッチ",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) sandwich"
-   ],
-   "concept": "1F96A",
-   "picture": "sandwich",
-   "shows": "food-drink: food-prepared",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 27,
-   "id": "openmoji|ja|j:1072590|1|1F944",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1072590",
-   "word": "スプーン",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) spoon",
-    "2) spoon lure"
-   ],
-   "concept": "1F944",
-   "picture": "spoon",
-   "shows": "food-drink: dishware",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 28,
-   "id": "openmoji|ja|j:1078270|0|1F36B",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1078270",
-   "word": "チョコレート",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 0,
-   "senses": [
-    "1) chocolate"
-   ],
-   "concept": "1F36B",
-   "picture": "chocolate bar",
-   "shows": "food-drink: food-sweet",
-   "score": 90,
-   "basis": "name",
-   "why": []
-  },
-  {
-   "i": 29,
-   "id": "openmoji|ja|j:1085420|1|1F345",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1085420",
-   "word": "トマト",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) tomato (Solanum lycopersicum)"
-   ],
-   "concept": "1F345",
-   "picture": "tomato",
-   "shows": "food-drink: food-fruit",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 30,
-   "id": "openmoji|ja|j:1093450|1|1F4D3",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1093450",
-   "word": "ノート",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) notebook; copy-book; exercise book",
-    "2) note; noting down",
-    "3) (musical) note",
-    "4) laptop (computer); notebook (computer)"
-   ],
-   "concept": "1F4D3",
-   "picture": "notebook",
-   "shows": "objects: book-paper",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 31,
-   "id": "openmoji|ja|j:1093450|4|1F4D3",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1093450",
-   "word": "ノート",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 4,
-   "senses": [
-    "1) notebook; copy-book; exercise book",
-    "2) note; noting down",
-    "3) (musical) note",
-    "4) laptop (computer); notebook (computer)"
-   ],
-   "concept": "1F4D3",
-   "picture": "notebook",
-   "shows": "objects: book-paper",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "not-the-first-sense",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 32,
-   "id": "openmoji|ja|j:1096860|1|1F354",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1096860",
-   "word": "ハンバーガー",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) hamburger (in a bun); burger"
-   ],
-   "concept": "1F354",
-   "picture": "hamburger",
-   "shows": "food-drink: food-prepared",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 33,
-   "id": "openmoji|ja|j:1099420|1|1F34C",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1099420",
-   "word": "バナナ",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) banana"
-   ],
-   "concept": "1F34C",
-   "picture": "banana",
-   "shows": "food-drink: food-fruit",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 34,
-   "id": "openmoji|ja|j:1103210|1|1F43C",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1103210",
-   "word": "パンダ",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) panda"
-   ],
-   "concept": "1F43C",
-   "picture": "panda",
-   "shows": "animals-nature: animal-mammal",
-   "score": 90,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 35,
-   "id": "openmoji|ja|j:1116840|0|1F381",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1116840",
-   "word": "プレゼント",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 0,
-   "senses": [
-    "1) present; gift"
-   ],
-   "concept": "1F381",
-   "picture": "wrapped gift",
-   "shows": "activities: event",
-   "score": 90,
-   "basis": "name",
-   "why": []
-  },
-  {
-   "i": 36,
-   "id": "openmoji|ja|j:1121380|1|1F58A",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1121380",
-   "word": "ペン",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) pen"
-   ],
-   "concept": "1F58A",
-   "picture": "pen",
-   "shows": "objects: writing",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 37,
-   "id": "openmoji|ja|j:1137720|1|1F35C",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1137720",
-   "word": "ラーメン",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n2"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) ramen; Chinese-style noodles"
-   ],
-   "concept": "1F35C",
-   "picture": "steaming bowl",
-   "shows": "food-drink: food-asian",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 38,
-   "id": "openmoji|ja|j:1137760|1|1F981",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1137760",
-   "word": "ライオン",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) lion (Panthera leo)"
-   ],
-   "concept": "1F981",
-   "picture": "lion",
-   "shows": "animals-nature: animal-mammal",
-   "score": 90,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 39,
-   "id": "openmoji|ja|j:1146020|1|1F34B",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1146020",
-   "word": "レモン",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) lemon"
-   ],
-   "concept": "1F34B",
-   "picture": "lemon",
-   "shows": "food-drink: food-fruit",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 40,
-   "id": "openmoji|ja|j:1173100|1|2601",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1173100",
-   "word": "雲",
-   "reading": "くも",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) cloud"
-   ],
-   "concept": "2601",
-   "picture": "cloud",
-   "shows": "travel-places: sky-weather",
-   "score": 80,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match"
-   ]
-  },
-  {
-   "i": 41,
-   "id": "openmoji|ja|j:1177390|1|1F412",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1177390",
-   "word": "さる",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n3"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) monkey (esp. the Japanese macaque, Macaca fuscata); ape; non-human primate",
-    "2) sly person",
-    "3) idiot; hick",
-    "4) sliding wooden bolt (for holding a door or window shut)",
-    "5) clasp used to control the height of a pot-hook",
-    "6) bathhouse prostitute"
-   ],
-   "concept": "1F412",
-   "picture": "monkey",
-   "shows": "animals-nature: animal-mammal",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 42,
-   "id": "openmoji|ja|j:1178590|1|270F",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1178590",
-   "word": "鉛筆",
-   "reading": "えんぴつ",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) (wooden) pencil"
-   ],
-   "concept": "270F",
-   "picture": "pencil",
-   "shows": "objects: writing",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 43,
-   "id": "openmoji|ja|j:1206900|1|1F9D1-200D-1F393",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1206900",
-   "word": "学生",
-   "reading": "がくせい",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) student (esp. a university student)"
-   ],
-   "concept": "1F9D1-200D-1F393",
-   "picture": "student",
-   "shows": "people-body: person-role",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 44,
-   "id": "openmoji|ja|j:1243490|1|1F3E6",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1243490",
-   "word": "銀行",
-   "reading": "ぎんこう",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) bank; banking institution"
-   ],
-   "concept": "1F3E6",
-   "picture": "bank",
-   "shows": "travel-places: place-building",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 45,
-   "id": "openmoji|ja|j:1246740|1|1F9E6",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1246740",
-   "word": "靴下",
-   "reading": "くつした",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) socks; sock; stockings; stocking"
-   ],
-   "concept": "1F9E6",
-   "picture": "socks",
-   "shows": "objects: clothing",
-   "score": 90,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 46,
-   "id": "openmoji|ja|j:1246850|1|1F43B",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1246850",
-   "word": "熊",
-   "reading": "くま",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) bear (any mammal of family Ursidae)"
-   ],
-   "concept": "1F43B",
-   "picture": "bear",
-   "shows": "animals-nature: animal-mammal",
-   "score": 80,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match"
-   ]
-  },
-  {
-   "i": 47,
-   "id": "openmoji|ja|j:1250690|1|1F4F1",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1250690",
-   "word": "携帯電話",
-   "reading": "けいたいでんわ",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) mobile phone; cell phone"
-   ],
-   "concept": "1F4F1",
-   "picture": "mobile phone",
-   "shows": "objects: phone",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 48,
-   "id": "openmoji|ja|j:1267610|1|1F405",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1267610",
-   "word": "虎",
-   "reading": "とら",
-   "sources": [
-    "starter",
-    "n3"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) tiger (Panthera tigris)",
-    "2) drunkard; drunk; sot"
-   ],
-   "concept": "1F405",
-   "picture": "tiger",
-   "shows": "animals-nature: animal-mammal",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 49,
-   "id": "openmoji|ja|j:1301940|1|2602",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1301940",
-   "word": "傘",
-   "reading": "かさ",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) umbrella; parasol",
-    "2) something shaped like an umbrella or a conical hat; shade (of a lamp); mushroom cap; pileus"
-   ],
-   "concept": "2602",
-   "picture": "umbrella",
-   "shows": "travel-places: sky-weather",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 50,
-   "id": "openmoji|ja|j:1307850|1|1F9D2",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1307850",
-   "word": "子供",
-   "reading": "こども",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) child; children"
-   ],
-   "concept": "1F9D2",
-   "picture": "child",
-   "shows": "people-body: person",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 51,
-   "id": "openmoji|ja|j:1313000|1|1F9B7",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1313000",
-   "word": "歯",
-   "reading": "は",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) tooth; teeth",
-    "2) tooth (of a comb, saw, etc.); cog",
-    "3) support (of a geta)"
-   ],
-   "concept": "1F9B7",
-   "picture": "tooth",
-   "shows": "people-body: body-parts",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 52,
-   "id": "openmoji|ja|j:1313000|2|1F9B7",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1313000",
-   "word": "歯",
-   "reading": "は",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 2,
-   "senses": [
-    "1) tooth; teeth",
-    "2) tooth (of a comb, saw, etc.); cog",
-    "3) support (of a geta)"
-   ],
-   "concept": "1F9B7",
-   "picture": "tooth",
-   "shows": "people-body: body-parts",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "not-the-first-sense"
-   ]
-  },
-  {
-   "i": 53,
-   "id": "openmoji|ja|j:1318290|1|1F6B2",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1318290",
-   "word": "自転車",
-   "reading": "じてんしゃ",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) bicycle; bike"
-   ],
-   "concept": "1F6B2",
-   "picture": "bicycle",
-   "shows": "travel-places: transport-ground",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 54,
-   "id": "openmoji|ja|j:1323350|1|1F40D",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1323350",
-   "word": "蛇",
-   "reading": "へび",
-   "sources": [
-    "starter",
-    "n1"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) snake",
-    "2) serpent; large snake"
-   ],
-   "concept": "1F40D",
-   "picture": "snake",
-   "shows": "animals-nature: animal-reptile",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 55,
-   "id": "openmoji|ja|j:1323350|2|1F40D",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1323350",
-   "word": "蛇",
-   "reading": "へび",
-   "sources": [
-    "starter",
-    "n1"
-   ],
-   "sense": 2,
-   "senses": [
-    "1) snake",
-    "2) serpent; large snake"
-   ],
-   "concept": "1F40D",
-   "picture": "snake",
-   "shows": "animals-nature: animal-reptile",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "not-the-first-sense",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 56,
-   "id": "openmoji|ja|j:1351830|1|1F418",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1351830",
-   "word": "象",
-   "reading": "ぞう",
-   "sources": [
-    "starter",
-    "n3"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) elephant (Elephantidae spp.)"
-   ],
-   "concept": "1F418",
-   "picture": "elephant",
-   "shows": "animals-nature: animal-mammal",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 57,
-   "id": "openmoji|ja|j:1362360|1|1F4F0",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1362360",
-   "word": "新聞",
-   "reading": "しんぶん",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) newspaper"
-   ],
-   "concept": "1F4F0",
-   "picture": "newspaper",
-   "shows": "objects: book-paper",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 58,
-   "id": "openmoji|ja|j:1367800|1|1F955",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1367800",
-   "word": "にんじん",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) carrot (Daucus carota)",
-    "2) Asian ginseng (Panax ginseng)"
-   ],
-   "concept": "1F955",
-   "picture": "carrot",
-   "shows": "food-drink: food-vegetable",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 59,
-   "id": "openmoji|ja|j:1376310|1|2B50",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1376310",
-   "word": "星",
-   "reading": "ほし",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) star (usu. excluding the Sun); planet (usu. excluding Earth); heavenly body",
-    "2) star (glyph, symbol, shape); asterisk",
-    "3) star (actor, player, etc.)",
-    "4) dot; spot; fleck",
-    "5) bullseye",
-    "6) perp; perpetrator; culprit; offender"
-   ],
-   "concept": "2B50",
-   "picture": "star",
-   "shows": "travel-places: sky-weather",
-   "score": 80,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "several-senses",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 60,
-   "id": "openmoji|ja|j:1376310|10|2B50",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1376310",
-   "word": "星",
-   "reading": "ほし",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 10,
-   "senses": [
-    "1) star (usu. excluding the Sun); planet (usu. excluding Earth); heavenly body",
-    "2) star (glyph, symbol, shape); asterisk",
-    "3) star (actor, player, etc.)",
-    "4) dot; spot; fleck",
-    "5) bullseye",
-    "6) perp; perpetrator; culprit; offender"
-   ],
-   "concept": "2B50",
-   "picture": "star",
-   "shows": "travel-places: sky-weather",
-   "score": 80,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "not-the-first-sense",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 61,
-   "id": "openmoji|ja|j:1376310|2|2B50",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1376310",
-   "word": "星",
-   "reading": "ほし",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 2,
-   "senses": [
-    "1) star (usu. excluding the Sun); planet (usu. excluding Earth); heavenly body",
-    "2) star (glyph, symbol, shape); asterisk",
-    "3) star (actor, player, etc.)",
-    "4) dot; spot; fleck",
-    "5) bullseye",
-    "6) perp; perpetrator; culprit; offender"
-   ],
-   "concept": "2B50",
-   "picture": "star",
-   "shows": "travel-places: sky-weather",
-   "score": 80,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "not-the-first-sense",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 62,
-   "id": "openmoji|ja|j:1376310|3|2B50",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1376310",
-   "word": "星",
-   "reading": "ほし",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 3,
-   "senses": [
-    "1) star (usu. excluding the Sun); planet (usu. excluding Earth); heavenly body",
-    "2) star (glyph, symbol, shape); asterisk",
-    "3) star (actor, player, etc.)",
-    "4) dot; spot; fleck",
-    "5) bullseye",
-    "6) perp; perpetrator; culprit; offender"
-   ],
-   "concept": "2B50",
-   "picture": "star",
-   "shows": "travel-places: sky-weather",
-   "score": 80,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "not-the-first-sense",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 63,
-   "id": "openmoji|ja|j:1376310|5|1F3AF",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1376310",
-   "word": "星",
-   "reading": "ほし",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 5,
-   "senses": [
-    "1) star (usu. excluding the Sun); planet (usu. excluding Earth); heavenly body",
-    "2) star (glyph, symbol, shape); asterisk",
-    "3) star (actor, player, etc.)",
-    "4) dot; spot; fleck",
-    "5) bullseye",
-    "6) perp; perpetrator; culprit; offender"
-   ],
-   "concept": "1F3AF",
-   "picture": "bullseye",
-   "shows": "activities: game",
-   "score": 80,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "not-the-first-sense"
-   ]
-  },
-  {
-   "i": 64,
-   "id": "openmoji|ja|j:1380890|1|1F349",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1380890",
-   "word": "すいか",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) watermelon (Citrullus lanatus)"
-   ],
-   "concept": "1F349",
-   "picture": "watermelon",
-   "shows": "food-drink: food-fruit",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 65,
-   "id": "openmoji|ja|j:1383260|1|1F476",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1383260",
-   "word": "赤ちゃん",
-   "reading": "あかちゃん",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) baby; infant"
-   ],
-   "concept": "1F476",
-   "picture": "baby",
-   "shows": "people-body: person",
-   "score": 80,
-   "basis": "gloss",
-   "why": [
-    "one-gloss-match",
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 66,
-   "id": "openmoji|ja|j:1385170|1|1F3AB",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1385170",
-   "word": "切符",
-   "reading": "きっぷ",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) ticket"
-   ],
-   "concept": "1F3AB",
-   "picture": "ticket",
-   "shows": "activities: event",
-   "score": 90,
-   "basis": "name+gloss",
-   "why": [
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 67,
-   "id": "openmoji|ja|j:1397840|1|1F400",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1397840",
-   "word": "鼠",
-   "reading": "ねずみ",
-   "sources": [
-    "starter",
-    "n3"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) mouse; rat",
-    "2) dark gray; slate gray"
-   ],
-   "concept": "1F400",
-   "picture": "rat",
-   "shows": "animals-nature: animal-mammal",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 68,
-   "id": "openmoji|ja|j:1401400|1|1FA9F",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1401400",
-   "word": "窓",
-   "reading": "まど",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) window"
-   ],
-   "concept": "1FA9F",
-   "picture": "window",
-   "shows": "objects: household",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "shared-picture"
-   ]
-  },
-  {
-   "i": 69,
-   "id": "openmoji|ja|j:1419240|1|1F361",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1419240",
-   "word": "団子",
-   "reading": "だんご",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) dango; dumpling (usu. sweet); doughboy",
-    "2) ball-shaped object; something round",
-    "3) lump; group; bunch; knot",
-    "4) dango; inefficient clump of stones"
-   ],
-   "concept": "1F361",
-   "picture": "dango",
-   "shows": "food-drink: food-asian",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 70,
-   "id": "openmoji|ja|j:1419240|4|1F361",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1419240",
-   "word": "団子",
-   "reading": "だんご",
-   "sources": [
-    "starter"
-   ],
-   "sense": 4,
-   "senses": [
-    "1) dango; dumpling (usu. sweet); doughboy",
-    "2) ball-shaped object; something round",
-    "3) lump; group; bunch; knot",
-    "4) dango; inefficient clump of stones"
-   ],
-   "concept": "1F361",
-   "picture": "dango",
-   "shows": "food-drink: food-asian",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "not-the-first-sense"
-   ]
-  },
-  {
-   "i": 71,
-   "id": "openmoji|ja|j:1429010|1|1F98B",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1429010",
-   "word": "蝶",
-   "reading": "ちょう",
-   "sources": [
-    "starter",
-    "n1"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) butterfly"
-   ],
-   "concept": "1F98B",
-   "picture": "butterfly",
-   "shows": "animals-nature: animal-bug",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 72,
-   "id": "openmoji|ja|j:1443970|1|1F407",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1443970",
-   "word": "うさぎ",
-   "reading": "",
-   "sources": [
-    "starter",
-    "n3"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) rabbit; hare; coney; cony"
-   ],
-   "concept": "1F407",
-   "picture": "rabbit",
-   "shows": "animals-nature: animal-mammal",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 73,
-   "id": "openmoji|ja|j:1457390|1|1F416",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1457390",
-   "word": "豚",
-   "reading": "ぶた",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) pig (Sus scrofa domesticus)",
-    "2) pork",
-    "3) fatso; fatty"
-   ],
-   "concept": "1F416",
-   "picture": "pig",
-   "shows": "animals-nature: animal-mammal",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 74,
-   "id": "openmoji|ja|j:1476410|1|1F962",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1476410",
-   "word": "箸",
-   "reading": "はし",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) chopsticks"
-   ],
-   "concept": "1F962",
-   "picture": "chopsticks",
-   "shows": "food-drink: dishware",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 75,
-   "id": "openmoji|ja|j:1485470|1|2708",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1485470",
-   "word": "飛行機",
-   "reading": "ひこうき",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) airplane; aeroplane; plane; aircraft"
-   ],
-   "concept": "2708",
-   "picture": "airplane",
-   "shows": "travel-places: transport-air",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 76,
-   "id": "openmoji|ja|j:1486720|1|1F443",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1486720",
-   "word": "鼻",
-   "reading": "はな",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) nose"
-   ],
-   "concept": "1F443",
-   "picture": "nose",
-   "shows": "people-body: body-parts",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 77,
-   "id": "openmoji|ja|j:1490220|1|1F3E5",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1490220",
-   "word": "病院",
-   "reading": "びょういん",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) hospital; clinic; doctor's office; doctor's surgery"
-   ],
-   "concept": "1F3E5",
-   "picture": "hospital",
-   "shows": "travel-places: place-building",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 78,
-   "id": "openmoji|ja|j:1513060|1|1F371",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1513060",
-   "word": "弁当",
-   "reading": "べんとう",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) bento; Japanese box lunch"
-   ],
-   "concept": "1F371",
-   "picture": "bento box",
-   "shows": "food-drink: food-asian",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 79,
-   "id": "openmoji|ja|j:1537300|1|26BE",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1537300",
-   "word": "野球",
-   "reading": "やきゅう",
-   "sources": [
-    "starter",
-    "n3"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) baseball"
-   ],
-   "concept": "26BE",
-   "picture": "baseball",
-   "shows": "activities: sport",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 80,
-   "id": "openmoji|ja|j:1538160|1|1F48A",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1538160",
-   "word": "薬",
-   "reading": "くすり",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) medicine; pharmaceuticals; (legal) drugs; pill",
-    "2) efficacious chemical (gunpowder, pesticide, etc.)",
-    "3) (pottery) glaze",
-    "4) (illegal) drug; narcotic",
-    "5) small bribe"
-   ],
-   "concept": "1F48A",
-   "picture": "pill",
-   "shows": "objects: medical",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 81,
-   "id": "openmoji|ja|j:1571460|1|1F353",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1571460",
-   "word": "いちご",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) strawberry (esp. the garden strawberry, Fragaria x ananassa)",
-    "2) 15,000 yen"
-   ],
-   "concept": "1F353",
-   "picture": "strawberry",
-   "shows": "food-drink: food-fruit",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 82,
-   "id": "openmoji|ja|j:1577670|1|1F453",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1577670",
-   "word": "眼鏡",
-   "reading": "めがね",
-   "sources": [
-    "starter",
-    "n5"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) glasses; eyeglasses; spectacles",
-    "2) judgment; judgement; discrimination; discernment",
-    "3) four-eyes"
-   ],
-   "concept": "1F453",
-   "picture": "glasses",
-   "shows": "objects: clothing",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 83,
-   "id": "openmoji|ja|j:1595650|1|1F363",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1595650",
-   "word": "寿司",
-   "reading": "すし",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) sushi; range of dishes made with vinegared rice combined with fish, vegetables, egg, etc."
-   ],
-   "concept": "1F363",
-   "picture": "sushi",
-   "shows": "food-drink: food-asian",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
-   "i": 84,
-   "id": "openmoji|ja|j:1602800|1|1F6A2",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1602800",
-   "word": "船",
-   "reading": "ふね",
-   "sources": [
-    "starter",
-    "n4"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) ship; boat; watercraft; vessel",
-    "2) tank; tub; vat; trough",
-    "3) counter for boat-shaped containers (e.g. of sashimi)"
-   ],
-   "concept": "1F6A2",
-   "picture": "ship",
-   "shows": "travel-places: transport-water",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": [
-    "several-senses"
-   ]
-  },
-  {
-   "i": 85,
-   "id": "openmoji|ja|j:1610810|1|1F35B",
-   "pack": "openmoji",
-   "language": "ja",
-   "target": "j:1610810",
-   "word": "カレーライス",
-   "reading": "",
-   "sources": [
-    "starter"
-   ],
-   "sense": 1,
-   "senses": [
-    "1) curry and rice; rice and curry; curry rice"
-   ],
-   "concept": "1F35B",
-   "picture": "curry rice",
-   "shows": "food-drink: food-asian",
-   "score": 100,
-   "basis": "name+gloss",
-   "why": []
-  },
-  {
    "i": 86,
    "id": "mulberry|ja|j:1039140|1|curry",
    "pack": "mulberry",
@@ -2174,7 +29,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 87,
@@ -2200,7 +59,12 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "tumbler glass",
+    "by": "both"
+   }
   },
   {
    "i": 88,
@@ -2227,7 +91,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 89,
@@ -2251,7 +119,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 90,
@@ -2275,7 +147,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 91,
@@ -2299,7 +175,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 92,
@@ -2323,7 +203,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 93,
@@ -2352,7 +236,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 94,
@@ -2383,7 +271,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 95,
@@ -2412,7 +304,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 96,
@@ -2442,7 +338,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 97,
@@ -2468,7 +368,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 98,
@@ -2494,7 +398,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 99,
@@ -2519,7 +427,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 100,
@@ -2543,7 +455,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 101,
@@ -2571,7 +487,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 102,
@@ -2595,7 +515,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 103,
@@ -2619,7 +543,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 104,
@@ -2648,7 +576,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 105,
@@ -2675,7 +607,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 106,
@@ -2702,7 +638,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 107,
@@ -2733,7 +673,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 108,
@@ -2764,7 +708,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 109,
@@ -2795,7 +743,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 110,
@@ -2825,7 +777,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 111,
@@ -2852,7 +808,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 112,
@@ -2877,7 +837,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 113,
@@ -2906,7 +870,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 114,
@@ -2930,7 +898,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 115,
@@ -2954,7 +926,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 116,
@@ -2981,7 +957,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 117,
@@ -3007,7 +987,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 118,
@@ -3037,7 +1021,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 119,
@@ -3062,7 +1050,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 120,
@@ -3089,7 +1081,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 121,
@@ -3116,7 +1112,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 122,
@@ -3143,7 +1143,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 123,
@@ -3171,7 +1175,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 124,
@@ -3195,7 +1203,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 125,
@@ -3223,7 +1235,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 126,
@@ -3251,7 +1267,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 127,
@@ -3279,7 +1299,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 128,
@@ -3304,7 +1328,12 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "student",
+    "by": "both"
+   }
   },
   {
    "i": 129,
@@ -3332,7 +1361,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 130,
@@ -3356,7 +1389,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 131,
@@ -3380,7 +1417,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 132,
@@ -3408,7 +1449,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 133,
@@ -3436,7 +1481,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 134,
@@ -3460,7 +1509,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 135,
@@ -3487,7 +1540,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 136,
@@ -3511,7 +1568,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 137,
@@ -3535,7 +1596,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 138,
@@ -3564,7 +1629,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 139,
@@ -3593,7 +1662,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 140,
@@ -3620,7 +1693,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 141,
@@ -3651,7 +1728,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 142,
@@ -3681,7 +1762,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 143,
@@ -3710,7 +1795,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 144,
@@ -3734,7 +1823,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 145,
@@ -3764,7 +1857,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 146,
@@ -3795,7 +1892,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 147,
@@ -3826,7 +1927,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 148,
@@ -3857,7 +1962,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 149,
@@ -3888,7 +1997,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 150,
@@ -3914,7 +2027,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 151,
@@ -3942,7 +2059,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 152,
@@ -3966,7 +2087,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 153,
@@ -3994,7 +2119,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 154,
@@ -4021,7 +2150,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 155,
@@ -4049,7 +2182,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 156,
@@ -4074,7 +2211,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 157,
@@ -4102,7 +2243,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 158,
@@ -4129,7 +2274,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 159,
@@ -4153,7 +2302,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 160,
@@ -4180,7 +2333,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 161,
@@ -4205,7 +2362,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 162,
@@ -4229,7 +2390,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 163,
@@ -4254,7 +2419,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 164,
@@ -4285,7 +2454,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 165,
@@ -4313,7 +2486,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 166,
@@ -4340,7 +2517,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 167,
@@ -4370,7 +2551,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 168,
@@ -4395,7 +2580,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 169,
@@ -4422,7 +2611,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 170,
@@ -4448,7 +2641,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 171,
@@ -4473,7 +2670,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 172,
@@ -4498,7 +2699,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 173,
@@ -4522,7 +2727,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 174,
@@ -4551,7 +2760,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 175,
@@ -4575,7 +2788,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 176,
@@ -4599,7 +2816,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 177,
@@ -4624,7 +2845,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 178,
@@ -4650,7 +2875,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 179,
@@ -4676,7 +2905,11 @@
    "why": [
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 180,
@@ -4702,7 +2935,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 181,
@@ -4728,7 +2965,11 @@
    "why": [
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 182,
@@ -4753,7 +2994,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 183,
@@ -4775,7 +3020,11 @@
    "shows": "objects: household",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 184,
@@ -4797,7 +3046,11 @@
    "shows": "travel-places: transport-ground",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 185,
@@ -4822,7 +3075,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 186,
@@ -4847,7 +3104,11 @@
    "basis": "name+gloss",
    "why": [
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 187,
@@ -4869,7 +3130,11 @@
    "shows": "objects: clothing",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 188,
@@ -4891,7 +3156,11 @@
    "shows": "food-drink: food-prepared",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 189,
@@ -4917,7 +3186,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 190,
@@ -4939,7 +3212,11 @@
    "shows": "travel-places: place-building",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 191,
@@ -4968,7 +3245,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 192,
@@ -4990,7 +3271,11 @@
    "shows": "objects: music",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 193,
@@ -5017,7 +3302,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 194,
@@ -5043,7 +3332,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 195,
@@ -5067,7 +3360,11 @@
    "basis": "name+gloss",
    "why": [
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 196,
@@ -5093,7 +3390,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 197,
@@ -5118,7 +3419,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 198,
@@ -5146,7 +3451,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 199,
@@ -5168,7 +3477,11 @@
    "shows": "travel-places: transport-ground",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 200,
@@ -5190,7 +3503,11 @@
    "shows": "travel-places: transport-ground",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 201,
@@ -5212,7 +3529,11 @@
    "shows": "objects: mail",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 202,
@@ -5241,7 +3562,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 203,
@@ -5270,7 +3595,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 204,
@@ -5292,7 +3621,11 @@
    "shows": "objects: writing",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 205,
@@ -5316,7 +3649,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 206,
@@ -5342,7 +3679,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 207,
@@ -5369,7 +3710,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 208,
@@ -5395,7 +3740,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 209,
@@ -5422,7 +3771,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 210,
@@ -5447,7 +3800,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 211,
@@ -5477,7 +3834,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 212,
@@ -5503,7 +3864,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 213,
@@ -5531,7 +3896,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 214,
@@ -5555,7 +3924,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 215,
@@ -5579,7 +3952,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 216,
@@ -5603,7 +3980,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 217,
@@ -5627,7 +4008,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 218,
@@ -5651,7 +4036,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 219,
@@ -5675,7 +4064,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 220,
@@ -5702,7 +4095,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 221,
@@ -5729,7 +4126,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 222,
@@ -5756,7 +4157,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 223,
@@ -5784,7 +4189,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 224,
@@ -5810,7 +4219,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 225,
@@ -5836,7 +4249,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 226,
@@ -5866,7 +4283,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 227,
@@ -5891,7 +4312,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 228,
@@ -5922,7 +4347,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 229,
@@ -5953,7 +4382,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 230,
@@ -5984,7 +4417,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 231,
@@ -6012,7 +4449,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 232,
@@ -6037,7 +4478,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 233,
@@ -6064,7 +4509,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 234,
@@ -6091,7 +4540,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 235,
@@ -6119,7 +4572,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 236,
@@ -6147,7 +4604,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 237,
@@ -6175,7 +4636,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 238,
@@ -6206,7 +4671,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 239,
@@ -6230,7 +4699,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 240,
@@ -6256,7 +4729,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 241,
@@ -6283,7 +4760,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 242,
@@ -6311,7 +4792,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 243,
@@ -6338,7 +4823,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 244,
@@ -6369,7 +4858,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 245,
@@ -6400,7 +4893,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 246,
@@ -6428,7 +4925,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 247,
@@ -6458,7 +4959,12 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "person bowing",
+    "by": "both"
+   }
   },
   {
    "i": 248,
@@ -6489,7 +4995,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 249,
@@ -6514,7 +5024,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 250,
@@ -6543,7 +5057,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 251,
@@ -6571,7 +5089,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 252,
@@ -6600,7 +5122,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 253,
@@ -6624,7 +5150,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 254,
@@ -6649,7 +5179,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 255,
@@ -6673,7 +5207,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 256,
@@ -6698,7 +5236,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 257,
@@ -6722,7 +5264,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 258,
@@ -6746,7 +5292,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 259,
@@ -6774,7 +5324,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 260,
@@ -6804,7 +5358,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 261,
@@ -6832,7 +5390,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 262,
@@ -6863,7 +5425,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 263,
@@ -6894,7 +5460,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 264,
@@ -6920,7 +5490,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 265,
@@ -6946,7 +5520,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 266,
@@ -6971,7 +5549,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 267,
@@ -7000,7 +5582,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 268,
@@ -7029,7 +5615,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 269,
@@ -7056,7 +5646,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 270,
@@ -7084,7 +5678,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 271,
@@ -7108,7 +5706,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 272,
@@ -7135,7 +5737,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 273,
@@ -7162,7 +5768,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 274,
@@ -7192,7 +5802,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 275,
@@ -7222,7 +5836,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 276,
@@ -7246,7 +5864,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 277,
@@ -7272,7 +5894,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 278,
@@ -7299,7 +5925,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 279,
@@ -7330,7 +5960,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 280,
@@ -7361,7 +5995,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 281,
@@ -7386,7 +6024,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 282,
@@ -7417,7 +6059,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 283,
@@ -7448,7 +6094,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 284,
@@ -7473,7 +6123,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 285,
@@ -7500,7 +6154,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 286,
@@ -7528,7 +6186,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 287,
@@ -7556,7 +6218,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 288,
@@ -7585,7 +6251,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 289,
@@ -7612,7 +6282,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "adjudicator"
+   }
   },
   {
    "i": 290,
@@ -7636,7 +6310,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 291,
@@ -7666,7 +6344,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 292,
@@ -7697,7 +6379,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 293,
@@ -7728,7 +6414,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 294,
@@ -7752,7 +6442,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 295,
@@ -7777,7 +6471,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 296,
@@ -7805,7 +6503,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 297,
@@ -7833,7 +6535,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 298,
@@ -7860,7 +6566,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 299,
@@ -7888,7 +6598,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 300,
@@ -7912,7 +6626,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 301,
@@ -7937,7 +6655,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 302,
@@ -7964,7 +6686,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 303,
@@ -7991,7 +6717,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 304,
@@ -8018,7 +6748,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 305,
@@ -8047,7 +6781,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 306,
@@ -8076,7 +6814,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 307,
@@ -8100,7 +6842,11 @@
    "basis": "name+gloss",
    "why": [
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 308,
@@ -8122,7 +6868,11 @@
    "shows": "travel-places: transport-ground",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 309,
@@ -8144,7 +6894,11 @@
    "shows": "objects: clothing",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 310,
@@ -8166,7 +6920,11 @@
    "shows": "travel-places: hotel",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 311,
@@ -8195,7 +6953,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 312,
@@ -8217,7 +6979,11 @@
    "shows": "activities: sport",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 313,
@@ -8239,7 +7005,11 @@
    "shows": "objects: clothing",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 314,
@@ -8264,7 +7034,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 315,
@@ -8289,7 +7063,11 @@
    "basis": "name+gloss",
    "why": [
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 316,
@@ -8311,7 +7089,11 @@
    "shows": "objects: sound",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 317,
@@ -8341,7 +7123,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 318,
@@ -8366,7 +7152,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 319,
@@ -8393,7 +7183,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 320,
@@ -8415,7 +7209,11 @@
    "shows": "travel-places: place-religious",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 321,
@@ -8442,7 +7240,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 322,
@@ -8468,7 +7270,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 323,
@@ -8497,7 +7303,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 324,
@@ -8521,7 +7331,11 @@
    "basis": "name+gloss",
    "why": [
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 325,
@@ -8543,7 +7357,11 @@
    "shows": "activities: arts-crafts",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 326,
@@ -8565,7 +7383,11 @@
    "shows": "objects: clothing",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 327,
@@ -8591,7 +7413,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 328,
@@ -8613,7 +7439,11 @@
    "shows": "travel-places: place-other",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 329,
@@ -8640,7 +7470,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 330,
@@ -8664,7 +7498,11 @@
    "basis": "name+gloss",
    "why": [
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 331,
@@ -8692,7 +7530,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 332,
@@ -8721,7 +7563,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 333,
@@ -8747,7 +7593,11 @@
    "why": [
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 334,
@@ -8771,7 +7621,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 335,
@@ -8796,7 +7650,11 @@
    "basis": "name+gloss",
    "why": [
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 336,
@@ -8826,7 +7684,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 337,
@@ -8848,7 +7710,11 @@
    "shows": "smileys-emotion: face-sleepy",
    "score": 90,
    "basis": "name",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 338,
@@ -8874,7 +7740,11 @@
    "why": [
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 339,
@@ -8901,7 +7771,12 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "change",
+    "to": "deciduous tree",
+    "by": "both"
+   }
   },
   {
    "i": 340,
@@ -8923,7 +7798,11 @@
    "shows": "travel-places: place-building",
    "score": 100,
    "basis": "name+gloss",
-   "why": []
+   "why": [],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 341,
@@ -8950,7 +7829,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 342,
@@ -8978,7 +7861,11 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 343,
@@ -9005,7 +7892,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 344,
@@ -9032,7 +7923,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 345,
@@ -9056,7 +7951,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 346,
@@ -9086,7 +7985,11 @@
    "why": [
     "one-gloss-match",
     "not-the-first-sense"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 347,
@@ -9110,7 +8013,11 @@
    "basis": "gloss",
    "why": [
     "one-gloss-match"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 348,
@@ -9135,7 +8042,11 @@
    "why": [
     "one-gloss-match",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 349,
@@ -9161,7 +8072,11 @@
    "why": [
     "one-gloss-match",
     "several-senses"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
   },
   {
    "i": 350,
@@ -9190,7 +8105,11 @@
     "one-gloss-match",
     "several-senses",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "accept",
+    "by": "both"
+   }
   },
   {
    "i": 351,
@@ -9219,7 +8138,2347 @@
     "one-gloss-match",
     "not-the-first-sense",
     "shared-picture"
-   ]
+   ],
+   "decision": {
+    "v": "remove",
+    "by": "both"
+   }
+  }
+ ],
+ "a": [
+  {
+   "i": 86,
+   "v": "accept"
+  },
+  {
+   "i": 87,
+   "v": "change",
+   "to": "tumbler glass",
+   "r": "science glassware, not drinking glass"
+  },
+  {
+   "i": 88,
+   "v": "remove",
+   "r": "computer copy icon, not photocopy"
+  },
+  {
+   "i": 89,
+   "v": "accept"
+  },
+  {
+   "i": 90,
+   "v": "accept"
+  },
+  {
+   "i": 91,
+   "v": "accept"
+  },
+  {
+   "i": 92,
+   "v": "accept"
+  },
+  {
+   "i": 93,
+   "v": "remove",
+   "r": "too abstract for 一緒"
+  },
+  {
+   "i": 94,
+   "v": "remove",
+   "r": "hard (solid), not hard of hearing"
+  },
+  {
+   "i": 95,
+   "v": "accept"
+  },
+  {
+   "i": 96,
+   "v": "accept"
+  },
+  {
+   "i": 97,
+   "v": "accept"
+  },
+  {
+   "i": 98,
+   "v": "remove",
+   "r": "too abstract; どれどれ mostly 'let me see'"
+  },
+  {
+   "i": 99,
+   "v": "accept"
+  },
+  {
+   "i": 100,
+   "v": "accept"
+  },
+  {
+   "i": 101,
+   "v": "remove",
+   "r": "beginners learn 階 as floor"
+  },
+  {
+   "i": 102,
+   "v": "accept"
+  },
+  {
+   "i": 103,
+   "v": "accept"
+  },
+  {
+   "i": 104,
+   "v": "accept"
+  },
+  {
+   "i": 105,
+   "v": "accept"
+  },
+  {
+   "i": 106,
+   "v": "accept"
+  },
+  {
+   "i": 107,
+   "v": "accept"
+  },
+  {
+   "i": 108,
+   "v": "remove",
+   "r": "nimble not shown"
+  },
+  {
+   "i": 109,
+   "v": "remove",
+   "r": "no such sense"
+  },
+  {
+   "i": 110,
+   "v": "remove",
+   "r": "fast is not light"
+  },
+  {
+   "i": 111,
+   "v": "accept"
+  },
+  {
+   "i": 112,
+   "v": "accept"
+  },
+  {
+   "i": 113,
+   "v": "accept"
+  },
+  {
+   "i": 114,
+   "v": "accept"
+  },
+  {
+   "i": 115,
+   "v": "accept"
+  },
+  {
+   "i": 116,
+   "v": "accept"
+  },
+  {
+   "i": 117,
+   "v": "accept"
+  },
+  {
+   "i": 118,
+   "v": "accept"
+  },
+  {
+   "i": 119,
+   "v": "accept"
+  },
+  {
+   "i": 120,
+   "v": "accept"
+  },
+  {
+   "i": 121,
+   "v": "accept"
+  },
+  {
+   "i": 122,
+   "v": "accept"
+  },
+  {
+   "i": 123,
+   "v": "accept"
+  },
+  {
+   "i": 124,
+   "v": "accept"
+  },
+  {
+   "i": 125,
+   "v": "accept"
+  },
+  {
+   "i": 126,
+   "v": "accept"
+  },
+  {
+   "i": 127,
+   "v": "accept"
+  },
+  {
+   "i": 128,
+   "v": "change",
+   "to": "student",
+   "r": "eye pupil, not schoolchild"
+  },
+  {
+   "i": 129,
+   "v": "accept"
+  },
+  {
+   "i": 130,
+   "v": "accept"
+  },
+  {
+   "i": 131,
+   "v": "accept"
+  },
+  {
+   "i": 132,
+   "v": "remove",
+   "r": "fat person, not thick; misleading"
+  },
+  {
+   "i": 133,
+   "v": "remove",
+   "r": "deep water, not deep voice"
+  },
+  {
+   "i": 134,
+   "v": "accept"
+  },
+  {
+   "i": 135,
+   "v": "remove",
+   "r": "short person, not short length"
+  },
+  {
+   "i": 136,
+   "v": "accept"
+  },
+  {
+   "i": 137,
+   "v": "accept"
+  },
+  {
+   "i": 138,
+   "v": "accept"
+  },
+  {
+   "i": 139,
+   "v": "remove",
+   "r": "deep, not low voice"
+  },
+  {
+   "i": 140,
+   "v": "remove",
+   "r": "field not garden"
+  },
+  {
+   "i": 141,
+   "v": "accept"
+  },
+  {
+   "i": 142,
+   "v": "remove",
+   "r": "salt not shown as sense"
+  },
+  {
+   "i": 143,
+   "v": "accept"
+  },
+  {
+   "i": 144,
+   "v": "accept"
+  },
+  {
+   "i": 145,
+   "v": "remove",
+   "r": "obscure sense"
+  },
+  {
+   "i": 146,
+   "v": "accept"
+  },
+  {
+   "i": 147,
+   "v": "remove",
+   "r": "temper not shown"
+  },
+  {
+   "i": 148,
+   "v": "remove",
+   "r": "hot topic not shown"
+  },
+  {
+   "i": 149,
+   "v": "remove",
+   "r": "thin person, not thin object"
+  },
+  {
+   "i": 150,
+   "v": "accept"
+  },
+  {
+   "i": 151,
+   "v": "accept"
+  },
+  {
+   "i": 152,
+   "v": "accept"
+  },
+  {
+   "i": 153,
+   "v": "accept"
+  },
+  {
+   "i": 154,
+   "v": "remove",
+   "r": "horse stable, not sumo stable"
+  },
+  {
+   "i": 155,
+   "v": "accept"
+  },
+  {
+   "i": 156,
+   "v": "accept"
+  },
+  {
+   "i": 157,
+   "v": "remove",
+   "r": "too vague"
+  },
+  {
+   "i": 158,
+   "v": "accept"
+  },
+  {
+   "i": 159,
+   "v": "accept"
+  },
+  {
+   "i": 160,
+   "v": "remove",
+   "r": "next in sequence, not next to"
+  },
+  {
+   "i": 161,
+   "v": "accept"
+  },
+  {
+   "i": 162,
+   "v": "accept"
+  },
+  {
+   "i": 163,
+   "v": "accept"
+  },
+  {
+   "i": 164,
+   "v": "remove",
+   "r": "top not 頭"
+  },
+  {
+   "i": 165,
+   "v": "accept"
+  },
+  {
+   "i": 166,
+   "v": "accept"
+  },
+  {
+   "i": 167,
+   "v": "change",
+   "to": "railway car",
+   "r": "road car, not train car"
+  },
+  {
+   "i": 168,
+   "v": "accept"
+  },
+  {
+   "i": 169,
+   "v": "accept"
+  },
+  {
+   "i": 170,
+   "v": "accept"
+  },
+  {
+   "i": 171,
+   "v": "accept"
+  },
+  {
+   "i": 172,
+   "v": "accept"
+  },
+  {
+   "i": 173,
+   "v": "accept"
+  },
+  {
+   "i": 174,
+   "v": "accept"
+  },
+  {
+   "i": 175,
+   "v": "accept"
+  },
+  {
+   "i": 176,
+   "v": "accept"
+  },
+  {
+   "i": 177,
+   "v": "accept"
+  },
+  {
+   "i": 178,
+   "v": "accept"
+  },
+  {
+   "i": 179,
+   "v": "accept"
+  },
+  {
+   "i": 180,
+   "v": "accept"
+  },
+  {
+   "i": 181,
+   "v": "accept"
+  },
+  {
+   "i": 182,
+   "v": "accept"
+  },
+  {
+   "i": 183,
+   "v": "accept"
+  },
+  {
+   "i": 184,
+   "v": "accept"
+  },
+  {
+   "i": 185,
+   "v": "accept"
+  },
+  {
+   "i": 186,
+   "v": "remove",
+   "r": "department sense not shown"
+  },
+  {
+   "i": 187,
+   "v": "accept"
+  },
+  {
+   "i": 188,
+   "v": "accept"
+  },
+  {
+   "i": 189,
+   "v": "accept"
+  },
+  {
+   "i": 190,
+   "v": "accept"
+  },
+  {
+   "i": 191,
+   "v": "accept"
+  },
+  {
+   "i": 192,
+   "v": "accept"
+  },
+  {
+   "i": 193,
+   "v": "accept"
+  },
+  {
+   "i": 194,
+   "v": "accept"
+  },
+  {
+   "i": 195,
+   "v": "accept"
+  },
+  {
+   "i": 196,
+   "v": "accept"
+  },
+  {
+   "i": 197,
+   "v": "accept"
+  },
+  {
+   "i": 198,
+   "v": "accept"
+  },
+  {
+   "i": 199,
+   "v": "accept"
+  },
+  {
+   "i": 200,
+   "v": "accept"
+  },
+  {
+   "i": 201,
+   "v": "accept"
+  },
+  {
+   "i": 202,
+   "v": "accept"
+  },
+  {
+   "i": 203,
+   "v": "remove",
+   "r": "regional sense not shown"
+  },
+  {
+   "i": 204,
+   "v": "accept"
+  },
+  {
+   "i": 205,
+   "v": "accept"
+  },
+  {
+   "i": 206,
+   "v": "remove",
+   "r": "memo not postcard"
+  },
+  {
+   "i": 207,
+   "v": "accept"
+  },
+  {
+   "i": 208,
+   "v": "accept"
+  },
+  {
+   "i": 209,
+   "v": "remove",
+   "r": "weather fog, not fogged glass"
+  },
+  {
+   "i": 210,
+   "v": "accept"
+  },
+  {
+   "i": 211,
+   "v": "remove",
+   "r": "wristwatch, not guard watch"
+  },
+  {
+   "i": 212,
+   "v": "accept"
+  },
+  {
+   "i": 213,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 214,
+   "v": "accept"
+  },
+  {
+   "i": 215,
+   "v": "accept"
+  },
+  {
+   "i": 216,
+   "v": "accept"
+  },
+  {
+   "i": 217,
+   "v": "accept"
+  },
+  {
+   "i": 218,
+   "v": "accept"
+  },
+  {
+   "i": 219,
+   "v": "accept"
+  },
+  {
+   "i": 220,
+   "v": "accept"
+  },
+  {
+   "i": 221,
+   "v": "accept"
+  },
+  {
+   "i": 222,
+   "v": "remove",
+   "r": "stereoscopic not shown"
+  },
+  {
+   "i": 223,
+   "v": "remove",
+   "r": "beginners learn part-time job"
+  },
+  {
+   "i": 224,
+   "v": "accept"
+  },
+  {
+   "i": 225,
+   "v": "remove",
+   "r": "musical dynamic not shown"
+  },
+  {
+   "i": 226,
+   "v": "remove",
+   "r": "spreading butter, not spreading fire"
+  },
+  {
+   "i": 227,
+   "v": "remove",
+   "r": "medicine item, not medical science"
+  },
+  {
+   "i": 228,
+   "v": "accept"
+  },
+  {
+   "i": 229,
+   "v": "remove",
+   "r": "no such sense"
+  },
+  {
+   "i": 230,
+   "v": "remove",
+   "r": "no such sense"
+  },
+  {
+   "i": 231,
+   "v": "remove",
+   "r": "surgery, not machine operation"
+  },
+  {
+   "i": 232,
+   "v": "accept"
+  },
+  {
+   "i": 233,
+   "v": "accept"
+  },
+  {
+   "i": 234,
+   "v": "accept"
+  },
+  {
+   "i": 235,
+   "v": "accept"
+  },
+  {
+   "i": 236,
+   "v": "remove",
+   "r": "breaking a bill not shown"
+  },
+  {
+   "i": 237,
+   "v": "accept"
+  },
+  {
+   "i": 238,
+   "v": "accept"
+  },
+  {
+   "i": 239,
+   "v": "accept"
+  },
+  {
+   "i": 240,
+   "v": "accept"
+  },
+  {
+   "i": 241,
+   "v": "accept"
+  },
+  {
+   "i": 242,
+   "v": "remove",
+   "r": "painting, not craft/skill"
+  },
+  {
+   "i": 243,
+   "v": "remove",
+   "r": "sour taste, not sour expression"
+  },
+  {
+   "i": 244,
+   "v": "accept"
+  },
+  {
+   "i": 245,
+   "v": "remove",
+   "r": "strong person, not firm"
+  },
+  {
+   "i": 246,
+   "v": "remove",
+   "r": "hard material, not difficult"
+  },
+  {
+   "i": 247,
+   "v": "change",
+   "to": "person bowing",
+   "r": "ribbon bow, not bowing"
+  },
+  {
+   "i": 248,
+   "v": "remove",
+   "r": "light weight, not light (illumination)"
+  },
+  {
+   "i": 249,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 250,
+   "v": "accept"
+  },
+  {
+   "i": 251,
+   "v": "accept"
+  },
+  {
+   "i": 252,
+   "v": "remove",
+   "r": "ear picture misleads for humble 伺う"
+  },
+  {
+   "i": 253,
+   "v": "accept"
+  },
+  {
+   "i": 254,
+   "v": "accept"
+  },
+  {
+   "i": 255,
+   "v": "accept"
+  },
+  {
+   "i": 256,
+   "v": "remove",
+   "r": "temple of the head, not Buddhist temple"
+  },
+  {
+   "i": 257,
+   "v": "accept"
+  },
+  {
+   "i": 258,
+   "v": "accept"
+  },
+  {
+   "i": 259,
+   "v": "accept"
+  },
+  {
+   "i": 260,
+   "v": "accept"
+  },
+  {
+   "i": 261,
+   "v": "remove",
+   "r": "room shows another sense"
+  },
+  {
+   "i": 262,
+   "v": "accept"
+  },
+  {
+   "i": 263,
+   "v": "remove",
+   "r": "no such sense"
+  },
+  {
+   "i": 264,
+   "v": "accept"
+  },
+  {
+   "i": 265,
+   "v": "remove",
+   "r": "figurative sense not shown"
+  },
+  {
+   "i": 266,
+   "v": "remove",
+   "r": "compass west, not Western countries"
+  },
+  {
+   "i": 267,
+   "v": "accept"
+  },
+  {
+   "i": 268,
+   "v": "accept"
+  },
+  {
+   "i": 269,
+   "v": "accept"
+  },
+  {
+   "i": 270,
+   "v": "remove",
+   "r": "short person, not early"
+  },
+  {
+   "i": 271,
+   "v": "accept"
+  },
+  {
+   "i": 272,
+   "v": "accept"
+  },
+  {
+   "i": 273,
+   "v": "remove",
+   "r": "inappropriate"
+  },
+  {
+   "i": 274,
+   "v": "remove",
+   "r": "no such sense"
+  },
+  {
+   "i": 275,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 276,
+   "v": "accept"
+  },
+  {
+   "i": 277,
+   "v": "accept"
+  },
+  {
+   "i": 278,
+   "v": "remove",
+   "r": "beginners learn tool"
+  },
+  {
+   "i": 279,
+   "v": "remove",
+   "r": "letter I is wrong"
+  },
+  {
+   "i": 280,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 281,
+   "v": "accept"
+  },
+  {
+   "i": 282,
+   "v": "remove",
+   "r": "body front, not building front"
+  },
+  {
+   "i": 283,
+   "v": "accept"
+  },
+  {
+   "i": 284,
+   "v": "accept"
+  },
+  {
+   "i": 285,
+   "v": "accept"
+  },
+  {
+   "i": 286,
+   "v": "accept"
+  },
+  {
+   "i": 287,
+   "v": "accept"
+  },
+  {
+   "i": 288,
+   "v": "remove",
+   "r": "flat shape, not musical flat"
+  },
+  {
+   "i": 289,
+   "v": "remove",
+   "r": "direction down, not feathers"
+  },
+  {
+   "i": 290,
+   "v": "accept"
+  },
+  {
+   "i": 291,
+   "v": "remove",
+   "r": "wrong"
+  },
+  {
+   "i": 292,
+   "v": "remove",
+   "r": "no such sense"
+  },
+  {
+   "i": 293,
+   "v": "remove",
+   "r": "no such sense"
+  },
+  {
+   "i": 294,
+   "v": "accept"
+  },
+  {
+   "i": 295,
+   "v": "accept"
+  },
+  {
+   "i": 296,
+   "v": "remove",
+   "r": "computer connection, not train connection"
+  },
+  {
+   "i": 297,
+   "v": "remove",
+   "r": "computer connection, too vague"
+  },
+  {
+   "i": 298,
+   "v": "accept"
+  },
+  {
+   "i": 299,
+   "v": "accept"
+  },
+  {
+   "i": 300,
+   "v": "accept"
+  },
+  {
+   "i": 301,
+   "v": "accept"
+  },
+  {
+   "i": 302,
+   "v": "accept"
+  },
+  {
+   "i": 303,
+   "v": "accept"
+  },
+  {
+   "i": 304,
+   "v": "accept"
+  },
+  {
+   "i": 305,
+   "v": "accept"
+  },
+  {
+   "i": 306,
+   "v": "remove",
+   "r": "kitchen melting, not metal"
+  },
+  {
+   "i": 307,
+   "v": "accept"
+  },
+  {
+   "i": 308,
+   "v": "accept"
+  },
+  {
+   "i": 309,
+   "v": "accept"
+  },
+  {
+   "i": 310,
+   "v": "accept"
+  },
+  {
+   "i": 311,
+   "v": "accept"
+  },
+  {
+   "i": 312,
+   "v": "accept"
+  },
+  {
+   "i": 313,
+   "v": "accept"
+  },
+  {
+   "i": 314,
+   "v": "accept"
+  },
+  {
+   "i": 315,
+   "v": "accept"
+  },
+  {
+   "i": 316,
+   "v": "accept"
+  },
+  {
+   "i": 317,
+   "v": "accept"
+  },
+  {
+   "i": 318,
+   "v": "accept"
+  },
+  {
+   "i": 319,
+   "v": "accept"
+  },
+  {
+   "i": 320,
+   "v": "accept"
+  },
+  {
+   "i": 321,
+   "v": "accept"
+  },
+  {
+   "i": 322,
+   "v": "accept"
+  },
+  {
+   "i": 323,
+   "v": "accept"
+  },
+  {
+   "i": 324,
+   "v": "accept"
+  },
+  {
+   "i": 325,
+   "v": "accept"
+  },
+  {
+   "i": 326,
+   "v": "accept"
+  },
+  {
+   "i": 327,
+   "v": "accept"
+  },
+  {
+   "i": 328,
+   "v": "accept"
+  },
+  {
+   "i": 329,
+   "v": "accept"
+  },
+  {
+   "i": 330,
+   "v": "accept"
+  },
+  {
+   "i": 331,
+   "v": "accept"
+  },
+  {
+   "i": 332,
+   "v": "remove",
+   "r": "ninja is obscure slang sense"
+  },
+  {
+   "i": 333,
+   "v": "accept"
+  },
+  {
+   "i": 334,
+   "v": "accept"
+  },
+  {
+   "i": 335,
+   "v": "accept"
+  },
+  {
+   "i": 336,
+   "v": "accept"
+  },
+  {
+   "i": 337,
+   "v": "accept"
+  },
+  {
+   "i": 338,
+   "v": "accept"
+  },
+  {
+   "i": 339,
+   "v": "change",
+   "to": "deciduous tree",
+   "r": "logs, not woods"
+  },
+  {
+   "i": 340,
+   "v": "accept"
+  },
+  {
+   "i": 341,
+   "v": "remove",
+   "r": "paper receipt, not receiving"
+  },
+  {
+   "i": 342,
+   "v": "remove",
+   "r": "wrong"
+  },
+  {
+   "i": 343,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 344,
+   "v": "accept"
+  },
+  {
+   "i": 345,
+   "v": "accept"
+  },
+  {
+   "i": 346,
+   "v": "remove",
+   "r": "radio over not shown"
+  },
+  {
+   "i": 347,
+   "v": "accept"
+  },
+  {
+   "i": 348,
+   "v": "remove",
+   "r": "soil, not sports ground"
+  },
+  {
+   "i": 349,
+   "v": "remove",
+   "r": "bus, not sports coach"
+  },
+  {
+   "i": 350,
+   "v": "accept"
+  },
+  {
+   "i": 351,
+   "v": "remove",
+   "r": "soccer goal, not objective"
+  }
+ ],
+ "b": [
+  {
+   "i": 86,
+   "v": "accept"
+  },
+  {
+   "i": 87,
+   "v": "change",
+   "to": "tumbler glass",
+   "r": "lab glass, not drinking glass"
+  },
+  {
+   "i": 88,
+   "v": "remove",
+   "r": "computer copy icon too abstract for photocopy"
+  },
+  {
+   "i": 89,
+   "v": "accept"
+  },
+  {
+   "i": 90,
+   "v": "accept"
+  },
+  {
+   "i": 91,
+   "v": "accept"
+  },
+  {
+   "i": 92,
+   "v": "accept"
+  },
+  {
+   "i": 93,
+   "v": "accept"
+  },
+  {
+   "i": 94,
+   "v": "remove",
+   "r": "'hard' picture unrelated to hard of hearing"
+  },
+  {
+   "i": 95,
+   "v": "accept"
+  },
+  {
+   "i": 96,
+   "v": "accept"
+  },
+  {
+   "i": 97,
+   "v": "accept"
+  },
+  {
+   "i": 98,
+   "v": "remove",
+   "r": "どれどれ mainly 'let me see'; abstract question symbol"
+  },
+  {
+   "i": 99,
+   "v": "accept"
+  },
+  {
+   "i": 100,
+   "v": "accept"
+  },
+  {
+   "i": 101,
+   "v": "accept"
+  },
+  {
+   "i": 102,
+   "v": "accept"
+  },
+  {
+   "i": 103,
+   "v": "accept"
+  },
+  {
+   "i": 104,
+   "v": "accept"
+  },
+  {
+   "i": 105,
+   "v": "accept"
+  },
+  {
+   "i": 106,
+   "v": "accept"
+  },
+  {
+   "i": 107,
+   "v": "accept"
+  },
+  {
+   "i": 108,
+   "v": "remove",
+   "r": "nimble sense not shown"
+  },
+  {
+   "i": 109,
+   "v": "remove",
+   "r": "no sense 7"
+  },
+  {
+   "i": 110,
+   "v": "remove",
+   "r": "no sense 8"
+  },
+  {
+   "i": 111,
+   "v": "accept"
+  },
+  {
+   "i": 112,
+   "v": "accept"
+  },
+  {
+   "i": 113,
+   "v": "accept"
+  },
+  {
+   "i": 114,
+   "v": "accept"
+  },
+  {
+   "i": 115,
+   "v": "accept"
+  },
+  {
+   "i": 116,
+   "v": "accept"
+  },
+  {
+   "i": 117,
+   "v": "accept"
+  },
+  {
+   "i": 118,
+   "v": "accept"
+  },
+  {
+   "i": 119,
+   "v": "accept"
+  },
+  {
+   "i": 120,
+   "v": "accept"
+  },
+  {
+   "i": 121,
+   "v": "accept"
+  },
+  {
+   "i": 122,
+   "v": "accept"
+  },
+  {
+   "i": 123,
+   "v": "accept"
+  },
+  {
+   "i": 124,
+   "v": "accept"
+  },
+  {
+   "i": 125,
+   "v": "accept"
+  },
+  {
+   "i": 126,
+   "v": "accept"
+  },
+  {
+   "i": 127,
+   "v": "accept"
+  },
+  {
+   "i": 128,
+   "v": "change",
+   "to": "student",
+   "r": "eye pupil, wrong sense"
+  },
+  {
+   "i": 129,
+   "v": "accept"
+  },
+  {
+   "i": 130,
+   "v": "accept"
+  },
+  {
+   "i": 131,
+   "v": "accept"
+  },
+  {
+   "i": 132,
+   "v": "remove",
+   "r": "fat person misleads; 太い is thick objects"
+  },
+  {
+   "i": 133,
+   "v": "remove",
+   "r": "depth picture not deep voice"
+  },
+  {
+   "i": 134,
+   "v": "accept"
+  },
+  {
+   "i": 135,
+   "v": "remove",
+   "r": "short person shows height, not 短い length"
+  },
+  {
+   "i": 136,
+   "v": "accept"
+  },
+  {
+   "i": 137,
+   "v": "accept"
+  },
+  {
+   "i": 138,
+   "v": "accept"
+  },
+  {
+   "i": 139,
+   "v": "remove",
+   "r": "depth picture not deep voice"
+  },
+  {
+   "i": 140,
+   "v": "remove",
+   "r": "field picture does not teach abstract sense"
+  },
+  {
+   "i": 141,
+   "v": "accept"
+  },
+  {
+   "i": 142,
+   "v": "remove",
+   "r": "salt picture is not marinating"
+  },
+  {
+   "i": 143,
+   "v": "accept"
+  },
+  {
+   "i": 144,
+   "v": "accept"
+  },
+  {
+   "i": 145,
+   "v": "remove",
+   "r": "archaic sense; picture unrelated to difficult"
+  },
+  {
+   "i": 146,
+   "v": "accept"
+  },
+  {
+   "i": 147,
+   "v": "remove",
+   "r": "hot temper not shown"
+  },
+  {
+   "i": 148,
+   "v": "remove",
+   "r": "hot topic not shown"
+  },
+  {
+   "i": 149,
+   "v": "remove",
+   "r": "thin person misleads; 薄い is thin objects"
+  },
+  {
+   "i": 150,
+   "v": "accept"
+  },
+  {
+   "i": 151,
+   "v": "accept"
+  },
+  {
+   "i": 152,
+   "v": "accept"
+  },
+  {
+   "i": 153,
+   "v": "accept"
+  },
+  {
+   "i": 154,
+   "v": "remove",
+   "r": "animal stable, not sumo stable"
+  },
+  {
+   "i": 155,
+   "v": "accept"
+  },
+  {
+   "i": 156,
+   "v": "accept"
+  },
+  {
+   "i": 157,
+   "v": "remove",
+   "r": "position 'side' not edge of a shape"
+  },
+  {
+   "i": 158,
+   "v": "accept"
+  },
+  {
+   "i": 159,
+   "v": "accept"
+  },
+  {
+   "i": 160,
+   "v": "accept"
+  },
+  {
+   "i": 161,
+   "v": "accept"
+  },
+  {
+   "i": 162,
+   "v": "accept"
+  },
+  {
+   "i": 163,
+   "v": "accept"
+  },
+  {
+   "i": 164,
+   "v": "remove",
+   "r": "abstract top position, not head"
+  },
+  {
+   "i": 165,
+   "v": "accept"
+  },
+  {
+   "i": 166,
+   "v": "accept"
+  },
+  {
+   "i": 167,
+   "v": "remove",
+   "r": "road car, not train car"
+  },
+  {
+   "i": 168,
+   "v": "accept"
+  },
+  {
+   "i": 169,
+   "v": "accept"
+  },
+  {
+   "i": 170,
+   "v": "accept"
+  },
+  {
+   "i": 171,
+   "v": "accept"
+  },
+  {
+   "i": 172,
+   "v": "accept"
+  },
+  {
+   "i": 173,
+   "v": "accept"
+  },
+  {
+   "i": 174,
+   "v": "accept"
+  },
+  {
+   "i": 175,
+   "v": "accept"
+  },
+  {
+   "i": 176,
+   "v": "accept"
+  },
+  {
+   "i": 177,
+   "v": "accept"
+  },
+  {
+   "i": 178,
+   "v": "accept"
+  },
+  {
+   "i": 179,
+   "v": "accept"
+  },
+  {
+   "i": 180,
+   "v": "accept"
+  },
+  {
+   "i": 181,
+   "v": "accept"
+  },
+  {
+   "i": 182,
+   "v": "accept"
+  },
+  {
+   "i": 183,
+   "v": "accept"
+  },
+  {
+   "i": 184,
+   "v": "accept"
+  },
+  {
+   "i": 185,
+   "v": "accept"
+  },
+  {
+   "i": 186,
+   "v": "remove",
+   "r": "department store is not 'department'"
+  },
+  {
+   "i": 187,
+   "v": "accept"
+  },
+  {
+   "i": 188,
+   "v": "accept"
+  },
+  {
+   "i": 189,
+   "v": "accept"
+  },
+  {
+   "i": 190,
+   "v": "accept"
+  },
+  {
+   "i": 191,
+   "v": "accept"
+  },
+  {
+   "i": 192,
+   "v": "accept"
+  },
+  {
+   "i": 193,
+   "v": "accept"
+  },
+  {
+   "i": 194,
+   "v": "accept"
+  },
+  {
+   "i": 195,
+   "v": "accept"
+  },
+  {
+   "i": 196,
+   "v": "accept"
+  },
+  {
+   "i": 197,
+   "v": "accept"
+  },
+  {
+   "i": 198,
+   "v": "accept"
+  },
+  {
+   "i": 199,
+   "v": "accept"
+  },
+  {
+   "i": 200,
+   "v": "accept"
+  },
+  {
+   "i": 201,
+   "v": "accept"
+  },
+  {
+   "i": 202,
+   "v": "accept"
+  },
+  {
+   "i": 203,
+   "v": "remove",
+   "r": "compass north not 'the North'"
+  },
+  {
+   "i": 204,
+   "v": "accept"
+  },
+  {
+   "i": 205,
+   "v": "accept"
+  },
+  {
+   "i": 206,
+   "v": "accept"
+  },
+  {
+   "i": 207,
+   "v": "accept"
+  },
+  {
+   "i": 208,
+   "v": "accept"
+  },
+  {
+   "i": 209,
+   "v": "remove",
+   "r": "weather fog, not fogged mirror"
+  },
+  {
+   "i": 210,
+   "v": "accept"
+  },
+  {
+   "i": 211,
+   "v": "remove",
+   "r": "wristwatch, wrong sense of watch"
+  },
+  {
+   "i": 212,
+   "v": "accept"
+  },
+  {
+   "i": 213,
+   "v": "remove",
+   "r": "abstract adverb"
+  },
+  {
+   "i": 214,
+   "v": "accept"
+  },
+  {
+   "i": 215,
+   "v": "accept"
+  },
+  {
+   "i": 216,
+   "v": "accept"
+  },
+  {
+   "i": 217,
+   "v": "accept"
+  },
+  {
+   "i": 218,
+   "v": "accept"
+  },
+  {
+   "i": 219,
+   "v": "accept"
+  },
+  {
+   "i": 220,
+   "v": "accept"
+  },
+  {
+   "i": 221,
+   "v": "accept"
+  },
+  {
+   "i": 222,
+   "v": "accept"
+  },
+  {
+   "i": 223,
+   "v": "remove",
+   "r": "abstract 'part'; beginners learn part-time job"
+  },
+  {
+   "i": 224,
+   "v": "accept"
+  },
+  {
+   "i": 225,
+   "v": "remove",
+   "r": "musical dynamic not shown"
+  },
+  {
+   "i": 226,
+   "v": "remove",
+   "r": "spreading butter, wrong sense"
+  },
+  {
+   "i": 227,
+   "v": "remove",
+   "r": "medicine bottle, not medical science"
+  },
+  {
+   "i": 228,
+   "v": "accept"
+  },
+  {
+   "i": 229,
+   "v": "remove",
+   "r": "no sense 7"
+  },
+  {
+   "i": 230,
+   "v": "remove",
+   "r": "no sense 8"
+  },
+  {
+   "i": 231,
+   "v": "remove",
+   "r": "surgery picture, wrong sense"
+  },
+  {
+   "i": 232,
+   "v": "accept"
+  },
+  {
+   "i": 233,
+   "v": "accept"
+  },
+  {
+   "i": 234,
+   "v": "accept"
+  },
+  {
+   "i": 235,
+   "v": "accept"
+  },
+  {
+   "i": 236,
+   "v": "remove",
+   "r": "breaking a bill not shown"
+  },
+  {
+   "i": 237,
+   "v": "accept"
+  },
+  {
+   "i": 238,
+   "v": "accept"
+  },
+  {
+   "i": 239,
+   "v": "accept"
+  },
+  {
+   "i": 240,
+   "v": "accept"
+  },
+  {
+   "i": 241,
+   "v": "accept"
+  },
+  {
+   "i": 242,
+   "v": "remove",
+   "r": "painting, not craft/technique"
+  },
+  {
+   "i": 243,
+   "v": "remove",
+   "r": "sour taste, not sour expression"
+  },
+  {
+   "i": 244,
+   "v": "accept"
+  },
+  {
+   "i": 245,
+   "v": "remove",
+   "r": "strong person, wrong sense"
+  },
+  {
+   "i": 246,
+   "v": "remove",
+   "r": "hard texture, not difficult"
+  },
+  {
+   "i": 247,
+   "v": "change",
+   "to": "person bowing",
+   "r": "ribbon bow, wrong sense"
+  },
+  {
+   "i": 248,
+   "v": "remove",
+   "r": "weight 'light', not illumination"
+  },
+  {
+   "i": 249,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 250,
+   "v": "accept"
+  },
+  {
+   "i": 251,
+   "v": "accept"
+  },
+  {
+   "i": 252,
+   "v": "accept"
+  },
+  {
+   "i": 253,
+   "v": "accept"
+  },
+  {
+   "i": 254,
+   "v": "accept"
+  },
+  {
+   "i": 255,
+   "v": "accept"
+  },
+  {
+   "i": 256,
+   "v": "remove",
+   "r": "body-part temple; Buddhist temple not available"
+  },
+  {
+   "i": 257,
+   "v": "accept"
+  },
+  {
+   "i": 258,
+   "v": "accept"
+  },
+  {
+   "i": 259,
+   "v": "accept"
+  },
+  {
+   "i": 260,
+   "v": "accept"
+  },
+  {
+   "i": 261,
+   "v": "remove",
+   "r": "room picture, not space"
+  },
+  {
+   "i": 262,
+   "v": "accept"
+  },
+  {
+   "i": 263,
+   "v": "remove",
+   "r": "no sense 8"
+  },
+  {
+   "i": 264,
+   "v": "accept"
+  },
+  {
+   "i": 265,
+   "v": "remove",
+   "r": "figurative puppet not shown"
+  },
+  {
+   "i": 266,
+   "v": "remove",
+   "r": "compass west, not the West"
+  },
+  {
+   "i": 267,
+   "v": "accept"
+  },
+  {
+   "i": 268,
+   "v": "accept"
+  },
+  {
+   "i": 269,
+   "v": "accept"
+  },
+  {
+   "i": 270,
+   "v": "remove",
+   "r": "short person, not short time"
+  },
+  {
+   "i": 271,
+   "v": "accept"
+  },
+  {
+   "i": 272,
+   "v": "accept"
+  },
+  {
+   "i": 273,
+   "v": "remove",
+   "r": "inappropriate for beginners"
+  },
+  {
+   "i": 274,
+   "v": "remove",
+   "r": "no sense 10"
+  },
+  {
+   "i": 275,
+   "v": "remove",
+   "r": "too abstract"
+  },
+  {
+   "i": 276,
+   "v": "accept"
+  },
+  {
+   "i": 277,
+   "v": "accept"
+  },
+  {
+   "i": 278,
+   "v": "accept"
+  },
+  {
+   "i": 279,
+   "v": "remove",
+   "r": "letter I, not うち"
+  },
+  {
+   "i": 280,
+   "v": "remove",
+   "r": "abstract 'in' for figurative sense"
+  },
+  {
+   "i": 281,
+   "v": "accept"
+  },
+  {
+   "i": 282,
+   "v": "remove",
+   "r": "body front, not building front"
+  },
+  {
+   "i": 283,
+   "v": "accept"
+  },
+  {
+   "i": 284,
+   "v": "accept"
+  },
+  {
+   "i": 285,
+   "v": "accept"
+  },
+  {
+   "i": 286,
+   "v": "accept"
+  },
+  {
+   "i": 287,
+   "v": "accept"
+  },
+  {
+   "i": 288,
+   "v": "remove",
+   "r": "flat shape, not musical flat"
+  },
+  {
+   "i": 289,
+   "v": "change",
+   "to": "feather",
+   "r": "direction 'down', wrong sense"
+  },
+  {
+   "i": 290,
+   "v": "accept"
+  },
+  {
+   "i": 291,
+   "v": "remove",
+   "r": "abstract, wrong sense"
+  },
+  {
+   "i": 292,
+   "v": "remove",
+   "r": "no sense 7"
+  },
+  {
+   "i": 293,
+   "v": "remove",
+   "r": "no sense 9"
+  },
+  {
+   "i": 294,
+   "v": "accept"
+  },
+  {
+   "i": 295,
+   "v": "accept"
+  },
+  {
+   "i": 296,
+   "v": "remove",
+   "r": "computer connection, not train connection"
+  },
+  {
+   "i": 297,
+   "v": "remove",
+   "r": "computer connection, not relation"
+  },
+  {
+   "i": 298,
+   "v": "accept"
+  },
+  {
+   "i": 299,
+   "v": "accept"
+  },
+  {
+   "i": 300,
+   "v": "accept"
+  },
+  {
+   "i": 301,
+   "v": "accept"
+  },
+  {
+   "i": 302,
+   "v": "accept"
+  },
+  {
+   "i": 303,
+   "v": "accept"
+  },
+  {
+   "i": 304,
+   "v": "accept"
+  },
+  {
+   "i": 305,
+   "v": "accept"
+  },
+  {
+   "i": 306,
+   "v": "remove",
+   "r": "kitchen melting, not metal"
+  },
+  {
+   "i": 307,
+   "v": "accept"
+  },
+  {
+   "i": 308,
+   "v": "accept"
+  },
+  {
+   "i": 309,
+   "v": "accept"
+  },
+  {
+   "i": 310,
+   "v": "accept"
+  },
+  {
+   "i": 311,
+   "v": "accept"
+  },
+  {
+   "i": 312,
+   "v": "accept"
+  },
+  {
+   "i": 313,
+   "v": "accept"
+  },
+  {
+   "i": 314,
+   "v": "accept"
+  },
+  {
+   "i": 315,
+   "v": "accept"
+  },
+  {
+   "i": 316,
+   "v": "accept"
+  },
+  {
+   "i": 317,
+   "v": "accept"
+  },
+  {
+   "i": 318,
+   "v": "accept"
+  },
+  {
+   "i": 319,
+   "v": "accept"
+  },
+  {
+   "i": 320,
+   "v": "accept"
+  },
+  {
+   "i": 321,
+   "v": "accept"
+  },
+  {
+   "i": 322,
+   "v": "accept"
+  },
+  {
+   "i": 323,
+   "v": "accept"
+  },
+  {
+   "i": 324,
+   "v": "accept"
+  },
+  {
+   "i": 325,
+   "v": "accept"
+  },
+  {
+   "i": 326,
+   "v": "accept"
+  },
+  {
+   "i": 327,
+   "v": "accept"
+  },
+  {
+   "i": 328,
+   "v": "accept"
+  },
+  {
+   "i": 329,
+   "v": "accept"
+  },
+  {
+   "i": 330,
+   "v": "accept"
+  },
+  {
+   "i": 331,
+   "v": "accept"
+  },
+  {
+   "i": 332,
+   "v": "remove",
+   "r": "slang sense; misleading"
+  },
+  {
+   "i": 333,
+   "v": "accept"
+  },
+  {
+   "i": 334,
+   "v": "accept"
+  },
+  {
+   "i": 335,
+   "v": "accept"
+  },
+  {
+   "i": 336,
+   "v": "accept"
+  },
+  {
+   "i": 337,
+   "v": "accept"
+  },
+  {
+   "i": 338,
+   "v": "accept"
+  },
+  {
+   "i": 339,
+   "v": "change",
+   "to": "deciduous tree",
+   "r": "lumber logs, not grove"
+  },
+  {
+   "i": 340,
+   "v": "accept"
+  },
+  {
+   "i": 341,
+   "v": "remove",
+   "r": "receipt slip, wrong sense"
+  },
+  {
+   "i": 342,
+   "v": "remove",
+   "r": "hard texture, not 'terribly'"
+  },
+  {
+   "i": 343,
+   "v": "remove",
+   "r": "abstract question symbol"
+  },
+  {
+   "i": 344,
+   "v": "accept"
+  },
+  {
+   "i": 345,
+   "v": "accept"
+  },
+  {
+   "i": 346,
+   "v": "remove",
+   "r": "radio 'over' not shown"
+  },
+  {
+   "i": 347,
+   "v": "accept"
+  },
+  {
+   "i": 348,
+   "v": "remove",
+   "r": "soil ground, not sports field"
+  },
+  {
+   "i": 349,
+   "v": "remove",
+   "r": "bus coach, not sports coach"
+  },
+  {
+   "i": 350,
+   "v": "accept"
+  },
+  {
+   "i": 351,
+   "v": "remove",
+   "r": "abstract objective not shown by goal post"
+  }
+ ],
+ "c": [
+  {
+   "i": 93,
+   "v": "remove",
+   "r": "abstract 'same' sign; beginners learn 一緒 as together"
+  },
+  {
+   "i": 101,
+   "v": "remove",
+   "r": "stairs is 階段; beginners learn 階 as floor"
+  },
+  {
+   "i": 160,
+   "v": "accept"
+  },
+  {
+   "i": 167,
+   "v": "remove",
+   "r": "road car, and train-car sense would mislead; 箱 is box"
+  },
+  {
+   "i": 206,
+   "v": "remove",
+   "r": "memo picture, not a postcard"
+  },
+  {
+   "i": 222,
+   "v": "accept"
+  },
+  {
+   "i": 252,
+   "v": "remove",
+   "r": "ear picture misleads for humble 伺う"
+  },
+  {
+   "i": 278,
+   "v": "remove",
+   "r": "furniture misleads; beginners learn tool"
+  },
+  {
+   "i": 289,
+   "v": "remove",
+   "r": "direction down, not feathers"
   }
  ]
 }

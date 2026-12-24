@@ -20,3 +20,370 @@ ja	j:1275640	7	1F444	#274 review: 口
 ja	j:1338850	2	E144	#274 review: 出口
 ja	j:1365040	5	1F511	#274 review: 親
 ja	j:1432920	4	E0A1	#274 review: 通り
+zh	感冒	0	1F637	#274 review: 感冒 -> sneezing face
+zh	鲜	5	1F41F	#274 review: 鲜
+zh	团	2	1F95F	#274 review: 团
+zh	成人	0	1F9D1	#274 review: 成人
+zh	服装	1	1F457	#274 review: 服装
+zh	权	2	E08F	#274 review: 权
+zh	注册	0	00AE	#274 review: 注册
+zh	派	2	1F967	#274 review: 派
+zh	键	1	1F511	#274 review: 键
+zh	鼠标	1	1F401	#274 review: 鼠标 -> computer mouse
+zh	人士	1	1F9D1	#274 review: 人士
+zh	兵	0	265F	#274 review: 兵
+zh	望	1	1F315	#274 review: 望
+zh	梅花	0	2663	#274 review: 梅花
+zh	灰心	0	1FA76	#274 review: 灰心 -> disappointed face
+zh	环	2	1F48D	#274 review: 环
+zh	阵雨	1	1F6BF	#274 review: 阵雨 -> cloud with rain
+zh	除	0	2797	#274 review: 除
+zh	一举	1	E103	#274 review: 一举
+zh	丸子	1	E305	#274 review: 丸子
+zh	人身	1	1F9D1	#274 review: 人身
+zh	傲慢	0	1F624	#274 review: 傲慢
+zh	冷漠	0	1F610	#274 review: 冷漠
+zh	前台	0	1F481	#274 review: 前台
+zh	卧铺	1	1F6CF	#274 review: 卧铺
+zh	印章	1	1F9AD	#274 review: 印章
+zh	口子	1	1F573	#274 review: 口子
+zh	图形	1	E142	#274 review: 图形
+zh	妖怪	0	1F9DE	#274 review: 妖怪
+zh	宗	2	1F3EB	#274 review: 宗
+zh	尾气	0	1F4A8	#274 review: 尾气
+zh	招数	1	E103	#274 review: 招数
+zh	晕头转向	0	1F635	#274 review: 晕头转向 -> face with spiral eyes
+zh	机动	1	1F682	#274 review: 机动
+zh	权威	1	E08F	#274 review: 权威
+zh	沉思	0	1F614	#274 review: 沉思 -> thinking face
+zh	火花	1	2747	#274 review: 火花 -> sparkles
+zh	郁闷	0	1FAE4	#274 review: 郁闷 -> pensive face
+zh	龙头	0	1F432	#274 review: 龙头
+zh	一点	0	1F550	#274 review: 一点
+zh	三号木杆	1	1F944	#274 review: 三号木杆
+zh	中指	1	1F595	#274 review: 中指
+zh	书板	1	E1CC	#274 review: 书板
+zh	交换器	1	E1C3	#274 review: 交换器
+zh	交换机	1	E1C3	#274 review: 交换机
+zh	人称	1	1F9D1	#274 review: 人称
+zh	仙人	0	1F9DA-200D-2642-FE0F	#274 review: 仙人
+zh	代销店	1	E144	#274 review: 代销店
+zh	传动装置	1	E0A1	#274 review: 传动装置
+zh	剑标	1	1F5E1	#274 review: 剑标
+zh	剥啄	1	E100	#274 review: 剥啄
+zh	勾拳	1	1FA9D	#274 review: 勾拳 -> boxing glove
+zh	厢房	1	1FABD	#274 review: 厢房
+zh	发夹	0	1FAAE	#274 review: 发夹
+zh	吪	1	E103	#274 review: 吪
+zh	呎	1	1F9B6	#274 review: 呎
+zh	哥布林	1	1F47A	#274 review: 哥布林
+zh	喜笑颜开	0	1F970	#274 review: 喜笑颜开 -> beaming face with smiling eyes
+zh	圆环	1	1F48D	#274 review: 圆环
+zh	圆规	1	1F9ED	#274 review: 圆规
+zh	坐席	1	1F4BA	#274 review: 坐席
+zh	外壳	1	2709	#274 review: 外壳
+zh	夹钳	0	1F5DC	#274 review: 夹钳
+zh	妖	1	1F47A	#274 review: 妖
+zh	威权	1	E08F	#274 review: 威权
+zh	威灵	1	E08F	#274 review: 威灵
+zh	宝宝	0	1F6BC	#274 review: 宝宝 -> baby
+zh	宫位	1	1F3E0	#274 review: 宫位
+zh	封印	1	1F9AD	#274 review: 封印
+zh	封条	1	1F9AD	#274 review: 封条
+zh	将牌	1	E183	#274 review: 将牌
+zh	小妖精	1	1F47A	#274 review: 小妖精
+zh	幻椅式	1	1FA91	#274 review: 幻椅式
+zh	廌	1	1F984	#274 review: 廌
+zh	弥月	1	1F315	#274 review: 弥月
+zh	影	1	E142	#274 review: 影
+zh	执行绪	1	1F9F5	#274 review: 执行绪
+zh	招法	1	E103	#274 review: 招法
+zh	挡位	1	2699	#274 review: 挡位
+zh	排挡	1	2699	#274 review: 排挡
+zh	措举	1	E103	#274 review: 措举
+zh	摩托	1	E1C8	#274 review: 摩托 -> motorcycle
+zh	救生衣	0	1F9BA	#274 review: 救生衣
+zh	新月	1	1F311	#274 review: 新月 -> crescent moon
+zh	无钢圈	1	1F6DC	#274 review: 无钢圈
+zh	昏昏沉沉	1	1F4AB	#274 review: 昏昏沉沉 -> face with spiral eyes
+zh	星月	0	262A	#274 review: 星月
+zh	晕乎	1	1F4AB	#274 review: 晕乎 -> face with spiral eyes
+zh	晕头	1	1F4AB	#274 review: 晕头 -> face with spiral eyes
+zh	晕糊	1	1F4AB	#274 review: 晕糊 -> face with spiral eyes
+zh	木球	1	1F997	#274 review: 木球 -> cricket game
+zh	机翼	1	1FABD	#274 review: 机翼
+zh	权柄	1	E08F	#274 review: 权柄
+zh	果穗	1	1F442	#274 review: 果穗 -> ear of corn
+zh	柱塞	1	1FAA0	#274 review: 柱塞
+zh	栏圈	1	1F58A	#274 review: 栏圈
+zh	档	1	2699	#274 review: 档
+zh	法师	0	1F9D9	#274 review: 法师
+zh	活塞	0	1FAA0	#274 review: 活塞
+zh	浩室	1	1F3E0	#274 review: 浩室
+zh	淼	1	E09F	#274 review: 淼
+zh	滑鼠	1	1F401	#274 review: 滑鼠 -> computer mouse
+zh	澨	1	1F3E6	#274 review: 澨
+zh	濩	1	1F9D1-200D-1F373	#274 review: 濩
+zh	瀑	1	1F6BF	#274 review: 瀑
+zh	火力	1	1F525	#274 review: 火力
+zh	火箭弹	1	1F680	#274 review: 火箭弹
+zh	灰泥	1	E306	#274 review: 灰泥
+zh	灵怪	1	1F47A	#274 review: 灵怪
+zh	烙饼	1	1F95E	#274 review: 烙饼 -> flatbread
+zh	烛台	1	1F54E	#274 review: 烛台
+zh	爆炸头	0	1F92F	#274 review: 爆炸头
+zh	片剂	1	E1CC	#274 review: 片剂 -> pill
+zh	狻猊	1	1F981	#274 review: 狻猊
+zh	玺印	1	1F9AD	#274 review: 玺印
+zh	球棒	1	1F987	#274 review: 球棒 -> cricket game
+zh	电话铃声	1	1F48D	#274 review: 电话铃声 -> telephone
+zh	皋	1	1F3E6	#274 review: 皋
+zh	着数	1	E103	#274 review: 着数
+zh	着法	1	E103	#274 review: 着法
+zh	石灰	1	1F34B-200D-1F7E9	#274 review: 石灰
+zh	视窗	2	1FA9F	#274 review: 视窗
+zh	窍	1	1F573	#274 review: 窍
+zh	窗口期	1	1FA9F	#274 review: 窗口期
+zh	竖中指	0	1F595	#274 review: 竖中指
+zh	笔会	1	1F58A	#274 review: 笔会
+zh	笔电	1	1F4D3	#274 review: 笔电 -> laptop
+zh	笔记型电脑	1	1F4D3	#274 review: 笔记型电脑 -> laptop
+zh	筰	1	E1CB	#274 review: 筰
+zh	篆	1	1F9AD	#274 review: 篆
+zh	簇射	1	1F6BF	#274 review: 簇射
+zh	线程	1	1F9F5	#274 review: 线程
+zh	绶带	1	1F380	#274 review: 绶带
+zh	缆	1	E1CB	#274 review: 缆
+zh	缆索	1	E1CB	#274 review: 缆索
+zh	缆绳	1	E1CB	#274 review: 缆绳
+zh	罗马教廷	1	26EA	#274 review: 罗马教廷
+zh	美洲鸵	0	1F999	#274 review: 美洲鸵
+zh	职权	1	E08F	#274 review: 职权
+zh	联队	1	1FABD	#274 review: 联队
+zh	脑瓜	1	1F480	#274 review: 脑瓜
+zh	船方	1	1F6A2	#274 review: 船方
+zh	节瘤	1	1FAA2	#274 review: 节瘤
+zh	英尺	1	1F9B6	#274 review: 英尺
+zh	茄	2	1F346	#274 review: 茄
+zh	蜗杆	1	1FAB1	#274 review: 蜗杆
+zh	被毛	1	1F9E5	#274 review: 被毛
+zh	规	2	1F9ED	#274 review: 规
+zh	警备	1	1F482	#274 review: 警备
+zh	质检	1	E0AF	#274 review: 质检
+zh	走子	1	E103	#274 review: 走子
+zh	跞	1	E103	#274 review: 跞
+zh	运存	1	1F40F	#274 review: 运存
+zh	送礼会	1	1F6BF	#274 review: 送礼会
+zh	酸民	1	1F9CC	#274 review: 酸民
+zh	金雀花	1	1F9F9	#274 review: 金雀花
+zh	钩拳	1	1FA9D	#274 review: 钩拳
+zh	鉠	1	1F48D	#274 review: 鉠
+zh	铃声	1	1F48D	#274 review: 铃声 -> bell
+zh	链球	1	1F528	#274 review: 链球
+zh	链路	1	1F517	#274 review: 链路
+zh	锯	2	E348	#274 review: 锯
+zh	锳	1	1F48D	#274 review: 锳
+zh	镡	2	1F482	#274 review: 镡
+zh	阤	1	1F3E6	#274 review: 阤
+zh	阹	1	1F58A	#274 review: 阹
+zh	雄蜂	1	E1D2	#274 review: 雄蜂 -> honeybee
+zh	音步	1	1F9B6	#274 review: 音步
+zh	章子	1	1F9AD	#274 review: 章子
+zh	马头	0	1F434	#274 review: 马头
+zh	驻地	1	1F689	#274 review: 驻地
+zh	驼色	1	1F42A	#274 review: 驼色
+zh	骨	2	1F9B4	#274 review: 骨
+zh	鳞	1	E32B	#274 review: 鳞
+zh	鸡肉	1	1F414	#274 review: 鸡肉 -> poultry leg
+zh	鸢	1	1FA81	#274 review: 鸢
+zh	鹄	2	1F9A2	#274 review: 鹄
+zh	墨西哥卷饼	1	1F32E	#274 review: 墨西哥卷饼 -> burrito
+zh	鼠标器	1	1F401	#274 review: 鼠标器 -> computer mouse
+zh	鼻儿	1	1F441	#274 review: 鼻儿
+ja	j:1083590	2	1F3EC	#274 review: デパート
+ja	j:1520670	2	E0A0	#274 review: 北
+ja	j:1546590	2	1F4DD	#274 review: 葉書
+ja	j:1592340	2	1F32B	#274 review: 曇り
+ja	j:2022640	3	231A	#274 review: 番
+ja	j:1401910	2	1F977	#274 review: 草
+ja	j:1555440	1	1FAB5	#274 review: 林 -> deciduous tree
+ja	j:1588060	2	1F9FE	#274 review: 受付
+ja	j:1067210	2	E1C3	#274 review: スイッチ
+ja	j:1067210	3	E1C3	#274 review: スイッチ
+ja	j:1069210	1	2B50	#274 review: スター
+ja	j:1069930	5	1F689	#274 review: スタンド -> fuel pump
+ja	j:1093920	3	E100	#274 review: ノック
+ja	j:1115630	4	2795	#274 review: プラス
+ja	j:1174760	1	1F6F0	#274 review: 衛星
+ja	j:1217040	1	1F3E6	#274 review: 岸
+ja	j:1226140	1	1FA91	#274 review: 議長
+ja	j:1237820	4	1FAC1	#274 review: 胸
+ja	j:1237820	5	E313	#274 review: 胸
+ja	j:1240530	12	1F9D1	#274 review: 玉
+ja	j:1240530	14	1F95A	#274 review: 玉
+ja	j:1241750	8	1F3EB	#274 review: 筋
+ja	j:1254480	4	1F573	#274 review: 穴
+ja	j:1254480	6	1F573	#274 review: 穴
+ja	j:1319060	3	1F492	#274 review: 式
+ja	j:1337190	2	1F3E0	#274 review: 宿
+ja	j:1345020	4	1F478	#274 review: 女王
+ja	j:1355710	1	1F3F0	#274 review: 城 -> japanese castle
+ja	j:1406000	2	1FABD	#274 review: 袖
+ja	j:1555710	1	1F48D	#274 review: 輪
+ja	j:1595090	6	1F3E6	#274 review: 銀
+ja	j:1013970	5	1F9CA	#274 review: アイス
+ja	j:1029150	8	1F573	#274 review: Ｈ
+ja	j:1040680	2	1F511	#274 review: キー -> keyboard
+ja	j:1040680	3	1F511	#274 review: キー
+ja	j:1040680	4	1F511	#274 review: キー
+ja	j:1040680	5	1F511	#274 review: キー
+ja	j:1167270	3	1F3EB	#274 review: 一流
+ja	j:1288370	1	1F4BA	#274 review: 腰掛け -> chair
+ja	j:1435180	2	1FA92	#274 review: 剃刀
+ja	j:1477090	3	1F451	#274 review: 鉢
+ja	j:1478550	1	1F9AD	#274 review: 判子
+ja	j:1499940	2	1F388	#274 review: 風船
+ja	j:1523700	2	1F46A	#274 review: 盆
+ja	j:1542820	1	1F6BF	#274 review: 夕立 -> cloud with rain
+ja	j:1552650	0	1FAD4	#274 review: 溜まる
+ja	j:1581690	1	1F595	#274 review: 中指
+ja	j:1585010	2	1F511	#274 review: 螺子
+ja	j:1600460	2	E1C3	#274 review: 乗り換え
+ja	j:1611440	1	1F9B6	#274 review: 麓
+ja	j:1956550	2	E100	#274 review: 栓 -> potable water
+ja	j:1053130	1	1F9ED	#274 review: コンパス
+ja	j:1099230	1	1F987	#274 review: バット -> cricket game
+ja	j:1139720	2	1F3F7	#274 review: ラベル
+ja	j:1161550	1	1F517	#274 review: 一環
+ja	j:1174790	2	1F6BD	#274 review: 衛生
+ja	j:1192680	3	1F46A	#274 review: 科
+ja	j:1205510	8	1F48D	#274 review: 核
+ja	j:1215930	1	1F6C3	#274 review: 関税
+ja	j:1258080	2	E08F	#274 review: 権
+ja	j:1258090	1	E08F	#274 review: 権威
+ja	j:1258090	2	E08F	#274 review: 権威
+ja	j:1277040	5	1F9D1	#274 review: 向き
+ja	j:1291660	2	1F9D2	#274 review: 砂利
+ja	j:1365570	1	1F457	#274 review: 身なり
+ja	j:1373610	3	1F9B6	#274 review: 裾
+ja	j:1386140	8	1FAA2	#274 review: 節
+ja	j:1386690	2	E09E	#274 review: 雪崩
+ja	j:1430200	1	1F451	#274 review: 頂
+ja	j:1432840	1	E08F	#274 review: 通
+ja	j:1435350	1	1F3E6	#274 review: 堤防
+ja	j:1442240	1	E0A1	#274 review: 伝達
+ja	j:1442450	2	E0A1	#274 review: 伝来
+ja	j:1445550	1	1F48D	#274 review: 土俵
+ja	j:1471120	3	1F3EB	#274 review: 派
+ja	j:1478440	1	1F9AD	#274 review: 判
+ja	j:1499580	1	1F9AD	#274 review: 封
+ja	j:1499610	1	1F9AD	#274 review: 封印
+ja	j:1514780	1	1F442	#274 review: 穂 -> sheaf of rice
+ja	j:1528440	5	1F9F5	#274 review: 脈
+ja	j:1552090	2	1F3EB	#274 review: 流
+ja	j:1601300	1	1F47A	#274 review: 化け物 -> ghost
+ja	j:1014900	1	E144	#274 review: アウトレット
+ja	j:1019850	2	2693	#274 review: アンカー
+ja	j:1019850	3	2693	#274 review: アンカー
+ja	j:1019850	4	2693	#274 review: アンカー
+ja	j:1019850	6	2693	#274 review: アンカー
+ja	j:1019850	8	2693	#274 review: アンカー
+ja	j:1025480	2	1FABD	#274 review: ウイング
+ja	j:1025480	3	1FABD	#274 review: ウイング
+ja	j:1026760	2	1FAB5	#274 review: ウッド
+ja	j:1043980	2	1F451	#274 review: クラウン
+ja	j:1043980	3	1F451	#274 review: クラウン
+ja	j:1054780	2	E1D7	#274 review: サーキット
+ja	j:1054780	3	E1D7	#274 review: サーキット
+ja	j:1059670	1	1F9AD	#274 review: シール
+ja	j:1066220	2	1F0CF	#274 review: ジョーカー
+ja	j:1067740	2	1F9A8	#274 review: スカンク
+ja	j:1076340	1	E100	#274 review: タップ
+ja	j:1076340	4	E100	#274 review: タップ
+ja	j:1076480	1	1F445	#274 review: タン
+ja	j:1076480	2	1F445	#274 review: タン
+ja	j:1078490	3	1F9F5	#274 review: ツリー
+ja	j:1087370	0	1F9CC	#274 review: トロール
+ja	j:1098670	1	1F98B	#274 review: バタフライ
+ja	j:1099210	2	1F50B	#274 review: バッテリー
+ja	j:1100130	2	1F3E6	#274 review: バンク
+ja	j:1100130	3	1F3E6	#274 review: バンク
+ja	j:1100130	4	1F3E6	#274 review: バンク
+ja	j:1100130	5	1F3E6	#274 review: バンク
+ja	j:1101700	4	1F4E6	#274 review: パック
+ja	j:1106710	1	26CF	#274 review: ピック
+ja	j:1106710	4	26CF	#274 review: ピック
+ja	j:1106710	5	26CF	#274 review: ピック
+ja	j:1109880	2	1F426-200D-1F525	#274 review: フェニックス
+ja	j:1110940	2	1FA9D	#274 review: フック
+ja	j:1110940	3	1FA9D	#274 review: フック
+ja	j:1120180	2	1F445	#274 review: ベロ
+ja	j:1122400	1	1FA9D	#274 review: ホック
+ja	j:1130990	5	E0A1	#274 review: ミッション
+ja	j:1132560	1	1F9C9	#274 review: メート
+ja	j:1155950	5	1F3F0	#274 review: 囲い
+ja	j:1166490	1	2139	#274 review: 一報
+ja	j:1167020	1	1F46A	#274 review: 一門
+ja	j:1172840	2	1F9C9	#274 review: 運転士
+ja	j:1180130	3	E08F	#274 review: 押し
+ja	j:1182720	5	1F3E0	#274 review: 屋台
+ja	j:1194640	2	2B50	#274 review: 花形
+ja	j:1199570	1	E1D7	#274 review: 回線
+ja	j:1207040	1	1F3EB	#274 review: 学派
+ja	j:1208890	0	1F99B	#274 review: 樺
+ja	j:1220990	1	1F443	#274 review: 機首
+ja	j:1222080	1	1F388	#274 review: 気球
+ja	j:1226030	2	1F3E0	#274 review: 議院
+ja	j:1247400	1	26A0	#274 review: 訓戒
+ja	j:1252470	2	26A0	#274 review: 警鐘
+ja	j:1254920	1	1FAA2	#274 review: 結節
+ja	j:1260030	1	2139	#274 review: 見聞
+ja	j:1260040	1	2139	#274 review: 見聞き
+ja	j:1267340	2	1F98A	#274 review: 狐
+ja	j:1273880	1	1F934	#274 review: 公爵
+ja	j:1278350	4	2797	#274 review: 巷
+ja	j:1279810	1	1F6A7	#274 review: 構築
+ja	j:1330080	1	1F9FE	#274 review: 受領
+ja	j:1330830	2	1F9FE	#274 review: 収納
+ja	j:1331490	2	1F3EB	#274 review: 宗派
+ja	j:1362900	2	1F9D2	#274 review: 申し子
+ja	j:1370550	2	1F9CC	#274 review: 厨房
+ja	j:1370860	5	1F469	#274 review: 垂れ
+ja	j:1382530	1	1F34B-200D-1F7E9	#274 review: 石灰
+ja	j:1410670	0	1F9A5	#274 review: 怠け者
+ja	j:1435340	1	1F3E6	#274 review: 堤
+ja	j:1436280	3	1F4A5	#274 review: 抵触
+ja	j:1442370	1	E0A1	#274 review: 伝播
+ja	j:1515620	1	2139	#274 review: 報
+ja	j:1515720	1	2139	#274 review: 報知
+ja	j:1517280	3	1F9D1	#274 review: 法師
+ja	j:1533960	1	1F9E5	#274 review: 毛並み
+ja	j:1534820	3	1F40E	#274 review: 木馬
+ja	j:1552260	2	1F3EB	#274 review: 流儀
+ja	j:1552520	1	1F3EB	#274 review: 流派
+ja	j:1557820	1	1F451	#274 review: 霊長
+ja	j:1583430	3	1F9CA	#274 review: 氷柱
+ja	j:1591870	1	E183	#274 review: 切り札
+ja	j:1592310	1	1F6A7	#274 review: 組み立て
+ja	j:1606940	2	1F962	#274 review: 割り箸
+ja	j:1613220	1	1F680	#274 review: ロケット弾
+ja	j:1626800	1	1FAB0	#274 review: 飛球
+ja	j:1630860	1	231A	#274 review: 見張り
+ja	j:1634260	1	1FAD2	#274 review: オリーブ色
+ja	j:1646000	1	1F9D1-200D-2696-FE0F	#274 review: 選者
+ja	j:1656220	1	1F689	#274 review: 詰め所
+ja	j:1665480	2	1F9FB	#274 review: 巻紙
+ja	j:1705810	1	1F457	#274 review: 身支度
+ja	j:1710450	1	1F50B	#274 review: 放列
+ja	j:1720470	1	1F6A7	#274 review: 新造
+ja	j:1722070	2	1FAA2	#274 review: 節目
+ja	j:1747840	1	1F50B	#274 review: 砲台
+ja	j:1759580	1	E103	#274 review: 指し手
+ja	j:1834310	1	2797	#274 review: 振り分け
+ja	j:1956530	1	2600	#274 review: 寸
+ja	j:2026830	5	1FA9D	#274 review: 引き
+ja	j:2080510	1	2702	#274 review: チョキ -> victory hand
+ja	j:2841290	2	1F573	#274 review: ホール -> flag in hole
+ja	j:2841290	3	1F573	#274 review: ホール
+ja	j:2846323	1	1FAA8	#274 review: ロック -> guitar
+ja	j:2855111	2	1F34B-200D-1F7E9	#274 review: ライム
