@@ -22,6 +22,9 @@ func TestInflected(t *testing.T) {
 		{[]string{"other accents"}, false},
 		{[]string{"attached pronoun"}, false},
 		{[]string{"part of a contraction"}, false},
+		{[]string{"part of a contraction feminine plural"}, false},
+		{[]string{"part of a contraction / part of a contraction plural"}, false},
+		{[]string{"past participle / part of a contraction"}, true},
 	} {
 		if got := lookup.Inflected(c.reasons); got != c.want {
 			t.Errorf("Inflected(%q) = %v, want %v", c.reasons, got, c.want)

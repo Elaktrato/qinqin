@@ -29,8 +29,14 @@ const contractionPartReason = "part of a contraction"
 // pronoun (comerlo → comer) counts.
 func Inflected(reasons []string) bool {
 	return slices.ContainsFunc(reasons, func(r string) bool {
-		return r != olderSpellingReason && r != otherAccentsReason && r != cliticReason &&
-			!strings.Contains(r, contractionPartReason)
+		if r == olderSpellingReason || r == otherAccentsReason || r == cliticReason {
+			return false
+		}
+		// A form-index reason joins a lemma's labels with " / ": any one that
+		// is not a contraction's part is an inflection.
+		return slices.ContainsFunc(strings.Split(r, " / "), func(label string) bool {
+			return !strings.Contains(label, contractionPartReason)
+		})
 	})
 }
 

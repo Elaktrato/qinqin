@@ -16,8 +16,8 @@ before comer). A search on the device while offline has no form index and keeps 
 
 **An inflected form** finds the word it is a form of, as the Reader's lookup reads it, in every language whose lookup
 takes endings off (a lemmatizer table or a form index): Spanish `comí` finds comer, Lithuanian `valgiau` valgyti,
-Korean `먹었어요` 먹다 and `학교에서` 학교, Russian `детей` ребёнок. The word comes right after any entry written exactly
-as you typed and before the words that only start that way (`comí` lists comer before cómic). The whole query must be
+Korean `먹었어요` 먹다 and `학교에서` 학교, Russian `детей` ребёнок. The word comes right after any entry written as you
+typed (`Como` keeps como, "how", first) and before the words that only start that way (`comí` lists comer before cómic). The whole query must be
 one word and the form: `학교가요` finds no form, and `al` does not add a and el. A character search or one narrowed to a
 level list gets no form words, and Chinese and Japanese search by their readings instead. A search on
 the device while offline does not do this.
