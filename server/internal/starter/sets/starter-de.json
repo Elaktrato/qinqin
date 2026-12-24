@@ -107,7 +107,6 @@
   {"form": "Opa", "key": "Opa", "gloss": "grandpa", "glossHr": "djed", "picture": {"pack": "images-mulberry", "concept": "grandfather", "target": "Opa"}},
   {"form": "Berg", "key": "Berg", "gloss": "mountain", "glossHr": "planina", "picture": {"pack": "images-openmoji", "concept": "26F0", "target": "Berg"}},
   {"form": "Kuchen", "key": "Kuchen", "gloss": "cake", "glossHr": "kolač", "picture": {"pack": "images-openmoji", "concept": "E0C7", "target": "Kuchen"}},
-  {"form": "Eis", "key": "Eis", "gloss": "ice cream", "glossHr": "sladoled", "picture": {"pack": "images-openmoji", "concept": "1F368", "target": "Eis"}},
   {"form": "Kirche", "key": "Kirche", "gloss": "church", "glossHr": "crkva", "picture": {"pack": "images-openmoji", "concept": "26EA", "target": "Kirche"}},
   {"form": "Vogel", "key": "Vogel", "gloss": "bird", "glossHr": "ptica", "picture": {"pack": "images-openmoji", "concept": "1F426", "target": "Vogel"}},
   {"form": "hören", "key": "hören", "gloss": "to hear", "glossHr": "čuti", "picture": {"pack": "images-mulberry", "concept": "hear_to", "target": "hören"}},

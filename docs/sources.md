@@ -629,13 +629,13 @@ shows the meaning of `enwiktionary-lt-en` or `lt-en-ai`, `dewiktionary-lt-de` or
 English meaning yet and nulis, sūris, dviratis and lietus no German one. The German list names each word by its written
 form, which is the key of every German dictionary (`Katze`, `essen`; the noun Essen and the verb essen stay apart), with
 an English and a Croatian review gloss (`glossHr`), because German is learnt here with English meanings
-(`enwiktionary-de-en`) or Croatian ones (`dewiktionary-hr`, `de-hr-ai`); its 162 words reuse the other lists' pictures
+(`enwiktionary-de-en`) or Croatian ones (`dewiktionary-hr`, `de-hr-ai`); its 161 words reuse the other lists' pictures
 for the same meanings, and every word has a meaning in both languages. A noun's card shows the first article of its
 dictionary's article line (der Hund; der/das Tee gives der). The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY-SA 4.0** (credit "qinqin contributors, CC BY-SA 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209), 148 (Lithuanian, #206) and 162 (German) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209), 148 (Lithuanian, #206) and 161 (German) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator (for Malay and Lithuanian one teacher agent) read every word, its dictionary entry
@@ -3065,8 +3065,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   likewise: the 153 Starter words by their `ko-words` key (`krdict:18779`), 105 OpenMoji and 48 Mulberry rows.
   **Lithuanian** (#206) likewise: the 148 Starter words by their `lt-words` (or `lt-words-ai`) key (`katė|noun`), 88 OpenMoji and 60
   Mulberry rows.
-  **German** likewise: the 162 Starter words by their written form (`Katze`, the key of every German dictionary), 108
-  OpenMoji and 54 Mulberry rows (Messer and Eis are the picture review's rows).
+  **German** likewise: the 161 Starter words by their written form (`Katze`, the key of every German dictionary), 107
+  OpenMoji and 54 Mulberry rows (Messer's is the picture review's row).
   **The 2026-12-24 review and expansion** (`scripts/images/review/<lang>-check-NN.json` and `<lang>-expand-NN.json`,
   agents acting as two teachers and an adjudicator per language, `reviewers.json`; not yet by a person): every
   automatic Chinese and Japanese row no earlier batch had reviewed (4,961, Starter words aside) was checked, 1,134

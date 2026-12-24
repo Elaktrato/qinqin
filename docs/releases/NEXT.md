@@ -15,7 +15,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
-- **Starter words for German.** A German workspace gets the Starter set: 162 everyday words with pictures (die
+- **Starter words for German.** A German workspace gets the Starter set: 161 everyday words with pictures (die
   Katze, das Brot, der Bahnhof, schlafen...), each shown first with its picture and, for a noun, its article, then with
   the picture as a hint, then as a normal card. It works with English or Croatian meanings. Chosen for qinqin and
   reviewed by agents acting as teachers of German for English and Croatian speakers, not yet by a person.
