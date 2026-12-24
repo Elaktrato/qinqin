@@ -495,7 +495,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		folding: ['diacritics'],
 		genderAid: '',
 		wordCounts: true,
-		translation: true,
+		translation: false,
 		compounds: false,
 		grammarDrills: [],
 		clitics: {},
