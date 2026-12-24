@@ -48,7 +48,18 @@ describe('GradedPanel (#231)', () => {
 		expect(first.textContent).toContain(ZH[0].levelName);
 		expect(first.textContent).toContain(`${ZH[0].length} characters`);
 		expect(first.textContent).toContain('Reviewed by agents');
+		expect(first.textContent).not.toContain('chapter');
 		expect(within(first).getByRole('button', { name: 'Read' })).toBeTruthy();
+	});
+
+	it('says how many chapters a story has', async () => {
+		vi.mocked(gradedCatalogue).mockResolvedValue([...ZH, { ...ZH[0], id: 'zh-hsk2-story', chapters: 5 }]);
+		open();
+		const list = await screen.findByTestId('graded-texts');
+		const items = within(list)
+			.getAllByRole('listitem')
+			.filter((li) => li.parentElement === list);
+		expect(items.at(-1)!.textContent).toContain('5 chapters');
 	});
 
 	it('filters by level', async () => {

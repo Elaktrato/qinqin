@@ -2,7 +2,8 @@
 // qinqin at each level of a word level list (≈ HSK 1–4, ≈ N5–N3, A1–B1 for German, Russian, Portuguese, Malay,
 // Spanish and Lithuanian, Beginner and Intermediate for Korean), five a level, CC BY 4.0, reviewed by agents acting
 // as teachers. They are embedded project data (texts/*.json, the format in docs/contracts/graded/), served as the
-// library source "graded": a text is added to a workspace's library as a one-chapter book. The level rule (rule.go)
+// library source "graded": a text is added to a workspace's library as a book (a short text as one chapter, a story
+// in chapters chapter by chapter). The level rule (rule.go)
 // is what the level check (level_test.go) holds every text to.
 package graded
 
@@ -42,6 +43,9 @@ const (
 	maxParagraphs     = 80
 	maxParagraphRunes = 600
 	maxNames          = 10
+	maxStoryNames     = 20
+	minChapters       = 2
+	maxChapters       = 12
 	maxNameRunes      = 20
 	maxGlosses        = 8
 	maxWordRunes      = 20
@@ -63,15 +67,60 @@ type File struct {
 	Texts         []Text   `json:"texts"`
 }
 
-// Text is one graded text.
+// Text is one graded text: a short text (paragraphs and glosses) or a longer story in chapters (chapters, each
+// with its own paragraphs and glosses; the text's own paragraphs and glosses are then empty).
 type Text struct {
-	ID         string   `json:"id"`
-	Level      int      `json:"level"`
-	Kind       string   `json:"kind"`
+	ID         string    `json:"id"`
+	Level      int       `json:"level"`
+	Kind       string    `json:"kind"`
+	Title      string    `json:"title"`
+	Paragraphs []string  `json:"paragraphs,omitempty"`
+	Chapters   []Chapter `json:"chapters,omitempty"`
+	Names      []string  `json:"names"`
+	Glosses    []Gloss   `json:"glosses"`
+}
+
+// Chapter is one chapter of a story: read in one sitting, held to the story's level on its own with its own
+// glosses.
+type Chapter struct {
 	Title      string   `json:"title"`
 	Paragraphs []string `json:"paragraphs"`
-	Names      []string `json:"names"`
 	Glosses    []Gloss  `json:"glosses"`
+}
+
+// Story reports whether a text is a story in chapters.
+func (t Text) Story() bool { return len(t.Chapters) > 0 }
+
+// Parts are the parts a text is read and checked in: its chapters, or the short text itself as one part.
+func (t Text) Parts() []Chapter {
+	if t.Story() {
+		return t.Chapters
+	}
+	return []Chapter{{Title: t.Title, Paragraphs: t.Paragraphs, Glosses: t.Glosses}}
+}
+
+// AllParagraphs are a text's paragraphs, chapter after chapter.
+func (t Text) AllParagraphs() []string {
+	var out []string
+	for _, c := range t.Parts() {
+		out = append(out, c.Paragraphs...)
+	}
+	return out
+}
+
+// AllGlosses are the glosses of every part, each word once (first one kept).
+func (t Text) AllGlosses() []Gloss {
+	out := []Gloss{}
+	seen := map[string]bool{}
+	for _, c := range t.Parts() {
+		for _, g := range c.Glosses {
+			if !seen[g.Word] {
+				seen[g.Word] = true
+				out = append(out, g)
+			}
+		}
+	}
+	return out
 }
 
 // Gloss is a word above the text's level, with its reading and a short English meaning.
@@ -162,11 +211,57 @@ func (f *File) checkText(t *Text) error {
 	if !plain(t.Title, maxTitleRunes) {
 		return fmt.Errorf("title must be 1 to %d characters without control characters", maxTitleRunes)
 	}
-	words := WordLanguage(f.Language)
-	if len(t.Paragraphs) == 0 || len(t.Paragraphs) > maxParagraphs {
-		return fmt.Errorf("paragraphs: %d, want 1 to %d", len(t.Paragraphs), maxParagraphs)
+	if t.Story() {
+		if t.Kind != KindStory {
+			return fmt.Errorf("kind %q: only a story has chapters", t.Kind)
+		}
+		if len(t.Paragraphs) > 0 || len(t.Glosses) > 0 {
+			return errors.New("a story keeps its paragraphs and glosses in its chapters")
+		}
+		if len(t.Chapters) < minChapters || len(t.Chapters) > maxChapters {
+			return fmt.Errorf("chapters: %d, want %d to %d", len(t.Chapters), minChapters, maxChapters)
+		}
 	}
-	for _, p := range t.Paragraphs {
+	for i := range t.Chapters {
+		c := &t.Chapters[i]
+		if c.Glosses == nil {
+			c.Glosses = []Gloss{}
+		}
+		if !plain(c.Title, maxTitleRunes) || slices.ContainsFunc(t.Chapters[:i], func(o Chapter) bool { return o.Title == c.Title }) {
+			return fmt.Errorf("chapter %d: title must be 1 to %d characters without control characters, not repeated", i+1, maxTitleRunes)
+		}
+	}
+	for i, c := range t.Parts() {
+		if err := f.checkPart(c); err != nil {
+			if t.Story() {
+				return fmt.Errorf("chapter %d: %w", i+1, err)
+			}
+			return err
+		}
+	}
+	body := Body(t.AllParagraphs())
+	limit := maxNames
+	if t.Story() {
+		limit = maxStoryNames
+	}
+	if len(t.Names) > limit {
+		return fmt.Errorf("names: %d, at most %d", len(t.Names), limit)
+	}
+	for _, n := range t.Names {
+		if !plain(n, maxNameRunes) || !strings.Contains(body, n) {
+			return fmt.Errorf("name %q is empty, too long or not in the text", n)
+		}
+	}
+	return nil
+}
+
+// checkPart checks the paragraphs and glosses of a short text or of one chapter.
+func (f *File) checkPart(c Chapter) error {
+	words := WordLanguage(f.Language)
+	if len(c.Paragraphs) == 0 || len(c.Paragraphs) > maxParagraphs {
+		return fmt.Errorf("paragraphs: %d, want 1 to %d", len(c.Paragraphs), maxParagraphs)
+	}
+	for _, p := range c.Paragraphs {
 		if strings.TrimSpace(p) != p || p == "" || utf8.RuneCountInString(p) > maxParagraphRunes {
 			return fmt.Errorf("paragraph %q is empty, padded or longer than %d characters", short(p), maxParagraphRunes)
 		}
@@ -184,20 +279,11 @@ func (f *File) checkText(t *Text) error {
 			}
 		}
 	}
-	body := Body(t.Paragraphs)
-	if len(t.Names) > maxNames {
-		return fmt.Errorf("names: %d, at most %d", len(t.Names), maxNames)
-	}
-	for _, n := range t.Names {
-		if !plain(n, maxNameRunes) || !strings.Contains(body, n) {
-			return fmt.Errorf("name %q is empty, too long or not in the text", n)
-		}
-	}
-	if len(t.Glosses) > maxGlosses {
-		return fmt.Errorf("gloss: %d glosses, at most %d", len(t.Glosses), maxGlosses)
+	if len(c.Glosses) > maxGlosses {
+		return fmt.Errorf("gloss: %d glosses, at most %d", len(c.Glosses), maxGlosses)
 	}
 	glossed := map[string]bool{}
-	for _, g := range t.Glosses {
+	for _, g := range c.Glosses {
 		reading := plain(g.Reading, maxReadingRunes) || (words && g.Reading == "")
 		if !plain(g.Word, maxWordRunes) || !reading || !plain(g.Meaning, maxMeaningRunes) {
 			return fmt.Errorf("gloss %q needs a word, a reading and a meaning (at most %d, %d and %d characters)",
@@ -238,7 +324,7 @@ func WordLanguage(language string) bool { return lang.ProfileOf(language).Segmen
 func Length(language string, t Text) int {
 	words := WordLanguage(language)
 	n := 0
-	for _, p := range t.Paragraphs {
+	for _, p := range t.AllParagraphs() {
 		in := false
 		rs := []rune(p)
 		for i, r := range rs {

@@ -6,7 +6,8 @@ Short stories, dialogues and informational texts written for qinqin at each leve
 Owner code: `server/internal/library/sources/graded` (Go). The texts are embedded project data
 (`server/internal/library/sources/graded/texts/{de,es,ja,ko,lt,ms,pt,ru,zh}.json`, CC BY 4.0, `NOTICE`, reviewed by agents acting as
 teachers: `REVIEW.md`); no pack type (record 0008; plan Ruling 2). The library source `graded` serves them; a text is
-added to a workspace's library as a one-chapter book through `POST /api/library/sources/graded/import`.
+added to a workspace's library as a book through `POST /api/library/sources/graded/import`: a short text as one chapter, a
+story in chapters with one chapter per story chapter.
 
 | File | Rule | Decoded by |
 | --- | --- | --- |
@@ -25,13 +26,16 @@ the levels belong to), `levels` (the scheme's level names as its pack writes the
 | --- | --- |
 | `id` | `<language>-` then lowercase letters, digits and single hyphens, at most 40; unique in the file; stable (the book's `sourceId`) |
 | `level` | index into `levels` |
-| `kind` | `story`, `dialogue` or `info` |
+| `kind` | `story`, `dialogue` or `info` (a text with `chapters` is a `story`) |
 | `title` | 1–40 characters |
 | `paragraphs` | 1–80, each 1–600 characters, not padded; no control characters. Chinese and Japanese: **no ASCII letters or digits** (numbers are written in Han or kana numerals; a dialogue line is a paragraph in “…” or 「…」 without a speaker label). A **word language** (one written with spaces between words, `segmentation` `spaces` in the language profiles: German, Russian, Portuguese): **no digits** (numbers are written as words) and every letter in the language's script (`FitsScript`: Latin for German and Portuguese, Cyrillic for Russian); a dialogue line is a paragraph in „…“ or after a dash (—) |
-| `names` | at most 10 proper names (people, places, countries), each 1–20 characters and occurring in the paragraphs |
+| `chapters` | instead of `paragraphs` and `glosses`, a **story in chapters**: 2–12 `{title, paragraphs, glosses}`; each `title` 1–40 characters, distinct in the story; each chapter's `paragraphs` and `glosses` follow the rules of a short text's (the text's own `paragraphs` and `glosses` are then empty or left out) |
+| `names` | at most 10 proper names (20 for a story) (people, places, countries), each 1–20 characters and occurring in the paragraphs |
 | `glosses` | at most 8 `{word, reading, meaning}`: the words above the text's level, each key 1–20 / 60 / 120 characters, `word` distinct; `reading` pinyin with tone marks or kana; in a word language it may be empty (German, Portuguese: the noun with its article; Russian: the dictionary form with its stress mark); `meaning` short English |
 
-The text the segmenter and the level rule read is the paragraphs joined by a line break (`\n`). A text's **length** is
+The text the segmenter and the level rule read is the paragraphs joined by a line break (`\n`); a story is read and
+held to its level **chapter by chapter**, each chapter on its own with its own glosses and the story's names (a chapter
+is read in one sitting, so its new words are glossed where they come). A text's **length** is
 the number of letters of its paragraphs (Han, kana; not punctuation or spaces); in a word language the number of its
 words (runs of letters, a hyphen or apostrophe between letters joining them: `pequeno-almoço`, `по-русски` are one).
 
@@ -71,12 +75,13 @@ a text the same way (#183) uses the segmenter's tokens as they are.
 ## Catalogue (`GET /api/library/graded`)
 
 Signed-in; `?language=` narrows to one language (`de`, `es`, `ja`, `ko`, `lt`, `ms`, `pt`, `ru`, `zh`; another code is an empty list). The answer is
-`{"texts": [...]}` in file order (language, then the file's order: level by level). Each text: `id`, `language`,
+`{"texts": [...]}` in file order (language, then the file's order: level by level, a level's stories after its short texts). Each text: `id`, `language`,
 `scheme`, `level` (index), `levelName` (the scheme's name for it), `levels` (the number of levels of the file), `kind`,
-`title`, `length`, `names`, `glosses` (`{word, reading, meaning}`), `humanReviewed`. No paragraphs: a text is read as a
+`title`, `length` (a story's: all its chapters), `chapters` (1 for a short text, the number of chapters for a story),
+`names`, `glosses` (`{word, reading, meaning}`; a story's: every chapter's, each word once), `humanReviewed`. No paragraphs: a text is read as a
 book (`POST /api/library/sources/graded/import {sourceId, workspaceId}`, the source's import rules).
 
 The book: `title` the text's title, `author` `qinqin`, `source` `graded`, `sourceId` the text's id, `sourceUrl` empty,
 `attribution` `qinqin graded readers, <levelName>: written for qinqin and reviewed by agents acting as teachers, not
-yet by a person.`, `licenseNote` `CC BY 4.0, qinqin contributors`, one chapter titled with the title, one paragraph a
-paragraph (plain runs, no ruby).
+yet by a person.`, `licenseNote` `CC BY 4.0, qinqin contributors`, one chapter titled with the title (a story: one chapter
+per story chapter, titled with the chapter's title), one paragraph a paragraph (plain runs, no ruby).

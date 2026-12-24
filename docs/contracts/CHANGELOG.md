@@ -5,12 +5,22 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## A session event keeps no workspace from Setup's delete (contract 293)
+<<<<<<< HEAD
+## A session event keeps no workspace from Setup's delete (contract 294)
 
 - **`DELETE /api/workspaces/{id}?ifEmpty=1`** (contract 275; `auth/errors.json` `not_empty`): a `session` study event,
   which the web app records on the active workspace when it opens, no longer counts as something the workspace holds.
   A workspace whose only rows are session events is deleted (204, its events with it) instead of answering 409
   `not_empty`, so Setup removes the default workspace the app opened in before the learner picked another language.
+=======
+## Graded stories in chapters (contract 293)
+
+- **`graded/format.json`**: a graded text may be a story in chapters: `chapters` (2–12 `{title, paragraphs,
+  glosses}`) instead of the text's own `paragraphs` and `glosses`, at most 20 names; each chapter is held to the story's
+  level on its own (`graded/README.md`, Level rule). New valid and refused cases.
+- **`graded/catalogue.json`, `GET /api/library/graded`**: every entry gains `chapters` (1 for a short text); a story's
+  `length` and `glosses` are all its chapters'. A story is imported as a book with one chapter per story chapter.
+>>>>>>> fdc287f3a424c8fa5ff6a3c73a5582194c2e0e1a
 
 ## HSK 5 and 6: cloze and paragraph order (contract 292)
 

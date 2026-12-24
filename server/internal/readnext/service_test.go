@@ -113,17 +113,22 @@ func known(s string) readnext.Known {
 	return k
 }
 
-// TestGradedReaders: every graded reader of the workspace language is a candidate with its figures; its names are
-// left out; a text of another language is not.
+// TestGradedReaders: every graded reader of the workspace language is a candidate with its figures (a story's: all
+// its chapters); its names are left out; a text of another language is not.
 func TestGradedReaders(t *testing.T) {
 	w := newWorld(t)
+	w.gradedF[0].Texts = append(w.gradedF[0].Texts, graded.Text{ID: "zh-hsk2-cats", Level: 1, Kind: graded.KindStory, Title: "两只猫",
+		Chapters: []graded.Chapter{{Title: "一", Paragraphs: []string{"我爱猫。"}}, {Title: "二", Paragraphs: []string{"猫爱我。"}}}})
 	ans, err := w.service("dev").Suggest(context.Background(), w.a, w.wa, known("爱猫"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	got := byKey(ans)
-	if len(got) != 2 || ans.Pending != 0 || ans.RetryAfter != 0 {
+	if len(got) != 3 || ans.Pending != 0 || ans.RetryAfter != 0 {
 		t.Fatalf("answer %+v", ans)
+	}
+	if cats := got["graded:zh-hsk2-cats"]; cats.Tokens != 6 || cats.Known != 4 || cats.NewWords != 1 {
+		t.Fatalf("story %+v (both chapters counted)", cats.Figures)
 	}
 	cat := got["graded:zh-hsk1-cat"]
 	if cat.Kind != readnext.KindGraded || cat.Title != "猫" || cat.Graded == nil || cat.Graded.LevelName != "HSK 1" || cat.Graded.BookID != nil {

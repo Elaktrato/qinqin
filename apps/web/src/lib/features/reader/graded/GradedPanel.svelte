@@ -108,7 +108,8 @@
 						<span class="meta">
 							{t(KIND_KEYS[text.kind])} · {t(lengthKey(text.language), {
 								count: text.length
-							})}{#if !text.humanReviewed}
+							})}{#if text.chapters > 1}
+								· {t('reader.graded.chapters', { count: text.chapters })}{/if}{#if !text.humanReviewed}
 								· {t('reader.graded.reviewedByAgents')}{/if}
 						</span>
 						{#if text.glosses.length > 0}
