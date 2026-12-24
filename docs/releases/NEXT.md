@@ -371,6 +371,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- A word you marked known (by hand or by declaring a level in Setup) says **Known** under its ring on the word
+  page, not "Not studied". The level check offer on Home waits until you have studied some cards: a Starter set
+  added at once no longer brings it up on the first day. The new words of a graded reader read "der Nachtzug —
+  night train" instead of "Nachtzugder Nachtzug — night train". The business courses name their level (≈ A2–B1) on
+  their course card, and the German travel course teaches Koffer as "suitcase".
 - Faster on a server with every study language installed. A dictionary search of one or two characters (好, 中国,
   猫, 사람) answers in a few milliseconds instead of 0.5 to 2.5 seconds, and a one-letter search such as `a` in
   about 0.15 s instead of 2 s. The list of practice exams loads in milliseconds instead of a third of a second at
