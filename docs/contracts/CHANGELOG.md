@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## JLPT N2–N5 exam types and scores (contract 283)
+
+- **Exam packs** (`exam-packs/README.md`, Question types): new `vocab` types `orthography` (a word underlined in kana,
+  `__…__`; the choices are kanji spellings) and `word-formation` (one gap `（　　）` for a prefix, suffix or compound part),
+  in exam order after `kanji-reading`. `items.json` gains their valid and refused cases.
+- **JLPT scores per level** (`exam-packs/README.md`, Scores): the pass mark follows the pack's level (the real one of
+  180 scaled to 120 and rounded up: N1 67, N2 60, N3 64, N4 60, N5 54). N1–N3: one part at half, rounded up; at N4 and N5
+  language knowledge and reading are one section out of 120, and a one-part exam is on that scale at the full mark. An
+  exam with no questions in one part counts as one part at every level (`partOnly`).
+
 ## Single characters and Malay learner test (contract 282)
 
 - **Character companions** (`cards/README.md`, `deck-session.json`): a character vocab card (`entryKind: "character"`,

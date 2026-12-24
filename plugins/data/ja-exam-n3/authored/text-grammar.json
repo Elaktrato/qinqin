@@ -1,0 +1,594 @@
+[
+	{
+		"id": "n3-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、日本に住む留学生が書いた作文である。\n\n私が日本に来て一番驚いたのは、電車が時間どおりに来ることだ。私の国では、電車が十分や二十分遅れるのは珍しくない。[1]、日本では一分遅れただけでも、駅で「ご迷惑をおかけしました」という放送が流れる。\n\n最初は、そんなに急がなくてもいいのにと思っていた。しかし、毎日電車で学校に通う[2]、考えが変わってきた。電車が正確だから、朝の予定が立てやすいのだ。何時の電車に乗れば授業に間に合うかが、すぐにわかる。\n\n先月、大雪で電車が一時間も止まったことがあった。駅は人でいっぱいだったが、怒っている人はほとんどいなかった。[3]、隣の人と笑いながら話している人が多かった。その様子を見て、日本の人は時間を守るだけでなく、困ったときにも落ち着いているのだと思った。\n\n国に帰ったら、私も時間を大切にする人に[4]と思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0001-1",
+				"stem": "[1]",
+				"choices": [
+					"そのうえ",
+					"一方",
+					"だから",
+					"たとえば"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The writer sets Japan against their own country, where delays of ten or twenty minutes are normal: 一方 introduces the contrasting side. そのうえ would add a point in the same direction, だから would make Japan's announcements a result of delays elsewhere, and たとえば would give an example of the previous sentence.",
+					"ja": "「私の国」では遅れが珍しくないことと、日本では一分の遅れでも放送が流れることを比べているので、「一方」が入る。「そのうえ」は同じ方向の内容を加え、「だから」では前の文が理由になってしまう。「たとえば」は前の文の例を示す言葉なので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0001-2",
+				"stem": "[2]",
+				"choices": [
+					"までに",
+					"かわりに",
+					"ついでに",
+					"うちに"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "〜うちに describes a change that happens gradually while something goes on: commuting every day, the writer's view changed (変わってきた). までに marks a deadline, かわりに means 'instead of', and ついでに means doing something extra on the occasion of something else; none fits a gradual change.",
+					"ja": "「〜うちに」は、ある状態が続いている間に、自然に変化が起こることを表す。毎日電車で通っている間に考えが「変わってきた」ので合う。「までに」は期限、「かわりに」は代わりであること、「ついでに」は何かをする機会に別のこともすることを表すので、変化の文には合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0001-3",
+				"stem": "[3]",
+				"choices": [
+					"むしろ",
+					"それとも",
+					"ところで",
+					"ただし"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After saying almost nobody was angry, the writer gives the opposite picture: むしろ (rather) introduces what was in fact true, many people chatting and laughing. それとも offers an alternative in a question, ところで changes the topic, and ただし adds a condition or an exception.",
+					"ja": "怒っている人はほとんどいなかったと述べ、「むしろ」でそれとは反対の、笑いながら話している人が多かったという様子を示している。「それとも」は疑問文でどちらかを聞くとき、「ところで」は話題を変えるとき、「ただし」は条件や例外を加えるときに使うので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0001-4",
+				"stem": "[4]",
+				"choices": [
+					"なってほしい",
+					"なりたい",
+					"なるそうだ",
+					"なるらしい"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "私も shows the writer is speaking of their own wish, so なりたい (want to become) is right. なってほしい is a wish for someone else, and なるそうだ / なるらしい report hearsay or a guess, which does not fit a statement about one's own future with と思う.",
+					"ja": "「私も」とあるので、自分の希望を述べる「なりたい」が入る。「なってほしい」は他の人に対する希望を表す。「なるそうだ」「なるらしい」は人から聞いたことや推量を表すので、自分の将来について「と思う」と言う文には合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、大学生の山田さんが、高校時代の友人に書いた手紙である。\n\nゆかちゃん、元気？\n大学に入って、もう半年がたちました。最初は一人暮らしが不安だったけど、最近やっと慣れてきました。料理も少しずつ[1]。昨日は初めてカレーを作りました。少し辛すぎたけど、おいしかったです。\n\n先週、用事があって、二日だけ家に帰りました。駅前を歩いていたら、高校のとき二人でよく行った[2]喫茶店がまだありました。ゆかちゃんも覚えているでしょう？　店の名前が変わっていたので、入るかどうか迷いました。[3]、思い切って入ってみたら、マスターは前と同じ人でした。私のことも覚えていてくれて、とてもうれしかったです。\n\n冬休みには、また家に帰るつもりです。[4]、二人でマスターに会いに行きませんか。返事を待っています。\n\nさくら"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0002-1",
+				"stem": "[1]",
+				"choices": [
+					"できることになりました",
+					"できるようにしました",
+					"できるようになりました",
+					"できたことがあります"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "少しずつ and making curry for the first time show an ability gained gradually, which is 〜ようになる: できるようになりました. 〜ことになる reports a decision or an arrangement, 〜ようにした describes an effort one makes, and できたことがある (has once been able to) clashes with 少しずつ.",
+					"ja": "「少しずつ」とあり、だんだんできる状態に変わったことを述べているので「できるようになりました」が入る。「できることになりました」は決まったことを伝える言い方で、「できるようにしました」は自分で努力して何かをする意味になる。「できたことがあります」は経験を表し、「少しずつ」と合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0002-2",
+				"stem": "[2]",
+				"choices": [
+					"あの",
+					"この",
+					"その",
+					"どの"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The café is something both the writer and Yuka know from the past (ゆかちゃんも覚えているでしょう？), so あの, which points to a shared memory, is right. この points to something near the writer, その to something just mentioned or near the reader, and どの asks which one.",
+					"ja": "喫茶店は、書き手と読み手の二人が昔一緒に行った、共通の思い出の場所である（「ゆかちゃんも覚えているでしょう？」）。お互いが知っているものを指すときは「あの」を使う。「この」は書き手の近くのもの、「その」は前に話に出たものや相手の近くのものを指し、「どの」は質問に使うので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0002-3",
+				"stem": "[3]",
+				"choices": [
+					"だから",
+					"それに",
+					"でも",
+					"つまり"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The writer hesitated to go in, yet went in anyway: でも marks this turn. だから would make going in a result of hesitating, それに adds a further point, and つまり restates the previous sentence.",
+					"ja": "入るかどうか迷ったが、結局入ってみたので、前と反対の内容をつなぐ「でも」が入る。「だから」では迷ったことが入った理由になり、「それに」は内容を付け加え、「つまり」は前の内容を言い換えるので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0002-4",
+				"stem": "[4]",
+				"choices": [
+					"そのときは",
+					"それでも",
+					"そのかわり",
+					"それまでに"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "そのときは refers to the winter holidays, when the writer will be home and the two can visit the café together. それでも would set the invitation against coming home, そのかわり means 'in exchange', and それまでに (before then) is impossible because the writer is away until then.",
+					"ja": "「そのときは」は冬休みに家に帰ったときを指し、そのときに二人で店へ行こうと誘っている。「それでも」は前の内容と反対のことを続けるときに使い、「そのかわり」は代わりのことを述べる言葉である。「それまでに」では帰る前に行くことになるが、さくらさんはそれまで町にいないので合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、会社員が書いた文章である。\n\n去年から、週に二日、家で仕事をしている。通勤の時間がなくなったので、朝はゆっくりできるし、疲れも少ない。昼ご飯も家で作れるので、お金もかからない。[1]、困ったこともある。仕事と生活の区別がつきにくくなったのだ。\n\n家にいると、夕方になっても、ついパソコンを開いてしまう。メールが来ていないか気になって、夜遅くまで仕事を[2]日もあった。これでは、会社にいるときより疲れてしまう。\n\nそれで、自分でルールを作ることにした。家でも朝九時に仕事を始めて、六時には必ず終える。六時を過ぎたら、パソコンを別の部屋に片付ける。[3]ことだが、効果は大きかった。夜はゆっくり休めるようになり、次の日の仕事にも集中できる。\n\n家で働くことは便利だ。しかし、自分で時間を決めなければ、かえって働きすぎてしまう[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0003-1",
+				"stem": "[1]",
+				"choices": [
+					"それで",
+					"そのうえ",
+					"ただ",
+					"たとえば"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After the good points (relaxed mornings, less tiredness), the writer adds a drawback: ただ (however) puts a limit on what was just said. それで would make the problem a result of the good points, そのうえ would add another good point, and たとえば introduces an example.",
+					"ja": "前で家で働くことのよい点を述べ、後で「困ったこともある」と問題点を付け加えているので、前の内容に一部反対のことを加える「ただ」が入る。「それで」では前の内容が困ったことの理由になり、「そのうえ」はよい点をさらに加えるときに使う。「たとえば」は例を示す言葉なので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0003-2",
+				"stem": "[2]",
+				"choices": [
+					"続けておいた",
+					"続けてあげた",
+					"続けさせた",
+					"続けてしまった"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer did not mean to work so late; worrying about mail made them carry on, so 〜てしまう, which shows something happening against one's wish, fits. 〜ておく means doing something in advance on purpose, 〜てあげる means doing it for someone, and 続けさせた would mean making someone else continue.",
+					"ja": "メールが気になって、つい夜遅くまで仕事をしたという望まない結果なので「続けてしまった」が入る。「続けておいた」は準備として前もってする意味、「続けてあげた」は人のためにする意味になる。「続けさせた」では他の人に仕事を続けさせたことになるので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0003-3",
+				"stem": "[3]",
+				"choices": [
+					"それほどの",
+					"それ以上の",
+					"それだけの",
+					"それ以外の"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The rule is simple (start at nine, stop at six, put the computer away), and だが sets that against its large effect: それだけのことだが means 'it is only that, but'. それほどの needs a negative (それほどのことではない), and それ以上の (more than that) and それ以外の (other than that) do not describe the rule just given.",
+					"ja": "九時に始めて六時に終え、パソコンを片付けるという簡単なルールなのに効果が大きかったので、「たったそれだけ」という意味の「それだけのことだが」が入る。「それほどの」は「それほどのことではない」のように否定の形で使う。「それ以上の」「それ以外の」では、前に書いたルールのことにならないので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0003-4",
+				"stem": "[4]",
+				"choices": [
+					"はずがない",
+					"ことはない",
+					"わけではない",
+					"のではないだろうか"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The writer's own experience was working too late, so the conclusion is a soft claim that one may well overwork: のではないだろうか. はずがない, ことはない and わけではない all deny that one overworks, against the experience described in the text.",
+					"ja": "筆者は家で夜遅くまで仕事をしてしまった経験から、時間を決めなければ働きすぎてしまうと考えている。その考えを控えめに述べる「のではないだろうか」が入る。「はずがない」「ことはない」「わけではない」はどれも働きすぎることを打ち消す言い方になり、本文の経験と合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、中学生が書いた作文である。\n\n私の祖母は今年七十五歳になる。去年の誕生日に、家族でスマートフォンをプレゼントした。祖母は「こんな難しい物、私には使えないよ」と言って、最初は箱から出そうともしなかった。\n\n[1]、私が使い方を教えることになった。毎週日曜日に祖母の家へ行って、電話のかけ方や写真の撮り方を説明した。祖母は何度も同じことを聞いたが、私はできるだけ優しく[2]。\n\n三か月ほどたつと、祖母は自分でメッセージを送れるようになった。今では、庭に咲いた花の写真を毎日のように送ってくる。祖母がこんなに楽しそうにスマートフォンを使うようになる[3]、家族の誰も思っていなかった。\n\n教えるのは大変だったが、祖母と話す時間が増えたのはうれしかった。年を取っても、新しいことは[4]のだと、祖母に教えてもらった気がする。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0004-1",
+				"stem": "[1]",
+				"choices": [
+					"なぜなら",
+					"そこで",
+					"ところが",
+					"または"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Because the grandmother would not even take the phone out of the box, the writer was given the job of teaching her: そこで introduces what was done in answer to that situation. なぜなら gives a reason and needs 〜からだ at the end, ところが would bring in something unexpected, and または (or) offers an alternative.",
+					"ja": "祖母が箱から出そうともしなかったので、その状況を受けて「私が使い方を教えることになった」。前の状況に対してとった行動を示す「そこで」が入る。「なぜなら」は理由を述べる言葉で、文の最後に「からだ」が必要である。「ところが」は予想と違う内容をつなぎ、「または」はどちらか一つを選ぶときに使うので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0004-2",
+				"stem": "[2]",
+				"choices": [
+					"答えることになった",
+					"答えさせられた",
+					"答えるところだった",
+					"答えるようにした"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "できるだけ shows a conscious effort, and 〜ようにする means making a point of doing something: the writer tried to answer kindly however often she asked. 答えることになった reports a decision, 答えさせられた means being forced, and 答えるところだった means 'was about to answer', none of which goes with できるだけ.",
+					"ja": "「できるだけ」とあり、自分で気をつけて努力したことを表すので「答えるようにした」が入る。「答えることになった」は決まったことを、「答えさせられた」は無理にさせられたことを表す。「答えるところだった」はもう少しで答えるという意味なので、「できるだけ」と合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0004-3",
+				"stem": "[3]",
+				"choices": [
+					"とは",
+					"ので",
+					"のに",
+					"ほど"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "〜とは思っていなかった expresses surprise: nobody in the family had expected the grandmother to enjoy her phone so much. ので would give a reason and のに a contrast, so neither can state what nobody expected, and ほど (to the extent that) does not connect the clause to 思っていなかった either.",
+					"ja": "「〜とは思っていなかった」で、予想していなかったという驚きを表す。「ので」は理由、「のに」は前と反対の結果を表すので、「思っていなかった」の内容を示すことができない。「ほど」は程度を表す言葉で、ここでは文がつながらない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0004-4",
+				"stem": "[4]",
+				"choices": [
+					"始めないほうがいい",
+					"もう覚えられない",
+					"いつからでも始められる",
+					"若い人に任せるべきだ"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "At seventy-five the grandmother learned to send messages and photos, so the lesson is that new things can be started at any age. Saying they should not be started, cannot be learned any more, or should be left to young people all go against what she achieved.",
+					"ja": "祖母は七十五歳でスマートフォンを使えるようになったので、年を取っても新しいことは「いつからでも始められる」と学んだのである。「始めないほうがいい」「もう覚えられない」「若い人に任せるべきだ」は、祖母が使えるようになったという本文の内容と反対である。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、健康についての雑誌に載った文章である。\n\n「運動しなければ」と思っていても、なかなか続かないという人は多い。忙しい毎日の中で、運動のための時間を作るのは難しいからだ。[1]人におすすめしたいのが、「ついでに歩く」ことである。\n\n例えば、駅ではエスカレーターを使わずに階段を上る。買い物のときは、少し遠いスーパーまで歩いて行く。テレビを見ながら、部屋の中を歩くのもいい。一つ一つは小さなことだが、毎日[2]、一か月でかなりの距離になる。\n\n大切なのは、無理をしないことだ。最初から「一日一万歩」などと目標を高くすると、できなかったときに嫌になって[3]。まずは、今より少しだけ多く歩くことを目標にするとよい。\n\n特別な道具もお金もいらない。[4]、今日からでも始められる。それが、歩くことの一番いいところである。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0005-1",
+				"stem": "[1]",
+				"choices": [
+					"あんな",
+					"そんな",
+					"どんな",
+					"どの"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "そんな points back to the people just described, who mean to exercise but cannot keep it up. あんな points to something both writer and reader have seen or remember, which a magazine reader has not, and どんな and どの ask a question, which this statement does not.",
+					"ja": "「そんな人」は、前に書いた「運動しなければと思っていても続かない人」を指す。文章の中で前に述べたことを指すときは「そんな」を使う。「あんな」は書き手と読み手が一緒に見たり経験したりしたものを指し、「どんな」「どの」は質問に使うので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0005-2",
+				"stem": "[2]",
+				"choices": [
+					"続けても",
+					"続けたのに",
+					"続ければ",
+					"続けるより"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The condition 続ければ (if you keep it up) leads to the result: a good distance over a month. 続けても (even if) and 続けたのに (although) would set the result against the effort, and 続けるより (rather than continuing) compares two things the sentence does not compare.",
+					"ja": "毎日続けるという条件があれば、一か月でかなりの距離になる、という関係なので「続ければ」が入る。「続けても」「続けたのに」は前と反対の結果を表す言い方で、ここには合わない。「続けるより」は比べる言い方だが、比べるものが文の中にない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0005-3",
+				"stem": "[3]",
+				"choices": [
+					"やめてしまいがちだ",
+					"やめるわけにはいかない",
+					"やめるべきだ",
+					"やめたばかりだ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "〜がちだ describes a tendency that is easy to fall into: people who set high goals tend to give up when they fail. やめるわけにはいかない (cannot stop) contradicts 嫌になって, やめるべきだ says one ought to stop, the opposite of the writer's advice, and やめたばかりだ (has just stopped) does not describe a general case.",
+					"ja": "目標が高すぎると、できなかったときに嫌になってやめることが多い、という傾向を述べているので「やめてしまいがちだ」が入る。「やめるわけにはいかない」は「嫌になって」と合わない。「やめるべきだ」は筆者がすすめることと反対で、「やめたばかりだ」は一般的なことを述べる文に合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0005-4",
+				"stem": "[4]",
+				"choices": [
+					"ところが",
+					"だから",
+					"それとも",
+					"ただし"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "No special equipment or money is needed, and that is why you can start today: だから links reason and result. ところが would introduce something unexpected, それとも offers an alternative in a question, and ただし adds an exception.",
+					"ja": "特別な道具もお金もいらないことが理由で、今日からでも始められるという結果につながるので「だから」が入る。「ところが」は予想と違う内容を、「それとも」は疑問文でどちらかを選ぶことを、「ただし」は例外や条件を加えることを表すので合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、高校生が学校の新聞に書いた文章である。\n\n先月、私たちのクラスは、近くの川の掃除に参加した。町の人たちが毎年行っている活動で、今年初めて高校生も参加することになったのだ。\n\n当日は朝八時に集まり、二時間ほどごみを拾った。川の近くには、ペットボトルや空き缶がたくさん落ちていた。中には、自転車[1]捨てられている所もあった。こんなに多くのごみがあるなんて知らなかったので、とても驚いた。\n\n作業が終わると、町の人たちから「ありがとう。若い人が来てくれて助かったよ」と[2]。疲れていたが、その言葉を聞いて、参加してよかったと思った。\n\n帰り道、友達と「ごみを捨てる人がいなくなれば、掃除をする必要もないのにね」と話した。川をきれいにするためには、拾うこと[3]、捨てないことのほうが大切なのだ。来年も参加したいが、その前に、まず自分たちの生活を[4]。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0006-1",
+				"stem": "[1]",
+				"choices": [
+					"しか",
+					"ほど",
+					"くらい",
+					"まで"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "まで (even) marks something surprising at the far end of a list: besides bottles and cans, even a bicycle had been thrown away. しか needs a negative verb, and ほど and くらい mark degree or an approximate amount, which do not fit a dumped bicycle.",
+					"ja": "ペットボトルや空き缶だけでなく、自転車のような大きな物も捨てられていたという驚きを表すので、「〜まで」が入る。「しか」は後ろに否定の形が必要である。「ほど」「くらい」は程度やだいたいの量を表すので、ここでは意味が通らない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0006-2",
+				"stem": "[2]",
+				"choices": [
+					"声をかけた",
+					"声をかけられた",
+					"声をかけさせた",
+					"声をかけてあげた"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The words come from the townspeople (町の人たちから) to the students, who are the subject, so the passive 声をかけられた is right. 声をかけた and 声をかけてあげた would make the students say 'thanks for coming' themselves, and 声をかけさせた means making someone speak.",
+					"ja": "「町の人たちから」とあり、言葉を受けたのは筆者たち高校生なので、受身の「声をかけられた」が入る。「声をかけた」「声をかけてあげた」では高校生が「来てくれて助かった」と言ったことになり、意味が合わない。「声をかけさせた」は人に言わせる意味になる。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0006-3",
+				"stem": "[3]",
+				"choices": [
+					"までも",
+					"だけでも",
+					"として",
+					"よりも"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "The sentence compares picking up rubbish with not throwing it away, and のほうが marks the more important one, so よりも (more than) is needed. までも (even), だけでも (if only) and として (as) cannot pair with のほうが to make a comparison.",
+					"ja": "「拾うこと」と「捨てないこと」を比べ、「〜のほうが大切だ」と述べているので、比べる相手を示す「よりも」が入る。「までも」「だけでも」「として」は「〜のほうが」と組み合わせて比べる文を作ることができない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0006-4",
+				"stem": "[4]",
+				"choices": [
+					"考え直してみようと思う",
+					"考え直してもらいたい",
+					"考え直したことがある",
+					"考え直すわけがない"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer has realised that not throwing rubbish away matters most, so they intend to rethink their own way of living first: 考え直してみようと思う. 考え直してもらいたい asks others to do it, which clashes with 自分たちの生活, 考え直したことがある speaks of the past, against その前に, and 考え直すわけがない denies the intention.",
+					"ja": "捨てないことが大切だと気づいたので、まず自分たちの生活を考え直そうという気持ちを述べている。「考え直してもらいたい」は他の人に頼む言い方で、「自分たちの生活」と合わない。「考え直したことがある」は過去の経験で「その前に」と合わず、「考え直すわけがない」は反対の意味になる。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、留学生が書いた作文である。\n\n私は今、コンビニでアルバイトをしている。日本語の勉強になると思って始めたが、最初の一か月は本当に大変だった。店で使う言葉が、教科書で習った日本語と[1]違ったからだ。\n\n例えば、「お箸はお付けしますか」という言葉が、初めは聞き取れなかった。[2]、何度も聞き返してしまい、お客様を困らせたこともある。その日は家に帰ってから、店でよく使う言葉をノートに書いて、何回も練習した。次の日、店長がそのノートを見て、ほめてくれた。\n\n毎日練習を続けた[3]、二か月目になると、少しずつ自然に言葉が出てくるようになった。よく来るお客様に「日本語、上手になったね」と言われたときは、本当にうれしかった。\n\nアルバイトは、教室では学べない日本語を学べる場所だ。大変なこともあるが、[4]続けていきたいと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0007-1",
+				"stem": "[1]",
+				"choices": [
+					"けっして",
+					"めったに",
+					"かなり",
+					"ちっとも"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "かなり (quite) goes with an affirmative verb and says the shop language was very different from the textbook. けっして, めったに and ちっとも all need a negative verb, but 違った is affirmative.",
+					"ja": "「かなり違った」で、店の言葉が教科書の日本語と大きく違ったことを表す。「けっして」「めったに」「ちっとも」はどれも後ろに否定の形が必要な言葉だが、「違った」は肯定の形なので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0007-2",
+				"stem": "[2]",
+				"choices": [
+					"そのかわり",
+					"そのため",
+					"それなのに",
+					"ところで"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Not catching the phrase was the reason the writer kept asking customers to repeat themselves, so そのため (because of that) fits. そのかわり means 'in exchange', それなのに sets an unexpected result against what came before, and ところで changes the topic.",
+					"ja": "言葉が聞き取れなかったことが原因で、何度も聞き返したので、原因と結果をつなぐ「そのため」が入る。「そのかわり」は代わりのことを、「それなのに」は予想と反対の結果を表し、「ところで」は話題を変えるときに使うので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0007-3",
+				"stem": "[3]",
+				"choices": [
+					"せいで",
+					"わりに",
+					"おかげで",
+					"くせに"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Daily practice led to a good result (the words began to come naturally), and おかげで marks a cause with a good effect. せいで marks the cause of a bad result, わりに means 'considering', and くせに criticises someone, none of which fits.",
+					"ja": "毎日練習を続けたことが原因で、言葉が自然に出てくるというよい結果になったので「おかげで」が入る。「せいで」は悪い結果の原因を表す。「わりに」は予想と違う程度を、「くせに」は人を悪く言う気持ちを表すので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0007-4",
+				"stem": "[4]",
+				"choices": [
+					"これからも",
+					"これまでに",
+					"それまで",
+					"あれから"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "続けていきたい looks to the future, so これからも (from now on as well) fits. これまでに (by now) looks back to the past, それまで (until then) sets a limit at some earlier point, and あれから (since then) refers back to a past event.",
+					"ja": "「続けていきたい」は今から先のことを述べているので、「これからも」が入る。「これまでに」は今までのことを、「それまで」はある時までのことを表し、「あれから」は過去のある時から今までを表すので合わない。"
+				}
+			}
+		]
+	},
+	{
+		"id": "n3-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "以下は、ある女性が地域の雑誌に書いた文章である。\n\n三年前に今の町へ引っ越してきた。この町では、毎年夏に大きな祭りがある。引っ越してきた年、近所の人に「一緒に踊りませんか」と誘われたが、私は断ってしまった。知らない人ばかりの中で踊るのは、恥ずかしかったからだ。\n\n次の年、また誘われた。二度[1]断るのは悪いと思い、練習に参加することにした。練習は週に一回、公民館で行われた。踊りは思っていた[2]難しく、何度も間違えた。でも、周りの人が笑いながら教えてくれたので、だんだん楽しくなってきた。\n\n祭りの日、浴衣を着て、みんなと一緒に踊りながら町を歩いた。終わった後、知らない人に「上手でしたよ」と言われた。この町に来てから、[3]うれしい日はなかった。\n\n今では、祭りの練習を[4]、夏が来るのを待っている。あのとき勇気を出して、本当によかったと思う。"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "n3-text-grammar-0008-1",
+				"stem": "[1]",
+				"choices": [
+					"しか",
+					"だけ",
+					"さえ",
+					"も"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "二度も stresses that a second refusal would be one too many, which is why the writer felt bad. 二度しか needs a negative verb, and 二度だけ (only twice) and 二度さえ (even twice) give meanings that do not lead to 悪いと思い.",
+					"ja": "「二度も」は、二回は多いという気持ちを表し、二回続けて断るのは悪いと思った理由と合う。「しか」は後ろに否定の形が必要である。「だけ」「さえ」を使うと「二回だけ」「二回でさえ」という意味になり、「悪いと思い」につながらない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0008-2",
+				"stem": "[2]",
+				"choices": [
+					"ほど",
+					"以上に",
+					"かわりに",
+					"うちに"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "〜以上に means 'more than': the dance was harder than the writer had expected, which is why they kept making mistakes. 思っていたほど needs a negative (ほど難しくなかった), and かわりに and うちに do not make a comparison.",
+					"ja": "「思っていた以上に難しく」で、予想よりも難しかったことを表し、「何度も間違えた」と合う。「思っていたほど」は「ほど難しくなかった」のように後ろに否定が必要である。「かわりに」「うちに」は比べる意味を持たないので合わない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0008-3",
+				"stem": "[3]",
+				"choices": [
+					"あの日ほど",
+					"あの日から",
+					"あの日でも",
+					"あの日だけ"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "〜ほど…はない means 'nothing is as … as': no day since moving has been as happy as the festival day. あの日から clashes with 来てから and would say no happy day came after the festival, against the closing lines, and あの日でも and あの日だけ do not combine with うれしい日はなかった to make sense.",
+					"ja": "「〜ほど…はない」で、「あの日が一番うれしかった」という意味になる。「あの日から」は「来てから」と重なり、祭りの後にうれしい日がなかったことになって、最後の段落と合わない。「あの日でも」「あの日だけ」は「うれしい日はなかった」とつながらず、意味が通らない。"
+				}
+			},
+			{
+				"id": "n3-text-grammar-0008-4",
+				"stem": "[4]",
+				"choices": [
+					"楽しみにしても",
+					"楽しみにしたのに",
+					"楽しみにしたら",
+					"楽しみにしながら"
+				],
+				"answer": 3,
+				"explanation": {
+					"en": "ながら joins two things going on at the same time: the writer waits for summer while looking forward to the practice. 楽しみにしても (even if) and 楽しみにしたのに (although) set the two parts against each other, and 楽しみにしたら (if, when) makes a condition, which does not fit the present habit described with 今では.",
+					"ja": "「今では」祭りの練習を楽しみにしながら、夏を待っているという、同時の二つの様子を表すので「楽しみにしながら」が入る。「楽しみにしても」「楽しみにしたのに」は前と後が反対の関係になる。「楽しみにしたら」は条件を表し、今の様子を述べる文に合わない。"
+				}
+			}
+		]
+	}
+]

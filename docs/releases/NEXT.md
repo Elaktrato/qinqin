@@ -213,6 +213,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in Japanese and English that says why the other choices are wrong. They were written by an AI model and checked by AI
   agents acting as test takers and teachers; no native speaker has reviewed them yet. A report shows the explanations in
   your interface language where the pack has it, otherwise in English.
+  **N2 and N3 exams** come from two more packs: `ja-exam-n2`, 568 questions of the 14 types of the N2 paper (with
+  spelling in kanji and word formation, 105 minutes), and `ja-exam-n3`, 584 questions of the 12 types of the N3 paper
+  (100 minutes), each about eight full exams, written and checked the same way. The report scores
+  each level against its own pass mark, and N4 and N5 count language knowledge and reading as one section, as the JLPT
+  does.
 - **A smoother start for new learners.** Setup asks where you're starting once; Home no longer asks again. The
   languages you didn't pick leave the switcher (only their untouched default workspaces; the server keeps any workspace
   that holds something). Accounts made by an administrator, by invitation or through single sign-on get Setup at

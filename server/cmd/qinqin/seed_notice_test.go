@@ -30,6 +30,8 @@ func TestCommittedPackNotices(t *testing.T) {
 		"zh-grammar":      {"CC BY 4.0", "grammar outline", "not been reviewed by a native speaker"},
 		"ja-grammar":      {"CC BY 4.0", "no grammar list", "not been reviewed by a native speaker"},
 		"ja-exam-n1":      {"CC BY 4.0", "not connected with them", "none is taken from a JLPT paper", "not been reviewed by a native speaker"},
+		"ja-exam-n2":      {"CC BY 4.0", "not connected with them", "none is taken from a JLPT paper", "not been reviewed by a native speaker"},
+		"ja-exam-n3":      {"CC BY 4.0", "not connected with them", "none is taken from a JLPT paper", "not been reviewed by a native speaker"},
 		"zh-exam-hsk3":    {"CC BY 4.0", "not connected with it", "none is taken from an HSK paper", "not been reviewed by a native speaker"},
 		"zh-exam-hsk4":    {"CC BY 4.0", "not connected with it", "none is taken from an HSK paper", "not been reviewed by a native speaker"},
 		"de-levels":       {"not the official Goethe-Institut levels", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "agents acting as native-speaker teachers", "not yet by a person"},

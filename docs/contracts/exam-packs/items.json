@@ -73,6 +73,96 @@
    }
   },
   {
+   "name": "orthography with the word underlined in kana",
+   "valid": true,
+   "level": "n2",
+   "item": {
+    "id": "n2-orthography-0001",
+    "section": "vocab",
+    "type": "orthography",
+    "stem": "会議の__じかん__が変わった。",
+    "choices": [
+     "時間",
+     "持間",
+     "時聞",
+     "次間"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    },
+    "tests": {
+     "word": {
+      "form": "時間",
+      "reading": "じかん"
+     }
+    }
+   }
+  },
+  {
+   "name": "orthography stem without an underline",
+   "valid": false,
+   "level": "n2",
+   "item": {
+    "id": "n2-orthography-0001",
+    "section": "vocab",
+    "type": "orthography",
+    "stem": "会議のじかんが変わった。",
+    "choices": [
+     "時間",
+     "持間",
+     "時聞",
+     "次間"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "word-formation with a gap",
+   "valid": true,
+   "level": "n2",
+   "item": {
+    "id": "n2-word-formation-0001",
+    "section": "vocab",
+    "type": "word-formation",
+    "stem": "（　　）責任な発言だ。",
+    "choices": [
+     "無",
+     "不",
+     "非",
+     "未"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
+   "name": "word-formation stem without a gap",
+   "valid": false,
+   "level": "n2",
+   "item": {
+    "id": "n2-word-formation-0001",
+    "section": "vocab",
+    "type": "word-formation",
+    "stem": "無責任な発言だ。",
+    "choices": [
+     "無",
+     "不",
+     "非",
+     "未"
+    ],
+    "answer": 0,
+    "explanation": {
+     "en": "Why."
+    }
+   }
+  },
+  {
    "name": "usage",
    "valid": true,
    "level": "n1",
