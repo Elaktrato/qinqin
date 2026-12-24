@@ -101,3 +101,24 @@ describe('the Starter front of a Japanese word', () => {
 		expect(screen.getByText('apple')).toBeTruthy();
 	});
 });
+
+describe('the Starter front of a Lithuanian noun', () => {
+	const lt = {
+		...entry,
+		language: 'lt',
+		written: 'vanduo',
+		readings: [{ type: 'stress', value: 'vanduõ', plain: 'vanduo', ord: 0 }],
+		attrs: { grammar: '{"pos":"noun","gender":"m"}' }
+	} as unknown as Entry;
+
+	it('shows the gender beside the word, as on the normal card', () => {
+		const front = starterFront('lt', 1, plain, lt);
+		render(CardHarness, {
+			card: VocabCard,
+			cardProps: { item, entry: lt, revealed: false, onDone: vi.fn(), starter: { front, note: null } }
+		});
+		const shown = screen.getByTestId('starter-front');
+		expect(shown.textContent).toContain('vanduõ');
+		expect(shown.querySelector('[data-gender]')).not.toBeNull();
+	});
+});

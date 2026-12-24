@@ -36,9 +36,11 @@ test('a Russian Starter word shows its picture and its stress, then its meaning'
 	await add.getByRole('link', { name: 'Open my copy' }).click();
 	await page.getByRole('button', { name: 'Study this deck' }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
-	const front = page.getByTestId('starter-front');
+	const starterFront = page.getByTestId('starter-front');
+	// The word itself; its grammar mark (m, f) stands beside it.
+	const front = starterFront.locator(':scope > span[lang]:not([data-testid="card-grammar"])');
 	await expect(front).toHaveText(/^(ко\u0301шка|молоко\u0301)$/);
-	await expect(front).toHaveAttribute('data-placement', 'none');
+	await expect(starterFront).toHaveAttribute('data-placement', 'none');
 	await expect(page.getByTestId('entry-picture')).toBeVisible();
 	await expectNoSidewaysScroll(page, 'a Russian Starter card');
 

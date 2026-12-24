@@ -751,7 +751,16 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
 - `enwiktionary-lt-en` and `dewiktionary-lt-de`: the English and German meanings, keyed to the `lt-words` entries.
   Install `lt-words` first.
 - `lt-forms` (type `lemma-forms`): the form index that leads a case form or a conjugated verb to its word (*vaiko*:
-  *vaikas*; *ėjo*: *eiti*), from lt-words' tables and the pages of inflected forms.
+  *vaikas*; *ėjo*: *eiti*), from lt-words' tables and the pages of inflected forms, with each verb's participles
+  (declined) and gerunds, and the forms qinqin derives from the tables: the verb forms with ne- (*nežinau*, *nėra*,
+  *nesijaučiu*: the reflexive particle moves after the prefix; a reflexive verb's participles get none), the finite
+  forms and the infinitive with nebe- too (*nebegaliu*), but not the te- forms, nor a form that is an entry or a row of
+  another word (*netekti* "to lose", *nemokamas*), and the conjugation of a prefixed or reflexive
+  verb that has no table of its own (*nuėjo*: *nueiti*, from *eiti*; *tikiuosi*: *tikėtis*, from *tikėti*). A derived
+  form has no accent marks (the stress can move); a page of a diminutive, a noun's feminine or a verbal noun (*berniukas*,
+  *aktorė*, *švietimas*) is an entry of its own with its table, but an adjective's neuter or feminine (*gera*: *geras*)
+  stays a form. A verb that only looks prefixed (*pažinoti*, whose present is *pažinti*'s *pažįstu*) is not derived. A few meanings a review found wrong are fixed by
+  `server/tools/lithuanianpacks/gloss-overrides.tsv` (`REVIEW-meanings.md` beside it).
 - `lt-frequency`: FrequencyWords' Lithuanian subtitle list (CC BY-SA 4.0), each form's count given to its word (a
   function word keeps its headword's count, *kas* not *kasti*; a form of several words is shared by how common each is
   otherwise, a word's own headword spelling counting for it on its other forms, each starting from a little; a negated verb form,
