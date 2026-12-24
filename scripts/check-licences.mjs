@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The licences of qinqin's dependencies against the project's licence rule (#327, LICENSING.md "Dependencies").
-// qinqin's code is MIT, so what it is built from must be permissive (or, for tools that never ship, weak copyleft
-// at file level). A new dependency with another licence, or none, fails the security workflow.
+// qinqin's code is AGPL-3.0-or-later. The rule keeps what it is built from permissive (or, for tools that never
+// ship, weak copyleft at file level), which fits the AGPL and keeps the code free to relicense. A new dependency with another licence, or none, fails the security workflow.
 //
 //   node scripts/check-licences.mjs npm <package-lock.json>...   the `license` fields of an npm lockfile (v2/v3)
 //   node scripts/check-licences.mjs go <go-licenses.csv> [<own module>]   go-licenses v2 `report` output

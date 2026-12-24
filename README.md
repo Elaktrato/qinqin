@@ -3,7 +3,7 @@
 [![build](https://github.com/Elaktrato/qinqin/actions/workflows/build.yml/badge.svg?branch=develop)](https://github.com/Elaktrato/qinqin/actions/workflows/build.yml?query=branch%3Adevelop)
 [![CodeQL](https://github.com/Elaktrato/qinqin/actions/workflows/codeql.yml/badge.svg?branch=develop)](https://github.com/Elaktrato/qinqin/actions/workflows/codeql.yml?query=branch%3Adevelop)
 [![release](https://img.shields.io/github/v/release/Elaktrato/qinqin?sort=semver)](https://github.com/Elaktrato/qinqin/releases/latest)
-[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
 
 qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying languages: Chinese and Japanese in the most depth,
 German, Russian and European Portuguese too. It brings dictionary lookup, character readings and stroke order, FSRS
@@ -206,13 +206,13 @@ including the doc checks and the repository layout: [Development](https://github
 
 ## Licence and credits
 
-The MIT licence covers the code only. The bundled data keeps its own licences: CC-CEDICT, JMdict and KANJIDIC2 (CC BY-SA 4.0), Unihan (Unicode
+The AGPL licence covers the code only. The bundled data keeps its own licences: CC-CEDICT, JMdict and KANJIDIC2 (CC BY-SA 4.0), Unihan (Unicode
 License v3), the Jiten frequency list (CC BY-SA 4.0), KanjiVG components and stroke order (CC BY-SA 3.0), the stroke-order
 data (Arphic Public License), HanDeDict (CC BY-SA 3.0), the historical character forms from Wikimedia Commons
 (public domain, CC0, CC BY or CC BY-SA, per drawing), the HSK 3.0 lists (no reuse licence granted; included with
 attribution) and more. The large packs are not in git but zips on `data-*` releases, each with its licence inside. [`docs/sources.md`](docs/sources.md) is the licence and attribution reference for every pack, theme,
 font and library, and the app's public **Sources** page (`/sources`) shows the credits of what is installed.
 
-qinqin's own code is under the [MIT licence](LICENSE). Content the project writes (the grammar packs, the
+qinqin's own code is under the [GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later). Content the project writes (the grammar packs, the
 lemmatizer rule table and the qinqin themes) is under CC BY 4.0, credited as "qinqin contributors, CC BY 4.0".
 [`LICENSING.md`](LICENSING.md) explains the split.

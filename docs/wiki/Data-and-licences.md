@@ -9,9 +9,9 @@ Nothing here is legal advice.
 
 ## qinqin's own licences
 
-- **The code is MIT** (`LICENSE` in the repository root, Copyright (c) 2026 qinqin contributors).
+- **The code is AGPL-3.0-or-later**, the GNU Affero General Public License v3.0 or later (`LICENSE` in the repository root). Anyone who runs a changed copy of qinqin as a service for others must offer those users its source. Copies published under MIT before the change keep MIT.
 - **Content the project writes is CC BY 4.0**: the grammar packs, the course packs, the graded readers, the Japanese lemmatizer rule table and the qinqin colour themes. Credit it as "qinqin contributors, CC BY 4.0" with a link to <https://github.com/Elaktrato/qinqin>.
-- **Third-party data keeps its own licence**, as listed on the Sources page and in each pack's `ATTRIBUTION.md`; the MIT licence of the code does not cover it. The HSK lists carry no reuse licence and are included at the owner's decision (see "The HSK lists" below).
+- **Third-party data keeps its own licence**, as listed on the Sources page and in each pack's `ATTRIBUTION.md`; the code's licence does not cover it. The HSK lists carry no reuse licence and are included at the owner's decision (see "The HSK lists" below).
 
 The short overview is [`LICENSING.md`](https://github.com/Elaktrato/qinqin/blob/develop/LICENSING.md). Installing and removing packs: [Data packs on the server](Admin-data-packs).
 
@@ -903,8 +903,8 @@ carries `LICENSE`, `ATTRIBUTION.md` and, for Japanese, the dictionary's notices.
 - **Synthetic training audio:** both model cards say synthetic audio made with other speech models entered the
   training mix. That is a note on provenance, not a licence term on you; it is stated, not hidden.
 - **The code that runs them:** the speech front ends in the server are a Go port of misaki (Apache-2.0, its Chinese
-  rules from PaddleSpeech, its Japanese path from cutlet, MIT) and keep Apache-2.0, an exception to qinqin's MIT code;
-  the speech engine (MIT) uses jpreprocess (BSD-3-Clause) and `ort` (MIT OR Apache-2.0), and the image's ONNX Runtime
+  rules from PaddleSpeech, its Japanese path from cutlet, MIT) and keep Apache-2.0, an exception to qinqin's AGPL code;
+  the speech engine (AGPL-3.0-or-later) uses jpreprocess (BSD-3-Clause) and `ort` (MIT OR Apache-2.0), and the image's ONNX Runtime
   (MIT) comes with abseil-cpp (Apache-2.0), protobuf (BSD-3-Clause, with utf8_range, MIT) and re2 (BSD-3-Clause).
   The image carries their licence texts in `/usr/share/licenses/qinqin-speech/`.
 - **Left out on purpose:** misaki's word list `ja_words.txt` (no stated source), the phrase tables of pypinyin and

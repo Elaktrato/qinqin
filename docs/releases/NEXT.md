@@ -14,6 +14,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **qinqin's code is now under the GNU AGPL v3.0 or later** instead of MIT. Running qinqin for yourself or
+  others is unchanged; whoever passes on qinqin or runs a changed copy as a service for others must share its source
+  under the same licence. Releases up to v0.14.0 keep MIT. The data packs and the content the project writes keep
+  their own licences (`LICENSING.md`).
 - **Starter mode for Spanish (#207).** A Spanish workspace now gets Starter mode and its offer on Home: the 151
   everyday words of the Spanish of Spain with pictures (coche, zumo, móvil, patata …). Each card shows the picture and
   the noun with its article, so you learn its gender with it (el gato, la casa, las gafas, and el agua, as Spanish says

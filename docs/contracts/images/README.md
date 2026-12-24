@@ -154,4 +154,4 @@ mappingCount}]` for the Sources page. Not available to access tokens.
 
 Both bundled sets are CC BY-SA 4.0. Each is its own pack with its licence, notice and credit; the files are never
 compiled into the binary and never bundled in the web build or the APK's web assets: a client gets them from the
-server. The recoloured copies are shared under the same licence. The code stays MIT.
+server. The recoloured copies are shared under the same licence. The code keeps its own licence (AGPL-3.0-or-later).
