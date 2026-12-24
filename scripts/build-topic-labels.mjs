@@ -51,8 +51,9 @@ export function inputs() {
 	// Portuguese labels come only from the reviewed batches (ruling P13.3); 852's picture rows are for cards. Spanish
 	// labels likewise (#207): the Starter set's picture rows label no word. Malay's labels come only from the reviewed
 	// batches too (#210), as do Lithuanian's (#206); Korean's from its batches (#209): its Starter pictures are for cards.
-	const picture = (lang) =>
-		lang === 'pt' || lang === 'es' || lang === 'ms' || lang === 'ko' || lang === 'lt' ? new Map() : pictureTopics(map, lang, groups, topicOf);
+	// Russian's and German's likewise: their picture rows (Starter set, the 2026-12-24 picture review) are for cards.
+	const batchOnly = new Set(['pt', 'es', 'ms', 'ko', 'lt', 'ru', 'de']);
+	const picture = (lang) => (batchOnly.has(lang) ? new Map() : pictureTopics(map, lang, groups, topicOf));
 	const koTable = (name, header) => parseTsv(readFileSync(join(root, 'scripts/topics', name), 'utf8'), header);
 	const koTopicOf = koTopics(koTable('ko-categories.tsv', KO_CATEGORIES_HEADER), koTable('ko-krdict-topics.tsv', KO_TOPICS_HEADER), ids);
 	return { ids, picture, reviewers, koTopicOf };

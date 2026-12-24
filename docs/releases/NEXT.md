@@ -10,7 +10,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - The pictures of the Korean Starter words come with the picture packs built into the image (`images-openmoji`,
   `images-mulberry`), which a server installs on its first start and never refreshes by itself: on a server that was
   running before the update, run `qinqin seed` (Docker: `docker compose exec qinqin qinqin seed`) so the Korean words
-  get their pictures.
+  get their pictures. The same goes for the pictures of the other changes below: run `qinqin seed` once after the
+  update to get them.
 
 ## New
 
@@ -18,6 +19,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Katze, das Brot, der Bahnhof, schlafen...), each shown first with its picture and, for a noun, its article, then with
   the picture as a hint, then as a normal card. It works with English or Croatian meanings. Chosen for qinqin and
   reviewed by agents acting as teachers of German for English and Croatian speakers, not yet by a person.
+- **Picture hints for many more beginner words, in every study language.** About 4,700 common words got a picture,
+  each chosen by two teacher reviews: German now has pictures, and Korean, Spanish, Portuguese, Russian, Lithuanian
+  and Malay have them well beyond their Starter words (Korean beginner words from 6% to 29%, Spanish A1 from 20% to
+  41%). In Chinese and Japanese, about 1,050 wrong pictures are gone and about 100 were swapped for a fitting one
+  (a "pupil" that showed an eye now shows a student, a baseball "bat" that showed the animal now shows a cricket bat and ball).
 - **qinqin's code is now under the GNU AGPL v3.0 or later** instead of MIT. Running qinqin for yourself or
   others is unchanged; whoever passes on qinqin or runs a changed copy as a service for others must share its source
   under the same licence. Releases up to v0.14.0 keep MIT. The content the project writes (courses, grammar
