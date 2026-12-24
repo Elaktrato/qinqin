@@ -307,6 +307,12 @@ func (lx *lexicon) readGerman(e kEntry) {
 		return
 	}
 	l := lx.byKey[wpKey(e.Word, packkit.PosName(e.Pos))]
+	if l != nil && l.spelling != "" && !l.joined {
+		// cozy: its meanings go to the British headword it now spells (cosy), when that has none of its own.
+		if b := lx.byKey[wpKey(l.spelling, l.pos)]; b != nil && len(b.de) == 0 {
+			l = b
+		}
+	}
 	if l == nil || l.spelling != "" && !l.joined {
 		lx.st.deUnmatched++
 		return

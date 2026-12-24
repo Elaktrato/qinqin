@@ -110,12 +110,12 @@ func build(c buildConfig, out io.Writer) error {
 	if deSt.entries == 0 {
 		return fmt.Errorf("%s: no English entry: is this kaikki.org's extract of German Wiktionary's English entries?", c.dewikt)
 	}
-	// A frequent spelling keeps the headword it spells: rigor (frequent in the US-heavy subtitles) keeps rigour, colour
+	// A frequent spelling (or one German Wiktionary explains) keeps the headword it spells: rigor (frequent in the US-heavy subtitles) keeps rigour, colour
 	// keeps color, whose page has the meanings. That takes a first read of the English extract.
 	listed := maps.Clone(german)
 	var preSt readStats
 	if _, err := readFile(c.enwikt, func(e kEntry) {
-		if sp, _, ok := spellingTarget(e); ok && freq[e.Word] > 0 {
+		if sp, _, ok := spellingTarget(e); ok && (freq[e.Word] > 0 || german[e.Word]) {
 			listed[sp.target] = true
 		}
 	}, &preSt); err != nil {

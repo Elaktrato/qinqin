@@ -34,12 +34,14 @@ type lemma struct {
 	de             [][]string // German Wiktionary's meanings (dewiktionary)
 	fromBritish    bool       // a British spelling page that took its senses from the US headword (colour)
 	joined         bool       // an entry of its own that a US spelling page joined (tire: "a tier", and the tyre line)
+	pages          int        // how many pages of the same word and part of speech were merged into it
 }
 
 // enSense is one English definition: its text and tags.
 type enSense struct {
 	gloss string
 	tags  []string
+	page  int // which of the lemma's merged pages it comes from (0: the first; gray's SI unit is another word)
 }
 
 // altPage is a page that is only another spelling of a headword: "Commonwealth standard spelling of color" (a British
@@ -208,7 +210,8 @@ func pickIPA(sounds []kSound) (rp, us string) {
 	// one. A line tagged with regional accents only (Scotland, Australia...) and the Standard Southern British lines,
 	// which use their own vowel letters (/sawˈθɪjst/), are never picked.
 	tier := func(s kSound, british bool) int {
-		if s.IPA == "" || slices.Contains(s.Tags, "obsolete") || slices.Contains(s.Tags, "Standard") && slices.Contains(s.Tags, "Southern") ||
+		rp := slices.Contains(s.Tags, "Received-Pronunciation")
+		if s.IPA == "" || slices.Contains(s.Tags, "obsolete") || !rp && slices.Contains(s.Tags, "Standard") && slices.Contains(s.Tags, "Southern") ||
 			!wholeIPA(s.IPA) {
 			return 0
 		}
@@ -221,7 +224,8 @@ func pickIPA(sounds []kSound) (rp, us string) {
 			return 4
 		case hasAny(s.Tags, main):
 			return 3
-		case british && len(s.Tags) == 0:
+		case british && len(s.Tags) == 0 && !strings.ContainsAny(s.IPA, "ɚɝ"), // ɚ, ɝ: an American line untagged
+			!british && len(s.Tags) == 0 && strings.ContainsAny(s.IPA, "ɚɝ"):
 			return 2
 		}
 		return 0 // a regional accent alone
@@ -322,6 +326,13 @@ func (lx *lexicon) add(e kEntry, keep func(word string, e kEntry) bool) {
 	rp, us := pickIPA(e.Sounds)
 	k := wpKey(e.Word, pos)
 	if l, ok := lx.byKey[k]; ok {
+		for i := range senses {
+			senses[i].page = l.pages
+		}
+		for i := range trs {
+			trs[i].Page = l.pages
+		}
+		l.pages++
 		l.senses = append(l.senses, senses...)
 		l.translations = append(l.translations, trs...)
 		l.forms = append(l.forms, tableForms(e)...)
@@ -334,7 +345,7 @@ func (lx *lexicon) add(e kEntry, keep func(word string, e kEntry) bool) {
 		lx.st.merged++
 		return
 	}
-	l := &lemma{word: e.Word, pos: pos, ipa: rp, ipaUS: us, senses: senses, translations: trs, forms: tableForms(e)}
+	l := &lemma{word: e.Word, pos: pos, ipa: rp, ipaUS: us, senses: senses, translations: trs, forms: tableForms(e), pages: 1}
 	lx.byKey[k] = l
 	lx.lemmas = append(lx.lemmas, l)
 }
@@ -383,7 +394,9 @@ func (lx *lexicon) finish() {
 				continue
 			}
 			o := ownOf(target)
-			senses, trs := o.senses, o.translations
+			// The spelling is of the headword's first page: another word of the same spelling and part of speech
+			// (gray, the SI unit) keeps its own meanings on the US headword.
+			senses, trs, rest := o.firstPage()
 			if a.sense != "" {
 				senses, trs = senseOf(o, a.sense)
 			}
@@ -398,8 +411,14 @@ func (lx *lexicon) finish() {
 				continue
 			}
 			owned[target] = o
-			target.variety, target.spelling = varietyUS, a.word
-			target.senses, target.translations = []enSense{{gloss: "US spelling of " + a.word + "."}}, nil
+			line := enSense{gloss: "US spelling of " + a.word + "."}
+			target.spelling = a.word
+			target.senses, target.translations = append([]enSense{line}, rest.senses...), rest.translations
+			if len(rest.senses) > 0 {
+				target.joined = true // gray: the grey line, then the unit
+			} else {
+				target.variety = varietyUS
+			}
 			continue
 		}
 		// favorite: "US standard spelling of favourite": an entry of its own, marked American and linked.
@@ -445,6 +464,19 @@ func (lx *lexicon) finish() {
 		kept = append(kept, l)
 	}
 	lx.lemmas = kept
+	// A spelling of a US spelling leads on to the British headword (color-blind, color blind: colour blind).
+	for _, l := range lx.lemmas {
+		for range 4 {
+			n := lx.byKey[wpKey(l.spelling, l.pos)]
+			if l.spelling == "" || n == nil || n.spelling == "" || n.joined || n.spelling == l.word {
+				break
+			}
+			if len(l.senses) > 0 && l.senses[0].gloss == "US spelling of "+l.spelling+"." {
+				l.senses[0].gloss = "US spelling of " + n.spelling + "."
+			}
+			l.spelling = n.spelling
+		}
+	}
 	// A US spelling whose British headword had only dated meanings (abastardize) has nothing to lead to.
 	kept = lx.lemmas[:0]
 	for _, l := range lx.lemmas {
@@ -521,6 +553,26 @@ func britishSenses(ss []enSense) []enSense {
 type meanings struct {
 	senses       []enSense
 	translations []kTranslation
+}
+
+// firstPage splits a headword's meanings into those of its first page and the rest (the pages of other words of the
+// same spelling and part of speech).
+func (m meanings) firstPage() (senses []enSense, trs []kTranslation, rest meanings) {
+	for _, s := range m.senses {
+		if s.page == 0 {
+			senses = append(senses, s)
+		} else {
+			rest.senses = append(rest.senses, s)
+		}
+	}
+	for _, t := range m.translations {
+		if t.Page == 0 {
+			trs = append(trs, t)
+		} else {
+			rest.translations = append(rest.translations, t)
+		}
+	}
+	return senses, trs, rest
 }
 
 // senseOf is the part of a headword's meanings that a spelling of one sense spells: the senses and translation

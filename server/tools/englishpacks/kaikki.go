@@ -53,6 +53,7 @@ type kTranslation struct {
 	Word  string   `json:"word"`
 	Sense string   `json:"sense"`
 	Tags  []string `json:"tags"`
+	Page  int      `json:"-"` // which of the lemma's merged pages it comes from (0: the first)
 }
 
 // readStats counts the lines of one extract, and keeps the first lines that do not decode for REPORT.md.

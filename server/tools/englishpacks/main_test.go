@@ -63,7 +63,7 @@ func TestWords(t *testing.T) {
 		keys = append(keys, k)
 	}
 	slices.Sort(keys)
-	want := []string{"anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "draught|noun", "favorite|adjective", "favourite|adjective", "go|verb", "house|noun",
+	want := []string{"anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "draught|noun", "favorite|adjective", "favourite|adjective", "go|verb", "gray|noun", "grey|noun", "house|noun",
 		"plaintiff|noun", "realise|verb", "realize|verb", "sidewalk|noun", "species|noun", "storey|noun", "story|noun", "tire|noun", "tyre|noun", "zorbleflux|noun"}
 	if !slices.Equal(keys, want) {
 		t.Fatalf("keys %v, want %v", keys, want)
@@ -137,6 +137,9 @@ func TestMeanings(t *testing.T) {
 	check("en story keeps its meanings", en["story|noun"], [][]string{{"A sequence of real or fictional events."}, {"(US) A floor of a building."}})
 	check("en draught (no one headword: its own entry)", en["draught|noun"], [][]string{{"A piece in the game of draughts."}})
 	check("en plaintiff (historical is no dated sense)", en["plaintiff|noun"], [][]string{{"A party bringing a suit in civil law."}})
+	check("en grey (gray's first page only)", en["grey|noun"], [][]string{{"An achromatic colour between black and white."}})
+	check("en gray keeps the SI unit", en["gray|noun"], [][]string{{"US spelling of grey."}, {"The SI unit of absorbed radiation."}})
+	check("de gray", de["gray|noun"], [][]string{{"amerikanische Schreibung von grey"}, {"das Gray"}})
 	check("de tire (joined: the spelling line, then its own)", de["tire|noun"], [][]string{{"amerikanische Schreibung von tyre"}, {"die Reihe"}})
 	check("en realise", en["realise|verb"], [][]string{{"To become aware of a fact."}})
 	check("en realize keeps its meanings", en["realize|verb"], [][]string{{"To become aware of a fact."}})
@@ -223,6 +226,8 @@ func TestPickIPA(t *testing.T) {
 		{"RP shared with Australia", []kSound{s("/bɹiːð/", "Australia", "New-Zealand", "Received-Pronunciation"), s("/bɹið/", "Canada", "General-American"), s("/bɹiːv/")}, "/bɹiːð/", "/bɹið/"},
 		{"phonemic before phonetic", []kSound{s("/θɹɪl/"), s("[θɾ̪̊ɪɫ]", "Received-Pronunciation", "US")}, "/θɹɪl/", ""},
 		{"regional only and Standard Southern British skipped", []kSound{s("/sawˈθɪjst/", "British", "Southern", "Standard"), s("/lʉk/", "Scotland")}, "", ""},
+		{"RP also tagged Standard Southern British", []kSound{s("/ˌsʌʊθ.ˈɪjst/", "British", "Southern", "Standard"), s("/bəˈnɑːnə/", "British", "Received-Pronunciation", "Southern", "Standard"), s("/bəˈnænə/", "General-American")}, "/bəˈnɑːnə/", "/bəˈnænə/"},
+		{"an untagged American line is no British reading", []kSound{s("/ˈbɹiːdɚ/")}, "", "/ˈbɹiːdɚ/"},
 		{"UK and US line is both", []kSound{s("/ˈɛv.ɪ.dəns/", "UK", "US"), s("[ˈɛv.ɪ.ɾɪns]", "US")}, "/ˈɛv.ɪ.dəns/", ""},
 	} {
 		rp, us := pickIPA(c.sounds)

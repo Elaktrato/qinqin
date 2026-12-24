@@ -24,3 +24,6 @@
 {"word": "anaesthetise", "lang_code": "en", "pos": "verb", "senses": [{"glosses": ["Non-Oxford British spelling of anesthetize."], "tags": ["alt-of"], "alt_of": [{"word": "anesthetize"}]}]}
 {"word": "draught", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["British spelling of draft in some of its senses."], "tags": ["alt-of"], "alt_of": [{"word": "draft in some of its senses"}]}, {"glosses": ["A piece in the game of draughts."]}]}
 {"word": "plaintiff", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["A party bringing a suit in civil law."], "tags": ["historical"]}]}
+{"word": "gray", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["An achromatic colour between black and white."]}], "translations": [{"code": "de", "word": "Grau", "sense": "colour", "tags": ["neuter"]}]}
+{"word": "gray", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["The SI unit of absorbed radiation."]}], "translations": [{"code": "de", "word": "Gray", "sense": "SI unit", "tags": ["neuter"]}]}
+{"word": "grey", "lang_code": "en", "pos": "noun", "senses": [{"glosses": ["Commonwealth standard spelling of gray."], "tags": ["alt-of"], "alt_of": [{"word": "gray"}]}]}
