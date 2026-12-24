@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"sync"
 	"testing"
 	"time"
 
@@ -190,5 +191,56 @@ func TestHealthReadsTheHandedSettings(t *testing.T) {
 	e := healthEnv{ts: ts, db: db, owner: registerUser(t, ts.URL, "owner", "")}
 	if got := healthCode(e.get(t, nil).Report, doctor.CheckSecret); got != "invalid" {
 		t.Errorf("a malformed secret: %s, want invalid", got)
+	}
+}
+
+// The dashboard shows the counts of a quick run of the last five minutes rather than running the checks at every
+// visit: a change the checks would see shows after five minutes, or at once after the Health page runs them.
+func TestDashboardReusesRecentHealthCounts(t *testing.T) {
+	db := dbtest.Open(t)
+	var mu sync.Mutex
+	now := time.Now()
+	clock := func() time.Time { mu.Lock(); defer mu.Unlock(); return now }
+	ts := newTestServer(db, api.New(db, t.TempDir(), nil, api.WithClock(clock), api.WithHealthDial(offlineDial), api.WithPackRoots([]string{t.TempDir()})))
+	t.Cleanup(ts.Close)
+	owner := registerUser(t, ts.URL, "owner", "")
+	counts := func() doctor.Summary {
+		t.Helper()
+		r := doJSON(t, "GET", ts.URL, "/api/admin/dashboard", owner, nil)
+		var out struct {
+			Health doctor.Summary `json:"health"`
+		}
+		if r.StatusCode != 200 {
+			t.Fatalf("dashboard = %d", r.StatusCode)
+		}
+		decodeJSON(t, r, &out)
+		return out.Health
+	}
+	first := counts()
+	// A public address the request does not reach the server by: one more warning for the checks.
+	if _, err := db.Exec(`INSERT INTO smtp_settings (id, host, port, tls_mode, from_address, public_url, updated_at)
+		VALUES (1, 'smtp.example.org', 587, 'starttls', 'qq@example.org', 'https://qq.example.org', 't')`); err != nil {
+		t.Fatal(err)
+	}
+	if got := counts(); got != first {
+		t.Errorf("within five minutes: %+v, want the kept %+v", got, first)
+	}
+	mu.Lock()
+	now = now.Add(5 * time.Minute)
+	mu.Unlock()
+	later := counts()
+	if later == first {
+		t.Fatalf("after five minutes: still %+v", later)
+	}
+	if _, err := db.Exec(`DELETE FROM smtp_settings`); err != nil {
+		t.Fatal(err)
+	}
+	if got := counts(); got != later {
+		t.Errorf("kept again: %+v, want %+v", got, later)
+	}
+	r := doJSON(t, "GET", ts.URL, "/api/admin/health", owner, nil)
+	r.Body.Close()
+	if got := counts(); got != first {
+		t.Errorf("after the Health page ran the checks: %+v, want %+v", got, first)
 	}
 }

@@ -10,18 +10,69 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"time"
 
 	"qinqin/internal/doctor"
 	"qinqin/internal/periodic"
 )
 
 // healthState serializes the health checks (one run at a time; a second
-// caller waits for the first) and tracks the repairs running in the
-// background (#309).
+// caller waits for the first), keeps the counts of the last run for the
+// dashboard and tracks the repairs running in the background (#309).
 type healthState struct {
 	run       sync.Mutex
 	mu        sync.Mutex
 	repairing map[string]bool
+	last      healthCounts
+}
+
+// healthCounts is the summary of a quick run: when it ran and the view of
+// the request it ran for (the public URL check reads it).
+type healthCounts struct {
+	at      time.Time
+	view    doctor.RequestView
+	summary doctor.Summary
+}
+
+// dashboardHealthFresh is how long the dashboard shows the counts of the
+// last quick run instead of running the checks again: on a server with every
+// language installed a run reads the whole database (about 10 s), and the
+// dashboard asked for one at every visit.
+const dashboardHealthFresh = 5 * time.Minute
+
+// quick runs the quick checks for the request r and keeps their counts.
+func (s *adminAPI) quickHealth(r *http.Request, dial func(ctx context.Context, network, addr string) (net.Conn, error)) *doctor.Report {
+	view := s.requestView(r)
+	st := &s.health
+	st.run.Lock()
+	defer st.run.Unlock()
+	rep := doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
+		Now: s.now, Mode: doctor.Quick, Request: view, Dial: dial})
+	if r.Context().Err() == nil {
+		st.mu.Lock()
+		st.last = healthCounts{at: s.now(), view: *view, summary: rep.Summary}
+		st.mu.Unlock()
+	}
+	return rep
+}
+
+// recentCounts returns the counts of a quick run for the same view within
+// dashboardHealthFresh of now.
+func (st *healthState) recentCounts(view doctor.RequestView, now time.Time) (doctor.Summary, bool) {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	l := st.last
+	if l.at.IsZero() || l.view != view || now.Sub(l.at) >= dashboardHealthFresh || now.Before(l.at) {
+		return doctor.Summary{}, false
+	}
+	return l.summary, true
+}
+
+// forget drops the kept counts: a repair changes what the checks find.
+func (st *healthState) forget() {
+	st.mu.Lock()
+	st.last = healthCounts{}
+	st.mu.Unlock()
 }
 
 // WithPackRoots names the seed roots (QINQIN_PACKS or plugins/data and its
@@ -82,10 +133,7 @@ func (st *healthState) list() []string {
 // with this request's view (docs/contracts/health/), and the repairs still
 // running. Administrators only (anonymous 401, others 403), no tokens.
 func (s *adminAPI) handleAdminHealth(w http.ResponseWriter, r *http.Request) {
-	s.health.run.Lock()
-	rep := doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
-		Now: s.now, Mode: doctor.Quick, Request: s.requestView(r), Dial: s.test.healthDial})
-	s.health.run.Unlock()
+	rep := s.quickHealth(r, s.test.healthDial)
 	if r.Context().Err() != nil {
 		return
 	}
@@ -114,6 +162,7 @@ func (s *adminAPI) handleAdminHealthRepair(w http.ResponseWriter, r *http.Reques
 		b := s.packages
 		rp.Reconcile = func(context.Context) error { b.KickReconcile(); return nil }
 	}
+	s.health.forget()
 	if in.Repair == doctor.RepairCheckpoint {
 		out, err := rp.Run(r.Context(), in.Repair)
 		if err != nil {
@@ -146,6 +195,7 @@ func (s *adminAPI) handleAdminHealthRepair(w http.ResponseWriter, r *http.Reques
 		}
 		st.mu.Lock()
 		delete(st.repairing, name)
+		st.last = healthCounts{}
 		done := s.test.healthDone
 		st.mu.Unlock()
 		if done != nil {

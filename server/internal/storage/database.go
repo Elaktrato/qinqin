@@ -280,7 +280,7 @@ func measureDB(ctx context.Context, db *sql.DB, live map[packKey]*Pack) (*dbSize
 			}
 			continue
 		}
-		per, err := counts[string](ctx, db, pt.Query)
+		per, err := stringCounts(ctx, db, pt.Table, pt.Query, nil)
 		if err != nil {
 			return nil, err
 		}

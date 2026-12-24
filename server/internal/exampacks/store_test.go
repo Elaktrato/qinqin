@@ -136,3 +136,35 @@ func TestPaperRules(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// A pack's exam is parsed once per content hash: List and Get share it, and a re-import with other questions is
+// read anew, never served stale.
+func TestListParsesEachExamOnce(t *testing.T) {
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	if _, err := exampacks.Import(ctx, sqlDB, examPack(t, "ja-exam-n1", "ja", smallExam)); err != nil {
+		t.Fatal(err)
+	}
+	first, err := exampacks.List(ctx, sqlDB, "")
+	if err != nil || len(first) != 1 || first[0].File == nil {
+		t.Fatalf("List = %+v, %v", first, err)
+	}
+	again, err := exampacks.List(ctx, sqlDB, "ja")
+	if err != nil || len(again) != 1 || again[0].File != first[0].File {
+		t.Fatalf("second List = %+v, %v: want the same parsed exam", again, err)
+	}
+	if p, err := exampacks.Get(ctx, sqlDB, "ja-exam-n1"); err != nil || p.File != first[0].File {
+		t.Fatalf("Get = %+v, %v: want the same parsed exam", p, err)
+	}
+	changed := strings.Replace(smallExam, `"minutes":110`, `"minutes":105`, 1)
+	if _, err := exampacks.Import(ctx, sqlDB, examPack(t, "ja-exam-n1", "ja", changed)); err != nil {
+		t.Fatal(err)
+	}
+	after, err := exampacks.List(ctx, sqlDB, "ja")
+	if err != nil || len(after) != 1 || after[0].File == nil || after[0].File.Paper.Minutes != 105 {
+		t.Fatalf("List after a re-import = %+v, %v: want the new exam", after, err)
+	}
+	if p, err := exampacks.Get(ctx, sqlDB, "ja-exam-n1"); err != nil || p.File != after[0].File {
+		t.Fatalf("Get after a re-import = %+v, %v", p, err)
+	}
+}
