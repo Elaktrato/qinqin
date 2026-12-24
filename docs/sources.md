@@ -1662,14 +1662,14 @@ kept)
 
 | Pack | Kind | Licence | Built by |
 |---|---|---|---|
-| `es-words` | words, IPA of Spain, grammar, conjugation tables, variety and spelling labels; no meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` (the `spanish-packs` workflow); pinned, `data-2026-12-23` |
-| `es-forms` | form index: conjugated forms, forms with pronouns joined, plurals and feminines, contraction parts | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-23` |
-| `enwiktionary-es-en` | English meanings | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-23` |
-| `dewiktionary-es-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-23` |
-| `es-frequency` | frequency ranks (plan S3; `go run ./tools/ptfrequency --language es`) | CC BY-SA 4.0 | `spanish-packs`; pinned, `data-2026-12-23` |
-| `es-levels` | estimated A1–B2 levels (plan S3, #203; `levels --language es`, teachers' A1/A2 placements) | CC BY-SA 4.0 | `spanish-packs`; pinned, `data-2026-12-23` |
-| `es-sentences-tatoeba-en` | example sentences with English (plan S4; `go run ./tools/tatoeba spanish`, Latin American sentences dropped) | CC BY 2.0 FR | `spanish-packs`; pinned, `data-2026-12-23` |
-| `es-sentences-tatoeba-de` | example sentences with German (plan S4; the same build) | CC BY 2.0 FR | `spanish-packs`; pinned, `data-2026-12-23` |
+| `es-words` | words, IPA of Spain, grammar, conjugation tables, variety and spelling labels; no meanings | CC BY-SA 4.0 | `server/tools/spanishpacks` (the `spanish-packs` workflow); pinned, `data-2026-12-24` |
+| `es-forms` | form index: conjugated forms, forms with pronouns joined, plurals and feminines, contraction parts | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-24` |
+| `enwiktionary-es-en` | English meanings | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-24` |
+| `dewiktionary-es-de` | German meanings (with the translation-table fill) | CC BY-SA 4.0 | `server/tools/spanishpacks`; pinned, `data-2026-12-24` |
+| `es-frequency` | frequency ranks (plan S3; `go run ./tools/ptfrequency --language es`) | CC BY-SA 4.0 | `spanish-packs`; pinned, `data-2026-12-24` |
+| `es-levels` | estimated A1–B2 levels (plan S3, #203; `levels --language es`, teachers' A1/A2 placements) | CC BY-SA 4.0 | `spanish-packs`; pinned, `data-2026-12-24` |
+| `es-sentences-tatoeba-en` | example sentences with English (plan S4; `go run ./tools/tatoeba spanish`, Latin American sentences dropped) | CC BY 2.0 FR | `spanish-packs`; pinned, `data-2026-12-24` |
+| `es-sentences-tatoeba-de` | example sentences with German (plan S4; the same build) | CC BY 2.0 FR | `spanish-packs`; pinned, `data-2026-12-24` |
 | `es-grammar` | grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English (plan S5; bundled: `plugins/data/es-grammar`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es` |
 | `es-grammar-de` | the same explained in German (plan S5; bundled: `plugins/data/es-grammar-de`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es-de` |
 | `es-decks` | eight theme decks of `es-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America (55 pairs, the word of Spain first), forms of address, false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/es-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/spanishpacks/gloss-overrides.tsv`) | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/spanishpacks decks` from `server/tools/spanishpacks/theme-decks.json` |
