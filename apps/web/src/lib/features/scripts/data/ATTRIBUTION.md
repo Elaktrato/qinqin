@@ -2,9 +2,9 @@
 
 Files: `kana.json` (hiragana and katakana), `hangul.json`, `hangul-strokes.json`, `cyrillic.json`, `bopomofo.json`.
 
-**Licence: CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/), credit "qinqin contributors, CC BY 4.0 —
+**Licence: CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/), credit "qinqin contributors, CC BY-SA 4.0 —
 https://github.com/Elaktrato/qinqin". The full legal code is `plugins/data/ja-lemma/LICENSE`; see `NOTICE` here.
-(Issue #204 asked for CC0; the owner decided on 2026-11-26 that these files follow the project's CC BY 4.0, see
+(Issue #204 asked for CC0; the owner decided on 2026-11-26 that these files follow the project's CC BY-SA 4.0, see
 `LICENSING.md`.) The Sources page credits them under the feature.
 
 ## Where the data comes from

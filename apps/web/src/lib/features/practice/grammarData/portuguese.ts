@@ -1,7 +1,7 @@
 // The data of the European Portuguese grammar drills (#746, Portuguese plan P9; docs/contracts/drills/README.md,
 // "Grammar drills"): the definite articles of each gender (the gender drill's choices, o and a, and the plural drill's
 // os and as), the tenses the verb drill asks and one cue per tense and person (`___` the gap), and the words the drills
-// leave out (in all of them or in one). Written for the project (CC BY 4.0) and reviewed by agents acting as native
+// leave out (in all of them or in one). Written for the project (CC BY-SA 4.0) and reviewed by agents acting as native
 // European Portuguese teachers (REVIEW-pt.md). The file is read by the Romance drills' parser (romance.ts, shared with
 // Spanish, #207); these are its Portuguese names.
 

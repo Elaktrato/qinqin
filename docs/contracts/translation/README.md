@@ -23,7 +23,7 @@ A prompt's **key** is the drill item: whitespace-free, at most 200 code points (
 | Source | Key | Text (`language`) | Original | Credit |
 | --- | --- | --- | --- | --- |
 | `tatoeba` | `tatoeba:<Tatoeba sentence id>` (1–12 digits, no leading zero) | the English translation (`en`) | the Tatoeba sentence | `credit {id, owner, translationId, translationOwner}`: shown as "Tatoeba · owner" linked to the sentence's page, for the prompt and for the original (CC BY 2.0 FR) |
-| `course` | `course:<pack id>:<unit id>:<line>` (line from 1) | the line of the unit text's English translation (`en`) | the same line of the text | `course {id, unit, title}` (the project's courses, CC BY 4.0) |
+| `course` | `course:<pack id>:<unit id>:<line>` (line from 1) | the line of the unit text's English translation (`en`) | the same line of the text | `course {id, unit, title}` (the project's courses, CC BY-SA 4.0) |
 | `ai` | `ai:d<16 lower-case hex>` | a sentence in the journal's explanation language | none | `ai {provider, model, level}`: shown as AI-written |
 
 - **Tatoeba**: sentences of the bundled packs (`credit_id > 0`) filed under a word of the workspace's live cards, in the

@@ -46,7 +46,7 @@ var bundledSpecialList = []bundledSpecial{
 }
 
 // TestBundledSpecialCourses checks the shipped specialised courses without a database: each loads and passes the
-// import check, is a specialised course with an about line and a mark, is CC BY 4.0 and credits the project and its
+// import check, is a specialised course with an about line and a mark, is CC BY-SA 4.0 and credits the project and its
 // review, names only lessons of the bundled grammar pack (each once), lists words in every unit, has a reading text
 // with an English translation in every unit and no Latin letters in a text of a language not written in them, and every title, note and
 // translation in its languages. Its listed words are checked against a seeded database (TestSpecialCoursesRealFill).
@@ -58,8 +58,8 @@ func TestBundledSpecialCourses(t *testing.T) {
 				t.Fatal(err)
 			}
 			m := p.Manifest
-			if m.ID != b.id || m.Language != b.language || m.License != "CC-BY-4.0" ||
-				!strings.Contains(m.Attribution, "qinqin contributors, CC BY 4.0") ||
+			if m.ID != b.id || m.Language != b.language || m.License != "CC-BY-SA-4.0" ||
+				!strings.Contains(m.Attribution, "qinqin contributors, CC BY-SA 4.0") ||
 				!strings.Contains(strings.ToLower(m.Attribution), "reviewed by agents") {
 				t.Fatalf("manifest: %+v", m)
 			}

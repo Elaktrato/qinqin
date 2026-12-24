@@ -5,7 +5,7 @@ reading texts) was written for qinqin by an AI model (Claude, by Anthropic) acti
 foreign language from Spain, and **reviewed by two agents acting as native-speaker teachers of the Spanish of Spain
 (one from Salamanca, strict about Castilian usage; one from Madrid who teaches German-speaking adults and checked the
 translations and the sound explanations) and an adjudicator, not yet by a person** (round 1 below); the manifest's
-attribution and notice say so, and `humanReviewed` is false. The owner checks the first units in use. Licence: CC BY 4.0 (`LICENSE`).
+attribution and notice say so, and `humanReviewed` is false. The owner checks the first units in use. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

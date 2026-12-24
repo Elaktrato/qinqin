@@ -13,8 +13,8 @@ in English), lesson for lesson, with the same Korean examples, written in German
   Dictionary or a published grammar list.
 - **Not yet reviewed by a person.** Agents acting as native Korean teachers reviewed it in two rounds (`REVIEW.md`); the manifest notice says so.
   Corrections are welcome.
-- Licence of the lessons: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin
-  contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin.
+- Licence of the lessons: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin
+  contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin.
 
 ## Levels and build
 

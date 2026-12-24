@@ -3,7 +3,7 @@
 `ko.json` holds the whole of the three Korean drills of Practice (Particles, Polite forms, Korean numbers): the
 particle frames with the function each blank asks and their nouns, the verbs and adjectives with their class and
 polite present and past, and the counters with their number system and the numbers asked. Unlike the other grammar
-drills it reads no dictionary: every item is in the file. Licence: CC BY 4.0 (`NOTICE`).
+drills it reads no dictionary: every item is in the file. Licence: CC BY-SA 4.0 (`NOTICE`).
 
 **Status: reviewed by agents acting as native-speaker teachers, not yet by a person** (`humanReviewed: false`). The
 agent that wrote the file read it twice in the role of a Seoul teacher of Korean to adult beginners (rounds 1 and 2

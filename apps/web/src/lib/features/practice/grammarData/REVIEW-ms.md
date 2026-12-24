@@ -3,7 +3,7 @@
 `ms.json` holds the data of the two Malay drills of Practice: per verb root the sentences of **Verb prefixes** (one gap
 `___`, the form that fills it, three forms that do not, an English translation) and, for **Counting words**, the
 counting words (penjodoh bilangan) with what each counts and everyday nouns with every counting word accepted for them,
-the usual one first. Licence: CC BY 4.0 (`NOTICE`).
+the usual one first. Licence: CC BY-SA 4.0 (`NOTICE`).
 
 **Status: reviewed by agents, 3 rounds, the last clean.** Written for qinqin, not yet reviewed by a person
 (`humanReviewed: false`).

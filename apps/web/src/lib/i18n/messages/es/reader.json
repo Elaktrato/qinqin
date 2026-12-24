@@ -507,7 +507,7 @@
 	"reader.source.results": "{count, plural, one {# resultado} many {# de resultados} other {# resultados}}",
 	"reader.sources.allLanguages": "Ver todos los idiomas",
 	"reader.sources.already": "«{title}» ya está en esta biblioteca.",
-	"reader.sources.attribution": "Lecturas graduadas escritas para qinqin (CC BY 4.0). Textos de Aozora Bunko (solo obras de dominio público) y Project Gutenberg (de dominio público en EE. UU.).",
+	"reader.sources.attribution": "Lecturas graduadas escritas para qinqin (CC BY-SA 4.0). Textos de Aozora Bunko (solo obras de dominio público) y Project Gutenberg (de dominio público en EE. UU.).",
 	"reader.sources.back": "Volver a la biblioteca",
 	"reader.sources.backToSuggestions": "Volver a las sugerencias",
 	"reader.sources.chooseWorkspace": "Elige un espacio de trabajo para ver sugerencias.",

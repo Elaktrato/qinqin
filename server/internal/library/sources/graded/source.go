@@ -99,7 +99,7 @@ func (Source) Fetch(_ context.Context, id string) (sources.Imported, error) {
 			Language: f.Language, Title: t.Title, Author: Author, Source: SourceID, SourceID: t.ID,
 			Attribution: "qinqin graded readers, " + f.Levels[t.Level] +
 				": written for qinqin and reviewed by agents acting as teachers, not yet by a person.",
-			LicenseNote: "CC BY 4.0, qinqin contributors",
+			LicenseNote: "CC BY-SA 4.0, qinqin contributors",
 		},
 		Chapters: chapters,
 	}, nil

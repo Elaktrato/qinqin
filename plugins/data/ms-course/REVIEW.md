@@ -2,7 +2,7 @@
 
 `course.json` (a start section "Sounds and spelling" of 6 units, ≈ A1 12 units, ≈ A2 13 units, ≈ B1 12 units, 37
 reading texts, 98 skip words) was written for qinqin and **reviewed by agents acting as native-speaker teachers of
-Malaysian Malay, not yet by a person**; the manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
+Malaysian Malay, not yet by a person**; the manifest's attribution and notice say so. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

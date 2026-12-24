@@ -534,7 +534,7 @@ The object pronouns of European Portuguese lean on the verb with hyphens: enclis
 põe-lo), the -no/-na forms after a nasal (dão-no, fazem-na), the first person plural's s dropped before nos (amamo-nos)
 and mesoclisis (dar-lhe-ei, amá-lo-ia, with two pronouns dir-se-lhe-ia, dar-no-lo-á). The **rule table of the
 `pt-lemma` pack** (`plugins/data/pt-lemma/rules.json`, written by `go run ./tools/portuguesepacks clitic-rules` from
-`server/tools/portuguesepacks/clitics.go`; CC BY 4.0) takes such a word back to the verb form, and leads the pre-1990
+`server/tools/portuguesepacks/clitics.go`; CC BY-SA 4.0) takes such a word back to the verb form, and leads the pre-1990
 hei-de, hás-de, há-de, heis-de, hão-de to the form of haver (reason "haver de (older spelling)"). Classes: `v` (tag
 `verb`); `vn`, the same tag, for o, a, os, as written after a nasal, so that dão-nos keeps both readings (nos "us" and
 os "them"; the engine keeps one candidate per form and class); `m`, an intermediate future or conditional with one of

@@ -517,7 +517,7 @@
 	"reader.source.results": "{count, plural, one {# result} other {# results}}",
 	"reader.sources.allLanguages": "Show all languages",
 	"reader.sources.already": "\"{title}\" is already in this library.",
-	"reader.sources.attribution": "Graded readers written for qinqin (CC BY 4.0). Texts from Aozora Bunko (public domain works only) and Project Gutenberg (public domain in the USA).",
+	"reader.sources.attribution": "Graded readers written for qinqin (CC BY-SA 4.0). Texts from Aozora Bunko (public domain works only) and Project Gutenberg (public domain in the USA).",
 	"reader.sources.back": "Back to library",
 	"reader.sources.backToSuggestions": "Back to suggestions",
 	"reader.sources.chooseWorkspace": "Choose a workspace to see suggestions.",

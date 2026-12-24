@@ -2,7 +2,7 @@
 
 `course.json` (a specialised course of 18 units in 4 sections: the map of keigo, 尊敬語, 謙譲語 and keigo at work) was
 written for qinqin and **reviewed by agents acting as native-speaker teachers, not yet by a person**; the manifest's
-attribution and notice say so. The owner reviews and corrects it later, in use. Licence: CC BY 4.0 (`LICENSE`).
+attribution and notice say so. The owner reviews and corrects it later, in use. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

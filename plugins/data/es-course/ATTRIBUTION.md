@@ -12,8 +12,8 @@ sounds to about B1 (plan: `docs/superpowers/plans/2026-12-23-spanish-plan.md`, i
   checks, the reading texts and their English and German translations are original; nothing was copied or
   paraphrased from a textbook, a course, a website, a DELE preparation book, the Instituto Cervantes *Plan
   curricular* or a published word list.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by two agents acting as native-speaker teachers of the Spanish of Spain (one from Salamanca, one
   from Madrid who teaches German speakers) and an adjudicator, not yet by a person (`REVIEW.md`). `humanReviewed` is
@@ -28,7 +28,7 @@ sounds to about B1 (plan: `docs/superpowers/plans/2026-12-23-spanish-plan.md`, i
 - `skip` names the written forms of level-list words the fill leaves out: ≈ B1 of `es-levels` is partly the next most
   frequent subtitle words, so the course leaves out what a course should not teach at that level. The list is the
   project's choice of single words, not a copy of the level list.
-- The grammar points are lesson ids of the bundled `es-grammar` pack (English explanations, CC BY 4.0, the project's
+- The grammar points are lesson ids of the bundled `es-grammar` pack (English explanations, CC BY-SA 4.0, the project's
   own); the start section opens its sounds-and-spelling lessons. `grammarLanguages` names `es-grammar-de`, the same
   lessons explained in German, which a German interface shows when it is installed.
 - The levels are estimates ("≈ A1"), not official levels.

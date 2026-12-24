@@ -116,7 +116,7 @@ func TestReadingsContract(t *testing.T) {
 // repeats, every counter has numbers and every number at least one answer.
 func TestTableInvariants(t *testing.T) {
 	tab := counters.JapaneseTable()
-	if tab.License != "CC-BY-4.0" {
+	if tab.License != "CC-BY-SA-4.0" {
 		t.Errorf("license = %q", tab.License)
 	}
 	ids := map[string]bool{}

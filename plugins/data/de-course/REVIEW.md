@@ -3,7 +3,7 @@
 `course.json` (a start section of 8 units, ≈ A1 13 units, ≈ A2 15, ≈ B1 13, ≈ B2 11, 28 reading texts) was written
 for qinqin for Croatian speakers and **reviewed by agents acting as Croatian-speaking teachers of German, native German
 teachers and a Croatian copy editor, not yet by a person**; the manifest's attribution and notice say so. Licence:
-CC BY 4.0 (`LICENSE`).
+CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

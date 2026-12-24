@@ -9,8 +9,8 @@ the first sounds to about B1 (#210; format: `docs/contracts/courses/README.md`).
   of the grammar lessons, the words the fill leaves out, the checkpoints, the start section's notes and checks, the
   reading texts and their English translations are original; nothing was copied or paraphrased from a textbook, a
   course, a website or a published word list.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers of Malaysian Malay, not yet by a person (`REVIEW.md`).
 
@@ -24,7 +24,7 @@ the first sounds to about B1 (#210; format: `docs/contracts/courses/README.md`).
   frequencies, so it holds film words (weapons, ranks, ghosts), words a beginner course in Malaysia leaves out
   (alcohol, gambling, pork), bare clitics, spelling variants and Indonesian forms whose Malaysian word is in the list
   too. The list is the project's choice of single words, not a copy of the level list.
-- The grammar points are lesson ids of the bundled `ms-grammar` pack (English explanations, CC BY 4.0, the project's
+- The grammar points are lesson ids of the bundled `ms-grammar` pack (English explanations, CC BY-SA 4.0, the project's
   own); the start section opens its "Sounds and spelling" lessons.
 - The levels are estimates ("≈ A1"), not official levels.
 

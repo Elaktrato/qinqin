@@ -110,7 +110,7 @@ have in an images pack (`target` is the mapping's target when it is not the form
 test checks every promise against the committed mapping in `scripts/images/<pack>/map.tsv`. `humanReviewed: false`
 says no person has read the set yet; a shipped set with `false` names its review in `attribution` (the shipped ones:
 "reviewed by agents acting as native-speaker teachers, not yet by a person", #275, checked by `TestShippedSets`), and the
-client shows the word count and that review state next to "Add the Starter words". The word choice is released under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0").
+client shows the word count and that review state next to "Add the Starter words". The word choice is released under CC BY-SA 4.0 (credit "qinqin contributors, CC BY-SA 4.0").
 
 - `GET /api/starter-sets` (public, not access tokens): `[{id, language, name, license, attribution, wordCount,
   humanReviewed}]`.

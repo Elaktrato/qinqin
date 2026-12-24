@@ -15,7 +15,7 @@
 	"scripts.cell.labelNoRomaji": "{glyph}, {mastery}",
 	"scripts.chart.title": "Lentelė",
 	"scripts.chooseWorkspace": "Pasirinkite darbo sritį, kad galėtumėte atlikti jos rašto sistemos pratybas.",
-	"scripts.credit.notice": "Lenteles, žodžių pavyzdžius ir klavišų užuominas parengė projektas qinqin; jie platinami pagal CC BY 4.0 licenciją: nurodykite autorystę „qinqin contributors, CC BY 4.0“.",
+	"scripts.credit.notice": "Lenteles, žodžių pavyzdžius ir klavišų užuominas parengė projektas qinqin; jie platinami pagal CC BY-SA 4.0 licenciją: nurodykite autorystę „qinqin contributors, CC BY-SA 4.0“.",
 	"scripts.detail.lookalike": "Atrodo kaip lotyniška raidė, bet tariama kitaip.",
 	"scripts.group.basic": "Pagrindinės",
 	"scripts.group.cluster": "Dvigubi galiniai priebalsiai",

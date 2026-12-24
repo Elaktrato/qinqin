@@ -12,4 +12,4 @@ Three PDFs for the Reader's PDF import: the e2e tests (`e2e/tests/pdf-import.spe
 
 Made by `render.py` (reportlab and Pillow): `python3 render.py <fonts dir> .` with the Noto Sans SC file that
 `scripts/prepare-font-pack.mjs` pins (SIL Open Font License 1.1, which puts no terms on documents made with the font).
-The output is the same bytes on every run. The texts are the project's own (CC BY 4.0, qinqin contributors).
+The output is the same bytes on every run. The texts are the project's own (CC BY-SA 4.0, qinqin contributors).

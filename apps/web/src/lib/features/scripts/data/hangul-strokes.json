@@ -1,6 +1,6 @@
 {
-	"note": "Stroke data of the Hangul jamo for the trainer's Write mode (Korean plan K10, owner answer Q7 a): drawn for qinqin, CC BY 4.0. Each glyph is its strokes in the standard Korean order (top to bottom, left to right; ㅇ one stroke counterclockwise from the top), each stroke the line of its centre as points in a unit square, x right and y down. The double consonants and the final clusters are their two letters side by side. features/scripts/hangulStrokes.ts turns them into the writing pad's stroke data.",
-	"license": "CC-BY-4.0",
+	"note": "Stroke data of the Hangul jamo for the trainer's Write mode (Korean plan K10, owner answer Q7 a): drawn for qinqin, CC BY-SA 4.0. Each glyph is its strokes in the standard Korean order (top to bottom, left to right; ㅇ one stroke counterclockwise from the top), each stroke the line of its centre as points in a unit square, x right and y down. The double consonants and the final clusters are their two letters side by side. features/scripts/hangulStrokes.ts turns them into the writing pad's stroke data.",
+	"license": "CC-BY-SA-4.0",
 	"glyphs": {
 		"ㄱ": [
 			[
