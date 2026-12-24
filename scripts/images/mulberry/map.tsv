@@ -1517,674 +1517,674 @@ ja	j:2858252	1	right	75	gloss	ライト
 ja	j:2859936	1	why	75	gloss	何故
 ja	j:2860960	1	cereal	75	gloss	シリアル
 ja	j:2863474	0	flower	100	manual	pictures review: お花 = flower
-ko	krdict:13986	0	dishes	100	manual	pictures review: 식기 = dishes
-ko	krdict:13987	0	food	100	manual	pictures review: 식량 = food
-ko	krdict:13988	0	food	100	manual	pictures review: 식료품 = food
-ko	krdict:14093	0	fruit	100	manual	pictures review: 열매 = fruit
-ko	krdict:14185	0	string	100	manual	pictures review: 끈 = string
-ko	krdict:14285	0	night	100	manual	pictures review: 야간 = night
-ko	krdict:14311	0	medicine	100	manual	pictures review: 약품 = medicine
-ko	krdict:14318	0	sheep	100	manual	pictures review: 양 = sheep
-ko	krdict:14323	0	lettuce	100	manual	pictures review: 양상추 = lettuce
-ko	krdict:14329	0	shallow	100	manual	pictures review: 얕다 = shallow
-ko	krdict:14466	0	bench	100	manual	pictures review: 벤치 = bench
-ko	krdict:14505	0	purple	100	manual	pictures review: 보라색 = purple
-ko	krdict:14586	0	yesterday	100	manual	pictures review: 어저께 = yesterday
-ko	krdict:14587	0	yesterday	100	manual	pictures review: 어저께 = yesterday
-ko	krdict:14719	0	seagull	100	manual	pictures review: 갈매기 = seagull
-ko	krdict:14752	0	brown	100	manual	pictures review: 갈색 = brown
-ko	krdict:14791	0	stone	100	manual	pictures review: 돌멩이 = stone
-ko	krdict:14794	0	circle	100	manual	pictures review: 동그라미 = circle
-ko	krdict:14954	0	wig_1	100	manual	pictures review: 가발 = wig
-ko	krdict:14968	0	nest	100	manual	pictures review: 둥지 = nest
-ko	krdict:14986	0	road	100	manual	pictures review: 가로 = road
-ko	krdict:15032	0	shop	100	manual	pictures review: 가겟집 = shop
-ko	krdict:15064	0	daughter	100	manual	pictures review: 따님 = daughter
-ko	krdict:15088	0	fabric	100	manual	pictures review: 감 = fabric
-ko	krdict:15098	0	daughter	100	manual	pictures review: 딸아이 = daughter
-ko	krdict:15151	0	nurse_1a	100	manual	pictures review: 간호원 = nurse
-ko	krdict:15166	0	engine	100	manual	pictures review: 엔진 = engine
-ko	krdict:15191	0	fat	100	manual	pictures review: 뚱뚱하다 = fat
-ko	krdict:15307	0	nail	100	manual	pictures review: 못 = nail
-ko	krdict:15458	0	sole	100	manual	pictures review: 발바닥 = sole
-ko	krdict:15472	0	dining_table	100	manual	pictures review: 밥상 = dining table
-ko	krdict:15631	0	empty	100	manual	pictures review: 비우다 = empty
-ko	krdict:15746	0	comb	100	manual	pictures review: 빗 = comb
-ko	krdict:15749	0	rain	100	manual	pictures review: 빗방울 = rain
-ko	krdict:15757	0	slippery	100	manual	pictures review: 미끄럽다 = slippery
-ko	krdict:15792	0	bottom	100	manual	pictures review: 밑바닥 = bottom
-ko	krdict:15912	0	dry	100	manual	pictures review: 건조하다 = dry
-ko	krdict:15935	0	black	100	manual	pictures review: 검정색 = black
-ko	krdict:15958	0	spinach	100	manual	pictures review: 시금치 = spinach
-ko	krdict:15961	0	loud	100	manual	pictures review: 시끄럽다 = loud
-ko	krdict:16150	0	necklace	100	manual	pictures review: 목걸이 = necklace
-ko	krdict:16163	0	front_door	100	manual	pictures review: 앞문 = front door
-ko	krdict:16356	0	harvest	100	manual	pictures review: 가을걷이하다 = harvest
-ko	krdict:16376	0	autumn	100	manual	pictures review: 가을철 = autumn
-ko	krdict:16444	0	table	100	manual	pictures review: 상 = table
-ko	krdict:16484	0	shop	100	manual	pictures review: 상점 = shop
-ko	krdict:16556	0	sharp	100	manual	pictures review: 날카롭다 = sharp
-ko	krdict:16610	0	west	100	manual	pictures review: 서부 = west
-ko	krdict:17167	0	thousand	100	manual	pictures review: 천 = thousand
-ko	krdict:17169	0	thousand	100	manual	pictures review: 천 = thousand
-ko	krdict:17170	0	first	100	manual	pictures review: 처음 = first
-ko	krdict:17185	0	which	100	manual	pictures review: 어떤 = which
-ko	krdict:17194	0	three	100	manual	pictures review: 세 = three
-ko	krdict:17199	0	what	100	manual	pictures review: 무엇 = what
+ko	krdict:13986	0	dishes	100	manual	pictures review: dishes
+ko	krdict:13987	0	food	100	manual	pictures review: food
+ko	krdict:13988	0	food	100	manual	pictures review: food
+ko	krdict:14093	0	fruit	100	manual	pictures review: fruit
+ko	krdict:14185	0	string	100	manual	pictures review: string
+ko	krdict:14285	0	night	100	manual	pictures review: night
+ko	krdict:14311	0	medicine	100	manual	pictures review: medicine
+ko	krdict:14318	0	sheep	100	manual	pictures review: sheep
+ko	krdict:14323	0	lettuce	100	manual	pictures review: lettuce
+ko	krdict:14329	0	shallow	100	manual	pictures review: shallow
+ko	krdict:14466	0	bench	100	manual	pictures review: bench
+ko	krdict:14505	0	purple	100	manual	pictures review: purple
+ko	krdict:14586	0	yesterday	100	manual	pictures review: yesterday
+ko	krdict:14587	0	yesterday	100	manual	pictures review: yesterday
+ko	krdict:14719	0	seagull	100	manual	pictures review: seagull
+ko	krdict:14752	0	brown	100	manual	pictures review: brown
+ko	krdict:14791	0	stone	100	manual	pictures review: stone
+ko	krdict:14794	0	circle	100	manual	pictures review: circle
+ko	krdict:14954	0	wig_1	100	manual	pictures review: wig
+ko	krdict:14968	0	nest	100	manual	pictures review: nest
+ko	krdict:14986	0	road	100	manual	pictures review: road
+ko	krdict:15032	0	shop	100	manual	pictures review: shop
+ko	krdict:15064	0	daughter	100	manual	pictures review: daughter
+ko	krdict:15088	0	fabric	100	manual	pictures review: fabric
+ko	krdict:15098	0	daughter	100	manual	pictures review: daughter
+ko	krdict:15151	0	nurse_1a	100	manual	pictures review: nurse
+ko	krdict:15166	0	engine	100	manual	pictures review: engine
+ko	krdict:15191	0	fat	100	manual	pictures review: fat
+ko	krdict:15307	0	nail	100	manual	pictures review: nail
+ko	krdict:15458	0	sole	100	manual	pictures review: sole
+ko	krdict:15472	0	dining_table	100	manual	pictures review: dining table
+ko	krdict:15631	0	empty	100	manual	pictures review: empty
+ko	krdict:15746	0	comb	100	manual	pictures review: comb
+ko	krdict:15749	0	rain	100	manual	pictures review: rain
+ko	krdict:15757	0	slippery	100	manual	pictures review: slippery
+ko	krdict:15792	0	bottom	100	manual	pictures review: bottom
+ko	krdict:15912	0	dry	100	manual	pictures review: dry
+ko	krdict:15935	0	black	100	manual	pictures review: black
+ko	krdict:15958	0	spinach	100	manual	pictures review: spinach
+ko	krdict:15961	0	loud	100	manual	pictures review: loud
+ko	krdict:16150	0	necklace	100	manual	pictures review: necklace
+ko	krdict:16163	0	front_door	100	manual	pictures review: front door
+ko	krdict:16356	0	harvest	100	manual	pictures review: harvest
+ko	krdict:16376	0	autumn	100	manual	pictures review: autumn
+ko	krdict:16444	0	table	100	manual	pictures review: table
+ko	krdict:16484	0	shop	100	manual	pictures review: shop
+ko	krdict:16556	0	sharp	100	manual	pictures review: sharp
+ko	krdict:16610	0	west	100	manual	pictures review: west
+ko	krdict:17167	0	thousand	100	manual	pictures review: thousand
+ko	krdict:17169	0	thousand	100	manual	pictures review: thousand
+ko	krdict:17170	0	first	100	manual	pictures review: first
+ko	krdict:17185	0	which	100	manual	pictures review: which
+ko	krdict:17194	0	three	100	manual	pictures review: three
+ko	krdict:17199	0	what	100	manual	pictures review: what
 ko	krdict:17204	0	money	100	manual	#209 Starter: money
 ko	krdict:17234	0	yellow	100	manual	#209 Starter: yellow
-ko	krdict:17252	0	right	100	manual	pictures review: 오른쪽 = right
-ko	krdict:17282	0	eight	100	manual	pictures review: 여덟 = eight
+ko	krdict:17252	0	right	100	manual	pictures review: right
+ko	krdict:17282	0	eight	100	manual	pictures review: eight
 ko	krdict:17284	0	eight	100	manual	#209 Starter: eight
 ko	krdict:17287	0	shop	100	manual	#209 Starter: shop
-ko	krdict:17309	0	first	100	manual	pictures review: 첫째 = first
-ko	krdict:17310	0	first	100	manual	pictures review: 첫째 = first
-ko	krdict:17313	0	first	100	manual	pictures review: 첫째 = first
-ko	krdict:17317	0	healthy	100	manual	pictures review: 건강하다 = healthy
-ko	krdict:17822	0	twenty	100	manual	pictures review: 스무 = twenty
-ko	krdict:17856	0	when	100	manual	pictures review: 언제 = when
-ko	krdict:17860	0	when	100	manual	pictures review: 언제 = when
-ko	krdict:17878	0	outside	100	manual	pictures review: 밖 = outside
-ko	krdict:18264	0	fruit	100	manual	pictures review: 과일 = fruit
-ko	krdict:18272	0	fruit_tree	100	manual	pictures review: 과일나무 = fruit tree
-ko	krdict:18381	0	mend	100	manual	pictures review: 고치다 = mend
-ko	krdict:18396	0	hungry	100	manual	pictures review: 고프다 = hungry
-ko	krdict:18634	0	kennel	100	manual	pictures review: 개집 = kennel
-ko	krdict:18796	0	blackboard	100	manual	pictures review: 칠판 = blackboard
-ko	krdict:19548	0	weekend	100	manual	pictures review: 주말 = weekend
-ko	krdict:20187	0	road	100	manual	pictures review: 거리 = road
-ko	krdict:20198	0	snow	100	manual	pictures review: 눈 = snow
+ko	krdict:17309	0	first	100	manual	pictures review: first
+ko	krdict:17310	0	first	100	manual	pictures review: first
+ko	krdict:17313	0	first	100	manual	pictures review: first
+ko	krdict:17317	0	healthy	100	manual	pictures review: healthy
+ko	krdict:17822	0	twenty	100	manual	pictures review: twenty
+ko	krdict:17856	0	when	100	manual	pictures review: when
+ko	krdict:17860	0	when	100	manual	pictures review: when
+ko	krdict:17878	0	outside	100	manual	pictures review: outside
+ko	krdict:18264	0	fruit	100	manual	pictures review: fruit
+ko	krdict:18272	0	fruit_tree	100	manual	pictures review: fruit tree
+ko	krdict:18381	0	mend	100	manual	pictures review: mend
+ko	krdict:18396	0	hungry	100	manual	pictures review: hungry
+ko	krdict:18634	0	kennel	100	manual	pictures review: kennel
+ko	krdict:18796	0	blackboard	100	manual	pictures review: blackboard
+ko	krdict:19548	0	weekend	100	manual	pictures review: weekend
+ko	krdict:20187	0	road	100	manual	pictures review: road
+ko	krdict:20198	0	snow	100	manual	pictures review: snow
 ko	krdict:20219	0	spring	100	manual	#209 Starter: spring
-ko	krdict:20233	0	test	100	manual	pictures review: 시험 = test
+ko	krdict:20233	0	test	100	manual	pictures review: test
 ko	krdict:20240	0	son	100	manual	#209 Starter: son
-ko	krdict:20243	0	side	100	manual	pictures review: 옆 = side
-ko	krdict:20246	0	morning	100	manual	pictures review: 오전 = morning
+ko	krdict:20243	0	side	100	manual	pictures review: side
+ko	krdict:20246	0	morning	100	manual	pictures review: morning
 ko	krdict:20256	0	doctor_1a	100	manual	#209 Starter: doctor
 ko	krdict:20279	0	one	100	manual	#209 Starter: one
-ko	krdict:20283	0	one	100	manual	pictures review: 하나 = one
-ko	krdict:20757	0	pencil_sharpener	100	manual	pictures review: 연필깎이 = pencil sharpener
-ko	krdict:21127	0	chalk	100	manual	pictures review: 분필 = chalk
+ko	krdict:20283	0	one	100	manual	pictures review: one
+ko	krdict:20757	0	pencil_sharpener	100	manual	pictures review: pencil sharpener
+ko	krdict:21127	0	chalk	100	manual	pictures review: chalk
 ko	krdict:21130	0	pink	100	manual	#209 Starter: pink
-ko	krdict:21353	0	science	100	manual	pictures review: 과학 = science
-ko	krdict:21595	0	whisk	100	manual	pictures review: 거품기 = whisk
-ko	krdict:21845	0	Zero	100	manual	pictures review: 영 = Zero
-ko	krdict:22099	0	side	100	manual	pictures review: 옆쪽 = side
-ko	krdict:22165	0	outside	100	manual	pictures review: 외부 = outside
-ko	krdict:22718	0	strong	100	manual	pictures review: 강하다 = strong
-ko	krdict:23109	0	almond	100	manual	pictures review: 아몬드 = almond
-ko	krdict:23235	0	eye_shadow	100	manual	pictures review: 아이섀도 = eye shadow
-ko	krdict:23410	0	pupil	100	manual	pictures review: 눈동자 = pupil
-ko	krdict:23464	0	dog_food	100	manual	pictures review: 개밥 = dog food
-ko	krdict:23937	0	stairs	100	manual	pictures review: 계단 = stairs
-ko	krdict:24052	0	food	100	manual	pictures review: 음식물 = food
-ko	krdict:24147	0	letter	100	manual	pictures review: 편지 = letter
-ko	krdict:24239	0	green_light	100	manual	pictures review: 녹색등 = green light
-ko	krdict:24627	0	dragonfly	100	manual	pictures review: 잠자리 = dragonfly
-ko	krdict:24762	0	certificate	100	manual	pictures review: 자격증 = certificate
-ko	krdict:24839	0	grass	100	manual	pictures review: 잔디 = grass
-ko	krdict:24856	0	jacket	100	manual	pictures review: 잠바 = jacket
-ko	krdict:24881	0	handsome	100	manual	pictures review: 잘생기다 = handsome
-ko	krdict:24944	0	ceiling	100	manual	pictures review: 천장 = ceiling
-ko	krdict:25345	0	vacuum_cleaner_1	100	manual	pictures review: 청소기 = vacuum cleaner
-ko	krdict:25365	0	gym_1	100	manual	pictures review: 체육관 = gym
-ko	krdict:25369	0	bowl	100	manual	pictures review: 공기 = bowl
+ko	krdict:21353	0	science	100	manual	pictures review: science
+ko	krdict:21595	0	whisk	100	manual	pictures review: whisk
+ko	krdict:21845	0	Zero	100	manual	pictures review: Zero
+ko	krdict:22099	0	side	100	manual	pictures review: side
+ko	krdict:22165	0	outside	100	manual	pictures review: outside
+ko	krdict:22718	0	strong	100	manual	pictures review: strong
+ko	krdict:23109	0	almond	100	manual	pictures review: almond
+ko	krdict:23235	0	eye_shadow	100	manual	pictures review: eye shadow
+ko	krdict:23410	0	pupil	100	manual	pictures review: pupil
+ko	krdict:23464	0	dog_food	100	manual	pictures review: dog food
+ko	krdict:23937	0	stairs	100	manual	pictures review: stairs
+ko	krdict:24052	0	food	100	manual	pictures review: food
+ko	krdict:24147	0	letter	100	manual	pictures review: letter
+ko	krdict:24239	0	green_light	100	manual	pictures review: green light
+ko	krdict:24627	0	dragonfly	100	manual	pictures review: dragonfly
+ko	krdict:24762	0	certificate	100	manual	pictures review: certificate
+ko	krdict:24839	0	grass	100	manual	pictures review: grass
+ko	krdict:24856	0	jacket	100	manual	pictures review: jacket
+ko	krdict:24881	0	handsome	100	manual	pictures review: handsome
+ko	krdict:24944	0	ceiling	100	manual	pictures review: ceiling
+ko	krdict:25345	0	vacuum_cleaner_1	100	manual	pictures review: vacuum cleaner
+ko	krdict:25365	0	gym_1	100	manual	pictures review: gym
+ko	krdict:25369	0	bowl	100	manual	pictures review: bowl
 ko	krdict:25389	0	green	100	manual	#209 Starter: green
-ko	krdict:25521	0	rifle	100	manual	pictures review: 총 = rifle
-ko	krdict:25535	0	chair	100	manual	pictures review: 걸상 = chair
-ko	krdict:25565	0	straight	100	manual	pictures review: 곧다 = straight
-ko	krdict:25581	0	music	100	manual	pictures review: 곡 = music
-ko	krdict:25678	0	cheek	100	manual	pictures review: 볼 = cheek
-ko	krdict:25888	0	house	100	manual	pictures review: 가정집 = house
-ko	krdict:25982	0	kettle	100	manual	pictures review: 주전자 = kettle
+ko	krdict:25521	0	rifle	100	manual	pictures review: rifle
+ko	krdict:25535	0	chair	100	manual	pictures review: chair
+ko	krdict:25565	0	straight	100	manual	pictures review: straight
+ko	krdict:25581	0	music	100	manual	pictures review: music
+ko	krdict:25678	0	cheek	100	manual	pictures review: cheek
+ko	krdict:25888	0	house	100	manual	pictures review: house
+ko	krdict:25982	0	kettle	100	manual	pictures review: kettle
 ko	krdict:26148	0	dad_parent	100	manual	#209 Starter: dad
-ko	krdict:26149	0	middle	100	manual	pictures review: 중앙 = middle
-ko	krdict:26230	0	calculator	100	manual	pictures review: 계산기 = calculator
-ko	krdict:26310	0	break_2	100	manual	pictures review: 부러지다 = break
-ko	krdict:26318	0	break_2	100	manual	pictures review: 부서지다 = break
-ko	krdict:26713	0	circle	100	manual	pictures review: 원 = circle
-ko	krdict:26726	0	stomach	100	manual	pictures review: 위 = stomach
-ko	krdict:26788	0	light	100	manual	pictures review: 가볍다 = light
-ko	krdict:26808	0	long	100	manual	pictures review: 길다 = long
+ko	krdict:26149	0	middle	100	manual	pictures review: middle
+ko	krdict:26230	0	calculator	100	manual	pictures review: calculator
+ko	krdict:26310	0	break_2	100	manual	pictures review: break
+ko	krdict:26318	0	break_2	100	manual	pictures review: break
+ko	krdict:26713	0	circle	100	manual	pictures review: circle
+ko	krdict:26726	0	stomach	100	manual	pictures review: stomach
+ko	krdict:26788	0	light	100	manual	pictures review: light
+ko	krdict:26808	0	long	100	manual	pictures review: long
 ko	krdict:26849	0	red	100	manual	#209 Starter: red
-ko	krdict:26854	0	picnic	100	manual	pictures review: 소풍 = picnic
-ko	krdict:26856	0	towel	100	manual	pictures review: 수건 = towel
-ko	krdict:26867	0	parents	100	manual	pictures review: 어버이 = parents
-ko	krdict:26869	0	dining_table	100	manual	pictures review: 식탁 = dining table
-ko	krdict:26889	0	fifty	100	manual	pictures review: 오십 = fifty
-ko	krdict:26899	0	apple_juice	100	manual	pictures review: 주스 = apple juice
-ko	krdict:26900	0	last_month	100	manual	pictures review: 지난달 = last month
-ko	krdict:26903	0	toothpaste	100	manual	pictures review: 치약 = toothpaste
-ko	krdict:26905	0	knife	100	manual	pictures review: 칼 = knife
-ko	krdict:26908	0	eighty	100	manual	pictures review: 팔십 = eighty
-ko	krdict:26920	0	fish_tank	100	manual	pictures review: 어항 = fish tank
+ko	krdict:26854	0	picnic	100	manual	pictures review: picnic
+ko	krdict:26856	0	towel	100	manual	pictures review: towel
+ko	krdict:26867	0	parents	100	manual	pictures review: parents
+ko	krdict:26869	0	dining_table	100	manual	pictures review: dining table
+ko	krdict:26889	0	fifty	100	manual	pictures review: fifty
+ko	krdict:26899	0	apple_juice	100	manual	pictures review: apple juice
+ko	krdict:26900	0	last_month	100	manual	pictures review: last month
+ko	krdict:26903	0	toothpaste	100	manual	pictures review: toothpaste
+ko	krdict:26905	0	knife	100	manual	pictures review: knife
+ko	krdict:26908	0	eighty	100	manual	pictures review: eighty
+ko	krdict:26920	0	fish_tank	100	manual	pictures review: fish tank
 ko	krdict:27368	0	morning	100	manual	#209 Starter: morning
 ko	krdict:27372	0	coffee	100	manual	#209 Starter: coffee
 ko	krdict:27375	0	grandmother	100	manual	#209 Starter: grandmother
-ko	krdict:27783	0	lowest	100	manual	pictures review: 최저 = lowest
-ko	krdict:27872	0	golf	100	manual	pictures review: 골프 = golf
-ko	krdict:27875	0	golf_club	100	manual	pictures review: 골프채 = golf club
-ko	krdict:27948	0	dirty	100	manual	pictures review: 지저분하다 = dirty
-ko	krdict:28026	0	travel	100	manual	pictures review: 여행 = travel
-ko	krdict:28058	0	sweet_potato	100	manual	pictures review: 고구마 = sweet potato
-ko	krdict:28082	0	fish_food	100	manual	pictures review: 고기밥 = fish food
-ko	krdict:28162	0	cream	100	manual	pictures review: 크림 = cream
-ko	krdict:28231	0	wall	100	manual	pictures review: 벽 = wall
-ko	krdict:28375	0	button	100	manual	pictures review: 단추 = button
-ko	krdict:28390	0	wall	100	manual	pictures review: 담 = wall
-ko	krdict:28637	0	ninety	100	manual	pictures review: 구십 = ninety
-ko	krdict:28847	0	ten	100	manual	pictures review: 십 = ten
-ko	krdict:29316	0	hungry	100	manual	pictures review: 배고프다 = hungry
-ko	krdict:29559	0	parents	100	manual	pictures review: 부모 = parents
+ko	krdict:27783	0	lowest	100	manual	pictures review: lowest
+ko	krdict:27872	0	golf	100	manual	pictures review: golf
+ko	krdict:27875	0	golf_club	100	manual	pictures review: golf club
+ko	krdict:27948	0	dirty	100	manual	pictures review: dirty
+ko	krdict:28026	0	travel	100	manual	pictures review: travel
+ko	krdict:28058	0	sweet_potato	100	manual	pictures review: sweet potato
+ko	krdict:28082	0	fish_food	100	manual	pictures review: fish food
+ko	krdict:28162	0	cream	100	manual	pictures review: cream
+ko	krdict:28231	0	wall	100	manual	pictures review: wall
+ko	krdict:28375	0	button	100	manual	pictures review: button
+ko	krdict:28390	0	wall	100	manual	pictures review: wall
+ko	krdict:28637	0	ninety	100	manual	pictures review: ninety
+ko	krdict:28847	0	ten	100	manual	pictures review: ten
+ko	krdict:29316	0	hungry	100	manual	pictures review: hungry
+ko	krdict:29559	0	parents	100	manual	pictures review: parents
 ko	krdict:29602	0	three	100	manual	#209 Starter: three
 ko	krdict:29609	0	nine	100	manual	#209 Starter: nine
 ko	krdict:29614	0	six	100	manual	#209 Starter: six
-ko	krdict:29724	0	room	100	manual	pictures review: 방 = room
-ko	krdict:29970	0	shoulder	100	manual	pictures review: 어깨 = shoulder
-ko	krdict:30054	0	black	100	manual	pictures review: 검은빛 = black
-ko	krdict:30057	0	black	100	manual	pictures review: 검정 = black
-ko	krdict:30189	0	week	100	manual	pictures review: 일주일 = week
-ko	krdict:30191	0	left	100	manual	pictures review: 왼쪽 = left
-ko	krdict:30194	0	tomorrow	100	manual	pictures review: 내일 = tomorrow
+ko	krdict:29724	0	room	100	manual	pictures review: room
+ko	krdict:29970	0	shoulder	100	manual	pictures review: shoulder
+ko	krdict:30054	0	black	100	manual	pictures review: black
+ko	krdict:30057	0	black	100	manual	pictures review: black
+ko	krdict:30189	0	week	100	manual	pictures review: week
+ko	krdict:30191	0	left	100	manual	pictures review: left
+ko	krdict:30194	0	tomorrow	100	manual	pictures review: tomorrow
 ko	krdict:30196	0	wife	100	manual	#209 Starter: wife
-ko	krdict:30206	0	ground	100	manual	pictures review: 땅 = ground
-ko	krdict:30209	0	travel	100	manual	pictures review: 여행하다 = travel
+ko	krdict:30206	0	ground	100	manual	pictures review: ground
+ko	krdict:30209	0	travel	100	manual	pictures review: travel
 ko	krdict:30210	0	daughter	100	manual	#209 Starter: daughter
-ko	krdict:30861	0	monster	100	manual	pictures review: 괴물 = monster
-ko	krdict:31450	0	nurse_1a	100	manual	pictures review: 간호사 = nurse
+ko	krdict:30861	0	monster	100	manual	pictures review: monster
+ko	krdict:31450	0	nurse_1a	100	manual	pictures review: nurse
 ko	krdict:31502	0	wallet	100	manual	#209 Starter: wallet
 ko	krdict:31505	0	piano	100	manual	#209 Starter: piano
-ko	krdict:31523	0	one	100	manual	pictures review: 일 = one
+ko	krdict:31523	0	one	100	manual	pictures review: one
 ko	krdict:31524	0	fridge	100	manual	#209 Starter: fridge
-ko	krdict:31528	0	one	100	manual	pictures review: 일 = one
-ko	krdict:31570	0	thirty	100	manual	pictures review: 서른 = thirty
-ko	krdict:31571	0	thirty	100	manual	pictures review: 서른 = thirty
-ko	krdict:31598	0	eight	100	manual	pictures review: 팔 = eight
-ko	krdict:31629	0	eight	100	manual	pictures review: 팔 = eight
-ko	krdict:31635	0	five	100	manual	pictures review: 오 = five
-ko	krdict:31645	0	five	100	manual	pictures review: 오 = five
-ko	krdict:31648	0	twenty	100	manual	pictures review: 이십 = twenty
+ko	krdict:31528	0	one	100	manual	pictures review: one
+ko	krdict:31570	0	thirty	100	manual	pictures review: thirty
+ko	krdict:31571	0	thirty	100	manual	pictures review: thirty
+ko	krdict:31598	0	eight	100	manual	pictures review: eight
+ko	krdict:31629	0	eight	100	manual	pictures review: eight
+ko	krdict:31635	0	five	100	manual	pictures review: five
+ko	krdict:31645	0	five	100	manual	pictures review: five
+ko	krdict:31648	0	twenty	100	manual	pictures review: twenty
 ko	krdict:31663	0	black	100	manual	#209 Starter: black
-ko	krdict:31674	0	bowl	100	manual	pictures review: 그릇 = bowl
-ko	krdict:31837	0	twenty	100	manual	pictures review: 이십 = twenty
+ko	krdict:31674	0	bowl	100	manual	pictures review: bowl
+ko	krdict:31837	0	twenty	100	manual	pictures review: twenty
 ko	krdict:31919	0	husband	100	manual	#209 Starter: husband
 ko	krdict:32204	0	autumn	100	manual	#209 Starter: autumn
-ko	krdict:32205	0	sister	100	manual	pictures review: 누나 = sister
-ko	krdict:32548	0	black	100	manual	pictures review: 까만색 = black
-ko	krdict:32794	0	arm	100	manual	pictures review: 팔 = arm
-ko	krdict:34818	0	caretaker_1a	100	manual	pictures review: 관리인 = caretaker
+ko	krdict:32205	0	sister	100	manual	pictures review: sister
+ko	krdict:32548	0	black	100	manual	pictures review: black
+ko	krdict:32794	0	arm	100	manual	pictures review: arm
+ko	krdict:34818	0	caretaker_1a	100	manual	pictures review: caretaker
 ko	krdict:34869	0	two	100	manual	#209 Starter: two
 ko	krdict:34873	0	four	100	manual	#209 Starter: four
-ko	krdict:34882	0	nine	100	manual	pictures review: 구 = nine
-ko	krdict:34898	0	nine	100	manual	pictures review: 구 = nine
-ko	krdict:35085	0	seventy	100	manual	pictures review: 칠십 = seventy
-ko	krdict:35087	0	seventy	100	manual	pictures review: 칠십 = seventy
-ko	krdict:36018	0	hundred	100	manual	pictures review: 백 = hundred
-ko	krdict:36019	0	hundred	100	manual	pictures review: 백 = hundred
-ko	krdict:36203	0	hoof	100	manual	pictures review: 굽 = hoof
-ko	krdict:36243	0	swing	100	manual	pictures review: 그네 = swing
-ko	krdict:36778	0	soup	100	manual	pictures review: 국 = soup
-ko	krdict:36849	0	south	100	manual	pictures review: 남 = south
-ko	krdict:36858	0	soldier_1a	100	manual	pictures review: 군사 = soldier
-ko	krdict:37141	0	partner	100	manual	pictures review: 짝 = partner
-ko	krdict:37877	0	sticky	100	manual	pictures review: 끈적끈적하다 = sticky
-ko	krdict:37879	0	sticky	100	manual	pictures review: 끈적하다 = sticky
-ko	krdict:37948	0	prayer	100	manual	pictures review: 기도 = prayer
-ko	krdict:38146	0	earrings	100	manual	pictures review: 귀걸이 = earrings
-ko	krdict:38158	0	earrings	100	manual	pictures review: 귀고리 = earrings
-ko	krdict:38260	0	vase	100	manual	pictures review: 꽃병 = vase
-ko	krdict:38273	0	petal	100	manual	pictures review: 꽃잎 = petal
-ko	krdict:38438	0	rug	100	manual	pictures review: 깔개 = rug
-ko	krdict:38604	0	ladle	100	manual	pictures review: 국자 = ladle
-ko	krdict:38855	0	branch	100	manual	pictures review: 나뭇가지 = branch
-ko	krdict:38858	0	leaf	100	manual	pictures review: 나뭇잎 = leaf
-ko	krdict:38885	0	bow_tie	100	manual	pictures review: 나비넥타이 = bow tie
-ko	krdict:40095	0	yellow	100	manual	pictures review: 노랑 = yellow
-ko	krdict:40101	0	yellow	100	manual	pictures review: 노랗다 = yellow
-ko	krdict:40204	0	fridge	100	manual	pictures review: 냉장실 = fridge
-ko	krdict:40516	0	iron	100	manual	pictures review: 다리미 = iron
-ko	krdict:40517	0	iron	100	manual	pictures review: 다리다 = iron
-ko	krdict:40525	0	iron	100	manual	pictures review: 다림질하다 = iron
-ko	krdict:40697	0	green	100	manual	pictures review: 녹색 = green
-ko	krdict:41161	0	tomorrow	100	manual	pictures review: 낼 = tomorrow
-ko	krdict:41275	0	old_person_1	100	manual	pictures review: 늙은이 = old person
-ko	krdict:41454	0	square	100	manual	pictures review: 네모 = square
-ko	krdict:41545	0	quadrilateral	100	manual	pictures review: 네모지다 = quadrilateral
-ko	krdict:41603	0	eyebrow	100	manual	pictures review: 눈썹 = eyebrow
-ko	krdict:41607	0	eyebrow_pencil	100	manual	pictures review: 눈썹연필 = eyebrow pencil
-ko	krdict:41635	0	chewing_gum	100	manual	pictures review: 껌 = chewing gum
-ko	krdict:42183	0	mop	100	manual	pictures review: 대걸레 = mop
-ko	krdict:42187	0	short_hair	100	manual	pictures review: 단발머리 = short hair
-ko	krdict:43798	0	basketball_ball	100	manual	pictures review: 농구공 = basketball ball
-ko	krdict:43877	0	road	100	manual	pictures review: 길거리 = road
-ko	krdict:43898	0	road	100	manual	pictures review: 길바닥 = road
-ko	krdict:44157	0	sweet	100	manual	pictures review: 달콤하다 = sweet
-ko	krdict:44199	0	blanket	100	manual	pictures review: 담요 = blanket
-ko	krdict:44484	0	hot	100	manual	pictures review: 덥다 = hot
-ko	krdict:44486	0	middle	100	manual	pictures review: 가운데 = middle
-ko	krdict:45157	0	deep	100	manual	pictures review: 깊다 = deep
-ko	krdict:45169	0	deep	100	manual	pictures review: 깊이 = deep
-ko	krdict:45579	0	sister	100	manual	pictures review: 누님 = sister
-ko	krdict:46660	0	acorn	100	manual	pictures review: 도토리 = acorn
-ko	krdict:46811	0	week	100	manual	pictures review: 주 = week
-ko	krdict:47175	0	east	100	manual	pictures review: 동방 = east
-ko	krdict:47384	0	dirty	100	manual	pictures review: 더럽다 = dirty
-ko	krdict:47453	0	lid	100	manual	pictures review: 덮개 = lid
-ko	krdict:47599	0	lunch_box	100	manual	pictures review: 도시락 = lunch box
-ko	krdict:47886	0	road	100	manual	pictures review: 도로 = road
-ko	krdict:48126	0	pottery	100	manual	pictures review: 도자기 = pottery
-ko	krdict:48277	0	thick	100	manual	pictures review: 두껍다 = thick
-ko	krdict:48298	0	rash	100	manual	pictures review: 두드러기 = rash
-ko	krdict:48746	0	high	100	manual	pictures review: 높이 = high
-ko	krdict:49272	0	table	100	manual	pictures review: 탁자 = table
-ko	krdict:49315	0	day	100	manual	pictures review: 하루 = day
-ko	krdict:49913	0	macaroni	100	manual	pictures review: 마카로니 = macaroni
-ko	krdict:49965	0	stick	100	manual	pictures review: 막대기 = stick
-ko	krdict:49993	0	lamp	100	manual	pictures review: 등 = lamp
-ko	krdict:50074	0	spine	100	manual	pictures review: 등뼈 = spine
-ko	krdict:50103	0	remote_control	100	manual	pictures review: 리모컨 = remote control
-ko	krdict:50157	0	hair_conditioner	100	manual	pictures review: 린스 = hair conditioner
-ko	krdict:50520	0	daughter	100	manual	pictures review: 딸애 = daughter
-ko	krdict:50521	0	daughter	100	manual	pictures review: 딸자식 = daughter
-ko	krdict:50982	0	drink	100	manual	pictures review: 드링크 = drink
-ko	krdict:51011	0	vine	100	manual	pictures review: 덩굴 = vine
-ko	krdict:51502	0	margarine	100	manual	pictures review: 마가린 = margarine
-ko	krdict:51580	0	food	100	manual	pictures review: 맘마 = food
-ko	krdict:51896	0	heel	100	manual	pictures review: 뒤꿈치 = heel
-ko	krdict:52159	0	wasp	100	manual	pictures review: 말벌 = wasp
-ko	krdict:52537	0	lens	100	manual	pictures review: 렌즈 = lens
-ko	krdict:52757	0	belt	100	manual	pictures review: 띠 = belt
-ko	krdict:52770	0	lamp	100	manual	pictures review: 램프 = lamp
-ko	krdict:53993	0	mascara	100	manual	pictures review: 마스카라 = mascara
-ko	krdict:54161	0	lid	100	manual	pictures review: 뚜껑 = lid
-ko	krdict:54450	0	dessert	100	manual	pictures review: 디저트 = dessert
-ko	krdict:54465	0	hot	100	manual	pictures review: 따끈따끈하다 = hot
-ko	krdict:54814	0	food	100	manual	pictures review: 먹을거리 = food
-ko	krdict:54831	0	radish	100	manual	pictures review: 무 = radish
-ko	krdict:55313	0	knee	100	manual	pictures review: 무릎 = knee
-ko	krdict:55384	0	comb	100	manual	pictures review: 머리빗 = comb
-ko	krdict:55386	0	headband	100	manual	pictures review: 머리띠 = headband
-ko	krdict:55430	0	mug_2	100	manual	pictures review: 머그잔 = mug
-ko	krdict:55504	0	finger	100	manual	pictures review: 손가락 = finger
-ko	krdict:55520	0	menu	100	manual	pictures review: 메뉴판 = menu
-ko	krdict:55521	0	medal	100	manual	pictures review: 메달 = medal
-ko	krdict:55850	0	throat	100	manual	pictures review: 목구멍 = throat
-ko	krdict:55860	0	thirsty	100	manual	pictures review: 목마르다 = thirsty
-ko	krdict:55872	0	carpenter_1a	100	manual	pictures review: 목수 = carpenter
-ko	krdict:56317	0	liquid_soap	100	manual	pictures review: 물비누 = liquid soap
-ko	krdict:56321	0	watering_can	100	manual	pictures review: 물뿌리개 = watering can
-ko	krdict:56330	0	outside	100	manual	pictures review: 바깥 = outside
-ko	krdict:56354	0	husband	100	manual	pictures review: 바깥양반 = husband
-ko	krdict:56361	0	outside	100	manual	pictures review: 바깥쪽 = outside
-ko	krdict:56428	0	beach	100	manual	pictures review: 바닷가 = beach
-ko	krdict:56611	0	heel	100	manual	pictures review: 발꿈치 = heel
-ko	krdict:56618	0	heel	100	manual	pictures review: 발뒤꿈치 = heel
-ko	krdict:56786	0	bottom	100	manual	pictures review: 밑부분 = bottom
-ko	krdict:56817	0	ankle	100	manual	pictures review: 발목 = ankle
-ko	krdict:57083	0	tattoo	100	manual	pictures review: 문신 = tattoo
-ko	krdict:57299	0	menu	100	manual	pictures review: 메뉴 = menu
+ko	krdict:34882	0	nine	100	manual	pictures review: nine
+ko	krdict:34898	0	nine	100	manual	pictures review: nine
+ko	krdict:35085	0	seventy	100	manual	pictures review: seventy
+ko	krdict:35087	0	seventy	100	manual	pictures review: seventy
+ko	krdict:36018	0	hundred	100	manual	pictures review: hundred
+ko	krdict:36019	0	hundred	100	manual	pictures review: hundred
+ko	krdict:36203	0	hoof	100	manual	pictures review: hoof
+ko	krdict:36243	0	swing	100	manual	pictures review: swing
+ko	krdict:36778	0	soup	100	manual	pictures review: soup
+ko	krdict:36849	0	south	100	manual	pictures review: south
+ko	krdict:36858	0	soldier_1a	100	manual	pictures review: soldier
+ko	krdict:37141	0	partner	100	manual	pictures review: partner
+ko	krdict:37877	0	sticky	100	manual	pictures review: sticky
+ko	krdict:37879	0	sticky	100	manual	pictures review: sticky
+ko	krdict:37948	0	prayer	100	manual	pictures review: prayer
+ko	krdict:38146	0	earrings	100	manual	pictures review: earrings
+ko	krdict:38158	0	earrings	100	manual	pictures review: earrings
+ko	krdict:38260	0	vase	100	manual	pictures review: vase
+ko	krdict:38273	0	petal	100	manual	pictures review: petal
+ko	krdict:38438	0	rug	100	manual	pictures review: rug
+ko	krdict:38604	0	ladle	100	manual	pictures review: ladle
+ko	krdict:38855	0	branch	100	manual	pictures review: branch
+ko	krdict:38858	0	leaf	100	manual	pictures review: leaf
+ko	krdict:38885	0	bow_tie	100	manual	pictures review: bow tie
+ko	krdict:40095	0	yellow	100	manual	pictures review: yellow
+ko	krdict:40101	0	yellow	100	manual	pictures review: yellow
+ko	krdict:40204	0	fridge	100	manual	pictures review: fridge
+ko	krdict:40516	0	iron	100	manual	pictures review: iron
+ko	krdict:40517	0	iron	100	manual	pictures review: iron
+ko	krdict:40525	0	iron	100	manual	pictures review: iron
+ko	krdict:40697	0	green	100	manual	pictures review: green
+ko	krdict:41161	0	tomorrow	100	manual	pictures review: tomorrow
+ko	krdict:41275	0	old_person_1	100	manual	pictures review: old person
+ko	krdict:41454	0	square	100	manual	pictures review: square
+ko	krdict:41545	0	quadrilateral	100	manual	pictures review: quadrilateral
+ko	krdict:41603	0	eyebrow	100	manual	pictures review: eyebrow
+ko	krdict:41607	0	eyebrow_pencil	100	manual	pictures review: eyebrow pencil
+ko	krdict:41635	0	chewing_gum	100	manual	pictures review: chewing gum
+ko	krdict:42183	0	mop	100	manual	pictures review: mop
+ko	krdict:42187	0	short_hair	100	manual	pictures review: short hair
+ko	krdict:43798	0	basketball_ball	100	manual	pictures review: basketball ball
+ko	krdict:43877	0	road	100	manual	pictures review: road
+ko	krdict:43898	0	road	100	manual	pictures review: road
+ko	krdict:44157	0	sweet	100	manual	pictures review: sweet
+ko	krdict:44199	0	blanket	100	manual	pictures review: blanket
+ko	krdict:44484	0	hot	100	manual	pictures review: hot
+ko	krdict:44486	0	middle	100	manual	pictures review: middle
+ko	krdict:45157	0	deep	100	manual	pictures review: deep
+ko	krdict:45169	0	deep	100	manual	pictures review: deep
+ko	krdict:45579	0	sister	100	manual	pictures review: sister
+ko	krdict:46660	0	acorn	100	manual	pictures review: acorn
+ko	krdict:46811	0	week	100	manual	pictures review: week
+ko	krdict:47175	0	east	100	manual	pictures review: east
+ko	krdict:47384	0	dirty	100	manual	pictures review: dirty
+ko	krdict:47453	0	lid	100	manual	pictures review: lid
+ko	krdict:47599	0	lunch_box	100	manual	pictures review: lunch box
+ko	krdict:47886	0	road	100	manual	pictures review: road
+ko	krdict:48126	0	pottery	100	manual	pictures review: pottery
+ko	krdict:48277	0	thick	100	manual	pictures review: thick
+ko	krdict:48298	0	rash	100	manual	pictures review: rash
+ko	krdict:48746	0	high	100	manual	pictures review: high
+ko	krdict:49272	0	table	100	manual	pictures review: table
+ko	krdict:49315	0	day	100	manual	pictures review: day
+ko	krdict:49913	0	macaroni	100	manual	pictures review: macaroni
+ko	krdict:49965	0	stick	100	manual	pictures review: stick
+ko	krdict:49993	0	lamp	100	manual	pictures review: lamp
+ko	krdict:50074	0	spine	100	manual	pictures review: spine
+ko	krdict:50103	0	remote_control	100	manual	pictures review: remote control
+ko	krdict:50157	0	hair_conditioner	100	manual	pictures review: hair conditioner
+ko	krdict:50520	0	daughter	100	manual	pictures review: daughter
+ko	krdict:50521	0	daughter	100	manual	pictures review: daughter
+ko	krdict:50982	0	drink	100	manual	pictures review: drink
+ko	krdict:51011	0	vine	100	manual	pictures review: vine
+ko	krdict:51502	0	margarine	100	manual	pictures review: margarine
+ko	krdict:51580	0	food	100	manual	pictures review: food
+ko	krdict:51896	0	heel	100	manual	pictures review: heel
+ko	krdict:52159	0	wasp	100	manual	pictures review: wasp
+ko	krdict:52537	0	lens	100	manual	pictures review: lens
+ko	krdict:52757	0	belt	100	manual	pictures review: belt
+ko	krdict:52770	0	lamp	100	manual	pictures review: lamp
+ko	krdict:53993	0	mascara	100	manual	pictures review: mascara
+ko	krdict:54161	0	lid	100	manual	pictures review: lid
+ko	krdict:54450	0	dessert	100	manual	pictures review: dessert
+ko	krdict:54465	0	hot	100	manual	pictures review: hot
+ko	krdict:54814	0	food	100	manual	pictures review: food
+ko	krdict:54831	0	radish	100	manual	pictures review: radish
+ko	krdict:55313	0	knee	100	manual	pictures review: knee
+ko	krdict:55384	0	comb	100	manual	pictures review: comb
+ko	krdict:55386	0	headband	100	manual	pictures review: headband
+ko	krdict:55430	0	mug_2	100	manual	pictures review: mug
+ko	krdict:55504	0	finger	100	manual	pictures review: finger
+ko	krdict:55520	0	menu	100	manual	pictures review: menu
+ko	krdict:55521	0	medal	100	manual	pictures review: medal
+ko	krdict:55850	0	throat	100	manual	pictures review: throat
+ko	krdict:55860	0	thirsty	100	manual	pictures review: thirsty
+ko	krdict:55872	0	carpenter_1a	100	manual	pictures review: carpenter
+ko	krdict:56317	0	liquid_soap	100	manual	pictures review: liquid soap
+ko	krdict:56321	0	watering_can	100	manual	pictures review: watering can
+ko	krdict:56330	0	outside	100	manual	pictures review: outside
+ko	krdict:56354	0	husband	100	manual	pictures review: husband
+ko	krdict:56361	0	outside	100	manual	pictures review: outside
+ko	krdict:56428	0	beach	100	manual	pictures review: beach
+ko	krdict:56611	0	heel	100	manual	pictures review: heel
+ko	krdict:56618	0	heel	100	manual	pictures review: heel
+ko	krdict:56786	0	bottom	100	manual	pictures review: bottom
+ko	krdict:56817	0	ankle	100	manual	pictures review: ankle
+ko	krdict:57083	0	tattoo	100	manual	pictures review: tattoo
+ko	krdict:57299	0	menu	100	manual	pictures review: menu
 ko	krdict:57331	0	skirt	100	manual	#209 Starter: skirt
-ko	krdict:57565	0	barbeque	100	manual	pictures review: 바비큐 = barbeque
-ko	krdict:57743	0	slide	100	manual	pictures review: 미끄럼틀 = slide
-ko	krdict:57785	0	visitor_1a	100	manual	pictures review: 방문객 = visitor
-ko	krdict:57787	0	visitor_1a	100	manual	pictures review: 방문자 = visitor
-ko	krdict:58020	0	spatula	100	manual	pictures review: 뒤집개 = spatula
+ko	krdict:57565	0	barbeque	100	manual	pictures review: barbeque
+ko	krdict:57743	0	slide	100	manual	pictures review: slide
+ko	krdict:57785	0	visitor_1a	100	manual	pictures review: visitor
+ko	krdict:57787	0	visitor_1a	100	manual	pictures review: visitor
+ko	krdict:58020	0	spatula	100	manual	pictures review: spatula
 ko	krdict:58111	0	five	100	manual	#209 Starter: five
-ko	krdict:58112	0	five	100	manual	pictures review: 다섯 = five
-ko	krdict:58114	0	four	100	manual	pictures review: 사 = four
-ko	krdict:58116	0	four	100	manual	pictures review: 사 = four
-ko	krdict:58123	0	forty	100	manual	pictures review: 사십 = forty
-ko	krdict:58128	0	forty	100	manual	pictures review: 사십 = forty
-ko	krdict:58134	0	sixty	100	manual	pictures review: 예순 = sixty
-ko	krdict:58144	0	ninety	100	manual	pictures review: 아흔 = ninety
-ko	krdict:58147	0	side	100	manual	pictures review: 쪽 = side
-ko	krdict:58159	0	heavy	100	manual	pictures review: 무겁다 = heavy
-ko	krdict:58167	0	quiet	100	manual	pictures review: 조용하다 = quiet
-ko	krdict:58191	0	wall	100	manual	pictures review: 벽면 = wall
-ko	krdict:58430	0	baking_powder	100	manual	pictures review: 베이킹파우더 = baking powder
-ko	krdict:58511	0	purple	100	manual	pictures review: 보라 = purple
-ko	krdict:58756	0	stomach	100	manual	pictures review: 뱃속 = stomach
-ko	krdict:58792	0	belt	100	manual	pictures review: 벨트 = belt
-ko	krdict:58800	0	delivery_person_1a	100	manual	pictures review: 배달원 = delivery person
-ko	krdict:58903	0	fireplace	100	manual	pictures review: 벽난로 = fireplace
-ko	krdict:59190	0	beak	100	manual	pictures review: 부리 = beak
-ko	krdict:59251	0	road	100	manual	pictures review: 길 = road
-ko	krdict:59309	0	north	100	manual	pictures review: 북쪽 = north
-ko	krdict:59372	0	soft	100	manual	pictures review: 부드럽다 = soft
-ko	krdict:59479	0	bolt	100	manual	pictures review: 볼트 = bolt
-ko	krdict:59491	0	ball	100	manual	pictures review: 볼 = ball
-ko	krdict:59560	0	copy	100	manual	pictures review: 복사 = copy
-ko	krdict:59630	0	boat	100	manual	pictures review: 보트 = boat
-ko	krdict:59903	0	break_2	100	manual	pictures review: 부수다 = break
-ko	krdict:59919	0	branch	100	manual	pictures review: 가지 = branch
-ko	krdict:59996	0	north	100	manual	pictures review: 북 = north
-ko	krdict:600017	0	curly	100	manual	pictures review: 곱슬거리다 = curly
-ko	krdict:600641	0	swimming_cap	100	manual	pictures review: 수영모 = swimming cap
-ko	krdict:600679	0	break_2	100	manual	pictures review: 부러트리다 = break
-ko	krdict:601048	0	download	100	manual	pictures review: 내려받다 = download
-ko	krdict:601372	0	aquarium	100	manual	pictures review: 아쿠아리움 = aquarium
-ko	krdict:60158	0	comb	100	manual	pictures review: 빗다 = comb
-ko	krdict:601686	0	bra	100	manual	pictures review: 브래지어 = bra
-ko	krdict:601732	0	ingredients	100	manual	pictures review: 식재료 = ingredients
-ko	krdict:60183	0	rain	100	manual	pictures review: 빗발 = rain
-ko	krdict:601897	0	what	100	manual	pictures review: 뭔 = what
-ko	krdict:60274	0	pink	100	manual	pictures review: 분홍 = pink
-ko	krdict:60319	0	where	100	manual	pictures review: 어디 = where
-ko	krdict:60326	0	red	100	manual	pictures review: 빨강 = red
-ko	krdict:60378	0	straw	100	manual	pictures review: 빨대 = straw
-ko	krdict:60411	0	plastic_bag	100	manual	pictures review: 비닐 = plastic bag
-ko	krdict:60418	0	plastic_bag	100	manual	pictures review: 비닐봉지 = plastic bag
-ko	krdict:60737	0	raincoat	100	manual	pictures review: 비옷 = raincoat
-ko	krdict:60744	0	fat	100	manual	pictures review: 비만하다 = fat
-ko	krdict:60974	0	grill_pan	100	manual	pictures review: 불판 = grill pan
-ko	krdict:61052	0	brooch	100	manual	pictures review: 브로치 = brooch
-ko	krdict:61329	0	dictionary	100	manual	pictures review: 사전 = dictionary
-ko	krdict:61521	0	apricot	100	manual	pictures review: 살구 = apricot
-ko	krdict:61605	0	cheek	100	manual	pictures review: 뺨 = cheek
-ko	krdict:61854	0	three	100	manual	pictures review: 삼 = three
-ko	krdict:61980	0	three	100	manual	pictures review: 삼 = three
-ko	krdict:61994	0	thirty	100	manual	pictures review: 삼십 = thirty
-ko	krdict:61995	0	thirty	100	manual	pictures review: 삼십 = thirty
-ko	krdict:62051	0	little	100	manual	pictures review: 적다 = little
-ko	krdict:62076	0	same	100	manual	pictures review: 같다 = same
-ko	krdict:62078	0	who	100	manual	pictures review: 누구 = who
-ko	krdict:62105	0	bright	100	manual	pictures review: 밝다 = bright
-ko	krdict:62241	0	soldier_1a	100	manual	pictures review: 군인 = soldier
-ko	krdict:62252	0	full	100	manual	pictures review: 가득하다 = full
-ko	krdict:62254	0	day	100	manual	pictures review: 날 = day
-ko	krdict:62259	0	black	100	manual	pictures review: 검다 = black
-ko	krdict:62268	0	chicken	100	manual	pictures review: 닭고기 = chicken
-ko	krdict:62272	0	parents	100	manual	pictures review: 부모님 = parents
-ko	krdict:62303	0	champagne	100	manual	pictures review: 샴페인 = champagne
-ko	krdict:62304	0	shampoo	100	manual	pictures review: 샴푸 = shampoo
-ko	krdict:62306	0	chandelier	100	manual	pictures review: 샹들리에 = chandelier
-ko	krdict:62391	0	whole	100	manual	pictures review: 전체 = whole
-ko	krdict:62441	0	world	100	manual	pictures review: 세상 = world
-ko	krdict:62444	0	world	100	manual	pictures review: 세계 = world
-ko	krdict:62455	0	back	100	manual	pictures review: 등 = back
-ko	krdict:62492	0	furniture	100	manual	pictures review: 가구 = furniture
-ko	krdict:62505	0	wife	100	manual	pictures review: 부인 = wife
-ko	krdict:62515	0	history	100	manual	pictures review: 역사 = history
-ko	krdict:62525	0	car	100	manual	pictures review: 차 = car
-ko	krdict:62528	0	west	100	manual	pictures review: 서 = west
-ko	krdict:62589	0	stone	100	manual	pictures review: 돌 = stone
-ko	krdict:62599	0	part	100	manual	pictures review: 일부 = part
-ko	krdict:62624	0	some	100	manual	pictures review: 몇몇 = some
-ko	krdict:62626	0	some	100	manual	pictures review: 몇몇 = some
-ko	krdict:62661	0	full	100	manual	pictures review: 가득 = full
-ko	krdict:62675	0	drawer	100	manual	pictures review: 서랍 = drawer
-ko	krdict:62676	0	dresser	100	manual	pictures review: 서랍장 = dresser
-ko	krdict:62696	0	floor	100	manual	pictures review: 바닥 = floor
-ko	krdict:62741	0	sweet	100	manual	pictures review: 달다 = sweet
-ko	krdict:62822	0	which	100	manual	pictures review: 어느 = which
+ko	krdict:58112	0	five	100	manual	pictures review: five
+ko	krdict:58114	0	four	100	manual	pictures review: four
+ko	krdict:58116	0	four	100	manual	pictures review: four
+ko	krdict:58123	0	forty	100	manual	pictures review: forty
+ko	krdict:58128	0	forty	100	manual	pictures review: forty
+ko	krdict:58134	0	sixty	100	manual	pictures review: sixty
+ko	krdict:58144	0	ninety	100	manual	pictures review: ninety
+ko	krdict:58147	0	side	100	manual	pictures review: side
+ko	krdict:58159	0	heavy	100	manual	pictures review: heavy
+ko	krdict:58167	0	quiet	100	manual	pictures review: quiet
+ko	krdict:58191	0	wall	100	manual	pictures review: wall
+ko	krdict:58430	0	baking_powder	100	manual	pictures review: baking powder
+ko	krdict:58511	0	purple	100	manual	pictures review: purple
+ko	krdict:58756	0	stomach	100	manual	pictures review: stomach
+ko	krdict:58792	0	belt	100	manual	pictures review: belt
+ko	krdict:58800	0	delivery_person_1a	100	manual	pictures review: delivery person
+ko	krdict:58903	0	fireplace	100	manual	pictures review: fireplace
+ko	krdict:59190	0	beak	100	manual	pictures review: beak
+ko	krdict:59251	0	road	100	manual	pictures review: road
+ko	krdict:59309	0	north	100	manual	pictures review: north
+ko	krdict:59372	0	soft	100	manual	pictures review: soft
+ko	krdict:59479	0	bolt	100	manual	pictures review: bolt
+ko	krdict:59491	0	ball	100	manual	pictures review: ball
+ko	krdict:59560	0	copy	100	manual	pictures review: copy
+ko	krdict:59630	0	boat	100	manual	pictures review: boat
+ko	krdict:59903	0	break_2	100	manual	pictures review: break
+ko	krdict:59919	0	branch	100	manual	pictures review: branch
+ko	krdict:59996	0	north	100	manual	pictures review: north
+ko	krdict:600017	0	curly	100	manual	pictures review: curly
+ko	krdict:600641	0	swimming_cap	100	manual	pictures review: swimming cap
+ko	krdict:600679	0	break_2	100	manual	pictures review: break
+ko	krdict:601048	0	download	100	manual	pictures review: download
+ko	krdict:601372	0	aquarium	100	manual	pictures review: aquarium
+ko	krdict:60158	0	comb	100	manual	pictures review: comb
+ko	krdict:601686	0	bra	100	manual	pictures review: bra
+ko	krdict:601732	0	ingredients	100	manual	pictures review: ingredients
+ko	krdict:60183	0	rain	100	manual	pictures review: rain
+ko	krdict:601897	0	what	100	manual	pictures review: what
+ko	krdict:60274	0	pink	100	manual	pictures review: pink
+ko	krdict:60319	0	where	100	manual	pictures review: where
+ko	krdict:60326	0	red	100	manual	pictures review: red
+ko	krdict:60378	0	straw	100	manual	pictures review: straw
+ko	krdict:60411	0	plastic_bag	100	manual	pictures review: plastic bag
+ko	krdict:60418	0	plastic_bag	100	manual	pictures review: plastic bag
+ko	krdict:60737	0	raincoat	100	manual	pictures review: raincoat
+ko	krdict:60744	0	fat	100	manual	pictures review: fat
+ko	krdict:60974	0	grill_pan	100	manual	pictures review: grill pan
+ko	krdict:61052	0	brooch	100	manual	pictures review: brooch
+ko	krdict:61329	0	dictionary	100	manual	pictures review: dictionary
+ko	krdict:61521	0	apricot	100	manual	pictures review: apricot
+ko	krdict:61605	0	cheek	100	manual	pictures review: cheek
+ko	krdict:61854	0	three	100	manual	pictures review: three
+ko	krdict:61980	0	three	100	manual	pictures review: three
+ko	krdict:61994	0	thirty	100	manual	pictures review: thirty
+ko	krdict:61995	0	thirty	100	manual	pictures review: thirty
+ko	krdict:62051	0	little	100	manual	pictures review: little
+ko	krdict:62076	0	same	100	manual	pictures review: same
+ko	krdict:62078	0	who	100	manual	pictures review: who
+ko	krdict:62105	0	bright	100	manual	pictures review: bright
+ko	krdict:62241	0	soldier_1a	100	manual	pictures review: soldier
+ko	krdict:62252	0	full	100	manual	pictures review: full
+ko	krdict:62254	0	day	100	manual	pictures review: day
+ko	krdict:62259	0	black	100	manual	pictures review: black
+ko	krdict:62268	0	chicken	100	manual	pictures review: chicken
+ko	krdict:62272	0	parents	100	manual	pictures review: parents
+ko	krdict:62303	0	champagne	100	manual	pictures review: champagne
+ko	krdict:62304	0	shampoo	100	manual	pictures review: shampoo
+ko	krdict:62306	0	chandelier	100	manual	pictures review: chandelier
+ko	krdict:62391	0	whole	100	manual	pictures review: whole
+ko	krdict:62441	0	world	100	manual	pictures review: world
+ko	krdict:62444	0	world	100	manual	pictures review: world
+ko	krdict:62455	0	back	100	manual	pictures review: back
+ko	krdict:62492	0	furniture	100	manual	pictures review: furniture
+ko	krdict:62505	0	wife	100	manual	pictures review: wife
+ko	krdict:62515	0	history	100	manual	pictures review: history
+ko	krdict:62525	0	car	100	manual	pictures review: car
+ko	krdict:62528	0	west	100	manual	pictures review: west
+ko	krdict:62589	0	stone	100	manual	pictures review: stone
+ko	krdict:62599	0	part	100	manual	pictures review: part
+ko	krdict:62624	0	some	100	manual	pictures review: some
+ko	krdict:62626	0	some	100	manual	pictures review: some
+ko	krdict:62661	0	full	100	manual	pictures review: full
+ko	krdict:62675	0	drawer	100	manual	pictures review: drawer
+ko	krdict:62676	0	dresser	100	manual	pictures review: dresser
+ko	krdict:62696	0	floor	100	manual	pictures review: floor
+ko	krdict:62741	0	sweet	100	manual	pictures review: sweet
+ko	krdict:62822	0	which	100	manual	pictures review: which
 ko	krdict:62883	0	white	100	manual	#209 Starter: white
-ko	krdict:62927	0	sandals	100	manual	pictures review: 샌들 = sandals
-ko	krdict:62979	0	scar	100	manual	pictures review: 상처 = scar
-ko	krdict:62984	0	lettuce	100	manual	pictures review: 상추 = lettuce
-ko	krdict:63372	0	cage	100	manual	pictures review: 새장 = cage
-ko	krdict:63619	0	south	100	manual	pictures review: 남쪽 = south
-ko	krdict:63642	0	east	100	manual	pictures review: 동쪽 = east
-ko	krdict:63750	0	wife	100	manual	pictures review: 색시 = wife
-ko	krdict:63916	0	nail_clippers	100	manual	pictures review: 손톱깎이 = nail clippers
-ko	krdict:63966	0	wrist	100	manual	pictures review: 손목 = wrist
-ko	krdict:64002	0	strong	100	manual	pictures review: 강하다 = strong
-ko	krdict:64132	0	strong	100	manual	pictures review: 세다 = strong
-ko	krdict:64228	0	beef	100	manual	pictures review: 쇠고기 = beef
-ko	krdict:64284	0	shirt	100	manual	pictures review: 셔츠 = shirt
-ko	krdict:64287	0	shuttlecock	100	manual	pictures review: 셔틀콕 = shuttlecock
+ko	krdict:62927	0	sandals	100	manual	pictures review: sandals
+ko	krdict:62979	0	scar	100	manual	pictures review: scar
+ko	krdict:62984	0	lettuce	100	manual	pictures review: lettuce
+ko	krdict:63372	0	cage	100	manual	pictures review: cage
+ko	krdict:63619	0	south	100	manual	pictures review: south
+ko	krdict:63642	0	east	100	manual	pictures review: east
+ko	krdict:63750	0	wife	100	manual	pictures review: wife
+ko	krdict:63916	0	nail_clippers	100	manual	pictures review: nail clippers
+ko	krdict:63966	0	wrist	100	manual	pictures review: wrist
+ko	krdict:64002	0	strong	100	manual	pictures review: strong
+ko	krdict:64132	0	strong	100	manual	pictures review: strong
+ko	krdict:64228	0	beef	100	manual	pictures review: beef
+ko	krdict:64284	0	shirt	100	manual	pictures review: shirt
+ko	krdict:64287	0	shuttlecock	100	manual	pictures review: shuttlecock
 ko	krdict:64367	0	winter	100	manual	#209 Starter: winter
-ko	krdict:64497	0	day	100	manual	pictures review: 낮 = day
-ko	krdict:64523	0	high	100	manual	pictures review: 높다 = high
-ko	krdict:64556	0	four	100	manual	pictures review: 네 = four
+ko	krdict:64497	0	day	100	manual	pictures review: day
+ko	krdict:64523	0	high	100	manual	pictures review: high
+ko	krdict:64556	0	four	100	manual	pictures review: four
 ko	krdict:64682	0	drink_to	100	manual	#209 Starter: to drink
-ko	krdict:64702	0	string	100	manual	pictures review: 줄 = string
-ko	krdict:64709	0	soup	100	manual	pictures review: 수프 = soup
-ko	krdict:64899	0	white	100	manual	pictures review: 순백 = white
-ko	krdict:65022	0	operation	100	manual	pictures review: 수술 = operation
-ko	krdict:65054	0	skirt	100	manual	pictures review: 스커트 = skirt
-ko	krdict:65075	0	stereo	100	manual	pictures review: 스테레오 = stereo
-ko	krdict:65078	0	stapler	100	manual	pictures review: 스테이플러 = stapler
-ko	krdict:65200	0	near	100	manual	pictures review: 가깝다 = near
-ko	krdict:65216	0	stick	100	manual	pictures review: 스틱 = stick
-ko	krdict:65238	0	fifty	100	manual	pictures review: 쉰 = fifty
-ko	krdict:65306	0	mend	100	manual	pictures review: 수선하다 = mend
-ko	krdict:65307	0	daffodil	100	manual	pictures review: 수선화 = daffodil
-ko	krdict:65315	0	plant	100	manual	pictures review: 식물 = plant
-ko	krdict:65324	0	cooking_oil	100	manual	pictures review: 식용유 = cooking oil
-ko	krdict:65326	0	vinegar	100	manual	pictures review: 식초 = vinegar
-ko	krdict:65504	0	east	100	manual	pictures review: 동 = east
-ko	krdict:65559	0	west	100	manual	pictures review: 서쪽 = west
-ko	krdict:65853	0	part	100	manual	pictures review: 부분 = part
-ko	krdict:65998	0	cereal	100	manual	pictures review: 시리얼 = cereal
-ko	krdict:66027	0	hot	100	manual	pictures review: 뜨겁다 = hot
-ko	krdict:66028	0	float	100	manual	pictures review: 뜨다 = float
-ko	krdict:66094	0	sink	100	manual	pictures review: 싱크대 = sink
+ko	krdict:64702	0	string	100	manual	pictures review: string
+ko	krdict:64709	0	soup	100	manual	pictures review: soup
+ko	krdict:64899	0	white	100	manual	pictures review: white
+ko	krdict:65022	0	operation	100	manual	pictures review: operation
+ko	krdict:65054	0	skirt	100	manual	pictures review: skirt
+ko	krdict:65075	0	stereo	100	manual	pictures review: stereo
+ko	krdict:65078	0	stapler	100	manual	pictures review: stapler
+ko	krdict:65200	0	near	100	manual	pictures review: near
+ko	krdict:65216	0	stick	100	manual	pictures review: stick
+ko	krdict:65238	0	fifty	100	manual	pictures review: fifty
+ko	krdict:65306	0	mend	100	manual	pictures review: mend
+ko	krdict:65307	0	daffodil	100	manual	pictures review: daffodil
+ko	krdict:65315	0	plant	100	manual	pictures review: plant
+ko	krdict:65324	0	cooking_oil	100	manual	pictures review: cooking oil
+ko	krdict:65326	0	vinegar	100	manual	pictures review: vinegar
+ko	krdict:65504	0	east	100	manual	pictures review: east
+ko	krdict:65559	0	west	100	manual	pictures review: west
+ko	krdict:65853	0	part	100	manual	pictures review: part
+ko	krdict:65998	0	cereal	100	manual	pictures review: cereal
+ko	krdict:66027	0	hot	100	manual	pictures review: hot
+ko	krdict:66028	0	float	100	manual	pictures review: float
+ko	krdict:66094	0	sink	100	manual	pictures review: sink
 ko	krdict:66234	0	head	100	manual	#209 Starter: head
-ko	krdict:66237	0	what	100	manual	pictures review: 무슨 = what
-ko	krdict:66248	0	busy	100	manual	pictures review: 바쁘다 = busy
+ko	krdict:66237	0	what	100	manual	pictures review: what
+ko	krdict:66248	0	busy	100	manual	pictures review: busy
 ko	krdict:66249	0	trousers	100	manual	#209 Starter: trousers
-ko	krdict:66273	0	copy	100	manual	pictures review: 복사하다 = copy
-ko	krdict:66277	0	food	100	manual	pictures review: 식품 = food
-ko	krdict:66285	0	sour	100	manual	pictures review: 시다 = sour
-ko	krdict:66308	0	skin	100	manual	pictures review: 피부 = skin
+ko	krdict:66273	0	copy	100	manual	pictures review: copy
+ko	krdict:66277	0	food	100	manual	pictures review: food
+ko	krdict:66285	0	sour	100	manual	pictures review: sour
+ko	krdict:66308	0	skin	100	manual	pictures review: skin
 ko	krdict:66321	0	run_to	100	manual	#209 Starter: to run
-ko	krdict:66350	0	apron	100	manual	pictures review: 앞치마 = apron
-ko	krdict:66574	0	open	100	manual	pictures review: 열다 = open
-ko	krdict:66586	0	large	100	manual	pictures review: 크다 = large
-ko	krdict:66592	0	bottom	100	manual	pictures review: 밑 = bottom
-ko	krdict:66796	0	brother	100	manual	pictures review: 아우 = brother
-ko	krdict:66915	0	breakfast_1	100	manual	pictures review: 아침밥 = breakfast
-ko	krdict:66957	0	spicy	100	manual	pictures review: 얼큰하다 = spicy
-ko	krdict:67075	0	yesterday	100	manual	pictures review: 어제 = yesterday
-ko	krdict:67076	0	yesterday	100	manual	pictures review: 어제 = yesterday
+ko	krdict:66350	0	apron	100	manual	pictures review: apron
+ko	krdict:66574	0	open	100	manual	pictures review: open
+ko	krdict:66586	0	large	100	manual	pictures review: large
+ko	krdict:66592	0	bottom	100	manual	pictures review: bottom
+ko	krdict:66796	0	brother	100	manual	pictures review: brother
+ko	krdict:66915	0	breakfast_1	100	manual	pictures review: breakfast
+ko	krdict:66957	0	spicy	100	manual	pictures review: spicy
+ko	krdict:67075	0	yesterday	100	manual	pictures review: yesterday
+ko	krdict:67076	0	yesterday	100	manual	pictures review: yesterday
 ko	krdict:67098	0	mum_parent	100	manual	#209 Starter: mum
-ko	krdict:67164	0	lamb	100	manual	pictures review: 양고기 = lamb
-ko	krdict:67244	0	wool	100	manual	pictures review: 양털 = wool
-ko	krdict:67457	0	afternoon	100	manual	pictures review: 오후 = afternoon
-ko	krdict:67462	0	pond	100	manual	pictures review: 연못 = pond
-ko	krdict:67601	0	escalator	100	manual	pictures review: 에스컬레이터 = escalator
-ko	krdict:67697	0	eighty	100	manual	pictures review: 여든 = eighty
+ko	krdict:67164	0	lamb	100	manual	pictures review: lamb
+ko	krdict:67244	0	wool	100	manual	pictures review: wool
+ko	krdict:67457	0	afternoon	100	manual	pictures review: afternoon
+ko	krdict:67462	0	pond	100	manual	pictures review: pond
+ko	krdict:67601	0	escalator	100	manual	pictures review: escalator
+ko	krdict:67697	0	eighty	100	manual	pictures review: eighty
 ko	krdict:67701	0	summer	100	manual	#209 Starter: summer
-ko	krdict:67703	0	summer	100	manual	pictures review: 여름철 = summer
-ko	krdict:67759	0	musician_1a	100	manual	pictures review: 연주가 = musician
+ko	krdict:67703	0	summer	100	manual	pictures review: summer
+ko	krdict:67759	0	musician_1a	100	manual	pictures review: musician
 ko	krdict:67805	0	ten	100	manual	#209 Starter: ten
-ko	krdict:67806	0	ten	100	manual	pictures review: 열 = ten
-ko	krdict:67848	0	why	100	manual	pictures review: 왜 = why
-ko	krdict:67861	0	left_hand	100	manual	pictures review: 왼손 = left hand
-ko	krdict:68091	0	orange	100	manual	pictures review: 오렌지 = orange
-ko	krdict:68098	0	right	100	manual	pictures review: 오른 = right
-ko	krdict:68100	0	right_hand	100	manual	pictures review: 오른손 = right hand
-ko	krdict:68206	0	today	100	manual	pictures review: 오늘 = today
-ko	krdict:68207	0	today	100	manual	pictures review: 오늘 = today
-ko	krdict:68485	0	clothes_hanger	100	manual	pictures review: 옷걸이 = clothes hanger
-ko	krdict:68496	0	wardrobe	100	manual	pictures review: 옷장 = wardrobe
-ko	krdict:68554	0	side	100	manual	pictures review: 옆면 = side
-ko	krdict:68745	0	seventy	100	manual	pictures review: 일흔 = seventy
-ko	krdict:68747	0	seventy	100	manual	pictures review: 일흔 = seventy
-ko	krdict:68755	0	fast_2	100	manual	pictures review: 빠르다 = fast
-ko	krdict:68966	0	right	100	manual	pictures review: 우측 = right
-ko	krdict:68981	0	recipe	100	manual	pictures review: 요리법 = recipe
-ko	krdict:69176	0	left	100	manual	pictures review: 왼 = left
-ko	krdict:69193	0	yogurt	100	manual	pictures review: 요구르트 = yogurt
-ko	krdict:69369	0	milk_bottle	100	manual	pictures review: 우유병 = milk bottle
-ko	krdict:69383	0	spaceship	100	manual	pictures review: 우주선 = spaceship
-ko	krdict:69446	0	raincoat	100	manual	pictures review: 우비 = raincoat
-ko	krdict:69498	0	winner	100	manual	pictures review: 우승자 = winner
-ko	krdict:69513	0	little	100	manual	pictures review: 작다 = little
-ko	krdict:69531	0	blanket	100	manual	pictures review: 이불 = blanket
-ko	krdict:69593	0	jacket	100	manual	pictures review: 윗옷 = jacket
-ko	krdict:70171	0	right	100	manual	pictures review: 오른편 = right
-ko	krdict:70776	0	doll	100	manual	pictures review: 인형 = doll
-ko	krdict:70777	0	seven	100	manual	pictures review: 일곱 = seven
+ko	krdict:67806	0	ten	100	manual	pictures review: ten
+ko	krdict:67848	0	why	100	manual	pictures review: why
+ko	krdict:67861	0	left_hand	100	manual	pictures review: left hand
+ko	krdict:68091	0	orange	100	manual	pictures review: orange
+ko	krdict:68098	0	right	100	manual	pictures review: right
+ko	krdict:68100	0	right_hand	100	manual	pictures review: right hand
+ko	krdict:68206	0	today	100	manual	pictures review: today
+ko	krdict:68207	0	today	100	manual	pictures review: today
+ko	krdict:68485	0	clothes_hanger	100	manual	pictures review: clothes hanger
+ko	krdict:68496	0	wardrobe	100	manual	pictures review: wardrobe
+ko	krdict:68554	0	side	100	manual	pictures review: side
+ko	krdict:68745	0	seventy	100	manual	pictures review: seventy
+ko	krdict:68747	0	seventy	100	manual	pictures review: seventy
+ko	krdict:68755	0	fast_2	100	manual	pictures review: fast
+ko	krdict:68966	0	right	100	manual	pictures review: right
+ko	krdict:68981	0	recipe	100	manual	pictures review: recipe
+ko	krdict:69176	0	left	100	manual	pictures review: left
+ko	krdict:69193	0	yogurt	100	manual	pictures review: yogurt
+ko	krdict:69369	0	milk_bottle	100	manual	pictures review: milk bottle
+ko	krdict:69383	0	spaceship	100	manual	pictures review: spaceship
+ko	krdict:69446	0	raincoat	100	manual	pictures review: raincoat
+ko	krdict:69498	0	winner	100	manual	pictures review: winner
+ko	krdict:69513	0	little	100	manual	pictures review: little
+ko	krdict:69531	0	blanket	100	manual	pictures review: blanket
+ko	krdict:69593	0	jacket	100	manual	pictures review: jacket
+ko	krdict:70171	0	right	100	manual	pictures review: right
+ko	krdict:70776	0	doll	100	manual	pictures review: doll
+ko	krdict:70777	0	seven	100	manual	pictures review: seven
 ko	krdict:70778	0	seven	100	manual	#209 Starter: seven
-ko	krdict:70793	0	leaf	100	manual	pictures review: 잎 = leaf
-ko	krdict:70810	0	straight	100	manual	pictures review: 똑바로 = straight
-ko	krdict:70820	0	six	100	manual	pictures review: 육 = six
-ko	krdict:70821	0	six	100	manual	pictures review: 육 = six
-ko	krdict:70868	0	lunch_1	100	manual	pictures review: 점심 = lunch
+ko	krdict:70793	0	leaf	100	manual	pictures review: leaf
+ko	krdict:70810	0	straight	100	manual	pictures review: straight
+ko	krdict:70820	0	six	100	manual	pictures review: six
+ko	krdict:70821	0	six	100	manual	pictures review: six
+ko	krdict:70868	0	lunch_1	100	manual	pictures review: lunch
 ko	krdict:70874	0	plate	100	manual	#209 Starter: plate
-ko	krdict:70891	0	minute	100	manual	pictures review: 분 = minute
-ko	krdict:70992	0	passport	100	manual	pictures review: 여권 = passport
-ko	krdict:71058	0	red	100	manual	pictures review: 붉다 = red
-ko	krdict:71059	0	blouse	100	manual	pictures review: 블라우스 = blouse
-ko	krdict:71101	0	family	100	manual	pictures review: 식구 = family
-ko	krdict:71104	0	sixty	100	manual	pictures review: 육십 = sixty
-ko	krdict:71105	0	sixty	100	manual	pictures review: 육십 = sixty
-ko	krdict:71112	0	drink	100	manual	pictures review: 음료 = drink
-ko	krdict:71114	0	food	100	manual	pictures review: 음식 = food
-ko	krdict:71117	0	musician_1a	100	manual	pictures review: 음악가 = musician
-ko	krdict:71125	0	two	100	manual	pictures review: 이 = two
-ko	krdict:71127	0	two	100	manual	pictures review: 이 = two
-ko	krdict:71279	0	visitor_1a	100	manual	pictures review: 손님 = visitor
-ko	krdict:71288	0	bottom	100	manual	pictures review: 아래 = bottom
-ko	krdict:71290	0	pretty	100	manual	pictures review: 아름답다 = pretty
+ko	krdict:70891	0	minute	100	manual	pictures review: minute
+ko	krdict:70992	0	passport	100	manual	pictures review: passport
+ko	krdict:71058	0	red	100	manual	pictures review: red
+ko	krdict:71059	0	blouse	100	manual	pictures review: blouse
+ko	krdict:71101	0	family	100	manual	pictures review: family
+ko	krdict:71104	0	sixty	100	manual	pictures review: sixty
+ko	krdict:71105	0	sixty	100	manual	pictures review: sixty
+ko	krdict:71112	0	drink	100	manual	pictures review: drink
+ko	krdict:71114	0	food	100	manual	pictures review: food
+ko	krdict:71117	0	musician_1a	100	manual	pictures review: musician
+ko	krdict:71125	0	two	100	manual	pictures review: two
+ko	krdict:71127	0	two	100	manual	pictures review: two
+ko	krdict:71279	0	visitor_1a	100	manual	pictures review: visitor
+ko	krdict:71288	0	bottom	100	manual	pictures review: bottom
+ko	krdict:71290	0	pretty	100	manual	pictures review: pretty
 ko	krdict:71305	0	blue	100	manual	#209 Starter: blue
-ko	krdict:71306	0	blue	100	manual	pictures review: 파랗다 = blue
-ko	krdict:71458	0	two	100	manual	pictures review: 두 = two
-ko	krdict:71462	0	top	100	manual	pictures review: 위 = top
-ko	krdict:71470	0	seven	100	manual	pictures review: 칠 = seven
-ko	krdict:71471	0	seven	100	manual	pictures review: 칠 = seven
-ko	krdict:71475	0	chin	100	manual	pictures review: 턱 = chin
-ko	krdict:71480	0	strong	100	manual	pictures review: 튼튼하다 = strong
-ko	krdict:71505	0	forward	100	manual	pictures review: 앞쪽 = forward
-ko	krdict:71578	0	salty	100	manual	pictures review: 짜다 = salty
-ko	krdict:71585	0	cabbage	100	manual	pictures review: 양배추 = cabbage
+ko	krdict:71306	0	blue	100	manual	pictures review: blue
+ko	krdict:71458	0	two	100	manual	pictures review: two
+ko	krdict:71462	0	top	100	manual	pictures review: top
+ko	krdict:71470	0	seven	100	manual	pictures review: seven
+ko	krdict:71471	0	seven	100	manual	pictures review: seven
+ko	krdict:71475	0	chin	100	manual	pictures review: chin
+ko	krdict:71480	0	strong	100	manual	pictures review: strong
+ko	krdict:71505	0	forward	100	manual	pictures review: forward
+ko	krdict:71578	0	salty	100	manual	pictures review: salty
+ko	krdict:71585	0	cabbage	100	manual	pictures review: cabbage
 ko	krdict:72039	0	desk	100	manual	#209 Starter: desk
-ko	krdict:72052	0	winner	100	manual	pictures review: 챔피언 = winner
-ko	krdict:72124	0	second	100	manual	pictures review: 초 = second
-ko	krdict:72162	0	cafe	100	manual	pictures review: 카페 = cafe
-ko	krdict:72185	0	test	100	manual	pictures review: 테스트 = test
-ko	krdict:72186	0	table	100	manual	pictures review: 테이블 = table
-ko	krdict:72379	0	medicine	100	manual	pictures review: 약 = medicine
-ko	krdict:72384	0	six	100	manual	pictures review: 여섯 = six
-ko	krdict:72401	0	plastic	100	manual	pictures review: 플라스틱 = plastic
-ko	krdict:72462	0	drink	100	manual	pictures review: 한잔 = drink
-ko	krdict:73067	0	perfume	100	manual	pictures review: 향수 = perfume
-ko	krdict:73182	0	purple	100	manual	pictures review: 자주색 = purple
-ko	krdict:73186	0	purple	100	manual	pictures review: 자줏빛 = purple
-ko	krdict:73227	0	homepage	100	manual	pictures review: 홈페이지 = homepage
-ko	krdict:73268	0	grass	100	manual	pictures review: 풀 = grass
-ko	krdict:73274	0	white	100	manual	pictures review: 하얗다 = white
-ko	krdict:73278	0	one	100	manual	pictures review: 한 = one
-ko	krdict:73953	0	plum	100	manual	pictures review: 자두 = plum
-ko	krdict:73979	0	jam	100	manual	pictures review: 잼 = jam
-ko	krdict:74087	0	dinner	100	manual	pictures review: 저녁밥 = dinner
-ko	krdict:74088	0	dinner	100	manual	pictures review: 저녁상 = dinner
+ko	krdict:72052	0	winner	100	manual	pictures review: winner
+ko	krdict:72124	0	second	100	manual	pictures review: second
+ko	krdict:72162	0	cafe	100	manual	pictures review: cafe
+ko	krdict:72185	0	test	100	manual	pictures review: test
+ko	krdict:72186	0	table	100	manual	pictures review: table
+ko	krdict:72379	0	medicine	100	manual	pictures review: medicine
+ko	krdict:72384	0	six	100	manual	pictures review: six
+ko	krdict:72401	0	plastic	100	manual	pictures review: plastic
+ko	krdict:72462	0	drink	100	manual	pictures review: drink
+ko	krdict:73067	0	perfume	100	manual	pictures review: perfume
+ko	krdict:73182	0	purple	100	manual	pictures review: purple
+ko	krdict:73186	0	purple	100	manual	pictures review: purple
+ko	krdict:73227	0	homepage	100	manual	pictures review: homepage
+ko	krdict:73268	0	grass	100	manual	pictures review: grass
+ko	krdict:73274	0	white	100	manual	pictures review: white
+ko	krdict:73278	0	one	100	manual	pictures review: one
+ko	krdict:73953	0	plum	100	manual	pictures review: plum
+ko	krdict:73979	0	jam	100	manual	pictures review: jam
+ko	krdict:74087	0	dinner	100	manual	pictures review: dinner
+ko	krdict:74088	0	dinner	100	manual	pictures review: dinner
 ko	krdict:74104	0	hear_to	100	manual	#209 Starter: to listen
 ko	krdict:74121	0	grandfather	100	manual	#209 Starter: grandfather
-ko	krdict:74131	0	spicy	100	manual	pictures review: 맵다 = spicy
-ko	krdict:74176	0	young	100	manual	pictures review: 어리다 = young
+ko	krdict:74131	0	spicy	100	manual	pictures review: spicy
+ko	krdict:74176	0	young	100	manual	pictures review: young
 ko	krdict:74178	0	night	100	manual	#209 Starter: night
-ko	krdict:74352	0	open	100	manual	pictures review: 열리다 = open
-ko	krdict:74375	0	jacket	100	manual	pictures review: 재킷 = jacket
-ko	krdict:74508	0	computer_game	100	manual	pictures review: 전자오락 = computer game
-ko	krdict:74831	0	celery	100	manual	pictures review: 셀러리 = celery
-ko	krdict:74893	0	egg	100	manual	pictures review: 알 = egg
-ko	krdict:75233	0	jelly	100	manual	pictures review: 젤리 = jelly
-ko	krdict:75338	0	breakfast_1	100	manual	pictures review: 조식 = breakfast
-ko	krdict:75370	0	calf	100	manual	pictures review: 종아리 = calf
-ko	krdict:75590	0	vest	100	manual	pictures review: 조끼 = vest
-ko	krdict:75753	0	lips_1	100	manual	pictures review: 입술 = lips
-ko	krdict:75773	0	young	100	manual	pictures review: 젊다 = young
-ko	krdict:75802	0	paper	100	manual	pictures review: 종이 = paper
-ko	krdict:75803	0	pocket	100	manual	pictures review: 주머니 = pocket
-ko	krdict:75828	0	day	100	manual	pictures review: 주간 = day
-ko	krdict:75832	0	week	100	manual	pictures review: 주간 = week
-ko	krdict:75833	0	week	100	manual	pictures review: 주간 = week
-ko	krdict:76478	0	left	100	manual	pictures review: 좌 = left
-ko	krdict:77537	0	certificate	100	manual	pictures review: 증명서 = certificate
-ko	krdict:77578	0	angel	100	manual	pictures review: 천사 = angel
-ko	krdict:77610	0	first	100	manual	pictures review: 첫 = first
-ko	krdict:78153	0	dinner	100	manual	pictures review: 석식 = dinner
-ko	krdict:78450	0	slippers	100	manual	pictures review: 실내화 = slippers
-ko	krdict:78697	0	bookcase	100	manual	pictures review: 책장 = bookcase
-ko	krdict:78770	0	road	100	manual	pictures review: 찻길 = road
-ko	krdict:79149	0	thermometer	100	manual	pictures review: 체온계 = thermometer
-ko	krdict:79150	0	thermometer	100	manual	pictures review: 체온기 = thermometer
-ko	krdict:79192	0	vinegar	100	manual	pictures review: 초 = vinegar
-ko	krdict:79363	0	medicine	100	manual	pictures review: 치료제 = medicine
-ko	krdict:79399	0	fist	100	manual	pictures review: 주먹 = fist
-ko	krdict:79682	0	steamer	100	manual	pictures review: 찜통 = steamer
-ko	krdict:79717	0	towel	100	manual	pictures review: 타월 = towel
-ko	krdict:80157	0	test	100	manual	pictures review: 테스트하다 = test
-ko	krdict:80522	0	green	100	manual	pictures review: 초록 = green
-ko	krdict:80732	0	toaster	100	manual	pictures review: 토스터 = toaster
-ko	krdict:80756	0	shop	100	manual	pictures review: 판매점 = shop
-ko	krdict:81004	0	rug	100	manual	pictures review: 카펫 = rug
-ko	krdict:81100	0	parade_1	100	manual	pictures review: 퍼레이드 = parade
-ko	krdict:81147	0	cushion_2	100	manual	pictures review: 쿠션 = cushion
-ko	krdict:81665	0	clover	100	manual	pictures review: 클로버 = clover
-ko	krdict:82075	0	letter	100	manual	pictures review: 편지글 = letter
-ko	krdict:82141	0	middle	100	manual	pictures review: 중간 = middle
-ko	krdict:82248	0	green_light	100	manual	pictures review: 파란불 = green light
-ko	krdict:82252	0	blue	100	manual	pictures review: 파랑 = blue
-ko	krdict:82450	0	road	100	manual	pictures review: 차도 = road
-ko	krdict:82468	0	menu	100	manual	pictures review: 차림표 = menu
-ko	krdict:82830	0	bracelet_1	100	manual	pictures review: 팔찌 = bracelet
-ko	krdict:82863	0	elbow	100	manual	pictures review: 팔꿈치 = elbow
-ko	krdict:83270	0	raisin	100	manual	pictures review: 건포도 = raisin
-ko	krdict:83994	0	white	100	manual	pictures review: 하얀색 = white
-ko	krdict:83996	0	white	100	manual	pictures review: 하양 = white
-ko	krdict:84081	0	winter	100	manual	pictures review: 한겨울 = winter
-ko	krdict:84357	0	parents	100	manual	pictures review: 학부모 = parents
-ko	krdict:84364	0	grandmother	100	manual	pictures review: 할머님 = grandmother
-ko	krdict:84488	0	frying_pan	100	manual	pictures review: 프라이팬 = frying pan
-ko	krdict:84602	0	grandfather	100	manual	pictures review: 할아버님 = grandfather
-ko	krdict:84609	0	next_month	100	manual	pictures review: 새달 = next month
-ko	krdict:84661	0	pencil_case	100	manual	pictures review: 필통 = pencil case
-ko	krdict:84694	0	wrapping_paper	100	manual	pictures review: 포장지 = wrapping paper
+ko	krdict:74352	0	open	100	manual	pictures review: open
+ko	krdict:74375	0	jacket	100	manual	pictures review: jacket
+ko	krdict:74508	0	computer_game	100	manual	pictures review: computer game
+ko	krdict:74831	0	celery	100	manual	pictures review: celery
+ko	krdict:74893	0	egg	100	manual	pictures review: egg
+ko	krdict:75233	0	jelly	100	manual	pictures review: jelly
+ko	krdict:75338	0	breakfast_1	100	manual	pictures review: breakfast
+ko	krdict:75370	0	calf	100	manual	pictures review: calf
+ko	krdict:75590	0	vest	100	manual	pictures review: vest
+ko	krdict:75753	0	lips_1	100	manual	pictures review: lips
+ko	krdict:75773	0	young	100	manual	pictures review: young
+ko	krdict:75802	0	paper	100	manual	pictures review: paper
+ko	krdict:75803	0	pocket	100	manual	pictures review: pocket
+ko	krdict:75828	0	day	100	manual	pictures review: day
+ko	krdict:75832	0	week	100	manual	pictures review: week
+ko	krdict:75833	0	week	100	manual	pictures review: week
+ko	krdict:76478	0	left	100	manual	pictures review: left
+ko	krdict:77537	0	certificate	100	manual	pictures review: certificate
+ko	krdict:77578	0	angel	100	manual	pictures review: angel
+ko	krdict:77610	0	first	100	manual	pictures review: first
+ko	krdict:78153	0	dinner	100	manual	pictures review: dinner
+ko	krdict:78450	0	slippers	100	manual	pictures review: slippers
+ko	krdict:78697	0	bookcase	100	manual	pictures review: bookcase
+ko	krdict:78770	0	road	100	manual	pictures review: road
+ko	krdict:79149	0	thermometer	100	manual	pictures review: thermometer
+ko	krdict:79150	0	thermometer	100	manual	pictures review: thermometer
+ko	krdict:79192	0	vinegar	100	manual	pictures review: vinegar
+ko	krdict:79363	0	medicine	100	manual	pictures review: medicine
+ko	krdict:79399	0	fist	100	manual	pictures review: fist
+ko	krdict:79682	0	steamer	100	manual	pictures review: steamer
+ko	krdict:79717	0	towel	100	manual	pictures review: towel
+ko	krdict:80157	0	test	100	manual	pictures review: test
+ko	krdict:80522	0	green	100	manual	pictures review: green
+ko	krdict:80732	0	toaster	100	manual	pictures review: toaster
+ko	krdict:80756	0	shop	100	manual	pictures review: shop
+ko	krdict:81004	0	rug	100	manual	pictures review: rug
+ko	krdict:81100	0	parade_1	100	manual	pictures review: parade
+ko	krdict:81147	0	cushion_2	100	manual	pictures review: cushion
+ko	krdict:81665	0	clover	100	manual	pictures review: clover
+ko	krdict:82075	0	letter	100	manual	pictures review: letter
+ko	krdict:82141	0	middle	100	manual	pictures review: middle
+ko	krdict:82248	0	green_light	100	manual	pictures review: green light
+ko	krdict:82252	0	blue	100	manual	pictures review: blue
+ko	krdict:82450	0	road	100	manual	pictures review: road
+ko	krdict:82468	0	menu	100	manual	pictures review: menu
+ko	krdict:82830	0	bracelet_1	100	manual	pictures review: bracelet
+ko	krdict:82863	0	elbow	100	manual	pictures review: elbow
+ko	krdict:83270	0	raisin	100	manual	pictures review: raisin
+ko	krdict:83994	0	white	100	manual	pictures review: white
+ko	krdict:83996	0	white	100	manual	pictures review: white
+ko	krdict:84081	0	winter	100	manual	pictures review: winter
+ko	krdict:84357	0	parents	100	manual	pictures review: parents
+ko	krdict:84364	0	grandmother	100	manual	pictures review: grandmother
+ko	krdict:84488	0	frying_pan	100	manual	pictures review: frying pan
+ko	krdict:84602	0	grandfather	100	manual	pictures review: grandfather
+ko	krdict:84609	0	next_month	100	manual	pictures review: next month
+ko	krdict:84661	0	pencil_case	100	manual	pictures review: pencil case
+ko	krdict:84694	0	wrapping_paper	100	manual	pictures review: wrapping paper
 ko	krdict:84716	0	fork	100	manual	#209 Starter: fork
-ko	krdict:84954	0	ham	100	manual	pictures review: 햄 = ham
-ko	krdict:84991	0	what	100	manual	pictures review: 뭐 = what
-ko	krdict:85183	0	beach	100	manual	pictures review: 해변가 = beach
-ko	krdict:85214	0	pink	100	manual	pictures review: 핑크 = pink
-ko	krdict:85303	0	certificate	100	manual	pictures review: 합격증 = certificate
-ko	krdict:85716	0	beach	100	manual	pictures review: 해수욕장 = beach
-ko	krdict:85881	0	walnut	100	manual	pictures review: 호두 = walnut
-ko	krdict:86627	0	pumpkin	100	manual	pictures review: 호박 = pumpkin
-ko	krdict:86771	0	pocket	100	manual	pictures review: 호주머니 = pocket
-ko	krdict:86975	0	helmet	100	manual	pictures review: 헬멧 = helmet
-ko	krdict:86977	0	gym_1	100	manual	pictures review: 헬스장 = gym
-ko	krdict:86978	0	gym_1	100	manual	pictures review: 헬스클럽 = gym
-ko	krdict:87129	0	front_door	100	manual	pictures review: 현관문 = front door
-ko	krdict:87571	0	mussel	100	manual	pictures review: 홍합 = mussel
-ko	krdict:87592	0	dressing_table	100	manual	pictures review: 화장대 = dressing table
-ko	krdict:87687	0	belt	100	manual	pictures review: 허리띠 = belt
-ko	krdict:87718	0	thigh	100	manual	pictures review: 허벅지 = thigh
-ko	krdict:87909	0	forty	100	manual	pictures review: 마흔 = forty
-ko	krdict:87910	0	sixty	100	manual	pictures review: 예순 = sixty
-ko	krdict:88095	0	dessert	100	manual	pictures review: 후식 = dessert
-ko	krdict:88349	0	nine	100	manual	pictures review: 아홉 = nine
-ko	krdict:88350	0	forty	100	manual	pictures review: 마흔 = forty
-ko	krdict:88402	0	wheelchair	100	manual	pictures review: 휠체어 = wheelchair
-ko	krdict:88835	0	strong	100	manual	pictures review: 힘차다 = strong
-ko	krdict:88917	0	strong	100	manual	pictures review: 힘세다 = strong
-ko	krdict:89458	0	thick	100	manual	pictures review: 굵다 = thick
-ko	krdict:89595	0	ten	100	manual	pictures review: 십 = ten
-ko	krdict:89596	0	fifty	100	manual	pictures review: 오십 = fifty
-ko	krdict:89597	0	eighty	100	manual	pictures review: 팔십 = eighty
-ko	krdict:89598	0	ninety	100	manual	pictures review: 구십 = ninety
-ko	krdict:89697	0	pretty	100	manual	pictures review: 예쁘다 = pretty
-ko	krdict:89861	0	neck	100	manual	pictures review: 목 = neck
-ko	krdict:89863	0	day	100	manual	pictures review: 일 = day
-ko	krdict:90069	0	little	100	manual	pictures review: 약간 = little
-ko	krdict:90715	0	dishwasher	100	manual	pictures review: 식기세척기 = dishwasher
-ko	krdict:90757	0	tablecloth	100	manual	pictures review: 식탁보 = tablecloth
-ko	krdict:90850	0	week	100	manual	pictures review: 주일 = week
-ko	krdict:90851	0	week	100	manual	pictures review: 주일 = week
-ko	krdict:90958	0	son	100	manual	pictures review: 아들자식 = son
-ko	krdict:91160	0	food	100	manual	pictures review: 먹거리 = food
-ko	krdict:91553	0	lunch_1	100	manual	pictures review: 점심밥 = lunch
-ko	krdict:91572	0	jacket	100	manual	pictures review: 점퍼 = jacket
-ko	krdict:91616	0	left	100	manual	pictures review: 좌측 = left
-ko	krdict:91714	0	right	100	manual	pictures review: 우 = right
-ko	krdict:91750	0	little	100	manual	pictures review: 조그맣다 = little
-ko	krdict:91856	0	wrist	100	manual	pictures review: 팔목 = wrist
-ko	krdict:92071	0	beef	100	manual	pictures review: 소고기 = beef
-ko	krdict:92491	0	white	100	manual	pictures review: 희다 = white
-ko	krdict:93500	0	fifty	100	manual	pictures review: 쉰 = fifty
-ko	krdict:93503	0	eighty	100	manual	pictures review: 여든 = eighty
-ko	krdict:93505	0	twenty	100	manual	pictures review: 스물 = twenty
-ko	krdict:93507	0	ninety	100	manual	pictures review: 아흔 = ninety
+ko	krdict:84954	0	ham	100	manual	pictures review: ham
+ko	krdict:84991	0	what	100	manual	pictures review: what
+ko	krdict:85183	0	beach	100	manual	pictures review: beach
+ko	krdict:85214	0	pink	100	manual	pictures review: pink
+ko	krdict:85303	0	certificate	100	manual	pictures review: certificate
+ko	krdict:85716	0	beach	100	manual	pictures review: beach
+ko	krdict:85881	0	walnut	100	manual	pictures review: walnut
+ko	krdict:86627	0	pumpkin	100	manual	pictures review: pumpkin
+ko	krdict:86771	0	pocket	100	manual	pictures review: pocket
+ko	krdict:86975	0	helmet	100	manual	pictures review: helmet
+ko	krdict:86977	0	gym_1	100	manual	pictures review: gym
+ko	krdict:86978	0	gym_1	100	manual	pictures review: gym
+ko	krdict:87129	0	front_door	100	manual	pictures review: front door
+ko	krdict:87571	0	mussel	100	manual	pictures review: mussel
+ko	krdict:87592	0	dressing_table	100	manual	pictures review: dressing table
+ko	krdict:87687	0	belt	100	manual	pictures review: belt
+ko	krdict:87718	0	thigh	100	manual	pictures review: thigh
+ko	krdict:87909	0	forty	100	manual	pictures review: forty
+ko	krdict:87910	0	sixty	100	manual	pictures review: sixty
+ko	krdict:88095	0	dessert	100	manual	pictures review: dessert
+ko	krdict:88349	0	nine	100	manual	pictures review: nine
+ko	krdict:88350	0	forty	100	manual	pictures review: forty
+ko	krdict:88402	0	wheelchair	100	manual	pictures review: wheelchair
+ko	krdict:88835	0	strong	100	manual	pictures review: strong
+ko	krdict:88917	0	strong	100	manual	pictures review: strong
+ko	krdict:89458	0	thick	100	manual	pictures review: thick
+ko	krdict:89595	0	ten	100	manual	pictures review: ten
+ko	krdict:89596	0	fifty	100	manual	pictures review: fifty
+ko	krdict:89597	0	eighty	100	manual	pictures review: eighty
+ko	krdict:89598	0	ninety	100	manual	pictures review: ninety
+ko	krdict:89697	0	pretty	100	manual	pictures review: pretty
+ko	krdict:89861	0	neck	100	manual	pictures review: neck
+ko	krdict:89863	0	day	100	manual	pictures review: day
+ko	krdict:90069	0	little	100	manual	pictures review: little
+ko	krdict:90715	0	dishwasher	100	manual	pictures review: dishwasher
+ko	krdict:90757	0	tablecloth	100	manual	pictures review: tablecloth
+ko	krdict:90850	0	week	100	manual	pictures review: week
+ko	krdict:90851	0	week	100	manual	pictures review: week
+ko	krdict:90958	0	son	100	manual	pictures review: son
+ko	krdict:91160	0	food	100	manual	pictures review: food
+ko	krdict:91553	0	lunch_1	100	manual	pictures review: lunch
+ko	krdict:91572	0	jacket	100	manual	pictures review: jacket
+ko	krdict:91616	0	left	100	manual	pictures review: left
+ko	krdict:91714	0	right	100	manual	pictures review: right
+ko	krdict:91750	0	little	100	manual	pictures review: little
+ko	krdict:91856	0	wrist	100	manual	pictures review: wrist
+ko	krdict:92071	0	beef	100	manual	pictures review: beef
+ko	krdict:92491	0	white	100	manual	pictures review: white
+ko	krdict:93500	0	fifty	100	manual	pictures review: fifty
+ko	krdict:93503	0	eighty	100	manual	pictures review: eighty
+ko	krdict:93505	0	twenty	100	manual	pictures review: twenty
+ko	krdict:93507	0	ninety	100	manual	pictures review: ninety
 ko	krdict:9471	0	cook_to	100	manual	#209 Starter: to cook
 lt	abrikosas|noun	0	apricot	100	manual	pictures review: abrikosas = apricot
 lt	abudu|determiner	0	both	100	manual	pictures review: abudu = both

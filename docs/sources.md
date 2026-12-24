@@ -3050,7 +3050,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   picture. The doubtful automatic rows of the Starter words, HSK 1-2 and ≈ N5-N4 (532) were reviewed by teacher
   agents (#274, `scripts/images/review/`, not yet by a person): 262 removed (`scripts/images/<pack>/removed.tsv`), 14
   changed to another OpenMoji picture (manual rows), 256 kept. For Chinese, Mulberry covers only words of the HSK 3.0 word list (a
-  selection gate at build time; no list data is copied); for Japanese, only JMdict words with a priority marking.
+  selection gate at build time; no list data is copied); for Japanese, only JMdict words with a priority marking (both gates hold for the automatic rows; reviewed `manual.tsv` rows pass).
   Before that review, **Russian** (#724) had only hand-made rows: the 150 Starter words, each mapped by its `ru-words` key
   (`ко́шка|noun`) in `manual.tsv` (88 OpenMoji, 62 Mulberry), every picture looked at and reviewed with the set by
   teacher agents; the matcher does not run for Russian (`ru-words` is a remote pack, not repository data). **European Portuguese**

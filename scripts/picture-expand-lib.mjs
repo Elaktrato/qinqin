@@ -106,7 +106,9 @@ export function pickRows(items) {
 		const cand = it.candidates[d.c - 1];
 		if (!cand) continue;
 		const [pack, concept] = cand.key.split('|');
-		rows.push({ pack, language: it.language, target: it.target, sense: '0', concept, note: `pictures review: ${it.word} = ${cand.name}` });
+		// a Korean note names no headword: krdict's text stays out of the CC BY-SA 4.0 packs (LICENSING.md, "Korean data")
+		const note = it.language === 'ko' ? `pictures review: ${cand.name}` : `pictures review: ${it.word} = ${cand.name}`;
+		rows.push({ pack, language: it.language, target: it.target, sense: '0', concept, note });
 	}
 	return rows;
 }

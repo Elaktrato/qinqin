@@ -418,7 +418,11 @@ the Basic Korean Dictionary (krdict) of the National Institute of Korean Languag
 same share-alike, attribution-only family as the 3.0 and 4.0 licences accepted above. Section 4(b) of 2.0 KR allows
 adaptations under the same licence or another jurisdiction's BY-SA 2.0; whether that reaches 4.0 is not clear from its
 wording, so those packs stay **under CC BY-SA 2.0 KR itself**, ship its legal code as `LICENSE`, and are kept apart from
-CC BY-SA 4.0 packs (one source per pack). krdict's audio, pictures and video are not open and never ship. Licences as
+CC BY-SA 4.0 packs (one source per pack). krdict's audio, pictures and video are not open and never ship. The picture
+packs' Korean rows (`scripts/images/*/manual.tsv`, the Starter words and the 2026-12-24 picture review) name a word by
+its `krdict:<id>` entry number only and copy no krdict text (a Korean row's note names the picture, not the word), as
+the Starter lists do; the review batches that show krdict's words and senses are CC BY-SA 2.0 KR
+(`scripts/images/review/NOTICE.md`). Licences as
 read on 2026-12-22, to be read again at every pin:
 
 | Packs | Licence | From |

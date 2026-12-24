@@ -76,4 +76,6 @@ test('pickRows turns picks into whole-word manual rows of the picked pack', () =
 	assert.deepEqual(pickRows([item({ v: 'pick', c: 2 }), item({ v: 'none' }), item({ v: 'pick', c: 5 })]), [
 		{ pack: 'mulberry', language: 'de', target: 'Katze', sense: '0', concept: 'cat', note: 'pictures review: Katze = cat' }
 	]);
+	const ko = { ...item({ v: 'pick', c: 1 }), language: 'ko', target: 'krdict:1', word: '고양이' };
+	assert.equal(pickRows([ko])[0].note, 'pictures review: cat');
 });
