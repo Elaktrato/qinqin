@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../../docs/contracts/conjugation/tables.json';
 import { KOREAN_FAMILIES, conjugationFamiliesOf, enabledFamilies } from '#lib/exercises/conjugationSettings.ts';
 import type { VerbClass } from '../politeForms/conjugate';
-import { koreanClassOf, koreanForms, koreanWord } from './korean';
+import { koreanAccepted, koreanClassOf, koreanForms, koreanWord } from './korean';
 import type { DrillAnswer } from '#lib/studycore/drills.ts';
 import { checkTableTyped, tableProduceChoices, tableQuestionOf, type TableWord } from './tables';
 import { loadKoreanDrillData } from '../grammarData/korean';
@@ -21,6 +21,20 @@ describe('conjugation in Korean (docs/contracts/conjugation/tables.json korean)'
 	for (const c of ko.forms) {
 		it(`forms: ${c.verb} (${c.class})`, () => {
 			expect(koreanForms(c.verb, c.class as VerbClass)).toEqual(c.forms);
+		});
+	}
+
+	for (const c of ko.accepted) {
+		it(`accepted: ${c.name}`, () => {
+			expect(koreanAccepted(c.verb, c.class as VerbClass)).toEqual(c.accepted);
+			const w = koreanWord(1, c.verb, c.class as VerbClass, ko.families, '');
+			for (const [family, slots] of Object.entries(c.accepted)) {
+				for (const [slot, forms] of Object.entries(slots as Record<string, string[]>)) {
+					const shown = koreanForms(c.verb, c.class as VerbClass)?.[family as 'polite'][slot] ?? '';
+					for (const f of forms) expect(checkTableTyped('ko', f, [shown, ...forms])).toBe('accepted');
+					expect(w?.tenses[family]?.find((r) => r.person === slot)?.forms).toEqual([shown, ...forms]);
+				}
+			}
 		});
 	}
 
@@ -88,7 +102,7 @@ describe('Korean questions and choices (docs/contracts/conjugation/tables.json k
 	}
 	for (const c of ko.choices) {
 		it(`choices: ${c.name}`, () => {
-			const w = koreanWord(7, c.verb, c.class as VerbClass, all, '') as TableWord;
+			const w = koreanWord(7, c.verb, c.class as VerbClass, all, '', c.otherVerbForms) as TableWord;
 			const seen = new Set<string>();
 			// Up to four of the candidates each time; enough draws see every one.
 			for (let seed = 0; seed < 40; seed++) {
@@ -99,6 +113,7 @@ describe('Korean questions and choices (docs/contracts/conjugation/tables.json k
 				for (const f of choices) seen.add(f);
 			}
 			for (const f of c.includes) expect(seen).toContain(f);
+			for (const f of c.excludes) expect(seen).not.toContain(f);
 		});
 	}
 });

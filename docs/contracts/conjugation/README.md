@@ -165,8 +165,11 @@ The formal present takes -ㅂ니다 after a vowel or in place of a final ㄹ (�
 덥습니다); the formal past is the polite past with -습니다 for -어요; -고 follows the dictionary stem (덥고, 듣고) and
 -아서/-어서 the 아/어 form (더워서, 들어서). The item key is `<entryId>:<family>` (`1234:formal`), the questions take turns
 through the slots as through persons, recognised first and after a wrong answer (the slots to choose from), typed
-otherwise; the connecting forms are only typed, since their labels name the ending. The choices after a hint are the
-right form, the other slot's and the polite-form drill's learner mistakes (덥어요 for 더워요; the formal past's and
--아서/-어서's built from the polite past's and present's: 덥었습니다, 덥어서), up to four in all. A typed answer is compared as jamo, a compound vowel or final cluster as the two keys that type it (ㅘ as ㅗㅏ,
+otherwise; the connecting forms are only typed, since their labels name the ending. Where Korean contracts by choice the
+uncontracted spelling is accepted when typed, never shown (보아요, 되었습니다, 공부하였습니다, 보아서: a regular stem in
+ㅗ but not 오, ㅜ, ㅚ or ㅣ, and 하 as 하여). The choices after a hint are the right form, the other slot's and the
+polite-form drill's learner mistakes less a real form of another verb (`otherVerbs`: 나요 of 나다 is never offered for
+낫다), with the formal past's and -아서/-어서's built from the polite past's and present's (덥었습니다, 덥어서), up to four in
+all; with fewer than three (the formal present, -고) the drill offers no choices, as two would give the answer away. A typed answer is compared as jamo, a compound vowel or final cluster as the two keys that type it (ㅘ as ㅗㅏ,
 ㄵ as ㄴㅈ), without spaces and a final `.` or `!`, so letters typed one by one (ㅁㅓㄱㅇㅓㅇㅛ, ㅇㅗㅏㅇㅛ) count as the
 syllables they spell.

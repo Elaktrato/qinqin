@@ -2,7 +2,7 @@
 	// One conjugation question of a table language (./tables.ts) or of Korean (./korean.ts, a slot label in place of the
 	// pronoun): the verb with its meaning and the tense, then either
 	// the person's pronoun with a gap and the form to type (Enter checks it, "Show choices" swaps the field for up to
-	// four forms, Korean's with the learner's mistakes) or a form shown and the persons to choose from. The component stays mounted across items: the field keeps
+	// four forms, Korean's with the learner's mistakes; not offered with fewer than three) or a form shown and the persons to choose from. The component stays mounted across items: the field keeps
 	// its focus, read-only after an answer, so the phone keyboard stays up and Enter moves on. Russian and Lithuanian
 	// forms are shown with their stress drawn over the vowel (StressedText), as on the word page.
 	import { tick } from 'svelte';
@@ -160,7 +160,10 @@
 					<Button variant="primary" onpointerdown={keepFieldFocus} onclick={check}>
 						{t('practice.conjugation.check')}
 					</Button>
-					<Button onclick={() => (choosing = true)}>{t('practice.conjugation.showChoices')}</Button>
+					<!-- Two forms (a Korean slot's and its other one) would give the answer away. -->
+					{#if produceOptions.length >= 3}
+						<Button onclick={() => (choosing = true)}>{t('practice.conjugation.showChoices')}</Button>
+					{/if}
 				</div>
 				<p class="problem">
 					{#if problem}<span role="alert">{problem}</span>{/if}

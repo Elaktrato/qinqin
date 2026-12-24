@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "conjugation/tables",
- "note": "The conjugation drill in a language with conjugation tables (web only: apps/web/src/lib/features/practice/conjugation/tables.ts, lib/exercises/conjugationSettings.ts). families: per language (primary subtag) the tenses Settings lists, in order, and those on at the start (the workspace-settings key conjugation.families, settings.json's rules). check: a typed answer in a language against a cell's forms (the first is shown): canonical, accepted (another form of the cell) or wrong; compared without case, with white space collapsed, without a final . or !, without the in-word marks the language's profile folds (Russian stress marks, ё as е; Lithuanian accent marks); Spanish and Portuguese accents and the letters' own marks (ė, ü) count. words: an entry (written, readings, attrs) with the tenses switched on, and the tenses and persons the drill asks (a Portuguese vós is folded, never asked; a tense not switched on, or a word that is not a verb, gives none: null). questions: the person and the mode of the next question of a verb × tense from the number of the item's answers and the last grade (recognise first and after a wrong answer, produce otherwise; produce only when every person has the same form). korean: the Korean drill (conjugation/korean.ts), forms built by rule from a verb's class (politeForms/conjugate.ts, the classes of grammarData/ko.json): families and defaults; forms: per family the slots asked in turn (polite 해요체 and formal 합니다체: present, past; connective: and -고, so -아서/-어서), the formal present -ㅂ니다 after a vowel or for a dropped final ㄹ, else -습니다, the formal past the polite past with -습니다 for -어요; classOf: the listed class, else 하 for a word in -하다, else none (null, not asked); check: compared as jamo, a compound vowel or final cluster as its two keys (ㅘ as ㅗㅏ, ㄵ as ㄴㅈ), without spaces and a final . or !, so letters typed one by one are the syllables they spell; words: the slots asked with the families switched on (none switched on: null); questions: as a table language's, except that the connecting forms are never recognised (their labels name the ending); choices: forms the choices after a hint include (the other slot's and the polite-form drill's learner mistakes, the formal past's and -아서/-어서's derived from the polite past's and present's).",
+ "note": "The conjugation drill in a language with conjugation tables (web only: apps/web/src/lib/features/practice/conjugation/tables.ts, lib/exercises/conjugationSettings.ts). families: per language (primary subtag) the tenses Settings lists, in order, and those on at the start (the workspace-settings key conjugation.families, settings.json's rules). check: a typed answer in a language against a cell's forms (the first is shown): canonical, accepted (another form of the cell) or wrong; compared without case, with white space collapsed, without a final . or !, without the in-word marks the language's profile folds (Russian stress marks, ё as е; Lithuanian accent marks); Spanish and Portuguese accents and the letters' own marks (ė, ü) count. words: an entry (written, readings, attrs) with the tenses switched on, and the tenses and persons the drill asks (a Portuguese vós is folded, never asked; a tense not switched on, or a word that is not a verb, gives none: null). questions: the person and the mode of the next question of a verb × tense from the number of the item's answers and the last grade (recognise first and after a wrong answer, produce otherwise; produce only when every person has the same form). korean: the Korean drill (conjugation/korean.ts), forms built by rule from a verb's class (politeForms/conjugate.ts, the classes of grammarData/ko.json): families and defaults; forms: per family the slots asked in turn (polite 해요체 and formal 합니다체: present, past; connective: and -고, so -아서/-어서), the formal present -ㅂ니다 after a vowel or for a dropped final ㄹ, else -습니다, the formal past the polite past with -습니다 for -어요; classOf: the listed class, else 하 for a word in -하다, else none (null, not asked); check: compared as jamo, a compound vowel or final cluster as its two keys (ㅘ as ㅗㅏ, ㄵ as ㄴㅈ), without spaces and a final . or !, so letters typed one by one are the syllables they spell; words: the slots asked with the families switched on (none switched on: null); questions: as a table language's, except that the connecting forms are never recognised (their labels name the ending); accepted: the other standard spellings accepted when typed (uncontracted 보아요, 되어요, 하여요 and the forms built on them; none for 오다, which is 와 only), by family and slot; choices: forms the choices after a hint include and exclude (a real form of another verb, otherVerbForms, and one derived from it, is never offered) (the other slot's and the polite-form drill's learner mistakes, the formal past's and -아서/-어서's derived from the polite past's and present's).",
  "families": {
   "de": {
    "families": [
@@ -915,7 +915,9 @@
      "더워요",
      "더웠어요",
      "덥어요"
-    ]
+    ],
+    "otherVerbForms": [],
+    "excludes": []
    },
    {
     "name": "the formal past from the polite past's mistakes",
@@ -926,7 +928,151 @@
     "includes": [
      "더웠습니다",
      "덥었습니다"
+    ],
+    "otherVerbForms": [],
+    "excludes": []
+   },
+   {
+    "name": "no real form of another verb (나요 of 나다 for 낫다)",
+    "verb": "낫다",
+    "class": "ㅅ",
+    "family": "polite",
+    "slot": "present",
+    "otherVerbForms": [
+     "나요",
+     "났어요"
+    ],
+    "includes": [
+     "나아요",
+     "나았어요"
+    ],
+    "excludes": [
+     "나요"
     ]
+   },
+   {
+    "name": "nor one derived from it (났습니다)",
+    "verb": "낫다",
+    "class": "ㅅ",
+    "family": "formal",
+    "slot": "past",
+    "otherVerbForms": [
+     "나요",
+     "났어요"
+    ],
+    "includes": [
+     "나았습니다"
+    ],
+    "excludes": [
+     "났습니다"
+    ]
+   }
+  ],
+  "accepted": [
+   {
+    "name": "보다: uncontracted ㅗ",
+    "verb": "보다",
+    "class": "regular",
+    "accepted": {
+     "polite": {
+      "present": [
+       "보아요"
+      ],
+      "past": [
+       "보았어요"
+      ]
+     },
+     "formal": {
+      "past": [
+       "보았습니다"
+      ]
+     },
+     "connective": {
+      "so": [
+       "보아서"
+      ]
+     }
+    }
+   },
+   {
+    "name": "되다: uncontracted ㅚ",
+    "verb": "되다",
+    "class": "regular",
+    "accepted": {
+     "polite": {
+      "present": [
+       "되어요"
+      ],
+      "past": [
+       "되었어요"
+      ]
+     },
+     "formal": {
+      "past": [
+       "되었습니다"
+      ]
+     },
+     "connective": {
+      "so": [
+       "되어서"
+      ]
+     }
+    }
+   },
+   {
+    "name": "공부하다: 하여",
+    "verb": "공부하다",
+    "class": "하",
+    "accepted": {
+     "polite": {
+      "present": [
+       "공부하여요"
+      ],
+      "past": [
+       "공부하였어요"
+      ]
+     },
+     "formal": {
+      "past": [
+       "공부하였습니다"
+      ]
+     },
+     "connective": {
+      "so": [
+       "공부하여서"
+      ]
+     }
+    }
+   },
+   {
+    "name": "오다: 와 only",
+    "verb": "오다",
+    "class": "regular",
+    "accepted": {
+     "polite": {},
+     "formal": {},
+     "connective": {}
+    }
+   },
+   {
+    "name": "가다: never uncontracted",
+    "verb": "가다",
+    "class": "regular",
+    "accepted": {
+     "polite": {},
+     "formal": {},
+     "connective": {}
+    }
+   },
+   {
+    "name": "먹다: a consonant stem has one spelling",
+    "verb": "먹다",
+    "class": "regular",
+    "accepted": {
+     "polite": {},
+     "formal": {},
+     "connective": {}
+    }
    }
   ]
  }

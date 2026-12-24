@@ -51,13 +51,56 @@ export function koreanForms(verb: string, cls: VerbClass): Record<KoreanFamily, 
 }
 
 /**
- * koreanMistakes: the learner's wrong forms offered beside the right one after "Show choices", from the polite-form
- * drill's mistakes (politeForms/conjugate.ts): the polite ones as they are, the formal past from the polite past's
- * (덥었어요 → 덥었습니다), -아서/-어서 from the polite present's (덥어요 → 덥어서). The formal present and -고 have none.
+ * The uncontracted 아/어 form where Korean contracts by choice and both spellings are standard (보아, 주어, 배우어, 되어,
+ * 마시어; 하여 for 해), or null: a regular vowel-final stem in ㅗ (not 오, 와 only), ㅜ, ㅚ or ㅣ, and the 하 class.
  */
-function koreanMistakes(verb: string, cls: VerbClass): Record<KoreanFamily, Record<string, string[]>> {
-	const present = mistakes(verb, cls, 'present');
-	const past = mistakes(verb, cls, 'past');
+function uncontracted(stem: string, cls: VerbClass): string | null {
+	const last = decomposeSyllable([...stem].at(-1) ?? '');
+	if (last === null || last.final !== '') return null;
+	if (cls === '하') return `${stem}여`;
+	if (cls !== 'regular') return null;
+	if (last.medial === 'ㅗ' && last.initial !== 'ㅇ') return `${stem}아`;
+	return 'ㅜㅚㅣ'.includes(last.medial) ? `${stem}어` : null;
+}
+
+/** The past stem of a 아/어/여 form: 보아 → 보았, 하여 → 하였. */
+function pastStem(form: string): string | null {
+	const chars = [...form];
+	const last = decomposeSyllable(chars.at(-1) ?? '');
+	const syllable = last === null ? null : composeSyllable(last.initial, last.medial, 'ㅆ');
+	return syllable === null ? null : `${chars.slice(0, -1).join('')}${syllable}`;
+}
+
+/**
+ * koreanAccepted: the other standard spellings of a verb's forms, accepted when typed (never shown): the uncontracted
+ * ones (보아요, 보았어요, 보았습니다, 보아서; 공부하여요, 공부하였습니다), by family and slot; none for most verbs.
+ */
+export function koreanAccepted(verb: string, cls: VerbClass): Record<KoreanFamily, Record<string, string[]>> {
+	const stem = verb.endsWith('다') ? verb.slice(0, -1) : '';
+	const open = stem === '' ? null : uncontracted(stem, cls);
+	const past = open === null ? null : pastStem(open);
+	if (open === null || past === null) return { polite: {}, formal: {}, connective: {} };
+	return {
+		polite: { present: [`${open}요`], past: [`${past}어요`] },
+		formal: { past: [`${past}습니다`] },
+		connective: { so: [`${open}서`] }
+	};
+}
+
+/**
+ * koreanMistakes: the learner's wrong forms offered beside the right one after "Show choices", from the polite-form
+ * drill's mistakes (politeForms/conjugate.ts) less the real forms of another verb (`otherVerbForms`, 나요 of 나다 for
+ * 낫다): the polite ones as they are, the formal past from the polite past's (덥었어요 → 덥었습니다), -아서/-어서 from the
+ * polite present's (덥어요 → 덥어서). The formal present and -고 have none.
+ */
+function koreanMistakes(
+	verb: string,
+	cls: VerbClass,
+	otherVerbForms: readonly string[]
+): Record<KoreanFamily, Record<string, string[]>> {
+	const real = (m: string) => !otherVerbForms.includes(m);
+	const present = mistakes(verb, cls, 'present').filter(real);
+	const past = mistakes(verb, cls, 'past').filter(real);
 	return {
 		polite: { present, past },
 		formal: { past: past.filter((m) => m.endsWith('어요')).map((m) => `${m.slice(0, -2)}습니다`) },
@@ -78,17 +121,19 @@ export function koreanWord(
 	written: string,
 	cls: VerbClass,
 	families: readonly string[],
-	gloss: string
+	gloss: string,
+	otherVerbForms: readonly string[] = []
 ): TableWord | null {
 	const forms = koreanForms(written, cls);
 	if (forms === null) return null;
-	const wrong = koreanMistakes(written, cls);
+	const accepted = koreanAccepted(written, cls);
+	const wrong = koreanMistakes(written, cls, otherVerbForms);
 	const tenses: TableWord['tenses'] = {};
 	for (const family of KOREAN_FAMILIES) {
 		if (!families.includes(family)) continue;
 		tenses[family] = KOREAN_SLOTS[family].map((slot) => ({
 			person: slot,
-			forms: [forms[family][slot]],
+			forms: [forms[family][slot], ...(accepted[family][slot] ?? [])],
 			wrong: wrong[family][slot] ?? []
 		}));
 	}

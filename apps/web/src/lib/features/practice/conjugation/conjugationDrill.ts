@@ -59,7 +59,8 @@ async function koreanItems({ session, workspace, history }: DrillContext): Promi
 		const base = bases.get(id);
 		const cls = base === undefined ? null : koreanClassOf(base.written, listed);
 		if (base === undefined || cls === null) continue;
-		const word = koreanWord(id, base.written, cls, families, drillGloss(language, base.glosses));
+		const gloss = drillGloss(language, base.glosses);
+		const word = koreanWord(id, base.written, cls, families, gloss, data?.otherVerbForms ?? []);
 		if (word !== null) words.set(id, word);
 	}
 	return tableItems(ids, words, families, history.drillAnswers ?? []);
