@@ -2,7 +2,7 @@
 // `affixes` drill (per verb root, sentences with one gap `___`, the prefixed form that fills it and three forms that do
 // not) and the counting words of the `classifiers` drill (penjodoh bilangan, with what each counts) with the nouns they
 // count, every counting word a teacher accepts for a noun listed, its usual one first. Written for the project
-// (CC BY 4.0) and reviewed by agents acting as teachers of Malaysian Malay (REVIEW-ms.md). A file with a problem is
+// (CC BY-SA 4.0) and reviewed by agents acting as teachers of Malaysian Malay (REVIEW-ms.md). A file with a problem is
 // never used: the drills then have no items.
 
 import { GAP } from './drillData';

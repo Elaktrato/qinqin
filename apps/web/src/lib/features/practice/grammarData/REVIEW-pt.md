@@ -5,7 +5,7 @@ forms): each gender's definite articles, the tenses the verb drill asks with one
 the skip lists. The words, their genders, plurals, tables and meanings are not in it: the drills read them from the
 installed `pt-words` and meaning packs (Wiktionary via kaikki.org, CC BY-SA 4.0). The file was written for qinqin and
 **reviewed by agents acting as native European Portuguese teachers, not yet by a person** (`humanReviewed: false`;
-the `attribution` says so). Licence: CC BY 4.0 (`NOTICE`).
+the `attribution` says so). Licence: CC BY-SA 4.0 (`NOTICE`).
 
 ## How it was reviewed
 

@@ -1,4 +1,4 @@
-// The bundled look-alike sets (#228; lookAlikes/data, written for the project, CC BY 4.0): loaded when the drill needs
+// The bundled look-alike sets (#228; lookAlikes/data, written for the project, CC BY-SA 4.0): loaded when the drill needs
 // them (a chunk of its own), parsed by the contract's rules; a file with a problem is never used.
 
 import { parseSetsFile, type SetsFile } from './sets';

@@ -1,5 +1,5 @@
 # Anchor words for the estimated JLPT word list (#219): the hardest level each may get.
-# Written for qinqin (qinqin contributors, CC BY 4.0); see NOTICE. Review state: the #350 rows follow the #350 teacher review.
+# Written for qinqin (qinqin contributors, CC BY-SA 4.0); see NOTICE. Review state: the #350 rows follow the #350 teacher review.
 # A regression check, not a source: scripts/prepare-jlpt-words.test.mjs asserts every anchor is in the pack at this
 # level or easier. form<TAB>reading<TAB>max level[<TAB>min level]; a max level of OUT: never listed (#350).
 # --- the review's misses (2026-11-27): basic words the first estimate put far too hard

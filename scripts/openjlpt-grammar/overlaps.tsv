@@ -1,5 +1,5 @@
 # OpenJLPT grammar points that teach the same point as a lesson of qinqin's ja-grammar pack (OpenJLPT plan, Task B).
-# Written for qinqin (qinqin contributors, CC BY 4.0); see NOTICE. Holds ids only, no OpenJLPT text.
+# Written for qinqin (qinqin contributors, CC BY-SA 4.0); see NOTICE. Holds ids only, no OpenJLPT text.
 # Columns: openjlpt id<TAB>ja-grammar lesson id(s), comma-separated, at most 5<TAB>confidence (high|medium)<TAB>why.
 # "Same point": the ja-grammar lesson teaches that exact pattern with the same meaning as one of its main subjects;
 # a related pattern, a side remark or a different use of the same form is not listed.

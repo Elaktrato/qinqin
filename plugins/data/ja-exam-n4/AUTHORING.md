@@ -29,7 +29,7 @@ with the same stem), not an error.
 - **Your own words only.** Never copy a question, a sentence, a text or a list of choices from a JLPT paper, a
   preparation book, a teacher's worksheet, a website or any other published material, and never translate or lightly
   reword one. Reference material may show you what a question type looks like and which words and grammar the level
-  needs; the question itself is written from scratch. The pack is released under CC BY 4.0, so everything in it must
+  needs; the question itself is written from scratch. The pack is released under CC BY-SA 4.0, so everything in it must
   be ours to release.
 - **Exactly one right answer.** Each wrong choice must be clearly wrong to someone who knows the point, not merely
   less natural. Read every choice in the sentence before saving.

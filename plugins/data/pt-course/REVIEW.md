@@ -4,7 +4,7 @@
 reading texts) was written for qinqin and **reviewed by agents acting as native-speaker teachers of European
 Portuguese, and its German by agents acting as native German editors, not yet by a person**; the manifest's
 attribution and notice say so, and `humanReviewed` is false. The owner checks the first units in use (plan §6).
-Licence: CC BY 4.0 (`LICENSE`).
+Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

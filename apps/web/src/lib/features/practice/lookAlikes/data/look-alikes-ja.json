@@ -1,7 +1,7 @@
 {
 	"version": 1,
-	"license": "CC-BY-4.0",
-	"attribution": "Look-alike character sets: the sets, the readings, meanings, example words and notes of their characters and the strokes the answer highlights, written for this project and reviewed by agents acting as teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Look-alike character sets: the sets, the readings, meanings, example words and notes of their characters and the strokes the answer highlights, written for this project and reviewed by agents acting as teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
 	"humanReviewed": false,
 	"language": "ja",
 	"characters": {

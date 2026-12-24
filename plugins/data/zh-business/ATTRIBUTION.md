@@ -15,8 +15,8 @@ factory visits, CVs and interviews). Simplified characters, pinyin with tone mar
   word list. Set phrases (幸会, 久仰, 此致敬礼, 顺祝商祺, 以茶代酒 …) are common Chinese usage. Facts about labour
   rules, deposits and the Canton Fair were checked against public sources (see `REVIEW.md`); no text was taken
   from them.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers, not yet by a person.
 

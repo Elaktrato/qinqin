@@ -4,8 +4,8 @@ import { loadPtDrillData, parsePtDrillData, ptSkipped } from './portuguese';
 
 const good = () => ({
 	version: 1,
-	license: 'CC-BY-4.0',
-	attribution: 'qinqin contributors, CC BY 4.0',
+	license: 'CC-BY-SA-4.0',
+	attribution: 'qinqin contributors, CC BY-SA 4.0',
 	humanReviewed: false,
 	language: 'pt',
 	skip: { all: ['um'], genders: ['calças', 'cor:m'], plurals: ['cão:cãos'], 'verb-forms': ['chover'] },

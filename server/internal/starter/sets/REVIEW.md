@@ -5,7 +5,7 @@ own sections, "Russian (#724)", "European Portuguese (#748)", "Spanish (#207)" a
 
 `starter-zh.json` (146 words) and `starter-ja.json` (145 words) were chosen for qinqin and **reviewed by agents
 acting as native-speaker teachers, not yet by a person** (`humanReviewed: false`; the `attribution` says so). The owner
-reviews them later, in use. Licence: CC BY 4.0 (`NOTICE`).
+reviews them later, in use. Licence: CC BY-SA 4.0 (`NOTICE`).
 
 ## How they were made
 
@@ -211,7 +211,7 @@ Follow-ups the adjudicator raised:
 ## Russian (#724)
 
 `starter-ru.json` (150 words) was chosen for qinqin and **reviewed by agents acting as native-speaker teachers, not yet
-by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY 4.0 (`NOTICE`).
+by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY-SA 4.0 (`NOTICE`).
 
 ### How it was made
 
@@ -312,7 +312,7 @@ The card shows the installed meaning pack's meaning, not the set's gloss, so the
 ## European Portuguese (#748)
 
 `starter-pt.json` (151 words) was chosen for qinqin and **reviewed by agents acting as native-speaker teachers, not yet
-by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY 4.0 (`NOTICE`).
+by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY-SA 4.0 (`NOTICE`).
 
 ### How it was made
 
@@ -408,7 +408,7 @@ first in the pack build. lelaki and perempuan lead with "male", "female" (fine f
 `starter-es.json` (151 words) was chosen for qinqin by an agent acting as a native-speaker teacher of the Spanish of
 Spain and **reviewed by agents acting as native-speaker teachers, not yet by a person** (two teachers, one of them
 German-speaking, and an adjudicator; "The review" below). `humanReviewed: false`; the `attribution` says so. Licence:
-CC BY 4.0 (`NOTICE`).
+CC BY-SA 4.0 (`NOTICE`).
 
 ### How it was made
 
@@ -483,7 +483,7 @@ Americas only as they leave out voseo's (`server/tools/spanishpacks/REVIEW.md`, 
 ## Korean (#209)
 
 `starter-ko.json` (153 words) was chosen for qinqin and **reviewed by agents acting as native-speaker teachers, not yet
-by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY 4.0 (`NOTICE`).
+by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY-SA 4.0 (`NOTICE`).
 
 **How the review was run, plainly:** the session that built the set had no tool to start separate reviewer agents, so
 rounds 1 and 2 below were done by the building agent itself, acting in turn as each reviewer named. Round 3 was run by

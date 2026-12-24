@@ -4,7 +4,7 @@ It is only a test fixture for NormalizePhoto.
 
 vertical-ja.jpg is a 344x645 greyscale JPEG of three columns of vertical
 Japanese, read top to bottom and right to left: きょうは雨でした。/
-あしたは晴れると / いいです。 The text is the project's (CC BY 4.0,
+あしたは晴れると / いいです。 The text is the project's (CC BY-SA 4.0,
 qinqin contributors); it was rendered with Noto Sans JP (SIL Open Font
 License 1.1, which puts no terms on documents made with the font). It is
 the fixture of the vertical offline reading (#152, TestTesseractReadsVertical).

@@ -13,8 +13,8 @@ the conventions it follows. The same lessons explained in German are the pack `k
   the Basic Korean Dictionary or a published grammar list.
 - **Not yet reviewed by a person.** Agents acting as native Korean teachers reviewed it in two rounds (`REVIEW.md`); the manifest notice says so.
   Corrections are welcome.
-- Licence of the lessons: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence of the lessons: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 
 ## Levels

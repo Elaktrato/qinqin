@@ -2,7 +2,7 @@
 
 `course.json` (a start section "Sounds and spelling" of 4 units, ≈ A1 12 units, ≈ A2 13 units, ≈ B1 12 units, 37
 reading texts, 8 skip words) was written for qinqin and **reviewed by agents acting as native-speaker teachers of
-Lithuanian, not yet by a person**; the manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
+Lithuanian, not yet by a person**; the manifest's attribution and notice say so. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

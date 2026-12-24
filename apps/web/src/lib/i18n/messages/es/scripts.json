@@ -15,7 +15,7 @@
 	"scripts.cell.labelNoRomaji": "{glyph}, {mastery}",
 	"scripts.chart.title": "Tabla",
 	"scripts.chooseWorkspace": "Elige un espacio de trabajo para practicar su escritura.",
-	"scripts.credit.notice": "Las tablas, las palabras de ejemplo y las pistas de teclado las escribió el proyecto qinqin y se comparten bajo CC BY 4.0: atribución «qinqin contributors, CC BY 4.0».",
+	"scripts.credit.notice": "Las tablas, las palabras de ejemplo y las pistas de teclado las escribió el proyecto qinqin y se comparten bajo CC BY-SA 4.0: atribución «qinqin contributors, CC BY-SA 4.0».",
 	"scripts.detail.lookalike": "Parece una letra latina, pero suena distinto.",
 	"scripts.group.basic": "Básicos",
 	"scripts.group.cluster": "Consonantes finales dobles",

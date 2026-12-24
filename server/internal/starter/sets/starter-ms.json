@@ -3,8 +3,8 @@
  "id": "starter-ms",
  "language": "ms",
  "name": "Starter words (Malay)",
- "license": "CC-BY-4.0",
- "attribution": "Starter words: common, picturable Malay (Standard Malay of Malaysia) words for beginners, chosen for this project and reviewed by agents acting as native-speaker teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). The dictionaries and pictures they point at keep their own licences.",
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Starter words: common, picturable Malay (Standard Malay of Malaysia) words for beginners, chosen for this project and reviewed by agents acting as native-speaker teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). The dictionaries and pictures they point at keep their own licences.",
  "humanReviewed": false,
  "words": [
   {"form": "ibu", "key": "ibu", "gloss": "mother", "picture": {"pack": "images-mulberry", "concept": "mum_parent", "target": "ibu"}},

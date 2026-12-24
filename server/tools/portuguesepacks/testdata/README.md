@@ -2,7 +2,7 @@
 
 - `enwiktionary-pt.jsonl`: a hand-written stand-in for kaikki.org's extract of English Wiktionary's Portuguese
   entries, in wiktextract's English-edition schema (one JSON object per line). Wording in Wiktionary's style, written
-  for the tests (CC BY 4.0, qinqin contributors), not copied from Wiktionary. It covers every rule of the build: full
+  for the tests (CC BY-SA 4.0, qinqin contributors), not copied from Wiktionary. It covers every rule of the build: full
   conjugations (ser, ir, pôr, dar, haver, falar with Portugal's falámos beside Brazil's falamos, colher), an impersonal
   verb (chover), double participles (aceitar: aceite, aceitado, aceito), nouns and adjectives with plural and feminine
   forms (pão, mão, cão, alemão, casa, bom, feliz, estudante, capital by sense), Portugal and Brazil words (autocarro,

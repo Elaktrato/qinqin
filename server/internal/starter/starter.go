@@ -1,6 +1,6 @@
 // Package starter holds the Starter sets (#214): a short list of common,
 // picturable words per language, written for this project and released under
-// CC BY 4.0 (LICENSING.md; the word choice is ours; the dictionary data it points
+// CC BY-SA 4.0 (LICENSING.md; the word choice is ours; the dictionary data it points
 // at stays in the dictionaries). A set says through humanReviewed whether a
 // person has read every word against the dictionary; the shipped sets say
 // false and were reviewed by agents acting as native-speaker teachers (#275,

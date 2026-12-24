@@ -1,7 +1,7 @@
 {
 	"version": 1,
-	"license": "CC-BY-4.0",
-	"attribution": "Malay grammar drills: the verb prefix sentences and the counting words (penjodoh bilangan) with the nouns they count, written for qinqin and reviewed by agents acting as teachers of Malaysian Malay, not yet by a person (REVIEW-ms.md). Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Malay grammar drills: the verb prefix sentences and the counting words (penjodoh bilangan) with the nouns they count, written for qinqin and reviewed by agents acting as teachers of Malaysian Malay, not yet by a person (REVIEW-ms.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
 	"humanReviewed": false,
 	"language": "ms",
 	"affixes": [

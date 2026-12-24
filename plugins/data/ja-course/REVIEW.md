@@ -2,7 +2,7 @@
 
 `course.json` (the skeleton of 73 units and the 34 reading texts of ≈ N5–N4) was written for qinqin and **reviewed by
 agents acting as native-speaker teachers, not yet by a person**; the manifest's attribution and notice say so. The
-owner reviews and corrects it later, in use, as with the grammar lessons. Licence: CC BY 4.0 (`LICENSE`).
+owner reviews and corrects it later, in use, as with the grammar lessons. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

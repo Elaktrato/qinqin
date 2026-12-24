@@ -14,8 +14,8 @@ local tips for Malaysia. Explanations in English. Format: `docs/contracts/course
   phrases taught (Tumpang tanya, Dah makan?, Boleh kurang? …) are common Malaysian usage; the practical facts
   (the emergency number, the tourism tax, the arrival card, opening and prayer times) are common knowledge and may
   change.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers, not yet by a person.
 

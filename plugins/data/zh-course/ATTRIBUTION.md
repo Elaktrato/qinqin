@@ -10,8 +10,8 @@ format: `docs/contracts/courses/README.md`).
   of the grammar lessons, the characters each unit introduces, the checkpoints, the reading texts and their English
   translations are original; nothing was copied or paraphrased from a textbook, a course, a website or the HSK
   syllabus.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`). The owner
   reviews and corrects it in use, as with the grammar lessons.
@@ -24,7 +24,7 @@ format: `docs/contracts/courses/README.md`).
   inside this pack. The fill rule is `docs/contracts/courses/fill.json`.
 - The characters a unit introduces are characters of the `hsk-chars` list, levels 1–4 (a plain list of
   characters, the same caveat). Which unit introduces which character is the project's choice.
-- The grammar points are lesson ids of the bundled `zh-grammar` pack (CC BY 4.0, the project's own).
+- The grammar points are lesson ids of the bundled `zh-grammar` pack (CC BY-SA 4.0, the project's own).
 - The levels are estimates ("≈ HSK 1"), not official HSK levels.
 
 ## Conventions

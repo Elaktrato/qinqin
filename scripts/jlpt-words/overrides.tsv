@@ -1,5 +1,5 @@
 # Level overrides for the JLPT word list (jlpt-words): reviewed corrections at any level, applied before the core
-# list, Waller's levels and the estimate. Written for qinqin (qinqin contributors, CC BY 4.0); see NOTICE.
+# list, Waller's levels and the estimate. Written for qinqin (qinqin contributors, CC BY-SA 4.0); see NOTICE.
 # Source: two native-Japanese teacher reviews of the OpenJLPT levels (2026-11-30, agents; findings and decisions in
 # docs/superpowers/plans/2026-11-27-219-jlpt-words.md, "Teacher review"). Not yet reviewed by a person.
 # form<TAB>reading<TAB>level<TAB>reason (one line, naming the review). The form only finds the JMdict entry.
