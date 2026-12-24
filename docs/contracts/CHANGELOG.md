@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Corrections of a non-share-alike dictionary are CC BY-SA 4.0 (contract 297)
+## Corrections of a non-share-alike dictionary are CC BY-SA 4.0 (contract 299)
 
 - **`docs/contracts/corrections/rules.json`** `license`: a correction of a dictionary that is not share-alike (CC BY,
   public domain, CC0) now takes **CC BY-SA 4.0** instead of CC BY 4.0, the licence of the content qinqin writes since
