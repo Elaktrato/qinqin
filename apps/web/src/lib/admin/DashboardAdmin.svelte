@@ -77,10 +77,10 @@
 			const got = await getDashboard(Number(days) as DashboardDays);
 			if (run !== loads) return;
 			answer = got;
-			health = got.health;
+			health = got.healthRecent ? got.health : null;
 			healthError = false;
 			error = '';
-			if (!got.health) fillHealth(got);
+			if (!got.healthRecent) fillHealth(got);
 		} catch (err) {
 			if (run === loads) error = errorText(err, t('admin.dashboard.loadError'));
 		} finally {

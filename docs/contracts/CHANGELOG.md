@@ -11,9 +11,10 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `database.integrity`, `database.foreignKeys`, `packs.orphans`) and names them in the new answer key `pending`
   (always present, `[]` after a full run). The Health page shows the fast answer at once and asks again without
   `fast` for the rest.
-- **`dashboard/`** `health` may be `null`: the dashboard answers the counts of a full health run of the last five
-  minutes, else `null`, and no longer runs the checks itself (on a server with every language installed they took 13
-  s or more). The admin home and dashboard then ask `GET /api/admin/health` and show its summary.
+- **`dashboard/`** new `healthRecent`: the dashboard answers in `health` the counts of a full health run of the last
+  five minutes (`healthRecent` true), else zeros (`healthRecent` false), and no longer runs the checks itself (on a
+  server with every language installed they took 13 s or more). The admin home and dashboard then ask
+  `GET /api/admin/health` and show its summary; an older client, such as an app's built-in web app, shows the zeros.
 
 ## Corrections of a non-share-alike dictionary are CC BY-SA 4.0 (contract 299)
 

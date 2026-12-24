@@ -196,18 +196,26 @@ func TestHealthReadsTheHandedSettings(t *testing.T) {
 	}
 }
 
-// dashboardHealth is the dashboard's health counts: nil when no quick run of the last five minutes is kept.
+// dashboardHealth is the dashboard's health counts: nil when no quick run of the last five minutes is kept (then
+// healthRecent is false and the counts are zeros).
 func dashboardHealth(t *testing.T, base string, owner string) *doctor.Summary {
 	t.Helper()
 	r := doJSON(t, "GET", base, "/api/admin/dashboard", owner, nil)
 	var out struct {
-		Health *doctor.Summary `json:"health"`
+		Health doctor.Summary `json:"health"`
+		Recent bool           `json:"healthRecent"`
 	}
 	if r.StatusCode != 200 {
 		t.Fatalf("dashboard = %d", r.StatusCode)
 	}
 	decodeJSON(t, r, &out)
-	return out.Health
+	if !out.Recent {
+		if out.Health != (doctor.Summary{}) {
+			t.Errorf("no recent run, but counts %+v", out.Health)
+		}
+		return nil
+	}
+	return &out.Health
 }
 
 // runHealth runs the Health route (fast: without the slow checks) and answers its report and pending checks.

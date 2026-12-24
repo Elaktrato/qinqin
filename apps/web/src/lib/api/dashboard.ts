@@ -34,8 +34,9 @@ export interface DashboardAnswer {
 		walBytes: number;
 		categories: { id: StorageCategory; bytes: number }[];
 	} | null;
-	/** Null: no health run of the last five minutes; dashboardHealth runs one. */
-	health: DashboardHealth | null;
+	/** The counts of a health run of the last five minutes when healthRecent; else zeros, and dashboardHealth runs one. */
+	health: DashboardHealth;
+	healthRecent: boolean;
 	jobs: {
 		maintenance: boolean;
 		inactivityPolicy: boolean;
@@ -68,7 +69,7 @@ export function getDashboard(days: DashboardDays): Promise<DashboardAnswer> {
 /** The dashboard's health counts: its own, else those of a run of the Health checks now (which the next dashboard
  * then reuses for five minutes). */
 export async function dashboardHealth(answer: DashboardAnswer, signal?: AbortSignal): Promise<DashboardHealth> {
-	return answer.health ?? (await getHealth(false, signal)).report.summary;
+	return answer.healthRecent ? answer.health : (await getHealth(false, signal)).report.summary;
 }
 
 /** A group's dashboard (#382, docs/contracts/dashboard/group.json): totals over its active members, for its admins. */

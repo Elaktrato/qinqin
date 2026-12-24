@@ -16,7 +16,7 @@ describe('dashboard health counts', () => {
 		const fetchMock = answerWith(health.answer);
 		expect(await dashboardHealth(answer)).toEqual(answer.health);
 		expect(fetchMock).not.toHaveBeenCalled();
-		expect(await dashboardHealth({ ...answer, health: null })).toEqual(health.answer.report.summary);
+		expect(await dashboardHealth({ ...answer, healthRecent: false })).toEqual(health.answer.report.summary);
 		expect(requestOf(fetchMock, 0).url.pathname + requestOf(fetchMock, 0).url.search).toBe('/api/admin/health');
 	});
 

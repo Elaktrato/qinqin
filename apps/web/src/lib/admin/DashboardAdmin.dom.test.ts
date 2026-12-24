@@ -9,7 +9,11 @@ vi.mock('#lib/api/dashboard.ts', () => ({ getDashboard: vi.fn(), dashboardHealth
 import * as api from '#lib/api/dashboard.ts';
 import DashboardAdmin from './DashboardAdmin.svelte';
 
-const answer = { ...structuredClone(fixture.answer), health: null } as unknown as DashboardAnswer;
+const answer = {
+	...structuredClone(fixture.answer),
+	health: { ok: 0, warning: 0, problem: 0 },
+	healthRecent: false
+} as unknown as DashboardAnswer;
 
 afterEach(() => {
 	cleanup();

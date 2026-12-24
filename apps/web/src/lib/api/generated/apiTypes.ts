@@ -3300,7 +3300,8 @@ export interface DashboardAnswer {
 	users: Users;
 	usage: DashboardDay[];
 	storage: DashboardStorage | null;
-	health: Summary | null;
+	health: Summary;
+	healthRecent: boolean;
 	jobs: DashboardJobs;
 	sinceStart: DashboardSinceStart;
 	queues: Queues;

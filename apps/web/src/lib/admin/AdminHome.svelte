@@ -20,8 +20,8 @@
 		if (!d) return;
 		// Leaving the page cancels the run, which frees the server for the next page's own run.
 		const stop = new AbortController();
-		health = d.health;
-		if (!d.health) {
+		health = d.healthRecent ? d.health : null;
+		if (!d.healthRecent) {
 			dashboardHealth(d, stop.signal).then(
 				(h) => {
 					if (!stop.signal.aborted) health = h;

@@ -3850,14 +3850,10 @@
 						]
 					},
 					"health": {
-						"anyOf": [
-							{
-								"$ref": "#/components/schemas/Summary"
-							},
-							{
-								"type": "null"
-							}
-						]
+						"$ref": "#/components/schemas/Summary"
+					},
+					"healthRecent": {
+						"type": "boolean"
 					},
 					"jobs": {
 						"$ref": "#/components/schemas/DashboardJobs"
@@ -3882,6 +3878,7 @@
 					"usage",
 					"storage",
 					"health",
+					"healthRecent",
 					"jobs",
 					"sinceStart",
 					"queues",
