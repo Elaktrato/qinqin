@@ -741,7 +741,7 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   no picture mapping yet (`scripts/images/*/map.tsv` has no `ru` rows), so the words with a picture were found by
   running the picture matcher (`scripts/picture-match.mjs`) on the levelled words with their English meanings and
   CLDR 49's Russian emoji names (`cldr-annotations-full/annotations/ru`, Unicode License v3, pinned in
-  `scripts/images/pins.json`, read only for this); the matched picture's OpenMoji group was shown to the agents as a
+  `scripts/images/pins.json`, read only for this and by `scripts/picture-expand.mjs`); the matched picture's OpenMoji group was shown to the agents as a
   hint and every one of these words is teacher-reviewed (none has basis `picture`). Reviewers: `ru-labeller`, two
   native-Russian teacher agents and an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/ru/REVIEW.md`).
   `ru-words`, the meaning packs and `ru-levels` are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a
@@ -760,7 +760,7 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   batches keep only the words and the answers. Portuguese has no picture mapping, so the words with a picture were found
   as for Russian, from `enwiktionary-pt-en`'s English meanings and CLDR 49's emoji names of `pt` with those of `pt-PT`
   over them (autocarro, not ônibus; `cldr-annotations-full/annotations/pt` and `pt-PT`, Unicode License v3, pinned in
-  `scripts/images/pins.json`, read only for this); the picture's group is a hint and every word is teacher-reviewed.
+  `scripts/images/pins.json`, read only for this and by `scripts/picture-expand.mjs`); the picture's group is a hint and every word is teacher-reviewed.
   Reviewers: `pt-labeller`, two teacher agents of European Portuguese (Lisbon; Porto and Germany) and an adjudicator
   (`scripts/topics/reviewers.json`; `scripts/topics/pt/REVIEW.md`). `pt-words`, `enwiktionary-pt-en` and `pt-levels`
   are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a local `portuguesepacks` build (`--pt <dir>`), and
@@ -3024,15 +3024,15 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   own pack directory with its licence text, is never `go:embed`ded (a Dockerfile test checks this), and is not part of
   the web build. Whether pictures inside an Android APK's assets would be more than a collection is unsettled (see
   the v0.8.0 data-sources audit); the APK's web assets carry none, it asks the server.
-- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 376 KB and 188 KB) is derived data: the Unicode CLDR
+- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 381 kB and 189 kB) is derived data: the Unicode CLDR
   emoji annotations of the study languages (CLDR 49.0.0, Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt);
   the annotations' names and keywords), the English glosses of the bundled dictionaries, OpenMoji's English annotations
   and tags, and Mulberry's English symbol names; it is distributed with the packs under CC BY-SA 4.0 and carries the
-  Unicode notice. `scripts/build-picture-map.mjs` makes it (rules in `scripts/picture-match.mjs`, tested); 92 rows are
-  hand-checked overrides (`scripts/images/openmoji/manual.tsv`). Only words an unambiguous match covers have a
+  Unicode notice. `scripts/build-picture-map.mjs` makes it (rules in `scripts/picture-match.mjs`, tested); `manual.tsv`
+  holds the hand-checked and reviewed rows (3,907 OpenMoji and 1,973 Mulberry, most from the review below). Only words an unambiguous match covers have a
   picture. The doubtful automatic rows of the Starter words, HSK 1-2 and ≈ N5-N4 (532) were reviewed by teacher
   agents (#274, `scripts/images/review/`, not yet by a person): 262 removed (`scripts/images/<pack>/removed.tsv`), 14
-  changed to another OpenMoji picture (manual rows; 106 in all now), 256 kept. For Chinese, Mulberry covers only words of the HSK 3.0 word list (a
+  changed to another OpenMoji picture (manual rows), 256 kept. For Chinese, Mulberry covers only words of the HSK 3.0 word list (a
   selection gate at build time; no list data is copied); for Japanese, only JMdict words with a priority marking.
   **Russian** (#724) has only hand-made rows: the 150 Starter words, each mapped by its `ru-words` key
   (`ко́шка|noun`) in `manual.tsv` (88 OpenMoji, 62 Mulberry), every picture looked at and reviewed with the set by
@@ -3044,12 +3044,12 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   Mulberry rows.
   **The 2026-12-24 review and expansion** (`scripts/images/review/<lang>-check-NN.json` and `<lang>-expand-NN.json`,
   agents acting as two teachers and an adjudicator per language, `reviewers.json`; not yet by a person): every
-  automatic Chinese and Japanese row no earlier batch had reviewed (5,493, Starter words aside) was checked, 1,396
-  removed and 121 changed to a better picture; then the level words of every study language without a picture (HSK
+  automatic Chinese and Japanese row no earlier batch had reviewed (4,961, Starter words aside) was checked, 1,134
+  removed and 107 changed to a better picture; then the level words of every study language without a picture (HSK
   1-4, ≈ N5-N3, Korean Beginner and Intermediate, A1-B1 of the others) got candidates among all OpenMoji and Mulberry
   pictures by their CLDR names in the word's language and their English names (`scripts/picture-expand.mjs`, rules
   in `picture-expand-lib.mjs`; CLDR files pinned for every study language), and the teachers picked one or none for
-  each of 9,220 words: 4,758 got a picture, as whole-word `manual.tsv` rows (note `pictures review: ...`).
+  each of 9,213 words: 4,758 got a picture, as whole-word `manual.tsv` rows (note `pictures review: ...`).
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are

@@ -44,7 +44,7 @@ Mappings are made by `scripts/build-picture-map.mjs` (Unicode CLDR emoji annotat
 glosses, hand-made `manual.tsv` overrides; scores: name 90, first-gloss label 80, name and gloss agreeing +10,
 manual 100; ambiguous or weak matches are left out) and committed as `scripts/images/<pack>/map.tsv`. The matcher
 runs for Chinese and Japanese; every study language also has reviewed whole-word rows in `manual.tsv`: its Starter
-words, and the level words whose picture teacher agents picked among candidates (`scripts/picture-expand.mjs`).
+words (German has none yet), and the level words whose picture teacher agents picked among candidates (`scripts/picture-expand.mjs`).
 `scripts/picture-review.mjs` reviews the automatic rows (`removed.tsv`). The pack
 builder `scripts/prepare-images-pack.mjs` adds the pictures from the pinned upstream release.
 

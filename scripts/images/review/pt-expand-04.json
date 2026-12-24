@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "rule": "images/expand",
+ "note": "Level words without a picture and the pictures that may show them (scripts/picture-expand.mjs): word, reading, level, English senses, the candidates (pack|concept, English name, what it shows, how found). a and b: two teacher agents pick one or none, c: the adjudicator where they differ (scripts/images/review/reviewers.json); decision: what was applied.",
+ "language": "pt",
+ "batch": 4,
+ "items": [
+  {
+   "i": 1,
+   "id": "pt|funeral|noun",
+   "language": "pt",
+   "target": "funeral|noun",
+   "word": "funeral",
+   "reading": "[fu.nɨˈɾaɫ]",
+   "level": "≈ B1",
+   "senses": [
+    "1) funeral (ceremony to honour and bury a deceased person)"
+   ],
+   "candidates": [
+    {
+     "key": "openmoji|26B1",
+     "name": "funeral urn",
+     "shows": "objects: other-object",
+     "set": "OpenMoji emoji",
+     "basis": "keyword",
+     "score": 70
+    },
+    {
+     "key": "openmoji|26B0",
+     "name": "coffin",
+     "shows": "objects: other-object",
+     "set": "OpenMoji emoji",
+     "basis": "tag",
+     "score": 40
+    }
+   ],
+   "decision": {
+    "v": "none",
+    "by": "both"
+   }
+  }
+ ],
+ "a": [
+  {
+   "i": 1,
+   "v": "none",
+   "r": "coffin and urn show caixão/urna, not the ceremony; a learner would map funeral to the object"
+  }
+ ],
+ "b": [
+  {
+   "i": 1,
+   "v": "none",
+   "r": "candidates show related objects (coffin, urn), not the funeral ceremony itself"
+  }
+ ]
+}

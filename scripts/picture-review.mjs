@@ -11,7 +11,7 @@
 //       The pictures.tsv files are those of the built packs (scripts/prepare-images-pack.mjs): they give each
 //       picture's English name; --cache (the pinned downloads) adds what the picture shows (its OpenMoji group, its
 //       Mulberry category), so a reviewer can tell the animal "bat" from the baseball bat.
-//   node scripts/picture-review.mjs run <zh|ja> <a|b|c> [--jobs N] [--batches 1,3]
+//   node scripts/picture-review.mjs run <zh|ja> <a|b|c> [--jobs N] [--batches 1,3]  (numbers count the batch and check files of the language together, in file-name order)
 //       asks the stage's agent (scripts/images/review/reviewers.json): a and b are two teachers reviewing every
 //       item independently, c decides the items where they disagree. Answers go into the batch file.
 //   node scripts/picture-review.mjs prompt <batch file> <a|b|c>
@@ -182,17 +182,17 @@ async function pictureKinds(cache) {
 
 function itemLine(it) {
 	const shown = it.sense === 0 ? 'the whole word' : `sense ${it.sense}`;
-	return `${it.i} | ${it.word} | ${it.reading} | picture for ${shown} | senses: ${it.senses.join('  ') || '(none found)'} | picture: "${it.picture}" (${it.pack === 'openmoji' ? 'OpenMoji emoji' : 'Mulberry symbol'}${it.shows ? `, ${it.shows}` : ''}) | matched by: ${it.basis}, score ${it.score} | flagged: ${it.why.join(', ')}`;
+	return `${it.i} | ${it.word} | ${it.reading} | picture for ${shown} | senses: ${it.senses.join('  ') || '(none found)'} | picture: "${it.picture}" (${it.pack === 'openmoji' ? 'OpenMoji emoji' : 'Mulberry symbol'}${it.shows ? `, ${it.shows}` : ''}) | matched by: ${it.basis}, score ${it.score} | flagged: ${it.why.length ? it.why.join(', ') : '-'}`;
 }
 
-const TASK = `A language-learning app shows a small picture next to a word on flashcards and on the word's page, so that a beginner links the word to its meaning without English. The pictures were matched to words automatically; about one in ten is wrong or doubtful. Each line below is one such match.
+const TASK = `A language-learning app shows a small picture next to a word on flashcards and on the word's page, so that a beginner links the word to its meaning without English. The pictures were matched to words automatically; some are wrong or doubtful. Each line below is one match: one a check flagged, or (in a full review) any automatic match.
 
 Decide for every line:
 - "accept": the picture shows the word's meaning (the sense named, or for "the whole word" its common meaning a beginner learns), and a learner would understand it.
 - "remove": the picture is wrong, shows another sense or a different word, is too vague or abstract to teach the word, or is culturally misleading or offensive. No picture is better than a wrong one.
 - "change": the picture is wrong, but one OpenMoji emoji clearly shows the meaning: give its English CLDR emoji name exactly (for example "red apple", "dog face", "fork and knife") in "to".
 
-Be critical and decide as a teacher would for a beginner. Line format: number | word | reading | which sense the picture is for | dictionary senses | the picture's English name and set | how it was matched | why it was flagged.
+Be critical and decide as a teacher would for a beginner. Line format: number | word | reading | which sense the picture is for | dictionary senses | the picture's English name and set | how it was matched | why it was flagged (- when no check flagged it).
 
 Answer with one JSON object per line and nothing else, one line per item, in the same order: {"i": <number>, "v": "accept"} or {"i": <number>, "v": "remove", "r": "<short reason>"} or {"i": <number>, "v": "change", "to": "<emoji name>", "r": "<short reason>"}.`;
 

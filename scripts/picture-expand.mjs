@@ -2,14 +2,15 @@
 // Pictures for more beginner words, in every study language: a maintainer step like the picture review
 // (scripts/picture-review.mjs), never part of a build or a test.
 //
-//   node scripts/picture-expand.mjs plan --db <qinqin.db> --cache <dir> [--skip <tsv>]
+//   node scripts/picture-expand.mjs plan --db <qinqin.db> --cache <dir> [--skip <tsv>] [--lang <code>]
 //       reads a server database seeded with every bundled pack (`qinqin seed --languages all`): the level words
 //       of each study language (LEVELS) that no row of scripts/images/<pack>/map.tsv gives a picture yet, with
 //       their English meanings, and finds each word's candidate pictures among all OpenMoji and Mulberry pictures
 //       (picture-expand-lib.mjs candidatesFor: the CLDR emoji names of the word's language, pinned in
 //       scripts/images/pins.json, and the pictures' English names). A pair a review removed is no candidate.
 //       Words with candidates go into scripts/images/review/<lang>-expand-NN.json. --skip names words another
-//       change maps (language and form, tab-separated: a Starter set in the making).
+//       change maps (language and form, tab-separated: a Starter set in the making). --lang plans one language
+//       again next to its answered batches: only words with a candidate no earlier batch offered them, numbered on.
 //   node scripts/picture-expand.mjs prompt <batch file> <a|b|c>
 //   node scripts/picture-expand.mjs answer <batch file> <a|b|c> <answers.jsonl>
 //       the review, as in scripts/picture-review.mjs: two teacher agents (a, b; scripts/images/review/reviewers.json)
@@ -25,7 +26,7 @@ import { MANUAL_HEADER, MAP_HEADER, csvLine, formatTsv, mulberryConcepts, openmo
 import { fetchPinned, zipExtract, zipList } from './images-io.mjs';
 import { candidateIndex, candidatesFor, decidePick, pickRows, readPicks } from './picture-expand-lib.mjs';
 import { batches, REMOVED_HEADER } from './picture-review-lib.mjs';
-import { parseJsonLines } from './topics-lib.mjs';
+import { overlayAnnotations, parseJsonLines } from './topics-lib.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'scripts/images/review');
@@ -59,7 +60,7 @@ const LANGUAGE = {
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
 function opts(a) {
-	const o = { db: '', cache: '', skip: '' };
+	const o = { db: '', cache: '', skip: '', lang: '' };
 	for (let i = 0; i < a.length; i += 2) {
 		const k = a[i].replace(/^--/, '');
 		if (!(k in o) || !a[i + 1]) throw new Error(`unknown option or missing value: ${a[i]}`);
@@ -83,7 +84,7 @@ async function allPictures(cache) {
 	}
 	// Portugal's names first, Brazil's where Portugal gives none (pt-PT lists only what differs)
 	const ptBase = JSON.parse((await fetchPinned(pins.cldr.pt, cache)).buf.toString('utf8')).annotations.annotations;
-	cldr.pt = { ...ptBase, ...cldr.pt };
+	cldr.pt = overlayAnnotations(ptBase, cldr.pt);
 	const groups = new Map(om.map((e) => [e.hexcode, [e.group, e.subgroups].filter(Boolean).join(': ')]));
 	const omConcepts = openmojiConcepts(om, cldr, omHave).map((c) => ({ ...c, pack: 'openmoji', shows: groups.get(c.id) ?? '' }));
 	const mbCsv = (await fetchPinned(pins.mulberry.data, cache)).buf.toString('utf8');
@@ -139,7 +140,17 @@ function readMap(pack) {
 
 async function plan(o) {
 	if (!o.db || !o.cache) throw new Error('plan needs --db and --cache');
-	if (readdirSync(dir).some((f) => f.includes('-expand-'))) throw new Error('expand batches exist already; answer them, or delete them to plan again');
+	if (o.lang && !(o.lang in LEVELS)) throw new Error(`no levels for ${o.lang}`);
+	if (!o.lang && readdirSync(dir).some((f) => f.includes('-expand-'))) throw new Error('expand batches exist already; answer them, delete them, or plan one --lang again');
+	// with --lang: the candidates each word was already offered, and the batch number to go on from
+	const offered = new Map();
+	let next = 1;
+	for (const f of o.lang ? batchFiles().filter((f) => f.split('/').pop().startsWith(`${o.lang}-expand-`)) : []) {
+		const b = readJson(f);
+		if (b.items.some((it) => !it.decision)) throw new Error(`${f}: answer and apply it first`);
+		next = Math.max(next, b.batch + 1);
+		for (const it of b.items) offered.set(it.target, new Set(it.candidates.map((c) => c.key)));
+	}
 	const db = new DatabaseSync(o.db, { readOnly: true });
 	const concepts = await allPictures(o.cache);
 	const name = new Map(concepts.map((c) => [`${c.pack}|${c.id}`, c]));
@@ -151,7 +162,7 @@ async function plan(o) {
 		})
 	);
 	const skip = new Set(o.skip ? readFileSync(o.skip, 'utf8').split('\n').filter(Boolean).map((l) => l.split('\t').slice(0, 2).join('\t')) : []);
-	for (const lang of Object.keys(LEVELS)) {
+	for (const lang of o.lang ? [o.lang] : Object.keys(LEVELS)) {
 		const ix = candidateIndex(concepts, lang);
 		const items = [];
 		let without = 0;
@@ -166,6 +177,7 @@ async function plan(o) {
 				without++;
 				continue;
 			}
+			if (offered.has(w.target) && cands.every((c) => offered.get(w.target).has(c.key))) continue;
 			items.push({
 				id: `${lang}|${w.target}`,
 				language: lang,
@@ -177,7 +189,7 @@ async function plan(o) {
 				candidates: cands.map((c) => ({ key: c.key, name: name.get(c.key).label.replace(/_/g, ' '), shows: name.get(c.key).shows, set: c.key.startsWith('openmoji|') ? 'OpenMoji emoji' : 'Mulberry symbol', basis: c.basis, score: c.score }))
 			});
 		}
-		for (const b of batches(items, BATCH)) {
+		for (const b of batches(items, BATCH).map((b) => ({ ...b, n: b.n + next - 1 }))) {
 			const doc = {
 				version: 1,
 				rule: 'images/expand',
