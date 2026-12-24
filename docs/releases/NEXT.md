@@ -16,8 +16,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 ## New
 
 - **Listen hands-free.** Flashcards → **Listen hands-free** reads your words out one after the other, the due
-  ones first: the word, a pause to answer in your head, then its meaning in your meaning language, optionally the
-  word again and an example sentence with its translation. Play, pause and skip from the page or the lock-screen controls; the screen
+  ones first: the word, a pause to answer in your head, then its meaning, read in the language it is written in,
+  optionally the word again and an example sentence with its translation. Play, pause and skip from the page or the lock-screen controls; the screen
   stays on while it plays. Nothing is graded.
 - **Starter words for German.** A German workspace gets the Starter set: 161 everyday words with pictures (die
   Katze, das Brot, der Bahnhof, schlafen...), each shown first with its picture and, for a noun, its article, then with

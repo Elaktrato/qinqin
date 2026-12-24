@@ -229,6 +229,36 @@ describe('ListenRunner', () => {
 		expect(r.heard).toBe(1);
 	});
 
+	it('shows the word once ready when paused while it loads', async () => {
+		let release: () => void = () => {};
+		const f = fakeDeps({}, false);
+		f.deps.prepare = (i) => new Promise((resolve) => (release = () => resolve(word(i.entryId))));
+		const r = new ListenRunner([item(1)], f.deps, options());
+		r.play();
+		await settle();
+		expect(r.status).toBe('loading');
+		r.pause();
+		release();
+		await settle();
+		expect(r.status).toBe('paused');
+		expect(r.current?.written).toBe('w1');
+		expect(f.log).toEqual([]);
+	});
+
+	it('keeps the step label through the short pauses inside a word', async () => {
+		const phases: string[] = [];
+		const f = fakeDeps({ 1: word(1) });
+		const sleep = f.deps.sleep;
+		const r = new ListenRunner([item(1)], f.deps, options({ repeatWord: true }));
+		f.deps.sleep = (ms, signal) => {
+			phases.push(`${r.phase}@${ms}`);
+			return sleep(ms, signal);
+		};
+		r.play();
+		await settle();
+		expect(phases).toEqual(['answer@3000', `meaning@${SHORT_GAP_MS}`, `gap@${GAP_MS}`]);
+	});
+
 	it('ignores next and previous once done (a headset button)', async () => {
 		const f = fakeDeps({ 1: word(1), 2: word(2) });
 		const r = new ListenRunner([item(1), item(2)], f.deps, options());

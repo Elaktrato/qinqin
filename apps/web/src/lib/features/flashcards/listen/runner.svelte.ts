@@ -98,6 +98,8 @@ export class ListenRunner {
 		if (this.status !== 'playing' && this.status !== 'loading') return;
 		this.#halt();
 		this.status = 'paused';
+		// Paused while the word was loading: show it once it is ready.
+		if (this.current === null) this.#showWhenReady(this.index);
 	}
 
 	/** toggle: pause while playing, play otherwise. */
@@ -138,10 +140,15 @@ export class ListenRunner {
 		if (wasPlaying) this.#start();
 		else {
 			this.status = 'paused';
-			void this.#ready(to).then((word) => {
-				if (this.index === to && this.current === null) this.current = word;
-			});
+			this.#showWhenReady(to);
 		}
+	}
+
+	/** #showWhenReady shows the word at i once it is ready, if the session is still paused on it. */
+	#showWhenReady(i: number): void {
+		void this.#ready(i).then((word) => {
+			if (this.index === i && this.current === null && this.status === 'paused') this.current = word;
+		});
 	}
 
 	#halt(): void {
@@ -209,6 +216,11 @@ export class ListenRunner {
 		};
 		const say = (request: SayRequest) => () => this.#deps.say(request);
 		const wait = (ms: number) => () => this.#deps.sleep(ms, signal);
+		// A short pause inside the word keeps the step before it on the page ('gap' means the next word comes).
+		const hold = async (ms: number): Promise<boolean> => {
+			await this.#deps.sleep(ms, signal);
+			return !signal.aborted;
+		};
 		const wordRequest: SayRequest = {
 			text: word.word.text,
 			lang: word.word.lang,
@@ -221,15 +233,15 @@ export class ListenRunner {
 			if (!(await step('meaning', say({ text: word.meaning.text, lang: word.meaning.lang })))) return false;
 		}
 		if (options.repeatWord) {
-			if (!(await step('gap', wait(SHORT_GAP_MS)))) return false;
+			if (!(await hold(SHORT_GAP_MS))) return false;
 			if (!(await step('again', say(wordRequest)))) return false;
 		}
 		const sentence = options.sentences ? word.sentence : null;
 		if (sentence !== null) {
-			if (!(await step('gap', wait(SHORT_GAP_MS)))) return false;
+			if (!(await hold(SHORT_GAP_MS))) return false;
 			if (!(await step('sentence', say({ text: sentence.text, lang: word.word.lang })))) return false;
 			if (sentence.translation !== '') {
-				if (!(await step('gap', wait(SHORT_GAP_MS)))) return false;
+				if (!(await hold(SHORT_GAP_MS))) return false;
 				const translation = { text: sentence.translation, lang: sentence.translationLang };
 				if (!(await step('translation', say(translation)))) return false;
 			}
