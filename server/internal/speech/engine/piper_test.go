@@ -47,8 +47,11 @@ func TestPiperPhonemizeAndSynth(t *testing.T) {
 	}
 	// A Kokoro synth on a Piper pack is refused before anything is sent,
 	// and Piper calls on a Kokoro pack too.
-	if _, err := m.Synth(ctx, "de", pk, "female", ids, 1); err == nil {
-		t.Error("a Kokoro synth on a Piper pack")
+	if _, err := m.Synth(ctx, "de", pk, "female", ids, 1); !errors.Is(err, ErrBadRequest) {
+		t.Errorf("a Kokoro synth on a Piper pack: %v", err)
+	}
+	if starts, after := fakeLog(t, logPath); len(starts) != 1 || len(after) != len(reqs) {
+		t.Errorf("the refused synth reached a sidecar: %d starts, %d requests", len(starts), len(after))
 	}
 	if _, err := m.Phonemize(ctx, "zh", testPack(t, false), "de", "x"); !errors.Is(err, ErrBadRequest) {
 		t.Errorf("phonemize on a Kokoro pack: %v", err)

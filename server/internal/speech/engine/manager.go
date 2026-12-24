@@ -302,6 +302,9 @@ func (m *Manager) Synth(ctx context.Context, lang string, pk Pack, voice string,
 	if voice != pack.VoiceFemale && voice != pack.VoiceMale {
 		return Samples{}, fmt.Errorf("%w: voice is female or male", ErrBadRequest)
 	}
+	if pk.Vits != "" {
+		return Samples{}, fmt.Errorf("%w: a Piper pack takes SynthVITS", ErrBadRequest)
+	}
 	if len(ids) < 2 || len(ids) > 512 {
 		return Samples{}, fmt.Errorf("%w: 2 to 512 ids", ErrBadRequest)
 	}
