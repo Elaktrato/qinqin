@@ -10,8 +10,8 @@ format: `docs/contracts/courses/README.md`).
   of the grammar lessons, the characters each unit introduces, the checkpoints, the reading texts and their English
   translations are original; nothing was copied or paraphrased from a textbook, a course, a website, a JLPT
   preparation book or a published word list.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`). The owner
   reviews and corrects it in use, as with the grammar lessons.
@@ -24,7 +24,7 @@ format: `docs/contracts/courses/README.md`).
   pack. The fill rule is `docs/contracts/courses/fill.json`.
 - The kanji a unit introduces are kanji of the `jlpt-kanji` list, ≈ N5 to ≈ N3 (qinqin's estimate). Which unit
   introduces which kanji is the project's choice: a kanji comes with the first unit whose words are written with it.
-- The grammar points are lesson ids of the bundled `ja-grammar` pack (CC BY 4.0, the project's own).
+- The grammar points are lesson ids of the bundled `ja-grammar` pack (CC BY-SA 4.0, the project's own).
 - The levels are estimates ("≈ N5"), not official JLPT levels. The JLPT publishes no word or grammar list.
 
 ## Conventions

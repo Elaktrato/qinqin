@@ -15,7 +15,7 @@
 	"scripts.cell.labelNoRomaji": "{glyph}、{mastery}",
 	"scripts.chart.title": "文字表",
 	"scripts.chooseWorkspace": "文字を練習するには、ワークスペースを選んでください。",
-	"scripts.credit.notice": "文字表・例語・キーのヒントはqinqinプロジェクトが作成したもので、CC BY 4.0で公開しています。クレジット表記：「qinqin contributors, CC BY 4.0」。",
+	"scripts.credit.notice": "文字表・例語・キーのヒントはqinqinプロジェクトが作成したもので、CC BY-SA 4.0で公開しています。クレジット表記：「qinqin contributors, CC BY-SA 4.0」。",
 	"scripts.detail.lookalike": "ラテン文字に似ていますが、音は異なります。",
 	"scripts.group.basic": "基本",
 	"scripts.group.cluster": "二重パッチム",

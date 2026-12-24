@@ -185,7 +185,7 @@ are there from the start. A traditional-Chinese workspace (zh-Hant) gets the tra
   weight, so the small differences stay visible on a phone.
 - **Word pages** name the look-alikes of their characters: "Easily confused with: 末", each a link.
 
-The sets (53 Chinese, 56 Japanese) are written for qinqin (CC BY 4.0) and were reviewed by agents acting as Chinese and
+The sets (53 Chinese, 56 Japanese) are written for qinqin (CC BY-SA 4.0) and were reviewed by agents acting as Chinese and
 Japanese teachers, not yet by a person.
 
 ## Translation (Chinese, Japanese, German, Russian and Portuguese)
@@ -280,7 +280,7 @@ question is an item with its own schedule; a right answer is Good, a wrong one A
   ра́ды ___.) is asked only of about a hundred A1–B1 nouns for people, animals, food, weather, events and gifts. After
   the answer the whole sentence is shown.
 
-The pairs and sentences are in `apps/web/src/lib/features/practice/grammarData/ru.json` (CC BY 4.0), reviewed by agents
+The pairs and sentences are in `apps/web/src/lib/features/practice/grammarData/ru.json` (CC BY-SA 4.0), reviewed by agents
 acting as native Russian teachers, not yet by a person; the words, their forms and meanings come from your Russian
 dictionary.
 
@@ -301,7 +301,7 @@ own schedule; a right answer is Good, a wrong one Again, and missed items go int
   items. Vós is not asked; verbs said of no person (chover) and verbs used only with a pronoun (queixar-se) are left
   out. The accents count: falámos (preterite) is not falamos (present).
 
-The articles, person cues and word lists are in `apps/web/src/lib/features/practice/grammarData/pt.json` (CC BY 4.0),
+The articles, person cues and word lists are in `apps/web/src/lib/features/practice/grammarData/pt.json` (CC BY-SA 4.0),
 reviewed by agents acting as native European Portuguese teachers, not yet by a person; the words, their forms and
 meanings come from your Portuguese dictionary (`pt-words`).
 
@@ -327,7 +327,7 @@ The same three drills for a Spanish workspace (the Spanish of Spain), built from
 
 The meaning shown under a word is its first one that the dictionary does not label archaic, obsolete, dated or as
 Latin America's (tomar is not shown as "chiefly Latin America"). The articles, person cues and word lists are in
-`apps/web/src/lib/features/practice/grammarData/es.json` (CC BY 4.0), reviewed by AI agents acting as native teachers
+`apps/web/src/lib/features/practice/grammarData/es.json` (CC BY-SA 4.0), reviewed by AI agents acting as native teachers
 of the Spanish of Spain (`REVIEW-es.md`), not yet by a person; the words, their forms and meanings come from your
 Spanish dictionary (`es-words`).
 
@@ -347,7 +347,7 @@ Two drills for a Malay workspace that need no AI key, built from the words of yo
   whole with what the counting word counts.
 
 The sentences, the counting words and the nouns they count are in
-`apps/web/src/lib/features/practice/grammarData/ms.json` (CC BY 4.0): about 100 frequent verb roots with 183
+`apps/web/src/lib/features/practice/grammarData/ms.json` (CC BY-SA 4.0): about 100 frequent verb roots with 183
 sentences, and 157 everyday nouns. They were written for qinqin and reviewed by AI agents acting as teachers of
 Malaysian Malay (`REVIEW-ms.md`), not yet by a person. Only the words that file lists are asked.
 
@@ -376,7 +376,7 @@ Good, a wrong one Again, and missed items go into the [mistake notebook](Mistake
   개월 is asked from 6 months up (세 개월 is heard too).
 
 The sentences, verbs with their classes and forms, and counters are in
-`apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY 4.0), reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW-ko.md`).
+`apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY-SA 4.0), reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW-ko.md`).
 
 ## Practice exams (Japanese and Chinese)
 

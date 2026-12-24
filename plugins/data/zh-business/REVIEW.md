@@ -2,7 +2,7 @@
 
 `course.json` (a specialised course of 12 units in 3 sections: meeting people, doing business, relationships) was
 written for qinqin and **reviewed by agents acting as native-speaker teachers, not yet by a person**; the manifest's
-attribution and notice say so. The owner reviews and corrects it later, in use. Licence: CC BY 4.0 (`LICENSE`).
+attribution and notice say so. The owner reviews and corrects it later, in use. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

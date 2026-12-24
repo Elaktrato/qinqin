@@ -91,7 +91,7 @@ Three web drills for a language whose profile names them (`languages/profiles.js
 `grammar`, `aspect-pairs` and `case-endings` where `grammarDrills` lists them (Russian); Korean's three below. They read the learner's
 studied cards' entries (`POST /api/entries/bases`: the `stress` reading, the `grammar` and `declension` attrs,
 `inflection/`) and the language's drill data (`apps/web/src/lib/features/practice/grammarData/<language>.json`, written
-for the project, CC BY 4.0, reviewed by agents acting as native teachers): the aspect pairs and the verbs kept out of
+for the project, CC BY-SA 4.0, reviewed by agents acting as native teachers): the aspect pairs and the verbs kept out of
 their wrong choices, one sentence frame per case with one gap `___`, the other form of the preposition before the gap
 (`о` → `об`, `с` → `со`, by a pattern of the answer form and a word list), the skip lists (words matched by their
 letters without stress marks: `all`, per drill, per case) and `askOnly`, the nouns a case is asked of when only some

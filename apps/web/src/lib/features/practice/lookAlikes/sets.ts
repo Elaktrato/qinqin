@@ -1,5 +1,5 @@
 // The look-alike drill's rules (#228; docs/contracts/lookalikes/): a set's key is its members in order (未末); the set
-// files (lookAlikes/data, written for the project, CC BY 4.0) and their first problem; which sets a learner practises;
+// files (lookAlikes/data, written for the project, CC BY-SA 4.0) and their first problem; which sets a learner practises;
 // the mode of a question, the word with a gap of a choose question and an answer's grade and event payload.
 
 /** The drill id (docs/contracts/drills/). */
@@ -9,7 +9,7 @@ export const MIN_MEMBERS = 2;
 export const MAX_MEMBERS = 5;
 
 /** The project's credit, carried by every set file. */
-export const PROJECT_CREDIT = 'qinqin contributors, CC BY 4.0';
+export const PROJECT_CREDIT = 'qinqin contributors, CC BY-SA 4.0';
 
 export type LookAlikeMode = 'recognise' | 'choose';
 export const LOOK_ALIKE_MODES: readonly LookAlikeMode[] = ['recognise', 'choose'];
@@ -193,7 +193,7 @@ export function setsProblem(file: unknown): SetsProblem | null {
 	if (!isObject(file)) return { code: 'not-an-object', path: '' };
 	if (file.version !== 1) return { code: 'bad-version', path: 'version' };
 	if (file.language !== 'zh' && file.language !== 'ja') return { code: 'bad-language', path: 'language' };
-	if (file.license !== 'CC-BY-4.0') return { code: 'bad-license', path: 'license' };
+	if (file.license !== 'CC-BY-SA-4.0') return { code: 'bad-license', path: 'license' };
 	if (typeof file.attribution !== 'string' || !file.attribution.includes(PROJECT_CREDIT))
 		return { code: 'bad-attribution', path: 'attribution' };
 	if (!isObject(file.characters)) return { code: 'no-characters', path: 'characters' };

@@ -76,6 +76,23 @@ describe('course cards (#222, Rulings 16–18)', () => {
 		expect(again.created).toEqual([]);
 	});
 
+	it('planCourseCards pins a card to the reading its course names (Gehalt: das Gehalt, die Gehälter)', () => {
+		const plan = planCourseCards(
+			{ decks: [], cards: [] },
+			undefined,
+			course,
+			[
+				{ entryId: 201, form: 'Gehalt', pin: 'das Gehalt, die Gehälter' },
+				{ entryId: 202, form: 'Haus' }
+			],
+			new Date('2026-11-28T09:00:00Z')
+		);
+		expect(plan.created.map((c) => c.reading)).toEqual(['das Gehalt, die Gehälter', undefined]);
+		expect(plan.writes.find((w) => w.collection === 'cards')?.row).toMatchObject({
+			extra: { reading: 'das Gehalt, die Gehälter' }
+		});
+	});
+
 	it('addCourseCards writes the deck and the cards to the workspace and answers the new cards', async () => {
 		server.putTyped('cards', { ...cardRow(build.card({ id: 'c-vocab-102', entryId: 102 })), ...meta });
 		await getStudyData(ctx.session.study, WS);

@@ -15,8 +15,8 @@ lessons explained in German are the pack `pt-grammar-de`.
   publication, the QuaREPE reference or a published grammar list.
 - **Reviewed by agents acting as native-speaker teachers, not yet by a person.** The Sources page says so (the
   manifest notice). Corrections are welcome.
-- Licence of the lessons: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence of the lessons: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 
 ## Levels

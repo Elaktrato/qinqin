@@ -2,7 +2,7 @@
 
 `course.json` is a specialised course of 12 units in 3 sections: getting there, out and about, and when things go
 wrong. It was written for qinqin and **reviewed by agents acting as native-speaker teachers, not yet by a person**.
-The manifest's attribution and notice say so. The owner will review and correct it later, in use. Licence: CC BY 4.0
+The manifest's attribution and notice say so. The owner will review and correct it later, in use. Licence: CC BY-SA 4.0
 (`LICENSE`).
 
 ## How it was made

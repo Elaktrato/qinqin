@@ -15,7 +15,7 @@
 	"scripts.cell.labelNoRomaji": "{glyph}，{mastery}",
 	"scripts.chart.title": "字表",
 	"scripts.chooseWorkspace": "选择一个工作区来练习它的文字。",
-	"scripts.credit.notice": "字表、示例词和按键提示由 qinqin 项目编写，以 CC BY 4.0 共享：署名“qinqin contributors, CC BY 4.0”。",
+	"scripts.credit.notice": "字表、示例词和按键提示由 qinqin 项目编写，以 CC BY-SA 4.0 共享：署名“qinqin contributors, CC BY-SA 4.0”。",
 	"scripts.detail.lookalike": "看起来像拉丁字母，但读音不同。",
 	"scripts.group.basic": "基本",
 	"scripts.group.cluster": "双收音",

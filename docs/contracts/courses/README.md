@@ -25,7 +25,7 @@ Web: `apps/web/src/lib/api/courses.ts` (the routes and a strict decoder), `apps/
 ## The pack
 
 Pack type `course`, format `course-json`, one language (`language`), one data file `course.json` (at most 2 MiB),
-licence CC BY 4.0 for the project's courses. The server stores the file as imported (`course_packs.course_json`).
+licence CC BY-SA 4.0 for the project's courses. The server stores the file as imported (`course_packs.course_json`).
 Unknown members are refused, and so are `words` in a unit of a levelled section: the pack never lists level-list words.
 
 ```
@@ -119,6 +119,11 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
   carries it as `meaning`, absent when the course names none. A lesson shows it in the interface language, else
   in English (a course's meaning wins over a dictionary gloss in the interface language: it is there because the
   entry's first sense is not the one the unit means).
+  A `form|reading` word's reading is served as the unit word's **`pin`** (contract 297), absent otherwise: the card
+  the course adds for the word is pinned to it (only that reading's meanings; for a German noun that article line's
+  article and plural, `Gehalt|das Gehalt, die Gehälter`), and a lesson glosses it with that reading's first meaning.
+  A German article line also names the entry's one article line with the same plural, as dictionaries differ in the
+  genders they list (`das/der Gehalt, die Gehälter`).
 - **`checkpoints`**: questions 0–200; `passPercent` 50–100, default 80 (unit) and 75 (section); a lesson check has
   no pass mark.
 

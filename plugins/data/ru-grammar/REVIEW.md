@@ -2,7 +2,7 @@
 
 `humanReviewed: false`. The 91 lessons of ≈ A1–B1 were written for qinqin by an AI model and **reviewed by agents
 acting as native-speaker teachers, not yet by a person**; the manifest's attribution and notice say so. The owner
-reviews and corrects them later, in use. Licence: CC BY 4.0 (`LICENSE`).
+reviews and corrects them later, in use. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

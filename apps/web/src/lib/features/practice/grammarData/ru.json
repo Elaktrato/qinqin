@@ -1,7 +1,7 @@
 {
 	"version": 1,
-	"license": "CC-BY-4.0",
-	"attribution": "Russian grammar drills: the aspect pairs, the sentence frames of the case drill and the words the drills leave out, chosen and written for qinqin and reviewed by agents acting as native Russian teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Russian grammar drills: the aspect pairs, the sentence frames of the case drill and the words the drills leave out, chosen and written for qinqin and reviewed by agents acting as native Russian teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
 	"humanReviewed": false,
 	"language": "ru",
 	"skip": {

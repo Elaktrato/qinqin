@@ -3,8 +3,8 @@
  "id": "counters-ja",
  "language": "ja",
  "name": "Japanese counters",
- "license": "CC-BY-4.0",
- "attribution": "Japanese counters (助数詞): the counters, what they count, the readings of number + counter with their sound changes and example nouns, written for this project and reviewed by agents acting as Japanese teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Japanese counters (助数詞): the counters, what they count, the readings of number + counter with their sound changes and example nouns, written for this project and reviewed by agents acting as Japanese teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
  "humanReviewed": false,
  "counters": [
   {

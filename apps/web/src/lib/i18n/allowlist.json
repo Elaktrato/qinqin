@@ -171,7 +171,7 @@
 	},
 	{
 		"file": "lib/sources/coreCredits.ts",
-		"text": "CC BY 4.0",
+		"text": "CC BY-SA 4.0",
 		"reason": "An SPDX-style licence name, shown verbatim (data)."
 	},
 	{
@@ -211,7 +211,7 @@
 	},
 	{
 		"file": "lib/features/scripts/manifest.ts",
-		"text": "CC BY 4.0",
+		"text": "CC BY-SA 4.0",
 		"reason": "An SPDX-style licence name on the Sources page, shown verbatim (data)."
 	},
 	{
@@ -221,7 +221,7 @@
 	},
 	{
 		"file": "lib/features/practice/manifest.ts",
-		"text": "CC BY 4.0",
+		"text": "CC BY-SA 4.0",
 		"reason": "An SPDX-style licence name on the Sources page, shown verbatim (data)."
 	},
 	{

@@ -5,7 +5,7 @@
 // inflected forms (está, têm, pôde, dê) that the dictionary's headwords do not show; the form index (plan P3, #741)
 // adds forms of frequent words, and these stay for a device offline or a server without a frequency pack.
 // Spellings from before 1990 (pára, pêlo) are left out: today they are the same word. The project's own selection,
-// CC BY 4.0.
+// CC BY-SA 4.0.
 
 const PT: readonly (readonly string[])[] = [
 	['a', 'à'],

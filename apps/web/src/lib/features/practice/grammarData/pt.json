@@ -1,7 +1,7 @@
 {
 	"version": 1,
-	"license": "CC-BY-4.0",
-	"attribution": "European Portuguese grammar drills: the articles of the gender and plural drills, the person cues of the verb drill and the words the drills leave out, chosen and written for qinqin and reviewed by agents acting as native European Portuguese teachers, not yet by a person (REVIEW-pt.md). Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+	"license": "CC-BY-SA-4.0",
+	"attribution": "European Portuguese grammar drills: the articles of the gender and plural drills, the person cues of the verb drill and the words the drills leave out, chosen and written for qinqin and reviewed by agents acting as native European Portuguese teachers, not yet by a person (REVIEW-pt.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
 	"humanReviewed": false,
 	"language": "pt",
 	"skip": {

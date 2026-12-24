@@ -94,6 +94,28 @@ describe('buildVocabFaces: Russian stress (#719)', () => {
 	});
 });
 
+describe('buildVocabFaces: a German noun whose meanings differ in gender (Gehalt)', () => {
+	const gehalt = entry({
+		language: 'de',
+		written: 'Gehalt',
+		readings: [reading('article', 'der Gehalt, die Gehalte'), reading('article', 'das Gehalt, die Gehälter', 1)],
+		senseGroups: [
+			{ ...group('Wiktionary', ['content']), tags: ['reading:der Gehalt, die Gehalte'] },
+			{ ...group('Wiktionary', ['salary']), tags: ['reading:das Gehalt, die Gehälter'] }
+		]
+	});
+	it('shows both article lines unpinned, and only the pinned line with its meanings', () => {
+		expect(buildVocabFaces(gehalt, null, 'de').front.readings.map((r) => r.value)).toEqual([
+			'der Gehalt, die Gehalte',
+			'das Gehalt, die Gehälter'
+		]);
+		const pinned = buildVocabFaces(gehalt, null, 'de', 'das Gehalt, die Gehälter');
+		expect(pinned.front.readings.map((r) => r.value)).toEqual(['das Gehalt, die Gehälter']);
+		expect(JSON.stringify(pinned.back)).toContain('salary');
+		expect(JSON.stringify(pinned.back)).not.toContain('content');
+	});
+});
+
 describe('buildVocabFaces', () => {
 	it('blanks the written form in the sentence on both faces', () => {
 		const faces = buildVocabFaces(entry(), sentence('你好世界'), 'zh');

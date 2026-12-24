@@ -3,8 +3,8 @@
  "id": "starter-es",
  "language": "es",
  "name": "Starter words (Spanish of Spain)",
- "license": "CC-BY-4.0",
- "attribution": "Starter words: common, picturable words of the Spanish of Spain for beginners, chosen for this project by an agent acting as a native-speaker teacher; reviewed by agents acting as native-speaker teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). The dictionaries and pictures they point at keep their own licences.",
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Starter words: common, picturable words of the Spanish of Spain for beginners, chosen for this project by an agent acting as a native-speaker teacher; reviewed by agents acting as native-speaker teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). The dictionaries and pictures they point at keep their own licences.",
  "humanReviewed": false,
  "words": [
   {"form": "madre", "key": "madre|noun", "gloss": "mother", "glossDe": "Mutter", "picture": {"pack": "images-mulberry", "concept": "mum_parent", "target": "madre|noun"}},

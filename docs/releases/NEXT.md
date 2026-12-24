@@ -16,8 +16,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - **qinqin's code is now under the GNU AGPL v3.0 or later** instead of MIT. Running qinqin for yourself or
   others is unchanged; whoever passes on qinqin or runs a changed copy as a service for others must share its source
-  under the same licence. Releases up to v0.14.0 keep MIT. The data packs and the content the project writes keep
-  their own licences (`LICENSING.md`).
+  under the same licence. Releases up to v0.14.0 keep MIT. The content the project writes (courses, grammar
+  lessons, decks, graded readers, exams, Starter words, themes, drill data) moves from CC BY 4.0 to CC BY-SA 4.0, so
+  adaptations must be shared alike; copies made before keep CC BY 4.0. Third-party data packs keep their own licences
+  (`LICENSING.md`).
 - **Course words show the meaning the unit means.** A specialised course can now name the exact dictionary entry of a
   word (Korean 약 is medicine, not anger) and the meaning its lessons show (Portuguese talão: receipt, not heel). The
   travel and culture courses use it to bring back words they had to leave out.
@@ -357,6 +359,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Searching by a meaning ranks a word whose meaning holds what you typed as a whole word before one that only holds
+  the letters inside a longer word: `eat` in a Korean workspace finds 먹다 (eat), then 외식하다 (eat out), then 가열하다 (heat);
+  the device, which finds no meaning inside a longer word, ranks the rest the same way. The Korean advanced levels are
+  now called Advanced 1 (the 2,000 most frequent) and Advanced 2, short enough for the level chip.
 - German nouns whose meanings differ in gender or plural show each meaning with its own article and plural: *das
   Gehalt, die Gehälter* is the salary and *der Gehalt, die Gehalte* the content, *die Bank, die Banken* the bank and
   *die Bänke* the bench, *der See* the lake and *die See* the sea. Before, every meaning took the first entry's
@@ -419,3 +425,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   readers (Chinese and Japanese); level badges keep a long note in parentheses ("OpenRussian levels (not official ТРКИ
   levels)"); Setup lists the server's languages by name and opens another device on the language picked; and the
   skip link no longer leaves a grey smudge in the top-left corner.
+- A German noun whose meanings differ in gender shows them apart: the reader popup names each meaning's article and
+  plural (*der Gehalt, die Gehalte* · *das Gehalt, die Gehälter*), a card accepts either article and is not coloured
+  by one, and a course word that names its article line (Gehalt the salary) gets a card with only that line, its
+  meanings and its article. Before, the first entry's article stood for all of them.

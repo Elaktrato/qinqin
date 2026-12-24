@@ -64,7 +64,7 @@ var bundledCourseList = []bundledCourse{
 }
 
 // TestBundledCourses checks the shipped course packs without a database: each loads and passes the import check, is
-// CC BY 4.0 and credits the project, names a bundled level scheme, references only lessons of the bundled grammar
+// CC BY-SA 4.0 and credits the project, names a bundled level scheme, references only lessons of the bundled grammar
 // pack and every lesson of a level its section covers once, introduces only characters of the bundled character
 // list, and has a reading text with an English translation in every unit of its fully written sections and none
 // elsewhere, and, where the course names them, every title, note and translation in each of its languages. The real
@@ -77,8 +77,8 @@ func TestBundledCourses(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if p.Manifest.ID != b.id || p.Manifest.Language != b.language || p.Manifest.License != "CC-BY-4.0" ||
-				!strings.Contains(p.Manifest.Attribution, "qinqin contributors, CC BY 4.0") ||
+			if p.Manifest.ID != b.id || p.Manifest.Language != b.language || p.Manifest.License != "CC-BY-SA-4.0" ||
+				!strings.Contains(p.Manifest.Attribution, "qinqin contributors, CC BY-SA 4.0") ||
 				!strings.Contains(strings.ToLower(p.Manifest.Attribution), "reviewed by agents") {
 				t.Fatalf("manifest: %+v", p.Manifest)
 			}

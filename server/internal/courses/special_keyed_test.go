@@ -137,3 +137,59 @@ func TestListedWordKeyReading(t *testing.T) {
 		t.Errorf("上手|じょうず keyed to the うわて entry = %d, want the じょうず entry %d (not %d)", got, jouzu, uwate)
 	}
 }
+
+// A German listed word that names an article line ("Gehalt|das Gehalt, die Gehälter") pins it: the word's card shows
+// that noun entry's meanings and article. A dictionary that lists other genders with the same plural (das/der) still
+// matches by the plural; a line no reading has leaves the word out.
+func TestListedWordArticlePin(t *testing.T) {
+	ctx := context.Background()
+	db := dbtest.Open(t)
+	res, err := db.Exec(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at) VALUES ('d','d','1','x','x','2026-01-01T00:00:00Z')`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dict, _ := res.LastInsertId()
+	st := lexicon.Store{DB: db}
+	put := func(form string, articles ...string) {
+		t.Helper()
+		e := &lexicon.Entry{Language: "de", Kind: "word", Key: form, Forms: []lexicon.Form{{Text: form}}}
+		for i, a := range articles {
+			e.Readings = append(e.Readings, lexicon.Reading{Type: "article", Value: a, Ord: i})
+			e.Senses = append(e.Senses, lexicon.Sense{Glosses: []string{a}, Tags: []string{lexicon.TagReading + a}})
+		}
+		if _, err := st.Put(ctx, e, dict); err != nil {
+			t.Fatal(err)
+		}
+	}
+	put("Gehalt", "der Gehalt, die Gehalte", "das/der Gehalt, die Gehälter")
+	put("Bank", "die Bank, die Bänke", "die Bank, die Banken")
+	put("Haus", "das Haus, die Häuser")
+
+	raw := []byte(`{"version": 1, "language": "de", "title": {"en": "T"}, "kind": "special", "checkpoints": {"lesson": {"questions": 5}, "unit": {"questions": 10}},
+		"sections": [{"id": "s", "level": null, "title": {"en": "S"}, "units": [{"id": "u", "title": {"en": "U"}, "words": [
+			"Gehalt|das Gehalt, die Gehälter", "Bank|die Bank, die Banken", "Haus", "Haus|das Haus, die Hause"]}]}]}`)
+	c, err := Parse(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	in := Input{}
+	if _, err := resolveListed(ctx, st, c, &in); err != nil {
+		t.Fatal(err)
+	}
+	for w, want := range map[string]string{"Gehalt|das Gehalt, die Gehälter": "das/der Gehalt, die Gehälter", "Bank|die Bank, die Banken": "die Bank, die Banken"} {
+		if got := in.Listed[w]; got.Pin != want || got.Reading != want {
+			t.Errorf("%s: reading %q, pin %q, want both %q", w, got.Reading, got.Pin, want)
+		}
+	}
+	if got := in.Listed["Haus"]; got.Pin != "" || got.Reading != "das Haus, die Häuser" {
+		t.Errorf("Haus: reading %q, pin %q, want its line and no pin", got.Reading, got.Pin)
+	}
+	if _, ok := in.Listed["Haus|das Haus, die Hause"]; ok {
+		t.Error("a line the entry does not have resolved")
+	}
+	var served map[string]any
+	b, _ := json.Marshal(Fill(c, in).Sections[0].Units[0].Words[0])
+	if err := json.Unmarshal(b, &served); err != nil || served["pin"] != "das/der Gehalt, die Gehälter" {
+		t.Errorf("served word %s", b)
+	}
+}

@@ -517,7 +517,7 @@
 	"reader.source.results": "{count, plural, other {#件}}",
 	"reader.sources.allLanguages": "すべての言語を表示",
 	"reader.sources.already": "『{title}』はすでにこのライブラリにあります。",
-	"reader.sources.attribution": "レベル別読み物はqinqinのために書かれたものです（CC BY 4.0）。文章の出典は青空文庫（パブリックドメインの作品のみ）とProject Gutenberg（米国でパブリックドメイン）です。",
+	"reader.sources.attribution": "レベル別読み物はqinqinのために書かれたものです（CC BY-SA 4.0）。文章の出典は青空文庫（パブリックドメインの作品のみ）とProject Gutenberg（米国でパブリックドメイン）です。",
 	"reader.sources.back": "ライブラリに戻る",
 	"reader.sources.backToSuggestions": "おすすめに戻る",
 	"reader.sources.chooseWorkspace": "おすすめを見るには、ワークスペースを選んでください。",

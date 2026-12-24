@@ -4,7 +4,7 @@ Short stories, dialogues and informational texts written for qinqin at each leve
 ≈ HSK 1–4 (`hsk-words`), ≈ N5–N3 (`jlpt-words`) and the first three levels (A1–B1) of `de-levels`, `ru-levels`,
 `pt-levels`, `ms-levels`, `es-levels` and `lt-levels`, and the first two (Beginner, Intermediate) of `ko-levels`. Plan: `docs/superpowers/plans/2026-11-28-231-graded-readers.md`.
 Owner code: `server/internal/library/sources/graded` (Go). The texts are embedded project data
-(`server/internal/library/sources/graded/texts/{de,es,ja,ko,lt,ms,pt,ru,zh}.json`, CC BY 4.0, `NOTICE`, reviewed by agents acting as
+(`server/internal/library/sources/graded/texts/{de,es,ja,ko,lt,ms,pt,ru,zh}.json`, CC BY-SA 4.0, `NOTICE`, reviewed by agents acting as
 teachers: `REVIEW.md`); no pack type (record 0008; plan Ruling 2). The library source `graded` serves them; a text is
 added to a workspace's library as a book through `POST /api/library/sources/graded/import`: a short text as one chapter, a
 story in chapters with one chapter per story chapter.
@@ -19,7 +19,7 @@ story in chapters with one chapter per story chapter.
 
 One file per language: `version` 1, `language` (2–3 lowercase letters), `scheme` (the pack id of the word level list
 the levels belong to), `levels` (the scheme's level names as its pack writes them, in order; 1–12, distinct),
-`license` `CC-BY-4.0`, `attribution` (not empty), `humanReviewed` (false until the owner has read them), `texts`
+`license` `CC-BY-SA-4.0`, `attribution` (not empty), `humanReviewed` (false until the owner has read them), `texts`
 (at least one). Unknown keys are refused. A text:
 
 | Key | Rule |
@@ -83,5 +83,5 @@ book (`POST /api/library/sources/graded/import {sourceId, workspaceId}`, the sou
 
 The book: `title` the text's title, `author` `qinqin`, `source` `graded`, `sourceId` the text's id, `sourceUrl` empty,
 `attribution` `qinqin graded readers, <levelName>: written for qinqin and reviewed by agents acting as teachers, not
-yet by a person.`, `licenseNote` `CC BY 4.0, qinqin contributors`, one chapter titled with the title (a story: one chapter
+yet by a person.`, `licenseNote` `CC BY-SA 4.0, qinqin contributors`, one chapter titled with the title (a story: one chapter
 per story chapter, titled with the chapter's title), one paragraph a paragraph (plain runs, no ruby).
