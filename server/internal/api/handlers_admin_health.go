@@ -52,9 +52,12 @@ func (s *adminAPI) quickHealth(r *http.Request, dial func(ctx context.Context, n
 	st.mu.Lock()
 	gen := st.gen
 	st.mu.Unlock()
+	building := s.packagesBusy()
 	rep := doctor.Run(r.Context(), doctor.Env{DB: s.db, DataDir: s.dataDir, Roots: s.packRoots, Settings: s.doctorSet,
 		Now: s.now, Mode: doctor.Quick, Request: view, Dial: dial})
-	if r.Context().Err() == nil {
+	// Counts taken while the package builder works (a rebuild repair returns
+	// before its builds end) are not kept: they change when it is done.
+	if r.Context().Err() == nil && !building && !s.packagesBusy() {
 		st.mu.Lock()
 		if st.gen == gen {
 			st.last = healthCounts{at: s.now(), view: *view, summary: rep.Summary}
@@ -63,6 +66,10 @@ func (s *adminAPI) quickHealth(r *http.Request, dial func(ctx context.Context, n
 	}
 	return rep
 }
+
+// packagesBusy reports whether the package builder has work queued or
+// running.
+func (s *adminAPI) packagesBusy() bool { return s.packages != nil && s.packages.Busy() }
 
 // recentCounts returns the counts of a quick run for the same view within
 // dashboardHealthFresh of now.
