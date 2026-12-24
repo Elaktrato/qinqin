@@ -5,7 +5,7 @@ import { answerWith, requestOf } from '#lib/testing/contract.ts';
 import { dashboardHealth, type DashboardAnswer } from './dashboard';
 import { getHealth } from './adminHealth';
 
-// docs/contracts/dashboard (health null without a recent run) and docs/contracts/health (?fast=1).
+// docs/contracts/dashboard (healthRecent false without a recent run) and docs/contracts/health (?fast=1).
 describe('dashboard health counts', () => {
 	afterEach(() => {
 		vi.unstubAllGlobals();

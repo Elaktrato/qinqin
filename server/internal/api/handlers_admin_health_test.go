@@ -238,7 +238,7 @@ func runHealth(t *testing.T, base string, owner string, fast bool) (doctor.Repor
 }
 
 // The dashboard never runs the checks: it shows the counts of a quick run of the last five minutes (the Health
-// page's), else null, and the page asks the Health route. A fast run keeps no counts.
+// page's), else zeros with healthRecent false, and the page asks the Health route. A fast run keeps no counts.
 func TestDashboardReusesRecentHealthCounts(t *testing.T) {
 	db := dbtest.Open(t)
 	var mu sync.Mutex
@@ -248,7 +248,7 @@ func TestDashboardReusesRecentHealthCounts(t *testing.T) {
 	t.Cleanup(ts.Close)
 	owner := registerUser(t, ts.URL, "owner", "")
 	if got := dashboardHealth(t, ts.URL, owner); got != nil {
-		t.Fatalf("before any run: %+v, want null", got)
+		t.Fatalf("before any run: %+v, want none recent", got)
 	}
 	rep, pending := runHealth(t, ts.URL, owner, false)
 	if len(pending) != 0 {
@@ -270,7 +270,7 @@ func TestDashboardReusesRecentHealthCounts(t *testing.T) {
 	now = now.Add(5 * time.Minute)
 	mu.Unlock()
 	if got := dashboardHealth(t, ts.URL, owner); got != nil {
-		t.Errorf("after five minutes: %+v, want null", got)
+		t.Errorf("after five minutes: %+v, want none recent", got)
 	}
 	rep, _ = runHealth(t, ts.URL, owner, false)
 	if rep.Summary == first {
@@ -310,6 +310,6 @@ func TestDashboardHealthCountsFollowPackChanges(t *testing.T) {
 	// The builder is not running here, so the kicked reconcile stays queued: the builder is busy.
 	b.KickReconcile()
 	if got := dashboardHealth(t, ts.URL, owner); got != nil {
-		t.Errorf("after a pack change: %+v, want null", got)
+		t.Errorf("after a pack change: %+v, want none recent", got)
 	}
 }
