@@ -385,6 +385,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   standard Croatian where a meaning was Serbian or misspelt (*Kino* kino, not bioskop). 118 English and 255 Croatian
   corrections, reviewed by agents acting as teachers, not yet by a person; needs the new `dewiktionary-hr`, `de-hr-ai`
   and `enwiktionary-de-en` data.
+- German nouns that Wiktionary files as made from another word show their article: *der Lehrer*, *die Freundin*,
+  *der Fahrer*, *die Kollegin* (3,200 meanings in the English dictionary, and 420 words such as *Dienerin* that were
+  missing), and plural-only nouns show *die* in the Croatian ones (*die Leute*, *die Eltern*, *die Ferien*). A meaning
+  that is a plural of another word no longer takes the word's article (*Bilder*, the plural of *Bild*, is no "der
+  Bilder"). Needs the new `dewiktionary-hr`, `de-hr-ai` and `enwiktionary-de-en` data.
 - Setup removes the workspaces of the languages you did not pick also when the app had opened in one before Setup
   (a server with Chinese and Japanese installed kept an empty Japanese workspace beside the Spanish one picked).
 - A Starter card's word shows its grammar mark beside it, as the normal card does, in the languages whose cards mark
