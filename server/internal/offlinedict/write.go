@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync/atomic"
 
 	"qinqin/internal/datapkg"
 	"qinqin/internal/pack"
@@ -64,26 +65,64 @@ func (c *countWriter) Write(p []byte) (int, error) {
 
 // chunkWriter cuts the line stream into gzip files of about target compressed bytes, never inside a line, and
 // takes the content hash over every line.
+//
+// It runs in three stages, so a build uses three cores instead of one (a large dictionary took about 12 s, a
+// server with every language some 10 minutes for all its files): the caller's goroutine encodes and hashes the
+// lines (line), a packer goroutine compresses them and cuts the chunks, and an estimator goroutine takes the device
+// estimate. Lines travel in batches, in order, and each stage keeps the order, so the files, the chunks and the
+// estimate are byte for byte what one goroutine makes. The goroutines start with the first full batch; finish (or
+// abort) ends them.
 type chunkWriter struct {
 	dir    string
 	target int64
 	hasher *datapkg.ContentHasher
+	enc    *json.Encoder
+	buf    bytes.Buffer // the last line encoded
+	device *deviceEstimate
+
+	// The batch being filled: the lines' bytes and where each ends.
+	batch lineBatch
+	// work feeds the packer; nil until the first batch is sent. done closes when the packer and the estimator have
+	// ended; failed is set when the packer could not write, after its err (line then answers it, and the packer
+	// drains the rest).
+	work   chan lineBatch
+	done   chan struct{}
+	failed atomic.Bool
+	packer packer
+	// estimateErr is a panic of the device estimate, which fails the build like a packing error; the estimator
+	// writes it, the others read it after done.
+	estimateErr error
+}
+
+// lineBatch is a run of lines in order: data holds them, ends[i] is where line i ends. chunk and index, set by the
+// packer, are the chunk each line went into and its place in that chunk.
+type lineBatch struct {
+	data         []byte
+	ends         []int
+	chunk, index []int
+}
+
+// batchBytes is the size of the line batches the stages pass on.
+const batchBytes = 64 << 10
+
+// packer is the compressing stage: it owns the open chunk.
+type packer struct {
+	dir    string
+	target int64
 	chunks []Chunk
 	f      *os.File
 	cw     *countWriter
 	gz     *gzip.Writer
-	enc    *json.Encoder
-	buf    bytes.Buffer
-	device *deviceEstimate
 	lineN  int // the lines of the open chunk so far
 	// pending counts the uncompressed bytes since the last flush: deflate holds its output back, so the writer
 	// flushes every quarter target of input and then reads the compressed size (at most one flush past the target).
 	pending int64
+	err     error
 }
 
 func newChunkWriter(dir string, sub subject, target int64) *chunkWriter {
 	c := &chunkWriter{dir: dir, target: target, hasher: datapkg.NewContentHasher("qinqin-offline", sub.formatType(), FormatVersion),
-		device: newDeviceEstimate(sub)}
+		device: newDeviceEstimate(sub), packer: packer{dir: dir, target: target}}
 	c.enc = json.NewEncoder(&c.buf)
 	c.enc.SetEscapeHTML(false)
 	return c
@@ -91,6 +130,9 @@ func newChunkWriter(dir string, sub subject, target int64) *chunkWriter {
 
 // line writes one JSON array line.
 func (c *chunkWriter) line(v ...any) error {
+	if c.failed.Load() {
+		return c.packer.err // set before failed
+	}
 	c.buf.Reset()
 	if err := c.enc.Encode(v); err != nil { // Encode ends the line with \n
 		return err
@@ -98,80 +140,199 @@ func (c *chunkWriter) line(v ...any) error {
 	if _, err := c.hasher.Write(c.buf.Bytes()); err != nil {
 		return err
 	}
-	if c.f == nil {
-		if err := c.open(); err != nil {
+	c.batch.data = append(c.batch.data, c.buf.Bytes()...)
+	c.batch.ends = append(c.batch.ends, len(c.batch.data))
+	if len(c.batch.data) >= batchBytes {
+		c.send()
+	}
+	return nil
+}
+
+// send passes the filled batch to the packer, starting the stages on the first one.
+func (c *chunkWriter) send() {
+	if c.work == nil {
+		c.work, c.done = make(chan lineBatch, 4), make(chan struct{})
+		estimates := make(chan lineBatch, 4)
+		estimated := make(chan struct{})
+		go func() {
+			defer close(estimated)
+			for b := range estimates {
+				if c.estimateErr == nil {
+					c.estimateErr = c.estimate(b)
+				}
+			}
+		}()
+		go func() {
+			defer close(c.done)
+			defer func() { <-estimated }()
+			defer close(estimates)
+			for b := range c.work {
+				if c.packer.err != nil {
+					continue // drained: line answers the error
+				}
+				if err := c.packer.packSafe(&b); err != nil {
+					c.packer.err = err
+					c.failed.Store(true)
+					continue
+				}
+				estimates <- b
+			}
+		}()
+	}
+	c.work <- c.batch
+	c.batch = lineBatch{}
+}
+
+// wait sends what is left, ends the stages and answers the first error of a stage.
+func (c *chunkWriter) wait() error {
+	c.stop()
+	if c.packer.err != nil {
+		return c.packer.err
+	}
+	return c.estimateErr
+}
+
+// estimate adds the batch's lines to the device estimate. It runs on the estimator goroutine, outside the
+// recover of the build's caller, so a panic comes back as an error.
+func (c *chunkWriter) estimate(b lineBatch) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("offline: device estimate: %v", r)
+		}
+	}()
+	start := 0
+	for i, end := range b.ends {
+		c.device.add(b.data[start:end], b.chunk[i], b.index[i])
+		start = end
+	}
+	return nil
+}
+
+// packSafe is pack on the packer goroutine, outside the recover of the build's caller: a panic comes back as an
+// error.
+func (p *packer) packSafe(b *lineBatch) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("offline: packing a chunk: %v", r)
+			// The open chunk may be half-written: drop it without its gzip writer, so nothing touches it again.
+			if p.f != nil {
+				_ = p.f.Close() // the build fails with err
+			}
+			p.f, p.cw, p.gz = nil, nil, nil
+		}
+	}()
+	return p.pack(b)
+}
+
+// stop sends what is left and ends the stages.
+func (c *chunkWriter) stop() {
+	if len(c.batch.ends) > 0 {
+		c.send()
+	}
+	if c.work == nil {
+		return
+	}
+	close(c.work)
+	<-c.done
+	c.work = nil
+}
+
+// abort ends the stages after a failed build and closes the open chunk; the directory is removed by the caller.
+func (c *chunkWriter) abort() {
+	c.batch = lineBatch{}
+	c.stop()
+	_ = c.packer.close() // the build already failed; its error is the one reported
+}
+
+// pack compresses the batch's lines into the chunks, recording for each the chunk and place it took.
+func (p *packer) pack(b *lineBatch) error {
+	b.chunk, b.index = make([]int, len(b.ends)), make([]int, len(b.ends))
+	start := 0
+	for i, end := range b.ends {
+		line := b.data[start:end]
+		start = end
+		if p.f == nil {
+			if err := p.open(); err != nil {
+				return err
+			}
+		}
+		if _, err := p.gz.Write(line); err != nil {
 			return err
 		}
-	}
-	if _, err := c.gz.Write(c.buf.Bytes()); err != nil {
-		return err
-	}
-	c.device.add(c.buf.Bytes(), len(c.chunks), c.lineN)
-	c.lineN++
-	c.pending += int64(c.buf.Len())
-	if c.pending < max(c.target/4, 1) {
-		return nil
-	}
-	c.pending = 0
-	if err := c.gz.Flush(); err != nil {
-		return err
-	}
-	if c.cw.n >= c.target {
-		return c.close()
+		b.chunk[i], b.index[i] = len(p.chunks), p.lineN
+		p.lineN++
+		p.pending += int64(len(line))
+		if p.pending < max(p.target/4, 1) {
+			continue
+		}
+		p.pending = 0
+		if err := p.gz.Flush(); err != nil {
+			return err
+		}
+		if p.cw.n >= p.target {
+			if err := p.close(); err != nil {
+				return err
+			}
+		}
 	}
 	return nil
 }
 
 // open starts the next chunk.
-func (c *chunkWriter) open() error {
-	f, err := os.Create(filepath.Join(c.dir, chunkName(len(c.chunks))))
+func (p *packer) open() error {
+	f, err := os.Create(filepath.Join(p.dir, chunkName(len(p.chunks))))
 	if err != nil {
 		return err
 	}
-	c.f = f
-	c.cw = &countWriter{w: f, sum: sha256.New()}
-	gz, err := gzip.NewWriterLevel(c.cw, gzip.BestCompression)
+	p.f = f
+	p.cw = &countWriter{w: f, sum: sha256.New()}
+	gz, err := gzip.NewWriterLevel(p.cw, gzip.BestCompression)
 	if err != nil {
 		return err
 	}
-	c.gz = gz
+	p.gz = gz
 	return nil
 }
 
 // close ends the open chunk, if any.
-func (c *chunkWriter) close() error {
-	if c.f == nil {
+func (p *packer) close() error {
+	if p.f == nil {
 		return nil
 	}
-	err := c.gz.Close()
-	if serr := c.f.Sync(); err == nil {
+	err := p.gz.Close()
+	if serr := p.f.Sync(); err == nil {
 		err = serr
 	}
-	if cerr := c.f.Close(); err == nil {
+	if cerr := p.f.Close(); err == nil {
 		err = cerr
 	}
-	c.chunks = append(c.chunks, Chunk{SHA256: hex.EncodeToString(c.cw.sum.Sum(nil)), Bytes: c.cw.n})
-	c.f, c.cw, c.gz, c.pending, c.lineN = nil, nil, nil, 0, 0
+	p.chunks = append(p.chunks, Chunk{SHA256: hex.EncodeToString(p.cw.sum.Sum(nil)), Bytes: p.cw.n})
+	p.f, p.cw, p.gz, p.pending, p.lineN = nil, nil, nil, 0, 0
 	return err
 }
 
 // finish ends the file. A file without lines still has one chunk (an empty gzip member), so every ready file
-// has chunks and a client handles an empty dictionary like any other.
+// has chunks and a client handles an empty dictionary like any other. The device estimate is complete after it.
 func (c *chunkWriter) finish() (string, []Chunk, int64, error) {
-	if c.f == nil && len(c.chunks) == 0 {
-		if err := c.open(); err != nil {
+	if err := c.wait(); err != nil {
+		c.packer.close()
+		return "", nil, 0, err
+	}
+	p := &c.packer
+	if p.f == nil && len(p.chunks) == 0 {
+		if err := p.open(); err != nil {
 			return "", nil, 0, err
 		}
 	}
-	if err := c.close(); err != nil {
+	if err := p.close(); err != nil {
 		return "", nil, 0, err
 	}
 	sum, err := c.hasher.Sum()
 	var total int64
-	for _, ch := range c.chunks {
+	for _, ch := range p.chunks {
 		total += ch.Bytes
 	}
-	return sum, c.chunks, total, err
+	return sum, p.chunks, total, err
 }
 
 // jsonList decodes a stored JSON list column (flags, pos, tags, glosses, xrefs) into its canonical form; an empty

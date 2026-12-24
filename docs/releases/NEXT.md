@@ -377,6 +377,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   every visit, the admin Health page runs its checks in about 13 s instead of 20 s on a 2 GB database, and the admin
   dashboard shows the health counts of a check of the last five minutes instead of running every check again (it
   took 18 to 38 s).
+- Offline dictionary files build about twice as fast: compressing a file now runs beside reading the dictionary and
+  measuring the device size, so CEDICT's file takes about 5.5 s instead of 11 s. The files are the same as before.
 - Searching by a meaning ranks a word whose meaning holds what you typed as a whole word before one that only holds
   the letters inside a longer word: `eat` in a Korean workspace finds 먹다 (eat), then 외식하다 (eat out), then 가열하다 (heat);
   the device, which finds no meaning inside a longer word, ranks the rest the same way. The Korean advanced levels are
