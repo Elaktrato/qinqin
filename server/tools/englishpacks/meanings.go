@@ -64,7 +64,7 @@ func englishMeanings(lx *lexicon, st *meaningStats) []glossLine {
 }
 
 func fitGloss(g string, st *meaningStats) (string, bool) {
-	g = strings.TrimSpace(g)
+	g = strings.Join(strings.Fields(packkit.CleanText(g)), " ") // a newline inside a table's sense (black)
 	if g == "" {
 		return "", false
 	}
@@ -146,7 +146,7 @@ func tableSenses(l *lemma, lang string, st *meaningStats) [][]string {
 			}
 			continue
 		}
-		hint := strings.TrimSpace(t.Sense)
+		hint := strings.Join(strings.Fields(packkit.CleanText(t.Sense)), " ")
 		g := byHint[hint]
 		if g == nil {
 			g = &group{hint: hint}
@@ -224,7 +224,8 @@ func targetWord(t kTranslation, lang, pos string) (string, string) {
 	}
 	switch lang {
 	case "de":
-		if t.Code != "de" {
+		// kaikki gives Bavarian and the Alemannic, Franconian... lines the code de too (Huus, Chatz).
+		if t.Code != "de" || t.Lang != "" && t.Lang != "German" || hasAny(t.Tags, germanDialects) {
 			return "", "other language"
 		}
 		if pos == "noun" {
@@ -245,7 +246,22 @@ func targetWord(t kTranslation, lang, pos string) (string, string) {
 	return "", "other language"
 }
 
+// germanDialects are the tags of German translation lines in a dialect, not Standard German.
+var germanDialects = []string{"Alemannic-German", "Swiss-German", "Bavarian", "Austro-Bavarian", "Rhine-Franconian",
+	"Palatine", "Palatinate", "Franconian", "East-Franconian", "Swabian", "Low-German", "Central-Franconian",
+	"Ripuarian", "Kölsch", "Upper-Saxon", "Silesian", "Pennsylvania-German", "Hessian", "Berlinish", "dialectal"}
+
+// germanArticle is the article of a German noun's gender tag; none when the line names more than one gender.
 func germanArticle(tags []string) string {
+	n := 0
+	for _, g := range []string{"masculine", "feminine", "neuter"} {
+		if slices.Contains(tags, g) {
+			n++
+		}
+	}
+	if n != 1 {
+		return ""
+	}
 	switch {
 	case slices.Contains(tags, "masculine"):
 		return "der"

@@ -229,6 +229,7 @@ func TestPickIPA(t *testing.T) {
 		{"RP also tagged Standard Southern British", []kSound{s("/ˌsʌʊθ.ˈɪjst/", "British", "Southern", "Standard"), s("/bəˈnɑːnə/", "British", "Received-Pronunciation", "Southern", "Standard"), s("/bəˈnænə/", "General-American")}, "/bəˈnɑːnə/", "/bəˈnænə/"},
 		{"an untagged American line is no British reading", []kSound{s("/ˈbɹiːdɚ/")}, "", "/ˈbɹiːdɚ/"},
 		{"dialect and regional lines are never picked", []kSound{s("/sɪn/", "UK", "dialectal"), s("/ˈuːt/", "Northumbria", "UK"), s("/siːn/"), s("/dɹiːn/", "US", "dialectal")}, "/siːn/", ""},
+		{"UK shared with other countries", []kSound{s("/ɪz/", "Australia", "Canada", "UK", "US")}, "/ɪz/", ""},
 		{"ä is IPA", []kSound{s("/ˈäʊ̯t/", "Received-Pronunciation")}, "/ˈäʊ̯t/", ""},
 		{"UK and US line is both", []kSound{s("/ˈɛv.ɪ.dəns/", "UK", "US"), s("[ˈɛv.ɪ.ɾɪns]", "US")}, "/ˈɛv.ɪ.dəns/", ""},
 	} {
@@ -331,5 +332,25 @@ func TestFormsLead(t *testing.T) {
 		if got := formsLead(&c.l); got != c.want {
 			t.Errorf("formsLead(%s) = %v", c.l.word, got)
 		}
+	}
+}
+
+func TestTargetWordGerman(t *testing.T) {
+	for _, c := range []struct {
+		t    kTranslation
+		want string
+	}{
+		{kTranslation{Code: "de", Lang: "German", Word: "Haus", Tags: []string{"neuter"}}, "das Haus"},
+		{kTranslation{Code: "de", Lang: "German", Word: "Huus", Tags: []string{"Alemannic-German", "neuter"}}, ""},
+		{kTranslation{Code: "de", Lang: "Bavarian German", Word: "Haus"}, ""},
+		{kTranslation{Code: "de", Lang: "German", Word: "Katze", Tags: []string{"masculine", "feminine"}}, "Katze"},
+	} {
+		if got, _ := targetWord(c.t, "de", "noun"); got != c.want {
+			t.Errorf("targetWord(%+v) = %q, want %q", c.t, got, c.want)
+		}
+	}
+	var st meaningStats
+	if g, ok := fitGloss("(colour, see also dark-skinned\n) schwarz", &st); !ok || g != "(colour, see also dark-skinned ) schwarz" {
+		t.Errorf("fitGloss with a newline = %q %v", g, ok)
 	}
 }

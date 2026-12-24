@@ -241,8 +241,8 @@ func pickIPA(sounds []kSound) (rp, us string) {
 		switch {
 		case british && slices.Contains(s.Tags, "Received-Pronunciation"), !british && slices.Contains(s.Tags, "General-American"):
 			return 4
-		case hasAny(s.Tags, main) && !hasAny(s.Tags, offStandard):
-			return 3
+		case hasAny(s.Tags, main) && !hasAny(s.Tags, dialectTags):
+			return 3 // UK beside Canada, Australia... (is, fix, two): the countries share it
 		case hasAny(s.Tags, offStandard):
 			return 0
 		case british && len(s.Tags) == 0 && !looksAmerican(s.IPA), !british && len(s.Tags) == 0 && looksAmerican(s.IPA):

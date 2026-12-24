@@ -50,6 +50,7 @@ type kForm struct {
 // English sense it translates) and its tags (gender, script, region).
 type kTranslation struct {
 	Code  string   `json:"code"`
+	Lang  string   `json:"lang"`
 	Word  string   `json:"word"`
 	Sense string   `json:"sense"`
 	Tags  []string `json:"tags"`
