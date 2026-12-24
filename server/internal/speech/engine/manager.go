@@ -178,6 +178,20 @@ func (pk Pack) dictLoad() (loadRequest, error) {
 type loads struct {
 	full loadRequest
 	dict *loadRequest
+	// bare: the request needs nothing loaded (Piper's phonemize). The running
+	// sidecar answers it whatever it has loaded; one is started without a
+	// load, so a Piper cache hit never brings the model back.
+	bare bool
+}
+
+// slotKey is the slot a load runs in: one per language, and one per Piper
+// voice (each its own pack), so two voices of a language do not take turns
+// replacing each other's model in one process.
+func (ls loads) slotKey(lang string) string {
+	if ls.full.Vits != "" {
+		return lang + "\x00" + ls.full.Vits
+	}
+	return lang
 }
 
 // Options are the manager's settings (internal/config's Speech).
@@ -198,8 +212,9 @@ type Options struct {
 	Logf func(format string, a ...any)
 }
 
-// Manager runs the sidecars, one per language. Its methods are safe for
-// concurrent use; requests to one language are serialized.
+// Manager runs the sidecars, one per language (one per voice for Piper
+// packs). Its methods are safe for concurrent use; requests to one sidecar
+// are serialized.
 type Manager struct {
 	st  Status
 	opt Options
@@ -211,7 +226,7 @@ type Manager struct {
 	wg      sync.WaitGroup // request and idle goroutines
 }
 
-// slot is one language's sidecar.
+// slot is one language's sidecar (one Piper voice's).
 type slot struct {
 	lang string
 	// sem serializes the use of the sidecar: requests, the start and the
@@ -258,8 +273,12 @@ func (m *Manager) Available() bool { return m != nil && m.st.Available }
 func (m *Manager) Running(lang string) bool {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	s := m.slots[lang]
-	return s != nil && s.p != nil && !s.p.exited()
+	for _, s := range m.slots {
+		if s.lang == lang && s.p != nil && !s.p.exited() {
+			return true
+		}
+	}
+	return false
 }
 
 // Samples is a synthesis: the float32 samples and how many are not finite.
@@ -352,10 +371,11 @@ func (m *Manager) call(ctx context.Context, lang string, load loads, req any, wa
 		m.mu.Unlock()
 		return answer{}, nil, ErrClosed
 	}
-	s := m.slots[lang]
+	key := load.slotKey(lang)
+	s := m.slots[key]
 	if s == nil {
 		s = &slot{lang: lang, sem: make(chan struct{}, 1)}
-		m.slots[lang] = s
+		m.slots[key] = s
 	}
 	m.wg.Add(1)
 	m.mu.Unlock()
@@ -422,6 +442,9 @@ func (m *Manager) ensure(s *slot, ls loads) (*proc, error) {
 		m.drop(s, p, errCrashed)
 		p = nil
 	}
+	if ls.bare && p != nil {
+		return p, nil
+	}
 	if p != nil && p.pack != ls.full.files() {
 		// It holds another pack's files: a sidecar with this pack's
 		// replaces it.
@@ -442,6 +465,9 @@ func (m *Manager) ensure(s *slot, ls loads) (*proc, error) {
 		if p, err = m.start(s, ls.full); err != nil {
 			return nil, err
 		}
+	}
+	if ls.bare {
+		return p, nil
 	}
 	sent, err := p.local(load)
 	if err != nil {

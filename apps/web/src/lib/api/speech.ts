@@ -21,7 +21,10 @@ export interface SpeechPack {
 export interface SpeechLanguage {
 	lang: string;
 	voices: SpeechVoice[];
+	/** The language's first pack: it speaks a voice that is not installed. */
 	pack: SpeechPack;
+	/** Each listed voice's pack (api.json status.packs), for the credit of the voice that speaks; absent: `pack`. */
+	packs?: Partial<Record<SpeechVoice, SpeechPack>>;
 }
 
 /** GET /api/speech: whether the server offers the natural voice, and for which languages. */
@@ -72,12 +75,14 @@ function readLanguage(raw: unknown): SpeechLanguage | null {
 	if (typeof o.lang !== 'string' || o.lang === '') return null;
 	const voices = Array.isArray(o.voices) ? o.voices.filter(isVoice) : [];
 	if (voices.length === 0) return null;
-	const p = o.pack !== null && typeof o.pack === 'object' ? (o.pack as Record<string, unknown>) : {};
-	return {
-		lang: o.lang,
-		voices,
-		pack: { id: str(p.id), version: str(p.version), licence: str(p.licence), attribution: str(p.attribution) }
+	const readPack = (raw: unknown): SpeechPack => {
+		const p = raw !== null && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+		return { id: str(p.id), version: str(p.version), licence: str(p.licence), attribution: str(p.attribution) };
 	};
+	const rawPacks = o.packs !== null && typeof o.packs === 'object' ? (o.packs as Record<string, unknown>) : {};
+	const packs: Partial<Record<SpeechVoice, SpeechPack>> = {};
+	for (const v of voices) if (rawPacks[v] !== undefined) packs[v] = readPack(rawPacks[v]);
+	return { lang: o.lang, voices, pack: readPack(o.pack), packs };
 }
 
 /**

@@ -169,9 +169,11 @@ export class NaturalVoice implements NaturalSpeech {
 		return languageOf(this.status, lang) !== null;
 	}
 
-	/** The pack behind `lang`'s voice (for the credit), or null. */
-	pack(lang: string): SpeechLanguage['pack'] | null {
-		return languageOf(this.status, lang)?.pack ?? null;
+	/** The pack that speaks `voice` in `lang` (for the credit): the voice's own, else the language's first; or null. */
+	pack(lang: string, voice?: SpeechVoice): SpeechLanguage['pack'] | null {
+		const language = languageOf(this.status, lang);
+		if (language === null) return null;
+		return (voice === undefined ? undefined : language.packs?.[voice]) ?? language.pack;
 	}
 
 	/** usable: a play may try the natural voice for `lang` now (offered, chosen, online, not cooling down). */

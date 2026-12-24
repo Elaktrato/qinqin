@@ -12,6 +12,7 @@ import (
 	"qinqin/internal/lexicon"
 	"qinqin/internal/overlay"
 	"qinqin/internal/speech"
+	"qinqin/internal/speechpack"
 )
 
 // maxNaturalVoiceBody caps the POST /api/speech body (api.json limits.maxBodyBytes).
@@ -72,9 +73,10 @@ type speechPackBody struct {
 
 // speechStatusLanguage is one language the natural voice speaks.
 type speechStatusLanguage struct {
-	Lang   string         `json:"lang"`
-	Voices []string       `json:"voices"`
-	Pack   speechPackBody `json:"pack"`
+	Lang   string                    `json:"lang"`
+	Voices []string                  `json:"voices"`
+	Pack   speechPackBody            `json:"pack"`
+	Packs  map[string]speechPackBody `json:"packs"`
 }
 
 // speechStatusBody is GET /api/speech (api.json status.keys).
@@ -95,10 +97,16 @@ func (s *speechAPI) handleSpeechStatus(w http.ResponseWriter, r *http.Request) {
 	}
 	out := speechStatusBody{Enabled: st.Enabled, Languages: []speechStatusLanguage{}, MaxTextRunes: speech.MaxTextRunes}
 	if st.Enabled {
+		body := func(p speechpack.Ready) speechPackBody {
+			return speechPackBody{ID: p.PackID, Version: p.Version, Licence: p.License, Attribution: p.Attribution}
+		}
 		for _, l := range st.Languages {
-			p := l.Pack
+			packs := map[string]speechPackBody{}
+			for _, v := range l.Voices {
+				packs[v] = body(l.Packs[v])
+			}
 			out.Languages = append(out.Languages, speechStatusLanguage{Lang: l.Lang, Voices: l.Voices,
-				Pack: speechPackBody{ID: p.PackID, Version: p.Version, Licence: p.License, Attribution: p.Attribution}})
+				Pack: body(l.Pack), Packs: packs})
 		}
 	}
 	writeJSON(w, http.StatusOK, out)

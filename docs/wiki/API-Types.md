@@ -6256,6 +6256,7 @@ interface SpeechStatusLanguage {
 	lang: string;
 	voices: string[];
 	pack: SpeechPackBody;
+	packs: Record<string, SpeechPackBody>;
 }
 ```
 

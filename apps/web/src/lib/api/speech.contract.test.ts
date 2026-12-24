@@ -21,7 +21,7 @@ import {
 // test (server/internal/api, the speech routes) answers the same fixture.
 
 const STATUS = { enabled: true, languages: true, maxTextRunes: true } as const;
-const LANGUAGE = { lang: true, voices: true, pack: true } as const;
+const LANGUAGE = { lang: true, voices: true, pack: true, packs: true } as const;
 const PACK = { id: true, version: true, licence: true, attribution: true } as const;
 
 const on: Wire<SpeechStatus> = fx.status.answers[0].answer;
@@ -106,6 +106,8 @@ describe('speech api.json: the status', () => {
 			expect(keys(l.pack)).toEqual(members<SpeechPack>(PACK));
 			expect(keys(l.pack).sort()).toEqual([...fx.status.packKeys].sort());
 			expect(l.voices).toEqual(['female', 'male']);
+			expect(Object.keys(l.packs ?? {})).toEqual(l.voices);
+			for (const v of l.voices) expect(l.packs?.[v as SpeechVoice]).toEqual(l.pack);
 		}
 	});
 

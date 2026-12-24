@@ -18,9 +18,9 @@
  },
  "status": {
   "route": "GET /api/speech",
-  "_doc": "enabled is false when the engine is missing, QINQIN_SECRET is unusable, no speech pack is installed or the administrator's switch is off; languages is then []. languages: one row per language with an installed pack, sorted by lang; voices: [\"female\", \"male\"] for a Kokoro pack, and for a Piper language (one pack per voice) the voices of its installed packs, female first; pack {id, version, licence, attribution} for the credit (a Piper language: its first pack by id, the one that speaks when the voice asked for is not installed). A client asks for the learner's voice even when it is not listed, and the server speaks with that first pack. maxTextRunes repeats limits.maxTextRunes. A client hides every natural-voice control unless enabled is true and its language is listed.",
+  "_doc": "enabled is false when the engine is missing, QINQIN_SECRET is unusable, no speech pack is installed or the administrator's switch is off; languages is then []. languages: one row per language with an installed pack, sorted by lang; voices: [\"female\", \"male\"] for a Kokoro pack, and for a Piper language (one pack per voice) the voices of its installed packs, female first; pack {id, version, licence, attribution}: the language's first pack by id, the one that speaks when the voice asked for is not installed; packs: each listed voice's pack (the same pack for both Kokoro voices), for the credit of the voice that speaks. A client asks for the learner's voice even when it is not listed, and the server speaks with that first pack. maxTextRunes repeats limits.maxTextRunes. A client hides every natural-voice control unless enabled is true and its language is listed.",
   "keys": ["enabled", "languages", "maxTextRunes"],
-  "languageKeys": ["lang", "voices", "pack"],
+  "languageKeys": ["lang", "voices", "pack", "packs"],
   "packKeys": ["id", "version", "licence", "attribution"],
   "answers": [
    {
@@ -28,8 +28,8 @@
     "answer": {
      "enabled": true,
      "languages": [
-      {"lang": "ja", "voices": ["female", "male"], "pack": {"id": "kokoro-ja", "version": "1.0-1939ad2a", "licence": "Apache-2.0 AND BSD-3-Clause", "attribution": "Kokoro-82M v1.0 by hexgrad (ONNX: onnx-community); naist-jdic (NAIST) via jpreprocess"}},
-      {"lang": "zh", "voices": ["female", "male"], "pack": {"id": "kokoro-zh", "version": "1.1-zh-6cc0f0d2", "licence": "Apache-2.0", "attribution": "Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData"}}
+      {"lang": "ja", "voices": ["female", "male"], "pack": {"id": "kokoro-ja", "version": "1.0-1939ad2a", "licence": "Apache-2.0 AND BSD-3-Clause", "attribution": "Kokoro-82M v1.0 by hexgrad (ONNX: onnx-community); naist-jdic (NAIST) via jpreprocess"}, "packs": {"female": {"id": "kokoro-ja", "version": "1.0-1939ad2a", "licence": "Apache-2.0 AND BSD-3-Clause", "attribution": "Kokoro-82M v1.0 by hexgrad (ONNX: onnx-community); naist-jdic (NAIST) via jpreprocess"}, "male": {"id": "kokoro-ja", "version": "1.0-1939ad2a", "licence": "Apache-2.0 AND BSD-3-Clause", "attribution": "Kokoro-82M v1.0 by hexgrad (ONNX: onnx-community); naist-jdic (NAIST) via jpreprocess"}}},
+      {"lang": "zh", "voices": ["female", "male"], "pack": {"id": "kokoro-zh", "version": "1.1-zh-6cc0f0d2", "licence": "Apache-2.0", "attribution": "Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData"}, "packs": {"female": {"id": "kokoro-zh", "version": "1.1-zh-6cc0f0d2", "licence": "Apache-2.0", "attribution": "Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData"}, "male": {"id": "kokoro-zh", "version": "1.1-zh-6cc0f0d2", "licence": "Apache-2.0", "attribution": "Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData"}}}
      ],
      "maxTextRunes": 200
     }

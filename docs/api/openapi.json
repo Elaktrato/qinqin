@@ -14983,12 +14983,19 @@
 					},
 					"pack": {
 						"$ref": "#/components/schemas/SpeechPackBody"
+					},
+					"packs": {
+						"additionalProperties": {
+							"$ref": "#/components/schemas/SpeechPackBody"
+						},
+						"type": "object"
 					}
 				},
 				"required": [
 					"lang",
 					"voices",
-					"pack"
+					"pack",
+					"packs"
 				],
 				"type": "object"
 			},

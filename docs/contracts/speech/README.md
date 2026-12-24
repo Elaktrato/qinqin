@@ -66,7 +66,7 @@ white space collapsed to one space) and then counts code points (at most 200) an
 two pads; Kokoro's own limit is 510). With `entryId` the server reads the entry's written form and its first reading
 of the language after the same visibility check as `GET /api/entries/{id}` (a hidden entry is 404 `not_found`).
 
-The limits are in `api.json` `limits`: one synthesis per sidecar at a time and one sidecar per language; per user one
+The limits are in `api.json` `limits`: one synthesis per sidecar at a time and one sidecar per language (per voice for the Piper voices, each its own pack; a `phonemize` loads no model); per user one
 request in flight (a second waits behind it); a global queue of 16 waiting requests that wait at most 15 s
 (then 503 `speech_busy` with `Retry-After: 5`); a synthesis timeout of 30 s (the sidecar is killed and restarted on
 the next request); per user and rolling hour 120 new syntheses (cache misses) and 1,200 requests in all. A rate limit

@@ -36,6 +36,13 @@ func TestStatusMergesThePiperVoices(t *testing.T) {
 	if de := got["de"]; !slices.Equal(de.Voices, []string{"female", "male"}) || de.Pack.PackID != "piper-de-kerstin" {
 		t.Errorf("de: %+v", de)
 	}
+	// Each voice credits its own pack.
+	if de := got["de"]; de.Packs["female"].PackID != "piper-de-kerstin" || de.Packs["male"].PackID != "piper-de-thorsten" {
+		t.Errorf("de packs: %+v", de.Packs)
+	}
+	if ja := got["ja"]; ja.Packs["female"].PackID != ja.Pack.PackID || ja.Packs["male"].PackID != ja.Pack.PackID {
+		t.Errorf("ja packs: %+v", ja.Packs)
+	}
 	if en := got["en"]; !slices.Equal(en.Voices, []string{"female"}) {
 		t.Errorf("en: %+v", en)
 	}

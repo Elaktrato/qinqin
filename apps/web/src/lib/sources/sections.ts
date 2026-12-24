@@ -172,15 +172,21 @@ export function speechSection(
 	credits: readonly SourceCredit[]
 ): { table: PackTable; offered: boolean; credits: CreditView[] } {
 	const languages = status?.enabled ? status.languages : [];
+	// Every pack once: a Kokoro language has one, a Piper language one per installed voice.
+	const packs = languages.flatMap((l) =>
+		[l.pack, ...Object.values(l.packs ?? {})]
+			.filter((p, i, all) => all.findIndex((q) => q.id === p.id) === i)
+			.map((p) => ({ lang: l.lang, p }))
+	);
 	const table = packTable(
 		'speech',
-		languages.map((l, i) => ({
+		packs.map(({ lang, p }, i) => ({
 			id: i,
-			name: l.pack.id,
-			language: l.lang,
-			version: l.pack.version,
-			license: l.pack.licence,
-			attribution: l.pack.attribution
+			name: p.id,
+			language: lang,
+			version: p.version,
+			license: p.licence,
+			attribution: p.attribution
 		}))
 	);
 	return { table, offered: languages.length > 0, credits: credits.map(creditView) };

@@ -92,7 +92,7 @@ The rules that follow:
   `server/internal/speech/`: the Japanese and Chinese front ends (a port of misaki, Apache-2.0, in
   `server/internal/speech/frontend/`), Kokoro's tokens and voice style, the quality guard, WAV, the clip cache, the
   queue and the limits.
-- **The boundary is narrow.** The `Manager` (`NewManager`) starts one process per language on its first request, with
+- **The boundary is narrow.** The `Manager` (`NewManager`) starts one process per language (one per voice for Piper packs) on its first request, with
   an empty environment except `ORT_DYLIB_PATH`, in `/`, with no arguments; it opens the pack's files itself
   (`openPack`, `server/internal/speech/engine/packfiles.go`) and hands them over as descriptors from fd 3 on, which a load names `/proc/self/fd/N`, so the
   process needs no access to the data directory and runs as the helpers' user (#622, `server/internal/helperproc`); frames are size-capped on both sides; a request is killed after 30 seconds, a

@@ -14,8 +14,9 @@ const MaxVITSIDs = 2048
 var espeakVoice = regexp.MustCompile(`^[a-z][a-z0-9-]{1,31}$`)
 
 // Phonemize reads text with the espeak-ng voice of a Piper pack and
-// returns espeak-ng's clauses. It runs on lang's sidecar with pk loaded (the
-// synthesis that follows needs the model anyway).
+// returns espeak-ng's clauses. It runs on the voice's sidecar and needs no
+// model: a running sidecar answers whatever it has loaded, and one started
+// for it loads nothing (a cache hit needs no synthesis).
 func (m *Manager) Phonemize(ctx context.Context, lang string, pk Pack, voice, text string) ([]Clause, error) {
 	if !m.st.Piper() {
 		return nil, ErrUnavailable
@@ -33,7 +34,7 @@ func (m *Manager) Phonemize(ctx context.Context, lang string, pk Pack, voice, te
 	if err != nil {
 		return nil, err
 	}
-	a, _, err := m.call(ctx, lang, loads{full: full}, phonemizeRequest{Type: "phonemize", Voice: voice, Text: text}, "phonemes")
+	a, _, err := m.call(ctx, lang, loads{full: full, bare: true}, phonemizeRequest{Type: "phonemize", Voice: voice, Text: text}, "phonemes")
 	if err != nil {
 		return nil, err
 	}

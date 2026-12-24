@@ -16,7 +16,8 @@ import (
 )
 
 // languages merges the ready packs into one row per language: the voices
-// its packs give (female first) and its first pack for the credit. A Piper
+// its packs give (female first), each voice's pack and its first pack (the
+// one that speaks a voice that is not installed). A Piper
 // voice is left out when the engine cannot serve Piper voices.
 func languages(ready []speechpack.Ready, piperOK bool) []Language {
 	var out []Language
@@ -25,12 +26,13 @@ func languages(ready []speechpack.Ready, piperOK bool) []Language {
 			continue
 		}
 		if len(out) == 0 || out[len(out)-1].Lang != r.Language {
-			out = append(out, Language{Lang: r.Language, Pack: r})
+			out = append(out, Language{Lang: r.Language, Pack: r, Packs: map[string]speechpack.Ready{}})
 		}
 		l := &out[len(out)-1]
 		for _, v := range r.Voices {
 			if !slices.Contains(l.Voices, v) {
 				l.Voices = append(l.Voices, v)
+				l.Packs[v] = r
 			}
 		}
 		slices.SortFunc(l.Voices, func(a, b string) int { return voiceOrder(a) - voiceOrder(b) })

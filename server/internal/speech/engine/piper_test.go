@@ -19,8 +19,8 @@ func piperPack(t *testing.T) Pack {
 	return Pack{Dir: dir, Vits: "voice.onnx"}
 }
 
-// A Piper pack loads its model alone (as a descriptor), phonemizes and
-// synthesizes on the language's sidecar.
+// A Piper pack phonemizes without a load (a cache hit needs no model), then
+// loads its model alone (as a descriptor) for the synthesis.
 func TestPiperPhonemizeAndSynth(t *testing.T) {
 	logPath := filepath.Join(t.TempDir(), "fake.log")
 	m, _ := newTestManager(t, fake(t, "--log", logPath), Options{})
@@ -39,10 +39,10 @@ func TestPiperPhonemizeAndSynth(t *testing.T) {
 		t.Fatalf("%d samples, %v", len(s.Values), err)
 	}
 	_, reqs := fakeLog(t, logPath)
-	if got := requestTypes(reqs); !slices.Equal(got, []string{"load", "phonemize", "synth"}) {
+	if got := requestTypes(reqs); !slices.Equal(got, []string{"phonemize", "load", "synth"}) {
 		t.Errorf("requests %v", got)
 	}
-	if v, _ := reqs[0]["load"].(map[string]any)["vits"].(string); v != "/proc/self/fd/3" {
+	if v, _ := reqs[1]["load"].(map[string]any)["vits"].(string); v != "/proc/self/fd/3" {
 		t.Errorf("the load names %q, not the first descriptor", v)
 	}
 	// A Kokoro synth on a Piper pack is refused before anything is sent,
@@ -72,6 +72,39 @@ func TestPiperPhonemizeAndSynth(t *testing.T) {
 		if err := call(); !errors.Is(err, ErrBadRequest) {
 			t.Errorf("%s: %v", name, err)
 		}
+	}
+}
+
+// Two voices of one language (two Piper packs) each have their own sidecar:
+// a request for one never stops the other, and a phonemize for a running
+// voice reuses its loaded process.
+func TestPiperVoicesHaveTheirOwnSidecars(t *testing.T) {
+	logPath := filepath.Join(t.TempDir(), "fake.log")
+	m, _ := newTestManager(t, fake(t, "--log", logPath), Options{})
+	female, male := piperPack(t), piperPack(t)
+	ctx := context.Background()
+	ids := []int{1, 0, 20, 0, 2}
+	scales := [3]float64{0.5, 1, 0.333}
+	for _, step := range []func() error{
+		func() error { _, err := m.SynthVITS(ctx, "de", female, ids, scales); return err },
+		func() error { _, err := m.Phonemize(ctx, "de", male, "de", "Hallo."); return err },
+		func() error { _, err := m.SynthVITS(ctx, "de", male, ids, scales); return err },
+		func() error { _, err := m.Phonemize(ctx, "de", female, "de", "Hallo."); return err },
+		func() error { _, err := m.SynthVITS(ctx, "de", female, ids, scales); return err },
+	} {
+		if err := step(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	starts, reqs := fakeLog(t, logPath)
+	if len(starts) != 2 {
+		t.Errorf("%d sidecars started, want one per voice", len(starts))
+	}
+	if got := requestTypes(reqs); !slices.Equal(got, []string{"load", "synth", "phonemize", "load", "synth", "phonemize", "synth"}) {
+		t.Errorf("requests %v", got)
+	}
+	if !m.Running("de") {
+		t.Error("de is not reported running")
 	}
 }
 

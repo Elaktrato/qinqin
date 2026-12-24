@@ -240,6 +240,8 @@ type Language struct {
 	Lang   string
 	Voices []string
 	Pack   speechpack.Ready
+	// Packs is each voice's pack, for the credit of the voice that speaks.
+	Packs map[string]speechpack.Ready
 }
 
 // Status is the natural voice as a learner's client sees it: offered when
