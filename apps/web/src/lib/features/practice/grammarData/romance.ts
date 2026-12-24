@@ -7,6 +7,7 @@
 // native teachers (REVIEW-pt.md, REVIEW-es.md). A file with a problem is never used: the drills then have no items. The
 // words, genders, plurals and tables come from the installed pt-words or es-words at run time.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { EntryBaseRow } from '#lib/api/types.ts';
 import type { Tense } from '#lib/entry/inflection.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
@@ -213,8 +214,6 @@ export function takesMasculineArticle(
 	return data.stressedAArticle && gender === 'f' && startsWithStressedA(base);
 }
 
-const primary = (language: string): string => language.trim().toLowerCase().split(/[-_]/)[0];
-
 /**
  * takesBothArticles: a masculine noun of a language whose spec says so whose feminine forms name the word itself (el or
  * la cliente, líder, asistente, teniente): the gender drill leaves it out, never marking la wrong.
@@ -272,19 +271,19 @@ export function notForSpain(gloss: string): boolean {
  */
 export function drillGloss(language: string, glosses: readonly string[] | undefined): string {
 	const all = glosses ?? [];
-	const pick = primary(language) === 'es' ? all.find((g) => !notForSpain(g)) : undefined;
+	const pick = primaryLanguage(language) === 'es' ? all.find((g) => !notForSpain(g)) : undefined;
 	return pick ?? all[0] ?? '';
 }
 
 /** isRomanceDrillLanguage: whether a workspace language has a file of these drills (Portuguese, Spanish). */
 export function isRomanceDrillLanguage(language: string): boolean {
-	const p = primary(language);
+	const p = primaryLanguage(language);
 	return p === 'pt' || p === 'es';
 }
 
 /** loadRomanceDrillData: the grammar drills' data for a workspace language, or null for another language. */
 export async function loadRomanceDrillData(language: string): Promise<RomanceDrillData | null> {
-	switch (primary(language)) {
+	switch (primaryLanguage(language)) {
 		case 'pt':
 			return parseRomanceDrillData((await import('./pt.json')).default, PT_SPEC);
 		case 'es':

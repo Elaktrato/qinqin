@@ -3,6 +3,7 @@
 // type that cover the language, each decided by the client rule (packageAction), downloaded, checked whole
 // (checkPackage), read once (so a file the reader cannot read is never kept) and kept (PackageStore). Offline
 // preparation runs it; nothing else downloads a package.
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { Catalogue } from '../api/packages';
 import { checkPackage } from './check';
 import { IMAGES_FORMATS, readImagesPackage } from './imagesIndex';
@@ -47,7 +48,7 @@ export function syncLemmaRulesPackages(d: SyncImagesDeps): Promise<SyncImagesRes
 async function syncPackagesOf(t: KeptType, d: SyncImagesDeps): Promise<SyncImagesResult> {
 	const out: SyncImagesResult = { downloaded: [], removed: [], bytes: 0 };
 	// A profile code (zh-TW) asks for its primary language's packages.
-	const language = d.language.trim().toLowerCase().split(/[-_]/)[0] ?? '';
+	const language = primaryLanguage(d.language);
 	const catalogue = await d.catalogue();
 	if (catalogue === null) return out;
 	let kept = await d.store.list();

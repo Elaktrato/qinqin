@@ -1,6 +1,7 @@
 // The radical and part lookup's data (#71): GET /api/components (the
 // component index of a language) and GET /api/component-packs (credits).
 // Contract: docs/contracts/radicals/README.md.
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { api } from './client';
 import type { ComponentPack, ComponentPart, ComponentsResponse, LemmaPack } from './types';
 import type { ComponentsCache } from '../context/caches';
@@ -27,7 +28,7 @@ function decode(body: Partial<ComponentsResponse> | null): ComponentIndex {
  * subtag (`zh-TW` asks for `zh`), with the session.
  */
 export function fetchComponents(cache: ComponentsCache, code: string): Promise<ComponentIndex> {
-	const language = code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
+	const language = primaryLanguage(code);
 	const params = new URLSearchParams({ language });
 	return cache.load(language, () =>
 		api<Partial<ComponentsResponse> | null>(`/api/components?${params}`).then(decode)

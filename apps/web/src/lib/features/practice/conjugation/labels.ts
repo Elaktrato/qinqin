@@ -1,6 +1,7 @@
 // The names of the conjugation forms and families (catalogue keys, literal so the catalogue lint sees each one), and
 // of the families and slots of Korean and the table languages.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { Tense } from '#lib/entry/inflection.ts';
 import { tenseLabel } from '#lib/entry/tenseLabels.ts';
 import { tableLanguage } from '#lib/exercises/conjugationSettings.ts';
@@ -63,7 +64,7 @@ const KOREAN_SLOT_KEYS: Readonly<Record<string, MessageKey>> = {
 	so: 'practice.conjugation.slot.so'
 };
 
-const isKorean = (language: string) => language.trim().toLowerCase().split(/[-_]/)[0] === 'ko';
+const isKorean = (language: string) => primaryLanguage(language) === 'ko';
 
 /**
  * familyLabelOf: a family's name in a workspace language: a Japanese form family, a Korean speech level or the

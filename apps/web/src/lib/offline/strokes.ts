@@ -1,6 +1,7 @@
 // Stroke order from the kept stroke files (#455): the player asks the server first (lib/writing/strokeData.ts) and
 // reads the device's copy when that fails for a network reason. The stroke file of a language holds the object
 // `GET /hanzi/U<HEX>.json?lang=<language>` serves, byte for byte (docs/contracts/offline/README.md, line `k`).
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { OfflineDB } from './db';
 
 /**
@@ -8,7 +9,7 @@ import type { OfflineDB } from './db';
  * without a language, or when that file lacks it, from the only kept file. Null when none has it.
  */
 export async function offlineStroke(db: OfflineDB, char: string, lang?: string): Promise<unknown> {
-	const primary = (lang ?? '').trim().toLowerCase().split(/[-_]/)[0] ?? '';
+	const primary = primaryLanguage(lang ?? '');
 	if (primary !== '') {
 		const data = await db.stroke(primary, char);
 		if (data !== undefined) return data;

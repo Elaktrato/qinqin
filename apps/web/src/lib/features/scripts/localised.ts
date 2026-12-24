@@ -4,16 +4,12 @@
 // language of its first dictionary in the person's order, else the interface language. A language the text is not
 // written in reads as English.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { Localised } from './types';
-
-/** primary: the primary subtag of a language code (`de-AT` → `de`). */
-function primary(code: string): string {
-	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
 
 /** pick: the text in `language` when it is written in it, else the English. */
 export function pick(text: Localised, language: string): string {
-	const lang = primary(language);
+	const lang = primaryLanguage(language);
 	return Object.hasOwn(text, lang) && text[lang] !== '' ? text[lang] : text.en;
 }
 
@@ -46,7 +42,7 @@ export function meaningLanguage(
 	study: string,
 	interfaceLanguage: string
 ): string {
-	const own = dictionaries.filter((d) => primary(d.language) === primary(study));
+	const own = dictionaries.filter((d) => primaryLanguage(d.language) === primaryLanguage(study));
 	const first = order.map((id) => own.find((d) => d.id === id)).find((d) => d !== undefined) ?? own[0];
-	return first === undefined ? primary(interfaceLanguage) : primary(first.glossLanguage);
+	return first === undefined ? primaryLanguage(interfaceLanguage) : primaryLanguage(first.glossLanguage);
 }

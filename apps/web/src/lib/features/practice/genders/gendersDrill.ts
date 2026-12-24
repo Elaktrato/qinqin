@@ -5,6 +5,7 @@
 // its article, o or a (grammarData/pt.json), a Spanish one (#207) by el or la (grammarData/es.json; a feminine noun
 // that takes el, el agua, is never asked, nor a person noun whose feminine is the word itself, el or la cliente).
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { loadEntryBases } from '#lib/api/entryBases.ts';
 import { t } from '#lib/i18n/index.ts';
 import { drillAppliesTo } from '../applies';
@@ -42,7 +43,7 @@ async function optionsOf(language: string): Promise<GenderOptions | null> {
 
 /** The description of a workspace language whose nouns are asked by their article. */
 function describeGenders(language: string): string {
-	switch (language.trim().toLowerCase().split(/[-_]/)[0]) {
+	switch (primaryLanguage(language)) {
 		case 'pt':
 			return t('practice.genders.descriptionPt');
 		case 'es':
