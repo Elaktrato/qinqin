@@ -6,6 +6,7 @@
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { ChoiceGrid } from '#lib/ui/index.ts';
 	import type { PoliteTense } from './conjugate';
+	import { itemChoice } from '../choice.svelte';
 	import type { DrillQuestionProps } from '../types';
 	import { isRight, type PoliteFormItemData } from './items';
 
@@ -13,16 +14,10 @@
 
 	const data = $derived(item.data as PoliteFormItemData);
 	const lang = studyLang('ko');
-	let chosen = $state<{ key: string; choice: string } | null>(null);
-	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
-
-	function pick(choice: string): void {
-		if (answered || picked !== null) return;
-		chosen = { key: item.key, choice };
-		onAnswer({ mode: 'choose', grade: isRight(data, choice) ? 3 : 1, extra: { given: choice } });
-	}
-
-	const done = $derived(answered || picked !== null);
+	const answer = itemChoice(
+		() => ({ item, answered, onAnswer }),
+		(c) => isRight(data, c)
+	);
 	const TENSE_NAME: Record<PoliteTense, MessageKey> = {
 		present: 'practice.politeForms.tense.present',
 		past: 'practice.politeForms.tense.past'
@@ -37,12 +32,12 @@
 <ChoiceGrid
 	label={t('practice.politeForms.choicesLabel')}
 	{choices}
-	answered={done}
+	answered={answer.done}
 	right={data.answer}
-	{picked}
+	picked={answer.picked}
 	big
 	{lang}
-	onpick={pick}
+	onpick={answer.pick}
 />
 
 <style>
