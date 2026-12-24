@@ -260,3 +260,39 @@ Left as written: some shoulds would have put a chapter over the level (Russian �
 Findings for others: `ru-levels` B1 lacks many everyday verbs (петь, показывать, объяснять, садиться, начинаться,
 подниматься) and has мост and площадь above B1; `es-levels` reads "sus", "esa", "fina" and "rió" oddly (above the
 level or as other lemmas), and "baleias" in Portuguese as the verb "balear".
+
+## Stories in chapters: Lithuanian, Malay and Korean (2026-12-24)
+
+Eight more stories in chapters. Lithuanian (five chapters each): a day in Trakai with its island castle, kibinai and a
+rowing boat (≈ A2), Christmas Eve (Kūčios) with a boyfriend's family in a village near Kaunas (≈ B1), a programmer
+coming home to Vilnius after nine years in Dublin (≈ B1). Malay: a brother and sister on holiday in Melaka (≈ A2), a
+Deepavali open house in Klang (≈ B1), a young English teacher posted to a village school near Ranau in Sabah (≈ B1).
+Korean (two, as Korean has only two levels): a trip to Busan (Beginner, 해요체) and Seollal at a boyfriend's
+grandmother's house (Intermediate, 한다체). The topics avoid the short texts (Lithuanian already has Vilnius and Užgavėnės,
+Malay Hari Raya and a kampung visit, Korean Chuseok and kimjang).
+
+Made the same way: the level check, two independent teachers per language, then a fresh third teacher on the revised
+stories. The third teachers found no musts; their shoulds were applied.
+
+What the review changed: Lithuanian: kažkas ypatingo (genitive); the hay is straw (šiaudai) under the tablecloth, the
+wafer is a kalėdaitis, the empty place at the table is for the grandfather who died that year; the Kūčios meal has no
+meat and no dairy, with mushrooms; the Užupis articles say „Žmogus turi teisę …“; didysis kunigaikštis Vytautas;
+kibinai are a Karaim dish; Marta rows back (setting up the last line); dvejus metus, nuo ryto, ir kūnu, ir mintimis,
+tokio žmogaus kaip tu, vis dažniau, sulysai, naujoji įmonė, šilta ant širdies, būdavo ramu; no comma before a single
+"ir". Malay: the chicken rice balls come on a plate (from a halal stall); the trishaw rider is pak cik beca; bot, not
+kapal; lain kali; meraikan, not the Indonesian merayakan; nasi beriani, not the Malay wedding nasi minyak; Nurul calls
+Priya's mother Mak cik; only many houses in a mixed taman light lamps; dibuat daripada tanah liat, and liat is tough,
+not sticky; primary pupils are murid; bahasa Melayu ialah bahasa kedua; Jenny says "Ball!" herself; she is in darjah
+lima, so she would not be leaving; Hakim is from Ipoh. Korean: the KTX takes about two and a half hours; Haeundae is a
+바닷가; 무서워해요 for a third person; 여기가 어디예요?; the grandmother 말씀하세요; Gamcheon's pictures are on walls;
+the bridge seen from Gwangalli; 가는 길이 여섯 시간이나 걸렸다; Sara greets the grandmother first; the 작은어머니, not
+the married 고모, cooks there; 께 toward ancestors and elders; the grandfather who appeared only at yutnori is Junho's
+father; 오너라.
+
+Left as written: some shoulds would have put a chapter over the level (Lithuanian išsinuomoti, ištraukti, laužti;
+Malay membina, memainkan; Korean 해수욕장, 칸), so the simpler wording stayed. Dialogue keeps the dashes of the other
+texts rather than Malay quotation marks.
+
+Findings for others: `lt-forms` lacks many prefixed and reflexive forms (išsinuomojo, atsirado, džiaugėsi);
+`ms-levels` splits hyphenated reduplications into two words; Korean name + particle
+and -다고/-라고 quotes still split badly.
