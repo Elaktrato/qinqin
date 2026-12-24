@@ -10,6 +10,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **German grammar explained in English.** The 109 German grammar lessons (≈ A1–B2), until now explained only in
+  Croatian, have an English edition (`de-grammar-en`) written for English speakers: it compares German with English
+  (cases through he/him, verb-second against do-questions, seit against the English present perfect, false friends)
+  instead of Croatian. A workspace shows the lessons in its explanation language (Settings, else the meaning
+  language, else the interface language), progress is shared, and the German course's grammar steps follow it. The
+  course's start section on German sounds and spelling is now written for English speakers in English. Reviewed by
+  AI agents acting as English-speaking teachers of German, not yet by a person; their review also fixed a few German
+  exercises in the Croatian lessons. German example sentences now come with English translations for learners with
+  English meanings (`de-sentences-tatoeba-en`, from Tatoeba); the Croatian ones come only with Croatian meanings.
 - **Starter mode for Korean (#209).** A Korean workspace now gets Starter mode and its offer on Home: 153 common
   words with pictures, all but one (포크) from the beginner words of the Basic Korean Dictionary (family, numbers 하나 to 열, food, the
   home, the body, clothes, transport, places, colours, nature, animals and a few verbs). Each card shows the picture and

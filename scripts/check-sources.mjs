@@ -75,6 +75,7 @@ export const PROJECT_PACKS = [
 	'zh-grammar',
 	'ja-grammar',
 	'de-grammar-hr',
+	'de-grammar-en',
 	'ru-grammar',
 	'ru-grammar-de',
 	'ru-decks',
@@ -287,6 +288,7 @@ export const GERMAN_PACKS = [
 	'dewiktionary-hr',
 	'de-frequency',
 	'de-sentences-tatoeba-hr',
+	'de-sentences-tatoeba-en',
 	'de-hr-ai',
 	'enwiktionary-de-en'
 ];

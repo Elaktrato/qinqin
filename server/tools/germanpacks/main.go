@@ -2,7 +2,8 @@
 // for Croatian speakers. Run it from server/:
 //
 //	go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir>
-//	    [--freq de_full.txt] [--tatoeba-de deu.tsv --tatoeba-hr hrv.tsv --tatoeba-links links.tsv --tatoeba-version YYYY-MM-DD]
+//	    [--freq de_full.txt] [--tatoeba-de deu.tsv --tatoeba-hr hrv.tsv --tatoeba-links links.tsv --tatoeba-version YYYY-MM-DD
+//	     [--tatoeba-en eng.tsv [--tatoeba-links-en links-en.tsv]]]
 //	go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir>
 //	go run ./tools/germanpacks levels --frequency <de-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir>
 //
@@ -18,7 +19,9 @@
 //     dictionary form;
 //   - de-sentences-tatoeba-hr (with the --tatoeba flags): Tatoeba's German
 //     sentences that have a Croatian translation, filed under the
-//     dictionary forms of their words;
+//     dictionary forms of their words, and de-sentences-tatoeba-en (with
+//     --tatoeba-en) the same with English translations; each states its
+//     glossLanguage, so it comes only with that meaning language;
 //   - gaps.tsv (with --freq): the frequent words without a Croatian
 //     translation, with their German meanings: what the AI fills in;
 //   - REPORT.md: the counts.
@@ -61,7 +64,7 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir> [--freq <list>] [--tatoeba-de <tsv> --tatoeba-hr <tsv> --tatoeba-links <tsv> --tatoeba-version YYYY-MM-DD] [--rules <rules.json>] [--gap-limit N] [--answered <ai-glosses>] [--per-word N]
+  go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir> [--freq <list>] [--tatoeba-de <tsv> --tatoeba-hr <tsv> --tatoeba-links <tsv> --tatoeba-version YYYY-MM-DD [--tatoeba-en <tsv> [--tatoeba-links-en <tsv>]]] [--rules <rules.json>] [--gap-limit N] [--answered <ai-glosses>] [--per-word N]
   go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir>
   go run ./tools/germanpacks english --extract <kaikki.org German extract of English Wiktionary> --version YYYY-MM-DD --out <dir> [--rules <rules.json>]
   go run ./tools/germanpacks levels --frequency <de-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir>`
@@ -89,6 +92,8 @@ func run(args []string, out io.Writer) error {
 		fs.StringVar(&c.tatoebaHR, "tatoeba-hr", "", "hrv_sentences_detailed.tsv")
 		fs.StringVar(&c.tatoebaLinks, "tatoeba-links", "", "the links between them (two ids per line)")
 		fs.StringVar(&c.tatoebaVersion, "tatoeba-version", "", "the Tatoeba export date (YYYY-MM-DD)")
+		fs.StringVar(&c.tatoebaEN, "tatoeba-en", "", "eng_sentences_detailed.tsv: also build de-sentences-tatoeba-en")
+		fs.StringVar(&c.tatoebaLinksEN, "tatoeba-links-en", "", "the German–English links (default: --tatoeba-links)")
 		fs.StringVar(&c.rules, "rules", "../plugins/data/de-lemma/rules.json", "the German rule table")
 		fs.IntVar(&c.gapLimit, "gap-limit", 20000, "how many of the most frequent words gaps.tsv considers")
 		fs.StringVar(&c.answered, "answered", "", "the AI answers (ai-glosses.jsonl, plain or .gz): their words stay in gaps.tsv past --gap-limit")
@@ -103,6 +108,9 @@ func run(args []string, out io.Writer) error {
 		tat := []string{c.tatoebaDE, c.tatoebaHR, c.tatoebaLinks, c.tatoebaVersion}
 		if n := countSet(tat...); n != 0 && (n != len(tat) || !dateRe.MatchString(c.tatoebaVersion)) {
 			return fmt.Errorf("build needs all of --tatoeba-de, --tatoeba-hr, --tatoeba-links and --tatoeba-version YYYY-MM-DD, or none\n%s", usage)
+		}
+		if (c.tatoebaEN != "" || c.tatoebaLinksEN != "") && (c.tatoebaDE == "" || c.tatoebaEN == "") {
+			return fmt.Errorf("build needs --tatoeba-en with the other --tatoeba flags\n%s", usage)
 		}
 		return build(c, out)
 	case "aipack":
