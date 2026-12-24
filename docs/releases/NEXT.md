@@ -134,7 +134,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Longer graded stories in chapters.** Beside the short texts, the graded readers now have stories in five
   chapters: in Chinese a trip to Xi'an (HSK 2), Spring Festival at grandma's (HSK 3) and a teahouse by West Lake
   (HSK 4); in Japanese a first trip to Kyoto (N5), Obon in the hometown (N4) and a spring job at a ryokan in Hokkaido
-  (N3); in German a night train to Vienna (A2), the Cologne carnival (B1) and a new start in Leipzig (B1). Each chapter
+  (N3); in German a night train to Vienna (A2), the Cologne carnival (B1) and a new start in Leipzig (B1); in Russian
+  white nights in St Petersburg, Maslenitsa at grandma's and a summer at a newspaper in Kazan (B1); in Portuguese a week
+  in the Azores (A2), a young fado singer in Alfama and a summer job in the Algarve (B1); in Spanish a trip through
+  Asturias (A2), the Fallas of Valencia and an Erasmus year in Salamanca (B1). Each chapter
   is checked against the level on its own and explains its few harder words; a story opens in the Reader with one
   chapter after another. Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now

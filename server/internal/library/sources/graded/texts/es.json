@@ -315,6 +315,158 @@
    ]
   },
   {
+   "id": "es-a2-asturias",
+   "level": 1,
+   "kind": "story",
+   "title": "De viaje por Asturias",
+   "chapters": [
+    {
+     "title": "Lluvia en agosto",
+     "paragraphs": [
+      "Laura y Carlos viven en Madrid. En agosto, en Madrid hace mucho calor, así que este año decidieron pasar las vacaciones en el norte, en Asturias.",
+      "Llegaron a Oviedo en tren un lunes por la tarde. Cuando bajaron del tren, estaba lloviendo.",
+      "— ¡Lluvia en agosto! — dijo Laura. — ¡Qué bien!",
+      "Carlos no estaba tan contento. No tenía paraguas y su chaqueta no era para la lluvia.",
+      "Por la noche cenaron en un restaurante pequeño en el centro. Pidieron fabada, el plato más famoso de Asturias: alubias con chorizo y otras carnes. Era un plato enorme.",
+      "— Esto no es una cena, es una comida para tres días — dijo Carlos, pero se lo comió todo."
+     ],
+     "glosses": [
+      {
+       "word": "paraguas",
+       "reading": "el paraguas",
+       "meaning": "umbrella"
+      },
+      {
+       "word": "fabada",
+       "reading": "la fabada",
+       "meaning": "Asturian bean stew"
+      },
+      {
+       "word": "alubias",
+       "reading": "la alubia",
+       "meaning": "bean"
+      }
+     ]
+    },
+    {
+     "title": "La sidra",
+     "paragraphs": [
+      "Al día siguiente, fueron a una sidrería. Allí la gente bebe sidra, una bebida de manzana típica de Asturias.",
+      "El camarero levantó la botella por encima de la cabeza y bajó el vaso hasta la cintura. La sidra cayó desde arriba hasta el vaso, y él no miraba el vaso. Echó solo un poco. Casi no cayó nada al suelo.",
+      "— ¿Cómo lo hace? — preguntó Laura.",
+      "— Muchos años de trabajo — dijo el camarero y sonrió. — Hay que beberla rápido, toda de una vez.",
+      "Carlos quiso probar. Levantó la botella, pero la mitad le cayó en los zapatos. Toda la gente del bar empezó a reír, y él también."
+     ],
+     "glosses": [
+      {
+       "word": "sidrería",
+       "reading": "la sidrería",
+       "meaning": "cider bar"
+      },
+      {
+       "word": "sidra",
+       "reading": "la sidra",
+       "meaning": "cider"
+      },
+      {
+       "word": "cintura",
+       "reading": "la cintura",
+       "meaning": "waist"
+      }
+     ]
+    },
+    {
+     "title": "Los lagos",
+     "paragraphs": [
+      "El miércoles alquilaron un coche y fueron a Cangas de Onís. En verano no se puede subir en coche a los Lagos de Covadonga, en las montañas, así que tomaron un autobús. La carretera era estrecha y tenía muchas curvas.",
+      "Cuando llegaron, había mucha niebla. No se veía nada, ni los lagos ni las montañas.",
+      "— Vamos a caminar un poco — dijo Laura. — A lo mejor se va la niebla.",
+      "Caminaron media hora entre vacas con cencerros. Después, la niebla se fue y vieron un lago azul, rodeado de montañas verdes.",
+      "— ¡Qué bonito! — dijo Carlos. Se sentaron en una piedra y comieron unos bocadillos mirando el lago."
+     ],
+     "glosses": [
+      {
+       "word": "curvas",
+       "reading": "la curva",
+       "meaning": "bend, curve"
+      },
+      {
+       "word": "niebla",
+       "reading": "la niebla",
+       "meaning": "fog"
+      },
+      {
+       "word": "cencerros",
+       "reading": "el cencerro",
+       "meaning": "cowbell"
+      },
+      {
+       "word": "rodeado",
+       "reading": "rodeado",
+       "meaning": "surrounded"
+      }
+     ]
+    },
+    {
+     "title": "Perdidos",
+     "paragraphs": [
+      "Al volver, Carlos quiso tomar otro camino.",
+      "— Por aquí es más corto — dijo.",
+      "Pero después de una hora, el camino terminaba en medio del bosque. No había nadie y el móvil no tenía cobertura.",
+      "— ¿Y ahora qué hacemos? — preguntó Laura.",
+      "En ese momento, llegó un hombre mayor con un perro y un bastón. Se llamaba Manolo y vivía en un pueblo cerca de allí.",
+      "— Esto les pasa a muchos turistas — dijo, y les enseñó el camino correcto. Después los invitó a su casa a tomar un café y a probar el queso de la zona."
+     ],
+     "glosses": [
+      {
+       "word": "cobertura",
+       "reading": "la cobertura",
+       "meaning": "(phone) signal"
+      },
+      {
+       "word": "bastón",
+       "reading": "el bastón",
+       "meaning": "walking stick"
+      }
+     ]
+    },
+    {
+     "title": "El mar",
+     "paragraphs": [
+      "Los dos últimos días, Laura y Carlos fueron a Gijón, una ciudad junto al mar. La playa era grande y el agua estaba muy fría, pero Laura se bañó igual.",
+      "Por la tarde pasearon por el puerto y comieron pescado fresco. El cielo estaba gris, pero no llovió.",
+      "En el tren de vuelta a Madrid, Laura miraba por la ventana las montañas verdes.",
+      "— ¿Volvemos el año que viene? — preguntó.",
+      "— Sí — dijo Carlos. — Pero esta vez con paraguas."
+     ],
+     "glosses": [
+      {
+       "word": "puerto",
+       "reading": "el puerto",
+       "meaning": "harbour"
+      },
+      {
+       "word": "paraguas",
+       "reading": "el paraguas",
+       "meaning": "umbrella"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Cangas de Onís",
+    "Covadonga",
+    "Asturias",
+    "Carlos",
+    "Madrid",
+    "Manolo",
+    "Oviedo",
+    "Gijón",
+    "Laura"
+   ],
+   "glosses": []
+  },
+  {
    "id": "es-b1-timetable",
    "level": 2,
    "kind": "info",
@@ -479,6 +631,366 @@
      "meaning": "soup kitchen"
     }
    ]
+  },
+  {
+   "id": "es-b1-fallas",
+   "level": 2,
+   "kind": "story",
+   "title": "Las Fallas de Valencia",
+   "chapters": [
+    {
+     "title": "Una ciudad diferente",
+     "paragraphs": [
+      "Hannah es alemana y vive en Valencia desde hace seis meses. Trabaja en una empresa de turismo y comparte piso con Marc, un chico de Valencia muy simpático.",
+      "A principios de marzo, Hannah notó que la ciudad estaba cambiando: había luces de colores en las calles y ruido de petardos a todas horas. Hacia el quince de marzo, en muchas plazas y cruces de calles aparecieron enormes figuras de madera y cartón: personas, animales, políticos famosos, todos muy grandes y muy graciosos.",
+      "— ¿Qué es todo esto? — le preguntó a Marc.",
+      "— Son las fallas — respondió él, con los ojos brillantes. — Prepárate. Durante unos días, Valencia se vuelve loca."
+     ],
+     "glosses": [
+      {
+       "word": "petardos",
+       "reading": "el petardo",
+       "meaning": "firecracker"
+      },
+      {
+       "word": "cruces",
+       "reading": "el cruce",
+       "meaning": "crossroads"
+      },
+      {
+       "word": "cartón",
+       "reading": "el cartón",
+       "meaning": "cardboard"
+      },
+      {
+       "word": "graciosos",
+       "reading": "gracioso",
+       "meaning": "funny"
+      }
+     ]
+    },
+    {
+     "title": "La mascletà",
+     "paragraphs": [
+      "Del quince al diecinueve de marzo, la ciudad no duerme. Pero la fiesta empieza antes: desde el uno de marzo, cada día a las dos de la tarde, hay una mascletà en la plaza del Ayuntamiento.",
+      "— Tienes que vivirlo al menos una vez — dijo Marc.",
+      "La plaza estaba llena de gente. Hacía calor y todos esperaban con atención. Según Marc, cada mascletà tiene su propia personalidad, y mucha gente de Valencia no se pierde ni una. A las dos en punto empezó: un ruido enorme, como una tormenta, durante casi diez minutos. El suelo temblaba. Hannah sentía el sonido incluso en el pecho.",
+      "Cuando terminó, toda la plaza gritó de alegría. Hannah se quedó sin palabras.",
+      "Marc la miraba, orgulloso.",
+      "— No son fuegos artificiales para ver — explicó, riendo. — En realidad son para escuchar y sentir."
+     ],
+     "glosses": [
+      {
+       "word": "Ayuntamiento",
+       "reading": "el ayuntamiento",
+       "meaning": "town hall"
+      },
+      {
+       "word": "tormenta",
+       "reading": "la tormenta",
+       "meaning": "storm"
+      },
+      {
+       "word": "temblaba",
+       "reading": "temblar",
+       "meaning": "to shake"
+      },
+      {
+       "word": "pecho",
+       "reading": "el pecho",
+       "meaning": "chest"
+      },
+      {
+       "word": "artificiales",
+       "reading": "artificial",
+       "meaning": "artificial (fuegos artificiales: fireworks)"
+      }
+     ]
+    },
+    {
+     "title": "Flores para la Virgen",
+     "paragraphs": [
+      "Los días diecisiete y dieciocho, miles de falleros y falleras caminan por la ciudad con trajes tradicionales. Las mujeres llevan vestidos de seda muy elegantes y un peinado especial.",
+      "Marc invitó a Hannah a ver la Ofrenda con su abuela Pepa, que había sido fallera de joven.",
+      "Cada persona lleva un ramo de flores hasta la plaza de la Virgen. Allí, unos hombres colocan las flores en una gran figura de madera. Poco a poco, con miles de flores de colores, se forma el manto de la Virgen, con un dibujo diferente cada año.",
+      "La abuela Pepa lloraba de emoción.",
+      "— Cada año lloro — le dijo a Hannah. — Y cada año me parece más bonito."
+     ],
+     "glosses": [
+      {
+       "word": "seda",
+       "reading": "la seda",
+       "meaning": "silk"
+      },
+      {
+       "word": "peinado",
+       "reading": "el peinado",
+       "meaning": "hairstyle"
+      },
+      {
+       "word": "Ofrenda",
+       "reading": "la ofrenda",
+       "meaning": "offering (of flowers)"
+      },
+      {
+       "word": "ramo",
+       "reading": "el ramo",
+       "meaning": "bunch, bouquet"
+      },
+      {
+       "word": "manto",
+       "reading": "el manto",
+       "meaning": "mantle, cloak"
+      },
+      {
+       "word": "Virgen",
+       "reading": "la Virgen",
+       "meaning": "the Virgin Mary"
+      }
+     ]
+    },
+    {
+     "title": "El ninot indultado",
+     "paragraphs": [
+      "Hannah aprendió que cada falla está formada por muchas figuras, grandes y pequeñas, que se llaman ninots. Muchas de ellas se ríen de los políticos, de los famosos o de los problemas de la sociedad.",
+      "Antes de la fiesta, cada falla lleva un ninot a una exposición y la gente vota por su favorito. El ganador, el ninot indultado, se salva del fuego y se guarda en un museo.",
+      "Marc la llevó al Museo Fallero. Allí había ninots de muchos años: una abuela con su gato, unos niños comiendo churros, un señor durmiendo en el sofá.",
+      "— Mira este — dijo Marc. — Es de cuando yo nací.",
+      "— ¿Y todas las otras figuras? — preguntó Hannah.",
+      "Marc sonrió. — Eso lo verás el diecinueve por la noche."
+     ],
+     "glosses": [
+      {
+       "word": "indultado",
+       "reading": "indultado",
+       "meaning": "pardoned, spared"
+      },
+      {
+       "word": "exposición",
+       "reading": "la exposición",
+       "meaning": "exhibition"
+      },
+      {
+       "word": "vota",
+       "reading": "votar",
+       "meaning": "to vote"
+      },
+      {
+       "word": "churros",
+       "reading": "el churro",
+       "meaning": "churro (fried dough)"
+      }
+     ]
+    },
+    {
+     "title": "La cremà",
+     "paragraphs": [
+      "La noche del diecinueve, el día de San José, todas las fallas de la ciudad se queman. Es la cremà.",
+      "Hannah y Marc estaban delante de la falla de su barrio. Los bomberos mojaban las casas de alrededor con agua. A medianoche, apagaron las luces de la calle y la fallera mayor del barrio encendió el fuego.",
+      "En pocos minutos, la enorme figura se convirtió en una montaña de llamas. Hacía tanto calor que tuvieron que dar unos pasos atrás. Algunos falleros lloraban, incluso los más fuertes: habían trabajado todo el año en aquella falla y estaban orgullosos de ella.",
+      "— ¿No es triste? — preguntó Hannah. — Tanto trabajo para nada.",
+      "— En realidad no es para nada — dijo Marc. — Es un sentimiento difícil de explicar. El fuego lo limpia todo. Mañana empezamos la falla del año que viene.",
+      "Hannah miró el fuego un rato en silencio. Sentía pena y felicidad a la vez. Ya sabía que el próximo marzo no se iría de Valencia por nada del mundo."
+     ],
+     "glosses": [
+      {
+       "word": "bomberos",
+       "reading": "el bombero",
+       "meaning": "firefighter"
+      },
+      {
+       "word": "mojaban",
+       "reading": "mojar",
+       "meaning": "to wet"
+      },
+      {
+       "word": "llamas",
+       "reading": "la llama",
+       "meaning": "flame"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "San José",
+    "Valencia",
+    "falleras",
+    "falleros",
+    "mascletà",
+    "Fallero",
+    "fallera",
+    "fallero",
+    "Hannah",
+    "fallas",
+    "ninots",
+    "cremà",
+    "falla",
+    "ninot",
+    "Marc",
+    "Pepa"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "es-b1-salamanca",
+   "level": 2,
+   "kind": "story",
+   "title": "Un año en Salamanca",
+   "chapters": [
+    {
+     "title": "La llegada",
+     "paragraphs": [
+      "Giulia estudia Historia en la Universidad de Bolonia, en Italia. Este año ha conseguido una beca Erasmus para estudiar un curso completo en la Universidad de Salamanca, una de las más antiguas de Europa.",
+      "Llegó a principios de septiembre con dos maletas y muy poco español. Iba a vivir con una señora mayor, doña Carmen, que alquilaba una habitación a estudiantes desde hacía veinte años.",
+      "Doña Carmen la recibió con un abrazo y un plato de lentejas.",
+      "— Aquí se come bien — le dijo. — Con hambre no se puede estudiar.",
+      "Por la noche, Giulia llamó a su madre: — Mamá, creo que he encontrado una segunda abuela."
+     ],
+     "glosses": [
+      {
+       "word": "beca",
+       "reading": "la beca",
+       "meaning": "grant, scholarship"
+      },
+      {
+       "word": "lentejas",
+       "reading": "la lenteja",
+       "meaning": "lentil"
+      }
+     ]
+    },
+    {
+     "title": "La rana",
+     "paragraphs": [
+      "El primer día de clase, Giulia fue a la universidad con otros estudiantes Erasmus. En la puerta del edificio más antiguo, había un grupo de turistas mirando hacia arriba.",
+      "— ¿Qué buscan? — le preguntó Giulia a un chico que estaba a su lado. Se llamaba Álvaro y era de Salamanca.",
+      "— La rana — respondió él. — En la fachada hay una rana pequeña de piedra, encima de una calavera. Según la tradición, si logras encontrarla sin ayuda, aprobarás todos tus exámenes.",
+      "Giulia miró durante diez minutos, pero no logró verla. Tal vez era una broma.",
+      "— Tranquila — dijo Álvaro. — Yo tardé dos años en encontrarla. Y aprobé de todas maneras."
+     ],
+     "glosses": [
+      {
+       "word": "rana",
+       "reading": "la rana",
+       "meaning": "frog"
+      },
+      {
+       "word": "fachada",
+       "reading": "la fachada",
+       "meaning": "front (of a building)"
+      },
+      {
+       "word": "calavera",
+       "reading": "la calavera",
+       "meaning": "skull"
+      },
+      {
+       "word": "aprobarás",
+       "reading": "aprobar",
+       "meaning": "to pass (an exam)"
+      }
+     ]
+    },
+    {
+     "title": "La Plaza Mayor",
+     "paragraphs": [
+      "Por las tardes, después de clase, Giulia quedaba con Álvaro y otros amigos en la Plaza Mayor. Es una plaza enorme y cuadrada, rodeada de edificios de piedra dorada, con cafés en todos los lados.",
+      "Allí se sentaban en el suelo, hablaban de todo y practicaban idiomas: Giulia les enseñaba italiano y ellos la ayudaban con el español. Poco a poco, empezó a entender incluso las bromas y a contestar más rápido.",
+      "Por la noche, cuando se encendían las luces, la piedra de la plaza parecía de oro. Giulia hacía fotos casi todos los días.",
+      "— ¿No te cansas de hacer fotos de lo mismo? — le preguntó Álvaro.",
+      "— En realidad nunca es lo mismo — contestó ella. — Cada día la luz es distinta."
+     ],
+     "glosses": [
+      {
+       "word": "cuadrada",
+       "reading": "cuadrado",
+       "meaning": "square"
+      },
+      {
+       "word": "dorada",
+       "reading": "dorado",
+       "meaning": "golden"
+      }
+     ]
+    },
+    {
+     "title": "Invierno castellano",
+     "paragraphs": [
+      "En diciembre llegó el frío. Salamanca está en una meseta alta y, en invierno, las mañanas son heladas. Una mañana hizo siete grados bajo cero.",
+      "Giulia no estaba preparada. En Bolonia también hace frío, pero no así. Doña Carmen le prestó un abrigo enorme que había sido de su marido y le preparó una sopa de ajo: pan, ajo, huevo y jamón.",
+      "— Esto lo cura todo — le dijo.",
+      "En Navidad, Giulia no volvió a Italia. Celebró la noche del veinticuatro con doña Carmen, su hija y los nietos. Cantaron villancicos y comieron turrón hasta tarde. Giulia se sintió parte de la familia."
+     ],
+     "glosses": [
+      {
+       "word": "meseta",
+       "reading": "la meseta",
+       "meaning": "plateau"
+      },
+      {
+       "word": "heladas",
+       "reading": "helado",
+       "meaning": "freezing"
+      },
+      {
+       "word": "villancicos",
+       "reading": "el villancico",
+       "meaning": "Christmas carol"
+      },
+      {
+       "word": "turrón",
+       "reading": "el turrón",
+       "meaning": "turrón (nougat)"
+      }
+     ]
+    },
+    {
+     "title": "La despedida",
+     "paragraphs": [
+      "El curso pasó muy rápido. En junio, Giulia aprobó todos los exámenes, y además en español.",
+      "La última semana, Álvaro la llevó de nuevo a ver la fachada de la universidad.",
+      "— Inténtalo otra vez — le dijo.",
+      "Giulia miró con calma, piedra por piedra. Y de repente la vio: una rana pequeña sobre una calavera.",
+      "— ¡La he encontrado! — gritó.",
+      "— Demasiado tarde — dijo Álvaro, riendo. — Ya has aprobado.",
+      "El día que se fue, doña Carmen le dio una bolsa con bocadillos para el viaje y lloró un poco. Giulia le prometió volver cada año. En el autobús, miró por última vez las torres de Salamanca y pensó que se llevaba mucho más que un año de estudios."
+     ],
+     "glosses": [
+      {
+       "word": "aprobó",
+       "reading": "aprobar",
+       "meaning": "to pass (an exam)"
+      },
+      {
+       "word": "fachada",
+       "reading": "la fachada",
+       "meaning": "front (of a building)"
+      },
+      {
+       "word": "rana",
+       "reading": "la rana",
+       "meaning": "frog"
+      },
+      {
+       "word": "calavera",
+       "reading": "la calavera",
+       "meaning": "skull"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Plaza Mayor",
+    "Salamanca",
+    "Bolonia",
+    "Erasmus",
+    "Carmen",
+    "Europa",
+    "Giulia",
+    "Italia",
+    "Álvaro"
+   ],
+   "glosses": []
   }
  ]
 }
