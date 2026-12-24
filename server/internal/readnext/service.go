@@ -315,10 +315,10 @@ func (s Service) gradedJobs(language, fp string, books []library.Book) ([]job, e
 	if err != nil {
 		return nil, fmt.Errorf("readnext: graded readers: %w", err)
 	}
-	inLibrary := map[string]int64{}
+	inLibrary := map[string]library.Book{}
 	for _, b := range books {
-		if b.Source == graded.SourceID && b.ID > inLibrary[b.SourceID] {
-			inLibrary[b.SourceID] = b.ID
+		if b.Source == graded.SourceID && b.ID > inLibrary[b.SourceID].ID {
+			inLibrary[b.SourceID] = b
 		}
 	}
 	var out []job
@@ -328,18 +328,29 @@ func (s Service) gradedJobs(language, fp string, books []library.Book) ([]job, e
 		}
 		for _, t := range f.Texts {
 			ref := &GradedRef{ID: t.ID, Level: t.Level, LevelName: f.Levels[t.Level]}
-			if id, ok := inLibrary[t.ID]; ok {
+			parts := t.Parts()
+			if b, ok := inLibrary[t.ID]; ok {
+				id := b.ID
 				ref.BookID = &id
+				// A story is counted from the chapter its book is at, which is also where it opens.
+				if c, _, ok := position(b.Position); ok {
+					ref.Chapter = min(c, len(parts)-1)
+				}
+			}
+			var paragraphs []string
+			for _, p := range parts[ref.Chapter:] {
+				paragraphs = append(paragraphs, p.Paragraphs...)
 			}
 			key := "graded:" + t.ID
+			memKey := key + ":" + strconv.Itoa(ref.Chapter)
 			j := job{cand: Candidate{Key: key, Kind: KindGraded, Language: language, Title: t.Title, Graded: ref}}
-			if e, ok := s.Memory.get(key, fp); ok {
+			if e, ok := s.Memory.get(memKey, fp); ok {
 				j.counted, j.tally, j.cand.Sampled = true, e.tally, e.sampled
 			}
 			j.count = func(ctx context.Context, _ func() bool) (Tally, bool, bool, error) {
-				tally, sampled, err := s.countText(ctx, language, t.Paragraphs, t.Names)
+				tally, sampled, err := s.countText(ctx, language, paragraphs, t.Names)
 				if err == nil {
-					s.Memory.put(key, memEntry{fp: fp, tally: tally, sampled: sampled})
+					s.Memory.put(memKey, memEntry{fp: fp, tally: tally, sampled: sampled})
 				}
 				return tally, sampled, err == nil, err
 			}

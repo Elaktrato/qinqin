@@ -18,7 +18,10 @@ interface Base {
 
 export type ReadNextCandidate =
 	| (Base & { kind: 'book'; book: { id: number; chapter: number; chapters: number; chapterTitle: string } })
-	| (Base & { kind: 'graded'; graded: { id: string; level: number; levelName: string; bookId: number | null } })
+	| (Base & {
+			kind: 'graded';
+			graded: { id: string; level: number; levelName: string; bookId: number | null; chapter: number };
+	  })
 	| (Base & { kind: 'course'; course: { id: string; unit: string; unitTitle: Record<string, string> } });
 
 export interface ReadNextAnswer {
@@ -78,13 +81,20 @@ function decodeCandidate(v: unknown): ReadNextCandidate {
 					isStr(g.id) &&
 					isCount(g.level) &&
 					isStr(g.levelName) &&
-					(g.bookId === null || isId(g.bookId)),
+					(g.bookId === null || isId(g.bookId)) &&
+					isCount(g.chapter),
 				'graded'
 			);
 			return {
 				...base,
 				kind: 'graded',
-				graded: { id: g.id, level: g.level, levelName: g.levelName, bookId: g.bookId as number | null }
+				graded: {
+					id: g.id,
+					level: g.level,
+					levelName: g.levelName,
+					bookId: g.bookId as number | null,
+					chapter: g.chapter
+				}
 			};
 		}
 		case 'course': {

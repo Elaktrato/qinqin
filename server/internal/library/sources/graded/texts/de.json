@@ -299,6 +299,143 @@
    ]
   },
   {
+   "id": "de-a2-vienna-trip",
+   "level": 1,
+   "kind": "story",
+   "title": "Mit dem Zug nach Wien",
+   "chapters": [
+    {
+     "title": "Die Abfahrt",
+     "paragraphs": [
+      "Jonas und seine Schwester Mia wohnen in Hamburg. Im Sommer wollen sie zusammen nach Wien fahren. Sie nehmen nicht das Flugzeug, sondern den Nachtzug.",
+      "Am Freitag um acht Uhr abends sind sie am Bahnhof. Der Zug ist lang und blau. Ihr Abteil ist klein: Es gibt zwei Betten, einen kleinen Tisch und ein Fenster.",
+      "„Wie im Hotel, nur kleiner“, sagt Mia und lacht.",
+      "Der Zug fährt pünktlich ab. Die beiden essen ihre Brote und schauen aus dem Fenster. Draußen wird es langsam dunkel. Um elf Uhr gehen sie schlafen. Jonas kann lange nicht einschlafen, aber Mia schläft sofort ein."
+     ],
+     "glosses": [
+      {
+       "word": "Nachtzug",
+       "reading": "der Nachtzug",
+       "meaning": "night train"
+      },
+      {
+       "word": "Abteil",
+       "reading": "das Abteil",
+       "meaning": "compartment"
+      }
+     ]
+    },
+    {
+     "title": "Guten Morgen, Wien!",
+     "paragraphs": [
+      "Am Morgen bringt ein Mann vom Zug Kaffee und Brötchen. Draußen sieht man jetzt Berge und kleine Dörfer.",
+      "Um zehn Uhr kommt der Zug in Wien an. Es ist warm und das Wetter ist schön. Jonas und Mia bringen ihre Taschen ins Hotel. Dann gehen sie in ein altes Kaffeehaus.",
+      "Das Kaffeehaus ist groß und schön. Die Leute sitzen an kleinen runden Tischen, lesen Zeitung und sprechen leise. Ein Kellner in einem schwarzen Anzug bringt die Karte.",
+      "Mia bestellt eine Melange, einen Kaffee mit Milch, und einen Apfelstrudel. Jonas nimmt einen Tee und ein Stück Kuchen. „Hier bleibe ich den ganzen Tag“, sagt Mia."
+     ],
+     "glosses": [
+      {
+       "word": "Kaffeehaus",
+       "reading": "das Kaffeehaus",
+       "meaning": "(Viennese) coffee house"
+      },
+      {
+       "word": "Apfelstrudel",
+       "reading": "der Apfelstrudel",
+       "meaning": "apple strudel"
+      },
+      {
+       "word": "Melange",
+       "reading": "die Melange",
+       "meaning": "Viennese coffee with milk"
+      }
+     ]
+    },
+    {
+     "title": "Ein Tag in der Stadt",
+     "paragraphs": [
+      "Am nächsten Tag fahren sie mit der Straßenbahn zum Schloss Schönbrunn. Hier hat früher die Familie des Kaisers gewohnt.",
+      "Das Schloss ist sehr groß und gelb. Hinter dem Schloss gibt es einen großen Park mit Blumen und alten Bäumen. Jonas und Mia gehen zwei Stunden spazieren und machen viele Fotos.",
+      "Mittags gehen sie wieder in ihr Kaffeehaus. Am Nachmittag fahren sie in den Prater. Dort gibt es ein altes Riesenrad. Von oben kann man die ganze Stadt sehen.",
+      "„Schau mal, da ist unser Hotel!“, ruft Mia. Jonas sieht nicht hin. Er hat Angst, wenn er so hoch oben ist."
+     ],
+     "glosses": [
+      {
+       "word": "Kaffeehaus",
+       "reading": "das Kaffeehaus",
+       "meaning": "(Viennese) coffee house"
+      },
+      {
+       "word": "Kaiser",
+       "reading": "der Kaiser",
+       "meaning": "emperor"
+      },
+      {
+       "word": "Riesenrad",
+       "reading": "das Riesenrad",
+       "meaning": "Ferris wheel"
+      }
+     ]
+    },
+    {
+     "title": "Wo ist das Handy?",
+     "paragraphs": [
+      "Am Abend wollen die beiden essen gehen. Aber plötzlich ruft Mia: „Mein Handy ist weg!“",
+      "Sie sucht in ihrer Tasche, in ihrer Jacke und im Zimmer. Nichts. „Alle meine Fotos sind auf dem Handy!“, sagt sie traurig.",
+      "Jonas denkt nach. „Wann hattest du es zum letzten Mal?“",
+      "„Im Kaffeehaus, heute Mittag. Ich habe dort ein Foto vom Kuchen gemacht.“",
+      "Sie laufen schnell zurück. Der Kellner kennt sie schon. Er geht hinter die Theke und kommt mit Mias Handy zurück. „Das lag unter Ihrem Tisch“, sagt er. Mia ist sehr froh und gibt ihm ein gutes Trinkgeld."
+     ],
+     "glosses": [
+      {
+       "word": "Kaffeehaus",
+       "reading": "das Kaffeehaus",
+       "meaning": "(Viennese) coffee house"
+      },
+      {
+       "word": "Theke",
+       "reading": "die Theke",
+       "meaning": "counter, bar"
+      }
+     ]
+    },
+    {
+     "title": "Der letzte Abend",
+     "paragraphs": [
+      "Am letzten Abend fahren sie in einen kleinen Ort bei Wien. Dort gehen sie zu einem Heurigen zwischen den Weinbergen. Man sitzt draußen unter Bäumen, isst Brot, Käse und Wurst und trinkt jungen Wein aus der Gegend.",
+      "Ein alter Mann spielt Musik. An den Tischen singen die Leute mit. Jonas und Mia verstehen nicht alle Wörter, denn die Wiener sprechen ein bisschen anders. Aber sie singen trotzdem mit.",
+      "Am nächsten Morgen sitzen sie wieder im Zug nach Hamburg. „Nächstes Jahr fahren wir wieder nach Wien“, sagt Mia. „Aber vielleicht ohne Riesenrad“, sagt Jonas."
+     ],
+     "glosses": [
+      {
+       "word": "Heurigen",
+       "reading": "der Heurige",
+       "meaning": "Viennese wine tavern serving its own new wine"
+      },
+      {
+       "word": "Weinberg",
+       "reading": "der Weinberg",
+       "meaning": "vineyard"
+      },
+      {
+       "word": "Riesenrad",
+       "reading": "das Riesenrad",
+       "meaning": "Ferris wheel"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Jonas",
+    "Mia",
+    "Hamburg",
+    "Wien",
+    "Schönbrunn",
+    "Prater"
+   ],
+   "glosses": []
+  },
+  {
    "id": "de-b1-christmas-market",
    "level": 2,
    "kind": "info",
@@ -498,6 +635,315 @@
      "meaning": "smiley face"
     }
    ]
+  },
+  {
+   "id": "de-b1-carnival",
+   "level": 2,
+   "kind": "story",
+   "title": "Karneval in Köln",
+   "chapters": [
+    {
+     "title": "Der elfte November",
+     "paragraphs": [
+      "Ana kommt aus Lissabon und arbeitet seit September in einem Büro in Köln. Sie wohnt in einer Wohngemeinschaft mit Tim, einem Studenten, der in Köln geboren ist.",
+      "Am elften November fährt Ana morgens mit der Bahn zur Arbeit. Plötzlich steigen drei Clowns, ein Pirat und eine Biene ein. Sie singen laut und lachen. Ana versteht gar nichts. Ist heute ein Feiertag?",
+      "Am Abend erklärt Tim es ihr: „Heute um elf Uhr elf hat der Karneval angefangen. Aber keine Sorge, die wichtigsten Tage kommen erst im Februar. Dann ist die ganze Stadt eine Woche lang verrückt.“",
+      "„Eine ganze Woche?“, fragt Ana. Tim lacht nur: „Du wirst schon sehen.“"
+     ],
+     "glosses": [
+      {
+       "word": "Wohngemeinschaft",
+       "reading": "die Wohngemeinschaft",
+       "meaning": "shared flat"
+      },
+      {
+       "word": "Pirat",
+       "reading": "der Pirat",
+       "meaning": "pirate"
+      }
+     ]
+    },
+    {
+     "title": "Das Kostüm",
+     "paragraphs": [
+      "Im Februar beginnt Tim, über nichts anderes mehr zu sprechen. „Du brauchst unbedingt ein Kostüm“, sagt er. „Ohne Kostüm geht man im Karneval nicht auf die Straße.“",
+      "Am Samstag gehen sie zusammen in ein Geschäft, das nur Sachen für den Karneval verkauft. Es gibt Kostüme für Könige, Tiere und sogar Gemüse. Ana probiert viele Sachen an. Am Ende entscheidet sie sich für einen Marienkäfer: rot mit schwarzen Punkten.",
+      "Auf dem Weg nach Hause erklärt Tim ihr die wichtigsten Regeln. „Am Donnerstag ist Weiberfastnacht. An diesem Tag haben die Frauen die Macht. Sie dürfen den Männern die Krawatte abschneiden.“",
+      "„Und die Männer finden das gut?“, fragt Ana. „Na ja“, sagt Tim, „deshalb trägt man an dem Tag eine alte Krawatte.“"
+     ],
+     "glosses": [
+      {
+       "word": "Kostüm",
+       "reading": "das Kostüm",
+       "meaning": "costume"
+      },
+      {
+       "word": "Marienkäfer",
+       "reading": "der Marienkäfer",
+       "meaning": "ladybird"
+      },
+      {
+       "word": "abschneiden",
+       "reading": "",
+       "meaning": "to cut off"
+      }
+     ]
+    },
+    {
+     "title": "Weiberfastnacht",
+     "paragraphs": [
+      "Am Donnerstag kommt Ana als Marienkäfer ins Büro. Sie hat ein bisschen Angst, dass sie die Einzige ist. Aber dann sieht sie ihre Chefin, Frau Becker: Sie ist als Hexe verkleidet und hat eine große Schere in der Hand.",
+      "„Guten Morgen, Ana! Heute arbeiten wir nur bis Mittag“, sagt Frau Becker und lacht.",
+      "Um elf Uhr elf öffnet jemand eine Flasche Sekt. Die Kolleginnen gehen mit ihren Scheren durch das Büro. Ana schneidet einem Kollegen die Krawatte ab und gibt ihm dafür ein Küsschen auf die Wange, so wie es die Tradition will.",
+      "Am Nachmittag ziehen alle zusammen in die Stadt. Überall stehen Menschen in Kostümen, es wird Musik gespielt, und alle rufen „Alaaf!“. Ana ruft mit, obwohl sie nicht genau weiß, was das Wort bedeutet."
+     ],
+     "glosses": [
+      {
+       "word": "Kostüm",
+       "reading": "das Kostüm",
+       "meaning": "costume"
+      },
+      {
+       "word": "Marienkäfer",
+       "reading": "der Marienkäfer",
+       "meaning": "ladybird"
+      },
+      {
+       "word": "verkleidet",
+       "reading": "",
+       "meaning": "dressed up, in costume"
+      },
+      {
+       "word": "Hexe",
+       "reading": "die Hexe",
+       "meaning": "witch"
+      },
+      {
+       "word": "Wange",
+       "reading": "die Wange",
+       "meaning": "cheek"
+      }
+     ]
+    },
+    {
+     "title": "Rosenmontag",
+     "paragraphs": [
+      "Der Höhepunkt des Karnevals ist der Rosenmontag. An diesem Tag zieht ein riesiger Umzug durch die Innenstadt. Tim und Ana stehen schon um zehn Uhr an der Straße, obwohl der Umzug erst gegen Mittag bei ihnen ankommt.",
+      "Dann geht es los: Musiker, Tänzerinnen und große bunte Wagen ziehen vorbei. Von den Wagen werfen die Leute Süßigkeiten in die Menge. In Köln nennt man sie „Kamelle“.",
+      "„Kamelle!“, ruft Tim und hält eine große Tasche auf. Ana fängt eine Tafel Schokolade, eine Tüte Gummibärchen und sogar einen kleinen Blumenstrauß.",
+      "Nach vier Stunden ist die Tasche voll, und Ana hat keine Stimme mehr, weil sie so viel gerufen hat."
+     ],
+     "glosses": [
+      {
+       "word": "Höhepunkt",
+       "reading": "der Höhepunkt",
+       "meaning": "highlight, climax"
+      },
+      {
+       "word": "Gummibärchen",
+       "reading": "das Gummibärchen",
+       "meaning": "gummy bear"
+      },
+      {
+       "word": "Blumenstrauß",
+       "reading": "der Blumenstrauß",
+       "meaning": "bunch of flowers"
+      }
+     ]
+    },
+    {
+     "title": "Alles ist vorbei",
+     "paragraphs": [
+      "Am Mittwoch ist plötzlich alles vorbei. Die Straßen sind leer, und die Stadtreinigung sammelt Berge von Papier und Flaschen ein. Am Abend essen Tim und Ana Fisch, denn so macht man es in Köln am Aschermittwoch.",
+      "„Und? Wie hat dir dein erster Karneval gefallen?“, fragt Tim.",
+      "Ana denkt einen Moment nach. „Am Anfang fand ich alles ein bisschen verrückt. Aber jetzt verstehe ich es: Für ein paar Tage sind alle Menschen gleich. Die Chefin und der Praktikant feiern zusammen, und niemand ist fremd.“",
+      "Auf dem Tisch steht der kleine Blumenstrauß vom Rosenmontag in einem Glas mit Wasser. Ana schaut ihn an. „Nächstes Jahr“, sagt sie, „mache ich mein Kostüm selbst.“"
+     ],
+     "glosses": [
+      {
+       "word": "Kostüm",
+       "reading": "das Kostüm",
+       "meaning": "costume"
+      },
+      {
+       "word": "Praktikant",
+       "reading": "der Praktikant",
+       "meaning": "intern"
+      },
+      {
+       "word": "Blumenstrauß",
+       "reading": "der Blumenstrauß",
+       "meaning": "bunch of flowers"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Ana",
+    "Tim",
+    "Köln",
+    "Lissabon",
+    "Frau Becker",
+    "Alaaf",
+    "Kamelle",
+    "Karneval",
+    "Weiberfastnacht",
+    "Rosenmontag",
+    "Aschermittwoch"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "de-b1-leipzig",
+   "level": 2,
+   "kind": "story",
+   "title": "Neuanfang in Leipzig",
+   "chapters": [
+    {
+     "title": "Die Wohnungssuche",
+     "paragraphs": [
+      "Paula ist Ende zwanzig und kommt aus Freiburg. Im März hat sie eine Stelle als Grafikerin in einem kleinen Verlag in Leipzig bekommen. Sie freut sich sehr, aber zuerst braucht sie eine Wohnung. Jeden Abend liest sie Anzeigen im Internet und schreibt E-Mails an Makler.",
+      "Die erste Besichtigung ist eine Enttäuschung. Vor dem Haus warten schon dreißig Leute, und die Wohnung ist dunkel und teuer. Bei der zweiten ist die Küche so klein, dass dort nicht einmal ein Tisch Platz hat.",
+      "Nach drei Wochen hat sie endlich Glück. Die Lage ist gut, die Umgebung ist ruhig, und das Haus ist alt, aber in einem guten Zustand. Die Wohnung liegt im dritten Stock, hat hohe Decken und einen kleinen Balkon. Die Vermieterin ist eine freundliche ältere Dame, die im Erdgeschoss wohnt.",
+      "„Sie dürfen auch Blumen auf den Balkon stellen“, sagt sie. Paula unterschreibt den Vertrag sofort."
+     ],
+     "glosses": [
+      {
+       "word": "Grafikerin",
+       "reading": "die Grafikerin",
+       "meaning": "graphic designer (woman)"
+      },
+      {
+       "word": "Makler",
+       "reading": "der Makler",
+       "meaning": "estate agent"
+      },
+      {
+       "word": "Verlag",
+       "reading": "der Verlag",
+       "meaning": "publishing house"
+      },
+      {
+       "word": "Besichtigung",
+       "reading": "die Besichtigung",
+       "meaning": "viewing"
+      },
+      {
+       "word": "Enttäuschung",
+       "reading": "die Enttäuschung",
+       "meaning": "disappointment"
+      }
+     ]
+    },
+    {
+     "title": "Auf dem Amt",
+     "paragraphs": [
+      "In Deutschland muss man sich innerhalb von zwei Wochen nach dem Umzug bei der Stadt anmelden. Paula versucht, online einen Termin zu bekommen, aber der nächste freie Termin ist erst in einem Monat.",
+      "„Gehen Sie einfach früh morgens hin“, rät ihr die Vermieterin. „Manchmal kann man auch ohne Termin warten.“",
+      "Also steht Paula am nächsten Tag um sieben Uhr vor dem Amt. Sie ist nicht allein: Zwanzig Menschen warten schon vor der Tür. Sie zieht eine Nummer und wartet fast drei Stunden.",
+      "Endlich wird ihre Nummer aufgerufen. Der Beamte prüft ihren Ausweis und ein Formular von der Vermieterin, tippt etwas in den Computer und druckt ein Blatt aus. Nach fünf Minuten ist alles erledigt. „Willkommen in Leipzig“, sagt er, ohne zu lächeln. Paula muss trotzdem lachen."
+     ],
+     "glosses": [
+      {
+       "word": "aufgerufen",
+       "reading": "",
+       "meaning": "called (out), from aufrufen"
+      }
+     ]
+    },
+    {
+     "title": "Der erste Arbeitstag",
+     "paragraphs": [
+      "An ihrem ersten Tag im Verlag ist Paula sehr nervös. Das Büro ist in einem alten Fabrikgebäude, mit großen Fenstern und vielen Pflanzen. Ihr Chef, Frank Krause, zeigt ihr ihren Schreibtisch und stellt sie den Kollegen vor.",
+      "Es sind nur zwölf Leute, und alle duzen sich, auch der Chef. Am Anfang fällt es Paula schwer, „du“ und „Frank“ zu ihrem Chef zu sagen, aber nach ein paar Tagen ist es ganz normal.",
+      "Ihre erste Aufgabe ist das Titelbild für ein Buch über einen kleinen Fuchs. Paula arbeitet den ganzen Tag daran und vergisst fast das Mittagessen.",
+      "Am Abend schaut Frank sich ihre Skizzen an. Er sagt lange nichts. Dann nickt er: „Das gefällt mir. Genau so habe ich mir den Fuchs vorgestellt.“"
+     ],
+     "glosses": [
+      {
+       "word": "Verlag",
+       "reading": "der Verlag",
+       "meaning": "publishing house"
+      },
+      {
+       "word": "duzen",
+       "reading": "",
+       "meaning": "to call each other du"
+      },
+      {
+       "word": "Titelbild",
+       "reading": "das Titelbild",
+       "meaning": "cover picture"
+      },
+      {
+       "word": "Skizze",
+       "reading": "die Skizze",
+       "meaning": "sketch"
+      },
+      {
+       "word": "nicken",
+       "reading": "",
+       "meaning": "to nod"
+      }
+     ]
+    },
+    {
+     "title": "Allein in der neuen Stadt",
+     "paragraphs": [
+      "Die Arbeit macht Paula Spaß, aber die Wochenenden sind schwierig. Ihre Freunde und ihre Familie sind weit weg, und in Leipzig kennt sie außer ihren Kollegen niemanden. Am Samstagabend sitzt sie oft allein auf ihrem Balkon und telefoniert mit ihrer Mutter.",
+      "Eines Tages sieht sie in der Bäckerei ein Plakat: „Unser Chor sucht neue Stimmen! Keine Erfahrung nötig. Jeden Dienstag um neunzehn Uhr.“",
+      "Paula hat seit der Schule nicht mehr gesungen. Trotzdem geht sie am Dienstag hin. Der Chor übt in einer alten Kirche. Die Leute sind sehr verschieden: Studenten, Rentner, eine Ärztin, ein Koch.",
+      "Neben ihr steht eine junge Frau mit roten Haaren. „Ich bin Jana“, flüstert sie. „Keine Sorge, ich treffe auch nie die richtigen Töne.“"
+     ],
+     "glosses": [
+      {
+       "word": "Chor",
+       "reading": "der Chor",
+       "meaning": "choir"
+      },
+      {
+       "word": "flüstern",
+       "reading": "",
+       "meaning": "to whisper"
+      },
+      {
+       "word": "Töne",
+       "reading": "der Ton, die Töne",
+       "meaning": "notes (in music)"
+      }
+     ]
+    },
+    {
+     "title": "Ein halbes Jahr später",
+     "paragraphs": [
+      "Es ist Herbst. Paula wohnt jetzt seit sechs Monaten in Leipzig. Jeden Dienstag geht sie zum Chor, und danach trinken die Sänger zusammen noch ein Bier in der Kneipe gegenüber.",
+      "Jana ist ihre beste Freundin geworden. Am Wochenende fahren sie mit dem Fahrrad an die Seen außerhalb der Stadt oder gehen auf den Flohmarkt.",
+      "Im Dezember gibt der Chor ein Konzert in der Kirche. Die Kirche ist voll. In der ersten Reihe sitzen Frank und die Vermieterin aus dem Erdgeschoss. Als Paula die beiden sieht, wird sie ein bisschen rot.",
+      "Am Abend, zu Hause, ruft ihre Mutter an. „Und, wann kommst du wieder nach Hause?“, fragt sie. Paula schaut aus dem Fenster auf die Lichter der Stadt und überlegt kurz. Dann sagt sie: „Weißt du, Mama, ich glaube, ich bin jetzt hier zu Hause.“"
+     ],
+     "glosses": [
+      {
+       "word": "Chor",
+       "reading": "der Chor",
+       "meaning": "choir"
+      },
+      {
+       "word": "Flohmarkt",
+       "reading": "der Flohmarkt",
+       "meaning": "flea market"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Paula",
+    "Leipzig",
+    "Freiburg",
+    "Frank Krause",
+    "Frank",
+    "Jana"
+   ],
+   "glosses": []
   }
  ]
 }

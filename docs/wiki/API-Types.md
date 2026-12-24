@@ -2828,6 +2828,7 @@ interface GradedEntry {
 	kind: string;
 	title: string;
 	length: number;
+	chapters: number;
 	names: string[];
 	glosses: Gloss[];
 	humanReviewed: boolean;
@@ -2844,6 +2845,7 @@ interface GradedRef {
 	level: number;
 	levelName: string;
 	bookId: number | null;
+	chapter: number;
 }
 ```
 

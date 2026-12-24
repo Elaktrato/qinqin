@@ -4088,6 +4088,7 @@ export interface GradedEntry {
 	kind: string;
 	title: string;
 	length: number;
+	chapters: number;
 	names: string[];
 	glosses: Gloss[];
 	humanReviewed: boolean;
@@ -4098,6 +4099,7 @@ export interface GradedRef {
 	level: number;
 	levelName: string;
 	bookId: number | null;
+	chapter: number;
 }
 
 export interface GrammarExample {
