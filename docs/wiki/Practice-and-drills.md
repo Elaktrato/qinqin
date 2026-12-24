@@ -129,9 +129,10 @@ has an item per family you switch on in Settings → Study → More study option
 | Formal style (합니다체) | present, past: 먹습니다, 먹었습니다 | yes |
 | Connecting forms | and (-고), so (-아서/-어서): 먹고, 먹어서 | no |
 
-A **new** item, or one you just got wrong, shows a form (더워요) and asks which it is. After that you **type the form**
-for the tense or ending shown and press Enter or **Check**; **Show choices** offers the forms to pick from (Hard when
-right). Spaces and a final full stop do not count, and letters typed one by one (ㄷㅓㅇㅜㅓㅇㅛ) count as the syllables
+A **new** item, or one you just got wrong, shows a form (더워요) and asks which it is (the connecting forms are always
+typed, since their names give the ending away). After that you **type the form** for the tense or ending shown and
+press Enter or **Check**; **Show choices** offers up to four forms, with the mistakes learners make (덥어요 beside
+더워요; Hard when right). Spaces and a final full stop do not count, and letters typed one by one (ㄷㅓㅇㅜㅓㅇㅛ) count as the syllables
 they spell.
 
 ## Measure words (Chinese)

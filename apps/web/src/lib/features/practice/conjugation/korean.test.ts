@@ -5,7 +5,8 @@ import fixture from '../../../../../../../docs/contracts/conjugation/tables.json
 import { KOREAN_FAMILIES, conjugationFamiliesOf, enabledFamilies } from '#lib/exercises/conjugationSettings.ts';
 import type { VerbClass } from '../politeForms/conjugate';
 import { koreanClassOf, koreanForms, koreanWord } from './korean';
-import { checkTableTyped } from './tables';
+import type { DrillAnswer } from '#lib/studycore/drills.ts';
+import { checkTableTyped, tableProduceChoices, tableQuestionOf, type TableWord } from './tables';
 import { loadKoreanDrillData } from '../grammarData/korean';
 
 const ko = fixture.korean;
@@ -63,4 +64,41 @@ describe('the Korean drill data', () => {
 			expect(forms?.polite, v.verb).toEqual({ present: v.present, past: v.past });
 		}
 	});
+});
+
+const dub = (n: number, item: string, grade: 1 | 2 | 3 | 4): DrillAnswer => ({
+	id: `a${n}`,
+	workspaceId: 1,
+	ts: '',
+	at: n,
+	drill: 'conjugation',
+	item,
+	mode: 'produce',
+	grade
+});
+
+describe('Korean questions and choices (docs/contracts/conjugation/tables.json korean)', () => {
+	const all = ['polite', 'formal', 'connective'];
+	for (const c of ko.questions) {
+		it(`question: ${c.name}`, () => {
+			const w = koreanWord(7, '먹다', 'regular', all, '') as TableWord;
+			const answers = c.answers.map((g, i) => dub(i, `7:${c.family}`, g as 1 | 3));
+			expect(tableQuestionOf(w, c.family, answers)).toEqual({ person: c.slot, mode: c.mode });
+		});
+	}
+	for (const c of ko.choices) {
+		it(`choices: ${c.name}`, () => {
+			const w = koreanWord(7, c.verb, c.class as VerbClass, all, '') as TableWord;
+			const seen = new Set<string>();
+			// Up to four of the candidates each time; enough draws see every one.
+			for (let seed = 0; seed < 40; seed++) {
+				let x = seed / 40;
+				const choices = tableProduceChoices(w, c.family, c.slot, () => (x = (x * 9301 + 0.49297) % 1));
+				expect(choices.length).toBeLessThanOrEqual(4);
+				expect(choices).toContain(koreanForms(c.verb, c.class as VerbClass)?.[c.family as 'polite'][c.slot]);
+				for (const f of choices) seen.add(f);
+			}
+			for (const f of c.includes) expect(seen).toContain(f);
+		});
+	}
 });

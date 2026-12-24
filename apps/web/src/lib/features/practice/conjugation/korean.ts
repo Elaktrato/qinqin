@@ -10,7 +10,7 @@
 
 import { KOREAN_FAMILIES } from '#lib/exercises/conjugationSettings.ts';
 import { composeSyllable, decomposeSyllable } from '#lib/languages/hangul.ts';
-import { infinitive, pastOf, presentOf, type VerbClass } from '../politeForms/conjugate';
+import { infinitive, mistakes, pastOf, presentOf, type VerbClass } from '../politeForms/conjugate';
 import type { TableWord } from './tables';
 
 type KoreanFamily = (typeof KOREAN_FAMILIES)[number];
@@ -50,6 +50,21 @@ export function koreanForms(verb: string, cls: VerbClass): Record<KoreanFamily, 
 	};
 }
 
+/**
+ * koreanMistakes: the learner's wrong forms offered beside the right one after "Show choices", from the polite-form
+ * drill's mistakes (politeForms/conjugate.ts): the polite ones as they are, the formal past from the polite past's
+ * (덥었어요 → 덥었습니다), -아서/-어서 from the polite present's (덥어요 → 덥어서). The formal present and -고 have none.
+ */
+function koreanMistakes(verb: string, cls: VerbClass): Record<KoreanFamily, Record<string, string[]>> {
+	const present = mistakes(verb, cls, 'present');
+	const past = mistakes(verb, cls, 'past');
+	return {
+		polite: { present, past },
+		formal: { past: past.filter((m) => m.endsWith('어요')).map((m) => `${m.slice(0, -2)}습니다`) },
+		connective: { so: present.filter((m) => m.endsWith('요')).map((m) => `${m.slice(0, -1)}서`) }
+	};
+}
+
 /** koreanClassOf: a studied word's class: the drill data's, else 하 for a word in -하다, else none (not asked). */
 export function koreanClassOf(written: string, listed: ReadonlyMap<string, VerbClass>): VerbClass | null {
 	const known = listed.get(written);
@@ -67,11 +82,17 @@ export function koreanWord(
 ): TableWord | null {
 	const forms = koreanForms(written, cls);
 	if (forms === null) return null;
+	const wrong = koreanMistakes(written, cls);
 	const tenses: TableWord['tenses'] = {};
 	for (const family of KOREAN_FAMILIES) {
 		if (!families.includes(family)) continue;
-		tenses[family] = KOREAN_SLOTS[family].map((slot) => ({ person: slot, forms: [forms[family][slot]] }));
+		tenses[family] = KOREAN_SLOTS[family].map((slot) => ({
+			person: slot,
+			forms: [forms[family][slot]],
+			wrong: wrong[family][slot] ?? []
+		}));
 	}
 	if (Object.keys(tenses).length === 0) return null;
-	return { id, written, gloss, language: 'ko', tenses };
+	// The connecting forms are only typed: their labels name the ending (and, -고), so recognising them is no test.
+	return { id, written, gloss, language: 'ko', tenses, produceOnly: ['connective'] };
 }

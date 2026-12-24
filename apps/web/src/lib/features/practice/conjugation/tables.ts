@@ -32,7 +32,9 @@ export interface TableWord {
 	 * Family → its slots in order, each with its forms (the first the one shown): a table language's tense → its persons
 	 * (Person), Korean's speech level → its tenses or a connecting form's ending (./korean.ts).
 	 */
-	tenses: Partial<Record<string, { person: string; forms: string[] }[]>>;
+	tenses: Partial<Record<string, { person: string; forms: string[]; wrong?: string[] }[]>>;
+	/** Families only ever typed: their slot labels give the form away (Korean's connecting forms name the ending). */
+	produceOnly?: readonly string[];
 }
 
 export interface TableItemData {
@@ -128,7 +130,9 @@ export function tableQuestionOf(
 	const person = rows[mine.length % rows.length].person;
 	const last = mine.at(-1);
 	// Recognising needs another person with another form to choose from.
-	const canRecognise = personsWith(word, tense, formsOf(word, tense, person)[0]).length < rows.length;
+	const canRecognise =
+		!(word.produceOnly ?? []).includes(tense) &&
+		personsWith(word, tense, formsOf(word, tense, person)[0]).length < rows.length;
 	const mode: ConjugationMode = canRecognise && (last === undefined || last.grade === 1) ? 'recognise' : 'produce';
 	return { person, mode };
 }
@@ -169,9 +173,11 @@ export function tableProduceChoices(word: TableWord, tense: string, person: stri
 	if (right.length === 0) return [];
 	const fold = (f: string) => foldTyped(word.language, f);
 	const keys = new Set(right.map(fold));
+	const rows = word.tenses[tense] ?? [];
+	// The other persons' forms, then the learner's mistakes the slot lists (Korean: 덥어요 for 더워요).
+	const candidates = [...rows.map((r) => r.forms[0]), ...(rows.find((r) => r.person === person)?.wrong ?? [])];
 	const others: string[] = [];
-	for (const r of word.tenses[tense] ?? []) {
-		const f = r.forms[0];
+	for (const f of candidates) {
 		if (keys.has(fold(f))) continue;
 		keys.add(fold(f));
 		others.push(f);
