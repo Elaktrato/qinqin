@@ -67,12 +67,12 @@ type readStats struct {
 // maxWordBytes is the longest dictionary word read.
 const maxWordBytes = 200
 
-// skippedPos are the parts of speech never read: names (the learner meets them in texts, not in a dictionary of
-// words), and packkit's letters, affixes and symbols.
-var skippedPos = append([]string{"name"}, packkit.SkippedPos...)
+// skippedPos are the parts of speech never read: packkit's letters, affixes and symbols. Names are read, and the keep
+// rule takes only the ones a learner needs (months, countries: keeper).
+var skippedPos = packkit.SkippedPos
 
 // readExtract calls fn for every English entry (lang_code en) of a JSONL extract whose part of speech is a word's;
-// lines that do not decode, other languages and letters, affixes, symbols and names are counted.
+// lines that do not decode, other languages and letters, affixes and symbols are counted.
 func readExtract(r io.Reader, fn func(kEntry), st *readStats) error {
 	lines, err := packkit.EachLine(r, func(b []byte, n int) error {
 		var e kEntry

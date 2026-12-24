@@ -66,26 +66,46 @@ func readFreq(path string, top int) (map[string]int, error) {
 // Wiktionary's 600,000 rare, technical and dialect words.
 func keeper(freq map[string]int, listed map[string]bool) func(string, kEntry) bool {
 	return func(word string, e kEntry) bool {
+		if e.Pos == "name" {
+			// A name (January, England, Earth) is a word a learner needs when it is frequent, has a German or
+			// Croatian line and is no person's name (Paul: "A male given name").
+			return freq[strings.ToLower(word)] > 0 && hasWanted(e) && !personalName(e)
+		}
 		// The frequency list is lower case, so it speaks for a capitalised page (Onion, a Bermudian) only through
 		// the page's translations or German Wiktionary.
 		// An all-capitals word (TV, OK) is the list's lower-case form.
 		if listed[word] || freq[word] > 0 || len(word) > 1 && strings.ToUpper(word) == word && freq[strings.ToLower(word)] > 0 {
 			return true
 		}
-		for _, t := range e.Translations {
+		return hasWanted(e)
+	}
+}
+
+// hasWanted reports whether a page's translation tables have a German or Croatian line.
+func hasWanted(e kEntry) bool {
+	for _, t := range e.Translations {
+		if wantedCode(t.Code) {
+			return true
+		}
+	}
+	for _, s := range e.Senses {
+		for _, t := range s.Translations {
 			if wantedCode(t.Code) {
 				return true
 			}
 		}
-		for _, s := range e.Senses {
-			for _, t := range s.Translations {
-				if wantedCode(t.Code) {
-					return true
-				}
-			}
-		}
-		return false
 	}
+	return false
+}
+
+// personalName reports whether a name page's first sense is a given name or a surname.
+func personalName(e kEntry) bool {
+	if len(e.Senses) == 0 {
+		return true
+	}
+	s := e.Senses[0]
+	g := strings.ToLower(glossOf(s))
+	return hasAny(s.Tags, []string{"given-name", "surname"}) || strings.Contains(g, "given name") || strings.Contains(g, "surname")
 }
 
 func build(c buildConfig, out io.Writer) error {
@@ -292,7 +312,7 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 		name string
 		st   readStats
 	}{{"English", enSt}, {"German", deSt}} {
-		fmt.Fprintf(&b, "- %s extract: %d lines (%d unreadable), %d of other languages, %d names, letters, affixes or symbols, %d English entries read\n",
+		fmt.Fprintf(&b, "- %s extract: %d lines (%d unreadable), %d of other languages, %d letters, affixes or symbols, %d English entries read\n",
 			r.name, r.st.lines, r.st.bad, r.st.otherLang, r.st.skippedPos, r.st.entries)
 		b.WriteString(packkit.BadLinesLine("the "+r.name+" extract", r.st.badLines))
 	}

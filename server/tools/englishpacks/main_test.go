@@ -63,7 +63,7 @@ func TestWords(t *testing.T) {
 		keys = append(keys, k)
 	}
 	slices.Sort(keys)
-	want := []string{"anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "draught|noun", "favorite|adjective", "favourite|adjective", "go|verb", "gray|noun", "grey|noun", "house|noun",
+	want := []string{"January|name", "anaesthetise|verb", "anaesthetize|verb", "anesthetize|verb", "color|noun", "colour|noun", "draught|noun", "favorite|adjective", "favourite|adjective", "go|verb", "gray|noun", "grey|noun", "house|noun",
 		"plaintiff|noun", "realise|verb", "realize|verb", "sidewalk|noun", "species|noun", "storey|noun", "story|noun", "tire|noun", "tyre|noun", "zorbleflux|noun"}
 	if !slices.Equal(keys, want) {
 		t.Fatalf("keys %v, want %v", keys, want)
@@ -140,6 +140,7 @@ func TestMeanings(t *testing.T) {
 	check("en grey (gray's first page only)", en["grey|noun"], [][]string{{"An achromatic colour between black and white."}})
 	check("en gray keeps the SI unit", en["gray|noun"], [][]string{{"US spelling of grey."}, {"The SI unit of absorbed radiation."}})
 	check("de gray", de["gray|noun"], [][]string{{"amerikanische Schreibung von grey"}, {"das Gray"}})
+	check("de January (a name a learner needs)", de["January|name"], [][]string{{"Januar"}})
 	check("de tire (joined: the spelling line, then its own)", de["tire|noun"], [][]string{{"amerikanische Schreibung von tyre"}, {"die Reihe"}})
 	check("en realise", en["realise|verb"], [][]string{{"To become aware of a fact."}})
 	check("en realize keeps its meanings", en["realize|verb"], [][]string{{"To become aware of a fact."}})

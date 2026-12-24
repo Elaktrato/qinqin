@@ -45,7 +45,7 @@ func wordsManifest(version string) packkit.Manifest {
 			"), shared under [CC BY-SA 4.0](" + packkit.BySA4URI + "). This pack holds no meanings: the meaning packs of one " +
 			"language each (enwiktionary-en-en, dewiktionary-en-de, enwiktionary-en-hr) add them. qinqin teaches British English: " +
 			"it made the British spelling the headword where Wiktionary keeps the meanings on the American one (colour, not color), " +
-			"marked words used only in North America, and left out names, old words and old meanings. This was done automatically " +
+			"marked words used only in North America, and left out the names of people, rare names, old words and old meanings. This was done automatically " +
 			"and may contain errors.",
 	}
 }

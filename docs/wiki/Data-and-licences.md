@@ -901,7 +901,9 @@ German or Croatian line:
   Oxford's *-ize* spellings (*realize*) and the words Wiktionary calls an alternative spelling in the UK (*curb*
   beside *kerb*, which takes all of *curb*'s senses) keep their meanings unlabelled. Entries with only dated or
   archaic meanings are left out. A frequent page that only points to another headword (*okay*: "Alternative spelling of
-  OK"; *TV*: "Abbreviation of television") is an entry with that headword's meanings.
+  OK"; *TV*: "Abbreviation of television") is an entry with that headword's meanings. Names
+  (part of speech `name`) are entries when they are frequent, have a German or Croatian line and are no person's name:
+  *January*, *England*, *London*, *Earth*.
 - `enwiktionary-en-en`, `dewiktionary-en-de` and `enwiktionary-en-hr`: the English definitions (a pack without a
   gloss language) and the German and Croatian meanings, keyed to the `en-words` entries. The German and Croatian
   words come from English Wiktionary's translation tables, by sense ("(to move) gehen, fahren"); a word with no German
