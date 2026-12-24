@@ -50,6 +50,10 @@ var bundledCourseList = []bundledCourse{
 	// Malay (#210): English only, in Latin letters; the start section opens ms-grammar's sounds lessons.
 	{id: "ms-course", language: "ms", grammarPack: "ms-grammar", wordScheme: "ms-levels", written: []string{"a1", "a2", "b1"},
 		languages: []string{"en"}, latin: true},
+	// Lithuanian (#206): English only, in Latin letters; the start section opens lt-grammar's letters and accents
+	// lessons, and every unit of ≈ A1–B1 has a reading text.
+	{id: "lt-course", language: "lt", grammarPack: "lt-grammar", wordScheme: "lt-levels", written: []string{"a1", "a2", "b1"},
+		languages: []string{"en"}, latin: true},
 }
 
 // TestBundledCourses checks the shipped course packs without a database: each loads and passes the import check, is

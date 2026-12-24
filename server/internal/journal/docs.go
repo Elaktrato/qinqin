@@ -77,7 +77,7 @@ type Settings struct {
 
 // ExplanationLanguages is the fixed list of languages feedback may be
 // written in; free text could become an injection channel.
-var ExplanationLanguages = []string{"en", "de", "fr", "es", "hr", "it", "ms", "pt", "nl", "ru", "ja", "zh-Hans", "zh-Hant", "ko"}
+var ExplanationLanguages = []string{"en", "de", "fr", "es", "hr", "it", "lt", "ms", "pt", "nl", "ru", "ja", "zh-Hans", "zh-Hant", "ko"}
 
 func cutRunes(s string, n int) string {
 	r := []rune(s)

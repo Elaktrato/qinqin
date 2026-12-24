@@ -349,6 +349,18 @@ unverified facts marked unverified) must stay the same in both places.
   words the fill leaves out (film words, alcohol, gambling and pork, insults, bare clitics, spelling variants,
   Indonesian forms); that is the project's choice, not a copy of the list. The content was **reviewed by agents
   acting as native-speaker teachers of Malaysian Malay, not yet by a person** (`REVIEW.md`); errors are possible.
+- **Lithuanian course (≈ A1–B1)** (`lt-course`, type `course`; bundled, #206): the course skeleton (a start section
+  "Sounds and spelling" that opens the `lt-grammar` letters and stress lessons, with greetings, please and thank you
+  and numbers; sections ≈ A1–B1, units, themes, the placement of the `lt-grammar` lessons, checkpoints), the start
+  section's notes and checks and the reading texts of ≈ A1–B1 with their English translations, **written for qinqin
+  by the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/lt-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`).
+  The selection and order are qinqin's own, not taken from a textbook or a published list. The pack contains **no
+  level-list words** for its units: each server fills them from its installed `lt-levels` (estimated levels, CC BY-SA
+  4.0, "Lithuanian (#206)" below), the Lithuanian topic labels and `lt-frequency`. Its `skip` list names 8 words the
+  fill leaves out (slang and loan words, a wrong spelling, a word with a misleading dictionary entry); that is the
+  project's choice, not a copy of the list. An AI model wrote it; it was **reviewed by agents acting as native-speaker
+  teachers of Lithuanian in four rounds, not yet by a person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -399,7 +411,7 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json` and `starter-ko.json`
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json`, `starter-pt.json`, `starter-ms.json`, `starter-es.json`, `starter-ko.json` and `starter-lt.json`
 (embedded in the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
 images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
@@ -417,16 +429,24 @@ reuses the pictures of the Portuguese list (hand-made map rows keyed by the `es-
 yet. The Korean list (#209) names each word's `ko-words` entry by its
 key (`krdict:<id>`, so 사과 is the apple, not the apology), with an English and a German gloss; its 153 words are
 beginner words of the Basic Korean Dictionary but one intermediate word (포크), and the card shows the meaning of `krdict-en`
-and the word's standard pronunciation (`pron`) where it differs from the spelling. The **project wrote them**: the choice and order of words, the
+and the word's standard pronunciation (`pron`) where it differs from the spelling. The Lithuanian list (#206)
+names each word's `lt-words` entry by its key (`katė|noun`; six words that Wiktionary lacks, such as `tėtis|noun` and
+`suknelė|noun`, name their `lt-words-ai` entry), writes the entry's accented reading (none for the nine words the
+dictionary has no accent marks for), and carries an English and a German gloss; its 148 words come from the Russian
+list's pictures, with the metro, the tram, the exercise book, pink, the handbag and the husband left out (not everyday in
+Lithuania or without an everyday word in the dictionary; the husband because vyras is already the man) and the tree, the moon, the sea and to eat added. The card
+shows the meaning of `enwiktionary-lt-en` or `lt-en-ai`, `dewiktionary-lt-de` or `lt-de-ai`; berniukas (boy) has no
+English meaning yet and nulis, sūris, dviratis and lietus no German one. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207) and 153 (Korean, #209) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724), 151 (European Portuguese, #748), 158 (Malay, #210), 151 (Spanish, #207), 153 (Korean, #209) and 148 (Lithuanian, #206) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
-teacher agents per language and an adjudicator read every word, its dictionary entry
+teacher agents per language and an adjudicator (for Malay and Lithuanian one teacher agent) read every word, its dictionary entry
 and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, for Malay a teacher agent of Malaysian Malay, for Korean the homograph each key names and both glosses, and two German
-reviewer agents the German glosses; for Korean the first two rounds were played by the agent that built the set and
+reviewer agents the German glosses; for Lithuanian one teacher agent of Standard Lithuanian read words, accents,
+pictures and both glosses in two rounds; for Korean the first two rounds were played by the agent that built the set and
 the third by two independent agents, a Korean and a German teacher, without an adjudicator) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so. The Spanish list was chosen by one agent
 acting as a native-speaker teacher of the Spanish of Spain, then reviewed the same way (two teacher agents, one of them
@@ -510,7 +530,7 @@ learner's cards. **Reviewed by agents acting as teachers of Malaysian Malay, not
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json` and `ko.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json`, `ko.json` and `lt.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0; the Korean
 ones under CC BY-SA 2.0 KR, below): they
@@ -576,6 +596,13 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   differently). The agents read the packs' English meanings; the batches keep only the words and the answers. No
   picture hints. Reviewers: `ms-labeller`, two Malaysian teacher agents and an adjudicator
   (`scripts/topics/reviewers.json`; `scripts/topics/ms/REVIEW.md`).
+- **Lithuanian** (#206, read 2026-12-23): the 2,918 words of A1–B1 of the `lt-levels` placements
+  (`server/tools/lithuanianpacks/levels-placements.tsv`, from FrequencyWords' Lithuanian list, CC BY-SA 4.0; used only
+  to choose the words), each keyed by its `lt-words` entry key (`<word>|<part of speech>`, `|2` for a homograph; English
+  Wiktionary via kaikki.org, CC BY-SA 4.0), and labelled as whole words. The agents read the English meanings of
+  `enwiktionary-lt-en` (or `lt-en-ai`, marked AI); the batches keep only the words and the answers. No picture hints.
+  Reviewers: `lt-labeller`, two Lithuanian teacher agents and an adjudicator (`scripts/topics/reviewers.json`;
+  `scripts/topics/lt/REVIEW.md`).
 - **Korean** (#209, read 2026-12-23): the 11,613 beginner and intermediate entries of `ko-words` (the Basic Korean
   Dictionary's own learner levels, 한국어기초사전, NIKL, export of 2026-06-19, CC BY-SA 2.0 KR), each keyed by its
   entry key (`krdict:<id>`, `krdict:<id>/<written>` for a phrase, `krdict:<id>/<n>` past the 100-character key limit; homographs apart: 사과 the apple and the apology) and
@@ -1524,7 +1551,9 @@ and its CEFR word lists, the DLKŽ and LKŽ dictionaries, the Kirčiuoklis accen
 | **Tatoeba sentences, English** (`lt-sentences-tatoeba-en`) | sentences, en (`-`) | Lithuanian sentences with an English translation, filed under the `lt-words` (and `lt-words-ai`) entries | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`lit`, `eng`, `lit-eng_links`), the export's tags, user languages and reviews |
 | **Tatoeba sentences, German** (`lt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`lit`, `deu`, `lit-deu_links`) |
 | **Lithuanian levels, estimated** (`lt-levels`, bundled) | levels (bundled, not pinned) | Estimated A1–B2 word levels, labelled "not official": 4,728 dictionary words (4,738 entries) placed by hand (with their accent marks where the dictionary gives them) in four levels, each level in `lt-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `lt-frequency`; the placements qinqin's own, compatible) | the placements `server/tools/lithuanianpacks/levels-placements.tsv`, `lt-frequency` |
-| **Lithuanian grammar** (`lt-grammar`, committed in `plugins/data/lt-grammar`) | grammar (committed, not pinned) | 88 grammar lessons explained in English, ≈ A1–B1 (levels are estimates, qinqin's own selection), the examples written without accent marks. Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
+| **Lithuanian grammar** (`lt-grammar`, committed in `plugins/data/lt-grammar`) | grammar (committed, not pinned) | 88 grammar lessons explained in English, two sounds-and-spelling lessons (letters, stress) then ≈ A1–B1 (levels are estimates, qinqin's own selection), the examples written without accent marks. Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
+| **Lithuanian theme decks** (`lt-decks`, committed in `plugins/data/lt-decks`) | decks (committed, not pinned) | Seven ready-made decks of dictionary words by their `lt-words` or `lt-words-ai` entry key (`<word>\|<part of speech>`), with the accented spelling as the reading: survival words and phrases, numbers and time, family and people, food and drink, home and town, everyday verbs, describing words in pairs; titles and notes in English and German; accents and meanings come from the installed `lt-words` and meaning packs; 13 words are AI-written, so the decks need `lt-words-ai` to show all of them. Reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; source `server/tools/lithuanianpacks/theme-decks.json`, `go run ./tools/lithuanianpacks decks` writes and checks it against the dictionary packs |
+| **Lithuanian course** (`lt-course`, committed in `plugins/data/lt-course`) | course (committed, not pinned) | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English; no level-list words (the server fills units from `lt-levels`). Written by an AI model, reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin |
 
 The AI-written packs are kept apart from Wiktionary's (a choice of 2026-12-23), each labelled AI-written in its name
 and notice, so a server can leave them out. Nobody has checked their lines one by one. The first nine are built by
@@ -2776,8 +2805,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,569 (zh 1,935, ja 1,230, ru 88, pt 100, ms 111, ko 105) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,523 (zh 514, ja 1,801, ru 62, pt 51, ms 47, ko 48) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,657 (zh 1,935, ja 1,230, ru 88, pt 100, ms 111, ko 105, lt 88) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,583 (zh 514, ja 1,801, ru 62, pt 51, ms 47, ko 48, lt 60) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -2809,6 +2838,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   (#748) likewise: the 151 Starter words by their `pt-words` key (`gato|noun`), 100 OpenMoji and 51 Mulberry rows. **Malay** (#210) likewise: the 158 Starter words by their
   `enwiktionary-ms-en` key (`kucing`), 111 OpenMoji and 47 Mulberry rows. **Korean** (#209)
   likewise: the 153 Starter words by their `ko-words` key (`krdict:18779`), 105 OpenMoji and 48 Mulberry rows.
+  **Lithuanian** (#206) likewise: the 148 Starter words by their `lt-words` (or `lt-words-ai`) key (`katė|noun`), 88 OpenMoji and 60
+  Mulberry rows.
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are

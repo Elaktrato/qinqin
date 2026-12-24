@@ -1,0 +1,22 @@
+{
+	"features.ai.switchedOff": "DI funkcijos išjungtos",
+	"features.ai.title": "DI funkcijos",
+	"features.courses.switchedOff": "Kursai išjungti",
+	"features.courses.title": "Kursai",
+	"features.flashcards.switchedOff": "Kortelės išjungtos",
+	"features.flashcards.title": "Kaladės",
+	"features.grammar.switchedOff": "Gramatika išjungta",
+	"features.grammar.title": "Gramatika",
+	"features.journal.switchedOff": "Dienoraštis išjungtas",
+	"features.journal.title": "Dienoraštis",
+	"features.practice.switchedOff": "Pratybos išjungtos",
+	"features.practice.title": "Pratybos",
+	"features.reader.switchedOff": "Skaityklė išjungta",
+	"features.reader.title": "Skaityklė",
+	"features.scripts.switchedOff": "Rašto pratybos išjungtos",
+	"features.scripts.title": "Raštai",
+	"features.stats.switchedOff": "Statistika išjungta",
+	"features.stats.title": "Statistika",
+	"features.switchedOff.loadFailed": "Nepavyko įkelti jūsų nustatymų. Įkelkite puslapį iš naujo ir bandykite dar kartą.",
+	"features.switchedOff.text": "Tai išjungėte sau. Vėl įjunkite skiltyje <link>Nustatymai → Funkcijos</link>."
+}

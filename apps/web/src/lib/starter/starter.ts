@@ -17,7 +17,7 @@ import { soundsAsWritten } from '#lib/languages/profiles.ts';
 import type { HintKind, HintMode } from '#lib/features/flashcards/face/hints.ts';
 import type { ReviewEvent, ReviewGrade } from '#lib/studycore/types.ts';
 
-export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko';
+export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko' | 'lt';
 
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). */
 export const STARTER_SETTINGS_KEY = 'starter';
@@ -38,13 +38,21 @@ export const STARTER_THRESHOLDS: Readonly<Record<StarterProfile, readonly number
 	ms: [0, 2, 4],
 	// Korean (#209): Hangul is the only script, so as Russian the picture to let go of; the word is shown with its
 	// standard pronunciation in brackets where the sound differs from the spelling (학교 [학꾜]).
-	ko: [0, 2, 4]
+	ko: [0, 2, 4],
+	// Lithuanian (#206): as Russian, the picture to let go of; the word with its accent marks (lt-words' stress reading).
+	lt: [0, 2, 4]
 };
 
 /** The language profile that has stages, or null (other languages get Starter mode when #199 defines theirs). */
 export function starterProfile(language: string | undefined): StarterProfile | null {
 	const base = (language ?? '').trim().toLowerCase().split('-')[0];
-	return base === 'ja' || base === 'zh' || base === 'ru' || base === 'pt' || base === 'ms' || base === 'ko'
+	return base === 'ja' ||
+		base === 'zh' ||
+		base === 'ru' ||
+		base === 'pt' ||
+		base === 'ms' ||
+		base === 'ko' ||
+		base === 'lt'
 		? base
 		: null;
 }
@@ -219,7 +227,7 @@ const RU_STAGES: readonly StageSpec[] = [
 
 // Portuguese (#748): the "reading" is the word with its definite article (o gato, a casa, os óculos), from the entry's
 // grammar; IPA is never on a front (Portuguese plan P8.5). The stages are Russian's, and Malay's (#210), whose
-// "reading" is the written word.
+// "reading" is the written word, and Lithuanian's (#206), whose reading is the word with its accent marks.
 // Korean (#209): the written word, with its standard pronunciation (`pron`) in brackets below it where the sound
 // differs from the spelling (학교 [학꾜]; 나무 alone); no romanisation (plan ruling 8.4). The thresholds are Russian's.
 const KO_STAGES: readonly StageSpec[] = [
@@ -246,7 +254,8 @@ const STAGES: Readonly<Record<StarterProfile, readonly StageSpec[]>> = {
 	ru: RU_STAGES,
 	pt: RU_STAGES,
 	ms: RU_STAGES,
-	ko: KO_STAGES
+	ko: KO_STAGES,
+	lt: RU_STAGES
 };
 
 const KANA_NORMAL: StageSpec = { stage: 4, picture: 'normal', main: 'reading', annotation: 'none', forced: {} };
@@ -334,8 +343,9 @@ function slotFor(
 	// else to the characters.
 	if (what === 'romanisation' && shows('romaji')) return readingOf(entry, 'romaji') ?? written;
 	if (profile === 'ja') return readingOf(entry, 'kana') ?? written;
-	// Russian: the stressed word, written with U+0301 (ru-words' `stress` reading).
-	if (profile === 'ru') return readingOf(entry, 'stress') ?? written;
+	// Russian: the stressed word, written with U+0301 (ru-words' `stress` reading); Lithuanian: the word with its accent
+	// marks (lt-words' `stress` reading: vaĩkas, rankà).
+	if (profile === 'ru' || profile === 'lt') return readingOf(entry, 'stress') ?? written;
 	// Portuguese: a noun with its definite article; any other word as it is written.
 	if (profile === 'pt') return { text: withArticle(entry), lang: written.lang };
 	// Malay: the word as it is written (no readings, no articles).
@@ -405,7 +415,7 @@ export function stageNote(
 		if (!shows('romaji') && (note === 'kana' || note === 'katakana' || note === 'noRomaji')) return null;
 		return note;
 	}
-	if (profile === 'ru' || profile === 'pt' || profile === 'ms' || profile === 'ko')
+	if (profile === 'ru' || profile === 'pt' || profile === 'ms' || profile === 'ko' || profile === 'lt')
 		return (['pictureHint', 'normal'] as const)[s - 2] ?? null;
 	note = (['hanzi', 'pictureHint', 'noPinyin', 'normal'] as const)[s - 2] ?? null;
 	// Hidden pinyin (#284): no pinyin was shown to take away; with no reading standing in the characters came first.

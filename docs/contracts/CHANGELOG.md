@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Lithuanian Starter words, interface and explanation language (contract 286)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `lt` (Lithuanian, #206) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  word with its accent marks (the entry's `stress` reading), or the written word where the dictionary has none. Two new
+  histories cover it. The server's Starter sets gain `starter-lt` (148 words, each naming its `lt-words` or
+  `lt-words-ai` entry by key).
+- **`journal/entries.json`**: `explanationLanguages` gains `lt` (Lithuanian, #206), so the journal's AI can explain in
+  Lithuanian; `interfaceLanguages` gains `lt`, the new interface catalogue (`i18n/README.md`: the supported list is now
+  `["en", "de", "es", "hr", "ja", "ko", "lt", "ms", "zh-Hans"]`). A browser asking for `lt-LT` gets Lithuanian.
+
 ## Malay grammar drills (contract 285)
 
 - **Drills** (`drills/README.md`, "Grammar drills"): two new drill ids, `affixes` (a Malay verb's prefixed form in a

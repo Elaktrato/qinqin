@@ -24,7 +24,7 @@ a word you already have a card for gets no second one.
 ## The bundled courses
 
 qinqin ships seven courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
-`de-course`, `pt-course`, `es-course`, `ms-course`):
+`de-course`, `pt-course`, `es-course`, `ms-course`, `lt-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -78,9 +78,17 @@ qinqin ships seven courses, installed with the other bundled packs (`zh-course`,
   (estimated levels, not an official list) once your server has it; the course leaves out 98 words (film words,
   alcohol, gambling and pork, insults, spelling variants and Indonesian forms). Titles, explanations and translations
   are in English. Every unit of ≈ A1–B1 has a reading text, set in Malaysia.
+- **Lithuanian (≈ A1–B1):** Standard Lithuanian, set in Lithuania. A start section "Sounds and spelling": the
+  letters and their sounds, stress and the accent marks (the two sounds-and-spelling lessons of the Lithuanian grammar),
+  then greetings, please and thank you, and numbers; then ≈ A1 (12 units), ≈ A2 (13) and ≈ B1 (12). The words come
+  from `lt-levels` (estimated levels, not an official list) once your server has it; the course leaves out 8 words
+  (slang and loan words, a wrong spelling and a word with a misleading dictionary entry). The texts are written
+  without accent marks, as Lithuanian is; the reading shows each word's stress from the dictionary. Titles,
+  explanations and translations are in English. Every unit of ≈ A1–B1 has a reading text. It was reviewed by agents
+  acting as native-speaker teachers of Lithuanian, not yet by a person.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
-≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese, Spanish and Malay) each end with a short reading text written for the course, with a translation; it uses the words you have met
+≈ N5–N4, ≈ A1–A2 (Russian and German) and ≈ A1–B1 (Portuguese, Spanish, Malay and Lithuanian) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
 have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and

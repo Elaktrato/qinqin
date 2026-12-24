@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {"key":"tėtis|noun","kind":"word","pos":["noun"],"written":"tėtis"},
+    {"key":"suknelė|noun","kind":"word","pos":["noun"],"written":"suknelė"},
+    {"key":"šventė|noun","kind":"word","pos":["noun"],"written":"šventė"},
+    {"key":"rašiklis|noun","kind":"word","pos":["noun"],"written":"rašiklis"},
+    {"key":"salotos|noun","kind":"word","pos":["noun"],"written":"salotos"},
+    {"key":"striukė|noun","kind":"word","pos":["noun"],"written":"striukė"},
+    {"key":"stotis|verb","kind":"word","pos":["verb"],"written":"stotis"}
+  ]
+}

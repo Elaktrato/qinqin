@@ -177,12 +177,13 @@ export function jaTargets(levels, jmdict, picture, levelNames) {
  * senses come from the meaning pack (openrussian-en or openrussian-de; enwiktionary-pt-en or dewiktionary-pt-de), so a
  * sense number would name another meaning in an English and a German workspace. German labels are whole words too: its
  * meanings come from two packs (dewiktionary-hr, de-hr-ai) that number their senses differently, and so do Malay's
- * (enwiktionary-ms-en, ms-en-ai, #210). Spanish (#207) is as Portuguese (enwiktionary-es-en or dewiktionary-es-de).
+ * (enwiktionary-ms-en, ms-en-ai, #210), and Lithuanian's (enwiktionary-lt-en or lt-en-ai, dewiktionary-lt-de or lt-de-ai,
+ * #206). Spanish (#207) is as Portuguese (enwiktionary-es-en or dewiktionary-es-de).
  * Korean labels (#209) are whole words: they start from the Basic Korean Dictionary's classification of the entry, which
  * is not given per sense.
  */
 export function senseRows(language) {
-	return !['ru', 'de', 'pt', 'es', 'ms', 'ko'].includes(language);
+	return !['ru', 'de', 'pt', 'es', 'ms', 'ko', 'lt'].includes(language);
 }
 
 const stressOf = (w) => w.readings?.find((r) => r.type === 'stress')?.value ?? w.written;
@@ -559,6 +560,30 @@ export function msTargets(placements, senses, levelNames) {
 		key: word,
 		form: word,
 		senses: (senses.get(word) ?? []).slice(0, 4).map((g, i) => ({ n: i + 1, glosses: [g] })),
+		picture: []
+	}));
+}
+
+/**
+ * The Lithuanian words to label (#206): the words the lt-levels placements (a TSV: word, accented, entry key, level;
+ * # comments) give the levels named, in level and file order, one item per lt-words entry (a homograph `|2` is its own
+ * item), keyed by the entry key, with up to four of its English meanings (`senses`: entry key -> meanings) for the prompt.
+ */
+export function ltTargets(placements, senses, levelNames) {
+	const byLevel = new Map(levelNames.map((l) => [l, []]));
+	const seen = new Set();
+	for (const line of placements.split('\n')) {
+		if (line === '' || line.startsWith('#')) continue;
+		const [word, , key, level] = line.split('\t');
+		if (!byLevel.has(level) || !key || seen.has(key)) continue;
+		seen.add(key);
+		byLevel.get(level).push({ word, key });
+	}
+	return [...byLevel.values()].flat().map(({ word, key }) => ({
+		key,
+		form: word,
+		pos: key.split('|')[1] ?? '',
+		senses: (senses.get(key) ?? []).slice(0, 4).map((g, i) => ({ n: i + 1, glosses: [g] })),
 		picture: []
 	}));
 }
