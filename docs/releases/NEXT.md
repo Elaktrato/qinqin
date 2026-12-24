@@ -7,6 +7,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - Chinese characters take their everyday reading first only once the Chinese dictionary is imported again:
   reinstall CC-CEDICT under Packs (or run `qinqin seed`) after the update.
+- The pictures of the Korean Starter words come with the picture packs built into the image (`images-openmoji`,
+  `images-mulberry`), which a server installs on its first start and never refreshes by itself: on a server that was
+  running before the update, run `qinqin seed` (Docker: `docker compose exec qinqin qinqin seed`) so the Korean words
+  get their pictures.
 
 ## New
 
