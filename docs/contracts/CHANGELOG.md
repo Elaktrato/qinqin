@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Word families (contract 300)
+## Word families (contract 303)
 
 - **New `docs/contracts/families/`**: the `families` pack type (format `families-tsv`: `families.tsv` or
   `families.tsv.gz`, one link "word, a word it is made from" per line; `pack.json`), how a word's families are found

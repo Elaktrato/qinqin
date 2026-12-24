@@ -1,7 +1,7 @@
 # Word families
 
 Which word of a language is made from which (*Fahrer* and *Abfahrt* from *fahren*, *учительница* from *учитель*), so
-an entry page can show the words of its family together: learn one, recognise five. Contract 300 (the number is
+an entry page can show the words of its family together: learn one, recognise five. Contract 303 (the number is
 develop's at merge plus one; see `CHANGELOG.md`).
 
 | Fixture | Rule | Go | Web |
