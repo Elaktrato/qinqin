@@ -265,6 +265,17 @@ Your answers are recorded as **practice**: the schedule stays exactly as it was,
 
 In review ahead you can switch on **Count these as real reviews** (off every time): the answers are then ordinary reviews, and FSRS treats them as early reviews, so the next intervals grow less than they would on the due date. It is not offered on a vacation day.
 
+## Listen hands-free
+
+**Listen hands-free** on the deck list (Flashcards) reads your words out one after the other, for studying while walking, cooking or commuting: the word, a pause to answer in your head, then its meaning.
+
+- **Which words:** the cards you have reviewed at least once, the due ones first (soonest due first), then the ones due next. One word is played once even when it has several cards. Suspended cards and cards buried for today are left out; new words are never introduced this way.
+- **Choices** (kept in this browser): the pause to answer (3, 5 or 8 seconds), the words per session (10, 20 or 40), **Say the word again after its meaning**, and **Read an example sentence** (the word's first example sentence, then its translation when it has one).
+- **What it says:** the word as a listening card says it (a Japanese word by its kana reading, a German noun with its article, "der Hund"), then the first two meanings the card's answer shows, read in the language they are written in (German meanings in German, English ones in English). Each is read by the first voice that can: the word's recording, the AI voice when it is on, the server's natural voice (Japanese and Chinese), then the device voice. When nothing can read the study language aloud, the page says so and links to **Settings → Audio**.
+- **Controls:** play and pause, previous and next word, and **Back to your decks**. Pause holds your place; play starts that word again. Where the browser shows media controls (on the lock screen, a headset or a car), they play, pause and skip too; they appear while a recording, the AI voice or the natural voice plays.
+- **The screen stays on** while it plays, so keep the page open. On some phones locking the screen stops the device voice.
+- **Nothing is graded:** hearing a word is not recalling it, so the schedule, XP and streak stay as they are.
+
 ## The end of a session
 
 **Done for now** shows how many cards in how many minutes and your streak day, the XP of the session with your level and the daily bonus, **How it went** (how many answers got each grade), today's goal when one is set, **Gave you trouble** (up to five cards you graded Again or Hard, each linking to its word), and what comes next (cards still due, due later today, tomorrow) with the new leeches. Lines below say when the answers were practice (the schedule has not changed), how many grammar points were reviewed and how many re-shows were not counted. **Back home** returns to the page the session was started from; **10 more cards** starts a cram of ten more from the same decks and card types (practice, the schedule stays as it is), and **Practise the hard ones** crams the trouble cards. A session with nothing to study, or one that could not load, has **Back to study** instead, which returns there with the study modal open.
