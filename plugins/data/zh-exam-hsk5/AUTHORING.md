@@ -23,7 +23,7 @@ node scripts/build-exam-pack.mjs --pack plugins/data/zh-exam-hsk5   # also write
 
 - **Your own words only.** Never copy, translate or lightly reword a question, sentence, text or list of choices from
   an HSK paper, a preparation book, a worksheet, a website or any other published material, and stay away from the
-  topics of the official sample paper. The pack is released under CC BY 4.0, so everything in it must be ours to
+  topics of the official sample paper. The pack is released under CC BY-SA 4.0, so everything in it must be ours to
   release.
 - **Simplified characters.** The pack is written in simplified Chinese, as the HSK is. A learner whose workspace
   reads traditional gets each drawn exam converted when it starts.

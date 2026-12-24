@@ -16,8 +16,8 @@ interview, a quiz show). Format: `docs/contracts/courses/README.md` (`kind: "spe
   word list. The proverbs, idioms and set phrases quoted (식은 죽 먹기, 작심삼일, 잘 먹겠습니다 …) are common Korean
   usage. Facts that change (public holidays, household and housing figures, wedding gift amounts) were checked
   against Korean news and statistics reports at the time of writing (December 2026).
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers, not yet by a person.
 
