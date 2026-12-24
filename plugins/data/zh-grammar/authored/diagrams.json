@@ -1,7 +1,7 @@
 {
  "version": 1,
- "license": "CC-BY-4.0",
- "note": "Grammar diagrams (#276): one example per lesson of the first level, each part with its role (docs/contracts/aids/diagrams.json). Written for qinqin, CC BY 4.0; reviewed by agents acting as Chinese teachers (DIAGRAMS-REVIEW.md), not yet by a person.",
+ "license": "CC-BY-SA-4.0",
+ "note": "Grammar diagrams (#276): one example per lesson of the first level, each part with its role (docs/contracts/aids/diagrams.json). Written for qinqin, CC BY-SA 4.0; reviewed by agents acting as Chinese teachers (DIAGRAMS-REVIEW.md), not yet by a person.",
  "diagrams": {
   "hsk1-prefixes-2": [["小王", "subject"], ["是", "predicate"], ["我", "modifier"], ["的", "particle"], ["同学", "object"]],
   "hsk1-suffixes-2": [["孩子们", "subject"], ["喜欢", "predicate"], ["狗", "object"]],

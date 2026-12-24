@@ -4,7 +4,7 @@ The Russian content of `cyrillic.json` (letter notes, italic-form notes, the 70 
 transliteration, English and German glosses and reading notes, the 16 hard/soft syllable pairs and the 11 reading
 rules) was written for qinqin and **reviewed by agents acting as native Russian teachers, not yet by a person**
 (`"humanReviewed": false` in the file; `ATTRIBUTION.md`). The owner checks it in use (Russian plan §6). Licence:
-CC BY 4.0 (`NOTICE`). The ЙЦУКЕН keys, the kana, Hangul and bopomofo charts and their English glosses were not part
+CC BY-SA 4.0 (`NOTICE`). The ЙЦУКЕН keys, the kana, Hangul and bopomofo charts and their English glosses were not part
 of this review.
 
 ## How it was made

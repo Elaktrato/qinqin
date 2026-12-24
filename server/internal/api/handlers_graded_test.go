@@ -100,7 +100,7 @@ func TestGradedImport(t *testing.T) {
 		LicenseNote string `json:"licenseNote"`
 	}
 	decodeJSON(t, resp, &b)
-	if b.Source != "graded" || b.SourceID != id || b.ChapterCount != 1 || b.Author != "qinqin" || b.LicenseNote != "CC BY 4.0, qinqin contributors" {
+	if b.Source != "graded" || b.SourceID != id || b.ChapterCount != 1 || b.Author != "qinqin" || b.LicenseNote != "CC BY-SA 4.0, qinqin contributors" {
 		t.Fatalf("book = %+v", b)
 	}
 	if resp := doJSON(t, http.MethodPost, ts.URL, path, alice, importBody(id, zh)); resp.StatusCode != http.StatusConflict {

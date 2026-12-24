@@ -25,7 +25,7 @@ Web: `apps/web/src/lib/api/courses.ts` (the routes and a strict decoder), `apps/
 ## The pack
 
 Pack type `course`, format `course-json`, one language (`language`), one data file `course.json` (at most 2 MiB),
-licence CC BY 4.0 for the project's courses. The server stores the file as imported (`course_packs.course_json`).
+licence CC BY-SA 4.0 for the project's courses. The server stores the file as imported (`course_packs.course_json`).
 Unknown members are refused, and so are `words` in a unit of a levelled section: the pack never lists level-list words.
 
 ```

@@ -238,22 +238,22 @@ describe('featureCredits', () => {
 		expect(lucide.notice).toMatch(/icons/i);
 	});
 
-	it('credits the compiled-in fallback palette (qinqin themes, CC BY 4.0) with its licence text', () => {
+	it('credits the compiled-in fallback palette (qinqin themes, CC BY-SA 4.0) with its licence text', () => {
 		const house = coreCredits.find((credit) => credit.name === 'qinqin themes')!;
 		expect(house).toBeDefined();
 		expect(house.url).toBe('https://github.com/Elaktrato/qinqin');
-		expect(house.license).toBe('CC BY 4.0');
-		expect(house.attribution).toBe('qinqin contributors, CC BY 4.0');
-		expect(house.licenseTexts).toEqual([{ label: 'CC BY 4.0 license text', path: '/QINQIN-LICENSE.TXT' }]);
+		expect(house.license).toBe('CC BY-SA 4.0');
+		expect(house.attribution).toBe('qinqin contributors, CC BY-SA 4.0');
+		expect(house.licenseTexts).toEqual([{ label: 'CC BY-SA 4.0 license text', path: '/QINQIN-LICENSE.TXT' }]);
 		expect(house.notice).toMatch(/Day and qinqin Night/);
 	});
 
-	it('credits the Starter words (CC BY 4.0) and says who reviewed them (#275)', () => {
+	it('credits the Starter words (CC BY-SA 4.0) and says who reviewed them (#275)', () => {
 		const starter = coreCredits.find((credit) => credit.name === 'qinqin Starter words')!;
 		expect(starter).toBeDefined();
 		expect(starter.url).toBe('https://github.com/Elaktrato/qinqin');
-		expect(starter.license).toBe('CC BY 4.0');
-		expect(starter.attribution).toBe('qinqin contributors, CC BY 4.0');
+		expect(starter.license).toBe('CC BY-SA 4.0');
+		expect(starter.attribution).toBe('qinqin contributors, CC BY-SA 4.0');
 		expect(starter.notice).toMatch(/reviewed by agents acting as native-speaker teachers/);
 	});
 

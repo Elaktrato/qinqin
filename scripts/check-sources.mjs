@@ -32,14 +32,14 @@
 //      apps/web/src/lib/ui/icons) is named, in backticks, in docs/sources.md,
 //      in a section that also names its licence text the same way.
 //   g. the packs the project writes itself (PROJECT_PACKS) state licence
-//      exactly CC-BY-4.0 (optionally followed by " (qualifier)"), carry the credit "qinqin contributors, CC BY 4.0" in their
-//      attribution and ship the CC BY 4.0 legal code as LICENSE (#217).
+//      exactly CC-BY-SA-4.0 (optionally followed by " (qualifier)"), carry the credit "qinqin contributors, CC BY-SA 4.0" in their
+//      attribution and ship the CC BY-SA 4.0 legal code as LICENSE (#217).
 //   i. the project-written data embedded in the code (the script charts under
 //      apps/web/src/lib/features/scripts/data, the Starter lists under
 //      server/internal/starter/sets, the counters table under server/internal/counters/table, the look-alike sets
 //      under apps/web/src/lib/features/practice/lookAlikes/data, the grammar drills' data under
 //      apps/web/src/lib/features/practice/grammarData and the JLPT word lists
-//      under scripts/jlpt-words) state license "CC-BY-4.0" (Starter lists also carry
+//      under scripts/jlpt-words) state license "CC-BY-SA-4.0" (Starter lists also carry
 //      the credit) and have a NOTICE beside them; there is no CC0 exception (LICENSING.md).
 //   j. every font pack under plugins/data (type font; #234's Latin reading faces)
 //      ships LICENSE, the SIL Open Font License 1.1, and the copyright notice at its
@@ -72,7 +72,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { oflCopyright } from './fonts/faces.mjs';
 
-/** Packs whose content the qinqin project writes: CC BY 4.0, credited "qinqin contributors, CC BY 4.0". */
+/** Packs whose content the qinqin project writes: CC BY-SA 4.0, credited "qinqin contributors, CC BY-SA 4.0". */
 export const PROJECT_PACKS = [
 	'zh-grammar',
 	'ja-grammar',
@@ -137,7 +137,7 @@ export const PROJECT_PACKS = [
 	'qinqin',
 	'qinqin-extras'
 ];
-export const PROJECT_CREDIT = 'qinqin contributors, CC BY 4.0';
+export const PROJECT_CREDIT = 'qinqin contributors, CC BY-SA 4.0';
 
 /** Optional packs the docs describe that are never in the repository. */
 export const LOCAL_ONLY_PACKS = ['hsk30-chars', 'hsk30-words', 'commons-audio-zh', 'commons-audio-ja', 'zh-components'];
@@ -269,16 +269,16 @@ function embeddedDataProblems(root) {
 				problems.push(`${dir}/${name}: not valid JSON (${e.message})`);
 				continue;
 			}
-			if (m.license !== 'CC-BY-4.0')
-				problems.push(`${dir}/${name}: license must be "CC-BY-4.0", got ${JSON.stringify(m.license)}`);
+			if (m.license !== 'CC-BY-SA-4.0')
+				problems.push(`${dir}/${name}: license must be "CC-BY-SA-4.0", got ${JSON.stringify(m.license)}`);
 			if (credited && !(typeof m.attribution === 'string' && m.attribution.includes(PROJECT_CREDIT))) {
 				problems.push(`${dir}/${name}: attribution must carry the credit "${PROJECT_CREDIT}"`);
 			}
 		}
 		const notice = join(abs, 'NOTICE');
-		if (!existsSync(notice) || !readFileSync(notice, 'utf8').includes('Attribution 4.0 International')) {
+		if (!existsSync(notice) || !readFileSync(notice, 'utf8').includes('Attribution-ShareAlike 4.0 International')) {
 			problems.push(
-				`${dir}/NOTICE: missing or not the CC BY 4.0 notice (see server/internal/lemma/tables/NOTICE)`
+				`${dir}/NOTICE: missing or not the CC BY-SA 4.0 notice (see server/internal/lemma/tables/NOTICE)`
 			);
 		}
 	}
@@ -449,7 +449,7 @@ function generatedProblems(root, versions) {
  *               index, frequency, levels): no meanings, no "glossLanguage", pinned with gloss "-";
  *   meanings  — the meanings of exactly one pair (ru→en or ru→de) and nothing else;
  *   sentences — Tatoeba sentences with the translations of exactly one language;
- *   project   — content qinqin writes (CC BY 4.0, rule g), in one explanation language;
+ *   project   — content qinqin writes (CC BY-SA 4.0, rule g), in one explanation language;
  *   local     — local-only, never committed or pinned.
  * `gloss` is the pack's meaning (or translation, or explanation) language: "en" means none or English, which the
  * manifest states by leaving "glossLanguage" out and remote-packs.tsv by "-". The docs may name every pack here
@@ -467,12 +467,12 @@ export const RUSSIAN_PACKS = {
 	'dewiktionary-ru-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'ru-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
 	'ru-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
-	'ru-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ru-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
-	'ru-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ru-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ru-culture': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ru-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ru-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'ru-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-ru': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
@@ -526,13 +526,13 @@ export const PORTUGUESE_PACKS = {
 	'dewiktionary-pt-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'pt-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
 	'pt-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
-	'pt-lemma': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'pt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'pt-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
-	'pt-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'pt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'pt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'pt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'pt-lemma': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'pt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'pt-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'pt-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'pt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'pt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'pt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
@@ -549,12 +549,12 @@ export const SPANISH_PACKS = {
 	'dewiktionary-es-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'es-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
 	'es-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
-	'es-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'es-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
-	'es-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'es-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'es-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'es-culture': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
+	'es-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'es-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */
@@ -563,11 +563,11 @@ export const MALAY_PACKS = {
 	'ms-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'ms-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ms-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ms-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ms-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ms-culture': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ms-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ms-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-en-ai': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' }
 };
@@ -593,13 +593,13 @@ export const KOREAN_PACKS = {
 	'enwiktionary-ko-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
 	'ko-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
-	'ko-lemma': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ko-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ko-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
-	'ko-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ko-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ko-culture': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'ko-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ko-lemma': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'ko-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' }
 };
 
@@ -622,11 +622,11 @@ export const LITHUANIAN_PACKS = {
 	'lt-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
 	'lt-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'lt-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'lt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'lt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'lt-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'lt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
-	'lt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
+	'lt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p and q). */
@@ -1039,18 +1039,18 @@ export function checkSources(root) {
 				}
 			}
 			if (PROJECT_PACKS.includes(id) && base !== 'plugins/samples') {
-				if (typeof m.license !== 'string' || !/^CC-BY-4\.0( \(.*)?$/.test(m.license)) {
+				if (typeof m.license !== 'string' || !/^CC-BY-SA-4\.0( \(.*)?$/.test(m.license)) {
 					problems.push(
-						`${rel}/manifest.json: project-written pack must state license "CC-BY-4.0" (SPDX), got ${JSON.stringify(m.license)}`
+						`${rel}/manifest.json: project-written pack must state license "CC-BY-SA-4.0" (SPDX), got ${JSON.stringify(m.license)}`
 					);
 				}
 				if (typeof m.attribution !== 'string' || !m.attribution.includes(PROJECT_CREDIT)) {
 					problems.push(`${rel}/manifest.json: attribution must carry the credit "${PROJECT_CREDIT}"`);
 				}
 				const lic = join(root, rel, 'LICENSE');
-				if (!existsSync(lic) || !readFileSync(lic, 'utf8').includes('Attribution 4.0 International')) {
+				if (!existsSync(lic) || !readFileSync(lic, 'utf8').includes('Attribution-ShareAlike 4.0 International')) {
 					problems.push(
-						`${rel}: LICENSE must be the CC BY 4.0 legal code (verbatim from creativecommons.org)`
+						`${rel}: LICENSE must be the CC BY-SA 4.0 legal code (verbatim from creativecommons.org)`
 					);
 				}
 			}

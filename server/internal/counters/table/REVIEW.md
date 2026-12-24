@@ -3,7 +3,7 @@
 `counters-ja.json` (32 counters, 161 nouns, the readings of number + counter in
 `docs/contracts/counters/readings.json`) and `measures-zh.json` (corrections to the measure words derived from
 CC-CEDICT's `CL:` notes) were written for qinqin and **reviewed by agents acting as native-speaker teachers, not yet
-by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY 4.0 (`NOTICE`). The Chinese measure
+by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY-SA 4.0 (`NOTICE`). The Chinese measure
 words themselves come from CC-CEDICT at run time and keep its licence (CC BY-SA 4.0).
 
 ## Japanese: how the table was made

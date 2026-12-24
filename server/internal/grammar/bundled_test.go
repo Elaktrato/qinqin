@@ -24,7 +24,7 @@ func TestBundledGrammarPack(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if pk.Manifest.ID != "zh-grammar" || !strings.HasPrefix(pk.Manifest.License, "CC-BY-4.0") {
+	if pk.Manifest.ID != "zh-grammar" || !strings.HasPrefix(pk.Manifest.License, "CC-BY-SA-4.0") {
 		t.Fatalf("manifest: %+v", pk.Manifest)
 	}
 	data, err := grammar.ReadData(dir)
@@ -130,7 +130,7 @@ func checkBundledGermanGrammarPack(t *testing.T, id string) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if pk.Manifest.ID != id || pk.Manifest.Language != "de" || pk.Manifest.License != "CC-BY-4.0" {
+	if pk.Manifest.ID != id || pk.Manifest.Language != "de" || pk.Manifest.License != "CC-BY-SA-4.0" {
 		t.Fatalf("manifest: %+v", pk.Manifest)
 	}
 	data, err := grammar.ReadData(dir)
@@ -231,7 +231,7 @@ func TestBundledJapaneseGrammarPack(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if pk.Manifest.ID != "ja-grammar" || pk.Manifest.Language != "ja" || pk.Manifest.License != "CC-BY-4.0" {
+	if pk.Manifest.ID != "ja-grammar" || pk.Manifest.Language != "ja" || pk.Manifest.License != "CC-BY-SA-4.0" {
 		t.Fatalf("manifest: %+v", pk.Manifest)
 	}
 	data, err := grammar.ReadData(dir)
@@ -357,7 +357,7 @@ func TestBundledOpenJLPTGrammarPack(t *testing.T) {
 	if linked != 328 {
 		t.Errorf("%d points linked to ja-grammar, want 328", linked)
 	}
-	// OpenJLPT 0d1d341 uses all 70 tags of its vocabulary; ja-grammar (CC BY 4.0) carries none.
+	// OpenJLPT 0d1d341 uses all 70 tags of its vocabulary; ja-grammar (CC BY-SA 4.0) carries none.
 	if len(tags) != 70 {
 		t.Errorf("%d distinct tags, want 70", len(tags))
 	}
@@ -442,7 +442,7 @@ func TestBundledRussianGrammarPacks(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if pk.Manifest.ID != id || pk.Manifest.Language != "ru" || pk.Manifest.License != "CC-BY-4.0" {
+		if pk.Manifest.ID != id || pk.Manifest.Language != "ru" || pk.Manifest.License != "CC-BY-SA-4.0" {
 			t.Fatalf("manifest: %+v", pk.Manifest)
 		}
 		data, err := grammar.ReadData(dir)
@@ -543,7 +543,7 @@ func checkBundledGrammarPair(t *testing.T, language, enID, deID, notIPA string) 
 		if err != nil {
 			t.Fatal(err)
 		}
-		if pk.Manifest.ID != id || pk.Manifest.Language != language || pk.Manifest.License != "CC-BY-4.0" {
+		if pk.Manifest.ID != id || pk.Manifest.Language != language || pk.Manifest.License != "CC-BY-SA-4.0" {
 			t.Fatalf("manifest: %+v", pk.Manifest)
 		}
 		data, err := grammar.ReadData(dir)
@@ -656,7 +656,7 @@ func TestBundledKoreanGrammarPacks(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if pk.Manifest.ID != id || pk.Manifest.Language != "ko" || pk.Manifest.License != "CC-BY-4.0" {
+		if pk.Manifest.ID != id || pk.Manifest.Language != "ko" || pk.Manifest.License != "CC-BY-SA-4.0" {
 			t.Fatalf("manifest: %+v", pk.Manifest)
 		}
 		data, err := grammar.ReadData(dir)
@@ -745,7 +745,7 @@ func TestBundledMalayGrammar(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if pk.Manifest.ID != "ms-grammar" || pk.Manifest.Language != "ms" || pk.Manifest.License != "CC-BY-4.0" || pk.Manifest.Gloss() != "en" {
+	if pk.Manifest.ID != "ms-grammar" || pk.Manifest.Language != "ms" || pk.Manifest.License != "CC-BY-SA-4.0" || pk.Manifest.Gloss() != "en" {
 		t.Fatalf("manifest: %+v", pk.Manifest)
 	}
 	data, err := grammar.ReadData(dir)
@@ -786,7 +786,7 @@ func TestBundledLithuanianGrammar(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if pk.Manifest.ID != "lt-grammar" || pk.Manifest.Language != "lt" || pk.Manifest.License != "CC-BY-4.0" || pk.Manifest.Gloss() != "en" {
+	if pk.Manifest.ID != "lt-grammar" || pk.Manifest.Language != "lt" || pk.Manifest.License != "CC-BY-SA-4.0" || pk.Manifest.Gloss() != "en" {
 		t.Fatalf("manifest: %+v", pk.Manifest)
 	}
 	data, err := grammar.ReadData(dir)

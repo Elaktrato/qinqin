@@ -14,8 +14,8 @@ towns, 112, the farmacia de guardia, the hoja de reclamaciones). Format: `docs/c
   choice of words for each unit, the sentences to build, the dialogues and texts and their English and German
   translations are original; nothing was copied or paraphrased from a textbook, a travel guide, a website or a
   published word list. The set phrases taught (¿Me pones una caña?, la cuenta, por favor …) are common Spanish usage.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers, not yet by a person.
 

@@ -1,5 +1,5 @@
 // The stroke data of the Hangul jamo for the Write mode (Korean plan K10, owner answer Q7 a): drawn for qinqin
-// (./data/hangul-strokes.json, CC BY 4.0) as the centre line of each stroke, and turned here into the writing pad's
+// (./data/hangul-strokes.json, CC BY-SA 4.0) as the centre line of each stroke, and turned here into the writing pad's
 // stroke data (lib/writing/strokes.ts: outlines and medians in a 1024 box, y up, baseline 900), so Hangul needs no
 // stroke pack from the server. The outline is the centre line drawn with a round pen of one width. Pure.
 

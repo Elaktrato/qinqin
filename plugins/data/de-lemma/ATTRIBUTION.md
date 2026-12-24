@@ -12,4 +12,4 @@ their own; `server/tools/germanpacks` uses this table to decide which forms need
 ## Authorship and licence
 
 - Author: written for qinqin by the project (2026-12-18). No rules were copied from other lemmatizers or grammar books.
-- Licence: CC BY 4.0 (`LICENSE`). Credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin
+- Licence: CC BY-SA 4.0 (`LICENSE`). Credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin

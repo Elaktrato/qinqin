@@ -507,7 +507,7 @@
 	"reader.source.results": "{count, plural, other {# 条结果}}",
 	"reader.sources.allLanguages": "显示所有语言",
 	"reader.sources.already": "《{title}》已在此资料库中。",
-	"reader.sources.attribution": "为 qinqin 编写的分级读物（CC BY 4.0）。文本来自青空文库（仅限公有领域作品）和古登堡计划（Project Gutenberg，在美国属于公有领域）。",
+	"reader.sources.attribution": "为 qinqin 编写的分级读物（CC BY-SA 4.0）。文本来自青空文库（仅限公有领域作品）和古登堡计划（Project Gutenberg，在美国属于公有领域）。",
 	"reader.sources.back": "返回资料库",
 	"reader.sources.backToSuggestions": "返回推荐",
 	"reader.sources.chooseWorkspace": "选择一个工作区以查看推荐。",

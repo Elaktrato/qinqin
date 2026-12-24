@@ -7,7 +7,7 @@ Japanese courses (#223, `plugins/data/zh-course`, `plugins/data/ja-course`). The
 ## Three layers
 
 1. **The course pack** (pack type `course`, see [Data pack format](Data-pack-format)) is written by the project
-   under CC BY 4.0: sections that follow the levels (≈ HSK 1–4, ≈ N5–N3, plus a start section), units with a stable
+   under CC BY-SA 4.0: sections that follow the levels (≈ HSK 1–4, ≈ N5–N3, plus a start section), units with a stable
    id, a title, themes (the [topic ids](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/topics)),
    grammar lessons, the hanzi or kanji the unit introduces, a short reading text, an optional listening or speaking
    focus, explanation notes (pages with examples, quick checks and an optional set-up choice), sentences to build,

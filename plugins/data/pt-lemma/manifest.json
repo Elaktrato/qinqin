@@ -4,8 +4,8 @@
   "version": "2026-12-21",
   "type": "lemma-rules",
   "language": "pt",
-  "license": "CC-BY-4.0",
-  "attribution": "Portuguese clitic rule table written for qinqin by the project; qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin).",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Portuguese clitic rule table written for qinqin by the project; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
   "format": "rules-json",
-  "notice": "The rules that lead a European Portuguese verb with its object pronouns joined by hyphens (chama-se, fazê-lo, dão-no, amamo-nos, dar-lhe-ei, amá-lo-ia) back to the verb, written for qinqin and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: qinqin contributors, CC BY 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe rules only take the pronouns off; the Portuguese word forms (pt-forms) lead the verb form to its infinitive. They were reviewed by agents acting as native-speaker teachers of European Portuguese, not yet by a person."
+  "notice": "The rules that lead a European Portuguese verb with its object pronouns joined by hyphens (chama-se, fazê-lo, dão-no, amamo-nos, dar-lhe-ei, amá-lo-ia) back to the verb, written for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe rules only take the pronouns off; the Portuguese word forms (pt-forms) lead the verb form to its infinitive. They were reviewed by agents acting as native-speaker teachers of European Portuguese, not yet by a person."
 }

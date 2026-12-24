@@ -15,7 +15,7 @@
 	"scripts.cell.labelNoRomaji": "{glyph}, {mastery}",
 	"scripts.chart.title": "표",
 	"scripts.chooseWorkspace": "문자를 연습하려면 워크스페이스를 선택하세요.",
-	"scripts.credit.notice": "표, 예시 단어, 키 힌트는 qinqin 프로젝트가 작성했으며 CC BY 4.0으로 공유돼요. 저작자 표시: \"qinqin contributors, CC BY 4.0\".",
+	"scripts.credit.notice": "표, 예시 단어, 키 힌트는 qinqin 프로젝트가 작성했으며 CC BY-SA 4.0으로 공유돼요. 저작자 표시: \"qinqin contributors, CC BY-SA 4.0\".",
 	"scripts.detail.lookalike": "라틴 문자처럼 보이지만 소리가 달라요.",
 	"scripts.group.basic": "기본",
 	"scripts.group.cluster": "겹받침",

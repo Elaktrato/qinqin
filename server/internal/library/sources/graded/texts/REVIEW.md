@@ -2,7 +2,7 @@
 
 `zh.json` (20 texts, ≈ HSK 1–4) and `ja.json` (15 texts, ≈ N5–N3), five per level, were written for qinqin and
 **reviewed by agents acting as native-speaker teachers, not yet by a person**; each file's `attribution` says so and
-`humanReviewed` stays `false` until the owner has read them. Licence: CC BY 4.0 (`NOTICE`). Plan:
+`humanReviewed` stays `false` until the owner has read them. Licence: CC BY-SA 4.0 (`NOTICE`). Plan:
 `docs/superpowers/plans/2026-11-28-231-graded-readers.md`.
 
 ## How they were made

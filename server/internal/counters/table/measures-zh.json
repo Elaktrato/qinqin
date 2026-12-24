@@ -3,8 +3,8 @@
  "id": "measure-words-zh",
  "language": "zh",
  "name": "Chinese measure-word corrections",
- "license": "CC-BY-4.0",
- "attribution": "Corrections to the measure words the drill derives from CC-CEDICT's CL notes (nouns left out, lists replaced or extended, glosses for the question), written for this project and reviewed by agents acting as Chinese teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). The measure words derived from CC-CEDICT keep its licence (CC BY-SA 4.0).",
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Corrections to the measure words the drill derives from CC-CEDICT's CL notes (nouns left out, lists replaced or extended, glosses for the question), written for this project and reviewed by agents acting as Chinese teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). The measure words derived from CC-CEDICT keep its licence (CC BY-SA 4.0).",
  "humanReviewed": false,
  "exclude": ["年", "边", "可能", "信心", "温度", "性格", "内容", "地", "意思", "头", "血", "门口", "费用", "钱", "文化", "白天", "早上", "中午", "下午", "晚上", "秋天"],
  "nouns": {

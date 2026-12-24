@@ -3,7 +3,7 @@
 //
 // scripts/testdata/enwiktionary-ja-pron-sample.xml is a hand-made stand-in for English Wiktionary's pages-articles
 // dump (MediaWiki XML export, wikitext XML-escaped as in the real file): Japanese entries whose ja-pron templates
-// state the accent as acc=, and pages the extractor must leave alone. Written for the tests (CC BY 4.0, qinqin
+// state the accent as acc=, and pages the extractor must leave alone. Written for the tests (CC BY-SA 4.0, qinqin
 // contributors), not copied from Wiktionary; the accents of the well-formed words are those of common dictionaries,
 // facts.
 import assert from 'node:assert/strict';

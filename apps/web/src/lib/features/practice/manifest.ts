@@ -13,8 +13,8 @@ export const practiceDef: FeatureDef = Object.freeze({
 		{
 			name: 'qinqin counters and measure words',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0',
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0',
 			get notice() {
 				return t('sources.credit.counters');
 			}
@@ -22,8 +22,8 @@ export const practiceDef: FeatureDef = Object.freeze({
 		{
 			name: 'qinqin look-alike sets',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0',
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0',
 			get notice() {
 				return t('sources.credit.lookAlikes');
 			}
@@ -31,8 +31,8 @@ export const practiceDef: FeatureDef = Object.freeze({
 		{
 			name: 'qinqin Russian grammar drills',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0',
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0',
 			get notice() {
 				return t('sources.credit.grammarDrills');
 			}
@@ -40,8 +40,8 @@ export const practiceDef: FeatureDef = Object.freeze({
 		{
 			name: 'qinqin Portuguese grammar drills',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0',
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0',
 			get notice() {
 				return t('sources.credit.ptGrammarDrills');
 			}
@@ -49,8 +49,8 @@ export const practiceDef: FeatureDef = Object.freeze({
 		{
 			name: 'qinqin Spanish grammar drills',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0',
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0',
 			get notice() {
 				return t('sources.credit.esGrammarDrills');
 			}
@@ -58,8 +58,8 @@ export const practiceDef: FeatureDef = Object.freeze({
 		{
 			name: 'qinqin Malay grammar drills',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0',
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0',
 			get notice() {
 				return t('sources.credit.msGrammarDrills');
 			}
@@ -67,8 +67,8 @@ export const practiceDef: FeatureDef = Object.freeze({
 		{
 			name: 'qinqin Korean grammar drills',
 			url: 'https://github.com/Elaktrato/qinqin',
-			license: 'CC BY 4.0',
-			attribution: 'qinqin contributors, CC BY 4.0',
+			license: 'CC BY-SA 4.0',
+			attribution: 'qinqin contributors, CC BY-SA 4.0',
 			get notice() {
 				return t('sources.credit.koGrammarDrills');
 			}

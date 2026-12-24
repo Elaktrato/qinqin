@@ -4,8 +4,8 @@ import { applyFrame, parseDrillData, skipped } from './drillData';
 
 const good = () => ({
 	version: 1,
-	license: 'CC-BY-4.0',
-	attribution: 'qinqin contributors, CC BY 4.0',
+	license: 'CC-BY-SA-4.0',
+	attribution: 'qinqin contributors, CC BY-SA 4.0',
 	humanReviewed: false,
 	language: 'ru',
 	skip: {

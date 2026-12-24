@@ -106,7 +106,7 @@ Every unit has a theme, the grammar lessons of its level and the characters it i
 ≈ N5–N4, ≈ A1–A2 (Russian and German), ≈ A1–B1 (Portuguese, Spanish, Malay and Lithuanian) and beginner to intermediate (Korean) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. A set phrase you
 have met as one word (*bom dia*) counts as met where it stands whole in the text. The higher
-levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
+levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY-SA 4.0) and
 were reviewed by agents acting as native-speaker teachers, not yet by a person. With **Traditional** chosen (Settings →
 Reading aids → Chinese characters), the Chinese course shows its characters, words and texts in traditional
 characters.
