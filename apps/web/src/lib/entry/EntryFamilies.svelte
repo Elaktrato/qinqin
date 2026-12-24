@@ -96,7 +96,7 @@
 
 	.root {
 		margin: 0 0 var(--space-2);
-		font-size: 1.0625rem;
+		font-size: var(--font-size-m);
 	}
 
 	.words {
@@ -125,7 +125,7 @@
 	.gloss {
 		margin-left: var(--space-2);
 		color: var(--readable-muted);
-		font-size: 0.875rem;
+		font-size: var(--font-size-s);
 		overflow-wrap: anywhere;
 	}
 
@@ -140,12 +140,12 @@
 		align-items: center;
 		margin: var(--space-2) 0 0;
 		color: var(--readable-muted);
-		font-size: 0.875rem;
+		font-size: var(--font-size-s);
 	}
 
 	.credit {
 		margin: var(--space-2) 0 0;
 		color: var(--readable-muted);
-		font-size: 0.8125rem;
+		font-size: var(--font-size-xs);
 	}
 </style>
