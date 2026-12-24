@@ -15,6 +15,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Sound pairs.** A new listening drill in Practice for Korean, German, Russian, Spanish, European Portuguese and
+  Japanese: a word plays with no text and you pick it among two or three words that differ in one sound (불 · 뿔 · 풀,
+  Miete · Mitte, был · бил, pero · perro, mala · malha, おばさん · おばあさん). Afterwards you can play the words side
+  by side. It needs no cards.
 - **Starter words for German.** A German workspace gets the Starter set: 161 everyday words with pictures (die
   Katze, das Brot, der Bahnhof, schlafen...), each shown first with its picture and, for a noun, its article, then with
   the picture as a hint, then as a normal card. It works with English or Croatian meanings. Chosen for qinqin and

@@ -1,0 +1,299 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Sound pairs of the Japanese listening drill: the contrasts and their word sets, chosen and written for qinqin and reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "ja",
+	"contrasts": [
+		{
+			"id": "long-vowel",
+			"name": "長音",
+			"sets": [
+				["おばさん", "おばあさん"],
+				["おじさん", "おじいさん"],
+				["ビル", "ビール"],
+				[
+					{
+						"text": "雪",
+						"reading": "ゆき"
+					},
+					{
+						"text": "勇気",
+						"reading": "ゆうき"
+					}
+				],
+				[
+					{
+						"text": "鳥",
+						"reading": "とり"
+					},
+					{
+						"text": "通り",
+						"reading": "とおり"
+					}
+				],
+				[
+					{
+						"text": "主人",
+						"reading": "しゅじん"
+					},
+					{
+						"text": "囚人",
+						"reading": "しゅうじん"
+					}
+				],
+				[
+					"ここ",
+					{
+						"text": "高校",
+						"reading": "こうこう"
+					}
+				]
+			]
+		},
+		{
+			"id": "small-tsu",
+			"name": "促音",
+			"sets": [
+				[
+					{
+						"text": "来て",
+						"reading": "きて"
+					},
+					{
+						"text": "切手",
+						"reading": "きって"
+					}
+				],
+				[
+					{
+						"text": "音",
+						"reading": "おと"
+					},
+					{
+						"text": "夫",
+						"reading": "おっと"
+					}
+				],
+				[
+					{
+						"text": "過去",
+						"reading": "かこ"
+					},
+					{
+						"text": "括弧",
+						"reading": "かっこ"
+					}
+				],
+				[
+					{
+						"text": "位置",
+						"reading": "いち"
+					},
+					{
+						"text": "一致",
+						"reading": "いっち"
+					}
+				],
+				[
+					{
+						"text": "板",
+						"reading": "いた"
+					},
+					{
+						"text": "行った",
+						"reading": "いった"
+					}
+				],
+				[
+					{
+						"text": "坂",
+						"reading": "さか"
+					},
+					{
+						"text": "作家",
+						"reading": "さっか"
+					}
+				],
+				[
+					{
+						"text": "世間",
+						"reading": "せけん"
+					},
+					{
+						"text": "石鹸",
+						"reading": "せっけん"
+					}
+				]
+			]
+		},
+		{
+			"id": "small-ya",
+			"name": "拗音",
+			"sets": [
+				[
+					{
+						"text": "病院",
+						"reading": "びょういん"
+					},
+					{
+						"text": "美容院",
+						"reading": "びよういん"
+					}
+				],
+				[
+					{
+						"text": "旅行",
+						"reading": "りょこう"
+					},
+					{
+						"text": "利口",
+						"reading": "りこう"
+					}
+				],
+				[
+					{
+						"text": "自由",
+						"reading": "じゆう"
+					},
+					{
+						"text": "十",
+						"reading": "じゅう"
+					}
+				],
+				[
+					{
+						"text": "今日",
+						"reading": "きょう"
+					},
+					{
+						"text": "器用",
+						"reading": "きよう"
+					}
+				],
+				[
+					{
+						"text": "竜",
+						"reading": "りゅう"
+					},
+					{
+						"text": "理由",
+						"reading": "りゆう"
+					}
+				],
+				[
+					{
+						"text": "客",
+						"reading": "きゃく"
+					},
+					{
+						"text": "規約",
+						"reading": "きやく"
+					}
+				],
+				[
+					{
+						"text": "秒",
+						"reading": "びょう"
+					},
+					{
+						"text": "美容",
+						"reading": "びよう"
+					}
+				]
+			]
+		},
+		{
+			"id": "voicing",
+			"name": "清音 · 濁音",
+			"sets": [
+				[
+					{
+						"text": "天気",
+						"reading": "てんき"
+					},
+					{
+						"text": "電気",
+						"reading": "でんき"
+					}
+				],
+				[
+					{
+						"text": "柿",
+						"reading": "かき"
+					},
+					{
+						"text": "鍵",
+						"reading": "かぎ"
+					}
+				],
+				[
+					{
+						"text": "金",
+						"reading": "きん"
+					},
+					{
+						"text": "銀",
+						"reading": "ぎん"
+					}
+				],
+				[
+					{
+						"text": "試験",
+						"reading": "しけん"
+					},
+					{
+						"text": "事件",
+						"reading": "じけん"
+					}
+				],
+				[
+					{
+						"text": "大学",
+						"reading": "だいがく"
+					},
+					{
+						"text": "退学",
+						"reading": "たいがく"
+					}
+				]
+			]
+		},
+		{
+			"id": "moraic-n",
+			"name": "撥音",
+			"sets": [
+				[
+					{
+						"text": "禁煙",
+						"reading": "きんえん"
+					},
+					{
+						"text": "記念",
+						"reading": "きねん"
+					}
+				],
+				[
+					{
+						"text": "単位",
+						"reading": "たんい"
+					},
+					{
+						"text": "谷",
+						"reading": "たに"
+					}
+				],
+				[
+					{
+						"text": "信用",
+						"reading": "しんよう"
+					},
+					{
+						"text": "使用",
+						"reading": "しよう"
+					}
+				]
+			]
+		}
+	]
+}

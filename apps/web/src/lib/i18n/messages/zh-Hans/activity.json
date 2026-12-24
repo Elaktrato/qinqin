@@ -29,6 +29,8 @@
 	"activity.source.drill.politeForms.label": "礼貌形",
 	"activity.source.drill.sentenceDictation.count": "{count, plural, other {{n} 个听写句子}}",
 	"activity.source.drill.sentenceDictation.label": "句子听写",
+	"activity.source.drill.soundPairs.count": "{count, plural, other {{n} 道辨音题}}",
+	"activity.source.drill.soundPairs.label": "辨音",
 	"activity.source.drill.tonePairs.count": "{count, plural, other {{n} 道声调组合题}}",
 	"activity.source.drill.tonePairs.label": "声调组合",
 	"activity.source.drill.translation.count": "{count, plural, other {{n} 道翻译题}}",

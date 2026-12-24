@@ -38,7 +38,8 @@
 //      apps/web/src/lib/features/scripts/data, the Starter lists under
 //      server/internal/starter/sets, the counters table under server/internal/counters/table, the look-alike sets
 //      under apps/web/src/lib/features/practice/lookAlikes/data, the grammar drills' data under
-//      apps/web/src/lib/features/practice/grammarData and the JLPT word lists
+//      apps/web/src/lib/features/practice/grammarData, the sound pairs under
+//      apps/web/src/lib/features/practice/soundPairs and the JLPT word lists
 //      under scripts/jlpt-words) state license "CC-BY-SA-4.0" (Starter lists also carry
 //      the credit) and have a NOTICE beside them; there is no CC0 exception (LICENSING.md).
 //   j. every font pack under plugins/data (type font; #234's Latin reading faces)
@@ -252,6 +253,8 @@ const EMBEDDED_PROJECT_DATA = [
 	// articles, person cues and skip lists (#746, #207), and the Korean drills' frames, verbs and counters (#209),
 	// bundled in the web app.
 	['apps/web/src/lib/features/practice/grammarData', true],
+	// The sound-pair drill's contrasts and word sets, bundled in the web app.
+	['apps/web/src/lib/features/practice/soundPairs', true],
 	// The estimated JLPT word list's project lists (#219): TSV files, so only their NOTICE is checked.
 	['scripts/jlpt-words', false]
 ];

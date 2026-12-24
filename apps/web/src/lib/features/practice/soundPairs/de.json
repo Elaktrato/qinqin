@@ -1,0 +1,98 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Sound pairs of the German listening drill: the contrasts and their word sets, chosen and written for qinqin and reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "de",
+	"contrasts": [
+		{
+			"id": "vowel-length",
+			"name": "lang · kurz",
+			"sets": [
+				["Miete", "Mitte"],
+				["Hüte", "Hütte"],
+				["Staat", "Stadt"],
+				["Ofen", "offen"],
+				["Beet", "Bett"],
+				["Höhle", "Hölle"],
+				["Wahl", "Wall"],
+				["bieten", "bitten"],
+				["Saat", "satt"],
+				["Kahn", "kann"]
+			]
+		},
+		{
+			"id": "u-ue",
+			"name": "u · ü",
+			"sets": [
+				["Mutter", "Mütter"],
+				["Bruder", "Brüder"],
+				["fuhr", "für"],
+				["Kuchen", "Küchen"],
+				["drucken", "drücken"],
+				["wurde", "würde"]
+			]
+		},
+		{
+			"id": "o-oe",
+			"name": "o · ö",
+			"sets": [
+				["schon", "schön"],
+				["Ofen", "Öfen"],
+				["Tochter", "Töchter"],
+				["konnte", "könnte"],
+				["Bogen", "Bögen"],
+				["Vogel", "Vögel"]
+			]
+		},
+		{
+			"id": "i-ue",
+			"name": "i · ü",
+			"sets": [
+				["Kissen", "küssen"],
+				["Tier", "Tür"],
+				["vier", "für"],
+				["Kiste", "Küste"],
+				["Biene", "Bühne"],
+				["spielen", "spülen"]
+			]
+		},
+		{
+			"id": "e-oe",
+			"name": "e · ö",
+			"sets": [
+				["kennen", "können"],
+				["lesen", "lösen"],
+				["Sehne", "Söhne"],
+				["Lehne", "Löhne"],
+				["Hefe", "Höfe"]
+			]
+		},
+		{
+			"id": "ch-sch",
+			"name": "ch · sch",
+			"sets": [
+				["Kirche", "Kirsche"],
+				["Fichte", "fischte"],
+				["mich", "misch"],
+				["Löcher", "Löscher"],
+				["Buch", "Busch"],
+				["wachen", "waschen"],
+				["Nacht", "nascht"]
+			]
+		},
+		{
+			"id": "e-er",
+			"name": "-e · -er",
+			"sets": [
+				["Messe", "Messer"],
+				["Lehre", "Lehrer"],
+				["Bitte", "bitter"],
+				["Wette", "Wetter"],
+				["Wunde", "Wunder"],
+				["Lage", "Lager"],
+				["Spiele", "Spieler"]
+			]
+		}
+	]
+}

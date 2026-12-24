@@ -1,0 +1,85 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Sound pairs of the Spanish listening drill: the contrasts and their word sets, chosen and written for qinqin and reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "es",
+	"contrasts": [
+		{
+			"id": "r-rr",
+			"name": "r · rr",
+			"sets": [
+				["pero", "perro"],
+				["caro", "carro"],
+				["coro", "corro"],
+				["para", "parra"],
+				["cero", "cerro"],
+				["foro", "forro"],
+				["ahora", "ahorra"],
+				["coral", "corral"]
+			]
+		},
+		{
+			"id": "l-r",
+			"name": "l · r",
+			"sets": [
+				["pelo", "pero"],
+				["pala", "para"],
+				["cala", "cara"],
+				["alma", "arma"],
+				["celo", "cero"],
+				["hola", "hora"],
+				["mal", "mar"]
+			]
+		},
+		{
+			"id": "d-r",
+			"name": "d · r",
+			"sets": [
+				["cada", "cara"],
+				["todo", "toro"],
+				["lodo", "loro"],
+				["codo", "coro"],
+				["mudo", "muro"]
+			]
+		},
+		{
+			"id": "n-ny",
+			"name": "n · ñ",
+			"sets": [
+				["cana", "caña"],
+				["pena", "peña"],
+				["mono", "moño"],
+				["una", "uña"],
+				["cuna", "cuña"],
+				["ceno", "ceño"]
+			]
+		},
+		{
+			"id": "s-th",
+			"name": "s · z",
+			"sets": [
+				["casa", "caza"],
+				["coser", "cocer"],
+				["siento", "ciento"],
+				["sumo", "zumo"],
+				["poso", "pozo"],
+				["masa", "maza"],
+				["sima", "cima"]
+			]
+		},
+		{
+			"id": "stress",
+			"name": "acento",
+			"sets": [
+				["papa", "papá"],
+				["esta", "está"],
+				["hablo", "habló"],
+				["término", "termino", "terminó"],
+				["práctico", "practico", "practicó"],
+				["público", "publico", "publicó"],
+				["sabana", "sábana"]
+			]
+		}
+	]
+}

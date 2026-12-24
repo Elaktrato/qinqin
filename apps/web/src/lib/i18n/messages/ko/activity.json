@@ -37,6 +37,8 @@
 	"activity.source.drill.politeForms.label": "해요체 활용",
 	"activity.source.drill.sentenceDictation.count": "{count, plural, other {받아쓴 문장 {n}개}}",
 	"activity.source.drill.sentenceDictation.label": "문장 받아쓰기",
+	"activity.source.drill.soundPairs.count": "{count, plural, other {소리 구별 답변 {n}개}}",
+	"activity.source.drill.soundPairs.label": "소리 구별",
 	"activity.source.drill.tonePairs.count": "{count, plural, other {성조 조합 답변 {n}개}}",
 	"activity.source.drill.tonePairs.label": "성조 조합",
 	"activity.source.drill.translation.count": "{count, plural, other {번역 {n}개}}",

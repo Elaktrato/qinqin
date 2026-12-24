@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Sound-pair drill (contract 300)
+
+- **`drills/drills.json`** `registry` gains **`sound-pairs`** (Go `drills.IDs`, web `DRILL_IDS`): a word is played
+  with no text and the learner picks it among two or three words that differ in one sound. Its item is a contrast id
+  of the language's sound-pair data (`p-pp-ph`), its mode `hear`, with `asked` and `given` (`drills/README.md`, "Sound
+  pairs"). **`events/activity.json`** gains the rule `drill.sound-pairs` (feature `practice`);
+  **`notebook/notebook.json`** puts it in the `words` group.
+
 ## Corrections of a non-share-alike dictionary are CC BY-SA 4.0 (contract 299)
 
 - **`docs/contracts/corrections/rules.json`** `license`: a correction of a dictionary that is not share-alike (CC BY,

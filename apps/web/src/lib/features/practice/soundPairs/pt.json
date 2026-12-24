@@ -1,0 +1,68 @@
+{
+	"version": 1,
+	"license": "CC-BY-SA-4.0",
+	"attribution": "Sound pairs of the European Portuguese listening drill: the contrasts and their word sets, chosen and written for qinqin and reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW.md). Credit: qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin).",
+	"humanReviewed": false,
+	"language": "pt",
+	"contrasts": [
+		{
+			"id": "nasal",
+			"name": "oral · nasal",
+			"sets": [
+				["lá", "lã"],
+				["pau", "pão"],
+				["mau", "mão"],
+				["vi", "vim"],
+				["ri", "rim"],
+				["mito", "minto"],
+				["seda", "senda"]
+			]
+		},
+		{
+			"id": "r-rr",
+			"name": "r · rr",
+			"sets": [
+				["caro", "carro"],
+				["coro", "corro"],
+				["muro", "murro"],
+				["era", "erra"],
+				["fora", "forra"]
+			]
+		},
+		{
+			"id": "l-lh",
+			"name": "l · lh",
+			"sets": [
+				["mala", "malha"],
+				["fila", "filha"],
+				["galo", "galho"],
+				["fala", "falha"],
+				["pala", "palha"],
+				["mola", "molha"]
+			]
+		},
+		{
+			"id": "n-nh",
+			"name": "n · nh",
+			"sets": [
+				["sono", "sonho"],
+				["mana", "manha"],
+				["mina", "minha"],
+				["pino", "pinho"],
+				["gana", "ganha"]
+			]
+		},
+		{
+			"id": "s-ss",
+			"name": "s · ss/ç",
+			"sets": [
+				["casa", "caça"],
+				["rosa", "roça"],
+				["asa", "assa"],
+				["doze", "doce"],
+				["casar", "caçar"],
+				["lousa", "louça"]
+			]
+		}
+	]
+}

@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The sound of a word with no text (the hear-the-tones and hear-the-pitch drills, contract 211): the word's
+	// The sound of a word with no text (the hear-the-tones, hear-the-pitch and sound-pair drills): the word's
 	// recordings, else the voices a play button uses (lib/audio/button.ts, the same order), played once by itself when a
 	// new word comes (the round's Start or Next tap allows the sound), then again or slower on a tap. The buttons name no
 	// word: their names and titles give nothing away. Without any voice a line says so, and the answer still shows.
@@ -19,7 +19,8 @@
 		lang,
 		deviceVoice
 	}: {
-		entryId: number;
+		/** The word's entry, whose recordings play first; null: no entry (the sound-pair drill's words), voices only. */
+		entryId: number | null;
 		/** The question (its item and word): a new question with the same word plays it by itself again. */
 		question: string;
 		/** What a voice says where the word has no recording. */
@@ -60,6 +61,11 @@
 			loaded = true;
 			void play();
 		};
+		// No entry, no recordings: the voices play, after the effect (it must not read the state it sets).
+		if (id === null) {
+			void Promise.resolve([]).then(settle);
+			return;
+		}
 		void getEntryAudio(session.caches.audio, id).then(
 			(res) => settle(headwordClips(res)),
 			() => settle([])

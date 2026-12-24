@@ -70,6 +70,22 @@ shows with its reading and you can play it again.
   same (they differ only on a particle after the word), so either counts as right for the other, and the answer says
   so. The answer then shows the word, its reading and its pitch line, credited to its pack.
 
+## Sound pairs
+
+**Sound pairs** trains your ear for the sounds that are easy to mix up in Korean, German, Russian, Spanish, European
+Portuguese and Japanese. A word plays **with no text**, and you pick it among two or three words that differ only in
+that sound: Korean 불 · 뿔 · 풀 (plain, tense and aspirated), German *Miete · Mitte* (long and short vowels), Russian
+*был · бил* (ы and и), Spanish *pero · perro* (r and rr), Portuguese *mala · malha* (l and lh), Japanese
+おばさん · おばあさん (long vowels) and more. Each contrast has its own schedule; the round summary and the mistake
+notebook name it by its sounds (ㅂ · ㅃ · ㅍ), never by a word. After you answer, each word of the set gets a play
+button so you can hear them side by side.
+
+The words are the project's own lists, not your decks, so the drill is there from your first day. They are played by
+the voice a play button uses (the AI voice, the server's natural voice, your device's voice), so how well you can
+hear a contrast depends on that voice: a device voice that reads by spelling rules is fine for these words. Spanish *s · z* (casa · caza)
+needs a voice from Spain and the Portuguese sets a European one: a Latin American or Brazilian voice blurs them.
+Lithuanian and Malay have no sound pairs yet.
+
 ## The conjugation drill
 
 In a Japanese workspace, **Conjugation** drills the verbs and adjectives of the words you study (a word counts once
