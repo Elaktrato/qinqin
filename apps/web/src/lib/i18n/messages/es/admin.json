@@ -1102,7 +1102,7 @@
 	"admin.speech.engineFound": "Motor de voz: protocolo {protocol} · ONNX Runtime {ort} · jpreprocess {jpreprocess} · espeak-ng {espeak}",
 	"admin.speech.engineMissing": "Esta compilación del servidor no incluye motor de voz (compílala con <code>WITH_SPEECH=1</code>).",
 	"admin.speech.engineProtocol": "El motor de voz usa una versión de protocolo distinta a la de este servidor, así que la voz natural está desactivada. Usa el motor que viene con esta compilación del servidor.",
-	"admin.speech.intro": "El servidor puede generar por sí mismo el audio de los botones de reproducción con los modelos de voz Kokoro, para que los estudiantes oigan una voz natural donde no hay grabación. Se ejecuta en un proceso aparte en este servidor; no se envía nada a ningún otro sitio.",
+	"admin.speech.intro": "El servidor puede generar por sí mismo el audio de los botones de reproducción con los modelos de voz Kokoro y Piper, para que los estudiantes oigan una voz natural donde no hay grabación. Se ejecuta en un proceso aparte en este servidor; no se envía nada a ningún otro sitio.",
 	"admin.speech.lang.engine": "motor disponible",
 	"admin.speech.lang.engineUnusable": "motor no utilizable",
 	"admin.speech.lang.idle": "inactivo",

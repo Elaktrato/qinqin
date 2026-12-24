@@ -1102,7 +1102,7 @@
 	"admin.speech.engineFound": "Enjin pertuturan: protokol {protocol} · ONNX Runtime {ort} · jpreprocess {jpreprocess} · espeak-ng {espeak}",
 	"admin.speech.engineMissing": "Binaan pelayan ini tidak mempunyai enjin pertuturan (bina dengan <code>WITH_SPEECH=1</code>).",
 	"admin.speech.engineProtocol": "Enjin pertuturan menggunakan versi protokol yang berbeza daripada pelayan ini, jadi suara semula jadi dimatikan. Guna enjin yang disertakan dengan binaan pelayan ini.",
-	"admin.speech.intro": "Pelayan boleh membuat audio butang main sendiri dengan model suara Kokoro, supaya pelajar mendengar suara semula jadi di tempat yang tiada rakaman. Ia berjalan dalam proses berasingan pada pelayan ini; tiada apa-apa dihantar ke tempat lain.",
+	"admin.speech.intro": "Pelayan boleh membuat audio butang main sendiri dengan model suara Kokoro dan Piper, supaya pelajar mendengar suara semula jadi di tempat yang tiada rakaman. Ia berjalan dalam proses berasingan pada pelayan ini; tiada apa-apa dihantar ke tempat lain.",
 	"admin.speech.lang.engine": "enjin tersedia",
 	"admin.speech.lang.engineUnusable": "enjin tidak boleh digunakan",
 	"admin.speech.lang.idle": "melahu",

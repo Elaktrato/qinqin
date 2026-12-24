@@ -1102,7 +1102,7 @@
 	"admin.speech.engineFound": "Speech engine: protocol {protocol} · ONNX Runtime {ort} · jpreprocess {jpreprocess} · espeak-ng {espeak}",
 	"admin.speech.engineMissing": "This server build has no speech engine (build it with <code>WITH_SPEECH=1</code>).",
 	"admin.speech.engineProtocol": "The speech engine speaks another protocol version than this server, so the natural voice is off. Use the engine that comes with this server build.",
-	"admin.speech.intro": "The server can make the audio of play buttons itself with the Kokoro voice models, so learners hear a natural voice where there is no recording. It runs in a separate process on this server; nothing is sent anywhere else.",
+	"admin.speech.intro": "The server can make the audio of play buttons itself with the Kokoro and Piper voice models, so learners hear a natural voice where there is no recording. It runs in a separate process on this server; nothing is sent anywhere else.",
 	"admin.speech.lang.engine": "engine present",
 	"admin.speech.lang.engineUnusable": "engine not usable",
 	"admin.speech.lang.idle": "idle",
