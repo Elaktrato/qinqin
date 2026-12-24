@@ -29,10 +29,10 @@
 				"en": "Put the sentences into the right gaps in the text. Each sentence is used once at most; one is left over.",
 				"de": "Setze die Sätze in die passenden Lücken im Text. Jeder Satz wird höchstens einmal verwendet; einer bleibt übrig.",
 				"es": "Coloca las frases en los huecos adecuados del texto. Cada frase se usa como mucho una vez; sobra una.",
-				"hr": "Stavi rečenice u odgovarajuće praznine u tekstu. Svaka se rečenica koristi najviše jednom; jedna ostaje višak.",
-				"ja": "文を本文の合う空欄に入れてください。どの文も使うのは一回までで、一つは使いません。",
+				"hr": "Stavi rečenice u odgovarajuće praznine u tekstu. Svaka se rečenica koristi najviše jednom; jedna je višak.",
+				"ja": "文を本文の合う空欄に入れてください。どの文も使うのは一回までで、一つは余ります。",
 				"ko": "문장을 글의 알맞은 빈칸에 넣으세요. 각 문장은 한 번까지만 쓰고, 한 문장은 남습니다.",
-				"ms": "Letakkan ayat-ayat itu di tempat kosong yang sesuai dalam teks. Setiap ayat digunakan sekali sahaja paling banyak; satu ayat tidak digunakan."
+				"ms": "Letakkan ayat-ayat itu di tempat kosong yang sesuai dalam teks. Setiap ayat digunakan paling banyak sekali; satu ayat tidak digunakan."
 			}
 		},
 		{

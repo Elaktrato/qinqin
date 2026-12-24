@@ -29,5 +29,5 @@ in the layout of `paper.json` and shows a report afterwards (#659).
 Version 1.0 holds 712 questions (36 cloze texts, 36 texts with sentences to put in, 88 long texts), about 17 full
 exams with no question repeated. AI agents acting as strict native-speaker teachers reviewed every text and question,
 and blind solvers who did not see the answers matched the key on every question; the questions they flagged as weak
-were rewritten and solved again. The wording was checked against the HSK 1–6 word list. Not reviewed by a native
-speaker.
+were rewritten and solved again. The wording was checked against the HSK 1–6 word list; a few plain compounds the
+list does not have (such as 而是) are used. Not reviewed by a native speaker.

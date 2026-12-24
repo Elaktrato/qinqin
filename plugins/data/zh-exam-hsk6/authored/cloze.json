@@ -81,13 +81,13 @@
 		"id": "hsk6-cloze-0007",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "你有没有遇到过这样的情况：刚在网上搜索过某样东西，打开另一个软件，就看到了相关的广告？这说明，我们在网上做的每一件事，很可能都被[1]了下来。如今，很多手机软件在安装时会要求读取通讯录、位置、照片等信息，有些要求其实和软件的功能[2]关系。不少人嫌麻烦，看都不看就点“同意”，结果个人信息被随意使用，甚至被卖给别人。保护个人信息，首先要从自己做起：安装软件时仔细[3]它要求读取哪些信息，不必要的一律拒绝；不在不熟悉的网站上随便[4]身份证号码和银行卡号码。另一方面，有关部门也应当加强监督，让违规收集信息的企业付出[5]。"}]},
+		"passage": {"texts": [{"text": "在做选择的时候，人们往往会接受别人事先安排好的方案，很少主动去改变。一所大学[1]这个道理做了一次尝试。过去，学校里所有打印机一开机都是单面打印，想用双面打印的人得自己去改设置。虽然学校一再[2]大家节约用纸，但真正去改设置的人并不多。后来，学校把所有打印机都改成了一开机就是双面打印，想打单面的人也可以自己改回来。结果，一个学期下来，全校的用纸量[3]了将近一半。学生和老师的选择[4]并没有受到限制，变化的只是“什么也不做”时的结果。可见，有时候与其不停地劝人们改变习惯，不如在设计上多下点儿功夫，让正确的选择成为最[5]的选择。"}]},
 		"questions": [
-			{"id": "hsk6-cloze-0007-1", "choices": ["记忆", "记录", "纪念", "记得"], "answer": 1, "explanation": {"en": "被记录了下来: everything we do online may be recorded."}},
-			{"id": "hsk6-cloze-0007-2", "choices": ["毫不", "不曾", "从未", "毫无"], "answer": 3, "explanation": {"en": "和……毫无关系: has nothing at all to do with; 毫不 is followed by a verb or adjective, not 关系."}},
-			{"id": "hsk6-cloze-0007-3", "choices": ["看待", "观看", "查看", "看望"], "answer": 2, "explanation": {"en": "仔细查看它要求读取哪些信息: check carefully; 观看 is for shows, 看望 for people."}},
-			{"id": "hsk6-cloze-0007-4", "choices": ["填写", "写作", "描写", "编写"], "answer": 0, "explanation": {"en": "填写身份证号码: fill in an ID number on a website."}},
-			{"id": "hsk6-cloze-0007-5", "choices": ["价格", "评价", "代价", "价值"], "answer": 2, "explanation": {"en": "付出代价 is the collocation 'pay the price'."}}
+			{"id": "hsk6-cloze-0007-1", "choices": ["采取", "利用", "维持", "承受"], "answer": 1, "explanation": {"en": "利用这个道理做尝试: make use of this principle; 采取 takes 措施 or 办法, 维持 keeps a state going, 承受 bears pressure."}},
+			{"id": "hsk6-cloze-0007-2", "choices": ["表扬", "批评", "宣传", "号召"], "answer": 3, "explanation": {"en": "号召大家节约用纸: call on everyone to save paper; 宣传 takes the idea as object (宣传节约), not 大家 + a verb."}},
+			{"id": "hsk6-cloze-0007-3", "choices": ["减轻", "缩短", "减少", "减弱"], "answer": 2, "explanation": {"en": "用纸量减少了: the amount of paper went down; 减轻 is for weight or burden, 缩短 for length or time, 减弱 for strength."}},
+			{"id": "hsk6-cloze-0007-4", "choices": ["自由", "自觉", "自动", "自愿"], "answer": 0, "explanation": {"en": "选择自由: freedom of choice was not limited; the others do not combine with 选择 as a noun that can be 受到限制."}},
+			{"id": "hsk6-cloze-0007-5", "choices": ["轻易", "简直", "容易", "难免"], "answer": 2, "explanation": {"en": "最容易的选择: make the right choice the easiest one; 轻易 and 简直 are adverbs that cannot follow 最 before 的, and 难免 means unavoidable."}}
 		]
 	},
 	{
@@ -367,7 +367,7 @@
 		"id": "hsk6-cloze-0029",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "阿杰从小爱画画，他的课本上常常画满了各种小动物。父母觉得画画不是一个[1]的职业，一直希望他学医。大学毕业后，他按照父母的意思进了医院当医生，可是心里一直想着画画。医院里每天发生的事成了他最好的[2]：他每天下班后画两三个小时，把遇到的病人、同事画成一个个小故事，发到网上。没想到，这些漫画很受欢迎，看的人从几百个增加到了几十万个。有一家公司找到他，想把漫画[3]成动画片。面对这个机会，他[4]了很久，最后决定辞职，专心画画。父母起初很生气，后来在电视上看到了他的动画片，也[5]接受了他的选择。"}]},
+		"passage": {"texts": [{"text": "方远从小爱画画，他的课本上常常画满了各种小动物。父母觉得画画不是一个[1]的职业，一直希望他学医。大学毕业后，他按照父母的意思进了医院当医生，可是心里一直想着画画。医院里每天发生的事成了他最好的[2]：他每天下班后画两三个小时，把遇到的病人、同事画成一个个小故事，发到网上。没想到，这些漫画很受欢迎，看的人从几百个增加到了几十万个。有一家公司找到他，想把漫画[3]成动画片。面对这个机会，他[4]了很久，最后决定辞职，专心画画。父母起初很生气，后来在电视上看到了他的动画片，也[5]接受了他的选择。"}]},
 		"questions": [
 			{"id": "hsk6-cloze-0029-1", "choices": ["冷静", "坚定", "肯定", "稳定"], "answer": 3, "explanation": {"en": "Parents want a job with a steady income: 不是一个稳定的职业."}},
 			{"id": "hsk6-cloze-0029-2", "choices": ["教材", "题材", "木材", "身材"], "answer": 1, "explanation": {"en": "Hospital life gave him subjects for his comics: 最好的题材."}},

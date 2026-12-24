@@ -17,14 +17,14 @@
 		"id": "hsk6-passage-sentences-0002",
 		"section": "reading",
 		"type": "passage-sentences",
-		"passage": {"texts": [{"text": "走进超市，你会发现收银台正在发生变化：排着长队的人工收银台少了，自助结账机多了。顾客只要把商品放在机器上扫一下，再用手机付款，[1]。\n对超市来说，自助结账机的好处很明显。一台机器的价格虽然不低，[2]。而且，一个工作人员可以同时照看五六台机器，节省了大量人力。\n然而，顾客的感受并不完全相同。年轻人大多觉得它又快又方便，[3]。有的老人不会操作，站在机器前手忙脚乱；有的顾客买的东西多，自己一件一件地扫，反而比排队还慢。另外，[4]，比如忘了扫某件商品，结果被当成故意不付钱，让人很不舒服。\n因此，一些超市开始调整做法：保留几个人工收银台，同时在自助区安排工作人员帮忙。[5]，技术才能真正方便每一个人。"}]},
-		"bank": ["整个过程用不了一分钟", "收银员的工资因此提高了不少", "只有把机器和人结合起来", "但用上几年就能把成本收回来", "有些顾客却越用越头疼", "顾客的一个小错误也可能引起误会"],
+		"passage": {"texts": [{"text": "请你先想一想自己手机号码的最后两位数，再估计一下一张旧书桌值多少钱。听起来，这两件事毫无关系。可是在类似的实验中，研究人员发现，[1]。\n心理学家认为，人们在判断一件事时，[2]，后来的判断都会围绕它上下调整，很难离得太远。\n在工作中，这种现象最常出现在谈工资的时候。[3]，往往会影响整个谈话的方向。如果公司先说出一个比较低的数字，求职者就算觉得不满意，最后谈下来的结果通常也不会比它高出多少。因此，有经验的人建议，[4]，再根据对方的反应慢慢调整。\n不过，这种影响并不是无法避免的。[5]：在做重要决定之前，先自己查一查资料，了解这类东西一般的价格。心里有了自己的判断，就不容易被别人的数字带着走。"}]},
+		"bank": ["号码越大的人，给出的价格往往也越高", "大多数人都能准确地说出旧书桌的价格", "有一个简单的办法可以减少它的影响", "最先得到的那个数字会成为一个参考标准", "双方谁先提出一个具体的数字", "在条件允许的时候，最好主动先给出一个合理的数字"],
 		"questions": [
-			{"id": "hsk6-passage-sentences-0002-1", "answer": 0, "explanation": {"en": "[1] 整个过程用不了一分钟 sums up the steps 扫一下，再用手机付款."}},
-			{"id": "hsk6-passage-sentences-0002-2", "answer": 3, "explanation": {"en": "[2] 但用上几年就能把成本收回来 completes 价格虽然不低 and fits the paragraph on the shop's benefits."}},
-			{"id": "hsk6-passage-sentences-0002-3", "answer": 4, "explanation": {"en": "[3] 有些顾客却越用越头疼 contrasts with 年轻人……又快又方便 and introduces the problems listed next."}},
-			{"id": "hsk6-passage-sentences-0002-4", "answer": 5, "explanation": {"en": "[4] 一个小错误也可能引起误会 is what the example 忘了扫某件商品……被当成故意不付钱 illustrates after 另外."}},
-			{"id": "hsk6-passage-sentences-0002-5", "answer": 2, "explanation": {"en": "[5] 只有把机器和人结合起来 pairs with 才 and sums up keeping staff beside the machines."}}
+			{"id": "hsk6-passage-sentences-0002-1", "answer": 0, "explanation": {"en": "[1] 号码越大的人，给出的价格往往也越高 is the surprising link 可是 announces after 这两件事毫无关系; an accurate price (bank 1) would show no effect."}},
+			{"id": "hsk6-passage-sentences-0002-2", "answer": 3, "explanation": {"en": "[2] 最先得到的那个数字会成为一个参考标准 gives the 它 that 后来的判断都会围绕它上下调整 refers to."}},
+			{"id": "hsk6-passage-sentences-0002-3", "answer": 4, "explanation": {"en": "[3] 双方谁先提出一个具体的数字 is the subject of 往往会影响整个谈话的方向, and the next sentence gives the case 公司先说出."}},
+			{"id": "hsk6-passage-sentences-0002-4", "answer": 5, "explanation": {"en": "[4] 最好主动先给出一个合理的数字 is the advice that 再根据对方的反应慢慢调整 continues."}},
+			{"id": "hsk6-passage-sentences-0002-5", "answer": 2, "explanation": {"en": "[5] 有一个简单的办法可以减少它的影响 is followed by a colon and the method: 先自己查一查资料."}}
 		]
 	},
 	{
@@ -73,14 +73,14 @@
 		"id": "hsk6-passage-sentences-0006",
 		"section": "reading",
 		"type": "passage-sentences",
-		"passage": {"texts": [{"text": "小赵是一名自由翻译，不用每天去公司上班。刚开始，他觉得在家工作又自由又省钱，[1]。可是半年下来，他发现自己的效率越来越低：一会儿看看手机，一会儿躺到床上，[2]。\n后来，朋友向他推荐了一种“共享办公空间”。这是一种按天或者按月出租的办公室，桌子、网络、打印机、会议室都准备好了，[3]。小赵办了一张月卡，每天早上像上班族一样准时出门。\n在这里，他最大的收获不是有了安静的环境，而是认识了很多不同行业的人。以前遇到不懂的专业问题，他只能上网查；现在一转身就能找人问。坐在他旁边的是一位做网站的程序员，[4]。现在，他们已经一起完成了好几个项目。\n当然，这种办公方式并不适合所有人。它的费用比在家工作高不少，[5]。对小赵来说，多花的这些钱是值得的。"}]},
-		"bank": ["如果收入不稳定，就要好好算一算", "连上下班路上的时间都省了", "租的人只要带上自己的电脑就行", "公司的领导每天都会来检查他的工作", "两个人聊了几次，发现彼此的工作正好可以互相配合", "一天下来，常常什么也没做成"],
+		"passage": {"texts": [{"text": "十几年前，很多公司开始流行一种新的办公室设计：拆掉墙，让所有员工坐在一个大空间里，连经理也不例外。这种办公室被称为“开放式办公室”。设计者的想法很简单：没有了墙，同事之间交流更方便，[1]。\n对公司来说，这种设计还有一个吸引人的地方：[2]。同样大小的面积，可以安排更多的人工作，房租也就省下来了。\n然而，几年后的一些调查却得出了让人意外的结论：[3]，反而比以前少了。原因之一是，在一个大家都能听见的地方，很多人不好意思讨论问题，更愿意在网上发消息。另外，[4]：电话声、说话声、走路声不断传来，想集中注意力做一件事并不容易，不少员工只好整天戴着耳机。\n于是，一些公司开始调整办公室的设计。[5]，同时又留出一些安静的小房间，需要专心工作或者小组讨论时，员工可以去那里。看来，好的设计并不是简单地拆掉墙，而是让人在需要交流的时候能交流，需要安静的时候能安静。"}]},
+		"bank": ["他们保留了开放的大空间", "新的想法也就更容易产生", "员工之间面对面交谈的时间", "员工上下班路上的时间也缩短了", "环境太吵也成了一个大问题", "它能节省大量的空间"],
 		"questions": [
-			{"id": "hsk6-passage-sentences-0006-1", "answer": 1, "explanation": {"en": "[1] 连上下班路上的时间都省了 adds to 又自由又省钱."}},
-			{"id": "hsk6-passage-sentences-0006-2", "answer": 5, "explanation": {"en": "[2] 一天下来，常常什么也没做成 is the result of 一会儿看看手机，一会儿躺到床上."}},
-			{"id": "hsk6-passage-sentences-0006-3", "answer": 2, "explanation": {"en": "[3] 只要带上自己的电脑就行, because everything else 都准备好了."}},
-			{"id": "hsk6-passage-sentences-0006-4", "answer": 4, "explanation": {"en": "[4] 两个人……互相配合 introduces the cooperation that 他们已经一起完成了好几个项目 continues."}},
-			{"id": "hsk6-passage-sentences-0006-5", "answer": 0, "explanation": {"en": "[5] 如果收入不稳定，就要好好算一算 follows 费用……高不少."}}
+			{"id": "hsk6-passage-sentences-0006-1", "answer": 1, "explanation": {"en": "[1] 新的想法也就更容易产生 follows from 交流更方便 as the designers' hope."}},
+			{"id": "hsk6-passage-sentences-0006-2", "answer": 5, "explanation": {"en": "[2] 它能节省大量的空间 is the other advantage, explained by 同样大小的面积，可以安排更多的人."}},
+			{"id": "hsk6-passage-sentences-0006-3", "answer": 2, "explanation": {"en": "[3] 员工之间面对面交谈的时间 is the subject of 反而比以前少了, explained by people preferring online messages."}},
+			{"id": "hsk6-passage-sentences-0006-4", "answer": 4, "explanation": {"en": "[4] 环境太吵也成了一个大问题 is followed by a colon listing the noises: 电话声、说话声、走路声."}},
+			{"id": "hsk6-passage-sentences-0006-5", "answer": 0, "explanation": {"en": "[5] 他们保留了开放的大空间 pairs with 同时又留出一些安静的小房间."}}
 		]
 	},
 	{

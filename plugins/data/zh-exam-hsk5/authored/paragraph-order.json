@@ -3,26 +3,26 @@
 		"id": "hsk5-paragraph-order-0001",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["开始我还觉得没什么，可是一个星期以后，我睡得越来越差，白天上班也没精神。", "我搬进新家不久，就发现楼上每天晚上九点以后都会传来钢琴声。", "于是我买了一盒水果，敲开了楼上的门，想跟他们好好谈一谈。", "从那天起，女孩每天八点前就练完琴，周末还常常请我去听她弹新学的歌。", "开门的是一个十来岁的女孩，她的妈妈听我说明情况以后，连声向我道歉。"],
+		"bank": ["就这样，墙上的日期一年比一年写得高。十几年下来，那面墙上已经写满了十八个生日。", "我小时候，家里有一个特别的习惯：每年我过生日那天，爸爸都会让我靠着卧室门边的墙站好，用笔在墙上画出我的高度，旁边写上日期。", "后来，我去外地上大学，父母也准备搬进新房子。搬家前，妈妈想请人把旧房子的墙重新刷一遍。", "今年我女儿三岁生日那天，爸爸把那个本子送给了我。本子的第一页写着：以后就由你来画了。", "爸爸却怎么也不同意。最后，他用尺子把墙上每一个高度都量好，和日期一起写在了一个本子上。"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0001-1", "answer": 1, "explanation": {"en": "It opens the story: the writer has just moved in and hears piano music upstairs."}},
-			{"id": "hsk5-paragraph-order-0001-2", "answer": 0, "explanation": {"en": "开始…一个星期以后 describes how the writer reacted to the piano music over time."}},
-			{"id": "hsk5-paragraph-order-0001-3", "answer": 2, "explanation": {"en": "于是 gives the decision that follows the poor sleep: going upstairs to talk."}},
-			{"id": "hsk5-paragraph-order-0001-4", "answer": 4, "explanation": {"en": "开门的 follows 敲开了楼上的门 in the part before."}},
-			{"id": "hsk5-paragraph-order-0001-5", "answer": 3, "explanation": {"en": "从那天起 ends with the change after the visit."}}
+			{"id": "hsk5-paragraph-order-0001-1", "answer": 1, "explanation": {"en": "It opens the story by introducing the family habit of marking the child's height on each birthday."}},
+			{"id": "hsk5-paragraph-order-0001-2", "answer": 0, "explanation": {"en": "就这样…一年比一年 describes the result of that habit over the years."}},
+			{"id": "hsk5-paragraph-order-0001-3", "answer": 2, "explanation": {"en": "后来 moves to a later time: the move, and the mother's plan to repaint the wall."}},
+			{"id": "hsk5-paragraph-order-0001-4", "answer": 4, "explanation": {"en": "爸爸却…不同意 reacts to the plan to repaint the wall with the heights on it."}},
+			{"id": "hsk5-paragraph-order-0001-5", "answer": 3, "explanation": {"en": "那个本子 points back to the notebook in which the father copied the heights."}}
 		]
 	},
 	{
 		"id": "hsk5-paragraph-order-0002",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["去年春天，她常去的那家菜市场贴出通知，说以后鼓励大家扫码付钱。", "我奶奶今年七十多岁了，以前买东西一直用现金，从来不用手机付钱。", "奶奶怕自己学不会，就让我周末回家的时候一步一步地教她。", "我把每一步都写在一张纸上，她每天拿着那张纸练习，还请卖菜的阿姨帮她看对不对。", "不到一个月，她不但学会了扫码，还开始教小区里其他的老人。"],
+		"bank": ["没想到，第一个月教练一场比赛也不让我们打，每天只让我们练习怎么拿拍子、怎么移动脚步。", "上初中时，我参加了学校的羽毛球班，本来以为很快就能参加比赛。", "很多同学觉得太无聊，陆续退出了。我也忍不住去问教练，为什么不教我们打比赛。", "教练回答说，这些基本动作如果一开始就做错了，以后再改就难了，就像盖房子要先打好基础一样。", "我听了他的话，坚持了下来。到了第二学期，我第一次参加学校的比赛，就进了前三名。"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0002-1", "answer": 1, "explanation": {"en": "It introduces the grandmother and her habit of paying in cash."}},
-			{"id": "hsk5-paragraph-order-0002-2", "answer": 0, "explanation": {"en": "去年春天 brings the change that starts the story: the market asks for scan payment."}},
-			{"id": "hsk5-paragraph-order-0002-3", "answer": 2, "explanation": {"en": "怕自己学不会 reacts to the notice about 扫码付钱."}},
-			{"id": "hsk5-paragraph-order-0002-4", "answer": 3, "explanation": {"en": "每一步 are the steps the writer teaches, so it follows 教她."}},
-			{"id": "hsk5-paragraph-order-0002-5", "answer": 4, "explanation": {"en": "不到一个月 gives the result of her practice."}}
+			{"id": "hsk5-paragraph-order-0002-1", "answer": 1, "explanation": {"en": "It opens the story: the writer joins the badminton class and expects to play matches soon."}},
+			{"id": "hsk5-paragraph-order-0002-2", "answer": 0, "explanation": {"en": "没想到 turns that hope around: for a month the coach allows no matches at all."}},
+			{"id": "hsk5-paragraph-order-0002-3", "answer": 2, "explanation": {"en": "太无聊 reacts to the month of basic drills, and the writer goes to ask the coach why."}},
+			{"id": "hsk5-paragraph-order-0002-4", "answer": 3, "explanation": {"en": "教练回答说 answers the question in the part before."}},
+			{"id": "hsk5-paragraph-order-0002-5", "answer": 4, "explanation": {"en": "我听了他的话 follows the coach's answer and gives the result."}}
 		]
 	},
 	{
@@ -55,39 +55,39 @@
 		"id": "hsk5-paragraph-order-0005",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["其实，冰下面的水并没有我们想的那么冷，即使在最冷的时候，湖底的水也有四摄氏度左右。", "这是因为水在四摄氏度时最重，会沉到湖底；更冷的水反而留在上面，慢慢结成了冰。", "而且，这层冰就像一床厚被子，挡住了外面的冷空气，所以鱼可以在湖底安全地过冬。", "冬天，北方的很多湖面上会结一层厚厚的冰，人们甚至可以在上面走来走去。", "看到这样的情景，很多人会担心：湖里的鱼会不会被冻死呢？"],
+		"bank": ["其实，空气主要不是被阳光直接晒热的。阳光先把地面晒热，地面再把热量传给空气，所以靠近地面的空气最暖和。", "这些热空气会慢慢往上升，可是越往高处，空气越少，也越留不住热量，温度就慢慢降了下来。", "因此，山越高，山上就越冷。一般来说，高度每升高一百米，气温就会下降零点六摄氏度左右。", "爬过高山的人都知道，山下还是夏天，山上却可能冷得要穿厚衣服。", "很多人觉得奇怪：山上离太阳更近，为什么反而更冷呢？"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0005-1", "answer": 3, "explanation": {"en": "It sets the scene: in winter the lakes freeze over."}},
-			{"id": "hsk5-paragraph-order-0005-2", "answer": 4, "explanation": {"en": "这样的情景 points back to the frozen lake and raises the question about the fish."}},
-			{"id": "hsk5-paragraph-order-0005-3", "answer": 0, "explanation": {"en": "其实 answers the worry: the water under the ice is not that cold."}},
-			{"id": "hsk5-paragraph-order-0005-4", "answer": 1, "explanation": {"en": "这是因为 explains the four degrees just mentioned."}},
-			{"id": "hsk5-paragraph-order-0005-5", "answer": 2, "explanation": {"en": "而且 adds a second reason, the ice as a blanket, and closes with the answer."}}
+			{"id": "hsk5-paragraph-order-0005-1", "answer": 3, "explanation": {"en": "It sets the scene: it is cold on a high mountain even in summer."}},
+			{"id": "hsk5-paragraph-order-0005-2", "answer": 4, "explanation": {"en": "很多人觉得奇怪 raises the question about the scene just described."}},
+			{"id": "hsk5-paragraph-order-0005-3", "answer": 0, "explanation": {"en": "其实 begins the answer: air is warmed by the ground, not directly by the sun."}},
+			{"id": "hsk5-paragraph-order-0005-4", "answer": 1, "explanation": {"en": "这些暖空气 points back to the warm air near the ground in the part before."}},
+			{"id": "hsk5-paragraph-order-0005-5", "answer": 2, "explanation": {"en": "因此 draws the conclusion from the explanation and closes with a figure."}}
 		]
 	},
 	{
 		"id": "hsk5-paragraph-order-0006",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["上个月的一个周六，群里突然发出通知：水管坏了，全小区停水，要第二天才能修好。", "通知一发出来，住在一楼的刘阿姨就在群里说她家有两个大水桶，谁需要可以来拿。", "接着，开超市的小张也表示，愿意把店里的矿泉水便宜卖给邻居，不赚一分钱。", "我们小区有一个邻居聊天群，住在这里的人几乎每家都有人在里面。", "那天虽然没有水，可是很多住了好几年都没说过话的邻居，却因为这件事认识了。"],
+		"bank": ["高一那年，学校篮球队要选新队员，我鼓起勇气报了名，心里却担心自己根本没有机会。", "果然，训练的第一天，就有队员笑我说，这么矮还来打什么篮球。", "教练却对我说，个子矮的人跑得快、动作灵活，只要多练传球，一样能在场上发挥重要作用。", "我从小就喜欢打篮球，可是个子一直比同学矮不少。", "从那以后，我每天比别人早到半个小时练习传球。到了高二，我已经成了球队里不可缺少的一员。"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0006-1", "answer": 3, "explanation": {"en": "It introduces the neighbours' chat group."}},
-			{"id": "hsk5-paragraph-order-0006-2", "answer": 0, "explanation": {"en": "群里 refers back to the chat group; the notice brings the event: the water is cut off."}},
-			{"id": "hsk5-paragraph-order-0006-3", "answer": 1, "explanation": {"en": "通知一发出来 follows the notice in the part before."}},
-			{"id": "hsk5-paragraph-order-0006-4", "answer": 2, "explanation": {"en": "接着…也 adds a second neighbour's offer after Aunt Liu's."}},
-			{"id": "hsk5-paragraph-order-0006-5", "answer": 4, "explanation": {"en": "这件事 sums up the day and its result."}}
+			{"id": "hsk5-paragraph-order-0006-1", "answer": 3, "explanation": {"en": "It introduces the writer: loves basketball but is short."}},
+			{"id": "hsk5-paragraph-order-0006-2", "answer": 0, "explanation": {"en": "高一那年 brings the event: the writer signs up for the school team despite the worry."}},
+			{"id": "hsk5-paragraph-order-0006-3", "answer": 1, "explanation": {"en": "果然 confirms the worry of the part before: a player laughs at the writer."}},
+			{"id": "hsk5-paragraph-order-0006-4", "answer": 2, "explanation": {"en": "教练却 contrasts the coach's words with the player's mockery."}},
+			{"id": "hsk5-paragraph-order-0006-5", "answer": 4, "explanation": {"en": "从那以后 follows the coach's advice and gives the result."}}
 		]
 	},
 	{
 		"id": "hsk5-paragraph-order-0007",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["我家附近的街角有一家小书店，老板是一位五十多岁的女士，店开了快二十年。", "大家商量后决定办会员卡：每人每年交两百元，可以在店里免费借书，还能参加读书活动。", "这个消息传开后，很多老顾客都很舍不得，有人建议大家一起想办法帮帮她。", "今年年初，因为房租上涨，再加上买书的人越来越少，她决定把书店关了。", "半年下来，书店有了四百多名会员，老板终于不用再为房租担心了。"],
+		"bank": ["我家在北方，每年冬天都要下好几场雪。我们家有一个特别的习惯：只要下了第一场雪，不管多冷，爸爸都会带全家去公园散步。", "今年一月的一天晚上，妈妈突然打来视频电话，原来家里又下了第一场雪。", "后来我去南方工作，那里冬天几乎不下雪，这个习惯也就停了下来。", "小时候，我最期待的就是这一天。我们在雪地里堆雪人、扔雪球，玩得忘了时间，回家时衣服都湿了。", "手机里，爸爸妈妈站在公园的雪地里向我挥手。那一刻，我好像也跟他们一起走在了雪里。"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0007-1", "answer": 0, "explanation": {"en": "It introduces the bookshop and its owner."}},
-			{"id": "hsk5-paragraph-order-0007-2", "answer": 3, "explanation": {"en": "今年年初 gives the problem: she decides to close."}},
-			{"id": "hsk5-paragraph-order-0007-3", "answer": 2, "explanation": {"en": "这个消息 is the news that the shop will close."}},
-			{"id": "hsk5-paragraph-order-0007-4", "answer": 1, "explanation": {"en": "大家商量后 follows the proposal to help her."}},
-			{"id": "hsk5-paragraph-order-0007-5", "answer": 4, "explanation": {"en": "半年下来 shows the result of the membership cards."}}
+			{"id": "hsk5-paragraph-order-0007-1", "answer": 0, "explanation": {"en": "It introduces the family custom of a walk in the park after the first snow."}},
+			{"id": "hsk5-paragraph-order-0007-2", "answer": 3, "explanation": {"en": "这一天 points back to the day of the first snow, seen through the writer's childhood."}},
+			{"id": "hsk5-paragraph-order-0007-3", "answer": 2, "explanation": {"en": "后来 moves to the writer's adult life in the south, where the custom stops."}},
+			{"id": "hsk5-paragraph-order-0007-4", "answer": 1, "explanation": {"en": "又下了第一场雪 brings the custom back after the writer has moved away."}},
+			{"id": "hsk5-paragraph-order-0007-5", "answer": 4, "explanation": {"en": "手机里 describes what the writer sees on the video call."}}
 		]
 	},
 	{
@@ -393,13 +393,13 @@
 		"id": "hsk5-paragraph-order-0031",
 		"section": "reading",
 		"type": "paragraph-order",
-		"bank": ["到了星期天晚上，他做的西红柿鸡蛋汤竟然得到了我的表扬。妈妈回来听说以后，笑得说不出话来。", "果然，第一顿饭他就把菜做得太咸了，米饭也没煮熟，我们只好出去吃。", "不过，爸爸没有放弃。他一边看手机上的做菜视频，一边一步一步地学。", "我听了有点儿担心，因为从我小时候到现在，从来没见过爸爸做饭。", "这个周末妈妈出差了，家里只剩下我和爸爸。爸爸说，这两天的饭由他来做。"],
+		"bank": ["这样做了一个学期，我的笔记比以前少了一大半，成绩却提高了不少。", "高一的班主任发现了这个问题，建议我换一种方法：上课时只写几个关键词，把注意力放在听上。", "下课以后，再看着这些关键词，用自己的话把老师讲的内容写下来，写不出来的地方就去问同学。", "可是，等到复习的时候，我常常看不懂自己记的是什么，因为上课时只忙着写，根本没有认真听。", "上高中以前，我上课总是忙着记笔记，老师写在黑板上的每一个字，我都要写下来。"],
 		"questions": [
-			{"id": "hsk5-paragraph-order-0031-1", "answer": 4, "explanation": {"en": "Sets the scene: mother away, father will cook."}},
-			{"id": "hsk5-paragraph-order-0031-2", "answer": 3, "explanation": {"en": "我有点儿担心 is my reaction to his promise to cook."}},
-			{"id": "hsk5-paragraph-order-0031-3", "answer": 1, "explanation": {"en": "果然 confirms the worry of part 2."}},
-			{"id": "hsk5-paragraph-order-0031-4", "answer": 2, "explanation": {"en": "不过…没有放弃 follows the failed first meal."}},
-			{"id": "hsk5-paragraph-order-0031-5", "answer": 0, "explanation": {"en": "到了星期天晚上 is the end of the weekend and the result of his learning."}}
+			{"id": "hsk5-paragraph-order-0031-1", "answer": 4, "explanation": {"en": "It opens with the writer's old habit of copying everything from the board."}},
+			{"id": "hsk5-paragraph-order-0031-2", "answer": 3, "explanation": {"en": "可是 shows the problem with that habit at review time."}},
+			{"id": "hsk5-paragraph-order-0031-3", "answer": 1, "explanation": {"en": "这个问题 points back to the problem just described; the teacher suggests a new method."}},
+			{"id": "hsk5-paragraph-order-0031-4", "answer": 2, "explanation": {"en": "下课以后…这些关键词 continues the method: after class, write the lesson out from the key words."}},
+			{"id": "hsk5-paragraph-order-0031-5", "answer": 0, "explanation": {"en": "这样做了一个学期 gives the result of the new method."}}
 		]
 	},
 	{

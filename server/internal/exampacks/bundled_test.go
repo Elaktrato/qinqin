@@ -258,8 +258,9 @@ func TestBundledChineseHSK1And2Import(t *testing.T) {
 }
 
 // The committed zh-exam-hsk5 and zh-exam-hsk6 packs import: HSK-scored, four-choice reading papers whose every
-// question type has enough items for a full exam, with cloze texts and the bank types of each level (paragraph order
-// at HSK 5: no passage, one part per place; sentences into a text at HSK 6: a passage and one extra sentence).
+// question type (cloze texts included) has enough items for a full exam, with the bank types of each level
+// (paragraph order at HSK 5: no passage, one part per place; sentences into a text at HSK 6: a passage and one
+// extra sentence).
 func TestBundledChineseHSK5And6Import(t *testing.T) {
 	for _, level := range []string{"hsk5", "hsk6"} {
 		p, err := pack.LoadPack("../../../plugins/data/zh-exam-" + level)
@@ -273,7 +274,7 @@ func TestBundledChineseHSK5And6Import(t *testing.T) {
 		}
 		got, err := exampacks.Get(ctx, sqlDB, "zh-exam-"+level)
 		if err != nil || got.File == nil || got.Level != level || got.Language != "zh" {
-			t.Fatalf("Get = %+v, %v", got, err)
+			t.Fatalf("%s: Get = %+v, %v", level, got, err)
 		}
 		paper := got.File.Paper
 		if paper.ScoringOf() != exampacks.ScoringHSK || paper.ChoicesOf() != 4 || paper.PinyinOf() {

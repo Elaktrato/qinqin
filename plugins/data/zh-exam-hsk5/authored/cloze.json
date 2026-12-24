@@ -42,13 +42,13 @@
 		"id": "hsk5-cloze-0004",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "我奶奶今年七十二岁。以前她买菜[1]用现金，觉得用手机支付太复杂。去年，楼下菜市场的老板几乎都只收手机支付了，奶奶付现金越来越不方便，这才[2]学一学。我在周末教她，一开始她总是记不住先按哪儿、后按哪儿，有点儿[3]。我就把每一步写在纸上，贴在她的冰箱上。没想到，两个星期后，她不但会用手机支付了，还会视频聊天了。现在她每天都和住在外地的叔叔视频，两个人[4]一聊就是一个小时。她常对邻居说：“人老了，也不能拒绝新东西，[5]就跟不上时代了。”"}]},
+		"passage": {"texts": [{"text": "朋友向你借钱，借还是不借？这是很多人都[1]过的问题。我的同事林阳就吃过这方面的亏。三年前，一位老同学说要开店，向他借了两万元，说半年就还。林阳觉得都是老朋友，不好意思让对方写个证明。没想到，半年过去了，对方[2]不提还钱的事；林阳问了几次，对方[3]说最近没钱，后来连电话也不接了。从那以后，林阳借钱有了自己的原则：借出去的钱，最好是丢了也不会[4]自己生活的；钱多的话，一定要写清楚什么时候还。很多人怕谈钱会伤了感情，其实钱的事说清楚了，朋友之间[5]不容易出问题。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0004-1", "choices": ["一共", "一起", "一样", "一直"], "answer": 3, "explanation": {"en": "She had always paid in cash before: 一直用现金."}},
-			{"id": "hsk5-cloze-0004-2", "choices": ["肯定", "确定", "决定", "规定"], "answer": 2, "explanation": {"en": "Only then did she decide to learn: 这才决定学一学."}},
-			{"id": "hsk5-cloze-0004-3", "choices": ["着急", "满意", "得意", "着凉"], "answer": 0, "explanation": {"en": "Not remembering the steps made her a little anxious: 有点儿着急."}},
-			{"id": "hsk5-cloze-0004-4", "choices": ["曾经", "从前", "往往", "刚才"], "answer": 2, "explanation": {"en": "往往 describes what usually happens now: their daily chats usually last an hour; 曾经/从前/刚才 clash with 现在 and 每天."}},
-			{"id": "hsk5-cloze-0004-5", "choices": ["然而", "于是", "否则", "因此"], "answer": 2, "explanation": {"en": "否则 means 'otherwise': if you refuse new things, you fall behind."}}
+			{"id": "hsk5-cloze-0004-1", "choices": ["表扬", "原谅", "鼓励", "犹豫"], "answer": 3, "explanation": {"en": "Whether to lend or not is a question people hesitate over: 犹豫过的问题; the other verbs cannot take 问题 here."}},
+			{"id": "hsk5-cloze-0004-2", "choices": ["偶然", "难道", "始终", "赶紧"], "answer": 2, "explanation": {"en": "Half a year passed and the friend never once mentioned repaying: 始终不提."}},
+			{"id": "hsk5-cloze-0004-3", "choices": ["总是", "曾经", "从来", "刚刚"], "answer": 0, "explanation": {"en": "Each time Lin Yang asked, the answer was the same: 总是说最近没钱; 从来 needs a negative."}},
+			{"id": "hsk5-cloze-0004-4", "choices": ["安排", "批评", "影响", "发展"], "answer": 2, "explanation": {"en": "Lend only an amount whose loss would not affect your life: 影响生活."}},
+			{"id": "hsk5-cloze-0004-5", "choices": ["以及", "并且", "反而", "不然"], "answer": 2, "explanation": {"en": "People fear money talk hurts friendship, but clarity on the contrary prevents problems: 反而."}}
 		]
 	},
 	{
@@ -81,13 +81,13 @@
 		"id": "hsk5-cloze-0007",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "以前，快递员都是把包裹直接送到家门口。如果家里没人，就只能[1]约时间，很麻烦。后来，小区门口开了一家快递服务站，所有包裹都先放在那里，居民下班后自己去取。刚开始，有些老人觉得不[2]，抱怨走路太远。服务站的工作人员听到这些[3]后，想出了一个办法：七十岁以上的老人如果取件有困难，可以打个电话，工作人员晚上下班回家时会[4]给他们送上门。现在，服务站[5]成了小区生活的一部分，大家取快递时还常在门口聊几句天。"}]},
+		"passage": {"texts": [{"text": "我们小区门口新开了一家洗衣店。店里没有服务员，只有一排大洗衣机，用手机扫一下就能[1]使用。刚开始，我觉得没什么必要：家里已经有洗衣机了，为什么还要花钱去外面洗？后来有一次，我想洗家里的厚被子，可是家里的洗衣机太小，根本放不[2]，我[3]抱着被子去了那家店。四十分钟就洗好了，才花了二十块钱。我发现，来这里的大多是附近的年轻人，他们租的房子小，有的连洗衣机都没有。还有人把衣服放进去以后，[4]去旁边的超市买点儿东西，回来正好可以拿。现在，这家小店[5]成了附近居民生活中离不开的地方。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0007-1", "choices": ["重点", "重要", "重新", "重复"], "answer": 2, "explanation": {"en": "If nobody is home, the courier must arrange a new time: 重新约时间."}},
-			{"id": "hsk5-cloze-0007-2", "choices": ["简单", "方便", "干净", "礼貌"], "answer": 1, "explanation": {"en": "The elderly complained about walking far, so they found it inconvenient: 不方便."}},
-			{"id": "hsk5-cloze-0007-3", "choices": ["意见", "意思", "主意", "意义"], "answer": 0, "explanation": {"en": "The staff heard these complaints: 听到意见."}},
-			{"id": "hsk5-cloze-0007-4", "choices": ["随便", "互相", "逐渐", "顺便"], "answer": 3, "explanation": {"en": "Staff deliver on their way home after work: 顺便."}},
-			{"id": "hsk5-cloze-0007-5", "choices": ["刚才", "从来", "曾经", "已经"], "answer": 3, "explanation": {"en": "现在 + 已经: the station has now become part of life; 曾经 refers to the past."}}
+			{"id": "hsk5-cloze-0007-1", "choices": ["普遍", "共同", "直接", "互相"], "answer": 2, "explanation": {"en": "Scan with the phone and you can use the machine straight away: 直接使用."}},
+			{"id": "hsk5-cloze-0007-2", "choices": ["起", "下", "动", "到"], "answer": 1, "explanation": {"en": "The quilt does not fit into the small machine: 放不下 (not enough room)."}},
+			{"id": "hsk5-cloze-0007-3", "choices": ["只好", "毕竟", "难道", "至今"], "answer": 0, "explanation": {"en": "With no other way, the writer had to carry the quilt to the shop: 只好."}},
+			{"id": "hsk5-cloze-0007-4", "choices": ["随时", "互相", "逐渐", "顺便"], "answer": 3, "explanation": {"en": "While the clothes wash, people go to the supermarket on the side: 顺便."}},
+			{"id": "hsk5-cloze-0007-5", "choices": ["刚才", "从来", "曾经", "已经"], "answer": 3, "explanation": {"en": "现在 + 已经成了: it has now become part of life; 曾经 points to the past."}}
 		]
 	},
 	{
@@ -133,52 +133,52 @@
 		"id": "hsk5-cloze-0011",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "现在，开车、走路都离不开手机地图。只要输入地址，它就会告诉你怎么走，连在哪个路口[1]都说得清清楚楚。可是，有研究发现，长期依靠手机地图的人，方向感会越来越差。我自己就是这样：在一个城市住了五年，[2]连从家到公司的路都说不清，因为每次都是跟着手机地图走的。有一次手机没电了，我在离家不远的地方怎么也分不清[3]了，问了三个人才找回去。从那以后，我给自己定了一个[4]：去熟悉的地方，不再打开手机地图，而是自己看路牌、记路线。一开始走错了好几次，[5]慢慢地，我发现自己对这个城市更了解了。"}]},
+		"passage": {"texts": [{"text": "路口的大树下，每天都坐着一位修鞋的孙师傅。他在这里修了二十多年鞋，附近的居民几乎都[1]他。现在一双新鞋并不贵，鞋坏了，很多人就直接扔了。孙师傅却说，一双穿习惯了的鞋，脚最舒服，扔了太[2]了。有一次，一位姑娘拿来一双鞋底掉了的旧皮鞋，说是妈妈留给她的，[3]花多少钱都要修好。孙师傅修了整整一个下午。第二天姑娘来取鞋，拿在手里看了半天，[4]看不出哪儿修过。孙师傅只收了她十块钱。他说，修鞋挣不了大钱，可是能让别人喜欢的鞋多穿几年，他觉得很[5]。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0011-1", "choices": ["转变", "转告", "好转", "转弯"], "answer": 3, "explanation": {"en": "The app says at which crossing to turn: 转弯."}},
-			{"id": "hsk5-cloze-0011-2", "choices": ["突然", "竟然", "虽然", "既然"], "answer": 1, "explanation": {"en": "After five years he surprisingly cannot describe his own route: 竟然."}},
-			{"id": "hsk5-cloze-0011-3", "choices": ["方面", "方案", "方向", "方式"], "answer": 2, "explanation": {"en": "Without the phone he could not tell directions apart: 分不清方向."}},
-			{"id": "hsk5-cloze-0011-4", "choices": ["设计", "计划", "统计", "计算"], "answer": 1, "explanation": {"en": "He set himself a plan to stop using the map app: 定了一个计划."}},
-			{"id": "hsk5-cloze-0011-5", "choices": ["但是", "于是", "而且", "因此"], "answer": 0, "explanation": {"en": "Contrast: many wrong turns at first, but slowly he knew the city better: 但是."}}
+			{"id": "hsk5-cloze-0011-1", "choices": ["认为", "承认", "讨论", "认识"], "answer": 3, "explanation": {"en": "After twenty years on the corner, nearly everyone knows him: 认识他."}},
+			{"id": "hsk5-cloze-0011-2", "choices": ["可怕", "可惜", "可爱", "可靠"], "answer": 1, "explanation": {"en": "Throwing away comfortable old shoes is a pity: 太可惜了."}},
+			{"id": "hsk5-cloze-0011-3", "choices": ["尽管", "即使", "不管", "只要"], "answer": 2, "explanation": {"en": "不管 goes with a question word: 不管花多少钱都要修好."}},
+			{"id": "hsk5-cloze-0011-4", "choices": ["曾经", "竟然", "本来", "突然"], "answer": 1, "explanation": {"en": "To her surprise she could not find where it had been repaired: 竟然看不出."}},
+			{"id": "hsk5-cloze-0011-5", "choices": ["值得", "合格", "及格", "严格"], "answer": 0, "explanation": {"en": "Earning little but helping shoes last longer feels worth it to him: 很值得."}}
 		]
 	},
 	{
 		"id": "hsk5-cloze-0012",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "上个月，楼上的邻居开始装修，每天早上八点，敲敲打打的声音就[1]响起来，一直到下午六点才停。我在家工作，根本没办法[2]注意力。我本来想上楼去跟他们吵一架，但冷静下来后，还是决定先写一张纸条。我在纸条上[3]地说明了自己的情况，希望他们中午能休息两个小时。没想到，第二天邻居就带着水果来敲门，向我[4]，还说会让工人十二点到两点停工。后来，装修结束的时候，他们还请我去家里做客。我想，邻居之间有了问题，生气是没有用的，还[5]好好沟通。"}]},
+		"passage": {"texts": [{"text": "老街上有一家只有两把椅子的小理发店，已经开了三十多年。店主石师傅剪头发又快又好，价格[1]很便宜，剪一次只要十五块钱。来这里的大多是附近的老人，[2]理发，他们更喜欢跟石师傅聊聊天。有的老人腿脚不方便，石师傅就在门口贴了一张纸：“老人行动不便，可以打电话，我上门理发。”这几年，街上开了好几家装修漂亮的新理发店，年轻人都去那里，石师傅的生意[3]不如从前了。有人劝他涨涨价，他摇摇头说：“这些老顾客跟了我几十年，我不能[4]他们。”他打算一直干下去，[5]自己拿不动剪刀的那一天。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0012-1", "choices": ["临时", "同时", "准时", "及时"], "answer": 2, "explanation": {"en": "The noise started at exactly eight every day: 准时."}},
-			{"id": "hsk5-cloze-0012-2", "choices": ["集中", "集体", "收集", "集合"], "answer": 0, "explanation": {"en": "集中注意力: the noise kept him from concentrating."}},
-			{"id": "hsk5-cloze-0012-3", "choices": ["生气", "着急", "骄傲", "客气"], "answer": 3, "explanation": {"en": "After calming down he explained politely: 客气地说明."}},
-			{"id": "hsk5-cloze-0012-4", "choices": ["道歉", "道理", "知道", "抱歉"], "answer": 0, "explanation": {"en": "向我道歉: the neighbours apologised; 抱歉 cannot follow 向我."}},
-			{"id": "hsk5-cloze-0012-5", "choices": ["不但", "不管", "不过", "不如"], "answer": 3, "explanation": {"en": "还不如 'it would be better to': anger is useless, better to talk it over."}}
+			{"id": "hsk5-cloze-0012-1", "choices": ["一共", "一起", "一直", "一切"], "answer": 2, "explanation": {"en": "For thirty years the price has stayed low: 一直很便宜."}},
+			{"id": "hsk5-cloze-0012-2", "choices": ["除了", "关于", "对于", "根据"], "answer": 0, "explanation": {"en": "除了理发，他们更喜欢……: besides the haircut, what they enjoy more is the chat."}},
+			{"id": "hsk5-cloze-0012-3", "choices": ["刚才", "曾经", "互相", "明显"], "answer": 3, "explanation": {"en": "With new shops taking the young customers, business is clearly worse: 明显不如从前."}},
+			{"id": "hsk5-cloze-0012-4", "choices": ["对不起", "了不起", "来不及", "受不了"], "answer": 0, "explanation": {"en": "Raising prices on loyal customers would be letting them down: 不能对不起他们."}},
+			{"id": "hsk5-cloze-0012-5", "choices": ["以及", "并且", "自从", "直到"], "answer": 3, "explanation": {"en": "直到: he will keep working until the day he can no longer hold the scissors; 自从 looks back to a starting point."}}
 		]
 	},
 	{
 		"id": "hsk5-cloze-0013",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "刚开始跑步的人常常有一个错误的做法：一上来就跑得又快又远。结果没几天，腿就疼得走不了路，只好[1]。其实，跑步应该一步一步来。刚开始时，每次跑十几分钟就够了，速度[2]慢一点儿，以跑完还能正常说话为标准。等身体[3]了，再慢慢增加时间和距离。跑步前后的准备活动也不能[4]，花五分钟活动一下腿和腰，可以[5]受伤。只要坚持下去，几个月后你就会发现，自己的体力比以前好多了。"}]},
+		"passage": {"texts": [{"text": "上世纪五十年代，一位日本商人看到很多人在寒冷的冬天排长队买一碗热面，就想：能不能做出一种倒上开水就能吃的面呢？为了[1]这个想法，他每天在家里的小屋里做实验，可是一年多都没有[2]。有一天，他看到妻子在厨房里炸东西，突然有了一个[3]：把煮过的面放进热油里炸一下，面里的水很快就没了，还会留下很多小洞。这样，吃的时候倒上开水，水就能很快进到面里，面又变[4]了。就这样，世界上第一包方便面出现了。如今，全世界每年要吃掉一千多亿份方便面，它[5]成了很多人生活中离不开的食物。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0013-1", "choices": ["放心", "放松", "放假", "放弃"], "answer": 3, "explanation": {"en": "只好放弃: the legs hurt so much the beginner has to give up running."}},
-			{"id": "hsk5-cloze-0013-2", "choices": ["尽量", "仍然", "尽管", "尽快"], "answer": 0, "explanation": {"en": "速度尽量慢一点儿: try to keep the pace slow; 尽快 'as fast as possible' contradicts 慢."}},
-			{"id": "hsk5-cloze-0013-3", "choices": ["适用", "反应", "适应", "答应"], "answer": 2, "explanation": {"en": "等身体适应了: once the body has adapted, increase time and distance."}},
-			{"id": "hsk5-cloze-0013-4", "choices": ["重视", "关注", "珍惜", "忽视"], "answer": 3, "explanation": {"en": "准备活动也不能忽视: warming up must not be neglected; 不能重视/关注 would say the opposite."}},
-			{"id": "hsk5-cloze-0013-5", "choices": ["引起", "发生", "避免", "造成"], "answer": 2, "explanation": {"en": "可以避免受伤: warming up helps prevent injury, it does not cause it."}}
+			{"id": "hsk5-cloze-0013-1", "choices": ["实际", "实在", "现实", "实现"], "answer": 3, "explanation": {"en": "To make the idea come true: 实现这个想法."}},
+			{"id": "hsk5-cloze-0013-2", "choices": ["成功", "成熟", "成长", "成立"], "answer": 0, "explanation": {"en": "A year of experiments without success: 没有成功."}},
+			{"id": "hsk5-cloze-0013-3", "choices": ["意见", "意义", "主意", "意思"], "answer": 2, "explanation": {"en": "Seeing his wife fry food gave him an idea: 有了一个主意."}},
+			{"id": "hsk5-cloze-0013-4", "choices": ["硬", "干", "脏", "软"], "answer": 3, "explanation": {"en": "Hot water gets into the small holes and the noodles turn soft again: 变软了."}},
+			{"id": "hsk5-cloze-0013-5", "choices": ["仍然", "曾经", "已经", "从来"], "answer": 2, "explanation": {"en": "如今 + 已经成了: it has now become an everyday food; 曾经 points to the past."}}
 		]
 	},
 	{
 		"id": "hsk5-cloze-0014",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "我们平时喝的河水一点儿也不咸，可是海水却又咸又苦，这是为什么呢？原来，地面上的石头和土里都[1]盐。每次下雨，雨水都会把一部分盐带进小河里，小河流进大河，大河再把这些盐[2]到大海。河水里的盐很少，所以我们尝不出咸味。可是大海就不一样了：太阳一晒，海里的水就会慢慢跑到空中去，盐却留在了海里。这样的过程已经[3]了几亿年，海里的盐也就越来越多。科学家[4]，今天的海水还在一年年地变咸，只是速度非常慢。[5]，海水的咸味其实是陆地一点一点“送”给大海的。"}]},
+		"passage": {"texts": [{"text": "鸡蛋买回来放了一段时间，还能不能吃？有一个简单的办法可以[1]：把它放进一碗冷水里。如果鸡蛋沉在碗底，说明很[2]；如果它在水里站了起来，说明已经放了一段时间，最好尽快吃掉；如果它一直停在水的表面，沉不下去，就不要再吃了。这是为什么呢？原来，鸡蛋的表面有很多我们看不见的小洞，鸡蛋放得越久，里面的水分就会通过这些小洞慢慢[3]，空气跑进来。水少了，空气多了，鸡蛋就变轻了，[4]不容易沉下去。另外，把鸡蛋放进冰箱时，最好让大的那一边朝上，这样可以[5]得更久。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0014-1", "choices": ["具有", "含有", "拥有", "具备"], "answer": 1, "explanation": {"en": "A substance contained in something: 土里含有盐. 具有 and 具备 take qualities or conditions, 拥有 takes an owner."}},
-			{"id": "hsk5-cloze-0014-2", "choices": ["寄", "运", "递", "借"], "answer": 1, "explanation": {"en": "Rivers carry the salt to the sea: 运到大海. 寄 is to mail, 递 to hand over, 借 to lend."}},
-			{"id": "hsk5-cloze-0014-3", "choices": ["继续", "持续", "连续", "陆续"], "answer": 1, "explanation": {"en": "持续 + a length of time: the process has gone on for hundreds of millions of years."}},
-			{"id": "hsk5-cloze-0014-4", "choices": ["批准", "反对", "否认", "估计"], "answer": 3, "explanation": {"en": "Scientists estimate (估计) that the sea is still slowly getting saltier."}},
-			{"id": "hsk5-cloze-0014-5", "choices": ["可见", "可是", "可惜", "可怕"], "answer": 0, "explanation": {"en": "可见 draws the conclusion from what was said: the salt comes from the land."}}
+			{"id": "hsk5-cloze-0014-1", "choices": ["打听", "判断", "讨论", "商量"], "answer": 1, "explanation": {"en": "The water test is a way to judge whether an egg is still good: 可以判断."}},
+			{"id": "hsk5-cloze-0014-2", "choices": ["熟悉", "新鲜", "轻松", "舒服"], "answer": 1, "explanation": {"en": "An egg lying on the bottom is fresh: 很新鲜."}},
+			{"id": "hsk5-cloze-0014-3", "choices": ["增加", "减少", "进步", "发展"], "answer": 1, "explanation": {"en": "Water slowly escapes through the shell, so it decreases: 慢慢减少 (the text then says 水少了)."}},
+			{"id": "hsk5-cloze-0014-4", "choices": ["不过", "尽管", "假如", "因此"], "answer": 3, "explanation": {"en": "The egg is lighter and for that reason does not sink easily: 因此."}},
+			{"id": "hsk5-cloze-0014-5", "choices": ["保存", "保护", "保证", "保险"], "answer": 0, "explanation": {"en": "Stored this way, eggs keep longer: 保存得更久."}}
 		]
 	},
 	{
@@ -211,13 +211,13 @@
 		"id": "hsk5-cloze-0017",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "每年十一月，城市北边的大湖都会迎来一批[1]的客人：几千只从北方飞来的鸟，它们要在这里度过整个冬天。十几年前，湖边建了不少工厂，湖水污染[2]，鸟儿几乎不来了。后来，政府关闭了这些工厂，还在湖边种了大量的树和草。经过多年的[3]，湖水重新变得干净，鸟儿也一年比一年多。为了不[4]它们，管理部门规定，冬天游客只能在湖的东边观看，不能大声说话，也不能[5]喂食。它们在这里住上三四个月，到第二年春天再飞回北方。"}]},
+		"passage": {"texts": [{"text": "做炒饭时，很多厨师都[1]用前一天剩下的米饭，而不用刚煮好的。这是为什么呢？原来，刚煮好的米饭又热又软，里面的水分很多，一下锅就会变成一团一团的，吃起来[2]不香。放了一夜的米饭就不同了，一部分水分已经[3]了，饭变得硬一些，炒的时候不会成团，油和鸡蛋能包住每一口饭，炒出来又干又香。[4]家里没有剩饭，也可以把米饭煮得硬一点儿，放凉以后再炒。不过要注意，剩米饭一定要放进冰箱，在外面放得太久[5]坏。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0017-1", "choices": ["特征", "特点", "特殊", "特色"], "answer": 2, "explanation": {"en": "一批特殊的客人: 'special guests', i.e. the birds; only 特殊 is an adjective here."}},
-			{"id": "hsk5-cloze-0017-2", "choices": ["严格", "认真", "严重", "严肃"], "answer": 2, "explanation": {"en": "湖水污染严重: the lake was badly polluted, so the birds stopped coming."}},
-			{"id": "hsk5-cloze-0017-3", "choices": ["力气", "努力", "能力", "力量"], "answer": 1, "explanation": {"en": "经过多年的努力: after years of effort the water became clean again."}},
-			{"id": "hsk5-cloze-0017-4", "choices": ["打针", "打扰", "打扫", "打听"], "answer": 1, "explanation": {"en": "为了不打扰它们: rules keep visitors from disturbing the birds."}},
-			{"id": "hsk5-cloze-0017-5", "choices": ["顺利", "随便", "方便", "顺便"], "answer": 1, "explanation": {"en": "不能随便喂食: visitors may not feed the birds as they please."}}
+			{"id": "hsk5-cloze-0017-1", "choices": ["承认", "允许", "坚持", "原谅"], "answer": 2, "explanation": {"en": "Cooks insist on using yesterday's rice rather than fresh rice: 坚持用."}},
+			{"id": "hsk5-cloze-0017-2", "choices": ["越", "才", "也", "再"], "answer": 2, "explanation": {"en": "Fresh rice clumps, and it does not taste good either: 也不香."}},
+			{"id": "hsk5-cloze-0017-3", "choices": ["消费", "消失", "消化", "取消"], "answer": 1, "explanation": {"en": "Overnight some of the moisture has gone: 水分消失了."}},
+			{"id": "hsk5-cloze-0017-4", "choices": ["不但", "假如", "并且", "不管"], "answer": 1, "explanation": {"en": "假如……也可以: if there is no leftover rice, you can still cook it harder."}},
+			{"id": "hsk5-cloze-0017-5", "choices": ["简单", "容易", "方便", "轻松"], "answer": 1, "explanation": {"en": "Left out too long, rice spoils easily: 容易坏."}}
 		]
 	},
 	{
@@ -263,13 +263,13 @@
 		"id": "hsk5-cloze-0021",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "上个月的一天，我在楼下的草地上发现了一只小鸟。它的翅膀好像受了伤，怎么也飞不起来。[1]外面正下着雨，我就把它带回了家，放在一个装着旧毛巾的盒子里。可是我对鸟一点儿也不[2]，只好打电话给一家动物保护[3]。工作人员告诉我，不要随便给它喂水和食物，应该[4]把它送过去。在他们的照顾下，小鸟的伤一天天好了起来。半个月后，我和工作人员一起把它放回了树林。看着它飞向天空，我心里[5]极了。"}]},
+		"passage": {"texts": [{"text": "儿子六岁那年，我给他买了一个存钱用的小盒子，还和他[1]：每天帮家里做一件家务，就能得到一块钱。刚开始，他一拿到钱就想去买糖，我[2]他再等一等：“存够三十块，就能买你最喜欢的那套故事书了。”他听了，就把钱放进盒子里，每天晚上还要拿起来摇一摇，听听里面的声音。一个月后，盒子[3]装满了，他抱着它去了书店，买到了那套书。从那以后，他想买什么东西，都会先问问自己：这个东西我真的需要吗？我觉得，比起存下的那些钱，他学会的这个道理[4]重要。如今他已经上中学了，还一直[5]着存钱的习惯。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0021-1", "choices": ["关于", "于是", "由于", "终于"], "answer": 2, "explanation": {"en": "由于外面正下着雨: because it was raining, the writer took the bird home."}},
-			{"id": "hsk5-cloze-0021-2", "choices": ["了解", "解释", "解决", "分开"], "answer": 0, "explanation": {"en": "对鸟一点儿也不了解: the writer knows nothing about birds, so phones for help."}},
-			{"id": "hsk5-cloze-0021-3", "choices": ["中间", "中年", "心中", "中心"], "answer": 3, "explanation": {"en": "动物保护中心: an animal protection centre."}},
-			{"id": "hsk5-cloze-0021-4", "choices": ["尽管", "依然", "曾经", "尽快"], "answer": 3, "explanation": {"en": "应该尽快把它送过去: bring the bird over as soon as possible."}},
-			{"id": "hsk5-cloze-0021-5", "choices": ["着急", "失望", "高兴", "后悔"], "answer": 2, "explanation": {"en": "看着它飞向天空，我心里高兴极了: the bird recovered and flew away, a happy ending."}}
+			{"id": "hsk5-cloze-0021-1", "choices": ["规定", "固定", "约定", "肯定"], "answer": 2, "explanation": {"en": "Parent and child agree on a rule together: 和他约定."}},
+			{"id": "hsk5-cloze-0021-2", "choices": ["劝", "骂", "怪", "催"], "answer": 0, "explanation": {"en": "The parent persuades him to wait a little longer: 劝他再等一等."}},
+			{"id": "hsk5-cloze-0021-3", "choices": ["仍然", "从来", "曾经", "终于"], "answer": 3, "explanation": {"en": "After a month of saving, the jar was finally full: 终于装满了."}},
+			{"id": "hsk5-cloze-0021-4", "choices": ["越", "最", "太", "更"], "answer": 3, "explanation": {"en": "比起A，B更重要: the lesson matters more than the money."}},
+			{"id": "hsk5-cloze-0021-5", "choices": ["保护", "保证", "保持", "保险"], "answer": 2, "explanation": {"en": "He has kept the habit ever since: 保持着习惯."}}
 		]
 	},
 	{
@@ -341,13 +341,13 @@
 		"id": "hsk5-cloze-0027",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "奶奶今年七十多岁了，以前连手机都很少用。去年我去外地上大学，奶奶特别[1]我，就让爷爷教她用视频聊天。爷爷自己也是刚学会的，两个老人研究了好几个晚上，[2]成功地给我打来了第一个视频电话。屏幕里，奶奶的脸离手机太近，只能看见一只眼睛，我笑得说不出话来。从那以后，她几乎每个周末都会[3]打电话过来，问我吃得好不好、天气冷不冷。有时候我忙，忘了接，她就会[4]地再打好几次。我这才明白，对家人来说，一句“我很好”有多么[5]。"}]},
+		"passage": {"texts": [{"text": "我是南方人，来北方工作以后，爱上了吃馒头。楼下邻居做的馒头又白又软，比外面卖的好吃多了，我就[1]去她家请教。她告诉我，做馒头最重要的是让面“发”起来：在面里加一点儿让面发起来的东西，用温水和好，放一两个小时，面就会变[2]一倍，里面全是小洞。第一次自己做，我[3]等不及，面还没发好就放进锅里了，结果馒头又小又硬。邻居看了说，冬天屋里冷，面发得慢，[4]把面放在暖和一点儿的地方，多等一会儿。第二次，我耐心地等了两个多小时，做出来的馒头又大又软，连邻居都[5]我学得快。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0027-1", "choices": ["来不及", "舍不得", "受不了", "对不起"], "answer": 1, "explanation": {"en": "奶奶特别舍不得我: grandma hated to see me leave, so she learned video calls."}},
-			{"id": "hsk5-cloze-0027-2", "choices": ["仍然", "终于", "随时", "始终"], "answer": 1, "explanation": {"en": "研究了好几个晚上，终于成功: after several evenings of trying they finally succeeded."}},
-			{"id": "hsk5-cloze-0027-3", "choices": ["自动", "生动", "感动", "主动"], "answer": 3, "explanation": {"en": "主动打电话过来: she calls on her own initiative every weekend."}},
-			{"id": "hsk5-cloze-0027-4", "choices": ["满意", "着急", "冷静", "轻松"], "answer": 1, "explanation": {"en": "着急地再打好几次: when I miss a call she worriedly calls again and again."}},
-			{"id": "hsk5-cloze-0027-5", "choices": ["严重", "普通", "主要", "重要"], "answer": 3, "explanation": {"en": "一句“我很好”有多么重要: how important a simple 'I'm fine' is to family."}}
+			{"id": "hsk5-cloze-0027-1", "choices": ["主要", "主动", "主持", "主观"], "answer": 1, "explanation": {"en": "The writer took the initiative to go and ask: 主动去她家请教."}},
+			{"id": "hsk5-cloze-0027-2", "choices": ["小", "大", "少", "低"], "answer": 1, "explanation": {"en": "Risen dough grows to twice its size: 变大一倍."}},
+			{"id": "hsk5-cloze-0027-3", "choices": ["毕竟", "偶然", "难道", "实在"], "answer": 3, "explanation": {"en": "The writer really could not wait: 实在等不及."}},
+			{"id": "hsk5-cloze-0027-4", "choices": ["正好", "最好", "刚好", "好像"], "answer": 1, "explanation": {"en": "The neighbour's advice: it is best to put the dough somewhere warmer: 最好放在暖和一点儿的地方."}},
+			{"id": "hsk5-cloze-0027-5", "choices": ["批评", "原谅", "打扰", "表扬"], "answer": 3, "explanation": {"en": "The good buns earned praise even from the neighbour: 表扬我学得快."}}
 		]
 	},
 	{
@@ -367,26 +367,26 @@
 		"id": "hsk5-cloze-0029",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "三十五岁那年，老张体检时发现自己有点儿胖，医生建议他多运动。他[1]从跑步开始。第一次跑，他只跑了一公里就累得走不动了，心里很[2]。一位经常在公园跑步的大姐告诉他，刚开始不要追求速度和距离，[3]是每天都出来。老张听了她的话，每天早上慢慢跑二十分钟。半年以后，他不但瘦了十几斤，[4]也比以前好多了。今年春天，他第一次参加了城市长跑比赛，虽然只跑了十公里，但他说，那是他这几年来最[5]的一天，他觉得自己好像换了一个人。"}]},
+		"passage": {"texts": [{"text": "在牙刷出现以前，人们常常用手指或者一小段木头来擦牙齿。据说，中国人在一千多年前就开始把动物的毛[1]在一小段木头上，做成最早的牙刷。在欧洲，牙刷的流行和一个英国人有关。二百多年前，他觉得用手指擦牙很不[2]，就自己动手，在一小块硬东西上打了几个小洞，把动物的毛插进去，做成了一把牙刷。后来，他开了一家工厂专门生产牙刷，牙刷[3]在欧洲流行起来。不过，那时的牙刷用的都是动物的毛，不但价格高，而且很难保持[4]。直到上个世纪三十年代，人们用一种新材料代替了动物的毛，牙刷才变得又便宜又好用，[5]走进了普通家庭。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0029-1", "choices": ["肯定", "决定", "规定", "否定"], "answer": 1, "explanation": {"en": "他决定从跑步开始: he made up his mind to start with running."}},
-			{"id": "hsk5-cloze-0029-2", "choices": ["希望", "失望", "看望", "愿望"], "answer": 1, "explanation": {"en": "心里很失望: managing only one kilometre left him disappointed."}},
-			{"id": "hsk5-cloze-0029-3", "choices": ["关键", "关心", "关于", "关系"], "answer": 0, "explanation": {"en": "关键是每天都出来: the key thing is to come out every day, not speed or distance."}},
-			{"id": "hsk5-cloze-0029-4", "choices": ["神话", "精彩", "精神", "经济"], "answer": 2, "explanation": {"en": "精神也比以前好多了: besides losing weight, he feels much more energetic."}},
-			{"id": "hsk5-cloze-0029-5", "choices": ["忘记", "难题", "难道", "难忘"], "answer": 3, "explanation": {"en": "最难忘的一天: finishing his first race was the most unforgettable day."}}
+			{"id": "hsk5-cloze-0029-1", "choices": ["安排", "固定", "决定", "规定"], "answer": 1, "explanation": {"en": "The hairs were fixed onto a small piece of wood: 固定在一小段木头上."}},
+			{"id": "hsk5-cloze-0029-2", "choices": ["激动", "方便", "勇敢", "热情"], "answer": 1, "explanation": {"en": "Rubbing teeth with a finger was inconvenient: 很不方便."}},
+			{"id": "hsk5-cloze-0029-3", "choices": ["逐渐", "互相", "按时", "亲自"], "answer": 0, "explanation": {"en": "After the factory opened, toothbrushes gradually became popular: 逐渐流行起来."}},
+			{"id": "hsk5-cloze-0029-4", "choices": ["安静", "热闹", "干净", "熟悉"], "answer": 2, "explanation": {"en": "Animal hair brushes were hard to keep clean: 保持干净."}},
+			{"id": "hsk5-cloze-0029-5", "choices": ["认真", "真实", "诚实", "真正"], "answer": 3, "explanation": {"en": "Only cheap brushes truly reached ordinary homes: 真正走进."}}
 		]
 	},
 	{
 		"id": "hsk5-cloze-0030",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "很多人出门旅行喜欢坐飞机或高铁，因为又快又[1]。可是我的朋友小高却特别喜欢坐慢车。去年夏天，她坐了二十多个小时的火车去西北。车上的乘客来自[2]，有人[3]她吃家乡的水果，有人给她讲当地的风俗。窗外的风景从绿色的农村慢慢变成了黄色的沙漠，她拍了好几百张照片。下车的时候，她和对面的一位阿姨已经成了朋友，两人还互相[4]了电话号码。小高说，旅行的[5]不只是到达目的地，路上的人和风景也是旅行的一部分。"}]},
+		"passage": {"texts": [{"text": "这几年，很多城市里出现了一种新地方——付费自习室。它的样子跟图书馆差不多，桌子和桌子之间是分开的，每个人都有自己的小空间。不同的是，这里不借书，只[1]座位，按小时收费。很多人觉得奇怪：图书馆是免费的，为什么还要花钱来这里？来自习室的人说，图书馆座位少，周末去晚了[2]找不到位子；而自习室环境安静，二十四小时开放，还能在手机上[3]座位，非常方便。在这里学习的，有准备考试的大学生，也有下班后想学点儿东西的上班族。一位常来的年轻人说，在家里总是忍不住玩手机，可一走进这里，看到周围的人都在认真学习，自己也[4]安静下来了。花一点儿钱，换来一个能[5]精力学习的环境，他觉得很值得。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0030-1", "choices": ["方式", "方向", "方便", "方法"], "answer": 2, "explanation": {"en": "又快又方便: planes and high-speed trains are fast and convenient."}},
-			{"id": "hsk5-cloze-0030-2", "choices": ["各位", "各种", "各地", "各自"], "answer": 2, "explanation": {"en": "乘客来自各地: the passengers came from all over the country."}},
-			{"id": "hsk5-cloze-0030-3", "choices": ["请", "派", "借", "租"], "answer": 0, "explanation": {"en": "有人请她吃家乡的水果: someone treated her to fruit from home."}},
-			{"id": "hsk5-cloze-0030-4", "choices": ["停", "留", "剩", "住"], "answer": 1, "explanation": {"en": "互相留了电话号码: they left each other their phone numbers."}},
-			{"id": "hsk5-cloze-0030-5", "choices": ["意义", "意外", "意见", "意识"], "answer": 0, "explanation": {"en": "旅行的意义不只是到达目的地: the meaning of travel is more than arriving."}}
+			{"id": "hsk5-cloze-0030-1", "choices": ["提醒", "提高", "提供", "提前"], "answer": 2, "explanation": {"en": "The place offers only seats: 只提供座位."}},
+			{"id": "hsk5-cloze-0030-2", "choices": ["至今", "难道", "根本", "毕竟"], "answer": 2, "explanation": {"en": "Arrive late at the weekend and you simply cannot find a seat: 根本找不到."}},
+			{"id": "hsk5-cloze-0030-3", "choices": ["预订", "预报", "预习", "预防"], "answer": 0, "explanation": {"en": "Seats can be booked on the phone: 预订座位."}},
+			{"id": "hsk5-cloze-0030-4", "choices": ["互相", "慢慢", "刚刚", "从来"], "answer": 1, "explanation": {"en": "Surrounded by people studying, he slowly calms down: 慢慢安静下来."}},
+			{"id": "hsk5-cloze-0030-5", "choices": ["集中", "集合", "收集", "结合"], "answer": 0, "explanation": {"en": "A place where he can concentrate: 集中精力."}}
 		]
 	},
 	{
@@ -419,26 +419,26 @@
 		"id": "hsk5-cloze-0033",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "大学毕业前，小陈参加了好几次面试，都没有成功。他心里很[1]，就去请教自己的老师。老师让他把面试时的回答说一遍，听完后指出了问题：他总是在说自己有多[2]，却很少用具体的例子来证明。老师建议他准备几件自己做过的事，比如组织过什么活动、解决过什么困难，面试时把经过和结果讲清楚。小陈[3]老师的方法认真准备了一个星期。在下一次面试中，他讲了自己和同学一起完成调查报告的经历，面试的经理听得很[4]，还问了他好几个问题。一个星期后，他终于[5]了这份工作。"}]},
+		"passage": {"texts": [{"text": "以前，朋友一起吃饭，大家常常抢着付钱，觉得这样才[1]热情。现在，越来越多的年轻人习惯了“AA制”，也就是吃完饭按人数把钱分好，每个人付自己的那一份。[2]有人认为这样不像朋友，但很多年轻人觉得，AA制反而让交往更轻松。我的同事小罗就是这样。她刚工作时，几个同事你请一次、我请一次，她[3]觉得不好意思，又担心自己请客时花得太多。后来大家改成了AA制，每个人该付多少钱，用手机一算就[4]了，谁也不欠谁的。她说，现在想约朋友吃饭，[5]打个电话就行，不用再想“这次该谁请”了。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0033-1", "choices": ["难过", "难道", "难题", "困难"], "answer": 0, "explanation": {"en": "心里很难过: after failing several interviews he felt upset."}},
-			{"id": "hsk5-cloze-0033-2", "choices": ["优美", "优秀", "优惠", "优点"], "answer": 1, "explanation": {"en": "说自己有多优秀: he kept saying how excellent he was without examples."}},
-			{"id": "hsk5-cloze-0033-3", "choices": ["关于", "按照", "对于", "按时"], "answer": 1, "explanation": {"en": "按照老师的方法准备: he prepared following his teacher's method."}},
-			{"id": "hsk5-cloze-0033-4", "choices": ["真实", "真诚", "真正", "认真"], "answer": 3, "explanation": {"en": "听得很认真: the interviewer listened attentively and asked questions."}},
-			{"id": "hsk5-cloze-0033-5", "choices": ["达到", "收到", "做到", "得到"], "answer": 3, "explanation": {"en": "终于得到了这份工作: he finally got the job; 收到/达到/做到 do not take 工作 as object here."}}
+			{"id": "hsk5-cloze-0033-1", "choices": ["显得", "获得", "记得", "值得"], "answer": 0, "explanation": {"en": "Paying for everyone made people seem warm-hearted: 显得热情."}},
+			{"id": "hsk5-cloze-0033-2", "choices": ["既然", "虽然", "不管", "如果"], "answer": 1, "explanation": {"en": "虽然……但: although some think it unfriendly, many young people find it easier."}},
+			{"id": "hsk5-cloze-0033-3", "choices": ["毕竟", "总是", "至今", "难道"], "answer": 1, "explanation": {"en": "Taking turns to treat always made her feel awkward: 总是觉得不好意思."}},
+			{"id": "hsk5-cloze-0033-4", "choices": ["干净", "整齐", "安静", "清楚"], "answer": 3, "explanation": {"en": "One calculation on the phone makes it clear: 一算就清楚了."}},
+			{"id": "hsk5-cloze-0033-5", "choices": ["同时", "准时", "按时", "随时"], "answer": 3, "explanation": {"en": "She can invite friends whenever she likes: 随时打个电话."}}
 		]
 	},
 	{
 		"id": "hsk5-cloze-0034",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "刚上大学时，小周和室友的[1]习惯完全不同：他喜欢早睡早起，室友却常常玩游戏到半夜。一开始，小周不好意思说，只能戴着耳机睡觉，结果每天都[2]不好。过了一个月，他实在受不了了，[3]找室友认真谈了一次。没想到，室友听了以后连忙[4]，说自己根本不知道会影响到他。两人商量好：晚上十一点以后，玩游戏要戴耳机，说话要小声。从那以后，宿舍里[5]多了，两人也慢慢成了无话不说的好朋友。小周说，住在一起的人，有问题就应该早点儿说出来，不要一直放在心里。"}]},
+		"passage": {"texts": [{"text": "我们用的铅笔，大多数都不是圆的，而是有六个面。这样设计有几个[1]。第一，圆铅笔放在桌上，轻轻一碰就会滚到地上，铅笔里面很容易摔断；六个面的铅笔就不容易滚。第二，写字时，我们一般用三个手指拿笔，六个面让每个手指都有地方[2]，拿起来更舒服，写久了手也不容易累。第三，用同样[3]的一块木头，能做出更多六个面的铅笔，比做圆铅笔更节省材料。当然，也有一些铅笔是三个面的，比如给小孩子用的粗铅笔，就是[4]做成三个面的，可以帮助孩子学会正确的拿笔方法。看来，小小的一支铅笔里，[5]藏着这么多道理呢！"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0034-1", "choices": ["生命", "生长", "生产", "生活"], "answer": 3, "explanation": {"en": "生活习惯不同: their daily habits were completely different."}},
-			{"id": "hsk5-cloze-0034-2", "choices": ["叫", "睡", "醒", "想"], "answer": 1, "explanation": {"en": "每天都睡不好: even with earphones he could not sleep well."}},
-			{"id": "hsk5-cloze-0034-3", "choices": ["正好", "只要", "只好", "好像"], "answer": 2, "explanation": {"en": "实在受不了了，只好找室友谈: he had no choice but to talk to his roommate."}},
-			{"id": "hsk5-cloze-0034-4", "choices": ["表扬", "道歉", "拒绝", "报名"], "answer": 1, "explanation": {"en": "连忙道歉: the roommate quickly apologised, saying he had not known he was disturbing him."}},
-			{"id": "hsk5-cloze-0034-5", "choices": ["安静", "安全", "安排", "平安"], "answer": 0, "explanation": {"en": "宿舍里安静多了: with the new rules the dorm became much quieter at night."}}
+			{"id": "hsk5-cloze-0034-1", "choices": ["毛病", "缺点", "意见", "好处"], "answer": 3, "explanation": {"en": "The text goes on to list advantages: 有几个好处."}},
+			{"id": "hsk5-cloze-0034-2", "choices": ["走", "放", "住", "坐"], "answer": 1, "explanation": {"en": "Each finger has a place to rest: 有地方放."}},
+			{"id": "hsk5-cloze-0034-3", "choices": ["速度", "温度", "大小", "年龄"], "answer": 2, "explanation": {"en": "From a board of the same size you get more pencils: 同样大小的一块木头."}},
+			{"id": "hsk5-cloze-0034-4", "choices": ["随便", "专门", "偶然", "互相"], "answer": 1, "explanation": {"en": "Children's pencils are made three-sided on purpose, to teach the grip: 专门做成."}},
+			{"id": "hsk5-cloze-0034-5", "choices": ["竟然", "难道", "偶然", "毕竟"], "answer": 0, "explanation": {"en": "Surprise that so small a thing holds so much know-how: 竟然藏着这么多道理."}}
 		]
 	},
 	{
