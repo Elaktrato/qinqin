@@ -737,7 +737,7 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   words, each keyed to its `ru-words` entry (`<stressed form>|<part of speech>`, the OpenRussian export at commit
   `50e210c`, CC BY-SA 4.0) and labelled as a whole word (no sense rows: a Russian word's senses come from its meaning
   pack, so a sense number would differ between an English and a German workspace). The agents read OpenRussian's English
-  and German meanings (`openrussian-en`, `openrussian-de`); the batches keep only the words and the answers. Russian has
+  and German meanings (`openrussian-en`, `openrussian-de`); the batches keep only the words and the answers. Russian had
   no picture mapping then (`scripts/images/*/map.tsv` had no `ru` rows), so the words with a picture were found by
   running the picture matcher (`scripts/picture-match.mjs`) on the levelled words with their English meanings and
   CLDR 49's Russian emoji names (`cldr-annotations-full/annotations/ru`, Unicode License v3, pinned in

@@ -90,6 +90,7 @@ async function plan(o) {
 	o.pictures.split(',').forEach((file, k) => {
 		labels[PACKS[k]] = new Map(parseTsv(readFileSync(file, 'utf8'), ['concept', 'file', 'label', 'credit']).map((r) => [r.concept, r.label]));
 	});
+	for (const lang of o.all ? ['zh', 'ja'] : []) if (readdirSync(dir).some((f) => f.startsWith(`${lang}-check-`))) throw new Error(`${lang}: check batches exist already; answer them, or delete them to plan again`);
 	const { words, jmdict } = scope(o.all);
 	const shows = o.cache ? await pictureKinds(o.cache) : new Map();
 	// --all: what an earlier batch reviewed is not asked again
@@ -139,7 +140,6 @@ async function plan(o) {
 		const rank = (it) => Math.min(...it.sources.map((s) => order.indexOf(s)));
 		const sorted = items[lang].sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id));
 		const kind = o.all ? 'check' : 'batch';
-		if (o.all && readdirSync(dir).some((f) => f.startsWith(`${lang}-check-`))) throw new Error(`${lang}: check batches exist already; answer them, or delete them to plan again`);
 		for (const b of batches(sorted, o.all ? CHECK_BATCH : undefined)) {
 			const file = join(dir, `${lang}-${kind}-${String(b.n).padStart(2, '0')}.json`);
 			const doc = {

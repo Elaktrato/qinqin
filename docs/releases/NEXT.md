@@ -18,7 +18,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Picture hints for many more beginner words, in every study language.** About 4,800 common words got a picture,
   each chosen by two teacher reviews: German now has pictures, and Korean, Spanish, Portuguese, Russian, Lithuanian
   and Malay have them well beyond their Starter words (Korean beginner words from 6% to 29%, Spanish A1 from 20% to
-  41%). In Chinese and Japanese, about 1,100 wrong pictures are gone and 107 were swapped for a fitting one
+  41%). In Chinese and Japanese, about 1,050 wrong pictures are gone and about 100 were swapped for a fitting one
   (a "pupil" that showed an eye now shows a student, a baseball "bat" that showed the animal now shows a cricket bat and ball).
 - **qinqin's code is now under the GNU AGPL v3.0 or later** instead of MIT. Running qinqin for yourself or
   others is unchanged; whoever passes on qinqin or runs a changed copy as a service for others must share its source
