@@ -37,7 +37,7 @@ type wordStats struct {
 	formPages, altPages, lemmas, noGloss, notWord, stressed, unstressed, mismatch int
 	declensions, conjugations, comparisons, genders                               int
 	deJoined, deNew, deFormPages, deNoGloss                                       int
-	coarse                                                                        int
+	coarse, derivedWords                                                          int
 }
 
 type lexicon struct {
@@ -64,6 +64,33 @@ func (lx *lexicon) find(word, pos string) *lemma {
 	return nil
 }
 
+// entryPos is an entry's part of speech: the extract's, except that a page whose head template is a verb's
+// (lt-verb) is a verb whatever its heading says (šalti, "to be cold", headed Noun on English Wiktionary).
+func entryPos(e kEntry) string {
+	for _, t := range e.HeadTemplates {
+		if t.Name == "lt-verb" {
+			return "verb"
+		}
+	}
+	return posName(e.Pos)
+}
+
+// isDerivedWord reports whether a form-of sense names a word of its own rather than an inflected form: it names no
+// case, number, person or tense, only a derivation (a diminutive: berniukas of bernas; a feminine: aktorė of
+// aktorius; a verbal noun: švietimas of šviesti). Such a sense is the word's meaning ("diminutive of bernas; lad"),
+// and its page an entry with its own tables.
+func isDerivedWord(s kSense, edition string) bool {
+	if len(s.FormOf) == 0 || len(s.AltOf) > 0 || len(s.Glosses) == 0 {
+		return false
+	}
+	tags := s.Tags
+	if edition == "de" {
+		tags = append(slices.Clone(tags), dePerson(s.Glosses[0])...)
+	}
+	grams := slices.DeleteFunc(pageGrams(tags), func(g string) bool { return g == "masc" || g == "femn" || g == "neut" })
+	return len(grams) == 0
+}
+
 // isFormSense reports whether a sense only points at another word: an inflected form or another spelling.
 func isFormSense(s kSense) bool {
 	return len(s.FormOf) > 0 || len(s.AltOf) > 0 || hasTag(s.Tags, "form-of") || hasTag(s.Tags, "alt-of")
@@ -83,7 +110,7 @@ func (lx *lexicon) addGerman(e kEntry) {
 
 func (lx *lexicon) add(e kEntry, edition string) {
 	word := plain(e.Word)
-	pos := posName(e.Pos)
+	pos := entryPos(e)
 	if !isWord(word) {
 		lx.st.notWord++
 		return
@@ -92,7 +119,9 @@ func (lx *lexicon) add(e kEntry, edition string) {
 	var coarse []string
 	pages := 0
 	for _, s := range e.Senses {
-		if isFormSense(s) {
+		if isFormSense(s) && isDerivedWord(s, edition) {
+			lx.st.derivedWords++
+		} else if isFormSense(s) {
 			for _, f := range s.FormOf {
 				if t := plain(f.Word); isWord(t) && t != word {
 					tags := s.Tags

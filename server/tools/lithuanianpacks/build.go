@@ -137,6 +137,6 @@ func wordsReport(lx *lexicon) string {
 	fmt.Fprintf(&b, "- accented headword (reading stress): %d; none in the source: %d; a mark that does not fit the headword: %d\n",
 		st.stressed, st.unstressed, st.mismatch)
 	fmt.Fprintf(&b, "- gender: %d; declensions: %d; conjugations: %d; comparisons: %d\n", st.genders, st.declensions, st.conjugations, st.comparisons)
-	fmt.Fprintf(&b, "- coarse senses (labelled, after the others): %d\n", st.coarse)
+	fmt.Fprintf(&b, "- coarse senses (labelled, after the others): %d; senses naming a word of its own (a diminutive, a feminine, a verbal noun): %d\n", st.coarse, st.derivedWords)
 	return b.String()
 }
