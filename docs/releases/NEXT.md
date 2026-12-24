@@ -134,6 +134,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   its pronouns written joined to it opens the verb, then each pronoun: *dámelo* is dar, me and lo, *levantarse* is
   levantar and se (its reflexive meaning first), *diciéndole* is decir and le. Words that only look like it stay
   themselves (*pelo*, *hola*). No Spanish news feeds are suggested yet.
+- **Spanish dictionaries now ship (#207).** The Spanish data packs for the Spanish of Spain arrive with this release's
+  data: the words with their IPA of Spain, gender and conjugation tables (`es-words`), their English and German
+  meanings from Wiktionary (`enwiktionary-es-en`, `dewiktionary-es-de`), the form index (`es-forms`), subtitle
+  frequency ranks and estimated levels ≈ A1 to ≈ B2 (`es-frequency`, `es-levels`, "not official"), and Tatoeba
+  sentences with English or German translations, Latin American ones left out (`es-sentences-tatoeba-en`,
+  `es-sentences-tatoeba-de`). The Spanish course, theme decks and Starter words fill from them. The hand-written Spanish demo dictionary `es-demo` is gone; a server that installed it can
+  uninstall it under Server admin → Packs.
 - **Malay in the Reader.** A Malay workspace reads books, pages and feeds: pointing at a word with an affix opens its
   root (membaca is baca, dimakan is makan, buku-buku is buku) once the `ms-forms` data pack is installed, and the Words
   tab counts words by their root. Two Malaysian news feeds are suggested: Kosmo! (from B1) and Utusan Malaysia.

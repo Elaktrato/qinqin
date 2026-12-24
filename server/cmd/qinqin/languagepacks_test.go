@@ -47,7 +47,7 @@ func TestLanguagePacksInstallAndRemoveOneLanguage(t *testing.T) {
 		t.Fatal(err)
 	}
 	ids := installedIDs(t, sqlDB)
-	if !ids["ja-mini"] || !ids["hw-strokes"] || ids["zh-mini"] || ids["es-demo"] {
+	if !ids["ja-mini"] || !ids["hw-strokes"] || ids["zh-mini"] || ids["es-mini"] {
 		t.Errorf("installed %v, want Japanese and the strokes alone", ids)
 	}
 	if n == 0 || steps[len(steps)-1] != [2]int{n, n} {

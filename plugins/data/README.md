@@ -51,11 +51,10 @@ directory. A reverse proxy in front of qinqin may cap request bodies lower
 import; the import itself keeps running on the server, and the list shows
 the pack once it is done.
 
-Committed (hand-written; the demo is a CC0 sample, the grammar, lemma and course packs are project-written content under CC BY 4.0, credited "qinqin contributors, CC BY 4.0"; `ja-sentences-openjlpt` and `ja-glosses-openjlpt` in this table are generated remote packs, not in git):
+Committed (hand-written; the grammar, lemma and course packs are project-written content under CC BY 4.0, credited "qinqin contributors, CC BY 4.0"; `ja-sentences-openjlpt` and `ja-glosses-openjlpt` in this table are generated remote packs, not in git):
 
 | Pack | Type | Language | Shows |
 |------|------|----------|-------|
-| `es-demo` | dictionary | es | a runtime-added, data-only language (no code pack); install it from Settings → Data to try a data-only language |
 | `zh-grammar` | grammar | zh | HSK-aligned grammar lessons (≈ HSK 1 to 7–9), 4–8 examples per syllabus point, written for qinqin, CC BY 4.0; topic coverage follows the HSK 3.0 grammar outline (CLEC/CTI, 2025-11/2026-07) as a topic index only, no syllabus text reproduced, no reuse licence granted; not reviewed by a native speaker |
 | `ja-grammar` | grammar | ja | Japanese grammar lessons (≈ JLPT N5 to N1), 4–8 examples per grammar point with kana readings, written for qinqin, CC BY 4.0; qinqin's own selection and order of points (the JLPT publishes no grammar list); not reviewed by a native speaker |
 | `ru-grammar` | grammar | ru | Russian grammar lessons explained in English (12 sounds-and-spelling lessons tagged `pronunciation`, every example with IPA, #738; then ≈ A1 to B1, 91 points), 4–8 examples per point with stress marks (the `reading` is the text with U+0301) and English translations, written for qinqin by an AI model, CC BY 4.0; built from `authored/` by `scripts/build-grammar-pack.mjs --pack ru`; qinqin's own selection and order of points; reviewed by agents acting as native Russian teachers, not yet by a person (`REVIEW.md`) |
@@ -150,8 +149,10 @@ means false. The full limits are enforced by
 
 The other hand-written samples live in `plugins/samples/`, outside the default
 seed root. The DICTIONARIES `zh-mini` (pinyin → bopomofo, traditional
-variants) and `ja-mini` (kana readings, romaji search) are keyed by written
-form, so next to CC-CEDICT and JMdict they would add a second,
+variants), `ja-mini` (kana readings, romaji search) and `es-mini` (four
+Spanish words; the former demo pack `es-demo`, retired once the Spanish
+packs were pinned, #207) are keyed by written form, so next to CC-CEDICT,
+JMdict and `es-words` they would add a second,
 part-of-speech-less card for the same words, ranked first. The LEVEL packs
 `hsk-mini` (word levels with derived character levels) and `jlpt-mini` (an N5
 sample) would add a second, duplicate badge next to the bundled HSK 3.0 and
@@ -366,3 +367,8 @@ English packs with Russian, and the German packs only when German meanings are c
 meaning language and licence; a pack under `plugins/data` or a pin row that breaks its kind, or a `ru` pack that is
 not declared, is a problem. A new Russian pack is added to `RUSSIAN_PACKS` and to `docs/sources.md`, "Russian", in
 the same change.
+
+Portuguese and Spanish follow the same rules. The Spanish packs (#207: `es-words`, `es-forms`, `es-frequency`,
+`es-levels`, `enwiktionary-es-en`, `dewiktionary-es-de`, `es-sentences-tatoeba-en`, `es-sentences-tatoeba-de`) are
+pinned from the `data-2026-12-23` release, rows with language `es` and gloss `-` or `de`; they are declared in
+`SPANISH_PACKS` and in `docs/sources.md`, "Spanish (#207)". They replace the retired demo dictionary `es-demo`.

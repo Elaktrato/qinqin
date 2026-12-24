@@ -28,7 +28,7 @@ describe('languageRows', () => {
 		[
 			pack('dictionary', 'cedict', 'zh', 'CC-CEDICT'),
 			pack('dictionary', 'unihan', 'zh', 'Unihan'),
-			pack('dictionary', 'es-demo', 'es', 'Spanish–English demo dictionary')
+			pack('dictionary', 'enwiktionary-es-en', 'es', 'English Wiktionary (Spanish)')
 		],
 		[{ code: 'es', workspaces: 1 }]
 	);
@@ -40,7 +40,7 @@ describe('languageRows', () => {
 	it('counts workspaces and keeps used data languages', () => {
 		const es = rows.find((r) => r.code === 'es')!;
 		expect(es).toMatchObject({ kind: 'data', workspaces: 1, removable: false });
-		expect(es.packs).toEqual(['Spanish–English demo dictionary (Dictionaries)']);
+		expect(es.packs).toEqual(['English Wiktionary (Spanish) (Dictionaries)']);
 	});
 	it('flags a legacy code and keeps it removable', () => {
 		expect(rows.find((r) => r.code === 'pt_br')).toMatchObject({ valid: false, removable: true });
