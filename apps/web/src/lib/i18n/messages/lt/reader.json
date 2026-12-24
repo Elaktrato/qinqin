@@ -303,6 +303,7 @@
 	"reader.graded.kind.info": "Informacija",
 	"reader.graded.kind.story": "Pasakojimas",
 	"reader.graded.length": "{count, plural, one {# simbolis} few {# simboliai} many {# simbolio} other {# simbolių}}",
+	"reader.graded.lengthWords": "{count, plural, one {# žodis} few {# žodžiai} many {# žodžio} other {# žodžių}}",
 	"reader.graded.level": "Lygis",
 	"reader.graded.loading": "Įkeliami skaitiniai pagal lygį…",
 	"reader.graded.newWords": "{count, plural, one {# aukštesnio lygio žodis} few {# aukštesnio lygio žodžiai} many {# aukštesnio lygio žodžio} other {# aukštesnio lygio žodžių}}",
