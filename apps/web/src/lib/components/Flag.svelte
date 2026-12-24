@@ -131,6 +131,12 @@
 		<circle cx="5.6" cy={(stripe * 8) / 2} r="3.9" fill="#ffcc00" />
 		<circle cx="6.6" cy={(stripe * 8) / 2} r="3.3" fill="#010066" />
 		<polygon points={malayStar} fill="#ffcc00" />
+	{:else if kind === 'en'}
+		<!-- A letter badge like Russian's, drawn as strokes (no font needed): the letters EN in an outline. -->
+		<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+			<rect x="0.75" y="0.75" width="28.5" height="18.5" rx="3" stroke-width="1.4" />
+			<path d="M13 4H8V16H13M8 10H12M17 16V4L22 16V4" stroke-width="1.8" />
+		</g>
 	{:else if kind === 'ya'}
 		<!-- A letter badge, drawn as strokes (no font needed): the letter Я in an outline, in the text colour. -->
 		<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
