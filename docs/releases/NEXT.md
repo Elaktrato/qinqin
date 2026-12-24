@@ -287,6 +287,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Testing Korean as a new learner: Setup's "I know some already", Settings → What you already know, the level check
+  and a study plan now start on a language's word levels, not on its characters (a Korean learner was offered only
+  the education Hanja).
 - Testing Malay as a new learner: Setup no longer offers Chinese and Japanese "(no dictionary installed)" on a server
   where the administrator installed neither; Malay has the Malaysian flag; a pasted text starts a new chapter at
   "Bab 1", "Kapitel 1", "Глава 1", "Capítulo 1", "1 skyrius", "Poglavlje 1" and "제1장" too (the hint no longer shows
