@@ -22,6 +22,7 @@
 		Tag
 	} from '#lib/ui/index.ts';
 	import ExamStem from './ExamStem.svelte';
+	import { plainText, rubyReading } from './stem';
 	import ExamPassage from './ExamPassage.svelte';
 	import ExamBank from './ExamBank.svelte';
 	import ExamQuestionGrid from './ExamQuestionGrid.svelte';
@@ -97,7 +98,8 @@
 	const optionsOf = (choices: readonly string[]) =>
 		choices.map((c, i) => ({
 			value: String(i),
-			label: t('practice.exam.run.choice', { n: choiceMark(i, letters), choice: c })
+			label: t('practice.exam.run.choice', { n: choiceMark(i, letters), choice: plainText(c) }),
+			...(rubyReading(c) !== '' ? { sub: rubyReading(c) } : {})
 		}));
 	const marksOf = (choices: readonly string[]) =>
 		choices.map((_, i) => ({ value: String(i), label: choiceMark(i, letters) }));

@@ -86,11 +86,14 @@ export const PROJECT_PACKS = [
 	'ms-grammar',
 	'ms-course',
 	'lt-grammar',
+	'lt-decks',
+	'lt-course',
 	'pt-decks',
 	'ko-grammar',
 	'ko-grammar-de',
 	'ms-decks',
 	'ko-decks',
+	'ko-course',
 	'es-grammar',
 	'es-grammar-de',
 	'es-decks',
@@ -101,6 +104,10 @@ export const PROJECT_PACKS = [
 	'ja-exam-n1',
 	'ja-exam-n2',
 	'ja-exam-n3',
+	'ja-exam-n4',
+	'ja-exam-n5',
+	'zh-exam-hsk1',
+	'zh-exam-hsk2',
 	'zh-exam-hsk3',
 	'zh-exam-hsk4',
 	'ru-course',
@@ -219,7 +226,8 @@ const EMBEDDED_PROJECT_DATA = [
 	// The look-alike character sets (#228), bundled in the web app.
 	['apps/web/src/lib/features/practice/lookAlikes/data', true],
 	// The Russian grammar drills' aspect pairs, sentence frames and skip list (#722) and the Portuguese and Spanish ones'
-	// articles, person cues and skip lists (#746, #207), bundled in the web app.
+	// articles, person cues and skip lists (#746, #207), and the Korean drills' frames, verbs and counters (#209),
+	// bundled in the web app.
 	['apps/web/src/lib/features/practice/grammarData', true],
 	// The estimated JLPT word list's project lists (#219): TSV files, so only their NOTICE is checked.
 	['scripts/jlpt-words', false]
@@ -584,7 +592,9 @@ export const LITHUANIAN_PACKS = {
 	'lt-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
 	'lt-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
 	'lt-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'lt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
+	'lt-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'lt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'lt-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p and q). */
@@ -690,7 +700,7 @@ const hexString = (s) => s.slice(0, 3);
  * there. Returns a message or ''.
  */
 function goUnescapeProblem(s, host) {
-	for (let i = 0; i < s.length;) {
+	for (let i = 0; i < s.length; ) {
 		const c = s[i];
 		if (c === '%') {
 			if (i + 2 >= s.length || !isHex(s[i + 1]) || !isHex(s[i + 2])) {

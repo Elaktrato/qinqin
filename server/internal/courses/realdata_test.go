@@ -24,7 +24,7 @@ import (
 )
 
 // bundledCourses are the shipped course packs (plugins/data).
-var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course"}
+var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course", "pt-course", "es-course", "ms-course", "lt-course", "ko-course"}
 
 // specialCourses are the bundled specialised courses: their words are their own, each must be in the dictionary.
 var specialCourses = []string{"ja-keigo"}

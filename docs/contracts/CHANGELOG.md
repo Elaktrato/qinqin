@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Spanish Starter mode (contract 286)
+## Spanish Starter mode (contract 289)
 
 - **Meaning search order** (`offline/search.json`, #207): among the words found by a plain meaning, one whose meaning
   is a whole part of a gloss (between commas or semicolons) ranks before one whose meaning follows a leading label in
@@ -24,6 +24,37 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   common gender or with no gender and every other word stay bare; IPA is never on a front. `starterProfile` gives `es`
   for a Spanish workspace, so the Starter offer, the Settings section and the Starter deck `d-starter-es` appear there.
   Three Spanish histories. `GET /api/starter-sets` already listed `starter-es`; its answers are unchanged.
+
+## Pinyin over every word on HSK 1 and 2 papers (contract 288)
+
+- **Exam packs** (`exam-packs/README.md`, Pinyin): a paper may set `pinyin` (hsk papers only); then every Han
+  character of a stem, choice, bank option, text or label stands in a `{word|reading}` group, which a client draws
+  as the word with its pinyin over it and reads as the plain word elsewhere; a paper without `pinyin` holds no group.
+  `items.json` cases may set `pinyin` and gain the valid and refused cases.
+## The Korean course; Korean particle, polite-form and number drills (contract 287)
+
+- **A bundled `ko-course`** (#209, Korean plan K16): the course list (`GET /api/courses`) can now hold a Korean course,
+  with a start section whose script lessons open the Hangul trainer (`scripts: ["hangul"]`) and two level sections
+  filled from `ko-levels`. The course format and the answers are unchanged; a client shows it as any other course.
+- **`drills/drills.json`** (#209, Korean plan K19): `registry` adds `particles`, `polite-forms` and `number-readings`,
+  so a server counts their answers as activity (`events/activity.json`: one `count` rule each, feature `practice`) and
+  `notebook/notebook.json` groups them (`particles` and `polite-forms` grammar, `number-readings` words). Item keys:
+  `<frame id>:<noun>` (`eat:사과`), `<dictionary form>:<tense>` (`먹다:past`), `<counter>:<number>` (`개:3`). Each
+  answer is mode `choose`, grade 3 or 1, with `given`.
+- **`languages/profiles.json`, `ko`**: `grammarDrills` lists the three, so the Practice page shows them for a Korean
+  workspace. Their items come from the project's drill data (`grammarData/ko.json`), not from the learner's cards.
+
+## Lithuanian Starter words, interface and explanation language (contract 286)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `lt` (Lithuanian, #206) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  word with its accent marks (the entry's `stress` reading), or the written word where the dictionary has none. Two new
+  histories cover it. The server's Starter sets gain `starter-lt` (148 words, each naming its `lt-words` or
+  `lt-words-ai` entry by key).
+- **`journal/entries.json`**: `explanationLanguages` gains `lt` (Lithuanian, #206), so the journal's AI can explain in
+  Lithuanian; `interfaceLanguages` gains `lt`, the new interface catalogue (`i18n/README.md`: the supported list is now
+  `["en", "de", "es", "hr", "ja", "ko", "lt", "ms", "zh-Hans"]`). A browser asking for `lt-LT` gets Lithuanian.
+
 ## Malay grammar drills (contract 285)
 
 - **Drills** (`drills/README.md`, "Grammar drills"): two new drill ids, `affixes` (a Malay verb's prefixed form in a

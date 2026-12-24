@@ -318,6 +318,25 @@ describe('Malay Starter fronts (#210)', () => {
 	});
 });
 
+describe('Lithuanian Starter fronts (#206)', () => {
+	const vaikas = { language: 'lt', written: 'vaikas', readings: [{ type: 'stress', value: 'vaĩkas' }] };
+	const plain = { language: 'lt', written: 'ledai', readings: [] };
+	const word = { usuallyKana: false };
+	it('stages 1 and 2 show the word with its accent marks, or as written without them', () => {
+		expect(starterProfile('lt-LT')).toBe('lt');
+		for (const stage of [1, 2]) {
+			expect(starterFront('lt', stage, word, vaikas)?.main).toBe('vaĩkas');
+			expect(starterFront('lt', stage, word, plain)?.main).toBe('ledai');
+		}
+	});
+	it('the third stage is the normal card, the picture on the front, then a hint', () => {
+		expect(starterFront('lt', 3, word, vaikas)).toBeNull();
+		expect(starterForcedHints('lt', 1, word)).toEqual({ picture: 'always', reading: 'never' });
+		expect(starterForcedHints('lt', 2, word)).toEqual({ picture: 'hint', reading: 'never' });
+		expect([1, 2, 3].map((s) => stageNote('lt', s, word))).toEqual([null, 'pictureHint', 'normal']);
+	});
+});
+
 describe('Portuguese Starter fronts (#748)', () => {
 	const noun = (written: string, grammar: object) => ({
 		language: 'pt',

@@ -7,7 +7,7 @@ import { profileOf } from '#lib/languages/profiles.ts';
 export const GRADED_SOURCE = 'graded';
 
 /** gradedServes: whether the graded readers have texts in `language` (the sources' list, GET /api/library/sources).
- * A language without texts (Korean, Spanish and Lithuanian for now) gets no Graded tile and no "Just starting?"
+ * A language without texts (French, say) gets no Graded tile and no "Just starting?"
  * link. */
 export function gradedServes(sources: readonly SourceInfo[], language: string): boolean {
 	return sources.some((s) => s.id === GRADED_SOURCE && s.languages.includes(language));

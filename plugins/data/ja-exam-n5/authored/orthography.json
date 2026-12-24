@@ -1,0 +1,922 @@
+[
+	{
+		"id": "n5-orthography-0001",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あさから　__あめ__が　ふって　います。",
+		"choices": [
+			"電",
+			"雨",
+			"南",
+			"西"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "雨 (あめ): rain. 電 has 雨 on top but means electricity and is not read あめ; 南 (みなみ, south) and 西 (にし, west) have a similar box shape but are other words.",
+			"ja": "「雨」は空からふる水のことです。「電」は上に「雨」がありますが、「あめ」とは読みません。「南（みなみ）」「西（にし）」は形が少しにていますが、ちがうことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "雨",
+				"reading": "あめ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0002",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "ちちは　あたらしい　__くるま__を　かいました。",
+		"choices": [
+			"来",
+			"東",
+			"車",
+			"半"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "車 (くるま): car. 東 (ひがし, east) has 車-like strokes inside, and 来 and 半 also look a little like it, but none of them is read くるま.",
+			"ja": "「車」は人やものをのせて道をはしるものです。「東（ひがし）」は中に「車」ににた形があり、「来」「半」も形がにていますが、どれも「くるま」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "車",
+				"reading": "くるま"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0003",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あには　__め__が　わるいので、めがねを　かけて　います。",
+		"choices": [
+			"白",
+			"月",
+			"日",
+			"目"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "目 (め): eye. 日 (ひ, sun, day) has one line fewer, 白 (しろ, white) has a stroke on top, and 月 (つき, moon) is open at the bottom; they look like 目 but are other words.",
+			"ja": "「目」はものを見るところです。「日（ひ）」は中の線が一本少なく、「白（しろ）」は上に点があり、「月（つき）」は下があいています。形はにていますが、どれもちがうことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "目",
+				"reading": "め"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0004",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "うさぎは　__みみ__が　ながいです。",
+		"choices": [
+			"聞",
+			"日",
+			"耳",
+			"目"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "耳 (みみ): ear. 聞 (to hear) has 耳 inside 門 but is not read みみ, and 目 (め, eye) and 日 (ひ, sun) look a little like 耳 but are other words.",
+			"ja": "「耳」は音を聞くところです。「聞」は中に「耳」がありますが、「みみ」とは読みません。「目（め）」「日（ひ）」は形が少しにていますが、ちがうことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "耳",
+				"reading": "みみ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0005",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "なつやすみに　__やま__へ　行きました。",
+		"choices": [
+			"田",
+			"出",
+			"川",
+			"山"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "山 (やま): mountain. 出 looks like two 山 on top of each other but means to go out, 田 (た) is a rice field, and 川 (かわ) is a river; none of them is read やま.",
+			"ja": "「山」は高い土地のことです。「出」は「山」を二つかさねたような形ですが、「でる」の「出」です。「田」は田んぼ、「川（かわ）」は水がながれるところで、どれも「やま」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "山",
+				"reading": "やま"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0006",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この　__かわ__は　とても　きれいです。",
+		"choices": [
+			"三",
+			"小",
+			"川",
+			"水"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "川 (かわ): river. 小 (small) and 三 (three) are also written with three strokes, and 水 (みず, water) has a similar meaning, but none of them is read かわ.",
+			"ja": "「川」は水がながれるところです。「小」「三」も三本の線でできていて形がにていますが、意味がちがいます。「水（みず）」は意味がにていますが、「かわ」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "川",
+				"reading": "かわ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0007",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この　みちを　まっすぐ　__にし__へ　行って　ください。",
+		"choices": [
+			"西",
+			"四",
+			"百",
+			"南"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "西 (にし): west. 四 (four) and 百 (hundred) have a similar box shape, and 南 (みなみ) is another direction, south; none of them is read にし.",
+			"ja": "「西」は日がしずむほうです。「四」「百」は形がにていますが、数のことばです。「南（みなみ）」はべつのほうがくで、「にし」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "西",
+				"reading": "にし"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0008",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "いい　てんきの　日は、こどもと　__そと__で　あそびます。",
+		"choices": [
+			"多",
+			"名",
+			"少",
+			"外"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "外 (そと): outside. 名 and 多 are built from the same タ-shaped part as 外, and 少 has similar short strokes, but 名 is a name, 多 means many and 少 means few; none of them is read そと.",
+			"ja": "「外」はたてものの中ではないところです。「名」「多」は「外」と同じような形の部分があり、「少」も形が少しにていますが、意味がちがい、「そと」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "外",
+				"reading": "そと"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0009",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あの　かどを　__ひだり__へ　まがって　ください。",
+		"choices": [
+			"右",
+			"名",
+			"友",
+			"左"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "左 (ひだり): left. 右 (みぎ) looks almost the same but means right, and 友 (とも, friend) and 名 (な, name) share similar strokes; none of them is read ひだり.",
+			"ja": "「左」は「右」のはんたいのほうです。「右（みぎ）」は形がとてもにていますが、はんたいの意味です。「友」「名」も形がにていますが、「ひだり」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "左",
+				"reading": "ひだり"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0010",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "つくえの　__うえ__に　ペンが　あります。",
+		"choices": [
+			"上",
+			"下",
+			"土",
+			"十"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "上 (うえ): on, above. 土 (つち, soil) and 十 (ten) look similar, and 下 (した) means the opposite, below; none of them is read うえ.",
+			"ja": "「上」はものの高いほうのことです。「土（つち）」「十」は形がにていて、「下（した）」ははんたいの意味です。どれも「うえ」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "上",
+				"reading": "うえ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0011",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "にわに　たかい　__き__が　あります。",
+		"choices": [
+			"休",
+			"大",
+			"本",
+			"木"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "木 (き): tree. 本 (ほん, book) is 木 with an extra line, 休 (rest) has 木 on the right, and 大 (big) looks similar; none of them is read き on its own.",
+			"ja": "「木」は、えだやはがあって、高くそだつしょくぶつです。「本（ほん）」は「木」に線が一本多く、「休」は右に「木」があり、「大」も形がにていますが、どれも「き」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "木",
+				"reading": "き"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0012",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "かばんの　__なか__に　なにが　ありますか。",
+		"choices": [
+			"口",
+			"中",
+			"日",
+			"田"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "中 (なか): inside. 口 (くち, mouth), 田 (た, rice field) and 日 (ひ, sun) are all box shapes like the middle of 中, but they are other words.",
+			"ja": "「中」はもののうちがわのことです。「口（くち）」「田（た）」「日（ひ）」は「中」と同じように四角い形がありますが、ちがうことばです。"
+		},
+		"tests": {
+			"word": {
+				"form": "中",
+				"reading": "なか"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0013",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あなたの　__くに__は　どこですか。",
+		"choices": [
+			"国",
+			"四",
+			"田",
+			"口"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "国 (くに): country. 四, 田 and 口 are also written inside a box like 国, but they mean four, rice field and mouth, and none of them is read くに.",
+			"ja": "「国」は日本や中国のような、一つの「くに」のことです。「四」「田」「口」も四角の中に書く形でにていますが、意味がちがい、「くに」とは読みません。"
+		},
+		"tests": {
+			"word": {
+				"form": "国",
+				"reading": "くに"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0014",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "さいふに　__おかね__が　ありません。",
+		"choices": [
+			"お食",
+			"お金",
+			"お今",
+			"お会"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "お金 (おかね): money. 今, 会 and 食 all have the same 人-shaped top as 金, but お今, お会 and お食 are not words.",
+			"ja": "「お金」はものを買うときにはらうものです。「今」「会」「食」は「金」と上の形がにていますが、「お今」「お会」「お食」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "お金",
+				"reading": "おかね"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0015",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この　ぼうしは　__せんえん__です。",
+		"choices": [
+			"午円",
+			"千円",
+			"手円",
+			"年円"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "千円 (せんえん): one thousand yen. 午, 手 and 年 have strokes like 千, but 午円, 手円 and 年円 are not words.",
+			"ja": "「千円」は円が千こ分のお金です。「午」「手」「年」は「千」と形がにていますが、「午円」「手円」「年円」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "千円",
+				"reading": "せんえん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0016",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "りんごは　一つ　__ひゃくえん__です。",
+		"choices": [
+			"目円",
+			"白円",
+			"百円",
+			"百月"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "百円 (ひゃくえん): one hundred yen. 白 and 目 look like 百, and 月 looks a little like 円, but 白円, 目円 and 百月 are not words.",
+			"ja": "「百円」は円が百こ分のお金です。「白」「目」は「百」と、「月」は「円」と形がにていますが、「白円」「目円」「百月」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "百円",
+				"reading": "ひゃくえん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0017",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "ちちは　あさ　__しんぶん__を　よみます。",
+		"choices": [
+			"新間",
+			"新分",
+			"新耳",
+			"新聞"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "新聞 (しんぶん): newspaper. 間 looks like 聞 (both have 門), 分 is also read ぶん, and 耳 is the part inside 聞, but 新間, 新分 and 新耳 are not words.",
+			"ja": "「新聞」はまい日のニュースが書いてある紙です。「間」は「聞」と形がにていて、「分」も「ぶん」と読み、「耳」は「聞」の中にある形ですが、「新間」「新分」「新耳」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "新聞",
+				"reading": "しんぶん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0018",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "へやの　__でんき__を　けして　ください。",
+		"choices": [
+			"電気",
+			"電生",
+			"田気",
+			"電木"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "電気 (でんき): electricity, the light. 田 is also read でん and is part of 電, and 木 and 生 are also read き, but 田気, 電木 and 電生 are not words.",
+			"ja": "「電気」はへやをあかるくしたり、きかいをうごかしたりするものです。「田」は「でん」とも読み、「電」の中にある形です。「木」「生」も「き」と読みますが、「田気」「電木」「電生」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "電気",
+				"reading": "でんき"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0019",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あとで　__でんわ__を　します。",
+		"choices": [
+			"電語",
+			"電読",
+			"雨話",
+			"電話"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "電話 (でんわ): telephone, a phone call. 語 and 読 have the same left-hand part 言 as 話, and 雨 is the top of 電, but 電語, 電読 and 雨話 are not words.",
+			"ja": "「電話」ははなれた人と話すためのものです。「語」「読」は「話」と左がわが同じで、「雨」は「電」の上の部分ですが、「電語」「電読」「雨話」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "電話",
+				"reading": "でんわ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0020",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あの　__おんなのひと__は　せんせいです。",
+		"choices": [
+			"女の入",
+			"女の人",
+			"安の人",
+			"女の八"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "女の人 (おんなのひと): woman. 安 has 女 under a roof, and 入 and 八 look like 人, but 安の人, 女の入 and 女の八 are not words.",
+			"ja": "「女の人」はおとなの女性のことです。「安」は中に「女」があり、「入」「八」は「人」と形がにていますが、「安の人」「女の入」「女の八」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "女の人",
+				"reading": "おんなのひと"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0021",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "わたしは　きょうだいが　__ふたり__　います。",
+		"choices": [
+			"二火",
+			"二天",
+			"二入",
+			"二人"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "二人 (ふたり): two people. 入, 天 and 火 look like 人, but 二入, 二天 and 二火 are not read ふたり and are not words.",
+			"ja": "「二人」は人が二人いることです。「入」「天」「火」は「人」と形がにていますが、「二入」「二天」「二火」は「ふたり」とは読まず、ことばでもありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "二人",
+				"reading": "ふたり"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0022",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__おみず__を　一ぱい　ください。",
+		"choices": [
+			"お水",
+			"お少",
+			"お木",
+			"お小"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "お水 (おみず): water (polite). 木, 小 and 少 look a little like 水, but お木, お小 and お少 are not words.",
+			"ja": "「お水」は「水」のていねいな言い方です。「木」「小」「少」は「水」と形が少しにていますが、「お木」「お小」「お少」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "お水",
+				"reading": "おみず"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0023",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__おかあさん__は　だいどころに　います。",
+		"choices": [
+			"お女さん",
+			"お毎さん",
+			"お安さん",
+			"お母さん"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "お母さん (おかあさん): mother. 毎 has 母 at the bottom, and 安 and 女 share the 女 shape, but お毎さん, お安さん and お女さん are not words.",
+			"ja": "「お母さん」は「母」のていねいな言い方です。「毎」は下に「母」があり、「安」「女」も形がにていますが、「お毎さん」「お安さん」「お女さん」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "お母さん",
+				"reading": "おかあさん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0024",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あしたは　がっこうが　__やすみ__です。",
+		"choices": [
+			"休み",
+			"本み",
+			"何み",
+			"木み"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "休み (やすみ): a day off, holiday. 木 is the right-hand part of 休 and 本 looks like it, and 何 has the same left-hand part 亻, but 木み, 本み and 何み are not words.",
+			"ja": "「休み」は学校やしごとがない日のことです。「木」「本」は「休」の右がわとにていて、「何」は左がわが同じですが、「木み」「本み」「何み」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "休み",
+				"reading": "やすみ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0025",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__しろい__　ねこを　かって　います。",
+		"choices": [
+			"百い",
+			"白い",
+			"目い",
+			"日い"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "白い (しろい): white. 百, 日 and 目 look like 白, but 百い, 日い and 目い are not words.",
+			"ja": "「白い」はゆきのような色のことです。「百」「日」「目」は「白」と形がにていますが、「百い」「日い」「目い」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "白い",
+				"reading": "しろい"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0026",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この　まちは　こうえんが　__おおい__です。",
+		"choices": [
+			"名い",
+			"大い",
+			"多い",
+			"外い"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "多い (おおい): many, a lot. 名 and 外 share the タ-shaped part of 多, and 大 is also read おお, but 名い, 外い and 大い are not words; 大 needs きい (大きい).",
+			"ja": "「多い」は数がたくさんあることです。「名」「外」は「多」と同じような形の部分があり、「大」も「おお」と読みますが、「名い」「外い」「大い」ということばはありません。「大」は「大きい」と書きます。"
+		},
+		"tests": {
+			"word": {
+				"form": "多い",
+				"reading": "おおい"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0027",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この　みせの　やさいは　__やすい__です。",
+		"choices": [
+			"安い",
+			"母い",
+			"毎い",
+			"女い"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "安い (やすい): cheap. 女 is the lower part of 安, and 母 and 毎 look similar, but 女い, 母い and 毎い are not words.",
+			"ja": "「安い」はねだんが高くないことです。「女」は「安」の下の部分で、「母」「毎」も形がにていますが、「女い」「母い」「毎い」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "安い",
+				"reading": "やすい"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0028",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "えきの　まえに　__おおきい__　ビルが　あります。",
+		"choices": [
+			"大きい",
+			"天きい",
+			"人きい",
+			"火きい"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "大きい (おおきい): big. 天, 人 and 火 look like 大, but 天きい, 人きい and 火きい are not words.",
+			"ja": "「大きい」は「小さい」のはんたいのことばです。「天」「人」「火」は「大」と形がにていますが、「天きい」「人きい」「火きい」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "大きい",
+				"reading": "おおきい"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0029",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__ちいさい__　かばんが　ほしいです。",
+		"choices": [
+			"水さい",
+			"小さい",
+			"川さい",
+			"少さい"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "小さい (ちいさい): small. 少 is 小 with one more stroke and means few, and 水 and 川 look similar, but 少さい, 水さい and 川さい are not words.",
+			"ja": "「小さい」は大きくないことです。「少」は「小」に線が一本多く、「すくない」の意味です。「水」「川」も形がにていますが、「少さい」「水さい」「川さい」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "小さい",
+				"reading": "ちいさい"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0030",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この　本は　とても　__ふるい__です。",
+		"choices": [
+			"右い",
+			"十い",
+			"古い",
+			"口い"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "古い (ふるい): old (of things). 右 looks like 古, and 十 and 口 are the two parts of 古, but 右い, 口い and 十い are not words.",
+			"ja": "「古い」はものが前からあって、新しくないことです。「右」は「古」と形がにていて、「十」と「口」は「古」の上と下の部分ですが、「右い」「口い」「十い」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "古い",
+				"reading": "ふるい"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0031",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "ケーキを　__はんぶん__　ください。",
+		"choices": [
+			"半会",
+			"千分",
+			"半分",
+			"半今"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "半分 (はんぶん): half. 今 and 会 have a top like 分, and 千 looks a little like 半, but 半今, 半会 and 千分 are not words.",
+			"ja": "「半分」は一つのものを二つに同じように分けた一つです。「今」「会」は「分」と上の形がにていて、「千」は「半」と少しにていますが、「半今」「半会」「千分」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "半分",
+				"reading": "はんぶん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0032",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__にちようび__に　かいものに　行きます。",
+		"choices": [
+			"目よう日",
+			"日よう日",
+			"田よう日",
+			"白よう日"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "日よう日 (にちようび): Sunday. 目, 白 and 田 look like 日, but 目よう日, 白よう日 and 田よう日 are not days of the week.",
+			"ja": "「日よう日」は「土よう日」のつぎの日です。「目」「白」「田」は「日」と形がにていますが、「目よう日」「白よう日」「田よう日」という日はありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "日曜日",
+				"reading": "にちようび"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0033",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "この　へんは　人が　__すくない__です。",
+		"choices": [
+			"水ない",
+			"小ない",
+			"少ない",
+			"分ない"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "少ない (すくない): few, not many. 小 is 少 without its last stroke and means small, and 水 and 分 look similar, but 小ない, 水ない and 分ない are not words.",
+			"ja": "「少ない」は数があまりないことです。「小」は「少」から線を一本とった形で、「小さい」の意味です。「水」「分」も形がにていますが、「小ない」「水ない」「分ない」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "少ない",
+				"reading": "すくない"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0034",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__ともだち__と　こうえんで　あそびます。",
+		"choices": [
+			"右だち",
+			"左だち",
+			"友だち",
+			"父だち"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "友だち (ともだち): friend. 左 and 右 have the same top part as 友, and 父 ends in strokes like 友, but 左だち, 右だち and 父だち are not words.",
+			"ja": "「友だち」はなかがよくて、いっしょにあそぶ人のことです。「左」「右」は「友」と上の形が同じで、「父」も下の形がにていますが、「左だち」「右だち」「父だち」ということばはありません。"
+		},
+		"tests": {
+			"word": {
+				"form": "友達",
+				"reading": "ともだち"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0035",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "じかんが　ないので、__たくしー__で　行きましょう。",
+		"choices": [
+			"タクシー",
+			"ダクシー",
+			"タクシ",
+			"タクツー"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "タクシー (taxi) is written with シ, a voiceless タ and a long vowel ー at the end. ツ looks like シ (タクツー), ダクシー voices タ, and タクシ drops the long vowel, so they are not the word.",
+			"ja": "「タクシー」はお金をはらってのる車です。「シ」は「ツ」と形がにていますが、「タクツー」ではありません。「タ」はにごらず、最後はのばすので、「ダクシー」「タクシ」もまちがいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "タクシー",
+				"reading": "たくしー"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0036",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__すぷーん__で　スープを　のみます。",
+		"choices": [
+			"スブーン",
+			"スプン",
+			"スプーン",
+			"ヌプーン"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "スプーン (spoon) has プ with a small circle and a long vowel after it. スブーン has ブ instead of プ, ヌ looks like ス (ヌプーン), and スプン drops the long vowel.",
+			"ja": "「スプーン」はスープなどをのむときに使うものです。「プ」は丸がつくので「スブーン」はまちがいです。「ヌ」は「ス」と形がにていますが「ヌプーン」ではなく、のばす音がない「スプン」もまちがいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "スプーン",
+				"reading": "すぷーん"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0037",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__こっぷ__に　みずを　いれます。",
+		"choices": [
+			"ユップ",
+			"コップ",
+			"コッブ",
+			"コプ"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "コップ (glass, cup) has a small ッ and プ with a small circle. コッブ has ブ instead of プ, ユ looks like コ (ユップ), and コプ drops the small ッ.",
+			"ja": "「コップ」は水などを入れてのむものです。「プ」は丸がつくので「コッブ」はまちがいです。「ユ」は「コ」と形がにていますが「ユップ」ではなく、「ッ」がない「コプ」もまちがいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "コップ",
+				"reading": "こっぷ"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0038",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "あねは　あかい　__すかーと__を　はいて　います。",
+		"choices": [
+			"スカート",
+			"スカト",
+			"スガート",
+			"ヌカート"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "スカート (skirt) has an unvoiced カ and a long vowel after it. スガート voices カ, ヌ looks like ス (ヌカート), and スカト drops the long vowel.",
+			"ja": "「スカート」は女の人がはくふくです。「カ」はにごらないので「スガート」はまちがいです。「ヌ」は「ス」と形がにていますが「ヌカート」ではなく、のばす音がない「スカト」もまちがいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "スカート",
+				"reading": "すかーと"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0039",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "えきの　まえの　__ほてる__に　とまりました。",
+		"choices": [
+			"ボテル",
+			"ホテル",
+			"ホテルー",
+			"ホラル"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "ホテル (hotel) begins with an unvoiced ホ and has no long vowel. ボテル voices ホ, ラ looks like テ (ホラル), and ホテルー adds a long vowel at the end.",
+			"ja": "「ホテル」はお金をはらってとまるところです。「ホ」はにごらないので「ボテル」はまちがいです。「ラ」は「テ」と形がにていますが「ホラル」ではなく、最後はのばさないので「ホテルー」もまちがいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "ホテル",
+				"reading": "ほてる"
+			}
+		}
+	},
+	{
+		"id": "n5-orthography-0040",
+		"section": "vocab",
+		"type": "orthography",
+		"stem": "__ないふ__で　パンを　きります。",
+		"choices": [
+			"ナイフー",
+			"ナイワ",
+			"メイフ",
+			"ナイフ"
+		],
+		"answer": 3,
+		"explanation": {
+			"en": "ナイフ (knife) is written ナ・イ・フ with no long vowel. メ looks like ナ (メイフ), ワ looks like フ (ナイワ), and ナイフー adds a long vowel at the end.",
+			"ja": "「ナイフ」はものをきるときに使うものです。「メ」は「ナ」と、「ワ」は「フ」と形がにていますが、「メイフ」「ナイワ」ではありません。最後はのばさないので、「ナイフー」もまちがいです。"
+		},
+		"tests": {
+			"word": {
+				"form": "ナイフ",
+				"reading": "ないふ"
+			}
+		}
+	}
+]

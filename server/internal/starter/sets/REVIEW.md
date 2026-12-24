@@ -442,7 +442,7 @@ CC BY 4.0 (`NOTICE`).
   frigorífico; tarta for the birthday-cake picture; pelota or balón for the football; camión's gloss "lorry".
 - **Order and look-alikes:** the Portuguese order was kept; check tomate/manzana/fresa, limón/naranja,
   camión/autobús/coche, oso/elefante/león and the Mulberry family diagrams.
-- **Starter mode for Spanish** (`starterProfile`, `docs/contracts/starter/stages.json`, contract 286): added after the
+- **Starter mode for Spanish** (`starterProfile`, `docs/contracts/starter/stages.json`, contract 289): added after the
   review. A Spanish workspace offers the set; the front shows a noun with el, la, los or las from its `es-words`
   grammar, and el before a feminine noun with a stressed initial a (*el agua*: the IPA begins with ˈa; la abuela keeps
   la); in this set that is agua alone, and gafas is the one plural-only noun (las gafas); mar, médico and bebé are of
@@ -550,3 +550,23 @@ meaning pack for Korean yet; the set's German glosses are review notes only.
 
 A picture of a person eating (먹다), a snow picture for a second set (눈 the snow cannot share a form with the eye), a
 Korean-style pear (배 the fruit; OpenMoji's pear is the European shape), a picture of a quantity for the native numbers.
+
+## Lithuanian (#206, 2026-12-23)
+
+`starter-lt.json`: 148 everyday words of Standard Lithuanian, each named by its `lt-words` key (`katė|noun`; six
+words Wiktionary lacks, tėtis, suknelė, striukė, rašiklis, salotos and šventė, name their `lt-words-ai` entry),
+with the entry's accented reading (vaĩkas), an English and a German review gloss. The pictures reuse the Russian set's
+concepts for the same meanings. Left out: the metro and the tram (Lithuania has neither), the husband (vyras is already
+the man), the exercise book, pink and the handbag (their everyday words, sąsiuvinis, rožinis and rankinė, are not in the
+dictionary yet). Added: medis, mėnulis, jūra, valgyti.
+
+**Review.** One agent acting as a teacher of Standard Lithuanian read every word, gloss, accent and picture, in two
+rounds. Applied: dukra, not duktė (the everyday word for daughter), and two glosses. Kept after the second round:
+berniukas for the boy (vaikinas is a lad or a boyfriend), tėtis for dad (tėvas is formal), ryžis for rice (Lithuanians
+say ryžiai, the plural is in its forms), rudas for brown (its second sense is the reddish brown of a fox), kinas for the
+cinema, skambinti and telefonas with the receiver and the mobile as in the Russian set.
+
+**Dictionary follow-ups** (next data refresh, not set changes): no accent marks for tėtis, berniukas, suknelė, striukė,
+rašiklis, salotos, ledai, šakutė and šventė, so their front shows the word as written; berniukas has no English meaning
+and nulis, sūris, dviratis and lietus no German one; ryžiai, rudas's "red" sense and kinas's "a Chinese" homonym want
+their own rows or notes.

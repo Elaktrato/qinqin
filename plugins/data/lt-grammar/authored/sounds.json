@@ -1,0 +1,317 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Reading Lithuanian: letters and sounds",
+      "lesson": {
+        "id": "sounds-letters",
+        "level": "sounds",
+        "title": "Reading Lithuanian: letters and sounds",
+        "summary": "Lithuanian is spelt almost as it is said. Learn the extra letters (ą ę į ų ė y ū č š ž), the pairs ch, dz and dž, c said as ts, and the i that only softens the consonant before it, as in ačiū.",
+        "pattern": [
+          "č = ch in church, š = sh in ship, ž = s in measure, c = ts in cats",
+          "ą ę į ų ū y ė are long vowels; į and y sound the same",
+          "consonant + i + another vowel: the i only softens (ačiū, šiuo, kiaušinis)"
+        ],
+        "body": [
+          "Lithuanian uses the Latin alphabet with a few extra letters, and its spelling is very regular: once you know what each letter stands for, you can read almost any word aloud. Most consonants sound roughly as in English. The ones to learn are č, which sounds like ch in church (čia, here), š, like sh in ship (šuo, dog), and ž, like the s in measure (žmona, wife). The letter c is never k or s as in English: it is always ts, as in cats (centras, centre). Two letters together can stand for one sound: ch is the rough sound at the end of Scottish loch (choras, choir), dz is d and z said together (dzūkas, a man from the Dzūkija region), and dž is the j in jam (džiaugsmas, joy).",
+          "Lithuanian has short and long vowels, and length can tell two words apart, so read every vowel carefully. The letters with a little hook underneath, ą, ę, į and ų, were once nasal vowels; today they are simply long a, long e, long i and long u. The ą in knygą (the book, as an object) is a long a with nothing nasal about it. The letter y is also a long i, so the y of gyventi (to live) and the į of įdomus (interesting) are the same sound. ū is a long u, as in ačiū (thank you) and sūnus (son), while plain u is short, as in put. ė is a long, closed e, like the ay of say without the glide at the end (upė, river). Plain e is open, often close to the a of cat (medis, tree), and o is usually long, like the o of more without the r (namo, home).",
+          "Every consonant has a hard and a soft version. Before i, y, į, e, ę and ė a consonant is soft: it is said with the middle of the tongue raised, a little like the n of new in British English. You rarely need to work at this, because the vowel brings the softness with it. What needs attention is the spelling. To make a consonant soft before a, o, u or ū, Lithuanian writes an i that is not a vowel of its own. In ačiū (thank you) the i only softens the č: say it in two syllables, a-čū, not a-či-ū. The same softening i appears in šiuo (with this), kiaušinis (egg), said roughly kyau-shi-nis, and in many endings, such as broliai (brothers) and tikiu (I believe).",
+          "Apart from that softening i, Lithuanian has no silent letters, so say every letter you see: laikraštis (newspaper) has three syllables and every consonant in it is pronounced. Some pairs of vowels are read as one syllable: ai as in eye (laikas, time), ei like the ay of day (eiti, to go), au as in how (autobusas, bus), ie starting as ee and gliding to e (pienas, milk), and uo starting as oo and gliding to o (duona, bread). Which syllable is stressed is not shown by the letters; stress has a lesson of its own."
+        ],
+        "examples": [
+          {
+            "id": "sounds-letters-1",
+            "text": "Ačiū, labai skanu.",
+            "translation": "Thank you, it's very tasty.",
+            "focus": "Ačiū",
+            "distractors": [
+              "Aciu",
+              "Ačių",
+              "Aču"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-2",
+            "text": "Čia mano šuo.",
+            "translation": "This is my dog.",
+            "focus": "šuo",
+            "distractors": [
+              "suo",
+              "šiuo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-3",
+            "text": "Kiaušinis yra šaldytuve.",
+            "translation": "The egg is in the fridge.",
+            "focus": "Kiaušinis",
+            "distractors": [
+              "Kaušinis",
+              "Kiausinis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-4",
+            "text": "Mano draugas gyvena Vilniuje.",
+            "translation": "My friend lives in Vilnius.",
+            "focus": "gyvena",
+            "distractors": [
+              "givena",
+              "gyvęna"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-5",
+            "text": "Mano žmona geria arbatą.",
+            "translation": "My wife is drinking tea.",
+            "focus": "žmona",
+            "distractors": [
+              "zmona",
+              "šmona"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-6",
+            "text": "Vaikai žaidžia kieme.",
+            "translation": "The children are playing in the yard.",
+            "focus": "žaidžia",
+            "distractors": [
+              "žaidzia",
+              "žaidčia"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-7",
+            "text": "Centras yra netoli.",
+            "translation": "The centre isn't far.",
+            "focus": "Centras",
+            "distractors": [
+              "Tsentras",
+              "Čentras",
+              "Kentras"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-8",
+            "text": "Choras dainuoja bažnyčioje.",
+            "translation": "The choir is singing in the church.",
+            "focus": "Choras",
+            "distractors": [
+              "Koras",
+              "Horas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "tags": [
+          "pronunciation"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Stress and the accent marks",
+      "lesson": {
+        "id": "sounds-accents",
+        "level": "sounds",
+        "title": "Stress and the accent marks",
+        "summary": "Lithuanian stress is free: it can fall on any syllable and can move between the forms of one word. Dictionaries and this app mark it with three signs, the acute, the grave and the tilde; normal writing leaves them out.",
+        "pattern": [
+          "stress is free: it can fall on any syllable of a word",
+          "it can move between the forms of one word",
+          "the marks are in dictionaries and in this app, never in normal writing"
+        ],
+        "body": [
+          "Every Lithuanian word of more than one syllable has one stressed syllable, said louder and longer than the others, but ordinary spelling does not show which one it is. The stress is free: it can fall on the first syllable, as in vyras (man), on the last, as in ranka (hand), or in the middle of a longer word. It is also mobile, which means that one word can move it between its forms. Vaikas (child) is stressed on its first syllable, but the plural vaikai (children) is stressed on the last. Many nouns and verbs behave like this, so the stress of one form does not tell you the stress of the others.",
+          "Because ordinary text shows none of this, dictionaries, textbooks and this app mark the stress with three accent signs. The acute stands on a long stressed vowel or diphthong: výras (man). The grave stands on a short stressed vowel: rankà (hand), knygà (book), žmogùs (person). The tilde also marks a long stressed syllable, as in vaĩkas (child) and namõ (home, towards home), and when a vowel is followed by l, m, n or r in the same syllable, the tilde can sit on that consonant: vil̃kas (wolf). In the plural the stress of vaĩkas moves to the end: vaikaĩ (children).",
+          "The acute and the tilde both tell you to stress and lengthen the syllable. The difference between them is one of pitch: with the acute the voice starts high and falls, with the tilde it rises. Linguists care about this, and it explains some changes in endings, but a learner is understood perfectly well without it. What matters is to stress the right syllable and to keep long vowels long and short vowels short. When you learn a new word, look where the mark stands and say the word aloud a few times with that stress.",
+          "The marks are never written in normal Lithuanian: not in books, newspapers, signs or messages, so do not add them when you write. In this app the sentences are written the normal way, and the app draws the accent marks over the words for you, taken from its dictionaries. Use them as a reading aid, not as part of the spelling."
+        ],
+        "examples": [
+          {
+            "id": "sounds-accents-1",
+            "text": "Tas vyras yra mano tėvas.",
+            "translation": "That man is my father.",
+            "focus": "vyras",
+            "distractors": [
+              "vyrą",
+              "vyro"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-2",
+            "text": "Man skauda ranką.",
+            "translation": "My hand hurts.",
+            "focus": "ranką",
+            "distractors": [
+              "rankai",
+              "rankomis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-3",
+            "text": "Vaikas miega.",
+            "translation": "The child is asleep.",
+            "focus": "Vaikas",
+            "distractors": [
+              "Vaiką",
+              "Vaiko"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-4",
+            "text": "Vaikai jau miega.",
+            "translation": "The children are already asleep.",
+            "focus": "Vaikai",
+            "distractors": [
+              "Vaikų",
+              "Vaikus"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-5",
+            "text": "Miške gyvena vilkas.",
+            "translation": "A wolf lives in the forest.",
+            "focus": "vilkas",
+            "distractors": [
+              "vilką",
+              "vilko"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-6",
+            "text": "Vakare einu namo.",
+            "translation": "In the evening I go home.",
+            "focus": "namo",
+            "distractors": [
+              "namuose",
+              "namas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-7",
+            "text": "Ši knyga labai įdomi.",
+            "translation": "This book is very interesting.",
+            "focus": "knyga",
+            "distractors": [
+              "knygą",
+              "knygos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-8",
+            "text": "Jis geras žmogus.",
+            "translation": "He's a good person.",
+            "focus": "žmogus",
+            "distractors": [
+              "žmogų",
+              "žmonės"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "tags": [
+          "pronunciation"
+        ]
+      }
+    }
+  ]
+}

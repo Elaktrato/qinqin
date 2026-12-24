@@ -1,0 +1,11 @@
+{
+  "id": "lt-words-ai",
+  "name": "Lithuanian words (AI-written)",
+  "version": "kaikki-2026-12-23+qinqin@bee5d78ee",
+  "type": "dictionary",
+  "language": "lt",
+  "license": "CC BY-SA 4.0",
+  "attribution": "written by an AI model (Claude, Anthropic) for qinqin; qinqin contributors",
+  "notice": "Frequent Lithuanian words that Wiktionary lacks (na, ei, pamiršti), with their part of speech and a noun's gender, found among the most frequent words of film and TV subtitles (FrequencyWords, CC BY-SA 4.0). An AI model (Claude, by Anthropic) wrote them for qinqin; nobody has checked them one by one, so a word, a form or a meaning can be wrong. Report a wrong one with the entry's correction button. This pack holds no meanings and no accent marks: lt-en-ai and lt-de-ai add the meanings. Shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
+  "format": "json"
+}

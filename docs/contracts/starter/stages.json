@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "starter/stages",
- "note": "The per-word stage of Starter mode (#214): derived from one card's review history, never stored. Web: apps/web/src/lib/starter/starter.ts, decoded by starter.contract.test.ts. A review is {at, grade}; reviews are replayed in time order (a stable sort on `at`; a review with an unreadable time or a grade outside 1-4 is skipped). Russian (`ru`, #724) shows the stressed word (its `stress` reading, U+0301) as the reading: with the picture, then with the picture as a hint, then the normal card; it has no romanisation stage (the Russian plan's owner answer 9.2: no romanisation on cards). Portuguese (`pt`, #748) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o, a, os, as for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Malay (`ms`, #210) has Russian's stages too; its reading is the written word (Malay has no readings or articles). Korean (`ko`, #209) has Russian's thresholds; its front is the written word with its standard pronunciation (`pron`) in brackets below it where the sound differs from the spelling (`koFronts`: 학교 [학꾜]; 나무 and a word without a pronunciation alone), and no romanisation. Spanish (`es`, #207) has Portuguese's stages; its reading is the noun with its definite article from the entry's `grammar` attr (`esArticles`: el, la, los, las for a plural-only noun; a feminine noun that begins with a stressed a, its IPA beginning with ˈa or, without IPA, its letters with á or há, takes el in the singular: el agua; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front.",
+ "note": "The per-word stage of Starter mode (#214): derived from one card's review history, never stored. Web: apps/web/src/lib/starter/starter.ts, decoded by starter.contract.test.ts. A review is {at, grade}; reviews are replayed in time order (a stable sort on `at`; a review with an unreadable time or a grade outside 1-4 is skipped). Russian (`ru`, #724) shows the stressed word (its `stress` reading, U+0301) as the reading: with the picture, then with the picture as a hint, then the normal card; it has no romanisation stage (the Russian plan's owner answer 9.2: no romanisation on cards). Portuguese (`pt`, #748) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o, a, os, as for a plural-only noun; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Malay (`ms`, #210) has Russian's stages too; its reading is the written word (Malay has no readings or articles). Korean (`ko`, #209) has Russian's thresholds; its front is the written word with its standard pronunciation (`pron`) in brackets below it where the sound differs from the spelling (`koFronts`: 학교 [학꾜]; 나무 and a word without a pronunciation alone), and no romanisation. Spanish (`es`, #207) has Portuguese's stages; its reading is the noun with its definite article from the entry's `grammar` attr (`esArticles`: el, la, los, las for a plural-only noun; a feminine noun that begins with a stressed a, its IPA beginning with ˈa or, without IPA, its letters with á or há, takes el in the singular: el agua; a noun of common gender or with no gender and every other word stay bare), and IPA is never on a front. Lithuanian (`lt`, #206) has Russian's stages; its reading is the word with its accent marks (its `stress` reading: vaĩkas, rankà), or the written word where the dictionary has none.",
  "minGapMinutes": 720,
  "successGrades": [3, 4],
  "pauseGrades": [2],
@@ -21,7 +21,8 @@
   "pt": [0, 2, 4],
   "ms": [0, 2, 4],
   "ko": [0, 2, 4],
-  "es": [0, 2, 4]
+  "es": [0, 2, 4],
+  "lt": [0, 2, 4]
  },
  "finalStage": {
   "ja": { "normal": 6, "usuallyKana": 4 },
@@ -30,7 +31,8 @@
   "pt": { "normal": 3 },
   "ms": { "normal": 3 },
   "ko": { "normal": 3 },
-  "es": { "normal": 3 }
+  "es": { "normal": 3 },
+  "lt": { "normal": 3 }
  },
  "stages": {
   "ja": [
@@ -69,6 +71,11 @@
    { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
   ],
   "es": [
+   { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
+   { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
+   { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
+  ],
+  "lt": [
    { "stage": 1, "picture": "shown", "main": "reading", "annotation": "none", "forced": { "picture": "always", "reading": "never" } },
    { "stage": 2, "picture": "hint", "main": "reading", "annotation": "none", "forced": { "picture": "hint", "reading": "never" } },
    { "stage": 3, "picture": "normal", "main": "written", "annotation": "none", "forced": {} }
@@ -308,6 +315,18 @@
   {
    "name": "ms: four spaced Goods reach the normal card",
    "profile": "ms",
+   "reviews": [
+    { "at": "2026-03-01T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-02T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-04T09:00:00Z", "grade": 3 },
+    { "at": "2026-03-08T09:00:00Z", "grade": 3 }
+   ],
+   "expect": { "stage": 3, "points": 4, "justAdvanced": true }
+  },
+  { "name": "lt: no reviews", "profile": "lt", "reviews": [], "expect": { "stage": 1, "points": 0, "justAdvanced": false } },
+  {
+   "name": "lt: four spaced Goods reach the normal card",
+   "profile": "lt",
    "reviews": [
     { "at": "2026-03-01T09:00:00Z", "grade": 3 },
     { "at": "2026-03-02T09:00:00Z", "grade": 3 },

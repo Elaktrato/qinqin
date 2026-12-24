@@ -3,6 +3,7 @@
 	// study font on the raised inset, beside or above its questions, which each pick one of them by its mark.
 	import { t } from '#lib/i18n/index.ts';
 	import { Panel } from '#lib/ui/index.ts';
+	import ExamStem from './ExamStem.svelte';
 	import { choiceMark } from './labels';
 
 	let { bank, lang, letters }: { bank: readonly string[]; lang: string; letters: boolean } = $props();
@@ -11,7 +12,11 @@
 <Panel raised class="exam-bank">
 	<ul class="bank" aria-label={t('practice.exam.run.bank')} {lang}>
 		{#each bank as option, i (i)}
-			<li><span class="mark">{choiceMark(i, letters)}</span><span class="text">{option}</span></li>
+			<li>
+				<span class="mark">{choiceMark(i, letters)}</span><span class="text">
+					<ExamStem text={option} {lang} size="inline" />
+				</span>
+			</li>
 		{/each}
 	</ul>
 </Panel>

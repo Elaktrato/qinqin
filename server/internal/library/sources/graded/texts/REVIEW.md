@@ -165,3 +165,35 @@ shoulds were applied.
 Findings for others:
 - `ms-forms` lacks many passive and affixed forms (`dibuat`, `digunakan`); words built on a known root then count as
   unknown unless the dictionary has them whole.
+
+## Spanish, Lithuanian and Korean (2026-12-24)
+
+`es.json` (Spanish of Spain, ≈ A1–B1 of `es-levels`), `lt.json` (≈ A1–B1 of `lt-levels`) and `ko.json` (the Beginner
+and Intermediate levels of `ko-levels`, the Basic Korean Dictionary's learner levels; its Advanced levels are not used):
+fifteen, fifteen and ten texts, five a level. Topics: a bakery, a first language class, the weather in Spain, the
+pharmacy, tapas, a beach day, cycling to work, Spanish meal times, the Camino de Santiago, returning a jacket, a
+neighbour, a soup kitchen; Vilnius, a café, Palanga, Joninės, a library, a grandmother's village, basketball, a vet's
+first week, the Kaziukas fair, the Curonian Spit; a first meeting, a café, a market, Seoul, a bag left on the subway,
+kimjang, the clinic, Chuseok, a first hike on Bukhansan. Made the same way as the other word languages: the level
+check, two independent teachers per language (Madrid and Salamanca; Vilnius and Kaunas; Seoul and Busan),
+adjudication, then a fresh third teacher (Valencia, Klaipėda, Daejeon). The third teachers found no must; their
+shoulds were applied (the doctor's honorific `무리하지 마시고`, `kad smėlis liktų vietoje`).
+
+What the review changed: Spanish: southern winters are not cold but mild (`no hace mucho frío`), `la principal del
+día`, a parallel `no es llegar, sino conocer a gente`, `anoche no dormí bien`, the neighbour opens the door, the bike
+text's title; Lithuanian: `nusipirkti` (for oneself), `pastaruoju metu` for `paskutiniu metu`, `prašau` when asking,
+`ėjo maudytis`, Joninės on the evening of 23 June and not the shortest night, `paparčio žiedo`, `Ši tinka`, habitual
+`-davo` forms, `Meilė krepšiniui`, `kai Lietuvą valdė Sovietų Sąjunga`, the Curonian dunes are high, not the highest
+in Europe; Korean: `다른 건 필요 없으세요?`, `드시고 가세요?`, `물건도 샀어요`, Seoul has close to ten million people, waking
+up before getting off, songpyeon made the day before Chuseok, no makgeolli on a national-park summit (banned since
+2018), Mark's plan as a wish.
+
+Findings for others:
+- `es-forms` reads `sus` and `esa` without a lemma in `es-levels` (the check counts them as unknown) and `albergues` as
+  the verb `albergar`.
+- `lt-forms` and `lt-forms-ai` hold only the forms of words Wiktionary has tables for, and no negated verbs: `kortele`,
+  `striukės`, `maudėsi`, `nerado`, `neturiu` and many more are unknown to the Reader as well; the Lithuanian texts keep to
+  forms it knows.
+- Korean: a name followed by a particle (`민호는`) or a copula after a name (`민수예요`), `-다고`, `-기로` and some
+  loanwords (`아이스`) split into pieces the level check counts as unknown; the narratives write `민호 씨는`. `이다`,
+  `한국어`, `김장`, `추석` and `설날` are not in the Beginner or Intermediate lists.

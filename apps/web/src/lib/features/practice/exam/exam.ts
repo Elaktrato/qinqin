@@ -18,6 +18,7 @@ import {
 	type Scoring,
 	type Section
 } from './pack';
+import { plainText } from './stem';
 
 export type ExamMode = 'full' | 'short' | 'part';
 
@@ -173,7 +174,11 @@ export function examPayload(
 	r: Omit<ExamRecord, 'id' | 'ts'>,
 	languages: readonly string[] = ['en']
 ): Record<string, unknown> {
-	const cutText = (t: string) => (t.length > 100 ? `${t.slice(0, 99)}…` : t);
+	// A cut text drops the pinyin of its words, so no {word|reading} group is cut in half.
+	const cutText = (t: string) => {
+		const p = plainText(t);
+		return p.length > 100 ? `${p.slice(0, 99)}…` : p;
+	};
 	const stages: ((items: ExamItem[]) => ExamItem[])[] = [
 		(items) => withExplanations(items, (l) => languages.includes(l)),
 		(items) => withExplanations(items, (l) => l === 'en'),
