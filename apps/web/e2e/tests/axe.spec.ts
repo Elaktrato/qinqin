@@ -58,6 +58,7 @@ const ROUTES = (ids: Ids): string[] => [
 	'/flashcards/ready',
 	'/flashcards/shared',
 	'/flashcards/anki',
+	'/flashcards/listen',
 	'/flashcards/deck/general',
 	'/flashcards/deck/general/settings',
 	'/courses',

@@ -12,6 +12,7 @@
 	import AnkiImport from './anki/AnkiImport.svelte';
 	import ReadyDecks from './decks/ReadyDecks.svelte';
 	import WordCards from './decks/WordCards.svelte';
+	import ListenView from './listen/ListenView.svelte';
 	import { flashcardsTitle, parseDecodedFlashcardsRoute } from './route';
 
 	let { rest }: { rest: string } = $props();
@@ -49,6 +50,8 @@
 			<AnkiImport />
 		{:else if route.view === 'ready'}
 			<ReadyDecks />
+		{:else if route.view === 'listen'}
+			<ListenView />
 		{:else}
 			<DeckList />
 		{/if}

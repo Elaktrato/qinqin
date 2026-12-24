@@ -197,6 +197,14 @@
 		</Row>
 	</section>
 
+	<Row
+		href={flashcardsHref({ view: 'listen' })}
+		label={t('flashcards.list.listen')}
+		sub={t('flashcards.list.listenSub')}
+	>
+		{#snippet lead()}<span class="plus"><Icon name="sound" size={20} /></span>{/snippet}
+	</Row>
+
 	<section class="more" aria-label={t('flashcards.list.moreCards')}>
 		<Row href="/lookups" label={t('flashcards.list.lookups')} sub={t('flashcards.list.lookupsSub')} />
 		<Row
