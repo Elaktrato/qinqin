@@ -39,12 +39,13 @@ func tablesOf(e kEntry, pos string, st *wordStats) (map[string]string, []cell) {
 	out := map[string]string{}
 	var cells []cell
 	if pos == "verb" {
-		if conj, cs := conjugation(e); conj != nil {
+		conj, cs := conjugation(e)
+		if conj != nil {
 			out["conjugation"] = marshalTable(conj)
 			cells = append(cells, cs...)
 			st.conjugations++
 		}
-		if ps := participles(e, strings.HasSuffix(plain(e.Word), "s")); len(ps) > 0 {
+		if ps := participles(e, strings.HasSuffix(plain(e.Word), "s"), cs); len(ps) > 0 {
 			cells = append(cells, ps...)
 			st.participles++
 		}

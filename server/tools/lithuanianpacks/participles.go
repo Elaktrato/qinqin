@@ -10,7 +10,10 @@ import (
 // special adverbial participle (žinodamas) and the gerunds (žinant, žinojus, žinodavus, žinosiant), tagged. The form
 // index keeps them all, and declines each participle by its ending, which in Lithuanian settles the whole paradigm:
 //
-//   - -ęs (past and frequentative active): žinojęs, žinojusio, … ; feminine žinojusi, žinojusios, …
+//   - -ęs (past and frequentative active): žinojęs, žinojusio, … ; feminine žinojusi, žinojusios, … The cases in -us-
+//     take the participle's stem, except that an -yti verb whose past is in -ė takes its past 1st person singular's,
+//     less -au: daryti (dãrė, dariau) daręs, dariusi; matyti (mãtė, mačiau) matęs, mačiusi. A primary verb keeps the
+//     hard stem (nešti: nẽšė, nešiau, but nešęs, nešusi), and so does a past in -o (mokinti: mokino, mokinusi);
 //   - -ntis (present and future active): žinantis, žinančio, … ; feminine žinanti, žinančios, …
 //   - -as (the passive -tas, -mas, -simas, -tinas): as an adjective of the first declension (geras);
 //   - -damas (the special adverbial participle): only the nominative, by gender and number (žinodama, žinodami, …);
@@ -84,9 +87,11 @@ func participleTags(tags []string) []string {
 }
 
 // participles is a verb's participle and gerund cells, from its conjugation forms; reflexive tells a reflexive verb
-// (jaustis), whose participles are kept as given.
-func participles(e kEntry, reflexive bool) []cell {
+// (jaustis), whose participles are kept as given; conj are the verb's conjugation cells (conjugation), for the stem of
+// the past active participle's cases (pastStem).
+func participles(e kEntry, reflexive bool, conj []cell) []cell {
 	var cells []cell
+	pastStem := pastActiveStem(plain(e.Word), conj)
 	for _, f := range e.Forms {
 		if f.Source != "conjugation" {
 			continue
@@ -96,7 +101,7 @@ func participles(e kEntry, reflexive bool) []cell {
 		if tags == nil || !isWord(form) {
 			continue
 		}
-		for _, c := range declineParticiple(form, tags, reflexive) {
+		for _, c := range declineParticiple(form, tags, reflexive, pastStem) {
 			if !slices.ContainsFunc(cells, func(x cell) bool { return x.form == c.form && slices.Equal(x.tags, c.tags) }) {
 				cells = append(cells, c)
 			}
@@ -105,11 +110,34 @@ func participles(e kEntry, reflexive bool) []cell {
 	return cells
 }
 
+// pastActiveStem is the stem of the past active participle's cases in -us- when it is not the -ęs form's: an -yti
+// verb's whose past 3rd person singular ends in -ė, its past 1st person singular less -au (dariau: dari-; mačiau:
+// mači-); "" otherwise.
+func pastActiveStem(verb string, conj []cell) string {
+	if !strings.HasSuffix(verb, "yti") {
+		return ""
+	}
+	var first, third string
+	for _, c := range conj {
+		switch {
+		case first == "" && slices.Equal(c.tags, []string{"past", "1per", "sing"}):
+			first = plain(c.form)
+		case third == "" && slices.Equal(c.tags, []string{"past", "3per", "sing"}):
+			third = plain(c.form)
+		}
+	}
+	if !strings.HasSuffix(third, "ė") || !strings.HasSuffix(first, "au") {
+		return ""
+	}
+	return strings.TrimSuffix(first, "au")
+}
+
 var caseGrams = [6]string{"nomn", "gent", "datv", "accs", "ablt", "loc2"}
 
 // declineParticiple is a participle's or gerund's cells: the given form (accented) with its grammemes, and the
-// declined forms (plain) its ending gives.
-func declineParticiple(form string, tags []string, reflexive bool) []cell {
+// declined forms (plain) its ending gives. pastStem, "" for the participle's own, is the stem of the past active
+// participle's cases in -us- (pastActiveStem: dari-, dariusi; the nominatives daręs, darę keep the participle's).
+func declineParticiple(form string, tags []string, reflexive bool, pastStem string) []cell {
 	given := func(extra ...string) []cell {
 		return []cell{{form: form, tags: append(slices.Clone(tags), extra...)}}
 	}
@@ -125,12 +153,15 @@ func declineParticiple(form string, tags []string, reflexive bool) []cell {
 			cell{form: stem + "os", tags: []string{"GRND", "femn", "plur"}})
 	}
 	p := plain(form)
-	var stem string
+	var stem, oblique string
 	var ends *participleEndings
 	switch {
 	case reflexive:
 	case strings.HasSuffix(p, "ęs"):
 		stem, ends = strings.TrimSuffix(p, "ęs"), &pastActive
+		if slices.Equal(tags, []string{"PRTF", "past", "actv"}) && pastStem != "" {
+			oblique = pastStem
+		}
 	case strings.HasSuffix(p, "ntis"):
 		stem, ends = strings.TrimSuffix(p, "tis"), &presentActive
 	case strings.HasSuffix(p, "as") && !strings.HasSuffix(p, "ąs"):
@@ -143,6 +174,9 @@ func declineParticiple(form string, tags []string, reflexive bool) []cell {
 	for col, cg := range [4][2]string{{"masc", "sing"}, {"masc", "plur"}, {"femn", "sing"}, {"femn", "plur"}} {
 		for ci, e := range ends[col] {
 			f := stem + e
+			if oblique != "" && strings.HasPrefix(e, "u") {
+				f = oblique + e
+			}
 			if col == 0 && ci == 0 {
 				f = form // the given nominative, with its accent marks
 			}

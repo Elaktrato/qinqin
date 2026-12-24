@@ -62,17 +62,44 @@ func TestParticipleForms(t *testing.T) {
 }
 
 func TestDeclineParticiple(t *testing.T) {
+	// The cases in -us- of an -yti verb whose past is in -ė take the past 1sg's stem: pasakiau gives pasaki- (#206).
 	got := map[string]string{}
-	for _, c := range declineParticiple("pasãkęs", []string{"PRTF", "past", "actv"}, false) {
+	for _, c := range declineParticiple("pasãkęs", []string{"PRTF", "past", "actv"}, false, "pasaki") {
 		got[strings.Join(c.tags[3:], ",")] = c.form
 	}
-	for tags, want := range map[string]string{"nomn,masc,sing": "pasãkęs", "accs,masc,sing": "pasakusį", "nomn,masc,plur": "pasakę",
-		"loc2,masc,plur": "pasakusiuose", "nomn,femn,sing": "pasakusi", "ablt,femn,plur": "pasakusiomis"} {
+	for tags, want := range map[string]string{"nomn,masc,sing": "pasãkęs", "accs,masc,sing": "pasakiusį", "nomn,masc,plur": "pasakę",
+		"loc2,masc,plur": "pasakiusiuose", "nomn,femn,sing": "pasakiusi", "ablt,femn,plur": "pasakiusiomis"} {
 		if got[tags] != want {
 			t.Errorf("pasakęs %s = %q, want %q", tags, got[tags], want)
 		}
 	}
-	if cs := declineParticiple("jaũtęsis", []string{"PRTF", "past", "actv"}, true); len(cs) != 1 {
+	// participles takes that stem from the conjugation: matyti (mãtė, mačiau) mačiusi, daryti dariusi, statyti
+	// stačiusi; a primary verb keeps the hard stem (nešti: nẽšė, nešiau, nešusi, not nešiusi), and so do a past in -o
+	// (mokinti: mokinau, mokinusi), in -ėjo (turėti: turėjusi) and an -yti verb's past in -ijo (įsigyti: įsigijusi); the
+	// frequentative keeps its own (matydavusi).
+	for _, c := range []struct{ verb, part, past1, past3, femn, notFemn string }{
+		{"matyti", "mãtęs", "mačiau", "mãtė", "mačiusi", "matusi"},
+		{"daryti", "dãręs", "dariau", "dãrė", "dariusi", "darusi"},
+		{"statyti", "stãtęs", "stačiau", "stãtė", "stačiusi", "statusi"},
+		{"nešti", "nẽšęs", "nešiau", "nẽšė", "nešusi", "nešiusi"},
+		{"mokinti", "mókinęs", "mókinau", "mókino", "mokinusi", ""},
+		{"turėti", "turėjęs", "turėjau", "turėjo", "turėjusi", ""},
+		{"įsigyti", "įsigijęs", "įsigijau", "įsigijo", "įsigijusi", ""},
+	} {
+		e := kEntry{Word: c.verb, Forms: []kForm{
+			{Form: c.part, Tags: []string{"active", "participle", "past"}, Source: "conjugation"},
+			{Form: "matýdavęs", Tags: []string{"active", "frequentative", "participle", "past"}, Source: "conjugation"},
+		}}
+		conj := []cell{{form: c.past1, tags: []string{"past", "1per", "sing"}}, {form: c.past3, tags: []string{"past", "3per", "sing"}}}
+		forms := map[string]bool{}
+		for _, cl := range participles(e, false, conj) {
+			forms[cl.form] = true
+		}
+		if !forms[c.femn] || (c.notFemn != "" && forms[c.notFemn]) || !forms["matydavusi"] {
+			t.Errorf("%s: want %s and matydavusi, not %q; got %v", c.verb, c.femn, c.notFemn, forms)
+		}
+	}
+	if cs := declineParticiple("jaũtęsis", []string{"PRTF", "past", "actv"}, true, ""); len(cs) != 1 {
 		t.Errorf("a reflexive participle declined: %v", cs)
 	}
 	if tags := participleTags([]string{"adverbial", "adverbial-manner"}); tags != nil {
