@@ -1,0 +1,54 @@
+{
+	"level": "hsk5",
+	"scoring": "hsk",
+	"choices": 4,
+	"minutes": 35,
+	"shortMinutes": 15,
+	"types": [
+		{
+			"type": "cloze",
+			"items": 2,
+			"short": 1,
+			"instruction": {
+				"zh": "阅读短文，为每个空选出最合适的词语。",
+				"en": "Read the text and choose the best word for each gap.",
+				"de": "Lies den Text und wähle für jede Lücke das passende Wort.",
+				"es": "Lee el texto y elige la palabra más adecuada para cada hueco.",
+				"hr": "Pročitaj tekst i za svaku prazninu odaberi najprikladniju riječ.",
+				"ja": "文章を読んで、それぞれの空欄に最も合う言葉を選んでください。",
+				"ko": "글을 읽고 각 빈칸에 가장 알맞은 단어를 고르세요.",
+				"ms": "Baca teks itu dan pilih perkataan yang paling sesuai bagi setiap tempat kosong."
+			}
+		},
+		{
+			"type": "paragraph-order",
+			"items": 2,
+			"short": 1,
+			"instruction": {
+				"zh": "把下面几个部分排成正确的顺序：依次选出排在第一、第二……的那一部分。",
+				"en": "Put the parts in the right order: for each place in turn, choose the part that goes there.",
+				"de": "Bring die Teile in die richtige Reihenfolge: Wähle für jede Stelle den Teil, der an erster, zweiter usw. Stelle kommt.",
+				"es": "Ordena las partes: para cada posición, elige la parte que va en primer lugar, en segundo, etc.",
+				"hr": "Poredaj dijelove ispravnim redoslijedom: za svako mjesto odaberi dio koji dolazi prvi, drugi i tako dalje.",
+				"ja": "各部分を正しい順番に並べてください。一番目、二番目……の位置に来る部分を順に選んでください。",
+				"ko": "글의 부분들을 순서대로 배열하세요. 각 자리마다 첫 번째, 두 번째…에 올 부분을 고르세요.",
+				"ms": "Susun bahagian-bahagian itu mengikut urutan yang betul: bagi setiap kedudukan, pilih bahagian yang datang pertama, kedua dan seterusnya."
+			}
+		},
+		{
+			"type": "long-text",
+			"items": 4,
+			"short": 1,
+			"instruction": {
+				"zh": "阅读短文，选出正确答案。",
+				"en": "Read the text and choose the right answer to each question.",
+				"de": "Lies den Text und wähle zu jeder Frage die richtige Antwort.",
+				"es": "Lee el texto y elige la respuesta correcta a cada pregunta.",
+				"hr": "Pročitaj tekst i odaberi točan odgovor na svako pitanje.",
+				"ja": "文章を読んで、それぞれの質問の正しい答えを選んでください。",
+				"ko": "글을 읽고 각 질문에 알맞은 답을 고르세요.",
+				"ms": "Baca teks itu dan pilih jawapan yang betul bagi setiap soalan."
+			}
+		}
+	]
+}

@@ -13,7 +13,7 @@ import (
 // choices (sentence-order 4) and an answer among them, no choices and an answer among its item's bank options, or no
 // choices or answer and 1 to 4 accepted answers).
 func FuzzParse(f *testing.F) {
-	for _, level := range []string{"hsk1", "hsk2", "hsk3", "hsk4"} {
+	for _, level := range []string{"hsk1", "hsk2", "hsk3", "hsk4", "hsk5", "hsk6"} {
 		if hsk, err := os.ReadFile("../../../plugins/data/zh-exam-" + level + "/exam.json"); err == nil {
 			f.Add(hsk)
 		}
