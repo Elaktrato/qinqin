@@ -363,6 +363,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Searching by a meaning ranks a word whose meaning holds what you typed as a whole word before one that only holds
+  the letters inside a longer word: `eat` in a Korean workspace finds 먹다 (eat), then 외식하다 (eat out), then 가열하다 (heat);
+  the device, which finds no meaning inside a longer word, ranks the rest the same way. The Korean advanced levels are
+  now called Advanced 1 (the 2,000 most frequent) and Advanced 2, short enough for the level chip.
 - German nouns whose meanings differ in gender or plural show each meaning with its own article and plural: *das
   Gehalt, die Gehälter* is the salary and *der Gehalt, die Gehalte* the content, *die Bank, die Banken* the bank and
   *die Bänke* the bench, *der See* the lake and *die See* the sea. Before, every meaning took the first entry's

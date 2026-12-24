@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "starter/set",
- "note": "The Starter set file format (#214): which files a server accepts. Go: server/internal/starter/contract_test.go (Parse). `valid` false means Parse refuses the file. A word may name the dictionary entry it means by its key (`key`, such as the ru-words key `ко́шка|noun`; the server resolves it first, then the form and reading) and carry a German review gloss (`glossDe`, contract 243) or a Croatian one (`glossHr`, contract 299) beside the English `gloss`; no review gloss is shown.",
+ "note": "The Starter set file format (#214): which files a server accepts. Go: server/internal/starter/contract_test.go (Parse). `valid` false means Parse refuses the file. A word may name the dictionary entry it means by its key (`key`, such as the ru-words key `ко́шка|noun`; the server resolves it first, then the form and reading) and carry a German review gloss (`glossDe`, contract 243) or a Croatian one (`glossHr`, contract 298) beside the English `gloss`; no review gloss is shown.",
  "cases": [
   {
    "name": "a minimal set",
@@ -29,7 +29,7 @@
    "set": { "version": 1, "id": "starter-ru", "language": "ru", "name": "N", "license": "CC-BY-4.0", "attribution": "A", "humanReviewed": false, "words": [{ "form": "кошка", "reading": "ко́шка", "key": "ко́шка|noun", "gloss": "cat", "glossDe": "äääääääääääääääääääääääääääääääääääääääääääääääääää", "picture": { "pack": "images-openmoji", "concept": "1F408", "target": "ко́шка|noun" } }] }
   },
   {
-   "name": "a German word keyed by its form with an English and a Croatian gloss (contract 299)",
+   "name": "a German word keyed by its form with an English and a Croatian gloss (contract 298)",
    "valid": true,
    "set": { "version": 1, "id": "starter-de", "language": "de", "name": "N", "license": "CC-BY-4.0", "attribution": "A", "humanReviewed": false, "words": [{ "form": "Katze", "key": "Katze", "gloss": "cat", "glossHr": "mačka", "picture": { "pack": "images-openmoji", "concept": "1F408", "target": "Katze" } }] }
   },

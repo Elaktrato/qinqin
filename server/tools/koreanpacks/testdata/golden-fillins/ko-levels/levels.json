@@ -29,13 +29,13 @@
 			]
 		},
 		{
-			"name": "Advanced: the most frequent 2,000",
+			"name": "Advanced 1",
 			"entries": [
 				{"form":"먹다","reading":"먹따","key":"krdict:15983"}
 			]
 		},
 		{
-			"name": "Advanced: the rest",
+			"name": "Advanced 2",
 			"entries": [
 				{"form":"배","reading":"배","key":"krdict:15901"},
 				{"form":"가감하다","reading":"가감하다","key":"krdict:14956"},

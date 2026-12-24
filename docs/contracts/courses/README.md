@@ -119,7 +119,7 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
   carries it as `meaning`, absent when the course names none. A lesson shows it in the interface language, else
   in English (a course's meaning wins over a dictionary gloss in the interface language: it is there because the
   entry's first sense is not the one the unit means).
-  A `form|reading` word's reading is served as the unit word's **`pin`** (contract 298), absent otherwise: the card
+  A `form|reading` word's reading is served as the unit word's **`pin`** (contract 297), absent otherwise: the card
   the course adds for the word is pinned to it (only that reading's meanings; for a German noun that article line's
   article and plural, `Gehalt|das Gehalt, die Gehälter`), and a lesson glosses it with that reading's first meaning.
   A German article line also names the entry's one article line with the same plural, as dictionaries differ in the
