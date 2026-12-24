@@ -196,8 +196,49 @@ func TestHealthReadsTheHandedSettings(t *testing.T) {
 	}
 }
 
-// The dashboard shows the counts of a quick run of the last five minutes rather than running the checks at every
-// visit: a change the checks would see shows after five minutes, or at once after the Health page runs them.
+// dashboardHealth is the dashboard's health counts: nil when no quick run of the last five minutes is kept (then
+// healthRecent is false and the counts are zeros).
+func dashboardHealth(t *testing.T, base string, owner string) *doctor.Summary {
+	t.Helper()
+	r := doJSON(t, "GET", base, "/api/admin/dashboard", owner, nil)
+	var out struct {
+		Health doctor.Summary `json:"health"`
+		Recent bool           `json:"healthRecent"`
+	}
+	if r.StatusCode != 200 {
+		t.Fatalf("dashboard = %d", r.StatusCode)
+	}
+	decodeJSON(t, r, &out)
+	if !out.Recent {
+		if out.Health != (doctor.Summary{}) {
+			t.Errorf("no recent run, but counts %+v", out.Health)
+		}
+		return nil
+	}
+	return &out.Health
+}
+
+// runHealth runs the Health route (fast: without the slow checks) and answers its report and pending checks.
+func runHealth(t *testing.T, base string, owner string, fast bool) (doctor.Report, []string) {
+	t.Helper()
+	path := "/api/admin/health"
+	if fast {
+		path += "?fast=1"
+	}
+	r := doJSON(t, "GET", base, path, owner, nil)
+	var out struct {
+		Report  doctor.Report `json:"report"`
+		Pending []string      `json:"pending"`
+	}
+	if r.StatusCode != 200 {
+		t.Fatalf("health = %d", r.StatusCode)
+	}
+	decodeJSON(t, r, &out)
+	return out.Report, out.Pending
+}
+
+// The dashboard never runs the checks: it shows the counts of a quick run of the last five minutes (the Health
+// page's), else zeros with healthRecent false, and the page asks the Health route. A fast run keeps no counts.
 func TestDashboardReusesRecentHealthCounts(t *testing.T) {
 	db := dbtest.Open(t)
 	var mu sync.Mutex
@@ -206,78 +247,69 @@ func TestDashboardReusesRecentHealthCounts(t *testing.T) {
 	ts := newTestServer(db, api.New(db, t.TempDir(), nil, api.WithClock(clock), api.WithHealthDial(offlineDial), api.WithPackRoots([]string{t.TempDir()})))
 	t.Cleanup(ts.Close)
 	owner := registerUser(t, ts.URL, "owner", "")
-	counts := func() doctor.Summary {
-		t.Helper()
-		r := doJSON(t, "GET", ts.URL, "/api/admin/dashboard", owner, nil)
-		var out struct {
-			Health doctor.Summary `json:"health"`
-		}
-		if r.StatusCode != 200 {
-			t.Fatalf("dashboard = %d", r.StatusCode)
-		}
-		decodeJSON(t, r, &out)
-		return out.Health
+	if got := dashboardHealth(t, ts.URL, owner); got != nil {
+		t.Fatalf("before any run: %+v, want none recent", got)
 	}
-	first := counts()
+	rep, pending := runHealth(t, ts.URL, owner, false)
+	if len(pending) != 0 {
+		t.Errorf("a full run left %v pending", pending)
+	}
+	first := rep.Summary
+	if got := dashboardHealth(t, ts.URL, owner); got == nil || *got != first {
+		t.Fatalf("after the Health page: %+v, want %+v", got, first)
+	}
 	// A public address the request does not reach the server by: one more warning for the checks.
 	if _, err := db.Exec(`INSERT INTO smtp_settings (id, host, port, tls_mode, from_address, public_url, updated_at)
 		VALUES (1, 'smtp.example.org', 587, 'starttls', 'qq@example.org', 'https://qq.example.org', 't')`); err != nil {
 		t.Fatal(err)
 	}
-	if got := counts(); got != first {
+	if got := dashboardHealth(t, ts.URL, owner); got == nil || *got != first {
 		t.Errorf("within five minutes: %+v, want the kept %+v", got, first)
 	}
 	mu.Lock()
 	now = now.Add(5 * time.Minute)
 	mu.Unlock()
-	later := counts()
-	if later == first {
-		t.Fatalf("after five minutes: still %+v", later)
+	if got := dashboardHealth(t, ts.URL, owner); got != nil {
+		t.Errorf("after five minutes: %+v, want none recent", got)
 	}
+	rep, _ = runHealth(t, ts.URL, owner, false)
+	if rep.Summary == first {
+		t.Fatalf("the checks did not see the change: %+v", rep.Summary)
+	}
+	later := rep.Summary
+	// A fast run leaves the slow checks out, names them, and keeps no counts.
 	if _, err := db.Exec(`DELETE FROM smtp_settings`); err != nil {
 		t.Fatal(err)
 	}
-	if got := counts(); got != later {
-		t.Errorf("kept again: %+v, want %+v", got, later)
+	fast, pending := runHealth(t, ts.URL, owner, true)
+	if !slices.Equal(pending, doctor.SlowChecks) {
+		t.Errorf("fast pending %v, want %v", pending, doctor.SlowChecks)
 	}
-	r := doJSON(t, "GET", ts.URL, "/api/admin/health", owner, nil)
-	r.Body.Close()
-	if got := counts(); got != first {
-		t.Errorf("after the Health page ran the checks: %+v, want %+v", got, first)
+	for _, f := range fast.Findings {
+		if slices.Contains(doctor.SlowChecks, f.Check) {
+			t.Errorf("a fast run reported the slow check %s", f.Check)
+		}
+	}
+	if got := dashboardHealth(t, ts.URL, owner); got == nil || *got != later {
+		t.Errorf("after a fast run: %+v, want the kept %+v", got, later)
 	}
 }
 
 // A pack change (the package builder's kick) ends the reuse: while the builder has work, and after it, the dashboard
-// runs the checks again.
+// shows no counts.
 func TestDashboardHealthCountsFollowPackChanges(t *testing.T) {
 	db := dbtest.Open(t)
 	b := datapkg.NewBuilder(datapkg.Registry{DB: db, Dir: filepath.Join(t.TempDir(), "packages")}, t.Logf)
 	ts := newTestServer(db, api.New(db, t.TempDir(), nil, api.WithPackages(b), api.WithHealthDial(offlineDial), api.WithPackRoots([]string{t.TempDir()})))
 	t.Cleanup(ts.Close)
 	owner := registerUser(t, ts.URL, "owner", "")
-	counts := func() doctor.Summary {
-		t.Helper()
-		r := doJSON(t, "GET", ts.URL, "/api/admin/dashboard", owner, nil)
-		var out struct {
-			Health doctor.Summary `json:"health"`
-		}
-		if r.StatusCode != 200 {
-			t.Fatalf("dashboard = %d", r.StatusCode)
-		}
-		decodeJSON(t, r, &out)
-		return out.Health
-	}
-	first := counts()
-	if _, err := db.Exec(`INSERT INTO smtp_settings (id, host, port, tls_mode, from_address, public_url, updated_at)
-		VALUES (1, 'smtp.example.org', 587, 'starttls', 'qq@example.org', 'https://qq.example.org', 't')`); err != nil {
-		t.Fatal(err)
-	}
-	if got := counts(); got != first {
-		t.Fatalf("no pack changed: %+v, want the kept %+v", got, first)
+	rep, _ := runHealth(t, ts.URL, owner, false)
+	if got := dashboardHealth(t, ts.URL, owner); got == nil || *got != rep.Summary {
+		t.Fatalf("no pack changed: %+v, want the kept %+v", got, rep.Summary)
 	}
 	// The builder is not running here, so the kicked reconcile stays queued: the builder is busy.
 	b.KickReconcile()
-	if got := counts(); got == first {
-		t.Errorf("after a pack change: still the kept %+v", got)
+	if got := dashboardHealth(t, ts.URL, owner); got != nil {
+		t.Errorf("after a pack change: %+v, want none recent", got)
 	}
 }

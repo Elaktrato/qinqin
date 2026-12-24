@@ -2,6 +2,7 @@
 // totals only: no answer holds a user, a name or content.
 import { api } from './client';
 import type { StorageCategory } from './adminStorage';
+import { getHealth } from './adminHealth';
 
 export type DashboardDays = 30 | 90;
 
@@ -12,6 +13,12 @@ export interface DashboardDay {
 	reviews: number;
 	signUps: number;
 	journalEntries: number;
+}
+
+export interface DashboardHealth {
+	ok: number;
+	warning: number;
+	problem: number;
 }
 
 export interface DashboardAnswer {
@@ -27,7 +34,9 @@ export interface DashboardAnswer {
 		walBytes: number;
 		categories: { id: StorageCategory; bytes: number }[];
 	} | null;
-	health: { ok: number; warning: number; problem: number };
+	/** The counts of a health run of the last five minutes when healthRecent; else zeros, and dashboardHealth runs one. */
+	health: DashboardHealth;
+	healthRecent: boolean;
 	jobs: {
 		maintenance: boolean;
 		inactivityPolicy: boolean;
@@ -55,6 +64,12 @@ export interface DashboardAnswer {
 /** GET /api/admin/dashboard?days=. */
 export function getDashboard(days: DashboardDays): Promise<DashboardAnswer> {
 	return api<DashboardAnswer, 'GET /api/admin/dashboard'>(`/api/admin/dashboard?days=${days}`);
+}
+
+/** The dashboard's health counts: its own, else those of a run of the Health checks now (which the next dashboard
+ * then reuses for five minutes). */
+export async function dashboardHealth(answer: DashboardAnswer, signal?: AbortSignal): Promise<DashboardHealth> {
+	return answer.healthRecent ? answer.health : (await getHealth(false, signal)).report.summary;
 }
 
 /** A group's dashboard (#382, docs/contracts/dashboard/group.json): totals over its active members, for its admins. */
