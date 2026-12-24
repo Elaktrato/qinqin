@@ -11,6 +11,7 @@
 import type { EntryBaseRow } from '#lib/api/types.ts';
 import { foldedPersonsOf, parseConjugation, pronounsOf, type Person } from '#lib/entry/inflection.ts';
 import { hangulJamo } from '#lib/languages/hangul.ts';
+import { jamoKeys } from '#lib/languages/hangulInput.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { foldYo, stripReading, wordStress } from '#lib/languages/stress.ts';
 import type { DrillAnswer } from '#lib/studycore/drills.ts';
@@ -52,8 +53,9 @@ const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/
  * with ё as е; Lithuanian accents). Spanish and Portuguese accents are spelling and stay.
  */
 export function foldTyped(language: string, text: string): string {
-	// Korean: Hangul typed as separate letters (ㅁㅓㄱㅇㅓㅇㅛ) compares as the syllables it spells; spaces never count.
-	if (primary(language) === 'ko') return hangulJamo(text.normalize('NFC')).replace(/[\s.!]+/gu, '');
+	// Korean: Hangul typed as separate letters (ㅁㅓㄱㅇㅓㅇㅛ, ㅇㅗㅏㅇㅛ) compares as the syllables it spells, a compound
+	// vowel or final cluster as its two keys; spaces never count.
+	if (primary(language) === 'ko') return jamoKeys(hangulJamo(text.normalize('NFC'))).replace(/[\s.!]+/gu, '');
 	const stripped = stripReading(language, text.normalize('NFC'));
 	return (primary(language) === 'ru' ? foldYo(stripped) : stripped)
 		.toLowerCase()

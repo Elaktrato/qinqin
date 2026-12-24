@@ -296,20 +296,10 @@
 		]
 	},
 	"articles": {
-		"m": [
-			"o",
-			"os"
-		],
-		"f": [
-			"a",
-			"as"
-		]
+		"m": ["o", "os"],
+		"f": ["a", "as"]
 	},
-	"verbTenses": [
-		"present",
-		"preterite",
-		"imperfect"
-	],
+	"verbTenses": ["present", "preterite", "imperfect"],
 	"verbFrames": {
 		"present": {
 			"1s": "eu ___",

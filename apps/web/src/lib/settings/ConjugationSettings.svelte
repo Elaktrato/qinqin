@@ -13,8 +13,9 @@
 	import Section from '#lib/ui/Section.svelte';
 
 	// Settings > Study > Conjugation (#178): one switch per form family of the conjugation drill (Practice): a
-	// Japanese workspace's form families, a German, Spanish, Portuguese, Russian or Lithuanian workspace's tenses. Stored in the workspace's settings (`conjugation.families`, synced, part of a backup); the
-	// rules are lib/exercises/conjugationSettings.ts and docs/contracts/conjugation/.
+	// Japanese workspace's form families, a Korean workspace's speech levels and connecting forms, a German, Spanish,
+	// Portuguese, Russian or Lithuanian workspace's tenses. Stored in the workspace's settings (`conjugation.families`,
+	// synced, part of a backup); the rules are lib/exercises/conjugationSettings.ts and docs/contracts/conjugation/.
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
 	const language = $derived(workspace?.language ?? '');

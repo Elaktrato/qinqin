@@ -26,8 +26,8 @@ Blocking, decided by the adjudicator and applied:
 
 - **Frames.** У меня́ нет ___ / Я скуча́ю по ___ / Я ви́жу ___ / Я интересу́юсь ___ were odd for many nouns (по +
   dative reads as fixed phrases: по телефо́ну, по де́лу; Я ви́жу fails for власть, па́мять, пого́да and time words;
-  Я интересу́юсь for objects). New: **Э́то для ___. / Мы ра́ды ___. / Расскажи́ про ___. / Что с ___? / Мы говори́м о
-  ___.**, the same for every noun, with a с/со rule beside о/об, both shown already adjusted in the question.
+  Я интересу́юсь for objects). New: **Э́то для \___. / Мы ра́ды \___. / Расскажи́ про \___. / Что с \___? / Мы говори́м о
+  \___.**, the same for every noun, with a с/со rule beside о/об, both shown already adjusted in the question.
 - **One right form.** "Every form of the cell is right" made a variant spelled like another case's button right
   (но́су, ра́зу, со́ку for the genitive). Now only the first form counts; for the genitive and the prepositional a form
   in -у/-ю (partitive, locative) never counts; a prepositional whose forms differ only in stress takes the dative's

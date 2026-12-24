@@ -21,7 +21,8 @@ export const SAMPLE_DRILL = 'sample';
 /** The languages of each drill, by drill id (the registered ones and the sample harness). */
 export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => boolean>> = Object.freeze({
 	'tone-pairs': hasToneSettings,
-	// Japanese (the server conjugates) and the languages whose verbs have conjugation tables (de, es, pt, ru, lt).
+	// Japanese (the server conjugates), Korean (by rule) and the languages whose verbs have conjugation tables (de, es,
+	// pt, ru, lt).
 	conjugation: hasConjugationSettings,
 	// The Chinese languages (zh, zh-Hant): the languages with tones, as the tone settings.
 	'measure-words': hasToneSettings,

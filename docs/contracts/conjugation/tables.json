@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "conjugation/tables",
- "note": "The conjugation drill in a language with conjugation tables (web only: apps/web/src/lib/features/practice/conjugation/tables.ts, lib/exercises/conjugationSettings.ts). families: per language (primary subtag) the tenses Settings lists, in order, and those on at the start (the workspace-settings key conjugation.families, settings.json's rules). check: a typed answer in a language against a cell's forms (the first is shown): canonical, accepted (another form of the cell) or wrong; compared without case, with white space collapsed, without a final . or !, without the in-word marks the language's profile folds (Russian stress marks, ё as е; Lithuanian accent marks); Spanish and Portuguese accents and the letters' own marks (ė, ü) count. words: an entry (written, readings, attrs) with the tenses switched on, and the tenses and persons the drill asks (a Portuguese vós is folded, never asked; a tense not switched on, or a word that is not a verb, gives none: null). questions: the person and the mode of the next question of a verb × tense from the number of the item's answers and the last grade (recognise first and after a wrong answer, produce otherwise; produce only when every person has the same form). korean: the Korean drill (conjugation/korean.ts), forms built by rule from a verb's class (politeForms/conjugate.ts, the classes of grammarData/ko.json): families and defaults; forms: per family the slots asked in turn (polite 해요체 and formal 합니다체: present, past; connective: and -고, so -아서/-어서), the formal present -ㅂ니다 after a vowel or for a dropped final ㄹ, else -습니다, the formal past the polite past with -습니다 for -어요; classOf: the listed class, else 하 for a word in -하다, else none (null, not asked); check: compared as jamo, without spaces and a final . or !, so a typed form in compatibility jamo or split syllables is the same; words: the slots asked with the families switched on (none switched on: null).",
+ "note": "The conjugation drill in a language with conjugation tables (web only: apps/web/src/lib/features/practice/conjugation/tables.ts, lib/exercises/conjugationSettings.ts). families: per language (primary subtag) the tenses Settings lists, in order, and those on at the start (the workspace-settings key conjugation.families, settings.json's rules). check: a typed answer in a language against a cell's forms (the first is shown): canonical, accepted (another form of the cell) or wrong; compared without case, with white space collapsed, without a final . or !, without the in-word marks the language's profile folds (Russian stress marks, ё as е; Lithuanian accent marks); Spanish and Portuguese accents and the letters' own marks (ė, ü) count. words: an entry (written, readings, attrs) with the tenses switched on, and the tenses and persons the drill asks (a Portuguese vós is folded, never asked; a tense not switched on, or a word that is not a verb, gives none: null). questions: the person and the mode of the next question of a verb × tense from the number of the item's answers and the last grade (recognise first and after a wrong answer, produce otherwise; produce only when every person has the same form). korean: the Korean drill (conjugation/korean.ts), forms built by rule from a verb's class (politeForms/conjugate.ts, the classes of grammarData/ko.json): families and defaults; forms: per family the slots asked in turn (polite 해요체 and formal 합니다체: present, past; connective: and -고, so -아서/-어서), the formal present -ㅂ니다 after a vowel or for a dropped final ㄹ, else -습니다, the formal past the polite past with -습니다 for -어요; classOf: the listed class, else 하 for a word in -하다, else none (null, not asked); check: compared as jamo, a compound vowel or final cluster as its two keys (ㅘ as ㅗㅏ, ㄵ as ㄴㅈ), without spaces and a final . or !, so letters typed one by one are the syllables they spell; words: the slots asked with the families switched on (none switched on: null).",
  "families": {
   "de": {
    "families": [
@@ -801,6 +801,22 @@
     "typed": "ㅁㅓㄱㅇㅓㅆㅇㅓㅇㅛ",
     "forms": [
      "먹었어요"
+    ],
+    "verdict": "canonical"
+   },
+   {
+    "name": "a compound vowel typed as its two keys",
+    "typed": "ㅇㅗㅏㅇㅛ",
+    "forms": [
+     "와요"
+    ],
+    "verdict": "canonical"
+   },
+   {
+    "name": "a final cluster typed as its two keys",
+    "typed": "ㅇㅏㄴㅈㄱㅗ",
+    "forms": [
+     "앉고"
     ],
     "verdict": "canonical"
    },

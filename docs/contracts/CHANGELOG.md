@@ -11,7 +11,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (`conjugation.families`) are `polite` (해요체) and `formal` (합니다체), on at the start, and `connective` (-고,
   -아서/-어서), off; their slots (`present`, `past`; `and`, `so`) take turns as a table language's persons. The forms
   are built by rule from a verb's class (the Korean drill data's list, else 하 for a word in -하다); a typed answer is
-  compared as jamo without spaces. Item keys `<entryId>:<family>` (`1234:formal`); the answers are `drill.conjugation`
+  compared as jamo (compound vowels and final clusters as their two keys) without spaces. Item keys `<entryId>:<family>` (`1234:formal`); the answers are `drill.conjugation`
   events as before (`drills/drills.json` unchanged).
 
 ## Pinyin over every word on HSK 1 and 2 papers (contract 288)

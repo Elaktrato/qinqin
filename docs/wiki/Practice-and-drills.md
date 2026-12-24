@@ -131,7 +131,7 @@ has an item per family you switch on in Settings → Study → More study option
 
 A **new** item, or one you just got wrong, shows a form (더워요) and asks which it is. After that you **type the form**
 for the tense or ending shown and press Enter or **Check**; **Show choices** offers the forms to pick from (Hard when
-right). Spaces and a final full stop do not count, and letters typed one by one (ㄷㅓㅇㅝㅇㅛ) count as the syllables
+right). Spaces and a final full stop do not count, and letters typed one by one (ㄷㅓㅇㅜㅓㅇㅛ) count as the syllables
 they spell.
 
 ## Measure words (Chinese)

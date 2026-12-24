@@ -115,9 +115,10 @@
 </div>
 
 {#if data.mode === 'produce'}
-	<p class="frame" {lang} data-testid="conjugation-frame">
+	<!-- A Korean slot label is interface text; a table language's pronoun is a study-language word. -->
+	<p class="frame" lang={korean ? undefined : lang} data-testid="conjugation-frame">
 		{@render inWord(pronoun)}
-		{#if answered && verdict !== null}<strong>{@render inWord(shown)}</strong>{:else}<span
+		{#if answered && verdict !== null}<strong {lang}>{@render inWord(shown)}</strong>{:else}<span
 				class="gap"
 				aria-label={t('practice.verbForms.gap')}
 			>
@@ -176,7 +177,7 @@
 		{answered}
 		right={picked !== '' && recognise.right.includes(picked) ? picked : (recognise.right[0] ?? null)}
 		{picked}
-		{lang}
+		lang={korean ? undefined : lang}
 		onpick={choosePerson}
 	/>
 {/if}
@@ -184,7 +185,7 @@
 {#if answered && verdict !== null}
 	<p class="verdict" class:wrong={verdict === 'wrong'} role="status">
 		{#if verdict === 'wrong' && data.mode === 'recognise' && korean}
-			{t('practice.conjugation.wrongForm', { form: recognise.right.map(pronounLabel).join(' / ') })}
+			{t('practice.conjugation.wrong', { answer: recognise.right.map(pronounLabel).join(' / ') })}
 		{:else if verdict === 'wrong' && data.mode === 'recognise'}
 			{t('practice.conjugation.wrongPerson', { pronoun: recognise.right.map(pronounLabel).join(' / ') })}
 		{:else if verdict === 'wrong'}

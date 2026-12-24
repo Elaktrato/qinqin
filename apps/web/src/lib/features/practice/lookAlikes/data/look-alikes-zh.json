@@ -6,12 +6,8 @@
 	"language": "zh",
 	"characters": {
 		"未": {
-			"pinyin": [
-				"wèi"
-			],
-			"bopomofo": [
-				"ㄨㄟˋ"
-			],
+			"pinyin": ["wèi"],
+			"bopomofo": ["ㄨㄟˋ"],
 			"meaning": "not yet",
 			"strokes": 5,
 			"example": {
@@ -23,12 +19,8 @@
 			}
 		},
 		"末": {
-			"pinyin": [
-				"mò"
-			],
-			"bopomofo": [
-				"ㄇㄛˋ"
-			],
+			"pinyin": ["mò"],
+			"bopomofo": ["ㄇㄛˋ"],
 			"meaning": "end; tip",
 			"strokes": 5,
 			"example": {
@@ -40,12 +32,8 @@
 			}
 		},
 		"己": {
-			"pinyin": [
-				"jǐ"
-			],
-			"bopomofo": [
-				"ㄐㄧˇ"
-			],
+			"pinyin": ["jǐ"],
+			"bopomofo": ["ㄐㄧˇ"],
 			"meaning": "oneself",
 			"strokes": 3,
 			"example": {
@@ -56,12 +44,8 @@
 			}
 		},
 		"已": {
-			"pinyin": [
-				"yǐ"
-			],
-			"bopomofo": [
-				"ㄧˇ"
-			],
+			"pinyin": ["yǐ"],
+			"bopomofo": ["ㄧˇ"],
 			"meaning": "already",
 			"strokes": 3,
 			"example": {
@@ -73,12 +57,8 @@
 			}
 		},
 		"人": {
-			"pinyin": [
-				"rén"
-			],
-			"bopomofo": [
-				"ㄖㄣˊ"
-			],
+			"pinyin": ["rén"],
+			"bopomofo": ["ㄖㄣˊ"],
 			"meaning": "person",
 			"strokes": 2,
 			"example": {
@@ -89,12 +69,8 @@
 			}
 		},
 		"入": {
-			"pinyin": [
-				"rù"
-			],
-			"bopomofo": [
-				"ㄖㄨˋ"
-			],
+			"pinyin": ["rù"],
+			"bopomofo": ["ㄖㄨˋ"],
 			"meaning": "to enter",
 			"strokes": 2,
 			"example": {
@@ -105,12 +81,8 @@
 			}
 		},
 		"八": {
-			"pinyin": [
-				"bā"
-			],
-			"bopomofo": [
-				"ㄅㄚ"
-			],
+			"pinyin": ["bā"],
+			"bopomofo": ["ㄅㄚ"],
 			"meaning": "eight",
 			"strokes": 2,
 			"example": {
@@ -121,12 +93,8 @@
 			}
 		},
 		"土": {
-			"pinyin": [
-				"tǔ"
-			],
-			"bopomofo": [
-				"ㄊㄨˇ"
-			],
+			"pinyin": ["tǔ"],
+			"bopomofo": ["ㄊㄨˇ"],
 			"meaning": "earth; soil",
 			"strokes": 3,
 			"example": {
@@ -137,12 +105,8 @@
 			}
 		},
 		"士": {
-			"pinyin": [
-				"shì"
-			],
-			"bopomofo": [
-				"ㄕˋ"
-			],
+			"pinyin": ["shì"],
+			"bopomofo": ["ㄕˋ"],
 			"meaning": "scholar; soldier",
 			"strokes": 3,
 			"example": {
@@ -154,12 +118,8 @@
 			}
 		},
 		"鸟": {
-			"pinyin": [
-				"niǎo"
-			],
-			"bopomofo": [
-				"ㄋㄧㄠˇ"
-			],
+			"pinyin": ["niǎo"],
+			"bopomofo": ["ㄋㄧㄠˇ"],
 			"meaning": "bird",
 			"strokes": 5,
 			"example": {
@@ -170,12 +130,8 @@
 			}
 		},
 		"乌": {
-			"pinyin": [
-				"wū"
-			],
-			"bopomofo": [
-				"ㄨ"
-			],
+			"pinyin": ["wū"],
+			"bopomofo": ["ㄨ"],
 			"meaning": "crow; black",
 			"strokes": 4,
 			"example": {
@@ -186,12 +142,8 @@
 			}
 		},
 		"鳥": {
-			"pinyin": [
-				"niǎo"
-			],
-			"bopomofo": [
-				"ㄋㄧㄠˇ"
-			],
+			"pinyin": ["niǎo"],
+			"bopomofo": ["ㄋㄧㄠˇ"],
 			"meaning": "bird",
 			"strokes": 11,
 			"example": {
@@ -202,12 +154,8 @@
 			}
 		},
 		"烏": {
-			"pinyin": [
-				"wū"
-			],
-			"bopomofo": [
-				"ㄨ"
-			],
+			"pinyin": ["wū"],
+			"bopomofo": ["ㄨ"],
 			"meaning": "crow; black",
 			"strokes": 10,
 			"example": {
@@ -218,12 +166,8 @@
 			}
 		},
 		"天": {
-			"pinyin": [
-				"tiān"
-			],
-			"bopomofo": [
-				"ㄊㄧㄢ"
-			],
+			"pinyin": ["tiān"],
+			"bopomofo": ["ㄊㄧㄢ"],
 			"meaning": "sky; day",
 			"strokes": 4,
 			"example": {
@@ -235,12 +179,8 @@
 			}
 		},
 		"夫": {
-			"pinyin": [
-				"fū"
-			],
-			"bopomofo": [
-				"ㄈㄨ"
-			],
+			"pinyin": ["fū"],
+			"bopomofo": ["ㄈㄨ"],
 			"meaning": "man; husband",
 			"strokes": 4,
 			"example": {
@@ -251,12 +191,8 @@
 			}
 		},
 		"大": {
-			"pinyin": [
-				"dà"
-			],
-			"bopomofo": [
-				"ㄉㄚˋ"
-			],
+			"pinyin": ["dà"],
+			"bopomofo": ["ㄉㄚˋ"],
 			"meaning": "big",
 			"strokes": 3,
 			"example": {
@@ -267,12 +203,8 @@
 			}
 		},
 		"太": {
-			"pinyin": [
-				"tài"
-			],
-			"bopomofo": [
-				"ㄊㄞˋ"
-			],
+			"pinyin": ["tài"],
+			"bopomofo": ["ㄊㄞˋ"],
 			"meaning": "too; extremely",
 			"strokes": 4,
 			"example": {
@@ -284,12 +216,8 @@
 			}
 		},
 		"犬": {
-			"pinyin": [
-				"quǎn"
-			],
-			"bopomofo": [
-				"ㄑㄩㄢˇ"
-			],
+			"pinyin": ["quǎn"],
+			"bopomofo": ["ㄑㄩㄢˇ"],
 			"meaning": "dog",
 			"strokes": 4,
 			"example": {
@@ -300,12 +228,8 @@
 			}
 		},
 		"王": {
-			"pinyin": [
-				"wáng"
-			],
-			"bopomofo": [
-				"ㄨㄤˊ"
-			],
+			"pinyin": ["wáng"],
+			"bopomofo": ["ㄨㄤˊ"],
 			"meaning": "king",
 			"strokes": 4,
 			"example": {
@@ -317,12 +241,8 @@
 			}
 		},
 		"玉": {
-			"pinyin": [
-				"yù"
-			],
-			"bopomofo": [
-				"ㄩˋ"
-			],
+			"pinyin": ["yù"],
+			"bopomofo": ["ㄩˋ"],
 			"meaning": "jade",
 			"strokes": 5,
 			"example": {
@@ -333,12 +253,8 @@
 			}
 		},
 		"主": {
-			"pinyin": [
-				"zhǔ"
-			],
-			"bopomofo": [
-				"ㄓㄨˇ"
-			],
+			"pinyin": ["zhǔ"],
+			"bopomofo": ["ㄓㄨˇ"],
 			"meaning": "master; main",
 			"strokes": 5,
 			"example": {
@@ -349,12 +265,8 @@
 			}
 		},
 		"刀": {
-			"pinyin": [
-				"dāo"
-			],
-			"bopomofo": [
-				"ㄉㄠ"
-			],
+			"pinyin": ["dāo"],
+			"bopomofo": ["ㄉㄠ"],
 			"meaning": "knife",
 			"strokes": 2,
 			"example": {
@@ -365,12 +277,8 @@
 			}
 		},
 		"力": {
-			"pinyin": [
-				"lì"
-			],
-			"bopomofo": [
-				"ㄌㄧˋ"
-			],
+			"pinyin": ["lì"],
+			"bopomofo": ["ㄌㄧˋ"],
 			"meaning": "strength",
 			"strokes": 2,
 			"example": {
@@ -381,12 +289,8 @@
 			}
 		},
 		"刃": {
-			"pinyin": [
-				"rèn"
-			],
-			"bopomofo": [
-				"ㄖㄣˋ"
-			],
+			"pinyin": ["rèn"],
+			"bopomofo": ["ㄖㄣˋ"],
 			"meaning": "blade; edge",
 			"strokes": 3,
 			"example": {
@@ -397,12 +301,8 @@
 			}
 		},
 		"午": {
-			"pinyin": [
-				"wǔ"
-			],
-			"bopomofo": [
-				"ㄨˇ"
-			],
+			"pinyin": ["wǔ"],
+			"bopomofo": ["ㄨˇ"],
 			"meaning": "noon",
 			"strokes": 4,
 			"example": {
@@ -413,12 +313,8 @@
 			}
 		},
 		"牛": {
-			"pinyin": [
-				"niú"
-			],
-			"bopomofo": [
-				"ㄋㄧㄡˊ"
-			],
+			"pinyin": ["niú"],
+			"bopomofo": ["ㄋㄧㄡˊ"],
 			"meaning": "cow; ox",
 			"strokes": 4,
 			"example": {
@@ -429,12 +325,8 @@
 			}
 		},
 		"千": {
-			"pinyin": [
-				"qiān"
-			],
-			"bopomofo": [
-				"ㄑㄧㄢ"
-			],
+			"pinyin": ["qiān"],
+			"bopomofo": ["ㄑㄧㄢ"],
 			"meaning": "thousand",
 			"strokes": 3,
 			"example": {
@@ -445,14 +337,8 @@
 			}
 		},
 		"干": {
-			"pinyin": [
-				"gān",
-				"gàn"
-			],
-			"bopomofo": [
-				"ㄍㄢ",
-				"ㄍㄢˋ"
-			],
+			"pinyin": ["gān", "gàn"],
+			"bopomofo": ["ㄍㄢ", "ㄍㄢˋ"],
 			"meaning": "dry; to do",
 			"strokes": 3,
 			"example": {
@@ -463,12 +349,8 @@
 			}
 		},
 		"于": {
-			"pinyin": [
-				"yú"
-			],
-			"bopomofo": [
-				"ㄩˊ"
-			],
+			"pinyin": ["yú"],
+			"bopomofo": ["ㄩˊ"],
 			"meaning": "at; in",
 			"strokes": 3,
 			"example": {
@@ -479,12 +361,8 @@
 			}
 		},
 		"目": {
-			"pinyin": [
-				"mù"
-			],
-			"bopomofo": [
-				"ㄇㄨˋ"
-			],
+			"pinyin": ["mù"],
+			"bopomofo": ["ㄇㄨˋ"],
 			"meaning": "eye",
 			"strokes": 5,
 			"example": {
@@ -496,12 +374,8 @@
 			}
 		},
 		"自": {
-			"pinyin": [
-				"zì"
-			],
-			"bopomofo": [
-				"ㄗˋ"
-			],
+			"pinyin": ["zì"],
+			"bopomofo": ["ㄗˋ"],
 			"meaning": "self; from",
 			"strokes": 6,
 			"example": {
@@ -513,12 +387,8 @@
 			}
 		},
 		"白": {
-			"pinyin": [
-				"bái"
-			],
-			"bopomofo": [
-				"ㄅㄞˊ"
-			],
+			"pinyin": ["bái"],
+			"bopomofo": ["ㄅㄞˊ"],
 			"meaning": "white",
 			"strokes": 5,
 			"example": {
@@ -529,12 +399,8 @@
 			}
 		},
 		"百": {
-			"pinyin": [
-				"bǎi"
-			],
-			"bopomofo": [
-				"ㄅㄞˇ"
-			],
+			"pinyin": ["bǎi"],
+			"bopomofo": ["ㄅㄞˇ"],
 			"meaning": "hundred",
 			"strokes": 6,
 			"example": {
@@ -545,12 +411,8 @@
 			}
 		},
 		"贝": {
-			"pinyin": [
-				"bèi"
-			],
-			"bopomofo": [
-				"ㄅㄟˋ"
-			],
+			"pinyin": ["bèi"],
+			"bopomofo": ["ㄅㄟˋ"],
 			"meaning": "shell",
 			"strokes": 4,
 			"example": {
@@ -561,12 +423,8 @@
 			}
 		},
 		"见": {
-			"pinyin": [
-				"jiàn"
-			],
-			"bopomofo": [
-				"ㄐㄧㄢˋ"
-			],
+			"pinyin": ["jiàn"],
+			"bopomofo": ["ㄐㄧㄢˋ"],
 			"meaning": "to see",
 			"strokes": 4,
 			"example": {
@@ -577,12 +435,8 @@
 			}
 		},
 		"貝": {
-			"pinyin": [
-				"bèi"
-			],
-			"bopomofo": [
-				"ㄅㄟˋ"
-			],
+			"pinyin": ["bèi"],
+			"bopomofo": ["ㄅㄟˋ"],
 			"meaning": "shell",
 			"strokes": 7,
 			"example": {
@@ -593,12 +447,8 @@
 			}
 		},
 		"見": {
-			"pinyin": [
-				"jiàn"
-			],
-			"bopomofo": [
-				"ㄐㄧㄢˋ"
-			],
+			"pinyin": ["jiàn"],
+			"bopomofo": ["ㄐㄧㄢˋ"],
 			"meaning": "to see",
 			"strokes": 7,
 			"example": {
@@ -609,12 +459,8 @@
 			}
 		},
 		"问": {
-			"pinyin": [
-				"wèn"
-			],
-			"bopomofo": [
-				"ㄨㄣˋ"
-			],
+			"pinyin": ["wèn"],
+			"bopomofo": ["ㄨㄣˋ"],
 			"meaning": "to ask",
 			"strokes": 6,
 			"example": {
@@ -625,12 +471,8 @@
 			}
 		},
 		"间": {
-			"pinyin": [
-				"jiān"
-			],
-			"bopomofo": [
-				"ㄐㄧㄢ"
-			],
+			"pinyin": ["jiān"],
+			"bopomofo": ["ㄐㄧㄢ"],
 			"meaning": "between; room",
 			"strokes": 7,
 			"example": {
@@ -641,12 +483,8 @@
 			}
 		},
 		"問": {
-			"pinyin": [
-				"wèn"
-			],
-			"bopomofo": [
-				"ㄨㄣˋ"
-			],
+			"pinyin": ["wèn"],
+			"bopomofo": ["ㄨㄣˋ"],
 			"meaning": "to ask",
 			"strokes": 11,
 			"example": {
@@ -657,12 +495,8 @@
 			}
 		},
 		"間": {
-			"pinyin": [
-				"jiān"
-			],
-			"bopomofo": [
-				"ㄐㄧㄢ"
-			],
+			"pinyin": ["jiān"],
+			"bopomofo": ["ㄐㄧㄢ"],
 			"meaning": "between; room",
 			"strokes": 12,
 			"example": {
@@ -673,12 +507,8 @@
 			}
 		},
 		"体": {
-			"pinyin": [
-				"tǐ"
-			],
-			"bopomofo": [
-				"ㄊㄧˇ"
-			],
+			"pinyin": ["tǐ"],
+			"bopomofo": ["ㄊㄧˇ"],
 			"meaning": "body",
 			"strokes": 7,
 			"example": {
@@ -689,12 +519,8 @@
 			}
 		},
 		"休": {
-			"pinyin": [
-				"xiū"
-			],
-			"bopomofo": [
-				"ㄒㄧㄡ"
-			],
+			"pinyin": ["xiū"],
+			"bopomofo": ["ㄒㄧㄡ"],
 			"meaning": "to rest",
 			"strokes": 6,
 			"example": {
@@ -705,12 +531,8 @@
 			}
 		},
 		"今": {
-			"pinyin": [
-				"jīn"
-			],
-			"bopomofo": [
-				"ㄐㄧㄣ"
-			],
+			"pinyin": ["jīn"],
+			"bopomofo": ["ㄐㄧㄣ"],
 			"meaning": "now; today",
 			"strokes": 4,
 			"example": {
@@ -721,12 +543,8 @@
 			}
 		},
 		"令": {
-			"pinyin": [
-				"lìng"
-			],
-			"bopomofo": [
-				"ㄌㄧㄥˋ"
-			],
+			"pinyin": ["lìng"],
+			"bopomofo": ["ㄌㄧㄥˋ"],
 			"meaning": "order; command",
 			"strokes": 5,
 			"example": {
@@ -737,12 +555,8 @@
 			}
 		},
 		"买": {
-			"pinyin": [
-				"mǎi"
-			],
-			"bopomofo": [
-				"ㄇㄞˇ"
-			],
+			"pinyin": ["mǎi"],
+			"bopomofo": ["ㄇㄞˇ"],
 			"meaning": "to buy",
 			"strokes": 6,
 			"example": {
@@ -753,12 +567,8 @@
 			}
 		},
 		"卖": {
-			"pinyin": [
-				"mài"
-			],
-			"bopomofo": [
-				"ㄇㄞˋ"
-			],
+			"pinyin": ["mài"],
+			"bopomofo": ["ㄇㄞˋ"],
 			"meaning": "to sell",
 			"strokes": 8,
 			"example": {
@@ -769,12 +579,8 @@
 			}
 		},
 		"買": {
-			"pinyin": [
-				"mǎi"
-			],
-			"bopomofo": [
-				"ㄇㄞˇ"
-			],
+			"pinyin": ["mǎi"],
+			"bopomofo": ["ㄇㄞˇ"],
 			"meaning": "to buy",
 			"strokes": 12,
 			"example": {
@@ -785,12 +591,8 @@
 			}
 		},
 		"賣": {
-			"pinyin": [
-				"mài"
-			],
-			"bopomofo": [
-				"ㄇㄞˋ"
-			],
+			"pinyin": ["mài"],
+			"bopomofo": ["ㄇㄞˋ"],
 			"meaning": "to sell",
 			"strokes": 15,
 			"example": {
@@ -801,12 +603,8 @@
 			}
 		},
 		"冰": {
-			"pinyin": [
-				"bīng"
-			],
-			"bopomofo": [
-				"ㄅㄧㄥ"
-			],
+			"pinyin": ["bīng"],
+			"bopomofo": ["ㄅㄧㄥ"],
 			"meaning": "ice",
 			"strokes": 6,
 			"example": {
@@ -818,12 +616,8 @@
 			}
 		},
 		"水": {
-			"pinyin": [
-				"shuǐ"
-			],
-			"bopomofo": [
-				"ㄕㄨㄟˇ"
-			],
+			"pinyin": ["shuǐ"],
+			"bopomofo": ["ㄕㄨㄟˇ"],
 			"meaning": "water",
 			"strokes": 4,
 			"example": {
@@ -834,12 +628,8 @@
 			}
 		},
 		"永": {
-			"pinyin": [
-				"yǒng"
-			],
-			"bopomofo": [
-				"ㄩㄥˇ"
-			],
+			"pinyin": ["yǒng"],
+			"bopomofo": ["ㄩㄥˇ"],
 			"meaning": "forever",
 			"strokes": 5,
 			"example": {
@@ -851,12 +641,8 @@
 			}
 		},
 		"喝": {
-			"pinyin": [
-				"hē"
-			],
-			"bopomofo": [
-				"ㄏㄜ"
-			],
+			"pinyin": ["hē"],
+			"bopomofo": ["ㄏㄜ"],
 			"meaning": "to drink",
 			"strokes": 12,
 			"example": {
@@ -867,12 +653,8 @@
 			}
 		},
 		"渴": {
-			"pinyin": [
-				"kě"
-			],
-			"bopomofo": [
-				"ㄎㄜˇ"
-			],
+			"pinyin": ["kě"],
+			"bopomofo": ["ㄎㄜˇ"],
 			"meaning": "thirsty",
 			"strokes": 12,
 			"example": {
@@ -883,12 +665,8 @@
 			}
 		},
 		"晴": {
-			"pinyin": [
-				"qíng"
-			],
-			"bopomofo": [
-				"ㄑㄧㄥˊ"
-			],
+			"pinyin": ["qíng"],
+			"bopomofo": ["ㄑㄧㄥˊ"],
 			"meaning": "sunny",
 			"strokes": 12,
 			"example": {
@@ -899,12 +677,8 @@
 			}
 		},
 		"睛": {
-			"pinyin": [
-				"jīng"
-			],
-			"bopomofo": [
-				"ㄐㄧㄥ"
-			],
+			"pinyin": ["jīng"],
+			"bopomofo": ["ㄐㄧㄥ"],
 			"meaning": "eyeball",
 			"strokes": 13,
 			"example": {
@@ -915,12 +689,8 @@
 			}
 		},
 		"情": {
-			"pinyin": [
-				"qíng"
-			],
-			"bopomofo": [
-				"ㄑㄧㄥˊ"
-			],
+			"pinyin": ["qíng"],
+			"bopomofo": ["ㄑㄧㄥˊ"],
 			"meaning": "feeling",
 			"strokes": 11,
 			"example": {
@@ -931,12 +701,8 @@
 			}
 		},
 		"清": {
-			"pinyin": [
-				"qīng"
-			],
-			"bopomofo": [
-				"ㄑㄧㄥ"
-			],
+			"pinyin": ["qīng"],
+			"bopomofo": ["ㄑㄧㄥ"],
 			"meaning": "clear",
 			"strokes": 11,
 			"example": {
@@ -947,12 +713,8 @@
 			}
 		},
 		"请": {
-			"pinyin": [
-				"qǐng"
-			],
-			"bopomofo": [
-				"ㄑㄧㄥˇ"
-			],
+			"pinyin": ["qǐng"],
+			"bopomofo": ["ㄑㄧㄥˇ"],
 			"meaning": "please; to invite",
 			"strokes": 10,
 			"example": {
@@ -963,12 +725,8 @@
 			}
 		},
 		"請": {
-			"pinyin": [
-				"qǐng"
-			],
-			"bopomofo": [
-				"ㄑㄧㄥˇ"
-			],
+			"pinyin": ["qǐng"],
+			"bopomofo": ["ㄑㄧㄥˇ"],
 			"meaning": "please; to invite",
 			"strokes": 15,
 			"example": {
@@ -979,12 +737,8 @@
 			}
 		},
 		"住": {
-			"pinyin": [
-				"zhù"
-			],
-			"bopomofo": [
-				"ㄓㄨˋ"
-			],
+			"pinyin": ["zhù"],
+			"bopomofo": ["ㄓㄨˋ"],
 			"meaning": "to live (somewhere)",
 			"strokes": 7,
 			"example": {
@@ -995,12 +749,8 @@
 			}
 		},
 		"往": {
-			"pinyin": [
-				"wǎng"
-			],
-			"bopomofo": [
-				"ㄨㄤˇ"
-			],
+			"pinyin": ["wǎng"],
+			"bopomofo": ["ㄨㄤˇ"],
 			"meaning": "to go; towards",
 			"strokes": 8,
 			"example": {
@@ -1012,12 +762,8 @@
 			}
 		},
 		"注": {
-			"pinyin": [
-				"zhù"
-			],
-			"bopomofo": [
-				"ㄓㄨˋ"
-			],
+			"pinyin": ["zhù"],
+			"bopomofo": ["ㄓㄨˋ"],
 			"meaning": "to pour; to note",
 			"strokes": 8,
 			"example": {
@@ -1028,12 +774,8 @@
 			}
 		},
 		"找": {
-			"pinyin": [
-				"zhǎo"
-			],
-			"bopomofo": [
-				"ㄓㄠˇ"
-			],
+			"pinyin": ["zhǎo"],
+			"bopomofo": ["ㄓㄠˇ"],
 			"meaning": "to look for",
 			"strokes": 7,
 			"example": {
@@ -1044,12 +786,8 @@
 			}
 		},
 		"我": {
-			"pinyin": [
-				"wǒ"
-			],
-			"bopomofo": [
-				"ㄨㄛˇ"
-			],
+			"pinyin": ["wǒ"],
+			"bopomofo": ["ㄨㄛˇ"],
 			"meaning": "I; me",
 			"strokes": 7,
 			"example": {
@@ -1061,12 +799,8 @@
 			}
 		},
 		"毛": {
-			"pinyin": [
-				"máo"
-			],
-			"bopomofo": [
-				"ㄇㄠˊ"
-			],
+			"pinyin": ["máo"],
+			"bopomofo": ["ㄇㄠˊ"],
 			"meaning": "hair; fur",
 			"strokes": 4,
 			"example": {
@@ -1077,12 +811,8 @@
 			}
 		},
 		"手": {
-			"pinyin": [
-				"shǒu"
-			],
-			"bopomofo": [
-				"ㄕㄡˇ"
-			],
+			"pinyin": ["shǒu"],
+			"bopomofo": ["ㄕㄡˇ"],
 			"meaning": "hand",
 			"strokes": 4,
 			"example": {
@@ -1094,12 +824,8 @@
 			}
 		},
 		"免": {
-			"pinyin": [
-				"miǎn"
-			],
-			"bopomofo": [
-				"ㄇㄧㄢˇ"
-			],
+			"pinyin": ["miǎn"],
+			"bopomofo": ["ㄇㄧㄢˇ"],
 			"meaning": "to avoid; free of",
 			"strokes": 7,
 			"example": {
@@ -1111,12 +837,8 @@
 			}
 		},
 		"兔": {
-			"pinyin": [
-				"tù"
-			],
-			"bopomofo": [
-				"ㄊㄨˋ"
-			],
+			"pinyin": ["tù"],
+			"bopomofo": ["ㄊㄨˋ"],
 			"meaning": "rabbit",
 			"strokes": 8,
 			"example": {
@@ -1127,12 +849,8 @@
 			}
 		},
 		"第": {
-			"pinyin": [
-				"dì"
-			],
-			"bopomofo": [
-				"ㄉㄧˋ"
-			],
+			"pinyin": ["dì"],
+			"bopomofo": ["ㄉㄧˋ"],
 			"meaning": "ordinal prefix (first, second …)",
 			"strokes": 11,
 			"example": {
@@ -1143,12 +861,8 @@
 			}
 		},
 		"弟": {
-			"pinyin": [
-				"dì"
-			],
-			"bopomofo": [
-				"ㄉㄧˋ"
-			],
+			"pinyin": ["dì"],
+			"bopomofo": ["ㄉㄧˋ"],
 			"meaning": "younger brother",
 			"strokes": 7,
 			"example": {
@@ -1159,12 +873,8 @@
 			}
 		},
 		"象": {
-			"pinyin": [
-				"xiàng"
-			],
-			"bopomofo": [
-				"ㄒㄧㄤˋ"
-			],
+			"pinyin": ["xiàng"],
+			"bopomofo": ["ㄒㄧㄤˋ"],
 			"meaning": "elephant",
 			"strokes": 11,
 			"example": {
@@ -1175,12 +885,8 @@
 			}
 		},
 		"像": {
-			"pinyin": [
-				"xiàng"
-			],
-			"bopomofo": [
-				"ㄒㄧㄤˋ"
-			],
+			"pinyin": ["xiàng"],
+			"bopomofo": ["ㄒㄧㄤˋ"],
 			"meaning": "to look like; likeness",
 			"strokes": 13,
 			"example": {
@@ -1191,12 +897,8 @@
 			}
 		},
 		"木": {
-			"pinyin": [
-				"mù"
-			],
-			"bopomofo": [
-				"ㄇㄨˋ"
-			],
+			"pinyin": ["mù"],
+			"bopomofo": ["ㄇㄨˋ"],
 			"meaning": "wood; tree",
 			"strokes": 4,
 			"example": {
@@ -1207,12 +909,8 @@
 			}
 		},
 		"本": {
-			"pinyin": [
-				"běn"
-			],
-			"bopomofo": [
-				"ㄅㄣˇ"
-			],
+			"pinyin": ["běn"],
+			"bopomofo": ["ㄅㄣˇ"],
 			"meaning": "root; measure word for books",
 			"strokes": 5,
 			"example": {
@@ -1223,12 +921,8 @@
 			}
 		},
 		"术": {
-			"pinyin": [
-				"shù"
-			],
-			"bopomofo": [
-				"ㄕㄨˋ"
-			],
+			"pinyin": ["shù"],
+			"bopomofo": ["ㄕㄨˋ"],
 			"meaning": "skill; art",
 			"strokes": 5,
 			"example": {
@@ -1239,12 +933,8 @@
 			}
 		},
 		"田": {
-			"pinyin": [
-				"tián"
-			],
-			"bopomofo": [
-				"ㄊㄧㄢˊ"
-			],
+			"pinyin": ["tián"],
+			"bopomofo": ["ㄊㄧㄢˊ"],
 			"meaning": "field",
 			"strokes": 5,
 			"example": {
@@ -1255,12 +945,8 @@
 			}
 		},
 		"由": {
-			"pinyin": [
-				"yóu"
-			],
-			"bopomofo": [
-				"ㄧㄡˊ"
-			],
+			"pinyin": ["yóu"],
+			"bopomofo": ["ㄧㄡˊ"],
 			"meaning": "from; by",
 			"strokes": 5,
 			"example": {
@@ -1271,12 +957,8 @@
 			}
 		},
 		"甲": {
-			"pinyin": [
-				"jiǎ"
-			],
-			"bopomofo": [
-				"ㄐㄧㄚˇ"
-			],
+			"pinyin": ["jiǎ"],
+			"bopomofo": ["ㄐㄧㄚˇ"],
 			"meaning": "first; shell",
 			"strokes": 5,
 			"example": {
@@ -1287,12 +969,8 @@
 			}
 		},
 		"申": {
-			"pinyin": [
-				"shēn"
-			],
-			"bopomofo": [
-				"ㄕㄣ"
-			],
+			"pinyin": ["shēn"],
+			"bopomofo": ["ㄕㄣ"],
 			"meaning": "to state",
 			"strokes": 5,
 			"example": {
@@ -1304,12 +982,8 @@
 			}
 		},
 		"小": {
-			"pinyin": [
-				"xiǎo"
-			],
-			"bopomofo": [
-				"ㄒㄧㄠˇ"
-			],
+			"pinyin": ["xiǎo"],
+			"bopomofo": ["ㄒㄧㄠˇ"],
 			"meaning": "small",
 			"strokes": 3,
 			"example": {
@@ -1320,12 +994,8 @@
 			}
 		},
 		"少": {
-			"pinyin": [
-				"shǎo"
-			],
-			"bopomofo": [
-				"ㄕㄠˇ"
-			],
+			"pinyin": ["shǎo"],
+			"bopomofo": ["ㄕㄠˇ"],
 			"meaning": "few; little",
 			"strokes": 4,
 			"example": {
@@ -1336,12 +1006,8 @@
 			}
 		},
 		"儿": {
-			"pinyin": [
-				"ér"
-			],
-			"bopomofo": [
-				"ㄦˊ"
-			],
+			"pinyin": ["ér"],
+			"bopomofo": ["ㄦˊ"],
 			"meaning": "child; son",
 			"strokes": 2,
 			"example": {
@@ -1352,12 +1018,8 @@
 			}
 		},
 		"几": {
-			"pinyin": [
-				"jǐ"
-			],
-			"bopomofo": [
-				"ㄐㄧˇ"
-			],
+			"pinyin": ["jǐ"],
+			"bopomofo": ["ㄐㄧˇ"],
 			"meaning": "how many; a few",
 			"strokes": 2,
 			"example": {
@@ -1368,12 +1030,8 @@
 			}
 		},
 		"考": {
-			"pinyin": [
-				"kǎo"
-			],
-			"bopomofo": [
-				"ㄎㄠˇ"
-			],
+			"pinyin": ["kǎo"],
+			"bopomofo": ["ㄎㄠˇ"],
 			"meaning": "to test",
 			"strokes": 6,
 			"example": {
@@ -1385,12 +1043,8 @@
 			}
 		},
 		"老": {
-			"pinyin": [
-				"lǎo"
-			],
-			"bopomofo": [
-				"ㄌㄠˇ"
-			],
+			"pinyin": ["lǎo"],
+			"bopomofo": ["ㄌㄠˇ"],
 			"meaning": "old",
 			"strokes": 6,
 			"example": {
@@ -1402,12 +1056,8 @@
 			}
 		},
 		"季": {
-			"pinyin": [
-				"jì"
-			],
-			"bopomofo": [
-				"ㄐㄧˋ"
-			],
+			"pinyin": ["jì"],
+			"bopomofo": ["ㄐㄧˋ"],
 			"meaning": "season",
 			"strokes": 8,
 			"example": {
@@ -1419,12 +1069,8 @@
 			}
 		},
 		"李": {
-			"pinyin": [
-				"lǐ"
-			],
-			"bopomofo": [
-				"ㄌㄧˇ"
-			],
+			"pinyin": ["lǐ"],
+			"bopomofo": ["ㄌㄧˇ"],
 			"meaning": "plum; a surname",
 			"strokes": 7,
 			"example": {
@@ -1435,12 +1081,8 @@
 			}
 		},
 		"很": {
-			"pinyin": [
-				"hěn"
-			],
-			"bopomofo": [
-				"ㄏㄣˇ"
-			],
+			"pinyin": ["hěn"],
+			"bopomofo": ["ㄏㄣˇ"],
 			"meaning": "very",
 			"strokes": 9,
 			"example": {
@@ -1451,12 +1093,8 @@
 			}
 		},
 		"恨": {
-			"pinyin": [
-				"hèn"
-			],
-			"bopomofo": [
-				"ㄏㄣˋ"
-			],
+			"pinyin": ["hèn"],
+			"bopomofo": ["ㄏㄣˋ"],
 			"meaning": "to hate",
 			"strokes": 9,
 			"example": {
@@ -1467,12 +1105,8 @@
 			}
 		},
 		"待": {
-			"pinyin": [
-				"dài"
-			],
-			"bopomofo": [
-				"ㄉㄞˋ"
-			],
+			"pinyin": ["dài"],
+			"bopomofo": ["ㄉㄞˋ"],
 			"meaning": "to wait; to treat",
 			"strokes": 9,
 			"example": {
@@ -1483,12 +1117,8 @@
 			}
 		},
 		"持": {
-			"pinyin": [
-				"chí"
-			],
-			"bopomofo": [
-				"ㄔˊ"
-			],
+			"pinyin": ["chí"],
+			"bopomofo": ["ㄔˊ"],
 			"meaning": "to hold",
 			"strokes": 9,
 			"example": {
@@ -1499,12 +1129,8 @@
 			}
 		},
 		"特": {
-			"pinyin": [
-				"tè"
-			],
-			"bopomofo": [
-				"ㄊㄜˋ"
-			],
+			"pinyin": ["tè"],
+			"bopomofo": ["ㄊㄜˋ"],
 			"meaning": "special",
 			"strokes": 10,
 			"example": {
@@ -1516,12 +1142,8 @@
 			}
 		},
 		"学": {
-			"pinyin": [
-				"xué"
-			],
-			"bopomofo": [
-				"ㄒㄩㄝˊ"
-			],
+			"pinyin": ["xué"],
+			"bopomofo": ["ㄒㄩㄝˊ"],
 			"meaning": "to study",
 			"strokes": 8,
 			"example": {
@@ -1532,12 +1154,8 @@
 			}
 		},
 		"觉": {
-			"pinyin": [
-				"jué"
-			],
-			"bopomofo": [
-				"ㄐㄩㄝˊ"
-			],
+			"pinyin": ["jué"],
+			"bopomofo": ["ㄐㄩㄝˊ"],
 			"meaning": "to feel",
 			"strokes": 9,
 			"example": {
@@ -1548,12 +1166,8 @@
 			}
 		},
 		"學": {
-			"pinyin": [
-				"xué"
-			],
-			"bopomofo": [
-				"ㄒㄩㄝˊ"
-			],
+			"pinyin": ["xué"],
+			"bopomofo": ["ㄒㄩㄝˊ"],
 			"meaning": "to study",
 			"strokes": 16,
 			"example": {
@@ -1564,12 +1178,8 @@
 			}
 		},
 		"覺": {
-			"pinyin": [
-				"jué"
-			],
-			"bopomofo": [
-				"ㄐㄩㄝˊ"
-			],
+			"pinyin": ["jué"],
+			"bopomofo": ["ㄐㄩㄝˊ"],
 			"meaning": "to feel",
 			"strokes": 20,
 			"example": {
@@ -1580,12 +1190,8 @@
 			}
 		},
 		"包": {
-			"pinyin": [
-				"bāo"
-			],
-			"bopomofo": [
-				"ㄅㄠ"
-			],
+			"pinyin": ["bāo"],
+			"bopomofo": ["ㄅㄠ"],
 			"meaning": "to wrap; bag",
 			"strokes": 5,
 			"example": {
@@ -1597,12 +1203,8 @@
 			}
 		},
 		"饱": {
-			"pinyin": [
-				"bǎo"
-			],
-			"bopomofo": [
-				"ㄅㄠˇ"
-			],
+			"pinyin": ["bǎo"],
+			"bopomofo": ["ㄅㄠˇ"],
 			"meaning": "full (after eating)",
 			"strokes": 8,
 			"example": {
@@ -1613,12 +1215,8 @@
 			}
 		},
 		"飽": {
-			"pinyin": [
-				"bǎo"
-			],
-			"bopomofo": [
-				"ㄅㄠˇ"
-			],
+			"pinyin": ["bǎo"],
+			"bopomofo": ["ㄅㄠˇ"],
 			"meaning": "full (after eating)",
 			"strokes": 13,
 			"example": {
@@ -1629,12 +1227,8 @@
 			}
 		},
 		"跑": {
-			"pinyin": [
-				"pǎo"
-			],
-			"bopomofo": [
-				"ㄆㄠˇ"
-			],
+			"pinyin": ["pǎo"],
+			"bopomofo": ["ㄆㄠˇ"],
 			"meaning": "to run",
 			"strokes": 12,
 			"example": {
@@ -1645,12 +1239,8 @@
 			}
 		},
 		"抱": {
-			"pinyin": [
-				"bào"
-			],
-			"bopomofo": [
-				"ㄅㄠˋ"
-			],
+			"pinyin": ["bào"],
+			"bopomofo": ["ㄅㄠˋ"],
 			"meaning": "to hold in the arms",
 			"strokes": 8,
 			"example": {
@@ -1662,12 +1252,8 @@
 			}
 		},
 		"跟": {
-			"pinyin": [
-				"gēn"
-			],
-			"bopomofo": [
-				"ㄍㄣ"
-			],
+			"pinyin": ["gēn"],
+			"bopomofo": ["ㄍㄣ"],
 			"meaning": "to follow; with",
 			"strokes": 13,
 			"example": {
@@ -1678,12 +1264,8 @@
 			}
 		},
 		"根": {
-			"pinyin": [
-				"gēn"
-			],
-			"bopomofo": [
-				"ㄍㄣ"
-			],
+			"pinyin": ["gēn"],
+			"bopomofo": ["ㄍㄣ"],
 			"meaning": "root",
 			"strokes": 10,
 			"example": {
@@ -1694,12 +1276,8 @@
 			}
 		},
 		"眼": {
-			"pinyin": [
-				"yǎn"
-			],
-			"bopomofo": [
-				"ㄧㄢˇ"
-			],
+			"pinyin": ["yǎn"],
+			"bopomofo": ["ㄧㄢˇ"],
 			"meaning": "eye",
 			"strokes": 11,
 			"example": {
@@ -1711,12 +1289,8 @@
 			}
 		},
 		"银": {
-			"pinyin": [
-				"yín"
-			],
-			"bopomofo": [
-				"ㄧㄣˊ"
-			],
+			"pinyin": ["yín"],
+			"bopomofo": ["ㄧㄣˊ"],
 			"meaning": "silver",
 			"strokes": 11,
 			"example": {
@@ -1727,12 +1301,8 @@
 			}
 		},
 		"銀": {
-			"pinyin": [
-				"yín"
-			],
-			"bopomofo": [
-				"ㄧㄣˊ"
-			],
+			"pinyin": ["yín"],
+			"bopomofo": ["ㄧㄣˊ"],
 			"meaning": "silver",
 			"strokes": 14,
 			"example": {
@@ -1743,12 +1313,8 @@
 			}
 		},
 		"东": {
-			"pinyin": [
-				"dōng"
-			],
-			"bopomofo": [
-				"ㄉㄨㄥ"
-			],
+			"pinyin": ["dōng"],
+			"bopomofo": ["ㄉㄨㄥ"],
 			"meaning": "east",
 			"strokes": 5,
 			"example": {
@@ -1759,12 +1325,8 @@
 			}
 		},
 		"车": {
-			"pinyin": [
-				"chē"
-			],
-			"bopomofo": [
-				"ㄔㄜ"
-			],
+			"pinyin": ["chē"],
+			"bopomofo": ["ㄔㄜ"],
 			"meaning": "vehicle",
 			"strokes": 4,
 			"example": {
@@ -1775,12 +1337,8 @@
 			}
 		},
 		"東": {
-			"pinyin": [
-				"dōng"
-			],
-			"bopomofo": [
-				"ㄉㄨㄥ"
-			],
+			"pinyin": ["dōng"],
+			"bopomofo": ["ㄉㄨㄥ"],
 			"meaning": "east",
 			"strokes": 8,
 			"example": {
@@ -1791,12 +1349,8 @@
 			}
 		},
 		"車": {
-			"pinyin": [
-				"chē"
-			],
-			"bopomofo": [
-				"ㄔㄜ"
-			],
+			"pinyin": ["chē"],
+			"bopomofo": ["ㄔㄜ"],
 			"meaning": "vehicle",
 			"strokes": 7,
 			"example": {
@@ -1807,12 +1361,8 @@
 			}
 		},
 		"看": {
-			"pinyin": [
-				"kàn"
-			],
-			"bopomofo": [
-				"ㄎㄢˋ"
-			],
+			"pinyin": ["kàn"],
+			"bopomofo": ["ㄎㄢˋ"],
 			"meaning": "to look",
 			"strokes": 9,
 			"example": {
@@ -1823,12 +1373,8 @@
 			}
 		},
 		"着": {
-			"pinyin": [
-				"zhe"
-			],
-			"bopomofo": [
-				"ㄓㄜ"
-			],
+			"pinyin": ["zhe"],
+			"bopomofo": ["ㄓㄜ"],
 			"meaning": "-ing (aspect particle)",
 			"strokes": 11,
 			"example": {
@@ -1839,12 +1385,8 @@
 			}
 		},
 		"妈": {
-			"pinyin": [
-				"mā"
-			],
-			"bopomofo": [
-				"ㄇㄚ"
-			],
+			"pinyin": ["mā"],
+			"bopomofo": ["ㄇㄚ"],
 			"meaning": "mum",
 			"strokes": 6,
 			"example": {
@@ -1855,12 +1397,8 @@
 			}
 		},
 		"吗": {
-			"pinyin": [
-				"ma"
-			],
-			"bopomofo": [
-				"ㄇㄚ"
-			],
+			"pinyin": ["ma"],
+			"bopomofo": ["ㄇㄚ"],
 			"meaning": "question particle",
 			"strokes": 6,
 			"example": {
@@ -1871,12 +1409,8 @@
 			}
 		},
 		"码": {
-			"pinyin": [
-				"mǎ"
-			],
-			"bopomofo": [
-				"ㄇㄚˇ"
-			],
+			"pinyin": ["mǎ"],
+			"bopomofo": ["ㄇㄚˇ"],
 			"meaning": "number; code",
 			"strokes": 8,
 			"example": {
@@ -1887,12 +1421,8 @@
 			}
 		},
 		"马": {
-			"pinyin": [
-				"mǎ"
-			],
-			"bopomofo": [
-				"ㄇㄚˇ"
-			],
+			"pinyin": ["mǎ"],
+			"bopomofo": ["ㄇㄚˇ"],
 			"meaning": "horse",
 			"strokes": 3,
 			"example": {
@@ -1903,12 +1433,8 @@
 			}
 		},
 		"媽": {
-			"pinyin": [
-				"mā"
-			],
-			"bopomofo": [
-				"ㄇㄚ"
-			],
+			"pinyin": ["mā"],
+			"bopomofo": ["ㄇㄚ"],
 			"meaning": "mum",
 			"strokes": 13,
 			"example": {
@@ -1919,12 +1445,8 @@
 			}
 		},
 		"嗎": {
-			"pinyin": [
-				"ma"
-			],
-			"bopomofo": [
-				"ㄇㄚ"
-			],
+			"pinyin": ["ma"],
+			"bopomofo": ["ㄇㄚ"],
 			"meaning": "question particle",
 			"strokes": 13,
 			"example": {
@@ -1935,12 +1457,8 @@
 			}
 		},
 		"碼": {
-			"pinyin": [
-				"mǎ"
-			],
-			"bopomofo": [
-				"ㄇㄚˇ"
-			],
+			"pinyin": ["mǎ"],
+			"bopomofo": ["ㄇㄚˇ"],
 			"meaning": "number; code",
 			"strokes": 15,
 			"example": {
@@ -1951,12 +1469,8 @@
 			}
 		},
 		"馬": {
-			"pinyin": [
-				"mǎ"
-			],
-			"bopomofo": [
-				"ㄇㄚˇ"
-			],
+			"pinyin": ["mǎ"],
+			"bopomofo": ["ㄇㄚˇ"],
 			"meaning": "horse",
 			"strokes": 10,
 			"example": {
@@ -1967,12 +1481,8 @@
 			}
 		},
 		"孩": {
-			"pinyin": [
-				"hái"
-			],
-			"bopomofo": [
-				"ㄏㄞˊ"
-			],
+			"pinyin": ["hái"],
+			"bopomofo": ["ㄏㄞˊ"],
 			"meaning": "child",
 			"strokes": 9,
 			"example": {
@@ -1983,12 +1493,8 @@
 			}
 		},
 		"该": {
-			"pinyin": [
-				"gāi"
-			],
-			"bopomofo": [
-				"ㄍㄞ"
-			],
+			"pinyin": ["gāi"],
+			"bopomofo": ["ㄍㄞ"],
 			"meaning": "should",
 			"strokes": 8,
 			"example": {
@@ -1999,12 +1505,8 @@
 			}
 		},
 		"該": {
-			"pinyin": [
-				"gāi"
-			],
-			"bopomofo": [
-				"ㄍㄞ"
-			],
+			"pinyin": ["gāi"],
+			"bopomofo": ["ㄍㄞ"],
 			"meaning": "should",
 			"strokes": 13,
 			"example": {
@@ -2015,12 +1517,8 @@
 			}
 		},
 		"刻": {
-			"pinyin": [
-				"kè"
-			],
-			"bopomofo": [
-				"ㄎㄜˋ"
-			],
+			"pinyin": ["kè"],
+			"bopomofo": ["ㄎㄜˋ"],
 			"meaning": "to carve; quarter of an hour",
 			"strokes": 8,
 			"example": {
@@ -2033,145 +1531,88 @@
 	},
 	"sets": [
 		{
-			"members": [
-				"未",
-				"末"
-			],
+			"members": ["未", "末"],
 			"notes": {
 				"未": "The upper horizontal is the shorter one.",
 				"末": "The upper horizontal is the longer one."
 			},
 			"marks": {
-				"未": [
-					0,
-					1
-				],
-				"末": [
-					0,
-					1
-				]
+				"未": [0, 1],
+				"末": [0, 1]
 			}
 		},
 		{
-			"members": [
-				"己",
-				"已"
-			],
+			"members": ["己", "已"],
 			"notes": {
 				"己": "Open: the last stroke starts at the middle line.",
 				"已": "Half closed: the last stroke rises halfway up the left side."
 			},
 			"marks": {
-				"己": [
-					2
-				],
-				"已": [
-					2
-				]
+				"己": [2],
+				"已": [2]
 			}
 		},
 		{
-			"members": [
-				"人",
-				"入",
-				"八"
-			],
+			"members": ["人", "入", "八"],
 			"notes": {
 				"人": "The left stroke is the long one; the right stroke leans on it.",
 				"入": "The right stroke is the long one.",
 				"八": "The two strokes do not touch."
 			},
 			"marks": {
-				"人": [
-					0
-				],
-				"入": [
-					1
-				],
-				"八": [
-					0,
-					1
-				]
+				"人": [0],
+				"入": [1],
+				"八": [0, 1]
 			}
 		},
 		{
-			"members": [
-				"土",
-				"士"
-			],
+			"members": ["土", "士"],
 			"notes": {
 				"土": "The lower horizontal is the longer one.",
 				"士": "The upper horizontal is the longer one."
 			},
 			"marks": {
-				"土": [
-					0,
-					2
-				],
-				"士": [
-					0,
-					2
-				]
+				"土": [0, 2],
+				"士": [0, 2]
 			}
 		},
 		{
-			"members": [
-				"鸟",
-				"乌"
-			],
+			"members": ["鸟", "乌"],
 			"script": "Hans",
 			"notes": {
 				"鸟": "Has the dot: the bird’s eye.",
 				"乌": "No dot: a crow is so black you cannot see its eye."
 			},
 			"marks": {
-				"鸟": [
-					2
-				],
+				"鸟": [2],
 				"乌": []
 			}
 		},
 		{
-			"members": [
-				"鳥",
-				"烏"
-			],
+			"members": ["鳥", "烏"],
 			"script": "Hant",
 			"notes": {
 				"鳥": "A stroke inside the top box: the bird’s eye.",
 				"烏": "No stroke in the top box: a crow is so black you cannot see its eye."
 			},
 			"marks": {
-				"鳥": [
-					3
-				],
+				"鳥": [3],
 				"烏": []
 			}
 		},
 		{
-			"members": [
-				"天",
-				"夫"
-			],
+			"members": ["天", "夫"],
 			"notes": {
 				"天": "The left-falling stroke starts at the top line and does not poke above it.",
 				"夫": "The left-falling stroke pokes out above the top line."
 			},
 			"marks": {
-				"天": [
-					2
-				],
-				"夫": [
-					2
-				]
+				"天": [2],
+				"夫": [2]
 			}
 		},
 		{
-			"members": [
-				"大",
-				"太",
-				"犬"
-			],
+			"members": ["大", "太", "犬"],
 			"notes": {
 				"大": "No dot.",
 				"太": "A dot between the legs.",
@@ -2179,20 +1620,12 @@
 			},
 			"marks": {
 				"大": [],
-				"太": [
-					3
-				],
-				"犬": [
-					3
-				]
+				"太": [3],
+				"犬": [3]
 			}
 		},
 		{
-			"members": [
-				"王",
-				"玉",
-				"主"
-			],
+			"members": ["王", "玉", "主"],
 			"notes": {
 				"王": "No dot.",
 				"玉": "A dot at the lower right.",
@@ -2200,61 +1633,36 @@
 			},
 			"marks": {
 				"王": [],
-				"玉": [
-					4
-				],
-				"主": [
-					0
-				]
+				"玉": [4],
+				"主": [0]
 			}
 		},
 		{
-			"members": [
-				"刀",
-				"力",
-				"刃"
-			],
+			"members": ["刀", "力", "刃"],
 			"notes": {
 				"刀": "The left-falling stroke stays under the top.",
 				"力": "The left-falling stroke pokes out above the top.",
 				"刃": "A dot on the blade."
 			},
 			"marks": {
-				"刀": [
-					1
-				],
-				"力": [
-					1
-				],
-				"刃": [
-					2
-				]
+				"刀": [1],
+				"力": [1],
+				"刃": [2]
 			}
 		},
 		{
-			"members": [
-				"午",
-				"牛"
-			],
+			"members": ["午", "牛"],
 			"notes": {
 				"午": "The vertical stops at the upper horizontal.",
 				"牛": "The vertical pokes out above the top."
 			},
 			"marks": {
-				"午": [
-					3
-				],
-				"牛": [
-					3
-				]
+				"午": [3],
+				"牛": [3]
 			}
 		},
 		{
-			"members": [
-				"千",
-				"干",
-				"于"
-			],
+			"members": ["千", "干", "于"],
 			"script": "Hans",
 			"notes": {
 				"千": "Starts with a left-falling stroke.",
@@ -2262,174 +1670,106 @@
 				"于": "The vertical ends in a hook."
 			},
 			"marks": {
-				"千": [
-					0
-				],
-				"干": [
-					0,
-					2
-				],
-				"于": [
-					2
-				]
+				"千": [0],
+				"干": [0, 2],
+				"于": [2]
 			}
 		},
 		{
-			"members": [
-				"目",
-				"自"
-			],
+			"members": ["目", "自"],
 			"notes": {
 				"目": "Nothing on top.",
 				"自": "A short left-falling stroke on top."
 			},
 			"marks": {
 				"目": [],
-				"自": [
-					0
-				]
+				"自": [0]
 			}
 		},
 		{
-			"members": [
-				"白",
-				"百"
-			],
+			"members": ["白", "百"],
 			"notes": {
 				"白": "Nothing above the short left-falling stroke.",
 				"百": "A horizontal on top."
 			},
 			"marks": {
 				"白": [],
-				"百": [
-					0
-				]
+				"百": [0]
 			}
 		},
 		{
-			"members": [
-				"贝",
-				"见"
-			],
+			"members": ["贝", "见"],
 			"script": "Hans",
 			"notes": {
 				"贝": "Ends in a short dot.",
 				"见": "Ends in a long stroke that bends right and hooks up."
 			},
 			"marks": {
-				"贝": [
-					3
-				],
-				"见": [
-					3
-				]
+				"贝": [3],
+				"见": [3]
 			}
 		},
 		{
-			"members": [
-				"貝",
-				"見"
-			],
+			"members": ["貝", "見"],
 			"script": "Hant",
 			"notes": {
 				"貝": "Ends in a short dot.",
 				"見": "Ends in a long stroke that bends right and hooks up."
 			},
 			"marks": {
-				"貝": [
-					6
-				],
-				"見": [
-					6
-				]
+				"貝": [6],
+				"見": [6]
 			}
 		},
 		{
-			"members": [
-				"问",
-				"间"
-			],
+			"members": ["问", "间"],
 			"script": "Hans",
 			"notes": {
 				"问": "A mouth (口) in the door (门): you ask with your mouth.",
 				"间": "The sun (日) in the door (门)."
 			},
 			"marks": {
-				"问": [
-					3,
-					4,
-					5
-				],
-				"间": [
-					3,
-					4,
-					5,
-					6
-				]
+				"问": [3, 4, 5],
+				"间": [3, 4, 5, 6]
 			}
 		},
 		{
-			"members": [
-				"問",
-				"間"
-			],
+			"members": ["問", "間"],
 			"script": "Hant",
 			"notes": {
 				"問": "A mouth (口) in the door (門): you ask with your mouth.",
 				"間": "The sun (日) in the door (門)."
 			},
 			"marks": {
-				"問": [
-					8,
-					9,
-					10
-				],
-				"間": [
-					8,
-					9,
-					10,
-					11
-				]
+				"問": [8, 9, 10],
+				"間": [8, 9, 10, 11]
 			}
 		},
 		{
-			"members": [
-				"体",
-				"休"
-			],
+			"members": ["体", "休"],
 			"script": "Hans",
 			"notes": {
 				"体": "A short horizontal near the bottom (本).",
 				"休": "No horizontal at the bottom (木): a person resting by a tree."
 			},
 			"marks": {
-				"体": [
-					6
-				],
+				"体": [6],
 				"休": []
 			}
 		},
 		{
-			"members": [
-				"今",
-				"令"
-			],
+			"members": ["今", "令"],
 			"notes": {
 				"今": "Nothing under the fold.",
 				"令": "A dot under the fold."
 			},
 			"marks": {
 				"今": [],
-				"令": [
-					4
-				]
+				"令": [4]
 			}
 		},
 		{
-			"members": [
-				"买",
-				"卖"
-			],
+			"members": ["买", "卖"],
 			"script": "Hans",
 			"notes": {
 				"买": "Nothing on top.",
@@ -2437,17 +1777,11 @@
 			},
 			"marks": {
 				"买": [],
-				"卖": [
-					0,
-					1
-				]
+				"卖": [0, 1]
 			}
 		},
 		{
-			"members": [
-				"買",
-				"賣"
-			],
+			"members": ["買", "賣"],
 			"script": "Hant",
 			"notes": {
 				"買": "Nothing on top.",
@@ -2455,65 +1789,35 @@
 			},
 			"marks": {
 				"買": [],
-				"賣": [
-					0,
-					1,
-					2
-				]
+				"賣": [0, 1, 2]
 			}
 		},
 		{
-			"members": [
-				"冰",
-				"水",
-				"永"
-			],
+			"members": ["冰", "水", "永"],
 			"notes": {
 				"冰": "Two drops on the left (冫): ice.",
 				"水": "Nothing on top or on the left.",
 				"永": "A dot on top."
 			},
 			"marks": {
-				"冰": [
-					0,
-					1
-				],
+				"冰": [0, 1],
 				"水": [],
-				"永": [
-					0
-				]
+				"永": [0]
 			}
 		},
 		{
-			"members": [
-				"喝",
-				"渴"
-			],
+			"members": ["喝", "渴"],
 			"notes": {
 				"喝": "The mouth (口) on the left: you drink with your mouth.",
 				"渴": "Water (氵) on the left: thirsty for water."
 			},
 			"marks": {
-				"喝": [
-					0,
-					1,
-					2
-				],
-				"渴": [
-					0,
-					1,
-					2
-				]
+				"喝": [0, 1, 2],
+				"渴": [0, 1, 2]
 			}
 		},
 		{
-			"members": [
-				"晴",
-				"睛",
-				"情",
-				"清",
-				"请"
-			],
+			"members": ["晴", "睛", "情", "清", "请"],
 			"script": "Hans",
 			"notes": {
 				"晴": "Sun (日): the weather.",
@@ -2523,43 +1827,15 @@
 				"请": "Speech (讠): asking politely."
 			},
 			"marks": {
-				"晴": [
-					0,
-					1,
-					2,
-					3
-				],
-				"睛": [
-					0,
-					1,
-					2,
-					3,
-					4
-				],
-				"情": [
-					0,
-					1,
-					2
-				],
-				"清": [
-					0,
-					1,
-					2
-				],
-				"请": [
-					0,
-					1
-				]
+				"晴": [0, 1, 2, 3],
+				"睛": [0, 1, 2, 3, 4],
+				"情": [0, 1, 2],
+				"清": [0, 1, 2],
+				"请": [0, 1]
 			}
 		},
 		{
-			"members": [
-				"晴",
-				"睛",
-				"情",
-				"清",
-				"請"
-			],
+			"members": ["晴", "睛", "情", "清", "請"],
 			"script": "Hant",
 			"notes": {
 				"晴": "Sun (日): the weather.",
@@ -2569,165 +1845,83 @@
 				"請": "Speech (言): asking politely."
 			},
 			"marks": {
-				"晴": [
-					0,
-					1,
-					2,
-					3
-				],
-				"睛": [
-					0,
-					1,
-					2,
-					3,
-					4
-				],
-				"情": [
-					0,
-					1,
-					2
-				],
-				"清": [
-					0,
-					1,
-					2
-				],
-				"請": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6
-				]
+				"晴": [0, 1, 2, 3],
+				"睛": [0, 1, 2, 3, 4],
+				"情": [0, 1, 2],
+				"清": [0, 1, 2],
+				"請": [0, 1, 2, 3, 4, 5, 6]
 			}
 		},
 		{
-			"members": [
-				"住",
-				"往",
-				"注"
-			],
+			"members": ["住", "往", "注"],
 			"notes": {
 				"住": "Person (亻): where a person lives.",
 				"往": "Step (彳): going somewhere.",
 				"注": "Water (氵): pouring."
 			},
 			"marks": {
-				"住": [
-					0,
-					1
-				],
-				"往": [
-					0,
-					1,
-					2
-				],
-				"注": [
-					0,
-					1,
-					2
-				]
+				"住": [0, 1],
+				"往": [0, 1, 2],
+				"注": [0, 1, 2]
 			}
 		},
 		{
-			"members": [
-				"找",
-				"我"
-			],
+			"members": ["找", "我"],
 			"notes": {
 				"找": "The hand (扌) with nothing above it.",
 				"我": "A left-falling stroke on top."
 			},
 			"marks": {
 				"找": [],
-				"我": [
-					0
-				]
+				"我": [0]
 			}
 		},
 		{
-			"members": [
-				"毛",
-				"手"
-			],
+			"members": ["毛", "手"],
 			"notes": {
 				"毛": "The last stroke bends to the right.",
 				"手": "The vertical hooks to the left."
 			},
 			"marks": {
-				"毛": [
-					3
-				],
-				"手": [
-					3
-				]
+				"毛": [3],
+				"手": [3]
 			}
 		},
 		{
-			"members": [
-				"免",
-				"兔"
-			],
+			"members": ["免", "兔"],
 			"notes": {
 				"免": "No dot.",
 				"兔": "A dot: the rabbit’s tail."
 			},
 			"marks": {
 				"免": [],
-				"兔": [
-					7
-				]
+				"兔": [7]
 			}
 		},
 		{
-			"members": [
-				"第",
-				"弟"
-			],
+			"members": ["第", "弟"],
 			"notes": {
 				"第": "Bamboo (⺮) on top.",
 				"弟": "Two dots on top."
 			},
 			"marks": {
-				"第": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5
-				],
-				"弟": [
-					0,
-					1
-				]
+				"第": [0, 1, 2, 3, 4, 5],
+				"弟": [0, 1]
 			}
 		},
 		{
-			"members": [
-				"象",
-				"像"
-			],
+			"members": ["象", "像"],
 			"notes": {
 				"象": "No person.",
 				"像": "A person (亻) on the left."
 			},
 			"marks": {
 				"象": [],
-				"像": [
-					0,
-					1
-				]
+				"像": [0, 1]
 			}
 		},
 		{
-			"members": [
-				"木",
-				"本",
-				"术"
-			],
+			"members": ["木", "本", "术"],
 			"script": "Hans",
 			"notes": {
 				"木": "Nothing added.",
@@ -2736,21 +1930,12 @@
 			},
 			"marks": {
 				"木": [],
-				"本": [
-					4
-				],
-				"术": [
-					4
-				]
+				"本": [4],
+				"术": [4]
 			}
 		},
 		{
-			"members": [
-				"田",
-				"由",
-				"甲",
-				"申"
-			],
+			"members": ["田", "由", "甲", "申"],
 			"notes": {
 				"田": "The vertical stays inside.",
 				"由": "The vertical comes out at the top.",
@@ -2758,204 +1943,107 @@
 				"申": "The vertical comes out at both ends."
 			},
 			"marks": {
-				"田": [
-					3
-				],
-				"由": [
-					3
-				],
-				"甲": [
-					4
-				],
-				"申": [
-					4
-				]
+				"田": [3],
+				"由": [3],
+				"甲": [4],
+				"申": [4]
 			}
 		},
 		{
-			"members": [
-				"小",
-				"少"
-			],
+			"members": ["小", "少"],
 			"notes": {
 				"小": "The vertical hooks; nothing at the bottom.",
 				"少": "No hook; a long left-falling stroke at the bottom."
 			},
 			"marks": {
-				"小": [
-					0
-				],
-				"少": [
-					0,
-					3
-				]
+				"小": [0],
+				"少": [0, 3]
 			}
 		},
 		{
-			"members": [
-				"儿",
-				"几"
-			],
+			"members": ["儿", "几"],
 			"script": "Hans",
 			"notes": {
 				"儿": "Two legs, open at the top.",
 				"几": "Closed at the top: the right stroke starts with a horizontal."
 			},
 			"marks": {
-				"儿": [
-					1
-				],
-				"几": [
-					1
-				]
+				"儿": [1],
+				"几": [1]
 			}
 		},
 		{
-			"members": [
-				"考",
-				"老"
-			],
+			"members": ["考", "老"],
 			"notes": {
 				"考": "The bottom is 丂: a horizontal and a fold with a hook.",
 				"老": "The bottom is 匕: a left-falling stroke and a vertical that bends right."
 			},
 			"marks": {
-				"考": [
-					4,
-					5
-				],
-				"老": [
-					4,
-					5
-				]
+				"考": [4, 5],
+				"老": [4, 5]
 			}
 		},
 		{
-			"members": [
-				"季",
-				"李"
-			],
+			"members": ["季", "李"],
 			"notes": {
 				"季": "A left-falling stroke on top (禾).",
 				"李": "Nothing above the tree (木)."
 			},
 			"marks": {
-				"季": [
-					0
-				],
+				"季": [0],
 				"李": []
 			}
 		},
 		{
-			"members": [
-				"很",
-				"恨"
-			],
+			"members": ["很", "恨"],
 			"notes": {
 				"很": "Step (彳).",
 				"恨": "Heart (忄): hate is a feeling."
 			},
 			"marks": {
-				"很": [
-					0,
-					1,
-					2
-				],
-				"恨": [
-					0,
-					1,
-					2
-				]
+				"很": [0, 1, 2],
+				"恨": [0, 1, 2]
 			}
 		},
 		{
-			"members": [
-				"待",
-				"持",
-				"特"
-			],
+			"members": ["待", "持", "特"],
 			"notes": {
 				"待": "Step (彳): waiting for someone to come.",
 				"持": "Hand (扌): holding.",
 				"特": "Ox (牜)."
 			},
 			"marks": {
-				"待": [
-					0,
-					1,
-					2
-				],
-				"持": [
-					0,
-					1,
-					2
-				],
-				"特": [
-					0,
-					1,
-					2,
-					3
-				]
+				"待": [0, 1, 2],
+				"持": [0, 1, 2],
+				"特": [0, 1, 2, 3]
 			}
 		},
 		{
-			"members": [
-				"学",
-				"觉"
-			],
+			"members": ["学", "觉"],
 			"script": "Hans",
 			"notes": {
 				"学": "The child (子) at the bottom.",
 				"觉": "See (见) at the bottom."
 			},
 			"marks": {
-				"学": [
-					5,
-					6,
-					7
-				],
-				"觉": [
-					5,
-					6,
-					7,
-					8
-				]
+				"学": [5, 6, 7],
+				"觉": [5, 6, 7, 8]
 			}
 		},
 		{
-			"members": [
-				"學",
-				"覺"
-			],
+			"members": ["學", "覺"],
 			"script": "Hant",
 			"notes": {
 				"學": "The child (子) at the bottom.",
 				"覺": "See (見) at the bottom."
 			},
 			"marks": {
-				"學": [
-					13,
-					14,
-					15
-				],
-				"覺": [
-					13,
-					14,
-					15,
-					16,
-					17,
-					18,
-					19
-				]
+				"學": [13, 14, 15],
+				"覺": [13, 14, 15, 16, 17, 18, 19]
 			}
 		},
 		{
-			"members": [
-				"包",
-				"饱",
-				"跑",
-				"抱"
-			],
+			"members": ["包", "饱", "跑", "抱"],
 			"script": "Hans",
 			"notes": {
 				"包": "Nothing on the left: 包 alone.",
@@ -2965,34 +2053,13 @@
 			},
 			"marks": {
 				"包": [],
-				"饱": [
-					0,
-					1,
-					2
-				],
-				"跑": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6
-				],
-				"抱": [
-					0,
-					1,
-					2
-				]
+				"饱": [0, 1, 2],
+				"跑": [0, 1, 2, 3, 4, 5, 6],
+				"抱": [0, 1, 2]
 			}
 		},
 		{
-			"members": [
-				"包",
-				"飽",
-				"跑",
-				"抱"
-			],
+			"members": ["包", "飽", "跑", "抱"],
 			"script": "Hant",
 			"notes": {
 				"包": "Nothing on the left: 包 alone.",
@@ -3002,39 +2069,13 @@
 			},
 			"marks": {
 				"包": [],
-				"飽": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6,
-					7
-				],
-				"跑": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6
-				],
-				"抱": [
-					0,
-					1,
-					2
-				]
+				"飽": [0, 1, 2, 3, 4, 5, 6, 7],
+				"跑": [0, 1, 2, 3, 4, 5, 6],
+				"抱": [0, 1, 2]
 			}
 		},
 		{
-			"members": [
-				"跟",
-				"根",
-				"眼",
-				"银"
-			],
+			"members": ["跟", "根", "眼", "银"],
 			"script": "Hans",
 			"notes": {
 				"跟": "Foot (⻊): following.",
@@ -3043,44 +2084,14 @@
 				"银": "Metal (钅): silver."
 			},
 			"marks": {
-				"跟": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6
-				],
-				"根": [
-					0,
-					1,
-					2,
-					3
-				],
-				"眼": [
-					0,
-					1,
-					2,
-					3,
-					4
-				],
-				"银": [
-					0,
-					1,
-					2,
-					3,
-					4
-				]
+				"跟": [0, 1, 2, 3, 4, 5, 6],
+				"根": [0, 1, 2, 3],
+				"眼": [0, 1, 2, 3, 4],
+				"银": [0, 1, 2, 3, 4]
 			}
 		},
 		{
-			"members": [
-				"跟",
-				"根",
-				"眼",
-				"銀"
-			],
+			"members": ["跟", "根", "眼", "銀"],
 			"script": "Hant",
 			"notes": {
 				"跟": "Foot (⻊): following.",
@@ -3089,107 +2100,50 @@
 				"銀": "Metal (金): silver."
 			},
 			"marks": {
-				"跟": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6
-				],
-				"根": [
-					0,
-					1,
-					2,
-					3
-				],
-				"眼": [
-					0,
-					1,
-					2,
-					3,
-					4
-				],
-				"銀": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6,
-					7
-				]
+				"跟": [0, 1, 2, 3, 4, 5, 6],
+				"根": [0, 1, 2, 3],
+				"眼": [0, 1, 2, 3, 4],
+				"銀": [0, 1, 2, 3, 4, 5, 6, 7]
 			}
 		},
 		{
-			"members": [
-				"东",
-				"车"
-			],
+			"members": ["东", "车"],
 			"script": "Hans",
 			"notes": {
 				"东": "Ends in two strokes spreading left and right.",
 				"车": "No spreading strokes at the bottom."
 			},
 			"marks": {
-				"东": [
-					3,
-					4
-				],
-				"车": [
-					3
-				]
+				"东": [3, 4],
+				"车": [3]
 			}
 		},
 		{
-			"members": [
-				"東",
-				"車"
-			],
+			"members": ["東", "車"],
 			"script": "Hant",
 			"notes": {
 				"東": "Ends in two strokes spreading left and right.",
 				"車": "No spreading strokes at the bottom."
 			},
 			"marks": {
-				"東": [
-					6,
-					7
-				],
-				"車": [
-					6
-				]
+				"東": [6, 7],
+				"車": [6]
 			}
 		},
 		{
-			"members": [
-				"看",
-				"着"
-			],
+			"members": ["看", "着"],
 			"script": "Hans",
 			"notes": {
 				"看": "A slanting stroke on top (a hand over the eye).",
 				"着": "Two dots on top."
 			},
 			"marks": {
-				"看": [
-					0
-				],
-				"着": [
-					0,
-					1
-				]
+				"看": [0],
+				"着": [0, 1]
 			}
 		},
 		{
-			"members": [
-				"妈",
-				"吗",
-				"码",
-				"马"
-			],
+			"members": ["妈", "吗", "码", "马"],
 			"script": "Hans",
 			"notes": {
 				"妈": "Woman (女): mum.",
@@ -3198,33 +2152,14 @@
 				"马": "Nothing on the left: the horse alone."
 			},
 			"marks": {
-				"妈": [
-					0,
-					1,
-					2
-				],
-				"吗": [
-					0,
-					1,
-					2
-				],
-				"码": [
-					0,
-					1,
-					2,
-					3,
-					4
-				],
+				"妈": [0, 1, 2],
+				"吗": [0, 1, 2],
+				"码": [0, 1, 2, 3, 4],
 				"马": []
 			}
 		},
 		{
-			"members": [
-				"媽",
-				"嗎",
-				"碼",
-				"馬"
-			],
+			"members": ["媽", "嗎", "碼", "馬"],
 			"script": "Hant",
 			"notes": {
 				"媽": "Woman (女): mum.",
@@ -3233,32 +2168,14 @@
 				"馬": "Nothing on the left: the horse alone."
 			},
 			"marks": {
-				"媽": [
-					0,
-					1,
-					2
-				],
-				"嗎": [
-					0,
-					1,
-					2
-				],
-				"碼": [
-					0,
-					1,
-					2,
-					3,
-					4
-				],
+				"媽": [0, 1, 2],
+				"嗎": [0, 1, 2],
+				"碼": [0, 1, 2, 3, 4],
 				"馬": []
 			}
 		},
 		{
-			"members": [
-				"孩",
-				"该",
-				"刻"
-			],
+			"members": ["孩", "该", "刻"],
 			"script": "Hans",
 			"notes": {
 				"孩": "Child (子) on the left.",
@@ -3266,27 +2183,13 @@
 				"刻": "A knife (刂) on the right."
 			},
 			"marks": {
-				"孩": [
-					0,
-					1,
-					2
-				],
-				"该": [
-					0,
-					1
-				],
-				"刻": [
-					6,
-					7
-				]
+				"孩": [0, 1, 2],
+				"该": [0, 1],
+				"刻": [6, 7]
 			}
 		},
 		{
-			"members": [
-				"孩",
-				"該",
-				"刻"
-			],
+			"members": ["孩", "該", "刻"],
 			"script": "Hant",
 			"notes": {
 				"孩": "Child (子) on the left.",
@@ -3294,24 +2197,9 @@
 				"刻": "A knife (刂) on the right."
 			},
 			"marks": {
-				"孩": [
-					0,
-					1,
-					2
-				],
-				"該": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6
-				],
-				"刻": [
-					6,
-					7
-				]
+				"孩": [0, 1, 2],
+				"該": [0, 1, 2, 3, 4, 5, 6],
+				"刻": [6, 7]
 			}
 		}
 	]

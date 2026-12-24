@@ -165,5 +165,6 @@ The formal present takes -ㅂ니다 after a vowel or in place of a final ㄹ (�
 덥습니다); the formal past is the polite past with -습니다 for -어요; -고 follows the dictionary stem (덥고, 듣고) and
 -아서/-어서 the 아/어 form (더워서, 들어서). The item key is `<entryId>:<family>` (`1234:formal`), the questions take turns
 through the slots as through persons, recognised first and after a wrong answer (the slots to choose from), typed
-otherwise. A typed answer is compared as jamo, without spaces and a final `.` or `!`, so letters typed one by one
-(ㅁㅓㄱㅇㅓㅇㅛ) count as the syllables they spell.
+otherwise. A typed answer is compared as jamo, a compound vowel or final cluster as the two keys that type it (ㅘ as ㅗㅏ,
+ㄵ as ㄴㅈ), without spaces and a final `.` or `!`, so letters typed one by one (ㅁㅓㄱㅇㅓㅇㅛ, ㅇㅗㅏㅇㅛ) count as the
+syllables they spell.
