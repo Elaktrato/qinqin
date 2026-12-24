@@ -495,8 +495,9 @@ This position is the project owner's to confirm; it is not legal advice. See `do
 
 ### Speech packs (Piper voices): CC0-1.0, CC BY 4.0
 
-The Piper voices `piper-de-thorsten` (CC0-1.0), `piper-de-kerstin` (CC0-1.0 AND CC-BY-4.0) and `piper-en-cori`
-(CC-BY-4.0) are one pack per voice, fetched like the Kokoro packs below and never committed, in the image or in a
+The Piper voices `piper-de-thorsten` (CC0-1.0), `piper-de-kerstin` (CC0-1.0 AND CC-BY-4.0), `piper-en-cori`
+(CC-BY-4.0), `piper-es-davefx` (CC0-1.0), `piper-pt-tugao` (CC0-1.0 AND CC-BY-4.0), `piper-ru-denis` (CC0-1.0) and
+`piper-ru-natasha` (CC-BY-4.0) are one pack per voice, fetched like the Kokoro packs below and never committed, in the image or in a
 release. Each installed pack carries its licence texts (`LICENSE-CC0-1.0.txt`, `LICENSE-CC-BY-4.0.txt`), an
 `ATTRIBUTION.md` naming the recordings and the base model, and the voice's own model card from the pinned revision.
 CC BY 4.0 asks for credit, which the attribution, the Sources page and the pack's licence files give. See

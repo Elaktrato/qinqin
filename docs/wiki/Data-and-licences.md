@@ -1052,20 +1052,22 @@ to compare your speech with. Details and the pinned files: `docs/sources.md`, "S
 
 ## The natural voice (Piper voices)
 
-German and English speak with **Piper** voices from `rhasspy/piper-voices` at a fixed commit, one pack per voice:
-`piper-de-kerstin` (female; CC0 recordings, trained from a base model on NVIDIA's Hi-Fi TTS, CC BY 4.0),
-`piper-de-thorsten` (male; Thorsten-Voice by Thorsten Müller, CC0) and `piper-en-cori` (British, female; Cori Samuel's
-LibriVox recordings in Hi-Fi TTS, CC BY 4.0). Each voice was checked against its model card for a permissive licence
+German, English, Spanish, European Portuguese and Russian speak with **Piper** voices from `rhasspy/piper-voices` at
+a fixed commit, one pack per voice: `piper-de-kerstin` (female; CC0 recordings, trained from a base model on NVIDIA's
+Hi-Fi TTS, CC BY 4.0), `piper-de-thorsten` (male; Thorsten-Voice by Thorsten Müller, CC0), `piper-en-cori` (British,
+female; Cori Samuel's LibriVox recordings in Hi-Fi TTS, CC BY 4.0), `piper-es-davefx` (male; CC0), `piper-pt-tugao`
+(female; CC0 recordings, Hi-Fi TTS base, CC BY 4.0), `piper-ru-denis` (male; CC0) and `piper-ru-natasha` (female; SOVA
+TTS by Virtual Assistant, LLC, and the Hi-Fi TTS base, CC BY 4.0). Each voice was checked against its model card for a permissive licence
 over its whole training chain. Like the Kokoro packs they are never committed, bundled, in the image or in a release:
 the server downloads them when an administrator installs them, and each carries its licence texts, an
 `ATTRIBUTION.md` and the voice's model card. One pack per voice means a single voice can be removed on its own.
 
-- **The code that runs them:** the speech engine reads German and English into phonemes with Alpine's **espeak-ng**
+- **The code that runs them:** the speech engine reads text into phonemes with Alpine's **espeak-ng**
   1.52 (GPL-3.0-or-later, with pcaudiolib, GPL-3.0-or-later, and alsa-lib, LGPL-2.1-or-later), which qinqin's
   AGPL-3.0-or-later code allows ([record 0012](https://github.com/Elaktrato/qinqin/blob/develop/docs/architecture/0012-server-speech-engine.md)).
   The step from phonemes to a voice's input is qinqin's own Go code.
 - **No voice:** Croatian, Lithuanian, Malay and Korean have no Piper voice with a clean licence, so they use the AI
-  voice or the device voice. Spanish, Portuguese and Russian voices qualify and may follow.
+  voice or the device voice. Voices left out for their licence: Russian `irina` (unknown) and `ruslan` (non-commercial).
 
 Details and the pinned files: `docs/sources.md`, "Speech packs (natural voice)", and `LICENSING.md`.
 

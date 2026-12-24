@@ -89,7 +89,7 @@ The published image is the full build:
 - The Kanji alive example-word audio (about +70 MB, 10,156 Japanese clips, CC BY 4.0).
 - The stroke-order data pack (`/opt/qinqin/strokes`, about 13 MB). It is a pack, not part of the web app, whose build shrank from about 50 MB to about 3 MB.
 - The Japanese stroke-order pack (`/opt/qinqin/kanjivg`, about 7 MB, KanjiVG, CC BY-SA 3.0), cloned at image build from a pinned commit; `--build-arg WITH_KANJIVG=0` leaves it out (the kana Write mode then stays hidden).
-- The speech engine of the natural voice (`/usr/libexec/qinqin/qinqin-speech`, Alpine's ONNX Runtime and, for the German and English voices, Alpine's espeak-ng: about +78 MB), without any voice model ([below](#the-natural-voice)).
+- The speech engine of the natural voice (`/usr/libexec/qinqin/qinqin-speech`, Alpine's ONNX Runtime and, for the Piper voices, Alpine's espeak-ng: about +78 MB), without any voice model ([below](#the-natural-voice)).
 
 Self-builds can leave the first two out with `docker build --build-arg WITH_OCR=0 .` and `--build-arg WITH_AUDIO=0`, and the speech engine with `--build-arg WITH_SPEECH=0`; the server starts normally and the features show as unavailable. Details in [AI providers and offline OCR](Admin-AI-and-OCR) and [Development](Development).
 

@@ -1,8 +1,8 @@
 # qinqin-speech
 
 The speech sidecar of the qinqin server: a small Rust program the Go server starts on demand to make the **natural
-voice** (Kokoro-82M for Japanese and Chinese, Piper voices for German and English) and to analyse Japanese,
-German and English text. It talks only over its stdin and stdout. The protocol, its caps and
+voice** (Kokoro-82M for Japanese and Chinese, Piper voices for German, English, Spanish, European Portuguese and
+Russian) and to analyse Japanese text and read the Piper languages' text into phonemes. It talks only over its stdin and stdout. The protocol, its caps and
 its error codes are the contract [`docs/contracts/speech/engine.json`](../docs/contracts/speech/engine.json); the
 feature as a whole is [`docs/contracts/speech/README.md`](../docs/contracts/speech/README.md).
 

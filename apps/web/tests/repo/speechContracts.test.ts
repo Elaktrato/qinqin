@@ -428,7 +428,11 @@ function recipeProblems(r: Json): string[] {
 		'CC-BY-4.0.txt',
 		'PIPER-THORSTEN-ATTRIBUTION.md',
 		'PIPER-KERSTIN-ATTRIBUTION.md',
-		'PIPER-CORI-ATTRIBUTION.md'
+		'PIPER-CORI-ATTRIBUTION.md',
+		'PIPER-DAVEFX-ATTRIBUTION.md',
+		'PIPER-TUGAO-ATTRIBUTION.md',
+		'PIPER-DENIS-ATTRIBUTION.md',
+		'PIPER-NATASHA-ATTRIBUTION.md'
 	];
 	for (const l of r.licenceFiles) if (!known.includes(l)) out.push(`licence ${l}`);
 	return out;

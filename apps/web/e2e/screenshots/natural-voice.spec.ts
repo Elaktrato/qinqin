@@ -91,7 +91,7 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 				).toBeVisible();
 				await expect(
 					region.getByRole('list', { name: msg('admin.speech.languages') }).getByRole('listitem')
-				).toHaveCount(4);
+				).toHaveCount(7);
 				await capture(page, t, 'admin-speech', width, region);
 			});
 

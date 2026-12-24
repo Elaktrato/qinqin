@@ -174,7 +174,11 @@ export const FETCHED_PACKS = [
 	'kokoro-zh',
 	'piper-de-kerstin',
 	'piper-de-thorsten',
-	'piper-en-cori'
+	'piper-en-cori',
+	'piper-es-davefx',
+	'piper-pt-tugao',
+	'piper-ru-denis',
+	'piper-ru-natasha'
 ];
 
 /** Where the server's pinned speech-pack recipes live (rule k). */

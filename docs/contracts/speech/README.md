@@ -10,9 +10,13 @@ for a clip and plays an ordinary WAV file. The content security policy stays as 
 - German: Piper voices `de_DE-kerstin-medium` (`female`, pack `piper-de-kerstin`) and `de_DE-thorsten-medium` (`male`,
   pack `piper-de-thorsten`).
 - English: the Piper voice `en_GB-cori-medium` (`female`, British, pack `piper-en-cori`).
-- Other languages (Croatian, Lithuanian, Malay, Korean, and for now Spanish, Portuguese and Russian) have no natural
-  voice: the AI voice or the device voice speaks, as before. No Piper voice with a clean licence exists for hr, lt,
-  ms or ko; es, pt and ru have such voices and can follow as recipes.
+- Spanish: the Piper voice `es_ES-davefx-medium` (`male`, pack `piper-es-davefx`).
+- European Portuguese: the Piper voice `pt_PT-tugão-medium` (`female`, pack `piper-pt-tugao`, stored as
+  `pt_PT-tugao-medium`).
+- Russian: Piper voices `ru_RU-natasha-medium` (`female`, pack `piper-ru-natasha`) and `ru_RU-denis-medium` (`male`,
+  pack `piper-ru-denis`).
+- Other languages (Croatian, Lithuanian, Malay, Korean) have no natural voice: the AI voice or the device voice
+  speaks, as before. No Piper voice with a clean licence exists for hr, lt, ms or ko.
 - Offline there is no natural voice. Clips already fetched in a session stay playable from the session's clip cache.
 - It reads every play button and read aloud where the device voice would speak (never instead of a recording or the
   AI voice: `audio/ai-voice.json` `order`), and in Say it it is the model's wave, Play the model playing the same clip
@@ -96,8 +100,8 @@ finals `ii` after `z`/`c`/`s` and `iii` after `zh`/`ch`/`sh`/`r`, erhua `R`), fo
 Punctuation maps `。`→`.`, `，`/`、`→`,`, `？`→`?`, `！`→`!`; any other symbol is 422 `speech_no_reading`.
 `zh-g2p.json` `source` names the misaki file the map is copied from.
 
-**German and English, Piper** (`piper.json`). The sidecar's `phonemize` runs espeak-ng (the voice config's
-`espeak.voice`: `de`, `en-gb-x-rp`) and answers clauses: IPA phonemes, the clause's punctuation mark and whether it
+**German, English, Spanish, Portuguese and Russian, Piper** (`piper.json`). The sidecar's `phonemize` runs
+espeak-ng (the voice config's `espeak.voice`: `de`, `en-gb-x-rp`, `es`, `pt`, `ru`) and answers clauses: IPA phonemes, the clause's punctuation mark and whether it
 ends a sentence. Go joins them as piper-tts 1.9.2 does: language-switch flags such as `(en)` dropped, the mark
 appended, a space after a clause that does not end a sentence; a sentence's phonemes split into code points after NFD,
 the voice's `vowel_clusters` (diphthongs) merged; ids from the voice's `phoneme_id_map` as `^`, each phoneme followed

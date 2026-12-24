@@ -119,6 +119,10 @@ var licenceNames = map[string]string{
 	"PIPER-THORSTEN-ATTRIBUTION.md": "ATTRIBUTION.md",
 	"PIPER-KERSTIN-ATTRIBUTION.md":  "ATTRIBUTION.md",
 	"PIPER-CORI-ATTRIBUTION.md":     "ATTRIBUTION.md",
+	"PIPER-DAVEFX-ATTRIBUTION.md":   "ATTRIBUTION.md",
+	"PIPER-TUGAO-ATTRIBUTION.md":    "ATTRIBUTION.md",
+	"PIPER-DENIS-ATTRIBUTION.md":    "ATTRIBUTION.md",
+	"PIPER-NATASHA-ATTRIBUTION.md":  "ATTRIBUTION.md",
 }
 
 // LicencePackName is the name the embedded licence text name has in a pack
