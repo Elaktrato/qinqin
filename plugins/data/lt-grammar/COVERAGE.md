@@ -6,41 +6,46 @@ are qinqin’s own, and the levels are estimates. Explanations, examples, transl
 written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a
 person (REVIEW.md).
 
+## Sounds and spelling
+
+| # | Grammar point (qinqin’s selection) | Lesson(s) |
+|---|-------------------------------|-----------|
+| 1 | Reading Lithuanian: letters and sounds | sounds-letters |
+| 2 | Stress and the accent marks | sounds-accents |
+
 ## Level A1 · First steps
 
 | # | Grammar point (qinqin’s selection) | Lesson(s) |
 |---|-------------------------------|-----------|
-| 1 | Reading Lithuanian: letters and sounds | a1-letters |
-| 2 | Stress and the accent marks | a1-accents |
-| 3 | Noun gender: masculine and feminine endings | a1-gender |
-| 4 | Būti: esu, esi, yra | a1-buti |
-| 5 | Personal pronouns: aš, tu, jis, ji, mes, jūs, jie, jos; tu and Jūs | a1-pronouns |
-| 6 | Questions: ar and question words | a1-questions |
-| 7 | Saying no: ne joined to the verb, nėra | a1-negation |
-| 8 | Nominative plural of nouns | a1-plural |
-| 9 | Adjectives in the nominative: geras, gera | a1-adjectives |
-| 10 | Possessives: mano, tavo, jo, jos, mūsų, jūsų, jų | a1-possessives |
-| 11 | This and that: šis, tas, toks | a1-this-that |
-| 12 | Present tense: verbs with -a (dirbti: dirba) | a1-present-a |
-| 13 | Present tense: verbs with -i (tikėti: tiki) | a1-present-i |
-| 14 | Present tense: verbs with -o (skaityti: skaito) | a1-present-o |
-| 15 | The three main forms of a verb | a1-three-forms |
-| 16 | The direct object: accusative | a1-accusative |
-| 17 | Having: turėti | a1-turi |
-| 18 | After a negative verb: the genitive | a1-neg-genitive |
-| 19 | Where? The locative | a1-locative |
-| 20 | Where to? į + accusative | a1-direction |
-| 21 | Where from? iš + genitive | a1-from |
-| 22 | Numbers 0–20 with nouns | a1-numbers |
-| 23 | Telling the time and the days | a1-time |
-| 24 | Past tense | a1-past |
-| 25 | Future tense | a1-future |
-| 26 | Noriu, galiu, moku, mėgstu + infinitive | a1-want-can |
-| 27 | Reikia, galima, negalima + dative | a1-reikia |
-| 28 | Verbs with -si | a1-reflexive |
-| 29 | Liking: man patinka | a1-patinka |
-| 30 | Adverbs: gerai, greitai, lietuviškai | a1-adverbs |
-| 31 | Joining sentences: ir, o, bet, nes, todėl | a1-conjunctions |
+| 1 | Noun gender: masculine and feminine endings | a1-gender |
+| 2 | Būti: esu, esi, yra | a1-buti |
+| 3 | Personal pronouns: aš, tu, jis, ji, mes, jūs, jie, jos; tu and Jūs | a1-pronouns |
+| 4 | Questions: ar and question words | a1-questions |
+| 5 | Saying no: ne joined to the verb, nėra | a1-negation |
+| 6 | Nominative plural of nouns | a1-plural |
+| 7 | Adjectives in the nominative: geras, gera | a1-adjectives |
+| 8 | Possessives: mano, tavo, jo, jos, mūsų, jūsų, jų | a1-possessives |
+| 9 | This and that: šis, tas, toks | a1-this-that |
+| 10 | Present tense: verbs with -a (dirbti: dirba) | a1-present-a |
+| 11 | Present tense: verbs with -i (tikėti: tiki) | a1-present-i |
+| 12 | Present tense: verbs with -o (skaityti: skaito) | a1-present-o |
+| 13 | The three main forms of a verb | a1-three-forms |
+| 14 | The direct object: accusative | a1-accusative |
+| 15 | Having: turėti | a1-turi |
+| 16 | After a negative verb: the genitive | a1-neg-genitive |
+| 17 | Where? The locative | a1-locative |
+| 18 | Where to? į + accusative | a1-direction |
+| 19 | Where from? iš + genitive | a1-from |
+| 20 | Numbers 0–20 with nouns | a1-numbers |
+| 21 | Telling the time and the days | a1-time |
+| 22 | Past tense | a1-past |
+| 23 | Future tense | a1-future |
+| 24 | Noriu, galiu, moku, mėgstu + infinitive | a1-want-can |
+| 25 | Reikia, galima, negalima + dative | a1-reikia |
+| 26 | Verbs with -si | a1-reflexive |
+| 27 | Liking: man patinka | a1-patinka |
+| 28 | Adverbs: gerai, greitai, lietuviškai | a1-adverbs |
+| 29 | Joining sentences: ir, o, bet, nes, todėl | a1-conjunctions |
 
 ## Level A2 · Everyday Lithuanian
 

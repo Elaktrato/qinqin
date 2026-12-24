@@ -160,7 +160,7 @@
 				start = {
 					start:
 						courseHome(found, courseState(found, history)).next?.href ??
-						courseHref({ view: 'roadmap', course: null }),
+						courseHref({ view: 'roadmap', course: found.id }),
 					placement:
 						first === null ? null : courseHref({ view: 'placement', course: found.id, section: first })
 				};

@@ -5,6 +5,59 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Pinyin over every word on HSK 1 and 2 papers (contract 288)
+
+- **Exam packs** (`exam-packs/README.md`, Pinyin): a paper may set `pinyin` (hsk papers only); then every Han
+  character of a stem, choice, bank option, text or label stands in a `{word|reading}` group, which a client draws
+  as the word with its pinyin over it and reads as the plain word elsewhere; a paper without `pinyin` holds no group.
+  `items.json` cases may set `pinyin` and gain the valid and refused cases.
+## The Korean course; Korean particle, polite-form and number drills (contract 287)
+
+- **A bundled `ko-course`** (#209, Korean plan K16): the course list (`GET /api/courses`) can now hold a Korean course,
+  with a start section whose script lessons open the Hangul trainer (`scripts: ["hangul"]`) and two level sections
+  filled from `ko-levels`. The course format and the answers are unchanged; a client shows it as any other course.
+- **`drills/drills.json`** (#209, Korean plan K19): `registry` adds `particles`, `polite-forms` and `number-readings`,
+  so a server counts their answers as activity (`events/activity.json`: one `count` rule each, feature `practice`) and
+  `notebook/notebook.json` groups them (`particles` and `polite-forms` grammar, `number-readings` words). Item keys:
+  `<frame id>:<noun>` (`eat:사과`), `<dictionary form>:<tense>` (`먹다:past`), `<counter>:<number>` (`개:3`). Each
+  answer is mode `choose`, grade 3 or 1, with `given`.
+- **`languages/profiles.json`, `ko`**: `grammarDrills` lists the three, so the Practice page shows them for a Korean
+  workspace. Their items come from the project's drill data (`grammarData/ko.json`), not from the learner's cards.
+
+## Lithuanian Starter words, interface and explanation language (contract 286)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `lt` (Lithuanian, #206) with Russian's three
+  stages (the word with the picture, the word with the picture as a hint, then the normal card); the reading is the
+  word with its accent marks (the entry's `stress` reading), or the written word where the dictionary has none. Two new
+  histories cover it. The server's Starter sets gain `starter-lt` (148 words, each naming its `lt-words` or
+  `lt-words-ai` entry by key).
+- **`journal/entries.json`**: `explanationLanguages` gains `lt` (Lithuanian, #206), so the journal's AI can explain in
+  Lithuanian; `interfaceLanguages` gains `lt`, the new interface catalogue (`i18n/README.md`: the supported list is now
+  `["en", "de", "es", "hr", "ja", "ko", "lt", "ms", "zh-Hans"]`). A browser asking for `lt-LT` gets Lithuanian.
+
+## Malay grammar drills (contract 285)
+
+- **Drills** (`drills/README.md`, "Grammar drills"): two new drill ids, `affixes` (a Malay verb's prefixed form in a
+  sentence) and `classifiers` (a Malay noun's counting word), in `registry` (`drills.json`), Go `drills.IDs` and the
+  web's `DRILL_IDS`; their `drill.<id>` activity rules (`events/activity.json`) and notebook groups (`affixes`
+  grammar, `classifiers` words, `notebook/notebook.json`).
+- **Profiles** (`languages/profiles.json`): `ms` lists `grammarDrills` `affixes` and `classifiers`.
+
+## Specialised courses (contract 284)
+
+- **Course packs** (`courses/README.md`, The pack; `courses/pack.json`): `course.json` may carry `kind` (`base`, the
+  default, or `special`: a specialised course with only sections without a level, so no levels, placement or section
+  exams), `about` (its one line, a title in the interface languages) and `mark` (a short word of at most 24 bytes, no
+  control characters, shown on its card while it has no picture). A unit of a section without a level may list its own
+  `words` (a written form or `form|reading`, at most 40, each spelling once in the course); listed words in a levelled
+  section are refused. New valid and refused cases.
+- **The fill** (`courses/README.md`, Listed words; `courses/fill.json`): listed words fill their unit in the listed
+  order with `source.kind: "listed"`, are never candidates of a level, and a spelling in no dictionary (or with a
+  reading its entry does not have) is unplaced with the reason `not-in-dictionary`. The input gains `listed`. Two new
+  cases.
+- **Course list** (`GET /api/courses`): each course gains `kind`, `about` and `mark`; a client reads a missing `kind`
+  as `base`.
+
 ## JLPT N2–N5 exam types and scores (contract 283)
 
 - **Exam packs** (`exam-packs/README.md`, Question types): new `vocab` types `orthography` (a word underlined in kana,

@@ -1,0 +1,13 @@
+{
+  "id": "dewiktionary-lt-de",
+  "name": "Wiktionary Lithuanian–German",
+  "version": "kaikki-2026-12-23+qinqin@bee5d78ee",
+  "type": "dictionary",
+  "language": "lt",
+  "glossLanguage": "de",
+  "rudeLabels": true,
+  "license": "CC BY-SA 4.0",
+  "attribution": "German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "The German meanings [German Wiktionary](https://de.wiktionary.org) gives Lithuanian words, via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They attach to the words of lt-words (install it first). Each sense is Wiktionary's gloss as written; nothing was rewritten. Vulgar, obscene, derogatory and offensive senses come after the others; they and slang senses are labelled in front.",
+  "format": "glosses-json"
+}

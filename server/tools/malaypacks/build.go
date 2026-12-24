@@ -91,8 +91,8 @@ func build(c buildConfig, out io.Writer) error {
 	}
 	var rep report
 	rep.line("# Malay packs, %s\n", c.version)
-	rep.line("- extract: %d lines (%d unreadable), %d Malay entries, %d words; %d Jawi spellings and %d names, letters and symbols left out",
-		lx.st.lines, lx.st.bad, lx.st.entries, len(lx.order), lx.st.jawi, lx.st.skipped)
+	rep.line("- extract: %d lines (%d unreadable), %d Malay entries, %d words; %d Jawi spellings and %d names, letters and symbols left out; %d Malay phrases listed as meanings dropped",
+		lx.st.lines, lx.st.bad, lx.st.entries, len(lx.order), lx.st.jawi, lx.st.skipped, lx.st.phrases)
 
 	first, err := readSenseFirst(c.senseFirst)
 	if err != nil {
@@ -260,6 +260,9 @@ func dictionary(lx *lexicon, first senseFirst) ([]dictLine, []string) {
 	for _, k := range lx.order {
 		w := lx.words[k]
 		ss := slices.Clone(w.senses)
+		if slices.ContainsFunc(ss, func(s sense) bool { return s.formOf == "" && !s.minor && !s.indo }) {
+			ss = slices.DeleteFunc(ss, func(s sense) bool { return s.old && !first.named(k, s) })
+		}
 		slices.SortStableFunc(ss, func(a, b sense) int { return rank(a) - rank(b) })
 		applied[k] = first.apply(k, ss)
 		var rs []dictReading

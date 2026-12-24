@@ -1,6 +1,7 @@
 package courses
 
 import (
+	"cmp"
 	"context"
 	"crypto/sha256"
 	"database/sql"
@@ -126,8 +127,14 @@ type Pack struct {
 	Notice      string `json:"notice"`
 	// Title is the course's own title (course.json).
 	Title Title `json:"title"`
-	hash  string
-	raw   string
+	// Kind is "base" or "special" (a specialised course); About its one line for the course's card, {} when it has
+	// none.
+	Kind  string `json:"kind"`
+	About Title  `json:"about"`
+	// Mark is the course's short word for its card while it has no picture; "" when it has none.
+	Mark string `json:"mark"`
+	hash string
+	raw  string
 }
 
 // List returns the live course packs by pack id; language "" lists every language.
@@ -163,8 +170,12 @@ func List(ctx context.Context, q dbx.Querier, language string) ([]Pack, error) {
 		}
 		switch {
 		case err == nil:
-			out[i].Title = c.Title
+			out[i].Title, out[i].Kind, out[i].About, out[i].Mark = c.Title, cmp.Or(c.Kind, KindBase), c.About, c.Mark
+			if out[i].About == nil {
+				out[i].About = Title{}
+			}
 		case errors.Is(err, ErrUnreadable) || errors.Is(err, sql.ErrNoRows):
+			out[i].Kind, out[i].About = KindBase, Title{}
 			out[i].Title = Title{"en": p.Name} // a stored course a newer binary wrote (Get refuses it), or one just removed
 		default:
 			return nil, fmt.Errorf("courses: list: %w", err)

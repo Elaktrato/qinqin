@@ -1,8 +1,8 @@
 # Lithuanian grammar explained in English (≈ A1–B1)
 
 Grammar lessons for Standard Lithuanian (bendrinė kalba), with the explanations, the summaries and the translations
-of the example sentences in English, for English speakers who learn Lithuanian. 88 lessons in three levels (≈ A1,
-A2, B1), each with 6–8 example sentences that also make the fill-the-gap exercises and, where the word order is
+of the example sentences in English, for English speakers who learn Lithuanian. 88 lessons: two sounds-and-spelling lessons (letters,
+stress), then three levels (≈ A1, A2, B1), each with 6–8 example sentences that also make the fill-the-gap exercises and, where the word order is
 fixed, the word-order exercises. This file records what the pack is, how it was made and the conventions it follows.
 
 ## Authorship and licence
@@ -25,15 +25,15 @@ levels are estimates ("≈ A1" to "≈ B1"), without a badge. (`lt-levels` place
 
 ## How it is built
 
-- The source is `authored/<level>-part-<x>.json`, two fragments per level (the row, an English label and the
-  lesson). `node scripts/build-grammar-pack.mjs --pack lt` validates the fragments and writes `lessons.json` and
+- The source is `authored/<level>-part-<x>.json`, two fragments per level, and `authored/sounds.json` (the row,
+  an English label and the lesson). `node scripts/build-grammar-pack.mjs --pack lt` validates the fragments and writes `lessons.json` and
   `COVERAGE.md` (the row-to-lesson table). Never edit `lessons.json` by hand.
 - **Norm.** Standard Lithuanian as the Lithuanian Language Commission and the standard dictionaries describe it.
   Spoken and regional forms (kad for jei or kada, present for future after kai) are named as spoken where a lesson
   mentions them, and never taught as the norm.
 - **No accent marks.** Lithuanian is written without its accent marks, and so are the lessons: the example
   sentences, the gaps and their wrong choices, the patterns and the key words are plain spelling, and the builder
-  refuses an acute, grave or tilde in any of them. Only the explanations of the stress lesson (a1-accents) show
+  refuses an acute, grave or tilde in any of them. Only the explanations of the stress lesson (sounds-accents) show
   accented words (vaĩkas, rankà). The examples have no readings; the Reader and the word pages draw a word's accents
   from the dictionaries (`lt-words`, `lt-forms`).
 - **Exercises.** The learner always sees the English translation. Every gap has exactly one correct filler, also with

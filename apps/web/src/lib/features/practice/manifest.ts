@@ -2,7 +2,9 @@
 // measure-word and counter drills, #179: the project's counters table and its corrections to CC-CEDICT's measure
 // words, server/internal/counters/table; the look-alike sets, #228, lib/features/practice/lookAlikes/data; the
 // Russian grammar drills' aspect pairs, sentence frames and skip list, #722, the Portuguese ones' articles, person
-// cues and skip lists, #746, and the Spanish ones', #207, lib/features/practice/grammarData).
+// cues and skip lists, #746, the Spanish ones', #207, the Malay prefix sentences and counting words, and the Korean
+// drills' frames, verbs and counters, #209,
+// lib/features/practice/grammarData).
 import type { FeatureDef } from '#lib/features/index.ts';
 import { t } from '#lib/i18n/index.ts';
 
@@ -51,6 +53,24 @@ export const practiceDef: FeatureDef = Object.freeze({
 			attribution: 'qinqin contributors, CC BY 4.0',
 			get notice() {
 				return t('sources.credit.esGrammarDrills');
+			}
+		},
+		{
+			name: 'qinqin Malay grammar drills',
+			url: 'https://github.com/Elaktrato/qinqin',
+			license: 'CC BY 4.0',
+			attribution: 'qinqin contributors, CC BY 4.0',
+			get notice() {
+				return t('sources.credit.msGrammarDrills');
+			}
+		},
+		{
+			name: 'qinqin Korean grammar drills',
+			url: 'https://github.com/Elaktrato/qinqin',
+			license: 'CC BY 4.0',
+			attribution: 'qinqin contributors, CC BY 4.0',
+			get notice() {
+				return t('sources.credit.koGrammarDrills');
 			}
 		}
 	]

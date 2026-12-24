@@ -255,3 +255,63 @@ ko	krdict:74104	0	hear_to	#209 Starter: to listen
 ko	krdict:9471	0	cook_to	#209 Starter: to cook
 ko	krdict:31505	0	piano	#209 Starter: piano
 ko	krdict:17287	0	shop	#209 Starter: shop
+lt	mama|noun	0	mum_parent	#206 Starter: mum
+lt	tėtis|noun	0	dad_parent	#206 Starter: dad
+lt	sriuba|noun	0	soup	#206 Starter: soup
+lt	dukra|noun	0	daughter	#206 Starter: daughter
+lt	nulis|numeral	0	Zero	#206 Starter: zero
+lt	vienas|numeral	0	one	#206 Starter: one
+lt	du|numeral	0	two	#206 Starter: two
+lt	trys|numeral	0	three	#206 Starter: three
+lt	keturi|numeral	0	four	#206 Starter: four
+lt	penki|numeral	0	five	#206 Starter: five
+lt	pienas|noun	0	milk_bottle	#206 Starter: milk
+lt	arbata|noun	0	teapot	#206 Starter: tea
+lt	brolis|noun	0	brother	#206 Starter: brother
+lt	stalas|noun	0	table	#206 Starter: table
+lt	šaldytuvas|noun	0	fridge	#206 Starter: fridge
+lt	galva|noun	0	head	#206 Starter: head
+lt	šeši|numeral	0	six	#206 Starter: six
+lt	septyni|numeral	0	seven	#206 Starter: seven
+lt	aštuoni|numeral	0	eight	#206 Starter: eight
+lt	devyni|numeral	0	nine	#206 Starter: nine
+lt	dešimt|numeral	0	ten	#206 Starter: ten
+lt	sesuo|noun	0	sister	#206 Starter: sister
+lt	kelnės|noun	0	trousers	#206 Starter: trousers
+lt	striukė|noun	0	jacket	#206 Starter: jacket
+lt	kepurė|noun	0	bobble_hat	#206 Starter: hat, cap
+lt	marškiniai|noun	0	shirt	#206 Starter: shirt
+lt	parduotuvė|noun	0	shop	#206 Starter: shop
+lt	gydytojas|noun	0	doctor_1a	#206 Starter: doctor
+lt	naktis|noun	0	night	#206 Starter: night
+lt	raudonas|adjective	0	red	#206 Starter: red
+lt	baltas|adjective	0	white	#206 Starter: white
+lt	juodas|adjective	0	black	#206 Starter: black
+lt	žalias|adjective	0	green	#206 Starter: green
+lt	gerti|verb	0	drink_to	#206 Starter: to drink
+lt	močiutė|noun	0	grandmother	#206 Starter: grandmother
+lt	dešra|noun	0	salami_sausage	#206 Starter: sausage
+lt	stiklinė|noun	0	glass_drinking	#206 Starter: glass
+lt	lėkštė|noun	0	plate_lipped	#206 Starter: plate
+lt	šakutė|noun	0	fork	#206 Starter: fork
+lt	senelis|noun	0	grandfather	#206 Starter: grandfather
+lt	spinta|noun	0	wardrobe	#206 Starter: wardrobe
+lt	pinigai|noun	0	money	#206 Starter: money
+lt	pasas|noun	0	personal_passport	#206 Starter: passport
+lt	kavinė|noun	0	cafe	#206 Starter: café
+lt	žmona|noun	0	wife	#206 Starter: wife
+lt	žiema|noun	0	winter	#206 Starter: winter
+lt	vasara|noun	0	summer	#206 Starter: summer
+lt	geltonas|adjective	0	yellow	#206 Starter: yellow
+lt	mėlynas|adjective	0	blue_dark	#206 Starter: blue
+lt	rudas|adjective	0	brown	#206 Starter: brown
+lt	dirbti|verb	0	work_to	#206 Starter: to work
+lt	sūnus|noun	0	son	#206 Starter: son
+lt	gaminti|verb	0	cook_to	#206 Starter: to cook
+lt	sijonas|noun	0	skirt	#206 Starter: skirt
+lt	cukrus|noun	0	sugar_white	#206 Starter: sugar
+lt	rytas|noun	0	morning	#206 Starter: morning
+lt	pavasaris|noun	0	spring	#206 Starter: spring
+lt	ruduo|noun	0	autumn	#206 Starter: autumn
+lt	klausyti|verb	0	hear_to	#206 Starter: to listen
+lt	kava|noun	0	coffee	#206 Starter: coffee

@@ -1,0 +1,9 @@
+{
+	"community.lately": "Pastaruoju metu",
+	"community.shared.anonymous": "anonimas",
+	"community.shared.byVotes": "{name} · ▲ {votes}",
+	"community.shared.decks": "Kaladės",
+	"community.shared.mnemonics": "Mnemoninės užuominos jūsų žodžiams",
+	"community.shared.noDecks": "Šia kalba bendrinamų kaladžių dar nėra.",
+	"community.shared.words": "{count, plural, one {# žodis} few {# žodžiai} many {# žodžio} other {# žodžių}}"
+}

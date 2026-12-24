@@ -12,7 +12,7 @@
 <Panel raised class="exam-passage">
 	<div class="body" {lang}>
 		{#each texts as text, i (i)}
-			{#if text.label}<p class="label">{text.label}</p>{/if}
+			{#if text.label}<p class="label"><ExamStem text={text.label} {lang} size="inline" /></p>{/if}
 			{#each textBlocks(text.text) as block, j (j)}
 				{#if block.kind === 'paragraph'}
 					<p>
@@ -26,13 +26,17 @@
 					<table>
 						<thead>
 							<tr>
-								{#each block.head as cell, k (k)}<th>{cell}</th>{/each}
+								{#each block.head as cell, k (k)}<th>
+										<ExamStem text={cell} {lang} size="inline" />
+									</th>{/each}
 							</tr>
 						</thead>
 						<tbody>
 							{#each block.rows as row, k (k)}
 								<tr>
-									{#each row as cell, m (m)}<td>{cell}</td>{/each}
+									{#each row as cell, m (m)}<td>
+											<ExamStem text={cell} {lang} size="inline" />
+										</td>{/each}
 								</tr>
 							{/each}
 						</tbody>

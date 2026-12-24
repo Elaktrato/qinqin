@@ -1,0 +1,12 @@
+{
+  "id": "lt-de-ai",
+  "name": "AI Lithuanian–German meanings",
+  "version": "kaikki-2026-12-23+qinqin@bee5d78ee",
+  "type": "dictionary",
+  "language": "lt",
+  "glossLanguage": "de",
+  "license": "CC BY-SA 4.0",
+  "attribution": "written by an AI model (Claude, Anthropic) for qinqin; qinqin contributors; from English Wiktionary's meanings (English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org))",
+  "notice": "The German meanings of the words of lt-words-ai, and of lt-words where German Wiktionary gives none (written from English Wiktionary's meanings). An AI model (Claude, by Anthropic) wrote them for qinqin; nobody has checked them one by one, so a word, a form or a meaning can be wrong. Report a wrong one with the entry's correction button. Install lt-words and lt-words-ai first. Because some were written from Wiktionary's meanings, they are shared under the same licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
+  "format": "glosses-json"
+}

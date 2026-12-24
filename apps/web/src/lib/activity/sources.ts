@@ -61,7 +61,18 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 		count: 'activity.source.drill.caseEndings.count'
 	},
 	plurals: { label: 'activity.source.drill.plurals.label', count: 'activity.source.drill.plurals.count' },
-	'verb-forms': { label: 'activity.source.drill.verbForms.label', count: 'activity.source.drill.verbForms.count' }
+	'verb-forms': { label: 'activity.source.drill.verbForms.label', count: 'activity.source.drill.verbForms.count' },
+	affixes: { label: 'activity.source.drill.affixes.label', count: 'activity.source.drill.affixes.count' },
+	classifiers: { label: 'activity.source.drill.classifiers.label', count: 'activity.source.drill.classifiers.count' },
+	particles: { label: 'activity.source.drill.particles.label', count: 'activity.source.drill.particles.count' },
+	'polite-forms': {
+		label: 'activity.source.drill.politeForms.label',
+		count: 'activity.source.drill.politeForms.count'
+	},
+	'number-readings': {
+		label: 'activity.source.drill.numberReadings.label',
+		count: 'activity.source.drill.numberReadings.count'
+	}
 };
 
 const WORDS: Readonly<Record<string, { label: MessageKey; count: MessageKey }>> = {

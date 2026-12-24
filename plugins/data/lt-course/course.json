@@ -1,0 +1,1640 @@
+{
+ "version": 1,
+ "language": "lt",
+ "title": {
+  "en": "Lithuanian from the first sounds to ≈ B1"
+ },
+ "levels": {
+  "scheme": "lt-levels"
+ },
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 30,
+   "passPercent": 75
+  }
+ },
+ "skip": [
+  "bomba",
+  "fainas",
+  "labanaktis",
+  "laptopas",
+  "ofisas",
+  "pati",
+  "super",
+  "vaifajus"
+ ],
+ "sections": [
+  {
+   "id": "lt-start",
+   "level": null,
+   "title": {
+    "en": "Sounds and spelling"
+   },
+   "units": [
+    {
+     "id": "lt-start-welcome",
+     "title": {
+      "en": "Welcome to Lithuanian"
+     },
+     "test": false,
+     "grammar": [
+      "lt-grammar:sounds-letters"
+     ],
+     "notes": [
+      {
+       "id": "lithuania",
+       "title": {
+        "en": "Lithuanian and where it is spoken"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Lithuanian (lietuvių kalba) is the language of Lithuania, the southernmost of the three Baltic states, on the eastern shore of the Baltic Sea. It is the country's official language and one of the official languages of the European Union.\n\nLithuanian is spoken by around three million people. Most live in Lithuania, but many Lithuanians live abroad, in countries such as the United States, the United Kingdom and Ireland, and keep the language alive in their families and communities.\n\nLithuanian belongs to the Baltic branch of the Indo-European family, the same large family as English, German, Russian and Hindi. Its closest living relative is Latvian, but the two are different languages and speakers cannot simply understand each other. Lithuanian is famous among linguists for keeping many old features of its grammar and sounds, which makes it interesting to study and, at first, a little challenging to learn. This course teaches Standard Lithuanian, which is understood everywhere in the country."
+         },
+         "examples": [
+          {
+           "text": "lietuvių kalba",
+           "reading": "",
+           "translation": {
+            "en": "the Lithuanian language"
+           }
+          },
+          {
+           "text": "Lietuva",
+           "reading": "",
+           "translation": {
+            "en": "Lithuania"
+           }
+          },
+          {
+           "text": "Aš mokausi lietuvių kalbos.",
+           "reading": "",
+           "translation": {
+            "en": "I am learning Lithuanian."
+           }
+          },
+          {
+           "text": "Sveiki atvykę į Lietuvą!",
+           "reading": "",
+           "translation": {
+            "en": "Welcome to Lithuania!"
+           }
+          },
+          {
+           "text": "Vilnius yra Lietuvos sostinė.",
+           "reading": "",
+           "translation": {
+            "en": "Vilnius is the capital of Lithuania."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Lithuanian is written in the Latin alphabet, with some extra letters: ą, č, ę, ė, į, š, ų, ū and ž. The letters q, w and x are not used. The alphabet also has y, which is a vowel: it sounds like a long i, as in \"see\".\n\nThe letters č, š and ž sound like ch in \"church\", sh in \"ship\" and the s in \"pleasure\". The letters with a little hook (ą, ę, į, ų) and ū are long vowels today, and ė is a long, closed e. Spelling follows pronunciation quite closely, so once you know the letters you can read most words aloud. The next unit shows how stress works.\n\nThe biggest difference from English is the endings. Lithuanian words change their endings to show what they do in a sentence: Lietuva (Lithuania) becomes Lietuvoje (in Lithuania), į Lietuvą (to Lithuania) and iš Lietuvos (from Lithuania). Verbs change their endings for I, you, we and so on too; he, she and they share one form. Don't worry: the course introduces these endings step by step, a few at a time."
+         },
+         "examples": [
+          {
+           "text": "ačiū",
+           "reading": "",
+           "translation": {
+            "en": "thank you"
+           }
+          },
+          {
+           "text": "šeši",
+           "reading": "",
+           "translation": {
+            "en": "six"
+           }
+          },
+          {
+           "text": "žuvis",
+           "reading": "",
+           "translation": {
+            "en": "fish"
+           }
+          },
+          {
+           "text": "Aš gyvenu Lietuvoje.",
+           "reading": "",
+           "translation": {
+            "en": "I live in Lithuania."
+           }
+          },
+          {
+           "text": "Važiuoju į Lietuvą.",
+           "reading": "",
+           "translation": {
+            "en": "I am going to Lithuania."
+           }
+          },
+          {
+           "text": "Aš esu iš Lietuvos.",
+           "reading": "",
+           "translation": {
+            "en": "I am from Lithuania."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which language is the closest living relative of Lithuanian?"
+         },
+         "answer": {
+          "en": "Latvian"
+         },
+         "wrong": [
+          {
+           "en": "Russian"
+          },
+          {
+           "en": "Finnish"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which letters does the Lithuanian alphabet not use?"
+         },
+         "answer": {
+          "en": "q, w and x"
+         },
+         "wrong": [
+          {
+           "en": "č, š and ž"
+          },
+          {
+           "en": "y and ū"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Lietuva, Lietuvoje, į Lietuvą: what changes?"
+         },
+         "answer": {
+          "en": "the ending of the word"
+         },
+         "wrong": [
+          {
+           "en": "the first letter of the word"
+          },
+          {
+           "en": "nothing, they are different words"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lt-start-stress",
+     "title": {
+      "en": "Stress and the accent marks"
+     },
+     "test": false,
+     "grammar": [
+      "lt-grammar:sounds-accents"
+     ]
+    },
+    {
+     "id": "lt-start-greetings",
+     "title": {
+      "en": "First words: hello and thank you"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "hello",
+       "title": {
+        "en": "Hello and goodbye"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The most common greeting is Labas! (Hi!, literally \"good\"). It is friendly and informal, and you can say it to friends, colleagues and shop assistants your age. For a more polite hello, use Laba diena (Good day). It fits most of the day, so it is the safe choice with strangers, in offices and when you phone someone.\n\nIn the morning you can say Labas rytas (Good morning), and in the evening Labas vakaras (Good evening). Labanakt (Good night) is for late in the evening: when you part for the night or someone is going to bed.\n\nSveiki! is another common hello. It is polite to one person you call Jūs, and it is also how you greet a group. To one friend you say Sveikas! to a man and Sveika! to a woman."
+         },
+         "examples": [
+          {
+           "text": "Labas!",
+           "reading": "",
+           "translation": {
+            "en": "Hi!"
+           }
+          },
+          {
+           "text": "Laba diena!",
+           "reading": "",
+           "translation": {
+            "en": "Hello! / Good day!"
+           }
+          },
+          {
+           "text": "Labas rytas!",
+           "reading": "",
+           "translation": {
+            "en": "Good morning!"
+           }
+          },
+          {
+           "text": "Labas vakaras!",
+           "reading": "",
+           "translation": {
+            "en": "Good evening!"
+           }
+          },
+          {
+           "text": "Labanakt!",
+           "reading": "",
+           "translation": {
+            "en": "Good night!"
+           }
+          },
+          {
+           "text": "Sveiki!",
+           "reading": "",
+           "translation": {
+            "en": "Hello! (polite, or to several people)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The easiest goodbye is Iki! (Bye!, literally \"until\"). It is informal and very common. You can make it more precise: Iki rytojaus! (See you tomorrow!).\n\nViso gero (Goodbye, literally \"all the best\") is polite and works with anyone. Iki pasimatymo (Goodbye, literally \"until we meet\") is also polite and a little more formal; you hear it in shops, at work and on the radio.\n\nSo a typical visit to a shop starts with Laba diena! and ends with Ačiū, viso gero!"
+         },
+         "examples": [
+          {
+           "text": "Iki!",
+           "reading": "",
+           "translation": {
+            "en": "Bye!"
+           }
+          },
+          {
+           "text": "Iki rytojaus!",
+           "reading": "",
+           "translation": {
+            "en": "See you tomorrow!"
+           }
+          },
+          {
+           "text": "Viso gero!",
+           "reading": "",
+           "translation": {
+            "en": "Goodbye!"
+           }
+          },
+          {
+           "text": "Iki pasimatymo!",
+           "reading": "",
+           "translation": {
+            "en": "Goodbye! (until we meet again)"
+           }
+          },
+          {
+           "text": "Ačiū, viso gero!",
+           "reading": "",
+           "translation": {
+            "en": "Thank you, goodbye!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You walk into an office at 2 p.m. Which greeting fits best?"
+         },
+         "answer": {
+          "en": "Laba diena!"
+         },
+         "wrong": [
+          {
+           "en": "Labanakt!"
+          },
+          {
+           "en": "Labas rytas!"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which goodbye is informal?"
+         },
+         "answer": {
+          "en": "Iki!"
+         },
+         "wrong": [
+          {
+           "en": "Viso gero!"
+          },
+          {
+           "en": "Iki pasimatymo!"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "please-thanks",
+       "title": {
+        "en": "Please, thank you and sorry"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Ačiū is thank you, and Labai ačiū is thank you very much. You will say it many times a day. Dėkoju (I thank you) means the same but sounds a little more formal; you see it in writing and hear it in polite speech.\n\nPrašau is a very useful word. It means please: Kavos, prašau (Coffee, please). It is also used when you hand something to someone, like here you are: Prašau. The usual answer to Ačiū (you're welcome) is Prašom, a common form of the same word, which is also what you say when you invite someone in or to the table. Nėra už ką (don't mention it, literally there is nothing for) is just as common."
+         },
+         "examples": [
+          {
+           "text": "Ačiū!",
+           "reading": "",
+           "translation": {
+            "en": "Thank you!"
+           }
+          },
+          {
+           "text": "Labai ačiū!",
+           "reading": "",
+           "translation": {
+            "en": "Thank you very much!"
+           }
+          },
+          {
+           "text": "Dėkoju.",
+           "reading": "",
+           "translation": {
+            "en": "Thank you. (more formal)"
+           }
+          },
+          {
+           "text": "Kavos, prašau.",
+           "reading": "",
+           "translation": {
+            "en": "Coffee, please."
+           }
+          },
+          {
+           "text": "Ačiū! – Prašom.",
+           "reading": "",
+           "translation": {
+            "en": "Thank you! – You're welcome."
+           }
+          },
+          {
+           "text": "Prašau.",
+           "reading": "",
+           "translation": {
+            "en": "Here you are."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Atsiprašau means both excuse me and sorry. Use it to get someone's attention before a question, to squeeze past someone on a bus, or to apologise when you bump into someone.\n\nThe usual answer to an apology is Nieko tokio (It's nothing, no problem; literally \"nothing such\")."
+         },
+         "examples": [
+          {
+           "text": "Atsiprašau!",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me! / Sorry!"
+           }
+          },
+          {
+           "text": "Atsiprašau, kur stotis?",
+           "reading": "",
+           "translation": {
+            "en": "Excuse me, where is the station?"
+           }
+          },
+          {
+           "text": "Atsiprašau! – Nieko tokio.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry! – No problem."
+           }
+          },
+          {
+           "text": "Atsiprašau, aš nesuprantu.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, I don't understand."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Someone says Ačiū to you. What is a natural reply?"
+         },
+         "answer": {
+          "en": "Prašom."
+         },
+         "wrong": [
+          {
+           "en": "Atsiprašau."
+          },
+          {
+           "en": "Labanakt."
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "You step on someone's foot. What do you say?"
+         },
+         "answer": {
+          "en": "Atsiprašau!"
+         },
+         "wrong": [
+          {
+           "en": "Prašau!"
+          },
+          {
+           "en": "Iki!"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "you-and-me",
+       "title": {
+        "en": "You and me"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Lithuanian has two words for you. Tu is for family, friends, children and people your own age in relaxed settings. Jūs is polite: use it with strangers, older people, in shops and at work, until someone suggests tu. Jūs is also the word for you when you speak to more than one person, even friends. When it is a polite you to one person, it is often written with a capital J.\n\nTo be polite about others you can use ponas (Mr, sir) and ponia (Mrs, Ms, madam). Panelė (Miss) is for a young woman. As a title before a name it sounds old-fashioned, but Panele! is still a common way to call a young waitress or shop assistant. When you speak to a man directly, ponas becomes pone, one of the first endings you will notice: Laba diena, pone!\n\nThe everyday question is Kaip sekasi? (How are you doing?, literally \"how is it going?\"). A typical answer is Gerai, ačiū (Fine, thanks), and you can ask back with O tau? to a friend or O Jums? politely."
+         },
+         "examples": [
+          {
+           "text": "Kaip sekasi?",
+           "reading": "",
+           "translation": {
+            "en": "How are you doing?"
+           }
+          },
+          {
+           "text": "Gerai, ačiū. O tau?",
+           "reading": "",
+           "translation": {
+            "en": "Fine, thanks. And you?"
+           }
+          },
+          {
+           "text": "Neblogai, ačiū. O Jums?",
+           "reading": "",
+           "translation": {
+            "en": "Not bad, thanks. And you? (polite)"
+           }
+          },
+          {
+           "text": "Laba diena, pone!",
+           "reading": "",
+           "translation": {
+            "en": "Good day, sir!"
+           }
+          },
+          {
+           "text": "Laba diena, ponia!",
+           "reading": "",
+           "translation": {
+            "en": "Good day, madam!"
+           }
+          },
+          {
+           "text": "Ponas Jonaitis yra mokytojas.",
+           "reading": "",
+           "translation": {
+            "en": "Mr Jonaitis is a teacher."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "To ask someone's name, say Kuo tu vardu? (literally \"by what are you named?\") or Koks tavo vardas? (What is your name?). Politely it is Kuo Jūs vardu? or Koks Jūsų vardas?\n\nYou can answer Aš esu Tomas (I am Tomas) or Mano vardas Tomas (My name is Tomas). Lithuanians often leave out aš (I), because the verb ending already shows who is speaking: Esu Tomas.\n\nWhen you meet someone new, say Malonu susipažinti (Nice to meet you) or simply Malonu (Pleased to meet you)."
+         },
+         "examples": [
+          {
+           "text": "Kuo tu vardu?",
+           "reading": "",
+           "translation": {
+            "en": "What's your name?"
+           }
+          },
+          {
+           "text": "Koks Jūsų vardas?",
+           "reading": "",
+           "translation": {
+            "en": "What is your name? (polite)"
+           }
+          },
+          {
+           "text": "Aš esu Rūta.",
+           "reading": "",
+           "translation": {
+            "en": "I am Rūta."
+           }
+          },
+          {
+           "text": "Mano vardas Tomas.",
+           "reading": "",
+           "translation": {
+            "en": "My name is Tomas."
+           }
+          },
+          {
+           "text": "Malonu susipažinti!",
+           "reading": "",
+           "translation": {
+            "en": "Nice to meet you!"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "You are talking to an older stranger. Which word for you do you use?"
+         },
+         "answer": {
+          "en": "Jūs"
+         },
+         "wrong": [
+          {
+           "en": "tu"
+          },
+          {
+           "en": "ponas"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Someone asks Kaip sekasi? What is a natural answer?"
+         },
+         "answer": {
+          "en": "Gerai, ačiū."
+         },
+         "wrong": [
+          {
+           "en": "Malonu susipažinti."
+          },
+          {
+           "en": "Nieko tokio."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lt-start-numbers",
+     "title": {
+      "en": "Numbers to twenty"
+     },
+     "test": false,
+     "notes": [
+      {
+       "id": "to-ten",
+       "title": {
+        "en": "Numbers 0 to 10"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The numbers from one to ten are vienas, du, trys, keturi, penki, šeši, septyni, aštuoni, devyni and dešimt. Zero is nulis.\n\nWhen you count, you use these forms. With a noun, though, the numbers from one to nine (except trys) have a feminine form too: vienas vaikas (one child) but viena mergaitė (one girl), du vaikai (two children) but dvi mergaitės (two girls). For now just notice this; the numbers lesson at A1 teaches it properly."
+         },
+         "examples": [
+          {
+           "text": "vienas, du, trys",
+           "reading": "",
+           "translation": {
+            "en": "one, two, three"
+           }
+          },
+          {
+           "text": "keturi, penki, šeši",
+           "reading": "",
+           "translation": {
+            "en": "four, five, six"
+           }
+          },
+          {
+           "text": "septyni, aštuoni, devyni, dešimt",
+           "reading": "",
+           "translation": {
+            "en": "seven, eight, nine, ten"
+           }
+          },
+          {
+           "text": "nulis",
+           "reading": "",
+           "translation": {
+            "en": "zero"
+           }
+          },
+          {
+           "text": "vienas vaikas",
+           "reading": "",
+           "translation": {
+            "en": "one child"
+           }
+          },
+          {
+           "text": "viena mergaitė",
+           "reading": "",
+           "translation": {
+            "en": "one girl"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is six in Lithuanian?"
+         },
+         "answer": {
+          "en": "šeši"
+         },
+         "wrong": [
+          {
+           "en": "septyni"
+          },
+          {
+           "en": "penki"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does dešimt mean?"
+         },
+         "answer": {
+          "en": "ten"
+         },
+         "wrong": [
+          {
+           "en": "two"
+          },
+          {
+           "en": "nine"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "to-twenty",
+       "title": {
+        "en": "Numbers 11 to 20"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The numbers from eleven to nineteen all end in -lika: vienuolika (11), dvylika (12), trylika (13), keturiolika (14), penkiolika (15), šešiolika (16), septyniolika (17), aštuoniolika (18), devyniolika (19).\n\nFrom 14 to 19, take the number from four to nine, drop its ending and add -iolika: keturi gives keturiolika, penki gives penkiolika. Eleven, twelve and thirteen are a little irregular, so learn them as they are.\n\nTwenty is dvidešimt, \"two tens\". To say your age, use man (to me) and metų (years): Man dvidešimt metų (I am twenty)."
+         },
+         "examples": [
+          {
+           "text": "vienuolika",
+           "reading": "",
+           "translation": {
+            "en": "eleven"
+           }
+          },
+          {
+           "text": "dvylika",
+           "reading": "",
+           "translation": {
+            "en": "twelve"
+           }
+          },
+          {
+           "text": "trylika",
+           "reading": "",
+           "translation": {
+            "en": "thirteen"
+           }
+          },
+          {
+           "text": "penkiolika",
+           "reading": "",
+           "translation": {
+            "en": "fifteen"
+           }
+          },
+          {
+           "text": "aštuoniolika",
+           "reading": "",
+           "translation": {
+            "en": "eighteen"
+           }
+          },
+          {
+           "text": "dvidešimt",
+           "reading": "",
+           "translation": {
+            "en": "twenty"
+           }
+          },
+          {
+           "text": "Man dvidešimt metų.",
+           "reading": "",
+           "translation": {
+            "en": "I am twenty years old."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How do you say 12?"
+         },
+         "answer": {
+          "en": "dvylika"
+         },
+         "wrong": [
+          {
+           "en": "dulika"
+          },
+          {
+           "en": "dvidešimt"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What is septyniolika?"
+         },
+         "answer": {
+          "en": "17"
+         },
+         "wrong": [
+          {
+           "en": "7"
+          },
+          {
+           "en": "70"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "level": 1,
+   "title": {
+    "en": "≈ A1"
+   },
+   "units": [
+    {
+     "id": "a1-hello",
+     "title": {
+      "en": "Hello!"
+     },
+     "topics": [
+      "greetings",
+      "people"
+     ],
+     "grammar": [
+      "lt-grammar:a1-pronouns",
+      "lt-grammar:a1-buti"
+     ],
+     "text": {
+      "title": "Labas!",
+      "body": "— Laba diena! Aš esu Rūta. O Jūs?\n— Laba diena! Aš esu Tomas. O kas ji?\n— Ji yra mano dukra.\n— Labas, mergaite!\n— Sveiki!\n— Iki pasimatymo!\n— Viso gero!",
+      "translation": {
+       "en": "— Hello! I am Rūta. And you?\n— Hello! I am Tomas. And who is she?\n— She is my daughter.\n— Hi, little girl!\n— Hello!\n— Goodbye!\n— All the best!"
+      }
+     }
+    },
+    {
+     "id": "a1-who",
+     "title": {
+      "en": "Who is it?"
+     },
+     "topics": [
+      "people",
+      "geography",
+      "language"
+     ],
+     "grammar": [
+      "lt-grammar:a1-gender",
+      "lt-grammar:a1-questions"
+     ],
+     "text": {
+      "title": "Kas tas vaikinas?",
+      "body": "— Kas tas vaikinas?\n— Tai Tomas. Jis lietuvis.\n— Ar jis kalba angliškai?\n— Taip, jis gerai kalba angliškai.\n— O kas ta mergina? Koks jos vardas?\n— Jos vardas Eglė. Ji lietuvė.",
+      "translation": {
+       "en": "— Who is that guy?\n— That's Tomas. He is Lithuanian.\n— Does he speak English?\n— Yes, he speaks English well.\n— And who is that young woman? What is her name?\n— Her name is Eglė. She is Lithuanian."
+      }
+     }
+    },
+    {
+     "id": "a1-not",
+     "title": {
+      "en": "Yes or no?"
+     },
+     "topics": [
+      "qualities",
+      "people"
+     ],
+     "grammar": [
+      "lt-grammar:a1-negation",
+      "lt-grammar:a1-adjectives"
+     ],
+     "text": {
+      "title": "Ar jis senas?",
+      "body": "— Ar Tomas senas?\n— Ne, jis ne senas, o jaunas. Ir labai aukštas.\n— Ar jis geras žmogus?\n— Taip, jis geras ir malonus.\n— O ta mergina? Ar ji laisva?\n— Nežinau. Ji graži, bet, manau, nėra laisva.",
+      "translation": {
+       "en": "— Is Tomas old?\n— No, he isn't old, he's young. And very tall.\n— Is he a good person?\n— Yes, he is good and nice.\n— And that young woman? Is she single?\n— I don't know. She's beautiful, but I think she isn't single."
+      }
+     }
+    },
+    {
+     "id": "a1-home",
+     "title": {
+      "en": "At home"
+     },
+     "topics": [
+      "home",
+      "position"
+     ],
+     "grammar": [
+      "lt-grammar:a1-this-that",
+      "lt-grammar:a1-plural",
+      "lt-grammar:a1-locative"
+     ],
+     "text": {
+      "title": "Kur raktai?",
+      "body": "— Kur tie raktai?\n— Jie virtuvėje, ant stalo.\n— Ne, ant stalo yra tik lempa.\n— Gal jie miegamajame, šalia lovos?\n— Ne, ten tik pagalvės. O, štai jie, po kėde!",
+      "translation": {
+       "en": "— Where are those keys?\n— They are in the kitchen, on the table.\n— No, there is only a lamp on the table.\n— Maybe they are in the bedroom, next to the bed?\n— No, there are only pillows there. Oh, here they are, under the chair!"
+      }
+     }
+    },
+    {
+     "id": "a1-family",
+     "title": {
+      "en": "My family"
+     },
+     "topics": [
+      "family",
+      "relationships"
+     ],
+     "grammar": [
+      "lt-grammar:a1-possessives",
+      "lt-grammar:a1-turi"
+     ],
+     "text": {
+      "title": "Mano šeima",
+      "body": "Mano šeima didelė. Aš turiu brolį ir seserį. Brolis gyvena Vilniuje, o sesuo gyvena netoli, su vyru ir dukra. Mūsų tėvai turi namą prie ežero. Aš turiu ir šunį. Jis labai senas.",
+      "translation": {
+       "en": "My family is big. I have a brother and a sister. My brother lives in Vilnius, and my sister lives nearby with her husband and daughter. Our parents have a house by a lake. I also have a dog. He is very old."
+      }
+     }
+    },
+    {
+     "id": "a1-day",
+     "title": {
+      "en": "My day"
+     },
+     "topics": [
+      "routine",
+      "actions",
+      "work"
+     ],
+     "grammar": [
+      "lt-grammar:a1-present-a",
+      "lt-grammar:a1-present-i",
+      "lt-grammar:a1-present-o"
+     ],
+     "text": {
+      "title": "Mokytojo diena",
+      "body": "Tomas yra mokytojas. Jis dirba mokykloje. Klasėje vaikai skaito ir rašo, o Tomas sėdi ir žiūri. Po to vaikai dainuoja, nes Tomas labai myli muziką. Po darbo jis skambina mamai. Tomas sako: „Aš labai myliu savo darbą.“",
+      "translation": {
+       "en": "Tomas is a teacher. He works at a school. In the classroom the children read and write, and Tomas sits and watches. After that the children sing, because Tomas really loves music. After work he calls his mother. Tomas says, \"I really love my job.\""
+      }
+     }
+    },
+    {
+     "id": "a1-food",
+     "title": {
+      "en": "Food and drink"
+     },
+     "topics": [
+      "food",
+      "drink"
+     ],
+     "grammar": [
+      "lt-grammar:a1-accusative",
+      "lt-grammar:a1-neg-genitive"
+     ],
+     "text": {
+      "title": "Kavinėje",
+      "body": "— Laba diena! Ar turite žuvies?\n— Atsiprašau, žuvies nėra. Bet turime skanią vištieną ir šviežią sriubą.\n— Gerai, imu vištieną ir arbatą.\n— O duoną?\n— Ne, ačiū, duonos nenoriu.\n— Gerai, ačiū.",
+      "translation": {
+       "en": "— Hello! Do you have any fish?\n— I'm sorry, there is no fish. But we have tasty chicken and fresh soup.\n— Fine, I'll have the chicken and tea.\n— And bread?\n— No, thank you, I don't want bread.\n— Fine, thank you."
+      }
+     }
+    },
+    {
+     "id": "a1-numbers",
+     "title": {
+      "en": "How many? How much?"
+     },
+     "topics": [
+      "numbers",
+      "money",
+      "shopping"
+     ],
+     "grammar": [
+      "lt-grammar:a1-numbers",
+      "lt-grammar:a1-conjunctions"
+     ],
+     "text": {
+      "title": "Parduotuvėje",
+      "body": "— Laba diena! Kiek kainuoja sūris?\n— Septyni eurai, bet jis labai skanus.\n— O duona?\n— Du eurai.\n— Gerai, perku sūrį, duoną ir penkis obuolius. Kiek iš viso?\n— Dvylika eurų.\n— Prašau, penkiolika eurų.\n— Ačiū. Jūsų grąža – trys eurai.",
+      "translation": {
+       "en": "— Hello! How much is the cheese?\n— Seven euros, but it's very tasty.\n— And the bread?\n— Two euros.\n— OK, I'll take the cheese, the bread and five apples. How much is it altogether?\n— Twelve euros.\n— Here you are, fifteen euros.\n— Thank you. Your change is three euros."
+      }
+     }
+    },
+    {
+     "id": "a1-time",
+     "title": {
+      "en": "Time and the week"
+     },
+     "topics": [
+      "time",
+      "calendar",
+      "weather"
+     ],
+     "grammar": [
+      "lt-grammar:a1-time",
+      "lt-grammar:a1-reflexive"
+     ],
+     "text": {
+      "title": "Šeštadienis",
+      "body": "Šiandien šeštadienis. Oras šiltas. Rytą Eglė mokosi namie, nes nuo pirmadienio iki penktadienio ji dirba. Antrą valandą ji susitinka su drauge kavinėje. Jos ilgai kalbasi. Penktą valandą Eglė jau namie.",
+      "translation": {
+       "en": "Today is Saturday. The weather is warm. In the morning Eglė studies at home, because from Monday to Friday she works. At two o'clock she meets a friend in a café. They chat for a long time. At five o'clock Eglė is already at home."
+      }
+     }
+    },
+    {
+     "id": "a1-likes",
+     "title": {
+      "en": "What I like"
+     },
+     "topics": [
+      "hobbies",
+      "sports",
+      "feelings"
+     ],
+     "grammar": [
+      "lt-grammar:a1-patinka",
+      "lt-grammar:a1-want-can",
+      "lt-grammar:a1-adverbs"
+     ],
+     "text": {
+      "title": "Ką aš mėgstu",
+      "body": "Man patinka sportas. Aš mėgstu žaisti krepšinį ir moku gerai plaukti. Mano sesuo nemėgsta sporto. Jai patinka muzika: ji labai gražiai dainuoja ir groja gitara. Šeštadienį mes norime šokti vakarėlyje.",
+      "translation": {
+       "en": "I like sport. I like playing basketball and I can swim well. My sister doesn't like sport. She likes music: she sings and plays the guitar very beautifully. On Saturday we want to dance at a party."
+      }
+     }
+    },
+    {
+     "id": "a1-town",
+     "title": {
+      "en": "In town"
+     },
+     "topics": [
+      "city",
+      "transport",
+      "travel"
+     ],
+     "grammar": [
+      "lt-grammar:a1-direction",
+      "lt-grammar:a1-from",
+      "lt-grammar:a1-reikia"
+     ],
+     "text": {
+      "title": "Kaip važiuoti į stotį?",
+      "body": "— Atsiprašau, kaip važiuoti į traukinių stotį?\n— Jums reikia važiuoti trečiu autobusu. Stotelė yra čia, dešinėje.\n— Ačiū! Aš ne iš Vilniaus, esu iš Kauno.\n— Prašom. Bilietą galima pirkti telefonu.",
+      "translation": {
+       "en": "— Excuse me, how do I get to the train station?\n— You need to take bus number three. The stop is here, on the right.\n— Thank you! I'm not from Vilnius, I'm from Kaunas.\n— You're welcome. You can buy a ticket on your phone."
+      }
+     }
+    },
+    {
+     "id": "a1-weekend",
+     "title": {
+      "en": "Last weekend, next weekend"
+     },
+     "topics": [
+      "routine",
+      "time",
+      "movement"
+     ],
+     "grammar": [
+      "lt-grammar:a1-three-forms",
+      "lt-grammar:a1-past",
+      "lt-grammar:a1-future"
+     ],
+     "text": {
+      "title": "Savaitgalis",
+      "body": "Paprastai šeštadieniais aš dirbu, bet šį šeštadienį nedirbau. Anksti atsikėliau ir važiavau į Kauną pas močiutę. Mes kartu valgėme pietus, o paskui ilgai vaikščiojome. Kitą savaitgalį aš nedirbsiu: mes važiuosime prie jūros.",
+      "translation": {
+       "en": "Usually I work on Saturdays, but this Saturday I didn't work. I got up early and went to Kaunas to see my grandmother. We had lunch together, and then we walked for a long time. Next weekend I won't work: we will go to the sea."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "level": 2,
+   "title": {
+    "en": "≈ A2"
+   },
+   "units": [
+    {
+     "id": "a2-friends",
+     "title": {
+      "en": "Friends"
+     },
+     "topics": [
+      "relationships",
+      "people",
+      "communication"
+     ],
+     "grammar": [
+      "lt-grammar:a2-cases",
+      "lt-grammar:a2-vocative"
+     ],
+     "text": {
+      "title": "Senas draugas",
+      "body": "— Tomai, labas! Ar tai tikrai tu?\n— Egle! Kaip smagu tave matyti!\n— Ir man! Kaip gyveni?\n— Gerai. Dabar dirbu mokykloje. O tu?\n— Aš gyvenu kitame mieste, bet dažnai prisimenu mūsų klasę.\n— Klausyk, gal einam į kavinę?\n— Žinoma! Turiu tau daug naujienų.",
+      "translation": {
+       "en": "— Tomas, hi! Is that really you?\n— Eglė! It's so good to see you!\n— You too! How are you doing?\n— Fine. I work at a school now. And you?\n— I live in another town, but I often remember our class.\n— Listen, shall we go to a café?\n— Of course! I have a lot of news for you."
+      }
+     }
+    },
+    {
+     "id": "a2-family",
+     "title": {
+      "en": "Family and relatives"
+     },
+     "topics": [
+      "family",
+      "people"
+     ],
+     "grammar": [
+      "lt-grammar:a2-gen-of",
+      "lt-grammar:a2-tricky-nouns"
+     ],
+     "text": {
+      "title": "Mano sesers šeima",
+      "body": "Tai mano sesers šeimos nuotrauka. Sesuo gyvena kitame mieste su vyru ir vaikais. Jos vyras dirba gydytoju. Jų sūnus jau užaugo, o duktė dar maža. Vasarą visa šeima važiuoja pas mūsų močiutę prie ežero. Močiutės namas mažas, bet žmonių ten visada daug. Mano mamos brolis, dėdė Jonas, atvažiuoja su savo šunimi.",
+      "translation": {
+       "en": "This is a photo of my sister's family. My sister lives in another town with her husband and children. Her husband works as a doctor. Their son has already grown up, and their daughter is still little. In summer the whole family goes to our grandmother's by the lake. Grandmother's house is small, but there are always a lot of people there. My mother's brother, Uncle Jonas, comes with his dog."
+      }
+     }
+    },
+    {
+     "id": "a2-shopping",
+     "title": {
+      "en": "Shopping"
+     },
+     "topics": [
+      "shopping",
+      "clothing",
+      "money"
+     ],
+     "grammar": [
+      "lt-grammar:a2-gen-plural",
+      "lt-grammar:a2-number-cases"
+     ],
+     "text": {
+      "title": "Naujas švarkas",
+      "body": "— Laba diena. Kiek kainuoja šie marškiniai?\n— Dvidešimt penki eurai.\n— O šis švarkas?\n— Šimtas dvidešimt eurų, bet šiandien jam nuolaida.\n— Ar turite kitų dydžių?\n— Taip, turime. Koks jūsų dydis?\n— Keturiasdešimt aštuntas.\n— Štai, prašom pasimatuoti.\n— Labai tinka. Imu.\n— Mokėsite kortele?\n— Taip, kortele, ačiū.",
+      "translation": {
+       "en": "— Good afternoon. How much is this shirt?\n— Twenty-five euros.\n— And this jacket?\n— A hundred and twenty euros, but it is discounted today.\n— Do you have other sizes?\n— Yes, we do. What is your size?\n— Forty-eight.\n— Here you are, please try it on.\n— It fits very well. I'll take it.\n— Will you pay by card?\n— Yes, by card, thank you."
+      }
+     }
+    },
+    {
+     "id": "a2-gifts",
+     "title": {
+      "en": "Gifts and visits"
+     },
+     "topics": [
+      "festivals",
+      "relationships"
+     ],
+     "grammar": [
+      "lt-grammar:a2-dative",
+      "lt-grammar:a2-pronoun-cases"
+     ],
+     "text": {
+      "title": "Dovana Eglei",
+      "body": "Rytoj mano draugės Eglės gimtadienis. Ką jai padovanoti? Mamai visada perku gėlių, broliui – knygą. Bet ką padovanoti Eglei? Paklausiau brolio. Jis man patarė nupirkti du bilietus į teatrą. Puiki idėja! Eglei teatras labai patinka. Aš ją pakviesiu ir mes eisime kartu. Manau, kad jai patiks. Rytoj nueisiu pas ją ir įteiksiu dovaną.",
+      "translation": {
+       "en": "Tomorrow is my friend Eglė's birthday. What should I give her? I always buy my mother flowers, and my brother a book. But what should I give Eglė? I asked my brother. He advised me to buy two theatre tickets. A great idea! Eglė really likes the theatre. I will invite her, and we will go together. I think she will like it. Tomorrow I will go round to her place and give her the present."
+      }
+     }
+    },
+    {
+     "id": "a2-health",
+     "title": {
+      "en": "At the doctor"
+     },
+     "topics": [
+      "body",
+      "health"
+     ],
+     "grammar": [
+      "lt-grammar:a2-dative-feel",
+      "lt-grammar:a2-must"
+     ],
+     "text": {
+      "title": "Pas gydytoją",
+      "body": "— Laba diena, daktare. Man labai bloga.\n— Kas jums skauda?\n— Skauda galvą ir gerklę. Naktį man buvo karšta, o dabar šalta.\n— Jūs peršalote. Turite gerti daug arbatos ir gulėti lovoje.\n— Ar reikia vaistų?\n— Šias tabletes reikia gerti tris kartus per dieną. Ir jums reikėtų gerai pailsėti.\n— Ačiū, daktare.",
+      "translation": {
+       "en": "— Good afternoon, doctor. I feel really unwell.\n— What hurts?\n— My head and throat hurt. Last night I was hot, and now I'm cold.\n— You have caught a cold. You must drink a lot of tea and stay in bed.\n— Do I need medicine?\n— These tablets need to be taken three times a day. And you should have a good rest.\n— Thank you, doctor."
+      }
+     }
+    },
+    {
+     "id": "a2-transport",
+     "title": {
+      "en": "Getting around"
+     },
+     "topics": [
+      "transport",
+      "travel"
+     ],
+     "grammar": [
+      "lt-grammar:a2-instrumental",
+      "lt-grammar:a2-motion"
+     ],
+     "text": {
+      "title": "Kelionė į pajūrį",
+      "body": "Vasarą važiuosime į pajūrį, į Palangą. Pirmiausia važiuosime traukiniu, o paskui autobusu. Brolis gyvena Londone, todėl jis skris lėktuvu. Ten apsistosime viešbutyje prie jūros. Iki paplūdimio eisime pėsčiomis, o jūroje maudysimės kiekvieną dieną. Vakarais važinėsime dviračiais.",
+      "translation": {
+       "en": "In summer we will go to the seaside, to Palanga. First we will go by train, and then by bus. My brother lives in London, so he will fly. There we will stay in a hotel by the sea. We will walk to the beach and swim in the sea every day. In the evenings we will ride our bikes."
+      }
+     }
+    },
+    {
+     "id": "a2-work",
+     "title": {
+      "en": "Work"
+     },
+     "topics": [
+      "work",
+      "business"
+     ],
+     "grammar": [
+      "lt-grammar:a2-instr-be",
+      "lt-grammar:a2-savo",
+      "lt-grammar:a2-relative"
+     ],
+     "text": {
+      "title": "Kuo jie dirba?",
+      "body": "Mano brolis dirba inžinieriumi gamykloje, kuri yra netoli miesto. Jis myli savo darbą, nors alga nedidelė. Jo žmona dirba žurnaliste. Ji rašo apie žmones, kurie mėgsta savo profesiją. Jų sūnus nori būti aktoriumi, o dukra nori dirbti veterinare, nes labai mėgsta gyvūnus.",
+      "translation": {
+       "en": "My brother works as an engineer in a factory which is near the town. He loves his job, although the pay is low. His wife works as a journalist. She writes about people who love their profession. Their son wants to be an actor, and their daughter wants to work as a vet, because she really likes animals."
+      }
+     }
+    },
+    {
+     "id": "a2-home",
+     "title": {
+      "en": "Mornings at home"
+     },
+     "topics": [
+      "home",
+      "routine"
+     ],
+     "grammar": [
+      "lt-grammar:a2-imperative",
+      "lt-grammar:a2-reflexive-prefix",
+      "lt-grammar:a2-locative-plural"
+     ],
+     "text": {
+      "title": "Rytas namie",
+      "body": "— Sūnau, atsikelk! Jau septinta valanda!\n— Dar penkias minutes...\n— Ne, kelkis dabar. Apsirenk ir eik valgyti pusryčių.\n— Mama, kur mano marškiniai?\n— Spintoje. Ir nepamiršk raktų!\n— O kur mano knygos?\n— Visur! Kambariuose, ant kėdžių, net ant grindų... Vakare sudėk savo daiktus į vietas!",
+      "translation": {
+       "en": "— Son, get up! It's already seven o'clock!\n— Five more minutes...\n— No, get up now. Get dressed and go and eat your breakfast.\n— Mum, where is my shirt?\n— In the wardrobe. And don't forget your keys!\n— And where are my books?\n— Everywhere! In the rooms, on the chairs, even on the floor... This evening put your things where they belong!"
+      }
+     }
+    },
+    {
+     "id": "a2-cooking",
+     "title": {
+      "en": "Cooking"
+     },
+     "topics": [
+      "food",
+      "measures"
+     ],
+     "grammar": [
+      "lt-grammar:a2-prefixes",
+      "lt-grammar:a2-completion"
+     ],
+     "text": {
+      "title": "Šaltibarščiai",
+      "body": "Vakar mama gamino šaltibarščius. Aš jai padėjau: nuėjau į parduotuvę ir nupirkau burokėlių, kefyro, agurkų ir kiaušinių. Mama virė burokėlius ir kiaušinius, o aš paruošiau agurkus. Paskui viską sudėjome į didelį dubenį. Kai tėtis grįžo namo, jis suvalgė net dvi lėkštes šaltibarščių su karštomis bulvėmis. Šaltibarščiai buvo labai skanūs!",
+      "translation": {
+       "en": "Yesterday Mum was making cold beetroot soup. I helped her: I went to the shop and bought beetroot, kefir, cucumbers and eggs. Mum was boiling the beetroot and the eggs, and I prepared the cucumbers. Then we put everything into a big bowl. When Dad came home, he ate two whole platefuls with hot potatoes. The soup was very tasty!"
+      }
+     }
+    },
+    {
+     "id": "a2-childhood",
+     "title": {
+      "en": "When I was little"
+     },
+     "topics": [
+      "school",
+      "feelings"
+     ],
+     "grammar": [
+      "lt-grammar:a2-frequentative",
+      "lt-grammar:a2-diminutives"
+     ],
+     "text": {
+      "title": "Vasaros pas močiutę",
+      "body": "Kai buvau mažas, kiekvieną vasarą gyvendavau pas močiutę prie ežero. Močiutė turėjo nedidelį namelį ir šuniuką. Rytais ji kepdavo pyragą, o mes su broliu maudydavomės ežere. Vakarais močiutė skaitydavo mums pasakas. Būdavo labai smagu. Dabar dažnai ilgiuosi tų vasarų.",
+      "translation": {
+       "en": "When I was little, every summer I used to stay at my grandmother's by the lake. Grandmother had a small cottage and a little dog. In the mornings she would bake a pie, and my brother and I would swim in the lake. In the evenings Grandmother used to read us fairy tales. It was always great fun. Now I often miss those summers."
+      }
+     }
+    },
+    {
+     "id": "a2-city",
+     "title": {
+      "en": "Towns and places"
+     },
+     "topics": [
+      "city",
+      "geography"
+     ],
+     "grammar": [
+      "lt-grammar:a2-comparative",
+      "lt-grammar:a2-superlative",
+      "lt-grammar:a2-adj-cases"
+     ],
+     "text": {
+      "title": "Vilnius ar Kaunas?",
+      "body": "— Kuris miestas tau gražesnis: Vilnius ar Kaunas?\n— Vilnius didesnis ir gražesnis. Jo senamiestis yra pats didžiausias šalyje.\n— O man geriau patinka Kaunas. Jis ramesnis ir ten gyvena mano geriausias draugas.\n— Bet Vilnius yra sostinė! Ten daugiau muziejų ir kavinių.\n— Tiesa. Bet Kaune mano draugas gyvena gražiame name prie didelio parko.",
+      "translation": {
+       "en": "— Which city do you find more beautiful: Vilnius or Kaunas?\n— Vilnius is bigger and more beautiful. Its old town is the biggest in the country.\n— But I like Kaunas better. It's calmer, and my best friend lives there.\n— But Vilnius is the capital! There are more museums and cafés there.\n— True. But in Kaunas my friend lives in a beautiful house by a big park."
+      }
+     }
+    },
+    {
+     "id": "a2-calendar",
+     "title": {
+      "en": "Dates and plans"
+     },
+     "topics": [
+      "calendar",
+      "time"
+     ],
+     "grammar": [
+      "lt-grammar:a2-ordinals",
+      "lt-grammar:a2-time-expr",
+      "lt-grammar:a2-plural-only"
+     ],
+     "text": {
+      "title": "Kokia šiandien data?",
+      "body": "— Kokia šiandien data?\n— Gruodžio dvidešimt antroji.\n— Jau? Kūčios poryt!\n— Taip. Kalėdas švęsime pas tėvus kaime. Važiuosime rytoj po pietų.\n— O dovanos? Tėčiui reikia nupirkti naujus marškinius.\n— Rytoj ryte eisime į parduotuvę. Namo grįšime sausio antrąją.",
+      "translation": {
+       "en": "— What's the date today?\n— The twenty-second of December.\n— Already? Christmas Eve is the day after tomorrow!\n— Yes. We'll celebrate Christmas at our parents' in the countryside. We'll go tomorrow afternoon.\n— And the presents? We need to buy Dad a new shirt.\n— Tomorrow morning we'll go to the shop. We'll come home on the second of January."
+      }
+     }
+    },
+    {
+     "id": "a2-weather",
+     "title": {
+      "en": "Weather and seasons"
+     },
+     "topics": [
+      "weather",
+      "nature"
+     ],
+     "grammar": [
+      "lt-grammar:a2-neuter",
+      "lt-grammar:a2-gen-prepositions"
+     ],
+     "text": {
+      "title": "Rudens diena",
+      "body": "Šiandien šalta ir debesuota. Lyja nuo pat ryto. Be lietsargio geriau neiti į miestą. Sėdžiu prie lango ir geriu arbatą be cukraus. Vasarą buvo kitaip: šilta, saulėta ir gražu iki vėlaus vakaro. Dėl lietaus šiandien niekur neisiu. Bet man gera: namie šilta ir jauku. Rytoj, sako, snigs!",
+      "translation": {
+       "en": "Today it is cold and cloudy. It has been raining since early morning. Without an umbrella it is better not to go into town. I sit by the window and drink tea without sugar. In summer it was different: warm, sunny and lovely until late in the evening. Because of the rain I won't go anywhere today. But I feel good: at home it is warm and cosy. Tomorrow, they say, it will snow!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "level": 3,
+   "title": {
+    "en": "≈ B1"
+   },
+   "units": [
+    {
+     "id": "b1-wishes",
+     "title": {
+      "en": "Dreams and wishes"
+     },
+     "topics": [
+      "feelings",
+      "thinking"
+     ],
+     "grammar": [
+      "lt-grammar:b1-conditional",
+      "lt-grammar:b1-kad"
+     ],
+     "text": {
+      "title": "Rūtos svajonė",
+      "body": "Rūta dirba banke, bet ji svajoja apie kitą gyvenimą. Ji norėtų gyventi prie jūros ir turėti mažą kavinę. Rytais ji keptų pyragus ir virtų kavą, o vakarais vaikščiotų pajūriu. Mama nori, kad Rūta liktų mieste, nes ten geras darbas. Bet Rūta tikisi, kad kada nors jai pavyks. „Juk gyvenimas tik vienas“, – sako ji. Dabar ji dirba daugiau, kad galėtų nusipirkti nedidelį namą prie jūros. Draugai norėtų, kad jos svajonė išsipildytų, ir žada jai padėti.",
+      "translation": {
+       "en": "Rūta works at a bank, but she dreams of another life. She would like to live by the sea and have a small café. In the mornings she would bake cakes and make coffee, and in the evenings she would walk along the seaside. Her mother wants Rūta to stay in the city, because she has a good job there. But Rūta hopes that one day she will succeed. \"After all, you only live once,\" she says. Now she works more so that she can buy a small house by the sea. Her friends would like her dream to come true, and they promise to help her."
+      }
+     }
+    },
+    {
+     "id": "b1-ifs",
+     "title": {
+      "en": "What if?"
+     },
+     "topics": [
+      "thinking",
+      "travel"
+     ],
+     "grammar": [
+      "lt-grammar:b1-if-real",
+      "lt-grammar:b1-if-unreal"
+     ],
+     "text": {
+      "title": "Jei turėtum mėnesį atostogų",
+      "body": "— Egle, ką darytum, jei turėtum visą mėnesį atostogų?\n— Važiuočiau prie jūros, o paskui keliaučiau laivu į kitą šalį. O tu?\n— Aš važiuočiau į kaimą pas senelius. Jei būtų šilta, kasdien maudyčiausi ežere.\n— Gerai būtų. O šią vasarą? Jei bus gražus oras, važiuosime prie jūros?\n— Būtinai! O jei lis, liksime mieste ir eisime į senamiestį.\n— Sutinku. Bet jei rasime pigių bilietų, skrisime į Italiją!\n— Jei taip, reikės greitai pakuoti lagaminą.\n— Nieko tokio, aš visada pasiruošusi.",
+      "translation": {
+       "en": "— Eglė, what would you do if you had a whole month of holiday?\n— I would go to the seaside, and then I would travel by boat to another country. And you?\n— I would go to the countryside to my grandparents. If it were warm, I would go swimming in the lake every day.\n— That would be nice. And this summer? If the weather is nice, shall we go to the seaside?\n— Definitely! And if it rains, we'll stay in the city and go to the old town.\n— Agreed. But if we find cheap tickets, we'll fly to Italy!\n— If so, we'll have to pack the suitcase quickly.\n— No problem, I'm always ready."
+      }
+     }
+    },
+    {
+     "id": "b1-news",
+     "title": {
+      "en": "In the news"
+     },
+     "topics": [
+      "media",
+      "society"
+     ],
+     "grammar": [
+      "lt-grammar:b1-reported",
+      "lt-grammar:b1-indirect-questions",
+      "lt-grammar:b1-indefinite"
+     ],
+     "text": {
+      "title": "Naujas tiltas",
+      "body": "Per žinias pranešė, kad mūsų mieste bus pastatytas naujas tiltas. Miesto meras pasakė, kad darbai prasidės pavasarį ir užtruks dvejus metus. Žurnalistai klausė, kiek tiltas kainuos ir kas jį statys. Meras atsakė, kad dar nėra aišku, ar užteks pinigų. Pasak laikraščio, tiltas bus ilgiausias šalyje. Kažkas internete parašė, kad geriau būtų taisyti senas gatves. Kiti džiaugiasi, nes tikisi, kad centre bus mažiau automobilių. Meras sakė, kad į susitikimą su gyventojais gali ateiti bet kas. Kaimynas paklausė tėčio, ar jis girdėjo ką nors apie tiltą.",
+      "translation": {
+       "en": "The news reported that a new bridge will be built in our city. The mayor said that the work will start in spring and take two years. Journalists asked how much the bridge will cost and who will build it. The mayor answered that it is not yet clear whether there will be enough money. According to the newspaper, the bridge will be the longest in the country. Someone wrote on the internet that it would be better to repair the old streets. Others are glad, because they hope there will be fewer cars in the centre. The mayor said that anyone can come to the meeting with residents. A neighbour asked Dad whether he had heard anything about the bridge."
+      }
+     }
+    },
+    {
+     "id": "b1-history",
+     "title": {
+      "en": "A little history"
+     },
+     "topics": [
+      "culture",
+      "society"
+     ],
+     "grammar": [
+      "lt-grammar:b1-passive-participles",
+      "lt-grammar:b1-passive"
+     ],
+     "text": {
+      "title": "Mūsų sostinė",
+      "body": "Vilnius pirmą kartą paminėtas 1323 metais. Senamiestis yra vienas didžiausių šioje pasaulio dalyje. Daug jo bažnyčių buvo pastatyta prieš kelis šimtus metų. Universitetas atsirado 1579 metais. Jo seni pastatai ir kiemai dabar žinomi visame pasaulyje. Per Antrąjį pasaulinį karą daug namų buvo sugriauta, bet vėliau daug jų vėl buvo pastatyta. 1990 metais Vilnius vėl tapo laisvos šalies sostine. Dabar senamiestis yra labai mylimas ir lankomas: kasmet čia atvažiuoja daug svečių iš kitų šalių. Visi jie nori ką nors sužinoti apie miesto praeitį.",
+      "translation": {
+       "en": "Vilnius was first mentioned in 1323. The old town is one of the largest in this part of the world. Many of its churches were built several hundred years ago. The university dates from 1579. Its old buildings and courtyards are now known all over the world. During the Second World War many houses were destroyed, but later many of them were rebuilt. In 1990 Vilnius became the capital of a free country again. Today the old town is much loved and visited: every year many guests come here from other countries. All of them want to learn something about the city's past."
+      }
+     }
+    },
+    {
+     "id": "b1-rules",
+     "title": {
+      "en": "Rules and signs"
+     },
+     "topics": [
+      "law",
+      "society"
+     ],
+     "grammar": [
+      "lt-grammar:b1-impersonal-passive",
+      "lt-grammar:b1-negative-pronouns"
+     ],
+     "text": {
+      "title": "Muziejaus taisyklės",
+      "body": "Eglė su draugu nuėjo į muziejų. Ant durų buvo parašyta: „Čia nerūkoma. Su šunimis įeiti draudžiama.“ Viduje kalbama tyliai, o paveikslų liesti negalima. Draugas norėjo nufotografuoti seną paveikslą, bet moteris salėje pasakė: „Atsiprašau, čia fotografuoti draudžiama. Jokių nuotraukų!“ Eglė tyliai pasakė: „Matai, niekas čia nevaikšto su telefonu rankoje.“ Kai jie išėjo, draugas pasakė, kad niekur kitur nėra tiek daug taisyklių. „Bet niekur kitur nėra ir tokių gražių paveikslų“, – atsakė Eglė.",
+      "translation": {
+       "en": "Eglė went to a museum with a friend. On the door it said: \"No smoking. No dogs allowed.\" Inside people speak quietly, and the paintings must not be touched. Her friend wanted to take a photo of an old painting, but the woman in the room said: \"Sorry, photography is forbidden here. No photos!\" Eglė said quietly: \"You see, nobody here walks around with a phone in their hand.\" When they came out, her friend said that nowhere else are there so many rules. \"But nowhere else are there such beautiful paintings either,\" Eglė answered."
+      }
+     }
+    },
+    {
+     "id": "b1-people",
+     "title": {
+      "en": "People we admire"
+     },
+     "topics": [
+      "character",
+      "people"
+     ],
+     "grammar": [
+      "lt-grammar:b1-active-participles",
+      "lt-grammar:b1-definite-adj"
+     ],
+     "text": {
+      "title": "Mano senelis",
+      "body": "Mano senelis gyvena kaime prie ežero. Baigęs universitetą, jis visą gyvenimą dirbo mokytoju ir dabar vis dar daug skaito. Senelis yra kantrus ir išmintingas žmogus. Jis visada padeda kaimynams, ypač seniems ir gyvenantiems vieniems. Jo didžioji meilė – sodas. Vasarą pas jį atvažiuoja visi anūkai. Vakarais, sėdėdamas po senuoju medžiu, senelis pasakoja mums istorijas apie praeitį. Pavargusi močiutė klausosi ir šypsosi. Kai būsiu didelis, norėčiau būti toks kantrus, išmintingas ir sąžiningas kaip jis.",
+      "translation": {
+       "en": "My grandfather lives in the countryside by a lake. After finishing university, he worked as a teacher all his life, and he still reads a lot. Grandfather is a patient and wise man. He always helps his neighbours, especially old ones and those who live alone. His great love is the garden. In summer all the grandchildren come to stay with him. In the evenings, sitting under the old tree, Grandfather tells us stories about the past. Grandmother, tired, listens and smiles. When I grow up, I would like to be as patient, wise and honest as he is."
+      }
+     }
+    },
+    {
+     "id": "b1-stories",
+     "title": {
+      "en": "Stories and tales"
+     },
+     "topics": [
+      "arts",
+      "culture"
+     ],
+     "grammar": [
+      "lt-grammar:b1-padalyvis",
+      "lt-grammar:b1-budinys",
+      "lt-grammar:b1-time-clauses"
+     ],
+     "text": {
+      "title": "Senelis ir mergaitė",
+      "body": "Gyveno kartą senelis ir senelė. Vieną rytą, saulei tekant, senelis išėjo į mišką. Eidamas per mišką, jis išgirdo, kad kažkas verkia. Po medžiu sėdėjo maža mergaitė. Ji pasakė, kad paklydo. Senelis paėmė ją už rankos ir jie ilgai ėjo. Kai tik jie priėjo kaimą, mergaitės mama bėgte atbėgo prie jų. Ji laukte laukė dukters visą naktį. Po to, kai mergaitė suvalgė lėkštę sriubos, mama padovanojo seneliui auksinę monetą. Grįžęs namo, senelis viską papasakojo senelei ir jie gyveno laimingai.",
+      "translation": {
+       "en": "Once upon a time there lived an old man and an old woman. One morning, as the sun was rising, the old man went into the forest. Walking through the forest, he heard someone crying. Under a tree sat a little girl. She said she had got lost. The old man took her by the hand, and they walked for a long time. As soon as they reached the village, the girl's mother ran to them as fast as she could. She had waited and waited for her daughter all night. After the girl had eaten a bowl of soup, the mother gave the old man a gold coin. Back home, the old man told the old woman everything, and they lived happily ever after."
+      }
+     }
+    },
+    {
+     "id": "b1-nature",
+     "title": {
+      "en": "Nature"
+     },
+     "topics": [
+      "nature",
+      "animals",
+      "plants"
+     ],
+     "grammar": [
+      "lt-grammar:b1-impersonal",
+      "lt-grammar:b1-comparison-2"
+     ],
+     "text": {
+      "title": "Ruduo miške",
+      "body": "Rudenį kaime darosi vis šalčiau. Dažnai lyja, o rytais žolė būna šlapia. Kuo arčiau žiema, tuo trumpesnės dienos. Šeštadienį su tėčiu einame į mišką grybauti. Miške ramu, tik paukščiai dainuoja. Mums sekasi: krepšys vis sunkesnis. Tėtis sako: „Kuo giliau į mišką, tuo daugiau grybų.“ Pakeliui matome elnią prie upelio. Vakare pradeda snigti – tai pirmasis sniegas! Man skauda kojas, bet esu laiminga. Namuose šilta, o mama verda grybų sriubą.",
+      "translation": {
+       "en": "In autumn it gets colder and colder in the countryside. It often rains, and in the mornings the grass is wet. The closer winter is, the shorter the days. On Saturday Dad and I go to the forest to pick mushrooms. It is quiet in the forest, only the birds are singing. We are lucky: the basket is getting heavier and heavier. Dad says: \"The deeper into the forest, the more mushrooms.\" On the way we see a deer by a stream. In the evening it starts to snow: the first snow! My legs hurt, but I am happy. It is warm at home, and Mum is making mushroom soup."
+      }
+     }
+    },
+    {
+     "id": "b1-relations",
+     "title": {
+      "en": "Getting along"
+     },
+     "topics": [
+      "relationships",
+      "feelings"
+     ],
+     "grammar": [
+      "lt-grammar:b1-save",
+      "lt-grammar:b1-each-other"
+     ],
+     "text": {
+      "title": "Geri kaimynai",
+      "body": "Mano močiutė ir jos kaimynas Jonas gyvena tame pačiame name jau dvidešimt metų. Jie gerai pažįsta vienas kitą ir dažnai padeda vienas kitam. Kai močiutė serga, Jonas perka jai vaistų. Kai jis išvažiuoja, ji rūpinasi jo katinu. Jų vaikai irgi draugai ir dažnai skambina vieni kitiems. „Reikia galvoti ne tik apie save“, – sako močiutė. Kartais kaimynai pyksta vienas ant kito, bet greitai atsiprašo vienas kito. Močiutė sako, kad tokį kaimyną reikia branginti.",
+      "translation": {
+       "en": "My grandmother and her neighbour Jonas have lived in the same building for twenty years. They know each other well and often help each other. When Grandmother is ill, Jonas buys her medicine. When he goes away, she looks after his cat. Their children are friends too and often call each other. \"You have to think not only about yourself,\" says Grandmother. Sometimes the neighbours get angry with each other, but they quickly apologise to each other. Grandmother says that a neighbour like that is to be treasured."
+      }
+     }
+    },
+    {
+     "id": "b1-opinions",
+     "title": {
+      "en": "Opinions"
+     },
+     "topics": [
+      "thinking",
+      "communication"
+     ],
+     "grammar": [
+      "lt-grammar:b1-cause-concession",
+      "lt-grammar:b1-particles"
+     ],
+     "text": {
+      "title": "Ar tau patiko filmas?",
+      "body": "— Ar tau patiko filmas?\n— Nelabai. Nors aktoriai buvo geri, filmas man atrodė nuobodus, nes buvo per ilgas.\n— Juk visi sakė, kad jis labai geras!\n— Taip, bet net mano sesuo užmigo kine.\n— O man patiko. Kadangi perskaičiau knygą, viską supratau.\n— Gal tu ir teisi. Vis dėlto kitą kartą filmą renkuosi aš.\n— Gerai, tačiau tik ne komediją!\n— Kodėl? Komedijos juk linksmos.\n— Tik ne tavo komedijos. Bet dabar einam išgerti kavos, aš vaišinu.",
+      "translation": {
+       "en": "— Did you like the film?\n— Not really. Although the actors were good, the film seemed boring to me, because it was too long.\n— But everyone said it was really good!\n— Yes, but even my sister fell asleep in the cinema.\n— Well, I liked it. Since I had read the book, I understood everything.\n— Maybe you're right. All the same, next time I'm choosing the film.\n— All right, but not a comedy!\n— Why? Comedies are fun, after all.\n— Not your comedies. But now let's go for a coffee, my treat."
+      }
+     }
+    },
+    {
+     "id": "b1-festivals",
+     "title": {
+      "en": "Festivals and traditions"
+     },
+     "topics": [
+      "festivals",
+      "culture"
+     ],
+     "grammar": [
+      "lt-grammar:b1-collective",
+      "lt-grammar:b1-reported-mood"
+     ],
+     "text": {
+      "title": "Kalėdos kaime",
+      "body": "Mūsų šeima Kalėdas švenčia kaime, pas senelius. Atvažiuoja ir teta, kuri jau dvejus metus gyvena užsienyje. Kūčių vakarą ant stalo turi būti dvylika patiekalų. Prieš vakarienę kas nors iš vaikų žiūri pro langą, ar danguje jau matyti pirmoji žvaigždė. Pasak senelio, Kūčių vidurnaktį gyvuliai kalbą žmonių kalba, o kažkas kaime tai girdėjęs. Po vakarienės kiekvienas traukia šiaudą iš po staltiesės: jei jis ilgas, ilgas bus ir gyvenimas. Visi dar ilgai kalbamės. Kitą rytą vaikai ieško dovanų po eglute.",
+      "translation": {
+       "en": "Our family celebrates Christmas in the countryside, at our grandparents'. My aunt comes too; she has lived abroad for two years now. On Christmas Eve there must be twelve dishes on the table. Before supper one of the children looks out of the window to see whether the first star can already be seen in the sky. According to Grandfather, at midnight on Christmas Eve the farm animals supposedly speak in human language, and someone in the village is said to have heard it. After supper everyone pulls a straw from under the tablecloth: if it is long, life will be long too. Everyone keeps talking for a long time. The next morning the children look for presents under the Christmas tree."
+      }
+     }
+    },
+    {
+     "id": "b1-studies",
+     "title": {
+      "en": "Studies and careers"
+     },
+     "topics": [
+      "school",
+      "work"
+     ],
+     "grammar": [
+      "lt-grammar:b1-prefix-meanings",
+      "lt-grammar:b1-ka-kas",
+      "lt-grammar:b1-word-order"
+     ],
+     "text": {
+      "title": "Eglė nori būti architekte",
+      "body": "Eglė baigė mokyklą ir dabar studijuoja universitete. Ji nori tapti architekte. Pirmaisiais metais buvo sunku: kartais ji pramiegodavo ir praleisdavo paskaitas, o darbus tekdavo perrašyti. Tai, ką dėstytojas pasakė per pirmąją paskaitą, ji prisimena ir dabar: „Tas, kas daug dirba, daug ir uždirba.“ Vakar ji vėl užėjo į biblioteką ir užsirašė viską, ko jai reikia. Praeitą vasarą ji dirbo įmonėje, kurioje architektai kuria naujus namus. Ten ji įgijo daug patirties. Diplomą Eglė gaus po dvejų metų.",
+      "translation": {
+       "en": "Eglė finished school and now studies at university. She wants to become an architect. The first year was hard: sometimes she would oversleep and miss lectures, and she had to rewrite her work. What the lecturer said in the first lecture she still remembers: \"He who works hard also earns a lot.\" Yesterday she dropped into the library again and wrote down everything she needs. Last summer she worked at a company where architects design new houses. There she gained a lot of experience. Eglė will get her diploma in two years."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
