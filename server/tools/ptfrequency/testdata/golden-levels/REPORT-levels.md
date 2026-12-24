@@ -8,7 +8,7 @@ pt-frequency test: 22 rows; 30 pt-words entries; 14 placement lines. B1 holds 4 
 - refused, a Brazilian word or a spelling from before 1990 in pt-words: 2 (óptimo A2, ônibus A1)
 - refused, a Brazilian word of brazilian.tsv: 1 (cadê A1)
 - no word of pt-words: 1 (livro A1)
-- entries naming their word by key (level-keys.tsv): 1
+- entries naming their word by key (level-keys.tsv): 1; its forms with no level: 0
 
 ## Sets (the levels of each set's placed words)
 

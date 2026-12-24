@@ -354,7 +354,7 @@ func (w *Word) UnmarshalJSON(data []byte) error {
 
 // MarshalJSON writes a word as course.json spells it.
 func (w Word) MarshalJSON() ([]byte, error) {
-	if w.Key == "" && w.Meaning == nil {
+	if w.Key == "" && len(w.Meaning) == 0 {
 		return json.Marshal(w.Spelling)
 	}
 	return json.Marshal(struct {
@@ -365,7 +365,8 @@ func (w Word) MarshalJSON() ([]byte, error) {
 }
 
 // keyedWordID is the live word with the entry key, when it has the form the word is listed by; ErrNotFound without
-// a key, without such a word or when the keyed entry is another word (a key from another dictionary's numbering).
+// a key, without such a word, when the keyed entry is another word (a key from another dictionary's numbering) or
+// when it lacks the reading the word names (form|reading): the spelling then resolves as without a key.
 func keyedWordID(ctx context.Context, store lexicon.Store, language string, w Word) (int64, error) {
 	if w.Key == "" {
 		return 0, lexicon.ErrNotFound
@@ -378,8 +379,11 @@ func keyedWordID(ctx context.Context, store lexicon.Store, language string, w Wo
 	if err != nil {
 		return 0, err
 	}
-	form, _ := SplitWord(w.Spelling)
+	form, reading := SplitWord(w.Spelling)
 	if !slices.ContainsFunc(e.Forms, func(f lexicon.Form) bool { return f.Text == form }) && !hasReading(*e, language, form) {
+		return 0, lexicon.ErrNotFound
+	}
+	if reading != "" && !hasReading(*e, language, reading) {
 		return 0, lexicon.ErrNotFound
 	}
 	return id, nil

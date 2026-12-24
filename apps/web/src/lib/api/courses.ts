@@ -180,6 +180,8 @@ const isOptStr = (v: unknown): v is string | undefined => v === undefined || typ
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
 const isStrs = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr);
 const isTitle = (v: unknown): v is CourseTitle => isObj(v) && isStr(v.en) && Object.values(v).every(isStr);
+// A word's own meaning (contract 295): a title whose texts are never empty, as the server checks them.
+const isMeaning = (v: unknown): v is CourseTitle => isTitle(v) && Object.values(v).every((t) => t !== '');
 
 class Malformed extends Error {}
 function need(ok: boolean): asserts ok {
@@ -197,7 +199,7 @@ function decodeWord(v: unknown): CourseWord {
 			isInt(v.entryId) &&
 			(v.rank === null || isInt(v.rank)) &&
 			isStrs(v.topics) &&
-			(v.meaning === undefined || isTitle(v.meaning))
+			(v.meaning === undefined || isMeaning(v.meaning))
 	);
 	return {
 		key: v.key,

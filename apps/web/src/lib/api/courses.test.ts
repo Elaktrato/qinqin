@@ -58,6 +58,17 @@ describe('decodeCourse', () => {
 		expect(decodeCourse(c)).toBeNull();
 	});
 
+	it('refuses a word whose own meaning is malformed (contract 295)', () => {
+		for (const meaning of [{ de: 'Arznei' }, { en: '' }, { en: 'medicine', de: 3 }, null, 'medicine']) {
+			const b = good();
+			(unitsOf(b)[0]!.words as Record<string, unknown>[])[0]!.meaning = meaning;
+			expect(decodeCourse(b)).toBeNull();
+		}
+		const ok = good();
+		(unitsOf(ok)[0]!.words as Record<string, unknown>[])[0]!.meaning = { en: 'medicine', de: 'Arznei' };
+		expect(decodeCourse(ok)).not.toBeNull();
+	});
+
 	it('reads a missing Taiwan reading or bopomofo as empty (a server before contract 178)', () => {
 		// Case 7 has Taiwan readings on a word, a note example and a build item.
 		const b = structuredClone({ ...META, ...fixture.cases[6]!.expect }) as Record<string, unknown>;

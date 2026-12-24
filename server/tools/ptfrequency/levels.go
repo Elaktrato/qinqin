@@ -298,7 +298,8 @@ type leveled struct {
 }
 
 type levelsStats struct {
-	keyed             int // entries naming their word's key (level-keys.tsv)
+	keyed             int      // entries naming their word's key (level-keys.tsv)
+	unusedKeys        []string // level-keys.tsv forms that got no level
 	byHand            [4]int
 	kept              []string // "-" lines
 	refusedVariety    []string // placements of a BR or pre1990 word
@@ -428,6 +429,12 @@ type levelsEntry struct {
 // levelsJSON writes levels.json: the four levels in order, each by rank
 // (unranked words last), then written form; one entry per line.
 func levelsJSON(words map[string]leveled, keys map[string]string, st *levelsStats) ([]byte, error) {
+	for form := range keys {
+		if _, ok := words[form]; !ok {
+			st.unusedKeys = append(st.unusedKeys, form)
+		}
+	}
+	slices.Sort(st.unusedKeys)
 	byLevel := make([][]string, len(levelCodes))
 	for w, l := range words {
 		byLevel[l.level] = append(byLevel[l.level], w)
@@ -561,7 +568,7 @@ func levelsReport(c levelsConfig, ps []placement, st levelsStats) string {
 	fmt.Fprintf(&b, "- refused, %s in %s: %s\n", lg.untaughtWord, lg.wordsPack, all(st.refusedVariety))
 	fmt.Fprintf(&b, "- refused, a %s word of %s: %s\n", lg.otherWords, filepath.Base(c.brazilian), all(st.refusedBrazilian))
 	fmt.Fprintf(&b, "- no word of %s: %s\n", lg.wordsPack, all(st.unknown))
-	fmt.Fprintf(&b, "- entries naming their word by key (%s): %d\n", filepath.Base(c.keys), st.keyed)
+	fmt.Fprintf(&b, "- entries naming their word by key (%s): %d; its forms with no level: %s\n", filepath.Base(c.keys), st.keyed, all(st.unusedKeys))
 	b.WriteString("\n## Sets (the levels of each set's placed words)\n\n")
 	for _, s := range st.setOrder {
 		var parts []string
