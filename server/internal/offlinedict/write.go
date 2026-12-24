@@ -89,6 +89,9 @@ type chunkWriter struct {
 	done   chan struct{}
 	failed atomic.Bool
 	packer packer
+	// estimateErr is a panic of the device estimate, which fails the build like a packing error; the estimator
+	// writes it, the others read it after done.
+	estimateErr error
 }
 
 // lineBatch is a run of lines in order: data holds them, ends[i] is where line i ends. chunk and index, set by the
@@ -154,10 +157,8 @@ func (c *chunkWriter) send() {
 		go func() {
 			defer close(estimated)
 			for b := range estimates {
-				start := 0
-				for i, end := range b.ends {
-					c.device.add(b.data[start:end], b.chunk[i], b.index[i])
-					start = end
+				if c.estimateErr == nil {
+					c.estimateErr = c.estimate(b)
 				}
 			}
 		}()
@@ -169,7 +170,7 @@ func (c *chunkWriter) send() {
 				if c.packer.err != nil {
 					continue // drained: line answers the error
 				}
-				if err := c.packer.pack(&b); err != nil {
+				if err := c.packer.packSafe(&b); err != nil {
 					c.packer.err = err
 					c.failed.Store(true)
 					continue
@@ -182,10 +183,40 @@ func (c *chunkWriter) send() {
 	c.batch = lineBatch{}
 }
 
-// wait sends what is left, ends the stages and answers the first packing error.
+// wait sends what is left, ends the stages and answers the first error of a stage.
 func (c *chunkWriter) wait() error {
 	c.stop()
-	return c.packer.err
+	if c.packer.err != nil {
+		return c.packer.err
+	}
+	return c.estimateErr
+}
+
+// estimate adds the batch's lines to the device estimate. It runs on the estimator goroutine, outside the
+// recover of the build's caller, so a panic comes back as an error.
+func (c *chunkWriter) estimate(b lineBatch) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("offline: device estimate: %v", r)
+		}
+	}()
+	start := 0
+	for i, end := range b.ends {
+		c.device.add(b.data[start:end], b.chunk[i], b.index[i])
+		start = end
+	}
+	return nil
+}
+
+// packSafe is pack on the packer goroutine, outside the recover of the build's caller: a panic comes back as an
+// error.
+func (p *packer) packSafe(b *lineBatch) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("offline: packing a chunk: %v", r)
+		}
+	}()
+	return p.pack(b)
 }
 
 // stop sends what is left and ends the stages.
