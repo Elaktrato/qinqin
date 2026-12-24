@@ -69,6 +69,9 @@ by a person**:
   of būti has no būn- forms, so a prefixed būti now has no present tense and no present participles or gerund (its past,
   frequentative, future, conditional and imperative stand). The build takes būn- forms from būti's table when it has
   them.
+- **A verb that is no prefix and verb**: pažinoti "to know (a person)" was built as pa + žinoti (present pažinau,
+  pažino, which are pažinti's past); its present is pažįstu, pažįsta, borrowed from pažinti. A short hand-written list
+  (`notDerived`: pažinoti, pažinotis) leaves such a verb underived.
 - **ne- before a form that has it already**: lt-forms-ai's forms of a verb with no table are negated as written, and the
   AI wrote some of them negated (nepyk, neįsivaizduoju): the build made nenepyk and neneįsivaizduoju (32 rows). A form
   in ne- of a verb that does not start with ne- is no longer negated, nor is a verb in nebe- (nebenorėti, the joke word

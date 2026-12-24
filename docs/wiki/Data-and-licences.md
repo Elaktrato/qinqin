@@ -745,7 +745,7 @@ kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0)
   verb that has no table of its own (*nuėjo*: *nueiti*, from *eiti*; *tikiuosi*: *tikėtis*, from *tikėti*). A derived
   form has no accent marks (the stress can move); a page of a diminutive, a noun's feminine or a verbal noun (*berniukas*,
   *aktorė*, *švietimas*) is an entry of its own with its table, but an adjective's neuter or feminine (*gera*: *geras*)
-  stays a form. A few meanings a review found wrong are fixed by
+  stays a form. A verb that only looks prefixed (*pažinoti*, whose present is *pažinti*'s *pažįstu*) is not derived. A few meanings a review found wrong are fixed by
   `server/tools/lithuanianpacks/gloss-overrides.tsv` (`REVIEW-meanings.md` beside it).
 - `lt-frequency`: FrequencyWords' Lithuanian subtitle list (CC BY-SA 4.0), each form's count given to its word (a
   function word keeps its headword's count, *kas* not *kasti*; a form of several words is shared by how common each is

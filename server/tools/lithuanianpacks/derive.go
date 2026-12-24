@@ -233,9 +233,18 @@ func prefixed(word, prefix, baseWord string, base []vcell) *verbSource {
 	return src
 }
 
+// notDerived are the verbs (reviewed by hand) that look like a prefix and a verb but do not conjugate as that verb:
+// pažinoti "to know (a person)" is no pa + žinoti (pažino, pažinau are pažinti's past): it borrows pažinti's present,
+// pažįstu, pažįsta; pažinotis likewise (pažįstamės).
+var notDerived = map[string]bool{"pažinoti": true, "pažinotis": true}
+
 // deriveSource is the source of a verb with no table: the reflexive of its verb without -s (tikėtis: tikėti), or a
-// prefix and a verb (nueiti: nu + eiti; susitikti: su + si + tikti; a split without -si- first); nil when neither.
+// prefix and a verb (nueiti: nu + eiti; susitikti: su + si + tikti; a split without -si- first); nil when neither, and
+// for a verb of notDerived.
 func deriveSource(word string, tables map[string][][]vcell) *verbSource {
+	if notDerived[word] {
+		return nil
+	}
 	if stem, ok := strings.CutSuffix(word, "tis"); ok {
 		base := baseCells(word, tables[stem+"ti"])
 		if len(base) == 0 {

@@ -81,8 +81,10 @@ func TestDeriveSource(t *testing.T) {
 		"tikti":  {{{form: "tinku", tags: []string{"pres", "1per", "sing"}}}},
 		"siekti": {{{form: "siekiu", tags: []string{"pres", "1per", "sing"}}}},
 		"daryti": {{{form: "darau", tags: []string{"pres", "1per", "sing"}}}},
+		"žinoti": {{{form: "žinau", tags: []string{"pres", "1per", "sing"}}}},
 	}
-	for word, want := range map[string]string{"susitikti": "susitinku", "pasiekti": "pasiekiu", "atidaryti": "atidarau", "padaryti": "padarau",
+	// pažinoti is no pa + žinoti (its present is pažįstu, pažinti's): left underived (notDerived).
+	for word, want := range map[string]string{"pažinoti": "", "sužinoti": "sužinau", "susitikti": "susitinku", "pasiekti": "pasiekiu", "atidaryti": "atidarau", "padaryti": "padarau",
 		"daryti": "", "sutikti": "sutinku", "pratikti": "pratinku", "užtikti": "užtinku"} {
 		src := deriveSource(word, tables)
 		got := ""
