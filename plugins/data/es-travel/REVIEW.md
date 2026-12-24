@@ -89,6 +89,38 @@ attribution and notice say so. The owner reviews and corrects it later, in use. 
     tiempo, ladrón, saldo, colgar, conectar, solución, emergencia, robo, DNI.
   - 229 words, all found in the dictionary, 0 unplaced.
 
+## Word cards after contract 295
+
+A listed word can now name its dictionary entry (`key`) and the meaning lessons show (`meaning`, English and German).
+No word had been held back from this course for its card, so nothing was put back; instead the gloss fill was read
+again and every listed word whose card led with another sense now shows the travel meaning.
+
+- Key only (the keyed entry's first sense is right): *terminal* (`terminal|noun`), *metro* (`metro|noun|2`),
+  *horario* (`horario|noun`).
+- Key and meaning: *abono* (`abono|noun|2`, "travel pass"), *cerca* (`cerca|adverb`, "near, nearby"), *cortado*
+  (`cortado|noun`, "coffee with a dash of milk"), *sobremesa* (`sobremesa|noun`, "after-meal chat at the table"; the
+  card said "tablecloth"), *efectivo* (`efectivo|noun`, "cash"), *cajero* (`cajero|noun|2`, "cashpoint, ATM"),
+  *suelto* (`suelto|noun`, "small change"), *jubilado* (`jubilado|noun`, "pensioner"), *seguro* (`seguro|noun`,
+  "(health) insurance"), *resfriado* (`resfriado|noun`, "a cold"), *ladrón* (`ladrón|noun`, "thief"), *socorro*
+  (`socorro|interjection`, "help!"), *móvil* (`móvil|noun`, "mobile phone"), *cargador* (`cargador|noun`, "charger"),
+  *encargado* (`encargado|noun`, "manager, person in charge").
+- Meaning only: *puerta* (gate; door), *facturar* (to check in), *aseo* (toilet), *cinta* (baggage belt), *control*
+  ((security) check), *billete* (ticket), *vía* (track, platform), *parada* ((bus) stop), *línea* ((metro) line),
+  *coche* (carriage), *recto* (straight on), *manzana* ((city) block), *fondo* (end, back), *planta* (floor),
+  *individual* (single (room)), *baño* (bathroom; toilet), *carta* (menu), *ración* (portion to share), *picar* (to
+  nibble), *tarjeta* ((bank) card), *cambio* (change (money)), *tique* (receipt), *caja* (checkout, till), *caro*
+  (expensive), *probar* (to try (on); to taste), *puesto* ((market) stall), *dependienta* (shop assistant), *entrada*
+  ((entrance) ticket), *exposición* (exhibition), *cola* (queue), *encantado* (pleased to meet you), *precioso*
+  (lovely), *vacación* (holidays, las vacaciones), *encantar* (to love, me encanta), *tiempo* (weather; time), *cita*
+  (appointment), *bolso* (handbag), *cobertura* ((phone) signal), *llamar* (to call), *recargar* (to top up), *aplicación*
+  (app), *sim* (SIM card), *colgar* (to hang up), *reclamación* (formal complaint), *hoja* (sheet, form, as in la hoja de
+  reclamaciones), *esperar* (to wait). Each has its German meaning too.
+- Fourteen short example lines were added so that these words, which were only named inside an explanation, have a
+  Spanish line in their unit (for example «¡Socorro! ¡Al ladrón!», «¿Tiene un horario de trenes a Toledo?»,
+  «Perdone, tengo que colgar.»).
+- Still 229 words; the gloss fill shows `[course] …` for every word above, 0 unplaced. *constipado* (whose noun entry
+  reads "cold") is still left out only because tr-health is at 20 words.
+
 ## Not applied, and why
 
 - comida, cena and plato as extra cards in tr-cafe: the unit already lists 20 words, the top of the brief's range.

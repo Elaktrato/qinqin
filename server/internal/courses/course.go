@@ -141,8 +141,8 @@ type Unit struct {
 	// Build is the unit's sentence-building exercises (one lesson).
 	Build []BuildItem `json:"build,omitempty"`
 	// Words are the words the course chose for the unit, in teaching order, in a section without a level: a written
-	// form, or "form|reading" (special.go).
-	Words []string `json:"words,omitempty"`
+	// form, or "form|reading", optionally naming the dictionary entry and the meaning to show (Word, special.go).
+	Words []Word `json:"words,omitempty"`
 }
 
 // Note is an explanation lesson: pages, then a set-up choice (if any), then quick checks.

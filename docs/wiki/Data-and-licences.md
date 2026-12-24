@@ -500,7 +500,9 @@ decks take it", the Brazilian words not marked in `pt-words`, the stoplist lines
   levels-placements.tsv`, review in `REVIEW.md`); B1 and B2 add the most frequent remaining words of `pt-frequency` up
   to 1,300 and 2,000 words. Brazilian words and spellings from before 1990 never get a level, and with `--glosses` the
   fill passes over rude words (every entry's first meaning vulgar, offensive or a slur): only a placement line gives
-  one a level.
+  one a level. A written form several `pt-words` entries share names the one the list means by its entry key
+  (`level-keys.tsv`, 78 forms chosen by an agent acting as a native teacher: *sumo* the juice, not "highest"); the
+  others take the dictionary's first entry.
 
 The `portuguese-packs` workflow builds both after `pt-words` (the list downloaded at the pinned commit, the reports in
 `portuguese-packs-report`, the zips in `portuguese-packs-release`). Locally, after the command above:
@@ -619,6 +621,8 @@ From those and two more sources the same tool builds:
 - `ko-levels` (CC BY-SA 2.0 KR, `koreanpacks levels`): krdict's own learner levels, **not TOPIK levels**: Beginner,
   Intermediate, and the advanced level split into its 2,000 words most frequent in `ko-frequency` and the rest; each
   level lists its words most frequent first. Words only (no phrases, idioms, affixes, endings or grammar expressions).
+  Each homonym is its own entry with its krdict key (약 the medicine and 약 "about" are both beginner words), and an
+  advanced homonym of a more basic word is never among the most frequent 2,000.
 
 `ko-de-ai` (CC BY-SA 2.0 KR, `koreanpacks aipack`): German meanings for the beginner and intermediate words (krdict
 has no German, German Wiktionary almost no Korean), **written by an AI model** (Claude) for qinqin and labelled so in
@@ -751,6 +755,8 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   own count, and a spelling no longer used counts for today's (*sólo* for *solo*). Latin American words keep a rank but
   never enter the Top decks or a level. A1 and A2 are the teachers' placements (`es/levels-placements.tsv`, reviewed
   by agents acting as native teachers of Spanish from Spain, not yet by a person); B1 and B2 are filled by frequency.
+  A shared written form names its entry by key (`es/level-keys.tsv`, 136 forms: *de* the preposition, not the
+  letter; *vale* "okay", not "voucher").
 - `es-sentences-tatoeba-en` and `es-sentences-tatoeba-de` (plan S4): Tatoeba's Spanish sentences (CC BY 2.0 FR, some
   CC0) with English or German translations, filed under the `es-words` entries through `es-forms`
   (`go run ./tools/tatoeba spanish`). Tatoeba does not tell Spain's Spanish from Latin America's, so a variety filter

@@ -154,17 +154,17 @@
           "de": "Du betrittst einen kleinen Laden. Viele sagen…"
          },
          "answer": {
-          "de": "Buenas.",
-          "en": "Buenas."
+          "en": "Buenas.",
+          "de": "Buenas."
          },
          "wrong": [
           {
-           "de": "Encantado.",
-           "en": "Encantado."
+           "en": "Encantado.",
+           "de": "Encantado."
           },
           {
-           "de": "Mucho gusto.",
-           "en": "Mucho gusto."
+           "en": "Mucho gusto.",
+           "de": "Mucho gusto."
           }
          ]
         },
@@ -277,17 +277,17 @@
           "de": "Lucía Gómez Ruiz: Welchen Nachnamen benutzt man im Alltag?"
          },
          "answer": {
-          "de": "Gómez",
-          "en": "Gómez"
+          "en": "Gómez",
+          "de": "Gómez"
          },
          "wrong": [
           {
-           "de": "Ruiz",
-           "en": "Ruiz"
+           "en": "Ruiz",
+           "de": "Ruiz"
           },
           {
-           "de": "Lucía",
-           "en": "Lucía"
+           "en": "Lucía",
+           "de": "Lucía"
           }
          ]
         },
@@ -297,17 +297,17 @@
           "de": "Paco ist eine Kurzform von…"
          },
          "answer": {
-          "de": "Francisco",
-          "en": "Francisco"
+          "en": "Francisco",
+          "de": "Francisco"
          },
          "wrong": [
           {
-           "de": "Pablo",
-           "en": "Pablo"
+           "en": "Pablo",
+           "de": "Pablo"
           },
           {
-           "de": "Pascual",
-           "en": "Pascual"
+           "en": "Pascual",
+           "de": "Pascual"
           }
          ]
         },
@@ -317,17 +317,17 @@
           "de": "Wie grüßt ein jüngerer Nachbar höflich die 80-jährige Carmen?"
          },
          "answer": {
-          "de": "Buenos días, doña Carmen.",
-          "en": "Buenos días, doña Carmen."
+          "en": "Buenos días, doña Carmen.",
+          "de": "Buenos días, doña Carmen."
          },
          "wrong": [
           {
-           "de": "Buenos días, señora Carmen Gómez Ruiz.",
-           "en": "Buenos días, señora Carmen Gómez Ruiz."
+           "en": "Buenos días, señora Carmen Gómez Ruiz.",
+           "de": "Buenos días, señora Carmen Gómez Ruiz."
           },
           {
-           "de": "Buenos días, don Carmen.",
-           "en": "Buenos días, don Carmen."
+           "en": "Buenos días, don Carmen.",
+           "de": "Buenos días, don Carmen."
           }
          ]
         }
@@ -570,17 +570,17 @@
           "de": "Du rempelst jemanden in der U-Bahn an. Du sagst…"
          },
          "answer": {
-          "de": "¡Perdón!",
-          "en": "¡Perdón!"
+          "en": "¡Perdón!",
+          "de": "¡Perdón!"
          },
          "wrong": [
           {
-           "de": "Mi más sentido pésame.",
-           "en": "Mi más sentido pésame."
+           "en": "Mi más sentido pésame.",
+           "de": "Mi más sentido pésame."
           },
           {
-           "de": "¡Igualmente!",
-           "en": "¡Igualmente!"
+           "en": "¡Igualmente!",
+           "de": "¡Igualmente!"
           }
          ]
         }
@@ -605,6 +605,14 @@
            "translation": {
             "en": "I'd love to, but the thing is I'm working tomorrow.",
             "de": "Sehr gern, aber ich muss morgen leider arbeiten."
+           }
+          },
+          {
+           "text": "Lo siento, no puedo: ya tengo un compromiso.",
+           "reading": "",
+           "translation": {
+            "en": "Sorry, I can't: I've already got something on.",
+            "de": "Tut mir leid, ich kann nicht: Ich habe schon etwas vor."
            }
           },
           {
@@ -817,6 +825,14 @@
       "lo siento",
       "pésame",
       "excusa",
+      {
+       "word": "compromiso",
+       "key": "compromiso|noun",
+       "meaning": {
+        "en": "prior engagement",
+        "de": "anderweitige Verabredung"
+       }
+      },
       "invitación",
       "sonrisa",
       "ya veremos",
@@ -1065,17 +1081,17 @@
           "de": "Du siehst mehrere Paar Schuhe an der Wohnungstür. Was tust du?"
          },
          "answer": {
-          "de": "¿Me quito los zapatos?",
-          "en": "¿Me quito los zapatos?"
+          "en": "¿Me quito los zapatos?",
+          "de": "¿Me quito los zapatos?"
          },
          "wrong": [
           {
-           "de": "Dame el abrigo.",
-           "en": "Dame el abrigo."
+           "en": "Dame el abrigo.",
+           "de": "Dame el abrigo."
           },
           {
-           "de": "¡Hasta luego!",
-           "en": "¡Hasta luego!"
+           "en": "¡Hasta luego!",
+           "de": "¡Hasta luego!"
           }
          ]
         },
@@ -1193,7 +1209,14 @@
       "salón",
       "despedida",
       "timbre",
-      "fiambrera"
+      "fiambrera",
+      {
+       "word": "táper",
+       "meaning": {
+        "en": "plastic food box",
+        "de": "Frischhaltedose"
+       }
+      }
      ]
     },
     {
@@ -1333,17 +1356,17 @@
           "de": "Eine Kollegin isst am Schreibtisch zu Mittag. Du sagst…"
          },
          "answer": {
-          "de": "¡Que aproveche!",
-          "en": "¡Que aproveche!"
+          "en": "¡Que aproveche!",
+          "de": "¡Que aproveche!"
          },
          "wrong": [
           {
-           "de": "¡Felicidades!",
-           "en": "¡Felicidades!"
+           "en": "¡Felicidades!",
+           "de": "¡Felicidades!"
           },
           {
-           "de": "¡Salud!",
-           "en": "¡Salud!"
+           "en": "¡Salud!",
+           "de": "¡Salud!"
           }
          ]
         }
@@ -1476,17 +1499,17 @@
           "de": "Ein Freund hat für dich gezahlt. Eine gute Antwort ist…"
          },
          "answer": {
-          "de": "¡Gracias! La próxima, invito yo.",
-          "en": "¡Gracias! La próxima, invito yo."
+          "en": "¡Gracias! La próxima, invito yo.",
+          "de": "¡Gracias! La próxima, invito yo."
          },
          "wrong": [
           {
-           "de": "¿Pagamos a medias?",
-           "en": "¿Pagamos a medias?"
+           "en": "¿Pagamos a medias?",
+           "de": "¿Pagamos a medias?"
           },
           {
-           "de": "Igualmente.",
-           "en": "Igualmente."
+           "en": "Igualmente.",
+           "de": "Igualmente."
           }
          ]
         }
@@ -1587,7 +1610,15 @@
       "ronda",
       "invitar",
       "brindis",
-      "pagar a escote"
+      "pagar a escote",
+      {
+       "word": "sobremesa",
+       "key": "sobremesa|noun",
+       "meaning": {
+        "en": "after-meal chat at the table",
+        "de": "Plaudern am Tisch nach dem Essen"
+       }
+      }
      ]
     }
    ]
@@ -1836,17 +1867,17 @@
           "de": "Ein Paar, das seit fünfzig Jahren verheiratet ist, feiert seine…"
          },
          "answer": {
-          "de": "bodas de oro",
-          "en": "bodas de oro"
+          "en": "bodas de oro",
+          "de": "bodas de oro"
          },
          "wrong": [
           {
-           "de": "primera comunión",
-           "en": "primera comunión"
+           "en": "primera comunión",
+           "de": "primera comunión"
           },
           {
-           "de": "mayoría de edad",
-           "en": "mayoría de edad"
+           "en": "mayoría de edad",
+           "de": "mayoría de edad"
           }
          ]
         }
@@ -1991,6 +2022,14 @@
            }
           },
           {
+           "text": "Mi hermano ha suspendido Física.",
+           "reading": "",
+           "translation": {
+            "en": "My brother has failed physics.",
+            "de": "Mein Bruder ist in Physik durchgefallen."
+           }
+          },
+          {
            "text": "Saqué un notable en Inglés.",
            "reading": "",
            "translation": {
@@ -2060,17 +2099,17 @@
           "de": "Wie nennen die meisten die Hochschulzugangsprüfung?"
          },
          "answer": {
-          "de": "la selectividad",
-          "en": "la selectividad"
+          "en": "la selectividad",
+          "de": "la selectividad"
          },
          "wrong": [
           {
-           "de": "la ESO",
-           "en": "la ESO"
+           "en": "la ESO",
+           "de": "la ESO"
           },
           {
-           "de": "el comedor",
-           "en": "el comedor"
+           "en": "el comedor",
+           "de": "el comedor"
           }
          ]
         },
@@ -2195,17 +2234,17 @@
           "de": "Dienstag ist Feiertag und du nimmst den Montag frei. Das heißt…"
          },
          "answer": {
-          "de": "hacer puente",
-          "en": "hacer puente"
+          "en": "hacer puente",
+          "de": "hacer puente"
          },
          "wrong": [
           {
-           "de": "hacer sobremesa",
-           "en": "hacer sobremesa"
+           "en": "hacer sobremesa",
+           "de": "hacer sobremesa"
           },
           {
-           "de": "hacer oposiciones",
-           "en": "hacer oposiciones"
+           "en": "hacer oposiciones",
+           "de": "hacer oposiciones"
           }
          ]
         },
@@ -2322,12 +2361,53 @@
       "colegio",
       "asignatura",
       "examen",
+      {
+       "word": "aprobar",
+       "meaning": {
+        "en": "to pass (an exam)",
+        "de": "bestehen (Prüfung)"
+       }
+      },
+      {
+       "word": "suspender",
+       "meaning": {
+        "en": "to fail (an exam)",
+        "de": "durchfallen, nicht bestehen"
+       }
+      },
       "deberes",
       "alumno",
       "profesor",
       "nota de corte",
+      {
+       "word": "instituto",
+       "meaning": {
+        "en": "secondary school",
+        "de": "weiterführende Schule"
+       }
+      },
+      {
+       "word": "recreo",
+       "meaning": {
+        "en": "break (at school)",
+        "de": "Pause (in der Schule)"
+       }
+      },
+      {
+       "word": "oposición",
+       "meaning": {
+        "en": "public-service exam",
+        "de": "Auswahlprüfung (öffentlicher Dienst)"
+       }
+      },
       "funcionario",
-      "jornada",
+      {
+       "word": "jornada",
+       "meaning": {
+        "en": "working day",
+        "de": "Arbeitstag"
+       }
+      },
       "descanso",
       "hacer puente",
       "paga extra",
@@ -2472,17 +2552,17 @@
           "de": "Es läuft gut und du willst das Schicksal nicht herausfordern. Du sagst…"
          },
          "answer": {
-          "de": "¡Toco madera!",
-          "en": "¡Toco madera!"
+          "en": "¡Toco madera!",
+          "de": "¡Toco madera!"
          },
          "wrong": [
           {
-           "de": "¡Qué mala suerte!",
-           "en": "¡Qué mala suerte!"
+           "en": "¡Qué mala suerte!",
+           "de": "¡Qué mala suerte!"
           },
           {
-           "de": "¡Igualmente!",
-           "en": "¡Igualmente!"
+           "en": "¡Igualmente!",
+           "de": "¡Igualmente!"
           }
          ]
         }
@@ -2579,17 +2659,17 @@
           "de": "Mit dem Finger das Unterlid herunterziehen bedeutet…"
          },
          "answer": {
-          "de": "¡Ojo!",
-          "en": "¡Ojo!"
+          "en": "¡Ojo!",
+          "de": "¡Ojo!"
          },
          "wrong": [
           {
-           "de": "¡Qué rico!",
-           "en": "¡Qué rico!"
+           "en": "¡Qué rico!",
+           "de": "¡Qué rico!"
           },
           {
-           "de": "¡Hola!",
-           "en": "¡Hola!"
+           "en": "¡Hola!",
+           "de": "¡Hola!"
           }
          ]
         },
@@ -2801,6 +2881,14 @@
            }
           },
           {
+           "text": "Pasapalabra es un concurso de la tele.",
+           "reading": "",
+           "translation": {
+            "en": "Pasapalabra is a TV quiz show.",
+            "de": "Pasapalabra ist eine Quizshow im Fernsehen."
+           }
+          },
+          {
            "text": "Es la canción más escuchada del verano.",
            "reading": "",
            "translation": {
@@ -2838,17 +2926,17 @@
           "de": "Welches Schlägerspiel zu viert spielt man in ganz Spanien?"
          },
          "answer": {
-          "de": "el pádel",
-          "en": "el pádel"
+          "en": "el pádel",
+          "de": "el pádel"
          },
          "wrong": [
           {
-           "de": "el flamenco",
-           "en": "el flamenco"
+           "en": "el flamenco",
+           "de": "el flamenco"
           },
           {
-           "de": "la Vuelta",
-           "en": "la Vuelta"
+           "en": "la Vuelta",
+           "de": "la Vuelta"
           }
          ]
         }
@@ -3072,7 +3160,13 @@
       "ciclismo",
       "cine",
       "serie de televisión",
-      "concurso",
+      {
+       "word": "concurso",
+       "meaning": {
+        "en": "quiz show, game show",
+        "de": "Quizshow, Spielshow"
+       }
+      },
       "canción",
       "videojuego",
       "terraza",
@@ -3153,6 +3247,14 @@
            "translation": {
             "en": "At Easter people eat torrijas.",
             "de": "In der Karwoche isst man torrijas."
+           }
+          },
+          {
+           "text": "En carnaval mucha gente lleva disfraz.",
+           "reading": "",
+           "translation": {
+            "en": "At carnival lots of people wear a costume.",
+            "de": "Im Karneval tragen viele ein Kostüm."
            }
           },
           {
@@ -3455,7 +3557,13 @@
       "roscón de Reyes",
       "haba",
       "carnaval",
-      "disfraz",
+      {
+       "word": "disfraz",
+       "meaning": {
+        "en": "costume",
+        "de": "Kostüm, Verkleidung"
+       }
+      },
       "Semana Santa",
       "procesión",
       "torrija",
@@ -3546,17 +3654,17 @@
           "de": "Wo ist Apfelwein (sidra) ein typisches Getränk?"
          },
          "answer": {
-          "de": "Asturias",
-          "en": "Asturias"
+          "en": "Asturias",
+          "de": "Asturias"
          },
          "wrong": [
           {
-           "de": "Murcia",
-           "en": "Murcia"
+           "en": "Murcia",
+           "de": "Murcia"
           },
           {
-           "de": "Canarias",
-           "en": "Canarias"
+           "en": "Canarias",
+           "de": "Canarias"
           }
          ]
         },
@@ -3586,17 +3694,17 @@
           "de": "Die Paella kommt aus…"
          },
          "answer": {
-          "de": "Valencia",
-          "en": "Valencia"
+          "en": "Valencia",
+          "de": "Valencia"
          },
          "wrong": [
           {
-           "de": "Galicia",
-           "en": "Galicia"
+           "en": "Galicia",
+           "de": "Galicia"
           },
           {
-           "de": "Madrid",
-           "en": "Madrid"
+           "en": "Madrid",
+           "de": "Madrid"
           }
          ]
         }
@@ -3673,17 +3781,17 @@
           "de": "Welche Sprache ist im Baskenland neben Spanisch Amtssprache?"
          },
          "answer": {
-          "de": "el euskera",
-          "en": "el euskera"
+          "en": "el euskera",
+          "de": "el euskera"
          },
          "wrong": [
           {
-           "de": "el gallego",
-           "en": "el gallego"
+           "en": "el gallego",
+           "de": "el gallego"
           },
           {
-           "de": "el andaluz",
-           "en": "el andaluz"
+           "en": "el andaluz",
+           "de": "el andaluz"
           }
          ]
         },
@@ -3921,17 +4029,17 @@
           "de": "Wo steht die Alhambra?"
          },
          "answer": {
-          "de": "Granada",
-          "en": "Granada"
+          "en": "Granada",
+          "de": "Granada"
          },
          "wrong": [
           {
-           "de": "Barcelona",
-           "en": "Barcelona"
+           "en": "Barcelona",
+           "de": "Barcelona"
           },
           {
-           "de": "Segovia",
-           "en": "Segovia"
+           "en": "Segovia",
+           "de": "Segovia"
           }
          ]
         },
@@ -3941,17 +4049,17 @@
           "de": "Wer hat die Sagrada Familia entworfen?"
          },
          "answer": {
-          "de": "Gaudí",
-          "en": "Gaudí"
+          "en": "Gaudí",
+          "de": "Gaudí"
          },
          "wrong": [
           {
-           "de": "Velázquez",
-           "en": "Velázquez"
+           "en": "Velázquez",
+           "de": "Velázquez"
           },
           {
-           "de": "Cervantes",
-           "en": "Cervantes"
+           "en": "Cervantes",
+           "de": "Cervantes"
           }
          ]
         },
@@ -4068,17 +4176,17 @@
           "de": "Etwas ist sehr leicht. Du sagst: es…"
          },
          "answer": {
-          "de": "pan comido",
-          "en": "pan comido"
+          "en": "pan comido",
+          "de": "pan comido"
          },
          "wrong": [
           {
-           "de": "un ojo de la cara",
-           "en": "un ojo de la cara"
+           "en": "un ojo de la cara",
+           "de": "un ojo de la cara"
           },
           {
-           "de": "en las nubes",
-           "en": "en las nubes"
+           "en": "en las nubes",
+           "de": "en las nubes"
           }
          ]
         },
@@ -4088,17 +4196,17 @@
           "de": "Ein Freund kommt eine Stunde zu spät, aber er kommt. Du sagst…"
          },
          "answer": {
-          "de": "Más vale tarde que nunca.",
-          "en": "Más vale tarde que nunca."
+          "en": "Más vale tarde que nunca.",
+          "de": "Más vale tarde que nunca."
          },
          "wrong": [
           {
-           "de": "En boca cerrada no entran moscas.",
-           "en": "En boca cerrada no entran moscas."
+           "en": "En boca cerrada no entran moscas.",
+           "de": "En boca cerrada no entran moscas."
           },
           {
-           "de": "¡Que aproveche!",
-           "en": "¡Que aproveche!"
+           "en": "¡Que aproveche!",
+           "de": "¡Que aproveche!"
           }
          ]
         }
@@ -4323,17 +4431,17 @@
           "de": "Ein Freund hat dein Essen bezahlt. Wie zahlen viele zurück?"
          },
          "answer": {
-          "de": "Te hago un Bizum.",
-          "en": "Te hago un Bizum."
+          "en": "Te hago un Bizum.",
+          "de": "Te hago un Bizum."
          },
          "wrong": [
           {
-           "de": "Te invito a medias.",
-           "en": "Te invito a medias."
+           "en": "Te invito a medias.",
+           "de": "Te invito a medias."
           },
           {
-           "de": "Pago con hipoteca.",
-           "en": "Pago con hipoteca."
+           "en": "Pago con hipoteca.",
+           "de": "Pago con hipoteca."
           }
          ]
         },
@@ -4386,6 +4494,14 @@
            "translation": {
             "en": "Glass in the green one; cardboard in the blue one.",
             "de": "Glas in den grünen, Pappe in den blauen."
+           }
+          },
+          {
+           "text": "Las cáscaras van al marrón, con la basura orgánica.",
+           "reading": "",
+           "translation": {
+            "en": "Peel goes in the brown one, with the food waste.",
+            "de": "Schalen kommen in den braunen, zum Bioabfall."
            }
           }
          ]
@@ -4450,17 +4566,17 @@
           "de": "Seit wann ist das Rauchen in spanischen Bars verboten?"
          },
          "answer": {
-          "de": "2011",
-          "en": "2011"
+          "en": "2011",
+          "de": "2011"
          },
          "wrong": [
           {
-           "de": "1990",
-           "en": "1990"
+           "en": "1990",
+           "de": "1990"
           },
           {
-           "de": "2024",
-           "en": "2024"
+           "en": "2024",
+           "de": "2024"
           }
          ]
         },
@@ -4581,10 +4697,37 @@
       "vecino",
       "basura",
       "reciclaje",
-      "envase",
+      {
+       "word": "envase",
+       "meaning": {
+        "en": "packaging, container",
+        "de": "Verpackung"
+       }
+      },
       "cartón",
       "vidrio",
-      "restos",
+      {
+       "word": "restos",
+       "meaning": {
+        "en": "leftovers, food scraps",
+        "de": "Reste, Essensreste"
+       }
+      },
+      {
+       "word": "contenedor",
+       "key": "contenedor|noun",
+       "meaning": {
+        "en": "(rubbish) bin",
+        "de": "Müllcontainer, Tonne"
+       }
+      },
+      {
+       "word": "orgánico",
+       "meaning": {
+        "en": "organic (waste)",
+        "de": "Bio- (Abfall)"
+       }
+      },
       "teletrabajo",
       "patinete",
       "emigrar",

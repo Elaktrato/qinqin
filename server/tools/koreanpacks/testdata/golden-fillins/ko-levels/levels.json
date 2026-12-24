@@ -4,20 +4,23 @@
 		{
 			"name": "Beginner",
 			"entries": [
-				{"form":"가다","reading":"가다"},
-				{"form":"학생","reading":"학쌩"},
-				{"form":"학교","reading":"학꾜"},
-				{"form":"배","reading":"배"},
-				{"form":"값","reading":"갑"},
-				{"form":"춥다","reading":"춥따"},
-				{"form":"듣다","reading":"듣따"},
-				{"form":"공부하다","reading":"공부하다"},
-				{"form":"그렇다","reading":"그러타"},
-				{"form":"맛있다","reading":"마딛따"},
-				{"form":"모르다","reading":"모르다"},
-				{"form":"사랑","reading":"사랑"},
-				{"form":"짓다","reading":"짇따"},
-				{"form":"텔레비전","reading":""}
+				{"form":"가다","reading":"가다","key":"krdict:27500"},
+				{"form":"학생","reading":"학쌩","key":"krdict:31670"},
+				{"form":"학교","reading":"학꾜","key":"krdict:73276"},
+				{"form":"배","reading":"배","key":"krdict:20211"},
+				{"form":"배","reading":"배","key":"krdict:29729"},
+				{"form":"배","reading":"배","key":"krdict:31454"},
+				{"form":"배","reading":"배","key":"krdict:58079"},
+				{"form":"값","reading":"갑","key":"krdict:20178"},
+				{"form":"춥다","reading":"춥따","key":"krdict:72146"},
+				{"form":"듣다","reading":"듣따","key":"krdict:74104"},
+				{"form":"공부하다","reading":"공부하다","key":"krdict:23394"},
+				{"form":"그렇다","reading":"그러타","key":"krdict:61178"},
+				{"form":"맛있다","reading":"마딛따","key":"krdict:70811"},
+				{"form":"모르다","reading":"모르다","key":"krdict:29712"},
+				{"form":"사랑","reading":"사랑","key":"krdict:66649"},
+				{"form":"짓다","reading":"짇따","key":"krdict:66585"},
+				{"form":"텔레비전","reading":"","key":"krdict:27373"}
 			]
 		},
 		{
@@ -28,14 +31,16 @@
 		{
 			"name": "Advanced: the most frequent 2,000",
 			"entries": [
-				{"form":"먹다","reading":"먹따"}
+				{"form":"먹다","reading":"먹따","key":"krdict:15983"}
 			]
 		},
 		{
 			"name": "Advanced: the rest",
 			"entries": [
-				{"form":"가감하다","reading":"가감하다"},
-				{"form":"이다","reading":"이다"}
+				{"form":"배","reading":"배","key":"krdict:15901"},
+				{"form":"가감하다","reading":"가감하다","key":"krdict:14956"},
+				{"form":"사랑","reading":"사랑","key":"krdict:61680"},
+				{"form":"이다","reading":"이다","key":"krdict:92457"}
 			]
 		}
 	]

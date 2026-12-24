@@ -1,0 +1,82 @@
+# The word a level list means by a written form several words of pt-words share (#: form, entry key, reason;
+# tab-separated). Without a line the server takes the dictionary's first word of the form, which can be a rare sense
+# (sumo "highest" for the juice, teste "witness" for the test). Chosen by an agent acting as a native-speaker teacher of
+# European Portuguese from the 910 shared forms of pt-levels (REVIEW.md).
+a	a|preposition	the learner word is the preposition "to/at", not a noun variant of á
+meia	meia|numeral	A1 learners meet meia as "half" in clock times (três e meia, meia hora), not a hypercorrect adverb
+assim	assim|adverb	the everyday word is the adverb "like this, so", not an informal adjective
+empregado	empregado|noun	A1 word is employee/waiter, not the adjective "employed"
+miúdo	miúdo|noun	in Portugal miúdo is the everyday word for kid, not "very small"
+gelado	gelado|noun	in Portugal the A1 word is ice cream, not "frozen"
+giro	giro|adjective	in Portugal giro is the everyday "pretty, cute, nice", not "rotation"
+sumo	sumo|noun|2	in Portugal sumo is juice, not "highest"
+direito	direito|adjective	learners need "right (side), straight", not "law"
+cuidado	cuidado|noun	the word is "care, caution" (ter cuidado), not "meditated, planned"
+tamanho	tamanho|noun	the word is "size", not the rare adjective "very large"
+forte	forte|adjective	the word is "strong", not "fortress, strength"
+animal	animal|noun	the word is the noun "animal"
+computador	computador|noun	the word is "computer", not the adjective "computing"
+diretor	diretor|noun	the word is "director, principal", not "governing"
+cerca	cerca|adverb	A2 learners need cerca de "about, approximately", not "fence"
+aniversário	aniversário|noun|2	in Portugal aniversário is the everyday word for birthday
+rádio	rádio|noun|2	the word is radio, not radium
+corredor	corredor|noun|2	the A2 word is corridor, not the adjective "running"
+passageiro	passageiro|noun	the word is "passenger", not "transitory"
+comprimido	comprimido|noun	the word is "pill", not "compressed"
+elevador	elevador|noun|2	the word is "lift, elevator", not "something which elevates"
+gerente	gerente|noun	the word is "manager", not "managing"
+condutor	condutor|noun	the word is "driver", not "driving"
+vendedor	vendedor|noun	the word is "salesman", not "that sells"
+frigorífico	frigorífico|noun	in Portugal the word is "fridge", not "refrigerated"
+piano	piano|noun	the word is the instrument
+mecânico	mecânico|noun	the word is "mechanic" (profession), not "mechanical"
+postal	postal|noun	the word is "postcard"
+largo	largo|adjective	the word is "wide", not a town square
+pastel	pastel|noun|2	the word is pastry (pastel de nata), not crayon
+grama	grama|noun|2	in Portugal grama is gram, not grass
+teste	teste|noun|2	the word is "test", not "(obsolete) witness"
+testar	testar|verb|2	the word is "to test", not "to testify"
+alvo	alvo|noun	the word is "target", not "white"
+risco	risco|noun|2	the word is "risk", not "line, scratch"
+gravar	gravar|verb|2	the word is "to record", not "to encumber"
+instante	instante|noun	the word is "instant, moment", not "imminent"
+motor	motor|noun	the word is "engine, motor", not "motive"
+dado	dado|noun|2	B1 learners need "data, piece of information", not a die
+general	general|noun	the word is the military rank; the adjective "general" is geral
+banda	banda|noun|2	the everyday word is a (music) band, not a stripe
+terreno	terreno|noun	the word is "land, plot, terrain", not "earthly"
+pânico	pânico|noun	the word is "panic" (noun); the adjective is archaic
+cavaleiro	cavaleiro|noun	the word is "knight, horseman", not "pertaining to cavalry"
+inspetor	inspetor|noun	the word is "inspector"
+atirador	atirador|noun	the word is "shooter, marksman", not "(relational) throwing"
+dispositivo	dispositivo|noun	the word is "device", not "disposing"
+incidente	incidente|noun	the word is "incident", not "incidental"
+ambiente	ambiente|noun	the word is "environment, atmosphere", not "ambient"
+assassino	assassino|noun	the word is "killer, murderer"
+guerreiro	guerreiro|noun	the word is "warrior", not "bellicose"
+amante	amante|noun	the word is "lover", not "loving"
+velhote	velhote|noun	the word is the informal "old man", not "oldish"
+escalar	escalar|verb	the word is "to climb", not "scalar"
+feitiço	feitiço|noun	the word is "spell, witchcraft", not "feigned"
+chocar	chocar|verb|2	the word is "to collide, to shock", not "to brood (eggs)"
+indivíduo	indivíduo|noun	the word is "individual, person", not "indivisible"
+lutador	lutador|noun	the word is "fighter"
+conselheiro	conselheiro|noun	the word is "advisor, counsellor"
+substituto	substituto|noun	the word is "substitute, replacement"
+gerador	gerador|noun	the word is "generator", not "generative"
+criador	criador|noun	the word is "creator, breeder"
+preservativo	preservativo|noun	the word is "condom"; "preservative" is a false friend (conservante)
+diagnóstico	diagnóstico|noun	the word is "diagnosis"
+esfomeado	esfomeado|adjective	the word is "starving, very hungry", not "glutton"
+visitante	visitante|noun	the word is "visitor"
+contentor	contentor|noun	in Portugal the word is "container" (also rubbish bin), not "containing"
+atentado	atentado|noun	the word is "attack, outrage", not "thoughtful"
+legado	legado|noun|2	the word is "legacy", not "ambassador"
+radical	radical|adjective	the word is "radical, drastic", not a word stem
+leitor	leitor|noun	the word is "reader", not "(relational) reading"
+legista	legista|noun	the word is the forensic doctor (médico-legista), not "skilled in law"
+resíduo	resíduo|noun	the word is "residue, waste", not "residual"
+ordenado	ordenado|noun	in Portugal ordenado is the everyday word for salary, wages
+volante	volante|noun	the word is "steering wheel", not "flying"
+cromo	cromo|noun|2	in Portugal cromo is a trading card (or a dork), not chromium
+acompanhante	acompanhante|noun	the word is "companion", not "accompanying"

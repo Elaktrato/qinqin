@@ -39,6 +39,9 @@ export interface CourseWord {
 	/** The frequency rank; null when the language's frequency pack has none. */
 	rank: number | null;
 	topics: string[];
+	/** The meaning a specialised course names for its word, shown in place of the dictionary's first sense; absent
+	 * when it names none. */
+	meaning?: CourseTitle;
 }
 
 /**
@@ -177,6 +180,8 @@ const isOptStr = (v: unknown): v is string | undefined => v === undefined || typ
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
 const isStrs = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr);
 const isTitle = (v: unknown): v is CourseTitle => isObj(v) && isStr(v.en) && Object.values(v).every(isStr);
+// A word's own meaning (contract 295): a title whose texts are never empty, as the server checks them.
+const isMeaning = (v: unknown): v is CourseTitle => isTitle(v) && Object.values(v).every((t) => t !== '');
 
 class Malformed extends Error {}
 function need(ok: boolean): asserts ok {
@@ -193,7 +198,8 @@ function decodeWord(v: unknown): CourseWord {
 			isOptStr(v.bopomofo) &&
 			isInt(v.entryId) &&
 			(v.rank === null || isInt(v.rank)) &&
-			isStrs(v.topics)
+			isStrs(v.topics) &&
+			(v.meaning === undefined || isMeaning(v.meaning))
 	);
 	return {
 		key: v.key,
@@ -203,7 +209,8 @@ function decodeWord(v: unknown): CourseWord {
 		bopomofo: v.bopomofo ?? '',
 		entryId: v.entryId,
 		rank: v.rank as number | null,
-		topics: [...v.topics]
+		topics: [...v.topics],
+		...(v.meaning === undefined ? {} : { meaning: { ...v.meaning } })
 	};
 }
 

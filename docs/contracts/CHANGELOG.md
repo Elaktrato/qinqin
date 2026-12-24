@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## A course word names its entry and meaning (contract 295)
+
+- **`courses/pack.json`**: a unit's listed word may be `{"word", "key", "meaning"}` as well as a string: `key` picks
+  the dictionary entry among several with the spelling, `meaning` (a title) is the meaning shown in place of the
+  entry's first sense. New valid and refused cases (no key and no meaning, an unknown member, a meaning without
+  English, a padded key).
+- **`courses/fill.json`, `GET /api/courses/{id}`**: a unit word gains an optional `meaning` (a title), the meaning the
+  course names for it; a client shows it, in the interface language or English, instead of the entry's first sense.
+
 ## A session event keeps no workspace from Setup's delete (contract 294)
 
 - **`DELETE /api/workspaces/{id}?ifEmpty=1`** (contract 275; `auth/errors.json` `not_empty`): a `session` study event,

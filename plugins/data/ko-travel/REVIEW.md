@@ -22,20 +22,9 @@ The manifest's attribution and notice say so. The owner will review and correct 
 ## What the review changed
 
 - **Word cards show the meant meaning (checked).** The real fill was run with `QINQIN_COURSE_GLOSSES=1`, and every one
-  of the 240 lines was read. Korean has no reading to pin a homograph, so bare homographs were swapped for forms that
-  have one entry:
-  - 약 → 약사 (약 came out as "anger")
-  - 열 → 열나다 ("ten")
-  - 지연 → 지연되다 ("regionalism")
-  - 사과 → 사과하다 ("apple")
-  - 궁 → 궁궐 ("bow"; the text title is now 궁궐에서)
-  - 싸다 dropped ("wrap")
-
-  The adjudicator also found two more: 문자 → 메시지 (the only 문자 entry is "letter", with no text-message sense; the
-  taxi line is now 메시지로 주소를 보내 주세요) and 봉투 → 비닐봉투 (봉투 is only "envelope"; the note now explains 봉투 as
-  short for 비닐봉투 / 종이봉투). 밴드 is in the pharmacy example but not listed, because its only gloss is "band". 줄
-  ("rope", with queue in the same entry), 충전 (recharging in the same entry), 깎다, 계산 and 신호 keep a weak first
-  gloss, but their entry is the right one, and no better single-entry form exists.
+  of the 240 lines was read. At first, bare homographs were swapped for forms with one entry (약 → 약사, 열 → 열나다,
+  지연 → 지연되다, 사과 → 사과하다, 궁 → 궁궐, 싸다 dropped, 문자 → 메시지, 봉투 → 비닐봉투, 밴드 unlisted). Since
+  contract 295 the words name their entry or meaning instead; see "Word cards after contract 295" below.
 - **Words used and listed.** Added: 면세점, 환전소 (for 환전), 편의점, 개찰구, 입석, 켤레, 머리, 배, 목, 도둑맞다,
   교통사고 and 수수료. Dropped, to stay at 20 a unit: 공항버스, 똑바로, 버스, 요금, 두통, 증상, 소화제, 지구대, 응급
   and 불만. Unused listed words now have a line: 택시 타는 곳이 어디예요?, 버스 정류장이 어디예요?, 숙소는
@@ -89,24 +78,47 @@ The manifest's attribution and notice say so. The owner will review and correct 
   - The plug sentence is rewritten.
   - "gestrichen worden" and "Es tut uns nochmals leid."
 
+## Word cards after contract 295
+
+A listed word can now name its krdict entry (`key`) and the meaning lessons show (`meaning`, English and German). The
+real fill was run again with `QINQIN_COURSE_GLOSSES=1`; all 240 lines were read, 0 unplaced.
+
+- **Put back** (the swapped form taken out where it was only a stand-in):
+  - tr-health: 약 (`krdict:72379`, "medicine"; replaces 감기약, which 감기 + 약 now cover), 열 (`krdict:67807`,
+    "fever"; replaces 열나다, the unit says 열이 나요), 밴드 (`krdict:91295` + meaning "plaster, Band-Aid" / "Pflaster";
+    replaces 반창고, which stays in the note as the formal word).
+  - tr-problems: 지연 (`krdict:76857`, "delay"; replaces 지연되다; the board shows 지연), 사과 (`krdict:15830`,
+    "apology"; replaces 사과하다, with a new example 다시 한번 사과드립니다).
+  - tr-shopping: 싸다 (`krdict:29718`, "cheap"; takes the place of 면세, which only the note mentions and 면세점
+    already covers in tr-airport), 봉투 (meaning "bag (at the till)" / "Tüte"; replaces 비닐봉투, the unit's lines all
+    say 봉투).
+  - tr-phone: 문자 (meaning "text message" / "SMS"; replaces 메시지, and the taxi line is again 문자로 주소를 보내 주세요).
+  - 궁 stays out: the unit now says 궁궐 throughout, and 궁궐's card already reads "palace".
+- **Keys or meanings for words already listed** whose card showed a loose or wrong first sense: 충전
+  (`krdict:78855`, "recharging"), 계산 ("paying the bill"), 깎다 ("knock down (a price)"), 줄 ("queue, line"), 신호
+  ("signal (reception)"), 수하물 ("baggage, luggage"; was "hand baggage"), 부치다 ("check in (luggage)"), 고장
+  ("breakdown, out of order"), 맡기다 ("leave (in someone's care)"), 보일러 ("heating (boiler)"), 포장 ("take-away;
+  wrapping"), 인분 (`krdict:70759`, "portion, serving"; was "inbun"), 어울리다 ("suit, look good on"), 촬영
+  ("photography, filming"), 잘하다 ("be good at"), 도둑 ("thief"; was "steal"), 개통 ("activation (phone line)").
+  Each meaning has its German too.
+
 ## Not applied, and why
 
-- Teacher 1, item 2 (줄, 충전): their dictionary entry already holds the meant sense, and no single-entry form is
-  better. The unit uses 줄을 서다, so the queue sense comes up there.
+- Teacher 1, item 2 (줄, 충전): at the time no single-entry form was better, so both stayed. Since contract 295,
+  충전 names its "recharging" entry and 줄 shows "queue, line".
 - Teacher 1, item 44 (moving grammar lessons to where the forms first appear): the course comes after the base course,
   and each lesson sits in the unit that explains it. Short glosses on first use were added instead (-아도 돼요,
   -(으)ㄹ게요).
 - Teacher 2, item 32 (내과 as "internistische Praxis"): a 내과 의원 is where Koreans go for what a German calls the
   Hausarzt, so "Hausarztpraxis" tells the traveller the useful thing.
 - Partly applied, because of the 20-word cap: 창가, 구경, 졸리다, 내과, 다리 and 저렴하다 are used in the unit but not
-  listed. 밴드 is not listed because its card would show "band".
+  listed.
 
 ## Left for the owner
 
 Recommended, in this order:
 
-1. **A way to pin a Korean homonym** (for example by krdict key) in the word lookup. Until then, writers must avoid bare
-   homographs. This review swapped eight of them.
+1. **A way to pin a Korean homonym**: done with contract 295 (krdict keys and course meanings, above).
 2. **Entry formalities** as one short tr-airport page: K-ETA or the visa-waiver status, and the e-Arrival card, with a
    "check before you fly" line. These rules change, so date the page.
 3. **Counters and the two number systems** (개, 명, 장, 잔, 병, 켤레; native numbers for counting, Sino-Korean for

@@ -11,6 +11,7 @@ import { LOOKUP_HIDDEN_KEY } from '#lib/workspace/dictionaryPrefs.ts';
 import { HIDDEN_DICTIONARIES_KEY } from '#lib/workspace/dictionaryVisibility.ts';
 import { ApiError } from '#lib/api/client.ts';
 import { getEntry } from '#lib/api/entries.ts';
+import { getLanguage } from '#lib/i18n/index.ts';
 import { search } from '#lib/api/search.ts';
 import type { Entry, SearchHit } from '#lib/api/types.ts';
 import { buildExercises, clozeParts } from '#lib/features/grammar/exercises.ts';
@@ -63,7 +64,8 @@ export function courseGlosses(
 	return held.byEntry;
 }
 
-/** loadWordInfo: the words by key, in order, each with the short gloss of its entry. Never rejects; an entry that
+/** loadWordInfo: the words by key, in order, each with the short gloss of its entry, or the meaning the course names
+ * for it (in `language`, the interface language, else English), whose entry it then does not read. Never rejects; an entry that
  * could not be loaded (not one that is gone) sets report.failed. `held` (the session's CourseCache.glosses) keeps the
  * glosses read this session, so a lesson opened again asks the server only for entries it has not read yet; a failed
  * read is never kept. */
@@ -72,12 +74,13 @@ export async function loadWordInfo(
 	fetchEntry: (id: number) => Promise<Entry> = getEntry,
 	report?: LoadReport,
 	held?: Map<number, string | null>,
-	order: readonly number[] = []
+	order: readonly number[] = [],
+	language: string = getLanguage()
 ): Promise<Map<string, WordInfo>> {
 	const unique = [...new Map(words.map((w) => [w.key, w])).values()];
 	const glosses = new Map<number, string | null>();
 	const missing: number[] = [];
-	for (const id of new Set(unique.map((w) => w.entryId))) {
+	for (const id of new Set(unique.filter((w) => w.meaning === undefined).map((w) => w.entryId))) {
 		if (held?.has(id)) glosses.set(id, held.get(id) ?? null);
 		else missing.push(id);
 	}
@@ -102,7 +105,8 @@ export async function loadWordInfo(
 				taiwan: w.taiwan,
 				bopomofo: w.bopomofo,
 				entryId: w.entryId,
-				gloss: glosses.get(w.entryId) ?? null
+				gloss:
+					w.meaning === undefined ? (glosses.get(w.entryId) ?? null) : (w.meaning[language] ?? w.meaning.en)
 			}
 		])
 	);

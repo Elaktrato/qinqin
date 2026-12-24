@@ -33,6 +33,17 @@ describe('lesson data (#222)', () => {
 		expect(fetchEntry).toHaveBeenCalledTimes(3);
 	});
 
+	it('loadWordInfo: a word the course names a meaning for shows it, in the interface language or English, and its entry is not read', async () => {
+		const fetchEntry = vi.fn(async (id: number) => entry(id, 'anger; fury'));
+		const yak = { ...word('yak', 8), meaning: { en: 'medicine', de: 'Medizin' } };
+		const de = await loadWordInfo([yak, word('b', 2)], fetchEntry, undefined, undefined, [], 'de');
+		expect(de.get('yak')?.gloss).toBe('Medizin');
+		expect(de.get('b')?.gloss).toBe('anger');
+		expect(fetchEntry).toHaveBeenCalledTimes(1);
+		const ja = await loadWordInfo([yak], fetchEntry, undefined, undefined, [], 'ja');
+		expect(ja.get('yak')?.gloss).toBe('medicine');
+	});
+
 	it('loadWordInfo reports a failed load (offline, server error), but not an entry that is gone (404)', async () => {
 		const offline = { failed: false };
 		await loadWordInfo(
