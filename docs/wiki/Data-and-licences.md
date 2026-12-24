@@ -9,9 +9,9 @@ Nothing here is legal advice.
 
 ## qinqin's own licences
 
-- **The code is MIT** (`LICENSE` in the repository root, Copyright (c) 2026 qinqin contributors).
+- **The code is AGPL-3.0-or-later**, the GNU Affero General Public License v3.0 or later (`LICENSE` in the repository root). Anyone who runs a changed copy of qinqin as a service for others must offer those users its source. Copies published under MIT before the change keep MIT.
 - **Content the project writes is CC BY 4.0**: the grammar packs, the course packs, the graded readers, the Japanese lemmatizer rule table and the qinqin colour themes. Credit it as "qinqin contributors, CC BY 4.0" with a link to <https://github.com/Elaktrato/qinqin>.
-- **Third-party data keeps its own licence**, as listed on the Sources page and in each pack's `ATTRIBUTION.md`; the MIT licence of the code does not cover it. The HSK lists carry no reuse licence and are included at the owner's decision (see "The HSK lists" below).
+- **Third-party data keeps its own licence**, as listed on the Sources page and in each pack's `ATTRIBUTION.md`; the code's licence does not cover it. The HSK lists carry no reuse licence and are included at the owner's decision (see "The HSK lists" below).
 
 The short overview is [`LICENSING.md`](https://github.com/Elaktrato/qinqin/blob/develop/LICENSING.md). Installing and removing packs: [Data packs on the server](Admin-data-packs).
 
@@ -624,6 +624,23 @@ From those and two more sources the same tool builds:
   Each homonym is its own entry with its krdict key (약 the medicine and 약 "about" are both beginner words), and an
   advanced homonym of a more basic word is never among the most frequent 2,000.
 
+`ko-de-ai` (CC BY-SA 2.0 KR, `koreanpacks aipack`): German meanings for the beginner and intermediate words (krdict
+has no German, German Wiktionary almost no Korean), **written by an AI model** (Claude) for qinqin and labelled so in
+the pack's name and notice, like `de-hr-ai`; nobody has checked them one by one. `koreanpacks ai-input --krdict
+<export> --order <ko-levels> --out <dir>` writes the writers' input batches (≈ 11,100 words in JSON Lines of 400, the
+words `ko-levels` places at Beginner and Intermediate, by key): per sense of the word's `krdict-en` line, in its order,
+the English meanings, krdict's English and Korean definitions and usage note, and the Spanish meanings of the same
+krdict sense. The answers, one line per word with one German sense per input sense (`{"key", "word", "senses":
+[[...], ...]}`, an optional `note` never shipped), are committed as `server/tools/koreanpacks/ai-glosses-de.jsonl.gz`;
+`aipack` checks each against the build's `ko-words` (key and headword), leaves out glosses in Hangul, and its report
+counts the answers whose sense count differs from `krdict-en`'s. Made from krdict's text, the meanings keep its licence.
+
+```sh
+go run ./tools/koreanpacks ai-input --krdict korean-dict-nikl/krdict --order ../plugins/data/ko-levels --out /tmp/ko-de-ai-batches
+go run ./tools/koreanpacks aipack --words /tmp/ko-packs/ko-words --meanings /tmp/ko-packs/krdict-en \
+  --glosses tools/koreanpacks/ai-glosses-de.jsonl.gz --version v --out /tmp/ko-packs
+```
+
 `ko-decks` (project, `decks`, K17; committed in `plugins/data/ko-decks`, CC BY 4.0) holds eight theme decks under
 Ready-made decks: survival words and phrases, numbers and counters, family and forms of address, food and the
 restaurant, 57 irregular verbs, particles, loanwords and Konglish, false friends for English and German speakers,
@@ -667,8 +684,8 @@ pack by `go run ./tools/koreanpacks hanja --unihan ../plugins/data/unihan/Unihan
 **Building them** (maintainers): label a pull request `korean-packs` (or run the `korean-packs` workflow by hand). It
 clones the export at the pin, downloads the Wiktionary extract, the FrequencyWords list and Tatoeba's Korean, English
 and German exports (their URL, size and SHA-256 and the licence statements read on the day go into the summary; the
-build stops when Tatoeba's downloads page does not state CC BY 2.0 FR), builds every pack above (the teacher review's
-sample `review-ko.tsv` is also in the log), and uploads the pack folders
+build stops when Tatoeba's downloads page does not state CC BY 2.0 FR), builds every pack above (`ko-de-ai` once its
+answers are committed; the teacher review's sample `review-ko.tsv` is also in the log), and uploads the pack folders
 as `korean-packs`, the reports, `gaps.tsv` and the licence texts as `korean-packs-report`, and the zips as
 `korean-packs-release`, with the lines that pin them in `plugins/data/remote-packs.tsv` in its summary. A maintainer
 uploads the zips to the data release and commits the pins.
@@ -947,8 +964,8 @@ carries `LICENSE`, `ATTRIBUTION.md` and, for Japanese, the dictionary's notices.
 - **Synthetic training audio:** both model cards say synthetic audio made with other speech models entered the
   training mix. That is a note on provenance, not a licence term on you; it is stated, not hidden.
 - **The code that runs them:** the speech front ends in the server are a Go port of misaki (Apache-2.0, its Chinese
-  rules from PaddleSpeech, its Japanese path from cutlet, MIT) and keep Apache-2.0, an exception to qinqin's MIT code;
-  the speech engine (MIT) uses jpreprocess (BSD-3-Clause) and `ort` (MIT OR Apache-2.0), and the image's ONNX Runtime
+  rules from PaddleSpeech, its Japanese path from cutlet, MIT) and keep Apache-2.0, an exception to qinqin's AGPL code;
+  the speech engine (AGPL-3.0-or-later) uses jpreprocess (BSD-3-Clause) and `ort` (MIT OR Apache-2.0), and the image's ONNX Runtime
   (MIT) comes with abseil-cpp (Apache-2.0), protobuf (BSD-3-Clause, with utf8_range, MIT) and re2 (BSD-3-Clause).
   The image carries their licence texts in `/usr/share/licenses/qinqin-speech/`.
 - **Left out on purpose:** misaki's word list `ja_words.txt` (no stated source), the phrase tables of pypinyin and

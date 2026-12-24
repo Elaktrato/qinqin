@@ -1,8 +1,8 @@
 qinqin speech front ends (server/internal/speech/frontend)
 
-This folder is not under qinqin's MIT licence. ja.go, zh.go and zhmap.go are
+This folder is not under qinqin's AGPL licence. ja.go, zh.go and zhmap.go are
 ported from misaki and are licensed under the Apache License, Version 2.0
-(LICENSE-misaki in this folder). sandhi.go is qinqin's own code (MIT), a port
+(LICENSE-misaki in this folder). sandhi.go is qinqin's own code (AGPL-3.0-or-later), a port
 of apps/web/src/lib/exercises/toneSandhi.ts.
 
 misaki

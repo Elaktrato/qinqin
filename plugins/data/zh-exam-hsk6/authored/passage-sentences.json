@@ -1,0 +1,506 @@
+[
+	{
+		"id": "hsk6-passage-sentences-0001",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "以前，很多博物馆下午五点就关门了，上班族想去看看，只能等到周末，[1]。这两年，不少城市的博物馆开始在夏天推出“夜场”，每周有两三个晚上开到九点甚至更晚。\n夜场一开，来的人比想象的还多。[2]，有的刚下班还穿着工作服，有的是一家三口吃完晚饭散着步过来的。一位在银行工作的观众说，她在这个城市住了八年，[3]。\n为了吸引观众，博物馆也在夜场里加了不少新内容。有的请专家给观众讲展品背后的故事；有的把灯光调暗，[4]，孩子们觉得又新鲜又好玩。\n不过，开夜场也给博物馆带来了压力。[5]，工作人员就得加班，电费和安全方面的花费也跟着增加。所以，有的博物馆规定夜场要提前在网上预约，以此控制每晚的人数。"}]},
+		"bank": ["可周末又正是人最多的时候", "白天的门票因此比以前贵了", "这还是第一次走进本市的博物馆", "排队进门的大多是年轻人", "让观众打开手机上的灯照着看展品", "晚上每多开几个小时"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0001-1", "answer": 0, "explanation": {"en": "[1] 可周末又正是人最多的时候 adds the catch to 只能等到周末."}},
+			{"id": "hsk6-passage-sentences-0001-2", "answer": 3, "explanation": {"en": "[2] 排队进门的大多是年轻人 is the general statement that 有的刚下班……有的是一家三口 then details."}},
+			{"id": "hsk6-passage-sentences-0001-3", "answer": 2, "explanation": {"en": "[3] 这还是第一次走进本市的博物馆 completes 她在这个城市住了八年 as a surprising contrast."}},
+			{"id": "hsk6-passage-sentences-0001-4", "answer": 4, "explanation": {"en": "[4] 让观众打开手机上的灯照着看展品 follows 把灯光调暗 and explains why 孩子们觉得又新鲜又好玩."}},
+			{"id": "hsk6-passage-sentences-0001-5", "answer": 5, "explanation": {"en": "[5] 晚上每多开几个小时 is the condition for 工作人员就得加班 and the extra costs."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0002",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "请你先想一想自己手机号码的最后两位数，再估计一下一张旧书桌值多少钱。听起来，这两件事毫无关系。可是在类似的实验中，研究人员发现，[1]。\n心理学家认为，人们在判断一件事时，[2]，后来的判断都会围绕它上下调整，很难离得太远。\n在工作中，这种现象最常出现在谈工资的时候。[3]，往往会影响整个谈话的方向。如果公司先说出一个比较低的数字，求职者就算觉得不满意，最后谈下来的结果通常也不会比它高出多少。因此，有经验的人建议，[4]，再根据对方的反应慢慢调整。\n不过，这种影响并不是无法避免的。[5]：在做重要决定之前，先自己查一查资料，了解这类东西一般的价格。心里有了自己的判断，就不容易被别人的数字带着走。"}]},
+		"bank": ["号码越大的人，给出的价格往往也越高", "大多数人都能准确地说出旧书桌的价格", "有一个简单的办法可以减少它的影响", "最先得到的那个数字会成为一个参考标准", "双方谁先提出一个具体的数字", "在条件允许的时候，最好主动先给出一个合理的数字"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0002-1", "answer": 0, "explanation": {"en": "[1] 号码越大的人，给出的价格往往也越高 is the surprising link 可是 announces after 这两件事毫无关系; an accurate price (bank 1) would show no effect."}},
+			{"id": "hsk6-passage-sentences-0002-2", "answer": 3, "explanation": {"en": "[2] 最先得到的那个数字会成为一个参考标准 gives the 它 that 后来的判断都会围绕它上下调整 refers to."}},
+			{"id": "hsk6-passage-sentences-0002-3", "answer": 4, "explanation": {"en": "[3] 双方谁先提出一个具体的数字 is the subject of 往往会影响整个谈话的方向, and the next sentence gives the case 公司先说出."}},
+			{"id": "hsk6-passage-sentences-0002-4", "answer": 5, "explanation": {"en": "[4] 最好主动先给出一个合理的数字 is the advice that 再根据对方的反应慢慢调整 continues."}},
+			{"id": "hsk6-passage-sentences-0002-5", "answer": 2, "explanation": {"en": "[5] 有一个简单的办法可以减少它的影响 is followed by a colon and the method: 先自己查一查资料."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0003",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "站在一座几百米高的大楼顶层，刮大风的时候，你也许会感觉到楼在轻轻地摇。很多人第一次知道这件事都很紧张，[1]。其实，[2]：高楼要是建得太硬，大风吹过来，力量全都压在楼身上，反而容易出问题；让它跟着风稍微摇一摇，就像大树在风中弯一弯腰，才能把风的力量一点点消化掉。\n不过，楼摇得太厉害，住在里面的人也会头晕、不舒服。为了解决这个问题，工程师们想了不少办法，[3]：在大楼的上部挂一个几百吨重的大球。大风把楼往一边推的时候，大球就会向相反的方向摆，[4]。\n台北有一座五百多米高的大楼，就在八十多层挂了这样一个大球，大风天楼摇的幅度最多能减少四成左右。如今，[5]，每年都有不少游客专门上楼去看它。"}]},
+		"bank": ["以为大楼一定是哪里出了质量问题", "其中一个听起来有点儿奇怪", "高楼建得越硬就越安全", "楼会摇一点儿，正是设计的人想要的", "像一只手一样把楼往回拉", "这个大球已经成了大楼的一个特色"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0003-1", "answer": 0, "explanation": {"en": "[1] 以为大楼一定是哪里出了质量问题 explains why people 很紧张, and 其实 then corrects it."}},
+			{"id": "hsk6-passage-sentences-0003-2", "answer": 3, "explanation": {"en": "[2] 楼会摇一点儿，正是设计的人想要的 is the claim after 其实 that the colon then explains (a stiff building takes all the force)."}},
+			{"id": "hsk6-passage-sentences-0003-3", "answer": 1, "explanation": {"en": "[3] 其中一个听起来有点儿奇怪 picks one of the 不少办法 and leads into the strange-sounding hanging ball."}},
+			{"id": "hsk6-passage-sentences-0003-4", "answer": 4, "explanation": {"en": "[4] 像一只手一样把楼往回拉 describes what the ball does when it swings 向相反的方向."}},
+			{"id": "hsk6-passage-sentences-0003-5", "answer": 5, "explanation": {"en": "[5] 这个大球已经成了大楼的一个特色 explains why 游客专门上楼去看它. 高楼建得越硬就越安全 is what the text says is wrong, so it fits no blank."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0004",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "今天，红绿灯在城市里到处都能看到，可是很少有人知道，[1]。一百五十多年前，英国伦敦的街道上挤满了马车，行人过马路非常危险。一位铁路工程师想到，火车站用不同颜色的信号灯指挥火车，[2]？\n于是，1868年，世界上第一个交通信号灯出现在伦敦的一个路口。它只有红、绿两种颜色，靠燃烧一种气体发光，需要警察站在旁边用手操作。可惜的是，[3]，站在旁边的警察因此受了伤，这个灯很快就被拆掉了。\n几十年以后，电灯开始普及，[4]。可是人们发现，只有红、绿两种颜色还不够：灯一下子从绿变红，司机常常来不及停车。[5]，提醒司机灯马上就要变了。\n从那以后，“红灯停，绿灯行，黄灯亮了等一等”的规则慢慢传遍了全世界。"}]},
+		"bank": ["红绿灯的颜色也变得越来越多", "于是，有人在红灯和绿灯中间加了一个黄灯", "红绿灯也开始用电，不再靠燃烧气体发光了", "那么街道上为什么不能也用这个办法呢", "没过多久，灯里的气体就发生了爆炸", "它的历史比汽车还要长"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0004-1", "answer": 5, "explanation": {"en": "[1] 它的历史比汽车还要长 is what 很少有人知道 introduces, and the next sentence (1868, streets full of 马车, no cars yet) bears it out."}},
+			{"id": "hsk6-passage-sentences-0004-2", "answer": 3, "explanation": {"en": "[2] 那么街道上为什么不能也用这个办法呢 is the engineer's idea: borrowing the train signal for streets; the blank ends in a question mark."}},
+			{"id": "hsk6-passage-sentences-0004-3", "answer": 4, "explanation": {"en": "[3] 气体……发生了爆炸 is the 可惜 event that injured the policeman and got the light taken down."}},
+			{"id": "hsk6-passage-sentences-0004-4", "answer": 2, "explanation": {"en": "[4] 红绿灯也开始用电 follows 电灯开始普及 and picks up 燃烧一种气体; the colour sentence fails, as the next sentence says there were still only red and green."}},
+			{"id": "hsk6-passage-sentences-0004-5", "answer": 1, "explanation": {"en": "[5] 加了一个黄灯 solves the problem of the sudden green-to-red change, and 提醒司机灯马上就要变了 says what the yellow light is for."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0005",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "最近，我家附近新开的一家火锅店里来了几位特别的“服务员”。它们个子不高，身体是圆的，[1]。厨房准备好菜以后，工作人员把盘子放到它们身上，再按一下桌号，它们就会自己找到客人的桌子，送完以后，还会自己回到厨房门口等着。\n刚开始，[2]。孩子们围着它们拍照，大人们也觉得新鲜，有的客人甚至专门为了看它们来吃饭。但是没过多久，问题就出现了。周末客人多的时候，店里到处都是人，机器人被挡住了路，只能停在原地一遍遍地说“请让一让”，[3]。\n店长告诉我，用机器人送菜确实减轻了服务员的负担，[4]。客人想加一个菜、换一个碗，或者问哪道菜辣不辣，还是得找人。所以店里的服务员一个也没少，只是从“跑腿”变成了更多地和客人交流。\n看来，[5]。"}]},
+		"bank": ["这些机器人很受客人的欢迎", "所以店长打算把服务员都换成机器人", "但并不能完全代替人", "身上有三层，每层都能放一个盘子", "机器人能做的是跑腿，用心的服务还得靠人", "反而比服务员送得还慢"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0005-1", "answer": 3, "explanation": {"en": "[1] 有三层，每层都能放一个盘子 describes the robots and prepares 把盘子放到它们身上."}},
+			{"id": "hsk6-passage-sentences-0005-2", "answer": 0, "explanation": {"en": "[2] 很受客人的欢迎 is shown by the children taking photos, and contrasts with 但是没过多久，问题就出现了."}},
+			{"id": "hsk6-passage-sentences-0005-3", "answer": 5, "explanation": {"en": "[3] 反而比服务员送得还慢 is the result of the robot being stuck and repeating 请让一让."}},
+			{"id": "hsk6-passage-sentences-0005-4", "answer": 2, "explanation": {"en": "[4] 但并不能完全代替人 answers 确实减轻了……负担 and is explained by 还是得找人."}},
+			{"id": "hsk6-passage-sentences-0005-5", "answer": 4, "explanation": {"en": "[5] after 看来 sums up the text: 机器人能做的是跑腿 (the robots' job), 用心的服务还得靠人 (the staff's new role)."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0006",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "十几年前，很多公司开始流行一种新的办公室设计：拆掉墙，让所有员工坐在一个大空间里，连经理也不例外。这种办公室被称为“开放式办公室”。设计者的想法很简单：没有了墙，同事之间交流更方便，[1]。\n对公司来说，这种设计还有一个吸引人的地方：[2]。同样大小的面积，可以安排更多的人工作，房租也就省下来了。\n然而，几年后的一些调查却得出了让人意外的结论：[3]，反而比以前少了。原因之一是，在一个大家都能听见的地方，很多人不好意思讨论问题，更愿意在网上发消息。另外，[4]：电话声、说话声、走路声不断传来，想集中注意力做一件事并不容易，不少员工只好整天戴着耳机。\n于是，一些公司开始调整办公室的设计。[5]，同时又留出一些安静的小房间，需要专心工作或者小组讨论时，员工可以去那里。看来，好的设计并不是简单地拆掉墙，而是让人在需要交流的时候能交流，需要安静的时候能安静。"}]},
+		"bank": ["他们保留了开放的大空间", "新的想法也就更容易产生", "员工之间面对面交谈的时间", "员工上下班路上的时间也缩短了", "环境太吵也成了一个大问题", "它能节省大量的空间"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0006-1", "answer": 1, "explanation": {"en": "[1] 新的想法也就更容易产生 follows from 交流更方便 as the designers' hope."}},
+			{"id": "hsk6-passage-sentences-0006-2", "answer": 5, "explanation": {"en": "[2] 它能节省大量的空间 is the other advantage, explained by 同样大小的面积，可以安排更多的人."}},
+			{"id": "hsk6-passage-sentences-0006-3", "answer": 2, "explanation": {"en": "[3] 员工之间面对面交谈的时间 is the subject of 反而比以前少了, explained by people preferring online messages."}},
+			{"id": "hsk6-passage-sentences-0006-4", "answer": 4, "explanation": {"en": "[4] 环境太吵也成了一个大问题 is followed by a colon listing the noises: 电话声、说话声、走路声."}},
+			{"id": "hsk6-passage-sentences-0006-5", "answer": 0, "explanation": {"en": "[5] 他们保留了开放的大空间 pairs with 同时又留出一些安静的小房间."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0007",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "有些年轻人不再满足于只有一份工作，小林就是这样。白天，小林是一家公司的会计；[1]；到了周末，她又在一家咖啡馆教人做蛋糕。像她这样有好几种身份的人，被叫作“斜杠青年”，因为他们介绍自己时，[2]，比如“会计/老师/蛋糕师”。\n为什么要这么辛苦？小林的回答很实在：“一份工资只能满足基本的生活，[3]。”除了收入，她还看重另一点：在公司里，她每天面对的都是数字，[4]。看到学生做出第一个蛋糕时开心的样子，她觉得特别有成就感。\n不过，同时做几份工作并不轻松。时间安排不好，很容易顾了这头顾不了那头，最后哪件事都做不好。小林的经验是，第二份、第三份工作最好和自己的兴趣有关，而且不能影响本来的工作。[5]，再多的身份也只是一种负担。"}]},
+		"bank": ["公司因此决定给她提高工资", "多一份收入，心里就多一份安全感", "常常在不同的身份之间加上一条斜线", "如果只是为了多挣钱而把身体累坏了", "而做蛋糕、教英语让她找到了工作以外的乐趣", "晚上回到家，她是一名网上的英语老师"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0007-1", "answer": 5, "explanation": {"en": "[1] 晚上回到家 fills the gap between 白天 and 到了周末, and introduces the English teaching that [4] mentions."}},
+			{"id": "hsk6-passage-sentences-0007-2", "answer": 2, "explanation": {"en": "[2] 加上一条斜线 explains the name 斜杠青年 and the example “会计/老师/蛋糕师”."}},
+			{"id": "hsk6-passage-sentences-0007-3", "answer": 1, "explanation": {"en": "[3] 多一份收入……安全感 continues the quote about 一份工资只能满足基本的生活."}},
+			{"id": "hsk6-passage-sentences-0007-4", "answer": 4, "explanation": {"en": "[4] 而做蛋糕、教英语……乐趣 contrasts with 每天面对的都是数字 and is the value 除了收入 points to."}},
+			{"id": "hsk6-passage-sentences-0007-5", "answer": 3, "explanation": {"en": "[5] 如果……把身体累坏了 is the condition under which 再多的身份也只是一种负担."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0008",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "手机快没电了，身边又没带充电器，这时候怎么办？在很多城市，你可以在饭馆、商场或者车站找到一种出租“充电宝”的机器。用手机在机器上扫一下，[1]，用完以后，还到任何一台同样的机器里就行。\n这种服务一出现就很受欢迎。对用户来说，[2]；对饭馆和商店来说，放一台机器不但不用花钱，还能从租金里分到一部分收入，[3]。\n可是，最近几年，抱怨的声音也多了起来。最主要的问题是价格越来越高：刚出现时，一小时只要一块钱，[4]。还有用户发现，有的地方附近根本找不到能还的机器，结果多付了好几个小时的钱。\n对此，有人认为企业应该在机器上明显的地方写清楚价格，[5]；也有人提醒，最好的办法其实是出门前把手机充满电。"}]},
+		"bank": ["让用户在借之前就心里有数", "所以大多数店都很愿意放", "因此充电宝的质量也越来越差了", "不用再为手机没电而着急", "就能借走一个充电宝", "现在不少地方已经涨到了三四块"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0008-1", "answer": 4, "explanation": {"en": "[1] 就能借走一个充电宝 completes 在机器上扫一下 and comes before 用完以后，还到……机器里."}},
+			{"id": "hsk6-passage-sentences-0008-2", "answer": 3, "explanation": {"en": "[2] 不用再为手机没电而着急 is the benefit 对用户来说."}},
+			{"id": "hsk6-passage-sentences-0008-3", "answer": 1, "explanation": {"en": "[3] 所以大多数店都很愿意放 follows from 不但不用花钱，还能……分到一部分收入."}},
+			{"id": "hsk6-passage-sentences-0008-4", "answer": 5, "explanation": {"en": "[4] 现在不少地方已经涨到了三四块 contrasts 刚出现时，一小时只要一块钱 to show 价格越来越高."}},
+			{"id": "hsk6-passage-sentences-0008-5", "answer": 0, "explanation": {"en": "[5] 让用户在借之前就心里有数 is the purpose of 写清楚价格."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0009",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "大学毕业后留在北京、上海这样的大城市，曾经是很多年轻人的第一选择。[1]，大城市有更多的机会、更高的工资和更丰富的生活。但最近几年，[2]：一部分年轻人选择回到家乡的县城发展。\n二十八岁的小孙就是其中之一。他在上海工作了五年，收入不低，可是每个月一半的工资都要用来付房租，[3]。去年，他辞职回到了老家，在县城开了一家网店，专门卖家乡的特产。\n回来以后，小孙的收入比以前少了一些，[4]。房子是自己家的，不用交房租；骑车十分钟就能到店里；周末还能陪父母吃饭。他说：“在上海，我只是活着；在这里，我才是在生活。”\n当然，县城也有自己的不足，比如好的医院和学校比较少，[5]。所以，回不回去，每个人都应该根据自己的情况来决定。"}]},
+		"bank": ["每天上下班还要在地铁上花两个多小时", "因此他打算明年再回上海", "一种新的变化正在出现", "但是生活质量却提高了不少", "这是因为在他们看来", "适合年轻人的工作机会也不多"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0009-1", "answer": 4, "explanation": {"en": "[1] 这是因为在他们看来 gives the reason why the big cities were 第一选择."}},
+			{"id": "hsk6-passage-sentences-0009-2", "answer": 2, "explanation": {"en": "[2] 一种新的变化正在出现 follows 但最近几年 and the colon explains the change."}},
+			{"id": "hsk6-passage-sentences-0009-3", "answer": 0, "explanation": {"en": "[3] 每天上下班还要在地铁上花两个多小时 adds a second cost of Shanghai life after the rent."}},
+			{"id": "hsk6-passage-sentences-0009-4", "answer": 3, "explanation": {"en": "[4] 但是生活质量却提高了不少 contrasts with 收入……少了一些 and is shown by the list that follows."}},
+			{"id": "hsk6-passage-sentences-0009-5", "answer": 5, "explanation": {"en": "[5] 适合年轻人的工作机会也不多 adds a second weakness of the county town after 医院和学校比较少."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0010",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "每到重要比赛前，不少长跑运动员都会离开城市，到海拔两千米左右的高原上去训练。[1]？\n原来，高原上的空气没有平地上那么多，人每吸一口气，得到的氧气都比在平地上少。刚到高原时，运动员跑不了多远就会感到呼吸困难，[2]。不过，人的身体很会适应环境。在高原上住上几个星期，[3]，把更多的氧气送到肌肉里去。\n等运动员回到平地，这种变化还能保持一段时间。[4]，跑起来自然会觉得比以前轻松，成绩也往往会有所提高。\n可是，高原训练也不是越久越好、越高越好。[5]，训练的强度不得不降低，效果反而不好。因此，现在很多运动员采用一种新办法：住在高处，练在低处。这样既能让身体适应缺少氧气的环境，又不影响训练的质量。"}]},
+		"bank": ["如果地方太高，或者在高原上待得太久，身体会一直处于疲劳状态", "平地上的条件明明更好，他们为什么还要去那里辛苦训练呢", "原来轻轻松松就能完成的训练，这时也变得非常困难", "身体运送氧气的能力增强了，平地上的氧气又很充足", "因此，在高原上长大的人都适合练长跑", "血液运送氧气的能力就会慢慢变强"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0010-1", "answer": 1, "explanation": {"en": "[1] 他们为什么要去那里辛苦训练呢 asks the question the blank's question mark needs, and 原来 answers it."}},
+			{"id": "hsk6-passage-sentences-0010-2", "answer": 2, "explanation": {"en": "[2] 原来轻轻松松就能完成的训练……非常困难 goes on from 呼吸困难 on arrival."}},
+			{"id": "hsk6-passage-sentences-0010-3", "answer": 5, "explanation": {"en": "[3] 血液运送氧气的能力就会慢慢变强 is the adaptation after weeks, and 把更多的氧气送到肌肉里去 continues it."}},
+			{"id": "hsk6-passage-sentences-0010-4", "answer": 3, "explanation": {"en": "[4] 运送氧气的能力增强了，平地上的氧气又很充足 is why running back on the plain 自然 feels easier."}},
+			{"id": "hsk6-passage-sentences-0010-5", "answer": 0, "explanation": {"en": "[5] 太高……太久……一直处于疲劳状态 explains 不是越久越好、越高越好 and why 训练的强度不得不降低."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0011",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "每年四五月份，北方不少城市都会下一场特别的“雪”：白色的小毛球在空中飘来飘去，[1]。这就是杨絮，它来自北方城市里很常见的一种树——杨树。\n很多人以为杨絮是杨树的花，其实不是。杨絮里包着的是杨树的种子，那些白色的毛，[2]。在自然环境中，这本来是植物传播后代的好办法，[3]。\n杨絮给人们带来了不少麻烦。它飘进眼睛、鼻子里，让人很不舒服，[4]。更危险的是，杨絮很容易着火，一个没灭的烟头就可能点燃地上的一大片。\n那么，当初为什么要种这么多杨树呢？几十年前，城市需要尽快变绿，[5]，自然成了首选。如今，各地正在想办法解决这个问题：并不是每一棵杨树都会产生杨絮，所以新种的杨树大多选择不产生杨絮的那一种；对已经长大的树，就通过打针等方法减少飞絮。"}]},
+		"bank": ["落到地上，堆成一层又一层", "所以杨絮其实对人的身体有好处", "杨树长得快、容易活", "可是在人口密集的城市里就成了问题", "能帮助种子借着风飞到很远的地方", "有的人还会因此咳嗽、皮肤发痒"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0011-1", "answer": 0, "explanation": {"en": "[1] 落到地上，堆成一层又一层 continues the picture of the white balls 在空中飘来飘去."}},
+			{"id": "hsk6-passage-sentences-0011-2", "answer": 4, "explanation": {"en": "[2] 能帮助种子借着风飞到很远的地方 says what 那些白色的毛 do; 这本来是……好办法 refers back to it."}},
+			{"id": "hsk6-passage-sentences-0011-3", "answer": 3, "explanation": {"en": "[3] 可是在人口密集的城市里就成了问题 turns from 本来是……好办法 to the trouble described next."}},
+			{"id": "hsk6-passage-sentences-0011-4", "answer": 5, "explanation": {"en": "[4] 有的人还会因此咳嗽、皮肤发痒 adds to 让人很不舒服 in the paragraph on the trouble it causes."}},
+			{"id": "hsk6-passage-sentences-0011-5", "answer": 2, "explanation": {"en": "[5] 杨树长得快、容易活 gives the reason why poplars 自然成了首选 when cities 需要尽快变绿."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0012",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "以前，去政府部门办一件事，常常要跑好几个地方：先到这个窗口交材料，再到那个窗口盖章，[1]。很多人抱怨说：“办一件事，腿都快跑断了。”\n这几年，许多城市开始推行“最多跑一次”的改革。意思是，[2]，老百姓最多只需要跑一次。为了做到这一点，各个部门之间开始共享信息：[3]，就不用再让老百姓自己去开证明了。\n随着手机的普及，有的事情连一次都不用跑了。比如，换身份证、交社会保险、办居住证，[4]。我的一位朋友上个月给刚出生的孩子办户口，从申请到办好只用了三天，[5]。她说，这在以前是想都不敢想的。\n当然，网上办事也要照顾到不会用手机的人。所以，大部分办事大厅还保留着人工窗口，并安排了工作人员帮助老年人。"}]},
+		"bank": ["因此办事大厅的工作人员全部被取消了", "只要准备好了所有需要的材料", "而且全程没有去过一次办事大厅", "一个部门已经有的信息，别的部门直接就能查到", "现在在手机上动动手指就能办好", "有时候材料少了一样，还得回家重新准备"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0012-1", "answer": 5, "explanation": {"en": "[1] 材料少了一样，还得回家重新准备 continues the list of trips 先到……再到……."}},
+			{"id": "hsk6-passage-sentences-0012-2", "answer": 1, "explanation": {"en": "[2] 只要准备好了所有需要的材料 is the condition of 最多只需要跑一次."}},
+			{"id": "hsk6-passage-sentences-0012-3", "answer": 3, "explanation": {"en": "[3] 一个部门已经有的信息，别的部门直接就能查到 explains 共享信息 and why people need no certificates."}},
+			{"id": "hsk6-passage-sentences-0012-4", "answer": 4, "explanation": {"en": "[4] 现在在手机上动动手指就能办好 is the predicate the list 换身份证…… needs."}},
+			{"id": "hsk6-passage-sentences-0012-5", "answer": 2, "explanation": {"en": "[5] 而且全程没有去过一次办事大厅 adds to 只用了三天 and shows 连一次都不用跑."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0013",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "在野外，我们常常能看到蚂蚁排成长长的一队搬运食物，看起来好像有谁在前面指挥一样。其实，[1]。原来，蚂蚁在走路的时候，会从身体里放出一种特别的气味，留在地面上。后面的蚂蚁闻到这种气味，就会沿着它往前走。\n那么，[2]？有研究人员做过这样一个实验：在蚂蚁的家和食物之间放两条长短不同的路。刚开始，两条路上都有蚂蚁在走。可是，走短路的蚂蚁往返一次用的时间少，同样的时间里能多走好几趟，[3]。气味越浓，选择这条路的蚂蚁就越多，而它们又会留下更多的气味。就这样，几个小时以后，[4]。\n人们从中得到了启发。比如，在安排快递车的送货路线时，有的工程师就学习蚂蚁的办法，让电脑反复“试走”各种路线，[5]。"}]},
+		"bank": ["最后找出又快又省油的那一条", "这条路上留下的气味也就越来越浓", "指挥它们的并不是哪只聪明的蚂蚁，而是气味", "几乎所有的蚂蚁都走上了那条短路", "如果有好几条路可以走，蚂蚁会选哪一条呢", "一只蚂蚁能搬动比自己重好几十倍的东西"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0013-1", "answer": 2, "explanation": {"en": "After 好像有谁在前面指挥 and 其实, only this sentence denies a leader and names the 气味 that 原来 then explains."}},
+			{"id": "hsk6-passage-sentences-0013-2", "answer": 4, "explanation": {"en": "Only a question fits before the ？, and 如果有好几条路 introduces the experiment with 两条长短不同的路."}},
+			{"id": "hsk6-passage-sentences-0013-3", "answer": 1, "explanation": {"en": "The next sentence begins 气味越浓, so [3] must say the scent on the short road grows stronger: 气味也就越来越浓."}},
+			{"id": "hsk6-passage-sentences-0013-4", "answer": 3, "explanation": {"en": "After 就这样，几个小时以后 comes the result of the process: 几乎所有的蚂蚁都走上了那条短路."}},
+			{"id": "hsk6-passage-sentences-0013-5", "answer": 0, "explanation": {"en": "The computer 反复“试走”各种路线 in order to 最后找出又快又省油的那一条, the route version of the short road."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0014",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "说起骆驼，很多人首先想到的是它背上的驼峰，并且以为那里面装满了水。[1]。驼峰里存的是脂肪，一只成年骆驼的驼峰能存下几十公斤脂肪。在沙漠里找不到食物的时候，[2]，所以骆驼几天不吃东西也能继续赶路。时间长了，驼峰会变小、变软，甚至倒向一边。\n那么，骆驼为什么不把脂肪存在全身的皮肤下面呢？原来，脂肪就像一件厚衣服，[3]。把脂肪集中在背上，身体的其他部分就容易散热了。\n骆驼能长时间不喝水，靠的也不是驼峰。它的一个重要本领是很少出汗：白天，它的体温可以升高好几度，[4]；到了夜里，再把这些热慢慢散出去。这样，宝贵的水就省下来了。而一旦遇到水，骆驼喝水的速度十分惊人，[5]。"}]},
+		"bank": ["如果全身都包着它，热量就很难散出去", "它就靠消耗这些脂肪来获得能量", "骆驼的脚又宽又大，很适合在沙子上走路", "这其实是一个很常见的误会", "十几分钟就能喝下一百升左右的水", "而不用靠出汗来降温"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0014-1", "answer": 3, "explanation": {"en": "这其实是一个很常见的误会 corrects the belief just stated (以为那里面装满了水), and the next sentence gives the truth: 驼峰里存的是脂肪."}},
+			{"id": "hsk6-passage-sentences-0014-2", "answer": 1, "explanation": {"en": "找不到食物的时候 the camel 靠消耗这些脂肪来获得能量, which is why it 几天不吃东西也能继续赶路."}},
+			{"id": "hsk6-passage-sentences-0014-3", "answer": 0, "explanation": {"en": "它 refers to 脂肪, compared to 一件厚衣服; that is why 把脂肪集中在背上 lets the rest of the body 容易散热."}},
+			{"id": "hsk6-passage-sentences-0014-4", "answer": 5, "explanation": {"en": "The camel 很少出汗: its body temperature rises 而不用靠出汗来降温, and the heat is released 到了夜里."}},
+			{"id": "hsk6-passage-sentences-0014-5", "answer": 4, "explanation": {"en": "十几分钟就能喝下一百升左右的水 illustrates 喝水的速度十分惊人."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0015",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "打哈欠是每个人都有的经历。过去，很多人认为，人打哈欠是因为身体缺少氧气，[1]。可是，有研究者让一些人呼吸氧气更多的空气，结果发现，[2]。看来，这种说法并不完全对。\n近年来，另一种说法受到了越来越多的关注：打哈欠可能是在给大脑“降温”。大脑工作时会产生热量，温度高了，人就容易没精神。[3]，比较凉的空气进入身体，可以帮助大脑降低温度。有研究发现，当气温和体温差不多时，比如在特别热的夏天，人打哈欠的次数反而会减少，[4]。\n打哈欠还有一个奇怪的特点：它会“传染”。看到别人打哈欠，自己也常常忍不住跟着打。有意思的是，[5]，就越容易被他“传染”。有人认为，这和人们理解他人感受的能力有关。"}]},
+		"bank": ["打哈欠时嘴巴张得很大", "和打哈欠的人关系越密切", "所以需要深深地吸一口气，多吸进一些氧气", "很多动物也会打哈欠，比如猫和狗", "因为这时吸进来的空气已经起不到降温的作用了", "他们打哈欠的次数并没有因此减少"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0015-1", "answer": 2, "explanation": {"en": "所以 continues the old idea 因为身体缺少氧气: the body takes a deep breath to get more oxygen."}},
+			{"id": "hsk6-passage-sentences-0015-2", "answer": 5, "explanation": {"en": "看来，这种说法并不完全对 requires a result against the oxygen idea: 打哈欠的次数并没有因此减少."}},
+			{"id": "hsk6-passage-sentences-0015-3", "answer": 0, "explanation": {"en": "The next clause 比较凉的空气进入身体 follows from the mouth opening wide: 嘴巴张得很大."}},
+			{"id": "hsk6-passage-sentences-0015-4", "answer": 4, "explanation": {"en": "[4] explains why yawning drops when 气温和体温差不多: the air 起不到降温的作用."}},
+			{"id": "hsk6-passage-sentences-0015-5", "answer": 1, "explanation": {"en": "越容易被他“传染” pairs with 越: 和打哈欠的人关系越密切, and 他 refers to 打哈欠的人."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0016",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "切洋葱的时候，很多人会忍不住流眼泪。[1]，可是，眼泪到底是怎么来的呢？\n原来，洋葱里含有几种特别的物质。平时，[2]，所以手里拿着一个完整的洋葱，人并不会有什么感觉。可是用刀一切，洋葱的细胞被破坏了，这些物质就碰到了一起，发生变化，产生一种很容易飘到空气里的气体。[3]，就会刺激眼睛。为了保护自己，眼睛马上流出大量眼泪，[4]。\n知道了这个道理，就能想办法少流眼泪了。比如，切之前先把洋葱放进冰箱里冷一会儿，因为温度低的时候，[5]。另外，刀越快，被切坏的细胞就越少，跑出来的气体也就少一些。还有人一边切一边开着窗户或者风扇，让气体快点儿散开，不让它飘到眼睛里。"}]},
+		"bank": ["这种情况几乎每个做过饭的人都遇到过", "这种变化就会进行得慢一些", "洋葱生吃和做熟了吃，味道很不一样", "这些物质被分别保存在细胞的不同地方", "这种气体一旦飘到人的眼睛里", "想把这些让人难受的东西冲走"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0016-1", "answer": 0, "explanation": {"en": "这种情况 refers to crying while cutting onions; 可是 then turns to the question 眼泪到底是怎么来的."}},
+			{"id": "hsk6-passage-sentences-0016-2", "answer": 3, "explanation": {"en": "The substances are 分别保存在细胞的不同地方, which is why 一个完整的洋葱 causes nothing; cutting makes them 碰到了一起."}},
+			{"id": "hsk6-passage-sentences-0016-3", "answer": 4, "explanation": {"en": "这种气体 refers to the gas just produced, and 一旦…就会刺激眼睛 forms the pattern."}},
+			{"id": "hsk6-passage-sentences-0016-4", "answer": 5, "explanation": {"en": "The eyes 流出大量眼泪 to 冲走 the irritating gas, as part of 为了保护自己."}},
+			{"id": "hsk6-passage-sentences-0016-5", "answer": 1, "explanation": {"en": "This explains putting the onion 放进冰箱: 温度低的时候，这种变化就会进行得慢一些."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0017",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "1969年，人类第一次登上月球，在月球表面留下了一个个清楚的脚印。令人吃惊的是，科学家认为，这些脚印很可能在几十万年、甚至上百万年以后还在那里，[1]。\n在地球上，海边沙子上的脚印往往过不了几个小时就看不见了。海水一来，它们就被冲平了；就算离海很远，风一吹、雨一下，[2]。可是月球周围几乎没有空气，[3]，当然也就没有风和雨。\n另外，月球表面盖着一层很细的灰土。这种灰土跟地球上的沙子不一样，每一粒的边都很尖，不容易滑动，[4]。所以人踩下去以后，脚印的边非常清楚，像是刻出来的一样。\n当然，月球上的脚印也不是永远不会消失。偶尔会有很小的石头从太空中落下来，[5]。不过这个过程非常慢，慢到人类几乎感觉不到。"}]},
+		"bank": ["跟刚踩出来的时候差不多", "打在地面上，把周围的灰土一点点打乱", "脚印也会慢慢变得模糊", "那里白天和夜里的温度相差很大", "挤在一起以后能保持原来的形状", "表面也没有流动的水"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0017-1", "answer": 0, "explanation": {"en": "还在那里 is followed by how they will look: 跟刚踩出来的时候差不多, i.e. still unchanged after a million years."}},
+			{"id": "hsk6-passage-sentences-0017-2", "answer": 2, "explanation": {"en": "On Earth, even far from the sea, 风一吹、雨一下 the footprints 也会慢慢变得模糊; 也 links to the sea washing them flat."}},
+			{"id": "hsk6-passage-sentences-0017-3", "answer": 5, "explanation": {"en": "No air and 也没有流动的水 lead to 当然也就没有风和雨: wind needs air, rain needs water."}},
+			{"id": "hsk6-passage-sentences-0017-4", "answer": 4, "explanation": {"en": "The sharp, non-sliding grains 挤在一起以后能保持原来的形状, which is why 所以 the print's edges stay sharp."}},
+			{"id": "hsk6-passage-sentences-0017-5", "answer": 1, "explanation": {"en": "The small stones falling from space 打在地面上，把周围的灰土一点点打乱 — the slow process 这个过程 that finally erases the prints."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0018",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "在水里泡的时间长了，手指上的皮肤就会变得皱皱的，像老人的皮肤一样。很多人以为，[1]，就像干木头泡了水会变大一样。\n可是，早在几十年前，医生就发现了一个奇怪的现象：[2]，在水里泡多久都不会起皱。这说明，起皱并不只是皮肤吸了水那么简单，而是由神经控制的。泡在水里五分钟左右，神经就会让手指皮肤下面的血管变细，[3]。\n身体为什么要专门做这件事呢？有研究者提出了一种看法：[4]。他们让一些人把湿的小石头一个一个地从一个盒子拿到另一个盒子里，结果发现，手指起皱的人比手指没有起皱的人做得更快。不过，[5]，所以这个问题到现在还没有最后的答案。"}]},
+		"bank": ["如果手指上的神经受过伤", "后来也有一些实验没有得出同样的结果", "手指稍微变瘦，表面的皮肤就皱了起来", "所以洗澡的时间最好不要超过五分钟", "起皱的手指在湿的环境里更容易抓住东西", "这是因为皮肤吸进了太多的水"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0018-1", "answer": 5, "explanation": {"en": "很多人以为 introduces the common belief 皮肤吸进了太多的水, compared to 干木头泡了水会变大."}},
+			{"id": "hsk6-passage-sentences-0018-2", "answer": 0, "explanation": {"en": "The 奇怪的现象 is that fingers whose 神经受过伤 never wrinkle, which shows wrinkling 是由神经控制的."}},
+			{"id": "hsk6-passage-sentences-0018-3", "answer": 2, "explanation": {"en": "When the 血管变细, the finger 稍微变瘦, so 表面的皮肤就皱了起来."}},
+			{"id": "hsk6-passage-sentences-0018-4", "answer": 4, "explanation": {"en": "The researchers' 看法 is that wrinkled fingers 更容易抓住东西 when wet, which the wet-stone experiment tests."}},
+			{"id": "hsk6-passage-sentences-0018-5", "answer": 1, "explanation": {"en": "不过 introduces counter-evidence: other experiments 没有得出同样的结果, so there is 还没有最后的答案."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0019",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "人每天都要睡觉，动物也一样。可是，生活在海里的海豚是怎么睡觉的呢？海豚虽然生活在水里，却和鱼不同，[1]，每隔一段时间就必须游到水面上换气。如果像人一样完全睡着，[2]。\n研究人员发现，海豚找到了一个巧妙的办法：[3]。也就是说，当左边的大脑睡觉时，右边的大脑仍然醒着，控制着身体继续游动和呼吸；过一段时间，两边再交换过来。\n有意思的是，[4]。左边大脑休息时，右眼闭着，左眼却睁着，可以注意周围的情况。这样，海豚即使在“睡觉”，也能跟同伴保持联系，[5]。\n这种特别的睡觉方式，并不是海豚才有的。研究人员发现，有的鸟在海上长途飞行时，也会让一半大脑轮流休息，一边飞一边“睡觉”。"}]},
+		"bank": ["遇到危险时也能及时逃走", "它们的眼睛也是这样轮流休息的", "海豚是一种非常聪明的动物", "是用肺呼吸的，不能一直待在水下", "它们就可能因为没法呼吸而死去", "让左右两边的大脑轮流睡觉"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0019-1", "answer": 3, "explanation": {"en": "却和鱼不同 is completed by breathing with lungs, which explains 必须游到水面上换气."}},
+			{"id": "hsk6-passage-sentences-0019-2", "answer": 4, "explanation": {"en": "如果像人一样完全睡着 leads to the danger: 就可能因为没法呼吸而死去."}},
+			{"id": "hsk6-passage-sentences-0019-3", "answer": 5, "explanation": {"en": "After the colon comes the 办法, which 也就是说 then explains as 左边的大脑睡觉时，右边的大脑仍然醒着."}},
+			{"id": "hsk6-passage-sentences-0019-4", "answer": 1, "explanation": {"en": "也是这样 refers back to the halves taking turns, and the next sentence describes 右眼闭着，左眼却睁着."}},
+			{"id": "hsk6-passage-sentences-0019-5", "answer": 0, "explanation": {"en": "With one eye open to watch 周围的情况, the dolphin can 遇到危险时也能及时逃走."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0020",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "你有没有过这样的经历：早上在路上听到一首歌，[1]，甚至晚上躺在床上，脑子里还在不停地播放。心理学家把这种现象叫作“耳朵里的虫子”。调查发现，[2]，只是有的人几分钟就过去了，有的人却要持续好几天。\n什么样的歌最容易“钻”进耳朵里呢？研究人员发现，这些歌往往节奏比较快，曲子简单，而且有一些不断重复的部分。[3]，大脑处理起来非常轻松，于是就会自动地一遍又一遍地播放。\n有意思的是，大脑播放的往往不是整首歌，[4]。有人认为，这正是大脑停不下来的原因：一件事没有做完，人就容易一直想着它。\n那么，怎样才能把这只“虫子”赶走呢？[5]，比如认真地做几道数学题，或者读一读需要动脑子的书。也有人建议，干脆把这首歌完完整整地听一遍，让大脑觉得这件事已经结束了。"}]},
+		"bank": ["而只是其中反复出现的那一小段", "这样的曲子好学又好记", "因此，越复杂的歌越容易让人记住", "专家认为，最好的办法是找一件需要集中注意力的事情来做", "几乎每个人都遇到过这种情况", "之后一整天它都在脑子里转来转去"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0020-1", "answer": 5, "explanation": {"en": "[1] 之后一整天它都在脑子里转来转去 continues the morning song and leads to 甚至晚上……还在不停地播放."}},
+			{"id": "hsk6-passage-sentences-0020-2", "answer": 4, "explanation": {"en": "[2] 几乎每个人都遇到过这种情况 is the survey finding that 只是有的人……有的人…… then qualifies."}},
+			{"id": "hsk6-passage-sentences-0020-3", "answer": 1, "explanation": {"en": "[3] 这样的曲子好学又好记 sums up 节奏快、曲子简单、重复, and leads to 处理起来非常轻松; 越复杂的歌 contradicts 曲子简单."}},
+			{"id": "hsk6-passage-sentences-0020-4", "answer": 0, "explanation": {"en": "[4] 而只是其中……那一小段 pairs with 不是整首歌, and the unfinished song is why 一件事没有做完."}},
+			{"id": "hsk6-passage-sentences-0020-5", "answer": 3, "explanation": {"en": "[5] 找一件需要集中注意力的事情来做 answers 怎样才能……赶走, and 比如 gives examples of it."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0021",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我们都知道海水是咸的。有人计算过，如果把海水里的盐全部拿出来，平铺在陆地上，能有一百五十多米厚。可是，每天流进大海的河水却几乎尝不出咸味，[1]？\n原来，河水并不是一点儿盐也没有，[2]。雨水落到地面上，流过石头和土地时，会慢慢带走里面的一些物质，其中就有盐，这些盐跟着雨水流进了河里。\n河水最后都流进了大海。在阳光下，海水的温度升高，[3]，盐却留在了海里。这些水在空中变成云，又以雨的形式回到陆地上，再一次把盐带向大海。[4]，海水也就变得越来越咸了。\n那么，海水会不会一直咸下去呢？研究人员认为不会。[5]，所以很长时间以来，海水的咸度基本上没有太大的变化。"}]},
+		"bank": ["海水里的一部分盐会沉到海底，慢慢变成石头", "那么，海水里的盐到底是从哪里来的呢", "一部分水变成气体，升到了空中", "这个过程已经重复了几亿年", "海水里的盐越多，结冰的温度就越低", "只是里面的盐少得让人尝不出来"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0021-1", "answer": 1, "explanation": {"en": "Before the ？ only a question fits, and 那么 follows the puzzle of salty sea but fresh rivers."}},
+			{"id": "hsk6-passage-sentences-0021-2", "answer": 5, "explanation": {"en": "并不是一点儿盐也没有 is completed by 只是 (there is salt, but very little), which the paragraph then explains."}},
+			{"id": "hsk6-passage-sentences-0021-3", "answer": 2, "explanation": {"en": "As 海水的温度升高, part of the water rises as gas while 盐却留在了海里; the next sentence's 这些水 refers back to it."}},
+			{"id": "hsk6-passage-sentences-0021-4", "answer": 3, "explanation": {"en": "这个过程 refers to the cycle of rain carrying salt back to the sea, and its repetition makes the sea 越来越咸."}},
+			{"id": "hsk6-passage-sentences-0021-5", "answer": 0, "explanation": {"en": "研究人员认为不会 needs a reason, and salt sinking to the sea floor explains why the 咸度 has stayed about the same."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0022",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "冬天到了，有些动物会找一个安全的地方，一睡就是好几个月，这就是冬眠。[1]：冬天天气冷，食物又少，如果像平时一样活动，身体用掉的能量会比从食物中得到的还多。\n冬眠中的动物，身体会发生很大的变化。[2]，心跳和呼吸也变得非常慢。拿北方的一种小松鼠来说，平时它每分钟心跳两三百次，冬眠时只有五到十次。这样一来，[3]，只靠秋天在身体里存下的脂肪，就能度过整个冬天。\n不过，冬眠的动物并不是一直睡到春天的。[4]，活动一会儿，然后再继续睡。研究人员发现，这样中间醒来对它们来说非常“贵”：[5]。\n所以，如果冬天在山洞里看到正在冬眠的小动物，千万不要去打扰它们。对它们来说，多醒来一次，就可能撑不到第二年春天。"}]},
+		"bank": ["冬眠是动物节省能量的一种办法", "并不是所有生活在寒冷地方的动物都会冬眠", "身体需要的能量就大大减少了", "它们每隔一两个星期就会醒过来一次", "它们的体温会降到比平时低得多", "整个冬天用掉的能量，大部分都花在了这几次醒来上"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0022-1", "answer": 0, "explanation": {"en": "The colon introduces an explanation about energy, so [1] must state the idea it explains: 冬眠是动物节省能量的一种办法."}},
+			{"id": "hsk6-passage-sentences-0022-2", "answer": 4, "explanation": {"en": "身体会发生很大的变化 is listed with 心跳和呼吸也变得非常慢; 也 needs another change before it: body temperature."}},
+			{"id": "hsk6-passage-sentences-0022-3", "answer": 2, "explanation": {"en": "这样一来 follows the slower heartbeat, and the result lets the animal 只靠…脂肪 last the winter: 需要的能量就大大减少了."}},
+			{"id": "hsk6-passage-sentences-0022-4", "answer": 3, "explanation": {"en": "并不是一直睡到春天 is explained by waking every one or two weeks, followed by 活动一会儿，然后再继续睡."}},
+			{"id": "hsk6-passage-sentences-0022-5", "answer": 5, "explanation": {"en": "非常“贵” is explained after the colon: most winter energy is spent on 这几次醒来."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0023",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "在地铁、公交车上，到处都能看到戴着耳机听音乐、看视频的人。可是，医生提醒，[1]，而且这种伤害往往是慢慢发生的，自己很难发现。\n我们的耳朵里有一种很小的细胞，样子像一根根细毛，[2]。声音太大或者听的时间太长，这些细胞就会受伤。更麻烦的是，[3]，所以听力一旦下降，就很难恢复。\n很多人在地铁这样吵闹的地方，[4]，结果音量越开越大，自己却没有感觉。有专家建议，使用耳机时可以参考“60-60原则”：音量不超过最大音量的百分之六十，每次连续听的时间不超过六十分钟。\n另外，如果摘下耳机以后，耳朵里一直有奇怪的响声，或者别人说话总要听好几遍才明白，[5]，最好尽快到医院检查。"}]},
+		"bank": ["有的耳机能挡住周围的声音", "这可能就是耳朵发出的警告", "为了听清耳机里的声音，就会一点点地把音量调高", "长时间用很大的音量听耳机，可能会让听力下降", "它们负责把声音变成信号传给大脑", "这种细胞坏了以后几乎不能再长出来"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0023-1", "answer": 3, "explanation": {"en": "医生提醒 introduces a warning, and the next clause 这种伤害 refers back to harm to hearing."}},
+			{"id": "hsk6-passage-sentences-0023-2", "answer": 4, "explanation": {"en": "[2] says what the hair-like cells do; the next sentence 这些细胞就会受伤 continues the topic."}},
+			{"id": "hsk6-passage-sentences-0023-3", "answer": 5, "explanation": {"en": "更麻烦的是 adds that the cells do not grow back, so 听力一旦下降，就很难恢复."}},
+			{"id": "hsk6-passage-sentences-0023-4", "answer": 2, "explanation": {"en": "In noisy places people turn up the volume without noticing, so 结果音量越开越大，自己却没有感觉."}},
+			{"id": "hsk6-passage-sentences-0023-5", "answer": 1, "explanation": {"en": "Ringing ears and mishearing are signs: 这可能就是耳朵发出的警告, so 最好尽快到医院检查."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0024",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "啄木鸟被人们叫作“森林医生”，因为它专门吃藏在树里、伤害树木的虫子。可是，[1]，啄木鸟是怎么找到它们的呢？\n原来，啄木鸟会先用嘴在树上一下一下地敲，同时仔细地听。如果树里面是实的，[2]；如果里面有虫子咬出来的洞，声音就会变得空空的。[3]，就会停下来，用嘴用力地在树上打洞，一直打到虫子躲着的地方。\n接下来，它的舌头就派上了用场。啄木鸟的舌头又细又长，能伸到洞的深处，[4]，能紧紧地抓住躲在里面的虫子，把它拉出来。\n有人统计过，一只啄木鸟一天能吃掉几百只这样的虫子。[5]，树木的病也就少了。所以，在有啄木鸟生活的森林里，树木往往长得更健康。另外，啄木鸟打出来的旧树洞，以后还常常成为别的鸟的家。"}]},
+		"bank": ["而且舌头前面长着很多向后的小刺", "啄木鸟一听到这种声音", "敲起来的声音就比较沉", "啄木鸟每秒钟能敲树二十次左右", "这样一来，这些虫子的数量就得到了控制", "这些虫子躲在树里面，从外面根本看不见"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0024-1", "answer": 5, "explanation": {"en": "可是 sets up the puzzle: the insects are hidden 从外面根本看不见, so 怎么找到它们 is asked."}},
+			{"id": "hsk6-passage-sentences-0024-2", "answer": 2, "explanation": {"en": "If the trunk is solid, the sound is dull (沉), in contrast with 声音就会变得空空的 after the semicolon."}},
+			{"id": "hsk6-passage-sentences-0024-3", "answer": 1, "explanation": {"en": "这种声音 refers to the hollow sound (空空的), after which 就会停下来 and 在树上打洞."}},
+			{"id": "hsk6-passage-sentences-0024-4", "answer": 0, "explanation": {"en": "而且 adds a second feature of the tongue, the backward spines, which 能紧紧地抓住 the insects."}},
+			{"id": "hsk6-passage-sentences-0024-5", "answer": 4, "explanation": {"en": "Eating 几百只这样的虫子 a day keeps their numbers down, so 树木的病也就少了."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0025",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "两个人见面，总要先打个招呼。可是，[1]。\n在中国，熟人见面常常问一句“吃了吗”，[2]，只是一种表示关心的方式，回答“吃了”或者“还没呢”就可以了。在很多西方国家，正式场合见面一般要握手，握手时要看着对方的眼睛，[3]。在法国等一些国家，朋友见面会在对方脸上左右各轻轻碰一下，有的地方要碰三下，甚至四下。\n日本人见面习惯向对方弯腰，[4]：一般打招呼时弯十五度左右，向客人表示感谢时要弯得更深一些。而在新西兰，当地的毛利人有一种更特别的方式——两个人把鼻子轻轻地贴在一起，[5]。\n这些方式看起来各不相同，表达的意思却是一样的：见到你，我很高兴。了解这些习惯，出国时就能避免不少误会。"}]},
+		"bank": ["表示两个人呼吸着同一口空气，像一家人一样亲密", "回答时一定要说出自己吃了什么", "否则会被认为不够真诚", "不同的国家和地区，打招呼的方式却很不一样", "这并不是真的要请对方吃饭", "而且弯腰的深浅很有讲究"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0025-1", "answer": 3, "explanation": {"en": "[1] 不同的国家和地区……很不一样 follows 可是 and announces the examples that follow."}},
+			{"id": "hsk6-passage-sentences-0025-2", "answer": 4, "explanation": {"en": "[2] 这并不是真的要请对方吃饭 is set against 只是一种表示关心的方式; 一定要说出自己吃了什么 contradicts 回答“吃了”……就可以了."}},
+			{"id": "hsk6-passage-sentences-0025-3", "answer": 2, "explanation": {"en": "[3] 否则会被认为不够真诚 says why you must look the other person in the eye."}},
+			{"id": "hsk6-passage-sentences-0025-4", "answer": 5, "explanation": {"en": "[4] 弯腰的深浅很有讲究 is what the colon then details (十五度, 更深一些)."}},
+			{"id": "hsk6-passage-sentences-0025-5", "answer": 0, "explanation": {"en": "[5] 表示……像一家人一样亲密 gives the meaning of pressing noses together."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0026",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "奶奶小时候家里穷，只上过几天学，几乎不认识字。[1]：去医院看病，找不到该去的科室；坐公交车，看不懂站牌，只能一遍一遍地问别人。她常说，没读过书是她最大的遗憾。去年，社区开了一个老年识字班，[2]。\n第一天上课，她紧张得手心都出了汗，握笔的样子像个刚上学的孩子。[3]，她就把常用的字写在卡片上，贴在冰箱上、门上，走过一次念一次。晚上，她还让上小学的孙子当“老师”，[4]。\n半年以后，奶奶已经认识了五百多个字。前几天，她第一次自己看完了报纸上的一篇短文，高兴得像得了奖。她对我说：“[5]，现在我的世界一下子变大了。”"}]},
+		"bank": ["七十二岁的奶奶第一个报了名", "一个字一个字地帮她检查作业", "以前走在街上，到处的字我都看不懂", "她觉得认字对老人来说已经没什么用了", "为了记得更快、更牢一些", "这给她的生活带来了很多不便"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0026-1", "answer": 5, "explanation": {"en": "“这” refers to not knowing characters, and the colon lists the troubles: “带来了很多不便：……”."}},
+			{"id": "hsk6-passage-sentences-0026-2", "answer": 0, "explanation": {"en": "After the class opens, “第一个报了名” tells how she joined it; the next paragraph is her first lesson."}},
+			{"id": "hsk6-passage-sentences-0026-3", "answer": 4, "explanation": {"en": "The cards on the fridge are the method, “为了记得更快、更牢一些” its purpose."}},
+			{"id": "hsk6-passage-sentences-0026-4", "answer": 1, "explanation": {"en": "The grandson acting as “老师” is the one who “帮她检查作业”."}},
+			{"id": "hsk6-passage-sentences-0026-5", "answer": 2, "explanation": {"en": "“以前……看不懂” contrasts with “现在我的世界一下子变大了”."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0027",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "李静是一名列车员，在一趟从北京开往乌鲁木齐的火车上工作。这趟车单程要跑三十多个小时，[1]。\n刚工作时，她觉得这份工作很简单：检查车票、打扫车厢、提醒乘客下车。可没过多久她就发现，[2]。有一次，一位老人上车后突然发高烧，车上又没有医生。李静一边用广播寻找会看病的乘客，一边给老人换湿毛巾。[3]，老人的情况才慢慢好转。\n因为常年在车上，她一年中有一半的时间不在家。女儿小的时候，[4]。说起这些，李静心里总有些难过。不过，女儿长大后告诉她：“我在学校写作文，写的就是你。”\n今年是李静工作的第十五年。她说，[5]：从窗外的风景，到每一个乘客的故事。"}]},
+		"bank": ["一来一回就是三天", "真正难的是那些突然发生的事", "可她每天晚上都能回家陪女儿", "常常问她为什么别人的妈妈每天都能回家", "火车上的这些年让她看到了很多书本上没有的东西", "在一位当护士的乘客的帮助下"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0027-1", "answer": 0, "explanation": {"en": "“单程要跑三十多个小时” leads to the round trip: “一来一回就是三天”."}},
+			{"id": "hsk6-passage-sentences-0027-2", "answer": 1, "explanation": {"en": "“可没过多久她就发现” turns from the simple duties to “突然发生的事”, and the sick old man is the example."}},
+			{"id": "hsk6-passage-sentences-0027-3", "answer": 5, "explanation": {"en": "She called for a passenger who can treat illness; the nurse passenger answers that call: “在……的帮助下，老人的情况才慢慢好转”."}},
+			{"id": "hsk6-passage-sentences-0027-4", "answer": 3, "explanation": {"en": "Being away half the year explains the little daughter's question, which makes her “心里总有些难过”."}},
+			{"id": "hsk6-passage-sentences-0027-5", "answer": 4, "explanation": {"en": "The colon after [5] lists what she has seen: “从窗外的风景，到每一个乘客的故事”."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0028",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "刚出生几个月的婴儿还听不懂任何一种语言，可他们的耳朵在某些方面却比大人还要厉害。[1]。比如，英语里有两个音，在日语里听起来是同一个音，很多日本成年人怎么也听不出它们的区别，[2]。\n婴儿不会说话，研究人员是怎么知道他们听出来了呢？他们想了一个办法：先让婴儿一遍又一遍地听同一个音，[3]；然后突然换成另一个音，如果婴儿马上又把头转过来，就说明他听出了变化。\n实验发现，六个月左右的婴儿几乎能听出世界上各种语言里不同的音。可是到了一岁左右，[4]：对每天听到的语言越来越敏感，对很少听到的音却渐渐“听不出来”了。\n这其实并不是坏事。[5]，就能把注意力放在真正有用的声音上，学起自己的母语来也就更快了。"}]},
+		"bank": ["这种本领就开始发生变化", "可是同样大小的日本婴儿却能听得清清楚楚", "婴儿最熟悉的往往是妈妈的声音", "时间一长，婴儿觉得没意思了，就不再往声音那边看", "大脑不再花力气去区分那些用不上的音", "他们能听出不少大人已经听不出的差别"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0028-1", "answer": 5, "explanation": {"en": "[1] 他们能听出不少大人已经听不出的差别 says how babies' ears are 灵, and 比如 then gives the example."}},
+			{"id": "hsk6-passage-sentences-0028-2", "answer": 1, "explanation": {"en": "[2] 可是同样大小的日本婴儿却能听得清清楚楚 contrasts with the Japanese adults who cannot hear the difference."}},
+			{"id": "hsk6-passage-sentences-0028-3", "answer": 3, "explanation": {"en": "[3] The baby gets bored with the repeated sound and stops looking, which is why 马上又把头转过来 later shows a change was heard."}},
+			{"id": "hsk6-passage-sentences-0028-4", "answer": 0, "explanation": {"en": "[4] 这种本领就开始发生变化 introduces the change the colon describes (more sensitive to their own language, deaf to rare sounds)."}},
+			{"id": "hsk6-passage-sentences-0028-5", "answer": 4, "explanation": {"en": "[5] 大脑不再花力气去区分那些用不上的音 is the condition for 就能把注意力放在真正有用的声音上. The sentence about the mother's voice fits no blank."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0029",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "我爷爷在山上有一片茶园，做了一辈子茶。现在大部分茶厂都用机器炒茶，又快又省力，[1]。去年大学毕业后，我回到老家，[2]。\n炒茶要把刚摘下来的茶叶放进很热的锅里，用手不停地翻。第一次上手，我的手刚碰到锅里的叶子，就烫得叫了起来。爷爷却一点儿也不怕，[3]。他说，锅太热，茶叶会炒坏；不够热，香味又出不来，[4]。\n我问他有没有什么标准，比如锅要多少度、炒几分钟。爷爷想了想，问我：“[5]？茶也一样，每一锅叶子都不一样，得靠手去感觉。”\n练了一个春天，我的手上起了好几个泡，炒出来的茶终于有点儿像爷爷炒的了。"}]},
+		"bank": ["你奶奶做菜放多少盐，她量过吗", "两只手在锅里翻来翻去，又快又轻松", "跟着爷爷学起了炒茶", "第一次炒茶就得到了爷爷的表扬", "可爷爷还是坚持用手炒", "火大火小，全靠手来判断"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0029-1", "answer": 4, "explanation": {"en": "Machines are “又快又省力”, but grandfather still “坚持用手炒”: the turn with “可”."}},
+			{"id": "hsk6-passage-sentences-0029-2", "answer": 2, "explanation": {"en": "Coming home after university, the narrator “跟着爷爷学起了炒茶”, which the next paragraph describes."}},
+			{"id": "hsk6-passage-sentences-0029-3", "answer": 1, "explanation": {"en": "While the narrator is burnt, grandfather is not afraid: his hands turn the leaves “又快又轻松”."}},
+			{"id": "hsk6-passage-sentences-0029-4", "answer": 5, "explanation": {"en": "Too hot burns the tea, not hot enough loses the smell, so the heat is judged “全靠手”."}},
+			{"id": "hsk6-passage-sentences-0029-5", "answer": 0, "explanation": {"en": "Only [5] ends in a question mark; the salt in grandma's cooking is the example for “茶也一样”."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0030",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "在中国的一些地方，孩子一岁生日那天，家里人会举行一个有趣的仪式，叫“抓周”。[1]，比如书、笔、尺子、钱、玩具等，然后让孩子自己去拿。\n大人们相信，[2]。抓到书和笔，说明孩子将来爱读书；抓到钱，说明他以后会做生意；[3]，就会被说成“将来不愁吃穿”。\n当然，今天已经很少有人真的相信这个了。孩子抓什么，往往只是因为那个东西颜色鲜艳，或者离自己最近。[4]，有的父母还会偷偷把自己希望孩子抓的东西放在最前面。\n那为什么这个习俗还能保留下来呢？[5]。在这一天，爷爷奶奶、叔叔阿姨都会来到家里，一起看孩子在桌子上爬来爬去，笑声不断。这份全家人对孩子的祝福，才是“抓周”真正的意义。"}]},
+		"bank": ["要是抓到了吃的", "对很多家庭来说，它更像是一次热闹的家庭聚会", "大人会在桌子上摆上各种各样的东西", "为了让结果更让人满意", "孩子先抓到什么，就能看出他未来的兴趣和职业", "所以很多年轻父母已经不再给孩子办抓周了"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0030-1", "answer": 2, "explanation": {"en": "The list “比如书、笔、尺子……” names the things laid out on the table."}},
+			{"id": "hsk6-passage-sentences-0030-2", "answer": 4, "explanation": {"en": "“大人们相信” introduces the belief that the first object shows the child's future."}},
+			{"id": "hsk6-passage-sentences-0030-3", "answer": 0, "explanation": {"en": "The list goes on with one more object: “要是抓到了吃的，就会被说成‘将来不愁吃穿’”."}},
+			{"id": "hsk6-passage-sentences-0030-4", "answer": 3, "explanation": {"en": "Placing the wished-for object in front is done “为了让结果更让人满意”."}},
+			{"id": "hsk6-passage-sentences-0030-5", "answer": 1, "explanation": {"en": "[5] answers the question “为什么……还能保留下来呢”; the family gathering that follows explains it."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0031",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "去年，我在一所大学给外国留学生上剪纸课。剪纸是中国一种传统的民间艺术，[1]。第一节课，我先给大家看了几幅作品，有花，有鱼，还有一种样子有点儿奇怪的小动物。\n一位法国学生指着那只小动物问：“这是蝙蝠吗？[2]？”原来，在很多西方国家，蝙蝠这种夜里出来飞的动物常常让人想到黑暗和可怕的故事。我笑着解释说，[3]，所以在中国人眼里，它代表的是“福”，也就是好运气。\n大家听了都觉得很有意思。接着，我又讲了鱼：因为“鱼”和“余”（多出来、用不完的意思）读音相同，[4]。一位日本学生马上举手说，在日语里，“四”的读音和“死”一样，所以很多人不喜欢这个数字。于是大家你一句我一句，聊起了自己国家这种跟读音有关的习惯。\n那节课上，学生们剪得并不好看，我却觉得收获很大。[5]，有时候恰恰是了解它最好的窗口。"}]},
+		"bank": ["只用一把剪刀和一张红纸，就能剪出各种各样的图案", "“蝙蝠”的“蝠”和“幸福”的“福”读音一样", "你们为什么要把这么可怕的动物剪出来", "所以过年时人们常剪鱼，希望每年都“有余”", "所以现在学剪纸的年轻人越来越少了", "一种文化里让外人觉得奇怪的东西"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0031-1", "answer": 0, "explanation": {"en": "After naming paper-cutting, [1] says what it is: scissors and red paper make “各种各样的图案”."}},
+			{"id": "hsk6-passage-sentences-0031-2", "answer": 2, "explanation": {"en": "The student's “这是蝙蝠吗？” is followed by his surprise at cutting “这么可怕的动物”, explained by the Western view."}},
+			{"id": "hsk6-passage-sentences-0031-3", "answer": 1, "explanation": {"en": "The sound “蝠” = “福” is the reason “所以……它代表的是‘福’”."}},
+			{"id": "hsk6-passage-sentences-0031-4", "answer": 3, "explanation": {"en": "“因为‘鱼’和‘余’读音相同” leads to “所以过年时人们常剪鱼”, wishing for “有余”."}},
+			{"id": "hsk6-passage-sentences-0031-5", "answer": 5, "explanation": {"en": "The strange thing about a culture is “了解它最好的窗口”; “它” refers back to “一种文化”."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0032",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "高考结束后的那个暑假，我在家附近的一家奶茶店打工。[1]，没想到第一天就让我累得腰都直不起来：从早上十点站到晚上八点，几乎没有坐下的时间。\n真正让我难受的，是第三天发生的一件事。一位顾客拿着奶茶回来，说太甜了，[2]。我觉得很委屈，因为我完全是按照她点的做的，就跟她解释了半天。可我越解释，她越生气，最后要求见店长。\n店长过来后，[3]，然后给她重新做了一杯。顾客走后，我问店长：“明明不是我们的错，为什么要道歉？”店长说：“[4]，只是让她知道我们理解她的心情。人在生气的时候，先被理解了，事情就好办了。”\n那个暑假，我挣的钱并不多，可我学会了一件以前不懂的事：[5]。很多时候，先听懂对方的感受，比证明自己没错更重要。"}]},
+		"bank": ["这声‘对不起’不是说我们做错了", "本来以为这是一份很轻松的工作", "一定要我们给她换一杯", "先笑着向顾客说了声“对不起”", "别人生气的时候，不要急着解释", "第一天下班时，店长还表扬了我"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0032-1", "answer": 1, "explanation": {"en": "“本来以为……很轻松” is the expectation that “没想到第一天就让我累得……” breaks."}},
+			{"id": "hsk6-passage-sentences-0032-2", "answer": 2, "explanation": {"en": "Saying it is too sweet, the customer “一定要我们给她换一杯”; later the manager does make a new one."}},
+			{"id": "hsk6-passage-sentences-0032-3", "answer": 3, "explanation": {"en": "The manager's apology comes before the new drink, and it is what the narrator asks about: “为什么要道歉？”"}},
+			{"id": "hsk6-passage-sentences-0032-4", "answer": 0, "explanation": {"en": "“这声‘对不起’” refers to that apology and answers why: not admitting a mistake, “只是让她知道我们理解她的心情”."}},
+			{"id": "hsk6-passage-sentences-0032-5", "answer": 4, "explanation": {"en": "Her own mistake was “我越解释，她越生气”; the lesson is “不要急着解释”, then “先听懂对方的感受”."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0033",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "去年暑假，我和朋友去内蒙古草原旅行，在一户当地人家的蒙古包里住了三天。蒙古包是草原上一种圆形的房子，可以拆开搬走。\n到的那天，主人一家穿着民族服装在门口迎接我们。女主人双手捧着一碗酒走到我面前，[1]。我不知道该怎么做，朋友悄悄告诉我：[2]，这是对主人的尊重。\n晚上，主人做了一桌羊肉招待我们。吃饭时，男主人拿起酒杯唱起了歌，[3]。我们不会唱蒙古族的歌，就唱了一首家乡的民歌，大家听得很开心。\n第二天是个大晴天，早上我跟着主人的儿子去放羊。草原上没有路，[4]，可他骑在马上，一会儿就能找到走散的羊。他说，草原上的孩子五六岁就开始学骑马了。\n离开的时候，女主人送给我们每人一条蓝色的哈达，一种长长的布。[5]，我才明白这三天里主人有多么看重我们。"}]},
+		"bank": ["后来听朋友说，蓝色的哈达是送给最重要的客人的", "接碗的时候一定要用双手", "可惜那几天一直在下雨", "四周看上去都差不多", "唱完一首，他就笑着看我们，等我们也来一首", "嘴里还唱着欢迎客人的歌"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0033-1", "answer": 5, "explanation": {"en": "“走到我面前，嘴里还唱着……” completes the welcome with the bowl."}},
+			{"id": "hsk6-passage-sentences-0033-2", "answer": 1, "explanation": {"en": "The friend's advice concerns the bowl she holds out: “接碗的时候……用双手”."}},
+			{"id": "hsk6-passage-sentences-0033-3", "answer": 4, "explanation": {"en": "His look after the song explains why “我们……就唱了一首家乡的民歌”."}},
+			{"id": "hsk6-passage-sentences-0033-4", "answer": 3, "explanation": {"en": "“没有路” and “四周……都差不多” describe the hard grassland, set against “可他……一会儿就能找到”."}},
+			{"id": "hsk6-passage-sentences-0033-5", "answer": 0, "explanation": {"en": "Learning what a blue hada means is why she “才明白……多么看重我们”."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0034",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "坐飞机的时候，你有没有注意过，飞机上的窗户几乎都是圆的，或者至少四个角是圆的。[1]？其实，这背后有一段让人难过的历史。\n上个世纪五十年代，英国推出了一种新型飞机，它比以前的飞机飞得更高、更快，窗户是方的，和普通房子的窗户差不多。可是，[2]，其中有的飞机在空中突然断成了几块，飞机上的人全部死亡。\n工程师们经过反复调查才发现，问题就出在这些方窗户上。飞机飞到很高的地方时，为了让乘客能正常呼吸，[3]，而外面的空气却非常少，整个飞机就像一个吹满了气的气球。[4]，飞的次数多了，那里的金属就会慢慢出现损坏，并且越来越严重，最后再也承受不住。\n后来，工程师们找到了解决的办法：[5]，压力就能均匀地分散开，不会集中在某一个地方。从那以后，飞机的窗户就都变成了圆的。一个小小的设计，背后却是用生命换来的教训。"}]},
+		"bank": ["飞机里面要保持足够多的空气", "为什么不做成方的呢", "没过两年，这种飞机就接连发生了好几次事故", "这时，方窗户的四个角受到的压力特别大", "因此，后来的飞机都把窗户做得更大一些", "把窗户的四个角做成圆的"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0034-1", "answer": 1, "explanation": {"en": "[1] 为什么不做成方的呢 asks the question the blank's question mark needs, and 其实 answers with the history."}},
+			{"id": "hsk6-passage-sentences-0034-2", "answer": 2, "explanation": {"en": "[2] 没过两年……接连发生了好几次事故 is the 可是 turn, and the next clause describes those accidents."}},
+			{"id": "hsk6-passage-sentences-0034-3", "answer": 0, "explanation": {"en": "[3] 飞机里面要保持足够多的空气 is what lets passengers breathe and is set against 而外面的空气却非常少."}},
+			{"id": "hsk6-passage-sentences-0034-4", "answer": 3, "explanation": {"en": "[4] 这时，方窗户的四个角……压力特别大 names the place (那里) where the metal gets damaged."}},
+			{"id": "hsk6-passage-sentences-0034-5", "answer": 5, "explanation": {"en": "[5] 把……四个角做成圆的 is the 办法 after the colon, which spreads the pressure evenly; 因此 cannot follow 办法：, and bigger windows would not spread the pressure."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0035",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "上个月，我报名参加了一个做陶器的体验课。[1]，所以去之前，我信心满满。\n上课的第一件事，是把一块泥放在转动的圆盘上，用手把它慢慢变成碗或杯子的样子。老师做的时候，泥在她手里就像听话的孩子，[2]。可轮到我时，泥一点儿也不听话，[3]。\n老师看我着急，走过来说：“你的手太用力了。[4]，而是要跟着它转。”我试着放松双手，跟着圆盘的节奏慢慢地往上推，泥终于不再到处跑了。\n两个小时后，我做出了一个歪歪的小碗。它一点儿也不漂亮，[5]。现在，它就放在我的书桌上，每次看到它，我都会想起老师的那句话。"}]},
+		"bank": ["可这是我自己做出来的第一件东西", "在视频里看别人做，好像一点儿也不难", "所以我第一次就做得很成功", "几分钟就变成了一个漂亮的花瓶", "一会儿歪到左边，一会儿又软软地倒了下去", "做陶器不是让泥跟着你的手走"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0035-1", "answer": 1, "explanation": {"en": "What looked easy in videos is why “所以……我信心满满”."}},
+			{"id": "hsk6-passage-sentences-0035-2", "answer": 3, "explanation": {"en": "The “听话的孩子” clay quickly becomes a vase in the teacher's hands."}},
+			{"id": "hsk6-passage-sentences-0035-3", "answer": 4, "explanation": {"en": "“泥一点儿也不听话” is shown by “一会儿歪到左边，一会儿又软软地倒了下去”."}},
+			{"id": "hsk6-passage-sentences-0035-4", "answer": 5, "explanation": {"en": "“不是……而是要跟着它转” is one pattern in the teacher's advice."}},
+			{"id": "hsk6-passage-sentences-0035-5", "answer": 0, "explanation": {"en": "“一点儿也不漂亮” is followed by the turn “可这是我自己做出来的第一件东西”, why she keeps it."}}
+		]
+	},
+	{
+		"id": "hsk6-passage-sentences-0036",
+		"section": "reading",
+		"type": "passage-sentences",
+		"passage": {"texts": [{"text": "大三那年，我去日本做了一年交换生，住在一户日本人家里。出发前，[1]，特意准备了一些中国的小礼物。\n到了以后，我很快发现两国在送礼上有不少不同。在中国，收到礼物时，很多人不会当着客人的面打开；[2]，还会一一说出自己喜欢的地方。有一次，我送给房东太太一条围巾，她当场就围在了脖子上，[3]。\n更让我意外的是，第二天她就回送了我一盒点心。[4]：在日本，收到别人的礼物后，常常要回送一份礼物，表示感谢。我这才明白，原来送礼不只是为了让对方高兴，[5]。\n这一年里，我学到的不只是书本上的知识。了解一个国家的习惯，才能真正走进那里的人的生活。"}]},
+		"bank": ["我听说日本人很讲究礼貌", "后来我问了学校的老师才知道", "可房东一家总是收到礼物就马上打开", "也是人与人之间保持关系的一种方式", "因此我再也不敢给别人送礼物了", "一整天都高高兴兴地戴着"],
+		"questions": [
+			{"id": "hsk6-passage-sentences-0036-1", "answer": 0, "explanation": {"en": "Hearing that the Japanese care about politeness is why she “特意准备了……小礼物”."}},
+			{"id": "hsk6-passage-sentences-0036-2", "answer": 2, "explanation": {"en": "After the Chinese habit and the semicolon, “可房东一家……马上打开” gives the contrast."}},
+			{"id": "hsk6-passage-sentences-0036-3", "answer": 5, "explanation": {"en": "“当场就围在了脖子上” goes on with “一整天都……戴着”."}},
+			{"id": "hsk6-passage-sentences-0036-4", "answer": 1, "explanation": {"en": "The colon gives what the teacher explained about returning gifts."}},
+			{"id": "hsk6-passage-sentences-0036-5", "answer": 3, "explanation": {"en": "“不只是为了让对方高兴” pairs with “也是……一种方式”."}}
+		]
+	}
+]

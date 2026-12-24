@@ -256,3 +256,56 @@ func TestBundledChineseHSK1And2Import(t *testing.T) {
 		}
 	}
 }
+
+// The committed zh-exam-hsk5 and zh-exam-hsk6 packs import: HSK-scored, four-choice reading papers whose every
+// question type (cloze texts included) has enough items for a full exam, with the bank types of each level
+// (paragraph order at HSK 5: no passage, one part per place; sentences into a text at HSK 6: a passage and one
+// extra sentence).
+func TestBundledChineseHSK5And6Import(t *testing.T) {
+	for _, level := range []string{"hsk5", "hsk6"} {
+		p, err := pack.LoadPack("../../../plugins/data/zh-exam-" + level)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ctx := context.Background()
+		sqlDB := dbtest.Open(t)
+		if _, err := exampacks.Import(ctx, sqlDB, p); err != nil {
+			t.Fatalf("%s: %v", level, err)
+		}
+		got, err := exampacks.Get(ctx, sqlDB, "zh-exam-"+level)
+		if err != nil || got.File == nil || got.Level != level || got.Language != "zh" {
+			t.Fatalf("%s: Get = %+v, %v", level, got, err)
+		}
+		paper := got.File.Paper
+		if paper.ScoringOf() != exampacks.ScoringHSK || paper.ChoicesOf() != 4 || paper.PinyinOf() {
+			t.Errorf("%s: paper scoring %q, choices %d, pinyin %v", level, paper.ScoringOf(), paper.ChoicesOf(), paper.PinyinOf())
+		}
+		count := map[string]int{}
+		for _, it := range got.File.Items {
+			count[it.Type]++
+			switch it.Type {
+			case "paragraph-order":
+				if it.Passage != nil || len(it.Bank) != len(it.Questions) {
+					t.Errorf("%s: want no passage and one part per place", it.ID)
+				}
+			case "passage-sentences":
+				if it.Passage == nil || len(it.Bank) != len(it.Questions)+1 {
+					t.Errorf("%s: want a passage and one sentence more than its blanks", it.ID)
+				}
+			}
+		}
+		inPaper := map[string]bool{}
+		for _, pt := range paper.Types {
+			inPaper[pt.Type] = true
+			if count[pt.Type] < pt.Items {
+				t.Errorf("%s %s: %d items, a full exam draws %d", level, pt.Type, count[pt.Type], pt.Items)
+			}
+		}
+		bank := map[string]string{"hsk5": "paragraph-order", "hsk6": "passage-sentences"}[level]
+		for _, want := range []string{"cloze", bank, "long-text"} {
+			if !inPaper[want] {
+				t.Errorf("%s: the paper has no %s part", level, want)
+			}
+		}
+	}
+}
