@@ -48,6 +48,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"pt-decks":        {"CC BY 4.0", "Wiktionary", "agents acting as native-speaker teachers", "native German and English speakers", "not yet by a person"},
 		"ms-decks":        {"CC BY 4.0", "Wiktionary", "AI-written", "agents acting as native-speaker teachers", "not yet by a person"},
 		"es-decks":        {"CC BY 4.0", "Wiktionary", "AI model", "agents acting as native-speaker teachers", "not yet by a person"},
+		"ko-decks":        {"CC BY 4.0", "Basic Korean Dictionary", "CC BY-SA 2.0 KR", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ja-sentences-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC BY-SA 4.0",
 			"0d1d341", "Tatoeba id"},
 		"ja-glosses-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[tanos.co.uk](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "CC BY-SA 4.0",
@@ -140,6 +141,15 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ms-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
 		"ms-levels":               {"not an official list", "[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "agents acting as teachers of Malay", "not yet by a person"},
 		"ms-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "credits.tsv", "Indonesian"},
+		"ko-words":                {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR"},
+		"krdict-en":               {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR", "ko-words"},
+		"krdict-es":               {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR", "ko-words"},
+		"ko-levels":               {"[Basic Korean Dictionary](https://krdict.korean.go.kr)", "CC BY-SA 2.0 KR", "not TOPIK levels"},
+		"ko-words-wiktionary":     {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Korean/)", "CC BY-SA 4.0"},
+		"enwiktionary-ko-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Korean/)", "CC BY-SA 4.0", "ko-words-wiktionary"},
+		"ko-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0"},
+		"ko-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
+		"ko-sentences-tatoeba-de": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
 	}
 	// handedict, like cedict, is a whole dictionary in the same format (its LICENSE and ATTRIBUTION.md credit it).
 	noNotice := []string{"cedict", "es-demo", "handedict", "jmdict", "kanjidic2", "unihan"}

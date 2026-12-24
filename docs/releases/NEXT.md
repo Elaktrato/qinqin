@@ -19,6 +19,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   agents acting as native Korean teachers (and a German reviewer), not yet by a person. The pictures come with the
   images packs, which now also map these Korean words. The words come from the Korean dictionary packs (`ko-words`,
   `krdict-en`), which arrive as remote packs with this release's data.
+- **Topics for Korean words (#209).** The 11,613 beginner and intermediate words of the Basic Korean Dictionary now
+  have topics (food, family, transport …), so a Korean course can fill its units by theme; homographs are told apart
+  (사과 the apple is food, the apology greetings). Most topics come from the dictionary's own semantic categories through
+  a table written for qinqin, the rest were suggested by an agent; they are **suggested labels, checked in samples by agents acting as
+  Korean teachers, not yet by a person**. They keep the dictionary's licence, CC BY-SA 2.0 KR, and are credited apart on the Sources page.
 - **The interface in Korean.** qinqin now speaks 한국어: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Korean gets it by default; anyone can choose
   it in Settings → Account (Interface language) or per workspace. Translated and reviewed by AI agents acting as
@@ -136,6 +141,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words and phrases, numbers, days and time, family and forms of address, food and drink at the stall, Malaysian words
   that differ from Indonesian, words from English, and counting words, each with a short note in English or Malay.
   Chosen for qinqin and reviewed by an agent acting as a teacher of Malaysian Malay.
+- **Ready-made Korean decks** (#209): a Korean workspace gets eight theme decks under Flashcards → Ready-made decks:
+  survival words and phrases, numbers and counters, family and forms of address, food and the restaurant, 57 irregular
+  verbs, particles, loanwords and Konglish, and false friends for English and German speakers, each with a short note
+  in English or German. Every card is the exact dictionary word (사과 the apple, not the apology), and particles and
+  counters now show an English meaning instead of a romanization. The Korean meanings no longer list a sense that is
+  only a romanization, "(no equivalent expression)" or a repeat of an earlier sense, and words with an apostrophe
+  read whole again (어머니 "ma'am", not "ma&apos, am"). Drafted by an AI model, then reviewed by agents
+  acting as native-speaker teachers, not yet by a person. The words and meanings come from the Korean dictionary packs.
 - **Malay grammar lessons.** A Malay workspace gets 82 grammar lessons explained in English: six on sounds and
   spelling (with IPA), then ≈ A1 to B1, from word order, pronouns and the meN- and ber- verbs to the passive, -kan and
   -i, and formal writing, each with fill-the-gap and word-order practice. The Malay of Malaysia is taught; Indonesian

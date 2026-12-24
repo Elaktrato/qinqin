@@ -24,6 +24,7 @@ plugins/data/dewiktionary-lt-de
 plugins/data/dewiktionary-pt-de
 plugins/data/dewiktionary-ru-de
 plugins/data/enwiktionary-de-en
+plugins/data/enwiktionary-ko-en
 plugins/data/enwiktionary-lt-en
 plugins/data/enwiktionary-ms-en
 plugins/data/enwiktionary-pt-en
@@ -39,6 +40,14 @@ plugins/data/jmdict-de
 plugins/data/jmdict-es
 plugins/data/kanjidic2
 plugins/data/kanjivg-components
+plugins/data/ko-frequency
+plugins/data/ko-levels
+plugins/data/ko-sentences-tatoeba-de
+plugins/data/ko-sentences-tatoeba-en
+plugins/data/ko-words
+plugins/data/ko-words-wiktionary
+plugins/data/krdict-en
+plugins/data/krdict-es
 plugins/data/lt-de-ai
 plugins/data/lt-en-ai
 plugins/data/lt-forms

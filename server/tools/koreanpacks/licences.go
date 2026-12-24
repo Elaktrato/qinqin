@@ -59,7 +59,11 @@ func meaningManifest(id, gloss, language, version string, src source) manifest {
 		Notice: "The " + language + " equivalents of the Korean words' senses from the National Institute of Korean Language's " +
 			"[Basic Korean Dictionary](" + krdictURL + ") (한국어기초사전, export of " + src.exportDate + "), shared under " +
 			"[CC BY-SA 2.0 KR](" + bySA2KRURI + "). They attach to the words of ko-words (install it first). Each sense's equivalent " +
-			"is split into meanings at its commas and semicolons; nothing was rewritten.",
+			"is split into meanings at its commas and semicolons (the export's HTML entities decoded first). A later sense that gives " +
+			"only the headword's romanization, or any sense of only \"no equivalent expression\", is left out when another sense of the word is a " +
+			"meaning (a first sense of only the romanization stays and counts as one: 씨름 \"ssireum\"), and so is a sense " +
+			"that repeats an earlier one; a few senses are reworded by qinqin's reviewed corrections (overrides.tsv in qinqin's " +
+			"server/tools/koreanpacks).",
 	}
 }
 

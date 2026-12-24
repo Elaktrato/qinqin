@@ -1,0 +1,267 @@
+category	pos	words	topics
+개념 > 모양	*		qualities
+개념 > 모양	adverb		
+개념 > 모양	*	모양,각,동그라미,동그랗다,동그래지다,둥글다,네모,네모지다,세모,세모꼴,삼각,원,직선,선,점,하트,무늬,꽃무늬,얼룩무늬,가로무늬,세로무늬,가로줄,세로줄,닮은꼴,형태	colours,qualities
+개념 > 밝기	*		qualities
+개념 > 빈도	*		time
+개념 > 색깔	*		colours
+개념 > 성질	*		qualities
+개념 > 세는 말	*		measures
+개념 > 속도	*		movement,qualities
+개념 > 수	*		numbers
+개념 > 순서	*		
+개념 > 순서	*	먼저,나중,다음,그다음,그담,이다음,다다음,이전,이후,전,후,그전,처음,첨,마지막,끝	time,numbers
+개념 > 순서	*	첫째,둘째,셋째,넷째,다섯째,여섯째,일곱째,여덟째,아홉째,열째,첫,-째,제-	numbers
+개념 > 시간	*		time
+개념 > 시간	*	가을,가을철,가을날,초가을,첫가을,늦가을,겨울,겨울철,겨울날,초겨울,늦겨울,한겨울,봄,봄철,봄날,초봄,첫봄,새봄,늦봄,여름,여름철,초여름,첫여름,늦여름,한여름,계절,사계절,철,장마철,천고마비	weather,time
+개념 > 시간	*	돌	family,festivals
+개념 > 시간	*	생일날,잔칫날	festivals,calendar
+개념 > 시간	*	오늘,어제,어저께,내일,낼,모레,그저께,그제,글피,그글피,그끄저께,그끄제,내일모레,낼모레,엊그저께,엊그제,이튿날,전날	time,calendar
+개념 > 시간	*	일요일,월요일,화요일,수요일,목요일,금요일,토요일,일,월,화,수,목,금,토,요일,평일,주중,주말,주초,일월,이월,삼월,사월,오월,유월,칠월,팔월,구월,시월,십일월,십이월,날짜,제날짜,생년월일,마감일,말일,월말,월초,연말,양력,음력,내년,내년도,내후년,작년,재작년,올해,올,금년,금년도,그해,지난해,새해,신년,지난달,이달,내달,새달,매달,매월,지난주,금주,전주,매주,일주일,황금연휴,연휴	calendar,time
+개념 > 시간	*	축제일,공휴일	festivals,calendar
+개념 > 양	*		numbers
+개념 > 온도	*		qualities
+개념 > 온도	*	영상,영하,따듯하다,온도,온도계	weather,qualities
+개념 > 위치 및 방향	*		position
+개념 > 위치 및 방향	verb	접근하다,접근되다,흘러가다,넘어가다,넘어서다,멀어지다,되돌아가다,직진하다,우회전하다,돌아서다,끼어들다,내려앉다	movement
+개념 > 위치 및 방향	verb	돌아보다	actions,thinking
+개념 > 위치 및 방향	verb	뒤집다,낮추다,어긋나다	actions
+개념 > 위치 및 방향	noun	뒷길	city
+개념 > 위치 및 방향	noun	이외	function
+개념 > 의문	*		function
+개념 > 인칭	*		function,people
+개념 > 접속	*		function
+개념 > 정도	*		qualities
+개념 > 정도	adverb		function,qualities
+개념 > 정도	adverb	아마,혹시,제발,어차피,아무튼,어쨌든,물론,비록,심지어,반드시,결코,도저히,차마,틀림없이,절대,절대로,도무지,좀처럼,아무리,적어도	function
+개념 > 정도	adverb	점차,차차,차츰,점점,서서히,수시로,이내	time
+개념 > 정도	noun	물론	function
+개념 > 정도	noun	점차	time
+개념 > 정도	noun	사망률	health,numbers
+개념 > 정도	noun	청취율	media,numbers
+개념 > 정도	noun	할인율	shopping,numbers
+개념 > 정도	noun	증가율,감소율,비율,증가량,평균,일평균,절반	numbers
+개념 > 정도	noun	영향	actions,thinking
+개념 > 정도	noun	강조,과장	communication
+개념 > 정도	noun	생략	language,actions
+개념 > 정도	noun	형성	actions
+개념 > 정도	noun	코스	travel,sports
+개념 > 지시	*		function
+개념 > 지역	*		geography,city
+개념 > 지역	*	각국,개최국,국외,남미,북미,동남아,동양,서양,섬나라,남해,동해,서해,남해안,동해안,서해안,해외,외국,우리나라,세계,국내적,전국,남부,동부,북부,서부,중부,지역,지방,수도	geography
+개념 > 지역	*	구석,데,군데,곳곳,이곳저곳,내부,공간,범위	position
+개념 > 지역	*	길가,길거리,뒷골목,골목골목,도심,중심가,대도시,교외,근교,농촌,어촌,섬마을,구역,중심지,수도권,강남,강북	city
+경제 생활 > 경제 산물	*		business,shopping
+경제 생활 > 경제 상태	*		money,business
+경제 생활 > 경제 상태	*	저렴하다,값싸다,싸구려,반값,가격대	money,shopping
+경제 생활 > 경제 수단	*		money
+경제 생활 > 경제 행위	*		money,business
+경제 생활 > 경제 행위	*	빌리다,빌려주다,꾸다	money,actions
+경제 생활 > 경제 행위	*	사다,팔다,팔리다,사고팔다,사들이다,쇼핑,쇼핑하다,구매,구매하다,구입,구입하다,충동구매,과소비,과소비하다,할인,할인되다,할인하다,대할인,세일하다,바겐세일,환불,환불하다,반품,반품하다,판매,판매되다,판매하다,매진되다,매진하다,교환,교환되다,교환하다,결제,결제하다,할부하다,공짜,무료,배송	shopping,money
+경제 생활 > 경제 행위 장소	*		shopping,city
+경제 생활 > 경제 행위 주체	*		business,work
+경제 생활 > 경제 행위 주체	*	고객,단골손님,소비자,판매자,점원,매표원	shopping,people
+경제 생활 > 경제 행위 주체	*	주인아저씨,주인집,집주인	home,people
+과학 > 과학 및 기술	*		technology,science
+과학 > 과학 및 기술	*	와이파이,다운로드,데스크톱,데이터,데이터베이스,부팅,스캐너,아이콘,아이티,업그레이드,업데이트,업로드,클릭,충전,충전기,배터리,전원,유선,케이블,시스템,화면,설치되다,설치하다,모터,안테나,스테레오,미터기	technology
+교육 > 교수 학습 주체	*		school,people
+교육 > 교수 학습 행위	*		school
+교육 > 교육 기관	*		school
+교육 > 전공과 교과목	*		school
+교육 > 학교 생활	*		school
+교육 > 학교 시설	*		school
+교육 > 학문 용어	*		science,school
+교육 > 학문 행위	*		school,thinking
+교육 > 학습 관련 사물	*		school
+동식물 > 곤충류	*		animals
+동식물 > 동물 소리	*		animals
+동식물 > 동물류	*		animals
+동식물 > 동물의 부분	*		animals
+동식물 > 동식물 행위	*		animals,plants
+동식물 > 동식물 행위	*	겨울잠,짖다	animals
+동식물 > 동식물 행위	*	날아가다,날아다니다,날아오다	movement,animals
+동식물 > 동식물 행위	*	물다	actions,body
+동식물 > 동식물 행위	*	시들다	plants
+동식물 > 식물류	*		plants
+동식물 > 식물의 부분	*		plants
+문화 > 대중 문화	*		media,arts
+문화 > 대중 문화	*	폐지,폐지되다,폐지하다	society,law
+문화 > 문학	*		arts,language
+문화 > 문화 생활 장소	*		arts,hobbies
+문화 > 문화 활동	*		arts,hobbies
+문화 > 문화 활동	*	시청	media
+문화 > 문화 활동	*	시청률	media,numbers
+문화 > 문화 활동	*	창조,창작	arts,thinking
+문화 > 문화 활동 주체	*		arts,work
+문화 > 미술	*		arts
+문화 > 예술	*		arts
+문화 > 음악	*		arts
+문화 > 전통 문화	*		culture
+사회 생활 > 교통 수단	*		transport
+사회 생활 > 교통 이용 장소	*		transport
+사회 생활 > 교통 이용 행위	*		transport
+사회 생활 > 교통 이용 행위	verb	입국하다,귀국하다	travel,movement
+사회 생활 > 교통 이용 행위	verb	이르다,헤매다	movement
+사회 생활 > 말	*		language,communication
+사회 생활 > 매체	*		media
+사회 생활 > 매체	*	디스켓,디스크,디지털,로그아웃,사이트,웹,웹사이트,유에스비,폴더,애플리케이션,어플리케이션,시디,디브이디,온라인,멀티미디어	technology
+사회 생활 > 매체	*	디지털카메라	technology,arts
+사회 생활 > 매체	*	비디오	media,technology
+사회 생활 > 매체	*	인터넷,이모티콘,소셜 네트워크 서비스	technology,communication
+사회 생활 > 사회 생활 상태	*		
+사회 생활 > 사회 생활 상태	verb		
+사회 생활 > 사회 행사	*		festivals
+사회 생활 > 사회 행사	*	동문회,동창회	school,relationships
+사회 생활 > 사회 행사	*	동호회	hobbies,relationships
+사회 생활 > 사회 행사	*	미팅,소개팅	relationships
+사회 생활 > 사회 행사	*	오리엔테이션,졸업식,입학식,엠티,개교기념일,개교식,수료식,운동회	school,festivals
+사회 생활 > 사회 행사	*	워크숍,연구회,토론회,발표회	work,communication
+사회 생활 > 사회 활동	*		
+사회 생활 > 사회 활동	verb		
+사회 생활 > 소통 수단	*		communication
+사회 생활 > 소통 수단	*	마우스,마이크,버튼,인터폰,폰,홈페이지,이메일,메신저,게시물	communication,technology
+사회 생활 > 소통 수단	*	한자,한문	language
+사회 생활 > 언어 행위	*		communication
+사회 생활 > 인간관계	*		relationships
+사회 생활 > 직업	*		work
+사회 생활 > 직위	*		work,people
+사회 생활 > 직장	*		work,business
+사회 생활 > 직장 생활	*		work
+사회 생활 > 통신 행위	*		communication
+사회 생활 > 통신 행위	*	로그인,접속,접속되다,접속하다,입력되다,입력하다,충전되다,충전하다,삭제되다,삭제하다,전화하다,통화,통화되다,통화하다,통화량,공중전화,검색,클릭하다,비밀번호,오프라인,정보화,모닝콜,복사되다,복사하다,인쇄,인쇄되다,인쇄하다	communication,technology
+사회 생활 > 통신 행위	*	배송하다,퀵서비스	shopping,communication
+사회 생활 > 통신 행위	*	번역되다,번역하다,통역하다	language,communication
+삶 > 가족 행사	*		family,festivals
+삶 > 병과 증상	*		health
+삶 > 삶의 상태	*		
+삶 > 삶의 행위	*		actions
+삶 > 약품류	*		health
+삶 > 여가 도구	*		hobbies
+삶 > 여가 도구	*	골프채,바벨,롤러스케이트,메달,물안경,수경,탁구공,에이스	sports
+삶 > 여가 도구	*	기타,플루트,노래집	arts
+삶 > 여가 도구	*	담배꽁초,담뱃갑,담뱃대,라이터	home
+삶 > 여가 시설	*		hobbies,city
+삶 > 여가 시설	*	경기장,골프장,눈썰매장,링크,볼링장,야구장,축구장,코트,탁구장,응원석	sports
+삶 > 여가 시설	*	숙박업소,숙소,여관,펜션,피서지,휴양지,특실,캠핑장,야영장,온천,해수욕장	travel
+삶 > 여가 활동	*		hobbies
+삶 > 여가 활동	*	마라톤,체조,체조하다,골프,배구,볼링,조깅하다,결승,골,월드컵,씨름,개구리헤엄,개헤엄,시합하다,비기다,스카이다이빙,래프팅,운동량,개인전	sports
+삶 > 여가 활동	*	마사지,안마	health,body
+삶 > 여가 활동	*	배낭여행,패키지여행,바캉스,피서,휴가철,체크아웃,체크인,당일치기,기념품,출국하다	travel
+삶 > 여가 활동	*	주량	drink
+삶 > 일상 행위	*		actions
+삶 > 일상 행위	*	감다,깨다,꾸다,꿈,꿈꾸다,단꿈,낮잠,늦잠,밤잠,새벽잠,새우잠,한잠,잠,자다,잠자다,잠들다,주무시다,잠버릇,깨우다,기상,기상하다,취침,취침하다,밤새다,밤새우다,외박,귀가,귀가하다,닦다,씻다,씻기다,목욕,목욕하다,목욕시키다,샤워,샤워하다,샴푸하다,세수,세수하다,세숫물,세면,세면하다,세안,세안하다,양치질,양치질하다,양치하다,칫솔질,습관,일기장,다이어리,일상생활,살아가다	routine
+삶 > 일상 행위	*	가정생활	family,routine
+삶 > 일상 행위	*	정돈	home,routine
+삶 > 일상 행위	verb	드나들다,이동되다,이동시키다,이동하다,지나다니다,지나오다,지나치다	movement
+삶 > 일상 행위	*	올라타다	movement,transport
+삶 > 일상 행위	*	떠오르다	movement,thinking
+삶 > 일상 행위	*	떠올리다	thinking
+삶 > 일상 행위	*	세일	shopping
+삶 > 일상 행위	*	삭제,입력	technology
+삶 > 일상 행위	*	열리다	plants
+삶 > 일상 행위	*	더하다	qualities
+삶 > 일상 행위	*	빚다	food,actions
+삶 > 일상 행위	*	꾸미다	home,actions
+삶 > 일상 행위	*	수납하다	home
+삶 > 일상 행위	*	세척,세정	home,actions
+삶 > 일상 행위	*	청결	qualities,health
+삶 > 일상 행위	*	나타내다	communication,actions
+삶 > 일상 행위	*	읽히다	language
+삶 > 일상 행위	*	몰다	transport,actions
+삶 > 일상 행위	*	세차,세차하다	transport
+삶 > 일상 행위	*	소일	hobbies,time
+삶 > 일상 행위	*	재활용	nature,home
+삶 > 일상 행위	*	심부름하다	family,actions
+삶 > 치료 시설	*		health,city
+삶 > 치료 행위	*		health
+삶 > 친족 관계	*		family
+스포츠 > 스포츠 전반	*		sports
+식생활 > 곡류	*		food
+식생활 > 과일	*		food
+식생활 > 맛	*		food
+식생활 > 식사 도구	*		food
+식생활 > 식사 및 조리 행위	*		food
+식생활 > 식생활 관련 장소	*		food,city
+식생활 > 식재료	*		food
+식생활 > 영양	*		food,health
+식생활 > 음료	*		drink
+식생활 > 음식	*		food
+식생활 > 조리 도구	*		food,home
+식생활 > 채소	*		food
+의생활 > 모자, 신발, 장신구	*		clothing
+의생활 > 미용 행위	*		clothing,routine
+의생활 > 옷 종류	*		clothing
+의생활 > 옷감	*		clothing
+의생활 > 옷의 부분	*		clothing
+의생활 > 의복 착용 상태	*		clothing
+의생활 > 의복 착용 행위	*		clothing
+의생활 > 의생활 관련 장소	*		city,clothing
+인간 > 감각	*		body
+인간 > 감정	*		feelings
+인간 > 능력	*		thinking,character
+인간 > 능력	*	출신	people
+인간 > 능력	*	학력	school,people
+인간 > 능력	*	체력	body,health
+인간 > 능력	*	인력,인재	work
+인간 > 능력	*	경쟁력	business
+인간 > 능력	*	완벽,완벽히,우수,우수하다,특성,부족	qualities
+인간 > 능력	*	이룩하다,극복하다,극복되다,보완하다,보완되다,좌우하다,좌우되다	actions,thinking
+인간 > 사람의 종류	*		people
+인간 > 생리 현상	*		body
+인간 > 성격	*		character
+인간 > 소리	*		communication
+인간 > 소리	*	말소리	communication,language
+인간 > 소리	*	아야	body,feelings
+인간 > 소리	*	어머나,어머머,깜짝이야,세상에,아이참,아차,아휴,아유,에구,에구구,에구머니,어이구,어이구머니,어이쿠,에잇,쳇,치,흥,우와,우아,야호,이야,으아,브라보,하하,휴,후유,악,에이,메롱,거봐	feelings,communication
+인간 > 소리	*	콜록,헉헉,끙끙,끙끙거리다,끙끙대다,끙끙하다	body
+인간 > 소리	*	콧노래,휘파람	arts,hobbies
+인간 > 신체 내부 구성	*		body
+인간 > 신체 변화	*		body
+인간 > 신체 변화	*	연령	people
+인간 > 신체 변화	*	취하다	drink,body
+인간 > 신체 부위	*		body
+인간 > 신체 행위	*		actions
+인간 > 신체에 가하는 행위	*		actions
+인간 > 용모	*		character,body
+인간 > 인지 행위	*		thinking
+인간 > 체력 상태	*		body,health
+인간 > 태도	*		
+인간 > 태도	adjective		character
+자연 > 기상 및 기후	*		weather
+자연 > 자원	*		nature
+자연 > 재해	*		nature
+자연 > 재해	*	가뭄,홍수	weather
+자연 > 재해	*	불나다,화재	law
+자연 > 지표면 사물	*		nature
+자연 > 지형	*		nature,geography
+자연 > 천체	*		nature
+정치와 행정 > 공공 기관	*		society,city
+정치와 행정 > 공공 기관	*	파출소,서,소방서,검사대	law,city
+정치와 행정 > 무기	*		law
+정치와 행정 > 사법 및 치안 주체	*		law
+정치와 행정 > 사법 및 치안 행위	*		law
+정치와 행정 > 정치 및 치안 상태	*		society
+정치와 행정 > 정치 및 행정 주체	*		society
+정치와 행정 > 정치 및 행정 행위	*		society
+정치와 행정 > 정치 및 행정 행위	*	공과금	money,home
+정치와 행정 > 정치 및 행정 행위	*	세금	money,society
+정치와 행정 > 정치 및 행정 행위	*	전쟁,입대	society,law
+정치와 행정 > 정치 및 행정 행위	*	주의보	weather,law
+종교 > 신앙 대상	*		culture
+종교 > 종교 유형	*		culture
+종교 > 종교 행위	*		culture
+종교 > 종교 활동 도구	*		culture
+종교 > 종교 활동 장소	*		culture
+종교 > 종교어	*		culture
+종교 > 종교인	*		culture
+주생활 > 가사 행위	*		home,routine
+주생활 > 건물 종류	*		home,city
+주생활 > 생활 용품	*		home
+주생활 > 주거 상태	*		home,qualities
+주생활 > 주거 지역	*		city
+주생활 > 주거 행위	*		home
+주생활 > 주거 행위	*	숙박,숙박하다,묵다,머무르다,머물다	travel
+주생활 > 주거 행위	*	외박하다	routine,home
+주생활 > 주거 행위	*	이민,이민하다	society,geography
+주생활 > 주거 형태	*		home
+주생활 > 주택 구성	*		home
