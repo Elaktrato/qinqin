@@ -7,7 +7,7 @@ to your workspace's language (today: Chinese, with tone pairs, hear the tones, m
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
 [der, die or das](#der-die-or-das-german), [conjugation](#conjugation-in-german-spanish-portuguese-russian-and-lithuanian) and translation, Russian, with
 [noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
-[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Korean and Malay with translation, and Chinese, Japanese, German, Spanish, Korean, Russian and Portuguese
+[noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean with translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -311,6 +311,26 @@ Latin America's (tomar is not shown as "chiefly Latin America"). The articles, p
 `apps/web/src/lib/features/practice/grammarData/es.json` (CC BY 4.0), reviewed by AI agents acting as native teachers
 of the Spanish of Spain (`REVIEW-es.md`), not yet by a person; the words, their forms and meanings come from your
 Spanish dictionary (`es-words`).
+
+## Malay grammar drills
+
+Two drills for a Malay workspace that need no AI key, built from the words of your cards.
+
+- **Verb prefixes** shows a verb root you study with its meaning (baca, to read) and a short sentence with a gap
+  (Adik sedang ___ buku cerita.), and you choose among four forms: the one that fits and three that do not, such as
+  the other voice (dibaca for an active sentence, membaca for a passive one), a ber- or ter- form, or a wrong sound
+  change of meN- (menbaca for membaca, mentulis for menulis). After the answer the sentence is shown whole with its
+  English. A root is found by any of its listed forms, so a card for membaca practises baca too.
+- **Counting words** shows a noun you study counted with a number and a gap (tiga ___ kucing), and you choose its
+  counting word (penjodoh bilangan) among four: orang for people, ekor for animals, buah for things in general, biji,
+  helai, batang, keping and others. Every counting word a teacher accepts for the noun counts as right, and none of
+  them is offered as a wrong choice; buah is never a wrong choice for a thing. After the answer the phrase is shown
+  whole with what the counting word counts.
+
+The sentences, the counting words and the nouns they count are in
+`apps/web/src/lib/features/practice/grammarData/ms.json` (CC BY 4.0): about 100 frequent verb roots with 183
+sentences, and 157 everyday nouns. They were written for qinqin and reviewed by AI agents acting as teachers of
+Malaysian Malay (`REVIEW-ms.md`), not yet by a person. Only the words that file lists are asked.
 
 ## Practice exams (Japanese and Chinese)
 

@@ -498,6 +498,16 @@ packs (Wiktionary via kaikki.org, CC BY-SA 4.0), which keep their own licence. *
 native teachers of the Spanish of Spain, and not yet reviewed by a person** (notes: `grammarData/REVIEW-es.md`);
 `humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
+## Practice: the Malay grammar drills
+
+`apps/web/src/lib/features/practice/grammarData/ms.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the two Malay drills: per verb root, short sentences with a gap, the prefixed form that fills it (meN-, di-,
+ber-) and three forms that do not, with an English translation; the counting words (penjodoh bilangan) with what each
+counts; and everyday nouns with every counting word accepted for them. The **project wrote it** (CC BY 4.0, credit
+"qinqin contributors, CC BY 4.0"); it takes nothing from a dictionary: the drills match it against the words of the
+learner's cards. **Reviewed by agents acting as teachers of Malaysian Malay, not yet by a person** (notes:
+`grammarData/REVIEW-ms.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
 ## Topic labels (courses, #220)
 
 `server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json`, `pt.json`, `es.json`, `ms.json` and `ko.json` (embedded in the server) give words their **topics** (49
@@ -911,7 +921,7 @@ Licences read on 2026-12-23 from each source's own pages and files.
 
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
-| **Wiktionary Malay–English** (`enwiktionary-ms-en`) | About 10,000 Malay words with their English meanings (labels such as "(colloquial)" or "(Indonesia)" kept in front; Indonesian-only, obsolete, archaic, dated and rare meanings after the others), their IPA, and short entries for form and spelling pages ("passive of makan – to eat"); for 287 frequent words a reviewed list (`server/tools/malaypacks/sense-first.tsv`) moves the everyday meaning to the front | CC BY-SA 4.0 (English Wiktionary contributors) | https://kaikki.org/dictionary/Malay/ (wiktextract extract of https://en.wiktionary.org); licence read from https://en.wiktionary.org/wiki/Wiktionary:Copyrights at build time |
+| **Wiktionary Malay–English** (`enwiktionary-ms-en`) | About 10,000 Malay words with their English meanings (labels such as "(colloquial)" or "(Indonesia)" and the heading of a grouped meaning kept in front; Indonesian-only and rare meanings after the others; obsolete, archaic and dated ones left out of a word with an everyday meaning), their IPA (phonemic, else phonetic; a stress mark added by Malay's rule where Wiktionary has none), and short entries for form and spelling pages ("passive of makan – to eat"); for 372 frequent words a reviewed list (`server/tools/malaypacks/sense-first.tsv`) moves the everyday meaning to the front | CC BY-SA 4.0 (English Wiktionary contributors) | https://kaikki.org/dictionary/Malay/ (wiktextract extract of https://en.wiktionary.org); licence read from https://en.wiktionary.org/wiki/Wiktionary:Copyrights at build time |
 | **Malay word forms** (`ms-forms`) | A form index (`forms-tsv`) that leads an affixed or doubled word to the word it is built on (mengatakan, dimakan, rumahnya, buku-buku): Wiktionary's forms and form-of pages, and qinqin's affix rules (`server/tools/malaypacks/affix.go`) run over the frequency list's and the sentences' words | CC BY-SA 4.0 (from Wiktionary; the rules qinqin's own) | the extract above |
 | **Malay word frequency (subtitles)** (`ms-frequency`) | Frequency ranks of Malay dictionary words: each listed word's count added to the word it is, else to the root `ms-forms` gives it; Indonesian-only words, names and words no dictionary has take no count | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/ms/ms_full.txt` at the commit `server/tools/malaypacks/pin.json` names; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba Malay sentences with English translations** (`ms-sentences-tatoeba-en`) | Tatoeba's Standard Malay sentences with an English translation, filed under the words through `ms-forms` (at most five a word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | https://downloads.tatoeba.org/exports/per_language/ (`zsm`, `eng`, `zsm-eng_links`) |

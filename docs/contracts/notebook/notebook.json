@@ -28,7 +28,9 @@
    "aspect-pairs": "grammar",
    "case-endings": "grammar",
    "plurals": "grammar",
-   "verb-forms": "grammar"
+   "verb-forms": "grammar",
+   "affixes": "grammar",
+   "classifiers": "words"
   },
   "defaultDrillGroup": "words"
  },
