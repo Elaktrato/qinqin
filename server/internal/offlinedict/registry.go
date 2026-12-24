@@ -211,7 +211,7 @@ func (s Store) writeInto(ctx context.Context, sub subject, dir string) (built, e
 		b.items, b.sources, err = writeStrokes(ctx, tx, sub.language, w)
 	}
 	if err != nil {
-		w.close()
+		w.abort()
 		return built{}, err
 	}
 	b.contentHash, b.chunks, b.bytes, err = w.finish()
