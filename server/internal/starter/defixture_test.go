@@ -82,8 +82,8 @@ func TestWriteGermanFixture(t *testing.T) {
 // The German set names every word by its key, which is the form it writes (German entries are keyed by their written
 // form, so the noun Essen and the verb essen stay apart), promises the picture of that key, carries an English and a
 // Croatian review gloss (German is learnt with either) and no reading, uses each gloss once, and every word has a
-// meaning in the English pack and in a Croatian one. Every noun (a capitalised form) has an article line whose first
-// article, the one a Starter front shows (der Hund), is the same in every pack that gives one.
+// meaning in the English pack and in a Croatian one. Every noun (a capitalised form) has an article line in the English
+// pack and in a Croatian one, and its first article, the one a Starter front shows (der Hund), is the same in every pack.
 func TestGermanSetNamesItsKeysArticlesAndBothMeanings(t *testing.T) {
 	set := shippedSet(t, "de")
 	type line struct {
@@ -96,6 +96,7 @@ func TestGermanSetNamesItsKeysArticlesAndBothMeanings(t *testing.T) {
 	}
 	meaning := map[string]map[string]bool{}
 	article := map[string]map[string]bool{}
+	lined := map[string]map[string]bool{} // pack -> forms with an article line
 	for _, p := range deFixturePacks {
 		raw, err := os.ReadFile(filepath.Join(deFixture, p.dir, p.file))
 		if err != nil {
@@ -108,6 +109,7 @@ func TestGermanSetNamesItsKeysArticlesAndBothMeanings(t *testing.T) {
 			t.Fatal(err)
 		}
 		meaning[p.dir] = map[string]bool{}
+		lined[p.dir] = map[string]bool{}
 		for _, e := range body.Entries {
 			if len(e.Glosses) > 0 {
 				meaning[p.dir][e.Written] = true
@@ -116,6 +118,7 @@ func TestGermanSetNamesItsKeysArticlesAndBothMeanings(t *testing.T) {
 				if r.Type != "article" {
 					continue
 				}
+				lined[p.dir][e.Written] = true
 				first := strings.FieldsFunc(r.Value, func(c rune) bool { return c == ' ' || c == '/' || c == ',' })
 				if len(first) > 0 {
 					if article[e.Written] == nil {
@@ -152,8 +155,15 @@ func TestGermanSetNamesItsKeysArticlesAndBothMeanings(t *testing.T) {
 		if !meaning["dewiktionary-hr"][w.Form] && !meaning["de-hr-ai"][w.Form] {
 			t.Errorf("%s: no Croatian meaning", w.Form)
 		}
-		if noun := unicode.IsUpper([]rune(w.Form)[0]); noun && len(article[w.Form]) != 1 {
+		if !unicode.IsUpper([]rune(w.Form)[0]) {
+			continue
+		}
+		if len(article[w.Form]) != 1 {
 			t.Errorf("%s: first articles %v, want one", w.Form, article[w.Form])
+		}
+		// A workspace may have only the English or only the Croatian meanings installed: each must give the article.
+		if !lined["enwiktionary-de-en"][w.Form] || (!lined["dewiktionary-hr"][w.Form] && !lined["de-hr-ai"][w.Form]) {
+			t.Errorf("%s: wants an article line in the English pack and in a Croatian one", w.Form)
 		}
 	}
 }

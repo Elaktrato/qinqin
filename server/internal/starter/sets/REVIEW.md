@@ -578,7 +578,7 @@ dictionary (`Katze`, `essen`; the noun Essen and the verb essen stay apart), wit
 gloss (`glossHr`): German is learnt here with English meanings (`enwiktionary-de-en`) or Croatian ones
 (`dewiktionary-hr`, `de-hr-ai`), and every word has a meaning in both. The pictures reuse the other sets' concepts for
 the same meanings. A noun's Starter front shows the first article of its article line (`dewiktionary-hr` merges
-regional and homograph genders into one line, der/das Teller, der/die Hut, whose first article is the standard one;
+regional and homograph genders into one line, der/das Tee, der/die Hut, whose first article is the standard one;
 `TestGermanSetNamesItsKeysArticlesAndBothMeanings` checks the first article is the same in every pack).
 
 **How it was made.** The builder drafted 159 words from the Spanish set's order and the German glosses of the other
@@ -594,7 +594,7 @@ racquet), blau the Mulberry blue, Kuchen a plain cake (E0C7; the birthday cake i
 Dropped: Wurst (its second English sense is vulgar), Wassermelone, Traube, Motorrad, Affe, Löwe, Straßenbahn, Gitarre,
 Kugelschreiber. Added: Toilette, Bahnhof, arbeiten, Salz, Frühling, Herbst; the adjudicator's Messer and weiß were
 swapped by the builder for Zeitung and Ente (their first English meanings, above). Kept: Sohn and Tochter (the family
-pictures every set uses), Lehrer, laufen ("to run, to walk"), Bär, Schwein.
+pictures every set uses), laufen ("to run, to walk"), Bär, Schwein.
 
 **Dictionary follow-ups** (data work, not set changes; full list in the adjudicator's notes): Croatian first meanings
 that name the wrong thing (Fuß noga before stopalo, so it clashes with Bein; Glas staklo before čaša; Tasche džep
@@ -602,4 +602,7 @@ before torba; null nikakav before nula), non-standard Croatian first (braon, muz
 "dјečak" with a Cyrillic ј; English first meanings (Glas the material, Uhr "o'clock", Kuchen "pie", Fleisch "flesh",
 Messer, weiß); slang and political senses on beginner words (Ei, schlafen, Schnee, Wurst, blau "drunk", braun); Reis's
 article line lists the plural die Reise. Wurst, Polizist, Student, Taxi and Zucker are
-candidates for a later round.
+candidates for a later round. After the code review the builder swapped Lehrer and Teller for Polizist and Schal:
+English Wiktionary gives them no article line, so an English-meaning workspace would show them bare (the test now
+requires an article line in the English pack and in a Croatian one for every noun); they come back when the English
+pack carries their articles.

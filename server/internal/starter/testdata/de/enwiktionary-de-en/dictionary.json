@@ -294,7 +294,6 @@
     {"glosses":["pocket"],"kind":"word","readings":[{"type":"article","value":"die Tasche, die Taschen"},{"type":"ipa","value":"/ˈtaʃə/"}],"written":"Tasche"},
     {"glosses":["tea (drink made by infusing parts of a plant, especially leaves or buds of Camellia sinensis, in water)"],"kind":"word","readings":[{"type":"article","value":"der Tee"},{"type":"ipa","value":"/teː/"}],"written":"Tee"},
     {"glosses":["(golf) tee"],"kind":"word","readings":[{"type":"article","value":"der Tee"},{"type":"ipa","value":"/teː/"}],"written":"Tee"},
-    {"glosses":["plate, dish"],"kind":"word","readings":[{"type":"ipa","value":"/ˈtɛ.lɐ/"}],"written":"Teller"},
     {"glosses":["toilet"],"kind":"word","readings":[{"type":"article","value":"die Toilette, die Toiletten"},{"type":"ipa","value":"/to̯aˈlɛtə/"}],"written":"Toilette"},
     {"glosses":["(dated, higher register) toilette (one's style of dressing; grooming)"],"kind":"word","readings":[{"type":"article","value":"die Toilette, die Toiletten"},{"type":"ipa","value":"/to̯aˈlɛtə/"}],"written":"Toilette"},
     {"glosses":["tomato (plant, fruit of this plant)"],"kind":"word","readings":[{"type":"article","value":"die Tomate, die Tomaten"},{"type":"ipa","value":"/toˈmaːtə/"}],"written":"Tomate"},
@@ -350,6 +349,8 @@
     {"glosses":["(transitive) to sift; to sieve"],"kind":"word","readings":[{"type":"ipa","value":"/ˈziːbən/"}],"written":"sieben"},
     {"glosses":["(cardinal number) nine"],"kind":"word","readings":[{"type":"ipa","value":"/nɔʏ̯n/"}],"written":"neun"},
     {"glosses":["strawberry"],"kind":"word","readings":[{"type":"article","value":"die Erdbeere, die Erdbeeren"},{"type":"ipa","value":"/ˈeːɐ̯t.beːʁə/"}],"written":"Erdbeere"},
+    {"glosses":["scarf"],"kind":"word","readings":[{"type":"article","value":"der Schal, die Schals"},{"type":"ipa","value":"/ʃaːl/"}],"written":"Schal"},
+    {"glosses":["(less common) shawl"],"kind":"word","readings":[{"type":"article","value":"der Schal, die Schals"},{"type":"ipa","value":"/ʃaːl/"}],"written":"Schal"},
     {"glosses":["(cardinal number) ten (numerical value represented in Arabic numerals as 10)"],"kind":"word","readings":[{"type":"ipa","value":"/t͡seːn/"}],"written":"zehn"},
     {"glosses":["hospital"],"kind":"word","readings":[{"type":"article","value":"das Krankenhaus, die Krankenhäuser"},{"type":"ipa","value":"/ˈkʁaŋkn̩ˌhaʊ̯s/"}],"written":"Krankenhaus"},
     {"glosses":["aeroplane"],"kind":"word","readings":[{"type":"article","value":"das Flugzeug, die Flugzeuge"},{"type":"ipa","value":"/ˈfluːkt͡sɔʏ̯k/"}],"written":"Flugzeug"},
@@ -444,9 +445,9 @@
     {"glosses":["(archaic) tidings, news"],"kind":"word","readings":[{"type":"article","value":"die Zeitung, die Zeitungen"},{"type":"ipa","value":"/ˈt͡saɪ̯tʊŋ/"}],"written":"Zeitung"},
     {"glosses":["pencil (writing utensil with a graphite shaft)"],"kind":"word","readings":[{"type":"article","value":"der Bleistift, die Bleistifte"},{"type":"ipa","value":"/ˈblaɪ̯ʃtɪft/"}],"written":"Bleistift"},
     {"glosses":["refrigerator"],"kind":"word","readings":[{"type":"article","value":"der Kühlschrank, die Kühlschränke"},{"type":"ipa","value":"/ˈkyːlˌʃʁaŋk/"}],"written":"Kühlschrank"},
+    {"glosses":["police officer (male or female); policeman"],"kind":"word","readings":[{"type":"article","value":"der Polizist, die Polizisten"},{"type":"ipa","value":"/poliˈt͡sɪst/"}],"written":"Polizist"},
     {"glosses":["carrot"],"kind":"word","readings":[{"type":"article","value":"die Karotte, die Karotten"},{"type":"ipa","value":"/kaˈrɔtə/"}],"written":"Karotte"},
     {"glosses":["present, gift"],"kind":"word","readings":[{"type":"article","value":"das Geschenk, die Geschenke"},{"type":"ipa","value":"/ɡəˈʃɛŋk/"}],"written":"Geschenk"},
-    {"glosses":["umbrella (used for protection against rain)"],"kind":"word","readings":[{"type":"article","value":"der Regenschirm, die Regenschirme"},{"type":"ipa","value":"[ˈʁeːɡn̩ʃɪɐ̯m]"}],"written":"Regenschirm"},
-    {"glosses":["agent noun of lehren: one who teaches, teacher, instructor, especially a school teacher"],"kind":"word","written":"Lehrer"}
+    {"glosses":["umbrella (used for protection against rain)"],"kind":"word","readings":[{"type":"article","value":"der Regenschirm, die Regenschirme"},{"type":"ipa","value":"[ˈʁeːɡn̩ʃɪɐ̯m]"}],"written":"Regenschirm"}
   ]
 }
