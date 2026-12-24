@@ -124,7 +124,7 @@ func (s *adminAPI) handleAdminDashboard(w http.ResponseWriter, r *http.Request) 
 	if sum, ok := s.recentCounts(*s.requestView(r), s.now()); ok {
 		out.Health = sum
 	} else {
-		hr := s.quickHealth(r, nil)
+		hr := s.quickHealth(r, s.test.healthDial)
 		if ctx.Err() != nil {
 			return
 		}
