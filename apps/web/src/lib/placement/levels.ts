@@ -3,6 +3,7 @@
 // session (the decks view shares them). Unit filter as the level decks: a
 // character scheme yields characters, every other scheme words.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { EntryBase, Scheme } from '#lib/api/types.ts';
 import type { LevelItemsCache } from '#lib/context/caches.ts';
 import { loadLevelItems } from '#lib/features/flashcards/decks/systemDeckItems.ts';
@@ -28,10 +29,6 @@ export async function loadSchemeLevels(cache: LevelItemsCache, scheme: Scheme): 
 	return { levels, entries };
 }
 
-function primary(code: string): string {
-	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
-
 /**
  * declarableSchemes: the installed schemes of a language that can place a
  * learner: a real level list, never a bundled sample. Jōyō grades stay (grade 3
@@ -42,7 +39,7 @@ function primary(code: string): string {
  */
 export function declarableSchemes(language: string, schemes: readonly Scheme[]): Scheme[] {
 	const real = schemes.filter(
-		(s) => primary(s.language) === primary(language) && s.levels.length > 0 && !isSampleScheme(s)
+		(s) => primaryLanguage(s.language) === primaryLanguage(language) && s.levels.length > 0 && !isSampleScheme(s)
 	);
 	return [...real.filter((s) => s.unit !== 'character'), ...real.filter((s) => s.unit === 'character')];
 }

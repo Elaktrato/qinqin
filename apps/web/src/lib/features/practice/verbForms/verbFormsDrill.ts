@@ -4,6 +4,7 @@
 // bases' conjugation tables; the drill data (grammarData/pt.json) gives the tenses, the person cues and the verbs left
 // out. A Spanish verb (#207) is asked the same way with the six persons of Spain (grammarData/es.json).
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { loadEntryBases } from '#lib/api/entryBases.ts';
 import { t } from '#lib/i18n/index.ts';
 import { drillAppliesTo } from '../applies';
@@ -24,7 +25,7 @@ export const verbFormsDrill: DrillDef = {
 	},
 	// A Spanish workspace's description names its own endings, persons and tenses (#207).
 	describe: (language) =>
-		language.trim().toLowerCase().split(/[-_]/)[0] === 'es'
+		primaryLanguage(language) === 'es'
 			? t('practice.verbForms.descriptionEs')
 			: t('practice.verbForms.description'),
 	appliesTo: drillAppliesTo(VERB_FORMS_DRILL),

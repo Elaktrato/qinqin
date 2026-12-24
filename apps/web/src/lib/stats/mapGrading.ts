@@ -4,6 +4,7 @@
 // With a pack grading the map shows only the pack's characters unless `includeOutside`, and only the levels of the
 // pack's study set (`levels[packId]`, level ords; absent = every level). Pure, so the rule is tested on the fixture.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { Scheme } from '#lib/api/types.ts';
 import { groupOptions, type GroupKey } from '#lib/studycore/charGroups.ts';
 
@@ -38,10 +39,6 @@ const DEFAULT_PACKS: Readonly<Record<string, readonly string[]>> = {
 const DEFAULT_PREFIX: Readonly<Record<string, string>> = { ja: 'jlpt-', zh: 'hsk-' };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
-
-function primarySubtag(code: string): string {
-	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
 
 function isGrading(value: unknown): value is string {
 	return typeof value === 'string' && (BUILT_IN.has(value) || (value.startsWith(PACK) && value.length > PACK.length));
@@ -102,7 +99,7 @@ export function resolveGrading(
 	const options = gradingOptions(language, schemes);
 	if (options.length === 0) return null;
 	if (stored.grading !== null && options.some((o) => o.value === stored.grading)) return stored.grading;
-	const lang = primarySubtag(language);
+	const lang = primaryLanguage(language);
 	const packs = options.filter((o) => o.scheme !== null);
 	for (const id of DEFAULT_PACKS[lang] ?? []) {
 		if (packs.some((o) => o.value === `${PACK}${id}`)) return `${PACK}${id}`;

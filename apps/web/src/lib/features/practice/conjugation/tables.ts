@@ -8,6 +8,7 @@
 // mark, and without the stress marks of Russian (and ё as е) or the accent marks of Lithuanian; the letters' own marks
 // (Spanish and Portuguese accents, ą, ė, ü) count.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { EntryBaseRow } from '#lib/api/types.ts';
 import { foldedPersonsOf, parseConjugation, pronounsOf, type Person } from '#lib/entry/inflection.ts';
 import { hangulJamo } from '#lib/languages/hangul.ts';
@@ -47,8 +48,6 @@ export interface TableItemData {
 	mode: ConjugationMode;
 }
 
-const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/)[0];
-
 /**
  * foldTyped: what a typed answer and a form of `language` are compared as: NFC, lower case, white space collapsed, no
  * final . or ! (the German imperative's geh!), without the in-word marks the language's profile folds (Russian stress,
@@ -57,9 +56,9 @@ const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/
 export function foldTyped(language: string, text: string): string {
 	// Korean: Hangul typed as separate letters (ㅁㅓㄱㅇㅓㅇㅛ, ㅇㅗㅏㅇㅛ) compares as the syllables it spells, a compound
 	// vowel or final cluster as its two keys; spaces never count.
-	if (primary(language) === 'ko') return jamoKeys(hangulJamo(text.normalize('NFC'))).replace(/[\s.!]+/gu, '');
+	if (primaryLanguage(language) === 'ko') return jamoKeys(hangulJamo(text.normalize('NFC'))).replace(/[\s.!]+/gu, '');
 	const stripped = stripReading(language, text.normalize('NFC'));
-	return (primary(language) === 'ru' ? foldYo(stripped) : stripped)
+	return (primaryLanguage(language) === 'ru' ? foldYo(stripped) : stripped)
 		.toLowerCase()
 		.replace(/[\u2019\u02bc]/gu, "'")
 		.replace(/\s+/gu, ' ')
@@ -100,7 +99,7 @@ export function tableWord(
 		id,
 		written: wordStress(base.written, base.readings) ?? base.written,
 		gloss,
-		language: primary(language),
+		language: primaryLanguage(language),
 		tenses
 	};
 }

@@ -4,6 +4,7 @@
 // entry bases; the drill data (grammarData/pt.json) gives the articles and the words left out. A Spanish noun (#207)
 // is asked the same way, the plural article los or las before the gap (grammarData/es.json).
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { loadEntryBases } from '#lib/api/entryBases.ts';
 import { t } from '#lib/i18n/index.ts';
 import { drillAppliesTo } from '../applies';
@@ -24,9 +25,7 @@ export const pluralsDrill: DrillDef = {
 	},
 	// A Spanish workspace's description names its own endings, persons and tenses (#207).
 	describe: (language) =>
-		language.trim().toLowerCase().split(/[-_]/)[0] === 'es'
-			? t('practice.plurals.descriptionEs')
-			: t('practice.plurals.description'),
+		primaryLanguage(language) === 'es' ? t('practice.plurals.descriptionEs') : t('practice.plurals.description'),
 	appliesTo: drillAppliesTo(PLURALS_DRILL),
 	items: async ({ session, workspace, history }): Promise<DrillItem[]> => {
 		const ids = studiedNounIds(history, false);

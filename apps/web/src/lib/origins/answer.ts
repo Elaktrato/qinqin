@@ -2,6 +2,7 @@
 // with its components' entries and its source, and the view the origin section draws from it. The decode is
 // lenient: unknown keys are ignored, and anything malformed is no origin (the page then shows nothing).
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import type { MessageKey } from '#lib/i18n/index.ts';
 import { decodeOrigin, originPageUrl, type CharacterOrigin, type OriginKind, type OriginRole } from './origin';
 
@@ -101,10 +102,6 @@ export interface OriginView {
 	license: string;
 }
 
-function primary(language: string): string {
-	return language.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
-
 /**
  * originView is what the origin section shows for `origin` on the entry `entry` (its headword and language).
  * `links: false` leaves the component links out (a course card stays in its lesson).
@@ -126,7 +123,9 @@ export function originView(
 		text: origin.text,
 		shownFor: origin.char !== entry.written ? origin.char : null,
 		otherLanguage:
-			primary(origin.source.language) !== primary(entry.language) ? primary(origin.source.language) : null,
+			primaryLanguage(origin.source.language) !== primaryLanguage(entry.language)
+				? primaryLanguage(origin.source.language)
+				: null,
 		page: originPageUrl(origin.char, origin.source.section),
 		license: origin.source.license
 	};

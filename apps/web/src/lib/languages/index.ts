@@ -1,3 +1,4 @@
+import { primaryLanguage } from './primary';
 import { profileOf } from './profiles';
 import type { Language, Workspace } from '#lib/api/types.ts';
 import { getLanguage } from '#lib/i18n/index.ts';
@@ -18,11 +19,6 @@ export interface LanguageInfo {
  */
 export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'pt' | 'lt' | 'my' | 'kr' | 'globe';
 
-/** primarySubtag returns the lowercased language part of a code (`zh` of `zh-TW`). */
-function primarySubtag(code: string): string {
-	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
-
 /**
  * languageLabel names a language code for people (`ja` → "Japanese"),
  * via Intl.DisplayNames in `locale` (the interface language by default).
@@ -38,7 +34,7 @@ export function languageLabel(code: string, locale: string = getLanguage()): str
  * well beyond one state; #709, plan ruling 8.8); anything unknown gets a globe.
  */
 export function flagFor(code: string): FlagKind {
-	switch (primarySubtag(code)) {
+	switch (primaryLanguage(code)) {
 		case 'zh':
 			return 'cn';
 		case 'ja':

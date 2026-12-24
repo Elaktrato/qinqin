@@ -1,6 +1,7 @@
 // The look-alike drill's rules (#228; docs/contracts/lookalikes/): a set's key is its members in order (未末); the set
 // files (lookAlikes/data, written for the project, CC BY-SA 4.0) and their first problem; which sets a learner practises;
 // the mode of a question, the word with a gap of a choose question and an answer's grade and event payload.
+import { primaryLanguage } from '#lib/languages/primary.ts';
 
 /** The drill id (docs/contracts/drills/). */
 export const LOOK_ALIKES_DRILL = 'look-alikes';
@@ -280,11 +281,6 @@ export function parseSetsFile(file: unknown): SetsFile | null {
 	return { language: f.language, characters, sets };
 }
 
-/** The primary subtag of a language code (`zh-Hant` → `zh`). */
-function primary(language: string): string {
-	return language.trim().toLowerCase().split(/[-_]/)[0] ?? '';
-}
-
 /** chineseScript: the script a Chinese workspace reads (`zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` → Hant), else Hans. */
 export function chineseScript(language: string): ChineseScript {
 	return /^zh[-_](hant|tw|hk|mo)\b/i.test(language.trim()) ? 'Hant' : 'Hans';
@@ -301,7 +297,7 @@ export function isKanaSet(set: Pick<LookAlikeSet, 'members'>): boolean {
  * character at a time), once; a Chinese set only in the workspace's script (`Hans`/`Hant` or unmarked).
  */
 export function candidateSets(file: SetsFile, language: string, studied: readonly string[]): LookAlikeSet[] {
-	if (primary(language) !== file.language) return [];
+	if (primaryLanguage(language) !== file.language) return [];
 	const script = chineseScript(language);
 	const usable = file.sets.filter((s) => s.script === undefined || s.script === script);
 	const out: LookAlikeSet[] = [];
@@ -325,7 +321,7 @@ export function modeFor(answers: number): LookAlikeMode {
 
 /** The example word a workspace reads: the traditional form in a Hant workspace where there is one. */
 export function exampleWord(c: LookAlikeCharacter, language: string): string {
-	if (c.kind === 'hanzi' && chineseScript(language) === 'Hant' && primary(language) === 'zh')
+	if (c.kind === 'hanzi' && chineseScript(language) === 'Hant' && primaryLanguage(language) === 'zh')
 		return c.example.hant ?? c.example.word;
 	return c.example.word;
 }

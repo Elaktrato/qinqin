@@ -5,6 +5,7 @@
 // (CC BY-SA 4.0) and reviewed by agents acting as teachers of Malaysian Malay (REVIEW-ms.md). A file with a problem is
 // never used: the drills then have no items.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { GAP } from './drillData';
 
 /** One sentence of a verb root: the gap's form and three wrong ones. */
@@ -126,6 +127,6 @@ export function parseMalayDrills(raw: unknown): MalayDrillData | null {
 
 /** loadMalayDrills: the Malay drill data for a workspace language, or null for another language. */
 export async function loadMalayDrills(language: string): Promise<MalayDrillData | null> {
-	if (language.trim().toLowerCase().split(/[-_]/)[0] !== 'ms') return null;
+	if (primaryLanguage(language) !== 'ms') return null;
 	return parseMalayDrills((await import('./ms.json')).default);
 }

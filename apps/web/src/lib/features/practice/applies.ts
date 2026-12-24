@@ -2,16 +2,17 @@
 // only while a drill applies (lib/features/index.ts), and the frame reads that on every page, so it must not load the
 // drills' questions, items and words. Each drill's definition takes its `appliesTo` from here (a test checks it).
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { hasConjugationSettings } from '#lib/exercises/conjugationSettings.ts';
 import { hasToneSettings } from '#lib/exercises/toneSettings.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
 import { DRILL_IDS } from '#lib/studycore/drills.ts';
 
-const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/)[0];
 const japanese = (language: string) => language === 'ja';
 // A language with a profile of its own (not the fallback): the segmenter and the voices know it.
 const profiled = (language: string) => profileOf(language).code !== '*';
-const chineseOrJapanese = (language: string) => primary(language) === 'zh' || primary(language) === 'ja';
+const chineseOrJapanese = (language: string) =>
+	primaryLanguage(language) === 'zh' || primaryLanguage(language) === 'ja';
 // Translation exercises: the languages the AI review is written for (the profile's `translation`).
 const translated = (language: string) => profileOf(language).translation;
 

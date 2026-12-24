@@ -9,7 +9,8 @@
 	import { dictionaryHint } from '#lib/languages/coverage.ts';
 	import { languageLabel, usesHan } from '#lib/languages/index.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
-	import { primaryLanguage, radicalTable } from '#lib/radicals/kangxi.ts';
+	import { primaryLanguage } from '#lib/languages/primary.ts';
+	import { radicalTable } from '#lib/radicals/kangxi.ts';
 	import { buildIndex, isEmpty, lookup, pickerParts, RESULT_CAP, type Selection } from '#lib/radicals/lookup.ts';
 	import {
 		selectionChips,

@@ -5,6 +5,7 @@
 // else its meaning language, else the interface language, else English), and a lesson run is recorded under the point
 // of the group's source pack, so switching keeps the progress, the reviews and a course's or a class's done marks.
 
+import { primaryLanguage } from '#lib/languages/primary.ts';
 import { grammarPoint } from '#lib/studycore/grammarRuns.ts';
 
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). */
@@ -21,7 +22,7 @@ const LANGUAGE = /^[a-z]{2,3}$/;
 
 /** primary: the lower-case primary subtag of a language tag ("pt-PT" is "pt"); "" when it is none. */
 function primary(tag: string | null | undefined): string {
-	const p = (tag ?? '').trim().toLowerCase().split(/[-_]/)[0] ?? '';
+	const p = primaryLanguage(tag ?? '');
 	return LANGUAGE.test(p) ? p : '';
 }
 
