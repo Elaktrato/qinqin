@@ -14,8 +14,8 @@ Explanations in English and Croatian. Format: `docs/contracts/courses/README.md`
   published word list. The rules, amounts and deadlines described (sick notes and the eAU, Kindergeld, Elterngeld,
   the Rundfunkbeitrag, registration and the tax ID, notice periods, holiday, deposits) were checked on official and
   news sources at the time of writing (December 2026) and may change.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers, not yet by a person.
 

@@ -4,7 +4,7 @@
 section of 30 units, 50 reading texts with English and German translations) was written for qinqin by an AI model.
 The author checked it in two passes acting as Korean teachers, and **it was reviewed by agents acting as native-speaker
 teachers (a Seoul teacher of Korean and a German teacher of Korean, independent agents given only the course content),
-not yet by a person** (independent rounds 1 to 3 below). The manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
+not yet by a person** (independent rounds 1 to 3 below). The manifest's attribution and notice say so. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

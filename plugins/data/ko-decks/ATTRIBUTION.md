@@ -12,8 +12,8 @@ German speakers (27).
 - **Reviewed by agents acting as native-speaker teachers (a Korean teacher of adult learners and, for the German
   notes and the false friends, a German teacher and translator who knows Korean), not yet by a person** (`REVIEW.md`).
   Corrections are welcome.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International), https://creativecommons.org/licenses/by/4.0/,
-  see `LICENSE`. Credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin.
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International), https://creativecommons.org/licenses/by-sa/4.0/,
+  see `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin.
 
 ## What the pack holds, and what it shows from other packs
 

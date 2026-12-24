@@ -1,7 +1,7 @@
 # Grammar diagrams — review notes (#276)
 
 The 41 diagrams in `authored/diagrams.json` (one example per N5 lesson, merged into `lessons.json` by
-`scripts/build-grammar-pack.mjs`) were written for qinqin (CC BY 4.0) and reviewed on 2026-11-28 by two agents acting
+`scripts/build-grammar-pack.mjs`) were written for qinqin (CC BY-SA 4.0) and reviewed on 2026-11-28 by two agents acting
 as native Japanese teachers, each given the role definitions, the format rules and every diagram with its sentence,
 translation and lesson. **Reviewed by agents, not yet by a person**; corrections are welcome.
 

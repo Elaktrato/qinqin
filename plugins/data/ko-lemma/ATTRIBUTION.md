@@ -16,4 +16,4 @@ nouns, pronouns and numerals for a noun. Every sample conjugated form of the Bas
   vowel and a consonant, the 아/어 form and its contractions, the irregular classes, the endings). No rules were copied
   from other lemmatizers or from grammar books; the Basic Korean Dictionary (CC BY-SA 2.0 KR) was used only to test the
   rules, nothing of it is in the table.
-- Licence: CC BY 4.0 (`LICENSE`). Credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin
+- Licence: CC BY-SA 4.0 (`LICENSE`). Credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin

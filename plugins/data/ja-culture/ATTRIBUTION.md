@@ -15,8 +15,8 @@ Format: `docs/contracts/courses/README.md` (`kind: "special"`).
   phrases, sayings and the Bashō haiku quoted (古池や蛙飛びこむ水の音, 17th century) are common Japanese usage or in
   the public domain. Facts that change (public holidays, payment figures, the age of adulthood) were checked against
   official sources in December 2026 and are marked "at the time of writing" where they may move.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers, not yet by a person.
 

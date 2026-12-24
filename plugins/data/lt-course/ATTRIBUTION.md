@@ -9,8 +9,8 @@ about B1 (#206; format: `docs/contracts/courses/README.md`).
   of the grammar lessons, the words the fill leaves out, the checkpoints, the start section's notes and checks, the
   reading texts and their English translations are original; nothing was copied or paraphrased from a textbook, a
   course, a website or a published word list.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers of Lithuanian, not yet by a person (`REVIEW.md`).
 
@@ -25,7 +25,7 @@ about B1 (#206; format: `docs/contracts/courses/README.md`).
   bomba, laptopas), a spelling a course should not teach (labanaktis for labanakt) and a word whose dictionary entry
   gives the wrong first meaning (pati, entered as a noun "wife"). The list is the project's choice of single words,
   not a copy of the level list.
-- The grammar points are lesson ids of the bundled `lt-grammar` pack (English explanations, CC BY 4.0, the project's
+- The grammar points are lesson ids of the bundled `lt-grammar` pack (English explanations, CC BY-SA 4.0, the project's
   own); the start section opens its letters and accents lessons.
 - The levels are estimates ("≈ A1"), not official levels.
 - The texts carry no stress marks: the reading shows each word's stress from the installed dictionary packs.

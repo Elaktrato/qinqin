@@ -1,6 +1,6 @@
 // The look-alike drill (#228, drill id `look-alikes`; docs/contracts/lookalikes/): sets of characters learners confuse
 // (未/末, 己/已/巳, シ/ツ/ソ/ン), each set an item with its own schedule. A set is practised once one of its members is in
-// the learner's study (Japanese kana sets always). The sets are bundled (lookAlikes/data, CC BY 4.0, reviewed by
+// the learner's study (Japanese kana sets always). The sets are bundled (lookAlikes/data, CC BY-SA 4.0, reviewed by
 // agents acting as teachers) and loaded when the drill needs them.
 
 import { t } from '#lib/i18n/index.ts';

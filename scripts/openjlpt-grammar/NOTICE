@@ -1,7 +1,7 @@
 overlaps.tsv (which OpenJLPT grammar point teaches the same point as which lesson of qinqin's ja-grammar pack) and
 pin.json (the OpenJLPT commit and the SHA-256 of the grammar files the pack is built from) were written for qinqin by
-the project and are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): credit
-"qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin". The full legal code is
+the project and are released under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0): credit
+"qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin". The full legal code is
 plugins/data/ja-lemma/LICENSE. They hold ids and hashes only, no OpenJLPT text.
 
 corrections.json (qinqin's corrections of OpenJLPT translations) quotes the OpenJLPT translations it replaces and is

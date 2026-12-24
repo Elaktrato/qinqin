@@ -3,7 +3,7 @@
 // gender (the gender drill's choices, o and a or el and la, and the plural drill's os and as or los and las), the tenses
 // the verb drill asks and one cue per tense and person (`___` the gap), and the words the drills leave out (in all of
 // them or in one). One parser reads both files; a language's spec says which persons its verb drill teaches (Portuguese
-// leaves out vós, Spain's Spanish teaches vosotros). Written for the project (CC BY 4.0) and reviewed by agents acting as
+// leaves out vós, Spain's Spanish teaches vosotros). Written for the project (CC BY-SA 4.0) and reviewed by agents acting as
 // native teachers (REVIEW-pt.md, REVIEW-es.md). A file with a problem is never used: the drills then have no items. The
 // words, genders, plurals and tables come from the installed pt-words or es-words at run time.
 

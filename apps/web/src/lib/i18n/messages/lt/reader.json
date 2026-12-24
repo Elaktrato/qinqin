@@ -517,7 +517,7 @@
 	"reader.source.results": "{count, plural, one {# rezultatas} few {# rezultatai} many {# rezultato} other {# rezultatų}}",
 	"reader.sources.allLanguages": "Rodyti visas kalbas",
 	"reader.sources.already": "„{title}“ jau yra šioje bibliotekoje.",
-	"reader.sources.attribution": "Skaitiniai pagal lygį, parašyti qinqin (CC BY 4.0). Tekstai iš Aozora Bunko (tik viešojo naudojimo kūriniai) ir Project Gutenberg (viešojo naudojimo JAV).",
+	"reader.sources.attribution": "Skaitiniai pagal lygį, parašyti qinqin (CC BY-SA 4.0). Tekstai iš Aozora Bunko (tik viešojo naudojimo kūriniai) ir Project Gutenberg (viešojo naudojimo JAV).",
 	"reader.sources.back": "Atgal į biblioteką",
 	"reader.sources.backToSuggestions": "Atgal į pasiūlymus",
 	"reader.sources.chooseWorkspace": "Pasirinkite darbo sritį, kad pamatytumėte pasiūlymus.",

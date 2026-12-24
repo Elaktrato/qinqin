@@ -501,7 +501,7 @@
 	"reader.source.results": "{count, plural, one {# rezultat} few {# rezultata} other {# rezultata}}",
 	"reader.sources.allLanguages": "Prikaži sve jezike",
 	"reader.sources.already": "„{title}“ već je u ovoj knjižnici.",
-	"reader.sources.attribution": "Stupnjevana štiva napisana za qinqin (CC BY 4.0). Tekstovi iz zbirki Aozora Bunko (samo djela u javnom vlasništvu) i Project Gutenberg (javno vlasništvo u SAD-u).",
+	"reader.sources.attribution": "Stupnjevana štiva napisana za qinqin (CC BY-SA 4.0). Tekstovi iz zbirki Aozora Bunko (samo djela u javnom vlasništvu) i Project Gutenberg (javno vlasništvo u SAD-u).",
 	"reader.sources.back": "Natrag u knjižnicu",
 	"reader.sources.backToSuggestions": "Natrag na prijedloge",
 	"reader.sources.chooseWorkspace": "Odaberi radni prostor da vidiš prijedloge.",

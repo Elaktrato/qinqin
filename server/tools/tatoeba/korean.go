@@ -78,12 +78,12 @@ func buildKorean(c filedConfig) error {
 
 // The Korean packs' licence and credits: the sentences keep Tatoeba's CC BY
 // 2.0 FR (some CC0 1.0); the filing under words derives from ko-words (the
-// Basic Korean Dictionary, CC BY-SA 2.0 KR) through ko-lemma (CC BY 4.0).
+// Basic Korean Dictionary, CC BY-SA 2.0 KR) through ko-lemma (CC BY-SA 4.0).
 const koLicence = "CC BY 2.0 FR (some sentences CC0 1.0); filing under words from ko-words, CC BY-SA 2.0 KR"
 
 func koAttribution() string {
 	return "Tatoeba (https://tatoeba.org) and its contributors; each sentence shows its owner and links to its Tatoeba page (full list: the pack's credits.tsv)" +
-		"; filed under the words of the Basic Korean Dictionary (National Institute of Korean Language, CC BY-SA 2.0 KR) with qinqin's ko-lemma rules (CC BY 4.0)"
+		"; filed under the words of the Basic Korean Dictionary (National Institute of Korean Language, CC BY-SA 2.0 KR) with qinqin's ko-lemma rules (CC BY-SA 4.0)"
 }
 
 func koNotice(p FiledPack, date string, perWord int) string {
@@ -129,8 +129,8 @@ Institute of Korean Language, https://krdict.korean.go.kr), licensed under the
 Creative Commons Attribution-ShareAlike 2.0 Korea licence (CC BY-SA 2.0 KR):
 ` + byKRURI + `
 The full licence text ships with that pack. The words were led to the
-dictionary's headwords by qinqin's ko-lemma rules (CC BY 4.0,
-https://creativecommons.org/licenses/by/4.0/).
+dictionary's headwords by qinqin's ko-lemma rules (CC BY-SA 4.0,
+https://creativecommons.org/licenses/by-sa/4.0/).
 
 CC0 1.0 Universal, verbatim from
 https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt
@@ -158,7 +158,7 @@ its contributors.
   (the Basic Korean Dictionary of the National Institute of Korean Language,
   CC BY-SA 2.0 KR, https://creativecommons.org/licenses/by-sa/2.0/kr/), by each
   entry's key; each word was led to its headword by the lemma rules
-  {{.Forms}} (qinqin, CC BY 4.0).
+  {{.Forms}} (qinqin, CC BY-SA 4.0).
 - Source: Tatoeba's files downloaded on {{.ExportDate}} by the korean-packs
   workflow (their URLs, sizes and SHA-256 are in that run's summary).
 - Licence check: Tatoeba's downloads page as read on {{.ExportDate}}:

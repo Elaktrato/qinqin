@@ -5,7 +5,7 @@
 // drill with their class and their polite present and past (checked against the class's rule, politeForms/conjugate.ts),
 // and the other common verbs whose real forms are never offered as wrong (나다: 나요, 났어요 are no mistake for 낫다);
 // the counters of the number drill with the system they take (native 한 개, Sino-Korean 삼 층) and the numbers asked.
-// Written for the project (CC BY 4.0), REVIEW-ko.md. A file with a problem is never used: the drills then have no items.
+// Written for the project (CC BY-SA 4.0), REVIEW-ko.md. A file with a problem is never used: the drills then have no items.
 
 import { hasBatchim, isHangulSyllable } from '#lib/languages/hangul.ts';
 import { politeForm, VERB_CLASSES, type VerbClass } from '../politeForms/conjugate';

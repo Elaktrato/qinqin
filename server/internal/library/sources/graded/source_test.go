@@ -58,7 +58,7 @@ func TestSourceFetch(t *testing.T) {
 		t.Fatalf("meta = %+v", m)
 	}
 	wantAttr := "qinqin graded readers, " + zh.Levels[tx.Level] + ": written for qinqin and reviewed by agents acting as teachers, not yet by a person."
-	if m.Attribution != wantAttr || m.LicenseNote != "CC BY 4.0, qinqin contributors" {
+	if m.Attribution != wantAttr || m.LicenseNote != "CC BY-SA 4.0, qinqin contributors" {
 		t.Fatalf("attribution %q, licence %q", m.Attribution, m.LicenseNote)
 	}
 	if len(imp.Chapters) != 1 || imp.Chapters[0].Title != tx.Title || len(imp.Chapters[0].Paragraphs) != len(tx.Paragraphs) {

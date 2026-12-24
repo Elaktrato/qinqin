@@ -90,8 +90,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -256,8 +256,8 @@
    "file": {
     "version": 1,
     "language": "ja",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "ソ": {
@@ -390,8 +390,8 @@
    "file": {
     "version": 2,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -559,8 +559,8 @@
    "file": {
     "version": 1,
     "language": "ko",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -728,8 +728,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-SA-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -897,7 +897,7 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
+    "license": "CC-BY-SA-4.0",
     "attribution": "me",
     "humanReviewed": false,
     "characters": {
@@ -1066,8 +1066,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": [],
     "sets": [
@@ -1136,8 +1136,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -1251,8 +1251,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -1437,8 +1437,8 @@
    "file": {
     "version": 1,
     "language": "ja",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "ソ": {
@@ -1576,8 +1576,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -1743,8 +1743,8 @@
    "file": {
     "version": 1,
     "language": "ja",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "ソ": {
@@ -1869,8 +1869,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -2038,8 +2038,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -2206,8 +2206,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -2375,8 +2375,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -2544,8 +2544,8 @@
    "file": {
     "version": 1,
     "language": "ja",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "ソ": {
@@ -2673,8 +2673,8 @@
    "file": {
     "version": 1,
     "language": "ja",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "ソ": {
@@ -2802,8 +2802,8 @@
    "file": {
     "version": 1,
     "language": "ja",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "ソ": {
@@ -2931,8 +2931,8 @@
    "file": {
     "version": 1,
     "language": "ja",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "ソ": {
@@ -3060,8 +3060,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -3228,8 +3228,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -3388,8 +3388,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -3568,8 +3568,8 @@
    "file": {
     "version": 1,
     "language": "ja",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "ソ": {
@@ -3698,8 +3698,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -3867,8 +3867,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -4035,8 +4035,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -4205,8 +4205,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -4374,8 +4374,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -4543,8 +4543,8 @@
    "file": {
     "version": 1,
     "language": "ja",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "ソ": {
@@ -4676,8 +4676,8 @@
    "file": {
     "version": 1,
     "language": "ja",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "ソ": {
@@ -4808,8 +4808,8 @@
    "file": {
     "version": 1,
     "language": "zh",
-    "license": "CC-BY-4.0",
-    "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
     "humanReviewed": false,
     "characters": {
      "未": {
@@ -4993,8 +4993,8 @@
   "zh": {
    "version": 1,
    "language": "zh",
-   "license": "CC-BY-4.0",
-   "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
    "humanReviewed": false,
    "characters": {
     "未": {
@@ -5155,8 +5155,8 @@
   "ja": {
    "version": 1,
    "language": "ja",
-   "license": "CC-BY-4.0",
-   "attribution": "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin",
+   "license": "CC-BY-SA-4.0",
+   "attribution": "qinqin contributors, CC BY-SA 4.0 — https://github.com/Elaktrato/qinqin",
    "humanReviewed": false,
    "characters": {
     "ソ": {

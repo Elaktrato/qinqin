@@ -1,6 +1,6 @@
 {
 	"id": "cyrillic",
-	"license": "CC-BY-4.0",
+	"license": "CC-BY-SA-4.0",
 	"reviewedBy": "agents acting as native Russian teachers, not yet a person (data/REVIEW.md)",
 	"humanReviewed": false,
 	"systems": [

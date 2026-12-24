@@ -1,6 +1,6 @@
 // Package graded holds the graded readers (#231): short stories, dialogues and informational texts written for
 // qinqin at each level of a word level list (≈ HSK 1–4, ≈ N5–N3, A1–B1 for German, Russian, Portuguese, Malay,
-// Spanish and Lithuanian, Beginner and Intermediate for Korean), five a level, CC BY 4.0, reviewed by agents acting
+// Spanish and Lithuanian, Beginner and Intermediate for Korean), five a level, CC BY-SA 4.0, reviewed by agents acting
 // as teachers. They are embedded project data (texts/*.json, the format in docs/contracts/graded/), served as the
 // library source "graded": a text is added to a workspace's library as a book (a short text as one chapter, a story
 // in chapters chapter by chapter). The level rule (rule.go)
@@ -27,8 +27,8 @@ import (
 // FormatVersion is the text file format of docs/contracts/graded/README.md.
 const FormatVersion = 1
 
-// License is the licence every text file carries: the project's own text (CC BY 4.0).
-const License = "CC-BY-4.0"
+// License is the licence every text file carries: the project's own text (CC BY-SA 4.0).
+const License = "CC-BY-SA-4.0"
 
 // The kinds of text.
 const (
