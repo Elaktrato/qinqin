@@ -476,8 +476,12 @@ func logGlosses(t *testing.T, ctx context.Context, db *sql.DB, c *Course, listed
 	for _, s := range c.Sections {
 		for _, u := range s.Units {
 			for _, w := range u.Words {
-				if lw, ok := listed[w]; ok {
-					t.Logf("gloss %s\t%s\t%s", u.ID, w, gloss[lw.EntryID])
+				if lw, ok := listed[w.Spelling]; ok {
+					shown := gloss[lw.EntryID]
+					if w.Meaning != nil {
+						shown = "[course] " + w.Meaning["en"]
+					}
+					t.Logf("gloss %s\t%s\t%s", u.ID, w.Spelling, shown)
 				}
 			}
 		}

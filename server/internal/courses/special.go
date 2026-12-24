@@ -1,7 +1,9 @@
 package courses
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"slices"
@@ -78,11 +80,15 @@ func (c *Course) checkSpecial() error {
 			if len(u.Words) > maxUnitWords {
 				return fmt.Errorf("unit %s: %d words, at most %d", u.ID, len(u.Words), maxUnitWords)
 			}
-			for _, w := range u.Words {
+			for _, lw := range u.Words {
+				w := lw.Spelling
 				form, reading := SplitWord(w)
 				if form == "" || len(w) > maxWordBytes || !utf8.ValidString(w) || strings.TrimSpace(w) != w ||
 					strings.Count(w, wordSeparator) > 1 || (strings.Contains(w, wordSeparator) && reading == "") {
 					return fmt.Errorf("unit %s: the word %q is not a form or form|reading of at most %d bytes", u.ID, w, maxWordBytes)
+				}
+				if err := lw.check(); err != nil {
+					return fmt.Errorf("unit %s: the word %q: %w", u.ID, w, err)
 				}
 				if other, ok := seen[w]; ok {
 					return fmt.Errorf("unit %s: the word %q twice in the course (also in unit %s)", u.ID, w, other)
@@ -95,8 +101,8 @@ func (c *Course) checkSpecial() error {
 }
 
 // listedWords is the course's listed words in course order.
-func (c *Course) listedWords() []string {
-	var out []string
+func (c *Course) listedWords() []Word {
+	var out []Word
 	for _, s := range c.Sections {
 		for _, u := range s.Units {
 			out = append(out, u.Words...)
@@ -150,7 +156,8 @@ func listedUnits(c *Course, in Input) listed {
 		}
 		units := make([][]candidate, len(s.Units))
 		for i, u := range s.Units {
-			for _, w := range u.Words {
+			for _, word := range u.Words {
+				w := word.Spelling
 				out.count++
 				lw, ok := in.Listed[w]
 				if !ok {
@@ -162,7 +169,7 @@ func listedUnits(c *Course, in Input) listed {
 					continue
 				}
 				seen[lw.Key] = true
-				cd := candidate{w: lw, order: order, topics: in.topicsOf(lw.Key)}
+				cd := candidate{w: lw, meaning: word.Meaning, order: order, topics: in.topicsOf(lw.Key)}
 				order++
 				if r, ok := ranks[lw.Key]; ok {
 					cd.rank = &r
@@ -185,9 +192,13 @@ func resolveListed(ctx context.Context, store lexicon.Store, c *Course, in *Inpu
 	in.Listed = map[string]ListWord{}
 	ids := make([]int64, 0, len(words))
 	idOf := map[string]int64{}
-	for _, w := range words {
+	for _, word := range words {
+		w := word.Spelling
 		form, reading := SplitWord(w)
-		id, err := store.BestWordReadingID(ctx, c.Language, form, reading)
+		id, err := keyedWordID(ctx, store, c.Language, word)
+		if errors.Is(err, lexicon.ErrNotFound) {
+			id, err = store.BestWordReadingID(ctx, c.Language, form, reading)
+		}
 		if errors.Is(err, lexicon.ErrNotFound) && c.Language == "ja" {
 			id, err = kanaWordID(ctx, store, c.Language, form)
 		}
@@ -288,4 +299,88 @@ func kanaWordID(ctx context.Context, store lexicon.Store, language, form string)
 		return 0, lexicon.ErrNotFound
 	}
 	return best.ID, nil
+}
+
+// Word is one word a unit lists: its spelling (a written form or "form|reading", the word's name in the course),
+// optionally the dictionary entry key that picks the entry among several with the spelling (Korean 약: medicine,
+// anger or about; Portuguese quarto: room or fourth) and the meaning to show for it, by explanation language, when the
+// entry's first sense is another (Portuguese talão: heel, then receipt). In course.json a word with neither is a
+// plain string, else {"word", "key", "meaning"}.
+type Word struct {
+	Spelling string
+	Key      string
+	Meaning  Title
+}
+
+// maxKeyBytes is the longest entry key a listed word may name.
+const maxKeyBytes = 200
+
+// check checks the key and the meaning a word names.
+func (w Word) check() error {
+	if w.Key != strings.TrimSpace(w.Key) || len(w.Key) > maxKeyBytes || !utf8.ValidString(w.Key) {
+		return fmt.Errorf("the key %q is not an entry key of at most %d bytes", w.Key, maxKeyBytes)
+	}
+	if w.Meaning != nil {
+		if err := w.Meaning.check(); err != nil {
+			return fmt.Errorf("meaning: %w", err)
+		}
+	}
+	return nil
+}
+
+// UnmarshalJSON reads a word as a string or as {"word", "key", "meaning"}.
+func (w *Word) UnmarshalJSON(data []byte) error {
+	var s string
+	if err := json.Unmarshal(data, &s); err == nil {
+		*w = Word{Spelling: s}
+		return nil
+	}
+	var v struct {
+		Word    string `json:"word"`
+		Key     string `json:"key,omitempty"`
+		Meaning Title  `json:"meaning,omitempty"`
+	}
+	dec := json.NewDecoder(bytes.NewReader(data))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&v); err != nil {
+		return fmt.Errorf(`a word is a string or {"word", "key", "meaning"}: %w`, err)
+	}
+	if v.Key == "" && v.Meaning == nil {
+		return fmt.Errorf(`the word %q names no key and no meaning: write it as a string`, v.Word)
+	}
+	*w = Word{Spelling: v.Word, Key: v.Key, Meaning: v.Meaning}
+	return nil
+}
+
+// MarshalJSON writes a word as course.json spells it.
+func (w Word) MarshalJSON() ([]byte, error) {
+	if w.Key == "" && w.Meaning == nil {
+		return json.Marshal(w.Spelling)
+	}
+	return json.Marshal(struct {
+		Word    string `json:"word"`
+		Key     string `json:"key,omitempty"`
+		Meaning Title  `json:"meaning,omitempty"`
+	}{w.Spelling, w.Key, w.Meaning})
+}
+
+// keyedWordID is the live word with the entry key, when it has the form the word is listed by; ErrNotFound without
+// a key, without such a word or when the keyed entry is another word (a key from another dictionary's numbering).
+func keyedWordID(ctx context.Context, store lexicon.Store, language string, w Word) (int64, error) {
+	if w.Key == "" {
+		return 0, lexicon.ErrNotFound
+	}
+	id, err := store.KeyedWordID(ctx, language, w.Key)
+	if err != nil {
+		return 0, err
+	}
+	e, err := store.Get(ctx, id)
+	if err != nil {
+		return 0, err
+	}
+	form, _ := SplitWord(w.Spelling)
+	if !slices.ContainsFunc(e.Forms, func(f lexicon.Form) bool { return f.Text == form }) && !hasReading(*e, language, form) {
+		return 0, lexicon.ErrNotFound
+	}
+	return id, nil
 }

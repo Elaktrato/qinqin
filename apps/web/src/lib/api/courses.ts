@@ -39,6 +39,9 @@ export interface CourseWord {
 	/** The frequency rank; null when the language's frequency pack has none. */
 	rank: number | null;
 	topics: string[];
+	/** The meaning a specialised course names for its word, shown in place of the dictionary's first sense; absent
+	 * when it names none. */
+	meaning?: CourseTitle;
 }
 
 /**
@@ -193,7 +196,8 @@ function decodeWord(v: unknown): CourseWord {
 			isOptStr(v.bopomofo) &&
 			isInt(v.entryId) &&
 			(v.rank === null || isInt(v.rank)) &&
-			isStrs(v.topics)
+			isStrs(v.topics) &&
+			(v.meaning === undefined || isTitle(v.meaning))
 	);
 	return {
 		key: v.key,
@@ -203,7 +207,8 @@ function decodeWord(v: unknown): CourseWord {
 		bopomofo: v.bopomofo ?? '',
 		entryId: v.entryId,
 		rank: v.rank as number | null,
-		topics: [...v.topics]
+		topics: [...v.topics],
+		...(v.meaning === undefined ? {} : { meaning: { ...v.meaning } })
 	};
 }
 
