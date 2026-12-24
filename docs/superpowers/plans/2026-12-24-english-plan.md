@@ -35,7 +35,7 @@ mix Croatian, Serbian and Bosnian words.
 
 | Area | English | Change |
 |---|---|---|
-| Profile (E1) | Latin script, spaces, no gender, IPA in the dictionaries | `en` profile: `ScriptLatin`, `ipa: true`, folding `diacritics` (cafe finds café), `wordCounts`, `translation`, no compounds |
+| Profile (E1) | Latin script, spaces, no gender, IPA in the dictionaries | `en` profile: `ScriptLatin`, `ipa: true`, folding `diacritics` (cafe finds café), `wordCounts`, no compounds, no translation exercises yet (their prompts would be English) |
 | Variety | British English (owner's choice on a card, 2026-12-24): American spellings, words and IPA shown and labelled US | Received Pronunciation IPA and British spelling first; the device voice prefers a voice of the United Kingdom, then any English voice |
 | Lookup | Little inflection, but irregular forms (went, children, better), contractions (don't, I'm, we'll) and phrasal verbs (pick it up) | `en-forms` form index from Wiktionary forms and form-of pages; contractions as forms of both words; phrasal verbs later through the separable-particle lookup |
 | Levels | No open CEFR list | `en-levels`: ≈ A1–C1 estimated by teacher agents over the top frequency lemmas, labelled "estimated, not official" |
