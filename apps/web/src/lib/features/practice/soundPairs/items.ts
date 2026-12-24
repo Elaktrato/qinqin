@@ -2,12 +2,13 @@
 // contrast of the language's data, in the file's order. A question plays one word of one of the contrast's sets with
 // no text and shows the set's words to choose from. The set is the contrast's answers so far modulo its sets (every
 // set in turn), the word played and the order of the choices are fixed by the item and that count, so they look the
-// same when the page is opened again but change from one question to the next.
+// same when the page is opened again but change from one question to the next. A contrast of some regions only (Spain's
+// s · z) is left out for a workspace language of another region (es-419).
 
 import { stableOrder } from '../grammarData/drillData';
 import type { DrillAnswer } from '#lib/studycore/drills.ts';
 import type { DrillItem } from '../types';
-import { spoken, type SoundPairData, type SoundWord } from './data';
+import { askedIn, spoken, type SoundPairData, type SoundWord } from './data';
 
 export const SOUND_PAIRS_DRILL = 'sound-pairs';
 
@@ -17,6 +18,7 @@ export const HEAR_MODE = 'hear';
 export interface SoundPairItemData {
 	/** The contrast's name (the item's label). */
 	name: string;
+	/** The workspace language (its region picks the voice: es-419 speaks with a Latin American voice). */
 	language: string;
 	/** The word played. */
 	target: SoundWord;
@@ -43,13 +45,16 @@ export function questionOf(
 }
 
 /** soundPairItems: one item per contrast, each at its next question. */
-export function soundPairItems(data: SoundPairData, answers: readonly DrillAnswer[]): DrillItem<SoundPairItemData>[] {
+export function soundPairItems(
+	data: SoundPairData,
+	answers: readonly DrillAnswer[],
+	language: string = data.language
+): DrillItem<SoundPairItemData>[] {
 	const count = new Map<string, number>();
 	for (const a of answers) if (a.drill === SOUND_PAIRS_DRILL) count.set(a.item, (count.get(a.item) ?? 0) + 1);
-	return data.contrasts.map((c) => ({
-		key: c.id,
-		data: questionOf(c.id, c.name, data.language, c.sets, count.get(c.id) ?? 0)
-	}));
+	return data.contrasts
+		.filter((c) => askedIn(c, language))
+		.map((c) => ({ key: c.id, data: questionOf(c.id, c.name, language, c.sets, count.get(c.id) ?? 0) }));
 }
 
 /** isRight: the word picked is the word played (by what is said: a set never has two words that sound alike). */

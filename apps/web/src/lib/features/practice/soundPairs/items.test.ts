@@ -52,6 +52,20 @@ describe('soundPairItems', () => {
 		expect([...played].sort()).toEqual(['불', '뿔', '풀']);
 	});
 
+	it('leaves out a contrast of another region and keeps the workspace language for the voice', () => {
+		const regional: SoundPairData = {
+			language: 'es',
+			contrasts: [
+				{ id: 'r-rr', name: 'r · rr', sets: [[{ text: 'pero' }, { text: 'perro' }]] },
+				{ id: 's-th', name: 's · z', sets: [[{ text: 'casa' }, { text: 'caza' }]], regions: ['ES'] }
+			]
+		};
+		expect(soundPairItems(regional, []).map((i) => i.key)).toEqual(['r-rr', 's-th']);
+		const latin = soundPairItems(regional, [], 'es-419');
+		expect(latin.map((i) => i.key)).toEqual(['r-rr']);
+		expect(latin[0].data!.language).toBe('es-419');
+	});
+
 	it('is right only for the word played', () => {
 		const data = soundPairItems(DATA, [])[1].data!;
 		expect(isRight(data, data.target)).toBe(true);

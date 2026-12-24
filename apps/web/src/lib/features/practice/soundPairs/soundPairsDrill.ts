@@ -22,7 +22,7 @@ export const soundPairsDrill: DrillDef = {
 	appliesTo: drillAppliesTo(SOUND_PAIRS_DRILL),
 	items: async ({ workspace, history }): Promise<DrillItem[]> => {
 		const data = await loadSoundPairs(workspace.language);
-		return data === null ? [] : soundPairItems(data, history.drillAnswers ?? []);
+		return data === null ? [] : soundPairItems(data, history.drillAnswers ?? [], workspace.language);
 	},
 	// The contrast's sounds (ㅂ · ㅃ · ㅍ): the notebook names an item by its label, which must not give away a word.
 	label: (item) => (item.data as SoundPairItemData | undefined)?.name ?? item.key,

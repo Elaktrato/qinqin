@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { DRILL_LANGUAGES, SOUND_PAIR_LANGUAGES } from '../applies';
-import { loadSoundPairs, parseSoundPairs, SOUND_PAIR_FILES, spoken } from './data';
+import { askedIn, loadSoundPairs, parseSoundPairs, SOUND_PAIR_FILES, spoken } from './data';
 
 const DIR = import.meta.dirname;
 const files = readdirSync(DIR).filter((n) => n.endsWith('.json'));
@@ -40,6 +40,19 @@ describe('the sound-pair files', () => {
 	});
 });
 
+describe('askedIn', () => {
+	it('asks a contrast of some regions only in those regions and where the language names none', async () => {
+		const es = (await loadSoundPairs('es'))!;
+		const sz = es.contrasts.find((c) => c.id === 's-th')!;
+		expect(sz.regions).toEqual(['ES']);
+		expect(askedIn(sz, 'es')).toBe(true);
+		expect(askedIn(sz, 'es-ES')).toBe(true);
+		expect(askedIn(sz, 'es-419')).toBe(false);
+		expect(askedIn(sz, 'es-MX')).toBe(false);
+		expect(askedIn({}, 'es-419')).toBe(true);
+	});
+});
+
 describe('parseSoundPairs', () => {
 	const good = () => raw('de.json');
 
@@ -71,6 +84,8 @@ describe('parseSoundPairs', () => {
 				'a word with spaces round it',
 				(d) => ((d.contrasts as Record<string, unknown>[])[0].sets = [['Bett ', 'Beet']])
 			],
+			['an empty region list', (d) => ((d.contrasts as Record<string, unknown>[])[0].regions = [])],
+			['a lower-case region', (d) => ((d.contrasts as Record<string, unknown>[])[0].regions = ['de'])],
 			[
 				'a reading alone',
 				(d) => ((d.contrasts as Record<string, unknown>[])[0].sets = [[{ reading: 'x' }, 'Beet']])

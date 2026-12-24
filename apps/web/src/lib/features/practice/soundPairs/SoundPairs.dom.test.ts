@@ -81,14 +81,10 @@ describe('the sound-pair drill', () => {
 			type: 'drill.sound-pairs',
 			payload: { mode: 'hear', grade: 1, asked: first.target.text, given: wrong.text }
 		});
-		expect(screen.getByText(`Not quite: you heard ${first.target.text}.`)).toBeTruthy();
+		expect(screen.getByRole('status').textContent).toMatch(`Not quite. You heard: ${first.target.text}`);
 		expect(screen.getByText('Listen to them side by side:')).toBeTruthy();
-		// A second tap records nothing.
-		const rightButton = within(list)
-			.getAllByRole('button')
-			.find((b) => b.textContent?.includes(first.target.text));
-		expect(rightButton?.getAttribute('aria-label')).toMatch(first.target.text);
-		await fireEvent.click(rightButton!);
+		// The answer is final: every choice is disabled.
+		for (const b of within(list).getAllByRole('button')) expect((b as HTMLButtonElement).disabled).toBe(true);
 		expect(recorded).toHaveLength(1);
 	});
 });

@@ -57,10 +57,9 @@
 	onpick={pick}
 />
 <p class="feedback" class:bad={correct === false} role="status" aria-live="polite">
-	{#if correct === true}
-		{t('practice.soundPairs.right', { word: nameOf(data.target) })}
-	{:else if correct === false}
-		{t('practice.soundPairs.wrong', { word: nameOf(data.target) })}
+	{#if correct !== null}
+		{correct ? t('practice.soundPairs.right') : t('practice.soundPairs.wrong')}
+		<span {lang}>{nameOf(data.target)}</span>
 	{/if}
 </p>
 {#if done}

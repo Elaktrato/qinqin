@@ -19,6 +19,8 @@ export interface SoundContrast {
 	/** The sounds told apart, as the study language writes them (ㅂ · ㅃ · ㅍ, ы · и): the item's label. */
 	name: string;
 	sets: SoundWord[][];
+	/** The regions whose variety makes the contrast (Spain's s · z); none: every variety. */
+	regions?: string[];
 }
 
 export interface SoundPairData {
@@ -28,6 +30,7 @@ export interface SoundPairData {
 
 const MAX_TEXT = 40;
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const REGION = /^([A-Z]{2}|\d{3})$/;
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() === v && v !== '' && v.length <= MAX_TEXT;
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
@@ -53,7 +56,27 @@ function parseContrast(v: unknown): SoundContrast | null {
 		if (new Set(set.map(spoken)).size !== set.length) return null;
 		sets.push(set);
 	}
-	return { id: v.id, name: v.name, sets };
+	if (v.regions === undefined) return { id: v.id, name: v.name, sets };
+	if (
+		!Array.isArray(v.regions) ||
+		v.regions.length === 0 ||
+		!v.regions.every((r) => typeof r === 'string' && REGION.test(r))
+	)
+		return null;
+	return { id: v.id, name: v.name, sets, regions: [...v.regions] };
+}
+
+/**
+ * askedIn: whether a workspace language asks a contrast: a contrast of some regions only is left out where the
+ * language names another region (es-419, es-MX: seseo says casa and caza alike); a bare `es` takes the data's variety.
+ */
+export function askedIn(contrast: Pick<SoundContrast, 'regions'>, language: string): boolean {
+	if (contrast.regions === undefined) return true;
+	const region = language
+		.split(/[-_]/)
+		.slice(1)
+		.find((p) => /^([A-Za-z]{2}|\d{3})$/.test(p));
+	return region === undefined || contrast.regions.includes(region.toUpperCase());
 }
 
 /** parseSoundPairs: a file's data for `language`, or null when anything in it is wrong. */

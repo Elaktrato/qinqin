@@ -8,7 +8,8 @@ Japanese, with conjugation, counters, counter readings, hear the pitch and look-
 [der, die or das](#der-die-or-das-german), [conjugation](#conjugation-in-german-spanish-portuguese-russian-and-lithuanian) and translation, Russian, with
 [noun gender, aspect pairs and case endings](#russian-grammar-drills), conjugation and translation, Portuguese, with [noun gender, plurals and verb forms](#portuguese-grammar-drills), conjugation and translation, Spanish, with
 [noun gender, plurals and verb forms](#spanish-grammar-drills), conjugation and translation, Lithuanian with conjugation and translation, Malay, with [verb prefixes and counting words](#malay-grammar-drills) and translation, Korean, with [particles, polite forms and numbers](#korean-drills), [conjugation](#conjugation-in-korean) and translation, and Chinese, Japanese, German, Spanish, Korean, Russian, Portuguese, Lithuanian and Malay
-with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
+with [sentence dictation](#sentence-dictation), and Korean, German, Russian, Spanish, Portuguese and Japanese with
+[sound pairs](#sound-pairs)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
 
@@ -83,6 +84,7 @@ button so you can hear them side by side.
 The words are the project's own lists, not your decks, so the drill is there from your first day. They are played by
 the voice a play button uses (the AI voice, the server's natural voice, your device's voice), so how well you can
 hear a contrast depends on that voice: a device voice that reads by spelling rules is fine for these words. Spanish *s · z* (casa · caza)
+is asked only of Spain's Spanish (a Latin American workspace, es-419, leaves it out, and its words are spoken by a Latin American voice), and it
 needs a voice from Spain and the Portuguese sets a European one: a Latin American or Brazilian voice blurs them.
 Lithuanian and Malay have no sound pairs yet.
 

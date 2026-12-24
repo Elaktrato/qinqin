@@ -742,8 +742,8 @@ plain, tense and aspirated consonants, German long and short vowels, Russian ы 
 Portuguese l and lh, Japanese long vowels and small っ …) with sets of two or three real words that differ only in that
 sound. The **project chose and wrote it** (CC BY-SA 4.0, credit "qinqin contributors, CC BY-SA 4.0"); it copies no
 dictionary or textbook. **Reviewed by agents acting as native-speaker teachers, not yet by a person** (notes:
-`soundPairs/REVIEW.md`); `humanReviewed` stays `false`. The words are played by the app's usual voices (a recording,
-the AI voice, the server's natural voice, the device voice); nothing is recorded for the drill. Credited on the Sources
+`soundPairs/REVIEW.md`); `humanReviewed` stays `false`. The words are played by the app's usual voices (the AI
+voice, the server's natural voice, the device voice); nothing is recorded for the drill. Credited on the Sources
 page under Practice.
 
 ## Topic labels (courses, #220)

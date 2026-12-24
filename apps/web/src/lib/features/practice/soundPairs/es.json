@@ -9,76 +9,202 @@
 			"id": "r-rr",
 			"name": "r · rr",
 			"sets": [
-				["pero", "perro"],
-				["caro", "carro"],
-				["coro", "corro"],
-				["para", "parra"],
-				["cero", "cerro"],
-				["foro", "forro"],
-				["ahora", "ahorra"],
-				["coral", "corral"]
+				[
+					"pero",
+					"perro"
+				],
+				[
+					"caro",
+					"carro"
+				],
+				[
+					"coro",
+					"corro"
+				],
+				[
+					"para",
+					"parra"
+				],
+				[
+					"cero",
+					"cerro"
+				],
+				[
+					"foro",
+					"forro"
+				],
+				[
+					"ahora",
+					"ahorra"
+				],
+				[
+					"coral",
+					"corral"
+				]
 			]
 		},
 		{
 			"id": "l-r",
 			"name": "l · r",
 			"sets": [
-				["pelo", "pero"],
-				["pala", "para"],
-				["cala", "cara"],
-				["alma", "arma"],
-				["celo", "cero"],
-				["hola", "hora"],
-				["mal", "mar"]
+				[
+					"pelo",
+					"pero"
+				],
+				[
+					"pala",
+					"para"
+				],
+				[
+					"cala",
+					"cara"
+				],
+				[
+					"alma",
+					"arma"
+				],
+				[
+					"celo",
+					"cero"
+				],
+				[
+					"hola",
+					"hora"
+				],
+				[
+					"mal",
+					"mar"
+				]
 			]
 		},
 		{
 			"id": "d-r",
 			"name": "d · r",
 			"sets": [
-				["cada", "cara"],
-				["todo", "toro"],
-				["lodo", "loro"],
-				["codo", "coro"],
-				["mudo", "muro"]
+				[
+					"cada",
+					"cara"
+				],
+				[
+					"todo",
+					"toro"
+				],
+				[
+					"lodo",
+					"loro"
+				],
+				[
+					"codo",
+					"coro"
+				],
+				[
+					"mudo",
+					"muro"
+				]
 			]
 		},
 		{
 			"id": "n-ny",
 			"name": "n · ñ",
 			"sets": [
-				["cana", "caña"],
-				["pena", "peña"],
-				["mono", "moño"],
-				["una", "uña"],
-				["cuna", "cuña"],
-				["ceno", "ceño"]
+				[
+					"cana",
+					"caña"
+				],
+				[
+					"pena",
+					"peña"
+				],
+				[
+					"mono",
+					"moño"
+				],
+				[
+					"una",
+					"uña"
+				],
+				[
+					"cuna",
+					"cuña"
+				],
+				[
+					"ceno",
+					"ceño"
+				]
 			]
 		},
 		{
 			"id": "s-th",
 			"name": "s · z",
 			"sets": [
-				["casa", "caza"],
-				["coser", "cocer"],
-				["siento", "ciento"],
-				["sumo", "zumo"],
-				["poso", "pozo"],
-				["masa", "maza"],
-				["sima", "cima"]
+				[
+					"casa",
+					"caza"
+				],
+				[
+					"coser",
+					"cocer"
+				],
+				[
+					"siento",
+					"ciento"
+				],
+				[
+					"sumo",
+					"zumo"
+				],
+				[
+					"poso",
+					"pozo"
+				],
+				[
+					"masa",
+					"maza"
+				],
+				[
+					"sima",
+					"cima"
+				]
+			],
+			"regions": [
+				"ES"
 			]
 		},
 		{
 			"id": "stress",
 			"name": "acento",
 			"sets": [
-				["papa", "papá"],
-				["esta", "está"],
-				["hablo", "habló"],
-				["término", "termino", "terminó"],
-				["práctico", "practico", "practicó"],
-				["público", "publico", "publicó"],
-				["sabana", "sábana"]
+				[
+					"papa",
+					"papá"
+				],
+				[
+					"esta",
+					"está"
+				],
+				[
+					"hablo",
+					"habló"
+				],
+				[
+					"término",
+					"termino",
+					"terminó"
+				],
+				[
+					"práctico",
+					"practico",
+					"practicó"
+				],
+				[
+					"público",
+					"publico",
+					"publicó"
+				],
+				[
+					"sabana",
+					"sábana"
+				]
 			]
 		}
 	]

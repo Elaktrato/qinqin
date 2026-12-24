@@ -212,11 +212,12 @@ project, CC BY-SA 4.0, reviewed by agents acting as native teachers, `REVIEW.md`
 each an `id` (the item), a `name` in study-language notation (`ㅂ · ㅃ · ㅍ`, `ы · и`; the item's label) and `sets` of
 two or three real words that differ only in that sound; a word is a string, or `{text, reading}` where the script
 hides the sound (Japanese 病院 びょういん: the reading is spoken and shown first). Within a set no two words are spoken
-alike. A file with a problem is not used: the drill has no items.
+alike. A contrast may name `regions` (`["ES"]` for Spain's s · z): it is then left out for a workspace language that
+names another region (`es-419`); a bare `es` takes it. A file with a problem is not used: the drill has no items.
 
 The items are the file's contrasts, every one a candidate from the start (the learner's cards are not read). A
 question takes the contrast's set at its answers so far modulo its sets; the word played and the order of the choices
-are fixed by the item and that count. The word is played with no text through the usual voices (no recordings: the
+are fixed by the item and that count. The word is played with no text through the usual voices, in the workspace language (its region picks the device voice) (no recordings: the
 words are not entries), and the set's words are the choices; then every word of the set can be played side by side.
 Right is grade 3, wrong 1, mode `hear`, with `asked` (the word played) and `given` (the word picked), both as spoken.
 
