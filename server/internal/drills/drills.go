@@ -48,6 +48,7 @@ var IDs = []string{
 	"sentence-dictation", // dictation of saved sentences
 	"hear-tones",         // hear a word's tones, no text (Chinese)
 	"hear-pitch",         // hear a word's pitch pattern, no text (Japanese)
+	"sound-pairs",        // hear a word among words that differ in one sound (ko, de, ru, es, pt, ja)
 	"articles",           // der, die or das: the gender of a German noun
 	"genders",            // the gender of a Russian noun (#722)
 	"aspect-pairs",       // a Russian verb's aspect partner (#722)

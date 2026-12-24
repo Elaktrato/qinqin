@@ -37,6 +37,8 @@
 	"activity.source.drill.politeForms.label": "丁寧形",
 	"activity.source.drill.sentenceDictation.count": "{count, plural, other {ディクテーション{n}文}}",
 	"activity.source.drill.sentenceDictation.label": "文のディクテーション",
+	"activity.source.drill.soundPairs.count": "{count, plural, other {音の聞き分け{n}問}}",
+	"activity.source.drill.soundPairs.label": "音の聞き分け",
 	"activity.source.drill.tonePairs.count": "{count, plural, other {声調ペアの解答{n}問}}",
 	"activity.source.drill.tonePairs.label": "声調ペア",
 	"activity.source.drill.translation.count": "{count, plural, other {翻訳{n}問}}",

@@ -72,7 +72,13 @@ describe('the drill registry', () => {
 	});
 
 	it('offers German its sentence dictation and translation exercises (its own profile)', () => {
-		expect(availableDrillIds('de', null)).toEqual(['conjugation', 'translation', 'sentence-dictation', 'articles']);
+		expect(availableDrillIds('de', null)).toEqual([
+			'conjugation',
+			'translation',
+			'sentence-dictation',
+			'sound-pairs',
+			'articles'
+		]);
 		expect(availableDrillIds('de-AT', null)).toContain('sentence-dictation');
 		expect(availableDrillIds('fr', null)).toEqual([]);
 	});
@@ -82,6 +88,7 @@ describe('the drill registry', () => {
 			'conjugation',
 			'translation',
 			'sentence-dictation',
+			'sound-pairs',
 			'genders',
 			'aspect-pairs',
 			'case-endings'
@@ -97,6 +104,7 @@ describe('the drill registry', () => {
 			'conjugation',
 			'translation',
 			'sentence-dictation',
+			'sound-pairs',
 			'genders',
 			'plurals',
 			'verb-forms'
@@ -122,6 +130,7 @@ describe('the drill registry', () => {
 			'conjugation',
 			'translation',
 			'sentence-dictation',
+			'sound-pairs',
 			'particles',
 			'polite-forms',
 			'number-readings'
@@ -131,5 +140,12 @@ describe('the drill registry', () => {
 			for (const language of ['ja', 'ru', 'es', 'zh']) expect(DRILL_LANGUAGES[id](language)).toBe(false);
 		}
 		expect(DRILL_LANGUAGES['verb-forms']('ko')).toBe(false);
+	});
+
+	it('offers the sound-pair drill to the languages with sound pairs, after the listening drills', () => {
+		expect(availableDrillIds('ja', null)).toContain('sound-pairs');
+		expect(availableDrillIds('es', null)).toContain('sound-pairs');
+		expect(availableDrillIds('zh', null)).not.toContain('sound-pairs');
+		expect(availableDrillIds('lt', null)).not.toContain('sound-pairs');
 	});
 });

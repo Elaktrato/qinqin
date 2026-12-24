@@ -44,7 +44,8 @@ describe('study modes (Setup step 4)', () => {
 			'drill:look-alikes',
 			'drill:translation',
 			'drill:sentence-dictation',
-			'drill:hear-pitch'
+			'drill:hear-pitch',
+			'drill:sound-pairs'
 		]);
 		// Spanish has conjugation (its verbs' tables), translation (#207), sentence dictation and its grammar drills (#207,
 		// Spanish plan S6); a language without a profile lists no drill.
@@ -52,6 +53,7 @@ describe('study modes (Setup step 4)', () => {
 			'drill:conjugation',
 			'drill:translation',
 			'drill:sentence-dictation',
+			'drill:sound-pairs',
 			'drill:genders',
 			'drill:plurals',
 			'drill:verb-forms'
@@ -120,7 +122,8 @@ describe('study modes (Setup step 4)', () => {
 			'look-alikes': false,
 			translation: true,
 			'sentence-dictation': false,
-			'hear-pitch': false
+			'hear-pitch': false,
+			'sound-pairs': false
 		});
 	});
 

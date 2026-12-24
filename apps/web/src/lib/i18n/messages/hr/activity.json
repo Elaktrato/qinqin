@@ -29,6 +29,8 @@
 	"activity.source.drill.politeForms.label": "Uljudni oblici",
 	"activity.source.drill.sentenceDictation.count": "{count, plural, one {{n} diktirana rečenica} few {{n} diktirane rečenice} other {{n} diktiranih rečenica}}",
 	"activity.source.drill.sentenceDictation.label": "Diktat rečenica",
+	"activity.source.drill.soundPairs.count": "{count, plural, one {{n} odgovor u vježbi „Parovi glasova“} few {{n} odgovora u vježbi „Parovi glasova“} other {{n} odgovora u vježbi „Parovi glasova“}}",
+	"activity.source.drill.soundPairs.label": "Parovi glasova",
 	"activity.source.drill.tonePairs.count": "{count, plural, one {{n} odgovor o tonskim parovima} few {{n} odgovora o tonskim parovima} other {{n} odgovora o tonskim parovima}}",
 	"activity.source.drill.tonePairs.label": "Tonski parovi",
 	"activity.source.drill.translation.count": "{count, plural, one {{n} prijevod} few {{n} prijevoda} other {{n} prijevoda}}",

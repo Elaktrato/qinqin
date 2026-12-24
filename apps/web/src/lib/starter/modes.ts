@@ -74,6 +74,7 @@ export const GOAL_MODES: Readonly<Record<Goal, readonly string[]>> = Object.free
 		'drill:tone-pairs',
 		'drill:hear-tones',
 		'drill:hear-pitch',
+		'drill:sound-pairs',
 		'drill:sentence-dictation'
 	],
 	// Write: the writing-system trainer, telling look-alike characters apart, and the journal with corrections.

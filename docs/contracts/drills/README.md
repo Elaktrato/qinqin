@@ -27,6 +27,7 @@ across them. Drill work counts in the heatmap, the weekly summary, goals, EXP an
   | sentence dictation (`dictation/`; mode `type`): `sentence-dictation` | the saved sentence's id | `4711` |
   | hear the tones (contract 211; mode `hear`): `hear-tones` | the tone pair's item (`tones/pairs.json`), its own schedule | `3-4` |
   | hear the pitch (contract 211; mode `hear`): `hear-pitch` | the pitch kind (`pitch/patterns.json`) | `odaka` |
+  | sound pairs (contract 302, web `features/practice/soundPairs/`; mode `hear`): `sound-pairs` | the contrast's id in the language's data | `p-pp-ph` |
   | der, die or das (German nouns, web `features/practice/articles/`; mode `choose`): `articles` | the noun: `<entryId>` | `5678` |
   | noun gender (Russian nouns, #722, web `features/practice/genders/`; mode `choose`): `genders` | the noun: `<entryId>` | `5678` |
   | aspect pairs (Russian verbs, #722, `features/practice/aspectPairs/`; mode `choose`): `aspect-pairs` | the verb: `<entryId>` | `5678` |
@@ -65,7 +66,7 @@ answer and counts nowhere.
 `registry` in `drills.json` lists the drills a **server counts as activity** and a client offers as an activity
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
-`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
+`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `sound-pairs` (contract 302, "Sound pairs" below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
 `case-endings` (Russian, #722, "Grammar drills" below), `plurals` and `verb-forms` (Portuguese, #746, and Spanish,
 #207, "Grammar drills"), `affixes` and `classifiers` (Malay, "Grammar drills"), `particles`, `polite-forms` and `number-readings` (Korean, #209, "Grammar drills"). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
@@ -202,6 +203,23 @@ problem is not used.
   differs (셋 개, 스물 살) and the months 6 and 10 as they are not said (육월, 십월), distinct, at least two (개월 below 6 has none and no
   item: 세 개월 is heard in speech), in an order
   fixed by the item. `given` is the reading picked.
+
+### Sound pairs
+
+A web listening drill, **`sound-pairs`**, for each language with sound-pair data
+(`apps/web/src/lib/features/practice/soundPairs/<language>.json`: `de`, `es`, `ja`, `ko`, `pt`, `ru`; written for the
+project, CC BY-SA 4.0, reviewed by agents acting as native teachers, `REVIEW.md` beside it). A file holds `contrasts`,
+each an `id` (the item), a `name` in study-language notation (`ㅂ · ㅃ · ㅍ`, `ы · и`; the item's label) and `sets` of
+two or three real words that differ only in that sound; a word is a string, or `{text, reading}` where the script
+hides the sound (Japanese 病院 びょういん: the reading is spoken and shown first). Within a set no two words are spoken
+alike. A contrast may name `regions` (`["ES"]` for Spain's s · z): it is then left out for a workspace language that
+names another region (`es-419`); a bare `es` takes it. A file with a problem is not used: the drill has no items.
+
+The items are the file's contrasts, every one a candidate from the start (the learner's cards are not read). A
+question takes the contrast's set at its answers so far modulo its sets; the word played and the order of the choices
+are fixed by the item and that count. The word is played with no text through the usual voices, in the workspace language, as it is (no recordings: the
+words are not entries), and the set's words are the choices; then every word of the set can be played side by side.
+Right is grade 3, wrong 1, mode `hear`, with `asked` (the word played) and `given` (the word picked), both as spoken.
 
 ## Schedule (`schedule.json`)
 

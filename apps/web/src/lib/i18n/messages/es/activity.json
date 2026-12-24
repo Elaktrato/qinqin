@@ -29,6 +29,8 @@
 	"activity.source.drill.politeForms.label": "Formas corteses",
 	"activity.source.drill.sentenceDictation.count": "{count, plural, one {{n} oración dictada} many {{n} de oraciones dictadas} other {{n} oraciones dictadas}}",
 	"activity.source.drill.sentenceDictation.label": "Dictado de oraciones",
+	"activity.source.drill.soundPairs.count": "{count, plural, one {{n} respuesta de pares de sonidos} many {{n} de respuestas de pares de sonidos} other {{n} respuestas de pares de sonidos}}",
+	"activity.source.drill.soundPairs.label": "Pares de sonidos",
 	"activity.source.drill.tonePairs.count": "{count, plural, one {{n} respuesta de pares de tonos} many {{n} de respuestas de pares de tonos} other {{n} respuestas de pares de tonos}}",
 	"activity.source.drill.tonePairs.label": "Pares de tonos",
 	"activity.source.drill.translation.count": "{count, plural, one {{n} traducción} many {{n} de traducciones} other {{n} traducciones}}",
