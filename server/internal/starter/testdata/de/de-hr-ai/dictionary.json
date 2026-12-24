@@ -36,8 +36,8 @@
     {"glosses":["sok, tekućina"],"kind":"word","readings":[{"type":"article","value":"der Saft, die Säfte"},{"type":"ipa","value":"[zaft]"}],"written":"Saft"},
     {"glosses":["krv"],"kind":"word","readings":[{"type":"article","value":"der Saft, die Säfte"},{"type":"ipa","value":"[zaft]"}],"written":"Saft"},
     {"glosses":["sofa, kauč"],"kind":"word","readings":[{"type":"article","value":"das Sofa, die Sofas"},{"type":"ipa","value":"[ˈzoːfa]"}],"written":"Sofa"},
-    {"glosses":["nikakav","ni malo"],"kind":"word","readings":[{"type":"ipa","value":"[nʊl]"}],"written":"null"},
     {"glosses":["nula"],"kind":"word","readings":[{"type":"ipa","value":"[nʊl]"}],"written":"null"},
+    {"glosses":["nikakav","ni malo"],"kind":"word","readings":[{"type":"ipa","value":"[nʊl]"}],"written":"null"},
     {"glosses":["ništavan"],"kind":"word","readings":[{"type":"ipa","value":"[nʊl]"}],"written":"null"}
   ]
 }

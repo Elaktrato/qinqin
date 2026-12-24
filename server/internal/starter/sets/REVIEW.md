@@ -596,7 +596,9 @@ Kugelschreiber. Added: Toilette, Bahnhof, arbeiten, Salz, Frühling, Herbst; the
 swapped by the builder for Zeitung and Ente (their first English meanings, above). Kept: Sohn and Tochter (the family
 pictures every set uses), laufen ("to run, to walk"), Bär, Schwein.
 
-**Dictionary follow-ups** (data work, not set changes; full list in the adjudicator's notes): Croatian first meanings
+**Dictionary follow-ups** (data work, not set changes; full list in the adjudicator's notes; PR 979 put the everyday
+meaning first for Fuß, Glas, Tasche, Junge, Kino, Uhr, Fleisch, Messer, weiß and Eis, so the last three can join a
+later round): Croatian first meanings
 that name the wrong thing (Fuß noga before stopalo, so it clashes with Bein; Glas staklo before čaša; Tasche džep
 before torba; null nikakav before nula), non-standard Croatian first (braon, muzika, lađa, bioskop, dite), Junge's
 "dјečak" with a Cyrillic ј; English first meanings (Glas the material, Uhr "o'clock", Kuchen "pie", Fleisch "flesh",
