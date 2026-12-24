@@ -64,7 +64,8 @@ func englishMeanings(lx *lexicon, st *meaningStats) []glossLine {
 }
 
 func fitGloss(g string, st *meaningStats) (string, bool) {
-	g = strings.Join(strings.Fields(packkit.CleanText(g)), " ") // a newline inside a table's sense (black)
+	// A newline inside a table's sense (black); soft hyphens in German words.
+	g = strings.Join(strings.Fields(strings.ReplaceAll(packkit.CleanText(g), "\u00ad", "")), " ")
 	if g == "" {
 		return "", false
 	}

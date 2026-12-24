@@ -62,7 +62,8 @@ func meaningManifest(id, gloss, version string) packkit.Manifest {
 		m.Notice = "English definitions of English words from [English Wiktionary](" + enWiktURL + ") via [kaikki.org](" + kaikkiURL +
 			"), shared under [CC BY-SA 4.0](" + packkit.BySA4URI + "), for learners who read English explanations. Old and rare " +
 			"meanings are left out, and a British spelling's meanings drop the labels that only say where the American spelling " +
-			"is used (\"(US)\"); otherwise the text is Wiktionary's, except for the teacher review's fixes listed in the build report." + tail
+			"is used (\"(US)\"); a definition over 300 characters is shortened to its first sentences or clauses, and a word " +
+			"keeps at most 32 meanings; otherwise the text is Wiktionary's, except for the teacher review's fixes listed in the build report." + tail
 	case "de":
 		m.Name, m.GlossLanguage, m.Attribution = "Wiktionary English–German", "de", enCredit+"; "+deCredit
 		m.Notice = "German meanings of English words: from the German lines of the translation tables of [English Wiktionary](" + enWiktURL +

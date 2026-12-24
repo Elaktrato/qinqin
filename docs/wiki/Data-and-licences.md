@@ -905,7 +905,8 @@ German or Croatian line:
   (part of speech `name`) are entries when they are frequent, have a German or Croatian line and are no person's name:
   *January*, *England*, *London*, *Earth*.
 - `enwiktionary-en-en`, `dewiktionary-en-de` and `enwiktionary-en-hr`: the English definitions (a pack without a
-  gloss language) and the German and Croatian meanings, keyed to the `en-words` entries. The German and Croatian
+  gloss language; a definition over 300 characters is shortened to its first sentences or clauses, at most 32 per
+  word) and the German and Croatian meanings, keyed to the `en-words` entries. The German and Croatian
   words come from English Wiktionary's translation tables, by sense ("(to move) gehen, fahren"); a word with no German
   line there takes German Wiktionary's meanings. The Croatian lines are the Serbo-Croatian ones in Latin script,
   without the tone marks (*kȕća*: *kuća*) and without the lines marked Serbian, Bosnian or ekavian (*smjer*, not
