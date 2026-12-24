@@ -150,7 +150,7 @@
 	"search.tabs.all": "Visi",
 	"search.tabs.characters": "Rašmenys",
 	"search.tabs.label": "Rodyti",
-	"search.tabs.notes": "Mano užrašai",
+	"search.tabs.notes": "Užrašai",
 	"search.tabs.words": "Žodžiai",
 	"search.tags.inDecks": "{count, plural, one {Įtraukta į # kaladę} few {Įtraukta į # kalades} many {Įtraukta į # kaladės} other {Įtraukta į # kaladžių}}",
 	"search.tags.note": "Pastaba",
