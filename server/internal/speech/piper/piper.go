@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"regexp"
 	"strings"
 
@@ -217,4 +218,26 @@ func (c Config) IDs(phonemes []string) (ids []int, dropped int) {
 	}
 	ids = append(ids, c.IDMap[EOS]...)
 	return ids, dropped
+}
+
+// Normalize scales one sentence's samples to a peak of 1, as piper-tts does by default (normalize_audio): a voice's
+// raw output peaks well below 1 and differs from sentence to sentence. Silence (a peak below 1e-8) becomes zeros.
+// Non-finite samples are left for the quality guard and do not count toward the peak. It works in place.
+func Normalize(samples []float32) []float32 {
+	peak := 0.0
+	for _, v := range samples {
+		if a := math.Abs(float64(v)); !math.IsNaN(a) && !math.IsInf(a, 0) && a > peak {
+			peak = a
+		}
+	}
+	for i, v := range samples {
+		if peak < 1e-8 {
+			if !math.IsNaN(float64(v)) && !math.IsInf(float64(v), 0) {
+				samples[i] = 0
+			}
+			continue
+		}
+		samples[i] = float32(float64(v) / peak)
+	}
+	return samples
 }

@@ -49,9 +49,10 @@ type ToPhonemesPlainFn = unsafe extern "C" fn(*mut *const c_void, c_int, c_int) 
 
 /// How the clauses' terminators are found.
 enum Reader {
-    /// espeak-ng newer than 1.52.0: the library says (Piper's own path).
+    /// espeak-ng newer than 1.52.0, and Alpine's 1.52.0, which patches the function in: the library says (Piper's own
+    /// path).
     WithTerminator(ToPhonemesFn),
-    /// espeak-ng 1.52.0 and older (Alpine's package): the clause's own text says, by its last mark.
+    /// An unpatched espeak-ng 1.52.0 and older: the clause's own text says, by its last marks.
     Plain(ToPhonemesPlainFn),
 }
 
@@ -193,10 +194,11 @@ impl Espeak {
     }
 }
 
-/// The terminator code of a clause from its own text, for a library without TextToPhonemesWithTerminator: its last
-/// character after closing quotes, brackets and spaces, as espeak-ng reads clause ends (`.` `?` `!` end a sentence,
-/// `,` `:` `;` a clause; the end of the text ends a sentence). Any other clause end (a long clause espeak-ng cut) is
-/// neither. espeak-ng 1.52.0 leaves the text pointer one character into the next clause (it read it ahead and keeps
+/// The terminator code of a clause from its own text, for a library without TextToPhonemesWithTerminator: the run of
+/// marks it ends with, after closing quotes, brackets and spaces, as espeak-ng reads clause ends (checked against
+/// piper-tts 1.9.2): `.` `?` `!` end a sentence and `,` `:` `;` a clause; an en or em dash is `;`; an ellipsis (`…` or
+/// two dots or more) is a clause without a mark; of a run such as `?!` the first mark counts; the end of the text ends
+/// a sentence. Any other clause end (a long clause espeak-ng cut) is neither. espeak-ng 1.52.0 leaves the text pointer one character into the next clause (it read it ahead and keeps
 /// it for the next call), so before the last clause a final character that is no mark is that look-ahead and is
 /// dropped.
 pub fn terminator_of(clause: &[u8], last: bool) -> c_int {
@@ -204,7 +206,7 @@ pub fn terminator_of(clause: &[u8], last: bool) -> c_int {
     let mut text: &str = &text;
     if !last
         && let Some(c) = text.chars().last()
-        && !matches!(c, '.' | '…' | '?' | '!' | ',' | ':' | ';')
+        && !is_mark(c)
     {
         text = &text[..text.len() - c.len_utf8()];
     }
@@ -215,16 +217,30 @@ pub fn terminator_of(clause: &[u8], last: bool) -> c_int {
                 '"' | '\'' | ')' | ']' | '}' | '»' | '«' | '“' | '”' | '‘' | '’' | '„'
             )
     });
-    match tail.chars().last() {
-        Some('.') | Some('…') => PERIOD,
+    let marks = &tail[tail.trim_end_matches(is_mark).len()..];
+    let ellipsis = marks.contains('…') || marks.matches('.').count() >= 2;
+    match marks.chars().next() {
+        _ if ellipsis => {
+            if last {
+                TYPE_SENTENCE
+            } else {
+                0
+            }
+        }
+        Some('.') => PERIOD,
         Some('?') => QUESTION,
         Some('!') => EXCLAMATION,
         Some(',') => COMMA,
         Some(':') => COLON,
-        Some(';') => SEMICOLON,
+        Some(';') | Some('–') | Some('—') => SEMICOLON,
         _ if last => TYPE_SENTENCE,
         _ => 0,
     }
+}
+
+/// A character espeak-ng may end a clause with.
+fn is_mark(c: char) -> bool {
+    matches!(c, '.' | '…' | '?' | '!' | ',' | ':' | ';' | '–' | '—')
 }
 
 /// A clause with its terminator read as espeakbridge.c reads it.
@@ -284,5 +300,18 @@ mod tests {
         assert_eq!((end.terminator, end.sentence), ("", true));
         let cut = t("ein sehr langer Satz", false);
         assert_eq!((cut.terminator, cut.sentence), ("", false));
+        // As piper-tts 1.9.2 reads them: an ellipsis is a clause without a mark, a dash is `;`, a run of marks counts
+        // by its first.
+        let pair = |s: &str, last| {
+            let k = t(s, last);
+            (k.terminator, k.sentence)
+        };
+        assert_eq!(pair("Wait... w", false), ("", false));
+        assert_eq!(pair("So … y", false), ("", false));
+        assert_eq!(pair("Wie... was", true), ("", true));
+        assert_eq!(pair("He came – a", false), (";", false));
+        assert_eq!(pair("Er kam — u", false), (";", false));
+        assert_eq!(pair("Really?! N", false), ("?", true));
+        assert_eq!(pair("Stop!? N", false), ("!", true));
     }
 }

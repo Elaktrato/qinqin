@@ -173,7 +173,7 @@ func (s *Service) speakPiper(ctx context.Context, user int64, lang string, lp *l
 				if i > 0 {
 					samples = append(samples, gap...)
 				}
-				samples = append(samples, got.Values...)
+				samples = append(samples, piper.Normalize(got.Values)...)
 			}
 			return samples, nil
 		}}

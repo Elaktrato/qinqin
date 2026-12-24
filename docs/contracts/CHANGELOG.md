@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Piper voices for German and English (contract 303)
+## Piper voices for German and English (contract 304)
 
 - **`speech/manifest.json`**: a speech pack may be format **`piper-onnx-1`**, one Piper voice per pack (language
   `de`, `en`, `es`, `pt` or `ru`): one `model` stating its `voice`, the new role **`config`** (the voice's

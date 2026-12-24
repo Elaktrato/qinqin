@@ -3,6 +3,8 @@ package piper
 import (
 	"encoding/json"
 	"errors"
+	"math"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -63,5 +65,22 @@ func TestClustersMergeLongestFirst(t *testing.T) {
 	want := []string{"aɪ", "x", "aʊə", "a"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Errorf("%q, want %q", got, want)
+	}
+}
+
+// Normalize brings a sentence to a peak of 1 (piper-tts's normalize_audio), keeps non-finite samples for the guard
+// and turns silence into zeros.
+func TestNormalize(t *testing.T) {
+	got := Normalize([]float32{0.1, -0.4, 0.2})
+	if want := []float32{0.25, -1, 0.5}; !slices.Equal(got, want) {
+		t.Errorf("Normalize = %v, want %v", got, want)
+	}
+	nan := float32(math.NaN())
+	got = Normalize([]float32{0.5, nan, -0.25})
+	if got[0] != 1 || !math.IsNaN(float64(got[1])) || got[2] != -0.5 {
+		t.Errorf("with a NaN: %v", got)
+	}
+	if got := Normalize([]float32{1e-9, -1e-9}); got[0] != 0 || got[1] != 0 {
+		t.Errorf("silence: %v", got)
 	}
 }
