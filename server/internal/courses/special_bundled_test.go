@@ -26,14 +26,17 @@ var bundledSpecialList = []bundledSpecial{
 	{id: "ja-culture", language: "ja", grammarPack: "ja-grammar", languages: []string{"en"}},
 	{id: "zh-travel", language: "zh", grammarPack: "zh-grammar", languages: []string{"en"}},
 	{id: "zh-culture", language: "zh", grammarPack: "zh-grammar", languages: []string{"en"}},
+	{id: "zh-business", language: "zh", grammarPack: "zh-grammar", languages: []string{"en"}},
 	{id: "es-travel", language: "es", grammarPack: "es-grammar", languages: []string{"en", "de"}},
 	{id: "es-culture", language: "es", grammarPack: "es-grammar", languages: []string{"en", "de"}},
 	{id: "de-travel", language: "de", grammarPack: "de-grammar-hr", languages: []string{"en", "hr"}},
 	{id: "de-culture", language: "de", grammarPack: "de-grammar-hr", languages: []string{"en", "hr"}},
+	{id: "de-work", language: "de", grammarPack: "de-grammar-hr", languages: []string{"en", "hr"}},
 	{id: "ko-travel", language: "ko", grammarPack: "ko-grammar", languages: []string{"en", "de"}},
 	{id: "ko-culture", language: "ko", grammarPack: "ko-grammar", languages: []string{"en", "de"}},
 	{id: "pt-travel", language: "pt", grammarPack: "pt-grammar", languages: []string{"en", "de"}},
 	{id: "pt-culture", language: "pt", grammarPack: "pt-grammar", languages: []string{"en", "de"}},
+	{id: "pt-paperwork", language: "pt", grammarPack: "pt-grammar", languages: []string{"en", "de"}},
 	{id: "ru-travel", language: "ru", grammarPack: "ru-grammar", languages: []string{"en", "de"}},
 	{id: "ru-culture", language: "ru", grammarPack: "ru-grammar", languages: []string{"en", "de"}},
 	{id: "lt-travel", language: "lt", grammarPack: "lt-grammar", languages: []string{"en"}},
@@ -43,7 +46,7 @@ var bundledSpecialList = []bundledSpecial{
 }
 
 // TestBundledSpecialCourses checks the shipped specialised courses without a database: each loads and passes the
-// import check, is a specialised course with an about line and a mark, is CC BY 4.0 and credits the project and its
+// import check, is a specialised course with an about line and a mark, is CC BY-SA 4.0 and credits the project and its
 // review, names only lessons of the bundled grammar pack (each once), lists words in every unit, has a reading text
 // with an English translation in every unit and no Latin letters in a text of a language not written in them, and every title, note and
 // translation in its languages. Its listed words are checked against a seeded database (TestSpecialCoursesRealFill).
@@ -55,8 +58,8 @@ func TestBundledSpecialCourses(t *testing.T) {
 				t.Fatal(err)
 			}
 			m := p.Manifest
-			if m.ID != b.id || m.Language != b.language || m.License != "CC-BY-4.0" ||
-				!strings.Contains(m.Attribution, "qinqin contributors, CC BY 4.0") ||
+			if m.ID != b.id || m.Language != b.language || m.License != "CC-BY-SA-4.0" ||
+				!strings.Contains(m.Attribution, "qinqin contributors, CC BY-SA 4.0") ||
 				!strings.Contains(strings.ToLower(m.Attribution), "reviewed by agents") {
 				t.Fatalf("manifest: %+v", m)
 			}

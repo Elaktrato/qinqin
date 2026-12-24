@@ -64,7 +64,7 @@ func TestBundledPortugueseDecksImport(t *testing.T) {
 		t.Fatalf("%d decks, want 8", r.Decks)
 	}
 	got, err := deckpacks.Get(ctx, sqlDB, "pt-decks")
-	if err != nil || got.File == nil || got.License != "CC-BY-4.0" {
+	if err != nil || got.File == nil || got.License != "CC-BY-SA-4.0" {
 		t.Fatalf("Get = %+v, %v", got, err)
 	}
 	for _, d := range got.File.Decks {
@@ -99,7 +99,7 @@ func TestBundledMalayDecksImport(t *testing.T) {
 		t.Fatalf("%d decks, want 7", r.Decks)
 	}
 	got, err := deckpacks.Get(ctx, sqlDB, "ms-decks")
-	if err != nil || got.File == nil || got.License != "CC-BY-4.0" || got.Language != "ms" {
+	if err != nil || got.File == nil || got.License != "CC-BY-SA-4.0" || got.Language != "ms" {
 		t.Fatalf("Get = %+v, %v", got, err)
 	}
 	for _, d := range got.File.Decks {
@@ -132,7 +132,7 @@ func TestBundledSpanishDecksImport(t *testing.T) {
 		t.Fatalf("%d decks, want 8", r.Decks)
 	}
 	got, err := deckpacks.Get(ctx, sqlDB, "es-decks")
-	if err != nil || got.File == nil || got.License != "CC-BY-4.0" || got.Language != "es" {
+	if err != nil || got.File == nil || got.License != "CC-BY-SA-4.0" || got.Language != "es" {
 		t.Fatalf("Get = %+v, %v", got, err)
 	}
 	for _, d := range got.File.Decks {
@@ -168,7 +168,7 @@ func TestBundledKoreanDecksImport(t *testing.T) {
 		t.Fatalf("%d decks, want 8", r.Decks)
 	}
 	got, err := deckpacks.Get(ctx, sqlDB, "ko-decks")
-	if err != nil || got.File == nil || got.License != "CC-BY-4.0" || got.Language != "ko" {
+	if err != nil || got.File == nil || got.License != "CC-BY-SA-4.0" || got.Language != "ko" {
 		t.Fatalf("Get = %+v, %v", got, err)
 	}
 	for _, d := range got.File.Decks {
@@ -202,7 +202,7 @@ func TestBundledLithuanianDecksImport(t *testing.T) {
 		t.Fatalf("%d decks, want 7", r.Decks)
 	}
 	got, err := deckpacks.Get(ctx, sqlDB, "lt-decks")
-	if err != nil || got.File == nil || got.License != "CC-BY-4.0" || got.Language != "lt" {
+	if err != nil || got.File == nil || got.License != "CC-BY-SA-4.0" || got.Language != "lt" {
 		t.Fatalf("Get = %+v, %v", got, err)
 	}
 	unaccent := strings.NewReplacer("\u0300", "", "\u0301", "", "\u0303", "")

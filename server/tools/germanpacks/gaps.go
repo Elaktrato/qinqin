@@ -25,7 +25,10 @@ import (
 //
 // The fields never hold a tab or a line break (cleanText; JSON escapes
 // both).
-const gapHeader = "rank\tword\tpos\tarticle\tipa\tforms\tmeanings\ttables"
+// The articles column gives each meaning its own article line, " ¦ "
+// between them, when the word's noun entries differ ("-" for a meaning of
+// no noun entry); empty otherwise.
+const gapHeader = "rank\tword\tpos\tarticle\tipa\tforms\tmeanings\ttables\tarticles"
 
 // maxGapSenses bounds the German meanings listed per gap.
 const maxGapSenses = 6
@@ -61,7 +64,7 @@ func (lx *lexicon) gapsTSV(rs []ranked, limit int, keep map[string]bool, rules *
 		for _, f := range lx.irregularForms(l, rules) {
 			forms = append(forms, f.kind+":"+f.form)
 		}
-		var meanings []string
+		var meanings, articles []string
 		for j, s := range l.senses {
 			if j == maxGapSenses {
 				break
@@ -75,6 +78,9 @@ func (lx *lexicon) gapsTSV(rs []ranked, limit int, keep map[string]bool, rules *
 				m += "[" + s.note + "] "
 			}
 			meanings = append(meanings, m+strings.ReplaceAll(s.gloss, "¦", "|"))
+			if a := l.articleOf(s.entry); a != "" {
+				articles = append(articles, a)
+			}
 		}
 		tables := ""
 		if a := l.tableAttrs(); a != nil {
@@ -82,8 +88,8 @@ func (lx *lexicon) gapsTSV(rs []ranked, limit int, keep map[string]bool, rules *
 				tables = string(b)
 			}
 		}
-		fmt.Fprintf(&buf, "%d\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", i+1, l.word, strings.Join(l.pos, ","), l.articleLine(), l.ipa,
-			strings.Join(forms, ","), strings.Join(meanings, " ¦ "), tables)
+		fmt.Fprintf(&buf, "%d\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", i+1, l.word, strings.Join(l.pos, ","), l.articleLine(), l.ipa,
+			strings.Join(forms, ","), strings.Join(meanings, " ¦ "), tables, strings.Join(articles, " ¦ "))
 		n++
 	}
 	return buf.Bytes(), n
@@ -97,6 +103,7 @@ type gap struct {
 	forms              []formOf
 	meanings           string
 	tables             map[string]string // the entry attrs of its inflection tables
+	articles           []string          // each meaning's article line when they differ ("-": none)
 }
 
 // readGaps parses gaps.tsv.
@@ -114,8 +121,8 @@ func readGaps(r io.Reader) ([]gap, error) {
 			continue
 		}
 		f := strings.Split(sc.Text(), "\t")
-		if len(f) != 8 {
-			return nil, fmt.Errorf("gaps: line %d has %d fields, want 8", line, len(f))
+		if len(f) != 9 {
+			return nil, fmt.Errorf("gaps: line %d has %d fields, want 9", line, len(f))
 		}
 		rank, err := strconv.Atoi(f[0])
 		if err != nil || f[1] == "" {
@@ -129,6 +136,9 @@ func readGaps(r io.Reader) ([]gap, error) {
 		}
 		if f[2] != "" {
 			g.pos = strings.Split(f[2], ",")
+		}
+		if f[8] != "" {
+			g.articles = strings.Split(f[8], " ¦ ")
 		}
 		for _, kf := range strings.Split(f[5], ",") {
 			if kind, form, ok := strings.Cut(kf, ":"); ok {
@@ -192,6 +202,7 @@ const (
 func aiLines(gaps []gap, answers io.Reader) ([]dictLine, aiStats, error) {
 	var st aiStats
 	byWord := map[string][][]string{}
+	meaningOf := map[string][]int{}
 	sc := bufio.NewScanner(answers)
 	sc.Buffer(make([]byte, 0, 1<<16), 1<<20)
 	known := map[string]bool{}
@@ -215,7 +226,8 @@ func aiLines(gaps []gap, answers io.Reader) ([]dictLine, aiStats, error) {
 			continue
 		}
 		var senses [][]string
-		for _, s := range a.Senses {
+		var from []int // the meaning each kept sense answers
+		for j, s := range a.Senses {
 			var gl []string
 			for _, g := range s {
 				if g = cleanText(g); g != "" && len(g) <= maxGlossBytes && !slices.Contains(gl, g) && len(gl) < maxAIGlosses {
@@ -224,9 +236,11 @@ func aiLines(gaps []gap, answers io.Reader) ([]dictLine, aiStats, error) {
 			}
 			if len(gl) > 0 && len(senses) < maxAISenses && !slices.ContainsFunc(senses, func(x []string) bool { return slices.Equal(x, gl) }) {
 				senses = append(senses, gl)
+				from = append(from, j)
 			}
 		}
 		byWord[a.Word] = senses
+		meaningOf[a.Word] = from
 	}
 	if err := sc.Err(); err != nil {
 		return nil, st, err
@@ -246,15 +260,26 @@ func aiLines(gaps []gap, answers io.Reader) ([]dictLine, aiStats, error) {
 		if g.ipa != "" {
 			rs = append(rs, dictReading{readingIPA, g.ipa})
 		}
+		start := len(lines)
 		for i, s := range senses {
 			line := dictLine{Written: g.word, Kind: "word", Readings: rs, Glosses: s}
+			// Its own noun entry's article (das Gehalt, die Gehälter: plaća).
+			if j := meaningOf[g.word][i]; j < len(g.articles) {
+				line.Readings = nil
+				if a := g.articles[j]; a != "-" {
+					line.Readings = append(line.Readings, dictReading{readingArticle, a})
+				}
+				if g.ipa != "" {
+					line.Readings = append(line.Readings, dictReading{readingIPA, g.ipa})
+				}
+			}
 			if i == 0 && len(g.tables) > 0 {
 				line.Attrs = g.tables
 			}
 			lines = append(lines, line)
 			st.senses++
 		}
-		forms = append(forms, formLines(g.word, g.forms, senses[0][0])...)
+		forms = append(forms, formLines(g.word, g.forms, lines[start:])...)
 	}
 	st.formLines = len(forms)
 	return append(lines, forms...), st, nil

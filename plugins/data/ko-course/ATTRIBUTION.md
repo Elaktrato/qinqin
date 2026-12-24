@@ -11,8 +11,8 @@ format: `docs/contracts/courses/README.md`).
   the grammar lessons, the checkpoints, the start section's notes and checks, the reading texts and their English and
   German translations are original; nothing was copied or paraphrased from a textbook, a course, a website, TOPIK
   material or a published word or grammar list.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers (a Seoul teacher of Korean and a German teacher of
   Korean, independent of the author), not yet by a person (`REVIEW.md`).
@@ -25,7 +25,7 @@ format: `docs/contracts/courses/README.md`).
   `ko-frequency` rank, so the list never travels inside this pack. The fill rule is `docs/contracts/courses/fill.json`.
 - The course has no `skip` list: the dictionary's beginner and intermediate levels are a learners' selection, and
   every word of them has a unit.
-- The grammar points are lesson ids of the bundled `ko-grammar` pack (English explanations, CC BY 4.0, the project's
+- The grammar points are lesson ids of the bundled `ko-grammar` pack (English explanations, CC BY-SA 4.0, the project's
   own): its levels 1 and 2 in the beginner section and its levels 3 and 4 in the intermediate section, every lesson
   once. `grammarLanguages` names `ko-grammar-de`, the same lessons explained in German, which a German interface shows
   when it is installed.

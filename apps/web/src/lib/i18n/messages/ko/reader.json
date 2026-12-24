@@ -517,7 +517,7 @@
 	"reader.source.results": "{count, plural, other {결과 #개}}",
 	"reader.sources.allLanguages": "모든 언어 보기",
 	"reader.sources.already": "‘{title}’ 책은 이미 이 서재에 있어요.",
-	"reader.sources.attribution": "qinqin용으로 쓴 수준별 읽기 자료(CC BY 4.0). Aozora Bunko(퍼블릭 도메인 작품만)와 Project Gutenberg(미국 내 퍼블릭 도메인)의 텍스트.",
+	"reader.sources.attribution": "qinqin용으로 쓴 수준별 읽기 자료(CC BY-SA 4.0). Aozora Bunko(퍼블릭 도메인 작품만)와 Project Gutenberg(미국 내 퍼블릭 도메인)의 텍스트.",
 	"reader.sources.back": "서재로 돌아가기",
 	"reader.sources.backToSuggestions": "추천으로 돌아가기",
 	"reader.sources.chooseWorkspace": "추천을 보려면 워크스페이스를 선택하세요.",

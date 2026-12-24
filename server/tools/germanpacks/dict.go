@@ -51,15 +51,65 @@ func (l *headword) readings() []dictReading {
 	return rs
 }
 
+// readingsOf is the readings of a meaning from the extract entry entry:
+// the article line of that entry when the word's noun entries differ in
+// gender or plural (Gehalt: "das Gehalt, die Gehälter" for salary, "der
+// Gehalt, die Gehalte" for content; a verb entry beside them has none),
+// else the word's readings.
+func (l *headword) readingsOf(entry int) []dictReading {
+	if !l.splitNouns() {
+		return l.readings()
+	}
+	var rs []dictReading
+	if n, ok := l.nouns[entry]; ok {
+		rs = append(rs, dictReading{readingArticle, articleLine(n.genders, l.word, n.plural)})
+	}
+	if l.ipa != "" {
+		rs = append(rs, dictReading{readingIPA, l.ipa})
+	}
+	return rs
+}
+
+// splitNouns reports whether the word's noun entries differ in gender or
+// plural, so each meaning names its own (readingsOf).
+func (l *headword) splitNouns() bool {
+	first := ""
+	for _, n := range l.nouns {
+		a := articleLine(n.genders, l.word, n.plural)
+		if first == "" {
+			first = a
+		} else if a != first {
+			return true
+		}
+	}
+	return false
+}
+
+// articleOf is the article line of the meaning at entry for gaps.tsv: ""
+// when the word's nouns do not differ (its one line says it all).
+func (l *headword) articleOf(entry int) string {
+	if !l.splitNouns() {
+		return ""
+	}
+	if n, ok := l.nouns[entry]; ok {
+		return articleLine(n.genders, l.word, n.plural)
+	}
+	return "-"
+}
+
 // articleLine is "das Haus, die Häuser" ("der/die See, die Seen" for two
 // genders); "" for a word that is not a noun with a known gender.
 func (l *headword) articleLine() string {
-	if len(l.genders) == 0 {
+	return articleLine(l.genders, l.word, l.plural)
+}
+
+func articleLine(genders []string, word, plural string) string {
+	if len(genders) == 0 {
 		return ""
 	}
-	s := strings.Join(l.genders, "/") + " " + l.word
-	if l.plural != "" {
-		s += ", die " + l.plural
+	s := strings.Join(genders, "/") + " " + word
+	if plural != "" {
+		s += ", die " + plural
 	}
 	return s
 }
@@ -93,8 +143,9 @@ func splitKey(k string) (part, n int, rest string) {
 }
 
 // glossLines groups a lemma's translations into senses: one gloss list per
-// group of sense indexes, in sense order, identical lists merged.
-func (l *headword) glossLines() [][]string {
+// group of sense indexes, in sense order, identical lists merged; entries
+// are the extract entry of each list.
+func (l *headword) glossLines() (lines [][]string, entries []int) {
 	groups := slices.Clone(l.trans)
 	slices.SortStableFunc(groups, func(a, b hrSense) int { return senseOrder(a.keys[0], b.keys[0]) })
 	// A word some meaning without a register note translates gets none
@@ -123,8 +174,9 @@ func (l *headword) glossLines() [][]string {
 		}
 		bare = append(bare, g.words)
 		out = append(out, words)
+		entries = append(entries, g.entry)
 	}
-	return out
+	return out, entries
 }
 
 // formTemplates are the Croatian glosses of a form line: the form's kind,
@@ -166,13 +218,42 @@ func (lx *lexicon) irregularForms(l *headword, rules *lemma.Table) []formOf {
 }
 
 // formLines are the lines of a lemma's irregular forms, glossed with its
-// first meaning.
-func formLines(word string, forms []formOf, meaning string) []dictLine {
+// first meaning; a plural with the first meaning whose article line it ends
+// (Gehälter: "das Gehalt, die Gehälter", the salary, not the content).
+func formLines(word string, forms []formOf, lines []dictLine) []dictLine {
 	out := make([]dictLine, 0, len(forms))
 	for _, f := range forms {
+		meaning := lines[0].Glosses[0]
+		if f.kind == kindPlural {
+			// The first line of the one article line ending in the plural;
+			// der Ex and die Ex, both die Exen, keep the word's meaning.
+			own, article := "", ""
+			for _, l := range lines {
+				if a := articleOfLine(l); strings.HasSuffix(a, ", die "+f.form) {
+					if article == "" {
+						own, article = l.Glosses[0], a
+					} else if a != article {
+						own = ""
+					}
+				}
+			}
+			if own != "" {
+				meaning = own
+			}
+		}
 		out = append(out, dictLine{Written: f.form, Kind: "word", Glosses: []string{formGloss(f.kind, word, meaning)}})
 	}
 	return out
+}
+
+// articleOfLine is a line's article line, "" for none.
+func articleOfLine(l dictLine) string {
+	for _, r := range l.Readings {
+		if r.Type == readingArticle {
+			return r.Value
+		}
+	}
+	return ""
 }
 
 // dictStats counts what the dictionary pack holds.
@@ -187,18 +268,18 @@ func (lx *lexicon) dictionaryLines(rules *lemma.Table) ([]dictLine, dictStats) {
 	var st dictStats
 	for _, w := range lx.order {
 		l := lx.lemmas[w]
-		gl := l.glossLines()
+		gl, entries := l.glossLines()
 		if len(gl) == 0 {
 			continue
 		}
 		st.entries++
-		rs := l.readings()
 		attrs := l.tableAttrs()
 		if attrs != nil {
 			st.tables++
 		}
+		start := len(lines)
 		for i, g := range gl {
-			line := dictLine{Written: l.word, Kind: "word", Readings: rs, Glosses: g}
+			line := dictLine{Written: l.word, Kind: "word", Readings: l.readingsOf(entries[i]), Glosses: g}
 			if i == 0 {
 				line.Attrs = attrs
 			}
@@ -206,7 +287,7 @@ func (lx *lexicon) dictionaryLines(rules *lemma.Table) ([]dictLine, dictStats) {
 			st.senses++
 			st.glosses += len(g)
 		}
-		forms = append(forms, formLines(l.word, lx.irregularForms(l, rules), gl[0][0])...)
+		forms = append(forms, formLines(l.word, lx.irregularForms(l, rules), lines[start:])...)
 	}
 	st.formLines = len(forms)
 	return append(lines, forms...), st

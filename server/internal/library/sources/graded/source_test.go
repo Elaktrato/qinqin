@@ -58,7 +58,7 @@ func TestSourceFetch(t *testing.T) {
 		t.Fatalf("meta = %+v", m)
 	}
 	wantAttr := "qinqin graded readers, " + zh.Levels[tx.Level] + ": written for qinqin and reviewed by agents acting as teachers, not yet by a person."
-	if m.Attribution != wantAttr || m.LicenseNote != "CC BY 4.0, qinqin contributors" {
+	if m.Attribution != wantAttr || m.LicenseNote != "CC BY-SA 4.0, qinqin contributors" {
 		t.Fatalf("attribution %q, licence %q", m.Attribution, m.LicenseNote)
 	}
 	if len(imp.Chapters) != 1 || imp.Chapters[0].Title != tx.Title || len(imp.Chapters[0].Paragraphs) != len(tx.Paragraphs) {
@@ -128,7 +128,7 @@ func TestCatalogue(t *testing.T) {
 	zh := graded.Catalogue("zh")
 	// Short texts (five a level) and stories in chapters, per language.
 	shortTexts := map[string]int{"zh": 20, "ja": 15, "de": 15, "ru": 15, "pt": 15, "ms": 15, "es": 15, "lt": 15, "ko": 10}
-	stories := map[string]int{"zh": 3, "ja": 3, "de": 3, "ru": 3, "pt": 3, "es": 3}
+	stories := map[string]int{"zh": 3, "ja": 3, "de": 3, "ru": 3, "pt": 3, "es": 3, "lt": 3, "ms": 3, "ko": 2}
 	sum := 0
 	for language, want := range shortTexts {
 		short, long := 0, 0

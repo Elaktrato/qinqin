@@ -517,7 +517,7 @@
 	"reader.source.results": "{count, plural, one {# Ergebnis} other {# Ergebnisse}}",
 	"reader.sources.allLanguages": "Alle Sprachen zeigen",
 	"reader.sources.already": "„{title}“ ist schon in dieser Bibliothek.",
-	"reader.sources.attribution": "Stufenlektüren, für qinqin geschrieben (CC BY 4.0). Texte von Aozora Bunko (nur gemeinfreie Werke) und Project Gutenberg (gemeinfrei in den USA).",
+	"reader.sources.attribution": "Stufenlektüren, für qinqin geschrieben (CC BY-SA 4.0). Texte von Aozora Bunko (nur gemeinfreie Werke) und Project Gutenberg (gemeinfrei in den USA).",
 	"reader.sources.back": "Zurück zur Bibliothek",
 	"reader.sources.backToSuggestions": "Zurück zu den Vorschlägen",
 	"reader.sources.chooseWorkspace": "Wähle einen Arbeitsbereich, um Vorschläge zu sehen.",

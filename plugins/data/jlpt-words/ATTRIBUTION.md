@@ -35,7 +35,7 @@ written for it:
 - `scripts/jlpt-words/core.tsv` (629 N5/N4 textbook words),
   `grammar.tsv` (grammar pieces left out), `floor.tsv` and `junk.tsv`
   (lower bounds and entries left out), written for qinqin:
-  qinqin contributors, CC BY 4.0, https://github.com/Elaktrato/qinqin.
+  qinqin contributors, CC BY-SA 4.0, https://github.com/Elaktrato/qinqin.
 
 Licence: this pack adapts OpenJLPT, the Jiten ranks and JMdict and is
 shared under CC BY-SA 4.0 (LICENSE is the legal code, copied from the

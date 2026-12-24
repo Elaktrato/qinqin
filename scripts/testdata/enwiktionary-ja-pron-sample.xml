@@ -1,7 +1,7 @@
 <mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/" version="0.11" xml:lang="en">
   <!--
     A hand-made stand-in for English Wiktionary's pages-articles dump (MediaWiki XML export), for the tests of
-    scripts/prepare-wiktionary-pitch.mjs (#451). Written for the tests (CC BY 4.0, qinqin contributors), not copied
+    scripts/prepare-wiktionary-pitch.mjs (#451). Written for the tests (CC BY-SA 4.0, qinqin contributors), not copied
     from Wiktionary. The accents of the well-formed words are facts from common dictionaries; the malformed values,
     the extra pages and the title Ｑ＆Ａ's accent are made up to exercise the rules. As in a real dump, the wikitext
     is XML-escaped (&lt; for <).

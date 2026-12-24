@@ -2,7 +2,7 @@
 
 `humanReviewed: false`. **An AI agent drafted this pack; agents acting as native Korean teachers reviewed it (two rounds); no person has reviewed it.** The 100 lessons were written
 for qinqin by an AI model (Claude, Anthropic) as plan item K14 of the Korean plan (owner answer Q6 a: lessons with
-English explanations in `ko-grammar` and German explanations in `ko-grammar-de`). No person has reviewed them. The manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
+English explanations in `ko-grammar` and German explanations in `ko-grammar-de`). No person has reviewed them. The manifest's attribution and notice say so. Licence: CC BY-SA 4.0 (`LICENSE`).
 
 ## How it was made
 

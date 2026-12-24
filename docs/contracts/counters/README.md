@@ -17,7 +17,7 @@ below, checks a typed answer by `check.json` and never derives a measure word or
 
 The data: CC-CEDICT's notes as installed (CC BY-SA 4.0, credited with the dictionary), corrected by
 `server/internal/counters/table/measures-zh.json`, and the Japanese counters table
-`server/internal/counters/table/counters-ja.json`, both written for the project (CC BY 4.0, `NOTICE`), reviewed by
+`server/internal/counters/table/counters-ja.json`, both written for the project (CC BY-SA 4.0, `NOTICE`), reviewed by
 agents acting as teachers (`REVIEW.md`). No pack type (Ruling in the plan; record 0008).
 
 ## Items

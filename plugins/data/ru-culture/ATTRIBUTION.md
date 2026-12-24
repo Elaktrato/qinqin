@@ -16,8 +16,8 @@ that change (public holidays, payment habits, apps) are given "at the time of wr
   interview, a quiz…) and their English and German translations are original; nothing was copied or paraphrased
   from a textbook, a guide, a website or a published word list. The proverbs and set phrases quoted (Без труда не
   выловишь и рыбку из пруда, Утро вечера мудренее, С днём рождения! …) are common Russian usage.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - Review: reviewed by agents acting as native-speaker teachers, not yet by a person.
 

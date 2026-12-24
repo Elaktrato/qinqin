@@ -22,7 +22,7 @@ node scripts/build-exam-pack.mjs --pack plugins/data/zh-exam-hsk2   # also write
 
 - **Your own words only.** Never copy, translate or lightly reword a question, sentence, text or list of choices from
   an HSK paper, a preparation book, a worksheet, a website or any other published material. The pack is released
-  under CC BY 4.0, so everything in it must be ours to release.
+  under CC BY-SA 4.0, so everything in it must be ours to release.
 - **Simplified characters.** The pack is written in simplified Chinese, as the HSK is. A learner whose workspace
   reads traditional gets each drawn exam converted when it starts, and a typed answer counts in either script.
 - **Level 2 words.** Every word stays within HSK levels 1–2 of the app's word list (`hsk-words`, the 2025
@@ -46,4 +46,5 @@ node scripts/build-exam-pack.mjs --pack plugins/data/zh-exam-hsk2   # also write
 - `word-bank`: a `bank` of six words and five sentences with one gap `（　　）` each.
 - `short-text`: a `passage` with one text of one or two sentences and one question.
 - `write-character`: a sentence with one pinyin gap, `{我|wǒ}{很|hěn}（ài）{看|kàn}{书|shū}。`, and `accept`, the
-  character. The character appears nowhere else in the pack, so a full exam never shows it.
+  character. With 80 such items, a tested character may appear elsewhere in the pack; prefer a character the
+  pack's other texts rarely use, so that a drawn exam seldom shows it.

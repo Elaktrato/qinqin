@@ -6,8 +6,8 @@
   "Beginner",
   "Intermediate"
  ],
- "license": "CC-BY-4.0",
- "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0.",
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0.",
  "humanReviewed": false,
  "texts": [
   {
@@ -122,6 +122,144 @@
      "meaning": "palace"
     }
    ]
+  },
+  {
+   "id": "ko-beginner-busan",
+   "level": 0,
+   "kind": "story",
+   "title": "부산 여행",
+   "chapters": [
+    {
+     "title": "기차를 타요",
+     "paragraphs": [
+      "지수 씨는 서울에 살아요. 친구 에밀리 씨는 미국 사람이에요. 에밀리 씨는 한국에서 한국어를 공부해요.",
+      "여름 방학에 두 사람은 부산에 가요. 아침 일찍 서울역에서 기차를 타요. 기차는 아주 빨라요. 부산까지 두 시간 반쯤 걸려요.",
+      "기차 안에서 두 사람은 김밥을 먹어요. 밖에는 산과 논이 많아요.",
+      "“부산은 어떤 도시예요?” 에밀리 씨가 물어요.",
+      "“바다가 있는 큰 도시예요. 음식도 아주 맛있어요.” 지수 씨가 대답해요."
+     ],
+     "glosses": [
+      {
+       "word": "김밥",
+       "reading": "김밥",
+       "meaning": "gimbap (rice rolled in seaweed)"
+      },
+      {
+       "word": "논",
+       "reading": "논",
+       "meaning": "rice field"
+      }
+     ]
+    },
+    {
+     "title": "바다",
+     "paragraphs": [
+      "부산에 도착했어요. 날씨가 아주 더워요. 두 사람은 먼저 해운대에 가요.",
+      "해운대는 부산에서 제일 유명한 바닷가예요. 모래가 하얗고 물이 파래요. 사람이 정말 많아요.",
+      "에밀리 씨는 바다에서 수영을 해요. 지수 씨는 수영을 못 해요. 그래서 모래 위에 앉아서 사진을 찍어요.",
+      "저녁에는 바다 옆 식당에서 밥을 먹어요. 바람이 시원해요.",
+      "“바다가 정말 예뻐요. 또 오고 싶어요.” 에밀리 씨가 말해요."
+     ],
+     "glosses": [
+      {
+       "word": "모래",
+       "reading": "모래",
+       "meaning": "sand"
+      }
+     ]
+    },
+    {
+     "title": "시장 구경",
+     "paragraphs": [
+      "다음 날 아침, 두 사람은 자갈치 시장에 가요. 부산에서 제일 큰 생선 시장이에요.",
+      "시장에는 생선이 아주 많아요. 큰 생선, 작은 생선, 문어도 있어요. 아주머니들이 큰 소리로 “싸요, 싸요!” 해요.",
+      "두 사람은 일 층에서 생선을 사요. 그리고 이 층 식당에서 회를 먹어요. 회는 생선을 익히지 않고 먹는 음식이에요.",
+      "에밀리 씨는 처음에는 회를 조금 무서워해요. 하지만 한 번 먹어 보고 웃어요.",
+      "“생각보다 맛있어요!”"
+     ],
+     "glosses": [
+      {
+       "word": "문어",
+       "reading": "문어",
+       "meaning": "octopus"
+      },
+      {
+       "word": "회",
+       "reading": "회",
+       "meaning": "raw fish (sliced)"
+      },
+      {
+       "word": "익히지",
+       "reading": "익히다",
+       "meaning": "to cook"
+      },
+      {
+       "word": "무서워해요",
+       "reading": "무서워하다",
+       "meaning": "to be scared"
+      }
+     ]
+    },
+    {
+     "title": "색깔 마을",
+     "paragraphs": [
+      "오후에는 감천 마을에 가요. 이 마을은 산에 있어요. 집들이 작고 색깔이 아주 예뻐요. 노란색, 파란색, 분홍색 집이 많아요.",
+      "길이 좁고 계단이 많아요. 두 사람은 천천히 걸어요. 벽에는 재미있는 그림도 많아요.",
+      "그런데 에밀리 씨가 갑자기 멈춰 서요.",
+      "“지수 씨, 여기가 어디예요? 우리 길을 잃었어요!”",
+      "두 사람은 지도를 봐요. 그때 할머니 한 분이 웃으면서 말씀하세요. “저 계단으로 내려가면 버스 정류장이 있어요.”",
+      "“감사합니다, 할머니!”"
+     ],
+     "glosses": [
+      {
+       "word": "계단",
+       "reading": "계단",
+       "meaning": "stairs"
+      },
+      {
+       "word": "정류장",
+       "reading": "정류장",
+       "meaning": "(bus) stop"
+      }
+     ]
+    },
+    {
+     "title": "다시 서울로",
+     "paragraphs": [
+      "그날 저녁, 두 사람은 돼지국밥을 먹어요. 부산에서 유명한 음식이에요. 따뜻하고 맛있어요.",
+      "밤에는 광안리 바다에 가요. 다리 위에 불이 켜져요. 바다 위의 다리가 아주 아름다워요.",
+      "다음 날 두 사람은 기차를 타고 서울로 돌아가요.",
+      "“부산 여행 어땠어요?” 지수 씨가 물어요.",
+      "“정말 좋았어요. 다음에는 겨울에 오고 싶어요.” 에밀리 씨가 대답해요. “그때도 회를 먹을 거예요!”"
+     ],
+     "glosses": [
+      {
+       "word": "돼지국밥",
+       "reading": "돼지국밥",
+       "meaning": "pork and rice soup"
+      },
+      {
+       "word": "회",
+       "reading": "회",
+       "meaning": "raw fish (sliced)"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "광안리",
+    "에밀리",
+    "자갈치",
+    "한국어",
+    "해운대",
+    "감천",
+    "미국",
+    "부산",
+    "서울",
+    "지수",
+    "한국"
+   ],
+   "glosses": []
   },
   {
    "id": "ko-i-bag",
@@ -271,6 +409,194 @@
      "meaning": "steep"
     }
    ]
+  },
+  {
+   "id": "ko-intermediate-seollal",
+   "level": 1,
+   "kind": "story",
+   "title": "할머니 댁의 설날",
+   "chapters": [
+    {
+     "title": "고향으로 가는 길",
+     "paragraphs": [
+      "준호 씨는 서울에서 회사에 다닌다. 올해 설날 연휴에는 여자 친구 사라 씨와 함께 시골에 계신 할머니 댁에 가기로 했다. 사라 씨는 영국 사람이고, 한국에서 영어를 가르친다.",
+      "설날 전날 아침, 두 사람은 차를 타고 출발했다. 하지만 고속도로에는 차가 너무 많았다. 고향에 가는 사람들이 모두 같은 날 길을 나섰기 때문이다.",
+      "보통 세 시간이면 가는 길이 여섯 시간이나 걸렸다.",
+      "“한국 사람들은 매년 이렇게 고생해요?” 사라 씨가 놀라서 물었다.",
+      "“네. 그래도 가족을 만나러 가니까 다들 참아요.” 준호 씨가 웃으면서 대답했다."
+     ],
+     "glosses": [
+      {
+       "word": "고속도로",
+       "reading": "고속도로",
+       "meaning": "motorway"
+      },
+      {
+       "word": "나섰기",
+       "reading": "나서다",
+       "meaning": "to set out"
+      },
+      {
+       "word": "고생해요",
+       "reading": "고생하다",
+       "meaning": "to have a hard time"
+      }
+     ]
+    },
+    {
+     "title": "음식 준비",
+     "paragraphs": [
+      "할머니 댁에 도착해서 사라 씨는 먼저 할머니께 인사를 드리고 부엌으로 갔다. 부엌에서는 할머니와 준호 씨의 어머니, 작은어머니가 음식을 만들고 계셨다. 부엌에는 고소한 기름 냄새가 가득했다. 사라 씨는 조금 긴장했다.",
+      "설날 아침에 차례를 지내기 때문에 음식을 많이 준비해야 한다. 차례는 돌아가신 조상께 음식을 올리고 인사하는 것이다.",
+      "사라 씨는 전을 부치는 것을 도왔다. 처음에는 서툴렀지만 할머니가 천천히 가르쳐 주셔서 금방 솜씨가 늘었다.",
+      "“우리 손녀보다 잘하네!” 할머니가 칭찬하셨다. 모두 웃었다."
+     ],
+     "glosses": [
+      {
+       "word": "작은어머니가",
+       "reading": "작은어머니",
+       "meaning": "aunt (wife of father's younger brother)"
+      },
+      {
+       "word": "차례",
+       "reading": "차례",
+       "meaning": "ancestral memorial rite"
+      },
+      {
+       "word": "조상",
+       "reading": "조상",
+       "meaning": "ancestor"
+      },
+      {
+       "word": "전을",
+       "reading": "전",
+       "meaning": "jeon (pan-fried savoury pancakes)"
+      },
+      {
+       "word": "부치는",
+       "reading": "부치다",
+       "meaning": "to fry (pancakes)"
+      },
+      {
+       "word": "서툴렀지만",
+       "reading": "서투르다",
+       "meaning": "to be clumsy, inexperienced"
+      }
+     ]
+    },
+    {
+     "title": "떡국과 세배",
+     "paragraphs": [
+      "설날 아침, 가족들은 모두 한복을 입었다. 사라 씨도 할머니가 빌려주신 한복을 입었다.",
+      "차례가 끝난 후에 가족들은 떡국을 먹었다. 하얀 떡을 넣어서 끓인 국이다.",
+      "“이 국을 한 그릇 먹으면 나이를 한 살 더 먹어요.” 준호 씨가 설명했다.",
+      "“그럼 저는 안 먹을래요!” 사라 씨의 말에 모두 크게 웃었다.",
+      "그다음에는 세배를 했다. 손자, 손녀들이 어른들께 큰절을 하면서 새해 인사를 했다. “새해 복 많이 받으세요.” 어른들은 덕담을 해 주시고 세뱃돈을 주셨다. 사라 씨도 할머니께 세뱃돈을 받고 아이처럼 기뻐했다."
+     ],
+     "glosses": [
+      {
+       "word": "떡국",
+       "reading": "떡국",
+       "meaning": "rice cake soup"
+      },
+      {
+       "word": "차례",
+       "reading": "차례",
+       "meaning": "ancestral memorial rite"
+      },
+      {
+       "word": "세배",
+       "reading": "세배",
+       "meaning": "New Year's bow"
+      },
+      {
+       "word": "큰절",
+       "reading": "큰절",
+       "meaning": "deep bow"
+      },
+      {
+       "word": "덕담",
+       "reading": "덕담",
+       "meaning": "words of good wishes"
+      },
+      {
+       "word": "세뱃돈",
+       "reading": "세뱃돈",
+       "meaning": "New Year's money"
+      }
+     ]
+    },
+    {
+     "title": "윷놀이",
+     "paragraphs": [
+      "점심을 먹은 후에 가족들은 거실에 모여서 윷놀이를 했다. 윷놀이는 한국의 전통 놀이로, 나무 막대기 네 개를 던져서 한다.",
+      "준호 씨와 사라 씨는 한 팀이 되었다. 처음에 사라 씨는 규칙을 잘 몰라서 어려워했다. 하지만 몇 번 해 보니 점점 재미있어졌다.",
+      "마지막 순간에 사라 씨가 윷을 던졌다. 가장 좋은 ‘모’가 나왔다.",
+      "“이겼다!” 준호 씨와 사라 씨가 소리를 질렀다. 준호 씨의 아버지는 아쉬워하셨지만 손뼉을 치며 축하해 주셨다."
+     ],
+     "glosses": [
+      {
+       "word": "막대기",
+       "reading": "막대기",
+       "meaning": "stick"
+      },
+      {
+       "word": "윷을",
+       "reading": "윷",
+       "meaning": "yut sticks"
+      },
+      {
+       "word": "모",
+       "reading": "모",
+       "meaning": "mo (the best throw in yut)"
+      },
+      {
+       "word": "손뼉을",
+       "reading": "손뼉",
+       "meaning": "palm (손뼉을 치다: to clap)"
+      }
+     ]
+    },
+    {
+     "title": "다시 서울로",
+     "paragraphs": [
+      "다음 날 아침, 두 사람은 서울로 돌아갈 준비를 했다. 할머니는 남은 음식을 상자에 가득 담아 주셨다.",
+      "“내년에도 꼭 오너라.” 할머니가 사라 씨의 손을 잡고 말씀하셨다.",
+      "차 안에서 사라 씨는 한참 동안 창밖을 보았다.",
+      "“무슨 생각을 해요?” 준호 씨가 물었다.",
+      "“영국의 크리스마스가 생각나요. 가족이 모이고, 같이 음식을 먹고, 게임을 하고…… 나라는 달라도 명절에 느끼는 마음은 비슷한 것 같아요.”",
+      "준호 씨는 고개를 끄덕였다. 길은 막혔지만, 두 사람의 마음은 따뜻했다."
+     ],
+     "glosses": [
+      {
+       "word": "크리스마스",
+       "reading": "크리스마스",
+       "meaning": "Christmas"
+      },
+      {
+       "word": "명절",
+       "reading": "명절",
+       "meaning": "traditional holiday"
+      },
+      {
+       "word": "끄덕였다",
+       "reading": "끄덕이다",
+       "meaning": "to nod"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "윷놀이",
+    "사라",
+    "서울",
+    "설날",
+    "영국",
+    "영어",
+    "준호",
+    "한국"
+   ],
+   "glosses": []
   }
  ]
 }

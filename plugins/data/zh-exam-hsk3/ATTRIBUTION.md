@@ -11,8 +11,8 @@ in the layout of `paper.json` and shows a report afterwards (#659).
   website or other published material. The official description of the new HSK papers (Chinese Testing
   International, "新版HSK（1-6级）考试结构与样题示例", 2025) was read to learn the parts, their numbers of questions and
   their timing; none of its sample questions is used.
-- Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International),
-  https://creativecommons.org/licenses/by/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY 4.0",
+- Licence: CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International),
+  https://creativecommons.org/licenses/by-sa/4.0/. See `LICENSE`. Credit: "qinqin contributors, CC BY-SA 4.0",
   https://github.com/Elaktrato/qinqin.
 - HSK is run by Chinese Testing International (CTI). This pack is not connected with it; its scores are estimates.
 
@@ -26,6 +26,8 @@ in the layout of `paper.json` and shows a report afterwards (#659).
 
 ## State
 
-Version 0.2 holds 181 questions (10 reply-matching and 10 word-bank sets, 30 short texts, 10 mid-length texts, 30
-characters from pinyin), about five full exams. Every question was solved by a fresh reviewer who did not see the
-answers, and the wording was checked against the HSK 1–3 word list. Not reviewed by a native speaker.
+Version 1.0 holds 561 questions (32 reply-matching and 32 word-bank sets, 96 short texts, 32 mid-length texts and 80
+characters from pinyin), about 16 full exams with no question repeated. AI agents acting as strict native-speaker
+teachers reviewed every text and question, and blind solvers who did not see the answers matched the key on every
+question; the questions they flagged as weak were rewritten and solved again. The wording was checked against the HSK
+1–3 word list. Not reviewed by a native speaker.

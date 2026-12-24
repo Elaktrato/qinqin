@@ -7,8 +7,8 @@
   "≈ A2",
   "≈ B1"
  ],
- "license": "CC-BY-4.0",
- "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY 4.0.",
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0.",
  "humanReviewed": false,
  "texts": [
   {
@@ -345,6 +345,141 @@
    ]
   },
   {
+   "id": "ms-a2-melaka",
+   "level": 1,
+   "kind": "story",
+   "title": "Cuti di Melaka",
+   "chapters": [
+    {
+     "title": "Naik bas ke Melaka",
+     "paragraphs": [
+      "Aiman dan adiknya, Sara, tinggal di Kuala Lumpur. Pada cuti sekolah yang lalu, mereka pergi ke Melaka dengan bas. Perjalanan itu mengambil masa dua jam.",
+      "Di dalam bas, Sara melihat ke luar tingkap. Dia nampak banyak pokok kelapa sawit dan kampung-kampung kecil.",
+      "— Abang, kenapa Melaka terkenal? — tanya Sara.",
+      "— Melaka ialah bandar lama. Dahulu, kapal dari banyak negara datang ke sini untuk berniaga, — jawab Aiman. — Nanti kita tengok sendiri.",
+      "Apabila mereka sampai, cuaca sangat panas. Mereka pergi ke hotel dahulu untuk berehat."
+     ],
+     "glosses": [
+      {
+       "word": "sawit",
+       "reading": "",
+       "meaning": "oil palm (kelapa sawit)"
+      },
+      {
+       "word": "berniaga",
+       "reading": "niaga",
+       "meaning": "to trade"
+      }
+     ]
+    },
+    {
+     "title": "Bangunan merah",
+     "paragraphs": [
+      "Petang itu, mereka berjalan ke pusat bandar. Di situ ada banyak bangunan lama yang berwarna merah. Bangunan yang paling besar ialah Stadthuys. Orang Belanda membuat bangunan ini hampir empat ratus tahun dahulu.",
+      "Di hadapan bangunan itu, ada banyak beca. Semuanya sangat cantik, dengan bunga plastik dan lampu. Ada juga beca dengan muzik yang kuat.",
+      "— Abang, jom naik! — kata Sara.",
+      "Mereka naik sebuah beca yang ada bunga merah jambu. Pak cik beca itu membawa mereka melihat bandar sambil bercerita tentang orang Portugis, Belanda dan Inggeris yang pernah datang ke Melaka."
+     ],
+     "glosses": [
+      {
+       "word": "beca",
+       "reading": "beca",
+       "meaning": "trishaw"
+      }
+     ]
+    },
+    {
+     "title": "Bebola nasi ayam",
+     "paragraphs": [
+      "Malam itu, mereka pergi ke Jalan Jonker. Pada hujung minggu, jalan ini menjadi pasar malam. Ada banyak gerai yang menjual makanan, baju dan barang kecil.",
+      "Sara mahu makan semua makanan yang dia nampak. Mereka membeli cendol, sate dan kuih.",
+      "Kemudian, di sebuah gerai halal, mereka makan nasi ayam. Nasinya tidak seperti biasa. Nasinya bulat seperti bola kecil.",
+      "— Kenapa nasinya bulat? — tanya Sara.",
+      "— Senang dimakan dan tidak cepat sejuk, — kata pak cik yang menjual nasi itu sambil ketawa."
+     ],
+     "glosses": [
+      {
+       "word": "cendol",
+       "reading": "cendol",
+       "meaning": "cendol (iced dessert)"
+      },
+      {
+       "word": "sate",
+       "reading": "sate",
+       "meaning": "satay"
+      }
+     ]
+    },
+    {
+     "title": "Hilang di pasar",
+     "paragraphs": [
+      "Pasar malam itu sangat sesak. Aiman berhenti sekejap untuk membeli air. Apabila dia melihat ke belakang, Sara sudah tiada.",
+      "Aiman sangat risau. Dia mencari adiknya di antara gerai-gerai. Dia memanggil nama Sara berkali-kali, tetapi tidak ada jawapan.",
+      "Selepas sepuluh minit, dia nampak Sara di hadapan sebuah gerai. Sara sedang melihat seorang lelaki tua membuat layang-layang.",
+      "— Sara! Kenapa tak tunggu abang? — kata Aiman.",
+      "— Maaf, abang. Sara nak tengok. Cantik, kan?",
+      "Aiman tidak marah lagi. Dia membeli satu yang kecil untuk adiknya."
+     ],
+     "glosses": [
+      {
+       "word": "sesak",
+       "reading": "sesak",
+       "meaning": "crowded"
+      },
+      {
+       "word": "layang-layang",
+       "reading": "layang-layang",
+       "meaning": "kite"
+      }
+     ]
+    },
+    {
+     "title": "Matahari terbenam",
+     "paragraphs": [
+      "Pada hari terakhir, mereka mendaki Bukit St. Paul. Di atas bukit itu ada gereja lama yang tidak ada bumbung lagi. Dari situ, mereka dapat melihat bandar dan laut.",
+      "Petang itu, mereka duduk di tepi sungai dan melihat matahari terbenam. Langit menjadi oren dan merah. Beberapa bot kecil lalu di sungai.",
+      "— Abang, nanti kita datang lagi, ya? — kata Sara.",
+      "— Boleh, — kata Aiman. — Tapi lain kali, jangan hilang lagi!"
+     ],
+     "glosses": [
+      {
+       "word": "mendaki",
+       "reading": "daki",
+       "meaning": "to climb (a hill)"
+      },
+      {
+       "word": "gereja",
+       "reading": "gereja",
+       "meaning": "church"
+      },
+      {
+       "word": "bumbung",
+       "reading": "bumbung",
+       "meaning": "roof"
+      },
+      {
+       "word": "terbenam",
+       "reading": "terbenam",
+       "meaning": "set (of the sun)"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Bukit St. Paul",
+    "Kuala Lumpur",
+    "Stadthuys",
+    "Inggeris",
+    "Portugis",
+    "Belanda",
+    "Jonker",
+    "Melaka",
+    "Aiman",
+    "Sara"
+   ],
+   "glosses": []
+  },
+  {
    "id": "ms-b1-first-day",
    "level": 2,
    "kind": "story",
@@ -596,6 +731,387 @@
      "meaning": "bright"
     }
    ]
+  },
+  {
+   "id": "ms-b1-deepavali",
+   "level": 2,
+   "kind": "story",
+   "title": "Rumah terbuka Deepavali",
+   "chapters": [
+    {
+     "title": "Jemputan",
+     "paragraphs": [
+      "Nurul dan Priya sudah berkawan sejak sekolah rendah. Sekarang mereka bekerja di syarikat yang sama di Kuala Lumpur. Setiap tahun pada Hari Raya, Priya datang ke rumah keluarga Nurul. Tahun ini, buat pertama kali, Priya pula menjemput Nurul ke rumahnya di Klang untuk Deepavali.",
+      "— Deepavali ialah pesta cahaya, — terang Priya. — Kami meraikan kemenangan cahaya atas kegelapan, kebaikan atas kejahatan.",
+      "— Apa yang perlu saya bawa? — tanya Nurul.",
+      "— Tak perlu bawa apa-apa. Datang saja dan bawa perut yang kosong! — Priya ketawa."
+     ],
+     "glosses": [
+      {
+       "word": "menjemput",
+       "reading": "jemput",
+       "meaning": "to invite"
+      },
+      {
+       "word": "meraikan",
+       "reading": "rai",
+       "meaning": "to celebrate"
+      },
+      {
+       "word": "kemenangan",
+       "reading": "menang",
+       "meaning": "victory"
+      },
+      {
+       "word": "kegelapan",
+       "reading": "gelap",
+       "meaning": "darkness"
+      },
+      {
+       "word": "kejahatan",
+       "reading": "jahat",
+       "meaning": "evil"
+      }
+     ]
+    },
+    {
+     "title": "Kolam di hadapan pintu",
+     "paragraphs": [
+      "Nurul sampai di rumah Priya pada pagi Deepavali. Di hadapan pintu, ada gambar bunga yang besar di atas lantai. Gambar itu sangat cantik, dengan banyak warna.",
+      "— Ini kolam, — kata Priya. — Bukan kolam ikan, ya!  Saya dan adik saya membuatnya semalam dengan beras dan serbuk berwarna. Kolam ini menjemput tetamu dan nasib baik masuk ke dalam rumah.",
+      "— Tetapi nanti semuanya akan hilang? — tanya Nurul.",
+      "— Ya, burung dan semut akan makan berasnya. Itu pun baik. Kami memberi makan kepada makhluk lain juga.",
+      "Nurul kagum. Dia tidak tahu bahawa gambar yang cantik itu ada makna yang begitu dalam."
+     ],
+     "glosses": [
+      {
+       "word": "kolam",
+       "reading": "kolam",
+       "meaning": "kolam (rice-powder floor pattern)"
+      },
+      {
+       "word": "serbuk",
+       "reading": "serbuk",
+       "meaning": "powder"
+      },
+      {
+       "word": "semut",
+       "reading": "semut",
+       "meaning": "ant"
+      },
+      {
+       "word": "makhluk",
+       "reading": "makhluk",
+       "meaning": "creature"
+      },
+      {
+       "word": "kagum",
+       "reading": "kagum",
+       "meaning": "amazed"
+      }
+     ]
+    },
+    {
+     "title": "Kuih dan kari",
+     "paragraphs": [
+      "Di dalam rumah, ibu Priya, Puan Lakshmi, sibuk di dapur. Meja makan penuh dengan makanan: kari ayam, kari kambing, nasi beriani dan banyak jenis kuih.",
+      "— Makanlah, Nurul. Semua makanan ini halal, — kata Puan Lakshmi sambil tersenyum. — Saya tahu awak akan datang, jadi saya beli daging di kedai orang Islam.",
+      "Nurul sangat terharu. Dia mencuba murukku, kuih yang rangup, dan kuih manis daripada tepung dan gula.",
+      "— Sedap sekali! — kata Nurul. — Mak cik buat semua ini sendiri?",
+      "— Ya. Saya mula buat kuih dua minggu sebelum Deepavali, — jawab Puan Lakshmi dengan bangga."
+     ],
+     "glosses": [
+      {
+       "word": "kambing",
+       "reading": "kambing",
+       "meaning": "goat, mutton"
+      },
+      {
+       "word": "beriani",
+       "reading": "beriani",
+       "meaning": "biryani (spiced rice)"
+      },
+      {
+       "word": "terharu",
+       "reading": "terharu",
+       "meaning": "moved, touched"
+      },
+      {
+       "word": "murukku",
+       "reading": "",
+       "meaning": "murukku (crunchy spiral snack)"
+      },
+      {
+       "word": "rangup",
+       "reading": "rangup",
+       "meaning": "crispy"
+      }
+     ]
+    },
+    {
+     "title": "Rumah terbuka",
+     "paragraphs": [
+      "Pada waktu petang, rumah Priya penuh dengan tetamu. Ada jiran orang Cina, kawan-kawan Melayu, rakan sekerja dan keluarga dari jauh. Semua orang makan, minum dan berbual.",
+      "Ayah Priya, Encik Raju, memberi sampul kecil berwarna ungu kepada kanak-kanak. Di dalamnya ada sedikit wang.",
+      "— Macam duit raya! — kata Nurul.",
+      "— Betul, — kata Encik Raju. — Di Malaysia, kita semua ada hari raya masing-masing. Tetapi perasaannya sama: keluarga, makanan dan kawan-kawan.",
+      "Nurul melihat sekeliling. Ada orang yang memakai sari, ada yang memakai baju kurung, ada yang memakai kemeja biasa. Semua orang duduk dan makan bersama."
+     ],
+     "glosses": [
+      {
+       "word": "sampul",
+       "reading": "sampul",
+       "meaning": "envelope"
+      },
+      {
+       "word": "ungu",
+       "reading": "ungu",
+       "meaning": "purple"
+      },
+      {
+       "word": "sari",
+       "reading": "sari",
+       "meaning": "sari (Indian dress)"
+      },
+      {
+       "word": "kurung",
+       "reading": "",
+       "meaning": "baju kurung (traditional Malay dress)"
+      }
+     ]
+    },
+    {
+     "title": "Lampu-lampu kecil",
+     "paragraphs": [
+      "Apabila hari sudah gelap, Priya dan Nurul menyalakan pelita kecil di sekeliling rumah. Lampu itu dibuat daripada tanah liat dan berisi minyak.",
+      "Tidak lama kemudian, banyak rumah di taman itu bercahaya. Di langit, ada bunga api.",
+      "— Cantiknya, — kata Nurul perlahan.",
+      "Sebelum pulang, Puan Lakshmi memberi Nurul sebuah bekas yang penuh dengan kuih.",
+      "— Untuk keluarga awak, — katanya.",
+      "Dalam kereta, Nurul berfikir. Dia sudah kenal Priya selama lima belas tahun, tetapi baru hari ini dia benar-benar faham hari raya kawannya. Dia berjanji kepada dirinya sendiri: Hari Raya nanti, dia akan mengajar Priya membuat ketupat."
+     ],
+     "glosses": [
+      {
+       "word": "menyalakan",
+       "reading": "nyala",
+       "meaning": "to light"
+      },
+      {
+       "word": "pelita",
+       "reading": "pelita",
+       "meaning": "oil lamp"
+      },
+      {
+       "word": "liat",
+       "reading": "liat",
+       "meaning": "tough, firm (tanah liat: clay)"
+      },
+      {
+       "word": "dibuat",
+       "reading": "buat",
+       "meaning": "made"
+      },
+      {
+       "word": "ketupat",
+       "reading": "ketupat",
+       "meaning": "ketupat (rice cake in woven palm leaves)"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Kuala Lumpur",
+    "Puan Lakshmi",
+    "Encik Raju",
+    "Deepavali",
+    "Malaysia",
+    "Lakshmi",
+    "Klang",
+    "Nurul",
+    "Priya",
+    "Raju"
+   ],
+   "glosses": []
+  },
+  {
+   "id": "ms-b1-sabah-teacher",
+   "level": 2,
+   "kind": "story",
+   "title": "Cikgu baru di Sabah",
+   "chapters": [
+    {
+     "title": "Surat dari kementerian",
+     "paragraphs": [
+      "Hakim berumur dua puluh empat tahun. Dia orang Ipoh. Dia baru tamat belajar di maktab perguruan di sana. Dia akan menjadi cikgu bahasa Inggeris.",
+      "Pada suatu hari, dia menerima surat. Dia akan mengajar di sebuah sekolah rendah di sebuah kampung kecil di Sabah, dekat Ranau.",
+      "— Sabah? Jauhnya! — kata ibunya. — Kamu tak kenal sesiapa di sana.",
+      "Hakim juga risau. Dia tidak pernah naik kapal terbang seorang diri. Tetapi dia juga rasa teruja. Dia selalu melihat gambar Gunung Kinabalu dan mahu melihatnya sendiri."
+     ],
+     "glosses": [
+      {
+       "word": "kementerian",
+       "reading": "menteri",
+       "meaning": "ministry"
+      },
+      {
+       "word": "maktab",
+       "reading": "maktab",
+       "meaning": "college"
+      },
+      {
+       "word": "perguruan",
+       "reading": "guru",
+       "meaning": "teaching (maktab perguruan: teachers' college)"
+      },
+      {
+       "word": "teruja",
+       "reading": "teruja",
+       "meaning": "excited"
+      }
+     ]
+    },
+    {
+     "title": "Sekolah di atas bukit",
+     "paragraphs": [
+      "Dari Kota Kinabalu, Hakim menaiki van selama tiga jam. Jalannya naik turun bukit dan ada banyak selekoh. Udara semakin sejuk.",
+      "Sekolah itu kecil. Hanya ada enam kelas dan kira-kira seratus orang murid. Di belakang sekolah, ada kebun sayur. Di hadapannya, Gunung Kinabalu berdiri tinggi di antara awan.",
+      "Guru besar, Puan Rosnah, menyambut Hakim dengan mesra.",
+      "— Selamat datang, Cikgu Hakim. Kebanyakan murid kita orang Kadazandusun. Mereka bercakap bahasa ibunda di rumah, jadi bahasa Melayu ialah bahasa kedua mereka. Bahasa Inggeris pula bahasa ketiga."
+     ],
+     "glosses": [
+      {
+       "word": "selekoh",
+       "reading": "selekoh",
+       "meaning": "bend (in a road)"
+      },
+      {
+       "word": "kebun",
+       "reading": "kebun",
+       "meaning": "garden, plot"
+      },
+      {
+       "word": "menyambut",
+       "reading": "sambut",
+       "meaning": "to welcome"
+      },
+      {
+       "word": "ibunda",
+       "reading": "ibunda",
+       "meaning": "mother (bahasa ibunda: mother tongue)"
+      }
+     ]
+    },
+    {
+     "title": "Kelas yang senyap",
+     "paragraphs": [
+      "Minggu pertama sangat sukar. Apabila Hakim bertanya soalan dalam bahasa Inggeris, semua murid hanya diam dan melihat meja. Tidak ada seorang pun yang menjawab.",
+      "Pada suatu petang, Hakim melihat muridnya bermain di padang. Mereka ketawa, menjerit dan bercakap dengan cepat. Sebenarnya, mereka sama sekali tidak senyap!",
+      "Esoknya, Hakim mengubah cara mengajarnya. Dia membawa bola ke kelas. Dia mengajar perkataan Inggeris melalui permainan dan lagu. Muridnya semakin seronok dan mula ketawa. Seorang budak perempuan bernama Jenny mengangkat tangan.",
+      "— Cikgu, apa “bola” dalam bahasa Inggeris?",
+      "— “Ball”, — jawab Hakim.",
+      "— Ball! — kata Jenny dengan kuat.",
+      "— Bagus, Jenny!",
+      "Hakim sangat bangga. Itu perkataan pertama yang dia dengar daripada muridnya dalam bahasa Inggeris."
+     ],
+     "glosses": [
+      {
+       "word": "senyap",
+       "reading": "senyap",
+       "meaning": "silent"
+      },
+      {
+       "word": "menjerit",
+       "reading": "jerit",
+       "meaning": "to shout"
+      }
+     ]
+    },
+    {
+     "title": "Pesta Kaamatan",
+     "paragraphs": [
+      "Pada bulan Mei, kampung itu meraikan Pesta Kaamatan. Ini ialah pesta menuai bagi orang Kadazandusun. Mereka berterima kasih kerana hasil padi yang baik.",
+      "Ibu bapa murid menjemput Hakim ke rumah mereka. Dia makan nasi dengan ikan dan sayur hutan. Orang kampung juga memberinya minuman tradisional daripada beras, tetapi Hakim menolak dengan sopan.",
+      "Pada waktu malam, ada tarian sumazau. Penari lelaki dan perempuan mengangkat tangan mereka dengan perlahan, seperti burung yang terbang.",
+      "— Cikgu, jom menari! — kata Jenny sambil menarik tangan Hakim.",
+      "Hakim tidak pandai menari. Semua orang ketawa melihatnya, tetapi dia tidak kisah. Buat pertama kali, dia rasa dia juga orang kampung itu."
+     ],
+     "glosses": [
+      {
+       "word": "meraikan",
+       "reading": "rai",
+       "meaning": "to celebrate"
+      },
+      {
+       "word": "menuai",
+       "reading": "tuai",
+       "meaning": "to harvest"
+      },
+      {
+       "word": "padi",
+       "reading": "padi",
+       "meaning": "rice (the plant)"
+      },
+      {
+       "word": "menolak",
+       "reading": "tolak",
+       "meaning": "to decline"
+      },
+      {
+       "word": "sumazau",
+       "reading": "",
+       "meaning": "sumazau (Kadazandusun dance)"
+      },
+      {
+       "word": "tarian",
+       "reading": "tari",
+       "meaning": "dance"
+      }
+     ]
+    },
+    {
+     "title": "Tiga tahun kemudian",
+     "paragraphs": [
+      "Masa berlalu dengan pantas. Hakim sudah tiga tahun mengajar di sekolah itu. Dia boleh bercakap sedikit bahasa Kadazandusun, dan dia tahu nama semua murid dan ibu bapa mereka.",
+      "Suatu hari, dia menerima surat lagi. Dia boleh berpindah ke sebuah sekolah di Ipoh, dekat dengan keluarganya.",
+      "Dia perlu membuat keputusan yang sukar. Hakim berfikir lama. Dia rindu akan ibunya dan makanan di Ipoh. Tetapi dia juga sayang akan muridnya dan gunung di hadapan sekolah.",
+      "Pada hari terakhir sekolah, Jenny, yang sekarang dalam darjah lima, memberinya sekeping kad. Di dalamnya, Jenny menulis dalam bahasa Inggeris: “Thank you, teacher. Please stay.”",
+      "Malam itu, Hakim membuat pilihan. Dia menelefon ibunya.",
+      "— Mak, saya akan tinggal setahun lagi, — katanya. — Mungkin dua. Tetapi saya berjanji akan balik setiap kali cuti sekolah."
+     ],
+     "glosses": [
+      {
+       "word": "berpindah",
+       "reading": "pindah",
+       "meaning": "to move (somewhere else)"
+      },
+      {
+       "word": "darjah",
+       "reading": "darjah",
+       "meaning": "school year (in primary school)"
+      }
+     ]
+    }
+   ],
+   "names": [
+    "Gunung Kinabalu",
+    "Kota Kinabalu",
+    "Kadazandusun",
+    "Please stay",
+    "Puan Rosnah",
+    "Thank you",
+    "Kaamatan",
+    "Kinabalu",
+    "Kadazan",
+    "teacher",
+    "Rosnah",
+    "Hakim",
+    "Jenny",
+    "Ranau",
+    "Sabah",
+    "Ball",
+    "Ipoh"
+   ],
+   "glosses": []
   }
  ]
 }
