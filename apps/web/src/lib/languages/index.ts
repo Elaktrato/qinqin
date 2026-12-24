@@ -17,7 +17,7 @@ export interface LanguageInfo {
  * gets Portugal's flag (`pt`, #735, Portuguese plan ruling 8.8): the variety taught is the country's. Lithuanian gets
  * Lithuania's (`lt`, #206), Malay Malaysia's (`my`, #210), Korean South Korea's (`kr`, #209).
  */
-export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'pt' | 'lt' | 'my' | 'kr' | 'globe';
+export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'pt' | 'lt' | 'my' | 'kr' | 'en' | 'globe';
 
 /**
  * languageLabel names a language code for people (`ja` → "Japanese"),
@@ -31,7 +31,8 @@ export function languageLabel(code: string, locale: string = getLanguage()): str
 
 /**
  * flagFor picks the hand-drawn flag for a language code; Russian gets the letter Я, not a state flag (it is spoken
- * well beyond one state; #709, plan ruling 8.8); anything unknown gets a globe.
+ * well beyond one state; #709, plan ruling 8.8), and English the letters EN for the same reason; anything unknown gets a
+ * globe.
  */
 export function flagFor(code: string): FlagKind {
 	switch (primaryLanguage(code)) {
@@ -53,6 +54,8 @@ export function flagFor(code: string): FlagKind {
 			return 'my';
 		case 'ko':
 			return 'kr';
+		case 'en':
+			return 'en';
 		default:
 			return 'globe';
 	}

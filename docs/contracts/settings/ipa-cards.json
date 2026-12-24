@@ -1,7 +1,7 @@
 {
 	"version": 1,
 	"rule": "settings/ipa-cards",
-	"note": "Show IPA on cards (#745, Portuguese plan P8). The workspace-settings key `ipaCards`: \"back\" (the default: a card shows the word's IPA readings with the answer only) or \"never\" (no IPA on cards; the word page and the lookup popup keep it). It applies to a language whose profile has `ipa` (languages/profiles.json: Portuguese; Spanish since #207); a language without it keeps its IPA as a plain reading. On the front an IPA reading is never shown and never a hint (cards/hints.json), whatever the mode. Web: apps/web/src/lib/languages/ipaCards.ts, decoded by ipaCards.test.ts.",
+	"note": "Show IPA on cards (#745, Portuguese plan P8). The workspace-settings key `ipaCards`: \"back\" (the default: a card shows the word's IPA readings with the answer only) or \"never\" (no IPA on cards; the word page and the lookup popup keep it). It applies to a language whose profile has `ipa` (languages/profiles.json: Portuguese; Spanish since #207, English since contract 301); a language without it keeps its IPA as a plain reading. On the front an IPA reading is never shown and never a hint (cards/hints.json), whatever the mode. Web: apps/web/src/lib/languages/ipaCards.ts, decoded by ipaCards.test.ts.",
 	"key": "ipaCards",
 	"modes": ["back", "never"],
 	"default": "back",

@@ -235,6 +235,9 @@ describe('deviceVoiceFor', () => {
 		// Malay (#210) prefers Malaysia's voice; an Indonesian voice is another language.
 		expect(deviceVoiceFor('ms', [v('ms-SG'), v('ms-MY'), v('id-ID')])?.lang).toBe('ms-MY');
 		expect(deviceVoiceFor('ms', [v('id-ID')])).toBeNull();
+		// British English is taught: a voice of the United Kingdom first, else any English voice.
+		expect(deviceVoiceFor('en', [v('en-US'), v('en-GB')])?.lang).toBe('en-GB');
+		expect(deviceVoiceFor('en', [v('en-US'), v('en-AU')])?.lang).toBe('en-US');
 	});
 	it('otherVariantVoice: the voice that would speak is of another variety than the one taught (#735)', () => {
 		expect(otherVariantVoice('pt', [v('pt-BR'), v('en-GB')])).toBe(true);

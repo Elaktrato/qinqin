@@ -6,14 +6,18 @@ import { mirrorKey } from '#lib/home/homePromptsStore.ts';
 vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn() }));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
-	getStudyData: vi.fn()
+	loadStudyHistory: vi.fn()
 }));
 
 import { getSchemes } from '#lib/api/schemes.ts';
-import { getStudyData } from '#lib/studycore/data.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
 import LevelCheckOffer from './LevelCheckOffer.svelte';
 
 const cards = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `c${i}` }) as never);
+/** A review of each card: the cards a learner has studied. */
+const reviewsOf = (n: number) => Array.from({ length: n }, (_, i) => ({ payload: { cardId: `c${i}` } }) as never);
+/** A history whose `n` cards were each reviewed once (`reviewed` of them, when given). */
+const history = (n: number, reviewed = n) => ({ decks: [], cards: cards(n), reviews: reviewsOf(reviewed) }) as never;
 
 const ZH1 = { id: 1, language: 'zh', name: 'zh' } as never;
 const ZH2 = { id: 2, language: 'zh', name: 'zh 2' } as never;
@@ -79,7 +83,7 @@ beforeEach(() => {
 			levels: [{ id: 1, ord: 1, name: 'HSK 1' }]
 		}
 	]);
-	vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: cards(25) });
+	vi.mocked(loadStudyHistory).mockResolvedValue(history(25));
 });
 afterEach(() => cleanup());
 
@@ -97,7 +101,7 @@ describe('LevelCheckOffer', () => {
 		expect(screen.queryByTestId('level-check-offer')).toBeNull();
 		first.unmount();
 		render(LevelCheckOffer, { context: ctx.context });
-		await waitFor(() => expect(getStudyData).toHaveBeenCalledTimes(2));
+		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalledTimes(2));
 		await new Promise((r) => setTimeout(r, 10));
 		expect(screen.queryByTestId('level-check-offer')).toBeNull();
 	});
@@ -107,14 +111,14 @@ describe('LevelCheckOffer', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Not now' }));
 		await waitFor(() => expect(row).toEqual({ version: 1, levelCheck: { zh: '2026-12-08T10:00:00.000Z' } }));
 		ctx.session.workspaces.set({ list: [ZH1, ZH2, JA], current: ZH2 });
-		await waitFor(() => expect(getStudyData).toHaveBeenCalledTimes(2));
+		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalledTimes(2));
 		await quiet();
 		cleanup();
 		// Another device: no mirror, a new session; the row alone keeps it away.
 		localStorage.clear();
 		ctx = freshContext(ZH1);
 		render(LevelCheckOffer, { context: ctx.context });
-		await waitFor(() => expect(getStudyData).toHaveBeenCalledTimes(3));
+		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalledTimes(3));
 		await quiet();
 	});
 
@@ -138,7 +142,7 @@ describe('LevelCheckOffer', () => {
 	it('the snooze ends after 30 days', async () => {
 		row = { version: 1, levelCheck: { zh: '2026-11-08T11:00:00.000Z' } };
 		render(LevelCheckOffer, { context: ctx.context });
-		await waitFor(() => expect(getStudyData).toHaveBeenCalled());
+		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalled());
 		await quiet();
 		cleanup();
 		now = Date.parse('2026-12-08T11:00:00Z');
@@ -161,7 +165,7 @@ describe('LevelCheckOffer', () => {
 		first.unmount();
 		expect(localStorage.getItem(mirrorKey(1))).toContain('"zh"');
 		render(LevelCheckOffer, { context: ctx.context });
-		await waitFor(() => expect(getStudyData).toHaveBeenCalledTimes(2));
+		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalledTimes(2));
 		await quiet();
 	});
 
@@ -174,17 +178,24 @@ describe('LevelCheckOffer', () => {
 	});
 
 	it('is quiet on a fresh workspace and without a level list', async () => {
-		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [] });
+		vi.mocked(loadStudyHistory).mockResolvedValue(history(0));
 		render(LevelCheckOffer, { context: ctx.context });
-		await waitFor(() => expect(getStudyData).toHaveBeenCalled());
+		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalled());
 		await new Promise((r) => setTimeout(r, 10));
 		expect(screen.queryByTestId('level-check-offer')).toBeNull();
 		cleanup();
-		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: cards(25) });
+		vi.mocked(loadStudyHistory).mockResolvedValue(history(25));
 		vi.mocked(getSchemes).mockResolvedValue([]);
 		render(LevelCheckOffer, { context: ctx.context });
 		await new Promise((r) => setTimeout(r, 10));
 		expect(screen.queryByTestId('level-check-offer')).toBeNull();
+	});
+
+	it('is quiet while the cards are new: a Starter set added at once is not a start yet', async () => {
+		vi.mocked(loadStudyHistory).mockResolvedValue(history(161, 0));
+		render(LevelCheckOffer, { context: ctx.context });
+		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalled());
+		await quiet();
 	});
 
 	it('is quiet when the requests fail', async () => {

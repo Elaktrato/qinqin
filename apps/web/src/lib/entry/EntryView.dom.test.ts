@@ -615,6 +615,15 @@ describe('the Entry and Character boards (#361)', () => {
 		expect(css).not.toMatch(/\.ring\s*\{[^}]*position:\s*absolute/);
 	});
 
+	it('a word marked known but never studied says Known under its ring, not Not studied', async () => {
+		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], known: [5] } as never);
+		getEntryMock.mockResolvedValue(entry());
+		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });
+		const ring = await screen.findByRole('img', { name: /Mastery 0 percent, Known/ });
+		expect(ring.closest('.ring')?.textContent).toContain('Known');
+		expect(ring.closest('.ring')?.textContent).not.toContain('Not studied');
+	});
+
 	it('a character ring opens its stats page', async () => {
 		getEntryMock.mockResolvedValue(entry({ kind: 'character', written: '故' }));
 		render(EntryView, { props: { entryId: 5, recordView: false }, context: ctx.context });

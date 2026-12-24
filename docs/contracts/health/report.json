@@ -1,8 +1,9 @@
 {
-  "_doc": "Health checks (#309, README.md): every check in report order with the codes it can give and their levels, the repairs, and an answer of each route. A finding's params hold numbers and names only (never a secret or a user's content). Go: server/internal/doctor/contract_test.go (checks, codes, repairs; every finding the tests produce is listed here) and server/internal/api/health_contract_test.go (the live answers have exactly these keys). Web: apps/web/src/lib/admin/healthView.test.ts.",
+  "_doc": "Health checks (#309, README.md): every check in report order with the codes it can give and their levels, the repairs, the slow checks (left out of a fast run, ?fast=1, and named in its pending), and an answer of each route. A finding's params hold numbers and names only (never a secret or a user's content). Go: server/internal/doctor/contract_test.go (checks, codes, repairs; every finding the tests produce is listed here) and server/internal/api/health_contract_test.go (the live answers have exactly these keys). Web: apps/web/src/lib/admin/healthView.test.ts.",
   "levels": ["ok", "warning", "problem"],
   "modes": ["full", "quick"],
   "repairs": ["checkpoint", "rebuildPackages", "reindexSearch"],
+  "slowChecks": ["database.integrity", "database.foreignKeys", "packs.orphans"],
   "anyCheck": { "error": "problem", "more": "warning|problem" },
   "checks": [
     { "id": "database.integrity", "codes": { "ok": "ok", "failed": "problem" } },
@@ -59,7 +60,8 @@
         { "check": "seed.pins", "code": "skipped", "level": "ok", "params": {}, "message": "The bundled files are checked against their pins by the CLI only.", "fix": { "command": "qinqin doctor", "settings": "", "repair": "", "docs": "" } }
       ]
     },
-    "repairing": []
+    "repairing": [],
+    "pending": []
   },
   "repairAccepted": { "repair": "reindexSearch", "count": 0, "running": true },
   "repairDone": { "repair": "checkpoint", "count": 512, "running": false }

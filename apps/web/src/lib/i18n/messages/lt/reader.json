@@ -414,7 +414,7 @@
 	"reader.library.retry": "Bandyti dar kartą",
 	"reader.library.switch": "Pereiti į šią darbo sritį",
 	"reader.library.unknownAuthor": "Nežinomas autorius",
-	"reader.library.unsupported": "Skaityklė palaiko knygas kinų, japonų, korėjiečių, vokiečių, rusų, portugalų, ispanų, lietuvių ir malajų kalbomis. Pereikite į vienos iš šių kalbų darbo sritį, kad pridėtumėte knygų.",
+	"reader.library.unsupported": "Skaityklė palaiko knygas kinų, japonų, korėjiečių, vokiečių, rusų, portugalų, ispanų, lietuvių, malajų ir anglų kalbomis. Pereikite į vienos iš šių kalbų darbo sritį, kad pridėtumėte knygų.",
 	"reader.library.videoSub": "Vaizdo įrašas · {name}",
 	"reader.lookup.offlineMatch": "Atitikmuo neprisijungus",
 	"reader.lookup.offlineMatchText": "Rasta šiame įrenginyje: ilgiausias žodis, prasidedantis čia. Jis gali skirtis nuo serverio rasto atitikmens.",
@@ -707,7 +707,7 @@
 	"reader.words.undo": "Anuliuoti",
 	"reader.words.undone": "Anuliuota: žodžiai nebežymimi kaip išmokti",
 	"reader.words.unmatched": "{count, plural, one {# ištrauka nerasta žodyne} few {# ištraukos nerastos žodyne} many {# ištraukos nerasta žodyne} other {# ištraukų nerasta žodyne}}",
-	"reader.words.unsupported": "Žodžių skaičiavimas galimas knygoms kinų, japonų, korėjiečių, vokiečių, rusų, portugalų, ispanų, lietuvių ir malajų kalbomis",
+	"reader.words.unsupported": "Žodžių skaičiavimas galimas knygoms kinų, japonų, korėjiečių, vokiečių, rusų, portugalų, ispanų, lietuvių, malajų ir anglų kalbomis",
 	"reader.words.wholeBook": "Visa knyga",
 	"reader.words.wordsOf": "Žodžiai:"
 }

@@ -5,6 +5,25 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## An English language profile (contract 301)
+
+- **`languages/profiles.json` gains `en`**: English as a study language, in Latin script, read word by word
+  (`wordCounts`), with IPA readings (`ipa`: the Show IPA on cards setting applies), accents folded (`diacritics`:
+  cafe finds café), no compounds and no gender. No translation exercises yet (their prompts would be English). `en`, `en-GB` and `EN_us` resolve to it; until
+  now English had the fallback profile. English stays the default meaning language of the other study languages.
+  Clients that copy the table add the profile; nothing else changes.
+
+## Health checks show at once, the dashboard no longer runs them (contract 300)
+
+- **`health/`** `GET /api/admin/health?fast=1` runs every check but the slow ones (new `report.json` `slowChecks`:
+  `database.integrity`, `database.foreignKeys`, `packs.orphans`) and names them in the new answer key `pending`
+  (always present, `[]` after a full run). The Health page shows the fast answer at once and asks again without
+  `fast` for the rest.
+- **`dashboard/`** new `healthRecent`: the dashboard answers in `health` the counts of a full health run of the last
+  five minutes (`healthRecent` true), else zeros (`healthRecent` false), and no longer runs the checks itself (on a
+  server with every language installed they took 13 s or more). The admin home and dashboard then ask
+  `GET /api/admin/health` and show its summary; an older client, such as an app's built-in web app, shows the zeros.
+
 ## Corrections of a non-share-alike dictionary are CC BY-SA 4.0 (contract 299)
 
 - **`docs/contracts/corrections/rules.json`** `license`: a correction of a dictionary that is not share-alike (CC BY,

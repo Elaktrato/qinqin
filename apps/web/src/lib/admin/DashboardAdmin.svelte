@@ -1,9 +1,15 @@
 <script lang="ts">
 	// Settings -> Admin -> Dashboard (#338, docs/contracts/dashboard/): totals for the whole server, each part linking
 	// to its detail section. Nothing here names a person.
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import { getDashboard, type DashboardAnswer, type DashboardDays } from '#lib/api/dashboard.ts';
+	import {
+		dashboardHealth,
+		getDashboard,
+		type DashboardAnswer,
+		type DashboardDays,
+		type DashboardHealth
+	} from '#lib/api/dashboard.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime, formatNumber, formatBytes } from '#lib/i18n/format.ts';
 	import { ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from './sections';
@@ -26,6 +32,33 @@
 	let loading = $state(false);
 	let days = $state<string>('30');
 	let metric = $state<string>('activeUsers');
+	// The health counts: the answer's, else those of a run of the checks started after it (null while it runs).
+	let health = $state<DashboardHealth | null>(null);
+	let healthError = $state(false);
+	let loads = 0;
+	// The health run in flight: a refresh or another window while it runs waits for the same run (the server runs
+	// one at a time, and the counts do not depend on the window); leaving the page cancels it.
+	let healthRun: Promise<DashboardHealth> | null = null;
+	const stop = new AbortController();
+	onDestroy(() => stop.abort());
+
+	function fillHealth(got: DashboardAnswer): void {
+		if (healthRun) return; // its answer fills the counts in
+		const started = dashboardHealth(got, stop.signal);
+		healthRun = started;
+		started.then(
+			(h) => {
+				health = h;
+			},
+			() => {
+				if (!stop.signal.aborted) healthError = true;
+			}
+		);
+		const done = () => {
+			if (healthRun === started) healthRun = null;
+		};
+		started.then(done, done);
+	}
 
 	const bars = $derived(answer ? usageBars(answer.usage, metric as UsageMetric) : []);
 	const topCategories = $derived(
@@ -38,14 +71,20 @@
 	);
 
 	async function load(): Promise<void> {
+		const run = ++loads;
 		loading = true;
 		try {
-			answer = await getDashboard(Number(days) as DashboardDays);
+			const got = await getDashboard(Number(days) as DashboardDays);
+			if (run !== loads) return;
+			answer = got;
+			health = got.healthRecent ? got.health : null;
+			healthError = false;
 			error = '';
+			if (!got.healthRecent) fillHealth(got);
 		} catch (err) {
-			error = errorText(err, t('admin.dashboard.loadError'));
+			if (run === loads) error = errorText(err, t('admin.dashboard.loadError'));
 		} finally {
-			loading = false;
+			if (run === loads) loading = false;
 		}
 	}
 
@@ -169,11 +208,17 @@
 
 			<section class="part" aria-labelledby="dash-health">
 				<SectionHeading text={t('admin.dashboard.health')} level={3} id="dash-health" />
-				<div class="stats">
-					<Stat value={n(answer.health.problem)} label={LEVEL_LABELS.problem} />
-					<Stat value={n(answer.health.warning)} label={LEVEL_LABELS.warning} />
-					<Stat value={n(answer.health.ok)} label={LEVEL_LABELS.ok} />
-				</div>
+				{#if health}
+					<div class="stats">
+						<Stat value={n(health.problem)} label={LEVEL_LABELS.problem} />
+						<Stat value={n(health.warning)} label={LEVEL_LABELS.warning} />
+						<Stat value={n(health.ok)} label={LEVEL_LABELS.ok} />
+					</div>
+				{:else}
+					<p class="hint" aria-live="polite" data-testid="dash-health-checking">
+						{healthError ? t('admin.health.loadError') : t('admin.health.checking')}
+					</p>
+				{/if}
 				{@render more('health')}
 			</section>
 
