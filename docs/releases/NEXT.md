@@ -34,6 +34,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the SNS, residence papers, renting, the bank and bills; explained in English and German). The keigo course gains
   two units: internal email and chat, and 報連相 with seating order (上座・下座). Reviewed by agents acting as native
   teachers, not yet by a person.
+- **Dictionary corrections are shared under CC BY-SA 4.0** when the corrected dictionary is not itself share-alike
+  (it was CC BY 4.0). A correction of a share-alike dictionary such as CC-CEDICT keeps that dictionary's licence.
 - **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
   each get a specialised travel course beside the base course: 12 units from the airport and tickets to the café,
   shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences

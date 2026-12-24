@@ -37,7 +37,7 @@ const (
 
 // ProjectLicense is the licence of a correction of a dictionary that is not
 // share-alike: the project's own content.
-const ProjectLicense = "CC BY 4.0"
+const ProjectLicense = "CC BY-SA 4.0"
 
 // LicenseFor is the licence a correction of a dictionary under licence
 // takes: the same share-alike licence, else ProjectLicense.

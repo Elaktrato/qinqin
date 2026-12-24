@@ -63,9 +63,9 @@ deleted their account is not reportable.
 
 ## Licence and credit
 
-A correction of a sense takes the corrected dictionary's licence when it is share-alike (`BY-SA`), otherwise CC BY 4.0
+A correction of a sense takes the corrected dictionary's licence when it is share-alike (`BY-SA`), otherwise CC BY-SA 4.0
 (the project's own content). A reading or an example takes the licence of the first share-alike dictionary among the
-entry's senses, otherwise CC BY 4.0. The suggest form and the review dialog say which. The page labels corrections
+entry's senses, otherwise CC BY-SA 4.0. The suggest form and the review dialog say which. The page labels corrections
 "corrected on this server" or "corrected in <group>" and names nobody; the export credits "contributors of this
 server".
 

@@ -9,7 +9,7 @@
 	"entry.corrections.form.failed": "Error when sending a correction suggestion failed (#333).",
 	"entry.corrections.form.glosses": "Field (#333): the glosses of the corrected meaning.",
 	"entry.corrections.form.kind": "Select (#333): reading, meaning, part of speech, measure word or example.",
-	"entry.corrections.form.license": "Form note (#333): the licence (the dictionary's share-alike licence, else CC BY 4.0).",
+	"entry.corrections.form.license": "Form note (#333): the licence (the dictionary's share-alike licence, else CC BY-SA 4.0).",
 	"entry.corrections.form.measureHint": "Hint (#333): the CL: notation CC-CEDICT uses for measure words.",
 	"entry.corrections.form.pos": "Field (#333): the parts of speech of the meaning.",
 	"entry.corrections.form.reading": "Field (#333): one reading; type is the reading system (pinyin, kana…).",

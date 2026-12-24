@@ -18,7 +18,7 @@ Choose **For**: **Everyone on this server** (the server administrators review it
 admins review it; the correction then shows for that group's members only). A group can also correct its own
 dictionaries; your personal dictionaries are yours to edit directly. Say why it is wrong (**Why is it wrong?**) and, if you can, add a
 **Source link**, then **Send suggestion**. The form says the licence before you send: a correction of a share-alike dictionary (such as
-CC-CEDICT, CC BY-SA) keeps that licence, any other is shared under CC BY 4.0.
+CC-CEDICT, CC BY-SA) keeps that licence, any other is shared under CC BY-SA 4.0.
 
 If you changed a reading for yourself (Edit this entry), the edit form offers **Suggest my edit to everyone**, which
 opens the form with your reading filled in.

@@ -136,9 +136,9 @@ describe('corrections rules', () => {
 
 	it('the licence of a suggestion', () => {
 		const groups = [group(2, 'CC BY 4.0', ['Katze']), group(1, 'CC BY-SA 4.0', ['cat'])];
-		expect(entryLicense('meaning', '2:0', groups)).toBe('CC BY 4.0');
+		expect(entryLicense('meaning', '2:0', groups)).toBe('CC BY-SA 4.0');
 		expect(entryLicense('meaning', '1:0', groups)).toBe('CC BY-SA 4.0');
 		expect(entryLicense('reading', '', groups)).toBe('CC BY-SA 4.0');
-		expect(entryLicense('example', '', [group(2, 'CC BY 4.0', ['x'])])).toBe('CC BY 4.0');
+		expect(entryLicense('example', '', [group(2, 'CC BY 4.0', ['x'])])).toBe('CC BY-SA 4.0');
 	});
 });
