@@ -363,3 +363,65 @@ func (lx *lexicon) readGerman(e kEntry) {
 		lx.st.deMatched++
 	}
 }
+
+// senseOrder puts a page's translation tables in the order of its senses. A table wiktextract matched to a sense
+// stands at that sense; a page-level one stands after it at the sense its label names ("adult male human" at man's first
+// sense, before the board-game piece's table), and one whose label names no sense comes last.
+func senseOrder(e kEntry) []kTranslation {
+	type placed struct{ i, score int }
+	at := make([][]kTranslation, len(e.Senses)+1)
+	best := map[string]placed{}
+	for _, t := range e.Translations {
+		if _, ok := best[t.Sense]; !ok {
+			i, n := labelSense(e.Senses, t.Sense)
+			best[t.Sense] = placed{i, n}
+		}
+		at[best[t.Sense].i] = append(at[best[t.Sense].i], t)
+	}
+	// Two labels at one sense: the closer first (ask: "request an answer" before "make a request").
+	for _, ts := range at {
+		slices.SortStableFunc(ts, func(a, b kTranslation) int { return best[b.Sense].score - best[a.Sense].score })
+	}
+	var trs []kTranslation
+	for i, s := range e.Senses {
+		for _, t := range s.Translations {
+			if t.Sense == "" {
+				t.Sense = glossOf(s)
+			}
+			trs = append(trs, t)
+		}
+		trs = append(trs, at[i]...) // after the sense's own table (ask: fragen, then "make a request" bitten)
+	}
+	return append(trs, at[len(e.Senses)]...)
+}
+
+// labelSense is the index of the first sense whose gloss shares the most words with a table's label, at least half
+// of the label's words, and how many it shares; len(senses) when none does.
+func labelSense(senses []kSense, label string) (int, int) {
+	want := labelWords(label)
+	found, top := len(senses), 0
+	for i, s := range senses {
+		n := 0
+		have := labelWords(glossOf(s))
+		for w := range want {
+			if have[w] {
+				n++
+			}
+		}
+		if n > top && 2*n >= len(want) {
+			found, top = i, n
+		}
+	}
+	return found, top
+}
+
+// labelWords are a text's lower-case words of three letters or more, without the commonest function words.
+func labelWords(s string) map[string]bool {
+	out := map[string]bool{}
+	for _, w := range strings.FieldsFunc(strings.ToLower(s), func(r rune) bool { return !unicode.IsLetter(r) }) {
+		if len([]rune(w)) >= 3 && !slices.Contains([]string{"the", "and", "for", "with", "that", "which", "who", "one", "something", "someone", "from"}, w) {
+			out[w] = true
+		}
+	}
+	return out
+}

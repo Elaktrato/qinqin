@@ -407,3 +407,40 @@ func TestPlainAltAndNotes(t *testing.T) {
 		t.Errorf("why: a sound-change note is no accent: %q", rp)
 	}
 }
+
+func TestSenseOrder(t *testing.T) {
+	e := kEntry{
+		Senses: []kSense{
+			{Glosses: []string{"An adult male human."}},
+			{Glosses: []string{"A piece in board games."}, Translations: []kTranslation{{Code: "de", Word: "Stein"}}},
+		},
+		Translations: []kTranslation{
+			{Code: "de", Word: "Gerede", Sense: "idle talk"},
+			{Code: "de", Word: "Mann", Sense: "adult male human"},
+		},
+	}
+	var got []string
+	for _, tr := range senseOrder(e) {
+		got = append(got, tr.Word)
+	}
+	if want := []string{"Mann", "Stein", "Gerede"}; !slices.Equal(got, want) {
+		t.Errorf("senseOrder = %v, want %v", got, want)
+	}
+}
+
+func TestMarginal(t *testing.T) {
+	for _, c := range []struct {
+		s    enSense
+		want bool
+	}{
+		{enSense{gloss: "A woman's breasts.", tags: []string{"slang"}}, true},
+		{enSense{gloss: "simple subjunctive of be"}, true},
+		{enSense{gloss: "(Southern US or African-American Vernacular) remote past form of be."}, true},
+		{enSense{gloss: "The circumstances of a certain time.", tags: []string{"plural-only"}}, false},
+		{enSense{gloss: "To improve.", tags: []string{"transitive"}}, false},
+	} {
+		if got := marginal(c.s); got != c.want {
+			t.Errorf("marginal(%q) = %v, want %v", c.s.gloss, got, c.want)
+		}
+	}
+}

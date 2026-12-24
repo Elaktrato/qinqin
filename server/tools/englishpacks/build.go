@@ -327,6 +327,7 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 	b.WriteString("\n## en-words\n\n")
 	fmt.Fprintf(&b, "- entries: %d; words used only in North America: %d; entries with only old or rare meanings, left out: %d; keys over 100 characters left out: %d\n",
 		st.lemmas, st.usOnly, st.dropped, st.keysTooLong)
+	fmt.Fprintf(&b, "- inflections whose own meanings are all labelled (girls: slang), left out for the form index: %d\n", st.marginalForms)
 	fmt.Fprintf(&b, "- IPA: British %d; only an American one %d; none %d; taken from another part of speech of the word %d\n", st.ipaRP, st.ipaUSOnly, st.ipaNone, st.ipaShared)
 	for _, m := range []struct {
 		id string

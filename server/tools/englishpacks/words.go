@@ -65,6 +65,7 @@ type wordStats struct {
 	plainAlts                           int // frequent pages that only point to a headword (okay: OK) // spelling pages of a word that has an entry of its own: left as it is, joined
 	britishMissed, usMissed             []string
 	usOnly                              int
+	marginalForms                       int // inflections whose own meanings were all labelled, left out (girls)
 	ipaRP, ipaUSOnly, ipaNone           int
 	keysTooLong                         int
 	dropped                             int // entries with no sense left after the dated ones were dropped
@@ -212,14 +213,14 @@ func spellingTarget(e kEntry) (sp spelling, extra []enSense, ok bool) {
 
 // plainAlt reads a page whose every sense points to a headword by alt_of with no region (okay: "Alternative
 // spelling of OK"; TV: "Abbreviation of television", then rarer initialisms): its first sense's headword, a single
-// word. A first sense that is a misspelling, dated, dialect or slang makes none.
+// word. A first sense that is a misspelling, dated, dialect, regional or slang makes none (is: Geordie "us").
 func plainAlt(e kEntry) (string, bool) {
 	if len(e.Senses) == 0 || !formOnly(e) {
 		return "", false
 	}
 	s := e.Senses[0]
 	if len(s.AltOf) != 1 || slices.Contains(s.Tags, "misspelling") || dated(s.Tags) ||
-		hasAny(s.Tags, []string{"dialectal", "nonstandard", "slang"}) {
+		hasAny(s.Tags, offStandard) {
 		return "", false
 	}
 	target := packkit.CleanText(s.AltOf[0].Word)
@@ -424,19 +425,7 @@ func (lx *lexicon) add(e kEntry, keep func(word string, e kEntry) bool) {
 	if len(senses) == 0 {
 		return
 	}
-	// The tables of the senses first, in sense order (ask: fragen); the page's other tables, which wiktextract
-	// matched to no sense and are mostly minor ones (ask: bitten), after them.
-	var trs []kTranslation
-	for _, s := range e.Senses {
-		for _, t := range s.Translations {
-			if t.Sense == "" {
-				t.Sense = glossOf(s)
-			}
-			trs = append(trs, t)
-		}
-	}
-	trs = append(trs, e.Translations...)
-	trs = slices.DeleteFunc(trs, func(t kTranslation) bool { return !wantedCode(t.Code) })
+	trs := slices.DeleteFunc(senseOrder(e), func(t kTranslation) bool { return !wantedCode(t.Code) })
 	rp, us := pickIPA(e.Sounds)
 	k := wpKey(e.Word, pos)
 	if l, ok := lx.byKey[k]; ok {
@@ -653,8 +642,8 @@ func (lx *lexicon) finish() {
 		out = append(out, l)
 	}
 	lx.lemmas = out
-	lx.st.lemmas = len(lx.lemmas)
 	lx.resolvePages()
+	lx.st.lemmas = len(lx.lemmas)
 }
 
 // britishSenses are a US headword's senses for its British spelling: the labels that only say where the US spelling

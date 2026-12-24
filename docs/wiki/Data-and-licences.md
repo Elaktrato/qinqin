@@ -903,11 +903,13 @@ German or Croatian line:
   archaic meanings are left out. A frequent page that only points to another headword (*okay*: "Alternative spelling of
   OK"; *TV*: "Abbreviation of television") is an entry with that headword's meanings. Names
   (part of speech `name`) are entries when they are frequent, have a German or Croatian line and are no person's name:
-  *January*, *England*, *London*, *Earth*.
+  *January*, *England*, *London*, *Earth*. An inflected form whose own page has only labelled meanings left (*girls*:
+  "(slang) A woman's breasts"; *is*, *been*) is no entry: the form index leads it to its word.
 - `enwiktionary-en-en`, `dewiktionary-en-de` and `enwiktionary-en-hr`: the English definitions (a pack without a
   gloss language; a definition over 300 characters is shortened to its first sentences or clauses, at most 32 per
   word) and the German and Croatian meanings, keyed to the `en-words` entries. The German and Croatian
-  words come from English Wiktionary's translation tables, by sense ("(to move) gehen, fahren"); a word with no German
+  words come from English Wiktionary's translation tables, by sense ("(to move) gehen, fahren"), in the order of the senses (a table Wiktionary keeps for the whole
+  page stands at the sense its label names: *man*'s "adult male human" first); a word with no German
   line there takes German Wiktionary's meanings. The Croatian lines are the Serbo-Croatian ones in Latin script,
   without the tone marks (*kȕća*: *kuća*) and without the lines marked Serbian, Bosnian or ekavian (*smjer*, not
   *smer*). The teacher review's meaning fixes go in `server/tools/englishpacks/gloss-overrides.tsv`, applied by the
