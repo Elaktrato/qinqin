@@ -5,6 +5,7 @@ import (
 	"compress/gzip"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -96,6 +97,7 @@ func (ap *aiPacks) byWord(word string) *aiWord {
 
 type aiStats struct {
 	gapLines, notes, badLemma, wiktLemma, newWords, forms, deWikt, deNew, deEmpty, deNoWord, deHomographs, derived int
+	overrides                                                                                                      map[string]int // gloss overrides applied, by language
 }
 
 // aiSenses cleans an AI line's meanings: glosses cleaned, empty and over-long ones dropped, at most maxAIGlosses per
@@ -124,6 +126,8 @@ type aiPacks struct {
 	deOrder []string
 	forms   []formRow
 	st      aiStats
+	// overrideMissed are the gloss overrides for the AI packs that found no gloss.
+	overrideMissed []string
 }
 
 func readAI(lx *lexicon, gapsPath, dePath string) (*aiPacks, error) {
@@ -326,7 +330,7 @@ func aiMeaningManifest(id, gloss, version string) packkit.Manifest {
 }
 
 // write writes the four AI packs into dir; it returns the report's section.
-func (ap *aiPacks) write(dir, version string, inputs []string) (string, error) {
+func (ap *aiPacks) write(dir, version string, inputs []string, ovs []packkit.GlossOverride, wiktKeys map[string]string) (string, error) {
 	lines := make([]dictLine, 0, len(ap.words))
 	var en, de []glossLine
 	for _, w := range ap.words {
@@ -345,6 +349,16 @@ func (ap *aiPacks) write(dir, version string, inputs []string) (string, error) {
 			de = append(de, glossLine{Word: w.word, Key: w.key, Senses: w.de})
 		}
 	}
+	keys := maps.Clone(wiktKeys)
+	for _, w := range ap.words {
+		keys[w.key] = w.word
+	}
+	ap.st.overrides = map[string]int{}
+	var miss []string
+	en, ap.st.overrides["en"], miss = packkit.ApplyGlossOverrides(en, "en", ovs, keys)
+	ap.overrideMissed = append(ap.overrideMissed, miss...)
+	de, ap.st.overrides["de"], miss = packkit.ApplyGlossOverrides(de, "de", ovs, keys)
+	ap.overrideMissed = append(ap.overrideMissed, miss...)
 	data, err := packkit.EntriesFile(lines)
 	if err != nil {
 		return "", err

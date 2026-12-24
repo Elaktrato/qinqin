@@ -22,7 +22,7 @@ func buildFixture(t *testing.T) string {
 	t.Helper()
 	out := filepath.Join(t.TempDir(), "out")
 	if err := run([]string{"build", "--enwikt", "testdata/en.jsonl", "--dewikt", "testdata/de.jsonl", "--version", "test", "--out", out,
-		"--ai-gaps", "testdata/ai-gaps.jsonl", "--ai-de", "testdata/ai-de.jsonl"}, io.Discard); err != nil {
+		"--ai-gaps", "testdata/ai-gaps.jsonl", "--ai-de", "testdata/ai-de.jsonl", "--gloss-overrides", "testdata/gloss-overrides.tsv"}, io.Discard); err != nil {
 		t.Fatal(err)
 	}
 	return out

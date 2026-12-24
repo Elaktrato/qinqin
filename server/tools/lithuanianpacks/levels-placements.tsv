@@ -130,7 +130,7 @@ puikus	puikùs	puikus|adjective	A1
 gauti	gáuti	gauti|verb	A1
 vis	vis	vis|adverb	A2
 tėvas	tė́vas	tėvas|noun	A1
-šitas	šitas	šitas|pronoun	A1
+šitas	šìtas	šitas|determiner	A1
 gyvenimas	gyvẽnimas	gyvenimas|noun	A2
 pirmas	pìrmas	pirmas|adjective	A1
 tiek	tiek	tiek|adverb	A2
@@ -271,7 +271,7 @@ turbūt	turbū́t	turbūt|adverb	A2
 brangus	brangùs	brangus|adjective	A1
 paskambinti	paskambinti	paskambinti|verb	A1
 miegoti	miegóti	miegoti|verb	A1
-berniukas	berniukas	berniukas|noun	A1
+berniukas	berniùkas	berniukas|noun	A1
 tikėti	tikė́ti	tikėti|verb	A2
 teisingas	teisìngas	teisingas|adjective	A2
 mesti	mèsti	mesti|verb	B1
@@ -964,7 +964,7 @@ pavargti	pavar̃gti	pavargti|verb	A2
 įrodyti	įródyti	įrodyti|verb	B2
 kainuoti	kainúoti	kainuoti|verb	A1
 nugalėti	nugalė́ti	nugalėti|verb	B2
-rinktis	rinktis	rinktis|verb	B1
+rinktis	riñktis	rinktis|verb	B1
 visiškas	vìsiškas	visiškas|adjective	B1
 menas	mẽnas	menas|noun	A2
 liūdnas	liū̃dnas	liūdnas|adjective	A1
@@ -2290,7 +2290,7 @@ pamišėlis	pamišėlis	pamišėlis|noun	B2
 tvirtinti	tvìrtinti	tvirtinti|verb	B2
 dvynys	dvynỹs	dvynys|noun	B1
 ekonomika	ekonomika	ekonomika|noun	B1
-gydymas	gydymas	gydymas|noun	B1
+gydymas	gýdymas	gydymas|noun	B1
 gydyti	gýdyti	gydyti|verb	A2
 liepa	líepa	liepa|noun	A1
 marti	martì	marti|noun	B2
@@ -2405,7 +2405,7 @@ išsaugoti	išsaugoti	išsaugoti|verb	B1
 kuomet	kuomet	kuomet|conjunction	B2
 pabėgimas	pabėgimas	pabėgimas|noun	B2
 puodelis	puodelis	puodelis|noun	A1
-sesutė	sesutė	sesutė|noun	B1
+sesutė	sesùtė	sesutė|noun	B1
 šokėjas	šokė́jas	šokėjas|noun	B1
 drąsiai	drąsiai	drąsiai|adverb	B1
 inžinierius	inžiniẽrius	inžinierius|noun	A2
@@ -2463,7 +2463,7 @@ išorinis	išorìnis	išorinis|adjective	B2
 rūbas	rūbas	rūbas|noun	B1
 spektaklis	spektaklis	spektaklis|noun	A2
 sprukti	sprùkti	sprukti|verb	B2
-staliukas	staliukas	staliukas|noun	B1
+staliukas	staliùkas	staliukas|noun	B1
 duobė	duobė̃	duobė|noun	B1
 gitara	gitarà	gitara|noun	A2
 išskristi	išskristi	išskristi|verb	B2
@@ -3063,7 +3063,7 @@ smalsus	smalsùs	smalsus|adjective	B1
 susidūrimas	susidūrimas	susidūrimas|noun	B2
 užsidaryti	užsidaryti	užsidaryti|verb	B1
 vartotojas	vartótojas	vartotojas|noun	B2
-velykos	velykos	velykos|noun	A2
+Velykos	Velykos	Velykos|noun	A2
 įgyvendinti	įgyvéndinti	įgyvendinti|verb	B2
 žirklės	žìrklės	žirklės|noun	A2
 absurdas	absurdas	absurdas|noun	B2
@@ -3077,7 +3077,7 @@ ištekliai	ištekliai	ištekliai|noun	B2
 kreivas	kreĩvas	kreivas|adjective	B2
 lytinis	lytìnis	lytinis|adjective	B2
 nusirengti	nusirengti	nusirengti|verb	A2
-pažeidimas	pažeidimas	pažeidimas|noun	B2
+pažeidimas	pažeidìmas	pažeidimas|noun	B2
 stadionas	stadiònas	stadionas|noun	A2
 teoriškai	teoriškai	teoriškai|adverb	B2
 uraganas	uragãnas	uraganas|noun	B2
@@ -3176,7 +3176,7 @@ gelti	gélti	gelti|verb	B2
 kalbus	kalbùs	kalbus|adjective	B1
 atšvęsti	atšvęsti	atšvęsti|verb	A2
 begalinis	begalìnis	begalinis|adjective	B2
-bendravimas	bendravimas	bendravimas|noun	B1
+bendravimas	bendrãvimas	bendravimas|noun	B1
 elektrinis	elèktrinis	elektrinis|adjective	B1
 geležis	geležìs	geležis|noun	B2
 griauti	griáuti	griauti|verb	B2
@@ -3247,7 +3247,7 @@ atsiimti	atsiimti	atsiimti|verb	B1
 aukcionas	aukciònas	aukcionas|noun	B2
 fantastika	fantastika	fantastika|noun	B1
 festivalis	festivãlis	festivalis|noun	A2
-filmavimas	filmavimas	filmavimas|noun	B2
+filmavimas	filmãvimas	filmavimas|noun	B2
 filosofija	filosòfija	filosofija|noun	B2
 grasinti	grasinti	grasinti|verb	B2
 griaustinis	griaustìnis	griaustinis|noun	B1
@@ -3363,7 +3363,7 @@ turinys	turinỹs	turinys|noun	B2
 žaidynės	žaidynės	žaidynės|noun	B2
 rūgštis	rūgštìs	rūgštis|noun	B2
 atsinešti	atsinešti	atsinešti|verb	A2
-balsavimas	balsavimas	balsavimas|noun	B2
+balsavimas	balsãvimas	balsavimas|noun	B2
 barščiai	bar̃ščiai	barščiai|noun	A2
 brangakmenis	brángakmenis	brangakmenis|noun	B2
 dovanėlė	dovanėlė	dovanėlė|noun	B1
@@ -3534,7 +3534,7 @@ kabelis	kabẽlis	kabelis|noun	B2
 kasetė	kasetė	kasetė|noun	B2
 nuskristi	nuskristi	nuskristi|verb	B1
 pagimdyti	pagimdyti	pagimdyti|verb	B2
-patvirtinimas	patvirtinimas	patvirtinimas|noun	B2
+patvirtinimas	patvìrtinimas	patvirtinimas|noun	B2
 pusryčiauti	pusryčiáuti	pusryčiauti|verb	A2
 rekomenduoti	rekomenduoti	rekomenduoti|verb	B1
 sauskelnės	sauskelnės	sauskelnės|noun	B2
@@ -3689,7 +3689,7 @@ bamba	bámba	bamba|noun	B2
 briedis	bríedis	briedis|noun	B2
 gamintojas	gamìntojas	gamintojas|noun	B2
 gėdingas	gėdingas	gėdingas|adjective	B2
-išvykimas	išvykimas	išvykimas|noun	B1
+išvykimas	išvykìmas	išvykimas|noun	B1
 kažkiek	kažkiek	kažkiek|adverb	B2
 kombinacija	kombinacija	kombinacija|noun	B2
 mugė	mùgė	mugė|noun	B1
@@ -3743,7 +3743,7 @@ ramintis	ramintis	ramintis|verb	B2
 repeticija	repeticija	repeticija|noun	B2
 signalizacija	signalizacija	signalizacija|noun	B2
 sodininkas	sõdininkas	sodininkas|noun	B2
-studentė	studentė	studentė|noun	A1
+studentė	studeñtė	studentė|noun	A1
 studijos	studijos	studijos|noun	A2
 užsiregistruoti	užsiregistrúoti	užsiregistruoti|verb	B1
 šaligatvis	šalìgatvis	šaligatvis|noun	A2
@@ -3985,7 +3985,7 @@ režimas	režimas	režimas|noun	B2
 siužetas	siužetas	siužetas|noun	B2
 slidus	slidùs	slidus|adjective	B1
 ėriukas	ėriùkas	ėriukas|noun	B2
-švietimas	švietimas	švietimas|noun	B2
+švietimas	švietìmas	švietimas|noun	B2
 tvarkingai	tvarkìngai	tvarkingai|adverb	B1
 siūlė	siūlė̃	siūlė|noun	B2
 ankstyvas	ankstyvas	ankstyvas|adjective	B1
@@ -4047,7 +4047,7 @@ garai	garaĩ	garai|noun	B2
 abejingas	abejìngas	abejingas|adjective	B2
 abudu	abùdu	abudu|determiner	B1
 aklai	aklaĩ	aklai|adverb	B2
-amerikietė	amerikietė	amerikietė|noun	A2
+amerikietė	amerikiẽtė	amerikietė|noun	A2
 imigracija	imigrãcija	imigracija|noun	B2
 japoniškas	japòniškas	japoniškas|adjective	A2
 kompozitorius	kompozìtorius	kompozitorius|noun	B2
@@ -4712,7 +4712,7 @@ vardininkas	vardiniñkas	vardininkas|noun	B1
 vienaskaita	vienãskaita	vienaskaita|noun	B1
 šaltibarščiai	šaltìbarščiai	šaltibarščiai|noun	A2
 žiogas	žiogas	žiogas|noun	B2
-šalti	šálti	šalti|noun	A2
+šalti	šálti	šalti|verb	A2
 kreditas	kredìtas	kreditas|noun|2	B2
 grynieji	gryníeji	grynieji|noun	A2
 latvė	lãtvė	latvė|noun	B1

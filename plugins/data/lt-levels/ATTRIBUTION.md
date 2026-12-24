@@ -4,6 +4,6 @@ Estimated A1–B2 word levels for Lithuanian, not official levels: qinqin's own 
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: qinqin contributors (the level placements, https://github.com/Elaktrato/qinqin); the order within each level from the lt-frequency pack (FrequencyWords by Hermit Dave (https://github.com/hermitdave/FrequencyWords, commit 525f9b5), from the OpenSubtitles 2018 corpus (opus.nlpl.eu); word forms grouped by the words and forms of lt-words and lt-forms (English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)); words and forms Wiktionary lacks from lt-words-ai and lt-forms-ai (written by an AI model (Claude, Anthropic) for qinqin; qinqin contributors))
-- Input: lt-frequency 2026-12-23, the dictionary packs lt-words and lt-words-ai, server/tools/lithuanianpacks/levels-placements.tsv
-- 4738 entries of 4728 words in four levels (≈ A1 659, ≈ A2 860, ≈ B1 1399, ≈ B2 1820); 18 not in lt-frequency (listed last)
+- Input: lt-frequency frequencywords@525f9b5+kaikki-2026-12-23+qinqin@bee5d78ee, the dictionary packs lt-words and lt-words-ai, server/tools/lithuanianpacks/levels-placements.tsv
+- 4738 entries of 4728 words in four levels (≈ A1 659, ≈ A2 860, ≈ B1 1399, ≈ B2 1820); 19 not in lt-frequency (listed last)
 - Built by server/tools/lithuanianpacks (docs/wiki/Data-and-licences.md).

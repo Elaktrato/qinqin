@@ -445,11 +445,7 @@ func dictionary(lx *lexicon) []dictLine {
 }
 
 // glossLine is one line of a meaning pack (format glosses-json).
-type glossLine struct {
-	Word   string     `json:"word"`
-	Key    string     `json:"key"`
-	Senses [][]string `json:"senses"`
-}
+type glossLine = packkit.GlossLine
 
 // maxSenses is the most senses one line keeps.
 const maxSenses = 32
