@@ -444,3 +444,14 @@ func TestMarginal(t *testing.T) {
 		}
 	}
 }
+
+func TestMarginalKeepsBritishAndAmericanMeanings(t *testing.T) {
+	for _, s := range []enSense{
+		{gloss: "The cinema.", tags: []string{"UK", "Ireland"}},
+		{gloss: "Courgettes.", tags: []string{"US", "Canada"}},
+	} {
+		if marginal(s) {
+			t.Errorf("marginal(%q, %v) = true, want false", s.gloss, s.tags)
+		}
+	}
+}

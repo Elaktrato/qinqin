@@ -156,7 +156,8 @@ func (lx *lexicon) resolvePages() {
 	// An inflection whose other meanings are all labelled is no entry of its own: a learner who looks up "girls" or
 	// "is" gets girl and be from the form index, not "(slang) A woman's breasts" first.
 	lx.lemmas = slices.DeleteFunc(lx.lemmas, func(l *lemma) bool {
-		if !slices.ContainsFunc(names[l.key], func(w string) bool { return w != l.word }) {
+		// Only when the form index leads the form to a word that is an entry.
+		if !slices.ContainsFunc(names[l.key], func(w string) bool { return w != l.word && lx.byKey[wpKey(w, l.pos)] != nil }) {
 			return false
 		}
 		if slices.ContainsFunc(l.senses, func(s enSense) bool { return !marginal(s) }) {
@@ -176,8 +177,9 @@ func (lx *lexicon) resolvePages() {
 	})
 }
 
-// marginalTags label a meaning as slang, colloquial, regional, old or rare.
-var marginalTags = slices.Concat(datedTags, usTags, offStandard, []string{"colloquial", "informal", "slang", "vulgar",
+// marginalTags label a meaning as slang, colloquial, regional, old or rare. American meanings are no such label: a word
+// used only in North America is an entry with variety US (zucchini, movies).
+var marginalTags = slices.Concat(datedTags, slices.DeleteFunc(slices.Clone(offStandard), func(t string) bool { return slices.Contains(usTags, t) }), []string{"colloquial", "informal", "slang", "vulgar",
 	"derogatory", "offensive", "humorous", "excessive", "euphemistic", "nonstandard"})
 
 // formGlossRe is a meaning that only names another word's form without wiktextract's form_of ("simple subjunctive
@@ -186,9 +188,13 @@ var formGlossRe = regexp.MustCompile(`(?i)^(?:\([^)]*\) )?(?:[a-z/-]+ )*(?:subju
 
 // glossLabelRe is a label at the start of a meaning that names slang, a dialect, a region or an old use ("(Southern
 // US or African-American Vernacular) remote past form of be").
-var glossLabelRe = regexp.MustCompile(`(?i)^\([^)]*\b(?:slang|colloquial|informal|dialect(?:al)?|vernacular|US|American|obsolete|archaic|rare|nonstandard)\b[^)]*\)`)
+var glossLabelRe = regexp.MustCompile(`(?i)^\([^)]*\b(?:slang|colloquial|informal|dialect(?:al)?|vernacular|Southern US|obsolete|archaic|rare|nonstandard)\b[^)]*\)`)
 
+// marginal reports whether a meaning is labelled; one labelled British too is none (pictures: "(UK, Ireland) cinema").
 func marginal(s enSense) bool {
+	if hasAny(s.tags, ukTags) && !hasAny(s.tags, dialectTags) {
+		return false
+	}
 	return hasAny(s.tags, marginalTags) || formGlossRe.MatchString(s.gloss) || glossLabelRe.MatchString(s.gloss)
 }
 
