@@ -2,7 +2,7 @@ import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/health/report.json';
-import type { HealthAnswer } from '#lib/api/adminHealth.ts';
+import type { HealthAnswer, RepairAnswer } from '#lib/api/adminHealth.ts';
 
 vi.mock('#lib/api/adminHealth.ts', () => ({ getHealth: vi.fn(), runRepair: vi.fn() }));
 import * as api from '#lib/api/adminHealth.ts';
@@ -127,6 +127,24 @@ describe('HealthAdmin', () => {
 		await vi.waitFor(() => expect(api.getHealth).toHaveBeenCalledTimes(4));
 		expect(await screen.findByRole('alert')).toBeTruthy();
 		await vi.waitFor(() => expect(screen.getByRole('button', { name: 'Check again' })).toBeTruthy());
+	});
+
+	it('checks nothing more after a repair that answers once the page was left', async () => {
+		let answerRepair: () => void = () => {};
+		const repaired = new Promise<RepairAnswer>(
+			(resolve) => (answerRepair = () => resolve({ repair: 'rebuildPackages', count: 0, running: true }))
+		);
+		vi.mocked(api.getHealth).mockResolvedValue(answer);
+		vi.mocked(api.runRepair).mockReturnValue(repaired);
+		const { unmount } = render(HealthAdmin, { context: testContext().context });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Rebuild download packages' }));
+		await vi.waitFor(() => expect(api.runRepair).toHaveBeenCalled());
+		unmount();
+		answerRepair();
+		// Let the page's wait on the repair resume (a load would ask at once).
+		await repaired;
+		await new Promise((r) => setTimeout(r, 0));
+		expect(api.getHealth).toHaveBeenCalledTimes(2);
 	});
 
 	it('says when the checks cannot run', async () => {

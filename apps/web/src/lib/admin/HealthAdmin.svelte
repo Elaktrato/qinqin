@@ -22,7 +22,11 @@
 	// A new load and leaving the page cancel the runs of the last load: the server runs one at a time, so a run
 	// nobody waits for would hold up the next one.
 	let stop: AbortController | null = null;
-	onDestroy(() => stop?.abort());
+	let destroyed = false;
+	onDestroy(() => {
+		destroyed = true;
+		stop?.abort();
+	});
 	let busy = $state(false);
 	let notice = $state('');
 
@@ -31,6 +35,7 @@
 	const running = $derived((answer?.repairing ?? []).map((r) => REPAIR_LABELS[r] ?? r).join(', '));
 
 	async function load(): Promise<void> {
+		if (destroyed) return; // e.g. after a repair that answered once the page was left
 		const run = ++runs;
 		stop?.abort();
 		const ctl = new AbortController();
