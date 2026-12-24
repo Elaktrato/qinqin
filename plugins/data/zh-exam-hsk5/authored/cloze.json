@@ -133,12 +133,12 @@
 		"id": "hsk5-cloze-0011",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "切开的苹果放在桌子上，过不了多久，表面就会变成黄色，而且颜色越来越深。很多人以为苹果坏了，其实这是一种很[1]的现象。苹果里含有一种物质，它一碰到空气，就会发生变化，颜色也跟着变深。这种变化虽然不好看，对身体却没有什么[2]，可以放心吃。如果想让切好的苹果[3]保持原来的颜色，有一个简单的办法：把它放进淡盐水里，过几分钟再拿出来。盐水里的盐能让苹果里的那种物质变化得慢一些，[4]减慢颜色的变化。水里放的盐很少，所以吃起来几乎尝不出咸味。下次请朋友来做客时，可以试一试，拿出来的苹果会[5]新鲜得多。"}]},
+		"passage": {"texts": [{"text": "切开的苹果放在桌子上，过不了多久，表面就会变成黄色，而且颜色越来越深。很多人以为苹果坏了，其实这是一种很[1]的现象。苹果里含有一种物质，它一碰到空气，就会发生变化，颜色也跟着变深。这种变化虽然不好看，对身体却没有什么[2]，可以放心吃。如果想让切好的苹果[3]保持原来的颜色，有一个简单的办法：把它放进淡盐水里，过几分钟再拿出来。盐能让那种物质不那么容易跟空气发生作用，[4]减慢颜色的变化。水里放的盐很少，所以吃起来几乎尝不出咸味。下次请朋友来做客时，可以试一试，拿出来的苹果会[5]新鲜得多。"}]},
 		"questions": [
 			{"id": "hsk5-cloze-0011-1", "choices": ["严重", "紧张", "危险", "正常"], "answer": 3, "explanation": {"en": "其实 corrects the idea that the apple has gone bad: it is a normal thing, 很正常的现象."}},
 			{"id": "hsk5-cloze-0011-2", "choices": ["意见", "影响", "特点", "印象"], "answer": 1, "explanation": {"en": "The change does the body no harm, so it is safe to eat: 对身体没有什么影响."}},
 			{"id": "hsk5-cloze-0011-3", "choices": ["逐渐", "陆续", "尽量", "几乎"], "answer": 2, "explanation": {"en": "想让…尽量保持: to keep the original colour as far as possible."}},
-			{"id": "hsk5-cloze-0011-4", "choices": ["然而", "从而", "总之", "否则"], "answer": 1, "explanation": {"en": "从而 introduces the result of the step before: the salt slows the change in the apple, and so the browning slows."}},
+			{"id": "hsk5-cloze-0011-4", "choices": ["然而", "从而", "总之", "否则"], "answer": 1, "explanation": {"en": "从而 introduces the result of the step before: the salt makes the substance react less easily with air, and so the browning slows."}},
 			{"id": "hsk5-cloze-0011-5", "choices": ["显得", "觉得", "记得", "懂得"], "answer": 0, "explanation": {"en": "显得 + adjective says how something looks: 会显得新鲜得多. 觉得 needs a person as subject."}}
 		]
 	},
