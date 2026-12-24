@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## German Starter words (contract 298)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `de` (German) with Russian's three stages;
+  the reading is a noun with the first article of its first `article` reading (new `deArticles` cases: die Katze, der
+  Teller from der/das Teller, essen bare). Two new histories cover it.
+- **`starter/set.json`**: a word may carry a Croatian review gloss, `glossHr` (at most 100 bytes, not shown), beside
+  the English one. New valid and refused cases. The server's Starter sets gain `starter-de` (158 words, each keyed by
+  its written form).
+
 ## A course word pins its reading; a German noun's article per meaning (contract 297)
 
 - **`courses/fill.json`, `GET /api/courses/{id}`**: a unit word gains an optional `pin`, the reading a `form|reading`

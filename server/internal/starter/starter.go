@@ -70,7 +70,10 @@ type Word struct {
 	Gloss string `json:"gloss"`
 	// GlossDe is the same note in German (#724), for the review of a set learners also study with German
 	// meanings; optional, not shown or stored.
-	GlossDe string  `json:"glossDe,omitempty"`
+	GlossDe string `json:"glossDe,omitempty"`
+	// GlossHr is the same note in Croatian, for the review of a set learners also study with Croatian meanings (the
+	// German set); optional, not shown or stored.
+	GlossHr string  `json:"glossHr,omitempty"`
 	Picture Picture `json:"picture"`
 }
 
@@ -121,7 +124,7 @@ func Parse(raw []byte) (Set, error) {
 		if w.Form == "" || len(w.Form) > maxFormBytes || len(w.Reading) > maxFormBytes || len(w.Key) > maxFormBytes {
 			return Set{}, fmt.Errorf("starter set %s: word %d: form, reading and key must be at most %d bytes, form not empty", s.ID, i+1, maxFormBytes)
 		}
-		if len(w.Gloss) > maxFormBytes || len(w.GlossDe) > maxFormBytes {
+		if len(w.Gloss) > maxFormBytes || len(w.GlossDe) > maxFormBytes || len(w.GlossHr) > maxFormBytes {
 			return Set{}, fmt.Errorf("starter set %s: word %d (%s): a gloss must be at most %d bytes", s.ID, i+1, w.Form, maxFormBytes)
 		}
 		if k := w.Form + "\x00" + w.Reading; seen[k] || (w.Key != "" && keys[w.Key]) {

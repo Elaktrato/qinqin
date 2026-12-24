@@ -10,7 +10,8 @@ import {
 	starterFront,
 	type StarterProfile,
 	type StarterReview,
-	withArticle
+	withArticle,
+	withGermanArticle
 } from './starter';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 
@@ -36,11 +37,12 @@ describe('starter contract: the rule constants', () => {
 		expect(finalStage('es', { usuallyKana: false })).toBe(fixture.finalStage.es.normal);
 		expect(finalStage('ms', { usuallyKana: false })).toBe(fixture.finalStage.ms.normal);
 		expect(finalStage('lt', { usuallyKana: false })).toBe(fixture.finalStage.lt.normal);
+		expect(finalStage('de', { usuallyKana: false })).toBe(fixture.finalStage.de.normal);
 	});
 });
 
 describe('starter contract: what each stage shows', () => {
-	for (const profile of ['ja', 'zh', 'ru', 'pt', 'ms', 'ko', 'es', 'lt'] as StarterProfile[]) {
+	for (const profile of ['ja', 'zh', 'ru', 'pt', 'ms', 'ko', 'es', 'lt', 'de'] as StarterProfile[]) {
 		for (const row of fixture.stages[profile]) {
 			it(`${profile} stage ${row.stage}`, () => {
 				const spec = stageSpec(profile, row.stage, { usuallyKana: false });
@@ -72,6 +74,16 @@ describe('starter contract: a Portuguese noun with its article (#748)', () => {
 		it(row.name, () => {
 			const attrs = 'grammar' in row && row.grammar !== undefined ? { grammar: row.grammar } : undefined;
 			expect(withArticle({ language: 'pt', written: row.written, readings: [], attrs })).toBe(row.reading);
+		});
+	}
+});
+
+describe('starter contract: a German noun with its article', () => {
+	for (const row of fixture.deArticles) {
+		it(row.name, () => {
+			const readings =
+				'article' in row && row.article !== undefined ? [{ type: 'article', value: row.article }] : [];
+			expect(withGermanArticle({ language: 'de', written: row.written, readings })).toBe(row.reading);
 		});
 	}
 });

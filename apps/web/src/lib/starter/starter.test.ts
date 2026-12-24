@@ -11,6 +11,7 @@ import {
 	starterProfile,
 	starterSetDeckId,
 	withArticle,
+	withGermanArticle,
 	usuallyKanaOf
 } from './starter';
 import type { ReviewEvent } from '#lib/studycore/types.ts';
@@ -50,7 +51,7 @@ describe('starterProfile', () => {
 		expect(starterProfile('pt-PT')).toBe('pt');
 		expect(starterProfile('ko')).toBe('ko');
 		expect(starterProfile('ko-KR')).toBe('ko');
-		expect(starterProfile('de')).toBeNull();
+		expect(starterProfile('de')).toBe('de');
 		expect(starterProfile('es')).toBe('es');
 		expect(starterProfile('es-ES')).toBe('es');
 		expect(starterProfile('it')).toBeNull();
@@ -334,6 +335,38 @@ describe('Lithuanian Starter fronts (#206)', () => {
 		expect(starterForcedHints('lt', 1, word)).toEqual({ picture: 'always', reading: 'never' });
 		expect(starterForcedHints('lt', 2, word)).toEqual({ picture: 'hint', reading: 'never' });
 		expect([1, 2, 3].map((s) => stageNote('lt', s, word))).toEqual([null, 'pictureHint', 'normal']);
+	});
+});
+
+describe('German Starter fronts', () => {
+	const noun = (written: string, line: string) => ({
+		language: 'de',
+		written,
+		readings: [
+			{ type: 'article', value: line },
+			{ type: 'ipa', value: '/x/' }
+		]
+	});
+	const word = { usuallyKana: false };
+	it('stages 1 and 2 show a noun with the first article of its article line, any other word as written', () => {
+		expect(starterProfile('de-AT')).toBe('de');
+		for (const stage of [1, 2]) {
+			expect(starterFront('de', stage, word, noun('Katze', 'die Katze, die Katzen'))?.main).toBe('die Katze');
+			expect(starterFront('de', stage, word, noun('Teller', 'der/das Teller'))?.main).toBe('der Teller');
+			expect(starterFront('de', stage, word, { language: 'de', written: 'essen', readings: [] })?.main).toBe(
+				'essen'
+			);
+		}
+		expect(withGermanArticle(noun('Haus', 'das Haus, die Häuser'))).toBe('das Haus');
+		expect(
+			withGermanArticle({ language: 'de', written: 'rot', readings: [{ type: 'ipa', value: '/roːt/' }] })
+		).toBe('rot');
+	});
+	it('the third stage is the normal card, the picture on the front, then a hint', () => {
+		expect(starterFront('de', 3, word, noun('Katze', 'die Katze'))).toBeNull();
+		expect(starterForcedHints('de', 1, word)).toEqual({ picture: 'always', reading: 'never' });
+		expect(starterForcedHints('de', 2, word)).toEqual({ picture: 'hint', reading: 'never' });
+		expect([1, 2, 3].map((s) => stageNote('de', s, word))).toEqual([null, 'pictureHint', 'normal']);
 	});
 });
 

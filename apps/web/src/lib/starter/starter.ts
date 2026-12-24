@@ -15,10 +15,11 @@ import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
 import { startsWithStressedA } from '#lib/features/practice/grammarData/romance.ts';
 import { soundsAsWritten } from '#lib/languages/profiles.ts';
+import { articlesOf } from '#lib/aids/genders.ts';
 import type { HintKind, HintMode } from '#lib/features/flashcards/face/hints.ts';
 import type { ReviewEvent, ReviewGrade } from '#lib/studycore/types.ts';
 
-export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko' | 'es' | 'lt';
+export type StarterProfile = 'ja' | 'zh' | 'ru' | 'pt' | 'ms' | 'ko' | 'es' | 'lt' | 'de';
 
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). */
 export const STARTER_SETTINGS_KEY = 'starter';
@@ -43,7 +44,9 @@ export const STARTER_THRESHOLDS: Readonly<Record<StarterProfile, readonly number
 	// Spanish (#207): as Portuguese, the picture to let go of; the word is learnt with its article (el gato, el agua).
 	es: [0, 2, 4],
 	// Lithuanian (#206): as Russian, the picture to let go of; the word with its accent marks (lt-words' stress reading).
-	lt: [0, 2, 4]
+	lt: [0, 2, 4],
+	// German: as Portuguese, the picture to let go of; a noun is learnt with its article (der Hund, die Katze, das Haus).
+	de: [0, 2, 4]
 };
 
 /** The language profile that has stages, or null (other languages get Starter mode when #199 defines theirs). */
@@ -56,7 +59,8 @@ export function starterProfile(language: string | undefined): StarterProfile | n
 		base === 'ms' ||
 		base === 'ko' ||
 		base === 'es' ||
-		base === 'lt'
+		base === 'lt' ||
+		base === 'de'
 		? base
 		: null;
 }
@@ -261,7 +265,8 @@ const STAGES: Readonly<Record<StarterProfile, readonly StageSpec[]>> = {
 	ms: RU_STAGES,
 	ko: KO_STAGES,
 	es: RU_STAGES,
-	lt: RU_STAGES
+	lt: RU_STAGES,
+	de: RU_STAGES
 };
 
 const KANA_NORMAL: StageSpec = { stage: 4, picture: 'normal', main: 'reading', annotation: 'none', forced: {} };
@@ -345,6 +350,16 @@ export function withArticle(entry: StarterEntryLike): string {
 	return `${article} ${entry.written}`;
 }
 
+/**
+ * withGermanArticle: a German noun with its definite article, the first one of its first `article` reading
+ * ("die Katze, die Katzen" gives die Katze; "der/das Teller" der Teller); a word without the reading stays bare.
+ */
+export function withGermanArticle(entry: StarterEntryLike): string {
+	const line = entry.readings.find((r) => r.type === 'article')?.value ?? '';
+	const article = articlesOf(line)[0];
+	return article === undefined ? entry.written : `${article} ${entry.written}`;
+}
+
 function slotFor(
 	profile: StarterProfile,
 	entry: StarterEntryLike,
@@ -364,6 +379,9 @@ function slotFor(
 	if (profile === 'ru' || profile === 'lt') return readingOf(entry, 'stress') ?? written;
 	// Portuguese and Spanish: a noun with its definite article; any other word as it is written.
 	if (profile === 'pt' || profile === 'es') return { text: withArticle(entry), lang: written.lang };
+	// German: a noun with the first article of its dictionary's article line (der Hund; der/das Teller gives der, the
+	// line's first gender being the standard one); any other word as it is written.
+	if (profile === 'de') return { text: withGermanArticle(entry), lang: written.lang };
 	// Malay: the word as it is written (no readings, no articles).
 	if (profile === 'ms') return written;
 	// Korean: the standard pronunciation in brackets ([학꾜]); one that sounds as written is no reading to show.
@@ -437,7 +455,8 @@ export function stageNote(
 		profile === 'ms' ||
 		profile === 'ko' ||
 		profile === 'es' ||
-		profile === 'lt'
+		profile === 'lt' ||
+		profile === 'de'
 	)
 		return (['pictureHint', 'normal'] as const)[s - 2] ?? null;
 	note = (['hanzi', 'pictureHint', 'noPinyin', 'normal'] as const)[s - 2] ?? null;
