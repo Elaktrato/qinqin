@@ -138,6 +138,11 @@ func TestCommittedPackNotices(t *testing.T) {
 		"de-sentences-tatoeba-en": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
 		"de-hr-ai":                {"AI model", "nobody has checked them", "CC BY-SA 4.0"},
 		"enwiktionary-de-en":      {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/German/)", "CC BY-SA 4.0", "may contain errors"},
+		// Built by server/tools/familypacks from English Wiktionary via kaikki.org: which word is made from which.
+		"de-families": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/German/)", "CC BY-SA 4.0", "may contain errors"},
+		"ru-families": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Russian/)", "CC BY-SA 4.0", "may contain errors"},
+		"es-families": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Spanish/)", "CC BY-SA 4.0", "may contain errors"},
+		"pt-families": {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org/dictionary/Portuguese/)", "CC BY-SA 4.0", "may contain errors"},
 		// Built by server/tools/russianpacks (#705): OpenRussian's export, Wiktionary via kaikki.org, FrequencyWords, Tatoeba.
 		"ru-words":                {"[OpenRussian](https://en.openrussian.org)", "CC BY-SA 4.0", "may contain errors"},
 		"ru-words-wiktionary":     {"[English Wiktionary](https://en.wiktionary.org)", "[kaikki.org](https://kaikki.org)", "CC BY-SA 4.0", "may contain errors"},

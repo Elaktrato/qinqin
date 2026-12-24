@@ -5,6 +5,7 @@
 # meanings (- for English): fetch --languages and --meanings download only the chosen languages' packs.
 # id	version	bytes	sha256	url	language	gloss
 cedict	2026-11-11	3991846	d966dd56e159365476b3ce14d55c5dc8b3edf50e9d9e7eb6d99040e24872c8a2	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/cedict.zip	zh	-
+de-families	2026-12-24	441292	d6a735ab1ecc6a82ce977a896c28cf16e6895cb75f8c73938270731b1092d1fd	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/de-families.zip	de	-
 de-frequency	2026-12-22	822790	30e0fb492e343b18561a795a2ac6731dbbc6b863743e9fa69070b85ea2771583	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/de-frequency.zip	de	-
 de-hr-ai	2026-12-24	1883953	9a13a7c23aaf8eab396ad39b1f129efc4608d1cfda12c29645653774679915a4	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.4/de-hr-ai.zip	de	hr
 de-sentences-tatoeba-en	2026-12-23	5900337	dc2973b8dc9d4261bbf1b930a0c1e57585a0046729c0d43060c2401782206b12	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/de-sentences-tatoeba-en.zip	de	-
@@ -21,6 +22,7 @@ enwiktionary-lt-en	kaikki-2026-12-24+qinqin@bc3127930	162798	2abfda8b9c821abca16
 enwiktionary-ms-en	kaikki-2026-12-23+qinqin@a2b561efd	465039	af067acd58c6f588e6f9d52fd9c209d157cba70ee00ce8c3398d6c18a94bb0d8	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/enwiktionary-ms-en.zip	ms	-
 enwiktionary-pt-en	kaikki-2026-12-22+qinqin@194b924d5	2604432	e03c592e2427317d5e8ee984049a523ab7cb35d2c7f80921e1efbf1a028523cb	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/enwiktionary-pt-en.zip	pt	-
 enwiktionary-ru-en	openrussian@50e210c+kaikki@2026-12-23+qinqin@b25ee3730	821419	951fa66f8b2d2060ea6778e5e37a3d080de50ec9d750fea20b93ca9b530ec6f1	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/enwiktionary-ru-en.zip	ru	-
+es-families	2026-12-24	178370	37c5f13dff264eef56def23af11e2ddff20a45f37247954d45af545f82c4dc1f	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/es-families.zip	es	-
 es-forms	kaikki-2026-12-24+qinqin@fcc59b487	5742610	34799bc871a34926135a254a63b2e5260a617c8d061dad6e51518b18140abf44	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/es-forms.zip	es	-
 es-frequency	frequencywords@525f9b5+kaikki-2026-12-24+qinqin@fcc59b487	446550	ce3ddcb135ef7f93835fd37d6c6cc6d837eb0e369205ff5b0b2ee7370753916f	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/es-frequency.zip	es	-
 es-levels	frequencywords@525f9b5+kaikki-2026-12-24+qinqin@fcc59b487+levels@daddf870e	30599	1247d40e9f9923fffc6cae2caec01ba0d4e8e98f34caa50d297226af1e16a190	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.1/es-levels.zip	es	-
@@ -62,12 +64,14 @@ ms-frequency	kaikki-2026-12-23+qinqin@a2b561efd	57335	e0612e34cf1eb0fec8d2a5563b
 ms-sentences-tatoeba-en	tatoeba@2026-12-23+qinqin@a2b561efd	283818	0a064967f33f0637421b84fc2cddb65457aeabb2856c15af66991042d9be87c2	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/ms-sentences-tatoeba-en.zip	ms	-
 openrussian-de	openrussian@50e210c+kaikki@2026-12-23+qinqin@b25ee3730	1827883	0ebba47141c2001cca67b35f6e330e346f2ae6faf58c19260931b027d47574fc	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/openrussian-de.zip	ru	de
 openrussian-en	openrussian@50e210c+kaikki@2026-12-23+qinqin@b25ee3730	1236128	16f070320d902f21949dd4412971078a032a1ff3e5bf60e2fab00128d9fc9d8b	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/openrussian-en.zip	ru	-
+pt-families	2026-12-24	106154	06e847879e49795005eaf7715bf6c7f70fe2eaf991f6da8994812a0c25ebf098	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/pt-families.zip	pt	-
 pt-forms	kaikki-2026-12-22+qinqin@194b924d5	2802100	0fa552bfc7640c7b9dae5ea7a3b4767ed3959fc4dba1105146d7f1f889c21a14	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/pt-forms.zip	pt	-
 pt-frequency	frequencywords@525f9b5+kaikki-2026-12-22+qinqin@194b924d5	290399	d96be3c1534e89bf1cfb2843a35ef3d26e6100c5e756c3c4c12f4faf0667551e	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/pt-frequency.zip	pt	-
 pt-levels	frequencywords@525f9b5+kaikki-2026-12-22+qinqin@194b924d5+levels@daddf870e	29641	50e22c8ba0de2d2993b97d8c73e689c4333f90a6eeae806aee4d8e14637959f5	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24.1/pt-levels.zip	pt	-
 pt-sentences-tatoeba-de	tatoeba@2026-12-22+qinqin@edb5d1fcb	1132449	3b0a8491a9e850c437d893180413b51dbf331cdf316457b8f62dfe810647782c	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/pt-sentences-tatoeba-de.zip	pt	de
 pt-sentences-tatoeba-en	tatoeba@2026-12-22+qinqin@edb5d1fcb	3763472	07f66c9fef0375ec0a94d94d059de067e20346cb836677c5e6ab16301281c3fb	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/pt-sentences-tatoeba-en.zip	pt	-
 pt-words	kaikki-2026-12-22+qinqin@194b924d5	3145679	ace32084bd4d3c0ceb94569637a2726965e3faee5be4375e1f69cadfcee9e199	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/pt-words.zip	pt	-
+ru-families	2026-12-24	198690	bc56ecc5f8819a856878af4f10ba25c1155aab218d689905da0e12dfe8e902ea	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-24/ru-families.zip	ru	-
 ru-forms	openrussian@50e210c+kaikki@2026-12-23+qinqin@b25ee3730+opencorpora@417150	33261285	ac4e1c907ac292884cc2e203ab44750bf56810e73ae36303b63e984f99788721	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/ru-forms.zip	ru	-
 ru-frequency	FrequencyWords@525f9b5+qinqin@b25ee3730	746106	3e811e57eb7a3bf4c7f64b3e89fefe8e12e7cee5584bbc13106f65e9ad4bdf40	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/ru-frequency.zip	ru	-
 ru-levels	openrussian-levels@2026-12-21+qinqin@b25ee3730	62563	c3cadc28ed46381f9610595b7c87a6f17f6a900fb343625335033b3ab09aa2e3	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-23/ru-levels.zip	ru	-

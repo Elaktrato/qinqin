@@ -61,6 +61,7 @@ test-results/
 # The remote packs (#421): zips on `data-*` releases, pinned in plugins/data/remote-packs.tsv and unpacked here by
 # `make data`; never committed (scripts/remote-packs.test.mjs keeps this list equal to the pinned one).
 /plugins/data/cedict/
+/plugins/data/de-families/
 /plugins/data/de-frequency/
 /plugins/data/de-hr-ai/
 /plugins/data/de-sentences-tatoeba-en/
@@ -77,6 +78,7 @@ test-results/
 /plugins/data/enwiktionary-ms-en/
 /plugins/data/enwiktionary-pt-en/
 /plugins/data/enwiktionary-ru-en/
+/plugins/data/es-families/
 /plugins/data/es-forms/
 /plugins/data/es-frequency/
 /plugins/data/es-levels/
@@ -118,12 +120,14 @@ test-results/
 /plugins/data/ms-sentences-tatoeba-en/
 /plugins/data/openrussian-de/
 /plugins/data/openrussian-en/
+/plugins/data/pt-families/
 /plugins/data/pt-forms/
 /plugins/data/pt-frequency/
 /plugins/data/pt-levels/
 /plugins/data/pt-sentences-tatoeba-de/
 /plugins/data/pt-sentences-tatoeba-en/
 /plugins/data/pt-words/
+/plugins/data/ru-families/
 /plugins/data/ru-forms/
 /plugins/data/ru-frequency/
 /plugins/data/ru-levels/
