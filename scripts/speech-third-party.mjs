@@ -120,7 +120,7 @@ export function renderThirdParty(meta, readFiles = crateLicenceFiles) {
 		'licence files in each crate\'s published package. Do not edit it by hand: the `speech-engine` workflow runs',
 		'`--check` and fails when it is stale.',
 		'',
-		'qinqin-speech itself is MIT (`LICENSE`). Every crate the lockfile resolves is listed, for every platform, including',
+		'qinqin-speech itself is AGPL-3.0-or-later (`LICENSE`). Every crate the lockfile resolves is listed, for every platform, including',
 		'the ones used only at build time (proc macros, build scripts). Their licences are checked against',
 		'`LICENSING.md` ("Dependencies") by `node scripts/check-licences.mjs cargo`. ONNX Runtime is not a crate: it is',
 		'Alpine\'s `onnxruntime` package, loaded at run time (see `LICENSING.md`).',

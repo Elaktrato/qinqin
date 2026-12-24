@@ -5,13 +5,23 @@ qinqin has three kinds of material, and each keeps its own licence.
 Licences apply to the copies they accompany. A copy of qinqin published before this file and the licence texts
 were added keeps the terms it was published with; nothing here relicenses it.
 
-## The code: MIT
+## The code: AGPL-3.0-or-later
 
-The source code of qinqin (the Go server, the web app, the Android shell, the scripts and the build files) is under the
-[MIT licence](LICENSE), Copyright (c) 2026 qinqin contributors. That includes the web app's interface strings
-(`apps/web/src/lib/i18n`, they are part of the code) and the test fixtures and contracts under `docs/contracts/`.
+The source code of qinqin (the Go server, the web app, the Android shell, the browser add-on, the speech sidecar, the
+scripts and the build files) is under the [GNU Affero General Public License, version 3 or (at your option) any later
+version](LICENSE) (SPDX `AGPL-3.0-or-later`), Copyright (c) 2026 qinqin contributors. That includes the web app's
+interface strings (`apps/web/src/lib/i18n`, they are part of the code) and the test fixtures and contracts under
+`docs/contracts/`. The same terms reach every part that ships on its own: the server binary and its Docker image, the
+web app, the Android app and the browser add-on.
 
-**Not everything inside the Go server is MIT.** Two kinds of content are embedded in the server binary and are
+The AGPL is a copyleft licence: whoever passes on a copy, changed or not, must pass it on under the same licence with
+its source, and whoever runs a changed copy as a service for others must offer those users the source of that copy
+(section 13). A contribution is accepted under the same terms.
+
+The code was under the MIT licence until 2026-12-24. A copy published before then keeps the MIT terms it was
+published with; the AGPL applies to the code from that change on.
+
+**Not everything inside the Go server is under the AGPL.** Two kinds of content are embedded in the server binary and are
 CC BY 4.0, see below: the Japanese lemmatizer rule table `server/internal/lemma/tables/` and the project's own colour
 themes `server/internal/themes/builtin/qinqin` and `server/internal/themes/builtin/qinqin-extras`. The other themes in
 `server/internal/themes/builtin/` (Catppuccin, Dracula, Everforest, Gruvbox, Kanagawa, Nord, Rosé Pine, Tokyo
@@ -20,7 +30,7 @@ The speech front ends `server/internal/speech/frontend/` (except `sandhi.go`) ar
 
 ### Dependencies
 
-What qinqin is built from must fit its MIT code: permissive licences (MIT, MIT-0, ISC, 0BSD, BSD-2-Clause,
+What qinqin is built from must fit its code's licence; the rule keeps it to permissive licences (MIT, MIT-0, ISC, 0BSD, BSD-2-Clause,
 BSD-3-Clause, Apache-2.0, BlueOak-1.0.0, CC0-1.0, Unlicense, Zlib, CC-BY-4.0, Unicode-3.0); MPL-2.0 and Python-2.0
 only for development tools that are never shipped; and, by name, `hanzi-writer-data` (Arphic Public License), which
 becomes its own data pack with its licence text (`docs/sources.md`, "Stroke-order data"). `scripts/check-licences.mjs`
@@ -35,7 +45,7 @@ published (`.github/workflows/addon-sign.yml`, #754), is a development dependenc
 (`scripts/addon-sign/`); it runs only in that job and nothing of it goes into the add-on. Its Windows-only `winreg`
 is pinned to 1.2.5 there, whose licence is declared (BSD-2-Clause); 0.0.12 said only "BSD".
 
-The speech sidecar (`speech-engine/`, the natural voice) is MIT; its crates are listed with their licences and licence
+The speech sidecar (`speech-engine/`, the natural voice) is AGPL-3.0-or-later like the rest of the code; its crates are listed with their licences and licence
 texts in `speech-engine/THIRD-PARTY.md`, generated from `Cargo.lock` by `scripts/speech-third-party.mjs` (the workflow
 fails when it is stale). Most are MIT and/or Apache-2.0; jpreprocess and its dictionary code are BSD-3-Clause; `ort`
 (the ONNX Runtime binding, built without `download-binaries`) is MIT OR Apache-2.0. Two licences the tree needs on
@@ -184,7 +194,7 @@ labels, checked in samples by agents acting as Korean teachers, **not yet by a p
 
 ## Third-party data keeps its own licence
 
-The MIT licence of the code does **not** cover the bundled data. Dictionaries, frequency lists, stroke data,
+The AGPL licence of the code does **not** cover the bundled data. Dictionaries, frequency lists, stroke data,
 fonts, audio and the other third-party sources (CC-CEDICT, JMdict, KANJIDIC2, KanjiVG, Unihan, Jiten,
 Kanji alive, OpenMoji, OpenJLPT and more) stay under their own licences, which differ from pack to pack (several are
 CC BY-SA, which asks for share-alike). They are listed, with links and pinned versions, in
@@ -461,7 +471,7 @@ The bundled word pictures are [OpenMoji](https://openmoji.org) 17.0.0 (CC BY-SA 
 is distributed under the same licence. ShareAlike reaches the pictures and any adaptation of them, including the
 recoloured copy the web app draws (the file itself is never modified); the pack says so. The position this
 project takes is that a program which reads a separate data file and shows it, shipped next to it, does not adapt
-the data (a collection, as with the dictionaries above), so the MIT code stays MIT. To keep that true the pictures are
+the data (a collection, as with the dictionaries above), so the code keeps its own licence. To keep that true the pictures are
 never compiled into the binary and never bundled in the web build: the server serves them from the installed packs.
 This position is the project owner's to confirm; it is not legal advice. See `docs/sources.md`, "Pictures".
 

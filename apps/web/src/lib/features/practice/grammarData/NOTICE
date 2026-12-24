@@ -2,7 +2,7 @@ ru.json (the data of the Russian grammar drills, #722: the aspect pairs of the a
 of the case-ending drill, the vowel form of the word before the gap and the words the gender and case drills leave
 out) is chosen and written for qinqin by the project and released under the Creative Commons Attribution 4.0 International
 licence (CC BY 4.0): credit "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin". The full legal
-code is plugins/data/ja-lemma/LICENSE. The rest of the code is under the MIT licence (the repository's LICENSE and
+code is plugins/data/ja-lemma/LICENSE. The rest of the code is under the GNU AGPL v3.0 or later (the repository's LICENSE and
 LICENSING.md). The file holds no word's meaning, stress, gender or table: the drills read those at run time from the
 installed dictionary (OpenRussian's ru-words, CC BY-SA 4.0), which keeps its own licence. It was reviewed by agents
 acting as native Russian teachers, not yet by a person (REVIEW.md).

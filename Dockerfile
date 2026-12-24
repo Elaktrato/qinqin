@@ -134,7 +134,7 @@ RUN apk add --no-cache curl ca-certificates
 COPY scripts/fetch-tessdata-vert.sh /src/scripts/
 RUN mkdir -p /out && if [ "$WITH_OCR" = "1" ]; then sh /src/scripts/fetch-tessdata-vert.sh /out; fi
 
-# Speech engine (the natural voice): the qinqin-speech sidecar (speech-engine/, MIT), built on the runtime's own pinned
+# Speech engine (the natural voice): the qinqin-speech sidecar (speech-engine/, AGPL-3.0-or-later), built on the runtime's own pinned
 # Alpine with Alpine's Rust 1.100.1 and checked against Alpine's ONNX Runtime 1.30 headers (onnxruntime-dev). The
 # binary links no ONNX Runtime: it loads the runtime package's libonnxruntime.so.1 when it starts, and the `ort` crate
 # is built without its download-binaries feature (no prebuilt library is fetched; speech-engine/tests/features.rs).

@@ -1,6 +1,6 @@
 # Starter data sources
 
-Licensing of qinqin itself is in [`LICENSING.md`](../LICENSING.md): the code is MIT, content the project
+Licensing of qinqin itself is in [`LICENSING.md`](../LICENSING.md): the code is AGPL-3.0-or-later, content the project
 writes (the grammar packs, the lemmatizer rules, the qinqin themes) is CC BY 4.0, and everything below
 keeps its own licence.
 
@@ -3016,7 +3016,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 - **ShareAlike.** Both sets are CC BY-SA 4.0 and so is anything adapted from them: the pack says so, and the
   recoloured copy the web app draws (the black outline takes the text colour; the file itself is never modified) is
   covered by the same licence. The position this project takes (owner-unconfirmed, flagged in the #216 plan): the
-  pictures are a collection next to the MIT code, as the dictionaries are; to keep that true each set stays in its
+  pictures are a collection next to the AGPL code, as the dictionaries are; to keep that true each set stays in its
   own pack directory with its licence text, is never `go:embed`ded (a Dockerfile test checks this), and is not part of
   the web build. Whether pictures inside an Android APK's assets would be more than a collection is unsettled (see
   the v0.8.0 data-sources audit); the APK's web assets carry none, it asks the server.

@@ -14,6 +14,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **qinqin's code is now under the GNU AGPL v3.0 or later** instead of MIT. Running qinqin for yourself or
+  others is unchanged; whoever passes on qinqin or runs a changed copy as a service for others must share its source
+  under the same licence. Releases up to v0.14.0 keep MIT. The data packs and the content the project writes keep
+  their own licences (`LICENSING.md`).
 - **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
   each get a specialised travel course beside the base course: 12 units from the airport and tickets to the café,
   shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences
