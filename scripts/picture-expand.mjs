@@ -105,10 +105,10 @@ function levelWords(db, lang) {
 		.prepare(
 			`SELECT e.id, e.ext_key, l.name, l.ord FROM schemes s JOIN levels l ON l.scheme_id = s.id AND l.deleted_at IS NULL
 			 JOIN level_members m ON m.level_id = l.id AND m.deleted_at IS NULL JOIN entries e ON e.id = m.entry_id AND e.deleted_at IS NULL
-			 WHERE s.pack_id = ? AND s.deleted_at IS NULL AND (e.kind = 'word' OR ? = 'zh') ORDER BY l.ord, e.id`
+			 WHERE s.pack_id = ? AND s.deleted_at IS NULL AND (e.kind = 'word' OR (? = 'zh' AND m.derived = 0)) ORDER BY l.ord, e.id`
 		)
-		// a Chinese single-character word is a character entry; JLPT's kanji characters are no words (their manual rows
-		// would name no dictionary word)
+		// a Chinese single-character word is a character entry (one the importer took from a longer word, 萄 of 葡萄, is
+		// derived and no word); JLPT's kanji characters are no words (their manual rows would name no dictionary word)
 		.all(scheme, lang)
 		.filter((r) => levels.includes(r.name));
 	const forms = db.prepare(`SELECT text FROM forms WHERE entry_id = ? AND deleted_at IS NULL ORDER BY ord`);

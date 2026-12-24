@@ -4894,7 +4894,6 @@ zh	唇膏	1	1F484	100	name+gloss	chun2 gao1
 zh	商场	1	1F3EC	100	name+gloss	shang1 chang3
 zh	商店	0	1F3EA	100	manual	pictures review: 商店 = convenience store
 zh	商标	1	2122	100	name+gloss	shang1 biao1
-zh	啤	0	1F37A	100	manual	pictures review: 啤 = beer mug
 zh	啤酒	0	1F37A	90	name	pi2 jiu3
 zh	喇叭	1	1F4E2	100	name+gloss	la3 ba5
 zh	喊话器	1	1F4E3	80	gloss	han3 hua4 qi4
@@ -4926,7 +4925,6 @@ zh	困惑	0	1F616	90	name	kun4 huo4
 zh	困扰	0	1F615	90	name	kun4 rao3
 zh	围巾	1	1F9E3	100	name+gloss	wei2 jin1
 zh	国家公园	1	1F3DE	100	name+gloss	guo2 jia1 gong1 yuan2
-zh	图	0	E142	100	manual	pictures review: 图 = picture
 zh	图书	1	1F4DA	90	name+gloss	tu2 shu1
 zh	图钉	0	1F4CC	90	name	tu2 ding1
 zh	圆月	1	1F315	80	gloss	yuan2 yue4
@@ -4947,7 +4945,6 @@ zh	坚冰	1	1F9CA	80	gloss	jian1 bing1
 zh	垃圾	0	1F5D1	100	manual	pictures review: 垃圾 = wastebasket
 zh	垃圾桶	0	1F5D1	90	name	la1 ji1 tong3
 zh	垒球	1	1F94E	100	name+gloss	lei3 qiu2
-zh	城	0	1F3D9	100	manual	pictures review: 城 = cityscape
 zh	城堡	1	1F3F0	90	name+gloss	cheng2 bao3
 zh	城市	0	1F3D9	100	manual	pictures review: 城市 = cityscape
 zh	城镇	1	E203	80	gloss	cheng2 zhen4
@@ -5031,7 +5028,6 @@ zh	女流	1	1F469	80	gloss	nu:3 liu2
 zh	女生	0	1F467	100	manual	pictures review: 女生 = girl
 zh	女的	1	1F469	80	gloss	nu:3 de5
 zh	女装	0	1F45A	90	name	nu:3 zhuang1
-zh	奶	0	1F95B	100	manual	pictures review: 奶 = glass of milk
 zh	奶油果	1	1F951	80	gloss	nai3 you2 guo3
 zh	奶牛	0	1F404	90	name	nai3 niu2
 zh	奶瓶	0	1F37C	90	name	nai3 ping2
@@ -5224,7 +5220,6 @@ zh	情书	1	1F48C	100	name+gloss	qing2 shu1
 zh	情侣	0	1F491	90	name	qing2 lu:3
 zh	情侣酒店	1	1F3E9	90	name+gloss	qing2 lu:3 jiu3 dian4
 zh	情趣酒店	1	1F3E9	80	gloss	qing2 qu4 jiu3 dian4
-zh	惊	0	1F632	100	manual	pictures review: 惊 = astonished face
 zh	想	0	1F914	100	manual	pictures review: 想 = thinking face
 zh	想法	0	1F4AD	100	manual	pictures review: 想法 = thought balloon
 zh	意大利直面	1	1F35D	80	gloss	Yi4 da4 li4 zhi2 mian4
@@ -5250,7 +5245,6 @@ zh	手电	1	1F526	90	name+gloss	shou3 dian4
 zh	手电筒	1	1F526	100	name+gloss	shou3 dian4 tong3
 zh	手表	0	231A	90	name	shou3 biao3
 zh	手风琴	1	1FA97	100	name+gloss	shou3 feng1 qin2
-zh	打	0	1F44A	100	manual	pictures review: 打 = oncoming fist
 zh	打印	0	1F5A8	100	manual	pictures review: 打印 = printer
 zh	打印机	1	1F5A8	100	name+gloss	da3 yin4 ji1
 zh	打呵欠	0	1F971	90	name	da3 he1 qian4
@@ -5395,7 +5389,6 @@ zh	晕糊	1	1F635-200D-1F4AB	100	manual	#274 review: 晕糊 -> face with spiral 
 zh	晚	0	1F303	100	manual	pictures review: 晚 = night with stars
 zh	晚上	0	1F303	100	manual	pictures review: 晚上 = night with stars
 zh	晚安	0	1F634	100	manual	pictures review: 晚安 = sleeping face
-zh	晨	0	1F305	100	manual	pictures review: 晨 = sunrise
 zh	晴	0	2600	100	manual	pictures review: 晴 = sun
 zh	智能手表	1	E1CE	80	gloss	zhi4 neng2 shou3 biao3
 zh	暂停	0	23F8	100	manual	pictures review: 暂停 = pause button
@@ -5434,7 +5427,6 @@ zh	条形图	1	1F4CA	100	name+gloss	tiao2 xing2 tu2
 zh	条形码	1	E1D9	80	gloss	tiao2 xing2 ma3
 zh	条码	1	E1D9	80	gloss	tiao2 ma3
 zh	来信	0	1F4E8	90	name	lai2 xin4
-zh	杯	0	1F375	100	manual	pictures review: 杯 = teacup without handle
 zh	杯子	0	1F375	100	manual	pictures review: 杯子 = teacup without handle
 zh	杴	1	1FA8F	80	gloss	xian1
 zh	松树	0	1F332	90	name	song1 shu4
@@ -5448,7 +5440,6 @@ zh	柠檬	1	1F34B	100	name+gloss	ning2 meng2
 zh	查找	0	1F50D	100	manual	pictures review: 查找 = magnifying glass tilted left
 zh	柱状图	1	1F4CA	80	gloss	zhu4 zhuang4 tu2
 zh	柶	1	1F944	80	gloss	si4
-zh	标	0	1F3F7	100	manual	pictures review: 标 = label
 zh	标签	1	1F3F7	100	name+gloss	biao1 qian1
 zh	标签页	0	1F4D1	90	name	biao1 qian1 ye4
 zh	标语牌	1	1FAA7	100	name+gloss	biao1 yu3 pai2
@@ -5574,7 +5565,6 @@ zh	泥石流	1	1F6D8	90	name+gloss	ni2 shi2 liu2
 zh	泥铲	1	E346	80	gloss	ni2 chan3
 zh	注射器	1	1F489	100	name+gloss	zhu4 she4 qi4
 zh	泰迪熊	1	1F9F8	100	name+gloss	tai4 di2 xiong2
-zh	泳	0	1F3CA	100	manual	pictures review: 泳 = person swimming
 zh	泼溅	0	1FADF	90	name	po1 jian4
 zh	洋柿子	1	1F345	80	gloss	yang2 shi4 zi5
 zh	洋碱	1	1F9FC	80	gloss	yang2 jian3
@@ -5591,7 +5581,6 @@ zh	活尸	1	1F9DF	80	gloss	huo2 shi1
 zh	流口水	0	1F924	90	name	liu2 kou3 shui3
 zh	流星	0	1F320	90	name	liu2 xing1
 zh	浣熊	1	1F99D	100	name+gloss	huan4 xiong2
-zh	浪	0	1F30A	100	manual	pictures review: 浪 = water wave
 zh	浪花	0	1F30A	90	name	lang4 hua1
 zh	浴盆	1	1F6C1	80	gloss	yu4 pen2
 zh	浴缸	1	1F6C1	100	name+gloss	yu4 gang1
@@ -5636,7 +5625,6 @@ zh	满月	1	1F315	100	name+gloss	man3 yue4
 zh	演艺	1	1F3AD	80	gloss	yan3 yi4
 zh	漠	1	1F3DC	80	gloss	mo4
 zh	潜水	1	1F93F	100	manual	#274 review: 潜水 -> diving mask
-zh	澡	0	1F6C0	100	manual	pictures review: 澡 = person taking bath
 zh	火	0	1F525	100	manual	fire
 zh	火儿	1	1F525	80	gloss	huo3 r5
 zh	火山	1	1F30B	100	name+gloss	huo3 shan1
@@ -5667,7 +5655,6 @@ zh	烟卷儿	1	1F6AC	80	gloss	yan1 juan3 r5
 zh	烟火	2	1F386	80	gloss	yan1 huo3
 zh	烟肉	1	1F953	90	name+gloss	yan1 rou4
 zh	烟花爆竹	1	1F386	80	gloss	yan1 hua1 bao4 zhu2
-zh	烧	0	1F525	100	manual	pictures review: 烧 = fire
 zh	热	0	1F975	100	manual	pictures review: 热 = hot face
 zh	热带鱼	1	1F420	100	name+gloss	re4 dai4 yu2
 zh	热水袋	1	E30F	80	gloss	re4 shui3 dai4
@@ -5772,7 +5759,6 @@ zh	理发	0	1F487	90	name	li3 fa4
 zh	理发店	0	1F488	90	name	li3 fa4 dian4
 zh	瓢羹	1	1F944	80	gloss	piao2 geng1
 zh	瓢虫	1	1F41E	100	name+gloss	piao2 chong2
-zh	瓶	0	1F37E	100	manual	pictures review: 瓶 = bottle with popping cork
 zh	瓶子	0	1F37E	100	manual	pictures review: 瓶子 = bottle with popping cork
 zh	瓶盂	1	1FAD9	80	gloss	ping2 yu2
 zh	甜瓜	0	1F348	90	name	tian2 gua1
@@ -5783,7 +5769,6 @@ zh	生病	0	1F912	100	manual	pictures review: 生病 = face with thermometer
 zh	田鸡	1	1F438	80	gloss	tian2 ji1
 zh	甲壳虫	2	1FAB2	80	gloss	Jia3 qiao4 chong2
 zh	甲虫	1	1FAB2	100	name+gloss	jia3 chong2
-zh	电	0	1F50C	100	manual	pictures review: 电 = electric plug
 zh	电位器	1	E1D5	80	gloss	dian4 wei4 qi4
 zh	电位计	1	E1D5	80	gloss	dian4 wei4 ji4
 zh	电子邮件	0	1F4E7	90	name	dian4 zi3 you2 jian4
@@ -5855,7 +5840,6 @@ zh	盈凸月	1	1F314	100	name+gloss	ying2 tu1 yue4
 zh	盐	1	1F9C2	100	name+gloss	yan2
 zh	盒子	0	1F4E6	100	manual	pictures review: 盒子 = package
 zh	盒饭	0	1F371	90	name	he2 fan4
-zh	盘	0	1F37D	100	manual	pictures review: 盘 = fork and knife with plate
 zh	盥洗室	1	1F6BD	80	gloss	guan4 xi3 shi4
 zh	目	1	1F441	80	gloss	mu4
 zh	目标	0	1F3AF	100	manual	pictures review: 目标 = bullseye
@@ -5938,7 +5922,6 @@ zh	笛	1	1FA88	80	gloss	di2
 zh	笤	1	1F9F9	80	gloss	tiao2
 zh	筐	1	1F9FA	100	name+gloss	kuang1
 zh	筲	2	1F9FA	80	gloss	shao1
-zh	筷	0	1F962	100	manual	pictures review: 筷 = chopsticks
 zh	筷子	1	1F962	100	name+gloss	kuai4 zi5
 zh	签条	1	1F3F7	80	gloss	qian1 tiao2
 zh	签语饼	1	1F960	80	gloss	qian1 yu3 bing3
@@ -6095,7 +6078,6 @@ zh	航船	1	1F6A2	80	gloss	hang2 chuan2
 zh	舶	1	1F6A2	80	gloss	bo2
 zh	船	2	1F6A2	100	name+gloss	chuan2
 zh	船只	1	1F6A2	80	gloss	chuan2 zhi1
-zh	艺	0	1F3A8	100	manual	pictures review: 艺 = artist palette
 zh	艺术家	1	1F9D1-200D-1F3A8	100	name+gloss	yi4 shu4 jia1
 zh	艾菲尔铁塔	1	E205	80	gloss	Ai4 fei1 er3 Tie3 ta3
 zh	芒果	1	1F96D	100	name+gloss	mang2 guo3
@@ -6141,7 +6123,6 @@ zh	菌子	1	1F344	80	gloss	jun4 zi5
 zh	菌菇	1	1F344	80	gloss	jun1 gu1
 zh	菜刀	1	1F52A	100	name+gloss	cai4 dao1
 zh	菠萝	1	1F34D	100	name+gloss	bo1 luo2
-zh	萄	0	1F347	100	manual	pictures review: 萄 = grapes
 zh	萏	1	1FAB7	80	gloss	dan4
 zh	营帐	1	26FA	80	gloss	ying2 zhang4
 zh	萨克斯管	1	1F3B7	100	name+gloss	sa4 ke4 si1 guan3
@@ -6243,7 +6224,6 @@ zh	表	2	231A	90	name+gloss	biao3
 zh	表演	0	1F3AD	100	manual	pictures review: 表演 = performing arts
 zh	袄	1	1F9E5	80	gloss	ao3
 zh	袄子	1	1F9E5	80	gloss	ao3 zi5
-zh	袋	0	1F6CD	100	manual	pictures review: 袋 = shopping bags
 zh	袋鼠	1	1F998	100	name+gloss	dai4 shu3
 zh	袜	1	1F9E6	90	name+gloss	wa4
 zh	袜子	1	1F9E6	100	name+gloss	wa4 zi5
@@ -6262,7 +6242,6 @@ zh	说谎	0	1F925	90	name	shuo1 huang3
 zh	读书	0	1F4D6	100	manual	pictures review: 读书 = open book
 zh	调色盘	0	1F3A8	90	name	tiao2 se4 pan2
 zh	谱子	1	1F3BC	80	gloss	pu3 zi5
-zh	警	0	1F46E	100	manual	pictures review: 警 = police officer
 zh	警告	0	26A0	90	name	jing3 gao4
 zh	警察	0	1F46E	90	name	jing3 cha2
 zh	警车	1	1F693	100	name+gloss	jing3 che1
@@ -6343,7 +6322,6 @@ zh	金牌	1	1F947	100	name+gloss	jin1 pai2
 zh	金钥	1	1F511	80	gloss	jin1 yao4
 zh	金钱豹	1	1F406	80	gloss	jin1 qian2 bao4
 zh	金鱼	1	E000	80	gloss	jin1 yu2
-zh	针	0	1FAA1	100	manual	pictures review: 针 = sewing needle
 zh	针筒	1	1F489	90	name+gloss	zhen1 tong3
 zh	针管	1	1F489	80	gloss	zhen1 guan3
 zh	钓鱼竿	1	1F3A3	100	name+gloss	diao4 yu2 gan1
@@ -6409,7 +6387,6 @@ zh	闹钟	1	23F0	100	name+gloss	nao4 zhong1
 zh	闹铃时钟	1	23F0	80	gloss	nao4 ling2 shi2 zhong1
 zh	阅读	0	1F4D6	100	manual	pictures review: 阅读 = open book
 zh	阖	1	1F6AA	80	gloss	he2
-zh	阳	0	2600	100	manual	pictures review: 阳 = sun
 zh	阳伞	0	26F1	90	name	yang2 san3
 zh	阳光	0	1F31E	100	manual	pictures review: 阳光 = sun with face
 zh	阳宗	1	2600	80	gloss	yang2 zong1

@@ -15,7 +15,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
-- **Picture hints for many more beginner words, in every study language.** About 4,800 common words got a picture,
+- **Picture hints for many more beginner words, in every study language.** About 4,700 common words got a picture,
   each chosen by two teacher reviews: German now has pictures, and Korean, Spanish, Portuguese, Russian, Lithuanian
   and Malay have them well beyond their Starter words (Korean beginner words from 6% to 29%, Spanish A1 from 20% to
   41%). In Chinese and Japanese, about 1,050 wrong pictures are gone and about 100 were swapped for a fitting one

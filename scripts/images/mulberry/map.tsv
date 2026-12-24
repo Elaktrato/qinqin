@@ -3051,7 +3051,6 @@ zh	光滑	1	smooth	75	gloss	guang1 hua2
 zh	兜	1	pocket	75	gloss	dou1
 zh	八	1	eight	75	gloss	ba1
 zh	六	1	six	75	gloss	liu4
-zh	冬	0	winter	100	manual	pictures review: 冬 = winter
 zh	冬天	1	winter	75	gloss	dong1 tian1
 zh	冰棍儿	1	ice_lolly	75	gloss	bing1 gun4 r5
 zh	凳子	1	stool	75	gloss	deng4 zi5
@@ -3064,7 +3063,6 @@ zh	前面	1	ahead	75	gloss	qian2 mian4
 zh	剥	1	peel_to	75	gloss	bao1
 zh	剥	2	peel_to	75	gloss	bao1
 zh	加热	1	heat_to	75	gloss	jia1 re4
-zh	医	0	doctor_1a	100	manual	pictures review: 医 = doctor
 zh	十	1	ten	75	gloss	shi2
 zh	千	1	thousand	75	gloss	qian1
 zh	午饭	1	lunch_1	75	gloss	wu3 fan4
@@ -3078,10 +3076,7 @@ zh	叉	1	fork	75	gloss	cha1
 zh	叉子	1	fork	75	gloss	cha1 zi5
 zh	口袋	1	pocket	75	gloss	kou3 dai4
 zh	口香糖	1	chewing_gum	75	gloss	kou3 xiang1 tang2
-zh	史	0	history	100	manual	pictures review: 史 = history
-zh	叶	0	leaf	100	manual	pictures review: 叶 = leaf
 zh	叶子	1	leaf	75	gloss	ye4 zi5
-zh	同	0	same	100	manual	pictures review: 同 = same
 zh	后	0	behind	100	manual	pictures review: 后 = behind
 zh	吐	2	vomit_to	75	gloss	tu3
 zh	听见	1	hear_to	75	gloss	ting1 jian4
@@ -3092,7 +3087,6 @@ zh	周末	1	weekend	75	gloss	zhou1 mo4
 zh	咖啡	1	coffee	75	gloss	ka1 fei1
 zh	咸	0	salty	100	manual	pictures review: 咸 = salty
 zh	咽喉	1	throat	75	gloss	yan1 hou2
-zh	响	0	loud	100	manual	pictures review: 响 = loud
 zh	喉咙	1	throat	75	gloss	hou2 long2
 zh	喝	1	drink_to	75	gloss	he1
 zh	嗓子	1	throat	75	gloss	sang3 zi5
@@ -3107,7 +3101,6 @@ zh	坚硬	1	hard	75	gloss	jian1 ying4
 zh	墙	2	wall	75	gloss	qiang2
 zh	墙壁	1	wall	75	gloss	qiang2 bi4
 zh	士兵	1	soldier_1a	75	gloss	shi4 bing1
-zh	夏	0	summer	100	manual	pictures review: 夏 = summer
 zh	夏天	1	summer	75	gloss	xia4 tian1
 zh	外	1	outside	75	gloss	wai4
 zh	外边	1	outside	75	gloss	wai4 bian5
@@ -3119,13 +3112,11 @@ zh	大米	1	rice	75	gloss	da4 mi3
 zh	大脑	1	brain	75	gloss	da4 nao3
 zh	天使	1	angel	75	gloss	tian1 shi3
 zh	天花板	1	ceiling	75	gloss	tian1 hua1 ban3
-zh	夫	0	husband	100	manual	pictures review: 夫 = husband
 zh	头	1	head	75	gloss	tou2
 zh	奔跑	1	run_to	75	gloss	ben1 pao3
 zh	女儿	1	daughter	75	gloss	nu:3 er2
 zh	奶酪	1	cheese	75	gloss	nai3 lao4
 zh	好	1	good	75	gloss	hao3
-zh	妻	0	wife	100	manual	pictures review: 妻 = wife
 zh	妻子	2	wife	75	gloss	qi1 zi3
 zh	姐妹	0	sister	100	manual	pictures review: 姐妹 = sister
 zh	媳妇	2	wife	75	gloss	xi2 fu4
@@ -3136,17 +3127,13 @@ zh	安静	1	quiet	75	gloss	an1 jing4
 zh	客车	1	coach	75	gloss	ke4 che1
 zh	室	2	room	75	gloss	Shi4
 zh	家具	1	furniture	75	gloss	jia1 ju4
-zh	宾	0	visitor_1a	100	manual	pictures review: 宾 = visitor
 zh	寂静	1	quiet	75	gloss	ji4 jing4
 zh	尖锐	1	sharp	75	gloss	jian1 rui4
 zh	工作	1	work_to	75	gloss	gong1 zuo4
 zh	左	2	left	75	gloss	Zuo3
 zh	左边	1	left	75	gloss	zuo3 bian5
-zh	巾	0	towel	100	manual	pictures review: 巾 = towel
 zh	带	0	belt	100	manual	pictures review: 带 = belt
-zh	帽	0	cap	100	manual	pictures review: 帽 = cap
 zh	年轻	1	young	75	gloss	nian2 qing1
-zh	庆	0	celebrate_2_to	100	manual	pictures review: 庆 = celebrate
 zh	庆典	1	celebration	75	gloss	qing4 dian3
 zh	庆祝	1	celebrate_2_to	75	gloss	qing4 zhu4
 zh	开关	1	power_switch	75	gloss	kai1 guan1
@@ -3160,7 +3147,6 @@ zh	忙	1	busy	75	gloss	mang2
 zh	怪物	1	monster	75	gloss	guai4 wu5
 zh	总和	1	sum	75	gloss	zong3 he2
 zh	恐龙	1	dinosaur	75	gloss	kong3 long2
-zh	戏	0	drama	100	manual	pictures review: 戏 = drama
 zh	房间	1	room	75	gloss	fang2 jian1
 zh	扁	2	flat	75	gloss	Pian1
 zh	手指	1	finger	75	gloss	shou3 zhi3
@@ -3185,7 +3171,6 @@ zh	整个	1	whole	75	gloss	zheng3 ge4
 zh	整理	0	tidy_up_to	100	manual	pictures review: 整理 = tidy up
 zh	断	1	break_to	75	gloss	duan4
 zh	方	2	square	75	gloss	Fang1
-zh	旅	0	travel	100	manual	pictures review: 旅 = travel
 zh	旅游	0	travel	100	manual	pictures review: 旅游 = travel
 zh	日子	1	day	75	gloss	ri4 zi5
 zh	日期	1	date	75	gloss	ri4 qi1
@@ -3194,11 +3179,9 @@ zh	早餐	1	breakfast_1	75	gloss	zao3 can1
 zh	明亮	1	bright	75	gloss	ming2 liang4
 zh	明天	1	tomorrow	75	gloss	ming2 tian1
 zh	星期	1	week	75	gloss	xing1 qi1
-zh	春	0	spring	100	manual	pictures review: 春 = spring
 zh	春天	1	spring	75	gloss	chun1 tian1
 zh	昨天	1	yesterday	75	gloss	zuo2 tian1
 zh	晚饭	0	dinner	100	manual	pictures review: 晚饭 = dinner
-zh	暑	0	hot	100	manual	pictures review: 暑 = hot
 zh	更	2	more	75	gloss	geng1
 zh	更加	1	more	75	gloss	geng4 jia1
 zh	月	1	Moon	75	gloss	yue4
@@ -3209,7 +3192,6 @@ zh	木偶	1	puppet	75	gloss	mu4 ou3
 zh	木匠	1	carpenter_1a	75	gloss	mu4 jiang4
 zh	未来	1	future	75	gloss	wei4 lai2
 zh	朵	1	flower	75	gloss	duo3
-zh	果	0	fruit	100	manual	pictures review: 果 = fruit
 zh	果实	1	fruit	75	gloss	guo3 shi2
 zh	枝	1	branch	75	gloss	zhi1
 zh	柔软	1	soft	75	gloss	rou2 ruan3
@@ -3218,7 +3200,6 @@ zh	树	1	tree	75	gloss	shu4
 zh	树干	1	tree_trunk	75	gloss	shu4 gan4
 zh	树木	1	tree	75	gloss	shu4 mu4
 zh	核桃	1	walnut	75	gloss	he2 tao5
-zh	桌	0	table	100	manual	pictures review: 桌 = table
 zh	桌子	1	table	75	gloss	zhuo1 zi5
 zh	梳子	1	comb	75	gloss	shu1 zi5
 zh	棕色	1	brown	75	gloss	zong1 se4
@@ -3232,7 +3213,6 @@ zh	气管	1	windpipe	75	gloss	qi4 guan3
 zh	水	2	water	75	gloss	Shui3
 zh	水果	1	fruit	75	gloss	shui3 guo3
 zh	池	2	pond	75	gloss	Chi2
-zh	污	0	dirty	100	manual	pictures review: 污 = dirty
 zh	汤	3	soup	75	gloss	Tang1
 zh	沉甸甸	1	heavy	75	gloss	chen2 dian4 dian4
 zh	沉重	1	heavy	75	gloss	chen2 zhong4
@@ -3247,7 +3227,6 @@ zh	清扫	1	tidy_up_to	75	gloss	qing1 sao3
 zh	清静	1	quiet	75	gloss	qing1 jing4
 zh	渴	1	thirsty	75	gloss	ke3
 zh	游	2	swim_to	75	gloss	You2
-zh	满	0	full	100	manual	pictures review: 满 = full
 zh	漆	1	paint	75	gloss	qi1
 zh	火腿	1	ham	75	gloss	huo3 tui3
 zh	灯	1	lamp	75	gloss	deng1
@@ -3284,7 +3263,6 @@ zh	石头	1	stone	75	gloss	shi2 tou5
 zh	破	1	broken	75	gloss	po4
 zh	碗	4	bowl	75	gloss	wan3
 zh	碟	1	dish	75	gloss	die2
-zh	秋	0	autumn	100	manual	pictures review: 秋 = autumn
 zh	秋天	1	autumn	75	gloss	qiu1 tian1
 zh	科学	1	science	75	gloss	ke1 xue2
 zh	秒	1	second	75	gloss	miao3
@@ -3304,7 +3282,6 @@ zh	纸巾	1	paper_towel	75	gloss	zhi3 jin1
 zh	纽扣	1	button	75	gloss	niu3 kou4
 zh	紫	1	purple	75	gloss	zi3
 zh	绑	1	tie_2_to	75	gloss	bang3
-zh	绿	0	green	100	manual	pictures review: 绿 = green
 zh	绿色	1	green	75	gloss	lu:4 se4
 zh	繁忙	1	busy	75	gloss	fan2 mang2
 zh	罐头	1	tin	75	gloss	guan4 tou5
@@ -3314,7 +3291,6 @@ zh	老婆	1	wife	75	gloss	lao3 po2
 zh	肉	1	meat	75	gloss	rou4
 zh	肌肤	1	skin	75	gloss	ji1 fu1
 zh	肚子	0	stomach	100	manual	pictures review: 肚子 = stomach
-zh	肤	0	skin	100	manual	pictures review: 肤 = skin
 zh	肩膀	1	shoulder	75	gloss	jian1 bang3
 zh	背后	1	behind	75	gloss	bei4 hou4
 zh	胖	2	fat	75	gloss	pan2
@@ -3325,7 +3301,6 @@ zh	脏	2	dirty	75	gloss	zang4
 zh	脑袋	1	head	75	gloss	nao3 dai5
 zh	脖子	1	neck	75	gloss	bo2 zi5
 zh	脸颊	1	cheek	75	gloss	lian3 jia2
-zh	膊	0	upper_arm	100	manual	pictures review: 膊 = upper arm
 zh	膝盖	1	knee	75	gloss	xi1 gai4
 zh	良好	1	good	75	gloss	liang2 hao3
 zh	艺术	1	art	75	gloss	yi4 shu4
@@ -3347,9 +3322,7 @@ zh	融	1	melt_to	75	gloss	rong2
 zh	螺丝	1	screw	75	gloss	luo2 si1
 zh	血压	1	blood_pressure	75	gloss	xue4 ya1
 zh	衬衫	1	shirt	75	gloss	chen4 shan1
-zh	裙	0	skirt	100	manual	pictures review: 裙 = skirt
 zh	裙子	1	skirt	75	gloss	qun2 zi5
-zh	裤	0	trousers	100	manual	pictures review: 裤 = trousers
 zh	西	1	west	75	gloss	Xi1
 zh	西	2	west	75	gloss	Xi1
 zh	西方	1	west	75	gloss	Xi1 fang1
@@ -3372,7 +3345,6 @@ zh	轻松	0	relax_3_to	100	manual	pictures review: 轻松 = relax
 zh	近	1	near	75	gloss	jin4
 zh	进	0	enter_to	100	manual	pictures review: 进 = enter
 zh	透明	1	transparent	75	gloss	tou4 ming2
-zh	速	0	fast_2	100	manual	pictures review: 速 = fast
 zh	道路	1	road	75	gloss	dao4 lu4
 zh	酒	1	wine	75	gloss	jiu3
 zh	酸	1	sour	75	gloss	suan1
@@ -3394,14 +3366,11 @@ zh	雨衣	1	raincoat	75	gloss	yu3 yi1
 zh	雪	2	snow	75	gloss	Xue3
 zh	零	1	Zero	75	gloss	ling2
 zh	青	2	green	75	gloss	Qing1
-zh	静	0	quiet	100	manual	pictures review: 静 = quiet
 zh	靴子	1	boots	75	gloss	xue1 zi5
 zh	音乐	1	music	75	gloss	yin1 yue4
 zh	项链	1	necklace	75	gloss	xiang4 lian4
 zh	飞船	1	spaceship	75	gloss	fei1 chuan2
-zh	食	0	food	100	manual	pictures review: 食 = food
 zh	食物	1	food	75	gloss	shi2 wu4
-zh	饮	0	drink_to	100	manual	pictures review: 饮 = drink
 zh	饮料	1	drink	75	gloss	yin3 liao4
 zh	饿	1	hungry	75	gloss	e4
 zh	香水	1	perfume	75	gloss	xiang1 shui3
