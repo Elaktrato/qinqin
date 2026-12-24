@@ -21,8 +21,8 @@ func TestPackingErrorFailsTheBuild(t *testing.T) {
 			}
 			if end == "abort" {
 				cw.abort() // ends the stages and closes the chunk; it must not hang or panic
-				if cw.work != nil || cw.packer.f != nil {
-					t.Fatal("abort left a stage or a chunk open")
+				if cw.work != nil {
+					t.Fatal("abort left the stages running")
 				}
 				return
 			}
@@ -92,5 +92,8 @@ func TestPackerPanicFailsTheBuild(t *testing.T) {
 	}
 	if err == nil || !strings.Contains(err.Error(), "packing a chunk") {
 		t.Fatalf("error %v, want the packer's panic", err)
+	}
+	if cw.packer.f != nil || len(cw.packer.chunks) != 0 {
+		t.Fatal("the half-written chunk was kept or closed as a chunk")
 	}
 }
