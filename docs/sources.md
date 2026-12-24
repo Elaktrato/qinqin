@@ -318,6 +318,30 @@ unverified facts marked unverified) must stay the same in both places.
   `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are written forms the course chose itself, looked up in the
   installed JMdict; no level list is copied. The content was **reviewed by agents acting as native-speaker teachers,
   not yet by a person** (`REVIEW.md`).
+- **Travel Japanese** (`ja-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+  the Japanese course (getting there, out and about, when things go wrong): notes, quick checks, the words chosen for each unit,
+  sentences to build and short dialogues with English translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/ja-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  JMdict; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Travel Chinese** (`zh-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+  the Chinese course (getting there, out and about, when things go wrong): notes, quick checks, the words chosen for each unit,
+  sentences to build and short dialogues with English translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/zh-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  CC-CEDICT; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **Travel Spanish (Spain)** (`es-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+  the Spanish course (getting there, out and about, when things go wrong): notes, quick checks, the words chosen for each unit,
+  sentences to build and short dialogues with English and German translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/es-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed Spanish dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
+- **German for travellers** (`de-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+  the German course (getting there, out and about, when things go wrong): notes, quick checks, the words chosen for each unit,
+  sentences to build and short dialogues with English and Croatian translations, **written for qinqin by the project and released
+  under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
+  the installed German dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
 - **Russian course (≈ A1–B1)** (`ru-course`, type `course`; bundled, #725): the course skeleton (a start section on
   reading Cyrillic, stress, reading rules, hard and soft consonants and first phrases; sections ≈ A1–B1, units,
   themes, the placement of the `ru-grammar` lessons, checkpoints), the start section's notes and checks and the
@@ -1674,6 +1698,7 @@ kept)
 | `es-grammar-de` | the same explained in German (plan S5; bundled: `plugins/data/es-grammar-de`, `REVIEW.md`) | CC BY 4.0 (qinqin contributors) | written for qinqin; `node scripts/build-grammar-pack.mjs --pack es-de` |
 | `es-decks` | eight theme decks of `es-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the bar, Spain and Latin America (55 pairs, the word of Spain first), forms of address, false friends for English and for German speakers; pronunciation and meanings come from the installed Wiktionary packs (bundled: `plugins/data/es-decks`; drafted by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person, `REVIEW.md`; the meaning fixes in `server/tools/spanishpacks/gloss-overrides.tsv`) | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; `go run ./tools/spanishpacks decks` from `server/tools/spanishpacks/theme-decks.json` |
 | `es-course` | the course from the first sounds to ≈ B1 (plan S7; bundled: `plugins/data/es-course`, `REVIEW.md`): a sounds-and-spelling start that opens the `es-grammar` sounds lessons, 42 units in ≈ A1–B1 with themes, the `es-grammar` lessons and a reading text set in Spain with English and German translations, and a skip list of 128 forms; no level-list words (each server fills the units from `es-levels`); drafted by an AI model, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY 4.0 (qinqin contributors) | written for qinqin |
+| `es-travel` | a specialised travel course beside `es-course` (bundled: `plugins/data/es-travel`, `REVIEW.md`): 12 units from the airport to complaints, with local tips for Spain, its own words looked up in the installed Spanish dictionary, sentences to build and dialogues with English and German translations; written for qinqin, reviewed by agents acting as native-speaker teachers of the Spanish of Spain and an adjudicator, not yet by a person | CC BY 4.0 (qinqin contributors) | written for qinqin |
 
 ## Pitch accent (#182)
 
