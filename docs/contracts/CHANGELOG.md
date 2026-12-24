@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## HSK 5 and 6: cloze and paragraph order (contract 292)
+
+- **Exam packs** (`exam-packs/README.md`, Question types and Items): two HSK reading types. `cloze` is a text item
+  like `text-grammar` (blanks `[1]` … `[n]`, each question with its own choices, stems may be empty).
+  `paragraph-order` is a bank item whose bank holds the parts of a text out of order and whose questions, one per
+  part, take the places 1, 2, … in turn; every part is used once, the bank is not already in the right order, and
+  stems may be empty. `items.json` gains their valid and refused cases.
+
 ## Conjugation in Korean (contract 291)
 
 - **`conjugation/tables.json` `korean`**: the conjugation drill applies to a Korean workspace. Its families

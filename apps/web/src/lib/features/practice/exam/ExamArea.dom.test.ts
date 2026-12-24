@@ -103,6 +103,47 @@ describe('the practice exam area', () => {
 		expect(recorded).toEqual([]);
 	});
 
+	it('names the place a paragraph-order question asks for, unless it has a stem', async () => {
+		const bank = ['后来，他每天都去跑步。', '小区旁边新开了一个公园。', '半年以后，他瘦了十公斤。'];
+		const order: RunningExam = {
+			...exam(NOW - 60_000),
+			pack: 'zh-exam-hsk5',
+			level: 'hsk5',
+			scoring: 'hsk',
+			mode: 'full',
+			part: undefined,
+			items: [
+				{
+					id: 'hsk5-paragraph-order-0001',
+					section: 'reading',
+					type: 'paragraph-order',
+					texts: [],
+					bank,
+					questions: [
+						{ stem: '', answer: 1 },
+						{ stem: ' ', answer: 0 },
+						{ stem: '最后一段', answer: 2 }
+					].map((q, i) => ({
+						id: `hsk5-paragraph-order-0001-${i + 1}`,
+						...q,
+						choices: bank,
+						explanation: { en: '' }
+					}))
+				}
+			],
+			instructions: { 'paragraph-order': { zh: '排列顺序。' } }
+		};
+		localStorage.setItem(KEY, JSON.stringify(order));
+		render(ExamArea, {
+			props: { workspace: { id: 1, language: 'zh', name: 'zh' } as never, route: { view: 'examRun' } },
+			context: ctx.context
+		});
+		expect(await screen.findByText('Place 1 in the text')).toBeTruthy();
+		expect(screen.getByText('Place 2 in the text')).toBeTruthy();
+		expect(screen.queryByText('Place 3 in the text')).toBeNull();
+		expect(screen.getByText('最后一段')).toBeTruthy();
+	});
+
 	it('hands in a time-up exam once, as it stands, when the exams open', async () => {
 		localStorage.setItem(KEY, JSON.stringify({ ...exam(NOW - 11 * 60_000), answers: { 'n1-context-0001': 2 } }));
 		render(ExamArea, { props: { workspace, route: { view: 'exam' } }, context: ctx.context });

@@ -422,10 +422,18 @@
 						{#if openQ[m.q.id] || paper}
 							{@const why = explanationOf(m.q, installed.get(m.q.id), getLanguage())}
 							<div class="detail">
-								{#if m.item.texts.length > 0 && (m.item.type === 'text-grammar' || m.item.type === 'passage-sentences' || m.q.stem === '')}
+								{#if m.item.texts.length > 0 && (m.item.type === 'text-grammar' || m.item.type === 'cloze' || m.item.type === 'passage-sentences' || m.q.stem.trim() === '')}
 									<ExamPassage texts={m.item.texts} {lang} />
 								{/if}
-								{#if m.q.stem}<ExamStem text={m.q.stem} {lang} size="m" />{/if}
+								{#if m.q.stem.trim()}<ExamStem
+										text={m.q.stem}
+										{lang}
+										size="m"
+									/>{:else if m.item.type === 'paragraph-order'}
+									<p class="place">
+										{t('practice.exam.run.place', { n: m.item.questions.indexOf(m.q) + 1 })}
+									</p>
+								{/if}
 								{#if m.q.accept !== undefined}
 									<ol class="answers" {lang}>
 										<li class="right">
@@ -499,6 +507,7 @@
 		min-width: 0;
 	}
 	.estimate,
+	.place,
 	.small {
 		margin: 0;
 		color: var(--readable-muted);

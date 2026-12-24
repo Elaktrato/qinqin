@@ -31,6 +31,8 @@ const TYPE_KEYS: Readonly<Record<string, MessageKey>> = {
 	'match-reply': 'practice.exam.type.matchReply',
 	'word-bank': 'practice.exam.type.wordBank',
 	'passage-sentences': 'practice.exam.type.passageSentences',
+	cloze: 'practice.exam.type.cloze',
+	'paragraph-order': 'practice.exam.type.paragraphOrder',
 	'write-character': 'practice.exam.type.writeCharacter'
 };
 
