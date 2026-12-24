@@ -52,6 +52,10 @@ type enEntry struct {
 	Sounds   []struct {
 		IPA string `json:"ipa"`
 	} `json:"sounds"`
+	HeadTemplates []struct {
+		Name string            `json:"name"`
+		Args map[string]string `json:"args"`
+	} `json:"head_templates"`
 	Forms []struct {
 		Form string   `json:"form"`
 		Tags []string `json:"tags"`
@@ -76,6 +80,7 @@ type enWord struct {
 	word, ipa, plural string
 	genders           []string
 	glosses           []string
+	articles          []string // each meaning's noun entry article line ("" none), beside glosses
 }
 
 // enForm is a form-of meaning of the extract.
@@ -98,6 +103,7 @@ type enRawSense struct {
 	altOf         string // the word this sense is another spelling or form of
 	article       bool   // of an article entry: der, ein and their forms come first
 	nonstandard   bool   // tagged nonstandard, a misspelling, obsolete...
+	noun          string // the article line of its noun entry (das Gehalt, die Gehälter), "" for none
 	participle    bool   // a participle or gerund: after the word's own meanings (bekannt "known", then of bekennen)
 	pron          bool   // of a pronoun entry: "dative of ich: me, to me" needs no meaning of ich after it
 	minor         bool   // obsolete, archaic, dialectal, dated, rare or historical: listed last
@@ -163,6 +169,48 @@ func readFirsts(src string) (map[string]string, error) {
 		firsts[word] = sub
 	}
 	return firsts, nil
+}
+
+// enPlural is a noun entry's nominative plural, "" for none.
+func enPlural(e enEntry) string {
+	for _, f := range e.Forms {
+		if slices.Equal(f.Tags, []string{"plural"}) || slices.Equal(f.Tags, []string{"nominative", "plural"}) {
+			if p := cleanText(f.Form); p != "" && p != "-" {
+				return p
+			}
+		}
+	}
+	return ""
+}
+
+// enHeadGenders is the genders of a noun entry's de-noun head template in
+// its order ("n:m[now only Austrian]" is das, then der), a gender with a
+// qualifier left out when one without is there (das Gehalt); nil when the
+// entry has no such template.
+func enHeadGenders(e enEntry) []string {
+	for _, h := range e.HeadTemplates {
+		if h.Name != "de-noun" {
+			continue
+		}
+		first, _, _ := strings.Cut(h.Args["1"], ",")
+		var plain, all []string
+		for _, tok := range strings.Split(first, ":") {
+			g, q, _ := strings.Cut(tok, "[")
+			a, ok := map[string]string{"m": "der", "f": "die", "n": "das", "p": "die"}[strings.TrimSpace(g)]
+			if !ok || slices.Contains(all, a) {
+				continue
+			}
+			all = append(all, a)
+			if q == "" {
+				plain = append(plain, a)
+			}
+		}
+		if len(plain) > 0 {
+			return plain
+		}
+		return all
+	}
+	return nil
 }
 
 // stripQualifiers drops the qualifiers in front of a meaning: "(personal)
@@ -246,6 +294,24 @@ func readEnglish(r io.Reader) (map[string]*enRaw, []string, enStats, error) {
 		if len(senses) == 0 {
 			continue
 		}
+		var nounGenders []string
+		if e.Pos == "noun" {
+			g := enHeadGenders(e)
+			if len(g) == 0 {
+				g = genders
+			}
+			if len(g) == 0 && pluralOnly {
+				g = []string{"die"} // die Leute
+			}
+			nounGenders = g
+			if a := articleLine(g, e.Word, enPlural(e)); a != "" {
+				for i := range senses {
+					if senses[i].formOf == "" {
+						senses[i].noun = a
+					}
+				}
+			}
+		}
 		w := raws[e.Word]
 		if w == nil {
 			w = &enRaw{word: e.Word}
@@ -261,21 +327,8 @@ func readEnglish(r io.Reader) (map[string]*enRaw, []string, enStats, error) {
 				}
 			}
 		}
-		if e.Pos == "noun" && len(w.genders) == 0 {
-			switch {
-			case len(genders) > 0:
-				w.genders = genders
-				for _, f := range e.Forms {
-					if slices.Equal(f.Tags, []string{"plural"}) || slices.Equal(f.Tags, []string{"nominative", "plural"}) {
-						if p := cleanText(f.Form); p != "" && p != "-" {
-							w.plural = p
-							break
-						}
-					}
-				}
-			case pluralOnly:
-				w.genders = []string{"die"} // die Leute
-			}
+		if e.Pos == "noun" && len(w.genders) == 0 && len(nounGenders) > 0 {
+			w.genders, w.plural = nounGenders, enPlural(e)
 		}
 	}
 	return raws, order, st, sc.Err()
@@ -303,9 +356,25 @@ func enOrder(raws map[string]*enRaw, order []string, firsts map[string]string) (
 	// meaning is what a form-of meaning adds of its word: the first
 	// everyday meaning of the word's largest entry.
 	meaning := map[string]string{}
+	// ofPlural is, for a word whose noun entries differ, the first meaning
+	// of the noun entry a plural ends ("Gehalt|Gehälter": salary, the
+	// content's plural being Gehalte).
+	ofPlural := map[string]string{}
 	for _, k := range order {
 		best := -1
+		nouns := map[string]string{} // plural: first meaning of its entry
+		lines := map[string]string{} // article line: its plural
 		for _, e := range raws[k].entries {
+			for _, s := range e {
+				if _, pl, ok := strings.Cut(s.noun, ", die "); ok && s.formOf == "" && !s.minor && s.altOf == "" && lines[s.noun] == "" {
+					lines[s.noun] = pl
+					if _, seen := nouns[pl]; seen {
+						nouns[pl] = "" // der Ex and die Ex, both die Exen: the word's meaning
+					} else {
+						nouns[pl] = stripQualifiers(s.gloss)
+					}
+				}
+			}
 			n, first := 0, ""
 			if e[0].article {
 				n = enArticleWeight
@@ -324,6 +393,13 @@ func enOrder(raws map[string]*enRaw, order []string, firsts map[string]string) (
 			}
 			if first != "" && n > best {
 				best, meaning[k] = n, first
+			}
+		}
+		if len(lines) > 1 {
+			for pl, m := range nouns {
+				if m != "" {
+					ofPlural[k+"|"+pl] = m
+				}
 			}
 		}
 	}
@@ -355,14 +431,18 @@ func enOrder(raws map[string]*enRaw, order []string, firsts map[string]string) (
 		}
 		return true
 	}
-	withMeaning := func(s enRawSense) string {
+	withMeaning := func(form string, s enRawSense) string {
 		g := s.gloss
 		if !strings.Contains(g, s.formOf) {
 			g += " of " + s.formOf // Wiktionary's gloss sometimes leaves the word to its link
 		}
 		// "dative of ich: me, to me" carries its meaning already; so does
 		// a pronoun's form.
-		if m := meaning[s.formOf]; !s.pron && !strings.Contains(g, ": ") && !strings.Contains(g, m) && len(g)+len(m)+5 <= maxEnFormLine {
+		m := meaning[s.formOf]
+		if pm := ofPlural[s.formOf+"|"+form]; pm != "" {
+			m = pm
+		}
+		if !s.pron && !strings.Contains(g, ": ") && !strings.Contains(g, m) && len(g)+len(m)+5 <= maxEnFormLine {
 			g += " – " + m
 		}
 		return g
@@ -379,7 +459,7 @@ func enOrder(raws map[string]*enRaw, order []string, firsts map[string]string) (
 						if s.article {
 							w += enArticleWeight
 						}
-						forms = append(forms, enForm{k, s.formOf, withMeaning(s), w})
+						forms = append(forms, enForm{k, s.formOf, withMeaning(k, s), w})
 					}
 				}
 			}
@@ -410,7 +490,8 @@ func enOrder(raws map[string]*enRaw, order []string, firsts map[string]string) (
 			es = append(es, weighted{e, w})
 		}
 		slices.SortStableFunc(es, func(a, b weighted) int { return b.weight - a.weight })
-		var major, minor []string
+		type meaning struct{ gloss, noun string }
+		var major, minor []meaning
 		seenForm := map[string]bool{}
 		for _, e := range es {
 			for _, s := range e.senses {
@@ -423,30 +504,31 @@ func enOrder(raws map[string]*enRaw, order []string, firsts map[string]string) (
 						continue
 					}
 					seenForm[key] = true
-					g = withMeaning(s)
+					g = withMeaning(k, s)
 				}
 				if s.minor {
-					minor = append(minor, g)
+					minor = append(minor, meaning{g, s.noun})
 				} else {
-					major = append(major, g)
+					major = append(major, meaning{g, s.noun})
 				}
 			}
 		}
 		all := append(major, minor...)
 		if sub, ok := firsts[k]; ok {
-			i := slices.IndexFunc(all, func(g string) bool { return strings.Contains(g, sub) })
+			i := slices.IndexFunc(all, func(m meaning) bool { return strings.Contains(m.gloss, sub) })
 			if i < 0 {
 				return nil, nil, fmt.Errorf("english-first.tsv: %s has no meaning with %q", k, sub)
 			}
-			moved := make([]string, 0, len(all))
+			moved := make([]meaning, 0, len(all))
 			moved = append(moved, all[i])
 			moved = append(moved, all[:i]...)
 			all = append(moved, all[i+1:]...)
 		}
 		w := &enWord{word: k, ipa: r.ipa, plural: r.plural, genders: r.genders}
-		for _, g := range all {
-			if len(w.glosses) < maxEnSenses && !slices.Contains(w.glosses, g) {
-				w.glosses = append(w.glosses, g)
+		for _, m := range all {
+			if len(w.glosses) < maxEnSenses && !slices.Contains(w.glosses, m.gloss) {
+				w.glosses = append(w.glosses, m.gloss)
+				w.articles = append(w.articles, m.noun)
 			}
 		}
 		words[k] = w
@@ -472,9 +554,28 @@ func englishLines(words map[string]*enWord, order []string, forms []enForm, rule
 		}
 		h := headword{word: w.word, genders: w.genders, plural: w.plural, ipa: w.ipa}
 		rs := h.readings()
+		var distinct []string
+		for _, a := range w.articles {
+			if a != "" && !slices.Contains(distinct, a) {
+				distinct = append(distinct, a)
+			}
+		}
+		split := len(distinct) > 1
 		st.words++
-		for _, g := range w.glosses {
-			lines = append(lines, dictLine{Written: w.word, Kind: "word", Readings: rs, Glosses: []string{g}})
+		for i, g := range w.glosses {
+			line := dictLine{Written: w.word, Kind: "word", Readings: rs, Glosses: []string{g}}
+			if split {
+				// Its own noun entry's article: das Gehalt, die Gehälter is
+				// the salary, der Gehalt, die Gehalte the content.
+				line.Readings = nil
+				if a := w.articles[i]; a != "" {
+					line.Readings = append(line.Readings, dictReading{readingArticle, a})
+				}
+				if w.ipa != "" {
+					line.Readings = append(line.Readings, dictReading{readingIPA, w.ipa})
+				}
+			}
+			lines = append(lines, line)
 			st.senses++
 		}
 	}
