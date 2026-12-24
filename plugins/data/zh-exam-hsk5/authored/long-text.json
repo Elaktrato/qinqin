@@ -507,12 +507,12 @@
 		"id": "hsk5-long-text-0043",
 		"section": "reading",
 		"type": "long-text",
-		"passage": {"texts": [{"text": "搬家前，我花了整整一个周末整理房间，结果非常吃惊：柜子里有十几件衣服一次也没有穿，还有面包机、咖啡机这些只用过一两次的东西。它们以前都是在打折时随手买下的。买的时候觉得很便宜，买回来以后却发现根本用不上。\n朋友建议我把这些东西放到二手网站上卖。我拍了照片，写上简单的介绍，价格定在原价的一半左右。没想到第二天就有人来问。一位刚工作的女孩买走了咖啡机，她说自己一直想买一台，但新的太贵了。\n一个星期下来，我卖掉了二十多件东西，收回了一千多块钱。钱虽然不多，可我心里很高兴，因为这些东西终于有人用了，而不是一直放在柜子里没人管。\n这次经历也改变了我买东西的习惯。现在，每次想买东西之前，我都会问自己一句：“我真的需要它吗？还是只是因为便宜？”如果三天以后还想要，再决定买不买。结果我发现，很多当时特别想要的东西，过了三天就不想要了。"}]},
+		"passage": {"texts": [{"text": "一八九一年冬天，美国一所学校的一位体育老师遇到了一个难题。天气太冷，学生们不能到外面跑步、踢球，只能待在体育馆里做些简单的练习。没过几天，大家就觉得没意思了，上课时一点儿精神也没有。学校的负责人要求他在两个星期内想出一种能在室内玩、又不容易受伤的运动。\n他想，如果让球员抱着球跑，大家很容易互相撞倒，所以他规定拿到球的人不能跑，只能把球传给别人。为了让比赛靠的是准确，而不是力气，他把目标放到了高处：他请人在体育馆两头的墙上各挂了一个装桃子用的篮子，离地面大约三米。把球投进对方的篮子，就得一分。这项运动后来叫作“篮球”，名字就是这么来的。\n第一场比赛只进了一个球，可学生们玩得非常开心。不过，问题很快就出现了：篮子是有底的，每次进球以后，球都留在里面，比赛只好停下来，由一个人爬到高处把球拿出来。这样的情况持续了好几年，后来人们才想到把篮子的底去掉，这样球进去以后就能自己掉下来。\n今天，篮球已经成了世界上最受欢迎的运动之一，规则也改了很多次，比如允许球员一边拍球一边跑。但比赛用的球篮离地面一直是三米零五，和一百多年前那两个篮子挂的高度差不多。"}]},
 		"questions": [
-			{"id": "hsk5-long-text-0043-1", "stem": "作者柜子里的那些东西以前是怎么来的？", "choices": ["朋友送给作者的", "打折时随便买的", "搬家时新买的", "在二手网站买的"], "answer": 1, "explanation": {"en": "They were 在打折时随手买下的."}},
-			{"id": "hsk5-long-text-0043-2", "stem": "那个女孩为什么买作者的咖啡机？", "choices": ["新的价格太高", "她想送给朋友", "她要开咖啡馆", "她的咖啡机坏了"], "answer": 0, "explanation": {"en": "She wanted one 但新的太贵了."}},
-			{"id": "hsk5-long-text-0043-3", "stem": "卖掉东西后，作者为什么很高兴？", "choices": ["东西没有被浪费", "认识了新朋友", "赚了很多钱", "搬家更轻松了"], "answer": 0, "explanation": {"en": "He is happy 因为这些东西终于有人用了 instead of lying unused; the money 不多."}},
-			{"id": "hsk5-long-text-0043-4", "stem": "现在作者买东西前会怎么做？", "choices": ["先等几天再决定", "先上二手网站看看", "先问朋友的意见", "先比较几家的价格"], "answer": 0, "explanation": {"en": "If he 三天以后还想要, only then does he decide to buy."}}
+			{"id": "hsk5-long-text-0043-1", "stem": "那位老师为什么要发明一种新运动？", "choices": ["学生们在比赛中经常受伤", "冬天学生只能在室内活动，觉得没意思", "学校的体育馆太小了", "学生们不喜欢跑步和踢球"], "answer": 1, "explanation": {"en": "It was too cold to go outside, so students stayed in the gym doing exercises and soon found it boring; avoiding injury was only a condition for the new game."}},
+			{"id": "hsk5-long-text-0043-2", "stem": "为什么规定拿到球的人不能跑？", "choices": ["怕球员互相撞倒", "体育馆的地面太滑", "让比赛不需要太大力气", "方便老师看清楚球"], "answer": 0, "explanation": {"en": "If players ran holding the ball, they would easily knock each other down (互相撞倒); 'not needing strength' is the reason for the high basket."}},
+			{"id": "hsk5-long-text-0043-3", "stem": "早期的篮球比赛有什么麻烦？", "choices": ["每次进球后都要停下来拿球", "篮子挂得太高，很难投进", "装桃子的篮子很容易坏", "学生们不愿意爬到高处"], "answer": 0, "explanation": {"en": "The baskets had bottoms, so after each goal the game stopped while someone climbed up to get the ball out."}},
+			{"id": "hsk5-long-text-0043-4", "stem": "关于今天的篮球，可以知道什么？", "choices": ["球篮的高度跟当年差不多", "拿着球的人仍然不能跑", "球篮下面仍然是有底的", "规则跟一百多年前完全一样"], "answer": 0, "explanation": {"en": "The hoop is still 3.05 m high, about the height of the first two baskets; the rules have changed many times."}}
 		]
 	},
 	{

@@ -120,13 +120,13 @@
 		"id": "hsk5-cloze-0010",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "随着汽车越来越多，“停车难”成了很多老小区[1]存在的问题。我们小区是三十年前建的，当时根本没有[2]的停车场，车只能停在路边。每天晚上七点以后，路边就停满了车，回来晚的人只好在小区里转来转去找车位。今年，社区想了一个办法：附近一家商场的停车场晚上大部分是空的，于是社区和商场一起[3]了一个规定：晚上七点到第二天早上八点，小区居民可以在商场停车，价格只是平时的一半。这样一来，商场的停车场[4]了利用，居民停车也不再难了。我觉得，很多问题只要大家多[5]，就能找到对双方都有好处的办法。"}]},
+		"passage": {"texts": [{"text": "冬天在室外说话时，嘴里会出现一团团“白气”，夏天却看不到。这是为什么呢？其实，我们从嘴里出来的气里带着不少水分，只不过平时它们是看不见的。夏天气温高，这些水分一离开嘴巴就[1]在空气中，所以我们什么也看不见。冬天就不同了。外面的空气很冷，嘴里出来的热气一碰到冷空气，温度[2]下降，里面的水分很快变成了许多非常小的水滴。[3]数量很多，这些小水滴看起来就成了一团白色的“气”。天上的云，形成的[4]也跟这差不多。另外，戴眼镜的人冬天从外面走进温暖的房间，镜片会一下子变得模糊，这也是同样的[5]：房间里空气中的水分碰到了很冷的镜片。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0010-1", "choices": ["普遍", "全部", "平均", "普通"], "answer": 0, "explanation": {"en": "普遍存在: the problem exists widely in old neighbourhoods."}},
-			{"id": "hsk5-cloze-0010-2", "choices": ["专心", "专门", "热心", "专家"], "answer": 1, "explanation": {"en": "There was no parking lot built for the purpose: 专门的停车场."}},
-			{"id": "hsk5-cloze-0010-3", "choices": ["固定", "肯定", "制定", "稳定"], "answer": 2, "explanation": {"en": "They drew up a rule together: 制定规定."}},
-			{"id": "hsk5-cloze-0010-4", "choices": ["收到", "达到", "得到", "做到"], "answer": 2, "explanation": {"en": "The empty parking lot is now used: 得到了利用."}},
-			{"id": "hsk5-cloze-0010-5", "choices": ["沟通", "普通", "交通", "通过"], "answer": 0, "explanation": {"en": "Talking to each other finds win-win solutions: 多沟通."}}
+			{"id": "hsk5-cloze-0010-1", "choices": ["消失", "消化", "消费", "取消"], "answer": 0, "explanation": {"en": "In warm weather the vapour disappears into the air at once: 消失在空气中."}},
+			{"id": "hsk5-cloze-0010-2", "choices": ["及时", "迅速", "急忙", "赶紧"], "answer": 1, "explanation": {"en": "The temperature drops quickly: 迅速下降. 急忙 and 赶紧 need a person acting in a hurry; 及时 means 'in time'."}},
+			{"id": "hsk5-cloze-0010-3", "choices": ["虽然", "即使", "由于", "不但"], "answer": 2, "explanation": {"en": "Because there are so many droplets, they look like white mist: 由于 gives the cause."}},
+			{"id": "hsk5-cloze-0010-4", "choices": ["程度", "课程", "过程", "工程"], "answer": 2, "explanation": {"en": "Clouds form by a similar process: 形成的过程."}},
+			{"id": "hsk5-cloze-0010-5", "choices": ["道理", "道路", "报道", "味道"], "answer": 0, "explanation": {"en": "Foggy glasses follow the same principle: 同样的道理."}}
 		]
 	},
 	{
@@ -250,13 +250,13 @@
 		"id": "hsk5-cloze-0020",
 		"section": "reading",
 		"type": "cloze",
-		"passage": {"texts": [{"text": "住在城里的小林最近对种菜产生了很大的[1]。她在阳台上放了几个大花盆，种了西红柿、黄瓜和青菜。刚开始，她不知道每种菜需要多少水，浇得太多，[2]好几棵都死了。后来她上网查资料，还向楼下种菜多年的张大爷[3]，才慢慢掌握了方法。三个月后，阳台上挂满了红红的西红柿。小林说，自己种的菜虽然不多，但吃起来特别香。更重要的是，每天下班后给菜浇浇水，看着它们一天天长大，心情特别[4]，工作中的[5]好像也少了很多。"}]},
+		"passage": {"texts": [{"text": "今天看足球比赛时，裁判一举起黄牌或者红牌，全场观众马上就明白是怎么回事。可是在六十年前，足球场上并没有这两种牌。那时候，裁判要提醒球员注意，或者让他离开球场，都只能用嘴说。如果裁判和球员说的不是同一种语言，[1]就很容易产生误会。一九六六年的世界杯上就发生过这样的事：一位球员被要求离场，他却说自己根本没听懂，[2]站在场上不走。后来，一位英国裁判一直在想这个问题。有一天，他开车经过一个路口，看到红绿灯，突然有了[3]：黄色表示“注意”，红色表示“停下”，这不就是全世界都能看懂的语言吗？于是他[4]用黄牌表示提醒，用红牌表示必须离场。这个办法简单明白，很快被正式[5]，从一九七〇年的世界杯开始使用。"}]},
 		"questions": [
-			{"id": "hsk5-cloze-0020-1", "choices": ["兴趣", "兴奋", "高兴", "爱好"], "answer": 0, "explanation": {"en": "对种菜产生了很大的兴趣: she became very interested in growing vegetables."}},
-			{"id": "hsk5-cloze-0020-2", "choices": ["成果", "结果", "后果", "如果"], "answer": 1, "explanation": {"en": "浇得太多，结果好几棵都死了: as a result of too much water several plants died."}},
-			{"id": "hsk5-cloze-0020-3", "choices": ["请假", "请教", "邀请", "请客"], "answer": 1, "explanation": {"en": "向张大爷请教: ask the experienced neighbour for advice."}},
-			{"id": "hsk5-cloze-0020-4", "choices": ["凉快", "愉快", "快速", "飞快"], "answer": 1, "explanation": {"en": "心情特别愉快: watching the plants grow makes her happy."}},
-			{"id": "hsk5-cloze-0020-5", "choices": ["力量", "压力", "力气", "能力"], "answer": 1, "explanation": {"en": "工作中的压力好像也少了: the stress from work seems to lessen."}}
+			{"id": "hsk5-cloze-0020-1", "choices": ["双方", "双手", "方面", "方向"], "answer": 0, "explanation": {"en": "Referee and player, both sides, easily misunderstand each other: 双方就很容易产生误会."}},
+			{"id": "hsk5-cloze-0020-2", "choices": ["突然", "仍然", "果然", "必然"], "answer": 1, "explanation": {"en": "He still stood on the pitch and would not go: 仍然 'still'. Nothing was expected, so 果然 does not fit; 突然 and 必然 do not fit either."}},
+			{"id": "hsk5-cloze-0020-3", "choices": ["主动", "主人", "主要", "主意"], "answer": 3, "explanation": {"en": "Seeing the traffic lights, he suddenly had an idea: 有了主意."}},
+			{"id": "hsk5-cloze-0020-4", "choices": ["建设", "建议", "建立", "建筑"], "answer": 1, "explanation": {"en": "He proposed using a yellow card for a warning (提醒): 建议 + an action."}},
+			{"id": "hsk5-cloze-0020-5", "choices": ["采访", "录取", "采用", "接待"], "answer": 2, "explanation": {"en": "The method was officially adopted: 被正式采用."}}
 		]
 	},
 	{

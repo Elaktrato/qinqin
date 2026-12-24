@@ -31,14 +31,14 @@
 		"id": "hsk6-passage-sentences-0003",
 		"section": "reading",
 		"type": "passage-sentences",
-		"passage": {"texts": [{"text": "小马刚到这座城市时，找的第一份工作是送外卖。他以为有手机地图，送餐不会太难，[1]。城东有一片老小区，楼和楼长得差不多，门牌号也不按顺序排，手机地图常常把他带到一堵墙前面，[2]。\n有一次，他在小区里转了二十分钟才找到客人住的楼，饭菜都凉了，客人很不满意，在网上给了他最低分。[3]，他决定自己想办法：每送完一单，就把这栋楼在哪儿、从哪个门进最近记在一个本子上。\n三个月下来，[4]，上面画满了只有他自己看得懂的路线。后来，站里来了几个新人，他就把这些路线拍成照片发给大家。新人们说，有了这份“地图”，[5]。\n小马说，手机地图能告诉你大概的方向，可最后那几百米，还得靠自己用脚去走出来。"}]},
-		"bank": ["没想到第一个星期就迟到了好几次", "那天晚上想了很久以后", "公司很快就给他换了一部新手机", "他只好停下来一边问人一边找", "那个本子已经写得满满的", "送这片小区至少能省一半的时间"],
+		"passage": {"texts": [{"text": "站在一座几百米高的大楼顶层，刮大风的时候，你也许会感觉到楼在轻轻地摇。很多人第一次知道这件事都很紧张，[1]。其实，[2]：高楼要是建得太硬，大风吹过来，力量全都压在楼身上，反而容易出问题；让它跟着风稍微摇一摇，就像大树在风中弯一弯腰，才能把风的力量一点点消化掉。\n不过，楼摇得太厉害，住在里面的人也会头晕、不舒服。为了解决这个问题，工程师们想了不少办法，[3]：在大楼的上部挂一个几百吨重的大球。大风把楼往一边推的时候，大球就会向相反的方向摆，[4]。\n台北有一座五百多米高的大楼，就在八十多层挂了这样一个大球，大风天楼摇的幅度最多能减少四成左右。如今，[5]，每年都有不少游客专门上楼去看它。"}]},
+		"bank": ["以为大楼一定是哪里出了质量问题", "其中一个听起来有点儿奇怪", "高楼建得越硬就越安全", "楼会摇一点儿，正是设计的人想要的", "像一只手一样把楼往回拉", "这个大球已经成了大楼的一个特色"],
 		"questions": [
-			{"id": "hsk6-passage-sentences-0003-1", "answer": 0, "explanation": {"en": "[1] 没想到第一个星期就迟到了好几次 contrasts with what he expected: 以为……送餐不会太难."}},
-			{"id": "hsk6-passage-sentences-0003-2", "answer": 3, "explanation": {"en": "[2] 他只好停下来一边问人一边找 is what he does when 手机地图常常把他带到一堵墙前面."}},
-			{"id": "hsk6-passage-sentences-0003-3", "answer": 1, "explanation": {"en": "[3] 那天晚上想了很久以后 links the bad rating to 他决定自己想办法."}},
-			{"id": "hsk6-passage-sentences-0003-4", "answer": 4, "explanation": {"en": "[4] 那个本子已经写得满满的 refers back to 记在一个本子上, and 上面画满了 continues it."}},
-			{"id": "hsk6-passage-sentences-0003-5", "answer": 5, "explanation": {"en": "[5] 送这片小区至少能省一半的时间 is what the new riders gain 有了这份“地图”."}}
+			{"id": "hsk6-passage-sentences-0003-1", "answer": 0, "explanation": {"en": "[1] 以为大楼一定是哪里出了质量问题 explains why people 很紧张, and 其实 then corrects it."}},
+			{"id": "hsk6-passage-sentences-0003-2", "answer": 3, "explanation": {"en": "[2] 楼会摇一点儿，正是设计的人想要的 is the claim after 其实 that the colon then explains (a stiff building takes all the force)."}},
+			{"id": "hsk6-passage-sentences-0003-3", "answer": 1, "explanation": {"en": "[3] 其中一个听起来有点儿奇怪 picks one of the 不少办法 and leads into the strange-sounding hanging ball."}},
+			{"id": "hsk6-passage-sentences-0003-4", "answer": 4, "explanation": {"en": "[4] 像一只手一样把楼往回拉 describes what the ball does when it swings 向相反的方向."}},
+			{"id": "hsk6-passage-sentences-0003-5", "answer": 5, "explanation": {"en": "[5] 这个大球已经成了大楼的一个特色 explains why 游客专门上楼去看它. 高楼建得越硬就越安全 is what the text says is wrong, so it fits no blank."}}
 		]
 	},
 	{
@@ -381,14 +381,14 @@
 		"id": "hsk6-passage-sentences-0028",
 		"section": "reading",
 		"type": "passage-sentences",
-		"passage": {"texts": [{"text": "女儿六岁那年开始学钢琴。[1]，每天晚上我都坐在她旁边看她练琴，只要弹错一个音，我就马上指出来。[2]，有时候还一边弹一边掉眼泪。\n后来，钢琴老师建议我也跟着学一学。[3]，可为了女儿，我还是答应了。真正坐到钢琴前，我这个从来没碰过乐器的人才知道这件事有多难：两只手要做不同的动作，还要记住每个音在哪儿，[4]。\n从那以后，我不再坐在旁边挑女儿的错，而是常常请她教我。她当起了“小老师”，讲得特别认真，自己练琴也主动多了。有一次，我弹错了好几个地方，女儿拍拍我的手说：“没关系，[5]。”我听了忍不住笑了，这不正是我早就该对她说的话吗？"}]},
-		"bank": ["一首最简单的曲子我练了一个星期也弹不好", "时间一长，她一听到“练琴”两个字就不高兴", "因为我小时候也学过好几年钢琴", "我已经三十多岁了，心里有些不好意思", "刚开始学都是这样的，多练几遍就好了", "为了让她进步得快一点儿"],
+		"passage": {"texts": [{"text": "刚出生几个月的婴儿还听不懂任何一种语言，可他们的耳朵在某些方面却比大人还要厉害。[1]。比如，英语里有两个音，在日语里听起来是同一个音，很多日本成年人怎么也听不出它们的区别，[2]。\n婴儿不会说话，研究人员是怎么知道他们听出来了呢？他们想了一个办法：先让婴儿一遍又一遍地听同一个音，[3]；然后突然换成另一个音，如果婴儿马上又把头转过来，就说明他听出了变化。\n实验发现，六个月左右的婴儿几乎能听出世界上各种语言里不同的音。可是到了一岁左右，[4]：对每天听到的语言越来越敏感，对很少听到的音却渐渐“听不出来”了。\n这其实并不是坏事。[5]，就能把注意力放在真正有用的声音上，学起自己的母语来也就更快了。"}]},
+		"bank": ["这种本领就开始发生变化", "可是同样大小的日本婴儿却能听得清清楚楚", "婴儿最熟悉的往往是妈妈的声音", "时间一长，婴儿觉得没意思了，就不再往声音那边看", "大脑不再花力气去区分那些用不上的音", "他们能听出不少大人已经听不出的差别"],
 		"questions": [
-			{"id": "hsk6-passage-sentences-0028-1", "answer": 5, "explanation": {"en": "Sitting beside her every night and pointing out each wrong note is done “为了让她进步得快一点儿”."}},
-			{"id": "hsk6-passage-sentences-0028-2", "answer": 1, "explanation": {"en": "The constant correcting makes her dislike practice: “她一听到‘练琴’两个字就不高兴”, “有时候还……掉眼泪”."}},
-			{"id": "hsk6-passage-sentences-0028-3", "answer": 3, "explanation": {"en": "Feeling embarrassed at over thirty is the hesitation before “可为了女儿，我还是答应了”."}},
-			{"id": "hsk6-passage-sentences-0028-4", "answer": 0, "explanation": {"en": "After two hands doing different things and remembering every note, the list ends with the result: a simple piece still not right after a week."}},
-			{"id": "hsk6-passage-sentences-0028-5", "answer": 4, "explanation": {"en": "The daughter comforts her mother with “没关系，刚开始学都是这样的”, the words the mother should have said to her."}}
+			{"id": "hsk6-passage-sentences-0028-1", "answer": 5, "explanation": {"en": "[1] 他们能听出不少大人已经听不出的差别 says how babies' ears are 灵, and 比如 then gives the example."}},
+			{"id": "hsk6-passage-sentences-0028-2", "answer": 1, "explanation": {"en": "[2] 可是同样大小的日本婴儿却能听得清清楚楚 contrasts with the Japanese adults who cannot hear the difference."}},
+			{"id": "hsk6-passage-sentences-0028-3", "answer": 3, "explanation": {"en": "[3] The baby gets bored with the repeated sound and stops looking, which is why 马上又把头转过来 later shows a change was heard."}},
+			{"id": "hsk6-passage-sentences-0028-4", "answer": 0, "explanation": {"en": "[4] 这种本领就开始发生变化 introduces the change the colon describes (more sensitive to their own language, deaf to rare sounds)."}},
+			{"id": "hsk6-passage-sentences-0028-5", "answer": 4, "explanation": {"en": "[5] 大脑不再花力气去区分那些用不上的音 is the condition for 就能把注意力放在真正有用的声音上. The sentence about the mother's voice fits no blank."}}
 		]
 	},
 	{

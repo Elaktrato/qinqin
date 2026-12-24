@@ -294,15 +294,18 @@ func TestBundledChineseHSK5And6Import(t *testing.T) {
 				}
 			}
 		}
-		hasCloze := false
+		inPaper := map[string]bool{}
 		for _, pt := range paper.Types {
-			hasCloze = hasCloze || pt.Type == "cloze"
+			inPaper[pt.Type] = true
 			if count[pt.Type] < pt.Items {
 				t.Errorf("%s %s: %d items, a full exam draws %d", level, pt.Type, count[pt.Type], pt.Items)
 			}
 		}
-		if !hasCloze {
-			t.Errorf("%s: the paper has no cloze texts", level)
+		bank := map[string]string{"hsk5": "paragraph-order", "hsk6": "passage-sentences"}[level]
+		for _, want := range []string{"cloze", bank, "long-text"} {
+			if !inPaper[want] {
+				t.Errorf("%s: the paper has no %s part", level, want)
+			}
 		}
 	}
 }
