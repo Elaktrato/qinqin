@@ -4,7 +4,7 @@
 // the dictionary writes (das Haus, die Häuser), shown after the answer.
 
 import type { EntryBaseRow } from '#lib/api/types.ts';
-import { nounArticles } from '#lib/aids/genders.ts';
+import { articleLines, nounArticles } from '#lib/aids/genders.ts';
 import type { DrillItem } from '../types';
 
 export const ARTICLES_DRILL = 'articles';
@@ -16,7 +16,8 @@ export interface ArticleItemData {
 	written: string;
 	/** The noun's articles, the first the one its line names first. */
 	articles: string[];
-	/** The dictionary's article line (das Haus, die Häuser). */
+	/** The dictionary's article line (das Haus, die Häuser); a noun whose meanings differ in gender has each of its
+	 * lines, joined with " · " (der Gehalt, die Gehalte · das Gehalt, die Gehälter). */
 	line: string;
 	/** Its first meaning, or ''. */
 	gloss: string;
@@ -33,7 +34,7 @@ export function articleItems(
 		if (base === undefined) continue;
 		const articles = nounArticles(base.readings);
 		if (articles.length === 0) continue;
-		const line = base.readings.find((r) => r.type === 'article')?.value.trim() ?? '';
+		const line = articleLines(base.readings).join(' · ');
 		out.push({
 			key: String(id),
 			data: { written: base.written, articles, line, gloss: base.glosses?.[0] ?? '' }

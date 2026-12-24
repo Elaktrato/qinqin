@@ -164,6 +164,11 @@ function ofReading(sense: SenseLike, key: string): boolean {
 	return readings.length === 0 || readings.some((t) => readingKey(t.slice(TAG_READING.length)) === key);
 }
 
+/** fitsReading: the sense belongs to the pinned reading, or to every reading (it names none). */
+export function fitsReading(sense: SenseLike, pinned: string): boolean {
+	return ofReading(sense, readingKey(pinned));
+}
+
 // ASCII word boundaries, as the server's Go regexp: \b in a non-unicode JavaScript RegExp is ASCII too.
 const wordsRegExp = (words: readonly string[]) => new RegExp(`\\b(?:${words.join('|')})\\b`, 'i');
 const EXPLICIT = new Map(

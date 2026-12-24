@@ -136,7 +136,7 @@
 			<GenderWord
 				text={faces.front.written}
 				stressed={faces.front.stressed}
-				gender={genderOf(entry.language, entry.readings, entry.attrs)}
+				gender={genderOf(entry.language, entry.readings, entry.attrs, item.card?.reading)}
 				language={entry.language}
 			/><CardGrammar language={entry.language} attrs={entry.attrs} />
 		</p>

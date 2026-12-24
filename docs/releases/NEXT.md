@@ -361,6 +361,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- German nouns whose meanings differ in gender or plural show each meaning with its own article and plural: *das
+  Gehalt, die Gehälter* is the salary and *der Gehalt, die Gehalte* the content, *die Bank, die Banken* the bank and
+  *die Bänke* the bench, *der See* the lake and *die See* the sea. Before, every meaning took the first entry's
+  (Gehalt the salary showed as masculine with the plural Gehalte). This affects 541 words in the English dictionary
+  and 198 in the Croatian ones; needs the new `dewiktionary-hr`, `de-hr-ai` and `enwiktionary-de-en` data.
 - Setup removes the workspaces of the languages you did not pick also when the app had opened in one before Setup
   (a server with Chinese and Japanese installed kept an empty Japanese workspace beside the Spanish one picked).
 - A Starter card's word shows its grammar mark beside it, as the normal card does, in the languages whose cards mark
@@ -413,3 +418,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   readers (Chinese and Japanese); level badges keep a long note in parentheses ("OpenRussian levels (not official ТРКИ
   levels)"); Setup lists the server's languages by name and opens another device on the language picked; and the
   skip link no longer leaves a grey smudge in the top-left corner.
+- A German noun whose meanings differ in gender shows them apart: the reader popup names each meaning's article and
+  plural (*der Gehalt, die Gehalte* · *das Gehalt, die Gehälter*), a card accepts either article and is not coloured
+  by one, and a course word that names its article line (Gehalt the salary) gets a card with only that line, its
+  meanings and its article. Before, the first entry's article stood for all of them.

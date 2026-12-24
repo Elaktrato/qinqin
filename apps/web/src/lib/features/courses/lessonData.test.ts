@@ -44,6 +44,22 @@ describe('lesson data (#222)', () => {
 		expect(ja.get('yak')?.gloss).toBe('medicine');
 	});
 
+	it("loadWordInfo: a word pinned to a reading glosses with that reading's first meaning (Gehalt: salary)", async () => {
+		const gehalt = {
+			id: 9,
+			senses: [{ gloss: 'content' }, { gloss: 'salary' }],
+			senseGroups: [
+				{ dictionaryId: 1, glosses: ['content'], tags: ['reading:der Gehalt, die Gehalte'] },
+				{ dictionaryId: 1, glosses: ['salary'], tags: ['reading:das Gehalt, die Gehälter'] }
+			]
+		} as unknown as Entry;
+		const pinned = { ...word('Gehalt', 9), pin: 'das Gehalt, die Gehälter' };
+		const info = await loadWordInfo([pinned], async () => gehalt);
+		expect(info.get('Gehalt')?.gloss).toBe('salary');
+		const plain = await loadWordInfo([word('Gehalt', 9)], async () => gehalt);
+		expect(plain.get('Gehalt')?.gloss).toBe('content');
+	});
+
 	it('loadWordInfo reports a failed load (offline, server error), but not an entry that is gone (404)', async () => {
 		const offline = { failed: false };
 		await loadWordInfo(

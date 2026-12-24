@@ -118,7 +118,6 @@ func TestGermanSetNamesItsKeysArticlesAndBothMeanings(t *testing.T) {
 				if r.Type != "article" {
 					continue
 				}
-				lined[p.dir][e.Written] = true
 				// The web's articlesOf: the line's head split on "/", its first part that is der, die or das.
 				head, _, _ := strings.Cut(strings.TrimSpace(r.Value), " ")
 				first := ""
@@ -128,10 +127,16 @@ func TestGermanSetNamesItsKeysArticlesAndBothMeanings(t *testing.T) {
 						break
 					}
 				}
-				if article[e.Written] == nil {
-					article[e.Written] = map[string]bool{}
+				// Only the form's first line with an article: the entry keeps its readings in line order, so the
+				// first line's article reading is the one a Starter front shows (a later meaning of a homograph, das
+				// Tee the golf tee, carries its own line).
+				if !lined[p.dir][e.Written] {
+					if article[e.Written] == nil {
+						article[e.Written] = map[string]bool{}
+					}
+					article[e.Written][first] = true
 				}
-				article[e.Written][first] = true
+				lined[p.dir][e.Written] = true
 				break
 			}
 		}

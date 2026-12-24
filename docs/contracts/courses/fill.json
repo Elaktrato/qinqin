@@ -4203,6 +4203,163 @@
    }
   },
   {
+   "name": "a specialised course: a listed word's named reading is served as its pin",
+   "course": {
+    "version": 1,
+    "language": "de",
+    "title": {
+     "en": "German for work"
+    },
+    "kind": "special",
+    "about": {
+     "en": "German at work."
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10
+     }
+    },
+    "sections": [
+     {
+      "id": "pay",
+      "level": null,
+      "title": {
+       "en": "Pay"
+      },
+      "units": [
+       {
+        "id": "contract",
+        "title": {
+         "en": "Contract"
+        },
+        "words": [
+         "Vertrag",
+         "Gehalt|das Gehalt, die Gehälter"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "input": {
+    "grammar": [],
+    "listed": {
+     "Vertrag": {
+      "key": "Vertrag",
+      "form": "Vertrag",
+      "reading": "der Vertrag, die Verträge",
+      "taiwan": "",
+      "entryId": 7
+     },
+     "Gehalt|das Gehalt, die Gehälter": {
+      "key": "Gehalt",
+      "form": "Gehalt",
+      "reading": "das/der Gehalt, die Gehälter",
+      "taiwan": "",
+      "entryId": 8,
+      "pin": "das/der Gehalt, die Gehälter"
+     }
+    }
+   },
+   "expect": {
+    "language": "de",
+    "title": {
+     "en": "German for work"
+    },
+    "source": {
+     "kind": "listed",
+     "pack": null
+    },
+    "checkpoints": {
+     "lesson": {
+      "questions": 5
+     },
+     "unit": {
+      "questions": 10,
+      "passPercent": 80
+     },
+     "section": {
+      "questions": 0,
+      "passPercent": 75
+     }
+    },
+    "sections": [
+     {
+      "id": "pay",
+      "level": null,
+      "levelName": null,
+      "title": {
+       "en": "Pay"
+      },
+      "exam": false,
+      "units": [
+       {
+        "id": "contract",
+        "title": {
+         "en": "Contract"
+        },
+        "topics": [],
+        "grammar": [],
+        "characters": [],
+        "scripts": [],
+        "text": null,
+        "focus": null,
+        "test": true,
+        "for": null,
+        "words": [
+         {
+          "key": "Vertrag",
+          "form": "Vertrag",
+          "reading": "der Vertrag, die Verträge",
+          "taiwan": "",
+          "entryId": 7,
+          "bopomofo": "",
+          "rank": null,
+          "topics": []
+         },
+         {
+          "key": "Gehalt",
+          "form": "Gehalt",
+          "reading": "das/der Gehalt, die Gehälter",
+          "taiwan": "",
+          "entryId": 8,
+          "pin": "das/der Gehalt, die Gehälter",
+          "bopomofo": "",
+          "rank": null,
+          "topics": []
+         }
+        ],
+        "lessons": [
+         {
+          "id": "words-1",
+          "kind": "words",
+          "words": [
+           "Vertrag",
+           "Gehalt"
+          ]
+         },
+         {
+          "id": "practice",
+          "kind": "practice"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "unplaced": [],
+    "counts": {
+     "candidates": 2,
+     "placed": 2,
+     "byTopic": 0,
+     "unplaced": 0
+    }
+   }
+  },
+  {
    "name": "a word a start unit lists is not placed again by its level",
    "course": {
     "version": 1,

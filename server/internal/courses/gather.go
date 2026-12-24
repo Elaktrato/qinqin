@@ -24,10 +24,10 @@ import (
 	"qinqin/internal/topics"
 )
 
-// fillFormat changes whenever the filled course gains or changes a member (contract 284: the "listed" source and the
+// fillFormat changes whenever the filled course gains or changes a member (contract 298: a listed word's pin; 284: the "listed" source and the
 // not-in-dictionary reason of specialised courses; 278: a grammar lesson's own explanation language; 247: stressed
 // texts, a grammar lesson's languages; 178: Taiwan readings, a word's bopomofo).
-const fillFormat = "fill:295"
+const fillFormat = "fill:298"
 
 // maxEstimateWords caps the frequency rows a level estimate resolves (the last cut-off, at most this many).
 const maxEstimateWords = 20000

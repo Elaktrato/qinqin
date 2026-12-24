@@ -102,7 +102,7 @@ workspace. See `settings/workspace-settings.json`.
 
 A shipped file per language (`set.json` is the format): `{version: 1, id, language, name, license, attribution,
 humanReviewed, words: [{form, reading?, key?, gloss, glossDe?, glossHr?, picture: {pack, concept, target?}}]}` in learning order, at
-most 300 words. `gloss` (English) and `glossDe` (German, contract 243) and `glossHr` (Croatian, contract 296) are review notes, never shown or stored. A word
+most 300 words. `gloss` (English) and `glossDe` (German, contract 243) and `glossHr` (Croatian, contract 299) are review notes, never shown or stored. A word
 names an entry the way a level or frequency list does (a written form and an optional reading), and may also name it by
 its dictionary key (`key`, contract 243: a ru-words key such as `ко́шка|noun`, which tells the noun and the verb стать
 apart): the server takes the live word entry with that key first; without a key, or when no installed dictionary has
