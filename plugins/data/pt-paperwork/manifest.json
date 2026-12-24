@@ -1,0 +1,11 @@
+{
+  "id": "pt-paperwork",
+  "name": "Portuguese forms of address and paperwork",
+  "version": "1.0",
+  "type": "course",
+  "language": "pt",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Portuguese forms of address and paperwork: a specialised course (notes, word selection, sentences and reading texts) written for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Written by an agent acting as a teacher of European Portuguese and reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW.md).",
+  "format": "course-json",
+  "notice": "Portuguese forms of address and paperwork, a specialised course beside the Portuguese course, written for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe course teaches how to address people in Portugal (tu, você, o senhor, titles), how to write letters and emails and how to deal with the offices of everyday life (Finanças, the SNS, residence papers, forms, renting, the bank, utilities, work), in European Portuguese, for learners at about A2–B1, with explanations in English and German. It holds its own explanation notes, the words it chose for each unit, sentences to build and short reading texts with their translations. The words are looked up in the dictionary installed on each server; it copies no level list. It reuses twelve lessons of the bundled pt-grammar pack (pt-grammar-de in German). Rules, offices and amounts change: facts were checked at the time of writing (December 2026).\n\nThe course was written by an agent acting as a teacher of European Portuguese and reviewed by agents acting as native-speaker teachers, not yet by a person. Corrections are welcome."
+}

@@ -112,10 +112,13 @@ export const PROJECT_PACKS = [
 	'ms-travel',
 	'ja-culture',
 	'zh-culture',
+	'zh-business',
 	'es-culture',
 	'de-culture',
+	'de-work',
 	'ko-culture',
 	'pt-culture',
+	'pt-paperwork',
 	'ru-culture',
 	'lt-culture',
 	'ms-culture',
@@ -532,6 +535,7 @@ export const PORTUGUESE_PACKS = {
 	'pt-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'pt-paperwork': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' }
 };

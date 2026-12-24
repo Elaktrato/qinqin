@@ -27,6 +27,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   medicine and 약 "about", not only 약 anger), and the Portuguese and Spanish ones name the word they mean where a
   spelling has several (*sumo* juice, not "highest"; *vale* "okay", not "voucher"; *de* the preposition, not the
   letter): 78 Portuguese and 136 Spanish words. Needs the new `ko-levels`, `pt-levels` and `es-levels` data.
+- **Business and work courses.** Three new specialised courses (A2–B1): **Business Chinese** (meetings, WeChat and
+  email, figures, negotiating, business dinners, trade fairs, the job interview), **German for work and daily life**
+  (applying, the work contract, emails, being ill, the Bürgeramt, renting, money and family paperwork; explained in
+  English and Croatian) and **Portuguese forms of address and paperwork** (tu, você and o senhor, letters, the NIF,
+  the SNS, residence papers, renting, the bank and bills; explained in English and German). The keigo course gains
+  two units: internal email and chat, and 報連相 with seating order (上座・下座). Reviewed by agents acting as native
+  teachers, not yet by a person.
 - **Travel courses.** Japanese, Chinese, Spanish, German, Korean, European Portuguese, Russian, Lithuanian and Malay
   each get a specialised travel course beside the base course: 12 units from the airport and tickets to the café,
   shopping, small talk, the pharmacy, lost things and complaints, with local tips, the words of each scene, sentences
@@ -352,6 +359,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- German nouns whose meanings differ in gender or plural show each meaning with its own article and plural: *das
+  Gehalt, die Gehälter* is the salary and *der Gehalt, die Gehalte* the content, *die Bank, die Banken* the bank and
+  *die Bänke* the bench, *der See* the lake and *die See* the sea. Before, every meaning took the first entry's
+  (Gehalt the salary showed as masculine with the plural Gehalte). This affects 541 words in the English dictionary
+  and 198 in the Croatian ones; needs the new `dewiktionary-hr`, `de-hr-ai` and `enwiktionary-de-en` data.
 - Setup removes the workspaces of the languages you did not pick also when the app had opened in one before Setup
   (a server with Chinese and Japanese installed kept an empty Japanese workspace beside the Spanish one picked).
 - A Starter card's word shows its grammar mark beside it, as the normal card does, in the languages whose cards mark
