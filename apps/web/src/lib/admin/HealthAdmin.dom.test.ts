@@ -100,7 +100,7 @@ describe('HealthAdmin', () => {
 		expect(signal?.aborted).toBe(true);
 	});
 
-	it('cancels the runs of a load that a new one replaces', async () => {
+	it('cancels the runs of a load before a repair and the load after it', async () => {
 		vi.mocked(api.getHealth).mockImplementation((isFast) =>
 			isFast ? Promise.resolve(answer) : new Promise(() => {})
 		);
@@ -108,7 +108,13 @@ describe('HealthAdmin', () => {
 		render(HealthAdmin, { context: testContext().context });
 		await vi.waitFor(() => expect(api.getHealth).toHaveBeenCalledTimes(2));
 		const first = vi.mocked(api.getHealth).mock.calls[1][1];
+		vi.mocked(api.runRepair).mockImplementation(async () => {
+			// The running load is cancelled before the repair starts (a checkpoint waits for its reads).
+			expect(first?.aborted).toBe(true);
+			return { repair: 'rebuildPackages', count: 0, running: true };
+		});
 		await fireEvent.click(screen.getByRole('button', { name: 'Rebuild download packages' }));
+		await vi.waitFor(() => expect(api.runRepair).toHaveBeenCalled());
 		await vi.waitFor(() => expect(api.getHealth).toHaveBeenCalledTimes(4));
 		expect(first?.aborted).toBe(true);
 	});

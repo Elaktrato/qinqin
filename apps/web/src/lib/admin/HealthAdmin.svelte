@@ -54,6 +54,10 @@
 	async function repair(name: HealthRepair): Promise<void> {
 		busy = true;
 		notice = '';
+		// The slow checks of a load still running hold a read on the database, which a checkpoint would wait for
+		// until it gives up: end them first (load() checks again after the repair).
+		runs++;
+		stop?.abort();
 		try {
 			const r = await runRepair(name);
 			notice = r.running ? t('admin.health.repairStarted') : t('admin.health.repairDone');
