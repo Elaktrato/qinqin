@@ -428,7 +428,7 @@
 		"type": "short-text",
 		"passage": {"texts": [{"text": "我妈妈特别爱买衣服，可是买回来的很多都没怎么穿过。今年她给自己提了一个要求：每买一件新衣服，就要先送出去一件旧的。"}]},
 		"questions": [
-			{"id": "hsk4-short-text-0048-1", "stem": "妈妈的新规定是：", "choices": ["以后不再买新衣服了", "旧衣服都要送给别人", "衣服的数量不能再增加", "一个月只能买一件衣服"], "answer": 2, "explanation": {"en": "'每买一件新衣服，就要先送出去一件旧的' keeps the number of clothes the same."}}
+			{"id": "hsk4-short-text-0048-1", "stem": "妈妈给自己的新要求是：", "choices": ["以后不再买新衣服了", "旧衣服都要送给别人", "衣服的数量不能再增加", "一个月只能买一件衣服"], "answer": 2, "explanation": {"en": "'每买一件新衣服，就要先送出去一件旧的' keeps the number of clothes the same."}}
 		]
 	},
 	{
@@ -1011,7 +1011,7 @@
 		"id": "hsk4-short-text-0113",
 		"section": "reading",
 		"type": "short-text",
-		"passage": {"texts": [{"text": "在中国北方，很多人过生日的时候要吃一碗面条儿。我奶奶做的生日面条儿很特别：一碗里只有一条很长很长的面条儿。她说，面条儿越长，吃了以后就能越健康地活很多年。"}]},
+		"passage": {"texts": [{"text": "在中国北方，很多人过生日的时候要吃一碗面条儿。我奶奶做的生日面条儿很特别：一碗里只有一条很长很长的面条儿。她说，面条儿越长，吃了以后身体就越健康，活得越久。"}]},
 		"questions": [
 			{"id": "hsk4-short-text-0113-1", "stem": "奶奶做的生日面条儿有什么特别的地方？", "choices": ["要全家人一起做", "一碗里只有一条面条儿", "里面要放两个鸡蛋", "必须在中午吃完"], "answer": 1, "explanation": {"en": "\"一碗里只有一条很长很长的面条儿\"."}}
 		]
