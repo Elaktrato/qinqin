@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "language": "ko",
+  "version": "1",
+  "maxDepth": 2,
+  "classes": {
+    "n": { "tags": ["noun"] },
+    "v": { "tags": ["verb"] }
+  },
+  "rules": [
+    { "from": "에서", "to": "", "reason": "at, from", "out": "n" },
+    { "from": "었습니다", "to": "다", "reason": "formal polite past", "out": "v" }
+  ]
+}

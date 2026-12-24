@@ -29,6 +29,10 @@ type candidate struct {
 	// form of a word with meanings of its own (acabo of acabar; #835); set
 	// by markVariants.
 	variantYields bool
+	// nounFormYields: a form index match of a noun (hermano for hermana,
+	// "feminine singular") when the same text is the headword of a noun of
+	// its own with a meaning (hermana, "sister"); set by markNounForms.
+	nounFormYields bool
 	// folded: matched with other capitals than written (word mode).
 	folded bool
 	// expressionSense: a sense of the entry is an expression (an
@@ -75,7 +79,9 @@ type candidate struct {
 //     variant yields: an exact match of an entry with no meaning of its
 //     own, flagged when the form index makes the text a form of a
 //     same-length word with a meaning (#835, markVariants), goes after
-//     every same-length candidate without the flag;
+//     every same-length candidate without the flag, and so does a noun
+//     the form index gives for a text that is a noun's own headword
+//     (hermano for hermana; markNounForms);
 //  3. frequency order: lower rank first, entries with data in the
 //     ranking pack before those without (with no frequency data at all
 //     every rank is 0 and the key is a no-op);
@@ -112,6 +118,9 @@ func compareCandidates(a, b candidate) int {
 		return c
 	}
 	if c := cmpTrueFirst(b.variantYields, a.variantYields); c != 0 {
+		return c
+	}
+	if c := cmpTrueFirst(b.nounFormYields, a.nounFormYields); c != 0 {
 		return c
 	}
 	if c := cmpTrueFirst(b.folded, a.folded); c != 0 {
@@ -190,6 +199,34 @@ func markVariants(cs []candidate, matches []*match) {
 			c.variantYields = true
 		}
 	}
+}
+
+// markNounForms sets nounFormYields on every candidate the form index gave
+// as a noun (probe.indexed, pos noun, no part) when a same-length exact
+// candidate (no inflection chain, not indexed, no part) is a noun with a
+// meaning of its own: hermana, "sister", before hermano, of which it is the
+// feminine, however much more frequent hermano is (#207, new-learner test).
+// A noun the index gives for a verb form (pelo of pelar) or a verb's form
+// (estados of estar) is not flagged: frequency still decides those.
+func markNounForms(cs []candidate, matches []*match) {
+	own := map[int]bool{}
+	for _, c := range cs {
+		if m := matches[c.at]; c.chainLen == 0 && !c.part && !m.probe.indexed && hasNounSense(m.entry) && !lexicon.VariantOnly(m.entry) {
+			own[c.matchedLen] = true
+		}
+	}
+	for i := range cs {
+		c := &cs[i]
+		if m := matches[c.at]; own[c.matchedLen] && m.probe.indexed && !c.part && m.probe.pos == "noun" {
+			c.nounFormYields = true
+		}
+	}
+}
+
+// hasNounSense reports whether an entry has a sense whose part of speech is
+// a noun.
+func hasNounSense(e lexicon.Entry) bool {
+	return slices.ContainsFunc(e.Senses, func(s lexicon.Sense) bool { return slices.Contains(s.POS, "noun") })
 }
 
 // sortCandidates orders cs best first by compareCandidates.

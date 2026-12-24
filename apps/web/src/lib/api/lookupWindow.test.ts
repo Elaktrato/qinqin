@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { LOOKUP_CLAUSE, LOOKUP_WORD, lookupWindow, wordMode, wordSpan } from './lookupWindow';
+import {
+	LOOKUP_CLAUSE,
+	LOOKUP_WORD,
+	hangulWordStart,
+	lookupStart,
+	lookupWindow,
+	wordMode,
+	wordSpan
+} from './lookupWindow';
 
 describe('lookupWindow', () => {
 	it('sends the code points from the offset in Chinese and Japanese', () => {
@@ -68,5 +76,35 @@ describe('wordMode', () => {
 		expect(wordMode('de', '7')).toBe(false);
 		expect(wordMode('ko', '한')).toBe(false);
 		expect(wordMode('ja', 'a')).toBe(false);
+	});
+});
+
+describe('Korean lookups start at the word (hangulWordStart)', () => {
+	it('sends the window from the first syllable of the word under the pointer', () => {
+		expect(lookupWindow('ko', '저는 학교에서 공부해요', 4, 12, true)).toEqual({
+			window: '학교에서 공부해요',
+			at: 0,
+			base: 3
+		});
+		expect(lookupWindow('ko', '밥을 먹었습니다.', 5, 12, true)).toEqual({ window: '먹었습니다.', at: 0, base: 3 });
+		// At the word's first syllable nothing moves.
+		expect(lookupWindow('ko', '학교에서', 0, 12)).toEqual({ window: '학교에서', at: 0, base: 0 });
+	});
+
+	it('stops at a space, punctuation, digits and Latin letters', () => {
+		const points = Array.from('「TV를」 3번');
+		expect(hangulWordStart('ko', points, 3)).toBe(3);
+		expect(hangulWordStart('ko', points, 7)).toBe(7);
+		expect(hangulWordStart('ko', points, 1)).toBeNull();
+	});
+
+	it('leaves Chinese and Japanese, read from the point by the dictionary, alone', () => {
+		expect(hangulWordStart('ja', Array.from('한국어'), 1)).toBeNull();
+		expect(lookupWindow('zh', '한국어', 1, 12)).toEqual({ window: '국어', at: 0, base: 1 });
+	});
+
+	it('moves the offline lookup to the word start too (lookupStart)', () => {
+		expect(lookupStart('ko', '밥을 먹었습니다', 5)).toBe(3);
+		expect(lookupStart('ja', '食べた', 1)).toBe(1);
 	});
 });

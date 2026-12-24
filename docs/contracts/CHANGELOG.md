@@ -14,6 +14,25 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   compared as jamo (compound vowels and final clusters as their two keys) without spaces, and an uncontracted
   standard spelling (보아요, 되었습니다, 하였습니다) is accepted. Item keys `<entryId>:<family>` (`1234:formal`); the answers are `drill.conjugation`
   events as before (`drills/drills.json` unchanged).
+## Spanish Starter mode (contract 289)
+
+- **Meaning search order** (`offline/search.json`, #207): among the words found by a plain meaning, one whose meaning
+  is a whole part of a gloss (between commas or semicolons) ranks before one whose meaning follows a leading label in
+  brackets, and both before a gloss that only holds the text, rank order within each (server `lexicon.glossFit`,
+  device `glossFit`). The fixture's "money" case now lists деньги ("money") before бабки ("(slang) money, dough").
+- **Search by an inflected form**: a query that is no entry's written form but an inflected form in the form index
+  finds that word first (comí: comer), also with no other hit (hablábamos: hablar). The device has no form index.
+- **Lookup order**: a noun's own headword ranks before a noun the form index makes it a form of (hermana "sister"
+  before hermano's feminine), whatever their frequency.
+
+- **Starter stages for Spanish** (`starter/stages.json`, #207): the profile `es` with Portuguese's thresholds
+  `[0, 2, 4]` and stages (the picture and the noun with its article, then the same with the picture as a hint, then the
+  normal card). The reading is the noun with its definite article from the entry's `grammar` attr (`esArticles`: el,
+  la, los, las for a plural-only noun); a feminine noun that begins with a stressed a takes el in the singular (el
+  agua, el hacha; its IPA begins with ˈa or, without IPA, its letters with á or há), la abuela keeps la; a noun of
+  common gender or with no gender and every other word stay bare; IPA is never on a front. `starterProfile` gives `es`
+  for a Spanish workspace, so the Starter offer, the Settings section and the Starter deck `d-starter-es` appear there.
+  Three Spanish histories. `GET /api/starter-sets` already listed `starter-es`; its answers are unchanged.
 
 ## Pinyin over every word on HSK 1 and 2 papers (contract 288)
 

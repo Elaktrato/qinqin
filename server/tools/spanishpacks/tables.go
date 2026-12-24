@@ -118,8 +118,8 @@ var skippedFormTags = []string{"table-tags", "inflection-template", "class", "ca
 
 // tableStats counts the tables written and what was left out.
 type tableStats struct {
-	conjugations, grammars, partialTenses, vosDropped, spacedFormsDropped, laterTables, combinedForms int
-	formTags                                                                                          map[string]int
+	conjugations, grammars, partialTenses, vosDropped, americasDropped, spacedFormsDropped, laterTables, combinedForms int
+	formTags                                                                                                           map[string]int
 }
 
 // formOK is a form's clean text, or "" when no table keeps it.
@@ -168,7 +168,8 @@ func (s *slotForms) add(slot, form string) {
 }
 
 // conjugation is a verb's conjugation attr: each tense with the persons the source gives, the imperatives, the gerund
-// and the masculine singular past participle(s), without voseo's forms; "" with none of them.
+// and the masculine singular past participle(s), without voseo's forms and forms of the Americas only; "" with none
+// of them.
 func conjugation(forms []kForm, st *tableStats) string {
 	forms, _ = firstTable(forms, st)
 	sf := newSlotForms()
@@ -192,6 +193,12 @@ func conjugation(forms []kForm, st *tableStats) string {
 		st.formTags["verb|"+strings.Join(f.Tags, ",")]++
 		if vosForm(f.Tags) {
 			st.vosDropped++
+			continue
+		}
+		if tagVariety(f.Tags, nil) == varietyLatAm {
+			// A form of the Americas only (escripto: Argentina, Uruguay; pago: Uruguay): the table shows Spain's
+			// forms, the form index keeps it.
+			st.americasDropped++
 			continue
 		}
 		if strings.Contains(form, " ") {

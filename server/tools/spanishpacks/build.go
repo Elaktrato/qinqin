@@ -240,7 +240,7 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 			r.name, r.st.lines, r.st.bad, r.st.otherLang, r.st.skippedPos, r.st.entries)
 		b.WriteString(packkit.BadLinesLine("the "+r.name+" extract", r.st.badLines))
 	}
-	fmt.Fprintf(&b, "- form pages (the form index's): %d, of which entries too (eso, ellos, ti, female nouns such as sobrina, peor): %d; English pages with meanings: %d\n", st.formPages, st.formWords, st.lemmas)
+	fmt.Fprintf(&b, "- form pages (the form index's): %d, of which entries too (eso, ellos, ti, lo, les, female nouns such as sobrina, peor): %d; English pages with meanings: %d\n", st.formPages, st.formWords, st.lemmas)
 	fmt.Fprintf(&b, "- other-spelling pages: %d (%s)\n", st.altPages, mapLine(st.alt))
 	fmt.Fprintf(&b, "- other spellings linked to a headword: %d; to one the extract lacks (kept as entries with their line): %d; misspellings left out: %d\n",
 		st.altResolved, st.altOwn, st.misspellings)
@@ -254,9 +254,10 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 		st.ipa.spain, st.ipa.latAmOnly, st.ipa.none)
 	t := st.tables
 	fmt.Fprintf(&b, "- grammar: %d; conjugations: %d\n", t.grammars, t.conjugations)
-	fmt.Fprintf(&b, "- tenses with fewer than six persons (kept, the cells empty): %d; voseo forms left out of the tables: %d; verb forms with a space left out: %d; "+
+	fmt.Fprintf(&b, "- tenses with fewer than six persons (kept, the cells empty): %d; voseo forms left out of the tables: %d; forms of the Americas only left out of the tables: %d; "+
+		"verb forms with a space left out: %d; "+
 		"later tables (forms with pronouns, pronominal use) read only for the form index: %d; one-word forms with pronouns indexed: %d\n",
-		t.partialTenses, t.vosDropped, t.spacedFormsDropped, t.laterTables, t.combinedForms)
+		t.partialTenses, t.vosDropped, t.americasDropped, t.spacedFormsDropped, t.laterTables, t.combinedForms)
 	fmt.Fprintf(&b, "- form tags read (the most common): %s\n", topTags(t.formTags, 30))
 	for _, m := range []struct {
 		id string

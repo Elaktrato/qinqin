@@ -39,10 +39,13 @@
     {"word":"al","key":"al|contraction","senses":[["contraction of a + el, to the"]]},
     {"word":"dímelo","key":"dímelo|interjection","senses":[["you don't say"]]},
     {"word":"banco","key":"banco|noun","senses":[["bench"],["park bench"],["workbench"],["bank (institution)"]]},
-    {"word":"me","key":"me|pronoun","senses":[["(Latin America) Used as an emphatic pronoun or as an expletive."]]},
+    {"word":"me","key":"me|pronoun","senses":[["(personal) accusative of yo: me"],["dative of yo: to me, for me"],["(Latin America) Used as an emphatic pronoun or as an expletive."]]},
+    {"word":"lo","key":"lo|pronoun","senses":[["accusative of él and usted; him, it, you (formal)"]]},
+    {"word":"lo","key":"lo|article","senses":[["neuter definite article before an adjective used as a noun: the, what is"]]},
     {"word":"eso","key":"eso|pronoun","senses":[["neuter singular of ése; that"]]},
     {"word":"sobrina","key":"sobrina|noun","senses":[["female equivalent of sobrino: niece"]]},
     {"word":"herir","key":"herir|verb","senses":[["to wound, injure"]]},
+    {"word":"escribir","key":"escribir|verb","senses":[["to write"]]},
     {"word":"tortilla","key":"tortilla|noun","senses":[["tortilla"]]}
   ]
 }

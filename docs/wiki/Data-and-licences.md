@@ -93,7 +93,7 @@ The dictionary files are redistributed **unmodified** (except the gloss packs `j
 
 - **Pictures for words** (`images-openmoji`, `images-mulberry`): [OpenMoji](https://openmoji.org) 17.0.0 black-outline emoji ("All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0") and [Mulberry Symbols](https://mulberrysymbols.org) 3.6.1 by Steve Lee (CC BY-SA 4.0), each its own pack with its own licence and credits; the word mappings use the Unicode CLDR emoji annotations (Unicode License v3) and English glosses. Built by `scripts/prepare-images-pack.mjs` from pinned releases; served by the server, never compiled into the binary or bundled in the web build, because share-alike reaches the pictures and their recoloured copies but not the MIT code (`docs/sources.md`, "Pictures").
 - **Starter words** (`server/internal/starter/sets/`): about 150 common, picturable words per language (146 Chinese, 145 Japanese, #275; 150 Russian, #724, each naming its `ru-words` entry by key, with an English and a German review gloss; 151 European Portuguese, #748, named by `pt-words` key the same way; 151 words of the Spanish of Spain, #207, named by `es-words` key; 158 Malay, #210, named by `enwiktionary-ms-en` key with an English review gloss; 153 Korean, #209, named by `ko-words` key, `krdict:<id>`, with an English and a German review gloss; 148 Lithuanian, #206, named by `lt-words` (or `lt-words-ai`) key with an English and a German review gloss), chosen for this project and released under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0"; the dictionary data and pictures they point at keep their own licences). Reviewed by agents acting as native-speaker teachers, not yet by a person (the files say `humanReviewed: false`; notes in `REVIEW.md` beside them); credited on the Sources page.
-- **Graded readers** (`server/internal/library/sources/graded/texts/`, #231): 95 short texts (five a level, ≈ HSK 1–4, ≈ N5–N3, A1–B1 in German, Russian and European Portuguese, and ≈ A1–B1 in Malay) embedded in the server and offered in the Reader's Sources page; written for this project under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0") and reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md` beside them). Format and level rule: `docs/contracts/graded/README.md`; sources: `docs/sources.md` "Graded readers".
+- **Graded readers** (`server/internal/library/sources/graded/texts/`, #231): 135 short texts (five a level, ≈ HSK 1–4, ≈ N5–N3, A1–B1 in German, Russian and European Portuguese, ≈ A1–B1 in Malay, Spanish and Lithuanian, and Beginner and Intermediate in Korean) embedded in the server and offered in the Reader's Sources page; written for this project under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0") and reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md` beside them). Format and level rule: `docs/contracts/graded/README.md`; sources: `docs/sources.md` "Graded readers".
 - **Topic labels** (`server/internal/topics/labels/`, #220): the themes of words (food, family, travel …) that courses fill their units by; written for this project and shared under CC BY-SA 4.0 (adapted in part from OpenMoji's groups, keyed to CC-CEDICT, JMdict, OpenRussian and English Wiktionary words; Chinese, Japanese, Russian, German, European Portuguese, Spanish, Malay and Lithuanian). Suggested by an agent and reviewed by agents acting as native-speaker teachers (not yet by a person), or taken from the group of the word's OpenMoji picture. The **Korean** labels (#209) are the beginner and intermediate words of the Basic Korean Dictionary, topics mostly taken from the dictionary's own semantic categories through the project's table (`scripts/topics/ko-categories.tsv`) and the rest suggested by an agent; they are under the dictionary's licence, CC BY-SA 2.0 KR, and are **suggested labels, checked in samples by agents acting as Korean teachers, not yet by a person** (review state `suggested`; `scripts/topics/ko/REVIEW.md`). Format: `docs/contracts/topics/README.md`; sources: `docs/sources.md` "Topic labels".
 
 **Credited on the Sources page as part of the app:** the stroke player `hanzi-writer`, the FSRS library `ts-fsrs`, the Reader's script converter `opencc-js` (MIT code with Apache-2.0 dictionary data; both licence texts ship as `/OPENCC-JS-LICENSE.TXT` and `/OPENCC-APACHE-2.0.TXT`), the interface font Figtree (SIL Open Font License 1.1, shipped unmodified with its licence text `/FIGTREE-OFL.TXT`, never loaded from another host), and the icon set. The Reader's PDF reading (#469) is **pdf.js** (Apache-2.0, `/PDFJS-LICENSE.TXT`) with the Adobe CMaps for Chinese and Japanese text (BSD-3-Clause, `/PDFJS-CMAPS-LICENSE.TXT`) and the JavaScript builds of its JBIG2 decoder from PDFium (BSD-3-Clause, `/PDFIUM-JBIG2-LICENSE.TXT`) and of OpenJPEG (BSD-2-Clause, `/OPENJPEG-LICENSE.TXT`, `/PDFJS-OPENJPEG-LICENSE.TXT`), all copied verbatim from the `pdfjs-dist` package; its WebAssembly builds, standard fonts (Foxit, Liberation), ICC profile and QuickJS are not shipped. pdf.js is loaded only when a PDF is opened, from its own folder of the build. Every data package a client downloads carries the licence texts of its packs ([Data packs on the server](Admin-data-packs#licence-texts-in-packages)).
@@ -572,8 +572,10 @@ export as mirrored at `github.com/spellcheck-ko/korean-dict-nikl` (the commit an
   go into `server/tools/koreanpacks/overrides.tsv`, numbered by krdict's senses; after them the build leaves out a
   later sense that gives only the headword's romanization ("eun", "beon"; never the first sense, a loanword's English or a
   capitalised name) and any sense of only "(no equivalent expression)", when another sense of the word is a meaning (a
-  first sense of only the romanization stays and counts as one: 씨름 "ssireum", -아서 "-aseo"), and a sense equal to an
-  earlier one of the same word. `REPORT.md` counts all three.
+  first sense of only the romanization stays and counts as one: 씨름 "ssireum", -아서 "-aseo"), a sense equal to an
+  earlier one of the same word, and a sense whose short meanings an earlier sense of the word all gives (커피's "coffee"
+  after "coffee, coffee beans, ground coffee"). `REPORT.md` counts all four; the packs served carry this from their next
+  data build.
 
 ```sh
 git clone https://github.com/spellcheck-ko/korean-dict-nikl && git -C korean-dict-nikl checkout 42c0d01889f3
@@ -665,10 +667,13 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
 
 - `es-words` (language-only, no meanings): every word with the IPA of Spain as its reading (type `ipa`: English
   Wiktionary lists Spain's distinción first, *hacer* /aˈθeɾ/), its part of speech and grammar (gender, `common` for
-  *el/la estudiante*, plural and feminine forms) and its conjugation tables without voseo's forms
+  *el/la estudiante*, plural and feminine forms) and its conjugation tables without voseo's forms, forms of the
+  Americas only (*escripto*, which the form index keeps) or archaic ones
   ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)), and
   the attrs `variety` (`ES` Spain only, `LatAm` Latin America only, `old` a spelling no longer used) and `spelling`
-  (the headword of another spelling: *zebra* leads to *cebra*). Misspellings are left out.
+  (the headword of another spelling: *zebra* leads to *cebra*). Misspellings are left out. The object and reflexive
+  pronouns (*lo*, *la*, *les*, *me*, *nos*, *os*), which English Wiktionary writes as forms of the subject pronoun, are
+  words of their own with those senses as meanings.
 - `enwiktionary-es-en` and `dewiktionary-es-de`: the English and German meanings, one pack per language pair, keyed to
   the `es-words` entries; Spain's and common senses first, Latin American ones last with their label ("(Latin America)
   car", "(Peru) bus"). German Wiktionary has few Spanish entries, so a word with no meaning in a pair takes the German
@@ -684,7 +689,8 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
   grammemes").
 - `es-frequency` (#207, plan S3) and `es-levels` (#203): the frequency ranks of the `es-words` words, from Hermit
   Dave's FrequencyWords list for Spanish (OpenSubtitles 2018, CC BY-SA 4.0 content; pinned in
-  `server/tools/ptfrequency/es/pin.json`), and estimated A1–B2 levels, "not official Instituto Cervantes levels".
+  `server/tools/ptfrequency/es/pin.json`), and estimated A1–B2 levels ("Spanish levels (estimated)", not the official
+  Instituto Cervantes levels).
   `go run ./tools/ptfrequency --language es` builds them with the Portuguese rules (forms count for their words, the
   stoplist `es/stoplist.tsv`), plus two Spanish ones: a short form before the noun (*muy*, *gran*, *primer*) keeps its
   own count, and a spelling no longer used counts for today's (*sólo* for *solo*). Latin American words keep a rank but

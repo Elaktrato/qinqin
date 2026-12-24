@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"testing"
 
 	"qinqin/internal/lemmaforms"
@@ -194,5 +195,34 @@ func TestSearchPutsTheWordFirstPastAFoldBetweenOwnHits(t *testing.T) {
 	// The word keeps to the query's kind.
 	if got := mustSearch(t, st, lexicon.SearchQuery{Text: "acabo", Lang: "PT", Kind: "word"}); !reflect.DeepEqual(got, want) {
 		t.Errorf("acabo, words = %+v, want %+v", got, want)
+	}
+}
+
+// A query that is no entry's written form but an inflected form the index
+// knows finds the word first, before the prefix hits (#207, new-learner
+// test): comí is comer's preterite, ahead of cómic and comida; hablábamos,
+// with no hit of its own, finds hablar.
+func TestSearchFindsTheWordOfAnInflectedForm(t *testing.T) {
+	st := newStore(t)
+	d := addDictionary(t, st, "pt-dict")
+	comer := mustPut(t, st, ptWord("comer", "verb", "to eat"), d)
+	comic := mustPut(t, st, ptWord("cómic", "noun", "comic"), d)
+	comida := mustPut(t, st, ptWord("comida", "noun", "food"), d)
+	hablar := mustPut(t, st, ptWord("hablar", "verb", "to speak"), d)
+	q := func(text string) []hitView { return mustSearch(t, st, lexicon.SearchQuery{Text: text, Lang: "pt"}) }
+	before := q("comí")
+	installForms(t, st, "pt", "comí\tcomer\tverb\tVERB,pret,1per,sing\n"+
+		"hablábamos\thablar\tverb\tVERB,impf,1per,plur\n")
+	got := q("comí")
+	if len(got) == 0 || got[0] != (hitView{comer, "form"}) {
+		t.Errorf("comí = %+v, want comer first", got)
+	}
+	for _, h := range before {
+		if !slices.Contains(got, h) {
+			t.Errorf("comí lost %+v (had %+v; cómic %d, comida %d)", h, before, comic, comida)
+		}
+	}
+	if got := q("hablábamos"); !reflect.DeepEqual(got, []hitView{{hablar, "form"}}) {
+		t.Errorf("hablábamos = %+v, want hablar", got)
 	}
 }

@@ -51,7 +51,9 @@ describe('starterProfile', () => {
 		expect(starterProfile('ko')).toBe('ko');
 		expect(starterProfile('ko-KR')).toBe('ko');
 		expect(starterProfile('de')).toBeNull();
-		expect(starterProfile('es')).toBeNull();
+		expect(starterProfile('es')).toBe('es');
+		expect(starterProfile('es-ES')).toBe('es');
+		expect(starterProfile('it')).toBeNull();
 	});
 });
 
@@ -415,5 +417,61 @@ describe('Korean Starter fronts (#209)', () => {
 	});
 	it('the Starter deck of a Korean workspace', () => {
 		expect(starterSetDeckId('ko')).toBe('d-starter-ko');
+	});
+});
+
+describe('Spanish Starter fronts (#207)', () => {
+	const noun = (written: string, ipa: string | null, grammar: object) => ({
+		language: 'es',
+		written,
+		readings: ipa === null ? [] : [{ type: 'ipa', value: ipa }],
+		attrs: { grammar: JSON.stringify(grammar) }
+	});
+	const f = { pos: 'noun', gender: 'f' };
+	const gato = noun('gato', '/ˈɡato/', { pos: 'noun', gender: 'm' });
+	const word = { usuallyKana: false };
+	it('stages 1 and 2 show a noun with its definite article, never the IPA', () => {
+		for (const stage of [1, 2]) {
+			expect(starterFront('es', stage, word, gato)).toEqual({
+				main: 'el gato',
+				mainLang: 'es-ES',
+				annotation: null,
+				annotationLang: null,
+				placement: null
+			});
+		}
+	});
+	it('a feminine noun with a stressed initial a takes el, an unstressed one la', () => {
+		expect(withArticle(noun('agua', '/ˈaɡwa/', f))).toBe('el agua');
+		expect(withArticle(noun('hambre', '/ˈambɾe/', f))).toBe('el hambre');
+		expect(withArticle(noun('abuela', '/aˈbwela/', f))).toBe('la abuela');
+		expect(withArticle(noun('mesa', '/ˈmesa/', f))).toBe('la mesa');
+		expect(withArticle(noun('área', null, f))).toBe('el área');
+		expect(withArticle(noun('almohada', null, f))).toBe('la almohada');
+	});
+	it('a plural-only noun takes los or las, never el', () => {
+		expect(withArticle(noun('gafas', '/ˈɡafas/', { ...f, number: 'plural-only' }))).toBe('las gafas');
+		expect(withArticle(noun('alas', '/ˈalas/', { ...f, number: 'plural-only' }))).toBe('las alas');
+		expect(withArticle(noun('víveres', '/ˈbibeɾes/', { pos: 'noun', gender: 'm', number: 'plural-only' }))).toBe(
+			'los víveres'
+		);
+	});
+	it('a common-gender noun, a noun without a gender and any other word stay bare', () => {
+		expect(withArticle(noun('médico', '/ˈmediko/', { pos: 'noun', gender: 'common' }))).toBe('médico');
+		expect(withArticle(noun('capital', '/kapiˈtal/', { pos: 'noun' }))).toBe('capital');
+		expect(withArticle(noun('comer', '/koˈmeɾ/', { pos: 'verb' }))).toBe('comer');
+		expect(withArticle({ language: 'es', written: 'dos', readings: [] })).toBe('dos');
+	});
+	it('a Portuguese noun keeps its own article, with no el rule', () => {
+		expect(withArticle({ ...noun('água', '/ˈaɡwɐ/', f), language: 'pt' })).toBe('a água');
+	});
+	it('the third stage is the normal card, the picture on the front, then a hint', () => {
+		expect(starterFront('es', 3, word, gato)).toBeNull();
+		expect(starterForcedHints('es', 1, word)).toEqual({ picture: 'always', reading: 'never' });
+		expect(starterForcedHints('es', 2, word)).toEqual({ picture: 'hint', reading: 'never' });
+		expect([1, 2, 3].map((s) => stageNote('es', s, word))).toEqual([null, 'pictureHint', 'normal']);
+	});
+	it('the Starter deck of a Spanish workspace', () => {
+		expect(starterSetDeckId('es')).toBe('d-starter-es');
 	});
 });

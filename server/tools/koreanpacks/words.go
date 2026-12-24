@@ -393,8 +393,8 @@ const (
 // meaningStats counts one meaning pack.
 type meaningStats struct {
 	words, senses, glosses, none, fromDefinition, longLemma, dropped, cut, longWord int
-	// romanized, noEquivalent and repeated are the senses pruneSenses left out.
-	romanized, noEquivalent, repeated int
+	// romanized, noEquivalent, repeated and covered are the senses pruneSenses left out.
+	romanized, noEquivalent, repeated, covered int
 }
 
 // meanings makes a meaning pack's lines: per sense, the equivalent in

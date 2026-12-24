@@ -23,23 +23,23 @@ krdict export of 2026-06-19, https://github.com/spellcheck-ko/korean-dict-nikl a
 
 ## krdict-en
 
-- words: 31, senses: 103, meanings: 165
+- words: 31, senses: 100, meanings: 161
 - words without an equivalent: 0
 - senses with no lemma, from the translated definition's first clause: 0
 - senses whose lemma has more than six words (review candidates): 3
 - meanings left out (over 300 characters or a control character): 0; cut past the limits: 1
 - words over 100 characters left out: 0
 - overrides applied: 0
-- senses left out, after the overrides: only the headword's romanization 7, only "no equivalent expression" 0, the same as an earlier sense 11
+- senses left out, after the overrides: only the headword's romanization 7, only "no equivalent expression" 0, the same as an earlier sense 8, only glosses an earlier sense gives 6
 
 ## krdict-es
 
-- words: 31, senses: 94, meanings: 138
+- words: 31, senses: 89, meanings: 130
 - words without an equivalent: 0
 - senses with no lemma, from the translated definition's first clause: 0
 - senses whose lemma has more than six words (review candidates): 1
 - meanings left out (over 300 characters or a control character): 0; cut past the limits: 1
 - words over 100 characters left out: 0
 - overrides applied: 0
-- senses left out, after the overrides: only the headword's romanization 0, only "no equivalent expression" 3, the same as an earlier sense 24
+- senses left out, after the overrides: only the headword's romanization 0, only "no equivalent expression" 3, the same as an earlier sense 24, only glosses an earlier sense gives 5
 

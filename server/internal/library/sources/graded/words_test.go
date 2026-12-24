@@ -29,6 +29,9 @@ var wordPacks = map[string][]string{
 	"ru": {"ru-words", "ru-forms"},
 	"pt": {"pt-words", "pt-forms"},
 	"ms": {"enwiktionary-ms-en", "ms-en-ai", "ms-forms"},
+	"es": {"es-words", "es-forms"},
+	"lt": {"lt-words", "lt-words-ai", "lt-forms", "lt-forms-ai"},
+	"ko": {"ko-words"},
 }
 
 // nopCloser is a writer whose Close does nothing (the file is closed on its own).
@@ -133,7 +136,9 @@ func importWords(t *testing.T, sqlDB *sql.DB, language string, texts []string) {
 	}
 }
 
-func isForms(id string) bool { return strings.HasSuffix(id, "-forms") }
+func isForms(id string) bool {
+	return strings.HasSuffix(id, "-forms") || strings.Contains(id, "-forms-")
+}
 
 func boolInt(b bool) int {
 	if b {

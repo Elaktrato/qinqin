@@ -7,9 +7,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - Chinese characters take their everyday reading first only once the Chinese dictionary is imported again:
   reinstall CC-CEDICT under Packs (or run `qinqin seed`) after the update.
+- The pictures of the Korean Starter words come with the picture packs built into the image (`images-openmoji`,
+  `images-mulberry`), which a server installs on its first start and never refreshes by itself: on a server that was
+  running before the update, run `qinqin seed` (Docker: `docker compose exec qinqin qinqin seed`) so the Korean words
+  get their pictures.
 
 ## New
 
+- **Starter mode for Spanish (#207).** A Spanish workspace now gets Starter mode and its offer on Home: the 151
+  everyday words of the Spanish of Spain with pictures (coche, zumo, móvil, patata …). Each card shows the picture and
+  the noun with its article, so you learn its gender with it (el gato, la casa, las gafas, and el agua, as Spanish says
+  it), then the word with the picture as a hint, then the normal card; the IPA stays on the back. The words come from
+  the Spanish dictionary packs (`es-words` with `enwiktionary-es-en` or `dewiktionary-es-de`).
 - **Specialised courses and a courses overview.** **Courses** now opens an overview with one card per course of your
   workspace's language: the base course (the course you had) first, then specialised courses for one situation or
   use, which mix words, grammar, notes and dialogues. Your progress in the base course stays as it was. Cards have room
@@ -25,9 +34,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   study (the 68 the polite-form drill knows and every word in -하다): type the polite (해요체) or formal (합니다체)
   present or past, or, switched on in Settings, the connecting forms -고 and -아서/-어서 (먹고, 먹어서). Letters typed
   one by one count as the syllables they spell.
-- **Easy reading in German, Russian, Portuguese and Malay.** The Reader's graded readers now have fifteen short texts in
-  each of these languages, five at each of A1, A2 and B1: stories, dialogues and simple texts about everyday life
-  (a bakery, the doctor, sorting rubbish, the Moscow metro, a dacha weekend, a Lisbon café, the Santos Populares, Hari Raya, durian),
+- **Easy reading in German, Russian, Portuguese, Malay, Spanish, Lithuanian and Korean.** The Reader's graded readers now
+  have fifteen short texts in each of these languages, five at each of A1, A2 and B1 (Korean: ten, at the Beginner and
+  Intermediate levels): stories, dialogues and simple texts about everyday life
+  (a bakery, the doctor, sorting rubbish, the Moscow metro, a dacha weekend, a Lisbon café, the Santos Populares, Hari Raya, durian, free tapas in Granada, the Camino de Santiago, Joninės, the Curonian Spit, kimjang, Chuseok),
   each checked against the language's word levels, with the few harder words explained. Open them from the **Graded**
   tile. Written for qinqin and reviewed by agents acting as native teachers, not yet by a person.
 - **German grammar explained in English.** The 109 German grammar lessons (≈ A1–B2), until now explained only in
@@ -293,6 +303,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixes
 
+- Testing Korean as a new learner: Setup's "I know some already", Settings → What you already know, the level check
+  and a study plan now start on a language's word levels, not on its characters (a Korean learner was offered only
+  the education Hanja); Korean has the South Korean flag instead of a globe; and pointing inside a Korean word in the Reader or the browser add-on looks up the whole word (교 of
+  학교에서 showed 교, 었 of 먹었습니다 nothing; now 학교 and 먹다). The Korean word levels' chip on cards, in search, in
+  the popup and on the word page is short ("Korean Beginner"), no longer the whole "Korean levels (Basic Korean
+  Dictionary, not TOPIK)", which still names the list in Settings and on the Sources page. From the next build of the
+  Korean meaning packs (`krdict-en`, `krdict-es`), a sense that only repeats meanings an earlier one gives is left out
+  (커피 showed "coffee" twice).
 - Testing Malay as a new learner: Setup no longer offers Chinese and Japanese "(no dictionary installed)" on a server
   where the administrator installed neither; Malay has the Malaysian flag; a pasted text starts a new chapter at
   "Bab 1", "Kapitel 1", "Глава 1", "Capítulo 1", "1 skyrius", "Poglavlje 1" and "제1장" too (the hint no longer shows
@@ -301,6 +319,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   against a short stroke more than against a long one, so a stroke like the second of 着 is accepted about 19 times in
   20 instead of 8 in 10. A stroke drawn backwards or out of order is still not accepted, and two dots drawn in one
   motion (兴, 学) are still not taken for one. This holds for Chinese, Japanese and Korean Hanja writing alike.
+- **Spanish dictionary (#207).** The object pronouns *lo*, *les* and *os* are words of the dictionary, and *me*, *te*,
+  *nos*, *la*, *los* and *las* show their object meanings (*me*: "me (direct/indirect object), myself", „mich, mir“);
+  escribir's table no longer offers Argentina's *escripto* (nor the other forms of the Americas only, such as
+  *descripto*); every ≈ A1–A2 word has a German meaning (*en* „in, an, auf“, *muy* „sehr“, *olvidar* „vergessen“,
+  *quién* „wer?“ and some eighty others); the sentence packs say "an English translation". Words take Madrid's
+  pronunciation, not Andalusia's (*el* /el/, *estar* /esˈtaɾ/), and the ≈ A1–A2 words lose about 470 rare meanings
+  that crowded their cards (*mayo* "maypole", *abuelo* "loose tufts of hair"). The level list is called "Spanish
+  levels (estimated)". The Spanish packs need a rebuild.
+- **Search and lookup order.** Searching a meaning lists the words with that meaning on its own first: `hello` finds
+  Spanish *hola* before *ese* "(Mexico, informal) hello". A search for an inflected form finds its word first (`comí`:
+  *comer*, `hablábamos`: *hablar*), and the Reader shows *hermana* "sister" before *hermano*'s feminine. The course
+  widget on Home writes its numbers with thousands separators.
 - The Reader's Deck button offers every deck even when the decks arrive a moment after the word's popup opens (a course
   lesson's deck just before you opened the Reader); before, it could add the word straight to General.
 - **What a new learner meets first, in every language.** Chinese characters take their everyday reading and meaning
