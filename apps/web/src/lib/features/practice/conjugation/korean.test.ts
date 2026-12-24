@@ -1,0 +1,66 @@
+// The conjugation drill in Korean (docs/contracts/conjugation/tables.json `korean`): the families and defaults, the
+// forms by class, a studied word's class, the typed check and the slots asked.
+import { describe, expect, it } from 'vitest';
+import fixture from '../../../../../../../docs/contracts/conjugation/tables.json';
+import { KOREAN_FAMILIES, conjugationFamiliesOf, enabledFamilies } from '#lib/exercises/conjugationSettings.ts';
+import type { VerbClass } from '../politeForms/conjugate';
+import { koreanClassOf, koreanForms, koreanWord } from './korean';
+import { checkTableTyped } from './tables';
+import { loadKoreanDrillData } from '../grammarData/korean';
+
+const ko = fixture.korean;
+
+describe('conjugation in Korean (docs/contracts/conjugation/tables.json korean)', () => {
+	it('lists the contract families and defaults', () => {
+		expect([...KOREAN_FAMILIES]).toEqual(ko.families);
+		expect(conjugationFamiliesOf('ko')).toEqual(ko.families);
+		expect(enabledFamilies({}, 'ko')).toEqual(ko.defaults);
+	});
+
+	for (const c of ko.forms) {
+		it(`forms: ${c.verb} (${c.class})`, () => {
+			expect(koreanForms(c.verb, c.class as VerbClass)).toEqual(c.forms);
+		});
+	}
+
+	for (const c of ko.classOf) {
+		it(`class: ${c.name}`, () => {
+			const listed = new Map(Object.entries(c.listed) as [string, VerbClass][]);
+			expect(koreanClassOf(c.written, listed)).toBe(c.class);
+		});
+	}
+
+	for (const c of ko.check) {
+		it(`check: ${c.name}`, () => {
+			expect(checkTableTyped('ko', c.typed, c.forms)).toBe(c.verdict);
+		});
+	}
+
+	for (const c of ko.words) {
+		it(`word: ${c.name}`, () => {
+			const w = koreanWord(1, c.verb, c.class as VerbClass, c.families, '');
+			if (c.expect === null) {
+				expect(w).toBeNull();
+				return;
+			}
+			const slots = Object.fromEntries(
+				Object.entries(w?.tenses ?? {}).map(([family, rows]) => [family, rows.map((r) => r.person)])
+			);
+			expect(slots).toEqual(c.expect);
+			expect(w?.language).toBe('ko');
+		});
+	}
+});
+
+describe('the Korean drill data', () => {
+	it('gives every listed verb its forms', async () => {
+		const data = await loadKoreanDrillData('ko');
+		expect(data?.verbs.length).toBeGreaterThan(60);
+		for (const v of data?.verbs ?? []) {
+			const forms = koreanForms(v.verb, v.class);
+			expect(forms, v.verb).not.toBeNull();
+			// The polite forms are the polite-form drill's own (grammarData/ko.json).
+			expect(forms?.polite, v.verb).toEqual({ present: v.present, past: v.past });
+		}
+	});
+});

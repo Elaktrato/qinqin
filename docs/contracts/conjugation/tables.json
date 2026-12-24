@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "conjugation/tables",
- "note": "The conjugation drill in a language with conjugation tables (web only: apps/web/src/lib/features/practice/conjugation/tables.ts, lib/exercises/conjugationSettings.ts). families: per language (primary subtag) the tenses Settings lists, in order, and those on at the start (the workspace-settings key conjugation.families, settings.json's rules). check: a typed answer in a language against a cell's forms (the first is shown): canonical, accepted (another form of the cell) or wrong; compared without case, with white space collapsed, without a final . or !, without the in-word marks the language's profile folds (Russian stress marks, ё as е; Lithuanian accent marks); Spanish and Portuguese accents and the letters' own marks (ė, ü) count. words: an entry (written, readings, attrs) with the tenses switched on, and the tenses and persons the drill asks (a Portuguese vós is folded, never asked; a tense not switched on, or a word that is not a verb, gives none: null). questions: the person and the mode of the next question of a verb × tense from the number of the item's answers and the last grade (recognise first and after a wrong answer, produce otherwise; produce only when every person has the same form).",
+ "note": "The conjugation drill in a language with conjugation tables (web only: apps/web/src/lib/features/practice/conjugation/tables.ts, lib/exercises/conjugationSettings.ts). families: per language (primary subtag) the tenses Settings lists, in order, and those on at the start (the workspace-settings key conjugation.families, settings.json's rules). check: a typed answer in a language against a cell's forms (the first is shown): canonical, accepted (another form of the cell) or wrong; compared without case, with white space collapsed, without a final . or !, without the in-word marks the language's profile folds (Russian stress marks, ё as е; Lithuanian accent marks); Spanish and Portuguese accents and the letters' own marks (ė, ü) count. words: an entry (written, readings, attrs) with the tenses switched on, and the tenses and persons the drill asks (a Portuguese vós is folded, never asked; a tense not switched on, or a word that is not a verb, gives none: null). questions: the person and the mode of the next question of a verb × tense from the number of the item's answers and the last grade (recognise first and after a wrong answer, produce otherwise; produce only when every person has the same form). korean: the Korean drill (conjugation/korean.ts), forms built by rule from a verb's class (politeForms/conjugate.ts, the classes of grammarData/ko.json): families and defaults; forms: per family the slots asked in turn (polite 해요체 and formal 합니다체: present, past; connective: and -고, so -아서/-어서), the formal present -ㅂ니다 after a vowel or for a dropped final ㄹ, else -습니다, the formal past the polite past with -습니다 for -어요; classOf: the listed class, else 하 for a word in -하다, else none (null, not asked); check: compared as jamo, without spaces and a final . or !, so a typed form in compatibility jamo or split syllables is the same; words: the slots asked with the families switched on (none switched on: null).",
  "families": {
   "de": {
    "families": [
@@ -448,5 +448,420 @@
    "person": "2s",
    "mode": "produce"
   }
- ]
+ ],
+ "korean": {
+  "families": [
+   "polite",
+   "formal",
+   "connective"
+  ],
+  "defaults": [
+   "polite",
+   "formal"
+  ],
+  "forms": [
+   {
+    "verb": "먹다",
+    "class": "regular",
+    "forms": {
+     "polite": {
+      "present": "먹어요",
+      "past": "먹었어요"
+     },
+     "formal": {
+      "present": "먹습니다",
+      "past": "먹었습니다"
+     },
+     "connective": {
+      "and": "먹고",
+      "so": "먹어서"
+     }
+    }
+   },
+   {
+    "verb": "가다",
+    "class": "regular",
+    "forms": {
+     "polite": {
+      "present": "가요",
+      "past": "갔어요"
+     },
+     "formal": {
+      "present": "갑니다",
+      "past": "갔습니다"
+     },
+     "connective": {
+      "and": "가고",
+      "so": "가서"
+     }
+    }
+   },
+   {
+    "verb": "보다",
+    "class": "regular",
+    "forms": {
+     "polite": {
+      "present": "봐요",
+      "past": "봤어요"
+     },
+     "formal": {
+      "present": "봅니다",
+      "past": "봤습니다"
+     },
+     "connective": {
+      "and": "보고",
+      "so": "봐서"
+     }
+    }
+   },
+   {
+    "verb": "마시다",
+    "class": "regular",
+    "forms": {
+     "polite": {
+      "present": "마셔요",
+      "past": "마셨어요"
+     },
+     "formal": {
+      "present": "마십니다",
+      "past": "마셨습니다"
+     },
+     "connective": {
+      "and": "마시고",
+      "so": "마셔서"
+     }
+    }
+   },
+   {
+    "verb": "살다",
+    "class": "ㄹ",
+    "forms": {
+     "polite": {
+      "present": "살아요",
+      "past": "살았어요"
+     },
+     "formal": {
+      "present": "삽니다",
+      "past": "살았습니다"
+     },
+     "connective": {
+      "and": "살고",
+      "so": "살아서"
+     }
+    }
+   },
+   {
+    "verb": "공부하다",
+    "class": "하",
+    "forms": {
+     "polite": {
+      "present": "공부해요",
+      "past": "공부했어요"
+     },
+     "formal": {
+      "present": "공부합니다",
+      "past": "공부했습니다"
+     },
+     "connective": {
+      "and": "공부하고",
+      "so": "공부해서"
+     }
+    }
+   },
+   {
+    "verb": "덥다",
+    "class": "ㅂ",
+    "forms": {
+     "polite": {
+      "present": "더워요",
+      "past": "더웠어요"
+     },
+     "formal": {
+      "present": "덥습니다",
+      "past": "더웠습니다"
+     },
+     "connective": {
+      "and": "덥고",
+      "so": "더워서"
+     }
+    }
+   },
+   {
+    "verb": "돕다",
+    "class": "ㅂ",
+    "forms": {
+     "polite": {
+      "present": "도와요",
+      "past": "도왔어요"
+     },
+     "formal": {
+      "present": "돕습니다",
+      "past": "도왔습니다"
+     },
+     "connective": {
+      "and": "돕고",
+      "so": "도와서"
+     }
+    }
+   },
+   {
+    "verb": "듣다",
+    "class": "ㄷ",
+    "forms": {
+     "polite": {
+      "present": "들어요",
+      "past": "들었어요"
+     },
+     "formal": {
+      "present": "듣습니다",
+      "past": "들었습니다"
+     },
+     "connective": {
+      "and": "듣고",
+      "so": "들어서"
+     }
+    }
+   },
+   {
+    "verb": "짓다",
+    "class": "ㅅ",
+    "forms": {
+     "polite": {
+      "present": "지어요",
+      "past": "지었어요"
+     },
+     "formal": {
+      "present": "짓습니다",
+      "past": "지었습니다"
+     },
+     "connective": {
+      "and": "짓고",
+      "so": "지어서"
+     }
+    }
+   },
+   {
+    "verb": "모르다",
+    "class": "르",
+    "forms": {
+     "polite": {
+      "present": "몰라요",
+      "past": "몰랐어요"
+     },
+     "formal": {
+      "present": "모릅니다",
+      "past": "몰랐습니다"
+     },
+     "connective": {
+      "and": "모르고",
+      "so": "몰라서"
+     }
+    }
+   },
+   {
+    "verb": "쓰다",
+    "class": "으",
+    "forms": {
+     "polite": {
+      "present": "써요",
+      "past": "썼어요"
+     },
+     "formal": {
+      "present": "씁니다",
+      "past": "썼습니다"
+     },
+     "connective": {
+      "and": "쓰고",
+      "so": "써서"
+     }
+    }
+   },
+   {
+    "verb": "바쁘다",
+    "class": "으",
+    "forms": {
+     "polite": {
+      "present": "바빠요",
+      "past": "바빴어요"
+     },
+     "formal": {
+      "present": "바쁩니다",
+      "past": "바빴습니다"
+     },
+     "connective": {
+      "and": "바쁘고",
+      "so": "바빠서"
+     }
+    }
+   },
+   {
+    "verb": "그렇다",
+    "class": "ㅎ",
+    "forms": {
+     "polite": {
+      "present": "그래요",
+      "past": "그랬어요"
+     },
+     "formal": {
+      "present": "그렇습니다",
+      "past": "그랬습니다"
+     },
+     "connective": {
+      "and": "그렇고",
+      "so": "그래서"
+     }
+    }
+   },
+   {
+    "verb": "되다",
+    "class": "regular",
+    "forms": {
+     "polite": {
+      "present": "돼요",
+      "past": "됐어요"
+     },
+     "formal": {
+      "present": "됩니다",
+      "past": "됐습니다"
+     },
+     "connective": {
+      "and": "되고",
+      "so": "돼서"
+     }
+    }
+   },
+   {
+    "verb": "쉬다",
+    "class": "regular",
+    "forms": {
+     "polite": {
+      "present": "쉬어요",
+      "past": "쉬었어요"
+     },
+     "formal": {
+      "present": "쉽니다",
+      "past": "쉬었습니다"
+     },
+     "connective": {
+      "and": "쉬고",
+      "so": "쉬어서"
+     }
+    }
+   }
+  ],
+  "classOf": [
+   {
+    "name": "listed",
+    "written": "덥다",
+    "listed": {
+     "덥다": "ㅂ"
+    },
+    "class": "ㅂ"
+   },
+   {
+    "name": "a listed class wins over -하다",
+    "written": "하다",
+    "listed": {
+     "하다": "하"
+    },
+    "class": "하"
+   },
+   {
+    "name": "a word in -하다 not listed",
+    "written": "운동하다",
+    "listed": {},
+    "class": "하"
+   },
+   {
+    "name": "another word not listed",
+    "written": "걷다",
+    "listed": {},
+    "class": null
+   }
+  ],
+  "check": [
+   {
+    "name": "exact",
+    "typed": "먹었어요",
+    "forms": [
+     "먹었어요"
+    ],
+    "verdict": "canonical"
+   },
+   {
+    "name": "spaces and a final full stop",
+    "typed": " 먹었 어요. ",
+    "forms": [
+     "먹었어요"
+    ],
+    "verdict": "canonical"
+   },
+   {
+    "name": "split jamo",
+    "typed": "ㅁㅓㄱㅇㅓㅆㅇㅓㅇㅛ",
+    "forms": [
+     "먹었어요"
+    ],
+    "verdict": "canonical"
+   },
+   {
+    "name": "a regular form of an irregular verb",
+    "typed": "덥어요",
+    "forms": [
+     "더워요"
+    ],
+    "verdict": "wrong"
+   },
+   {
+    "name": "the other tense",
+    "typed": "먹어요",
+    "forms": [
+     "먹었어요"
+    ],
+    "verdict": "wrong"
+   }
+  ],
+  "words": [
+   {
+    "name": "defaults",
+    "verb": "먹다",
+    "class": "regular",
+    "families": [
+     "polite",
+     "formal"
+    ],
+    "expect": {
+     "polite": [
+      "present",
+      "past"
+     ],
+     "formal": [
+      "present",
+      "past"
+     ]
+    }
+   },
+   {
+    "name": "connective only",
+    "verb": "듣다",
+    "class": "ㄷ",
+    "families": [
+     "connective"
+    ],
+    "expect": {
+     "connective": [
+      "and",
+      "so"
+     ]
+    }
+   },
+   {
+    "name": "no family switched on",
+    "verb": "먹다",
+    "class": "regular",
+    "families": [],
+    "expect": null
+   }
+  ]
+ }
 }

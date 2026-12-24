@@ -1,12 +1,12 @@
 <script lang="ts">
-	// One conjugation question of a table language (./tables.ts): the verb with its meaning and the tense, then either
+	// One conjugation question of a table language (./tables.ts) or of Korean (./korean.ts, a slot label in place of the
+	// pronoun): the verb with its meaning and the tense, then either
 	// the person's pronoun with a gap and the form to type (Enter checks it, "Show choices" swaps the field for four
 	// forms) or a form shown and the persons to choose from. The component stays mounted across items: the field keeps
 	// its focus, read-only after an answer, so the phone keyboard stays up and Enter moves on. Russian and Lithuanian
 	// forms are shown with their stress drawn over the vowel (StressedText), as on the word page.
 	import { tick } from 'svelte';
 	import StressedText from '#lib/components/StressedText.svelte';
-	import { tenseLabel } from '#lib/entry/tenseLabels.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { hasInWordReadings } from '#lib/languages/profiles.ts';
@@ -15,11 +15,11 @@
 	import type { DrillQuestionProps } from '../types';
 	import type { Verdict } from './check';
 	import { submitsAnswer } from './ime';
+	import { familyLabelOf, slotLabelOf } from './labels';
 	import {
 		checkTableTyped,
 		foldTyped,
 		formsOf,
-		pronounOf,
 		tableProduceChoices,
 		tableRecogniseChoices,
 		type TableItemData
@@ -33,7 +33,9 @@
 	const stressed = $derived(hasInWordReadings(word.language));
 	const forms = $derived(formsOf(word, data.tense, data.person));
 	const shown = $derived(forms[0] ?? '');
-	const pronoun = $derived(pronounOf(word.language, data.person));
+	const pronoun = $derived(slotLabelOf(word.language, data.person));
+	// Korean asks a speech level's tense or an ending, not a person.
+	const korean = $derived(word.language === 'ko');
 
 	let typed = $state('');
 	let composing = $state(false);
@@ -98,7 +100,7 @@
 		else check();
 	}
 
-	const pronounLabel = (person: string) => pronounOf(word.language, person as TableItemData['person']);
+	const pronounLabel = (person: string) => slotLabelOf(word.language, person);
 </script>
 
 {#snippet inWord(text: string)}{#if stressed}<StressedText
@@ -109,7 +111,7 @@
 <div class="word">
 	<p class="prompt" {lang} aria-label={t('practice.conjugation.dictionaryForm')}>{@render inWord(word.written)}</p>
 	{#if word.gloss}<p class="gloss">{word.gloss}</p>{/if}
-	<p class="tense" data-testid="conjugation-tense">{tenseLabel(word.language, data.tense)}</p>
+	<p class="tense" data-testid="conjugation-tense">{familyLabelOf(word.language, data.tense)}</p>
 </div>
 
 {#if data.mode === 'produce'}
@@ -166,10 +168,10 @@
 		</div>
 	{/if}
 {:else}
-	<p class="ask">{t('practice.conjugation.recognisePerson')}</p>
+	<p class="ask">{korean ? t('practice.conjugation.recognise') : t('practice.conjugation.recognisePerson')}</p>
 	<p class="form" {lang}>{@render inWord(shown)}</p>
 	<ChoiceGrid
-		label={t('practice.conjugation.personsLabel')}
+		label={korean ? t('practice.conjugation.choicesLabel') : t('practice.conjugation.personsLabel')}
 		choices={recognise.options.map((option) => ({ value: option, label: pronounLabel(option) }))}
 		{answered}
 		right={picked !== '' && recognise.right.includes(picked) ? picked : (recognise.right[0] ?? null)}
@@ -181,7 +183,9 @@
 
 {#if answered && verdict !== null}
 	<p class="verdict" class:wrong={verdict === 'wrong'} role="status">
-		{#if verdict === 'wrong' && data.mode === 'recognise'}
+		{#if verdict === 'wrong' && data.mode === 'recognise' && korean}
+			{t('practice.conjugation.wrongForm', { form: recognise.right.map(pronounLabel).join(' / ') })}
+		{:else if verdict === 'wrong' && data.mode === 'recognise'}
 			{t('practice.conjugation.wrongPerson', { pronoun: recognise.right.map(pronounLabel).join(' / ') })}
 		{:else if verdict === 'wrong'}
 			{t('practice.conjugation.wrong', { answer: stripReading(word.language, shown) })}

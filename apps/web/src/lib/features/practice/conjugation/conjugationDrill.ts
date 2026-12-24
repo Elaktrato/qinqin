@@ -2,18 +2,20 @@
 // learner studies. An item is word × form family (`<entryId>:<family>`); the workspace setting `conjugation` chooses
 // the families. Japanese: the server conjugates (POST /api/drills/conjugation/words). German, Spanish, Portuguese,
 // Russian and Lithuanian: the family is a tense of the entry's conjugation table (./tables.ts, conjugation/tables.json).
+// Korean: a speech level or the connecting forms, conjugated by rule (./korean.ts).
 
 import { loadEntryBases } from '#lib/api/entryBases.ts';
-import { tenseLabel } from '#lib/entry/tenseLabels.ts';
-import type { Tense } from '#lib/entry/inflection.ts';
 import { t } from '#lib/i18n/index.ts';
 import { enabledFamilies, isConjugationFamily, tableLanguage } from '#lib/exercises/conjugationSettings.ts';
+import { loadKoreanDrillData } from '../grammarData/korean';
+import type { VerbClass } from '../politeForms/conjugate';
 import { drillAppliesTo } from '../applies';
 import { drillGloss, loadRomanceDrillData, romanceSkipped } from '../grammarData/romance';
 import type { DrillContext, DrillDef, DrillItem } from '../types';
 import Question from './Question.svelte';
 import { CONJUGATION_DRILL, conjugationItems, studiedEntryIds, type ConjugationItemData } from './items';
-import { familyLabel } from './labels';
+import { koreanClassOf, koreanWord } from './korean';
+import { familyLabel, familyLabelOf } from './labels';
 import { tableItems, tableWord, type TableItemData, type TableWord } from './tables';
 import { loadConjugationWords } from './words';
 
@@ -44,6 +46,27 @@ async function tableLanguageItems({ session, workspace, history }: DrillContext)
 	return tableItems(ids, words, families, history.drillAnswers ?? []);
 }
 
+async function koreanItems({ session, workspace, history }: DrillContext): Promise<DrillItem[]> {
+	const language = workspace.language;
+	const families = enabledFamilies(workspace.settings, language);
+	const ids = studiedEntryIds(history);
+	if (families.length === 0 || ids.length === 0) return [];
+	const data = await loadKoreanDrillData(language);
+	const listed = new Map<string, VerbClass>((data?.verbs ?? []).map((v) => [v.verb, v.class]));
+	const bases = await loadEntryBases(session.caches.entryBases, ids);
+	const words = new Map<number, TableWord>();
+	for (const id of ids) {
+		const base = bases.get(id);
+		const cls = base === undefined ? null : koreanClassOf(base.written, listed);
+		if (base === undefined || cls === null) continue;
+		const word = koreanWord(id, base.written, cls, families, drillGloss(language, base.glosses));
+		if (word !== null) words.set(id, word);
+	}
+	return tableItems(ids, words, families, history.drillAnswers ?? []);
+}
+
+const korean = (language: string) => language.trim().toLowerCase().split(/[-_]/)[0] === 'ko';
+
 export const conjugationDrill: DrillDef = {
 	id: CONJUGATION_DRILL,
 	icon: 'repeat',
@@ -54,15 +77,21 @@ export const conjugationDrill: DrillDef = {
 		return t('practice.conjugation.description');
 	},
 	describe: (language) =>
-		tableLanguage(language) === null
-			? t('practice.conjugation.description')
-			: t('practice.conjugation.descriptionTables'),
+		korean(language)
+			? t('practice.conjugation.descriptionKo')
+			: tableLanguage(language) === null
+				? t('practice.conjugation.description')
+				: t('practice.conjugation.descriptionTables'),
 	appliesTo: drillAppliesTo(CONJUGATION_DRILL),
-	items: (ctx) => (tableLanguage(ctx.workspace.language) === null ? japaneseItems(ctx) : tableLanguageItems(ctx)),
+	items: (ctx) => {
+		const language = ctx.workspace.language;
+		if (korean(language)) return koreanItems(ctx);
+		return tableLanguage(language) === null ? japaneseItems(ctx) : tableLanguageItems(ctx);
+	},
 	label: (item) => {
 		const data = item.data as ConjugationItemData | TableItemData | undefined;
 		if (data === undefined) return item.key;
-		if ('kind' in data) return `${data.word.written} · ${tenseLabel(data.word.language, data.tense as Tense)}`;
+		if ('kind' in data) return `${data.word.written} · ${familyLabelOf(data.word.language, data.tense)}`;
 		return `${data.word.written} · ${familyLabel(data.family)}`;
 	},
 	question: Question
