@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {"word":"그렇다","reading":"그러타","key":"krdict:61178","senses":[["so","solch"],["gleich"]]},
+    {"word":"배","reading":"배","key":"krdict:29729","senses":[["das Schiff","das Boot"]]},
+    {"word":"배","reading":"배","key":"krdict:31454","senses":[["die Birne"]]},
+    {"word":"배","reading":"배","key":"krdict:58079","senses":[["(Zählwort für Gläser)","das Glas"],["der Pokal","die Trophäe"]]},
+    {"word":"사랑","reading":"사랑","key":"krdict:66649","senses":[["die Liebe"],["die Fürsorge","die Liebe"]]},
+    {"word":"학교","reading":"학꾜","key":"krdict:73276","senses":[["die Schule"]]}
+  ]
+}
