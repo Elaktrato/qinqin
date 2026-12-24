@@ -891,8 +891,9 @@ German or Croatian line:
 
 - `en-words` (language-only, no meanings): every word with its British IPA as its reading (type `ipa`: Received
   Pronunciation, else a UK line, else an untagged one; a phonemic line before a phonetic one; regional accents never),
-  the American IPA as the attr `ipaUS` when it differs, its part of speech, and the attrs `variety` (`US`: an American
-  spelling or a word used only in North America) and `spelling` (the British headword of an American spelling:
+  the American IPA as the attr `ipaUS` when it differs (a word Wiktionary gives only an American IPA has only `ipaUS`; a
+  part of speech without sounds takes those of another part of speech of the word), its part of speech, and the attrs
+  `variety` (`US`: an American spelling or a word used only in North America) and `spelling` (the British headword of an American spelling:
   *color* leads to *colour*). Where Wiktionary keeps a word's meanings on its American spelling (*color*, with
   *colour* "Commonwealth standard spelling of color"), the British spelling takes them and the American one becomes
   its US spelling. A spelling of one sense (*storey*, a floor, for *story*) takes only that sense, and

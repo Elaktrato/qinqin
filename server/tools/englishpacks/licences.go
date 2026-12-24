@@ -39,7 +39,8 @@ func wordsManifest(version string) packkit.Manifest {
 		ID: idWords, Name: "English words (Wiktionary)", Version: version, Type: "dictionary",
 		Language: "en", License: "CC BY-SA 4.0", Format: "json",
 		Attribution: enCredit,
-		Notice: "English words with their part of speech, British IPA (Received Pronunciation) and, where it differs, American IPA, " +
+		Notice: "English words with their part of speech, British IPA (Received Pronunciation) and, where it differs, American IPA (a word " +
+			"Wiktionary gives only an American IPA has only that), " +
 			"and labels for American words and spellings, from [English Wiktionary](" + enWiktURL + ") via [kaikki.org](" + kaikkiURL +
 			"), shared under [CC BY-SA 4.0](" + packkit.BySA4URI + "). This pack holds no meanings: the meaning packs of one " +
 			"language each (enwiktionary-en-en, dewiktionary-en-de, enwiktionary-en-hr) add them. qinqin teaches British English: " +

@@ -59,7 +59,8 @@ type altPage struct {
 type wordStats struct {
 	formPages, altPages, lemmas, merged int
 	britishSpellings, usSpellings       int
-	spellingKept, spellingJoined        int // spelling pages of a word that has an entry of its own: left as it is, joined
+	spellingKept, spellingJoined        int
+	ipaShared                           int // entries that took the IPA of another part of speech of their word // spelling pages of a word that has an entry of its own: left as it is, joined
 	britishMissed, usMissed             []string
 	usOnly                              int
 	ipaRP, ipaUSOnly, ipaNone           int
@@ -260,6 +261,12 @@ func pickIPA(sounds []kSound) (rp, us string) {
 			}
 			if v > bs {
 				b, bs = s.IPA, v
+			}
+		}
+		// "/pleɪ̯/ [pɫ̥eɪ̯ ~ pʰɫeɪ̯]": one line with both transcriptions keeps the phonemic one.
+		if strings.HasPrefix(b, "/") {
+			if i := strings.Index(b[1:], "/"); i >= 0 {
+				b = b[:i+2]
 			}
 		}
 		return b
@@ -538,6 +545,20 @@ func (lx *lexicon) finish() {
 	slices.SortStableFunc(lx.lemmas, func(a, b *lemma) int {
 		return cmp.Or(cmp.Compare(strings.ToLower(a.word), strings.ToLower(b.word)), cmp.Compare(a.word, b.word), cmp.Compare(a.pos, b.pos))
 	})
+	// Wiktionary often gives the sounds on one part of speech only (fight the verb, not the noun): the others of the
+	// same word take them.
+	sounds := map[string][2]string{}
+	for _, l := range lx.lemmas {
+		if _, ok := sounds[l.word]; !ok && (l.ipa != "" || l.ipaUS != "") {
+			sounds[l.word] = [2]string{l.ipa, l.ipaUS}
+		}
+	}
+	for _, l := range lx.lemmas {
+		if s, ok := sounds[l.word]; ok && l.ipa == "" && l.ipaUS == "" {
+			l.ipa, l.ipaUS = s[0], s[1]
+			lx.st.ipaShared++
+		}
+	}
 	out := lx.lemmas[:0]
 	for _, l := range lx.lemmas {
 		l.key = wpKey(l.word, l.pos)
