@@ -11,51 +11,72 @@ de	ängstlich	0	1F628	100	manual	pictures review: ängstlich = fearful face
 de	Ankunft	0	1F6EC	100	manual	pictures review: Ankunft = airplane arrival
 de	Anruf	0	1F4F2	100	manual	pictures review: Anruf = mobile phone with arrow
 de	anrufen	0	1F4DE	100	manual	pictures review: anrufen = telephone receiver
+de	Apfel	0	1F34E	100	manual	German Starter: apple
 de	Ärger	0	1F92C	100	manual	pictures review: Ärger = face with symbols on mouth
 de	ärgern	0	1F620	100	manual	pictures review: ärgern = angry face
 de	Ärztin	0	1F469-200D-2695-FE0F	100	manual	pictures review: Ärztin = woman health worker
 de	aua	0	1F915	100	manual	pictures review: aua = face with head-bandage
 de	Aufzug	0	1F6D7	100	manual	pictures review: Aufzug = elevator
+de	Auge	0	1F441	100	manual	German Starter: eye
 de	Ausgang	0	E10D	100	manual	pictures review: Ausgang = exit
 de	Auskunft	0	2139	100	manual	pictures review: Auskunft = information
 de	Ausweis	0	1FAAA	100	manual	pictures review: Ausweis = identification card
+de	Auto	0	1F697	100	manual	German Starter: car
 de	Autobahn	0	1F6E3	100	manual	pictures review: Autobahn = motorway
+de	Baby	0	1F476	100	manual	German Starter: baby
 de	Bad	0	1F6C1	100	manual	pictures review: Bad = bathtub
 de	Badeanzug	0	1FA71	100	manual	pictures review: Badeanzug = one-piece swimsuit
 de	baden	0	1F6C0	100	manual	pictures review: baden = person taking bath
 de	Badewanne	0	1F6C1	100	manual	pictures review: Badewanne = bathtub
 de	Badezimmer	0	1F6C1	100	manual	pictures review: Badezimmer = bathtub
 de	Bahn	0	1F686	100	manual	pictures review: Bahn = train
+de	Bahnhof	0	1F689	100	manual	German Starter: railway station
+de	Ball	0	26BD	100	manual	German Starter: ball
 de	Ballon	0	1F388	100	manual	pictures review: Ballon = balloon
+de	Banane	0	1F34C	100	manual	German Starter: banana
+de	Bär	0	1F43B	100	manual	German Starter: bear
 de	Bart	0	1F9D4-200D-2642-FE0F	100	manual	pictures review: Bart = man: beard
 de	Basketball	0	1F3C0	100	manual	pictures review: Basketball = basketball
 de	Batterie	0	1F50B	100	manual	pictures review: Batterie = battery
 de	bauen	0	1F3D7	100	manual	pictures review: bauen = building construction
 de	Bauer	0	1F9D1-200D-1F33E	100	manual	pictures review: Bauer = farmer
+de	Baum	0	1F333	100	manual	German Starter: tree
 de	Baustelle	0	1F6A7	100	manual	pictures review: Baustelle = construction
 de	Becher	0	1F964	100	manual	pictures review: Becher = cup with straw
+de	Bein	0	1F9B5	100	manual	German Starter: leg
 de	Benzin	0	26FD	100	manual	pictures review: Benzin = fuel pump
+de	Berg	0	26F0	100	manual	German Starter: mountain
 de	besorgt	0	1F61F	100	manual	pictures review: besorgt = worried face
 de	betrunken	0	1F974	100	manual	pictures review: betrunken = woozy face
+de	Bett	0	1F6CF	100	manual	German Starter: bed
 de	Biene	0	1F41D	100	manual	pictures review: Biene = honeybee
 de	Bier	0	1F37A	100	manual	pictures review: Bier = beer mug
 de	Bild	0	1F5BC	100	manual	pictures review: Bild = framed picture
 de	Birne	0	1F350	100	manual	pictures review: Birne = pear
+de	Bleistift	0	270F	100	manual	German Starter: pencil
 de	Blitz	0	1F329	100	manual	pictures review: Blitz = cloud with lightning
 de	blond	0	1F471	100	manual	pictures review: blond = person: blond hair
+de	Blume	0	1F33C	100	manual	German Starter: flower
 de	Bohne	0	1FAD8	100	manual	pictures review: Bohne = beans
 de	Bonbon	0	1F36C	100	manual	pictures review: Bonbon = candy
 de	böse	0	1F47F	100	manual	pictures review: böse = angry face with horns
 de	braten	0	1F373	100	manual	pictures review: braten = cooking
 de	brennen	0	1F525	100	manual	pictures review: brennen = fire
+de	Brief	0	2709	100	manual	German Starter: letter
 de	Briefkasten	0	1F4EE	100	manual	pictures review: Briefkasten = postbox
 de	Briefumschlag	0	2709	100	manual	pictures review: Briefumschlag = envelope
+de	Brille	0	1F453	100	manual	German Starter: glasses
+de	Brot	0	1F35E	100	manual	German Starter: bread
 de	Brücke	0	1F309	100	manual	pictures review: Brücke = bridge at night
+de	Buch	0	1F4D6	100	manual	German Starter: book
 de	Burg	0	1F3F0	100	manual	pictures review: Burg = castle
 de	Burger	0	1F354	100	manual	pictures review: Burger = hamburger
+de	Bus	0	1F68C	100	manual	German Starter: bus
+de	Butter	0	1F9C8	100	manual	German Starter: butter
 de	Chemie	0	1F9EA	100	manual	pictures review: Chemie = test tube
 de	ciao	0	1F44B	100	manual	pictures review: ciao = waving hand
 de	Clown	0	1F921	100	manual	pictures review: Clown = clown face
+de	Computer	0	1F4BB	100	manual	German Starter: computer
 de	cool	0	1F60E	100	manual	pictures review: cool = smiling face with sunglasses
 de	Couch	0	1F6CB	100	manual	pictures review: Couch = couch and lamp
 de	Datum	0	1F4C5	100	manual	pictures review: Datum = calendar
@@ -69,36 +90,50 @@ de	du	0	1FAF5	100	manual	pictures review: du = index pointing at the viewer
 de	Dusche	0	1F6BF	100	manual	pictures review: Dusche = shower
 de	E-Mail	0	1F4E7	100	manual	pictures review: E-Mail = e-mail
 de	egal	0	1F937	100	manual	pictures review: egal = person shrugging
+de	Ei	0	1F95A	100	manual	German Starter: egg
 de	Eimer	0	1FAA3	100	manual	pictures review: Eimer = bucket
 de	einkaufen	0	1F6D2	100	manual	pictures review: einkaufen = shopping cart
 de	einverstanden	0	1F44D	100	manual	pictures review: einverstanden = thumbs up
 de	Eis	0	1F368	100	manual	pictures review: Eis = ice cream
 de	Eisenbahn	0	1F686	100	manual	pictures review: Eisenbahn = train
+de	Elefant	0	1F418	100	manual	German Starter: elephant
+de	Ente	0	1F986	100	manual	German Starter: duck
 de	enttäuscht	0	1F61E	100	manual	pictures review: enttäuscht = disappointed face
+de	Erdbeere	0	1F353	100	manual	German Starter: strawberry
 de	Erde	0	1F30D	100	manual	pictures review: Erde = globe showing Europe-Africa
 de	Erkältung	0	1F927	100	manual	pictures review: Erkältung = sneezing face
 de	erste	0	1F947	100	manual	pictures review: erste = 1st place medal
 de	Esel	0	1FACF	100	manual	pictures review: Esel = donkey
+de	essen	0	1F37D	100	manual	German Starter: to eat
 de	Euro	0	1F4B6	100	manual	pictures review: Euro = euro banknote
 de	Fabrik	0	1F3ED	100	manual	pictures review: Fabrik = factory
 de	Fähre	0	26F4	100	manual	pictures review: Fähre = ferry
+de	Fahrrad	0	1F6B2	100	manual	German Starter: bicycle
 de	Fahrstuhl	0	1F6D7	100	manual	pictures review: Fahrstuhl = elevator
 de	Fahrzeug	0	1F697	100	manual	pictures review: Fahrzeug = automobile
+de	Familie	0	1F46A	100	manual	German Starter: family
 de	faul	0	1F9A5	100	manual	pictures review: faul = sloth
 de	Felsen	0	1FAA8	100	manual	pictures review: Felsen = rock
+de	Fenster	0	1FA9F	100	manual	German Starter: window
 de	fernsehen	0	1F4FA	100	manual	pictures review: fernsehen = television
 de	Fernsehen	0	1F4FA	100	manual	pictures review: Fernsehen = television
+de	Fernseher	0	1F4FA	100	manual	German Starter: television
+de	Feuer	0	1F525	100	manual	German Starter: fire
 de	Feuerwehr	0	1F468-200D-1F692	100	manual	pictures review: Feuerwehr = man firefighter
 de	Feuerwehrmann	0	1F468-200D-1F692	100	manual	pictures review: Feuerwehrmann = man firefighter
 de	Feuerzeug	0	E143	100	manual	pictures review: Feuerzeug = lighter
 de	Fieber	0	1F912	100	manual	pictures review: Fieber = face with thermometer
 de	Film	0	1F3AC	100	manual	pictures review: Film = clapper board
 de	filmen	0	1F4F9	100	manual	pictures review: filmen = video camera
+de	Fisch	0	1F41F	100	manual	German Starter: fish
 de	Flasche	0	1F37E	100	manual	pictures review: Flasche = bottle with popping cork
 de	Fleck	0	1FADF	100	manual	pictures review: Fleck = splatter
+de	Fleisch	0	1F969	100	manual	German Starter: meat
 de	fliegen	0	1F6EB	100	manual	pictures review: fliegen = airplane departure
 de	Flughafen	0	1F6EB	100	manual	pictures review: Flughafen = airplane departure
+de	Flugzeug	0	2708	100	manual	German Starter: plane
 de	Frage	0	2753	100	manual	pictures review: Frage = red question mark
+de	Frau	0	1F469	100	manual	German Starter: woman
 de	Freude	0	1F60A	100	manual	pictures review: Freude = smiling face with smiling eyes
 de	Freundschaft	0	1FAC2	100	manual	pictures review: Freundschaft = people hugging
 de	Frieden	0	1F54A	100	manual	pictures review: Frieden = dove
@@ -108,6 +143,7 @@ de	froh	0	1F600	100	manual	pictures review: froh = grinning face
 de	fröhlich	0	1F601	100	manual	pictures review: fröhlich = beaming face with smiling eyes
 de	Frosch	0	1F438	100	manual	pictures review: Frosch = frog
 de	Fuchs	0	1F98A	100	manual	pictures review: Fuchs = fox
+de	Fuß	0	1F9B6	100	manual	German Starter: foot
 de	Fußball	0	26BD	100	manual	pictures review: Fußball = soccer ball
 de	Garten	0	1F3E1	100	manual	pictures review: Garten = house with garden
 de	Geburtstag	0	1F382	100	manual	pictures review: Geburtstag = birthday cake
@@ -117,6 +153,7 @@ de	Geige	0	1F3BB	100	manual	pictures review: Geige = violin
 de	genervt	0	1F644	100	manual	pictures review: genervt = face with rolling eyes
 de	Gepäck	0	1F9F3	100	manual	pictures review: Gepäck = luggage
 de	Geschäft	0	1F3EA	100	manual	pictures review: Geschäft = convenience store
+de	Geschenk	0	1F381	100	manual	German Starter: present
 de	Gewicht	0	E32B	100	manual	pictures review: Gewicht = scales
 de	gewinnen	0	1F3C6	100	manual	pictures review: gewinnen = trophy
 de	Gewitter	0	26C8	100	manual	pictures review: Gewitter = cloud with lightning and rain
@@ -132,31 +169,49 @@ de	Hai	0	1F988	100	manual	pictures review: Hai = shark
 de	hallo	0	1F44B	100	manual	pictures review: hallo = waving hand
 de	Haltestelle	0	1F68F	100	manual	pictures review: Haltestelle = bus stop
 de	Hamburger	0	1F354	100	manual	pictures review: Hamburger = hamburger
+de	Hand	0	270B	100	manual	German Starter: hand
 de	Handschuh	0	1F9E4	100	manual	pictures review: Handschuh = gloves
 de	Handtasche	0	1F45C	100	manual	pictures review: Handtasche = handbag
+de	Handy	0	1F4F1	100	manual	German Starter: mobile phone
+de	Haus	0	1F3E0	100	manual	German Starter: house
+de	Herz	0	2764	100	manual	German Starter: heart
 de	hey	0	1F44B	100	manual	pictures review: hey = waving hand
 de	Hitze	0	1F975	100	manual	pictures review: Hitze = hot face
 de	Hochzeit	0	1F492	100	manual	pictures review: Hochzeit = wedding
 de	Holz	0	1FAB5	100	manual	pictures review: Holz = wood
 de	Honig	0	1F36F	100	manual	pictures review: Honig = honey pot
+de	Hotel	0	1F3E8	100	manual	German Starter: hotel
+de	Huhn	0	1F414	100	manual	German Starter: chicken
+de	Hund	0	1F415	100	manual	German Starter: dog
 de	hurra	0	1F64C	100	manual	pictures review: hurra = raising hands
+de	Hut	0	1F452	100	manual	German Starter: hat
 de	Idee	0	1F4A1	100	manual	pictures review: Idee = light bulb
 de	Information	0	2139	100	manual	pictures review: Information = information
 de	Insel	0	1F3DD	100	manual	pictures review: Insel = desert island
 de	ja	0	1F642-200D-2195-FE0F	100	manual	pictures review: ja = head shaking vertically
 de	Jeans	0	1F456	100	manual	pictures review: Jeans = jeans
 de	joggen	0	1F3C3	100	manual	pictures review: joggen = person running
+de	Junge	0	1F466	100	manual	German Starter: boy
 de	Kabel	0	E1CB	100	manual	pictures review: Kabel = cable
 de	Kalender	0	1F4C5	100	manual	pictures review: Kalender = calendar
 de	kalt	0	1F976	100	manual	pictures review: kalt = cold face
 de	Kamera	0	1F4F7	100	manual	pictures review: Kamera = camera
 de	Kampf	0	1FAEF	100	manual	pictures review: Kampf = fight cloud
 de	Kaninchen	0	1F407	100	manual	pictures review: Kaninchen = rabbit
+de	Karotte	0	1F955	100	manual	German Starter: carrot
+de	Kartoffel	0	1F954	100	manual	German Starter: potato
+de	Käse	0	1F9C0	100	manual	German Starter: cheese
+de	Katze	0	1F408	100	manual	German Starter: cat
 de	Kaufhaus	0	1F3EC	100	manual	pictures review: Kaufhaus = department store
+de	Keks	0	1F36A	100	manual	German Starter: biscuit
 de	Kerze	0	1F56F	100	manual	pictures review: Kerze = candle
 de	Kette	0	26D3	100	manual	pictures review: Kette = chains
+de	Kind	0	1F9D2	100	manual	German Starter: child
+de	Kino	0	1F3A6	100	manual	German Starter: cinema
+de	Kirche	0	26EA	100	manual	German Starter: church
 de	Kirsche	0	1F352	100	manual	pictures review: Kirsche = cherries
 de	klasse	0	1F44D	100	manual	pictures review: klasse = thumbs up
+de	Kleid	0	1F457	100	manual	German Starter: dress
 de	klein	0	1F90F	100	manual	pictures review: klein = pinching hand
 de	klettern	0	1F9D7	100	manual	pictures review: klettern = person climbing
 de	Klo	0	1F6BD	100	manual	pictures review: Klo = toilet
@@ -164,16 +219,20 @@ de	Knoblauch	0	1F9C4	100	manual	pictures review: Knoblauch = garlic
 de	Knochen	0	1F9B4	100	manual	pictures review: Knochen = bone
 de	Koch	0	1F468-200D-1F373	100	manual	pictures review: Koch = man cook
 de	Köchin	0	1F469-200D-1F373	100	manual	pictures review: Köchin = woman cook
+de	Koffer	0	1F9F3	100	manual	German Starter: suitcase
 de	König	0	1FAC5	100	manual	pictures review: König = person with crown
 de	Kopfhörer	0	1F3A7	100	manual	pictures review: Kopfhörer = headphone
 de	Kopfschmerz	0	E31D	100	manual	pictures review: Kopfschmerz = headache
 de	Korb	0	1F9FA	100	manual	pictures review: Korb = basket
 de	krank	0	1F912	100	manual	pictures review: krank = face with thermometer
+de	Krankenhaus	0	1F3E5	100	manual	German Starter: hospital
 de	Krankenpfleger	0	1F468-200D-2695-FE0F	100	manual	pictures review: Krankenpfleger = man health worker
 de	Krankenschwester	0	1F469-200D-2695-FE0F	100	manual	pictures review: Krankenschwester = woman health worker
 de	Krankenwagen	0	1F691	100	manual	pictures review: Krankenwagen = ambulance
 de	Krawatte	0	1F454	100	manual	pictures review: Krawatte = necktie
 de	Kreditkarte	0	1F4B3	100	manual	pictures review: Kreditkarte = credit card
+de	Kuchen	0	E0C7	100	manual	German Starter: cake
+de	Kuh	0	1F404	100	manual	German Starter: cow
 de	Kunst	0	1F3A8	100	manual	pictures review: Kunst = artist palette
 de	Künstler	0	1F9D1-200D-1F3A8	100	manual	pictures review: Künstler = artist
 de	Künstlerin	0	1F469-200D-1F3A8	100	manual	pictures review: Künstlerin = woman artist
@@ -197,31 +256,42 @@ de	Liebe	0	1F495	100	manual	pictures review: Liebe = two hearts
 de	lila	0	1F7E3	100	manual	pictures review: lila = purple circle
 de	links	0	1F448	100	manual	pictures review: links = backhand index pointing left
 de	Loch	0	1F573	100	manual	pictures review: Loch = hole
+de	Löffel	0	1F944	100	manual	German Starter: spoon
 de	Lüge	0	1F925	100	manual	pictures review: Lüge = lying face
 de	lustig	0	1F602	100	manual	pictures review: lustig = face with tears of joy
+de	Mädchen	0	1F467	100	manual	German Starter: girl
 de	malen	0	1F58C	100	manual	pictures review: malen = paintbrush
 de	Maler	0	1F468-200D-1F3A8	100	manual	pictures review: Maler = man artist
 de	Mama	0	1F469-200D-1F37C	100	manual	pictures review: Mama = woman feeding baby
+de	Mann	0	1F468	100	manual	German Starter: man
 de	Mantel	0	1F9E5	100	manual	pictures review: Mantel = coat
 de	Mauer	0	1F9F1	100	manual	pictures review: Mauer = brick
+de	Maus	0	1F401	100	manual	German Starter: mouse
 de	Mechaniker	0	1F468-200D-1F527	100	manual	pictures review: Mechaniker = man mechanic
+de	Meer	0	1F30A	100	manual	German Starter: sea
 de	Melodie	0	1F3B5	100	manual	pictures review: Melodie = musical note
 de	Melone	0	1F348	100	manual	pictures review: Melone = melon
 de	Messer	0	1F52A	100	manual	pictures review: Messer = kitchen knife
 de	minus	0	2796	100	manual	pictures review: minus = minus
 de	Mittag	0	1F55B	100	manual	pictures review: Mittag = twelve o’clock
+de	Mond	0	1F319	100	manual	German Starter: moon
 de	müde	0	1F971	100	manual	pictures review: müde = yawning face
 de	Müll	0	1F6AE	100	manual	pictures review: Müll = litter in bin sign
+de	Mund	0	1F444	100	manual	German Starter: mouth
 de	Münze	0	1FA99	100	manual	pictures review: Münze = coin
+de	Musik	0	1F3B5	100	manual	German Starter: music
 de	nachdenken	0	1F914	100	manual	pictures review: nachdenken = thinking face
+de	Nase	0	1F443	100	manual	German Starter: nose
 de	Natur	0	1F3DE	100	manual	pictures review: Natur = national park
 de	Nebel	0	1F32B	100	manual	pictures review: Nebel = fog
 de	nein	0	1F642-200D-2194-FE0F	100	manual	pictures review: nein = head shaking horizontally
 de	nervös	0	1F630	100	manual	pictures review: nervös = anxious face with sweat
 de	Notiz	0	1F4DD	100	manual	pictures review: Notiz = memo
 de	Notizbuch	0	1F4D3	100	manual	pictures review: Notizbuch = notebook
+de	Ohr	0	1F442	100	manual	German Starter: ear
 de	Olive	0	1FAD2	100	manual	pictures review: Olive = olive
 de	orange	0	1F7E0	100	manual	pictures review: orange = orange circle
+de	Orange	0	1F34A	100	manual	German Starter: orange
 de	Päckchen	0	1F4E6	100	manual	pictures review: Päckchen = package
 de	Paket	0	1F4E6	100	manual	pictures review: Paket = package
 de	Panik	0	1F631	100	manual	pictures review: Panik = face screaming in fear
@@ -229,6 +299,7 @@ de	Paprika	0	1FAD1	100	manual	pictures review: Paprika = bell pepper
 de	Party	0	1F389	100	manual	pictures review: Party = party popper
 de	Person	0	1F9D1	100	manual	pictures review: Person = person
 de	Pfannkuchen	0	1F95E	100	manual	pictures review: Pfannkuchen = pancakes
+de	Pferd	0	1F40E	100	manual	German Starter: horse
 de	Pfirsich	0	1F351	100	manual	pictures review: Pfirsich = peach
 de	Pflaster	0	1FA79	100	manual	pictures review: Pflaster = adhesive bandage
 de	Pilot	0	1F9D1-200D-2708-FE0F	100	manual	pictures review: Pilot = pilot
@@ -237,7 +308,7 @@ de	pink	0	1FA77	100	manual	pictures review: pink = pink heart
 de	Pizza	0	1F355	100	manual	pictures review: Pizza = pizza
 de	plus	0	2795	100	manual	pictures review: plus = plus
 de	Polizei	0	1F693	100	manual	pictures review: Polizei = police car
-de	Polizist	0	1F46E	100	manual	pictures review: Polizist = police officer
+de	Polizist	0	1F46E	100	manual	German Starter: police officer
 de	Polizistin	0	1F46E-200D-2640-FE0F	100	manual	pictures review: Polizistin = woman police officer
 de	Pommes	0	1F35F	100	manual	pictures review: Pommes = french fries
 de	Popcorn	0	1F37F	100	manual	pictures review: Popcorn = popcorn
@@ -252,8 +323,11 @@ de	Rahmen	0	1F5BC	100	manual	pictures review: Rahmen = framed picture
 de	rauchen	0	1F6AC	100	manual	pictures review: rauchen = cigarette
 de	Rechnung	0	1F9FE	100	manual	pictures review: Rechnung = receipt
 de	rechts	0	1F449	100	manual	pictures review: rechts = backhand index pointing right
+de	Regen	0	1F327	100	manual	German Starter: rain
 de	Regenbogen	0	1F308	100	manual	pictures review: Regenbogen = rainbow
+de	Regenschirm	0	2602	100	manual	German Starter: umbrella
 de	reich	0	1F4B0	100	manual	pictures review: reich = money bag
+de	Reis	0	1F35A	100	manual	German Starter: rice
 de	Reise	0	1F9F3	100	manual	pictures review: Reise = luggage
 de	rennen	0	1F3C3	100	manual	pictures review: rennen = person running
 de	Ring	0	1F48D	100	manual	pictures review: Ring = ring
@@ -262,23 +336,34 @@ de	Rucksack	0	1F392	100	manual	pictures review: Rucksack = backpack
 de	rund	0	26AB	100	manual	pictures review: rund = black circle
 de	runter	0	1F447	100	manual	pictures review: runter = backhand index pointing down
 de	S-Bahn	0	1F688	100	manual	pictures review: S-Bahn = light rail
+de	Saft	0	1F9C3	100	manual	German Starter: juice
 de	Salat	0	1F957	100	manual	pictures review: Salat = green salad
+de	Salz	0	1F9C2	100	manual	German Starter: salt
 de	Sandwich	0	1F96A	100	manual	pictures review: Sandwich = sandwich
 de	Sänger	0	1F468-200D-1F3A4	100	manual	pictures review: Sänger = man singer
 de	Sängerin	0	1F469-200D-1F3A4	100	manual	pictures review: Sängerin = woman singer
 de	sauer	0	1F34B	100	manual	pictures review: sauer = lemon
 de	Schach	0	265F	100	manual	pictures review: Schach = chess pawn
-de	Schal	0	1F9E3	100	manual	pictures review: Schal = scarf
+de	Schal	0	1F9E3	100	manual	German Starter: scarf
 de	schauen	0	1F440	100	manual	pictures review: schauen = eyes
 de	Schere	0	2702	100	manual	pictures review: Schere = scissors
+de	Schiff	0	1F6A2	100	manual	German Starter: ship
 de	Schild	0	1FAA7	100	manual	pictures review: Schild = placard
 de	Schirm	0	2602	100	manual	pictures review: Schirm = umbrella
+de	schlafen	0	1F634	100	manual	German Starter: to sleep
 de	Schlange	0	1F40D	100	manual	pictures review: Schlange = snake
 de	schlecht	0	1F44E	100	manual	pictures review: schlecht = thumbs down
+de	Schlüssel	0	1F511	100	manual	German Starter: key
+de	Schnee	0	2744	100	manual	German Starter: snow
 de	schneiden	0	2702	100	manual	pictures review: schneiden = scissors
 de	schneien	0	2744	100	manual	pictures review: schneien = snowflake
+de	Schokolade	0	1F36B	100	manual	German Starter: chocolate
+de	schreiben	0	270D	100	manual	German Starter: to write
+de	Schuh	0	1F45E	100	manual	German Starter: shoe
+de	Schule	0	1F3EB	100	manual	German Starter: school
 de	Schüssel	0	1F963	100	manual	pictures review: Schüssel = bowl with spoon
 de	schwanger	0	1F930	100	manual	pictures review: schwanger = pregnant woman
+de	Schwein	0	1F416	100	manual	German Starter: pig
 de	schwer	0	1F3CB	100	manual	pictures review: schwer = person lifting weights
 de	schwindelig	0	1F635-200D-1F4AB	100	manual	pictures review: schwindelig = face with spiral eyes
 de	sehen	0	1F440	100	manual	pictures review: sehen = eyes
@@ -288,6 +373,9 @@ de	Shirt	0	1F455	100	manual	pictures review: Shirt = t-shirt
 de	shoppen	0	1F6CD	100	manual	pictures review: shoppen = shopping bags
 de	Silvester	0	1F386	100	manual	pictures review: Silvester = fireworks
 de	Ski	0	1F3BF	100	manual	pictures review: Ski = skis
+de	Socke	0	1F9E6	100	manual	German Starter: sock
+de	Sofa	0	1F6CB	100	manual	German Starter: sofa
+de	Sonne	0	2600	100	manual	German Starter: sun
 de	Sonnenbrille	0	1F576	100	manual	pictures review: Sonnenbrille = sunglasses
 de	Sonnenschein	0	1F31E	100	manual	pictures review: Sonnenschein = sun with face
 de	sonnig	0	2600	100	manual	pictures review: sonnig = sun
@@ -298,17 +386,21 @@ de	Spiel	0	1F3B2	100	manual	pictures review: Spiel = game die
 de	Spielplatz	0	1F6DD	100	manual	pictures review: Spielplatz = playground slide
 de	sprechen	0	1F5E3	100	manual	pictures review: sprechen = speaking head
 de	Stadion	0	1F3DF	100	manual	pictures review: Stadion = stadium
+de	Stadt	0	1F3D9	100	manual	German Starter: city
 de	stark	0	1F4AA	100	manual	pictures review: stark = flexed biceps
 de	stehen	0	1F9CD	100	manual	pictures review: stehen = person standing
 de	Stein	0	1FAA8	100	manual	pictures review: Stein = rock
+de	Stern	0	2B50	100	manual	German Starter: star
 de	Stiefel	0	1F462	100	manual	pictures review: Stiefel = woman’s boot
 de	Stift	0	1F58A	100	manual	pictures review: Stift = pen
 de	Stopp	0	1F6D1	100	manual	pictures review: Stopp = stop sign
+de	Strand	0	1F3D6	100	manual	German Starter: beach
 de	Streit	0	1FAEF	100	manual	pictures review: Streit = fight cloud
 de	Strom	0	26A1	100	manual	pictures review: Strom = high voltage
 de	Strumpf	0	1F9E6	100	manual	pictures review: Strumpf = socks
 de	Student	0	1F468-200D-1F393	100	manual	pictures review: Student = man student
 de	Studentin	0	1F469-200D-1F393	100	manual	pictures review: Studentin = woman student
+de	Stuhl	0	1FA91	100	manual	German Starter: chair
 de	Suche	0	1F50D	100	manual	pictures review: Suche = magnifying glass tilted left
 de	super	0	1F44D	100	manual	pictures review: super = thumbs up
 de	surfen	0	1F3C4	100	manual	pictures review: surfen = person surfing
@@ -321,6 +413,7 @@ de	Tanz	0	1F483	100	manual	pictures review: Tanz = woman dancing
 de	tanzen	0	1F483	100	manual	pictures review: tanzen = woman dancing
 de	Tänzer	0	1F57A	100	manual	pictures review: Tänzer = man dancing
 de	Tänzerin	0	1F483	100	manual	pictures review: Tänzerin = woman dancing
+de	Tasche	0	1F45C	100	manual	German Starter: bag
 de	Taschenlampe	0	1F526	100	manual	pictures review: Taschenlampe = flashlight
 de	Tasse	0	2615	100	manual	pictures review: Tasse = hot beverage
 de	Taxi	0	1F695	100	manual	pictures review: Taxi = taxi
@@ -331,15 +424,19 @@ de	Tennis	0	1F3BE	100	manual	pictures review: Tennis = tennis
 de	Theater	0	1F3AD	100	manual	pictures review: Theater = performing arts
 de	Ticket	0	1F3AB	100	manual	pictures review: Ticket = ticket
 de	Tiger	0	1F405	100	manual	pictures review: Tiger = tiger
+de	Toilette	0	1F6BD	100	manual	German Starter: toilet
+de	Tomate	0	1F345	100	manual	German Starter: tomato
 de	Torte	0	1F370	100	manual	pictures review: Torte = shortcake
 de	Training	0	1F3CB	100	manual	pictures review: Training = person lifting weights
 de	Träne	0	1F622	100	manual	pictures review: Träne = crying face
 de	traurig	0	1F61E	100	manual	pictures review: traurig = disappointed face
 de	Tropfen	0	1F4A7	100	manual	pictures review: Tropfen = droplet
 de	tschüss	0	1F44B	100	manual	pictures review: tschüss = waving hand
+de	Tür	0	1F6AA	100	manual	German Starter: door
 de	Tüte	0	1F6CD	100	manual	pictures review: Tüte = shopping bags
 de	U-Bahn	0	1F687	100	manual	pictures review: U-Bahn = metro
 de	überrascht	0	1F62E	100	manual	pictures review: überrascht = face with open mouth
+de	Uhr	0	231A	100	manual	German Starter: watch
 de	Uhrzeit	0	23F0	100	manual	pictures review: Uhrzeit = alarm clock
 de	Umschlag	0	2709	100	manual	pictures review: Umschlag = envelope
 de	Unterwäsche	0	1FA72	100	manual	pictures review: Unterwäsche = briefs
@@ -353,9 +450,11 @@ de	verschwinden	0	1FAE5	100	manual	pictures review: verschwinden = dotted line f
 de	Video	0	1F4F9	100	manual	pictures review: Video = video camera
 de	Videospiel	0	1F3AE	100	manual	pictures review: Videospiel = video game
 de	Virus	0	1F9A0	100	manual	pictures review: Virus = microbe
+de	Vogel	0	1F426	100	manual	German Starter: bird
 de	Vorsicht	0	26A0	100	manual	pictures review: Vorsicht = warning
 de	wandern	0	1F97E	100	manual	pictures review: wandern = hiking boot
 de	Warnung	0	26A0	100	manual	pictures review: Warnung = warning
+de	Wasser	0	1F4A7	100	manual	German Starter: water
 de	Wecker	0	23F0	100	manual	pictures review: Wecker = alarm clock
 de	wegwerfen	0	1F6AE	100	manual	pictures review: wegwerfen = litter in bin sign
 de	weiblich	0	2640	100	manual	pictures review: weiblich = female sign
@@ -373,19 +472,24 @@ de	winken	0	1F44B	100	manual	pictures review: winken = waving hand
 de	Wissenschaftler	0	1F9D1-200D-1F52C	100	manual	pictures review: Wissenschaftler = scientist
 de	witzig	0	1F602	100	manual	pictures review: witzig = face with tears of joy
 de	Wolf	0	1F43A	100	manual	pictures review: Wolf = wolf
+de	Wolke	0	2601	100	manual	German Starter: cloud
 de	Wolle	0	1F9F6	100	manual	pictures review: Wolle = yarn
 de	Wut	0	1F92C	100	manual	pictures review: Wut = face with symbols on mouth
 de	wütend	0	1F620	100	manual	pictures review: wütend = angry face
 de	Yoga	0	1F9D8	100	manual	pictures review: Yoga = person in lotus position
+de	Zahn	0	1F9B7	100	manual	German Starter: tooth
 de	Zahnbürste	0	1FAA5	100	manual	pictures review: Zahnbürste = toothbrush
 de	zeigen	0	1F449	100	manual	pictures review: zeigen = backhand index pointing right
+de	Zeitung	0	1F4F0	100	manual	German Starter: newspaper
 de	Zelt	0	26FA	100	manual	pictures review: Zelt = tent
 de	zelten	0	1F3D5	100	manual	pictures review: zelten = camping
 de	Ziege	0	1F410	100	manual	pictures review: Ziege = goat
 de	Ziel	0	1F3AF	100	manual	pictures review: Ziel = bullseye
 de	Zigarette	0	1F6AC	100	manual	pictures review: Zigarette = cigarette
 de	Zirkus	0	1F3AA	100	manual	pictures review: Zirkus = circus tent
+de	Zitrone	0	1F34B	100	manual	German Starter: lemon
 de	Zoll	0	1F6C3	100	manual	pictures review: Zoll = customs
+de	Zug	0	1F684	100	manual	German Starter: train
 de	zuhause	0	1F3E0	100	manual	pictures review: zuhause = house
 de	Zuhause	0	1F3E0	100	manual	pictures review: Zuhause = house
 de	Zunge	0	1F445	100	manual	pictures review: Zunge = tongue

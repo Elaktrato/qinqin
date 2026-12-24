@@ -151,7 +151,8 @@ func enGloss(s enSense) string {
 
 // englishFirst is the reviewed list of words whose first meaning in the
 // extract's order is not the one a learner needs first (ja "yes", not the
-// modal particle): word, a tab, and a piece of the meaning to put first.
+// modal particle): word, a tab, a piece of the meaning to put first and,
+// after another tab, the reviewers' reason (REVIEW-meanings.md).
 //
 //go:embed english-first.tsv
 var englishFirst string
@@ -163,6 +164,7 @@ func readFirsts(src string) (map[string]string, error) {
 			continue
 		}
 		word, sub, ok := strings.Cut(line, "\t")
+		sub, _, _ = strings.Cut(sub, "\t") // the reason after it
 		if !ok || word == "" || sub == "" || firsts[word] != "" {
 			return nil, fmt.Errorf("english-first.tsv line %d: want a new word, a tab and a meaning", i+1)
 		}

@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { articlesOf, genderColors, genderName, genderOf, nounArticles, splitArticleLine } from './genders';
+import {
+	articleLines,
+	articlesOf,
+	genderColors,
+	genderName,
+	genderOf,
+	nounArticles,
+	splitArticleLine
+} from './genders';
 import { MIN_TEXT, ratio } from '#lib/theme/contrast.ts';
 
 describe('nounArticles', () => {
@@ -9,6 +17,30 @@ describe('nounArticles', () => {
 		expect(nounArticles([{ type: 'ipa', value: 'haʊ̯s' }])).toEqual([]);
 		expect(nounArticles([])).toEqual([]);
 		expect(articlesOf('Die Lampe')).toEqual(['die']);
+	});
+});
+
+describe('a noun whose meanings differ in gender (Gehalt)', () => {
+	const gehalt = [
+		{ type: 'article', value: 'der Gehalt, die Gehalte' },
+		{ type: 'ipa', value: 'ɡəˈhalt' },
+		{ type: 'article', value: 'das Gehalt, die Gehälter' }
+	];
+	it('has the articles of every line, or of the pinned one alone', () => {
+		expect(nounArticles(gehalt)).toEqual(['der', 'das']);
+		expect(nounArticles(gehalt, 'das Gehalt, die Gehälter')).toEqual(['das']);
+		expect(nounArticles(gehalt, 'ɡəˈhalt')).toEqual(['der', 'das']);
+		expect(articleLines(gehalt)).toEqual(['der Gehalt, die Gehalte', 'das Gehalt, die Gehälter']);
+		expect(articleLines(gehalt, 'der Gehalt, die Gehalte')).toEqual(['der Gehalt, die Gehalte']);
+	});
+	it('is coloured only when pinned to one line', () => {
+		expect(genderOf('de', gehalt)).toBeNull();
+		expect(genderOf('de', gehalt, undefined, 'das Gehalt, die Gehälter')).toBe('das');
+		const bank = [
+			{ type: 'article', value: 'die Bank, die Bänke' },
+			{ type: 'article', value: 'die Bank, die Banken' }
+		];
+		expect(genderOf('de', bank)).toBe('die');
 	});
 });
 

@@ -5,6 +5,33 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## German Starter words (contract 298)
+
+- **`starter/stages.json`**: `thresholds`, `finalStage` and `stages` gain `de` (German) with Russian's three stages;
+  the reading is a noun with the first article of its first `article` reading (new `deArticles` cases: die Katze, der
+  Teller from der/das Teller, essen bare). Two new histories cover it.
+- **`starter/set.json`**: a word may carry a Croatian review gloss, `glossHr` (at most 100 bytes, not shown), beside
+  the English one. New valid and refused cases. The server's Starter sets gain `starter-de` (158 words, each keyed by
+  its written form).
+
+## A course word pins its reading; a German noun's article per meaning (contract 297)
+
+- **`courses/fill.json`, `GET /api/courses/{id}`**: a unit word gains an optional `pin`, the reading a `form|reading`
+  word names (as the entry writes it). A client pins the word's card to it and glosses the word in lessons with that
+  reading's first meaning. A German article line (`Gehalt|das Gehalt, die Gehälter`) also matches the entry's one
+  article line with that plural. New fill case.
+- **`aids/README.md`, "Gender colours"**: a German noun with several article lines (one per noun entry, each sense
+  tagged with its line) has the genders of all of them, or of the card's pinned line alone; a reverse card accepts
+  the articles the same way; the popup names each meaning's line.
+
+## A whole word before a substring in a meaning search (contract 296)
+
+- **`offline/search.json`**, `GET /api/search`: among the words a meaning search finds by plain meanings, one whose
+  gloss holds the query as whole words (no letter or digit right before or after it: "eat out", "eat-in") now ranks
+  after a whole or labelled meaning and before one that holds it only inside a longer word ("heat"); the device ranks
+  the same way (it finds no meaning inside a longer word). New Korean case `eat` (먹다, 외식하다, then 가열하다 on the
+  server).
+
 ## A course word names its entry and meaning (contract 295)
 
 - **`courses/pack.json`**: a unit's listed word may be `{"word", "key", "meaning"}` as well as a string: `key` picks

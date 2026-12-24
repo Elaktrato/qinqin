@@ -315,6 +315,58 @@ lt	pavasaris|noun	0	spring	#206 Starter: spring
 lt	ruduo|noun	0	autumn	#206 Starter: autumn
 lt	klausyti|verb	0	hear_to	#206 Starter: to listen
 lt	kava|noun	0	coffee	#206 Starter: coffee
+de	Mutter	0	mum_parent	German Starter: mother
+de	null	0	Zero	German Starter: zero
+de	eins	0	one	German Starter: one
+de	zwei	0	two	German Starter: two
+de	drei	0	three	German Starter: three
+de	vier	0	four	German Starter: four
+de	fünf	0	five	German Starter: five
+de	Vater	0	dad_parent	German Starter: father
+de	Tee	0	teapot	German Starter: tea
+de	Milch	0	milk_bottle	German Starter: milk
+de	rot	0	red	German Starter: red
+de	blau	0	blue	German Starter: blue
+de	grün	0	green	German Starter: green
+de	Sohn	0	son	German Starter: son
+de	gelb	0	yellow	German Starter: yellow
+de	Tisch	0	table	German Starter: table
+de	Tochter	0	daughter	German Starter: daughter
+de	Kaffee	0	coffee	German Starter: coffee
+de	trinken	0	drink_to	German Starter: to drink
+de	sechs	0	six	German Starter: six
+de	sieben	0	seven	German Starter: seven
+de	acht	0	eight	German Starter: eight
+de	neun	0	nine	German Starter: nine
+de	zehn	0	ten	German Starter: ten
+de	Geld	0	money	German Starter: money
+de	Frühling	0	spring	German Starter: spring
+de	Bruder	0	brother	German Starter: brother
+de	Suppe	0	soup	German Starter: soup
+de	Kopf	0	head	German Starter: head
+de	Oma	0	grandmother	German Starter: grandma
+de	Schwester	0	sister	German Starter: sister
+de	schwimmen	0	swim_to	German Starter: to swim
+de	Opa	0	grandfather	German Starter: grandpa
+de	hören	0	hear_to	German Starter: to hear
+de	Herbst	0	autumn	German Starter: autumn
+de	Hose	0	trousers	German Starter: trousers
+de	Hemd	0	shirt	German Starter: shirt
+de	arbeiten	0	work_to	German Starter: to work
+de	Glas	0	glass_drinking	German Starter: glass
+de	kochen	0	cook_to	German Starter: to cook
+de	schwarz	0	black	German Starter: black
+de	braun	0	brown	German Starter: brown
+de	rosa	0	pink	German Starter: pink
+de	Winter	0	winter	German Starter: winter
+de	laufen	0	run_to	German Starter: to run, to walk
+de	Arzt	0	doctor_1a	German Starter: doctor
+de	Sommer	0	summer	German Starter: summer
+de	Gabel	0	fork	German Starter: fork
+de	Kühlschrank	0	fridge	German Starter: fridge
+de	Jacke	0	jacket	German Starter: jacket
+de	Frühstück	0	breakfast_1	German Starter: breakfast
+de	Nacht	0	night	German Starter: night
 de	in	0	in	pictures review: in = in
 de	mehr	0	more	pictures review: mehr = more
 de	jung	0	young	pictures review: jung = young

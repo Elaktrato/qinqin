@@ -1,20 +1,26 @@
 language	target	sense	concept	score	basis	note
 de	abwaschen	0	wash_up_to	100	manual	pictures review: abwaschen = wash up
+de	acht	0	eight	100	manual	German Starter: eight
 de	achtzehn	0	eighteen	100	manual	pictures review: achtzehn = eighteen
 de	achtzig	0	eighty	100	manual	pictures review: achtzig = eighty
 de	anziehen	0	get_dressed_to	100	manual	pictures review: anziehen = get dressed
+de	arbeiten	0	work_to	100	manual	German Starter: to work
 de	Arm	0	arm	100	manual	pictures review: Arm = arm
+de	Arzt	0	doctor_1a	100	manual	German Starter: doctor
 de	aufräumen	0	tidy_up_to	100	manual	pictures review: aufräumen = tidy up
 de	außen	0	outside	100	manual	pictures review: außen = outside
 de	außerhalb	0	outside	100	manual	pictures review: außerhalb = outside
 de	Bäcker	0	baker_1a	100	manual	pictures review: Bäcker = baker
 de	bewölkt	0	cloudy	100	manual	pictures review: bewölkt = cloudy
 de	Blatt	0	leaf	100	manual	pictures review: Blatt = leaf
+de	blau	0	blue	100	manual	German Starter: blue
 de	blind	0	blind	100	manual	pictures review: blind = blind
 de	Bluse	0	blouse	100	manual	pictures review: Bluse = blouse
 de	Blutdruck	0	blood_pressure	100	manual	pictures review: Blutdruck = blood pressure
 de	Boot	0	boat	100	manual	pictures review: Boot = boat
+de	braun	0	brown	100	manual	German Starter: brown
 de	brechen	0	break_to	100	manual	pictures review: brechen = break
+de	Bruder	0	brother	100	manual	German Starter: brother
 de	bügeln	0	iron_to	100	manual	pictures review: bügeln = iron
 de	Daumen	0	thumb	100	manual	pictures review: Daumen = thumb
 de	Dessert	0	dessert	100	manual	pictures review: Dessert = dessert
@@ -22,10 +28,12 @@ de	dick	0	thick	100	manual	pictures review: dick = thick
 de	Doktor	0	doctor_1a	100	manual	pictures review: Doktor = doctor
 de	draußen	0	outside	100	manual	pictures review: draußen = outside
 de	dreckig	0	dirty	100	manual	pictures review: dreckig = dirty
+de	drei	0	three	100	manual	German Starter: three
 de	dreißig	0	thirty	100	manual	pictures review: dreißig = thirty
 de	dreizehn	0	thirteen	100	manual	pictures review: dreizehn = thirteen
 de	durstig	0	thirsty	100	manual	pictures review: durstig = thirsty
 de	duschen	0	shower_1_to	100	manual	pictures review: duschen = shower
+de	eins	0	one	100	manual	German Starter: one
 de	elf	0	eleven	100	manual	pictures review: elf = eleven
 de	Eltern	0	parents	100	manual	pictures review: Eltern = parents
 de	entspannen	0	relax_3_to	100	manual	pictures review: entspannen = relax
@@ -39,17 +47,25 @@ de	Finger	0	finger	100	manual	pictures review: Finger = finger
 de	flach	0	flat	100	manual	pictures review: flach = flat
 de	Frucht	0	fruit	100	manual	pictures review: Frucht = fruit
 de	Frühjahr	0	spring	100	manual	pictures review: Frühjahr = spring
+de	Frühling	0	spring	100	manual	German Starter: spring
+de	Frühstück	0	breakfast_1	100	manual	German Starter: breakfast
+de	fünf	0	five	100	manual	German Starter: five
 de	fünfzehn	0	fifteen	100	manual	pictures review: fünfzehn = fifteen
 de	fünfzig	0	fifty	100	manual	pictures review: fünfzig = fifty
 de	Fußboden	0	floor	100	manual	pictures review: Fußboden = floor
+de	Gabel	0	fork	100	manual	German Starter: fork
 de	Garage	0	garage	100	manual	pictures review: Garage = garage
+de	gelb	0	yellow	100	manual	German Starter: yellow
+de	Geld	0	money	100	manual	German Starter: money
 de	geöffnet	0	open	100	manual	pictures review: geöffnet = open
 de	gesund	0	healthy	100	manual	pictures review: gesund = healthy
+de	Glas	0	glass_drinking	100	manual	German Starter: glass
 de	Gras	0	grass	100	manual	pictures review: Gras = grass
 de	grillen	0	grill_to	100	manual	pictures review: grillen = grill
 de	Großeltern	0	grandparents	100	manual	pictures review: Großeltern = grandparents
 de	Großmutter	0	grandmother	100	manual	pictures review: Großmutter = grandmother
 de	Großvater	0	grandfather	100	manual	pictures review: Großvater = grandfather
+de	grün	0	green	100	manual	German Starter: green
 de	Gürtel	0	belt	100	manual	pictures review: Gürtel = belt
 de	Hals	0	neck	100	manual	pictures review: Hals = neck
 de	Halskette	0	necklace	100	manual	pictures review: Halskette = necklace
@@ -59,43 +75,60 @@ de	Hase	0	hare	100	manual	pictures review: Hase = hare
 de	Haustür	0	front_door	100	manual	pictures review: Haustür = front door
 de	heiß	0	hot	100	manual	pictures review: heiß = hot
 de	Helm	0	helmet	100	manual	pictures review: Helm = helmet
+de	Hemd	0	shirt	100	manual	German Starter: shirt
+de	Herbst	0	autumn	100	manual	German Starter: autumn
+de	hören	0	hear_to	100	manual	German Starter: to hear
+de	Hose	0	trousers	100	manual	German Starter: trousers
 de	Hühnchen	0	chicken	100	manual	pictures review: Hühnchen = chicken
 de	hungrig	0	hungry	100	manual	pictures review: hungrig = hungry
 de	in	0	in	100	manual	pictures review: in = in
 de	Internet	0	internet	100	manual	pictures review: Internet = internet
+de	Jacke	0	jacket	100	manual	German Starter: jacket
 de	Joghurt	0	yogurt	100	manual	pictures review: Joghurt = yogurt
 de	jung	0	young	100	manual	pictures review: jung = young
+de	Kaffee	0	coffee	100	manual	German Starter: coffee
 de	kaputtmachen	0	break_to	100	manual	pictures review: kaputtmachen = break
 de	Kaugummi	0	chewing_gum	100	manual	pictures review: Kaugummi = chewing gum
 de	Klavier	0	piano	100	manual	pictures review: Klavier = piano
 de	Klingel	0	bell	100	manual	pictures review: Klingel = bell
 de	Knie	0	knee	100	manual	pictures review: Knie = knee
 de	Knopf	0	button	100	manual	pictures review: Knopf = button
+de	kochen	0	cook_to	100	manual	German Starter: to cook
+de	Kopf	0	head	100	manual	German Starter: head
 de	korrekt	0	correct	100	manual	pictures review: korrekt = correct
+de	Kühlschrank	0	fridge	100	manual	German Starter: fridge
+de	laufen	0	run_to	100	manual	German Starter: to run, to walk
 de	leer	0	empty	100	manual	pictures review: leer = empty
 de	Limonade	0	lemonade	100	manual	pictures review: Limonade = lemonade
 de	Marmelade	0	jam	100	manual	pictures review: Marmelade = jam
 de	Medizin	0	medicine	100	manual	pictures review: Medizin = medicine
 de	mehr	0	more	100	manual	pictures review: mehr = more
 de	Mikrowelle	0	microwave	100	manual	pictures review: Mikrowelle = microwave
+de	Milch	0	milk_bottle	100	manual	German Starter: milk
 de	Mittagessen	0	lunch_1	100	manual	pictures review: Mittagessen = lunch
 de	Mitte	0	middle	100	manual	pictures review: Mitte = middle
 de	Möbel	0	furniture	100	manual	pictures review: Möbel = furniture
 de	Morgen	0	morning	100	manual	pictures review: Morgen = morning
 de	Motor	0	engine	100	manual	pictures review: Motor = engine
 de	Musiker	0	musician_1a	100	manual	pictures review: Musiker = musician
+de	Mutter	0	mum_parent	100	manual	German Starter: mother
 de	Nachmittag	0	afternoon	100	manual	pictures review: Nachmittag = afternoon
+de	Nacht	0	night	100	manual	German Starter: night
 de	nah	0	near	100	manual	pictures review: nah = near
 de	nahe	0	near	100	manual	pictures review: nahe = near
 de	nass	0	wet	100	manual	pictures review: nass = wet
+de	neun	0	nine	100	manual	German Starter: nine
 de	neunzehn	0	nineteen	100	manual	pictures review: neunzehn = nineteen
 de	neunzig	0	ninety	100	manual	pictures review: neunzig = ninety
 de	Nord	0	north	100	manual	pictures review: Nord = north
 de	Norden	0	north	100	manual	pictures review: Norden = north
 de	Nudel	0	pasta	100	manual	pictures review: Nudel = pasta
+de	null	0	Zero	100	manual	German Starter: zero
 de	oben	0	above	100	manual	pictures review: oben = above
 de	Obst	0	fruit	100	manual	pictures review: Obst = fruit
 de	offen	0	open	100	manual	pictures review: offen = open
+de	Oma	0	grandmother	100	manual	German Starter: grandma
+de	Opa	0	grandfather	100	manual	German Starter: grandpa
 de	Operation	0	operation	100	manual	pictures review: Operation = operation
 de	Orangensaft	0	orange_juice	100	manual	pictures review: Orangensaft = orange juice
 de	Papier	0	paper	100	manual	pictures review: Papier = paper
@@ -110,6 +143,8 @@ de	Reisepass	0	passport	100	manual	pictures review: Reisepass = passport
 de	Rezept	0	recipe	100	manual	pictures review: Rezept = recipe
 de	Rindfleisch	0	beef	100	manual	pictures review: Rindfleisch = beef
 de	Rock	0	skirt	100	manual	pictures review: Rock = skirt
+de	rosa	0	pink	100	manual	German Starter: pink
+de	rot	0	red	100	manual	German Starter: red
 de	Rücken	0	back	100	manual	pictures review: Rücken = back
 de	Sahne	0	cream	100	manual	pictures review: Sahne = cream
 de	Schaf	0	sheep	100	manual	pictures review: Schaf = sheep
@@ -119,10 +154,17 @@ de	schmecken	0	taste_to	100	manual	pictures review: schmecken = taste
 de	Schrank	0	cupboard	100	manual	pictures review: Schrank = cupboard
 de	Schublade	0	drawer	100	manual	pictures review: Schublade = drawer
 de	Schulter	0	shoulder	100	manual	pictures review: Schulter = shoulder
+de	schwarz	0	black	100	manual	German Starter: black
+de	Schwester	0	sister	100	manual	German Starter: sister
+de	schwimmen	0	swim_to	100	manual	German Starter: to swim
+de	sechs	0	six	100	manual	German Starter: six
 de	sechzehn	0	sixteen	100	manual	pictures review: sechzehn = sixteen
 de	sechzig	0	sixty	100	manual	pictures review: sechzig = sixty
+de	sieben	0	seven	100	manual	German Starter: seven
 de	siebzehn	0	seventeen	100	manual	pictures review: siebzehn = seventeen
 de	siebzig	0	seventy	100	manual	pictures review: siebzig = seventy
+de	Sohn	0	son	100	manual	German Starter: son
+de	Sommer	0	summer	100	manual	German Starter: summer
 de	Spaghetti	0	spaghetti	100	manual	pictures review: Spaghetti = spaghetti
 de	Speisekarte	0	menu	100	manual	pictures review: Speisekarte = menu
 de	Spielzeug	0	toys	100	manual	pictures review: Spielzeug = toys
@@ -130,17 +172,24 @@ de	Spülmaschine	0	dishwasher	100	manual	pictures review: Spülmaschine = dishwa
 de	Steak	0	steak	100	manual	pictures review: Steak = steak
 de	Süden	0	south	100	manual	pictures review: Süden = south
 de	Summe	0	sum	100	manual	pictures review: Summe = sum
+de	Suppe	0	soup	100	manual	German Starter: soup
 de	süß	0	sweet	100	manual	pictures review: süß = sweet
 de	Tag	0	day	100	manual	pictures review: Tag = day
 de	tausend	0	thousand	100	manual	pictures review: tausend = thousand
+de	Tee	0	teapot	100	manual	German Starter: tea
 de	Test	0	test	100	manual	pictures review: Test = test
 de	tief	0	deep	100	manual	pictures review: tief = deep
+de	Tisch	0	table	100	manual	German Starter: table
 de	Toast	0	toast	100	manual	pictures review: Toast = toast
+de	Tochter	0	daughter	100	manual	German Starter: daughter
 de	Treppe	0	stairs	100	manual	pictures review: Treppe = stairs
+de	trinken	0	drink_to	100	manual	German Starter: to drink
 de	trocken	0	dry	100	manual	pictures review: trocken = dry
 de	unten	0	below	100	manual	pictures review: unten = below
 de	unter	0	under_1	100	manual	pictures review: unter = under
+de	Vater	0	dad_parent	100	manual	German Starter: father
 de	verheiratet	0	married	100	manual	pictures review: verheiratet = married
+de	vier	0	four	100	manual	German Starter: four
 de	vierzehn	0	fourteen	100	manual	pictures review: vierzehn = fourteen
 de	vierzig	0	forty	100	manual	pictures review: vierzig = forty
 de	voll	0	full	100	manual	pictures review: voll = full
@@ -151,13 +200,16 @@ de	Waschmaschine	0	washing_machine	100	manual	pictures review: Waschmaschine = w
 de	weich	0	soft	100	manual	pictures review: weich = soft
 de	Weihnachten	0	Christmas	100	manual	pictures review: Weihnachten = Christmas
 de	Westen	0	west	100	manual	pictures review: Westen = west
+de	Winter	0	winter	100	manual	German Starter: winter
 de	Wissenschaft	0	science	100	manual	pictures review: Wissenschaft = science
 de	Woche	0	week	100	manual	pictures review: Woche = week
 de	Wörterbuch	0	dictionary	100	manual	pictures review: Wörterbuch = dictionary
 de	Zahnarzt	0	dentist_1a	100	manual	pictures review: Zahnarzt = dentist
 de	Zahnpasta	0	toothpaste	100	manual	pictures review: Zahnpasta = toothpaste
+de	zehn	0	ten	100	manual	German Starter: ten
 de	Zimmer	0	room	100	manual	pictures review: Zimmer = room
 de	zwanzig	0	twenty	100	manual	pictures review: zwanzig = twenty
+de	zwei	0	two	100	manual	German Starter: two
 de	zwischen	0	between	100	manual	pictures review: zwischen = between
 de	zwölf	0	twelve	100	manual	pictures review: zwölf = twelve
 es	abierto|adjective	0	open	100	manual	pictures review: abierto = open

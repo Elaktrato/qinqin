@@ -19,6 +19,7 @@ type buildConfig struct {
 	tatoebaEN, tatoebaLinksEN                                            string // optional: the English pair
 	rules, out, version                                                  string
 	answered                                                             string // ai-glosses.jsonl(.gz): words kept as gaps past gapLimit
+	fixes                                                                string // the corrections (loadFixes)
 	gapLimit, perWord                                                    int
 }
 
@@ -52,12 +53,18 @@ func build(c buildConfig, out io.Writer) error {
 		return fmt.Errorf("%s: no German lemma with a Croatian translation: is this the German edition's German extract?", c.wiktionary)
 	}
 
+	fixes, err := loadFixes(c.fixes)
+	if err != nil {
+		return err
+	}
+	lx.fixes = fixes[idDictionary]
 	lines, ds := lx.dictionaryLines(rules)
 	data, err := entriesFile(lines)
 	if err != nil {
 		return err
 	}
 	fmt.Fprintf(&rep, "\n## %s\n\n- %d words, %d senses, %d Croatian glosses, %d form lines, %d words with an inflection table\n", idDictionary, ds.entries, ds.senses, ds.glosses, ds.formLines, ds.tables)
+	fmt.Fprintf(&rep, "- croatian-fixes.tsv lines that match nothing (the extract changed: review them): %v\n", lx.fixes.unused())
 	rep.WriteString(tableReport(lx, []string{"Haus", "Frau", "Kind", "gehen", "machen", "sein", "haben", "gut", "schön"}))
 	rep.WriteString("\n" + sample(lines, 40))
 	rep.WriteString("\nGlosses that may hold other text (brackets, digits, capitals inside), the first 60:\n\n")

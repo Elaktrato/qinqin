@@ -4,7 +4,7 @@
 //	go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir>
 //	    [--freq de_full.txt] [--tatoeba-de deu.tsv --tatoeba-hr hrv.tsv --tatoeba-links links.tsv --tatoeba-version YYYY-MM-DD
 //	     [--tatoeba-en eng.tsv [--tatoeba-links-en links-en.tsv]]]
-//	go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir>
+//	go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir> [--fixes <tsv>|none]
 //	go run ./tools/germanpacks levels --frequency <de-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir>
 //
 // build reads the kaikki.org extract of German Wiktionary's German entries
@@ -64,8 +64,8 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir> [--freq <list>] [--tatoeba-de <tsv> --tatoeba-hr <tsv> --tatoeba-links <tsv> --tatoeba-version YYYY-MM-DD [--tatoeba-en <tsv> [--tatoeba-links-en <tsv>]]] [--rules <rules.json>] [--gap-limit N] [--answered <ai-glosses>] [--per-word N]
-  go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir>
+  go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir> [--freq <list>] [--tatoeba-de <tsv> --tatoeba-hr <tsv> --tatoeba-links <tsv> --tatoeba-version YYYY-MM-DD [--tatoeba-en <tsv> [--tatoeba-links-en <tsv>]]] [--rules <rules.json>] [--gap-limit N] [--answered <ai-glosses>] [--per-word N] [--fixes <tsv>|none]
+  go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir> [--fixes <tsv>|none]
   go run ./tools/germanpacks english --extract <kaikki.org German extract of English Wiktionary> --version YYYY-MM-DD --out <dir> [--rules <rules.json>]
   go run ./tools/germanpacks levels --frequency <de-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir>`
 
@@ -97,6 +97,7 @@ func run(args []string, out io.Writer) error {
 		fs.StringVar(&c.rules, "rules", "../plugins/data/de-lemma/rules.json", "the German rule table")
 		fs.IntVar(&c.gapLimit, "gap-limit", 20000, "how many of the most frequent words gaps.tsv considers")
 		fs.StringVar(&c.answered, "answered", "", "the AI answers (ai-glosses.jsonl, plain or .gz): their words stay in gaps.tsv past --gap-limit")
+		fs.StringVar(&c.fixes, "fixes", "", fixesUsage)
 		fs.IntVar(&c.perWord, "per-word", 5, "sentences per word")
 		if err := parseFlags(fs, rest); err != nil {
 			return err
@@ -116,13 +117,14 @@ func run(args []string, out io.Writer) error {
 	case "aipack":
 		gaps := fs.String("gaps", "", "gaps.tsv from build")
 		glosses := fs.String("glosses", "", "the AI's answers (JSONL)")
+		fixesPath := fs.String("fixes", "", fixesUsage)
 		if err := parseFlags(fs, rest); err != nil {
 			return err
 		}
 		if *gaps == "" || *glosses == "" || *dir == "" || !dateRe.MatchString(*version) {
 			return fmt.Errorf("aipack needs --gaps, --glosses, --out and --version YYYY-MM-DD\n%s", usage)
 		}
-		return buildAI(*gaps, *glosses, *version, *dir, out)
+		return buildAI(*gaps, *glosses, *fixesPath, *version, *dir, out)
 	case "english":
 		extract := fs.String("extract", "", "kaikki.org's extract of English Wiktionary's German entries (JSONL, plain or .gz)")
 		rules := fs.String("rules", "../plugins/data/de-lemma/rules.json", "the German rule table")
@@ -170,7 +172,7 @@ func loadRules(path string) (*lemma.Table, error) {
 	return t, nil
 }
 
-func buildAI(gapsPath, glossesPath, version, dir string, out io.Writer) error {
+func buildAI(gapsPath, glossesPath, fixesPath, version, dir string, out io.Writer) error {
 	gf, err := os.Open(gapsPath)
 	if err != nil {
 		return err
@@ -185,7 +187,11 @@ func buildAI(gapsPath, glossesPath, version, dir string, out io.Writer) error {
 		return err
 	}
 	defer af.Close()
-	lines, st, err := aiLines(gaps, af)
+	fixes, err := loadFixes(fixesPath)
+	if err != nil {
+		return err
+	}
+	lines, st, err := aiLines(gaps, af, fixes[idAI])
 	if err != nil {
 		return err
 	}
@@ -199,6 +205,7 @@ func buildAI(gapsPath, glossesPath, version, dir string, out io.Writer) error {
 	m := aiManifest(version)
 	report := fmt.Sprintf("%d gaps, %d words with AI meanings (%d senses), %d form lines, %d gaps without an answer, %d answers for unknown words\n",
 		len(gaps), st.entries, st.senses, st.formLines, st.noAnswer, st.unknown)
+	report += fmt.Sprintf("croatian-fixes.tsv lines that match nothing (review them): %v\n", fixes[idAI].unused())
 	fmt.Fprint(out, report)
 	return writePack(dir, m, map[string][]byte{
 		"dictionary.json": data,

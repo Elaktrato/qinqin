@@ -29,12 +29,14 @@ const (
 	advancedTop = 2000
 )
 
-// The level names, in order (krdict's levels; the advanced one split in two).
+// The level names, in order (krdict's levels; the advanced one split in two:
+// Advanced 1 its advancedTop words most frequent in ko-frequency, Advanced 2
+// the rest). Short, as a chip shows them after the scheme's short name.
 var levelNames = []string{
 	"Beginner",
 	"Intermediate",
-	"Advanced: the most frequent 2,000",
-	"Advanced: the rest",
+	"Advanced 1",
+	"Advanced 2",
 }
 
 type levelsConfig struct {

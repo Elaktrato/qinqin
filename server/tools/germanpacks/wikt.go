@@ -132,6 +132,7 @@ const (
 // lexicon is the German lemmas of an extract and the forms that point to
 // them.
 type lexicon struct {
+	fixes  fixSet // croatian-fixes.tsv's lines for dewiktionary-hr (nil: none)
 	lemmas map[string]*headword
 	order  []string            // lemma words in first-seen order
 	formOf map[string][]string // a form (as written) → the lemmas it is a form of

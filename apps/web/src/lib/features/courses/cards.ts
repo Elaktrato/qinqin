@@ -24,9 +24,12 @@ export function courseDeckId(courseId: string): string {
 export interface CourseCardWord {
 	entryId: number;
 	form: string;
+	/** The reading the course names, the card's pin (#346): only its meanings, a German noun's article from it. */
+	pin?: string;
 }
 
-/** planCourseCards: the deck (when missing) and a vocab card for each word that has none, in word order. */
+/** planCourseCards: the deck (when missing) and a vocab card for each word that has none, in word order, pinned to
+ * the reading its course names. */
 export function planCourseCards(
 	data: { decks: readonly Deck[]; cards: readonly StudyCard[] },
 	snap: Snap,
@@ -46,6 +49,7 @@ export function planCourseCards(
 			kind: 'vocab',
 			entryId: w.entryId,
 			written: w.form,
+			...(w.pin ? { reading: w.pin } : {}),
 			deckIds: [deckId],
 			createdAt: now.toISOString()
 		});
