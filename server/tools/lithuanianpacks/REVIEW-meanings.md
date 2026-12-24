@@ -45,7 +45,8 @@ a person**; the items marked *check* are the ones a teacher should look at first
   (*check*: no such sense in LKŽ that the agent knows of).
 - **kinietis**: Wiktionary tags the word colloquial, sometimes derogatory and proscribed (the standard word is kinas);
   the build kept only "(derogatory)", which made the app fold every sense. Now "(colloquial, sometimes derogatory,
-  nonstandard) a Chinese man — the standard word is kinas"; the German (lt-de-ai, "Chinese" twice) likewise.
+  nonstandard) a Chinese man — the standard word is kinas"; the German (lt-de-ai, "Chinese" twice) likewise, and its
+  third sense, "chinesisches Produkt", gets the English one's label "(umgangssprachlich, mitunter abwertend)".
 - **tik**: German Wiktionary's only sense, the Partikel "nur, bloß, allein", had joined English Wiktionary's particle
   "-ever, no matter"; it moves to the adverb "just, only", and the particle gets "(mit Fragewörtern) … auch immer".
   The English meanings were right; the call to chickens is a homograph of its own (an interjection).

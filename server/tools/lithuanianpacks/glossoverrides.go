@@ -1,6 +1,12 @@
 package main
 
-import "qinqin/tools/internal/packkit"
+import (
+	"fmt"
+	"slices"
+	"strings"
+
+	"qinqin/tools/internal/packkit"
+)
 
 // gloss-overrides.tsv (#206) fixes meanings a review found wrong: a missing meaning (anūkė "granddaughter"), a wrong
 // first sense (aikštė "glade" before "square", narys "joint" before "member"), a sense that belongs to no homograph (tirpti "to solidify"), a label
@@ -39,4 +45,65 @@ func splitGlossOverrides(lx *lexicon, ap *aiPacks, ovs []packkit.GlossOverride) 
 		}
 	}
 	return wikt, ai
+}
+
+// plusOutcome is what a "+" or "+last" line of gloss-overrides.tsv did: moved a gloss the word had, or added one.
+type plusOutcome struct {
+	o     packkit.GlossOverride
+	moved bool
+}
+
+// plusOutcomes is, for each "+" and "+last" line of language lang whose word has a line in lines (or a word of
+// words: its first meaning), whether it moves a gloss the word has or adds one; called before ApplyGlossOverrides.
+// A line meant to move a sense (its reason says "moved") that adds one means upstream reworded the gloss: the
+// report says so, and the line needs a look.
+func plusOutcomes(lines []packkit.GlossLine, lang string, ovs []packkit.GlossOverride, words map[string]string) []plusOutcome {
+	byKey := map[string]int{}
+	for i, l := range lines {
+		byKey[l.Key] = i
+	}
+	var out []plusOutcome
+	for _, o := range ovs {
+		if o.Lang != lang || o.Gloss != packkit.GlossAddFirst && o.Gloss != packkit.GlossAddLast {
+			continue
+		}
+		i, ok := byKey[o.Key]
+		if !ok {
+			if _, known := words[o.Key]; known {
+				out = append(out, plusOutcome{o: o})
+			}
+			continue
+		}
+		out = append(out, plusOutcome{o: o, moved: slices.ContainsFunc(lines[i].Senses, func(s []string) bool { return slices.Contains(s, o.Repl) })})
+	}
+	return out
+}
+
+// meantToMove reports whether a "+" line is meant to move a gloss the word has (its reason says "moved").
+func meantToMove(o packkit.GlossOverride) bool { return strings.Contains(o.Reason, "moved") }
+
+// plusReport is the report's lines on the "+" lines: how many moved and added, each line's outcome, and the lines
+// meant to move that added.
+func plusReport(outs []plusOutcome) string {
+	slices.SortStableFunc(outs, func(a, b plusOutcome) int { return a.o.Line - b.o.Line })
+	moved, added := 0, 0
+	var each, astray []string
+	for _, p := range outs {
+		what := "added"
+		if p.moved {
+			what = "moved"
+			moved++
+		} else {
+			added++
+		}
+		each = append(each, fmt.Sprintf("line %d %s %s %s", p.o.Line, p.o.Lang, p.o.Key, what))
+		if !p.moved && meantToMove(p.o) {
+			astray = append(astray, fmt.Sprintf("line %d: %s %s %q", p.o.Line, p.o.Lang, p.o.Key, p.o.Repl))
+		}
+	}
+	s := fmt.Sprintf("- \"+\" lines: moved %d, added %d (%s)\n", moved, added, strings.Join(each, "; "))
+	if len(astray) > 0 {
+		s += "- \"+\" lines meant to move a gloss that added it (the source reworded it: update the line): " + strings.Join(astray, "; ") + "\n"
+	}
+	return s
 }

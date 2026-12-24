@@ -126,8 +126,9 @@ type aiPacks struct {
 	deOrder []string
 	forms   []formRow
 	st      aiStats
-	// overrideMissed are the gloss overrides for the AI packs that found no gloss.
+	// overrideMissed are the gloss overrides for the AI packs that found no gloss; plus, what their "+" lines did.
 	overrideMissed []string
+	plus           []plusOutcome
 }
 
 func readAI(lx *lexicon, gapsPath, dePath string) (*aiPacks, error) {
@@ -355,6 +356,7 @@ func (ap *aiPacks) write(dir, version string, inputs []string, ovs []packkit.Glo
 	}
 	ap.st.overrides = map[string]int{}
 	var miss []string
+	ap.plus = append(plusOutcomes(en, "en", ovs, keys), plusOutcomes(de, "de", ovs, keys)...)
 	en, ap.st.overrides["en"], miss = packkit.ApplyGlossOverrides(en, "en", ovs, keys)
 	ap.overrideMissed = append(ap.overrideMissed, miss...)
 	de, ap.st.overrides["de"], miss = packkit.ApplyGlossOverrides(de, "de", ovs, keys)

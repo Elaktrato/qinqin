@@ -4,7 +4,9 @@
 # gloss "+" adds the new gloss as the word's first meaning (several "+" lines of one word in file order; a gloss the
 # word has already moves), "+last" as its last, also to a word with none in the language; a new gloss "-" removes
 # the gloss. A line goes to the pack that holds the word's meanings in its language: Wiktionary's, else the AI's
-# (glossoverrides.go). A line that finds no gloss is listed in REPORT.md. The review: REVIEW-meanings.md.
+# (glossoverrides.go). A line that finds no gloss is listed in REPORT.md, and so is what each "+" line did (moved or
+# added). A "+" line meant to move a gloss the word has says "moved" in its reason: REPORT.md lists it when it adds the
+# gloss instead (the source reworded it), and a test checks it against the pinned packs. The review: REVIEW-meanings.md.
 lang	key	gloss	new	reason
 en	aikštė|noun	+	square (open space in a town)	the everyday sense (Katedros aikštė) after glade; moved first
 de	aikštė|noun	+	unbebaute Stelle in einer Stadt; Platz	as in English: Platz is the everyday sense; moved first
@@ -16,6 +18,7 @@ en	kinietis|noun	(derogatory) an item made in China or from a Chinese brand	(col
 de	kinietis|noun	Chinese	-	the AI wrote Chinese twice, without the label; replaced by the two lines below
 de	kinietis|noun	+	(umgangssprachlich, mitunter abwertend, nicht standardsprachlich) Chinese (Mann aus China) — standardsprachlich kinas	as the English
 de	kinietis|noun	+	(im Plural) die Chinesen allgemein	as the English second sense
+de	kinietis|noun	chinesisches Produkt	(umgangssprachlich, mitunter abwertend) chinesisches Produkt (Ware aus China oder einer chinesischen Marke)	as the English third sense: colloquial, sometimes derogatory
 en	manyti|verb	+	to think, to believe, to suppose (have an opinion)	the everyday sense (manau, kad … "I think that …"); "to deem" alone misleads
 en	miltas|noun	flour	-	moved first and named by its plural, below
 en	miltas|noun	+	(usually in the plural: miltai) flour	flour is miltai; "grain of flour" first misleads
@@ -33,5 +36,5 @@ de	tik|particle	drückt eine Einschränkung aus; nur, bloß, allein	-	German Wik
 de	tik|adverb	+	nur, bloß, allein (drückt eine Einschränkung aus)	the adverb "just, only" had no German meaning
 de	tik|particle	+	(mit Fragewörtern) … auch immer (kas tik: wer auch immer)	the particle is English Wiktionary's "-ever, no matter"
 en	tirpti|verb	+	to melt	the everyday senses (sniegas tirpsta), fifth and sixth; moved first
-en	tirpti|verb	+	to dissolve	as above, second
+en	tirpti|verb	+	to dissolve	as above, second; moved
 en	tirpti|verb	to solidify	-	the opposite of the verb's sense (melt, dissolve); no sense of tirpti in LKŽ

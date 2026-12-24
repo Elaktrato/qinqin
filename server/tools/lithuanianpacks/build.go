@@ -71,6 +71,7 @@ func build(c buildConfig) error {
 	}
 	applied := map[string]int{}
 	var missed []string
+	var plus []plusOutcome
 	inputs := []string{enSrc.line("English Wiktionary's extract"), deSrc.line("German Wiktionary's extract")}
 
 	lines := dictionary(lx)
@@ -99,6 +100,7 @@ func build(c buildConfig) error {
 		{idMeaningEN, "en", "English Wiktionary"}, {idMeaningDE, "de", "German Wiktionary"},
 	} {
 		gl, _ := meanings(lx, p.gloss)
+		plus = append(plus, plusOutcomes(gl, p.gloss, wiktOvs, keys)...)
 		gl, n, miss := packkit.ApplyGlossOverrides(gl, p.gloss, wiktOvs, keys)
 		applied[p.gloss] += n
 		missed = append(missed, miss...)
@@ -139,8 +141,10 @@ func build(c buildConfig) error {
 		applied["en"] += ap.st.overrides["en"]
 		applied["de"] += ap.st.overrides["de"]
 		missed = append(missed, ap.overrideMissed...)
+		plus = append(plus, ap.plus...)
 	}
 	report.WriteString(packkit.GlossOverridesReport("#206", applied, missed))
+	report.WriteString(plusReport(plus))
 	return os.WriteFile(filepath.Join(c.out, "REPORT.md"), []byte(report.String()), 0o644)
 }
 
