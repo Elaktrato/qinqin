@@ -56,11 +56,12 @@ const SCREENS: Screen[] = [
 		// A mask hides the storage total but not its size: it is "–" until the server's first storage report and then
 		// a size such as "2.3 MB", which wraps in its phone tile and makes the totals taller. Which one a run sees
 		// depends on when that report comes, so the answer is held at "no report yet".
-		before: (page) =>
-			page.route('**/api/admin/dashboard?*', async (route) => {
+		before: async (page) => {
+			await page.route('**/api/admin/dashboard?*', async (route) => {
 				const response = await route.fetch();
 				await route.fulfill({ response, json: { ...(await response.json()), storage: null } });
-			})
+			});
+		}
 	}
 ];
 
