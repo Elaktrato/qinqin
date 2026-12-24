@@ -3045,7 +3045,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   **The 2026-12-24 review and expansion** (`scripts/images/review/<lang>-check-NN.json` and `<lang>-expand-NN.json`,
   agents acting as two teachers and an adjudicator per language, `reviewers.json`; not yet by a person): every
   automatic Chinese and Japanese row no earlier batch had reviewed (4,961, Starter words aside) was checked, 1,134
-  removed and 107 changed to a better picture; then the level words of every study language without a picture (HSK
+  removed and 105 changed to a better picture (2 more changes named a picture no pack offers, so those words only lost the wrong one); then the level words of every study language without a picture (HSK
   1-4, ≈ N5-N3, Korean Beginner and Intermediate, A1-B1 of the others) got candidates among all OpenMoji and Mulberry
   pictures by their CLDR names in the word's language and their English names (`scripts/picture-expand.mjs`, rules
   in `picture-expand-lib.mjs`; CLDR files pinned for every study language), and the teachers picked one or none for
